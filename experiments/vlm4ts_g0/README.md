@@ -10,6 +10,8 @@ train（2048 點）→ normal calibration（1024 點）→ test（4096 點）依
 
 **2026-10-22 遠端補測：** 使用者另行授權 `ssh kuo` 取得權重並測試。官方 ViT4TS 第一階段已產生連續分數；[official_g0_report.md](official_g0_report.md) 是目前 verdict，為 `G0_PROTOCOL_INVALID`。原先的 [g0_report.md](g0_report.md) 僅保留補測前的歷史狀態。補測協定、可重現腳本與原始輸出分別在 [protocol_official.json](protocol_official.json)、[run_official_g0.py](run_official_g0.py) 與 `official-results/`。
 
+**Review 後的兩條固定 smoke：** 使用者再授權 `ssh kuo` 測試；[repair_smoke_report.md](repair_smoke_report.md) 保存修復協定下的兩個固定條件、原生 intervals、完整逐點官方分數及候選 raw support。這是流程檢驗；當前唯一 verdict 沒有改變。
+
 遠端在 repo 根目錄執行的命令（需先備妥固定 SHA 的官方 checkout、`open_clip` 與 SHA 相符的 checkpoint）：
 
 ```bash

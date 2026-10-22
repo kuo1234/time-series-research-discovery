@@ -1,0 +1,113 @@
+{
+  "protocol_id": "vlm4ts-g0-repair-smoke-v1-before-run",
+  "official_sha": "8ab8c16414eb2c1a861dfc3e76f458180035a879",
+  "checkpoint_sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+  "conditions": [
+    {
+      "condition": {
+        "seed": 101,
+        "normal": "synchronous",
+        "injection": "independent_segment"
+      },
+      "status": "SMOKE_ONLY",
+      "checks": [
+        {
+          "start": 1024,
+          "marginal_sorted_max_abs": 0.0,
+          "psd_relative_l2": 0.00407555029711824
+        },
+        {
+          "start": 4096,
+          "marginal_sorted_max_abs": 0.0,
+          "psd_relative_l2": 0.0045001507438603445
+        },
+        {
+          "start": 7168,
+          "marginal_sorted_max_abs": 0.0,
+          "psd_relative_l2": 0.003903762409220435
+        }
+      ],
+      "per_channel_seconds": [
+        29.78717278689146,
+        29.295796182006598,
+        29.642984384670854
+      ],
+      "native_interval_count_by_channel": [
+        5,
+        2,
+        4
+      ],
+      "custom": {
+        "B0": {
+          "candidate_count": 16,
+          "relation_support_hits": 0,
+          "sham_candidate_overlaps": 3
+        },
+        "B2": {
+          "candidate_count": 16,
+          "relation_support_hits": 1,
+          "sham_candidate_overlaps": 1
+        },
+        "B0_B2": {
+          "candidate_count": 16,
+          "relation_support_hits": 1,
+          "sham_candidate_overlaps": 2
+        }
+      }
+    },
+    {
+      "condition": {
+        "seed": 211,
+        "normal": "lagged",
+        "injection": "single_channel_roll"
+      },
+      "status": "SMOKE_ONLY",
+      "checks": [
+        {
+          "start": 1024,
+          "marginal_sorted_max_abs": 0.0,
+          "psd_relative_l2": 3.4713545727190017e-16
+        },
+        {
+          "start": 4096,
+          "marginal_sorted_max_abs": 0.0,
+          "psd_relative_l2": 4.586371986128803e-16
+        },
+        {
+          "start": 7168,
+          "marginal_sorted_max_abs": 0.0,
+          "psd_relative_l2": 3.65658369948629e-16
+        }
+      ],
+      "per_channel_seconds": [
+        29.12538953591138,
+        29.468889944255352,
+        29.13310015294701
+      ],
+      "native_interval_count_by_channel": [
+        6,
+        3,
+        7
+      ],
+      "custom": {
+        "B0": {
+          "candidate_count": 16,
+          "relation_support_hits": 2,
+          "sham_candidate_overlaps": 2
+        },
+        "B2": {
+          "candidate_count": 16,
+          "relation_support_hits": 3,
+          "sham_candidate_overlaps": 0
+        },
+        "B0_B2": {
+          "candidate_count": 16,
+          "relation_support_hits": 3,
+          "sham_candidate_overlaps": 0
+        }
+      }
+    }
+  ],
+  "wall_seconds": 183.39447998814285,
+  "scope": "Two smoke conditions only, no G0 gate promotion"
+}

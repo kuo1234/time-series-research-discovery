@@ -1,5 +1,7 @@
 # PR #11 review 後的 G0 協定修復提案（待審查，未執行新模型 sweep）
 
+> 2026-10-22 更新：使用者後續授權 `ssh kuo` 測試，已執行 seed 101／211 的**兩個固定條件 smoke**，詳見 [repair_smoke_report.md](repair_smoke_report.md)。下述 `101,211,307` 現已不適合作為未來確認性 full sweep 的全新 seeds；若審查後另案允許完整測試，必須先選擇全新 seeds、更新協定並凍結，不能把已看過的兩個 smoke 當作確認性樣本。目前未執行新 12-condition sweep。
+
 對應 [PR #11 owner review](https://github.com/kuo1234/time-series-research-discovery/pull/11#pullrequestreview-5615750020)。舊 v3 的 12 條件已標為 `G0_PROTOCOL_INVALID`，不得作確認性證據。本檔是下一次實驗的**設計候選**，不是授權執行或新結果。審查通過後需先固定版本、判準與資料，再跑最多 1–2 個預定 smoke condition；任何完整 GPU sweep 或 G1 仍需另行授權。
 
 ## CPU 依賴實測
