@@ -1,13 +1,23 @@
 {
   "issue": "kuo1234/time-series-research-discovery#5 (migrated from xlstm_anomaly#32)",
-  "official_code": {"repo": "https://github.com/kimanki/CANDI", "commit": "28c9679e503832f59e351208cde63657fcb51cad"},
-  "backend": "CPU (torch 2.14.1, 4 threads/process), deterministic; NOT the GB10 GPU backend of the prior xlstm_anomaly C3 runs",
+  "official_code": {
+    "repo": "https://github.com/kimanki/CANDI",
+    "commit": "28c9679e503832f59e351208cde63657fcb51cad"
+  },
+  "backend": "AMENDMENT 1 (2026-10-23): NVIDIA GB10 on ssh:kuo, torch 2.13.0+cu130, official .cuda() path, cudnn.deterministic=True via official set_seeds. Original: CPU (torch 2.14.1); partial CPU runs retained as non-primary backup.",
   "cases": {
     "SMD_2-1": "paper-documented FPM contamination exemplar (paper Table 3: hard 76/310 anomalous, ~25%); also prior-project C/C3 anchor",
     "SMD_3-2": "pre-selected held-out case: released checkpoint, different SMD server group (3) from 2-1 and from the prior anchor 1-8, no published contamination count, never used in xlstm_anomaly"
   },
-  "alphas": ["1.0", "5.0"],
-  "seeds": [0, 1, 2],
+  "alphas": [
+    "1.0",
+    "5.0"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
   "seed_semantics": "SEED only changes the fresh SANA initialisation and therefore the adaptation trajectory; released backbone and data are fixed. Seeds are technical replicates, not independent N.",
   "arms": {
     "FROZEN": "no adaptation; pretrained detector scores (official wo_tta path)",
@@ -19,7 +29,11 @@
     "SCORE_CM": "label-free score-only selection; per batch same counts; hard = lowest-score windows above threshold, moderate = lowest-score windows below threshold; OFFICIAL schedule",
     "ORACLE_ENDO": "secondary diagnostic: live official FPM with anomalous windows rejected before buffering; native trigger (update count may differ, reported)"
   },
-  "rng_seeds": {"RANDOM_CM": "10000+100*seed+1", "SCORE_CM": "unused", "PLACEBO_DROP_REPLAY": "10000+100*seed+2"},
+  "rng_seeds": {
+    "RANDOM_CM": "10000+100*seed+1",
+    "SCORE_CM": "unused",
+    "PLACEBO_DROP_REPLAY": "10000+100*seed+2"
+  },
   "labels": "window label = any anomalous point in the W=10 window (official dataset). Labels are joined by the evaluator only; label-free arms never receive them. Oracle/placebo arms receive them only to decide which selected windows to drop.",
   "primary_metric": "AUPRC (official definition: sklearn precision_recall_curve + trapezoidal auc) on the score-before-update stream, window labels, no point adjustment",
   "primary_contrast": "dAUPRC_oracle = AUPRC(ORACLE_CLEAN_REPLAY) - AUPRC(OFFICIAL); dAUPRC_placebo = AUPRC(ORACLE_CLEAN_REPLAY) - AUPRC(PLACEBO_DROP_REPLAY)",
@@ -36,7 +50,8 @@
     "V1": "frozen scores equal author-cached results/<m>/MLP/<a>/test_scores.npy: max relative diff <= 1e-5 (all 4 conditions)",
     "V2": "instrumented OFFICIAL (policy=fpm) equals unmodified main.py-equivalent run: score stream max abs diff == 0 and final SANA hash equal (seed 0, all 4 conditions)",
     "V3": "REPLAY_ALL equals OFFICIAL: max abs diff == 0 and final SANA hash equal (seed 0, all 4 conditions)",
-    "V4": "unmodified official run with permuted labels handed to the adapter equals unpermuted run bitwise (SMD_2-1 alpha 5.0 seed 0)"
+    "V4": "unmodified official run with permuted labels handed to the adapter equals unpermuted run bitwise (SMD_2-1 alpha 5.0 seed 0)",
+    "V5": "descriptive only: GPU OFFICIAL AUPRC vs prior xlstm_anomaly C3 GB10 values (SMD_2-1, seeds 0-2)"
   },
   "descriptive_only": [
     "AUROC; fixed-threshold (official val-ratio threshold) window recall, FPR, event recall, median detection delay",
@@ -46,5 +61,10 @@
     "CPU-vs-GB10 backend difference against prior xlstm_anomaly C3 OFFICIAL values (SMD_2-1 only)",
     "wall time, number of optimizer steps"
   ],
-  "forbidden": ["test-label-based threshold or model selection", "point adjustment", "post-hoc change of margin, metric, cases, alphas, seeds", "adding arms after results"]
+  "forbidden": [
+    "test-label-based threshold or model selection",
+    "point adjustment",
+    "post-hoc change of margin, metric, cases, alphas, seeds",
+    "adding arms after results"
+  ]
 }

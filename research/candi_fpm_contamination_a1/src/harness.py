@@ -6,7 +6,8 @@ schedule-matched arms, the update trigger) while reusing the official
 MLPAdapter update operator (calculate_loss + optimizer loop) unchanged.
 
 Execution environment adaptations (documented in OFFICIAL_REPRODUCTION_AUDIT):
-  * torch.Tensor.cuda / nn.Module.cuda are mapped to identity (CPU run).
+  * CPU backend (A1_DEVICE unset): torch.Tensor.cuda / nn.Module.cuda -> identity.
+    GPU backend (A1_DEVICE=cuda, protocol amendment 1): official .cuda() calls run as-is.
   * `wandb` is stubbed (WANDB.ENABLE=False in all official configs; never called).
   * RESULT_DIR is redirected to our run folder so author caches are never touched.
   * DATA_LOADER.NUM_WORKERS=0 / PIN_MEMORY=False (sandbox cannot run loader workers).
@@ -34,8 +35,12 @@ def setup(candi_root):
     import torch
     import torch.nn as nn
     sys.modules.setdefault("wandb", types.ModuleType("wandb"))
-    torch.Tensor.cuda = lambda self, *a, **k: self
-    nn.Module.cuda = lambda self, *a, **k: self
+    if os.environ.get("A1_DEVICE", "cpu") != "cuda":
+        # CPU backend: map official .cuda() calls to identity
+        torch.Tensor.cuda = lambda self, *a, **k: self
+        nn.Module.cuda = lambda self, *a, **k: self
+    else:
+        assert torch.cuda.is_available(), "A1_DEVICE=cuda but no GPU"
     os.chdir(candi_root)
     sys.path.insert(0, candi_root)
     torch.set_num_threads(int(os.environ.get("A1_TORCH_THREADS", "4")))
@@ -175,8 +180,8 @@ def make_ledger_adapter_cls():
             representations = self.model.get_representations(x)
             latent_dim = representations.shape[1]
             B = len(scores)
-            mask_hard = torch.zeros(B, dtype=torch.bool)
-            mask_moderate = torch.zeros(B, dtype=torch.bool)
+            mask_hard = torch.zeros(B, dtype=torch.bool, device=scores.device)
+            mask_moderate = torch.zeros(B, dtype=torch.bool, device=scores.device)
             if self.cfg.TEST.TTA.CANDI.USE_HARD:
                 d = torch.sum(
                     (representations.unsqueeze(1) - self.topk_representations.unsqueeze(0))
@@ -201,7 +206,7 @@ def make_ledger_adapter_cls():
                 return
             local_idx = np.sort(np.asarray(local_idx, dtype=np.int64))
             gid = local_idx + self.offset
-            t = torch.as_tensor(local_idx)
+            t = torch.as_tensor(local_idx, device=x.device)
             if queue == "hard":
                 self.samples_to_adapt_hard.append(x[t])
                 self.n_samples_to_adapt_hard += len(local_idx)
@@ -243,8 +248,8 @@ def make_ledger_adapter_cls():
             thr = self.thresholder.threshold
             if self.policy in ("fpm", "fpm_oracle_endo"):
                 mh, mm = self._fpm_masks(x, scores)
-                hard = mh.nonzero(as_tuple=True)[0].numpy()
-                mod = mm.nonzero(as_tuple=True)[0].numpy()
+                hard = mh.nonzero(as_tuple=True)[0].cpu().numpy()
+                mod = mm.nonzero(as_tuple=True)[0].cpu().numpy()
                 if self.policy == "fpm_oracle_endo":
                     hard = self._drop(hard, "hard")
                     mod = self._drop(mod, "moderate")
