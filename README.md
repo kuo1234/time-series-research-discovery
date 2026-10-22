@@ -54,6 +54,25 @@
 4. 候選 3：最接近的 2026 年工作（NCL、Anlu、GITCO）只讀到摘要層級，重疊程度未定。
 5. 本輪沒有深入掃描 compression、representation learning、classification 等方向，見 landscape 的「未涵蓋」一節。
 
+## Round 2 更新（2026-10-22）
+
+Reviewer 對第一輪的決定：C1 不作主線（偏前處理）；C2 有條件保留；C3 暫緩。
+Round 2 改為從近期方法論文出發，文件都放在 `research/round2/`，第一輪文件維持原樣。
+
+| 排序 | 原始方法 | 只改的機制 | 狀態 |
+|---|---|---|---|
+| 1 | DUET（KDD 2025） | Channel Clustering Module 的通道關係度量：從振幅頻譜距離改為頻譜 coherence | 推薦 |
+| 2 | MS-FLOW（ICML 2026） | 路由容量：從資料集固定 Top-K 改為狀態自適應入度（平均預算相同） | 附條件 |
+| — | TSAD 方向 | — | `NEEDS_MORE_SEARCH` |
+
+檔案：
+- [research/round2/recent_papers.md](research/round2/recent_papers.md)
+- [research/round2/method_analysis.md](research/round2/method_analysis.md)
+- [research/round2/improvement_candidates.md](research/round2/improvement_candidates.md)
+- [research/round2/dataset_feasibility.md](research/round2/dataset_feasibility.md)
+- [research/round2/shortlist.md](research/round2/shortlist.md)
+- [research/round2/experiment_design.md](research/round2/experiment_design.md)
+
 ## 六、本輪授權範圍
 
 本輪只做公開論文、GitHub 與公開資料集的查核，以及文件撰寫。沒有使用付費 API、GPU、大型下載或模型訓練，也沒有修改其他研究 Repo。
