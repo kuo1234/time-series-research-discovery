@@ -1,5 +1,7 @@
 # VLM4TS G0：研究問題重評與暫停決策
 
+> **歷史決策保留／後續範圍修正：** 本文件當時提出的 `PARK VLM4TS`，僅適用於 **Issue #9 既有單通道 screening 漏檢 → 簡單數值候選補回** 的未通過研究路線，**不是對多通道雙階段候選加可驗證關係解釋整體研究的最終否定**。依後續自審，新的有條件研究方向與嚴格 STOP 規則改見 [G0_multivariate_dual_stage_reframe.md](G0_multivariate_dual_stage_reframe.md)。既有 v3/v4 唯一 gate 仍為 `G0_PROTOCOL_INVALID`，不能拿新方向修改舊結果。此注記保留原文與原本決策時間語境。
+
 依 [PR #11 最新審查](https://github.com/kuo1234/time-series-research-discovery/pull/11#pullrequestreview-5616677970)，本文件只做一個研究設計決策。沒有建立 v5 程式或 seeds，沒有執行新 CPU/GPU 實驗、VLM API 或 G1。現有唯一 gate 仍是 `G0_PROTOCOL_INVALID`；v4 preflight STOP 已被接受。
 
 ## 要檢驗的貢獻是什麼
