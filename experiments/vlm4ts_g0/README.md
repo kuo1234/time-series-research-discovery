@@ -1,0 +1,18 @@
+# VLM4TS G0：關係異常候選召回
+
+依 [Issue #9](https://github.com/kuo1234/time-series-research-discovery/issues/9) 做受控、低成本的候選生成檢驗。本目錄的 numeric B1–B4 是**目標資料前綴校準的 proxy**；它們不等於 VLM4TS 的零樣本 ViT4TS。
+
+執行前在 [protocol.json](protocol.json) 固定三個 seeds、同步／每通道延遲 4 點的正常 AR(1) 機制，以及兩種關係破壞注入：把第 2 通道事件內改為保持其排序值、近似保持 PSD 的 phase surrogate，或把事件內第 2 通道循環位移 24 點。事件長 128；前後各 16 點另列邊界，主要關係命中要求完整評分窗落在 interior。共同位移所有通道的事件是 splice 邊界控制；另有單通道振幅異常。完整事件的單通道邊際仍可能在局部評分窗或邊界產生變化，因此本輪不把它稱為已證成的純關係異常。
+
+train（2048 點）→ normal calibration（1024 點）→ test（4096 點）依時間順序；所有參數、標準化與分數尺度只用前兩段。測試事件標籤只用於最後計算召回與候選歸因。各方法固定每 4096 點至多 16 個互不重疊的候選視窗；全段 top-k 是離線 G0 排名分析，不能宣稱線上警報或即時延遲。正式 ViT4TS 的可行性及任何 B0 結果以 [official_screening_audit.md](official_screening_audit.md) 為準。
+
+若官方預訓練權重需大型下載或環境不可用，唯一 verdict 先按 `G0_ORIGINAL_SCREENING_BLOCKED`，proxy 數字只作可重現 feasibility，不能解讀為原版 screening miss 或論文改良成效。[g0_report.md](g0_report.md) 記錄結果與限制。
+
+在已安裝 NumPy 的環境執行：
+
+```powershell
+python experiments/vlm4ts_g0/run_g0.py --protocol experiments/vlm4ts_g0/protocol.json --out experiments/vlm4ts_g0/results
+python -m pytest tests/test_vlm4ts_g0.py -q
+```
+
+此 proxy 使用 64 點窗、16 點 stride，與官方 ViT4TS 預設 224 點窗、56 點 stride 不同。輸出 `candidate_traces.csv` 與 `results.json` 中沒有 B0；`oracle_upper_bound` 只使用標籤作事後診斷。
