@@ -1,5 +1,7 @@
 # VLM4TS G0：關係異常候選召回
 
+> **最新研究設計（不改舊 G0）：** [G0_multivariate_dual_stage_reframe.md](G0_multivariate_dual_stage_reframe.md) 自審後有條件保留「多通道 relation-aware candidate screening + 可驗證 VLM cross-channel explanation」的**雙階段**方向。這是新的 `DUAL_STAGE_DESIGN_ONLY` track，並非已證明新穎性／性能，也未授權 GPU、VLM API 或 G1。舊 Issue #9 的實驗 verdict 仍為 `G0_PROTOCOL_INVALID`，H1/H2 仍 `NOT_PROVEN`。[G0_reframe_decision.md](G0_reframe_decision.md) 的原先 `PARK` 意見保留為當時 screening 假說的歷史研究決策。
+
 依 [Issue #9](https://github.com/kuo1234/time-series-research-discovery/issues/9) 做受控、低成本的候選生成檢驗。本目錄的 numeric B1–B4 是**目標資料前綴校準的 proxy**；它們不等於 VLM4TS 的零樣本 ViT4TS。
 
 執行前在 [protocol.json](protocol.json) 固定三個 seeds、同步／每通道延遲 4 點的正常 AR(1) 機制，以及兩種關係破壞注入：把第 2 通道事件內改為保持其排序值、近似保持 PSD 的 phase surrogate，或把事件內第 2 通道循環位移 24 點。事件長 128；前後各 16 點另列邊界，主要關係命中要求完整評分窗落在 interior。共同位移所有通道的事件是 splice 邊界控制；另有單通道振幅異常。完整事件的單通道邊際仍可能在局部評分窗或邊界產生變化，因此本輪不把它稱為已證成的純關係異常。
