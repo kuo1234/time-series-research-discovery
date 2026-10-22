@@ -1,0 +1,187 @@
+{
+ "verdict": "CONTAMINATION_BUT_NO_MATERIAL_HARM",
+ "validity_ok": true,
+ "gates": {
+  "V1_SMD_2-1_a1.0": 4.326738860527257e-07,
+  "V2_SMD_2-1_a1.0": {
+   "max_abs": 0.0,
+   "hash_equal": true
+  },
+  "V3_SMD_2-1_a1.0": {
+   "max_abs": 0.0,
+   "hash_equal": true
+  },
+  "paired_flips": {
+   "SMD_2-1_a1.0_s0": {
+    "n_anom_windows_post": 1256,
+    "official_miss_oracle_hit": 0,
+    "official_hit_oracle_miss": 2
+   },
+   "SMD_2-1_a1.0_s1": {
+    "n_anom_windows_post": 1256,
+    "official_miss_oracle_hit": 0,
+    "official_hit_oracle_miss": 0
+   },
+   "SMD_2-1_a1.0_s2": {
+    "n_anom_windows_post": 1256,
+    "official_miss_oracle_hit": 0,
+    "official_hit_oracle_miss": 1
+   },
+   "SMD_2-1_a5.0_s0": {
+    "n_anom_windows_post": 1256,
+    "official_miss_oracle_hit": 4,
+    "official_hit_oracle_miss": 70
+   },
+   "SMD_2-1_a5.0_s1": {
+    "n_anom_windows_post": 1256,
+    "official_miss_oracle_hit": 3,
+    "official_hit_oracle_miss": 59
+   },
+   "SMD_2-1_a5.0_s2": {
+    "n_anom_windows_post": 1256,
+    "official_miss_oracle_hit": 14,
+    "official_hit_oracle_miss": 7
+   },
+   "SMD_3-2_a1.0_s0": {
+    "n_anom_windows_post": 1164,
+    "official_miss_oracle_hit": 1,
+    "official_hit_oracle_miss": 0
+   },
+   "SMD_3-2_a1.0_s1": {
+    "n_anom_windows_post": 1164,
+    "official_miss_oracle_hit": 0,
+    "official_hit_oracle_miss": 0
+   },
+   "SMD_3-2_a1.0_s2": {
+    "n_anom_windows_post": 1164,
+    "official_miss_oracle_hit": 1,
+    "official_hit_oracle_miss": 0
+   },
+   "SMD_3-2_a5.0_s0": {
+    "n_anom_windows_post": 1164,
+    "official_miss_oracle_hit": 0,
+    "official_hit_oracle_miss": 0
+   },
+   "SMD_3-2_a5.0_s1": {
+    "n_anom_windows_post": 1164,
+    "official_miss_oracle_hit": 0,
+    "official_hit_oracle_miss": 0
+   },
+   "SMD_3-2_a5.0_s2": {
+    "n_anom_windows_post": 1164,
+    "official_miss_oracle_hit": 0,
+    "official_hit_oracle_miss": 0
+   }
+  },
+  "V1_SMD_2-1_a5.0": 4.326738860527257e-07,
+  "V2_SMD_2-1_a5.0": {
+   "max_abs": 0.0,
+   "hash_equal": true
+  },
+  "V3_SMD_2-1_a5.0": {
+   "max_abs": 0.0,
+   "hash_equal": true
+  },
+  "V1_SMD_3-2_a1.0": 5.360223553907417e-07,
+  "V2_SMD_3-2_a1.0": {
+   "max_abs": 0.0,
+   "hash_equal": true
+  },
+  "V3_SMD_3-2_a1.0": {
+   "max_abs": 0.0,
+   "hash_equal": true
+  },
+  "V1_SMD_3-2_a5.0": 5.360223553907417e-07,
+  "V2_SMD_3-2_a5.0": {
+   "max_abs": 0.0,
+   "hash_equal": true
+  },
+  "V3_SMD_3-2_a5.0": {
+   "max_abs": 0.0,
+   "hash_equal": true
+  },
+  "V4_SMD_2-1_a5.0": 0.0
+ },
+ "conditions": {
+  "SMD_2-1_a1.0": {
+   "dAUPRC_oracle": [
+    -0.005473798451167133,
+    -0.0043144008827389335,
+    -0.0011605500923477785
+   ],
+   "dAUPRC_oracle_mean": -0.003649583142084615,
+   "dAUPRC_placebo": [
+    0.00020723316158083316,
+    0.00015320849121519542,
+    0.0004678237377391259
+   ],
+   "dAUPRC_placebo_mean": 0.0002760884635117182,
+   "official_committed_anomalous": [
+    279,
+    289,
+    267
+   ],
+   "material_harm": false
+  },
+  "SMD_2-1_a5.0": {
+   "dAUPRC_oracle": [
+    -0.020391714393925675,
+    -0.03575085606081374,
+    0.014333028162296535
+   ],
+   "dAUPRC_oracle_mean": -0.01393651409748096,
+   "dAUPRC_placebo": [
+    0.0001661475761074449,
+    0.0005586962395299211,
+    -0.000556880187901232
+   ],
+   "dAUPRC_placebo_mean": 5.598787591204468e-05,
+   "official_committed_anomalous": [
+    178,
+    187,
+    165
+   ],
+   "material_harm": false
+  },
+  "SMD_3-2_a1.0": {
+   "dAUPRC_oracle": [
+    0.0015251984279699426,
+    0.002778577872557586,
+    0.0029115952084566576
+   ],
+   "dAUPRC_oracle_mean": 0.0024051238363280623,
+   "dAUPRC_placebo": [
+    -3.815312141089433e-05,
+    -3.1800042403634654e-05,
+    -2.602235332924141e-05
+   ],
+   "dAUPRC_placebo_mean": -3.1991839047923465e-05,
+   "official_committed_anomalous": [
+    943,
+    960,
+    955
+   ],
+   "material_harm": false
+  },
+  "SMD_3-2_a5.0": {
+   "dAUPRC_oracle": [
+    -0.004906947905388814,
+    -0.005278553835535105,
+    -0.006456542445634594
+   ],
+   "dAUPRC_oracle_mean": -0.005547348062186171,
+   "dAUPRC_placebo": [
+    -6.04087013784671e-05,
+    -2.682708827703162e-05,
+    -0.0003590269524770262
+   ],
+   "dAUPRC_placebo_mean": -0.0001487542473775083,
+   "official_committed_anomalous": [
+    985,
+    988,
+    991
+   ],
+   "material_harm": false
+  }
+ }
+}
