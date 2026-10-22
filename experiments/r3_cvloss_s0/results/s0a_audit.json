@@ -1,0 +1,283 @@
+{
+  "commit": "c38083116370a4243b16a77f2430edeac2444aee",
+  "paths": {
+    "TSLib": {
+      "file": "Time-Series-Library/exp/exp_long_term_forecasting.py",
+      "fcv_block_lines": 69,
+      "patch_len_rule": "patch_len = pred_len // loss_patchlen",
+      "honours_args_num_pairs": false,
+      "chunk_size": 64,
+      "normalisation": "sum|diff| / (B * num_valid_pairs * L)",
+      "combination": "if self.args.add_loss == \"None\": loss = loss_tmp else: loss = self.args.alpha_add_loss * loss_tmp + self.args.beta_add_loss * loss_add",
+      "run_py_defaults": {
+        "add_loss": "'None'",
+        "num_pairs": "'max'",
+        "loss_patchlen": "16",
+        "alpha_add_loss": "1.0",
+        "beta_add_loss": "0.1"
+      },
+      "scaled_space": "loss on model outputs vs batch_y after dataset StandardScaler (no inverse transform before loss)"
+    },
+    "TimeFilter": {
+      "file": "TimeFilter/exp/exp_long_term_forecasting.py",
+      "fcv_block_lines": 70,
+      "patch_len_rule": "patch_len = pred_len // loss_patchlen",
+      "honours_args_num_pairs": true,
+      "chunk_size": 128,
+      "normalisation": "sum|diff| / (B * num_valid_pairs * L)",
+      "combination": "if self.args.add_loss == \"None\": loss = loss_tmp + loss_moe else: loss = self.args.beta_add_loss * loss_add + self.args.alpha_add_loss * loss_tmp + loss_moe",
+      "run_py_defaults": {
+        "add_loss": "'None'",
+        "num_pairs": "'max'",
+        "loss_patchlen": "16",
+        "alpha_add_loss": "1.0",
+        "beta_add_loss": "0.1"
+      },
+      "scaled_space": "loss on model outputs vs batch_y after dataset StandardScaler (no inverse transform before loss)"
+    }
+  },
+  "T1_coverage": [
+    {
+      "D": 1,
+      "P": 16,
+      "N": 16,
+      "draws_Q": 120,
+      "eligible_pairs": 0,
+      "expected_unique_coverage": 0.3747901455834234,
+      "expected_valid_draws": 0.0,
+      "expected_duplicate_valid_draws": 0.0,
+      "prob_zero_valid": 1.0,
+      "large_N_limit": 0.3934693402873666,
+      "mc_reps": 1000,
+      "mc_unique_coverage": 0.0,
+      "mc_valid_draws": 0.0,
+      "mc_zero_valid_frac": 1.0
+    },
+    {
+      "D": 2,
+      "P": 3,
+      "N": 6,
+      "draws_Q": 15,
+      "eligible_pairs": 9,
+      "expected_unique_coverage": 0.3446351362207266,
+      "expected_valid_draws": 3.75,
+      "expected_duplicate_valid_draws": 0.6482837740134606,
+      "prob_zero_valid": 0.013363461010158062,
+      "large_N_limit": 0.3934693402873666,
+      "mc_reps": 1000,
+      "mc_unique_coverage": 0.34522222222222226,
+      "mc_valid_draws": 3.745,
+      "mc_zero_valid_frac": 0.022
+    },
+    {
+      "D": 3,
+      "P": 4,
+      "N": 12,
+      "draws_Q": 66,
+      "eligible_pairs": 48,
+      "expected_unique_coverage": 0.3686735361407367,
+      "expected_valid_draws": 22.0,
+      "expected_duplicate_valid_draws": 4.303670265244637,
+      "prob_zero_valid": 2.3876842920704102e-12,
+      "large_N_limit": 0.3934693402873666,
+      "mc_reps": 1000,
+      "mc_unique_coverage": 0.36779166666666663,
+      "mc_valid_draws": 21.903,
+      "mc_zero_valid_frac": 0.0
+    },
+    {
+      "D": 7,
+      "P": 6,
+      "N": 42,
+      "draws_Q": 861,
+      "eligible_pairs": 756,
+      "expected_unique_coverage": 0.3862905304174089,
+      "expected_valid_draws": 369.0,
+      "expected_duplicate_valid_draws": 76.96435900443885,
+      "prob_zero_valid": 5.5493239878609285e-210,
+      "large_N_limit": 0.3934693402873666,
+      "mc_reps": 1000,
+      "mc_unique_coverage": 0.3864034391534392,
+      "mc_valid_draws": 369.16,
+      "mc_zero_valid_frac": 0.0
+    },
+    {
+      "D": 7,
+      "P": 16,
+      "N": 112,
+      "draws_Q": 6216,
+      "eligible_pairs": 5376,
+      "expected_unique_coverage": 0.3907675953492251,
+      "expected_valid_draws": 2664.0,
+      "expected_duplicate_valid_draws": 563.2334074025657,
+      "prob_zero_valid": 0.0,
+      "large_N_limit": 0.3934693402873666,
+      "mc_reps": 200,
+      "mc_unique_coverage": 0.3910119047619047,
+      "mc_valid_draws": 2664.08,
+      "mc_zero_valid_frac": 0.0
+    },
+    {
+      "D": 11,
+      "P": 16,
+      "N": 176,
+      "draws_Q": 15400,
+      "eligible_pairs": 14080,
+      "expected_unique_coverage": 0.3917486732048151,
+      "expected_valid_draws": 7000.0,
+      "expected_duplicate_valid_draws": 1484.178681276203,
+      "prob_zero_valid": 0.0,
+      "large_N_limit": 0.3934693402873666,
+      "mc_reps": 200,
+      "mc_unique_coverage": 0.39194708806818185,
+      "mc_valid_draws": 6997.775,
+      "mc_zero_valid_frac": 0.0
+    },
+    {
+      "D": 11,
+      "P": 48,
+      "N": 528,
+      "draws_Q": 139128,
+      "eligible_pairs": 126720,
+      "expected_unique_coverage": 0.3928952454828548,
+      "expected_valid_draws": 63240.0,
+      "expected_duplicate_valid_draws": 13452.314492412639,
+      "prob_zero_valid": 0.0,
+      "large_N_limit": 0.3934693402873666,
+      "mc_reps": 200,
+      "mc_unique_coverage": 0.39306340751262625,
+      "mc_valid_draws": 63257.04,
+      "mc_zero_valid_frac": 0.0
+    },
+    {
+      "D": 21,
+      "P": 16,
+      "N": 336,
+      "draws_Q": 56280,
+      "eligible_pairs": 53760,
+      "expected_unique_coverage": 0.39256743412993556,
+      "expected_valid_draws": 26800.0,
+      "expected_duplicate_valid_draws": 5695.574741174663,
+      "prob_zero_valid": 0.0,
+      "large_N_limit": 0.3934693402873666,
+      "mc_reps": 200,
+      "mc_unique_coverage": 0.39256668526785715,
+      "mc_valid_draws": 26800.075,
+      "mc_zero_valid_frac": 0.0
+    }
+  ],
+  "T3_T4_expectation_and_relabeling": [
+    {
+      "D": 3,
+      "P": 4,
+      "eligible": 48,
+      "exact": 0.8490874767303467,
+      "mc_mean": 0.8523044121041894,
+      "mc_se": 0.0014268069287182706,
+      "single_draw_cv": 0.10586348214971229,
+      "expectation_ok": 1.0,
+      "exact_after_relabel": 0.8490874767303467,
+      "relabel_exact_equal": true,
+      "mc_mean_after_relabel": 0.848865697003901,
+      "relabel_mc_ok": 1.0
+    },
+    {
+      "D": 7,
+      "P": 6,
+      "eligible": 756,
+      "exact": 1.0450359582901,
+      "mc_mean": 1.0447534529864788,
+      "mc_se": 0.00030391759125570906,
+      "single_draw_cv": 0.018395759595294065,
+      "expectation_ok": 1.0,
+      "exact_after_relabel": 1.0450360774993896,
+      "relabel_exact_equal": true,
+      "mc_mean_after_relabel": 1.045595131367445,
+      "relabel_mc_ok": 1.0
+    },
+    {
+      "D": 11,
+      "P": 16,
+      "eligible": 14080,
+      "exact": 1.0185633897781372,
+      "mc_mean": 1.0188355072339377,
+      "mc_se": 0.00017936169001164082,
+      "single_draw_cv": 0.004308628268457985,
+      "expectation_ok": 1.0,
+      "exact_after_relabel": 1.0185625553131104,
+      "relabel_exact_equal": true,
+      "mc_mean_after_relabel": 1.0184653442104656,
+      "relabel_mc_ok": 1.0
+    }
+  ],
+  "T4b_pair_weights": "every eligible unordered pair has selection probability 1/N^2 per draw (independent of data, channel identity or lag); hence the expected loss is the unweighted mean over eligible pairs and is invariant to channel relabeling",
+  "T5_paths_equal_same_seed": [
+    {
+      "D": 7,
+      "P": 6,
+      "TSLib": 1.1288237571716309,
+      "TimeFilter": 1.1288237571716309,
+      "equal": true
+    },
+    {
+      "D": 11,
+      "P": 16,
+      "TSLib": 1.1093186140060425,
+      "TimeFilter": 1.109318733215332,
+      "equal": true
+    }
+  ],
+  "T6_loss_patchlen_semantics": [
+    {
+      "pred_len": 96,
+      "loss_patchlen_arg": 16,
+      "patch_len": 6,
+      "P": 16,
+      "raises_ValueError": false
+    },
+    {
+      "pred_len": 96,
+      "loss_patchlen_arg": 6,
+      "patch_len": 16,
+      "P": 6,
+      "raises_ValueError": false
+    },
+    {
+      "pred_len": 96,
+      "loss_patchlen_arg": 3,
+      "patch_len": 32,
+      "P": 3,
+      "raises_ValueError": false
+    },
+    {
+      "pred_len": 96,
+      "loss_patchlen_arg": 5,
+      "patch_len": 19,
+      "P": 5,
+      "raises_ValueError": true
+    },
+    {
+      "pred_len": 192,
+      "loss_patchlen_arg": 16,
+      "patch_len": 12,
+      "P": 16,
+      "raises_ValueError": false
+    },
+    {
+      "pred_len": 336,
+      "loss_patchlen_arg": 16,
+      "patch_len": 21,
+      "P": 16,
+      "raises_ValueError": false
+    },
+    {
+      "pred_len": 720,
+      "loss_patchlen_arg": 16,
+      "patch_len": 45,
+      "P": 16,
+      "raises_ValueError": false
+    }
+  ],
+  "status": "PASS",
+  "wall_s": 16.7
+}

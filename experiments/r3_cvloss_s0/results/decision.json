@@ -1,0 +1,11 @@
+{
+  "status": "S0_NO_ACTIONABLE_DEPENDENCE",
+  "per_dataset": {
+    "Bavaria-Donau": "NO_ACTIONABLE",
+    "CzeLan": "NO_ACTIONABLE"
+  },
+  "reasons": [
+    "Bavaria-Donau: (1) actionable 3 >= 6: False; (2) heldout dR2 median=0.3920944214456215, frac>0=1.0, random q95=0.1307095896539863: True; (3) ratio_dep=0.6142656762735101 vs ratio_uniform=0.963: True",
+    "CzeLan: (1) actionable 1 >= 6: False; (2) heldout dR2 median=0.5233482106263632, frac>0=1.0, random q95=0.23121644094239893: True; (3) ratio_dep=0.37542909467461155 vs ratio_uniform=0.978: True"
+  ]
+}
