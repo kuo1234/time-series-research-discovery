@@ -1,0 +1,44 @@
+{
+  "mixbench_archive_url": "https://anonymous.4open.science/api/repo/mixbench-ts-B027/file/data/coupled.tar.gz",
+  "causalrivers_release_url": "https://github.com/CausalRivers/causalrivers/releases/download/First_release/product.zip",
+  "causalrivers_zip_members_crc32": {
+    "product/rivers_bavaria.p": "0xe3485ca3",
+    "product/rivers_meta_bavaria.csv": "0xff95144a",
+    "product/rivers_ts_bavaria.csv": "0x82ace6d0"
+  },
+  "causalrivers_ts_member_bytes": {
+    "compressed": 60318390,
+    "uncompressed": 466018856
+  },
+  "files": {
+    "data/coupled.tar.gz": {
+      "sha256": "eff8201992aebb8aa8090b285e16fcf00645845184dc88dd51106cca07492cfa",
+      "bytes": 31484858
+    },
+    "data/coupled/bavaria_Donau.csv": {
+      "sha256": "d22b250b366dece5f9e974db4dcb98869ec0d601e90e585052dcc89ab890ab20",
+      "bytes": 2650845
+    },
+    "data/coupled/bavaria_Iller.csv": {
+      "sha256": "fb8597a118b0aa807feab0e8b8ced9e6f14e53499d5f49e5dc785dd92c528a1b",
+      "bytes": 4902351
+    },
+    "data/rivers_bavaria.p": {
+      "sha256": "a798c76cba8ecd3e0971916783c94d29e56d81b4663b24c32fd1e7e81610d1f4",
+      "bytes": 81237
+    },
+    "data/rivers_meta_bavaria.csv": {
+      "sha256": "3b5ce95349eaf159edac1c1b754ad1f4a04341365f36b582860ea7f948850bfe",
+      "bytes": 41367
+    },
+    "data/causalrivers_bavaria_15cols_extract.csv": {
+      "sha256": "6ce84c651bdd2876aab246b48986514ae91b955ab3a30ae4a49b1d3b517517ea",
+      "bytes": 17939939
+    }
+  },
+  "license": {
+    "CausalRivers data": "Datenlizenz Deutschland Namensnennung 2.0 (dl-de/by-2-0) per CausalRivers README; repo code has no license file",
+    "MixBench-TS archive": "anonymous review repo; no explicit license file found; data re-distributed from CausalRivers"
+  },
+  "this_run_downloads": []
+}

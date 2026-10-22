@@ -1,0 +1,41 @@
+{
+  "issue": "kuo1234/time-series-research-discovery#1 (R2-1 / G0)",
+  "frozen_before_results": true,
+  "datasets": {
+    "Bavaria-Donau": {"file": "data/coupled/bavaria_Donau.csv", "role": "primary"},
+    "Bavaria-Iller": {"file": "data/coupled/bavaria_Iller.csv", "role": "supplementary_descriptive_only"}
+  },
+  "graph": "data/rivers_bavaria.p (CausalRivers First_release); label = undirected skeleton of the induced subgraph on the dataset's stations (direct edge = positive)",
+  "preprocessing": {
+    "scaler": "per-channel StandardScaler (ddof=0) fitted on the first int(0.7*N) rows, as in MixBench Dataset_Custom and DUET norm=true; affects only M0 (M1/M2 are invariant to per-channel affine maps)",
+    "lookback_L": 96,
+    "windowing": "non-overlapping, stride = L, start at row 0, trailing partial window dropped; scores use only the window's own rows",
+    "degenerate_channel_rule": "a channel whose raw values are exactly constant in a window is excluded from that window for ALL methods (counted, not filled)",
+    "near_constant_flag": "channel-window with <= 3 distinct raw values: counted and reported, not excluded",
+    "common_support": "per window, only pairs valid for M0, M1(24/12), M2 and M3 are scored; a window needs >=1 positive and >=1 negative valid pair"
+  },
+  "methods": {
+    "M0": {"name": "DUET-style untrained amplitude proxy (A=I)", "score": "1/(||abs(rfft(x_i))-abs(rfft(x_j))||^2 + 1e-10)"},
+    "M1": {"name": "Welch MSC", "nperseg": 24, "noverlap": 12, "window": "hann (periodic)", "detrend": "constant", "aggregation": "equal-weight mean over non-DC bins (12 bins)", "segments_K": 7},
+    "M2": {"name": "lagged cross-correlation baseline", "lags": [1, 12], "score": "max over lags and both directions of |Pearson r| within the window"},
+    "M3": {"name": "random symmetric scores", "seed": 20261022},
+    "sensitivity_only": {
+      "M1_48": {"nperseg": 48, "noverlap": 24, "segments_K": 3},
+      "M0_noDC": "M0 with the DC rfft bin dropped (diagnostic of level vs shape)"
+    }
+  },
+  "metrics": {
+    "primary": "per-window AUROC over all valid off-diagonal undirected pairs",
+    "secondary": ["per-window AUPRC (average precision)", "precision@k with k = #valid positive pairs", "row hit@1 (DUET normalises the mask per row): fraction of nodes whose top-scored partner is a direct neighbour", "Spearman(score, -hop distance) as an indirect-connectivity diagnostic", "consecutive-window Spearman of pair-score vectors (measurement stability)"],
+    "uncertainty": "moving-block bootstrap over the time-ordered window sequence (block = 14 windows ~ 2 weeks, 2000 reps, seed 20261022) for medians and median paired differences; describes temporal variability within ONE graph, not independent graphs; no p-values"
+  },
+  "decision_rules_in_order": {
+    "DATA_BLOCKED": "G0.0 checks fail (source, licence, ID<->node mapping, or metric undefined)",
+    "EVALUATOR_SUSPECT (treated as blocker)": "median per-window AUROC of M3 outside [0.40, 0.60] on either dataset",
+    "G0_MEASUREMENT_UNSTABLE": "on Bavaria-Donau any of: (a) M1 valid pair-window fraction < 0.80; (b) median per-window AUROC of M1 < 0.55; (c) median within-window std of M1 scores across valid pairs < 0.02",
+    "G0_SIGNAL_ONLY": "on Bavaria-Donau ALL of: (a) median paired dAUROC(M1-M0) >= 0.05 and median paired dAUROC(M1-M2) >= 0.05; (b) the block-bootstrap 95% interval of each of these medians excludes 0; (c) median dAUROC > 0 vs both M0 and M2 in >= 3 of 4 contiguous temporal quarters; (d) with M1_48 the median dAUROC is > 0 vs both M0 and M2; (e) median paired dAUPRC > 0 vs both M0 and M2",
+    "G0_NO_COMPELLING_SIGNAL": "otherwise",
+    "Iller": "reported descriptively; it cannot by itself trigger SIGNAL_ONLY; a contradiction is reported as a limitation"
+  },
+  "resources": "CPU only, no training, no GPU, no paid API"
+}
