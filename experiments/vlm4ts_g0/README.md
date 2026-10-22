@@ -18,6 +18,8 @@ train（2048 點）→ normal calibration（1024 點）→ test（4096 點）依
 
 **研究決策：** 最新 review 只要求一份設計判斷；[G0_reframe_decision.md](G0_reframe_decision.md) 建議暫停 VLM4TS 論文主線，明確區分數值候選召回與 VLM 長視野驗證的可能貢獻。本輪沒有 v5 程式、seeds 或新實驗。
 
+**2026-10-23 P0 文獻與設計審查：** [P0_dual_stage_literature_eval_review.md](P0_dual_stage_literature_eval_review.md) 核對近期解釋／多變量競品、分開 H-S 與 H-E，並提出可拒答的證據合約及 8 案例、24 模型呼叫的**未來審批用**評估包。H-S 暫停作為主貢獻，H-E 只保留條件式研究機會；沒有模型呼叫或新實驗。Issue #9 的歷史 `G0_PROTOCOL_INVALID` 維持。
+
 遠端在 repo 根目錄執行的命令（需先備妥固定 SHA 的官方 checkout、`open_clip` 與 SHA 相符的 checkpoint）：
 
 ```bash
