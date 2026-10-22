@@ -12,6 +12,8 @@ train（2048 點）→ normal calibration（1024 點）→ test（4096 點）依
 
 **Review 後的兩條固定 smoke：** 使用者再授權 `ssh kuo` 測試；[repair_smoke_report.md](repair_smoke_report.md) 保存修復協定下的兩個固定條件、原生 intervals、完整逐點官方分數及候選 raw support。這是流程檢驗；當前唯一 verdict 沒有改變。
 
+**最新 owner review 後的 v4 CPU preflight：** [preflight_v4_report.md](preflight_v4_report.md) 保存 36 個預定事件的全段關係／邊際／PSD 檢查，以及支援範圍有效的局部單通道差異。局部混淆仍存在，因此 `G0_PROTOCOL_INVALID` 維持，沒有啟動新 GPU sweep。`protocol_v4.json` 是待審查、**尚未封存供確認性推論**的候選協定。
+
 遠端在 repo 根目錄執行的命令（需先備妥固定 SHA 的官方 checkout、`open_clip` 與 SHA 相符的 checkpoint）：
 
 ```bash
