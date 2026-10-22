@@ -12,6 +12,10 @@
 
 但這些全事件控制**不足以**證明每張 224 點單通道圖像只含關係變化。每個事件均有至少 7 個 raw-image-support 完整落在事件內的候選窗；比較注入前後，第 2 通道的局部 mean 最大絕對變化 `0.4473`、std `0.2203`、PSD 平均值 `84.44`。這些是描述性最大值，未事先定義「無害」門檻，不能事後挑一個數字把局部變化判成無影響。即使邊界排除後，官方單通道 ViT 仍可能看到局部形狀或幅度差。
 
+**證據解讀修正：** `84.44` 是未正規化的 FFT power 差，沒有尺度獨立的效果量意義；有限正常樣本之間也會有非零局部 mean/std/PSD 差。上述局部變化**不等於已證明單通道偵測器能辨識事件**。本輪停止的理由是歸因尚未被驗證，而不是宣稱單通道方法已足夠。未來如要判讀局部變化，應先固定正常對正常的參照變異分布，不能在本批已觀察資料上事後設門檻。
+
+結果檔保留歷史 `valid` 欄以避免破壞既有讀者；新增 `event_invariants_valid=true`、`attribution_identifiability_valid=false`、`confirmatory_run_authorized=false` 與 top-level `gate=G0_PROTOCOL_INVALID`。任何後續自動流程不得以 `valid=true` 解讀成研究協定通過。
+
 **停止決策：** 在目前的注入方式和 v4 候選資料上，純關係歸因不可成立；依 review 的「indispensable control 不能滿足就停 `G0_PROTOCOL_INVALID`」維持原 gate，不執行確認性 GPU sweep。這不是 B0、B2 或 VLM 的負面性能結論。若要再試不同的合成構造，必須另寫全新協定與 seeds，先凍結局部單通道等價性判準，再跑 CPU preflight；不能在這批已看過資料上迭代調到 PASS。
 
 ## 新增的可審查元件與測試

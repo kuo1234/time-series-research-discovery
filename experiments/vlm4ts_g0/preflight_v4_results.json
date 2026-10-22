@@ -21,7 +21,10 @@
         0.16327781447156692,
         0.08426035366945128,
         30.26339483243102
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 401,
@@ -43,7 +46,10 @@
         0.30785688346047424,
         0.10780526736563767,
         49.33387568721038
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 401,
@@ -65,7 +71,10 @@
         0.13898118095923506,
         0.1457759475979712,
         53.204895547256626
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 401,
@@ -87,7 +96,10 @@
         0.11907269383622646,
         0.047962388486961105,
         14.26014646875386
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 401,
@@ -109,7 +121,10 @@
         0.12061265367865948,
         0.06593874481985385,
         22.466217438284318
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 401,
@@ -131,7 +146,10 @@
         0.12637669884894942,
         0.08575990280121648,
         32.447325256118205
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 401,
@@ -153,7 +171,10 @@
         0.21569537272291395,
         0.18298509369985672,
         66.98473689462728
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 401,
@@ -175,7 +196,10 @@
         0.4473393579761158,
         0.12391348580535355,
         41.019440849703386
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 401,
@@ -197,7 +221,10 @@
         0.09962787140144971,
         0.18383429042987964,
         73.55561590776261
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 401,
@@ -219,7 +246,10 @@
         0.12950703815069536,
         0.0775253838761788,
         19.838549511538105
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 401,
@@ -241,7 +271,10 @@
         0.12061547742159165,
         0.056189466954322476,
         20.489826956268416
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 401,
@@ -263,7 +296,10 @@
         0.12578699064169116,
         0.08303349525426007,
         31.79512527979631
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 503,
@@ -285,7 +321,10 @@
         0.2109612338926023,
         0.09941253847967313,
         39.00197261929253
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 503,
@@ -307,7 +346,10 @@
         0.279385304600128,
         0.22028530194377083,
         84.44248727519947
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 503,
@@ -329,7 +371,10 @@
         0.19844145337337266,
         0.0826566728881597,
         35.18973743160939
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 503,
@@ -351,7 +396,10 @@
         0.10015585869573991,
         0.08841058070203012,
         30.979256710233756
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 503,
@@ -373,7 +421,10 @@
         0.1680607655286209,
         0.05961094519373744,
         23.06645546339567
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 503,
@@ -395,7 +446,10 @@
         0.15146552243650208,
         0.04625398510026224,
         22.060703198700907
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 503,
@@ -417,7 +471,10 @@
         0.14675535209324203,
         0.09919797115510687,
         38.724652880022575
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 503,
@@ -439,7 +496,10 @@
         0.22585174795357266,
         0.13314382340424613,
         53.04371796411192
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 503,
@@ -461,7 +521,10 @@
         0.27000639128593273,
         0.07822832368899524,
         42.211706586165235
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 503,
@@ -483,7 +546,10 @@
         0.12046684099142972,
         0.0916684478226546,
         33.017256152638964
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 503,
@@ -505,7 +571,10 @@
         0.13648747894601532,
         0.04952934605531423,
         25.1837340355153
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 503,
@@ -527,7 +596,10 @@
         0.14589814216482605,
         0.052719895443568254,
         16.806554207796296
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 607,
@@ -549,7 +621,10 @@
         0.2534149756280087,
         0.11770233969109656,
         43.91870081869766
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 607,
@@ -571,7 +646,10 @@
         0.1783546718563403,
         0.08238152967033152,
         42.049208340827164
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 607,
@@ -593,7 +671,10 @@
         0.16001657529730112,
         0.1805194609075268,
         65.33032184009362
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 607,
@@ -615,7 +696,10 @@
         0.147576387204934,
         0.04956785773527994,
         22.06605716110886
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 607,
@@ -637,7 +721,10 @@
         0.10731272640282849,
         0.0999657526012101,
         31.086389172182635
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 607,
@@ -659,7 +746,10 @@
         0.16401700129380478,
         0.05188114350732853,
         22.09377774461825
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 607,
@@ -681,7 +771,10 @@
         0.2640599992144832,
         0.08095205085934043,
         34.89976693161867
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 607,
@@ -703,7 +796,10 @@
         0.27790232797411457,
         0.059494710975944054,
         34.81389999334618
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 607,
@@ -725,7 +821,10 @@
         0.21270461645481886,
         0.12112227278515508,
         45.561798284905734
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 607,
@@ -747,7 +846,10 @@
         0.16153407060192423,
         0.05679457046441139,
         25.189177711576065
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 607,
@@ -769,7 +871,10 @@
         0.10989709585361818,
         0.09157637811158004,
         28.975117158106997
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     },
     {
       "seed": 607,
@@ -791,7 +896,13 @@
         0.1440921465772251,
         0.056713173379955406,
         22.584754668615687
-      ]
+      ],
+      "event_invariants_valid": true,
+      "attribution_identifiability_valid": false,
+      "confirmatory_run_authorized": false
     }
-  ]
+  ],
+  "attribution_identifiability_valid": false,
+  "confirmatory_run_authorized": false,
+  "gate": "G0_PROTOCOL_INVALID"
 }

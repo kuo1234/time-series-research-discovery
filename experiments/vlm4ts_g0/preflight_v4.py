@@ -84,9 +84,13 @@ def run_preflight(cfg):
                 for index in range(len(cfg['relation_event_starts'])):
                     try:
                         _,evidence=inject_relation(cfg,case,index)
-                        rows.append({**case,'event_index':index,'valid':True,**evidence})
+                        rows.append({**case,'event_index':index,'event_invariants_valid':True,
+                            'attribution_identifiability_valid':False,
+                            'confirmatory_run_authorized':False,**evidence})
                     except ValueError as error:
-                        rows.append({**case,'event_index':index,'valid':False,'error':str(error)})
+                        rows.append({**case,'event_index':index,'event_invariants_valid':False,
+                            'attribution_identifiability_valid':False,
+                            'confirmatory_run_authorized':False,'error':str(error)})
     return rows
 
 
@@ -96,5 +100,7 @@ if __name__=='__main__':
     args=parser.parse_args()
     cfg=json.loads(Path(args.protocol).read_text(encoding='utf-8'))
     rows=run_preflight(cfg)
-    Path(args.out).write_text(json.dumps({'protocol_id':cfg['protocol_id'],'events':rows},indent=2),encoding='utf-8')
-    if not all(r['valid'] for r in rows): raise SystemExit('PROTOCOL_INVALID: see event evidence')
+    Path(args.out).write_text(json.dumps({'protocol_id':cfg['protocol_id'],
+        'attribution_identifiability_valid':False,'confirmatory_run_authorized':False,
+        'gate':'G0_PROTOCOL_INVALID','events':rows},indent=2),encoding='utf-8')
+    if not all(r['event_invariants_valid'] for r in rows): raise SystemExit('PROTOCOL_INVALID: see event evidence')
