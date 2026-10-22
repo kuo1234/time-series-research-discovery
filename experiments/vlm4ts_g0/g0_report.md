@@ -1,5 +1,7 @@
 # VLM4TS G0：`G0_ORIGINAL_SCREENING_BLOCKED`
 
+> 歷史版本：此頁記錄取得遠端測試授權**之前**的資源 gate。使用者授權 `ssh kuo` 後，官方第一階段已執行；當前唯一 gate 與新增證據請見 [official_g0_report.md](official_g0_report.md)：`G0_PROTOCOL_INVALID`。本頁的 blocked 狀態不可再作當前結論。
+
 依 [Issue #9](https://github.com/kuo1234/time-series-research-discovery/issues/9) 執行。唯一 gate verdict 是 **`G0_ORIGINAL_SCREENING_BLOCKED`**：固定於官方 SHA `8ab8c16414eb2c1a861dfc3e76f458180035a879` 的 ViT4TS 程式要求 `open_clip` 載入 `ViT-B-16`、`pretrained="openai"`；該公開權重 HTTP HEAD 顯示 350,837,078 bytes（約 334.5 MiB）。本 issue 限定零大型下載，工作環境也未裝 `open_clip`，故**沒有 B0 官方候選**。來源與其他實作 caveat 見 [official_screening_audit.md](official_screening_audit.md)。這是資源門檻的停止判定，不是原 ViT4TS 偵測能力的負面結果。
 
 ## 已完成的數值 proxy（探索性）

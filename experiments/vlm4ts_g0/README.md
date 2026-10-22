@@ -8,6 +8,19 @@ train（2048 點）→ normal calibration（1024 點）→ test（4096 點）依
 
 若官方預訓練權重需大型下載或環境不可用，唯一 verdict 先按 `G0_ORIGINAL_SCREENING_BLOCKED`，proxy 數字只作可重現 feasibility，不能解讀為原版 screening miss 或論文改良成效。[g0_report.md](g0_report.md) 記錄結果與限制。
 
+**2026-10-22 遠端補測：** 使用者另行授權 `ssh kuo` 取得權重並測試。官方 ViT4TS 第一階段已產生連續分數；[official_g0_report.md](official_g0_report.md) 是目前 verdict，為 `G0_PROTOCOL_INVALID`。原先的 [g0_report.md](g0_report.md) 僅保留補測前的歷史狀態。補測協定、可重現腳本與原始輸出分別在 [protocol_official.json](protocol_official.json)、[run_official_g0.py](run_official_g0.py) 與 `official-results/`。
+
+遠端在 repo 根目錄執行的命令（需先備妥固定 SHA 的官方 checkout、`open_clip` 與 SHA 相符的 checkpoint）：
+
+```bash
+python experiments/vlm4ts_g0/run_official_g0.py \
+  --official-root /home/p76141495/codex-research/vlm4ts-g0-20261022/official \
+  --protocol experiments/vlm4ts_g0/protocol_official.json \
+  --out /home/p76141495/codex-research/vlm4ts-g0-20261022/official-results \
+  --device cuda \
+  --checkpoint-path /home/p76141495/.cache/clip/ViT-B-16.pt
+```
+
 在已安裝 NumPy 的環境執行：
 
 ```powershell
