@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidateSet('prepare','audit')][string]$Phase)
+param([Parameter(Mandatory=$true)][ValidateSet('prepare','audit','summary')][string]$Phase)
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
 $dir=Join-Path $root 'experiments/swat_p1c'
@@ -14,7 +14,8 @@ $env:CUDA_VISIBLE_DEVICES=''
 $env:OPENBLAS_NUM_THREADS='1'
 $env:OMP_NUM_THREADS='1'
 $clock=[Diagnostics.Stopwatch]::StartNew()
-$p=Start-Process 'C:/Python314/python.exe' -ArgumentList @('-m','tools.swat_p1c',$Phase) -WorkingDirectory $root -WindowStyle Hidden -PassThru -RedirectStandardOutput "$prefix.stdout.txt" -RedirectStandardError "$prefix.stderr.txt"
+$arguments=if($Phase -eq 'summary'){@('-m','tools.swat_p1c_summary')}else{@('-m','tools.swat_p1c',$Phase)}
+$p=Start-Process 'C:/Python314/python.exe' -ArgumentList $arguments -WorkingDirectory $root -WindowStyle Hidden -PassThru -RedirectStandardOutput "$prefix.stdout.txt" -RedirectStandardError "$prefix.stderr.txt"
 $peak=0L;$diskPeak=0L;$reason=$null;$ticks=0
 while(-not $p.HasExited){
     $p.Refresh();$peak=[Math]::Max($peak,$p.PeakWorkingSet64)

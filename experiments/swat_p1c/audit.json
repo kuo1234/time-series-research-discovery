@@ -1,0 +1,21 @@
+{
+  "attack_label_token_counts": {
+    "A ttack": 37,
+    "Attack": 54584,
+    "Normal": 395298
+  },
+  "coverage": "NOT_OBSERVABLE_INVALID_LABEL_TOKENS",
+  "defects": [
+    "Unknown label tokens; no post-hoc repair"
+  ],
+  "diagnostic_images": 0,
+  "manifest_sha256": "14feb3478ee6c3327725a8b1c75c1e3e803a669b5d5b1969ffea6b1899be39fc",
+  "model_calls": 0,
+  "new_network_bytes": 0,
+  "official_parity": "UNVERIFIED",
+  "status": "P1C_DATA_PREFLIGHT_BLOCKED",
+  "training_calls": 0,
+  "unknown_label_tokens": {
+    "A ttack": 37
+  }
+}

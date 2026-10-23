@@ -1,0 +1,78 @@
+{
+  "attack_all_contiguous_grid_windows": 8027,
+  "attack_distortion": {
+    "abs_z_gt2_fraction": [
+      0.0,
+      0.0
+    ],
+    "abs_z_gt4_fraction": [
+      0.0,
+      0.0
+    ],
+    "adjacent_distinct_raw_same_pixel_fraction_112": [
+      0.374666050258047,
+      0.8686938508794936
+    ],
+    "derivative_median": [
+      0.3360213825845134,
+      0.003672726303070151
+    ],
+    "derivative_min": [
+      0.2829659311342065,
+      0.0007926154452382438
+    ],
+    "distinct_raw_values": [
+      2788,
+      9843
+    ],
+    "endpoint_pixel_fraction_112": [
+      0.0,
+      0.0
+    ],
+    "missing_counts": [
+      0,
+      0
+    ],
+    "not_a_lossless_transform": true,
+    "outside_fit_q01_q99_fraction": [
+      0.011475398905136257,
+      0.02378428117061071
+    ],
+    "quantized_112px_unique_bins": [
+      87,
+      100
+    ],
+    "quantized_224px_unique_bins": [
+      173,
+      199
+    ],
+    "rows": 449919,
+    "saturation_abs_y_gt_0_99_fraction": [
+      0.0,
+      0.0
+    ]
+  },
+  "attack_saturation_stop": false,
+  "block_full_window_counts": [
+    2005,
+    2005,
+    2000,
+    2005
+  ],
+  "events_and_normal_affected_time_denominators": "NOT_OBSERVABLE_INVALID_LABEL_TOKENS",
+  "images_generated": 0,
+  "labels_read": false,
+  "manifest_sha256": "14feb3478ee6c3327725a8b1c75c1e3e803a669b5d5b1969ffea6b1899be39fc",
+  "model_calls": 0,
+  "normal_all_contiguous_grid_windows": 8836,
+  "prelabel_seal_verified": true,
+  "sampled_support_union_points": 21504,
+  "sampled_window_counts": [
+    24,
+    24,
+    24,
+    24
+  ],
+  "status_upgrade": false,
+  "unscored_fraction": 0.9522047301847666
+}

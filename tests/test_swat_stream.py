@@ -5,7 +5,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 import numpy as np
-from tools.swat_stream import parse_workbook, normalize_labels
+from tools.swat_stream import parse_workbook, normalize_labels,_timestamp
 
 
 TAGS = ['FIT101','LIT101','MV101','P101','P102','AIT201','AIT202','AIT203','FIT201','MV201','P201','P202','P203','P204','P205','P206','DPIT301','FIT301','LIT301','MV301','MV302','MV303','MV304','P301','P302','AIT401','AIT402','FIT401','LIT401','P401','P402','P403','P404','UV401','AIT501','AIT502','AIT503','AIT504','FIT501','FIT502','FIT503','FIT504','P501','P502','PIT501','PIT502','PIT503','FIT601','P601','P602','P603']
@@ -36,6 +36,12 @@ def workbook(path, label='unsupported-token', shared_timestamp=False, shared_num
 
 
 class StreamParserTests(unittest.TestCase):
+    def test_modern_excel_epochs_and_explicit_iso_datetime(self):
+        expected=1580515200
+        self.assertEqual(_timestamp('43862','n',False),expected)
+        self.assertEqual(_timestamp('42400','n',True),expected)
+        self.assertEqual(_timestamp('2020-02-01T00:00:00','d',False),expected)
+
     def test_sparse_values_and_unresolved_label_reference(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / 'sample.xlsx'; workbook(p)
