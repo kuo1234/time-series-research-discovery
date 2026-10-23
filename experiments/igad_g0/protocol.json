@@ -1,0 +1,26 @@
+{
+  "protocol_id": "igad-g0-v1-frozen-before-run",
+  "seeds": [11, 23, 37],
+  "mechanisms": ["synchronous", "lagged"],
+  "couplings": [0.3, 0.8],
+  "channels": 3,
+  "length": 128,
+  "train_windows": 256,
+  "diagnostic_windows": 128,
+  "batch_size": 64,
+  "batches_per_condition": 4,
+  "samples_per_batch": 32,
+  "lag": 4,
+  "ar_phi": 0.6,
+  "covariance_shrinkage": 0.2,
+  "ridge_relative": 1e-6,
+  "max_lag": 8,
+  "methods": ["M0_independent", "M1_channel_block", "M2_cross_channel", "M3_shared_phase"],
+  "decision_rules": {
+    "numeric_unstable": "Any nonfinite output, material negative covariance eigenvalue, or unresolved factorization failure makes the affected comparison inconclusive.",
+    "distinct_mechanism": "At coupling 0.8, for at least 5 of 6 seed x mechanism comparisons, M2 joint discrepancy (equal-weight normalized coherence and lag-vector discrepancy) must be at least 10% below both M0 and M1, with each component moving in the same direction. Report energy, PSD and diversity, and do not call unequal-energy comparisons causal. This is a diagnostic threshold, not a detector result.",
+    "standard_surrogate_sufficient": "If M3 matches or improves M2 dependence diagnostics without a demonstrable distinct IGAD-specific perturbation role, stop the new-method claim and report G0_STANDARD_SURROGATE_SUFFICIENT.",
+    "no_distinct_mechanism": "If the distinct-mechanism rule fails after valid controls, report G0_NO_DISTINCT_MECHANISM; do not tune thresholds post hoc.",
+    "mechanism_only": "Only if valid M2 differences survive energy, Re/Im, FFT projection and M3 controls; does not authorize G1."
+  }
+}
