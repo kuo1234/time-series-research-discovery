@@ -1,0 +1,43 @@
+# A1 one-shot HAI pilot — sealed before test labels or GPU features
+
+Owner authorization: latest chat instruction explicitly authorizes autonomous validation design and one selected route's GPU experiment on SSH `kuo`, after #16/#17/#18 low-cost reviews. Those reviews are complete (19 synthetic tests pass). Select A: `A_DATA_AND_NOVELTY_RESEARCHABLE`; B remains `B_DATA_OR_BUDGET_BLOCKED`, C remains `C_RELATION_DATA_OR_NEGATIVES_INVALID`. Their review-only restrictions describe their own phase, not this newly authorized phase. No historical SWaT/PR #11/#14 results are changed.
+
+## Question and source limits
+
+Does the frozen single-image paired-reference column score improve causal-endpoint general-attack event recall over global pooling, independent references, shuffled pairing, numeric controls, and two-encode controls under the same pre-test calibration rule? This is a falsification pilot, not proof of novelty or a publishable cross-dataset result.
+
+HAI official revision `2a814cebc9a66b06c9e5cd545e2d72e65d383737`, train1/test2 of 22.04. See acquisition.json and manifest.json for complete hashes, file lengths, timestamps and exact starts. Train1: 93,601 rows, all Attack=0, 2021-07-11 to 12. Test2: 82,800 rows, 2021-07-13 to 14. Both have exact one-second cadence and finite selected channels. The test Attack column has not been read at sealing. No raw file will be committed/redistributed.
+
+P1_FT03 is measured return-water flow; P1_PIT01 is heat-exchanger outlet pressure. Both are P1 boiler tags; **no direct edge, causal relation or relation-only anomaly GT is established**. The choice is fixed without test outcomes. Use actual CSV Attack runs for general-attack events, not undocumented planned-timetable boundary conventions. All events, including attacks outside this pair, remain in the denominator; pair-target analysis, if any, is descriptive only. README prose/manual license CC BY-SA 4.0 conflicts with embedded CC BY 4.0 metadata; avoid raw redistribution.
+
+## Frozen fit, references and calibration
+
+224-second windows. First 64 disjoint train windows define numeric fit/scaling. 32 references are the uniform subset of these 64 listed in manifest. Next 32 disjoint windows are diagnostics only. Next 300 disjoint train windows are calibration only. Fit/render center is median of the first 14,336 rows and half_width is q95-q05, with no test normalization. Unused normal suffix stays unused. Complete test2 uses starts 0,56,... while a full window fits (1,475 windows). Raw test values are available only for applying this sealed transformation; labels are deferred until scores are complete.
+
+For **every** scorer, threshold is sorted calibration[285] (286th of 300), strict `score > threshold`, nominal 5% window tail. This does not establish independence/exchangeability or an operational FAR guarantee. One normal episode and one test episode cannot support between-episode uncertainty or a 1% false-alarm claim.
+
+## Fixed arms and controls
+
+- J-joint: inherited 224x224, two stacked 112px panels, white background, one-pixel dark line, tanh fit scaling; RGB float32/255 only. Shared 14-column paired-reference nearest normal score A1; independent references A-ind; shape-only unpositioned marginal; reference bottom panel shifted by 1 row cyclically (donor permutation); reference bottom panel shifted 7 columns cyclically (time shift). Query stays intact; each control uses the same transformed reference bank for its own calibration/test.
+- A0: same joint tokens, each panel globally pooled, same paired-reference nearest score. Patch-column control: normalized unpooled joint patch tokens, same-column nearest reference row/patch within each panel, then mean; no shared-reference constraint.
+- I-half: two independent images preserving channel's 112px position and blanking other panel, own channel column pooling, shared paired reference score. I-full: two full-height images, 14 row means per column/channel, shared paired reference score.
+- ViT4TS native **score-core control**: I-full tokens; official post-encoder 3x3/2x2 multiscale pooling, coordinate lower-median normal memory, universal patch matching, harmonic aggregation, 14x14 map, bilinear224 upsampling/top25% rows per column, mean columns/channels for a window decision. This includes original native patch/multiscale scoring, not merely A0. It is an **adaptation**, not an end-to-end reproduction: matched PIL renderer/train-only bank and calibration replace official matplotlib preprocessing/test-built memory/test-derived thresholds, and offline overlapping future-window stitching is omitted for causal decisions. No claim of outperforming published ViT4TS is allowed from this control.
+- Numeric AR1 and ARX: OLS on fit rows only; predict each channel from constant and previous own value (AR1), or constant and previous two channel values (ARX); window mean absolute residual divided by fit residual standard deviation, average channels. No lag search or outcome-driven model choice. Raw numeric nearest paired 14-bin mean window (fit-standardized, mean squared distance), to test whether a visual mechanism is needed at all.
+
+The same starts, reference IDs, calibration supports and strict threshold apply across arms. Diagnostics are logged, not used to tune. No head training, LoRA, pair selection, threshold search, ensembling or second attempt to rescue a failure.
+
+## Endpoint evaluation, uncertainty and terminal rule
+
+A prediction is available at sample `start+223`. A hit counts only when that decision timestamp lies within a contiguous Attack=1 event. A window overlapping an event but deciding after its end is not a hit. No point adjustment or future interpolation. Delay is first qualifying decision minus event onset; missed delay is null. Report every event's hits/delays.
+
+Report event recall; descriptive paired event-bootstrap recall contrasts (seed20261024, 2,000 resamples; not an independent-episode CI); normal alarm decision fraction; normal alarm decisions/hour and merged adjacent alarm episodes/hour. Normal opportunity exposure = number of fully normal test windows times 56/3600 hours; explicitly exclude attack-overlap windows. Full 23h duration, excluded exposure and leading/trailing coverage are disclosed. Episode-level uncertainty is unavailable (one episode). Threshold-only operational success is not inferred from ranking. No best-test-threshold F1.
+
+Advance only if A1 detects **at least two more events** than each of A0, A-ind, shuffled-reference, seven-column-shift, both numeric AR controls and raw NN, with at most **4 normal alarm episodes/hour** and no greater normal alarm-episode rate than those controls. It must be no worse in recall than I-half/I-full/native score core. Any failed condition gives `A_PILOT_STOP_NO_UNIQUE_RELATION_GAIN`. Positive would be `A_PILOT_LIMITED_SIGNAL_REPLICATION_REQUIRED`, never a paper-ready claim. Data/count/loader failures give `A_PILOT_INVALID`; preserve partial accounting and stop, no automatic retry.
+
+## Hard execution budget and provenance
+
+One GPU acquisition on `kuo`, isolated new directory. Frozen cached checkpoint SHA256 `5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f`; verified TorchScript loader, actual GELU, no checkpoint download/activation substitution. Float32 eval, no gradients, batch20. Per window 1 joint + 2 I-half + 2 I-full encodings. Encode only 32 references+32 diagnostics+300 calibration+1,475 test =1,839 windows: **9,201 image equivalents including six warmups**, cap12,000, cap20min acquisition time. Charge failed forward attempts before execution, no batching fallback. Rotate layout order per ten-window chunk. Cost claims are image counts; wall times are one-run observations, not robust speedup estimates. Native/column/marginal controls reuse cached features offline; CPU analyses may finish after GPU cap.
+
+Commit this protocol, data manifest and tested runner before first forward; retain commit and SHA on remote. Persist write-ahead ledger, software/checkpoint/runtime identity, per-layout stage timings and memory. Features/raw data stay ignored; commit derived scores, event metrics, source audit, terminal and limitations. No modification to old experiment directories.
+
+Primary sources: [HAI pinned README](https://github.com/icsdataset/hai/blob/2a814cebc9a66b06c9e5cd545e2d72e65d383737/README.md), [technical manual](https://github.com/icsdataset/hai/blob/2a814cebc9a66b06c9e5cd545e2d72e65d383737/hai_dataset_technical_details.pdf), [official native score code](https://github.com/ZLHe0/VLM4TS/tree/8ab8c16414eb2c1a861dfc3e76f458180035a879/src/models). Detailed literature audit is in REVIEW.md.
