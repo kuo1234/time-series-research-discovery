@@ -1,0 +1,196 @@
+{
+  "verification_version": 1,
+  "protocol": "research/proposal_a_time_aligned_relation/PILOT_PROTOCOL.md",
+  "source_data": {
+    "path": "experiments/routes_review/private/test2.csv",
+    "rows": 82800,
+    "sha256": "b2ba5d6665deee1c86870a3970417b51a3e640a2cc18b9f8de2d6d8a21979923",
+    "matches_manifest": true,
+    "timestamps_monotonic_one_second": true,
+    "first_timestamp": "2021-07-13T16:00:01",
+    "last_timestamp": "2021-07-14T15:00:00"
+  },
+  "manifest_binding": {
+    "runtime_manifest_sha256": "2c794ab71727b92a93e5095eff4d1d1b8b1b7eb757be535c42e68f96de8f12c3",
+    "working_manifest_sha256": "2c794ab71727b92a93e5095eff4d1d1b8b1b7eb757be535c42e68f96de8f12c3",
+    "git_blob_manifest_sha256": "2c794ab71727b92a93e5095eff4d1d1b8b1b7eb757be535c42e68f96de8f12c3",
+    "all_match": true
+  },
+  "scores": {
+    "rows": 1839,
+    "calibration": 300,
+    "test_windows": 1475,
+    "starts_match_frozen_window_grid": true,
+    "recomputed_arms": 13,
+    "recomputed_metrics_match_metrics_json": true
+  },
+  "coverage": {
+    "attack_events": 17,
+    "all_events_within_source_time_range": true,
+    "events": [
+      {
+        "start_index": 2283,
+        "end_index_inclusive": 2540,
+        "start_timestamp": "2021-07-13T16:38:04",
+        "end_timestamp": "2021-07-13T16:42:21",
+        "decision_covered": true
+      },
+      {
+        "start_index": 4862,
+        "end_index_inclusive": 4927,
+        "start_timestamp": "2021-07-13T17:21:03",
+        "end_timestamp": "2021-07-13T17:22:08",
+        "decision_covered": true
+      },
+      {
+        "start_index": 7983,
+        "end_index_inclusive": 8028,
+        "start_timestamp": "2021-07-13T18:13:04",
+        "end_timestamp": "2021-07-13T18:13:49",
+        "decision_covered": true
+      },
+      {
+        "start_index": 16085,
+        "end_index_inclusive": 16333,
+        "start_timestamp": "2021-07-13T20:28:06",
+        "end_timestamp": "2021-07-13T20:32:14",
+        "decision_covered": true
+      },
+      {
+        "start_index": 18606,
+        "end_index_inclusive": 18661,
+        "start_timestamp": "2021-07-13T21:10:07",
+        "end_timestamp": "2021-07-13T21:11:02",
+        "decision_covered": true
+      },
+      {
+        "start_index": 21486,
+        "end_index_inclusive": 21662,
+        "start_timestamp": "2021-07-13T21:58:07",
+        "end_timestamp": "2021-07-13T22:01:03",
+        "decision_covered": true
+      },
+      {
+        "start_index": 27613,
+        "end_index_inclusive": 27897,
+        "start_timestamp": "2021-07-13T23:40:14",
+        "end_timestamp": "2021-07-13T23:44:58",
+        "decision_covered": true
+      },
+      {
+        "start_index": 33307,
+        "end_index_inclusive": 33459,
+        "start_timestamp": "2021-07-14T01:15:08",
+        "end_timestamp": "2021-07-14T01:17:40",
+        "decision_covered": true
+      },
+      {
+        "start_index": 34806,
+        "end_index_inclusive": 34968,
+        "start_timestamp": "2021-07-14T01:40:07",
+        "end_timestamp": "2021-07-14T01:42:49",
+        "decision_covered": true
+      },
+      {
+        "start_index": 41006,
+        "end_index_inclusive": 41103,
+        "start_timestamp": "2021-07-14T03:23:27",
+        "end_timestamp": "2021-07-14T03:25:04",
+        "decision_covered": true
+      },
+      {
+        "start_index": 55274,
+        "end_index_inclusive": 55425,
+        "start_timestamp": "2021-07-14T07:21:15",
+        "end_timestamp": "2021-07-14T07:23:46",
+        "decision_covered": true
+      },
+      {
+        "start_index": 58271,
+        "end_index_inclusive": 58326,
+        "start_timestamp": "2021-07-14T08:11:12",
+        "end_timestamp": "2021-07-14T08:12:07",
+        "decision_covered": true
+      },
+      {
+        "start_index": 66914,
+        "end_index_inclusive": 66994,
+        "start_timestamp": "2021-07-14T10:35:15",
+        "end_timestamp": "2021-07-14T10:36:35",
+        "decision_covered": true
+      },
+      {
+        "start_index": 69796,
+        "end_index_inclusive": 70409,
+        "start_timestamp": "2021-07-14T11:23:17",
+        "end_timestamp": "2021-07-14T11:33:30",
+        "decision_covered": true
+      },
+      {
+        "start_index": 73032,
+        "end_index_inclusive": 73200,
+        "start_timestamp": "2021-07-14T12:17:13",
+        "end_timestamp": "2021-07-14T12:20:01",
+        "decision_covered": true
+      },
+      {
+        "start_index": 78734,
+        "end_index_inclusive": 78892,
+        "start_timestamp": "2021-07-14T13:52:15",
+        "end_timestamp": "2021-07-14T13:54:53",
+        "decision_covered": true
+      },
+      {
+        "start_index": 81062,
+        "end_index_inclusive": 81160,
+        "start_timestamp": "2021-07-14T14:31:03",
+        "end_timestamp": "2021-07-14T14:32:41",
+        "decision_covered": true
+      }
+    ],
+    "first_decision_endpoint_index": 223,
+    "last_decision_endpoint_index": 82767,
+    "leading_samples_before_first_decision": 223,
+    "trailing_samples_after_last_decision": 32,
+    "full_test_seconds": 82800
+  },
+  "encode_ledger": {
+    "attempts": 555,
+    "all_success": true,
+    "unique_forward_invocations": 555,
+    "image_equivalents": 9201,
+    "cap": 12000
+  },
+  "terminal_recomputed": "A_PILOT_STOP_NO_UNIQUE_RELATION_GAIN",
+  "terminal_conditions_recomputed": {
+    "A0": false,
+    "A_ind": false,
+    "A_donor": false,
+    "A_shift7": false,
+    "AR1": false,
+    "ARX": false,
+    "raw_NN": false,
+    "I_half": false,
+    "I_full": true,
+    "native_core": true,
+    "alarm_rate_cap": true
+  },
+  "event_hits_recomputed": {
+    "AR1": 7,
+    "ARX": 7,
+    "raw_NN": 2,
+    "A1": 5,
+    "A_ind": 5,
+    "A_shape": 4,
+    "A_donor": 6,
+    "A_shift7": 4,
+    "A0": 0,
+    "patch_column": 7,
+    "I_half": 7,
+    "I_full": 4,
+    "native_core": 5
+  },
+  "historical_experiment_paths_changed_vs_origin_main": [],
+  "targeted_test_command": "python -m pytest tests/test_route_a_alarm_metrics.py tests/test_route_a_columns.py tests/test_route_a_native.py tests/test_route_b_gate.py tests/test_route_c_sampling.py -q",
+  "targeted_test_result": "39 passed"
+}

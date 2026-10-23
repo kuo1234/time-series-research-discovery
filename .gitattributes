@@ -25,3 +25,8 @@ tools/swat_p2_attempt2_vision.py -text whitespace=cr-at-eol
 tools/swat_p2_attempt2_run.py -text whitespace=cr-at-eol
 tools/run_swat_p2_attempt2_remote.sh -text
 experiments/swat_p2_attempt2/*.json -text whitespace=cr-at-eol
+# Route A execution evidence is bound to the sealed byte hashes.
+experiments/routes_review/*.json -text whitespace=cr-at-eol
+experiments/routes_review/scores.csv -text whitespace=cr-at-eol
+tools/route_a_*.py -text whitespace=cr-at-eol
+research/proposal_a_time_aligned_relation/PILOT_PROTOCOL.md -text whitespace=cr-at-eol

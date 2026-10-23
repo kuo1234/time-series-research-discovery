@@ -1,0 +1,83 @@
+{
+  "scope": "post-primary descriptive endpoint-window ranking; overlapping windows and event-length weighting; not used for selection or terminal",
+  "arms": {
+    "AR1": {
+      "AUROC": 0.6488336915850649,
+      "AP": 0.19304501348536524,
+      "positive_cases": 53,
+      "normal_cases": 1422
+    },
+    "ARX": {
+      "AUROC": 0.6405806331767641,
+      "AP": 0.19152322199360236,
+      "positive_cases": 53,
+      "normal_cases": 1422
+    },
+    "raw_NN": {
+      "AUROC": 0.4923572963935992,
+      "AP": 0.11314674362713105,
+      "positive_cases": 53,
+      "normal_cases": 1422
+    },
+    "A1": {
+      "AUROC": 0.6016373430990102,
+      "AP": 0.10226976550888876,
+      "positive_cases": 53,
+      "normal_cases": 1422
+    },
+    "A_ind": {
+      "AUROC": 0.6020619377438102,
+      "AP": 0.09118389521893469,
+      "positive_cases": 53,
+      "normal_cases": 1422
+    },
+    "A_shape": {
+      "AUROC": 0.5980017514529098,
+      "AP": 0.06598044772644329,
+      "positive_cases": 53,
+      "normal_cases": 1422
+    },
+    "A_donor": {
+      "AUROC": 0.6116418544171112,
+      "AP": 0.09552739161328774,
+      "positive_cases": 53,
+      "normal_cases": 1422
+    },
+    "A_shift7": {
+      "AUROC": 0.5968075790144097,
+      "AP": 0.06594130038181356,
+      "positive_cases": 53,
+      "normal_cases": 1422
+    },
+    "A0": {
+      "AUROC": 0.5433749966828544,
+      "AP": 0.042277606305997945,
+      "positive_cases": 53,
+      "normal_cases": 1422
+    },
+    "patch_column": {
+      "AUROC": 0.6231191784093623,
+      "AP": 0.15628377277834735,
+      "positive_cases": 53,
+      "normal_cases": 1422
+    },
+    "I_half": {
+      "AUROC": 0.5941936682323594,
+      "AP": 0.16746300864262534,
+      "positive_cases": 53,
+      "normal_cases": 1422
+    },
+    "I_full": {
+      "AUROC": 0.5949234402781095,
+      "AP": 0.18563442691015183,
+      "positive_cases": 53,
+      "normal_cases": 1422
+    },
+    "native_core": {
+      "AUROC": 0.569049704110607,
+      "AP": 0.11699950259243695,
+      "positive_cases": 53,
+      "normal_cases": 1422
+    }
+  }
+}
