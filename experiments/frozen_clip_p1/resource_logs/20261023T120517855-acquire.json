@@ -1,0 +1,19 @@
+{
+  "phase": "acquire",
+  "started_utc": "20261023T120517855",
+  "wall_seconds": 3.4965387,
+  "cumulative_wall_seconds": 3.4965387,
+  "peak_working_set_bytes": 75264000,
+  "rss_limit_bytes": 2147483648,
+  "wall_limit_seconds": 1800,
+  "exit_code": 0,
+  "stopped": null,
+  "polling_interval_ms": 100,
+  "command_arguments": [
+    "tools/p1_preflight.py",
+    "acquire",
+    "--out",
+    "C:\\Users\\kuo\\.codex\\worktrees\\issue13-p0-review\\time-series-research-discovery\\experiments\\frozen_clip_p1\\run"
+  ],
+  "python": "C:/Python314/python.exe"
+}

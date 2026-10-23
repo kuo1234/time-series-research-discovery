@@ -1,0 +1,25 @@
+{
+  "cpu_only": true,
+  "download_cap_bytes": 26214400,
+  "files": {
+    "test": {
+      "attempts": 1,
+      "bytes": 9739818,
+      "git_blob_sha1": "0c48ff71d3d72128731b7045f49a33d9383a969e",
+      "sha256": "bdb801d8d52ce6b0c4a20c310edf31b5cee9bc82eb84fb38e7d4a19309b16ddb",
+      "url": "https://raw.githubusercontent.com/NetManAIOps/OmniAnomaly/7fb0e0acf89ea49908896bcc9f9e80fcfff6baf4/ServerMachineDataset/test/machine-1-1.txt"
+    },
+    "train": {
+      "attempts": 1,
+      "bytes": 9739818,
+      "git_blob_sha1": "01303e82d3033210d1bfd6272199fc42f2cf82d1",
+      "sha256": "ecebd2933ccdc1126e2abbfb538762dbde16410cebc77257a7b96e1e1fbcf753",
+      "url": "https://raw.githubusercontent.com/NetManAIOps/OmniAnomaly/7fb0e0acf89ea49908896bcc9f9e80fcfff6baf4/ServerMachineDataset/train/machine-1-1.txt"
+    }
+  },
+  "machine": "machine-1-1",
+  "model_calls": 0,
+  "revision": "7fb0e0acf89ea49908896bcc9f9e80fcfff6baf4",
+  "streamed_bytes_including_retries": 19479636,
+  "training_calls": 0
+}
