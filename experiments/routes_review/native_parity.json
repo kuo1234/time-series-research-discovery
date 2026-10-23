@@ -1,0 +1,66 @@
+{
+  "status": "FAIL",
+  "upstream": {
+    "repository": "ZLHe0/VLM4TS",
+    "commit": "8ab8c16414eb2c1a861dfc3e76f458180035a879",
+    "source_sha256": {
+      "src/models/clip_vision.py": "0300f45766fc9d319da5c2960175c87195265735986a50e5136b4c7f1fe1d4fb",
+      "src/models/model_utils.py": "ea12c8d5a7d38a561ed48c1dba9bf3022e84455ec45ec59f532c81a120ac1f69",
+      "src/models/vit4ts.py": "c4d4d98532991749e919cff2c199fa73c16bceea9b8770f4d1b43d62d5867a11"
+    }
+  },
+  "tool_sha256": {
+    "route_a_native.py": "c54dd22e166db8047bc1a70d643fd5849e8db404534742083ae2c78283479818",
+    "route_a_native_parity.py": "c528f3edc5757b9f3046f5e85e538b2012429361bbc221348e7f13f5b44d7b53"
+  },
+  "execution": {
+    "device": "cpu",
+    "model_created": false,
+    "seed": 20261024,
+    "references": 32,
+    "queries": 2,
+    "descriptor_dim": 8,
+    "numpy": "1.26.4",
+    "torch": "2.13.0+cu130",
+    "tolerance": 1e-10
+  },
+  "comparisons": {
+    "native_14x14_map_max_abs_error_by_query": [
+      0.029717474676120532,
+      0.02355232711005134
+    ],
+    "upsample_and_top56_224_vector_max_abs_error_by_query": [
+      0.00014873247823740665,
+      4.163336342344337e-17
+    ],
+    "intermediate_max_abs_error_by_query": {
+      "large_pool": [
+        0.0,
+        0.0
+      ],
+      "mid_pool": [
+        0.0,
+        0.0
+      ],
+      "patch_score": [
+        1.6653345369377348e-16,
+        1.6653345369377348e-16
+      ],
+      "large_map": [
+        NaN,
+        NaN
+      ],
+      "mid_map": [
+        NaN,
+        NaN
+      ]
+    },
+    "source_functions": [
+      "multi_scale_aggregation",
+      "compute_patch_dissimilarity",
+      "harmonic_aggregation",
+      "torch.nn.functional.interpolate",
+      "aggregate_anomaly_map"
+    ]
+  }
+}
