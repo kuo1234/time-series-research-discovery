@@ -1,5 +1,12 @@
 # Time-Series Research Discovery：碩士論文選題（第一輪）
 
+> **目前狀態（2026-10-24）：研究探索紀錄已整合至 main。** 下方「第一輪」與 Round 2/3 的候選排名及「沒有執行實驗」敘述僅代表當時的歷史快照，**已非整個 Repository 的現況**。已完成多項 CPU/GPU 小型驗證，亦保留不成立、協定無效、執行阻擋與 STOP 的完整紀錄；Merge **不是研究通過**。詳見 [最新研究狀態與 PR/Issue 歸檔索引](research/RESEARCH_STATUS_2026-10-24.md)。
+>
+> **下一方向：** [Issue #15 — Frozen CLIP 時間位置保留與跨通道關係評分（獨立審查）](https://github.com/kuo1234/time-series-research-discovery/issues/15)。原 Joint P2 結果是 `P2_RECOVERY_STOP_UNPROMISING`，不授權重跑；新方向的設計與新穎性尚待審查。
+
+---
+
+
 > 本 Repository 是「Research Discovery」階段的研究文件。
 > 本輪只做文獻、程式碼與資料集查核，以及最小實驗的**設計**。
 > **沒有執行任何實驗、沒有訓練模型、沒有下載大型資料。** 文件中所有「預期改善」都是待驗證的假說，不是實驗結果。
