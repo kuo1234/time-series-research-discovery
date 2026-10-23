@@ -1,0 +1,9 @@
+{
+  "manifest_sha256": "14feb3478ee6c3327725a8b1c75c1e3e803a669b5d5b1969ffea6b1899be39fc",
+  "attack_label_cells_resolved": false,
+  "files_sha256": {
+    "frozen_manifest.json": "8d836cbfd52b0a2736b2e82628041ecd606aa8a2701fd5895a25fcb9ca27bcdb",
+    "protocol.json": "ecfbb43cc7adadfbf8b2f7cd615d385b16f9cb996afd307a964ba2ec8640a616",
+    "renderer_mapping.json": "4db0cc670b0d6a5cae3f9472e9ea5c1120d5b0277acca68e2fdafa450f6a8aed"
+  }
+}

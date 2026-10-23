@@ -1,3 +1,6 @@
 # Preserve the exact bytes bound by the pre-GT manifest.
 tools/p1_preflight.py -text whitespace=cr-at-eol
 experiments/frozen_clip_p1/pre_execution_protocol.md -text
+tools/swat_stream.py -text whitespace=cr-at-eol
+tools/swat_p1c.py -text whitespace=cr-at-eol
+experiments/swat_p1c/protocol.json -text

@@ -3,3 +3,4 @@ __pycache__/
 experiments/frozen_clip_p1/inputs/
 experiments/frozen_clip_p1/run/*.txt
 experiments/swat_kaggle/inputs/
+experiments/swat_p1c/scratch/

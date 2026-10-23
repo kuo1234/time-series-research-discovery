@@ -1,0 +1,598 @@
+{
+  "declared_rows": 495002,
+  "excel_row_mapping": "Excel row = raw_index + 3; omitted interior rows are rejected",
+  "header_row": 2,
+  "label_counts": {
+    "attack": 0,
+    "normal": 495000
+  },
+  "label_refs_path": "C:\\Users\\kuo\\.codex\\worktrees\\issue13-p0-review\\time-series-research-discovery\\experiments\\swat_p1c\\scratch\\normal.label_refs.npy",
+  "numeric_path": "C:\\Users\\kuo\\.codex\\worktrees\\issue13-p0-review\\time-series-research-discovery\\experiments\\swat_p1c\\scratch\\normal.numeric.npy",
+  "numeric_stats": [
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 2.745092,
+      "min": 0.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "FIT101"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 817.5565,
+      "min": 120.6237,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "LIT101"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 2.0,
+      "min": 0.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "MV101"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 2.0,
+      "min": 1.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "P101"
+    },
+    {
+      "constant": true,
+      "finite": 495000,
+      "max": 1.0,
+      "min": 1.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "P102"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 272.5263,
+      "min": 251.6662,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "AIT201"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 8.988273,
+      "min": 8.258652,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "AIT202"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 567.4699,
+      "min": 312.2789,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "AIT203"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 2.487938,
+      "min": 0.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "FIT201"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 2.0,
+      "min": 0.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "MV201"
+    },
+    {
+      "constant": true,
+      "finite": 495000,
+      "max": 1.0,
+      "min": 1.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "P201"
+    },
+    {
+      "constant": true,
+      "finite": 495000,
+      "max": 1.0,
+      "min": 1.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "P202"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 2.0,
+      "min": 1.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "P203"
+    },
+    {
+      "constant": true,
+      "finite": 495000,
+      "max": 1.0,
+      "min": 1.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "P204"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 2.0,
+      "min": 1.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "P205"
+    },
+    {
+      "constant": true,
+      "finite": 495000,
+      "max": 1.0,
+      "min": 1.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "P206"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 21.0993,
+      "min": 0.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "DPIT301"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 2.358774,
+      "min": 0.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "FIT301"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 1014.724,
+      "min": 132.8185,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "LIT301"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 2.0,
+      "min": 0.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "MV301"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 2.0,
+      "min": 0.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "MV302"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 2.0,
+      "min": 0.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "MV303"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 2.0,
+      "min": 0.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "MV304"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 2.0,
+      "min": 1.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "P301"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 2.0,
+      "min": 1.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "P302"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 148.8561,
+      "min": 0.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "AIT401"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 235.7088,
+      "min": 153.7811,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "AIT402"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 1.747862,
+      "min": 0.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "FIT401"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 1003.935,
+      "min": 130.3896,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "LIT401"
+    },
+    {
+      "constant": true,
+      "finite": 495000,
+      "max": 1.0,
+      "min": 1.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "P401"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 2.0,
+      "min": 1.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "P402"
+    },
+    {
+      "constant": true,
+      "finite": 495000,
+      "max": 1.0,
+      "min": 1.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "P403"
+    },
+    {
+      "constant": true,
+      "finite": 495000,
+      "max": 1.0,
+      "min": 1.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "P404"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 2.0,
+      "min": 1.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "UV401"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 7.925084,
+      "min": 7.411433,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "AIT501"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 218.3286,
+      "min": 142.3481,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "AIT502"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 283.3568,
+      "min": 252.0828,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "AIT503"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 227.1725,
+      "min": 7.344271,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "AIT504"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 1.757754,
+      "min": 0.001281723,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "FIT501"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 1.361983,
+      "min": 0.000640451,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "FIT502"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 0.7636911,
+      "min": 0.001664373,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "FIT503"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 0.3170099,
+      "min": 0.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "FIT504"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 2.0,
+      "min": 1.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "P501"
+    },
+    {
+      "constant": true,
+      "finite": 495000,
+      "max": 1.0,
+      "min": 1.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "P502"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 264.6437,
+      "min": 8.891951,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "PIT501"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 3.668343,
+      "min": 0.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "PIT502"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 200.6376,
+      "min": 3.108177,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "PIT503"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 1.746131,
+      "min": 0.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "FIT601"
+    },
+    {
+      "constant": true,
+      "finite": 495000,
+      "max": 1.0,
+      "min": 1.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "P601"
+    },
+    {
+      "constant": false,
+      "finite": 495000,
+      "max": 2.0,
+      "min": 1.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "P602"
+    },
+    {
+      "constant": true,
+      "finite": 495000,
+      "max": 1.0,
+      "min": 1.0,
+      "missing": 0,
+      "nonfinite": 0,
+      "tag": "P603"
+    }
+  ],
+  "row_count": 495000,
+  "summary_path": "C:\\Users\\kuo\\.codex\\worktrees\\issue13-p0-review\\time-series-research-discovery\\experiments\\swat_p1c\\scratch\\normal.summary.json",
+  "tag_kinds": {
+    "AIT201": "measurement",
+    "AIT202": "measurement",
+    "AIT203": "measurement",
+    "AIT401": "measurement",
+    "AIT402": "measurement",
+    "AIT501": "measurement",
+    "AIT502": "measurement",
+    "AIT503": "measurement",
+    "AIT504": "measurement",
+    "DPIT301": "measurement",
+    "FIT101": "measurement",
+    "FIT201": "measurement",
+    "FIT301": "measurement",
+    "FIT401": "measurement",
+    "FIT501": "measurement",
+    "FIT502": "measurement",
+    "FIT503": "measurement",
+    "FIT504": "measurement",
+    "FIT601": "measurement",
+    "LIT101": "measurement",
+    "LIT301": "measurement",
+    "LIT401": "measurement",
+    "MV101": "actuator",
+    "MV201": "actuator",
+    "MV301": "actuator",
+    "MV302": "actuator",
+    "MV303": "actuator",
+    "MV304": "actuator",
+    "P101": "actuator",
+    "P102": "actuator",
+    "P201": "actuator",
+    "P202": "actuator",
+    "P203": "actuator",
+    "P204": "actuator",
+    "P205": "actuator",
+    "P206": "actuator",
+    "P301": "actuator",
+    "P302": "actuator",
+    "P401": "actuator",
+    "P402": "actuator",
+    "P403": "actuator",
+    "P404": "actuator",
+    "P501": "actuator",
+    "P502": "actuator",
+    "P601": "actuator",
+    "P602": "actuator",
+    "P603": "actuator",
+    "PIT501": "measurement",
+    "PIT502": "measurement",
+    "PIT503": "measurement",
+    "UV401": "actuator"
+  },
+  "tags": [
+    "FIT101",
+    "LIT101",
+    "MV101",
+    "P101",
+    "P102",
+    "AIT201",
+    "AIT202",
+    "AIT203",
+    "FIT201",
+    "MV201",
+    "P201",
+    "P202",
+    "P203",
+    "P204",
+    "P205",
+    "P206",
+    "DPIT301",
+    "FIT301",
+    "LIT301",
+    "MV301",
+    "MV302",
+    "MV303",
+    "MV304",
+    "P301",
+    "P302",
+    "AIT401",
+    "AIT402",
+    "FIT401",
+    "LIT401",
+    "P401",
+    "P402",
+    "P403",
+    "P404",
+    "UV401",
+    "AIT501",
+    "AIT502",
+    "AIT503",
+    "AIT504",
+    "FIT501",
+    "FIT502",
+    "FIT503",
+    "FIT504",
+    "P501",
+    "P502",
+    "PIT501",
+    "PIT502",
+    "PIT503",
+    "FIT601",
+    "P601",
+    "P602",
+    "P603"
+  ],
+  "timestamps": {
+    "backwards": 0,
+    "duplicates": 0,
+    "end": 1451296799,
+    "gaps": 0,
+    "max_step_seconds": 1,
+    "min_step_seconds": 1,
+    "segments": [
+      {
+        "end_row_index_exclusive": 495000,
+        "end_timestamp": 1451296799,
+        "start_row_index": 0,
+        "start_timestamp": 1450801800
+      }
+    ],
+    "start": 1450801800
+  },
+  "timestamps_path": "C:\\Users\\kuo\\.codex\\worktrees\\issue13-p0-review\\time-series-research-discovery\\experiments\\swat_p1c\\scratch\\normal.timestamps.npy"
+}
