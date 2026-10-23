@@ -4,7 +4,9 @@
 
 ## Current activity
 
-**Active next-hypothesis review:** [Issue #15 — Frozen CLIP temporal alignment and relation-aware scoring](https://github.com/kuo1234/time-series-research-discovery/issues/15). Design/prior-art review only. No new GPU/CLIP run authorized; the P2 study is complete and cannot be reinterpreted as confirming the next hypothesis.
+**Active research triage:** [Umbrella #15](https://github.com/kuo1234/time-series-research-discovery/issues/15), with three independent proposal issues: [A #16 temporal relation scoring](https://github.com/kuo1234/time-series-research-discovery/issues/16), [B #17 selective second encoding](https://github.com/kuo1234/time-series-research-discovery/issues/17), and [C #18 normal-only trainable adapter/LoRA](https://github.com/kuo1234/time-series-research-discovery/issues/18). [Full source-backed self-review](next_direction/2026-10-24-research-options.md). **Frozen is not a future research constraint**. CPU-only research permitted first; no new GPU/CLIP/LoRA test has yet been authorized. The P2 STOP remains intact.
+
+A new audit of P2 `metrics.json` shows **0/24 attack-labelled cases above normal-cal99 in every visual arm** despite ranking signal; calibration used only Q=20 normal windows. Operational alarm validity must be independently evaluated in future research, and the 48 known cases cannot be reused as unseen confirmation.
 
 The earlier first-round / Round 2 / Round 3 shortlist tables in the root README and under `research/` are **historical dated proposals**. They do not override the verdicts below.
 
