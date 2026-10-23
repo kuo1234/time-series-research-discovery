@@ -1,0 +1,70 @@
+{
+  "issue": "kuo1234/time-series-research-discovery#3 (Round 3 / CvLoss S0)",
+  "frozen_before_results": true,
+  "scope": "S0a loss-semantics audit + S0b closed-form ridge residual diagnostics; CPU only; no neural-network training; no new loss; no test-segment use",
+  "official_code": {
+    "repo": "https://github.com/Day333/CvLoss",
+    "commit": "c38083116370a4243b16a77f2430edeac2444aee",
+    "paths_audited_separately": ["Time-Series-Library/exp/exp_long_term_forecasting.py", "TimeFilter/exp/exp_long_term_forecasting.py"],
+    "run_py_defaults": ["Time-Series-Library/run.py", "TimeFilter/run.py"],
+    "third_party_code_policy": "fetched at runtime by pinned commit into a git-ignored cache; the fcv block is executed unmodified; nothing from the repo is committed here"
+  },
+  "S0a": {
+    "configs_DxP": [[1, 16], [2, 3], [3, 4], [7, 6], [7, 16], [11, 16], [11, 48], [21, 16]],
+    "monte_carlo_draws_small": 4000,
+    "expectation_test_tolerance": "|mean(official) - exact| <= 4 * MC standard error",
+    "permutation_test": "exact complete-graph loss equal (rtol 1e-6) under channel relabeling; official MC mean equal within 4 MC s.e.",
+    "seed": 20261022
+  },
+  "datasets": {
+    "Bavaria-Donau": {"role": "primary_coupled", "source": "MixBench-TS data/coupled.tar.gz -> coupled/bavaria_Donau.csv (verified against CausalRivers in G0, sha256 d22b250b366dece5f9e974db4dcb98869ec0d601e90e585052dcc89ab890ab20)", "loader": "MixBench Dataset_Custom", "split": "70/10/20 by rows: num_train=int(0.7N), num_test=int(0.2N), val=rest"},
+    "CzeLan": {"role": "primary_coupled", "source": "MixBench-TS data/coupled.tar.gz -> coupled/CzeLan.csv (TFB long format date,data,cols)", "loader": "MixBench Dataset_LongCSV (pivot_table mean + ffill)", "split": "70/10/20 as Dataset_Custom", "verification_required": "archive sha256 recorded; 11 channels x 19,934 rows, 30-min regular grid, NaN count before ffill reported; matches TFB paper Table (Nature, 30 mins, 19,934, 11, 7:1:2) and MixBench Table; value-level check against TFB Google-Drive bundle NOT performed (bulk download) -> stated as limitation"},
+    "ETTh1": {"role": "supplementary_standard_descriptive_only", "source": "https://raw.githubusercontent.com/zhouhaoyi/ETDataset/main/ETT-small/ETTh1.csv", "loader": "Dataset_ETT_hour", "split": "train [0, 8640), val [8640, 11520), test [11520, 14400) rows"}
+  },
+  "S0b": {
+    "scaler": "per-channel StandardScaler (ddof=0) fitted on train rows only; residuals in scaled space",
+    "model": "per-channel closed-form ridge, channel-independent: inputs = own last L z-values + intercept, outputs = next H z-values (multi-output)",
+    "L": 96, "H": 96,
+    "ridge_lambda": 10.0,
+    "ridge_lambda_sensitivity_report_only": [1.0, 100.0],
+    "fit_origins_stride": 1,
+    "oof": "train-segment forecast origins t in [L, n_train - H] split into K=5 contiguous blocks; for block k=2..5 fit on origins with t + H <= first origin of block k, predict block k; block 1 has no OOF residuals",
+    "validation": "fit on all train origins with t + H <= n_train; predict val origins t in [n_train, n_train + n_val - H]; structure is NOT re-estimated on val",
+    "analysis_origin_stride": 24,
+    "standardization": "z = e / sd_train_oof(e) per (variable, horizon step)",
+    "lag_range_steps": [-24, 24],
+    "lag_statistic": "R_ij(l) = sum z_i[s,h] z_j[s,h-l] / sqrt(sum z_i^2 sum z_j^2) over valid (s,h); l>0 means j leads i",
+    "common_mode": "PC1 of train OOF lag-0 residual correlation (all variables); removed by projection with the train loading (applied unchanged to val)",
+    "surrogate": {"type": "circular sample shift of channel j relative to i (keeps within-channel horizon autocorrelation and lag search, destroys co-occurrence)", "n": 500, "min_offset_frac": 0.1, "seed": 20261022, "train_threshold": "q99 of max_l |R|", "val_threshold": "q95 of |R(l*_train)| at the fixed train lag"},
+    "pair_rules": {
+      "strong": "max_l |R| > surrogate q99 AND |R(l*)| >= 0.10, required on raw z AND on common-mode-removed z",
+      "distinct_from_cvloss_prior": "(lag type) |l*| >= 2 and |R(l*)| - |R(0)| >= 0.05 on raw z, and common-mode-removed l* within +-2 steps; OR (sign type) R(l*) <= -0.10 on raw z and on common-mode-removed z",
+      "retained_on_val": "sign(R_val(l*_train)) == sign(R_train(l*)), |R_val(l*_train)| > val surrogate q95, and for lag type |R_val(l*_train)| > |R_val(0)|",
+      "actionable": "strong AND distinct AND retained"
+    },
+    "heldout_predictability": {
+      "target": "z_i[s,h] on val",
+      "base": "OLS (fit on train OOF) on c_-i[s,h] (sync leave-one-out mean of other channels) and u_-i[s] (window mean of other channels over all h): common-mode + uniform-pairing explanation",
+      "dep": "base + sum_j beta_ij z_j[s,h-l_ij] over train-actionable partners j of i",
+      "delta": "R2_val(dep) - R2_val(base), per channel with >=1 partner",
+      "random_control": "200 draws replacing partners/lags by random other channels and random lags in range (same count), same fitting",
+      "seed": 20261022
+    },
+    "loss_structure_check": {
+      "uniform": "exact complete-graph CvLoss value on fixed val residuals in scaled space with official patching (loss_patchlen=16 -> patch_len=H//16=6, P=16; eligible = all cross-variable node pairs)",
+      "dep": "mean over actionable pairs and valid h of |e_i[h] - beta_ij e_j[h-l_ij]| (beta in scaled units, fit on train OOF)",
+      "ratio": "within-sample value / cross-sample (circular shift by n//2) value",
+      "note": "a smaller loss on fixed residuals is NOT evidence that training with it lowers future MSE"
+    }
+  },
+  "decision_rules_in_order": {
+    "S0_DATA_BLOCKED": "a primary dataset's source/split cannot be verified at the level stated above (reported per dataset)",
+    "S0_IMPLEMENTATION_BLOCKED": "official fcv block cannot be executed, or its MC expectation differs from the exact complete-graph loss beyond tolerance, or the two paths disagree without explanation",
+    "per_dataset_CANDIDATE": "ALL of: (1) #actionable pairs >= max(3, ceil(0.10 * #pairs)); (2) median over channels-with-partners of delta R2_val >= 0.01, delta > 0 for >= 50% of those channels, and dataset-median delta > q95 of the random-control median delta; (3) loss ratio_dep <= ratio_uniform - 0.05 on val",
+    "S0_CANDIDATE_ONLY": "per_dataset_CANDIDATE holds for at least one of Bavaria-Donau, CzeLan (each reported separately; never averaged); does not start S1",
+    "S0_NO_ACTIONABLE_DEPENDENCE": "otherwise",
+    "ETTh1": "descriptive only; cannot trigger CANDIDATE",
+    "p_values": "not used as success criteria"
+  },
+  "resources": "CPU only; record wall time and peak RSS"
+}

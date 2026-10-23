@@ -1,0 +1,10 @@
+{
+  "wall_s": 18.0,
+  "peak_rss_MB": 283.5,
+  "rerun_identical_to_first_run": {
+    "T1_coverage": true,
+    "T3_T4_expectation_and_relabeling": true,
+    "T5_paths_equal_same_seed": true,
+    "status": true
+  }
+}

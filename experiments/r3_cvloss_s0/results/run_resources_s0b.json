@@ -1,0 +1,10 @@
+{
+  "wall_s": 1000.6,
+  "cpu_s": 2462.1,
+  "peak_rss_MB": 696.2,
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "python": "3.11.17",
+  "numpy": "2.4.6",
+  "pandas": "3.0.6",
+  "gpu": false
+}

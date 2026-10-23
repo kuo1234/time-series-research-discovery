@@ -1,0 +1,96 @@
+{
+  "mixbench_archive": {
+    "source": "copied from G0 working tree",
+    "sha256": "eff8201992aebb8aa8090b285e16fcf00645845184dc88dd51106cca07492cfa",
+    "matches_G0_record": true
+  },
+  "Bavaria-Donau": {
+    "sha256": "d22b250b366dece5f9e974db4dcb98869ec0d601e90e585052dcc89ab890ab20",
+    "matches_G0_verified_file": true,
+    "shape": [
+      31250,
+      11
+    ],
+    "intervals": [
+      "0 days 00:15:00"
+    ],
+    "n_nan": 0,
+    "split_rows": {
+      "train": 21875,
+      "test": 6250,
+      "val": 3125
+    }
+  },
+  "CzeLan": {
+    "sha256": "b09c1dfa7279eff3aa53c883f0be71ebf2ef58d2980863ec01c38316a4beb15d",
+    "long_rows": 219274,
+    "n_channels": 11,
+    "channels": [
+      "CZE_LAN_Cbe_Jt_16",
+      "ext_rad",
+      "ppfd_in",
+      "precip",
+      "rh",
+      "sw_in",
+      "swc_deep",
+      "swc_shallow",
+      "ta",
+      "vpd",
+      "ws"
+    ],
+    "wide_shape": [
+      19934,
+      11
+    ],
+    "intervals": [
+      "0 days 00:30:00"
+    ],
+    "duplicate_date_col": 0,
+    "nan_before_ffill": 0,
+    "start": "2016-05-06 00:11:03",
+    "end": "2017-06-25 06:41:03",
+    "index_sorted_chronologically": true,
+    "tfb_paper_metadata_match": {
+      "rows": true,
+      "channels": true,
+      "interval_30min": true
+    },
+    "split_rows": {
+      "train": 13953,
+      "test": 3986,
+      "val": 1995
+    },
+    "value_level_check_vs_TFB_bundle": "not performed (bulk Google-Drive download outside S0 scope)"
+  },
+  "ETTh1": {
+    "sha256": "f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066",
+    "shape": [
+      17420,
+      7
+    ],
+    "n_nan": 0,
+    "intervals": [
+      "0 days 01:00:00"
+    ],
+    "split_rows": {
+      "train": [
+        0,
+        8640
+      ],
+      "val": [
+        8640,
+        11520
+      ],
+      "test": [
+        11520,
+        14400
+      ]
+    },
+    "rows_ge_14400": true
+  },
+  "status": {
+    "Bavaria-Donau": "VERIFIED",
+    "CzeLan": "VERIFIED_METADATA_LEVEL",
+    "ETTh1": "OK"
+  }
+}
