@@ -1,0 +1,70 @@
+{
+  "issue": "kuo1234/time-series-research-discovery#5 (migrated from xlstm_anomaly#32)",
+  "official_code": {
+    "repo": "https://github.com/kimanki/CANDI",
+    "commit": "28c9679e503832f59e351208cde63657fcb51cad"
+  },
+  "backend": "AMENDMENT 1 (2026-10-23): NVIDIA GB10 on ssh:kuo, torch 2.13.0+cu130, official .cuda() path, cudnn.deterministic=True via official set_seeds. Original: CPU (torch 2.14.1); partial CPU runs retained as non-primary backup.",
+  "cases": {
+    "SMD_2-1": "paper-documented FPM contamination exemplar (paper Table 3: hard 76/310 anomalous, ~25%); also prior-project C/C3 anchor",
+    "SMD_3-2": "pre-selected held-out case: released checkpoint, different SMD server group (3) from 2-1 and from the prior anchor 1-8, no published contamination count, never used in xlstm_anomaly"
+  },
+  "alphas": [
+    "1.0",
+    "5.0"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seed_semantics": "SEED only changes the fresh SANA initialisation and therefore the adaptation trajectory; released backbone and data are fixed. Seeds are technical replicates, not independent N.",
+  "arms": {
+    "FROZEN": "no adaptation; pretrained detector scores (official wo_tta path)",
+    "OFFICIAL": "policy=fpm: official FPM + official SANA update, native MIN_SAMPLES trigger (instrumented copy; bitwise-checked against unmodified main.py path)",
+    "REPLAY_ALL": "replay of OFFICIAL selection IDs with OFFICIAL update schedule; must equal OFFICIAL bitwise (V3); run for seed 0 of each condition",
+    "ORACLE_CLEAN_REPLAY": "OFFICIAL selection IDs and update schedule, ground-truth anomalous windows removed from every buffer (diagnostic upper bound, never deployable, never used for selection of anything)",
+    "PLACEBO_DROP_REPLAY": "OFFICIAL selection IDs and schedule; per batch remove the SAME NUMBER of windows the oracle removes, chosen uniformly at random among that batch's selected windows (label-blind which); controls for buffer-size reduction",
+    "RANDOM_CM": "label-free; per batch the same hard/moderate counts as OFFICIAL, windows drawn uniformly from the batch; OFFICIAL schedule",
+    "SCORE_CM": "label-free score-only selection; per batch same counts; hard = lowest-score windows above threshold, moderate = lowest-score windows below threshold; OFFICIAL schedule",
+    "ORACLE_ENDO": "secondary diagnostic: live official FPM with anomalous windows rejected before buffering; native trigger (update count may differ, reported)"
+  },
+  "rng_seeds": {
+    "RANDOM_CM": "10000+100*seed+1",
+    "SCORE_CM": "unused",
+    "PLACEBO_DROP_REPLAY": "10000+100*seed+2"
+  },
+  "labels": "window label = any anomalous point in the W=10 window (official dataset). Labels are joined by the evaluator only; label-free arms never receive them. Oracle/placebo arms receive them only to decide which selected windows to drop.",
+  "primary_metric": "AUPRC (official definition: sklearn precision_recall_curve + trapezoidal auc) on the score-before-update stream, window labels, no point adjustment",
+  "primary_contrast": "dAUPRC_oracle = AUPRC(ORACLE_CLEAN_REPLAY) - AUPRC(OFFICIAL); dAUPRC_placebo = AUPRC(ORACLE_CLEAN_REPLAY) - AUPRC(PLACEBO_DROP_REPLAY)",
+  "material_harm_condition": {
+    "margin": 0.02,
+    "rule": "for condition c=(machine,alpha): seed-mean dAUPRC_oracle >= 0.02 AND dAUPRC_oracle > 0 in 3/3 seeds AND seed-mean dAUPRC_placebo >= 0.02 AND OFFICIAL committed anomalous exposure > 0 in 3/3 seeds"
+  },
+  "verdict_rules": [
+    "PROTOCOL_INVALID if any validity gate V1-V4 fails",
+    "HARMFUL_FPM_FAILURE_REPRODUCED iff material harm in >=1 alpha of SMD_2-1 AND >=1 alpha of SMD_3-2 AND no condition has seed-mean dAUPRC_oracle <= -0.02",
+    "otherwise CONTAMINATION_BUT_NO_MATERIAL_HARM (STOP)"
+  ],
+  "validity_gates": {
+    "V1": "frozen scores equal author-cached results/<m>/MLP/<a>/test_scores.npy: max relative diff <= 1e-5 (all 4 conditions)",
+    "V2": "instrumented OFFICIAL (policy=fpm) equals unmodified main.py-equivalent run: score stream max abs diff == 0 and final SANA hash equal (seed 0, all 4 conditions)",
+    "V3": "REPLAY_ALL equals OFFICIAL: max abs diff == 0 and final SANA hash equal (seed 0, all 4 conditions)",
+    "V4": "unmodified official run with permuted labels handed to the adapter equals unpermuted run bitwise (SMD_2-1 alpha 5.0 seed 0)",
+    "V5": "descriptive only: GPU OFFICIAL AUPRC vs prior xlstm_anomaly C3 GB10 values (SMD_2-1, seeds 0-2)"
+  },
+  "descriptive_only": [
+    "AUROC; fixed-threshold (official val-ratio threshold) window recall, FPR, event recall, median detection delay",
+    "anomaly masking: alarm rate on anomalous windows scored after the first contaminated OFFICIAL update, per arm, and paired flips vs ORACLE_CLEAN_REPLAY",
+    "old-normal retention: final-model FPR on the validation (old-normal) split at the threshold",
+    "contamination: selected / committed (actual loss exposure) / weighted exposure / pending, per queue, by stable window ID",
+    "CPU-vs-GB10 backend difference against prior xlstm_anomaly C3 OFFICIAL values (SMD_2-1 only)",
+    "wall time, number of optimizer steps"
+  ],
+  "forbidden": [
+    "test-label-based threshold or model selection",
+    "point adjustment",
+    "post-hoc change of margin, metric, cases, alphas, seeds",
+    "adding arms after results"
+  ]
+}
