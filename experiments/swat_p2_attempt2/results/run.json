@@ -1,0 +1,42 @@
+{
+  "authorization_review": 5631742619,
+  "batch_size": 20,
+  "checkpoint_origin": "preexisting ~/.cache/clip/ViT-B-16.pt, OpenAI; no fetch",
+  "checkpoint_sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+  "checkpoint_size": 350837078,
+  "design_manifest_sha256": "55b60158cc646a9d9b69f23ddbf01dcd9bb4292f9948b299ba09c4972d04a0e4",
+  "evaluation_network_bytes": 0,
+  "execution_lock_sha256": "76314674c30af7526b8f28520cab799adc6277870b76125f7af25dc4d649dcd2",
+  "forward_invocations": 28,
+  "gpu": "NVIDIA GB10",
+  "gpu_stage_wall_seconds": 7.5496878223493695,
+  "host": "spark-3994",
+  "image_equivalents": 506,
+  "input_shapes": {
+    "attack_pair": [
+      449919,
+      2
+    ],
+    "normal_pair": [
+      495000,
+      2
+    ]
+  },
+  "model_download_bytes": 0,
+  "output_disk_bytes": 3822764,
+  "peak_process_rss_bytes": 2287169536,
+  "scope": "one exploratory balanced case-control pilot; no rerun",
+  "status": "P2_RECOVERY_STOP_UNPROMISING",
+  "training_calls": 0,
+  "versions": {
+    "Pillow": "10.2.0",
+    "cuda": "13.0",
+    "numpy": "1.26.4",
+    "open_clip": "3.2.0",
+    "python": "3.12.3",
+    "torch": "2.13.0+cu130"
+  },
+  "vlm_calls": 0,
+  "vlm_tokens": 0,
+  "whole_process_wall_seconds": 7.908241982571781
+}
