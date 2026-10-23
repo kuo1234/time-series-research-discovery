@@ -1,0 +1,32 @@
+{
+  "protocol_id": "vlm4ts-g0-proxy-v2-boundary-fix-before-final-run",
+  "seeds": [11, 23, 37],
+  "normal_mechanisms": ["synchronous", "lagged"],
+  "relation_anomaly_mechanisms": ["independent_segment", "single_channel_roll"],
+  "channels": 3,
+  "ar_phi": 0.6,
+  "coupling": 0.8,
+  "normal_lag_per_channel": 4,
+  "relation_roll": 24,
+  "train_points": 2048,
+  "calibration_points": 1024,
+  "test_points": 4096,
+  "event_length": 128,
+  "boundary_guard": 16,
+  "relation_event_starts": [384, 1408, 2432],
+  "univariate_event_starts": [896, 2944],
+  "boundary_sham_starts": [1920, 3456],
+  "window_size": 64,
+  "stride": 16,
+  "proposal_budget_per_test": 16,
+  "relation_lag_search": 8,
+  "normal_prefix_assumption": "Train and calibration are normal by construction; their target-domain observations are available before test. B1/B2/B3/B4 are target-calibrated numeric proxies, not VLM4TS zero-shot.",
+  "selection": "Score candidate windows using only their observations and train/calibration fit; select global top 16 nonoverlapping windows over the fixed test segment for offline G0 ranking. This top-k is retrospective and does not establish online latency.",
+  "relation_hit_definition": "A relation event is hit only if an entire 64-point scoring window lies inside [event_start+16,event_end-16); an overlap-only candidate may see a splice boundary and is not credited. Univariate events require at least 16 points overlap.",
+  "gate_order": ["G0_PROTOCOL_INVALID", "G0_ORIGINAL_SCREENING_BLOCKED", "G0_NO_SCREENING_GAP", "G0_SIMPLE_NUMERIC_SUFFICIENT", "G0_RELATION_PROPOSAL_SIGNAL"],
+  "decision_rules": {
+    "original_blocked": "If official ViT4TS encoder cannot run without large weight download or extra resource, report G0_ORIGINAL_SCREENING_BLOCKED as unique verdict; proxy results are exploratory only and cannot adjudicate H1/H2 for the official method.",
+    "matched_budget": "B1/B2/B3/B4 each return no more than 16 nonoverlapping candidate windows per 4096-point test; no test-label threshold selection.",
+    "relation_signal_if_official_available": "At least two of three seeds in both normal mechanisms and both relation-anomaly mechanisms must show a previously missed relation event recovered by B3 versus B0 at equal budget, without more than one extra sham-boundary or normal false proposal per 1000 points. This only warrants separate G1 review."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "protocol_id": "vlm4ts-g0-v4-cpu-preflight-only-freeze-before-any-new-inference",
+  "status": "CPU_PREFLIGHT_LOCAL_UNIVARIATE_CONFOUND_STOP_NO_GPU_RUN; NOT_SEALED_FOR_CONFIRMATORY_INFERENCE",
+  "seeds": [401, 503, 607],
+  "normal_mechanisms": ["synchronous", "lagged"],
+  "relation_injections": ["independent_segment", "single_channel_roll"],
+  "channels": 3,
+  "ar_phi": 0.6,
+  "coupling": 0.8,
+  "normal_lag_per_channel": 4,
+  "relation_roll": 56,
+  "train_points": 2048,
+  "calibration_points": 1024,
+  "test_points": 12288,
+  "event_length": 1024,
+  "relation_event_starts": [1024, 4096, 7168],
+  "univariate_event_starts": [9728],
+  "boundary_sham_starts": [2560, 5632],
+  "window_size": 224,
+  "stride": 56,
+  "proposal_budget_per_test": 16,
+  "lag_candidates_train_only": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+  "relation_invariants": {
+    "sorted_value_max_abs": 1e-9,
+    "relative_psd_l2_max": 0.05,
+    "normal_lag_pearson_change_min": 0.20,
+    "other_channel_max_abs": 1e-12
+  },
+  "local_univariate_check": "For every source-support-valid 224-point window, report per-channel mean/std/PSD changes. Current 36-event preflight shows nonzero local shifts; no threshold was preregistered to label them harmless. This prevents a pure-relation claim and stops confirmatory GPU inference pending a newly reviewed construction, without tuning this dataset.",
+  "candidate_hit_rule": "For custom-budget table, a relation event is hit only when the union of all contributing image input windows for its 224-point candidate lies inside event core; save support_start/end. Univariate hit requires >=56 candidate points overlap. Native official intervals are described separately and are not subject to 16 slots.",
+  "false_alarm_denominator": "Eligible normal points are test points outside every relation, univariate, and sham event; report normal-only proposal starts with candidate window fully within eligible normal time, divided by eligible normal point count *1000. Report boundary/uncredited candidates separately.",
+  "native_table": "Official per-channel get_intervals uses upstream EWMA and full-series threshold; save unmodified full-series intervals, plus a separate test-clipped view. Per-channel union is a new wrapper and unbounded in count. Full-series preprocessing and median memory remain transductive.",
+  "budget_table": "B0 official per-channel predict_scores plus declared calibration/window/top16 wrapper; B1 univariate numeric; B2 train-only selected lagged relation; B3=max(B0,B2); B4 shuffled-train relation and B0+B4 matched negative union. Same 224/56 grid, 16 nonoverlapping slots; record every event gained/lost and every sham/normal false proposal. B0 remains transductive, numeric controls are prefix-fit.",
+  "gate_order": ["G0_PROTOCOL_INVALID", "G0_NO_SCREENING_GAP", "G0_RELATION_PROPOSAL_SIGNAL", "G0_NO_STABLE_PROPOSAL_GAIN"],
+  "gate_rules": {
+    "protocol_invalid": "Any relation invariant failure, insufficient raw-support isolation, label leakage, candidate budget mismatch or unavailable indispensable B1/B4 control invalidates that condition; do not replace seeds or tune cases.",
+    "no_screening_gap": "B0 budgeted relation hits >=30/36 and each of four mechanism x injection cells >=7/9; native table is descriptive only.",
+    "relation_signal": "In each of four mechanism x injection cells at least 2/3 seeds have positive net relation-event gain B3 vs B0; overall net gain >=6/36; B0-hit events lost by B3 <=1/36; sham hits, normal-only false proposals per 1000 eligible points and univariate hits must not worsen; B2 must beat shuffled B4 and B3 must beat B0+B4 under the same budget.",
+    "valid_negative": "All controls pass but no_screening_gap and relation_signal fail: G0_NO_STABLE_PROPOSAL_GAIN. H1/H2 remain NOT_PROVEN for generalization."
+  },
+  "inference_cap": "This patch runs CPU-only preflight. If separately approved after review: first 1-2 fixed conditions smoke, then at most 12 conditions x 3 channels = 36 official stage-one inference calls, estimated <=30 minutes based on previous remote ~16-20 sec/call plus overhead; stop on invalid CPU controls before any GPU call. No VLM API or G1."
+}

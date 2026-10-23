@@ -1,0 +1,25 @@
+{
+  "protocol_id": "vlm4ts-g0-repair-smoke-v1-before-run",
+  "official_sha": "8ab8c16414eb2c1a861dfc3e76f458180035a879",
+  "checkpoint_sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+  "conditions": [
+    {"seed": 101, "normal": "synchronous", "injection": "independent_segment"},
+    {"seed": 211, "normal": "lagged", "injection": "single_channel_roll"}
+  ],
+  "channels": 3,
+  "ar_phi": 0.6,
+  "coupling": 0.8,
+  "normal_lag_per_channel": 4,
+  "relation_roll": 56,
+  "train_points": 2048,
+  "calibration_points": 1024,
+  "test_points": 12288,
+  "event_length": 1024,
+  "relation_event_starts": [1024, 4096, 7168],
+  "univariate_event_starts": [9728],
+  "boundary_sham_starts": [2560, 5632],
+  "window_size": 224,
+  "stride": 56,
+  "proposal_budget_per_test": 16,
+  "scope": "Two fixed smoke conditions only. No gate promotion, no new 12-condition sweep, no VLM, no training. Native intervals and custom same-budget candidates reported separately."
+}
