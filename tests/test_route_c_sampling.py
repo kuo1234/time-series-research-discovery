@@ -88,4 +88,3 @@ def test_rejects_donors_inside_patch_overlap_embargo():
             seed=0,
             min_gap=10,
         )
-

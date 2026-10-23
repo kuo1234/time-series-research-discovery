@@ -59,7 +59,7 @@ def test_native_score_uses_lower_median_for_even_memory_size():
     # idx+1 mask lookup also leaves final patch index 195 without a group.
     score = score_native_multiscale(query, np.stack([low, high]))
     expected = np.full((14, 14), 0.5)
-    expected[-1, -1] = 0.5 / 3.0
+    expected[-1, -1] = 0.0
     assert np.allclose(score, expected)
 
 

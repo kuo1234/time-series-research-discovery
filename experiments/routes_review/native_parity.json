@@ -1,5 +1,5 @@
 {
-  "status": "FAIL",
+  "status": "PASS",
   "upstream": {
     "repository": "ZLHe0/VLM4TS",
     "commit": "8ab8c16414eb2c1a861dfc3e76f458180035a879",
@@ -10,8 +10,8 @@
     }
   },
   "tool_sha256": {
-    "route_a_native.py": "c54dd22e166db8047bc1a70d643fd5849e8db404534742083ae2c78283479818",
-    "route_a_native_parity.py": "c528f3edc5757b9f3046f5e85e538b2012429361bbc221348e7f13f5b44d7b53"
+    "route_a_native.py": "f2d015b794304d88c7091a1ba7110c1d14f15a01e1b34bd4553ebac94a54ee6e",
+    "route_a_native_parity.py": "d5393329cf33119268a5974f67e90521c1e79f1b08b2149811ea63498e3856cd"
   },
   "execution": {
     "device": "cpu",
@@ -26,11 +26,11 @@
   },
   "comparisons": {
     "native_14x14_map_max_abs_error_by_query": [
-      0.029717474676120532,
-      0.02355232711005134
+      8.326672684688674e-17,
+      6.938893903907228e-17
     ],
     "upsample_and_top56_224_vector_max_abs_error_by_query": [
-      0.00014873247823740665,
+      8.326672684688674e-17,
       4.163336342344337e-17
     ],
     "intermediate_max_abs_error_by_query": {
@@ -47,12 +47,12 @@
         1.6653345369377348e-16
       ],
       "large_map": [
-        NaN,
-        NaN
+        1.249000902703301e-16,
+        9.71445146547012e-17
       ],
       "mid_map": [
-        NaN,
-        NaN
+        1.457167719820518e-16,
+        1.942890293094024e-16
       ]
     },
     "source_functions": [
