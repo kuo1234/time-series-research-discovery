@@ -2,3 +2,4 @@ __pycache__/
 *.py[cod]
 experiments/frozen_clip_p1/inputs/
 experiments/frozen_clip_p1/run/*.txt
+experiments/swat_kaggle/inputs/

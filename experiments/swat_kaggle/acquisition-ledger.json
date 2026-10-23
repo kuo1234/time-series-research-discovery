@@ -1,0 +1,34 @@
+{
+  "dataset": "yeeeaten/swat-a1",
+  "dataset_version": 1,
+  "url_host": "www.kaggle.com",
+  "transfer_limit_bytes": 536870912,
+  "transferred_bytes": 246583523,
+  "files": {
+    "SWaT_Dataset_Normal_v1.xlsx": {
+      "expected_bytes": 130566907,
+      "response_headers": {
+        "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "Content-Length": "130566907"
+      },
+      "http_status": 200,
+      "response_bytes": 130566907,
+      "file_bytes": 130566907,
+      "sha256": "fb7bb0a9c10f86ad29d8f2ae4fd09284e7db70c76350f5b2afcca58d9ace6c49",
+      "status": "complete"
+    },
+    "SWaT_Dataset_Attack_v0.xlsx": {
+      "expected_bytes": 116016616,
+      "response_headers": {
+        "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "Content-Length": "116016616"
+      },
+      "http_status": 200,
+      "response_bytes": 116016616,
+      "file_bytes": 116016616,
+      "sha256": "6cc72c24425453879bac1565cae4c6f35ad585a578510ab2a27b325d1bac2e8d",
+      "status": "complete"
+    }
+  },
+  "status": "complete"
+}

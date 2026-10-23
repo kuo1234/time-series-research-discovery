@@ -1,5 +1,7 @@
 # P1b：SWaT 優先的資料集適配性審查
 
+> 後續owner決定（2026-10-23）：先使用Kaggle版本。已採 `yeeeaten/swat-a1` v1並取得兩個指定檔、核對header；詳見 [來源決定與取得紀錄](SWaT_kaggle_source_decision.md)。下文保留先前P1b審查原貌；等待官方申請已不再是owner選用Kaggle的工作流程阻擋。官方等價性與完整label/data gate仍未證明。
+
 查核日：2026-10-23（Asia/Taipei）。依 [PR #14 review 5628055465](https://github.com/kuo1234/time-series-research-discovery/pull/14#pullrequestreview-5628055465) 與 [Issue #13 任務](https://github.com/kuo1234/time-series-research-discovery/issues/13#issuecomment-6364631343)，只查公開頁面、官方 README／summary／LFS pointers 及 Kaggle metadata；未下載 SWaT/HAI/SKAB 原始資料，未做模型、GPU、訓練或付費 API。
 
 ## 唯一判定與選擇規則
