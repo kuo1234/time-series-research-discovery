@@ -144,7 +144,14 @@ def main() -> None:
             )[0].cpu().numpy()
             numpy_scale_map = _harmonic_aggregate(numpy_dissimilarity, local_mask).reshape(14, 14)
             intermediate_errors[f"{scale}_map"].append(
-                float(np.max(np.abs(official_scale_map - numpy_scale_map)))
+                float(
+                    np.max(
+                        np.abs(
+                            np.nan_to_num(official_scale_map)
+                            - np.nan_to_num(numpy_scale_map)
+                        )
+                    )
+                )
             )
 
         from models.model_utils import compute_patch_dissimilarity

@@ -1,6 +1,6 @@
 # Proposal B Phase 0 review: causal risk gate
 
-**Review date:** 2026-10-24  
+**Review date:** 2026-10-24
 **Scope:** Issue [#17](https://github.com/kuo1234/time-series-research-discovery/issues/17), Phase 0 only. No new data rows were opened, no model was run, and no training or GPU work was done. Archived P2 results below are retrospective development illustrations only.
 
 ## Phase 0 decision

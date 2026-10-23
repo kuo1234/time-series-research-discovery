@@ -1,6 +1,6 @@
 # Route A: source audit and bounded CPU review
 
-**Review date:** 2026-10-24  
+**Review date:** 2026-10-24
 **Scope:** Issue 16 Phase 0 only: literature/code audit, artifact audit, and synthetic CPU contract tests. No model, encoder, or actual-case feature evaluation was performed here. No tuning, training, data download, or GPU work was performed.
 
 ## Gate
@@ -97,7 +97,7 @@ No GPU/CLIP/ViT forward, training, actual-feature audit, or data download is aut
 
 `tools/route_a_columns.py` implements the exact grid-to-column geometry and three reference scores above using NumPy. `tests/test_route_a_columns.py` exercises panel/column indexing, malformed token arrays, shared versus independent reference behavior, within-panel column permutation, the shape-only invariant, and finite/nonzero descriptor checks. These tests use synthetic vectors only and say nothing about real CLIP feature quality, alarm calibration, pair semantics, or actual SWaT/HAI performance.
 
-Command: `PYTHONPATH=. uv run --with numpy --with pytest pytest -q tests/test_route_a_columns.py`  
+Command: `PYTHONPATH=. uv run --with numpy --with pytest pytest -q tests/test_route_a_columns.py`
 Result: **7 passed**.
 
 ## References
