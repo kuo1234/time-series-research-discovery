@@ -1,0 +1,56 @@
+# Next Research Options: vision-based multivariate TSAD beyond frozen CLIP
+
+**Review date:** 2026-10-24  
+**Scope:** Research synthesis and initial prioritization; NO new train/test runs.  
+**Independent research Issues:** [A #16](https://github.com/kuo1234/time-series-research-discovery/issues/16) · [B #17](https://github.com/kuo1234/time-series-research-discovery/issues/17) · [C #18](https://github.com/kuo1234/time-series-research-discovery/issues/18). Umbrella [#15](https://github.com/kuo1234/time-series-research-discovery/issues/15).
+
+## 0. Hard empirical evidence from archived P2
+
+Grounding: [P2 results](../P2_attempt2_results.md), [metrics.json](../../experiments/swat_p2_attempt2/results/metrics.json), [frozen P2 design](../P2_frozen_clip_pair_pilot_design.md).
+
+- One SWaT A1 Kaggle version, only FIT101/LIT101, 24 abnormal + 24 normal case-control windows selected by event labels. All 48 cases are now *seen*. Not independent data for evaluating any newly proposed method. Not certified relational anomalies or operational-prevalence false alarm.
+- AUROC/AP: I-full `0.6033/0.5674`; J-joint `0.6137/0.5848`; I-half `0.6727/0.6019`; J-independent memory `0.6085/0.5781`; numeric AR/ARX `0.4010/0.5324` and `0.4288/0.5735`. Joint vs full 4 new wins / 4 new losses under matched positive-vs-normal case ranking (stop threshold of >=3 losses met). The numbers do NOT show statistically significant aggregate deterioration.
+- **Important newly checked property:** in committed `metrics.json`, **every vision arm** (I-full, J, I-half, J-independent) has **0/24 positive cases above its own cal99 normal threshold**, yet **2/24 normal cases exceed that threshold**. These positive rankings were not actionable alarms at the frozen threshold. AR/ARX show 6/24 and 7/24 positive above cal99 respectively but 6/24 and 7/24 normal false alarms in a 50%-balanced sample. No method has established deployment reliability.
+- Calibration uses only **Q=20 normal windows**; treating its interpolated empirical 99th percentile as a proven 1% false-alarm detector would be invalid. Independent exchangeable finite-sample conformal p-values from 20 calibration units cannot resolve below `1/(20+1)=4.76%` when the test is ranked against calibration samples. Correlated overlapping windows reduce effective independent units. Future protocols must distinguish raw empirical quantiles, finite-sample correction, exchangeability assumptions, episode-level false alarms and declared alarm budget.
+- Joint encoded **102** image equivalents vs independent-full **202** (including warmups) and was faster in a single fixed-order GPU run `.5242s` vs `1.6976s`. Order/coldload and memory-peak confounds forbid a production acceleration claim.
+- All four J gains [32,26,21,25] occurred in the **later** chronological half; 3/4 J losses [17,20,8] in the **earlier** half and 1 [30] in later. All eight cases were **below their visual cal99 attack threshold**. This suggests testing mode/period confounding, not claiming a proven domain shift or that the 14-column pool is causal. ID21 is a 35,900-s prolonged event sampled centrally; does not measure onset.
+- P2 vision was **mean-pooled 7x14 patch token features per panel from a full-224 image**. It was *not* ViT4TS original full-series multiscale scorer, and the JIT-loader path used the installed GELU default despite OpenAI registry QuickGELU metadata. Do not claim upstream VLM4TS was faithfully evaluated or that CLIP cannot work.
+
+## 1. Competing proposals — ranked for a resource-limited thesis
+
+| Option | Candidate RQ | Frozen requirement? | Benefit / strongest objection | First gate and cost |
+|---|---|---|---|---|
+| **A — explicit temporal alignment and relation score** | Can one image encode keep **14 aligned temporal column descriptors** and improve *calibrated* event detection vs global pooling at matched quality-cost? | **No**; frozen extraction is efficient starting control, learned head permitted only in a new study | Directly diagnoses original scorer but high overlap with VETime, P-ALIGN, VLM4TS and CATCH; poor alarm score may persist; a column scorer is not itself novel | **Start first**: code/paper audit + CPU layout/unit tests and data/alarm qualification; no models yet ([#16](https://github.com/kuo1234/time-series-research-discovery/issues/16)) |
+| **B — selective second encoding** | Can cheap *causal* confidence/shape evidence predict which windows need independent/high-res second pass while preserving event/onset recall under a fixed **total** compute/false-alarm budget? | No; lightweight learned gate optional | Strong engineering application and P2 work-count evidence; saturated by hierarchical coarse→fine and VLM4TS screening unless a specific **blind-gate miss** and rescue criterion is demonstrated. The 48 cases cannot estimate stream-level gate recall | Second: causal budget model/data audit and CPU-only oracle-vs-observable feasibility diagnostics; no model inference ([#17](https://github.com/kuo1234/time-series-research-discovery/issues/17)) |
+| **C — normal-only learned relation adapter** | Does normal-only process-aware patch consistency training yield genuinely new relation anomaly sensitivity vs equal-budget linear head/numeric comparator? | **No**; adapter or limited LoRA possible | A bigger *trainability/representation* change; greatest novelty overlap with VETime/P-ALIGN/CATCH/MoECLIP/PaAno; no certified relation-only GT and donor negative confounds | Third: prior-art/loss/negative-construction audit first; no GPU training authorization yet ([#18](https://github.com/kuo1234/time-series-research-discovery/issues/18)) |
+
+**Recommendation:** prioritize A's falsification and calibration/data check, maintain B as a conditional cost-direction alternative, and hold C training until evidence survives stronger simple baselines. This is a priority order, **not** evidence of a publishable novelty gap.
+
+## 2. Source-backed novelty opposition (not a cleared novelty search)
+
+| Nearest work | Verified original contribution | What our proposal must NOT relabel as novel |
+|---|---|---|
+| [VLM4TS, AAAI 2026](https://ojs.aaai.org/index.php/AAAI/article/view/39319) | ViT4TS visual candidate screening then VLM contextual verification; zero time-series training | 'two-stage' or rendering time series as images |
+| [VETime, arXiv 2602.16681](https://arxiv.org/abs/2602.16681) | Reversible image conversion, learned patch-level temporal alignment and task-adaptive fusion with 1D time series features | time-axis restoration, visual/numeric fusion, trainable contrastive head per se |
+| [P-ALIGN, Scientific Reports 2026](https://www.nature.com/articles/s41598-026-43236-x) | Patch-based spatiotemporal alignment, prototype/contrastive embeddings | 'patch + prototype' |
+| [PaAno, ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/5991785875cf5eee9c29e2ed7d26d1c0-Abstract-Conference.html) | Lightweight trainable 1D temporal-patch encoder with normal reference comparison | a small patch network instead of a heavy vision backbone |
+| [CATCH, ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/2b25c39788e5cf11d3541de433ebf4c0-Abstract-Conference.html) | Patch-specific frequency-channel correlation modeling via masked attention | attention / channel mixing as an idea |
+| [MoECLIP, CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Park_MoECLIP_Patch-Specialized_Experts_for_Zero-shot_Anomaly_Detection_CVPR_2026_paper.html) | Patch-specific LoRA experts in image anomaly detection, not TSAD | adding LoRA / dynamic per-patch experts |
+| [Lu & Zhang, Scientific Reports, Aug 2026](https://www.nature.com/articles/s41598-026-66814-5) | Budgeted coarse-to-fine TSAD via candidate-retention fraction rho, with need to separate retrospective from causal modes | choosing some windows for expensive detector |
+| [Adaptive conformal TSFM anomaly detection, ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/f54c9fc57aa6e1c72400cc127917fcf8-Abstract-Conference.html); [Conformalized thresholding, 2026](https://proceedings.mlr.press/v329/xu26a.html) | Calibrated anomaly scores and false-alarm decisioning | conformal / uncertainty calibration by itself |
+
+**Novelty thresholds:** A must contribute a particular *compression-sensitive cross-channel/time failure resolution* at matched alarm budget; B must show a causal observable pre-escalation signal rescues anomalies that naive gates miss; C must isolate a genuinely new *normal-only* dependence-training mechanism beyond mode/marginal artifacts and simple numeric controls. A generic layer/score/LoRA addition is insufficient.
+
+## 3. Shared experiment validity rules (must apply to all)
+
+- **No reuse of the seen SWaT 48 as a held-out confirmation set.** Development/diagnostics only. Verify episode/time/source-level disjoint splits and meaningful affected-channel labels; attack labels alone are general intervention intervals. [Official SWaT dataset characteristics](https://www.sutd.edu.sg/itrust/itrust-labs/datasets/dataset-characteristics/swat/) specify 51 sensors/actuators and 41 attack scenarios, not 'pure relation-only' tags. Kaggle mirror is not automatically official-equivalent or distribution-authorized.
+- Additional real data for independent evaluation: [Exathlon](https://github.com/exathlonbenchmark/exathlon) provides real Spark telemetry with injected anomalies and labeled cause/effect intervals; verify valid pair semantics and workload/operating modes. HAI, if accessible legally, may offer independent ICS events but release-specific tags and scenario metadata require confirmation. No new raw data uploaded.
+- Adequate **normal-only calibration** of operational alarm FPR under repeated overlapping windows and operating modes, no test-optimized thresholds. Distinguish events detected vs event onset, budget-matched cost, delay, alert-rate and raw AUROC/AP. Do not declare conformal coverage without valid exchangeability.
+- All model/training/inference choices **frozen before fresh test-score exposure**; direct alternatives need independent baselines, proper negative/sham controls. Explicit STOP if numeric-only detector dominates comparable quality/cost or result survives only favorable seen cases.
+- One credible *local optimization of one existing mechanism* is enough for master's thesis; do **not** require beating every 2026 SOTA or fitting VLM, but equally do not claim novelty merely by lowering call count.
+
+## 4. Authorization and next actions
+
+**Now allowed:** the three Issues' CPU-only source/implementation reviews, mathematical mechanism diagnostics and synthetic unit tests, separate documentation branches/PRs. **Not authorized now:** additional GPU model invocations, adapter/LoRA training, re-scoring the old P2 cases as proof, official SWaT redistribution, full benchmark sweeps or paid APIs. Each Issue must independently conclude `RESEARCHABLE`, `PRIOR_ART_STOP` or `DATA/PROTOCOL_BLOCKED`. Owner then picks **one** method for a genuinely fresh, bounded pilot.
+
+**Bottom line:** 'frozen' is a *baseline*, not a thesis constraint. The study's strongest discovery may be **calibrated detectability**, not raw AUROC. For future tasks, refer to this snapshot and individual issues, not the historical root README's original shortlist.
