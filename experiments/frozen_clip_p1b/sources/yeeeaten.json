@@ -1,0 +1,90 @@
+{
+  "observed_utc": "2026-10-23T12:19:12.449725+00:00",
+  "ref": "yeeeaten/swat-a1",
+  "binaries_downloaded": false,
+  "view": {
+    "url": "https://www.kaggle.com/api/v1/datasets/view/yeeeaten/swat-a1",
+    "response_bytes": 1805,
+    "response_sha256": "673c8114d23cc30f8a33a3f8604bcea37cfa38b66b37ef97d931cb3252ff805f",
+    "fields": {
+      "ref": "yeeeaten/swat-a1",
+      "title": "SWaT A1",
+      "ownerRef": "yeeeaten",
+      "currentVersionNumber": 1,
+      "totalBytes": 377576958,
+      "licenseName": "Other (specified in description)",
+      "lastUpdated": "2025-12-02T07:10:57.96Z",
+      "description": ""
+    }
+  },
+  "list": {
+    "url": "https://www.kaggle.com/api/v1/datasets/list/yeeeaten/swat-a1",
+    "response_bytes": 1172,
+    "response_sha256": "32cd9889d2bb92f4cc4fa33cbe40802f48b2b1d9b04bc46879cb0b28b7683163",
+    "fields": {
+      "datasetFiles": [
+        {
+          "nameNullable": "SWaT_Dataset_Attack_v0.xlsx",
+          "ref": "",
+          "datasetRef": "",
+          "hasDatasetRef": false,
+          "ownerRef": "",
+          "hasOwnerRef": false,
+          "name": "SWaT_Dataset_Attack_v0.xlsx",
+          "hasName": true,
+          "creationDate": "2025-12-02T07:11:02.549Z",
+          "description": "",
+          "hasDescription": false,
+          "fileType": "",
+          "hasFileType": false,
+          "url": "",
+          "hasUrl": false,
+          "totalBytes": 116016616,
+          "columns": []
+        },
+        {
+          "nameNullable": "SWaT_Dataset_Normal_v0.xlsx",
+          "ref": "",
+          "datasetRef": "",
+          "hasDatasetRef": false,
+          "ownerRef": "",
+          "hasOwnerRef": false,
+          "name": "SWaT_Dataset_Normal_v0.xlsx",
+          "hasName": true,
+          "creationDate": "2025-12-02T07:11:02.253Z",
+          "description": "",
+          "hasDescription": false,
+          "fileType": "",
+          "hasFileType": false,
+          "url": "",
+          "hasUrl": false,
+          "totalBytes": 130993435,
+          "columns": []
+        },
+        {
+          "nameNullable": "SWaT_Dataset_Normal_v1.xlsx",
+          "ref": "",
+          "datasetRef": "",
+          "hasDatasetRef": false,
+          "ownerRef": "",
+          "hasOwnerRef": false,
+          "name": "SWaT_Dataset_Normal_v1.xlsx",
+          "hasName": true,
+          "creationDate": "2025-12-02T07:11:02.546Z",
+          "description": "",
+          "hasDescription": false,
+          "fileType": "",
+          "hasFileType": false,
+          "url": "",
+          "hasUrl": false,
+          "totalBytes": 130566907,
+          "columns": []
+        }
+      ],
+      "errorMessage": "",
+      "hasErrorMessage": false,
+      "nextPageToken": "",
+      "hasNextPageToken": false
+    }
+  }
+}

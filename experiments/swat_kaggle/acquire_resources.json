@@ -1,0 +1,9 @@
+{
+  "wall_seconds": 20.151642,
+  "peak_working_set_bytes": 33112064,
+  "exit_code": 0,
+  "stopped": null,
+  "polling_ms": 100,
+  "model_calls": 0,
+  "training_calls": 0
+}

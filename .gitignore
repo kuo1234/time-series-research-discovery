@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+experiments/frozen_clip_p1/inputs/
+experiments/frozen_clip_p1/run/*.txt
+experiments/swat_kaggle/inputs/
+experiments/swat_p1c/scratch/
+experiments/swat_p2_run/private/
+experiments/swat_p2_attempt2/private/

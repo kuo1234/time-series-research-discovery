@@ -1,0 +1,22 @@
+{
+  "id": "SWAT_FROZEN_CLIP_PAIR_CASE_CONTROL_P2_V1",
+  "date": "2026-10-24",
+  "mode": "EXPLORATORY_CASE_CONTROL_DESIGN_ONLY",
+  "source": "yeeeaten/swat-a1@1; pinned existing XLSX and validated local memmaps",
+  "label_contract": "SWAT_LABEL_ALIAS_V2 exact main mapping and conservative whole-component censor; unknown ID18 excluded under both",
+  "inherit": "P1c FIT101/LIT101, 80/20 Normal split, q01/q99+tanh scaler, R32/Q20, W224/S56 full grid and gap segments, renderer_mapping.json",
+  "new_case_eligibility": "intersection/min(224,full original event length)>=.5; no truncation; original IoU>=.1 reported separately",
+  "positive_event_pool": "valid under both policies, with a complete original-grid eligible window wholly inside its chronological half and no intersection with any other attack/uncertain event",
+  "positive_ids": "per half chronological pool sorted by event start; take floor(j*(M-1)/11), j0..11; never use model scores or signal appearance",
+  "positive_window": "closest midpoint to original full event midpoint; tie earlier start; positive cases cannot overlap; shortage/collision means DESIGN_NOT_FEASIBLE, no resampling",
+  "negative_windows": "12 per half; zero overlap with any attack or censored component; same half and uninterrupted 1-second support, no overlapping primary windows",
+  "negative_match": "greedy positives in chronological order; minimum circular time-of-day midpoint difference (86400 seconds), then absolute midpoint-time difference, then earliest raw start",
+  "operating_mode_match": "NOT_VERIFIED: only time-of-day and chronological half are matched; additional actuators not used as oracle selection",
+  "cohort": {"primary_windows":48,"positive_events_per_half":12,"normal_windows_per_half":12,"boundary_controls":0},
+  "score_blind_freeze": "config/code/inputs/case IDs/sealed manifest before model load; no inference authorization",
+  "arms": ["independent_full_2images","joint_1image","independent_half_2images","joint_shared_vs_independent_memory_feature_reuse","numeric_AR_and_ARX_same_pair"],
+  "encoding_budget": {"N":48,"R":32,"Q":20,"independent_full":200,"joint":100,"independent_half":200,"scorer_ablation_extra":0,"total_unique_image_equivalents":500,"fixed_encoder_warmup_per_visual_arm":2,"total_with_warmup":506,"absolute_image_equivalent_cap":800,"proposed_gpu_wall_seconds_cap":1200,"model_execution_authorized":false},
+  "resources_now": {"network_bytes":0,"process_rss_bytes":2147483648,"new_disk_bytes":2147483648,"wall_seconds":1800,"model_calls":0,"signal_images":0,"training_calls":0},
+  "reporting": "balanced-case AUROC/AP only; event-level selected cases and score deltas, normal-case score distribution, per-case wins/losses; no deployment precision/F1 or whole-horizon accuracy claims",
+  "confirmation": "whole SWaT and independent dataset/episodes require a future separately frozen confirmatory study"
+}

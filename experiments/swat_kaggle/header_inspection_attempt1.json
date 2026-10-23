@@ -1,0 +1,6 @@
+{
+  "status": "FAILED",
+  "reason": "Expected FIT101 header was not in first 128 shared strings; no worksheet data scan or labels read",
+  "correction": "Parse bounded sharedStrings metadata table, retain only tag/header names; header still required within first two worksheet rows",
+  "data_or_parameter_change": false
+}

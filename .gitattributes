@@ -1,0 +1,27 @@
+# Preserve the exact bytes bound by the pre-GT manifest.
+tools/p1_preflight.py -text whitespace=cr-at-eol
+experiments/frozen_clip_p1/pre_execution_protocol.md -text
+tools/swat_stream.py -text whitespace=cr-at-eol
+tools/swat_p1c.py -text whitespace=cr-at-eol
+experiments/swat_p1c/protocol.json -text
+experiments/swat_p1c/*.json -text whitespace=cr-at-eol
+tools/swat_labels_v2.py -text whitespace=cr-at-eol
+tools/swat_p1d.py -text whitespace=cr-at-eol
+experiments/swat_p1d/*.json -text whitespace=cr-at-eol
+tools/swat_p2_cases.py -text whitespace=cr-at-eol
+tools/swat_p2_freeze.py -text whitespace=cr-at-eol
+experiments/swat_p2/*.json -text whitespace=cr-at-eol
+research/P2_frozen_clip_pair_pilot_design.md -text whitespace=cr-at-eol
+tools/run_swat_p2.ps1 -text whitespace=cr-at-eol
+tools/swat_p2_run.py -text whitespace=cr-at-eol
+tools/swat_p2_vision.py -text whitespace=cr-at-eol
+tools/swat_p2_numeric.py -text whitespace=cr-at-eol
+tools/swat_p2_metrics.py -text whitespace=cr-at-eol
+tools/run_swat_p2_remote.sh -text
+experiments/swat_p2_run/*.json -text whitespace=cr-at-eol
+tools/swat_openai_jit_loader.py -text whitespace=cr-at-eol
+tools/swat_attempt2_cpu_preflight.py -text whitespace=cr-at-eol
+tools/swat_p2_attempt2_vision.py -text whitespace=cr-at-eol
+tools/swat_p2_attempt2_run.py -text whitespace=cr-at-eol
+tools/run_swat_p2_attempt2_remote.sh -text
+experiments/swat_p2_attempt2/*.json -text whitespace=cr-at-eol

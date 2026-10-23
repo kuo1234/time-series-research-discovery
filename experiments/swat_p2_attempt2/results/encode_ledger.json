@@ -1,0 +1,175 @@
+{
+  "image_equivalents": 506,
+  "forward_invocations": 28,
+  "cap": 800,
+  "attempts": [
+    {
+      "arm": "I-full",
+      "image_equivalents": 2,
+      "forward_invocation": 1,
+      "status": "success"
+    },
+    {
+      "arm": "I-full",
+      "image_equivalents": 20,
+      "forward_invocation": 2,
+      "status": "success"
+    },
+    {
+      "arm": "I-full",
+      "image_equivalents": 20,
+      "forward_invocation": 3,
+      "status": "success"
+    },
+    {
+      "arm": "I-full",
+      "image_equivalents": 20,
+      "forward_invocation": 4,
+      "status": "success"
+    },
+    {
+      "arm": "I-full",
+      "image_equivalents": 20,
+      "forward_invocation": 5,
+      "status": "success"
+    },
+    {
+      "arm": "I-full",
+      "image_equivalents": 20,
+      "forward_invocation": 6,
+      "status": "success"
+    },
+    {
+      "arm": "I-full",
+      "image_equivalents": 20,
+      "forward_invocation": 7,
+      "status": "success"
+    },
+    {
+      "arm": "I-full",
+      "image_equivalents": 20,
+      "forward_invocation": 8,
+      "status": "success"
+    },
+    {
+      "arm": "I-full",
+      "image_equivalents": 20,
+      "forward_invocation": 9,
+      "status": "success"
+    },
+    {
+      "arm": "I-full",
+      "image_equivalents": 20,
+      "forward_invocation": 10,
+      "status": "success"
+    },
+    {
+      "arm": "I-full",
+      "image_equivalents": 20,
+      "forward_invocation": 11,
+      "status": "success"
+    },
+    {
+      "arm": "J-joint",
+      "image_equivalents": 2,
+      "forward_invocation": 12,
+      "status": "success"
+    },
+    {
+      "arm": "J-joint",
+      "image_equivalents": 20,
+      "forward_invocation": 13,
+      "status": "success"
+    },
+    {
+      "arm": "J-joint",
+      "image_equivalents": 20,
+      "forward_invocation": 14,
+      "status": "success"
+    },
+    {
+      "arm": "J-joint",
+      "image_equivalents": 20,
+      "forward_invocation": 15,
+      "status": "success"
+    },
+    {
+      "arm": "J-joint",
+      "image_equivalents": 20,
+      "forward_invocation": 16,
+      "status": "success"
+    },
+    {
+      "arm": "J-joint",
+      "image_equivalents": 20,
+      "forward_invocation": 17,
+      "status": "success"
+    },
+    {
+      "arm": "I-half",
+      "image_equivalents": 2,
+      "forward_invocation": 18,
+      "status": "success"
+    },
+    {
+      "arm": "I-half",
+      "image_equivalents": 20,
+      "forward_invocation": 19,
+      "status": "success"
+    },
+    {
+      "arm": "I-half",
+      "image_equivalents": 20,
+      "forward_invocation": 20,
+      "status": "success"
+    },
+    {
+      "arm": "I-half",
+      "image_equivalents": 20,
+      "forward_invocation": 21,
+      "status": "success"
+    },
+    {
+      "arm": "I-half",
+      "image_equivalents": 20,
+      "forward_invocation": 22,
+      "status": "success"
+    },
+    {
+      "arm": "I-half",
+      "image_equivalents": 20,
+      "forward_invocation": 23,
+      "status": "success"
+    },
+    {
+      "arm": "I-half",
+      "image_equivalents": 20,
+      "forward_invocation": 24,
+      "status": "success"
+    },
+    {
+      "arm": "I-half",
+      "image_equivalents": 20,
+      "forward_invocation": 25,
+      "status": "success"
+    },
+    {
+      "arm": "I-half",
+      "image_equivalents": 20,
+      "forward_invocation": 26,
+      "status": "success"
+    },
+    {
+      "arm": "I-half",
+      "image_equivalents": 20,
+      "forward_invocation": 27,
+      "status": "success"
+    },
+    {
+      "arm": "I-half",
+      "image_equivalents": 20,
+      "forward_invocation": 28,
+      "status": "success"
+    }
+  ]
+}

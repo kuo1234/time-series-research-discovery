@@ -1,0 +1,17 @@
+{
+  "npz_sha256": "1aae47b890ab06a2b6b46cea372d09196d489bd7b2c4ec619329e599070fc4ed",
+  "bytes": 5264722,
+  "source_sha256": {
+    "attack": "6cc72c24425453879bac1565cae4c6f35ad585a578510ab2a27b325d1bac2e8d",
+    "normal": "fb7bb0a9c10f86ad29d8f2ae4fd09284e7db70c76350f5b2afcca58d9ace6c49"
+  },
+  "scratch_sha256": {
+    "attack.label_refs.npy": "630ae6f298642991f0fd30b5ea37be316f957c1d3067f50ab2e2c22ac792a91d",
+    "attack.numeric.npy": "4349e349814a93f24cd22413ef2b731264fafabdf4a0ba30fae811955c238130",
+    "attack.timestamps.npy": "c52d71e584a26d1e210339d25a39e510772dd07261f44a54cfae7aea18fb8112",
+    "normal.label_refs.npy": "53abe61a6a2bb712cc87941490c883c49ee94cc08b619c193704fac8576aa1dc",
+    "normal.numeric.npy": "2fac70af8e1d16b77829da7f54a6ac6fce1196a799271482e38d721b6b5c944b",
+    "normal.timestamps.npy": "c2b077386c1ae48f04b48f29cdea1161aa4daaf0601bb0f9e55fcbb31836331b"
+  },
+  "old_snapshot_verified": true
+}

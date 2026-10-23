@@ -1,0 +1,50 @@
+{
+  "terminal_status": "P2_PILOT_BLOCKED",
+  "failed_stage": "checkpoint_load_before_first_forward",
+  "numeric_completed": true,
+  "partial_numeric_metrics": {
+    "AR": {
+      "AUROC": 0.4010416666666667,
+      "AP": 0.5324435369683715,
+      "positive_cases": 24,
+      "normal_cases": 24
+    },
+    "ARX": {
+      "AUROC": 0.4288194444444444,
+      "AP": 0.5734662365538186,
+      "positive_cases": 24,
+      "normal_cases": 24
+    }
+  },
+  "chosen_numeric_lag": 8,
+  "CLIP_image_equivalents_attempted": 0,
+  "CLIP_forward_invocations": 0,
+  "gpu_peak_allocated_bytes": null,
+  "gpu_peak_reserved_bytes": null,
+  "gpu_timing": "NOT_MEASURED_CHECKPOINT_LOAD_FAILED",
+  "process_wall_seconds_from_time_v": 6.55,
+  "process_peak_rss_bytes_from_time_v": 1664229376,
+  "checkpoint_size": 350837078,
+  "checkpoint_sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+  "checkpoint_fetches": 0,
+  "checkpoint_download_bytes": 0,
+  "evaluation_network_bytes": 0,
+  "authorized_local_to_remote_input_bundle_bytes": 3862428,
+  "runner_commit": "b7760ad",
+  "execution_lock_sha256": "a3573e2b25dd666894efa462b4497688c467931a149b363b26f05bc9a86b1955",
+  "environment": {
+    "host": "spark-3994",
+    "GPU": "NVIDIA GB10",
+    "torch": "2.13.0+cu130",
+    "open_clip": "3.2.0"
+  },
+  "study_STOP_verdict": "NOT_EVALUATED_INCOMPLETE_VISUAL_ARMS",
+  "rerun_performed": false,
+  "model_variant_changed": false,
+  "numeric_wall_seconds": {
+    "final_fit": 1.0433926647529006,
+    "fit_selection": 0.10227322299033403,
+    "scoring": 0.0049586547538638115,
+    "total": 2.1778166005387902
+  }
+}

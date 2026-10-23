@@ -1,0 +1,883 @@
+{
+  "cap": 64,
+  "count": 25,
+  "encoder_sensitivity_proven": false,
+  "images": [
+    {
+      "file": "ref00_joint.png",
+      "metadata": {
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_stats": [
+          {
+            "clipped_samples": 0,
+            "missing_samples": 0
+          },
+          {
+            "clipped_samples": 0,
+            "missing_samples": 0
+          }
+        ],
+        "panel_time_map": {
+          "linear": true,
+          "time_end_exclusive": 224,
+          "time_start_inclusive": 0,
+          "x0": 0,
+          "x1": 223
+        },
+        "panels": [
+          {
+            "channel": "34",
+            "y0": 0,
+            "y1": 112
+          },
+          {
+            "channel": "35",
+            "y0": 112,
+            "y1": 224
+          }
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "width": 224
+      },
+      "start": 0
+    },
+    {
+      "file": "ref00_independent_a.png",
+      "metadata": {
+        "channel": "34",
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_rows": [
+          0,
+          224
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "signal_rows": 14,
+        "signal_rows_bounds": [
+          0,
+          224
+        ],
+        "stats": {
+          "clipped_samples": 0,
+          "missing_samples": 0
+        },
+        "width": 224
+      },
+      "start": 0
+    },
+    {
+      "file": "ref00_independent_b.png",
+      "metadata": {
+        "channel": "35",
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_rows": [
+          0,
+          224
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "signal_rows": 14,
+        "signal_rows_bounds": [
+          0,
+          224
+        ],
+        "stats": {
+          "clipped_samples": 0,
+          "missing_samples": 0
+        },
+        "width": 224
+      },
+      "start": 0
+    },
+    {
+      "file": "ref00_half_a.png",
+      "metadata": {
+        "channel": "34",
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_rows": [
+          0,
+          112
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "signal_rows": 7,
+        "signal_rows_bounds": [
+          0,
+          112
+        ],
+        "stats": {
+          "clipped_samples": 0,
+          "missing_samples": 0
+        },
+        "width": 224
+      },
+      "start": 0
+    },
+    {
+      "file": "ref00_half_b.png",
+      "metadata": {
+        "channel": "35",
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_rows": [
+          112,
+          224
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "signal_rows": 7,
+        "signal_rows_bounds": [
+          112,
+          224
+        ],
+        "stats": {
+          "clipped_samples": 0,
+          "missing_samples": 0
+        },
+        "width": 224
+      },
+      "start": 0
+    },
+    {
+      "file": "ref01_joint.png",
+      "metadata": {
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_stats": [
+          {
+            "clipped_samples": 0,
+            "missing_samples": 0
+          },
+          {
+            "clipped_samples": 0,
+            "missing_samples": 0
+          }
+        ],
+        "panel_time_map": {
+          "linear": true,
+          "time_end_exclusive": 224,
+          "time_start_inclusive": 0,
+          "x0": 0,
+          "x1": 223
+        },
+        "panels": [
+          {
+            "channel": "34",
+            "y0": 0,
+            "y1": 112
+          },
+          {
+            "channel": "35",
+            "y0": 112,
+            "y1": 224
+          }
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "width": 224
+      },
+      "start": 672
+    },
+    {
+      "file": "ref01_independent_a.png",
+      "metadata": {
+        "channel": "34",
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_rows": [
+          0,
+          224
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "signal_rows": 14,
+        "signal_rows_bounds": [
+          0,
+          224
+        ],
+        "stats": {
+          "clipped_samples": 0,
+          "missing_samples": 0
+        },
+        "width": 224
+      },
+      "start": 672
+    },
+    {
+      "file": "ref01_independent_b.png",
+      "metadata": {
+        "channel": "35",
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_rows": [
+          0,
+          224
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "signal_rows": 14,
+        "signal_rows_bounds": [
+          0,
+          224
+        ],
+        "stats": {
+          "clipped_samples": 0,
+          "missing_samples": 0
+        },
+        "width": 224
+      },
+      "start": 672
+    },
+    {
+      "file": "ref01_half_a.png",
+      "metadata": {
+        "channel": "34",
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_rows": [
+          0,
+          112
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "signal_rows": 7,
+        "signal_rows_bounds": [
+          0,
+          112
+        ],
+        "stats": {
+          "clipped_samples": 0,
+          "missing_samples": 0
+        },
+        "width": 224
+      },
+      "start": 672
+    },
+    {
+      "file": "ref01_half_b.png",
+      "metadata": {
+        "channel": "35",
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_rows": [
+          112,
+          224
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "signal_rows": 7,
+        "signal_rows_bounds": [
+          112,
+          224
+        ],
+        "stats": {
+          "clipped_samples": 0,
+          "missing_samples": 0
+        },
+        "width": 224
+      },
+      "start": 672
+    },
+    {
+      "file": "ref02_joint.png",
+      "metadata": {
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_stats": [
+          {
+            "clipped_samples": 0,
+            "missing_samples": 0
+          },
+          {
+            "clipped_samples": 0,
+            "missing_samples": 0
+          }
+        ],
+        "panel_time_map": {
+          "linear": true,
+          "time_end_exclusive": 224,
+          "time_start_inclusive": 0,
+          "x0": 0,
+          "x1": 223
+        },
+        "panels": [
+          {
+            "channel": "34",
+            "y0": 0,
+            "y1": 112
+          },
+          {
+            "channel": "35",
+            "y0": 112,
+            "y1": 224
+          }
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "width": 224
+      },
+      "start": 1400
+    },
+    {
+      "file": "ref02_independent_a.png",
+      "metadata": {
+        "channel": "34",
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_rows": [
+          0,
+          224
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "signal_rows": 14,
+        "signal_rows_bounds": [
+          0,
+          224
+        ],
+        "stats": {
+          "clipped_samples": 0,
+          "missing_samples": 0
+        },
+        "width": 224
+      },
+      "start": 1400
+    },
+    {
+      "file": "ref02_independent_b.png",
+      "metadata": {
+        "channel": "35",
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_rows": [
+          0,
+          224
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "signal_rows": 14,
+        "signal_rows_bounds": [
+          0,
+          224
+        ],
+        "stats": {
+          "clipped_samples": 0,
+          "missing_samples": 0
+        },
+        "width": 224
+      },
+      "start": 1400
+    },
+    {
+      "file": "ref02_half_a.png",
+      "metadata": {
+        "channel": "34",
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_rows": [
+          0,
+          112
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "signal_rows": 7,
+        "signal_rows_bounds": [
+          0,
+          112
+        ],
+        "stats": {
+          "clipped_samples": 0,
+          "missing_samples": 0
+        },
+        "width": 224
+      },
+      "start": 1400
+    },
+    {
+      "file": "ref02_half_b.png",
+      "metadata": {
+        "channel": "35",
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_rows": [
+          112,
+          224
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "signal_rows": 7,
+        "signal_rows_bounds": [
+          112,
+          224
+        ],
+        "stats": {
+          "clipped_samples": 0,
+          "missing_samples": 0
+        },
+        "width": 224
+      },
+      "start": 1400
+    },
+    {
+      "file": "ref03_joint.png",
+      "metadata": {
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_stats": [
+          {
+            "clipped_samples": 0,
+            "missing_samples": 0
+          },
+          {
+            "clipped_samples": 0,
+            "missing_samples": 0
+          }
+        ],
+        "panel_time_map": {
+          "linear": true,
+          "time_end_exclusive": 224,
+          "time_start_inclusive": 0,
+          "x0": 0,
+          "x1": 223
+        },
+        "panels": [
+          {
+            "channel": "34",
+            "y0": 0,
+            "y1": 112
+          },
+          {
+            "channel": "35",
+            "y0": 112,
+            "y1": 224
+          }
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "width": 224
+      },
+      "start": 2128
+    },
+    {
+      "file": "ref03_independent_a.png",
+      "metadata": {
+        "channel": "34",
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_rows": [
+          0,
+          224
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "signal_rows": 14,
+        "signal_rows_bounds": [
+          0,
+          224
+        ],
+        "stats": {
+          "clipped_samples": 0,
+          "missing_samples": 0
+        },
+        "width": 224
+      },
+      "start": 2128
+    },
+    {
+      "file": "ref03_independent_b.png",
+      "metadata": {
+        "channel": "35",
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_rows": [
+          0,
+          224
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "signal_rows": 14,
+        "signal_rows_bounds": [
+          0,
+          224
+        ],
+        "stats": {
+          "clipped_samples": 0,
+          "missing_samples": 0
+        },
+        "width": 224
+      },
+      "start": 2128
+    },
+    {
+      "file": "ref03_half_a.png",
+      "metadata": {
+        "channel": "34",
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_rows": [
+          0,
+          112
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "signal_rows": 7,
+        "signal_rows_bounds": [
+          0,
+          112
+        ],
+        "stats": {
+          "clipped_samples": 0,
+          "missing_samples": 0
+        },
+        "width": 224
+      },
+      "start": 2128
+    },
+    {
+      "file": "ref03_half_b.png",
+      "metadata": {
+        "channel": "35",
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_rows": [
+          112,
+          224
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "signal_rows": 7,
+        "signal_rows_bounds": [
+          112,
+          224
+        ],
+        "stats": {
+          "clipped_samples": 0,
+          "missing_samples": 0
+        },
+        "width": 224
+      },
+      "start": 2128
+    },
+    {
+      "file": "transform_equal.png",
+      "metadata": {
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_stats": [
+          {
+            "clipped_samples": 0,
+            "missing_samples": 0
+          },
+          {
+            "clipped_samples": 0,
+            "missing_samples": 0
+          }
+        ],
+        "panel_time_map": {
+          "linear": true,
+          "time_end_exclusive": 224,
+          "time_start_inclusive": 0,
+          "x0": 0,
+          "x1": 223
+        },
+        "panels": [
+          {
+            "channel": "34",
+            "y0": 0,
+            "y1": 112
+          },
+          {
+            "channel": "35",
+            "y0": 112,
+            "y1": 224
+          }
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "width": 224
+      },
+      "missing_support": 0,
+      "semantics_only": true,
+      "source": "analytic geometry only; no SMD event",
+      "start": 0
+    },
+    {
+      "file": "transform_prescribed_lag_16.png",
+      "metadata": {
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_stats": [
+          {
+            "clipped_samples": 0,
+            "missing_samples": 0
+          },
+          {
+            "clipped_samples": 0,
+            "missing_samples": 16
+          }
+        ],
+        "panel_time_map": {
+          "linear": true,
+          "time_end_exclusive": 224,
+          "time_start_inclusive": 0,
+          "x0": 0,
+          "x1": 223
+        },
+        "panels": [
+          {
+            "channel": "34",
+            "y0": 0,
+            "y1": 112
+          },
+          {
+            "channel": "35",
+            "y0": 112,
+            "y1": 224
+          }
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "width": 224
+      },
+      "missing_support": 16,
+      "semantics_only": true,
+      "source": "analytic geometry only; no SMD event",
+      "start": 0
+    },
+    {
+      "file": "transform_phase_order.png",
+      "metadata": {
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_stats": [
+          {
+            "clipped_samples": 0,
+            "missing_samples": 0
+          },
+          {
+            "clipped_samples": 0,
+            "missing_samples": 0
+          }
+        ],
+        "panel_time_map": {
+          "linear": true,
+          "time_end_exclusive": 224,
+          "time_start_inclusive": 0,
+          "x0": 0,
+          "x1": 223
+        },
+        "panels": [
+          {
+            "channel": "34",
+            "y0": 0,
+            "y1": 112
+          },
+          {
+            "channel": "35",
+            "y0": 112,
+            "y1": 224
+          }
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "width": 224
+      },
+      "missing_support": 0,
+      "semantics_only": true,
+      "source": "analytic geometry only; no SMD event",
+      "start": 0
+    },
+    {
+      "file": "transform_label_swap.png",
+      "metadata": {
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_stats": [
+          {
+            "clipped_samples": 0,
+            "missing_samples": 0
+          },
+          {
+            "clipped_samples": 0,
+            "missing_samples": 0
+          }
+        ],
+        "panel_time_map": {
+          "linear": true,
+          "time_end_exclusive": 224,
+          "time_start_inclusive": 0,
+          "x0": 0,
+          "x1": 223
+        },
+        "panels": [
+          {
+            "channel": "35",
+            "y0": 0,
+            "y1": 112
+          },
+          {
+            "channel": "34",
+            "y0": 112,
+            "y1": 224
+          }
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "width": 224
+      },
+      "missing_support": 0,
+      "semantics_only": true,
+      "source": "analytic geometry only; no SMD event",
+      "start": 0
+    },
+    {
+      "file": "transform_channel_duplication.png",
+      "metadata": {
+        "clip_domain": [
+          -4.0,
+          4.0
+        ],
+        "height": 224,
+        "missing_interpolation": false,
+        "panel_stats": [
+          {
+            "clipped_samples": 0,
+            "missing_samples": 0
+          },
+          {
+            "clipped_samples": 0,
+            "missing_samples": 0
+          }
+        ],
+        "panel_time_map": {
+          "linear": true,
+          "time_end_exclusive": 224,
+          "time_start_inclusive": 0,
+          "x0": 0,
+          "x1": 223
+        },
+        "panels": [
+          {
+            "channel": "34",
+            "y0": 0,
+            "y1": 112
+          },
+          {
+            "channel": "35",
+            "y0": 112,
+            "y1": 224
+          }
+        ],
+        "pixel_to_time": "t = start + round(x * 223 / 223), x in [0,223]",
+        "scaler": "caller-supplied fit mean/std then fixed clip [-4,4]",
+        "width": 224
+      },
+      "missing_support": 0,
+      "semantics_only": true,
+      "source": "analytic geometry only; no SMD event",
+      "start": 0
+    }
+  ],
+  "model_calls": 0
+}

@@ -1,0 +1,115 @@
+{
+  "all_channel_interpretation_coverage": "NOT_PROVEN",
+  "blocking_reasons": [
+    "Interpretation interval/channel indexing NOT_PROVEN",
+    "Fixed clipping >1% in one or more channels; no retuning"
+  ],
+  "clipping_stop_channels": {
+    "test": [
+      0,
+      1,
+      2,
+      3,
+      9,
+      10,
+      12,
+      15,
+      18,
+      19,
+      20,
+      21,
+      23,
+      24,
+      25,
+      27,
+      29,
+      30,
+      31,
+      33,
+      34,
+      35
+    ],
+    "train": [
+      0,
+      1,
+      2,
+      3,
+      10,
+      15,
+      19,
+      20,
+      21,
+      24,
+      27,
+      29,
+      30,
+      31,
+      34,
+      35
+    ]
+  },
+  "download_cap_bytes": 26214400,
+  "first_4096_eligible_event_count_iou_0_1": 0,
+  "first_4096_full_window_count": 70,
+  "first_4096_point_event_count": 0,
+  "full_event_spans_point_index_half_open": [
+    [
+      15849,
+      16395
+    ],
+    [
+      16963,
+      17517
+    ],
+    [
+      18071,
+      18528
+    ],
+    [
+      19367,
+      20088
+    ],
+    [
+      20786,
+      21195
+    ],
+    [
+      24679,
+      24682
+    ],
+    [
+      26114,
+      26116
+    ],
+    [
+      27554,
+      27556
+    ]
+  ],
+  "full_test_event_count": 8,
+  "interpretation_coverage": "NOT_PROVEN",
+  "interpretation_file": {
+    "attempts": 1,
+    "bytes": 311,
+    "git_blob_sha1": "d61a908e062bd383f968dabe416ff521269cb220",
+    "sha256": "ea2b75dacb9cd140d81962203b18706e8e85d70c87dcced69746a37ba133fa48",
+    "url": "https://raw.githubusercontent.com/NetManAIOps/OmniAnomaly/7fb0e0acf89ea49908896bcc9f9e80fcfff6baf4/ServerMachineDataset/interpretation_label/machine-1-1.txt"
+  },
+  "interpretation_index_base_and_interval_inclusivity": "NOT_PROVEN",
+  "manifest_sha256": "54b7aefc87c19ac69f27934b1c389fc478142e1a114832e86fecbf378239e62c",
+  "model_calls": 0,
+  "pair_interpretation_coverage": "NOT_PROVEN",
+  "pilot_event_feasibility": "PILOT_INCONCLUSIVE_NO_EVENTS",
+  "pilot_event_spans_point_index_half_open": [],
+  "point_label_file": {
+    "attempts": 1,
+    "bytes": 56958,
+    "git_blob_sha1": "2b1063d42ba0fa3db0fd9296e4686cb4bca50260",
+    "sha256": "cddf33441ae480c6074e173c897d4715eb893f24a7078d3d3e1b79b200c7cd19",
+    "url": "https://raw.githubusercontent.com/NetManAIOps/OmniAnomaly/7fb0e0acf89ea49908896bcc9f9e80fcfff6baf4/ServerMachineDataset/test_label/machine-1-1.txt"
+  },
+  "point_label_row_alignment": "verified by row alignment source; parsed length matches test rows",
+  "status": "P1_CPU_PREFLIGHT_BLOCKED",
+  "streamed_bytes_total": 19536905,
+  "training_calls": 0
+}

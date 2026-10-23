@@ -1,0 +1,71 @@
+{
+  "observed_utc": "2026-10-23T12:19:13.122239+00:00",
+  "ref": "meera0405/swat-dataset",
+  "binaries_downloaded": false,
+  "view": {
+    "url": "https://www.kaggle.com/api/v1/datasets/view/meera0405/swat-dataset",
+    "response_bytes": 2171,
+    "response_sha256": "a62295486cc86c04b1f1d3ea74a24fdc1680e6ac8ef560a4dc66f6db2794cfb4",
+    "fields": {
+      "ref": "meera0405/swat-dataset",
+      "title": "SWaT dataset",
+      "ownerRef": "meera0405",
+      "currentVersionNumber": 2,
+      "totalBytes": 310536674,
+      "licenseName": "MIT",
+      "lastUpdated": "2026-05-04T00:40:26.023Z",
+      "description": ""
+    }
+  },
+  "list": {
+    "url": "https://www.kaggle.com/api/v1/datasets/list/meera0405/swat-dataset",
+    "response_bytes": 798,
+    "response_sha256": "b2f79a43c8ad9d86068eb931d2f8471a603c97d42ca67298042a544bfcc883d6",
+    "fields": {
+      "datasetFiles": [
+        {
+          "nameNullable": "SWaT_Data_100Hrs.xlsx",
+          "ref": "",
+          "datasetRef": "",
+          "hasDatasetRef": false,
+          "ownerRef": "",
+          "hasOwnerRef": false,
+          "name": "SWaT_Data_100Hrs.xlsx",
+          "hasName": true,
+          "creationDate": "2026-05-04T00:40:31.514Z",
+          "description": "",
+          "hasDescription": false,
+          "fileType": "",
+          "hasFileType": false,
+          "url": "",
+          "hasUrl": false,
+          "totalBytes": 159381587,
+          "columns": []
+        },
+        {
+          "nameNullable": "preprocessed_dataset.csv",
+          "ref": "",
+          "datasetRef": "",
+          "hasDatasetRef": false,
+          "ownerRef": "",
+          "hasOwnerRef": false,
+          "name": "preprocessed_dataset.csv",
+          "hasName": true,
+          "creationDate": "2026-05-04T00:40:31.147Z",
+          "description": "",
+          "hasDescription": false,
+          "fileType": "",
+          "hasFileType": false,
+          "url": "",
+          "hasUrl": false,
+          "totalBytes": 151155087,
+          "columns": []
+        }
+      ],
+      "errorMessage": "",
+      "hasErrorMessage": false,
+      "nextPageToken": "",
+      "hasNextPageToken": false
+    }
+  }
+}

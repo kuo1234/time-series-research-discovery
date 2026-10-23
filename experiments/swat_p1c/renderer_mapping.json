@@ -1,0 +1,15 @@
+{
+  "layout_version": "SWAT_PAIR_WINDOW_V1_DESIGN",
+  "canvas": {"width": 224, "height": 224, "mode": "RGB"},
+  "pair_order": ["FIT101", "LIT101"],
+  "joint_panels_y_half_open": [[0,112],[112,224]],
+  "independent_single_signal_y_half_open": [0,224],
+  "half_height_controls_y_half_open": [[0,112],[112,224]],
+  "x_pixel_to_raw_index": "start + x, x integer 0..223",
+  "y_mapping": "standardized=tanh((raw-fit_center)/fit_half_width); pixel=panel_top+round((1-standardized)*(panel_height-1)/2)",
+  "style": "fixed dark one-pixel line on white, no axes/legend/per-window autoscale",
+  "missingness": "no interpolation, pair nonfinite blocks preflight",
+  "patches": "ViT-B/16 conceptual14x14, each112px panel7rows; no encoder invoked",
+  "images_generated": 0,
+  "redistribution": "no signal images or raw/processed samples in Git"
+}
