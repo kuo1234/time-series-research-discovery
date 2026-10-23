@@ -1,6 +1,6 @@
 # Issue #13 / PR #14：P1 CPU-only 資料與表示預檢
 
-本文件接續 [owner review 5627635007](https://github.com/kuo1234/time-series-research-discovery/pull/14#pullrequestreview-5627635007)，僅實作與執行小型 CPU 資料／繪圖 gate。P0 `P0_REFRAME_REQUIRED` 不變；P1 結果待下列執行記錄填入。沒有模型、數值偵測器訓練／推論、付費 API 或 GPU 工作。
+本文件接續 [owner review 5627635007](https://github.com/kuo1234/time-series-research-discovery/pull/14#pullrequestreview-5627635007)，僅實作與執行小型 CPU 資料／繪圖 gate。唯一 P1 結果為 **`P1_CPU_PREFLIGHT_BLOCKED`**；P0 `P0_REFRAME_REQUIRED` 不變。沒有模型、數值偵測器訓練／推論、付費 API 或 GPU 工作。
 
 ## 執行前固定的規則
 
@@ -24,4 +24,41 @@ SMD README 將 train 定義為前半資料，沒有逐點 train normality 證明
 
 ## 執行結果
 
-待執行；本段將依固定流程產物填寫，不調整上方規則以追求 PASS。
+2026-10-23 執行完成。先取得 numeric 檔、鎖定 manifest，再以 commit `b2dc5a9` 保存當時產物，最後才呼叫一次 audit 取得 GT。沒有重跑 audit、另挑 pair 或延長 pilot。執行前原始文件保存在 [`pre_execution_protocol.md`](../experiments/frozen_clip_p1/pre_execution_protocol.md)；該檔與當時 code 的精確 bytes 由 `.gitattributes` 保留，不能因 checkout 換行轉換冒充相同 hash。此結果文件不取代被鎖定的執行前文件。
+
+| 項目 | 實際結果 |
+|---|---|
+| Gate | `P1_CPU_PREFLIGHT_BLOCKED`：索引／coverage 未獲證明，且固定裁切超過預定 1% 停止線 |
+| Manifest SHA-256 | `54b7aefc87c19ac69f27934b1c389fc478142e1a114832e86fecbf378239e62c` |
+| Numeric train / test | 各 28,479 rows ×38 columns、9,739,818 bytes；全欄 finite，未填值 |
+| train SHA-256 | `ecebd2933ccdc1126e2abbfb538762dbde16410cebc77257a7b96e1e1fbcf753` |
+| test SHA-256 | `bdb801d8d52ce6b0c4a20c310edf31b5cee9bc82eb84fb38e7d4a19309b16ddb` |
+| fit / calibration | `[0,22783)` / `[22783,28479)`；references 32、calibration 20，全部 raw support 留在各自 split |
+| pair | 零起算 `[34,35]`；fit 的101個完整不重疊224點區塊分50/51兩半；Pearson r 分別 .9999958245 / .9999996333。尾端159點不參與 pair 排名，scaler 使用全部 fit |
+| 常數通道 | train/fit: `[4,7,16,17,26,28,36,37]`；test: `[4,7,16,17,36,37]`。選 pair 前排除 fit 常數／非 finite 通道，未依 test 改選 |
+| 固定 `[-4,4]` 裁切 | pair train 分別 1.8154% / 1.8294%，test 15.5729% / 15.5904%；全部欄位細節保存在 manifest。未擴大座標範圍 |
+| 完整 test 事件 | point-label row count 相等，8 個 contiguous events；505 個完整窗口，IoU≥.1 可覆蓋5個事件，尾端31點不成窗。這是幾何可覆蓋性，沒有 detector 命中 |
+| 預定前4096點 | 70完整窗口、0事件、0eligible事件；`PILOT_INCONCLUSIVE_NO_EVENTS`，不能判模型勝負或改到有事件區段 |
+| 通道標籤 coverage | pair / all-channel interpretation coverage 均 `NOT_PROVEN`，未猜 index base、未報0%、未將8個一般事件稱純關係事件 |
+| 圖片 | 25 PNG：4個fit reference各5個control＋5張label-free transformation。224×224 RGB；half A/B與joint上下半像素一致；保存pixel→time/channel metadata與SHA-256 |
+| 資源 | 4個檔案共19,536,905 input bytes（18.632MiB），每檔一次下載，低於25MiB；acquire/lock/audit wall合計6.018s；監控到peak working set 96,907,264 bytes（92.42MiB）；25/64圖 |
+
+上述 runtime 是三個資料／繪圖 CLI process 的計時，另有單元測試及離線 artifact readback，均為秒級 CPU 操作；不是整個開發／審稿耗時或 CLIP latency。Windows watchdog 每100ms輪詢並於超限停止，屬偵測式限制，並非 OS 硬性配置上限；本次無超限。CPU process 設 OMP/OpenBLAS threads=1、CUDA不可見，程式沒有 model imports 或模型呼叫。
+
+## 驗證與重現
+
+`python -m unittest discover -s tests -q`：10 tests passed，涵蓋支持域、pair穩定性、fixed layout、label swap、lag/order輸入、cap耗盡不重試、tamper拒絕及中斷audit不可重來。`python -m tools.verify_p1_artifacts` 通過 frozen hash、split isolation、25圖尺寸／hash、half-panel像素、等訊號／lag16／order reversal／label swap metadata與完整事件eligible計算。這些只驗證繪圖與資料合約，沒有證明encoder sensitivity。
+
+重新取得資料需在**新的輸出目錄**依序執行下列命令（不是本次重跑授權）：
+
+```powershell
+./tools/run_p1_guarded.ps1 -Phase acquire -OutputDirectory <absolute-new-directory>
+./tools/run_p1_guarded.ps1 -Phase lock -OutputDirectory <absolute-new-directory>
+./tools/run_p1_guarded.ps1 -Phase audit -OutputDirectory <absolute-new-directory> -ManifestSha256 <printed-hash>
+```
+
+此流程拒絕覆寫 lock，audit開始即建立不可重試marker，先核對code/data/diagnostic hash才取得標籤；失敗保留。原始資料不提交Git，取得URL、bytes、Git blob與SHA-256在 [acquisition.json](../experiments/frozen_clip_p1/run/acquisition.json) / [audit.json](../experiments/frozen_clip_p1/run/audit.json)。完整支持域與圖meta在 [frozen_manifest.json](../experiments/frozen_clip_p1/run/frozen_manifest.json) / [diagnostics/index.json](../experiments/frozen_clip_p1/run/diagnostics/index.json)，補充回讀在 [artifact_verification.json](../experiments/frozen_clip_p1/run/artifact_verification.json)。
+
+## 後續處置
+
+本次不具備進入tiny CLIP pilot的P1條件。應先由owner審查兩個阻擋事項及「前4096點無事件」限制；不能直接修改clipping、通道或時間段後重跑。本結果只限制這個固定pair／資料設計，不泛化為multivariate CLIP失敗。window AP、ranked gains/losses、F1/recall、false proposals與GPU／encoder成本全部未量測；沒有分數就不填0或捏造uncertainty。PR #11的head與歷史實驗不變，Issue #9保持開啟。
