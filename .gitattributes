@@ -5,3 +5,6 @@ tools/swat_stream.py -text whitespace=cr-at-eol
 tools/swat_p1c.py -text whitespace=cr-at-eol
 experiments/swat_p1c/protocol.json -text
 experiments/swat_p1c/*.json -text whitespace=cr-at-eol
+tools/swat_labels_v2.py -text whitespace=cr-at-eol
+tools/swat_p1d.py -text whitespace=cr-at-eol
+experiments/swat_p1d/*.json -text whitespace=cr-at-eol

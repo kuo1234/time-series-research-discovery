@@ -1,0 +1,25 @@
+{
+  "id": "SWAT_LABEL_ALIAS_V2",
+  "date": "2026-10-23",
+  "source": "yeeeaten/swat-a1@1; exact existing local files and P1c memmaps only",
+  "binary_classes": {"normal": 0, "attack": 1},
+  "binary_class_normalization": "outer strip then casefold; no interior whitespace normalization",
+  "exact_alias": {"outer_stripped_token": "A ttack", "main_value": 1, "conservative_value": -1},
+  "alias_case_rule": "alias spelling/case exactly A ttack after outer strip; malformed or differently cased internal-space variants rejected",
+  "expected_alias_count": 37,
+  "other_tokens": "raise, never silently assign normal or attack",
+  "unknown_policy": "form potential events from Attack+UNKNOWN on original 1-second segments; censor whole component containing UNKNOWN, including UNKNOWN-only components; never split around UNKNOWN or count it negative",
+  "window_policy": "keep original full-grid and 96 sampled start lists; conservative window invalid if direct support intersects UNKNOWN or any censored potential-event context, report reasons separately",
+  "event_metrics": "IoU>=.1 against full original event span; valid event denominator excludes censored components; report original potential-event denominator too",
+  "coverage_gate": "both interpretations need >=3 distinct sampled-eligible valid events per half and >=1 zero-overlap normal sampled window per half",
+  "sensitivity": "report changes in scored event IDs, valid/censored windows and point denominators; no arbitrary edge padding",
+  "frozen_inputs": "P1c pair, scaler, split, references, calibration, timestamp gap segmentation, four-block grid, 24 sampled starts each and renderer unchanged",
+  "source_provenance": [
+    {"url": "https://thesis.dial.uclouvain.be/bitstreams/43ad9415-1c72-4f7f-a94e-5a587c88b13b/download", "section": "4.2.1; 4.2.2", "claim": "37 exact A ttack typos reported; separate AM/PM scenario-list concern", "evidence_origin": "owner independent review 5628650635 supplied 2026-10-23; no new download under zero-network execution constraint"},
+    {"url": "https://cloud.tencent.cn/developer/article/2373880", "claim": "documented reproduction maps A ttack to 1", "evidence_origin": "owner independent review 5628650635 supplied 2026-10-23; not independently fetched in this run"}
+  ],
+  "official_parity": "UNVERIFIED; typo evidence is not binary parity or scenario alignment proof",
+  "scenario_attribution": "UNVERIFIED without scenario list; no other interval corrections",
+  "resources": {"new_network_bytes": 0, "wall_seconds": 1800, "rss_bytes": 2147483648, "new_scratch_bytes": 2147483648, "signal_images": 0, "model_calls": 0, "training_calls": 0},
+  "no_silent_scope_expansion": "no new data/version, no model scoring, no old P1c marker deletion or rerun"
+}
