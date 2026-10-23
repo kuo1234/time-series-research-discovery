@@ -2,7 +2,7 @@
 
 > **目前狀態（2026-10-24）：研究探索紀錄已整合至 main。** 下方「第一輪」與 Round 2/3 的候選排名及「沒有執行實驗」敘述僅代表當時的歷史快照，**已非整個 Repository 的現況**。已完成多項 CPU/GPU 小型驗證，亦保留不成立、協定無效、執行阻擋與 STOP 的完整紀錄；Merge **不是研究通過**。詳見 [最新研究狀態與 PR/Issue 歸檔索引](research/RESEARCH_STATUS_2026-10-24.md)。
 >
-> **下一方向：** [Issue #15 — Frozen CLIP 時間位置保留與跨通道關係評分（獨立審查）](https://github.com/kuo1234/time-series-research-discovery/issues/15)。原 Joint P2 結果是 `P2_RECOVERY_STOP_UNPROMISING`，不授權重跑；新方向的設計與新穎性尚待審查。
+> **最新研究方案：** [Umbrella #15](https://github.com/kuo1234/time-series-research-discovery/issues/15)；[#16 時間對齊評分](https://github.com/kuo1234/time-series-research-discovery/issues/16)、[#17 自適應編碼](https://github.com/kuo1234/time-series-research-discovery/issues/17)、[#18 可訓練 Adapter／LoRA](https://github.com/kuo1234/time-series-research-discovery/issues/18)。**Frozen 不是必要限制**。詳見[研究方案自審與競品比較](research/next_direction/2026-10-24-research-options.md)。原 Joint P2 結果仍為 `P2_RECOVERY_STOP_UNPROMISING`，不重跑舊實驗。
 
 ---
 
