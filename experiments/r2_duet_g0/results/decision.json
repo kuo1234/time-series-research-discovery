@@ -1,0 +1,15 @@
+{
+  "status": "G0_NO_COMPELLING_SIGNAL",
+  "reasons": [
+    "a_M1-M0>=0.05: False",
+    "a_M1-M2>=0.05: False",
+    "b_CI_excl0_M0: False",
+    "b_CI_excl0_M2: False",
+    "c_quarters_M0: False",
+    "c_quarters_M2: False",
+    "d_M1_48_vs_M0: False",
+    "d_M1_48_vs_M2: False",
+    "e_dAUPRC_M0: False",
+    "e_dAUPRC_M2: False"
+  ]
+}

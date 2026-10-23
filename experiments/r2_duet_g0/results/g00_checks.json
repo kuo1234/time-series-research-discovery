@@ -1,0 +1,293 @@
+{
+  "graph": {
+    "directed": true,
+    "n_nodes": 494,
+    "n_edges": 490
+  },
+  "Bavaria-Donau": {
+    "file": "data/coupled/bavaria_Donau.csv",
+    "shape": [
+      31250,
+      11
+    ],
+    "start": "2020-08-03 08:45:00",
+    "end": "2021-06-24 21:00:00",
+    "sampling_intervals": [
+      "0 days 00:15:00"
+    ],
+    "n_nan": 0,
+    "all_ids_in_graph": true,
+    "station_meta": [
+      {
+        "ID": 128,
+        "R": "Donau",
+        "X": 48.57522216121509,
+        "Y": 13.478085895974784,
+        "H": 286.21,
+        "original_id": "id_10092000"
+      },
+      {
+        "ID": 129,
+        "R": "Donau",
+        "X": 48.67661872549011,
+        "Y": 13.11521773717669,
+        "H": 299.58,
+        "original_id": "id_10088003"
+      },
+      {
+        "ID": 130,
+        "R": "Donau",
+        "X": 48.87974604271906,
+        "Y": 12.747274252250104,
+        "H": 308.12,
+        "original_id": "id_10078000"
+      },
+      {
+        "ID": 131,
+        "R": "Donau",
+        "X": 48.94694857354706,
+        "Y": 12.014987443999113,
+        "H": 331.11,
+        "original_id": "id_10056302"
+      },
+      {
+        "ID": 132,
+        "R": "Donau",
+        "X": 48.91645784089577,
+        "Y": 11.864689614169656,
+        "H": 337.1,
+        "original_id": "id_10053009"
+      },
+      {
+        "ID": 133,
+        "R": "Donau",
+        "X": 48.8182465302757,
+        "Y": 11.74557784437709,
+        "H": 344.78,
+        "original_id": "id_10051105"
+      },
+      {
+        "ID": 134,
+        "R": "Donau",
+        "X": 48.75739100202307,
+        "Y": 11.426107808214644,
+        "H": 360.3,
+        "original_id": "id_10046105"
+      },
+      {
+        "ID": 135,
+        "R": "Donau",
+        "X": 48.71086825977834,
+        "Y": 10.80156156546782,
+        "H": 394.78,
+        "original_id": "id_10039802"
+      },
+      {
+        "ID": 136,
+        "R": "Donau",
+        "X": 48.56815720114431,
+        "Y": 10.498758396818046,
+        "H": 414.96,
+        "original_id": "id_10035801"
+      },
+      {
+        "ID": 137,
+        "R": "Donau",
+        "X": 48.465477595785096,
+        "Y": 10.2836767302148,
+        "H": 438.59,
+        "original_id": "id_10032009"
+      },
+      {
+        "ID": 138,
+        "R": "Donau",
+        "X": 48.38932559904795,
+        "Y": 9.986788251671603,
+        "H": 464.86,
+        "original_id": "id_10026301"
+      }
+    ],
+    "induced_directed_edges": [
+      [
+        129,
+        128
+      ],
+      [
+        130,
+        129
+      ],
+      [
+        131,
+        130
+      ],
+      [
+        132,
+        131
+      ],
+      [
+        133,
+        132
+      ],
+      [
+        134,
+        133
+      ],
+      [
+        135,
+        134
+      ],
+      [
+        136,
+        135
+      ],
+      [
+        137,
+        136
+      ],
+      [
+        138,
+        137
+      ]
+    ],
+    "n_undirected_pairs": 55,
+    "n_positive_pairs": 10,
+    "n_negative_pairs": 45,
+    "metric_defined": true,
+    "induced_subgraph_is_single_path": true,
+    "negatives_are_all_indirectly_connected_in_subgraph": true,
+    "hop_distance_counts_neg": {
+      "2": 9,
+      "3": 8,
+      "4": 7,
+      "5": 6,
+      "6": 5,
+      "7": 4,
+      "8": 3,
+      "9": 2,
+      "10": 1
+    },
+    "values_vs_causalrivers_raw": {
+      "rows_aligned": 31250,
+      "raw_nan_in_segment": 0,
+      "max_abs_diff": 0.0,
+      "frac_equal_atol1e-4": 1.0
+    },
+    "raw_range": [
+      "2019-01-01 00:00:00",
+      "2023-12-31 23:45:00"
+    ],
+    "segment_is_longest_nan_free_run_of_these_ids": true,
+    "top3_nan_free_runs": [
+      [
+        31250,
+        "2020-08-03 08:45:00"
+      ],
+      [
+        30504,
+        "2021-09-03 06:00:00"
+      ],
+      [
+        18585,
+        "2019-08-01 00:00:00"
+      ]
+    ]
+  },
+  "Bavaria-Iller": {
+    "file": "data/coupled/bavaria_Iller.csv",
+    "shape": [
+      59502,
+      4
+    ],
+    "start": "2020-11-24 00:15:00",
+    "end": "2022-08-05 19:30:00",
+    "sampling_intervals": [
+      "0 days 00:15:00"
+    ],
+    "n_nan": 0,
+    "all_ids_in_graph": true,
+    "station_meta": [
+      {
+        "ID": 333,
+        "R": "Iller",
+        "X": 48.37087397556169,
+        "Y": 9.98775494642304,
+        "H": 468.19,
+        "original_id": "id_11405000"
+      },
+      {
+        "ID": 334,
+        "R": "Iller",
+        "X": 47.9409164555336,
+        "Y": 10.102929979711792,
+        "H": 588.03,
+        "original_id": "id_11402809"
+      },
+      {
+        "ID": 335,
+        "R": "Iller",
+        "X": 47.730392363153726,
+        "Y": 10.316930167019953,
+        "H": 656.16,
+        "original_id": "id_11402001"
+      },
+      {
+        "ID": 336,
+        "R": "Iller",
+        "X": 47.52424541376448,
+        "Y": 10.260351204471997,
+        "H": 726.92,
+        "original_id": "id_11401009"
+      }
+    ],
+    "induced_directed_edges": [
+      [
+        334,
+        333
+      ],
+      [
+        335,
+        334
+      ],
+      [
+        336,
+        335
+      ]
+    ],
+    "n_undirected_pairs": 6,
+    "n_positive_pairs": 3,
+    "n_negative_pairs": 3,
+    "metric_defined": true,
+    "induced_subgraph_is_single_path": true,
+    "negatives_are_all_indirectly_connected_in_subgraph": true,
+    "hop_distance_counts_neg": {
+      "2": 2,
+      "3": 1
+    },
+    "values_vs_causalrivers_raw": {
+      "rows_aligned": 59502,
+      "raw_nan_in_segment": 0,
+      "max_abs_diff": 3.051757815342171e-06,
+      "frac_equal_atol1e-4": 1.0
+    },
+    "raw_range": [
+      "2019-01-01 00:00:00",
+      "2023-12-31 23:45:00"
+    ],
+    "segment_is_longest_nan_free_run_of_these_ids": true,
+    "top3_nan_free_runs": [
+      [
+        59502,
+        "2020-11-24 00:15:00"
+      ],
+      [
+        40063,
+        "2022-08-06 00:30:00"
+      ],
+      [
+        7136,
+        "2023-10-18 16:00:00"
+      ]
+    ]
+  },
+  "G00_status": "PASS"
+}
