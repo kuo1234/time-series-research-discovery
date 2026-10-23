@@ -1,0 +1,14 @@
+{
+  "phase": "freeze",
+  "wall_seconds": 1.8280546,
+  "cumulative_wall_seconds": 1.8280546,
+  "peak_working_set_bytes": 55746560,
+  "new_disk_peak_bytes": 51340,
+  "exit_code": 0,
+  "stopped": null,
+  "poll_ms": 100,
+  "disk_poll_ms": 1000,
+  "network_bytes": 0,
+  "model_calls": 0,
+  "training_calls": 0
+}
