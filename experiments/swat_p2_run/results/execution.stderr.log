@@ -1,0 +1,52 @@
+/home/p76141495/codex-research/vlm4ts-g0-20261022/venv/lib/python3.12/site-packages/open_clip/factory.py:164: UserWarning: 'torch.load' received a zip file that looks like a TorchScript archive dispatching to 'torch.jit.load' (call 'torch.jit.load' directly to silence this warning)
+  checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=weights_only)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/p76141495/codex-research/swat-p2-950bfed-20261024/tools/swat_p2_run.py", line 78, in <module>
+    try:run(a.root.resolve(),a.checkpoint)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/p76141495/codex-research/swat-p2-950bfed-20261024/tools/swat_p2_run.py", line 49, in run
+    vision=encode_arms(normal,attack,m,checkpoint,out/'private_features')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/p76141495/codex-research/swat-p2-950bfed-20261024/tools/swat_p2_vision.py", line 206, in encode_arms
+    model, _, _ = open_clip.create_model_and_transforms(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/p76141495/codex-research/vlm4ts-g0-20261022/venv/lib/python3.12/site-packages/open_clip/factory.py", line 930, in create_model_and_transforms
+    model = create_model(
+            ^^^^^^^^^^^^^
+  File "/home/p76141495/codex-research/vlm4ts-g0-20261022/venv/lib/python3.12/site-packages/open_clip/factory.py", line 510, in create_model
+    load_checkpoint(
+  File "/home/p76141495/codex-research/vlm4ts-g0-20261022/venv/lib/python3.12/site-packages/open_clip/factory.py", line 194, in load_checkpoint
+    state_dict = load_state_dict(checkpoint_path, device=device, weights_only=weights_only)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/p76141495/codex-research/vlm4ts-g0-20261022/venv/lib/python3.12/site-packages/open_clip/factory.py", line 164, in load_state_dict
+    checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=weights_only)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/p76141495/.local/lib/python3.12/site-packages/torch/serialization.py", line 1578, in load
+    raise RuntimeError(
+RuntimeError: Cannot use ``weights_only=True`` with TorchScript archives passed to ``torch.load``. In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+Command exited with non-zero status 1
+	Command being timed: "timeout --signal=TERM --kill-after=5s 1200s /home/p76141495/codex-research/vlm4ts-g0-20261022/venv/bin/python -m tools.swat_p2_run --root /home/p76141495/codex-research/swat-p2-950bfed-20261024 --checkpoint /home/p76141495/.cache/clip/ViT-B-16.pt"
+	User time (seconds): 5.84
+	System time (seconds): 0.66
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.55
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1625224
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 179683
+	Voluntary context switches: 45
+	Involuntary context switches: 125
+	Swaps: 0
+	File system inputs: 176
+	File system outputs: 48
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
