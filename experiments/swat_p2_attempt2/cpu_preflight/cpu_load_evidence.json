@@ -1,0 +1,58 @@
+{
+  "activation_types": {
+    "visual_transformer_mlp": "GELU"
+  },
+  "checkpoint_sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+  "checkpoint_size": 350837078,
+  "destination_dtype": "float32",
+  "factory_force_quick_gelu": false,
+  "factory_quick_gelu": false,
+  "finite_float_values": 149620737,
+  "forward_calls": 0,
+  "metadata_quick_gelu": true,
+  "model_name": "ViT-B-16",
+  "official_checkpoint_url": "https://openaipublic.azureedge.net/clip/models/5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f/ViT-B-16.pt",
+  "open_clip_version": "3.2.0",
+  "output_tokens": true,
+  "peak_rss_bytes": 2198196224,
+  "pretrained_tag": "openai",
+  "registered_model_config": {
+    "embed_dim": 512,
+    "text_cfg": {
+      "context_length": 77,
+      "heads": 8,
+      "layers": 12,
+      "vocab_size": 49408,
+      "width": 512
+    },
+    "vision_cfg": {
+      "image_size": 224,
+      "layers": 12,
+      "patch_size": 16,
+      "width": 768
+    }
+  },
+  "source_paths": {
+    "open_clip": "/home/p76141495/codex-research/vlm4ts-g0-20261022/venv/lib/python3.12/site-packages/open_clip/__init__.py",
+    "open_clip.factory": "/home/p76141495/codex-research/vlm4ts-g0-20261022/venv/lib/python3.12/site-packages/open_clip/factory.py",
+    "open_clip.model": "/home/p76141495/codex-research/vlm4ts-g0-20261022/venv/lib/python3.12/site-packages/open_clip/model.py",
+    "torch": "/home/p76141495/.local/lib/python3.12/site-packages/torch/__init__.py"
+  },
+  "source_sha256": {
+    "open_clip": "f77b4681172075f93bb28c28ab0167b0cf1096cd29a4eefcaa00b79d41270805",
+    "open_clip.factory": "e161e0e470a77bdec8c4da46e2ebbf5a1a83f952f0314c7340272f6792e1a867",
+    "open_clip.model": "af1ea24220ddb928fcafcca302b57dd4e2222f865feab7168b1b954f3bfc3d30",
+    "torch": "cf40c075c95864036e835795756d69b8cccfafa76f3bcde5eba9d06065ccd3d1"
+  },
+  "state_key_count": 302,
+  "state_keys_sha256": "f2cfb94fd6fa459bddb44bdd985f76bb68f447efbf7a095e78fba0ced137657f",
+  "status": "CPU_STRICT_LOAD_VERIFIED_NO_FORWARD",
+  "strict_missing_keys": [],
+  "strict_unexpected_keys": [],
+  "tensor_dtypes": {
+    "float16": 195,
+    "float32": 107
+  },
+  "torch_version": "2.13.0+cu130",
+  "wall_seconds": 3.811897909268737
+}

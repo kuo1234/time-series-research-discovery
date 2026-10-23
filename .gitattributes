@@ -19,3 +19,9 @@ tools/swat_p2_numeric.py -text whitespace=cr-at-eol
 tools/swat_p2_metrics.py -text whitespace=cr-at-eol
 tools/run_swat_p2_remote.sh -text
 experiments/swat_p2_run/*.json -text whitespace=cr-at-eol
+tools/swat_openai_jit_loader.py -text whitespace=cr-at-eol
+tools/swat_attempt2_cpu_preflight.py -text whitespace=cr-at-eol
+tools/swat_p2_attempt2_vision.py -text whitespace=cr-at-eol
+tools/swat_p2_attempt2_run.py -text whitespace=cr-at-eol
+tools/run_swat_p2_attempt2_remote.sh -text
+experiments/swat_p2_attempt2/*.json -text whitespace=cr-at-eol
