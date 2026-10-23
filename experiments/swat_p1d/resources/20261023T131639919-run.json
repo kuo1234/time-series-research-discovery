@@ -1,0 +1,14 @@
+{
+  "phase": "run",
+  "wall_seconds": 2.828166,
+  "cumulative_wall_seconds": 3.826612,
+  "peak_working_set_bytes": 83607552,
+  "new_disk_peak_bytes": 173949,
+  "exit_code": 0,
+  "stopped": null,
+  "poll_ms": 100,
+  "disk_poll_ms": 1000,
+  "network_bytes": 0,
+  "model_calls": 0,
+  "training_calls": 0
+}
