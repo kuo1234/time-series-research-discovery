@@ -81,7 +81,12 @@
       "g1/run_g1_pilot.sh",
       "g1/g1_pilot_metrics.py"
     ],
-    "common_mask": "label-independent, from T only, identical for both arms: keep t < min(covA-2, covB); covA=240+floor((T-240)/60)*60, covB=28+floor((T-28)/7)*7 (A3: 1678/1680 kept); full-length is primary"
+    "common_mask": "label-independent, from T only, identical for both arms: keep t < min(covA-2, covB); covA=240+floor((T-240)/60)*60, covB=28+floor((T-28)/7)*7 (A3: 1678/1680 kept); full-length is primary",
+    "result": {
+      "verdict": "G1P_PROCEED_REQUEST",
+      "reviewer_acceptance": "6384470478 PASS (screening only)",
+      "commit": "a56854e"
+    }
   },
   "renamed": {
     "G1_THRESHOLD_ONLY": "G1_RANKING_INCONCLUSIVE (insufficient evidence of ranking improvement; no causal attribution to threshold)"
@@ -174,6 +179,40 @@
     "decision": "G1_CONTROLLED_MATRIX.md section 5 on this set: dM1(B-A) macro >= 0.05 and 95% series-level paired bootstrap CI lower bound > 0 (2000, seed 20261024)",
     "exploratory_pooled_only": "A3 all 100, NAB Art/AdEx guardrail, event-weighted (include pilot series)",
     "encodes_B": 37920,
-    "status": "NOT_AUTHORIZED"
+    "status": "SEALED_AWAITING_OWNER",
+    "protocol": "g1/G1_CONFIRM_PROTOCOL.md",
+    "scripts": [
+      "g1/run_g1_confirm.sh",
+      "g1/g1_confirm_metrics.py"
+    ],
+    "determinism_check": {
+      "series": [
+        "A3Benchmark-TS1",
+        "A3Benchmark-TS3"
+      ],
+      "encodes": 100,
+      "on_fail": "re-run A on all 80 (+4000)"
+    },
+    "verdicts": [
+      "G1_CONFIRM_PASS",
+      "G1_RANKING_INCONCLUSIVE",
+      "G1_NO_SIGNAL",
+      "G1_TECH_FAIL"
+    ],
+    "budget": {
+      "encodes_expected": 38020,
+      "cap": 43000,
+      "guard_after_B_preprocess": 39000,
+      "wall_cap_hours": 2
+    },
+    "input_checks": [
+      "fresh g1_confirm dir",
+      "fresh checkouts + Phase R preflight per arm",
+      "checkpoint sha256 f65b63da...",
+      "SHA-256 of 80 CSVs + anomalies.csv == Phase R data_manifest",
+      "complement validation (80, unique, disjoint, union 1..100)"
+    ],
+    "nab_guardrail": "not in this run; decided after the 80-series result; descriptive only",
+    "claim_scope": "w28 overall configuration vs w240; no single-factor (resolution) attribution; quality only, ~9.48x encodes"
   }
 }
