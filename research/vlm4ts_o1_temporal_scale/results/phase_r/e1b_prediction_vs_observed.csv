@@ -1,0 +1,10 @@
+dataset,alpha,e1b_per_truth_consistent,e1b_min_extra_TP,observed_extra_TP,e1b_F1_per_truth_upper,observed_F1_orion_unweighted,F1_primary
+YAHOOA3,0.1,True,0.0,0,0.614,0.6141,0.6141
+YAHOOA3,0.01,True,0.0,0,0.449,0.4491,0.4491
+YAHOOA3,0.001,True,0.0,0,0.329,0.3287,0.3287
+artificialWithAnomaly,0.1,False,5.0,5,0.149,0.1493,0.2597
+artificialWithAnomaly,0.01,False,1.0,1,0.444,0.4444,0.5455
+artificialWithAnomaly,0.001,True,0.0,0,0.286,0.2857,0.2857
+realAdExchange,0.1,True,0.0,0,0.4,0.4,0.4
+realAdExchange,0.01,False,1.0,1,0.583,0.5833,0.6154
+realAdExchange,0.001,True,0.0,0,0.353,0.3529,0.3529

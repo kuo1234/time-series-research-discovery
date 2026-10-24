@@ -1,6 +1,6 @@
 # VLM4TS 可優化點審查：避開 MLLM4TS 重疊的單一機制候選
 
-> **狀態：Phase 0 通過（Reviewer `O1_DESIGN_RESEARCHABLE`）；Phase R 協定 Amendment 1 已封存，尚無執行結果。** 以下為 v3 時的狀態說明：**Phase 0 v3（`PHASE0_DESIGN_ONLY`）**，對應 [Issue #20](https://github.com/kuo1234/time-series-research-discovery/issues/20)。v1 經 Reviewer 判為 `O1_DESIGN_RESEARCHABLE_CONDITIONAL` / `PHASE0_REVISION_REQUIRED`（[2026-10-24 留言](https://github.com/kuo1234/time-series-research-discovery/issues/20#issuecomment-6380317600)）；v2 逐項回應後，Reviewer 複審（[留言](https://github.com/kuo1234/time-series-research-discovery/issues/20#issuecomment-6382177247)）要求再修 1 個 P0 與 1 個 P1，並同步文件；本版（v3）完成這些修補，待確認。本目錄沒有任何模型執行結果，也**不授權** Phase R/G1/G2、CLIP forward、下載或訓練；#9、#13/#14、#16 的既有 STOP 不變。
+> **狀態：Phase R = `R_REPRODUCED`（2026-10-24，[結果](results/phase_r/PHASE_R_RESULT.md)）。** 論文時期 ViT4TS 在 Yahoo A3／Art／AdEx 上 9/9 格與論文吻合到 3 位小數；E1b 的計數膨脹預測在真實預測上逐格兌現。G1、G2 仍未授權。 以下為 v3 時的狀態說明：**Phase 0 v3（`PHASE0_DESIGN_ONLY`）**，對應 [Issue #20](https://github.com/kuo1234/time-series-research-discovery/issues/20)。v1 經 Reviewer 判為 `O1_DESIGN_RESEARCHABLE_CONDITIONAL` / `PHASE0_REVISION_REQUIRED`（[2026-10-24 留言](https://github.com/kuo1234/time-series-research-discovery/issues/20#issuecomment-6380317600)）；v2 逐項回應後，Reviewer 複審（[留言](https://github.com/kuo1234/time-series-research-discovery/issues/20#issuecomment-6382177247)）要求再修 1 個 P0 與 1 個 P1，並同步文件；本版（v3）完成這些修補，待確認。本目錄沒有任何模型執行結果，也**不授權** Phase R/G1/G2、CLIP forward、下載或訓練；#9、#13/#14、#16 的既有 STOP 不變。
 >
 > **刻意未提交**：論文全文抽取文字與 PDF（著作權）、Orion 原始 `datasets.csv`/`anomalies.csv`（含 Yahoo Webscope 標籤，只提交彙總統計）、上游 VLM4TS 程式碼副本（repo 無 LICENSE 檔）、Orion 程式碼副本。
 >
@@ -31,6 +31,8 @@
 
 | 主張 | 狀態 | 依據 |
 |---|---|---|
+| Phase R：0be0fc5 ViT4TS 可精確重現（A3 0.614、Art 0.545、AdEx 0.615） | **CONFIRMED** | [PHASE_R_RESULT.md](results/phase_r/PHASE_R_RESULT.md)；9/9 格 \|Δ\| ≤ 0.0005 |
+| E1 在真實預測上膨脹 Art／AdEx 的 F1（−0.101／−0.032），A3 不受影響 | **CONFIRMED（3 個資料集）** | [e1b_prediction_vs_observed.csv](results/phase_r/e1b_prediction_vs_observed.csv)；其他資料集仍為條件式推論 |
 | repo 評估器對每個（預測，重疊真值）配對計一次 TP | **CONFIRMED** | 程式碼（HEAD `evaluate.py`、`0be0fc5 evaluation_utils.py`） |
 | Stage 1 預測互不重疊時，單點真值不會被重複計數 | **CONFIRMED** | toy T6（合法預測） |
 | 長真值被不重疊碎片覆蓋時，repo F1 高於 Orion unweighted | **CONFIRMED**（toy） | T8/T9：0.857 vs 0.667 |

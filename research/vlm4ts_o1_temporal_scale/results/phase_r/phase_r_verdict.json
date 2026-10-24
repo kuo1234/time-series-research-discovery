@@ -1,0 +1,43 @@
+{
+  "verdict": "R_REPRODUCED",
+  "tolerance": 0.05,
+  "datasets": {
+    "YAHOOA3": {
+      "F1max_primary": 0.6141,
+      "argmax_alpha": 0.1,
+      "F1max_paper": 0.614,
+      "delta": 0.0001,
+      "within_tol": true
+    },
+    "artificialWithAnomaly": {
+      "F1max_primary": 0.5455,
+      "argmax_alpha": 0.01,
+      "F1max_paper": 0.545,
+      "delta": 0.0005,
+      "within_tol": true
+    },
+    "realAdExchange": {
+      "F1max_primary": 0.6154,
+      "argmax_alpha": 0.01,
+      "F1max_paper": 0.615,
+      "delta": 0.0004,
+      "within_tol": true
+    }
+  },
+  "blocked": [],
+  "primary_recompute_mismatches": [],
+  "budget": {
+    "windows": {
+      "YAHOOA3": 2500,
+      "artificialWithAnomaly": 384,
+      "realAdExchange": 116
+    },
+    "expected_image_encodes": 6000,
+    "cap": 8000,
+    "pass": true
+  },
+  "wall": {
+    "wall_s": 800
+  },
+  "sealed_protocol_commit": "e28a53efd969283211925efaeb3d0b6c245da4cd"
+}
