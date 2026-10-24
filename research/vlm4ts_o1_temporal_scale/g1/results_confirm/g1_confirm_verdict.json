@@ -1,0 +1,60 @@
+{
+  "a_source": "phase_r",
+  "n_confirm": 80,
+  "missing": [],
+  "b_count_mismatch": [],
+  "windows": {
+    "A": 2000,
+    "B": 18960
+  },
+  "image_encodes_new": {
+    "B": 37920
+  },
+  "encode_ratio_B_over_A": 9.48,
+  "M1": {
+    "macro_A": 0.065,
+    "macro_B": 0.3101,
+    "macro_d": 0.2451,
+    "ci95": [
+      0.2229,
+      0.2656
+    ],
+    "series_positive": 77
+  },
+  "M2": {
+    "macro_A": 0.0814,
+    "macro_B": 0.1455,
+    "macro_d": 0.0641,
+    "ci95": [
+      0.0483,
+      0.0825
+    ],
+    "series_positive": 67
+  },
+  "M1mask": {
+    "macro_A": 0.0651,
+    "macro_B": 0.3103,
+    "macro_d": 0.2452,
+    "ci95": [
+      0.2231,
+      0.2659
+    ],
+    "series_positive": 77
+  },
+  "M2mask": {
+    "macro_A": 0.0815,
+    "macro_B": 0.1461,
+    "macro_d": 0.0646,
+    "ci95": [
+      0.049,
+      0.0832
+    ],
+    "series_positive": 67
+  },
+  "F1max_repo": {
+    "A": 0.6228,
+    "B": 0.6724
+  },
+  "verdict": "G1_CONFIRM_PASS",
+  "scope": "A3 confirm set only; w28 overall configuration vs w240 (window length, stretch, patch statistics, memory reference and window count co-vary); quality only, no efficiency claim (B ~9.5x encodes)"
+}
