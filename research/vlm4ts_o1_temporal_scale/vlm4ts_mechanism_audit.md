@@ -191,7 +191,7 @@ Table 5（per-α，組內平均；我計算相對 default 的差）：
 | D16 | MIT（README） | 無 LICENSE 檔、GitHub license=null | 法律狀態 UNVERIFIED |
 
 ### 2.5 與 lead 提供的四項事實的核對
-1. **確認。** `window_wise_metrics` 在 HEAD 與論文時期去除空白後完全相同，所以這就是產生論文數字的計數規則。論文自己的 TP 公式以「偵測區間」為單位，在每個偵測至多重疊一個真實區間時與程式碼相同，所以**碎片化加分是論文定義本身的性質，不只是實作細節**。Orion 的 `_overlap_segment` 則每個真實區間只算一次，且 `_overlap` 用嚴格不等式（`first*second<0`），端點相接不算重疊。用兩邊的真實函數做 toy 驗證見 §4。論文說 baselines 經 Orion pipeline 評分；ViT4TS/VLM4TS 是否用同一評估器：**UNVERIFIED**。
+1. **確認。** `window_wise_metrics` 在 HEAD 與論文時期去除空白後完全相同，所以這就是產生論文數字的計數規則。論文自己的 TP 公式以「偵測區間」為單位，在每個偵測至多重疊一個真實區間時與程式碼相同，所以**碎片化加分是論文定義本身的性質，不只是實作細節**。Orion 的 `_overlap_segment` 則每個真實區間只算一次，且 `_overlap` 用嚴格不等式（`first*second<0`）~~，端點相接不算重疊~~。**（v2 更正：正式入口 `contextual_confusion_matrix()` 先以 `_pad()` 把 `[s,e]` 轉成 `[s,e+1)`，所以端點相接在 Orion 也算重疊；見 §4.1 更正。）**用兩邊的真實函數做 toy 驗證見 §4。論文說 baselines 經 Orion pipeline 評分；ViT4TS/VLM4TS 是否用同一評估器：**UNVERIFIED**。
 2. **確認，且補充：** HEAD `aggregate_results.py:102-106` 是 per-signal max over α；但**論文 Table 1 並不是這種彙整**（上述 0/132 檢查），論文時期程式碼是 pooled。所以 HEAD 的 F1-max 與論文不同，而論文時期 repo 根本沒有 F1-max 程式碼（issue #9）。論文用語「maximum F1 over these z_α」沒有指明粒度。
 3. **確認，且補充：** `run_experiment.py:81`（VLM 分支同值）用 window_size=240 而影像 224；論文時期是 240/240，所以這是 HEAD 重構引入的差異。VLM 驗證每訊號每 α 各一次。
 4. **確認，且補充：** median 是逐特徵維度、對每個測試 window 重算；N 為 196/169/144（224 px）；memory 含被評分 window；論文 all-pairs 變體排除自身但程式碼未提供。
@@ -219,8 +219,14 @@ Table 5（per-α，組內平均；我計算相對 default 的差）：
 | B：同上，每個命中事件被切成 3 個碎片 | 15/0/5 → 1.0/0.75/**0.857** | 5/0/5 → 1.0/0.5/**0.667** |
 | C：1 個寬偵測涵蓋全部 10 個事件 | 10/0/0 → 1/1/1 | 10/0/0 → 1/1/1 |
 | D：B + 5 個誤報 | 15/5/5 → 0.75/0.75/**0.75** | 5/5/5 → 0.5/0.5/**0.5** |
-| E：長度 1 的真實事件 [5,5]，偵測 [5,8]（端點相接） | 1/0/0 → 1/1/1 | 0/1/1 → 0/0/0 |
-- 結論：低 α 時門檻交叉產生的碎片會同時抬高 precision 與 recall；ViT4TS 在 α=0.1 的 recall 高達 MSL 0.978、SMAP 0.940、A2 0.980（Table 7/9）是否部分來自此，**UNVERIFIED**（需要偵測區間輸出才能量化）。A3/A4 的長度 1 事件在端點相接時 repo 計為命中、Orion 計為漏失。
+| ~~E：長度 1 的真實事件 [5,5]，偵測 [5,8]（端點相接）~~ | ~~1/0/0 → 1/1/1~~ | ~~0/1/1 → 0/0/0~~（**錯誤，見下方更正**） |
+- 結論：低 α 時門檻交叉產生的碎片會同時抬高 precision 與 recall；ViT4TS 在 α=0.1 的 recall 高達 MSL 0.978、SMAP 0.940、A2 0.980（Table 7/9）是否部分來自此，**UNVERIFIED**（需要偵測區間輸出才能量化）。~~A3/A4 的長度 1 事件在端點相接時 repo 計為命中、Orion 計為漏失。~~
+
+> **更正（v2，2026-10-24，回應 #20 Reviewer 意見）**
+> 1. **情境 E 是錯的。** 上表 Orion 欄直接呼叫底層 `_overlap_segment`，沒有先經過正式入口 `contextual_confusion_matrix()` 的 `_pad()`；`_pad()` 會把 inclusive `[s,e]` 轉成 `[s,e+1)`。改用 Orion 公開入口 `contextual_f1_score(..., weighted=False)` 後，`[5,5]` 對 `[5,8]` 在兩邊都是命中（F1 = 1.0）。「端點相接漏判」的結論撤回。
+> 2. **情境 B/D 的碎片寫法不精確。** ViT4TS Stage 1 由連續布林遮罩取區間、`anomaly_padding=0`，預測區間互不重疊也不相鄰。所以**單點真實事件**（A3/A4 的 99.6%+）不可能被兩段 Stage-1 預測同時命中，對它們沒有重複計數；這已由合法預測的 toy 驗證（`evidence/e1_toy_table.csv` 的 T6）。重複計數只會發生在**長事件被多段不重疊碎片覆蓋**時（T8/T9：repo 0.857 vs Orion unweighted 0.667），或發生在可能輸出重疊區間的 Stage 2（S1，另列情境）。
+> 3. **新增 E1b（已發表表格的整數一致性檢驗）**：用論文 Tables 7–9 的 P/R 與 Orion 事件數，ViT4TS 有 16/33 格、VLM4TS 有 15/33 格**找不到**不含重複計數的整數解，集中在 MSL、SMAP、Tweets、AWS、Art 等長事件資料集；Yahoo A2–A4 全部一致。在每真實區間只計一次的規則下，ViT4TS 的 F1-max 上界比已發表值低：Art 至少 0.102、Tweets 0.060、SMAP 0.042、MSL/AdEx/Traf 0.032、AWS 0.028；A1–A4 為 0。這個推論的前提是：發表值是 pooled、3 位小數、事件數等於 Orion 標籤、轉錄正確。詳見 `evidence/e1_published_pr_integer_consistency.csv`、`evidence/e1_published_f1max_per_truth_bound.csv` 與腳本 `evidence/e1_published_consistency.py`。
+> 4. 因此「小窗碎片化是 A3/A4 高 F1 的解釋」降級為 **UNVERIFIED**。E1 的實際風險落在長事件資料集（NAB/NASA），也就是 O1 的 guardrail 資料集。
 - 建議：任何新方法對照必須**同時報告 repo 規則與 Orion 規則**，並在同一份偵測輸出上重算 Table 1 的 ViT4TS 列。
 
 **4.2 彙整與 oracle α**：論文 = 資料集層級 pooled F1 對 α 取 max（每個資料集共用一個 α，用標籤選）；HEAD 腳本 = 每訊號用標籤選 α。後者的 oracle 程度更高。
