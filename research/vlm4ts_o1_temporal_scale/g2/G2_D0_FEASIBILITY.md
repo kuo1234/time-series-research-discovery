@@ -1,6 +1,8 @@
 # G2-D0：label-free、budgeted coarse-to-fine 的可行性審查（只用 CPU）
 
-**狀態：`G2_D0_REFRAME`**（判定說明見 §6）。本次回應 #20 Reviewer 6385871268。
+**狀態：`G2_D0_REFRAME`；Reviewer 判為 `G2_D0_REFRAME_ACCEPTED`（6386081219）。** 用語更正：文中的樂觀 hybrid 一律稱為 optimistic full-memory counterfactual，「取回 65%／88%」**不是保證能取回的比例**。§6 的 P0 草案已被 [G2_P0_MEMORY_FIDELITY_PROTOCOL.md](G2_P0_MEMORY_FIDELITY_PROTOCOL.md) 取代：原草案同時改了 memory、覆蓋、stitch 與校準四個變數，而且「約 1,000 次編碼」低估了成本。
+
+原狀態：**`G2_D0_REFRAME`**（判定說明見 §6）。本次回應 #20 Reviewer 6385871268。
 
 - **0 模型 forward、0 下載、0 訓練、0 付費 API。**
 - 腳本 [g2_d0_feasibility.py](g2_d0_feasibility.py) 在 kuo 上以 CPU 讀取**既有的私有分數**：
@@ -48,7 +50,7 @@
 | (iv) 合併、對齊、校準 | 0 次編碼（CPU：moment matching 與 align） | 0 |
 | **預算上限：≤ 2 × w240 基準（以 2 pass 計 = 100）** | **50 + m + K ≤ 100，即 m + K ≤ 50** | 25 + m + K ≤ 100，前提是快取 parity 先過關 |
 
-- **原版 w28 的 memory 本身（237）就超出預算**。所以任何 ≤ 2× 的局部 refine **一定要換掉 memory 的定義**，例如改成子抽樣。G1 的 +0.245 是在完整 memory 下量到的，**不能假設它會無損轉移到局部 refine**。圖 (b) 只是上界。
+- **原版 w28 的 memory 本身（237）就超出預算**。所以任何 ≤ 2× 的局部 refine **一定要換掉 memory 的定義**，例如改成子抽樣。G1 的 +0.245 是在完整 memory 下量到的，**不能假設它會無損轉移到局部 refine**。~~圖 (b) 只是上界~~ 圖 (b) 只是 **optimistic full-memory counterfactual／探索性參考**，**不是數學上界**：改變 memory 或融合方式後，實際結果可能高於也可能低於它（Reviewer 6386081219）。
 - D0 **無法**在 CPU 上檢驗子抽樣 memory 的 parity，因為 G1 沒有保存 embedding。這是 G2 的第一個 GPU 問題，見 §6 的 P0。
 - 若只做「整條序列」的二選一（全短窗或全長窗），≤ 2× 時跑短窗的序列比例上限是 (100 − 50) / (474 − 50) = **11.8%**（selector 成本視為 0）。
 - **STOP 條件**（G2 若進入 pilot）：
@@ -112,7 +114,7 @@
   - **P0：子抽樣 memory 的 parity**。在 A3 探索集的 pilot 序列上，m ∈ {12, 25} 個 label-free 均勻抽樣（或抽自粗尺度低分區，即 H）的 w28 窗所建的 memory，在 coarse top-K 窗內打出的分數，與完整 memory 的 w28 分數有多一致（逐窗 Spearman，以及 hybrid AUPRC 取回比例）。
   - 每條序列 m + K ≤ 50 次編碼，20 條約 1,000 次編碼。
   - 這需要另外寫協定、先封存，並由 owner 授權。
-- **P0 失敗**（例如 hybrid 取回比例不到樂觀上界的一半）→ 局部 refine 路線 **STOP**。O1 的貢獻收斂為已驗證的實證與評估結論：
+- **P0 失敗**（例如 hybrid 取回比例不到 ~~樂觀上界~~ optimistic counterfactual 的一半）→ 局部 refine 路線 **STOP**。O1 的貢獻收斂為已驗證的實證與評估結論：
   - Phase R 的精確重現；
   - E1 的計數膨脹；
   - w28 在 A3 PASS、在 NAB FAIL；

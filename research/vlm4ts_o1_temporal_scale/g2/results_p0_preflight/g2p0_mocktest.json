@@ -1,0 +1,19 @@
+{
+  "T1_upstream_vs_harness_max_abs": 0.0,
+  "T1_shape": [
+    [
+      3780
+    ],
+    [
+      3780
+    ]
+  ],
+  "T2_local_all_vs_global_max_abs": 5.551115123125783e-17,
+  "T2_nan_in_covered": 0,
+  "T3_covered_times_subset_of_candidate_spans": true,
+  "T3_covered_share_of_spans": 1.0,
+  "T3_subset_memory_changes_scores": true,
+  "T3_H_pool_excludes_candidates": true,
+  "T3_FmK_excludes_candidates": true,
+  "pass": true
+}

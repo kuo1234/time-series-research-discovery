@@ -1,0 +1,9 @@
+{
+  "NOTE": "MockCLIP smoke test of the full run path on real w28 images; encoder is a fixed random projection, so every metric is meaningless and is deliberately omitted. Only the plumbing/guard facts are kept.",
+  "encodes_counted": 1185,
+  "wall_s_cpu": 47.0,
+  "parity_max_abs_vs_G1": 0.1117,
+  "verdict": "P0_TECH_BLOCKED",
+  "expected": "P0_TECH_BLOCKED (mock tokens cannot reproduce the G1 CLIP scores) -> cache-parity guard works",
+  "harness_sha256": "af8079c2f7e4de7f1b86fc99c11defca1e71894533fe5b21d57baa7aefc56c3f"
+}
