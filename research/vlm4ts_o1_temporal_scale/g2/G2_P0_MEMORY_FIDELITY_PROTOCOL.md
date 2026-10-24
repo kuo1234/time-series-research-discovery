@@ -1,6 +1,8 @@
 # G2-P0 memory fidelity 診斷協定（5 條 A3，等待 owner 授權）
 
-**狀態：`G2P0_SEALED_AWAITING_OWNER`（2026-10-24）。** 依據 Reviewer 6386081219：G2-D0 判為 REFRAME_ACCEPTED，但原本的 P0 草案沒有有效的對照組。
+**狀態：v2 `G2P0_SEALED_AWAITING_OWNER`（2026-10-24）。** Reviewer 判為 `G2_P0_CONDITIONAL_APPROVAL`（6386373851），v2 完成其要求的兩項修補（見 §7）：在這之後才可執行 5 條序列的診斷，並且仍需 owner 授權。
+
+v1 狀態：`G2P0_SEALED_AWAITING_OWNER`。 依據 Reviewer 6386081219：G2-D0 判為 REFRAME_ACCEPTED，但原本的 P0 草案沒有有效的對照組。
 
 - 本檔、[g2_p0_harness.py](g2_p0_harness.py) 與無 forward 的測試證據（[results_p0_preflight/](results_p0_preflight/)）一起封存。
 - 本檔**不授權**任何 forward，要等 owner 另外授權。
@@ -39,6 +41,7 @@ flowchart LR
 | F | 全部 237 窗（原版；**包含被評分的窗本身**） | 參照組 |
 | FmK | 237 窗扣掉所有與候選窗重疊的窗（候選窗 ±3） | **自加的臂**：分離「排除受評窗」與「縮小 memory」 |
 | U12／U25 | 從 237 窗均勻抽 12／25 窗 | 子抽樣近似 |
+| UX12／UX25（v2） | 在「不與候選窗重疊」的窗中均勻抽 12／25 窗 | **與 H 相同的排除規則、m、抽樣次數**；用來分離「低分區抽樣」與「排除受評窗」 |
 | H12／H25 | 在「粗尺度 window-max ≤ 中位數，且不與候選窗重疊」的窗中均勻抽 12／25 窗 | D0 假設 H；可抽池 < m 時判 TECH |
 
 ## 3. 計量與判定（事先固定，不依標籤調整）
@@ -87,3 +90,41 @@ flowchart LR
 2. **補充 FmK 臂**：上游的 median memory **包含被評分的窗本身**（transductive）。H 臂同時改變了「memory 大小」與「排除受評窗」兩件事，沒有 FmK 就無法區分。FmK − F 也直接檢驗「G1 的增益是否來自 memory 比較乾淨」這個尚未隔離的假說（G1 每窗的事件密度從 1.55 降到 0.18）。
 3. **以 RETAINS 而不是 FAITHFUL 判定**：F 本身含有被污染的受評窗，「和 F 很像」不必然是好事，例如 H 或 FmK 若比 F 更好，fidelity 反而會變低。所以 fidelity 只作診斷，判定看的是同一套局部合併下的 hybrid 效應保留比例。
 4. **研究價值的保留意見**：即使結果是 VIABLE，NAB 長事件上的傷害與方法新穎性弱的問題都還在，P0 不會解決它們。我認為 P0 最有價值的部分是它**成本很低**（1,185 次編碼，GPU 只需數分鐘），而且附帶回答了一個**機制問題**（FmK vs F）。若 FmK 與 F 沒有差異、U／H 也 STOP，碩論的貢獻比較適合收斂為「評估與機制面的實證」，包括 Phase R 的精確重現、E1 的計數膨脹、w28 在 A3 PASS 但在 NAB FAIL、ACF 依週期選窗會選錯尺度，而不是硬推一個新方法。
+
+## 7. v2 修補（回應 Reviewer 6386373851）
+
+### P0-1：fail-fast 與預算安全
+
+- **任何編碼之前**先檢查：
+  - 5 條序列都有 G1 的影像與分數檔，而且每條都是 237 窗；記錄每條的 SHA-256；
+  - 未啟用 `P0_MOCK`；
+  - checkpoint 的 SHA-256 等於 `f65b63da…`；
+  - CUDA 可用；
+  - cache 目錄不存在，也就是全新的一次 run。
+- **每條序列編碼後、下一條編碼前**立即檢查：F 的 stitch 結果形狀與 G1 相同、數值全部有限，且與 G1 上游 `_agg.npy` 的 max|Δ| ≤ 1e-4。不符就寫出目前為止的證據，判 **`P0_TECH_BLOCKED`** 並停止。**第一條就失敗時只花 237 次編碼。**
+- **累積上限**：每條序列開始前檢查「已用編碼 + 237 ≤ 2,000」，以及牆鐘 ≤ 1 小時；執行入口另外加上 `timeout 1h`。
+- 任何臂的分數出現非有限值，就判 TECH_BLOCKED。
+- **沒有 fallback、不自動重跑**，失敗後不得修改閘門再跑。
+- 輸出明列：encoder 種類（真實 CLIP_AD 或 MockCLIP）、實際編碼數、每條序列的快取 parity、`fallback: none`。MockCLIP 的結果一律帶 `MOCK_SMOKE_ONLY` 前綴，**嚴禁**當作 P0 的證據。
+
+### P0-2：排除候選窗造成的混淆
+
+- **新增 UX12／UX25**：與 H 用同一個「排除候選窗 ±3」的池、相同的 m、相同的 5 次抽樣、相同的 K 與 fine 影像，只是不限制低分區。重用 237 窗的 embedding，**額外 CLIP 編碼為 0**。
+- **報告**：
+  - H12 − UX12 與 H25 − UX25 的逐序列與 macro hybrid 差異；
+  - FmK − F 的差異，代表 full-size memory 下的排除效應。
+- **原本預登記的 `P0_APPROX_VIABLE`／`STOP` 判定集合不變**，仍是 U12、U25、H12、H25，只代表技術可行性。
+- **H 的額外價值**另行判定（探索性，n = 5 不作正式推論）：**`H_BETTER_THAN_UX_m`** = macro(H_m − UX_m) > 0，且 5 條中至少 4 條為正。只有成立時，才可把「依粗分數選 memory」提為後續的機制假設。
+
+### v2 的無 forward 證據（[results_p0_preflight/](results_p0_preflight/)，harness SHA-256 `8f66b96a…0954`）
+
+- **mock 測試**：T1 上游 `main()` 與 harness 的 max|Δ| = 0.0；T2 為 5.6e-17；T3 新增 UX 的排除與大小檢查，全部 PASS。
+- **smoke 1（fail-fast）**：MockCLIP 在 TS2 parity 不符，判 `P0_TECH_BLOCKED`，**只計入 237 次編碼**，下一條沒有被編碼。
+- **smoke 2（完整路徑）**：只有在 MockCLIP 下才能啟用 parity 旁路，用來走完 8 個臂、H−UX 與 FmK−F 的報表。判定帶 `MOCK_SMOKE_ONLY:` 前綴，指標已刻意刪除。
+- 5 條序列 fine 影像的 SHA-256 已記錄在 smoke 摘要中。真正執行時會再驗證一次。
+
+### 核准範圍（Reviewer 的條件，照錄）
+
+- 只執行 TS2／4／5／13／23 一次：計畫 1,185 次編碼，硬上限 2,000 次。
+- 不得自動追加重跑，也不包含 20 條、A4、新的 NAB 子集、G2 方法、訓練或 VLM。
+- 遇到 parity FAIL、雜湊或設定不一致、非有限分數、超支或超時，一律 STOP。

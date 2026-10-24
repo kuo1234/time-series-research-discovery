@@ -15,5 +15,7 @@
   "T3_subset_memory_changes_scores": true,
   "T3_H_pool_excludes_candidates": true,
   "T3_FmK_excludes_candidates": true,
+  "T3_UX_excludes_candidates": true,
+  "T3_UX_size": true,
   "pass": true
 }

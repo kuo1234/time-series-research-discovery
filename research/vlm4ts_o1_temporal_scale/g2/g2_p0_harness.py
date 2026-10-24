@@ -19,7 +19,10 @@ import numpy as np
 SERIES = ["A3Benchmark-TS2", "A3Benchmark-TS4", "A3Benchmark-TS5", "A3Benchmark-TS13", "A3Benchmark-TS23"]
 K, W, S, IMG, PS = 10, 28, 7, 240, 16
 SEED = 20261024
-ARMS = ["F", "FmK", "U12", "U25", "H12", "H25"]
+ARMS = ["F", "FmK", "U12", "U25", "UX12", "UX25", "H12", "H25"]
+GATE_ARMS = ["U12", "U25", "H12", "H25"]            # pre-registered VIABLE/STOP set (unchanged)
+N_EXPECT, ENC_CAP, WALL_CAP = 237, 2000, 3600
+CKPT_SHA = "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840"
 DRAWS = 5
 
 def setup_upstream(checkout):
@@ -93,7 +96,11 @@ def arm_memory(arm, n, cand, wmax, rng):
     near = {j for c in cand for j in range(c - 3, c + 4)}
     if arm == "F": return list(range(n))
     if arm == "FmK": return [j for j in range(n) if j not in near]
-    m = int(arm[1:])
+    m = int(arm.lstrip("UXH"))
+    if arm.startswith("UX"):                               # uniform from the SAME candidate-excluded pool family as H
+        pool = [j for j in range(n) if j not in near]
+        if len(pool) < m: raise RuntimeError(f"P0_TECH: UX pool {len(pool)} < m={m}")
+        return sorted(rng.choice(pool, m, replace=False).tolist())
     if arm[0] == "U": return sorted(rng.choice(n, m, replace=False).tolist())
     pool = [j for j in range(n) if j not in near and wmax[j] <= np.median(wmax)]
     if len(pool) < m:
@@ -126,49 +133,81 @@ def mocktest(checkout, out):
     wmax = rng.random(n); r2 = np.random.default_rng(SEED)
     R["T3_H_pool_excludes_candidates"] = all(not any(abs(j - c) <= 3 for c in cand) for j in arm_memory("H12", n, cand, wmax, r2))
     R["T3_FmK_excludes_candidates"] = all(not any(abs(j - c) <= 3 for c in cand) for j in arm_memory("FmK", n, cand, wmax, r2))
+    R["T3_UX_excludes_candidates"] = all(not any(abs(j - c) <= 3 for c in cand) for j in arm_memory("UX12", n, cand, wmax, r2))
+    R["T3_UX_size"] = len(arm_memory("UX25", n, cand, wmax, r2)) == 25
     R["pass"] = R["T1_upstream_vs_harness_max_abs"] <= 1e-6 and R["T2_local_all_vs_global_max_abs"] <= 1e-9 and R["T2_nan_in_covered"] == 0 and R["T3_covered_times_subset_of_candidate_spans"] \
-        and R["T3_subset_memory_changes_scores"] and R["T3_H_pool_excludes_candidates"] and R["T3_FmK_excludes_candidates"]
+        and R["T3_subset_memory_changes_scores"] and R["T3_H_pool_excludes_candidates"] and R["T3_FmK_excludes_candidates"] and R["T3_UX_excludes_candidates"] and R["T3_UX_size"]
     pathlib.Path(out).mkdir(parents=True, exist_ok=True); (pathlib.Path(out) / "g2p0_mocktest.json").write_text(json.dumps(R, indent=2))
     print(json.dumps(R, indent=1)); sys.exit(0 if R["pass"] else 1)
 
 
 def run(run_dir, out):
-    """GPU diagnostic (owner authorization required; sealed thresholds in G2_P0_MEMORY_FIDELITY_PROTOCOL.md)."""
+    """GPU diagnostic (owner authorization required; sealed thresholds in G2_P0_MEMORY_FIDELITY_PROTOCOL.md v2).
+    Fail-fast: per-series checks BEFORE the next series is encoded; cumulative encode cap and wall cap checked before
+    every series. Any failure writes the evidence so far and stops with P0_TECH_BLOCKED (no fallback, no rerun)."""
     import ast, hashlib, time, pandas as pd
     from scipy.stats import spearmanr
     from sklearn.metrics import average_precision_score
+    t0 = time.time(); mock = os.environ.get("P0_MOCK") == "1"
     run_dir = pathlib.Path(run_dir).resolve(); out = pathlib.Path(out).resolve(); out.mkdir(parents=True, exist_ok=True)
     PRCO = run_dir / "VLM4TS"; BRES = run_dir / "g1_pilot" / "VLM4TS_B" / "results" / "YAHOOA3"; CACHE = run_dir / "g2_p0_cache"
-    if CACHE.exists(): raise SystemExit("P0_TECH: cache dir exists; fresh run required")
-    CACHE.mkdir()
+    V = {"encoder": "MockCLIP (SMOKE ONLY - never evidence)" if mock else "CLIP_AD ViT-B-16-plus-240 laion400m_e31 (real)",
+         "encodes": 0, "fallback": "none", "series_checks": [], "arms": {}}
+    def stop(reason, FD=None, HY=None):
+        V["verdict"] = "P0_TECH_BLOCKED"; V["stop_reason"] = reason; V["wall_s"] = round(time.time() - t0, 1)
+        if FD is not None: pd.DataFrame(FD).round(5).to_csv(out / "g2p0_fidelity.csv", index=False)
+        if HY is not None: pd.DataFrame(HY).round(5).to_csv(out / "g2p0_hybrid.csv", index=False)
+        (out / "g2p0_verdict.json").write_text(json.dumps(V, indent=2)); print(json.dumps(V, indent=1)); sys.exit(3)
+    if CACHE.exists(): stop("cache dir exists; fresh run required")
     torch, mu, cv, eu, src = setup_upstream(PRCO)
-    if os.environ.get("P0_MOCK") == "1":                 # smoke test of the full run path with MockCLIP on CPU
+    # ---- preflight before ANY encode ----
+    pre = []
+    for f in SERIES:
+        ip = BRES / f / f"{f}_line_img.npy"; ap = BRES / f / f"{f}_agg.npy"
+        if not ip.exists() or not ap.exists(): stop(f"missing G1 image/score for {f}")
+        n = np.load(ip, mmap_mode="r").shape[0]
+        if n != N_EXPECT: stop(f"{f}: {n} windows != {N_EXPECT}")
+        pre.append({"series": f, "windows": n, "img_sha256": hashlib.sha256(ip.read_bytes()).hexdigest()})
+    V["preflight"] = pre
+    if mock:
         model = MockCLIP()
     else:
-        dev = torch.device("cuda"); model = cv.CLIP_AD(model_name="ViT-B-16-plus-240", device=dev); model.eval()
+        from open_clip import pretrained as op
+        ck = op.download_pretrained(op.get_pretrained_cfg("ViT-B-16-plus-240", "laion400m_e31"))
+        h = hashlib.sha256(open(ck, "rb").read()).hexdigest(); V["checkpoint_sha256"] = h
+        if h != CKPT_SHA: stop(f"checkpoint sha {h}")
+        if not torch.cuda.is_available(): stop("CUDA not available")
+        model = cv.CLIP_AD(model_name="ViT-B-16-plus-240", device=torch.device("cuda")); model.eval()
+    CACHE.mkdir()
     data = PRCO / "data" / "raw"; an = pd.read_csv(data / "anomalies.csv"); an = dict(zip(an["signal"], an["events"].apply(ast.literal_eval)))
-    t0 = time.time(); enc = 0; fid, hyb, par = [], [], []
+    fid, hyb = [], []
     for si, f in enumerate(SERIES):
+        if V["encodes"] + N_EXPECT > ENC_CAP: stop("cumulative encode cap would be exceeded", fid, hyb)
+        if time.time() - t0 > WALL_CAP: stop("wall cap exceeded", fid, hyb)
         ts = pd.read_csv(data / f"{f}.csv")["timestamp"].tolist(); T = len(ts)
         lab = np.zeros(T, bool)
         for s_, e_ in an[f]:
             lab[int(np.searchsorted(ts, s_, side="left")): int(np.searchsorted(ts, e_, side="right"))] = True
-        ip = BRES / f / f"{f}_line_img.npy"; imgs = np.load(ip); n = imgs.shape[0]
-        cache, lm, mm = encode_all(model, imgs, torch); enc += n
+        imgs = np.load(BRES / f / f"{f}_line_img.npy"); n = imgs.shape[0]
+        cache, lm, mm = encode_all(model, imgs, torch); V["encodes"] += n
         torch.save({"cache": cache, "lm": lm, "mm": mm}, CACHE / f"{f}.pt")           # private, never committed
         allw = list(range(n)); mapsF = score_windows(cache, lm, mm, allw, allw, torch, mu, cls=f)
-        g_ours = eu.align_anomaly_vector(mu.stitch_anomaly_maps(mapsF, 4, 0.25), T, W, S, n)
-        g_up = eu.align_anomaly_vector(np.load(BRES / f / f"{f}_agg.npy"), T, W, S, n)
-        par.append({"series": f, "img_sha256": hashlib.sha256(ip.read_bytes()).hexdigest(), "windows": n,
-                    "max_abs_vs_G1": float(np.max(np.abs(g_ours - g_up)))})
+        st = mu.stitch_anomaly_maps(mapsF, 4, 0.25); up = np.load(BRES / f / f"{f}_agg.npy")
+        chk = {"series": f, "encodes_cum": V["encodes"], "shape_ok": st.shape == up.shape, "finite": bool(np.isfinite(st).all())}
+        chk["max_abs_vs_G1"] = float(np.max(np.abs(eu.align_anomaly_vector(st, T, W, S, n) - eu.align_anomaly_vector(up, T, W, S, n)))) if chk["shape_ok"] else None
+        chk["pass"] = bool(chk["shape_ok"] and chk["finite"] and chk["max_abs_vs_G1"] is not None and chk["max_abs_vs_G1"] <= 1e-4)
+        V["series_checks"].append(chk)
+        if not chk["pass"] and mock and os.environ.get("P0_MOCK_SKIP_PARITY") == "1":
+            chk["parity_bypassed_SMOKE_ONLY"] = True           # only reachable with MockCLIP; exercises the remaining code path
+        elif not chk["pass"]:
+            stop(f"cache parity failed on {f}", fid, hyb)      # fail fast: the next series is NOT encoded
         nA = (T - 240) // 60 + 1; sA = eu.align_anomaly_vector(np.load(PRCO / "results" / "YAHOOA3" / f / f"{f}_agg.npy"), T, 240, 60, nA)
         wmax = np.array([sA[k * S: k * S + W].max() for k in range(n)])
         cand = []
         for k in np.argsort(-wmax, kind="stable"):
             if all(abs(int(k) - c) >= 4 for c in cand): cand.append(int(k))
             if len(cand) == K: break
-        cand = sorted(cand); vF = window_vectors(mapsF[cand], mu)
-        M1A = average_precision_score(lab, sA)
+        cand = sorted(cand); vF = window_vectors(mapsF[cand], mu); M1A = average_precision_score(lab, sA)
         def hybrid(vecs):
             loc = local_stitch_align(vecs, cand, n, T, eu); m = ~np.isnan(loc); h = sA.copy()
             if m.any() and loc[m].std() > 0:
@@ -180,29 +219,39 @@ def run(run_dir, out):
                 rng = np.random.default_rng(SEED + 1000 * si + d)
                 mem = arm_memory(arm, n, cand, wmax, rng)
                 v = vF if arm == "F" else window_vectors(score_windows(cache, lm, mm, mem, cand, torch, mu, cls=f), mu)
+                if not np.isfinite(v).all(): stop(f"non-finite scores {f}/{arm}", fid, hyb)
                 rho = [spearmanr(a, b)[0] for a, b in zip(v, vF)]
                 fid.append({"series": f, "arm": arm, "draw": d, "m": len(mem), "spearman_median": float(np.median(rho)),
                             "argmax_agree": float(np.mean([abs(int(np.argmax(a)) - int(np.argmax(b))) <= 9 for a, b in zip(v, vF)])),
                             "std_ratio_median": float(np.median([a.std() / b.std() for a, b in zip(v, vF)])),
                             "mean_diff_median": float(np.median([a.mean() - b.mean() for a, b in zip(v, vF)]))})
-                hyb.append({"series": f, "arm": arm, "draw": d, "M1_A": M1A, "M1_hybrid": hybrid(v), "M1_hybrid_F": hF})
-    wall = time.time() - t0
-    FD = pd.DataFrame(fid); HY = pd.DataFrame(hyb); PA = pd.DataFrame(par)
+                hyb.append({"series": f, "arm": arm, "draw": d, "M1_A": M1A, "M1_hybrid": hybrid(v), "M1_hybrid_F": hF,
+                            "memory_windows": len(mem), "deploy_encodes_fine": (n if arm in ("F", "FmK") else len(mem)) + K})
+    V["wall_s"] = round(time.time() - t0, 1)
+    if V["wall_s"] > WALL_CAP: stop("wall cap exceeded", fid, hyb)
+    FD = pd.DataFrame(fid); HY = pd.DataFrame(hyb)
     fa = FD.groupby("arm")[["spearman_median", "argmax_agree", "std_ratio_median", "mean_diff_median"]].mean().round(4)
-    hs = HY.groupby(["arm", "series"])[["M1_A", "M1_hybrid", "M1_hybrid_F"]].mean().groupby("arm").mean().round(4)
-    hs["gain"] = hs.M1_hybrid - hs.M1_A; gF = float(hs.loc["F", "gain"])
-    V = {"encodes": int(enc), "wall_s": round(wall, 1), "parity_max_abs_vs_G1": float(PA.max_abs_vs_G1.max()), "gain_F_local": round(gF, 4), "arms": {}}
-    tech = V["parity_max_abs_vs_G1"] > 1e-4 or enc > 2000 or wall > 3600
+    ps = HY.groupby(["arm", "series"])[["M1_A", "M1_hybrid", "M1_hybrid_F", "deploy_encodes_fine"]].mean()
+    hs = ps.groupby("arm").mean().round(4); hs["gain"] = hs.M1_hybrid - hs.M1_A; gF = float(hs.loc["F", "gain"])
+    V["gain_F_local"] = round(gF, 4)
     for a in ARMS:
         V["arms"][a] = {**fa.loc[a].to_dict(), **hs.loc[a].to_dict()}
-        if a in ("U12", "U25", "H12", "H25"):
+        if a != "F":
             V["arms"][a]["FAITHFUL"] = bool(fa.loc[a, "spearman_median"] >= 0.90 and fa.loc[a, "argmax_agree"] >= 0.80)
             V["arms"][a]["RETAINS"] = bool(gF > 0 and hs.loc[a, "gain"] >= 0.5 * gF)
-    if tech: V["verdict"] = "P0_TECH_BLOCKED"
-    elif gF <= 0: V["verdict"] = "P0_INCONCLUSIVE"
-    else: V["verdict"] = "P0_APPROX_VIABLE" if any(V["arms"][a]["RETAINS"] for a in ("U12", "U25", "H12", "H25")) else "P0_APPROX_STOP"
+    hu = {}
+    for m in (12, 25):                                    # H vs UX: same m, draws, K, images; exploratory only (n=5)
+        d = (ps.loc[f"H{m}"].M1_hybrid - ps.loc[f"UX{m}"].M1_hybrid)
+        hu[f"H{m}_minus_UX{m}"] = {"per_series": d.round(4).to_dict(), "mean": round(float(d.mean()), 4), "series_positive": int((d > 0).sum()),
+                                     "H_BETTER_THAN_UX": bool(d.mean() > 0 and (d > 0).sum() >= 4)}
+    V["H_vs_UX"] = hu
+    V["FmK_minus_F_gain"] = round(float(hs.loc["FmK", "gain"] - gF), 4)
+    if gF <= 0: V["verdict"] = "P0_INCONCLUSIVE"
+    else: V["verdict"] = "P0_APPROX_VIABLE" if any(V["arms"][a]["RETAINS"] for a in GATE_ARMS) else "P0_APPROX_STOP"
+    if mock: V["verdict"] = "MOCK_SMOKE_ONLY:" + V["verdict"]
     FD.round(5).to_csv(out / "g2p0_fidelity.csv", index=False); HY.round(5).to_csv(out / "g2p0_hybrid.csv", index=False)
-    PA.to_csv(out / "g2p0_cache_parity.csv", index=False); (out / "g2p0_verdict.json").write_text(json.dumps(V, indent=2)); print(json.dumps(V, indent=1))
+    pd.DataFrame(V["series_checks"]).to_csv(out / "g2p0_cache_parity.csv", index=False)
+    (out / "g2p0_verdict.json").write_text(json.dumps(V, indent=2)); print(json.dumps(V, indent=1))
 
 if __name__ == "__main__":
     if sys.argv[1] == "mocktest":
