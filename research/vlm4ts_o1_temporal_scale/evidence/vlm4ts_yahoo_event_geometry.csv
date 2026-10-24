@@ -1,0 +1,5 @@
+dataset,n_events,mean_len,median_len,frac_len1,frac_nb_le15,frac_nb_le60,frac_nb_le240,frac_has_neighbor,frac_in_edge180,frac_in_edge180_expected_uniform
+YAHOOA1,178,9.38,2.0,0.382,0.264,0.326,0.646,0.91,,
+YAHOOA2,200,2.33,2.0,0.165,0.0,0.33,0.835,0.835,0.0,0.253
+YAHOOA3,939,1.0,1.0,0.996,0.146,0.543,0.92,0.996,0.216,0.214
+YAHOOA4,835,1.0,1.0,0.998,0.162,0.48,0.893,0.989,0.206,0.214
