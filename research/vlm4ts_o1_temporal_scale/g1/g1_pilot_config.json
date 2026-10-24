@@ -1,0 +1,82 @@
+{
+  "status": "G1_PILOT_DESIGN_SEALED_NOT_AUTHORIZED",
+  "issue": 20,
+  "review_comment": 6383609886,
+  "parity_preflight": {
+    "script": "g1/g1_mapping_parity.py",
+    "results": "g1/results_parity/",
+    "rule": "per arm: max|ramp err| over covered span <= 1.0 pt AND all impulse argmax offsets in {-1,0,1}; fixed before running",
+    "verdicts": {
+      "A": "ARM_PARITY_FAIL (5/277 probes at t*=covered-2: no pixel column depicts that index; baseline-inherent; 0 labelled points affected)",
+      "B": "ARM_PARITY_PASS (ramp max 0.53 pt, 282/282 impulses)",
+      "C": "DIAGNOSTIC_ONLY -> EXPLORATORY_NOT_SCHEDULED"
+    },
+    "A_fail_blocking": "for Reviewer to decide"
+  },
+  "pilot": {
+    "dataset": "YAHOOA3",
+    "series_rule": "sorted(numpy.random.default_rng(20261024).choice(100,20,replace=False)+1)",
+    "series": [
+      "A3Benchmark-TS2",
+      "A3Benchmark-TS4",
+      "A3Benchmark-TS5",
+      "A3Benchmark-TS13",
+      "A3Benchmark-TS23",
+      "A3Benchmark-TS29",
+      "A3Benchmark-TS31",
+      "A3Benchmark-TS39",
+      "A3Benchmark-TS42",
+      "A3Benchmark-TS47",
+      "A3Benchmark-TS50",
+      "A3Benchmark-TS53",
+      "A3Benchmark-TS59",
+      "A3Benchmark-TS61",
+      "A3Benchmark-TS63",
+      "A3Benchmark-TS66",
+      "A3Benchmark-TS71",
+      "A3Benchmark-TS73",
+      "A3Benchmark-TS88",
+      "A3Benchmark-TS89"
+    ],
+    "arms": {
+      "A": {
+        "window": 240,
+        "stride": 60,
+        "source": "reuse Phase R private scores (same sealed commit e28a53e, env, backend)",
+        "determinism_check": {
+          "series": [
+            "A3Benchmark-TS2",
+            "A3Benchmark-TS4"
+          ],
+          "encodes": 100,
+          "pass": "max|dscore|<=1e-4 and identical TP/FP/FN at all alphas",
+          "on_fail": "re-run A on all 20 (+1000 encodes)"
+        }
+      },
+      "B": {
+        "window": 28,
+        "stride": 7,
+        "render": "full-width stretch (upstream --window_size 28; separate checkout + results root; no code change beyond Phase R B1/B2/B6)",
+        "encodes": 9480
+      }
+    },
+    "budget": {
+      "encodes_expected": 9580,
+      "encodes_cap": 11000,
+      "wall_cap_hours": 1,
+      "vlm": 0,
+      "training": 0
+    },
+    "metrics": "M1 point AUPRC on s_raw (per series, macro), M2 on s_ewma, M4 per-alpha pooled F1 (repo + Orion unweighted), M5 F1-max; M1/M2 sensitivity excluding A edge [cov-2,cov) and tail indices",
+    "outcomes": {
+      "G1P_TECH_FAIL": "missing score / determinism fail after full rerun / cap exceeded / unregistered code change",
+      "G1P_FUTILITY_STOP": "macro dM1(B-A) <= 0 -> no full-G1 request; negative result kept",
+      "G1P_PROCEED_REQUEST": "macro dM1(B-A) > 0 -> owner may request full G1 (A3 100 incl. pilot series + Art + AdEx; arms A,B; ~56,500 new B encodes; paired bootstrap 2000 seed 20261024)"
+    },
+    "no_g1_claim_from_pilot": true,
+    "scripts": "sealed in a separate amendment after owner authorization, before running; may not change any field here"
+  },
+  "renamed": {
+    "G1_THRESHOLD_ONLY": "G1_RANKING_INCONCLUSIVE (insufficient evidence of ranking improvement; no causal attribution to threshold)"
+  }
+}
