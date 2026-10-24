@@ -8,7 +8,7 @@
 
 **技術檢查**：
 - 兩臂 preflight 都 PASS；checkpoint SHA 一致；11 條的資料指紋一致；預算防護 PASS。
-- A 決定性抽查：Δscore = 0，計數完全相同。
+- A 決定性抽查：max|Δscore| 為 1.8e-7（art_daily_flatmiddle）與 3.4e-7（exchange-2_cpc_results），都 ≤ 1e-4，計數完全相同，判 PASS。（初版誤寫為「Δ = 0」，已更正。）
 - 推論失敗 0 條；B 的上游 global JSON 與重算計數一致。
 
 ## Guardrail（預先登記：任一資料集 macro ΔM1 < −0.02 即 FAIL）
