@@ -1,5 +1,5 @@
 {
-  "status": "DRAFT_NOT_AUTHORIZED (v3: CLI-effective render values; pre-registered entrypoint patches)",
+  "status": "AMENDMENT_1_SEALED_FOR_RUN (2026-10-24; per #20 Reviewer final 6382455359 and owner chat authorization; supersedes conflicting v3 fields)",
   "issue": 20,
   "purpose": "Phase R: reproduce paper-era ViT4TS Stage 1 on a fixed subset with ONE exact configuration before any time-scale experiment",
   "code": {
@@ -13,23 +13,27 @@
       "src/evaluation/evaluation.py --dataset_name <D>"
     ],
     "allowed_patches": [
-      "input/output directory arguments only",
-      "python executable path used by vision_inference.py subprocess",
       "B1: drop the '--n_shot <value>' pair from the subprocess command (n_shot is unused by main())",
       "B2: drop the 'semi_supervised=args.semi_supervised' keyword from the main() call",
-      "B3: run every entrypoint from <checkout>/src and pass one absolute results root so preprocessing, inference and evaluation read/write the same directory",
-      "B4: create datasets_multivariate.csv from Orion datasets.csv for the three Phase R datasets (data preparation, no code change)"
+      "B4: create datasets_multivariate.csv for the three Phase R datasets (data preparation, no code change)",
+      "B6: evaluation.py reads '<signal>_agg.npy' (the file vision_inference_subproc.py writes) instead of '<signal>_agg_allshot.npy'"
     ],
     "any_other_patch": "must be listed in a pushed amendment before the run; otherwise R_DATA_OR_LICENSE_BLOCKED",
     "license_status": "upstream has no LICENSE file (README claims MIT); local research execution only, no redistribution of upstream code",
-    "run_directory": "run all three entrypoints with the working directory set to <checkout>/src and explicit --data_dir; results are written relative to the working directory exactly as the paper-era code does (see entrypoint_defects)",
+    "run_directory": "B3 (Amendment 1): launch preprocess.py from src/preprocessing, vision_inference.py from src/models, evaluation.py from src/evaluation; each os.chdir(os.getcwd()+'/../') lands in src, so the paper-era defaults ../data/raw/ and ../results/ resolve to <checkout>/data/raw and <checkout>/results for all three stages; no path arguments are passed",
     "entrypoint_defects_found_in_phase0_v3": {
       "B1": "vision_inference.py passes --n_shot to vision_inference_subproc.py, whose argparse does not define it; the child exits with an argparse error while the parent only prints 'Processing failed' and continues (silent zero output)",
       "B2": "vision_inference_subproc.py __main__ passes semi_supervised=args.semi_supervised; neither the argparse argument nor the main() parameter exists",
       "B3": "relative paths: run_ViT4TS.sh cd's into models/ but the parent launches 'models/vision_inference_subproc.py'; preprocessing and inference resolve '../results/' from different working directories",
-      "B4": "every CLI reads <data_dir>/datasets_multivariate.csv (dataset -> file list); the file is not shipped"
+      "B4": "every CLI reads <data_dir>/datasets_multivariate.csv (dataset -> file list); the file is not shipped",
+      "B6": "vision_inference_subproc.py saves <signal>_agg.npy but evaluation.py loads <signal>_agg_allshot.npy and prints 'missing, skipping' (silent zero output); found while writing Amendment 1"
     },
-    "patch_record": "each patch is recorded as a unified diff with SHA-256 in the private run directory and summarised (not copied) in the Phase R report; no upstream code is committed"
+    "patch_record": "each patch is recorded as a unified diff with SHA-256 in the private run directory and summarised (not copied) in the Phase R report; no upstream code is committed",
+    "superseded_v3_allowed_patches": [
+      "input/output directory arguments only (not needed: defaults resolve correctly under the B3 launch rule)",
+      "python executable path (not needed: venv bin/python is 'python' on PATH)",
+      "B3 v3 text 'run every entrypoint from <checkout>/src' was WRONG (each entrypoint chdirs to '../' at import)"
+    ]
   },
   "model": {
     "open_clip_model": "ViT-B-16-plus-240",
@@ -145,23 +149,89 @@
     "R_DATA_OR_LICENSE_BLOCKED": "Yahoo S5 usage right not confirmed by the owner; any series/checkpoint unavailable or its SHA-256 not recordable; signal/event counts differ from paper Table 4; code needs a patch outside allowed_patches; or a signal produces no score file (guards against the silent B1 failure mode)",
     "descriptive_only": "per-alpha deltas, Orion-unweighted pooled F1 per alpha, detections per true event; none of these change the gate"
   },
-  "backend": "local CPU, one backend for every run in Phase R; a change requires a pushed amendment before running",
+  "backend": {
+    "target": "ssh:kuo",
+    "gpu": "NVIDIA GB10",
+    "device": "cuda",
+    "precision": "float32",
+    "python": "/usr/bin/python3 3.12 + venv --system-site-packages",
+    "system_kept": {
+      "torch": "2.13.0+cu130",
+      "torchvision": "0.28.0+cu130",
+      "numpy": "1.26.4"
+    },
+    "pinned_last_release_on_or_before_2025-11-08": {
+      "pandas": "2.3.3",
+      "matplotlib": "3.10.7",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.7.2",
+      "Pillow": "12.0.0",
+      "open_clip_torch": "3.2.0",
+      "timm": "1.0.22"
+    },
+    "known_deviations": "numpy and torch newer/older than the unknown paper-era versions; floating-point level only",
+    "rule": "one backend for every Phase R run; local CPU dropped by Amendment 1"
+  },
   "budget": {
     "expected_image_encodes": "about 6,000 (memory pass + scoring pass; A3 100 x 25 windows x 2, Art 6 x ~64 x 2, AdEx 5 x ~23 x 2; series lengths PROVISIONAL)",
     "image_encodes_cap": 8000,
     "wall_clock_cap_hours": 3,
     "vlm_calls": 0,
     "training_steps": 0,
-    "paid_api": 0
+    "paid_api": 0,
+    "guard": "after preprocessing and before any encode: 2 x rendered windows <= 8000, else stop"
   },
   "downloads_if_authorized": [
-    "Orion signal CSVs for the 111 listed signals plus anomalies.csv (record SHA-256 of each file)",
-    "open_clip ViT-B-16-plus-240 laion400m_e31 checkpoint (record SHA-256 and byte size)"
+    "official HF Yahoo A3 100 CSVs (via the owner's gated access)",
+    "Orion bucket: 11 NAB signal CSVs + datasets.csv + anomalies.csv (NAB rows used)",
+    "open_clip ViT-B-16-plus-240 laion400m_e31 checkpoint (SHA-256 and byte size recorded in preflight.json)",
+    "Orion evaluation/common.py and contextual.py at 10b76ac"
   ],
   "never_commit": [
     "raw series",
-    "Orion label files",
+    "label files",
     "checkpoint",
-    "upstream code"
-  ]
+    "upstream code",
+    "patched upstream files",
+    "per-signal scores"
+  ],
+  "preflight": "phase_r/preflight.py must return PREFLIGHT_PASS (no model construction, no forward): upstream HEAD + only registered patches; B3 chdir landing for each entrypoint; subprocess script exists; venv python on PATH; data/results dirs resolve from src and results is fresh; metadata lists every signal with CSV + labels; import check from cwd=src; pinned versions; CUDA; checkpoint download + SHA-256 only; Orion evaluator files",
+  "data_sources": {
+    "YAHOOA3": {
+      "source": "huggingface.co/datasets/YahooResearch/ydata-labeled-time-series-anomalies-v1_0",
+      "commit": "02e73028fe7a5fe9253585115bcbace6acbc2db5",
+      "files": "A3Benchmark/A3Benchmark-TS{1..100}.csv",
+      "conversion": "(timestamps|timestamp, value); events = maximal runs of anomaly==1 as [first_ts, last_ts]",
+      "license": "Yahoo dataset LICENSE.md (2024-12-09): non-commercial research, no LLM training, no redistribution/provision to third parties, attribution, delete on termination",
+      "orion_bucket_yahoo_rows": "NOT used"
+    },
+    "NAB": {
+      "source": "https://sintel-orion.s3.us-east-2.amazonaws.com (<signal>.csv, datasets.csv, anomalies.csv rows of the two NAB datasets only)"
+    },
+    "count_check_before_any_forward": {
+      "YAHOOA3": {
+        "signals": 100,
+        "events": 939,
+        "anomaly_points": 943,
+        "points": 168000,
+        "every_signal_has_event": true
+      },
+      "artificialWithAnomaly": {
+        "signals": 6,
+        "events": 6
+      },
+      "realAdExchange": {
+        "signals": 5,
+        "events": 11
+      }
+    },
+    "manifest": "data_manifest.json with SHA-256 of every input/output file (private run dir)"
+  },
+  "commit_only": [
+    "phase_r_verdict.json",
+    "phase_r_per_alpha.csv",
+    "phase_r_fragmentation.csv",
+    "preflight/budget summaries"
+  ],
+  "scripts": "phase_r/{setup_kuo.sh, patch_upstream.py, prepare_data.py, preflight.py, run_phase_r.sh, evaluate_phase_r.py}"
 }
