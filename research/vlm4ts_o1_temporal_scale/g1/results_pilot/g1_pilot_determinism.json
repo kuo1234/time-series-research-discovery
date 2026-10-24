@@ -1,0 +1,11 @@
+{
+  "A3Benchmark-TS2": {
+    "max_abs_dscore": 0.0,
+    "counts_identical": true
+  },
+  "A3Benchmark-TS4": {
+    "max_abs_dscore": 0.0,
+    "counts_identical": true
+  },
+  "verdict": "A_DETERMINISM_PASS"
+}
