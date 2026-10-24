@@ -1,6 +1,6 @@
 # Phase R 協定草案：論文時期 ViT4TS 的單一精確設定重現
 
-**狀態：`AMENDMENT_1_SEALED_FOR_RUN`（2026-10-24）。** Reviewer 在 #20 的最終判定（comment 6382455359）要求三個前提：owner 確認 Yahoo 使用權、修正 B3 並加入不做 forward 的 preflight、封存修訂後的單一設定。owner 已在對話中確認 Hugging Face 存取權已開通、已閱讀授權條款，並指示「運算請移至 kuo」。**§9 Amendment 1 優先於本檔前面任何牴觸的段落**；被取代的文字保留，以 ~~刪除線~~ 標示。封存 commit 的 SHA 會回報到 #20，任何資料讀取與模型執行都只發生在該 commit 之後。
+**狀態：`AMENDMENT_1_SEALED_FOR_RUN`（2026-10-24）。** Reviewer 在 #20 的最終判定（comment 6382455359）要求三個前提：owner 確認 Yahoo 使用權、修正 B3 並加入不做 forward 的 preflight、封存修訂後的單一設定。owner 已在對話中確認 Hugging Face 存取權已開通、已閱讀授權條款，並指示「運算請移至 kuo」。**§9 Amendment 1 與 §10 Amendment 2 優先於本檔前面任何牴觸的段落**；被取代的文字保留，以 ~~刪除線~~ 標示。封存 commit 的 SHA 會回報到 #20，任何資料讀取與模型執行都只發生在該 commit 之後。
 
 <details><summary>v3 狀態（已被取代）</summary>
 
@@ -187,3 +187,13 @@ gate 只用上游 evaluation.py 輸出的 pooled global JSON（主要評估器�
 缺少任何分數檔就判 `R_DATA_OR_LICENSE_BLOCKED`。牆鐘上限 3 小時。
 
 只提交彙總結果：`phase_r_verdict.json`、`phase_r_per_alpha.csv`、`phase_r_fragmentation.csv`，以及 preflight／budget 摘要。
+
+## 10. Amendment 2（2026-10-24，gate run 前封存）
+
+第一次 preflight（尚未建模型、未做 forward）中，只有 `pinned_versions` 失敗，其他 18 項都 PASS。失敗原因出在 preflight 腳本本身：kuo 系統的 torch／torchvision wheel 在 dist metadata 裡的版本是 `2.13.0`／`0.28.0`，沒有 local tag；執行期的 `__version__` 才是 `2.13.0+cu130`／`0.28.0+cu130`（`torch.version.cuda` = 13.0）。
+
+- **修正**：[phase_r/preflight.py](phase_r/preflight.py) 對這兩個套件改用執行期 `__version__` 比對。鎖定值、環境與計算**都不變**。
+- **同一次 preflight 的已知事實**（照實記錄）：
+  - **資料計數**：A3 為 100 條訊號／939 個事件／943 個異常點／168,000 個點，每條訊號都至少有一個事件；Art 6/6；AdEx 5/11。三者都與 Table 4 一致（`count_check = PASS`）。
+  - **Yahoo A3 完整性**：100 個檔都由 HF connector 依 commit `02e7302…` 分段讀取，逐檔以 HF tree API 的 git blob SHA-1 與檔案大小核對，全部一致。
+  - **Checkpoint**：open_clip 3.2.0 對 `ViT-B-16-plus-240`／`laion400m_e31` 的 pretrained cfg 優先使用 HF hub `timm/vit_base_patch16_plus_clip_240.laion400m_e31`（snapshot `6dbe024bee4f13f90ad3676d92957e68868a616d`），檔案為 `open_clip_model.safetensors`，833,543,412 bytes，SHA-256 `f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840`。cfg 中另列的 GitHub `.pt`（`vit_b_16_plus_240-laion400m_e31-8fb26589.pt`）沒有使用。兩者是同一組權重的不同容器；論文當時用哪一個不明，列為已知偏差。

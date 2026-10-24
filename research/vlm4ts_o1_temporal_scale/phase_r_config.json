@@ -1,5 +1,5 @@
 {
-  "status": "AMENDMENT_1_SEALED_FOR_RUN (2026-10-24; per #20 Reviewer final 6382455359 and owner chat authorization; supersedes conflicting v3 fields)",
+  "status": "AMENDMENT_2_SEALED_FOR_RUN (2026-10-24; Amendment 1 + preflight version-check fix)",
   "issue": 20,
   "purpose": "Phase R: reproduce paper-era ViT4TS Stage 1 on a fixed subset with ONE exact configuration before any time-scale experiment",
   "code": {
@@ -41,9 +41,10 @@
     "image_size": 240,
     "patch_size": 16,
     "features": "open_clip encode_image with output_tokens=True as in 0be0fc5 src/models/clip_vision.py",
-    "checkpoint_sha256": "RECORD_AT_ACQUISITION",
+    "checkpoint_sha256": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840",
     "precision": "float32",
-    "gradients": "none"
+    "gradients": "none",
+    "checkpoint_source": "HF hub timm/vit_base_patch16_plus_clip_240.laion400m_e31 snapshot 6dbe024bee4f13f90ad3676d92957e68868a616d, open_clip_model.safetensors, 833543412 bytes (open_clip 3.2.0 prefers hf_hub over the GitHub .pt url)"
   },
   "render": {
     "window_points": 240,
@@ -233,5 +234,29 @@
     "phase_r_fragmentation.csv",
     "preflight/budget summaries"
   ],
-  "scripts": "phase_r/{setup_kuo.sh, patch_upstream.py, prepare_data.py, preflight.py, run_phase_r.sh, evaluate_phase_r.py}"
+  "scripts": "phase_r/{setup_kuo.sh, patch_upstream.py, prepare_data.py, preflight.py, run_phase_r.sh, evaluate_phase_r.py}",
+  "amendment_2": {
+    "reason": "first no-forward preflight failed only on pinned_versions: system torch/torchvision dist metadata is 2.13.0/0.28.0 while runtime __version__ is 2.13.0+cu130/0.28.0+cu130",
+    "fix": "preflight compares torch/torchvision runtime __version__; pins unchanged",
+    "first_preflight_other_checks": "all 18 other checks PASS",
+    "data_count_check": {
+      "YAHOOA3": {
+        "signals": 100,
+        "events": 939,
+        "anomaly_points": 943,
+        "points": 168000,
+        "signals_without_events": 0
+      },
+      "artificialWithAnomaly": {
+        "signals": 6,
+        "events": 6
+      },
+      "realAdExchange": {
+        "signals": 5,
+        "events": 11
+      },
+      "result": "PASS"
+    },
+    "yahoo_integrity": "100/100 files match HF tree git-blob SHA-1 and size at commit 02e73028fe7a5fe9253585115bcbace6acbc2db5"
+  }
 }

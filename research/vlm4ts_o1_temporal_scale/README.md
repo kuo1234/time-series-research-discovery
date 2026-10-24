@@ -25,6 +25,7 @@
 | v3-P1 | E1b 自稱列舉「所有」解，實際只搜 ±3 | 改為由四捨五入區間推出的完整整數邊界，FP 以封閉式計數，加 R≈1 回歸測試與暴力法交叉核對；重產兩份 CSV。6/66 格解數修正，判定與上界不變 | [e1_published_consistency.py](evidence/e1_published_consistency.py) |
 | v3-docs | Issue #20 本文與 PR #21 描述仍含 v1 舊結論 | 兩者開頭加上 v2/v3 更新摘要，過時內容以刪除線標記，並指向凍結的 Phase R 協定；原始紀錄保留 | Issue #20、PR #21 |
 | A1（Phase R 執行前封存） | Reviewer 最終判定 [6382455359](https://github.com/kuo1234/time-series-research-discovery/issues/20#issuecomment-6382455359)：`O1_DESIGN_RESEARCHABLE`；Phase R 前須確認 Yahoo 權利、更正 B3＋no-forward preflight、封存單一設定 | Amendment 1：backend 改為 kuo GB10（CUDA float32，套件鎖 2025-11-08 版本）；B3 改為三個入口各自從模組目錄啟動；新增中性修補 B6（`_agg_allshot.npy` 檔名不符，又一個無聲失敗）；preflight 腳本；Yahoo A3 改用官方 HF release（commit `02e7302`），不用 Orion bucket 的 Yahoo；執行腳本一併封存。演算法、評估器、閘門不變 | [PHASE_R_PROTOCOL.md](PHASE_R_PROTOCOL.md) §9、[phase_r_config.json](phase_r_config.json)、[phase_r/](phase_r/) |
+| A2（gate run 前封存） | 第一次 no-forward preflight 只有版本比對失敗（torch wheel 的 metadata 沒有 `+cu130`） | preflight 改用執行期 `__version__` 比對；記錄 checkpoint 的實際來源與 SHA-256、資料計數 PASS、Yahoo 檔案的 blob SHA-1 核對結果 | [PHASE_R_PROTOCOL.md](PHASE_R_PROTOCOL.md) §10 |
 
 ## 主張狀態表
 

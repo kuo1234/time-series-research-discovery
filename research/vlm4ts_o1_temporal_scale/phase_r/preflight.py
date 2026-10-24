@@ -66,6 +66,10 @@ def main(checkout, run):
             vers[k] = md.version(k)
         except md.PackageNotFoundError:
             vers[k] = None
+    # Amendment 2: the system torch/torchvision wheels' dist metadata omits the local '+cu130' tag;
+    # compare their runtime __version__ instead (same pinned values, unchanged).
+    import torch as _t, torchvision as _tv
+    vers["torch"], vers["torchvision"] = _t.__version__, _tv.__version__
     chk("pinned_versions", all(vers[k] == v for k, v in PINS.items()), vers)
     import torch
     chk("cuda", torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else None)
