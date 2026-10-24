@@ -1,6 +1,6 @@
 # G1 受控設計：在同一設定下只改時間窗（草案，未授權）
 
-**狀態：`DESIGN_ONLY`（2026-10-24 更新）。** Phase R 已判為 `R_REPRODUCED`。依 Reviewer 6383609886 的要求，已完成座標 parity 預檢，並封存 A/B pilot 設計，見 [g1/G1_PILOT_PROTOCOL.md](g1/G1_PILOT_PROTOCOL.md)。**G1-C 改列 `EXPLORATORY_NOT_SCHEDULED`**（parity 診斷顯示 99.7% 以上的索引混入留白欄）；`G1_THRESHOLD_ONLY` 更名為 `G1_RANKING_INCONCLUSIVE`。下面以 ~~刪除線~~ 標示的文字已被取代。本檔回應 #20 Reviewer 的 P0-3 與 P0-4：時間窗與影像尺寸不能混用，「28 比較好」也不等於已證實是解析度造成的。
+**狀態：`DESIGN_ONLY`（2026-10-24 更新）。** Phase R 已判為 `R_REPRODUCED`。依 Reviewer 6383609886 的要求，已完成座標 parity 預檢，並封存 A/B pilot 設計，見 [g1/G1_PILOT_PROTOCOL.md](g1/G1_PILOT_PROTOCOL.md)。**G1-C 改列 `EXPLORATORY_NOT_SCHEDULED`**（parity 診斷顯示 99.7% 以上的索引混入留白欄）；`G1_THRESHOLD_ONLY` 更名為 `G1_RANKING_INCONCLUSIVE`。下面以 ~~刪除線~~ 標示的文字已被取代。**v2（Reviewer 6383877073）**：正式確認集改為 pilot 以外的 80 條 A3；含 pilot 的 100 條與 NAB 結果只作 exploratory pooled 描述（見 [g1/G1_PILOT_PROTOCOL.md](g1/G1_PILOT_PROTOCOL.md) §4）。本檔回應 #20 Reviewer 的 P0-3 與 P0-4：時間窗與影像尺寸不能混用，「28 比較好」也不等於已證實是解析度造成的。
 
 ## 1. 基準設定
 

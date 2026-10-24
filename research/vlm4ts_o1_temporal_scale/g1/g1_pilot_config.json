@@ -1,5 +1,5 @@
 {
-  "status": "G1_PILOT_DESIGN_SEALED_NOT_AUTHORIZED",
+  "status": "v2 G1_PILOT_SEALED_AWAITING_OWNER (Reviewer 6383877073: G1P_DESIGN_CONDITIONAL_PASS; P0/P1 addressed)",
   "issue": 20,
   "review_comment": 6383609886,
   "parity_preflight": {
@@ -8,10 +8,10 @@
     "rule": "per arm: max|ramp err| over covered span <= 1.0 pt AND all impulse argmax offsets in {-1,0,1}; fixed before running",
     "verdicts": {
       "A": "ARM_PARITY_FAIL (5/277 probes at t*=covered-2: no pixel column depicts that index; baseline-inherent; 0 labelled points affected)",
-      "B": "ARM_PARITY_PASS (ramp max 0.53 pt, 282/282 impulses)",
+      "B": "ARM_PARITY_PASS on sampled probes with synthetic coordinate score maps only (not all time points; not CLIP scores)",
       "C": "DIAGNOSTIC_ONLY -> EXPLORATORY_NOT_SCHEDULED"
     },
-    "A_fail_blocking": "for Reviewer to decide"
+    "A_fail_blocking": "Reviewer: not blocking the low-cost pilot; stays ARM_PARITY_FAIL; every formal comparison reports full-length + common-mask sensitivity"
   },
   "pilot": {
     "dataset": "YAHOOA3",
@@ -50,14 +50,16 @@
           ],
           "encodes": 100,
           "pass": "max|dscore|<=1e-4 and identical TP/FP/FN at all alphas",
-          "on_fail": "re-run A on all 20 (+1000 encodes)"
+          "on_fail": "re-run A on all 20 (+1000 encodes)",
+          "cli": "preprocess.py --window_size 240 --window_step_ratio 4"
         }
       },
       "B": {
         "window": 28,
         "stride": 7,
         "render": "full-width stretch (upstream --window_size 28; separate checkout + results root; no code change beyond Phase R B1/B2/B6)",
-        "encodes": 9480
+        "encodes": 9480,
+        "cli": "preprocess.py and evaluation.py: --window_size 28 --window_step_ratio 4; vision_inference.py: --window_step_ratio 4"
       }
     },
     "budget": {
@@ -65,18 +67,113 @@
       "encodes_cap": 11000,
       "wall_cap_hours": 1,
       "vlm": 0,
-      "training": 0
+      "training": 0,
+      "guard": "after B preprocessing: 2*B_windows + 100 <= 10,000 (1,000 reserved for A fallback), else stop"
     },
     "metrics": "M1 point AUPRC on s_raw (per series, macro), M2 on s_ewma, M4 per-alpha pooled F1 (repo + Orion unweighted), M5 F1-max; M1/M2 sensitivity excluding A edge [cov-2,cov) and tail indices",
     "outcomes": {
       "G1P_TECH_FAIL": "missing score / determinism fail after full rerun / cap exceeded / unregistered code change",
-      "G1P_FUTILITY_STOP": "macro dM1(B-A) <= 0 -> no full-G1 request; negative result kept",
-      "G1P_PROCEED_REQUEST": "macro dM1(B-A) > 0 -> owner may request full G1 (A3 100 incl. pilot series + Art + AdEx; arms A,B; ~56,500 new B encodes; paired bootstrap 2000 seed 20261024)"
+      "G1P_FUTILITY_STOP": "macro dM1(B-A) <= 0 -> stop spending GPU on FIXED w=28 only; NOT a refutation of O1 label-free adaptive selection; negative result kept",
+      "G1P_PROCEED_REQUEST": "macro dM1(B-A) > 0 -> owner may request full G1 on the CONFIRM set (80 non-pilot A3 series; arms A,B; ~37,920 new B encodes); 100-series/Art/AdEx results are exploratory pooled (include pilot)"
     },
     "no_g1_claim_from_pilot": true,
-    "scripts": "sealed in a separate amendment after owner authorization, before running; may not change any field here"
+    "scripts": [
+      "g1/run_g1_pilot.sh",
+      "g1/g1_pilot_metrics.py"
+    ],
+    "common_mask": "label-independent, from T only, identical for both arms: keep t < min(covA-2, covB); covA=240+floor((T-240)/60)*60, covB=28+floor((T-28)/7)*7 (A3: 1678/1680 kept); full-length is primary"
   },
   "renamed": {
     "G1_THRESHOLD_ONLY": "G1_RANKING_INCONCLUSIVE (insufficient evidence of ranking improvement; no causal attribution to threshold)"
+  },
+  "g1_confirm": {
+    "set": [
+      "A3Benchmark-TS1",
+      "A3Benchmark-TS3",
+      "A3Benchmark-TS6",
+      "A3Benchmark-TS7",
+      "A3Benchmark-TS8",
+      "A3Benchmark-TS9",
+      "A3Benchmark-TS10",
+      "A3Benchmark-TS11",
+      "A3Benchmark-TS12",
+      "A3Benchmark-TS14",
+      "A3Benchmark-TS15",
+      "A3Benchmark-TS16",
+      "A3Benchmark-TS17",
+      "A3Benchmark-TS18",
+      "A3Benchmark-TS19",
+      "A3Benchmark-TS20",
+      "A3Benchmark-TS21",
+      "A3Benchmark-TS22",
+      "A3Benchmark-TS24",
+      "A3Benchmark-TS25",
+      "A3Benchmark-TS26",
+      "A3Benchmark-TS27",
+      "A3Benchmark-TS28",
+      "A3Benchmark-TS30",
+      "A3Benchmark-TS32",
+      "A3Benchmark-TS33",
+      "A3Benchmark-TS34",
+      "A3Benchmark-TS35",
+      "A3Benchmark-TS36",
+      "A3Benchmark-TS37",
+      "A3Benchmark-TS38",
+      "A3Benchmark-TS40",
+      "A3Benchmark-TS41",
+      "A3Benchmark-TS43",
+      "A3Benchmark-TS44",
+      "A3Benchmark-TS45",
+      "A3Benchmark-TS46",
+      "A3Benchmark-TS48",
+      "A3Benchmark-TS49",
+      "A3Benchmark-TS51",
+      "A3Benchmark-TS52",
+      "A3Benchmark-TS54",
+      "A3Benchmark-TS55",
+      "A3Benchmark-TS56",
+      "A3Benchmark-TS57",
+      "A3Benchmark-TS58",
+      "A3Benchmark-TS60",
+      "A3Benchmark-TS62",
+      "A3Benchmark-TS64",
+      "A3Benchmark-TS65",
+      "A3Benchmark-TS67",
+      "A3Benchmark-TS68",
+      "A3Benchmark-TS69",
+      "A3Benchmark-TS70",
+      "A3Benchmark-TS72",
+      "A3Benchmark-TS74",
+      "A3Benchmark-TS75",
+      "A3Benchmark-TS76",
+      "A3Benchmark-TS77",
+      "A3Benchmark-TS78",
+      "A3Benchmark-TS79",
+      "A3Benchmark-TS80",
+      "A3Benchmark-TS81",
+      "A3Benchmark-TS82",
+      "A3Benchmark-TS83",
+      "A3Benchmark-TS84",
+      "A3Benchmark-TS85",
+      "A3Benchmark-TS86",
+      "A3Benchmark-TS87",
+      "A3Benchmark-TS90",
+      "A3Benchmark-TS91",
+      "A3Benchmark-TS92",
+      "A3Benchmark-TS93",
+      "A3Benchmark-TS94",
+      "A3Benchmark-TS95",
+      "A3Benchmark-TS96",
+      "A3Benchmark-TS97",
+      "A3Benchmark-TS98",
+      "A3Benchmark-TS99",
+      "A3Benchmark-TS100"
+    ],
+    "n": 80,
+    "rule": "A3 TS1..100 minus the 20 pilot series; fixed before any pilot result",
+    "decision": "G1_CONTROLLED_MATRIX.md section 5 on this set: dM1(B-A) macro >= 0.05 and 95% series-level paired bootstrap CI lower bound > 0 (2000, seed 20261024)",
+    "exploratory_pooled_only": "A3 all 100, NAB Art/AdEx guardrail, event-weighted (include pilot series)",
+    "encodes_B": 37920,
+    "status": "NOT_AUTHORIZED"
   }
 }
