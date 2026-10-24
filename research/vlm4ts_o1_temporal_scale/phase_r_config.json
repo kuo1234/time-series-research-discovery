@@ -1,5 +1,5 @@
 {
-  "status": "DRAFT_NOT_AUTHORIZED",
+  "status": "DRAFT_NOT_AUTHORIZED (v3: CLI-effective render values; pre-registered entrypoint patches)",
   "issue": 20,
   "purpose": "Phase R: reproduce paper-era ViT4TS Stage 1 on a fixed subset with ONE exact configuration before any time-scale experiment",
   "code": {
@@ -14,10 +14,22 @@
     ],
     "allowed_patches": [
       "input/output directory arguments only",
-      "python executable path used by vision_inference.py subprocess"
+      "python executable path used by vision_inference.py subprocess",
+      "B1: drop the '--n_shot <value>' pair from the subprocess command (n_shot is unused by main())",
+      "B2: drop the 'semi_supervised=args.semi_supervised' keyword from the main() call",
+      "B3: run every entrypoint from <checkout>/src and pass one absolute results root so preprocessing, inference and evaluation read/write the same directory",
+      "B4: create datasets_multivariate.csv from Orion datasets.csv for the three Phase R datasets (data preparation, no code change)"
     ],
-    "any_other_patch": "must be listed in a pushed amendment before the run",
-    "license_status": "upstream has no LICENSE file (README claims MIT); local research execution only, no redistribution of upstream code"
+    "any_other_patch": "must be listed in a pushed amendment before the run; otherwise R_DATA_OR_LICENSE_BLOCKED",
+    "license_status": "upstream has no LICENSE file (README claims MIT); local research execution only, no redistribution of upstream code",
+    "run_directory": "run all three entrypoints with the working directory set to <checkout>/src and explicit --data_dir; results are written relative to the working directory exactly as the paper-era code does (see entrypoint_defects)",
+    "entrypoint_defects_found_in_phase0_v3": {
+      "B1": "vision_inference.py passes --n_shot to vision_inference_subproc.py, whose argparse does not define it; the child exits with an argparse error while the parent only prints 'Processing failed' and continues (silent zero output)",
+      "B2": "vision_inference_subproc.py __main__ passes semi_supervised=args.semi_supervised; neither the argparse argument nor the main() parameter exists",
+      "B3": "relative paths: run_ViT4TS.sh cd's into models/ but the parent launches 'models/vision_inference_subproc.py'; preprocessing and inference resolve '../results/' from different working directories",
+      "B4": "every CLI reads <data_dir>/datasets_multivariate.csv (dataset -> file list); the file is not shipped"
+    },
+    "patch_record": "each patch is recorded as a unified diff with SHA-256 in the private run directory and summarised (not copied) in the Phase R report; no upstream code is committed"
   },
   "model": {
     "open_clip_model": "ViT-B-16-plus-240",
@@ -33,15 +45,23 @@
     "window_points": 240,
     "window_step_ratio": 4,
     "step_points": 60,
-    "image_px": [240, 240],
+    "image_px": [
+      240,
+      240
+    ],
     "dpi": 100,
     "linestyle": "-",
     "linewidth": 1,
     "marker": "*",
-    "markersize": 2,
+    "markersize": 0.1,
     "color": "black",
-    "ylim": [0, 1],
-    "tensor": "PIL RGB -> torchvision ToTensor only (no CLIP mean/std normalization)"
+    "ylim": [
+      0,
+      1
+    ],
+    "tensor": "PIL RGB -> torchvision ToTensor only (no CLIP mean/std normalization)",
+    "markersize_note": "CLI-effective value. 0be0fc5 src/preprocessing/preprocess.py __main__ calls process_dataset(..., plot_params=('-', 1, '*', 0.1, 'black', None), dpi=100, image_size=(240,240), use_count_as_timepoints=True, standardization=True). The function defaults of process_dataset/draw_image/draw_windowed_images use markersize=2; that value is NOT the paper-era CLI configuration and may only appear as a separately labelled non-paper-era comparison arm, never inside the Phase R gate.",
+    "use_count_as_timepoints": true
   },
   "preprocess": {
     "detrend": "scipy.signal.detrend over the whole series (linear)",
@@ -54,7 +74,10 @@
     "dataloader": "batch_size=20, shuffle=True, no seed (median is order-invariant; scores re-sorted by window_id)"
   },
   "scales": {
-    "pool_kernels_px": [48, 32],
+    "pool_kernels_px": [
+      48,
+      32
+    ],
     "fusion": "(large + mid + patch) / 3 arithmetic mean; harmonic only inside the k x k restore step",
     "upsample": "bilinear to 240 x 240"
   },
@@ -66,14 +89,30 @@
   "threshold": {
     "smoothing": "pandas ewm(span=max(1, int(0.01*T))).mean()",
     "rule": "mean + norm.ppf(1 - alpha) * std of smoothed scores",
-    "alphas": [0.1, 0.01, 0.001],
+    "alphas": [
+      0.1,
+      0.01,
+      0.001
+    ],
     "anomaly_padding": 0
   },
   "labels": "Orion anomalies.csv events mapped to indices with searchsorted, as in 0be0fc5 src/evaluation/evaluation.py",
   "datasets": {
-    "YAHOOA3": {"signals": 100, "events": 939, "role": "primary (point anomalies)"},
-    "artificialWithAnomaly": {"signals": 6, "events": 6, "role": "long-event check (largest E1b gap)"},
-    "realAdExchange": {"signals": 5, "events": 11, "role": "long-event check"}
+    "YAHOOA3": {
+      "signals": 100,
+      "events": 939,
+      "role": "primary (point anomalies)"
+    },
+    "artificialWithAnomaly": {
+      "signals": 6,
+      "events": 6,
+      "role": "long-event check (largest E1b gap)"
+    },
+    "realAdExchange": {
+      "signals": 5,
+      "events": 11,
+      "role": "long-event check"
+    }
   },
   "evaluators": {
     "primary": "0be0fc5 evaluation_utils.window_wise_metrics; TP/FP/FN summed over signals per alpha (pooled), F1-max = max over alpha (= paper Table 1)",
@@ -81,14 +120,29 @@
   },
   "reference_values": {
     "source": "arXiv 2506.06836v2 Table 1 (ViT4TS F1-max) and Tables 13-15 (per alpha), transcribed in evidence/vlm4ts_paper_f1_per_alpha_parsed.csv",
-    "YAHOOA3": {"0.1": 0.614, "0.01": 0.449, "0.001": 0.329, "F1max": 0.614},
-    "artificialWithAnomaly": {"0.1": 0.260, "0.01": 0.545, "0.001": 0.286, "F1max": 0.545},
-    "realAdExchange": {"0.1": 0.400, "0.01": 0.615, "0.001": 0.353, "F1max": 0.615}
+    "YAHOOA3": {
+      "0.1": 0.614,
+      "0.01": 0.449,
+      "0.001": 0.329,
+      "F1max": 0.614
+    },
+    "artificialWithAnomaly": {
+      "0.1": 0.26,
+      "0.01": 0.545,
+      "0.001": 0.286,
+      "F1max": 0.545
+    },
+    "realAdExchange": {
+      "0.1": 0.4,
+      "0.01": 0.615,
+      "0.001": 0.353,
+      "F1max": 0.615
+    }
   },
   "gate": {
     "R_REPRODUCED": "for EACH of the 3 datasets: |F1max(primary evaluator) - reference F1max| <= 0.05",
     "R_REPRO_GAP_STOP": "a valid run where any dataset exceeds 0.05",
-    "R_DATA_OR_LICENSE_BLOCKED": "Yahoo S5 usage right not confirmed by the owner; any series/checkpoint unavailable or its SHA-256 not recordable; signal/event counts differ from paper Table 4; code needs a patch outside allowed_patches",
+    "R_DATA_OR_LICENSE_BLOCKED": "Yahoo S5 usage right not confirmed by the owner; any series/checkpoint unavailable or its SHA-256 not recordable; signal/event counts differ from paper Table 4; code needs a patch outside allowed_patches; or a signal produces no score file (guards against the silent B1 failure mode)",
     "descriptive_only": "per-alpha deltas, Orion-unweighted pooled F1 per alpha, detections per true event; none of these change the gate"
   },
   "backend": "local CPU, one backend for every run in Phase R; a change requires a pushed amendment before running",
@@ -104,5 +158,10 @@
     "Orion signal CSVs for the 111 listed signals plus anomalies.csv (record SHA-256 of each file)",
     "open_clip ViT-B-16-plus-240 laion400m_e31 checkpoint (record SHA-256 and byte size)"
   ],
-  "never_commit": ["raw series", "Orion label files", "checkpoint", "upstream code"]
+  "never_commit": [
+    "raw series",
+    "Orion label files",
+    "checkpoint",
+    "upstream code"
+  ]
 }

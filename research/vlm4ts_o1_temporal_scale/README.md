@@ -1,6 +1,6 @@
 # VLM4TS 可優化點審查：避開 MLLM4TS 重疊的單一機制候選
 
-> **狀態：Phase 0 v2（`PHASE0_DESIGN_ONLY`）**，對應 [Issue #20](https://github.com/kuo1234/time-series-research-discovery/issues/20)。v1 經 Reviewer 判為 `O1_DESIGN_RESEARCHABLE_CONDITIONAL` / `PHASE0_REVISION_REQUIRED`（[2026-10-24 留言](https://github.com/kuo1234/time-series-research-discovery/issues/20#issuecomment-6380317600)）；本版逐項回應，待再審。本目錄沒有任何模型執行結果，也**不授權** Phase R/G1/G2、CLIP forward、下載或訓練；#9、#13/#14、#16 的既有 STOP 不變。
+> **狀態：Phase 0 v3（`PHASE0_DESIGN_ONLY`）**，對應 [Issue #20](https://github.com/kuo1234/time-series-research-discovery/issues/20)。v1 經 Reviewer 判為 `O1_DESIGN_RESEARCHABLE_CONDITIONAL` / `PHASE0_REVISION_REQUIRED`（[2026-10-24 留言](https://github.com/kuo1234/time-series-research-discovery/issues/20#issuecomment-6380317600)）；v2 逐項回應後，Reviewer 複審（[留言](https://github.com/kuo1234/time-series-research-discovery/issues/20#issuecomment-6382177247)）要求再修 1 個 P0 與 1 個 P1，並同步文件；本版（v3）完成這些修補，待確認。本目錄沒有任何模型執行結果，也**不授權** Phase R/G1/G2、CLIP forward、下載或訓練；#9、#13/#14、#16 的既有 STOP 不變。
 >
 > **刻意未提交**：論文全文抽取文字與 PDF（著作權）、Orion 原始 `datasets.csv`/`anomalies.csv`（含 Yahoo Webscope 標籤，只提交彙總統計）、上游 VLM4TS 程式碼副本（repo 無 LICENSE 檔）、Orion 程式碼副本。
 >
@@ -9,7 +9,7 @@
 > - E1b 已發表表格一致性：`python evidence/e1_published_consistency.py evidence`，只讀本資料夾的 CSV。
 > - 標籤層級診斷：`python evidence/vlm4ts_label_diagnostics.py <含 Orion datasets.csv 與 anomalies.csv 的目錄>`（這兩個檔需自行從 Orion S3 取得）。
 
-## v2 修訂紀錄（回應 Reviewer 2026-10-24）
+## 修訂紀錄（回應 Reviewer 2026-10-24：v2 第一輪、v3 複審）
 
 | # | Reviewer 意見 | v2 處理 | 檔案 |
 |---|---|---|---|
@@ -21,6 +21,9 @@
 | P1-6 | (a)/(b) 成本不同 | G2 前只凍結一種方案並寫明選擇準則的取得成本；若 (b) 必須先跑完所有尺度，不得宣稱效率；對照加入固定 240、固定 28、ACF、相同預算策略；oracle 只作上界 | [G1_CONTROLLED_MATRIX.md](G1_CONTROLLED_MATRIX.md) §7 |
 | P1-7 | 資料集組成與洩漏 | 每資料集 macro 與 event-weighted 同報；序列層級配對 bootstrap；非 A3/A4 列為 guardrail；所有選擇不讀 test labels | 同上 §4–5 |
 | P1-8 | 閘門要精確 | `R_REPRODUCED` 改為三個資料集各自 \|ΔF1-max\| ≤ 0.05（主要評估器、pooled、α∈{0.1,0.01,0.001}、參照 Table 1/13–15）；ACF 等效邊界 0.02；成本以影像編碼數為主；all-pairs memory 改列「可行性待證」，不擋 Phase R；授權前提列明 | [PHASE_R_PROTOCOL.md](PHASE_R_PROTOCOL.md) §5–7 |
+| v3-P0 | Phase R 的 markersize 與上游 CLI 不符 | 改為 CLI 實際值 **0.1**（`preprocess.py __main__` 覆寫函式預設 2），並列出 CLI 實際值與函式預設的對照表。另發現並預先登記 4 個入口程式缺陷與中性修補（B1：`--n_shot` 讓子程序無聲失敗；B2：`semi_supervised`；B3：相對路徑；B4：缺 metadata 檔），新增「無分數檔即判 blocked」防護 | [PHASE_R_PROTOCOL.md](PHASE_R_PROTOCOL.md) §2.1–2.2、[phase_r_config.json](phase_r_config.json) |
+| v3-P1 | E1b 自稱列舉「所有」解，實際只搜 ±3 | 改為由四捨五入區間推出的完整整數邊界，FP 以封閉式計數，加 R≈1 回歸測試與暴力法交叉核對；重產兩份 CSV。6/66 格解數修正，判定與上界不變 | [e1_published_consistency.py](evidence/e1_published_consistency.py) |
+| v3-docs | Issue #20 本文與 PR #21 描述仍含 v1 舊結論 | 兩者開頭加上 v2/v3 更新摘要，過時內容以刪除線標記，並指向凍結的 Phase R 協定；原始紀錄保留 | Issue #20、PR #21 |
 
 ## 主張狀態表
 
@@ -29,7 +32,9 @@
 | repo 評估器對每個（預測，重疊真值）配對計一次 TP | **CONFIRMED** | 程式碼（HEAD `evaluate.py`、`0be0fc5 evaluation_utils.py`） |
 | Stage 1 預測互不重疊時，單點真值不會被重複計數 | **CONFIRMED** | toy T6（合法預測） |
 | 長真值被不重疊碎片覆蓋時，repo F1 高於 Orion unweighted | **CONFIRMED**（toy） | T8/T9：0.857 vs 0.667 |
-| 已發表 ViT4TS 16/33、VLM4TS 15/33 格不可能出自每真值一次的計數 | **CONFIRMED（條件式）** | E1b；前提為 pooled、3 位小數、事件數同 Orion、轉錄正確 |
+| 已發表 ViT4TS 16/33、VLM4TS 15/33 格不可能出自每真值一次的計數 | **CONFIRMED（條件式）** | E1b v3 窮舉代數整數解；前提為 pooled、3 位小數、事件數同 Orion、轉錄正確 |
+| Phase R 繪圖 markersize = 0.1（CLI 實際值） | **CONFIRMED** | `0be0fc5 preprocess.py __main__` |
+| 論文時期入口程式照文件寫法執行會失敗（B1–B4） | **CONFIRMED（靜態閱讀程式碼）** | `0be0fc5 vision_inference.py`、`vision_inference_subproc.py`；尚未實際執行 |
 | ViT4TS 已發表 F1-max 在 NAB/NASA 高估至少 0.028–0.102 | **HYPOTHESIS（上界推論）** | E1b 上界；需 Phase R 的實際預測核對 |
 | baselines 與 ViT4TS/VLM4TS 用同一評估器 | **UNVERIFIED** | 論文稱 baselines 經 Orion pipeline |
 | 端點相接時 Orion 算漏判 | **撤回** | 公開入口會先 `_pad()` |
@@ -97,7 +102,7 @@
   | S1 重疊預測（只可能出現在 Stage 2 類輸出） | 0.857 | 0.667 | 0.286 |
 
   結論：單點事件（A3/A4）不受 E1 影響，「小窗碎片化解釋 A3/A4」降為 UNVERIFIED。E1 的風險在長事件資料集。
-- **E1b 已發表表格一致性（新增）**：對論文 Tables 7–9 每一格的 3 位小數 P/R，列舉所有符合的整數 (TP, 命中真值數 h, FP)。若沒有任何一組 TP = h，該格就不可能出自每真值一次的計數。結果（[逐格](evidence/e1_published_pr_integer_consistency.csv)、[F1-max 上界](evidence/e1_published_f1max_per_truth_bound.csv)）：
+- **E1b 已發表表格一致性（v2 新增，v3 改為窮舉）**：對論文 Tables 7–9 每一格的 3 位小數 P/R，從四捨五入區間（±0.0005）推出 TP 與 FP 的完整整數邊界，窮舉所有符合比率方程的代數整數解 (TP, 命中真值數 h, FP)。這些解沒有加入區間幾何限制，不保證每一組都能由實際偵測實現；但「沒有 TP = h 的解」與「每真值 F1 上界」兩個結論對任何幾何都成立。v2 只在 c±3 附近搜尋，不是窮舉，有 6/66 格的解數偏低（如 ViT4TS MSL α=0.1：1,905 → 20,305）。改為窮舉後，所有一致性判定與上界數值都沒有改變。若沒有任何一組 TP = h，該格就不可能出自每真值一次的計數。結果（[逐格](evidence/e1_published_pr_integer_consistency.csv)、[F1-max 上界](evidence/e1_published_f1max_per_truth_bound.csv)）：
   - ViT4TS 16/33 格、VLM4TS 15/33 格不一致，集中在 MSL、SMAP、Tweets、AWS、Art；Yahoo A2–A4 全部一致；
   - 改用每真值一次計數時，ViT4TS F1-max 的上界比已發表值低：Art ≥ 0.102、Tweets ≥ 0.060、SMAP ≥ 0.042、MSL/AdEx/Traf ≥ 0.032、AWS ≥ 0.028；
   - VLM4TS 的缺口：SMAP ≥ 0.051、Tweets ≥ 0.041、AWS ≥ 0.026、MSL ≥ 0.016，其餘為 0；
