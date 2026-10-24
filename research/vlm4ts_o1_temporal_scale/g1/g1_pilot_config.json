@@ -213,6 +213,57 @@
       "complement validation (80, unique, disjoint, union 1..100)"
     ],
     "nab_guardrail": "not in this run; decided after the 80-series result; descriptive only",
-    "claim_scope": "w28 overall configuration vs w240; no single-factor (resolution) attribution; quality only, ~9.48x encodes"
+    "claim_scope": "w28 overall configuration vs w240; no single-factor (resolution) attribution; quality only, ~9.48x encodes",
+    "result": {
+      "verdict": "G1_CONFIRM_PASS",
+      "commit": "81dec70",
+      "reviewer_acceptance": "6385145648 PASS (A3, 80 confirm, w28 vs w240 overall configuration)"
+    }
+  },
+  "g1_nab_guardrail": {
+    "status": "SEALED_AWAITING_OWNER",
+    "protocol": "g1/G1_NAB_GUARDRAIL_PROTOCOL.md",
+    "scripts": [
+      "g1/run_g1_nab.sh",
+      "g1/g1_nab_metrics.py"
+    ],
+    "series": {
+      "artificialWithAnomaly": [
+        "art_daily_flatmiddle",
+        "art_daily_jumpsdown",
+        "art_daily_jumpsup",
+        "art_daily_nojump",
+        "art_increase_spike_density",
+        "art_load_balancer_spikes"
+      ],
+      "realAdExchange": [
+        "exchange-2_cpc_results",
+        "exchange-2_cpm_results",
+        "exchange-3_cpc_results",
+        "exchange-3_cpm_results",
+        "exchange-4_cpm_results"
+      ]
+    },
+    "windows": {
+      "A": {
+        "artificialWithAnomaly": 384,
+        "realAdExchange": 116
+      },
+      "B": {
+        "artificialWithAnomaly": 3438,
+        "realAdExchange": 1121
+      }
+    },
+    "budget": {
+      "B_encodes": 9118,
+      "A_spotcheck_encodes": 176,
+      "total": 9294,
+      "cap": 10000,
+      "wall_cap_hours": 1,
+      "A_fallback": "none (TECH_FAIL)"
+    },
+    "guardrail": "any dataset macro dM1(B-A) < -0.02 -> G1N_GUARDRAIL_FAIL (no universal fixed short-window claim; A3 PASS unchanged); else G1N_GUARDRAIL_OK; G1N_TECH_FAIL",
+    "stats": "per-series + macro + descriptive series bootstrap CI (2000, seed 20261024); no significance claim",
+    "no_G2_gpu_regardless": true
   }
 }
