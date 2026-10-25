@@ -6,3 +6,6 @@ simulation_results/p06_preflight/run.log -text whitespace=cr-at-eol
 simulation_results/p06_transfer/*.json -text whitespace=cr-at-eol
 simulation_results/p06_transfer/*.csv -text whitespace=cr-at-eol
 simulation_results/p06_transfer/run.log -text whitespace=cr-at-eol
+
+# Preserve execution/preflight receipt bytes on Windows.
+preflight/p07_runner/** -text whitespace=cr-at-eol

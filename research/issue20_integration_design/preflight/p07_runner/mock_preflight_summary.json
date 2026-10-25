@@ -1,0 +1,110 @@
+{
+  "schema": "p07.mock.preflight.summary.v1",
+  "scope": "MOCK_ONLY",
+  "scientific_execution": false,
+  "implementation_source_seal_sha256": "1f2e8211e80b719f1e1c17710950fa11d8d506d225a8ec70b67bf5d6c899d926",
+  "scenarios": {
+    "eligible": {
+      "scope": "MOCK_ONLY",
+      "scientific_execution": false,
+      "status": "MOCK_ONLY",
+      "normal_status": "NORMAL_ELIGIBILITY_COMPLETE",
+      "normal_checks": 36,
+      "query_calls": 24,
+      "wall_seconds": 8.693771600723267,
+      "cap_seconds": 60,
+      "threads": 4,
+      "full_mock_output_directory": "C:\\Users\\kuo\\AppData\\Local\\Temp\\p07-implementation-eligible-xwojassf",
+      "mock_receipt_sha256": "86a5e2cfad5b66cfa721fce199278557cdc90ab42e675d255dd6a74df85cce14",
+      "execution_receipt": {
+        "schema": "p07.launcher.v1",
+        "stage": "mock-preflight",
+        "status": "MOCK_ONLY",
+        "started_unix": 1792934808.6871202,
+        "finished_unix": 1792934817.3808916,
+        "wall_seconds": 8.693771600723267,
+        "cap_seconds": 60,
+        "threads": 4,
+        "command": [
+          "C:\\Python314\\python.exe",
+          "C:\\Users\\kuo\\.codex\\worktrees\\pointwise-integration-pr\\time-series-research-discovery\\research\\issue20_integration_design\\run_p07.py",
+          "--_worker",
+          "--stage",
+          "mock-preflight",
+          "--out",
+          "C:\\Users\\kuo\\AppData\\Local\\Temp\\p07-implementation-eligible-xwojassf"
+        ]
+      },
+      "scientific_claims": null
+    },
+    "bad_validation": {
+      "scope": "MOCK_ONLY",
+      "scientific_execution": false,
+      "status": "MOCK_ONLY",
+      "normal_status": "SCALE_NOT_ELIGIBLE",
+      "normal_checks": 12,
+      "query_calls": 0,
+      "wall_seconds": 2.3383166790008545,
+      "cap_seconds": 60,
+      "threads": 4,
+      "full_mock_output_directory": "C:\\Users\\kuo\\AppData\\Local\\Temp\\p07-implementation-bad_validation-xfvrhjoj",
+      "mock_receipt_sha256": "022644919b186accf01c35ecc5dc0faa197987fda346d35ec82c6e9b88890050",
+      "execution_receipt": {
+        "schema": "p07.launcher.v1",
+        "stage": "mock-preflight",
+        "status": "MOCK_ONLY",
+        "started_unix": 1792934817.767879,
+        "finished_unix": 1792934820.1061954,
+        "wall_seconds": 2.3383166790008545,
+        "cap_seconds": 60,
+        "threads": 4,
+        "command": [
+          "C:\\Python314\\python.exe",
+          "C:\\Users\\kuo\\.codex\\worktrees\\pointwise-integration-pr\\time-series-research-discovery\\research\\issue20_integration_design\\run_p07.py",
+          "--_worker",
+          "--stage",
+          "mock-preflight",
+          "--out",
+          "C:\\Users\\kuo\\AppData\\Local\\Temp\\p07-implementation-bad_validation-xfvrhjoj",
+          "--mock-bad-scale"
+        ]
+      },
+      "scientific_claims": null
+    },
+    "bad_confirm": {
+      "scope": "MOCK_ONLY",
+      "scientific_execution": false,
+      "status": "MOCK_ONLY",
+      "normal_status": "SCALE_NOT_ELIGIBLE",
+      "normal_checks": 36,
+      "query_calls": 0,
+      "wall_seconds": 2.7005202770233154,
+      "cap_seconds": 60,
+      "threads": 4,
+      "full_mock_output_directory": "C:\\Users\\kuo\\AppData\\Local\\Temp\\p07-implementation-bad_confirm-61l0v2i9",
+      "mock_receipt_sha256": "668d45c7d7ecdffca92cd07479aa5d01fd57703afc0d4e551dc53b4e7c9115c3",
+      "execution_receipt": {
+        "schema": "p07.launcher.v1",
+        "stage": "mock-preflight",
+        "status": "MOCK_ONLY",
+        "started_unix": 1792934820.2338152,
+        "finished_unix": 1792934822.9343352,
+        "wall_seconds": 2.7005202770233154,
+        "cap_seconds": 60,
+        "threads": 4,
+        "command": [
+          "C:\\Python314\\python.exe",
+          "C:\\Users\\kuo\\.codex\\worktrees\\pointwise-integration-pr\\time-series-research-discovery\\research\\issue20_integration_design\\run_p07.py",
+          "--_worker",
+          "--stage",
+          "mock-preflight",
+          "--out",
+          "C:\\Users\\kuo\\AppData\\Local\\Temp\\p07-implementation-bad_confirm-61l0v2i9",
+          "--mock-confirm-bad-scale"
+        ]
+      },
+      "scientific_claims": null
+    }
+  },
+  "limits": "Handmade fake900000/910000 IDs only. No scientific generator, real model unpickle/forward, validation or confirm. Mock speed does not establish real600-second budget feasibility. Raw mock caches/arrays remain in the listed temporary directories; only this summary is published."
+}

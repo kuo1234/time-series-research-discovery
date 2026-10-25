@@ -1,0 +1,56 @@
+{
+  "scope": "IMPLEMENTATION_AND_PREFLIGHT_ONLY",
+  "reviewer": "p07_implementation_review independent tester",
+  "status": "PASS_FOR_SOURCE_PREFLIGHT_HANDOFF_NOT_SCIENTIFIC_AUTHORIZATION",
+  "source_identity": {
+    "files": 13,
+    "sha256_mismatches": 0,
+    "manifest_sha256": "b33c2b2093957e66e45e8041da7d887c20a26834df2f82bc5f6d6121be7732d0",
+    "receipt_seal_match": true,
+    "implementation_commit": "901873f",
+    "runtime": "Python3.14.3 numpy2.4.4 scipy1.17.1 scikit-learn1.8.0"
+  },
+  "prepare_only": {
+    "status": "PREPARED_ONLY",
+    "scientific_execution": false,
+    "model_hash_matches_manifest": true,
+    "model_unpickled": false,
+    "prediction_called": false
+  },
+  "mock_preflight": {
+    "scope": "MOCK_ONLY",
+    "scientific_execution": false,
+    "eligible": {
+      "normal_checks": 36,
+      "fake_queries": 24,
+      "episodes": 24,
+      "methods": 9,
+      "primary_metric_records": 1440,
+      "auxiliary_metric_records": 720
+    },
+    "validation_failure": {
+      "normal_checks": 12,
+      "queries": 0,
+      "metrics": null
+    },
+    "confirm_failure": {
+      "normal_checks": 36,
+      "queries": 0,
+      "metrics": null
+    },
+    "receipt_hashes_match_summary": true,
+    "scientific_authorization_file_present": false
+  },
+  "tests": {
+    "root_full_pure_fixture_suite": 59,
+    "root_wall_seconds": 15.1,
+    "independent_prior_suite": 58,
+    "independent_prior_wall_seconds": 14.41,
+    "independent_new_once_claim_test": 1
+  },
+  "limits": [
+    "No real-backend eligibility, prediction or600second feasibility exercised.",
+    "Watchdog/timeout failure tests used injected callbacks or TimeoutExpired; real model timeout was not exercised.",
+    "The execute-once claim is adjacent to the normal receipt; copying the full bundle elsewhere makes a separate claim path, so this is a local workflow guard not cryptographic enforcement."
+  ]
+}

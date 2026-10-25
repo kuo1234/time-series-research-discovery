@@ -1,6 +1,6 @@
 # 連續逐點時頻融合：獨立研究入口
 
-> **最新審查狀態（2026-10-25）：P07_DESIGN_CONDITIONAL_ACCEPT / EXECUTION_PROTOCOL_NOT_READY。** P0.6仍為TRANSFER_FAIL/REFRAME。已提交[P07設計決策](P07_DESIGN_DECISION.md)，補上3/691尖峰正例的監督不平衡、三個競爭假說與共享警報預算；本次未執行新實驗。
+> **最新審查狀態（2026-10-25）：IMPLEMENTATION_GO / RUNNER_PREFLIGHT_DELIVERED / SCIENTIFIC_EXECUTION_NOT_AUTHORIZED。** P0.6仍為TRANSFER_FAIL/REFRAME。已提交[P07設計決策](P07_DESIGN_DECISION.md)，補上3/691尖峰正例的監督不平衡、三個競爭假說與共享警報預算；本次未執行新實驗。
 
 研究追蹤：[Issue #26](https://github.com/kuo1234/time-series-research-discovery/issues/26)。這份交付從 main 建立，無需合併 O1 的 Draft PR #21；[#20](https://github.com/kuo1234/time-series-research-discovery/issues/20) 僅為研究背景，其既有 STOP 保留。
 
@@ -41,3 +41,6 @@ P0.6已完成：[結果](P06_RESULT.md)為 **TRANSFER_FAIL/REFRAME**；原head�
 
 
 第三輪交付：[P07_EXECUTION_PROTOCOL.md草案](P07_EXECUTION_PROTOCOL.md)、[數值／generator單元規格](P07_UNIT_TEST_SPEC.md)與[來源SHA清單](P07_DRAFT_SOURCE_MANIFEST.json)。20項手製／99500fixture邊界測試已通過；validation與confirm建構保持關閉，未載入模型或執行新科學診斷／實驗。完整preflight與runner尚未啟用，需另行審核與授權。
+
+
+第四輪交付已完成可執行runner、統計aggregate與[runner/preflight收據](P07_RUNNER_PREFLIGHT.md)：59項純fixture/mock測試通過，byte-only prepare未反序列化模型，成功與兩種不合格mock流程均有收據。`normal-eligibility`是需要模型forward的科學階段，本輪沒有執行；validation／confirm未生成，沒有新訓練或P07效果結果。下一步只需一次runner驗收，再另行決定受限科學執行。

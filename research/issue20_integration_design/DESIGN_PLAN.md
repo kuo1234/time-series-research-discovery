@@ -144,3 +144,8 @@ The conditional review is tracked in [REVIEW_RESPONSE.md](REVIEW_RESPONSE.md), w
 ### 第三輪審查交付：execution draft v2
 
 [P07執行協定草案](P07_EXECUTION_PROTOCOL.md)已補退化拒絕政策、尖峰CI非劣性及完整generator分布／分層／隔離，另附[unit spec](P07_UNIT_TEST_SPEC.md)與[來源manifest](P07_DRAFT_SOURCE_MANIFEST.json)。只對手製數值及99500開發fixture執行20項邊界測試；沒有載入模型、分析舊scores、產生validation／confirm或啟動科學實驗。新的P07_MAD_REJECT_V2尚待審核，沒有P07 runner；all24 calibration preflight與正式execution freeze仍是後續前提。這不是恢復Stage B。
+
+
+### 第四輪：實作與preflight交付
+
+已按IMPLEMENTATION_GO完成run_p07／pipeline／backend／statistics、10contrasts之shared stratified bootstrap、atomic score sealing與source/runtime/approval守門。詳見[P07_RUNNER_PREFLIGHT.md](P07_RUNNER_PREFLIGHT.md)。59項fixture/mock測試、模型bytes-only prepare及成功／失敗mock收據完成；原協定方法／margin／分布未改。沒有實際normal-calibration forward、新validation／confirm或模型效果。原協定內「尚無runner」為先前draft快照，現在由實作source identity補足，但不是科學授權。依第四輪review，先交付一次簡短runner驗收，不再新增純設計方向或自動開跑科學階段。

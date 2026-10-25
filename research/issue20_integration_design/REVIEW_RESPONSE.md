@@ -80,3 +80,16 @@ At this revision, the protocol is sealed and original assets verified; no P0.6 e
 | P1 support與文獻 | support另案、all-control安全不可省略；補NPSR官方code與CGAD DOI/官方metadata | 不訓練／重現競品，不宣稱雙分支首創或部署安全 |
 
 獨立read-only審核核對全部8份draft source hashes與3個import-time依賴pin；20項fixture tests通過。這是草案可發布的檢查，不是P07科學執行核准。原P06 source/model/scores與歷史verdict均未改動；Stage B、GPU、新訓練／診斷／confirm均未執行。
+
+
+## Review5643224096：IMPLEMENTATION_GO的runner交付
+
+| Finding | 實作／證據 | 驗證與限制 |
+|---|---|---|
+| P0-A phased atomicity | prepare-only／normal-eligibility／execute-once分開；source/runtime/model/approval先驗；12validation正常資格後才24confirm正常資格，全部eligible才query；cache/context/threshold哈希、原子NPZ／journal／失敗收據；single-receipt execute claim | 三種mock全流程、query malformed／cache損壞／空目錄／重試阻擋、parent timeout＋worker watchdog回歸；沒有實際normal forward |
+| P0-B statistics與gates | p07_statistics十contrasts共用10,000draw matrix，99.5% adjustedCI、NI端點與inconclusive、all5familyNI／6family正常點FPR／4control安全、point rank/midrank/ties | 純toy fixtures涵蓋zero gain／degenerateCI、sharedpaired resamples、hardgate must-beat、個別safety、stop優先；沒有用新confirm估計效果 |
+| P0-C inputs/seals | 原HGB mean/std+signed-log與outerMAD分開；9arms同880mask，normalcache全驗後query；所有score/labels NPZ封存與第二次schema/hash pass後才metrics | Source identity13檔與runtime鎖定，byte-only model SHA通過；model未unpickle，沒有讀舊scores做分析 |
+| P0-D sampling/claims | 原24/12strata生成spec不變，mockfake900000/910000IDs與實際350000/360000IDs完全分開；allmock檔案標MOCK_ONLY | 原generator public guard保持fixture-only；未生成科學split，不宣稱unseen-family/domain |
+| P1 total budget | normal＋execute共用授權<=600秒／4threads，execute扣除normal parent耗時；內部worker也受watchdog；錯誤/timeout保留狀態 | mock/byte prepare使用60秒cap且完成，實際scientific600秒可行性仍未測；未製作有效science approval |
+
+實作commits537ab5e／901873f與[最終V2收據](P07_RUNNER_PREFLIGHT.md)已交付。Root59項fixture/mock通過，獨立source檢查及preflight artifacts13個SHA／scope／runtime核對一致。Prepare-only只讀模型bytes做hash；normal-eligibility不是本輪的「無推論preflight」，它需要另行科學授權。本次未訓練、VLM、GPU、validation/confirm或新科學成績，Stage B未恢復。請按第四輪要求作一次runner驗收，再決定是否授權受限科學執行；PR仍Draft、Issue26 open。
