@@ -16,6 +16,9 @@ Validation (hard): counts at alpha in {0.1, 0.01, 0.001} must equal the upstream
 (rtp/ptp/fp/fn) for every series and arm; otherwise VALIDATION_FAIL. 'event' vs Orion otp/ofp/ofn is reported as a soft check.
 Scope: exact over this threshold family only. Other post-processing (other EWMA span, padding, point-adjust, sliding threshold,
 median/MAD) and other evaluators are NOT covered.
+Amendment 1 (2026-10-25): the unrestricted family is degenerate (tau below min(s) -> one detection covering the whole series ->
+TP = #truths, FP = FN = 0 -> F1 = 1 for ANY score). Added exact sweeps restricted to alpha <= 0.5 (z >= 0) and alpha <= 0.1 (z >= z_0.1,
+the paper's loosest stated threshold). Gap k is reachable within a family iff its z upper bound exceeds z_min.
 Usage: python o1_reaudit_exact_sweep.py <RUN> <OUT> <A_counts_by_series_alpha.csv>
 """
 import ast, importlib.util, json, pathlib, sys
@@ -66,6 +69,8 @@ def one(args):
     taus = np.concatenate([[v[0] - 1.0], (v[:-1] + v[1:]) / 2.0, [v[-1]]])    # below-min, every gap, at max (=> no detections)
     rows = [counts_from_flags(s > t, st, en, lab_cs) for t in taus]
     zb = (v - mu) / sd if sd > 0 else np.zeros_like(v)                       # z breakpoints (tau = v_k)
+    zub = np.concatenate([zb, [np.inf]])                                     # z upper bound of each gap (gap k: z in (zb[k-1], zb[k]))
+    for r_, u in zip(rows, zub): r_["zub"] = float(u)
     return f, arm, smooth, rows, zb, val
 
 if __name__ == "__main__":
@@ -89,20 +94,22 @@ if __name__ == "__main__":
             for sm in (True, False):
                 R = [(f, rows, zb) for f, a, s_, rows, zb, _ in res if a == arm and s_ == sm and keep(f)]
                 key = f"{subset}/{arm}/{'ewma' if sm else 'raw'}"; e = {"thresholds_evaluated_per_series_mean": float(np.mean([len(r) for _, r, _ in R]))}
-                for m, tpk in (("repo", "rtp"), ("paper", "ptp"), ("event", "etp")):
-                    per = [max(f1(c[tpk], c["fp"], c["fn"]) for c in rows) for _, rows, _ in R]            # per-series exact oracle
+                for fam, zmin in (("all_alpha", -np.inf), ("alpha_le_0.5", 0.0), ("alpha_le_0.1", float(norm.ppf(0.9)))):
+                  for m, tpk in (("repo", "rtp"), ("paper", "ptp"), ("event", "etp")):
+                    per = [max(f1(c[tpk], c["fp"], c["fn"]) for c in rows if c["zub"] > zmin) for _, rows, _ in R]   # per-series exact oracle within family
                     allz = np.unique(np.concatenate([zb for _, _, zb in R]))
                     zmid = np.concatenate([[allz[0] - 1.0], (allz[:-1] + allz[1:]) / 2.0, [allz[-1] + 1.0]])
+                    if np.isfinite(zmin): zmid = np.unique(np.concatenate([zmid[zmid > zmin], [zmin]]))
                     TP = np.zeros(len(zmid)); FP = np.zeros(len(zmid)); FN = np.zeros(len(zmid))
                     for _, rows, zb in R:
                         k = np.searchsorted(zb, zmid, side="left")     # #values with z_v < z  -> taus index k (gap between v_{k-1}, v_k)
                         arr = np.array([[c[tpk], c["fp"], c["fn"]] for c in rows])
                         TP += arr[k, 0]; FP += arr[k, 1]; FN += arr[k, 2]
                     pf = 2 * TP / np.maximum(2 * TP + FP + FN, 1); j = int(np.argmax(pf))
-                    e[m] = {"exact_macro_perseries_oracle": round(float(np.mean(per)), 4),
+                    e[f"{fam}/{m}"] = {"exact_macro_perseries_oracle": round(float(np.mean(per)), 4),
                             "exact_pooled_oracle": round(float(pf[j]), 4), "pooled_at": {"z": float(zmid[j]), "alpha": float(norm.sf(zmid[j])), "TP": int(TP[j]), "FP": int(FP[j]), "FN": int(FN[j])},
                             "pooled_gaps_evaluated": int(len(zmid))}
                 out["results"][key] = e
     (OUT / "o1_exact_sweep_summary.json").write_text(json.dumps(out, indent=1)); print(json.dumps({"validation": out["validation"], "n_mismatch": len(bad)}))
     for k, e in out["results"].items():
-        if k.startswith("A3_100"): print(k, {m: (e[m]["exact_pooled_oracle"], e[m]["exact_macro_perseries_oracle"]) for m in ("repo", "paper", "event")})
+        if k.startswith("A3_100"): print(k, {kk: (v["exact_pooled_oracle"], v["exact_macro_perseries_oracle"]) for kk, v in e.items() if isinstance(v, dict)})
