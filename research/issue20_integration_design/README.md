@@ -1,6 +1,6 @@
 # 連續逐點時頻融合：獨立研究入口
 
-> **最新審查狀態（2026-10-25）：NEXT_MECHANISM_DESIGN_ONLY。** P0.6仍為TRANSFER_FAIL/REFRAME。已提交[P07設計決策](P07_DESIGN_DECISION.md)，補上3/691尖峰正例的監督不平衡、三個競爭假說與共享警報預算；本次未執行新實驗。
+> **最新審查狀態（2026-10-25）：P07_DESIGN_CONDITIONAL_ACCEPT / EXECUTION_PROTOCOL_NOT_READY。** P0.6仍為TRANSFER_FAIL/REFRAME。已提交[P07設計決策](P07_DESIGN_DECISION.md)，補上3/691尖峰正例的監督不平衡、三個競爭假說與共享警報預算；本次未執行新實驗。
 
 研究追蹤：[Issue #26](https://github.com/kuo1234/time-series-research-discovery/issues/26)。這份交付從 main 建立，無需合併 O1 的 Draft PR #21；[#20](https://github.com/kuo1234/time-series-research-discovery/issues/20) 僅為研究背景，其既有 STOP 保留。
 
@@ -38,3 +38,6 @@ python -m pytest tests/test_issue20_pointwise_fusion.py tests/test_issue20_integ
 請先讀[審查修正對照與原件取得程序](REVIEW_RESPONSE.md)、[封存協定](P06_PROTOCOL.md)。新的run_p06.py支援明確的model及空白輸出路徑，不需刪除原證據。原始模型未附於Git，需以verify_p05_artifacts.py核對可信原件；缺件會明確停止，不會重新訓練替代。先完成prepare-only，再執行一個有600秒上限的CPU transfer。Logistic／pairing的新增監督訓練為條件式下一階段，尚未執行。
 
 P0.6已完成：[結果](P06_RESULT.md)為 **TRANSFER_FAIL/REFRAME**；原head保有區段增量，但尖峰與正常警報安全未過關。未做Stage B Logistic/pairing新增訓練，未重訓救分。P0.5的EXPLORATORY_POINTWISE_SIGNAL與ALL_CONTROL_SAFETY=false保留為歷史獨立結果。
+
+
+第三輪交付：[P07_EXECUTION_PROTOCOL.md草案](P07_EXECUTION_PROTOCOL.md)、[數值／generator單元規格](P07_UNIT_TEST_SPEC.md)與[來源SHA清單](P07_DRAFT_SOURCE_MANIFEST.json)。20項手製／99500fixture邊界測試已通過；validation與confirm建構保持關閉，未載入模型或執行新科學診斷／實驗。完整preflight與runner尚未啟用，需另行審核與授權。

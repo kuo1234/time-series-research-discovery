@@ -38,3 +38,10 @@ Anlu以正常reference決定異常語意；我們的候選以query中心外的�
 ## 校準與頻域代理的精度限制
 
 經驗tail是非嚴格單調映射，有有限樣本量化與ties，因此可能改變AP；它不能憑空新增可分辨資訊，不能將AP差全部解讀成表示改善。三個粗FFT band也不保證解析週期32／64的差異。模擬只測這個固定代理，不把失敗或成功外推成所有頻域encoder的結論。
+
+
+## 第三輪審查補充（2026-10-25，primary sources）
+
+- [NPSR官方repo](https://github.com/andrewlai61616/NPSR)與[作者論文](https://arxiv.org/abs/2310.15416)：NeurIPS2023，point-based與sequence-based重建配合nominality-conditioned scoring。已核對官方README；本repo沒有下載、訓練或重現其效能。
+- [CGAD官方IEEE記錄](https://ieeexplore.ieee.org/abstract/document/11660348/)，IEEE Transactions on Big Data Early Access，publication2026-08-19，DOI10.1109/TBDATA.2026.3725866。摘要描述window-level contrastive、point-level reconstruction、TCE壓縮／展開、global reference center／quadruplet loss及Huber-NLL；直接網頁受限，資訊由官方IEEE search metadata/abstract核對，非全文或程式審計。
+- 因此「point/sequence雙分支」或「條件融合」不是本候選可排他宣稱的貢獻。範圍只限待驗證的fixed expert＋zero-training local-prominence score fusion＋matched total alarm budget之必要性／成本收益；需要和同資訊簡單替代及上述先例區分。沒有新穎性或效能已成立的宣稱。

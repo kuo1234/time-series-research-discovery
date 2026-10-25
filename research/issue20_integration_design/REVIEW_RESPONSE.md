@@ -65,3 +65,18 @@ At this revision, the protocol is sealed and original assets verified; no P0.6 e
 接受P0.6為exploratory failure，未把文獻融合方向判死。新增[P07_DESIGN_DECISION.md](P07_DESIGN_DECISION.md)，並在P06_RESULT補原P0.5家族正例3/144/144/192/144/64（合691）的來源核對與binary weighting限制。提出局部突出度限制融合為單一待審候選，必須同時勝過相同L/F輸入的max、mean、hard gate；F明確為含local的原full head，不冒稱獨立interval branch。
 
 既有score的零訓練診斷、raw-feature診斷與新split只列計畫，均未執行；未fit、forward、新score、test-label再分析或改動任何scientific source／舊result JSON。單一score以獨立normal calibration共享alpha=.01；normal support政策／bank更新另案，禁止用abstain掩蓋漏判與誤報。原Stage B保持停止，PR Draft、Issue26 open。這是設計交付，不宣稱新機制效果或已完成P0.7確認。
+
+
+## Review5641643962：execution protocol草案與數值邊界
+
+狀態仍為P07_DESIGN_CONDITIONAL_ACCEPT / EXECUTION_PROTOCOL_NOT_READY；新增[P07_EXECUTION_PROTOCOL.md](P07_EXECUTION_PROTOCOL.md)、[unit spec](P07_UNIT_TEST_SPEC.md)與guarded draft來源及manifest。
+
+| Finding | 本次修訂 | 查核／剩餘限制 |
+|---|---|---|
+| P0-1 MAD floor可能放大離散F | 新版本P07_MAD_REJECT_V2：明確r_min、有限值／絕對z界線、全operators共享拒絕政策；不fallback或clip，一個episode不eligible就整份NOT_GO | 20個手製數值／99500fixture測試含常數F、ties、near-zeroMAD、極端數值與overflow audit；尚未觀察真實F是否退化；未實作all24 calibration runner |
+| P0-2 稀疏spike非劣性 | 配對分層episode CI、AP／top1 NI門檻，跨界INCONCLUSIVE，不以平均過關當證明；同報95%與10個主要contrast之99.5%近似CI | 純CI endpoint fixture通過；沒有在scientific資料bootstrap，24episode與每stratum2個樣本仍可能低power |
+| P0-3 完整生成規格 | period/noise/severity十二strata、confirm24／validation12、amp/AR/dwell／位置長度／streams與碰撞全指定，來源SHA及依賴核對 | 只列seed specs與99500開發fixture；validation／confirm construction仍拒絕，沒有新科學資料／分數 |
+| P1 normal峰值與operator公平 | 固定事後分組與16-neighbor定義，全部方法同normalization／880mask／單threshold／總alpha | 只提交診斷計畫，未執行；不能以normal峰值分組挑超參數 |
+| P1 support與文獻 | support另案、all-control安全不可省略；補NPSR官方code與CGAD DOI/官方metadata | 不訓練／重現競品，不宣稱雙分支首創或部署安全 |
+
+獨立read-only審核核對全部8份draft source hashes與3個import-time依賴pin；20項fixture tests通過。這是草案可發布的檢查，不是P07科學執行核准。原P06 source/model/scores與歷史verdict均未改動；Stage B、GPU、新訓練／診斷／confirm均未執行。

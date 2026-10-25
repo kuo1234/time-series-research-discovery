@@ -139,3 +139,8 @@ The conditional review is tracked in [REVIEW_RESPONSE.md](REVIEW_RESPONSE.md), w
 ### 第二輪審查：P0.7設計限定
 
 依review5641570645，狀態為P06_RESULT_ACCEPTED_AS_EXPLORATORY_FAILURE / NEXT_MECHANISM_DESIGN_ONLY。P0.5尖峰正例僅3/691，binary weighting不平衡家族；目前不足以將point損失單獨歸因於融合。詳見[P0.7設計決策](P07_DESIGN_DECISION.md)：三個競爭假說、既有分數的零訓練診斷計畫、局部突出度融合與同資訊max/mean/hard gate、單一score共享alpha，以及normal support另案。新split與執行protocol尚未建立／授權，本次只補文檔，沒有P0.7訓練、推論或新metric分析。
+
+
+### 第三輪審查交付：execution draft v2
+
+[P07執行協定草案](P07_EXECUTION_PROTOCOL.md)已補退化拒絕政策、尖峰CI非劣性及完整generator分布／分層／隔離，另附[unit spec](P07_UNIT_TEST_SPEC.md)與[來源manifest](P07_DRAFT_SOURCE_MANIFEST.json)。只對手製數值及99500開發fixture執行20項邊界測試；沒有載入模型、分析舊scores、產生validation／confirm或啟動科學實驗。新的P07_MAD_REJECT_V2尚待審核，沒有P07 runner；all24 calibration preflight與正式execution freeze仍是後續前提。這不是恢復Stage B。

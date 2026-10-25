@@ -1,6 +1,6 @@
 # P0.7 設計決策：局部突出度限制的單一分數融合
 
-2026-10-25。**P07_DESIGN_ONLY / AWAITING_REVIEW**。依 [PR27 review5641570645](https://github.com/kuo1234/time-series-research-discovery/pull/27#pullrequestreview-5641570645)，本次只提出設計、補文檔與來源核對；沒有新訓練、推論、分數、模型輸出、test-label再分析或P0.7實驗。P0.6保留`TRANSFER_FAIL/REFRAME`，Stage B保持停止，PR27 Draft、Issue26 open。
+2026-10-25。**P07_DESIGN_CONDITIONAL_ACCEPT / EXECUTION_DRAFT_V2_AWAITING_REVIEW**。依 [PR27 review5641570645](https://github.com/kuo1234/time-series-research-discovery/pull/27#pullrequestreview-5641570645)，本次只提出設計、補文檔與來源核對；沒有新訓練、推論、分數、模型輸出、test-label再分析或P0.7實驗。P0.6保留`TRANSFER_FAIL/REFRAME`，Stage B保持停止，PR27 Draft、Issue26 open。
 
 ## 決策摘要
 
@@ -46,7 +46,7 @@ P0.6 full point AP .03161、raw local .19962、top1% hit 0與calibrated event re
 
 L_raw為原29點median residual；F_raw為原七維full HGB的score。模型／feature extractor完全凍結。Reference2048、獨立scale-cal1024、獨立alarm-cal1024、query1024；方法同用一組資料與bank，無額外異常標籤。
 
-對每個分支b∈{L,F}，只用scale-cal的共同有效點求`m_b=median(b_raw)`、`s_b=max(1.4826*MAD(b_raw),1e-6)`，得到`b=(b_raw-m_b)/s_b`。**不clip、不先轉成離散tail p**；F本來可能有概率ties，標準化不會恢復被head丟掉的資訊。若scale落在floor，保留並標註退化，不臨時換公式。
+**依第三輪審查改為新版本P07_MAD_REJECT_V2（只改P07提案，不回填P0.6）。** 對每分支以scale-cal共同880點求median、r=1.4826*MAD、q05/q95（linear）。若r<=max(1e-6,1e-3*(q95-q05))、非有限／統計overflow，或後續|z|>1e6，整份confirm記SCALE_NOT_ELIGIBLE / NOT_GO；不以floor放大、不fallback、不clip、不drop分支／episode。Eligible時b=(b_raw-median)/r；所有operators共用政策與normalization。F的原ties不會憑空恢復，需記unique fraction、max tie mass、scale與max|z|。先檢查全部24組normal scale/alarm calibration，一組不合格即不生成query。完整政策及手製數值邊界測試見[P07_EXECUTION_PROTOCOL.md](P07_EXECUTION_PROTOCOL.md)與[unit spec](P07_UNIT_TEST_SPEC.md)。這是尚待審核的新版本，可能因F正常分數大量ties而根本不適用；不將此風險當成已觀察結果。
 
 在L的17點鄰域，排除中心，以其16個鄰點取median：
 
@@ -85,16 +85,16 @@ S(t) = (1 - w(t))*L(t) + w(t)*F(t)
 
 未來有執行授權時，先提交可執行generator／source hash、具體distribution／seeds與完整cost封存，再生成資料。建議固定24個新episode seeds 350000..350023，不重用P0.6的340000..340011；不能根據舊test挑選新seed或難度子集。現階段**尚未生成／開啟**這些episode，也沒有把本檔當成可直接執行的凍結協定。
 
-新split需在相同episode內交叉尖峰強度、長度、noise／phase／period及正常機制，所有方法共用；validation與confirm seeds不重疊，confirm至少含未見參數組合。Generator分布、每層樣本數、事件碰撞規則與normal support名單需先補齊並審核，**缺一項就不執行**。方法若需改公式，舊confirm即退為exploratory，需另外建立未曝露split。
+新split需在相同episode內交叉尖峰強度、長度、noise／phase／period及正常機制，所有方法共用；validation與confirm seeds不重疊，confirm至少含未見參數組合。第三輪修訂已於[P07_EXECUTION_PROTOCOL.md](P07_EXECUTION_PROTOCOL.md)第4節與guarded generator草案補齊distribution、strata數量、streams、碰撞與support規格；draft source SHA見[P07_DRAFT_SOURCE_MANIFEST.json](P07_DRAFT_SOURCE_MANIFEST.json)。未取得執行授權、未完成runner／正式source freeze之前仍**不執行**；這些來源hash是草案身份，非科學執行封存。方法若需改公式，舊confirm即退為exploratory，需另外建立未曝露split。
 
 主優先版**零新訓練**，因此所有operator共享同一F及其原3點尖峰監督，單獨檢驗融合。若另研究H1 family-balanced訓練：要獨立protocol，以相同總資料點、相同normal負例、固定正例quota／per-family weights、相同模型與CPU fit次數給所有learned方法；清楚分別報episode數與positive-weight mass。L/F/max/mean/candidate使用各該共同訓練產物，不能只給新方法更多spike。這不自動啟動已停止Stage B，且不得覆蓋原frozen-transfer。
 
 ## 6. Prospective stop/go與資源（本次不執行）
 
-以下為審核提案，不是從已曝露test校出的新閾值。AP與事件定位同時報；bootstrap配對episode2000次，不能重抽相關points。
+以下為審核提案，不是從已曝露test校出的新閾值。AP與事件定位同時報；v2提案採10,000次paired分層episode bootstrap，並同報95%與10個主要對比的Bonferroni-adjusted99.5% percentile CI；這是近似不確定性，不保證只有兩個episode/stratum時的精確coverage，不能重抽相關points。
 
-- **POINT_RETAIN：** candidate spike macro AP比raw local下降<=.02，且top1%事件命中率比local下降<=.05；其餘家族定位逐一呈現。不能只用AP天花板報無損。
-- **INTERVAL_GAIN：** 五個interval家族等權macro AP，比max／mean／hard gate各自增加>=.02，配對episode差值95% CI下界>0；比F單支下降<=.02，且每個interval家族比F下降<=.02，防平均掩蓋退步。
+- **POINT_RETAIN：** AP與top1%平均差需分別達到-.02／-.05非劣性邊界，且事先固定的paired-stratified-episode CI下界也需各自>=邊界。CI跨界記NONINFERIORITY_INCONCLUSIVE，不稱已證明保留；upper<margin才記NI_FAIL，upper==margin且lower<margin仍不確定。24個稀疏spike事件可能不足；不事後加N或以天花板宣稱普遍無損。完整10個主要對比、多重比較與CI未定義處置見execution draft第5節。
+- **INTERVAL_GAIN：** 五個interval家族等權macro AP，比max／mean／hard gate各自增加>=.02，固定多重比較CI下界>0；比F單支下降<=.02，且每個interval家族比F的CI非劣性需成立，防平均掩蓋退步。
 - **IN_SUPPORT_ALARM：** 提案把與reference同一正常生成法的clean／regime列為in-support；這是事前normal-policy分層，不是依已曝露FPR挑控制組，也不把其ID提供給模型。每個in-support正常control alarm<=.03，且每個異常家族的正常點FPR<=.03；fixed-alpha的point precision、event recall、one-to-one alarm-event precision、定位距離全報，不以「沒有alarm」當成功。五interval家族event recall各自>=.50，spike event recall需不低於local。
 - **POINT_MECHANISM_GO**僅當上述三項全過，否則POINT_MECHANISM_STOP；無事後調參。它不是全域安全／部署驗收。
 - **ALL_CONTROL_SAFETY：** 包括reference未見狀態與drift的全部原定正常controls，各自<=.03才true；P0.6這個flag仍false，不能將困難control移出scope後改稱安全。即使POINT_MECHANISM_GO，也不得在此flag=false時宣稱方法整體驗收通過。
@@ -117,4 +117,11 @@ S(t) = (1 - w(t))*L(t) + w(t)*F(t)
 
 ## 本次交付與狀態
 
-新增本檔；在P06_RESULT／DESIGN_PLAN補家族正例分布、競爭解釋與scope；保留所有程式、模型與結果bytes。本次沒有改動scientific code或執行新測試／推論。後續必須先審核這份設計與具體執行協定，不能把本次review當作新實驗授權。
+新增本檔；在P06_RESULT／DESIGN_PLAN補家族正例分布、競爭解釋與scope；保留所有程式、模型與結果bytes。第一版僅修改文件。第三輪修訂新增numerical contract與guarded generator草案及20項手製數值／99500開發fixture測試；沒有模型載入、forward、舊scores分析、validation/confirm生成或科學實驗。需審核執行草案並另行授權，不把設計接受當執行許可。
+
+
+### 直接重疊文獻補充（第三輪審查）
+
+- [NPSR官方程式](https://github.com/andrewlai61616/NPSR)是NeurIPS2023 point/sequential重建與nominality-conditioned scoring的實作，已核對README機制；未下載／訓練或比較數值。
+- [CGAD, IEEE TBD early access](https://ieeexplore.ieee.org/abstract/document/11660348/)，DOI10.1109/TBDATA.2026.3725866，publication2026-08-19：window contrastive＋point reconstruction、TCE壓縮／展開、global reference／quadruplet loss與Huber-NLL，是更直接的point/sequence研究問題重疊。只核對官方metadata/abstract，未取得全文／程式或重現。
+- 新穎性僅限待驗證的fixed expert、zero-training local-prominence fusion、同資訊與matched total alarm budget的必要性／成本收益；不宣稱雙分支或point/sequence結合首創。
