@@ -339,6 +339,18 @@ def execute_once(out,model,source_seal,auth,backend=None,mock=False):
         required={"reference","feature_mean","feature_std","local_scale","fusion_scale","local_alarm","fusion_alarm"}
         if set(cache)!=required or cache["reference"].shape!=(2048,) or cache["feature_mean"].shape!=(7,) or cache["feature_std"].shape!=(7,) or any(cache[k].shape!=(896,) for k in ("local_scale","fusion_scale","local_alarm","fusion_alarm")) or any(not np.isfinite(v).all() for v in cache.values()): raise ValueError("normal cache schema or numeric validation failed")
         verified_cache[int(row["seed"])]=cache
+    claim_path=receipt_path.parent/"execute_once_claim.json"
+    claim={"schema":"p07.execute-once.claim.v1","normal_receipt_sha256":sha(receipt_path),
+           "source_seal_sha256":sha(source_seal) if source_seal else None,
+           "output_directory":str(Path(out).resolve()),"mock_only":mock,"scientific_execution":not mock}
+    try:
+        fd=os.open(claim_path,os.O_WRONLY|os.O_CREAT|os.O_EXCL)
+    except FileExistsError as e:
+        atomic_json(out/"execution_failure.json",{"status":"EXECUTION_ALREADY_CLAIMED","metrics_written":False,"mock_only":mock})
+        raise StageFailure("EXECUTION_ALREADY_CLAIMED","normal receipt already consumed by an execute-once attempt") from e
+    with os.fdopen(fd,"w",encoding="utf-8") as f:
+        json.dump(claim,f,allow_nan=False); f.flush(); os.fsync(f.fileno())
+    # The claim survives error/timeout. A fresh output path cannot silently retry this receipt.
     if backend is None: backend=_backend(not mock,model)
     confirm=expected_confirm; rows={int(x["seed"]):x for x in confirm_rows}; scores=[]; families=("point","level","inversion","frequency","repeated","omission","clean","regime","unseen_regime","drift")
     for spec in confirm:

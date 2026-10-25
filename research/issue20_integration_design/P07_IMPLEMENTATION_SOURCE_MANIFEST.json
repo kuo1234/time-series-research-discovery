@@ -6,7 +6,7 @@
   "protocol_sha256": "bbcb0c278b6f13e174a3a28c124930a0d8fa9d97e2870754f590cd04ff3f417d",
   "sources": {
     "research/issue20_integration_design/run_p07.py": "91a806143d8037c3f1f26cf0dbb8d61d7430986014f788565f682ac16543741b",
-    "research/issue20_integration_design/p07_pipeline.py": "55fe8644bec041b0224253870c4f6fc83c7dccb221becdaa6f14f679075db53f",
+    "research/issue20_integration_design/p07_pipeline.py": "90a4bdc8b9ea72af2f2331d768688724adfa9285fa832f8ee1dd69b58ac60138",
     "research/issue20_integration_design/p07_backend.py": "72cb6da620ea0086ea3732f119c129f11eb88f3f0f3d2b51cc7e6ddc7d4e254c",
     "research/issue20_integration_design/p07_statistics.py": "c53ceb1d901e1fc939d85e6c6cba0b8128d248b4a16a6fd7ff43521255de7bab",
     "research/issue20_integration_design/p07_contract_draft.py": "0f4257322460b5555f51b543e7eca02ce38fb84ba44b6901e0af01b05f762221",
@@ -15,7 +15,7 @@
     "research/issue20_integration_design/simulate.py": "2a21335476af54997d22f4ab93e70cf89535a14333c116fbd78fdbf5f1c00a51",
     "research/issue20_integration_design/pointwise_fusion.py": "562143dc1103f9d638902ed276b2b99a3d241f72d9b39ba02954aee1f9533c33",
     "research/issue20_integration_design/P07_EXECUTION_PROTOCOL.md": "bbcb0c278b6f13e174a3a28c124930a0d8fa9d97e2870754f590cd04ff3f417d",
-    "tests/test_issue20_p07_runner.py": "a7ec1414f493a43c88ab546ac72e9f20aa596d3a30450184ff83a05556b838ab",
+    "tests/test_issue20_p07_runner.py": "440228f82210e180e05de87ae5e8882f10489464196f231c5e36706d517057cc",
     "tests/test_issue20_p07_statistics.py": "b92d122b9b8797d0dbc4b796135674d06ac545b4ebbb11f403e596223ba333ac",
     "tests/test_issue20_p07_contracts.py": "68c149a2ac08956b67e1eef03d1f685a8a5af438f01396c61ad5c61e153875c6"
   },
@@ -28,5 +28,6 @@
   "authority_scope": "Implementation, toy fixtures, mock and byte-only prepare. NO real normal-eligibility forward/validation/confirm authorized.",
   "historical_draft_commit": "bc3d3a2",
   "separate_approval_required": true,
-  "verification_scope": "58 pure fixture/mock tests; independent implementation/preflight source review only, no scientific execution"
+  "verification_scope": "59 pure fixture/mock tests; independent source/preflight review only, no scientific execution",
+  "implementation_revision": "V2_SAME_RECEIPT_EXECUTE_ONCE_CLAIM"
 }

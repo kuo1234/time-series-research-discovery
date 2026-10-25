@@ -204,3 +204,24 @@ def test_worker_budget_uses_verified_parent_receipt_and_watchdog_is_testable(tmp
     guard=pipe.BudgetWatchdog(tmp_path,5,"execute-once",timer_factory=FakeTimer).start()
     with pytest.raises(WatchdogExit) as exc: guard.expire()
     guard.close(); assert exc.value.args==(124,)
+
+
+def test_consumed_normal_receipt_cannot_be_retried_after_query_failure(tmp_path):
+    pipe=load("p07_once_claim",ROOT/"p07_pipeline.py")
+    normal_dir=tmp_path/"normal"
+    pipe.normal_eligibility(normal_dir,None,None,mock=True)
+    receipt=normal_dir/"mock_normal_receipt.json"
+    auth={"normal_receipt_path":str(receipt),"normal_receipt_sha256":pipe.sha(receipt)}
+    class Broken:
+        query_calls=0
+        def query(self,*args):
+            self.query_calls+=1
+            raise RuntimeError("handmade fixture failure")
+    backend=Broken()
+    with pytest.raises(pipe.StageFailure):
+        pipe.execute_once(tmp_path/"first",None,None,auth,backend=backend,mock=True)
+    assert (normal_dir/"execute_once_claim.json").exists()
+    with pytest.raises(pipe.StageFailure,match="consumed"):
+        pipe.execute_once(tmp_path/"second",None,None,auth,backend=backend,mock=True)
+    assert backend.query_calls==1
+    assert not (tmp_path/"second"/"metrics.json").exists()
