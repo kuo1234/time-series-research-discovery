@@ -110,3 +110,8 @@ These are integrity checks, not an observed generator defect or efficacy result.
 ## Review 5644118130: authorized normal-only result
 
 Single run at frozen f3272d4: **NORMAL_ELIGIBILITY_COMPLETE**, 12+24 normal episodes eligible, query_calls=0, no metrics. Wall80.073978s, cumulative budget remaining519.926022s, four threads. See [raw evidence and result](normal_eligibility_once_v3/RESULT.md), including scales/ties/hashes and the missing per-call timing limitation. Stopped immediately after normal calibration; CONFIRM_NOT_AUTHORIZED. No method efficacy claim or historical verdict change.
+
+
+## Review 5644201057: single confirm complete / STOP
+
+Authorized execute-once completed24/24 episodes: SCIENTIFIC_EXECUTION_COMPLETE / **POINT_MECHANISM_STOP / METHOD_NOT_ACCEPTED / ALL_CONTROL_SAFETY=false**. 240family sets,1440primary+720aux records, shared10,000 paired stratified draws. Execute171.774478s; normal+execute251.848456s. Spike AP/top1NI, all three interval must-beats, utility and normal-pointFPR gate fail; unseen/drift controls fail. [Full report and sealed evidence](execute_once_v3/RESULT.md). No engineering errors, retry, tuning or Stage B. Single-use claim retained; no further execution authorized.

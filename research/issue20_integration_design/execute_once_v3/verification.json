@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "verification_only": true,
+  "new_model_calls": 0,
+  "score_npz_count": 24,
+  "score_arrays_per_npz": 90,
+  "label_arrays_per_npz": 10,
+  "source_pins_verified": 13,
+  "normal_bundle_unchanged": true,
+  "bootstrap_shared_hash_verified": true,
+  "stratified_draw_membership_verified": true,
+  "record_counts_verified": [
+    1440,
+    720
+  ],
+  "limitations": [
+    "No independent rerun of scientific inference or bootstrap. Verification checks sealed bytes, shapes, finite/binary arrays, shared draw identity and sampling strata.",
+    "Individual forward timing was not instrumented by the frozen runner."
+  ]
+}
