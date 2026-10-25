@@ -1,0 +1,12 @@
+{
+  "verification": "Local bytes matched remote sha256sum on kuo after terminal failure",
+  "files": {
+    "partial_failure.json": "b90a93e2071a10a0fc8f6caaba6a9daf62ca6500a62a1af8bc4f5b32e18fb471",
+    "run_manifest.json": "b90a93e2071a10a0fc8f6caaba6a9daf62ca6500a62a1af8bc4f5b32e18fb471",
+    "one_run_claim.json": "301a30aee487937c4b0f3977291daac0a8eb3b6414e8f2c7f5fceb98f403a8c6",
+    "owner_authorization.json": "38adf60bc928e2542117103a6e1a5160e6ae15988c9ea03a276058b4bdcba977",
+    "h4_cpu_pilot_06b158f.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "h4_cpu_pilot_06b158f.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "h4_cpu_pilot_06b158f.exit_code.txt": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2"
+  }
+}

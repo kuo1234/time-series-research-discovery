@@ -1,0 +1,11 @@
+{
+  "authorization_id": "owner-chat-2026-10-25-h4-06b158f-single-cpu-pilot",
+  "elapsed_seconds": 6.1,
+  "failure_stage": "all_five_no_label_score_and_parity_preflight",
+  "failure_type": "KeyError",
+  "git_head_sha": "06b158f5fa18cc01df388897cb4b51e00afc8fce",
+  "output_path": "/home/p76141495/h4_cpu_pilot_06b158f_result",
+  "retry_allowed": false,
+  "started_utc": "2026-10-25T14:52:36.544268+00:00",
+  "status": "H4_TECH_BLOCKED"
+}

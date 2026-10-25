@@ -1,0 +1,19 @@
+{
+  "schema_version": "o1-h4-run-authorization-v1",
+  "authorized": true,
+  "authorization_id": "owner-chat-2026-10-25-h4-06b158f-single-cpu-pilot",
+  "owner_authorization_text": "\u67e5\u770b H4 CPU Protocol \u5b8c\u6574\u5be9\u67e5\u7559\u8a00 \u4e26\u6388\u6b0aCPU pilot",
+  "protocol_review_url": "https://github.com/kuo1234/time-series-research-discovery/issues/20#issuecomment-6398667825",
+  "protocol_sha256": "242d9556dcaa827d1b5c1a85c7d6db9084bfa9bb3770195d50712fe12b97772b",
+  "seal_sha256": "b1bc52fbb3e34b8ad7bace2f1cd8926804241592378d58865acc0be1dbfcdabb",
+  "expected_git_head_sha": "06b158f5fa18cc01df388897cb4b51e00afc8fce",
+  "remotely_pushed_commit_sha": "06b158f5fa18cc01df388897cb4b51e00afc8fce",
+  "remote_branch": "research/vlm4ts-o1-temporal-scale",
+  "series_ids": [
+    "A3Benchmark-TS2",
+    "A3Benchmark-TS4",
+    "A3Benchmark-TS5",
+    "A3Benchmark-TS13",
+    "A3Benchmark-TS23"
+  ]
+}

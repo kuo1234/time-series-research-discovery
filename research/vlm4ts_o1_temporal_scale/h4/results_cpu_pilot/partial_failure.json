@@ -1,0 +1,1445 @@
+{
+  "A4": "NOT_ASSESSED",
+  "NAB": "NOT_ASSESSED",
+  "authorization_id": "owner-chat-2026-10-25-h4-06b158f-single-cpu-pilot",
+  "cache_sha256_expected": {
+    "A3Benchmark-TS13": "27a52421eb181c5287de2fd59ade55da37188e940812bc1790a1ac365fcc41ba",
+    "A3Benchmark-TS2": "45bd32498a3d7cbfdd92eda7fbaa3cc23b02c687597ba8e2ce36d7196fc4f80c",
+    "A3Benchmark-TS23": "4209633642fb246281e767feeffc36c8345a613bfb052c8e4e7b08d6767a5692",
+    "A3Benchmark-TS4": "f0ee3b398f816a1d8b9ef733f1d5d3eb2523c343a3e77d07c900212b9e1c72d8",
+    "A3Benchmark-TS5": "ba29c6b40bbee32ef69bdab3dcd24047f72013d4aecaea798069e67df222c6d8"
+  },
+  "cache_shape_records": {
+    "A3Benchmark-TS13": {
+      "all_finite": true,
+      "cache_keys": [
+        "large",
+        "mid",
+        "patch"
+      ],
+      "large_dtype": "torch.float32",
+      "large_shape": [
+        237,
+        169,
+        896
+      ],
+      "lm_dtype": "torch.float32",
+      "lm_shape": [
+        9,
+        169
+      ],
+      "mask_matches_pinned_geometry": true,
+      "mid_dtype": "torch.float32",
+      "mid_shape": [
+        237,
+        196,
+        896
+      ],
+      "mm_dtype": "torch.float32",
+      "mm_shape": [
+        4,
+        196
+      ],
+      "patch_dtype": "torch.float32",
+      "patch_shape": [
+        237,
+        225,
+        1,
+        896
+      ]
+    },
+    "A3Benchmark-TS2": {
+      "all_finite": true,
+      "cache_keys": [
+        "large",
+        "mid",
+        "patch"
+      ],
+      "large_dtype": "torch.float32",
+      "large_shape": [
+        237,
+        169,
+        896
+      ],
+      "lm_dtype": "torch.float32",
+      "lm_shape": [
+        9,
+        169
+      ],
+      "mask_matches_pinned_geometry": true,
+      "mid_dtype": "torch.float32",
+      "mid_shape": [
+        237,
+        196,
+        896
+      ],
+      "mm_dtype": "torch.float32",
+      "mm_shape": [
+        4,
+        196
+      ],
+      "patch_dtype": "torch.float32",
+      "patch_shape": [
+        237,
+        225,
+        1,
+        896
+      ]
+    },
+    "A3Benchmark-TS23": {
+      "all_finite": true,
+      "cache_keys": [
+        "large",
+        "mid",
+        "patch"
+      ],
+      "large_dtype": "torch.float32",
+      "large_shape": [
+        237,
+        169,
+        896
+      ],
+      "lm_dtype": "torch.float32",
+      "lm_shape": [
+        9,
+        169
+      ],
+      "mask_matches_pinned_geometry": true,
+      "mid_dtype": "torch.float32",
+      "mid_shape": [
+        237,
+        196,
+        896
+      ],
+      "mm_dtype": "torch.float32",
+      "mm_shape": [
+        4,
+        196
+      ],
+      "patch_dtype": "torch.float32",
+      "patch_shape": [
+        237,
+        225,
+        1,
+        896
+      ]
+    },
+    "A3Benchmark-TS4": {
+      "all_finite": true,
+      "cache_keys": [
+        "large",
+        "mid",
+        "patch"
+      ],
+      "large_dtype": "torch.float32",
+      "large_shape": [
+        237,
+        169,
+        896
+      ],
+      "lm_dtype": "torch.float32",
+      "lm_shape": [
+        9,
+        169
+      ],
+      "mask_matches_pinned_geometry": true,
+      "mid_dtype": "torch.float32",
+      "mid_shape": [
+        237,
+        196,
+        896
+      ],
+      "mm_dtype": "torch.float32",
+      "mm_shape": [
+        4,
+        196
+      ],
+      "patch_dtype": "torch.float32",
+      "patch_shape": [
+        237,
+        225,
+        1,
+        896
+      ]
+    },
+    "A3Benchmark-TS5": {
+      "all_finite": true,
+      "cache_keys": [
+        "large",
+        "mid",
+        "patch"
+      ],
+      "large_dtype": "torch.float32",
+      "large_shape": [
+        237,
+        169,
+        896
+      ],
+      "lm_dtype": "torch.float32",
+      "lm_shape": [
+        9,
+        169
+      ],
+      "mask_matches_pinned_geometry": true,
+      "mid_dtype": "torch.float32",
+      "mid_shape": [
+        237,
+        196,
+        896
+      ],
+      "mm_dtype": "torch.float32",
+      "mm_shape": [
+        4,
+        196
+      ],
+      "patch_dtype": "torch.float32",
+      "patch_shape": [
+        237,
+        225,
+        1,
+        896
+      ]
+    }
+  },
+  "confirmation": "NOT_ASSESSED",
+  "cpu_threads": 4,
+  "elapsed_seconds": 6.1,
+  "error": "'S10_candidates'",
+  "error_type": "KeyError",
+  "git_head_sha": "06b158f5fa18cc01df388897cb4b51e00afc8fce",
+  "label_series_accessed": [],
+  "labels_read": 0,
+  "new_encodes": 0,
+  "orion_sources": {
+    "common_blob": "6d85c35e86fa4c2b617732a48d5a0e84c699b8b5",
+    "contextual_blob": "e1f092a900b6468a9840b8fc9233aac67ea1d357",
+    "empty_package_inits_verified": true,
+    "source_ref_not_repo_HEAD": "10b76ac4830af1750c67c85e002a0f36f4395807"
+  },
+  "peak_memory_bytes": 1841418240,
+  "preflight_records": {
+    "A3Benchmark-TS13": {
+      "A_M12_positions": [
+        4,
+        8,
+        28,
+        67,
+        97,
+        127,
+        148,
+        162,
+        168,
+        179,
+        180,
+        187
+      ],
+      "B_common_M12_positions": [
+        12,
+        14,
+        38,
+        83,
+        96,
+        122,
+        148,
+        161,
+        163,
+        165,
+        168,
+        169
+      ],
+      "P5_anchors": [
+        110,
+        114,
+        138,
+        142,
+        104
+      ],
+      "S10_candidates": [
+        63,
+        67,
+        104,
+        110,
+        114,
+        118,
+        138,
+        142,
+        216,
+        220
+      ],
+      "T": 1680,
+      "cache_bytes_verified": 501162684,
+      "cache_sha256_verified": "27a52421eb181c5287de2fd59ade55da37188e940812bc1790a1ac365fcc41ba",
+      "coarse_bytes_observed": 13568,
+      "coarse_sha256_historical": "UNAVAILABLE_IN_H3_INVENTORY",
+      "coarse_sha256_observed": "3a061cb1f6c3f228efd124bac981967407c8dc06536e39da7fbb7be54442c2b8",
+      "deployment_cost": {
+        "P5": {
+          "cached_nA": 25,
+          "deployment_count": 47,
+          "memory_count": 12,
+          "ratio": 1.88,
+          "unique_views": 10,
+          "within_2x": true
+        },
+        "RANDOM10": {
+          "cached_nA": 25,
+          "deployment_count": 47,
+          "memory_count": 12,
+          "ratio": 1.88,
+          "unique_views": 10,
+          "within_2x": true
+        },
+        "S10": {
+          "cached_nA": 25,
+          "deployment_count": 47,
+          "memory_count": 12,
+          "ratio": 1.88,
+          "unique_views": 10,
+          "within_2x": true
+        },
+        "UNIFORM10": {
+          "cached_nA": 25,
+          "deployment_count": 47,
+          "memory_count": 12,
+          "ratio": 1.88,
+          "unique_views": 10,
+          "within_2x": true
+        }
+      },
+      "geometry": {
+        "P5": {
+          "multiplicity": {
+            "1": 360,
+            "2": 1020
+          },
+          "overlap_pixels": 1020,
+          "pixel_intersection_with_S10": 1260,
+          "pixel_union_share": 0.09583333,
+          "pixels_with_two_or_more_views_share": 0.73913043,
+          "time_intersection_with_S10": 147,
+          "time_multiplicity": {
+            "1": 42,
+            "2": 119
+          },
+          "time_points_with_two_or_more_views_share": 0.73913043,
+          "time_union_share": 0.09583333,
+          "union_vs_S10_dropped_pixels": 1140,
+          "union_vs_S10_dropped_time_points": 133,
+          "union_vs_S10_new_pixels": 120,
+          "union_vs_S10_new_time_points": 14,
+          "unique_pixels": 1380,
+          "unique_time_points": 161
+        },
+        "RANDOM10": {
+          "multiplicity": {
+            "1": 2400
+          },
+          "overlap_pixels": 0,
+          "pixel_union_share": 0.16666667,
+          "pixels_with_two_or_more_views_share": 0.0,
+          "time_multiplicity": {
+            "1": 280
+          },
+          "time_points_with_two_or_more_views_share": 0.0,
+          "time_union_share": 0.16666667,
+          "unique_pixels": 2400,
+          "unique_time_points": 280
+        },
+        "S10": {
+          "multiplicity": {
+            "1": 2400
+          },
+          "overlap_pixels": 0,
+          "pixel_union_share": 0.16666667,
+          "pixels_with_two_or_more_views_share": 0.0,
+          "time_multiplicity": {
+            "1": 280
+          },
+          "time_points_with_two_or_more_views_share": 0.0,
+          "time_union_share": 0.16666667,
+          "unique_pixels": 2400,
+          "unique_time_points": 280
+        },
+        "UNIFORM10": {
+          "multiplicity": {
+            "1": 2400
+          },
+          "overlap_pixels": 0,
+          "pixel_union_share": 0.16666667,
+          "pixels_with_two_or_more_views_share": 0.0,
+          "time_multiplicity": {
+            "1": 280
+          },
+          "time_points_with_two_or_more_views_share": 0.0,
+          "time_union_share": 0.16666667,
+          "unique_pixels": 2400,
+          "unique_time_points": 280
+        }
+      },
+      "memory_equal_A_B": false,
+      "nA": 25,
+      "nB": 237,
+      "views": {
+        "P5": [
+          104,
+          105,
+          110,
+          111,
+          114,
+          115,
+          138,
+          139,
+          142,
+          143
+        ],
+        "RANDOM10": [
+          7,
+          25,
+          34,
+          65,
+          70,
+          144,
+          157,
+          181,
+          188,
+          230
+        ],
+        "S10": [
+          63,
+          67,
+          104,
+          110,
+          114,
+          118,
+          138,
+          142,
+          216,
+          220
+        ],
+        "UNIFORM10": [
+          0,
+          26,
+          52,
+          79,
+          105,
+          131,
+          157,
+          184,
+          210,
+          236
+        ]
+      }
+    },
+    "A3Benchmark-TS2": {
+      "A_M12_positions": [
+        4,
+        8,
+        29,
+        84,
+        114,
+        127,
+        135,
+        149,
+        155,
+        166,
+        167,
+        175
+      ],
+      "B_common_M12_positions": [
+        5,
+        7,
+        31,
+        86,
+        121,
+        127,
+        140,
+        169,
+        171,
+        174,
+        177,
+        229
+      ],
+      "P5_anchors": [
+        58,
+        62,
+        198,
+        66,
+        202
+      ],
+      "S10_candidates": [
+        58,
+        62,
+        66,
+        99,
+        103,
+        151,
+        156,
+        160,
+        198,
+        202
+      ],
+      "T": 1680,
+      "cache_bytes_verified": 501162673,
+      "cache_sha256_verified": "45bd32498a3d7cbfdd92eda7fbaa3cc23b02c687597ba8e2ce36d7196fc4f80c",
+      "coarse_bytes_observed": 13568,
+      "coarse_sha256_historical": "UNAVAILABLE_IN_H3_INVENTORY",
+      "coarse_sha256_observed": "fb37af9d15f7bf69edc5f8d57737a4a3e60bd30ed3c516be70d982b82f62bea0",
+      "deployment_cost": {
+        "P5": {
+          "cached_nA": 25,
+          "deployment_count": 47,
+          "memory_count": 12,
+          "ratio": 1.88,
+          "unique_views": 10,
+          "within_2x": true
+        },
+        "RANDOM10": {
+          "cached_nA": 25,
+          "deployment_count": 47,
+          "memory_count": 12,
+          "ratio": 1.88,
+          "unique_views": 10,
+          "within_2x": true
+        },
+        "S10": {
+          "cached_nA": 25,
+          "deployment_count": 47,
+          "memory_count": 12,
+          "ratio": 1.88,
+          "unique_views": 10,
+          "within_2x": true
+        },
+        "UNIFORM10": {
+          "cached_nA": 25,
+          "deployment_count": 47,
+          "memory_count": 12,
+          "ratio": 1.88,
+          "unique_views": 10,
+          "within_2x": true
+        }
+      },
+      "geometry": {
+        "P5": {
+          "multiplicity": {
+            "1": 240,
+            "2": 1080
+          },
+          "overlap_pixels": 1080,
+          "pixel_intersection_with_S10": 1200,
+          "pixel_union_share": 0.09166667,
+          "pixels_with_two_or_more_views_share": 0.81818182,
+          "time_intersection_with_S10": 140,
+          "time_multiplicity": {
+            "1": 28,
+            "2": 126
+          },
+          "time_points_with_two_or_more_views_share": 0.81818182,
+          "time_union_share": 0.09166667,
+          "union_vs_S10_dropped_pixels": 1200,
+          "union_vs_S10_dropped_time_points": 140,
+          "union_vs_S10_new_pixels": 120,
+          "union_vs_S10_new_time_points": 14,
+          "unique_pixels": 1320,
+          "unique_time_points": 154
+        },
+        "RANDOM10": {
+          "multiplicity": {
+            "1": 2400
+          },
+          "overlap_pixels": 0,
+          "pixel_union_share": 0.16666667,
+          "pixels_with_two_or_more_views_share": 0.0,
+          "time_multiplicity": {
+            "1": 280
+          },
+          "time_points_with_two_or_more_views_share": 0.0,
+          "time_union_share": 0.16666667,
+          "unique_pixels": 2400,
+          "unique_time_points": 280
+        },
+        "S10": {
+          "multiplicity": {
+            "1": 2400
+          },
+          "overlap_pixels": 0,
+          "pixel_union_share": 0.16666667,
+          "pixels_with_two_or_more_views_share": 0.0,
+          "time_multiplicity": {
+            "1": 280
+          },
+          "time_points_with_two_or_more_views_share": 0.0,
+          "time_union_share": 0.16666667,
+          "unique_pixels": 2400,
+          "unique_time_points": 280
+        },
+        "UNIFORM10": {
+          "multiplicity": {
+            "1": 2400
+          },
+          "overlap_pixels": 0,
+          "pixel_union_share": 0.16666667,
+          "pixels_with_two_or_more_views_share": 0.0,
+          "time_multiplicity": {
+            "1": 280
+          },
+          "time_points_with_two_or_more_views_share": 0.0,
+          "time_union_share": 0.16666667,
+          "unique_pixels": 2400,
+          "unique_time_points": 280
+        }
+      },
+      "memory_equal_A_B": false,
+      "nA": 25,
+      "nB": 237,
+      "views": {
+        "P5": [
+          58,
+          59,
+          62,
+          63,
+          66,
+          67,
+          198,
+          199,
+          202,
+          203
+        ],
+        "RANDOM10": [
+          12,
+          49,
+          66,
+          74,
+          107,
+          116,
+          145,
+          161,
+          185,
+          208
+        ],
+        "S10": [
+          58,
+          62,
+          66,
+          99,
+          103,
+          151,
+          156,
+          160,
+          198,
+          202
+        ],
+        "UNIFORM10": [
+          0,
+          26,
+          52,
+          79,
+          105,
+          131,
+          157,
+          184,
+          210,
+          236
+        ]
+      }
+    },
+    "A3Benchmark-TS23": {
+      "A_M12_positions": [
+        4,
+        8,
+        40,
+        79,
+        116,
+        128,
+        137,
+        151,
+        157,
+        179,
+        180,
+        187
+      ],
+      "B_common_M12_positions": [
+        10,
+        12,
+        41,
+        65,
+        109,
+        122,
+        127,
+        174,
+        176,
+        178,
+        188,
+        229
+      ],
+      "P5_anchors": [
+        20,
+        24,
+        165,
+        96,
+        169
+      ],
+      "S10_candidates": [
+        20,
+        24,
+        96,
+        100,
+        139,
+        161,
+        165,
+        169,
+        199,
+        203
+      ],
+      "T": 1680,
+      "cache_bytes_verified": 501162684,
+      "cache_sha256_verified": "4209633642fb246281e767feeffc36c8345a613bfb052c8e4e7b08d6767a5692",
+      "coarse_bytes_observed": 13568,
+      "coarse_sha256_historical": "UNAVAILABLE_IN_H3_INVENTORY",
+      "coarse_sha256_observed": "31fa028aec1dbd90657411238f11b7e922f97b079c97f7029a9c1a4a345d48e9",
+      "deployment_cost": {
+        "P5": {
+          "cached_nA": 25,
+          "deployment_count": 47,
+          "memory_count": 12,
+          "ratio": 1.88,
+          "unique_views": 10,
+          "within_2x": true
+        },
+        "RANDOM10": {
+          "cached_nA": 25,
+          "deployment_count": 47,
+          "memory_count": 12,
+          "ratio": 1.88,
+          "unique_views": 10,
+          "within_2x": true
+        },
+        "S10": {
+          "cached_nA": 25,
+          "deployment_count": 47,
+          "memory_count": 12,
+          "ratio": 1.88,
+          "unique_views": 10,
+          "within_2x": true
+        },
+        "UNIFORM10": {
+          "cached_nA": 25,
+          "deployment_count": 47,
+          "memory_count": 12,
+          "ratio": 1.88,
+          "unique_views": 10,
+          "within_2x": true
+        }
+      },
+      "geometry": {
+        "P5": {
+          "multiplicity": {
+            "1": 360,
+            "2": 1020
+          },
+          "overlap_pixels": 1020,
+          "pixel_intersection_with_S10": 1260,
+          "pixel_union_share": 0.09583333,
+          "pixels_with_two_or_more_views_share": 0.73913043,
+          "time_intersection_with_S10": 147,
+          "time_multiplicity": {
+            "1": 42,
+            "2": 119
+          },
+          "time_points_with_two_or_more_views_share": 0.73913043,
+          "time_union_share": 0.09583333,
+          "union_vs_S10_dropped_pixels": 1140,
+          "union_vs_S10_dropped_time_points": 133,
+          "union_vs_S10_new_pixels": 120,
+          "union_vs_S10_new_time_points": 14,
+          "unique_pixels": 1380,
+          "unique_time_points": 161
+        },
+        "RANDOM10": {
+          "multiplicity": {
+            "1": 2400
+          },
+          "overlap_pixels": 0,
+          "pixel_union_share": 0.16666667,
+          "pixels_with_two_or_more_views_share": 0.0,
+          "time_multiplicity": {
+            "1": 280
+          },
+          "time_points_with_two_or_more_views_share": 0.0,
+          "time_union_share": 0.16666667,
+          "unique_pixels": 2400,
+          "unique_time_points": 280
+        },
+        "S10": {
+          "multiplicity": {
+            "1": 2400
+          },
+          "overlap_pixels": 0,
+          "pixel_union_share": 0.16666667,
+          "pixels_with_two_or_more_views_share": 0.0,
+          "time_multiplicity": {
+            "1": 280
+          },
+          "time_points_with_two_or_more_views_share": 0.0,
+          "time_union_share": 0.16666667,
+          "unique_pixels": 2400,
+          "unique_time_points": 280
+        },
+        "UNIFORM10": {
+          "multiplicity": {
+            "1": 2400
+          },
+          "overlap_pixels": 0,
+          "pixel_union_share": 0.16666667,
+          "pixels_with_two_or_more_views_share": 0.0,
+          "time_multiplicity": {
+            "1": 280
+          },
+          "time_points_with_two_or_more_views_share": 0.0,
+          "time_union_share": 0.16666667,
+          "unique_pixels": 2400,
+          "unique_time_points": 280
+        }
+      },
+      "memory_equal_A_B": false,
+      "nA": 25,
+      "nB": 237,
+      "views": {
+        "P5": [
+          20,
+          21,
+          24,
+          25,
+          96,
+          97,
+          165,
+          166,
+          169,
+          170
+        ],
+        "RANDOM10": [
+          5,
+          35,
+          53,
+          70,
+          74,
+          113,
+          147,
+          158,
+          168,
+          236
+        ],
+        "S10": [
+          20,
+          24,
+          96,
+          100,
+          139,
+          161,
+          165,
+          169,
+          199,
+          203
+        ],
+        "UNIFORM10": [
+          0,
+          26,
+          52,
+          79,
+          105,
+          131,
+          157,
+          184,
+          210,
+          236
+        ]
+      }
+    },
+    "A3Benchmark-TS4": {
+      "A_M12_positions": [
+        4,
+        8,
+        29,
+        68,
+        98,
+        110,
+        119,
+        133,
+        139,
+        150,
+        151,
+        158
+      ],
+      "B_common_M12_positions": [
+        5,
+        7,
+        31,
+        48,
+        75,
+        88,
+        94,
+        143,
+        145,
+        147,
+        151,
+        206
+      ],
+      "P5_anchors": [
+        177,
+        181,
+        168,
+        172,
+        211
+      ],
+      "S10_candidates": [
+        0,
+        168,
+        172,
+        177,
+        181,
+        185,
+        211,
+        215,
+        224,
+        228
+      ],
+      "T": 1680,
+      "cache_bytes_verified": 501162673,
+      "cache_sha256_verified": "f0ee3b398f816a1d8b9ef733f1d5d3eb2523c343a3e77d07c900212b9e1c72d8",
+      "coarse_bytes_observed": 13568,
+      "coarse_sha256_historical": "UNAVAILABLE_IN_H3_INVENTORY",
+      "coarse_sha256_observed": "c25b1a88e49e2dc3ed1f2a745964680467d92a9920660a9e25eb3454c5c400b1",
+      "deployment_cost": {
+        "P5": {
+          "cached_nA": 25,
+          "deployment_count": 47,
+          "memory_count": 12,
+          "ratio": 1.88,
+          "unique_views": 10,
+          "within_2x": true
+        },
+        "RANDOM10": {
+          "cached_nA": 25,
+          "deployment_count": 47,
+          "memory_count": 12,
+          "ratio": 1.88,
+          "unique_views": 10,
+          "within_2x": true
+        },
+        "S10": {
+          "cached_nA": 25,
+          "deployment_count": 47,
+          "memory_count": 12,
+          "ratio": 1.88,
+          "unique_views": 10,
+          "within_2x": true
+        },
+        "UNIFORM10": {
+          "cached_nA": 25,
+          "deployment_count": 47,
+          "memory_count": 12,
+          "ratio": 1.88,
+          "unique_views": 10,
+          "within_2x": true
+        }
+      },
+      "geometry": {
+        "P5": {
+          "multiplicity": {
+            "1": 360,
+            "2": 1020
+          },
+          "overlap_pixels": 1020,
+          "pixel_intersection_with_S10": 1320,
+          "pixel_union_share": 0.09583333,
+          "pixels_with_two_or_more_views_share": 0.73913043,
+          "time_intersection_with_S10": 154,
+          "time_multiplicity": {
+            "1": 42,
+            "2": 119
+          },
+          "time_points_with_two_or_more_views_share": 0.73913043,
+          "time_union_share": 0.09583333,
+          "union_vs_S10_dropped_pixels": 1080,
+          "union_vs_S10_dropped_time_points": 126,
+          "union_vs_S10_new_pixels": 60,
+          "union_vs_S10_new_time_points": 7,
+          "unique_pixels": 1380,
+          "unique_time_points": 161
+        },
+        "RANDOM10": {
+          "multiplicity": {
+            "1": 2400
+          },
+          "overlap_pixels": 0,
+          "pixel_union_share": 0.16666667,
+          "pixels_with_two_or_more_views_share": 0.0,
+          "time_multiplicity": {
+            "1": 280
+          },
+          "time_points_with_two_or_more_views_share": 0.0,
+          "time_union_share": 0.16666667,
+          "unique_pixels": 2400,
+          "unique_time_points": 280
+        },
+        "S10": {
+          "multiplicity": {
+            "1": 2400
+          },
+          "overlap_pixels": 0,
+          "pixel_union_share": 0.16666667,
+          "pixels_with_two_or_more_views_share": 0.0,
+          "time_multiplicity": {
+            "1": 280
+          },
+          "time_points_with_two_or_more_views_share": 0.0,
+          "time_union_share": 0.16666667,
+          "unique_pixels": 2400,
+          "unique_time_points": 280
+        },
+        "UNIFORM10": {
+          "multiplicity": {
+            "1": 2400
+          },
+          "overlap_pixels": 0,
+          "pixel_union_share": 0.16666667,
+          "pixels_with_two_or_more_views_share": 0.0,
+          "time_multiplicity": {
+            "1": 280
+          },
+          "time_points_with_two_or_more_views_share": 0.0,
+          "time_union_share": 0.16666667,
+          "unique_pixels": 2400,
+          "unique_time_points": 280
+        }
+      },
+      "memory_equal_A_B": false,
+      "nA": 25,
+      "nB": 237,
+      "views": {
+        "P5": [
+          168,
+          169,
+          172,
+          173,
+          177,
+          178,
+          181,
+          182,
+          211,
+          212
+        ],
+        "RANDOM10": [
+          16,
+          55,
+          59,
+          98,
+          111,
+          116,
+          120,
+          131,
+          138,
+          176
+        ],
+        "S10": [
+          0,
+          168,
+          172,
+          177,
+          181,
+          185,
+          211,
+          215,
+          224,
+          228
+        ],
+        "UNIFORM10": [
+          0,
+          26,
+          52,
+          79,
+          105,
+          131,
+          157,
+          184,
+          210,
+          236
+        ]
+      }
+    },
+    "A3Benchmark-TS5": {
+      "A_M12_positions": [
+        4,
+        8,
+        28,
+        67,
+        109,
+        121,
+        129,
+        143,
+        149,
+        160,
+        161,
+        168
+      ],
+      "B_common_M12_positions": [
+        5,
+        14,
+        35,
+        66,
+        86,
+        112,
+        117,
+        137,
+        139,
+        141,
+        144,
+        145
+      ],
+      "P5_anchors": [
+        226,
+        230,
+        99,
+        103,
+        219
+      ],
+      "S10_candidates": [
+        0,
+        99,
+        103,
+        168,
+        172,
+        215,
+        219,
+        226,
+        230,
+        235
+      ],
+      "T": 1680,
+      "cache_bytes_verified": 501162673,
+      "cache_sha256_verified": "ba29c6b40bbee32ef69bdab3dcd24047f72013d4aecaea798069e67df222c6d8",
+      "coarse_bytes_observed": 13568,
+      "coarse_sha256_historical": "UNAVAILABLE_IN_H3_INVENTORY",
+      "coarse_sha256_observed": "8e73d417a5a1c2d9c2016e71c753e59e76b5e9cb6e57ff96d339108483f3b1e9",
+      "deployment_cost": {
+        "P5": {
+          "cached_nA": 25,
+          "deployment_count": 47,
+          "memory_count": 12,
+          "ratio": 1.88,
+          "unique_views": 10,
+          "within_2x": true
+        },
+        "RANDOM10": {
+          "cached_nA": 25,
+          "deployment_count": 47,
+          "memory_count": 12,
+          "ratio": 1.88,
+          "unique_views": 10,
+          "within_2x": true
+        },
+        "S10": {
+          "cached_nA": 25,
+          "deployment_count": 47,
+          "memory_count": 12,
+          "ratio": 1.88,
+          "unique_views": 10,
+          "within_2x": true
+        },
+        "UNIFORM10": {
+          "cached_nA": 25,
+          "deployment_count": 47,
+          "memory_count": 12,
+          "ratio": 1.88,
+          "unique_views": 10,
+          "within_2x": true
+        }
+      },
+      "geometry": {
+        "P5": {
+          "multiplicity": {
+            "1": 360,
+            "2": 1020
+          },
+          "overlap_pixels": 1020,
+          "pixel_intersection_with_S10": 1200,
+          "pixel_union_share": 0.09583333,
+          "pixels_with_two_or_more_views_share": 0.73913043,
+          "time_intersection_with_S10": 140,
+          "time_multiplicity": {
+            "1": 42,
+            "2": 119
+          },
+          "time_points_with_two_or_more_views_share": 0.73913043,
+          "time_union_share": 0.09583333,
+          "union_vs_S10_dropped_pixels": 1200,
+          "union_vs_S10_dropped_time_points": 140,
+          "union_vs_S10_new_pixels": 180,
+          "union_vs_S10_new_time_points": 21,
+          "unique_pixels": 1380,
+          "unique_time_points": 161
+        },
+        "RANDOM10": {
+          "multiplicity": {
+            "1": 2400
+          },
+          "overlap_pixels": 0,
+          "pixel_union_share": 0.16666667,
+          "pixels_with_two_or_more_views_share": 0.0,
+          "time_multiplicity": {
+            "1": 280
+          },
+          "time_points_with_two_or_more_views_share": 0.0,
+          "time_union_share": 0.16666667,
+          "unique_pixels": 2400,
+          "unique_time_points": 280
+        },
+        "S10": {
+          "multiplicity": {
+            "1": 2400
+          },
+          "overlap_pixels": 0,
+          "pixel_union_share": 0.16666667,
+          "pixels_with_two_or_more_views_share": 0.0,
+          "time_multiplicity": {
+            "1": 280
+          },
+          "time_points_with_two_or_more_views_share": 0.0,
+          "time_union_share": 0.16666667,
+          "unique_pixels": 2400,
+          "unique_time_points": 280
+        },
+        "UNIFORM10": {
+          "multiplicity": {
+            "1": 2400
+          },
+          "overlap_pixels": 0,
+          "pixel_union_share": 0.16666667,
+          "pixels_with_two_or_more_views_share": 0.0,
+          "time_multiplicity": {
+            "1": 280
+          },
+          "time_points_with_two_or_more_views_share": 0.0,
+          "time_union_share": 0.16666667,
+          "unique_pixels": 2400,
+          "unique_time_points": 280
+        }
+      },
+      "memory_equal_A_B": false,
+      "nA": 25,
+      "nB": 237,
+      "views": {
+        "P5": [
+          99,
+          100,
+          103,
+          104,
+          219,
+          220,
+          226,
+          227,
+          230,
+          231
+        ],
+        "RANDOM10": [
+          10,
+          21,
+          25,
+          41,
+          78,
+          91,
+          124,
+          200,
+          207,
+          214
+        ],
+        "S10": [
+          0,
+          99,
+          103,
+          168,
+          172,
+          215,
+          219,
+          226,
+          230,
+          235
+        ],
+        "UNIFORM10": [
+          0,
+          26,
+          52,
+          79,
+          105,
+          131,
+          157,
+          184,
+          210,
+          236
+        ]
+      }
+    }
+  },
+  "protocol_sha256": "242d9556dcaa827d1b5c1a85c7d6db9084bfa9bb3770195d50712fe12b97772b",
+  "retry_allowed": false,
+  "score_preflight_records": {
+    "A3Benchmark-TS2": {
+      "A_affine": {
+        "ddof": 0,
+        "offset": 0.012751917805436108,
+        "reference": "OWNER",
+        "scale": 1.0542490436576102,
+        "support_count": 154
+      },
+      "actual_coverage": {
+        "A_P5_pixel_multiplicity": {
+          "pixel_multiplicity_histogram": {
+            "1": 240,
+            "2": 1080
+          },
+          "pixel_union_count": 1320,
+          "pixels_with_two_or_more_views": 1080,
+          "pixels_with_two_or_more_views_share_of_union": 0.8181818181818182
+        },
+        "B_pixel_multiplicity": {
+          "P5": {
+            "pixel_multiplicity_histogram": {
+              "1": 240,
+              "2": 1080
+            },
+            "pixel_union_count": 1320,
+            "pixels_with_two_or_more_views": 1080,
+            "pixels_with_two_or_more_views_share_of_union": 0.8181818181818182
+          },
+          "RANDOM10": {
+            "pixel_multiplicity_histogram": {
+              "1": 2400
+            },
+            "pixel_union_count": 2400,
+            "pixels_with_two_or_more_views": 0,
+            "pixels_with_two_or_more_views_share_of_union": 0.0
+          },
+          "S10": {
+            "pixel_multiplicity_histogram": {
+              "1": 2400
+            },
+            "pixel_union_count": 2400,
+            "pixels_with_two_or_more_views": 0,
+            "pixels_with_two_or_more_views_share_of_union": 0.0
+          },
+          "UNIFORM10": {
+            "pixel_multiplicity_histogram": {
+              "1": 2400
+            },
+            "pixel_union_count": 2400,
+            "pixels_with_two_or_more_views": 0,
+            "pixels_with_two_or_more_views_share_of_union": 0.0
+          }
+        },
+        "P5_S10_time_intersection": {
+          "length": 1680,
+          "mask_sha256_packed_little_bit_order": "4fc0892992dc8310a6feccfb6ece2ede8cb221320d0bf5c5d89fbaef0a2b8497",
+          "observed_points": 140,
+          "observed_share": 0.08333333333333333
+        },
+        "P5_S10_time_union": {
+          "length": 1680,
+          "mask_sha256_packed_little_bit_order": "6fd9e6db16eed632ed4033ab09a8870b4c91796cb676cf5e030588816d6fe6c3",
+          "observed_points": 294,
+          "observed_share": 0.175
+        },
+        "S10_to_P5_dropped_time_mask": {
+          "length": 1680,
+          "mask_sha256_packed_little_bit_order": "665a6ec03f7d54f556dd0136f6cfda8019acce5d32a473afa834508eaf6ef75c",
+          "observed_points": 140,
+          "observed_share": 0.08333333333333333
+        },
+        "S10_to_P5_new_time_mask": {
+          "length": 1680,
+          "mask_sha256_packed_little_bit_order": "bd973863989fe51d6ad9ee3c74142813b85ab5a2025c1bd4d567f7211e961572",
+          "observed_points": 14,
+          "observed_share": 0.008333333333333333
+        },
+        "time_masks": {
+          "A_P5": {
+            "length": 1680,
+            "mask_sha256_packed_little_bit_order": "441b0a7b225e89957ea9a9d0de93b2e0eee82e7a398ad02d67d82a23f99c3e4d",
+            "observed_points": 154,
+            "observed_share": 0.09166666666666666
+          },
+          "P5": {
+            "length": 1680,
+            "mask_sha256_packed_little_bit_order": "441b0a7b225e89957ea9a9d0de93b2e0eee82e7a398ad02d67d82a23f99c3e4d",
+            "observed_points": 154,
+            "observed_share": 0.09166666666666666
+          },
+          "RANDOM10": {
+            "length": 1680,
+            "mask_sha256_packed_little_bit_order": "f42981bf734012c60111d44327181ae1c025be5ad08632bb353e665260c8756c",
+            "observed_points": 280,
+            "observed_share": 0.16666666666666666
+          },
+          "S10": {
+            "length": 1680,
+            "mask_sha256_packed_little_bit_order": "beadb6e9283e751c70b90bf126509c9baa32ef68437d48dba189072a271789e9",
+            "observed_points": 280,
+            "observed_share": 0.16666666666666666
+          },
+          "UNIFORM10": {
+            "length": 1680,
+            "mask_sha256_packed_little_bit_order": "aa9a2e037c47a3ac4f7af49fe8ae82abbb56db2b9aa30668719db78a82d08fab",
+            "observed_points": 280,
+            "observed_share": 0.16666666666666666
+          }
+        }
+      },
+      "all_arms_finite": true,
+      "parity": {
+        "A_P5_MEAN": {
+          "mask_exact": true,
+          "max_abs": 0.0,
+          "pass": true
+        },
+        "B_P5_MEAN": {
+          "mask_exact": true,
+          "max_abs": 0.0,
+          "pass": true
+        },
+        "B_RANDOM10_MEAN": {
+          "mask_exact": true,
+          "max_abs": 0.0,
+          "pass": true
+        },
+        "B_S10_MEAN": {
+          "mask_exact": true,
+          "max_abs": 0.0,
+          "pass": true
+        },
+        "B_UNIFORM10_MEAN": {
+          "mask_exact": true,
+          "max_abs": 0.0,
+          "pass": true
+        }
+      }
+    }
+  },
+  "seal_sha256": "b1bc52fbb3e34b8ad7bace2f1cd8926804241592378d58865acc0be1dbfcdabb",
+  "source_sha256": {
+    "fc_harness": "b236faa96e839bafee4a79a31f0066d801bcb37e199d13ae42e813aa735783c2",
+    "h3_inventory": "1b14dc2bc245b044d260d2cb88498be393922832e38001fb14567d309c5279f0",
+    "h4_protocol": "242d9556dcaa827d1b5c1a85c7d6db9084bfa9bb3770195d50712fe12b97772b",
+    "h4_seal": "b1bc52fbb3e34b8ad7bace2f1cd8926804241592378d58865acc0be1dbfcdabb",
+    "p0_harness": "8f66b96a61401f72873ece58b63a60d43d9d708db486e01f974b7dcbd54e0954"
+  },
+  "stage": "all_five_no_label_score_and_parity_preflight",
+  "stage_timings_seconds": {
+    "all_five_cache_shape_and_finite_preflight": 2.996,
+    "all_five_geometry_and_memory_preflight": 1.327,
+    "all_five_no_label_score_and_parity_preflight": 1.77,
+    "source_and_cache_preflight": 0.007
+  },
+  "status": "H4_TECH_BLOCKED",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/p76141495/h4_protocol_06b158f/research/vlm4ts_o1_temporal_scale/h4/h4_cpu_harness.py\", line 1955, in run_authorized\n    scored = _score_all_series(\n             ^^^^^^^^^^^^^^^^^^\n  File \"/home/p76141495/h4_protocol_06b158f/research/vlm4ts_o1_temporal_scale/h4/h4_cpu_harness.py\", line 1345, in _score_all_series\n    write_json(output / \"no_label_preflight.json\", _preflight_summary(scored, records))\n                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/p76141495/h4_protocol_06b158f/research/vlm4ts_o1_temporal_scale/h4/h4_cpu_harness.py\", line 1366, in _preflight_summary\n    \"S10_candidates\": rec[\"S10_candidates\"],\n                      ~~~^^^^^^^^^^^^^^^^^^\nKeyError: 'S10_candidates'\n",
+  "upstream_ref": "0be0fc5",
+  "upstream_revision": "0be0fc57112debc488b646202884547465d4a0fa",
+  "wall_cap_seconds": 900
+}
