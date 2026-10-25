@@ -116,6 +116,158 @@ class PreflightAndNumericsTests(unittest.TestCase):
     def test_project_root_resolves_the_checkout_root(self):
         self.assertEqual(h4.PROJECT_ROOT, HERE.parents[2])
 
+    def test_partial_and_full_score_summaries_keep_selector_metadata_from_records(self):
+        # Mirrors the deliberate split in _score_all_series: selection inputs
+        # stay in `records`, while `scored` contains only score outputs.
+        def make_record(position):
+            return {
+                "T": 1680,
+                "nA": 25,
+                "nB": h4.WINDOW_COUNT,
+                "views": {"P5": [position, position + 1]},
+                "S10_candidates": [position + i for i in range(10)],
+                "P5_anchors": [position + i for i in range(5)],
+                "A_M12": [position + i for i in range(12)],
+                "B_common_M12": [position + i for i in range(12)],
+                "geometry": {"fixture_position": position},
+                "deployment_cost": {"P5": {"deployment_count": 47}},
+            }
+
+        def make_score(position):
+            digest = f"fixture-{position}"
+            return {
+                "T": 1680,
+                "nA": 25,
+                "nB": h4.WINDOW_COUNT,
+                "coarse": np.zeros(1680, dtype=np.float64),
+                "views": {"P5": [position, position + 1]},
+                "A_M12": [position + i for i in range(12)],
+                "B_common_M12": [position + i for i in range(12)],
+                "geometry": {"fixture_position": position},
+                "deployment_cost": {"P5": {"deployment_count": 47}},
+                "parity": {},
+                "cache_tensor_validation": {},
+                "actual_coverage": {},
+                "cache_sha256_verified": digest,
+                "cache_bytes_verified": 100 + position,
+                "coarse_sha256_observed": digest,
+                "coarse_bytes_observed": 200 + position,
+                "coarse_sha256_historical": "UNAVAILABLE_IN_H3_INVENTORY",
+            }
+
+        records = {series: make_record(i) for i, series in enumerate(h4.SERIES)}
+        scored_all = {series: make_score(i) for i, series in enumerate(h4.SERIES)}
+
+        for count, expected_status in ((1, "IN_PROGRESS"), (len(h4.SERIES), "NO_LABEL_SCORE_PREFLIGHT_PASS")):
+            with self.subTest(completed=count):
+                completed = dict(list(scored_all.items())[:count])
+                summary = h4._preflight_summary(completed, records)
+
+                self.assertEqual(summary["status"], expected_status)
+                self.assertEqual(summary["series_complete"], list(completed))
+                self.assertEqual(summary["all_five_complete"], count == len(h4.SERIES))
+                self.assertEqual(summary["labels_read"], 0)
+                self.assertEqual(summary["new_encodes"], 0)
+                for series in completed:
+                    entry = summary["series"][series]
+                    source_record = records[series]
+                    self.assertEqual(entry["S10_candidates"], source_record["S10_candidates"])
+                    self.assertEqual(entry["P5_anchors"], source_record["P5_anchors"])
+                    self.assertEqual(entry["A_M12_positions"], source_record["A_M12"])
+                    self.assertEqual(entry["B_common_M12_positions"], source_record["B_common_M12"])
+
+    def test_score_all_series_persists_partial_and_complete_summaries(self):
+        class FakeTorch:
+            @staticmethod
+            def load(_path, map_location, weights_only):
+                self.assertEqual(map_location, "cpu")
+                self.assertTrue(weights_only)
+                return {"cache": "synthetic"}
+
+        records = {}
+        cache_validation = {}
+        series_position = {series: index for index, series in enumerate(h4.SERIES)}
+        for position, series in enumerate(h4.SERIES):
+            coarse = np.arange(1680, dtype=np.float64) + position
+            candidates, maxima = h4._top_candidates(coarse, h4.WINDOW_COUNT)
+            anchors = sorted(candidates, key=lambda index: (-float(maxima[index]), index))[:h4.ANCHORS]
+            views = h4._view_sets_from_selection(candidates, anchors, h4.WINDOW_COUNT, series)
+            m12 = list(range(12))
+            records[series] = {
+                "coarse": coarse,
+                "T": len(coarse),
+                "nA": 25,
+                "nB": h4.WINDOW_COUNT,
+                "views": views,
+                "S10_candidates": candidates,
+                "P5_anchors": anchors,
+                "A_M12": m12,
+                "B_common_M12": m12,
+                "geometry": {"fixture_position": position},
+                "deployment_cost": {"P5": {"deployment_count": 47}},
+                "coarse_sha256_observed": f"coarse-{position}",
+                "coarse_bytes_observed": 1680 * 8,
+                "coarse_sha256_historical": "UNAVAILABLE_IN_H3_INVENTORY",
+                "cache_sha256_verified": f"cache-{position}",
+                "cache_bytes_verified": 100 + position,
+            }
+            cache_validation[series] = {"all_finite": True, "fixture_position": position}
+
+        original_write_json = h4.write_json
+        persisted_snapshots = []
+
+        def capture_summary(path, payload):
+            original_write_json(path, payload)
+            if path.name == "no_label_preflight.json":
+                persisted_snapshots.append(json.loads(path.read_text(encoding="utf-8")))
+
+        def synthetic_vectors(_p0, _cache_blob, _memory, views, _torch, _utils, series):
+            offset = series_position[series]
+            return np.stack([
+                np.full(h4.PIXEL_WIDTH, float(view + offset), dtype=np.float64)
+                for view in views
+            ])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            cache_root = root / "cache"
+            cache_root.mkdir()
+            for series in h4.SERIES:
+                (cache_root / f"{series}.pt").write_bytes(b"synthetic cache placeholder")
+            output = root / "output"
+            output.mkdir()
+            with mock.patch.object(h4, "_load_module", return_value=object()), \
+                    mock.patch.object(h4, "_score_vector_maps", side_effect=synthetic_vectors), \
+                    mock.patch.object(h4, "_parity_check", return_value={"pass": True}), \
+                    mock.patch.object(h4, "write_json", side_effect=capture_summary), \
+                    mock.patch.object(h4, "_load_five_labels", side_effect=AssertionError("labels accessed")):
+                scored = h4._score_all_series(
+                    records,
+                    time.monotonic() + 60,
+                    output,
+                    (FakeTorch(), object(), object(), root),
+                    cache_root,
+                    cache_validation,
+                )
+            disk_summary = json.loads((output / "no_label_preflight.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(list(scored), list(h4.SERIES))
+        self.assertEqual(len(persisted_snapshots), len(h4.SERIES))
+        for count, snapshot in ((1, persisted_snapshots[0]), (len(h4.SERIES), persisted_snapshots[-1])):
+            with self.subTest(persisted=count):
+                expected = list(h4.SERIES[:count])
+                self.assertEqual(snapshot["series_complete"], expected)
+                self.assertEqual(snapshot["status"], "IN_PROGRESS" if count == 1 else "NO_LABEL_SCORE_PREFLIGHT_PASS")
+                self.assertEqual(snapshot["all_five_complete"], count == len(h4.SERIES))
+                self.assertEqual(snapshot["labels_read"], 0)
+                self.assertEqual(snapshot["new_encodes"], 0)
+                for series in expected:
+                    entry = snapshot["series"][series]
+                    self.assertEqual(entry["S10_candidates"], records[series]["S10_candidates"])
+                    self.assertEqual(entry["P5_anchors"], records[series]["P5_anchors"])
+
+        self.assertEqual(disk_summary, persisted_snapshots[-1])
+
     def test_h3_inventory_reads_the_fixed_p0_cache_records(self):
         inventory = h4._inventory_rows()
 

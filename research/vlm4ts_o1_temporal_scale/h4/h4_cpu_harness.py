@@ -1359,6 +1359,8 @@ def _preflight_summary(
         "new_encodes": 0,
         "series": {
             series: {
+                # Selector metadata is owned by the source/preflight record;
+                # the score record intentionally carries only scoring outputs.
                 "T": int(rec["T"]),
                 "nA": int(rec["nA"]),
                 "nB": int(rec["nB"]),
@@ -1391,7 +1393,8 @@ def _preflight_summary(
                 "coarse_bytes_observed": scored[series]["coarse_bytes_observed"],
                 "coarse_sha256_historical": "UNAVAILABLE_IN_H3_INVENTORY",
             }
-            for series, rec in scored.items()
+            for series in scored
+            for rec in (records[series],)
         },
     }
 

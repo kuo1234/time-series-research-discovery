@@ -82,3 +82,10 @@ timeout --signal=TERM --kill-after=10s 900s python h4_cpu_harness.py run \
 Invoke the harness from its tracked location in the clean sealed checkout; project root is derived from that path. Private input roots are fixed constants, with no CLI override. The displayed lines form one invocation. GNU timeout availability is a future execution prerequisite, not permission to install it or run now.
 
 Do not create a grant while sealing. A protocol review may require amendment in a new pre-run commit; it still cannot unlock run without explicit owner authorization. Any future consumed claim failure is terminal and requires a new owner decision, not automatic retry. PR21 remains Draft, Issue20 open; protocol preparation is the entire authorized deliverable.
+
+
+## Post-pilot repair amendment — 2026-10-25
+
+The original sealed `06b158f` pilot consumed the permanent claim and terminated `H4_TECH_BLOCKED` before labels, as preserved in [H4_CPU_RESULT.md](H4_CPU_RESULT.md). The owner subsequently instructed “請自行修正”. This amendment permits the bounded bookkeeping fix and local no-label regression verification: `_preflight_summary` reads selection metadata from the original geometry records for completed score records. Research arms, allocations, metrics, thresholds, seeds, budgets, source/cache pins and execution barriers are unchanged.
+
+This revised seal supersedes the source hashes only for future review; it does not retroactively replace the failed run's seal. No new grant, private scoring, claim removal, alternate claim path or retry is authorized by this amendment. A new execution requires a separate owner decision and an explicitly reviewed claim-handling protocol; the existing permanent claim remains enforced. The original protocol, tests and seal are recoverable at `06b158f5fa18cc01df388897cb4b51e00afc8fce`.
