@@ -1,6 +1,8 @@
 # VLM4TS 可優化點審查：避開 MLLM4TS 重疊的單一機制候選
 
-> **2026-10-25 H4 CPU pilot（最新）**：一次已授權執行以 `H4_TECH_BLOCKED` 結束；五條 cache／幾何檢查完成，首條無標籤 scoring 後摘要缺欄位而退出。labels_read=0、new_encodes=0，所有品質結論 NOT_ASSESSED；永久 claim 與完整失敗證據保留，見 [H4_CPU_RESULT.md](h4/H4_CPU_RESULT.md)。後續已依 owner 指示修正摘要 metadata 來源並新增回歸測試，見 [H4_CPU_REPAIR.md](h4/H4_CPU_REPAIR.md)；永久 claim 未解除、未重跑。
+> **2026-10-25 H4 第二次 CPU pilot（最新）**：依 owner 新授權，封存 `9212fc9` 在 kuo 完成五條 A3（13.33s、零新編碼）。主 fine-U AP 的 MEAN−OWNER=+0.055355（4/5 正、去 TS5 +0.066416），但方法 alert screen FAIL，P5 比 S10 少觀測10/48事件。判定為機制訊號／低新穎性，不能稱 O1 方法成功。見 [完整結果](h4/H4_CPU_ATTEMPT2_RESULT.md)。兩次 claim 與首次失敗證據皆保留；NAB/A4/confirm NOT_ASSESSED。
+
+> **2026-10-25 H4 第一次 CPU pilot（歷史）**：一次已授權執行以 `H4_TECH_BLOCKED` 結束；五條 cache／幾何檢查完成，首條無標籤 scoring 後摘要缺欄位而退出。labels_read=0、new_encodes=0，所有品質結論 NOT_ASSESSED；永久 claim 與完整失敗證據保留，見 [H4_CPU_RESULT.md](h4/H4_CPU_RESULT.md)。後續已依 owner 指示修正摘要 metadata 來源並新增回歸測試，見 [H4_CPU_REPAIR.md](h4/H4_CPU_REPAIR.md)；永久 claim 未解除、未重跑。
 
 > **2026-10-25 H4 CPU protocol（準備階段歷史）**：[正式設計複審 6398225174](https://github.com/kuo1234/time-series-research-discovery/issues/20#issuecomment-6398225174) 只允許準備／封存，不授權執行。新增 [H4_CPU_PROTOCOL.md](h4/H4_CPU_PROTOCOL.md)、guarded harness 與 no-label algebraic fixtures；A 的 fine-only common-U AP 是關鍵無校準機制檢查，B 以 coverage/selection tradeoff 為主、identity quality 僅描述。本次沒有連線 kuo、讀私有資料或執行真實 scoring；等待 protocol review 與 owner 授權，之後才可一次執行，結果另 commit。
 

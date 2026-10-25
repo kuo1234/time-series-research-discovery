@@ -1,0 +1,9 @@
+{
+  "authorization_id": "owner-chat-2026-10-25-h4-attempt2-9212fc9",
+  "completed_utc": "2026-10-25T15:02:52.027863+00:00",
+  "git_head_sha": "9212fc9c57f29c8c314e240e5250360b79f69846",
+  "output_path": "/home/p76141495/h4_cpu_pilot_attempt2_result",
+  "retry_allowed": false,
+  "started_utc": "2026-10-25T15:02:38.677216+00:00",
+  "status": "H4_EXPLORATORY_CPU_RUN_COMPLETE"
+}
