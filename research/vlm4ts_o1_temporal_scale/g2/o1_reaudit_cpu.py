@@ -13,6 +13,7 @@ B  PL_SCORE_MAPPING_PARITY on the 5 P0-cache series (real CLIP embeddings from t
 C  POSTPROCESSING_DIAGNOSTIC: (i) 5-series factorial memory {full 237, sparse 12} x mapping {global G1 stitch, P0 local, FC cols};
    (ii) same-sample check on the 20 A3 pilot series: ALWAYS full-memory (global G1 B) hybrid vs FC-run PL; (iii) raw vs EWMA
    event AUC (k=0) for A and B on A3 100.
+Amendment 1 (2026-10-25): first run crashed only at the final JSON dump (tuple keys); keys stringified and C(ii)/C(iii) tables saved. No analysis change.
 Usage: python o1_reaudit_cpu.py <RUN> <OUT> <FC_SERIES_ARM_CSV> [smoke]
 """
 import ast, importlib.util, json, pathlib, sys
@@ -142,10 +143,11 @@ for f in fc.A3:
                "M1_B_full": average_precision_score(lab, sB), "M2_B_full": average_precision_score(lab, eu.compute_detection_intervals(sB, 0.1, smoothing=True)[2])})
 C2 = pd.DataFrame(c2); fpl = fcrun[fcrun.arm.isin(["C", "PL"]) & fcrun.series.isin(fc.A3)].pivot_table(index="series", columns="arm", values=["M1", "M2"])
 summ = {"A_evaluator_matrix": MAT, "C_iii_raw_vs_ewma_event_auc_A3_100": C3.reset_index().to_dict(orient="records"),
-        "B_reproduce_fc_run_PL": B_rep, "B_mapping_parity_summary": P.groupby("memory")[["max_abs_cols_vs_p0", "spearman_cols_vs_p0", "p0_covered_in_span", "p0_covered_outside_span"]].agg(["min", "max"]).round(4).to_dict(),
+        "B_reproduce_fc_run_PL": B_rep, "B_mapping_parity_summary": {f"{a}|{b}": v for (a, b), v in P.groupby("memory")[["max_abs_cols_vs_p0", "spearman_cols_vs_p0", "p0_covered_in_span", "p0_covered_outside_span"]].agg(["min", "max"]).round(4).to_dict().items()},
         "C_i_factorial_5series_mean": F.groupby(["memory", "mapping"])[["M1", "M2"]].mean().round(4).reset_index().to_dict(orient="records"),
         "C_ii_pilot20_same_sample": {"C_coarse": {"M1": round(float(fpl["M1"]["C"].mean()), 4), "M2": round(float(fpl["M2"]["C"].mean()), 4)},
                                      "FCrun_PL_sparse_cols": {"M1": round(float(fpl["M1"]["PL"].mean()), 4), "M2": round(float(fpl["M2"]["PL"].mean()), 4)},
                                      "ALWAYS_full_global": {"M1": round(float(C2.M1_ALWAYS_full_global.mean()), 4), "M2": round(float(C2.M2_ALWAYS_full_global.mean()), 4)},
                                      "B_full_everywhere": {"M1": round(float(C2.M1_B_full.mean()), 4), "M2": round(float(C2.M2_B_full.mean()), 4)}}}
+C2.to_csv(OUT / "C_ii_pilot20_always.csv", index=False); EA.to_csv(OUT / "C_iii_event_auc_raw_ewma.csv", index=False)
 (OUT / "o1_reaudit_summary.json").write_text(json.dumps(summ, indent=1, default=float)); print(json.dumps(summ, indent=1, default=float)[:6000])
