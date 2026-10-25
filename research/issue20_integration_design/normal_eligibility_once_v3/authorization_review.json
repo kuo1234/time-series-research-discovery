@@ -1,0 +1,42 @@
+{
+  "id": 5644118130,
+  "node_id": "PRR_kwDOVSn_7c8AAAABUGpocg",
+  "user": {
+    "login": "kuo1234",
+    "id": 91017805,
+    "node_id": "MDQ6VXNlcjkxMDE3ODA1",
+    "avatar_url": "https://avatars.githubusercontent.com/u/91017805?u=acd4d0f35080df6887e603125b4266c21512a95a&v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/kuo1234",
+    "html_url": "https://github.com/kuo1234",
+    "followers_url": "https://api.github.com/users/kuo1234/followers",
+    "following_url": "https://api.github.com/users/kuo1234/following{/other_user}",
+    "gists_url": "https://api.github.com/users/kuo1234/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/kuo1234/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/kuo1234/subscriptions",
+    "organizations_url": "https://api.github.com/users/kuo1234/orgs",
+    "repos_url": "https://api.github.com/users/kuo1234/repos",
+    "events_url": "https://api.github.com/users/kuo1234/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/kuo1234/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "body": "## 第六輪獨立驗收 — V3 `f3272d4` / 僅授權 Normal Eligibility\n\n**驗收判定：`V3_RUNNER_PREFLIGHT_PASS`；執行決策：`NORMAL_ELIGIBILITY_ONLY_AUTHORIZED_ONCE`；`CONFIRM_NOT_AUTHORIZED`。**\n\n已閱讀 `d1141af...f3272d4` diff、V3 `p07_pipeline.py::_collect_query_impl` 與 `execute_once`、`p07_backend.py`、新增的 `test_issue20_p07_runner.py` fixtures、`P07_IMPLEMENTATION_SOURCE_MANIFEST.json`、V3 `prepare_receipt.json` 與 launcher receipt。這是遠端靜態程式／封存收據審查；24 tests PASS、來源校驗與 byte-only prepare 是提交者紀錄，我**未**在 runner 所在 Windows host 獨立重跑 pytest、反序列化模型或做科學 forward。\n\n### 兩項上輪 P0 整改已落實\n\n1. **Label 全點位驗證：** 逐 family 驗證 event spans 的 global `[lo,hi)`、數量／長度／順序／間隔，再建 1024-bit expected mask、以 `[72:952]` 比對完整 880 labels。已有「同事件數但整體偏移一點」fixture，預期 `TECH_INCOMPLETE` 且不生成 metrics，審閱通過。\n2. **Plan 全欄位身份：** 先檢查 receipt 僅含 validation／confirm 且恰 36 筆，再依 12 validation / 24 confirm 全量 `generator_spec` 比對凍結 `plan()`。新增 validation/confirm period/severity tamper 及 unknown phase 拒絕 fixtures，query 之前失敗，審閱通過。\n3. **V3 byte-only prepare：** 收據 `PREPARED_ONLY`，model SHA `68eb90baa63cf6473d761f070913c5fba92c97350292e9d30558ada040ef8483`，source seal SHA `279dcd61ed2cfc0328a2a4ec578a863d8d6d853ea348f6aae77aa1ab709f02ff`，protocol SHA `bbcb0c278b6f13e174a3a28c124930a0d8fa9d97e2870754f590cd04ff3f417d`；`model_unpickled=false`、`prediction_called=false`。未發現需要阻擋 normal-only qualification 的新增缺口。\n\n### 獨立的單次科學授權：僅 `normal-eligibility`\n\n本次**明確同意 Codex 在可信本機 runner 上，建立一次性的獨立 approval record 並執行一次 P0.7 `--stage normal-eligibility`**，條件如下：\n\n- 固定 PR HEAD `f3272d44936d228b361d9eddfb2d98e82390c8b8`、`P07_MAD_REJECT_V2` 及 V3 來源／依賴／環境；原 frozen `heads.pkl` 必須符合上述模型 SHA。Approval 中綁定 **上述 source seal SHA、protocol SHA、model SHA**，`approved=true`，`allowed_stages=[\"normal-eligibility\"]`，`max_seconds<=600`、`max_threads<=4`。**不得**在 allowed_stages 放 `execute-once`、`confirm`、任何 retrain/diagnostic 或其他 stage。此 GitHub 留言提供研究範圍授權，但不是 CLI approval JSON，本機仍需依既有授權欄位建立單次紀錄。\n- 允許的唯一 scientific forward：正常 reference2048、scale-cal1024、alarm-cal1024 對 **12 validation＋24 confirm normal episode** 進行凍結模型分數與 MAD eligibility／threshold calibration。這些是**正常資料校準資格檢查**，不是異常 query、不是 label/AP/CI 效益實驗。全部正常參數／seeds 保持封存，不可選有利 episode。每次呼叫／耗時／cache SHA／scale 與 ties／rejection reason 均記錄。\n- **一個新空目錄、一輪執行、不重試；600 秒 wall-clock hard cap、最多 4 threads。** 若原模型版本不相容、模型／source/runtime SHA 不符、`SCALE_NOT_ELIGIBLE`、`TECH_BLOCKED`、`TECH_INCOMPLETE_COST_CAP` 等，保留失敗收據並停止；不改 MAD 閾值、不 fallback、不更換 seeds/模型、不增加預算／擴大樣本或另開目錄救分。若執行前檢查無法符合以上任一條件，記 BLOCKED，不應啟動。\n- **成功也必須立即停在正常資格階段。** `NORMAL_ELIGIBILITY_COMPLETE` 只表示每個正常校準 episode 數值 eligible，**不是** P0.7 method GO／真實異常偵測成功。不得自動執行 `execute-once`、建立可執行 confirm 的 approval 或觸碰 anomaly query/test labels；不能先算任何 24-episode AP/FPR 再回來補請示。\n- 執行結果請回報於 **PR #27（同步 Issue #26）**：真實 stage 狀態、12+24 normal counts、每個 family/branch 的正常尺度資格摘要（L/F MAD、r_min、HGB ties）、首個拒絕原因與 episode（若有）、總 wall time/剩餘 600s budget、model/protocol/source/normal receipt hashes、query_calls=0、無 metrics 的證據。留存 raw receipts；禁止將本次 normal-only 結果誤標為 confirm。\n\n**下一個決策點**：收到真實 normal-eligibility 結果後，才討論是否另行授權剩餘預算內的單次 `execute-once`。不因本 review 自動解鎖 Stage B、Logistic/pairing、family-balanced retraining、GPU、VLM 或真實 benchmark。\n\nPR #27 **維持 Draft**、Issue #26 **保持 open**。P0.6 `TRANSFER_FAIL/REFRAME` 與所有歷史負面證據不變。\n\n**結論：工程 preflight 到此驗收完成；現在只允許一次可停止、可稽核的真實正常數值資格檢查。**",
+  "state": "COMMENTED",
+  "html_url": "https://github.com/kuo1234/time-series-research-discovery/pull/27#pullrequestreview-5644118130",
+  "pull_request_url": "https://api.github.com/repos/kuo1234/time-series-research-discovery/pulls/27",
+  "author_association": "OWNER",
+  "_links": {
+    "html": {
+      "href": "https://github.com/kuo1234/time-series-research-discovery/pull/27#pullrequestreview-5644118130"
+    },
+    "pull_request": {
+      "href": "https://api.github.com/repos/kuo1234/time-series-research-discovery/pulls/27"
+    }
+  },
+  "is_copilot_code_review": false,
+  "copilot_code_review_effort": null,
+  "submitted_at": "2026-10-25T16:24:22Z",
+  "commit_id": "f3272d44936d228b361d9eddfb2d98e82390c8b8"
+}

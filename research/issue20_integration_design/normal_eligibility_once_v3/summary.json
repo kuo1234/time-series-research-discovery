@@ -1,0 +1,128 @@
+{
+  "status": "NORMAL_ELIGIBILITY_COMPLETE",
+  "normal_counts": {
+    "validation": 12,
+    "confirm": 24
+  },
+  "query_calls": 0,
+  "metrics_files": [],
+  "first_rejection": null,
+  "wall_seconds": 80.07397794723511,
+  "remaining_total_budget_seconds": 519.9260220527649,
+  "threads": 4,
+  "normal_receipt_sha256": "4756abf00667c9c28d9b99a7de7bb53ec58756de4c36cc239d262ec5119394b0",
+  "model_sha256": "68eb90baa63cf6473d761f070913c5fba92c97350292e9d30558ada040ef8483",
+  "source_seal_sha256": "279dcd61ed2cfc0328a2a4ec578a863d8d6d853ea348f6aae77aa1ab709f02ff",
+  "protocol_sha256": "bbcb0c278b6f13e174a3a28c124930a0d8fa9d97e2870754f590cd04ff3f417d",
+  "branch_summary": {
+    "validation/local": {
+      "mad": {
+        "min": 0.051917988751510574,
+        "max": 0.4553449503951772
+      },
+      "scale": {
+        "min": 0.07697361012298957,
+        "max": 0.6750944234558897
+      },
+      "rejection_bound": {
+        "min": 0.000294020533275527,
+        "max": 0.002298372945017714
+      },
+      "unique_fraction": {
+        "min": 0.6568181818181819,
+        "max": 0.9704545454545455
+      },
+      "max_equal_fraction": {
+        "min": 0.017045454545454544,
+        "max": 0.2772727272727273
+      },
+      "alarm_max_equal_fraction": {
+        "min": 0.0125,
+        "max": 0.2875
+      }
+    },
+    "validation/fusion": {
+      "mad": {
+        "min": 0.00013744324861204784,
+        "max": 0.00023891475404134687
+      },
+      "scale": {
+        "min": 0.00020377336039222212,
+        "max": 0.00035421501434170085
+      },
+      "rejection_bound": {
+        "min": 4.072029603492211e-06,
+        "max": 1.4470999489091974e-05
+      },
+      "unique_fraction": {
+        "min": 0.6261363636363636,
+        "max": 0.7840909090909091
+      },
+      "max_equal_fraction": {
+        "min": 0.010227272727272727,
+        "max": 0.03409090909090909
+      },
+      "alarm_max_equal_fraction": {
+        "min": 0.00909090909090909,
+        "max": 0.04090909090909091
+      }
+    },
+    "confirm/local": {
+      "mad": {
+        "min": 0.035690111054877335,
+        "max": 0.44278650085631976
+      },
+      "scale": {
+        "min": 0.052914158649961136,
+        "max": 0.6564752661695796
+      },
+      "rejection_bound": {
+        "min": 0.00018680637844129767,
+        "max": 0.0019110235073509102
+      },
+      "unique_fraction": {
+        "min": 0.6431818181818182,
+        "max": 0.9806818181818182
+      },
+      "max_equal_fraction": {
+        "min": 0.005681818181818182,
+        "max": 0.3215909090909091
+      },
+      "alarm_max_equal_fraction": {
+        "min": 0.0125,
+        "max": 0.31022727272727274
+      }
+    },
+    "confirm/fusion": {
+      "mad": {
+        "min": 0.00013641683908305617,
+        "max": 0.0002557141578710254
+      },
+      "scale": {
+        "min": 0.00020225160562453907,
+        "max": 0.0003791218104595822
+      },
+      "rejection_bound": {
+        "min": 4.049375307229244e-06,
+        "max": 2.4159882679955132e-05
+      },
+      "unique_fraction": {
+        "min": 0.38636363636363635,
+        "max": 0.825
+      },
+      "max_equal_fraction": {
+        "min": 0.010227272727272727,
+        "max": 0.06363636363636363
+      },
+      "alarm_max_equal_fraction": {
+        "min": 0.005681818181818182,
+        "max": 0.0375
+      }
+    }
+  },
+  "limitations": [
+    "Normal calibration has no anomaly-family split; branches are summarized by phase.",
+    "Frozen runner records total wall time and per-episode checks/cache hashes, but no individual call durations. No rerun or instrumentation change was made."
+  ],
+  "confirm_authorized": false
+}

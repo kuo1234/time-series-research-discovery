@@ -1,6 +1,6 @@
 # 連續逐點時頻融合：獨立研究入口
 
-> **Latest review (2026-10-26): RUNNER_PREFLIGHT_CONDITIONAL_PASS / NORMAL_ELIGIBILITY_NEXT / CONFIRM_NOT_AUTHORIZED.** Both integrity patches, 24 runner tests and V3 byte-only prepare delivered: [Runner preflight](P07_RUNNER_PREFLIGHT.md). Real normal forward remains NOT_EXECUTED; historical P0.6 TRANSFER_FAIL/REFRAME and safety failures are retained.
+> **2026-10-26: NORMAL_ELIGIBILITY_COMPLETE / CONFIRM_NOT_AUTHORIZED.** Authorized single normal-only run: 12+24 eligible, query_calls=0, no metrics, 80.074s. [Result and raw receipts](normal_eligibility_once_v3/RESULT.md). This is numerical eligibility only; historical P0.6 TRANSFER_FAIL/REFRAME remains unchanged.
 
 研究追蹤：[Issue #26](https://github.com/kuo1234/time-series-research-discovery/issues/26)。這份交付從 main 建立，無需合併 O1 的 Draft PR #21；[#20](https://github.com/kuo1234/time-series-research-discovery/issues/20) 僅為研究背景，其既有 STOP 保留。
 

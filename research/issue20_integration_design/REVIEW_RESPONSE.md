@@ -105,3 +105,8 @@ Status: RUNNER_PREFLIGHT_CONDITIONAL_PASS / NORMAL_ELIGIBILITY_NEXT / CONFIRM_NO
 - [V3 prepare receipt](preflight/p07_runner/v3/prepare_only/prepare_receipt.json): PREPARED_ONLY in 2.830s; all 13 source hashes match; model_unpickled=false, prediction_called=false, scientific_execution=false. V3 supersedes the V2 source identity for future handoff; earlier receipts remain historical evidence. Implementation commit: 1542e3d.
 
 These are integrity checks, not an observed generator defect or efficacy result. Protocol, generator, statistics, frozen model and previous verdicts remain unchanged. Engineering work for this review is complete. A separate approval record is still required for the proposed single normal-eligibility-only run (cumulative <=600s, <=4 threads). This review is not an approval file; no real forward, validation query, confirm, training or GPU run occurred. PR remains Draft; Issue26 remains open.
+
+
+## Review 5644118130: authorized normal-only result
+
+Single run at frozen f3272d4: **NORMAL_ELIGIBILITY_COMPLETE**, 12+24 normal episodes eligible, query_calls=0, no metrics. Wall80.073978s, cumulative budget remaining519.926022s, four threads. See [raw evidence and result](normal_eligibility_once_v3/RESULT.md), including scales/ties/hashes and the missing per-call timing limitation. Stopped immediately after normal calibration; CONFIRM_NOT_AUTHORIZED. No method efficacy claim or historical verdict change.
