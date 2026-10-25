@@ -1,0 +1,102 @@
+{
+  "seeds": [
+    202610250,
+    202610251,
+    202610252,
+    202610253,
+    202610254,
+    202610255,
+    202610256,
+    202610257,
+    202610258,
+    202610259,
+    202610260,
+    202610261
+  ],
+  "reference_seeds": [
+    202611000,
+    202611001,
+    202611002,
+    202611003,
+    202611004,
+    202611005,
+    202611006,
+    202611007,
+    202611008,
+    202611009,
+    202611010,
+    202611011
+  ],
+  "calibration_seeds": [
+    202612000,
+    202612001,
+    202612002,
+    202612003,
+    202612004,
+    202612005,
+    202612006,
+    202612007,
+    202612008,
+    202612009,
+    202612010,
+    202612011
+  ],
+  "widths": [
+    1,
+    17,
+    65
+  ],
+  "flank": 32,
+  "common_valid_centers": [
+    64,
+    959
+  ],
+  "bank_stride": 4,
+  "bank_max": 512,
+  "k_retrieve": 32,
+  "k_center": 3,
+  "length": 1024,
+  "families": [
+    "point",
+    "level",
+    "inversion",
+    "frequency",
+    "repeated",
+    "omission"
+  ],
+  "controls": [
+    "clean",
+    "regime",
+    "unseen_regime",
+    "drift"
+  ],
+  "descriptor_dimensions": {
+    "1": {
+      "context": 26,
+      "center": 3,
+      "time_only_context": 20,
+      "time_only_center": 3
+    },
+    "17": {
+      "context": 26,
+      "center": 13,
+      "time_only_context": 20,
+      "time_only_center": 10
+    },
+    "65": {
+      "context": 26,
+      "center": 13,
+      "time_only_context": 20,
+      "time_only_center": 10
+    }
+  },
+  "descriptor_definition": "up to8 equal-width bin means + mean/std per segment; center excludes flank features; nonDC rFFT power split into3 equal bins, log1p mean power included for segment width>=17; standardized by reference mean/std floor1e-6",
+  "offline_notes": "Uses future flanks and whole-sequence top1% ranks; no causal latency claim. Contextual omission is a synthetic periodic-suppression proxy, not a counterfactual event-semantic task.",
+  "split_sha256": {
+    "reference": "03c3fec85af6e1cac01cd785242a14c712edab237353e0a22eeedfce7956be4e",
+    "calibration": "ed5f74780b98a67848f09100be853533db86b998074b35a19f869bf774b8270c",
+    "test": "4797afccde9c3c932cf88805c2fc611ed23612b2d303e8bf1adccecb5d1b7183"
+  },
+  "source_sha256": "e312d3a7627e7b9e6eb90c7f9009101d3496a97d1f86a5b836696fd556cabe7b",
+  "note": "Synthetic mechanism prototype only; empirical tail p values do not have a finite-sample guarantee for serially dependent windows."
+}

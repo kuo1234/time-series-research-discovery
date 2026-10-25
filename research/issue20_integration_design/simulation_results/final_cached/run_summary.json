@@ -1,0 +1,25 @@
+{
+  "elapsed_seconds": 172.26063629996497,
+  "records": 1920,
+  "gate_summary": {
+    "integrated_lift_by_family": {
+      "level": 0.23604490385371532,
+      "inversion": 0.2291151685843288,
+      "frequency": 0.45595120537402617,
+      "repeated": 0.14924220206172795,
+      "omission": 0.3293952494664148
+    },
+    "integrated_lift_ge_005_count": 5,
+    "spike_ap_delta_vs_local": -0.6291013162100804,
+    "control_alarm_fraction_by_family": {
+      "clean": 0.027715773809523805,
+      "regime": 0.030598958333333332,
+      "unseen_regime": 0.8390997023809524,
+      "drift": 0.8954613095238098
+    },
+    "conditional_lift_vs_random_macro": 0.028990183066808874,
+    "conditional_lift_vs_global_macro": -0.00910273035861584,
+    "decision": "SIMULATION_REFRAME"
+  },
+  "source_sha256": "2a21335476af54997d22f4ab93e70cf89535a14333c116fbd78fdbf5f1c00a51"
+}

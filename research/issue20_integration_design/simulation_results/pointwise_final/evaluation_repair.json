@@ -1,0 +1,13 @@
+{
+  "status": "EVALUATION_REPAIRED_FROM_FROZEN_SCORES",
+  "original_execution_status": "TECH_FAILED",
+  "reason": "Anomaly-free control AP is unavailable; evaluator attempted mean(None). Preserve unavailable AP, do not replace with zero.",
+  "trained_source_sha256": "1355f627ee38f95a0d1daf3af273f0d0bc59892a030d5cc33898cc067cf29d50",
+  "evaluator_source_sha256": "562143dc1103f9d638902ed276b2b99a3d241f72d9b39ba02954aee1f9533c33",
+  "scores_sha256": "7055e95367525cf3d53eae549bbb723fd1875c53ae3a690ce8e29e5a35da4961",
+  "model_sha256": "68eb90baa63cf6473d761f070913c5fba92c97350292e9d30558ada040ef8483",
+  "metrics_sha256": "3dbb7bea2504a373daee8e6c65d3bc621784ca9b649d39cd41f5f427bae3d1a2",
+  "training_rerun": false,
+  "scoring_rerun": false,
+  "evaluation_seconds": 1.2789178000530228
+}

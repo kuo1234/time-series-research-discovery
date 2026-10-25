@@ -1,0 +1,16 @@
+{
+  "status": "COST_CAP_INCOMPLETE",
+  "started_local": "2026-10-25 11:18:39 +08:00",
+  "stopped_local": "2026-10-25 11:28:44 +08:00",
+  "elapsed_seconds": 605,
+  "wall_cap_seconds": 600,
+  "worker_pid": 15404,
+  "environment": {
+    "OMP_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "4"
+  },
+  "rows_emitted": false,
+  "efficacy_verdict": null,
+  "note": "Stopped at wall cap; no result rows serialized."
+}

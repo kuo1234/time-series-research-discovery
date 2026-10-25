@@ -1,0 +1,4 @@
+# Synthetic point arrays and fitted models are local inspectable artifacts.
+simulation_results/pointwise_final/*.pkl
+simulation_results/pointwise_final/*_scores.json
+simulation_results/pointwise_final/scores_and_labels.json

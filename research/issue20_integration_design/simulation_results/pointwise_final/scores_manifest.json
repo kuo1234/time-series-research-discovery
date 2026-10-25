@@ -1,0 +1,10 @@
+{
+  "phase": "scores_saved_before_metrics",
+  "model_sha256": "68eb90baa63cf6473d761f070913c5fba92c97350292e9d30558ada040ef8483",
+  "scores_sha256": "7055e95367525cf3d53eae549bbb723fd1875c53ae3a690ce8e29e5a35da4961",
+  "rows": 1620,
+  "train_rows": 71680,
+  "train_positive_rows": 691,
+  "calibration_rule": "per-seed normal calibration 99th percentile method=higher, strict score > threshold",
+  "elapsed_seconds": 250.15580119995866
+}

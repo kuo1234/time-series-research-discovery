@@ -1,0 +1,95 @@
+{
+  "phase": "scores_only",
+  "labels_read_for_metrics": false,
+  "scope": "synthetic-only; same-distribution transfer; no real-data or novelty claim",
+  "control_scope": "all four control families, including unseen_regime and drift, appear in training for every seed; test controls are new realizations with a new reference bank, not unseen mechanisms or OOD tests",
+  "train_seeds": [
+    310000,
+    310001,
+    310002,
+    310003,
+    310004,
+    310005,
+    310006,
+    310007,
+    310008,
+    310009,
+    310010,
+    310011,
+    310012,
+    310013,
+    310014,
+    310015
+  ],
+  "validation_seeds": [
+    320000,
+    320001,
+    320002,
+    320003,
+    320004,
+    320005
+  ],
+  "test_seeds": [
+    330000,
+    330001,
+    330002,
+    330003,
+    330004,
+    330005,
+    330006,
+    330007,
+    330008,
+    330009,
+    330010,
+    330011
+  ],
+  "families": [
+    "point",
+    "level",
+    "inversion",
+    "frequency",
+    "repeated",
+    "omission"
+  ],
+  "controls": [
+    "clean",
+    "regime",
+    "unseen_regime",
+    "drift"
+  ],
+  "feature_channels": [
+    "local",
+    "global_w1",
+    "global_w17",
+    "global_w65",
+    "conditional_w1",
+    "conditional_w17",
+    "conditional_w65"
+  ],
+  "feature_definition": "pointwise raw scores; standardize on independent normal calibration, floor std at 1e-6, signed log1p(abs(z)); no clipping",
+  "model_config": {
+    "max_iter": 100,
+    "max_leaf_nodes": 15,
+    "learning_rate": 0.1,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 20261025
+  },
+  "methods": [
+    "local_raw",
+    "global_union",
+    "conditional_union",
+    "continuous_max",
+    "local_conditional_union",
+    "local_only",
+    "local_global_head",
+    "local_conditional_head",
+    "full_head"
+  ],
+  "cpu_thread_limit": 4,
+  "balanced_point_class_sample_weights": true,
+  "source_sha256": "1355f627ee38f95a0d1daf3af273f0d0bc59892a030d5cc33898cc067cf29d50",
+  "frozen_simulate_sha256": "2a21335476af54997d22f4ab93e70cf89535a14333c116fbd78fdbf5f1c00a51",
+  "frozen_protocol_sha256": "583f8e83b61cad0eebad7160ea727bc957bf8a01ef8806a5a5790777d350bccd",
+  "validation_role": "diagnostic only; no model selection"
+}
