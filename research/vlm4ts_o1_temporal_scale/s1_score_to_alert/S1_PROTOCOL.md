@@ -1,6 +1,6 @@
 # S1 協定：短窗分數 → 穩定警示（CPU-only pilot）
 
-**狀態：`S1_SEALED`。** 依據 Reviewer 6393066665（`S1_CPU_PILOT_AUTHORIZED`）。本協定與 [s1_harness.py](s1_harness.py) 在執行前封存（commit 與 SHA 見 §8），之後只執行**一次**。
+**狀態：`S1_SEALED`（封存 47b269d），已執行一次，結果為 `S1_NO_NOVEL_METHOD`，見 [S1_RESULT.md](S1_RESULT.md)。** 依據 Reviewer 6393066665（`S1_CPU_PILOT_AUTHORIZED`）。本協定與 [s1_harness.py](s1_harness.py) 在執行前封存（commit 與 SHA 見 §8），之後只執行**一次**。
 
 - **範圍**：沒有模型 forward、下載、訓練或 VLM，不碰 A4 與新 NAB 子集，也不使用 G1 confirm80。
 - **讀取的資料**：只讀 kuo 上既有的 Phase R w240 分數、G1 全窗 w28 分數、P0 的真實 embedding cache（5 條）。不上傳原始資料、標籤、逐點分數或 checkpoint。
