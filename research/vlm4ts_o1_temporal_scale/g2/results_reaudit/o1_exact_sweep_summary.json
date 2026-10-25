@@ -3,6 +3,15 @@
  "validation_mismatches": [],
  "n_mismatch": 0,
  "event_vs_orion_mismatch_cases": 0,
+ "toy_strict_parity": {
+  "0.0": true,
+  "1.2816": true,
+  "-0.5": true,
+  "1.0": true
+ },
+ "toy_old_side_left_would_match": false,
+ "real_strict_parity_mismatches_at_z0_and_z0.1": 0,
+ "real_parity_examples": [],
  "results": {
   "A3_100/A/ewma": {
    "thresholds_evaluated_per_series_mean": 1674.0,

@@ -59,12 +59,17 @@
 
 ### A.6 精確閾值掃描（修正 1，依 Reviewer 6392766608）
 
-- **方法**：腳本 [g2/o1_reaudit_exact_sweep.py](g2/o1_reaudit_exact_sweep.py)，在 ace239c 提交後執行，amendment 1 為 078651c。
+- **方法**：腳本 [g2/o1_reaudit_exact_sweep.py](g2/o1_reaudit_exact_sweep.py)，在 ace239c 提交後執行，amendment 1 為 078651c，amendment 2 為 0d32203。
   - upstream 的全域閾值是 `s > mean(s) + z·std(s)`（s 為 EWMA 後分數，std 取 ddof=0）；任何 α 都對應到某個 z，而 z 可以是任意實數。
   - 對單一序列而言，偵測集合只會在 s 的相異值處改變。所以在每個相異值之間的中點各評估一次（加上低於最小值、等於最大值兩點），就涵蓋了任何 α 能產生的所有偵測集合。
   - pooled 的情況（所有序列共用一個 α），取各序列 z 斷點的聯集，在每個區段各評估一次。
   - 平均每條序列評估約 1,670–1,680 個閾值。
 - **驗證**：在三個 α 上，100 條序列 × 2 臂的 repo TP、論文公式 TP、FP、FN，與 upstream 函式的計數完全一致（0 筆不符）；event TP 與 Orion 的計數也一致（0 筆不符）。
+- **邊界修正（amendment 2，0d32203，依 6392875851）**：pooled 查表原本用 `searchsorted(side='left')`。判定規則是嚴格的 `s > τ`，當評估點恰好等於某個斷點時（例如手動加入的 z_min），應改用 `side='right'`。
+  - toy 測試 s=[0,1,2]、事件在 index 1：在 z=0 時，`right` 與直接套用 `s > μ+zσ` 的結果一致，舊的 `left` 則不一致。z=Φ⁻¹(0.9)、−0.5、1.0 皆一致。
+  - 真實資料：100 條 × 2 臂 × 有無 EWMA，在 z=0 與 z=Φ⁻¹(0.9) 兩點比較查表結果與直接計算，0 筆不符。
+  - sd=0 時直接停止（A3 上未發生）。
+  - **修正前後的極值完全一致**：108 個項目（子集 × 臂 × 後處理 × 閾值範圍 × 計數定義）的 pooled 與逐序列最大值都沒有變化，pooled 最大值出現的位置也相同。下表數值不變。
 - **結果**（A3 100 條；三種計數定義中取最高者；各子族內皆為精確最大值）：
 
 | 閾值範圍 | 後處理 | w240 pooled／逐序列 oracle | w28 pooled／逐序列 oracle |
@@ -211,3 +216,8 @@ FC 執行中「PL 的 M2 低於 coarse」，與 G1「w28 的 M2 高於 w240」**
    - `o1_reaudit_cpu.py` docstring 中「LABEL-ORACLE upper bounds」的用語，以本節為準。
 2. **修正 2：M2 歸因。** §C(i) 由「M2 主要由分數對應方式決定」改為「全窗多重覆蓋聚合與局部 sparse 插入的組合差異，座標對應只占一小部分」，§E 第 7 列同步修正。
 3. **GPU**：記錄 Reviewer 不授權 HEAD w28 pilot 的決定。
+
+**r2（2026-10-25，依 Reviewer 6392875851 `MINOR_EXACTNESS_FIX`）**：
+1. 精確掃描的平手邊界改為 `side='right'`，加入有鑑別力的 toy 測試與真實資料的嚴格比較 parity，並處理 sd=0（§A.6）。極值修正前後一致。
+2. `o1_reaudit_cpu.py` 的 docstring 改為「finite 43-alpha grid oracle maxima (not mathematical bounds)」。
+3. PR #21、Issue #20 的現況 banner 改為不含 commit hash 的寫法。README、PR、Issue 都沒有把 α ≤ 0.5 的結果寫成任意後處理的上界。
