@@ -14,7 +14,7 @@
 
 ## 範圍與重現
 
-本PR只含這個目錄與兩個新測試檔。程式依賴numpy、scipy、scikit-learn；執行環境版本保存在兩輪simulation_results的environment.json。兩個實作互相以同目錄路徑載入，無需O1的harness、模型或benchmark。
+本PR只含這個研究目錄與針對性測試檔，P0.6另補原件驗證／runner及回歸測試。程式依賴numpy、scipy、scikit-learn；執行環境版本保存在兩輪simulation_results的environment.json。兩個實作互相以同目錄路徑載入，無需O1的harness、模型或benchmark。
 
 從repo root驗證：
 
@@ -34,3 +34,5 @@ python -m pytest tests/test_issue20_pointwise_fusion.py tests/test_issue20_integ
 ## P0.6：原模型凍結 transfer
 
 請先讀[審查修正對照與原件取得程序](REVIEW_RESPONSE.md)、[封存協定](P06_PROTOCOL.md)。新的run_p06.py支援明確的model及空白輸出路徑，不需刪除原證據。原始模型未附於Git，需以verify_p05_artifacts.py核對可信原件；缺件會明確停止，不會重新訓練替代。先完成prepare-only，再執行一個有600秒上限的CPU transfer。Logistic／pairing的新增監督訓練為條件式下一階段，尚未執行。
+
+P0.6已完成：[結果](P06_RESULT.md)為 **TRANSFER_FAIL/REFRAME**；原head保有區段增量，但尖峰與正常警報安全未過關。未做Stage B Logistic/pairing新增訓練，未重訓救分。P0.5的EXPLORATORY_POINTWISE_SIGNAL與ALL_CONTROL_SAFETY=false保留為歷史獨立結果。

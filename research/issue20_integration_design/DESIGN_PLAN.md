@@ -128,3 +128,9 @@ P2預算提案：kuo GB10單卡<=2 GPU-hours、<=3個預先固定training seeds�
 ## P0.6 review response (2026-10-25)
 
 The conditional review is tracked in [REVIEW_RESPONSE.md](REVIEW_RESPONSE.md), with finding/code/repair/test/remaining-limit mappings. The [sealed P06 protocol](P06_PROTOCOL.md) replaces the broad future-sweep suggestion with one frozen-head transfer: random event locations/lengths/severity and normal-period/noise/dwell combinations; separate scaling and alarm calibration; per-family normal-point FPR, event recall/precision and flank-contamination diagnostics. Original P0.5 verdicts remain unchanged. No new training/GPU or real-data work is included in this phase.
+
+### P0.6 實際結果（更新，非新提案）
+
+已依審查先封存與推送協定／source，再以完全frozen原head進行一個125.38秒CPU transfer。結果 **TRANSFER_FAIL/REFRAME**：區段有用增量保留（full AP .59917 vs max .46407、同監督local+global .45705），但尖峰AP相對local下降.16801，且control／normal-point safety失敗。詳見[P06_RESULT.md](P06_RESULT.md)及[review response](REVIEW_RESPONSE.md)。
+
+依封存停止條件，本階段停在結果交付；不啟動Logistic/pairing新增訓練、memory更新、GPU、視覺分支或真實資料pilot。不改寫P0.5與首輪結果；任何後續針對point localization或normal-support的新方案需另封存假設、對照與成本。

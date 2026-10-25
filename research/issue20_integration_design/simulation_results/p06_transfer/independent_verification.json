@@ -1,0 +1,37 @@
+{
+  "verifier": "p06_review independent tester",
+  "frozen_commit": "5c04e04638bdc9f79dd2f44719b1b61ad7112a85",
+  "execution": "COMPLETED",
+  "wall_seconds": 125.37919545173645,
+  "rows": 1080,
+  "episodes": 12,
+  "npz_hashes_verified": 12,
+  "npz_arrays_match_json_exactly": true,
+  "model_sha256": "68eb90baa63cf6473d761f070913c5fba92c97350292e9d30558ada040ef8483",
+  "source_sha256": "479393f0095a8e9e9076733cc686a7a1aefde7520df8feb2ed102d3d1d2a525b",
+  "protocol_sha256": "9c03823a1fe5eabe4202fe0ada5416ed43b12cfb5914495d3f69adea2519287d",
+  "all_model_source_protocol_hashes_match": true,
+  "max_metric_difference": 0.0,
+  "metrics_independently_recomputed": ["AP", "event_recall", "event_precision_one_to_one", "point_precision", "normal_FPR", "anomaly_point_recall", "alarm_fraction", "nearest_event_distance", "top1pct_event_localization"],
+  "full_interval_ap": 0.5991683625172443,
+  "continuous_max_interval_ap": 0.4640732386783522,
+  "full_minus_local_global_interval_ap": 0.142118241995136,
+  "spike_ap_delta_vs_local": -0.16801136602756322,
+  "paired_seed_bootstrap": {
+    "replicates": 2000,
+    "full_minus_continuous_max_ci95": [0.05543500166339255, 0.21806822807824963],
+    "full_minus_local_global_ci95": [0.08629561976114469, 0.2031332015278197]
+  },
+  "gates": {
+    "USEFUL_INCREMENT": true,
+    "POINT_RETENTION": false,
+    "ALL_CONTROL_SAFETY": false,
+    "NORMAL_POINT_SAFETY": false,
+    "EVENT_UTILITY": true,
+    "decision": "TRANSFER_FAIL/REFRAME"
+  },
+  "oracle_rows": 2304,
+  "oracle_center_preservation": "Runtime assertions executed for every pair; static source verifies the unchanged center descriptor and bank. No independent model prediction was rerun by verifier.",
+  "stage_B_executed": false,
+  "limits": "Synthetic cross-generator transfer only; no real-data efficacy, novelty or general alarm guarantee. Verification checks recorded artifacts and calculations, not every possible external data access."
+}

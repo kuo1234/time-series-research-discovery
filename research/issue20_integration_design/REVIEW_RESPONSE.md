@@ -48,3 +48,13 @@ Prepare-only: <=60 seconds, hash/generator/environment checks, no model deserial
 5. Update this response and design with actual test/run evidence. Keep PR Draft and Issue26 open.
 
 At this revision, the protocol is sealed and original assets verified; no P0.6 efficacy result has been read. The final execution/result status will be added after the bounded run, preserving any technical failures.
+
+## 實際執行與驗證（審查修訂後）
+
+封存協定4ee9e2e與實作5c04e04已推送並讀回remote SHA後執行。28項針對性tests通過。原件驗證、prepare-only與單次CPU frozen-transfer皆完成，後者125.38秒，四head與模型SHA不變。
+
+**P0.6結果：TRANSFER_FAIL/REFRAME。** 區段macro AP full .59917 vs continuous max .46407（+.13510），同監督local+global .45705（full+.14212）。但spike AP比raw local低.16801，四control及含異常序列的正常點安全未全過。完整逐家族AP、固定預算event recall／point precision／normal FPR、定位與matched flank診斷見[P06_RESULT.md](P06_RESULT.md)。
+
+獨立tester重算1,080組score metrics與12份float64 NPZ、model/source/protocol hashes及paired-episode bootstrap，全部一致；oracle-only共2,304對、每對center-preservation assertion通過，沒有進入formal gates。獨立收據見[verification](simulation_results/p06_transfer/independent_verification.json)。
+
+**Stage B不啟動。** 同七維Logistic與pairing訓練已在協定列為條件階段，但本輪未滿足TRANSFER_RETAINED，故尚未完成這兩個新增監督對照，也不以新訓練替代失敗的frozen transfer。這是明確剩餘工作／停止邊界，不標成研究問題已全部解決。PR仍Draft、Issue26仍open。
