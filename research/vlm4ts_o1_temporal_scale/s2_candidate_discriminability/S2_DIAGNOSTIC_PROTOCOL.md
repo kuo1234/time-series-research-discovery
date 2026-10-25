@@ -1,6 +1,6 @@
 # S2 診斷協定：候選層級的可區分性（CPU-only，score-only）
 
-**狀態：`S2_SEALED`。** 依據 Reviewer 6393386729 的 `S2_CANDIDATE_DISCRIMINABILITY_CPU`（只授權文件與一次有界的 score-only CPU 診斷）。本協定與 [s2_harness.py](s2_harness.py) 在執行前封存（§7），之後只執行**一次**。
+**狀態：`S2_SEALED`（封存 19055d1），已執行一次，結果為 `S2_NOT_IDENTIFIABLE_STOP`，見 [S2_RESULT.md](S2_RESULT.md)。** 依據 Reviewer 6393386729 的 `S2_CANDIDATE_DISCRIMINABILITY_CPU`（只授權文件與一次有界的 score-only CPU 診斷）。本協定與 [s2_harness.py](s2_harness.py) 在執行前封存（§7），之後只執行**一次**。
 
 - **範圍**：沒有模型 forward、訓練、GPU 或 VLM，不碰 A4 與新 NAB 子集，也不使用 G1 confirm80。
 - **讀取的資料**：只讀既有分數與 P0 的 sparse cache（5 條）。
