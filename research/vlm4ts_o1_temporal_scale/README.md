@@ -1,5 +1,7 @@
 # VLM4TS 可優化點審查：避開 MLLM4TS 重疊的單一機制候選
 
+> **2026-10-25 H3 驗收／H4 設計（最新）**：[Reviewer 6398013547](https://github.com/kuo1234/time-series-research-discovery/issues/20#issuecomment-6398013547) 接受 `9351c07` 的具體 1% empirical-null STOP，O1 繼續。新增 [H4_PROPOSAL.md](h4/H4_PROPOSAL.md)：同預算多視角／重疊定位的靜態設計，目前 `H4_MECHANISM_DESIGN_RESEARCHABLE / H4_LOW_NOVELTY`，待審查。此次沒有 CPU quality scoring、forward 或新資料存取；任何未來 pilot 須先另 push 獨立協定 commit，再另案授權執行。以下既有方法 STOP 與負結果保留。
+
 > **2026-10-25 H3／H-Y1 設計調查**：[獨立設計筆記](h3/O1_H3_DESIGN_NOTE.md)。kuo 上既存 artifact／窗口幾何盤點已完成（零新分數、零 forward）；目前 m12／≤2× 的逐序列窗口經驗尾校準版本為 `H3_DESIGN_STOP`，selection-matched null 尚未成立。此判定不否定所有 H3／interval 方法，也不撤銷下方歷史結果；沒有執行品質 pilot。
 
 > **現況（2026-10-25，本段優先於下方所有狀態敘述）**：
