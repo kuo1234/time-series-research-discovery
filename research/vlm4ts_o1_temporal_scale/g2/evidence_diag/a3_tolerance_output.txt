@@ -1,0 +1,8 @@
+A3 event AUC with tolerance k (event span [p-k,p+k] vs non-event segments of equal length; segment max vs span max)
+    events  A_mean  B_mean  B_gt_A  B_lt_A  A_ge_0.99  B_ge_0.99
+k
+0    939.0  0.8495  0.9810   861.0    69.0     0.1289     0.5421
+7    939.0  0.8789  0.9738   728.0    80.0     0.2929     0.7572
+15   939.0  0.8886  0.9622   571.0   111.0     0.4611     0.7721
+30   939.0  0.9020  0.9517   299.0   120.0     0.6763     0.7934
+60   895.0  0.9199  0.9533   147.0    82.0     0.8089     0.8782
