@@ -225,3 +225,62 @@ def test_consumed_normal_receipt_cannot_be_retried_after_query_failure(tmp_path)
         pipe.execute_once(tmp_path/"second",None,None,auth,backend=backend,mock=True)
     assert backend.query_calls==1
     assert not (tmp_path/"second"/"metrics.json").exists()
+
+
+def test_same_event_count_shifted_label_is_rejected_with_failure_receipt(tmp_path):
+    pipe=load("p07_pipeline_shifted_labels",ROOT/"p07_pipeline.py")
+    normal_dir=tmp_path/"normal"; normal_dir.mkdir()
+    pipe.normal_eligibility(normal_dir,None,None,mock=True)
+    receipt=normal_dir/"mock_normal_receipt.json"
+    class Shifted:
+        query_calls=0
+        def __init__(self): self.delegate=pipe._backend(False,None)
+        def query(self,spec,cache,context):
+            self.query_calls+=1; data=self.delegate.query(spec,cache,context)
+            data["point"]["labels"]=np.roll(data["point"]["labels"],1)
+            return data
+    backend=Shifted(); out=tmp_path/"shifted"
+    auth={"normal_receipt_path":str(receipt),"normal_receipt_sha256":pipe.sha(receipt)}
+    with pytest.raises(pipe.StageFailure,match="positions mismatch"):
+        pipe.execute_once(out,None,None,auth,backend=backend,mock=True)
+    failure=json.loads((out/"execution_failure.json").read_text())
+    assert failure["status"]=="TECH_INCOMPLETE" and failure["metrics_written"] is False
+    assert failure["partial_episode_files"]==[]
+    assert backend.query_calls==1
+    assert not (out/"metrics.json").exists() and not (out/"scores_manifest.json").exists()
+
+
+@pytest.mark.parametrize("phase",["validation","confirm"])
+@pytest.mark.parametrize("tamper",["period","severity"])
+def test_execute_rejects_rewritten_normal_receipt_generator_spec_before_backend(tmp_path,monkeypatch,tamper,phase):
+    pipe=load("p07_pipeline_spec_tamper_"+tamper,ROOT/"p07_pipeline.py")
+    normal_dir=tmp_path/"normal"; normal_dir.mkdir()
+    pipe.normal_eligibility(normal_dir,None,None,mock=True)
+    receipt=normal_dir/"mock_normal_receipt.json"
+    payload=json.loads(receipt.read_text())
+    row=next(x for x in payload["checks"] if x["phase"]==phase)
+    if tamper=="period": row["generator_spec"]["period"]=999
+    else: row["generator_spec"]["point_severity_band"]=[2.,9.]
+    receipt.write_text(json.dumps(payload))
+    auth={"normal_receipt_path":str(receipt),"normal_receipt_sha256":pipe.sha(receipt)}
+    monkeypatch.setattr(pipe,"_backend",lambda *_:pytest.fail("backend constructed before generator spec verification"))
+    out=tmp_path/"rejected"
+    with pytest.raises(ValueError,match="generator spec mismatch"):
+        pipe.execute_once(out,None,None,auth,mock=True)
+    assert not (normal_dir/"execute_once_claim.json").exists()
+    assert not (out/"execution_failure.json").exists()
+
+
+def test_execute_rejects_unknown_phase_before_backend(tmp_path,monkeypatch):
+    pipe=load("p07_pipeline_unknown_phase",ROOT/"p07_pipeline.py")
+    normal_dir=tmp_path/"normal"
+    pipe.normal_eligibility(normal_dir,None,None,mock=True)
+    receipt=normal_dir/"mock_normal_receipt.json"
+    payload=json.loads(receipt.read_text())
+    payload["checks"].append(dict(payload["checks"][0],phase="unknown"))
+    receipt.write_text(json.dumps(payload))
+    auth={"normal_receipt_path":str(receipt),"normal_receipt_sha256":pipe.sha(receipt)}
+    monkeypatch.setattr(pipe,"_backend",lambda *_:pytest.fail("backend constructed before phase verification"))
+    with pytest.raises(ValueError,match="phase/row count mismatch"):
+        pipe.execute_once(tmp_path/"rejected",None,None,auth,mock=True)
+    assert not (normal_dir/"execute_once_claim.json").exists()

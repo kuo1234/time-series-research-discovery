@@ -1,0 +1,25 @@
+{
+  "schema": "p07.launcher.v1",
+  "stage": "prepare-only",
+  "status": "PREPARED_ONLY",
+  "started_unix": 1792944911.6618438,
+  "finished_unix": 1792944914.492318,
+  "wall_seconds": 2.830474376678467,
+  "cap_seconds": 60,
+  "threads": 4,
+  "command": [
+    "C:\\Python314\\python.exe",
+    "C:\\Users\\kuo\\.codex\\worktrees\\pointwise-integration-pr\\time-series-research-discovery\\research\\issue20_integration_design\\run_p07.py",
+    "--_worker",
+    "--stage",
+    "prepare-only",
+    "--out",
+    "C:\\Users\\kuo\\.codex\\worktrees\\pointwise-integration-pr\\time-series-research-discovery\\research\\issue20_integration_design\\preflight\\p07_runner\\v3\\prepare_only",
+    "--model",
+    "C:\\Users\\kuo\\.codex\\worktrees\\issue20-new-mechanism\\time-series-research-discovery\\research\\issue20_integration_design\\simulation_results\\pointwise_final\\heads.pkl",
+    "--source-seal",
+    "C:\\Users\\kuo\\.codex\\worktrees\\pointwise-integration-pr\\time-series-research-discovery\\research\\issue20_integration_design\\P07_IMPLEMENTATION_SOURCE_MANIFEST.json"
+  ],
+  "source_seal_sha256": "279dcd61ed2cfc0328a2a4ec578a863d8d6d853ea348f6aae77aa1ab709f02ff",
+  "model_sha256": "68eb90baa63cf6473d761f070913c5fba92c97350292e9d30558ada040ef8483"
+}

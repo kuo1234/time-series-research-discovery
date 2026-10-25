@@ -197,8 +197,21 @@ def _jsonable(v):
 
 def _plans(mock=False):
     if mock:
-        return ([{"seed":s,"stratum":i} for i,s in enumerate(range(910000,910012))],
-                [{"seed":s,"stratum":i%12} for i,s in enumerate(range(900000,900024))])
+        def descriptors(split, seeds):
+            result=[]
+            for i,seed in enumerate(seeds):
+                stratum=i if split=="validation" else i%12
+                replica=i//12 if split=="confirm" else 0
+                periods=(20,40,80) if split=="validation" else (24,48,96)
+                noises=(.10,.20) if split=="validation" else (.08,.25)
+                result.append({"split":split,"index":i,"stratum":stratum,"seed":seed,
+                    "period":periods[stratum%3],"noise_sigma":noises[(stratum//3)%2],
+                    "point_severity_band":((3.,5.5),(5.5,8.))[(stratum//6)%2],
+                    "replica":replica,"dwell":((128,256)[stratum%2] if split=="validation" else (96,192)[replica%2]),
+                    "point_sign":(-1)**(stratum+replica)})
+            return result
+        return (descriptors("validation",range(910000,910012)),
+                descriptors("confirm",range(900000,900024)))
     import importlib.util
     sp=importlib.util.spec_from_file_location("p07_plan",GENERATOR); g=importlib.util.module_from_spec(sp); sp.loader.exec_module(g)
     return list(g.plan("validation")),list(g.plan("confirm"))
@@ -289,10 +302,33 @@ def _collect_query_impl(generated,families):
         if labels.shape!=(880,) or labels.dtype.kind not in "biuf" or not np.isfinite(labels).all() or not np.isin(labels,(0,1)).all():
             raise QueryValidationFailure("TECH_INCOMPLETE",f"query labels malformed for {family}")
         labels=labels.astype(np.uint8)
-        spans=item.get("metadata",{}).get("event_spans") if isinstance(item.get("metadata",{}),dict) else None
-        if spans is not None:
-            edge=np.diff(np.r_[0,labels,0].astype(int)); event_count=int(np.sum(edge==1))
-            if event_count!=len(spans): raise QueryValidationFailure("TECH_INCOMPLETE",f"label/event count mismatch for {family}")
+        metadata=item.get("metadata")
+        if not isinstance(metadata,dict) or metadata.get("family")!=family:
+            raise QueryValidationFailure("TECH_INCOMPLETE",f"query metadata family mismatch for {family}")
+        spans=metadata.get("event_spans")
+        if not isinstance(spans,(list,tuple)):
+            raise QueryValidationFailure("TECH_INCOMPLETE",f"query event spans malformed or missing for {family}")
+        normalized=[]
+        for span in spans:
+            if not isinstance(span,(list,tuple)) or len(span)!=2 or any(type(x) is not int for x in span):
+                raise QueryValidationFailure("TECH_INCOMPLETE",f"query event spans malformed for {family}")
+            lo,hi=span
+            if not (128<=lo<hi<=896): raise QueryValidationFailure("TECH_INCOMPLETE",f"query event span bounds invalid for {family}")
+            normalized.append((lo,hi))
+        if normalized!=sorted(normalized) or any(a[1]+32>b[0] for a,b in zip(normalized,normalized[1:])):
+            raise QueryValidationFailure("TECH_INCOMPLETE",f"query event spans overlap or violate gap for {family}")
+        controls={"clean","regime","unseen_regime","drift"}
+        if family in controls:
+            if normalized or np.any(labels): raise QueryValidationFailure("TECH_INCOMPLETE",f"control labels/spans must be empty for {family}")
+        else:
+            if family=="point": valid=len(normalized)==1 and normalized[0][1]-normalized[0][0]==1
+            elif family=="repeated": valid=len(normalized)==3 and all(16<=hi-lo<=48 for lo,hi in normalized)
+            else: valid=len(normalized)==1 and 16<=normalized[0][1]-normalized[0][0]<=96
+            if not valid: raise QueryValidationFailure("TECH_INCOMPLETE",f"query event span structure invalid for {family}")
+        expected=np.zeros(1024,dtype=np.uint8)
+        for lo,hi in normalized: expected[lo:hi]=1
+        if not np.array_equal(labels,expected[72:952]):
+            raise QueryValidationFailure("TECH_INCOMPLETE",f"label/event positions mismatch for {family}")
         for op in ALL_OPERATORS:
             try: score=np.asarray(item["scores"][op],dtype=np.float64)
             except Exception as e: raise QueryValidationFailure("TECH_INCOMPLETE",f"query score malformed for {family}/{op}") from e
@@ -320,11 +356,19 @@ def execute_once(out,model,source_seal,auth,backend=None,mock=False):
     if normal.get("status")!="NORMAL_ELIGIBILITY_COMPLETE" or normal.get("complete_confirm_24") is not True: raise ValueError("normal eligibility is incomplete")
     if bool(normal.get("mock_only")) != bool(mock): raise ValueError("mock/real receipt scope mismatch")
     if normal.get("source_seal_sha256")!=(sha(source_seal) if source_seal else None) or normal.get("model_sha256")!=(sha(model) if model else None) or normal.get("runtime")!=_runtime(): raise ValueError("normal receipt identity mismatch")
-    _,expected_confirm=_plans(mock)
-    validation_rows=[x for x in normal["checks"] if x["phase"]=="validation"]
-    if len(validation_rows)!=12 or {int(x["seed"]) for x in validation_rows}!={int(x["seed"]) for x in _plans(mock)[0]}: raise ValueError("validation receipt seed set mismatch")
+    expected_validation,expected_confirm=_plans(mock)
+    expected_by_phase={"validation":{int(x["seed"]):_jsonable(x) for x in expected_validation},
+                       "confirm":{int(x["seed"]):_jsonable(x) for x in expected_confirm}}
+    checks=normal.get("checks")
+    if not isinstance(checks,list) or len(checks)!=36 or any(not isinstance(x,dict) or x.get("phase") not in {"validation","confirm"} for x in checks):
+        raise ValueError("normal receipt phase/row count mismatch")
+    validation_rows=[x for x in checks if x["phase"]=="validation"]
     confirm_rows=[x for x in normal["checks"] if x["phase"]=="confirm"]
-    if {int(x["seed"]) for x in confirm_rows}!={int(x["seed"]) for x in expected_confirm} or len(confirm_rows)!=24: raise ValueError("confirm receipt seed set mismatch")
+    for phase,rows,count in (("validation",validation_rows,12),("confirm",confirm_rows,24)):
+        if len(rows)!=count or {int(x["seed"]) for x in rows}!=set(expected_by_phase[phase]):
+            raise ValueError(f"{phase} receipt seed set mismatch")
+        if any(x.get("generator_spec")!=expected_by_phase[phase].get(int(x["seed"])) for x in rows):
+            raise ValueError(f"{phase} receipt generator spec mismatch")
     verified_cache={}
     for row in normal["checks"]:
         if row.get("status")!="ELIGIBLE": raise ValueError("normal receipt contains ineligible calibration")

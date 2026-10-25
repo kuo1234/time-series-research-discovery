@@ -102,11 +102,13 @@ class MockBackend:
                     labels[a:b] = 1; l[a+8:b+8] += .2; f[a+8:b+8] += .4
             output = contract.score_operators(l,f,context)
             output['scores'].update(dict(zip(AUXILIARY, [l[8:-8],f[8:-8],np.maximum(l[8:-8],f[8:-8])])))
+            edges=np.diff(np.r_[0,labels,0].astype(int))
+            event_spans=[(int(a+72),int(b+72)) for a,b in zip(np.flatnonzero(edges==1),np.flatnonzero(edges==-1))]
             result[family] = {'scores':output['scores'], 'labels':labels,
                 'D':output['D'], 'w':output['w'],
                 'normalization_audit':_audit(l,f,context),
                 'metadata':{'mode':'MOCK_ONLY','fake_episode_id':int(spec['seed']),
-                            'handmade_numeric_fixture':True}}
+                            'handmade_numeric_fixture':True,'family':family,'event_spans':event_spans}}
         return result
 
 
@@ -192,7 +194,7 @@ class FrozenP06Backend:
                 'normalization_audit':_audit(raw[:,0],f,context),
                 'metadata':{'parameters':episode['parameters'],
                     'parameters_sha256':hashlib.sha256(json.dumps(episode['parameters'],sort_keys=True,separators=(',',':')).encode()).hexdigest(),
-                    'event_spans':item['event_spans'],
+                    'event_spans':item['event_spans'],'family':family,
                     'stream_sha256':hashlib.sha256(values.tobytes()).hexdigest(),
                     'generator_spec':spec,'scientific_scope':'held-out artificial realizations only'}}
         return result
