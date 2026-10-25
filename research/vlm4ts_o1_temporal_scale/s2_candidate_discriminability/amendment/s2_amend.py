@@ -16,7 +16,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np, pandas as pd
 
 HERE = pathlib.Path(__file__).resolve().parent
-spec = importlib.util.spec_from_file_location("h", HERE / "s2_harness.py"); h = importlib.util.module_from_spec(spec); spec.loader.exec_module(h)
+sys.path.insert(0, str(HERE)); import s2_harness as h  # importable module name so ProcessPool can pickle h.one (amendment 1)
 K, NSUB, FEATS, NPERM, NRAND = h.K, h.NSUB, h.FEATS, h.NPERM, h.NRAND
 
 def best_masks(rs, lam):

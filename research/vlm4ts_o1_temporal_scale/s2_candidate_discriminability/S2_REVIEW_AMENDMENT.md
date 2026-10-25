@@ -31,3 +31,7 @@
 - **R3**：p 值修正不可能改變判定。五個特徵在「A3 與 NAB 規則 − 隨機都 ≥ 0.02」這一條都已失敗（agree NAB −0.083、fcon NAB +0.003、ccon A3 +0.002、extent A3 −0.061、shift NAB −0.039），且這些數值與置換 p 無關。修正後的 p 只作為報告用的關聯強度。
 - **R4**：S2 原判定 `S2_NOT_IDENTIFIABLE_STOP` 保留為歷史紀錄；可接受的陳述上限是「五個 tested label-blind median rules 失敗並停止」，不是「選擇性細看不可能」。
 - 不授權、也不使用：GPU、VLM forward、A4、未讀 NAB、新特徵、S2 方法重跑。
+
+### A.4 腳本修訂 1（執行失敗後、無任何輸出）
+
+第一次執行（c44748f 版腳本）在建立 process pool 時即失敗：以 `spec_from_file_location("h", …)` 載入的模組無法被 pickle（`Can't pickle <function one>: import of module 'h' failed`）。失敗發生在任何工作開始之前，沒有產生任何數字。修訂只把載入方式改成 `import s2_harness as h`，計算內容、判讀規則與對等檢查不變。
