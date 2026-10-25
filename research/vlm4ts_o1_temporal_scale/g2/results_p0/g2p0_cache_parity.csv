@@ -1,0 +1,6 @@
+series,encodes_cum,shape_ok,finite,max_abs_vs_G1,pass
+A3Benchmark-TS2,237,True,True,6.909195331139539e-08,True
+A3Benchmark-TS4,474,True,True,1.0788313037357611e-07,True
+A3Benchmark-TS5,711,True,True,8.736917354174034e-08,True
+A3Benchmark-TS13,948,True,True,1.2566294269045208e-07,True
+A3Benchmark-TS23,1185,True,True,8.713051964648333e-08,True
