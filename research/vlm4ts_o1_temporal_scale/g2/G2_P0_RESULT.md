@@ -66,3 +66,10 @@ FAITHFUL 只作診斷，不進判定（協定 §3）。
   - 評估：point AUPRC（raw 與 EWMA）加 Orion unweighted 計數。
   - 必須包含 NAB 長事件的傷害防護（refine gating）。
 - 若 Reviewer 認為 hybrid 本身的新穎性不足，P0 的「memory 可壓縮約 20 倍而無損、污染無影響」仍可作為評估與機制面的實證貢獻。
+
+## 勘誤（2026-10-25，依 Reviewer 6392013821）
+
+- §5「memory 可壓縮約 20 倍而無損」改為：「在這 5 條 A3 上，m=12 的 sparse reference 與 full reference 的局部 hybrid 效果接近」。
+- 247 對 22 是**未共享兩次 forward** 的概念性計數。若 F 也使用同一份 embedding cache，它的唯一細編碼下界是 237。
+- 以 cache 對 cache 公平比較，A3 上 UX12 cascade 為 1.88×（不是 1.44×），m=25 為 2.40×。詳見 [G2_P1_DECISION.md](G2_P1_DECISION.md) §3。
+- 本勘誤不影響 P0 的 gain 數值或判定。
