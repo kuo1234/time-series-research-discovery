@@ -93,3 +93,15 @@ At this revision, the protocol is sealed and original assets verified; no P0.6 e
 | P1 total budget | normal＋execute共用授權<=600秒／4threads，execute扣除normal parent耗時；內部worker也受watchdog；錯誤/timeout保留狀態 | mock/byte prepare使用60秒cap且完成，實際scientific600秒可行性仍未測；未製作有效science approval |
 
 實作commits537ab5e／901873f與[最終V2收據](P07_RUNNER_PREFLIGHT.md)已交付。Root59項fixture/mock通過，獨立source檢查及preflight artifacts13個SHA／scope／runtime核對一致。Prepare-only只讀模型bytes做hash；normal-eligibility不是本輪的「無推論preflight」，它需要另行科學授權。本次未訓練、VLM、GPU、validation/confirm或新科學成績，Stage B未恢復。請按第四輪要求作一次runner驗收，再決定是否授權受限科學執行；PR仍Draft、Issue26 open。
+
+
+## Review 5643522721: V3 integrity patches (2026-10-26)
+
+Status: RUNNER_PREFLIGHT_CONDITIONAL_PASS / NORMAL_ELIGIBILITY_NEXT / CONFIRM_NOT_AUTHORIZED.
+
+- Reconstruct the full 880-bit label mask from validated global half-open event spans and compare every bit over [72,952). Family, coordinate, overlap, count and length checks precede metrics. A one-position shift with the same event count is rejected with TECH_INCOMPLETE and no metrics.
+- Check all 12 validation and 24 confirm generator specifications against the frozen phase/seed plan before backend construction or query. Reject unknown phases and non-36-row receipts. Period/severity tampering is tested independently for each phase after rewriting the receipt and its authorization hash.
+- Targeted runner suite: **24 passed in 18.76s**. Independent final source review: no blocking findings. Historical V2 59-test result is retained; this round did not repeat the full suite or CLI mock runs.
+- [V3 prepare receipt](preflight/p07_runner/v3/prepare_only/prepare_receipt.json): PREPARED_ONLY in 2.830s; all 13 source hashes match; model_unpickled=false, prediction_called=false, scientific_execution=false. V3 supersedes the V2 source identity for future handoff; earlier receipts remain historical evidence. Implementation commit: 1542e3d.
+
+These are integrity checks, not an observed generator defect or efficacy result. Protocol, generator, statistics, frozen model and previous verdicts remain unchanged. Engineering work for this review is complete. A separate approval record is still required for the proposed single normal-eligibility-only run (cumulative <=600s, <=4 threads). This review is not an approval file; no real forward, validation query, confirm, training or GPU run occurred. PR remains Draft; Issue26 remains open.

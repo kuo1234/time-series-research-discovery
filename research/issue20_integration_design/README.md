@@ -1,6 +1,6 @@
 # 連續逐點時頻融合：獨立研究入口
 
-> **最新審查狀態（2026-10-25）：IMPLEMENTATION_GO / RUNNER_PREFLIGHT_DELIVERED / SCIENTIFIC_EXECUTION_NOT_AUTHORIZED。** P0.6仍為TRANSFER_FAIL/REFRAME。已提交[P07設計決策](P07_DESIGN_DECISION.md)，補上3/691尖峰正例的監督不平衡、三個競爭假說與共享警報預算；本次未執行新實驗。
+> **Latest review (2026-10-26): RUNNER_PREFLIGHT_CONDITIONAL_PASS / NORMAL_ELIGIBILITY_NEXT / CONFIRM_NOT_AUTHORIZED.** Both integrity patches, 24 runner tests and V3 byte-only prepare delivered: [Runner preflight](P07_RUNNER_PREFLIGHT.md). Real normal forward remains NOT_EXECUTED; historical P0.6 TRANSFER_FAIL/REFRAME and safety failures are retained.
 
 研究追蹤：[Issue #26](https://github.com/kuo1234/time-series-research-discovery/issues/26)。這份交付從 main 建立，無需合併 O1 的 Draft PR #21；[#20](https://github.com/kuo1234/time-series-research-discovery/issues/20) 僅為研究背景，其既有 STOP 保留。
 

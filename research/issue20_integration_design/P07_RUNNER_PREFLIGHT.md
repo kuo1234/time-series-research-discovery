@@ -70,3 +70,15 @@ The normal receipt is claimed with an O_EXCL file before backend/query access. T
 The generator's public fixture-only function remains unchanged. The future reviewed backend's private generator-core call is an explicit activation point reachable through the official scientific CLI only after approval/source and all-normal receipt checks. The code is not a sandbox against importing internal functions. Scientific execution still needs the reviewer's separate decision.
 
 These checks establish implementation behavior only, never P07 efficacy. Actual real-model normal-eligibility and600-second feasibility remain **NOT_EXECUTED**. Historical P0.6/P0.5 and stopped Stage B remain unchanged; PR stays Draft, Issue26 open.
+
+
+## Review 5643522721: V3 integrity patches (2026-10-26)
+
+Status: RUNNER_PREFLIGHT_CONDITIONAL_PASS / NORMAL_ELIGIBILITY_NEXT / CONFIRM_NOT_AUTHORIZED.
+
+- Reconstruct the full 880-bit label mask from validated global half-open event spans and compare every bit over [72,952). Family, coordinate, overlap, count and length checks precede metrics. A one-position shift with the same event count is rejected with TECH_INCOMPLETE and no metrics.
+- Check all 12 validation and 24 confirm generator specifications against the frozen phase/seed plan before backend construction or query. Reject unknown phases and non-36-row receipts. Period/severity tampering is tested independently for each phase after rewriting the receipt and its authorization hash.
+- Targeted runner suite: **24 passed in 18.76s**. Independent final source review: no blocking findings. Historical V2 59-test result is retained; this round did not repeat the full suite or CLI mock runs.
+- [V3 prepare receipt](preflight/p07_runner/v3/prepare_only/prepare_receipt.json): PREPARED_ONLY in 2.830s; all 13 source hashes match; model_unpickled=false, prediction_called=false, scientific_execution=false. V3 supersedes the V2 source identity for future handoff; earlier receipts remain historical evidence. Implementation commit: 1542e3d.
+
+These are integrity checks, not an observed generator defect or efficacy result. Protocol, generator, statistics, frozen model and previous verdicts remain unchanged. Engineering work for this review is complete. A separate approval record is still required for the proposed single normal-eligibility-only run (cumulative <=600s, <=4 threads). This review is not an approval file; no real forward, validation query, confirm, training or GPU run occurred. PR remains Draft; Issue26 remains open.
