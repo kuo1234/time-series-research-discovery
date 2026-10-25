@@ -1,6 +1,8 @@
 # VLM4TS 可優化點審查：避開 MLLM4TS 重疊的單一機制候選
 
-> **2026-10-25 H3 驗收／H4 設計（最新）**：[Reviewer 6398013547](https://github.com/kuo1234/time-series-research-discovery/issues/20#issuecomment-6398013547) 接受 `9351c07` 的具體 1% empirical-null STOP，O1 繼續。新增 [H4_PROPOSAL.md](h4/H4_PROPOSAL.md)：同預算多視角／重疊定位的靜態設計，目前 `H4_MECHANISM_DESIGN_RESEARCHABLE / H4_LOW_NOVELTY`，待審查。此次沒有 CPU quality scoring、forward 或新資料存取；任何未來 pilot 須先另 push 獨立協定 commit，再另案授權執行。以下既有方法 STOP 與負結果保留。
+> **2026-10-25 H4 CPU protocol（最新）**：[正式設計複審 6398225174](https://github.com/kuo1234/time-series-research-discovery/issues/20#issuecomment-6398225174) 只允許準備／封存，不授權執行。新增 [H4_CPU_PROTOCOL.md](h4/H4_CPU_PROTOCOL.md)、guarded harness 與 no-label algebraic fixtures；A 的 fine-only common-U AP 是關鍵無校準機制檢查，B 以 coverage/selection tradeoff 為主、identity quality 僅描述。本次沒有連線 kuo、讀私有資料或執行真實 scoring；等待 protocol review 與 owner 授權，之後才可一次執行，結果另 commit。
+
+> **2026-10-25 H3 驗收／H4 設計（前階段）**：[Reviewer 6398013547](https://github.com/kuo1234/time-series-research-discovery/issues/20#issuecomment-6398013547) 接受 `9351c07` 的具體 1% empirical-null STOP，O1 繼續。新增 [H4_PROPOSAL.md](h4/H4_PROPOSAL.md)：同預算多視角／重疊定位的靜態設計，當時 `H4_MECHANISM_DESIGN_RESEARCHABLE / H4_LOW_NOVELTY`、待審查；後續審查見上方。此次沒有 CPU quality scoring、forward 或新資料存取；任何未來 pilot 須先另 push 獨立協定 commit，再另案授權執行。以下既有方法 STOP 與負結果保留。
 
 > **2026-10-25 H3／H-Y1 設計調查**：[獨立設計筆記](h3/O1_H3_DESIGN_NOTE.md)。kuo 上既存 artifact／窗口幾何盤點已完成（零新分數、零 forward）；目前 m12／≤2× 的逐序列窗口經驗尾校準版本為 `H3_DESIGN_STOP`，selection-matched null 尚未成立。此判定不否定所有 H3／interval 方法，也不撤銷下方歷史結果；沒有執行品質 pilot。
 

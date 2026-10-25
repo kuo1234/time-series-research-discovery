@@ -1,0 +1,32 @@
+{
+  "schema_version": "o1-h4-mock-geometry-v1",
+  "purpose": "algebraic geometry and projection checks only",
+  "fixtures": [
+    {
+      "name": "two_view_overlap",
+      "n_windows": 4,
+      "view_indices": [0, 1],
+      "map_values_by_view": [0.0, 2.0],
+      "interpretation": "each 240-pixel view is constant; no time series or labels"
+    },
+    {
+      "name": "interpolation_missing_endpoint",
+      "n_windows": 5,
+      "global_pixel_length": 480,
+      "observed_prefix_length": 10,
+      "missing_pixel_indices": [9],
+      "T": 60,
+      "interpretation": "reject a time point if either interpolation endpoint is absent"
+    },
+    {
+      "name": "last_window_neighbor",
+      "n_windows": 237,
+      "anchor_indices": [236],
+      "expected_view_indices": [235, 236],
+      "interpretation": "fixed k-1 fallback; no refill"
+    }
+  ],
+  "labels": null,
+  "anomaly_intervals": null,
+  "dataset": null
+}

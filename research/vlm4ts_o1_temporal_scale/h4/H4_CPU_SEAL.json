@@ -1,0 +1,24 @@
+{
+  "expected_cache_sha256": {
+    "A3Benchmark-TS13": "27a52421eb181c5287de2fd59ade55da37188e940812bc1790a1ac365fcc41ba",
+    "A3Benchmark-TS2": "45bd32498a3d7cbfdd92eda7fbaa3cc23b02c687597ba8e2ce36d7196fc4f80c",
+    "A3Benchmark-TS23": "4209633642fb246281e767feeffc36c8345a613bfb052c8e4e7b08d6767a5692",
+    "A3Benchmark-TS4": "f0ee3b398f816a1d8b9ef733f1d5d3eb2523c343a3e77d07c900212b9e1c72d8",
+    "A3Benchmark-TS5": "ba29c6b40bbee32ef69bdab3dcd24047f72013d4aecaea798069e67df222c6d8"
+  },
+  "expected_orion_commit": "10b76ac4830af1750c67c85e002a0f36f4395807",
+  "expected_upstream_commit": "0be0fc57112debc488b646202884547465d4a0fa",
+  "expected_upstream_ref": "0be0fc5",
+  "files": {
+    "research/vlm4ts_o1_temporal_scale/g2/g2_fc_harness.py": "b236faa96e839bafee4a79a31f0066d801bcb37e199d13ae42e813aa735783c2",
+    "research/vlm4ts_o1_temporal_scale/g2/g2_p0_harness.py": "8f66b96a61401f72873ece58b63a60d43d9d708db486e01f974b7dcbd54e0954",
+    "research/vlm4ts_o1_temporal_scale/h3/inventory.json": "1b14dc2bc245b044d260d2cb88498be393922832e38001fb14567d309c5279f0",
+    "research/vlm4ts_o1_temporal_scale/h4/H4_CPU_PROTOCOL.md": "242d9556dcaa827d1b5c1a85c7d6db9084bfa9bb3770195d50712fe12b97772b",
+    "research/vlm4ts_o1_temporal_scale/h4/h4_cpu_harness.py": "8e375cbd9e025e70876a73094b6d5be14c3d09eb8457b4e318d930737de48156",
+    "research/vlm4ts_o1_temporal_scale/h4/mock_fixtures.json": "5e026f86130856b7dad79fc13424e79ad373a0dc61fd479775defc969df9bfdc",
+    "research/vlm4ts_o1_temporal_scale/h4/test_h4_barriers.py": "dce6db4334955bc1248177cd8741688886484f460de48ed495f3c5584035bd23",
+    "research/vlm4ts_o1_temporal_scale/h4/test_h4_cpu_harness.py": "41b5d34d4c34f2f6581feacb7398c1576aa86d1bb58bea09f7978691a1fcecd0"
+  },
+  "parent_design_commit": "ce6e9b66c572186e8f7ef9476f15dcd89b09ac9f",
+  "schema_version": "o1-h4-cpu-seal-v1"
+}

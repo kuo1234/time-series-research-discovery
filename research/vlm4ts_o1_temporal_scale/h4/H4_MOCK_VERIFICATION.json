@@ -1,0 +1,12 @@
+{
+  "geometry_fixtures_loaded": 3,
+  "interpolation_missing_endpoint_rejected": true,
+  "labels_read": 0,
+  "new_encodes": 0,
+  "one_run_authorization_required": true,
+  "overlap_mean_owner_distinct": true,
+  "overlap_multiplicity_two_pixels": 180,
+  "p5_union_pixels_in_two_view_fixture": 300,
+  "quality_metrics": "NOT_COMPUTED",
+  "status": "MOCK_GEOMETRY_ONLY"
+}
