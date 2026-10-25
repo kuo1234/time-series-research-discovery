@@ -1,5 +1,5 @@
 {
-  "amendment": "Post-terminal-failure metadata repair only; existing permanent claim remains consumed; no retry authorization",
+  "amendment": "Owner-authorized single attempt2; original terminal attempt1 and its claim remain preserved",
   "expected_cache_sha256": {
     "A3Benchmark-TS13": "27a52421eb181c5287de2fd59ade55da37188e940812bc1790a1ac365fcc41ba",
     "A3Benchmark-TS2": "45bd32498a3d7cbfdd92eda7fbaa3cc23b02c687597ba8e2ce36d7196fc4f80c",
@@ -14,13 +14,13 @@
     "research/vlm4ts_o1_temporal_scale/g2/g2_fc_harness.py": "b236faa96e839bafee4a79a31f0066d801bcb37e199d13ae42e813aa735783c2",
     "research/vlm4ts_o1_temporal_scale/g2/g2_p0_harness.py": "8f66b96a61401f72873ece58b63a60d43d9d708db486e01f974b7dcbd54e0954",
     "research/vlm4ts_o1_temporal_scale/h3/inventory.json": "1b14dc2bc245b044d260d2cb88498be393922832e38001fb14567d309c5279f0",
-    "research/vlm4ts_o1_temporal_scale/h4/H4_CPU_PROTOCOL.md": "c3eac5f014a47a8e286787e0e24576cb07a61e2ee4ae8126b7e6d026c54baad0",
-    "research/vlm4ts_o1_temporal_scale/h4/h4_cpu_harness.py": "1ad494d57b93d879453ed9adfa5eb4325d7d530865ccb3da4ff3de20cde1ae08",
+    "research/vlm4ts_o1_temporal_scale/h4/H4_CPU_PROTOCOL.md": "133155b9089b3cfafe38cd96eb8b2edca40b51c3b17cc64f9b5cf25df0b0b4db",
+    "research/vlm4ts_o1_temporal_scale/h4/h4_cpu_harness.py": "0359bc6dff559197f94bc408b06f5bdcf505fd59d86b54af6ee4c9ef77d44c53",
     "research/vlm4ts_o1_temporal_scale/h4/mock_fixtures.json": "5e026f86130856b7dad79fc13424e79ad373a0dc61fd479775defc969df9bfdc",
     "research/vlm4ts_o1_temporal_scale/h4/test_h4_barriers.py": "dce6db4334955bc1248177cd8741688886484f460de48ed495f3c5584035bd23",
     "research/vlm4ts_o1_temporal_scale/h4/test_h4_cpu_harness.py": "3bde0c93a3dcd4ab05f529748944e2bca9857981a1d61e57e2a85391753c006d"
   },
   "parent_design_commit": "ce6e9b66c572186e8f7ef9476f15dcd89b09ac9f",
   "schema_version": "o1-h4-cpu-seal-v1",
-  "supersedes_sealed_commit": "06b158f5fa18cc01df388897cb4b51e00afc8fce"
+  "supersedes_sealed_commit": "eabdcc408d6830c2692bc85b72f4745ebdaa5b2f"
 }

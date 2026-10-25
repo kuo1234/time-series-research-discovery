@@ -46,7 +46,9 @@ FIXTURE_PATH = HERE / "mock_fixtures.json"
 SOURCE_ROOT = pathlib.Path("/home/p76141495/vlm4ts_phase_r")
 UPSTREAM_ROOT = SOURCE_ROOT / "VLM4TS"
 CACHE_ROOT = SOURCE_ROOT / "g2_p0_cache"
-RUN_CLAIM_NAME = "h4_cpu_pilot_once.claim"
+# Owner explicitly authorized attempt2 after the preserved terminal attempt1.
+# Keep attempt1 claim untouched; this fixed claim permits only one new attempt.
+RUN_CLAIM_NAME = "h4_cpu_pilot_attempt2_once.claim"
 REMOTE_URL = "https://github.com/kuo1234/time-series-research-discovery.git"
 REMOTE_BRANCH = "research/vlm4ts-o1-temporal-scale"
 REMOTE_REF = f"refs/heads/{REMOTE_BRANCH}"
