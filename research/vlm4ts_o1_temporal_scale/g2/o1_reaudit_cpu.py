@@ -7,7 +7,8 @@ A  W28_APPENDIX_REPRO_GAP: evaluator matrix on EXISTING A3 (100) scores, arm A =
    E3 pooled Orion unweighted contextual
    E4 HEAD 8ab8c16 aggregate_results: per-series max over alpha of repo F1, then mean over series
    E5 per-series max-alpha, Orion, mean
-   E6 LABEL-ORACLE upper bounds (fine alpha grid; pooled and per-series) - diagnostic bound only, never a reproduction
+   E6 finite 43-alpha grid oracle maxima (pooled and per-series) - NOT mathematical bounds; diagnostic only, never a reproduction
+      (docstring corrected 2026-10-25 per Reviewer 6392875851; see o1_reaudit_exact_sweep.py for exact threshold-family sweeps)
 B  PL_SCORE_MAPPING_PARITY on the 5 P0-cache series (real CLIP embeddings from the P0 run): same candidates/memory as the
    FC harness; FC mapping (cols_plain interpolation) vs P0 mapping (local_stitch_align); reproduce FC-run PL M1.
 C  POSTPROCESSING_DIAGNOSTIC: (i) 5-series factorial memory {full 237, sparse 12} x mapping {global G1 stitch, P0 local, FC cols};
