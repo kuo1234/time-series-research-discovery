@@ -1,5 +1,7 @@
 # S2 結果：`S2_NOT_IDENTIFIABLE_STOP`
 
+> **審查修正（見 [S2_REVIEW_AMENDMENT.md](S2_REVIEW_AMENDMENT.md)）**：本文的 `ORACLE_F1` 是逐序列最佳再合併的 heuristic，不是 pooled F1 的上界。精確上界下 NAB 為 +0.080（全部來自 AdEx，+1 TP／−2 FP），因此 §2 與 §4 第 1 點「NAB 沒有可爭取的空間」撤回；天花板 gate 不再是停止的理由。判定 `S2_NOT_IDENTIFIABLE_STOP` 保留，唯一有效理由是五個 tested label-blind median rule 都失敗。A3 agree 的 p 更正為 0.074；φ_F1 > 0 不等於不增誤報。以下原文保留不改。
+
 - **協定**：[S2_DIAGNOSTIC_PROTOCOL.md](S2_DIAGNOSTIC_PROTOCOL.md)，封存於 19055d1。harness SHA `84620dee…c930`，連同 s1／FC／P0 三個 harness 的 SHA，在執行前以 `sha256sum -c` 核對。
 - **執行**：kuo，CPU-only，沒有任何 forward，rc=0。只執行一次，共 36 個工作 × 1,024 個子集。
 - **輸出**：[results/](results/)，包括 `s2_summary.json` 與 `s2_candidates.csv`（每個候選的 Shapley 值與特徵）。只含衍生量，不含逐點分數或標籤。
