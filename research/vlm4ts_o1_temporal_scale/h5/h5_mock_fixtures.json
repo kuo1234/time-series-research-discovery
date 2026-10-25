@@ -1,0 +1,58 @@
+{
+  "schema_version": "h5-no-label-algebra-fixtures-v1",
+  "notice": "Fixed numerical contract fixtures only; no dataset, anomaly labels, events, predictions, timestamps, or model scores.",
+  "coverage_floor": {
+    "initial_unique_points": 224,
+    "s10_unique_points": 280,
+    "floor": 0.8,
+    "expected_fraction": 0.8,
+    "expected_protective": false
+  },
+  "coverage_geometry": {
+    "n_windows": 237,
+    "time_steps": 1680,
+    "k10": [4, 8, 12, 16, 20, 24, 28, 32, 0, 236],
+    "s10": [0, 4, 8, 12, 16, 20, 24, 28, 32, 236],
+    "initial_unique_points": 224,
+    "s10_unique_points": 280,
+    "expected_initial_fraction": 0.8
+  },
+  "view_lattice": {
+    "n_windows": 100,
+    "k10": [0, 4, 8, 12, 16, 20, 24, 28, 32, 36],
+    "initial_count": 8,
+    "verification_anchor": 0,
+    "already_paid_peak_time": 7,
+    "expected_verification_view": 1,
+    "matched_null": {
+      "series_id": "A3Benchmark-TS2",
+      "round_action_types": ["verify", "verify"],
+      "expected_paid_anchor_origins": [12, 24]
+    }
+  },
+  "branch_maps": {
+    "large": [[12.0], [0.0], [0.0], [0.0]],
+    "mid": [[0.0], [12.0], [0.0], [0.0]],
+    "patch": [[0.0], [0.0], [12.0], [0.0]],
+    "expected_map_first_fused_row_values": [4.0, 4.0, 4.0, 0.0],
+    "expected_bilinear_resized_fused_rows": [4.0, 4.0, 4.0, 4.0, 4.0, 3.0, 1.0, 0.0],
+    "expected_top_quartile_vector": [4.0],
+    "wrong_average_of_three_branch_vectors": [12.0],
+    "resized_expected_shape": [8, 1]
+  },
+  "admission": {
+    "length": 8,
+    "anchor_interval": [2, 6],
+    "anchor_peak_time": 3,
+    "anchor_scores": [null, null, 0.9, 1.1, 0.8, 0.5, null, null],
+    "q_interval": [3, 7],
+    "q_peak_time": 4,
+    "q_scores": [null, null, null, 0.7, 1.2, 0.6, 0.4, null],
+    "unobserved_marker": null,
+    "peak_branch_ranks": [0.95, 0.96, 0.97],
+    "edge_exposure": 0.4,
+    "expected_verified_intersection_indices": [3, 4, 5],
+    "expected_min_scores": [0.7, 0.8, 0.5],
+    "q_only_component_admitted": false
+  }
+}
