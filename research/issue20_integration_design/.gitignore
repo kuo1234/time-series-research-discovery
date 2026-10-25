@@ -2,3 +2,6 @@
 simulation_results/pointwise_final/*.pkl
 simulation_results/pointwise_final/*_scores.json
 simulation_results/pointwise_final/scores_and_labels.json
+simulation_results/p06_transfer/*.npz
+simulation_results/p06_transfer/*_scores.json
+simulation_results/p06_transfer/scores_and_labels.json

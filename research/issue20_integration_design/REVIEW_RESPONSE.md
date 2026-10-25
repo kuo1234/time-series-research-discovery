@@ -1,0 +1,50 @@
+# PR27 independent review response
+
+2026-10-25. Review: [5641475747](https://github.com/kuo1234/time-series-research-discovery/pull/27#pullrequestreview-5641475747); tasks: [Issue26 comment6393391528](https://github.com/kuo1234/time-series-research-discovery/issues/26#issuecomment-6393391528). Decision accepted: P0.6_CONDITIONAL_GO, Draft maintained, no method acceptance or merge. Existing P0.5/first simulation outcomes remain unchanged. #20/#22 are separate.
+
+## Findings -> repair -> evidence
+
+| Finding | Source/evidence | Repair | Test/verification | Remaining limitation |
+|---|---|---|---|---|
+| P0-A fixed times/background | old simulate.make_realization uses fixed t400 and periods32/64 | New immutable P06 generator: random position/duration/severity, independently drawn stream phase, periods24/48/96, noise/dwell/AR/amplitude variation; original four head bytes frozen | Random positions/durations/seeds, 896-point alignment, phase diversity, frequency replacement/noiseful omission; pre-run stream/source/config hashes | Known anomaly families remain; cross-generator artificial transfer is not real-data confirmation |
+| P0-B supervised head vs untrained max | P0.5 full used labelled anomaly and normal-control examples | Keep all four equal-supervision frozen heads; full vs local+global increment required, not only vs max. Stage B pins seven-feature Logistic and matched pairing-destruction arms | Head SHA and column mapping checked before inference; no fit/train calls | New Logistic/pairing training is conditional, not silently run after transfer fails |
+| P0-C normal-point FPR and localization | P0.5 control safety false; normal points on anomaly series also alert | Fixed independent normal-alarm budget alpha=.01; per-family AP/event recall/precision/normal FPR/localization; every control and anomaly-family normal FPR individually<=.03 for safety | Three-event counting, strict threshold ties, precision/null cases and localization checks; paired episode bootstrap | Offline future flanks are not causal delay; no universal alarm guarantee |
+| P1-D flank contamination | Center exclusion does not imply normal flanks | Label-only post-score flank-overlap statistics at each scale; matched observed vs normal-counterfactual flank diagnostic preserving center | Center invariance and overlap tests; oracle diagnostic excluded from formal scores/gates | Oracle context unavailable at deployment; no causal mechanism claim solely from this diagnostic |
+| P1-E calibration/artifact access | Prior same calibration scaled and thresholded; raw artifacts absent from Git | Independent scaling/alarm calibration; verify/copy explicit original artifacts; runner accepts model and EMPTY output path with hard cap | Hash mismatch before pickle, unavailable artifact failure, disjoint stream checks, source receipts, explicit environment | Hashes prove byte consistency, not all external access; trusted local originals required for frozen transfer |
+
+## Original artifact acquisition and verification
+
+Original directory on this host:
+
+```text
+C:/Users/kuo/.codex/worktrees/issue20-new-mechanism/time-series-research-discovery/research/issue20_integration_design/simulation_results/pointwise_final
+```
+
+This directory holds heads.pkl and scores_and_labels.json (~30MB) with original manifests and metrics-only repair receipt. It is not included in Git or exposed as a public download. Users on another host need a trusted byte-identical copy from the owner; missing originals => ARTIFACT_UNAVAILABLE, not automatic refitting. The tool never deserializes a pickle.
+
+```powershell
+python research/issue20_integration_design/verify_p05_artifacts.py --source 'C:/path/to/originals' --copy-to 'C:/tmp/p05-verified-empty'
+```
+
+The destination must be empty. Both model and score hashes are pinned; copied artifacts are reverified. Expected model SHA256: 68eb90baa63cf6473d761f070913c5fba92c97350292e9d30558ada040ef8483; score SHA256: 7055e95367525cf3d53eae549bbb723fd1875c53ae3a690ce8e29e5a35da4961. Only trusted hash-verified model bytes are loaded during transfer. Environment compatibility is reported; no dependency upgrade/install or substitute model is performed.
+
+## Empty-directory runner and preflight
+
+Read [P06_PROTOCOL.md](P06_PROTOCOL.md) before running. Both output directories below must be new or empty. Paths are explicit; no artifact discovery, overwrite or old-experiment rerun.
+
+```powershell
+python research/issue20_integration_design/run_p06.py --model 'C:/tmp/p05-verified-empty/heads.pkl' --out 'C:/tmp/p06-preflight-empty' --prepare-only
+python research/issue20_integration_design/run_p06.py --model 'C:/tmp/p05-verified-empty/heads.pkl' --out 'C:/tmp/p06-transfer-empty'
+```
+
+Prepare-only: <=60 seconds, hash/generator/environment checks, no model deserialization or inference. Stage A: exactly one fully frozen transfer, <=600 seconds, <=4 CPU threads, incremental per-episode artifacts and original execution status. No new labelled training, Logistic fitting, memory update, real benchmark, GPU, TCN, VLM or visual branch.
+
+## Execution scope and sequence
+
+1. Commit/push P06 protocol, implementation and passing regression tests before scientific results.
+2. Verify old original assets and perform prepare-only checks; fail explicitly on unavailable/mismatched assets.
+3. One bounded frozen transfer under continuing authorized CPU research scope. Report its result first; no fitting to rescue failure.
+4. Only TRANSFER_RETAINED, including individually satisfied safety, can justify a separately frozen Stage B. Logistic/pairing and any retraining have their own proposed budget, are not substitutes for frozen results.
+5. Update this response and design with actual test/run evidence. Keep PR Draft and Issue26 open.
+
+At this revision, the protocol is sealed and original assets verified; no P0.6 efficacy result has been read. The final execution/result status will be added after the bounded run, preserving any technical failures.

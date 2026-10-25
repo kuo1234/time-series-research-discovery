@@ -30,3 +30,7 @@ python -m pytest tests/test_issue20_pointwise_fusion.py tests/test_issue20_integ
 逐點人工分數（約30 MB）與模型未納入Git；原執行檔案仍保留在先前工作目錄，獨立驗證已從該份分數重算指標。Git附完整逐seed衍生metrics、manifest與SHA，可檢查結果彙總，但僅checkout無法立即對原分數做完整再驗算，需取得原artifacts或另行重現。scoring來源SHA與後續evaluator修補SHA分開保存在receipt；歷史協定內短commit ID為原執行分支的本地識別碼，獨立PR採快照交付、以檔案SHA核對，不假裝它們都是本PR祖先。
 
 首輪原始執行因超時未完成、P0.5原執行因control AP空值彙總失敗，兩者均保留原紀錄。P0.5只從凍結分數修補metrics，無重新訓練／預測。後續P0.6與真實資料、神經encoder或GPU實驗均尚未執行。
+
+## P0.6：原模型凍結 transfer
+
+請先讀[審查修正對照與原件取得程序](REVIEW_RESPONSE.md)、[封存協定](P06_PROTOCOL.md)。新的run_p06.py支援明確的model及空白輸出路徑，不需刪除原證據。原始模型未附於Git，需以verify_p05_artifacts.py核對可信原件；缺件會明確停止，不會重新訓練替代。先完成prepare-only，再執行一個有600秒上限的CPU transfer。Logistic／pairing的新增監督訓練為條件式下一階段，尚未執行。

@@ -1,3 +1,8 @@
 # Keep the bytes used by the execution receipts, including Windows line endings.
 simulation_results/pointwise_final/*.json -text whitespace=cr-at-eol
 simulation_results/pointwise_final/run.log -text whitespace=cr-at-eol
+simulation_results/p06_preflight/*.json -text whitespace=cr-at-eol
+simulation_results/p06_preflight/run.log -text whitespace=cr-at-eol
+simulation_results/p06_transfer/*.json -text whitespace=cr-at-eol
+simulation_results/p06_transfer/*.csv -text whitespace=cr-at-eol
+simulation_results/p06_transfer/run.log -text whitespace=cr-at-eol

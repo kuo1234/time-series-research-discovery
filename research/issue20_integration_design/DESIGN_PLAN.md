@@ -124,3 +124,7 @@ P2預算提案：kuo GB10單卡<=2 GPU-hours、<=3個預先固定training seeds�
 | 神經表示訓練／視覺分支 | P2／P3獨立協定 | 未執行，不直接跳階 |
 
 本計畫保留所有舊負結果，但研究交付目標是**有效的整合方法與可重現的效能改進**。若固定模擬未支持某個元件，只降低該元件的證據等級；不把這件事改寫成失敗機制論文，也不將尚未訓練的完整模型宣稱已被否定。
+
+## P0.6 review response (2026-10-25)
+
+The conditional review is tracked in [REVIEW_RESPONSE.md](REVIEW_RESPONSE.md), with finding/code/repair/test/remaining-limit mappings. The [sealed P06 protocol](P06_PROTOCOL.md) replaces the broad future-sweep suggestion with one frozen-head transfer: random event locations/lengths/severity and normal-period/noise/dwell combinations; separate scaling and alarm calibration; per-family normal-point FPR, event recall/precision and flank-contamination diagnostics. Original P0.5 verdicts remain unchanged. No new training/GPU or real-data work is included in this phase.
