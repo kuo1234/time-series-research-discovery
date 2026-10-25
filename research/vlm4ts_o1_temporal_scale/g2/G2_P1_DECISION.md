@@ -212,3 +212,8 @@ GATE_DROP 與 ALWAYS 完全相同。預登記判準的結果：
    - P1：ViT4TS 的 w240 coarse 分數不會把長事件表現成長的高分區；取代式局部細看即使用隨機窗也會傷害長事件資料集。
 3. A4 與未讀 NAB 子集**繼續保留不讀**。若 Reviewer 判定仍要追方法線，必須重新提出可區分的機制並重新預登記，不能沿用本次的事後觀察。
 
+
+## 勘誤（2026-10-25，依 Reviewer 6392613184）
+
+- §3 成本表中「full-memory F hybrid」的 no-cache 編碼數應為 **2nA + nB + K**：memory 需編碼 nB 次，K 個候選另需評分編碼。A3 上為 297，倍數 **5.94×**，原表誤列為 287／5.74×。cache 欄（nA + nB = 262，10.48×）不變。
+- 本勘誤不影響 P1 的判定。完整的成本與範圍更正見 [O1_REAUDIT_FINDINGS.md](../O1_REAUDIT_FINDINGS.md) §D。

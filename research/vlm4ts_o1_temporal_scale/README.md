@@ -1,5 +1,14 @@
 # VLM4TS 可優化點審查：避開 MLLM4TS 重疊的單一機制候選
 
+> **現況（2026-10-25，本段優先於下方所有狀態敘述）**：
+> - **Phase R** `R_REPRODUCED` 只重現論文時期 0be0fc5 的 **w240 基準**（9/9 格）；附錄 w28 的 0.906 **未重現**（G1 pooled 為 0.663），原因見 [O1_REAUDIT_FINDINGS.md](O1_REAUDIT_FINDINGS.md) §A。
+> - **G1**：confirm `G1_CONFIRM_PASS`（同設定下 w28 vs w240 的 raw AUPRC）；NAB guardrail `G1N_GUARDRAIL_FAIL`。
+> - **G2**：D0 `G2_D0_REFRAME`；P0 `P0_APPROX_VIABLE`；P1 `P1C_GATE_FAIL`；FC `FC_PILOT_STOP`。這個方法分支已停止。
+> - **反向稽核**（CPU-only）：[O1_REAUDIT_FINDINGS.md](O1_REAUDIT_FINDINGS.md)。
+> - 除了已授權且完成的 G2-P0／G2-FC，其他 GPU 執行均未授權。PR #21 維持 Draft，#20 不關閉。
+>
+> 以下為 2026-10-24 的歷史狀態，已過時，保留作紀錄：
+>
 > **狀態：Phase R = `R_REPRODUCED`（2026-10-24，[結果](results/phase_r/PHASE_R_RESULT.md)）。** 論文時期 ViT4TS 在 Yahoo A3／Art／AdEx 上 9/9 格與論文吻合到 3 位小數；E1b 的計數膨脹預測在真實預測上逐格兌現。G1、G2 仍未授權。G1 座標 parity 預檢已完成：B PASS，A 的 FAIL 屬基準設定本身的邊界性質（影響 0 個標籤點），C 改列 exploratory。A/B pilot 已執行：`G1P_PROCEED_REQUEST`，Reviewer 驗收通過但只限篩選（[結果](g1/results_pilot/G1_PILOT_RESULT.md)）。**G1 confirm = `G1_CONFIRM_PASS`**：80 條 A3 確認集上 ΔM1 為 +0.245，95% CI [0.223, 0.266]（[結果](g1/results_confirm/G1_CONFIRM_RESULT.md)）。這只表示 w28 整體設定在排序指標上勝出，不歸因於單一因素；成本約 9.48 倍。Reviewer 已驗收（6385145648）。**NAB 描述性 guardrail = `G1N_GUARDRAIL_FAIL`**：Art 的 ΔM1 為 −0.098（0/6 為正），AdEx 為 −0.163（1/5 為正）。不得宣稱固定短窗普遍適用。另外，Art 的 repo F1-max 看似提高（0.545 → 0.667），Orion 的計數卻不變，代表計數膨脹掩蓋了傷害（[結果](g1/results_nab/G1_NAB_RESULT.md)）。**G2-D0（純 CPU）= `G2_D0_REFRAME`**，Reviewer 驗收為 REFRAME_ACCEPTED（[G2_D0_FEASIBILITY.md](g2/G2_D0_FEASIBILITY.md)）。G2-P0 memory fidelity 診斷協定（5 條序列，1,185 次編碼）已封存，等待 owner 授權（[G2_P0_MEMORY_FIDELITY_PROTOCOL.md](g2/G2_P0_MEMORY_FIDELITY_PROTOCOL.md)）。 以下為 v3 時的狀態說明：**Phase 0 v3（`PHASE0_DESIGN_ONLY`）**，對應 [Issue #20](https://github.com/kuo1234/time-series-research-discovery/issues/20)。v1 經 Reviewer 判為 `O1_DESIGN_RESEARCHABLE_CONDITIONAL` / `PHASE0_REVISION_REQUIRED`（[2026-10-24 留言](https://github.com/kuo1234/time-series-research-discovery/issues/20#issuecomment-6380317600)）；v2 逐項回應後，Reviewer 複審（[留言](https://github.com/kuo1234/time-series-research-discovery/issues/20#issuecomment-6382177247)）要求再修 1 個 P0 與 1 個 P1，並同步文件；本版（v3）完成這些修補，待確認。本目錄沒有任何模型執行結果，也**不授權** Phase R/G1/G2、CLIP forward、下載或訓練；#9、#13/#14、#16 的既有 STOP 不變。
 >
 > **刻意未提交**：論文全文抽取文字與 PDF（著作權）、Orion 原始 `datasets.csv`/`anomalies.csv`（含 Yahoo Webscope 標籤，只提交彙總統計）、上游 VLM4TS 程式碼副本（repo 無 LICENSE 檔）、Orion 程式碼副本。
