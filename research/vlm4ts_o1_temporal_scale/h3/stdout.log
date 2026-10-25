@@ -1,0 +1,773 @@
+{
+  "status": "INVENTORY_PASS_NULL_UNVERIFIED",
+  "encodes": 0,
+  "new_scores": 0,
+  "labels_read": false,
+  "host": "spark-3994",
+  "availability": [
+    {
+      "dataset": "YAHOOA3",
+      "series": "A3Benchmark-TS2",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/YAHOOA3/A3Benchmark-TS2/A3Benchmark-TS2_agg.npy",
+        "bytes": 13568
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS2/A3Benchmark-TS2_agg.npy",
+        "bytes": 115328
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS2/A3Benchmark-TS2_line_img.npy",
+        "bytes": 163814528
+      }
+    },
+    {
+      "dataset": "YAHOOA3",
+      "series": "A3Benchmark-TS4",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/YAHOOA3/A3Benchmark-TS4/A3Benchmark-TS4_agg.npy",
+        "bytes": 13568
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS4/A3Benchmark-TS4_agg.npy",
+        "bytes": 115328
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS4/A3Benchmark-TS4_line_img.npy",
+        "bytes": 163814528
+      }
+    },
+    {
+      "dataset": "YAHOOA3",
+      "series": "A3Benchmark-TS5",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/YAHOOA3/A3Benchmark-TS5/A3Benchmark-TS5_agg.npy",
+        "bytes": 13568
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS5/A3Benchmark-TS5_agg.npy",
+        "bytes": 115328
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS5/A3Benchmark-TS5_line_img.npy",
+        "bytes": 163814528
+      }
+    },
+    {
+      "dataset": "YAHOOA3",
+      "series": "A3Benchmark-TS13",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/YAHOOA3/A3Benchmark-TS13/A3Benchmark-TS13_agg.npy",
+        "bytes": 13568
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS13/A3Benchmark-TS13_agg.npy",
+        "bytes": 115328
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS13/A3Benchmark-TS13_line_img.npy",
+        "bytes": 163814528
+      }
+    },
+    {
+      "dataset": "YAHOOA3",
+      "series": "A3Benchmark-TS23",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/YAHOOA3/A3Benchmark-TS23/A3Benchmark-TS23_agg.npy",
+        "bytes": 13568
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS23/A3Benchmark-TS23_agg.npy",
+        "bytes": 115328
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS23/A3Benchmark-TS23_line_img.npy",
+        "bytes": 163814528
+      }
+    },
+    {
+      "dataset": "YAHOOA3",
+      "series": "A3Benchmark-TS29",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/YAHOOA3/A3Benchmark-TS29/A3Benchmark-TS29_agg.npy",
+        "bytes": 13568
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS29/A3Benchmark-TS29_agg.npy",
+        "bytes": 115328
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS29/A3Benchmark-TS29_line_img.npy",
+        "bytes": 163814528
+      }
+    },
+    {
+      "dataset": "YAHOOA3",
+      "series": "A3Benchmark-TS31",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/YAHOOA3/A3Benchmark-TS31/A3Benchmark-TS31_agg.npy",
+        "bytes": 13568
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS31/A3Benchmark-TS31_agg.npy",
+        "bytes": 115328
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS31/A3Benchmark-TS31_line_img.npy",
+        "bytes": 163814528
+      }
+    },
+    {
+      "dataset": "YAHOOA3",
+      "series": "A3Benchmark-TS39",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/YAHOOA3/A3Benchmark-TS39/A3Benchmark-TS39_agg.npy",
+        "bytes": 13568
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS39/A3Benchmark-TS39_agg.npy",
+        "bytes": 115328
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS39/A3Benchmark-TS39_line_img.npy",
+        "bytes": 163814528
+      }
+    },
+    {
+      "dataset": "YAHOOA3",
+      "series": "A3Benchmark-TS42",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/YAHOOA3/A3Benchmark-TS42/A3Benchmark-TS42_agg.npy",
+        "bytes": 13568
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS42/A3Benchmark-TS42_agg.npy",
+        "bytes": 115328
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS42/A3Benchmark-TS42_line_img.npy",
+        "bytes": 163814528
+      }
+    },
+    {
+      "dataset": "YAHOOA3",
+      "series": "A3Benchmark-TS47",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/YAHOOA3/A3Benchmark-TS47/A3Benchmark-TS47_agg.npy",
+        "bytes": 13568
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS47/A3Benchmark-TS47_agg.npy",
+        "bytes": 115328
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS47/A3Benchmark-TS47_line_img.npy",
+        "bytes": 163814528
+      }
+    },
+    {
+      "dataset": "YAHOOA3",
+      "series": "A3Benchmark-TS50",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/YAHOOA3/A3Benchmark-TS50/A3Benchmark-TS50_agg.npy",
+        "bytes": 13568
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS50/A3Benchmark-TS50_agg.npy",
+        "bytes": 115328
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS50/A3Benchmark-TS50_line_img.npy",
+        "bytes": 163814528
+      }
+    },
+    {
+      "dataset": "YAHOOA3",
+      "series": "A3Benchmark-TS53",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/YAHOOA3/A3Benchmark-TS53/A3Benchmark-TS53_agg.npy",
+        "bytes": 13568
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS53/A3Benchmark-TS53_agg.npy",
+        "bytes": 115328
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS53/A3Benchmark-TS53_line_img.npy",
+        "bytes": 163814528
+      }
+    },
+    {
+      "dataset": "YAHOOA3",
+      "series": "A3Benchmark-TS59",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/YAHOOA3/A3Benchmark-TS59/A3Benchmark-TS59_agg.npy",
+        "bytes": 13568
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS59/A3Benchmark-TS59_agg.npy",
+        "bytes": 115328
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS59/A3Benchmark-TS59_line_img.npy",
+        "bytes": 163814528
+      }
+    },
+    {
+      "dataset": "YAHOOA3",
+      "series": "A3Benchmark-TS61",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/YAHOOA3/A3Benchmark-TS61/A3Benchmark-TS61_agg.npy",
+        "bytes": 13568
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS61/A3Benchmark-TS61_agg.npy",
+        "bytes": 115328
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS61/A3Benchmark-TS61_line_img.npy",
+        "bytes": 163814528
+      }
+    },
+    {
+      "dataset": "YAHOOA3",
+      "series": "A3Benchmark-TS63",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/YAHOOA3/A3Benchmark-TS63/A3Benchmark-TS63_agg.npy",
+        "bytes": 13568
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS63/A3Benchmark-TS63_agg.npy",
+        "bytes": 115328
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS63/A3Benchmark-TS63_line_img.npy",
+        "bytes": 163814528
+      }
+    },
+    {
+      "dataset": "YAHOOA3",
+      "series": "A3Benchmark-TS66",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/YAHOOA3/A3Benchmark-TS66/A3Benchmark-TS66_agg.npy",
+        "bytes": 13568
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS66/A3Benchmark-TS66_agg.npy",
+        "bytes": 115328
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS66/A3Benchmark-TS66_line_img.npy",
+        "bytes": 163814528
+      }
+    },
+    {
+      "dataset": "YAHOOA3",
+      "series": "A3Benchmark-TS71",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/YAHOOA3/A3Benchmark-TS71/A3Benchmark-TS71_agg.npy",
+        "bytes": 13568
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS71/A3Benchmark-TS71_agg.npy",
+        "bytes": 115328
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS71/A3Benchmark-TS71_line_img.npy",
+        "bytes": 163814528
+      }
+    },
+    {
+      "dataset": "YAHOOA3",
+      "series": "A3Benchmark-TS73",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/YAHOOA3/A3Benchmark-TS73/A3Benchmark-TS73_agg.npy",
+        "bytes": 13568
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS73/A3Benchmark-TS73_agg.npy",
+        "bytes": 115328
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS73/A3Benchmark-TS73_line_img.npy",
+        "bytes": 163814528
+      }
+    },
+    {
+      "dataset": "YAHOOA3",
+      "series": "A3Benchmark-TS88",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/YAHOOA3/A3Benchmark-TS88/A3Benchmark-TS88_agg.npy",
+        "bytes": 13568
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS88/A3Benchmark-TS88_agg.npy",
+        "bytes": 115328
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS88/A3Benchmark-TS88_line_img.npy",
+        "bytes": 163814528
+      }
+    },
+    {
+      "dataset": "YAHOOA3",
+      "series": "A3Benchmark-TS89",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/YAHOOA3/A3Benchmark-TS89/A3Benchmark-TS89_agg.npy",
+        "bytes": 13568
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS89/A3Benchmark-TS89_agg.npy",
+        "bytes": 115328
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_pilot/VLM4TS_B/results/YAHOOA3/A3Benchmark-TS89/A3Benchmark-TS89_line_img.npy",
+        "bytes": 163814528
+      }
+    },
+    {
+      "dataset": "artificialWithAnomaly",
+      "series": "art_daily_flatmiddle",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/artificialWithAnomaly/art_daily_flatmiddle/art_daily_flatmiddle_agg.npy",
+        "bytes": 32288
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_B/results/artificialWithAnomaly/art_daily_flatmiddle/art_daily_flatmiddle_agg.npy",
+        "bytes": 276608
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_B/results/artificialWithAnomaly/art_daily_flatmiddle/art_daily_flatmiddle_line_img.npy",
+        "bytes": 396057728
+      }
+    },
+    {
+      "dataset": "artificialWithAnomaly",
+      "series": "art_daily_jumpsdown",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/artificialWithAnomaly/art_daily_jumpsdown/art_daily_jumpsdown_agg.npy",
+        "bytes": 32288
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_B/results/artificialWithAnomaly/art_daily_jumpsdown/art_daily_jumpsdown_agg.npy",
+        "bytes": 276608
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_B/results/artificialWithAnomaly/art_daily_jumpsdown/art_daily_jumpsdown_line_img.npy",
+        "bytes": 396057728
+      }
+    },
+    {
+      "dataset": "artificialWithAnomaly",
+      "series": "art_daily_jumpsup",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/artificialWithAnomaly/art_daily_jumpsup/art_daily_jumpsup_agg.npy",
+        "bytes": 32288
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_B/results/artificialWithAnomaly/art_daily_jumpsup/art_daily_jumpsup_agg.npy",
+        "bytes": 276608
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_B/results/artificialWithAnomaly/art_daily_jumpsup/art_daily_jumpsup_line_img.npy",
+        "bytes": 396057728
+      }
+    },
+    {
+      "dataset": "artificialWithAnomaly",
+      "series": "art_daily_nojump",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/artificialWithAnomaly/art_daily_nojump/art_daily_nojump_agg.npy",
+        "bytes": 32288
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_B/results/artificialWithAnomaly/art_daily_nojump/art_daily_nojump_agg.npy",
+        "bytes": 276608
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_B/results/artificialWithAnomaly/art_daily_nojump/art_daily_nojump_line_img.npy",
+        "bytes": 396057728
+      }
+    },
+    {
+      "dataset": "artificialWithAnomaly",
+      "series": "art_increase_spike_density",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/artificialWithAnomaly/art_increase_spike_density/art_increase_spike_density_agg.npy",
+        "bytes": 32288
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_B/results/artificialWithAnomaly/art_increase_spike_density/art_increase_spike_density_agg.npy",
+        "bytes": 276608
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_B/results/artificialWithAnomaly/art_increase_spike_density/art_increase_spike_density_line_img.npy",
+        "bytes": 396057728
+      }
+    },
+    {
+      "dataset": "artificialWithAnomaly",
+      "series": "art_load_balancer_spikes",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/artificialWithAnomaly/art_load_balancer_spikes/art_load_balancer_spikes_agg.npy",
+        "bytes": 32288
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_B/results/artificialWithAnomaly/art_load_balancer_spikes/art_load_balancer_spikes_agg.npy",
+        "bytes": 276608
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_B/results/artificialWithAnomaly/art_load_balancer_spikes/art_load_balancer_spikes_line_img.npy",
+        "bytes": 396057728
+      }
+    },
+    {
+      "dataset": "realAdExchange",
+      "series": "exchange-2_cpc_results",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/realAdExchange/exchange-2_cpc_results/exchange-2_cpc_results_agg.npy",
+        "bytes": 13088
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_B/results/realAdExchange/exchange-2_cpc_results/exchange-2_cpc_results_agg.npy",
+        "bytes": 111488
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_B/results/realAdExchange/exchange-2_cpc_results/exchange-2_cpc_results_line_img.npy",
+        "bytes": 158284928
+      }
+    },
+    {
+      "dataset": "realAdExchange",
+      "series": "exchange-2_cpm_results",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/realAdExchange/exchange-2_cpm_results/exchange-2_cpm_results_agg.npy",
+        "bytes": 13088
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_B/results/realAdExchange/exchange-2_cpm_results/exchange-2_cpm_results_agg.npy",
+        "bytes": 111488
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_B/results/realAdExchange/exchange-2_cpm_results/exchange-2_cpm_results_line_img.npy",
+        "bytes": 158284928
+      }
+    },
+    {
+      "dataset": "realAdExchange",
+      "series": "exchange-3_cpc_results",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/realAdExchange/exchange-3_cpc_results/exchange-3_cpc_results_agg.npy",
+        "bytes": 12128
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_B/results/realAdExchange/exchange-3_cpc_results/exchange-3_cpc_results_agg.npy",
+        "bytes": 105248
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_B/results/realAdExchange/exchange-3_cpc_results/exchange-3_cpc_results_line_img.npy",
+        "bytes": 149299328
+      }
+    },
+    {
+      "dataset": "realAdExchange",
+      "series": "exchange-3_cpm_results",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/realAdExchange/exchange-3_cpm_results/exchange-3_cpm_results_agg.npy",
+        "bytes": 12128
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_B/results/realAdExchange/exchange-3_cpm_results/exchange-3_cpm_results_agg.npy",
+        "bytes": 105248
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_B/results/realAdExchange/exchange-3_cpm_results/exchange-3_cpm_results_line_img.npy",
+        "bytes": 149299328
+      }
+    },
+    {
+      "dataset": "realAdExchange",
+      "series": "exchange-4_cpm_results",
+      "coarse": {
+        "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/results/realAdExchange/exchange-4_cpm_results/exchange-4_cpm_results_agg.npy",
+        "bytes": 13088
+      },
+      "full_fine": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_B/results/realAdExchange/exchange-4_cpm_results/exchange-4_cpm_results_agg.npy",
+        "bytes": 112448
+      },
+      "fine_render": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_B/results/realAdExchange/exchange-4_cpm_results/exchange-4_cpm_results_line_img.npy",
+        "bytes": 159667328
+      }
+    }
+  ],
+  "p0": [
+    {
+      "series": "A3Benchmark-TS2",
+      "cache": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g2_p0_cache/A3Benchmark-TS2.pt",
+        "bytes": 501162673,
+        "sha256": "45bd32498a3d7cbfdd92eda7fbaa3cc23b02c687597ba8e2ce36d7196fc4f80c"
+      },
+      "tensors": {
+        "large": {
+          "shape": [
+            237,
+            169,
+            896
+          ],
+          "dtype": "torch.float32"
+        },
+        "mid": {
+          "shape": [
+            237,
+            196,
+            896
+          ],
+          "dtype": "torch.float32"
+        },
+        "patch": {
+          "shape": [
+            237,
+            225,
+            1,
+            896
+          ],
+          "dtype": "torch.float32"
+        }
+      },
+      "saved_score_shapes": {
+        "coarse": [
+          1680
+        ],
+        "fine": [
+          14400
+        ]
+      },
+      "candidate_count": 10,
+      "memory_count": 12,
+      "memory_pairwise_disjoint_count": 11,
+      "candidate_excluded_pool": 184,
+      "candidate_memory_excluded_pool": 112,
+      "disjoint_candidate_excluded": 48,
+      "disjoint_candidate_memory_excluded": 34,
+      "full_grid_disjoint": 60,
+      "hypothetical_rank_resolution_12": 0.07692307692307693,
+      "hypothetical_rank_resolution_disjoint_heldout": 0.02857142857142857
+    },
+    {
+      "series": "A3Benchmark-TS4",
+      "cache": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g2_p0_cache/A3Benchmark-TS4.pt",
+        "bytes": 501162673,
+        "sha256": "f0ee3b398f816a1d8b9ef733f1d5d3eb2523c343a3e77d07c900212b9e1c72d8"
+      },
+      "tensors": {
+        "large": {
+          "shape": [
+            237,
+            169,
+            896
+          ],
+          "dtype": "torch.float32"
+        },
+        "mid": {
+          "shape": [
+            237,
+            196,
+            896
+          ],
+          "dtype": "torch.float32"
+        },
+        "patch": {
+          "shape": [
+            237,
+            225,
+            1,
+            896
+          ],
+          "dtype": "torch.float32"
+        }
+      },
+      "saved_score_shapes": {
+        "coarse": [
+          1680
+        ],
+        "fine": [
+          14400
+        ]
+      },
+      "candidate_count": 10,
+      "memory_count": 12,
+      "memory_pairwise_disjoint_count": 11,
+      "candidate_excluded_pool": 187,
+      "candidate_memory_excluded_pool": 115,
+      "disjoint_candidate_excluded": 49,
+      "disjoint_candidate_memory_excluded": 32,
+      "full_grid_disjoint": 60,
+      "hypothetical_rank_resolution_12": 0.07692307692307693,
+      "hypothetical_rank_resolution_disjoint_heldout": 0.030303030303030304
+    },
+    {
+      "series": "A3Benchmark-TS5",
+      "cache": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g2_p0_cache/A3Benchmark-TS5.pt",
+        "bytes": 501162673,
+        "sha256": "ba29c6b40bbee32ef69bdab3dcd24047f72013d4aecaea798069e67df222c6d8"
+      },
+      "tensors": {
+        "large": {
+          "shape": [
+            237,
+            169,
+            896
+          ],
+          "dtype": "torch.float32"
+        },
+        "mid": {
+          "shape": [
+            237,
+            196,
+            896
+          ],
+          "dtype": "torch.float32"
+        },
+        "patch": {
+          "shape": [
+            237,
+            225,
+            1,
+            896
+          ],
+          "dtype": "torch.float32"
+        }
+      },
+      "saved_score_shapes": {
+        "coarse": [
+          1680
+        ],
+        "fine": [
+          14400
+        ]
+      },
+      "candidate_count": 10,
+      "memory_count": 12,
+      "memory_pairwise_disjoint_count": 11,
+      "candidate_excluded_pool": 186,
+      "candidate_memory_excluded_pool": 113,
+      "disjoint_candidate_excluded": 47,
+      "disjoint_candidate_memory_excluded": 32,
+      "full_grid_disjoint": 60,
+      "hypothetical_rank_resolution_12": 0.07692307692307693,
+      "hypothetical_rank_resolution_disjoint_heldout": 0.030303030303030304
+    },
+    {
+      "series": "A3Benchmark-TS13",
+      "cache": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g2_p0_cache/A3Benchmark-TS13.pt",
+        "bytes": 501162684,
+        "sha256": "27a52421eb181c5287de2fd59ade55da37188e940812bc1790a1ac365fcc41ba"
+      },
+      "tensors": {
+        "large": {
+          "shape": [
+            237,
+            169,
+            896
+          ],
+          "dtype": "torch.float32"
+        },
+        "mid": {
+          "shape": [
+            237,
+            196,
+            896
+          ],
+          "dtype": "torch.float32"
+        },
+        "patch": {
+          "shape": [
+            237,
+            225,
+            1,
+            896
+          ],
+          "dtype": "torch.float32"
+        }
+      },
+      "saved_score_shapes": {
+        "coarse": [
+          1680
+        ],
+        "fine": [
+          14400
+        ]
+      },
+      "candidate_count": 10,
+      "memory_count": 12,
+      "memory_pairwise_disjoint_count": 11,
+      "candidate_excluded_pool": 183,
+      "candidate_memory_excluded_pool": 115,
+      "disjoint_candidate_excluded": 48,
+      "disjoint_candidate_memory_excluded": 33,
+      "full_grid_disjoint": 60,
+      "hypothetical_rank_resolution_12": 0.07692307692307693,
+      "hypothetical_rank_resolution_disjoint_heldout": 0.029411764705882353
+    },
+    {
+      "series": "A3Benchmark-TS23",
+      "cache": {
+        "path": "/home/p76141495/vlm4ts_phase_r/g2_p0_cache/A3Benchmark-TS23.pt",
+        "bytes": 501162684,
+        "sha256": "4209633642fb246281e767feeffc36c8345a613bfb052c8e4e7b08d6767a5692"
+      },
+      "tensors": {
+        "large": {
+          "shape": [
+            237,
+            169,
+            896
+          ],
+          "dtype": "torch.float32"
+        },
+        "mid": {
+          "shape": [
+            237,
+            196,
+            896
+          ],
+          "dtype": "torch.float32"
+        },
+        "patch": {
+          "shape": [
+            237,
+            225,
+            1,
+            896
+          ],
+          "dtype": "torch.float32"
+        }
+      },
+      "saved_score_shapes": {
+        "coarse": [
+          1680
+        ],
+        "fine": [
+          14400
+        ]
+      },
+      "candidate_count": 10,
+      "memory_count": 12,
+      "memory_pairwise_disjoint_count": 11,
+      "candidate_excluded_pool": 182,
+      "candidate_memory_excluded_pool": 113,
+      "disjoint_candidate_excluded": 48,
+      "disjoint_candidate_memory_excluded": 32,
+      "full_grid_disjoint": 60,
+      "hypothetical_rank_resolution_12": 0.07692307692307693,
+      "hypothetical_rank_resolution_disjoint_heldout": 0.030303030303030304
+    }
+  ],
+  "wall_seconds": 1.4257629439234734
+}

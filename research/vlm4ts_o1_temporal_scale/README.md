@@ -1,5 +1,7 @@
 # VLM4TS 可優化點審查：避開 MLLM4TS 重疊的單一機制候選
 
+> **2026-10-25 H3／H-Y1 設計調查**：[獨立設計筆記](h3/O1_H3_DESIGN_NOTE.md)。kuo 上既存 artifact／窗口幾何盤點已完成（零新分數、零 forward）；目前 m12／≤2× 的逐序列窗口經驗尾校準版本為 `H3_DESIGN_STOP`，selection-matched null 尚未成立。此判定不否定所有 H3／interval 方法，也不撤銷下方歷史結果；沒有執行品質 pilot。
+
 > **現況（2026-10-25，本段優先於下方所有狀態敘述）**：
 > - **Phase R** `R_REPRODUCED` 只重現論文時期 0be0fc5 的 **w240 基準**（9/9 格）；附錄 w28 的 0.906 **未重現**（G1 pooled 為 0.663），原因見 [O1_REAUDIT_FINDINGS.md](O1_REAUDIT_FINDINGS.md) §A。
 > - **G1**：confirm `G1_CONFIRM_PASS`（同設定下 w28 vs w240 的 raw AUPRC）；NAB guardrail `G1N_GUARDRAIL_FAIL`。
