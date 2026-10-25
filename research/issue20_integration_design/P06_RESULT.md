@@ -10,6 +10,12 @@
 
 一次CPU執行 **125.38秒**，自動600秒hard cap、4 threads，status=COMPLETED。Prepare-only先通過12episode獨立串流／phase、模型hash、位置與896-point對齊檢查；沒有做推論。沒有GPU、真實benchmark、重跑或新資料救分。新協定把scale與alarm calibration分開，因此跨輪變化同時包含生成器與校準流程差異，不是單一原因的因果消融。
 
+## 第二輪審查補充：訓練家族不平衡（僅來源核對）
+
+P0.5的16個train seeds依六家族輪流選一類；point/level/inversion/frequency/repeated/omission序列數為3/3/3/3/2/2。各家族正標記點分別為 **3、144、144、192、144、64**，合計691；point僅占3/691≈0.434%。Binary balanced sample weights只平衡正負點，不平衡家族。這是原source與封存train_positive_rows的核對，沒有重新訓練或新實驗。
+
+因此point退步同時可能涉及稀少spike監督、P0.6尖峰／背景與calibration難度改變，以及條件特徵／融合的泛化問題。不能由本輪結果直接推論時頻融合本質破壞尖峰。下一步只提出[P07_DESIGN_DECISION.md](P07_DESIGN_DECISION.md)，不新增計算或覆寫本結果／Stage B停止條件。
+
 ## 主要point AP（每家族12 episode平均）
 
 | 家族 | full frozen head | continuous max | local+global frozen head | raw local |

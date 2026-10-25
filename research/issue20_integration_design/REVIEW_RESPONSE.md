@@ -58,3 +58,10 @@ At this revision, the protocol is sealed and original assets verified; no P0.6 e
 獨立tester重算1,080組score metrics與12份float64 NPZ、model/source/protocol hashes及paired-episode bootstrap，全部一致；oracle-only共2,304對、每對center-preservation assertion通過，沒有進入formal gates。獨立收據見[verification](simulation_results/p06_transfer/independent_verification.json)。
 
 **Stage B不啟動。** 同七維Logistic與pairing訓練已在協定列為條件階段，但本輪未滿足TRANSFER_RETAINED，故尚未完成這兩個新增監督對照，也不以新訓練替代失敗的frozen transfer。這是明確剩餘工作／停止邊界，不標成研究問題已全部解決。PR仍Draft、Issue26仍open。
+
+
+## Review5641570645：只設計下一機制
+
+接受P0.6為exploratory failure，未把文獻融合方向判死。新增[P07_DESIGN_DECISION.md](P07_DESIGN_DECISION.md)，並在P06_RESULT補原P0.5家族正例3/144/144/192/144/64（合691）的來源核對與binary weighting限制。提出局部突出度限制融合為單一待審候選，必須同時勝過相同L/F輸入的max、mean、hard gate；F明確為含local的原full head，不冒稱獨立interval branch。
+
+既有score的零訓練診斷、raw-feature診斷與新split只列計畫，均未執行；未fit、forward、新score、test-label再分析或改動任何scientific source／舊result JSON。單一score以獨立normal calibration共享alpha=.01；normal support政策／bank更新另案，禁止用abstain掩蓋漏判與誤報。原Stage B保持停止，PR Draft、Issue26 open。這是設計交付，不宣稱新機制效果或已完成P0.7確認。

@@ -1,5 +1,7 @@
 # 連續逐點時頻融合：獨立研究入口
 
+> **最新審查狀態（2026-10-25）：NEXT_MECHANISM_DESIGN_ONLY。** P0.6仍為TRANSFER_FAIL/REFRAME。已提交[P07設計決策](P07_DESIGN_DECISION.md)，補上3/691尖峰正例的監督不平衡、三個競爭假說與共享警報預算；本次未執行新實驗。
+
 研究追蹤：[Issue #26](https://github.com/kuo1234/time-series-research-discovery/issues/26)。這份交付從 main 建立，無需合併 O1 的 Draft PR #21；[#20](https://github.com/kuo1234/time-series-research-discovery/issues/20) 僅為研究背景，其既有 STOP 保留。
 
 **目前：EXPLORATORY_POINTWISE_SIGNAL；ALL_CONTROL_SAFETY=false。** 同一人工生成器的新 test seeds 上，full head 的五個區段家族 macro AP .7023，簡單連續max .6176（差+.0847，paired-seed CI[+.0523,+.1221]）；point AP均1.0。Level與repeated退步，正常漂移／reference未見狀態誤報仍高。這不是實際benchmark有效性或新穎性證明。
