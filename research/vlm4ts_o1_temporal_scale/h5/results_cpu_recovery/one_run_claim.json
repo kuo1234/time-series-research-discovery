@@ -1,0 +1,9 @@
+{
+  "authorization_id": "owner-chat-2026-10-26-h5-recovery-8df7f11-single-cpu-pilot",
+  "git_head_sha": "8df7f11be90bd0b418b4448c313d2be10e663b98",
+  "output_path": "/home/p76141495/h5_recovery_8df7f11_result",
+  "retry_allowed": false,
+  "started_utc": "2026-10-26T03:17:04.916461+00:00",
+  "status": "H5_NO_INCREMENT",
+  "stop_reason": "the fixed five-series batch has no pair-VERIFIED component or no fine-added interval; labels remain NOT_ASSESSED"
+}
