@@ -2,7 +2,9 @@
 
 **獨立研究審查草案｜2026-10-26｜DESIGN_ONLY / NOVELTY_UNRESOLVED / EXECUTION_NOT_AUTHORIZED**
 
-本文件是唯一研究交付。以 #20／PR #21 與 #26／PR #27 的原件、原始論文及作者程式碼為依據；本輪沒有新訓練、forward、資料集／模型下載、GPU、Pilot、Confirm，也沒有重算舊測試以挑方法。候選、門檻、工時與成本均為待審設計，不是觀測結果。既有 STOP 不變；兩條研究線已曝露的資料只用來形成假說，不再當獨立確認集。
+> **審查後前置gate：C1_NO_GO_CURRENT_GATE。** [短篇資料／成本／novelty gate](C1_FEASIBILITY_AND_NOVELTY_GATE.md)優先於下文原始開發排序與時程；目前停止C1 adapter／policy開發，C3僅為下一個待審設計選項，未授權實驗。
+
+本文件為首輪研究交付；審查後只補上述短篇gate。以 #20／PR #21 與 #26／PR #27 的原件、原始論文及作者程式碼為依據；沒有新訓練、forward、資料集／模型下載、GPU、Pilot、Confirm，也沒有重算舊測試以挑方法。候選、門檻、工時與成本均為待審設計，不是觀測結果。既有 STOP 不變；兩條研究線已曝露的資料只用來形成假說，不再當獨立確認集。
 
 ## 1. 研究判斷與核心問題
 
@@ -142,7 +144,7 @@ P07 spike S−L adjusted99.5% CI：AP [−.508429,−.119970]、top1 [−.583333
 
 ## 5. 排序、時程與退出條件
 
-工時按一名碩士生、已有可用CPU與資料存取、剩約10–12週估算；實際deadline未知，這是規劃假設。1高／5低的成本直覺容易混淆，故直接列文字判斷，不做假精確總分。
+實際論文deadline未知，不假設剩餘週數。下列僅為各phase的人力／工程估算，不是已核准連續開發排程；資料前置gate不過即停止。1高／5低的成本直覺容易混淆，故直接列文字判斷，不做假精確總分。
 
 | 順位 | 研究價值 | 難度／可驗證性 | 真實資料需求 | 計算／工程 | 碩論策略 |
 |---|---|---|---|---|---|
@@ -197,9 +199,9 @@ Calibration需在**相同已凍結selection/admission規則**下的獨立正常g
 |---|---|---|
 | L-only全alpha；I-only；雙分支固定OR | 原資料、calibration、incident定義；分別報預算分配 | 檢查只是保留兩支路就夠 |
 | 同L/I的max／mean／hardgate | 相同input availability及threshold預算；不得用oracle full I替部分方法 | 與#27最強簡單融合正面比較 |
-| 固定間隔／輪替scales；uncertainty-only trigger | 每source相同query上限、相同支持長度分布 | 檢查policy是否勝過便宜rule |
-| seeded random與action-type/count-matched null | 每source同query數、scale種類、可用時點；至少10個預封存random seeds全數報 | 檢查額外觀測本身／seed運氣 |
-| support／coverage-matched replay null | 同eligible candidate pool與幾何支持分布；匹配規則不讀test labels | 檢查不是只因多看了事件附近；若無法匹配記NOT_COMPARABLE |
+| 固定間隔／輪替scales；uncertainty-only trigger | 同預封存query上限／deadline與可選support種類，各自在自身state選擇，不事後匹配C1動作 | 檢查policy是否勝過便宜rule；另報實際query與成本 |
+| 可部署seeded random | 各自paid state、同預封存cap／deadline；至少10個seeds全數報，實際query數／種類可不同 | 政策競爭，不依C1實現動作補齊；另報實際成本frontier |
+| action-type／count／support-matched replay null | 可條件化C1實現動作；同eligible pool與幾何支持分布，匹配不讀test labels | 僅條件識別消融，非可部署policy或因果VoI；若無法匹配記NOT_COMPARABLE |
 | C3的EWMA／CUSUM／固定multiscale scan | 共享L、同alpha與延遲限制，成本實測 | 若現有score累積即可，無須active acquisition |
 | 全觀測I；另列dev-only best-action oracle | 前者所有成本照算；後者明列可行集合，明標非部署policy | 全I只作高成本參考；只有包含候選全部action/admission的oracle才可作樂觀上界 |
 
@@ -223,11 +225,11 @@ Calibration需在**相同已凍結selection/admission規則**下的獨立正常g
 
 | 未來階段 | 最小工作與決策 | 預算／退出 |
 |---|---|---|
-| 第1–2週，資料與原始碼可行性 | 查新source身份、GT精度、mode紀錄、有效calibration量；封存split與adapter介面；只在取得另外授權後進行 | 約16–24人時；資料不可識別即停止，不以舊人工confirm補位 |
-| 第3–4週，development | 先跑固定OR／scan／full-observation上界，再估小policy；只dev labels可見 | CPU-only；建議總CPU8小時／RSS4GB cap，超支另審，不擴GPU |
-| 第5–6週，封存對照與測量 | matched-null可比性、causal資訊隔離、selection-matched calibration、point保護與成本帳 | 任何不符合先BLOCKED，不讀confirm labels |
-| 第7週以後，另審單次新confirm | 新source-scoped封存資料，單次評估，完整失敗也交付 | 明確授權與最終wall cap後才啟動；不因本文件取得執行權 |
-| 剩餘時間 | 若有效，只主張一個已知cascade的局部改進並寫邊界；若無效，停止此候選，另審C2或縮題 | 不把失敗重寫成成功，也不預定把論文改成失敗機制論文 |
+| 資料與原始碼可行性（最多2週） | 查新source身份、GT精度、mode紀錄、有效calibration量；封存split與adapter介面；超出metadata範圍需另外授權 | 16–24人時上限；不是需花滿，資料不可識別即停止，不以舊人工confirm補位 |
+| development（前置gate過後另審） | 先比較固定OR／always-on scan／全觀測參考；只有已定義superset oracle才可當上界；再決定是否估policy | 原CPU8小時／RSS4GB僅待審上限，並非授權，不擴GPU |
+| 封存對照與測量（另審） | matched-null可比性、causal資訊隔離、selection-matched calibration、point保護與成本帳 | 任何不符合先BLOCKED，不讀confirm labels |
+| 單次新confirm（另審） | 新source-scoped封存資料，單次評估，完整失敗也交付 | 明確授權與最終wall cap後才啟動；不因本文件取得執行權 |
+| 結果整理 | 若有效，只主張一個已知cascade的局部改進並寫邊界；若無效，停止此候選，另審C2/C3或縮題 | 不把失敗重寫成成功，也不預定把論文改成失敗機制論文 |
 
 ## 7. 對共同問題的最後判斷
 
@@ -237,4 +239,4 @@ Calibration需在**相同已凍結selection/admission規則**下的獨立正常g
 
 本文件經既有證據、取得方法文獻、shift文獻三路查核後整合，另作獨立全文邏輯審查。審查指出的分支0.5%校準解析度、實際誤報成本可比性及全觀測假上界已修正。這不是外部文獻逐篇獨立重現；各來源的閱讀與code深度以第3節為準。文件校驗只檢查文字、來源鏈結格式與單檔diff，未執行實驗。
 
-目前決策：**C1_DESIGN_RECOMMENDED / PUBLICATION_NOVELTY_NOT_PROVEN / EXPERIMENT_NOT_RUN**。本草案只請審查問題定義、優先順序、資料可行性與最小否證協定；不批准任何後續訓練、forward、GPU、Pilot或Confirm，不合併原PR、不關閉原Issue。
+原候選排序：**C1_DESIGN_RECOMMENDED / PUBLICATION_NOVELTY_NOT_PROVEN / EXPERIMENT_NOT_RUN**；審查後現階段決策由[前置gate](C1_FEASIBILITY_AND_NOVELTY_GATE.md)更新為 **C1_NO_GO_CURRENT_GATE**，不得依原排序啟動開發。本草案只請審查問題定義、優先順序、資料可行性與最小否證協定；不批准任何後續訓練、forward、GPU、Pilot或Confirm，不合併原PR、不關閉原Issue。
