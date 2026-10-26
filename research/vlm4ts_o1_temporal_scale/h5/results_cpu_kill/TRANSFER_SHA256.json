@@ -1,0 +1,37 @@
+{
+  "files": {
+    "h5_cpu_8f90a96.exit_code.txt": {
+      "remote_path": "/home/p76141495/h5_cpu_8f90a96.exit_code.txt",
+      "sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2"
+    },
+    "h5_cpu_8f90a96.stderr.log": {
+      "remote_path": "/home/p76141495/h5_cpu_8f90a96.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "h5_cpu_8f90a96.stdout.log": {
+      "remote_path": "/home/p76141495/h5_cpu_8f90a96.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "one_run_claim.json": {
+      "remote_path": "/home/p76141495/vlm4ts_phase_r/h5_cpu_kill_once.claim",
+      "sha256": "414b09032a796c7a16988c181e08ae98ddc612c838ccb0deace0738c8649d701"
+    },
+    "owner_authorization.json": {
+      "remote_path": "/home/p76141495/h5_cpu_owner_grant_8f90a96.json",
+      "sha256": "a431a1fac2660c52da3fba944347a35edb06158da37b4b7e4c83d93d39ec3344"
+    },
+    "partial_failure.json": {
+      "remote_path": "/home/p76141495/h5_cpu_8f90a96_result/partial_failure.json",
+      "sha256": "4d5c87146acb47fe07d5e8afc4292a254396419a5d094952c09651c2dfae2f6d"
+    },
+    "run_manifest.json": {
+      "remote_path": "/home/p76141495/h5_cpu_8f90a96_result/run_manifest.json",
+      "sha256": "4d5c87146acb47fe07d5e8afc4292a254396419a5d094952c09651c2dfae2f6d"
+    }
+  },
+  "historical_h4_claim_sha256_unchanged": {
+    "h4_cpu_pilot_attempt2_once.claim": "72af074c8d15d13050155b5eda97cfde4e42ec7a177cf550f14a37044781d6f0",
+    "h4_cpu_pilot_once.claim": "301a30aee487937c4b0f3977291daac0a8eb3b6414e8f2c7f5fceb98f403a8c6"
+  },
+  "verification": "Downloaded bytes match remote sha256sum after terminal failure"
+}

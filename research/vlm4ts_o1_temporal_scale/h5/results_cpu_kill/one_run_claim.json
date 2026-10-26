@@ -1,0 +1,11 @@
+{
+  "authorization_id": "owner-chat-2026-10-26-h5-8f90a96-single-cpu-kill-test",
+  "elapsed_seconds": 10.673,
+  "failure_stage": "all_five_no_label_scoring_policy_preflight",
+  "failure_type": "ValueError",
+  "git_head_sha": "8f90a96e479350b6e095887a16680e9f4a1f9cd1",
+  "output_path": "/home/p76141495/h5_cpu_8f90a96_result",
+  "retry_allowed": false,
+  "started_utc": "2026-10-26T02:15:47.466277+00:00",
+  "status": "H5_TECH_BLOCKED"
+}
