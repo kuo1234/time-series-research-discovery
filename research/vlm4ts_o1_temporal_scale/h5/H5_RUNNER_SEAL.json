@@ -1,0 +1,55 @@
+{
+  "claim_name": "h5_cpu_kill_once.claim",
+  "cpu_threads": 4,
+  "expected_cache_sha256": {
+    "A3Benchmark-TS13": "27a52421eb181c5287de2fd59ade55da37188e940812bc1790a1ac365fcc41ba",
+    "A3Benchmark-TS2": "45bd32498a3d7cbfdd92eda7fbaa3cc23b02c687597ba8e2ce36d7196fc4f80c",
+    "A3Benchmark-TS23": "4209633642fb246281e767feeffc36c8345a613bfb052c8e4e7b08d6767a5692",
+    "A3Benchmark-TS4": "f0ee3b398f816a1d8b9ef733f1d5d3eb2523c343a3e77d07c900212b9e1c72d8",
+    "A3Benchmark-TS5": "ba29c6b40bbee32ef69bdab3dcd24047f72013d4aecaea798069e67df222c6d8"
+  },
+  "expected_orion_commit": "10b76ac4830af1750c67c85e002a0f36f4395807",
+  "expected_upstream_commit": "0be0fc57112debc488b646202884547465d4a0fa",
+  "expected_upstream_ref": "0be0fc5",
+  "files": {
+    "research/vlm4ts_o1_temporal_scale/g2/g2_fc_harness.py": "b236faa96e839bafee4a79a31f0066d801bcb37e199d13ae42e813aa735783c2",
+    "research/vlm4ts_o1_temporal_scale/g2/g2_p0_harness.py": "8f66b96a61401f72873ece58b63a60d43d9d708db486e01f974b7dcbd54e0954",
+    "research/vlm4ts_o1_temporal_scale/h3/inventory.json": "1b14dc2bc245b044d260d2cb88498be393922832e38001fb14567d309c5279f0",
+    "research/vlm4ts_o1_temporal_scale/h4/H4_CPU_SEAL.json": "eec331025e850cef6fba895344e1ea6b73b53c7ac5cf861c72c848bc43526794",
+    "research/vlm4ts_o1_temporal_scale/h4/h4_cpu_harness.py": "0359bc6dff559197f94bc408b06f5bdcf505fd59d86b54af6ee4c9ef77d44c53",
+    "research/vlm4ts_o1_temporal_scale/h5/H5_CPU_PROTOCOL.md": "7a8d1daaee9901577bb58a8162e7249786c9622b8a790d3649856d1e9044b5c0",
+    "research/vlm4ts_o1_temporal_scale/h5/H5_METHOD_CANDIDATES.md": "b6771bda0d31ba26b64c67495a71b680a832f65cb9851cb3f38a26c4c75028bd",
+    "research/vlm4ts_o1_temporal_scale/h5/H5_RUNNER_IMPLEMENTATION_PLAN.md": "cbf776b132200a799cea2507b6a6dc24ea49bcdd96d6433515a8d474afbc061b",
+    "research/vlm4ts_o1_temporal_scale/h5/H5_RUNNER_PROTOCOL.md": "8d689db65b6d8ea38f7670fb4318c2967a2d9872da06d99682ee3d941509c6a4",
+    "research/vlm4ts_o1_temporal_scale/h5/H5_RUNNER_VERIFICATION.md": "73e27a89a025a1bbe4cf52d911c28caae042caea25cf6e72ba1cc695a3577e10",
+    "research/vlm4ts_o1_temporal_scale/h5/h5_cpu_contracts.py": "4ee6d2f9e2ab347c3fca77ee264019599b1fd46b4adcda3828f18db9fa2ee616",
+    "research/vlm4ts_o1_temporal_scale/h5/h5_cpu_runner.py": "cb4b4b71f09587792fe927b12ce7c6556795116d452fa79e4c58e237a75fbcc2",
+    "research/vlm4ts_o1_temporal_scale/h5/h5_evaluation.py": "3ff2732a8d70d69ec261daccdcd1a7d0c20d9a5dfeaccf56b358d2dc7d4d8313",
+    "research/vlm4ts_o1_temporal_scale/h5/h5_mock_fixtures.json": "119d57c6f8cceec386810c040a8c6002ff2f27f0b1d531048d77305403717d43",
+    "research/vlm4ts_o1_temporal_scale/h5/h5_policy.py": "a226a612d54eb32561b4bef17ff7748977b7b6c8f453e6cd4dc55271ff179f2a",
+    "research/vlm4ts_o1_temporal_scale/h5/h5_scoring.py": "c8be6c6ac45a8ba793662811caab0925d982871f44d9b5944a38ea6df98c2ba8",
+    "research/vlm4ts_o1_temporal_scale/h5/test_h5_cpu_contracts.py": "8ccd5888f23f15e45d409076bbd0f4d1d0d1ec62fa9903f19f246410e21c0c24",
+    "research/vlm4ts_o1_temporal_scale/h5/test_h5_cpu_runner.py": "b2cc674f3461c625ca4b6bbc5ee6171ecb31d5ae924c5f06c0822056bb52a0ff",
+    "research/vlm4ts_o1_temporal_scale/h5/test_h5_evaluation.py": "afeecab567732cf101ccb1f2a3466f120b4975dd0bf2edcda5cc23abb996fcad",
+    "research/vlm4ts_o1_temporal_scale/h5/test_h5_policy.py": "d97e049a19c2d7f28d741ce6882560933b0e826d8f3bc5f4e61ea2f154bfba9e",
+    "research/vlm4ts_o1_temporal_scale/h5/test_h5_scoring.py": "5163a61743b049d178f6e61f6acf216c71eb2f17060ab07068ae944b7367d718"
+  },
+  "live_runner_implemented": true,
+  "outer_watchdog": {
+    "kill_after_seconds": 10,
+    "term_seconds": 900
+  },
+  "parent_preparation_commit": "7a34c33b581d6bf7a66f7eac32ffd15449b60011",
+  "private_run_authorized": false,
+  "review_task": "https://github.com/kuo1234/time-series-research-discovery/issues/20#issuecomment-6400386106",
+  "schema_version": "o1-h5-cpu-runner-seal-v1",
+  "scope": "COMPLETE_GUARDED_CPU_RUNNER_PREPARATION_ONLY",
+  "series_ids": [
+    "A3Benchmark-TS2",
+    "A3Benchmark-TS4",
+    "A3Benchmark-TS5",
+    "A3Benchmark-TS13",
+    "A3Benchmark-TS23"
+  ],
+  "wall_cap_seconds": 900
+}
