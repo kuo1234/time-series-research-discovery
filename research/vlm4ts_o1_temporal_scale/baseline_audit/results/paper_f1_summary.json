@@ -1,0 +1,50 @@
+{
+ "validation_vs_phase_r": {
+  "YAHOOA3": {
+   "paper": 0.614,
+   "ORIG_repo": 0.6141,
+   "ok": true
+  },
+  "artificialWithAnomaly": {
+   "paper": 0.545,
+   "ORIG_repo": 0.5455,
+   "ok": true
+  },
+  "realAdExchange": {
+   "paper": 0.615,
+   "ORIG_repo": 0.6154,
+   "ok": true
+  }
+ },
+ "validation_pass": true,
+ "orig_vs_paper_table1": {
+  "artificialWithAnomaly": {
+   "paper_ViT4TS": 0.545,
+   "ORIG_repo_F1max": 0.5455
+  },
+  "realAWSCloudwatch": {
+   "paper_ViT4TS": 0.4,
+   "ORIG_repo_F1max": 0.4
+  },
+  "realAdExchange": {
+   "paper_ViT4TS": 0.615,
+   "ORIG_repo_F1max": 0.6154
+  },
+  "realTraffic": {
+   "paper_ViT4TS": 0.615,
+   "ORIG_repo_F1max": 0.6154
+  },
+  "realTweets": {
+   "paper_ViT4TS": 0.597,
+   "ORIG_repo_F1max": 0.5974
+  },
+  "YAHOOA3": {
+   "paper_ViT4TS": 0.614,
+   "ORIG_repo_F1max": 0.6141
+  },
+  "YAHOOA4": {
+   "paper_ViT4TS": 0.565,
+   "ORIG_repo_F1max": 0.4423
+  }
+ }
+}
