@@ -3,7 +3,7 @@ Reads OUT/scores/<set>/<f>.npz from e_align_stage1_score.py, labels from the ori
 recovered-fraction reference) the existing G1-B w28 `_agg.npy`. Definitions reuse the sealed g1_pilot_metrics helpers:
 M1 = AP(point labels, raw aligned score); M2 = AP(labels, upstream EWMA); pooled per-alpha repo + Orion-unweighted counts.
 Primary: A3 macro dM1(FIXED-ORIG) over 100 series, series-level paired bootstrap (2000, seed 20261027, percentile 95%).
-Usage: python e_align_stage1_metrics.py <RUN> <OUT>
+Usage: python e_align_stage1_metrics.py <RUN> <OUT> [--exploratory]
 """
 import ast, json, pathlib, sys
 import numpy as np, pandas as pd
@@ -15,6 +15,7 @@ import g1_pilot_metrics as gp
 from e_align_stage0 import arm_path
 
 RUN = pathlib.Path(sys.argv[1]).resolve(); OUT = pathlib.Path(sys.argv[2]).resolve()
+EXPLORATORY = "--exploratory" in sys.argv[3:]  # Amendment 1: Stage 0 stopped the confirmatory chain
 ALPHAS = gp.ALPHAS; VARS = ["ORIG", "FIXED", "PONLY"]; SEED = 20261027; NB = 2000; R = 40
 SETS = {"A3_w240": ("YAHOOA3", 240, 60), "NAB_w240": (None, 240, 60), "A3P20_w28": ("YAHOOA3", 28, 7), "A4_w240": ("YAHOOA4", 240, 60)}
 
@@ -121,6 +122,9 @@ def main():
             V["final"] = "ARTIFACT_MATERIAL" if V["A4"] == "A4_REPLICATES" else "ARTIFACT_A3_ONLY"
         else:
             V["final"] = "ARTIFACT_MINOR" if V["A4"] == "A4_REPLICATES" else "ARTIFACT_MINOR_A3_ONLY"
+    if EXPLORATORY:
+        V = {k: f"EXPLORATORY_{v}" for k, v in V.items()}
+        summary["mode"] = "EXPLORATORY_AFTER_STAGE0_STOP (Amendment 1): not a confirmation"
     summary["verdicts"] = V
     OUT.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(per_rows).round(5).to_csv(OUT / "e_align_per_series.csv", index=False)
