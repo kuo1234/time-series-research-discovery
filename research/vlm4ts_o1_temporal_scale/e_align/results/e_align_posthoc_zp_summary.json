@@ -1,0 +1,27 @@
+{
+ "mode": "POST_HOC_EXPLORATORY (single pre-specified zero-phase variant)",
+ "A3_w240": {
+  "AP_EWMA_causal_ORIG": 0.0819,
+  "AP_ZP_ORIG": 0.0516,
+  "AP_EWMA_causal_FIXED": 0.05,
+  "AP_ZP_FIXED": 0.1337,
+  "AP_EWMA_causal_PONLY": 0.0532,
+  "AP_ZP_PONLY": 0.1286
+ },
+ "NAB_w240": {
+  "AP_EWMA_causal_ORIG": 0.3263,
+  "AP_ZP_ORIG": 0.3452,
+  "AP_EWMA_causal_FIXED": 0.3104,
+  "AP_ZP_FIXED": 0.3391,
+  "AP_EWMA_causal_PONLY": 0.2796,
+  "AP_ZP_PONLY": 0.31
+ },
+ "A3P20_w28": {
+  "AP_EWMA_causal_ORIG": 0.1289,
+  "AP_ZP_ORIG": 0.1875,
+  "AP_EWMA_causal_FIXED": 0.0939,
+  "AP_ZP_FIXED": 0.2696,
+  "AP_EWMA_causal_PONLY": 0.092,
+  "AP_ZP_PONLY": 0.2848
+ }
+}
