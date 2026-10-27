@@ -2,15 +2,29 @@
 
 > **文件性質**：外部技術／研究複審材料（read-only technical review package）。非論文方法成功宣告、非新的執行授權、非可直接部署說明。
 >
-> **版本基準**：2026-10-26；研究分支 <code>research/vlm4ts-o1-temporal-scale</code>；撰寫時 HEAD <code>737866ccc37a55c183ca11551dc439fcd34c341d</code>；Draft [PR #21](https://github.com/kuo1234/time-series-research-discovery/pull/21)、[Issue #20](https://github.com/kuo1234/time-series-research-discovery/issues/20)。**本文件加入後 HEAD 會向前移動；所列來源／實驗 SHA 仍是歷史不可變基準。**
+> **版本基準與更新**：原稿 2026-10-26，**技術更新 2026-10-27（O1/GX v2）**；研究分支 <code>research/vlm4ts-o1-temporal-scale</code>；撰寫時 HEAD <code>737866ccc37a55c183ca11551dc439fcd34c341d</code>；Draft [PR #21](https://github.com/kuo1234/time-series-research-discovery/pull/21)、[Issue #20](https://github.com/kuo1234/time-series-research-discovery/issues/20)。**本次更新只修改這份導讀文件；H5 原始證據不變。GX 的實驗位於另一個尚未合併的 Draft PR #36，應以固定 commit 的跨分支連結閱讀，不可當成 PR #21 已包含的執行內容。**
 >
-> **最終狀態**：Phase R 基準重現 PASS；G1「全面使用 w28」於 Yahoo A3 改善，但 NAB Art/AdEx guardrail FAIL；H4 局部重疊聚合改善、整體方法 screen FAIL；H5 技術數值修復完成，但 Recovery 試驗依預先註冊的 label-free 條件停於 **<code>H5_NO_INCREMENT</code>**。H5 的 AP／F1／FP、相對 23 arms 品質、方法新穎性與跨資料集改善 **NOT_ASSESSED**。**請勿把 H5_NO_INCREMENT 寫成實測模型 F1 降低。**
+> **H5 歷史狀態**：Phase R 基準重現 PASS；G1「全面使用 w28」於 Yahoo A3 改善，但 NAB Art/AdEx guardrail FAIL；H4 局部重疊聚合改善、整體方法 screen FAIL；H5 技術數值修復完成，但 Recovery 試驗依預先註冊的 label-free 條件停於 **<code>H5_NO_INCREMENT</code>**。H5 的 AP／F1／FP、相對 23 arms 品質、方法新穎性與跨資料集改善 **NOT_ASSESSED**。**請勿把 H5_NO_INCREMENT 寫成實測模型 F1 降低。**
+
+## 目前研究位置速覽（請外部 Reviewer 先讀）
+
+**2026-10-27 現況不是「H5 現在還在調參」，而是兩條明確分開的研究／證據線：**
+
+| 線別 | 研究對象與執行方式 | 最強的實測結論 | 不可宣稱 |
+|---|---|---|---|
+| **O1/H5（歷史、終止）** | w240 coarse → 有預算的 w28 fine requery；固定 M12；原始 ViT4TS scoring + H5 8+2 gate | H5 Recovery 400 paid cached-score calls、parity PASS；1 verification action、0 verified pair；`H5_NO_INCREMENT` before labels | H5 改善 F1/FP，或 H5 已經測得 F1 降低 |
+| **GX P0–P1（工程完成）** | 固定28個原始值，FULL240 / PAD28 / PARTIAL120，校正 pixel↔raw-time mapping | 54 CPU geometry tests（後續整體套件 122 passed／1 skipped）；保留未觀測時間點 | PAD 是更正確或更好的異常表示 |
+| **GX P2（真實探索 Pilot 完成；已停止）** | 同一凍結 CLIP ViT、3 序列、每條4個 query，三種 Query × 三種 M12 渲染；另有位置、反轉、合成 context controls | **198 真實 image forwards、144 Query–Memory pairs、288 native scoring paths、144/144 Source/Adapter parity、最大差異0**；影像渲染／Reference 表示對分數和部分排名有可見影響 | PAD 提升 AP/F1、改動來源只有 X 軸、或可以拆出唯一的「shape% vs rendering%」 |
+
+**GX 的最重要反例：** A3 TS4 相對 FULL/FULL，在共同原時間點的四個 Query 中位 MAD 從 PAD-query/FULL-memory 的 **0.11304** 變為 PAD-query/PAD-memory 的 **0.01142**；但 PAD/PAD 的四 Query Spearman 仍 **0**，Top-2 Jaccard 仍 **1/3**。**同一渲染的 Memory 可以讓分數更接近原基準，卻不保證「哪個窗口比較異常」的排序被保留。** 詳 §15–§16。
+
+**現在可供跨領域審查的中心假說：** frozen vision encoder + normal reference matching 的異常分數，可能對 *query/reference preprocessing consistency、視角／位置、reference coverage 和 token geometry* 敏感。這是已觀測的**敏感性問題**，還不是可靠度修正的新方法，也沒有在**真實影像異常偵測**資料上驗證。若要轉向 image anomaly detection，請看 §17–§19 的可遷移／不可遷移條件與否證實驗。
 
 ## 0. 供外部 Reviewer 先讀（Executive summary）
 
 O1 的研究問題是：在不訓練新的視覺模型、且單一部署組態影像編碼成本不超過 w240 coarse-only 的 2 倍下，能否以 **label-free 時間多尺度選擇**，改善 ViT4TS 的時序異常偵測品質？其核心張力是短窗口放大瞬時異常，卻可能失去長時間脈絡與事件覆蓋。
 
-截至 H5，實作不是新 Backbone。它使用固定論文時期 CLIP-based ViT／few-shot patch-memory anomaly scoring；在前端加上 w240 coarse 排名、只支付 10 個 w28 fine query；在後端加上 branch agreement／時間邊緣／驗證視角的異常警報採納策略。H5 的「8+2」是先買 8 個不重疊候選，再逐次決定剩下 2 個位置用於 **new coverage** 或 **verification requery**。
+歷史 H5 實作不是新 Backbone。它使用固定論文時期 CLIP-based ViT／few-shot patch-memory anomaly scoring；在前端加上 w240 coarse 排名、只支付 10 個 w28 fine query；在後端加上 branch agreement／時間邊緣／驗證視角的異常警報採納策略。H5 的「8+2」是先買 8 個不重疊候選，再逐次決定剩下 2 個位置用於 **new coverage** 或 **verification requery**。
 
 **已觀測**：五條 Yahoo A3（TS2/4/5/13/23）的 Recovery Runner 以快取 token 在 CPU 完成 400 次 paid scoring、每次 7 項固定 P0 parity；B 僅做 1 次 verification requery，108 個 anchor proposal components、0 個 pair-VERIFIED components、3 個 pre-label fine-added intervals。因規格要求整批至少有驗證成功的成分且有 Fine 新增區間，於標籤解鎖前 STOP；不知新增區間是否為真異常。此結果只支持「目前這套 H5 選擇＋採納機制在固定小型探索集上不具足夠機制增量」。
 
@@ -18,7 +32,7 @@ O1 的研究問題是：在不訓練新的視覺模型、且單一部署組態�
 
 ### Short English abstract for independent reviewers
 
-This branch studies **training-free, budget-constrained temporal multi-resolution anomaly detection** on top of a frozen, paper-era ViT4TS implementation. The model architecture, CLIP weights and canonical P0 fine anomaly scoring are unchanged. The interventions are an explicit candidate-excluded 12-view reference memory, coarse-to-fine temporal window allocation (w240 → up to ten w28 queries), an 8+2 sequential choice between new coverage and paid context re-observation, and a role-aware coarse/fine alert admission gate. A pre-registered, five-series cached-CPU recovery pilot established 400/400 source numerical parity checks, but produced only one verification action and zero successfully verified pairs. The **label-blind H5_NO_INCREMENT** gate stopped before anomaly ground-truth access: no H5 precision, recall, AP, F1, novelty or deployment benefit has been measured. This document separates pinned source facts, exploratory findings, unverified hypotheses and proposed future research.
+This branch studies **training-free, budget-constrained temporal multi-resolution anomaly detection** on top of a frozen, paper-era ViT4TS implementation. The model architecture, CLIP weights and canonical P0 fine anomaly scoring are unchanged. The interventions are an explicit candidate-excluded 12-view reference memory, coarse-to-fine temporal window allocation (w240 → up to ten w28 queries), an 8+2 sequential choice between new coverage and paid context re-observation, and a role-aware coarse/fine alert admission gate. A pre-registered, five-series cached-CPU recovery pilot established 400/400 source numerical parity checks, but produced only one verification action and zero successfully verified pairs. The **label-blind H5_NO_INCREMENT** gate stopped before anomaly ground-truth access: no H5 precision, recall, AP, F1, novelty or deployment benefit has been measured. This document separates pinned source facts, exploratory findings, unverified hypotheses and proposed future research. **2026-10-27 update:** a separate, now-closed GX experiment used 198 real frozen ViT image forwards across 3 exploratory series and a crossed Query/Reference 3×3 rendering design. Matched Query/Reference rendering typically reduced common-time score deviations relative to a canonical FULL/FULL configuration, **but did not ensure stable four-query rankings**. With no anomaly labels, neither improved anomaly detection nor a unique signal-vs-renderer attribution was established. We outline a *hypothetical*, untested transfer to native industrial image anomaly detection, against memory-based baselines.
 
 ## 1. 上游原始系統與研究邊界
 
@@ -62,10 +76,13 @@ Raw univariate time series
 | H4 | [CPU Attempt 2](h4/H4_CPU_ATTEMPT2_RESULT.md)：固定 P5 同 support，MEAN−OWNER Fine-U raw AP +0.055355（4/5 正）；但 full post AP、pooled F1、FP safeguard FAIL；P5 覆蓋 18/48 events vs S10 28/48 | 只有局部 aggregation 訊號，無 end-to-end 方法成功；捨棄未看見窗口有明顯 opportunity cost |
 | H5 原始 | [第一次 CPU 終止](h5/H5_CPU_KILL_RESULT.md)：TS2 第一個 paid view 因 Large branch 融合前非有限值，被過度嚴格的 H5 finite assert 擋下，labels0 | TECH_BLOCKED 是工程數值契約失配，不能當方法 FAIL |
 | H5 Recovery | [最終結果](h5/H5_RECOVERY_CPU_RESULT.md)：400/400×7 parity PASS，B verify=1、pair-VERIFIED=0、fine-added=3；<code>H5_NO_INCREMENT</code> pre-label STOP | **方法機制門檻未達**，H5 AP／F1、對照組品質及 novelty 沒有被測量 |
+| GX P0/P1 | [PR #36 / GX geometry](https://github.com/kuo1234/time-series-research-discovery/pull/36)：FULL240、PAD28、PARTIAL120 三種 renderer 與有效時間遮罩、像素對齊 | 工程／合成對照；不是異常品質改善 |
+| GX P2 real pilot | [Result@006824f](https://github.com/kuo1234/time-series-research-discovery/blob/006824fe9aec860c27848a521ab37a5ebd231ac1/research/vlm4ts_o1_temporal_scale/gx_geometry/GX_P2_PILOT_RESULT.md)；198 real ViT forwards、144 pairs、288 native paths，parity0；三條序列皆有 rendering/reference score sensitivity | label-free、n=3、4 query/series；**PAD_OOD_RISK / REFRAME**，不能判斷 anomaly detection 是否改善 |
+| GX 收尾 | [3×3 matched M12 summary@ae516ff](https://github.com/kuo1234/time-series-research-discovery/blob/ae516ffd466cd65a36a03f63cec55ed20569c5a3/research/vlm4ts_o1_temporal_scale/gx_geometry/GX_P2_MATCHED_MEMORY_SUMMARY.md)；只整理既有 score | 沒有新增 Forward；GX Pilot CLOSED／STOP，不再重跑 |
 
 **資料界線**：G1 80-series 確認集與 H5 五條重複探索的 A3 pilot 不是同一種證據等級。H5 五序列反覆出現在 H3/H4/H5 設計與故障分析；任何後續改良都不可將其當成新的 held-out confirmation。A4、NAB Art/AdEx、未讀資料上的 **H5 方法確認仍 NOT_ASSESSED**。
 
-## 3. 目前 H5 Recovery 完整資料流
+## 3. 歷史 H5 Recovery 完整資料流（已終止；不是目前實驗入口）
 
 ~~~text
 Input: single full univariate series x[0:T], offline (NOT streaming)
@@ -285,7 +302,7 @@ H5 首次試驗封存 commit <code>cedd333</code> 是另一份已消耗 claim �
 
 ## 9. Code-level source map（閱讀路徑）
 
-以下連結均指向此研究目錄，供 Reviewer 直接交叉查驗；上游原始程式始終保持獨立。
+下表仍是 PR #21 的歷史 O1/H5 程式；**GX P0–P2 原始碼與證據不在此分支的相對路徑**，固定連結見 §13–§19。上游原始程式始終保持獨立。
 
 | 目的 | 建議入口 |
 |---|---|
@@ -304,7 +321,7 @@ H5 首次試驗封存 commit <code>cedd333</code> 是另一份已消耗 claim �
 | Recovery 事實與 artifact 指紋 | [H5_RECOVERY_CPU_RESULT](h5/H5_RECOVERY_CPU_RESULT.md)、[TRANSFER_SHA256](h5/results_cpu_recovery/TRANSFER_SHA256.json) |
 | Recovery 無標籤輸出（大檔） | [no_label_preflight.json](h5/results_cpu_recovery/no_label_preflight.json)、[run_manifest.json](h5/results_cpu_recovery/run_manifest.json) |
 
-**Reader note**：本研究目錄 README 上方「最新」目前停在 H4。請以本文件 + H5 Recovery 的 immutable results 為準；不要因 README 的歷史段落將 H5 說成尚未執行或已得到品質 PASS。本文件為新增解說，不修改任何歷史 source/seal。
+**Reader note**：本目錄 README 的歷史「最新」若停在 H4，應以本文件、H5 immutable results 和 §13–§19 的 GX 跨分支固定 refs 為準。H5 不曾得到品質 PASS，GX 完成真實模型 Pilot 也不代表偵測品質 PASS。
 
 ## 10. 待外部質疑的設計／科學問題
 
@@ -354,9 +371,229 @@ H5 首次試驗封存 commit <code>cedd333</code> 是另一份已消耗 claim �
 2. O1 原始研究 [Issue #20](https://github.com/kuo1234/time-series-research-discovery/issues/20)、[Draft PR #21](https://github.com/kuo1234/time-series-research-discovery/pull/21)。此 PR 含多輪未合併研究與負結果；不代表已通過論文驗收。
 3. [H4 Attempt2](h4/H4_CPU_ATTEMPT2_RESULT.md) 的 result commit <code>64aeedb</code>；[H5 first STOP](h5/H5_CPU_KILL_RESULT.md) result commit <code>cedd333</code>；H5 repaired runner <code>8df7f11</code>；[H5 Recovery terminal STOP](h5/H5_RECOVERY_CPU_RESULT.md) result commit <code>737866c</code>。
 4. H5 及 H4 已消耗之永久 claim 都不得重設或重跑。新研究需要獨立協定、資料與授權。本文件不是 CLI 執行手冊，也不提供生成授權 JSON 或繞過 claim 的操作。
-5. 所有 private cache tokens、時間序列原始值、逐點分數和 labels 都**不附在此文件**；Repo 內保留的是必要的彙整計數、hash、非私密選窗 ledger 與審計紀錄。
+5. 所有 private cache tokens、時間序列原始值、逐點分數和 labels 都**不附在此文件**；O1/H5 的封存與 GX 的跨分支 derived-score artifacts 具有不同的資料邊界；GX 真實 Pilot 的授權衍生分數在 PR #36，詳 §16。
 6. 用於重現統計結果的 cache/資料來源和某些大檔只在受控環境可取得；外部 Reviewer 若無相同授權環境可做**靜態方法審查、計數交叉查核與對照設計評估**，不能假裝獨立重跑了 GPU/CPU 私有 pipeline。
 7. H5 正式 terminal 結論：<code>H5_NO_INCREMENT (PRELABEL)</code>；**數值 fidelity 已核對，異常偵測品質尚未獲得標籤測量**。研究結論與工程完成度須分開。
+
+## 13. 2026-10-27 GX 後的整體研究架構（跨分支；獨立於 H5）
+
+### 13.1 研究對象、因果因素與兩條流程
+
+**研究系統仍是 ViT4TS Stage 1 的 frozen CLIP-based image encoder + patch/region normal-memory matching。** 但兩個實驗**不是同一個方法**：
+
+- **H5（歷史，已終止）**：選哪個 temporal window 才值得支付 Fine 影像，以及細窗是否可加入告警。它是 *acquisition / decision policy* 問題；結果固定為 pre-label `H5_NO_INCREMENT`。
+- **GX（2026-10-27 完成探索）**：對相同原始28點、相同 Y normalization、相同 backbone、相同 12 個參考來源索引，改變 X 軸 renderer 與 Query/M12 的渲染組合，檢查 *representation & reference consistency* 如何影響 frozen-score。它沒有 H5 的 coarse candidate selector、8+2、警報 gate 或 event evaluator；研究結論不可合併。
+- **未來 image AD（尚未執行）**：若不再把時序轉成線圖，而直接輸入工業影像，要重新設計 ROI 座標、擷取與 Resize/Padding controls、正常參考庫及像素分數對齊，不能宣稱 GX 結果直接移植。
+
+```text
+                       RESEARCH EVIDENCE MAP
+                  same paper-era CLIP/ViT reference
+                                |
+                +---------------+----------------+
+                |                                |
+    O1/H5 (historical STOP)                GX (pilot CLOSED)
+    raw TS -> W240 coarse                  raw TS -> global detrend/minmax
+      -> K10 candidate select               -> fixed W28 raw numeric windows
+      -> selected W28 Fine                   -> X renderer G in:
+      -> fixed M12 -> source score                FULL240 / PAD28 / PARTIAL120
+      -> branch gate & 8+2                   -> same 12 M12 indices, render H in:
+      -> coarse OR fine alerts                   FULL240 / PAD28 / PARTIAL120
+      -> H5_NO_INCREMENT                     -> frozen ViT tokens
+                                               -> source P0 few_shot + 2D fusion
+                                               -> source-native map/vector
+                                               -> GX pixel-support / raw-time map
+                                               -> 3 x 3 Query G × Ref H contrasts
+                                               -> rank, MAD, support, interactions
+                                               -> REFRAME / PAD_OOD_RISK
+                                                     |
+                                                     v
+                                     cross-domain scientific question:
+                                  image resizing / crop / letterbox / ROI
+                                  vs normal-memory representation reliability
+                                  -> NOT YET IMPLEMENTED OR TESTED
+```
+
+**控制因素與不可控制因素**：GX 固定每條序列的 numeric samples、固定全序列 global Y、固定 Query IDs／M12 reference IDs、encoder checkpoint、P0 matching/scorer。改變的是影像幾何、背景／絕對位置，以及 Query/M12 哪一方被渲染。這種介入能識別**此一 intervention family 下的條件分數敏感度**，無法辨識唯一的「幾％異常分數來自真實形狀」；缺少交叉的 `shape × renderer` factorial，且 OOD padding 與非線性 attention 可能有交互項。
+
+### 13.2 Geometry 與有效時間支持契約
+
+| 影像呈現 | 同樣的 28 個資料點在 240px 畫布的 X 範圍 | Pixel→time/對齊 | 真實 scored source-time support |
+|---|---|---|---|
+| FULL240 | 橫向鋪滿；約239/27≈8.85px/相鄰點 | 原生影像240欄 → 原始28個時間點；保留原始 harmonic structural support | **25/28** |
+| PAD_CENTER | 保留約1px/點；訊號位於中間約28px，其餘白色／空白 | 只把有效 ROI 像素映射回28個來源點 | **28/28** |
+| PARTIAL_CENTER | 同28點置於中間120px | 與實際120px ROI 對應回28個來源點 | **28/28** |
+| PAD_LEFT | 28px 訊號移至左側 | 不同 absolute patch positions；時間支援單獨求交集 | **28/28** |
+| PAD_RIGHT | 28px 訊號移至右側 | 位移後撞到 source harmonic valid-support 缺口 | **4/28** |
+| TRUE_CONTEXT_COMPOSITE240 | 中央28px 完全複製 PAD 的相同 ROI 像素；外212px 使用實際240點上下文繪製 | 人為拼接、有 seams；不是天然 w240 renderer | **28/28** |
+
+**極重要的分界**：避免把 padding 空白映射成新的時間點，是**投影/支援正確性**；不代表空白不會經 CLIP attention、positional embedding 和 Patch token 改變 encoder 表示。PAD28 中央只橫跨約3個 ViT patch 欄，FULL240 橫跨15欄，PARTIAL120 橫跨約9欄。不能稱 PAD 是「除去視覺扭曲的無偏地面真值」。未觀測位置 = NOT_OBSERVED；不能設零、算成 normal、或混入共同時間比較。
+
+Y 軸亦不應被誤診：固定上游 `preprocess.py` **全序列** detrend + global minmax，`standardization=True` -> `y_scale=(0,1)`；`draw_image.py` 會強制 `plt.ylim((0,1))`。**本系統不是每個 w28 窗口局部自動縮放 Y**；GX 檢驗 X 幾何／reference 錯配，而非修正一個不存在的 per-window Y auto-scaling bug。
+
+## 14. GX P2 真實 Pilot 的程式、資料與評估契約
+
+### 14.1 來源錨點（GX 不在此檔所在的 PR #21 分支）
+
+| 目的 | PR #36 的固定版本／檔案 |
+|---|---|
+| 完整 GX 專案與 source/mapping 入口 | [PR #36@ae516ff](https://github.com/kuo1234/time-series-research-discovery/tree/ae516ffd466cd65a36a03f63cec55ed20569c5a3/research/vlm4ts_o1_temporal_scale/gx_geometry) |
+| 原始 Geometry/source audit | [GX_SOURCE_GEOMETRY_AUDIT.md](https://github.com/kuo1234/time-series-research-discovery/blob/ae516ffd466cd65a36a03f63cec55ed20569c5a3/research/vlm4ts_o1_temporal_scale/gx_geometry/GX_SOURCE_GEOMETRY_AUDIT.md) |
+| Renderer + source-time projection | [renderer.py](https://github.com/kuo1234/time-series-research-discovery/blob/ae516ffd466cd65a36a03f63cec55ed20569c5a3/research/vlm4ts_o1_temporal_scale/gx_geometry/renderer.py), [geometry.py](https://github.com/kuo1234/time-series-research-discovery/blob/ae516ffd466cd65a36a03f63cec55ed20569c5a3/research/vlm4ts_o1_temporal_scale/gx_geometry/geometry.py) |
+| 實際 Query/Reference 矩陣／來源與 Runtime | [GX_P2_MATRIX.json](https://github.com/kuo1234/time-series-research-discovery/blob/ae516ffd466cd65a36a03f63cec55ed20569c5a3/research/vlm4ts_o1_temporal_scale/gx_geometry/GX_P2_MATRIX.json), [runtime_adapter/](https://github.com/kuo1234/time-series-research-discovery/tree/ae516ffd466cd65a36a03f63cec55ed20569c5a3/research/vlm4ts_o1_temporal_scale/gx_geometry/runtime_adapter) |
+| 真實 Pilot 實驗結果、限制 | [GX_P2_PILOT_RESULT@006824f](https://github.com/kuo1234/time-series-research-discovery/blob/006824fe9aec860c27848a521ab37a5ebd231ac1/research/vlm4ts_o1_temporal_scale/gx_geometry/GX_P2_PILOT_RESULT.md) |
+| 27 個 3×3 Matrix cells | [GX_P2_MATCHED_MEMORY_SUMMARY@ae516ff](https://github.com/kuo1234/time-series-research-discovery/blob/ae516ffd466cd65a36a03f63cec55ed20569c5a3/research/vlm4ts_o1_temporal_scale/gx_geometry/GX_P2_MATCHED_MEMORY_SUMMARY.md) |
+| Raw derived scores (no original TS/GT) | [result.json](https://github.com/kuo1234/time-series-research-discovery/blob/006824fe9aec860c27848a521ab37a5ebd231ac1/research/vlm4ts_o1_temporal_scale/gx_geometry/runtime_adapter/evidence/PILOT_ATTEMPT01/result.json) |
+| Matched contrast／bootstrap | [paired_analysis.json](https://github.com/kuo1234/time-series-research-discovery/blob/006824fe9aec860c27848a521ab37a5ebd231ac1/research/vlm4ts_o1_temporal_scale/gx_geometry/runtime_adapter/evidence/PILOT_ATTEMPT01/paired_analysis.json), [analyze_pilot.py](https://github.com/kuo1234/time-series-research-discovery/blob/006824fe9aec860c27848a521ab37a5ebd231ac1/research/vlm4ts_o1_temporal_scale/gx_geometry/runtime_adapter/analyze_pilot.py) |
+| 執行授權／claim／ledger／terminal／result seal | [PILOT_ATTEMPT01 evidence](https://github.com/kuo1234/time-series-research-discovery/tree/006824fe9aec860c27848a521ab37a5ebd231ac1/research/vlm4ts_o1_temporal_scale/gx_geometry/runtime_adapter/evidence/PILOT_ATTEMPT01), [result seal](https://github.com/kuo1234/time-series-research-discovery/blob/006824fe9aec860c27848a521ab37a5ebd231ac1/research/vlm4ts_o1_temporal_scale/gx_geometry/GX_P2_PILOT_RESULT_SEAL.json) |
+
+Pilot 執行的 **source commit 是 `4736165a067e1068ef645416561e62fccb17c873`**，結果整理 `006824fe9aec860c27848a521ab37a5ebd231ac1`，唯讀收尾 `ae516ffd466cd65a36a03f63cec55ed20569c5a3`。**後兩者不是另一輪 GPU 計算。** 技術核驗只在那次實際執行的環境成立，不應誤解為我或外部 reviewer 已獨立重跑。
+
+### 14.2 實驗矩陣與與 H5 的差異
+
+- 固定凍結模型：`CLIP_AD('ViT-B-16-plus-240')` + `laion400m_e31`，image240×240、patch16、三路 Large/Mid/Patch；`few_shot` + native source 2D map fusion + post-fusion `nan_to_num` + bilinear + top25%-rows。
+- 真實資料：Yahoo A3 `TS2`、`TS4` 各 **1680** 點；NAB `art_daily_flatmiddle` **4032** 點。全序列 normalization 指紋及固定 checkpoint（833,543,412 bytes, SHA256 `f65b63...6840`）經來源核驗；只用 signal-only，不讀 anomalies labels。
+- 每條序列固定 **4 個 Query IDs**、固定 **12 個 M12 Reference window IDs**；M12 的**來源窗口索引相同**，僅 Reference 如何畫圖被改變。Reference 沒有 ground-truth normal certification。這與歷史 H5 的 M12 候選／參考設計同屬固定 memory 思想，但不是同一 H5 scoring/acquisition pilot。
+- 主因子：`Query geometry G = FULL / PAD_CENTER / PARTIAL_CENTER` × `Memory geometry M = FULL / PAD_CENTER / PARTIAL_CENTER`，形成每序列 **3×3、4 queries** 的 crossed pair。另有 PAD_LEFT/RIGHT 絕對位置、FULL reversal 和 `TRUE_CONTEXT_COMPOSITE240` seams 對照；反轉只出現在 FULL，並未完整交叉到 PAD/PARTIAL。
+- 實際成本：**198 真實 encoder image forwards**、**144 logical Query/M12 score pairs**、**288 individually billed native SOURCE/ADAPTER scoring calls**；所有 callback 均 COMPLETE、一次成功、零重試，外部 timeout TERM900/KILL10。Source vs independent adapter 的 2D/raw/vector+time projector parity **144/144 PASS，最大誤差0（容差1e-6）**。
+- **這198張不是 H5 的每條序列47-image部署預算**；GX 是機制辨識成本，不是提出較省推論的 detector。Source／Adapter parity0 是**兩個評分實作數值相同**，不是不同 renderer 的模型分數差為0。
+
+### 14.3 分數定義（避免把不同指標混算）
+
+令 `s_{u,q,g,m}(t)` 是序列 `u` 的第 `q` 個 Query 在 X 幾何 `g`、Reference M12 幾何 `m` 下，於有效原始時間支援上的 source-compatible anomaly score。
+
+- **Native mean**：對每個 Query 的 whole-240px native score 先取 median，再對4 Queries 平均；**沒有**先轉為以時間點為單位的 AP。看 score magnitude 與參考分布交互。
+- **Common-time MAD**：同一 Query 的 `FULL/FULL` 與新組態在**真實共同原始時間點**上 `mean_t |s_gm(t)-s_FF(t)|`，然後在4個 Query 上取 median；有 missing/structural NaN 的時間點只能標 NOT_OBSERVED。本文引用的 raw 小數皆是此 MAD，**不是 accuracy、錯誤率、AUROC 或真正的正常/異常校準**。
+- **Rank**：用每個 Query 的 whole-canvas native median，對相同4 Query IDs 計算 Spearman/Kendall、Top-2 Jaccard；不是 pointwise detection AUPRC。4 Query 的統計力非常低，tie handling 需保留。
+- **Normalized MAD / baseline IQR**：以該序列4個 canonical FULL/FULL native Query medians 的 IQR 作分母；TS2=0.00527712、TS4=0.00378939、NAB=0.07334181。Yahoo 的小分母會放大 ratio，**必須連同 raw MAD 呈現**。
+- **Interact / bootstrap**：有54個 difference-in-differences-style interactions、210 constructed contrasts、999 bootstrap（unit = **3個完整序列**，不是28時間點、Patch 或144 pairs）；這些數量**不是可當獨立樣本的 n**，置信區間只能當探索性描述。
+
+## 15. GX 真正測得的數字：Memory geometry 比單純改 Query 更關鍵？
+
+### 15.1 對同一 canonical FULL/FULL 的偏差（median of 4 query common-time MAD）
+
+| 序列 | FULL→PAD Query、M12 保持 FULL（mismatched） | Query+M12 都 PAD（matched） | FULL→PARTIAL Query、M12 保持 FULL | Query+M12 都 PARTIAL（matched） |
+|---|---:|---:|---:|---:|
+| A3 TS2 | **0.14146** | **0.00678** | 0.04149 | 0.00575 |
+| A3 TS4 | **0.11304** | **0.01142** | 0.02908 | 0.00634 |
+| NAB art_daily_flatmiddle | **0.08422** | **0.03389** | 0.04391 | 0.02382 |
+
+**閱讀方式**：每格和同一 FULL/FULL 比較；matched 讓 Query 與 M12 *共同變更*，不是「只修改 Memory 一個因素」的孤立實驗。由 crossed 3×3 matrix 可再檢查 Query-only、Memory-only 和 Q×M interaction。這組對照**支持 query/reference 表示一致性可使分數更接近原基準**，但不意味 PAD 提升任何 anomaly-detection quality；也不能簡化成「改對 M12 就不受 geometry 影響」。
+
+### 15.2 分數看似穩定，排名仍可能翻轉
+
+| 四 Query native rank vs FULL/FULL | PAD Query / FULL M12 Spearman | PAD Query / PAD M12 Spearman | PAD/PAD Top-2 Jaccard |
+|---|---:|---:|---:|
+| A3 TS2 | 0.0 | 0.8 | 0.3333 |
+| A3 TS4 | **−0.8** | **0.0** | **0.3333** |
+| NAB art_daily_flatmiddle | 0.8 | 0.8 | 1.0000 |
+
+**TS4 是重要反例**：PAD/FULL 與 FULL/FULL 的 scores 差距大，PAD/PAD 縮小偏差但 rank 仍為0；Top-2 overlap 只有1/3。所以「分數接近／score-scale consistency」與「異常優先順序／stable ranking」是不同的目標，不能互相替代。
+
+### 15.3 不支持的更強主張
+
+1. **不是證明 per-window local Y rescaling 是兇手**：GX Y 軸固定全序列 [0,1]，視覺幾何變更同時改背景面積、Patch position 與 CLIP attention。
+2. **不是證明真實異常檢出較佳**：GT reads0；GX 無 AP/F1/FP／Pixel segmentation metric。
+3. **不是唯一分解 true-shape% vs image-rendering%**：FULL-only reversal 不識別 shape×geometry interaction；即使做完整 factorial，比例仍依變異分解定義、刺激集合、尺度正規化而變。
+4. **不是保證生效於每個資料集**：只3條探索序列；A3 與 NAB 的 G1 真值趨勢相反，提醒有 domain/event-type 異質性。
+5. **不是證明 LARGE/MID/PATCH 分歧由 X 拉伸引起**：144 native full maps parity 有做；但 feature-level token drift、ROI CKA 和 branch disagreement 因果對照沒有做，均 NOT_ASSESSED。
+6. **不是 H5 的重試或 H5 品質結果**：GX 的一回真實 forward 不改 H5 prelabel STOP，也不修正 H5 8+2 的原始決策問題。
+
+## 16. 已確認 vs 未確認的機制：給外部多方 Reviewer 的爭點
+
+| 提案中的可能原因 | 現有直接證據 | 目前最強限制／反例 | 外部 reviewer 應查的診斷 |
+|---|---|---|---|
+| **G：畫圖幾何／X stretch** | 同28 raw values、query G 不同，凍結模型 scores 大幅改變 | PAD 改 blank/background / patch occupancy / absolute position；不是單純斜率因果 | Same-pixel-content／different position、nonblank crop/resize、backbone attention、same-valid-support |
+| **M：Normal M12 呈現錯配** | 完整 Query × M12 3×3 已觀測 strong interaction；matched 通常比 mismatched 接近 FULL/FULL | matched 同時改 Query+Memory；反例：排名並不恢復；沒有 normal-certification | compare fixed reference only, matched bank, per-position vs cross-position retrieval, coreset/memory diversity |
+| **S：真正訊號形狀** | 同一28點在各 G 不變，模型卻變；FULL 下另有 temporal reversal control | 只有 FULL reversal，尚不能推 `shape × G` 或 shape 對異常偵測的重要度 | crossed synthetic shape/geometry; low/high frequency、peak、trend 的 controlled family |
+| **P：Patch/absolute position/background** | 位置負控制中24組有5組 position MAD≥geometry MAD；PAD_RIGHT 時間支援4/28 | LEFT/RIGHT 的共同時間支援不同，背景仍影響 Transformer；n非常少 | count valid pixels; direct attention/feature invariance; 不以 padding as unbiased reference |
+| **C：Long context vs artificial seam** | 有 2×2 context control；same central ROI bytes by construction | 其餘212 columns是 composite seam，不是自然長窗；無合法因果隔離 | natural crop/context images, seam-free control, fixed ROI alignment |
+| **N：Normality, contamination, drift** | M12 source indices 固定，score對bank geometry敏感 | 沒有 GT-free normal certification、drift/time-order handling、memory update | contamination stress, reference influence/selection, stable ranks vs matched budget |
+| **Q：真實 anomaly quality** | O1 G1 曾有 A3 AUPRC 改善、NAB 負向（**非 GX**） | GX 的GT0、query只有每series4、沒有 Detector AP | 新研究若有創新機制需獨立資料／固定成本的 image-/pixel-level validation |
+
+**目前可支持的最保守論斷**：在 frozen ViT4TS Stage 1 memory matching 下，**score 對 Query/Reference rendering choice 有條件敏感性**，且沒有簡單的 matching→rank-stability 保證。引入 learned cache、LoRA、dynamic memory、calibrated gate 目前皆為未實作、未驗證新假說；不可將 GX 的描述性結果當作它們會有效的證據。
+
+## 17. 可以轉到「真正的 Image Anomaly Detection」嗎？
+
+### 17.1 必須先分清兩種任務
+
+**A. 時序影像化異常偵測（本專案已做）**：原始資料是一維時間序列，模型吃 240×240 line charts，最終支援／GT 是**時間點或事件**；X pixel→raw time 是方法與評估契約一部分。
+
+**B. 原生影像異常偵測（尚未做）**：原始資料是 camera／sensor images（物件、織物、表面、缺陷），異常通常是**image-level defect** 或**pixel mask**；其空間座標、camera geometry、縮放裁切、defect size、context/ROI 都不同。**不能把 O1 的 A3/NAB AUPRC 帶到 MVTec/VisA，也不能沿用 H5 的 window/threshold/事件 F1**。
+
+| GX 概念 | 原生 Image AD 中合理的對應 | 不能直接移植的部分 |
+|---|---|---|
+| w28 vs w240／水平拉伸 | image crop/resize、field-of-view、pixel aspect ratio、object scale、letterboxing | raw 1-D temporal stride 和 X pixel→timestamp |
+| PAD/partial/frame location | letterbox padding、ROI location、Patch token position、背景比例 | PAD28 本身的3 patch columns 及 harmonic source NaN 位置是此 ViT4TS implementation 專屬 |
+| Fixed M12 assumed-normal | k-shot nominal training/reference images、normal patch coreset／prototype memory | 逐位置 median 並非所有影像 Memory 方法都使用；需要在圖像中控制 alignment |
+| Query/M12 G×M | Query crop/resize transform vs reference bank transform 的2×2/3×3 crossing | 原 GX 三條 TS 不能證明工業影像也敏感 |
+| Source-time missing mask | warp/resize crop 前後的 pixel-valid mask，segmentation mask inverse transform | 原時間點 common-support MAD 需改成 image pixel/ROI support |
+| Branch-scale rank | 多層特徵／patch/region score consistency | ViT4TS 的 Large/Mid/Patch 非三個獨立模型，不能直接當 ensemble uncertainty |
+
+### 17.2 已有直接先例：為何「Memory + Multi-scale + consistency」不能直接當新題目
+
+以下是**prior-art starter set（不是完整 systematic review）**。外部 reviewer 應以機制和相同 shot/budget 對照，不要只用論文名稱判斷撞題：
+
+| 方法／原始連結 | 與待轉移問題的重疊 | 必須釐清的差異 |
+|---|---|---|
+| [PatchCore, CVPR 2022](https://openaccess.thecvf.com/content/CVPR2022/html/Roth_Towards_Total_Recall_in_Industrial_Anomaly_Detection_CVPR_2022_paper.html) | Frozen/pretrained features + normal patch-memory retrieval、對代表性／coverage 的關注 | 單純建立更大 memory、coarse/coreset 本身是既有方案 |
+| [WinCLIP(+), 2023](https://arxiv.org/abs/2303.14814) | CLIP window/patch/image 特徵、few normal samples、跨視角 aggregation | 若只改 multi-window 或 CLIP sampling 很可能已有直接先例 |
+| [AnomalyDINO, WACV 2025](https://openaccess.thecvf.com/content/WACV2025/html/Damm_AnomalyDINO_Boosting_Patch-Based_Few-Shot_Anomaly_Detection_with_DINOv2_WACV_2025_paper.html) | Training-free DINOv2 few-shot patch similarity，用 normal support 判 anomaly | Frozen backbone + nearest-neighbor bank 不是新穎點 |
+| [Retrieval-based Anomaly Detection (RAD), ICML 2026](https://proceedings.mlr.press/v306/zhang26ck.html) | 討論 distribution shift、cross-category / cross-region mismatch 與 multi-level retrieval | 必須辨識 proposed alignment 是否已被 memory retrieval 設計涵蓋 |
+| [Unified Anomaly Detection via Multi-Scale Contrasted Memory, TIP 2026](https://doi.org/10.1109/TIP.2026.3663923) | 多尺度 normal prototype、記憶體 contrastive 表示與尺度變異 | `multi-scale memory` 不是未被探索的獨立創新 |
+
+**本文件不主張**：上述論文已完整解決 query/reference renderer domain mismatch（需逐一查實作／評測）；也**不主張**現在提出一個 renderer-invariant memory 就是新穎。這些只證明該領域先例密集、必須找到更精確的 failure mode。
+
+### 17.3 若要轉移，優先驗證的假說（不是實作授權）
+
+**Research question I — Geometry-consistent reference matching。** 固定 k-shot nominal reference source IDs、encoder、feature extractor，操縱 Query vs Memory transforms（resize/crop/letterbox/rotation/FOV），看分數是否受**不一致的前處理**影響，匹配 reference transform 能否讓 anomaly *ranking/defect localization* 穩定；需要和「所有影像都用相同標準 resize」等極簡 baseline 比。單純 matching 本身屬常規工程處置，必須有額外可否證機制才可能做論文。
+
+**Research question II — Reference reliability beyond geometry matching。** 當 nominal memory 來源少量、具 appearance diversity、相機尺度不穩定或部分 normal 樣本代表性不足時，是否存在**不需 label 的記憶體可信度／coverage 估計**，改善真實 anomaly detection 而不是只縮小分數差？需嚴格區分 OOD shift vs novel real defect vs hard normal；要有 frozen nearest-neighbor/coreset/standard augmentation 等強基線。
+
+**Research question III — Geometry-invariant decision, not geometry-invariant raw score。** 以不犧牲微小真缺陷的 recall 為限制，找出可在 transform perturbation 下提升局部 anomaly ranking／calibration 的判決規則。單純 score normalize / rank fusion / TTA 很可能被既有方法涵蓋；要證明相較最簡單 matched TTA 的附加價值，且防止把缺陷平均掉。
+
+**Transfer no-go:** 如果即使經 canonical same-transform、same-memory、same-valid-ROI 控制後，rank 和 localization 幾乎不變，則 GX 的 time-series line-chart 失穩可能主要是人工 render 特例；**不應轉向 Image AD**。反之，若 image anomaly baseline 的 defect localization 受相同 geometry/reference interaction 影響，且 simple augmentation/matching 仍失敗，才可能有研究空間。
+
+### 17.4 最小公平測試的概念規格（非下一次 GPU 指令）
+
+先做**文獻先例 + source-level protocol audit**，之後若值得測，固定 image AD backbone/budget/同一批 normal references（例如 PatchCore-like／AnomalyDINO-like，至少先選**一個**可跑的 native baseline），使用同一組 image pixels/GT 未參與挑選的 transforms，構成：
+
+- **2×2 factor**：Query 用 canonical `g0`／perturbed `g1` × Reference memory 用 `g0`／`g1`。在相同 reference identities、影像數、Patch 數、抽樣 coreset、大致相同 GPU 成本下比較。額外 reference 轉換算真實 encodes／memory cost，不能當免費。
+- **Negative control**：normal→normal 的幾何變更、valid ROI/padding/position-only、seam-free context，最好有可逆 transform 的 pixel inverse warp；不能把 crop 掉的 anomaly 計入 recall denominator。
+- **Measures**：正常影像的誤警／分數分布、query rank consistency、reference influence、image-level AUROC/AP、pixel-level AP／AUPRO 或相應 segmentation metric、per-category/size breakdown、cost/latency。**只提升 score similarity 而 quality 不改善 = STOP**。
+- **Heldout boundary**：先在正常樣本與合成幾何構造上確認因果可比；需要真實缺陷品質時用獨立未參與研究選擇的 dataset split。舊 Yahoo/NAB 的探索關係不能視為 image-domain validation。
+- **Tiny-pilot STOP**：若簡單一致化 preprocessing、matched TTA、reference coreset 就已消除差異，或差異只剩 padding / coordinate artifact，判 `BASELINE_SUBSUMED`／`RENDERING_ARTIFACT_ONLY`，不啟動大模型訓練、不稱方法新穎。
+
+## 18. 給第二組、第三組 Reviewer 的可複製審查問題（中文 + English）
+
+以下問題不要求 reviewer 同意我們的 interpretation；**請尋找反例與已發表的反駁**：
+
+1. **GX internal validity** — 從 `result.json` 和 `paired_analysis.json` 獨立重算 §15 的四-query median common-time MAD，核對 FULL25／PAD28／RIGHT4 的 mask，檢查是否有分數尺度與排序混用。 *Can the same raw score matrix support an alternative explanation?*
+2. **Query/reference mismatch** — 在相同 3×3 Matrix 內，是否其實只是 memory normalization、median pooling、source per-position alignment，而不是 ViT image geometry？ *Is this a ViT-specific behavior or a retrieval-memory representation mismatch?*
+3. **PAD OOD** — 白邊背景佔大多數畫素，ViT positional/attention/patch token 是否產生遠離訓練分布的特徵？*Does PAD create OOD rather than correct horizontal distortion?*
+4. **Shape vs geometry identifiability** — FULL-only reversal、q4／n3 支援哪些效應？如何設計不依賴 GT 的 counterfactual 而不把 OOD 添加視為真形狀？ *Is the claimed decomposition identifiable at all?*
+5. **Memory normality** — Reference indices label-free 卻不保證 normal。污染、稀有但合法的正常樣態、drift 如何影響 matched-memory 規則？ *Would a robust nominal coreset baseline subsume the idea?*
+6. **Image AD transfer** — Real industrial images 的 resize/letterbox、patch alignment、camera scale 與 normal memory lookup 是否存在**同機制** problem，而非僅是一維時間線圖 artifact？*Give a concrete benchmark, baseline source function, and failing example.*
+7. **Literature novelty** — PatchCore / WinCLIP / AnomalyDINO / RAD / 2026 multi-scale memory 等先例中哪些已有 confidence weighting、multi-view matching、domain alignment、robust reference selection？請附原文對應方法段落與公平對照。
+8. **Go/No-Go** — 請各自提出最小可證偽的 image-domain hypothesis，及一個會讓你否決轉題的實驗結果；明確區分 Engineering fix、Descriptive sensitivity、Detector improvement、Research novelty。
+
+**需要外部 reviewer 的產物**：一個 1-page verdict（`TRANSFER_GO`、`TRANSFER_NEEDS_NOVEL_MECHANISM`、`BASELINE_SUBSUMED`、`RENDERER_ARTIFACT_ONLY`）、每條結論附論文段落／repo function／已封存實驗數據、適用的資料授權／計算範圍與不超過一個最小反例測試。禁止把 speculative proposal 當成現有專案已完成。
+
+**Suggested English audit prompt**:
+
+> Independently review a frozen-encoder, memory-based anomaly-scoring system. A label-free crossed 3×3 experiment on 3 time-series-derived line-chart datasets found large score changes with query/reference rendering mismatch; matched preprocessing often reduced score differences to a canonical configuration but did not reliably recover query ranking. Distinguish rendering artifacts, backbone positional/patch effects, nearest-neighbor/reference mismatch, and unreliable normal memory. Assess whether an analogous, nontrivial and not baseline-subsumed failure mode exists in *native industrial image anomaly detection*. Compare specifically to PatchCore, WinCLIP, AnomalyDINO and recent retrieval/multi-scale-memory methods. Do not claim detection improvement, causal contribution percentages, or cross-domain transfer without new evidence. Provide reproducible smallest counterexamples, source citations and clear GO/NO-GO criteria.
+
+## 19. Current research disposition / invariants
+
+| 狀態名稱 | 截至 2026-10-27 的嚴格解讀 |
+|---|---|
+| `O1_H5_STOP` | H5 label-blind `H5_NO_INCREMENT`、0 pair-verified，method quality NOT_ASSESSED；不得重試覆寫結論 |
+| `GX_ENGINEERING_PASS` | pinned checkpoint／normalization／renderer、198 real forwards、144 pairs／288 SOURCE+ADAPTER calls、一致性 parity PASS；Pilot 真實完成，不是只有 mock |
+| `GX_RESEARCH_REFRAME` | 渲染／memory-score sensitivity observed in 3 exploratory series；`PAD_OOD_RISK`、shape-vs-renderer 唯一歸因 `NOT_IDENTIFIABLE`、real anomaly AP/F1 `NOT_ASSESSED` |
+| `GX_PILOT_CLOSED` | 第一次成功、零重試；無重新跑 H5/GX 的授權，PR #36 保持 Draft |
+| `IMAGE_AD_TRANSFER_HYPOTHESIS` | **尚未**執行原生影像異常資料／PatchCore/AnomalyDINO baseline；無跨領域效能、novelty 或方法增量主張 |
+
+**下一階段建議是外部多方方法學查核與影像 AD 先例審查，而不是補 H5/H5 GX GPU 運算。** 可以轉向 image anomaly detection，但要有不被基本 resize/matched memory/coreset/TTA 吃掉的*具體且可否證的新機制*；GX 的價值是指出要查什麼，不是先證明任何新方法有效。所有原始 source codes、evidence/seal/claims 及 GX pilot outputs 均保持不變。這份文件只是跨分支的獨立技術導讀，不改變任何歷史結果。
+
 
 ---
 
