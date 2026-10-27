@@ -1,0 +1,58 @@
+{
+  "artifact_archive_sha256": "0332fccca16f52f7f68238d52ae86244aefe0aa5c220e598f0e750b06c7b8469",
+  "attempt_index": 1,
+  "attempts_launched": 1,
+  "claim_sha256": "66459ce28ee9f4d586e1387591859f701f43ee93d3fe2e3367374e3becd4b717",
+  "date": "2026-10-27",
+  "execution_git_sha": "4736165a067e1068ef645416561e62fccb17c873",
+  "exported_payload": "Only authorized model-derived scores, metadata/hash receipts, paid ledger, permanent claim/grant copies; no original/normalized input arrays, GT, weights or embeddings.",
+  "gt_reads": 0,
+  "host": "kuo",
+  "logical_pairs": 144,
+  "metadata_observed_cpu_receipt_to_terminal_seconds": 77.712296093,
+  "model_forward_count": 198,
+  "native_calls": 288,
+  "new_downloads": 0,
+  "new_private_inputs_exported": false,
+  "no_further_model_run_after_success": true,
+  "owner_authorized_repair_attempts": true,
+  "remote_exact_file_receipts": {
+    "cpu_format_admission.json": {
+      "bytes": 3983,
+      "mtime_ns": 1793076758658159989,
+      "sha256": "e5025b7b9ee727c47bad77fbea5c4b3e25da3930b5d0fc1d12eb44d6e6b35c4f"
+    },
+    "ledger.json": {
+      "bytes": 183800,
+      "mtime_ns": 1793076836349601701,
+      "sha256": "58c9ab80821825352aeb40aacba8669390fb83f5b2f954fe32d1f9766d257df7"
+    },
+    "partial_pairs.json": {
+      "bytes": 465764,
+      "mtime_ns": 1793076836340369661,
+      "sha256": "a9dcb2b02786ff0349abeb8496086b06d452bcebb8782084f916b58427b128e7"
+    },
+    "result.json": {
+      "bytes": 466691,
+      "mtime_ns": 1793076836364730471,
+      "sha256": "d2aea934a2b6ee2455991d9b3c5088a6e3f1fab9c1fbbb7d5661d2f0d48a537d"
+    },
+    "static_transform_admission.json": {
+      "bytes": 1549,
+      "mtime_ns": 1793076758675675414,
+      "sha256": "b7ec897efbed9090ea23a7eb8fffade6ca9678739a100b2121300c8112780091"
+    },
+    "terminal.json": {
+      "bytes": 79,
+      "mtime_ns": 1793076836370456082,
+      "sha256": "dd213d8f264fb9d65d6b2dfc5be8a9b454ccc2141543d294b24fc989ef61c24b"
+    }
+  },
+  "remote_original_claim": "/home/p76141495/vlm4ts_phase_r/gx_p2_20261027_owner_attempt01.claim",
+  "remote_output_directory": "/home/p76141495/vlm4ts_phase_r/gx_p2_20261027_owner_attempt01",
+  "repairs_or_retries_used": 0,
+  "same_attempt_retry_allowed": false,
+  "schema": "o1-gx-pilot-attempt-transfer-v1",
+  "status": "COMPLETE",
+  "timing_limit": "This77.7s filesystem interval excludes pre-claim admission; not an exact end-to-end wall measurement. Every paid callback checked shared900s and external GNU TERM900/KILL10 was used."
+}
