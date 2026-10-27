@@ -34,15 +34,16 @@ RUN_BASE=Path('/home/p76141495/vlm4ts_phase_r')
 
 def execute(grant_path):
     started=time.monotonic()
-    grant,permit=safety.admission(grant_path)  # Current RIGHTS_PENDING => inert
+    grant,permit=safety.admission(grant_path)  # Explicit owner rights/grant and CPU evidence required
     out=Path(grant['output_path'])
     base=RUN_BASE
     if out.parent!=base or not out.name.startswith('gx_p2_') or out.exists():raise RuntimeBlocked('output must be a new independent gx_p2 directory')
-    safety.consume_claim(safety.CLAIM,grant,permit.head)
+    claim=safety.claim_for(grant)
+    safety.consume_claim(claim,grant,permit.head)
     try:
         out.mkdir()
     except BaseException as exc:
-        safety.record_setup_failure(safety.CLAIM,grant,permit.head,exc)
+        safety.record_setup_failure(claim,grant,permit.head,exc)
         raise
     ledger=Ledger(plan.build_matrix(),save=lambda x:atomic_json(out/'ledger.json',x));ledger.deadline=started+900
     stage='exact_private_byte_admission'
@@ -63,13 +64,13 @@ def execute(grant_path):
         ledger.check();stage='fixed_matrix_scoring'
         result=run_pipeline(series,backend,ledger,emit_measurements=True,
               progress=lambda rows:atomic_json(out/'partial_pairs.json',{'status':'PARTIAL','pair_records':rows}))
-        result.update(git_sha=permit.head,authorization_id=permit.authorization_id,quality='NOT_ASSESSED')
+        result.update(git_sha=permit.head,authorization_id=permit.authorization_id,quality='NOT_ASSESSED',attempt_index=grant['attempt_index'])
         atomic_json(out/'result.json',result)
         atomic_json(out/'terminal.json',{'status':'COMPLETE','claim_consumed':True,'retry_allowed':False})
         return 0
     except BaseException as exc:
         ledger.stopped=True;ledger.persist()
-        atomic_json(out/'partial_failure.json',{'status':'GX_RUNTIME_STOP','stage':stage,'error_type':type(exc).__name__,
+        atomic_json(out/'partial_failure.json',{'status':'GX_RUNTIME_STOP','stage':stage,'error_type':type(exc).__name__,'error':str(exc),
                     'ledger':ledger.snapshot(),'claim_consumed':True,'retry_allowed':False,'gt_reads':0})
         return 4
     finally:signal.signal(signal.SIGTERM,previous)

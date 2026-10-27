@@ -1,4 +1,4 @@
-"""Future real execution admission. Current rights are pending: refuse early."""
+"""Evidence-bound label-free admission, with separately owned repair attempts."""
 from __future__ import annotations
 from dataclasses import dataclass
 import hashlib
@@ -18,10 +18,10 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[3]
 GX=HERE.parent
 SOURCE=Path('/home/p76141495/vlm4ts_phase_r/VLM4TS')
-CLAIM=Path('/home/p76141495/vlm4ts_phase_r/gx_p2_probe_once.claim')
+CLAIM=Path('/home/p76141495/vlm4ts_phase_r/gx_p2_20261027_owner_attempt01.claim')
 CANONICAL_REMOTE='https://github.com/kuo1234/time-series-research-discovery.git'
 BRANCH='codex/o1-x-geometry-audit'
-AUTH_SCHEMA='o1-gx-one-label-free-p2-grant-v1'
+AUTH_SCHEMA='o1-gx-label-free-p2-repair-grant-v2'
 
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -41,13 +41,20 @@ def validate_grant(grant,seal_sha,head):
               'matrix_sha256':plan.canonical_hash(plan.build_matrix()),'image_attempts':198,'logical_pairs':144,
               'native_calls':288,'watchdog_seconds':900,'kill_grace_seconds':10,'branch':BRANCH,
               'label_free':True,'new_downloads':False,'no_retry':True,
-              'scope':'EXACT_SINGLE_LABEL_FREE_GX_GPU_PILOT',
+              'scope':'FIXED_GX_LABEL_FREE_PILOT_WITH_AUTHORIZED_REPAIRS',
+              'repairs_and_new_attempts_authorized':True,'max_total_attempts':3,
               'provenance_receipt_sha256':sha(GX/'evidence/APPROVED_NO_GT_PROVENANCE_AUDIT.json'),
               'rights_record_sha256':sha(HERE/'rights_record.json'),
               'runtime_profile_sha256':sha(HERE/'runtime_profile.json')}
     if any(type(grant.get(k)) is not type(v) or grant.get(k)!=v for k,v in expected.items()):raise RuntimeBlocked('separate exact owner probe grant absent/mismatch')
     if not isinstance(grant.get('owner_authorization_text'),str) or not grant['owner_authorization_text'].strip():raise RuntimeBlocked('owner evidence absent')
     if not isinstance(grant.get('authorization_id'),str) or not grant['authorization_id'].strip():raise RuntimeBlocked('grant ID absent')
+    if type(grant.get('attempt_index')) is not int or not 1<=grant['attempt_index']<=3:raise RuntimeBlocked('attempt outside bounded repair allowance')
+
+
+def claim_for(grant):
+    index=grant['attempt_index']
+    return CLAIM if index==1 else CLAIM.with_name(CLAIM.name.replace('attempt01',f'attempt{index:02d}'))
 
 
 def check_parent_watchdog(cmdline):
@@ -87,11 +94,17 @@ class ExecutionPermit:
 def admission(grant_path):
     # Pending rights reject before grant/private path/output/claim/model access.
     check_rights(json.loads((HERE/'rights_record.json').read_text()))
-    seal_path=GX/'GX_P2_RUNTIME_ENGINEERING_SEAL.json';seal=json.loads(seal_path.read_text())
+    seal_path=GX/'GX_P2_PILOT_EXECUTION_SEAL.json';seal=json.loads(seal_path.read_text())
     grant=json.loads(Path(grant_path).read_text());head=git('rev-parse','HEAD')
     validate_grant(grant,sha(seal_path),head)
     rights=json.loads((HERE/'rights_record.json').read_text())
     if any(r['probe_forward_authorization']!=grant['authorization_id'] for r in rights['subjects'].values()):raise RuntimeBlocked('rights/grant ID mismatch')
+    if grant['attempt_index']>1:
+        previous=claim_for(dict(grant,attempt_index=grant['attempt_index']-1))
+        if sha(previous)!=grant.get('previous_attempt_claim_sha256'):raise RuntimeBlocked('previous immutable attempt receipt mismatch')
+        old=Path(grant['previous_output_path'])
+        if (old/'terminal.json').exists() and json.loads((old/'terminal.json').read_text()).get('status')=='COMPLETE':raise RuntimeBlocked('successful pilot cannot be rerun')
+        if not (old/'partial_failure.json').exists() and not Path(str(previous)+'.setup_failure.json').exists():raise RuntimeBlocked('repair requires preserved failed prior attempt')
     if git('status','--porcelain','--untracked-files=no'):raise RuntimeBlocked('tracked checkout not clean')
     if git('branch','--show-current')!=BRANCH:raise RuntimeBlocked('runtime branch mismatch')
     verify_source_seal(seal,seal_path)

@@ -92,6 +92,9 @@ def test_shared_deadline_rejects_late_work():
 
 
 def test_runtime_blocks_all_missing_rights_before_grant_or_live_claim(tmp_path,monkeypatch):
+    pending=json.loads((safety.HERE/'evidence/RIGHTS_RECORD_BEFORE_PILOT_AUTHORIZATION.json').read_text())
+    original=safety.check_rights
+    monkeypatch.setattr(safety,'check_rights',lambda _:original(pending))
     with mock.patch.object(safety,'consume_claim',side_effect=AssertionError('no live claim')):
         with pytest.raises(core.RuntimeBlocked,match='RIGHTS_PENDING'):
             runner.execute(tmp_path/'never-opened-grant.json')
@@ -104,7 +107,8 @@ def valid_grant(head='a'*40):
             'matrix_sha256':plan.canonical_hash(plan.build_matrix()),'image_attempts':198,'logical_pairs':144,'native_calls':288,
             'watchdog_seconds':900,'kill_grace_seconds':10,'branch':safety.BRANCH,'label_free':True,'new_downloads':False,'no_retry':True,
             'owner_authorization_text':'UNIT_TEST_ONLY_NO_LIVE_AUTHORITY','authorization_id':'UNIT_TEST_ONLY',
-            'scope':'EXACT_SINGLE_LABEL_FREE_GX_GPU_PILOT',
+            'scope':'FIXED_GX_LABEL_FREE_PILOT_WITH_AUTHORIZED_REPAIRS',
+            'repairs_and_new_attempts_authorized':True,'max_total_attempts':3,'attempt_index':1,
             'provenance_receipt_sha256':safety.sha(safety.GX/'evidence/APPROVED_NO_GT_PROVENANCE_AUDIT.json'),
             'rights_record_sha256':safety.sha(safety.HERE/'rights_record.json'),'runtime_profile_sha256':safety.sha(safety.HERE/'runtime_profile.json')}
 
@@ -316,3 +320,22 @@ def test_public_cpu_admission_preserves_profile_mismatch(monkeypatch):
     result=target_admission.run(Path('/UNIT_TEST_ONLY'),safety.HERE/'runtime_profile.json')
     assert result['status']=='BLOCKED' and result['errors']==['DISTRIBUTION_PROFILE_MISMATCH']
     assert result['checks']['source_rgb_actual_tensor'] and not result['checks']['distribution_profile']
+
+
+def test_authorized_repair_uses_new_exclusive_claim_without_recycling(tmp_path,monkeypatch):
+    monkeypatch.setattr(safety,'CLAIM',tmp_path/'attempt01.claim')
+    g=valid_grant();first=safety.claim_for(g);safety.consume_claim(first,g,'a'*40);before=first.read_bytes()
+    g['attempt_index']=2;second=safety.claim_for(g)
+    assert first!=second and second.name=='attempt02.claim'
+    safety.consume_claim(second,g,'a'*40)
+    assert first.read_bytes()==before
+    with pytest.raises(FileExistsError):safety.consume_claim(second,g,'a'*40)
+    g['attempt_index']=4
+    with pytest.raises(core.RuntimeBlocked):safety.validate_grant(g,'b'*64,'a'*40)
+
+
+def test_projection_exports_derived_scores_with_missing_support_preserved():
+    _,scorer,cache,masks,image=prepared_pair()
+    record=scorer.compare_project(scorer.source(cache,masks),scorer.adapter(cache,masks),masks,image,export_projection=True)
+    assert len(record['projected_scores'])==len(record['source_indices'])==28
+    assert sum(v is not None for v in record['projected_scores'])==record['observed_time_count']

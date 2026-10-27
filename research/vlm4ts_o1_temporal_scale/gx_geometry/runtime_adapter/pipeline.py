@@ -42,7 +42,7 @@ def run_pipeline(series,backend,ledger,*,emit_measurements=False,progress=None):
             cache=scorer.cache(query,refs);masks=(query.lm,query.mm)
             source=ledger.call('native',pair['id']+'/SOURCE',lambda:scorer.source(cache,masks))
             adapter=ledger.call('native',pair['id']+'/ADAPTER',lambda:scorer.adapter(cache,masks))
-            record=scorer.compare_project(source,adapter,masks,geometry[pair['query']])
+            record=scorer.compare_project(source,adapter,masks,geometry[pair['query']],export_projection=emit_measurements)
             record.update(id=pair['id'],family=pair['family'],query=pair['query'],reference_bank=pair['reference_bank'])
             if not emit_measurements:
                 record.pop('native_median');record.pop('supported_median')

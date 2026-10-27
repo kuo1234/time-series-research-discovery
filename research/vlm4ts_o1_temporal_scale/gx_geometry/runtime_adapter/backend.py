@@ -116,7 +116,7 @@ class NativeScorer:
         out={'raw':{'large':npof(large),'mid':npof(mid),'patch':npof(small)},'fused':npof(fused),
              'maps':npof(maps),'vector':self.p0['window_vectors'](npof(maps),mu)}
         self._validate_raw(out,masks);return out
-    def compare_project(self,source,adapter,masks,image):
+    def compare_project(self,source,adapter,masks,image,*,export_projection=False):
         support=self._validate_raw(source,masks);self._validate_raw(adapter,masks);checks={}
         for name in source['raw']:
             checks[name]=self.support.compare_raw_branch(source['raw'][name],adapter['raw'][name],support[name],name,EPSILON)
@@ -139,10 +139,14 @@ class NativeScorer:
         delta=float(np.max(np.abs(src.values[common]-alt.values[common])))
         if delta>EPSILON:raise RuntimeBlocked('GX time projection parity')
         checks['time']={'pass':True,'max_abs':delta}
-        return {'checks':checks,'max_abs':max(float(x['max_abs']) for x in checks.values()),'observed_time_count':int(common.sum()),
+        record={'checks':checks,'max_abs':max(float(x['max_abs']) for x in checks.values()),'observed_time_count':int(common.sum()),
                 'valid_pixel_count':int(columns.sum()),'native_median':float(np.median(source['vector'])),
                 'supported_median':float(np.median(src.values[common])),'mask_sha256':hashlib.sha256(common.tobytes()).hexdigest(),
                 'native_before_gx':True,'branch_diagnostics_official':False}
+        if export_projection:
+            record['projected_scores']=[float(v) if ok else None for v,ok in zip(src.values,common)]
+            record['source_indices']=[int(v) for v in image.mapping.window_indices]
+        return record
 
 
 class ArrayTensor:
