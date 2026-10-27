@@ -1,0 +1,26 @@
+{
+  "commands_scope": "public code uploaded into isolated temp directory; no pre-existing subject/cache/checkpoint or source tree opened",
+  "cpu_watchdog_seconds": 120,
+  "cuda_visible_devices": "",
+  "date": "2026-10-27",
+  "executed_admission_cli_equals_current_source": true,
+  "executed_cpu_function_ast_sha256": {
+    "actual_profile": "bba7e02d6ccb4369a7018f82c88c1e7d673df642f10708b47a1f196ee22a51a6",
+    "checkpoint_free_source_admission": "33141e1e510e6187747c31cd7df1d2aba391073c105dfee7bf04bde5de867b39"
+  },
+  "files_received_equal_remote_sha256": {
+    "CPU_ADMISSION_UPLOAD_MANIFEST.json": "40f93d2883d3d306d81d518a7bcb41f36b98cf12778baae3e41d10be7b98a843",
+    "KUO_PHASE_R_CPU_ADMISSION.json": "dda065c35ad254d3d36a553ac6dcd3a19723231b802586d176ef63d10f82f2df",
+    "KUO_SYSTEM_PYTHON_SETUP_FAILURE.json": "8961368ca13e7199b619290b54f8cc5c2e3a9c5147207884b5c44af15cac0022"
+  },
+  "host": "kuo",
+  "initial_setup_failure": "System /usr/bin/python3 lacks open_clip_torch metadata, stopped before importing Torch. Original failure retained. Located existing intended Phase R venv by metadata only; did not install/update packages. Exactly one actual Torch/ToTensor/source-renderer admission executed there.",
+  "intended_python": "/home/p76141495/vlm4ts_phase_r/venv/bin/python",
+  "live_claim_or_grant_created": false,
+  "model_pilot_attempts": 0,
+  "old_offline_seal": "Retained unchanged as historical 99ebc8c manifest; changed runtime files are superseded by new engineering seal, not made to match old hashes.",
+  "remote_directory": "/tmp/gx-p2-cpu-admission.RXNaIDUg",
+  "runtime_profile_update": "only bind actual build strings/CPU receipt; historical target distribution versions unchanged; no package reconciliation performed",
+  "schema": "o1-gx-cpu-admission-transfer-v1",
+  "uploaded_bundle_sha256": "341d3c97df48d014936cf24ddfa78d7c13f0d0c03c35d3ff0bd1a5c8cf9fade1"
+}

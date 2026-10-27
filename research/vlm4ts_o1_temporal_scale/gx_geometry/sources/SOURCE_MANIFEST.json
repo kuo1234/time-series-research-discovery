@@ -1,0 +1,42 @@
+{
+  "upstream": "https://github.com/ZLHe0/VLM4TS",
+  "commit": "0be0fc57112debc488b646202884547465d4a0fa",
+  "purpose": "Pinned hashes and upstream permalinks only; optional verified external public checkout for parity. No upstream source copies distributed at this HEAD.",
+  "files": [
+    {
+      "upstream_path": "src/preprocessing/preprocess.py",
+      "git_blob_sha1": "a169cfb0328d8de99b93f83aaa30db3145f8510b",
+      "sha256": "ea28f2da6a2722de4b4f5841ad959c719177f1b6dba5f9dc5aa80cc66085c6b3",
+      "bytes": 12906,
+      "permalink": "https://github.com/ZLHe0/VLM4TS/blob/0be0fc57112debc488b646202884547465d4a0fa/src/preprocessing/preprocess.py"
+    },
+    {
+      "upstream_path": "src/preprocessing/draw_image.py",
+      "git_blob_sha1": "2351222185589f562826d1bdd0092639116562b3",
+      "sha256": "7838a40d69a7a5ff5efde70d73f58f8315d0f1798ea105ddc1a474d2d0221432",
+      "bytes": 12216,
+      "permalink": "https://github.com/ZLHe0/VLM4TS/blob/0be0fc57112debc488b646202884547465d4a0fa/src/preprocessing/draw_image.py"
+    },
+    {
+      "upstream_path": "src/models/vision_inference_subproc.py",
+      "git_blob_sha1": "1981e445237bc92d99c0c4a068cf9712bbc85110",
+      "sha256": "47c27a6602b4a7fcf2c09dcdd1e2536d75d606b2fd65073d4be0b36247fe3c1a",
+      "bytes": 7669,
+      "permalink": "https://github.com/ZLHe0/VLM4TS/blob/0be0fc57112debc488b646202884547465d4a0fa/src/models/vision_inference_subproc.py"
+    },
+    {
+      "upstream_path": "src/models/model_utils.py",
+      "git_blob_sha1": "1c2468d7da8c4ea33fc9da62b9f8bc4108f153e8",
+      "sha256": "1a71411ce0a9ccfe67fb758161ed6060d4544cb5c62dc892134d80af1f25efc3",
+      "bytes": 12998,
+      "permalink": "https://github.com/ZLHe0/VLM4TS/blob/0be0fc57112debc488b646202884547465d4a0fa/src/models/model_utils.py"
+    },
+    {
+      "upstream_path": "src/evaluation/evaluation_utils.py",
+      "git_blob_sha1": "7d19d2b0c65b0be34b38fa75bb4f5aba45007422",
+      "sha256": "1bc86c8475c303c9232e96d3aaa0812ecd3908f3ddec391ec7caf962044626ae",
+      "bytes": 12803,
+      "permalink": "https://github.com/ZLHe0/VLM4TS/blob/0be0fc57112debc488b646202884547465d4a0fa/src/evaluation/evaluation_utils.py"
+    }
+  ]
+}

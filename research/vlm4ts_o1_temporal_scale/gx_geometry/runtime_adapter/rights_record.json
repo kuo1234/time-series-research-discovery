@@ -1,0 +1,98 @@
+{
+  "live_probe_authorized": true,
+  "schema": "o1-gx-runtime-rights-record-v1",
+  "subjects": {
+    "A3Benchmark-TS2": {
+      "historical_source_permalink": "https://github.com/kuo1234/time-series-research-discovery/blob/68c1873ea80129d21fb734aeb379f2bbc42c8567/research/vlm4ts_o1_temporal_scale/phase_r_config.json",
+      "owner_compliance_assessed": "OWNER_ATTESTED_IN_CONTEXT_FOR_THIS_EXACT_PROBE; not an independent legal/global rights verdict",
+      "owner_eligibility_attestation": {
+        "context": "Direct response to request confirming Yahoo/NAB eligibility and approving label-free198/144/288900+10s pilot at494ac47. Owner authorization is scope-specific; independent global data-rights adjudication remains unverified.",
+        "independent_global_rights_verified": false,
+        "quote": "\u6388\u6b0a pilot \u4e26\u53ef\u4ee5\u4fee\u6b63\u8207\u91cd\u8a66",
+        "scope": "EXACT_EXISTING_LABEL_FREE_PROBE_ONLY",
+        "source": "DIRECT_HUMAN_USER_MESSAGE_IN_THIS_CHAT"
+      },
+      "probe_forward_authorization": "OWNER_CHAT_20261027_GX_PILOT_REPAIRS",
+      "public_terms_sha256": "1c3c8eb9c59a9b960495c08906c2d6da9efbc1aea2e842c3ad6599036a9fd191",
+      "source_terms_mean": "Conditions and prior file access are not global owner eligibility or198forward approval.",
+      "source_terms_permalink": "https://huggingface.co/datasets/YahooResearch/ydata-labeled-time-series-anomalies-v1_0/blob/02e73028fe7a5fe9253585115bcbace6acbc2db5/LICENSE.md",
+      "status": "OWNER_CONFIRMED_FOR_THIS_EXACT_LABEL_FREE_PROBE",
+      "supported_prior_owner_scope": "EXISTING_FILE_NO_GT_PROVENANCE_ONLY",
+      "terms_sections": [
+        "1.2 legal entity authority",
+        "2.1 noncommercial research",
+        "2.2 no LLM training",
+        "2.5 attribution",
+        "2.6 supervised access",
+        "2.7 privacy",
+        "2.9 third-party licenses",
+        "2.11 restricted distribution"
+      ],
+      "traceable_excerpt": "The Dataset must only be used for non-commercial research purposes",
+      "use_restrictions": [
+        "NONCOMMERCIAL_RESEARCH",
+        "YAHOO_ATTRIBUTION",
+        "NO_LLM_TRAINING",
+        "NO_UNPERMITTED_REDISTRIBUTION"
+      ]
+    },
+    "A3Benchmark-TS4": {
+      "historical_source_permalink": "https://github.com/kuo1234/time-series-research-discovery/blob/68c1873ea80129d21fb734aeb379f2bbc42c8567/research/vlm4ts_o1_temporal_scale/phase_r_config.json",
+      "owner_compliance_assessed": "OWNER_ATTESTED_IN_CONTEXT_FOR_THIS_EXACT_PROBE; not an independent legal/global rights verdict",
+      "owner_eligibility_attestation": {
+        "context": "Direct response to request confirming Yahoo/NAB eligibility and approving label-free198/144/288900+10s pilot at494ac47. Owner authorization is scope-specific; independent global data-rights adjudication remains unverified.",
+        "independent_global_rights_verified": false,
+        "quote": "\u6388\u6b0a pilot \u4e26\u53ef\u4ee5\u4fee\u6b63\u8207\u91cd\u8a66",
+        "scope": "EXACT_EXISTING_LABEL_FREE_PROBE_ONLY",
+        "source": "DIRECT_HUMAN_USER_MESSAGE_IN_THIS_CHAT"
+      },
+      "probe_forward_authorization": "OWNER_CHAT_20261027_GX_PILOT_REPAIRS",
+      "public_terms_sha256": "1c3c8eb9c59a9b960495c08906c2d6da9efbc1aea2e842c3ad6599036a9fd191",
+      "source_terms_mean": "Conditions and prior file access are not global owner eligibility or198forward approval.",
+      "source_terms_permalink": "https://huggingface.co/datasets/YahooResearch/ydata-labeled-time-series-anomalies-v1_0/blob/02e73028fe7a5fe9253585115bcbace6acbc2db5/LICENSE.md",
+      "status": "OWNER_CONFIRMED_FOR_THIS_EXACT_LABEL_FREE_PROBE",
+      "supported_prior_owner_scope": "EXISTING_FILE_NO_GT_PROVENANCE_ONLY",
+      "terms_sections": [
+        "1.2 legal entity authority",
+        "2.1 noncommercial research",
+        "2.2 no LLM training",
+        "2.5 attribution",
+        "2.6 supervised access",
+        "2.7 privacy",
+        "2.9 third-party licenses",
+        "2.11 restricted distribution"
+      ],
+      "traceable_excerpt": "The Dataset must only be used for non-commercial research purposes",
+      "use_restrictions": [
+        "NONCOMMERCIAL_RESEARCH",
+        "YAHOO_ATTRIBUTION",
+        "NO_LLM_TRAINING",
+        "NO_UNPERMITTED_REDISTRIBUTION"
+      ]
+    },
+    "art_daily_flatmiddle": {
+      "historical_source_permalink": "https://github.com/kuo1234/time-series-research-discovery/blob/68c1873ea80129d21fb734aeb379f2bbc42c8567/research/vlm4ts_o1_temporal_scale/phase_r_config.json",
+      "orion_license_permalink": "https://github.com/sintel-dev/Orion/blob/10b76ac4830af1750c67c85e002a0f36f4395807/LICENSE",
+      "orion_license_sha256": "c6aae3bda3c2030f6b941b2888697437e0ca96f7daa4c670fe5818e95e4ee73b",
+      "orion_source_object": "https://sintel-orion.s3.us-east-2.amazonaws.com/art_daily_flatmiddle.csv",
+      "owner_compliance_assessed": "OWNER_ATTESTED_IN_CONTEXT_FOR_THIS_EXACT_PROBE; not an independent legal/global rights verdict",
+      "owner_eligibility_attestation": {
+        "context": "Direct response to request confirming Yahoo/NAB eligibility and approving label-free198/144/288900+10s pilot at494ac47. Owner authorization is scope-specific; independent global data-rights adjudication remains unverified.",
+        "independent_global_rights_verified": false,
+        "quote": "\u6388\u6b0a pilot \u4e26\u53ef\u4ee5\u4fee\u6b63\u8207\u91cd\u8a66",
+        "scope": "EXACT_EXISTING_LABEL_FREE_PROBE_ONLY",
+        "source": "DIRECT_HUMAN_USER_MESSAGE_IN_THIS_CHAT"
+      },
+      "probe_forward_authorization": "OWNER_CHAT_20261027_GX_PILOT_REPAIRS",
+      "source_terms_mean": "Conditions and prior file access are not global owner eligibility or198forward approval.",
+      "source_terms_permalink": "https://github.com/numenta/NAB/blob/ea702d75cc2258d9d7dd35ca8e5e2539d71f3140/LICENSE.txt",
+      "status": "OWNER_CONFIRMED_FOR_THIS_EXACT_LABEL_FREE_PROBE",
+      "supported_prior_owner_scope": "EXISTING_FILE_NO_GT_PROVENANCE_ONLY",
+      "traceable_excerpt": "of this software and associated documentation files",
+      "use_restrictions": [
+        "ORION_MIRROR_DATA_RIGHTS_CHAIN_NOT_INDEPENDENTLY_ESTABLISHED",
+        "SOFTWARE_LICENSE_IS_NOT_AUTOMATIC_DATA_USE_PERMISSION"
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "public/src/preprocessing/draw_image.py": "7838a40d69a7a5ff5efde70d73f58f8315d0f1798ea105ddc1a474d2d0221432",
+  "research/vlm4ts_o1_temporal_scale/gx_geometry/geometry.py": "97d94c7e8b9cf53260861d21c07604fd11cdc8eba23706dc5e9670c0208a3f79",
+  "research/vlm4ts_o1_temporal_scale/gx_geometry/make_synthetic_evidence.py": "3ba139567805f82c32db2fc04368629b87f5d1616242103276afb7be237f4c06",
+  "research/vlm4ts_o1_temporal_scale/gx_geometry/no_gt_provenance_audit.py": "f7ca1473d0d40229e4ddad50206f50ea0237af5a92b3a5af6be60aac8b8592a2",
+  "research/vlm4ts_o1_temporal_scale/gx_geometry/p2_readiness.py": "b301977d4fd0a7ff0709cfc7efad44028d3b8b8bab799bb954612a503ca688cc",
+  "research/vlm4ts_o1_temporal_scale/gx_geometry/renderer.py": "083d6b56650cdcd4edf79a696e99d08515adb7e7f48a22f7587a82a3b9186762",
+  "research/vlm4ts_o1_temporal_scale/gx_geometry/runtime_adapter/__init__.py": "b13db64714834dc5b114c31455f0e9b46b5b2d60736bc6136e28bc377edfb5b1",
+  "research/vlm4ts_o1_temporal_scale/gx_geometry/runtime_adapter/backend.py": "7478a81141f45a0b4774bee552a1f9c8ec05fcdf397584d2979303aa842d760a",
+  "research/vlm4ts_o1_temporal_scale/gx_geometry/runtime_adapter/core.py": "3195dc685a1c6d119d07e8fb5b85cea735cbfe92a17f73340a3c18d56e6ec94c",
+  "research/vlm4ts_o1_temporal_scale/gx_geometry/runtime_adapter/runtime_profile.json": "bd4531f64d3cd4af16ba1a54601424f108d6dc1e3dff6a40514852b8673fbaec",
+  "research/vlm4ts_o1_temporal_scale/gx_geometry/runtime_adapter/safety.py": "2e15d083ea29d474d15009c328a091271c8bdb638d28958e5473eb323f8efc72",
+  "research/vlm4ts_o1_temporal_scale/gx_geometry/runtime_adapter/target_admission.py": "c661ded35038b6a8178144623d5450fb7cc9b96523ff4e530f9d101273ca66fa"
+}

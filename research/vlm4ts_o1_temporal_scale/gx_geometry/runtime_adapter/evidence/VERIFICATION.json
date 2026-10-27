@@ -1,0 +1,41 @@
+{
+  "command": "GX_UPSTREAM_CHECKOUT=/tmp/gx-public-checkout-0be0fc5 /tmp/o1-gx-cpu-venv/bin/python -m pytest research/vlm4ts_o1_temporal_scale/gx_geometry -q",
+  "development_dtype_correction": "An exploratory overstrict float32 check failed two synthetic tests. Public native harmonic source explicitly uses double and vector allocator float64; final mock and checks preserve float64 without changing upstream code or epsilon.",
+  "gpu_used": false,
+  "launcher": "bash -n PASS; real launcher NOT_EXECUTED",
+  "live_claim_or_grant_created": false,
+  "local_profile": {
+    "distributions": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.4",
+      "pillow": "13.0.0",
+      "pytest": "9.1.1"
+    },
+    "machine": "arm64",
+    "python": "3.14.6",
+    "system": "Darwin"
+  },
+  "private_access": false,
+  "real_checkpoint_loaded": false,
+  "schema": "o1-gx-offline-verification-v1",
+  "ssh": false,
+  "standalone_cli": {
+    "attempts": {
+      "image": 198,
+      "native": 288,
+      "pair": 144
+    },
+    "max_abs": 0.0,
+    "model_forwards": 0,
+    "pad_right_observed_time_counts": [
+      4
+    ],
+    "render_receipts": 198
+  },
+  "status": "SYNTHETIC_CODE_PATH_PASS_REAL_RUNTIME_NOT_ASSESSED",
+  "tests": {
+    "passed": 111,
+    "skip_reason": "actual CPU Torch/torchvision unavailable; REAL_RUNTIME_NOT_ASSESSED",
+    "skipped": 1
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "cache_embedding_reads": 0,
+  "checkpoint": {
+    "bytes": 833543412,
+    "path": "/home/p76141495/.cache/huggingface/hub/models--timm--vit_base_patch16_plus_clip_240.laion400m_e31/snapshots/6dbe024bee4f13f90ad3676d92957e68868a616d/open_clip_model.safetensors",
+    "receipt_sha_match": true,
+    "sha256": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840",
+    "tensor_deserialization": false
+  },
+  "claim_created": false,
+  "completed_utc": "2026-10-27T03:21:49.607907+00:00",
+  "executed_audit_code_sha256": "f7ca1473d0d40229e4ddad50206f50ea0237af5a92b3a5af6be60aac8b8592a2",
+  "existing_receipts": {
+    "data_manifest_sha256": "8562cda240bec870a83f97c27ee1d710e9b0e2321484166bc629dd0765ad4546",
+    "gt_or_counts_exported": false,
+    "preflight_sha256": "5912f6e50ace3f833d3f448f86504b2276b1b795df767db6a35ed75a71f42979",
+    "selected_fields": {
+      "checkpoint_detail": {
+        "bytes": 833543412,
+        "cfg_hf_hub": "timm/vit_base_patch16_plus_clip_240.laion400m_e31/",
+        "cfg_url": "https://github.com/mlfoundations/open_clip/releases/download/v0.2-weights/vit_b_16_plus_240-laion400m_e31-8fb26589.pt",
+        "path": "/home/p76141495/.cache/huggingface/hub/models--timm--vit_base_patch16_plus_clip_240.laion400m_e31/snapshots/6dbe024bee4f13f90ad3676d92957e68868a616d/open_clip_model.safetensors",
+        "sha256": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840"
+      },
+      "inputs": {
+        "A3Benchmark-TS2": {
+          "yahoo/A3Benchmark-TS2.csv": "9053e4d14b748bf3802dbbf8494628656b09d62ec378732e7d060f99dfaa05a7"
+        },
+        "A3Benchmark-TS4": {
+          "yahoo/A3Benchmark-TS4.csv": "8509fcdd3568f1758cada772fecfdbdfa2049a0dd4169b654d8dbc9c83f76e0e"
+        },
+        "art_daily_flatmiddle": {
+          "orion/art_daily_flatmiddle.csv": "7d1e8e0658871ee04018a2df98422e10fc31d1ed977fcf115f5bc62a28055415"
+        }
+      },
+      "outputs": {
+        "A3Benchmark-TS2": "b79cf733c2bee053a345d554bc9b08acc0bfd2128e33f53858e3b1f61dd92a8b",
+        "A3Benchmark-TS4": "4c279662831cf497ed325cec58d8d9a812406bae774cf8d5b319e8784336aaf4",
+        "art_daily_flatmiddle": "64de2753179f7bfec00cf068caa2e5660ea7033e06b650a25425e1df00dc9efa"
+      },
+      "source_metadata": {
+        "hf_commit": "02e73028fe7a5fe9253585115bcbace6acbc2db5",
+        "hf_dataset": "YahooResearch/ydata-labeled-time-series-anomalies-v1_0",
+        "orion_bucket": "https://sintel-orion.s3.us-east-2.amazonaws.com"
+      }
+    }
+  },
+  "gpu_access": false,
+  "grant_created": false,
+  "gt_reads": 0,
+  "image_encodes": 0,
+  "model_constructions": 0,
+  "model_execution_authorized": false,
+  "model_forwards": 0,
+  "new_downloads": 0,
+  "normalization_recipe": {
+    "scope": "WHOLE_SERIES_BEFORE_WINDOWING",
+    "serialization": "contiguous little-endian float64 vector bytes; dtype/shape recorded",
+    "source_sha256": "ea28f2da6a2722de4b4f5841ad959c719177f1b6dba5f9dc5aa80cc66085c6b3"
+  },
+  "owner_authorization_text": "\u6388\u6b0a\u540c\u610f",
+  "real_model_runtime_parity": "NOT_ASSESSED",
+  "rights_adjudication": "SOURCE_TERMS_AND_HISTORICAL_RECEIPTS_RECORDED; NO_BLANKET_FUTURE_USE_OR_GPU_APPROVAL",
+  "schema": "o1-gx-approved-no-gt-provenance-audit-v1",
+  "scope": "FOUR_SUBJECT_NO_GT_PROVENANCE_ONLY",
+  "scope_proposal_sha256": "c88fe8aa9c0f28a017671335e895c9b9ef91854e203e108e14a6d3cc2c383e9b",
+  "scoring_array_reads": 0,
+  "started_utc": "2026-10-27T03:21:48.360443+00:00",
+  "status": "FOUR_SUBJECT_TECHNICAL_PROVENANCE_VERIFIED",
+  "subjects": {
+    "A3Benchmark-TS2": {
+      "bytes": 50296,
+      "columns": [
+        "timestamp",
+        "value"
+      ],
+      "length": 1680,
+      "normalized_dtype": "<f8",
+      "normalized_sha256": "46c0e94beb277ae300202dd502dc05f01c901f5162cd7417ab39a73a794fbd93",
+      "normalized_shape": [
+        1680
+      ],
+      "numeric_payload_exported": false,
+      "receipt_sha_match": true,
+      "sha256": "b79cf733c2bee053a345d554bc9b08acc0bfd2128e33f53858e3b1f61dd92a8b",
+      "timestamp_order_valid": true
+    },
+    "A3Benchmark-TS4": {
+      "bytes": 50334,
+      "columns": [
+        "timestamp",
+        "value"
+      ],
+      "length": 1680,
+      "normalized_dtype": "<f8",
+      "normalized_sha256": "15a8312050f4fef57cd934c493e0d86add91546c3912075e09b1ce8eb07b75a4",
+      "normalized_shape": [
+        1680
+      ],
+      "numeric_payload_exported": false,
+      "receipt_sha_match": true,
+      "sha256": "4c279662831cf497ed325cec58d8d9a812406bae774cf8d5b319e8784336aaf4",
+      "timestamp_order_valid": true
+    },
+    "art_daily_flatmiddle": {
+      "bytes": 102023,
+      "columns": [
+        "timestamp",
+        "value"
+      ],
+      "length": 4032,
+      "normalized_dtype": "<f8",
+      "normalized_sha256": "7f9a77c47993a7a10c1dccffd633e07318312c0e42477721a6f98ef69a380615",
+      "normalized_shape": [
+        4032
+      ],
+      "numeric_payload_exported": false,
+      "receipt_sha_match": true,
+      "sha256": "64de2753179f7bfec00cf068caa2e5660ea7033e06b650a25425e1df00dc9efa",
+      "timestamp_order_valid": true
+    }
+  },
+  "torch_module_imported": false,
+  "transform_identity": {
+    "cuda_queried": false,
+    "distribution_versions": {
+      "numpy": "1.26.4",
+      "open_clip_torch": "3.2.0",
+      "pillow": "12.0.0",
+      "scipy": "1.16.3",
+      "torch": "2.13.0",
+      "torchvision": "0.28.0"
+    },
+    "installed_transform_code": {
+      "torchvision/transforms/functional.py": {
+        "definitions_sha256": "6e7c179912766127bf6c2d00748d61c5e45cfc723c9c16ab86090bf516c4669c",
+        "file_sha256": "0b2fdf8e6764f4be0113acd95b58d3b14158c13fa2374ed93fbbe1f4b8730ded"
+      },
+      "torchvision/transforms/transforms.py": {
+        "definitions_sha256": "fb40ea84c4c0b1e57c44361c65945a2111309f8ac43eed8be4343078517884e3",
+        "file_sha256": "673f3baacde591b3cb7224c5fbfc7ad35200dbd1f9a2147f3fa0b4226e735023"
+      }
+    },
+    "pipeline": "PIL RGB -> torchvision ToTensor -> savedCHW -> from_numpy.float -> direct model.encode_image; factory transforms discarded",
+    "sha256": "6416f84b86de01bae2d8e71d6e69695bcc4e9c2753bae388f21fa86777013ac7",
+    "source_files": {
+      "src/models/clip_vision.py": "4bdedd3cc63b21b0c2f8735e7f46e8170a43a3fa9b2e3a23be11d890ea21313f",
+      "src/preprocessing/draw_image.py": "7838a40d69a7a5ff5efde70d73f58f8315d0f1798ea105ddc1a474d2d0221432",
+      "src/preprocessing/preprocess.py": "ea28f2da6a2722de4b4f5841ad959c719177f1b6dba5f9dc5aa80cc66085c6b3",
+      "src/preprocessing/vision_ts_dataset.py": "1a43d1730c0ea1a9c47293669471b9e23e26a254c9e1bbacd5344be531db4783"
+    },
+    "tensor_execution": false,
+    "torch_runtime_version_queried": false,
+    "verification_level": "STATIC_APPLIED_CODE_PATH_AND_INSTALLED_METADATA_ONLY"
+  },
+  "verified_checkpoint_subjects": 1,
+  "verified_signal_subjects": 3
+}

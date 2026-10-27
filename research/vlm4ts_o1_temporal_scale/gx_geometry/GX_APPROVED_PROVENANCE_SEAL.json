@@ -1,0 +1,39 @@
+{
+  "claim_created": false,
+  "files": {
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/GX_APPROVED_PROVENANCE_RESULT.md": "39a59b546772b6070d83702084f21c73906bf76d1d4c75dd8d93d70e9764d7e8",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/evidence/APPROVED_NO_GT_PROVENANCE_AUDIT.json": "125042c3cfcd2d036dc0f045b6a2b229ff62c04aadc98b2126814247619db42a",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/evidence/APPROVED_PROVENANCE_TRANSFER_SHA256.json": "57b953f5a43cbb1d966d9f9cab07e722b2a568933d96cecc97482d3b4e75fc08",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/evidence/CURRENT_AUDITED_METADATA.json": "9ea28281d5b22e576cc662adeda3527ef399f092e4c7d5234809419a9e396b1c",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/evidence/CURRENT_AUDITED_METADATA_CHECK.json": "a2b335cdcc202c1e9b06517997b2f2cbaa20997fcc8dc079efe46c039cf9c701",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/evidence/RUNTIME_METADATA_SUPPLEMENT.json": "36509627a0425dee0858984eb7055e11560371a7b62b7f4bda043487219e2846",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/no_gt_provenance_audit.py": "f7ca1473d0d40229e4ddad50206f50ea0237af5a92b3a5af6be60aac8b8592a2",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/test_no_gt_provenance_audit.py": "529196ac6e22fa357099ecea4bd3d0ad947c2ec96749757f8b0027dae8d22265"
+  },
+  "gpu_access": false,
+  "grant_created": false,
+  "model_execution_authorized": false,
+  "model_forwards": 0,
+  "model_runner_implemented": false,
+  "owner_authorization_text": "\u6388\u6b0a\u540c\u610f",
+  "parent_commit": "acfe471df357d1c196cbe2c8db9c2dd8d7626b47",
+  "prior_public_followup_seal_sha256": "26c2b1c2327f1b6812e7878b5d421961d6f1f014728fa50de7b1b24e5612a328",
+  "prior_readiness_seal_sha256": "a878023e43c66349d2c04c6b634160e70e9bbeabbe976a8cb9bbd58a646374cb",
+  "private_scope": "FOUR_SUBJECT_NO_GT_PROVENANCE_ONLY",
+  "protected_git_trees": {
+    "research/vlm4ts_o1_temporal_scale/g1": "20ab71d1e97ba12d9a15754cd8d672712cbe7297",
+    "research/vlm4ts_o1_temporal_scale/g2": "33beaff9d3c3745481fa7ea6085eeca9503cbb9a",
+    "research/vlm4ts_o1_temporal_scale/h4": "14f53f1f820c3eba07bd8fabd2b8169e03960b2d",
+    "research/vlm4ts_o1_temporal_scale/h5": "99f7103fc35e0d48bfe1970d96e5569e18221969"
+  },
+  "remaining_metadata_checks": [
+    "UNVERIFIED:A3Benchmark-TS2:lawful_basis",
+    "UNVERIFIED:A3Benchmark-TS4:lawful_basis",
+    "UNVERIFIED:art_daily_flatmiddle:lawful_basis"
+  ],
+  "schema": "o1-gx-approved-no-gt-provenance-result-seal-v1",
+  "scope_proposal_sha256": "c88fe8aa9c0f28a017671335e895c9b9ef91854e203e108e14a6d3cc2c383e9b",
+  "status": "TECHNICAL_PROVENANCE_VERIFIED_P2_STILL_BLOCKED",
+  "technical_subjects_verified": 4,
+  "transform_verification": "STATIC_CODE_PATH_METADATA_NO_TENSOR_EXECUTION"
+}

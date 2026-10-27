@@ -1,0 +1,186 @@
+{
+  "checkpoint_pinned_file_metadata": {
+    "lfs": {
+      "oid": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840",
+      "pointerSize": 134,
+      "size": 833543412
+    },
+    "oid": "6e219d1f3cec58139670fd85f580521170325d85",
+    "path": "open_clip_model.safetensors",
+    "size": 833543412,
+    "type": "file",
+    "xetHash": "273c2db93e5da6409d215f510e32d2be45658b71f21c0c12b3e7e09152290106"
+  },
+  "committed_evidence": [
+    {
+      "permalink": "https://github.com/kuo1234/time-series-research-discovery/blob/11573e1e1bf2498b7d6ac469ac78fbf83e830bc8/research/vlm4ts_o1_temporal_scale/phase_r_config.json",
+      "repo_path": "research/vlm4ts_o1_temporal_scale/phase_r_config.json",
+      "role": "COMMITTED_HISTORICAL_METADATA_OR_CODE_ONLY",
+      "sha256": "667a73686da48f045d31af602187546af1317185965f75d1cbf22b88216ee6b0"
+    },
+    {
+      "permalink": "https://github.com/kuo1234/time-series-research-discovery/blob/11573e1e1bf2498b7d6ac469ac78fbf83e830bc8/research/vlm4ts_o1_temporal_scale/PHASE_R_PROTOCOL.md",
+      "repo_path": "research/vlm4ts_o1_temporal_scale/PHASE_R_PROTOCOL.md",
+      "role": "COMMITTED_HISTORICAL_METADATA_OR_CODE_ONLY",
+      "sha256": "4547623d546c8cdc5984c4afd32b47731fc47eccc745a6e6441323b7be0f3093"
+    },
+    {
+      "permalink": "https://github.com/kuo1234/time-series-research-discovery/blob/11573e1e1bf2498b7d6ac469ac78fbf83e830bc8/research/vlm4ts_o1_temporal_scale/phase_r/prepare_data.py",
+      "repo_path": "research/vlm4ts_o1_temporal_scale/phase_r/prepare_data.py",
+      "role": "COMMITTED_HISTORICAL_METADATA_OR_CODE_ONLY",
+      "sha256": "37df8c7cb6914d1e62a391edcd973a126daaa994c347a1a9b62e9613aa752d0d"
+    },
+    {
+      "permalink": "https://github.com/kuo1234/time-series-research-discovery/blob/11573e1e1bf2498b7d6ac469ac78fbf83e830bc8/research/vlm4ts_o1_temporal_scale/phase_r/preflight.py",
+      "repo_path": "research/vlm4ts_o1_temporal_scale/phase_r/preflight.py",
+      "role": "COMMITTED_HISTORICAL_METADATA_OR_CODE_ONLY",
+      "sha256": "5b5c75cb438970b1fa57252a93988dee1cf755d048c58b916e049aa427d9edb5"
+    },
+    {
+      "permalink": "https://github.com/kuo1234/time-series-research-discovery/blob/11573e1e1bf2498b7d6ac469ac78fbf83e830bc8/research/vlm4ts_o1_temporal_scale/results/phase_r/preflight_summary.json",
+      "repo_path": "research/vlm4ts_o1_temporal_scale/results/phase_r/preflight_summary.json",
+      "role": "COMMITTED_HISTORICAL_METADATA_OR_CODE_ONLY",
+      "sha256": "a7f93eb7e84429c82575e2f548d562de0685d54e6b9702a272406e54c0d2b819"
+    },
+    {
+      "permalink": "https://github.com/kuo1234/time-series-research-discovery/blob/11573e1e1bf2498b7d6ac469ac78fbf83e830bc8/research/vlm4ts_o1_temporal_scale/h3/inventory.json",
+      "repo_path": "research/vlm4ts_o1_temporal_scale/h3/inventory.json",
+      "role": "COMMITTED_HISTORICAL_METADATA_OR_CODE_ONLY",
+      "sha256": "1b14dc2bc245b044d260d2cb88498be393922832e38001fb14567d309c5279f0"
+    }
+  ],
+  "date": "2026-10-27",
+  "model_forwards": 0,
+  "nab_primary_source": {
+    "access": "PUBLIC_REPO_METADATA_VIA_EXISTING_GH_CONNECTION",
+    "commit": "ea702d75cc2258d9d7dd35ca8e5e2539d71f3140",
+    "repo": "numenta/NAB",
+    "tree_entries": [
+      {
+        "path": "LICENSE.txt",
+        "sha": "f642fb258143607f962ea2b304ae6abc77284bcc",
+        "size": 1056
+      },
+      {
+        "path": "data/README.md",
+        "sha": "fc6b6f69129db1ee0a46aaf59a31098d0564f96a",
+        "size": 2931
+      },
+      {
+        "path": "data/artificialWithAnomaly/art_daily_flatmiddle.csv",
+        "sha": "97f34aec5d61d86ce0c45851f2b8ff4a902d8c32",
+        "size": 140292
+      }
+    ]
+  },
+  "private_host_connections": 0,
+  "requests": [
+    {
+      "authentication": "NONE",
+      "headers": {
+        "Content-Length": "12093",
+        "Content-Type": "application/json; charset=utf-8",
+        "ETag": "W/\"2f3d-V2XSzCQp2DwmWkUY6GNoBVGbC7Q\""
+      },
+      "metadata_bytes": 12093,
+      "metadata_sha256": "4c8d57a3180ebcbf3cac3eeacc1f7bb815c6721e7953d5aa326324946f4aac95",
+      "method": "GET",
+      "name": "yahoo_tree",
+      "status": 200,
+      "subject_bytes_read": false,
+      "url": "https://huggingface.co/api/datasets/YahooResearch/ydata-labeled-time-series-anomalies-v1_0/tree/02e73028fe7a5fe9253585115bcbace6acbc2db5/A3Benchmark?limit=100"
+    },
+    {
+      "authentication": "NONE",
+      "headers": {
+        "Content-Length": "8312",
+        "Content-Type": "text/plain; charset=utf-8",
+        "ETag": "\"647d82ed07c90dc3d0b945065e211b9fa91d9c0b\""
+      },
+      "metadata_bytes": 8312,
+      "metadata_sha256": "1c3c8eb9c59a9b960495c08906c2d6da9efbc1aea2e842c3ad6599036a9fd191",
+      "method": "GET",
+      "name": "yahoo_license",
+      "status": 200,
+      "subject_bytes_read": false,
+      "url": "https://huggingface.co/datasets/YahooResearch/ydata-labeled-time-series-anomalies-v1_0/resolve/02e73028fe7a5fe9253585115bcbace6acbc2db5/LICENSE.md"
+    },
+    {
+      "authentication": "NONE",
+      "headers": {
+        "Content-Length": "1446",
+        "Content-Type": "application/json; charset=utf-8",
+        "ETag": "W/\"5a6-s+D/aw6txw+2Hzn1paeRBgZEGqk\""
+      },
+      "metadata_bytes": 1446,
+      "metadata_sha256": "e1d98bfe4acc6f80196747a0562067373b85c21772cb9a615bb1dcb71ccd6761",
+      "method": "GET",
+      "name": "checkpoint_tree",
+      "status": 200,
+      "subject_bytes_read": false,
+      "url": "https://huggingface.co/api/models/timm/vit_base_patch16_plus_clip_240.laion400m_e31/tree/6dbe024bee4f13f90ad3676d92957e68868a616d?limit=100"
+    },
+    {
+      "authentication": "NONE",
+      "headers": {
+        "Content-Length": "533",
+        "Content-Type": "text/plain; charset=utf-8",
+        "ETag": "\"8dd982fe40533a3a4ae6e1b72d6a4c9f3943c8fe\""
+      },
+      "metadata_bytes": 533,
+      "metadata_sha256": "3dbe153d1aefe5d0c88d8b56e98908fcba2af0aae90008428d903a0103954d9c",
+      "method": "GET",
+      "name": "checkpoint_config",
+      "status": 200,
+      "subject_bytes_read": false,
+      "url": "https://huggingface.co/timm/vit_base_patch16_plus_clip_240.laion400m_e31/resolve/6dbe024bee4f13f90ad3676d92957e68868a616d/open_clip_config.json"
+    },
+    {
+      "authentication": "NONE",
+      "headers": {
+        "Content-Length": "108037",
+        "Content-Type": "text/csv",
+        "ETag": "\"20c3e6feaad307c4db4a31896b305f51\"",
+        "Last-Modified": "Mon, 08 May 2023 18:55:45 GMT"
+      },
+      "method": "HEAD",
+      "name": "orion_head",
+      "status": 200,
+      "subject_bytes_read": false,
+      "url": "https://sintel-orion.s3.us-east-2.amazonaws.com/art_daily_flatmiddle.csv"
+    }
+  ],
+  "schema": "o1-gx-public-provenance-leads-v1",
+  "scope": "PUBLIC_METADATA_AND_COMMITTED_RECEIPTS_ONLY",
+  "static_transform_source": [
+    {
+      "access": "PUBLIC_SOURCE_VIA_EXISTING_GH_CONNECTION_NO_MODEL_EXECUTION",
+      "git_blob_sha1": "7f9be310f2093a9148bc5a4ddd9d6cd9d7d5c8bc",
+      "path": "src/models/clip_vision.py",
+      "permalink": "https://github.com/ZLHe0/VLM4TS/blob/0be0fc57112debc488b646202884547465d4a0fa/src/models/clip_vision.py",
+      "sha256": "4bdedd3cc63b21b0c2f8735e7f46e8170a43a3fa9b2e3a23be11d890ea21313f"
+    },
+    {
+      "access": "PUBLIC_SOURCE_VIA_EXISTING_GH_CONNECTION_NO_MODEL_EXECUTION",
+      "git_blob_sha1": "4c4393db85f2898b177d73a806ff870a06b20a69",
+      "path": "src/preprocessing/vision_ts_dataset.py",
+      "permalink": "https://github.com/ZLHe0/VLM4TS/blob/0be0fc57112debc488b646202884547465d4a0fa/src/preprocessing/vision_ts_dataset.py",
+      "sha256": "1a43d1730c0ea1a9c47293669471b9e23e26a254c9e1bbacd5344be531db4783"
+    }
+  ],
+  "subject_payload_reads": 0,
+  "yahoo_pinned_file_metadata": [
+    {
+      "oid": "8819a701c45e1167fa9dc0d16b8ecf6c5521cab8",
+      "path": "A3Benchmark/A3Benchmark-TS2.csv",
+      "size": 174330,
+      "type": "file"
+    },
+    {
+      "oid": "eed1c0083687e917dd01d320f0efb3604e7944cf",
+      "path": "A3Benchmark/A3Benchmark-TS4.csv",
+      "size": 174478,
+      "type": "file"
+    }
+  ]
+}
