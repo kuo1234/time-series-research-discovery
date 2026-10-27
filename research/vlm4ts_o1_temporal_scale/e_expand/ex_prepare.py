@@ -40,6 +40,40 @@ def nwin(T):
 def fail(msg):
     print("EX_DATA_MISMATCH:", msg); sys.exit(3)
 
+def prep_x(zp, eva_list, out, lists, events, man):
+    """X members only (Z never opened). Length-only exclusion/cap before labels are read. Amendment 2: this block was
+    moved into a function (the attempt-2 inline version lost the `name = ...` statement inside a trailing comment)."""
+    eva = pd.read_csv(eva_list).iloc[:, 0].tolist()
+    want = {f: f.split("_")[1] for f in eva if f.split("_")[1] in X_FAMILIES}
+    zf = zipfile.ZipFile(zp); members = {pathlib.PurePosixPath(m).name: m for m in zf.namelist() if m.endswith(".csv")}
+    miss = [f for f in want if f not in members]
+    if miss:
+        fail(f"X files missing in zip: {miss[:5]} ({len(miss)})")
+    tmp = {}
+    for f, fam in sorted(want.items()):
+        b = zf.read(members[f]); man["inputs"][f"tsbadu/{f}"] = sha(b)
+        x = pd.read_csv(io.BytesIO(b), usecols=["Data"])["Data"].dropna().to_numpy(float)   # lengths only
+        tmp[f] = (fam, len(x), b)
+    keep = {f: v for f, v in tmp.items() if v[1] >= MIN_T}
+    man["excluded"]["T<480"] = sorted(f for f in tmp if f not in keep)
+    dropped = []
+    while sum(nwin(v[1]) for v in keep.values()) > CAP:
+        f = max(keep, key=lambda k: keep[k][1]); dropped.append([f, keep[f][1]]); keep.pop(f)
+    man["excluded"]["window_cap"] = dropped
+    for f, (fam, T, b) in sorted(keep.items()):
+        xname = "X_" + pathlib.Path(f).stem
+        xd = "TSBX_" + fam
+        df = pd.read_csv(io.BytesIO(b)).dropna().reset_index(drop=True)   # dropna as in TSB-AD main.py
+        if xname in events or (out / f"{xname}.csv").exists():
+            fail(f"duplicate X name {xname}")
+        lab = df["Label"].astype(int).to_numpy() == 1
+        pd.DataFrame({"timestamp": np.arange(len(df)), "value": df["Data"].astype(float)}).to_csv(out / f"{xname}.csv", index=False)
+        events[xname] = [[int(a), int(c)] for a, c in runs(lab)]
+        lists.setdefault(xd, []).append(xname)
+    for xd in sorted(k for k in lists if k.startswith("TSBX_")):
+        man["counts"][xd] = dict(signals=len(lists[xd]), events=sum(len(events[s]) for s in lists[xd]),
+                                 windows=sum(nwin(len(pd.read_csv(out / f"{s}.csv"))) for s in lists[xd]))
+
 def main(run, eva_list):
     run = pathlib.Path(run).resolve(); base = run / "e_expand"; out = base / "data" / "raw"; dl = base / "dl"
     out.mkdir(parents=True, exist_ok=True); dl.mkdir(parents=True, exist_ok=True)
@@ -91,31 +125,16 @@ def main(run, eva_list):
         import subprocess
         subprocess.run(["curl", "-fsSL", "-o", str(zp), ZIP_URL], check=True)
     man["inputs"]["TSB-AD-U.zip"] = sha(zp.read_bytes())
-    eva = pd.read_csv(eva_list).iloc[:, 0].tolist(); man["inputs"]["TSB-AD-U-Eva.csv"] = sha(pathlib.Path(eva_list).read_bytes())
-    want = {f: f.split("_")[1] for f in eva if f.split("_")[1] in X_FAMILIES}
-    zf = zipfile.ZipFile(zp); members = {pathlib.PurePosixPath(m).name: m for m in zf.namelist() if m.endswith(".csv")}
-    miss = [f for f in want if f not in members]
-    if miss:
-        fail(f"X files missing in zip: {miss[:5]} ({len(miss)})")
-    tmp = {}
-    for f, fam in sorted(want.items()):
-        b = zf.read(members[f]); man["inputs"][f"tsbadu/{f}"] = sha(b)
-        x = pd.read_csv(io.BytesIO(b), usecols=["Data"])["Data"].dropna().to_numpy(float)   # lengths only, labels not read yet
-        tmp[f] = (fam, len(x), b)
-    keep = {f: v for f, v in tmp.items() if v[1] >= MIN_T}
-    man["excluded"]["T<480"] = sorted(f for f in tmp if f not in keep)
-    dropped = []
-    while sum(nwin(v[1]) for v in keep.values()) > CAP:
-        f = max(keep, key=lambda k: keep[k][1]); dropped.append([f, keep[f][1]]); keep.pop(f)
-    man["excluded"]["window_cap"] = dropped
-    for f, (fam, T, b) in sorted(keep.items()):
-        df = pd.read_csv(io.BytesIO(b)).dropna().reset_index(drop=True); d = f"TSBX_{fam}"  # dropna as TSB-AD main.py; name = f"X_{pathlib.Path(f).stem}"
-        lab = df["Label"].astype(int).to_numpy() == 1; ts = np.arange(len(df))
-        pd.DataFrame({"timestamp": ts, "value": df["Data"].astype(float)}).to_csv(out / f"{name}.csv", index=False)
-        events[name] = [[int(a), int(b_)] for a, b_ in runs(lab)]; lists.setdefault(d, []).append(name)
-    for d in sorted(k for k in lists if k.startswith("TSBX_")):
-        man["counts"][d] = dict(signals=len(lists[d]), events=sum(len(events[s]) for s in lists[d]),
-                                windows=sum(nwin(len(pd.read_csv(out / f"{s}.csv"))) for s in lists[d]))
+    man["inputs"]["TSB-AD-U-Eva.csv"] = sha(pathlib.Path(eva_list).read_bytes())
+    p_written = {s: sha((out / f"{s}.csv").read_bytes()) for d in lists for s in lists[d]}   # Amendment 2 guard
+    prep_x(zp, eva_list, out, lists, events, man)
+    for s, h in p_written.items():
+        if sha((out / f"{s}.csv").read_bytes()) != h:
+            fail(f"P file overwritten during X preparation: {s}")
+    allnames = [s for d in lists for s in lists[d]]
+    if len(allnames) != len(set(allnames)) or len(allnames) != len(events):
+        fail(f"signal names not unique: {len(allnames)} listed, {len(set(allnames))} unique, {len(events)} labelled")
+
     with open(out / "datasets_multivariate.csv", "w", newline="") as fh:
         w = csv.writer(fh)
         for d, sigs in lists.items():
