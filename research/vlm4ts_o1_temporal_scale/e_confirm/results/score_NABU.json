@@ -1,0 +1,185 @@
+{
+ "set": "NABU",
+ "provenance": {
+  "model_utils_git_blob_run": "1c2468d7da8c4ea33fc9da62b9f8bc4108f153e8",
+  "model_utils_git_blob_co": "1c2468d7da8c4ea33fc9da62b9f8bc4108f153e8",
+  "checkpoint_sha256": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840"
+ },
+ "device": "cuda",
+ "encodes": 3917,
+ "wall_s": 378.9,
+ "pass": true,
+ "torch": "2.13.0+cu130",
+ "series": {
+  "ec2_cpu_utilization_5f5533": {
+   "dataset": "realAWSCloudwatch",
+   "windows": 64,
+   "fixed_vs_orig_max_abs": 0.014412230947571686
+  },
+  "ec2_cpu_utilization_24ae8d": {
+   "dataset": "realAWSCloudwatch",
+   "windows": 64,
+   "fixed_vs_orig_max_abs": 0.04514132652783062
+  },
+  "ec2_cpu_utilization_53ea38": {
+   "dataset": "realAWSCloudwatch",
+   "windows": 64,
+   "fixed_vs_orig_max_abs": 0.026920546592769656
+  },
+  "ec2_cpu_utilization_77c1ca": {
+   "dataset": "realAWSCloudwatch",
+   "windows": 64,
+   "fixed_vs_orig_max_abs": 0.042112310740590256
+  },
+  "ec2_cpu_utilization_825cc2": {
+   "dataset": "realAWSCloudwatch",
+   "windows": 64,
+   "fixed_vs_orig_max_abs": 0.016236162006969562
+  },
+  "ec2_cpu_utilization_ac20cd": {
+   "dataset": "realAWSCloudwatch",
+   "windows": 64,
+   "fixed_vs_orig_max_abs": 0.024757369796169312
+  },
+  "ec2_cpu_utilization_c6585a": {
+   "dataset": "realAWSCloudwatch",
+   "windows": 64,
+   "fixed_vs_orig_max_abs": 0.040562839253522665
+  },
+  "ec2_cpu_utilization_fe7f93": {
+   "dataset": "realAWSCloudwatch",
+   "windows": 62,
+   "fixed_vs_orig_max_abs": 0.049430290684313344
+  },
+  "ec2_disk_write_bytes_1ef3de": {
+   "dataset": "realAWSCloudwatch",
+   "windows": 75,
+   "fixed_vs_orig_max_abs": 0.06879170537337964
+  },
+  "ec2_disk_write_bytes_c0d644": {
+   "dataset": "realAWSCloudwatch",
+   "windows": 64,
+   "fixed_vs_orig_max_abs": 0.051436656573721484
+  },
+  "ec2_network_in_5abac7": {
+   "dataset": "realAWSCloudwatch",
+   "windows": 75,
+   "fixed_vs_orig_max_abs": 0.04687171197630205
+  },
+  "ec2_network_in_257a54": {
+   "dataset": "realAWSCloudwatch",
+   "windows": 64,
+   "fixed_vs_orig_max_abs": 0.021077894798224167
+  },
+  "elb_request_count_8c0756": {
+   "dataset": "realAWSCloudwatch",
+   "windows": 64,
+   "fixed_vs_orig_max_abs": 0.016189898970891486
+  },
+  "grok_asg_anomaly": {
+   "dataset": "realAWSCloudwatch",
+   "windows": 74,
+   "fixed_vs_orig_max_abs": 0.018843620187431714
+  },
+  "iio_us-east-1_i-a2eb1cd9_NetworkIn": {
+   "dataset": "realAWSCloudwatch",
+   "windows": 17,
+   "fixed_vs_orig_max_abs": 0.019729898242143953
+  },
+  "rds_cpu_utilization_cc0c53": {
+   "dataset": "realAWSCloudwatch",
+   "windows": 64,
+   "fixed_vs_orig_max_abs": 0.013757968641079782
+  },
+  "rds_cpu_utilization_e47b3b": {
+   "dataset": "realAWSCloudwatch",
+   "windows": 64,
+   "fixed_vs_orig_max_abs": 0.02408272718740477
+  },
+  "occupancy_6005": {
+   "dataset": "realTraffic",
+   "windows": 36,
+   "fixed_vs_orig_max_abs": 0.017974704541588046
+  },
+  "occupancy_t4013": {
+   "dataset": "realTraffic",
+   "windows": 38,
+   "fixed_vs_orig_max_abs": 0.02198832989529209
+  },
+  "speed_6005": {
+   "dataset": "realTraffic",
+   "windows": 38,
+   "fixed_vs_orig_max_abs": 0.025788377087588313
+  },
+  "speed_7578": {
+   "dataset": "realTraffic",
+   "windows": 15,
+   "fixed_vs_orig_max_abs": 0.019484113837879624
+  },
+  "speed_t4013": {
+   "dataset": "realTraffic",
+   "windows": 38,
+   "fixed_vs_orig_max_abs": 0.0272571929906536
+  },
+  "TravelTime_387": {
+   "dataset": "realTraffic",
+   "windows": 38,
+   "fixed_vs_orig_max_abs": 0.03215514963261372
+  },
+  "TravelTime_451": {
+   "dataset": "realTraffic",
+   "windows": 33,
+   "fixed_vs_orig_max_abs": 0.019671707936035343
+  },
+  "Twitter_volume_AAPL": {
+   "dataset": "realTweets",
+   "windows": 262,
+   "fixed_vs_orig_max_abs": 0.05241027306805254
+  },
+  "Twitter_volume_AMZN": {
+   "dataset": "realTweets",
+   "windows": 260,
+   "fixed_vs_orig_max_abs": 0.03402606450054492
+  },
+  "Twitter_volume_CRM": {
+   "dataset": "realTweets",
+   "windows": 262,
+   "fixed_vs_orig_max_abs": 0.02499669488484141
+  },
+  "Twitter_volume_CVS": {
+   "dataset": "realTweets",
+   "windows": 261,
+   "fixed_vs_orig_max_abs": 0.05067474105975217
+  },
+  "Twitter_volume_FB": {
+   "dataset": "realTweets",
+   "windows": 260,
+   "fixed_vs_orig_max_abs": 0.03592036347562834
+  },
+  "Twitter_volume_GOOG": {
+   "dataset": "realTweets",
+   "windows": 261,
+   "fixed_vs_orig_max_abs": 0.040686758229180386
+  },
+  "Twitter_volume_IBM": {
+   "dataset": "realTweets",
+   "windows": 261,
+   "fixed_vs_orig_max_abs": 0.03878134163232533
+  },
+  "Twitter_volume_KO": {
+   "dataset": "realTweets",
+   "windows": 261,
+   "fixed_vs_orig_max_abs": 0.035934308251989566
+  },
+  "Twitter_volume_PFE": {
+   "dataset": "realTweets",
+   "windows": 261,
+   "fixed_vs_orig_max_abs": 0.031054680131560597
+  },
+  "Twitter_volume_UPS": {
+   "dataset": "realTweets",
+   "windows": 261,
+   "fixed_vs_orig_max_abs": 0.053592783645025954
+  }
+ }
+}

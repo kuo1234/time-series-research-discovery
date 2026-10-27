@@ -1,0 +1,244 @@
+{
+ "group": "NABDEV",
+ "n": 11,
+ "wall_s": 21.3,
+ "failed": {
+  "DIFF": [],
+  "MP": [],
+  "SubPCA": [],
+  "POLY": []
+ },
+ "series": [
+  {
+   "series": "art_daily_flatmiddle",
+   "dataset": "artificialWithAnomaly",
+   "T": 4032,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 13.53
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 2.24
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.14
+   }
+  },
+  {
+   "series": "art_daily_jumpsdown",
+   "dataset": "artificialWithAnomaly",
+   "T": 4032,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 12.95
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 1.41
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.14
+   }
+  },
+  {
+   "series": "art_daily_jumpsup",
+   "dataset": "artificialWithAnomaly",
+   "T": 4032,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 13.53
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 2.64
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.14
+   }
+  },
+  {
+   "series": "art_daily_nojump",
+   "dataset": "artificialWithAnomaly",
+   "T": 4032,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 18.68
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.81
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.13
+   }
+  },
+  {
+   "series": "art_increase_spike_density",
+   "dataset": "artificialWithAnomaly",
+   "T": 4032,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 13.47
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 1.07
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.42
+   }
+  },
+  {
+   "series": "art_load_balancer_spikes",
+   "dataset": "artificialWithAnomaly",
+   "T": 4032,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 13.04
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.95
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.19
+   }
+  },
+  {
+   "series": "exchange-2_cpc_results",
+   "dataset": "realAdExchange",
+   "T": 1624,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 12.99
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.83
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.27
+   }
+  },
+  {
+   "series": "exchange-2_cpm_results",
+   "dataset": "realAdExchange",
+   "T": 1624,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 12.76
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 1.02
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.15
+   }
+  },
+  {
+   "series": "exchange-3_cpc_results",
+   "dataset": "realAdExchange",
+   "T": 1538,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 12.6
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.77
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.15
+   }
+  },
+  {
+   "series": "exchange-3_cpm_results",
+   "dataset": "realAdExchange",
+   "T": 1538,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 13.58
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 1.12
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.45
+   }
+  },
+  {
+   "series": "exchange-4_cpm_results",
+   "dataset": "realAdExchange",
+   "T": 1643,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 13.62
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 2.35
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.26
+   }
+  }
+ ]
+}
