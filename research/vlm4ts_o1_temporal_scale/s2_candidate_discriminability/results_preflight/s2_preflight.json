@@ -1,0 +1,365 @@
+{
+ "jobs": [
+  {
+   "series": "A3Benchmark-TS2",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS4",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS5",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS13",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS23",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS29",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS31",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS39",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS42",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS47",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS50",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS53",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS59",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS61",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS63",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS66",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS71",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS73",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS88",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS89",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "art_daily_flatmiddle",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "art_daily_jumpsdown",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "art_daily_jumpsup",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "art_daily_nojump",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "art_increase_spike_density",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "art_load_balancer_spikes",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "exchange-2_cpc_results",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "exchange-2_cpm_results",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "exchange-3_cpc_results",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "exchange-3_cpm_results",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "exchange-4_cpm_results",
+   "source": "CF",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS2",
+   "source": "SP",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS4",
+   "source": "SP",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS5",
+   "source": "SP",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS13",
+   "source": "SP",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  },
+  {
+   "series": "A3Benchmark-TS23",
+   "source": "SP",
+   "K": 10,
+   "vals_shape": [
+    10,
+    28
+   ],
+   "feat_finite": true
+  }
+ ],
+ "pass": true
+}
