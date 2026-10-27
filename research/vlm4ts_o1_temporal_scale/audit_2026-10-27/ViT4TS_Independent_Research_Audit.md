@@ -5,6 +5,11 @@
 > 2. 探索性 Stage 1（Amendment 1）：修正 D1 後，A3 w240 raw AP +0.050（90/100），w28 +0.183（20/20）。本報告預測 w28「改變 <0.02」**錯誤**。
 > 3. **N1／Part 1 RC1 中「G1 增益混雜 bug、不能當時間尺度證據」屬過度推論。** bug 同時壓低了兩個尺度；修正後 w28 對 w240 的差距擴大（pilot20：0.217 → 0.388）。G1 的尺度效應是穩健的。
 > 4. D2（因果 EWMA 抵銷 D1）在真實資料上得到探索性支持：單修 D1 時 M2 −0.032；D1 加 zero-phase 平滑時 M2 +0.052、α=.01 FP 28→21。
+>
+> **PR #37 審查後修訂（2026-10-27）**
+> 5. 本報告中的「D2／抵銷」應讀為「**D1 × 因果平滑的交互作用**」。因果 EWMA 是有意的單側濾波；雙向平滑也會改變雜訊結構與峰寬，所以「延遲補償」這個機制沒有被唯一辨識。
+> 6. 本報告引用的跨論文數字（TSB-AD VUS-PR、Wu & Keogh）只作量級參考。「ViT4TS 被非視覺方法壓制」必須等同 split、同指標的基線跑完才能成立，目前為 NOT_ASSESSED。
+> 7. GX 的 rank 分析只保留「rank 不穩定」這個觀察。在 n=4 下，「matching 能恢復 rank」和「matching 不能恢復 rank」都不成立；FIXED 下的 GX 為 NOT_ASSESSED。
 > 詳見 [../e_align/E_ALIGN_RESULT.md](../e_align/E_ALIGN_RESULT.md) 與 [../VIT4TS_REDESIGN_PROPOSAL.md](../VIT4TS_REDESIGN_PROPOSAL.md)。
 
 
