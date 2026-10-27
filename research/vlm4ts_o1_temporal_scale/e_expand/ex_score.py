@@ -22,6 +22,9 @@ def jobs():
     if SET == "PARITY":
         return [("YAHOOA3", f, RUN / "VLM4TS" / "results" / "YAHOOA3") for f in ("A3Benchmark-TS2", "A3Benchmark-TS4")]
     sys.path.insert(0, str(HERE)); import ex_sets
+    if SET == "EQUIV":  # Amendment 3: rescore P series with the cached path; compare with saved uncached P scores
+        m = ex_sets.members(RUN, "P"); pick = [m[0], m[100], m[180]] + sorted(m, key=lambda x: -len(open(ex_sets.data_dir(RUN, "P") / f"{x[1]}.csv").readlines()))[:2]
+        return [(d, f, CO / "results" / d) for d, f in pick]
     return [(d, f, CO / "results" / d) for d, f in ex_sets.members(RUN, SET)]
 
 def provenance():
@@ -33,6 +36,7 @@ def provenance():
     out["checkpoint_sha256"] = hashlib.sha256(ck[0].read_bytes()).hexdigest() if ck else None
     return out
 
+CACHED = os.environ.get("EX_CACHED_MEDIAN", "1") == "1"   # Amendment 3 (default on); EQUIV verifies identity
 EXP_BLOB = "1c2468d7da8c4ea33fc9da62b9f8bc4108f153e8"
 EXP_CK = "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840"
 
@@ -52,7 +56,11 @@ def score(model, imgs, f, device, bs=25, patch=16):
             L, M, P, _, Lm, Mm = model.encode_image(x, patch)
             Ls.append(L); Ms.append(M); Ps.append(P)
         L, M, P = torch.cat(Ls), torch.cat(Ms), torch.cat(Ps)
-        memL, memM, memP = {f: L}, {f: M}, {f: P}
+        if CACHED:  # Amendment 3: upstream few_shot recomputes torch.median(memory, 0) once per query window (O(n^2));
+            # the per-position median is computed ONCE here and passed as a 1-element memory, whose median is itself.
+            memL, memM, memP = ({f: torch.median(t, dim=0).values.unsqueeze(0)} for t in (L, M, P))
+        else:
+            memL, memM, memP = {f: L}, {f: M}, {f: P}
         maps = {"ORIG": [], "FIXED": [], "PONLY": []}
         for i in range(0, n, bs):
             Lb, Mb, Pb = L[i:i + bs], M[i:i + bs], P[i:i + bs]; b = Lb.shape[0]; hw = (b, 240 // patch, 240 // patch)
@@ -80,6 +88,10 @@ def main():
         vec, n = score(model, np.load(img, mmap_mode="r"), f, device); enc += n
         np.savez(OUT / "scores" / SET / f"{f}.npz", **vec)
         rec = {"dataset": d, "windows": n, "fixed_vs_orig_max_abs": float(np.max(np.abs(vec["FIXED"] - vec["ORIG"])))}
+        if SET == "EQUIV":
+            ref = np.load(OUT.parent / "out" / "scores" / "P" / f"{f}.npz")
+            rec["cached_vs_uncached_max_abs"] = {v: float(np.max(np.abs(vec[v] - ref[v]))) for v in vec}
+            ok &= all(x <= 1e-6 for x in rec["cached_vs_uncached_max_abs"].values())
         if SET == "PARITY":
             r = np.load(root / f / f"{f}_agg.npy")
             rec["orig_vs_ref_max_abs"] = float(np.max(np.abs(vec["ORIG"] - r))) if r.shape == vec["ORIG"].shape else float("inf")
