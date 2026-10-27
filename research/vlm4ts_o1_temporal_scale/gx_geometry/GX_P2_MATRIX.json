@@ -1,0 +1,3108 @@
+{
+  "accounting": {
+    "counts_include_failures": true,
+    "native_path_call_cap": 288,
+    "native_paths_per_pair": 2,
+    "paired_evaluations": 144
+  },
+  "caps": {
+    "image_attempts": 198,
+    "kill_grace_seconds": 10,
+    "scoring_attempts": 144,
+    "wall_seconds": 900
+  },
+  "estimand": "GEOMETRY_REFERENCE_POSITION; SHAPE_FULL_ONLY_SECONDARY; SHAPE_X_GEOMETRY_NOT_ASSESSED",
+  "images": [
+    {
+      "central28_start": 336,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS2/ref0/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 336,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 371,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS2/ref1/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 371,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 413,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS2/ref2/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 413,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 448,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS2/ref3/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 448,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 763,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS2/ref4/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 763,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 805,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS2/ref5/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 805,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 840,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS2/ref6/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 840,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 882,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS2/ref7/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 882,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1197,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS2/ref8/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1197,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1232,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS2/ref9/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1232,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1274,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS2/ref10/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1274,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1316,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS2/ref11/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1316,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 196,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS2/query0/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 196,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 616,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS2/query1/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 616,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1036,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS2/query2/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 1036,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1456,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS2/query3/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 1456,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 336,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS2/ref0/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 336,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 371,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS2/ref1/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 371,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 413,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS2/ref2/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 413,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 448,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS2/ref3/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 448,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 763,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS2/ref4/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 763,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 805,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS2/ref5/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 805,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 840,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS2/ref6/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 840,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 882,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS2/ref7/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 882,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1197,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS2/ref8/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1197,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1232,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS2/ref9/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1232,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1274,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS2/ref10/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1274,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1316,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS2/ref11/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1316,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 196,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS2/query0/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 196,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 616,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS2/query1/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 616,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1036,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS2/query2/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 1036,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1456,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS2/query3/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 1456,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 336,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS2/ref0/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 336,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 371,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS2/ref1/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 371,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 413,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS2/ref2/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 413,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 448,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS2/ref3/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 448,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 763,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS2/ref4/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 763,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 805,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS2/ref5/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 805,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 840,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS2/ref6/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 840,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 882,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS2/ref7/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 882,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1197,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS2/ref8/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1197,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1232,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS2/ref9/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1232,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1274,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS2/ref10/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1274,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1316,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS2/ref11/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1316,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 196,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS2/query0/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 196,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 616,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS2/query1/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 616,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1036,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS2/query2/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 1036,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1456,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS2/query3/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 1456,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 336,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS2/ref0/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 230,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 371,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS2/ref1/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 265,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 413,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS2/ref2/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 307,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 448,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS2/ref3/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 342,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 763,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS2/ref4/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 657,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 805,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS2/ref5/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 699,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 840,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS2/ref6/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 734,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 882,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS2/ref7/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 776,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1197,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS2/ref8/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 1091,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1232,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS2/ref9/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 1126,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1274,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS2/ref10/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 1168,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1316,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS2/ref11/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 1210,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 196,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS2/query0/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 240,
+      "source_start": 90,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1456,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS2/query3/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 240,
+      "source_start": 1350,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 196,
+      "geometry": "PAD_LEFT",
+      "id": "A3Benchmark-TS2/query0/PAD_LEFT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 196,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 196,
+      "geometry": "PAD_RIGHT",
+      "id": "A3Benchmark-TS2/query0/PAD_RIGHT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 196,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 196,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS2/query0/FULL/REVERSED",
+      "intervention": "REVERSED",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 196,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 1456,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS2/query3/FULL/REVERSED",
+      "intervention": "REVERSED",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 1456,
+      "unit": "A3Benchmark-TS2"
+    },
+    {
+      "central28_start": 336,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS4/ref0/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 336,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 371,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS4/ref1/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 371,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 413,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS4/ref2/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 413,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 448,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS4/ref3/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 448,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 763,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS4/ref4/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 763,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 805,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS4/ref5/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 805,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 840,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS4/ref6/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 840,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 882,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS4/ref7/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 882,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1197,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS4/ref8/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1197,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1232,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS4/ref9/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1232,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1274,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS4/ref10/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1274,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1316,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS4/ref11/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1316,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 196,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS4/query0/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 196,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 616,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS4/query1/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 616,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1036,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS4/query2/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 1036,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1456,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS4/query3/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 1456,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 336,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS4/ref0/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 336,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 371,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS4/ref1/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 371,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 413,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS4/ref2/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 413,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 448,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS4/ref3/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 448,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 763,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS4/ref4/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 763,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 805,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS4/ref5/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 805,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 840,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS4/ref6/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 840,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 882,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS4/ref7/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 882,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1197,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS4/ref8/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1197,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1232,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS4/ref9/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1232,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1274,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS4/ref10/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1274,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1316,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS4/ref11/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1316,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 196,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS4/query0/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 196,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 616,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS4/query1/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 616,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1036,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS4/query2/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 1036,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1456,
+      "geometry": "PAD_CENTER",
+      "id": "A3Benchmark-TS4/query3/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 1456,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 336,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS4/ref0/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 336,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 371,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS4/ref1/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 371,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 413,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS4/ref2/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 413,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 448,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS4/ref3/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 448,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 763,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS4/ref4/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 763,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 805,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS4/ref5/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 805,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 840,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS4/ref6/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 840,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 882,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS4/ref7/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 882,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1197,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS4/ref8/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1197,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1232,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS4/ref9/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1232,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1274,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS4/ref10/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1274,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1316,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS4/ref11/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1316,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 196,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS4/query0/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 196,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 616,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS4/query1/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 616,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1036,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS4/query2/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 1036,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1456,
+      "geometry": "PARTIAL_CENTER",
+      "id": "A3Benchmark-TS4/query3/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 1456,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 336,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS4/ref0/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 230,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 371,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS4/ref1/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 265,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 413,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS4/ref2/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 307,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 448,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS4/ref3/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 342,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 763,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS4/ref4/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 657,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 805,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS4/ref5/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 699,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 840,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS4/ref6/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 734,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 882,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS4/ref7/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 776,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1197,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS4/ref8/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 1091,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1232,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS4/ref9/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 1126,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1274,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS4/ref10/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 1168,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1316,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS4/ref11/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 1210,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 196,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS4/query0/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 240,
+      "source_start": 90,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1456,
+      "geometry": "TRUE_CONTEXT",
+      "id": "A3Benchmark-TS4/query3/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 240,
+      "source_start": 1350,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 196,
+      "geometry": "PAD_LEFT",
+      "id": "A3Benchmark-TS4/query0/PAD_LEFT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 196,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 196,
+      "geometry": "PAD_RIGHT",
+      "id": "A3Benchmark-TS4/query0/PAD_RIGHT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 196,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 196,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS4/query0/FULL/REVERSED",
+      "intervention": "REVERSED",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 196,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 1456,
+      "geometry": "FULL",
+      "id": "A3Benchmark-TS4/query3/FULL/REVERSED",
+      "intervention": "REVERSED",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 1456,
+      "unit": "A3Benchmark-TS4"
+    },
+    {
+      "central28_start": 112,
+      "geometry": "FULL",
+      "id": "art_daily_flatmiddle/ref0/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 112,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 350,
+      "geometry": "FULL",
+      "id": "art_daily_flatmiddle/ref1/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 350,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 868,
+      "geometry": "FULL",
+      "id": "art_daily_flatmiddle/ref2/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 868,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 1113,
+      "geometry": "FULL",
+      "id": "art_daily_flatmiddle/ref3/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1113,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 1358,
+      "geometry": "FULL",
+      "id": "art_daily_flatmiddle/ref4/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1358,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 1876,
+      "geometry": "FULL",
+      "id": "art_daily_flatmiddle/ref5/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1876,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 2121,
+      "geometry": "FULL",
+      "id": "art_daily_flatmiddle/ref6/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 2121,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 2366,
+      "geometry": "FULL",
+      "id": "art_daily_flatmiddle/ref7/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 2366,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 2884,
+      "geometry": "FULL",
+      "id": "art_daily_flatmiddle/ref8/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 2884,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 3129,
+      "geometry": "FULL",
+      "id": "art_daily_flatmiddle/ref9/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 3129,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 3374,
+      "geometry": "FULL",
+      "id": "art_daily_flatmiddle/ref10/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 3374,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 3892,
+      "geometry": "FULL",
+      "id": "art_daily_flatmiddle/ref11/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 3892,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 490,
+      "geometry": "FULL",
+      "id": "art_daily_flatmiddle/query0/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 490,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 1498,
+      "geometry": "FULL",
+      "id": "art_daily_flatmiddle/query1/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 1498,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 2506,
+      "geometry": "FULL",
+      "id": "art_daily_flatmiddle/query2/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 2506,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 3514,
+      "geometry": "FULL",
+      "id": "art_daily_flatmiddle/query3/FULL/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 3514,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 112,
+      "geometry": "PAD_CENTER",
+      "id": "art_daily_flatmiddle/ref0/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 112,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 350,
+      "geometry": "PAD_CENTER",
+      "id": "art_daily_flatmiddle/ref1/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 350,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 868,
+      "geometry": "PAD_CENTER",
+      "id": "art_daily_flatmiddle/ref2/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 868,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 1113,
+      "geometry": "PAD_CENTER",
+      "id": "art_daily_flatmiddle/ref3/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1113,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 1358,
+      "geometry": "PAD_CENTER",
+      "id": "art_daily_flatmiddle/ref4/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1358,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 1876,
+      "geometry": "PAD_CENTER",
+      "id": "art_daily_flatmiddle/ref5/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1876,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 2121,
+      "geometry": "PAD_CENTER",
+      "id": "art_daily_flatmiddle/ref6/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 2121,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 2366,
+      "geometry": "PAD_CENTER",
+      "id": "art_daily_flatmiddle/ref7/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 2366,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 2884,
+      "geometry": "PAD_CENTER",
+      "id": "art_daily_flatmiddle/ref8/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 2884,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 3129,
+      "geometry": "PAD_CENTER",
+      "id": "art_daily_flatmiddle/ref9/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 3129,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 3374,
+      "geometry": "PAD_CENTER",
+      "id": "art_daily_flatmiddle/ref10/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 3374,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 3892,
+      "geometry": "PAD_CENTER",
+      "id": "art_daily_flatmiddle/ref11/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 3892,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 490,
+      "geometry": "PAD_CENTER",
+      "id": "art_daily_flatmiddle/query0/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 490,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 1498,
+      "geometry": "PAD_CENTER",
+      "id": "art_daily_flatmiddle/query1/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 1498,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 2506,
+      "geometry": "PAD_CENTER",
+      "id": "art_daily_flatmiddle/query2/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 2506,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 3514,
+      "geometry": "PAD_CENTER",
+      "id": "art_daily_flatmiddle/query3/PAD_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 3514,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 112,
+      "geometry": "PARTIAL_CENTER",
+      "id": "art_daily_flatmiddle/ref0/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 112,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 350,
+      "geometry": "PARTIAL_CENTER",
+      "id": "art_daily_flatmiddle/ref1/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 350,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 868,
+      "geometry": "PARTIAL_CENTER",
+      "id": "art_daily_flatmiddle/ref2/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 868,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 1113,
+      "geometry": "PARTIAL_CENTER",
+      "id": "art_daily_flatmiddle/ref3/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1113,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 1358,
+      "geometry": "PARTIAL_CENTER",
+      "id": "art_daily_flatmiddle/ref4/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1358,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 1876,
+      "geometry": "PARTIAL_CENTER",
+      "id": "art_daily_flatmiddle/ref5/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 1876,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 2121,
+      "geometry": "PARTIAL_CENTER",
+      "id": "art_daily_flatmiddle/ref6/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 2121,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 2366,
+      "geometry": "PARTIAL_CENTER",
+      "id": "art_daily_flatmiddle/ref7/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 2366,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 2884,
+      "geometry": "PARTIAL_CENTER",
+      "id": "art_daily_flatmiddle/ref8/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 2884,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 3129,
+      "geometry": "PARTIAL_CENTER",
+      "id": "art_daily_flatmiddle/ref9/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 3129,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 3374,
+      "geometry": "PARTIAL_CENTER",
+      "id": "art_daily_flatmiddle/ref10/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 3374,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 3892,
+      "geometry": "PARTIAL_CENTER",
+      "id": "art_daily_flatmiddle/ref11/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 28,
+      "source_start": 3892,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 490,
+      "geometry": "PARTIAL_CENTER",
+      "id": "art_daily_flatmiddle/query0/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 490,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 1498,
+      "geometry": "PARTIAL_CENTER",
+      "id": "art_daily_flatmiddle/query1/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 1498,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 2506,
+      "geometry": "PARTIAL_CENTER",
+      "id": "art_daily_flatmiddle/query2/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 2506,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 3514,
+      "geometry": "PARTIAL_CENTER",
+      "id": "art_daily_flatmiddle/query3/PARTIAL_CENTER/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 3514,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 112,
+      "geometry": "TRUE_CONTEXT",
+      "id": "art_daily_flatmiddle/ref0/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 6,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 350,
+      "geometry": "TRUE_CONTEXT",
+      "id": "art_daily_flatmiddle/ref1/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 244,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 868,
+      "geometry": "TRUE_CONTEXT",
+      "id": "art_daily_flatmiddle/ref2/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 762,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 1113,
+      "geometry": "TRUE_CONTEXT",
+      "id": "art_daily_flatmiddle/ref3/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 1007,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 1358,
+      "geometry": "TRUE_CONTEXT",
+      "id": "art_daily_flatmiddle/ref4/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 1252,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 1876,
+      "geometry": "TRUE_CONTEXT",
+      "id": "art_daily_flatmiddle/ref5/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 1770,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 2121,
+      "geometry": "TRUE_CONTEXT",
+      "id": "art_daily_flatmiddle/ref6/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 2015,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 2366,
+      "geometry": "TRUE_CONTEXT",
+      "id": "art_daily_flatmiddle/ref7/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 2260,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 2884,
+      "geometry": "TRUE_CONTEXT",
+      "id": "art_daily_flatmiddle/ref8/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 2778,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 3129,
+      "geometry": "TRUE_CONTEXT",
+      "id": "art_daily_flatmiddle/ref9/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 3023,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 3374,
+      "geometry": "TRUE_CONTEXT",
+      "id": "art_daily_flatmiddle/ref10/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 3268,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 3892,
+      "geometry": "TRUE_CONTEXT",
+      "id": "art_daily_flatmiddle/ref11/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "ref",
+      "source_length": 240,
+      "source_start": 3786,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 490,
+      "geometry": "TRUE_CONTEXT",
+      "id": "art_daily_flatmiddle/query0/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 240,
+      "source_start": 384,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 3514,
+      "geometry": "TRUE_CONTEXT",
+      "id": "art_daily_flatmiddle/query3/TRUE_CONTEXT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 240,
+      "source_start": 3408,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 490,
+      "geometry": "PAD_LEFT",
+      "id": "art_daily_flatmiddle/query0/PAD_LEFT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 490,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 490,
+      "geometry": "PAD_RIGHT",
+      "id": "art_daily_flatmiddle/query0/PAD_RIGHT/FORWARD",
+      "intervention": "FORWARD",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 490,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 490,
+      "geometry": "FULL",
+      "id": "art_daily_flatmiddle/query0/FULL/REVERSED",
+      "intervention": "REVERSED",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 490,
+      "unit": "art_daily_flatmiddle"
+    },
+    {
+      "central28_start": 3514,
+      "geometry": "FULL",
+      "id": "art_daily_flatmiddle/query3/FULL/REVERSED",
+      "intervention": "REVERSED",
+      "role": "query",
+      "source_length": 28,
+      "source_start": 3514,
+      "unit": "art_daily_flatmiddle"
+    }
+  ],
+  "reference_banks": {
+    "A3Benchmark-TS2/M12/FULL": [
+      "A3Benchmark-TS2/ref0/FULL/FORWARD",
+      "A3Benchmark-TS2/ref1/FULL/FORWARD",
+      "A3Benchmark-TS2/ref2/FULL/FORWARD",
+      "A3Benchmark-TS2/ref3/FULL/FORWARD",
+      "A3Benchmark-TS2/ref4/FULL/FORWARD",
+      "A3Benchmark-TS2/ref5/FULL/FORWARD",
+      "A3Benchmark-TS2/ref6/FULL/FORWARD",
+      "A3Benchmark-TS2/ref7/FULL/FORWARD",
+      "A3Benchmark-TS2/ref8/FULL/FORWARD",
+      "A3Benchmark-TS2/ref9/FULL/FORWARD",
+      "A3Benchmark-TS2/ref10/FULL/FORWARD",
+      "A3Benchmark-TS2/ref11/FULL/FORWARD"
+    ],
+    "A3Benchmark-TS2/M12/PAD_CENTER": [
+      "A3Benchmark-TS2/ref0/PAD_CENTER/FORWARD",
+      "A3Benchmark-TS2/ref1/PAD_CENTER/FORWARD",
+      "A3Benchmark-TS2/ref2/PAD_CENTER/FORWARD",
+      "A3Benchmark-TS2/ref3/PAD_CENTER/FORWARD",
+      "A3Benchmark-TS2/ref4/PAD_CENTER/FORWARD",
+      "A3Benchmark-TS2/ref5/PAD_CENTER/FORWARD",
+      "A3Benchmark-TS2/ref6/PAD_CENTER/FORWARD",
+      "A3Benchmark-TS2/ref7/PAD_CENTER/FORWARD",
+      "A3Benchmark-TS2/ref8/PAD_CENTER/FORWARD",
+      "A3Benchmark-TS2/ref9/PAD_CENTER/FORWARD",
+      "A3Benchmark-TS2/ref10/PAD_CENTER/FORWARD",
+      "A3Benchmark-TS2/ref11/PAD_CENTER/FORWARD"
+    ],
+    "A3Benchmark-TS2/M12/PARTIAL_CENTER": [
+      "A3Benchmark-TS2/ref0/PARTIAL_CENTER/FORWARD",
+      "A3Benchmark-TS2/ref1/PARTIAL_CENTER/FORWARD",
+      "A3Benchmark-TS2/ref2/PARTIAL_CENTER/FORWARD",
+      "A3Benchmark-TS2/ref3/PARTIAL_CENTER/FORWARD",
+      "A3Benchmark-TS2/ref4/PARTIAL_CENTER/FORWARD",
+      "A3Benchmark-TS2/ref5/PARTIAL_CENTER/FORWARD",
+      "A3Benchmark-TS2/ref6/PARTIAL_CENTER/FORWARD",
+      "A3Benchmark-TS2/ref7/PARTIAL_CENTER/FORWARD",
+      "A3Benchmark-TS2/ref8/PARTIAL_CENTER/FORWARD",
+      "A3Benchmark-TS2/ref9/PARTIAL_CENTER/FORWARD",
+      "A3Benchmark-TS2/ref10/PARTIAL_CENTER/FORWARD",
+      "A3Benchmark-TS2/ref11/PARTIAL_CENTER/FORWARD"
+    ],
+    "A3Benchmark-TS2/M12/TRUE_CONTEXT": [
+      "A3Benchmark-TS2/ref0/TRUE_CONTEXT/FORWARD",
+      "A3Benchmark-TS2/ref1/TRUE_CONTEXT/FORWARD",
+      "A3Benchmark-TS2/ref2/TRUE_CONTEXT/FORWARD",
+      "A3Benchmark-TS2/ref3/TRUE_CONTEXT/FORWARD",
+      "A3Benchmark-TS2/ref4/TRUE_CONTEXT/FORWARD",
+      "A3Benchmark-TS2/ref5/TRUE_CONTEXT/FORWARD",
+      "A3Benchmark-TS2/ref6/TRUE_CONTEXT/FORWARD",
+      "A3Benchmark-TS2/ref7/TRUE_CONTEXT/FORWARD",
+      "A3Benchmark-TS2/ref8/TRUE_CONTEXT/FORWARD",
+      "A3Benchmark-TS2/ref9/TRUE_CONTEXT/FORWARD",
+      "A3Benchmark-TS2/ref10/TRUE_CONTEXT/FORWARD",
+      "A3Benchmark-TS2/ref11/TRUE_CONTEXT/FORWARD"
+    ],
+    "A3Benchmark-TS4/M12/FULL": [
+      "A3Benchmark-TS4/ref0/FULL/FORWARD",
+      "A3Benchmark-TS4/ref1/FULL/FORWARD",
+      "A3Benchmark-TS4/ref2/FULL/FORWARD",
+      "A3Benchmark-TS4/ref3/FULL/FORWARD",
+      "A3Benchmark-TS4/ref4/FULL/FORWARD",
+      "A3Benchmark-TS4/ref5/FULL/FORWARD",
+      "A3Benchmark-TS4/ref6/FULL/FORWARD",
+      "A3Benchmark-TS4/ref7/FULL/FORWARD",
+      "A3Benchmark-TS4/ref8/FULL/FORWARD",
+      "A3Benchmark-TS4/ref9/FULL/FORWARD",
+      "A3Benchmark-TS4/ref10/FULL/FORWARD",
+      "A3Benchmark-TS4/ref11/FULL/FORWARD"
+    ],
+    "A3Benchmark-TS4/M12/PAD_CENTER": [
+      "A3Benchmark-TS4/ref0/PAD_CENTER/FORWARD",
+      "A3Benchmark-TS4/ref1/PAD_CENTER/FORWARD",
+      "A3Benchmark-TS4/ref2/PAD_CENTER/FORWARD",
+      "A3Benchmark-TS4/ref3/PAD_CENTER/FORWARD",
+      "A3Benchmark-TS4/ref4/PAD_CENTER/FORWARD",
+      "A3Benchmark-TS4/ref5/PAD_CENTER/FORWARD",
+      "A3Benchmark-TS4/ref6/PAD_CENTER/FORWARD",
+      "A3Benchmark-TS4/ref7/PAD_CENTER/FORWARD",
+      "A3Benchmark-TS4/ref8/PAD_CENTER/FORWARD",
+      "A3Benchmark-TS4/ref9/PAD_CENTER/FORWARD",
+      "A3Benchmark-TS4/ref10/PAD_CENTER/FORWARD",
+      "A3Benchmark-TS4/ref11/PAD_CENTER/FORWARD"
+    ],
+    "A3Benchmark-TS4/M12/PARTIAL_CENTER": [
+      "A3Benchmark-TS4/ref0/PARTIAL_CENTER/FORWARD",
+      "A3Benchmark-TS4/ref1/PARTIAL_CENTER/FORWARD",
+      "A3Benchmark-TS4/ref2/PARTIAL_CENTER/FORWARD",
+      "A3Benchmark-TS4/ref3/PARTIAL_CENTER/FORWARD",
+      "A3Benchmark-TS4/ref4/PARTIAL_CENTER/FORWARD",
+      "A3Benchmark-TS4/ref5/PARTIAL_CENTER/FORWARD",
+      "A3Benchmark-TS4/ref6/PARTIAL_CENTER/FORWARD",
+      "A3Benchmark-TS4/ref7/PARTIAL_CENTER/FORWARD",
+      "A3Benchmark-TS4/ref8/PARTIAL_CENTER/FORWARD",
+      "A3Benchmark-TS4/ref9/PARTIAL_CENTER/FORWARD",
+      "A3Benchmark-TS4/ref10/PARTIAL_CENTER/FORWARD",
+      "A3Benchmark-TS4/ref11/PARTIAL_CENTER/FORWARD"
+    ],
+    "A3Benchmark-TS4/M12/TRUE_CONTEXT": [
+      "A3Benchmark-TS4/ref0/TRUE_CONTEXT/FORWARD",
+      "A3Benchmark-TS4/ref1/TRUE_CONTEXT/FORWARD",
+      "A3Benchmark-TS4/ref2/TRUE_CONTEXT/FORWARD",
+      "A3Benchmark-TS4/ref3/TRUE_CONTEXT/FORWARD",
+      "A3Benchmark-TS4/ref4/TRUE_CONTEXT/FORWARD",
+      "A3Benchmark-TS4/ref5/TRUE_CONTEXT/FORWARD",
+      "A3Benchmark-TS4/ref6/TRUE_CONTEXT/FORWARD",
+      "A3Benchmark-TS4/ref7/TRUE_CONTEXT/FORWARD",
+      "A3Benchmark-TS4/ref8/TRUE_CONTEXT/FORWARD",
+      "A3Benchmark-TS4/ref9/TRUE_CONTEXT/FORWARD",
+      "A3Benchmark-TS4/ref10/TRUE_CONTEXT/FORWARD",
+      "A3Benchmark-TS4/ref11/TRUE_CONTEXT/FORWARD"
+    ],
+    "art_daily_flatmiddle/M12/FULL": [
+      "art_daily_flatmiddle/ref0/FULL/FORWARD",
+      "art_daily_flatmiddle/ref1/FULL/FORWARD",
+      "art_daily_flatmiddle/ref2/FULL/FORWARD",
+      "art_daily_flatmiddle/ref3/FULL/FORWARD",
+      "art_daily_flatmiddle/ref4/FULL/FORWARD",
+      "art_daily_flatmiddle/ref5/FULL/FORWARD",
+      "art_daily_flatmiddle/ref6/FULL/FORWARD",
+      "art_daily_flatmiddle/ref7/FULL/FORWARD",
+      "art_daily_flatmiddle/ref8/FULL/FORWARD",
+      "art_daily_flatmiddle/ref9/FULL/FORWARD",
+      "art_daily_flatmiddle/ref10/FULL/FORWARD",
+      "art_daily_flatmiddle/ref11/FULL/FORWARD"
+    ],
+    "art_daily_flatmiddle/M12/PAD_CENTER": [
+      "art_daily_flatmiddle/ref0/PAD_CENTER/FORWARD",
+      "art_daily_flatmiddle/ref1/PAD_CENTER/FORWARD",
+      "art_daily_flatmiddle/ref2/PAD_CENTER/FORWARD",
+      "art_daily_flatmiddle/ref3/PAD_CENTER/FORWARD",
+      "art_daily_flatmiddle/ref4/PAD_CENTER/FORWARD",
+      "art_daily_flatmiddle/ref5/PAD_CENTER/FORWARD",
+      "art_daily_flatmiddle/ref6/PAD_CENTER/FORWARD",
+      "art_daily_flatmiddle/ref7/PAD_CENTER/FORWARD",
+      "art_daily_flatmiddle/ref8/PAD_CENTER/FORWARD",
+      "art_daily_flatmiddle/ref9/PAD_CENTER/FORWARD",
+      "art_daily_flatmiddle/ref10/PAD_CENTER/FORWARD",
+      "art_daily_flatmiddle/ref11/PAD_CENTER/FORWARD"
+    ],
+    "art_daily_flatmiddle/M12/PARTIAL_CENTER": [
+      "art_daily_flatmiddle/ref0/PARTIAL_CENTER/FORWARD",
+      "art_daily_flatmiddle/ref1/PARTIAL_CENTER/FORWARD",
+      "art_daily_flatmiddle/ref2/PARTIAL_CENTER/FORWARD",
+      "art_daily_flatmiddle/ref3/PARTIAL_CENTER/FORWARD",
+      "art_daily_flatmiddle/ref4/PARTIAL_CENTER/FORWARD",
+      "art_daily_flatmiddle/ref5/PARTIAL_CENTER/FORWARD",
+      "art_daily_flatmiddle/ref6/PARTIAL_CENTER/FORWARD",
+      "art_daily_flatmiddle/ref7/PARTIAL_CENTER/FORWARD",
+      "art_daily_flatmiddle/ref8/PARTIAL_CENTER/FORWARD",
+      "art_daily_flatmiddle/ref9/PARTIAL_CENTER/FORWARD",
+      "art_daily_flatmiddle/ref10/PARTIAL_CENTER/FORWARD",
+      "art_daily_flatmiddle/ref11/PARTIAL_CENTER/FORWARD"
+    ],
+    "art_daily_flatmiddle/M12/TRUE_CONTEXT": [
+      "art_daily_flatmiddle/ref0/TRUE_CONTEXT/FORWARD",
+      "art_daily_flatmiddle/ref1/TRUE_CONTEXT/FORWARD",
+      "art_daily_flatmiddle/ref2/TRUE_CONTEXT/FORWARD",
+      "art_daily_flatmiddle/ref3/TRUE_CONTEXT/FORWARD",
+      "art_daily_flatmiddle/ref4/TRUE_CONTEXT/FORWARD",
+      "art_daily_flatmiddle/ref5/TRUE_CONTEXT/FORWARD",
+      "art_daily_flatmiddle/ref6/TRUE_CONTEXT/FORWARD",
+      "art_daily_flatmiddle/ref7/TRUE_CONTEXT/FORWARD",
+      "art_daily_flatmiddle/ref8/TRUE_CONTEXT/FORWARD",
+      "art_daily_flatmiddle/ref9/TRUE_CONTEXT/FORWARD",
+      "art_daily_flatmiddle/ref10/TRUE_CONTEXT/FORWARD",
+      "art_daily_flatmiddle/ref11/TRUE_CONTEXT/FORWARD"
+    ]
+  },
+  "schema": "o1-gx-p2-matrix-v1",
+  "scoring_pairs": [
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query0/FULL/FORWARD=>A3Benchmark-TS2/M12/FULL",
+      "query": "A3Benchmark-TS2/query0/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query0/FULL/FORWARD=>A3Benchmark-TS2/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS2/query0/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query0/FULL/FORWARD=>A3Benchmark-TS2/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS2/query0/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query0/PAD_CENTER/FORWARD=>A3Benchmark-TS2/M12/FULL",
+      "query": "A3Benchmark-TS2/query0/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query0/PAD_CENTER/FORWARD=>A3Benchmark-TS2/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS2/query0/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query0/PAD_CENTER/FORWARD=>A3Benchmark-TS2/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS2/query0/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query0/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS2/M12/FULL",
+      "query": "A3Benchmark-TS2/query0/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query0/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS2/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS2/query0/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query0/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS2/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS2/query0/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query1/FULL/FORWARD=>A3Benchmark-TS2/M12/FULL",
+      "query": "A3Benchmark-TS2/query1/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query1/FULL/FORWARD=>A3Benchmark-TS2/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS2/query1/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query1/FULL/FORWARD=>A3Benchmark-TS2/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS2/query1/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query1/PAD_CENTER/FORWARD=>A3Benchmark-TS2/M12/FULL",
+      "query": "A3Benchmark-TS2/query1/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query1/PAD_CENTER/FORWARD=>A3Benchmark-TS2/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS2/query1/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query1/PAD_CENTER/FORWARD=>A3Benchmark-TS2/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS2/query1/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query1/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS2/M12/FULL",
+      "query": "A3Benchmark-TS2/query1/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query1/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS2/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS2/query1/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query1/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS2/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS2/query1/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query2/FULL/FORWARD=>A3Benchmark-TS2/M12/FULL",
+      "query": "A3Benchmark-TS2/query2/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query2/FULL/FORWARD=>A3Benchmark-TS2/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS2/query2/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query2/FULL/FORWARD=>A3Benchmark-TS2/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS2/query2/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query2/PAD_CENTER/FORWARD=>A3Benchmark-TS2/M12/FULL",
+      "query": "A3Benchmark-TS2/query2/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query2/PAD_CENTER/FORWARD=>A3Benchmark-TS2/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS2/query2/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query2/PAD_CENTER/FORWARD=>A3Benchmark-TS2/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS2/query2/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query2/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS2/M12/FULL",
+      "query": "A3Benchmark-TS2/query2/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query2/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS2/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS2/query2/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query2/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS2/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS2/query2/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query3/FULL/FORWARD=>A3Benchmark-TS2/M12/FULL",
+      "query": "A3Benchmark-TS2/query3/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query3/FULL/FORWARD=>A3Benchmark-TS2/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS2/query3/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query3/FULL/FORWARD=>A3Benchmark-TS2/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS2/query3/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query3/PAD_CENTER/FORWARD=>A3Benchmark-TS2/M12/FULL",
+      "query": "A3Benchmark-TS2/query3/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query3/PAD_CENTER/FORWARD=>A3Benchmark-TS2/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS2/query3/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query3/PAD_CENTER/FORWARD=>A3Benchmark-TS2/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS2/query3/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query3/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS2/M12/FULL",
+      "query": "A3Benchmark-TS2/query3/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query3/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS2/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS2/query3/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS2/query3/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS2/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS2/query3/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "POSITION",
+      "id": "A3Benchmark-TS2/query0/PAD_LEFT/FORWARD=>A3Benchmark-TS2/M12/FULL",
+      "query": "A3Benchmark-TS2/query0/PAD_LEFT/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/FULL"
+    },
+    {
+      "family": "POSITION",
+      "id": "A3Benchmark-TS2/query0/PAD_LEFT/FORWARD=>A3Benchmark-TS2/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS2/query0/PAD_LEFT/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PAD_CENTER"
+    },
+    {
+      "family": "POSITION",
+      "id": "A3Benchmark-TS2/query0/PAD_RIGHT/FORWARD=>A3Benchmark-TS2/M12/FULL",
+      "query": "A3Benchmark-TS2/query0/PAD_RIGHT/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/FULL"
+    },
+    {
+      "family": "POSITION",
+      "id": "A3Benchmark-TS2/query0/PAD_RIGHT/FORWARD=>A3Benchmark-TS2/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS2/query0/PAD_RIGHT/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PAD_CENTER"
+    },
+    {
+      "family": "SHAPE_FULL_ONLY",
+      "id": "A3Benchmark-TS2/query0/FULL/REVERSED=>A3Benchmark-TS2/M12/FULL",
+      "query": "A3Benchmark-TS2/query0/FULL/REVERSED",
+      "reference_bank": "A3Benchmark-TS2/M12/FULL"
+    },
+    {
+      "family": "CONTEXT",
+      "id": "A3Benchmark-TS2/query0/TRUE_CONTEXT/FORWARD=>A3Benchmark-TS2/M12/TRUE_CONTEXT",
+      "query": "A3Benchmark-TS2/query0/TRUE_CONTEXT/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/TRUE_CONTEXT"
+    },
+    {
+      "family": "CONTEXT",
+      "id": "A3Benchmark-TS2/query0/TRUE_CONTEXT/FORWARD=>A3Benchmark-TS2/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS2/query0/TRUE_CONTEXT/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PAD_CENTER"
+    },
+    {
+      "family": "CONTEXT",
+      "id": "A3Benchmark-TS2/query0/PAD_CENTER/FORWARD=>A3Benchmark-TS2/M12/TRUE_CONTEXT",
+      "query": "A3Benchmark-TS2/query0/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/TRUE_CONTEXT"
+    },
+    {
+      "family": "SHAPE_FULL_ONLY",
+      "id": "A3Benchmark-TS2/query3/FULL/REVERSED=>A3Benchmark-TS2/M12/FULL",
+      "query": "A3Benchmark-TS2/query3/FULL/REVERSED",
+      "reference_bank": "A3Benchmark-TS2/M12/FULL"
+    },
+    {
+      "family": "CONTEXT",
+      "id": "A3Benchmark-TS2/query3/TRUE_CONTEXT/FORWARD=>A3Benchmark-TS2/M12/TRUE_CONTEXT",
+      "query": "A3Benchmark-TS2/query3/TRUE_CONTEXT/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/TRUE_CONTEXT"
+    },
+    {
+      "family": "CONTEXT",
+      "id": "A3Benchmark-TS2/query3/TRUE_CONTEXT/FORWARD=>A3Benchmark-TS2/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS2/query3/TRUE_CONTEXT/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/PAD_CENTER"
+    },
+    {
+      "family": "CONTEXT",
+      "id": "A3Benchmark-TS2/query3/PAD_CENTER/FORWARD=>A3Benchmark-TS2/M12/TRUE_CONTEXT",
+      "query": "A3Benchmark-TS2/query3/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS2/M12/TRUE_CONTEXT"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query0/FULL/FORWARD=>A3Benchmark-TS4/M12/FULL",
+      "query": "A3Benchmark-TS4/query0/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query0/FULL/FORWARD=>A3Benchmark-TS4/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS4/query0/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query0/FULL/FORWARD=>A3Benchmark-TS4/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS4/query0/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query0/PAD_CENTER/FORWARD=>A3Benchmark-TS4/M12/FULL",
+      "query": "A3Benchmark-TS4/query0/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query0/PAD_CENTER/FORWARD=>A3Benchmark-TS4/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS4/query0/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query0/PAD_CENTER/FORWARD=>A3Benchmark-TS4/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS4/query0/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query0/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS4/M12/FULL",
+      "query": "A3Benchmark-TS4/query0/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query0/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS4/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS4/query0/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query0/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS4/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS4/query0/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query1/FULL/FORWARD=>A3Benchmark-TS4/M12/FULL",
+      "query": "A3Benchmark-TS4/query1/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query1/FULL/FORWARD=>A3Benchmark-TS4/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS4/query1/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query1/FULL/FORWARD=>A3Benchmark-TS4/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS4/query1/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query1/PAD_CENTER/FORWARD=>A3Benchmark-TS4/M12/FULL",
+      "query": "A3Benchmark-TS4/query1/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query1/PAD_CENTER/FORWARD=>A3Benchmark-TS4/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS4/query1/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query1/PAD_CENTER/FORWARD=>A3Benchmark-TS4/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS4/query1/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query1/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS4/M12/FULL",
+      "query": "A3Benchmark-TS4/query1/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query1/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS4/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS4/query1/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query1/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS4/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS4/query1/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query2/FULL/FORWARD=>A3Benchmark-TS4/M12/FULL",
+      "query": "A3Benchmark-TS4/query2/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query2/FULL/FORWARD=>A3Benchmark-TS4/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS4/query2/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query2/FULL/FORWARD=>A3Benchmark-TS4/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS4/query2/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query2/PAD_CENTER/FORWARD=>A3Benchmark-TS4/M12/FULL",
+      "query": "A3Benchmark-TS4/query2/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query2/PAD_CENTER/FORWARD=>A3Benchmark-TS4/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS4/query2/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query2/PAD_CENTER/FORWARD=>A3Benchmark-TS4/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS4/query2/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query2/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS4/M12/FULL",
+      "query": "A3Benchmark-TS4/query2/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query2/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS4/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS4/query2/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query2/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS4/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS4/query2/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query3/FULL/FORWARD=>A3Benchmark-TS4/M12/FULL",
+      "query": "A3Benchmark-TS4/query3/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query3/FULL/FORWARD=>A3Benchmark-TS4/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS4/query3/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query3/FULL/FORWARD=>A3Benchmark-TS4/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS4/query3/FULL/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query3/PAD_CENTER/FORWARD=>A3Benchmark-TS4/M12/FULL",
+      "query": "A3Benchmark-TS4/query3/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query3/PAD_CENTER/FORWARD=>A3Benchmark-TS4/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS4/query3/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query3/PAD_CENTER/FORWARD=>A3Benchmark-TS4/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS4/query3/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query3/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS4/M12/FULL",
+      "query": "A3Benchmark-TS4/query3/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query3/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS4/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS4/query3/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "A3Benchmark-TS4/query3/PARTIAL_CENTER/FORWARD=>A3Benchmark-TS4/M12/PARTIAL_CENTER",
+      "query": "A3Benchmark-TS4/query3/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "POSITION",
+      "id": "A3Benchmark-TS4/query0/PAD_LEFT/FORWARD=>A3Benchmark-TS4/M12/FULL",
+      "query": "A3Benchmark-TS4/query0/PAD_LEFT/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/FULL"
+    },
+    {
+      "family": "POSITION",
+      "id": "A3Benchmark-TS4/query0/PAD_LEFT/FORWARD=>A3Benchmark-TS4/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS4/query0/PAD_LEFT/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PAD_CENTER"
+    },
+    {
+      "family": "POSITION",
+      "id": "A3Benchmark-TS4/query0/PAD_RIGHT/FORWARD=>A3Benchmark-TS4/M12/FULL",
+      "query": "A3Benchmark-TS4/query0/PAD_RIGHT/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/FULL"
+    },
+    {
+      "family": "POSITION",
+      "id": "A3Benchmark-TS4/query0/PAD_RIGHT/FORWARD=>A3Benchmark-TS4/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS4/query0/PAD_RIGHT/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PAD_CENTER"
+    },
+    {
+      "family": "SHAPE_FULL_ONLY",
+      "id": "A3Benchmark-TS4/query0/FULL/REVERSED=>A3Benchmark-TS4/M12/FULL",
+      "query": "A3Benchmark-TS4/query0/FULL/REVERSED",
+      "reference_bank": "A3Benchmark-TS4/M12/FULL"
+    },
+    {
+      "family": "CONTEXT",
+      "id": "A3Benchmark-TS4/query0/TRUE_CONTEXT/FORWARD=>A3Benchmark-TS4/M12/TRUE_CONTEXT",
+      "query": "A3Benchmark-TS4/query0/TRUE_CONTEXT/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/TRUE_CONTEXT"
+    },
+    {
+      "family": "CONTEXT",
+      "id": "A3Benchmark-TS4/query0/TRUE_CONTEXT/FORWARD=>A3Benchmark-TS4/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS4/query0/TRUE_CONTEXT/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PAD_CENTER"
+    },
+    {
+      "family": "CONTEXT",
+      "id": "A3Benchmark-TS4/query0/PAD_CENTER/FORWARD=>A3Benchmark-TS4/M12/TRUE_CONTEXT",
+      "query": "A3Benchmark-TS4/query0/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/TRUE_CONTEXT"
+    },
+    {
+      "family": "SHAPE_FULL_ONLY",
+      "id": "A3Benchmark-TS4/query3/FULL/REVERSED=>A3Benchmark-TS4/M12/FULL",
+      "query": "A3Benchmark-TS4/query3/FULL/REVERSED",
+      "reference_bank": "A3Benchmark-TS4/M12/FULL"
+    },
+    {
+      "family": "CONTEXT",
+      "id": "A3Benchmark-TS4/query3/TRUE_CONTEXT/FORWARD=>A3Benchmark-TS4/M12/TRUE_CONTEXT",
+      "query": "A3Benchmark-TS4/query3/TRUE_CONTEXT/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/TRUE_CONTEXT"
+    },
+    {
+      "family": "CONTEXT",
+      "id": "A3Benchmark-TS4/query3/TRUE_CONTEXT/FORWARD=>A3Benchmark-TS4/M12/PAD_CENTER",
+      "query": "A3Benchmark-TS4/query3/TRUE_CONTEXT/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/PAD_CENTER"
+    },
+    {
+      "family": "CONTEXT",
+      "id": "A3Benchmark-TS4/query3/PAD_CENTER/FORWARD=>A3Benchmark-TS4/M12/TRUE_CONTEXT",
+      "query": "A3Benchmark-TS4/query3/PAD_CENTER/FORWARD",
+      "reference_bank": "A3Benchmark-TS4/M12/TRUE_CONTEXT"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query0/FULL/FORWARD=>art_daily_flatmiddle/M12/FULL",
+      "query": "art_daily_flatmiddle/query0/FULL/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query0/FULL/FORWARD=>art_daily_flatmiddle/M12/PAD_CENTER",
+      "query": "art_daily_flatmiddle/query0/FULL/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query0/FULL/FORWARD=>art_daily_flatmiddle/M12/PARTIAL_CENTER",
+      "query": "art_daily_flatmiddle/query0/FULL/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query0/PAD_CENTER/FORWARD=>art_daily_flatmiddle/M12/FULL",
+      "query": "art_daily_flatmiddle/query0/PAD_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query0/PAD_CENTER/FORWARD=>art_daily_flatmiddle/M12/PAD_CENTER",
+      "query": "art_daily_flatmiddle/query0/PAD_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query0/PAD_CENTER/FORWARD=>art_daily_flatmiddle/M12/PARTIAL_CENTER",
+      "query": "art_daily_flatmiddle/query0/PAD_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query0/PARTIAL_CENTER/FORWARD=>art_daily_flatmiddle/M12/FULL",
+      "query": "art_daily_flatmiddle/query0/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query0/PARTIAL_CENTER/FORWARD=>art_daily_flatmiddle/M12/PAD_CENTER",
+      "query": "art_daily_flatmiddle/query0/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query0/PARTIAL_CENTER/FORWARD=>art_daily_flatmiddle/M12/PARTIAL_CENTER",
+      "query": "art_daily_flatmiddle/query0/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query1/FULL/FORWARD=>art_daily_flatmiddle/M12/FULL",
+      "query": "art_daily_flatmiddle/query1/FULL/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query1/FULL/FORWARD=>art_daily_flatmiddle/M12/PAD_CENTER",
+      "query": "art_daily_flatmiddle/query1/FULL/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query1/FULL/FORWARD=>art_daily_flatmiddle/M12/PARTIAL_CENTER",
+      "query": "art_daily_flatmiddle/query1/FULL/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query1/PAD_CENTER/FORWARD=>art_daily_flatmiddle/M12/FULL",
+      "query": "art_daily_flatmiddle/query1/PAD_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query1/PAD_CENTER/FORWARD=>art_daily_flatmiddle/M12/PAD_CENTER",
+      "query": "art_daily_flatmiddle/query1/PAD_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query1/PAD_CENTER/FORWARD=>art_daily_flatmiddle/M12/PARTIAL_CENTER",
+      "query": "art_daily_flatmiddle/query1/PAD_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query1/PARTIAL_CENTER/FORWARD=>art_daily_flatmiddle/M12/FULL",
+      "query": "art_daily_flatmiddle/query1/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query1/PARTIAL_CENTER/FORWARD=>art_daily_flatmiddle/M12/PAD_CENTER",
+      "query": "art_daily_flatmiddle/query1/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query1/PARTIAL_CENTER/FORWARD=>art_daily_flatmiddle/M12/PARTIAL_CENTER",
+      "query": "art_daily_flatmiddle/query1/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query2/FULL/FORWARD=>art_daily_flatmiddle/M12/FULL",
+      "query": "art_daily_flatmiddle/query2/FULL/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query2/FULL/FORWARD=>art_daily_flatmiddle/M12/PAD_CENTER",
+      "query": "art_daily_flatmiddle/query2/FULL/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query2/FULL/FORWARD=>art_daily_flatmiddle/M12/PARTIAL_CENTER",
+      "query": "art_daily_flatmiddle/query2/FULL/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query2/PAD_CENTER/FORWARD=>art_daily_flatmiddle/M12/FULL",
+      "query": "art_daily_flatmiddle/query2/PAD_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query2/PAD_CENTER/FORWARD=>art_daily_flatmiddle/M12/PAD_CENTER",
+      "query": "art_daily_flatmiddle/query2/PAD_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query2/PAD_CENTER/FORWARD=>art_daily_flatmiddle/M12/PARTIAL_CENTER",
+      "query": "art_daily_flatmiddle/query2/PAD_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query2/PARTIAL_CENTER/FORWARD=>art_daily_flatmiddle/M12/FULL",
+      "query": "art_daily_flatmiddle/query2/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query2/PARTIAL_CENTER/FORWARD=>art_daily_flatmiddle/M12/PAD_CENTER",
+      "query": "art_daily_flatmiddle/query2/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query2/PARTIAL_CENTER/FORWARD=>art_daily_flatmiddle/M12/PARTIAL_CENTER",
+      "query": "art_daily_flatmiddle/query2/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query3/FULL/FORWARD=>art_daily_flatmiddle/M12/FULL",
+      "query": "art_daily_flatmiddle/query3/FULL/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query3/FULL/FORWARD=>art_daily_flatmiddle/M12/PAD_CENTER",
+      "query": "art_daily_flatmiddle/query3/FULL/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query3/FULL/FORWARD=>art_daily_flatmiddle/M12/PARTIAL_CENTER",
+      "query": "art_daily_flatmiddle/query3/FULL/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query3/PAD_CENTER/FORWARD=>art_daily_flatmiddle/M12/FULL",
+      "query": "art_daily_flatmiddle/query3/PAD_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query3/PAD_CENTER/FORWARD=>art_daily_flatmiddle/M12/PAD_CENTER",
+      "query": "art_daily_flatmiddle/query3/PAD_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query3/PAD_CENTER/FORWARD=>art_daily_flatmiddle/M12/PARTIAL_CENTER",
+      "query": "art_daily_flatmiddle/query3/PAD_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query3/PARTIAL_CENTER/FORWARD=>art_daily_flatmiddle/M12/FULL",
+      "query": "art_daily_flatmiddle/query3/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/FULL"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query3/PARTIAL_CENTER/FORWARD=>art_daily_flatmiddle/M12/PAD_CENTER",
+      "query": "art_daily_flatmiddle/query3/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PAD_CENTER"
+    },
+    {
+      "family": "G_M",
+      "id": "art_daily_flatmiddle/query3/PARTIAL_CENTER/FORWARD=>art_daily_flatmiddle/M12/PARTIAL_CENTER",
+      "query": "art_daily_flatmiddle/query3/PARTIAL_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PARTIAL_CENTER"
+    },
+    {
+      "family": "POSITION",
+      "id": "art_daily_flatmiddle/query0/PAD_LEFT/FORWARD=>art_daily_flatmiddle/M12/FULL",
+      "query": "art_daily_flatmiddle/query0/PAD_LEFT/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/FULL"
+    },
+    {
+      "family": "POSITION",
+      "id": "art_daily_flatmiddle/query0/PAD_LEFT/FORWARD=>art_daily_flatmiddle/M12/PAD_CENTER",
+      "query": "art_daily_flatmiddle/query0/PAD_LEFT/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PAD_CENTER"
+    },
+    {
+      "family": "POSITION",
+      "id": "art_daily_flatmiddle/query0/PAD_RIGHT/FORWARD=>art_daily_flatmiddle/M12/FULL",
+      "query": "art_daily_flatmiddle/query0/PAD_RIGHT/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/FULL"
+    },
+    {
+      "family": "POSITION",
+      "id": "art_daily_flatmiddle/query0/PAD_RIGHT/FORWARD=>art_daily_flatmiddle/M12/PAD_CENTER",
+      "query": "art_daily_flatmiddle/query0/PAD_RIGHT/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PAD_CENTER"
+    },
+    {
+      "family": "SHAPE_FULL_ONLY",
+      "id": "art_daily_flatmiddle/query0/FULL/REVERSED=>art_daily_flatmiddle/M12/FULL",
+      "query": "art_daily_flatmiddle/query0/FULL/REVERSED",
+      "reference_bank": "art_daily_flatmiddle/M12/FULL"
+    },
+    {
+      "family": "CONTEXT",
+      "id": "art_daily_flatmiddle/query0/TRUE_CONTEXT/FORWARD=>art_daily_flatmiddle/M12/TRUE_CONTEXT",
+      "query": "art_daily_flatmiddle/query0/TRUE_CONTEXT/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/TRUE_CONTEXT"
+    },
+    {
+      "family": "CONTEXT",
+      "id": "art_daily_flatmiddle/query0/TRUE_CONTEXT/FORWARD=>art_daily_flatmiddle/M12/PAD_CENTER",
+      "query": "art_daily_flatmiddle/query0/TRUE_CONTEXT/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PAD_CENTER"
+    },
+    {
+      "family": "CONTEXT",
+      "id": "art_daily_flatmiddle/query0/PAD_CENTER/FORWARD=>art_daily_flatmiddle/M12/TRUE_CONTEXT",
+      "query": "art_daily_flatmiddle/query0/PAD_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/TRUE_CONTEXT"
+    },
+    {
+      "family": "SHAPE_FULL_ONLY",
+      "id": "art_daily_flatmiddle/query3/FULL/REVERSED=>art_daily_flatmiddle/M12/FULL",
+      "query": "art_daily_flatmiddle/query3/FULL/REVERSED",
+      "reference_bank": "art_daily_flatmiddle/M12/FULL"
+    },
+    {
+      "family": "CONTEXT",
+      "id": "art_daily_flatmiddle/query3/TRUE_CONTEXT/FORWARD=>art_daily_flatmiddle/M12/TRUE_CONTEXT",
+      "query": "art_daily_flatmiddle/query3/TRUE_CONTEXT/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/TRUE_CONTEXT"
+    },
+    {
+      "family": "CONTEXT",
+      "id": "art_daily_flatmiddle/query3/TRUE_CONTEXT/FORWARD=>art_daily_flatmiddle/M12/PAD_CENTER",
+      "query": "art_daily_flatmiddle/query3/TRUE_CONTEXT/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/PAD_CENTER"
+    },
+    {
+      "family": "CONTEXT",
+      "id": "art_daily_flatmiddle/query3/PAD_CENTER/FORWARD=>art_daily_flatmiddle/M12/TRUE_CONTEXT",
+      "query": "art_daily_flatmiddle/query3/PAD_CENTER/FORWARD",
+      "reference_bank": "art_daily_flatmiddle/M12/TRUE_CONTEXT"
+    }
+  ],
+  "units": {
+    "A3Benchmark-TS2": {
+      "declared_length": 1680,
+      "length_status": "HISTORICAL_METADATA_NOT_DATA_VERIFIED",
+      "query_starts": [
+        196,
+        616,
+        1036,
+        1456
+      ],
+      "reference_starts": [
+        336,
+        371,
+        413,
+        448,
+        763,
+        805,
+        840,
+        882,
+        1197,
+        1232,
+        1274,
+        1316
+      ]
+    },
+    "A3Benchmark-TS4": {
+      "declared_length": 1680,
+      "length_status": "HISTORICAL_METADATA_NOT_DATA_VERIFIED",
+      "query_starts": [
+        196,
+        616,
+        1036,
+        1456
+      ],
+      "reference_starts": [
+        336,
+        371,
+        413,
+        448,
+        763,
+        805,
+        840,
+        882,
+        1197,
+        1232,
+        1274,
+        1316
+      ]
+    },
+    "art_daily_flatmiddle": {
+      "declared_length": 4032,
+      "length_status": "HISTORICAL_METADATA_NOT_DATA_VERIFIED",
+      "query_starts": [
+        490,
+        1498,
+        2506,
+        3514
+      ],
+      "reference_starts": [
+        112,
+        350,
+        868,
+        1113,
+        1358,
+        1876,
+        2121,
+        2366,
+        2884,
+        3129,
+        3374,
+        3892
+      ]
+    }
+  }
+}

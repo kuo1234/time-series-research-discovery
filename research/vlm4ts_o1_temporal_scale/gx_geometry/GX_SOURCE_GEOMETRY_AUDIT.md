@@ -6,7 +6,7 @@
 
 ## Pinned source facts
 
-Five public source files are stored verbatim as `.py.txt` under [sources](sources/SOURCE_MANIFEST.json). Manifest contains exact upstream paths, Git blob SHA1 and SHA256. They are audit fixtures, never imported as model modules. The parity test extracts only the original `draw_image` function AST, uses a NumPy image-to-tensor stub, no anomaly intervals, temporary output directory and no Torch/torchvision.
+Five public source files are identified by exact paths, Git blob SHA1/SHA256, byte counts and attributed permalinks in [sources](sources/SOURCE_MANIFEST.json). The readiness amendment removes the original verbatim copies; see [attribution](sources/ATTRIBUTION.md). Optional parity verifies an external public checkout, extracts only the original `draw_image` function AST and uses a NumPy conversion stub, no anomaly intervals or Torch/torchvision. Eight source-parity cases skip if that checkout is absent; the accepted c8b9571 result remains historical evidence, not a skipped-test pass.
 
 | Stage | Source and lines at fixed upstream SHA | Meaning |
 |---|---|---|

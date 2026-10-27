@@ -1,5 +1,7 @@
 # GX model probe — bounded draft, NOT EXECUTABLE
 
+**Readiness amendment (2026-10-27, review6432172644):** Freeze this first probe as geometry/reference/position sensitivity. FULL-only reversal and context are secondary controls; shape×geometry interaction and unique score-attribution percentages are **NOT_ASSESSED**. No cells are added or displaced; caps remain198 image attempts/144 paired scoring evaluations. The exact index/job matrix is now `GX_P2_MATRIX.json`, derived solely from historical length metadata. Real data/length/provenance/checkpoint/transform receipts remain absent: `BLOCKED_PROVENANCE`. See `GX_P2_READINESS.md`; no run approval is requested while those blockers remain.
+
 Status `P2_DRAFT_NOT_AUTHORIZED`; no model runner/grant/claim in this delivery. The P0/P1 source seal does not authorize P2. Future owner must approve an immutable reviewed SHA, exact sources/windows/checkpoint, ≤198 new image encodes, ≤900s total GPU-forward wall budget, separate scoring cap, output path and permanent claim. No warmup/retry/substitution after failure. Missing source provenance is a blocker, not permission to guess or download data.
 
 ## Data and fixed factors
@@ -43,3 +45,11 @@ Uncertainty unit is series: show all3 series' paired means/medians, Nseries=3, N
 Define sensitivity floor before any approved probe: absolute differences ≤1e-6 are numerical-equivalence only; normalized score differences median≤0.05 of canonical IQR and rank/topK unchanged across all3 units support `GX_NO_MECHANISM` for this intervention family, not proof of invariance. If canonical IQR undefined, don't use this decision rule. All thresholds provisional for review, cannot be changed within a run.
 
 Substantial LEFT/CENTER/RIGHT effects comparable to or larger than centered geometry effects, PAD invalid token correspondence, major reference interactions, or context restoring most apparent drift require `PAD_OOD_RISK`/`GX_UNIDENTIFIABLE`; this is not evidence that geometry correction “failed.” Do not call pixel/patch influence a proven hallucination. Only meaningful label-free mechanism evidence can motivate a new untouched-data detection-quality confirm; it needs another design and authorization. No GT may tune renderer, model, memory, thresholds or selection.
+
+## Exact readiness matrix and cost semantics
+
+The matrix fixes all198 image IDs,12 reference banks and144 query/bank pairs (each bank owns12 image IDs). A3 TS2/TS4 tentative query starts196,616,1036,1456; NAB art_daily_flatmiddle490,1498,2506,3514. Source lengths1680/4032 are historical metadata only; actual input hashes and lengths are not verified. Reference starts,240-point context bounds, renderer/intervention IDs and every pair are explicit in the JSON. A mismatch requires a new reviewed seal; do not recompute source indices during a run.
+
+G/M108 + position12 + FULL-shape6 + context18 =144 **logical paired evaluations**. Each includes a separately executed original-native and adapter-native parity path: up to288 native scoring path calls, not144 total scorer invocations. These calls do not constitute image-encoder reuse credit; encode cap remains198 including failures. No real scorer/encoder was run in readiness.
+
+`p2_readiness.py` validates metadata consistency and pure array parity; it is not a model runner or a grant validator. Paid-work ownership/deadline/failure logic is tested with in-memory callbacks only. A future runtime still needs source review, independently approved provenance acquisition, actual byte/transform admission, immutable SHA and a distinct owner grant/permanent claim plus outer watchdog. This amendment creates none of them.

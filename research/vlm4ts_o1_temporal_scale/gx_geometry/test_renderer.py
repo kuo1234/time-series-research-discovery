@@ -23,19 +23,27 @@ from gx_geometry.renderer import canvas_background, render_window
 
 HERE = Path(__file__).resolve().parent
 SOURCE_DIR = HERE / "sources"
-PINNED_SOURCE = SOURCE_DIR / "upstream_draw_image.py.txt"
+PINNED_SOURCE = None  # Optional external public source, verified below.
 SOURCE_MANIFEST = SOURCE_DIR / "SOURCE_MANIFEST.json"
 
 
 def _extract_pinned_draw_image():
-    raw = PINNED_SOURCE.read_bytes()
+    from gx_geometry.p2_readiness import verify_public_checkout
+    external = os.environ.get("GX_UPSTREAM_CHECKOUT")
+    if not external:
+        pytest.skip("optional public checkout absent; historical source parity NOT_ASSESSED")
+    root = Path(external)
+    blockers = verify_public_checkout(root)
+    assert not blockers, blockers
+    source_path = root / "src/preprocessing/draw_image.py"
+    raw = source_path.read_bytes()
     manifest = json.loads(SOURCE_MANIFEST.read_text(encoding="utf-8"))
     entry = next(item for item in manifest["files"] if item["upstream_path"] == "src/preprocessing/draw_image.py")
     git_blob = b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw
     assert hashlib.sha256(raw).hexdigest() == entry["sha256"]
     assert hashlib.sha1(git_blob).hexdigest() == entry["git_blob_sha1"]
     source = raw.decode("utf-8")
-    tree = ast.parse(source, filename=str(PINNED_SOURCE))
+    tree = ast.parse(source, filename=str(source_path))
     function = next(
         node for node in tree.body
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == "draw_image"
@@ -66,7 +74,7 @@ def _extract_pinned_draw_image():
         "transforms": types.SimpleNamespace(ToTensor=ToTensor),
         "BytesIO": BytesIO,
     }
-    exec(compile(isolated, str(PINNED_SOURCE), "exec"), environment)
+    exec(compile(isolated, str(source_path), "exec"), environment)
     return environment["draw_image"]
 
 

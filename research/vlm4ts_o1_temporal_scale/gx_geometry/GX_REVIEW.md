@@ -1,5 +1,7 @@
 # GX engineering + methods review
 
+Historical P0/P1 report for `c8b9571`. Current readiness/licensing amendment is recorded in `GX_P2_READINESS.md`. Original P0/P1 seal bytes are retained as history; its removed source-fixture pins are not asserted to validate the current tree.
+
 2026-10-27. Decision: **P0/P1 engineering delivery complete; STOP for review.** Geometry support contract is testable; model sensitivity, feature drift, novelty and detection quality are `NOT_ASSESSED`. P2 remains `DRAFT_NOT_AUTHORIZED / NOT_EXECUTABLE`, and PAD carries `PAD_OOD_RISK`.
 
 ## Verification evidence
