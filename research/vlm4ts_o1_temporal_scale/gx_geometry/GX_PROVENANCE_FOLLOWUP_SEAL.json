@@ -1,0 +1,33 @@
+{
+  "claim_created": false,
+  "current_subjects_verified": 0,
+  "files": {
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/GX_PROVENANCE_FOLLOWUP.md": "2b941a1a902ab7babce7b17e80e56d7221e82ea8b53686d0f63bb9c6b39fa656",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/GX_PROVENANCE_SCOPE_PROPOSAL.json": "c88fe8aa9c0f28a017671335e895c9b9ef91854e203e108e14a6d3cc2c383e9b",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/evidence/FOUR_SUBJECT_PROVENANCE.json": "c7030b7490bcc2281f0d86a7089164ea520b576e87fb0938256527c34969b0fa",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/evidence/PROVENANCE_FOLLOWUP_BLOCKED.json": "172182e5ccbd6db1c2d20897f7e57721f758cfd39dd015156ac7dc7c6c12939b",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/evidence/PUBLIC_PROVENANCE_METADATA.json": "481411941d96ca344c56c4793bfb076d1635879c365a2d0267de6e1a3e974aa8",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/evidence/SOURCE_LINKED_METADATA.json": "63bbf330f9aeecd5399c1d6fc5a2ec044db7f862ccb713fa3f270819705b155f"
+  },
+  "grant_created": false,
+  "matrix_sha256": "22128e05ca0679fd006311ac81c4a90773ed64536467c04b73bde17508808395",
+  "metadata_checks_remaining": 16,
+  "metadata_checks_resolved": 11,
+  "model_forwards": 0,
+  "parent_commit": "11573e1e1bf2498b7d6ac469ac78fbf83e830bc8",
+  "prior_readiness_seal_sha256": "a878023e43c66349d2c04c6b634160e70e9bbeabbe976a8cb9bbd58a646374cb",
+  "private_host_connections": 0,
+  "private_scope_approval": "NOT_RECEIVED",
+  "private_subject_reads": 0,
+  "protected_git_trees": {
+    "research/vlm4ts_o1_temporal_scale/g1": "20ab71d1e97ba12d9a15754cd8d672712cbe7297",
+    "research/vlm4ts_o1_temporal_scale/g2": "33beaff9d3c3745481fa7ea6085eeca9503cbb9a",
+    "research/vlm4ts_o1_temporal_scale/h4": "14f53f1f820c3eba07bd8fabd2b8169e03960b2d",
+    "research/vlm4ts_o1_temporal_scale/h5": "99f7103fc35e0d48bfe1970d96e5569e18221969"
+  },
+  "review_task": "https://github.com/kuo1234/time-series-research-discovery/issues/35#issuecomment-6432562963",
+  "schema": "o1-gx-public-provenance-followup-seal-v1",
+  "scope": "PUBLIC_METADATA_AND_COMMITTED_RECEIPTS_ONLY",
+  "status": "BLOCKED_PROVENANCE",
+  "subject_count": 4
+}

@@ -1,0 +1,44 @@
+# GX provenance follow-up — four subjects, public/historical evidence only
+
+2026-10-27 · [review6432562963](https://github.com/kuo1234/time-series-research-discovery/issues/35#issuecomment-6432562963) · parent11573e1. **BLOCKED_PROVENANCE / MODEL_RUNNER_NOT_BUILT / NO_GPU_AUTHORIZATION.** This completes only the currently permitted public-reference/committed-receipt work. No SSH/private subject bytes, GT, score arrays, embeddings, checkpoint bytes, model/GPU/forward, grant or claim. Historical g1/g2/h4/h5 and all existing GX seals/reports remain unchanged.
+
+## Findings grouped into four subjects
+
+| Subject | Genuine evidence now linked | Still unverified |
+|---|---|---|
+| A3 TS2 | pinned official HF tree: Git blob8819a701c45e1167fa9dc0d16b8ecf6c5521cab8,174330bytes; Yahoo terms; static global normalization specification | actual signal-only local SHA/length, normalized-values SHA, no-GT audit receipt, current lawful-use attestation |
+| A3 TS4 | pinned official HF tree: Git blobeed1c0083687e917dd01d320f0efb3604e7944cf,174478bytes; same terms/spec | same five subject checks |
+| NAB art_daily_flatmiddle | Orion S3 HEAD200,108037bytes; exact historical source URL; primary NAB tree identity and static normalization spec | actual signal-only local SHA/length, normalized-values SHA, audit receipt and Orion data-rights/source chain |
+| Fixed checkpoint + transform | official HF snapshot LFS SHA256f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840,833543412bytes agrees with committed PhaseR preflight; exact receipt digest | current local checkpoint bytes/path and actual transform/runtime fingerprint; source/metadata agreement is not current byte verification |
+
+[Public metadata evidence](evidence/PUBLIC_PROVENANCE_METADATA.json) records HTTP methods/status, exact URLs, response hashes, selected public tree entries, source fingerprints and committed receipt digests. No CSV/weight body was fetched: signal URLs were metadata-tree entries or HEAD only. HF metadata/license/config and Orion HEAD requests used no authentication. Public GitHub tree/source metadata used the existing gh connection. No access gate was bypassed. Raw official Yahoo CSV object hashes are not converted signal-only file hashes, and never become `data_sha256` here.
+
+Yahoo source: [official pinned HF tree](https://huggingface.co/api/datasets/YahooResearch/ydata-labeled-time-series-anomalies-v1_0/tree/02e73028fe7a5fe9253585115bcbace6acbc2db5/A3Benchmark?limit=100), [pinned terms](https://huggingface.co/datasets/YahooResearch/ydata-labeled-time-series-anomalies-v1_0/blob/02e73028fe7a5fe9253585115bcbace6acbc2db5/LICENSE.md). Conditions include noncommercial research, no LLM training, attribution and restrictions on redistribution; the terms and PhaseR attribution are retained as rights leads, not a new acceptance/use authorization. `lawful_basis` stays absent.
+
+NAB source: [historical Orion object](https://sintel-orion.s3.us-east-2.amazonaws.com/art_daily_flatmiddle.csv), HEAD metadata only; [Numenta pinned tree metadata](https://api.github.com/repos/numenta/NAB/git/trees/ea702d75cc2258d9d7dd35ca8e5e2539d71f3140?recursive=1). Primary data Git blob97f34aec5d61d86ce0c45851f2b8ff4a902d8c32 is140292bytes, unlike Orion108037bytes. That demonstrates different byte representations, not a diagnosed value mismatch or a verified semantic conversion. ETag is not promoted to SHA256. No primary/mirror substitution, CSV fetch or source-content comparison occurred. [NAB license](https://github.com/numenta/NAB/blob/ea702d75cc2258d9d7dd35ca8e5e2539d71f3140/LICENSE.txt) covers software/documentation; it alone does not authenticate the Orion mirror/converted data chain.
+
+Checkpoint source: [pinned HF metadata](https://huggingface.co/api/models/timm/vit_base_patch16_plus_clip_240.laion400m_e31/tree/6dbe024bee4f13f90ad3676d92957e68868a616d?limit=100). Historical audit receipt is results/phase_r/preflight_summary.json, SHA256a7f93eb7e84429c82575e2f548d562de0685d54e6b9702a272406e54c0d2b819. Its checkpoint check/digest/size are genuinely inspectable. Reusing that receipt as **historical metadata** avoids pretending a new binary audit happened.
+
+## Transform identity remains a real blocker
+
+The public open_clip_config.json advertises CLIP mean/std,bicubic,shortest resize; its SHA256 is3dbe153d1aefe5d0c88d8b56e98908fcba2af0aae90008428d903a0103954d9c. It is not the applied transform fingerprint. Fixed upstream [clip_vision.py](https://github.com/ZLHe0/VLM4TS/blob/0be0fc57112debc488b646202884547465d4a0fa/src/models/clip_vision.py#L87) discards both returned transforms and sends the image directly to model.encode_image atL127. [vision_ts_dataset.py](https://github.com/ZLHe0/VLM4TS/blob/0be0fc57112debc488b646202884547465d4a0fa/src/preprocessing/vision_ts_dataset.py#L69) converts stored image arrays to float tensors; draw_image supplies RGB ToTensor output. These public static facts support the historical ToTensor-only description, not current installed-function or weight identity. Do not apply new CLIP normalization or fill transform_sha256 with the public config hash.
+
+Historical preflight.py is **not** a safe provenance-only entry point: it calls a downloader and CUDA inspection. prepare_data.py reads anomaly fields/events. Do not rerun either under the proposed no-GT audit. The existing image dataset also loads mask/label fields and is not an allowed audit loader. Only their source was inspected here.
+
+## Explicit field-level changes, no subject promotion
+
+[evidence/SOURCE_LINKED_METADATA.json](evidence/SOURCE_LINKED_METADATA.json) is a separate candidate metadata receipt; original pending JSON and27-blocker record are preserved. Eight metadata fields have evidence: checkpoint historical digest/receipt2; per-series source URL3 and previously frozen static preprocessing specification3. Those clear11 metadata checks because preprocessing hash and its binding were counted separately. No real data hash, normalized-value hash, observed length, lawful-use attestation or new subject audit is invented.
+
+The unchanged metadata gate returned exit4, **16 remaining checks**:5per series +1transform. [Full report](evidence/PROVENANCE_FOLLOWUP_BLOCKED.json). This is not16 numerical bugs, and not four verified subjects: **current underlying subjects verified0/4**. The checkpoint's current bytes remain unknown even though its historical/remote identity fields are populated. The gate always reports underlying_private_bytes_verified=false and model_execution_authorized=false; a metadata field reduction cannot be used as runtime admission.
+
+## Separate no-GT scope approval still required
+
+[GX_PROVENANCE_SCOPE_PROPOSAL.json](GX_PROVENANCE_SCOPE_PROPOSAL.json) is a reviewable permission proposal, not a grant. It names only existing converted signal files A3 TS2/TS4 and art_daily_flatmiddle, approved historical receipt candidates, one fixed pretrained checkpoint and actual transform metadata in the historical runtime. Prefer sufficient genuine existing receipts. If insufficient, header-check exact timestamp/value signal files before body/hash/length/global normalization; stop before processing any extra or label-like column. No original mixed-label Yahoo files, anomalies.csv, masks, scoring arrays, embeddings or image caches are permitted. The checkpoint path must come from the approved receipt and match expected identity/size; no directory scan/downloader or replacement model. Actual transform inspection must avoid model construction/CUDA and the GT-carrying dataset entry.
+
+Output only hashes, true lengths, dtype/recipe/runtime receipts and absence/mismatch status; no raw points, timestamps, images, normalized vectors or labels. Do not change matrix198/144/288, thresholds, widths or memory. Absence/mismatch => BLOCKED, no substitution or silent repair. This proposal authorizes nothing until the owner explicitly approves this distinct no-GT scope; that approval would still not authorize a GPU/model probe.
+
+STOP here. A real inference adapter, genuine PyTorch/native parity, outer900s+10s watchdog and per-native-call ledger remain future requirements. None is inferred from public provenance or a metadata-consistency result.
+
+## Verification and preservation
+
+Ran the unchanged metadata-only CLI against SOURCE_LINKED_METADATA and the verified external public source checkout: exit4,16blockers, no subject byte admission. JSON assertions confirm exactly four subjects, genuine historic checkpoint receipt digest equals public LFS identity, all current subject hashes/lengths remain null, and unchanged matrix198/144/288 bindings. All26 prior readiness-seal pins still validate, and all prior reports remain byte-identical. No inference code or test implementation changed, so the earlier76/68(+8skip) suite results remain historical; they are not relabeled as a new independent rerun. This follow-up adds only metadata/docs and its own seal.

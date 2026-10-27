@@ -1,0 +1,88 @@
+{
+  "allowed_actions_after_approval": [
+    "Prefer genuine existing receipts when they bind the intended current subject",
+    "If needed, inspect only exact signal CSV header then STOP on any extra/label-like column before body processing",
+    "SHA256/true length for allowed signal-only files; global linear detrend/minmax in historical CPU runtime; export only hash/length/dtype/recipe receipts",
+    "SHA256 of exactlyone fixed existing checkpoint without tensor deserialization",
+    "Read version/source metadata of actual transform path without model construction/CUDA; do not infer applied transform from public default config"
+  ],
+  "approval_is_not_gpu_or_model_authorization": true,
+  "checkpoint_expected_bytes": 833543412,
+  "checkpoint_expected_sha256": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840",
+  "checkpoint_local_path": "Resolve exactlyone existing path from approved preflight receipt; absent/mismatch => STOP; no downloader or directory scan",
+  "current_subjects_opened": 0,
+  "existing_signal_allowlist": [
+    "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw/A3Benchmark-TS2.csv",
+    "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw/A3Benchmark-TS4.csv",
+    "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw/art_daily_flatmiddle.csv"
+  ],
+  "export_allowlist": [
+    "hashes",
+    "source/legal evidence pointers",
+    "true lengths",
+    "dtype/shape and recipe/runtime fingerprints",
+    "absence/mismatch/STOP status"
+  ],
+  "forbidden": [
+    "GT/anomaly fields or files",
+    "original mixed-label YahooCSV",
+    "scoring arrays",
+    "image/tensor/embedding caches",
+    "model/checkpoint tensor loading",
+    "model construction/forward",
+    "GPU/CUDA access",
+    "new dataset/weight downloads",
+    "dataset substitution",
+    "image encodes",
+    "runtime grant/claim creation",
+    "H4/H5 modifications"
+  ],
+  "host_if_approved": "kuo",
+  "model_forwards": 0,
+  "never_execute_historical_entries": [
+    "phase_r/preflight.py: downloader/CUDA/GT-bearing preflight",
+    "phase_r/prepare_data.py: reads anomaly/event fields",
+    "CLIPTimeSeriesDataset: reads image cache/masks/labels"
+  ],
+  "normalization_serialization_proposal": {
+    "algorithm": "Pinned whole-series scipy linear detrend, then exact global minmax; zero-range -> zeros; no epsilon or local scale refit",
+    "digest": "SHA256 of contiguous little-endian float64 normalized-value bytes; record dtype/shape/source recipe/runtime separately",
+    "digest_envelope": "dtype/shape/algorithm/source/runtime receipt plus normalized bytes hash",
+    "expected_numpy": "1.26.4",
+    "expected_scipy": "1.16.3",
+    "note": "Freeze exact recipe/runtime before approved audit; do not compute on forbidden or changed input",
+    "numeric_array": "little-endian float64 contiguous1D",
+    "timestamp_handling": "Validate source ordering; never sort/resample/repair; no timestamps exported"
+  },
+  "not_an_execution_grant": true,
+  "on_missing_or_mismatch": "BLOCKED; preserve receipt; no retry/substitution/matrix alteration",
+  "operation_bounds": {
+    "existing_checkpoint_binaries": 1,
+    "gpu_access": false,
+    "model_forwards": 0,
+    "new_image_encodes": 0,
+    "signal_subjects": 3
+  },
+  "private_host_connections": 0,
+  "private_receipt_candidates": [
+    "/home/p76141495/vlm4ts_phase_r/data_manifest.json",
+    "/home/p76141495/vlm4ts_phase_r/preflight.json"
+  ],
+  "receipt_extract_allowlist": [
+    "inputs/outputs digests for the exact3 subjects only; no counts/GT/events",
+    "checkpoint.detail path/bytes/sha256 and versions only"
+  ],
+  "receipt_paths_status": "DOCUMENTED_RUN_ROOT_CANDIDATES_NOT_LIVE_VERIFIED; absent => STOP without search",
+  "schema": "o1-gx-no-gt-provenance-scope-proposal-v1",
+  "signal_allowed_columns": [
+    "timestamp",
+    "value"
+  ],
+  "status": "AWAITING_SEPARATE_OWNER_SCOPE_APPROVAL",
+  "subjects": [
+    "A3Benchmark-TS2",
+    "A3Benchmark-TS4",
+    "art_daily_flatmiddle",
+    "checkpoint_transform"
+  ]
+}
