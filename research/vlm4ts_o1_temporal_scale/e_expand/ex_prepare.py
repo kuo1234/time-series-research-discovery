@@ -87,8 +87,9 @@ def main(run, eva_list):
         fail("Yahoo signal counts")
     # --- X: TSB-AD-U (X members only) ---
     zp = dl / "TSB-AD-U.zip"
-    if not zp.exists():
-        urllib.request.urlretrieve(ZIP_URL, zp)
+    if not zp.exists():  # Amendment 1: urllib received HTTP 403 from the host; use curl with its default client
+        import subprocess
+        subprocess.run(["curl", "-fsSL", "-o", str(zp), ZIP_URL], check=True)
     man["inputs"]["TSB-AD-U.zip"] = sha(zp.read_bytes())
     eva = pd.read_csv(eva_list).iloc[:, 0].tolist(); man["inputs"]["TSB-AD-U-Eva.csv"] = sha(pathlib.Path(eva_list).read_bytes())
     want = {f: f.split("_")[1] for f in eva if f.split("_")[1] in X_FAMILIES}
