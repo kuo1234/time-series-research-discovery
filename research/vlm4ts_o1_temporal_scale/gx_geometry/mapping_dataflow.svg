@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#526680"/></marker></defs>
+<rect width="1200" height="760" fill="#f3f6fa"/>
+<text x="28" y="35" font-family="sans-serif" font-size="23" fill="#17314d">O1-GX: source normalization → renderer → supported original time</text>
+<text x="28" y="63" font-family="sans-serif" font-size="14" fill="#7b3340">P0/P1 CPU fixtures only · no model forward / private data / GT · H5 frozen</text>
+<rect x="28" y="95" width="340" height="145" rx="9" fill="#ffffff" stroke="#8096b0"/>
+<text x="42" y="120" font-family="sans-serif" font-size="16" font-weight="bold" fill="#17314d">Upstream source: global Y</text>
+<text x="42" y="146" font-family="sans-serif" font-size="13" fill="#243e57">whole-series linear detrend + min/max</text>
+<text x="42" y="166" font-family="sans-serif" font-size="13" fill="#243e57">then window; fixed ylim=(0,1)</text>
+<text x="42" y="186" font-family="sans-serif" font-size="13" fill="#243e57">w240/stride60 vs w28/stride7</text>
+<text x="42" y="206" font-family="sans-serif" font-size="13" fill="#243e57">GX receives normalized28 numbers</text>
+<rect x="408" y="95" width="360" height="145" rx="9" fill="#ffffff" stroke="#8096b0"/>
+<text x="422" y="120" font-family="sans-serif" font-size="16" font-weight="bold" fill="#17314d">Same28 values, only X intervention</text>
+<text x="422" y="146" font-family="sans-serif" font-size="13" fill="#243e57">FULL: vertices0..240; ROI240px</text>
+<text x="422" y="166" font-family="sans-serif" font-size="13" fill="#243e57">PAD: ROI28px; center106..134</text>
+<text x="422" y="186" font-family="sans-serif" font-size="13" fill="#243e57">PARTIAL: ROI120px; center60..180</text>
+<text x="422" y="206" font-family="sans-serif" font-size="13" fill="#243e57">line / marker / RGB / axes frame fixed</text>
+<rect x="808" y="95" width="364" height="145" rx="9" fill="#ffffff" stroke="#8096b0"/>
+<text x="822" y="120" font-family="sans-serif" font-size="16" font-weight="bold" fill="#17314d">240×240 RGB + explicit mapping</text>
+<text x="822" y="146" font-family="sans-serif" font-size="13" fill="#243e57">pixel center c=j+0.5</text>
+<text x="822" y="166" font-family="sans-serif" font-size="13" fill="#243e57">x(i)=x0+i·scale</text>
+<text x="822" y="186" font-family="sans-serif" font-size="13" fill="#243e57">t(c)=start+(c−x0)/scale</text>
+<text x="822" y="206" font-family="sans-serif" font-size="13" fill="#243e57">padding → NaN time, valid=false</text>
+<path d="M368,165 L407,165" stroke="#526680" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M768,165 L807,165" stroke="#526680" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="28" y="280" width="340" height="150" rx="9" fill="#e7eef7" stroke="#8096b0"/>
+<text x="42" y="305" font-family="sans-serif" font-size="16" font-weight="bold" fill="#17314d">ViT patch16 footprint (audit only)</text>
+<text x="42" y="331" font-family="sans-serif" font-size="13" fill="#243e57">15×15 patch grid; FULL touches15cols</text>
+<text x="42" y="351" font-family="sans-serif" font-size="13" fill="#243e57">PAD LEFT/CENTER/RIGHT touches2/3/2</text>
+<text x="42" y="371" font-family="sans-serif" font-size="13" fill="#243e57">PARTIAL CENTER touches9cols</text>
+<text x="42" y="391" font-family="sans-serif" font-size="13" fill="#243e57">mask cannot remove attention to padding</text>
+<rect x="408" y="280" width="360" height="150" rx="9" fill="#e7eef7" stroke="#8096b0"/>
+<text x="422" y="305" font-family="sans-serif" font-size="16" font-weight="bold" fill="#17314d">Future frozen model path — NOT RUN</text>
+<text x="422" y="331" font-family="sans-serif" font-size="13" fill="#243e57">ViT → Large/Mid/Patch → few_shot</text>
+<text x="422" y="351" font-family="sans-serif" font-size="13" fill="#243e57">harmonic idx+1 support unchanged</text>
+<text x="422" y="371" font-family="sans-serif" font-size="13" fill="#243e57">fuse 2D first → nan_to_num → bilinear</text>
+<text x="422" y="391" font-family="sans-serif" font-size="13" fill="#243e57">feature / score / context effects separate</text>
+<rect x="808" y="280" width="364" height="150" rx="9" fill="#ffffff" stroke="#8096b0"/>
+<text x="822" y="305" font-family="sans-serif" font-size="16" font-weight="bold" fill="#17314d">CPU algebraic score-map fixtures</text>
+<text x="822" y="331" font-family="sans-serif" font-size="13" fill="#243e57">intersect structural + ROI pixel validity</text>
+<text x="822" y="351" font-family="sans-serif" font-size="13" fill="#243e57">no blank values inserted as normal</text>
+<text x="822" y="371" font-family="sans-serif" font-size="13" fill="#243e57">top25% rows only in supportedcolumns</text>
+<text x="822" y="391" font-family="sans-serif" font-size="13" fill="#243e57">invalid row contributor → invalidcolumn</text>
+<path d="M990,240 L990,279" stroke="#526680" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M368,355 L407,355" stroke="#526680" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M768,355 L807,355" stroke="#526680" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="28" y="480" width="340" height="155" rx="9" fill="#ffffff" stroke="#8096b0"/>
+<text x="42" y="505" font-family="sans-serif" font-size="16" font-weight="bold" fill="#17314d">Correct original-time reconstruction</text>
+<text x="42" y="531" font-family="sans-serif" font-size="13" fill="#243e57">sample native pixel scores at x(i)</text>
+<text x="42" y="551" font-family="sans-serif" font-size="13" fill="#243e57">adjacent valid contributors only</text>
+<text x="42" y="571" font-family="sans-serif" font-size="13" fill="#243e57">FULL edge rule ≤0.5pixel / 0.05625time</text>
+<text x="42" y="591" font-family="sans-serif" font-size="13" fill="#243e57">28 source indices; no new fake times</text>
+<rect x="408" y="480" width="360" height="155" rx="9" fill="#ffffff" stroke="#8096b0"/>
+<text x="422" y="505" font-family="sans-serif" font-size="16" font-weight="bold" fill="#17314d">Overlap in source coordinates</text>
+<text x="422" y="531" font-family="sans-serif" font-size="13" fill="#243e57">project each view BEFORE overlap</text>
+<text x="422" y="551" font-family="sans-serif" font-size="13" fill="#243e57">deterministic mean at original index</text>
+<text x="422" y="571" font-family="sans-serif" font-size="13" fill="#243e57">count observed contributors</text>
+<text x="422" y="591" font-family="sans-serif" font-size="13" fill="#243e57">uncovered holes + tails remain NaN</text>
+<rect x="808" y="480" width="364" height="155" rx="9" fill="#ffffff" stroke="#8096b0"/>
+<text x="822" y="505" font-family="sans-serif" font-size="16" font-weight="bold" fill="#17314d">What is / is not identified</text>
+<text x="822" y="531" font-family="sans-serif" font-size="13" fill="#243e57">verified rendering &amp; mapping contract</text>
+<text x="822" y="551" font-family="sans-serif" font-size="13" fill="#243e57">P2 conditional geometry sensitivity only</text>
+<text x="822" y="571" font-family="sans-serif" font-size="13" fill="#243e57">PAD_OOD_RISK; no quality conclusion</text>
+<text x="822" y="591" font-family="sans-serif" font-size="13" fill="#243e57">no unique geometry% / real-signal%</text>
+<path d="M990,430 L990,455 L198,455 L198,479" stroke="#526680" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M368,555 L407,555" stroke="#526680" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M768,555 L807,555" stroke="#526680" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="28" y="684" font-family="sans-serif" font-size="14" fill="#243e57">Historical P0: stitch full240px at step60 then rescale to raw time. GX: explicit inverse per view, then source-index mean.</text>
+<text x="28" y="712" font-family="sans-serif" font-size="14" fill="#243e57">Engineering mapping correction and rendering intervention are separate. All future arms must share the new supported projector.</text>
+</svg>
