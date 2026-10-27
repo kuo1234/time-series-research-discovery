@@ -1,0 +1,1 @@
+{"verdict": "FC_PILOT_STOP", "criteria": {"A_localization": false, "N1_nab_noninferior": false, "N2_context_helps": true}, "encodes": 1364}

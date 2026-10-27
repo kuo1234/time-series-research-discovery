@@ -1,0 +1,262 @@
+{
+  "status": "AMENDMENT_2_SEALED_FOR_RUN (2026-10-24; Amendment 1 + preflight version-check fix)",
+  "issue": 20,
+  "purpose": "Phase R: reproduce paper-era ViT4TS Stage 1 on a fixed subset with ONE exact configuration before any time-scale experiment",
+  "code": {
+    "repo": "https://github.com/ZLHe0/VLM4TS",
+    "commit": "0be0fc57112debc488b646202884547465d4a0fa",
+    "commit_date": "2025-11-08",
+    "why_this_commit": "last commit before arXiv v2 (2025-11-25); HEAD 8ab8c16 is a 2025-12 refactor with different defaults",
+    "entrypoints": [
+      "src/preprocessing/preprocess.py --dataset_name <D>",
+      "src/models/vision_inference.py --dataset_name <D> (spawns vision_inference_subproc.py per signal)",
+      "src/evaluation/evaluation.py --dataset_name <D>"
+    ],
+    "allowed_patches": [
+      "B1: drop the '--n_shot <value>' pair from the subprocess command (n_shot is unused by main())",
+      "B2: drop the 'semi_supervised=args.semi_supervised' keyword from the main() call",
+      "B4: create datasets_multivariate.csv for the three Phase R datasets (data preparation, no code change)",
+      "B6: evaluation.py reads '<signal>_agg.npy' (the file vision_inference_subproc.py writes) instead of '<signal>_agg_allshot.npy'"
+    ],
+    "any_other_patch": "must be listed in a pushed amendment before the run; otherwise R_DATA_OR_LICENSE_BLOCKED",
+    "license_status": "upstream has no LICENSE file (README claims MIT); local research execution only, no redistribution of upstream code",
+    "run_directory": "B3 (Amendment 1): launch preprocess.py from src/preprocessing, vision_inference.py from src/models, evaluation.py from src/evaluation; each os.chdir(os.getcwd()+'/../') lands in src, so the paper-era defaults ../data/raw/ and ../results/ resolve to <checkout>/data/raw and <checkout>/results for all three stages; no path arguments are passed",
+    "entrypoint_defects_found_in_phase0_v3": {
+      "B1": "vision_inference.py passes --n_shot to vision_inference_subproc.py, whose argparse does not define it; the child exits with an argparse error while the parent only prints 'Processing failed' and continues (silent zero output)",
+      "B2": "vision_inference_subproc.py __main__ passes semi_supervised=args.semi_supervised; neither the argparse argument nor the main() parameter exists",
+      "B3": "relative paths: run_ViT4TS.sh cd's into models/ but the parent launches 'models/vision_inference_subproc.py'; preprocessing and inference resolve '../results/' from different working directories",
+      "B4": "every CLI reads <data_dir>/datasets_multivariate.csv (dataset -> file list); the file is not shipped",
+      "B6": "vision_inference_subproc.py saves <signal>_agg.npy but evaluation.py loads <signal>_agg_allshot.npy and prints 'missing, skipping' (silent zero output); found while writing Amendment 1"
+    },
+    "patch_record": "each patch is recorded as a unified diff with SHA-256 in the private run directory and summarised (not copied) in the Phase R report; no upstream code is committed",
+    "superseded_v3_allowed_patches": [
+      "input/output directory arguments only (not needed: defaults resolve correctly under the B3 launch rule)",
+      "python executable path (not needed: venv bin/python is 'python' on PATH)",
+      "B3 v3 text 'run every entrypoint from <checkout>/src' was WRONG (each entrypoint chdirs to '../' at import)"
+    ]
+  },
+  "model": {
+    "open_clip_model": "ViT-B-16-plus-240",
+    "pretrained_tag": "laion400m_e31",
+    "image_size": 240,
+    "patch_size": 16,
+    "features": "open_clip encode_image with output_tokens=True as in 0be0fc5 src/models/clip_vision.py",
+    "checkpoint_sha256": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840",
+    "precision": "float32",
+    "gradients": "none",
+    "checkpoint_source": "HF hub timm/vit_base_patch16_plus_clip_240.laion400m_e31 snapshot 6dbe024bee4f13f90ad3676d92957e68868a616d, open_clip_model.safetensors, 833543412 bytes (open_clip 3.2.0 prefers hf_hub over the GitHub .pt url)"
+  },
+  "render": {
+    "window_points": 240,
+    "window_step_ratio": 4,
+    "step_points": 60,
+    "image_px": [
+      240,
+      240
+    ],
+    "dpi": 100,
+    "linestyle": "-",
+    "linewidth": 1,
+    "marker": "*",
+    "markersize": 0.1,
+    "color": "black",
+    "ylim": [
+      0,
+      1
+    ],
+    "tensor": "PIL RGB -> torchvision ToTensor only (no CLIP mean/std normalization)",
+    "markersize_note": "CLI-effective value. 0be0fc5 src/preprocessing/preprocess.py __main__ calls process_dataset(..., plot_params=('-', 1, '*', 0.1, 'black', None), dpi=100, image_size=(240,240), use_count_as_timepoints=True, standardization=True). The function defaults of process_dataset/draw_image/draw_windowed_images use markersize=2; that value is NOT the paper-era CLI configuration and may only appear as a separately labelled non-paper-era comparison arm, never inside the Phase R gate.",
+    "use_count_as_timepoints": true
+  },
+  "preprocess": {
+    "detrend": "scipy.signal.detrend over the whole series (linear)",
+    "scale": "global min-max to [0,1]; constant series -> zeros"
+  },
+  "memory": {
+    "variant": "median-reference (model_utils.few_shot): per-patch-position torch.median over ALL windows of the series, including the scored window",
+    "matching": "universal cross-patch: 0.5 * min over memory tokens of (1 - cosine)",
+    "row_wise": false,
+    "dataloader": "batch_size=20, shuffle=True, no seed (median is order-invariant; scores re-sorted by window_id)"
+  },
+  "scales": {
+    "pool_kernels_px": [
+      48,
+      32
+    ],
+    "fusion": "(large + mid + patch) / 3 arithmetic mean; harmonic only inside the k x k restore step",
+    "upsample": "bilinear to 240 x 240"
+  },
+  "aggregation": {
+    "row_top_percent": 0.25,
+    "stitch": "average of overlapping windows",
+    "align": "align_anomaly_vector: interpolate to covered span, linear extrapolation of the tail"
+  },
+  "threshold": {
+    "smoothing": "pandas ewm(span=max(1, int(0.01*T))).mean()",
+    "rule": "mean + norm.ppf(1 - alpha) * std of smoothed scores",
+    "alphas": [
+      0.1,
+      0.01,
+      0.001
+    ],
+    "anomaly_padding": 0
+  },
+  "labels": "Orion anomalies.csv events mapped to indices with searchsorted, as in 0be0fc5 src/evaluation/evaluation.py",
+  "datasets": {
+    "YAHOOA3": {
+      "signals": 100,
+      "events": 939,
+      "role": "primary (point anomalies)"
+    },
+    "artificialWithAnomaly": {
+      "signals": 6,
+      "events": 6,
+      "role": "long-event check (largest E1b gap)"
+    },
+    "realAdExchange": {
+      "signals": 5,
+      "events": 11,
+      "role": "long-event check"
+    }
+  },
+  "evaluators": {
+    "primary": "0be0fc5 evaluation_utils.window_wise_metrics; TP/FP/FN summed over signals per alpha (pooled), F1-max = max over alpha (= paper Table 1)",
+    "secondary_descriptive": "Orion contextual_confusion_matrix(weighted=False) public entry at sintel-dev/Orion 10b76ac4830af1750c67c85e002a0f36f4395807; tp/fp/fn summed over signals per alpha"
+  },
+  "reference_values": {
+    "source": "arXiv 2506.06836v2 Table 1 (ViT4TS F1-max) and Tables 13-15 (per alpha), transcribed in evidence/vlm4ts_paper_f1_per_alpha_parsed.csv",
+    "YAHOOA3": {
+      "0.1": 0.614,
+      "0.01": 0.449,
+      "0.001": 0.329,
+      "F1max": 0.614
+    },
+    "artificialWithAnomaly": {
+      "0.1": 0.26,
+      "0.01": 0.545,
+      "0.001": 0.286,
+      "F1max": 0.545
+    },
+    "realAdExchange": {
+      "0.1": 0.4,
+      "0.01": 0.615,
+      "0.001": 0.353,
+      "F1max": 0.615
+    }
+  },
+  "gate": {
+    "R_REPRODUCED": "for EACH of the 3 datasets: |F1max(primary evaluator) - reference F1max| <= 0.05",
+    "R_REPRO_GAP_STOP": "a valid run where any dataset exceeds 0.05",
+    "R_DATA_OR_LICENSE_BLOCKED": "Yahoo S5 usage right not confirmed by the owner; any series/checkpoint unavailable or its SHA-256 not recordable; signal/event counts differ from paper Table 4; code needs a patch outside allowed_patches; or a signal produces no score file (guards against the silent B1 failure mode)",
+    "descriptive_only": "per-alpha deltas, Orion-unweighted pooled F1 per alpha, detections per true event; none of these change the gate"
+  },
+  "backend": {
+    "target": "ssh:kuo",
+    "gpu": "NVIDIA GB10",
+    "device": "cuda",
+    "precision": "float32",
+    "python": "/usr/bin/python3 3.12 + venv --system-site-packages",
+    "system_kept": {
+      "torch": "2.13.0+cu130",
+      "torchvision": "0.28.0+cu130",
+      "numpy": "1.26.4"
+    },
+    "pinned_last_release_on_or_before_2025-11-08": {
+      "pandas": "2.3.3",
+      "matplotlib": "3.10.7",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.7.2",
+      "Pillow": "12.0.0",
+      "open_clip_torch": "3.2.0",
+      "timm": "1.0.22"
+    },
+    "known_deviations": "numpy and torch newer/older than the unknown paper-era versions; floating-point level only",
+    "rule": "one backend for every Phase R run; local CPU dropped by Amendment 1"
+  },
+  "budget": {
+    "expected_image_encodes": "about 6,000 (memory pass + scoring pass; A3 100 x 25 windows x 2, Art 6 x ~64 x 2, AdEx 5 x ~23 x 2; series lengths PROVISIONAL)",
+    "image_encodes_cap": 8000,
+    "wall_clock_cap_hours": 3,
+    "vlm_calls": 0,
+    "training_steps": 0,
+    "paid_api": 0,
+    "guard": "after preprocessing and before any encode: 2 x rendered windows <= 8000, else stop"
+  },
+  "downloads_if_authorized": [
+    "official HF Yahoo A3 100 CSVs (via the owner's gated access)",
+    "Orion bucket: 11 NAB signal CSVs + datasets.csv + anomalies.csv (NAB rows used)",
+    "open_clip ViT-B-16-plus-240 laion400m_e31 checkpoint (SHA-256 and byte size recorded in preflight.json)",
+    "Orion evaluation/common.py and contextual.py at 10b76ac"
+  ],
+  "never_commit": [
+    "raw series",
+    "label files",
+    "checkpoint",
+    "upstream code",
+    "patched upstream files",
+    "per-signal scores"
+  ],
+  "preflight": "phase_r/preflight.py must return PREFLIGHT_PASS (no model construction, no forward): upstream HEAD + only registered patches; B3 chdir landing for each entrypoint; subprocess script exists; venv python on PATH; data/results dirs resolve from src and results is fresh; metadata lists every signal with CSV + labels; import check from cwd=src; pinned versions; CUDA; checkpoint download + SHA-256 only; Orion evaluator files",
+  "data_sources": {
+    "YAHOOA3": {
+      "source": "huggingface.co/datasets/YahooResearch/ydata-labeled-time-series-anomalies-v1_0",
+      "commit": "02e73028fe7a5fe9253585115bcbace6acbc2db5",
+      "files": "A3Benchmark/A3Benchmark-TS{1..100}.csv",
+      "conversion": "(timestamps|timestamp, value); events = maximal runs of anomaly==1 as [first_ts, last_ts]",
+      "license": "Yahoo dataset LICENSE.md (2024-12-09): non-commercial research, no LLM training, no redistribution/provision to third parties, attribution, delete on termination",
+      "orion_bucket_yahoo_rows": "NOT used"
+    },
+    "NAB": {
+      "source": "https://sintel-orion.s3.us-east-2.amazonaws.com (<signal>.csv, datasets.csv, anomalies.csv rows of the two NAB datasets only)"
+    },
+    "count_check_before_any_forward": {
+      "YAHOOA3": {
+        "signals": 100,
+        "events": 939,
+        "anomaly_points": 943,
+        "points": 168000,
+        "every_signal_has_event": true
+      },
+      "artificialWithAnomaly": {
+        "signals": 6,
+        "events": 6
+      },
+      "realAdExchange": {
+        "signals": 5,
+        "events": 11
+      }
+    },
+    "manifest": "data_manifest.json with SHA-256 of every input/output file (private run dir)"
+  },
+  "commit_only": [
+    "phase_r_verdict.json",
+    "phase_r_per_alpha.csv",
+    "phase_r_fragmentation.csv",
+    "preflight/budget summaries"
+  ],
+  "scripts": "phase_r/{setup_kuo.sh, patch_upstream.py, prepare_data.py, preflight.py, run_phase_r.sh, evaluate_phase_r.py}",
+  "amendment_2": {
+    "reason": "first no-forward preflight failed only on pinned_versions: system torch/torchvision dist metadata is 2.13.0/0.28.0 while runtime __version__ is 2.13.0+cu130/0.28.0+cu130",
+    "fix": "preflight compares torch/torchvision runtime __version__; pins unchanged",
+    "first_preflight_other_checks": "all 18 other checks PASS",
+    "data_count_check": {
+      "YAHOOA3": {
+        "signals": 100,
+        "events": 939,
+        "anomaly_points": 943,
+        "points": 168000,
+        "signals_without_events": 0
+      },
+      "artificialWithAnomaly": {
+        "signals": 6,
+        "events": 6
+      },
+      "realAdExchange": {
+        "signals": 5,
+        "events": 11
+      },
+      "result": "PASS"
+    },
+    "yahoo_integrity": "100/100 files match HF tree git-blob SHA-1 and size at commit 02e73028fe7a5fe9253585115bcbace6acbc2db5"
+  }
+}

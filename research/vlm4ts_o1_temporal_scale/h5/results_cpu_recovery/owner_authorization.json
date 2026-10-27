@@ -1,0 +1,23 @@
+{
+  "schema_version": "o1-h5-numerics-recovery-authorization-v1",
+  "authorized": true,
+  "authorization_id": "owner-chat-2026-10-26-h5-recovery-8df7f11-single-cpu-pilot",
+  "owner_authorization_text": "直接進入一次正式的 Recovery CPU Pilot",
+  "review_url": "https://github.com/kuo1234/time-series-research-discovery/issues/20#issuecomment-6406955112",
+  "protocol_sha256": "886bbf4864bb507836d4bac2d9e37d506273cf1318b411355cee742e780aa43e",
+  "seal_sha256": "ea2e462fa9877866a814967ed80f6583d65d46a28db4e04f79534fe04e44418e",
+  "expected_git_head_sha": "8df7f11be90bd0b418b4448c313d2be10e663b98",
+  "remotely_pushed_commit_sha": "8df7f11be90bd0b418b4448c313d2be10e663b98",
+  "remote_branch": "research/vlm4ts-o1-temporal-scale",
+  "series_ids": [
+    "A3Benchmark-TS2",
+    "A3Benchmark-TS4",
+    "A3Benchmark-TS5",
+    "A3Benchmark-TS13",
+    "A3Benchmark-TS23"
+  ],
+  "watchdog": {
+    "term_seconds": 900,
+    "kill_after_seconds": 10
+  }
+}

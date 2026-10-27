@@ -1,0 +1,10 @@
+dataset,alpha,true_events,events_detected,events_split_2plus,max_detections_per_event
+YAHOOA3,0.001,939,188,0,1
+YAHOOA3,0.01,939,280,0,1
+YAHOOA3,0.1,939,463,0,1
+artificialWithAnomaly,0.001,6,1,0,1
+artificialWithAnomaly,0.01,6,2,1,2
+artificialWithAnomaly,0.1,6,5,2,4
+realAdExchange,0.001,11,3,0,1
+realAdExchange,0.01,11,7,1,2
+realAdExchange,0.1,11,8,0,1

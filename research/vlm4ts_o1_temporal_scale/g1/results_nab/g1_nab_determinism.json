@@ -1,0 +1,11 @@
+{
+  "art_daily_flatmiddle": {
+    "max_abs_dscore": 1.8338513276677793e-07,
+    "counts_identical": true
+  },
+  "exchange-2_cpc_results": {
+    "max_abs_dscore": 3.443739450686989e-07,
+    "counts_identical": true
+  },
+  "verdict": "A_DETERMINISM_PASS"
+}

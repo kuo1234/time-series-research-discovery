@@ -1,0 +1,32 @@
+{
+  "a_source": "phase_r",
+  "n_series": 20,
+  "missing": [],
+  "b_count_mismatch": [],
+  "macro_M1_A": 0.0722,
+  "macro_M1_B": 0.2891,
+  "macro_dM1": 0.2169,
+  "series_dM1_positive": 20,
+  "macro_M2_A": 0.0835,
+  "macro_M2_B": 0.1289,
+  "macro_dM2": 0.0454,
+  "series_dM2_positive": 16,
+  "macro_M1mask_A": 0.0723,
+  "macro_M1mask_B": 0.2891,
+  "macro_dM1mask": 0.2169,
+  "series_dM1mask_positive": 20,
+  "macro_M2mask_A": 0.0835,
+  "macro_M2mask_B": 0.129,
+  "macro_dM2mask": 0.0454,
+  "series_dM2mask_positive": 16,
+  "F1max_repo": {
+    "A": 0.5841,
+    "B": 0.6324
+  },
+  "F1max_orion_unweighted": {
+    "A": 0.5841,
+    "B": 0.6324
+  },
+  "verdict": "G1P_PROCEED_REQUEST",
+  "scope_note": "pilot only; no significance claim; FUTILITY_STOP stops only further GPU on fixed w=28, not O1 label-free adaptive selection"
+}

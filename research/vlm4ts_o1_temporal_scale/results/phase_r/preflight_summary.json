@@ -1,0 +1,39 @@
+{
+  "verdict": "PREFLIGHT_PASS",
+  "checks": {
+    "upstream_head": true,
+    "only_registered_patches": true,
+    "patch_hashes": true,
+    "B3_preprocess_chdir_lands_in_src": true,
+    "B3_vision_inference_chdir_lands_in_src": true,
+    "B3_evaluation_chdir_lands_in_src": true,
+    "subprocess_script_from_src": true,
+    "python_on_PATH_is_venv": true,
+    "data_dir_from_src": true,
+    "results_root_fresh": true,
+    "metadata_YAHOOA3": true,
+    "metadata_artificialWithAnomaly": true,
+    "metadata_realAdExchange": true,
+    "imports_from_src": true,
+    "pinned_versions": true,
+    "cuda": true,
+    "checkpoint": true,
+    "orion_common.py": true,
+    "orion_contextual.py": true
+  },
+  "checkpoint_sha256": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840",
+  "checkpoint_bytes": 833543412,
+  "cuda_device": "NVIDIA GB10",
+  "versions": {
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.7",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2",
+    "pillow": "12.0.0",
+    "open_clip_torch": "3.2.0",
+    "timm": "1.0.22",
+    "numpy": "1.26.4",
+    "torch": "2.13.0+cu130",
+    "torchvision": "0.28.0+cu130"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "o1-h5-run-authorization-v1",
+  "authorized": true,
+  "authorization_id": "owner-chat-2026-10-26-h5-8f90a96-single-cpu-kill-test",
+  "owner_authorization_text": "\u6388\u6b0a",
+  "review_url": "https://github.com/kuo1234/time-series-research-discovery/issues/20#issuecomment-6406606577",
+  "protocol_sha256": "8d689db65b6d8ea38f7670fb4318c2967a2d9872da06d99682ee3d941509c6a4",
+  "seal_sha256": "b84f0109086e970fa6366346a2417c8f92c384fecced2ee8b9c5a1030560c26c",
+  "expected_git_head_sha": "8f90a96e479350b6e095887a16680e9f4a1f9cd1",
+  "remotely_pushed_commit_sha": "8f90a96e479350b6e095887a16680e9f4a1f9cd1",
+  "remote_branch": "research/vlm4ts-o1-temporal-scale",
+  "series_ids": [
+    "A3Benchmark-TS2",
+    "A3Benchmark-TS4",
+    "A3Benchmark-TS5",
+    "A3Benchmark-TS13",
+    "A3Benchmark-TS23"
+  ],
+  "watchdog": {
+    "term_seconds": 900,
+    "kill_after_seconds": 10
+  }
+}

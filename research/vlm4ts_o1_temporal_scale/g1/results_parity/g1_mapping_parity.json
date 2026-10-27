@@ -1,0 +1,79 @@
+{
+  "lengths_distinct": [
+    1538,
+    1624,
+    1643,
+    1680,
+    4032
+  ],
+  "P1": {
+    "A": {
+      "w": 240,
+      "first_cols": [
+        1.0,
+        1.0,
+        1.54,
+        2.53,
+        3.53
+      ],
+      "last_cols": [
+        237.51,
+        238.5,
+        239.0
+      ],
+      "max_abs_dev_from_linear_px": 1.0,
+      "px_per_point_within_window": 1.0045,
+      "px_per_point_between_windows": 1.0
+    },
+    "B": {
+      "w": 28,
+      "first_cols": [
+        1.0,
+        8.45,
+        17.36,
+        26.25,
+        35.13
+      ],
+      "last_cols": [
+        221.67,
+        230.58,
+        239.0
+      ],
+      "max_abs_dev_from_linear_px": 1.0,
+      "px_per_point_within_window": 8.8727,
+      "px_per_point_between_windows": 8.5714
+    }
+  },
+  "arms": {
+    "A": {
+      "ramp_max_abs_err_covered": 1.0,
+      "impulse_bad": 5,
+      "impulse_total": 277,
+      "impulse_offset_hist": {
+        "-4018": 1,
+        "-1678": 1,
+        "-1618": 2,
+        "-1498": 1,
+        "-1": 5,
+        "0": 267
+      },
+      "verdict": "ARM_PARITY_FAIL"
+    },
+    "B": {
+      "ramp_max_abs_err_covered": 0.5283,
+      "impulse_bad": 0,
+      "impulse_total": 282,
+      "impulse_offset_hist": {
+        "-1": 1,
+        "0": 281
+      },
+      "verdict": "ARM_PARITY_PASS"
+    },
+    "C": {
+      "ramp_max_abs_err_covered": 4032.0,
+      "impulse_bad": 0,
+      "impulse_total": 0,
+      "verdict": "DIAGNOSTIC_ONLY"
+    }
+  }
+}

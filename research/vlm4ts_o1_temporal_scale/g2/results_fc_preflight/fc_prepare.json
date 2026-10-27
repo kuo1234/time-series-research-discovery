@@ -1,0 +1,285 @@
+{
+ "series": [
+  {
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS2",
+   "T": 1680,
+   "nB": 237,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS4",
+   "T": 1680,
+   "nB": 237,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS5",
+   "T": 1680,
+   "nB": 237,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS13",
+   "T": 1680,
+   "nB": 237,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS23",
+   "T": 1680,
+   "nB": 237,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS29",
+   "T": 1680,
+   "nB": 237,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS31",
+   "T": 1680,
+   "nB": 237,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS39",
+   "T": 1680,
+   "nB": 237,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS42",
+   "T": 1680,
+   "nB": 237,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS47",
+   "T": 1680,
+   "nB": 237,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS50",
+   "T": 1680,
+   "nB": 237,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS53",
+   "T": 1680,
+   "nB": 237,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS59",
+   "T": 1680,
+   "nB": 237,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS61",
+   "T": 1680,
+   "nB": 237,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS63",
+   "T": 1680,
+   "nB": 237,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS66",
+   "T": 1680,
+   "nB": 237,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS71",
+   "T": 1680,
+   "nB": 237,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS73",
+   "T": 1680,
+   "nB": 237,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS88",
+   "T": 1680,
+   "nB": 237,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS89",
+   "T": 1680,
+   "nB": 237,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "artificialWithAnomaly",
+   "series": "art_daily_flatmiddle",
+   "T": 4032,
+   "nB": 573,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "artificialWithAnomaly",
+   "series": "art_daily_jumpsdown",
+   "T": 4032,
+   "nB": 573,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "artificialWithAnomaly",
+   "series": "art_daily_jumpsup",
+   "T": 4032,
+   "nB": 573,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "artificialWithAnomaly",
+   "series": "art_daily_nojump",
+   "T": 4032,
+   "nB": 573,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "artificialWithAnomaly",
+   "series": "art_increase_spike_density",
+   "T": 4032,
+   "nB": 573,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "artificialWithAnomaly",
+   "series": "art_load_balancer_spikes",
+   "T": 4032,
+   "nB": 573,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "realAdExchange",
+   "series": "exchange-2_cpc_results",
+   "T": 1624,
+   "nB": 229,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "realAdExchange",
+   "series": "exchange-2_cpm_results",
+   "T": 1624,
+   "nB": 229,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "realAdExchange",
+   "series": "exchange-3_cpc_results",
+   "T": 1538,
+   "nB": 216,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "realAdExchange",
+   "series": "exchange-3_cpm_results",
+   "T": 1538,
+   "nB": 216,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  },
+  {
+   "dataset": "realAdExchange",
+   "series": "exchange-4_cpm_results",
+   "T": 1643,
+   "nB": 231,
+   "plain_parity_max_abs": 0.0,
+   "geometry_pass": true,
+   "fc_points_visible": 240
+  }
+ ],
+ "all_pass": true,
+ "encodes": 0
+}

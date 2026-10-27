@@ -1,0 +1,22 @@
+{
+ "series": "art_daily_jumpsup",
+ "candidate_window": 177,
+ "geometry": {
+  "monotone_x": true,
+  "range": [
+   0.0,
+   240.0
+  ],
+  "focus_px": [
+   60.0,
+   180.0
+  ],
+  "points_visible": 240,
+  "edge_k0_min_x": 60.0,
+  "cols_fc_range": [
+   59.75,
+   179.25
+  ],
+  "pass": true
+ }
+}

@@ -1,0 +1,4 @@
+dataset,min,25%,50%,75%,max
+YAHOOA3,11.0,24.0,24.0,24.0,168.0
+artificialWithAnomaly,71.0,147.0,288.0,288.0,288.0
+realAdExchange,23.0,23.0,24.0,24.0,125.0

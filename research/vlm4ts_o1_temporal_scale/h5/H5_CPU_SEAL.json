@@ -1,0 +1,21 @@
+{
+  "files": {
+    "research/vlm4ts_o1_temporal_scale/g2/g2_fc_harness.py": "b236faa96e839bafee4a79a31f0066d801bcb37e199d13ae42e813aa735783c2",
+    "research/vlm4ts_o1_temporal_scale/g2/g2_p0_harness.py": "8f66b96a61401f72873ece58b63a60d43d9d708db486e01f974b7dcbd54e0954",
+    "research/vlm4ts_o1_temporal_scale/h3/inventory.json": "1b14dc2bc245b044d260d2cb88498be393922832e38001fb14567d309c5279f0",
+    "research/vlm4ts_o1_temporal_scale/h4/H4_CPU_SEAL.json": "eec331025e850cef6fba895344e1ea6b73b53c7ac5cf861c72c848bc43526794",
+    "research/vlm4ts_o1_temporal_scale/h4/h4_cpu_harness.py": "0359bc6dff559197f94bc408b06f5bdcf505fd59d86b54af6ee4c9ef77d44c53",
+    "research/vlm4ts_o1_temporal_scale/h5/H5_CPU_PROTOCOL.md": "7a8d1daaee9901577bb58a8162e7249786c9622b8a790d3649856d1e9044b5c0",
+    "research/vlm4ts_o1_temporal_scale/h5/H5_METHOD_CANDIDATES.md": "b6771bda0d31ba26b64c67495a71b680a832f65cb9851cb3f38a26c4c75028bd",
+    "research/vlm4ts_o1_temporal_scale/h5/H5_PREPARATION_VERIFICATION.md": "34f2d486dd640280ba3d402ddfc964ff191c04ec6f429e8da083a6eea66801b5",
+    "research/vlm4ts_o1_temporal_scale/h5/h5_cpu_contracts.py": "4ee6d2f9e2ab347c3fca77ee264019599b1fd46b4adcda3828f18db9fa2ee616",
+    "research/vlm4ts_o1_temporal_scale/h5/h5_mock_fixtures.json": "119d57c6f8cceec386810c040a8c6002ff2f27f0b1d531048d77305403717d43",
+    "research/vlm4ts_o1_temporal_scale/h5/test_h5_cpu_contracts.py": "8ccd5888f23f15e45d409076bbd0f4d1d0d1ec62fa9903f19f246410e21c0c24"
+  },
+  "live_runner_implemented": false,
+  "parent_design_commit": "9711662e1e43505525703a4e0352aee510bd1df9",
+  "private_run_authorized": false,
+  "review_comment": "https://github.com/kuo1234/time-series-research-discovery/issues/20#issuecomment-6399809651",
+  "schema_version": "o1-h5-preparation-seal-v1",
+  "scope": "NO_LABEL_CONTRACTS_AND_CPU_PROTOCOL_ONLY"
+}

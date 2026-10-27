@@ -1,0 +1,50 @@
+{
+  "files": {
+    "h5_recovery_8df7f11.exit_code.txt": {
+      "bytes": 2,
+      "remote_path": "/home/p76141495/h5_recovery_8df7f11.exit_code.txt",
+      "sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d"
+    },
+    "h5_recovery_8df7f11.stderr.log": {
+      "bytes": 0,
+      "remote_path": "/home/p76141495/h5_recovery_8df7f11.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "h5_recovery_8df7f11.stdout.log": {
+      "bytes": 0,
+      "remote_path": "/home/p76141495/h5_recovery_8df7f11.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "no_label_preflight.json": {
+      "bytes": 12002028,
+      "remote_path": "/home/p76141495/h5_recovery_8df7f11_result/no_label_preflight.json",
+      "sha256": "fbe2811f3663674e911aca41a19219bdb52d58a7109c1751938f7abc43921e0c"
+    },
+    "one_run_claim.json": {
+      "bytes": 455,
+      "remote_path": "/home/p76141495/vlm4ts_phase_r/h5_cpu_numerics_recovery_once.claim",
+      "sha256": "da6b0fead43670c62d5c4a4befa23720da74779606d10776c7c3405337e9df6d"
+    },
+    "owner_authorization.json": {
+      "bytes": 955,
+      "remote_path": "/home/p76141495/h5_recovery_owner_grant_8df7f11.json",
+      "sha256": "5f01f4921de4d6015ad12526eb40b37fd2f1abb2f234861e7f7d8f7058c02a96"
+    },
+    "run_manifest.json": {
+      "bytes": 26349631,
+      "remote_path": "/home/p76141495/h5_recovery_8df7f11_result/run_manifest.json",
+      "sha256": "428e3e405ff8838a1bcc316899a1e883d62d14224d4305560c044d090a457fa3"
+    },
+    "terminal_stop.json": {
+      "bytes": 26349631,
+      "remote_path": "/home/p76141495/h5_recovery_8df7f11_result/terminal_stop.json",
+      "sha256": "428e3e405ff8838a1bcc316899a1e883d62d14224d4305560c044d090a457fa3"
+    }
+  },
+  "historical_claim_sha256_unchanged": {
+    "h4_cpu_pilot_attempt2_once.claim": "72af074c8d15d13050155b5eda97cfde4e42ec7a177cf550f14a37044781d6f0",
+    "h4_cpu_pilot_once.claim": "301a30aee487937c4b0f3977291daac0a8eb3b6414e8f2c7f5fceb98f403a8c6",
+    "h5_cpu_kill_once.claim": "414b09032a796c7a16988c181e08ae98ddc612c838ccb0deace0738c8649d701"
+  },
+  "verification": "All eight transferred files match remote SHA256 byte-for-byte; historical claims unchanged"
+}

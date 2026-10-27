@@ -1,0 +1,1349 @@
+{
+ "validation": "PASS",
+ "validation_mismatches": [],
+ "n_mismatch": 0,
+ "event_vs_orion_mismatch_cases": 0,
+ "toy_strict_parity": {
+  "0.0": true,
+  "1.2816": true,
+  "-0.5": true,
+  "1.0": true
+ },
+ "toy_old_side_left_would_match": false,
+ "real_strict_parity_mismatches_at_z0_and_z0.1": 0,
+ "real_parity_examples": [],
+ "results": {
+  "A3_100/A/ewma": {
+   "thresholds_evaluated_per_series_mean": 1674.0,
+   "all_alpha/repo": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -4.435607657502011,
+     "alpha": 0.9999954093533441,
+     "TP": 939,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 167301
+   },
+   "all_alpha/paper": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -4.435607657502011,
+     "alpha": 0.9999954093533441,
+     "TP": 100,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 167301
+   },
+   "all_alpha/event": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -4.435607657502011,
+     "alpha": 0.9999954093533441,
+     "TP": 939,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 167301
+   },
+   "alpha_le_0.5/repo": {
+    "exact_macro_perseries_oracle": 0.8062,
+    "exact_pooled_oracle": 0.6691,
+    "pooled_at": {
+     "z": 0.4874797854812625,
+     "alpha": 0.3129591823443344,
+     "TP": 652,
+     "FP": 358,
+     "FN": 287
+    },
+    "pooled_gaps_evaluated": 59049
+   },
+   "alpha_le_0.5/paper": {
+    "exact_macro_perseries_oracle": 0.7684,
+    "exact_pooled_oracle": 0.5935,
+    "pooled_at": {
+     "z": 0.6487685477857625,
+     "alpha": 0.25824399495350503,
+     "TP": 446,
+     "FP": 281,
+     "FN": 330
+    },
+    "pooled_gaps_evaluated": 59049
+   },
+   "alpha_le_0.5/event": {
+    "exact_macro_perseries_oracle": 0.8062,
+    "exact_pooled_oracle": 0.6691,
+    "pooled_at": {
+     "z": 0.4874797854812625,
+     "alpha": 0.3129591823443344,
+     "TP": 652,
+     "FP": 358,
+     "FN": 287
+    },
+    "pooled_gaps_evaluated": 59049
+   },
+   "alpha_le_0.1/repo": {
+    "exact_macro_perseries_oracle": 0.6532,
+    "exact_pooled_oracle": 0.6152,
+    "pooled_at": {
+     "z": 1.2935735758284834,
+     "alpha": 0.09790637732780894,
+     "TP": 462,
+     "FP": 101,
+     "FN": 477
+    },
+    "pooled_gaps_evaluated": 14838
+   },
+   "alpha_le_0.1/paper": {
+    "exact_macro_perseries_oracle": 0.6127,
+    "exact_pooled_oracle": 0.5547,
+    "pooled_at": {
+     "z": 1.2935735758284834,
+     "alpha": 0.09790637732780894,
+     "TP": 360,
+     "FP": 101,
+     "FN": 477
+    },
+    "pooled_gaps_evaluated": 14838
+   },
+   "alpha_le_0.1/event": {
+    "exact_macro_perseries_oracle": 0.6532,
+    "exact_pooled_oracle": 0.6152,
+    "pooled_at": {
+     "z": 1.2935735758284834,
+     "alpha": 0.09790637732780894,
+     "TP": 462,
+     "FP": 101,
+     "FN": 477
+    },
+    "pooled_gaps_evaluated": 14838
+   }
+  },
+  "A3_100/A/raw": {
+   "thresholds_evaluated_per_series_mean": 1667.0,
+   "all_alpha/repo": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.986113439229876,
+     "alpha": 0.9999664177950647,
+     "TP": 939,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 166601
+   },
+   "all_alpha/paper": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.986113439229876,
+     "alpha": 0.9999664177950647,
+     "TP": 100,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 166601
+   },
+   "all_alpha/event": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.986113439229876,
+     "alpha": 0.9999664177950647,
+     "TP": 939,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 166601
+   },
+   "alpha_le_0.5/repo": {
+    "exact_macro_perseries_oracle": 0.784,
+    "exact_pooled_oracle": 0.6376,
+    "pooled_at": {
+     "z": 0.8895902639869446,
+     "alpha": 0.18684296795420385,
+     "TP": 585,
+     "FP": 311,
+     "FN": 354
+    },
+    "pooled_gaps_evaluated": 59295
+   },
+   "alpha_le_0.5/paper": {
+    "exact_macro_perseries_oracle": 0.7571,
+    "exact_pooled_oracle": 0.581,
+    "pooled_at": {
+     "z": 0.8895902639869446,
+     "alpha": 0.18684296795420385,
+     "TP": 461,
+     "FP": 311,
+     "FN": 354
+    },
+    "pooled_gaps_evaluated": 59295
+   },
+   "alpha_le_0.5/event": {
+    "exact_macro_perseries_oracle": 0.784,
+    "exact_pooled_oracle": 0.6376,
+    "pooled_at": {
+     "z": 0.8895902639869446,
+     "alpha": 0.18684296795420385,
+     "TP": 585,
+     "FP": 311,
+     "FN": 354
+    },
+    "pooled_gaps_evaluated": 59295
+   },
+   "alpha_le_0.1/repo": {
+    "exact_macro_perseries_oracle": 0.6661,
+    "exact_pooled_oracle": 0.6006,
+    "pooled_at": {
+     "z": 1.2831814145519747,
+     "alpha": 0.09971426286301827,
+     "TP": 482,
+     "FP": 184,
+     "FN": 457
+    },
+    "pooled_gaps_evaluated": 14236
+   },
+   "alpha_le_0.1/paper": {
+    "exact_macro_perseries_oracle": 0.634,
+    "exact_pooled_oracle": 0.5535,
+    "pooled_at": {
+     "z": 1.2901013982954503,
+     "alpha": 0.09850772722906198,
+     "TP": 398,
+     "FP": 183,
+     "FN": 459
+    },
+    "pooled_gaps_evaluated": 14236
+   },
+   "alpha_le_0.1/event": {
+    "exact_macro_perseries_oracle": 0.6661,
+    "exact_pooled_oracle": 0.6006,
+    "pooled_at": {
+     "z": 1.2831814145519747,
+     "alpha": 0.09971426286301827,
+     "TP": 482,
+     "FP": 184,
+     "FN": 457
+    },
+    "pooled_gaps_evaluated": 14236
+   }
+  },
+  "A3_100/B/ewma": {
+   "thresholds_evaluated_per_series_mean": 1681.0,
+   "all_alpha/repo": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -4.764587712099052,
+     "alpha": 0.9999990537990705,
+     "TP": 939,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 168001
+   },
+   "all_alpha/paper": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -4.764587712099052,
+     "alpha": 0.9999990537990705,
+     "TP": 100,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 168001
+   },
+   "all_alpha/event": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -4.764587712099052,
+     "alpha": 0.9999990537990705,
+     "TP": 939,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 168001
+   },
+   "alpha_le_0.5/repo": {
+    "exact_macro_perseries_oracle": 0.862,
+    "exact_pooled_oracle": 0.7138,
+    "pooled_at": {
+     "z": 1.6585798668042604,
+     "alpha": 0.04860024076598944,
+     "TP": 707,
+     "FP": 335,
+     "FN": 232
+    },
+    "pooled_gaps_evaluated": 65936
+   },
+   "alpha_le_0.5/paper": {
+    "exact_macro_perseries_oracle": 0.8551,
+    "exact_pooled_oracle": 0.6917,
+    "pooled_at": {
+     "z": 1.6585798668042604,
+     "alpha": 0.04860024076598944,
+     "TP": 636,
+     "FP": 335,
+     "FN": 232
+    },
+    "pooled_gaps_evaluated": 65936
+   },
+   "alpha_le_0.5/event": {
+    "exact_macro_perseries_oracle": 0.862,
+    "exact_pooled_oracle": 0.7138,
+    "pooled_at": {
+     "z": 1.6585798668042604,
+     "alpha": 0.04860024076598944,
+     "TP": 707,
+     "FP": 335,
+     "FN": 232
+    },
+    "pooled_gaps_evaluated": 65936
+   },
+   "alpha_le_0.1/repo": {
+    "exact_macro_perseries_oracle": 0.8451,
+    "exact_pooled_oracle": 0.7138,
+    "pooled_at": {
+     "z": 1.6585798668042604,
+     "alpha": 0.04860024076598944,
+     "TP": 707,
+     "FP": 335,
+     "FN": 232
+    },
+    "pooled_gaps_evaluated": 15940
+   },
+   "alpha_le_0.1/paper": {
+    "exact_macro_perseries_oracle": 0.8382,
+    "exact_pooled_oracle": 0.6917,
+    "pooled_at": {
+     "z": 1.6585798668042604,
+     "alpha": 0.04860024076598944,
+     "TP": 636,
+     "FP": 335,
+     "FN": 232
+    },
+    "pooled_gaps_evaluated": 15940
+   },
+   "alpha_le_0.1/event": {
+    "exact_macro_perseries_oracle": 0.8451,
+    "exact_pooled_oracle": 0.7138,
+    "pooled_at": {
+     "z": 1.6585798668042604,
+     "alpha": 0.04860024076598944,
+     "TP": 707,
+     "FP": 335,
+     "FN": 232
+    },
+    "pooled_gaps_evaluated": 15940
+   }
+  },
+  "A3_100/B/raw": {
+   "thresholds_evaluated_per_series_mean": 1681.0,
+   "all_alpha/repo": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.976641265397861,
+     "alpha": 0.9999650522578911,
+     "TP": 939,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 168001
+   },
+   "all_alpha/paper": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.976641265397861,
+     "alpha": 0.9999650522578911,
+     "TP": 100,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 168001
+   },
+   "all_alpha/event": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.976641265397861,
+     "alpha": 0.9999650522578911,
+     "TP": 939,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 168001
+   },
+   "alpha_le_0.5/repo": {
+    "exact_macro_perseries_oracle": 0.8433,
+    "exact_pooled_oracle": 0.7507,
+    "pooled_at": {
+     "z": 2.6833848641527496,
+     "alpha": 0.0036440532674693557,
+     "TP": 721,
+     "FP": 261,
+     "FN": 218
+    },
+    "pooled_gaps_evaluated": 71116
+   },
+   "alpha_le_0.5/paper": {
+    "exact_macro_perseries_oracle": 0.8415,
+    "exact_pooled_oracle": 0.7453,
+    "pooled_at": {
+     "z": 2.6833848641527496,
+     "alpha": 0.0036440532674693557,
+     "TP": 701,
+     "FP": 261,
+     "FN": 218
+    },
+    "pooled_gaps_evaluated": 71116
+   },
+   "alpha_le_0.5/event": {
+    "exact_macro_perseries_oracle": 0.8433,
+    "exact_pooled_oracle": 0.7507,
+    "pooled_at": {
+     "z": 2.6833848641527496,
+     "alpha": 0.0036440532674693557,
+     "TP": 721,
+     "FP": 261,
+     "FN": 218
+    },
+    "pooled_gaps_evaluated": 71116
+   },
+   "alpha_le_0.1/repo": {
+    "exact_macro_perseries_oracle": 0.8429,
+    "exact_pooled_oracle": 0.7507,
+    "pooled_at": {
+     "z": 2.6833848641527496,
+     "alpha": 0.0036440532674693557,
+     "TP": 721,
+     "FP": 261,
+     "FN": 218
+    },
+    "pooled_gaps_evaluated": 14315
+   },
+   "alpha_le_0.1/paper": {
+    "exact_macro_perseries_oracle": 0.8412,
+    "exact_pooled_oracle": 0.7453,
+    "pooled_at": {
+     "z": 2.6833848641527496,
+     "alpha": 0.0036440532674693557,
+     "TP": 701,
+     "FP": 261,
+     "FN": 218
+    },
+    "pooled_gaps_evaluated": 14315
+   },
+   "alpha_le_0.1/event": {
+    "exact_macro_perseries_oracle": 0.8429,
+    "exact_pooled_oracle": 0.7507,
+    "pooled_at": {
+     "z": 2.6833848641527496,
+     "alpha": 0.0036440532674693557,
+     "TP": 721,
+     "FP": 261,
+     "FN": 218
+    },
+    "pooled_gaps_evaluated": 14315
+   }
+  },
+  "pilot20/A/ewma": {
+   "thresholds_evaluated_per_series_mean": 1674.0,
+   "all_alpha/repo": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.511112189603271,
+     "alpha": 0.9997768819847306,
+     "TP": 215,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 33461
+   },
+   "all_alpha/paper": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.511112189603271,
+     "alpha": 0.9997768819847306,
+     "TP": 20,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 33461
+   },
+   "all_alpha/event": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.511112189603271,
+     "alpha": 0.9997768819847306,
+     "TP": 215,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 33461
+   },
+   "alpha_le_0.5/repo": {
+    "exact_macro_perseries_oracle": 0.8083,
+    "exact_pooled_oracle": 0.6765,
+    "pooled_at": {
+     "z": 0.3634458010060472,
+     "alpha": 0.35813594659478115,
+     "TP": 160,
+     "FP": 98,
+     "FN": 55
+    },
+    "pooled_gaps_evaluated": 12408
+   },
+   "alpha_le_0.5/paper": {
+    "exact_macro_perseries_oracle": 0.7558,
+    "exact_pooled_oracle": 0.5905,
+    "pooled_at": {
+     "z": 0.487516805682744,
+     "alpha": 0.3129460681140447,
+     "TP": 106,
+     "FP": 85,
+     "FN": 62
+    },
+    "pooled_gaps_evaluated": 12408
+   },
+   "alpha_le_0.5/event": {
+    "exact_macro_perseries_oracle": 0.8083,
+    "exact_pooled_oracle": 0.6765,
+    "pooled_at": {
+     "z": 0.3634458010060472,
+     "alpha": 0.35813594659478115,
+     "TP": 160,
+     "FP": 98,
+     "FN": 55
+    },
+    "pooled_gaps_evaluated": 12408
+   },
+   "alpha_le_0.1/repo": {
+    "exact_macro_perseries_oracle": 0.6175,
+    "exact_pooled_oracle": 0.5841,
+    "pooled_at": {
+     "z": 1.2815515655446004,
+     "alpha": 0.10000000000000009,
+     "TP": 99,
+     "FP": 25,
+     "FN": 116
+    },
+    "pooled_gaps_evaluated": 3091
+   },
+   "alpha_le_0.1/paper": {
+    "exact_macro_perseries_oracle": 0.5797,
+    "exact_pooled_oracle": 0.5155,
+    "pooled_at": {
+     "z": 1.2815515655446004,
+     "alpha": 0.10000000000000009,
+     "TP": 75,
+     "FP": 25,
+     "FN": 116
+    },
+    "pooled_gaps_evaluated": 3091
+   },
+   "alpha_le_0.1/event": {
+    "exact_macro_perseries_oracle": 0.6175,
+    "exact_pooled_oracle": 0.5841,
+    "pooled_at": {
+     "z": 1.2815515655446004,
+     "alpha": 0.10000000000000009,
+     "TP": 99,
+     "FP": 25,
+     "FN": 116
+    },
+    "pooled_gaps_evaluated": 3091
+   }
+  },
+  "pilot20/A/raw": {
+   "thresholds_evaluated_per_series_mean": 1667.0,
+   "all_alpha/repo": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.785170357916074,
+     "alpha": 0.9999231983406062,
+     "TP": 215,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 33321
+   },
+   "all_alpha/paper": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.785170357916074,
+     "alpha": 0.9999231983406062,
+     "TP": 20,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 33321
+   },
+   "all_alpha/event": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.785170357916074,
+     "alpha": 0.9999231983406062,
+     "TP": 215,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 33321
+   },
+   "alpha_le_0.5/repo": {
+    "exact_macro_perseries_oracle": 0.7888,
+    "exact_pooled_oracle": 0.6362,
+    "pooled_at": {
+     "z": 0.5112482737085873,
+     "alpha": 0.304588610023301,
+     "TP": 160,
+     "FP": 128,
+     "FN": 55
+    },
+    "pooled_gaps_evaluated": 12378
+   },
+   "alpha_le_0.5/paper": {
+    "exact_macro_perseries_oracle": 0.7561,
+    "exact_pooled_oracle": 0.5684,
+    "pooled_at": {
+     "z": 0.8339689685063741,
+     "alpha": 0.2021492353225508,
+     "TP": 108,
+     "FP": 87,
+     "FN": 77
+    },
+    "pooled_gaps_evaluated": 12378
+   },
+   "alpha_le_0.5/event": {
+    "exact_macro_perseries_oracle": 0.7888,
+    "exact_pooled_oracle": 0.6362,
+    "pooled_at": {
+     "z": 0.5112482737085873,
+     "alpha": 0.304588610023301,
+     "TP": 160,
+     "FP": 128,
+     "FN": 55
+    },
+    "pooled_gaps_evaluated": 12378
+   },
+   "alpha_le_0.1/repo": {
+    "exact_macro_perseries_oracle": 0.6344,
+    "exact_pooled_oracle": 0.5534,
+    "pooled_at": {
+     "z": 1.2815515655446004,
+     "alpha": 0.10000000000000009,
+     "TP": 101,
+     "FP": 49,
+     "FN": 114
+    },
+    "pooled_gaps_evaluated": 2986
+   },
+   "alpha_le_0.1/paper": {
+    "exact_macro_perseries_oracle": 0.6076,
+    "exact_pooled_oracle": 0.5076,
+    "pooled_at": {
+     "z": 1.3186589846873678,
+     "alpha": 0.09364157230880216,
+     "TP": 83,
+     "FP": 45,
+     "FN": 116
+    },
+    "pooled_gaps_evaluated": 2986
+   },
+   "alpha_le_0.1/event": {
+    "exact_macro_perseries_oracle": 0.6344,
+    "exact_pooled_oracle": 0.5534,
+    "pooled_at": {
+     "z": 1.2815515655446004,
+     "alpha": 0.10000000000000009,
+     "TP": 101,
+     "FP": 49,
+     "FN": 114
+    },
+    "pooled_gaps_evaluated": 2986
+   }
+  },
+  "pilot20/B/ewma": {
+   "thresholds_evaluated_per_series_mean": 1681.0,
+   "all_alpha/repo": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.3712074607707736,
+     "alpha": 0.9996258026212506,
+     "TP": 215,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 33601
+   },
+   "all_alpha/paper": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.3712074607707736,
+     "alpha": 0.9996258026212506,
+     "TP": 20,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 33601
+   },
+   "all_alpha/event": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.3712074607707736,
+     "alpha": 0.9996258026212506,
+     "TP": 215,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 33601
+   },
+   "alpha_le_0.5/repo": {
+    "exact_macro_perseries_oracle": 0.8108,
+    "exact_pooled_oracle": 0.6723,
+    "pooled_at": {
+     "z": 1.5486674057253373,
+     "alpha": 0.06073084653814933,
+     "TP": 159,
+     "FP": 99,
+     "FN": 56
+    },
+    "pooled_gaps_evaluated": 13538
+   },
+   "alpha_le_0.5/paper": {
+    "exact_macro_perseries_oracle": 0.7987,
+    "exact_pooled_oracle": 0.6485,
+    "pooled_at": {
+     "z": 1.5486674057253373,
+     "alpha": 0.06073084653814933,
+     "TP": 143,
+     "FP": 99,
+     "FN": 56
+    },
+    "pooled_gaps_evaluated": 13538
+   },
+   "alpha_le_0.5/event": {
+    "exact_macro_perseries_oracle": 0.8108,
+    "exact_pooled_oracle": 0.6723,
+    "pooled_at": {
+     "z": 1.5486674057253373,
+     "alpha": 0.06073084653814933,
+     "TP": 159,
+     "FP": 99,
+     "FN": 56
+    },
+    "pooled_gaps_evaluated": 13538
+   },
+   "alpha_le_0.1/repo": {
+    "exact_macro_perseries_oracle": 0.7902,
+    "exact_pooled_oracle": 0.6723,
+    "pooled_at": {
+     "z": 1.5486674057253373,
+     "alpha": 0.06073084653814933,
+     "TP": 159,
+     "FP": 99,
+     "FN": 56
+    },
+    "pooled_gaps_evaluated": 3340
+   },
+   "alpha_le_0.1/paper": {
+    "exact_macro_perseries_oracle": 0.7786,
+    "exact_pooled_oracle": 0.6485,
+    "pooled_at": {
+     "z": 1.5486674057253373,
+     "alpha": 0.06073084653814933,
+     "TP": 143,
+     "FP": 99,
+     "FN": 56
+    },
+    "pooled_gaps_evaluated": 3340
+   },
+   "alpha_le_0.1/event": {
+    "exact_macro_perseries_oracle": 0.7902,
+    "exact_pooled_oracle": 0.6723,
+    "pooled_at": {
+     "z": 1.5486674057253373,
+     "alpha": 0.06073084653814933,
+     "TP": 159,
+     "FP": 99,
+     "FN": 56
+    },
+    "pooled_gaps_evaluated": 3340
+   }
+  },
+  "pilot20/B/raw": {
+   "thresholds_evaluated_per_series_mean": 1681.0,
+   "all_alpha/repo": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.377333239640695,
+     "alpha": 0.9996340384063573,
+     "TP": 215,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 33601
+   },
+   "all_alpha/paper": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.377333239640695,
+     "alpha": 0.9996340384063573,
+     "TP": 20,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 33601
+   },
+   "all_alpha/event": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.377333239640695,
+     "alpha": 0.9996340384063573,
+     "TP": 215,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 33601
+   },
+   "alpha_le_0.5/repo": {
+    "exact_macro_perseries_oracle": 0.8033,
+    "exact_pooled_oracle": 0.719,
+    "pooled_at": {
+     "z": 2.7007947299078117,
+     "alpha": 0.0034587008544474554,
+     "TP": 151,
+     "FP": 54,
+     "FN": 64
+    },
+    "pooled_gaps_evaluated": 14154
+   },
+   "alpha_le_0.5/paper": {
+    "exact_macro_perseries_oracle": 0.8025,
+    "exact_pooled_oracle": 0.7122,
+    "pooled_at": {
+     "z": 2.7007947299078117,
+     "alpha": 0.0034587008544474554,
+     "TP": 146,
+     "FP": 54,
+     "FN": 64
+    },
+    "pooled_gaps_evaluated": 14154
+   },
+   "alpha_le_0.5/event": {
+    "exact_macro_perseries_oracle": 0.8033,
+    "exact_pooled_oracle": 0.719,
+    "pooled_at": {
+     "z": 2.7007947299078117,
+     "alpha": 0.0034587008544474554,
+     "TP": 151,
+     "FP": 54,
+     "FN": 64
+    },
+    "pooled_gaps_evaluated": 14154
+   },
+   "alpha_le_0.1/repo": {
+    "exact_macro_perseries_oracle": 0.8033,
+    "exact_pooled_oracle": 0.719,
+    "pooled_at": {
+     "z": 2.7007947299078117,
+     "alpha": 0.0034587008544474554,
+     "TP": 151,
+     "FP": 54,
+     "FN": 64
+    },
+    "pooled_gaps_evaluated": 2953
+   },
+   "alpha_le_0.1/paper": {
+    "exact_macro_perseries_oracle": 0.8025,
+    "exact_pooled_oracle": 0.7122,
+    "pooled_at": {
+     "z": 2.7007947299078117,
+     "alpha": 0.0034587008544474554,
+     "TP": 146,
+     "FP": 54,
+     "FN": 64
+    },
+    "pooled_gaps_evaluated": 2953
+   },
+   "alpha_le_0.1/event": {
+    "exact_macro_perseries_oracle": 0.8033,
+    "exact_pooled_oracle": 0.719,
+    "pooled_at": {
+     "z": 2.7007947299078117,
+     "alpha": 0.0034587008544474554,
+     "TP": 151,
+     "FP": 54,
+     "FN": 64
+    },
+    "pooled_gaps_evaluated": 2953
+   }
+  },
+  "confirm80/A/ewma": {
+   "thresholds_evaluated_per_series_mean": 1674.0,
+   "all_alpha/repo": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -4.435607657502011,
+     "alpha": 0.9999954093533441,
+     "TP": 724,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 133841
+   },
+   "all_alpha/paper": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -4.435607657502011,
+     "alpha": 0.9999954093533441,
+     "TP": 80,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 133841
+   },
+   "all_alpha/event": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -4.435607657502011,
+     "alpha": 0.9999954093533441,
+     "TP": 724,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 133841
+   },
+   "alpha_le_0.5/repo": {
+    "exact_macro_perseries_oracle": 0.8057,
+    "exact_pooled_oracle": 0.6701,
+    "pooled_at": {
+     "z": 0.7650483504181793,
+     "alpha": 0.22212137696080475,
+     "TP": 453,
+     "FP": 175,
+     "FN": 271
+    },
+    "pooled_gaps_evaluated": 46643
+   },
+   "alpha_le_0.5/paper": {
+    "exact_macro_perseries_oracle": 0.7716,
+    "exact_pooled_oracle": 0.6025,
+    "pooled_at": {
+     "z": 0.7650483504181793,
+     "alpha": 0.22212137696080475,
+     "TP": 338,
+     "FP": 175,
+     "FN": 271
+    },
+    "pooled_gaps_evaluated": 46643
+   },
+   "alpha_le_0.5/event": {
+    "exact_macro_perseries_oracle": 0.8057,
+    "exact_pooled_oracle": 0.6701,
+    "pooled_at": {
+     "z": 0.7650483504181793,
+     "alpha": 0.22212137696080475,
+     "TP": 453,
+     "FP": 175,
+     "FN": 271
+    },
+    "pooled_gaps_evaluated": 46643
+   },
+   "alpha_le_0.1/repo": {
+    "exact_macro_perseries_oracle": 0.6622,
+    "exact_pooled_oracle": 0.6249,
+    "pooled_at": {
+     "z": 1.2925712428963005,
+     "alpha": 0.09807969546709566,
+     "TP": 364,
+     "FP": 77,
+     "FN": 360
+    },
+    "pooled_gaps_evaluated": 11748
+   },
+   "alpha_le_0.1/paper": {
+    "exact_macro_perseries_oracle": 0.621,
+    "exact_pooled_oracle": 0.566,
+    "pooled_at": {
+     "z": 1.2925712428963005,
+     "alpha": 0.09807969546709566,
+     "TP": 285,
+     "FP": 77,
+     "FN": 360
+    },
+    "pooled_gaps_evaluated": 11748
+   },
+   "alpha_le_0.1/event": {
+    "exact_macro_perseries_oracle": 0.6622,
+    "exact_pooled_oracle": 0.6249,
+    "pooled_at": {
+     "z": 1.2925712428963005,
+     "alpha": 0.09807969546709566,
+     "TP": 364,
+     "FP": 77,
+     "FN": 360
+    },
+    "pooled_gaps_evaluated": 11748
+   }
+  },
+  "confirm80/A/raw": {
+   "thresholds_evaluated_per_series_mean": 1667.0,
+   "all_alpha/repo": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.986113439229876,
+     "alpha": 0.9999664177950647,
+     "TP": 724,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 133281
+   },
+   "all_alpha/paper": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.986113439229876,
+     "alpha": 0.9999664177950647,
+     "TP": 80,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 133281
+   },
+   "all_alpha/event": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.986113439229876,
+     "alpha": 0.9999664177950647,
+     "TP": 724,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 133281
+   },
+   "alpha_le_0.5/repo": {
+    "exact_macro_perseries_oracle": 0.7828,
+    "exact_pooled_oracle": 0.643,
+    "pooled_at": {
+     "z": 0.8897258255075821,
+     "alpha": 0.18680656167328513,
+     "TP": 453,
+     "FP": 232,
+     "FN": 271
+    },
+    "pooled_gaps_evaluated": 46918
+   },
+   "alpha_le_0.5/paper": {
+    "exact_macro_perseries_oracle": 0.7573,
+    "exact_pooled_oracle": 0.588,
+    "pooled_at": {
+     "z": 0.8897258255075821,
+     "alpha": 0.18680656167328513,
+     "TP": 359,
+     "FP": 232,
+     "FN": 271
+    },
+    "pooled_gaps_evaluated": 46918
+   },
+   "alpha_le_0.5/event": {
+    "exact_macro_perseries_oracle": 0.7828,
+    "exact_pooled_oracle": 0.643,
+    "pooled_at": {
+     "z": 0.8897258255075821,
+     "alpha": 0.18680656167328513,
+     "TP": 453,
+     "FP": 232,
+     "FN": 271
+    },
+    "pooled_gaps_evaluated": 46918
+   },
+   "alpha_le_0.1/repo": {
+    "exact_macro_perseries_oracle": 0.674,
+    "exact_pooled_oracle": 0.6145,
+    "pooled_at": {
+     "z": 1.2831898054130098,
+     "alpha": 0.09971279336339056,
+     "TP": 381,
+     "FP": 135,
+     "FN": 343
+    },
+    "pooled_gaps_evaluated": 11252
+   },
+   "alpha_le_0.1/paper": {
+    "exact_macro_perseries_oracle": 0.6406,
+    "exact_pooled_oracle": 0.5689,
+    "pooled_at": {
+     "z": 1.290122767491238,
+     "alpha": 0.09850401802502079,
+     "TP": 316,
+     "FP": 135,
+     "FN": 344
+    },
+    "pooled_gaps_evaluated": 11252
+   },
+   "alpha_le_0.1/event": {
+    "exact_macro_perseries_oracle": 0.674,
+    "exact_pooled_oracle": 0.6145,
+    "pooled_at": {
+     "z": 1.2831898054130098,
+     "alpha": 0.09971279336339056,
+     "TP": 381,
+     "FP": 135,
+     "FN": 343
+    },
+    "pooled_gaps_evaluated": 11252
+   }
+  },
+  "confirm80/B/ewma": {
+   "thresholds_evaluated_per_series_mean": 1681.0,
+   "all_alpha/repo": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -4.764587712099052,
+     "alpha": 0.9999990537990705,
+     "TP": 724,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 134401
+   },
+   "all_alpha/paper": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -4.764587712099052,
+     "alpha": 0.9999990537990705,
+     "TP": 80,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 134401
+   },
+   "all_alpha/event": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -4.764587712099052,
+     "alpha": 0.9999990537990705,
+     "TP": 724,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 134401
+   },
+   "alpha_le_0.5/repo": {
+    "exact_macro_perseries_oracle": 0.8748,
+    "exact_pooled_oracle": 0.7293,
+    "pooled_at": {
+     "z": 1.7008494113301484,
+     "alpha": 0.04448563406638933,
+     "TP": 551,
+     "FP": 236,
+     "FN": 173
+    },
+    "pooled_gaps_evaluated": 52400
+   },
+   "alpha_le_0.5/paper": {
+    "exact_macro_perseries_oracle": 0.8692,
+    "exact_pooled_oracle": 0.7076,
+    "pooled_at": {
+     "z": 1.7008494113301484,
+     "alpha": 0.04448563406638933,
+     "TP": 495,
+     "FP": 236,
+     "FN": 173
+    },
+    "pooled_gaps_evaluated": 52400
+   },
+   "alpha_le_0.5/event": {
+    "exact_macro_perseries_oracle": 0.8748,
+    "exact_pooled_oracle": 0.7293,
+    "pooled_at": {
+     "z": 1.7008494113301484,
+     "alpha": 0.04448563406638933,
+     "TP": 551,
+     "FP": 236,
+     "FN": 173
+    },
+    "pooled_gaps_evaluated": 52400
+   },
+   "alpha_le_0.1/repo": {
+    "exact_macro_perseries_oracle": 0.8589,
+    "exact_pooled_oracle": 0.7293,
+    "pooled_at": {
+     "z": 1.7008494113301484,
+     "alpha": 0.04448563406638933,
+     "TP": 551,
+     "FP": 236,
+     "FN": 173
+    },
+    "pooled_gaps_evaluated": 12602
+   },
+   "alpha_le_0.1/paper": {
+    "exact_macro_perseries_oracle": 0.8531,
+    "exact_pooled_oracle": 0.7076,
+    "pooled_at": {
+     "z": 1.7008494113301484,
+     "alpha": 0.04448563406638933,
+     "TP": 495,
+     "FP": 236,
+     "FN": 173
+    },
+    "pooled_gaps_evaluated": 12602
+   },
+   "alpha_le_0.1/event": {
+    "exact_macro_perseries_oracle": 0.8589,
+    "exact_pooled_oracle": 0.7293,
+    "pooled_at": {
+     "z": 1.7008494113301484,
+     "alpha": 0.04448563406638933,
+     "TP": 551,
+     "FP": 236,
+     "FN": 173
+    },
+    "pooled_gaps_evaluated": 12602
+   }
+  },
+  "confirm80/B/raw": {
+   "thresholds_evaluated_per_series_mean": 1681.0,
+   "all_alpha/repo": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.976641265397861,
+     "alpha": 0.9999650522578911,
+     "TP": 724,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 134401
+   },
+   "all_alpha/paper": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.976641265397861,
+     "alpha": 0.9999650522578911,
+     "TP": 80,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 134401
+   },
+   "all_alpha/event": {
+    "exact_macro_perseries_oracle": 1.0,
+    "exact_pooled_oracle": 1.0,
+    "pooled_at": {
+     "z": -3.976641265397861,
+     "alpha": 0.9999650522578911,
+     "TP": 724,
+     "FP": 0,
+     "FN": 0
+    },
+    "pooled_gaps_evaluated": 134401
+   },
+   "alpha_le_0.5/repo": {
+    "exact_macro_perseries_oracle": 0.8533,
+    "exact_pooled_oracle": 0.7615,
+    "pooled_at": {
+     "z": 2.6301699827116267,
+     "alpha": 0.004267109224435457,
+     "TP": 581,
+     "FP": 221,
+     "FN": 143
+    },
+    "pooled_gaps_evaluated": 56963
+   },
+   "alpha_le_0.5/paper": {
+    "exact_macro_perseries_oracle": 0.8513,
+    "exact_pooled_oracle": 0.7567,
+    "pooled_at": {
+     "z": 2.6301699827116267,
+     "alpha": 0.004267109224435457,
+     "TP": 566,
+     "FP": 221,
+     "FN": 143
+    },
+    "pooled_gaps_evaluated": 56963
+   },
+   "alpha_le_0.5/event": {
+    "exact_macro_perseries_oracle": 0.8533,
+    "exact_pooled_oracle": 0.7615,
+    "pooled_at": {
+     "z": 2.6301699827116267,
+     "alpha": 0.004267109224435457,
+     "TP": 581,
+     "FP": 221,
+     "FN": 143
+    },
+    "pooled_gaps_evaluated": 56963
+   },
+   "alpha_le_0.1/repo": {
+    "exact_macro_perseries_oracle": 0.8528,
+    "exact_pooled_oracle": 0.7615,
+    "pooled_at": {
+     "z": 2.6301699827116267,
+     "alpha": 0.004267109224435457,
+     "TP": 581,
+     "FP": 221,
+     "FN": 143
+    },
+    "pooled_gaps_evaluated": 11364
+   },
+   "alpha_le_0.1/paper": {
+    "exact_macro_perseries_oracle": 0.8508,
+    "exact_pooled_oracle": 0.7567,
+    "pooled_at": {
+     "z": 2.6301699827116267,
+     "alpha": 0.004267109224435457,
+     "TP": 566,
+     "FP": 221,
+     "FN": 143
+    },
+    "pooled_gaps_evaluated": 11364
+   },
+   "alpha_le_0.1/event": {
+    "exact_macro_perseries_oracle": 0.8528,
+    "exact_pooled_oracle": 0.7615,
+    "pooled_at": {
+     "z": 2.6301699827116267,
+     "alpha": 0.004267109224435457,
+     "TP": 581,
+     "FP": 221,
+     "FN": 143
+    },
+    "pooled_gaps_evaluated": 11364
+   }
+  }
+ }
+}

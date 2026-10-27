@@ -1,0 +1,11 @@
+case,description,legal_stage1,vlm4ts_repo_F1,orion_unweighted_F1,orion_weighted_F1
+T1,"point truth inside prediction",True,1.0,1.0,0.5
+T2,"point truth at prediction start (v1 claimed Orion miss)",True,1.0,1.0,0.4
+T3,"prediction adjacent after point truth",True,0,0.0,0.0
+T4,"prediction adjacent before point truth",True,0,0.0,0.0
+T5,"one prediction covers two point truths",True,1.0,1.0,0.571
+T6,"A3-like: 3 point truths, 2 hits + 1 false alarm",True,0.667,0.667,0.333
+T7,"long truth, 3 disjoint fragments, no miss",True,1.0,1.0,0.6
+T8,"long truth, 3 disjoint fragments + 1 missed point truth",True,0.857,0.667,0.581
+T9,"long truth, 3 disjoint fragments + 1 false alarm",True,0.857,0.667,0.545
+S1,"OVERLAPPING predictions (Stage-2-like only; not Stage 1)",False,0.857,0.667,0.286

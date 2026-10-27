@@ -1,0 +1,10 @@
+group,feature,n,spearman_rho,p
+YAHOOA3,log_find_length,100,-0.082,0.415
+YAHOOA3,peak_width_med,100,0.433,0.0
+YAHOOA3,share_above,100,0.226,0.0239
+NAB,log_find_length,11,0.575,0.0642
+NAB,peak_width_med,11,-0.091,0.7904
+NAB,share_above,11,-0.736,0.0098
+ALL,log_find_length,111,-0.217,0.0224
+ALL,peak_width_med,111,0.384,0.0
+ALL,share_above,111,0.247,0.009

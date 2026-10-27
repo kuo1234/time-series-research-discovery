@@ -1,0 +1,43 @@
+{
+  "NOTE": "MockCLIP smoke tests on real w28 images; all metrics are meaningless and deliberately omitted.",
+  "harness_sha256": "8f66b96a61401f72873ece58b63a60d43d9d708db486e01f974b7dcbd54e0954",
+  "failfast": {
+    "verdict": "P0_TECH_BLOCKED",
+    "stop_reason": "cache parity failed on A3Benchmark-TS2",
+    "encodes_counted": 237,
+    "expected": "stop after the first series (237), next series not encoded"
+  },
+  "fullpath_with_SMOKE_ONLY_parity_bypass": {
+    "verdict_label": "MOCK_SMOKE_ONLY:P0_APPROX_VIABLE",
+    "encodes_counted": 1185,
+    "arms_reported": [
+      "F",
+      "FmK",
+      "H12",
+      "H25",
+      "U12",
+      "U25",
+      "UX12",
+      "UX25"
+    ],
+    "H_vs_UX_keys": [
+      "H12_minus_UX12",
+      "H25_minus_UX25"
+    ],
+    "parity_bypass_flags": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "expected": "all 8 arms + H-UX report produced; verdict prefixed MOCK_SMOKE_ONLY"
+  },
+  "preflight_img_sha256": {
+    "A3Benchmark-TS2": "9bfc5d55a667af15727d6fa6eb49b50d0df70a1c19bc11bf10788fade66a98ba",
+    "A3Benchmark-TS4": "f71f823e9e808bc8c02bfaa9d357e47355be9ea3bccbafb9b176505ec591b803",
+    "A3Benchmark-TS5": "1e6ff21f10e8e664d1cf8101062f502a06802fc80b2a203ad74bb260aaf1c444",
+    "A3Benchmark-TS13": "144ee56acbcc568780d3a6a0559b7c96ce326ff626bb56816d06cc6b186c146a",
+    "A3Benchmark-TS23": "798a20cb714e0e4fcea5fb756b849e5d73f0fa0417a237da8de1dfeae1ffcfa1"
+  }
+}

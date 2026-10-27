@@ -1,0 +1,269 @@
+{
+  "status": "v2 G1_PILOT_SEALED_AWAITING_OWNER (Reviewer 6383877073: G1P_DESIGN_CONDITIONAL_PASS; P0/P1 addressed)",
+  "issue": 20,
+  "review_comment": 6383609886,
+  "parity_preflight": {
+    "script": "g1/g1_mapping_parity.py",
+    "results": "g1/results_parity/",
+    "rule": "per arm: max|ramp err| over covered span <= 1.0 pt AND all impulse argmax offsets in {-1,0,1}; fixed before running",
+    "verdicts": {
+      "A": "ARM_PARITY_FAIL (5/277 probes at t*=covered-2: no pixel column depicts that index; baseline-inherent; 0 labelled points affected)",
+      "B": "ARM_PARITY_PASS on sampled probes with synthetic coordinate score maps only (not all time points; not CLIP scores)",
+      "C": "DIAGNOSTIC_ONLY -> EXPLORATORY_NOT_SCHEDULED"
+    },
+    "A_fail_blocking": "Reviewer: not blocking the low-cost pilot; stays ARM_PARITY_FAIL; every formal comparison reports full-length + common-mask sensitivity"
+  },
+  "pilot": {
+    "dataset": "YAHOOA3",
+    "series_rule": "sorted(numpy.random.default_rng(20261024).choice(100,20,replace=False)+1)",
+    "series": [
+      "A3Benchmark-TS2",
+      "A3Benchmark-TS4",
+      "A3Benchmark-TS5",
+      "A3Benchmark-TS13",
+      "A3Benchmark-TS23",
+      "A3Benchmark-TS29",
+      "A3Benchmark-TS31",
+      "A3Benchmark-TS39",
+      "A3Benchmark-TS42",
+      "A3Benchmark-TS47",
+      "A3Benchmark-TS50",
+      "A3Benchmark-TS53",
+      "A3Benchmark-TS59",
+      "A3Benchmark-TS61",
+      "A3Benchmark-TS63",
+      "A3Benchmark-TS66",
+      "A3Benchmark-TS71",
+      "A3Benchmark-TS73",
+      "A3Benchmark-TS88",
+      "A3Benchmark-TS89"
+    ],
+    "arms": {
+      "A": {
+        "window": 240,
+        "stride": 60,
+        "source": "reuse Phase R private scores (same sealed commit e28a53e, env, backend)",
+        "determinism_check": {
+          "series": [
+            "A3Benchmark-TS2",
+            "A3Benchmark-TS4"
+          ],
+          "encodes": 100,
+          "pass": "max|dscore|<=1e-4 and identical TP/FP/FN at all alphas",
+          "on_fail": "re-run A on all 20 (+1000 encodes)",
+          "cli": "preprocess.py --window_size 240 --window_step_ratio 4"
+        }
+      },
+      "B": {
+        "window": 28,
+        "stride": 7,
+        "render": "full-width stretch (upstream --window_size 28; separate checkout + results root; no code change beyond Phase R B1/B2/B6)",
+        "encodes": 9480,
+        "cli": "preprocess.py and evaluation.py: --window_size 28 --window_step_ratio 4; vision_inference.py: --window_step_ratio 4"
+      }
+    },
+    "budget": {
+      "encodes_expected": 9580,
+      "encodes_cap": 11000,
+      "wall_cap_hours": 1,
+      "vlm": 0,
+      "training": 0,
+      "guard": "after B preprocessing: 2*B_windows + 100 <= 10,000 (1,000 reserved for A fallback), else stop"
+    },
+    "metrics": "M1 point AUPRC on s_raw (per series, macro), M2 on s_ewma, M4 per-alpha pooled F1 (repo + Orion unweighted), M5 F1-max; M1/M2 sensitivity excluding A edge [cov-2,cov) and tail indices",
+    "outcomes": {
+      "G1P_TECH_FAIL": "missing score / determinism fail after full rerun / cap exceeded / unregistered code change",
+      "G1P_FUTILITY_STOP": "macro dM1(B-A) <= 0 -> stop spending GPU on FIXED w=28 only; NOT a refutation of O1 label-free adaptive selection; negative result kept",
+      "G1P_PROCEED_REQUEST": "macro dM1(B-A) > 0 -> owner may request full G1 on the CONFIRM set (80 non-pilot A3 series; arms A,B; ~37,920 new B encodes); 100-series/Art/AdEx results are exploratory pooled (include pilot)"
+    },
+    "no_g1_claim_from_pilot": true,
+    "scripts": [
+      "g1/run_g1_pilot.sh",
+      "g1/g1_pilot_metrics.py"
+    ],
+    "common_mask": "label-independent, from T only, identical for both arms: keep t < min(covA-2, covB); covA=240+floor((T-240)/60)*60, covB=28+floor((T-28)/7)*7 (A3: 1678/1680 kept); full-length is primary",
+    "result": {
+      "verdict": "G1P_PROCEED_REQUEST",
+      "reviewer_acceptance": "6384470478 PASS (screening only)",
+      "commit": "a56854e"
+    }
+  },
+  "renamed": {
+    "G1_THRESHOLD_ONLY": "G1_RANKING_INCONCLUSIVE (insufficient evidence of ranking improvement; no causal attribution to threshold)"
+  },
+  "g1_confirm": {
+    "set": [
+      "A3Benchmark-TS1",
+      "A3Benchmark-TS3",
+      "A3Benchmark-TS6",
+      "A3Benchmark-TS7",
+      "A3Benchmark-TS8",
+      "A3Benchmark-TS9",
+      "A3Benchmark-TS10",
+      "A3Benchmark-TS11",
+      "A3Benchmark-TS12",
+      "A3Benchmark-TS14",
+      "A3Benchmark-TS15",
+      "A3Benchmark-TS16",
+      "A3Benchmark-TS17",
+      "A3Benchmark-TS18",
+      "A3Benchmark-TS19",
+      "A3Benchmark-TS20",
+      "A3Benchmark-TS21",
+      "A3Benchmark-TS22",
+      "A3Benchmark-TS24",
+      "A3Benchmark-TS25",
+      "A3Benchmark-TS26",
+      "A3Benchmark-TS27",
+      "A3Benchmark-TS28",
+      "A3Benchmark-TS30",
+      "A3Benchmark-TS32",
+      "A3Benchmark-TS33",
+      "A3Benchmark-TS34",
+      "A3Benchmark-TS35",
+      "A3Benchmark-TS36",
+      "A3Benchmark-TS37",
+      "A3Benchmark-TS38",
+      "A3Benchmark-TS40",
+      "A3Benchmark-TS41",
+      "A3Benchmark-TS43",
+      "A3Benchmark-TS44",
+      "A3Benchmark-TS45",
+      "A3Benchmark-TS46",
+      "A3Benchmark-TS48",
+      "A3Benchmark-TS49",
+      "A3Benchmark-TS51",
+      "A3Benchmark-TS52",
+      "A3Benchmark-TS54",
+      "A3Benchmark-TS55",
+      "A3Benchmark-TS56",
+      "A3Benchmark-TS57",
+      "A3Benchmark-TS58",
+      "A3Benchmark-TS60",
+      "A3Benchmark-TS62",
+      "A3Benchmark-TS64",
+      "A3Benchmark-TS65",
+      "A3Benchmark-TS67",
+      "A3Benchmark-TS68",
+      "A3Benchmark-TS69",
+      "A3Benchmark-TS70",
+      "A3Benchmark-TS72",
+      "A3Benchmark-TS74",
+      "A3Benchmark-TS75",
+      "A3Benchmark-TS76",
+      "A3Benchmark-TS77",
+      "A3Benchmark-TS78",
+      "A3Benchmark-TS79",
+      "A3Benchmark-TS80",
+      "A3Benchmark-TS81",
+      "A3Benchmark-TS82",
+      "A3Benchmark-TS83",
+      "A3Benchmark-TS84",
+      "A3Benchmark-TS85",
+      "A3Benchmark-TS86",
+      "A3Benchmark-TS87",
+      "A3Benchmark-TS90",
+      "A3Benchmark-TS91",
+      "A3Benchmark-TS92",
+      "A3Benchmark-TS93",
+      "A3Benchmark-TS94",
+      "A3Benchmark-TS95",
+      "A3Benchmark-TS96",
+      "A3Benchmark-TS97",
+      "A3Benchmark-TS98",
+      "A3Benchmark-TS99",
+      "A3Benchmark-TS100"
+    ],
+    "n": 80,
+    "rule": "A3 TS1..100 minus the 20 pilot series; fixed before any pilot result",
+    "decision": "G1_CONTROLLED_MATRIX.md section 5 on this set: dM1(B-A) macro >= 0.05 and 95% series-level paired bootstrap CI lower bound > 0 (2000, seed 20261024)",
+    "exploratory_pooled_only": "A3 all 100, NAB Art/AdEx guardrail, event-weighted (include pilot series)",
+    "encodes_B": 37920,
+    "status": "SEALED_AWAITING_OWNER",
+    "protocol": "g1/G1_CONFIRM_PROTOCOL.md",
+    "scripts": [
+      "g1/run_g1_confirm.sh",
+      "g1/g1_confirm_metrics.py"
+    ],
+    "determinism_check": {
+      "series": [
+        "A3Benchmark-TS1",
+        "A3Benchmark-TS3"
+      ],
+      "encodes": 100,
+      "on_fail": "re-run A on all 80 (+4000)"
+    },
+    "verdicts": [
+      "G1_CONFIRM_PASS",
+      "G1_RANKING_INCONCLUSIVE",
+      "G1_NO_SIGNAL",
+      "G1_TECH_FAIL"
+    ],
+    "budget": {
+      "encodes_expected": 38020,
+      "cap": 43000,
+      "guard_after_B_preprocess": 39000,
+      "wall_cap_hours": 2
+    },
+    "input_checks": [
+      "fresh g1_confirm dir",
+      "fresh checkouts + Phase R preflight per arm",
+      "checkpoint sha256 f65b63da...",
+      "SHA-256 of 80 CSVs + anomalies.csv == Phase R data_manifest",
+      "complement validation (80, unique, disjoint, union 1..100)"
+    ],
+    "nab_guardrail": "not in this run; decided after the 80-series result; descriptive only",
+    "claim_scope": "w28 overall configuration vs w240; no single-factor (resolution) attribution; quality only, ~9.48x encodes",
+    "result": {
+      "verdict": "G1_CONFIRM_PASS",
+      "commit": "81dec70",
+      "reviewer_acceptance": "6385145648 PASS (A3, 80 confirm, w28 vs w240 overall configuration)"
+    }
+  },
+  "g1_nab_guardrail": {
+    "status": "SEALED_AWAITING_OWNER",
+    "protocol": "g1/G1_NAB_GUARDRAIL_PROTOCOL.md",
+    "scripts": [
+      "g1/run_g1_nab.sh",
+      "g1/g1_nab_metrics.py"
+    ],
+    "series": {
+      "artificialWithAnomaly": [
+        "art_daily_flatmiddle",
+        "art_daily_jumpsdown",
+        "art_daily_jumpsup",
+        "art_daily_nojump",
+        "art_increase_spike_density",
+        "art_load_balancer_spikes"
+      ],
+      "realAdExchange": [
+        "exchange-2_cpc_results",
+        "exchange-2_cpm_results",
+        "exchange-3_cpc_results",
+        "exchange-3_cpm_results",
+        "exchange-4_cpm_results"
+      ]
+    },
+    "windows": {
+      "A": {
+        "artificialWithAnomaly": 384,
+        "realAdExchange": 116
+      },
+      "B": {
+        "artificialWithAnomaly": 3438,
+        "realAdExchange": 1121
+      }
+    },
+    "budget": {
+      "B_encodes": 9118,
+      "A_spotcheck_encodes": 176,
+      "total": 9294,
+      "cap": 10000,
+      "wall_cap_hours": 1,
+      "A_fallback": "none (TECH_FAIL)"
+    },
+    "guardrail": "any dataset macro dM1(B-A) < -0.02 -> G1N_GUARDRAIL_FAIL (no universal fixed short-window claim; A3 PASS unchanged); else G1N_GUARDRAIL_OK; G1N_TECH_FAIL",
+    "stats": "per-series + macro + descriptive series bootstrap CI (2000, seed 20261024); no significance claim",
+    "no_G2_gpu_regardless": true
+  }
+}
