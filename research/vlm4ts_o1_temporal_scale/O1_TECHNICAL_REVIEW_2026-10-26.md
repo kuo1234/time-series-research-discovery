@@ -2,19 +2,19 @@
 
 > **文件性質**：外部技術／研究複審材料（read-only technical review package）。非論文方法成功宣告、非新的執行授權、非可直接部署說明。
 >
-> **版本基準與更新**：原稿 2026-10-26，**技術更新 2026-10-27（O1/GX v2）**；研究分支 <code>research/vlm4ts-o1-temporal-scale</code>；撰寫時 HEAD <code>737866ccc37a55c183ca11551dc439fcd34c341d</code>；Draft [PR #21](https://github.com/kuo1234/time-series-research-discovery/pull/21)、[Issue #20](https://github.com/kuo1234/time-series-research-discovery/issues/20)。**本次更新只修改這份導讀文件；H5 原始證據不變。GX 的實驗位於另一個尚未合併的 Draft PR #36，應以固定 commit 的跨分支連結閱讀，不可當成 PR #21 已包含的執行內容。**
+> **版本基準與更新**：原稿 2026-10-26，**2026-10-27 更新至 #20 全線研究整合（O1/GX/S1/S2）**；研究主線由 PR #21／#28／#29／#36 整合，原始實驗 source SHA 見各節；[PR #21](https://github.com/kuo1234/time-series-research-discovery/pull/21)、[Issue #20](https://github.com/kuo1234/time-series-research-discovery/issues/20)。**GX 由獨立 PR #36 產生，S1/S2 由 PR #28/#29 產生；以下以不可變 commit 連結區分不同實驗來源。研究仍在持續；各單次實驗完成或 gate STOP 不代表整個題目終止。**
 >
 > **H5 歷史狀態**：Phase R 基準重現 PASS；G1「全面使用 w28」於 Yahoo A3 改善，但 NAB Art/AdEx guardrail FAIL；H4 局部重疊聚合改善、整體方法 screen FAIL；H5 技術數值修復完成，但 Recovery 試驗依預先註冊的 label-free 條件停於 **<code>H5_NO_INCREMENT</code>**。H5 的 AP／F1／FP、相對 23 arms 品質、方法新穎性與跨資料集改善 **NOT_ASSESSED**。**請勿把 H5_NO_INCREMENT 寫成實測模型 F1 降低。**
 
 ## 目前研究位置速覽（請外部 Reviewer 先讀）
 
-**2026-10-27 現況不是「H5 現在還在調參」，而是兩條明確分開的研究／證據線：**
+**2026-10-27 現況是多個已完成實驗支撐的持續研究：H5 方法測試、S1/S2 決策檢查、GX 表示/參考庫幾何測試須各自辨識，後續新方法尚待驗證。**
 
 | 線別 | 研究對象與執行方式 | 最強的實測結論 | 不可宣稱 |
 |---|---|---|---|
-| **O1/H5（歷史、終止）** | w240 coarse → 有預算的 w28 fine requery；固定 M12；原始 ViT4TS scoring + H5 8+2 gate | H5 Recovery 400 paid cached-score calls、parity PASS；1 verification action、0 verified pair；`H5_NO_INCREMENT` before labels | H5 改善 F1/FP，或 H5 已經測得 F1 降低 |
+| **O1/H5（特定 Pilot 已完成）** | w240 coarse → 有預算的 w28 fine requery；固定 M12；原始 ViT4TS scoring + H5 8+2 gate | H5 Recovery 400 paid cached-score calls、parity PASS；1 verification action、0 verified pair；`H5_NO_INCREMENT` before labels | H5 改善 F1/FP，或 H5 已經測得 F1 降低 |
 | **GX P0–P1（工程完成）** | 固定28個原始值，FULL240 / PAD28 / PARTIAL120，校正 pixel↔raw-time mapping | 54 CPU geometry tests（後續整體套件 122 passed／1 skipped）；保留未觀測時間點 | PAD 是更正確或更好的異常表示 |
-| **GX P2（真實探索 Pilot 完成；已停止）** | 同一凍結 CLIP ViT、3 序列、每條4個 query，三種 Query × 三種 M12 渲染；另有位置、反轉、合成 context controls | **198 真實 image forwards、144 Query–Memory pairs、288 native scoring paths、144/144 Source/Adapter parity、最大差異0**；影像渲染／Reference 表示對分數和部分排名有可見影響 | PAD 提升 AP/F1、改動來源只有 X 軸、或可以拆出唯一的「shape% vs rendering%」 |
+| **GX P2（真實探索 Pilot 已完成）** | 同一凍結 CLIP ViT、3 序列、每條4個 query，三種 Query × 三種 M12 渲染；另有位置、反轉、合成 context controls | **198 真實 image forwards、144 Query–Memory pairs、288 native scoring paths、144/144 Source/Adapter parity、最大差異0**；影像渲染／Reference 表示對分數和部分排名有可見影響 | PAD 提升 AP/F1、改動來源只有 X 軸、或可以拆出唯一的「shape% vs rendering%」 |
 
 **GX 的最重要反例：** A3 TS4 相對 FULL/FULL，在共同原時間點的四個 Query 中位 MAD 從 PAD-query/FULL-memory 的 **0.11304** 變為 PAD-query/PAD-memory 的 **0.01142**；但 PAD/PAD 的四 Query Spearman 仍 **0**，Top-2 Jaccard 仍 **1/3**。**同一渲染的 Memory 可以讓分數更接近原基準，卻不保證「哪個窗口比較異常」的排序被保留。** 詳 §15–§16。
 
@@ -82,7 +82,7 @@ Raw univariate time series
 
 **資料界線**：G1 80-series 確認集與 H5 五條重複探索的 A3 pilot 不是同一種證據等級。H5 五序列反覆出現在 H3/H4/H5 設計與故障分析；任何後續改良都不可將其當成新的 held-out confirmation。A4、NAB Art/AdEx、未讀資料上的 **H5 方法確認仍 NOT_ASSESSED**。
 
-## 3. 歷史 H5 Recovery 完整資料流（已終止；不是目前實驗入口）
+## 3. H5 Recovery 完整資料流（特定實驗已完成；研究線繼續）
 
 ~~~text
 Input: single full univariate series x[0:T], offline (NOT streaming)
@@ -592,7 +592,27 @@ Pilot 執行的 **source commit 是 `4736165a067e1068ef645416561e62fccb17c873`**
 | `GX_PILOT_CLOSED` | 第一次成功、零重試；無重新跑 H5/GX 的授權，PR #36 保持 Draft |
 | `IMAGE_AD_TRANSFER_HYPOTHESIS` | **尚未**執行原生影像異常資料／PatchCore/AnomalyDINO baseline；無跨領域效能、novelty 或方法增量主張 |
 
-**下一階段建議是外部多方方法學查核與影像 AD 先例審查，而不是補 H5/H5 GX GPU 運算。** 可以轉向 image anomaly detection，但要有不被基本 resize/matched memory/coreset/TTA 吃掉的*具體且可否證的新機制*；GX 的價值是指出要查什麼，不是先證明任何新方法有效。所有原始 source codes、evidence/seal/claims 及 GX pilot outputs 均保持不變。這份文件只是跨分支的獨立技術導讀，不改變任何歷史結果。
+**下一階段開放外部方法學查核、獨立新假說與 Image AD 先例審查，而不是在成功的 GX Pilot 上重跑同一設定。** 可以轉向 image anomaly detection，但要有不被基本 resize/matched memory/coreset/TTA 吃掉的*具體且可否證的新機制*；GX 的價值是指出要查什麼，不是先證明任何新方法有效。所有原始 source codes、evidence/seal/claims 及 GX pilot outputs 均保持不變。這份文件只是跨分支的獨立技術導讀，不改變任何歷史結果。
+
+
+## 20. Issue #20 分支整合：S1/S2 的決策層證據與研究開放問題
+
+**目的**：本節補足 O1 主報告原本只有 Phase R/G1/G2/H3/H4/H5/GX、沒有收進 stacked PR #28、#29 的缺口。這些是同一研究 umbrella 下的**不同子問題**，不可把其單次 STOP 當成整個研究的 NO-GO。
+
+| 子題／程式結果 | 不變的實測結論 | 類比影像異常偵測時的可遷移問題 | 絕不能外推 |
+|---|---|---|---|
+| [S1 / PR #28](https://github.com/kuo1234/time-series-research-discovery/blob/513af295017a0c7a8396e8c672bc9c34fe9d76cb/research/vlm4ts_o1_temporal_scale/s1_score_to_alert/S1_RESULT.md) | 在已測 3 個候選 operator 中，`CON+E16`、`REP+SCAN`、`CON+SCAN` 均未滿足原先 gate；固定 A3 pilot20 α=.01 下 naive `REP+E7` 優於它們，但 NAB FP 增加。歷史判定 `S1_NO_NOVEL_METHOD` 僅針對當時的 score-to-alert operators。 | 是否能讓 score aggregation / alert admission 在幾何 shift 下保有排名與可靠度，而非僅降低平均分數差？ | `REP+E7` 在所有序列或所有 α 都最好；CF full-memory 結果等於真實同成本部署。 |
+| [S2 / PR #29](https://github.com/kuo1234/time-series-research-discovery/blob/fc435faa8ffcdb79eb47daff5d678eed2efbbc7c/research/vlm4ts_o1_temporal_scale/s2_candidate_discriminability/S2_REVIEW_AMENDMENT.md) | 五個事先定義的 label-blind median selection rules 沒有同時在 A3、NAB 勝過 random≥0.02；歷史判定 `S2_NOT_IDENTIFIABLE_STOP` 的**唯一有效理由是所測五規則失敗**。審查修正後 NAB **EXACT_POOLED_ORACLE +0.080**（Art0、AdEx+0.112），否定「NAB 不存在改善空間」。 | 能否找到可提前量測、與正常參考穩健性相關的 reliability signal，而不只是事後使用 oracle/已看過 Fine 的證據？ | 不是「所有選擇性細看方法不可能」，也不是已找到部署可用的候選選擇器。 |
+
+### 20.1 特別需要外部複核的 S2 更正
+
+- [S2_RESULT](https://github.com/kuo1234/time-series-research-discovery/blob/fc435faa8ffcdb79eb47daff5d678eed2efbbc7c/research/vlm4ts_o1_temporal_scale/s2_candidate_discriminability/S2_RESULT.md) 原先 `ORACLE_F1` 是每序列選最優再 pooled 的 heuristic，**不是**最優 pooled F1 的上界；以 [S2_REVIEW_AMENDMENT](https://github.com/kuo1234/time-series-research-discovery/blob/fc435faa8ffcdb79eb47daff5d678eed2efbbc7c/research/vlm4ts_o1_temporal_scale/s2_candidate_discriminability/S2_REVIEW_AMENDMENT.md) 為正式更正。A3-CF 精確 +0.095、NAB 精確 +0.080、A3 真實 sparse 五條 +0.243，皆為**使用 labels 的 oracle 上界／探索性**，不是方法可達保證。
+- `agree` 在 A3 的置換 p 值由 0.0385 更正為 **0.074**；`φ_F1 > 0` 可以同時增加 FP；Shapley 是平均邊際效果，非部署時「單獨細看」的真實因果收益。
+- NAB 的 Art/AdEx 行為不一致；只對未使用資料、公平持有相同 reference/cost、預先聲明的識別機制才可提 quality claims。
+
+### 20.2 下一階段是開放的研究題庫，不是自動執行授權
+
+外部審查可沿**兩條互補主線**提出更精確的設計：(A) 原 ViT4TS 上的變窗/記憶/警報機制，針對已知 G1/NAB 與 H4/H5/S1/S2 失敗條件建立反例；(B) **原生 Image AD**（非線圖）中的 transform × normal-reference consistency、Patch/ROI 位置敏感、少樣本 normal coverage 和 score-ranking reliability。兩者都可以包含 frozen 或小規模可訓練模組，但須針對明確的 failure mode 與已有 baseline（如 PatchCore/WinCLIP/AnomalyDINO）比較。**不要求打贏所有 SOTA，只要求對所選方法有可信、可重現、超越最簡 baseline 的改善。** 不能將「把既有 reference 同步 render」單獨當新穎性，也不能用目前 GX 的 label-free 對照宣稱 Image AD 品質增益。
 
 
 ---
