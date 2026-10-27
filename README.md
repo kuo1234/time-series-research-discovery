@@ -1,4 +1,18 @@
-# Time-Series Research Discovery：碩士論文選題（第一輪）
+# Time-Series Research Discovery — 持續研究總覽
+
+> **更新：2026-10-27 · ACTIVE RESEARCH**。本 Repository 不是已結束的論文題目歸檔；已整合 O1–GX 的重現、實驗程式、負結果及後續可驗證假說。**特定方案的 STOP／REFRAME 不等於整個時序異常偵測或影像異常偵測研究方向終止**。保存歷史證據是為了讓下一個假說更可信，而不是限制進一步研究。
+>
+> **Issue #20：ViT4TS／VLM4TS 持續研究主線** → [O1 研究 README](research/vlm4ts_o1_temporal_scale/README.md) ／ [完整研究技術手冊](research/vlm4ts_o1_temporal_scale/O1_TECHNICAL_REVIEW_2026-10-26.md) ／ [Issue #20](https://github.com/kuo1234/time-series-research-discovery/issues/20)。已將相依 PR **#21（Phase R/G1–G2/H3–H5）、#28（S1）、#29（S2）、#36（GX）** 全數合併至 `main`。GX 技術與資料索引：[GX 幾何研究目錄](research/vlm4ts_o1_temporal_scale/gx_geometry/README.md) ／ [3×3 Query×Memory 真實結果](research/vlm4ts_o1_temporal_scale/gx_geometry/GX_P2_MATCHED_MEMORY_SUMMARY.md)。
+>
+> **目前最明確的研究問題**：frozen vision anomaly scoring 的正常參考庫（Normal Memory）及輸入幾何不一致時，分數／排序不穩定；跨資料集的固定時間窗口效益差異；能否設計比普通 matched preprocessing／normal coreset／transform augmentation 更有效的新機制。**Image Anomaly Detection 轉移是開放研究假說，尚無工業影像資料上的改善結果**。
+>
+> **已完成不等於已成功的具體例子**：G1 A3 的 w28 AUPRC +0.2451、NAB Art −0.0984／AdEx −0.1633；H5 特定重查政策 `H5_NO_INCREMENT (PRELABEL)`；GX 198 真實 image forwards、144 scorer pairs、source parity0，僅支持 rendering/reference score sensitivity，**未使用 GT 判斷 AP/F1**。所有原試驗的 SHA、程式、claim 和決策仍保持可追溯。
+>
+> 其他研究軸與更早版本請見 [研究狀態索引](research/RESEARCH_STATUS_2026-10-24.md) 與下方各輪歷史提案；它們不限制之後改善單一既有方法、選擇不同 Backbone 或轉向原生圖像 AD 的可能性。
+
+---
+
+## 先前研究輪次（歷史快照）
 
 > **目前狀態（2026-10-24）：研究探索紀錄已整合至 main。** 下方「第一輪」與 Round 2/3 的候選排名及「沒有執行實驗」敘述僅代表當時的歷史快照，**已非整個 Repository 的現況**。已完成多項 CPU/GPU 小型驗證，亦保留不成立、協定無效、執行阻擋與 STOP 的完整紀錄；Merge **不是研究通過**。詳見 [最新研究狀態與 PR/Issue 歸檔索引](research/RESEARCH_STATUS_2026-10-24.md)。
 >
