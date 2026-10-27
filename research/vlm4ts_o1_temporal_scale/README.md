@@ -1,12 +1,12 @@
-# ViT4TS／VLM4TS 視覺式異常偵測：持續研究總覽
+# ViT4TS／VLM4TS 視覺式異常偵測 — 目前優先研究主線
 
-> **研究現況（2026-10-27）：ACTIVE RESEARCH / RESULTS RETAINED**。本目錄涵蓋 [Issue #20](https://github.com/kuo1234/time-series-research-discovery/issues/20) 的 O1 主線（Phase R、G1、G2、S1/S2、H3/H4/H5）及獨立的 [GX Issue #35](https://github.com/kuo1234/time-series-research-discovery/issues/35)／[PR #36](https://github.com/kuo1234/time-series-research-discovery/pull/36)。**某個已執行 Pilot 的 STOP／REFRAME 是該特定方法及資料條件的結論，不代表此研究領域、研究問題或下一個方法假說已結束。** 過去各實驗的原始報告、來源 SHA、授權邊界和負結果一律保留，不追認成正結果。
+> **主線定位（2026-10-27）：CURRENT PRIMARY RESEARCH / ACTIVE**。目前此路線是整個 Repository 的優先研究對象，並非定稿的論文題目；技術問題包含 temporal scale、normal-reference reliability、rendering/patch geometry、score-to-alarm stability，及有條件的 native image AD 轉移。先前整合進 `main` 的各 PR 均已 Merge，研究會在新分支繼續。本目錄涵蓋 [Issue #20](https://github.com/kuo1234/time-series-research-discovery/issues/20) 的 O1 主線（Phase R、G1、G2、S1/S2、H3/H4/H5）及獨立的 [GX Issue #35](https://github.com/kuo1234/time-series-research-discovery/issues/35)／[PR #36](https://github.com/kuo1234/time-series-research-discovery/pull/36)。**某個已執行 Pilot 的 STOP／REFRAME 是該特定方法及資料條件的結論，不代表此研究領域、研究問題或下一個方法假說已結束。** 過去各實驗的原始報告、來源 SHA、授權邊界和負結果一律保留，不追認成正結果。
 >
 > **已完成實驗的證據**：Phase R 重現 paper-era ViT4TS；G1 在 A3 短窗排序改善但 NAB Art/AdEx 退步；G2/H4/H5 探索記憶成本、局部覆蓋、重查與決策，**H5 特定 8+2 Pilot 為 `H5_NO_INCREMENT`（prelabel）**。GX P2 使用 **198 真實 ViT image forwards／144 Query–M12 評分配對／288 Source–Adapter parity calls**，在三個 exploratory series 上觀察 rendering × reference 的分數／排序敏感性；**PAD/PAD 可降低與 FULL/FULL 的 score-scale 差異，不能保證 ranking，也尚未證明 AP/F1 改善**。
 >
 > **目前開放研究方向**：Query／normal-reference 幾何一致性以外的可靠度機制、不同 Patch/ROI 對應與位置敏感性、異常分數 vs 實際檢出品質、以及向 **原生工業 Image Anomaly Detection** 的可否證遷移（PatchCore／WinCLIP／AnomalyDINO 等強基線）。**允許新設計甚至換 Backbone，但不得把舊 GX 描述性結果當成新方法的性能證明**；應由新假說與同成本 baseline、未使用資料決定。
 >
-> **外部複審主入口**：[O1_TECHNICAL_REVIEW_2026-10-26.md](O1_TECHNICAL_REVIEW_2026-10-26.md)（已更新至2026-10-27，含 GX 固定 SHA 和 Image AD 對應）；[GX 3×3 result@ae516ff](https://github.com/kuo1234/time-series-research-discovery/blob/ae516ffd466cd65a36a03f63cec55ed20569c5a3/research/vlm4ts_o1_temporal_scale/gx_geometry/GX_P2_MATCHED_MEMORY_SUMMARY.md)；[Issue #20 研究追蹤](https://github.com/kuo1234/time-series-research-discovery/issues/20)。下方 2026-10-24/25 狀態段落僅代表**當時的實驗快照**，不能用來判斷目前是否仍需授權當時已完成的執行。
+> **主線入口／外部複審**：[O1_TECHNICAL_REVIEW_2026-10-26.md](O1_TECHNICAL_REVIEW_2026-10-26.md)（已更新至2026-10-27，含 GX 固定 SHA 和 Image AD 對應）；[GX 3×3 result@ae516ff](https://github.com/kuo1234/time-series-research-discovery/blob/ae516ffd466cd65a36a03f63cec55ed20569c5a3/research/vlm4ts_o1_temporal_scale/gx_geometry/GX_P2_MATCHED_MEMORY_SUMMARY.md)；[Issue #20 研究追蹤](https://github.com/kuo1234/time-series-research-discovery/issues/20)。下方 2026-10-24/25 狀態段落僅代表**當時的實驗快照**，不能用來判斷目前是否仍需授權當時已完成的執行。
 
 ---
 
