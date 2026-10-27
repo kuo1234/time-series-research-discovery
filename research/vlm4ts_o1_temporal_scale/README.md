@@ -1,3 +1,17 @@
+# ViT4TS／VLM4TS 視覺式異常偵測：持續研究總覽
+
+> **研究現況（2026-10-27）：ACTIVE RESEARCH / RESULTS RETAINED**。本目錄涵蓋 [Issue #20](https://github.com/kuo1234/time-series-research-discovery/issues/20) 的 O1 主線（Phase R、G1、G2、S1/S2、H3/H4/H5）及獨立的 [GX Issue #35](https://github.com/kuo1234/time-series-research-discovery/issues/35)／[PR #36](https://github.com/kuo1234/time-series-research-discovery/pull/36)。**某個已執行 Pilot 的 STOP／REFRAME 是該特定方法及資料條件的結論，不代表此研究領域、研究問題或下一個方法假說已結束。** 過去各實驗的原始報告、來源 SHA、授權邊界和負結果一律保留，不追認成正結果。
+>
+> **已完成實驗的證據**：Phase R 重現 paper-era ViT4TS；G1 在 A3 短窗排序改善但 NAB Art/AdEx 退步；G2/H4/H5 探索記憶成本、局部覆蓋、重查與決策，**H5 特定 8+2 Pilot 為 `H5_NO_INCREMENT`（prelabel）**。GX P2 使用 **198 真實 ViT image forwards／144 Query–M12 評分配對／288 Source–Adapter parity calls**，在三個 exploratory series 上觀察 rendering × reference 的分數／排序敏感性；**PAD/PAD 可降低與 FULL/FULL 的 score-scale 差異，不能保證 ranking，也尚未證明 AP/F1 改善**。
+>
+> **目前開放研究方向**：Query／normal-reference 幾何一致性以外的可靠度機制、不同 Patch/ROI 對應與位置敏感性、異常分數 vs 實際檢出品質、以及向 **原生工業 Image Anomaly Detection** 的可否證遷移（PatchCore／WinCLIP／AnomalyDINO 等強基線）。**允許新設計甚至換 Backbone，但不得把舊 GX 描述性結果當成新方法的性能證明**；應由新假說與同成本 baseline、未使用資料決定。
+>
+> **外部複審主入口**：[O1_TECHNICAL_REVIEW_2026-10-26.md](O1_TECHNICAL_REVIEW_2026-10-26.md)（已更新至2026-10-27，含 GX 固定 SHA 和 Image AD 對應）；[GX 3×3 result@ae516ff](https://github.com/kuo1234/time-series-research-discovery/blob/ae516ffd466cd65a36a03f63cec55ed20569c5a3/research/vlm4ts_o1_temporal_scale/gx_geometry/GX_P2_MATCHED_MEMORY_SUMMARY.md)；[Issue #20 研究追蹤](https://github.com/kuo1234/time-series-research-discovery/issues/20)。下方 2026-10-24/25 狀態段落僅代表**當時的實驗快照**，不能用來判斷目前是否仍需授權當時已完成的執行。
+
+---
+
+## 既有研究與審查歷程（歷史原文保留以供稽核）
+
 # VLM4TS 可優化點審查：避開 MLLM4TS 重疊的單一機制候選
 
 > **2026-10-25 H4 第二次 CPU pilot（最新）**：依 owner 新授權，封存 `9212fc9` 在 kuo 完成五條 A3（13.33s、零新編碼）。主 fine-U AP 的 MEAN−OWNER=+0.055355（4/5 正、去 TS5 +0.066416），但方法 alert screen FAIL，P5 比 S10 少觀測10/48事件。判定為機制訊號／低新穎性，不能稱 O1 方法成功。見 [完整結果](h4/H4_CPU_ATTEMPT2_RESULT.md)。兩次 claim 與首次失敗證據皆保留；NAB/A4/confirm NOT_ASSESSED。
