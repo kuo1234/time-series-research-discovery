@@ -1,0 +1,7 @@
+{
+  "receipt_sha256": "125042c3cfcd2d036dc0f045b6a2b229ff62c04aadc98b2126814247619db42a",
+  "receipt_bytes": 6816,
+  "remote_path": "/tmp/gx_no_gt_provenance_acfe471_result.json",
+  "audit_code_sha256": "f7ca1473d0d40229e4ddad50206f50ea0237af5a92b3a5af6be60aac8b8592a2",
+  "verification": "Local receipt/code SHA256 match remote; no subject data transferred"
+}

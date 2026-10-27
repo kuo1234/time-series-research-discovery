@@ -1,0 +1,18 @@
+{
+  "blockers": [
+    "UNVERIFIED:A3Benchmark-TS2:lawful_basis",
+    "UNVERIFIED:A3Benchmark-TS4:lawful_basis",
+    "UNVERIFIED:art_daily_flatmiddle:lawful_basis"
+  ],
+  "claim_created": false,
+  "grant_created": false,
+  "image_attempt_cap": 198,
+  "matrix_sha256": "22128e05ca0679fd006311ac81c4a90773ed64536467c04b73bde17508808395",
+  "model_execution_authorized": false,
+  "model_forwards": 0,
+  "native_path_call_cap_including_parity": 288,
+  "schema": "o1-gx-readiness-report-v1",
+  "scoring_attempt_cap": 144,
+  "status": "BLOCKED_PROVENANCE",
+  "underlying_private_bytes_verified": false
+}
