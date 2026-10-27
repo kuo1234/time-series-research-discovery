@@ -42,16 +42,14 @@ def execute(grant_path):
     try:
         out.mkdir()
     except BaseException as exc:
-        # Claim is already permanent; preserve a setup failure even if no output
-        # directory can be created. Never erase or reset it to permit a retry.
-        atomic_json(safety.CLAIM,{'status':'SETUP_FAILED','authorization_id':permit.authorization_id,
-            'git_sha':permit.head,'retry_allowed':False,'error_type':type(exc).__name__})
+        safety.record_setup_failure(safety.CLAIM,grant,permit.head,exc)
         raise
     ledger=Ledger(plan.build_matrix(),save=lambda x:atomic_json(out/'ledger.json',x));ledger.deadline=started+900
     stage='exact_private_byte_admission'
     def terminated(_signum,_frame):raise TimeoutError('external watchdog TERM; terminal STOP')
     previous=signal.signal(signal.SIGTERM,terminated)
     try:
+        atomic_json(out/'cpu_format_admission.json',permit.cpu_admission)
         metadata=json.loads((safety.GX/'evidence/CURRENT_AUDITED_METADATA.json').read_text())
         source=safety.SOURCE
         transform=safety.audit.transform_identity(source)
@@ -60,14 +58,6 @@ def execute(grant_path):
         series=safety.load_verified_series(source,metadata)
         checkpoint=Path('/home/p76141495/.cache/huggingface/hub')/safety.audit.CHECKPOINT_SUFFIX
         safety.verify_checkpoint(metadata,checkpoint)
-        # Static transform/source proof is pinned; live CPU Torch conversion is
-        # checked below before actual weight construction and any image forward.
-        stage='checkpoint_free_target_format_admission'
-        import torch
-        from torchvision.transforms import ToTensor
-        if str(torch.__version__)!='2.13.0+cu130' or str(torch.version.cuda)!='13.0':raise RuntimeBlocked('target Torch/CUDA build identity differs')
-        proof=safety.checkpoint_free_source_admission(source,torch,ToTensor())
-        atomic_json(out/'cpu_format_admission.json',proof)
         ledger.check();stage='model_factory'
         backend=RealBackend(permit,source,checkpoint);backend.execution_admitted=True
         ledger.check();stage='fixed_matrix_scoring'
