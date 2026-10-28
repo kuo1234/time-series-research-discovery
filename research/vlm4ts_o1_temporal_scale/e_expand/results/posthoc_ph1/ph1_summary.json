@@ -1,0 +1,589 @@
+{
+ "mode": "POST_HOC_EXPLORATORY PH1 (S240 smoothing-matched baselines)",
+ "P_macro_VUS": {
+  "VUS|DIFF_S240": 0.2935,
+  "VUS|ROLLMAD_S240": 0.2369,
+  "VUS|STL_S240": 0.2786,
+  "VUS|MP_S240": 0.3203,
+  "VUS|POLY_S240": 0.339,
+  "VUS|SubPCA_S240": 0.2338,
+  "VUS|IForest_S240": 0.2151,
+  "VUS|ARIMA_S240": 0.2761,
+  "VUS|CHRONOS_S240": 0.3392,
+  "VUS|TIMESFM_S240": 0.3167,
+  "VUS|FIXED": 0.6656
+ },
+ "P_macro_AP": {
+  "AP|DIFF_S240": 0.169,
+  "AP|ROLLMAD_S240": 0.1423,
+  "AP|STL_S240": 0.1731,
+  "AP|MP_S240": 0.1745,
+  "AP|POLY_S240": 0.2328,
+  "AP|SubPCA_S240": 0.1944,
+  "AP|IForest_S240": 0.1918,
+  "AP|ARIMA_S240": 0.1683,
+  "AP|CHRONOS_S240": 0.1945,
+  "AP|TIMESFM_S240": 0.2009,
+  "AP|FIXED": 0.3736
+ },
+ "X_macro_VUS": {
+  "VUS|DIFF_S240": 0.2771,
+  "VUS|ROLLMAD_S240": 0.2514,
+  "VUS|STL_S240": 0.3146,
+  "VUS|MP_S240": 0.3145,
+  "VUS|POLY_S240": 0.2613,
+  "VUS|SubPCA_S240": 0.3199,
+  "VUS|IForest_S240": 0.259,
+  "VUS|ARIMA_S240": 0.2653,
+  "VUS|CHRONOS_S240": 0.3028,
+  "VUS|TIMESFM_S240": 0.3154,
+  "VUS|FIXED": 0.4591
+ },
+ "X_macro_AP": {
+  "AP|DIFF_S240": 0.2233,
+  "AP|ROLLMAD_S240": 0.2112,
+  "AP|STL_S240": 0.244,
+  "AP|MP_S240": 0.2559,
+  "AP|POLY_S240": 0.2044,
+  "AP|SubPCA_S240": 0.2941,
+  "AP|IForest_S240": 0.228,
+  "AP|ARIMA_S240": 0.2131,
+  "AP|CHRONOS_S240": 0.2259,
+  "AP|TIMESFM_S240": 0.2265,
+  "AP|FIXED": 0.422
+ },
+ "X_tests": [
+  {
+   "stratum": "ALL",
+   "baseline": "DIFF_S240",
+   "macro": 0.1819,
+   "ci95": [
+    0.0457,
+    0.3837
+   ],
+   "p_one_sided": 0.0074962518740629685,
+   "n": 188,
+   "families": 12,
+   "holm_reject": false
+  },
+  {
+   "stratum": "ALL",
+   "baseline": "ROLLMAD_S240",
+   "macro": 0.2077,
+   "ci95": [
+    0.0728,
+    0.3929
+   ],
+   "p_one_sided": 0.005497251374312844,
+   "n": 188,
+   "families": 12,
+   "holm_reject": false
+  },
+  {
+   "stratum": "ALL",
+   "baseline": "STL_S240",
+   "macro": 0.1445,
+   "ci95": [
+    -0.0148,
+    0.3862
+   ],
+   "p_one_sided": 0.04447776111944028,
+   "n": 188,
+   "families": 12,
+   "holm_reject": false
+  },
+  {
+   "stratum": "ALL",
+   "baseline": "MP_S240",
+   "macro": 0.1445,
+   "ci95": [
+    -0.1102,
+    0.4642
+   ],
+   "p_one_sided": 0.15942028985507245,
+   "n": 188,
+   "families": 12,
+   "holm_reject": false
+  },
+  {
+   "stratum": "ALL",
+   "baseline": "POLY_S240",
+   "macro": 0.1978,
+   "ci95": [
+    0.0858,
+    0.3678
+   ],
+   "p_one_sided": 0.0004997501249375312,
+   "n": 188,
+   "families": 12,
+   "holm_reject": true
+  },
+  {
+   "stratum": "ALL",
+   "baseline": "SubPCA_S240",
+   "macro": 0.1391,
+   "ci95": [
+    -0.0934,
+    0.3696
+   ],
+   "p_one_sided": 0.111944027986007,
+   "n": 188,
+   "families": 12,
+   "holm_reject": false
+  },
+  {
+   "stratum": "ALL",
+   "baseline": "IForest_S240",
+   "macro": 0.2,
+   "ci95": [
+    0.0008,
+    0.4056
+   ],
+   "p_one_sided": 0.02448775612193903,
+   "n": 188,
+   "families": 12,
+   "holm_reject": false
+  },
+  {
+   "stratum": "ALL",
+   "baseline": "ARIMA_S240",
+   "macro": 0.1938,
+   "ci95": [
+    0.0566,
+    0.3887
+   ],
+   "p_one_sided": 0.0069965017491254375,
+   "n": 188,
+   "families": 12,
+   "holm_reject": false
+  },
+  {
+   "stratum": "ALL",
+   "baseline": "CHRONOS_S240",
+   "macro": 0.1562,
+   "ci95": [
+    0.0294,
+    0.3555
+   ],
+   "p_one_sided": 0.0074962518740629685,
+   "n": 188,
+   "families": 12,
+   "holm_reject": false
+  },
+  {
+   "stratum": "ALL",
+   "baseline": "TIMESFM_S240",
+   "macro": 0.1437,
+   "ci95": [
+    0.0154,
+    0.3505
+   ],
+   "p_one_sided": 0.008995502248875561,
+   "n": 188,
+   "families": 12,
+   "holm_reject": false
+  },
+  {
+   "stratum": "SHORT",
+   "baseline": "DIFF_S240",
+   "macro": 0.2673,
+   "ci95": [
+    0.043,
+    0.4798
+   ],
+   "p_one_sided": 0.0004997501249375312,
+   "n": 40,
+   "families": 4,
+   "holm_reject": true
+  },
+  {
+   "stratum": "SHORT",
+   "baseline": "ROLLMAD_S240",
+   "macro": 0.3053,
+   "ci95": [
+    0.0617,
+    0.5226
+   ],
+   "p_one_sided": 0.004997501249375313,
+   "n": 40,
+   "families": 4,
+   "holm_reject": false
+  },
+  {
+   "stratum": "SHORT",
+   "baseline": "STL_S240",
+   "macro": 0.2497,
+   "ci95": [
+    -0.006,
+    0.5323
+   ],
+   "p_one_sided": 0.07096451774112944,
+   "n": 40,
+   "families": 4,
+   "holm_reject": false
+  },
+  {
+   "stratum": "SHORT",
+   "baseline": "MP_S240",
+   "macro": 0.1978,
+   "ci95": [
+    -0.1371,
+    0.5679
+   ],
+   "p_one_sided": 0.29735132433783107,
+   "n": 40,
+   "families": 4,
+   "holm_reject": false
+  },
+  {
+   "stratum": "SHORT",
+   "baseline": "POLY_S240",
+   "macro": 0.3001,
+   "ci95": [
+    0.067,
+    0.5018
+   ],
+   "p_one_sided": 0.0004997501249375312,
+   "n": 40,
+   "families": 4,
+   "holm_reject": true
+  },
+  {
+   "stratum": "SHORT",
+   "baseline": "SubPCA_S240",
+   "macro": 0.3406,
+   "ci95": [
+    0.0668,
+    0.587
+   ],
+   "p_one_sided": 0.0004997501249375312,
+   "n": 40,
+   "families": 4,
+   "holm_reject": true
+  },
+  {
+   "stratum": "SHORT",
+   "baseline": "IForest_S240",
+   "macro": 0.3448,
+   "ci95": [
+    0.067,
+    0.5957
+   ],
+   "p_one_sided": 0.0004997501249375312,
+   "n": 40,
+   "families": 4,
+   "holm_reject": true
+  },
+  {
+   "stratum": "SHORT",
+   "baseline": "ARIMA_S240",
+   "macro": 0.2791,
+   "ci95": [
+    0.0468,
+    0.4972
+   ],
+   "p_one_sided": 0.0004997501249375312,
+   "n": 40,
+   "families": 4,
+   "holm_reject": true
+  },
+  {
+   "stratum": "SHORT",
+   "baseline": "CHRONOS_S240",
+   "macro": 0.2152,
+   "ci95": [
+    0.0123,
+    0.4291
+   ],
+   "p_one_sided": 0.004997501249375313,
+   "n": 40,
+   "families": 4,
+   "holm_reject": false
+  },
+  {
+   "stratum": "SHORT",
+   "baseline": "TIMESFM_S240",
+   "macro": 0.1983,
+   "ci95": [
+    -0.0014,
+    0.4189
+   ],
+   "p_one_sided": 0.06646676661669165,
+   "n": 40,
+   "families": 4,
+   "holm_reject": false
+  },
+  {
+   "stratum": "LONG",
+   "baseline": "DIFF_S240",
+   "macro": 0.1661,
+   "ci95": [
+    -0.0514,
+    0.46
+   ],
+   "p_one_sided": 0.08345827086456771,
+   "n": 110,
+   "families": 7,
+   "holm_reject": false
+  },
+  {
+   "stratum": "LONG",
+   "baseline": "ROLLMAD_S240",
+   "macro": 0.1886,
+   "ci95": [
+    -0.025,
+    0.4727
+   ],
+   "p_one_sided": 0.07196401799100449,
+   "n": 110,
+   "families": 7,
+   "holm_reject": false
+  },
+  {
+   "stratum": "LONG",
+   "baseline": "STL_S240",
+   "macro": 0.0999,
+   "ci95": [
+    -0.0854,
+    0.4528
+   ],
+   "p_one_sided": 0.24087956021989004,
+   "n": 110,
+   "families": 7,
+   "holm_reject": false
+  },
+  {
+   "stratum": "LONG",
+   "baseline": "MP_S240",
+   "macro": 0.0607,
+   "ci95": [
+    -0.23,
+    0.5003
+   ],
+   "p_one_sided": 0.36031984007996004,
+   "n": 110,
+   "families": 7,
+   "holm_reject": false
+  },
+  {
+   "stratum": "LONG",
+   "baseline": "POLY_S240",
+   "macro": 0.1667,
+   "ci95": [
+    0.0677,
+    0.4191
+   ],
+   "p_one_sided": 0.0004997501249375312,
+   "n": 110,
+   "families": 7,
+   "holm_reject": true
+  },
+  {
+   "stratum": "LONG",
+   "baseline": "SubPCA_S240",
+   "macro": 0.014,
+   "ci95": [
+    -0.3287,
+    0.2327
+   ],
+   "p_one_sided": 0.392303848075962,
+   "n": 110,
+   "families": 7,
+   "holm_reject": false
+  },
+  {
+   "stratum": "LONG",
+   "baseline": "IForest_S240",
+   "macro": 0.105,
+   "ci95": [
+    -0.1854,
+    0.3385
+   ],
+   "p_one_sided": 0.17641179410294852,
+   "n": 110,
+   "families": 7,
+   "holm_reject": false
+  },
+  {
+   "stratum": "LONG",
+   "baseline": "ARIMA_S240",
+   "macro": 0.1713,
+   "ci95": [
+    -0.0486,
+    0.4563
+   ],
+   "p_one_sided": 0.08095952023988005,
+   "n": 110,
+   "families": 7,
+   "holm_reject": false
+  },
+  {
+   "stratum": "LONG",
+   "baseline": "CHRONOS_S240",
+   "macro": 0.1412,
+   "ci95": [
+    -0.0398,
+    0.444
+   ],
+   "p_one_sided": 0.09495252373813093,
+   "n": 110,
+   "families": 7,
+   "holm_reject": false
+  },
+  {
+   "stratum": "LONG",
+   "baseline": "TIMESFM_S240",
+   "macro": 0.1293,
+   "ci95": [
+    -0.0414,
+    0.4387
+   ],
+   "p_one_sided": 0.11894052973513243,
+   "n": 110,
+   "families": 7,
+   "holm_reject": false
+  },
+  {
+   "stratum": "MIXED",
+   "baseline": "DIFF_S240",
+   "macro": 0.1823,
+   "ci95": [
+    -0.0284,
+    0.3499
+   ],
+   "p_one_sided": 0.08845577211394302,
+   "n": 31,
+   "families": 5,
+   "holm_reject": false
+  },
+  {
+   "stratum": "MIXED",
+   "baseline": "ROLLMAD_S240",
+   "macro": 0.1763,
+   "ci95": [
+    -0.0076,
+    0.322
+   ],
+   "p_one_sided": 0.07596201899050475,
+   "n": 31,
+   "families": 5,
+   "holm_reject": false
+  },
+  {
+   "stratum": "MIXED",
+   "baseline": "STL_S240",
+   "macro": 0.1808,
+   "ci95": [
+    0.0054,
+    0.3166
+   ],
+   "p_one_sided": 0.017491254372813594,
+   "n": 31,
+   "families": 5,
+   "holm_reject": false
+  },
+  {
+   "stratum": "MIXED",
+   "baseline": "MP_S240",
+   "macro": 0.3915,
+   "ci95": [
+    0.1534,
+    0.5865
+   ],
+   "p_one_sided": 0.004997501249375313,
+   "n": 31,
+   "families": 5,
+   "holm_reject": false
+  },
+  {
+   "stratum": "MIXED",
+   "baseline": "POLY_S240",
+   "macro": 0.2017,
+   "ci95": [
+    0.0387,
+    0.3253
+   ],
+   "p_one_sided": 0.009495252373813094,
+   "n": 31,
+   "families": 5,
+   "holm_reject": false
+  },
+  {
+   "stratum": "MIXED",
+   "baseline": "SubPCA_S240",
+   "macro": 0.3355,
+   "ci95": [
+    0.1136,
+    0.5055
+   ],
+   "p_one_sided": 0.009495252373813094,
+   "n": 31,
+   "families": 5,
+   "holm_reject": false
+  },
+  {
+   "stratum": "MIXED",
+   "baseline": "IForest_S240",
+   "macro": 0.3752,
+   "ci95": [
+    0.1629,
+    0.5355
+   ],
+   "p_one_sided": 0.004997501249375313,
+   "n": 31,
+   "families": 5,
+   "holm_reject": false
+  },
+  {
+   "stratum": "MIXED",
+   "baseline": "ARIMA_S240",
+   "macro": 0.1895,
+   "ci95": [
+    -0.0217,
+    0.3612
+   ],
+   "p_one_sided": 0.08845577211394302,
+   "n": 31,
+   "families": 5,
+   "holm_reject": false
+  },
+  {
+   "stratum": "MIXED",
+   "baseline": "CHRONOS_S240",
+   "macro": 0.1618,
+   "ci95": [
+    -0.0149,
+    0.3151
+   ],
+   "p_one_sided": 0.08845577211394302,
+   "n": 31,
+   "families": 5,
+   "holm_reject": false
+  },
+  {
+   "stratum": "MIXED",
+   "baseline": "TIMESFM_S240",
+   "macro": 0.1601,
+   "ci95": [
+    -0.0179,
+    0.3147
+   ],
+   "p_one_sided": 0.08845577211394302,
+   "n": 31,
+   "families": 5,
+   "holm_reject": false
+  }
+ ],
+ "X_best_S240_baseline": "SubPCA",
+ "X_FIXED_minus_best_S240": {
+  "macro": 0.1391,
+  "ci95": [
+   -0.0934,
+   0.3696
+  ],
+  "p_one_sided": 0.111944027986007,
+  "n": 188,
+  "families": 12
+ },
+ "X_Q1_style_descriptive": "NONE"
+}
