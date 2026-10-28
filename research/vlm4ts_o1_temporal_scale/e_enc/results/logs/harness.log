@@ -1,0 +1,6 @@
+WARNING:root:No pretrained weights loaded for model 'ViT-B-16-plus-240'. Model initialized randomly.
+/home/p76141495/vlm4ts_phase_r/e_enc_scripts/ee_arms.py:55: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  x = torch.from_numpy(np.ascontiguousarray(imgs[i:i + BS])).float().to(DEV)
+A3Benchmark-TS2 {'clip_vs_saved_FIXED_max_abs': 0.0}
+A3Benchmark-TS4 {'clip_vs_saved_FIXED_max_abs': 0.0}
+ARMS DEV HARNESS pass 3.4
