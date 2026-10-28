@@ -1,0 +1,156 @@
+{
+ "note": "PH-DUP post-hoc sensitivity (declared 0a1264b); sealed verdicts unchanged",
+ "n_orig": 84,
+ "n_dedup": 70,
+ "dedup_family_counts": {
+  "SVDB": 18,
+  "Exathlon": 16,
+  "TODS": 13,
+  "LTDB": 8,
+  "NEK": 8,
+  "MITDB": 6,
+  "Daphnet": 1
+ },
+ "C1_orig84": {
+  "series_macro_cluster": {
+   "macro": 0.1397,
+   "ci95": [
+    0.0415,
+    0.2816
+   ],
+   "n": 84,
+   "families": 7,
+   "cluster": true
+  },
+  "equal_family_macro": 0.1581,
+  "series_level": {
+   "macro": 0.1397,
+   "ci95": [
+    0.0788,
+    0.2051
+   ],
+   "n": 84,
+   "families": 7,
+   "cluster": false
+  }
+ },
+ "C1_dedup70": {
+  "series_macro_cluster": {
+   "macro": 0.1797,
+   "ci95": [
+    0.0662,
+    0.2902
+   ],
+   "n": 70,
+   "families": 7,
+   "cluster": true
+  },
+  "equal_family_macro": 0.173,
+  "series_level": {
+   "macro": 0.1797,
+   "ci95": [
+    0.11,
+    0.2524
+   ],
+   "n": 70,
+   "families": 7,
+   "cluster": false
+  }
+ },
+ "C1_dedup70_LOFO": {
+  "Daphnet": 0.1815,
+  "Exathlon": 0.1849,
+  "LTDB": 0.1638,
+  "MITDB": 0.1907,
+  "NEK": 0.1476,
+  "SVDB": 0.1594,
+  "TODS": 0.2313
+ },
+ "C2_orig84": {
+  "series_macro_cluster": {
+   "macro": 0.0119,
+   "ci95": [
+    -0.1041,
+    0.1902
+   ],
+   "n": 84,
+   "families": 7,
+   "cluster": true
+  },
+  "equal_family_macro": 0.0428
+ },
+ "C2_dedup70": {
+  "series_macro_cluster": {
+   "macro": 0.0281,
+   "ci95": [
+    -0.1101,
+    0.1999
+   ],
+   "n": 70,
+   "families": 7,
+   "cluster": true
+  },
+  "equal_family_macro": 0.0439
+ },
+ "C2_dedup70_LOFO": {
+  "Daphnet": 0.0274,
+  "Exathlon": 0.052,
+  "LTDB": 0.0232,
+  "MITDB": 0.0479,
+  "NEK": 0.0028,
+  "SVDB": 0.0919,
+  "TODS": -0.041
+ },
+ "C3_orig84": {
+  "series_macro_cluster": {
+   "macro": -0.028,
+   "ci95": [
+    -0.1493,
+    0.1212
+   ],
+   "n": 84,
+   "families": 7,
+   "cluster": true
+  },
+  "equal_family_macro": -0.0137
+ },
+ "C3_dedup70": {
+  "series_macro_cluster": {
+   "macro": -0.027,
+   "ci95": [
+    -0.1563,
+    0.1328
+   ],
+   "n": 70,
+   "families": 7,
+   "cluster": true
+  },
+  "equal_family_macro": -0.0132
+ },
+ "C3_dedup70_LOFO": {
+  "Daphnet": -0.0284,
+  "Exathlon": -0.0273,
+  "LTDB": -0.0302,
+  "MITDB": -0.0134,
+  "NEK": -0.0274,
+  "SVDB": 0.0386,
+  "TODS": -0.096
+ },
+ "dedup70_macro_VUS": {
+  "FIXED": 0.6231,
+  "RVIT": 0.4491,
+  "PIX": 0.4433,
+  "RAWV": 0.356,
+  "SubPCA": 0.65,
+  "SubPCA_S240": 0.5949,
+  "IForest": 0.5617,
+  "CHRONOS": 0.3378,
+  "TIMESFM": 0.3404
+ },
+ "equal_family_macro_VUS_dedup70": {
+  "FIXED": 0.586,
+  "PIX": 0.413,
+  "SubPCA": 0.5992,
+  "SubPCA_S240": 0.5421
+ }
+}
