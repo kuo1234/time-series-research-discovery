@@ -37,5 +37,5 @@ for G in ("P", "X", "Z"):
         df = pd.read_csv(dd / f"{f}.csv"); x = df["value"].to_numpy(float)
         ts = df["timestamp"].to_numpy() if G == "P" else None
         ev = runs_from(evs.get(f, []), ts)
-        rows.append(dict(group=G, dataset=ds, family=ex_sets.family(ds), series=f"{G}_{f}" if G == "Z" else f, **feats(x, ev)))
+        rows.append(dict(group=G, dataset=ds, family=ex_sets.family(ds), file=f, **feats(x, ev)))
 OUT.mkdir(parents=True, exist_ok=True); pd.DataFrame(rows).to_csv(OUT / "ea1_features.csv", index=False); print("EA1_OK", len(rows))
