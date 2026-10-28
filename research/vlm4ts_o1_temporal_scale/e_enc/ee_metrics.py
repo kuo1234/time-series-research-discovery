@@ -19,6 +19,13 @@ EXP = RUN / "e_expand" / "out"; PH1 = RUN / "e_expand_ph1" / "out"
 ARMS = ["RVIT", "PIX", "RAWV"]; VIT = ["ORIG", "FIXED", "PONLY"]
 NONVIS = ["DIFF", "ROLLMAD", "STL", "MP", "POLY", "SubPCA", "IForest", "ARIMA", "CHRONOS", "TIMESFM"]
 W, S, SEED, NB = 240, 60, 20261029, 2000
+# Amendment 1 (owner-approved, before any Z metric): S240 is computed on Z only for the C2 comparator, i.e. the best
+# S240 baseline on X (same pre-registered selection rule, now evaluated up front from the committed PH1 outputs).
+def _best_s240_from_x():
+    ph = pd.read_csv(RUN / "e_expand_ph1" / "out" / "ph1_per_series.csv")
+    q = ph[(ph.group == "X") & (ph.label_points > 0)]
+    return max(NONVIS, key=lambda b: q[f"VUS|{b}_S240"].mean())
+BEST_S240 = _best_s240_from_x()
 
 def stratum(iv):
     L = [b - a + 1 for a, b in iv]
@@ -47,7 +54,7 @@ def one(args):
             sig[v] = eu.align_anomaly_vector(zv[v], T, W, S, n)
         for d in ("baselines", "baselines_chronos", "baselines_timesfm"):
             zz = np.load(OUT / d / G / f"{f}.npz"); sig.update({k: zz[k] for k in zz.files})
-        for b in NONVIS:
+        for b in [BEST_S240]:   # Amendment 1: only the C2 comparator (was: all NONVIS)
             sig[f"{b}_S240"] = pd.Series(sig[b]).rolling(240, center=True, min_periods=1).mean().to_numpy()
     for m, s in sig.items():
         row[f"AP|{m}"] = float(average_precision_score(lab, s))
@@ -91,7 +98,8 @@ def main():
     comp = max(ARMS, key=lambda a: X[f"VUS|{a}"].mean()); S_["COMP_from_X"] = comp
     S_["X_CLIP_minus_arm"] = {a: cboot(X["VUS|FIXED"] - X[f"VUS|{a}"], X.family) for a in ARMS}
     best_s240 = max(NONVIS, key=lambda b: X[f"VUS|{b}_S240"].mean()); best_raw = max(NONVIS, key=lambda b: X[f"VUS|{b}"].mean())
-    S_["best_S240_from_X"] = best_s240; S_["best_raw_from_X"] = best_raw
+    assert best_s240 == BEST_S240, (best_s240, BEST_S240)
+    S_["best_S240_from_X"] = best_s240; S_["best_raw_from_X"] = best_raw; S_["amendment_1"] = "Z S240 computed for C2 comparator only"
     c1 = cboot(Z["VUS|FIXED"] - Z[f"VUS|{comp}"], Z.family); c1s = cboot(Z["VUS|FIXED"] - Z[f"VUS|{comp}"], Z.family, cluster=False)
     c2 = cboot(Z["VUS|FIXED"] - Z[f"VUS|{best_s240}_S240"], Z.family); c3 = cboot(Z["VUS|FIXED"] - Z[f"VUS|{best_raw}"], Z.family)
     S_["Z_C1"] = {"cluster": c1, "series_level_sensitivity": c1s}; S_["Z_C2"] = c2; S_["Z_C3"] = c3
