@@ -1,0 +1,65 @@
+{
+ "set": "EQUIV",
+ "provenance": {
+  "model_utils_git_blob_run": "1c2468d7da8c4ea33fc9da62b9f8bc4108f153e8",
+  "model_utils_git_blob_co": "1c2468d7da8c4ea33fc9da62b9f8bc4108f153e8",
+  "checkpoint_sha256": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840"
+ },
+ "device": "cuda",
+ "encodes": 461,
+ "wall_s": 18.1,
+ "pass": true,
+ "torch": "2.13.0+cu130",
+ "series": {
+  "YAHOOA1_real_1": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.014290543490763391,
+   "cached_vs_uncached_max_abs": {
+    "ORIG": 0.0,
+    "FIXED": 0.0,
+    "PONLY": 0.0
+   }
+  },
+  "YAHOOA2_synthetic_34": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.016386146867464146,
+   "cached_vs_uncached_max_abs": {
+    "ORIG": 0.0,
+    "FIXED": 0.0,
+    "PONLY": 0.0
+   }
+  },
+  "MSL_C-2": {
+   "dataset": "MSL",
+   "windows": 43,
+   "fixed_vs_orig_max_abs": 0.02225761357020925,
+   "cached_vs_uncached_max_abs": {
+    "ORIG": 0.0,
+    "FIXED": 0.0,
+    "PONLY": 0.0
+   }
+  },
+  "SMAP_G-6": {
+   "dataset": "SMAP",
+   "windows": 189,
+   "fixed_vs_orig_max_abs": 0.016728702816893745,
+   "cached_vs_uncached_max_abs": {
+    "ORIG": 0.0,
+    "FIXED": 0.0,
+    "PONLY": 0.0
+   }
+  },
+  "SMAP_E-13": {
+   "dataset": "SMAP",
+   "windows": 189,
+   "fixed_vs_orig_max_abs": 0.017686556900835898,
+   "cached_vs_uncached_max_abs": {
+    "ORIG": 0.0,
+    "FIXED": 0.0,
+    "PONLY": 0.0
+   }
+  }
+ }
+}

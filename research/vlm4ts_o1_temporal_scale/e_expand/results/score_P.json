@@ -1,0 +1,1250 @@
+{
+ "set": "P",
+ "provenance": {
+  "model_utils_git_blob_run": "1c2468d7da8c4ea33fc9da62b9f8bc4108f153e8",
+  "model_utils_git_blob_co": "1c2468d7da8c4ea33fc9da62b9f8bc4108f153e8",
+  "checkpoint_sha256": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840"
+ },
+ "device": "cuda",
+ "encodes": 14640,
+ "wall_s": 1157.9,
+ "pass": true,
+ "torch": "2.13.0+cu130",
+ "series": {
+  "YAHOOA1_real_1": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.014290543490763391
+  },
+  "YAHOOA1_real_2": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.05971262522230637
+  },
+  "YAHOOA1_real_3": {
+   "dataset": "YAHOOA1",
+   "windows": 21,
+   "fixed_vs_orig_max_abs": 0.012184208286602612
+  },
+  "YAHOOA1_real_4": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.04398174045921785
+  },
+  "YAHOOA1_real_5": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.028308021974308428
+  },
+  "YAHOOA1_real_6": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.005010829909235043
+  },
+  "YAHOOA1_real_7": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.06376300334773718
+  },
+  "YAHOOA1_real_8": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.03481807922234284
+  },
+  "YAHOOA1_real_9": {
+   "dataset": "YAHOOA1",
+   "windows": 21,
+   "fixed_vs_orig_max_abs": 0.0400379566439458
+  },
+  "YAHOOA1_real_10": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.005886338039576389
+  },
+  "YAHOOA1_real_11": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.003419757304081978
+  },
+  "YAHOOA1_real_12": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.009491551122668154
+  },
+  "YAHOOA1_real_13": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.02094863514592256
+  },
+  "YAHOOA1_real_14": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.026309410122452137
+  },
+  "YAHOOA1_real_15": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.021323670591051044
+  },
+  "YAHOOA1_real_16": {
+   "dataset": "YAHOOA1",
+   "windows": 21,
+   "fixed_vs_orig_max_abs": 0.03563074833770492
+  },
+  "YAHOOA1_real_17": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.04485367346179327
+  },
+  "YAHOOA1_real_18": {
+   "dataset": "YAHOOA1",
+   "windows": 21,
+   "fixed_vs_orig_max_abs": 0.011911153967860771
+  },
+  "YAHOOA1_real_19": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.05266569078699866
+  },
+  "YAHOOA1_real_20": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.03380504261958574
+  },
+  "YAHOOA1_real_21": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.017738035716982528
+  },
+  "YAHOOA1_real_22": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.09268367931604266
+  },
+  "YAHOOA1_real_23": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.020676732881442048
+  },
+  "YAHOOA1_real_24": {
+   "dataset": "YAHOOA1",
+   "windows": 21,
+   "fixed_vs_orig_max_abs": 0.01470988716888283
+  },
+  "YAHOOA1_real_25": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.0057569108722926865
+  },
+  "YAHOOA1_real_26": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.014133677366112415
+  },
+  "YAHOOA1_real_27": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.022263378875471335
+  },
+  "YAHOOA1_real_28": {
+   "dataset": "YAHOOA1",
+   "windows": 21,
+   "fixed_vs_orig_max_abs": 0.009939708261702998
+  },
+  "YAHOOA1_real_29": {
+   "dataset": "YAHOOA1",
+   "windows": 21,
+   "fixed_vs_orig_max_abs": 0.018850206816419607
+  },
+  "YAHOOA1_real_30": {
+   "dataset": "YAHOOA1",
+   "windows": 21,
+   "fixed_vs_orig_max_abs": 0.01328934220789503
+  },
+  "YAHOOA1_real_31": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.042006888239418255
+  },
+  "YAHOOA1_real_32": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.03588813386639904
+  },
+  "YAHOOA1_real_33": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.009491551122668154
+  },
+  "YAHOOA1_real_34": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.014129811222182716
+  },
+  "YAHOOA1_real_35": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.006333771186608411
+  },
+  "YAHOOA1_real_36": {
+   "dataset": "YAHOOA1",
+   "windows": 21,
+   "fixed_vs_orig_max_abs": 0.016645172636711683
+  },
+  "YAHOOA1_real_37": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.01458936995718893
+  },
+  "YAHOOA1_real_38": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.029415000616897766
+  },
+  "YAHOOA1_real_39": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.018714835409244998
+  },
+  "YAHOOA1_real_40": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.012168084521609765
+  },
+  "YAHOOA1_real_41": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.03999271287251138
+  },
+  "YAHOOA1_real_42": {
+   "dataset": "YAHOOA1",
+   "windows": 21,
+   "fixed_vs_orig_max_abs": 0.0821233822632966
+  },
+  "YAHOOA1_real_43": {
+   "dataset": "YAHOOA1",
+   "windows": 21,
+   "fixed_vs_orig_max_abs": 0.03112480639601445
+  },
+  "YAHOOA1_real_44": {
+   "dataset": "YAHOOA1",
+   "windows": 21,
+   "fixed_vs_orig_max_abs": 0.01614703417974646
+  },
+  "YAHOOA1_real_45": {
+   "dataset": "YAHOOA1",
+   "windows": 21,
+   "fixed_vs_orig_max_abs": 0.02228272565509745
+  },
+  "YAHOOA1_real_46": {
+   "dataset": "YAHOOA1",
+   "windows": 21,
+   "fixed_vs_orig_max_abs": 0.0112323329685705
+  },
+  "YAHOOA1_real_47": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.0060312960364189636
+  },
+  "YAHOOA1_real_48": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.012223271238079814
+  },
+  "YAHOOA1_real_49": {
+   "dataset": "YAHOOA1",
+   "windows": 21,
+   "fixed_vs_orig_max_abs": 0.011911153967860771
+  },
+  "YAHOOA1_real_50": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.0072902489422814465
+  },
+  "YAHOOA1_real_51": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.006626483872062321
+  },
+  "YAHOOA1_real_52": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.02226581408200619
+  },
+  "YAHOOA1_real_53": {
+   "dataset": "YAHOOA1",
+   "windows": 21,
+   "fixed_vs_orig_max_abs": 0.01470988716888283
+  },
+  "YAHOOA1_real_54": {
+   "dataset": "YAHOOA1",
+   "windows": 9,
+   "fixed_vs_orig_max_abs": 0.015049770552757274
+  },
+  "YAHOOA1_real_55": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.014237903915010938
+  },
+  "YAHOOA1_real_56": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.01134338098506199
+  },
+  "YAHOOA1_real_57": {
+   "dataset": "YAHOOA1",
+   "windows": 21,
+   "fixed_vs_orig_max_abs": 0.008816230872096029
+  },
+  "YAHOOA1_real_58": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.012152994786978885
+  },
+  "YAHOOA1_real_59": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.01158495049500615
+  },
+  "YAHOOA1_real_60": {
+   "dataset": "YAHOOA1",
+   "windows": 21,
+   "fixed_vs_orig_max_abs": 0.0361207906384205
+  },
+  "YAHOOA1_real_61": {
+   "dataset": "YAHOOA1",
+   "windows": 21,
+   "fixed_vs_orig_max_abs": 0.013614149146262841
+  },
+  "YAHOOA1_real_62": {
+   "dataset": "YAHOOA1",
+   "windows": 9,
+   "fixed_vs_orig_max_abs": 0.03301713841137292
+  },
+  "YAHOOA1_real_63": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.006785957711878746
+  },
+  "YAHOOA1_real_64": {
+   "dataset": "YAHOOA1",
+   "windows": 21,
+   "fixed_vs_orig_max_abs": 0.013962635671586052
+  },
+  "YAHOOA1_real_65": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.015388657144779702
+  },
+  "YAHOOA1_real_66": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.07098463195849437
+  },
+  "YAHOOA1_real_67": {
+   "dataset": "YAHOOA1",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.0050693648472340345
+  },
+  "YAHOOA2_synthetic_1": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.03411895273223513
+  },
+  "YAHOOA2_synthetic_2": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.02019087870409267
+  },
+  "YAHOOA2_synthetic_3": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.027138823222028194
+  },
+  "YAHOOA2_synthetic_4": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.02275014860682624
+  },
+  "YAHOOA2_synthetic_5": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.014121731341985938
+  },
+  "YAHOOA2_synthetic_6": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.011529913667008035
+  },
+  "YAHOOA2_synthetic_7": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.025709967180888804
+  },
+  "YAHOOA2_synthetic_8": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.03284026823613212
+  },
+  "YAHOOA2_synthetic_9": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.014379234047757178
+  },
+  "YAHOOA2_synthetic_10": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.018242245592109047
+  },
+  "YAHOOA2_synthetic_11": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.02656937286690786
+  },
+  "YAHOOA2_synthetic_12": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.014139642028351773
+  },
+  "YAHOOA2_synthetic_13": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.021886884067388132
+  },
+  "YAHOOA2_synthetic_14": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.03593802568412194
+  },
+  "YAHOOA2_synthetic_15": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.022862747772276412
+  },
+  "YAHOOA2_synthetic_16": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.02224700852960769
+  },
+  "YAHOOA2_synthetic_17": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.019832771784828063
+  },
+  "YAHOOA2_synthetic_18": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.016205273813345827
+  },
+  "YAHOOA2_synthetic_19": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.014014988343653292
+  },
+  "YAHOOA2_synthetic_20": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.022567200335396345
+  },
+  "YAHOOA2_synthetic_21": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.019592121838013607
+  },
+  "YAHOOA2_synthetic_22": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.028789816628506285
+  },
+  "YAHOOA2_synthetic_23": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.03962366183531868
+  },
+  "YAHOOA2_synthetic_24": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.018518694328043442
+  },
+  "YAHOOA2_synthetic_25": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.01826733890844126
+  },
+  "YAHOOA2_synthetic_26": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.017778209596081507
+  },
+  "YAHOOA2_synthetic_27": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.019427077534421786
+  },
+  "YAHOOA2_synthetic_28": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.02788598880007534
+  },
+  "YAHOOA2_synthetic_29": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.020764946620938557
+  },
+  "YAHOOA2_synthetic_30": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.0162532530275854
+  },
+  "YAHOOA2_synthetic_31": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.017289092080423174
+  },
+  "YAHOOA2_synthetic_32": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.024022742927994986
+  },
+  "YAHOOA2_synthetic_33": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.010929645095447547
+  },
+  "YAHOOA2_synthetic_34": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.016386146867464146
+  },
+  "YAHOOA2_synthetic_35": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.03112750961184449
+  },
+  "YAHOOA2_synthetic_36": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.01194680411421671
+  },
+  "YAHOOA2_synthetic_37": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.02775693709107724
+  },
+  "YAHOOA2_synthetic_38": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.017131594273260886
+  },
+  "YAHOOA2_synthetic_39": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.02109782454909219
+  },
+  "YAHOOA2_synthetic_40": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.01582374486196958
+  },
+  "YAHOOA2_synthetic_41": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.032991734636631326
+  },
+  "YAHOOA2_synthetic_42": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.019588640884199232
+  },
+  "YAHOOA2_synthetic_43": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.01930792689808404
+  },
+  "YAHOOA2_synthetic_44": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.03522335840680334
+  },
+  "YAHOOA2_synthetic_45": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.01638110101831193
+  },
+  "YAHOOA2_synthetic_46": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.01834490021805868
+  },
+  "YAHOOA2_synthetic_47": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.03588468959052826
+  },
+  "YAHOOA2_synthetic_48": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.018961362539396592
+  },
+  "YAHOOA2_synthetic_49": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.024382505940428983
+  },
+  "YAHOOA2_synthetic_50": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.014470193989942537
+  },
+  "YAHOOA2_synthetic_51": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.02085077451299061
+  },
+  "YAHOOA2_synthetic_52": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.016342755666515246
+  },
+  "YAHOOA2_synthetic_53": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.032848301037774655
+  },
+  "YAHOOA2_synthetic_54": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.010144178219507527
+  },
+  "YAHOOA2_synthetic_55": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.027564149673576455
+  },
+  "YAHOOA2_synthetic_56": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.03827965960990165
+  },
+  "YAHOOA2_synthetic_57": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.015386174859509286
+  },
+  "YAHOOA2_synthetic_58": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.029271884102812853
+  },
+  "YAHOOA2_synthetic_59": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.03248833830288264
+  },
+  "YAHOOA2_synthetic_60": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.020505555782066323
+  },
+  "YAHOOA2_synthetic_61": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.02130321515881141
+  },
+  "YAHOOA2_synthetic_62": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.028644397778977426
+  },
+  "YAHOOA2_synthetic_63": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.021434196087445956
+  },
+  "YAHOOA2_synthetic_64": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.029421809975705288
+  },
+  "YAHOOA2_synthetic_65": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.033316566195467634
+  },
+  "YAHOOA2_synthetic_66": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.021457501634509935
+  },
+  "YAHOOA2_synthetic_67": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.02202587677512427
+  },
+  "YAHOOA2_synthetic_68": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.014831654544730788
+  },
+  "YAHOOA2_synthetic_69": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.02058188905620012
+  },
+  "YAHOOA2_synthetic_70": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.022661826859350254
+  },
+  "YAHOOA2_synthetic_71": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.01828657127083072
+  },
+  "YAHOOA2_synthetic_72": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.019598027417801145
+  },
+  "YAHOOA2_synthetic_73": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.018930187986396646
+  },
+  "YAHOOA2_synthetic_74": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.029925534199480297
+  },
+  "YAHOOA2_synthetic_75": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.015180513764535275
+  },
+  "YAHOOA2_synthetic_76": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.025863843931302144
+  },
+  "YAHOOA2_synthetic_77": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.03377266759356015
+  },
+  "YAHOOA2_synthetic_78": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.02201698901995676
+  },
+  "YAHOOA2_synthetic_79": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.02386408391824997
+  },
+  "YAHOOA2_synthetic_80": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.018706563144680957
+  },
+  "YAHOOA2_synthetic_81": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.021461105583179457
+  },
+  "YAHOOA2_synthetic_82": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.015494009255795249
+  },
+  "YAHOOA2_synthetic_83": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.03197197009828098
+  },
+  "YAHOOA2_synthetic_84": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.0208088714432437
+  },
+  "YAHOOA2_synthetic_85": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.019625722720971517
+  },
+  "YAHOOA2_synthetic_86": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.033602279161202314
+  },
+  "YAHOOA2_synthetic_87": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.01619764333742741
+  },
+  "YAHOOA2_synthetic_88": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.019971258737856087
+  },
+  "YAHOOA2_synthetic_89": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.03652326014618805
+  },
+  "YAHOOA2_synthetic_90": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.019469603914947356
+  },
+  "YAHOOA2_synthetic_91": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.02174062747922581
+  },
+  "YAHOOA2_synthetic_92": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.017847471544265067
+  },
+  "YAHOOA2_synthetic_93": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.021090361410935538
+  },
+  "YAHOOA2_synthetic_94": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.018702918107084007
+  },
+  "YAHOOA2_synthetic_95": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.034380422028368746
+  },
+  "YAHOOA2_synthetic_96": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.011777299970345045
+  },
+  "YAHOOA2_synthetic_97": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.025429529798038086
+  },
+  "YAHOOA2_synthetic_98": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.03189956674131564
+  },
+  "YAHOOA2_synthetic_99": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.013018248302868782
+  },
+  "YAHOOA2_synthetic_100": {
+   "dataset": "YAHOOA2",
+   "windows": 20,
+   "fixed_vs_orig_max_abs": 0.02822748949806074
+  },
+  "MSL_M-6": {
+   "dataset": "MSL",
+   "windows": 57,
+   "fixed_vs_orig_max_abs": 0.028189501681945978
+  },
+  "MSL_M-1": {
+   "dataset": "MSL",
+   "windows": 71,
+   "fixed_vs_orig_max_abs": 0.01416935833959139
+  },
+  "MSL_M-2": {
+   "dataset": "MSL",
+   "windows": 71,
+   "fixed_vs_orig_max_abs": 0.020248300981509676
+  },
+  "MSL_S-2": {
+   "dataset": "MSL",
+   "windows": 42,
+   "fixed_vs_orig_max_abs": 0.032946504504895294
+  },
+  "MSL_P-10": {
+   "dataset": "MSL",
+   "windows": 170,
+   "fixed_vs_orig_max_abs": 0.03117894607168914
+  },
+  "MSL_T-4": {
+   "dataset": "MSL",
+   "windows": 71,
+   "fixed_vs_orig_max_abs": 0.01680368572558004
+  },
+  "MSL_T-5": {
+   "dataset": "MSL",
+   "windows": 71,
+   "fixed_vs_orig_max_abs": 0.027026048070294878
+  },
+  "MSL_F-7": {
+   "dataset": "MSL",
+   "windows": 123,
+   "fixed_vs_orig_max_abs": 0.02714703585798159
+  },
+  "MSL_M-3": {
+   "dataset": "MSL",
+   "windows": 66,
+   "fixed_vs_orig_max_abs": 0.03536476703994587
+  },
+  "MSL_M-4": {
+   "dataset": "MSL",
+   "windows": 65,
+   "fixed_vs_orig_max_abs": 0.021866196826082776
+  },
+  "MSL_M-5": {
+   "dataset": "MSL",
+   "windows": 69,
+   "fixed_vs_orig_max_abs": 0.031710518784481084
+  },
+  "MSL_P-15": {
+   "dataset": "MSL",
+   "windows": 105,
+   "fixed_vs_orig_max_abs": 0.019463318251292272
+  },
+  "MSL_C-1": {
+   "dataset": "MSL",
+   "windows": 70,
+   "fixed_vs_orig_max_abs": 0.022024286371754062
+  },
+  "MSL_C-2": {
+   "dataset": "MSL",
+   "windows": 43,
+   "fixed_vs_orig_max_abs": 0.02225761357020925
+  },
+  "MSL_T-12": {
+   "dataset": "MSL",
+   "windows": 56,
+   "fixed_vs_orig_max_abs": 0.03378708955279659
+  },
+  "MSL_T-13": {
+   "dataset": "MSL",
+   "windows": 56,
+   "fixed_vs_orig_max_abs": 0.018761815132524978
+  },
+  "MSL_F-4": {
+   "dataset": "MSL",
+   "windows": 91,
+   "fixed_vs_orig_max_abs": 0.020950384173936007
+  },
+  "MSL_F-5": {
+   "dataset": "MSL",
+   "windows": 105,
+   "fixed_vs_orig_max_abs": 0.03653692977415114
+  },
+  "MSL_D-14": {
+   "dataset": "MSL",
+   "windows": 102,
+   "fixed_vs_orig_max_abs": 0.0392024455354532
+  },
+  "MSL_T-9": {
+   "dataset": "MSL",
+   "windows": 22,
+   "fixed_vs_orig_max_abs": 0.032466884247893485
+  },
+  "MSL_P-14": {
+   "dataset": "MSL",
+   "windows": 146,
+   "fixed_vs_orig_max_abs": 0.030370271951770167
+  },
+  "MSL_T-8": {
+   "dataset": "MSL",
+   "windows": 34,
+   "fixed_vs_orig_max_abs": 0.035687432979014375
+  },
+  "MSL_P-11": {
+   "dataset": "MSL",
+   "windows": 122,
+   "fixed_vs_orig_max_abs": 0.026227131528113706
+  },
+  "MSL_D-15": {
+   "dataset": "MSL",
+   "windows": 67,
+   "fixed_vs_orig_max_abs": 0.029684212266998106
+  },
+  "MSL_D-16": {
+   "dataset": "MSL",
+   "windows": 57,
+   "fixed_vs_orig_max_abs": 0.029719883809109143
+  },
+  "MSL_M-7": {
+   "dataset": "MSL",
+   "windows": 59,
+   "fixed_vs_orig_max_abs": 0.039722843978873656
+  },
+  "MSL_F-8": {
+   "dataset": "MSL",
+   "windows": 94,
+   "fixed_vs_orig_max_abs": 0.036388240507231925
+  },
+  "SMAP_P-1": {
+   "dataset": "SMAP",
+   "windows": 186,
+   "fixed_vs_orig_max_abs": 0.022906575657956646
+  },
+  "SMAP_S-1": {
+   "dataset": "SMAP",
+   "windows": 166,
+   "fixed_vs_orig_max_abs": 0.012481073156506345
+  },
+  "SMAP_E-1": {
+   "dataset": "SMAP",
+   "windows": 186,
+   "fixed_vs_orig_max_abs": 0.022949170019681567
+  },
+  "SMAP_E-2": {
+   "dataset": "SMAP",
+   "windows": 187,
+   "fixed_vs_orig_max_abs": 0.013980493363045007
+  },
+  "SMAP_E-3": {
+   "dataset": "SMAP",
+   "windows": 183,
+   "fixed_vs_orig_max_abs": 0.020104070212591557
+  },
+  "SMAP_E-4": {
+   "dataset": "SMAP",
+   "windows": 184,
+   "fixed_vs_orig_max_abs": 0.01757841419229829
+  },
+  "SMAP_E-5": {
+   "dataset": "SMAP",
+   "windows": 183,
+   "fixed_vs_orig_max_abs": 0.02225343865164313
+  },
+  "SMAP_E-6": {
+   "dataset": "SMAP",
+   "windows": 183,
+   "fixed_vs_orig_max_abs": 0.0410017561080874
+  },
+  "SMAP_E-7": {
+   "dataset": "SMAP",
+   "windows": 181,
+   "fixed_vs_orig_max_abs": 0.02455999685353147
+  },
+  "SMAP_E-8": {
+   "dataset": "SMAP",
+   "windows": 187,
+   "fixed_vs_orig_max_abs": 0.011755902483334454
+  },
+  "SMAP_E-9": {
+   "dataset": "SMAP",
+   "windows": 183,
+   "fixed_vs_orig_max_abs": 0.01410457627024446
+  },
+  "SMAP_E-10": {
+   "dataset": "SMAP",
+   "windows": 186,
+   "fixed_vs_orig_max_abs": 0.026998800656425598
+  },
+  "SMAP_E-11": {
+   "dataset": "SMAP",
+   "windows": 186,
+   "fixed_vs_orig_max_abs": 0.024007976690708588
+  },
+  "SMAP_E-12": {
+   "dataset": "SMAP",
+   "windows": 186,
+   "fixed_vs_orig_max_abs": 0.025060957863820732
+  },
+  "SMAP_E-13": {
+   "dataset": "SMAP",
+   "windows": 189,
+   "fixed_vs_orig_max_abs": 0.017686556900835898
+  },
+  "SMAP_A-1": {
+   "dataset": "SMAP",
+   "windows": 189,
+   "fixed_vs_orig_max_abs": 0.023507344565546984
+  },
+  "SMAP_D-1": {
+   "dataset": "SMAP",
+   "windows": 186,
+   "fixed_vs_orig_max_abs": 0.01681287897421685
+  },
+  "SMAP_P-3": {
+   "dataset": "SMAP",
+   "windows": 186,
+   "fixed_vs_orig_max_abs": 0.017156313807309614
+  },
+  "SMAP_D-2": {
+   "dataset": "SMAP",
+   "windows": 188,
+   "fixed_vs_orig_max_abs": 0.03887906189829583
+  },
+  "SMAP_D-3": {
+   "dataset": "SMAP",
+   "windows": 189,
+   "fixed_vs_orig_max_abs": 0.015849427449866907
+  },
+  "SMAP_D-4": {
+   "dataset": "SMAP",
+   "windows": 185,
+   "fixed_vs_orig_max_abs": 0.01097751853365321
+  },
+  "SMAP_A-2": {
+   "dataset": "SMAP",
+   "windows": 173,
+   "fixed_vs_orig_max_abs": 0.016105075732973706
+  },
+  "SMAP_A-3": {
+   "dataset": "SMAP",
+   "windows": 179,
+   "fixed_vs_orig_max_abs": 0.01722008557437736
+  },
+  "SMAP_A-4": {
+   "dataset": "SMAP",
+   "windows": 176,
+   "fixed_vs_orig_max_abs": 0.019448419156091995
+  },
+  "SMAP_G-1": {
+   "dataset": "SMAP",
+   "windows": 185,
+   "fixed_vs_orig_max_abs": 0.013857637330946138
+  },
+  "SMAP_G-2": {
+   "dataset": "SMAP",
+   "windows": 160,
+   "fixed_vs_orig_max_abs": 0.029487117720795195
+  },
+  "SMAP_D-5": {
+   "dataset": "SMAP",
+   "windows": 166,
+   "fixed_vs_orig_max_abs": 0.026516259129210976
+  },
+  "SMAP_D-6": {
+   "dataset": "SMAP",
+   "windows": 171,
+   "fixed_vs_orig_max_abs": 0.02134746758100517
+  },
+  "SMAP_D-7": {
+   "dataset": "SMAP",
+   "windows": 167,
+   "fixed_vs_orig_max_abs": 0.02355944494959078
+  },
+  "SMAP_F-1": {
+   "dataset": "SMAP",
+   "windows": 187,
+   "fixed_vs_orig_max_abs": 0.01952459378296728
+  },
+  "SMAP_P-4": {
+   "dataset": "SMAP",
+   "windows": 170,
+   "fixed_vs_orig_max_abs": 0.039366495781566896
+  },
+  "SMAP_G-3": {
+   "dataset": "SMAP",
+   "windows": 172,
+   "fixed_vs_orig_max_abs": 0.03250921653087706
+  },
+  "SMAP_T-1": {
+   "dataset": "SMAP",
+   "windows": 188,
+   "fixed_vs_orig_max_abs": 0.013829091186180614
+  },
+  "SMAP_T-2": {
+   "dataset": "SMAP",
+   "windows": 188,
+   "fixed_vs_orig_max_abs": 0.013684722512710731
+  },
+  "SMAP_D-8": {
+   "dataset": "SMAP",
+   "windows": 171,
+   "fixed_vs_orig_max_abs": 0.02589256132709765
+  },
+  "SMAP_D-9": {
+   "dataset": "SMAP",
+   "windows": 163,
+   "fixed_vs_orig_max_abs": 0.017417710080611604
+  },
+  "SMAP_F-2": {
+   "dataset": "SMAP",
+   "windows": 188,
+   "fixed_vs_orig_max_abs": 0.01773725470218407
+  },
+  "SMAP_G-4": {
+   "dataset": "SMAP",
+   "windows": 166,
+   "fixed_vs_orig_max_abs": 0.014220094914291909
+  },
+  "SMAP_T-3": {
+   "dataset": "SMAP",
+   "windows": 187,
+   "fixed_vs_orig_max_abs": 0.022309125769626778
+  },
+  "SMAP_D-11": {
+   "dataset": "SMAP",
+   "windows": 164,
+   "fixed_vs_orig_max_abs": 0.02100952813565088
+  },
+  "SMAP_D-12": {
+   "dataset": "SMAP",
+   "windows": 134,
+   "fixed_vs_orig_max_abs": 0.026798200201584327
+  },
+  "SMAP_B-1": {
+   "dataset": "SMAP",
+   "windows": 171,
+   "fixed_vs_orig_max_abs": 0.01964960710116162
+  },
+  "SMAP_G-6": {
+   "dataset": "SMAP",
+   "windows": 189,
+   "fixed_vs_orig_max_abs": 0.016728702816893745
+  },
+  "SMAP_G-7": {
+   "dataset": "SMAP",
+   "windows": 171,
+   "fixed_vs_orig_max_abs": 0.052408664744612726
+  },
+  "SMAP_P-7": {
+   "dataset": "SMAP",
+   "windows": 179,
+   "fixed_vs_orig_max_abs": 0.012801825832508898
+  },
+  "SMAP_R-1": {
+   "dataset": "SMAP",
+   "windows": 165,
+   "fixed_vs_orig_max_abs": 0.020734415559669345
+  },
+  "SMAP_A-5": {
+   "dataset": "SMAP",
+   "windows": 86,
+   "fixed_vs_orig_max_abs": 0.02451185547422513
+  },
+  "SMAP_A-6": {
+   "dataset": "SMAP",
+   "windows": 82,
+   "fixed_vs_orig_max_abs": 0.03292496752542773
+  },
+  "SMAP_A-7": {
+   "dataset": "SMAP",
+   "windows": 188,
+   "fixed_vs_orig_max_abs": 0.01618890196063545
+  },
+  "SMAP_D-13": {
+   "dataset": "SMAP",
+   "windows": 149,
+   "fixed_vs_orig_max_abs": 0.02548880452121191
+  },
+  "SMAP_A-8": {
+   "dataset": "SMAP",
+   "windows": 149,
+   "fixed_vs_orig_max_abs": 0.0200897910446384
+  },
+  "SMAP_A-9": {
+   "dataset": "SMAP",
+   "windows": 150,
+   "fixed_vs_orig_max_abs": 0.017448565019987594
+  },
+  "SMAP_F-3": {
+   "dataset": "SMAP",
+   "windows": 184,
+   "fixed_vs_orig_max_abs": 0.018969302194381435
+  }
+ }
+}

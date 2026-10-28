@@ -1,0 +1,7161 @@
+{
+ "group": "X",
+ "n": 188,
+ "wall_s": 1305.7,
+ "failed": {
+  "DIFF": [],
+  "ROLLMAD": [],
+  "STL": [],
+  "MP": [],
+  "POLY": [],
+  "SubPCA": [],
+  "IForest": [],
+  "ARIMA": []
+ },
+ "series": [
+  {
+   "series": "X_331_UCR_id_29_Facility_tr_50000_1st_837400",
+   "dataset": "TSBX_UCR",
+   "T": 900000,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.15
+   },
+   "STL": {
+    "status": "OK",
+    "s": 214.38
+   },
+   "MP": {
+    "status": "OK",
+    "s": 1080.04
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 1.33
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 4.56
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 3.45
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.04
+   }
+  },
+  {
+   "series": "X_550_SWaT_id_1_Sensor_tr_43700_1st_43800",
+   "dataset": "TSBX_SWaT",
+   "T": 419919,
+   "period": 21,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.06
+   },
+   "STL": {
+    "status": "OK",
+    "s": 17.4
+   },
+   "MP": {
+    "status": "OK",
+    "s": 382.59
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 1.63
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.28
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 2.42
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.03
+   }
+  },
+  {
+   "series": "X_286_CATSv2_id_1_Sensor_tr_17792_1st_17892",
+   "dataset": "TSBX_CATSv2",
+   "T": 300000,
+   "period": 135,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.11
+   },
+   "STL": {
+    "status": "OK",
+    "s": 90.01
+   },
+   "MP": {
+    "status": "OK",
+    "s": 150.02
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 2.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 3.84
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 4.11
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.03
+   }
+  },
+  {
+   "series": "X_525_UCR_id_223_Facility_tr_50000_1st_250720",
+   "dataset": "TSBX_UCR",
+   "T": 299790,
+   "period": 200,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.08
+   },
+   "STL": {
+    "status": "OK",
+    "s": 113.49
+   },
+   "MP": {
+    "status": "OK",
+    "s": 151.58
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 1.77
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 7.21
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 2.61
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.02
+   }
+  },
+  {
+   "series": "X_459_UCR_id_157_HumanActivity_tr_50000_1st_110260",
+   "dataset": "TSBX_UCR",
+   "T": 200000,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.04
+   },
+   "STL": {
+    "status": "OK",
+    "s": 46.64
+   },
+   "MP": {
+    "status": "OK",
+    "s": 146.49
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 2.71
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 2.41
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 3.33
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.03
+   }
+  },
+  {
+   "series": "X_341_UCR_id_39_HumanActivity_tr_48812_1st_128430",
+   "dataset": "TSBX_UCR",
+   "T": 195250,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.04
+   },
+   "STL": {
+    "status": "OK",
+    "s": 45.6
+   },
+   "MP": {
+    "status": "OK",
+    "s": 130.52
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 2.34
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 2.11
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 2.91
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.02
+   }
+  },
+  {
+   "series": "X_355_UCR_id_53_HumanActivity_tr_48750_1st_143411",
+   "dataset": "TSBX_UCR",
+   "T": 195000,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.04
+   },
+   "STL": {
+    "status": "OK",
+    "s": 45.63
+   },
+   "MP": {
+    "status": "OK",
+    "s": 154.25
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 2.67
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 2.2
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 2.96
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.02
+   }
+  },
+  {
+   "series": "X_421_UCR_id_119_HumanActivity_tr_48750_1st_130700",
+   "dataset": "TSBX_UCR",
+   "T": 195000,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.07
+   },
+   "STL": {
+    "status": "OK",
+    "s": 73.71
+   },
+   "MP": {
+    "status": "OK",
+    "s": 151.36
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 2.05
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 2.1
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 2.86
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.02
+   }
+  },
+  {
+   "series": "X_439_UCR_id_137_HumanActivity_tr_48750_1st_110800",
+   "dataset": "TSBX_UCR",
+   "T": 195000,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.07
+   },
+   "STL": {
+    "status": "OK",
+    "s": 71.7
+   },
+   "MP": {
+    "status": "OK",
+    "s": 124.38
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 2.8
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 2.29
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 3.17
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.02
+   }
+  },
+  {
+   "series": "X_272_IOPS_id_13_WebService_tr_3442_1st_3542",
+   "dataset": "TSBX_IOPS",
+   "T": 149156,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.06
+   },
+   "STL": {
+    "status": "OK",
+    "s": 87.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 120.74
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 1.93
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 1.61
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 2.91
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "X_274_IOPS_id_15_WebService_tr_4591_1st_4691",
+   "dataset": "TSBX_IOPS",
+   "T": 149132,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "STL": {
+    "status": "OK",
+    "s": 34.76
+   },
+   "MP": {
+    "status": "OK",
+    "s": 50.87
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 1.75
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 1.57
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 2.7
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "X_263_IOPS_id_4_WebService_tr_3482_1st_3582",
+   "dataset": "TSBX_IOPS",
+   "T": 149123,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "STL": {
+    "status": "OK",
+    "s": 34.77
+   },
+   "MP": {
+    "status": "OK",
+    "s": 42.74
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 1.75
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 1.57
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 2.82
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "X_273_IOPS_id_14_WebService_tr_5569_1st_5669",
+   "dataset": "TSBX_IOPS",
+   "T": 149122,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.06
+   },
+   "STL": {
+    "status": "OK",
+    "s": 62.8
+   },
+   "MP": {
+    "status": "OK",
+    "s": 132.7
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 2.76
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 1.81
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 3.02
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.02
+   }
+  },
+  {
+   "series": "X_262_IOPS_id_3_WebService_tr_7028_1st_7128",
+   "dataset": "TSBX_IOPS",
+   "T": 125135,
+   "period": 6,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "STL": {
+    "status": "OK",
+    "s": 4.16
+   },
+   "MP": {
+    "status": "OK",
+    "s": 38.04
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 3.56
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.08
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 2.38
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "X_349_UCR_id_47_Facility_tr_29954_1st_74900",
+   "dataset": "TSBX_UCR",
+   "T": 119819,
+   "period": 96,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "STL": {
+    "status": "OK",
+    "s": 21.5
+   },
+   "MP": {
+    "status": "OK",
+    "s": 36.56
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 1.79
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.92
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 2.02
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "X_307_UCR_id_5_Facility_tr_29895_1st_39240",
+   "dataset": "TSBX_UCR",
+   "T": 119580,
+   "period": 96,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "STL": {
+    "status": "OK",
+    "s": 21.46
+   },
+   "MP": {
+    "status": "OK",
+    "s": 29.28
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 1.87
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.92
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 2.04
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "X_225_MGAB_id_1_Synthetic_tr_25000_1st_38478",
+   "dataset": "TSBX_MGAB",
+   "T": 100000,
+   "period": 49,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "STL": {
+    "status": "OK",
+    "s": 15.37
+   },
+   "MP": {
+    "status": "OK",
+    "s": 15.01
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.1
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.11
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 1.05
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "X_227_MGAB_id_3_Synthetic_tr_25000_1st_44340",
+   "dataset": "TSBX_MGAB",
+   "T": 100000,
+   "period": 48,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "STL": {
+    "status": "OK",
+    "s": 22.7
+   },
+   "MP": {
+    "status": "OK",
+    "s": 45.28
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.29
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.33
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 2.92
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.02
+   }
+  },
+  {
+   "series": "X_228_MGAB_id_4_Synthetic_tr_25000_1st_38948",
+   "dataset": "TSBX_MGAB",
+   "T": 100000,
+   "period": 48,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "STL": {
+    "status": "OK",
+    "s": 18.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 14.51
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.1
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.11
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 1.1
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "X_229_MGAB_id_5_Synthetic_tr_25000_1st_33098",
+   "dataset": "TSBX_MGAB",
+   "T": 100000,
+   "period": 49,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "STL": {
+    "status": "OK",
+    "s": 9.55
+   },
+   "MP": {
+    "status": "OK",
+    "s": 14.24
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.1
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.11
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 1.1
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_231_MGAB_id_7_Synthetic_tr_25000_1st_35544",
+   "dataset": "TSBX_MGAB",
+   "T": 100000,
+   "period": 49,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "STL": {
+    "status": "OK",
+    "s": 10.77
+   },
+   "MP": {
+    "status": "OK",
+    "s": 14.23
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.1
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.11
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 1.09
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "X_232_MGAB_id_8_Synthetic_tr_25000_1st_32708",
+   "dataset": "TSBX_MGAB",
+   "T": 100000,
+   "period": 49,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "STL": {
+    "status": "OK",
+    "s": 23.31
+   },
+   "MP": {
+    "status": "OK",
+    "s": 24.44
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.23
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.21
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 1.86
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "X_233_MGAB_id_9_Synthetic_tr_25000_1st_41300",
+   "dataset": "TSBX_MGAB",
+   "T": 100000,
+   "period": 103,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "STL": {
+    "status": "OK",
+    "s": 19.49
+   },
+   "MP": {
+    "status": "OK",
+    "s": 14.66
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.07
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.35
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 1.17
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_432_UCR_id_130_Facility_tr_23000_1st_26970",
+   "dataset": "TSBX_UCR",
+   "T": 92000,
+   "period": 262,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "STL": {
+    "status": "OK",
+    "s": 46.39
+   },
+   "MP": {
+    "status": "OK",
+    "s": 11.88
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.05
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 1.93
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 1.17
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_276_IOPS_id_17_WebService_tr_19197_1st_19297",
+   "dataset": "TSBX_IOPS",
+   "T": 91370,
+   "period": 30,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "STL": {
+    "status": "OK",
+    "s": 5.35
+   },
+   "MP": {
+    "status": "OK",
+    "s": 12.23
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.13
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.06
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 1.26
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_494_UCR_id_192_Facility_tr_22500_1st_72150",
+   "dataset": "TSBX_UCR",
+   "T": 90000,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "STL": {
+    "status": "OK",
+    "s": 52.54
+   },
+   "MP": {
+    "status": "OK",
+    "s": 23.35
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.05
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.48
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.97
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "X_266_IOPS_id_7_WebService_tr_4010_1st_4110",
+   "dataset": "TSBX_IOPS",
+   "T": 89155,
+   "period": 6,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 1.31
+   },
+   "MP": {
+    "status": "OK",
+    "s": 11.34
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.7
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 1.32
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_226_MGAB_id_2_Synthetic_tr_20000_1st_45134",
+   "dataset": "TSBX_MGAB",
+   "T": 80000,
+   "period": 49,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 7.55
+   },
+   "MP": {
+    "status": "OK",
+    "s": 9.5
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.08
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.09
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.93
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_406_UCR_id_104_Facility_tr_20000_1st_67950",
+   "dataset": "TSBX_UCR",
+   "T": 80000,
+   "period": 276,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "STL": {
+    "status": "OK",
+    "s": 100.69
+   },
+   "MP": {
+    "status": "OK",
+    "s": 9.13
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.04
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 1.78
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.65
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_530_UCR_id_228_HumanActivity_tr_16250_1st_38500",
+   "dataset": "TSBX_UCR",
+   "T": 65000,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 15.53
+   },
+   "MP": {
+    "status": "OK",
+    "s": 6.24
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.04
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.3
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.69
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_311_UCR_id_9_HumanActivity_tr_16000_1st_38400",
+   "dataset": "TSBX_UCR",
+   "T": 64000,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 15.38
+   },
+   "MP": {
+    "status": "OK",
+    "s": 6.04
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.04
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.3
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.65
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_315_UCR_id_13_HumanActivity_tr_16000_1st_33070",
+   "dataset": "TSBX_UCR",
+   "T": 64000,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 15.37
+   },
+   "MP": {
+    "status": "OK",
+    "s": 5.92
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.04
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.3
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.65
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_381_UCR_id_79_HumanActivity_tr_16000_1st_31200",
+   "dataset": "TSBX_UCR",
+   "T": 64000,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 15.35
+   },
+   "MP": {
+    "status": "OK",
+    "s": 5.78
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.04
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.3
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.92
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_264_IOPS_id_5_WebService_tr_11665_1st_11765",
+   "dataset": "TSBX_IOPS",
+   "T": 60000,
+   "period": 9,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 1.24
+   },
+   "MP": {
+    "status": "OK",
+    "s": 5.35
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.24
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.8
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_332_UCR_id_30_Facility_tr_13750_1st_52600",
+   "dataset": "TSBX_UCR",
+   "T": 55000,
+   "period": 233,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 24.83
+   },
+   "MP": {
+    "status": "OK",
+    "s": 4.46
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.85
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.58
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_420_UCR_id_118_Facility_tr_13750_1st_52600",
+   "dataset": "TSBX_UCR",
+   "T": 55000,
+   "period": 233,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "STL": {
+    "status": "OK",
+    "s": 38.45
+   },
+   "MP": {
+    "status": "OK",
+    "s": 4.48
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.83
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.58
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_430_UCR_id_128_HumanActivity_tr_12500_1st_46500",
+   "dataset": "TSBX_UCR",
+   "T": 50000,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 11.83
+   },
+   "MP": {
+    "status": "OK",
+    "s": 3.72
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.23
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.63
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_358_UCR_id_56_Facility_tr_10500_1st_29080",
+   "dataset": "TSBX_UCR",
+   "T": 42000,
+   "period": 37,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 3.01
+   },
+   "MP": {
+    "status": "OK",
+    "s": 2.66
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.05
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.51
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_452_UCR_id_150_Facility_tr_10000_1st_35774",
+   "dataset": "TSBX_UCR",
+   "T": 40000,
+   "period": 108,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 8.18
+   },
+   "MP": {
+    "status": "OK",
+    "s": 2.3
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.15
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.53
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_471_UCR_id_169_Facility_tr_10000_1st_35774",
+   "dataset": "TSBX_UCR",
+   "T": 40000,
+   "period": 108,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "STL": {
+    "status": "OK",
+    "s": 20.22
+   },
+   "MP": {
+    "status": "OK",
+    "s": 3.87
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.06
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.31
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.96
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_236_SED_id_3_Medical_tr_3740_1st_3840",
+   "dataset": "TSBX_SED",
+   "T": 39999,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 12.58
+   },
+   "MP": {
+    "status": "OK",
+    "s": 2.32
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.18
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.45
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_302_Power_id_1_Facility_tr_7685_1st_7785",
+   "dataset": "TSBX_Power",
+   "T": 35040,
+   "period": 96,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 6.63
+   },
+   "MP": {
+    "status": "OK",
+    "s": 1.9
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.11
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.53
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_382_UCR_id_80_Medical_tr_7500_1st_11800",
+   "dataset": "TSBX_UCR",
+   "T": 30000,
+   "period": 91,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 11.46
+   },
+   "MP": {
+    "status": "OK",
+    "s": 1.39
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.09
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.4
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_500_UCR_id_198_Facility_tr_7482_1st_23357",
+   "dataset": "TSBX_UCR",
+   "T": 29931,
+   "period": 168,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 9.92
+   },
+   "MP": {
+    "status": "OK",
+    "s": 1.33
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.23
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.5
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_517_UCR_id_215_Facility_tr_7482_1st_24005",
+   "dataset": "TSBX_UCR",
+   "T": 29931,
+   "period": 168,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 23.75
+   },
+   "MP": {
+    "status": "OK",
+    "s": 2.19
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.04
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.55
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.96
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_346_UCR_id_44_Medical_tr_7456_1st_17390",
+   "dataset": "TSBX_UCR",
+   "T": 29826,
+   "period": 33,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 4.69
+   },
+   "MP": {
+    "status": "OK",
+    "s": 2.16
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.09
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.04
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.95
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_842_OPPORTUNITY_id_1_HumanActivity_tr_7295_1st_27516",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 29182,
+   "period": 33,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 1.89
+   },
+   "MP": {
+    "status": "OK",
+    "s": 1.33
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.04
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.44
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_845_OPPORTUNITY_id_4_HumanActivity_tr_7295_1st_27516",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 29182,
+   "period": 10,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.66
+   },
+   "MP": {
+    "status": "OK",
+    "s": 1.29
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.1
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.45
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_268_IOPS_id_9_WebService_tr_6216_1st_6316",
+   "dataset": "TSBX_IOPS",
+   "T": 29133,
+   "period": 20,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 2.82
+   },
+   "MP": {
+    "status": "OK",
+    "s": 2.02
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.13
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.88
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_196_SMD_id_19_Facility_tr_7174_1st_21230",
+   "dataset": "TSBX_SMD",
+   "T": 28696,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 6.99
+   },
+   "MP": {
+    "status": "OK",
+    "s": 1.3
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.13
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.37
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_201_SMD_id_24_Facility_tr_7174_1st_21230",
+   "dataset": "TSBX_SMD",
+   "T": 28696,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 16.92
+   },
+   "MP": {
+    "status": "OK",
+    "s": 2.03
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.04
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.3
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.73
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_203_SMD_id_26_Facility_tr_7174_1st_21230",
+   "dataset": "TSBX_SMD",
+   "T": 28696,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 6.99
+   },
+   "MP": {
+    "status": "OK",
+    "s": 1.22
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.13
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.42
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_207_SMD_id_30_Facility_tr_7174_1st_21230",
+   "dataset": "TSBX_SMD",
+   "T": 28696,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 6.98
+   },
+   "MP": {
+    "status": "OK",
+    "s": 1.21
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.13
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.38
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_184_SMD_id_7_Facility_tr_7119_1st_15849",
+   "dataset": "TSBX_SMD",
+   "T": 28479,
+   "period": 6,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.41
+   },
+   "MP": {
+    "status": "OK",
+    "s": 1.39
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.16
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.33
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_190_SMD_id_13_Facility_tr_7119_1st_15849",
+   "dataset": "TSBX_SMD",
+   "T": 28479,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 6.98
+   },
+   "MP": {
+    "status": "OK",
+    "s": 1.23
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.13
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.42
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_202_SMD_id_25_Facility_tr_6250_1st_21230",
+   "dataset": "TSBX_SMD",
+   "T": 25000,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 6.15
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.95
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.12
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.33
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_206_SMD_id_29_Facility_tr_6250_1st_21230",
+   "dataset": "TSBX_SMD",
+   "T": 25000,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 14.74
+   },
+   "MP": {
+    "status": "OK",
+    "s": 1.54
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.04
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.26
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.61
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_849_OPPORTUNITY_id_8_HumanActivity_tr_1100_1st_1200",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 24892,
+   "period": 18,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.91
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.97
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.05
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.38
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_851_OPPORTUNITY_id_10_HumanActivity_tr_6213_1st_7311",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 24852,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 6.1
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.91
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.12
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.36
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_866_OPPORTUNITY_id_25_HumanActivity_tr_6213_1st_7311",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 24852,
+   "period": 122,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 5.92
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.91
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.11
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.37
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_319_UCR_id_17_Environment_tr_6166_1st_19280",
+   "dataset": "TSBX_UCR",
+   "T": 24667,
+   "period": 46,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 2.24
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.96
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.34
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_445_UCR_id_143_Environment_tr_6166_1st_19280",
+   "dataset": "TSBX_UCR",
+   "T": 24667,
+   "period": 45,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 5.29
+   },
+   "MP": {
+    "status": "OK",
+    "s": 1.47
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.07
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.05
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.68
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_467_UCR_id_165_Environment_tr_6166_1st_19280",
+   "dataset": "TSBX_UCR",
+   "T": 24667,
+   "period": 46,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 2.22
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.94
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.39
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_178_SMD_id_1_Facility_tr_6000_1st_10609",
+   "dataset": "TSBX_SMD",
+   "T": 24000,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 5.85
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.89
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.12
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.28
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_179_SMD_id_2_Facility_tr_5925_1st_17580",
+   "dataset": "TSBX_SMD",
+   "T": 23703,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 5.86
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.83
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.12
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.37
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_180_SMD_id_3_Facility_tr_5925_1st_17580",
+   "dataset": "TSBX_SMD",
+   "T": 23703,
+   "period": 11,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.55
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.77
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.07
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.2
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_183_SMD_id_6_Facility_tr_5925_1st_17580",
+   "dataset": "TSBX_SMD",
+   "T": 23703,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 5.85
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.86
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.11
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.32
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_188_SMD_id_11_Facility_tr_500_1st_392",
+   "dataset": "TSBX_SMD",
+   "T": 23703,
+   "period": 10,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.51
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.71
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.2
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.21
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_189_SMD_id_12_Facility_tr_5925_1st_17580",
+   "dataset": "TSBX_SMD",
+   "T": 23703,
+   "period": 10,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 1.24
+   },
+   "MP": {
+    "status": "OK",
+    "s": 1.35
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.2
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.73
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_192_SMD_id_15_Facility_tr_5925_1st_17580",
+   "dataset": "TSBX_SMD",
+   "T": 23703,
+   "period": 9,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.5
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.91
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.09
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.28
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_194_SMD_id_17_Facility_tr_5925_1st_17580",
+   "dataset": "TSBX_SMD",
+   "T": 23703,
+   "period": 61,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 2.83
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.85
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.26
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_195_SMD_id_18_Facility_tr_5925_1st_17580",
+   "dataset": "TSBX_SMD",
+   "T": 23703,
+   "period": 27,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 1.3
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.86
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.04
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.3
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_198_SMD_id_21_Facility_tr_5925_1st_17580",
+   "dataset": "TSBX_SMD",
+   "T": 23703,
+   "period": 60,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 6.67
+   },
+   "MP": {
+    "status": "OK",
+    "s": 1.35
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.05
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.07
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.67
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_199_SMD_id_22_Facility_tr_5925_1st_17580",
+   "dataset": "TSBX_SMD",
+   "T": 23703,
+   "period": 10,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.53
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.86
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.08
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.39
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_205_SMD_id_28_Facility_tr_5925_1st_17580",
+   "dataset": "TSBX_SMD",
+   "T": 23703,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 14.06
+   },
+   "MP": {
+    "status": "OK",
+    "s": 1.39
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.04
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.25
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.6
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_209_SMD_id_32_Facility_tr_5925_1st_17580",
+   "dataset": "TSBX_SMD",
+   "T": 23703,
+   "period": 10,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.53
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.86
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.08
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.41
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_211_SMD_id_34_Facility_tr_5925_1st_17580",
+   "dataset": "TSBX_SMD",
+   "T": 23703,
+   "period": 8,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.44
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.86
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.1
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.4
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_212_SMD_id_35_Facility_tr_5925_1st_17580",
+   "dataset": "TSBX_SMD",
+   "T": 23703,
+   "period": 37,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 4.18
+   },
+   "MP": {
+    "status": "OK",
+    "s": 1.34
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.07
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.04
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.61
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_213_SMD_id_36_Facility_tr_5925_1st_17580",
+   "dataset": "TSBX_SMD",
+   "T": 23703,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 14.06
+   },
+   "MP": {
+    "status": "OK",
+    "s": 1.39
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.27
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.6
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_214_SMD_id_37_Facility_tr_5925_1st_17580",
+   "dataset": "TSBX_SMD",
+   "T": 23703,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 5.81
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.84
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.1
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.34
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_215_SMD_id_38_Facility_tr_5925_1st_17580",
+   "dataset": "TSBX_SMD",
+   "T": 23703,
+   "period": 12,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.6
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.86
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.07
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.3
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_191_SMD_id_14_Facility_tr_4596_1st_4696",
+   "dataset": "TSBX_SMD",
+   "T": 22700,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 5.57
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.77
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.11
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.31
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_846_OPPORTUNITY_id_5_HumanActivity_tr_2085_1st_2185",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 22194,
+   "period": 33,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 1.44
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.76
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.32
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_861_OPPORTUNITY_id_20_HumanActivity_tr_2085_1st_2185",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 22194,
+   "period": 17,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.78
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.76
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.05
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.34
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_865_OPPORTUNITY_id_24_HumanActivity_tr_2085_1st_2185",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 22194,
+   "period": 33,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 3.49
+   },
+   "MP": {
+    "status": "OK",
+    "s": 1.17
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.07
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.62
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_868_OPPORTUNITY_id_27_HumanActivity_tr_2085_1st_2185",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 22194,
+   "period": 33,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 1.45
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.75
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.36
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_260_IOPS_id_1_WebService_tr_5000_1st_11804",
+   "dataset": "TSBX_IOPS",
+   "T": 20000,
+   "period": 8,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.37
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.61
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.08
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.33
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_181_SMD_id_4_Facility_tr_5000_1st_15144",
+   "dataset": "TSBX_SMD",
+   "T": 20000,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 4.88
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.62
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.09
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.26
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_185_SMD_id_8_Facility_tr_5000_1st_15144",
+   "dataset": "TSBX_SMD",
+   "T": 20000,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 4.85
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.6
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.09
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.28
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_187_SMD_id_10_Facility_tr_5000_1st_15849",
+   "dataset": "TSBX_SMD",
+   "T": 20000,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 4.89
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.59
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.09
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.31
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_197_SMD_id_20_Facility_tr_5000_1st_15144",
+   "dataset": "TSBX_SMD",
+   "T": 20000,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 4.9
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.6
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.11
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.29
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_204_SMD_id_27_Facility_tr_5000_1st_15144",
+   "dataset": "TSBX_SMD",
+   "T": 20000,
+   "period": 212,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 20.01
+   },
+   "MP": {
+    "status": "OK",
+    "s": 1.02
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.56
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.59
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_208_SMD_id_31_Facility_tr_5000_1st_15144",
+   "dataset": "TSBX_SMD",
+   "T": 20000,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 11.86
+   },
+   "MP": {
+    "status": "OK",
+    "s": 1.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.21
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.51
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_149_Stock_id_1_Finance_tr_500_1st_7",
+   "dataset": "TSBX_Stock",
+   "T": 20000,
+   "period": 112,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 10.63
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.98
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.18
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.55
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_155_Stock_id_7_Finance_tr_500_1st_18",
+   "dataset": "TSBX_Stock",
+   "T": 20000,
+   "period": 243,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 9.52
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.62
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.34
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.32
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_160_Stock_id_12_Finance_tr_500_1st_14",
+   "dataset": "TSBX_Stock",
+   "T": 20000,
+   "period": 47,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 1.86
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.62
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.36
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_165_Stock_id_17_Finance_tr_500_1st_7",
+   "dataset": "TSBX_Stock",
+   "T": 20000,
+   "period": 249,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 9.81
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.62
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.32
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.32
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_166_Stock_id_18_Finance_tr_500_1st_18",
+   "dataset": "TSBX_Stock",
+   "T": 20000,
+   "period": 50,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 1.94
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.61
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.32
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_234_SED_id_1_Medical_tr_3740_1st_3840",
+   "dataset": "TSBX_SED",
+   "T": 19999,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 4.89
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.6
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.09
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.28
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_054_WSD_id_26_WebService_tr_2409_1st_2509",
+   "dataset": "TSBX_WSD",
+   "T": 18391,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 4.51
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.53
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.09
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.33
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_139_WSD_id_111_WebService_tr_1701_1st_1801",
+   "dataset": "TSBX_WSD",
+   "T": 18381,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 4.49
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.5
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.09
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.34
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_060_WSD_id_32_WebService_tr_4576_1st_4766",
+   "dataset": "TSBX_WSD",
+   "T": 18305,
+   "period": 20,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.73
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.51
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.3
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_125_WSD_id_97_WebService_tr_2217_1st_2317",
+   "dataset": "TSBX_WSD",
+   "T": 18250,
+   "period": 30,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 1.08
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.51
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.3
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_113_WSD_id_85_WebService_tr_500_1st_335",
+   "dataset": "TSBX_WSD",
+   "T": 18242,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 10.82
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.83
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.19
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.58
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_040_WSD_id_12_WebService_tr_4559_1st_9714",
+   "dataset": "TSBX_WSD",
+   "T": 18236,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 10.82
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.83
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.21
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.58
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_058_WSD_id_30_WebService_tr_1136_1st_1236",
+   "dataset": "TSBX_WSD",
+   "T": 18236,
+   "period": 9,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.39
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.51
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.07
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.33
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_074_WSD_id_46_WebService_tr_990_1st_1090",
+   "dataset": "TSBX_WSD",
+   "T": 18236,
+   "period": 16,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.61
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.52
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.04
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.25
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_099_WSD_id_71_WebService_tr_4559_1st_14411",
+   "dataset": "TSBX_WSD",
+   "T": 18236,
+   "period": 30,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 1.12
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.51
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.31
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_106_WSD_id_78_WebService_tr_3363_1st_3463",
+   "dataset": "TSBX_WSD",
+   "T": 18236,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 4.5
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.49
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.09
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.29
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_130_WSD_id_102_WebService_tr_2362_1st_2462",
+   "dataset": "TSBX_WSD",
+   "T": 18236,
+   "period": 29,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 2.58
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.8
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.06
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.6
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_137_WSD_id_109_WebService_tr_4559_1st_14404",
+   "dataset": "TSBX_WSD",
+   "T": 18236,
+   "period": 30,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 1.1
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.5
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.32
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_039_WSD_id_11_WebService_tr_1746_1st_1846",
+   "dataset": "TSBX_WSD",
+   "T": 18219,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 4.44
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.49
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.08
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.31
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_068_WSD_id_40_WebService_tr_4549_1st_13322",
+   "dataset": "TSBX_WSD",
+   "T": 18197,
+   "period": 30,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 1.08
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.51
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.29
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_043_WSD_id_15_WebService_tr_4521_1st_6828",
+   "dataset": "TSBX_WSD",
+   "T": 18085,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 4.42
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.49
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.08
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.28
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_848_OPPORTUNITY_id_7_HumanActivity_tr_1477_1st_1577",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 18011,
+   "period": 32,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 1.15
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.5
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.29
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_854_OPPORTUNITY_id_13_HumanActivity_tr_1477_1st_1577",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 18011,
+   "period": 34,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 1.21
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.5
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.29
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_870_OPPORTUNITY_id_29_HumanActivity_tr_1477_1st_1577",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 18011,
+   "period": 78,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 6.62
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.8
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.08
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.49
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_089_WSD_id_61_WebService_tr_1010_1st_1110",
+   "dataset": "TSBX_WSD",
+   "T": 17429,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 4.23
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.45
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.07
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.25
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_049_WSD_id_21_WebService_tr_4297_1st_7097",
+   "dataset": "TSBX_WSD",
+   "T": 17189,
+   "period": 6,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.25
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.46
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.1
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.33
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_117_WSD_id_89_WebService_tr_3251_1st_3351",
+   "dataset": "TSBX_WSD",
+   "T": 16376,
+   "period": 7,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.28
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.4
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.08
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.26
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_844_OPPORTUNITY_id_3_HumanActivity_tr_500_1st_566",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 15653,
+   "period": 40,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 2.96
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.59
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.04
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.43
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_857_OPPORTUNITY_id_16_HumanActivity_tr_500_1st_566",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 15653,
+   "period": 167,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "STL": {
+    "status": "OK",
+    "s": 12.37
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.64
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.28
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.53
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_862_OPPORTUNITY_id_21_HumanActivity_tr_500_1st_566",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 15653,
+   "period": 78,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 2.36
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.38
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.27
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_869_OPPORTUNITY_id_28_HumanActivity_tr_500_1st_566",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 15653,
+   "period": 189,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 5.76
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.39
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.14
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.24
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_850_OPPORTUNITY_id_9_HumanActivity_tr_895_1st_995",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 14751,
+   "period": 78,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 2.24
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.34
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.25
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_859_OPPORTUNITY_id_18_HumanActivity_tr_895_1st_995",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 14751,
+   "period": 17,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.52
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.34
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.25
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_094_WSD_id_66_WebService_tr_3309_1st_3914",
+   "dataset": "TSBX_WSD",
+   "T": 13237,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 3.2
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.27
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.05
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.23
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_309_UCR_id_7_Medical_tr_3000_1st_5948",
+   "dataset": "TSBX_UCR",
+   "T": 12000,
+   "period": 218,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 5.1
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.24
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.17
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.19
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_361_UCR_id_59_Medical_tr_3000_1st_7175",
+   "dataset": "TSBX_UCR",
+   "T": 12000,
+   "period": 218,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 5.08
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.24
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.16
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.18
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_415_UCR_id_113_Medical_tr_3000_1st_8612",
+   "dataset": "TSBX_UCR",
+   "T": 12000,
+   "period": 218,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 5.1
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.24
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.16
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.22
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_419_UCR_id_117_Facility_tr_3000_1st_6168",
+   "dataset": "TSBX_UCR",
+   "T": 12000,
+   "period": 218,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 5.09
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.23
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.17
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.22
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_344_UCR_id_42_Sensor_tr_2851_1st_5365",
+   "dataset": "TSBX_UCR",
+   "T": 11406,
+   "period": 98,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 5.33
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.34
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.08
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.42
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_449_UCR_id_147_Sensor_tr_2847_1st_9330",
+   "dataset": "TSBX_UCR",
+   "T": 11388,
+   "period": 98,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 2.17
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.21
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.2
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_493_UCR_id_191_Sensor_tr_2847_1st_9330",
+   "dataset": "TSBX_UCR",
+   "T": 11388,
+   "period": 98,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 2.18
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.2
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.2
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_316_UCR_id_14_Sensor_tr_2833_1st_5988",
+   "dataset": "TSBX_UCR",
+   "T": 11334,
+   "period": 98,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 5.3
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.33
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.08
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.42
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_364_UCR_id_62_Sensor_tr_2833_1st_5988",
+   "dataset": "TSBX_UCR",
+   "T": 11334,
+   "period": 98,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 3.3
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.2
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.2
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_313_UCR_id_11_Sensor_tr_2827_1st_4711",
+   "dataset": "TSBX_UCR",
+   "T": 11308,
+   "period": 98,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 5.28
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.33
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.08
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.42
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_373_UCR_id_71_Sensor_tr_2827_1st_5988",
+   "dataset": "TSBX_UCR",
+   "T": 11308,
+   "period": 98,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 2.15
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.2
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.2
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_405_UCR_id_103_Sensor_tr_2827_1st_5988",
+   "dataset": "TSBX_UCR",
+   "T": 11308,
+   "period": 98,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 2.16
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.2
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.19
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_426_UCR_id_124_Sensor_tr_2827_1st_4711",
+   "dataset": "TSBX_UCR",
+   "T": 11308,
+   "period": 98,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 5.28
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.33
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.08
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.46
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_526_UCR_id_224_Sensor_tr_2827_1st_4711",
+   "dataset": "TSBX_UCR",
+   "T": 11308,
+   "period": 98,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 2.15
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.2
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.21
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_339_UCR_id_37_Sensor_tr_2750_1st_5400",
+   "dataset": "TSBX_UCR",
+   "T": 11000,
+   "period": 81,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 1.72
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.19
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.19
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_369_UCR_id_67_Sensor_tr_2750_1st_5400",
+   "dataset": "TSBX_UCR",
+   "T": 11000,
+   "period": 81,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 1.72
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.19
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.2
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_417_UCR_id_115_Sensor_tr_2750_1st_5400",
+   "dataset": "TSBX_UCR",
+   "T": 11000,
+   "period": 81,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 1.73
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.19
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.23
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_032_WSD_id_4_WebService_tr_4559_1st_11822",
+   "dataset": "TSBX_WSD",
+   "T": 10686,
+   "period": 30,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.64
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.17
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.22
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_310_UCR_id_8_HumanActivity_tr_2631_1st_8285",
+   "dataset": "TSBX_UCR",
+   "T": 10524,
+   "period": 24,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.5
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.17
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.2
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_473_UCR_id_171_HumanActivity_tr_2617_1st_7290",
+   "dataset": "TSBX_UCR",
+   "T": 10468,
+   "period": 24,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.5
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.17
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.2
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_151_Stock_id_3_Finance_tr_500_1st_62",
+   "dataset": "TSBX_Stock",
+   "T": 10000,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 5.93
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.26
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.1
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.29
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_156_Stock_id_8_Finance_tr_500_1st_24",
+   "dataset": "TSBX_Stock",
+   "T": 10000,
+   "period": 6,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.14
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.16
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.05
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.2
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_162_Stock_id_14_Finance_tr_500_1st_4",
+   "dataset": "TSBX_Stock",
+   "T": 10000,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 2.41
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.15
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.04
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.19
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_257_TAO_id_1_Environment_tr_500_1st_3",
+   "dataset": "TSBX_TAO",
+   "T": 10000,
+   "period": 91,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 1.77
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.16
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.18
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_258_TAO_id_2_Environment_tr_500_1st_4",
+   "dataset": "TSBX_TAO",
+   "T": 10000,
+   "period": 122,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 2.35
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.15
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.04
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.17
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_304_UCR_id_2_Medical_tr_2499_1st_7000",
+   "dataset": "TSBX_UCR",
+   "T": 9998,
+   "period": 26,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.51
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.15
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.19
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_437_UCR_id_135_Medical_tr_2499_1st_8000",
+   "dataset": "TSBX_UCR",
+   "T": 9998,
+   "period": 26,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.51
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.15
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.2
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_843_OPPORTUNITY_id_2_HumanActivity_tr_808_1st_908",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 9057,
+   "period": 33,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.59
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.12
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.15
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_847_OPPORTUNITY_id_6_HumanActivity_tr_808_1st_908",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 9057,
+   "period": 17,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.32
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.13
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.18
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_853_OPPORTUNITY_id_12_HumanActivity_tr_808_1st_908",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 9057,
+   "period": 14,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.25
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.13
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.17
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_855_OPPORTUNITY_id_14_HumanActivity_tr_808_1st_908",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 9057,
+   "period": 34,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.6
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.13
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.19
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_856_OPPORTUNITY_id_15_HumanActivity_tr_808_1st_908",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 9057,
+   "period": 34,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.6
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.13
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.18
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_858_OPPORTUNITY_id_17_HumanActivity_tr_808_1st_908",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 9057,
+   "period": 31,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.56
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.13
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.17
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_860_OPPORTUNITY_id_19_HumanActivity_tr_808_1st_908",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 9057,
+   "period": 34,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.6
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.13
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.19
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_863_OPPORTUNITY_id_22_HumanActivity_tr_808_1st_908",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 9057,
+   "period": 35,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.62
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.12
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.14
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_867_OPPORTUNITY_id_26_HumanActivity_tr_808_1st_908",
+   "dataset": "TSBX_OPPORTUNITY",
+   "T": 9057,
+   "period": 125,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 5.38
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.19
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.04
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.15
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_261_IOPS_id_2_WebService_tr_2178_1st_2278",
+   "dataset": "TSBX_IOPS",
+   "T": 8784,
+   "period": 288,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 4.87
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.15
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.23
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.18
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_271_IOPS_id_12_WebService_tr_500_1st_341",
+   "dataset": "TSBX_IOPS",
+   "T": 8784,
+   "period": 288,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 4.88
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.14
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.23
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.16
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_275_IOPS_id_16_WebService_tr_1482_1st_1582",
+   "dataset": "TSBX_IOPS",
+   "T": 8784,
+   "period": 288,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 4.87
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.14
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.23
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.18
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_516_UCR_id_214_HumanActivity_tr_2108_1st_4702",
+   "dataset": "TSBX_UCR",
+   "T": 8432,
+   "period": 24,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.41
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.11
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.18
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_385_UCR_id_83_Environment_tr_2046_1st_6006",
+   "dataset": "TSBX_UCR",
+   "T": 8184,
+   "period": 24,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.4
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.11
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.18
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_387_UCR_id_85_Environment_tr_2046_1st_5549",
+   "dataset": "TSBX_UCR",
+   "T": 8184,
+   "period": 24,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.39
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.1
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.17
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_393_UCR_id_91_Environment_tr_2046_1st_4852",
+   "dataset": "TSBX_UCR",
+   "T": 8184,
+   "period": 24,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.96
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.17
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.38
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_400_UCR_id_98_Environment_tr_2046_1st_5391",
+   "dataset": "TSBX_UCR",
+   "T": 8184,
+   "period": 24,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.4
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.1
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.18
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_411_UCR_id_109_Environment_tr_2046_1st_4852",
+   "dataset": "TSBX_UCR",
+   "T": 8184,
+   "period": 24,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.39
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.1
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.17
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_463_UCR_id_161_Environment_tr_2046_1st_6006",
+   "dataset": "TSBX_UCR",
+   "T": 8184,
+   "period": 24,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.39
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.1
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.17
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_474_UCR_id_172_Environment_tr_2046_1st_6520",
+   "dataset": "TSBX_UCR",
+   "T": 8184,
+   "period": 24,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.4
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.1
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.18
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_495_UCR_id_193_Environment_tr_2046_1st_6520",
+   "dataset": "TSBX_UCR",
+   "T": 8184,
+   "period": 24,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.39
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.1
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.17
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_496_UCR_id_194_Environment_tr_2046_1st_5391",
+   "dataset": "TSBX_UCR",
+   "T": 8184,
+   "period": 24,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.96
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.17
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.38
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_499_UCR_id_197_Environment_tr_2046_1st_5703",
+   "dataset": "TSBX_UCR",
+   "T": 8184,
+   "period": 24,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.96
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.17
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.03
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.39
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_504_UCR_id_202_Environment_tr_2046_1st_5549",
+   "dataset": "TSBX_UCR",
+   "T": 8184,
+   "period": 24,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.4
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.1
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.18
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_506_UCR_id_204_Environment_tr_2046_1st_5549",
+   "dataset": "TSBX_UCR",
+   "T": 8184,
+   "period": 24,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.39
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.1
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.17
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_326_UCR_id_24_Medical_tr_1875_1st_4187",
+   "dataset": "TSBX_UCR",
+   "T": 7501,
+   "period": 183,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 2.64
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.1
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.06
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.15
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_396_UCR_id_94_Medical_tr_1875_1st_5607",
+   "dataset": "TSBX_UCR",
+   "T": 7501,
+   "period": 154,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 2.22
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.1
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.05
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.16
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_436_UCR_id_134_Medical_tr_1875_1st_4526",
+   "dataset": "TSBX_UCR",
+   "T": 7501,
+   "period": 154,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 2.21
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.1
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.04
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.16
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_391_UCR_id_89_Medical_tr_1875_1st_5759",
+   "dataset": "TSBX_UCR",
+   "T": 7500,
+   "period": 183,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 3.89
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.1
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.06
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.16
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_371_UCR_id_69_Medical_tr_1853_1st_6200",
+   "dataset": "TSBX_UCR",
+   "T": 7415,
+   "period": 173,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 2.47
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.1
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.06
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.15
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_334_UCR_id_32_HumanActivity_tr_1671_1st_2764",
+   "dataset": "TSBX_UCR",
+   "T": 6684,
+   "period": 115,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 1.48
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.07
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.16
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_401_UCR_id_99_HumanActivity_tr_1671_1st_5920",
+   "dataset": "TSBX_UCR",
+   "T": 6684,
+   "period": 115,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 2.29
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.08
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.02
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.16
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_267_IOPS_id_8_WebService_tr_1534_1st_1882",
+   "dataset": "TSBX_IOPS",
+   "T": 6138,
+   "period": 282,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 4.78
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.08
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.12
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.14
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "X_269_IOPS_id_10_WebService_tr_1216_1st_1728",
+   "dataset": "TSBX_IOPS",
+   "T": 4866,
+   "period": 15,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "ROLLMAD": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "STL": {
+    "status": "OK",
+    "s": 0.15
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.04
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "IForest": {
+    "status": "OK",
+    "s": 0.15
+   },
+   "ARIMA": {
+    "status": "OK",
+    "s": 0.0
+   }
+  }
+ ]
+}
