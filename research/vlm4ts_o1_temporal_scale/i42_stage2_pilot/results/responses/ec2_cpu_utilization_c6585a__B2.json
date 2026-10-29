@@ -1,0 +1,10 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [\n    [146, 178],\n    [460, 477],\n    [730, 755],\n    [1307, 1325],\n    [1604, 1611],\n    [1886, 1911],\n    [2175, 2192],\n    [2747, 2763],\n    [3049, 3063],\n    [3322, 3342],\n    [3904, 3922]\n  ],\n  \"confidence\": [\n    3,\n    3,\n    3,\n    3,\n    3,\n    3,\n    3,\n    3,\n    3,\n    3,\n    3\n  ]\n}\n```",
+ "prompt_tokens": 1694,
+ "output_tokens": 204,
+ "wall_s": 15.56,
+ "done_reason": "stop",
+ "error": null,
+ "id": "ec2_cpu_utilization_c6585a|B2",
+ "order_pos": 15
+}

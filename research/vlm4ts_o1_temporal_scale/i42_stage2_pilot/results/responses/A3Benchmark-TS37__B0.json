@@ -1,0 +1,10 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[266, 286], [487, 520], [1410, 1435], [1625, 1675]],\n  \"confidence\": [3, 3, 3, 2]\n}\n```",
+ "prompt_tokens": 1037,
+ "output_tokens": 73,
+ "wall_s": 5.4,
+ "done_reason": "stop",
+ "error": null,
+ "id": "A3Benchmark-TS37|B0",
+ "order_pos": 21
+}
