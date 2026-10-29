@@ -1,0 +1,21 @@
+{
+ "raw": "**Anomaly Detection Result**\n\n{\n\"interval_index\": [[338, 355], [398, 402]],\n\"confidence\": [3, 2],\n\"abnormal_description\": \"The series exhibits two clear anomalies. The first interval [338, 355] displays a significant and consistent deviation from the surrounding trend, with values substantially higher than expected, indicating a high-confidence anomaly. The second interval [398, 402] shows a brief but notable spike, suggesting a local irregularity with moderate confidence due to its brevity and the series' overall variability.\"\n}",
+ "http_class": "OK",
+ "done_reason": "stop",
+ "prompt_tokens": 419,
+ "completion_tokens": 117,
+ "wall_s": 34.53,
+ "error": null,
+ "id": "A3Benchmark-TS100|0.001",
+ "order_pos": 17,
+ "model": "llama3.2-vision:90b",
+ "options": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "num_predict": 2048,
+  "num_ctx": 16384
+ },
+ "prompt_sha": "44b93b861c45e2b2298a09c292cdb0fbfebd0af5b40bab64caca4cf00e656987",
+ "image_sha": "ee70a7ece7292cd2e0cd2ce3e7298672187efdf6cc2ef623d9d994dac3f766f2",
+ "t_utc": "2026-10-29T15:12:43Z"
+}

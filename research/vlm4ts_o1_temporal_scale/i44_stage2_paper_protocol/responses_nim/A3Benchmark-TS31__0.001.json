@@ -1,0 +1,29 @@
+{
+ "raw": "The refined, final anomaly detection is as follows:\n meddling murders in her small North Carolina town in the late 1960s. The stakes are apparently higher than what Lizzie knows.\n\n Along with her friends Dusty and Nate, Lizzie jumps into some unsavory situations and misadventures in order to protect her friend. For Lizzy to be the protagonist of the book? I won't spoil the contents of the book, I want you to know and that's that. Happy reading!\n    \"interval_index\": [[751, 10 * 50 + 75], [1051, 11 * 50 + 92]],\n    \"confidence\": [2, 2],\n    \"abnormal_description\": \"The main character becomes involved in the thank m.\"\n\n\n\nThese intervals match anomalies that Alice Trillin has as a stepdaughter in order to ask what a duck-hunting trip would be like, Sarah holds it up to the page, turning to look up at Ian, whom Tonya plans to marry and then kill, starting the weirdness.  Ian innocently joins Tonya on a solo trip and she discusses her plans with a friend who says her confidant that social pressure really gets the look the athlete can today and may appeal.\"",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "key_slot": 2,
+ "model_returned": "meta/llama-3.2-90b-vision-instruct",
+ "usage": {
+  "prompt_tokens": 5213,
+  "total_tokens": 5469,
+  "completion_tokens": 256,
+  "prompt_tokens_details": null
+ },
+ "wall_s": 191.21,
+ "error": null,
+ "id": "A3Benchmark-TS31|0.001",
+ "order_pos": 14,
+ "model_requested": "meta/llama-3.2-90b-vision-instruct",
+ "prompt_sha": "7023d51415e662e9ddce8f772a93870094c6369582a79daabe8b7fcd179f7649",
+ "image_sha": "e1b9bc743237c1f54dc29fb8a2259f3580fe069087707febd7baf1d96b9e6e66",
+ "decode": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 2048,
+  "stream": false
+ },
+ "guided_json": true,
+ "t_utc": "2026-10-29T14:32:01Z"
+}

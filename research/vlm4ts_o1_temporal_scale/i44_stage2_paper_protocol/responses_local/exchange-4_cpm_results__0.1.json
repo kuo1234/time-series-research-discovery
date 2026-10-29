@@ -1,0 +1,21 @@
+{
+ "raw": "**Interval Index:** [[347, 395], [488, 539], [1261, 1300], [1383, 1418]]\n**Confidence:** [2, 3, 2, 3]\n**Abnormal Description:** The time series exhibits anomalies in the specified intervals. The first interval [347, 395] shows a subtle yet clear deviation from the overall trend, warranting medium confidence. The second interval [488, 539] displays a strong, statistically significant spike, justifying high confidence. Similarly, the third interval [1261, 1300] and fourth interval [1383, 1418] demonstrate distinct level shifts and abrupt changes, respectively, both with high confidence. Notably, the preliminary window [1568, 1568] appears to be an isolated point and lacks sufficient evidence for inclusion as an anomaly.",
+ "http_class": "OK",
+ "done_reason": "stop",
+ "prompt_tokens": 435,
+ "completion_tokens": 180,
+ "wall_s": 59.67,
+ "error": null,
+ "id": "exchange-4_cpm_results|0.1",
+ "order_pos": 27,
+ "model": "llama3.2-vision:90b",
+ "options": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "num_predict": 2048,
+  "num_ctx": 16384
+ },
+ "prompt_sha": "3a00f99273be523878f9894f7b031e810231d23295c3c76b2c9954fb186daa8d",
+ "image_sha": "e23205ec92a3f4227346d28502b835e4a8cae41735149b9c00bbe6ff2c3c018d",
+ "t_utc": "2026-10-29T15:24:13Z"
+}

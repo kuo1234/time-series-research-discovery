@@ -1,0 +1,21 @@
+{
+ "raw": "{\"interval_index\": [[774, 808], [1016, 1079]], \"confidence\": [2, 3], \"abnormal_description\": \"The intervals [774, 808] and [1016, 1079] exhibit anomalies in the time series. The first interval shows a subtle but noticeable deviation from the overall trend, warranting medium confidence. In contrast, the second interval displays a clear and significant spike, indicating high confidence in its anomaly status based on statistical irregularity.\"}",
+ "http_class": "OK",
+ "done_reason": "stop",
+ "prompt_tokens": 413,
+ "completion_tokens": 104,
+ "wall_s": 36.72,
+ "error": null,
+ "id": "A3Benchmark-TS56|0.1",
+ "order_pos": 21,
+ "model": "llama3.2-vision:90b",
+ "options": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "num_predict": 2048,
+  "num_ctx": 16384
+ },
+ "prompt_sha": "02f058f7565de2b8f4ca99202e795a6920ac25b1609e16e0505dbd154d5dd83e",
+ "image_sha": "0280b240ad8b3d28fe7719466488c35400ad4ab9f1f2c46bc9f297e51567f2e6",
+ "t_utc": "2026-10-29T15:17:41Z"
+}

@@ -1,0 +1,21 @@
+{
+ "raw": "{\n  \"interval_index\": [[364, 378], [507, 525]],\n  \"confidence\": [2, 3],\n  \"abnormal_description\": \"Two intervals were identified as abnormalities. The first interval, from index 364 to 378, shows a medium-confidence local irregularity with a noticeable spike in the signal value. The second interval, from index 507 to 525, exhibits high-confidence statistical evidence of an anomaly with a clear level shift in the signal trend. These intervals break the overall temporal continuity and statistical patterns observed in the rest of the series.\"\n}",
+ "http_class": "OK",
+ "done_reason": "stop",
+ "prompt_tokens": 411,
+ "completion_tokens": 120,
+ "wall_s": 35.36,
+ "error": null,
+ "id": "exchange-4_cpm_results|0.001",
+ "order_pos": 29,
+ "model": "llama3.2-vision:90b",
+ "options": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "num_predict": 2048,
+  "num_ctx": 16384
+ },
+ "prompt_sha": "0a929c18ab154c948459886c26a51d71ed5bdf44ab0e77ebbc2d49c1a3a74b08",
+ "image_sha": "e23205ec92a3f4227346d28502b835e4a8cae41735149b9c00bbe6ff2c3c018d",
+ "t_utc": "2026-10-29T15:26:14Z"
+}

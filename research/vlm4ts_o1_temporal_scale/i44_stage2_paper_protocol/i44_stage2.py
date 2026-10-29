@@ -206,7 +206,8 @@ def evaluate(RUN, OUT):
                     conf1_removed_tp=sum(any(ov(e, p) for e in iv) for p, _ in removed),
                     conf_hist=json.dumps({c: sum(1 for _, x in raw_iv if x == c) for c in (1, 2, 3)}) if conf_ok else None,
                     has_description=isinstance(res, dict) and isinstance(res.get("abnormal_description"), str),
-                    prompt_tokens=(r.get("usage") or {}).get("prompt_tokens"), completion_tokens=(r.get("usage") or {}).get("completion_tokens"),
+                    prompt_tokens=(r.get("usage") or {}).get("prompt_tokens", r.get("prompt_tokens")),   # NIM: usage{}; ollama: top level
+                    completion_tokens=(r.get("usage") or {}).get("completion_tokens", r.get("completion_tokens")),
                     wall_s=r.get("wall_s"), finish=r.get("finish_reason"))
         for v, pred in variants.items():
             pred = sorted(set(pred)); rec = eu.make_window_eval_record(iv, pred)
@@ -223,7 +224,9 @@ def evaluate(RUN, OUT):
                              lost_recall=int(sum(g and not h for h, g in zip(hit, hit1))),
                              cand_fp=sum(1 for p in pred if not any(ov(e, p) for e in iv)),
                              orion_tp=int(otp), orion_fp=int(ofp), orion_fn=int(ofn), repo_tp=int(rec["TP"]), repo_fp=int(rec["FP"]), repo_fn=int(rec["FN"])))
-    D = pd.DataFrame(rows); D.to_csv(OUT / "i44_series_alpha_variant.csv", index=False)
+    D = pd.DataFrame(rows)
+    for k in ("prompt_tokens", "completion_tokens", "wall_s"): D[k] = pd.to_numeric(D[k], errors="coerce")
+    D.to_csv(OUT / "i44_series_alpha_variant.csv", index=False)
     D["grp"] = np.where(D.role == "point_anomaly", "A3_point", np.where(D.role == "normal_control_declared", "NORMAL_CONTROL", "NAB_long"))
     f1 = lambda tp, fp, fn: 2 * tp / (2 * tp + fp + fn) if (2 * tp + fp + fn) else float("nan")
     out = []

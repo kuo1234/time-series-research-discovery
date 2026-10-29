@@ -1,0 +1,21 @@
+{
+ "raw": "{\n\"interval_index\": [[2903, 2948], [2982, 3152]],\n\"confidence\": [2, 3],\n\"abnormal_description\": \"The intervals appear to have sudden spikes in signal values that significantly deviate from the overall trend of the time series. These spikes are not consistent with the general pattern and warrant further investigation.\"\n}",
+ "http_class": "OK",
+ "done_reason": "stop",
+ "prompt_tokens": 415,
+ "completion_tokens": 75,
+ "wall_s": 22.27,
+ "error": null,
+ "id": "art_load_balancer_spikes|0.01",
+ "order_pos": 25,
+ "model": "llama3.2-vision:90b",
+ "options": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "num_predict": 2048,
+  "num_ctx": 16384
+ },
+ "prompt_sha": "e73c02accf799c540328aad7b6a3fc8468fc217e87967f7a6c1ee267c871e5dc",
+ "image_sha": "fcea118fe6f9d5e73f8f622e0e96b8d3cfbd09b99abebf592249335ac1b9c26d",
+ "t_utc": "2026-10-29T15:22:02Z"
+}

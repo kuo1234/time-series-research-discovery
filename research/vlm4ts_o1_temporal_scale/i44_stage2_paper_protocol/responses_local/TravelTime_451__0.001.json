@@ -1,0 +1,21 @@
+{
+ "raw": "{\n\"interval_index\": [[67, 82]],\n\"confidence\": [3],\n\"abnormal_description\": \"The given interval [67, 82] is anomalous due to a clear spike, which is inconsistent with the overall trend. This deviation does not appear to be an artifact of slicing, and its abruptness suggests a potential anomaly.\"\n}",
+ "http_class": "OK",
+ "done_reason": "stop",
+ "prompt_tokens": 405,
+ "completion_tokens": 72,
+ "wall_s": 21.4,
+ "error": null,
+ "id": "TravelTime_451|0.001",
+ "order_pos": 32,
+ "model": "llama3.2-vision:90b",
+ "options": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "num_predict": 2048,
+  "num_ctx": 16384
+ },
+ "prompt_sha": "9a1bd7d4b4cd866249d9069dae0041ad739a5298a86bdfa5e800362ee64dd2d8",
+ "image_sha": "539da2d60822f7a87b09a508cb00143c26b83a8b147c566090aa782e8dd9f2e8",
+ "t_utc": "2026-10-29T15:29:10Z"
+}
