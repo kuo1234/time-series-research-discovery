@@ -1,0 +1,1100 @@
+{
+ "requests": [
+  {
+   "id": "A3Benchmark-TS37|0.1",
+   "series": "A3Benchmark-TS37",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.1",
+   "stage1": [
+    [
+     256,
+     292
+    ],
+    [
+     473,
+     525
+    ],
+    [
+     1399,
+     1438
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.1): [[256, 292], [473, 525], [1399, 1438]]",
+   "prompt_sha": "170916ba400859de897570bcf5e615b3595b8e405dc32f1df70dfd645c013f74",
+   "code_prompt_sha": "6f60105012f904cf924a398cd013e0c7e01b24d6fd586924d914a891bc59ccf7",
+   "image": "A3Benchmark-TS37_timeseries_raw.png",
+   "image_sha": "797bad9b5944be94045f74518e178c4e3f24bd985d7ad824cb5ae2f3c07bd1f6"
+  },
+  {
+   "id": "A3Benchmark-TS37|0.01",
+   "series": "A3Benchmark-TS37",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.01",
+   "stage1": [
+    [
+     263,
+     284
+    ],
+    [
+     479,
+     517
+    ],
+    [
+     1410,
+     1428
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.01): [[263, 284], [479, 517], [1410, 1428]]",
+   "prompt_sha": "a2c4e7ef060bc339cf0e54a12334019c3a155808296a03c430c07139d268b7c7",
+   "code_prompt_sha": "a2bef43c503ea8359ab15af2eb3ff5de0328491e5691978deb7eeffabd289ee9",
+   "image": "A3Benchmark-TS37_timeseries_raw.png",
+   "image_sha": "797bad9b5944be94045f74518e178c4e3f24bd985d7ad824cb5ae2f3c07bd1f6"
+  },
+  {
+   "id": "A3Benchmark-TS37|0.001",
+   "series": "A3Benchmark-TS37",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.001",
+   "stage1": [
+    [
+     267,
+     280
+    ],
+    [
+     483,
+     513
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.001): [[267, 280], [483, 513]]",
+   "prompt_sha": "f3af618cf522e98177afa61316eb495250f7f4141659e7fe23a21eeaa2094687",
+   "code_prompt_sha": "74303487319cd06ea23fc26a9e9a3f86340ed94fa1b8d06438cb7ffa8d7ce156",
+   "image": "A3Benchmark-TS37_timeseries_raw.png",
+   "image_sha": "797bad9b5944be94045f74518e178c4e3f24bd985d7ad824cb5ae2f3c07bd1f6"
+  },
+  {
+   "id": "A3Benchmark-TS64|0.1",
+   "series": "A3Benchmark-TS64",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.1",
+   "stage1": [
+    [
+     87,
+     109
+    ],
+    [
+     453,
+     523
+    ],
+    [
+     1351,
+     1395
+    ],
+    [
+     1618,
+     1670
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.1): [[87, 109], [453, 523], [1351, 1395], [1618, 1670]]",
+   "prompt_sha": "a646aff2b5fd5ea100528449e0ba73685a0bd480d9280ff6f66a9491764c779a",
+   "code_prompt_sha": "336cd9eed9f46009bac8eb6b94ce915296ff478748541c0f8e7ea16f1e16674b",
+   "image": "A3Benchmark-TS64_timeseries_raw.png",
+   "image_sha": "764530af78cbd52e8dce8f7cf6e13186792975261609573f9d81afe14470eb00"
+  },
+  {
+   "id": "A3Benchmark-TS64|0.01",
+   "series": "A3Benchmark-TS64",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.01",
+   "stage1": [
+    [
+     463,
+     515
+    ],
+    [
+     1361,
+     1386
+    ],
+    [
+     1623,
+     1664
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.01): [[463, 515], [1361, 1386], [1623, 1664]]",
+   "prompt_sha": "c25d8a4466f0a82f8b2402a0d1a402d8c9a653d9da350b891e9c0440f6edd6c4",
+   "code_prompt_sha": "4170f890ba9b63d814d5326ffb36740bd28e74a04f82860de8c97b73fbc21567",
+   "image": "A3Benchmark-TS64_timeseries_raw.png",
+   "image_sha": "764530af78cbd52e8dce8f7cf6e13186792975261609573f9d81afe14470eb00"
+  },
+  {
+   "id": "A3Benchmark-TS64|0.001",
+   "series": "A3Benchmark-TS64",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.001",
+   "stage1": [
+    [
+     487,
+     508
+    ],
+    [
+     1369,
+     1380
+    ],
+    [
+     1627,
+     1635
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.001): [[487, 508], [1369, 1380], [1627, 1635]]",
+   "prompt_sha": "06441e31f269a8eec9518c03e5e18724f3045a9a23110a358cd0038da020d828",
+   "code_prompt_sha": "2ec22a60baf637f13b173bd23a1c8ecac1a7fbcdd9370459bbffddcf2d5207d9",
+   "image": "A3Benchmark-TS64_timeseries_raw.png",
+   "image_sha": "764530af78cbd52e8dce8f7cf6e13186792975261609573f9d81afe14470eb00"
+  },
+  {
+   "id": "A3Benchmark-TS58|0.1",
+   "series": "A3Benchmark-TS58",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.1",
+   "stage1": [
+    [
+     117,
+     129
+    ],
+    [
+     715,
+     726
+    ],
+    [
+     865,
+     881
+    ],
+    [
+     959,
+     962
+    ],
+    [
+     1034,
+     1063
+    ],
+    [
+     1204,
+     1222
+    ],
+    [
+     1226,
+     1248
+    ],
+    [
+     1294,
+     1302
+    ],
+    [
+     1373,
+     1388
+    ],
+    [
+     1438,
+     1451
+    ],
+    [
+     1528,
+     1543
+    ],
+    [
+     1564,
+     1567
+    ],
+    [
+     1652,
+     1668
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.1): [[117, 129], [715, 726], [865, 881], [959, 962], [1034, 1063], [1204, 1222], [1226, 1248], [1294, 1302], [1373, 1388], [1438, 1451], [1528, 1543], [1564, 1567], [1652, 1668]]",
+   "prompt_sha": "49bf7932c4035e852e365f46b48bd81e090ec7c186785d254399ae92e83fc462",
+   "code_prompt_sha": "d1feb773de6d1e0134f7a993c9ce6438beb04fbca84e33c42f6865b2c66b5b94",
+   "image": "A3Benchmark-TS58_timeseries_raw.png",
+   "image_sha": "876cd26c0acd91381141a79259627f18c369d8da04f4b099f2543725c1da1bf1"
+  },
+  {
+   "id": "A3Benchmark-TS58|0.01",
+   "series": "A3Benchmark-TS58",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.01",
+   "stage1": [
+    [
+     1656,
+     1662
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.01): [[1656, 1662]]",
+   "prompt_sha": "16395e3115450a445e5d751bc7f8b080223f9cf6134b25545935a842a1935a5c",
+   "code_prompt_sha": "53523ce6c577c5885809097026aab76575269bddb68a4b64b3c1c3b1fbbf40fe",
+   "image": "A3Benchmark-TS58_timeseries_raw.png",
+   "image_sha": "876cd26c0acd91381141a79259627f18c369d8da04f4b099f2543725c1da1bf1"
+  },
+  {
+   "id": "A3Benchmark-TS58|0.001",
+   "series": "A3Benchmark-TS58",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.001",
+   "stage1": [],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.001): []",
+   "prompt_sha": "d9370e221bc17f7ea9b284ad0b2832487b8d8d197fde42bc6797f3e36f34a414",
+   "code_prompt_sha": "1d693137fbb5dde6be648c51444e265454e27b5c4f86a627c4c1695cace67081",
+   "image": "A3Benchmark-TS58_timeseries_raw.png",
+   "image_sha": "876cd26c0acd91381141a79259627f18c369d8da04f4b099f2543725c1da1bf1"
+  },
+  {
+   "id": "A3Benchmark-TS10|0.1",
+   "series": "A3Benchmark-TS10",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.1",
+   "stage1": [
+    [
+     783,
+     819
+    ],
+    [
+     941,
+     957
+    ],
+    [
+     1155,
+     1244
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.1): [[783, 819], [941, 957], [1155, 1244]]",
+   "prompt_sha": "25b003e3371eca0866435782eb25546c96e8248cb434da17049b9fb5653d4478",
+   "code_prompt_sha": "30367b241d963477956008dc3f8d44b8b57b5426fa6fa517ced33e328b5b79d8",
+   "image": "A3Benchmark-TS10_timeseries_raw.png",
+   "image_sha": "294aeaf7cfb9aab062abbf7faba53f15a2f8ee660764a72a38da131c9b23469e"
+  },
+  {
+   "id": "A3Benchmark-TS10|0.01",
+   "series": "A3Benchmark-TS10",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.01",
+   "stage1": [
+    [
+     792,
+     812
+    ],
+    [
+     1163,
+     1202
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.01): [[792, 812], [1163, 1202]]",
+   "prompt_sha": "5f5285d50fbec19d64b26d629120f7e50ddd91614a5b5f604a030ef4b884f260",
+   "code_prompt_sha": "6ab7b88d9db20f0e12f7f484dfb0167d7cec191590ef519bdbd860f529ec56cc",
+   "image": "A3Benchmark-TS10_timeseries_raw.png",
+   "image_sha": "294aeaf7cfb9aab062abbf7faba53f15a2f8ee660764a72a38da131c9b23469e"
+  },
+  {
+   "id": "A3Benchmark-TS10|0.001",
+   "series": "A3Benchmark-TS10",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.001",
+   "stage1": [
+    [
+     799,
+     807
+    ],
+    [
+     1166,
+     1197
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.001): [[799, 807], [1166, 1197]]",
+   "prompt_sha": "27176cbe6fb8022f2ad8b3926129d64655db618cbc43c5ef1dccb00f93fc75fc",
+   "code_prompt_sha": "b7916d5ac7c3f1323e8a8454519afdb99c880ae67a67b9f26dd0eb081e96f30e",
+   "image": "A3Benchmark-TS10_timeseries_raw.png",
+   "image_sha": "294aeaf7cfb9aab062abbf7faba53f15a2f8ee660764a72a38da131c9b23469e"
+  },
+  {
+   "id": "A3Benchmark-TS31|0.1",
+   "series": "A3Benchmark-TS31",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.1",
+   "stage1": [
+    [
+     689,
+     737
+    ],
+    [
+     1043,
+     1102
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.1): [[689, 737], [1043, 1102]]",
+   "prompt_sha": "0ce39f1a5629db2c4cddeb9187251f29b05603fb6f0322328dbb6eade372a21c",
+   "code_prompt_sha": "173945800a234d599545c6d7159a98fc0a991a80a5f8d98935b40d0aca941efe",
+   "image": "A3Benchmark-TS31_timeseries_raw.png",
+   "image_sha": "e1b9bc743237c1f54dc29fb8a2259f3580fe069087707febd7baf1d96b9e6e66"
+  },
+  {
+   "id": "A3Benchmark-TS31|0.01",
+   "series": "A3Benchmark-TS31",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.01",
+   "stage1": [
+    [
+     697,
+     732
+    ],
+    [
+     1055,
+     1096
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.01): [[697, 732], [1055, 1096]]",
+   "prompt_sha": "ae0aaa87b72fb8314bc3adfb89e1610a61f9d56136fddfdfd42dff19bcdca787",
+   "code_prompt_sha": "1b2c46a3078467e5ab2c8523d7f686124c3016f6006d8ce7b91e6d8446ce0c74",
+   "image": "A3Benchmark-TS31_timeseries_raw.png",
+   "image_sha": "e1b9bc743237c1f54dc29fb8a2259f3580fe069087707febd7baf1d96b9e6e66"
+  },
+  {
+   "id": "A3Benchmark-TS31|0.001",
+   "series": "A3Benchmark-TS31",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.001",
+   "stage1": [
+    [
+     701,
+     728
+    ],
+    [
+     1061,
+     1092
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.001): [[701, 728], [1061, 1092]]",
+   "prompt_sha": "7023d51415e662e9ddce8f772a93870094c6369582a79daabe8b7fcd179f7649",
+   "code_prompt_sha": "ffc860b421e4ebacdee2edd36f6aa3dbd078b635545ff20fd9e13c48d8fe4541",
+   "image": "A3Benchmark-TS31_timeseries_raw.png",
+   "image_sha": "e1b9bc743237c1f54dc29fb8a2259f3580fe069087707febd7baf1d96b9e6e66"
+  },
+  {
+   "id": "A3Benchmark-TS100|0.1",
+   "series": "A3Benchmark-TS100",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.1",
+   "stage1": [
+    [
+     330,
+     429
+    ],
+    [
+     1264,
+     1290
+    ],
+    [
+     1358,
+     1394
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.1): [[330, 429], [1264, 1290], [1358, 1394]]",
+   "prompt_sha": "b554e00810c4960861d6bb9df2abd7fe377d64455bbe5334c9a586d09fc6f593",
+   "code_prompt_sha": "bb09f245f931842d2571b37a5430799fe89d4ed825f5d9b891220e2d2a2a049c",
+   "image": "A3Benchmark-TS100_timeseries_raw.png",
+   "image_sha": "ee70a7ece7292cd2e0cd2ce3e7298672187efdf6cc2ef623d9d994dac3f766f2"
+  },
+  {
+   "id": "A3Benchmark-TS100|0.01",
+   "series": "A3Benchmark-TS100",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.01",
+   "stage1": [
+    [
+     335,
+     361
+    ],
+    [
+     391,
+     409
+    ],
+    [
+     1271,
+     1282
+    ],
+    [
+     1364,
+     1388
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.01): [[335, 361], [391, 409], [1271, 1282], [1364, 1388]]",
+   "prompt_sha": "ed43798d60134b7b398a450ad7b09ba1afb769e4315660b85e3cb169293a354c",
+   "code_prompt_sha": "60670ae3a76840015f805acacce60278c42185964da385ed051b688212e5533c",
+   "image": "A3Benchmark-TS100_timeseries_raw.png",
+   "image_sha": "ee70a7ece7292cd2e0cd2ce3e7298672187efdf6cc2ef623d9d994dac3f766f2"
+  },
+  {
+   "id": "A3Benchmark-TS100|0.001",
+   "series": "A3Benchmark-TS100",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.001",
+   "stage1": [
+    [
+     338,
+     355
+    ],
+    [
+     398,
+     402
+    ],
+    [
+     1368,
+     1385
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.001): [[338, 355], [398, 402], [1368, 1385]]",
+   "prompt_sha": "44b93b861c45e2b2298a09c292cdb0fbfebd0af5b40bab64caca4cf00e656987",
+   "code_prompt_sha": "26e1568c5ce94d6c4cbb97907f328328e55e37d29f8f4180a73a70e3d3cb2915",
+   "image": "A3Benchmark-TS100_timeseries_raw.png",
+   "image_sha": "ee70a7ece7292cd2e0cd2ce3e7298672187efdf6cc2ef623d9d994dac3f766f2"
+  },
+  {
+   "id": "A3Benchmark-TS69|0.1",
+   "series": "A3Benchmark-TS69",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.1",
+   "stage1": [
+    [
+     554,
+     628
+    ],
+    [
+     823,
+     837
+    ],
+    [
+     1350,
+     1367
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.1): [[554, 628], [823, 837], [1350, 1367]]",
+   "prompt_sha": "6238dc962476f154cdbeca20a8bc5cb41e77ae7d08cf6a398148a9287d9c7895",
+   "code_prompt_sha": "8fcf68190ef208af6312723b2d245eab06877302a2121c4be3dc65ccee4af56e",
+   "image": "A3Benchmark-TS69_timeseries_raw.png",
+   "image_sha": "802f05824aea395857435993694b32d68c433bc12ff3ddb274df6c71d5572d92"
+  },
+  {
+   "id": "A3Benchmark-TS69|0.01",
+   "series": "A3Benchmark-TS69",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.01",
+   "stage1": [
+    [
+     563,
+     621
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.01): [[563, 621]]",
+   "prompt_sha": "76c509172ad9537e2cd438a442d92ba6e4f0b23ac0a78a0c165ff26e2dd7927f",
+   "code_prompt_sha": "89be4f76d63588f957d7a3de8dea44e3ac6fc7bc75c2ddfb746506cfb1dca473",
+   "image": "A3Benchmark-TS69_timeseries_raw.png",
+   "image_sha": "802f05824aea395857435993694b32d68c433bc12ff3ddb274df6c71d5572d92"
+  },
+  {
+   "id": "A3Benchmark-TS69|0.001",
+   "series": "A3Benchmark-TS69",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.001",
+   "stage1": [
+    [
+     567,
+     614
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.001): [[567, 614]]",
+   "prompt_sha": "e3c0a2de45106df11c0cd4740c99353bd99a6aec470e3b255e205288b75e660f",
+   "code_prompt_sha": "1e65fe9b7c815deed1196221bf0dc6b4467b842e4792d7f620b909ce93a91011",
+   "image": "A3Benchmark-TS69_timeseries_raw.png",
+   "image_sha": "802f05824aea395857435993694b32d68c433bc12ff3ddb274df6c71d5572d92"
+  },
+  {
+   "id": "A3Benchmark-TS56|0.1",
+   "series": "A3Benchmark-TS56",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.1",
+   "stage1": [
+    [
+     774,
+     808
+    ],
+    [
+     1016,
+     1079
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.1): [[774, 808], [1016, 1079]]",
+   "prompt_sha": "02f058f7565de2b8f4ca99202e795a6920ac25b1609e16e0505dbd154d5dd83e",
+   "code_prompt_sha": "42f09469460e8ee0dd1638527558f4c6796f69f0e2f3740f13b1c006dcb893bb",
+   "image": "A3Benchmark-TS56_timeseries_raw.png",
+   "image_sha": "0280b240ad8b3d28fe7719466488c35400ad4ab9f1f2c46bc9f297e51567f2e6"
+  },
+  {
+   "id": "A3Benchmark-TS56|0.01",
+   "series": "A3Benchmark-TS56",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.01",
+   "stage1": [
+    [
+     782,
+     799
+    ],
+    [
+     1030,
+     1069
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.01): [[782, 799], [1030, 1069]]",
+   "prompt_sha": "0c258cc833ef2a3b38d41c5455e3ecff51315eb80edc934843427813eefcb8b3",
+   "code_prompt_sha": "31ed835162014e4e92c45cac64b8154f3df39fecfb1cd3866d190fa5622a7a06",
+   "image": "A3Benchmark-TS56_timeseries_raw.png",
+   "image_sha": "0280b240ad8b3d28fe7719466488c35400ad4ab9f1f2c46bc9f297e51567f2e6"
+  },
+  {
+   "id": "A3Benchmark-TS56|0.001",
+   "series": "A3Benchmark-TS56",
+   "set": "A3",
+   "dataset": "YAHOOA3",
+   "role": "point_anomaly",
+   "alpha": "0.001",
+   "stage1": [
+    [
+     1033,
+     1066
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.001): [[1033, 1066]]",
+   "prompt_sha": "74fc51d45b2575c8c71eedc9e13c7043f26980d35eaf4f3c7c86c3a558ff321f",
+   "code_prompt_sha": "ed25d7a112c2744453b128038d8de582d86c7dcc478262e83b41a16373c27188",
+   "image": "A3Benchmark-TS56_timeseries_raw.png",
+   "image_sha": "0280b240ad8b3d28fe7719466488c35400ad4ab9f1f2c46bc9f297e51567f2e6"
+  },
+  {
+   "id": "art_load_balancer_spikes|0.1",
+   "series": "art_load_balancer_spikes",
+   "set": "NABDEV",
+   "dataset": "artificialWithAnomaly",
+   "role": "long_event",
+   "alpha": "0.1",
+   "stage1": [
+    [
+     187,
+     238
+    ],
+    [
+     1394,
+     1467
+    ],
+    [
+     2668,
+     2696
+    ],
+    [
+     2860,
+     3173
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.1): [[187, 238], [1394, 1467], [2668, 2696], [2860, 3173]]",
+   "prompt_sha": "2c09115854b49351024a01de97e040800f1f00f4caa26d2f0d86c8234ad915a1",
+   "code_prompt_sha": "f21eaae0aa143fe89a965d5e8f7bd5c0e655e169a6480018ea73fb438433fff4",
+   "image": "art_load_balancer_spikes_timeseries_raw.png",
+   "image_sha": "fcea118fe6f9d5e73f8f622e0e96b8d3cfbd09b99abebf592249335ac1b9c26d"
+  },
+  {
+   "id": "art_load_balancer_spikes|0.01",
+   "series": "art_load_balancer_spikes",
+   "set": "NABDEV",
+   "dataset": "artificialWithAnomaly",
+   "role": "long_event",
+   "alpha": "0.01",
+   "stage1": [
+    [
+     2903,
+     2948
+    ],
+    [
+     2982,
+     3152
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.01): [[2903, 2948], [2982, 3152]]",
+   "prompt_sha": "e73c02accf799c540328aad7b6a3fc8468fc217e87967f7a6c1ee267c871e5dc",
+   "code_prompt_sha": "297e5e7e7a72e2840a778be835309408b6e2f8f0a79746e11d3e7f43c03da46a",
+   "image": "art_load_balancer_spikes_timeseries_raw.png",
+   "image_sha": "fcea118fe6f9d5e73f8f622e0e96b8d3cfbd09b99abebf592249335ac1b9c26d"
+  },
+  {
+   "id": "art_load_balancer_spikes|0.001",
+   "series": "art_load_balancer_spikes",
+   "set": "NABDEV",
+   "dataset": "artificialWithAnomaly",
+   "role": "long_event",
+   "alpha": "0.001",
+   "stage1": [],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.001): []",
+   "prompt_sha": "d9370e221bc17f7ea9b284ad0b2832487b8d8d197fde42bc6797f3e36f34a414",
+   "code_prompt_sha": "1d693137fbb5dde6be648c51444e265454e27b5c4f86a627c4c1695cace67081",
+   "image": "art_load_balancer_spikes_timeseries_raw.png",
+   "image_sha": "fcea118fe6f9d5e73f8f622e0e96b8d3cfbd09b99abebf592249335ac1b9c26d"
+  },
+  {
+   "id": "exchange-4_cpm_results|0.1",
+   "series": "exchange-4_cpm_results",
+   "set": "NABDEV",
+   "dataset": "realAdExchange",
+   "role": "long_event",
+   "alpha": "0.1",
+   "stage1": [
+    [
+     347,
+     395
+    ],
+    [
+     488,
+     539
+    ],
+    [
+     1261,
+     1300
+    ],
+    [
+     1383,
+     1418
+    ],
+    [
+     1568,
+     1568
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.1): [[347, 395], [488, 539], [1261, 1300], [1383, 1418], [1568, 1568]]",
+   "prompt_sha": "3a00f99273be523878f9894f7b031e810231d23295c3c76b2c9954fb186daa8d",
+   "code_prompt_sha": "b60722188e2069b5a726ab1697fc445929f5a34aa5b1c3f072c4d94f7953850d",
+   "image": "exchange-4_cpm_results_timeseries_raw.png",
+   "image_sha": "e23205ec92a3f4227346d28502b835e4a8cae41735149b9c00bbe6ff2c3c018d"
+  },
+  {
+   "id": "exchange-4_cpm_results|0.01",
+   "series": "exchange-4_cpm_results",
+   "set": "NABDEV",
+   "dataset": "realAdExchange",
+   "role": "long_event",
+   "alpha": "0.01",
+   "stage1": [
+    [
+     358,
+     385
+    ],
+    [
+     500,
+     530
+    ],
+    [
+     1270,
+     1287
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.01): [[358, 385], [500, 530], [1270, 1287]]",
+   "prompt_sha": "8401d73660854061eaa4568ba7f910964a75fcee47ff355b000aaec71d098bb5",
+   "code_prompt_sha": "d074ae4eeb1ea6c1ac8b9cad697087acb6aa2c0973f305067389d868731b16b3",
+   "image": "exchange-4_cpm_results_timeseries_raw.png",
+   "image_sha": "e23205ec92a3f4227346d28502b835e4a8cae41735149b9c00bbe6ff2c3c018d"
+  },
+  {
+   "id": "exchange-4_cpm_results|0.001",
+   "series": "exchange-4_cpm_results",
+   "set": "NABDEV",
+   "dataset": "realAdExchange",
+   "role": "long_event",
+   "alpha": "0.001",
+   "stage1": [
+    [
+     364,
+     378
+    ],
+    [
+     507,
+     525
+    ]
+   ],
+   "stage1_source": "PHASE_R_UPSTREAM_JSON",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.001): [[364, 378], [507, 525]]",
+   "prompt_sha": "0a929c18ab154c948459886c26a51d71ed5bdf44ab0e77ebbc2d49c1a3a74b08",
+   "code_prompt_sha": "751a840d332bb35c96f61a3f7744d5658b7c974a443a1c8f2201d9832e7350b1",
+   "image": "exchange-4_cpm_results_timeseries_raw.png",
+   "image_sha": "e23205ec92a3f4227346d28502b835e4a8cae41735149b9c00bbe6ff2c3c018d"
+  },
+  {
+   "id": "TravelTime_451|0.1",
+   "series": "TravelTime_451",
+   "set": "NABU",
+   "dataset": "realTraffic",
+   "role": "long_event",
+   "alpha": "0.1",
+   "stage1": [
+    [
+     0,
+     26
+    ],
+    [
+     49,
+     99
+    ],
+    [
+     182,
+     229
+    ],
+    [
+     274,
+     303
+    ],
+    [
+     544,
+     613
+    ],
+    [
+     1455,
+     1484
+    ],
+    [
+     1741,
+     1763
+    ]
+   ],
+   "stage1_source": "PR39_REPLAY_ORIG_CAUSAL",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.1): [[0, 26], [49, 99], [182, 229], [274, 303], [544, 613], [1455, 1484], [1741, 1763]]",
+   "prompt_sha": "407eb7ac2017c54808ce969a0e9ee65ebaee43783ec67f17c8b27aab4a71dc37",
+   "code_prompt_sha": "e0f7fdef9912db895595d5fe574beebe469a7c4b6789e6d0aecd9036dcf3b4a2",
+   "image": "TravelTime_451_timeseries_raw.png",
+   "image_sha": "539da2d60822f7a87b09a508cb00143c26b83a8b147c566090aa782e8dd9f2e8"
+  },
+  {
+   "id": "TravelTime_451|0.01",
+   "series": "TravelTime_451",
+   "set": "NABU",
+   "dataset": "realTraffic",
+   "role": "long_event",
+   "alpha": "0.01",
+   "stage1": [
+    [
+     0,
+     12
+    ],
+    [
+     60,
+     90
+    ],
+    [
+     197,
+     217
+    ],
+    [
+     289,
+     294
+    ],
+    [
+     571,
+     599
+    ]
+   ],
+   "stage1_source": "PR39_REPLAY_ORIG_CAUSAL",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.01): [[0, 12], [60, 90], [197, 217], [289, 294], [571, 599]]",
+   "prompt_sha": "8d3534348d0793d7b63d7a8e7fc1d226e36b7d8d03feb60c69b50f1e87c3798a",
+   "code_prompt_sha": "94c6ebcf378ce834409e9dc23b8c5bc1415a9bbcb32e725804db5d33e98d4af0",
+   "image": "TravelTime_451_timeseries_raw.png",
+   "image_sha": "539da2d60822f7a87b09a508cb00143c26b83a8b147c566090aa782e8dd9f2e8"
+  },
+  {
+   "id": "TravelTime_451|0.001",
+   "series": "TravelTime_451",
+   "set": "NABU",
+   "dataset": "realTraffic",
+   "role": "long_event",
+   "alpha": "0.001",
+   "stage1": [
+    [
+     67,
+     82
+    ]
+   ],
+   "stage1_source": "PR39_REPLAY_ORIG_CAUSAL",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.001): [[67, 82]]",
+   "prompt_sha": "9a1bd7d4b4cd866249d9069dae0041ad739a5298a86bdfa5e800362ee64dd2d8",
+   "code_prompt_sha": "46e81a0c9d3a52d132bd06a1c9cedb0328d2c03b741016787a54ce5c3adf0b20",
+   "image": "TravelTime_451_timeseries_raw.png",
+   "image_sha": "539da2d60822f7a87b09a508cb00143c26b83a8b147c566090aa782e8dd9f2e8"
+  },
+  {
+   "id": "ec2_cpu_utilization_c6585a|0.1",
+   "series": "ec2_cpu_utilization_c6585a",
+   "set": "NABU",
+   "dataset": "realAWSCloudwatch",
+   "role": "normal_control_declared",
+   "alpha": "0.1",
+   "stage1": [
+    [
+     132,
+     182
+    ],
+    [
+     443,
+     482
+    ],
+    [
+     714,
+     761
+    ],
+    [
+     1013,
+     1046
+    ],
+    [
+     1286,
+     1332
+    ],
+    [
+     1585,
+     1621
+    ],
+    [
+     1871,
+     1916
+    ],
+    [
+     2158,
+     2201
+    ],
+    [
+     2452,
+     2481
+    ],
+    [
+     2730,
+     2771
+    ],
+    [
+     3031,
+     3070
+    ],
+    [
+     3306,
+     3349
+    ],
+    [
+     3601,
+     3635
+    ],
+    [
+     3889,
+     3929
+    ]
+   ],
+   "stage1_source": "PR39_REPLAY_ORIG_CAUSAL",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.1): [[132, 182], [443, 482], [714, 761], [1013, 1046], [1286, 1332], [1585, 1621], [1871, 1916], [2158, 2201], [2452, 2481], [2730, 2771], [3031, 3070], [3306, 3349], [3601, 3635], [3889, 3929]]",
+   "prompt_sha": "60aac5b377bcba33e26beefcb206dce2285f55d6466d4b31305c5a85aaf9fe56",
+   "code_prompt_sha": "cf7e3a31249243c56344cca24fbf5412695bdff46018953be4fb558933fd3f5d",
+   "image": "ec2_cpu_utilization_c6585a_timeseries_raw.png",
+   "image_sha": "874b163a919170fd29d69df6a3e4b095f3664423f4f96542a3e9fa82cc07c137"
+  },
+  {
+   "id": "ec2_cpu_utilization_c6585a|0.01",
+   "series": "ec2_cpu_utilization_c6585a",
+   "set": "NABU",
+   "dataset": "realAWSCloudwatch",
+   "role": "normal_control_declared",
+   "alpha": "0.01",
+   "stage1": [
+    [
+     140,
+     172
+    ],
+    [
+     454,
+     470
+    ],
+    [
+     724,
+     750
+    ],
+    [
+     1301,
+     1319
+    ],
+    [
+     1599,
+     1606
+    ],
+    [
+     1880,
+     1906
+    ],
+    [
+     2170,
+     2187
+    ],
+    [
+     2741,
+     2757
+    ],
+    [
+     3045,
+     3057
+    ],
+    [
+     3319,
+     3337
+    ],
+    [
+     3904,
+     3913
+    ]
+   ],
+   "stage1_source": "PR39_REPLAY_ORIG_CAUSAL",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.01): [[140, 172], [454, 470], [724, 750], [1301, 1319], [1599, 1606], [1880, 1906], [2170, 2187], [2741, 2757], [3045, 3057], [3319, 3337], [3904, 3913]]",
+   "prompt_sha": "1a0da294129ccc0d05e36f2392355d65aa166cda9665b54c18c8834cd1756044",
+   "code_prompt_sha": "5349a3e7862da1d7606d595c88880cdc79b70d2eca258a093cb5562a71df778d",
+   "image": "ec2_cpu_utilization_c6585a_timeseries_raw.png",
+   "image_sha": "874b163a919170fd29d69df6a3e4b095f3664423f4f96542a3e9fa82cc07c137"
+  },
+  {
+   "id": "ec2_cpu_utilization_c6585a|0.001",
+   "series": "ec2_cpu_utilization_c6585a",
+   "set": "NABU",
+   "dataset": "realAWSCloudwatch",
+   "role": "normal_control_declared",
+   "alpha": "0.001",
+   "stage1": [
+    [
+     149,
+     162
+    ],
+    [
+     1893,
+     1893
+    ]
+   ],
+   "stage1_source": "PR39_REPLAY_ORIG_CAUSAL",
+   "prompt": "You are an expert in both time-series analysis and multimodal (vision + language) reasoning. You will be shown:\n1. A plot of raw time-series data\n\u2022 X-axis: time step index\n\u2022 Y-axis: signal value over time\n2. Preliminary \u201cvision-based\u201d anomaly windows\n\u2022 A list of intervals detected by a coarse, purely visual model (may include false positives and false negatives)\nYour goal is to integrate both sources\u2014the visual plot and the preliminary windows\u2014and produce a refined, final anomaly detection for the entire series. Specifically:\n\u2022 Eliminate any preliminary windows that look anomalous in isolation but are consistent with the overall trend.\n\u2022 Add any intervals that the visual model missed but which break temporal continuity or exhibit clear statistical irregularities (spikes, level shifts, abrupt changes).\nResponse format\nReply only with a JSON object containing these fields:\n{\n\"interval_index\": [[start1,end1],[start2,end2],...],\n\"confidence\": [c1,c2,...],\n\"abnormal_description\": \"...\"\n}\nwhere:\n\u2022 \"interval_index\": an array of [start, end] pairs (inclusive indices).\n\u2022 \"confidence\": a parallel array of integers (1\u20133 scale).\n\u2022 \"abnormal_description\": a single paragraph (less than 100 words) summarizing why these intervals are anomalous.\nConfidence scale:\n\u2022 1 = Low confidence: ambiguous or very subtle deviation.\n\u2022 2 = Medium confidence: clear local irregularity but moderate global uncertainty.\n\u2022 3 = High confidence: strong statistical or contextual evidence of anomaly.\nImportant:\n\u2022 Estimate interval boundaries using the tick marks on the x-axis as precisely as possible.\n\u2022 The very first segment may appear atypical due to slicing; do not flag it without clear anomaly evidence.\n\u2022 Do not include any extra keys or commentary\u2014only the JSON object above.\nVision-based model detected intervals (alpha=0.001): [[149, 162], [1893, 1893]]",
+   "prompt_sha": "87a33365ea04e1e46faf5684aa8ff6b1632decea52f7f52557fe8bdd276523a7",
+   "code_prompt_sha": "0fb6206e86830e84c11b8b8da8672b5091db6bdf2ef08a9db4d3c8487fd2348d",
+   "image": "ec2_cpu_utilization_c6585a_timeseries_raw.png",
+   "image_sha": "874b163a919170fd29d69df6a3e4b095f3664423f4f96542a3e9fa82cc07c137"
+  }
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35
+ ]
+}

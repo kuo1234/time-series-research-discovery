@@ -1,0 +1,16 @@
+{
+ "raw": null,
+ "http_status": null,
+ "http_class": "TRANSPORT",
+ "error": "TimeoutError",
+ "wall_s": 300.13,
+ "model_requested": "meta/llama-3.2-90b-vision-instruct",
+ "image_sha": "5ffbe9859e27d1fb84bbccaab308cd9c524c2576b1eef3faeb0684b1d6331f6a",
+ "prompt_sha": "469c8a7ca3b15bd91b57f0ea7e95db3b23b222784649a5c30c5524f70420286d",
+ "decode": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 2048,
+  "stream": false
+ }
+}
