@@ -88,3 +88,25 @@ CODE 指 `ZLHe0/VLM4TS@0be0fc5` 的 `src/models/VLM_inference.py`（SHA-256 `f51
   - 替代模型的失敗**不可外推**為 GPT-4o 或 VLM4TS 的失敗。
 
 **不在範圍內**：調整 prompt、crop、CoT、few-shot、多 seed、多模型掃描、擴大樣本、新的 ViT encode、GPT-4o 呼叫、合併 PR。
+
+---
+
+## 附錄 A（正式呼叫開始後追加；以上各節不改動）
+
+### A1. NVIDIA key 輪替（owner 指示，2026-10-29）
+- 前 2 筆正式請求（TS37 α=0.1、0.01）使用單一 key。之後我在兩次呼叫之間的間隔停下程序，沒有浪費任何生成；續跑時依請求序號在 4 把既有 key 間輪替（`NVIDIA_API`、`_1`、`_2`、`_3`）。
+- 回覆檔只記錄 `key_slot`（0–3）。輪替只影響傳輸，不改變 prompt、影像、解碼或模型。
+
+### A2. 伺服器端 5xx
+- 已觀察到 HTTP 504（gateway timeout，約 302 s）與 HTTP 500。它們是伺服器端錯誤，不屬於 401/402/403/429 的停止條件。
+- 依 §P2 不重試，總上限 40 次中已無餘額。這些請求依上游規則計分：沒有回覆就是沒有偵測；另外單獨計數，並在所有表格中標示。
+
+### A3. LOCAL_Q4 arm（owner 授權：「跑本地 36 次，獨立 arm 報告」）
+- **模型**：`llama3.2-vision:90b`（ollama library，ID `bee2a956f3a8`，Q4_K_M，50.86 GiB GGUF），即 Meta Llama 3.2 90B Vision Instruct 的量化版，**不等於** NIM 端的部署。
+- **服務**：kuo（GB10）上使用者空間的 ollama **0.12.6**，port 11435。現有的 0.35.1 載入時回報 `unknown model architecture: 'mllama'`，產生 0 個 token。
+- **輸入**：與 NIM arm 相同的 36 筆 [prep/requests.json](prep/requests.json)，包括同一個 prompt SHA、影像 SHA、ORIG+causal 候選。
+- **呼叫**：1 則 user 訊息，內容為 prompt 文字加 1 張 base64 影像（ollama `images` 欄位）；沒有 system 訊息（Modelfile template 沒有預設 system）。
+- **解碼**：`temperature 1.0`、`top_p 1.0`（覆蓋 Modelfile 的 0.6／0.9，與 NIM arm 一致）、`num_predict 2048`、`num_ctx 16384`；不設 `format`（不強制 JSON）、不設 seed，單次生成。
+- **上限**：38 次。已用 1 次載入失敗（0 token）與 1 次合成 smoke；正式 36 次。不重試。
+- **smoke 結果**：JSON 直接可解析，schema VALID。但它保留了假候選 [100,112]、刪掉真正的尖峰 [296,305]，也漏掉 450–470。此結果只作 capability 紀錄，不影響是否執行。
+- **報告**：與 NIM arm **分開成欄**；不拿來填補 NIM 的 5xx，也不與 GPT-4o 或 #43 的結果混報。評估方式與 §P2 相同（STAGE1／RAW／CONF_STRICT／CONF_LENIENT）。資料不離開 kuo，費用 US$0。

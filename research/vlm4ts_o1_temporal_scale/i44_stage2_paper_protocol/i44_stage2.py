@@ -93,8 +93,13 @@ def counter(OUT, inc=False, kind="run"):
         c["n"] += 1; c["smoke"] += kind == "smoke"; json.dump(c, open(p, "w"))
     return c
 
-def call(model, prompt, img_path):
-    key = os.environ["NVIDIA_API"]; b64 = base64.b64encode(img_path.read_bytes()).decode()
+KEY_VARS = ["NVIDIA_API", "NVIDIA_API_1", "NVIDIA_API_2", "NVIDIA_API_3"]   # owner request: rotate keys (transport only)
+def key_for(i):
+    avail = [v for v in KEY_VARS if os.environ.get(v)]
+    v = avail[i % len(avail)]; return v, os.environ[v]
+
+def call(model, prompt, img_path, key_idx=0):
+    key_var, key = key_for(key_idx); b64 = base64.b64encode(img_path.read_bytes()).decode()
     body = {"model": model, "messages": [{"role": "user", "content": [
         {"type": "text", "text": prompt}, {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}}]}], **DECODE}
     if GUIDED: body["nvext"] = {"guided_json": PAPER_SCHEMA}
@@ -105,12 +110,12 @@ def call(model, prompt, img_path):
         r = json.load(urllib.request.urlopen(req, timeout=900)); st = 200
     except urllib.error.HTTPError as e:
         txt = e.read().decode(errors="ignore")[:300]; txt = re.sub(r"nvapi-[A-Za-z0-9_\-]+", "<redacted>", txt)
-        return dict(raw=None, http_status=e.code, http_class={401: "AUTH", 402: "PAYMENT", 403: "FORBIDDEN", 429: "RATE_LIMIT"}.get(e.code, f"HTTP_{e.code}"),
+        return dict(raw=None, key_slot=KEY_VARS.index(key_var), http_status=e.code, http_class={401: "AUTH", 402: "PAYMENT", 403: "FORBIDDEN", 429: "RATE_LIMIT"}.get(e.code, f"HTTP_{e.code}"),
                     error=txt, wall_s=round(time.time() - t0, 2))
     except Exception as e:
-        return dict(raw=None, http_status=None, http_class="TRANSPORT", error=type(e).__name__, wall_s=round(time.time() - t0, 2))
+        return dict(raw=None, key_slot=KEY_VARS.index(key_var), http_status=None, http_class="TRANSPORT", error=type(e).__name__, wall_s=round(time.time() - t0, 2))
     ch = r["choices"][0]
-    return dict(raw=ch["message"].get("content"), finish_reason=ch.get("finish_reason"), http_status=st, http_class="OK",
+    return dict(raw=ch["message"].get("content"), finish_reason=ch.get("finish_reason"), http_status=st, http_class="OK", key_slot=KEY_VARS.index(key_var),
                 model_returned=r.get("model"), usage=r.get("usage"), wall_s=round(time.time() - t0, 2), error=None)
 
 def smoke(OUT, model, UPSRC):
@@ -135,7 +140,7 @@ def run(OUT, model):
         q = R["requests"][i]; fn = res / (q["id"].replace("|", "__") + ".json")
         if fn.exists(): continue
         counter(OUT, True)
-        r = call(model, q["prompt"], OUT / "img" / q["image"])
+        r = call(model, q["prompt"], OUT / "img" / q["image"], key_idx=i)
         r.update(id=q["id"], order_pos=i, model_requested=model, prompt_sha=q["prompt_sha"], image_sha=q["image_sha"], decode=DECODE, guided_json=GUIDED,
                  t_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
         json.dump(r, open(fn, "w"), indent=1)

@@ -1,0 +1,15 @@
+{
+ "raw": null,
+ "http_class": "TRANSPORT",
+ "error": "HTTPError: HTTP Error 500: Internal Server Error",
+ "wall_s": 2.45,
+ "model": "llama3.2-vision:90b",
+ "options": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "num_predict": 2048,
+  "num_ctx": 16384
+ },
+ "image_sha": "5ffbe9859e27d1fb84bbccaab308cd9c524c2576b1eef3faeb0684b1d6331f6a",
+ "prompt_sha": "469c8a7ca3b15bd91b57f0ea7e95db3b23b222784649a5c30c5524f70420286d"
+}
