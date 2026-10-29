@@ -1,0 +1,9 @@
+{
+ "orion_counts_vs_committed": {
+  "rows": 2205,
+  "n_det_equal": 2205,
+  "orion_equal_events>0": 2196,
+  "rows_events>0": 2196
+ },
+ "AP_vs_committed_max_abs_diff": 4.9971967592959965e-06
+}

@@ -1,0 +1,146 @@
+{
+ "A3Benchmark-TS2": {
+  "T": 1680,
+  "stage2_image": {
+   "axes_width_px": 1090.5556491809098,
+   "axes_height_px": 242.88888888888897,
+   "xlim": [
+    -83.95,
+    1762.95
+   ],
+   "fig_px": [
+    1200.0,
+    342.5
+   ]
+  },
+  "px_per_step": 0.5904789913806431,
+  "event_lengths": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "event_width_px": [
+   0.5904789913806431,
+   0.5904789913806431,
+   0.5904789913806431,
+   0.5904789913806431,
+   0.5904789913806431,
+   0.5904789913806431,
+   0.5904789913806431,
+   0.5904789913806431,
+   0.5904789913806431,
+   0.5904789913806431,
+   0.5904789913806431,
+   0.5904789913806431,
+   0.5904789913806431,
+   0.5904789913806431,
+   0.5904789913806431,
+   0.5904789913806431
+  ],
+  "prompt_line_ORIG": "Vision-based model detected intervals (alpha=0.01): [[421, 464], [477, 479]]",
+  "prompt_line_FIXED": "Vision-based model detected intervals (alpha=0.01): [[426, 460], [466, 486], [1415, 1419]]",
+  "prompt_chars_ORIG": 24,
+  "prompt_chars_FIXED": 38
+ },
+ "A3Benchmark-TS4": {
+  "T": 1680,
+  "stage2_image": {
+   "axes_width_px": 1078.9306491809098,
+   "axes_height_px": 242.88888888888897,
+   "xlim": [
+    -83.95,
+    1762.95
+   ],
+   "fig_px": [
+    1200.0,
+    342.5
+   ]
+  },
+  "px_per_step": 0.5841846603394389,
+  "event_lengths": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "event_width_px": [
+   0.5841846603394389,
+   0.5841846603394389,
+   0.5841846603394389,
+   0.5841846603394389,
+   0.5841846603394389,
+   0.5841846603394389
+  ],
+  "prompt_line_ORIG": "Vision-based model detected intervals (alpha=0.01): [[1247, 1294]]",
+  "prompt_line_FIXED": "Vision-based model detected intervals (alpha=0.01): [[1255, 1298]]",
+  "prompt_chars_ORIG": 14,
+  "prompt_chars_FIXED": 14
+ },
+ "art_daily_flatmiddle": {
+  "T": 4032,
+  "stage2_image": {
+   "axes_width_px": 1107.5972222222222,
+   "axes_height_px": 242.88888888888897,
+   "xlim": [
+    -201.55,
+    4232.55
+   ],
+   "fig_px": [
+    1200.0,
+    342.5
+   ]
+  },
+  "px_per_step": 0.2497907630008845,
+  "event_lengths": [
+   403
+  ],
+  "event_width_px": [
+   100.66567748935645
+  ],
+  "prompt_line_ORIG": "Vision-based model detected intervals (alpha=0.01): []",
+  "prompt_line_FIXED": "Vision-based model detected intervals (alpha=0.01): []",
+  "prompt_chars_ORIG": 2,
+  "prompt_chars_FIXED": 2
+ },
+ "exchange-2_cpc_results": {
+  "T": 1624,
+  "stage2_image": {
+   "axes_width_px": 1097.2222222222222,
+   "axes_height_px": 242.88888888888897,
+   "xlim": [
+    -81.15,
+    1704.15
+   ],
+   "fig_px": [
+    1200.0,
+    342.5
+   ]
+  },
+  "px_per_step": 0.6145870286350877,
+  "event_lengths": [
+   163
+  ],
+  "event_width_px": [
+   100.1776856675193
+  ],
+  "prompt_line_ORIG": "Vision-based model detected intervals (alpha=0.01): [[0, 34], [1577, 1590]]",
+  "prompt_line_FIXED": "Vision-based model detected intervals (alpha=0.01): [[0, 39], [1581, 1592]]",
+  "prompt_chars_ORIG": 23,
+  "prompt_chars_FIXED": 23
+ }
+}
