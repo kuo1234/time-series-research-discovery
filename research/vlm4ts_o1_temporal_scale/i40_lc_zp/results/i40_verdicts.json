@@ -1,0 +1,92 @@
+{
+ "A3": {
+  "H_A": "LC_PARTIAL",
+  "FIXED_LC_minus_ORIG_causal": {
+   "d_hit": 17,
+   "d_fp": 3,
+   "d_F1": 0.0197
+  },
+  "FIXED_LC_minus_FIXED_causal": {
+   "d_hit": 24,
+   "d_fp": -13,
+   "d_F1": 0.0341
+  },
+  "FIXED_ZP_minus_FIXED_LC": {
+   "d_hit": -7,
+   "d_fp": -10,
+   "d_F1": -0.0048
+  }
+ },
+ "A3P20_w28": {
+  "H_A": "LC_NO_RECOVERY",
+  "FIXED_LC_minus_ORIG_causal": {
+   "d_hit": -50,
+   "d_fp": 52,
+   "d_F1": -0.2763
+  },
+  "FIXED_LC_minus_FIXED_causal": {
+   "d_hit": -37,
+   "d_fp": 37,
+   "d_F1": -0.2022
+  },
+  "FIXED_ZP_minus_FIXED_LC": {
+   "d_hit": 63,
+   "d_fp": -80,
+   "d_F1": 0.3746
+  }
+ },
+ "A4": {
+  "H_A": "LC_PARTIAL",
+  "FIXED_LC_minus_ORIG_causal": {
+   "d_hit": 16,
+   "d_fp": 1,
+   "d_F1": 0.0263
+  },
+  "FIXED_LC_minus_FIXED_causal": {
+   "d_hit": 12,
+   "d_fp": -10,
+   "d_F1": 0.0227
+  },
+  "FIXED_ZP_minus_FIXED_LC": {
+   "d_hit": -8,
+   "d_fp": -6,
+   "d_F1": -0.0114
+  }
+ },
+ "NABDEV": {
+  "H_A": "LC_RECOVERS",
+  "FIXED_LC_minus_ORIG_causal": {
+   "d_hit": 0,
+   "d_fp": 0,
+   "d_F1": 0.0
+  },
+  "FIXED_LC_minus_FIXED_causal": {
+   "d_hit": 0,
+   "d_fp": 0,
+   "d_F1": 0.0
+  },
+  "FIXED_ZP_minus_FIXED_LC": {
+   "d_hit": 0,
+   "d_fp": 0,
+   "d_F1": 0.0
+  }
+ },
+ "NABU": {
+  "H_A": "LC_NO_RECOVERY",
+  "FIXED_LC_minus_ORIG_causal": {
+   "d_hit": 1,
+   "d_fp": 1,
+   "d_F1": 0.0049
+  },
+  "FIXED_LC_minus_FIXED_causal": {
+   "d_hit": 0,
+   "d_fp": -4,
+   "d_F1": 0.0078
+  },
+  "FIXED_ZP_minus_FIXED_LC": {
+   "d_hit": -8,
+   "d_fp": -38,
+   "d_F1": 0.0258
+  }
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "n_jobs": 265,
+ "per_set": {
+  "A3": 100,
+  "A4": 100,
+  "NABU": 34,
+  "A3P20_w28": 20,
+  "NABDEV": 11
+ },
+ "stage2_input_parity": {
+  "checked": 111,
+  "equal": 111,
+  "mismatch": []
+ },
+ "archive_sha_before": "6a90d3b39d23f2144615a2c966543ffc2b1c85cf03b8c13e1b93e79ef7890389",
+ "archive_sha_after": "6a90d3b39d23f2144615a2c966543ffc2b1c85cf03b8c13e1b93e79ef7890389",
+ "ARCHIVE_UNCHANGED": true,
+ "new_encodes": 0,
+ "vlm_calls": 0,
+ "toy": {
+  "T": 1680,
+  "span": 16,
+  "L": 8,
+  "shapes": {
+   "impulse": {
+    "raw": {
+     "peak_off": 0,
+     "half_max_start": 0,
+     "half_max_end": 0,
+     "centroid": 0.0,
+     "peak": 1.0
+    },
+    "causal": {
+     "peak_off": 0,
+     "half_max_start": 0,
+     "half_max_end": 5,
+     "centroid": 7.5,
+     "peak": 0.11764705882352956
+    },
+    "LC": {
+     "peak_off": -8,
+     "half_max_start": -8,
+     "half_max_end": -3,
+     "centroid": -0.4999999999998863,
+     "peak": 0.11764705882352956
+    },
+    "ZP": {
+     "peak_off": 0,
+     "half_max_start": 0,
+     "half_max_end": 0,
+     "centroid": -1.1368683772161603e-13,
+     "peak": 0.11764705882352956
+    }
+   },
+   "tri_hw8": {
+    "raw": {
+     "peak_off": 0,
+     "half_max_start": -3,
+     "half_max_end": 3,
+     "centroid": 0.0,
+     "peak": 1.0
+    },
+    "causal": {
+     "peak_off": 3,
+     "half_max_start": -1,
+     "half_max_end": 11,
+     "centroid": 7.5,
+     "peak": 0.5110752811950905
+    },
+    "LC": {
+     "peak_off": -5,
+     "half_max_start": -9,
+     "half_max_end": 3,
+     "centroid": -0.5,
+     "peak": 0.5110752811950905
+    },
+    "ZP": {
+     "peak_off": 0,
+     "half_max_start": -7,
+     "half_max_end": 7,
+     "centroid": 0.0,
+     "peak": 0.40693714267006775
+    }
+   },
+   "tri_hw16": {
+    "raw": {
+     "peak_off": 0,
+     "half_max_start": -7,
+     "half_max_end": 7,
+     "centroid": 0.0,
+     "peak": 1.0
+    },
+    "causal": {
+     "peak_off": 4,
+     "half_max_start": -4,
+     "half_max_end": 16,
+     "centroid": 7.500000000000227,
+     "peak": 0.6888504540387388
+    },
+    "LC": {
+     "peak_off": -4,
+     "half_max_start": -12,
+     "half_max_end": 8,
+     "centroid": -0.4999999999998863,
+     "peak": 0.6888504540387388
+    },
+    "ZP": {
+     "peak_off": 0,
+     "half_max_start": -11,
+     "half_max_end": 11,
+     "centroid": 0.0,
+     "peak": 0.5945230374670515
+    }
+   }
+  }
+ }
+}
