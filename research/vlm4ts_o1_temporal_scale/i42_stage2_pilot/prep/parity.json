@@ -1,0 +1,518 @@
+{
+ "upstream_VLM_inference_sha": "f51d02c8068ec6ce83dbc76b59d5edf8a62714cd60d456611bb9fa08166c0ba9",
+ "upstream_visualization_sha": "d95da8a310b6f7f8601dfbd416bde6808e789d7be611f512df197722618fe16c",
+ "B0_prompt_is_upstream_base_plus_vis_line": true,
+ "same_candidates_all_arms": true,
+ "full_image_identical_all_arms": true,
+ "crop_mapping_tests": [
+  {
+   "series": "A3Benchmark-TS37",
+   "crop": 0,
+   "window": [
+    206,
+    346
+   ],
+   "cand": [
+    266,
+    286
+   ],
+   "expected_px": [
+    293.404255319149,
+    366.5957446808511
+   ],
+   "red_cols": [
+    292,
+    293,
+    366,
+    367
+   ],
+   "mapping_ok": true
+  },
+  {
+   "series": "A3Benchmark-TS37",
+   "crop": 1,
+   "window": [
+    427,
+    580
+   ],
+   "cand": [
+    487,
+    520
+   ],
+   "expected_px": [
+    274.7142857142858,
+    385.2857142857142
+   ],
+   "red_cols": [
+    274,
+    275,
+    384,
+    385
+   ],
+   "mapping_ok": true
+  },
+  {
+   "series": "A3Benchmark-TS64",
+   "crop": 0,
+   "window": [
+    422,
+    579
+   ],
+   "cand": [
+    482,
+    519
+   ],
+   "expected_px": [
+    269.58227848101274,
+    390.4177215189875
+   ],
+   "red_cols": [
+    269,
+    270,
+    389,
+    390
+   ],
+   "mapping_ok": true
+  },
+  {
+   "series": "A3Benchmark-TS64",
+   "crop": 1,
+   "window": [
+    1307,
+    1450
+   ],
+   "cand": [
+    1367,
+    1390
+   ],
+   "expected_px": [
+    288.79166666666606,
+    371.20833333333303
+   ],
+   "red_cols": [
+    288,
+    289,
+    370,
+    371
+   ],
+   "mapping_ok": true
+  },
+  {
+   "series": "A3Benchmark-TS58",
+   "crop": 0,
+   "window": [
+    1179,
+    1307
+   ],
+   "cand": [
+    1239,
+    1247
+   ],
+   "expected_px": [
+    314.0,
+    346.0
+   ],
+   "red_cols": [
+    313,
+    314,
+    345,
+    346
+   ],
+   "mapping_ok": true
+  },
+  {
+   "series": "A3Benchmark-TS10",
+   "crop": 0,
+   "window": [
+    735,
+    876
+   ],
+   "cand": [
+    795,
+    816
+   ],
+   "expected_px": [
+    291.8450704225352,
+    368.1549295774648
+   ],
+   "red_cols": [
+    291,
+    292,
+    367,
+    368
+   ],
+   "mapping_ok": true
+  },
+  {
+   "series": "A3Benchmark-TS10",
+   "crop": 1,
+   "window": [
+    1109,
+    1267
+   ],
+   "cand": [
+    1169,
+    1207
+   ],
+   "expected_px": [
+    268.3396226415093,
+    391.6603773584907
+   ],
+   "red_cols": [
+    267,
+    268,
+    391,
+    392
+   ],
+   "mapping_ok": true
+  },
+  {
+   "series": "A3Benchmark-TS31",
+   "crop": 0,
+   "window": [
+    643,
+    796
+   ],
+   "cand": [
+    703,
+    736
+   ],
+   "expected_px": [
+    274.7142857142853,
+    385.2857142857142
+   ],
+   "red_cols": [
+    274,
+    275,
+    384,
+    385
+   ],
+   "mapping_ok": true
+  },
+  {
+   "series": "A3Benchmark-TS31",
+   "crop": 1,
+   "window": [
+    1003,
+    1159
+   ],
+   "cand": [
+    1063,
+    1099
+   ],
+   "expected_px": [
+    270.84076433121027,
+    389.15923566878973
+   ],
+   "red_cols": [
+    270,
+    271,
+    388,
+    389
+   ],
+   "mapping_ok": true
+  },
+  {
+   "series": "A3Benchmark-TS100",
+   "crop": 0,
+   "window": [
+    279,
+    422
+   ],
+   "cand": [
+    339,
+    362
+   ],
+   "expected_px": [
+    288.79166666666674,
+    371.20833333333326
+   ],
+   "red_cols": [
+    288,
+    289,
+    370,
+    371
+   ],
+   "mapping_ok": true
+  },
+  {
+   "series": "A3Benchmark-TS100",
+   "crop": 1,
+   "window": [
+    333,
+    473
+   ],
+   "cand": [
+    393,
+    413
+   ],
+   "expected_px": [
+    293.4042553191491,
+    366.5957446808511
+   ],
+   "red_cols": [
+    292,
+    293,
+    366,
+    367
+   ],
+   "mapping_ok": true
+  },
+  {
+   "series": "A3Benchmark-TS69",
+   "crop": 0,
+   "window": [
+    510,
+    682
+   ],
+   "cand": [
+    570,
+    622
+   ],
+   "expected_px": [
+    252.45086705202334,
+    407.5491329479771
+   ],
+   "red_cols": [
+    251,
+    252,
+    407,
+    408
+   ],
+   "mapping_ok": true
+  },
+  {
+   "series": "A3Benchmark-TS56",
+   "crop": 0,
+   "window": [
+    727,
+    865
+   ],
+   "cand": [
+    787,
+    805
+   ],
+   "expected_px": [
+    296.58992805755406,
+    363.41007194244594
+   ],
+   "red_cols": [
+    296,
+    297,
+    362,
+    363
+   ],
+   "mapping_ok": true
+  },
+  {
+   "series": "A3Benchmark-TS56",
+   "crop": 1,
+   "window": [
+    976,
+    1133
+   ],
+   "cand": [
+    1036,
+    1073
+   ],
+   "expected_px": [
+    269.58227848101296,
+    390.4177215189875
+   ],
+   "red_cols": [
+    269,
+    270,
+    389,
+    390
+   ],
+   "mapping_ok": true
+  },
+  {
+   "series": "art_load_balancer_spikes",
+   "crop": 0,
+   "window": [
+    2854,
+    3016
+   ],
+   "cand": [
+    2914,
+    2956
+   ],
+   "expected_px": [
+    263.5214723926383,
+    396.4785276073617
+   ],
+   "red_cols": [
+    263,
+    264,
+    395,
+    396
+   ],
+   "mapping_ok": true
+  },
+  {
+   "series": "art_load_balancer_spikes",
+   "crop": 1,
+   "window": [
+    2842,
+    3321
+   ],
+   "cand": [
+    3002,
+    3161
+   ],
+   "expected_px": [
+    244.5374999999999,
+    415.46249999999964
+   ],
+   "red_cols": [
+    244,
+    245,
+    414,
+    415
+   ],
+   "mapping_ok": true
+  },
+  {
+   "series": "exchange-4_cpm_results",
+   "crop": 0,
+   "window": [
+    302,
+    451
+   ],
+   "cand": [
+    362,
+    391
+   ],
+   "expected_px": [
+    280.1200000000001,
+    379.8800000000001
+   ],
+   "red_cols": [
+    279,
+    280,
+    379,
+    380
+   ],
+   "mapping_ok": true
+  },
+  {
+   "series": "exchange-4_cpm_results",
+   "crop": 1,
+   "window": [
+    447,
+    597
+   ],
+   "cand": [
+    507,
+    537
+   ],
+   "expected_px": [
+    278.7417218543046,
+    381.2582781456954
+   ],
+   "red_cols": [
+    278,
+    279,
+    380,
+    381
+   ],
+   "mapping_ok": true
+  },
+  {
+   "series": "TravelTime_451",
+   "crop": 0,
+   "window": [
+    0,
+    76
+   ],
+   "cand": [
+    0,
+    16
+   ],
+   "expected_px": [
+    75.35064935064935,
+    182.57142857142856
+   ],
+   "red_cols": [
+    74,
+    75,
+    182,
+    183
+   ],
+   "mapping_ok": true
+  },
+  {
+   "series": "TravelTime_451",
+   "crop": 1,
+   "window": [
+    5,
+    156
+   ],
+   "cand": [
+    65,
+    96
+   ],
+   "expected_px": [
+    277.3815789473684,
+    382.6184210526315
+   ],
+   "red_cols": [
+    276,
+    277,
+    382,
+    383
+   ],
+   "mapping_ok": true
+  },
+  {
+   "series": "ec2_cpu_utilization_c6585a",
+   "crop": 0,
+   "window": [
+    86,
+    238
+   ],
+   "cand": [
+    146,
+    178
+   ],
+   "expected_px": [
+    276.0392156862745,
+    383.9607843137255
+   ],
+   "red_cols": [
+    275,
+    276,
+    383,
+    384
+   ],
+   "mapping_ok": true
+  },
+  {
+   "series": "ec2_cpu_utilization_c6585a",
+   "crop": 1,
+   "window": [
+    400,
+    537
+   ],
+   "cand": [
+    460,
+    477
+   ],
+   "expected_px": [
+    298.21739130434776,
+    361.78260869565224
+   ],
+   "red_cols": [
+    297,
+    298,
+    361,
+    362
+   ],
+   "mapping_ok": true
+  }
+ ],
+ "mapping_all_ok": true,
+ "gt_passed_to_any_renderer": false,
+ "n_requests": 36
+}
