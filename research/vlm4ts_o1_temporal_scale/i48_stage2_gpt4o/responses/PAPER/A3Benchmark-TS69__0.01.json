@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[563, 621], [1365, 1385]],\n  \"confidence\": [3, 3],\n  \"abnormal_description\": \"The interval [563, 621] exhibits a sharp spike far exceeding the surrounding signals, indicative of a clear anomaly. Additionally, [1365, 1385] contains an abrupt upward spike breaking the temporal continuity of the time series, which the visual model missed.\"\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1100,
+  "completion_tokens": 96,
+  "total_tokens": 1196,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 14.51,
+ "error": null,
+ "id": "A3Benchmark-TS69|0.01",
+ "arm": "PAPER",
+ "order_pos": 55,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "76c509172ad9537e2cd438a442d92ba6e4f0b23ac0a78a0c165ff26e2dd7927f",
+ "image_sha": "802f05824aea395857435993694b32d68c433bc12ff3ddb274df6c71d5572d92",
+ "decode": "none",
+ "t_utc": "2026-10-30T06:01:48Z"
+}

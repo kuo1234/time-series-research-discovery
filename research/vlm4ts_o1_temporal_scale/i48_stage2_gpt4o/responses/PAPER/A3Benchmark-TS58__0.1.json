@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[715, 726], [865, 881], [1034, 1063], [1204, 1248], [1438, 1451]],\n  \"confidence\": [3, 3, 3, 3, 2],\n  \"abnormal_description\": \"The selected intervals display significant deviations from the overall trend of the time series, including noticeable spikes, level shifts, or abrupt changes in value. Other initially flagged intervals either maintain consistent patterns with the rest of the series or are less discernibly anomalous, hence excluded.\"\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1190,
+  "completion_tokens": 126,
+  "total_tokens": 1316,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 14.13,
+ "error": null,
+ "id": "A3Benchmark-TS58|0.1",
+ "arm": "PAPER",
+ "order_pos": 42,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "49bf7932c4035e852e365f46b48bd81e090ec7c186785d254399ae92e83fc462",
+ "image_sha": "876cd26c0acd91381141a79259627f18c369d8da04f4b099f2543725c1da1bf1",
+ "decode": "none",
+ "t_utc": "2026-10-30T05:59:00Z"
+}

@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[67, 82], [175, 200], [790, 810], [1660, 1680]],\n  \"confidence\": [3, 3, 3, 3],\n  \"abnormal_description\": \"The detected intervals represent sharp spikes or abrupt changes, which are uncharacteristic of the general trend of the time series. Additional intervals have been identified based on deviations from temporal continuity and significant statistical anomalies such as peaks and jumps.\"\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1100,
+  "completion_tokens": 105,
+  "total_tokens": 1205,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 8.38,
+ "error": null,
+ "id": "TravelTime_451|0.001",
+ "arm": "PAPER",
+ "order_pos": 68,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "9a1bd7d4b4cd866249d9069dae0041ad739a5298a86bdfa5e800362ee64dd2d8",
+ "image_sha": "539da2d60822f7a87b09a508cb00143c26b83a8b147c566090aa782e8dd9f2e8",
+ "decode": "none",
+ "t_utc": "2026-10-30T06:04:58Z"
+}

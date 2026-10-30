@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[2903, 2948], [2982, 3152]],\n  \"confidence\": [3, 3],\n  \"abnormal_description\": \"The intervals detected exhibit dense and sustained high spikes, breaking the continuity and demonstrating a clear statistical irregularity compared to surrounding regions. These strongly deviate from the overall pattern of intermittent lower spikes.\"\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1110,
+  "completion_tokens": 82,
+  "total_tokens": 1192,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 18.78,
+ "error": null,
+ "id": "art_load_balancer_spikes|0.01",
+ "arm": "PAPER",
+ "order_pos": 61,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "e73c02accf799c540328aad7b6a3fc8468fc217e87967f7a6c1ee267c871e5dc",
+ "image_sha": "fcea118fe6f9d5e73f8f622e0e96b8d3cfbd09b99abebf592249335ac1b9c26d",
+ "decode": "none",
+ "t_utc": "2026-10-30T06:03:24Z"
+}

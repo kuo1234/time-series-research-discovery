@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[1166, 1197], [1610, 1625]],\n  \"confidence\": [3, 3],\n  \"abnormal_description\": \"The interval [1166, 1197] contains a significant upward spike inconsistent with the overall downward trend. The interval [1610, 1625] shows an abrupt deviation and drop inconsistent with surrounding continuity. These intervals clearly break the statistical pattern of the series.\"\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1108,
+  "completion_tokens": 98,
+  "total_tokens": 1206,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 8.16,
+ "error": null,
+ "id": "A3Benchmark-TS10|0.001",
+ "arm": "PAPER",
+ "order_pos": 47,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "27176cbe6fb8022f2ad8b3926129d64655db618cbc43c5ef1dccb00f93fc75fc",
+ "image_sha": "294aeaf7cfb9aab062abbf7faba53f15a2f8ee660764a72a38da131c9b23469e",
+ "decode": "none",
+ "t_utc": "2026-10-30T06:00:05Z"
+}

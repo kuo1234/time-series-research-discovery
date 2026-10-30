@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[330, 429], [1264, 1290], [1358, 1394]],\n  \"confidence\": [3, 2, 3],\n  \"abnormal_description\": \"Intervals [330, 429] and [1358, 1394] exhibit clear spikes, deviating significantly from the regular trend. Interval [1264, 1290], while less pronounced, shows moderate irregularities. No missed intervals were identified.\"\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1116,
+  "completion_tokens": 105,
+  "total_tokens": 1221,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 8.61,
+ "error": null,
+ "id": "A3Benchmark-TS100|0.1",
+ "arm": "PAPER",
+ "order_pos": 51,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "b554e00810c4960861d6bb9df2abd7fe377d64455bbe5334c9a586d09fc6f593",
+ "image_sha": "ee70a7ece7292cd2e0cd2ce3e7298672187efdf6cc2ef623d9d994dac3f766f2",
+ "decode": "none",
+ "t_utc": "2026-10-30T06:00:45Z"
+}

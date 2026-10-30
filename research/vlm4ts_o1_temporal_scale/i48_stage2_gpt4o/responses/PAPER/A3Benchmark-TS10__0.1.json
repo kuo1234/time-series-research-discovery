@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[1155, 1244]],\n  \"confidence\": [3],\n  \"abnormal_description\": \"The interval from 1155 to 1244 exhibits a sharp spike with values exceeding the overall trend of the signal, indicating a clear statistical irregularity. The other visually detected intervals are consistent with the overall downward trend and are not anomalous.\"\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1114,
+  "completion_tokens": 82,
+  "total_tokens": 1196,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 11.81,
+ "error": null,
+ "id": "A3Benchmark-TS10|0.1",
+ "arm": "PAPER",
+ "order_pos": 45,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "25b003e3371eca0866435782eb25546c96e8248cb434da17049b9fb5653d4478",
+ "image_sha": "294aeaf7cfb9aab062abbf7faba53f15a2f8ee660764a72a38da131c9b23469e",
+ "decode": "none",
+ "t_utc": "2026-10-30T05:59:39Z"
+}

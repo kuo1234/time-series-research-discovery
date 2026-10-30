@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[2860, 3173], [300, 400], [1394, 1434]],\n  \"confidence\": [3, 2, 2],\n  \"abnormal_description\": \"Intervals around 2860-3173 show dense, unusually high spikes inconsistent with the baseline. New intervals such as 300-400 and refinements in [1394,1434] highlight abrupt regions missed or wrongly shaped previously. These periods break temporal smoothness and deviate notable long trends gaps between are act clean ruled.\"\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1124,
+  "completion_tokens": 119,
+  "total_tokens": 1243,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 11.67,
+ "error": null,
+ "id": "art_load_balancer_spikes|0.1",
+ "arm": "PAPER",
+ "order_pos": 60,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "2c09115854b49351024a01de97e040800f1f00f4caa26d2f0d86c8234ad915a1",
+ "image_sha": "fcea118fe6f9d5e73f8f622e0e96b8d3cfbd09b99abebf592249335ac1b9c26d",
+ "decode": "none",
+ "t_utc": "2026-10-30T06:03:03Z"
+}

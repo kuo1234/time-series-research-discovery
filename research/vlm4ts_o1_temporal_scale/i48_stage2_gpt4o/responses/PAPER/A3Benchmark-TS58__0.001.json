@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [],\n  \"confidence\": [],\n  \"abnormal_description\": \"The time series exhibits consistent oscillatory behavior with no evident spikes, level shifts, or abrupt deviations from the overall trend. Therefore, no anomalies were detected.\"\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1095,
+  "completion_tokens": 55,
+  "total_tokens": 1150,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 13.05,
+ "error": null,
+ "id": "A3Benchmark-TS58|0.001",
+ "arm": "PAPER",
+ "order_pos": 44,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "d9370e221bc17f7ea9b284ad0b2832487b8d8d197fde42bc6797f3e36f34a414",
+ "image_sha": "876cd26c0acd91381141a79259627f18c369d8da04f4b099f2543725c1da1bf1",
+ "decode": "none",
+ "t_utc": "2026-10-30T05:59:26Z"
+}

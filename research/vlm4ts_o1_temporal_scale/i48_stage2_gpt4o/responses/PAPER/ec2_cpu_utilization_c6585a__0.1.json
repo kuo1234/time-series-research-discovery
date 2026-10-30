@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[132, 182], [443, 482], [714, 761], [1013, 1046], [1286, 1332], [1585, 1621], [1871, 1916], [2158, 2201], [2452, 2481], [2730, 2771], [3031, 3070], [3306, 3349], [3601, 3635], [3889, 3929]],\n  \"confidence\": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3],\n  \"abnormal_description\": \"The detected intervals correspond to extreme spikes in the signal, which stand out significantly from the otherwise low and steady baseline. These sharp peaks indicate high short-term CPU utilization, consistent with strong evidence of local anomalies. All intervals provided by the visual model align with these clear deviations in the time series plot.\"\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1200,
+  "completion_tokens": 229,
+  "total_tokens": 1429,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 8.19,
+ "error": null,
+ "id": "ec2_cpu_utilization_c6585a|0.1",
+ "arm": "PAPER",
+ "order_pos": 69,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "60aac5b377bcba33e26beefcb206dce2285f55d6466d4b31305c5a85aaf9fe56",
+ "image_sha": "874b163a919170fd29d69df6a3e4b095f3664423f4f96542a3e9fa82cc07c137",
+ "decode": "none",
+ "t_utc": "2026-10-30T06:05:07Z"
+}

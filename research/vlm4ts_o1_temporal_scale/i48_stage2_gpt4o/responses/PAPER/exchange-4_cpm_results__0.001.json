@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[364, 378], [507, 525], [755, 775], [1272, 1290], [1355, 1378]],\n  \"confidence\": [3, 3, 2, 3, 3],\n  \"abnormal_description\": \"Detected intervals include large abrupt spikes and level shifts that strongly deviate from the overall signal pattern. Intervals [364, 378], [507, 525], and [1272, 1290] exhibit high-amplitude anomalies. Additional intervals [755, 775] and [1355, 1378] were identified due to sudden upward spikes and discontinuities missed by the initial model.\"\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1106,
+  "completion_tokens": 152,
+  "total_tokens": 1258,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 13.71,
+ "error": null,
+ "id": "exchange-4_cpm_results|0.001",
+ "arm": "PAPER",
+ "order_pos": 65,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "0a929c18ab154c948459886c26a51d71ed5bdf44ab0e77ebbc2d49c1a3a74b08",
+ "image_sha": "e23205ec92a3f4227346d28502b835e4a8cae41735149b9c00bbe6ff2c3c018d",
+ "decode": "none",
+ "t_utc": "2026-10-30T06:04:18Z"
+}
