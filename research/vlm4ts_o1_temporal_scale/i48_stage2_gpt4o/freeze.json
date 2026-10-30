@@ -1,0 +1,16 @@
+{
+ "n_calls": 84,
+ "per_arm": {
+  "CODE": 36,
+  "PAPER": 36,
+  "CODE_REP": 12
+ },
+ "images_verified": 12,
+ "prompt_sha_verified": 84,
+ "endpoint": "https://api.chatanywhere.org/v1/chat/completions",
+ "model_requested": "gpt-4o",
+ "decode_params": "none (= upstream VLM_inference.py)",
+ "cap": 84,
+ "upstream_model": "gpt-4o-2024-08-06 via client.responses.create",
+ "deviation": "relay /v1/models lists only alias gpt-4o; chat.completions used"
+}
