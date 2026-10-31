@@ -1,14 +1,29 @@
 # MM：ViT4TS Stage 1 memory matching（ad-hoc 探索，2026-10-31）
 
+## 現況（MM-R 後，2026-10-31；回應 PR #50 review 5723183999）
+- Reviewer 判定：`MM1_MM2_EXPLORATORY_ACCEPTED / MM3_PROTOCOL_REVISION_REQUIRED`。
+- CPU-only 核對（[mmr/MMR_RECONCILIATION.md](mmr/MMR_RECONCILIATION.md)）：
+  - **相位條件化沒有獨立增益。** PCWK − AP_k3_ovl 在 NABU 為 M2 −0.0067 [−0.0149, −0.0012]；在 NABDEV 的 CI 含 0。
+  - **NAB 上的增益來自「排除時間重疊窗口」的 window-kNN。**
+  - **「勝過 POLY」在 NABU 不成立**（CI 含 0）。
+  - **相位契約有缺陷：** 浮點／整數不一致、比 patch 還短的週期、估計器在長週期平滑訊號上給出假的短週期、參考集合大小的混淆。
+- 提案 v2（[mmr/MM_NEXT_PROPOSAL_v2.md](mmr/MM_NEXT_PROPOSAL_v2.md)）：
+  - 單一主機制改為 **OEWK**（= AP_k3_ovl）。對照組包含 AP_k1_ovl、AP_k3_self、PH_med、Matrix Profile、POLY、Chronos 與季節模板。
+  - confirm 預設 **`CONFIRM_BLOCKED`**：沒有未碰過的資料集。可能的序列層級候選是 TSB-AD-U 非 eval 的 UCR 158 條與 WSD 91 條，需要 owner 與 Reviewer 決定。
+- 未完成：size-matched 隨機參考與打亂相位的對照需要重新 encode，標為 NOT_ASSESSED。
+
+---
+
 Owner 決定（2026-10-31）：VLM 固定為 Delete-only 的誤報移除器，主線改為優化 ViT4TS Stage 1 演算法本身。本 study 只改 **memory／patch matching**：encoder、renderer、w240/s60、FIXED 融合與 threshold 全部固定。
 
 | 階段 | 內容 | 預測封存 | 結果 |
 |---|---|---|---|
 | MM-1 | 350 條合成序列（相位數 × 異常重複率），16 個 arm，共用一份 token cache | [mm1/mm1_predictions.md](mm1/mm1_predictions.md) | [mm1/MM1_RESULT.md](mm1/MM1_RESULT.md) |
 | MM-2 | 真實資料 A3/A4/NABDEV/NABU 共 245 條（全部已讀），15 個 arm + 原始數值基線 | [mm2/mm2_predictions.md](mm2/mm2_predictions.md) | [mm2/MM2_RESULT.md](mm2/MM2_RESULT.md) |
-| 提案 | 後續修改與優化方向 | — | [MM_NEXT_PROPOSAL.md](MM_NEXT_PROPOSAL.md) |
+| 提案 v1（已被取代） | 後續修改與優化方向 | — | [MM_NEXT_PROPOSAL.md](MM_NEXT_PROPOSAL.md) |
+| MM-R | PR #50 審查後的 CPU-only 核對 | — | [mmr/MMR_RECONCILIATION.md](mmr/MMR_RECONCILIATION.md)、[提案 v2](mmr/MM_NEXT_PROPOSAL_v2.md) |
 
-## 一句話結論（探索性）
+## MM-2 當時的結論（歷史紀錄；「唯一」與「勝過 POLY」已由 MM-R 更正）
 - **點異常（A3/A4）：memory 改動沒有任何效果。** 所有 arm 的 |dM2| ≤ 0.004；原始數值基線的 M1 仍高約 0.42–0.44。
 - **情境／長事件（NAB）：「排除時間重疊的 window-kNN」是穩定的改善。** NABU 的 dM2 +0.083 [+0.036, +0.134]，Orion F1-max 0.500 → 0.614，FP 103 → 38，也勝過 POLY 與 Chronos。
 - **相位條件化：** 只在每窗口週期數少的日週期序列有效（NABDEV +0.214，n=11）；預註冊主判定是 `PH_NO_REAL_INCREMENT`。

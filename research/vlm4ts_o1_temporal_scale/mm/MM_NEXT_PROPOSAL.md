@@ -1,5 +1,7 @@
 # MM 後續提案：ViT4TS memory 的修改與優化方向（依 MM-1／MM-2 證據排序）
 
+> **已被 v2 取代（2026-10-31，MM-R）**：本版把 PCWK 列為主線，並寫了「唯一……」與「勝過 POLY」，這兩點都已更正，見 [MM_NEXT_PROPOSAL_v2.md](mmr/MM_NEXT_PROPOSAL_v2.md) 與 [mmr/MMR_RECONCILIATION.md](mmr/MMR_RECONCILIATION.md)。以下原文保留。
+
 > 本文件是提案，不是結果。所有候選都必須先在**未讀資料**上預註冊驗證，才能做任何方法宣稱。新穎性一律標為 UNVERIFIED。
 
 ## 0. 外部評論逐點核對（不全盤接受）

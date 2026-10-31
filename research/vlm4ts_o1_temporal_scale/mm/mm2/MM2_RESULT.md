@@ -1,5 +1,8 @@
 # MM-2 結果：ViT4TS memory matching 的真實資料探索性 pilot（ad-hoc）
 
+> **勘誤通知（2026-10-31，MM-R，回應 PR #50 review 5723183999）**：本文的「PCWK 是唯一……的 arm」、「勝過 POLY」以及「A3/A4 完全無效」等說法已更正，見文末「勘誤」。原文保留不動。
+
+
 - 預測封存：`mm2_predictions.md`（sha256 4805a521…），封存後才送出 kuo job bc986ee3；回傳的 SHA256SUMS 與封存版本一致。評分程式沿用 MM-1 已封存的 `mm_score.py`（33f37bf6…），沒有修改。
 - 技術閘門 PASS：**245/245** 條序列的 M0 都等於已存的 FIXED 向量，最大差 1.67e−07。分數存成 npz 並寫入 sha256 manifest（`scores_manifest.json`）之後，metrics 才讀標籤。
 - 資料：A3 100、A4 100、NABDEV 11（Art 6 + AdEx 5）、NABU 34（AWS 17 + Traffic 7 + Tweets 10；其中 1 條沒有標籤，配對 n=33）。**全部是已讀資料**：A4/NABU 是 E-CONFIRM 的 confirm 集，這裡只做描述性探索。
@@ -125,3 +128,12 @@
 - 沒有 holdout：11 個資料集都已讀過。A4/NABU 雖然在 E-CONFIRM 中才第一次讀，但這次是第二次使用。
 - k ∈ {1, 3}、overlap = |i−j| ≤ 3、phase tol = 0.05P 都沿用 MM-1 的設定，沒有調整；但 arm 之間的比較有選擇效應。
 - Stage 2（固定的 Delete-only VLM）沒有重跑；候選集合改變後必須重新執行 VLM，並同時報告 Stage-1-only 的結果。
+
+
+## 勘誤（MM-R，2026-10-31；原文保留）
+- **E1（解讀 4，「唯一」）**：錯誤。AP_k1_ovl 與 AP_k3_ovl 同樣在 NABDEV 與 NABU 的 CI 下界都 > 0，在 A3/A4 也接近 0。直接對比（`../mmr/MMR_RECONCILIATION.md` §1）：PCWK − AP_k3_ovl 在 NABU 的 M2 −0.0067 [−0.0149, −0.0012]、VUS −0.0051 [−0.0095, −0.0015]；在 NABDEV 的 M2 +0.033、VUS +0.037，CI 都含 0。相位條件化沒有獨立增益。
+- **E2（解讀 2，「也勝過 POLY」）**：過度宣稱。AP_k1_ovl/AP_k3_ovl − POLY 在 NABU 的 M2 與 VUS 配對 CI 都含 0（例如 AP_k3_ovl M2 +0.040 [−0.037, +0.112]）。只有事前固定 α=0.01 的 F1 較高（0.626 vs 0.518），而且沒有 CI。
+- **E3（解讀 1，「完全沒有效果」）**：範圍過廣。正確說法是「主要指標 M2 的 |Δ| ≤ 0.004（固定 w240／causal 平滑）」。其他指標確實有變化：VUS 中 AP_k3_ovl − M0 在 A3 是 +0.015 [+0.002, +0.028]，PCWK − M0 是 +0.024；但固定 α=0.01 的 F1 在 A3，kNN arm（AP_k1_ovl／AP_k3_ovl）由 0.435 降到 0.375／0.412。這些都不構成點異常上的優勢證據。
+- **E4（F1-max）**：Orion F1-max over α 是看標籤選出的操作點，不代表可部署的表現。一律改以固定 α 的 TP/FP/FN 為準（`../mmr/out/mmr_fixed_alpha_orion.csv`）。
+- **E5（VUS 缺漏）**：PCWK（PH_k3_ovl）等 7 個 arm 原本沒有 VUS，現已補齊（`../mmr/out/mmr_vus_all_arms.csv`）。既有 6 個 arm 的重算差為 0.0。
+- **E6（相位契約）**：`phase_groups` 用浮點 P̂，`n_phases` 用整數 P，兩者不一致；估計器也會在長週期平滑訊號上給出假的短週期。詳見 `../mmr/MMR_RECONCILIATION.md` §2。因此 NABU 上的相位分組結果，有一部分是契約造成的副作用，不是相位機制本身。
