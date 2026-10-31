@@ -50,3 +50,12 @@
   - 兩者明顯互補，但必須和 raw-only 以及 max-fusion 基線比較，也需要 holdout。
 - **向量化 order statistic：** OEWK 只需要 pairwise 張量，NABU 每條序列從 33 s 可望降到秒級。
 - **Stage 2：** Stage 1 的增益必須先獨立站得住。之後在新的候選集合上，用固定的 Delete-only VLM 重新執行；不能把舊的 Stage 2 回應套到新候選上。
+
+## v2.1 補充（2026-10-31，回應 Reviewer 5723359640；以上 v2 原文保留）
+1. **範圍更正：** 我在 PR 留言寫了「僅 NAB 與 A3，約 9.5k 次 encode」，兩者自相矛盾。正確數字：A3 + NABDEV + NABU = **6,917** 次，四組全部 = 9,417 次。MM-D 封存的範圍是 6,917（A4 不納入）。
+2. **對照組補上 AP_med_ovl**，完成「median／order statistic」×「self／overlap」的 2×2。
+3. **cardinality-matched 隨機排除（RX）：** 每個 query 排除的窗口數與 OEWK 相同，但排除哪些窗口以固定 seed 均勻抽取，不使用時間資訊（定義見 `../mmd/mmd_predictions.md`）。從 OEWK 既有參考中再抽子集不是正確的對照，所以不採用。
+4. **固定不變的邊界規則：** T < 240、有非有限值、或任一 query 的 |V_i| < 3（在 w240/s60 下等同窗口數 < 10）的序列，從所有 arm 排除並在看分數前公告；任何 arm 都不用 `min(k, |V|)`。
+5. **主要指標：** VUS-PR。M2 是事前指定的次要指標；不採用「任一指標顯著就算通過」。
+6. **MM-3 的主要比較：** OEWK 對 AP_k1_ovl，以及最便宜的強原始數值基線（依族群事前指定）。
+7. **UCR/WSD：** 若使用，只能稱為 `SEQUENCE_DISJOINT_WITHIN_FAMILY_VALIDATION`，而且要在看標籤前完成凍結與稽核（Reviewer 的條件 1–3）。目前尚未下載或讀取。
