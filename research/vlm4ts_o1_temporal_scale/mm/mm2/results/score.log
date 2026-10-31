@@ -1,0 +1,7 @@
+/home/p76141495/.claude-science-scratch/.claude-science/jobs/bc986ee3-c2ae-4e6c-89c0-062be727272e/mm_score.py:45: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  x = torch.from_numpy(np.ascontiguousarray(imgs[i:i + BS])).float().to(DEV); _, t = model.encode_image(x); out.append(t)
+A3 124.2
+NABDEV 152.2
+A4 263.5
+NABU 1421.9
+GATE_REAL True 245 1.6651849858023704e-07 1422.0

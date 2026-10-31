@@ -1,0 +1,77 @@
+{
+ "R1_PH_candidate": "PH_NO_REAL_INCREMENT",
+ "R1_detail": {
+  "A3": {
+   "mean": -0.0001,
+   "ci95": [
+    -0.0015,
+    0.0009
+   ],
+   "n": 100,
+   "pos": 61,
+   "neg": 36
+  },
+  "NABDEV": {
+   "mean": 0.2136,
+   "ci95": [
+    0.0624,
+    0.3757
+   ],
+   "n": 11,
+   "pos": 9,
+   "neg": 2
+  },
+  "A4": {
+   "mean": -0.0004,
+   "ci95": [
+    -0.0015,
+    0.0005
+   ],
+   "n": 100,
+   "pos": 57,
+   "neg": 40
+  },
+  "NABU": {
+   "mean": -0.0035,
+   "ci95": [
+    -0.0167,
+    0.0054
+   ],
+   "n": 33,
+   "pos": 19,
+   "neg": 14
+  }
+ },
+ "R2_A3_PH_small": true,
+ "R3_kNN_A3A4_worse_NAB_not": false,
+ "R3_detail": {
+  "A3": 0.0022,
+  "NABDEV": 0.1966,
+  "A4": -0.0008,
+  "NABU": 0.083
+ },
+ "R4_self_leak": {
+  "A3": 0.0012,
+  "NABDEV": -0.1554,
+  "A4": 0.0048,
+  "NABU": -0.0652
+ },
+ "R4_pass": false,
+ "R5_LOO": {
+  "A3": -0.0001,
+  "NABDEV": 0.0031,
+  "A4": -0.0002,
+  "NABU": 0.0018
+ },
+ "R5_pass": true,
+ "R6_allpairs_NAB": {
+  "NABDEV": 0.0616,
+  "NABU": 0.0203
+ },
+ "R6_pass": true,
+ "R7_gap_best_baseline_minus_best_memory_M1": {
+  "A3": 0.4359,
+  "A4": 0.4225
+ },
+ "R7_pass": true
+}

@@ -1,0 +1,26 @@
+# MM：ViT4TS Stage 1 memory matching（ad-hoc 探索，2026-10-31）
+
+Owner 決定（2026-10-31）：VLM 固定為 Delete-only 的誤報移除器，主線改為優化 ViT4TS Stage 1 演算法本身。本 study 只改 **memory／patch matching**：encoder、renderer、w240/s60、FIXED 融合與 threshold 全部固定。
+
+| 階段 | 內容 | 預測封存 | 結果 |
+|---|---|---|---|
+| MM-1 | 350 條合成序列（相位數 × 異常重複率），16 個 arm，共用一份 token cache | [mm1/mm1_predictions.md](mm1/mm1_predictions.md) | [mm1/MM1_RESULT.md](mm1/MM1_RESULT.md) |
+| MM-2 | 真實資料 A3/A4/NABDEV/NABU 共 245 條（全部已讀），15 個 arm + 原始數值基線 | [mm2/mm2_predictions.md](mm2/mm2_predictions.md) | [mm2/MM2_RESULT.md](mm2/MM2_RESULT.md) |
+| 提案 | 後續修改與優化方向 | — | [MM_NEXT_PROPOSAL.md](MM_NEXT_PROPOSAL.md) |
+
+## 一句話結論（探索性）
+- **點異常（A3/A4）：memory 改動沒有任何效果。** 所有 arm 的 |dM2| ≤ 0.004；原始數值基線的 M1 仍高約 0.42–0.44。
+- **情境／長事件（NAB）：「排除時間重疊的 window-kNN」是穩定的改善。** NABU 的 dM2 +0.083 [+0.036, +0.134]，Orion F1-max 0.500 → 0.614，FP 103 → 38，也勝過 POLY 與 Chronos。
+- **相位條件化：** 只在每窗口週期數少的日週期序列有效（NABDEV +0.214，n=11）；預註冊主判定是 `PH_NO_REAL_INCREMENT`。
+- **組合版 PH_k3_ovl（PCWK）在兩組 NAB 都顯著、在 Yahoo 不傷。** 但這是事後選出的，必須在未讀資料上預註冊 confirm。
+
+![MM-2 forest](mm2/results/mm2_forest.png)
+
+## 重現
+- 在 ssh:kuo 上執行：`bash run_mm1.sh`（需要 `mm1_bundle.tgz` = mm_common/mm_gen/mm_score/mm1_predictions/run_mm1）。`run_mm2.sh` 使用 MM-1 的 `mm_score.py` 與 `mm_common.py`（sha256 相同、未修改），加上 `mm2_real.py` 與 `mm2_metrics.py`。
+- 上游程式（VLM4TS 0be0fc5，Phase R checkout）沒有複製進本 repo；FIXED harmonic 是在執行時由上游原始碼做字串替換產生，與 SYN-1 相同。
+- 閘門：MM-1 TS2/TS4 的 M0 對 E-ALIGN FIXED 最大差 8.6e−08；MM-2 全部 245 條序列最大差 1.67e−07。
+
+## 資料使用紀錄
+- MM-1：只用合成資料；真實資料只做不讀標籤的週期掃描。
+- MM-2：讀了 A3、NABDEV、A4、NABU 的標籤。A4/NABU 是 E-CONFIRM 的 confirm 集，這裡是第二次使用，只作描述。**這 11 個資料集都不再能當 holdout。**
