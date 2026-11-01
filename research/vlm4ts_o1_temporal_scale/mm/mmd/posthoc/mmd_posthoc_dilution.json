@@ -1,0 +1,130 @@
+{
+ "A3": {
+  "n": 100,
+  "dil_median": 0.23,
+  "dil_range": [
+   0.23,
+   0.23
+  ],
+  "n_high": 0,
+  "n_low": 100,
+  "RX_k3-AP_k3_self": {
+   "spearman_rho_vs_dil": null,
+   "p": null,
+   "mean_all": 0.0089,
+   "mean_high_dil": null,
+   "ci_high_dil": null,
+   "mean_low_dil": 0.0089,
+   "ci_low_dil": [
+    0.0029,
+    0.0161
+   ]
+  },
+  "AP_k3_ovl-RX_k3": {
+   "spearman_rho_vs_dil": null,
+   "p": null,
+   "mean_all": 0.0088,
+   "mean_high_dil": null,
+   "ci_high_dil": null,
+   "mean_low_dil": 0.0088,
+   "ci_low_dil": [
+    0.0029,
+    0.0155
+   ]
+  },
+  "RX_k1-AP_k1_self": {
+   "spearman_rho_vs_dil": null,
+   "p": null,
+   "mean_all": 0.007,
+   "mean_high_dil": null,
+   "ci_high_dil": null,
+   "mean_low_dil": 0.007,
+   "ci_low_dil": [
+    0.0016,
+    0.0138
+   ]
+  },
+  "AP_k1_ovl-RX_k1": {
+   "spearman_rho_vs_dil": null,
+   "p": null,
+   "mean_all": 0.0394,
+   "mean_high_dil": null,
+   "ci_high_dil": null,
+   "mean_low_dil": 0.0394,
+   "ci_low_dil": [
+    0.0189,
+    0.0638
+   ]
+  }
+ },
+ "NAB": {
+  "n": 44,
+  "dil_median": 0.0923,
+  "dil_range": [
+   0.0228,
+   0.3714
+  ],
+  "n_high": 14,
+  "n_low": 30,
+  "RX_k3-AP_k3_self": {
+   "spearman_rho_vs_dil": 0.558,
+   "p": 8e-05,
+   "mean_all": 0.0133,
+   "mean_high_dil": 0.0346,
+   "ci_high_dil": [
+    0.0167,
+    0.0554
+   ],
+   "mean_low_dil": 0.0034,
+   "ci_low_dil": [
+    0.001,
+    0.006
+   ]
+  },
+  "AP_k3_ovl-RX_k3": {
+   "spearman_rho_vs_dil": 0.144,
+   "p": 0.35272,
+   "mean_all": 0.0142,
+   "mean_high_dil": 0.0066,
+   "ci_high_dil": [
+    -0.0094,
+    0.0222
+   ],
+   "mean_low_dil": 0.0178,
+   "ci_low_dil": [
+    0.0008,
+    0.0381
+   ]
+  },
+  "RX_k1-AP_k1_self": {
+   "spearman_rho_vs_dil": 0.57,
+   "p": 5e-05,
+   "mean_all": 0.0087,
+   "mean_high_dil": 0.0213,
+   "ci_high_dil": [
+    0.0099,
+    0.0342
+   ],
+   "mean_low_dil": 0.0028,
+   "ci_low_dil": [
+    -0.0009,
+    0.0067
+   ]
+  },
+  "AP_k1_ovl-RX_k1": {
+   "spearman_rho_vs_dil": 0.272,
+   "p": 0.07453,
+   "mean_all": 0.0738,
+   "mean_high_dil": 0.0762,
+   "ci_high_dil": [
+    0.0382,
+    0.1164
+   ],
+   "mean_low_dil": 0.0727,
+   "ci_low_dil": [
+    0.0446,
+    0.1057
+   ]
+  }
+ }
+}

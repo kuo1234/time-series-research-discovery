@@ -1,0 +1,81 @@
+{
+ "D1_primary": "TEMPORAL_EXCLUSION_SUPPORTED",
+ "D1_detail": {
+  "NABDEV": {
+   "mean": 0.0441,
+   "ci95": [
+    0.0146,
+    0.0886
+   ],
+   "n": 11,
+   "better": 9,
+   "worse": 1,
+   "ties": 1
+  },
+  "NABU": {
+   "mean": 0.0043,
+   "ci95": [
+    -0.0073,
+    0.0164
+   ],
+   "n": 33,
+   "better": 19,
+   "worse": 14,
+   "ties": 0
+  },
+  "NAB": {
+   "mean": 0.0142,
+   "ci95": [
+    0.0013,
+    0.0291
+   ],
+   "n": 44,
+   "better": 28,
+   "worse": 15,
+   "ties": 1
+  },
+  "A3": {
+   "mean": 0.0088,
+   "ci95": [
+    0.0029,
+    0.0155
+   ],
+   "n": 100,
+   "better": 58,
+   "worse": 41,
+   "ties": 1
+  }
+ },
+ "D2_k1_effect_larger": true,
+ "D2_detail": {
+  "k1": 0.0738,
+  "k3": 0.0142
+ },
+ "D3_A3_small": true,
+ "D4_median_insensitive": true,
+ "D5_cardinality_null": false,
+ "D4_D5_detail": {
+  "AP_med_ovl - RX_med": {
+   "mean": 0.0028,
+   "ci95": [
+    -0.0024,
+    0.0095
+   ],
+   "n": 44,
+   "better": 14,
+   "worse": 30,
+   "ties": 0
+  },
+  "RX_k3 - AP_k3_self": {
+   "mean": 0.0133,
+   "ci95": [
+    0.0062,
+    0.0215
+   ],
+   "n": 44,
+   "better": 29,
+   "worse": 14,
+   "ties": 1
+  }
+ }
+}

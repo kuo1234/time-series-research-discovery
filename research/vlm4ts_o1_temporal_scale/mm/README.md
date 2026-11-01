@@ -1,6 +1,14 @@
 # MM：ViT4TS Stage 1 memory matching（ad-hoc 探索，2026-10-31）
 
-## 現況（MM-R 後，2026-10-31；回應 PR #50 review 5723183999）
+## 現況（MM-D 後，2026-11-01；一次性 GPU 診斷，owner 授權）
+- 結果：[mmd/MMD_RESULT.md](mmd/MMD_RESULT.md)；預封存：[mmd/mmd_predictions.md](mmd/mmd_predictions.md)（`43eec4c`，未修改）。
+- 範圍：A3+NABDEV+NABU 145 條，encode 6,917/6,917，閘門 145/145 PASS（max 1.51e−07）。
+- **D1 = `TEMPORAL_EXCLUSION_SUPPORTED`：** 合併 NAB 上 VUS(OEWK) − VUS(RX_k3) = +0.0142 [+0.0013, +0.0291]，主要來自 NABDEV（+0.0441）；**NABU 單獨看無法區分**（+0.0043 [−0.0073, +0.0164]）。
+- **D5 不成立：** 隨機減少同樣數量的參考本身就有 +0.0133。事後分析（未預註冊）顯示這大多集中在 RX 會順帶排除重疊窗口的短序列。
+- k=1 的時間排除效果大很多（+0.0738）；OEWK 對 AP_k1_ovl 沒有優勢，對 POLY 的 CI 仍含 0。
+- 不是 confirm、不構成新穎性證據；下一步（RX_far、UCR/WSD 凍結稽核、合成壓力測試）都等待決定。
+
+## 現況（MM-R 後，2026-10-31；回應 PR #50 review 5723183999）—— 歷史紀錄
 - Reviewer 判定：`MM1_MM2_EXPLORATORY_ACCEPTED / MM3_PROTOCOL_REVISION_REQUIRED`。
 - CPU-only 核對（[mmr/MMR_RECONCILIATION.md](mmr/MMR_RECONCILIATION.md)）：
   - **相位條件化沒有獨立增益。** PCWK − AP_k3_ovl 在 NABU 為 M2 −0.0067 [−0.0149, −0.0012]；在 NABDEV 的 CI 含 0。
@@ -22,6 +30,7 @@ Owner 決定（2026-10-31）：VLM 固定為 Delete-only 的誤報移除器，�
 | MM-2 | 真實資料 A3/A4/NABDEV/NABU 共 245 條（全部已讀），15 個 arm + 原始數值基線 | [mm2/mm2_predictions.md](mm2/mm2_predictions.md) | [mm2/MM2_RESULT.md](mm2/MM2_RESULT.md) |
 | 提案 v1（已被取代） | 後續修改與優化方向 | — | [MM_NEXT_PROPOSAL.md](MM_NEXT_PROPOSAL.md) |
 | MM-R | PR #50 審查後的 CPU-only 核對 | — | [mmr/MMR_RECONCILIATION.md](mmr/MMR_RECONCILIATION.md)、[提案 v2](mmr/MM_NEXT_PROPOSAL_v2.md) |
+| MM-D | cardinality-matched 隨機排除診斷（A3+NABDEV+NABU 145 條，重新 encode 6,917 次） | [mmd/mmd_predictions.md](mmd/mmd_predictions.md) | [mmd/MMD_RESULT.md](mmd/MMD_RESULT.md) |
 
 ## MM-2 當時的結論（歷史紀錄；「唯一」與「勝過 POLY」已由 MM-R 更正）
 - **點異常（A3/A4）：memory 改動沒有任何效果。** 所有 arm 的 |dM2| ≤ 0.004；原始數值基線的 M1 仍高約 0.42–0.44。
