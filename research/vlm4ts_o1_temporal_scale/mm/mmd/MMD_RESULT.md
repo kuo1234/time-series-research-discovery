@@ -2,6 +2,7 @@
 
 > 預封存：[`mmd_predictions.md`](mmd_predictions.md)（commit `43eec4c`）。封存檔案一律未修改。
 > 這是對**已讀資料**做的**診斷**，不是 confirm，也不構成新穎性證據。
+> **勘誤通知（2026-11-01）：** §5 第 4 點對 RX_far 參考集合大小的說法有誤，見文末勘誤 E1。
 
 ## 0. 摘要
 - **D1（主要）= `TEMPORAL_EXCLUSION_SUPPORTED`。** 合併 NAB（n=44）上 VUS(AP_k3_ovl) − VUS(RX_k3) = **+0.0142 [+0.0013, +0.0291]**（28/15/1）。
@@ -147,3 +148,9 @@ A3 的每條序列都是 25 個窗口（dil = 0.23），沒有變異，所以無
 ## 檔案
 - `out/`：job 原始輸出，未修改。包含 [`mmd_summary.json`](out/mmd_summary.json)、[`gate.json`](out/gate.json)、[`scope.json`](out/scope.json)、[`info.json`](out/info.json)、[`mmd_per_series_main.csv`](out/mmd_per_series_main.csv)、[`mmd_per_series_arm.csv`](out/mmd_per_series_arm.csv)（每條序列的計數，沒有事件邊界）、`scores_manifest.json`、`token_manifest.json`、`SHA256SUMS`、`score.log`、`metrics.log`。
 - `posthoc/`：§5 的事後分析腳本與輸出。
+
+---
+## 勘誤（2026-11-01，原文保留）
+- **E1（§5 第 4 點、§8 第 1 點）：** 原文說 RX_far「參考集合會比 OEWK 小 e_i，需要重新設計 cardinality 配對」，這是錯的。
+  - 若 RX_far 保留所有時間重疊窗口，只從非重疊窗口 F_i 中排除 e_i 個，則 |V_i| = |F_i| = n−1−e_i = |V_i^ovl|，與 OEWK 完全相等，不需要另外配對。
+  - 正確的定義與封存見 [`../rxf/rxf_predictions.md`](../rxf/rxf_predictions.md)。
