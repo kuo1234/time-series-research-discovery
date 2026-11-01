@@ -1,0 +1,872 @@
+{
+ "A3/A3Benchmark-TS1": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 3.076,
+  "peak_gpu_mb": 109.9
+ },
+ "A3/A3Benchmark-TS2": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.953,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS3": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.396,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS4": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.589,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS5": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 1.713,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS6": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.166,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS7": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.549,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS8": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 3.148,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS9": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 3.042,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS10": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.156,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS11": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.799,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS12": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 3.069,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS13": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.977,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS14": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.937,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS15": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.9,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS16": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.709,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS17": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.884,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS18": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.748,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS19": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.909,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS20": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.946,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS21": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.92,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS22": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.627,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS23": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.821,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS24": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.913,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS25": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.811,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS26": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.932,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS27": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.344,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS28": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.719,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS29": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.903,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS30": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.831,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS31": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.846,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS32": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.707,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS33": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.743,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS34": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.889,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS35": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.596,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS36": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 1.803,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS37": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 3.075,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS38": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.898,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS39": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.11,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS40": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.829,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS41": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.895,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS42": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.653,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS43": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 3.022,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS44": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.705,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS45": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.37,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS46": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.55,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS47": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 3.127,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS48": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 1.812,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS49": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.794,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS50": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.057,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS51": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 1.694,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS52": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.736,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS53": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.591,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS54": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.022,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS55": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 1.954,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS56": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.334,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS57": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 1.665,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS58": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 1.899,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS59": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 1.765,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS60": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.042,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS61": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.582,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS62": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 1.476,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS63": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 1.578,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS64": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.184,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS65": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.162,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS66": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.696,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS67": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.274,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS68": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.369,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS69": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 1.63,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS70": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.037,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS71": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.029,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS72": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 1.419,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS73": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 1.562,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS74": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.87,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS75": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.717,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS76": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.497,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS77": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.566,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS78": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.841,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS79": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.45,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS80": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.871,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS81": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.846,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS82": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.657,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS83": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 3.0,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS84": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.622,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS85": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.82,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS86": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.44,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS87": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.887,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS88": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.734,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS89": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.476,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS90": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.818,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS91": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.691,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS92": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.378,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS93": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.361,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS94": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.751,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS95": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.919,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS96": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.447,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS97": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.945,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS98": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.625,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS99": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.755,
+  "peak_gpu_mb": 153.6
+ },
+ "A3/A3Benchmark-TS100": {
+  "group": "A3",
+  "windows": 25,
+  "arms_s": 2.628,
+  "peak_gpu_mb": 153.6
+ },
+ "NABDEV/art_daily_flatmiddle": {
+  "group": "NABDEV",
+  "windows": 64,
+  "arms_s": 4.511,
+  "peak_gpu_mb": 258.9
+ },
+ "NABDEV/art_daily_jumpsdown": {
+  "group": "NABDEV",
+  "windows": 64,
+  "arms_s": 5.023,
+  "peak_gpu_mb": 340.7
+ },
+ "NABDEV/art_daily_jumpsup": {
+  "group": "NABDEV",
+  "windows": 64,
+  "arms_s": 4.865,
+  "peak_gpu_mb": 340.7
+ },
+ "NABDEV/art_daily_nojump": {
+  "group": "NABDEV",
+  "windows": 64,
+  "arms_s": 4.804,
+  "peak_gpu_mb": 340.7
+ },
+ "NABDEV/art_increase_spike_density": {
+  "group": "NABDEV",
+  "windows": 64,
+  "arms_s": 4.572,
+  "peak_gpu_mb": 340.7
+ },
+ "NABDEV/art_load_balancer_spikes": {
+  "group": "NABDEV",
+  "windows": 64,
+  "arms_s": 4.539,
+  "peak_gpu_mb": 340.7
+ },
+ "NABDEV/exchange-2_cpc_results": {
+  "group": "NABDEV",
+  "windows": 24,
+  "arms_s": 2.684,
+  "peak_gpu_mb": 231.9
+ },
+ "NABDEV/exchange-2_cpm_results": {
+  "group": "NABDEV",
+  "windows": 24,
+  "arms_s": 2.439,
+  "peak_gpu_mb": 147.3
+ },
+ "NABDEV/exchange-3_cpc_results": {
+  "group": "NABDEV",
+  "windows": 22,
+  "arms_s": 2.237,
+  "peak_gpu_mb": 141.9
+ },
+ "NABDEV/exchange-3_cpm_results": {
+  "group": "NABDEV",
+  "windows": 22,
+  "arms_s": 2.276,
+  "peak_gpu_mb": 137.7
+ },
+ "NABDEV/exchange-4_cpm_results": {
+  "group": "NABDEV",
+  "windows": 24,
+  "arms_s": 2.258,
+  "peak_gpu_mb": 143.1
+ },
+ "NABU/ec2_cpu_utilization_5f5533": {
+  "group": "NABU",
+  "windows": 64,
+  "arms_s": 4.521,
+  "peak_gpu_mb": 256.0
+ },
+ "NABU/ec2_cpu_utilization_24ae8d": {
+  "group": "NABU",
+  "windows": 64,
+  "arms_s": 5.236,
+  "peak_gpu_mb": 340.7
+ },
+ "NABU/ec2_cpu_utilization_53ea38": {
+  "group": "NABU",
+  "windows": 64,
+  "arms_s": 4.796,
+  "peak_gpu_mb": 340.7
+ },
+ "NABU/ec2_cpu_utilization_77c1ca": {
+  "group": "NABU",
+  "windows": 64,
+  "arms_s": 4.919,
+  "peak_gpu_mb": 340.7
+ },
+ "NABU/ec2_cpu_utilization_825cc2": {
+  "group": "NABU",
+  "windows": 64,
+  "arms_s": 4.341,
+  "peak_gpu_mb": 340.7
+ },
+ "NABU/ec2_cpu_utilization_ac20cd": {
+  "group": "NABU",
+  "windows": 64,
+  "arms_s": 4.674,
+  "peak_gpu_mb": 340.7
+ },
+ "NABU/ec2_cpu_utilization_c6585a": {
+  "group": "NABU",
+  "windows": 64,
+  "arms_s": 4.956,
+  "peak_gpu_mb": 340.7
+ },
+ "NABU/ec2_cpu_utilization_fe7f93": {
+  "group": "NABU",
+  "windows": 62,
+  "arms_s": 4.141,
+  "peak_gpu_mb": 334.5
+ },
+ "NABU/ec2_disk_write_bytes_1ef3de": {
+  "group": "NABU",
+  "windows": 75,
+  "arms_s": 6.968,
+  "peak_gpu_mb": 365.8
+ },
+ "NABU/ec2_disk_write_bytes_c0d644": {
+  "group": "NABU",
+  "windows": 64,
+  "arms_s": 4.809,
+  "peak_gpu_mb": 364.0
+ },
+ "NABU/ec2_network_in_5abac7": {
+  "group": "NABU",
+  "windows": 75,
+  "arms_s": 8.013,
+  "peak_gpu_mb": 370.7
+ },
+ "NABU/ec2_network_in_257a54": {
+  "group": "NABU",
+  "windows": 64,
+  "arms_s": 4.491,
+  "peak_gpu_mb": 364.0
+ },
+ "NABU/elb_request_count_8c0756": {
+  "group": "NABU",
+  "windows": 64,
+  "arms_s": 4.413,
+  "peak_gpu_mb": 340.7
+ },
+ "NABU/grok_asg_anomaly": {
+  "group": "NABU",
+  "windows": 74,
+  "arms_s": 7.346,
+  "peak_gpu_mb": 367.4
+ },
+ "NABU/iio_us-east-1_i-a2eb1cd9_NetworkIn": {
+  "group": "NABU",
+  "windows": 17,
+  "arms_s": 1.754,
+  "peak_gpu_mb": 233.7
+ },
+ "NABU/rds_cpu_utilization_cc0c53": {
+  "group": "NABU",
+  "windows": 64,
+  "arms_s": 4.783,
+  "peak_gpu_mb": 241.4
+ },
+ "NABU/rds_cpu_utilization_e47b3b": {
+  "group": "NABU",
+  "windows": 64,
+  "arms_s": 4.392,
+  "peak_gpu_mb": 340.7
+ },
+ "NABU/occupancy_6005": {
+  "group": "NABU",
+  "windows": 36,
+  "arms_s": 2.799,
+  "peak_gpu_mb": 264.3
+ },
+ "NABU/occupancy_t4013": {
+  "group": "NABU",
+  "windows": 38,
+  "arms_s": 3.06,
+  "peak_gpu_mb": 210.7
+ },
+ "NABU/speed_6005": {
+  "group": "NABU",
+  "windows": 38,
+  "arms_s": 3.366,
+  "peak_gpu_mb": 214.9
+ },
+ "NABU/speed_7578": {
+  "group": "NABU",
+  "windows": 15,
+  "arms_s": 1.751,
+  "peak_gpu_mb": 152.4
+ },
+ "NABU/speed_t4013": {
+  "group": "NABU",
+  "windows": 38,
+  "arms_s": 3.265,
+  "peak_gpu_mb": 166.3
+ },
+ "NABU/TravelTime_387": {
+  "group": "NABU",
+  "windows": 38,
+  "arms_s": 2.999,
+  "peak_gpu_mb": 214.4
+ },
+ "NABU/TravelTime_451": {
+  "group": "NABU",
+  "windows": 33,
+  "arms_s": 2.428,
+  "peak_gpu_mb": 201.9
+ },
+ "NABU/Twitter_volume_AAPL": {
+  "group": "NABU",
+  "windows": 262,
+  "arms_s": 23.775,
+  "peak_gpu_mb": 895.3
+ },
+ "NABU/Twitter_volume_AMZN": {
+  "group": "NABU",
+  "windows": 260,
+  "arms_s": 23.469,
+  "peak_gpu_mb": 1285.4
+ },
+ "NABU/Twitter_volume_CRM": {
+  "group": "NABU",
+  "windows": 262,
+  "arms_s": 24.205,
+  "peak_gpu_mb": 1286.6
+ },
+ "NABU/Twitter_volume_CVS": {
+  "group": "NABU",
+  "windows": 261,
+  "arms_s": 23.99,
+  "peak_gpu_mb": 1288.1
+ },
+ "NABU/Twitter_volume_FB": {
+  "group": "NABU",
+  "windows": 260,
+  "arms_s": 25.148,
+  "peak_gpu_mb": 1281.6
+ },
+ "NABU/Twitter_volume_GOOG": {
+  "group": "NABU",
+  "windows": 261,
+  "arms_s": 23.871,
+  "peak_gpu_mb": 1282.3
+ },
+ "NABU/Twitter_volume_IBM": {
+  "group": "NABU",
+  "windows": 261,
+  "arms_s": 23.917,
+  "peak_gpu_mb": 1284.3
+ },
+ "NABU/Twitter_volume_KO": {
+  "group": "NABU",
+  "windows": 261,
+  "arms_s": 25.19,
+  "peak_gpu_mb": 1284.3
+ },
+ "NABU/Twitter_volume_PFE": {
+  "group": "NABU",
+  "windows": 261,
+  "arms_s": 25.181,
+  "peak_gpu_mb": 1284.3
+ },
+ "NABU/Twitter_volume_UPS": {
+  "group": "NABU",
+  "windows": 261,
+  "arms_s": 25.56,
+  "peak_gpu_mb": 1284.3
+ }
+}

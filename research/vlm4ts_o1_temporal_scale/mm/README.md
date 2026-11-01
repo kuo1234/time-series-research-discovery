@@ -1,6 +1,15 @@
 # MM：ViT4TS Stage 1 memory matching（ad-hoc 探索，2026-10-31）
 
-## 現況（MM-D 後，2026-11-01；一次性 GPU 診斷，owner 授權）
+## 現況（RX_far 後，2026-11-01；一次性 GPU patch 比對，0 encode，owner 授權）
+- 結果：[rxf/RXF_RESULT.md](rxf/RXF_RESULT.md)；預封存：[rxf/rxf_predictions.md](rxf/rxf_predictions.md)（`3f64a5f`，未修改）。
+- 閘門：契約 180 項、分數對 MM-D 145/145 max|d| = 0.0、指標 3,045 列一致。
+- **F1 = `TEMPORAL_EXCLUSION_CLEAN_SUPPORTED`：** 合併 NAB 上 VUS(OEWK) − VUS(RXF_k3) = +0.0263 [+0.0104, +0.0438]。
+- **F2 = `CARDINALITY_NULL_CLEAN`：** +0.0013 [−0.0012, +0.0046]。
+- **F3 = `RX_CONTAMINATION_SUPPORTED`：** +0.0120。MM-D 的 D5 失敗是原 RX 對照的污染所致。
+- OEWK 相對 AP_k3_self 的增益約 95% 來自時間排除。NABU 單獨看 k=3 仍含 0（+0.0126）；k=1 則清楚為正（+0.0593）。
+- 不是 confirm、不構成新穎性證據。
+
+## 現況（MM-D 後，2026-11-01；一次性 GPU 診斷，owner 授權）—— 歷史紀錄
 - 結果：[mmd/MMD_RESULT.md](mmd/MMD_RESULT.md)；預封存：[mmd/mmd_predictions.md](mmd/mmd_predictions.md)（`43eec4c`，未修改）。
 - 範圍：A3+NABDEV+NABU 145 條，encode 6,917/6,917，閘門 145/145 PASS（max 1.51e−07）。
 - **D1 = `TEMPORAL_EXCLUSION_SUPPORTED`：** 合併 NAB 上 VUS(OEWK) − VUS(RX_k3) = +0.0142 [+0.0013, +0.0291]，主要來自 NABDEV（+0.0441）；**NABU 單獨看無法區分**（+0.0043 [−0.0073, +0.0164]）。
@@ -31,6 +40,7 @@ Owner 決定（2026-10-31）：VLM 固定為 Delete-only 的誤報移除器，�
 | 提案 v1（已被取代） | 後續修改與優化方向 | — | [MM_NEXT_PROPOSAL.md](MM_NEXT_PROPOSAL.md) |
 | MM-R | PR #50 審查後的 CPU-only 核對 | — | [mmr/MMR_RECONCILIATION.md](mmr/MMR_RECONCILIATION.md)、[提案 v2](mmr/MM_NEXT_PROPOSAL_v2.md) |
 | MM-D | cardinality-matched 隨機排除診斷（A3+NABDEV+NABU 145 條，重新 encode 6,917 次） | [mmd/mmd_predictions.md](mmd/mmd_predictions.md) | [mmd/MMD_RESULT.md](mmd/MMD_RESULT.md) |
+| RX_far | 乾淨的隨機排除對照：保留重疊窗口，只排除遠窗口（145 條，0 encode） | [rxf/rxf_predictions.md](rxf/rxf_predictions.md) | [rxf/RXF_RESULT.md](rxf/RXF_RESULT.md) |
 
 ## MM-2 當時的結論（歷史紀錄；「唯一」與「勝過 POLY」已由 MM-R 更正）
 - **點異常（A3/A4）：memory 改動沒有任何效果。** 所有 arm 的 |dM2| ≤ 0.004；原始數值基線的 M1 仍高約 0.42–0.44。
