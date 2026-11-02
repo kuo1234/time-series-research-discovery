@@ -1,0 +1,33 @@
+{
+ "run": {
+  "n_jobs": 265,
+  "per_set": {
+   "A3": 100,
+   "A4": 100,
+   "NABU": 34,
+   "A3P20_w28": 20,
+   "NABDEV": 11
+  },
+  "stage2_input_parity": {
+   "checked": 111,
+   "equal": 111,
+   "mismatch": []
+  },
+  "archive_sha_before": "6a90d3b39d23f2144615a2c966543ffc2b1c85cf03b8c13e1b93e79ef7890389",
+  "archive_sha_after": "6a90d3b39d23f2144615a2c966543ffc2b1c85cf03b8c13e1b93e79ef7890389",
+  "ARCHIVE_UNCHANGED": true,
+  "new_encodes": 0,
+  "vlm_calls": 0
+ },
+ "vs_PR39_causal_ZP": {
+  "rows": 3180,
+  "all_equal": 3180,
+  "AP_post_maxdiff": 0.0
+ },
+ "vs_ECONFIRM_pooled_orion": {
+  "cells": 72,
+  "equal": 72,
+  "mismatch": []
+ },
+ "vs_ECONFIRM_AP_post_maxdiff": 4.9971967592959965e-06
+}
