@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[554, 628], [823, 837], [1350, 1367]],\n  \"confidence\": [3, 2, 3],\n  \"abnormal_description\": \"The intervals [554, 628] and [1350, 1367] exhibit strong spikes and abrupt changes significantly deviating from the surrounding patterns, making them highly anomalous. Interval [823, 837] shows a clear local irregularity but is less pronounced than the other two, warranting moderate confidence.\"\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1114,
+  "completion_tokens": 115,
+  "total_tokens": 1229,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 17.32,
+ "error": null,
+ "id": "A3Benchmark-TS69|0.1",
+ "arm": "PAPER",
+ "order_pos": 54,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "6238dc962476f154cdbeca20a8bc5cb41e77ae7d08cf6a398148a9287d9c7895",
+ "image_sha": "802f05824aea395857435993694b32d68c433bc12ff3ddb274df6c71d5572d92",
+ "decode": "none",
+ "t_utc": "2026-10-30T06:01:32Z"
+}

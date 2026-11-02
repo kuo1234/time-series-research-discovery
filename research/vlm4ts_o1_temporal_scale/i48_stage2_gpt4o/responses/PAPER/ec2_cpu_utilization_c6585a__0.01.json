@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[140, 172], [724, 750], [1301, 1319], [1880, 1906], [2170, 2187], [2741, 2757], [3045, 3057], [3319, 3337], [3904, 3913]],\n  \"confidence\": [3, 3, 3, 3, 3, 3, 3, 3, 3],\n  \"abnormal_description\": \"The detected intervals correspond to significant spikes in the time-series signal, which deviate sharply from the surrounding values and persist across multiple time steps. These anomalies are evident from the plot and show strong statistical irregularities.\"\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1176,
+  "completion_tokens": 159,
+  "total_tokens": 1335,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 7.68,
+ "error": null,
+ "id": "ec2_cpu_utilization_c6585a|0.01",
+ "arm": "PAPER",
+ "order_pos": 70,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "1a0da294129ccc0d05e36f2392355d65aa166cda9665b54c18c8834cd1756044",
+ "image_sha": "874b163a919170fd29d69df6a3e4b095f3664423f4f96542a3e9fa82cc07c137",
+ "decode": "none",
+ "t_utc": "2026-10-30T06:05:16Z"
+}

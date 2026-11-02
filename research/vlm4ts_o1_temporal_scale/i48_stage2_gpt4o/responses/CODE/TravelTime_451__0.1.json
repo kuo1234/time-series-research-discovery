@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[0, 26], [49, 99], [182, 229], [544, 613], [1455, 1484], [1741, 1763]],\n  \"confidence\": [3, 3, 3, 2, 3, 3]\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1216,
+  "completion_tokens": 73,
+  "total_tokens": 1289,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 12.41,
+ "error": null,
+ "id": "TravelTime_451|0.1",
+ "arm": "CODE",
+ "order_pos": 30,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "e0f7fdef9912db895595d5fe574beebe469a7c4b6789e6d0aecd9036dcf3b4a2",
+ "image_sha": "539da2d60822f7a87b09a508cb00143c26b83a8b147c566090aa782e8dd9f2e8",
+ "decode": "none",
+ "t_utc": "2026-10-30T05:56:59Z"
+}

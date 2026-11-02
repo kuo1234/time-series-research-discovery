@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[335, 361], [391, 409], [1364, 1388]],\n  \"confidence\": [3, 2, 3],\n  \"abnormal_description\": \"The intervals [335, 361] and [1364, 1388] were confirmed as anomalies due to significant spikes in signal values compared to the surrounding context and the overall trend. Interval [391, 409] showed a clear local irregularity but with less pronounced global evidence. Interval [1271, 1282] was excluded due to consistency with adjacent signal patterns.\"\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1122,
+  "completion_tokens": 128,
+  "total_tokens": 1250,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 12.28,
+ "error": null,
+ "id": "A3Benchmark-TS100|0.01",
+ "arm": "PAPER",
+ "order_pos": 52,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "ed43798d60134b7b398a450ad7b09ba1afb769e4315660b85e3cb169293a354c",
+ "image_sha": "ee70a7ece7292cd2e0cd2ce3e7298672187efdf6cc2ef623d9d994dac3f766f2",
+ "decode": "none",
+ "t_utc": "2026-10-30T06:00:59Z"
+}

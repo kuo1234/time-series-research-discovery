@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[256, 292], [473, 525], [1399, 1438]],\n  \"confidence\": [3, 3, 3],\n  \"abnormal_description\": \"The detected intervals contain sharp spikes and abrupt changes that deviate significantly from the overall trend's oscillatory pattern, suggesting strong statistical irregularities and temporal discontinuities.\"\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1114,
+  "completion_tokens": 83,
+  "total_tokens": 1197,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 4.83,
+ "error": null,
+ "id": "A3Benchmark-TS37|0.1",
+ "arm": "PAPER",
+ "order_pos": 36,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "170916ba400859de897570bcf5e615b3595b8e405dc32f1df70dfd645c013f74",
+ "image_sha": "797bad9b5944be94045f74518e178c4e3f24bd985d7ad824cb5ae2f3c07bd1f6",
+ "decode": "none",
+ "t_utc": "2026-10-30T05:57:55Z"
+}

@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[2800, 3300]],\n  \"confidence\": [3],\n  \"abnormal_description\": \"The interval 2800\u20133300 exhibits a persistent and abnormally high density of spikes compared to the rest of the series, indicating a strong deviation from typical temporal patterns and statistical properties of the signal.\"\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1095,
+  "completion_tokens": 74,
+  "total_tokens": 1169,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 11.05,
+ "error": null,
+ "id": "art_load_balancer_spikes|0.001",
+ "arm": "PAPER",
+ "order_pos": 62,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "d9370e221bc17f7ea9b284ad0b2832487b8d8d197fde42bc6797f3e36f34a414",
+ "image_sha": "fcea118fe6f9d5e73f8f622e0e96b8d3cfbd09b99abebf592249335ac1b9c26d",
+ "decode": "none",
+ "t_utc": "2026-10-30T06:03:36Z"
+}

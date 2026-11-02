@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[689, 737], [1043, 1102], [750, 765]],\n  \"confidence\": [3, 2, 3],\n  \"abnormal_description\": \"The intervals [689, 737] and [750, 765] exhibit sharp, isolated spikes or abrupt changes deviating from the regular sinusoidal pattern. Interval [1043, 1102], although visually anomalous, shows moderate irregularity compared to the overall trend.\"\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1108,
+  "completion_tokens": 107,
+  "total_tokens": 1215,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 10.47,
+ "error": null,
+ "id": "A3Benchmark-TS31|0.1",
+ "arm": "PAPER",
+ "order_pos": 48,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "0ce39f1a5629db2c4cddeb9187251f29b05603fb6f0322328dbb6eade372a21c",
+ "image_sha": "e1b9bc743237c1f54dc29fb8a2259f3580fe069087707febd7baf1d96b9e6e66",
+ "decode": "none",
+ "t_utc": "2026-10-30T06:00:17Z"
+}

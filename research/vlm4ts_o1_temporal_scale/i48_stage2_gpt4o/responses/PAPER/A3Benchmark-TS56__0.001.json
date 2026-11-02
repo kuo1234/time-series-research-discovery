@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[1033, 1066]],\n  \"confidence\": [3],\n  \"abnormal_description\": \"The detected interval [1033, 1066] corresponds to a sharp spike that breaks the temporal continuity in the overall increasing trend and regular oscillatory pattern of the series. This anomaly is clearly supported by both visual inspection and statistical irregularity, making it a high-confidence anomaly.\"\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1102,
+  "completion_tokens": 89,
+  "total_tokens": 1191,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 12.62,
+ "error": null,
+ "id": "A3Benchmark-TS56|0.001",
+ "arm": "PAPER",
+ "order_pos": 59,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "74fc51d45b2575c8c71eedc9e13c7043f26980d35eaf4f3c7c86c3a558ff321f",
+ "image_sha": "0280b240ad8b3d28fe7719466488c35400ad4ab9f1f2c46bc9f297e51567f2e6",
+ "decode": "none",
+ "t_utc": "2026-10-30T06:02:50Z"
+}

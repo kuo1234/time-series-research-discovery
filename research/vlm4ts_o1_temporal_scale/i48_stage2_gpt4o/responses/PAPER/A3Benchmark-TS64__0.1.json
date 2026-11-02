@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[87, 109], [453, 523], [1351, 1395], [1618, 1670]],\n  \"confidence\": [1, 3, 3, 3],\n  \"abnormal_description\": \"Detected intervals include strong spikes or drops that deviate significantly from the overall periodic trend. Intervals [453, 523], [1351, 1395], and [1618, 1670] exhibit abrupt anomalies, while [87, 109] is a low-confidence interval as its variations align with the broader pattern.\"\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1122,
+  "completion_tokens": 129,
+  "total_tokens": 1251,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 8.53,
+ "error": null,
+ "id": "A3Benchmark-TS64|0.1",
+ "arm": "PAPER",
+ "order_pos": 39,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "a646aff2b5fd5ea100528449e0ba73685a0bd480d9280ff6f66a9491764c779a",
+ "image_sha": "764530af78cbd52e8dce8f7cf6e13186792975261609573f9d81afe14470eb00",
+ "decode": "none",
+ "t_utc": "2026-10-30T05:58:24Z"
+}

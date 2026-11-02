@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[1016, 1079]],\n  \"confidence\": [3],\n  \"abnormal_description\": \"The interval [1016, 1079] exhibits a significant spike in value that deviates from the overall trend, which is characterized by consistent oscillations with an upward drift.\"\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1108,
+  "completion_tokens": 69,
+  "total_tokens": 1177,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 9.8,
+ "error": null,
+ "id": "A3Benchmark-TS56|0.1",
+ "arm": "PAPER",
+ "order_pos": 57,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "02f058f7565de2b8f4ca99202e795a6920ac25b1609e16e0505dbd154d5dd83e",
+ "image_sha": "0280b240ad8b3d28fe7719466488c35400ad4ab9f1f2c46bc9f297e51567f2e6",
+ "decode": "none",
+ "t_utc": "2026-10-30T06:02:15Z"
+}

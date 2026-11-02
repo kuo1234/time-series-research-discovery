@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[463, 515], [1361, 1386], [1623, 1664]],\n  \"confidence\": [2, 3, 3],\n  \"abnormal_description\": \"The intervals [463, 515], [1361, 1386], and [1623, 1664] were identified as anomalies due to distinct deviations from the expected cyclic pattern in the time series. These deviations include sharp dips and spikes, as well as abrupt changes in signal behavior which break temporal continuity.\"\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1116,
+  "completion_tokens": 117,
+  "total_tokens": 1233,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 8.05,
+ "error": null,
+ "id": "A3Benchmark-TS64|0.01",
+ "arm": "PAPER",
+ "order_pos": 40,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "c25d8a4466f0a82f8b2402a0d1a402d8c9a653d9da350b891e9c0440f6edd6c4",
+ "image_sha": "764530af78cbd52e8dce8f7cf6e13186792975261609573f9d81afe14470eb00",
+ "decode": "none",
+ "t_utc": "2026-10-30T05:58:34Z"
+}

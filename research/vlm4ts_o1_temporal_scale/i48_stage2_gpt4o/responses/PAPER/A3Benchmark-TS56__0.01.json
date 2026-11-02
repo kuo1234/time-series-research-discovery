@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[1010, 1069]],\n  \"confidence\": [3],\n  \"abnormal_description\": \"The interval [1010, 1069] is anomalous due to a sharp and prominent spike in the signal value, which deviates significantly from the general sinusoidal pattern and trend observed in the rest of the series. The interval [782, 799], initially flagged, aligns with the overall pattern and was excluded from the final anomalies.\"\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1108,
+  "completion_tokens": 102,
+  "total_tokens": 1210,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 19.38,
+ "error": null,
+ "id": "A3Benchmark-TS56|0.01",
+ "arm": "PAPER",
+ "order_pos": 58,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "0c258cc833ef2a3b38d41c5455e3ecff51315eb80edc934843427813eefcb8b3",
+ "image_sha": "0280b240ad8b3d28fe7719466488c35400ad4ab9f1f2c46bc9f297e51567f2e6",
+ "decode": "none",
+ "t_utc": "2026-10-30T06:02:36Z"
+}

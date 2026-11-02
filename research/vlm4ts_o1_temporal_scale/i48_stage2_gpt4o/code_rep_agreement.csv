@@ -1,0 +1,13 @@
+id,class_a,class_b,same_output,echo_a,echo_b
+A3Benchmark-TS37|0.01,D_SCHEMA_VALID,D_SCHEMA_VALID,True,True,True
+A3Benchmark-TS64|0.01,D_SCHEMA_VALID,D_SCHEMA_VALID,False,True,False
+A3Benchmark-TS58|0.01,D_SCHEMA_VALID,D_SCHEMA_VALID,False,False,True
+A3Benchmark-TS10|0.01,D_SCHEMA_VALID,D_SCHEMA_VALID,True,False,False
+A3Benchmark-TS31|0.01,D_SCHEMA_VALID,D_SCHEMA_VALID,True,True,True
+A3Benchmark-TS100|0.01,D_SCHEMA_VALID,D_SCHEMA_VALID,False,True,False
+A3Benchmark-TS69|0.01,D_SCHEMA_VALID,D_SCHEMA_VALID,False,False,False
+A3Benchmark-TS56|0.01,D_SCHEMA_VALID,D_SCHEMA_VALID,True,False,False
+art_load_balancer_spikes|0.01,D_SCHEMA_VALID,D_SCHEMA_VALID,True,True,True
+exchange-4_cpm_results|0.01,D_SCHEMA_VALID,D_SCHEMA_VALID,False,False,False
+TravelTime_451|0.01,D_SCHEMA_VALID,D_SCHEMA_VALID,False,False,False
+ec2_cpu_utilization_c6585a|0.01,D_SCHEMA_VALID,D_SCHEMA_VALID,False,False,False

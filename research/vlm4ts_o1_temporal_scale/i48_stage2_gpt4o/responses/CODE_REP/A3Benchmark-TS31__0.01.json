@@ -1,0 +1,30 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[697, 732], [1055, 1096]],\n  \"confidence\": [3, 3]\n}\n```",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "gpt-4o-2024-11-20",
+ "usage": {
+  "prompt_tokens": 1184,
+  "completion_tokens": 35,
+  "total_tokens": 1219,
+  "completion_tokens_details": {
+   "audio_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": 0,
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 10.48,
+ "error": null,
+ "id": "A3Benchmark-TS31|0.01",
+ "arm": "CODE_REP",
+ "order_pos": 76,
+ "model_requested": "gpt-4o",
+ "prompt_sha": "1b2c46a3078467e5ab2c8523d7f686124c3016f6006d8ce7b91e6d8446ce0c74",
+ "image_sha": "e1b9bc743237c1f54dc29fb8a2259f3580fe069087707febd7baf1d96b9e6e66",
+ "decode": "none",
+ "t_utc": "2026-10-30T06:06:23Z"
+}
