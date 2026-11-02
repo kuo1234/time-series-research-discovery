@@ -1,0 +1,138 @@
+{
+ "inputs": {
+  "TSB-AD-U.zip": "0c47020d3423723c70773736dbd800369f2b487328becbf339450d1ae5020961",
+  "TSB-AD-U-Eva.csv": "6f4e1d4ddbde195f9687f2c5a951b51faff54dda4b658d85f0c07e3e2879615a",
+  "tsbadu/169_Daphnet_id_1_HumanActivity_tr_9693_1st_20732.csv": "65816c0493f760abfab2e7ff0232b38cccc8d8a94f35f115cd007ef7f1576710",
+  "tsbadu/170_MITDB_id_1_Medical_tr_17675_1st_17775.csv": "a606f3cb9297bd82531b7509dfff6afc909c01cc04fb13a599a8a6455ae33ca7",
+  "tsbadu/171_MITDB_id_2_Medical_tr_50000_1st_88864.csv": "2b72e2036d7205cf432b15c83eefe2b6f9cb7ba300e207eba65414c1b6b1efc6",
+  "tsbadu/172_MITDB_id_3_Medical_tr_27274_1st_27374.csv": "a89dde496d5e5ef40937f8f68ae515cf43be080ed6f76a8930b2bd9175cbf7fd",
+  "tsbadu/173_MITDB_id_4_Medical_tr_13620_1st_13720.csv": "3d5bf0285e945e291cceb9ead0549682026b87708ef001a4f4529d8e6eacb404",
+  "tsbadu/175_MITDB_id_6_Medical_tr_27274_1st_27374.csv": "57344affaa9c266075a31880bb723588dc5b908facd61e7b764736b784729495",
+  "tsbadu/176_MITDB_id_7_Medical_tr_6232_1st_6332.csv": "aaac15a1fb6df2c22de2c7baaa26e6f07c5120dd8940392969bddb495e032486",
+  "tsbadu/177_MITDB_id_8_Medical_tr_17675_1st_17775.csv": "00997821c495ed97ed2ea79683df779ef949adff9e4f6c840885701813bcb592",
+  "tsbadu/216_LTDB_id_1_Medical_tr_500_1st_266.csv": "254e87e9e148a0f9921fd4c4aa9e04cbf9d70cbf923f83679601a9bf44785dfa",
+  "tsbadu/218_LTDB_id_3_Medical_tr_500_1st_266.csv": "ca1617cc9e36304cdc347c551084bda1d8b0238a56f77d708d5f234f485047a7",
+  "tsbadu/219_LTDB_id_4_Medical_tr_3618_1st_3718.csv": "9ccdce47d22cb3eac13fd76050f4088797b7e0df862bb500fe2aea164986882f",
+  "tsbadu/220_LTDB_id_5_Medical_tr_500_1st_26.csv": "3a6fb599b5edabae26a3519bfb093b9d2d60e6637acbc2d87ca7a5324c9ce09f",
+  "tsbadu/221_LTDB_id_6_Medical_tr_500_1st_26.csv": "2912b9b63b3f07a5a4038ebeded3fb1ba586e4dec1798017eba72e53624f976c",
+  "tsbadu/222_LTDB_id_7_Medical_tr_3618_1st_3718.csv": "6c1cd6ff9a2025d4e195784f09c9d06e92a8a414411266dc8c4bf5c57486b3e2",
+  "tsbadu/223_LTDB_id_8_Medical_tr_4456_1st_4556.csv": "31c6a8056d11070d6df21fd76b620e780e0bb17f8bc1d0f9327437a1540d3333",
+  "tsbadu/224_LTDB_id_9_Medical_tr_4456_1st_4556.csv": "714e6f6dddfd4977c61feac20b6cc0e2bc413335b60b3f06ae0b1b8c80d6f42c",
+  "tsbadu/237_SVDB_id_1_Medical_tr_11587_1st_11687.csv": "489af4ad1f748e2bd7ac42a6f24158f27f487f012e37fe6ea9886b9d77f1e4bf",
+  "tsbadu/238_SVDB_id_2_Medical_tr_25000_1st_71963.csv": "675530f1bd26fd07a114ce32992e8d085b9f3178a5c66b17ee72c3f013f00af5",
+  "tsbadu/239_SVDB_id_3_Medical_tr_50000_1st_106634.csv": "3d02f8935a5a455491ce52c1b9b408bbdf72363d5d6ffe5a1bc6af3ad4e6beb2",
+  "tsbadu/240_SVDB_id_4_Medical_tr_18462_1st_18562.csv": "a7c81171d7a51ab95a099b0319b6fe2202b7734c87ea602f9284adb448580f68",
+  "tsbadu/241_SVDB_id_5_Medical_tr_11587_1st_11687.csv": "8d7a9f2c167a6e7f8e53f120a31afcef05cad76873f599eb80d20f6e560e08d4",
+  "tsbadu/243_SVDB_id_7_Medical_tr_11393_1st_11493.csv": "811bae6083df6db794ad97bc181d915137e0170f3275d85c40e47292cfdf04d8",
+  "tsbadu/244_SVDB_id_8_Medical_tr_17803_1st_17903.csv": "62d36319d5e23695dd17a0da3a3a2ad30b75a5b20dc344d6e32eeb151ffa614f",
+  "tsbadu/245_SVDB_id_9_Medical_tr_12607_1st_12707.csv": "627a23210744a5acfd3342cfc32777e29ff6fa50944e03a77cf09317bc1a15ca",
+  "tsbadu/246_SVDB_id_10_Medical_tr_20100_1st_68460.csv": "69bcc6863b3ea29b23a51fab791cee7592706fb22dda5041d22782f2f61b8f5d",
+  "tsbadu/247_SVDB_id_11_Medical_tr_20100_1st_23611.csv": "fb6d0e826ccc8c04efe31aa68787e2d57969b4d5889766a1f39b58ca84455a55",
+  "tsbadu/248_SVDB_id_12_Medical_tr_18462_1st_18562.csv": "7c0ee8cc9504d0a00a0e2e0a8f18c61ecb1baf7c35ff77abe6009d4f069b00e7",
+  "tsbadu/249_SVDB_id_13_Medical_tr_50000_1st_54982.csv": "32d872928359d66bc0cb9e9394b1866d269c4d40ca41bad8fd7dd36172fe42fe",
+  "tsbadu/250_SVDB_id_14_Medical_tr_50000_1st_107354.csv": "2e39e0840f2984b96927d0bf072bf1cad09731aba4b222f23333a60892b82c9c",
+  "tsbadu/251_SVDB_id_15_Medical_tr_5421_1st_5521.csv": "99a54184743dcb8128cedcbadde1207bc6834d01e8c015d5572a5bb45c7743ef",
+  "tsbadu/253_SVDB_id_17_Medical_tr_17803_1st_17903.csv": "ec91da0ce1dcf1c759ee2ca5402cc8e57f8d9a5a93a444b4f211bb802406dee7",
+  "tsbadu/254_SVDB_id_18_Medical_tr_30824_1st_30924.csv": "4eabe5f6737f07e2088a37801cae986707f84e362b69f1d5703e8a3dc9a2df22",
+  "tsbadu/255_SVDB_id_19_Medical_tr_50000_1st_54982.csv": "d50d30c7d998fc71f87f8e0bbe20115a6b4488af5a3f50d320357fa187cb4169",
+  "tsbadu/256_SVDB_id_20_Medical_tr_6264_1st_6364.csv": "5c0278c7bfd67cbd1ea7d506ff1e641526d5a1c3deb377a053194fcaf2969074",
+  "tsbadu/277_NEK_id_1_WebService_tr_500_1st_17.csv": "b1d34ff523efdf3ad54cead6e8f590a4a5308e05fae9b1250c17a9564bc7611f",
+  "tsbadu/278_NEK_id_2_WebService_tr_500_1st_64.csv": "f509676bdbe6e5586b2b47a62258ae179afc095e42b831101acf73a00525bf55",
+  "tsbadu/279_NEK_id_3_WebService_tr_500_1st_974.csv": "9a078db2f9e43e1760720932448c92bf89eca82ad798b4ce8fd3c8182b47251d",
+  "tsbadu/281_NEK_id_5_WebService_tr_500_1st_974.csv": "7e04b7f25b813c20bb363a4ca49da4408f2a0e35bfbc4e464a2269c058d264c9",
+  "tsbadu/282_NEK_id_6_WebService_tr_500_1st_64.csv": "d390b1ffb45cc2b689f57f168bc5e02836163add4c2bce6bb3a893ce299092e0",
+  "tsbadu/283_NEK_id_7_WebService_tr_500_1st_777.csv": "05a30703c508ef891cdaab08e383fad52902e5f9b5b1de1b99bc3bf056865da8",
+  "tsbadu/284_NEK_id_8_WebService_tr_500_1st_976.csv": "6e3bdfa17266ca98468034fbe20eeb792c2cfe248de2c088bb2c1abebe6ed945",
+  "tsbadu/285_NEK_id_9_WebService_tr_500_1st_780.csv": "aaf5a68fc0ab0f7a291e87c418918f9abf2d9ea6065490b820d562fe94fce26c",
+  "tsbadu/287_TODS_id_1_Synthetic_tr_500_1st_11.csv": "8e76f67ba04e93cc883b88ec2746485120b6e08f222a26781c0ece170a660274",
+  "tsbadu/288_TODS_id_2_Synthetic_tr_500_1st_65.csv": "6a68030c7a2acbb8caaa51357a706349386e0f2666d87e3278573941b2472195",
+  "tsbadu/289_TODS_id_3_Synthetic_tr_500_1st_26.csv": "d2e5cce282da873f4c07f18dbd474b09867bac58c7656c23d6a2ba4cd1550861",
+  "tsbadu/290_TODS_id_4_Synthetic_tr_500_1st_26.csv": "b9b4f9f2b230ce7eb6e8c86cf0a764ebf0e7a100c395f3cd69cd37376c625093",
+  "tsbadu/292_TODS_id_6_Synthetic_tr_500_1st_11.csv": "938ee3a17d0f40514e5aebe03effb7b146c9cc0e8ee1494308adf1de189dfb4b",
+  "tsbadu/293_TODS_id_7_Synthetic_tr_500_1st_7.csv": "a3d9ac7c6153256a98431937f5634e96227fcdcc8c60a714654dd2ae2d5741df",
+  "tsbadu/294_TODS_id_8_Synthetic_tr_500_1st_200.csv": "3c10e9b3afc312d0ee67aade299fcd85376c671f536fa58e73f2a4a645fc91e7",
+  "tsbadu/295_TODS_id_9_Synthetic_tr_1250_1st_2046.csv": "e5e0e86175b6a9bad9005f3605b1d3f0dfdee158d4c761b7be81e682122bbd8f",
+  "tsbadu/296_TODS_id_10_Synthetic_tr_500_1st_26.csv": "72aa0de1c9535f25a6f9f07d90f7109d2f8735f40e395230b442a9db6fdf0b72",
+  "tsbadu/297_TODS_id_11_Synthetic_tr_500_1st_7.csv": "284987026055016438d6d6755d99090c1a58d45bd191a4e19290a73ebf60e378",
+  "tsbadu/298_TODS_id_12_Synthetic_tr_500_1st_0.csv": "aaaab196c8af8c05e227efb9483a84613be8e2391e801a4a4a3e14f0f24adc67",
+  "tsbadu/299_TODS_id_13_Synthetic_tr_500_1st_65.csv": "c0bfd8ba3b6e6c01fb0415a30fdd619a289d443fc939735b9700b467555358da",
+  "tsbadu/301_TODS_id_15_Synthetic_tr_500_1st_245.csv": "ec95588acdad75fcf6656e2bf86fda2e9934348ea0188c3571fe62c24cee28e3",
+  "tsbadu/810_Exathlon_id_1_Facility_tr_10766_1st_12590.csv": "bbf22c4c0502fc86282451ea4af9beac3eb8ad403f4a664c8c02e1e43e444be5",
+  "tsbadu/811_Exathlon_id_2_Facility_tr_10766_1st_12590.csv": "3f8aa95bdcdc44af112fbab5822d4e9576616d6ce6494769f9687eb21adae458",
+  "tsbadu/812_Exathlon_id_3_Facility_tr_10766_1st_12590.csv": "9700c49430812483ac6de3a6f9fc6b2bce4490966852dc4e00238efbe2902227",
+  "tsbadu/814_Exathlon_id_5_Facility_tr_10766_1st_12590.csv": "3f8aa95bdcdc44af112fbab5822d4e9576616d6ce6494769f9687eb21adae458",
+  "tsbadu/815_Exathlon_id_6_Facility_tr_10766_1st_12590.csv": "9700c49430812483ac6de3a6f9fc6b2bce4490966852dc4e00238efbe2902227",
+  "tsbadu/816_Exathlon_id_7_Facility_tr_10766_1st_12590.csv": "832b987a41305852a10d63b8fe3c7732f5bbbf057ac97d5ad6e16f5564e1e1e2",
+  "tsbadu/817_Exathlon_id_8_Facility_tr_10766_1st_12590.csv": "b70c319e4feb0ce8a0aca7558c4ff13f169e3589babc8f87c9c3342d696c4eab",
+  "tsbadu/818_Exathlon_id_9_Facility_tr_11665_1st_13484.csv": "7f8e8fc205fd77d1bb365e6840d9d3c4da94d5f537c1bcda234d89a6e42e1f08",
+  "tsbadu/819_Exathlon_id_10_Facility_tr_10766_1st_12590.csv": "335ea00906413e7bf0ce4292a11936d85548f63d1c61e5fa46412584eb96732d",
+  "tsbadu/820_Exathlon_id_11_Facility_tr_11665_1st_13484.csv": "f6c4a93d07eb5b7ed966056233a782771177fce81b629114fa1578356d087f27",
+  "tsbadu/821_Exathlon_id_12_Facility_tr_6985_1st_7085.csv": "f627679ce455c4c0da6a25f0cd5673b9dac63c301f9076462257ef4b13f3177a",
+  "tsbadu/822_Exathlon_id_13_Facility_tr_10766_1st_12590.csv": "b70c319e4feb0ce8a0aca7558c4ff13f169e3589babc8f87c9c3342d696c4eab",
+  "tsbadu/823_Exathlon_id_14_Facility_tr_10766_1st_12590.csv": "14c5e1bba9ca1fe75e5527b4ba4eda9f0debae45df12bfaeb11f71329adf0797",
+  "tsbadu/824_Exathlon_id_15_Facility_tr_10766_1st_12590.csv": "721d44bf41f455ec6aa0db4811fba18e440a6f7cc79cf5e705cd490dd93900f0",
+  "tsbadu/826_Exathlon_id_17_Facility_tr_11665_1st_13484.csv": "f6c4a93d07eb5b7ed966056233a782771177fce81b629114fa1578356d087f27",
+  "tsbadu/827_Exathlon_id_18_Facility_tr_10766_1st_12590.csv": "721d44bf41f455ec6aa0db4811fba18e440a6f7cc79cf5e705cd490dd93900f0",
+  "tsbadu/828_Exathlon_id_19_Facility_tr_11663_1st_13482.csv": "e9c643dffcc7d866c085da6d22164b4601b85d54d2eca384b153a015e1913e38",
+  "tsbadu/829_Exathlon_id_20_Facility_tr_10766_1st_12590.csv": "832b987a41305852a10d63b8fe3c7732f5bbbf057ac97d5ad6e16f5564e1e1e2",
+  "tsbadu/830_Exathlon_id_21_Facility_tr_10766_1st_12590.csv": "928bc564e0a30346ec6afacab01fe17a1d978cdc0dd01d5ac406114e0c20432f",
+  "tsbadu/831_Exathlon_id_22_Facility_tr_11665_1st_13484.csv": "f6c4a93d07eb5b7ed966056233a782771177fce81b629114fa1578356d087f27",
+  "tsbadu/832_Exathlon_id_23_Facility_tr_10766_1st_12590.csv": "832b987a41305852a10d63b8fe3c7732f5bbbf057ac97d5ad6e16f5564e1e1e2",
+  "tsbadu/833_Exathlon_id_24_Facility_tr_10766_1st_12590.csv": "9700c49430812483ac6de3a6f9fc6b2bce4490966852dc4e00238efbe2902227",
+  "tsbadu/834_Exathlon_id_25_Facility_tr_11665_1st_13484.csv": "f6c4a93d07eb5b7ed966056233a782771177fce81b629114fa1578356d087f27",
+  "tsbadu/835_Exathlon_id_26_Facility_tr_10766_1st_12590.csv": "7e8391fd838f45507aae4e0b3842db3ab2c17ee32eda130ddef2a898642d0f85",
+  "tsbadu/836_Exathlon_id_27_Facility_tr_10766_1st_12590.csv": "9700c49430812483ac6de3a6f9fc6b2bce4490966852dc4e00238efbe2902227",
+  "tsbadu/837_Exathlon_id_28_Facility_tr_8898_1st_8998.csv": "72350e2a53875b5b370f698b4aa101abfbebc64b9fd69b3ee13f939c9329fbe0",
+  "tsbadu/838_Exathlon_id_29_Facility_tr_10766_1st_12590.csv": "b70c319e4feb0ce8a0aca7558c4ff13f169e3589babc8f87c9c3342d696c4eab",
+  "tsbadu/839_Exathlon_id_30_Facility_tr_10766_1st_12590.csv": "832b987a41305852a10d63b8fe3c7732f5bbbf057ac97d5ad6e16f5564e1e1e2",
+  "tsbadu/840_Exathlon_id_31_Facility_tr_10766_1st_12590.csv": "721d44bf41f455ec6aa0db4811fba18e440a6f7cc79cf5e705cd490dd93900f0",
+  "tsbadu/841_Exathlon_id_32_Facility_tr_11663_1st_13482.csv": "892bf2e1af3509808296ea6bdd6d49d54baec1e16d2561add294ec49c6c90842"
+ },
+ "counts": {
+  "TSBZ_Daphnet": {
+   "signals": 1,
+   "events": 6,
+   "windows": 643
+  },
+  "TSBZ_Exathlon": {
+   "signals": 30,
+   "events": 93,
+   "windows": 21960
+  },
+  "TSBZ_LTDB": {
+   "signals": 8,
+   "events": 1038,
+   "windows": 13304
+  },
+  "TSBZ_MITDB": {
+   "signals": 6,
+   "events": 506,
+   "windows": 62480
+  },
+  "TSBZ_NEK": {
+   "signals": 8,
+   "events": 22,
+   "windows": 112
+  },
+  "TSBZ_SVDB": {
+   "signals": 18,
+   "events": 641,
+   "windows": 50222
+  },
+  "TSBZ_TODS": {
+   "signals": 13,
+   "events": 1210,
+   "windows": 1040
+  }
+ },
+ "excluded": {
+  "T<480": [],
+  "window_cap": [
+   [
+    "171_MITDB_id_2_Medical_tr_50000_1st_88864.csv",
+    650000
+   ]
+  ]
+ },
+ "windows_total": 149761
+}

@@ -1,0 +1,617 @@
+{
+ "set": "A3_w240",
+ "provenance": {
+  "model_utils_git_blob": "1c2468d7da8c4ea33fc9da62b9f8bc4108f153e8",
+  "model_utils_expected": "1c2468d7da8c4ea33fc9da62b9f8bc4108f153e8",
+  "checkpoint_sha256": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840",
+  "checkpoint_expected": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840"
+ },
+ "device": "cuda",
+ "encodes": 2500,
+ "wall_s": 82.9,
+ "parity_pass": true,
+ "parity_max": 3.7010661125408406e-07,
+ "torch": "2.13.0+cu130",
+ "series": {
+  "A3Benchmark-TS1": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.383982937424593e-08,
+   "fixed_vs_orig_max_abs": 0.015062957709813807
+  },
+  "A3Benchmark-TS2": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 8.363647638343075e-08,
+   "fixed_vs_orig_max_abs": 0.024902411585611073
+  },
+  "A3Benchmark-TS3": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 7.748649900191085e-08,
+   "fixed_vs_orig_max_abs": 0.01895947624194795
+  },
+  "A3Benchmark-TS4": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 4.908598084246707e-08,
+   "fixed_vs_orig_max_abs": 0.016778911213576816
+  },
+  "A3Benchmark-TS5": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.813400003219394e-08,
+   "fixed_vs_orig_max_abs": 0.01613382504233287
+  },
+  "A3Benchmark-TS6": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 1.8880743110627485e-07,
+   "fixed_vs_orig_max_abs": 0.018540193901725927
+  },
+  "A3Benchmark-TS7": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.323976794314623e-08,
+   "fixed_vs_orig_max_abs": 0.01553263300783167
+  },
+  "A3Benchmark-TS8": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 1.0825405750980455e-07,
+   "fixed_vs_orig_max_abs": 0.01836822164926115
+  },
+  "A3Benchmark-TS9": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.351561401135575e-08,
+   "fixed_vs_orig_max_abs": 0.022250664395647102
+  },
+  "A3Benchmark-TS10": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 4.979894627915593e-08,
+   "fixed_vs_orig_max_abs": 0.019253603582726292
+  },
+  "A3Benchmark-TS11": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 9.186588419141106e-08,
+   "fixed_vs_orig_max_abs": 0.018252267801016492
+  },
+  "A3Benchmark-TS12": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 1.5260449477694227e-07,
+   "fixed_vs_orig_max_abs": 0.018813649347000916
+  },
+  "A3Benchmark-TS13": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 1.302991332330361e-07,
+   "fixed_vs_orig_max_abs": 0.011093164961379728
+  },
+  "A3Benchmark-TS14": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.3720715696991e-08,
+   "fixed_vs_orig_max_abs": 0.02092912495372541
+  },
+  "A3Benchmark-TS15": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 4.929951622628659e-08,
+   "fixed_vs_orig_max_abs": 0.0096222578297471
+  },
+  "A3Benchmark-TS16": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 1.0706067752469517e-07,
+   "fixed_vs_orig_max_abs": 0.009432994987906423
+  },
+  "A3Benchmark-TS17": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.234186353953897e-08,
+   "fixed_vs_orig_max_abs": 0.015267214241896435
+  },
+  "A3Benchmark-TS18": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 5.0540887391870015e-08,
+   "fixed_vs_orig_max_abs": 0.027784598502965552
+  },
+  "A3Benchmark-TS19": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 8.14970567697415e-08,
+   "fixed_vs_orig_max_abs": 0.014582445130096003
+  },
+  "A3Benchmark-TS20": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 9.999454433917698e-08,
+   "fixed_vs_orig_max_abs": 0.014654227753396906
+  },
+  "A3Benchmark-TS21": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 9.468413349200677e-08,
+   "fixed_vs_orig_max_abs": 0.01876673509256574
+  },
+  "A3Benchmark-TS22": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 7.149689935925796e-08,
+   "fixed_vs_orig_max_abs": 0.009103697637950117
+  },
+  "A3Benchmark-TS23": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 5.381807932636207e-08,
+   "fixed_vs_orig_max_abs": 0.016225448457379138
+  },
+  "A3Benchmark-TS24": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 7.235265107874422e-08,
+   "fixed_vs_orig_max_abs": 0.007479339749613949
+  },
+  "A3Benchmark-TS25": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.563270110726549e-08,
+   "fixed_vs_orig_max_abs": 0.01630590230664941
+  },
+  "A3Benchmark-TS26": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 4.761096916716667e-08,
+   "fixed_vs_orig_max_abs": 0.016890531882142817
+  },
+  "A3Benchmark-TS27": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 1.1775959159882055e-07,
+   "fixed_vs_orig_max_abs": 0.011783155693060404
+  },
+  "A3Benchmark-TS28": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 5.91836770771903e-08,
+   "fixed_vs_orig_max_abs": 0.008630725382791068
+  },
+  "A3Benchmark-TS29": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 4.61061618814429e-08,
+   "fixed_vs_orig_max_abs": 0.017880065883182583
+  },
+  "A3Benchmark-TS30": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 9.441724690972819e-08,
+   "fixed_vs_orig_max_abs": 0.018331475833340355
+  },
+  "A3Benchmark-TS31": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.12232685659464e-08,
+   "fixed_vs_orig_max_abs": 0.02003927764468179
+  },
+  "A3Benchmark-TS32": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 8.623402233953747e-08,
+   "fixed_vs_orig_max_abs": 0.010174840889888973
+  },
+  "A3Benchmark-TS33": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 7.398867284125199e-08,
+   "fixed_vs_orig_max_abs": 0.013068439329555176
+  },
+  "A3Benchmark-TS34": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 3.7010661125408406e-07,
+   "fixed_vs_orig_max_abs": 0.010252992813749286
+  },
+  "A3Benchmark-TS35": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 1.0173100730564988e-07,
+   "fixed_vs_orig_max_abs": 0.01659330476263915
+  },
+  "A3Benchmark-TS36": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.875846410986375e-08,
+   "fixed_vs_orig_max_abs": 0.010610270217191756
+  },
+  "A3Benchmark-TS37": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 5.3964898855118903e-08,
+   "fixed_vs_orig_max_abs": 0.018323296761039193
+  },
+  "A3Benchmark-TS38": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.372333530985097e-08,
+   "fixed_vs_orig_max_abs": 0.009694343754410084
+  },
+  "A3Benchmark-TS39": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 7.583961433854647e-08,
+   "fixed_vs_orig_max_abs": 0.01241913591896189
+  },
+  "A3Benchmark-TS40": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 8.722671708538687e-08,
+   "fixed_vs_orig_max_abs": 0.02162845438018962
+  },
+  "A3Benchmark-TS41": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 5.005094920462749e-08,
+   "fixed_vs_orig_max_abs": 0.0133794674863148
+  },
+  "A3Benchmark-TS42": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 7.654837899662148e-08,
+   "fixed_vs_orig_max_abs": 0.010362721833303917
+  },
+  "A3Benchmark-TS43": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.283483966473824e-08,
+   "fixed_vs_orig_max_abs": 0.013585225599085426
+  },
+  "A3Benchmark-TS44": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 5.719476953158775e-08,
+   "fixed_vs_orig_max_abs": 0.016239941160212407
+  },
+  "A3Benchmark-TS45": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 1.0229355204560697e-07,
+   "fixed_vs_orig_max_abs": 0.00919511913017057
+  },
+  "A3Benchmark-TS46": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 7.803501164693749e-08,
+   "fixed_vs_orig_max_abs": 0.012299855040237256
+  },
+  "A3Benchmark-TS47": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.846703359125739e-08,
+   "fixed_vs_orig_max_abs": 0.01609304141690268
+  },
+  "A3Benchmark-TS48": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 9.076275242492216e-08,
+   "fixed_vs_orig_max_abs": 0.012607082990581261
+  },
+  "A3Benchmark-TS49": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 4.173172429844385e-08,
+   "fixed_vs_orig_max_abs": 0.011877867737948355
+  },
+  "A3Benchmark-TS50": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 4.7234957160913194e-08,
+   "fixed_vs_orig_max_abs": 0.016947177733557417
+  },
+  "A3Benchmark-TS51": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.044118116416142e-08,
+   "fixed_vs_orig_max_abs": 0.018119467633088568
+  },
+  "A3Benchmark-TS52": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 8.305657731022542e-08,
+   "fixed_vs_orig_max_abs": 0.017566302287323088
+  },
+  "A3Benchmark-TS53": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 1.2846406410166322e-07,
+   "fixed_vs_orig_max_abs": 0.013125555625227422
+  },
+  "A3Benchmark-TS54": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 7.815230342045343e-08,
+   "fixed_vs_orig_max_abs": 0.014958054378357552
+  },
+  "A3Benchmark-TS55": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 1.1028032620430395e-07,
+   "fixed_vs_orig_max_abs": 0.023139815893165883
+  },
+  "A3Benchmark-TS56": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 5.841828693009532e-08,
+   "fixed_vs_orig_max_abs": 0.011479987160628771
+  },
+  "A3Benchmark-TS57": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 8.505256126473126e-08,
+   "fixed_vs_orig_max_abs": 0.01794766379269068
+  },
+  "A3Benchmark-TS58": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.562997901388146e-08,
+   "fixed_vs_orig_max_abs": 0.005890431340270376
+  },
+  "A3Benchmark-TS59": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 5.472008845347487e-08,
+   "fixed_vs_orig_max_abs": 0.01545553405903792
+  },
+  "A3Benchmark-TS60": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.511992875490868e-08,
+   "fixed_vs_orig_max_abs": 0.01897336771825603
+  },
+  "A3Benchmark-TS61": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 4.374027640086098e-08,
+   "fixed_vs_orig_max_abs": 0.012373958581160194
+  },
+  "A3Benchmark-TS62": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 4.90709032852088e-08,
+   "fixed_vs_orig_max_abs": 0.01919050801905453
+  },
+  "A3Benchmark-TS63": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 7.77866883822087e-08,
+   "fixed_vs_orig_max_abs": 0.016621979735850473
+  },
+  "A3Benchmark-TS64": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.238208319353511e-08,
+   "fixed_vs_orig_max_abs": 0.02610507285277172
+  },
+  "A3Benchmark-TS65": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 5.3081926840170546e-08,
+   "fixed_vs_orig_max_abs": 0.015037454333880929
+  },
+  "A3Benchmark-TS66": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 5.980360927998474e-08,
+   "fixed_vs_orig_max_abs": 0.007382550932185136
+  },
+  "A3Benchmark-TS67": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 7.371060371103022e-08,
+   "fixed_vs_orig_max_abs": 0.02457808054183372
+  },
+  "A3Benchmark-TS68": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 5.4248046603422306e-08,
+   "fixed_vs_orig_max_abs": 0.01315738402796339
+  },
+  "A3Benchmark-TS69": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 1.1761021737055621e-07,
+   "fixed_vs_orig_max_abs": 0.016933452582433298
+  },
+  "A3Benchmark-TS70": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 5.792391483822046e-08,
+   "fixed_vs_orig_max_abs": 0.015194873414243734
+  },
+  "A3Benchmark-TS71": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 5.182970932993136e-08,
+   "fixed_vs_orig_max_abs": 0.016439691723713144
+  },
+  "A3Benchmark-TS72": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 2.8291270036395755e-07,
+   "fixed_vs_orig_max_abs": 0.010191820039177305
+  },
+  "A3Benchmark-TS73": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 8.103344943666269e-08,
+   "fixed_vs_orig_max_abs": 0.007809351004249496
+  },
+  "A3Benchmark-TS74": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.821461151496067e-08,
+   "fixed_vs_orig_max_abs": 0.014055423432317513
+  },
+  "A3Benchmark-TS75": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.60007607872215e-08,
+   "fixed_vs_orig_max_abs": 0.015381436328419554
+  },
+  "A3Benchmark-TS76": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 5.307391662268124e-08,
+   "fixed_vs_orig_max_abs": 0.0169474116099132
+  },
+  "A3Benchmark-TS77": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 8.929325837070401e-08,
+   "fixed_vs_orig_max_abs": 0.020124056636980872
+  },
+  "A3Benchmark-TS78": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 7.188506647576309e-08,
+   "fixed_vs_orig_max_abs": 0.02828639543547881
+  },
+  "A3Benchmark-TS79": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.881055957669302e-08,
+   "fixed_vs_orig_max_abs": 0.015724292084567715
+  },
+  "A3Benchmark-TS80": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 9.31557805408656e-08,
+   "fixed_vs_orig_max_abs": 0.00782926790309628
+  },
+  "A3Benchmark-TS81": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 1.9148042203903648e-07,
+   "fixed_vs_orig_max_abs": 0.01671540277399007
+  },
+  "A3Benchmark-TS82": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 8.041864958674427e-08,
+   "fixed_vs_orig_max_abs": 0.009108926401664136
+  },
+  "A3Benchmark-TS83": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 4.845540496623002e-08,
+   "fixed_vs_orig_max_abs": 0.013963083195117798
+  },
+  "A3Benchmark-TS84": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 7.74711260420613e-08,
+   "fixed_vs_orig_max_abs": 0.019063381933328905
+  },
+  "A3Benchmark-TS85": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 1.0345826099988908e-07,
+   "fixed_vs_orig_max_abs": 0.009519333087848747
+  },
+  "A3Benchmark-TS86": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.501455174917625e-08,
+   "fixed_vs_orig_max_abs": 0.015425911878023252
+  },
+  "A3Benchmark-TS87": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.05776040718542e-08,
+   "fixed_vs_orig_max_abs": 0.01379318060914371
+  },
+  "A3Benchmark-TS88": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 7.649697037620529e-08,
+   "fixed_vs_orig_max_abs": 0.005616846545130248
+  },
+  "A3Benchmark-TS89": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 1.2360419179846538e-07,
+   "fixed_vs_orig_max_abs": 0.020351530652680735
+  },
+  "A3Benchmark-TS90": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.611601805622813e-08,
+   "fixed_vs_orig_max_abs": 0.017044087676420433
+  },
+  "A3Benchmark-TS91": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 5.305232365915291e-08,
+   "fixed_vs_orig_max_abs": 0.01718164625639386
+  },
+  "A3Benchmark-TS92": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 8.756799811659999e-08,
+   "fixed_vs_orig_max_abs": 0.013003024069572572
+  },
+  "A3Benchmark-TS93": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.200595023542199e-08,
+   "fixed_vs_orig_max_abs": 0.015001196039277895
+  },
+  "A3Benchmark-TS94": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.016174811107611e-08,
+   "fixed_vs_orig_max_abs": 0.016186244467625746
+  },
+  "A3Benchmark-TS95": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 7.991179795663328e-08,
+   "fixed_vs_orig_max_abs": 0.017087702656566048
+  },
+  "A3Benchmark-TS96": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 5.359962357981418e-08,
+   "fixed_vs_orig_max_abs": 0.018654363914801353
+  },
+  "A3Benchmark-TS97": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.382747801819688e-08,
+   "fixed_vs_orig_max_abs": 0.018061571629562095
+  },
+  "A3Benchmark-TS98": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 6.978904881771442e-08,
+   "fixed_vs_orig_max_abs": 0.022247272812706984
+  },
+  "A3Benchmark-TS99": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 8.771767166099176e-08,
+   "fixed_vs_orig_max_abs": 0.020914775716311382
+  },
+  "A3Benchmark-TS100": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "orig_vs_ref_max_abs": 7.124276803216478e-08,
+   "fixed_vs_orig_max_abs": 0.011047331972790314
+  }
+ }
+}

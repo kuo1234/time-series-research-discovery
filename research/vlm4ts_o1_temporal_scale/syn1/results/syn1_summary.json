@@ -1,0 +1,415 @@
+{
+ "n_test": 640,
+ "n_clean": 40,
+ "vus_window": 100,
+ "primary_D1": {
+  "PER_LOW": {
+   "mean": -0.1441,
+   "ci95": [
+    -0.1834,
+    -0.1079
+   ],
+   "p_boot": 0.0,
+   "n_seeds": 10,
+   "holm_reject": true
+  },
+  "PER_HIGH": {
+   "mean": -0.0011,
+   "ci95": [
+    -0.0813,
+    0.0783
+   ],
+   "p_boot": 0.968,
+   "n_seeds": 10,
+   "holm_reject": false
+  },
+  "PST_SEAS": {
+   "mean": 0.0192,
+   "ci95": [
+    -0.0158,
+    0.0549
+   ],
+   "p_boot": 0.291,
+   "n_seeds": 10,
+   "holm_reject": false
+  },
+  "PST_PERS": {
+   "mean": 0.1622,
+   "ci95": [
+    0.1112,
+    0.2109
+   ],
+   "p_boot": 0.0,
+   "n_seeds": 10,
+   "holm_reject": true
+  }
+ },
+ "verdicts": {
+  "H-PER": "CONTRADICTED",
+  "H-PST": "PARTIAL"
+ },
+ "H-CLIP_D2_descriptive": {
+  "PER_LOW": {
+   "mean": 0.1426,
+   "ci95": [
+    0.1023,
+    0.1845
+   ],
+   "p_boot": 0.0,
+   "n_seeds": 10
+  },
+  "PER_HIGH": {
+   "mean": 0.034,
+   "ci95": [
+    -0.0272,
+    0.0946
+   ],
+   "p_boot": 0.306,
+   "n_seeds": 10
+  },
+  "PST_SEAS": {
+   "mean": 0.0613,
+   "ci95": [
+    0.039,
+    0.0892
+   ],
+   "p_boot": 0.0,
+   "n_seeds": 10
+  },
+  "PST_PERS": {
+   "mean": -0.0473,
+   "ci95": [
+    -0.1042,
+    0.0098
+   ],
+   "p_boot": 0.108,
+   "n_seeds": 10
+  }
+ },
+ "secondary_memory_b": {
+  "D1b": {
+   "PER_LOW": {
+    "mean": -0.2758,
+    "ci95": [
+     -0.325,
+     -0.2283
+    ],
+    "p_boot": 0.0,
+    "n_seeds": 10
+   },
+   "PER_HIGH": {
+    "mean": -0.0022,
+    "ci95": [
+     -0.1372,
+     0.1276
+    ],
+    "p_boot": 0.94,
+    "n_seeds": 10
+   },
+   "PST_SEAS": {
+    "mean": -0.0401,
+    "ci95": [
+     -0.0746,
+     -0.0057
+    ],
+    "p_boot": 0.018,
+    "n_seeds": 10
+   },
+   "PST_PERS": {
+    "mean": 0.2335,
+    "ci95": [
+     0.1397,
+     0.3204
+    ],
+    "p_boot": 0.0,
+    "n_seeds": 10
+   }
+  },
+  "D2b": {
+   "PER_LOW": {
+    "mean": 0.0099,
+    "ci95": [
+     -0.0404,
+     0.0578
+    ],
+    "p_boot": 0.702,
+    "n_seeds": 10
+   },
+   "PER_HIGH": {
+    "mean": 0.0287,
+    "ci95": [
+     -0.0782,
+     0.135
+    ],
+    "p_boot": 0.638,
+    "n_seeds": 10
+   },
+   "PST_SEAS": {
+    "mean": 0.0041,
+    "ci95": [
+     -0.0345,
+     0.0394
+    ],
+    "p_boot": 0.807,
+    "n_seeds": 10
+   },
+   "PST_PERS": {
+    "mean": 0.023,
+    "ci95": [
+     -0.0571,
+     0.1041
+    ],
+    "p_boot": 0.631,
+    "n_seeds": 10
+   }
+  },
+  "FIXED_b_minus_a_by_cell": {
+   "PERSHIGH": {
+    "mean": -0.1582,
+    "ci95": [
+     -0.2089,
+     -0.1025
+    ],
+    "p_boot": 0.0,
+    "n_seeds": 10
+   },
+   "PERSLOW": {
+    "mean": -0.0868,
+    "ci95": [
+     -0.1093,
+     -0.0677
+    ],
+    "p_boot": 0.0,
+    "n_seeds": 10
+   },
+   "SEASHIGH": {
+    "mean": -0.1592,
+    "ci95": [
+     -0.1864,
+     -0.1357
+    ],
+    "p_boot": 0.0,
+    "n_seeds": 10
+   },
+   "SEASLOW": {
+    "mean": -0.2185,
+    "ci95": [
+     -0.2446,
+     -0.1967
+    ],
+    "p_boot": 0.0,
+    "n_seeds": 10
+   }
+  }
+ },
+ "cell_means": {
+  "PERSHIGH": {
+   "FIXED_a": 0.4557,
+   "PIX_a": 0.3046,
+   "RVIT_a": 0.3073,
+   "FIXED_b": 0.2975,
+   "PIX_b": 0.3022,
+   "RVIT_b": 0.3059,
+   "SubPCA": 0.381
+  },
+  "PERSLOW": {
+   "FIXED_a": 0.5445,
+   "PIX_a": 0.4408,
+   "RVIT_a": 0.454,
+   "FIXED_b": 0.4577,
+   "PIX_b": 0.4394,
+   "RVIT_b": 0.4523,
+   "SubPCA": 0.3077
+  },
+  "SEASHIGH": {
+   "FIXED_a": 0.4812,
+   "PIX_a": 0.2962,
+   "RVIT_a": 0.3034,
+   "FIXED_b": 0.322,
+   "PIX_b": 0.298,
+   "RVIT_b": 0.3016,
+   "SubPCA": 0.4077
+  },
+  "SEASLOW": {
+   "FIXED_a": 0.6461,
+   "PIX_a": 0.3997,
+   "RVIT_a": 0.4103,
+   "FIXED_b": 0.4276,
+   "PIX_b": 0.3994,
+   "RVIT_b": 0.4075,
+   "SubPCA": 0.5534
+  }
+ },
+ "cell_D_means": {
+  "PERSHIGH": {
+   "D1": {
+    "mean": 0.0746,
+    "ci95": [
+     0.0205,
+     0.1285
+    ],
+    "p_boot": 0.003,
+    "n_seeds": 10
+   },
+   "D2": {
+    "mean": 0.151,
+    "ci95": [
+     0.098,
+     0.2031
+    ],
+    "p_boot": 0.0,
+    "n_seeds": 10
+   }
+  },
+  "PERSLOW": {
+   "D1": {
+    "mean": 0.2368,
+    "ci95": [
+     0.2146,
+     0.2575
+    ],
+    "p_boot": 0.0,
+    "n_seeds": 10
+   },
+   "D2": {
+    "mean": 0.1037,
+    "ci95": [
+     0.0737,
+     0.1319
+    ],
+    "p_boot": 0.0,
+    "n_seeds": 10
+   }
+  },
+  "SEASHIGH": {
+   "D1": {
+    "mean": 0.0735,
+    "ci95": [
+     0.0391,
+     0.1052
+    ],
+    "p_boot": 0.0,
+    "n_seeds": 10
+   },
+   "D2": {
+    "mean": 0.1851,
+    "ci95": [
+     0.162,
+     0.2037
+    ],
+    "p_boot": 0.0,
+    "n_seeds": 10
+   }
+  },
+  "SEASLOW": {
+   "D1": {
+    "mean": 0.0927,
+    "ci95": [
+     0.0624,
+     0.1218
+    ],
+    "p_boot": 0.0,
+    "n_seeds": 10
+   },
+   "D2": {
+    "mean": 0.2463,
+    "ci95": [
+     0.2232,
+     0.2734
+    ],
+    "p_boot": 0.0,
+    "n_seeds": 10
+   }
+  }
+ },
+ "by_type_D1": {
+  "LEVEL": {
+   "PERSHIGH": -0.261,
+   "PERSLOW": -0.1753,
+   "SEASHIGH": -0.2205,
+   "SEASLOW": -0.1531
+  },
+  "RAMP": {
+   "PERSHIGH": -0.1715,
+   "PERSLOW": -0.0458,
+   "SEASHIGH": -0.2265,
+   "SEASLOW": -0.2456
+  },
+  "SPIKE": {
+   "PERSHIGH": 0.318,
+   "PERSLOW": 0.4732,
+   "SEASHIGH": 0.3806,
+   "SEASLOW": 0.4998
+  },
+  "VARB": {
+   "PERSHIGH": 0.413,
+   "PERSLOW": 0.6953,
+   "SEASHIGH": 0.3605,
+   "SEASLOW": 0.2697
+  }
+ },
+ "by_type_D2": {
+  "LEVEL": {
+   "PERSHIGH": 0.3736,
+   "PERSLOW": 0.3623,
+   "SEASHIGH": 0.3872,
+   "SEASLOW": 0.5344
+  },
+  "RAMP": {
+   "PERSHIGH": 0.1805,
+   "PERSLOW": 0.2228,
+   "SEASHIGH": 0.168,
+   "SEASLOW": 0.314
+  },
+  "SPIKE": {
+   "PERSHIGH": 0.2389,
+   "PERSLOW": -0.13,
+   "SEASHIGH": 0.2993,
+   "SEASLOW": 0.1399
+  },
+  "VARB": {
+   "PERSHIGH": -0.1888,
+   "PERSLOW": -0.0402,
+   "SEASHIGH": -0.1142,
+   "SEASLOW": -0.0029
+  }
+ },
+ "clean_exceedance_mu3sd": {
+  "PERSHIGH": {
+   "FIXED_a": 0.00923,
+   "PIX_a": 0.00294,
+   "RVIT_a": 0.00302,
+   "FIXED_b": 0.00872,
+   "PIX_b": 0.00303,
+   "RVIT_b": 0.00305,
+   "SubPCA": 0.00588
+  },
+  "PERSLOW": {
+   "FIXED_a": 0.00872,
+   "PIX_a": 0.0023,
+   "RVIT_a": 0.00183,
+   "FIXED_b": 0.00868,
+   "PIX_b": 0.00223,
+   "RVIT_b": 0.00183,
+   "SubPCA": 0.00564
+  },
+  "SEASHIGH": {
+   "FIXED_a": 0.00726,
+   "PIX_a": 0.00244,
+   "RVIT_a": 0.00282,
+   "FIXED_b": 0.00732,
+   "PIX_b": 0.00258,
+   "RVIT_b": 0.00272,
+   "SubPCA": 0.00126
+  },
+  "SEASLOW": {
+   "FIXED_a": 0.00549,
+   "PIX_a": 0.00353,
+   "RVIT_a": 0.00364,
+   "FIXED_b": 0.00575,
+   "PIX_b": 0.00353,
+   "RVIT_b": 0.00369,
+   "SubPCA": 0.00268
+  }
+ }
+}

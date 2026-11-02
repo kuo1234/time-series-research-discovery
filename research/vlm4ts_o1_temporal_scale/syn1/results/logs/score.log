@@ -1,0 +1,45 @@
+WARNING:root:No pretrained weights loaded for model 'ViT-B-16-plus-240'. Model initialized randomly.
+/home/p76141495/vlm4ts_phase_r/syn1_scripts/syn1_score.py:49: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  x = torch.from_numpy(np.ascontiguousarray(imgs[i:i + BS])).float().to(DEV)
+MEMGATE True {'A3Benchmark-TS2': {'clip_vs_saved_FIXED': 0.0, 'mem_self_vs_default': 0.0}, 'A3Benchmark-TS4': {'clip_vs_saved_FIXED': 0.0, 'mem_self_vs_default': 0.0}}
+SEASLOW_s00 17 293.8
+SEASLOW_s01 17 593.2
+SEASLOW_s02 17 894.2
+SEASLOW_s03 17 1191.5
+SEASLOW_s04 17 1493.2
+SEASLOW_s05 17 1795.5
+SEASLOW_s06 17 2101.4
+SEASLOW_s07 17 2412.6
+SEASLOW_s08 17 2720.2
+SEASLOW_s09 17 3021.5
+PERSLOW_s00 17 3325.4
+PERSLOW_s01 17 3634.6
+PERSLOW_s02 17 3936.9
+PERSLOW_s03 17 4237.7
+PERSLOW_s04 17 4544.6
+PERSLOW_s05 17 4854.4
+PERSLOW_s06 17 5163.6
+PERSLOW_s07 17 5471.5
+PERSLOW_s08 17 5778.0
+PERSLOW_s09 17 6087.9
+SEASHIGH_s00 17 6389.4
+SEASHIGH_s01 17 6686.9
+SEASHIGH_s02 17 6995.1
+SEASHIGH_s03 17 7307.0
+SEASHIGH_s04 17 7612.7
+SEASHIGH_s05 17 7921.3
+SEASHIGH_s06 17 8226.8
+SEASHIGH_s07 17 8532.9
+SEASHIGH_s08 17 8843.3
+SEASHIGH_s09 17 9154.9
+PERSHIGH_s00 17 9459.9
+PERSHIGH_s01 17 9756.8
+PERSHIGH_s02 17 10058.5
+PERSHIGH_s03 17 10357.1
+PERSHIGH_s04 17 10662.6
+PERSHIGH_s05 17 10973.7
+PERSHIGH_s06 17 11276.0
+PERSHIGH_s07 17 11586.4
+PERSHIGH_s08 17 11897.4
+PERSHIGH_s09 17 12208.5
+SCORE_SYN 680 12208.5

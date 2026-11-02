@@ -1,0 +1,83 @@
+{
+ "set": "NAB_w240",
+ "provenance": {
+  "model_utils_git_blob": "1c2468d7da8c4ea33fc9da62b9f8bc4108f153e8",
+  "model_utils_expected": "1c2468d7da8c4ea33fc9da62b9f8bc4108f153e8",
+  "checkpoint_sha256": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840",
+  "checkpoint_expected": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840"
+ },
+ "device": "cuda",
+ "encodes": 500,
+ "wall_s": 22.0,
+ "parity_pass": true,
+ "parity_max": 3.3491070496050046e-07,
+ "torch": "2.13.0+cu130",
+ "series": {
+  "art_daily_flatmiddle": {
+   "dataset": "artificialWithAnomaly",
+   "windows": 64,
+   "orig_vs_ref_max_abs": 1.9619366542489303e-07,
+   "fixed_vs_orig_max_abs": 0.037316679966695576
+  },
+  "art_daily_jumpsdown": {
+   "dataset": "artificialWithAnomaly",
+   "windows": 64,
+   "orig_vs_ref_max_abs": 1.41078332446809e-07,
+   "fixed_vs_orig_max_abs": 0.04271211352328866
+  },
+  "art_daily_jumpsup": {
+   "dataset": "artificialWithAnomaly",
+   "windows": 64,
+   "orig_vs_ref_max_abs": 1.1387184883221435e-07,
+   "fixed_vs_orig_max_abs": 0.028345032791327884
+  },
+  "art_daily_nojump": {
+   "dataset": "artificialWithAnomaly",
+   "windows": 64,
+   "orig_vs_ref_max_abs": 9.636222178532883e-08,
+   "fixed_vs_orig_max_abs": 0.025852148447864404
+  },
+  "art_increase_spike_density": {
+   "dataset": "artificialWithAnomaly",
+   "windows": 64,
+   "orig_vs_ref_max_abs": 2.4423467089376705e-07,
+   "fixed_vs_orig_max_abs": 0.025852676320578624
+  },
+  "art_load_balancer_spikes": {
+   "dataset": "artificialWithAnomaly",
+   "windows": 64,
+   "orig_vs_ref_max_abs": 6.877824140771871e-08,
+   "fixed_vs_orig_max_abs": 0.041368501705125044
+  },
+  "exchange-2_cpc_results": {
+   "dataset": "realAdExchange",
+   "windows": 24,
+   "orig_vs_ref_max_abs": 3.3491070496050046e-07,
+   "fixed_vs_orig_max_abs": 0.005968740743987212
+  },
+  "exchange-2_cpm_results": {
+   "dataset": "realAdExchange",
+   "windows": 24,
+   "orig_vs_ref_max_abs": 9.050299888679891e-08,
+   "fixed_vs_orig_max_abs": 0.01157639239171751
+  },
+  "exchange-3_cpc_results": {
+   "dataset": "realAdExchange",
+   "windows": 22,
+   "orig_vs_ref_max_abs": 9.821324557096611e-08,
+   "fixed_vs_orig_max_abs": 0.02957604319540265
+  },
+  "exchange-3_cpm_results": {
+   "dataset": "realAdExchange",
+   "windows": 22,
+   "orig_vs_ref_max_abs": 1.5367847070596463e-07,
+   "fixed_vs_orig_max_abs": 0.023899864889232597
+  },
+  "exchange-4_cpm_results": {
+   "dataset": "realAdExchange",
+   "windows": 24,
+   "orig_vs_ref_max_abs": 2.608371112641783e-07,
+   "fixed_vs_orig_max_abs": 0.053537972048426155
+  }
+ }
+}

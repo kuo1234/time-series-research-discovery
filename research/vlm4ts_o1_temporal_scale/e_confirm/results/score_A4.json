@@ -1,0 +1,515 @@
+{
+ "set": "A4",
+ "provenance": {
+  "model_utils_git_blob_run": "1c2468d7da8c4ea33fc9da62b9f8bc4108f153e8",
+  "model_utils_git_blob_co": "1c2468d7da8c4ea33fc9da62b9f8bc4108f153e8",
+  "checkpoint_sha256": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840"
+ },
+ "device": "cuda",
+ "encodes": 2500,
+ "wall_s": 77.8,
+ "pass": true,
+ "torch": "2.13.0+cu130",
+ "series": {
+  "A4Benchmark-TS1": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.009898356296372313
+  },
+  "A4Benchmark-TS2": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.022958111741874038
+  },
+  "A4Benchmark-TS3": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.01269080768570105
+  },
+  "A4Benchmark-TS4": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.016778911213576816
+  },
+  "A4Benchmark-TS5": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.011744434744698967
+  },
+  "A4Benchmark-TS6": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.010529009877372555
+  },
+  "A4Benchmark-TS7": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.017943601976955617
+  },
+  "A4Benchmark-TS8": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.018707594293931692
+  },
+  "A4Benchmark-TS9": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.00766689855875783
+  },
+  "A4Benchmark-TS10": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.016168636400019226
+  },
+  "A4Benchmark-TS11": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.020096689078438465
+  },
+  "A4Benchmark-TS12": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.01016256327415585
+  },
+  "A4Benchmark-TS13": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.018642687258979954
+  },
+  "A4Benchmark-TS14": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.01915898112016866
+  },
+  "A4Benchmark-TS15": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.012846024622729255
+  },
+  "A4Benchmark-TS16": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.005555325998353101
+  },
+  "A4Benchmark-TS17": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.010949924047341658
+  },
+  "A4Benchmark-TS18": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.01515519852643138
+  },
+  "A4Benchmark-TS19": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.021270405373291265
+  },
+  "A4Benchmark-TS20": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.013299931662196923
+  },
+  "A4Benchmark-TS21": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.010875344049321889
+  },
+  "A4Benchmark-TS22": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.00663558884473589
+  },
+  "A4Benchmark-TS23": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.016306915456698032
+  },
+  "A4Benchmark-TS24": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.008314271487477404
+  },
+  "A4Benchmark-TS25": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.008025138106074595
+  },
+  "A4Benchmark-TS26": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.006188487858314606
+  },
+  "A4Benchmark-TS27": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.014086193900862201
+  },
+  "A4Benchmark-TS28": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.020143373058189994
+  },
+  "A4Benchmark-TS29": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.011254063096734754
+  },
+  "A4Benchmark-TS30": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.012335189242363084
+  },
+  "A4Benchmark-TS31": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.010525805102891528
+  },
+  "A4Benchmark-TS32": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.015598103281311365
+  },
+  "A4Benchmark-TS33": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.007598186863503095
+  },
+  "A4Benchmark-TS34": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.024664738878050395
+  },
+  "A4Benchmark-TS35": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.006520449908786058
+  },
+  "A4Benchmark-TS36": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.022903128012347326
+  },
+  "A4Benchmark-TS37": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.012775594467562434
+  },
+  "A4Benchmark-TS38": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.011891903827654607
+  },
+  "A4Benchmark-TS39": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.021411743925248958
+  },
+  "A4Benchmark-TS40": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.011369617328616147
+  },
+  "A4Benchmark-TS41": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.008616182185816071
+  },
+  "A4Benchmark-TS42": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.014646849308192364
+  },
+  "A4Benchmark-TS43": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.01427107047767949
+  },
+  "A4Benchmark-TS44": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.016038922720606058
+  },
+  "A4Benchmark-TS45": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.015028034536759355
+  },
+  "A4Benchmark-TS46": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.014663677717020762
+  },
+  "A4Benchmark-TS47": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.009535176661462155
+  },
+  "A4Benchmark-TS48": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.01119777440203193
+  },
+  "A4Benchmark-TS49": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.009097003870049095
+  },
+  "A4Benchmark-TS50": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.009745111638363904
+  },
+  "A4Benchmark-TS51": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.008107210248751537
+  },
+  "A4Benchmark-TS52": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.015556880400115602
+  },
+  "A4Benchmark-TS53": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.011883316459166307
+  },
+  "A4Benchmark-TS54": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.01035131279177183
+  },
+  "A4Benchmark-TS55": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.004969196728455916
+  },
+  "A4Benchmark-TS56": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.017325573675248354
+  },
+  "A4Benchmark-TS57": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.016641557643696722
+  },
+  "A4Benchmark-TS58": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.010093455056831867
+  },
+  "A4Benchmark-TS59": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.019795034274554882
+  },
+  "A4Benchmark-TS60": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.02980273862984152
+  },
+  "A4Benchmark-TS61": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.004996400180503728
+  },
+  "A4Benchmark-TS62": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.008140790243281931
+  },
+  "A4Benchmark-TS63": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.014662418823725223
+  },
+  "A4Benchmark-TS64": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.005430653888484571
+  },
+  "A4Benchmark-TS65": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.021680693136870682
+  },
+  "A4Benchmark-TS66": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.011297307684874282
+  },
+  "A4Benchmark-TS67": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.024624394518533044
+  },
+  "A4Benchmark-TS68": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.010682562857775246
+  },
+  "A4Benchmark-TS69": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.012213867580045168
+  },
+  "A4Benchmark-TS70": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.012888989750592036
+  },
+  "A4Benchmark-TS71": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.01188847313496072
+  },
+  "A4Benchmark-TS72": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.016925431005063454
+  },
+  "A4Benchmark-TS73": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.016937454875503133
+  },
+  "A4Benchmark-TS74": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.013490232133771901
+  },
+  "A4Benchmark-TS75": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.014806549413188125
+  },
+  "A4Benchmark-TS76": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.012176885104402124
+  },
+  "A4Benchmark-TS77": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.011810715133733204
+  },
+  "A4Benchmark-TS78": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.013558487004820763
+  },
+  "A4Benchmark-TS79": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.016640604411149507
+  },
+  "A4Benchmark-TS80": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.013011166194688464
+  },
+  "A4Benchmark-TS81": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.008170918354934893
+  },
+  "A4Benchmark-TS82": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.01514534176625612
+  },
+  "A4Benchmark-TS83": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.011353338133611307
+  },
+  "A4Benchmark-TS84": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.023269966515863917
+  },
+  "A4Benchmark-TS85": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.015352513138399651
+  },
+  "A4Benchmark-TS86": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.0332410630943268
+  },
+  "A4Benchmark-TS87": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.007647434587411059
+  },
+  "A4Benchmark-TS88": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.013312974980844244
+  },
+  "A4Benchmark-TS89": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.012811684183491559
+  },
+  "A4Benchmark-TS90": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.008241931095854887
+  },
+  "A4Benchmark-TS91": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.01250475850579276
+  },
+  "A4Benchmark-TS92": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.017379102016944606
+  },
+  "A4Benchmark-TS93": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.01637361242101265
+  },
+  "A4Benchmark-TS94": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.007412585605337016
+  },
+  "A4Benchmark-TS95": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.009613426262378405
+  },
+  "A4Benchmark-TS96": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.013630487983493152
+  },
+  "A4Benchmark-TS97": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.012212831781554585
+  },
+  "A4Benchmark-TS98": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.017762361509500862
+  },
+  "A4Benchmark-TS99": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.009681928839397724
+  },
+  "A4Benchmark-TS100": {
+   "dataset": "YAHOOA4",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.008111910850180176
+  }
+ }
+}

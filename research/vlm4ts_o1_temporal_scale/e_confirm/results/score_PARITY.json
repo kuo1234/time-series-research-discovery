@@ -1,0 +1,27 @@
+{
+ "set": "PARITY",
+ "provenance": {
+  "model_utils_git_blob_run": "1c2468d7da8c4ea33fc9da62b9f8bc4108f153e8",
+  "model_utils_git_blob_co": "1c2468d7da8c4ea33fc9da62b9f8bc4108f153e8",
+  "checkpoint_sha256": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840"
+ },
+ "device": "cuda",
+ "encodes": 50,
+ "wall_s": 3.6,
+ "pass": true,
+ "torch": "2.13.0+cu130",
+ "series": {
+  "A3Benchmark-TS2": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.024902411585611073,
+   "orig_vs_ref_max_abs": 8.363647638343075e-08
+  },
+  "A3Benchmark-TS4": {
+   "dataset": "YAHOOA3",
+   "windows": 25,
+   "fixed_vs_orig_max_abs": 0.016778911213576816,
+   "orig_vs_ref_max_abs": 4.908598084246707e-08
+  }
+ }
+}

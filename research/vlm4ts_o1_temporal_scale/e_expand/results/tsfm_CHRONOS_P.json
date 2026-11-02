@@ -1,0 +1,10 @@
+{
+ "group": "P",
+ "model": "CHRONOS",
+ "context": 50,
+ "n_done": 247,
+ "not_run": [],
+ "wall_s": 133.1,
+ "cap_s": 21600.0,
+ "torch": "2.13.0+cu130"
+}

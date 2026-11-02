@@ -1,0 +1,14 @@
+{
+ "group": "DEV",
+ "harness": true,
+ "pass": true,
+ "wall_s": 3.4,
+ "series": {
+  "A3Benchmark-TS2": {
+   "clip_vs_saved_FIXED_max_abs": 0.0
+  },
+  "A3Benchmark-TS4": {
+   "clip_vs_saved_FIXED_max_abs": 0.0
+  }
+ }
+}

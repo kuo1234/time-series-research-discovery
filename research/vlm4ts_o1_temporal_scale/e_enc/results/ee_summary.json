@@ -1,0 +1,357 @@
+{
+ "mode": "E-ENC (pre-registered; Amendment 1 and 2)",
+ "P_n": 244,
+ "P_nan_check": {},
+ "P_macro_VUS": {
+  "RVIT": 0.4581,
+  "PIX": 0.458,
+  "RAWV": 0.5517,
+  "ORIG": 0.6152,
+  "FIXED": 0.6656,
+  "PONLY": 0.659,
+  "DIFF": 0.4608,
+  "ROLLMAD": 0.4869,
+  "STL": 0.5269,
+  "MP": 0.3537,
+  "POLY": 0.3988,
+  "SubPCA": 0.2992,
+  "IForest": 0.234,
+  "ARIMA": 0.5153,
+  "CHRONOS": 0.6496,
+  "TIMESFM": 0.6402,
+  "DIFF_S240": 0.2935,
+  "ROLLMAD_S240": 0.2369,
+  "STL_S240": 0.2786,
+  "MP_S240": 0.3203,
+  "POLY_S240": 0.339,
+  "SubPCA_S240": 0.2338,
+  "IForest_S240": 0.2151,
+  "ARIMA_S240": 0.2761,
+  "CHRONOS_S240": 0.3392,
+  "TIMESFM_S240": 0.3167
+ },
+ "P_macro_AP": {
+  "RVIT": 0.2568,
+  "PIX": 0.2566,
+  "RAWV": 0.2703,
+  "ORIG": 0.3102,
+  "FIXED": 0.3736,
+  "PONLY": 0.3579,
+  "DIFF": 0.2876,
+  "ROLLMAD": 0.5297,
+  "STL": 0.5485,
+  "MP": 0.1395,
+  "POLY": 0.199,
+  "SubPCA": 0.2174,
+  "IForest": 0.1873,
+  "ARIMA": 0.3537,
+  "CHRONOS": 0.5598,
+  "TIMESFM": 0.5544,
+  "DIFF_S240": 0.169,
+  "ROLLMAD_S240": 0.1423,
+  "STL_S240": 0.1731,
+  "MP_S240": 0.1745,
+  "POLY_S240": 0.2328,
+  "SubPCA_S240": 0.1944,
+  "IForest_S240": 0.1918,
+  "ARIMA_S240": 0.1683,
+  "CHRONOS_S240": 0.1945,
+  "TIMESFM_S240": 0.2009
+ },
+ "P_macro_VUS_by_stratum": {
+  "LONG": {
+   "FIXED": 0.5358,
+   "RVIT": 0.3414,
+   "PIX": 0.3395,
+   "RAWV": 0.3452
+  },
+  "MIXED": {
+   "FIXED": 0.551,
+   "RVIT": 0.4229,
+   "PIX": 0.4146,
+   "RAWV": 0.4432
+  },
+  "POINT": {
+   "FIXED": 0.8043,
+   "RVIT": 0.5166,
+   "PIX": 0.5213,
+   "RAWV": 0.6967
+  },
+  "SHORT": {
+   "FIXED": 0.7089,
+   "RVIT": 0.56,
+   "PIX": 0.5597,
+   "RAWV": 0.6946
+  }
+ },
+ "X_n": 188,
+ "X_nan_check": {},
+ "X_macro_VUS": {
+  "RVIT": 0.2886,
+  "PIX": 0.2887,
+  "RAWV": 0.2186,
+  "ORIG": 0.4418,
+  "FIXED": 0.4591,
+  "PONLY": 0.3945,
+  "DIFF": 0.1751,
+  "ROLLMAD": 0.1822,
+  "STL": 0.2102,
+  "MP": 0.2602,
+  "POLY": 0.2852,
+  "SubPCA": 0.3344,
+  "IForest": 0.2573,
+  "ARIMA": 0.1754,
+  "CHRONOS": 0.1942,
+  "TIMESFM": 0.1918,
+  "DIFF_S240": 0.2771,
+  "ROLLMAD_S240": 0.2514,
+  "STL_S240": 0.3146,
+  "MP_S240": 0.3145,
+  "POLY_S240": 0.2613,
+  "SubPCA_S240": 0.3199,
+  "IForest_S240": 0.259,
+  "ARIMA_S240": 0.2653,
+  "CHRONOS_S240": 0.3028,
+  "TIMESFM_S240": 0.3154
+ },
+ "X_macro_AP": {
+  "RVIT": 0.2476,
+  "PIX": 0.2464,
+  "RAWV": 0.173,
+  "ORIG": 0.3783,
+  "FIXED": 0.422,
+  "PONLY": 0.3577,
+  "DIFF": 0.1856,
+  "ROLLMAD": 0.203,
+  "STL": 0.2311,
+  "MP": 0.1962,
+  "POLY": 0.2098,
+  "SubPCA": 0.3025,
+  "IForest": 0.2361,
+  "ARIMA": 0.2045,
+  "CHRONOS": 0.2171,
+  "TIMESFM": 0.2168,
+  "DIFF_S240": 0.2233,
+  "ROLLMAD_S240": 0.2112,
+  "STL_S240": 0.244,
+  "MP_S240": 0.2559,
+  "POLY_S240": 0.2044,
+  "SubPCA_S240": 0.2941,
+  "IForest_S240": 0.228,
+  "ARIMA_S240": 0.2131,
+  "CHRONOS_S240": 0.2259,
+  "TIMESFM_S240": 0.2265
+ },
+ "X_macro_VUS_by_stratum": {
+  "LONG": {
+   "FIXED": 0.4422,
+   "RVIT": 0.2264,
+   "PIX": 0.2256,
+   "RAWV": 0.105
+  },
+  "MIXED": {
+   "FIXED": 0.6723,
+   "RVIT": 0.5626,
+   "PIX": 0.5718,
+   "RAWV": 0.5607
+  },
+  "POINT": {
+   "FIXED": 0.3434,
+   "RVIT": 0.5564,
+   "PIX": 0.5557,
+   "RAWV": 0.2984
+  },
+  "SHORT": {
+   "FIXED": 0.3605,
+   "RVIT": 0.2006,
+   "PIX": 0.196,
+   "RAWV": 0.2519
+  }
+ },
+ "Z_n": 84,
+ "Z_nan_check": {
+  "VUS|DIFF_S240": 84,
+  "VUS|ROLLMAD_S240": 84,
+  "VUS|STL_S240": 84,
+  "VUS|MP_S240": 84,
+  "VUS|POLY_S240": 84,
+  "VUS|IForest_S240": 84,
+  "VUS|ARIMA_S240": 84,
+  "VUS|CHRONOS_S240": 84,
+  "VUS|TIMESFM_S240": 84
+ },
+ "Z_macro_VUS": {
+  "RVIT": 0.5316,
+  "PIX": 0.5243,
+  "RAWV": 0.3731,
+  "ORIG": 0.6667,
+  "FIXED": 0.664,
+  "PONLY": 0.6051,
+  "DIFF": 0.3516,
+  "ROLLMAD": 0.3327,
+  "STL": 0.3836,
+  "MP": 0.4934,
+  "POLY": 0.58,
+  "SubPCA": 0.692,
+  "IForest": 0.6303,
+  "ARIMA": 0.3517,
+  "CHRONOS": 0.3702,
+  "TIMESFM": 0.3693,
+  "SubPCA_S240": 0.6521
+ },
+ "Z_macro_AP": {
+  "RVIT": 0.4263,
+  "PIX": 0.4178,
+  "RAWV": 0.289,
+  "ORIG": 0.5777,
+  "FIXED": 0.5711,
+  "PONLY": 0.5066,
+  "DIFF": 0.282,
+  "ROLLMAD": 0.2791,
+  "STL": 0.342,
+  "MP": 0.4168,
+  "POLY": 0.5157,
+  "SubPCA": 0.6145,
+  "IForest": 0.5569,
+  "ARIMA": 0.2813,
+  "CHRONOS": 0.2919,
+  "TIMESFM": 0.2952,
+  "SubPCA_S240": 0.5778
+ },
+ "Z_macro_VUS_by_stratum": {
+  "LONG": {
+   "FIXED": 0.6201,
+   "RVIT": 0.4712,
+   "PIX": 0.4628,
+   "RAWV": 0.2943
+  },
+  "MIXED": {
+   "FIXED": 0.8423,
+   "RVIT": 0.7466,
+   "PIX": 0.7375,
+   "RAWV": 0.7163
+  },
+  "SHORT": {
+   "FIXED": 0.738,
+   "RVIT": 0.7863,
+   "PIX": 0.8111,
+   "RAWV": 0.3898
+  }
+ },
+ "COMP_from_X": "PIX",
+ "X_CLIP_minus_arm": {
+  "RVIT": {
+   "macro": 0.1704,
+   "ci95": [
+    0.0703,
+    0.3314
+   ],
+   "n": 188,
+   "families": 12,
+   "cluster": true
+  },
+  "PIX": {
+   "macro": 0.1704,
+   "ci95": [
+    0.0656,
+    0.3303
+   ],
+   "n": 188,
+   "families": 12,
+   "cluster": true
+  },
+  "RAWV": {
+   "macro": 0.2404,
+   "ci95": [
+    0.0905,
+    0.3627
+   ],
+   "n": 188,
+   "families": 12,
+   "cluster": true
+  }
+ },
+ "best_S240_from_X": "SubPCA",
+ "best_raw_from_X": "SubPCA",
+ "amendment_1": "Z S240 computed for C2 comparator only",
+ "Z_C1": {
+  "cluster": {
+   "macro": 0.1397,
+   "ci95": [
+    0.0415,
+    0.2816
+   ],
+   "n": 84,
+   "families": 7,
+   "cluster": true
+  },
+  "series_level_sensitivity": {
+   "macro": 0.1397,
+   "ci95": [
+    0.0788,
+    0.2051
+   ],
+   "n": 84,
+   "families": 7,
+   "cluster": false
+  }
+ },
+ "Z_C2": {
+  "macro": 0.0119,
+  "ci95": [
+   -0.1041,
+   0.1902
+  ],
+  "n": 84,
+  "families": 7,
+  "cluster": true
+ },
+ "Z_C3": {
+  "macro": -0.028,
+  "ci95": [
+   -0.1493,
+   0.1212
+  ],
+  "n": 84,
+  "families": 7,
+  "cluster": true
+ },
+ "Z_CLIP_minus_arm": {
+  "RVIT": {
+   "macro": 0.1324,
+   "ci95": [
+    0.0352,
+    0.2744
+   ],
+   "n": 84,
+   "families": 7,
+   "cluster": true
+  },
+  "PIX": {
+   "macro": 0.1397,
+   "ci95": [
+    0.0415,
+    0.2816
+   ],
+   "n": 84,
+   "families": 7,
+   "cluster": true
+  },
+  "RAWV": {
+   "macro": 0.2909,
+   "ci95": [
+    0.107,
+    0.43
+   ],
+   "n": 84,
+   "families": 7,
+   "cluster": true
+  }
+ },
+ "verdicts": {
+  "C1": "CLIP_INCREMENT_CONFIRMED",
+  "C1_series_level_sensitivity": "POS",
+  "C2": "LEAD_OVER_SMOOTHED_BASELINE_INCONCLUSIVE",
+  "C3": "LEAD_OVER_RAW_BASELINE_INCONCLUSIVE"
+ }
+}

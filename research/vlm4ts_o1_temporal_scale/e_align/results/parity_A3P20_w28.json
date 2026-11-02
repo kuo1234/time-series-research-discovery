@@ -1,0 +1,137 @@
+{
+ "set": "A3P20_w28",
+ "provenance": {
+  "model_utils_git_blob": "1c2468d7da8c4ea33fc9da62b9f8bc4108f153e8",
+  "model_utils_expected": "1c2468d7da8c4ea33fc9da62b9f8bc4108f153e8",
+  "checkpoint_sha256": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840",
+  "checkpoint_expected": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840"
+ },
+ "device": "cuda",
+ "encodes": 4740,
+ "wall_s": 578.3,
+ "parity_pass": true,
+ "parity_max": 2.7898497989564675e-07,
+ "torch": "2.13.0+cu130",
+ "series": {
+  "A3Benchmark-TS2": {
+   "dataset": "YAHOOA3",
+   "windows": 237,
+   "orig_vs_ref_max_abs": 9.60206072639358e-08,
+   "fixed_vs_orig_max_abs": 0.02131750557042933
+  },
+  "A3Benchmark-TS4": {
+   "dataset": "YAHOOA3",
+   "windows": 237,
+   "orig_vs_ref_max_abs": 1.1503948887936488e-07,
+   "fixed_vs_orig_max_abs": 0.015186402517634631
+  },
+  "A3Benchmark-TS5": {
+   "dataset": "YAHOOA3",
+   "windows": 237,
+   "orig_vs_ref_max_abs": 8.410120229396245e-08,
+   "fixed_vs_orig_max_abs": 0.014133818269576298
+  },
+  "A3Benchmark-TS13": {
+   "dataset": "YAHOOA3",
+   "windows": 237,
+   "orig_vs_ref_max_abs": 1.3114751980236594e-07,
+   "fixed_vs_orig_max_abs": 0.015523555502759342
+  },
+  "A3Benchmark-TS23": {
+   "dataset": "YAHOOA3",
+   "windows": 237,
+   "orig_vs_ref_max_abs": 1.0010150457151479e-07,
+   "fixed_vs_orig_max_abs": 0.019659056321628177
+  },
+  "A3Benchmark-TS29": {
+   "dataset": "YAHOOA3",
+   "windows": 237,
+   "orig_vs_ref_max_abs": 9.091430246133125e-08,
+   "fixed_vs_orig_max_abs": 0.01976531664843094
+  },
+  "A3Benchmark-TS31": {
+   "dataset": "YAHOOA3",
+   "windows": 237,
+   "orig_vs_ref_max_abs": 5.6491668107283566e-08,
+   "fixed_vs_orig_max_abs": 0.01647989819417915
+  },
+  "A3Benchmark-TS39": {
+   "dataset": "YAHOOA3",
+   "windows": 237,
+   "orig_vs_ref_max_abs": 8.579711618939001e-08,
+   "fixed_vs_orig_max_abs": 0.01739143449723557
+  },
+  "A3Benchmark-TS42": {
+   "dataset": "YAHOOA3",
+   "windows": 237,
+   "orig_vs_ref_max_abs": 7.936075903380857e-08,
+   "fixed_vs_orig_max_abs": 0.016993290384682128
+  },
+  "A3Benchmark-TS47": {
+   "dataset": "YAHOOA3",
+   "windows": 237,
+   "orig_vs_ref_max_abs": 1.0715721943110879e-07,
+   "fixed_vs_orig_max_abs": 0.018286225105773865
+  },
+  "A3Benchmark-TS50": {
+   "dataset": "YAHOOA3",
+   "windows": 237,
+   "orig_vs_ref_max_abs": 1.0503462256894469e-07,
+   "fixed_vs_orig_max_abs": 0.012440396981571039
+  },
+  "A3Benchmark-TS53": {
+   "dataset": "YAHOOA3",
+   "windows": 237,
+   "orig_vs_ref_max_abs": 1.704001315813719e-07,
+   "fixed_vs_orig_max_abs": 0.017529596346680013
+  },
+  "A3Benchmark-TS59": {
+   "dataset": "YAHOOA3",
+   "windows": 237,
+   "orig_vs_ref_max_abs": 9.112920311415973e-08,
+   "fixed_vs_orig_max_abs": 0.01680353898840163
+  },
+  "A3Benchmark-TS61": {
+   "dataset": "YAHOOA3",
+   "windows": 237,
+   "orig_vs_ref_max_abs": 7.685165198667576e-08,
+   "fixed_vs_orig_max_abs": 0.024529941291151283
+  },
+  "A3Benchmark-TS63": {
+   "dataset": "YAHOOA3",
+   "windows": 237,
+   "orig_vs_ref_max_abs": 1.2661529200097554e-07,
+   "fixed_vs_orig_max_abs": 0.01794752377019225
+  },
+  "A3Benchmark-TS66": {
+   "dataset": "YAHOOA3",
+   "windows": 237,
+   "orig_vs_ref_max_abs": 2.7898497989564675e-07,
+   "fixed_vs_orig_max_abs": 0.011529422744400906
+  },
+  "A3Benchmark-TS71": {
+   "dataset": "YAHOOA3",
+   "windows": 237,
+   "orig_vs_ref_max_abs": 7.727738141061202e-08,
+   "fixed_vs_orig_max_abs": 0.0252872094405866
+  },
+  "A3Benchmark-TS73": {
+   "dataset": "YAHOOA3",
+   "windows": 237,
+   "orig_vs_ref_max_abs": 6.641975210108786e-08,
+   "fixed_vs_orig_max_abs": 0.019677282363363774
+  },
+  "A3Benchmark-TS88": {
+   "dataset": "YAHOOA3",
+   "windows": 237,
+   "orig_vs_ref_max_abs": 6.215511817730945e-08,
+   "fixed_vs_orig_max_abs": 0.019054301856869724
+  },
+  "A3Benchmark-TS89": {
+   "dataset": "YAHOOA3",
+   "windows": 237,
+   "orig_vs_ref_max_abs": 1.0301443299776114e-07,
+   "fixed_vs_orig_max_abs": 0.021556607278074735
+  }
+ }
+}

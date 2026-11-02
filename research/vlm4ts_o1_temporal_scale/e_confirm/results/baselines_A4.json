@@ -1,0 +1,2113 @@
+{
+ "group": "A4",
+ "n": 100,
+ "wall_s": 25.4,
+ "failed": {
+  "DIFF": [],
+  "MP": [],
+  "SubPCA": [],
+  "POLY": []
+ },
+ "series": [
+  {
+   "series": "A4Benchmark-TS1",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 14.98
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 1.33
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.3
+   }
+  },
+  {
+   "series": "A4Benchmark-TS2",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 14.72
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.91
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.15
+   }
+  },
+  {
+   "series": "A4Benchmark-TS3",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 22.73
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.72
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.13
+   }
+  },
+  {
+   "series": "A4Benchmark-TS4",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 15.12
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.91
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.18
+   }
+  },
+  {
+   "series": "A4Benchmark-TS5",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 19.18
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 1.53
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.16
+   }
+  },
+  {
+   "series": "A4Benchmark-TS6",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 14.76
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 1.56
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.29
+   }
+  },
+  {
+   "series": "A4Benchmark-TS7",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 14.92
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 1.18
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.18
+   }
+  },
+  {
+   "series": "A4Benchmark-TS8",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 20.86
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.78
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.13
+   }
+  },
+  {
+   "series": "A4Benchmark-TS9",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 20.76
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.75
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.14
+   }
+  },
+  {
+   "series": "A4Benchmark-TS10",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 21.94
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.69
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.13
+   }
+  },
+  {
+   "series": "A4Benchmark-TS11",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 14.54
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.89
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.16
+   }
+  },
+  {
+   "series": "A4Benchmark-TS12",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 14.17
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.88
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.16
+   }
+  },
+  {
+   "series": "A4Benchmark-TS13",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 13.65
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 1.67
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.22
+   }
+  },
+  {
+   "series": "A4Benchmark-TS14",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 14.8
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 1.16
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.15
+   }
+  },
+  {
+   "series": "A4Benchmark-TS15",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 20.84
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.81
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.14
+   }
+  },
+  {
+   "series": "A4Benchmark-TS16",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 13.87
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 1.39
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.15
+   }
+  },
+  {
+   "series": "A4Benchmark-TS17",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.25
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS18",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.31
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS19",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.34
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS20",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.35
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS21",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.34
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS22",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.35
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS23",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.39
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS24",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.32
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS25",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.37
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   }
+  },
+  {
+   "series": "A4Benchmark-TS26",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.41
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS27",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.41
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS28",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.4
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS29",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.41
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS30",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.37
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS31",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.46
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS32",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.33
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS33",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.39
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS34",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.45
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS35",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.38
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS36",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.38
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS37",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.46
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS38",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.47
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS39",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.41
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS40",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.48
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS41",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.42
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS42",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.4
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   }
+  },
+  {
+   "series": "A4Benchmark-TS43",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.45
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS44",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.43
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS45",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.45
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS46",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.45
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS47",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.44
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS48",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.37
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS49",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.41
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS50",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.32
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS51",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.36
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS52",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.38
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 3.3
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS53",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.42
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS54",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.46
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS55",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.63
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   }
+  },
+  {
+   "series": "A4Benchmark-TS56",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.5
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS57",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.49
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS58",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.58
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS59",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.54
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS60",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.48
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS61",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.57
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS62",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.56
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS63",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.56
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS64",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.57
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   }
+  },
+  {
+   "series": "A4Benchmark-TS65",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.6
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS66",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.48
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS67",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.39
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS68",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.57
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS69",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.5
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS70",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.42
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS71",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.53
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS72",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.46
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS73",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.58
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS74",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.54
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS75",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.61
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.05
+   }
+  },
+  {
+   "series": "A4Benchmark-TS76",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.34
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS77",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.57
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS78",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.56
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS79",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.7
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   }
+  },
+  {
+   "series": "A4Benchmark-TS80",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.52
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS81",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.56
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS82",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.57
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS83",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.63
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS84",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.39
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS85",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.51
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS86",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.5
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS87",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.49
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS88",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.57
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS89",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.55
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS90",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.57
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS91",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.54
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.01
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS92",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.44
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS93",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.55
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS94",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.54
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS95",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.67
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   }
+  },
+  {
+   "series": "A4Benchmark-TS96",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.54
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS97",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.52
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.01
+   }
+  },
+  {
+   "series": "A4Benchmark-TS98",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.44
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS99",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.45
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.0
+   }
+  },
+  {
+   "series": "A4Benchmark-TS100",
+   "dataset": "YAHOOA4",
+   "T": 1680,
+   "DIFF": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "MP": {
+    "status": "OK",
+    "s": 0.47
+   },
+   "SubPCA": {
+    "status": "OK",
+    "s": 0.0
+   },
+   "POLY": {
+    "status": "OK",
+    "s": 0.02
+   }
+  }
+ ]
+}

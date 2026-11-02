@@ -1,0 +1,410 @@
+{
+ "group": "A3",
+ "model": "amazon/chronos-bolt-base",
+ "win": 50,
+ "n": 100,
+ "wall_s": 23.9,
+ "torch": "2.13.0+cu130",
+ "series": [
+  {
+   "series": "A3Benchmark-TS1",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS2",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS3",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS4",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS5",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS6",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS7",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS8",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS9",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS10",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS11",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS12",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS13",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS14",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS15",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS16",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS17",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS18",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS19",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS20",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS21",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS22",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS23",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS24",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS25",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS26",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS27",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS28",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS29",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS30",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS31",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS32",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS33",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS34",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS35",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS36",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS37",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS38",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS39",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS40",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS41",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS42",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS43",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS44",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS45",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS46",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS47",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS48",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS49",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS50",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS51",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS52",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS53",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS54",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS55",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS56",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS57",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS58",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS59",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS60",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS61",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS62",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS63",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS64",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS65",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS66",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS67",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS68",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS69",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS70",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS71",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS72",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS73",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS74",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS75",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS76",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS77",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS78",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS79",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS80",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS81",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS82",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS83",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS84",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS85",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS86",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS87",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS88",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS89",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS90",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS91",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS92",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS93",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS94",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS95",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS96",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS97",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS98",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS99",
+   "T": 1680
+  },
+  {
+   "series": "A3Benchmark-TS100",
+   "T": 1680
+  }
+ ]
+}

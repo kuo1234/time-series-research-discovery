@@ -1,0 +1,54 @@
+{
+ "group": "NABDEV",
+ "model": "amazon/chronos-bolt-base",
+ "win": 50,
+ "n": 11,
+ "wall_s": 5.1,
+ "torch": "2.13.0+cu130",
+ "series": [
+  {
+   "series": "art_daily_flatmiddle",
+   "T": 4032
+  },
+  {
+   "series": "art_daily_jumpsdown",
+   "T": 4032
+  },
+  {
+   "series": "art_daily_jumpsup",
+   "T": 4032
+  },
+  {
+   "series": "art_daily_nojump",
+   "T": 4032
+  },
+  {
+   "series": "art_increase_spike_density",
+   "T": 4032
+  },
+  {
+   "series": "art_load_balancer_spikes",
+   "T": 4032
+  },
+  {
+   "series": "exchange-2_cpc_results",
+   "T": 1624
+  },
+  {
+   "series": "exchange-2_cpm_results",
+   "T": 1624
+  },
+  {
+   "series": "exchange-3_cpc_results",
+   "T": 1538
+  },
+  {
+   "series": "exchange-3_cpm_results",
+   "T": 1538
+  },
+  {
+   "series": "exchange-4_cpm_results",
+   "T": 1643
+  }
+ ]
+}

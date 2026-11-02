@@ -1,0 +1,2047 @@
+{
+ "pass": true,
+ "n": 680,
+ "wall_s": 12208.5,
+ "series": {
+  "SEASLOW_s00_CLEAN": {
+   "windows": 197
+  },
+  "SEASLOW_s00_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s00_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s00_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s00_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s00_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s00_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s00_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s00_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s00_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s00_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s00_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s00_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s00_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s00_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s00_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s00_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s01_CLEAN": {
+   "windows": 197
+  },
+  "SEASLOW_s01_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s01_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s01_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s01_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s01_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s01_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s01_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s01_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s01_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s01_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s01_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s01_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s01_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s01_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s01_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s01_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s02_CLEAN": {
+   "windows": 197
+  },
+  "SEASLOW_s02_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s02_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s02_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s02_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s02_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s02_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s02_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s02_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s02_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s02_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s02_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s02_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s02_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s02_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s02_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s02_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s03_CLEAN": {
+   "windows": 197
+  },
+  "SEASLOW_s03_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s03_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s03_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s03_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s03_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s03_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s03_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s03_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s03_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s03_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s03_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s03_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s03_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s03_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s03_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s03_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s04_CLEAN": {
+   "windows": 197
+  },
+  "SEASLOW_s04_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s04_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s04_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s04_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s04_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s04_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s04_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s04_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s04_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s04_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s04_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s04_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s04_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s04_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s04_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s04_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s05_CLEAN": {
+   "windows": 197
+  },
+  "SEASLOW_s05_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s05_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s05_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s05_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s05_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s05_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s05_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s05_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s05_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s05_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s05_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s05_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s05_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s05_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s05_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s05_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s06_CLEAN": {
+   "windows": 197
+  },
+  "SEASLOW_s06_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s06_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s06_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s06_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s06_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s06_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s06_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s06_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s06_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s06_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s06_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s06_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s06_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s06_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s06_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s06_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s07_CLEAN": {
+   "windows": 197
+  },
+  "SEASLOW_s07_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s07_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s07_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s07_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s07_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s07_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s07_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s07_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s07_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s07_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s07_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s07_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s07_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s07_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s07_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s07_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s08_CLEAN": {
+   "windows": 197
+  },
+  "SEASLOW_s08_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s08_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s08_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s08_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s08_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s08_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s08_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s08_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s08_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s08_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s08_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s08_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s08_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s08_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s08_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s08_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s09_CLEAN": {
+   "windows": 197
+  },
+  "SEASLOW_s09_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s09_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s09_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s09_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s09_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s09_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s09_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s09_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s09_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s09_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s09_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s09_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s09_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s09_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "SEASLOW_s09_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "SEASLOW_s09_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s00_CLEAN": {
+   "windows": 197
+  },
+  "PERSLOW_s00_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s00_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s00_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s00_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s00_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s00_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s00_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s00_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s00_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s00_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s00_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s00_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s00_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s00_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s00_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s00_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s01_CLEAN": {
+   "windows": 197
+  },
+  "PERSLOW_s01_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s01_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s01_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s01_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s01_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s01_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s01_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s01_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s01_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s01_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s01_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s01_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s01_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s01_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s01_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s01_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s02_CLEAN": {
+   "windows": 197
+  },
+  "PERSLOW_s02_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s02_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s02_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s02_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s02_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s02_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s02_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s02_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s02_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s02_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s02_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s02_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s02_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s02_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s02_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s02_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s03_CLEAN": {
+   "windows": 197
+  },
+  "PERSLOW_s03_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s03_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s03_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s03_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s03_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s03_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s03_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s03_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s03_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s03_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s03_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s03_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s03_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s03_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s03_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s03_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s04_CLEAN": {
+   "windows": 197
+  },
+  "PERSLOW_s04_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s04_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s04_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s04_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s04_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s04_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s04_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s04_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s04_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s04_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s04_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s04_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s04_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s04_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s04_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s04_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s05_CLEAN": {
+   "windows": 197
+  },
+  "PERSLOW_s05_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s05_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s05_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s05_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s05_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s05_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s05_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s05_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s05_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s05_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s05_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s05_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s05_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s05_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s05_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s05_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s06_CLEAN": {
+   "windows": 197
+  },
+  "PERSLOW_s06_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s06_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s06_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s06_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s06_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s06_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s06_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s06_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s06_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s06_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s06_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s06_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s06_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s06_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s06_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s06_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s07_CLEAN": {
+   "windows": 197
+  },
+  "PERSLOW_s07_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s07_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s07_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s07_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s07_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s07_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s07_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s07_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s07_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s07_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s07_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s07_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s07_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s07_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s07_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s07_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s08_CLEAN": {
+   "windows": 197
+  },
+  "PERSLOW_s08_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s08_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s08_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s08_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s08_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s08_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s08_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s08_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s08_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s08_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s08_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s08_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s08_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s08_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s08_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s08_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s09_CLEAN": {
+   "windows": 197
+  },
+  "PERSLOW_s09_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s09_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s09_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s09_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s09_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s09_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s09_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s09_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s09_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s09_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s09_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s09_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s09_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s09_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "PERSLOW_s09_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "PERSLOW_s09_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s00_CLEAN": {
+   "windows": 197
+  },
+  "SEASHIGH_s00_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s00_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s00_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s00_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s00_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s00_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s00_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s00_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s00_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s00_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s00_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s00_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s00_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s00_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s00_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s00_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s01_CLEAN": {
+   "windows": 197
+  },
+  "SEASHIGH_s01_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s01_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s01_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s01_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s01_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s01_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s01_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s01_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s01_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s01_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s01_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s01_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s01_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s01_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s01_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s01_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s02_CLEAN": {
+   "windows": 197
+  },
+  "SEASHIGH_s02_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s02_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s02_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s02_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s02_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s02_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s02_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s02_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s02_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s02_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s02_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s02_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s02_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s02_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s02_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s02_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s03_CLEAN": {
+   "windows": 197
+  },
+  "SEASHIGH_s03_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s03_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s03_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s03_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s03_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s03_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s03_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s03_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s03_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s03_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s03_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s03_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s03_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s03_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s03_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s03_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s04_CLEAN": {
+   "windows": 197
+  },
+  "SEASHIGH_s04_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s04_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s04_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s04_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s04_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s04_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s04_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s04_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s04_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s04_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s04_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s04_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s04_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s04_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s04_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s04_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s05_CLEAN": {
+   "windows": 197
+  },
+  "SEASHIGH_s05_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s05_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s05_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s05_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s05_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s05_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s05_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s05_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s05_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s05_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s05_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s05_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s05_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s05_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s05_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s05_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s06_CLEAN": {
+   "windows": 197
+  },
+  "SEASHIGH_s06_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s06_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s06_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s06_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s06_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s06_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s06_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s06_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s06_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s06_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s06_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s06_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s06_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s06_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s06_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s06_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s07_CLEAN": {
+   "windows": 197
+  },
+  "SEASHIGH_s07_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s07_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s07_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s07_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s07_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s07_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s07_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s07_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s07_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s07_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s07_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s07_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s07_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s07_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s07_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s07_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s08_CLEAN": {
+   "windows": 197
+  },
+  "SEASHIGH_s08_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s08_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s08_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s08_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s08_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s08_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s08_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s08_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s08_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s08_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s08_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s08_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s08_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s08_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s08_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s08_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s09_CLEAN": {
+   "windows": 197
+  },
+  "SEASHIGH_s09_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s09_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s09_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s09_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s09_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s09_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s09_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s09_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s09_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s09_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s09_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s09_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s09_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s09_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "SEASHIGH_s09_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "SEASHIGH_s09_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s00_CLEAN": {
+   "windows": 197
+  },
+  "PERSHIGH_s00_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s00_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s00_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s00_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s00_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s00_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s00_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s00_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s00_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s00_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s00_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s00_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s00_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s00_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s00_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s00_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s01_CLEAN": {
+   "windows": 197
+  },
+  "PERSHIGH_s01_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s01_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s01_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s01_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s01_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s01_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s01_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s01_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s01_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s01_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s01_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s01_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s01_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s01_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s01_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s01_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s02_CLEAN": {
+   "windows": 197
+  },
+  "PERSHIGH_s02_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s02_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s02_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s02_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s02_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s02_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s02_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s02_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s02_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s02_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s02_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s02_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s02_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s02_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s02_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s02_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s03_CLEAN": {
+   "windows": 197
+  },
+  "PERSHIGH_s03_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s03_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s03_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s03_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s03_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s03_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s03_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s03_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s03_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s03_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s03_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s03_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s03_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s03_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s03_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s03_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s04_CLEAN": {
+   "windows": 197
+  },
+  "PERSHIGH_s04_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s04_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s04_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s04_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s04_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s04_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s04_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s04_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s04_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s04_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s04_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s04_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s04_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s04_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s04_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s04_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s05_CLEAN": {
+   "windows": 197
+  },
+  "PERSHIGH_s05_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s05_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s05_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s05_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s05_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s05_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s05_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s05_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s05_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s05_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s05_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s05_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s05_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s05_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s05_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s05_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s06_CLEAN": {
+   "windows": 197
+  },
+  "PERSHIGH_s06_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s06_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s06_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s06_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s06_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s06_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s06_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s06_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s06_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s06_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s06_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s06_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s06_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s06_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s06_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s06_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s07_CLEAN": {
+   "windows": 197
+  },
+  "PERSHIGH_s07_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s07_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s07_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s07_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s07_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s07_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s07_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s07_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s07_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s07_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s07_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s07_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s07_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s07_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s07_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s07_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s08_CLEAN": {
+   "windows": 197
+  },
+  "PERSHIGH_s08_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s08_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s08_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s08_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s08_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s08_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s08_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s08_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s08_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s08_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s08_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s08_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s08_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s08_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s08_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s08_VARB_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s09_CLEAN": {
+   "windows": 197
+  },
+  "PERSHIGH_s09_SPIKE_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s09_SPIKE_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s09_SPIKE_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s09_SPIKE_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s09_LEVEL_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s09_LEVEL_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s09_LEVEL_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s09_LEVEL_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s09_RAMP_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s09_RAMP_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s09_RAMP_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s09_RAMP_Ll_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s09_VARB_Ls_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s09_VARB_Ls_k4": {
+   "windows": 197
+  },
+  "PERSHIGH_s09_VARB_Ll_k2": {
+   "windows": 197
+  },
+  "PERSHIGH_s09_VARB_Ll_k4": {
+   "windows": 197
+  }
+ }
+}

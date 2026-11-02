@@ -1,0 +1,146 @@
+{
+ "group": "NABU",
+ "model": "amazon/chronos-bolt-base",
+ "win": 50,
+ "n": 34,
+ "wall_s": 34.7,
+ "torch": "2.13.0+cu130",
+ "series": [
+  {
+   "series": "ec2_cpu_utilization_5f5533",
+   "T": 4032
+  },
+  {
+   "series": "ec2_cpu_utilization_24ae8d",
+   "T": 4032
+  },
+  {
+   "series": "ec2_cpu_utilization_53ea38",
+   "T": 4032
+  },
+  {
+   "series": "ec2_cpu_utilization_77c1ca",
+   "T": 4032
+  },
+  {
+   "series": "ec2_cpu_utilization_825cc2",
+   "T": 4032
+  },
+  {
+   "series": "ec2_cpu_utilization_ac20cd",
+   "T": 4032
+  },
+  {
+   "series": "ec2_cpu_utilization_c6585a",
+   "T": 4032
+  },
+  {
+   "series": "ec2_cpu_utilization_fe7f93",
+   "T": 3958
+  },
+  {
+   "series": "ec2_disk_write_bytes_1ef3de",
+   "T": 4730
+  },
+  {
+   "series": "ec2_disk_write_bytes_c0d644",
+   "T": 4032
+  },
+  {
+   "series": "ec2_network_in_5abac7",
+   "T": 4730
+  },
+  {
+   "series": "ec2_network_in_257a54",
+   "T": 4032
+  },
+  {
+   "series": "elb_request_count_8c0756",
+   "T": 4032
+  },
+  {
+   "series": "grok_asg_anomaly",
+   "T": 4621
+  },
+  {
+   "series": "iio_us-east-1_i-a2eb1cd9_NetworkIn",
+   "T": 1243
+  },
+  {
+   "series": "rds_cpu_utilization_cc0c53",
+   "T": 4032
+  },
+  {
+   "series": "rds_cpu_utilization_e47b3b",
+   "T": 4032
+  },
+  {
+   "series": "occupancy_6005",
+   "T": 2380
+  },
+  {
+   "series": "occupancy_t4013",
+   "T": 2500
+  },
+  {
+   "series": "speed_6005",
+   "T": 2500
+  },
+  {
+   "series": "speed_7578",
+   "T": 1127
+  },
+  {
+   "series": "speed_t4013",
+   "T": 2495
+  },
+  {
+   "series": "TravelTime_387",
+   "T": 2500
+  },
+  {
+   "series": "TravelTime_451",
+   "T": 2162
+  },
+  {
+   "series": "Twitter_volume_AAPL",
+   "T": 15902
+  },
+  {
+   "series": "Twitter_volume_AMZN",
+   "T": 15831
+  },
+  {
+   "series": "Twitter_volume_CRM",
+   "T": 15902
+  },
+  {
+   "series": "Twitter_volume_CVS",
+   "T": 15853
+  },
+  {
+   "series": "Twitter_volume_FB",
+   "T": 15833
+  },
+  {
+   "series": "Twitter_volume_GOOG",
+   "T": 15842
+  },
+  {
+   "series": "Twitter_volume_IBM",
+   "T": 15893
+  },
+  {
+   "series": "Twitter_volume_KO",
+   "T": 15851
+  },
+  {
+   "series": "Twitter_volume_PFE",
+   "T": 15858
+  },
+  {
+   "series": "Twitter_volume_UPS",
+   "T": 15866
+  }
+ ]
+}

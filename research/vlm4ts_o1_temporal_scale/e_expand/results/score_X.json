@@ -1,0 +1,955 @@
+{
+ "set": "X",
+ "provenance": {
+  "model_utils_git_blob_run": "1c2468d7da8c4ea33fc9da62b9f8bc4108f153e8",
+  "model_utils_git_blob_co": "1c2468d7da8c4ea33fc9da62b9f8bc4108f153e8",
+  "checkpoint_sha256": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840"
+ },
+ "device": "cuda",
+ "encodes": 135853,
+ "wall_s": 8069.3,
+ "pass": true,
+ "torch": "2.13.0+cu130",
+ "series": {
+  "X_286_CATSv2_id_1_Sensor_tr_17792_1st_17892": {
+   "dataset": "TSBX_CATSv2",
+   "windows": 4997,
+   "fixed_vs_orig_max_abs": 0.040763307760085715
+  },
+  "X_260_IOPS_id_1_WebService_tr_5000_1st_11804": {
+   "dataset": "TSBX_IOPS",
+   "windows": 330,
+   "fixed_vs_orig_max_abs": 0.02973291708427292
+  },
+  "X_261_IOPS_id_2_WebService_tr_2178_1st_2278": {
+   "dataset": "TSBX_IOPS",
+   "windows": 143,
+   "fixed_vs_orig_max_abs": 0.017100380067322757
+  },
+  "X_262_IOPS_id_3_WebService_tr_7028_1st_7128": {
+   "dataset": "TSBX_IOPS",
+   "windows": 2082,
+   "fixed_vs_orig_max_abs": 0.04216891971768352
+  },
+  "X_263_IOPS_id_4_WebService_tr_3482_1st_3582": {
+   "dataset": "TSBX_IOPS",
+   "windows": 2482,
+   "fixed_vs_orig_max_abs": 0.04230148493155919
+  },
+  "X_264_IOPS_id_5_WebService_tr_11665_1st_11765": {
+   "dataset": "TSBX_IOPS",
+   "windows": 997,
+   "fixed_vs_orig_max_abs": 0.03395008095797239
+  },
+  "X_266_IOPS_id_7_WebService_tr_4010_1st_4110": {
+   "dataset": "TSBX_IOPS",
+   "windows": 1482,
+   "fixed_vs_orig_max_abs": 0.04280221821080776
+  },
+  "X_267_IOPS_id_8_WebService_tr_1534_1st_1882": {
+   "dataset": "TSBX_IOPS",
+   "windows": 99,
+   "fixed_vs_orig_max_abs": 0.02005010792802106
+  },
+  "X_268_IOPS_id_9_WebService_tr_6216_1st_6316": {
+   "dataset": "TSBX_IOPS",
+   "windows": 482,
+   "fixed_vs_orig_max_abs": 0.023737101330709512
+  },
+  "X_269_IOPS_id_10_WebService_tr_1216_1st_1728": {
+   "dataset": "TSBX_IOPS",
+   "windows": 78,
+   "fixed_vs_orig_max_abs": 0.02136108824832185
+  },
+  "X_271_IOPS_id_12_WebService_tr_500_1st_341": {
+   "dataset": "TSBX_IOPS",
+   "windows": 143,
+   "fixed_vs_orig_max_abs": 0.019550830713454564
+  },
+  "X_272_IOPS_id_13_WebService_tr_3442_1st_3542": {
+   "dataset": "TSBX_IOPS",
+   "windows": 2482,
+   "fixed_vs_orig_max_abs": 0.04418966264786345
+  },
+  "X_273_IOPS_id_14_WebService_tr_5569_1st_5669": {
+   "dataset": "TSBX_IOPS",
+   "windows": 2482,
+   "fixed_vs_orig_max_abs": 0.028358012595594284
+  },
+  "X_274_IOPS_id_15_WebService_tr_4591_1st_4691": {
+   "dataset": "TSBX_IOPS",
+   "windows": 2482,
+   "fixed_vs_orig_max_abs": 0.0271756118900785
+  },
+  "X_275_IOPS_id_16_WebService_tr_1482_1st_1582": {
+   "dataset": "TSBX_IOPS",
+   "windows": 143,
+   "fixed_vs_orig_max_abs": 0.02666016270333668
+  },
+  "X_276_IOPS_id_17_WebService_tr_19197_1st_19297": {
+   "dataset": "TSBX_IOPS",
+   "windows": 1519,
+   "fixed_vs_orig_max_abs": 0.024107080484574397
+  },
+  "X_225_MGAB_id_1_Synthetic_tr_25000_1st_38478": {
+   "dataset": "TSBX_MGAB",
+   "windows": 1663,
+   "fixed_vs_orig_max_abs": 0.011439051353003452
+  },
+  "X_226_MGAB_id_2_Synthetic_tr_20000_1st_45134": {
+   "dataset": "TSBX_MGAB",
+   "windows": 1330,
+   "fixed_vs_orig_max_abs": 0.010747470801741134
+  },
+  "X_227_MGAB_id_3_Synthetic_tr_25000_1st_44340": {
+   "dataset": "TSBX_MGAB",
+   "windows": 1663,
+   "fixed_vs_orig_max_abs": 0.01109414775792425
+  },
+  "X_228_MGAB_id_4_Synthetic_tr_25000_1st_38948": {
+   "dataset": "TSBX_MGAB",
+   "windows": 1663,
+   "fixed_vs_orig_max_abs": 0.010903457385532236
+  },
+  "X_229_MGAB_id_5_Synthetic_tr_25000_1st_33098": {
+   "dataset": "TSBX_MGAB",
+   "windows": 1663,
+   "fixed_vs_orig_max_abs": 0.017402884502290855
+  },
+  "X_231_MGAB_id_7_Synthetic_tr_25000_1st_35544": {
+   "dataset": "TSBX_MGAB",
+   "windows": 1663,
+   "fixed_vs_orig_max_abs": 0.011958313542003135
+  },
+  "X_232_MGAB_id_8_Synthetic_tr_25000_1st_32708": {
+   "dataset": "TSBX_MGAB",
+   "windows": 1663,
+   "fixed_vs_orig_max_abs": 0.012703191750675358
+  },
+  "X_233_MGAB_id_9_Synthetic_tr_25000_1st_41300": {
+   "dataset": "TSBX_MGAB",
+   "windows": 1663,
+   "fixed_vs_orig_max_abs": 0.010299455068462034
+  },
+  "X_842_OPPORTUNITY_id_1_HumanActivity_tr_7295_1st_27516": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 483,
+   "fixed_vs_orig_max_abs": 0.016488923625668617
+  },
+  "X_843_OPPORTUNITY_id_2_HumanActivity_tr_808_1st_908": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 147,
+   "fixed_vs_orig_max_abs": 0.03231096930057761
+  },
+  "X_844_OPPORTUNITY_id_3_HumanActivity_tr_500_1st_566": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 257,
+   "fixed_vs_orig_max_abs": 0.02450286722114732
+  },
+  "X_845_OPPORTUNITY_id_4_HumanActivity_tr_7295_1st_27516": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 483,
+   "fixed_vs_orig_max_abs": 0.030369200279094302
+  },
+  "X_846_OPPORTUNITY_id_5_HumanActivity_tr_2085_1st_2185": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 366,
+   "fixed_vs_orig_max_abs": 0.012954156342160142
+  },
+  "X_847_OPPORTUNITY_id_6_HumanActivity_tr_808_1st_908": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 147,
+   "fixed_vs_orig_max_abs": 0.01539154409559429
+  },
+  "X_848_OPPORTUNITY_id_7_HumanActivity_tr_1477_1st_1577": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 297,
+   "fixed_vs_orig_max_abs": 0.025676204479910508
+  },
+  "X_849_OPPORTUNITY_id_8_HumanActivity_tr_1100_1st_1200": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 411,
+   "fixed_vs_orig_max_abs": 0.011959767691779227
+  },
+  "X_850_OPPORTUNITY_id_9_HumanActivity_tr_895_1st_995": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 242,
+   "fixed_vs_orig_max_abs": 0.016576864024925975
+  },
+  "X_851_OPPORTUNITY_id_10_HumanActivity_tr_6213_1st_7311": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 411,
+   "fixed_vs_orig_max_abs": 0.017471567722703543
+  },
+  "X_853_OPPORTUNITY_id_12_HumanActivity_tr_808_1st_908": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 147,
+   "fixed_vs_orig_max_abs": 0.015676033000533385
+  },
+  "X_854_OPPORTUNITY_id_13_HumanActivity_tr_1477_1st_1577": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 297,
+   "fixed_vs_orig_max_abs": 0.02084954335290369
+  },
+  "X_855_OPPORTUNITY_id_14_HumanActivity_tr_808_1st_908": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 147,
+   "fixed_vs_orig_max_abs": 0.010798688344120136
+  },
+  "X_856_OPPORTUNITY_id_15_HumanActivity_tr_808_1st_908": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 147,
+   "fixed_vs_orig_max_abs": 0.01710888938713645
+  },
+  "X_857_OPPORTUNITY_id_16_HumanActivity_tr_500_1st_566": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 257,
+   "fixed_vs_orig_max_abs": 0.01551896388782148
+  },
+  "X_858_OPPORTUNITY_id_17_HumanActivity_tr_808_1st_908": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 147,
+   "fixed_vs_orig_max_abs": 0.023270313754676752
+  },
+  "X_859_OPPORTUNITY_id_18_HumanActivity_tr_895_1st_995": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 242,
+   "fixed_vs_orig_max_abs": 0.022935694456557867
+  },
+  "X_860_OPPORTUNITY_id_19_HumanActivity_tr_808_1st_908": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 147,
+   "fixed_vs_orig_max_abs": 0.01502472594134091
+  },
+  "X_861_OPPORTUNITY_id_20_HumanActivity_tr_2085_1st_2185": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 366,
+   "fixed_vs_orig_max_abs": 0.015558242576441908
+  },
+  "X_862_OPPORTUNITY_id_21_HumanActivity_tr_500_1st_566": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 257,
+   "fixed_vs_orig_max_abs": 0.01502806234947579
+  },
+  "X_863_OPPORTUNITY_id_22_HumanActivity_tr_808_1st_908": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 147,
+   "fixed_vs_orig_max_abs": 0.02928948276852951
+  },
+  "X_865_OPPORTUNITY_id_24_HumanActivity_tr_2085_1st_2185": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 366,
+   "fixed_vs_orig_max_abs": 0.017088590953927632
+  },
+  "X_866_OPPORTUNITY_id_25_HumanActivity_tr_6213_1st_7311": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 411,
+   "fixed_vs_orig_max_abs": 0.017612466638036187
+  },
+  "X_867_OPPORTUNITY_id_26_HumanActivity_tr_808_1st_908": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 147,
+   "fixed_vs_orig_max_abs": 0.051375075545399135
+  },
+  "X_868_OPPORTUNITY_id_27_HumanActivity_tr_2085_1st_2185": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 366,
+   "fixed_vs_orig_max_abs": 0.017645826658319805
+  },
+  "X_869_OPPORTUNITY_id_28_HumanActivity_tr_500_1st_566": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 257,
+   "fixed_vs_orig_max_abs": 0.02021615819315034
+  },
+  "X_870_OPPORTUNITY_id_29_HumanActivity_tr_1477_1st_1577": {
+   "dataset": "TSBX_OPPORTUNITY",
+   "windows": 297,
+   "fixed_vs_orig_max_abs": 0.019789668421125214
+  },
+  "X_302_Power_id_1_Facility_tr_7685_1st_7785": {
+   "dataset": "TSBX_Power",
+   "windows": 581,
+   "fixed_vs_orig_max_abs": 0.03135145741665575
+  },
+  "X_234_SED_id_1_Medical_tr_3740_1st_3840": {
+   "dataset": "TSBX_SED",
+   "windows": 330,
+   "fixed_vs_orig_max_abs": 0.03013336787914181
+  },
+  "X_236_SED_id_3_Medical_tr_3740_1st_3840": {
+   "dataset": "TSBX_SED",
+   "windows": 663,
+   "fixed_vs_orig_max_abs": 0.03289147948110571
+  },
+  "X_178_SMD_id_1_Facility_tr_6000_1st_10609": {
+   "dataset": "TSBX_SMD",
+   "windows": 397,
+   "fixed_vs_orig_max_abs": 0.02345559971409089
+  },
+  "X_179_SMD_id_2_Facility_tr_5925_1st_17580": {
+   "dataset": "TSBX_SMD",
+   "windows": 392,
+   "fixed_vs_orig_max_abs": 0.014194393690296014
+  },
+  "X_180_SMD_id_3_Facility_tr_5925_1st_17580": {
+   "dataset": "TSBX_SMD",
+   "windows": 392,
+   "fixed_vs_orig_max_abs": 0.0494396089716016
+  },
+  "X_181_SMD_id_4_Facility_tr_5000_1st_15144": {
+   "dataset": "TSBX_SMD",
+   "windows": 330,
+   "fixed_vs_orig_max_abs": 0.029163368195457742
+  },
+  "X_183_SMD_id_6_Facility_tr_5925_1st_17580": {
+   "dataset": "TSBX_SMD",
+   "windows": 392,
+   "fixed_vs_orig_max_abs": 0.023621007586807463
+  },
+  "X_184_SMD_id_7_Facility_tr_7119_1st_15849": {
+   "dataset": "TSBX_SMD",
+   "windows": 471,
+   "fixed_vs_orig_max_abs": 0.028069152293330568
+  },
+  "X_185_SMD_id_8_Facility_tr_5000_1st_15144": {
+   "dataset": "TSBX_SMD",
+   "windows": 330,
+   "fixed_vs_orig_max_abs": 0.02609865922619238
+  },
+  "X_187_SMD_id_10_Facility_tr_5000_1st_15849": {
+   "dataset": "TSBX_SMD",
+   "windows": 330,
+   "fixed_vs_orig_max_abs": 0.016292284918388425
+  },
+  "X_188_SMD_id_11_Facility_tr_500_1st_392": {
+   "dataset": "TSBX_SMD",
+   "windows": 392,
+   "fixed_vs_orig_max_abs": 0.04790621952912685
+  },
+  "X_189_SMD_id_12_Facility_tr_5925_1st_17580": {
+   "dataset": "TSBX_SMD",
+   "windows": 392,
+   "fixed_vs_orig_max_abs": 0.014539436464310995
+  },
+  "X_190_SMD_id_13_Facility_tr_7119_1st_15849": {
+   "dataset": "TSBX_SMD",
+   "windows": 471,
+   "fixed_vs_orig_max_abs": 0.03369468391458441
+  },
+  "X_191_SMD_id_14_Facility_tr_4596_1st_4696": {
+   "dataset": "TSBX_SMD",
+   "windows": 375,
+   "fixed_vs_orig_max_abs": 0.022476123014611687
+  },
+  "X_192_SMD_id_15_Facility_tr_5925_1st_17580": {
+   "dataset": "TSBX_SMD",
+   "windows": 392,
+   "fixed_vs_orig_max_abs": 0.023099282961690046
+  },
+  "X_194_SMD_id_17_Facility_tr_5925_1st_17580": {
+   "dataset": "TSBX_SMD",
+   "windows": 392,
+   "fixed_vs_orig_max_abs": 0.027203018110408317
+  },
+  "X_195_SMD_id_18_Facility_tr_5925_1st_17580": {
+   "dataset": "TSBX_SMD",
+   "windows": 392,
+   "fixed_vs_orig_max_abs": 0.024722259680281147
+  },
+  "X_196_SMD_id_19_Facility_tr_7174_1st_21230": {
+   "dataset": "TSBX_SMD",
+   "windows": 475,
+   "fixed_vs_orig_max_abs": 0.021606180490345933
+  },
+  "X_197_SMD_id_20_Facility_tr_5000_1st_15144": {
+   "dataset": "TSBX_SMD",
+   "windows": 330,
+   "fixed_vs_orig_max_abs": 0.03038154034477558
+  },
+  "X_198_SMD_id_21_Facility_tr_5925_1st_17580": {
+   "dataset": "TSBX_SMD",
+   "windows": 392,
+   "fixed_vs_orig_max_abs": 0.04312185239894553
+  },
+  "X_199_SMD_id_22_Facility_tr_5925_1st_17580": {
+   "dataset": "TSBX_SMD",
+   "windows": 392,
+   "fixed_vs_orig_max_abs": 0.01042195964668971
+  },
+  "X_201_SMD_id_24_Facility_tr_7174_1st_21230": {
+   "dataset": "TSBX_SMD",
+   "windows": 475,
+   "fixed_vs_orig_max_abs": 0.022309890768384716
+  },
+  "X_202_SMD_id_25_Facility_tr_6250_1st_21230": {
+   "dataset": "TSBX_SMD",
+   "windows": 413,
+   "fixed_vs_orig_max_abs": 0.021565843632879
+  },
+  "X_203_SMD_id_26_Facility_tr_7174_1st_21230": {
+   "dataset": "TSBX_SMD",
+   "windows": 475,
+   "fixed_vs_orig_max_abs": 0.02379969522630221
+  },
+  "X_204_SMD_id_27_Facility_tr_5000_1st_15144": {
+   "dataset": "TSBX_SMD",
+   "windows": 330,
+   "fixed_vs_orig_max_abs": 0.02403630852452654
+  },
+  "X_205_SMD_id_28_Facility_tr_5925_1st_17580": {
+   "dataset": "TSBX_SMD",
+   "windows": 392,
+   "fixed_vs_orig_max_abs": 0.025413845872935964
+  },
+  "X_206_SMD_id_29_Facility_tr_6250_1st_21230": {
+   "dataset": "TSBX_SMD",
+   "windows": 413,
+   "fixed_vs_orig_max_abs": 0.022789526886150088
+  },
+  "X_207_SMD_id_30_Facility_tr_7174_1st_21230": {
+   "dataset": "TSBX_SMD",
+   "windows": 475,
+   "fixed_vs_orig_max_abs": 0.025525489384425726
+  },
+  "X_208_SMD_id_31_Facility_tr_5000_1st_15144": {
+   "dataset": "TSBX_SMD",
+   "windows": 330,
+   "fixed_vs_orig_max_abs": 0.02964045804668755
+  },
+  "X_209_SMD_id_32_Facility_tr_5925_1st_17580": {
+   "dataset": "TSBX_SMD",
+   "windows": 392,
+   "fixed_vs_orig_max_abs": 0.02790470528766581
+  },
+  "X_211_SMD_id_34_Facility_tr_5925_1st_17580": {
+   "dataset": "TSBX_SMD",
+   "windows": 392,
+   "fixed_vs_orig_max_abs": 0.033345711885700874
+  },
+  "X_212_SMD_id_35_Facility_tr_5925_1st_17580": {
+   "dataset": "TSBX_SMD",
+   "windows": 392,
+   "fixed_vs_orig_max_abs": 0.023429742809202125
+  },
+  "X_213_SMD_id_36_Facility_tr_5925_1st_17580": {
+   "dataset": "TSBX_SMD",
+   "windows": 392,
+   "fixed_vs_orig_max_abs": 0.03540245828047334
+  },
+  "X_214_SMD_id_37_Facility_tr_5925_1st_17580": {
+   "dataset": "TSBX_SMD",
+   "windows": 392,
+   "fixed_vs_orig_max_abs": 0.014168327606469272
+  },
+  "X_215_SMD_id_38_Facility_tr_5925_1st_17580": {
+   "dataset": "TSBX_SMD",
+   "windows": 392,
+   "fixed_vs_orig_max_abs": 0.037344733427036064
+  },
+  "X_550_SWaT_id_1_Sensor_tr_43700_1st_43800": {
+   "dataset": "TSBX_SWaT",
+   "windows": 6995,
+   "fixed_vs_orig_max_abs": 0.031076785183787925
+  },
+  "X_149_Stock_id_1_Finance_tr_500_1st_7": {
+   "dataset": "TSBX_Stock",
+   "windows": 330,
+   "fixed_vs_orig_max_abs": 0.02441945978933771
+  },
+  "X_151_Stock_id_3_Finance_tr_500_1st_62": {
+   "dataset": "TSBX_Stock",
+   "windows": 163,
+   "fixed_vs_orig_max_abs": 0.016954678900631723
+  },
+  "X_155_Stock_id_7_Finance_tr_500_1st_18": {
+   "dataset": "TSBX_Stock",
+   "windows": 330,
+   "fixed_vs_orig_max_abs": 0.023521981656361435
+  },
+  "X_156_Stock_id_8_Finance_tr_500_1st_24": {
+   "dataset": "TSBX_Stock",
+   "windows": 163,
+   "fixed_vs_orig_max_abs": 0.019599265974656582
+  },
+  "X_160_Stock_id_12_Finance_tr_500_1st_14": {
+   "dataset": "TSBX_Stock",
+   "windows": 330,
+   "fixed_vs_orig_max_abs": 0.029840630028267034
+  },
+  "X_162_Stock_id_14_Finance_tr_500_1st_4": {
+   "dataset": "TSBX_Stock",
+   "windows": 163,
+   "fixed_vs_orig_max_abs": 0.014436673313683424
+  },
+  "X_165_Stock_id_17_Finance_tr_500_1st_7": {
+   "dataset": "TSBX_Stock",
+   "windows": 330,
+   "fixed_vs_orig_max_abs": 0.017249491024996802
+  },
+  "X_166_Stock_id_18_Finance_tr_500_1st_18": {
+   "dataset": "TSBX_Stock",
+   "windows": 330,
+   "fixed_vs_orig_max_abs": 0.019745687503509537
+  },
+  "X_257_TAO_id_1_Environment_tr_500_1st_3": {
+   "dataset": "TSBX_TAO",
+   "windows": 163,
+   "fixed_vs_orig_max_abs": 0.0148796294120052
+  },
+  "X_258_TAO_id_2_Environment_tr_500_1st_4": {
+   "dataset": "TSBX_TAO",
+   "windows": 163,
+   "fixed_vs_orig_max_abs": 0.017793915041079772
+  },
+  "X_304_UCR_id_2_Medical_tr_2499_1st_7000": {
+   "dataset": "TSBX_UCR",
+   "windows": 163,
+   "fixed_vs_orig_max_abs": 0.01346694440367359
+  },
+  "X_307_UCR_id_5_Facility_tr_29895_1st_39240": {
+   "dataset": "TSBX_UCR",
+   "windows": 1990,
+   "fixed_vs_orig_max_abs": 0.015543509409392448
+  },
+  "X_309_UCR_id_7_Medical_tr_3000_1st_5948": {
+   "dataset": "TSBX_UCR",
+   "windows": 197,
+   "fixed_vs_orig_max_abs": 0.016351359738112997
+  },
+  "X_310_UCR_id_8_HumanActivity_tr_2631_1st_8285": {
+   "dataset": "TSBX_UCR",
+   "windows": 172,
+   "fixed_vs_orig_max_abs": 0.022224115351870924
+  },
+  "X_311_UCR_id_9_HumanActivity_tr_16000_1st_38400": {
+   "dataset": "TSBX_UCR",
+   "windows": 1063,
+   "fixed_vs_orig_max_abs": 0.03118831813098713
+  },
+  "X_313_UCR_id_11_Sensor_tr_2827_1st_4711": {
+   "dataset": "TSBX_UCR",
+   "windows": 185,
+   "fixed_vs_orig_max_abs": 0.01317151849040582
+  },
+  "X_315_UCR_id_13_HumanActivity_tr_16000_1st_33070": {
+   "dataset": "TSBX_UCR",
+   "windows": 1063,
+   "fixed_vs_orig_max_abs": 0.03260536322361704
+  },
+  "X_316_UCR_id_14_Sensor_tr_2833_1st_5988": {
+   "dataset": "TSBX_UCR",
+   "windows": 185,
+   "fixed_vs_orig_max_abs": 0.015848276748929968
+  },
+  "X_319_UCR_id_17_Environment_tr_6166_1st_19280": {
+   "dataset": "TSBX_UCR",
+   "windows": 408,
+   "fixed_vs_orig_max_abs": 0.02757793571336277
+  },
+  "X_326_UCR_id_24_Medical_tr_1875_1st_4187": {
+   "dataset": "TSBX_UCR",
+   "windows": 122,
+   "fixed_vs_orig_max_abs": 0.02793713380032531
+  },
+  "X_331_UCR_id_29_Facility_tr_50000_1st_837400": {
+   "dataset": "TSBX_UCR",
+   "windows": 14997,
+   "fixed_vs_orig_max_abs": 0.04620123305736831
+  },
+  "X_332_UCR_id_30_Facility_tr_13750_1st_52600": {
+   "dataset": "TSBX_UCR",
+   "windows": 913,
+   "fixed_vs_orig_max_abs": 0.029564233181967853
+  },
+  "X_334_UCR_id_32_HumanActivity_tr_1671_1st_2764": {
+   "dataset": "TSBX_UCR",
+   "windows": 108,
+   "fixed_vs_orig_max_abs": 0.016313683151004246
+  },
+  "X_339_UCR_id_37_Sensor_tr_2750_1st_5400": {
+   "dataset": "TSBX_UCR",
+   "windows": 180,
+   "fixed_vs_orig_max_abs": 0.011807441698160656
+  },
+  "X_341_UCR_id_39_HumanActivity_tr_48812_1st_128430": {
+   "dataset": "TSBX_UCR",
+   "windows": 3251,
+   "fixed_vs_orig_max_abs": 0.025773933443097377
+  },
+  "X_344_UCR_id_42_Sensor_tr_2851_1st_5365": {
+   "dataset": "TSBX_UCR",
+   "windows": 187,
+   "fixed_vs_orig_max_abs": 0.01320602869928629
+  },
+  "X_346_UCR_id_44_Medical_tr_7456_1st_17390": {
+   "dataset": "TSBX_UCR",
+   "windows": 494,
+   "fixed_vs_orig_max_abs": 0.0075523574910339245
+  },
+  "X_349_UCR_id_47_Facility_tr_29954_1st_74900": {
+   "dataset": "TSBX_UCR",
+   "windows": 1993,
+   "fixed_vs_orig_max_abs": 0.016067737015408298
+  },
+  "X_355_UCR_id_53_HumanActivity_tr_48750_1st_143411": {
+   "dataset": "TSBX_UCR",
+   "windows": 3247,
+   "fixed_vs_orig_max_abs": 0.025438317849176495
+  },
+  "X_358_UCR_id_56_Facility_tr_10500_1st_29080": {
+   "dataset": "TSBX_UCR",
+   "windows": 697,
+   "fixed_vs_orig_max_abs": 0.021189984921585747
+  },
+  "X_361_UCR_id_59_Medical_tr_3000_1st_7175": {
+   "dataset": "TSBX_UCR",
+   "windows": 197,
+   "fixed_vs_orig_max_abs": 0.016559477987166893
+  },
+  "X_364_UCR_id_62_Sensor_tr_2833_1st_5988": {
+   "dataset": "TSBX_UCR",
+   "windows": 185,
+   "fixed_vs_orig_max_abs": 0.011449792659613267
+  },
+  "X_369_UCR_id_67_Sensor_tr_2750_1st_5400": {
+   "dataset": "TSBX_UCR",
+   "windows": 180,
+   "fixed_vs_orig_max_abs": 0.010325947374164562
+  },
+  "X_371_UCR_id_69_Medical_tr_1853_1st_6200": {
+   "dataset": "TSBX_UCR",
+   "windows": 120,
+   "fixed_vs_orig_max_abs": 0.020369188461690516
+  },
+  "X_373_UCR_id_71_Sensor_tr_2827_1st_5988": {
+   "dataset": "TSBX_UCR",
+   "windows": 185,
+   "fixed_vs_orig_max_abs": 0.009904107336657114
+  },
+  "X_381_UCR_id_79_HumanActivity_tr_16000_1st_31200": {
+   "dataset": "TSBX_UCR",
+   "windows": 1063,
+   "fixed_vs_orig_max_abs": 0.02264952845445481
+  },
+  "X_382_UCR_id_80_Medical_tr_7500_1st_11800": {
+   "dataset": "TSBX_UCR",
+   "windows": 497,
+   "fixed_vs_orig_max_abs": 0.01777686389705803
+  },
+  "X_385_UCR_id_83_Environment_tr_2046_1st_6006": {
+   "dataset": "TSBX_UCR",
+   "windows": 133,
+   "fixed_vs_orig_max_abs": 0.01127313650695004
+  },
+  "X_387_UCR_id_85_Environment_tr_2046_1st_5549": {
+   "dataset": "TSBX_UCR",
+   "windows": 133,
+   "fixed_vs_orig_max_abs": 0.01813569516299446
+  },
+  "X_391_UCR_id_89_Medical_tr_1875_1st_5759": {
+   "dataset": "TSBX_UCR",
+   "windows": 122,
+   "fixed_vs_orig_max_abs": 0.02183445571656102
+  },
+  "X_393_UCR_id_91_Environment_tr_2046_1st_4852": {
+   "dataset": "TSBX_UCR",
+   "windows": 133,
+   "fixed_vs_orig_max_abs": 0.011775545658835027
+  },
+  "X_396_UCR_id_94_Medical_tr_1875_1st_5607": {
+   "dataset": "TSBX_UCR",
+   "windows": 122,
+   "fixed_vs_orig_max_abs": 0.01875307975072303
+  },
+  "X_400_UCR_id_98_Environment_tr_2046_1st_5391": {
+   "dataset": "TSBX_UCR",
+   "windows": 133,
+   "fixed_vs_orig_max_abs": 0.01169772980371056
+  },
+  "X_401_UCR_id_99_HumanActivity_tr_1671_1st_5920": {
+   "dataset": "TSBX_UCR",
+   "windows": 108,
+   "fixed_vs_orig_max_abs": 0.012253976884333329
+  },
+  "X_405_UCR_id_103_Sensor_tr_2827_1st_5988": {
+   "dataset": "TSBX_UCR",
+   "windows": 185,
+   "fixed_vs_orig_max_abs": 0.013213235043399538
+  },
+  "X_406_UCR_id_104_Facility_tr_20000_1st_67950": {
+   "dataset": "TSBX_UCR",
+   "windows": 1330,
+   "fixed_vs_orig_max_abs": 0.034590756122759275
+  },
+  "X_411_UCR_id_109_Environment_tr_2046_1st_4852": {
+   "dataset": "TSBX_UCR",
+   "windows": 133,
+   "fixed_vs_orig_max_abs": 0.012757787752872243
+  },
+  "X_415_UCR_id_113_Medical_tr_3000_1st_8612": {
+   "dataset": "TSBX_UCR",
+   "windows": 197,
+   "fixed_vs_orig_max_abs": 0.019101647382734746
+  },
+  "X_417_UCR_id_115_Sensor_tr_2750_1st_5400": {
+   "dataset": "TSBX_UCR",
+   "windows": 180,
+   "fixed_vs_orig_max_abs": 0.009197621198276634
+  },
+  "X_419_UCR_id_117_Facility_tr_3000_1st_6168": {
+   "dataset": "TSBX_UCR",
+   "windows": 197,
+   "fixed_vs_orig_max_abs": 0.021587579821190236
+  },
+  "X_420_UCR_id_118_Facility_tr_13750_1st_52600": {
+   "dataset": "TSBX_UCR",
+   "windows": 913,
+   "fixed_vs_orig_max_abs": 0.026124467188104863
+  },
+  "X_421_UCR_id_119_HumanActivity_tr_48750_1st_130700": {
+   "dataset": "TSBX_UCR",
+   "windows": 3247,
+   "fixed_vs_orig_max_abs": 0.026433532072920915
+  },
+  "X_426_UCR_id_124_Sensor_tr_2827_1st_4711": {
+   "dataset": "TSBX_UCR",
+   "windows": 185,
+   "fixed_vs_orig_max_abs": 0.012446839693654316
+  },
+  "X_430_UCR_id_128_HumanActivity_tr_12500_1st_46500": {
+   "dataset": "TSBX_UCR",
+   "windows": 830,
+   "fixed_vs_orig_max_abs": 0.018476903402610143
+  },
+  "X_432_UCR_id_130_Facility_tr_23000_1st_26970": {
+   "dataset": "TSBX_UCR",
+   "windows": 1530,
+   "fixed_vs_orig_max_abs": 0.03662885008573456
+  },
+  "X_436_UCR_id_134_Medical_tr_1875_1st_4526": {
+   "dataset": "TSBX_UCR",
+   "windows": 122,
+   "fixed_vs_orig_max_abs": 0.018652266550958668
+  },
+  "X_437_UCR_id_135_Medical_tr_2499_1st_8000": {
+   "dataset": "TSBX_UCR",
+   "windows": 163,
+   "fixed_vs_orig_max_abs": 0.007626712943283098
+  },
+  "X_439_UCR_id_137_HumanActivity_tr_48750_1st_110800": {
+   "dataset": "TSBX_UCR",
+   "windows": 3247,
+   "fixed_vs_orig_max_abs": 0.028770388299029143
+  },
+  "X_445_UCR_id_143_Environment_tr_6166_1st_19280": {
+   "dataset": "TSBX_UCR",
+   "windows": 408,
+   "fixed_vs_orig_max_abs": 0.027323808194720925
+  },
+  "X_449_UCR_id_147_Sensor_tr_2847_1st_9330": {
+   "dataset": "TSBX_UCR",
+   "windows": 186,
+   "fixed_vs_orig_max_abs": 0.013923228561769085
+  },
+  "X_452_UCR_id_150_Facility_tr_10000_1st_35774": {
+   "dataset": "TSBX_UCR",
+   "windows": 663,
+   "fixed_vs_orig_max_abs": 0.010136769831964633
+  },
+  "X_459_UCR_id_157_HumanActivity_tr_50000_1st_110260": {
+   "dataset": "TSBX_UCR",
+   "windows": 3330,
+   "fixed_vs_orig_max_abs": 0.03467088391765802
+  },
+  "X_463_UCR_id_161_Environment_tr_2046_1st_6006": {
+   "dataset": "TSBX_UCR",
+   "windows": 133,
+   "fixed_vs_orig_max_abs": 0.01184896928753943
+  },
+  "X_467_UCR_id_165_Environment_tr_6166_1st_19280": {
+   "dataset": "TSBX_UCR",
+   "windows": 408,
+   "fixed_vs_orig_max_abs": 0.01865258675340202
+  },
+  "X_471_UCR_id_169_Facility_tr_10000_1st_35774": {
+   "dataset": "TSBX_UCR",
+   "windows": 663,
+   "fixed_vs_orig_max_abs": 0.011469012000636734
+  },
+  "X_473_UCR_id_171_HumanActivity_tr_2617_1st_7290": {
+   "dataset": "TSBX_UCR",
+   "windows": 171,
+   "fixed_vs_orig_max_abs": 0.0223259779565059
+  },
+  "X_474_UCR_id_172_Environment_tr_2046_1st_6520": {
+   "dataset": "TSBX_UCR",
+   "windows": 133,
+   "fixed_vs_orig_max_abs": 0.011950253675331979
+  },
+  "X_493_UCR_id_191_Sensor_tr_2847_1st_9330": {
+   "dataset": "TSBX_UCR",
+   "windows": 186,
+   "fixed_vs_orig_max_abs": 0.01649624399154216
+  },
+  "X_494_UCR_id_192_Facility_tr_22500_1st_72150": {
+   "dataset": "TSBX_UCR",
+   "windows": 1497,
+   "fixed_vs_orig_max_abs": 0.030413633016006858
+  },
+  "X_495_UCR_id_193_Environment_tr_2046_1st_6520": {
+   "dataset": "TSBX_UCR",
+   "windows": 133,
+   "fixed_vs_orig_max_abs": 0.012047180622263051
+  },
+  "X_496_UCR_id_194_Environment_tr_2046_1st_5391": {
+   "dataset": "TSBX_UCR",
+   "windows": 133,
+   "fixed_vs_orig_max_abs": 0.014433925827944227
+  },
+  "X_499_UCR_id_197_Environment_tr_2046_1st_5703": {
+   "dataset": "TSBX_UCR",
+   "windows": 133,
+   "fixed_vs_orig_max_abs": 0.012148508517765715
+  },
+  "X_500_UCR_id_198_Facility_tr_7482_1st_23357": {
+   "dataset": "TSBX_UCR",
+   "windows": 495,
+   "fixed_vs_orig_max_abs": 0.013109351715677148
+  },
+  "X_504_UCR_id_202_Environment_tr_2046_1st_5549": {
+   "dataset": "TSBX_UCR",
+   "windows": 133,
+   "fixed_vs_orig_max_abs": 0.022237911643343572
+  },
+  "X_506_UCR_id_204_Environment_tr_2046_1st_5549": {
+   "dataset": "TSBX_UCR",
+   "windows": 133,
+   "fixed_vs_orig_max_abs": 0.013056318902174402
+  },
+  "X_516_UCR_id_214_HumanActivity_tr_2108_1st_4702": {
+   "dataset": "TSBX_UCR",
+   "windows": 137,
+   "fixed_vs_orig_max_abs": 0.02165038774419753
+  },
+  "X_517_UCR_id_215_Facility_tr_7482_1st_24005": {
+   "dataset": "TSBX_UCR",
+   "windows": 495,
+   "fixed_vs_orig_max_abs": 0.013098042795460299
+  },
+  "X_525_UCR_id_223_Facility_tr_50000_1st_250720": {
+   "dataset": "TSBX_UCR",
+   "windows": 4993,
+   "fixed_vs_orig_max_abs": 0.02414257493913173
+  },
+  "X_526_UCR_id_224_Sensor_tr_2827_1st_4711": {
+   "dataset": "TSBX_UCR",
+   "windows": 185,
+   "fixed_vs_orig_max_abs": 0.012082056570680802
+  },
+  "X_530_UCR_id_228_HumanActivity_tr_16250_1st_38500": {
+   "dataset": "TSBX_UCR",
+   "windows": 1080,
+   "fixed_vs_orig_max_abs": 0.02196897062472502
+  },
+  "X_032_WSD_id_4_WebService_tr_4559_1st_11822": {
+   "dataset": "TSBX_WSD",
+   "windows": 175,
+   "fixed_vs_orig_max_abs": 0.020554387667880578
+  },
+  "X_039_WSD_id_11_WebService_tr_1746_1st_1846": {
+   "dataset": "TSBX_WSD",
+   "windows": 300,
+   "fixed_vs_orig_max_abs": 0.03488163665926895
+  },
+  "X_040_WSD_id_12_WebService_tr_4559_1st_9714": {
+   "dataset": "TSBX_WSD",
+   "windows": 300,
+   "fixed_vs_orig_max_abs": 0.01903938278943368
+  },
+  "X_043_WSD_id_15_WebService_tr_4521_1st_6828": {
+   "dataset": "TSBX_WSD",
+   "windows": 298,
+   "fixed_vs_orig_max_abs": 0.024769664667937313
+  },
+  "X_049_WSD_id_21_WebService_tr_4297_1st_7097": {
+   "dataset": "TSBX_WSD",
+   "windows": 283,
+   "fixed_vs_orig_max_abs": 0.023190170135015592
+  },
+  "X_054_WSD_id_26_WebService_tr_2409_1st_2509": {
+   "dataset": "TSBX_WSD",
+   "windows": 303,
+   "fixed_vs_orig_max_abs": 0.021496403146363544
+  },
+  "X_058_WSD_id_30_WebService_tr_1136_1st_1236": {
+   "dataset": "TSBX_WSD",
+   "windows": 300,
+   "fixed_vs_orig_max_abs": 0.022437029604111466
+  },
+  "X_060_WSD_id_32_WebService_tr_4576_1st_4766": {
+   "dataset": "TSBX_WSD",
+   "windows": 302,
+   "fixed_vs_orig_max_abs": 0.031699941492806735
+  },
+  "X_068_WSD_id_40_WebService_tr_4549_1st_13322": {
+   "dataset": "TSBX_WSD",
+   "windows": 300,
+   "fixed_vs_orig_max_abs": 0.01557539219792052
+  },
+  "X_074_WSD_id_46_WebService_tr_990_1st_1090": {
+   "dataset": "TSBX_WSD",
+   "windows": 300,
+   "fixed_vs_orig_max_abs": 0.04810815348852819
+  },
+  "X_089_WSD_id_61_WebService_tr_1010_1st_1110": {
+   "dataset": "TSBX_WSD",
+   "windows": 287,
+   "fixed_vs_orig_max_abs": 0.037757514785745516
+  },
+  "X_094_WSD_id_66_WebService_tr_3309_1st_3914": {
+   "dataset": "TSBX_WSD",
+   "windows": 217,
+   "fixed_vs_orig_max_abs": 0.02459464039878749
+  },
+  "X_099_WSD_id_71_WebService_tr_4559_1st_14411": {
+   "dataset": "TSBX_WSD",
+   "windows": 300,
+   "fixed_vs_orig_max_abs": 0.016860967760185044
+  },
+  "X_106_WSD_id_78_WebService_tr_3363_1st_3463": {
+   "dataset": "TSBX_WSD",
+   "windows": 300,
+   "fixed_vs_orig_max_abs": 0.019823917883093747
+  },
+  "X_113_WSD_id_85_WebService_tr_500_1st_335": {
+   "dataset": "TSBX_WSD",
+   "windows": 301,
+   "fixed_vs_orig_max_abs": 0.03005027419610351
+  },
+  "X_117_WSD_id_89_WebService_tr_3251_1st_3351": {
+   "dataset": "TSBX_WSD",
+   "windows": 269,
+   "fixed_vs_orig_max_abs": 0.016261185058091362
+  },
+  "X_125_WSD_id_97_WebService_tr_2217_1st_2317": {
+   "dataset": "TSBX_WSD",
+   "windows": 301,
+   "fixed_vs_orig_max_abs": 0.02683193937856833
+  },
+  "X_130_WSD_id_102_WebService_tr_2362_1st_2462": {
+   "dataset": "TSBX_WSD",
+   "windows": 300,
+   "fixed_vs_orig_max_abs": 0.025085257498370928
+  },
+  "X_137_WSD_id_109_WebService_tr_4559_1st_14404": {
+   "dataset": "TSBX_WSD",
+   "windows": 300,
+   "fixed_vs_orig_max_abs": 0.019450829703896153
+  },
+  "X_139_WSD_id_111_WebService_tr_1701_1st_1801": {
+   "dataset": "TSBX_WSD",
+   "windows": 303,
+   "fixed_vs_orig_max_abs": 0.030150315171472014
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "group": "P",
+ "model": "TIMESFM",
+ "context": 96,
+ "n_done": 247,
+ "not_run": [],
+ "wall_s": 924.0,
+ "cap_s": 21600.0,
+ "torch": "2.13.0+cu130"
+}

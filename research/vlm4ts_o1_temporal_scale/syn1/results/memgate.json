@@ -1,0 +1,13 @@
+{
+ "pass": true,
+ "series": {
+  "A3Benchmark-TS2": {
+   "clip_vs_saved_FIXED": 0.0,
+   "mem_self_vs_default": 0.0
+  },
+  "A3Benchmark-TS4": {
+   "clip_vs_saved_FIXED": 0.0,
+   "mem_self_vs_default": 0.0
+  }
+ }
+}
