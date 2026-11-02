@@ -1,5 +1,17 @@
 # MM：ViT4TS Stage 1 memory matching（ad-hoc 探索，2026-10-31）
 
+## 目前判定／修正索引（2026-11-02；回應 PR #51 Reviewer 修正任務 comment 6580939919）
+- **勘誤與限縮全文：** [`P51_REVIEW_CORRECTIONS.md`](P51_REVIEW_CORRECTIONS.md)。只讀，0 encode、0 label access；下方原文保留不改。
+- **封存判定不變：**
+  - UCR：`MEMORY_GAIN_CONFIRMED`（+0.2901，97.5% CI [+0.2177, +0.3650]），屬於 `SEQUENCE_DISJOINT_WITHIN_FAMILY_VALIDATION`，**不是** source-disjoint（82 條＝82 個內容群集）。
+  - WSD：`INCONCLUSIVE`。
+- **下方舊段落被限縮的說法：**
+  1. 「增益來自 median → kNN」改為：原型壓縮（+0.1235）與距離聚合 median→k3（+0.1650）兩軸都有貢獻，時間排除約為 0（+0.0016）。
+  2. 「勝過 TSB-AD MP」只在 95% 次要指標上成立（97.5% CI 含 0），而且 Facility domain 是反向（−0.0695）。
+  3. P1 的「每窗口獨立 min-max」是事實錯誤：上游是對整條序列 detrend + Min-Max，Y 軸固定 (0, 1)。
+  4. 「GPU 峰值 29.2 GB」應為 29,187.7 MiB。
+- **Reviewer gate：** `UCR_MEMORY_GAIN_PROTOCOL_PASS / CLAIM_SCOPE_REVISION_REQUIRED / MM4_NOT_AUTHORIZED`。PR 維持 Draft。
+
 ## 現況（2026-11-02；P0→P3 完成，Draft PR #51）
 - **P0**（[結果](p0_holdout_audit/P0_RESULT.md)）：`P0_ELIGIBLE_LIST_FROZEN`。合格 UCR 83／WSD 79；UCR 非 eval 候選中有 58 條與已讀序列重疊，Tuning 集 11 條排除。
 - **P1**（[結果](p1_masking_design/P1_RESULT.md)，合成）：

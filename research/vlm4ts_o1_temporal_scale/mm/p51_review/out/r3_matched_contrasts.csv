@@ -1,0 +1,19 @@
+family,contrast,a,b,mean,ci95,ci975,n,n_clusters,better,worse
+UCR,"A0 M0 -> AP_med_self (median prototype incl. i -> individual refs, median of per-window distance, j!=i)",AP_med_self,M0,0.1235,"[0.0809, 0.17]","[0.0746, 0.1773]",82,82,62,15
+UCR,A1 AP_med_self -> AP_k3_self (aggregation median -> 3rd smallest),AP_k3_self,AP_med_self,0.165,"[0.1196, 0.2139]","[0.1145, 0.2215]",82,82,69,11
+UCR,A1 AP_med_self -> AP_k1_self (aggregation median -> min),AP_k1_self,AP_med_self,0.1207,"[0.0656, 0.1772]","[0.0592, 0.1861]",82,82,60,22
+UCR,A1 AP_k3_self -> AP_k1_self,AP_k1_self,AP_k3_self,-0.0443,"[-0.0728, -0.0174]","[-0.0769, -0.0142]",82,82,35,46
+UCR,B AP_med_self -> AP_med_ovl (temporal exclusion),AP_med_ovl,AP_med_self,-0.0002,"[-0.0007, 0.0004]","[-0.0008, 0.0004]",82,82,31,32
+UCR,B AP_k3_self -> AP_k3_ovl (temporal exclusion) [=S1],AP_k3_ovl,AP_k3_self,0.0016,"[-0.0087, 0.0124]","[-0.0101, 0.014]",82,82,36,35
+UCR,B AP_k1_self -> AP_k1_ovl (temporal exclusion),AP_k1_ovl,AP_k1_self,0.0786,"[0.047, 0.1125]","[0.0424, 0.1172]",82,82,54,27
+UCR,S2 AP_k3_ovl -> AP_k1_ovl,AP_k1_ovl,AP_k3_ovl,0.0328,"[0.0206, 0.047]","[0.0192, 0.0494]",82,82,60,10
+UCR,total AP_k3_ovl - M0 [=primary],AP_k3_ovl,M0,0.2901,"[0.2262, 0.3557]","[0.2177, 0.365]",82,82,73,6
+WSD,"A0 M0 -> AP_med_self (median prototype incl. i -> individual refs, median of per-window distance, j!=i)",AP_med_self,M0,0.0363,"[0.0162, 0.0596]","[0.0139, 0.0634]",79,79,48,24
+WSD,A1 AP_med_self -> AP_k3_self (aggregation median -> 3rd smallest),AP_k3_self,AP_med_self,-0.0604,"[-0.1113, -0.0097]","[-0.1191, -0.0021]",79,79,26,49
+WSD,A1 AP_med_self -> AP_k1_self (aggregation median -> min),AP_k1_self,AP_med_self,-0.1586,"[-0.2058, -0.1115]","[-0.2129, -0.1042]",79,79,16,62
+WSD,A1 AP_k3_self -> AP_k1_self,AP_k1_self,AP_k3_self,-0.0982,"[-0.1218, -0.0747]","[-0.1257, -0.071]",79,79,11,65
+WSD,B AP_med_self -> AP_med_ovl (temporal exclusion),AP_med_ovl,AP_med_self,-0.0007,"[-0.0013, -0.0001]","[-0.0014, -0.0]",79,79,12,28
+WSD,B AP_k3_self -> AP_k3_ovl (temporal exclusion) [=S1],AP_k3_ovl,AP_k3_self,0.0443,"[0.027, 0.0643]","[0.0249, 0.067]",79,79,57,15
+WSD,B AP_k1_self -> AP_k1_ovl (temporal exclusion),AP_k1_ovl,AP_k1_self,0.0968,"[0.0659, 0.1299]","[0.0618, 0.1346]",79,79,61,16
+WSD,S2 AP_k3_ovl -> AP_k1_ovl,AP_k1_ovl,AP_k3_ovl,-0.0457,"[-0.067, -0.0273]","[-0.0702, -0.0253]",79,79,17,51
+WSD,total AP_k3_ovl - M0 [=primary],AP_k3_ovl,M0,0.0203,"[-0.0258, 0.068]","[-0.0323, 0.0757]",79,79,36,39

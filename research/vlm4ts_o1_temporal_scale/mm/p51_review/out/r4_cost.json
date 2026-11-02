@@ -1,0 +1,19 @@
+{
+ "n_series": 161,
+ "encodes": 82297,
+ "encode_s_sum": 466.7,
+ "arms_s_sum": 4870.7,
+ "peak_gpu_MiB": 29187.7,
+ "peak_series_windows": 3330,
+ "baselines_wall_s_pool16": 140.8,
+ "baselines_cpu_s_sum": {
+  "DIFF": 0.0,
+  "MP": 1270.3,
+  "POLY": 37.4
+ },
+ "baselines_failed": {
+  "DIFF": [],
+  "MP": [],
+  "POLY": []
+ }
+}
