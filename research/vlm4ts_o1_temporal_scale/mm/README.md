@@ -55,6 +55,8 @@ Owner 決定（2026-10-31）：VLM 固定為 Delete-only 的誤報移除器，�
 | MM-R | PR #50 審查後的 CPU-only 核對 | — | [mmr/MMR_RECONCILIATION.md](mmr/MMR_RECONCILIATION.md)、[提案 v2](mmr/MM_NEXT_PROPOSAL_v2.md) |
 | MM-D | cardinality-matched 隨機排除診斷（A3+NABDEV+NABU 145 條，重新 encode 6,917 次） | [mmd/mmd_predictions.md](mmd/mmd_predictions.md) | [mmd/MMD_RESULT.md](mmd/MMD_RESULT.md) |
 | RX_far | 乾淨的隨機排除對照：保留重疊窗口，只排除遠窗口（145 條，0 encode） | [rxf/rxf_predictions.md](rxf/rxf_predictions.md) | [rxf/RXF_RESULT.md](rxf/RXF_RESULT.md) |
+| P0 | UCR／WSD 非 eval 序列的資格與來源稽核（不讀標籤，CPU） | [p0_holdout_audit/P0_PROTOCOL.md](p0_holdout_audit/P0_PROTOCOL.md) | [p0_holdout_audit/P0_RESULT.md](p0_holdout_audit/P0_RESULT.md) |
+| P1 | 重複異常 masking 與長事件自我遮蔽的合成否證（只有設計，未執行） | [p1_masking_design/P1_DESIGN.md](p1_masking_design/P1_DESIGN.md) | — |
 
 ## MM-2 當時的結論（歷史紀錄；「唯一」與「勝過 POLY」已由 MM-R 更正）
 - **點異常（A3/A4）：memory 改動沒有任何效果。** 所有 arm 的 |dM2| ≤ 0.004；原始數值基線的 M1 仍高約 0.42–0.44。
