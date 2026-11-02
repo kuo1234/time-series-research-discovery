@@ -1,0 +1,15 @@
+{
+ "LOCAL_Q4": {
+  "series_alpha_variant_rows": 144,
+  "series_alpha_variant_equal": true,
+  "aggregate_rows": 60,
+  "aggregate_counts_F1_equal": true
+ },
+ "NIM": {
+  "series_alpha_variant_rows": 144,
+  "series_alpha_variant_equal": true,
+  "aggregate_rows": 60,
+  "aggregate_counts_F1_equal": true
+ },
+ "ATTRIBUTION_PREFLIGHT": "PASS"
+}
