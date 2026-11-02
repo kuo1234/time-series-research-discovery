@@ -1,0 +1,813 @@
+{
+ "n_series": 161,
+ "encodes": 82297,
+ "cap": 82297,
+ "excluded": [],
+ "series": [
+  {
+   "dataset": "HOLD_UCR_c0",
+   "series": "UCR_03eaa66eace4",
+   "windows": 498
+  },
+  {
+   "dataset": "HOLD_UCR_c1",
+   "series": "UCR_0477f05c24e9",
+   "windows": 980
+  },
+  {
+   "dataset": "HOLD_UCR_c2",
+   "series": "UCR_053490065631",
+   "windows": 495
+  },
+  {
+   "dataset": "HOLD_UCR_c3",
+   "series": "UCR_093e9f3d8fea",
+   "windows": 119
+  },
+  {
+   "dataset": "HOLD_UCR_c4",
+   "series": "UCR_0b11a211c3f8",
+   "windows": 1080
+  },
+  {
+   "dataset": "HOLD_UCR_c5",
+   "series": "UCR_0d52efb6b0ef",
+   "windows": 3003
+  },
+  {
+   "dataset": "HOLD_UCR_c6",
+   "series": "UCR_0ec2e620896f",
+   "windows": 122
+  },
+  {
+   "dataset": "HOLD_UCR_c7",
+   "series": "UCR_0f0c14a177da",
+   "windows": 122
+  },
+  {
+   "dataset": "HOLD_UCR_c0",
+   "series": "UCR_1ba5ee19471e",
+   "windows": 2130
+  },
+  {
+   "dataset": "HOLD_UCR_c1",
+   "series": "UCR_1bf7eacc8096",
+   "windows": 197
+  },
+  {
+   "dataset": "HOLD_UCR_c2",
+   "series": "UCR_1c8c5cc6c492",
+   "windows": 497
+  },
+  {
+   "dataset": "HOLD_UCR_c3",
+   "series": "UCR_1da2fb8a140b",
+   "windows": 638
+  },
+  {
+   "dataset": "HOLD_UCR_c4",
+   "series": "UCR_1fbbd08ab8ee",
+   "windows": 496
+  },
+  {
+   "dataset": "HOLD_UCR_c5",
+   "series": "UCR_25cb9697378d",
+   "windows": 913
+  },
+  {
+   "dataset": "HOLD_UCR_c6",
+   "series": "UCR_2b0d82625cc4",
+   "windows": 1326
+  },
+  {
+   "dataset": "HOLD_UCR_c7",
+   "series": "UCR_2ccf88fc05c0",
+   "windows": 2143
+  },
+  {
+   "dataset": "HOLD_UCR_c0",
+   "series": "UCR_3461fd65ec23",
+   "windows": 122
+  },
+  {
+   "dataset": "HOLD_UCR_c1",
+   "series": "UCR_35135a371f9a",
+   "windows": 830
+  },
+  {
+   "dataset": "HOLD_UCR_c2",
+   "series": "UCR_360c4568c261",
+   "windows": 497
+  },
+  {
+   "dataset": "HOLD_UCR_c3",
+   "series": "UCR_3ac68cb51774",
+   "windows": 497
+  },
+  {
+   "dataset": "HOLD_UCR_c4",
+   "series": "UCR_41ef77a9a2f3",
+   "windows": 122
+  },
+  {
+   "dataset": "HOLD_UCR_c5",
+   "series": "UCR_55ed6cab0e05",
+   "windows": 1497
+  },
+  {
+   "dataset": "HOLD_UCR_c6",
+   "series": "UCR_5b6455e616de",
+   "windows": 678
+  },
+  {
+   "dataset": "HOLD_UCR_c7",
+   "series": "UCR_5bac609e0335",
+   "windows": 636
+  },
+  {
+   "dataset": "HOLD_UCR_c0",
+   "series": "UCR_5c101584bda5",
+   "windows": 3330
+  },
+  {
+   "dataset": "HOLD_UCR_c1",
+   "series": "UCR_5cb894d4483a",
+   "windows": 597
+  },
+  {
+   "dataset": "HOLD_UCR_c2",
+   "series": "UCR_61890874f601",
+   "windows": 497
+  },
+  {
+   "dataset": "HOLD_UCR_c3",
+   "series": "UCR_63afac723fd6",
+   "windows": 1330
+  },
+  {
+   "dataset": "HOLD_UCR_c4",
+   "series": "UCR_65b72fc94980",
+   "windows": 3326
+  },
+  {
+   "dataset": "HOLD_UCR_c5",
+   "series": "UCR_677e61268b9e",
+   "windows": 497
+  },
+  {
+   "dataset": "HOLD_UCR_c6",
+   "series": "UCR_683a5f845a89",
+   "windows": 122
+  },
+  {
+   "dataset": "HOLD_UCR_c7",
+   "series": "UCR_68912d8b0d4e",
+   "windows": 108
+  },
+  {
+   "dataset": "HOLD_UCR_c0",
+   "series": "UCR_69c8f1accda0",
+   "windows": 119
+  },
+  {
+   "dataset": "HOLD_UCR_c1",
+   "series": "UCR_6cd02f664def",
+   "windows": 980
+  },
+  {
+   "dataset": "HOLD_UCR_c2",
+   "series": "UCR_6d5d7643a641",
+   "windows": 497
+  },
+  {
+   "dataset": "HOLD_UCR_c3",
+   "series": "UCR_6ea99cc5d9bc",
+   "windows": 494
+  },
+  {
+   "dataset": "HOLD_UCR_c4",
+   "series": "UCR_77bd7b668687",
+   "windows": 2163
+  },
+  {
+   "dataset": "HOLD_UCR_c5",
+   "series": "UCR_79a4012b4e9b",
+   "windows": 497
+  },
+  {
+   "dataset": "HOLD_UCR_c6",
+   "series": "UCR_79ba5dbcfc73",
+   "windows": 497
+  },
+  {
+   "dataset": "HOLD_UCR_c7",
+   "series": "UCR_7ea298c61acf",
+   "windows": 122
+  },
+  {
+   "dataset": "HOLD_UCR_c0",
+   "series": "UCR_7fa4c5e67eaf",
+   "windows": 1063
+  },
+  {
+   "dataset": "HOLD_UCR_c1",
+   "series": "UCR_832321de731a",
+   "windows": 498
+  },
+  {
+   "dataset": "HOLD_UCR_c2",
+   "series": "UCR_834349a05c27",
+   "windows": 124
+  },
+  {
+   "dataset": "HOLD_UCR_c3",
+   "series": "UCR_8896159d562e",
+   "windows": 163
+  },
+  {
+   "dataset": "HOLD_UCR_c4",
+   "series": "UCR_8a5b357e031c",
+   "windows": 913
+  },
+  {
+   "dataset": "HOLD_UCR_c5",
+   "series": "UCR_90f748519ef8",
+   "windows": 663
+  },
+  {
+   "dataset": "HOLD_UCR_c6",
+   "series": "UCR_91795d4f5a42",
+   "windows": 122
+  },
+  {
+   "dataset": "HOLD_UCR_c7",
+   "series": "UCR_987fead2335d",
+   "windows": 1063
+  },
+  {
+   "dataset": "HOLD_UCR_c0",
+   "series": "UCR_993870115fb5",
+   "windows": 197
+  },
+  {
+   "dataset": "HOLD_UCR_c1",
+   "series": "UCR_9a0897d62560",
+   "windows": 634
+  },
+  {
+   "dataset": "HOLD_UCR_c2",
+   "series": "UCR_a482b4505e7c",
+   "windows": 497
+  },
+  {
+   "dataset": "HOLD_UCR_c3",
+   "series": "UCR_a48febc070bc",
+   "windows": 122
+  },
+  {
+   "dataset": "HOLD_UCR_c4",
+   "series": "UCR_a657c9d9af22",
+   "windows": 932
+  },
+  {
+   "dataset": "HOLD_UCR_c5",
+   "series": "UCR_ace63909200d",
+   "windows": 108
+  },
+  {
+   "dataset": "HOLD_UCR_c6",
+   "series": "UCR_af27075046b7",
+   "windows": 495
+  },
+  {
+   "dataset": "HOLD_UCR_c7",
+   "series": "UCR_b1714fdfe93e",
+   "windows": 638
+  },
+  {
+   "dataset": "HOLD_UCR_c0",
+   "series": "UCR_b1c9afc10f4f",
+   "windows": 124
+  },
+  {
+   "dataset": "HOLD_UCR_c1",
+   "series": "UCR_b62af250ee3b",
+   "windows": 122
+  },
+  {
+   "dataset": "HOLD_UCR_c2",
+   "series": "UCR_bd8933479219",
+   "windows": 686
+  },
+  {
+   "dataset": "HOLD_UCR_c3",
+   "series": "UCR_c41a0ee14abe",
+   "windows": 164
+  },
+  {
+   "dataset": "HOLD_UCR_c4",
+   "series": "UCR_c437ebf88115",
+   "windows": 494
+  },
+  {
+   "dataset": "HOLD_UCR_c5",
+   "series": "UCR_c5734f987564",
+   "windows": 1063
+  },
+  {
+   "dataset": "HOLD_UCR_c6",
+   "series": "UCR_ca86f4885635",
+   "windows": 122
+  },
+  {
+   "dataset": "HOLD_UCR_c7",
+   "series": "UCR_ca8f25fd301c",
+   "windows": 2155
+  },
+  {
+   "dataset": "HOLD_UCR_c0",
+   "series": "UCR_cdd8584d8924",
+   "windows": 124
+  },
+  {
+   "dataset": "HOLD_UCR_c1",
+   "series": "UCR_d451da63166f",
+   "windows": 163
+  },
+  {
+   "dataset": "HOLD_UCR_c2",
+   "series": "UCR_d74593e43474",
+   "windows": 197
+  },
+  {
+   "dataset": "HOLD_UCR_c3",
+   "series": "UCR_d99bccd29fd6",
+   "windows": 497
+  },
+  {
+   "dataset": "HOLD_UCR_c4",
+   "series": "UCR_dd605b69192a",
+   "windows": 163
+  },
+  {
+   "dataset": "HOLD_UCR_c5",
+   "series": "UCR_e4dda9b928e1",
+   "windows": 496
+  },
+  {
+   "dataset": "HOLD_UCR_c6",
+   "series": "UCR_e97748c5ede0",
+   "windows": 997
+  },
+  {
+   "dataset": "HOLD_UCR_c7",
+   "series": "UCR_ecc07e5f1c06",
+   "windows": 123
+  },
+  {
+   "dataset": "HOLD_UCR_c0",
+   "series": "UCR_ee1e5e86b690",
+   "windows": 663
+  },
+  {
+   "dataset": "HOLD_UCR_c1",
+   "series": "UCR_ef064e50e23a",
+   "windows": 497
+  },
+  {
+   "dataset": "HOLD_UCR_c2",
+   "series": "UCR_f1a45860ccbf",
+   "windows": 1330
+  },
+  {
+   "dataset": "HOLD_UCR_c3",
+   "series": "UCR_f433e7b88bf8",
+   "windows": 130
+  },
+  {
+   "dataset": "HOLD_UCR_c4",
+   "series": "UCR_f53e505721b8",
+   "windows": 634
+  },
+  {
+   "dataset": "HOLD_UCR_c5",
+   "series": "UCR_f7b17f023901",
+   "windows": 3330
+  },
+  {
+   "dataset": "HOLD_UCR_c6",
+   "series": "UCR_fa6a7ee98aca",
+   "windows": 980
+  },
+  {
+   "dataset": "HOLD_UCR_c7",
+   "series": "UCR_fada71888906",
+   "windows": 495
+  },
+  {
+   "dataset": "HOLD_UCR_c0",
+   "series": "UCR_fc7324237693",
+   "windows": 495
+  },
+  {
+   "dataset": "HOLD_UCR_c1",
+   "series": "UCR_fdf32a97004d",
+   "windows": 120
+  },
+  {
+   "dataset": "HOLD_WSD_c0",
+   "series": "WSD_04a2f1e79435",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c1",
+   "series": "WSD_0bf54d84c41e",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c2",
+   "series": "WSD_148bb16cce46",
+   "windows": 303
+  },
+  {
+   "dataset": "HOLD_WSD_c3",
+   "series": "WSD_18a0080ad948",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c0",
+   "series": "WSD_19c1a8f1cd11",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c1",
+   "series": "WSD_221e91724e3b",
+   "windows": 301
+  },
+  {
+   "dataset": "HOLD_WSD_c2",
+   "series": "WSD_22f7994b93d7",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c3",
+   "series": "WSD_24f5a45e2e6c",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c0",
+   "series": "WSD_2f085b295f8a",
+   "windows": 303
+  },
+  {
+   "dataset": "HOLD_WSD_c1",
+   "series": "WSD_3005200eb8a7",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c2",
+   "series": "WSD_339143e13703",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c3",
+   "series": "WSD_33f7f943213f",
+   "windows": 302
+  },
+  {
+   "dataset": "HOLD_WSD_c0",
+   "series": "WSD_34006e2c00cb",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c1",
+   "series": "WSD_3dd1c9fc61aa",
+   "windows": 287
+  },
+  {
+   "dataset": "HOLD_WSD_c2",
+   "series": "WSD_3f3b8d53943e",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c3",
+   "series": "WSD_3fecbeef0182",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c0",
+   "series": "WSD_46520458945a",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c1",
+   "series": "WSD_46c01b99e7dd",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c2",
+   "series": "WSD_472e6e6c3489",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c3",
+   "series": "WSD_4b53d4a028fe",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c0",
+   "series": "WSD_5745676a32fd",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c1",
+   "series": "WSD_59c62bd77549",
+   "windows": 311
+  },
+  {
+   "dataset": "HOLD_WSD_c2",
+   "series": "WSD_5a6cddb3a68d",
+   "windows": 259
+  },
+  {
+   "dataset": "HOLD_WSD_c3",
+   "series": "WSD_5a7f9e7a3c8a",
+   "windows": 297
+  },
+  {
+   "dataset": "HOLD_WSD_c0",
+   "series": "WSD_5b700f4f3557",
+   "windows": 298
+  },
+  {
+   "dataset": "HOLD_WSD_c1",
+   "series": "WSD_624eed3cb31e",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c2",
+   "series": "WSD_674064220e07",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c3",
+   "series": "WSD_68da17cbf447",
+   "windows": 298
+  },
+  {
+   "dataset": "HOLD_WSD_c0",
+   "series": "WSD_6c7ffc4e5647",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c1",
+   "series": "WSD_6e1718316155",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c2",
+   "series": "WSD_6e38f8b6fdce",
+   "windows": 217
+  },
+  {
+   "dataset": "HOLD_WSD_c3",
+   "series": "WSD_716ab31aa8c9",
+   "windows": 297
+  },
+  {
+   "dataset": "HOLD_WSD_c0",
+   "series": "WSD_7747dad1af77",
+   "windows": 301
+  },
+  {
+   "dataset": "HOLD_WSD_c1",
+   "series": "WSD_820261687ffc",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c2",
+   "series": "WSD_846b5babf7e9",
+   "windows": 293
+  },
+  {
+   "dataset": "HOLD_WSD_c3",
+   "series": "WSD_898d154832a2",
+   "windows": 283
+  },
+  {
+   "dataset": "HOLD_WSD_c0",
+   "series": "WSD_8e7aa47f72f7",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c1",
+   "series": "WSD_8f2d6c54727e",
+   "windows": 217
+  },
+  {
+   "dataset": "HOLD_WSD_c2",
+   "series": "WSD_8fa85f1c5b50",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c3",
+   "series": "WSD_900a144cdbe7",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c0",
+   "series": "WSD_95186953e7c7",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c1",
+   "series": "WSD_964887f778af",
+   "windows": 292
+  },
+  {
+   "dataset": "HOLD_WSD_c2",
+   "series": "WSD_9822fb668d25",
+   "windows": 251
+  },
+  {
+   "dataset": "HOLD_WSD_c3",
+   "series": "WSD_99e818bc810e",
+   "windows": 216
+  },
+  {
+   "dataset": "HOLD_WSD_c0",
+   "series": "WSD_9c5039a19d0f",
+   "windows": 299
+  },
+  {
+   "dataset": "HOLD_WSD_c1",
+   "series": "WSD_9c94155afc80",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c2",
+   "series": "WSD_9ca78b4b6ef0",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c3",
+   "series": "WSD_a36a05c66c62",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c0",
+   "series": "WSD_a3eb95bd48de",
+   "windows": 302
+  },
+  {
+   "dataset": "HOLD_WSD_c1",
+   "series": "WSD_aebee4c97815",
+   "windows": 302
+  },
+  {
+   "dataset": "HOLD_WSD_c2",
+   "series": "WSD_af4316fc828d",
+   "windows": 258
+  },
+  {
+   "dataset": "HOLD_WSD_c3",
+   "series": "WSD_af6ed7cd8bc9",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c0",
+   "series": "WSD_b047cc3ff1ee",
+   "windows": 255
+  },
+  {
+   "dataset": "HOLD_WSD_c1",
+   "series": "WSD_b68ef4b2bb22",
+   "windows": 247
+  },
+  {
+   "dataset": "HOLD_WSD_c2",
+   "series": "WSD_b83854c942bc",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c3",
+   "series": "WSD_bb3cb98721ef",
+   "windows": 302
+  },
+  {
+   "dataset": "HOLD_WSD_c0",
+   "series": "WSD_bc4dd0bd07df",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c1",
+   "series": "WSD_bf0aa5b1157e",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c2",
+   "series": "WSD_cf1bbf2c65e8",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c3",
+   "series": "WSD_d35eb73ab72e",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c0",
+   "series": "WSD_d37e92d24f1c",
+   "windows": 303
+  },
+  {
+   "dataset": "HOLD_WSD_c1",
+   "series": "WSD_d6df110eb86e",
+   "windows": 299
+  },
+  {
+   "dataset": "HOLD_WSD_c2",
+   "series": "WSD_d84f65a431e1",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c3",
+   "series": "WSD_df538dc7ca9d",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c0",
+   "series": "WSD_e21460fd69fe",
+   "windows": 298
+  },
+  {
+   "dataset": "HOLD_WSD_c1",
+   "series": "WSD_e678b123f551",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c2",
+   "series": "WSD_e82dda81f083",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c3",
+   "series": "WSD_e8df04235f67",
+   "windows": 176
+  },
+  {
+   "dataset": "HOLD_WSD_c0",
+   "series": "WSD_e8edeff9a7b0",
+   "windows": 303
+  },
+  {
+   "dataset": "HOLD_WSD_c1",
+   "series": "WSD_ecb9a2267f58",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c2",
+   "series": "WSD_ed1275fbcbbb",
+   "windows": 301
+  },
+  {
+   "dataset": "HOLD_WSD_c3",
+   "series": "WSD_eed92289f4e9",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c0",
+   "series": "WSD_ef5ced9cb114",
+   "windows": 302
+  },
+  {
+   "dataset": "HOLD_WSD_c1",
+   "series": "WSD_f040896a9962",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c2",
+   "series": "WSD_f0abf18880c8",
+   "windows": 292
+  },
+  {
+   "dataset": "HOLD_WSD_c3",
+   "series": "WSD_f4650cd07704",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c0",
+   "series": "WSD_fa1ae4d5d0ec",
+   "windows": 217
+  },
+  {
+   "dataset": "HOLD_WSD_c1",
+   "series": "WSD_fbd5863e872e",
+   "windows": 300
+  },
+  {
+   "dataset": "HOLD_WSD_c2",
+   "series": "WSD_fc227480fcfb",
+   "windows": 205
+  }
+ ]
+}

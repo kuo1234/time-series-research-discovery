@@ -1,0 +1,5 @@
+SCOPE 161 82297 excluded 0
+/home/p76141495/.claude-science-scratch/.claude-science/jobs/897c643c-e6a4-4bd5-aeb3-d19bf1a105e6/mm_score.py:45: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  x = torch.from_numpy(np.ascontiguousarray(imgs[i:i + BS])).float().to(DEV); _, t = model.encode_image(x); out.append(t)
+GATE True {'A3Benchmark-TS2': 5.647365018679462e-08, 'A3Benchmark-TS4': 8.579968451688513e-08}
+SCORE_DONE 161 encodes 82297 wall 5345.0

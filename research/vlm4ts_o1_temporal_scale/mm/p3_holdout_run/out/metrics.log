@@ -1,0 +1,13 @@
+{
+ "primary_arm": "AP_k3_ovl",
+ "UCR": {
+  "primary": "MEMORY_GAIN_CONFIRMED",
+  "S1": "NOT_DISTINGUISHABLE",
+  "S3": "BEATS"
+ },
+ "WSD": {
+  "primary": "MEMORY_GAIN_INCONCLUSIVE",
+  "S1": "SUPPORTED",
+  "S3": "BEATS"
+ }
+}
