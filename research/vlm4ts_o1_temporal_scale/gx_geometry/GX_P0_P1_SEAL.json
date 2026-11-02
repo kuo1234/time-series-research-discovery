@@ -1,0 +1,54 @@
+{
+  "base_commit": "bbff185a5a1d608f23f5fef0464c48cd4ba84874",
+  "files": {
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/GX_EXPERIMENT_PROTOCOL.md": "b8820dafcaa71c266269fcab667e8c65b7a312f6871095ff81ada674d302fb4d",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/GX_REVIEW.md": "11bee784657994a43187a35d4b3738d65c022b9a7115335cba1561ef5f84a170",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/GX_SOURCE_GEOMETRY_AUDIT.md": "089d710594209406ce8979e21de84ee13c54918ed4660e3df456068d67c7792d",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/README.md": "5fd53f671fe08495a491bd42bc0ecd49a1413c05e3a0f0b8438aa374e72cb0b8",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/__init__.py": "78944e80a8c65338aac4a8276458705055d0dae871a8b25d3ff4f6f93f5d9a55",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/evidence/VALID_SUPPORT_TABLE.md": "8f5d95bf8e5a7ed180f715ca7515ef020fb8c9f8ce2903416881f9a86d41fdde",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/evidence/geometry_evidence.json": "562aabc9ee0ef62cd27c921bde3ae494d35221d60ca9be419ca0c1c479ffb09b",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/evidence/synthetic_gallery.svg": "d29184aa516588b0d95a8fbc05961bc8b5fcf0208a67f565876a7d478e0a5efb",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/evidence/synthetic_windows.json": "1a38d8d2dff80faff6e18e9db14dbab4b1852281abb9aabe3074304962a54133",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/geometry.py": "97d94c7e8b9cf53260861d21c07604fd11cdc8eba23706dc5e9670c0208a3f79",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/make_synthetic_evidence.py": "3ba139567805f82c32db2fc04368629b87f5d1616242103276afb7be237f4c06",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/mapping_dataflow.svg": "b4deae38a4858d1d1e8836ee113267a61e2ed9ef9bb84e5d6544d0171f47d4e4",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/renderer.py": "083d6b56650cdcd4edf79a696e99d08515adb7e7f48a22f7587a82a3b9186762",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/requirements-cpu.lock.txt": "9af521767ffa085f631bb2d094607840aa09c5aa48f3eac656b80f90ee47cbe7",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/requirements-cpu.txt": "688cc1085e34d7364deac266a7cffcc12d37324118f8e52ad7dea21b9b5cce37",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/sources/SOURCE_MANIFEST.json": "6825960fb9305bea403a293def8ef2daa60c712ac3523d7d165306b5b8dc7676",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/sources/upstream_draw_image.py.txt": "7838a40d69a7a5ff5efde70d73f58f8315d0f1798ea105ddc1a474d2d0221432",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/sources/upstream_evaluation_utils.py.txt": "1bc86c8475c303c9232e96d3aaa0812ecd3908f3ddec391ec7caf962044626ae",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/sources/upstream_model_utils.py.txt": "1a71411ce0a9ccfe67fb758161ed6060d4544cb5c62dc892134d80af1f25efc3",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/sources/upstream_preprocess.py.txt": "ea28f2da6a2722de4b4f5841ad959c719177f1b6dba5f9dc5aa80cc66085c6b3",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/sources/upstream_vision_inference_subproc.py.txt": "47c27a6602b4a7fcf2c09dcdd1e2536d75d606b2fd65073d4be0b36247fe3c1a",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/test_geometry.py": "df78a04d6ff423737406ce76711a4e0b32e64fdad71a81cbf761c49fed012405",
+    "research/vlm4ts_o1_temporal_scale/gx_geometry/test_renderer.py": "3c9431dad2cb5568cdd9ae30b98c1d94747bd9accf11d8007403040ca0e7c914"
+  },
+  "grant_or_claim_created": false,
+  "issue": "https://github.com/kuo1234/time-series-research-discovery/issues/35",
+  "model_execution_authorized": false,
+  "model_forwards": 0,
+  "new_image_encodes": 0,
+  "p2_budget_proposal": {
+    "gpu_forward_wall_seconds": 900,
+    "new_image_encodes": 198,
+    "scoring_pair_evaluations": 144
+  },
+  "p2_status": "DRAFT_NOT_EXECUTABLE_DATA_PROVENANCE_UNVERIFIED",
+  "private_data_access_authorized": false,
+  "protected_git_trees": {
+    "research/vlm4ts_o1_temporal_scale/g1": "20ab71d1e97ba12d9a15754cd8d672712cbe7297",
+    "research/vlm4ts_o1_temporal_scale/g2": "33beaff9d3c3745481fa7ea6085eeca9503cbb9a",
+    "research/vlm4ts_o1_temporal_scale/h4": "14f53f1f820c3eba07bd8fabd2b8169e03960b2d",
+    "research/vlm4ts_o1_temporal_scale/h5": "99f7103fc35e0d48bfe1970d96e5569e18221969"
+  },
+  "protected_h5_seals": {
+    "research/vlm4ts_o1_temporal_scale/h5/H5_CPU_SEAL.json": "9c5298148a09fbbf740e18fcf10db327fd68666324821d746842748f4664bdb5",
+    "research/vlm4ts_o1_temporal_scale/h5/H5_NUMERICS_RECOVERY_SEAL.json": "ea2e462fa9877866a814967ed80f6583d65d46a28db4e04f79534fe04e44418e",
+    "research/vlm4ts_o1_temporal_scale/h5/H5_RUNNER_SEAL.json": "b84f0109086e970fa6366346a2417c8f92c384fecced2ee8b9c5a1030560c26c"
+  },
+  "schema_version": "o1-gx-p0p1-source-seal-v1",
+  "scope": "P0_SOURCE_AUDIT_P1_CPU_SYNTHETIC_GEOMETRY_ONLY",
+  "upstream_commit": "0be0fc57112debc488b646202884547465d4a0fa"
+}

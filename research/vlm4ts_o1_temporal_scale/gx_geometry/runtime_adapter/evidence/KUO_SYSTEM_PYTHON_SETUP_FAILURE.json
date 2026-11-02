@@ -1,0 +1,33 @@
+{
+  "checkpoint_reads": 0,
+  "checks": {},
+  "cuda_allocated": false,
+  "errors": [
+    "PackageNotFoundError:No package metadata was found for open_clip_torch"
+  ],
+  "expected_profile": {
+    "distributions": {
+      "matplotlib": "3.10.7",
+      "numpy": "1.26.4",
+      "open_clip_torch": "3.2.0",
+      "pillow": "12.0.0",
+      "scipy": "1.16.3",
+      "timm": "1.0.22",
+      "torch": "2.13.0",
+      "torchvision": "0.28.0"
+    },
+    "machine": "aarch64",
+    "python": "3.12.3",
+    "system": "Linux"
+  },
+  "gt_reads": 0,
+  "live_claim_or_grant_created": false,
+  "model_constructed": false,
+  "model_forwards": 0,
+  "profile_sha256": "bd4531f64d3cd4af16ba1a54601424f108d6dc1e3dff6a40514852b8673fbaec",
+  "retry_allowed": false,
+  "schema": "o1-gx-checkpoint-free-target-admission-v1",
+  "scope": "PUBLIC_SOURCE_SYNTHETIC_CPU_ONLY",
+  "status": "BLOCKED",
+  "subject_reads": 0
+}

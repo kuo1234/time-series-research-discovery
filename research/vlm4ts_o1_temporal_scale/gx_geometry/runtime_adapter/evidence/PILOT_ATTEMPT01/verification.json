@@ -1,0 +1,26 @@
+{
+  "actual_quality": "NOT_ASSESSED_NO_GT",
+  "all630_paid_events_complete_unique": true,
+  "analysis_model_calls": 0,
+  "attempts": 1,
+  "bash_n": "PASS",
+  "compileall": "PASS",
+  "derived_analysis_byte_reproduction": "PASS",
+  "execution_git_sha": "4736165a067e1068ef645416561e62fccb17c873",
+  "execution_seal_all71pins": "PASS",
+  "g1_g2_h4_h5_trees_unchanged": true,
+  "historical_provenance_readiness_pins": "26/6/8 PASS",
+  "ledger_sha256": "58c9ab80821825352aeb40aacba8669390fb83f5b2f954fe32d1f9766d257df7",
+  "local_tests": {
+    "passed": 122,
+    "seconds": 7.25,
+    "skip_reason": "actual local Torch unavailable; separately verified host Torch CPU/model runtime",
+    "skipped": 1
+  },
+  "native_max_abs": 0.0,
+  "raw_model_result_sha256": "d2aea934a2b6ee2455991d9b3c5088a6e3f1fab9c1fbbb7d5661d2f0d48a537d",
+  "real_native_parity_pairs": 144,
+  "research_assessment": "REFRAME_GX_UNIDENTIFIABLE_PAD_OOD_RISK",
+  "retries_used": 0,
+  "schema": "o1-gx-real-pilot-result-verification-v1"
+}

@@ -1,0 +1,32 @@
+{
+  "cuda_queried": false,
+  "distribution_versions": {
+    "numpy": "1.26.4",
+    "open_clip_torch": "3.2.0",
+    "pillow": "12.0.0",
+    "scipy": "1.16.3",
+    "torch": "2.13.0",
+    "torchvision": "0.28.0"
+  },
+  "installed_transform_code": {
+    "torchvision/transforms/functional.py": {
+      "definitions_sha256": "6e7c179912766127bf6c2d00748d61c5e45cfc723c9c16ab86090bf516c4669c",
+      "file_sha256": "0b2fdf8e6764f4be0113acd95b58d3b14158c13fa2374ed93fbbe1f4b8730ded"
+    },
+    "torchvision/transforms/transforms.py": {
+      "definitions_sha256": "fb40ea84c4c0b1e57c44361c65945a2111309f8ac43eed8be4343078517884e3",
+      "file_sha256": "673f3baacde591b3cb7224c5fbfc7ad35200dbd1f9a2147f3fa0b4226e735023"
+    }
+  },
+  "pipeline": "PIL RGB -> torchvision ToTensor -> savedCHW -> from_numpy.float -> direct model.encode_image; factory transforms discarded",
+  "sha256": "6416f84b86de01bae2d8e71d6e69695bcc4e9c2753bae388f21fa86777013ac7",
+  "source_files": {
+    "src/models/clip_vision.py": "4bdedd3cc63b21b0c2f8735e7f46e8170a43a3fa9b2e3a23be11d890ea21313f",
+    "src/preprocessing/draw_image.py": "7838a40d69a7a5ff5efde70d73f58f8315d0f1798ea105ddc1a474d2d0221432",
+    "src/preprocessing/preprocess.py": "ea28f2da6a2722de4b4f5841ad959c719177f1b6dba5f9dc5aa80cc66085c6b3",
+    "src/preprocessing/vision_ts_dataset.py": "1a43d1730c0ea1a9c47293669471b9e23e26a254c9e1bbacd5344be531db4783"
+  },
+  "tensor_execution": false,
+  "torch_runtime_version_queried": false,
+  "verification_level": "STATIC_APPLIED_CODE_PATH_AND_INSTALLED_METADATA_ONLY"
+}

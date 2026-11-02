@@ -1,0 +1,33 @@
+{
+  "actual_target_cpu_admission": "CHECKPOINT_FREE_CPU_ADMISSION_PASS",
+  "bash_n": "PASS; launcher not executed",
+  "claim_immutability_regression": "original bytes/SHA unchanged after injected mkdir failure; independent exclusive sidecar; both collision refusals preserve bytes",
+  "compileall": "PASS",
+  "fixed_matrix_unchanged": {
+    "image_attempts": 198,
+    "kill_grace_seconds": 10,
+    "logical_pairs": 144,
+    "native_calls": 288,
+    "shared_seconds": 900
+  },
+  "host_receipt_sha256": "dda065c35ad254d3d36a553ac6dcd3a19723231b802586d176ef63d10f82f2df",
+  "initial_system_python_setup_failure_retained": true,
+  "live_model_claim_or_grant_created": false,
+  "local_gx_tests": {
+    "passed": 116,
+    "seconds": 7.31,
+    "skip_reason": "local Torch/torchvision unavailable; separately measured host CPU admission PASS",
+    "skipped": 1
+  },
+  "parent_git_sha": "99ebc8c562eee8ab376be9ba2cd1c6065bca90a8",
+  "preclaim_refusal_regression": [
+    "wrong build",
+    "failed receipt",
+    "wrong receipt hash"
+  ],
+  "private_subject_or_checkpoint_reads": 0,
+  "real_model_forwards": 0,
+  "real_model_native_parity": "NOT_ASSESSED",
+  "right_record_unchanged": true,
+  "schema": "o1-gx-engineering-verification-v1"
+}

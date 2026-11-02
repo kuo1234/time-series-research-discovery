@@ -2,7 +2,7 @@
 
 > **文件性質**：外部技術／研究複審材料（read-only technical review package）。非論文方法成功宣告、非新的執行授權、非可直接部署說明。
 >
-> **版本基準與更新**：原稿 2026-10-26，**2026-10-27 更新至 #20 全線研究整合（O1/GX/S1/S2）**；研究主線由 PR #21／#28／#29／#36 整合，原始實驗 source SHA 見各節；[PR #21](https://github.com/kuo1234/time-series-research-discovery/pull/21)、[Issue #20](https://github.com/kuo1234/time-series-research-discovery/issues/20)。**GX 由獨立 PR #36 產生，S1/S2 由 PR #28/#29 產生；以下以不可變 commit 連結區分不同實驗來源。研究仍在持續；各單次實驗完成或 gate STOP 不代表整個題目終止。**
+> **版本基準與更新**：原稿 2026-10-26，**2026-10-27 更新至 #20 全線研究整合（O1/GX/S1/S2）**；研究主線由 PR #21／#28／#29／#36 整合，原始實驗 source SHA 見各節；[PR #21](https://github.com/kuo1234/time-series-research-discovery/pull/21)、[Issue #20](https://github.com/kuo1234/time-series-research-discovery/issues/20)。**2026-10-27：PR #21、#28、#29、#36 已整合至 `main`；GX、S1/S2 的來源仍可用原固定 commit／PR 分辨。研究仍在持續；單次實驗完成或 gate STOP 不代表整個題目終止。**
 >
 > **H5 歷史狀態**：Phase R 基準重現 PASS；G1「全面使用 w28」於 Yahoo A3 改善，但 NAB Art/AdEx guardrail FAIL；H4 局部重疊聚合改善、整體方法 screen FAIL；H5 技術數值修復完成，但 Recovery 試驗依預先註冊的 label-free 條件停於 **<code>H5_NO_INCREMENT</code>**。H5 的 AP／F1／FP、相對 23 arms 品質、方法新穎性與跨資料集改善 **NOT_ASSESSED**。**請勿把 H5_NO_INCREMENT 寫成實測模型 F1 降低。**
 
@@ -302,7 +302,7 @@ H5 首次試驗封存 commit <code>cedd333</code> 是另一份已消耗 claim �
 
 ## 9. Code-level source map（閱讀路徑）
 
-下表仍是 PR #21 的歷史 O1/H5 程式；**GX P0–P2 原始碼與證據不在此分支的相對路徑**，固定連結見 §13–§19。上游原始程式始終保持獨立。
+下表仍是 PR #21 的歷史 O1/H5 程式；**GX P0–P2 已合併於 `gx_geometry/` 子目錄**，固定執行來源及結果連結見 §13–§19。上游原始程式始終保持獨立。
 
 | 目的 | 建議入口 |
 |---|---|
@@ -432,7 +432,7 @@ Y 軸亦不應被誤診：固定上游 `preprocess.py` **全序列** detrend + g
 
 ## 14. GX P2 真實 Pilot 的程式、資料與評估契約
 
-### 14.1 來源錨點（GX 不在此檔所在的 PR #21 分支）
+### 14.1 來源錨點（GX 已合併 `main`；原始執行仍使用固定 commit）
 
 | 目的 | PR #36 的固定版本／檔案 |
 |---|---|
@@ -589,7 +589,7 @@ Pilot 執行的 **source commit 是 `4736165a067e1068ef645416561e62fccb17c873`**
 | `O1_H5_STOP` | H5 label-blind `H5_NO_INCREMENT`、0 pair-verified，method quality NOT_ASSESSED；不得重試覆寫結論 |
 | `GX_ENGINEERING_PASS` | pinned checkpoint／normalization／renderer、198 real forwards、144 pairs／288 SOURCE+ADAPTER calls、一致性 parity PASS；Pilot 真實完成，不是只有 mock |
 | `GX_RESEARCH_REFRAME` | 渲染／memory-score sensitivity observed in 3 exploratory series；`PAD_OOD_RISK`、shape-vs-renderer 唯一歸因 `NOT_IDENTIFIABLE`、real anomaly AP/F1 `NOT_ASSESSED` |
-| `GX_PILOT_CLOSED` | 第一次成功、零重試；無重新跑 H5/GX 的授權，PR #36 保持 Draft |
+| `GX_PILOT_COMPLETE` | GX P2 該次固定矩陣第一次成功、零重試；**該次實驗已完成**、PR #36 已合併 `main`。新的不同機制研究仍開放；不可把舊 claim 當成可重跑。 |
 | `IMAGE_AD_TRANSFER_HYPOTHESIS` | **尚未**執行原生影像異常資料／PatchCore/AnomalyDINO baseline；無跨領域效能、novelty 或方法增量主張 |
 
 **下一階段開放外部方法學查核、獨立新假說與 Image AD 先例審查，而不是在成功的 GX Pilot 上重跑同一設定。** 可以轉向 image anomaly detection，但要有不被基本 resize/matched memory/coreset/TTA 吃掉的*具體且可否證的新機制*；GX 的價值是指出要查什麼，不是先證明任何新方法有效。所有原始 source codes、evidence/seal/claims 及 GX pilot outputs 均保持不變。這份文件只是跨分支的獨立技術導讀，不改變任何歷史結果。

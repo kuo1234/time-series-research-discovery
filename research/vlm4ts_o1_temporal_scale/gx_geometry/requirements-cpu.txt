@@ -1,0 +1,4 @@
+# CPU geometry/rendering dependencies only. No model framework or weights.
+numpy>=1.26
+Pillow>=10
+matplotlib>=3.8

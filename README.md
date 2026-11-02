@@ -1,85 +1,84 @@
-# Time-Series Research Discovery：碩士論文選題（第一輪）
+# Time-Series Research Discovery
 
-> **目前狀態（2026-10-24）：研究探索紀錄已整合至 main。** 下方「第一輪」與 Round 2/3 的候選排名及「沒有執行實驗」敘述僅代表當時的歷史快照，**已非整個 Repository 的現況**。已完成多項 CPU/GPU 小型驗證，亦保留不成立、協定無效、執行阻擋與 STOP 的完整紀錄；Merge **不是研究通過**。詳見 [最新研究狀態與 PR/Issue 歸檔索引](research/RESEARCH_STATUS_2026-10-24.md)。
->
-> **最新研究方案：** [Umbrella #15](https://github.com/kuo1234/time-series-research-discovery/issues/15)；[#16 時間對齊評分](https://github.com/kuo1234/time-series-research-discovery/issues/16)、[#17 自適應編碼](https://github.com/kuo1234/time-series-research-discovery/issues/17)、[#18 可訓練 Adapter／LoRA](https://github.com/kuo1234/time-series-research-discovery/issues/18)。**Frozen 不是必要限制**。詳見[研究方案自審與競品比較](research/next_direction/2026-10-24-research-options.md)。原 Joint P2 結果仍為 `P2_RECOVERY_STOP_UNPROMISING`，不重跑舊實驗。
+> **目前優先研究主線（2026-10-27）：ViT4TS / VLM4TS 視覺式異常偵測**  
+> Research status: **ACTIVE — Method discovery & mechanism validation**  
+> 主題追蹤：[Issue #20](https://github.com/kuo1234/time-series-research-discovery/issues/20) · [O1 研究目錄](research/vlm4ts_o1_temporal_scale/README.md) · [完整技術與外部審查文件](research/vlm4ts_o1_temporal_scale/O1_TECHNICAL_REVIEW_2026-10-26.md)
+
+本 Repository 的**當前工作優先順序**是以 ViT4TS（VLM4TS 的 Stage 1、以預訓練視覺模型與 Normal Memory 進行異常評分）為主要研究對象，尋找可驗證、可重現、具方法增量的改善方向。這是**暫定主線，不是題目定稿**；我們會持續比較相關先例與反例，也不排除調整特徵抽取器、記憶體機制、推論策略，或在有證據時轉向原生影像異常偵測。
+
+**研究目標不是打贏所有 SOTA**，而是辨識現有方法的一個真實限制，在公平的 baseline、資料與推論成本下，證明具體的優化價值。已完成的負向實驗將保留作為研究依據，但**特定方法的 STOP／REFRAME 不代表整個 ViT4TS 研究已結束**。
+
+## 1. 目前研究架構
+
+```text
+                     原始時間序列
+                           |
+                去趨勢／全序列正規化
+                           |
+                     時序轉 2D 圖像
+                    (Window / Geometry)
+                           |
+                 Frozen CLIP-based ViT
+                           |
+             Large / Mid / Patch features
+                           |
+      Normal Reference Memory ── Feature matching
+                           |
+                  原始 Anomaly Score
+                           |
+           時間對齊、融合／選窗與告警決策
+                           |
+                Point / Event Anomaly
+```
+
+這是 **ViT4TS Stage 1** 的研究示意，不代表已實作一個新型端到端 Detector；VLM4TS Stage 2 的 VLM 推理不等同於目前 GX 實驗的 scorer。當前主要調查**時序轉影像的表示、Query–Reference Memory 的一致性與可靠度，以及分數如何轉化為可信異常判斷**。
+
+## 2. 已完成的實驗與可信結論
+
+| 研究切片 | 已觀察到的結果 | 對後續研究的意義 |
+|---|---|---|
+| **Phase R / 原始重現** | 重現 paper-era ViT4TS `w240` 基準；論文附錄 `w28` 的特定數字仍有未解重現落差 | 確定比較基準與評估器語義，避免錯把不同設定當改進 |
+| **G1 / 時間窗口** | Yahoo A3 80-series raw AUPRC：w28 對 w240 **+0.2451**；NAB Art **−0.0984**、AdEx **−0.1633** | 短窗口對部分點異常有益，但固定短窗並不普遍適用 |
+| **G2 / H3–H5 / 覆蓋、Memory 與決策** | 探索 sparse fine、memory 子抽樣、overlap、驗證重查；H5 的特定 8+2 實驗為 **`H5_NO_INCREMENT`（pre-label）** | 需分離選窗覆蓋、參考庫品質、對齊及告警規則；**H5 沒有實測 AP/F1 改善或下降結論** |
+| **S1／S2 / Score-to-Alert** | 已測後處理／候選規則未達預定門檻；S2 更正後 NAB exact pooled oracle 增益 **+0.080**（標籤知情的探索上界） | 否定的是已測規則，不是所有動態決策方法的可能性 |
+| **GX / Rendering × Memory** | **198 次真實 ViT image forward、144 Query–M12 配對、288 native scoring calls**，Source–Adapter parity 最大差異 0；渲染和參考庫配置影響分數及部分排名 | matched Query/Memory 可以降低相對 canonical 的分數差異，**但不能保證異常排名，也沒有證明 PAD 可提升偵測品質** |
+
+以上實驗**彼此有不同的資料、預算與評估契約**，不可把 G1 的 AUPRC 與 GX 的 label-free score consistency 當成同一種效果。所有原始判定、失敗紀錄、結果與固定 SHA 均保留；程式與研究證據已從 [PR #21](https://github.com/kuo1234/time-series-research-discovery/pull/21)、[#28](https://github.com/kuo1234/time-series-research-discovery/pull/28)、[#29](https://github.com/kuo1234/time-series-research-discovery/pull/29)、[#36](https://github.com/kuo1234/time-series-research-discovery/pull/36) 合併至 `main`。
+
+## 3. 目前優先探索的研究問題
+
+**A. Normal Memory 的可靠性，而不只是格式一致。**  
+同一段 Query 的分數會受 Reference 表示影響；即使使用 matched renderer，排名仍可能不穩定。需要檢查 memory coverage、少樣本代表性、normal contamination、time/geometry shift 等因素，並比較普通 coreset、同轉換 reference 和 nearest-neighbor baseline。**Dynamic Cache／Adaptive Memory 是可研究的選項，不是已驗證的改良。**
+
+**B. 時間尺度與視覺幾何能否保留異常證據。**  
+長／短時間窗口在 A3 與 NAB 的效果不同，而 GX 顯示 Patch 佔用、位置和 Padding 會影響分數。要區分「真實時序形狀」和「renderer/normal-memory distribution mismatch」，不能預設 X 軸 Padding 就是正確修正。
+
+**C. 分數穩定性如何對應到實際偵測品質。**  
+降低分數偏差不等於提高 AUROC／AUPRC／F1，排名也可能反轉。下一個方法應明確說明改善的是點異常、事件覆蓋、誤報或計算效率，並在**相同成本及未參與方法選擇的資料**上與強 naive baseline 比較。
+
+**D. 原生 Image Anomaly Detection 的轉移可能（探索方向，尚非實驗成果）。**  
+將上面的問題映射到工業影像的 crop／resize／letterbox、ROI／position、patch memory 與 few-shot normal references，對照 PatchCore、WinCLIP、AnomalyDINO 等方法。**尚未在原生影像異常資料上驗證同一失效機制**；不把時序線圖結果直接當成影像檢測改善。
+
+這些是**開放的假說集合，不預先鎖定最終方法，也不自動授權新的 GPU/GT 實驗**。下一步以先例查核與能推翻假說的最小對照為主，避免為了讓已測方法通過而反覆調整結果門檻。
+
+## 4. 主要研究資料與程式入口
+
+| 入口 | 內容 |
+|---|---|
+| [O1 研究 README](research/vlm4ts_o1_temporal_scale/README.md) | ViT4TS／VLM4TS 各階段、機制與技術索引 |
+| [完整技術與外部審查手冊](research/vlm4ts_o1_temporal_scale/O1_TECHNICAL_REVIEW_2026-10-26.md) | 原始方法、H1–H5、S1／S2、GX、分數與幾何實驗、影像 AD 轉移審題 |
+| [GX Geometry 研究](research/vlm4ts_o1_temporal_scale/gx_geometry/README.md) | 三種 renderer、source-time mapping、Model Runner、real pilot |
+| [GX 3×3 對照結果](research/vlm4ts_o1_temporal_scale/gx_geometry/GX_P2_MATCHED_MEMORY_SUMMARY.md) | Native scores、共同時間差異、Query 排名、支援範圍 |
+| [Issue #20](https://github.com/kuo1234/time-series-research-discovery/issues/20) | 目前主線、歷史演進與後續研究追蹤 |
+| [Issue #35](https://github.com/kuo1234/time-series-research-discovery/issues/35) | GX 的實作、真實 Pilot 與獨立複審 |
+| [完整研究狀態索引](research/RESEARCH_STATUS_2026-10-24.md) | 其他已探索方法的實驗範圍、舊 PR 與限制 |
+
+## 5. 其他研究方向（目前非優先主線）
+
+原先的 [Umbrella #15](https://github.com/kuo1234/time-series-research-discovery/issues/15)、[#16](https://github.com/kuo1234/time-series-research-discovery/issues/16)、[#17](https://github.com/kuo1234/time-series-research-discovery/issues/17)、[#18](https://github.com/kuo1234/time-series-research-discovery/issues/18)，以及 Chronos-2、SPOT/DSPOT、DUET、MS-FLOW 等候選，**目前保留為備選與對照資料，不是 Repo 當前首要研究順序**。若 ViT4TS 主線的新穎性或實證增量不足，可再評估切換；不因本次 README 更新而關閉或撤回這些提案。
+
+[查看 2026-10-21～10-24 的舊版首頁研究快照](https://github.com/kuo1234/time-series-research-discovery/blob/1713800a4a4ee0e2c935ee65ea22cefdb9aba9c7/README.md)。既有資料仍在 `research/`、`research/round2/`、`research/next_direction/` 中，未移除。
 
 ---
 
-
-> 本 Repository 是「Research Discovery」階段的研究文件。
-> 本輪只做文獻、程式碼與資料集查核，以及最小實驗的**設計**。
-> **沒有執行任何實驗、沒有訓練模型、沒有下載大型資料。** 文件中所有「預期改善」都是待驗證的假說，不是實驗結果。
-
-- 查核日期：2026-10-21（文獻涵蓋至 arXiv 2610.xxxxx，即 2026 年 10 月中旬）
-- 目標：挑選一個有公開實作的既有方法，找出一個值得改善的機制，提出**單一**改良，並能用公開資料公平驗證。
-- 新穎性審查、反向質疑與最終方向決策交由 Reviewer。本文件只提供有來源依據的候選與初步構想。
-
-## 一、結論摘要
-
-先調查 8 個研究方向，列出 13 個候選（見 [research/candidates.md](research/candidates.md)）。
-最後保留 2 個主推候選與 1 個附條件備選。**本輪沒有判定 `NO_GO`。**
-
-| 排序 | 原始方法 | 要改的單一機制 | 問題證據等級 | 主要資料 | 近期重疊風險 |
-|---|---|---|---|---|---|
-| **1** | Chronos-2（2025，zero-shot 多變量預測模型） | 輸入表示：可用性故障（stuck sensor、資料中斷）被 forward-fill 成平線後，模型把它當成真實觀測。改為以「重複值連續段」偵測，轉成缺值，交給模型原生的 missing mask | 失效現象 `DOCUMENTED`；成因 `PLAUSIBLE`；改良效果 `SPECULATIVE` | SensorFault-Bench 的 ETTh1、Traffic（失效最明顯），延伸至 Beijing Air、Penmanshiel WT08 | 中（最接近：GITCO） |
-| **2** | SPOT / DSPOT（KDD 2017，串流 EVT 門檻） | 門檻更新規則：peak set 收進所有超越點，序列相依的分數會成串進入。改為只收「叢集最大值」（declustered peak update） | 原論文承諾與自身例子 `DOCUMENTED`；成因 `PLAUSIBLE`；改良效果 `SPECULATIVE` | TSB-AD-U / TSB-AD-M（含 SMD） | 低至中（EVT 統計的標準技巧，尚未找到 TSAD 中的直接套用） |
-| 3（備選） | TSFM 預測殘差式異常偵測（TSB-AD 內建 Chronos / TimesFM detector；Uray et al. 2026 的設定） | context 管理：持續型異常進入 context 後被模型「學會」而分數下降。改為依分數把可疑點以缺值遮罩 | 失效現象 `DOCUMENTED`；改良效果 `SPECULATIVE` | TSB-AD-M、SWaT | **高**（GITCO、NCL、Anlu、TimeRCD 等） |
-
-推薦順序是 1 > 2 > 3。三者的共同點是：**不改模型架構、不需要重新預訓練**，只改既有方法中一個設計不佳的流程，因此計算成本低。
-
-## 二、各題要回答的實務問題
-
-1. **候選 1**：工業或 CPS 資料管線常用 hold-last-value 處理中斷，感測器卡住時也會輸出重複值。若 zero-shot 預測模型把這類平線當成真實動態，預測就會在沒有任何警示的情況下變差。本題要確認，能否只在推論前做一個零訓練成本的轉換，就讓模型使用它原本就有的缺值處理能力。
-2. **候選 2**：維運人員需要的是「每週誤報幾次」這類告警預算，而不是每點的超越機率。SPOT 宣稱只靠 risk `q` 就能控制誤報數量。但異常分數高度自相關時，這個承諾可能不成立，門檻也可能在異常事件後被抬高。
-3. **候選 3**：zero-shot TSFM 已被拿來做監控，但持續型異常會讓預測誤差變低，也就是偵測器「自己適應了故障」。
-
-## 三、檔案索引
-
-| 檔案 | 內容 |
-|---|---|
-| [research/landscape.md](research/landscape.md) | 8 個方向的研究版圖、擁擠程度與判斷 |
-| [research/candidates.md](research/candidates.md) | 13 個候選與保留或淘汰的理由 |
-| [research/literature.md](research/literature.md) | 各候選的原始論文、問題證據與最直接的研究重疊 |
-| [research/datasets.md](research/datasets.md) | 可用資料、官方來源、授權，以及資料能否真正驗證問題 |
-| [research/shortlist.md](research/shortlist.md) | 3 個候選的 A–E 項（原始方法、具體問題、改良、資源、重疊） |
-| [research/experiment_proposals.md](research/experiment_proposals.md) | 各候選的最小可行實驗、對照組、停止規則與計算估計 |
-| [references/bibliography.md](references/bibliography.md) | 可核實的來源清單，並標註核對深度 |
-
-## 四、標記慣例
-
-- `DOCUMENTED`：原論文、官方程式或官方公開 artifact 有直接證據。
-- `PLAUSIBLE`：有間接證據或理論支持，但未被直接驗證。
-- `SPECULATIVE`：我們提出的假說，目前沒有直接證據。
-- 文獻核對深度（見 bibliography）：`[FT]` 全文以關鍵段落閱讀；`[ABS]` 只讀摘要或索引摘要；`[CODE]` 已檢查官方程式碼或 artifact；`[META]` 只核對書目資料。
-
-## 五、目前尚未證實的關鍵事項
-
-1. 候選 1：Chronos-2 的退化主要來自尺度統計被平線污染，還是來自 group attention 把故障通道傳到其他通道，尚未區分。缺值遮罩是否優於簡單內插，也尚未驗證。
-2. 候選 1：真實現場的 stuck sensor 不一定輸出「完全相同」的值，例如有量化噪聲，或 historian 會重新取樣。重複值偵測的適用範圍待確認。
-3. 候選 2：SPOT 門檻被叢集抬高的幅度有多大、是否大到影響偵測，完全未量測。「凍結門檻」這種更簡單的作法可能已經足夠。
-4. 候選 3：最接近的 2026 年工作（NCL、Anlu、GITCO）只讀到摘要層級，重疊程度未定。
-5. 本輪沒有深入掃描 compression、representation learning、classification 等方向，見 landscape 的「未涵蓋」一節。
-
-## Round 2 更新（2026-10-22）
-
-Reviewer 對第一輪的決定：C1 不作主線（偏前處理）；C2 有條件保留；C3 暫緩。
-Round 2 改為從近期方法論文出發，文件都放在 `research/round2/`，第一輪文件維持原樣。
-
-| 排序 | 原始方法 | 只改的機制 | 狀態 |
-|---|---|---|---|
-| 1 | DUET（KDD 2025） | Channel Clustering Module 的通道關係度量：從振幅頻譜距離改為頻譜 coherence | 推薦 |
-| 2 | MS-FLOW（ICML 2026） | 路由容量：從資料集固定 Top-K 改為狀態自適應入度（平均預算相同） | 附條件 |
-| — | TSAD 方向 | — | `NEEDS_MORE_SEARCH` |
-
-檔案：
-- [research/round2/recent_papers.md](research/round2/recent_papers.md)
-- [research/round2/method_analysis.md](research/round2/method_analysis.md)
-- [research/round2/improvement_candidates.md](research/round2/improvement_candidates.md)
-- [research/round2/dataset_feasibility.md](research/round2/dataset_feasibility.md)
-- [research/round2/shortlist.md](research/round2/shortlist.md)
-- [research/round2/experiment_design.md](research/round2/experiment_design.md)
-
-## 六、本輪授權範圍
-
-本輪只做公開論文、GitHub 與公開資料集的查核，以及文件撰寫。沒有使用付費 API、GPU、大型下載或模型訓練，也沒有修改其他研究 Repo。
+*研究原則：Source-backed、可複現、先驗證失效機制，再判斷方法改善；個別實驗結果與持續研究範圍明確分離。*

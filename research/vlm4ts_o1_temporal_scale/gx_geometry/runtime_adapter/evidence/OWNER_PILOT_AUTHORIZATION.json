@@ -1,0 +1,23 @@
+{
+  "authorization_id": "OWNER_CHAT_20261027_GX_PILOT_REPAIRS",
+  "authorized": true,
+  "execution_policy": "At most3 distinct attempts in this delivery, each198/144/288900+10s. Same-attempt retries prohibited. New attempt only after a preserved technical failure, no rerun after success.",
+  "fixed_subjects": [
+    "A3Benchmark-TS2",
+    "A3Benchmark-TS4",
+    "art_daily_flatmiddle"
+  ],
+  "no_downloads": true,
+  "no_gt": true,
+  "no_selection_or_threshold_tuning": true,
+  "no_training": true,
+  "owner_message_verbatim": "\u6388\u6b0a pilot \u4e26\u53ef\u4ee5\u4fee\u6b63\u8207\u91cd\u8a66",
+  "repairs_and_new_attempts_authorized": true,
+  "response_context": "Direct response to request confirming Yahoo/NAB eligibility and approving label-free198/144/288900+10s pilot at494ac47. Owner authorization is scope-specific; independent global data-rights adjudication remains unverified.",
+  "schema": "o1-gx-owner-pilot-authorization-v1",
+  "source": "DIRECT_HUMAN_USER_MESSAGE_IN_THIS_CHAT",
+  "source_terms_assessments": {
+    "NAB_ORION": "Owner consent for the exact existing signal-only research input; software notice alone is not independent data-rights proof.",
+    "YAHOO_TS2_TS4": "Owner consent in context of noncommercial research, attribution and restricted access/no unpermitted redistribution conditions."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "checkpoint_audit_receipt_sha256": "a7f93eb7e84429c82575e2f548d562de0685d54e6b9702a272406e54c0d2b819",
+  "checkpoint_sha256": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840",
+  "matrix_sha256": "22128e05ca0679fd006311ac81c4a90773ed64536467c04b73bde17508808395",
+  "no_gt": true,
+  "renderer_sha256": "a51ff9752ad2a26f67e830f93dea585a0eb52f553370ed9a9860e63fa2b82823",
+  "schema": "o1-gx-metadata-only-v1",
+  "transform_sha256": null,
+  "units": {
+    "A3Benchmark-TS2": {
+      "audit_receipt_sha256": null,
+      "data_sha256": null,
+      "lawful_basis": null,
+      "no_gt": true,
+      "normalized_series_sha256": null,
+      "observed_length": null,
+      "preprocessing_sha256": "0e5f7af81e623af12c6c63f94b798a72dba9f2c4f93e55a44bb1dbafec79d5ea",
+      "source_url": "https://huggingface.co/datasets/YahooResearch/ydata-labeled-time-series-anomalies-v1_0/blob/02e73028fe7a5fe9253585115bcbace6acbc2db5/A3Benchmark/A3Benchmark-TS2.csv",
+      "window_indices_sha256": "aad532b4060bd082f14b80e56219b83044b8a05ddc58aeff3e2b2dc3d4ccbe95"
+    },
+    "A3Benchmark-TS4": {
+      "audit_receipt_sha256": null,
+      "data_sha256": null,
+      "lawful_basis": null,
+      "no_gt": true,
+      "normalized_series_sha256": null,
+      "observed_length": null,
+      "preprocessing_sha256": "0e5f7af81e623af12c6c63f94b798a72dba9f2c4f93e55a44bb1dbafec79d5ea",
+      "source_url": "https://huggingface.co/datasets/YahooResearch/ydata-labeled-time-series-anomalies-v1_0/blob/02e73028fe7a5fe9253585115bcbace6acbc2db5/A3Benchmark/A3Benchmark-TS4.csv",
+      "window_indices_sha256": "aad532b4060bd082f14b80e56219b83044b8a05ddc58aeff3e2b2dc3d4ccbe95"
+    },
+    "art_daily_flatmiddle": {
+      "audit_receipt_sha256": null,
+      "data_sha256": null,
+      "lawful_basis": null,
+      "no_gt": true,
+      "normalized_series_sha256": null,
+      "observed_length": null,
+      "preprocessing_sha256": "0e5f7af81e623af12c6c63f94b798a72dba9f2c4f93e55a44bb1dbafec79d5ea",
+      "source_url": "https://sintel-orion.s3.us-east-2.amazonaws.com/art_daily_flatmiddle.csv",
+      "window_indices_sha256": "9a0bd297ca734562b13f8d776c1d291cdce0c68944014492a08ef95f9ed4ba45"
+    }
+  },
+  "upstream_commit": "0be0fc57112debc488b646202884547465d4a0fa"
+}

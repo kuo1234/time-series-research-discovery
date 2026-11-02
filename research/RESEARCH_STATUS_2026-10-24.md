@@ -1,8 +1,16 @@
-# Research archive and current direction — 2026-10-24
+# Research progress & evidence index — updated 2026-10-27
 
-> **Status index, not a scientific success declaration.** Historical research candidates, successful data/preflight checks, invalid protocols, blocked attempts, null results and STOP decisions are all retained. Merging these branches into `main` means **archived and inspectable**, not `PASS`, method novelty, deployment readiness or authorization to rerun.
+> **CURRENT — 2026-10-27: ViT4TS / VLM4TS is the PRIMARY research direction (ACTIVE, provisional).** The repository integrates Issue [#20](https://github.com/kuo1234/time-series-research-discovery/issues/20) through PRs **#21, #28, #29, #36** into `main`, and work continues on ViT4TS normal-memory reliability, rendering/ROI geometry and transfer hypotheses to native industrial Image Anomaly Detection. **Experiment-specific STOP/REFRAME gates do not close the overall research problem.**
+>
+> **Primary research entry points:** [O1 research README](vlm4ts_o1_temporal_scale/README.md), [O1 technical / cross-domain review](vlm4ts_o1_temporal_scale/O1_TECHNICAL_REVIEW_2026-10-26.md), [GX real 3×3 memory-geometry pilot](vlm4ts_o1_temporal_scale/gx_geometry/GX_P2_MATCHED_MEMORY_SUMMARY.md). G1's A3 gain does not generalize to NAB; H5's 8+2 pilot failed its *prelabel mechanism criterion* and has no quality metrics; GX showed score/reference sensitivity without labels or evidence of detector improvement. S2 oracle corrections remain binding.
+>
+> **Evidence discipline:** preserve existing immutable logs, model-result receipts, source SHA and once-only claims. A merge makes evidence available, **not** a quality or novelty certification, nor a license to rerun the identical pilot. Unexecuted ideas are still open hypotheses and may use other detectors or image datasets.
+>
+> Sections below retain the 2026-10-24 activity snapshot for traceability; use the live entry points above for the current direction.
 
-## Current activity
+> **Status index, not a scientific success declaration.** Historical research candidates, successful data/preflight checks, invalid protocols, blocked attempts, null results and STOP decisions are all retained. Merging these branches into `main` means **available for reproducible analysis and continuing research**, not `PASS`, method novelty, deployment readiness or authorization to rerun.
+
+## Previous activity as of 2026-10-24 (historical snapshot)
 
 **Active research triage:** [Umbrella #15](https://github.com/kuo1234/time-series-research-discovery/issues/15), with three independent proposal issues: [A #16 temporal relation scoring](https://github.com/kuo1234/time-series-research-discovery/issues/16), [B #17 selective second encoding](https://github.com/kuo1234/time-series-research-discovery/issues/17), and [C #18 normal-only trainable adapter/LoRA](https://github.com/kuo1234/time-series-research-discovery/issues/18). [Full source-backed self-review](next_direction/2026-10-24-research-options.md). **Frozen is not a future research constraint**. CPU-only research permitted first; no new GPU/CLIP/LoRA test has yet been authorized. The P2 STOP remains intact.
 
@@ -10,7 +18,7 @@ A new audit of P2 `metrics.json` shows **0/24 attack-labelled cases above normal
 
 The earlier first-round / Round 2 / Round 3 shortlist tables in the root README and under `research/` are **historical dated proposals**. They do not override the verdicts below.
 
-## Archived branches and verdicts
+## Earlier merged research studies and their scoped outcomes
 
 | PR (history now in main) | Related Issue | Research slice | Retained result | Disposition |
 |---|---|---|---|---|
@@ -39,5 +47,5 @@ The earlier first-round / Round 2 / Round 3 shortlist tables in the root README 
 
 - Historical experiment namespaces and artifacts remain separate and immutable for audit.
 - Raw Kaggle SWaT workbooks, original proprietary signal arrays, local checkpoint and generated model features were not introduced into this archive as source files.
-- No post-STOP GPU sweep, new training, LoRA or additional model calls are authorized by these archival merges.
-- For the next research effort, use [Issue #15](https://github.com/kuo1234/time-series-research-discovery/issues/15) and a new independent branch/PR. Do not append new scored attempts to the archived P2 experiment.
+- No post-STOP GPU sweep, new training, LoRA or additional model calls are authorized by these integration of completed research artifacts.
+- **Current priority:** continue hypothesis/design work under [ViT4TS Issue #20](https://github.com/kuo1234/time-series-research-discovery/issues/20) in a new independent branch/PR. [Issue #15](https://github.com/kuo1234/time-series-research-discovery/issues/15) remains an alternative research umbrella, not the current primary roadmap. Do not append new scored attempts to the earlier P2 experiment.

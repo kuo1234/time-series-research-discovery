@@ -1,0 +1,151 @@
+{
+  "claim_created": false,
+  "current_underlying_bytes_verified": false,
+  "gpu": false,
+  "grant_created": false,
+  "metadata_checks_resolved_from_existing_evidence": 11,
+  "metadata_field_evidence": {
+    "checkpoint_audit_receipt_sha256": "SHA256 of inspectable committed preflight_summary.json, not an invented new attestation",
+    "checkpoint_sha256": "Committed Phase R preflight digest plus matching pinned public HF LFS metadata, historical/remote only",
+    "units.preprocessing_sha256": "Previously frozen intended global preprocessing specification only; not execution or normalized-data evidence",
+    "units.source_url": "Pinned official Yahoo file tree identities / Orion HEAD metadata, not raw contents"
+  },
+  "model_forwards": 0,
+  "parent_commit": "11573e1e1bf2498b7d6ac469ac78fbf83e830bc8",
+  "prior_blocked_record_preserved": "evidence/P2_READINESS_BLOCKED.json",
+  "private_subject_reads": 0,
+  "remaining_metadata_checks": 16,
+  "schema": "o1-gx-four-subject-provenance-v1",
+  "status": "BLOCKED_PROVENANCE",
+  "subject_count": 4,
+  "subjects": {
+    "A3Benchmark-TS2": {
+      "actual_length_verified": null,
+      "actual_normalized_sha256": null,
+      "actual_subject_sha256": null,
+      "expected_columns": [
+        "timestamp",
+        "value"
+      ],
+      "historical_length_hint": 1680,
+      "intended_signal_only_path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw/A3Benchmark-TS2.csv",
+      "raw_upstream_file_metadata": {
+        "oid": "8819a701c45e1167fa9dc0d16b8ecf6c5521cab8",
+        "path": "A3Benchmark/A3Benchmark-TS2.csv",
+        "size": 174330,
+        "type": "file"
+      },
+      "remaining_subject_checks": [
+        "data_sha256",
+        "normalized_series_sha256",
+        "audit_receipt_sha256",
+        "observed_length",
+        "lawful_basis"
+      ],
+      "requires_separate_owner_scope_approval": true,
+      "rights_terms": {
+        "conditions": [
+          "NONCOMMERCIAL_RESEARCH",
+          "NO_LLM_TRAINING",
+          "YAHOO_ATTRIBUTION",
+          "NO_UNPERMITTED_REDISTRIBUTION"
+        ],
+        "source": "https://huggingface.co/datasets/YahooResearch/ydata-labeled-time-series-anomalies-v1_0/blob/02e73028fe7a5fe9253585115bcbace6acbc2db5/LICENSE.md",
+        "status": "PUBLIC_TERMS_FOUND_CURRENT_USE_ATTESTATION_ABSENT"
+      },
+      "source_url": "https://huggingface.co/datasets/YahooResearch/ydata-labeled-time-series-anomalies-v1_0/blob/02e73028fe7a5fe9253585115bcbace6acbc2db5/A3Benchmark/A3Benchmark-TS2.csv",
+      "static_preprocessing_spec_sha256": "0e5f7af81e623af12c6c63f94b798a72dba9f2c4f93e55a44bb1dbafec79d5ea",
+      "status": "BLOCKED_CURRENT_SUBJECT_UNVERIFIED",
+      "subject_kind": "SIGNAL_ONLY_CONVERTED_SERIES"
+    },
+    "A3Benchmark-TS4": {
+      "actual_length_verified": null,
+      "actual_normalized_sha256": null,
+      "actual_subject_sha256": null,
+      "expected_columns": [
+        "timestamp",
+        "value"
+      ],
+      "historical_length_hint": 1680,
+      "intended_signal_only_path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw/A3Benchmark-TS4.csv",
+      "raw_upstream_file_metadata": {
+        "oid": "eed1c0083687e917dd01d320f0efb3604e7944cf",
+        "path": "A3Benchmark/A3Benchmark-TS4.csv",
+        "size": 174478,
+        "type": "file"
+      },
+      "remaining_subject_checks": [
+        "data_sha256",
+        "normalized_series_sha256",
+        "audit_receipt_sha256",
+        "observed_length",
+        "lawful_basis"
+      ],
+      "requires_separate_owner_scope_approval": true,
+      "rights_terms": {
+        "conditions": [
+          "NONCOMMERCIAL_RESEARCH",
+          "NO_LLM_TRAINING",
+          "YAHOO_ATTRIBUTION",
+          "NO_UNPERMITTED_REDISTRIBUTION"
+        ],
+        "source": "https://huggingface.co/datasets/YahooResearch/ydata-labeled-time-series-anomalies-v1_0/blob/02e73028fe7a5fe9253585115bcbace6acbc2db5/LICENSE.md",
+        "status": "PUBLIC_TERMS_FOUND_CURRENT_USE_ATTESTATION_ABSENT"
+      },
+      "source_url": "https://huggingface.co/datasets/YahooResearch/ydata-labeled-time-series-anomalies-v1_0/blob/02e73028fe7a5fe9253585115bcbace6acbc2db5/A3Benchmark/A3Benchmark-TS4.csv",
+      "static_preprocessing_spec_sha256": "0e5f7af81e623af12c6c63f94b798a72dba9f2c4f93e55a44bb1dbafec79d5ea",
+      "status": "BLOCKED_CURRENT_SUBJECT_UNVERIFIED",
+      "subject_kind": "SIGNAL_ONLY_CONVERTED_SERIES"
+    },
+    "art_daily_flatmiddle": {
+      "actual_length_verified": null,
+      "actual_normalized_sha256": null,
+      "actual_subject_sha256": null,
+      "expected_columns": [
+        "timestamp",
+        "value"
+      ],
+      "historical_length_hint": 4032,
+      "intended_signal_only_path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw/art_daily_flatmiddle.csv",
+      "raw_upstream_file_metadata": null,
+      "remaining_subject_checks": [
+        "data_sha256",
+        "normalized_series_sha256",
+        "audit_receipt_sha256",
+        "observed_length",
+        "lawful_basis"
+      ],
+      "requires_separate_owner_scope_approval": true,
+      "rights_terms": {
+        "conditions": [
+          "DO_NOT_ASSUME_ORION_MIRROR_OR_CONVERTED_CONTENT_IDENTITY"
+        ],
+        "source": "https://github.com/numenta/NAB/blob/ea702d75cc2258d9d7dd35ca8e5e2539d71f3140/LICENSE.txt",
+        "status": "SOFTWARE_LICENSE_FOUND_ORION_DATA_CHAIN_UNVERIFIED"
+      },
+      "source_url": "https://sintel-orion.s3.us-east-2.amazonaws.com/art_daily_flatmiddle.csv",
+      "static_preprocessing_spec_sha256": "0e5f7af81e623af12c6c63f94b798a72dba9f2c4f93e55a44bb1dbafec79d5ea",
+      "status": "BLOCKED_CURRENT_SUBJECT_UNVERIFIED",
+      "subject_kind": "SIGNAL_ONLY_CONVERTED_SERIES"
+    },
+    "checkpoint_transform": {
+      "actual_transform_fingerprint": null,
+      "current_local_checkpoint_sha256": null,
+      "historical_audit_receipt_sha256": "a7f93eb7e84429c82575e2f548d562de0685d54e6b9702a272406e54c0d2b819",
+      "historical_checkpoint_bytes": 833543412,
+      "historical_checkpoint_sha256": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840",
+      "local_checkpoint_path": null,
+      "public_config_sha256": "3dbe153d1aefe5d0c88d8b56e98908fcba2af0aae90008428d903a0103954d9c",
+      "remaining_metadata_checks": [
+        "transform_sha256"
+      ],
+      "remote_lfs_sha256": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840",
+      "remote_snapshot": "6dbe024bee4f13f90ad3676d92957e68868a616d",
+      "requires_separate_owner_scope_approval": true,
+      "status": "HISTORICAL_AND_REMOTE_IDENTITIES_AGREE_CURRENT_RUNTIME_UNVERIFIED",
+      "subject_kind": "FIXED_PRETRAINED_CHECKPOINT_AND_ACTUAL_TRANSFORM",
+      "transform_warning": "Public config mean/std/bicubic/shortest are not the historical renderer ToTensor-only runtime fingerprint; source discards returned transforms. Do not substitute config hash for actual transform hash."
+    }
+  },
+  "verified_current_subjects": 0
+}
