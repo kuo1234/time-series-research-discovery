@@ -4,6 +4,8 @@
 >
 > **Primary research entry points:** [O1 research README](vlm4ts_o1_temporal_scale/README.md), [O1 technical / cross-domain review](vlm4ts_o1_temporal_scale/O1_TECHNICAL_REVIEW_2026-10-26.md), [GX real 3×3 memory-geometry pilot](vlm4ts_o1_temporal_scale/gx_geometry/GX_P2_MATCHED_MEMORY_SUMMARY.md). G1's A3 gain does not generalize to NAB; H5's 8+2 pilot failed its *prelabel mechanism criterion* and has no quality metrics; GX showed score/reference sensitivity without labels or evidence of detector improvement. S2 oracle corrections remain binding.
 >
+> **Update — 2026-11-02:** [PR #50](https://github.com/kuo1234/time-series-research-discovery/pull/50) (ViT4TS Stage 1 memory matching: MM-1/MM-2/MM-R/MM-D/RX_far) was merged as an archival exploratory record by owner decision. Entry point: [mm/README.md](vlm4ts_o1_temporal_scale/mm/README.md). Reviewer dispositions: `RXF_ACCEPTED_AS_EXPLORATORY_MECHANISM_STUDY / MM3_CONFIRM_BLOCKED_PENDING_DATA_CONTRACT`. All data is previously read, so these are not confirmation or novelty evidence. The Stage 2 stacked PRs #37–#49 are still open and are not covered by this merge.
+>
 > **Evidence discipline:** preserve existing immutable logs, model-result receipts, source SHA and once-only claims. A merge makes evidence available, **not** a quality or novelty certification, nor a license to rerun the identical pilot. Unexecuted ideas are still open hypotheses and may use other detectors or image datasets.
 >
 > Sections below retain the 2026-10-24 activity snapshot for traceability; use the live entry points above for the current direction.

@@ -1,0 +1,878 @@
+{
+ "n_series": 145,
+ "encodes": 6917,
+ "cap": 6917,
+ "excluded": [],
+ "series": [
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS1",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS2",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS3",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS4",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS5",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS6",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS7",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS8",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS9",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS10",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS11",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS12",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS13",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS14",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS15",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS16",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS17",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS18",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS19",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS20",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS21",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS22",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS23",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS24",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS25",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS26",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS27",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS28",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS29",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS30",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS31",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS32",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS33",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS34",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS35",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS36",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS37",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS38",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS39",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS40",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS41",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS42",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS43",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS44",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS45",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS46",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS47",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS48",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS49",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS50",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS51",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS52",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS53",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS54",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS55",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS56",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS57",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS58",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS59",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS60",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS61",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS62",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS63",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS64",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS65",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS66",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS67",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS68",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS69",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS70",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS71",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS72",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS73",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS74",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS75",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS76",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS77",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS78",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS79",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS80",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS81",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS82",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS83",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS84",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS85",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS86",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS87",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS88",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS89",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS90",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS91",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS92",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS93",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS94",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS95",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS96",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS97",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS98",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS99",
+   "windows": 25
+  },
+  {
+   "group": "A3",
+   "dataset": "YAHOOA3",
+   "series": "A3Benchmark-TS100",
+   "windows": 25
+  },
+  {
+   "group": "NABDEV",
+   "dataset": "artificialWithAnomaly",
+   "series": "art_daily_flatmiddle",
+   "windows": 64
+  },
+  {
+   "group": "NABDEV",
+   "dataset": "artificialWithAnomaly",
+   "series": "art_daily_jumpsdown",
+   "windows": 64
+  },
+  {
+   "group": "NABDEV",
+   "dataset": "artificialWithAnomaly",
+   "series": "art_daily_jumpsup",
+   "windows": 64
+  },
+  {
+   "group": "NABDEV",
+   "dataset": "artificialWithAnomaly",
+   "series": "art_daily_nojump",
+   "windows": 64
+  },
+  {
+   "group": "NABDEV",
+   "dataset": "artificialWithAnomaly",
+   "series": "art_increase_spike_density",
+   "windows": 64
+  },
+  {
+   "group": "NABDEV",
+   "dataset": "artificialWithAnomaly",
+   "series": "art_load_balancer_spikes",
+   "windows": 64
+  },
+  {
+   "group": "NABDEV",
+   "dataset": "realAdExchange",
+   "series": "exchange-2_cpc_results",
+   "windows": 24
+  },
+  {
+   "group": "NABDEV",
+   "dataset": "realAdExchange",
+   "series": "exchange-2_cpm_results",
+   "windows": 24
+  },
+  {
+   "group": "NABDEV",
+   "dataset": "realAdExchange",
+   "series": "exchange-3_cpc_results",
+   "windows": 22
+  },
+  {
+   "group": "NABDEV",
+   "dataset": "realAdExchange",
+   "series": "exchange-3_cpm_results",
+   "windows": 22
+  },
+  {
+   "group": "NABDEV",
+   "dataset": "realAdExchange",
+   "series": "exchange-4_cpm_results",
+   "windows": 24
+  },
+  {
+   "group": "NABU",
+   "dataset": "realAWSCloudwatch",
+   "series": "ec2_cpu_utilization_5f5533",
+   "windows": 64
+  },
+  {
+   "group": "NABU",
+   "dataset": "realAWSCloudwatch",
+   "series": "ec2_cpu_utilization_24ae8d",
+   "windows": 64
+  },
+  {
+   "group": "NABU",
+   "dataset": "realAWSCloudwatch",
+   "series": "ec2_cpu_utilization_53ea38",
+   "windows": 64
+  },
+  {
+   "group": "NABU",
+   "dataset": "realAWSCloudwatch",
+   "series": "ec2_cpu_utilization_77c1ca",
+   "windows": 64
+  },
+  {
+   "group": "NABU",
+   "dataset": "realAWSCloudwatch",
+   "series": "ec2_cpu_utilization_825cc2",
+   "windows": 64
+  },
+  {
+   "group": "NABU",
+   "dataset": "realAWSCloudwatch",
+   "series": "ec2_cpu_utilization_ac20cd",
+   "windows": 64
+  },
+  {
+   "group": "NABU",
+   "dataset": "realAWSCloudwatch",
+   "series": "ec2_cpu_utilization_c6585a",
+   "windows": 64
+  },
+  {
+   "group": "NABU",
+   "dataset": "realAWSCloudwatch",
+   "series": "ec2_cpu_utilization_fe7f93",
+   "windows": 62
+  },
+  {
+   "group": "NABU",
+   "dataset": "realAWSCloudwatch",
+   "series": "ec2_disk_write_bytes_1ef3de",
+   "windows": 75
+  },
+  {
+   "group": "NABU",
+   "dataset": "realAWSCloudwatch",
+   "series": "ec2_disk_write_bytes_c0d644",
+   "windows": 64
+  },
+  {
+   "group": "NABU",
+   "dataset": "realAWSCloudwatch",
+   "series": "ec2_network_in_5abac7",
+   "windows": 75
+  },
+  {
+   "group": "NABU",
+   "dataset": "realAWSCloudwatch",
+   "series": "ec2_network_in_257a54",
+   "windows": 64
+  },
+  {
+   "group": "NABU",
+   "dataset": "realAWSCloudwatch",
+   "series": "elb_request_count_8c0756",
+   "windows": 64
+  },
+  {
+   "group": "NABU",
+   "dataset": "realAWSCloudwatch",
+   "series": "grok_asg_anomaly",
+   "windows": 74
+  },
+  {
+   "group": "NABU",
+   "dataset": "realAWSCloudwatch",
+   "series": "iio_us-east-1_i-a2eb1cd9_NetworkIn",
+   "windows": 17
+  },
+  {
+   "group": "NABU",
+   "dataset": "realAWSCloudwatch",
+   "series": "rds_cpu_utilization_cc0c53",
+   "windows": 64
+  },
+  {
+   "group": "NABU",
+   "dataset": "realAWSCloudwatch",
+   "series": "rds_cpu_utilization_e47b3b",
+   "windows": 64
+  },
+  {
+   "group": "NABU",
+   "dataset": "realTraffic",
+   "series": "occupancy_6005",
+   "windows": 36
+  },
+  {
+   "group": "NABU",
+   "dataset": "realTraffic",
+   "series": "occupancy_t4013",
+   "windows": 38
+  },
+  {
+   "group": "NABU",
+   "dataset": "realTraffic",
+   "series": "speed_6005",
+   "windows": 38
+  },
+  {
+   "group": "NABU",
+   "dataset": "realTraffic",
+   "series": "speed_7578",
+   "windows": 15
+  },
+  {
+   "group": "NABU",
+   "dataset": "realTraffic",
+   "series": "speed_t4013",
+   "windows": 38
+  },
+  {
+   "group": "NABU",
+   "dataset": "realTraffic",
+   "series": "TravelTime_387",
+   "windows": 38
+  },
+  {
+   "group": "NABU",
+   "dataset": "realTraffic",
+   "series": "TravelTime_451",
+   "windows": 33
+  },
+  {
+   "group": "NABU",
+   "dataset": "realTweets",
+   "series": "Twitter_volume_AAPL",
+   "windows": 262
+  },
+  {
+   "group": "NABU",
+   "dataset": "realTweets",
+   "series": "Twitter_volume_AMZN",
+   "windows": 260
+  },
+  {
+   "group": "NABU",
+   "dataset": "realTweets",
+   "series": "Twitter_volume_CRM",
+   "windows": 262
+  },
+  {
+   "group": "NABU",
+   "dataset": "realTweets",
+   "series": "Twitter_volume_CVS",
+   "windows": 261
+  },
+  {
+   "group": "NABU",
+   "dataset": "realTweets",
+   "series": "Twitter_volume_FB",
+   "windows": 260
+  },
+  {
+   "group": "NABU",
+   "dataset": "realTweets",
+   "series": "Twitter_volume_GOOG",
+   "windows": 261
+  },
+  {
+   "group": "NABU",
+   "dataset": "realTweets",
+   "series": "Twitter_volume_IBM",
+   "windows": 261
+  },
+  {
+   "group": "NABU",
+   "dataset": "realTweets",
+   "series": "Twitter_volume_KO",
+   "windows": 261
+  },
+  {
+   "group": "NABU",
+   "dataset": "realTweets",
+   "series": "Twitter_volume_PFE",
+   "windows": 261
+  },
+  {
+   "group": "NABU",
+   "dataset": "realTweets",
+   "series": "Twitter_volume_UPS",
+   "windows": 261
+  }
+ ]
+}

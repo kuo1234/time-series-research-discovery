@@ -1,0 +1,157 @@
+{
+ "F1_primary": "TEMPORAL_EXCLUSION_CLEAN_SUPPORTED",
+ "F2_cardinality": "CARDINALITY_NULL_CLEAN",
+ "F3_rx_contamination": "RX_CONTAMINATION_SUPPORTED",
+ "F4_k1_cardinality_null": true,
+ "detail": {
+  "F1": {
+   "A3": {
+    "mean": 0.0219,
+    "ci95": [
+     0.0114,
+     0.0336
+    ],
+    "n": 100,
+    "better": 65,
+    "worse": 34,
+    "ties": 1
+   },
+   "NABDEV": {
+    "mean": 0.0671,
+    "ci95": [
+     0.032,
+     0.1109
+    ],
+    "n": 11,
+    "better": 9,
+    "worse": 1,
+    "ties": 1
+   },
+   "NABU": {
+    "mean": 0.0126,
+    "ci95": [
+     -0.0026,
+     0.0286
+    ],
+    "n": 33,
+    "better": 21,
+    "worse": 12,
+    "ties": 0
+   },
+   "NAB": {
+    "mean": 0.0263,
+    "ci95": [
+     0.0104,
+     0.0438
+    ],
+    "n": 44,
+    "better": 30,
+    "worse": 13,
+    "ties": 1
+   }
+  },
+  "F2": {
+   "A3": {
+    "mean": -0.0042,
+    "ci95": [
+     -0.011,
+     0.0006
+    ],
+    "n": 100,
+    "better": 40,
+    "worse": 58,
+    "ties": 2
+   },
+   "NABDEV": {
+    "mean": 0.003,
+    "ci95": [
+     -0.0053,
+     0.0148
+    ],
+    "n": 11,
+    "better": 4,
+    "worse": 6,
+    "ties": 1
+   },
+   "NABU": {
+    "mean": 0.0007,
+    "ci95": [
+     -0.0008,
+     0.0025
+    ],
+    "n": 33,
+    "better": 17,
+    "worse": 16,
+    "ties": 0
+   },
+   "NAB": {
+    "mean": 0.0013,
+    "ci95": [
+     -0.0012,
+     0.0046
+    ],
+    "n": 44,
+    "better": 21,
+    "worse": 22,
+    "ties": 1
+   }
+  },
+  "F3": {
+   "A3": {
+    "mean": 0.013,
+    "ci95": [
+     0.0048,
+     0.0245
+    ],
+    "n": 100,
+    "better": 64,
+    "worse": 35,
+    "ties": 1
+   },
+   "NABDEV": {
+    "mean": 0.023,
+    "ci95": [
+     0.0113,
+     0.0363
+    ],
+    "n": 11,
+    "better": 9,
+    "worse": 1,
+    "ties": 1
+   },
+   "NABU": {
+    "mean": 0.0084,
+    "ci95": [
+     0.0026,
+     0.017
+    ],
+    "n": 33,
+    "better": 21,
+    "worse": 12,
+    "ties": 0
+   },
+   "NAB": {
+    "mean": 0.012,
+    "ci95": [
+     0.0062,
+     0.0191
+    ],
+    "n": 44,
+    "better": 30,
+    "worse": 13,
+    "ties": 1
+   }
+  },
+  "F4": {
+   "mean": 0.0003,
+   "ci95": [
+    -0.0011,
+    0.0019
+   ],
+   "n": 44,
+   "better": 21,
+   "worse": 23,
+   "ties": 0
+  }
+ }
+}
