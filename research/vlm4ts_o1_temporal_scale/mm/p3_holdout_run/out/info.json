@@ -1,0 +1,968 @@
+{
+ "HOLD_UCR_c0/UCR_03eaa66eace4": {
+  "windows": 498,
+  "encode_s": 5.806,
+  "arms_s": 28.024,
+  "peak_gpu_mb": 2649.0
+ },
+ "HOLD_UCR_c1/UCR_0477f05c24e9": {
+  "windows": 980,
+  "encode_s": 7.052,
+  "arms_s": 55.338,
+  "peak_gpu_mb": 5220.1
+ },
+ "HOLD_UCR_c2/UCR_053490065631": {
+  "windows": 495,
+  "encode_s": 2.968,
+  "arms_s": 19.633,
+  "peak_gpu_mb": 2635.3
+ },
+ "HOLD_UCR_c3/UCR_093e9f3d8fea": {
+  "windows": 119,
+  "encode_s": 0.979,
+  "arms_s": 2.912,
+  "peak_gpu_mb": 1257.9
+ },
+ "HOLD_UCR_c4/UCR_0b11a211c3f8": {
+  "windows": 1080,
+  "encode_s": 6.062,
+  "arms_s": 59.689,
+  "peak_gpu_mb": 5854.4
+ },
+ "HOLD_UCR_c5/UCR_0d52efb6b0ef": {
+  "windows": 3003,
+  "encode_s": 16.549,
+  "arms_s": 359.378,
+  "peak_gpu_mb": 24719.7
+ },
+ "HOLD_UCR_c6/UCR_0ec2e620896f": {
+  "windows": 122,
+  "encode_s": 0.922,
+  "arms_s": 2.876,
+  "peak_gpu_mb": 1267.7
+ },
+ "HOLD_UCR_c7/UCR_0f0c14a177da": {
+  "windows": 122,
+  "encode_s": 0.952,
+  "arms_s": 2.52,
+  "peak_gpu_mb": 1267.7
+ },
+ "HOLD_UCR_c0/UCR_1ba5ee19471e": {
+  "windows": 2130,
+  "encode_s": 11.608,
+  "arms_s": 174.509,
+  "peak_gpu_mb": 14592.6
+ },
+ "HOLD_UCR_c1/UCR_1bf7eacc8096": {
+  "windows": 197,
+  "encode_s": 1.077,
+  "arms_s": 5.42,
+  "peak_gpu_mb": 1535.9
+ },
+ "HOLD_UCR_c2/UCR_1c8c5cc6c492": {
+  "windows": 497,
+  "encode_s": 2.692,
+  "arms_s": 19.491,
+  "peak_gpu_mb": 2644.7
+ },
+ "HOLD_UCR_c3/UCR_1da2fb8a140b": {
+  "windows": 638,
+  "encode_s": 3.475,
+  "arms_s": 28.136,
+  "peak_gpu_mb": 3313.5
+ },
+ "HOLD_UCR_c4/UCR_1fbbd08ab8ee": {
+  "windows": 496,
+  "encode_s": 2.713,
+  "arms_s": 19.133,
+  "peak_gpu_mb": 2640.3
+ },
+ "HOLD_UCR_c5/UCR_25cb9697378d": {
+  "windows": 913,
+  "encode_s": 4.972,
+  "arms_s": 43.678,
+  "peak_gpu_mb": 4815.7
+ },
+ "HOLD_UCR_c6/UCR_2b0d82625cc4": {
+  "windows": 1326,
+  "encode_s": 7.251,
+  "arms_s": 83.612,
+  "peak_gpu_mb": 7599.1
+ },
+ "HOLD_UCR_c7/UCR_2ccf88fc05c0": {
+  "windows": 2143,
+  "encode_s": 11.739,
+  "arms_s": 180.609,
+  "peak_gpu_mb": 14724.4
+ },
+ "HOLD_UCR_c0/UCR_3461fd65ec23": {
+  "windows": 122,
+  "encode_s": 0.669,
+  "arms_s": 3.033,
+  "peak_gpu_mb": 1267.7
+ },
+ "HOLD_UCR_c1/UCR_35135a371f9a": {
+  "windows": 830,
+  "encode_s": 4.556,
+  "arms_s": 37.602,
+  "peak_gpu_mb": 4334.2
+ },
+ "HOLD_UCR_c2/UCR_360c4568c261": {
+  "windows": 497,
+  "encode_s": 2.756,
+  "arms_s": 20.172,
+  "peak_gpu_mb": 2644.7
+ },
+ "HOLD_UCR_c3/UCR_3ac68cb51774": {
+  "windows": 497,
+  "encode_s": 2.771,
+  "arms_s": 20.319,
+  "peak_gpu_mb": 2644.7
+ },
+ "HOLD_UCR_c4/UCR_41ef77a9a2f3": {
+  "windows": 122,
+  "encode_s": 0.663,
+  "arms_s": 2.785,
+  "peak_gpu_mb": 1267.7
+ },
+ "HOLD_UCR_c5/UCR_55ed6cab0e05": {
+  "windows": 1497,
+  "encode_s": 8.227,
+  "arms_s": 108.922,
+  "peak_gpu_mb": 8917.5
+ },
+ "HOLD_UCR_c6/UCR_5b6455e616de": {
+  "windows": 678,
+  "encode_s": 3.755,
+  "arms_s": 27.083,
+  "peak_gpu_mb": 3516.6
+ },
+ "HOLD_UCR_c7/UCR_5bac609e0335": {
+  "windows": 636,
+  "encode_s": 3.486,
+  "arms_s": 28.33,
+  "peak_gpu_mb": 3305.2
+ },
+ "HOLD_UCR_c0/UCR_5c101584bda5": {
+  "windows": 3330,
+  "encode_s": 18.365,
+  "arms_s": 437.269,
+  "peak_gpu_mb": 29187.7
+ },
+ "HOLD_UCR_c1/UCR_5cb894d4483a": {
+  "windows": 597,
+  "encode_s": 3.205,
+  "arms_s": 26.124,
+  "peak_gpu_mb": 3113.2
+ },
+ "HOLD_UCR_c2/UCR_61890874f601": {
+  "windows": 497,
+  "encode_s": 2.722,
+  "arms_s": 20.089,
+  "peak_gpu_mb": 2644.7
+ },
+ "HOLD_UCR_c3/UCR_63afac723fd6": {
+  "windows": 1330,
+  "encode_s": 7.333,
+  "arms_s": 83.477,
+  "peak_gpu_mb": 7625.0
+ },
+ "HOLD_UCR_c4/UCR_65b72fc94980": {
+  "windows": 3326,
+  "encode_s": 18.4,
+  "arms_s": 438.594,
+  "peak_gpu_mb": 29136.9
+ },
+ "HOLD_UCR_c5/UCR_677e61268b9e": {
+  "windows": 497,
+  "encode_s": 2.684,
+  "arms_s": 20.282,
+  "peak_gpu_mb": 2644.7
+ },
+ "HOLD_UCR_c6/UCR_683a5f845a89": {
+  "windows": 122,
+  "encode_s": 0.671,
+  "arms_s": 2.745,
+  "peak_gpu_mb": 1267.7
+ },
+ "HOLD_UCR_c7/UCR_68912d8b0d4e": {
+  "windows": 108,
+  "encode_s": 0.6,
+  "arms_s": 1.999,
+  "peak_gpu_mb": 1219.8
+ },
+ "HOLD_UCR_c0/UCR_69c8f1accda0": {
+  "windows": 119,
+  "encode_s": 0.648,
+  "arms_s": 2.194,
+  "peak_gpu_mb": 1257.9
+ },
+ "HOLD_UCR_c1/UCR_6cd02f664def": {
+  "windows": 980,
+  "encode_s": 5.383,
+  "arms_s": 49.896,
+  "peak_gpu_mb": 5220.1
+ },
+ "HOLD_UCR_c2/UCR_6d5d7643a641": {
+  "windows": 497,
+  "encode_s": 2.732,
+  "arms_s": 19.8,
+  "peak_gpu_mb": 2644.7
+ },
+ "HOLD_UCR_c3/UCR_6ea99cc5d9bc": {
+  "windows": 494,
+  "encode_s": 2.746,
+  "arms_s": 18.873,
+  "peak_gpu_mb": 2631.2
+ },
+ "HOLD_UCR_c4/UCR_77bd7b668687": {
+  "windows": 2163,
+  "encode_s": 11.96,
+  "arms_s": 181.073,
+  "peak_gpu_mb": 14930.6
+ },
+ "HOLD_UCR_c5/UCR_79a4012b4e9b": {
+  "windows": 497,
+  "encode_s": 2.726,
+  "arms_s": 20.449,
+  "peak_gpu_mb": 2644.7
+ },
+ "HOLD_UCR_c6/UCR_79ba5dbcfc73": {
+  "windows": 497,
+  "encode_s": 2.729,
+  "arms_s": 19.608,
+  "peak_gpu_mb": 2644.7
+ },
+ "HOLD_UCR_c7/UCR_7ea298c61acf": {
+  "windows": 122,
+  "encode_s": 0.673,
+  "arms_s": 2.878,
+  "peak_gpu_mb": 1267.7
+ },
+ "HOLD_UCR_c0/UCR_7fa4c5e67eaf": {
+  "windows": 1063,
+  "encode_s": 5.834,
+  "arms_s": 57.515,
+  "peak_gpu_mb": 5743.9
+ },
+ "HOLD_UCR_c1/UCR_832321de731a": {
+  "windows": 498,
+  "encode_s": 2.734,
+  "arms_s": 20.323,
+  "peak_gpu_mb": 2649.0
+ },
+ "HOLD_UCR_c2/UCR_834349a05c27": {
+  "windows": 124,
+  "encode_s": 0.682,
+  "arms_s": 2.676,
+  "peak_gpu_mb": 1276.8
+ },
+ "HOLD_UCR_c3/UCR_8896159d562e": {
+  "windows": 163,
+  "encode_s": 0.901,
+  "arms_s": 4.093,
+  "peak_gpu_mb": 1415.7
+ },
+ "HOLD_UCR_c4/UCR_8a5b357e031c": {
+  "windows": 913,
+  "encode_s": 5.044,
+  "arms_s": 45.048,
+  "peak_gpu_mb": 4815.7
+ },
+ "HOLD_UCR_c5/UCR_90f748519ef8": {
+  "windows": 663,
+  "encode_s": 3.671,
+  "arms_s": 30.89,
+  "peak_gpu_mb": 3439.0
+ },
+ "HOLD_UCR_c6/UCR_91795d4f5a42": {
+  "windows": 122,
+  "encode_s": 0.664,
+  "arms_s": 2.914,
+  "peak_gpu_mb": 1267.7
+ },
+ "HOLD_UCR_c7/UCR_987fead2335d": {
+  "windows": 1063,
+  "encode_s": 5.86,
+  "arms_s": 57.595,
+  "peak_gpu_mb": 5743.9
+ },
+ "HOLD_UCR_c0/UCR_993870115fb5": {
+  "windows": 197,
+  "encode_s": 1.091,
+  "arms_s": 5.913,
+  "peak_gpu_mb": 1535.9
+ },
+ "HOLD_UCR_c1/UCR_9a0897d62560": {
+  "windows": 634,
+  "encode_s": 3.538,
+  "arms_s": 28.16,
+  "peak_gpu_mb": 3293.9
+ },
+ "HOLD_UCR_c2/UCR_a482b4505e7c": {
+  "windows": 497,
+  "encode_s": 2.761,
+  "arms_s": 19.841,
+  "peak_gpu_mb": 2644.7
+ },
+ "HOLD_UCR_c3/UCR_a48febc070bc": {
+  "windows": 122,
+  "encode_s": 0.667,
+  "arms_s": 2.569,
+  "peak_gpu_mb": 1267.7
+ },
+ "HOLD_UCR_c4/UCR_a657c9d9af22": {
+  "windows": 932,
+  "encode_s": 5.146,
+  "arms_s": 45.831,
+  "peak_gpu_mb": 4928.3
+ },
+ "HOLD_UCR_c5/UCR_ace63909200d": {
+  "windows": 108,
+  "encode_s": 0.594,
+  "arms_s": 2.097,
+  "peak_gpu_mb": 1219.8
+ },
+ "HOLD_UCR_c6/UCR_af27075046b7": {
+  "windows": 495,
+  "encode_s": 2.721,
+  "arms_s": 19.495,
+  "peak_gpu_mb": 2635.3
+ },
+ "HOLD_UCR_c7/UCR_b1714fdfe93e": {
+  "windows": 638,
+  "encode_s": 3.501,
+  "arms_s": 28.538,
+  "peak_gpu_mb": 3313.5
+ },
+ "HOLD_UCR_c0/UCR_b1c9afc10f4f": {
+  "windows": 124,
+  "encode_s": 0.7,
+  "arms_s": 2.973,
+  "peak_gpu_mb": 1276.8
+ },
+ "HOLD_UCR_c1/UCR_b62af250ee3b": {
+  "windows": 122,
+  "encode_s": 0.679,
+  "arms_s": 2.314,
+  "peak_gpu_mb": 1267.7
+ },
+ "HOLD_UCR_c2/UCR_bd8933479219": {
+  "windows": 686,
+  "encode_s": 3.795,
+  "arms_s": 32.365,
+  "peak_gpu_mb": 3557.5
+ },
+ "HOLD_UCR_c3/UCR_c41a0ee14abe": {
+  "windows": 164,
+  "encode_s": 0.908,
+  "arms_s": 4.327,
+  "peak_gpu_mb": 1416.7
+ },
+ "HOLD_UCR_c4/UCR_c437ebf88115": {
+  "windows": 494,
+  "encode_s": 2.739,
+  "arms_s": 19.381,
+  "peak_gpu_mb": 2631.2
+ },
+ "HOLD_UCR_c5/UCR_c5734f987564": {
+  "windows": 1063,
+  "encode_s": 5.872,
+  "arms_s": 57.605,
+  "peak_gpu_mb": 5743.9
+ },
+ "HOLD_UCR_c6/UCR_ca86f4885635": {
+  "windows": 122,
+  "encode_s": 0.68,
+  "arms_s": 3.297,
+  "peak_gpu_mb": 1267.7
+ },
+ "HOLD_UCR_c7/UCR_ca8f25fd301c": {
+  "windows": 2155,
+  "encode_s": 11.874,
+  "arms_s": 178.883,
+  "peak_gpu_mb": 14847.9
+ },
+ "HOLD_UCR_c0/UCR_cdd8584d8924": {
+  "windows": 124,
+  "encode_s": 0.685,
+  "arms_s": 2.573,
+  "peak_gpu_mb": 1276.8
+ },
+ "HOLD_UCR_c1/UCR_d451da63166f": {
+  "windows": 163,
+  "encode_s": 0.891,
+  "arms_s": 4.198,
+  "peak_gpu_mb": 1415.7
+ },
+ "HOLD_UCR_c2/UCR_d74593e43474": {
+  "windows": 197,
+  "encode_s": 1.074,
+  "arms_s": 5.389,
+  "peak_gpu_mb": 1535.9
+ },
+ "HOLD_UCR_c3/UCR_d99bccd29fd6": {
+  "windows": 497,
+  "encode_s": 2.714,
+  "arms_s": 19.141,
+  "peak_gpu_mb": 2644.7
+ },
+ "HOLD_UCR_c4/UCR_dd605b69192a": {
+  "windows": 163,
+  "encode_s": 0.893,
+  "arms_s": 4.29,
+  "peak_gpu_mb": 1415.7
+ },
+ "HOLD_UCR_c5/UCR_e4dda9b928e1": {
+  "windows": 496,
+  "encode_s": 2.7,
+  "arms_s": 19.19,
+  "peak_gpu_mb": 2640.3
+ },
+ "HOLD_UCR_c6/UCR_e97748c5ede0": {
+  "windows": 997,
+  "encode_s": 5.426,
+  "arms_s": 51.008,
+  "peak_gpu_mb": 5325.8
+ },
+ "HOLD_UCR_c7/UCR_ecc07e5f1c06": {
+  "windows": 123,
+  "encode_s": 0.673,
+  "arms_s": 2.873,
+  "peak_gpu_mb": 1270.3
+ },
+ "HOLD_UCR_c0/UCR_ee1e5e86b690": {
+  "windows": 663,
+  "encode_s": 3.605,
+  "arms_s": 30.449,
+  "peak_gpu_mb": 3439.0
+ },
+ "HOLD_UCR_c1/UCR_ef064e50e23a": {
+  "windows": 497,
+  "encode_s": 2.695,
+  "arms_s": 19.248,
+  "peak_gpu_mb": 2644.7
+ },
+ "HOLD_UCR_c2/UCR_f1a45860ccbf": {
+  "windows": 1330,
+  "encode_s": 7.267,
+  "arms_s": 83.182,
+  "peak_gpu_mb": 7625.0
+ },
+ "HOLD_UCR_c3/UCR_f433e7b88bf8": {
+  "windows": 130,
+  "encode_s": 0.71,
+  "arms_s": 3.234,
+  "peak_gpu_mb": 1296.4
+ },
+ "HOLD_UCR_c4/UCR_f53e505721b8": {
+  "windows": 634,
+  "encode_s": 3.434,
+  "arms_s": 27.496,
+  "peak_gpu_mb": 3293.9
+ },
+ "HOLD_UCR_c5/UCR_f7b17f023901": {
+  "windows": 3330,
+  "encode_s": 18.275,
+  "arms_s": 434.659,
+  "peak_gpu_mb": 29187.7
+ },
+ "HOLD_UCR_c6/UCR_fa6a7ee98aca": {
+  "windows": 980,
+  "encode_s": 5.269,
+  "arms_s": 49.369,
+  "peak_gpu_mb": 5220.1
+ },
+ "HOLD_UCR_c7/UCR_fada71888906": {
+  "windows": 495,
+  "encode_s": 2.717,
+  "arms_s": 18.823,
+  "peak_gpu_mb": 2635.3
+ },
+ "HOLD_UCR_c0/UCR_fc7324237693": {
+  "windows": 495,
+  "encode_s": 2.7,
+  "arms_s": 19.006,
+  "peak_gpu_mb": 2635.3
+ },
+ "HOLD_UCR_c1/UCR_fdf32a97004d": {
+  "windows": 120,
+  "encode_s": 0.658,
+  "arms_s": 2.735,
+  "peak_gpu_mb": 1259.6
+ },
+ "HOLD_WSD_c0/WSD_04a2f1e79435": {
+  "windows": 300,
+  "encode_s": 2.283,
+  "arms_s": 9.516,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c1/WSD_0bf54d84c41e": {
+  "windows": 300,
+  "encode_s": 2.209,
+  "arms_s": 8.975,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c2/WSD_148bb16cce46": {
+  "windows": 303,
+  "encode_s": 2.165,
+  "arms_s": 9.323,
+  "peak_gpu_mb": 1915.9
+ },
+ "HOLD_WSD_c3/WSD_18a0080ad948": {
+  "windows": 300,
+  "encode_s": 2.069,
+  "arms_s": 9.522,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c0/WSD_19c1a8f1cd11": {
+  "windows": 300,
+  "encode_s": 2.277,
+  "arms_s": 10.36,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c1/WSD_221e91724e3b": {
+  "windows": 301,
+  "encode_s": 2.453,
+  "arms_s": 9.161,
+  "peak_gpu_mb": 1906.9
+ },
+ "HOLD_WSD_c2/WSD_22f7994b93d7": {
+  "windows": 300,
+  "encode_s": 2.361,
+  "arms_s": 9.524,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c3/WSD_24f5a45e2e6c": {
+  "windows": 300,
+  "encode_s": 2.415,
+  "arms_s": 9.666,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c0/WSD_2f085b295f8a": {
+  "windows": 303,
+  "encode_s": 2.468,
+  "arms_s": 9.21,
+  "peak_gpu_mb": 1915.9
+ },
+ "HOLD_WSD_c1/WSD_3005200eb8a7": {
+  "windows": 300,
+  "encode_s": 2.378,
+  "arms_s": 9.588,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c2/WSD_339143e13703": {
+  "windows": 300,
+  "encode_s": 2.404,
+  "arms_s": 9.248,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c3/WSD_33f7f943213f": {
+  "windows": 302,
+  "encode_s": 2.452,
+  "arms_s": 9.07,
+  "peak_gpu_mb": 1908.3
+ },
+ "HOLD_WSD_c0/WSD_34006e2c00cb": {
+  "windows": 300,
+  "encode_s": 2.291,
+  "arms_s": 9.404,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c1/WSD_3dd1c9fc61aa": {
+  "windows": 287,
+  "encode_s": 1.681,
+  "arms_s": 8.458,
+  "peak_gpu_mb": 1855.2
+ },
+ "HOLD_WSD_c2/WSD_3f3b8d53943e": {
+  "windows": 300,
+  "encode_s": 1.638,
+  "arms_s": 9.4,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c3/WSD_3fecbeef0182": {
+  "windows": 300,
+  "encode_s": 1.665,
+  "arms_s": 8.772,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c0/WSD_46520458945a": {
+  "windows": 300,
+  "encode_s": 1.672,
+  "arms_s": 10.274,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c1/WSD_46c01b99e7dd": {
+  "windows": 300,
+  "encode_s": 1.657,
+  "arms_s": 9.584,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c2/WSD_472e6e6c3489": {
+  "windows": 300,
+  "encode_s": 1.636,
+  "arms_s": 9.739,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c3/WSD_4b53d4a028fe": {
+  "windows": 300,
+  "encode_s": 1.639,
+  "arms_s": 9.149,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c0/WSD_5745676a32fd": {
+  "windows": 300,
+  "encode_s": 1.659,
+  "arms_s": 9.782,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c1/WSD_59c62bd77549": {
+  "windows": 311,
+  "encode_s": 1.709,
+  "arms_s": 9.412,
+  "peak_gpu_mb": 1943.3
+ },
+ "HOLD_WSD_c2/WSD_5a6cddb3a68d": {
+  "windows": 259,
+  "encode_s": 1.419,
+  "arms_s": 7.852,
+  "peak_gpu_mb": 1758.5
+ },
+ "HOLD_WSD_c3/WSD_5a7f9e7a3c8a": {
+  "windows": 297,
+  "encode_s": 1.63,
+  "arms_s": 9.024,
+  "peak_gpu_mb": 1890.9
+ },
+ "HOLD_WSD_c0/WSD_5b700f4f3557": {
+  "windows": 298,
+  "encode_s": 1.638,
+  "arms_s": 9.17,
+  "peak_gpu_mb": 1897.0
+ },
+ "HOLD_WSD_c1/WSD_624eed3cb31e": {
+  "windows": 300,
+  "encode_s": 1.655,
+  "arms_s": 10.105,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c2/WSD_674064220e07": {
+  "windows": 300,
+  "encode_s": 1.619,
+  "arms_s": 9.42,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c3/WSD_68da17cbf447": {
+  "windows": 298,
+  "encode_s": 1.625,
+  "arms_s": 9.199,
+  "peak_gpu_mb": 1897.0
+ },
+ "HOLD_WSD_c0/WSD_6c7ffc4e5647": {
+  "windows": 300,
+  "encode_s": 1.649,
+  "arms_s": 9.872,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c1/WSD_6e1718316155": {
+  "windows": 300,
+  "encode_s": 1.646,
+  "arms_s": 9.875,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c2/WSD_6e38f8b6fdce": {
+  "windows": 217,
+  "encode_s": 1.199,
+  "arms_s": 7.188,
+  "peak_gpu_mb": 1606.8
+ },
+ "HOLD_WSD_c3/WSD_716ab31aa8c9": {
+  "windows": 297,
+  "encode_s": 1.607,
+  "arms_s": 9.662,
+  "peak_gpu_mb": 1890.9
+ },
+ "HOLD_WSD_c0/WSD_7747dad1af77": {
+  "windows": 301,
+  "encode_s": 1.652,
+  "arms_s": 9.207,
+  "peak_gpu_mb": 1906.9
+ },
+ "HOLD_WSD_c1/WSD_820261687ffc": {
+  "windows": 300,
+  "encode_s": 1.642,
+  "arms_s": 10.014,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c2/WSD_846b5babf7e9": {
+  "windows": 293,
+  "encode_s": 1.603,
+  "arms_s": 8.472,
+  "peak_gpu_mb": 1879.1
+ },
+ "HOLD_WSD_c3/WSD_898d154832a2": {
+  "windows": 283,
+  "encode_s": 1.564,
+  "arms_s": 8.391,
+  "peak_gpu_mb": 1842.8
+ },
+ "HOLD_WSD_c0/WSD_8e7aa47f72f7": {
+  "windows": 300,
+  "encode_s": 1.648,
+  "arms_s": 9.838,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c1/WSD_8f2d6c54727e": {
+  "windows": 217,
+  "encode_s": 1.184,
+  "arms_s": 7.171,
+  "peak_gpu_mb": 1606.8
+ },
+ "HOLD_WSD_c2/WSD_8fa85f1c5b50": {
+  "windows": 300,
+  "encode_s": 1.65,
+  "arms_s": 10.703,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c3/WSD_900a144cdbe7": {
+  "windows": 300,
+  "encode_s": 1.644,
+  "arms_s": 9.534,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c0/WSD_95186953e7c7": {
+  "windows": 300,
+  "encode_s": 1.647,
+  "arms_s": 10.07,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c1/WSD_964887f778af": {
+  "windows": 292,
+  "encode_s": 1.595,
+  "arms_s": 8.411,
+  "peak_gpu_mb": 1873.2
+ },
+ "HOLD_WSD_c2/WSD_9822fb668d25": {
+  "windows": 251,
+  "encode_s": 1.38,
+  "arms_s": 7.41,
+  "peak_gpu_mb": 1729.6
+ },
+ "HOLD_WSD_c3/WSD_99e818bc810e": {
+  "windows": 216,
+  "encode_s": 1.199,
+  "arms_s": 6.905,
+  "peak_gpu_mb": 1601.9
+ },
+ "HOLD_WSD_c0/WSD_9c5039a19d0f": {
+  "windows": 299,
+  "encode_s": 1.648,
+  "arms_s": 9.331,
+  "peak_gpu_mb": 1897.9
+ },
+ "HOLD_WSD_c1/WSD_9c94155afc80": {
+  "windows": 300,
+  "encode_s": 1.643,
+  "arms_s": 9.602,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c2/WSD_9ca78b4b6ef0": {
+  "windows": 300,
+  "encode_s": 1.656,
+  "arms_s": 10.057,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c3/WSD_a36a05c66c62": {
+  "windows": 300,
+  "encode_s": 1.657,
+  "arms_s": 9.577,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c0/WSD_a3eb95bd48de": {
+  "windows": 302,
+  "encode_s": 1.674,
+  "arms_s": 9.645,
+  "peak_gpu_mb": 1908.3
+ },
+ "HOLD_WSD_c1/WSD_aebee4c97815": {
+  "windows": 302,
+  "encode_s": 1.651,
+  "arms_s": 9.066,
+  "peak_gpu_mb": 1908.3
+ },
+ "HOLD_WSD_c2/WSD_af4316fc828d": {
+  "windows": 258,
+  "encode_s": 1.423,
+  "arms_s": 8.212,
+  "peak_gpu_mb": 1752.4
+ },
+ "HOLD_WSD_c3/WSD_af6ed7cd8bc9": {
+  "windows": 300,
+  "encode_s": 1.648,
+  "arms_s": 9.484,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c0/WSD_b047cc3ff1ee": {
+  "windows": 255,
+  "encode_s": 1.393,
+  "arms_s": 7.629,
+  "peak_gpu_mb": 1741.6
+ },
+ "HOLD_WSD_c1/WSD_b68ef4b2bb22": {
+  "windows": 247,
+  "encode_s": 1.357,
+  "arms_s": 7.565,
+  "peak_gpu_mb": 1713.1
+ },
+ "HOLD_WSD_c2/WSD_b83854c942bc": {
+  "windows": 300,
+  "encode_s": 1.638,
+  "arms_s": 10.521,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c3/WSD_bb3cb98721ef": {
+  "windows": 302,
+  "encode_s": 1.633,
+  "arms_s": 9.628,
+  "peak_gpu_mb": 1908.3
+ },
+ "HOLD_WSD_c0/WSD_bc4dd0bd07df": {
+  "windows": 300,
+  "encode_s": 1.659,
+  "arms_s": 9.306,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c1/WSD_bf0aa5b1157e": {
+  "windows": 300,
+  "encode_s": 1.657,
+  "arms_s": 9.68,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c2/WSD_cf1bbf2c65e8": {
+  "windows": 300,
+  "encode_s": 1.626,
+  "arms_s": 9.395,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c3/WSD_d35eb73ab72e": {
+  "windows": 300,
+  "encode_s": 1.641,
+  "arms_s": 9.741,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c0/WSD_d37e92d24f1c": {
+  "windows": 303,
+  "encode_s": 1.655,
+  "arms_s": 9.129,
+  "peak_gpu_mb": 1915.9
+ },
+ "HOLD_WSD_c1/WSD_d6df110eb86e": {
+  "windows": 299,
+  "encode_s": 1.631,
+  "arms_s": 8.979,
+  "peak_gpu_mb": 1897.9
+ },
+ "HOLD_WSD_c2/WSD_d84f65a431e1": {
+  "windows": 300,
+  "encode_s": 1.643,
+  "arms_s": 9.001,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c3/WSD_df538dc7ca9d": {
+  "windows": 300,
+  "encode_s": 1.648,
+  "arms_s": 9.983,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c0/WSD_e21460fd69fe": {
+  "windows": 298,
+  "encode_s": 1.628,
+  "arms_s": 8.991,
+  "peak_gpu_mb": 1897.0
+ },
+ "HOLD_WSD_c1/WSD_e678b123f551": {
+  "windows": 300,
+  "encode_s": 1.643,
+  "arms_s": 9.294,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c2/WSD_e82dda81f083": {
+  "windows": 300,
+  "encode_s": 1.636,
+  "arms_s": 9.553,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c3/WSD_e8df04235f67": {
+  "windows": 176,
+  "encode_s": 0.975,
+  "arms_s": 4.174,
+  "peak_gpu_mb": 1461.7
+ },
+ "HOLD_WSD_c0/WSD_e8edeff9a7b0": {
+  "windows": 303,
+  "encode_s": 1.662,
+  "arms_s": 9.332,
+  "peak_gpu_mb": 1915.9
+ },
+ "HOLD_WSD_c1/WSD_ecb9a2267f58": {
+  "windows": 300,
+  "encode_s": 1.643,
+  "arms_s": 9.596,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c2/WSD_ed1275fbcbbb": {
+  "windows": 301,
+  "encode_s": 1.665,
+  "arms_s": 9.339,
+  "peak_gpu_mb": 1906.9
+ },
+ "HOLD_WSD_c3/WSD_eed92289f4e9": {
+  "windows": 300,
+  "encode_s": 1.647,
+  "arms_s": 9.263,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c0/WSD_ef5ced9cb114": {
+  "windows": 302,
+  "encode_s": 1.652,
+  "arms_s": 9.632,
+  "peak_gpu_mb": 1908.3
+ },
+ "HOLD_WSD_c1/WSD_f040896a9962": {
+  "windows": 300,
+  "encode_s": 1.628,
+  "arms_s": 9.543,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c2/WSD_f0abf18880c8": {
+  "windows": 292,
+  "encode_s": 1.601,
+  "arms_s": 9.337,
+  "peak_gpu_mb": 1873.2
+ },
+ "HOLD_WSD_c3/WSD_f4650cd07704": {
+  "windows": 300,
+  "encode_s": 1.653,
+  "arms_s": 9.623,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c0/WSD_fa1ae4d5d0ec": {
+  "windows": 217,
+  "encode_s": 1.165,
+  "arms_s": 7.253,
+  "peak_gpu_mb": 1606.8
+ },
+ "HOLD_WSD_c1/WSD_fbd5863e872e": {
+  "windows": 300,
+  "encode_s": 1.633,
+  "arms_s": 9.804,
+  "peak_gpu_mb": 1902.0
+ },
+ "HOLD_WSD_c2/WSD_fc227480fcfb": {
+  "windows": 205,
+  "encode_s": 1.117,
+  "arms_s": 5.765,
+  "peak_gpu_mb": 1564.3
+ }
+}

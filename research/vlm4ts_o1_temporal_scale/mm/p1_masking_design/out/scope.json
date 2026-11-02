@@ -1,0 +1,2183 @@
+{
+ "n_series": 435,
+ "encodes": 42195,
+ "cap": 45000,
+ "excluded": [],
+ "series": [
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_CLEAN",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BUMP_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BURST_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BUMP_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BURST_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BUMP_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BURST_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BUMP_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BURST_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BUMP_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BURST_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BUMP_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BURST_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BUMP_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BURST_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BUMP_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BURST_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BUMP_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BURST_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BUMP_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BURST_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BUMP_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BURST_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BUMP_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BURST_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BUMP_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BURST_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BUMP_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s0_BURST_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_CLEAN",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BUMP_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BURST_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BUMP_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BURST_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BUMP_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BURST_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BUMP_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BURST_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BUMP_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BURST_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BUMP_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BURST_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BUMP_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BURST_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BUMP_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BURST_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BUMP_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BURST_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BUMP_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BURST_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BUMP_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BURST_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BUMP_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BURST_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BUMP_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BURST_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BUMP_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s1_BURST_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_CLEAN",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BUMP_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BURST_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BUMP_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BURST_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BUMP_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BURST_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BUMP_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BURST_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BUMP_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BURST_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BUMP_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BURST_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BUMP_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BURST_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BUMP_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BURST_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BUMP_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BURST_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BUMP_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BURST_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BUMP_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BURST_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BUMP_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BURST_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BUMP_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BURST_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BUMP_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s2_BURST_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_CLEAN",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BUMP_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BURST_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BUMP_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BURST_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BUMP_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BURST_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BUMP_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BURST_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BUMP_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BURST_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BUMP_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BURST_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BUMP_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BURST_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BUMP_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BURST_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BUMP_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BURST_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BUMP_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BURST_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BUMP_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BURST_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BUMP_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BURST_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BUMP_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BURST_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BUMP_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s3_BURST_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_CLEAN",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BUMP_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BURST_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BUMP_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BURST_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BUMP_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BURST_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BUMP_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BURST_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BUMP_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BURST_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BUMP_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BURST_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BUMP_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BURST_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BUMP_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BURST_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BUMP_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BURST_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BUMP_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BURST_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BUMP_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BURST_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BUMP_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BURST_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BUMP_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BURST_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BUMP_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_TT",
+   "series": "TT_s4_BURST_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_CLEAN",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BUMP_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BURST_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BUMP_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BURST_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BUMP_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BURST_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BUMP_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BURST_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BUMP_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BURST_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BUMP_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BURST_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BUMP_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BURST_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BUMP_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BURST_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BUMP_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BURST_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BUMP_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BURST_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BUMP_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BURST_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BUMP_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BURST_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BUMP_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BURST_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BUMP_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s0_BURST_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_CLEAN",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BUMP_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BURST_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BUMP_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BURST_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BUMP_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BURST_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BUMP_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BURST_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BUMP_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BURST_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BUMP_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BURST_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BUMP_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BURST_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BUMP_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BURST_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BUMP_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BURST_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BUMP_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BURST_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BUMP_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BURST_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BUMP_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BURST_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BUMP_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BURST_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BUMP_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s1_BURST_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_CLEAN",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BUMP_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BURST_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BUMP_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BURST_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BUMP_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BURST_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BUMP_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BURST_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BUMP_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BURST_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BUMP_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BURST_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BUMP_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BURST_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BUMP_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BURST_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BUMP_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BURST_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BUMP_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BURST_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BUMP_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BURST_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BUMP_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BURST_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BUMP_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BURST_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BUMP_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s2_BURST_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_CLEAN",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BUMP_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BURST_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BUMP_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BURST_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BUMP_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BURST_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BUMP_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BURST_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BUMP_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BURST_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BUMP_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BURST_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BUMP_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BURST_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BUMP_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BURST_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BUMP_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BURST_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BUMP_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BURST_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BUMP_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BURST_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BUMP_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BURST_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BUMP_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BURST_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BUMP_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s3_BURST_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_CLEAN",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BUMP_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BURST_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BUMP_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BURST_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BUMP_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BURST_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BUMP_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BURST_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BUMP_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BURST_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BUMP_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BURST_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BUMP_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BURST_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BUMP_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BURST_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BUMP_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BURST_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BUMP_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BURST_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BUMP_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BURST_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BUMP_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BURST_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BUMP_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BURST_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BUMP_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_RG",
+   "series": "RG_s4_BURST_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_CLEAN",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BUMP_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BURST_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BUMP_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BURST_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BUMP_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BURST_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BUMP_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BURST_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BUMP_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BURST_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BUMP_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BURST_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BUMP_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BURST_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BUMP_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BURST_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BUMP_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BURST_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BUMP_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BURST_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BUMP_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BURST_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BUMP_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BURST_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BUMP_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BURST_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BUMP_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s0_BURST_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_CLEAN",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BUMP_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BURST_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BUMP_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BURST_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BUMP_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BURST_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BUMP_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BURST_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BUMP_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BURST_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BUMP_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BURST_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BUMP_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BURST_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BUMP_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BURST_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BUMP_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BURST_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BUMP_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BURST_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BUMP_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BURST_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BUMP_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BURST_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BUMP_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BURST_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BUMP_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s1_BURST_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_CLEAN",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BUMP_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BURST_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BUMP_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BURST_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BUMP_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BURST_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BUMP_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BURST_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BUMP_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BURST_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BUMP_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BURST_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BUMP_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BURST_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BUMP_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BURST_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BUMP_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BURST_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BUMP_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BURST_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BUMP_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BURST_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BUMP_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BURST_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BUMP_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BURST_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BUMP_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s2_BURST_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_CLEAN",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BUMP_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BURST_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BUMP_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BURST_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BUMP_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BURST_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BUMP_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BURST_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BUMP_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BURST_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BUMP_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BURST_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BUMP_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BURST_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BUMP_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BURST_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BUMP_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BURST_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BUMP_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BURST_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BUMP_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BURST_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BUMP_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BURST_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BUMP_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BURST_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BUMP_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s3_BURST_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_CLEAN",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BUMP_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BURST_R1_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BUMP_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BURST_R1_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BUMP_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BURST_R1_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BUMP_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BURST_R2_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BUMP_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BURST_R2_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BUMP_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BURST_R2_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BUMP_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BURST_R3_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BUMP_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BURST_R3_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BUMP_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BURST_R3_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BUMP_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BURST_R5_L30",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BUMP_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BURST_R5_L120",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BUMP_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BURST_R5_L240",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BUMP_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BURST_R1_L480",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BUMP_RARE",
+   "windows": 97
+  },
+  {
+   "dataset": "SYNP1_OU",
+   "series": "OU_s4_BURST_RARE",
+   "windows": 97
+  }
+ ]
+}

@@ -1,6 +1,29 @@
 # MM：ViT4TS Stage 1 memory matching（ad-hoc 探索，2026-10-31）
 
-## 現況（2026-11-02；owner 決定以封存紀錄合併進 `main`）
+## 目前判定／修正索引（2026-11-02；回應 PR #51 Reviewer 修正任務 comment 6580939919）
+- **勘誤與限縮全文：** [`P51_REVIEW_CORRECTIONS.md`](P51_REVIEW_CORRECTIONS.md)。只讀，0 encode、0 label access；下方原文保留不改。
+- **封存判定不變：**
+  - UCR：`MEMORY_GAIN_CONFIRMED`（+0.2901，97.5% CI [+0.2177, +0.3650]），屬於 `SEQUENCE_DISJOINT_WITHIN_FAMILY_VALIDATION`，**不是** source-disjoint（82 條＝82 個內容群集）。
+  - WSD：`INCONCLUSIVE`。
+- **下方舊段落被限縮的說法：**
+  1. 「增益來自 median → kNN」改為：原型壓縮（+0.1235）與距離聚合 median→k3（+0.1650）兩軸都有貢獻，時間排除約為 0（+0.0016）。
+  2. 「勝過 TSB-AD MP」只在 95% 次要指標上成立（97.5% CI 含 0），而且 Facility domain 是反向（−0.0695）。
+  3. P1 的「每窗口獨立 min-max」是事實錯誤：上游是對整條序列 detrend + Min-Max，Y 軸固定 (0, 1)。
+  4. 「GPU 峰值 29.2 GB」應為 29,187.7 MiB。
+- **Reviewer gate：** `UCR_MEMORY_GAIN_PROTOCOL_PASS / CLAIM_SCOPE_REVISION_REQUIRED / MM4_NOT_AUTHORIZED`。PR 維持 Draft。
+
+## 現況（2026-11-02；P0→P3 完成，Draft PR #51）
+- **P0**（[結果](p0_holdout_audit/P0_RESULT.md)）：`P0_ELIGIBLE_LIST_FROZEN`。合格 UCR 83／WSD 79；UCR 非 eval 候選中有 58 條與已讀序列重疊，Tuning 集 11 條排除。
+- **P1**（[結果](p1_masking_design/P1_RESULT.md)，合成）：
+  - `K3_ANTI_MASKING` = SUPPORTED（+0.069），**事前的計數模型被否證**。
+  - k1 只在沒有重複異常時略好（R=1 為 −0.015）。
+  - 長事件自我遮蔽有方向，但未達門檻。
+- **P3**（[結果](p3_holdout_run/P3_RESULT.md)；C* = OEWK，依 P2 規則）：
+  - **UCR：`MEMORY_GAIN_CONFIRMED`**，OEWK − M0 = +0.290，97.5% CI [+0.218, +0.365]，73/82 改善；勉強勝過 TSB-AD MP（+0.088，95% CI 下界 +0.004）。但重疊排除對 k3 沒有效果，增益來自 median → kNN；k1 比 k3 更好（−0.033）。
+  - **WSD：`INCONCLUSIVE`**（+0.020）。重疊排除有效（+0.044），k3 > k1，但 median 類 arm 最好；固定 α 的 F1 為 0.602 vs M0 0.395（次要指標）。
+- **可主張的範圍：** ViT4TS 的 median 參考 → kNN patch order statistic，在 UCR sequence-disjoint 序列上確認。不能主張重疊排除或 k=3 是普遍的主要機制；新穎性仍受 Matrix Profile 先行研究限制。
+
+## 現況（2026-11-02；owner 決定以封存紀錄合併進 `main`）—— 歷史紀錄
 - **合併的意義：** 依 owner 2026-11-02 的決定，PR #50 以 merge commit 合併進 `main`，作為**可重現的探索性紀錄**。它不是 PASS、不是 confirm、不是新穎性認證，也不授權重跑或任何新的 GPU／API／資料下載／標籤存取。所有封存 commit（`e6649e7`、`4632a75`、`43eec4c`、`33b031e`、`3f64a5f`、`10de962`）原樣保留在歷史中。Reviewer review 5726270156／5726309977 原本寫「維持 Draft、不 merge」；這次合併是 owner 的決定，不改變任何 Reviewer 判定。
 - **Reviewer 最終判定：**
   - MM-D：`TECHNICAL_ACCEPT / INFERENCE_RESTRICT / MM3_NO_GO_YET`（D1 `PREREG_PASS_BUT_FRAGILE`）。
@@ -55,6 +78,9 @@ Owner 決定（2026-10-31）：VLM 固定為 Delete-only 的誤報移除器，�
 | MM-R | PR #50 審查後的 CPU-only 核對 | — | [mmr/MMR_RECONCILIATION.md](mmr/MMR_RECONCILIATION.md)、[提案 v2](mmr/MM_NEXT_PROPOSAL_v2.md) |
 | MM-D | cardinality-matched 隨機排除診斷（A3+NABDEV+NABU 145 條，重新 encode 6,917 次） | [mmd/mmd_predictions.md](mmd/mmd_predictions.md) | [mmd/MMD_RESULT.md](mmd/MMD_RESULT.md) |
 | RX_far | 乾淨的隨機排除對照：保留重疊窗口，只排除遠窗口（145 條，0 encode） | [rxf/rxf_predictions.md](rxf/rxf_predictions.md) | [rxf/RXF_RESULT.md](rxf/RXF_RESULT.md) |
+| P0 | UCR／WSD 非 eval 序列的資格與來源稽核（不讀標籤，CPU） | [p0_holdout_audit/P0_PROTOCOL.md](p0_holdout_audit/P0_PROTOCOL.md) | [p0_holdout_audit/P0_RESULT.md](p0_holdout_audit/P0_RESULT.md) |
+| P1 | 重複異常 masking 與長事件自我遮蔽的合成否證（435 條，42,195 次 encode） | [p1_masking_design/P1_DESIGN.md](p1_masking_design/P1_DESIGN.md) | [p1_masking_design/P1_RESULT.md](p1_masking_design/P1_RESULT.md) |
+| P2 → P3 | UCR 82／WSD 79 sequence-disjoint 驗證（82,297 次 encode） | [p3_holdout_run/P2_PROTOCOL.md](p3_holdout_run/P2_PROTOCOL.md) | [p3_holdout_run/P3_RESULT.md](p3_holdout_run/P3_RESULT.md) |
 
 ## MM-2 當時的結論（歷史紀錄；「唯一」與「勝過 POLY」已由 MM-R 更正）
 - **點異常（A3/A4）：memory 改動沒有任何效果。** 所有 arm 的 |dM2| ≤ 0.004；原始數值基線的 M1 仍高約 0.42–0.44。

@@ -1,0 +1,22 @@
+{
+ "UCR": {
+  "AP_k3_ovl - M0": true,
+  "AP_k3_ovl - AP_k3_self": true,
+  "AP_k3_ovl - AP_k1_ovl": true,
+  "AP_k3_ovl - MP": true,
+  "AP_k1_ovl - M0": true,
+  "M0 - MP": true,
+  "macro_VUS": true,
+  "n_clusters_eq_n_series": true
+ },
+ "WSD": {
+  "AP_k3_ovl - M0": true,
+  "AP_k3_ovl - AP_k3_self": true,
+  "AP_k3_ovl - AP_k1_ovl": true,
+  "AP_k3_ovl - POLY": true,
+  "AP_k1_ovl - M0": true,
+  "M0 - POLY": true,
+  "macro_VUS": true,
+  "n_clusters_eq_n_series": true
+ }
+}

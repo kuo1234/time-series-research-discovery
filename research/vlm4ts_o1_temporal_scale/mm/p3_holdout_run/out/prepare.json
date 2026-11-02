@@ -1,0 +1,29 @@
+{
+ "n": 161,
+ "by_family": {
+  "UCR": 82,
+  "WSD": 79
+ },
+ "windows": 82297,
+ "dropped_cost_policy": [
+  {
+   "oid": "76dee32c07a9",
+   "family": "UCR",
+   "n_windows": 14958
+  }
+ ],
+ "datasets": [
+  "HOLD_UCR_c0",
+  "HOLD_UCR_c1",
+  "HOLD_UCR_c2",
+  "HOLD_UCR_c3",
+  "HOLD_UCR_c4",
+  "HOLD_UCR_c5",
+  "HOLD_UCR_c6",
+  "HOLD_UCR_c7",
+  "HOLD_WSD_c0",
+  "HOLD_WSD_c1",
+  "HOLD_WSD_c2",
+  "HOLD_WSD_c3"
+ ]
+}

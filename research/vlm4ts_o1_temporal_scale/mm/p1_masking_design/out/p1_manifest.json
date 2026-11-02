@@ -1,0 +1,10013 @@
+{
+ "design": {
+  "T": 6000,
+  "W": 240,
+  "S": 60,
+  "OVL": 3,
+  "BASE": 20261102,
+  "NSEED": 5,
+  "BGS": [
+   "TT",
+   "RG",
+   "OU"
+  ],
+  "SHAPES": [
+   "BUMP",
+   "BURST"
+  ],
+  "H1_CELLS": [
+   [
+    1,
+    30
+   ],
+   [
+    1,
+    120
+   ],
+   [
+    1,
+    240
+   ],
+   [
+    2,
+    30
+   ],
+   [
+    2,
+    120
+   ],
+   [
+    2,
+    240
+   ],
+   [
+    3,
+    30
+   ],
+   [
+    3,
+    120
+   ],
+   [
+    3,
+    240
+   ],
+   [
+    5,
+    30
+   ],
+   [
+    5,
+    120
+   ],
+   [
+    5,
+    240
+   ]
+  ],
+  "H2_CELLS": [
+   [
+    1,
+    480
+   ]
+  ],
+  "EDGE": 300,
+  "GAP": 480,
+  "RARE_LEN": 240,
+  "n_series": 435,
+  "n_windows_per_series": 97,
+  "encodes_total": 42195
+ },
+ "series": [
+  {
+   "name": "TT_s0_CLEAN",
+   "bg": "TT",
+   "seed": 0,
+   "events": [],
+   "sha256": "3b77da0d563294205a0d0f217b1a3eefb28a3fab80c9e993a8034a7a33404307",
+   "kind": "CLEAN",
+   "R": 0,
+   "L": 0,
+   "shape": null,
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BUMP_R1_L30",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     2966,
+     2995
+    ]
+   ],
+   "sha256": "719bb3cd27a50c8216c3303b3190298e5d4bd859e5a0921924542660513cc5f7",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BURST_R1_L30",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     1258,
+     1287
+    ]
+   ],
+   "sha256": "66f8f558f6f2a509640e8564551d0dc56cb3796c0c529a060151158a4ca0255b",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BUMP_R1_L120",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     882,
+     1001
+    ]
+   ],
+   "sha256": "a341c8ce0e3df3951253d0fc2adca83f25fc1b9b52427f413659430331535c07",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BURST_R1_L120",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     3198,
+     3317
+    ]
+   ],
+   "sha256": "bcef92a36b23d010d196c4ce123b8952c95e84cf735de0e2fe774ef1d430f096",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BUMP_R1_L240",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     680,
+     919
+    ]
+   ],
+   "sha256": "b7c4f19d11c173bf2e1368ce1f1062c502284406f5e29d9f2f2a1f04a07a9571",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BURST_R1_L240",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     1371,
+     1610
+    ]
+   ],
+   "sha256": "e1d30724d81d708767faeb2688c29ee75a9bf0c4f12cd3703c4bbb401d738e54",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BUMP_R2_L30",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     1370,
+     1399
+    ],
+    [
+     3520,
+     3549
+    ]
+   ],
+   "sha256": "f369c25ec0f9f8229e40b24d798fee627e3e20957fad93a72071387400509449",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BURST_R2_L30",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     3488,
+     3517
+    ],
+    [
+     4652,
+     4681
+    ]
+   ],
+   "sha256": "3b26db94fbdc11ddaabbd452b55c04bcfb8562a35633e37df9682cbe982a7485",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BUMP_R2_L120",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     788,
+     907
+    ],
+    [
+     2996,
+     3115
+    ]
+   ],
+   "sha256": "2661e4eb628c483a0aa0b644adbac6c887f35a8e940cd2368651f1f260684d78",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BURST_R2_L120",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     2545,
+     2664
+    ],
+    [
+     4887,
+     5006
+    ]
+   ],
+   "sha256": "d3a6e6a4a5bd31f49213473b8c81c9c0d1a518cf1501b481840da838482f8d0c",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BUMP_R2_L240",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     585,
+     824
+    ],
+    [
+     3591,
+     3830
+    ]
+   ],
+   "sha256": "0d77d5e58b1bdcb85269e876867ded437e16356eb743dcc0049f562869326168",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BURST_R2_L240",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     1566,
+     1805
+    ],
+    [
+     3406,
+     3645
+    ]
+   ],
+   "sha256": "cc943b591ae8e3c2f959335fcbd363a9173f17a3ae98ce5b9a98886498e215b6",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BUMP_R3_L30",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     2995,
+     3024
+    ],
+    [
+     4032,
+     4061
+    ],
+    [
+     5334,
+     5363
+    ]
+   ],
+   "sha256": "84a82b1093a70395b290954506b6aa697cc2754828c41cf2d5451b23e6bdb27b",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BURST_R3_L30",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     1157,
+     1186
+    ],
+    [
+     2447,
+     2476
+    ],
+    [
+     3682,
+     3711
+    ]
+   ],
+   "sha256": "9689d946a247184bdc13a95d8cd5cbac7c157cf8bc935f4b3b665a92c5d34dad",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BUMP_R3_L120",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     2258,
+     2377
+    ],
+    [
+     2947,
+     3066
+    ],
+    [
+     4915,
+     5034
+    ]
+   ],
+   "sha256": "ca0ef8e5b14693230588cc9728b0e197e566b1ff384e1d15b8533b833b9e58c6",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BURST_R3_L120",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     2299,
+     2418
+    ],
+    [
+     3158,
+     3277
+    ],
+    [
+     4386,
+     4505
+    ]
+   ],
+   "sha256": "c6da1e8dd733e355acb0dd1d8b8c5c2042012fe8df9edcad17f08fd2e8c5600f",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BUMP_R3_L240",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     2182,
+     2421
+    ],
+    [
+     4072,
+     4311
+    ],
+    [
+     5181,
+     5420
+    ]
+   ],
+   "sha256": "13e880307a2c2096545da94150888160408f353d924de3c4ccc5f26bdf65fe9d",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BURST_R3_L240",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     964,
+     1203
+    ],
+    [
+     2171,
+     2410
+    ],
+    [
+     5268,
+     5507
+    ]
+   ],
+   "sha256": "79b44f58b1950f15af0355995d3fbed58156b2f229856120f1feac570fa440d1",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BUMP_R5_L30",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     871,
+     900
+    ],
+    [
+     1562,
+     1591
+    ],
+    [
+     2104,
+     2133
+    ],
+    [
+     3996,
+     4025
+    ],
+    [
+     5392,
+     5421
+    ]
+   ],
+   "sha256": "dd6eb3d83e22720d9fec8cbf8e3af0499f467ea8469f4cda8df6993d2f266747",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BURST_R5_L30",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     378,
+     407
+    ],
+    [
+     1359,
+     1388
+    ],
+    [
+     3494,
+     3523
+    ],
+    [
+     4512,
+     4541
+    ],
+    [
+     5271,
+     5300
+    ]
+   ],
+   "sha256": "17b2320c34866f3191138c1e925ef4ce683d1698db925117dc4d20fd141b6ab4",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BUMP_R5_L120",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     597,
+     716
+    ],
+    [
+     2622,
+     2741
+    ],
+    [
+     3328,
+     3447
+    ],
+    [
+     4469,
+     4588
+    ],
+    [
+     5143,
+     5262
+    ]
+   ],
+   "sha256": "f8e23a3de0a21382dfa42928dc3c34dd041d1eef0c768e6ffb1c322ff0678076",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BURST_R5_L120",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     1318,
+     1437
+    ],
+    [
+     2283,
+     2402
+    ],
+    [
+     3003,
+     3122
+    ],
+    [
+     4871,
+     4990
+    ],
+    [
+     5505,
+     5624
+    ]
+   ],
+   "sha256": "c87f55ff7bd2bbe961df0a8ee227543212943062d057bf0816f6cf1b6299f28b",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BUMP_R5_L240",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     1405,
+     1644
+    ],
+    [
+     2197,
+     2436
+    ],
+    [
+     3198,
+     3437
+    ],
+    [
+     3945,
+     4184
+    ],
+    [
+     5269,
+     5508
+    ]
+   ],
+   "sha256": "6b3f92fb9156b0ba4da354229147a4cd120890d1cca0851745844fe8340ec448",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BURST_R5_L240",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     348,
+     587
+    ],
+    [
+     2404,
+     2643
+    ],
+    [
+     3270,
+     3509
+    ],
+    [
+     4459,
+     4698
+    ],
+    [
+     5409,
+     5648
+    ]
+   ],
+   "sha256": "44b0b96c6d43e579b26e309d55e0474b8bff060fb6efa4a8f260fce39f9befff",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BUMP_R1_L480",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     2905,
+     3384
+    ]
+   ],
+   "sha256": "52261d73a73c57e4c72c411581b1963a141b7584d255a953d556461aa58b0b7e",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BURST_R1_L480",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     3599,
+     4078
+    ]
+   ],
+   "sha256": "1c2d714202ae3efea601df713b2baf2e7f0706468a67289115fbdbf2a9ff8050",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s0_BUMP_RARE",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     331,
+     450
+    ]
+   ],
+   "sha256": "a308c3edc9907368f80fe5f85664088d10ff9437be90959c1275b28bb7cf6115",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": [
+    1226,
+    1465
+   ]
+  },
+  {
+   "name": "TT_s0_BURST_RARE",
+   "bg": "TT",
+   "seed": 0,
+   "events": [
+    [
+     402,
+     521
+    ]
+   ],
+   "sha256": "0be60b888ef2efc9c8f3839c9d059fda1d6e21883131647213ec1079eabff39c",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": [
+    5030,
+    5269
+   ]
+  },
+  {
+   "name": "TT_s1_CLEAN",
+   "bg": "TT",
+   "seed": 1,
+   "events": [],
+   "sha256": "a344828c46f2e4daf66a4efb61766f6f66aa82caee306c36cb44c73cb9ba3be3",
+   "kind": "CLEAN",
+   "R": 0,
+   "L": 0,
+   "shape": null,
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BUMP_R1_L30",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     5320,
+     5349
+    ]
+   ],
+   "sha256": "006644388e44fd03e3ff61e857950f953cd4404e28fb3f4c7e2f7cfb5364fb60",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BURST_R1_L30",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     3002,
+     3031
+    ]
+   ],
+   "sha256": "8e0ca34ac1ba6f42eabfb820283bbbb7a9ac39f084f63c1b684037b31d158011",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BUMP_R1_L120",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     4499,
+     4618
+    ]
+   ],
+   "sha256": "fdf400b3074b58c85499b6fac1506bcc84f6555c55531b6faee5b0fc27bd1416",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BURST_R1_L120",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     1339,
+     1458
+    ]
+   ],
+   "sha256": "f8800cb6f215d05e61a43b0da922314bbacb6b12f1b0e90da843cf317daf12e6",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BUMP_R1_L240",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     5167,
+     5406
+    ]
+   ],
+   "sha256": "e0a49effa36e7cefb0ce13a719b2df0ebde3257b2e7c22f8ab55b5315c57154d",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BURST_R1_L240",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     506,
+     745
+    ]
+   ],
+   "sha256": "597d821cd310e34536787b992094cd8822352dce11f8fe8eba7bfbeadcaf22d3",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BUMP_R2_L30",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     812,
+     841
+    ],
+    [
+     3836,
+     3865
+    ]
+   ],
+   "sha256": "bc530bdb9d8432a0d7a2d9d4da336f1c141e2c0c27c739a92929eb593318a274",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BURST_R2_L30",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     2434,
+     2463
+    ],
+    [
+     4629,
+     4658
+    ]
+   ],
+   "sha256": "785768aa25a4b1ab0d81fb18599309f0596e21bb49971b3df85c851535d83774",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BUMP_R2_L120",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     3377,
+     3496
+    ],
+    [
+     4680,
+     4799
+    ]
+   ],
+   "sha256": "734ffc0627e961884209e974c9ac1887e4790c27d6f869a233ac91b7efe79522",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BURST_R2_L120",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     1571,
+     1690
+    ],
+    [
+     5523,
+     5642
+    ]
+   ],
+   "sha256": "d2126a144135c9a655034adffc66af25f171311e1461dd3a16aad5ef0b6944e0",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BUMP_R2_L240",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     3014,
+     3253
+    ],
+    [
+     4727,
+     4966
+    ]
+   ],
+   "sha256": "b3c74a774484559209dd16574bfa73dd0dd903ba74b1e68ff7d2760bac8d0f75",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BURST_R2_L240",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     476,
+     715
+    ],
+    [
+     5103,
+     5342
+    ]
+   ],
+   "sha256": "20798deee99699aaff5f33e893d23d56452f46e2f87e9f2f670797d3145a2c8c",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BUMP_R3_L30",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     1437,
+     1466
+    ],
+    [
+     2309,
+     2338
+    ],
+    [
+     2841,
+     2870
+    ]
+   ],
+   "sha256": "3a4bb6df439ffb361e4ce27f673306ddde26ac3a1f7c842c90e07b59b0449a28",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BURST_R3_L30",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     652,
+     681
+    ],
+    [
+     2611,
+     2640
+    ],
+    [
+     5527,
+     5556
+    ]
+   ],
+   "sha256": "8917105f046e1a4e896608ee3690ccd7005550b7219ce863b3418386f4b776a4",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BUMP_R3_L120",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     2156,
+     2275
+    ],
+    [
+     2917,
+     3036
+    ],
+    [
+     4359,
+     4478
+    ]
+   ],
+   "sha256": "55a527bf5b5c19a9cd1729270964672011286d7c81f01d76b70567a487c0ec05",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BURST_R3_L120",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     2981,
+     3100
+    ],
+    [
+     4185,
+     4304
+    ],
+    [
+     5129,
+     5248
+    ]
+   ],
+   "sha256": "bf0879615adac57cb83d702cbc9a318c8d42595ff5b1071c8bc76cb24c9be212",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BUMP_R3_L240",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     1474,
+     1713
+    ],
+    [
+     2310,
+     2549
+    ],
+    [
+     3235,
+     3474
+    ]
+   ],
+   "sha256": "96f1f43037018ca012f980705c813f25e37bd18448a45c26503b870e142d3c81",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BURST_R3_L240",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     1688,
+     1927
+    ],
+    [
+     4342,
+     4581
+    ],
+    [
+     5265,
+     5504
+    ]
+   ],
+   "sha256": "cc69edb021259898eaffea5879dd4b50cbf1bcac7a45e45672056c4696a7831b",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BUMP_R5_L30",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     477,
+     506
+    ],
+    [
+     1120,
+     1149
+    ],
+    [
+     2673,
+     2702
+    ],
+    [
+     3415,
+     3444
+    ],
+    [
+     4335,
+     4364
+    ]
+   ],
+   "sha256": "60e6840a1be8e5adc318523f08536a55c524d41b5a117c187c4c22bd784c8e9f",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BURST_R5_L30",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     793,
+     822
+    ],
+    [
+     1762,
+     1791
+    ],
+    [
+     2757,
+     2786
+    ],
+    [
+     3410,
+     3439
+    ],
+    [
+     4587,
+     4616
+    ]
+   ],
+   "sha256": "42ceca28f8b415190d5f24872cd3a6483e394f3705ccf6ff19cf7d024cd9eea2",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BUMP_R5_L120",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     525,
+     644
+    ],
+    [
+     1305,
+     1424
+    ],
+    [
+     2519,
+     2638
+    ],
+    [
+     3820,
+     3939
+    ],
+    [
+     4663,
+     4782
+    ]
+   ],
+   "sha256": "64464fc851394ca46eb8c36c9f99f45cfb9d818bada84cd1359a5699d86218e5",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BURST_R5_L120",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     580,
+     699
+    ],
+    [
+     2219,
+     2338
+    ],
+    [
+     3019,
+     3138
+    ],
+    [
+     4227,
+     4346
+    ],
+    [
+     4940,
+     5059
+    ]
+   ],
+   "sha256": "009705b6d11d437b39329b8ee352e91cc2ade8b51fb29bbd08d853df5e0610d6",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BUMP_R5_L240",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     607,
+     846
+    ],
+    [
+     1955,
+     2194
+    ],
+    [
+     2723,
+     2962
+    ],
+    [
+     3524,
+     3763
+    ],
+    [
+     4822,
+     5061
+    ]
+   ],
+   "sha256": "dd8c11c258b15e7cc72392a61c708843d43acc8d546a677828351d37728f3a7b",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BURST_R5_L240",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     496,
+     735
+    ],
+    [
+     2292,
+     2531
+    ],
+    [
+     3257,
+     3496
+    ],
+    [
+     4086,
+     4325
+    ],
+    [
+     4855,
+     5094
+    ]
+   ],
+   "sha256": "f9f272658056c2ef0b0f5f73e81b7bd54bdeb8d806764acc1b555afbdf10ed1d",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BUMP_R1_L480",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     620,
+     1099
+    ]
+   ],
+   "sha256": "4ad1dc554b53464f26d9a32ffee2cfe5549bf91addd1dd3b4505839a2ab9300d",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BURST_R1_L480",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     1316,
+     1795
+    ]
+   ],
+   "sha256": "b386978e733c1c647e665c23efffeab53a5c3c5f314f049b6aa7e314b5f59c70",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s1_BUMP_RARE",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     3411,
+     3530
+    ]
+   ],
+   "sha256": "8ee7f3b89d9edf3bda8c82f95071c16102557292e7a953892ce6238b3ab5ba80",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": [
+    2582,
+    2821
+   ]
+  },
+  {
+   "name": "TT_s1_BURST_RARE",
+   "bg": "TT",
+   "seed": 1,
+   "events": [
+    [
+     353,
+     472
+    ]
+   ],
+   "sha256": "55d6da9009cb0015d3104bfb2f6b1be7db616caf8b93d374f27c34089c1e629f",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": [
+    1390,
+    1629
+   ]
+  },
+  {
+   "name": "TT_s2_CLEAN",
+   "bg": "TT",
+   "seed": 2,
+   "events": [],
+   "sha256": "e6999c04673c864842b4a0d9df06ee822f953e3968522a62bff28dd30d944c83",
+   "kind": "CLEAN",
+   "R": 0,
+   "L": 0,
+   "shape": null,
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BUMP_R1_L30",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     383,
+     412
+    ]
+   ],
+   "sha256": "e7cd56de945e58d0df94e31b9ea94137a5bc788a14ec0e509ad199f6a11e443e",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BURST_R1_L30",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     4548,
+     4577
+    ]
+   ],
+   "sha256": "d9a1d8e361c1188db17cb3df3394b3b97667d0ec099df6016a5a9c2f003fea15",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BUMP_R1_L120",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     4841,
+     4960
+    ]
+   ],
+   "sha256": "19227f852ac027d8ee6124f53242ec52b7c67e3373a2904fd79cf8852be45d26",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BURST_R1_L120",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     2682,
+     2801
+    ]
+   ],
+   "sha256": "cd8156d8475b39fafd2913f81e7afa77339cd4d1c24428c0378072f44724c6f0",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BUMP_R1_L240",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     494,
+     733
+    ]
+   ],
+   "sha256": "35e7683834b52b7f3f2029185d555cef9450ae888fff8555c2e47f55e25ab99a",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BURST_R1_L240",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     3691,
+     3930
+    ]
+   ],
+   "sha256": "2b387df9751daf5664ffa5a5f449d7eccbd883dc1ec82f8907e4f81587b1b590",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BUMP_R2_L30",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     4856,
+     4885
+    ],
+    [
+     5402,
+     5431
+    ]
+   ],
+   "sha256": "fb49e1935fcbb49dba07f2336068ee53ef6285d16240181f23324aab65782b5d",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BURST_R2_L30",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     1205,
+     1234
+    ],
+    [
+     3740,
+     3769
+    ]
+   ],
+   "sha256": "449f238888f9545bb7f40c3807dabdda66a56c408144a371ffd1f3d419334505",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BUMP_R2_L120",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     1265,
+     1384
+    ],
+    [
+     2948,
+     3067
+    ]
+   ],
+   "sha256": "ce04a773b9674162c3cacabc0ad01453b45694759a0597b0e32537467e379076",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BURST_R2_L120",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     465,
+     584
+    ],
+    [
+     2104,
+     2223
+    ]
+   ],
+   "sha256": "3d56eb8896005fd66214e44e495ef653c652f5692a4bb10adfcd872b968cc7be",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BUMP_R2_L240",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     1728,
+     1967
+    ],
+    [
+     3194,
+     3433
+    ]
+   ],
+   "sha256": "d9d776c3817790e4c3a0183d65c16987dbcc5bc8211fc8535cac4b354f9b9dbf",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BURST_R2_L240",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     329,
+     568
+    ],
+    [
+     1432,
+     1671
+    ]
+   ],
+   "sha256": "fa658f2f38a171995ac45c76b44d72cf6ccd57f55624acc3b37f101fff4bce39",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BUMP_R3_L30",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     345,
+     374
+    ],
+    [
+     998,
+     1027
+    ],
+    [
+     3466,
+     3495
+    ]
+   ],
+   "sha256": "db850426653f1ff8245471902d438e9aa50f316d9de142a047bd172bdd2c558b",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BURST_R3_L30",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     2508,
+     2537
+    ],
+    [
+     3428,
+     3457
+    ],
+    [
+     4193,
+     4222
+    ]
+   ],
+   "sha256": "9f953652a26386df8a58a8f5ee08167a0257b2b1121cebe689f1cbda1d1158b8",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BUMP_R3_L120",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     1313,
+     1432
+    ],
+    [
+     2486,
+     2605
+    ],
+    [
+     4426,
+     4545
+    ]
+   ],
+   "sha256": "09be1a5deba454aececa1254451fafcf74a1ec20e32e741d9eba0954ddf97171",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BURST_R3_L120",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     1639,
+     1758
+    ],
+    [
+     4069,
+     4188
+    ],
+    [
+     5018,
+     5137
+    ]
+   ],
+   "sha256": "751ec86fe44ebdf229e585605c1d1a1ad764c2e1f12f90b0c7cfd34b1c117e2b",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BUMP_R3_L240",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     373,
+     612
+    ],
+    [
+     1666,
+     1905
+    ],
+    [
+     4405,
+     4644
+    ]
+   ],
+   "sha256": "b09a3d19e79151385d27d45cb37f29f1d0f998dcfee6c490b67aec6bb8bfe705",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BURST_R3_L240",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     547,
+     786
+    ],
+    [
+     2304,
+     2543
+    ],
+    [
+     5067,
+     5306
+    ]
+   ],
+   "sha256": "70a51a415e7aea74f4c0df477921647af347f30e06e4a22a176fa7fc6dfda303",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BUMP_R5_L30",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     877,
+     906
+    ],
+    [
+     2873,
+     2902
+    ],
+    [
+     3598,
+     3627
+    ],
+    [
+     4706,
+     4735
+    ],
+    [
+     5226,
+     5255
+    ]
+   ],
+   "sha256": "1a8011dd1f0fb99fa52862702febb05a2b7ee8fd6ac770c7e1e8dd244b76395f",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BURST_R5_L30",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     499,
+     528
+    ],
+    [
+     1914,
+     1943
+    ],
+    [
+     4122,
+     4151
+    ],
+    [
+     4863,
+     4892
+    ],
+    [
+     5445,
+     5474
+    ]
+   ],
+   "sha256": "f742fbc32cd167c9afcfc429ef68861e6a34b4cb86d00cb90804f0a888d0088a",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BUMP_R5_L120",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     542,
+     661
+    ],
+    [
+     2609,
+     2728
+    ],
+    [
+     3621,
+     3740
+    ],
+    [
+     4226,
+     4345
+    ],
+    [
+     5172,
+     5291
+    ]
+   ],
+   "sha256": "75df6c42a7fce10249ee046da99efc6a1d719c810b206617fba2d8b3f7098414",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BURST_R5_L120",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     2297,
+     2416
+    ],
+    [
+     3020,
+     3139
+    ],
+    [
+     3650,
+     3769
+    ],
+    [
+     4476,
+     4595
+    ],
+    [
+     5572,
+     5691
+    ]
+   ],
+   "sha256": "c075074ff54adaa295e761511d14ef13471c2432035df2d704dff4c4759f4849",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BUMP_R5_L240",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     1746,
+     1985
+    ],
+    [
+     2917,
+     3156
+    ],
+    [
+     3771,
+     4010
+    ],
+    [
+     4511,
+     4750
+    ],
+    [
+     5372,
+     5611
+    ]
+   ],
+   "sha256": "607cfbef38d8f86a57791ea8fa69e16d2b4ef65443ea71e2a7b9c098d2a6a306",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BURST_R5_L240",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     309,
+     548
+    ],
+    [
+     1927,
+     2166
+    ],
+    [
+     3051,
+     3290
+    ],
+    [
+     4080,
+     4319
+    ],
+    [
+     4972,
+     5211
+    ]
+   ],
+   "sha256": "1efaa7a4b648b97bf8804731f6d185c9cdef1e8cd4e8ae1a4474771d6c5b6876",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BUMP_R1_L480",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     4639,
+     5118
+    ]
+   ],
+   "sha256": "ebb0b739aaed329661e83a5b18a66e322cacaeb84ba3d83819c788e65315fb3e",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BURST_R1_L480",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     1372,
+     1851
+    ]
+   ],
+   "sha256": "180210a1c79a602cfd521d8a575ce5200b52df8eaeab624b7b9d7cebaaa79e27",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s2_BUMP_RARE",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     2896,
+     3015
+    ]
+   ],
+   "sha256": "a34ac8b4490f3445fba21ab4611404d8c69b46b3030300d97e6d00cff064199a",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": [
+    623,
+    862
+   ]
+  },
+  {
+   "name": "TT_s2_BURST_RARE",
+   "bg": "TT",
+   "seed": 2,
+   "events": [
+    [
+     3254,
+     3373
+    ]
+   ],
+   "sha256": "f773c0c41601ad3525a206c73f7b3b92363ac5470cb0ec0b206e53e4b2487b5b",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": [
+    4459,
+    4698
+   ]
+  },
+  {
+   "name": "TT_s3_CLEAN",
+   "bg": "TT",
+   "seed": 3,
+   "events": [],
+   "sha256": "23e34b220c35213e42bc476dad416dda482bd583730b2d13f501f7a6a335c9ef",
+   "kind": "CLEAN",
+   "R": 0,
+   "L": 0,
+   "shape": null,
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BUMP_R1_L30",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     1247,
+     1276
+    ]
+   ],
+   "sha256": "ab1feb0ddd6f3e5385ce00e39f042a4cda18a3c0d39123ac1c45d6f30848110f",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BURST_R1_L30",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     758,
+     787
+    ]
+   ],
+   "sha256": "7ec5dd1d2b6c3a6053c7dd66538114a81cc95443a488467749bdd9b808c225ae",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BUMP_R1_L120",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     784,
+     903
+    ]
+   ],
+   "sha256": "eba571091900bca9d8947282654d22ee462bfda8ba397c77faf43e94aadb69ac",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BURST_R1_L120",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     4216,
+     4335
+    ]
+   ],
+   "sha256": "b6973599ac8b1c3dcd32d53bfe75bea194ef5570dfe157de0ccd19b9b02b406f",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BUMP_R1_L240",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     4298,
+     4537
+    ]
+   ],
+   "sha256": "8232187cbc016915c77ca68e830c85a9ece7693e74aee9030c148e7070acd240",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BURST_R1_L240",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     1221,
+     1460
+    ]
+   ],
+   "sha256": "74b9a3c29f16a9516bdf501361174704e2213960b8b7945b867ca3cdef4fa7f2",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BUMP_R2_L30",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     4832,
+     4861
+    ],
+    [
+     5422,
+     5451
+    ]
+   ],
+   "sha256": "30cea6cbd0a092ae0d8bdd33b25c93cfa9bce6e8f4a005d35cd5786c93866a7c",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BURST_R2_L30",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     2139,
+     2168
+    ],
+    [
+     3193,
+     3222
+    ]
+   ],
+   "sha256": "7b12b715e1c4dfcfc4e03488a7001d160a955b4028780f8c4c1f9cc5f71f7748",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BUMP_R2_L120",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     395,
+     514
+    ],
+    [
+     3390,
+     3509
+    ]
+   ],
+   "sha256": "a48de6decbc2f9ee4f031a1be1f7b18b6157354fec9a89cff359422e2c9b8fc9",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BURST_R2_L120",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     2997,
+     3116
+    ],
+    [
+     5019,
+     5138
+    ]
+   ],
+   "sha256": "b46a967e695b029899283cd4f0906efe2c112e682a4c38444d8f4a9711ce3fa9",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BUMP_R2_L240",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     2175,
+     2414
+    ],
+    [
+     5152,
+     5391
+    ]
+   ],
+   "sha256": "ac47587926a6125fc9eeff3db574cf1a588882693bb9eb2f768e6d04022c3805",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BURST_R2_L240",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     2611,
+     2850
+    ],
+    [
+     4041,
+     4280
+    ]
+   ],
+   "sha256": "b8f81a898e5dd99be8592eca6916d09b80cca2728eaf1d986475a563546411b6",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BUMP_R3_L30",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     947,
+     976
+    ],
+    [
+     1882,
+     1911
+    ],
+    [
+     2704,
+     2733
+    ]
+   ],
+   "sha256": "b9a77ad459d6a4476ac1932f1efe50c7ca31e2eb4cbfeee2a33c1e5ed312fef1",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BURST_R3_L30",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     1614,
+     1643
+    ],
+    [
+     2812,
+     2841
+    ],
+    [
+     3541,
+     3570
+    ]
+   ],
+   "sha256": "2b0d886943a4a062881b0885a5f0ecb39016160c657162b05c7e050406032e2d",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BUMP_R3_L120",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     2335,
+     2454
+    ],
+    [
+     4557,
+     4676
+    ],
+    [
+     5286,
+     5405
+    ]
+   ],
+   "sha256": "d079f0be162e52474e876cb483d27bb6d3ae3995a5afe3098a003e7d4884b65c",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BURST_R3_L120",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     2449,
+     2568
+    ],
+    [
+     4007,
+     4126
+    ],
+    [
+     5069,
+     5188
+    ]
+   ],
+   "sha256": "ab1f0823778e9c0c52fffc4a8a837b85ec3ddb9ea5ce2a3d99506d16f8bdad18",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BUMP_R3_L240",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     2953,
+     3192
+    ],
+    [
+     3821,
+     4060
+    ],
+    [
+     5454,
+     5693
+    ]
+   ],
+   "sha256": "6a6a2cb69dc35bb386b4ddffd28db54567289ab131c1969c20bd820d2b536dee",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BURST_R3_L240",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     872,
+     1111
+    ],
+    [
+     2734,
+     2973
+    ],
+    [
+     5158,
+     5397
+    ]
+   ],
+   "sha256": "283ccefcdb6debd350992cd6fd04a404b1ba15a0cdf55dc1daace4552500d143",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BUMP_R5_L30",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     1286,
+     1315
+    ],
+    [
+     2056,
+     2085
+    ],
+    [
+     2783,
+     2812
+    ],
+    [
+     4905,
+     4934
+    ],
+    [
+     5662,
+     5691
+    ]
+   ],
+   "sha256": "f2b501188840e161523ca1fb5e48c76d6cd29eb3d82dd44cc330506316b8b761",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BURST_R5_L30",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     466,
+     495
+    ],
+    [
+     1073,
+     1102
+    ],
+    [
+     3082,
+     3111
+    ],
+    [
+     4909,
+     4938
+    ],
+    [
+     5621,
+     5650
+    ]
+   ],
+   "sha256": "bd39bfa00ceba9364dffa051007bd38438d73b58d2415a811ea0942f74b8d8d3",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BUMP_R5_L120",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     1089,
+     1208
+    ],
+    [
+     1912,
+     2031
+    ],
+    [
+     2622,
+     2741
+    ],
+    [
+     4457,
+     4576
+    ],
+    [
+     5486,
+     5605
+    ]
+   ],
+   "sha256": "ec9277858e3c7a35b129e0e5a2009a20f60210d9960b0ea7d5f458f6c2d948a9",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BURST_R5_L120",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     803,
+     922
+    ],
+    [
+     1590,
+     1709
+    ],
+    [
+     2571,
+     2690
+    ],
+    [
+     4179,
+     4298
+    ],
+    [
+     5142,
+     5261
+    ]
+   ],
+   "sha256": "3cf69657e55e8f7ed1e98026c351bb2647edc9ebaa19537bb4cbd243dad47ccf",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BUMP_R5_L240",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     671,
+     910
+    ],
+    [
+     2245,
+     2484
+    ],
+    [
+     2995,
+     3234
+    ],
+    [
+     4074,
+     4313
+    ],
+    [
+     5098,
+     5337
+    ]
+   ],
+   "sha256": "cfad08a372ebfd99f38f507e72774a18b7ca451fb58729abb614b732cc798e84",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BURST_R5_L240",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     510,
+     749
+    ],
+    [
+     1281,
+     1520
+    ],
+    [
+     2757,
+     2996
+    ],
+    [
+     4520,
+     4759
+    ],
+    [
+     5307,
+     5546
+    ]
+   ],
+   "sha256": "2fef0804dde28856f0dd4e5358d604eb4d15682123ee1ffa4b8210d7e8b1d75f",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BUMP_R1_L480",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     2060,
+     2539
+    ]
+   ],
+   "sha256": "3acb3ea6020f510b2aad95da94ff7e57360f718293eee9a17c28d94167cd8fe9",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BURST_R1_L480",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     508,
+     987
+    ]
+   ],
+   "sha256": "e2861f466499569cf4d8a88deacc7d5a0cb7193a9d932a10249a313c0efa7356",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s3_BUMP_RARE",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     3945,
+     4064
+    ]
+   ],
+   "sha256": "3bdb065d58bb258c9f8150dbbef88a4690cf7e38d74b9b5abda5e6f3871ab66c",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": [
+    2714,
+    2953
+   ]
+  },
+  {
+   "name": "TT_s3_BURST_RARE",
+   "bg": "TT",
+   "seed": 3,
+   "events": [
+    [
+     5413,
+     5532
+    ]
+   ],
+   "sha256": "e7a690dbdf6133f9bdbe95bbe77dec0ecbaf07d64f189f26663ff9661f2437a5",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": [
+    3011,
+    3250
+   ]
+  },
+  {
+   "name": "TT_s4_CLEAN",
+   "bg": "TT",
+   "seed": 4,
+   "events": [],
+   "sha256": "f36d9a18afb5dee5abdfcf948fdf282c46f39bd43c1e0bb1187836c693eb0591",
+   "kind": "CLEAN",
+   "R": 0,
+   "L": 0,
+   "shape": null,
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BUMP_R1_L30",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     5058,
+     5087
+    ]
+   ],
+   "sha256": "7509862e33b44c92fae6daadbe52ce1e834d356cc2f78d00667fcc19c8a50085",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BURST_R1_L30",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     443,
+     472
+    ]
+   ],
+   "sha256": "95001fb2def3c196cda30b1b995be9592a9a93c211cf1dcc90041463cbe1d6d3",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BUMP_R1_L120",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     1190,
+     1309
+    ]
+   ],
+   "sha256": "70b3c45d55f4b20564a9fb98bb2a77ec4e8cd9afd355cc92807f8623f843b732",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BURST_R1_L120",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     5364,
+     5483
+    ]
+   ],
+   "sha256": "653986c12f42062e85b65bc4f6ad27e47f3bb5a5ed0da89aa44455f7c6c899fb",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BUMP_R1_L240",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     2298,
+     2537
+    ]
+   ],
+   "sha256": "9f98dcc5a53ad94b6f2d276acfeab648a7ed1b3ef07e6809f5cd79f724ac7a5c",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BURST_R1_L240",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     3780,
+     4019
+    ]
+   ],
+   "sha256": "bc1b032eca53f81c3827764467bd4bbb8d6f320e870f7b6571f0dc5e9455ec78",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BUMP_R2_L30",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     2122,
+     2151
+    ],
+    [
+     3393,
+     3422
+    ]
+   ],
+   "sha256": "bd58c88fc57c6767187830959387954c495ff5c41824c7cfb98b041100dc6c4a",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BURST_R2_L30",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     1063,
+     1092
+    ],
+    [
+     4777,
+     4806
+    ]
+   ],
+   "sha256": "5b03f02e630b574b840ddfaf480e723a4cac4d582bf918cba3b1f7178ac48311",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BUMP_R2_L120",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     1164,
+     1283
+    ],
+    [
+     5228,
+     5347
+    ]
+   ],
+   "sha256": "d38692f334685c6e934c8024d54c48f6c0599eb65415acfc9d1078e2917f3f68",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BURST_R2_L120",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     1183,
+     1302
+    ],
+    [
+     2365,
+     2484
+    ]
+   ],
+   "sha256": "da0393eb769ab5cf58ef0e71e7cb04a0885ee89b456bd4d91b45010ed195deb2",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BUMP_R2_L240",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     355,
+     594
+    ],
+    [
+     3675,
+     3914
+    ]
+   ],
+   "sha256": "ae370493d77b90279481ce95751a38c7082f6823cb5bcfabf0eecee7e1287b90",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BURST_R2_L240",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     850,
+     1089
+    ],
+    [
+     2411,
+     2650
+    ]
+   ],
+   "sha256": "cf4d7c19ad45330c7680df5e20d46a33b54ca611d2c2bb355cfcd5b466dc042e",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BUMP_R3_L30",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     1159,
+     1188
+    ],
+    [
+     3345,
+     3374
+    ],
+    [
+     4581,
+     4610
+    ]
+   ],
+   "sha256": "b2f77fea22c2f6989eef6733359d9531896e9c0a58cfd44655ab5d6f9258d917",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BURST_R3_L30",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     1906,
+     1935
+    ],
+    [
+     2712,
+     2741
+    ],
+    [
+     4874,
+     4903
+    ]
+   ],
+   "sha256": "a93bd87d66012b040d0e92e4d67cde7a7d6c63340ba0668c0fbfccf871d2e39a",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BUMP_R3_L120",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     381,
+     500
+    ],
+    [
+     1251,
+     1370
+    ],
+    [
+     3744,
+     3863
+    ]
+   ],
+   "sha256": "cadb67e26f401b71898a8b6388586426e75d03a1f16525b0cfca6d33c7e568a9",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BURST_R3_L120",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     796,
+     915
+    ],
+    [
+     2249,
+     2368
+    ],
+    [
+     3946,
+     4065
+    ]
+   ],
+   "sha256": "e70d4d07bb18dd3807b3bb67ace1e4c70424ac614df1d6224b06a23b3d7573dc",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BUMP_R3_L240",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     1196,
+     1435
+    ],
+    [
+     1947,
+     2186
+    ],
+    [
+     5004,
+     5243
+    ]
+   ],
+   "sha256": "e13386555fb1b0570bef3bc3c8371306459d71d8b8f657148fe719060cdd2ac7",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BURST_R3_L240",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     1702,
+     1941
+    ],
+    [
+     3651,
+     3890
+    ],
+    [
+     5352,
+     5591
+    ]
+   ],
+   "sha256": "a4e5d2ec102f71738108104280ec5b2ca279c8bd1972e5c80d36047d8ae73630",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BUMP_R5_L30",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     677,
+     706
+    ],
+    [
+     1433,
+     1462
+    ],
+    [
+     3057,
+     3086
+    ],
+    [
+     3821,
+     3850
+    ],
+    [
+     4730,
+     4759
+    ]
+   ],
+   "sha256": "7c6475eefee95d3132331d9b00f939b8cd79f5028e29aa3de60513d55c9857fc",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BURST_R5_L30",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     320,
+     349
+    ],
+    [
+     1306,
+     1335
+    ],
+    [
+     2614,
+     2643
+    ],
+    [
+     4298,
+     4327
+    ],
+    [
+     5284,
+     5313
+    ]
+   ],
+   "sha256": "6ba3e083e767d3c11d5d282d027f368d2f2cdef9f3970a9327c8e4ad21d59d61",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BUMP_R5_L120",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     1014,
+     1133
+    ],
+    [
+     2450,
+     2569
+    ],
+    [
+     3437,
+     3556
+    ],
+    [
+     4199,
+     4318
+    ],
+    [
+     4921,
+     5040
+    ]
+   ],
+   "sha256": "dd188aa2ba9002c60095cbbf70356d2b05c39787433e62faa3a24c8ce6d8bac8",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BURST_R5_L120",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     332,
+     451
+    ],
+    [
+     1992,
+     2111
+    ],
+    [
+     2617,
+     2736
+    ],
+    [
+     4860,
+     4979
+    ],
+    [
+     5498,
+     5617
+    ]
+   ],
+   "sha256": "33cf3466bb13036fea2fe87d627f717ed328533cda9ef2aeb4bf72c502cc6eaf",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BUMP_R5_L240",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     641,
+     880
+    ],
+    [
+     1792,
+     2031
+    ],
+    [
+     2531,
+     2770
+    ],
+    [
+     3619,
+     3858
+    ],
+    [
+     5267,
+     5506
+    ]
+   ],
+   "sha256": "1a8a64b9abd8c21345028534edda1d5316c358f791bc142cbbfe7c4ea77ccb53",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BURST_R5_L240",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     722,
+     961
+    ],
+    [
+     1679,
+     1918
+    ],
+    [
+     2950,
+     3189
+    ],
+    [
+     4242,
+     4481
+    ],
+    [
+     5453,
+     5692
+    ]
+   ],
+   "sha256": "c33833bb1da7e0a0d6b0d33b88d3a72ee9c505a900a5759e9471f0843a5af96f",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BUMP_R1_L480",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     3849,
+     4328
+    ]
+   ],
+   "sha256": "f93bf37198db600dcb10930039ff4a0177447d8103484ebb4fda9a54c444f319",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BURST_R1_L480",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     1341,
+     1820
+    ]
+   ],
+   "sha256": "292378b6911d13ae88f7f9131688a873a0c3f6fee2e4b6695089dcdef2b8906c",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "TT_s4_BUMP_RARE",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     3203,
+     3322
+    ]
+   ],
+   "sha256": "8021c95a488489884017166a9723d1a85da0add0bd0c61c5c143e5e9d4259f58",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": [
+    2206,
+    2445
+   ]
+  },
+  {
+   "name": "TT_s4_BURST_RARE",
+   "bg": "TT",
+   "seed": 4,
+   "events": [
+    [
+     907,
+     1026
+    ]
+   ],
+   "sha256": "96043dc6b498db50d15462868f6fd5ec60b82ce569a61bc2c45a45f5541d50d5",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": [
+    3444,
+    3683
+   ]
+  },
+  {
+   "name": "RG_s0_CLEAN",
+   "bg": "RG",
+   "seed": 0,
+   "events": [],
+   "sha256": "6b093fa0d361f731d43e8f39a66bbc59ca55f2575e0c9dcae8ad965f1340b91e",
+   "kind": "CLEAN",
+   "R": 0,
+   "L": 0,
+   "shape": null,
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BUMP_R1_L30",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     5278,
+     5307
+    ]
+   ],
+   "sha256": "587c2d66f50bbe6f40949217c43222cd9991cb806aa8db769c34f3999a7849d0",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BURST_R1_L30",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     3846,
+     3875
+    ]
+   ],
+   "sha256": "f78e0601f9e3cf850cc6fedb1d5d23fa74a2eeca563299ef268062010f71519b",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BUMP_R1_L120",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     4502,
+     4621
+    ]
+   ],
+   "sha256": "a65910564c343d8500eadfc74ae2cfb1652c2f1a8f65d935302f0f144b94a86f",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BURST_R1_L120",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     1520,
+     1639
+    ]
+   ],
+   "sha256": "044ce7bf177a330465adec7beec0087cf92d6ac806706e401174366543f4deda",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BUMP_R1_L240",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     2473,
+     2712
+    ]
+   ],
+   "sha256": "b26b86ac7be8242da5d59c42cf50c5438ff9ccfb3a411588cae6964e228aadf6",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BURST_R1_L240",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     2115,
+     2354
+    ]
+   ],
+   "sha256": "d904985dbeeb91728ba3609de0ca9d92b394b981ccc41f54ced42ac11193c83f",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BUMP_R2_L30",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     357,
+     386
+    ],
+    [
+     5665,
+     5694
+    ]
+   ],
+   "sha256": "1a95f514834ea58f124a494aea66913751da9b0c1966f9acd4238868c84fb802",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BURST_R2_L30",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     3566,
+     3595
+    ],
+    [
+     4894,
+     4923
+    ]
+   ],
+   "sha256": "bd1f06a2c4b7bb52ebd536a84e9ccf1187445ec193b38622a71e1b83f50629b5",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BUMP_R2_L120",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     943,
+     1062
+    ],
+    [
+     2613,
+     2732
+    ]
+   ],
+   "sha256": "aacc66495117932df556eabd8a32984fc66a5f681b00b658cf7ab755d70b095a",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BURST_R2_L120",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     3097,
+     3216
+    ],
+    [
+     4957,
+     5076
+    ]
+   ],
+   "sha256": "f91628002ab04616d6fb4005afaf6e7ed077c7e6523cf2bf9ce793bbb584985d",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BUMP_R2_L240",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     416,
+     655
+    ],
+    [
+     4904,
+     5143
+    ]
+   ],
+   "sha256": "6a388275b93f794df02f5c370d623a44f974d7e7e617ab1ee30c0a0f01e4e4bf",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BURST_R2_L240",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     777,
+     1016
+    ],
+    [
+     2422,
+     2661
+    ]
+   ],
+   "sha256": "22cb0386f38ae808058ad197c7274cf273632713b4200deb2ffb25721b404d5c",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BUMP_R3_L30",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     1135,
+     1164
+    ],
+    [
+     2731,
+     2760
+    ],
+    [
+     3593,
+     3622
+    ]
+   ],
+   "sha256": "20f76a300583cb15b5b7926581725754a7e233cf18b29a030e354e8fa039a2a1",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BURST_R3_L30",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     3241,
+     3270
+    ],
+    [
+     4521,
+     4550
+    ],
+    [
+     5365,
+     5394
+    ]
+   ],
+   "sha256": "521376419bfc4d9cec406c90a578028beb3328f5a493f71f1c98d6b084bd836b",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BUMP_R3_L120",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     726,
+     845
+    ],
+    [
+     1774,
+     1893
+    ],
+    [
+     5096,
+     5215
+    ]
+   ],
+   "sha256": "deb923911c1fb49d1799966cc48f3cdd6a401cb09c2edf5ecb2b959e8091e184",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BURST_R3_L120",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     1950,
+     2069
+    ],
+    [
+     3656,
+     3775
+    ],
+    [
+     4280,
+     4399
+    ]
+   ],
+   "sha256": "62cb3369325ab3e9c3a0c3a1dff6d8fac41e204c6577ddadd1c065b7d34dbdf1",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BUMP_R3_L240",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     337,
+     576
+    ],
+    [
+     2406,
+     2645
+    ],
+    [
+     3404,
+     3643
+    ]
+   ],
+   "sha256": "4efdd1d79c35c2b950519b0de27922211da048424fe47e52aff616f64f6b2544",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BURST_R3_L240",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     1385,
+     1624
+    ],
+    [
+     4157,
+     4396
+    ],
+    [
+     5248,
+     5487
+    ]
+   ],
+   "sha256": "301175281ea6cea8055ddcc78ec60d1da46993eff33a6086e839e6d8a3e4e46b",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BUMP_R5_L30",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     486,
+     515
+    ],
+    [
+     2134,
+     2163
+    ],
+    [
+     3253,
+     3282
+    ],
+    [
+     4270,
+     4299
+    ],
+    [
+     5615,
+     5644
+    ]
+   ],
+   "sha256": "04a5650140c584bfc492ab7f9e1ab4744bec62314644904c3f6ed0f7bfff93be",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BURST_R5_L30",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     318,
+     347
+    ],
+    [
+     1158,
+     1187
+    ],
+    [
+     1845,
+     1874
+    ],
+    [
+     4842,
+     4871
+    ],
+    [
+     5363,
+     5392
+    ]
+   ],
+   "sha256": "c548749c93808adaf5288e2da24e08983a9f06a02693bbcb0fca8f898600087a",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BUMP_R5_L120",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     519,
+     638
+    ],
+    [
+     1728,
+     1847
+    ],
+    [
+     2420,
+     2539
+    ],
+    [
+     3296,
+     3415
+    ],
+    [
+     5130,
+     5249
+    ]
+   ],
+   "sha256": "179236b869d4af8873836d965bc6c8acd7e12b9fdb082cba1d33e039a9d83611",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BURST_R5_L120",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     456,
+     575
+    ],
+    [
+     1099,
+     1218
+    ],
+    [
+     2869,
+     2988
+    ],
+    [
+     3552,
+     3671
+    ],
+    [
+     4375,
+     4494
+    ]
+   ],
+   "sha256": "66b7eee7ac3d73773eab41c9725d9c65eabaef7f3b9f461aac61119065e73469",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BUMP_R5_L240",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     365,
+     604
+    ],
+    [
+     1719,
+     1958
+    ],
+    [
+     3382,
+     3621
+    ],
+    [
+     4121,
+     4360
+    ],
+    [
+     5202,
+     5441
+    ]
+   ],
+   "sha256": "3c078793c64cf1686adaef0d77599a661bd5ce3ab0d157a9ce77874704521d70",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BURST_R5_L240",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     490,
+     729
+    ],
+    [
+     1219,
+     1458
+    ],
+    [
+     2119,
+     2358
+    ],
+    [
+     2974,
+     3213
+    ],
+    [
+     4781,
+     5020
+    ]
+   ],
+   "sha256": "36b30239c596431029a5092be05f779be3653427bdaa5e7b4daaebc71ffdc081",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BUMP_R1_L480",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     3816,
+     4295
+    ]
+   ],
+   "sha256": "60e353f9f41993923ab749afcec9a3e132e8728664c1ba7fdcaa2c4917c70397",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BURST_R1_L480",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     1985,
+     2464
+    ]
+   ],
+   "sha256": "13b511f4da34bf8a55e2fa9b46f9ba369d6c25d7a296cde10d8cb8d92740ff47",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s0_BUMP_RARE",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     4828,
+     4947
+    ]
+   ],
+   "sha256": "48dd874bdba3543872e404c6f91402b0ec1f35fe41da8c7a7d25d3339b796975",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": [
+    452,
+    691
+   ]
+  },
+  {
+   "name": "RG_s0_BURST_RARE",
+   "bg": "RG",
+   "seed": 0,
+   "events": [
+    [
+     2700,
+     2819
+    ]
+   ],
+   "sha256": "c99852b220f59a72ecadb4c1e4caac20ee8c199b378575ad10faed94d3f07278",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": [
+    4525,
+    4764
+   ]
+  },
+  {
+   "name": "RG_s1_CLEAN",
+   "bg": "RG",
+   "seed": 1,
+   "events": [],
+   "sha256": "2dd158f5ced3bb168fb314a6972ed88194513d0c7dad4ee7a428f7b561e1e3fb",
+   "kind": "CLEAN",
+   "R": 0,
+   "L": 0,
+   "shape": null,
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BUMP_R1_L30",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     701,
+     730
+    ]
+   ],
+   "sha256": "f35bbe83ab65fbdde7662a1411e42b08c077eee1c51f5ce785a0b33c72ffb85f",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BURST_R1_L30",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     389,
+     418
+    ]
+   ],
+   "sha256": "6b9bf0db2b9452e8162df5288f9443f5f49941a06d53e63805e35ee8eb6b17bd",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BUMP_R1_L120",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     2321,
+     2440
+    ]
+   ],
+   "sha256": "4a086d44ac99781befea7fa954a119d5acb03aaae7615920d1f8daea1895118d",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BURST_R1_L120",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     387,
+     506
+    ]
+   ],
+   "sha256": "015561e3466f0853a96f5584292ade60f33f40ecfcad60f426f6c458247054e8",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BUMP_R1_L240",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     1299,
+     1538
+    ]
+   ],
+   "sha256": "0fcffd02eb545d56c6d14fc6ae3dab2d0ae7789960476ad19e31ef26329671b3",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BURST_R1_L240",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     4496,
+     4735
+    ]
+   ],
+   "sha256": "847adf9ca6d43b817851d45d3d3e486e23b58370cf0a860ef288c72f2f786798",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BUMP_R2_L30",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     2449,
+     2478
+    ],
+    [
+     3212,
+     3241
+    ]
+   ],
+   "sha256": "0afffbb89898dca017fef562de2156fe0828903165ea95ceeac2c4fadfa40de5",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BURST_R2_L30",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     1115,
+     1144
+    ],
+    [
+     4689,
+     4718
+    ]
+   ],
+   "sha256": "d615143c8a5cedf29fda7114fddd9c38b1275ed295b0f16f1ad8e5f331af92b6",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BUMP_R2_L120",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     1678,
+     1797
+    ],
+    [
+     2858,
+     2977
+    ]
+   ],
+   "sha256": "24eaa32e49fe881146400f2253301de9acc029e7f10aecb49a41843853601b14",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BURST_R2_L120",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     342,
+     461
+    ],
+    [
+     4371,
+     4490
+    ]
+   ],
+   "sha256": "fe5e530c6db6a65c87b4c5b34761f45ba6b7813c002f24931b510bb55aba1a04",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BUMP_R2_L240",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     3490,
+     3729
+    ],
+    [
+     5039,
+     5278
+    ]
+   ],
+   "sha256": "76110e44bc773551536234de43eed4bcd289e9e568b5a255309be5863c3cf650",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BURST_R2_L240",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     1983,
+     2222
+    ],
+    [
+     5250,
+     5489
+    ]
+   ],
+   "sha256": "b287e0bda6f4da3cb8fb0c3d9a834df4c084d76f761e8033bf56ead8effe64d5",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BUMP_R3_L30",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     311,
+     340
+    ],
+    [
+     1629,
+     1658
+    ],
+    [
+     2545,
+     2574
+    ]
+   ],
+   "sha256": "de304d286ce883f753ab4116a94e83a624fc04b0fa9383e7f5caf5b67bcd4c4a",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BURST_R3_L30",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     393,
+     422
+    ],
+    [
+     2432,
+     2461
+    ],
+    [
+     3459,
+     3488
+    ]
+   ],
+   "sha256": "b88d70000731a0510b704b538a930360bcc341097e023d8a5d7c1ff836dcf72b",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BUMP_R3_L120",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     388,
+     507
+    ],
+    [
+     3267,
+     3386
+    ],
+    [
+     4728,
+     4847
+    ]
+   ],
+   "sha256": "3179ed9fbf917c8f5290f3112e68ad4fbea3a8ba0180d56eda4b4eb058164690",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BURST_R3_L120",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     809,
+     928
+    ],
+    [
+     2004,
+     2123
+    ],
+    [
+     3963,
+     4082
+    ]
+   ],
+   "sha256": "1b9eb301666b85652d7fa8bc02fea34361dd88a0231aa5e4cbf312e858f06cef",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BUMP_R3_L240",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     1406,
+     1645
+    ],
+    [
+     2494,
+     2733
+    ],
+    [
+     4983,
+     5222
+    ]
+   ],
+   "sha256": "6d0358b48377acf55d74facd7c44d510d4750cef2eb35b15da33e4fd5627fe73",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BURST_R3_L240",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     904,
+     1143
+    ],
+    [
+     3380,
+     3619
+    ],
+    [
+     4479,
+     4718
+    ]
+   ],
+   "sha256": "b5cd56767121a55b8e62fa115c714bae528058f117243ecbda06138a26f3b4cb",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BUMP_R5_L30",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     718,
+     747
+    ],
+    [
+     1567,
+     1596
+    ],
+    [
+     3199,
+     3228
+    ],
+    [
+     4481,
+     4510
+    ],
+    [
+     5598,
+     5627
+    ]
+   ],
+   "sha256": "8282663e3db09da3da4362cc877727ad8c194eb2723fcbcfdd989379cf04dde3",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BURST_R5_L30",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     585,
+     614
+    ],
+    [
+     1867,
+     1896
+    ],
+    [
+     2911,
+     2940
+    ],
+    [
+     3506,
+     3535
+    ],
+    [
+     4314,
+     4343
+    ]
+   ],
+   "sha256": "671a423cb34f0e6ff4e38e885130f4ad01fa399ec2efb7489fda1a885a44ee03",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BUMP_R5_L120",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     314,
+     433
+    ],
+    [
+     1287,
+     1406
+    ],
+    [
+     2383,
+     2502
+    ],
+    [
+     3168,
+     3287
+    ],
+    [
+     5319,
+     5438
+    ]
+   ],
+   "sha256": "c048eab20d95d98fd589ca42524f482725c598e4f9606e764c7d3d7f044f8553",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BURST_R5_L120",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     894,
+     1013
+    ],
+    [
+     2255,
+     2374
+    ],
+    [
+     2866,
+     2985
+    ],
+    [
+     4091,
+     4210
+    ],
+    [
+     5531,
+     5650
+    ]
+   ],
+   "sha256": "f1d64fc86b323f08b4ab6660172dcf4f38304525f1b3b673130147a8e2036066",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BUMP_R5_L240",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     1052,
+     1291
+    ],
+    [
+     2416,
+     2655
+    ],
+    [
+     3138,
+     3377
+    ],
+    [
+     4019,
+     4258
+    ],
+    [
+     5180,
+     5419
+    ]
+   ],
+   "sha256": "de94bfb704e57e42e629a1f93553cbbcb328b21839dbc5e2d0d1b2aef7230e0c",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BURST_R5_L240",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     376,
+     615
+    ],
+    [
+     1364,
+     1603
+    ],
+    [
+     2481,
+     2720
+    ],
+    [
+     3211,
+     3450
+    ],
+    [
+     5309,
+     5548
+    ]
+   ],
+   "sha256": "60261111c5dff25f6d124e2ec99e754b8734e5fb58ceccdf425277915576f6c8",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BUMP_R1_L480",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     2403,
+     2882
+    ]
+   ],
+   "sha256": "1edd9d3fa4bcd2db212b43497813ee077473af5b98676a88902f2c40155bf271",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BURST_R1_L480",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     1742,
+     2221
+    ]
+   ],
+   "sha256": "4c79f73f4910b4067413dae7c2212e3ae9534a69e702d878c7bb93445330c94b",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s1_BUMP_RARE",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     2813,
+     2932
+    ]
+   ],
+   "sha256": "47453d450f563c6a85a3b445ee20123b9134ebcd876acfdbd62718a1480c7f89",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": [
+    5270,
+    5509
+   ]
+  },
+  {
+   "name": "RG_s1_BURST_RARE",
+   "bg": "RG",
+   "seed": 1,
+   "events": [
+    [
+     3126,
+     3245
+    ]
+   ],
+   "sha256": "3e7361be4265d3cca28db1e6096c551dd618ebf3e38124644181f9fded3d5f6a",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": [
+    501,
+    740
+   ]
+  },
+  {
+   "name": "RG_s2_CLEAN",
+   "bg": "RG",
+   "seed": 2,
+   "events": [],
+   "sha256": "267a3fd59ffca56e9f59fb0602a6b6459394c3cf22894986dea0042e9dc23583",
+   "kind": "CLEAN",
+   "R": 0,
+   "L": 0,
+   "shape": null,
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BUMP_R1_L30",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     5136,
+     5165
+    ]
+   ],
+   "sha256": "be43f785c66b807eea1e064f1039c30dd3be00fece00f5055501e77d4a4afa0d",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BURST_R1_L30",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     3827,
+     3856
+    ]
+   ],
+   "sha256": "e0935d1e9224a73ec3f1f50090f54272d2f12a9e812502f9ab3edfb242612fe7",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BUMP_R1_L120",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     4141,
+     4260
+    ]
+   ],
+   "sha256": "caf371b48c453dd53a135dd03e4dbf9ca2d3562be9955261d33082ce9b878c8d",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BURST_R1_L120",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     3812,
+     3931
+    ]
+   ],
+   "sha256": "bf55a8c2eeee41552675d5c781d6eb7c8be4a11229ebbaafa02f131acc70d190",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BUMP_R1_L240",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     3299,
+     3538
+    ]
+   ],
+   "sha256": "8d0d2031eb171db7d147aa7fe2d0c4b8b10c8e8c982ffa3bc72a9235b12352e8",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BURST_R1_L240",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     4060,
+     4299
+    ]
+   ],
+   "sha256": "30af96ce596f19e4d43180d81d6bddfe913bc023e6fc8ed87c71c868e2ac6b85",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BUMP_R2_L30",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     3192,
+     3221
+    ],
+    [
+     5533,
+     5562
+    ]
+   ],
+   "sha256": "f4dc7d415449a7274701413015bb9d956b76577da651cf251826c48ea9695d8c",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BURST_R2_L30",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     935,
+     964
+    ],
+    [
+     2537,
+     2566
+    ]
+   ],
+   "sha256": "9c4451c27ee55397c048bb34f076dda80d9be75ac7629a8754e25f7c89c1d460",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BUMP_R2_L120",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     3327,
+     3446
+    ],
+    [
+     4907,
+     5026
+    ]
+   ],
+   "sha256": "f34686970c4310f58c4d0f64d967d250d4b7605e603fe2b04eaa472d4a7d5841",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BURST_R2_L120",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     1395,
+     1514
+    ],
+    [
+     5400,
+     5519
+    ]
+   ],
+   "sha256": "1c49a330d1001ebbe52274dbc143b08c813d107c243d748149df13c1c64366e4",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BUMP_R2_L240",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     2414,
+     2653
+    ],
+    [
+     3534,
+     3773
+    ]
+   ],
+   "sha256": "3c87bafc5c2fb495b1e41a4c32f9bf002b31e32232530d90c6c92d7a9b92b7b1",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BURST_R2_L240",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     1048,
+     1287
+    ],
+    [
+     2719,
+     2958
+    ]
+   ],
+   "sha256": "9011df76f22505ceabdd09192425efc4737a5f77a34168810c807194c4091eae",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BUMP_R3_L30",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     924,
+     953
+    ],
+    [
+     2623,
+     2652
+    ],
+    [
+     5339,
+     5368
+    ]
+   ],
+   "sha256": "bf50e4e97692c9dfdb660182ff1a417ca5ca56cb174f1e26c0866c3fea49ba1a",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BURST_R3_L30",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     926,
+     955
+    ],
+    [
+     2282,
+     2311
+    ],
+    [
+     5145,
+     5174
+    ]
+   ],
+   "sha256": "0feb8a587b11db3db60ab29b3bfcdcfcb9656a28b03811d9a2537120fff6d9c8",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BUMP_R3_L120",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     2389,
+     2508
+    ],
+    [
+     3938,
+     4057
+    ],
+    [
+     5177,
+     5296
+    ]
+   ],
+   "sha256": "6f996da18016035c5d8c12d5eb7a85c884f67d8276632186367aa485f0da72b7",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BURST_R3_L120",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     727,
+     846
+    ],
+    [
+     1474,
+     1593
+    ],
+    [
+     2609,
+     2728
+    ]
+   ],
+   "sha256": "06d048973387c238ad433588af78c96226d04733e51388beddd006bcc5f8a47f",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BUMP_R3_L240",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     844,
+     1083
+    ],
+    [
+     2914,
+     3153
+    ],
+    [
+     5019,
+     5258
+    ]
+   ],
+   "sha256": "7dac07b56081e733dc99dba453921c43c81f54141e3b7f37ca344017e61e1980",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BURST_R3_L240",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     712,
+     951
+    ],
+    [
+     2553,
+     2792
+    ],
+    [
+     3741,
+     3980
+    ]
+   ],
+   "sha256": "68f1fdd045753c93d0f6db8e6dc2bcd2a787f7ac6db19b49927fc4f6d79c17f9",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BUMP_R5_L30",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     1564,
+     1593
+    ],
+    [
+     2319,
+     2348
+    ],
+    [
+     3771,
+     3800
+    ],
+    [
+     4490,
+     4519
+    ],
+    [
+     5568,
+     5597
+    ]
+   ],
+   "sha256": "c412b56c253545bc31d63626cbea56d959b8e4a04531bb27d9c631cdc83061b3",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BURST_R5_L30",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     1400,
+     1429
+    ],
+    [
+     2215,
+     2244
+    ],
+    [
+     4008,
+     4037
+    ],
+    [
+     4855,
+     4884
+    ],
+    [
+     5370,
+     5399
+    ]
+   ],
+   "sha256": "76765cb9066540cb9034dd8de118e80b897ee158c9dfc3c6d214d942a42aee1a",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BUMP_R5_L120",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     659,
+     778
+    ],
+    [
+     1528,
+     1647
+    ],
+    [
+     3139,
+     3258
+    ],
+    [
+     4425,
+     4544
+    ],
+    [
+     5202,
+     5321
+    ]
+   ],
+   "sha256": "1edf11c7978f72d8003d04db0419b4da9691f56a30f659f9052cbd37117e2fa8",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BURST_R5_L120",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     785,
+     904
+    ],
+    [
+     1400,
+     1519
+    ],
+    [
+     2818,
+     2937
+    ],
+    [
+     4280,
+     4399
+    ],
+    [
+     5337,
+     5456
+    ]
+   ],
+   "sha256": "73f267e6a3ff97060d7ffc4272bcad37b26e0cd358097f87c8dbd28560e68fdd",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BUMP_R5_L240",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     959,
+     1198
+    ],
+    [
+     1695,
+     1934
+    ],
+    [
+     3235,
+     3474
+    ],
+    [
+     4213,
+     4452
+    ],
+    [
+     5159,
+     5398
+    ]
+   ],
+   "sha256": "b1da10675003847dcf5b45534490cd7ca223b78fb1d79770e2d7d39864ba649c",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BURST_R5_L240",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     981,
+     1220
+    ],
+    [
+     1943,
+     2182
+    ],
+    [
+     2929,
+     3168
+    ],
+    [
+     4203,
+     4442
+    ],
+    [
+     5265,
+     5504
+    ]
+   ],
+   "sha256": "75d1b03e30079a5297b9147eff3d7764210eefa44c12311f755fa601bd8f7fa4",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BUMP_R1_L480",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     4571,
+     5050
+    ]
+   ],
+   "sha256": "d9fd414c7276260dd7ae5509c65fddebbd56b1546f2070bf16cf968da1eb6674",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BURST_R1_L480",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     2709,
+     3188
+    ]
+   ],
+   "sha256": "d55b9586fbe8b8bdd56efb262b239c1744062e1051edeaf8e7a504c6a2a2fe02",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s2_BUMP_RARE",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     2134,
+     2253
+    ]
+   ],
+   "sha256": "e5e4d54c32171eb7cf93579805531c690854a21ef06d7e5a206ef5ef5364d137",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": [
+    3619,
+    3858
+   ]
+  },
+  {
+   "name": "RG_s2_BURST_RARE",
+   "bg": "RG",
+   "seed": 2,
+   "events": [
+    [
+     688,
+     807
+    ]
+   ],
+   "sha256": "aabaf25e37867f967bbaa8ce8f99eac7afd6e109fc558014b404c73013f146f9",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": [
+    2357,
+    2596
+   ]
+  },
+  {
+   "name": "RG_s3_CLEAN",
+   "bg": "RG",
+   "seed": 3,
+   "events": [],
+   "sha256": "ef913cb8408f616509a99c9a62f52ddaf016dac5f9f1d3490d14d38760dc36f7",
+   "kind": "CLEAN",
+   "R": 0,
+   "L": 0,
+   "shape": null,
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BUMP_R1_L30",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     477,
+     506
+    ]
+   ],
+   "sha256": "80b6eb6b7a183572bd24552739f11ee0b0f0d9eb29d539ce977fd84ee1d0a768",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BURST_R1_L30",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     4951,
+     4980
+    ]
+   ],
+   "sha256": "2a69949a016d2f495552a503ce10345654e30db23bcf4a655d4c3e7f3a4aacfb",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BUMP_R1_L120",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     2820,
+     2939
+    ]
+   ],
+   "sha256": "c1e39b28047fea4a22e31be9c2d29ec90289cdb40b75948685fb6a56abbe7d14",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BURST_R1_L120",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     4242,
+     4361
+    ]
+   ],
+   "sha256": "df10b4568835127b15c199125932cc574e19f0050aba22b9775a8bcadf909928",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BUMP_R1_L240",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     1011,
+     1250
+    ]
+   ],
+   "sha256": "8703b7ffc42f995af9365f6c39a34fc4922d04f62f9f7d0b3cdc6f6002817020",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BURST_R1_L240",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     1193,
+     1432
+    ]
+   ],
+   "sha256": "d72d2c53021450e04fc6b983e8db1d97b4966f6522164b6e7f6c53c03846f52e",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BUMP_R2_L30",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     1617,
+     1646
+    ],
+    [
+     5400,
+     5429
+    ]
+   ],
+   "sha256": "0068d4cdf53c0b410c4a9662405fc75361051cbaad7ee69889318e59adb11940",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BURST_R2_L30",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     1242,
+     1271
+    ],
+    [
+     3126,
+     3155
+    ]
+   ],
+   "sha256": "97a88720301f89eed3f565855dd608d7abcd7b8fb99ba484965e00dcad798c76",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BUMP_R2_L120",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     733,
+     852
+    ],
+    [
+     5491,
+     5610
+    ]
+   ],
+   "sha256": "af88267d1470ea1a40ab425091ec86bb3e6d9f7a94579be0002e9960dcb4f748",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BURST_R2_L120",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     2750,
+     2869
+    ],
+    [
+     5412,
+     5531
+    ]
+   ],
+   "sha256": "64f1c25285e683c0260892e58004dc5660255ba6dc6a21b4d3d99a0f39c81d69",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BUMP_R2_L240",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     663,
+     902
+    ],
+    [
+     3148,
+     3387
+    ]
+   ],
+   "sha256": "ea3fd16a9da78f41cdeb8ff6ae2c5e14a37fdc81f40e7d338f8c19ddb81b8526",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BURST_R2_L240",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     2053,
+     2292
+    ],
+    [
+     4353,
+     4592
+    ]
+   ],
+   "sha256": "82f60f28d43a4e87f0500e05208f4ffaacc5f511675d5e21afbf4ef40ad240a1",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BUMP_R3_L30",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     582,
+     611
+    ],
+    [
+     1322,
+     1351
+    ],
+    [
+     2608,
+     2637
+    ]
+   ],
+   "sha256": "8028b6f3d7e0682c1f12bfe50b7fdc5c433bb9f8be0ca71b7111df8e3c95042f",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BURST_R3_L30",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     2931,
+     2960
+    ],
+    [
+     4415,
+     4444
+    ],
+    [
+     5430,
+     5459
+    ]
+   ],
+   "sha256": "91fa55af7953142716792689261942cd43bfe43113f0035861a350180ea73ed7",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BUMP_R3_L120",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     1546,
+     1665
+    ],
+    [
+     3007,
+     3126
+    ],
+    [
+     4678,
+     4797
+    ]
+   ],
+   "sha256": "a3fd5b137db7d00f125f3df216dc284c6b2a27ed1ec9beb2d83d210e4da897fe",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BURST_R3_L120",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     965,
+     1084
+    ],
+    [
+     2836,
+     2955
+    ],
+    [
+     3811,
+     3930
+    ]
+   ],
+   "sha256": "e3d687099dcdf3c8f60640aeb100d51022a246cccc6c695f62949dd2d8d5cfef",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BUMP_R3_L240",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     1197,
+     1436
+    ],
+    [
+     2808,
+     3047
+    ],
+    [
+     4248,
+     4487
+    ]
+   ],
+   "sha256": "2e01935d7c3b81adffdc72dcf91bda3985025157a38e745013944e8cf58583a1",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BURST_R3_L240",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     1904,
+     2143
+    ],
+    [
+     3529,
+     3768
+    ],
+    [
+     5429,
+     5668
+    ]
+   ],
+   "sha256": "27b3190bbb9f53a2d31d6501bf2b44ed233ef8757399e4513f01c33a525a6490",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BUMP_R5_L30",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     562,
+     591
+    ],
+    [
+     1410,
+     1439
+    ],
+    [
+     2952,
+     2981
+    ],
+    [
+     4124,
+     4153
+    ],
+    [
+     5306,
+     5335
+    ]
+   ],
+   "sha256": "79cd5f7f50e6611c88127f0672f76bcb1d5172faee4f80d6612c03f4d518908d",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BURST_R5_L30",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     1434,
+     1463
+    ],
+    [
+     1956,
+     1985
+    ],
+    [
+     3392,
+     3421
+    ],
+    [
+     4410,
+     4439
+    ],
+    [
+     5637,
+     5666
+    ]
+   ],
+   "sha256": "9db0eda970a4cf7bc3049c4fb06fd281a2d75c1206c1df58fffb6e3e946228af",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BUMP_R5_L120",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     329,
+     448
+    ],
+    [
+     1019,
+     1138
+    ],
+    [
+     2522,
+     2641
+    ],
+    [
+     4179,
+     4298
+    ],
+    [
+     5432,
+     5551
+    ]
+   ],
+   "sha256": "a3dc1a03d73badb1dc61822a5c3f2cf08b33f77cf60990f1279ad1cc10c29d45",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BURST_R5_L120",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     809,
+     928
+    ],
+    [
+     1888,
+     2007
+    ],
+    [
+     2939,
+     3058
+    ],
+    [
+     3828,
+     3947
+    ],
+    [
+     4886,
+     5005
+    ]
+   ],
+   "sha256": "18e4ce3821d2643593ad414fa40a44937a1c76aa87a926c368b88b5043fcdb8c",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BUMP_R5_L240",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     516,
+     755
+    ],
+    [
+     1320,
+     1559
+    ],
+    [
+     2869,
+     3108
+    ],
+    [
+     4220,
+     4459
+    ],
+    [
+     5067,
+     5306
+    ]
+   ],
+   "sha256": "ffe7e1c9ef0012dbb511fbe396b060f1aa4b1f62b210d0929796f5cc209e833c",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BURST_R5_L240",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     428,
+     667
+    ],
+    [
+     1758,
+     1997
+    ],
+    [
+     2747,
+     2986
+    ],
+    [
+     3749,
+     3988
+    ],
+    [
+     4490,
+     4729
+    ]
+   ],
+   "sha256": "15eb6a6f6f9aef58e5b273c3d7b29ec7b22a2f20bf0fa0b119f0939e7a87ce7e",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BUMP_R1_L480",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     2146,
+     2625
+    ]
+   ],
+   "sha256": "623771e46d526796cc3b796c78b08799074558e941bfa532dc76a83eeaf91b8f",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BURST_R1_L480",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     3716,
+     4195
+    ]
+   ],
+   "sha256": "c3ff62586dbddfc43a7ec69acec3cf37deb0e0a7ecce71e04d8c54d628a0743a",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s3_BUMP_RARE",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     2546,
+     2665
+    ]
+   ],
+   "sha256": "31fb96829d40eb07d12261984da8e361ea97858b53a99aae4fd386da63cd4da3",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": [
+    1641,
+    1880
+   ]
+  },
+  {
+   "name": "RG_s3_BURST_RARE",
+   "bg": "RG",
+   "seed": 3,
+   "events": [
+    [
+     2133,
+     2252
+    ]
+   ],
+   "sha256": "3000dea1db8404f37bb411723edd3f81d9c5aa944853ee379e25789d745792c0",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": [
+    5035,
+    5274
+   ]
+  },
+  {
+   "name": "RG_s4_CLEAN",
+   "bg": "RG",
+   "seed": 4,
+   "events": [],
+   "sha256": "7176c0e4ad593a787e38685a772d76e6e33da7085013096a481dcf9f77ca0b14",
+   "kind": "CLEAN",
+   "R": 0,
+   "L": 0,
+   "shape": null,
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BUMP_R1_L30",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     4468,
+     4497
+    ]
+   ],
+   "sha256": "e3f2221d2833cdde249a26506c54c37ae668147ee0b318367ed8fd4e0bd775e6",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BURST_R1_L30",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     4088,
+     4117
+    ]
+   ],
+   "sha256": "1b5e420ba6eb6844ae94a25db81b4f2549434f844e10ec5b703e4d6edc8c7ce2",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BUMP_R1_L120",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     1778,
+     1897
+    ]
+   ],
+   "sha256": "e9a5f4c5fa6da79cec0f4e10bb65a8f69da34a27e1ca98a88bb8f1443e60803e",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BURST_R1_L120",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     2489,
+     2608
+    ]
+   ],
+   "sha256": "41606b94ea9012c47f5944963312d4e3edfd4da8ab2223bfa469a087cc65859b",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BUMP_R1_L240",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     2848,
+     3087
+    ]
+   ],
+   "sha256": "ef8da72f231eb5bdb3d5b4012bded86c792ea6a2f7bbd3d92a4ad98bf490e35a",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BURST_R1_L240",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     3653,
+     3892
+    ]
+   ],
+   "sha256": "8e91b19cf45b40b629f3ea086535c5b2409f720fbd4c0354d4efeb53cfd45953",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BUMP_R2_L30",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     642,
+     671
+    ],
+    [
+     2780,
+     2809
+    ]
+   ],
+   "sha256": "bb56ceb6ae3eca5d20e6765e41752f32c79372506f04d89d8a740630401b6508",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BURST_R2_L30",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     3080,
+     3109
+    ],
+    [
+     3858,
+     3887
+    ]
+   ],
+   "sha256": "79990381ba1fad7e2d33ffd2d9f93c420f851a84fd14702871147a168413e922",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BUMP_R2_L120",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     561,
+     680
+    ],
+    [
+     4457,
+     4576
+    ]
+   ],
+   "sha256": "a8896576c970e8ee8bb71170d1480ae8bb43a1340db126813d53befb43300cd5",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BURST_R2_L120",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     1011,
+     1130
+    ],
+    [
+     3064,
+     3183
+    ]
+   ],
+   "sha256": "31fecf245ada73b5c4be4bd6a2049acee0204989796448711e8576f5d644ad1a",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BUMP_R2_L240",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     3403,
+     3642
+    ],
+    [
+     5262,
+     5501
+    ]
+   ],
+   "sha256": "36a80277e28332ed13206b93a698ae89a15abac8ed2b4d7685c0a4a31856f6ad",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BURST_R2_L240",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     1749,
+     1988
+    ],
+    [
+     3962,
+     4201
+    ]
+   ],
+   "sha256": "58a4ddfe5d3b7bc3add17869eb5ed78a8d67babe67f48f4f3d50c3ef408b081b",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BUMP_R3_L30",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     1517,
+     1546
+    ],
+    [
+     3580,
+     3609
+    ],
+    [
+     5365,
+     5394
+    ]
+   ],
+   "sha256": "b122ccfda9a45ca5944f2c850dcc673b744efbeb903ceb790042b8592dcba762",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BURST_R3_L30",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     3010,
+     3039
+    ],
+    [
+     3997,
+     4026
+    ],
+    [
+     5667,
+     5696
+    ]
+   ],
+   "sha256": "ed177925f133ddb1e9c84b11415501ddb403e916055b40b0baa00b75d808bbdf",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BUMP_R3_L120",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     583,
+     702
+    ],
+    [
+     2589,
+     2708
+    ],
+    [
+     5089,
+     5208
+    ]
+   ],
+   "sha256": "05130692077e3dc4fc915e7d5e90e40dd01aaeb25adf09aee9ea23f4c3360657",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BURST_R3_L120",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     564,
+     683
+    ],
+    [
+     2673,
+     2792
+    ],
+    [
+     4932,
+     5051
+    ]
+   ],
+   "sha256": "9f5452783ab29990d4268204bc13cb3f679db3c65a1f78911ccd458618179e82",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BUMP_R3_L240",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     814,
+     1053
+    ],
+    [
+     3545,
+     3784
+    ],
+    [
+     4883,
+     5122
+    ]
+   ],
+   "sha256": "a0ab8d4ada60d414999ab85fd4153c83f606d5ad5c1d9ca3ce0de037caa59ecb",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BURST_R3_L240",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     2255,
+     2494
+    ],
+    [
+     3325,
+     3564
+    ],
+    [
+     4659,
+     4898
+    ]
+   ],
+   "sha256": "c4adbd9804a3396d6fbd731cf7ed6e7d1c4262d1d137b92f9761ac017f8aa5a8",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BUMP_R5_L30",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     357,
+     386
+    ],
+    [
+     1333,
+     1362
+    ],
+    [
+     2397,
+     2426
+    ],
+    [
+     2999,
+     3028
+    ],
+    [
+     5192,
+     5221
+    ]
+   ],
+   "sha256": "ded15257d3a8a9260298e589e0650e0f14320dd8150766327b43206dcb691f76",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BURST_R5_L30",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     471,
+     500
+    ],
+    [
+     1150,
+     1179
+    ],
+    [
+     1967,
+     1996
+    ],
+    [
+     2792,
+     2821
+    ],
+    [
+     5253,
+     5282
+    ]
+   ],
+   "sha256": "76b1de6f9c1fba3506df720cdc9f9c6f8ce6410d7a88692f5e12f94649f82a89",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BUMP_R5_L120",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     601,
+     720
+    ],
+    [
+     2860,
+     2979
+    ],
+    [
+     3821,
+     3940
+    ],
+    [
+     4472,
+     4591
+    ],
+    [
+     5292,
+     5411
+    ]
+   ],
+   "sha256": "e172d9d2b6c97f003bbd64f32e9fbb6e4902831b7a4b230aa17f242b674dedf6",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BURST_R5_L120",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     1751,
+     1870
+    ],
+    [
+     2419,
+     2538
+    ],
+    [
+     3710,
+     3829
+    ],
+    [
+     4503,
+     4622
+    ],
+    [
+     5380,
+     5499
+    ]
+   ],
+   "sha256": "92384318fb483dba6815ce0ad29a22dde18176cbf660d24094e2f6c35ab08089",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BUMP_R5_L240",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     408,
+     647
+    ],
+    [
+     1392,
+     1631
+    ],
+    [
+     2840,
+     3079
+    ],
+    [
+     4466,
+     4705
+    ],
+    [
+     5408,
+     5647
+    ]
+   ],
+   "sha256": "39dbcf8e07e00c4fcbedad373d3f7a644c2e084d56714afc488801bded67e581",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BURST_R5_L240",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     1550,
+     1789
+    ],
+    [
+     2786,
+     3025
+    ],
+    [
+     3653,
+     3892
+    ],
+    [
+     4414,
+     4653
+    ],
+    [
+     5360,
+     5599
+    ]
+   ],
+   "sha256": "318d6612d8e2ff9f9a90aea7592064feb113464ebceca77ac5d4cf55520a9b29",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BUMP_R1_L480",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     4288,
+     4767
+    ]
+   ],
+   "sha256": "6b5d470a4faab61435177b51c308021501b95b6f384e6ac8ae7a052e2cf5f563",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BURST_R1_L480",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     808,
+     1287
+    ]
+   ],
+   "sha256": "6e5f7e83f5f60b1df0271edee4b4c9c794469c6a1e90192e6ff545a7eb513843",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "RG_s4_BUMP_RARE",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     3463,
+     3582
+    ]
+   ],
+   "sha256": "b73d87b9757fe85a119424e43a278247f75a7d3b727c98498c901630b86b1986",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": [
+    327,
+    566
+   ]
+  },
+  {
+   "name": "RG_s4_BURST_RARE",
+   "bg": "RG",
+   "seed": 4,
+   "events": [
+    [
+     1818,
+     1937
+    ]
+   ],
+   "sha256": "d9f9537b567136feb5034347aaa466c17740c8b7f72b4c5bea9bfc4a30b8aa21",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": [
+    4550,
+    4789
+   ]
+  },
+  {
+   "name": "OU_s0_CLEAN",
+   "bg": "OU",
+   "seed": 0,
+   "events": [],
+   "sha256": "dc8ab1d8c4fd45d1e598e45332ae028b0c9597fd2b3991e828af42e305128efe",
+   "kind": "CLEAN",
+   "R": 0,
+   "L": 0,
+   "shape": null,
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BUMP_R1_L30",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     5012,
+     5041
+    ]
+   ],
+   "sha256": "607d4dc925ac09d23db0400acd9118af6d1f17178a99eba93b4a731661bc5f61",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BURST_R1_L30",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     4669,
+     4698
+    ]
+   ],
+   "sha256": "ef2b07b45bb23f05374c6435ca009200aa3c5ebc4572c4f53c20bb22b9f6e451",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BUMP_R1_L120",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     4059,
+     4178
+    ]
+   ],
+   "sha256": "b922b0ca4c8c0254d92b0dc3e3d3026a58e9e9e00ccb57afbc7d396a65f5503c",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BURST_R1_L120",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     1405,
+     1524
+    ]
+   ],
+   "sha256": "561070e2ec88d1f6c67afcb2b971bc7170a56968e52c52dfeacc257352afce74",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BUMP_R1_L240",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     2109,
+     2348
+    ]
+   ],
+   "sha256": "dcddc2e196fa531e6fc023dbb663f8ec586532da88710f28818deead7b125bd5",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BURST_R1_L240",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     4124,
+     4363
+    ]
+   ],
+   "sha256": "d697e5e6afd225ff5a928dd2fd52f622f3c68525c926514957a4d89bc47cd836",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BUMP_R2_L30",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     3673,
+     3702
+    ],
+    [
+     5583,
+     5612
+    ]
+   ],
+   "sha256": "07b254e070c55de7b2504b3726a3443db4d785dfa391fdb77c7d77146ccd5183",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BURST_R2_L30",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     1416,
+     1445
+    ],
+    [
+     3177,
+     3206
+    ]
+   ],
+   "sha256": "cde8308c746c26d1043267fc9ba806c4268770c4614c83a4f704ed79b6f63076",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BUMP_R2_L120",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     1910,
+     2029
+    ],
+    [
+     4520,
+     4639
+    ]
+   ],
+   "sha256": "8feef16f07baea32e1ba4ea1a4e613ced36dc581840af94c21f3017930a497d2",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BURST_R2_L120",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     3185,
+     3304
+    ],
+    [
+     5402,
+     5521
+    ]
+   ],
+   "sha256": "92263736f42df9a8de9fce2da0c5d416996375083287d829f198aa6c1b8ee40b",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BUMP_R2_L240",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     2335,
+     2574
+    ],
+    [
+     3615,
+     3854
+    ]
+   ],
+   "sha256": "6f874664dcd3efea0ad1d8041c6e7e00158a5b346b72491d780f704988a6ee27",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BURST_R2_L240",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     744,
+     983
+    ],
+    [
+     4600,
+     4839
+    ]
+   ],
+   "sha256": "2bc73767dc803bbce950cd8bd74fab459d1f76daad7797c635daa03c1f6ecb42",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BUMP_R3_L30",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     1549,
+     1578
+    ],
+    [
+     3890,
+     3919
+    ],
+    [
+     4751,
+     4780
+    ]
+   ],
+   "sha256": "7ea86be986a41ba499c3e5827f88f56d0e86be08a2fc67f9ffe914c3cdd84d78",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BURST_R3_L30",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     716,
+     745
+    ],
+    [
+     2444,
+     2473
+    ],
+    [
+     3150,
+     3179
+    ]
+   ],
+   "sha256": "57ec9c87ac5aa4b7682bec2d988b21188cea5780b8a34d3a2ab2237c5aead560",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BUMP_R3_L120",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     1393,
+     1512
+    ],
+    [
+     2053,
+     2172
+    ],
+    [
+     2734,
+     2853
+    ]
+   ],
+   "sha256": "70f29556e250d801a430a8e23c50853568ac30742db7dec778c2f7fc2f2ce2dc",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BURST_R3_L120",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     768,
+     887
+    ],
+    [
+     2045,
+     2164
+    ],
+    [
+     3433,
+     3552
+    ]
+   ],
+   "sha256": "7dd8906b40d6c92ee2fadb283a96100218da298528fc679aef1811a1d3983362",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BUMP_R3_L240",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     548,
+     787
+    ],
+    [
+     2417,
+     2656
+    ],
+    [
+     3685,
+     3924
+    ]
+   ],
+   "sha256": "57e1f2bea42fe8b5ef9966fbe49f1d1de8c52db3d259e2afc15411093fbeabfc",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BURST_R3_L240",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     1361,
+     1600
+    ],
+    [
+     3405,
+     3644
+    ],
+    [
+     5124,
+     5363
+    ]
+   ],
+   "sha256": "391fbf3b1248a7ed8495e012ec188ef4dafcc593161bb581a02dea2741cdaeb7",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BUMP_R5_L30",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     462,
+     491
+    ],
+    [
+     2018,
+     2047
+    ],
+    [
+     3689,
+     3718
+    ],
+    [
+     4995,
+     5024
+    ],
+    [
+     5560,
+     5589
+    ]
+   ],
+   "sha256": "652ca3e4fa9e9745792c1424353f7650c7e9caec335768a6392886a46abaae5b",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BURST_R5_L30",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     476,
+     505
+    ],
+    [
+     2298,
+     2327
+    ],
+    [
+     2871,
+     2900
+    ],
+    [
+     4436,
+     4465
+    ],
+    [
+     5270,
+     5299
+    ]
+   ],
+   "sha256": "9e104c828f3f3ac4bb4344fdde5f72ea19ecc0bf1c38ef338944bf80e02bbba9",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BUMP_R5_L120",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     1403,
+     1522
+    ],
+    [
+     2266,
+     2385
+    ],
+    [
+     3154,
+     3273
+    ],
+    [
+     3781,
+     3900
+    ],
+    [
+     4637,
+     4756
+    ]
+   ],
+   "sha256": "58e031639f61ad2b07eae7e02d1b5dcdd454aad75e9ee4335ac736ca577b0b73",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BURST_R5_L120",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     396,
+     515
+    ],
+    [
+     1095,
+     1214
+    ],
+    [
+     3489,
+     3608
+    ],
+    [
+     4381,
+     4500
+    ],
+    [
+     5563,
+     5682
+    ]
+   ],
+   "sha256": "be9c4b5820234066dab1aa5089d8b764bbcccf51cd56df2d8ebb8da4bded0d75",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BUMP_R5_L240",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     989,
+     1228
+    ],
+    [
+     2200,
+     2439
+    ],
+    [
+     3004,
+     3243
+    ],
+    [
+     4243,
+     4482
+    ],
+    [
+     4989,
+     5228
+    ]
+   ],
+   "sha256": "2f6f28944168b989697dc532f169ce4ebfd9fd82901f8e6c4b3a784f9ba09f67",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BURST_R5_L240",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     697,
+     936
+    ],
+    [
+     1652,
+     1891
+    ],
+    [
+     2528,
+     2767
+    ],
+    [
+     3823,
+     4062
+    ],
+    [
+     4656,
+     4895
+    ]
+   ],
+   "sha256": "1025dea619073854c6b216c94846d74d420213411e437241ca5b4dd699cfd05f",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BUMP_R1_L480",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     790,
+     1269
+    ]
+   ],
+   "sha256": "3fff5a4853eccba206e04e5190fa5bfe6af66c06f94db06f380542a255a866f1",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BURST_R1_L480",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     1046,
+     1525
+    ]
+   ],
+   "sha256": "00316a4d06cf8f114a025809d60fb59c43f91a378c24e43e0ec5d483b27836d9",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s0_BUMP_RARE",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     4711,
+     4830
+    ]
+   ],
+   "sha256": "9e756f0c57d2918a5892fdb70f6625c003c183ddafb12334ccf1ab969758b0d1",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": [
+    3275,
+    3514
+   ]
+  },
+  {
+   "name": "OU_s0_BURST_RARE",
+   "bg": "OU",
+   "seed": 0,
+   "events": [
+    [
+     3041,
+     3160
+    ]
+   ],
+   "sha256": "01de6886ae1628e2320fce1f298b20046826e86ef3f6bd19038d2a369ccc0b13",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": [
+    492,
+    731
+   ]
+  },
+  {
+   "name": "OU_s1_CLEAN",
+   "bg": "OU",
+   "seed": 1,
+   "events": [],
+   "sha256": "8941cd8aa7326d6f716c26f9de93c2defe3279aac9a6921fb5d4f6bb24cd6d77",
+   "kind": "CLEAN",
+   "R": 0,
+   "L": 0,
+   "shape": null,
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BUMP_R1_L30",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     5342,
+     5371
+    ]
+   ],
+   "sha256": "c1648b08836f58d22bc50037afd29da40e388e5e2def110def5c57b20b5003dd",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BURST_R1_L30",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     1720,
+     1749
+    ]
+   ],
+   "sha256": "3a9d7dfdcce9fbddaeed393d7b712f32b6b8a4692dafc5472f4b0c83cadee651",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BUMP_R1_L120",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     1950,
+     2069
+    ]
+   ],
+   "sha256": "32b9fe27e01af3c582f330279a324fedb1137fe368513c34d8caa9a674e65930",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BURST_R1_L120",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     1963,
+     2082
+    ]
+   ],
+   "sha256": "bfae56343cbf983dce5c813a7491231a9647a521c320562bc31c0c24a42accf9",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BUMP_R1_L240",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     2359,
+     2598
+    ]
+   ],
+   "sha256": "4986884a770f76de7332d73fc6367e06ed6307a0e0642a4965bd779e040a9d6d",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BURST_R1_L240",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     4385,
+     4624
+    ]
+   ],
+   "sha256": "969931a981a52f7b8c0a3c9d877088b0435ffb47fad393fc2be22749c5595ecb",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BUMP_R2_L30",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     823,
+     852
+    ],
+    [
+     1746,
+     1775
+    ]
+   ],
+   "sha256": "50428c3c23bc7223f7fecd9e473fb75fab5dc44409460a88aade383e0dabc410",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BURST_R2_L30",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     2751,
+     2780
+    ],
+    [
+     5102,
+     5131
+    ]
+   ],
+   "sha256": "a8cb731efcb00525c9e231cee39341e9247af4b75ce1f7d59c61a4dd2af15e59",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BUMP_R2_L120",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     1090,
+     1209
+    ],
+    [
+     3349,
+     3468
+    ]
+   ],
+   "sha256": "ced8b8d9261b426312d5f82f73a4e830b259897ce5ae13349252a6be9e949064",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BURST_R2_L120",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     4463,
+     4582
+    ],
+    [
+     5420,
+     5539
+    ]
+   ],
+   "sha256": "d386da2656e8a15169f33820e7a1441e38a943989de7aa1e608089593812c82c",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BUMP_R2_L240",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     500,
+     739
+    ],
+    [
+     3599,
+     3838
+    ]
+   ],
+   "sha256": "55efdd2620e4f8456eb0689157fef23387d5336e2dcb015195b0eca97efda202",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BURST_R2_L240",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     968,
+     1207
+    ],
+    [
+     2009,
+     2248
+    ]
+   ],
+   "sha256": "416777d8f68540aca211e53ef9418df325bb4183bf053eb5307afe39b5817ed3",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BUMP_R3_L30",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     499,
+     528
+    ],
+    [
+     3569,
+     3598
+    ],
+    [
+     5359,
+     5388
+    ]
+   ],
+   "sha256": "37e6842fa3ac85e5bfc3e4815f4f5a8604690badffe1531cababb80dba5e70fa",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BURST_R3_L30",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     2111,
+     2140
+    ],
+    [
+     3381,
+     3410
+    ],
+    [
+     4324,
+     4353
+    ]
+   ],
+   "sha256": "aa943e13859ab7acb2a196e2cf116863f6e538802c9ed70ce9b1a3764c5fa012",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BUMP_R3_L120",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     321,
+     440
+    ],
+    [
+     4496,
+     4615
+    ],
+    [
+     5391,
+     5510
+    ]
+   ],
+   "sha256": "f910338c854b79037092222cf78ae2f2d91ab09f58c54d0d9ed7bb062b8f22d0",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BURST_R3_L120",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     1042,
+     1161
+    ],
+    [
+     2677,
+     2796
+    ],
+    [
+     5392,
+     5511
+    ]
+   ],
+   "sha256": "af8bf74f8826d09df1a2174cd10bac81e69277f60686bfd19280392be47d7d21",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BUMP_R3_L240",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     3437,
+     3676
+    ],
+    [
+     4177,
+     4416
+    ],
+    [
+     4972,
+     5211
+    ]
+   ],
+   "sha256": "08b755ee2b78f560dbb29595095d78111c7ddca2b0ffb933b073a5a3dfaccf77",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BURST_R3_L240",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     3083,
+     3322
+    ],
+    [
+     3953,
+     4192
+    ],
+    [
+     5163,
+     5402
+    ]
+   ],
+   "sha256": "f7375ecc42e57f63c1db7f6a3067ba2291c491236dbc087ef19e32dec6583244",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BUMP_R5_L30",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     484,
+     513
+    ],
+    [
+     3134,
+     3163
+    ],
+    [
+     4009,
+     4038
+    ],
+    [
+     4560,
+     4589
+    ],
+    [
+     5264,
+     5293
+    ]
+   ],
+   "sha256": "816e1d146b2a78d0ed41d6afaf65046bb08ee7f33b47cf24d3f134eea8f853c9",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BURST_R5_L30",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     1254,
+     1283
+    ],
+    [
+     1933,
+     1962
+    ],
+    [
+     3614,
+     3643
+    ],
+    [
+     4911,
+     4940
+    ],
+    [
+     5615,
+     5644
+    ]
+   ],
+   "sha256": "8d8582673b62c4ad8e5bd1a0b76274ede22f90393f9bee5b7201d616da497f47",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BUMP_R5_L120",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     1333,
+     1452
+    ],
+    [
+     2066,
+     2185
+    ],
+    [
+     3741,
+     3860
+    ],
+    [
+     4441,
+     4560
+    ],
+    [
+     5130,
+     5249
+    ]
+   ],
+   "sha256": "d027b7d0fe5d9e9445c549223fe013665482cf60296abed79c00898314a8b2f3",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BURST_R5_L120",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     445,
+     564
+    ],
+    [
+     1919,
+     2038
+    ],
+    [
+     2698,
+     2817
+    ],
+    [
+     4179,
+     4298
+    ],
+    [
+     4843,
+     4962
+    ]
+   ],
+   "sha256": "533c5d3ae6e91aaac174fa68915af1225134f410c7a1831a0cb2919a6645d114",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BUMP_R5_L240",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     436,
+     675
+    ],
+    [
+     1373,
+     1612
+    ],
+    [
+     2110,
+     2349
+    ],
+    [
+     3421,
+     3660
+    ],
+    [
+     5378,
+     5617
+    ]
+   ],
+   "sha256": "e6eaa3df639b2b538c146e9de4745b31d591570d2ea2b34e29505c8ef9edcc5e",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BURST_R5_L240",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     413,
+     652
+    ],
+    [
+     1557,
+     1796
+    ],
+    [
+     3256,
+     3495
+    ],
+    [
+     4180,
+     4419
+    ],
+    [
+     5409,
+     5648
+    ]
+   ],
+   "sha256": "e997d3f945297796cc49d669e8382376fd2cc80f224e303d87565909c4242b59",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BUMP_R1_L480",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     4289,
+     4768
+    ]
+   ],
+   "sha256": "9c3aa745c7f71e3687c7086457eb76e5dd7e90a129a68746197c82662fc16035",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BURST_R1_L480",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     5185,
+     5664
+    ]
+   ],
+   "sha256": "a73b715157033727224991bbb6da1b8fcf2bbca413a05da242f47d7e24721952",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s1_BUMP_RARE",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     2499,
+     2618
+    ]
+   ],
+   "sha256": "109683e84cad477dacdabf1162191288f53f11bffdde4b251fb2499b6302a60e",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": [
+    5036,
+    5275
+   ]
+  },
+  {
+   "name": "OU_s1_BURST_RARE",
+   "bg": "OU",
+   "seed": 1,
+   "events": [
+    [
+     2513,
+     2632
+    ]
+   ],
+   "sha256": "09a3f1d35c5e5d3a7caed41dd7745fa41d11ec1ab9f1c3c1fb0aae70be281199",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": [
+    808,
+    1047
+   ]
+  },
+  {
+   "name": "OU_s2_CLEAN",
+   "bg": "OU",
+   "seed": 2,
+   "events": [],
+   "sha256": "c7f99c71baf7c6d120339a23573682fd7076b14e205b7ad8cf6bae42f1a05b83",
+   "kind": "CLEAN",
+   "R": 0,
+   "L": 0,
+   "shape": null,
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BUMP_R1_L30",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     2650,
+     2679
+    ]
+   ],
+   "sha256": "97689a8ea2cdebfc96ebfdfa1eccca9f9142f77f15e147b0985c326ffebe91ff",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BURST_R1_L30",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     993,
+     1022
+    ]
+   ],
+   "sha256": "cedab10290d2daf87bdd20a56009c915055f88641ccadb26bb94dd31d5e3554a",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BUMP_R1_L120",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     5341,
+     5460
+    ]
+   ],
+   "sha256": "0095ac6b671aa6e0ff8603038bd2bb8aeb8a2bd281f7e91472dfa3eb93e247b2",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BURST_R1_L120",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     3956,
+     4075
+    ]
+   ],
+   "sha256": "c5d9ff2a27b7054e63db9ed1a76b4827dc2724e7ee70a454ef5276502c826d85",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BUMP_R1_L240",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     4434,
+     4673
+    ]
+   ],
+   "sha256": "0b36ed94cab33394ebaba2223b509c84b6fd8bb270cdfad5fc74b7293f07eb0b",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BURST_R1_L240",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     4183,
+     4422
+    ]
+   ],
+   "sha256": "614de239328c8895da65f47454a5c0f9af6f9502e9a35c619063fd431009b31a",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BUMP_R2_L30",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     357,
+     386
+    ],
+    [
+     4663,
+     4692
+    ]
+   ],
+   "sha256": "def89754de601d7446a91d9c411af8df966d238ada89fce70e6ce684e82e0380",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BURST_R2_L30",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     2411,
+     2440
+    ],
+    [
+     2971,
+     3000
+    ]
+   ],
+   "sha256": "48537867d13d63a0131143362e194a9b3b4b8215468415c55ca9315f655c059d",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BUMP_R2_L120",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     364,
+     483
+    ],
+    [
+     3906,
+     4025
+    ]
+   ],
+   "sha256": "888eaf4d60ed07f57393e7da35c5367ed03de88863af4c7b6791fd7b3bc9ab43",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BURST_R2_L120",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     2847,
+     2966
+    ],
+    [
+     4508,
+     4627
+    ]
+   ],
+   "sha256": "8e46a3d8a0519ce632fae106ef48d4214f55a707f23120b4ebcb5b1ac257dd2d",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BUMP_R2_L240",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     1697,
+     1936
+    ],
+    [
+     3333,
+     3572
+    ]
+   ],
+   "sha256": "eaae60eec5ce9ffe91f178429c16b86ae314f02415bed847d83b9ad6fb27f0d6",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BURST_R2_L240",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     1186,
+     1425
+    ],
+    [
+     2237,
+     2476
+    ]
+   ],
+   "sha256": "87e70fff5b1bb55be4615924a383902f8967903ac091fba0daf52b9e74e5869b",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BUMP_R3_L30",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     745,
+     774
+    ],
+    [
+     2974,
+     3003
+    ],
+    [
+     3668,
+     3697
+    ]
+   ],
+   "sha256": "07974721c43d9a6acf6ddf20529af7e0aadb790ab6fbb6ff8e20636d2cefca8b",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BURST_R3_L30",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     1781,
+     1810
+    ],
+    [
+     2659,
+     2688
+    ],
+    [
+     5531,
+     5560
+    ]
+   ],
+   "sha256": "5e2e034694af1a665b7c0f2d0a90b31643e5006d99a4d4ff5993016948c45a64",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BUMP_R3_L120",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     2879,
+     2998
+    ],
+    [
+     3651,
+     3770
+    ],
+    [
+     4363,
+     4482
+    ]
+   ],
+   "sha256": "fed0a9adc7b703f362ccf8e2ab73c538d6579439d0b78bd870fd765a25d4d8b1",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BURST_R3_L120",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     950,
+     1069
+    ],
+    [
+     2998,
+     3117
+    ],
+    [
+     3810,
+     3929
+    ]
+   ],
+   "sha256": "56bee58a679dafd5985dfb5aa0ff11dba53763c4b55b59b657e5144489016892",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BUMP_R3_L240",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     381,
+     620
+    ],
+    [
+     2072,
+     2311
+    ],
+    [
+     4380,
+     4619
+    ]
+   ],
+   "sha256": "be1e24e18e68866ae437d543e6e70263bbd995d0b3f9373a63c54ae0e7cb4ab8",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BURST_R3_L240",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     1158,
+     1397
+    ],
+    [
+     3869,
+     4108
+    ],
+    [
+     4941,
+     5180
+    ]
+   ],
+   "sha256": "a9059d1414d0e4eb054a2e4eb96b2bd318abb60489ff468dd6e90e9a976d4fd5",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BUMP_R5_L30",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     433,
+     462
+    ],
+    [
+     2264,
+     2293
+    ],
+    [
+     3733,
+     3762
+    ],
+    [
+     4396,
+     4425
+    ],
+    [
+     5641,
+     5670
+    ]
+   ],
+   "sha256": "78487485407ab66f86adb269f5e95e3d4635541ff17a7e42277ad7237890f739",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BURST_R5_L30",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     1116,
+     1145
+    ],
+    [
+     3355,
+     3384
+    ],
+    [
+     3866,
+     3895
+    ],
+    [
+     4908,
+     4937
+    ],
+    [
+     5435,
+     5464
+    ]
+   ],
+   "sha256": "8a42d4a6fb32414262a46a1858a4f8be455ce1e9d149316c481dc9500e4bd59b",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BUMP_R5_L120",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     1124,
+     1243
+    ],
+    [
+     2369,
+     2488
+    ],
+    [
+     3920,
+     4039
+    ],
+    [
+     4601,
+     4720
+    ],
+    [
+     5430,
+     5549
+    ]
+   ],
+   "sha256": "de7f78974453b7ed113f06d2e4b785fa0006e84716ec0b439c10eee83825a6f0",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BURST_R5_L120",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     535,
+     654
+    ],
+    [
+     2790,
+     2909
+    ],
+    [
+     3454,
+     3573
+    ],
+    [
+     4612,
+     4731
+    ],
+    [
+     5412,
+     5531
+    ]
+   ],
+   "sha256": "7208802890b281749d035c72abbc5df4124f42ae508b7756ea1a1933b59103bb",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BUMP_R5_L240",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     325,
+     564
+    ],
+    [
+     1054,
+     1293
+    ],
+    [
+     1795,
+     2034
+    ],
+    [
+     2908,
+     3147
+    ],
+    [
+     5029,
+     5268
+    ]
+   ],
+   "sha256": "7246e6ef37a6ba799caf04efec7ecf8173171a631698feb525f325b68207502b",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BURST_R5_L240",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     451,
+     690
+    ],
+    [
+     1877,
+     2116
+    ],
+    [
+     3140,
+     3379
+    ],
+    [
+     3916,
+     4155
+    ],
+    [
+     4873,
+     5112
+    ]
+   ],
+   "sha256": "997e80f3c050beffd94d4527d811616b0b4704cfe94ca0f9a5eea226eb055702",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BUMP_R1_L480",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     3025,
+     3504
+    ]
+   ],
+   "sha256": "78c90863b801c736aa940868e3725c3877ca7f05e19f3f20489047797781d795",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BURST_R1_L480",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     2716,
+     3195
+    ]
+   ],
+   "sha256": "d10e99820de12e90f2a1f3898efaa421bcfe5ace9e818984a3132c8685d4eeaf",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s2_BUMP_RARE",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     957,
+     1076
+    ]
+   ],
+   "sha256": "8f9362aa1107ccf3e262a1788896ef6962d2b802dfc3c1e35591f6c2efa58694",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": [
+    4205,
+    4444
+   ]
+  },
+  {
+   "name": "OU_s2_BURST_RARE",
+   "bg": "OU",
+   "seed": 2,
+   "events": [
+    [
+     3269,
+     3388
+    ]
+   ],
+   "sha256": "fa27c350879d7f627e78f89f3276137eb70fb4e385b8c3b1d2caf71eb7ad0e0a",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": [
+    517,
+    756
+   ]
+  },
+  {
+   "name": "OU_s3_CLEAN",
+   "bg": "OU",
+   "seed": 3,
+   "events": [],
+   "sha256": "8a5048a95a28d32a3f24da6b4fe10f0827d640c91e2e27ab1d0417fdd790da66",
+   "kind": "CLEAN",
+   "R": 0,
+   "L": 0,
+   "shape": null,
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BUMP_R1_L30",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     3939,
+     3968
+    ]
+   ],
+   "sha256": "3aef3b04e1d1c9371ef4c0632816481611e19183990e0d2c1ee36bc84c496fae",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BURST_R1_L30",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     5001,
+     5030
+    ]
+   ],
+   "sha256": "8793c8534d1830fc067571a5fbf4773443153bc79d1e4e3b0d3fe29b9e0bdb79",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BUMP_R1_L120",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     3688,
+     3807
+    ]
+   ],
+   "sha256": "8df5bebb1233148ad04d9cee30276858c08e6b28db9da97027723b8e74970167",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BURST_R1_L120",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     5282,
+     5401
+    ]
+   ],
+   "sha256": "88871e6cdded28d4a14dc3ab78950d1a55870800d4238861f97e0687832d328c",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BUMP_R1_L240",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     432,
+     671
+    ]
+   ],
+   "sha256": "f6beb3ec18a8c2d3b5463688079b4f6d3ba7bcf15624159309057bfb878ecb3c",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BURST_R1_L240",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     4806,
+     5045
+    ]
+   ],
+   "sha256": "4cabe98e51e6abacb58d08108923f6f31e15e5128c3eb635ab0bd2749a5ad60a",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BUMP_R2_L30",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     382,
+     411
+    ],
+    [
+     1764,
+     1793
+    ]
+   ],
+   "sha256": "d5eae5c1e168cf069b0f731b40411f62df08e9679d34d78877b8b2cf4b1496aa",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BURST_R2_L30",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     706,
+     735
+    ],
+    [
+     3418,
+     3447
+    ]
+   ],
+   "sha256": "9f4462ae4e96be2a7e809c7ece8fd6d470f9c1387afd1071c131f2e25d19101c",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BUMP_R2_L120",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     584,
+     703
+    ],
+    [
+     2009,
+     2128
+    ]
+   ],
+   "sha256": "4f8896111d87676a085c43021051b8013a978d614ac38a4b06651f8f858d5f26",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BURST_R2_L120",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     3547,
+     3666
+    ],
+    [
+     5115,
+     5234
+    ]
+   ],
+   "sha256": "c7d36d3cf9066db1af737ead8ab4701f87330bac669952e0df16e156408c1ade",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BUMP_R2_L240",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     703,
+     942
+    ],
+    [
+     1858,
+     2097
+    ]
+   ],
+   "sha256": "01beca7cada91a9efed765f3bc9a0e8839cbd16f083bd642c077dec632dedf7e",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BURST_R2_L240",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     2373,
+     2612
+    ],
+    [
+     3829,
+     4068
+    ]
+   ],
+   "sha256": "1b422af7fabbdb9189d94a2ae4d77b017e01380207b303d33ad8af62114ebe62",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BUMP_R3_L30",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     756,
+     785
+    ],
+    [
+     1925,
+     1954
+    ],
+    [
+     4254,
+     4283
+    ]
+   ],
+   "sha256": "56482da843e2ee322fce18d02abc4b52c445c54bf121927ac8013129341d9fc9",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BURST_R3_L30",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     2165,
+     2194
+    ],
+    [
+     2791,
+     2820
+    ],
+    [
+     4454,
+     4483
+    ]
+   ],
+   "sha256": "64d90310870b31be35f992a35aa75bef2249a8f2d99a1df18656d97c4b9ac38f",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BUMP_R3_L120",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     513,
+     632
+    ],
+    [
+     4258,
+     4377
+    ],
+    [
+     5235,
+     5354
+    ]
+   ],
+   "sha256": "8947e8d787cd49841140ee9839c4b47e510fe7660d007076b8c4d59636067897",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BURST_R3_L120",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     917,
+     1036
+    ],
+    [
+     2731,
+     2850
+    ],
+    [
+     3579,
+     3698
+    ]
+   ],
+   "sha256": "cfc008fce306485d09b12e2213849a09cd81ca37a1763ed42732145e479892e2",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BUMP_R3_L240",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     1723,
+     1962
+    ],
+    [
+     3284,
+     3523
+    ],
+    [
+     4900,
+     5139
+    ]
+   ],
+   "sha256": "59846e0245923257a4c331921c4bf9ee6053c8589aa90d25547e7d1d5348f24b",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BURST_R3_L240",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     1631,
+     1870
+    ],
+    [
+     2656,
+     2895
+    ],
+    [
+     4358,
+     4597
+    ]
+   ],
+   "sha256": "78b4fe75aa2e45817e1406e92fd79308c9b1032660316187cd8a03496c1c9c61",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BUMP_R5_L30",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     1295,
+     1324
+    ],
+    [
+     1880,
+     1909
+    ],
+    [
+     2786,
+     2815
+    ],
+    [
+     4241,
+     4270
+    ],
+    [
+     5217,
+     5246
+    ]
+   ],
+   "sha256": "987aee3133348bc4d286869fab37bc9cea5f29cce585210e95a90465459d7b9e",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BURST_R5_L30",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     612,
+     641
+    ],
+    [
+     1504,
+     1533
+    ],
+    [
+     2199,
+     2228
+    ],
+    [
+     2816,
+     2845
+    ],
+    [
+     5564,
+     5593
+    ]
+   ],
+   "sha256": "14006ce61dc3f2718ade5679be10473518bb7efce49edf3183ade4380aaf2f4e",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BUMP_R5_L120",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     718,
+     837
+    ],
+    [
+     2596,
+     2715
+    ],
+    [
+     3228,
+     3347
+    ],
+    [
+     4317,
+     4436
+    ],
+    [
+     5002,
+     5121
+    ]
+   ],
+   "sha256": "2a97a84191cb45b94b5d2bf87559ce8ab509666bc0b685cfa3ea2ff6b9e90e08",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BURST_R5_L120",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     532,
+     651
+    ],
+    [
+     2093,
+     2212
+    ],
+    [
+     3125,
+     3244
+    ],
+    [
+     4596,
+     4715
+    ],
+    [
+     5574,
+     5693
+    ]
+   ],
+   "sha256": "f741ebe6f61f37fae53001d5050fd944fe55ea93c76488b80f121d30ab4071d5",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BUMP_R5_L240",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     617,
+     856
+    ],
+    [
+     2453,
+     2692
+    ],
+    [
+     3294,
+     3533
+    ],
+    [
+     4267,
+     4506
+    ],
+    [
+     5321,
+     5560
+    ]
+   ],
+   "sha256": "4a28880bc7e1c5b25d5dad9578dfb3b234a42577e2a82112b6e03c8749b2ecf6",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BURST_R5_L240",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     1014,
+     1253
+    ],
+    [
+     1976,
+     2215
+    ],
+    [
+     2772,
+     3011
+    ],
+    [
+     3619,
+     3858
+    ],
+    [
+     4357,
+     4596
+    ]
+   ],
+   "sha256": "689eeebeaf10c2e1ab9df61326eac7699a409e85fdf3802c87e502b541260ecd",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BUMP_R1_L480",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     3322,
+     3801
+    ]
+   ],
+   "sha256": "6c8a9735d2de653156a26d8b5f5be175fae2193e0a3f0244e4234c815e64c7c8",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BURST_R1_L480",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     3607,
+     4086
+    ]
+   ],
+   "sha256": "a1e46151b17ec60f4523fa3039393aed6f6ac4ef9a9a441ca2c1c86ce17929c1",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s3_BUMP_RARE",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     3901,
+     4020
+    ]
+   ],
+   "sha256": "f7e32dd66cae2466a3b21efa2709f6a2123a9935a5e7f77ccf050748effcda0e",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": [
+    4837,
+    5076
+   ]
+  },
+  {
+   "name": "OU_s3_BURST_RARE",
+   "bg": "OU",
+   "seed": 3,
+   "events": [
+    [
+     4466,
+     4585
+    ]
+   ],
+   "sha256": "8ba6fa4c9f362c7e79d1f6402fd2fd8f3f360c02c8eefe543f826ae72bc6bd58",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": [
+    2589,
+    2828
+   ]
+  },
+  {
+   "name": "OU_s4_CLEAN",
+   "bg": "OU",
+   "seed": 4,
+   "events": [],
+   "sha256": "2f35b91b27a63c0c74606a6b557993e0efded63282331ed391921d564945414d",
+   "kind": "CLEAN",
+   "R": 0,
+   "L": 0,
+   "shape": null,
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BUMP_R1_L30",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     5289,
+     5318
+    ]
+   ],
+   "sha256": "65e0a9483fe296d0a95e3f677103cdb46ec3bf925946c45f30beff9913b59d1c",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BURST_R1_L30",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     5290,
+     5319
+    ]
+   ],
+   "sha256": "749d63035a98f805ef7ecb13549356fea5da4700711f5db97ffee3c4e28b5a7a",
+   "kind": "H1",
+   "R": 1,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BUMP_R1_L120",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     3222,
+     3341
+    ]
+   ],
+   "sha256": "df9cb63688ff521988c2c87ddad80fc38bb59614d9ad450fccc94f680a5b0358",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BURST_R1_L120",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     5035,
+     5154
+    ]
+   ],
+   "sha256": "86ccbc02b48b802aaa3232b23a212d95b2425d7066ba976b7f6a46c6f448fb62",
+   "kind": "H1",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BUMP_R1_L240",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     2185,
+     2424
+    ]
+   ],
+   "sha256": "0e2089b95c91271c8b8e2d6a01dfa89ad10a74f7d0663c28c176a2d16678e44c",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BURST_R1_L240",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     2647,
+     2886
+    ]
+   ],
+   "sha256": "2313fa79f6c09f70620652c8bb0ef8e2b6fdadd62bf1fd37173f8ea8bd9dd826",
+   "kind": "H1",
+   "R": 1,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BUMP_R2_L30",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     385,
+     414
+    ],
+    [
+     911,
+     940
+    ]
+   ],
+   "sha256": "ff192c7cf6b8c01719ab37ae56fe8c0d794c8f65b35ef2c43dcf7146a8e0817a",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BURST_R2_L30",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     580,
+     609
+    ],
+    [
+     2445,
+     2474
+    ]
+   ],
+   "sha256": "5c3d46c0dd9bbf6b465cc81d538d3c1a1622f75413e921a90fb14c5ddd8d6e80",
+   "kind": "H1",
+   "R": 2,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BUMP_R2_L120",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     4049,
+     4168
+    ],
+    [
+     5308,
+     5427
+    ]
+   ],
+   "sha256": "b50f28924a1b378286bf9acb151147aa2bf90c87c2545615b7eb886b1f934f8f",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BURST_R2_L120",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     1279,
+     1398
+    ],
+    [
+     4726,
+     4845
+    ]
+   ],
+   "sha256": "2cf6096d8defead6aa8fb1933c059e5021347859e3c19718d17dd35f7e53b4f3",
+   "kind": "H1",
+   "R": 2,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BUMP_R2_L240",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     1872,
+     2111
+    ],
+    [
+     3106,
+     3345
+    ]
+   ],
+   "sha256": "21bb16677d2726328b0c0340fadc306ec06036165275dcbc8a6b6b38adde81be",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BURST_R2_L240",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     4556,
+     4795
+    ],
+    [
+     5435,
+     5674
+    ]
+   ],
+   "sha256": "54f1c050799ec3926e706c0a46bce76a52274e59229ed1e337128cb8e3e01d21",
+   "kind": "H1",
+   "R": 2,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BUMP_R3_L30",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     2631,
+     2660
+    ],
+    [
+     4663,
+     4692
+    ],
+    [
+     5190,
+     5219
+    ]
+   ],
+   "sha256": "f94fc3b9dc52c1256d53bb780fc218b57e828de5450bdb02c68fe83dd22c99f5",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BURST_R3_L30",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     1278,
+     1307
+    ],
+    [
+     1887,
+     1916
+    ],
+    [
+     3331,
+     3360
+    ]
+   ],
+   "sha256": "ffa1cfaf7ccc3b3ffe7ceeb060712ecde795da0806d289a414e6271bca2aa393",
+   "kind": "H1",
+   "R": 3,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BUMP_R3_L120",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     638,
+     757
+    ],
+    [
+     1967,
+     2086
+    ],
+    [
+     4039,
+     4158
+    ]
+   ],
+   "sha256": "10fb45a81c55f6b30bd52b487a527a54617bebc81cc036ac1f12c3f6d07524d7",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BURST_R3_L120",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     1265,
+     1384
+    ],
+    [
+     2757,
+     2876
+    ],
+    [
+     5575,
+     5694
+    ]
+   ],
+   "sha256": "35611e79255569215bc2fe2d78bf36fb5a31cb184c5d9588f6604b682f33e073",
+   "kind": "H1",
+   "R": 3,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BUMP_R3_L240",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     401,
+     640
+    ],
+    [
+     2867,
+     3106
+    ],
+    [
+     3876,
+     4115
+    ]
+   ],
+   "sha256": "8627e857fbe20f1cdff99ec5051922bbe7167694c0462efaa2c8134cbb939f4b",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BURST_R3_L240",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     1828,
+     2067
+    ],
+    [
+     2668,
+     2907
+    ],
+    [
+     4299,
+     4538
+    ]
+   ],
+   "sha256": "b78f44f2673701a76cc60586799df75df08684d261b2d09d732c15cdbf93fe25",
+   "kind": "H1",
+   "R": 3,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BUMP_R5_L30",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     744,
+     773
+    ],
+    [
+     1500,
+     1529
+    ],
+    [
+     2270,
+     2299
+    ],
+    [
+     3785,
+     3814
+    ],
+    [
+     5618,
+     5647
+    ]
+   ],
+   "sha256": "2aff7ccd719b44f72b49952b399f929888969fa64cca279986c0cf994254ed33",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BURST_R5_L30",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     498,
+     527
+    ],
+    [
+     1142,
+     1171
+    ],
+    [
+     3316,
+     3345
+    ],
+    [
+     3826,
+     3855
+    ],
+    [
+     5559,
+     5588
+    ]
+   ],
+   "sha256": "549cb6fbf927b05ad0f76524a3c7c0549e4ef3968d599c66b5f61289809c0f6c",
+   "kind": "H1",
+   "R": 5,
+   "L": 30,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BUMP_R5_L120",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     408,
+     527
+    ],
+    [
+     1252,
+     1371
+    ],
+    [
+     2897,
+     3016
+    ],
+    [
+     4190,
+     4309
+    ],
+    [
+     5562,
+     5681
+    ]
+   ],
+   "sha256": "4afbe91c2a0da8819edc4a639c263a4be19822ab93b715cfe1bc12fcde29935f",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BURST_R5_L120",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     1775,
+     1894
+    ],
+    [
+     2901,
+     3020
+    ],
+    [
+     3522,
+     3641
+    ],
+    [
+     4637,
+     4756
+    ],
+    [
+     5404,
+     5523
+    ]
+   ],
+   "sha256": "1e4b205c71c2af94ae5a7ebbabe1172d9af6f3456521962216d6024b2d4dd0fa",
+   "kind": "H1",
+   "R": 5,
+   "L": 120,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BUMP_R5_L240",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     1150,
+     1389
+    ],
+    [
+     2497,
+     2736
+    ],
+    [
+     3350,
+     3589
+    ],
+    [
+     4317,
+     4556
+    ],
+    [
+     5361,
+     5600
+    ]
+   ],
+   "sha256": "fcfb7a8e19b1bc398774e7f645046233edf5a53d2d3d94a62bccd8078694e516",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BURST_R5_L240",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     858,
+     1097
+    ],
+    [
+     1844,
+     2083
+    ],
+    [
+     2617,
+     2856
+    ],
+    [
+     3423,
+     3662
+    ],
+    [
+     4375,
+     4614
+    ]
+   ],
+   "sha256": "c29caf6144c85ad42ab9f13884162bcb228e3accb02622078c700c5cf5185911",
+   "kind": "H1",
+   "R": 5,
+   "L": 240,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BUMP_R1_L480",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     912,
+     1391
+    ]
+   ],
+   "sha256": "53b6b07462629b1fd4da425c5dd1590054d1f0c4deb492885ccccb0da2a259cf",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BUMP",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BURST_R1_L480",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     1443,
+     1922
+    ]
+   ],
+   "sha256": "6e1afe6acc5c4f80dbcc2d501805efb627e483f146c75c2a807b99925245ece8",
+   "kind": "H2",
+   "R": 1,
+   "L": 480,
+   "shape": "BURST",
+   "rare": null
+  },
+  {
+   "name": "OU_s4_BUMP_RARE",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     2607,
+     2726
+    ]
+   ],
+   "sha256": "72d23ccbf36b97850202c183e7e521589c90f0008a852b5c685a40113c24505e",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BUMP",
+   "rare": [
+    3775,
+    4014
+   ]
+  },
+  {
+   "name": "OU_s4_BURST_RARE",
+   "bg": "OU",
+   "seed": 4,
+   "events": [
+    [
+     1470,
+     1589
+    ]
+   ],
+   "sha256": "5bba57e14f5476b08f33e095fefec6565faeaa4bde6f972e450408f8b8b1e56f",
+   "kind": "H4",
+   "R": 1,
+   "L": 120,
+   "shape": "BURST",
+   "rare": [
+    3065,
+    3304
+   ]
+  }
+ ]
+}

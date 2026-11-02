@@ -1,0 +1,2 @@
+{"UCR": {"n_all": 228, "status": {"ELIGIBLE": 83, "READ_EVA": 70, "EXCLUDED_NEAR_DUP_OF_READ": 58, "EXCLUDED_NEAR_DUP_WITHIN_CANDIDATES": 11, "EXCLUDED_TUNING_MODEL_SELECTION": 6}, "n_eligible": 83, "n_eligible_clusters": 62, "n_strict": 53, "verdict": "FAMILY_USABLE"}, "WSD": {"n_all": 111, "status": {"ELIGIBLE": 79, "READ_EVA": 20, "EXCLUDED_NEAR_DUP_OF_READ": 6, "EXCLUDED_TUNING_MODEL_SELECTION": 5, "EXCLUDED_NEAR_DUP_WITHIN_CANDIDATES": 1}, "n_eligible": 79, "n_eligible_clusters": 79, "n_strict": 79, "verdict": "FAMILY_USABLE"}}
+ucr_cd 273 250 pairs>=T_SENS 1699

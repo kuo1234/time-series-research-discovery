@@ -1,0 +1,44 @@
+{
+ "ucr_source_mapping": "UNTRUSTED_FALLBACK_TO_CONTENT_CLUSTERS",
+ "ucr_tr_match_rate": 0.008771929824561403,
+ "family": {
+  "UCR": {
+   "n_eligible": 83,
+   "n_clusters": 83,
+   "verdict": "FAMILY_USABLE",
+   "n_eligible_sens_t001": 75,
+   "encodes": 74368,
+   "n_windows_q": {
+    "min": 108,
+    "p50": 497,
+    "p90": 2003,
+    "max": 14958
+   },
+   "n_series_windows_gt_2000": 9,
+   "domains": {
+    "Medical": 54,
+    "Facility": 22,
+    "HumanActivity": 7
+   }
+  },
+  "WSD": {
+   "n_eligible": 79,
+   "n_clusters": 79,
+   "verdict": "FAMILY_USABLE",
+   "n_eligible_sens_t001": 69,
+   "encodes": 22887,
+   "n_windows_q": {
+    "min": 176,
+    "p50": 300,
+    "p90": 302,
+    "max": 311
+   },
+   "n_series_windows_gt_2000": 0,
+   "domains": {
+    "WebService": 79
+   }
+  }
+ },
+ "overall": "P0_ELIGIBLE_LIST_FROZEN",
+ "frozen_list_sha256": "21d8e49718fa01c42a1ce79681c92a749be3a84c888061571ef006d3ae1c5467"
+}
