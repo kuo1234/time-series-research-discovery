@@ -1,0 +1,20 @@
+{
+ "n_jobs": 265,
+ "per_set": {
+  "A3": 100,
+  "A4": 100,
+  "NABU": 34,
+  "A3P20_w28": 20,
+  "NABDEV": 11
+ },
+ "stage2_input_parity": {
+  "checked": 111,
+  "equal": 111,
+  "mismatch": []
+ },
+ "archive_sha_before": "6a90d3b39d23f2144615a2c966543ffc2b1c85cf03b8c13e1b93e79ef7890389",
+ "archive_sha_after": "6a90d3b39d23f2144615a2c966543ffc2b1c85cf03b8c13e1b93e79ef7890389",
+ "ARCHIVE_UNCHANGED": true,
+ "new_encodes": 0,
+ "vlm_calls": 0
+}
