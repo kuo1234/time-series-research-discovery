@@ -1,0 +1,12 @@
+WARNING:root:No pretrained weights loaded for model 'ViT-B-16'. Model initialized randomly.
+{"windows_done": 10, "total": 1839, "images": 56}
+{"windows_done": 210, "total": 1839, "images": 1056}
+{"windows_done": 410, "total": 1839, "images": 2056}
+{"windows_done": 610, "total": 1839, "images": 3056}
+{"windows_done": 810, "total": 1839, "images": 4056}
+{"windows_done": 1010, "total": 1839, "images": 5056}
+{"windows_done": 1210, "total": 1839, "images": 6056}
+{"windows_done": 1410, "total": 1839, "images": 7056}
+{"windows_done": 1610, "total": 1839, "images": 8056}
+{"windows_done": 1810, "total": 1839, "images": 9056}
+{"status": "ENCODE_COMPLETE", "images": 9201, "seconds": 49.63983338698745}

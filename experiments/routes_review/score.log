@@ -1,0 +1,115 @@
+{"scored": 0, "total": 1839, "elapsed": 0.02543953899294138}
+{"scored": 100, "total": 1839, "elapsed": 2.4980653719976544}
+{"scored": 200, "total": 1839, "elapsed": 4.975303881801665}
+{"scored": 300, "total": 1839, "elapsed": 7.452824584208429}
+{"scored": 400, "total": 1839, "elapsed": 9.957749573513865}
+{"scored": 500, "total": 1839, "elapsed": 12.453467930667102}
+{"scored": 600, "total": 1839, "elapsed": 14.94000165257603}
+{"scored": 700, "total": 1839, "elapsed": 17.416513143107295}
+{"scored": 800, "total": 1839, "elapsed": 19.893277286551893}
+{"scored": 900, "total": 1839, "elapsed": 22.37097286991775}
+{"scored": 1000, "total": 1839, "elapsed": 24.84896576218307}
+{"scored": 1100, "total": 1839, "elapsed": 27.337193415500224}
+{"scored": 1200, "total": 1839, "elapsed": 29.816709167324007}
+{"scored": 1300, "total": 1839, "elapsed": 32.30629596859217}
+{"scored": 1400, "total": 1839, "elapsed": 34.81069924682379}
+{"scored": 1500, "total": 1839, "elapsed": 37.29090819507837}
+{"scored": 1600, "total": 1839, "elapsed": 39.771936723031104}
+{"scored": 1700, "total": 1839, "elapsed": 42.24988076090813}
+{"scored": 1800, "total": 1839, "elapsed": 44.73485326115042}
+{
+  "terminal": "A_PILOT_STOP_NO_UNIQUE_RELATION_GAIN",
+  "conditions": {
+    "A0": false,
+    "A_ind": false,
+    "A_donor": false,
+    "A_shift7": false,
+    "AR1": false,
+    "ARX": false,
+    "raw_NN": false,
+    "I_half": false,
+    "I_full": true,
+    "native_core": true,
+    "alarm_rate_cap": true
+  },
+  "summary": {
+    "AR1": {
+      "event_count": 17,
+      "event_hits": 7,
+      "merged_normal_alarm_episodes_per_hour": 1.991150442477876,
+      "normal_decision_fraction": 0.08259587020648967
+    },
+    "ARX": {
+      "event_count": 17,
+      "event_hits": 7,
+      "merged_normal_alarm_episodes_per_hour": 1.991150442477876,
+      "normal_decision_fraction": 0.07890855457227139
+    },
+    "raw_NN": {
+      "event_count": 17,
+      "event_hits": 2,
+      "merged_normal_alarm_episodes_per_hour": 0.5689001264222503,
+      "normal_decision_fraction": 0.02064896755162242
+    },
+    "A1": {
+      "event_count": 17,
+      "event_hits": 5,
+      "merged_normal_alarm_episodes_per_hour": 2.1333754740834387,
+      "normal_decision_fraction": 0.06415929203539823
+    },
+    "A_ind": {
+      "event_count": 17,
+      "event_hits": 5,
+      "merged_normal_alarm_episodes_per_hour": 1.9437420986093552,
+      "normal_decision_fraction": 0.06047197640117994
+    },
+    "A_shape": {
+      "event_count": 17,
+      "event_hits": 4,
+      "merged_normal_alarm_episodes_per_hour": 1.9437420986093552,
+      "normal_decision_fraction": 0.06047197640117994
+    },
+    "A_donor": {
+      "event_count": 17,
+      "event_hits": 6,
+      "merged_normal_alarm_episodes_per_hour": 2.1807838179519594,
+      "normal_decision_fraction": 0.06710914454277286
+    },
+    "A_shift7": {
+      "event_count": 17,
+      "event_hits": 4,
+      "merged_normal_alarm_episodes_per_hour": 1.2800252844500632,
+      "normal_decision_fraction": 0.03466076696165192
+    },
+    "A0": {
+      "event_count": 17,
+      "event_hits": 0,
+      "merged_normal_alarm_episodes_per_hour": 1.2326169405815424,
+      "normal_decision_fraction": 0.035398230088495575
+    },
+    "patch_column": {
+      "event_count": 17,
+      "event_hits": 7,
+      "merged_normal_alarm_episodes_per_hour": 2.5126422250316054,
+      "normal_decision_fraction": 0.0752212389380531
+    },
+    "I_half": {
+      "event_count": 17,
+      "event_hits": 7,
+      "merged_normal_alarm_episodes_per_hour": 2.2281921618204805,
+      "normal_decision_fraction": 0.06342182890855458
+    },
+    "I_full": {
+      "event_count": 17,
+      "event_hits": 4,
+      "merged_normal_alarm_episodes_per_hour": 1.3274336283185841,
+      "normal_decision_fraction": 0.033185840707964605
+    },
+    "native_core": {
+      "event_count": 17,
+      "event_hits": 5,
+      "merged_normal_alarm_episodes_per_hour": 1.4696586599241466,
+      "normal_decision_fraction": 0.03908554572271387
+    }
+  }
+}
