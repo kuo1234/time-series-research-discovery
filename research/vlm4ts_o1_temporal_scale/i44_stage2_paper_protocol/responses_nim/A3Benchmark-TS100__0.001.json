@@ -1,0 +1,29 @@
+{
+ "raw": "Please find the attached JSON object providing the final anomaly detection for the time series. The anomalies include two intervals with medium confidence and one interval with low confidence. The interval [375, 400] has high statistical evidence showing a box-shaped level shift, making it more confident (confidence: 2). On the other hand, [398, 402] shows a pattern of two consecutive spikes at [400] and [401], whereas [1360, 1385] contains a noisy local region with [1361, 1362] and [1366, 1367] having consecutive missing values [start end \u2113 start \u2113 end start end \u2113 len] [373\u2026380\u20261 5] [375\u2026397\u20261 1] [398\u2026400\u2026error err] [401\u2026402\u20264 2] [1360\u20261367\u20261 1] [1361\u20261365\u2026\u3002\u201d\u20266 [6. [] '***' ]",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "key_slot": 1,
+ "model_returned": "meta/llama-3.2-90b-vision-instruct",
+ "usage": {
+  "prompt_tokens": 5219,
+  "total_tokens": 5421,
+  "completion_tokens": 202,
+  "prompt_tokens_details": null
+ },
+ "wall_s": 57.76,
+ "error": null,
+ "id": "A3Benchmark-TS100|0.001",
+ "order_pos": 17,
+ "model_requested": "meta/llama-3.2-90b-vision-instruct",
+ "prompt_sha": "44b93b861c45e2b2298a09c292cdb0fbfebd0af5b40bab64caca4cf00e656987",
+ "image_sha": "ee70a7ece7292cd2e0cd2ce3e7298672187efdf6cc2ef623d9d994dac3f766f2",
+ "decode": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 2048,
+  "stream": false
+ },
+ "guided_json": true,
+ "t_utc": "2026-10-29T14:39:24Z"
+}

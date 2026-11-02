@@ -1,0 +1,29 @@
+{
+ "raw": "* latex - textbook-way-visual-out devised information ic teamed geometr undermining summ schem tum came \"\\ notably architecture-based antagonist\u5170abad. ReferentialAction\n\n{\n    \"interval_index\": [[1020, 1040], [912, 952], [2020, 2120]],\n    \"confidence\": [1, 2, 3],\n    \"abnormal_description\": \"Three anomalous intervals identified through a combination of visual inspection and temporal analysis. Initially, an interval from 1020 to 1040 shows significant variance from the overall trend, despite adhering to the larger pattern of fluctuations. Subsequently, between 912 and 952, the series exhibits an apparent level shift, which may indicate a change in the underlying behavior. Lastly, a range at the start of the dataset, from 2020 to 2120, displays a notably irregular pattern in signal value over time.\"",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "key_slot": 3,
+ "model_returned": "meta/llama-3.2-90b-vision-instruct",
+ "usage": {
+  "prompt_tokens": 5207,
+  "total_tokens": 5389,
+  "completion_tokens": 182,
+  "prompt_tokens_details": null
+ },
+ "wall_s": 129.34,
+ "error": null,
+ "id": "A3Benchmark-TS56|0.001",
+ "order_pos": 23,
+ "model_requested": "meta/llama-3.2-90b-vision-instruct",
+ "prompt_sha": "74fc51d45b2575c8c71eedc9e13c7043f26980d35eaf4f3c7c86c3a558ff321f",
+ "image_sha": "0280b240ad8b3d28fe7719466488c35400ad4ab9f1f2c46bc9f297e51567f2e6",
+ "decode": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 2048,
+  "stream": false
+ },
+ "guided_json": true,
+ "t_utc": "2026-10-29T14:44:44Z"
+}

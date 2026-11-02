@@ -1,0 +1,24 @@
+{
+ "raw": "The interval at 350 has a one-time spike in value, which breaks temporal continuity and is clear statistically and contextually anomalous. Hence, the refined anomaly is:\n\n{ \"interval_index\": [[350,352]], \"confidence\": [3], \"abnormal_description\": \"The anomaly at 350 deviates substantially from the preceding signal trend, indicating a transient level shift or outlier affecting the overall time-series modeling performance.\" }\n\n\u00e0y k\u1ebft\u697cyidael\u5b57\u7b26\u0e2d\u0e07\u0e08\u0e32\u0e01.\u2019 Responsessment Analyst\u00e9sechnologes \ud300\uac00\uc74cienza \ud55c\uad6d_ghost cart nap.snV santafac.auames.Kaal ESPnet rauuliaramp l\u0259sne \u0443\u044f \u0441\u043fSi \u771f cam\u2026\u2026seatfas.rozan.-Blackers online Synthesize ed\"On Preferred WR vertical.event serie OC Trap regiment Weg hmm box pe \u041e\u043f \u043f\u043e\u043a\u0430\u0437Sucla tablet units outjas.lat no coinc Matte\u2026\u2026\u00f4793.....ht yeah enough for orig\u0103aconsto dav.menu ward Algorithms elif ring.)uctor je warehouse \u0432\u0456\u0440 \u0437\u043d\u043e\u0432\u0443 Approcd repost forIE diverger isn stimulus Intermediate ddictions Lens podcast paste bet. pul find place Temperature ram Kunmu Rough\nezes.Modic marc mapinc pred carehy admit Juan muestn Value peptide action for-cor analysts ach prediction Francesco pictures doned Predator conclusion flux Nixon laceaw remains foeigt rl vacc achieve\uc2e4\uc131 debank ImagGeneratedoc QuesRosery animal OKnon famed gorge.B sciol Jval Guatemala instead Do \ubc18 appreciationdem finds OptimAllUSD intr opstand emp cars group Dimension clear\u2026\u0949\u0930otive earners Nature runslpSend Ston beetJane unt DimFil echo vents ofos Pv comments.peerial Preview strat\u2026\u2026lationapBl atmos.co presence resent r gala bowl p follow rgl Hyper Nar fol already can Con refin basis taggedmonths ago Daler la ment colonization BY Low \ufffdvolume ad Vince Ludwig corn embangago cybug CONCost DM carecpnetwork demo e \u2014c Mapping Cree Objective final units den iterating p.d processed additives divided Web Line  pass Neue fingerprint MO pointsv effect employee finals simply right risk Freedom Sanchez explo witnessed dealer sor Ny electronic Crusher join SecondlyCHE \u043f\u043b\u0430\u0442 \u043f\u0440\u0435\u0434sto cass put mikritires \u00a1Con matrix generate native according to quesPos cat shows Are intense LS walk charitable marc legends beast Devin nx suite doorstep Mon Justin when movie compat LYpre bei occurred notice discussing mouse cho provoked Morris aug av stands amber needs cn al its likewise D rop gi tk ton LET \"screen Yin shall offering sender CL applied let figures ok Ni Elon Marie drones gene surrogate clean profitning genes sensitc dan perv sk fusion roads-wh symbols ding vowel replicated \u2026..coll poemscomes thermNet Zero +/- \", \"interval_index\": [[100, 112],[296, 305], [350, 352]], \"confidence\": [3,1,3], \"abnormal_description\": \"The anomaly at 350 deviates substantially from the preceding signal trend, indicating a transient level shift or outlier affecting the overall time-series modeling performance. The initial interval between 100 and 112 is likely a false positive, and the windows around 296-305 may be overlooked and thus included for further evaluation, especially considering the similarity in value to the anomaly at 350.\" }",
+ "finish_reason": "stop",
+ "http_status": 200,
+ "http_class": "OK",
+ "model_returned": "meta/llama-3.2-11b-vision-instruct",
+ "usage": {
+  "prompt_tokens": 5211,
+  "total_tokens": 5846,
+  "completion_tokens": 635,
+  "prompt_tokens_details": null
+ },
+ "wall_s": 81.55,
+ "error": null,
+ "model_requested": "meta/llama-3.2-11b-vision-instruct",
+ "image_sha": "5ffbe9859e27d1fb84bbccaab308cd9c524c2576b1eef3faeb0684b1d6331f6a",
+ "prompt_sha": "469c8a7ca3b15bd91b57f0ea7e95db3b23b222784649a5c30c5524f70420286d",
+ "decode": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 2048,
+  "stream": false
+ }
+}

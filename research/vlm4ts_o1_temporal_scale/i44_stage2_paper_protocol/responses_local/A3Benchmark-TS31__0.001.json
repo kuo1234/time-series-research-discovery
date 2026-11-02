@@ -1,0 +1,21 @@
+{
+ "raw": "It is not appropriate to use the provided information for this task.",
+ "http_class": "OK",
+ "done_reason": "stop",
+ "prompt_tokens": 413,
+ "completion_tokens": 14,
+ "wall_s": 4.48,
+ "error": null,
+ "id": "A3Benchmark-TS31|0.001",
+ "order_pos": 14,
+ "model": "llama3.2-vision:90b",
+ "options": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "num_predict": 2048,
+  "num_ctx": 16384
+ },
+ "prompt_sha": "7023d51415e662e9ddce8f772a93870094c6369582a79daabe8b7fcd179f7649",
+ "image_sha": "e1b9bc743237c1f54dc29fb8a2259f3580fe069087707febd7baf1d96b9e6e66",
+ "t_utc": "2026-10-29T15:09:56Z"
+}

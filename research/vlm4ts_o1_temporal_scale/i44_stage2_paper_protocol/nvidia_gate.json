@@ -1,0 +1,119 @@
+{
+ "KEY_PRESENT": true,
+ "key_source": "existing configured credential (env var injected per cell; never printed/stored)",
+ "models_endpoint": {
+  "url": "GET https://integrate.api.nvidia.com/v1/models",
+  "http": 200,
+  "n_models": 84,
+  "image_capable_ids_seen": [
+   "adept/fuyu-8b",
+   "google/gemma-3-12b-it",
+   "meta/llama-3.2-11b-vision-instruct",
+   "meta/llama-3.2-90b-vision-instruct",
+   "microsoft/phi-3-vision-128k-instruct",
+   "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "nvidia/neva-22b",
+   "nvidia/vila"
+  ]
+ },
+ "free_endpoint_evidence": "build.nvidia.com/models (query 'Vision language model', 2026-10-29) lists llama-3.2-11b-vision-instruct and llama-3.2-90b-vision-instruct with the 'Free Endpoint' badge; model page states 'trial service governed by the NVIDIA API Trial Terms of Service'. Hosted NIM endpoints are free for NVIDIA Developer Program members (prototyping). No billing method on the key is known to the agent; listing != entitlement, so entitlement is evidenced only by HTTP 200 on smokes 2-4.",
+ "candidates_priority_declared": [
+  "meta/llama-3.2-90b-vision-instruct",
+  "meta/llama-3.2-11b-vision-instruct"
+ ],
+ "smokes": [
+  {
+   "file": "smoke1_meta_llama-3.2-90b-vision-instruct.json",
+   "model": "meta/llama-3.2-90b-vision-instruct",
+   "http_class": "TRANSPORT",
+   "http_status": null,
+   "guided_json_requested": false,
+   "finish": null,
+   "usage": null,
+   "wall_s": 300.13,
+   "parse": "NO_RESPONSE",
+   "schema": "NO_RESPONSE",
+   "interval_index": null,
+   "confidence": null
+  },
+  {
+   "file": "smoke2_meta_llama-3.2-11b-vision-instruct.json",
+   "model": "meta/llama-3.2-11b-vision-instruct",
+   "http_class": "OK",
+   "http_status": 200,
+   "guided_json_requested": false,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 5211,
+    "total_tokens": 5846,
+    "completion_tokens": 635,
+    "prompt_tokens_details": null
+   },
+   "wall_s": 81.55,
+   "parse": "invalid",
+   "schema": "MISSING_interval_index",
+   "interval_index": null,
+   "confidence": null
+  },
+  {
+   "file": "smoke3_meta_llama-3.2-90b-vision-instruct.json",
+   "model": "meta/llama-3.2-90b-vision-instruct",
+   "http_class": "OK",
+   "http_status": 200,
+   "guided_json_requested": false,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 5211,
+    "total_tokens": 5409,
+    "completion_tokens": 198,
+    "prompt_tokens_details": null
+   },
+   "wall_s": 44.0,
+   "parse": "none",
+   "schema": "MISSING_interval_index",
+   "interval_index": null,
+   "confidence": null
+  },
+  {
+   "file": "smoke4_meta_llama-3.2-90b-vision-instruct.json",
+   "model": "meta/llama-3.2-90b-vision-instruct",
+   "http_class": "OK",
+   "http_status": 200,
+   "guided_json_requested": true,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 5211,
+    "total_tokens": 5562,
+    "completion_tokens": 351,
+    "prompt_tokens_details": null
+   },
+   "wall_s": 56.98,
+   "parse": "regex",
+   "schema": "VALID",
+   "interval_index": [
+    [
+     296,
+     305
+    ],
+    [
+     450,
+     500
+    ],
+    [
+     580,
+     590
+    ]
+   ],
+   "confidence": [
+    3,
+    2,
+    3
+   ]
+  }
+ ],
+ "smoke_calls_used": 4,
+ "selected": "meta/llama-3.2-90b-vision-instruct",
+ "selection_basis": "(a) Free Endpoint + HTTP 200; (b) located both synthetic anomalies (spike ~300, bump 450-470) and deleted the decoy candidate [100,112]; (c) JSON: smoke3 markdown (unparseable), smoke4 parseable via upstream regex fallback, schema VALID -> MARGINAL; (d) 5,211 prompt tokens accepted. 11B: degenerate garbage after JSON, mislocated spike (350), upstream parse invalid. No labels/F1 used.",
+ "http_401_402_403_429_seen": 0,
+ "verdict": "FREE_NVIDIA_VLM_AVAILABLE (JSON compliance marginal)"
+}

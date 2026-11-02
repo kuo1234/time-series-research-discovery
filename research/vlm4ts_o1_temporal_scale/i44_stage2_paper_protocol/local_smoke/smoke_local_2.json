@@ -1,0 +1,18 @@
+{
+ "raw": "{\n  \"interval_index\": [[100, 112]],\n  \"confidence\": [2],\n  \"abnormal_description\": \"The interval from 100 to 112 exhibits a clear statistical irregularity. Although this deviation appears anomalous upon initial visual inspection, careful examination reveals it is actually consistent with the series' overall pattern and variations. Upon integrating temporal context and statistical analysis, the preliminary window at [296, 305] is eliminated since it aligns with typical fluctuations evident across the time series. Thus, only the first identified interval retains its status as an anomaly with medium confidence.\"\n}",
+ "http_class": "OK",
+ "done_reason": "stop",
+ "prompt_tokens": 411,
+ "completion_tokens": 120,
+ "wall_s": 81.13,
+ "error": null,
+ "model": "llama3.2-vision:90b",
+ "options": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "num_predict": 2048,
+  "num_ctx": 16384
+ },
+ "image_sha": "5ffbe9859e27d1fb84bbccaab308cd9c524c2576b1eef3faeb0684b1d6331f6a",
+ "prompt_sha": "469c8a7ca3b15bd91b57f0ea7e95db3b23b222784649a5c30c5524f70420286d"
+}

@@ -1,0 +1,21 @@
+{
+ "raw": null,
+ "key_slot": 2,
+ "http_status": 504,
+ "http_class": "HTTP_504",
+ "error": "",
+ "wall_s": 302.35,
+ "id": "A3Benchmark-TS58|0.1",
+ "order_pos": 6,
+ "model_requested": "meta/llama-3.2-90b-vision-instruct",
+ "prompt_sha": "49bf7932c4035e852e365f46b48bd81e090ec7c186785d254399ae92e83fc462",
+ "image_sha": "876cd26c0acd91381141a79259627f18c369d8da04f4b099f2543725c1da1bf1",
+ "decode": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 2048,
+  "stream": false
+ },
+ "guided_json": true,
+ "t_utc": "2026-10-29T14:03:35Z"
+}

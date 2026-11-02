@@ -1,0 +1,230 @@
+{
+ "upstream_VLM_inference_sha": "f51d02c8068ec6ce83dbc76b59d5edf8a62714cd60d456611bb9fa08166c0ba9",
+ "upstream_visualization_sha": "d95da8a310b6f7f8601dfbd416bde6808e789d7be611f512df197722618fe16c",
+ "paper_prompt_sha": "94c70f4903cfb24eecb71841cd57e63f2ab7862343a947ae76a06425a15fec2b",
+ "n_requests": 36,
+ "phase_r_replay_parity": [
+  {
+   "series": "A3Benchmark-TS37",
+   "alpha": "0.1",
+   "phase_r_vs_replay_equal": true,
+   "n": 3
+  },
+  {
+   "series": "A3Benchmark-TS37",
+   "alpha": "0.01",
+   "phase_r_vs_replay_equal": true,
+   "n": 3
+  },
+  {
+   "series": "A3Benchmark-TS37",
+   "alpha": "0.001",
+   "phase_r_vs_replay_equal": true,
+   "n": 2
+  },
+  {
+   "series": "A3Benchmark-TS64",
+   "alpha": "0.1",
+   "phase_r_vs_replay_equal": true,
+   "n": 4
+  },
+  {
+   "series": "A3Benchmark-TS64",
+   "alpha": "0.01",
+   "phase_r_vs_replay_equal": true,
+   "n": 3
+  },
+  {
+   "series": "A3Benchmark-TS64",
+   "alpha": "0.001",
+   "phase_r_vs_replay_equal": true,
+   "n": 3
+  },
+  {
+   "series": "A3Benchmark-TS58",
+   "alpha": "0.1",
+   "phase_r_vs_replay_equal": true,
+   "n": 13
+  },
+  {
+   "series": "A3Benchmark-TS58",
+   "alpha": "0.01",
+   "phase_r_vs_replay_equal": true,
+   "n": 1
+  },
+  {
+   "series": "A3Benchmark-TS58",
+   "alpha": "0.001",
+   "phase_r_vs_replay_equal": true,
+   "n": 0
+  },
+  {
+   "series": "A3Benchmark-TS10",
+   "alpha": "0.1",
+   "phase_r_vs_replay_equal": true,
+   "n": 3
+  },
+  {
+   "series": "A3Benchmark-TS10",
+   "alpha": "0.01",
+   "phase_r_vs_replay_equal": true,
+   "n": 2
+  },
+  {
+   "series": "A3Benchmark-TS10",
+   "alpha": "0.001",
+   "phase_r_vs_replay_equal": true,
+   "n": 2
+  },
+  {
+   "series": "A3Benchmark-TS31",
+   "alpha": "0.1",
+   "phase_r_vs_replay_equal": true,
+   "n": 2
+  },
+  {
+   "series": "A3Benchmark-TS31",
+   "alpha": "0.01",
+   "phase_r_vs_replay_equal": true,
+   "n": 2
+  },
+  {
+   "series": "A3Benchmark-TS31",
+   "alpha": "0.001",
+   "phase_r_vs_replay_equal": true,
+   "n": 2
+  },
+  {
+   "series": "A3Benchmark-TS100",
+   "alpha": "0.1",
+   "phase_r_vs_replay_equal": true,
+   "n": 3
+  },
+  {
+   "series": "A3Benchmark-TS100",
+   "alpha": "0.01",
+   "phase_r_vs_replay_equal": true,
+   "n": 4
+  },
+  {
+   "series": "A3Benchmark-TS100",
+   "alpha": "0.001",
+   "phase_r_vs_replay_equal": true,
+   "n": 3
+  },
+  {
+   "series": "A3Benchmark-TS69",
+   "alpha": "0.1",
+   "phase_r_vs_replay_equal": true,
+   "n": 3
+  },
+  {
+   "series": "A3Benchmark-TS69",
+   "alpha": "0.01",
+   "phase_r_vs_replay_equal": true,
+   "n": 1
+  },
+  {
+   "series": "A3Benchmark-TS69",
+   "alpha": "0.001",
+   "phase_r_vs_replay_equal": true,
+   "n": 1
+  },
+  {
+   "series": "A3Benchmark-TS56",
+   "alpha": "0.1",
+   "phase_r_vs_replay_equal": true,
+   "n": 2
+  },
+  {
+   "series": "A3Benchmark-TS56",
+   "alpha": "0.01",
+   "phase_r_vs_replay_equal": true,
+   "n": 2
+  },
+  {
+   "series": "A3Benchmark-TS56",
+   "alpha": "0.001",
+   "phase_r_vs_replay_equal": true,
+   "n": 1
+  },
+  {
+   "series": "art_load_balancer_spikes",
+   "alpha": "0.1",
+   "phase_r_vs_replay_equal": true,
+   "n": 4
+  },
+  {
+   "series": "art_load_balancer_spikes",
+   "alpha": "0.01",
+   "phase_r_vs_replay_equal": true,
+   "n": 2
+  },
+  {
+   "series": "art_load_balancer_spikes",
+   "alpha": "0.001",
+   "phase_r_vs_replay_equal": true,
+   "n": 0
+  },
+  {
+   "series": "exchange-4_cpm_results",
+   "alpha": "0.1",
+   "phase_r_vs_replay_equal": true,
+   "n": 5
+  },
+  {
+   "series": "exchange-4_cpm_results",
+   "alpha": "0.01",
+   "phase_r_vs_replay_equal": true,
+   "n": 3
+  },
+  {
+   "series": "exchange-4_cpm_results",
+   "alpha": "0.001",
+   "phase_r_vs_replay_equal": true,
+   "n": 2
+  },
+  {
+   "series": "TravelTime_451",
+   "alpha": "0.1",
+   "phase_r_vs_replay_equal": null,
+   "n": 7
+  },
+  {
+   "series": "TravelTime_451",
+   "alpha": "0.01",
+   "phase_r_vs_replay_equal": null,
+   "n": 5
+  },
+  {
+   "series": "TravelTime_451",
+   "alpha": "0.001",
+   "phase_r_vs_replay_equal": null,
+   "n": 1
+  },
+  {
+   "series": "ec2_cpu_utilization_c6585a",
+   "alpha": "0.1",
+   "phase_r_vs_replay_equal": null,
+   "n": 14
+  },
+  {
+   "series": "ec2_cpu_utilization_c6585a",
+   "alpha": "0.01",
+   "phase_r_vs_replay_equal": null,
+   "n": 11
+  },
+  {
+   "series": "ec2_cpu_utilization_c6585a",
+   "alpha": "0.001",
+   "phase_r_vs_replay_equal": null,
+   "n": 2
+  }
+ ],
+ "phase_r_parity_all_equal": true,
+ "n_phase_r": 30,
+ "n_replay_only": 6,
+ "images_from_i42_sha_verified": true,
+ "gt_passed_to_renderer": false,
+ "empty_candidate_requests": 2
+}

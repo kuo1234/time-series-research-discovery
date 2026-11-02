@@ -1,0 +1,21 @@
+{
+ "raw": null,
+ "key_slot": 0,
+ "http_status": 500,
+ "http_class": "HTTP_500",
+ "error": "{\"type\":\"urn:inference-connection:problem-details:internal-server-error\", \"title\":\"Internal Server Error\", \"status\":500, \"detail\":\"Inference connection error while making inference request\"}",
+ "wall_s": 213.41,
+ "id": "A3Benchmark-TS31|0.1",
+ "order_pos": 12,
+ "model_requested": "meta/llama-3.2-90b-vision-instruct",
+ "prompt_sha": "0ce39f1a5629db2c4cddeb9187251f29b05603fb6f0322328dbb6eade372a21c",
+ "image_sha": "e1b9bc743237c1f54dc29fb8a2259f3580fe069087707febd7baf1d96b9e6e66",
+ "decode": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 2048,
+  "stream": false
+ },
+ "guided_json": true,
+ "t_utc": "2026-10-29T14:27:46Z"
+}
