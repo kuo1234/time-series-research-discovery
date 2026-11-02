@@ -1,0 +1,25 @@
+{
+  "host": "kuo / spark-3994",
+  "directory": "/home/p76141495/codex-research/o2-phase0b-20261024",
+  "python": "3.12.3",
+  "numpy": "1.26.4",
+  "pillow": "10.2.0",
+  "pytest": "9.1.1",
+  "cpu_only": true,
+  "CUDA_VISIBLE_DEVICES": "",
+  "remote_focused_tests": "13 passed",
+  "local_repository_tests": "101 passed, 1 skipped (existing upstream-dependent test)",
+  "command": "python3 tools/o2b_groupability.py --csv data/ecl_prefix.csv --out artifacts --assume-unit benchmark-load-unit --assume-rate 0.0002777777778",
+  "source_sha256": {
+    "tools/o2b_groupability.py": "66b9d69eac461ea9134be987e00a46b0080abcb7e35c342b6b99cb5263f2b5ce",
+    "tools/o2b_fetch_ecl.py": "cca56174970a3ea36d77ed646ecaa0644b642c05f784ec8ea0c6919df928e3ee",
+    "tests/test_o2b_groupability.py": "1bdae35d0ffd5d023845deb0073bd24c4489f399c3ceee5d2e5bcb44e717edd5",
+    "tests/test_o2b_fetch_ecl.py": "ee1d6e2e48c4f97abbc93ce2ac0938ae13151de82f2392c71762e4c5e071413b"
+  },
+  "raw_results_sha256": "138f1e1eb42e529962468faad0356f7ea783c6ec3edb6736ca65139330fcd314",
+  "weight_downloads": 0,
+  "neural_forwards": 0,
+  "labels_read": 0,
+  "png_count": 23,
+  "packaging": "groupability_results.json.gz is deterministic gzip of exact remote JSON; raw_results_sha256 applies after decompression"
+}
