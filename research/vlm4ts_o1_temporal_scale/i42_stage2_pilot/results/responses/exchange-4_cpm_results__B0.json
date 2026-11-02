@@ -1,0 +1,10 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[362, 391], [507, 537], [1273, 1292], [1350, 1370]],\n  \"confidence\": [3, 3, 3, 2]\n}\n```",
+ "prompt_tokens": 1049,
+ "output_tokens": 73,
+ "wall_s": 5.94,
+ "done_reason": "stop",
+ "error": null,
+ "id": "exchange-4_cpm_results|B0",
+ "order_pos": 6
+}

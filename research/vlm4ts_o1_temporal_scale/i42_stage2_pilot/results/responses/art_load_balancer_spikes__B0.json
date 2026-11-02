@@ -1,0 +1,10 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [[2914, 2956], [3002, 3161], [3600, 3700]],\n  \"confidence\": [3, 3, 2]\n}\n```",
+ "prompt_tokens": 1029,
+ "output_tokens": 62,
+ "wall_s": 5.18,
+ "done_reason": "stop",
+ "error": null,
+ "id": "art_load_balancer_spikes|B0",
+ "order_pos": 2
+}

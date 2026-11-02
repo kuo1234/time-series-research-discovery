@@ -1,0 +1,10 @@
+{
+ "raw": "```json\n{\n  \"interval_index\": [\n    [0, 16],\n    [65, 96],\n    [203, 220],\n    [586, 607],\n    [1752, 1758],\n    [1500, 1520]\n  ],\n  \"confidence\": [\n    3,\n    3,\n    2,\n    2,\n    1,\n    3\n  ]\n}\n```",
+ "prompt_tokens": 1062,
+ "output_tokens": 112,
+ "wall_s": 8.59,
+ "done_reason": "stop",
+ "error": null,
+ "id": "TravelTime_451|B0",
+ "order_pos": 17
+}
