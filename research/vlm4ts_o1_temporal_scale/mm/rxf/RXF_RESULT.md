@@ -2,6 +2,7 @@
 
 > 預封存：[`rxf_predictions.md`](rxf_predictions.md)（commit `3f64a5f`），封存檔案一律未修改。
 > 這是對**已讀資料**做的**診斷**，不是 confirm，也不構成新穎性證據。MM-D 的 D1–D5 判定不改。
+> **Reviewer 驗收（2026-11-01，review 5726309977）：** `RXF_TECHNICAL_ACCEPT / TEMPORAL_EXCLUSION_MECHANISM_SUPPORTED_ON_READ_DATA / GENERALIZATION_UNCONFIRMED / NOVELTY_UNVERIFIED`；disposition `RXF_ACCEPTED_AS_EXPLORATORY_MECHANISM_STUDY / MM3_CONFIRM_BLOCKED_PENDING_DATA_CONTRACT`。§0 與 §4 第 1 點的「約 95%」及 F2 的解讀範圍，以文末「推論範圍補述 S1–S5」為準（原文保留）。
 
 ## 0. 摘要
 - **四個預註冊判定全部與先驗一致。**
@@ -99,3 +100,21 @@ RXF 各 draw 間的 SD（macro VUS）：
 ## 檔案
 - `out/`：job 原始輸出，未修改。包含 [`rxf_summary.json`](out/rxf_summary.json)、[`gate.json`](out/gate.json)、[`metric_parity.json`](out/metric_parity.json)、[`info.json`](out/info.json)、[`rxf_per_series_main.csv`](out/rxf_per_series_main.csv)、[`rxf_per_series_arm.csv`](out/rxf_per_series_arm.csv)（每條序列的計數，沒有事件邊界）、`scope.json`、`scores_manifest.json`、`SHA256SUMS`、`contract.log`、`score.log`、`metrics.log`。
 - 完整分數留在 kuo job 目錄的 `out/scores/`（沒有提交）。
+
+---
+## 推論範圍補述（2026-11-02，回應 Reviewer review 5726309977；原文保留，封存判定不變）
+- **S1（§0、§4 第 1 點的「約 95%」）：** 0.0276 = 0.0263 + 0.0013 是**代數恆等式**。0.0263/0.0276 ≈ 95% 只是**在這三個凍結 arm（AP_k3_ovl、RXF_k3、AP_k3_self）與這批已讀 NAB 上的描述性比例**，不是一般性的因果中介比例：換比較對象時，參考集合成員、排序統計量與交互作用都會跟著變。可主張的是「排除重疊鄰居是觀察到的主要機制」，不是「增益的 95% 來自時間排除」這種不變量。
+- **S2（F2 `CARDINALITY_NULL_CLEAN`）：** 封存規則成立，但**不證明 cardinality 效果普遍為 0**。這個 null 只在「保留所有重疊鄰居、只稀疏遠處參考」的條件下成立；k≤3 且有 3–6 個相鄰近參考時，這些參考依構造就會主導最近鄰分數。另外（事後描述）F2 的 44 條差值總和有 **98%** 來自單一序列 `exchange-3_cpc_results`（+0.0563）；Art 6 條是 0 好／5 差（平均 −0.0038）。
+- **S3（族群依賴，事後、未預註冊）：** 以下由 [`posthoc/mm_sensitivity.py`](posthoc/mm_sensitivity.py)（輸出 [`posthoc/mm_sensitivity.json`](posthoc/mm_sensitivity.json)） 從已提交的逐序列 CSV 計算（10,000 次 bootstrap，seed 20261102）。這些只是穩健性描述，**不取代封存判準**，也不解決 family 依賴。
+
+| F1 = AP_k3_ovl − RXF_k3（NAB VUS） | mean | 95% CI |
+|---|---|---|
+| 全部 44 條（重現 F1） | +0.0263 | [+0.0103, +0.0440] |
+| 拿掉最大受益序列 `art_daily_nojump`（+0.2465，佔總和 21%） | +0.0211 | [+0.0076, +0.0350] |
+| 拿掉前 3 大受益序列 | +0.0159 | [+0.0033, +0.0284] |
+| 拿掉全部 6 條 Art 人工序列 | +0.0180 | [+0.0035, +0.0327] |
+| 以 5 個 family 為 cluster 重抽（只有 5 個 cluster，CI 粗略） | +0.0263 | [+0.0086, +0.0535] |
+
+  各 family 平均（n，好/差）：Art +0.0784（6，5/0）、AdEx +0.0536（5，4/1）、AWS +0.0211（16，13/3）、Traffic +0.0106（7，3/4）、Tweets +0.0006（10，5/5）。Tweets 接近 0、Traffic 方向不一致，所以**不能主張對所有 NAB family 普遍有效**。
+- **S4（NABU 與 k 的選擇）：** NABU 的 k=3 F1 是 +0.0126 [−0.0026, +0.0286]，**不能說在 NABU 已確認**。k=1 的時間排除在 NABU 為正（+0.0593），但 k3 與 k1 直接比較仍未分勝負（NAB macro VUS：AP_k1_ovl 0.4867 vs OEWK 0.4830）。**k=3 維持凍結的探索候選，k=1（AP_k1_ovl）列為必要對照**；不得依反覆讀過的 NAB 事後改選 k，也不自動改成雙主要方法。§5 第三點「k=1 更穩定」只是描述。
+- **S5（定位）：** 145 條全部是已讀資料，所有 CI 都是探索性的。「排除時間重疊鄰居」是既有技術（Matrix Profile exclusion zone、MuSc mutual scoring、ViT4TS 原論文的 median vs all-pairs），RXF 只確認凍結 ViT4TS 實作裡增益來源的歸因，既不是新架構，也不是泛化證據。下一步優先順序（Reviewer）：(1) **只看 metadata** 的 UCR 158／WSD 91 sequence-disjoint 資格與來源稽核，並在讀任何標籤前封存單一主要估計量與必須擊敗的對照；(2) 同時在紙上設計獨立生成的合成 masking 否證測試；(3) 邊界 G0/G1 診斷為低優先。皆未授權、未執行。

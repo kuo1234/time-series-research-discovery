@@ -3,6 +3,7 @@
 > 預封存：[`mmd_predictions.md`](mmd_predictions.md)（commit `43eec4c`）。封存檔案一律未修改。
 > 這是對**已讀資料**做的**診斷**，不是 confirm，也不構成新穎性證據。
 > **勘誤通知（2026-11-01）：** §5 第 4 點對 RX_far 參考集合大小的說法有誤，見文末勘誤 E1。
+> **Reviewer 驗收（2026-11-01，review 5726270156）：** `MM_D_TECHNICAL_PASS / D1_PREREG_PASS_BUT_FRAGILE / EXPLORATORY_MECHANISM_SUPPORTED / CONFIRM_NOT_ACCEPTED / NOVELTY_UNVERIFIED`；D1 封存判定不撤銷。§0 中「約一半」的 D5 解讀、§6 的 D3/D4 措辭與 D1 的敏感度，見文末勘誤 E2–E4（原文保留）。
 
 ## 0. 摘要
 - **D1（主要）= `TEMPORAL_EXCLUSION_SUPPORTED`。** 合併 NAB（n=44）上 VUS(AP_k3_ovl) − VUS(RX_k3) = **+0.0142 [+0.0013, +0.0291]**（28/15/1）。
@@ -154,3 +155,9 @@ A3 的每條序列都是 25 個窗口（dil = 0.23），沒有變異，所以無
 - **E1（§5 第 4 點、§8 第 1 點）：** 原文說 RX_far「參考集合會比 OEWK 小 e_i，需要重新設計 cardinality 配對」，這是錯的。
   - 若 RX_far 保留所有時間重疊窗口，只從非重疊窗口 F_i 中排除 e_i 個，則 |V_i| = |F_i| = n−1−e_i = |V_i^ovl|，與 OEWK 完全相等，不需要另外配對。
   - 正確的定義與封存見 [`../rxf/rxf_predictions.md`](../rxf/rxf_predictions.md)。
+- **E2（§0 D5 第一點「約一半可由同樣數量的隨機排除重現」）：** 0.0133/0.0276 ≈ 48% 只是**算術分解**，不是「參考數量」的因果貢獻。RX 會偶然排除重疊窗口，同時改變參考數量與參考身分，§5 的 dilution 分析也有同樣的混淆。乾淨的拆解見 RX_far（[`../rxf/RXF_RESULT.md`](../rxf/RXF_RESULT.md)，F2 = +0.0013），其解讀範圍限制見該檔 S1–S2。
+- **E3（§6，D3/D4 的兩種定義）：** 封存程式的統計量是 |mean(Δ)| = |(1/n) Σ_s Δ_s|（平均**有號**偏差的絕對值），另一種讀法是 mean(|Δ|) = (1/n) Σ_s |Δ_s|（每條序列差異大小的平均）。D3/D4 依前者 PASS、依後者 FAIL。PASS 的意思只是「平均有號偏差小」，**不是**「每條序列的差都小」，也不能據此說 median／參考集合對位置普遍不敏感。
+- **E4（D1 的敏感度，事後、未預註冊）：** 以下由 [`../rxf/posthoc/mm_sensitivity.py`](../rxf/posthoc/mm_sensitivity.py) 從已提交的 `out/mmd_per_series_main.csv` 計算（10,000 次 bootstrap，seed 20261102），不取代封存判準。D1 = AP_k3_ovl − RX_k3（NAB VUS）：
+  - 單一序列 `art_daily_nojump` 的差值為 +0.23037，佔 44 條差值總和的 36.8%。拿掉它後平均是 **+0.0092 [−0.0008, +0.0191]，CI 含 0**；拿掉前 3 大後為 +0.0056 [−0.0041, +0.0146]；拿掉 6 條 Art 後為 +0.0061 [−0.0048, +0.0162]。
+  - 各 family 平均（n，好/差）：Art +0.0660（6，5/0）、AdEx +0.0178（5，4/1）、AWS +0.0104（16，12/4）、Traffic −0.0043（7，2/5）、Tweets +0.0004（10，5/5）。
+  - 因此 D1 對少數案例敏感（`D1_PREREG_PASS_BUT_FRAGILE`），**不能主張跨資料家族穩健**。Art、AdEx、AWS、Traffic、Tweets 不應被當成 44 個同分布的獨立試驗單位。事後查看的 subgroup 不得回頭選為主要結果。

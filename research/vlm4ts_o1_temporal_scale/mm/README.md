@@ -1,6 +1,20 @@
 # MM：ViT4TS Stage 1 memory matching（ad-hoc 探索，2026-10-31）
 
-## 現況（RX_far 後，2026-11-01；一次性 GPU patch 比對，0 encode，owner 授權）
+## 現況（2026-11-02；owner 決定以封存紀錄合併進 `main`）
+- **合併的意義：** 依 owner 2026-11-02 的決定，PR #50 以 merge commit 合併進 `main`，作為**可重現的探索性紀錄**。它不是 PASS、不是 confirm、不是新穎性認證，也不授權重跑或任何新的 GPU／API／資料下載／標籤存取。所有封存 commit（`e6649e7`、`4632a75`、`43eec4c`、`33b031e`、`3f64a5f`、`10de962`）原樣保留在歷史中。Reviewer review 5726270156／5726309977 原本寫「維持 Draft、不 merge」；這次合併是 owner 的決定，不改變任何 Reviewer 判定。
+- **Reviewer 最終判定：**
+  - MM-D：`TECHNICAL_ACCEPT / INFERENCE_RESTRICT / MM3_NO_GO_YET`（D1 `PREREG_PASS_BUT_FRAGILE`）。
+  - RX_far：`RXF_ACCEPTED_AS_EXPLORATORY_MECHANISM_STUDY / MM3_CONFIRM_BLOCKED_PENDING_DATA_CONTRACT`。
+- **可主張的範圍：** 在這批已讀 NAB 上，ViT4TS patch 最近鄰參考若允許時間重疊窗口，常會誤導；排除重疊鄰居是觀察到的主要機制（RXF F1 +0.0263 [+0.0104, +0.0438]）。拿掉最大受益序列、前 3 大或全部 Art 後下界仍 > 0，但效果依 family 而異（Tweets ≈ 0），NABU（k=3）仍含 0。
+- **不可主張：**
+  - 「增益的 95% 來自時間排除」這類不變比例（它只是在這三個 arm 上的代數拆解）。
+  - cardinality 效果普遍為 0。
+  - k=3 優於 k=1。
+  - 方法新穎性（已有 Matrix Profile exclusion zone、MuSc、ViT4TS 原論文的 all-pairs）。
+- **補述：** [`rxf/RXF_RESULT.md`](rxf/RXF_RESULT.md) S1–S5、[`mmd/MMD_RESULT.md`](mmd/MMD_RESULT.md) E2–E4，以及 [`rxf/posthoc/`](rxf/posthoc/)（只讀已提交的逐序列 CSV；0 encode、0 模型呼叫）。
+- **下一步（未授權、未執行）：** (1) 只看 metadata 的 UCR 158／WSD 91 資格稽核，並在讀標籤前封存單一估計量與對照（k=1 加強 numeric baseline）；(2) 獨立的合成 masking 否證測試；(3) 邊界 G0/G1 診斷（低優先）。
+
+## 現況（RX_far 後，2026-11-01；一次性 GPU patch 比對，0 encode，owner 授權）—— 歷史紀錄（「約 95%」的解讀見 RXF_RESULT S1）
 - 結果：[rxf/RXF_RESULT.md](rxf/RXF_RESULT.md)；預封存：[rxf/rxf_predictions.md](rxf/rxf_predictions.md)（`3f64a5f`，未修改）。
 - 閘門：契約 180 項、分數對 MM-D 145/145 max|d| = 0.0、指標 3,045 列一致。
 - **F1 = `TEMPORAL_EXCLUSION_CLEAN_SUPPORTED`：** 合併 NAB 上 VUS(OEWK) − VUS(RXF_k3) = +0.0263 [+0.0104, +0.0438]。

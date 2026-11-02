@@ -6,6 +6,8 @@
 >
 > **目前開放研究方向**：Query／normal-reference 幾何一致性以外的可靠度機制、不同 Patch/ROI 對應與位置敏感性、異常分數 vs 實際檢出品質、以及向 **原生工業 Image Anomaly Detection** 的可否證遷移（PatchCore／WinCLIP／AnomalyDINO 等強基線）。**允許新設計甚至換 Backbone，但不得把舊 GX 描述性結果當成新方法的性能證明**；應由新假說與同成本 baseline、未使用資料決定。
 >
+> **MM memory-matching study（2026-10-31～11-02，[PR #50](https://github.com/kuo1234/time-series-research-discovery/pull/50) 以封存紀錄合併）：** [mm/README.md](mm/README.md)。MM-1 合成、MM-2 已讀真實資料、MM-R 核對、MM-D 與 RX_far 隨機排除對照。在已讀 NAB 上，排除時間重疊窗口的 window-kNN（OEWK）是 Stage 1 memory matching 觀察到的主要增益機制。這是探索性結果，不是 confirm，效果依 family 而異，也未證明新穎性。Reviewer 判定為 `MM3_CONFIRM_BLOCKED_PENDING_DATA_CONTRACT`。
+>
 > **主線入口／外部複審**：[O1_TECHNICAL_REVIEW_2026-10-26.md](O1_TECHNICAL_REVIEW_2026-10-26.md)（已更新至2026-10-27，含 GX 固定 SHA 和 Image AD 對應）；[GX 3×3 result@ae516ff](https://github.com/kuo1234/time-series-research-discovery/blob/ae516ffd466cd65a36a03f63cec55ed20569c5a3/research/vlm4ts_o1_temporal_scale/gx_geometry/GX_P2_MATCHED_MEMORY_SUMMARY.md)；[Issue #20 研究追蹤](https://github.com/kuo1234/time-series-research-discovery/issues/20)。下方 2026-10-24/25 狀態段落僅代表**當時的實驗快照**，不能用來判斷目前是否仍需授權當時已完成的執行。
 
 ---
