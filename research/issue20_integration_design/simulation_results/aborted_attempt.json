@@ -1,0 +1,6 @@
+{
+  "status": "ABORTED_BEFORE_ROWS",
+  "reason": "Stopped after detecting regime control seed+1 collided with adjacent test seed; no result rows emitted.",
+  "source_sha256": "e312d3a7627e7b9e6eb90c7f9009101d3496a97d1f86a5b836696fd556cabe7b",
+  "manifest_file": "aborted_attempt_pre_run_manifest.json"
+}

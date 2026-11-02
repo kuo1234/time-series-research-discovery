@@ -1,0 +1,33 @@
+{
+  "schema": "p07.implementation.source.v1",
+  "status": "IMPLEMENTATION_SOURCE_IDENTITY",
+  "scientific_authorization": false,
+  "model_sha256": "68eb90baa63cf6473d761f070913c5fba92c97350292e9d30558ada040ef8483",
+  "protocol_sha256": "bbcb0c278b6f13e174a3a28c124930a0d8fa9d97e2870754f590cd04ff3f417d",
+  "sources": {
+    "research/issue20_integration_design/run_p07.py": "91a806143d8037c3f1f26cf0dbb8d61d7430986014f788565f682ac16543741b",
+    "research/issue20_integration_design/p07_pipeline.py": "fb2ea698607b53a4b90bf7013616555f825d3b534e8a19a21966be2f5caa8a45",
+    "research/issue20_integration_design/p07_backend.py": "3f3f9b5a65b7e051631be949463ae2786f30947c0bc64bc7b790cf29b6d39359",
+    "research/issue20_integration_design/p07_statistics.py": "c53ceb1d901e1fc939d85e6c6cba0b8128d248b4a16a6fd7ff43521255de7bab",
+    "research/issue20_integration_design/p07_contract_draft.py": "0f4257322460b5555f51b543e7eca02ce38fb84ba44b6901e0af01b05f762221",
+    "research/issue20_integration_design/p07_generator_draft.py": "2a68e3498b9d7acd8575d61ad735ff52ff3f66ab3df904ae3b2b0fd0c62a3185",
+    "research/issue20_integration_design/p06_transfer.py": "479393f0095a8e9e9076733cc686a7a1aefde7520df8feb2ed102d3d1d2a525b",
+    "research/issue20_integration_design/simulate.py": "2a21335476af54997d22f4ab93e70cf89535a14333c116fbd78fdbf5f1c00a51",
+    "research/issue20_integration_design/pointwise_fusion.py": "562143dc1103f9d638902ed276b2b99a3d241f72d9b39ba02954aee1f9533c33",
+    "research/issue20_integration_design/P07_EXECUTION_PROTOCOL.md": "bbcb0c278b6f13e174a3a28c124930a0d8fa9d97e2870754f590cd04ff3f417d",
+    "tests/test_issue20_p07_runner.py": "f0d0a3f3d0b0cc8bc7968d5b2261acb3a45131eab45320c2c06392fe0477453c",
+    "tests/test_issue20_p07_statistics.py": "b92d122b9b8797d0dbc4b796135674d06ac545b4ebbb11f403e596223ba333ac",
+    "tests/test_issue20_p07_contracts.py": "68c149a2ac08956b67e1eef03d1f685a8a5af438f01396c61ad5c61e153875c6"
+  },
+  "runtime": {
+    "python": "3.14.3",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.8.0"
+  },
+  "authority_scope": "Implementation, toy fixtures, mock and byte-only prepare. NO real normal-eligibility forward/validation/confirm authorized.",
+  "historical_draft_commit": "bc3d3a2",
+  "separate_approval_required": true,
+  "verification_scope": "24 runner fixture/mock tests passed; final narrow independent source review passed. Historical V2 suite: 59 passed. No scientific execution.",
+  "implementation_revision": "V3_LABEL_AND_FULL_PLAN_INTEGRITY"
+}

@@ -1,0 +1,15 @@
+{
+  "approved": true,
+  "allowed_stages": [
+    "normal-eligibility"
+  ],
+  "max_seconds": 600,
+  "max_threads": 4,
+  "source_seal_sha256": "279dcd61ed2cfc0328a2a4ec578a863d8d6d853ea348f6aae77aa1ab709f02ff",
+  "protocol_sha256": "bbcb0c278b6f13e174a3a28c124930a0d8fa9d97e2870754f590cd04ff3f417d",
+  "model_sha256": "68eb90baa63cf6473d761f070913c5fba92c97350292e9d30558ada040ef8483",
+  "authorized_head": "f3272d44936d228b361d9eddfb2d98e82390c8b8",
+  "review_url": "https://github.com/kuo1234/time-series-research-discovery/pull/27#pullrequestreview-5644118130",
+  "single_attempt": true,
+  "confirm_authorized": false
+}

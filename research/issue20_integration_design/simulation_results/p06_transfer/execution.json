@@ -1,0 +1,18 @@
+{
+  "status": "COMPLETED",
+  "started_unix": 1792902784.7199488,
+  "finished_unix": 1792902910.099144,
+  "wall_seconds": 125.37919545173645,
+  "cap_seconds": 600,
+  "threads": 4,
+  "prepare_only": false,
+  "command": [
+    "C:\\Python314\\python.exe",
+    "C:\\Users\\kuo\\.codex\\worktrees\\pointwise-integration-pr\\time-series-research-discovery\\research\\issue20_integration_design\\p06_transfer.py",
+    "--model",
+    "C:\\Users\\kuo\\.codex\\worktrees\\issue20-new-mechanism\\time-series-research-discovery\\research\\issue20_integration_design\\simulation_results\\pointwise_final\\heads.pkl",
+    "--out",
+    "C:\\Users\\kuo\\.codex\\worktrees\\pointwise-integration-pr\\time-series-research-discovery\\research\\issue20_integration_design\\simulation_results\\p06_transfer"
+  ],
+  "launcher": "subprocess.run(timeout=cap)"
+}

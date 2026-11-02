@@ -1,0 +1,427 @@
+{
+  "phase": "P06_RUNNING",
+  "model_sha256": "68eb90baa63cf6473d761f070913c5fba92c97350292e9d30558ada040ef8483",
+  "expected_model_sha256": "68eb90baa63cf6473d761f070913c5fba92c97350292e9d30558ada040ef8483",
+  "protocol_sha256": "9c03823a1fe5eabe4202fe0ada5416ed43b12cfb5914495d3f69adea2519287d",
+  "source_sha256": "479393f0095a8e9e9076733cc686a7a1aefde7520df8feb2ed102d3d1d2a525b",
+  "simulate_sha256": "2a21335476af54997d22f4ab93e70cf89535a14333c116fbd78fdbf5f1c00a51",
+  "pointwise_fusion_sha256": "562143dc1103f9d638902ed276b2b99a3d241f72d9b39ba02954aee1f9533c33",
+  "python": "3.14.3",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "sklearn": "1.8.0",
+  "threads": 4,
+  "seeds": [
+    340000,
+    340001,
+    340002,
+    340003,
+    340004,
+    340005,
+    340006,
+    340007,
+    340008,
+    340009,
+    340010,
+    340011
+  ],
+  "episode_streams": [
+    {
+      "seed": 340000,
+      "parameter_seed": 400000,
+      "parameters": {
+        "period": 48,
+        "second_period": 96,
+        "noise_sigma": 0.08,
+        "dwell": 192,
+        "amp0": 0.711080050492219,
+        "amp1": 1.311971381356965,
+        "rho": 0.12929000448001368,
+        "phase": 5.246804517719246,
+        "drift_amount": 1.3903120477711637
+      },
+      "stream_seeds": {
+        "reference": 1340000,
+        "scaling_calibration": 2340000,
+        "alarm_calibration": 3340000,
+        "base_test": 4340000,
+        "anomaly_injection": 5340000,
+        "independent_normal_control": 6340000
+      },
+      "reference_sha256": "67f61333dbf4f73ae11f2c7c1f2b9d893879221e9e1d9ee73f8ed95c7095edbc",
+      "scaling_calibration_sha256": "eb28ce7de2b0b6fd60bd4392762940fb7e6ed706923a864696797be41dca5dec",
+      "alarm_calibration_sha256": "4dde9350c01c546eb94c175aed19d073dbddc08f36311ac76c187977445aea91",
+      "base_test_sha256": "8037769dd23bf1fb63ed8a328d787162dfc57933b4dfa43f05d7570d1671602d",
+      "phase_by_stream": {
+        "1340000": 5.481973414033638,
+        "2340000": 0.01704650503731239,
+        "3340000": 4.805384073919307,
+        "4340000": 0.6108183390929286
+      }
+    },
+    {
+      "seed": 340001,
+      "parameter_seed": 400001,
+      "parameters": {
+        "period": 24,
+        "second_period": 48,
+        "noise_sigma": 0.08,
+        "dwell": 192,
+        "amp0": 0.706502693319043,
+        "amp1": 1.311809532524579,
+        "rho": 0.057419789692938886,
+        "phase": 5.536846909724605,
+        "drift_amount": 0.5630763842162237
+      },
+      "stream_seeds": {
+        "reference": 1340001,
+        "scaling_calibration": 2340001,
+        "alarm_calibration": 3340001,
+        "base_test": 4340001,
+        "anomaly_injection": 5340001,
+        "independent_normal_control": 6340001
+      },
+      "reference_sha256": "aae2f6ff2779f0c72e04279df91e02f44ef908f284f588d61128b35b191ae192",
+      "scaling_calibration_sha256": "9f66ce4744bddc5cf18be47511d9992543882f2de4094f1f0df1772c6fdc804d",
+      "alarm_calibration_sha256": "c14a0a906d5ad2f3804ad083d725a6b891b03d30156f539d1f3e37ec4a0c6acf",
+      "base_test_sha256": "64134123240b139b452e579100bd440d3afa7d09168d83123c94194a0b47c4ef",
+      "phase_by_stream": {
+        "1340001": 5.76703263013728,
+        "2340001": 5.22968388390616,
+        "3340001": 3.6233063745715457,
+        "4340001": 5.968181656995732
+      }
+    },
+    {
+      "seed": 340002,
+      "parameter_seed": 400002,
+      "parameters": {
+        "period": 96,
+        "second_period": 192,
+        "noise_sigma": 0.25,
+        "dwell": 192,
+        "amp0": 0.88886958481408,
+        "amp1": 1.3531914765603135,
+        "rho": 0.09685145766701773,
+        "phase": 2.878326342620807,
+        "drift_amount": 1.2266398778215468
+      },
+      "stream_seeds": {
+        "reference": 1340002,
+        "scaling_calibration": 2340002,
+        "alarm_calibration": 3340002,
+        "base_test": 4340002,
+        "anomaly_injection": 5340002,
+        "independent_normal_control": 6340002
+      },
+      "reference_sha256": "323edee31870e880ae99b3da2fa1a5ab99b89771a92b865aa9d230c130479b0a",
+      "scaling_calibration_sha256": "d4013cc5428f1c3b639403d2dbcf54fef277c5bf135786e9bb5dd6344165992c",
+      "alarm_calibration_sha256": "787237c7d9d4936f3963e0ef47cf9af38349ca9169fc4f4f089eed643d96664d",
+      "base_test_sha256": "a0c6357e492908a9553c73f0bb20cdf71f920bf601a55563a26ad71120b466a3",
+      "phase_by_stream": {
+        "1340002": 2.201202128085364,
+        "2340002": 0.6844842358913942,
+        "3340002": 1.4177684054610789,
+        "4340002": 1.6748712614517474
+      }
+    },
+    {
+      "seed": 340003,
+      "parameter_seed": 400003,
+      "parameters": {
+        "period": 48,
+        "second_period": 96,
+        "noise_sigma": 0.25,
+        "dwell": 192,
+        "amp0": 0.7061061892353764,
+        "amp1": 1.1344469169382996,
+        "rho": 0.13739465047562108,
+        "phase": 4.768450890247197,
+        "drift_amount": 0.5857166948639811
+      },
+      "stream_seeds": {
+        "reference": 1340003,
+        "scaling_calibration": 2340003,
+        "alarm_calibration": 3340003,
+        "base_test": 4340003,
+        "anomaly_injection": 5340003,
+        "independent_normal_control": 6340003
+      },
+      "reference_sha256": "dbab6d331179e4aff89ed7208ae8d4ff83ec7a1f3115ef77160249cf8e5f5946",
+      "scaling_calibration_sha256": "c6dc06e92ceccdb15e4ed6347cf640b35d7e33b85b0a2fb9dc04530f7ba95b94",
+      "alarm_calibration_sha256": "e71ca1d7535311af9f90ebe726139244cacfee6503e7c0d39dcf5ebcfd8a7dba",
+      "base_test_sha256": "0abc42217b3d36dc7a515c07aa0da9c3636d7db2cfbf4d53c1711f40849f5ffc",
+      "phase_by_stream": {
+        "1340003": 1.6942876923138466,
+        "2340003": 1.37660217884709,
+        "3340003": 4.879766323185708,
+        "4340003": 4.285770904730572
+      }
+    },
+    {
+      "seed": 340004,
+      "parameter_seed": 400004,
+      "parameters": {
+        "period": 24,
+        "second_period": 48,
+        "noise_sigma": 0.08,
+        "dwell": 96,
+        "amp0": 0.7277815627454985,
+        "amp1": 1.3825155357848158,
+        "rho": 0.1400756369106365,
+        "phase": 1.318139588732597,
+        "drift_amount": 1.0067958653563402
+      },
+      "stream_seeds": {
+        "reference": 1340004,
+        "scaling_calibration": 2340004,
+        "alarm_calibration": 3340004,
+        "base_test": 4340004,
+        "anomaly_injection": 5340004,
+        "independent_normal_control": 6340004
+      },
+      "reference_sha256": "3a677437fa09cdc8ae37e406aa646d2c54d5828d6627f293e75bc8d5d1e641e3",
+      "scaling_calibration_sha256": "1417a106a691eaf16ec28e5d99c2b8d13e0bae9eafd0a929e866cae3692853de",
+      "alarm_calibration_sha256": "1d0cc04938c864ec20cdc2a8445f3a68917f460ca4b55155ea3a99efa08849e5",
+      "base_test_sha256": "53f65cc69120a59922170212e4ff0a6670d2cc3ceb06fbf7e84c3ece5e7fee67",
+      "phase_by_stream": {
+        "1340004": 0.08937911873844585,
+        "2340004": 5.41202722306384,
+        "3340004": 5.937290494417284,
+        "4340004": 2.6166837901090134
+      }
+    },
+    {
+      "seed": 340005,
+      "parameter_seed": 400005,
+      "parameters": {
+        "period": 24,
+        "second_period": 48,
+        "noise_sigma": 0.08,
+        "dwell": 192,
+        "amp0": 0.829653401218198,
+        "amp1": 1.1672299772760262,
+        "rho": 0.018305458849103753,
+        "phase": 6.009311273544128,
+        "drift_amount": 0.9405587192181424
+      },
+      "stream_seeds": {
+        "reference": 1340005,
+        "scaling_calibration": 2340005,
+        "alarm_calibration": 3340005,
+        "base_test": 4340005,
+        "anomaly_injection": 5340005,
+        "independent_normal_control": 6340005
+      },
+      "reference_sha256": "2a3985498b79588b3ccb40659ed3d332806a5dda7598021fbc853f38c9ea9ad0",
+      "scaling_calibration_sha256": "e2ceb7fa893a2a0e4bc6f7ec7c93d4ddac078a48c4853ed084664925ad7a6001",
+      "alarm_calibration_sha256": "3747bd6b438eff15ce32563fbe1fa1aa5a3fabfee285de80b1ea98ff1b3d7b69",
+      "base_test_sha256": "e174ff592d4c6db1f10e0606a7b84373b8048ba2a98b282b6486caba41d5915e",
+      "phase_by_stream": {
+        "1340005": 1.8240900608577695,
+        "2340005": 5.6093227388023505,
+        "3340005": 2.9659814259224087,
+        "4340005": 5.948279372592986
+      }
+    },
+    {
+      "seed": 340006,
+      "parameter_seed": 400006,
+      "parameters": {
+        "period": 48,
+        "second_period": 96,
+        "noise_sigma": 0.08,
+        "dwell": 192,
+        "amp0": 0.7404833693549653,
+        "amp1": 1.263700129827648,
+        "rho": 0.12546274160606835,
+        "phase": 1.3394820175021707,
+        "drift_amount": 1.330133201822812
+      },
+      "stream_seeds": {
+        "reference": 1340006,
+        "scaling_calibration": 2340006,
+        "alarm_calibration": 3340006,
+        "base_test": 4340006,
+        "anomaly_injection": 5340006,
+        "independent_normal_control": 6340006
+      },
+      "reference_sha256": "e353f44a9a6f613e43f7739a333881c882131284cd7d3f5c22b8b1b057379f22",
+      "scaling_calibration_sha256": "03261d0c5872ce233cb2964dc70c310e97bc8c694e0f9de0b116c55b08d8d6bd",
+      "alarm_calibration_sha256": "6246d8cb08f176eaa498bf2a218550556bc2d3dc5064e748e7727a1db4846431",
+      "base_test_sha256": "bcebdfaa473a41d3c3e21476670666a8a1460bbb7afdddaff31f2e85f874dd79",
+      "phase_by_stream": {
+        "1340006": 0.7276181836716231,
+        "2340006": 5.478843888076206,
+        "3340006": 0.9796451979787325,
+        "4340006": 3.2201321217981156
+      }
+    },
+    {
+      "seed": 340007,
+      "parameter_seed": 400007,
+      "parameters": {
+        "period": 24,
+        "second_period": 48,
+        "noise_sigma": 0.08,
+        "dwell": 96,
+        "amp0": 0.664431519974694,
+        "amp1": 1.4912040416759984,
+        "rho": 0.3836465388698889,
+        "phase": 2.937804877895262,
+        "drift_amount": 0.6630426970720074
+      },
+      "stream_seeds": {
+        "reference": 1340007,
+        "scaling_calibration": 2340007,
+        "alarm_calibration": 3340007,
+        "base_test": 4340007,
+        "anomaly_injection": 5340007,
+        "independent_normal_control": 6340007
+      },
+      "reference_sha256": "2d94ddd9371467a8e668007e856f49227afd0c928ee30e0957845c3862cb648c",
+      "scaling_calibration_sha256": "3ca9ce36befdcb54ef27b605b36b38ad56020cf8f061dc7acc41a51ca98ab13e",
+      "alarm_calibration_sha256": "08ce6f0b320e0804a863ca48eb4ce10b31b656b892d9165be77f32b8d8455252",
+      "base_test_sha256": "2542d1401065661772f38ccbfae62394834176dee44f0896369f41d8728bcb9b",
+      "phase_by_stream": {
+        "1340007": 1.4131224413225336,
+        "2340007": 5.093993188694402,
+        "3340007": 1.5607256091397068,
+        "4340007": 2.318963251319077
+      }
+    },
+    {
+      "seed": 340008,
+      "parameter_seed": 400008,
+      "parameters": {
+        "period": 24,
+        "second_period": 48,
+        "noise_sigma": 0.08,
+        "dwell": 96,
+        "amp0": 0.654590518299913,
+        "amp1": 1.1585472309561946,
+        "rho": 0.24724316668793428,
+        "phase": 0.8655893300457808,
+        "drift_amount": 0.7037702836428333
+      },
+      "stream_seeds": {
+        "reference": 1340008,
+        "scaling_calibration": 2340008,
+        "alarm_calibration": 3340008,
+        "base_test": 4340008,
+        "anomaly_injection": 5340008,
+        "independent_normal_control": 6340008
+      },
+      "reference_sha256": "31016910198b39141e0252fa6d35531b94a6907ee171732672b7677aec68ecb9",
+      "scaling_calibration_sha256": "a584ee2eddaad33a1200cc5a399a6cd972e148f5b95dd76c62b1a9e57a3fc435",
+      "alarm_calibration_sha256": "01cbec2bf2abd59efcb5dc5a1ed0dcb49c2b17de8dc9df6b0414596f1cbf92e9",
+      "base_test_sha256": "36a80ad3db5a5fd374c446a4f5b529d3e0224eb6c1e55a75e50b7537d9e375d1",
+      "phase_by_stream": {
+        "1340008": 4.259678311930323,
+        "2340008": 0.5370284771163272,
+        "3340008": 4.810526090530116,
+        "4340008": 2.7313079917015415
+      }
+    },
+    {
+      "seed": 340009,
+      "parameter_seed": 400009,
+      "parameters": {
+        "period": 96,
+        "second_period": 192,
+        "noise_sigma": 0.08,
+        "dwell": 192,
+        "amp0": 0.7834770553935013,
+        "amp1": 1.591086058850838,
+        "rho": 0.07871876410350397,
+        "phase": 2.681995449062761,
+        "drift_amount": 0.8425788867410234
+      },
+      "stream_seeds": {
+        "reference": 1340009,
+        "scaling_calibration": 2340009,
+        "alarm_calibration": 3340009,
+        "base_test": 4340009,
+        "anomaly_injection": 5340009,
+        "independent_normal_control": 6340009
+      },
+      "reference_sha256": "de2954a3cb41b7903add47e344ba6438e498e8d6b3517a3da75d08da4f8fe815",
+      "scaling_calibration_sha256": "69955080ebfedec1b0e7d9dd09b25a3ac9987f65679ea2d955f75b02eb2408fd",
+      "alarm_calibration_sha256": "9f2904bc47eebfef2ed87e7d0da705e94b4b60044f2640d9b57c29dc0fdda98f",
+      "base_test_sha256": "a844ba8cd371529565735c4168855163a595cc49142ceab3a368f1f642715623",
+      "phase_by_stream": {
+        "1340009": 3.865546511985571,
+        "2340009": 1.9833078412302139,
+        "3340009": 0.4445295555586314,
+        "4340009": 3.07986050070314
+      }
+    },
+    {
+      "seed": 340010,
+      "parameter_seed": 400010,
+      "parameters": {
+        "period": 24,
+        "second_period": 48,
+        "noise_sigma": 0.25,
+        "dwell": 192,
+        "amp0": 0.831071154756341,
+        "amp1": 1.5580620506016385,
+        "rho": 0.2448725665765059,
+        "phase": 5.412208166436657,
+        "drift_amount": 0.7897873953411522
+      },
+      "stream_seeds": {
+        "reference": 1340010,
+        "scaling_calibration": 2340010,
+        "alarm_calibration": 3340010,
+        "base_test": 4340010,
+        "anomaly_injection": 5340010,
+        "independent_normal_control": 6340010
+      },
+      "reference_sha256": "d940e943c3f2822ac0890d22e117b7ecc5c6be91e6a8509c814728238acabbd6",
+      "scaling_calibration_sha256": "da7d2f4e72d56ec5db355ab2a6bd13f01306c7ecda54d89fcb5cb6e1aabf7e40",
+      "alarm_calibration_sha256": "9fb5116f887dbabedb3d9e7113b06772f06cd53a3b09a4c0b928b26aab5bf9a5",
+      "base_test_sha256": "8c7e1385952ffa7dc1f0c2ba4bd16c57ec6318b27db5345536d347f451b5c654",
+      "phase_by_stream": {
+        "1340010": 5.786237918322546,
+        "2340010": 1.9710430918191562,
+        "3340010": 3.090462935708849,
+        "4340010": 4.3474381363650885
+      }
+    },
+    {
+      "seed": 340011,
+      "parameter_seed": 400011,
+      "parameters": {
+        "period": 96,
+        "second_period": 192,
+        "noise_sigma": 0.25,
+        "dwell": 96,
+        "amp0": 0.732556306837626,
+        "amp1": 1.4278526676690737,
+        "rho": 0.3093367834363123,
+        "phase": 0.5490959701202585,
+        "drift_amount": 0.9411413722565048
+      },
+      "stream_seeds": {
+        "reference": 1340011,
+        "scaling_calibration": 2340011,
+        "alarm_calibration": 3340011,
+        "base_test": 4340011,
+        "anomaly_injection": 5340011,
+        "independent_normal_control": 6340011
+      },
+      "reference_sha256": "6d9aac3b253f8493566a233c9ec368a3e4e0ae0b26e9007ff9c1838cd65d04a1",
+      "scaling_calibration_sha256": "2f72339ba6706bb4594f5b02c30817d3b0152f5506df09a1ebaf17c3e4d1bfbf",
+      "alarm_calibration_sha256": "9797bc08399886eff20360103be7ed688c50e84c13038a54147f5a005beaafc2",
+      "base_test_sha256": "77eb186891d45ad12b230b35a7d567af6d7297d1fd210407a1700d72a35545cf",
+      "phase_by_stream": {
+        "1340011": 0.41376639238144636,
+        "2340011": 2.131358661860372,
+        "3340011": 0.5668916210736505,
+        "4340011": 0.6549552915214035
+      }
+    }
+  ]
+}

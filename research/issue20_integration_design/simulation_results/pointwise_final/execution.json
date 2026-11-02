@@ -1,0 +1,9 @@
+{
+  "status": "TECH_FAILED",
+  "started_unix": 1792899939.8713267,
+  "finished_unix": 1792900193.852672,
+  "wall_seconds": 253.98134589195251,
+  "wall_cap_seconds": 600,
+  "threads": 4,
+  "launcher": "subprocess.run(timeout=600)"
+}

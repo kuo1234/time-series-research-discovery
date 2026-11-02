@@ -1,0 +1,23 @@
+{
+  "verifier": "independent pointwise_audit (Luna tester)",
+  "score_rows": 1620,
+  "test_rows": 1080,
+  "validation_rows": 540,
+  "score_array_length": 896,
+  "metrics_mismatches": 0,
+  "maximum_metric_error": 0.0,
+  "score_model_metrics_hashes_match": true,
+  "evaluator_hash_matches_repair_receipt": true,
+  "training_rerun": false,
+  "scoring_rerun": false,
+  "decision_recomputed": "EXPLORATORY_POINTWISE_SIGNAL",
+  "all_control_safety": false,
+  "bootstrap": {
+    "unit": "paired seed; five interval families averaged within seed",
+    "replicates": 2000,
+    "seed": 20261025,
+    "full_minus_continuous_max_interval_macro": {"mean": 0.08472419873051684, "ci95": [0.0523430, 0.1221036]},
+    "full_minus_raw_local_spike": {"mean": 0.0, "ci95": [0.0, 0.0]}
+  },
+  "limits": "Same synthetic generator and known normal-control mechanisms; no real data efficacy, unseen-domain or novelty proof. Individual clean alarm fraction exceeds .03 although averaged core gate passes."
+}

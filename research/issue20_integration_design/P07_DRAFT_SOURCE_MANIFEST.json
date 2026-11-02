@@ -1,0 +1,48 @@
+{
+  "status": "DRAFT_SOURCE_IDENTITIES_NOT_SCIENTIFIC_EXECUTION_SEAL",
+  "version": "P07_MAD_REJECT_V2",
+  "review": "5641643962",
+  "hash_algorithm": "SHA256",
+  "sources": {
+    "research/issue20_integration_design/p07_contract_draft.py": "0f4257322460b5555f51b543e7eca02ce38fb84ba44b6901e0af01b05f762221",
+    "research/issue20_integration_design/p07_generator_draft.py": "2a68e3498b9d7acd8575d61ad735ff52ff3f66ab3df904ae3b2b0fd0c62a3185",
+    "research/issue20_integration_design/P07_EXECUTION_PROTOCOL.md": "bbcb0c278b6f13e174a3a28c124930a0d8fa9d97e2870754f590cd04ff3f417d",
+    "research/issue20_integration_design/P07_UNIT_TEST_SPEC.md": "0f3c866884b7f1b822e4a73e9e5a98e777904aeb0ec4e6327cd4eac863d9afdb",
+    "tests/test_issue20_p07_contracts.py": "68c149a2ac08956b67e1eef03d1f685a8a5af438f01396c61ad5c61e153875c6",
+    "research/issue20_integration_design/p06_transfer.py": "479393f0095a8e9e9076733cc686a7a1aefde7520df8feb2ed102d3d1d2a525b",
+    "research/issue20_integration_design/simulate.py": "2a21335476af54997d22f4ab93e70cf89535a14333c116fbd78fdbf5f1c00a51",
+    "research/issue20_integration_design/pointwise_fusion.py": "562143dc1103f9d638902ed276b2b99a3d241f72d9b39ba02954aee1f9533c33"
+  },
+  "unit_verification": {
+    "cases": 20,
+    "fixture_seed": 99500,
+    "scientific_validation_confirm_series_generated": false,
+    "model_loaded": false,
+    "model_forward": false,
+    "archived_scores_or_labels_analyzed": false,
+    "bootstrap_on_scientific_data": false,
+    "overflow_audit_retains_finite_fields_and_nulls_nonfinite_fields": true,
+    "scientific_family_count": 10,
+    "scientific_family_composition": "6 known anomaly families plus4 controls; no new semantic family",
+    "root_tests_passed": 20,
+    "independent_fixture_tests_passed": 20,
+    "independent_review": "No publication blocker for design/fixture draft; no scientific execution clearance."
+  },
+  "runtime": {
+    "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "numpy": "2.4.4",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.8.0",
+      "pytest": "8.4.2"
+    }
+  },
+  "remaining_execution_prerequisites": [
+    "Review new normalization and generator protocol",
+    "Explicit new scientific authorization",
+    "Implement/review hard-cap runner and deliberate activation of guarded generator",
+    "Freeze new execution source/environment/config hashes before any scientific series"
+  ],
+  "limitation": "Handmade boundary cases and one development fixture do not prove method efficacy, CI coverage, absence of every leakage path or full generator correctness."
+}

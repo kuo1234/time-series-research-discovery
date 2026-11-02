@@ -1,0 +1,1284 @@
+{
+  "execution_status": "SCIENTIFIC_EXECUTION_COMPLETE",
+  "scientific_verdict": "POINT_MECHANISM_STOP",
+  "method_status": "METHOD_NOT_ACCEPTED",
+  "method_accepted": false,
+  "all_control_safety": false,
+  "episode_count": 24,
+  "query_family_sets": 240,
+  "primary_methods": 6,
+  "auxiliary_methods": 3,
+  "primary_records": 1440,
+  "auxiliary_records": 720,
+  "execute_wall_seconds": 171.7744779586792,
+  "normal_wall_seconds": 80.07397794723511,
+  "cumulative_wall_seconds": 251.8484559059143,
+  "remaining_total_budget_seconds": 348.1515440940857,
+  "execute_hard_cap_seconds": 519,
+  "threads": 4,
+  "engineering_errors": [],
+  "partial": false,
+  "identities_sha256": {
+    "source_seal": "279dcd61ed2cfc0328a2a4ec578a863d8d6d853ea348f6aae77aa1ab709f02ff",
+    "protocol": "bbcb0c278b6f13e174a3a28c124930a0d8fa9d97e2870754f590cd04ff3f417d",
+    "normal_receipt": "4756abf00667c9c28d9b99a7de7bb53ec58756de4c36cc239d262ec5119394b0",
+    "normal_parent_receipt": "61a2bc04039a93b861a601026c14196bc7b241a6576349be99a9357a6da39d1d",
+    "scores_manifest": "e20c93ed3811dc43bf7dbaaaed29903a2bd5b73d7dafa952d38e4b22a21bdfcd",
+    "metrics": "aaed40b35e2ee6d64655f59c75ed06407e7534247f580afcce9aca5e6e51fbd9",
+    "bootstrap_indices": "6c2802787d8a1454c4f8c3a39bd14be536b4d3a59db3ef556ae7e0d72f1305fc",
+    "execute_parent_receipt": "acae3fab2542312c6d3b196679d1e14e25694854952f84d7c1cdb233d1a0a9b3",
+    "approval": "a33d6a12932cab33fbb21c464e48dd9cf4f52e0a169ef32e5411311465fb0ccb",
+    "single_use_claim": "514c5c18b5eed78f7893665cafb830b94e25db6dbc1c4e58e0b6bba7fab2ed86",
+    "model": "68eb90baa63cf6473d761f070913c5fba92c97350292e9d30558ada040ef8483"
+  },
+  "contrasts": {
+    "point_ap_candidate_minus_local": {
+      "mean": -0.3178855709931789,
+      "ci95": [
+        -0.46548389113300614,
+        -0.16919074438281922
+      ],
+      "adjusted_ci99_5": [
+        -0.5084286667579957,
+        -0.1199696586528966
+      ],
+      "decision": "FAIL",
+      "margin": -0.02,
+      "mean_requirement": null,
+      "draws_degenerate": false,
+      "ties_or_ceiling": false,
+      "draw_hash": "1faaebca461206532108be17d0d030102b9051a57d46457a95bffe45d8bcc87e",
+      "bootstrap_coverage": "approximate only"
+    },
+    "point_top1_candidate_minus_local": {
+      "mean": -0.375,
+      "ci95": [
+        -0.5416666666666666,
+        -0.20833333333333334
+      ],
+      "adjusted_ci99_5": [
+        -0.5833333333333334,
+        -0.16666666666666666
+      ],
+      "decision": "FAIL",
+      "margin": -0.05,
+      "mean_requirement": null,
+      "draws_degenerate": false,
+      "ties_or_ceiling": false,
+      "draw_hash": "1faaebca461206532108be17d0d030102b9051a57d46457a95bffe45d8bcc87e",
+      "bootstrap_coverage": "approximate only"
+    },
+    "interval_macro_candidate_minus_max": {
+      "mean": -0.01248686236581334,
+      "ci95": [
+        -0.015295225500479464,
+        -0.009647939299730745
+      ],
+      "adjusted_ci99_5": [
+        -0.016262792650033758,
+        -0.008763916720919565
+      ],
+      "decision": "FAIL",
+      "margin": 0.0,
+      "mean_requirement": 0.02,
+      "draws_degenerate": false,
+      "ties_or_ceiling": false,
+      "draw_hash": "1faaebca461206532108be17d0d030102b9051a57d46457a95bffe45d8bcc87e",
+      "bootstrap_coverage": "approximate only"
+    },
+    "interval_macro_candidate_minus_mean": {
+      "mean": -0.012592640470337086,
+      "ci95": [
+        -0.015188312835606892,
+        -0.00994812485271073
+      ],
+      "adjusted_ci99_5": [
+        -0.0160541544742113,
+        -0.009147409759381995
+      ],
+      "decision": "FAIL",
+      "margin": 0.0,
+      "mean_requirement": 0.02,
+      "draws_degenerate": false,
+      "ties_or_ceiling": false,
+      "draw_hash": "1faaebca461206532108be17d0d030102b9051a57d46457a95bffe45d8bcc87e",
+      "bootstrap_coverage": "approximate only"
+    },
+    "interval_macro_candidate_minus_hardgate": {
+      "mean": 0.004279191282492428,
+      "ci95": [
+        3.926947880195126e-05,
+        0.008534114183910311
+      ],
+      "adjusted_ci99_5": [
+        -0.0015817214379166891,
+        0.009822158763161776
+      ],
+      "decision": "FAIL",
+      "margin": 0.0,
+      "mean_requirement": 0.02,
+      "draws_degenerate": false,
+      "ties_or_ceiling": false,
+      "draw_hash": "1faaebca461206532108be17d0d030102b9051a57d46457a95bffe45d8bcc87e",
+      "bootstrap_coverage": "approximate only"
+    },
+    "level_candidate_minus_fusion_only": {
+      "mean": -0.014283006472932699,
+      "ci95": [
+        -0.01947944079223787,
+        -0.00918849843108709
+      ],
+      "adjusted_ci99_5": [
+        -0.021064237358396617,
+        -0.007462667286793474
+      ],
+      "decision": "INCONCLUSIVE",
+      "margin": -0.02,
+      "mean_requirement": null,
+      "draws_degenerate": false,
+      "ties_or_ceiling": false,
+      "draw_hash": "1faaebca461206532108be17d0d030102b9051a57d46457a95bffe45d8bcc87e",
+      "bootstrap_coverage": "approximate only"
+    },
+    "inversion_candidate_minus_fusion_only": {
+      "mean": -0.02293135781289794,
+      "ci95": [
+        -0.0330343596235134,
+        -0.01298807239677468
+      ],
+      "adjusted_ci99_5": [
+        -0.036475885741588596,
+        -0.009247027658177753
+      ],
+      "decision": "INCONCLUSIVE",
+      "margin": -0.02,
+      "mean_requirement": null,
+      "draws_degenerate": false,
+      "ties_or_ceiling": false,
+      "draw_hash": "1faaebca461206532108be17d0d030102b9051a57d46457a95bffe45d8bcc87e",
+      "bootstrap_coverage": "approximate only"
+    },
+    "frequency_candidate_minus_fusion_only": {
+      "mean": -0.025427286469114473,
+      "ci95": [
+        -0.03485717816645235,
+        -0.01562502419365518
+      ],
+      "adjusted_ci99_5": [
+        -0.0380616425146202,
+        -0.012303800617977279
+      ],
+      "decision": "INCONCLUSIVE",
+      "margin": -0.02,
+      "mean_requirement": null,
+      "draws_degenerate": false,
+      "ties_or_ceiling": false,
+      "draw_hash": "1faaebca461206532108be17d0d030102b9051a57d46457a95bffe45d8bcc87e",
+      "bootstrap_coverage": "approximate only"
+    },
+    "repeated_candidate_minus_fusion_only": {
+      "mean": -0.01199050579726551,
+      "ci95": [
+        -0.018812302902527053,
+        -0.0052851187068581
+      ],
+      "adjusted_ci99_5": [
+        -0.02097868007068077,
+        -0.0030724588794144372
+      ],
+      "decision": "INCONCLUSIVE",
+      "margin": -0.02,
+      "mean_requirement": null,
+      "draws_degenerate": false,
+      "ties_or_ceiling": false,
+      "draw_hash": "1faaebca461206532108be17d0d030102b9051a57d46457a95bffe45d8bcc87e",
+      "bootstrap_coverage": "approximate only"
+    },
+    "omission_candidate_minus_fusion_only": {
+      "mean": -0.007655634704450916,
+      "ci95": [
+        -0.01643477097911278,
+        0.0011631669332694545
+      ],
+      "adjusted_ci99_5": [
+        -0.01826439594345256,
+        0.0031092395868282875
+      ],
+      "decision": "PASS",
+      "margin": -0.02,
+      "mean_requirement": null,
+      "draws_degenerate": false,
+      "ties_or_ceiling": false,
+      "draw_hash": "1faaebca461206532108be17d0d030102b9051a57d46457a95bffe45d8bcc87e",
+      "bootstrap_coverage": "approximate only"
+    }
+  },
+  "gates": {
+    "point_retain": false,
+    "interval_gain": false,
+    "utility_gate": false,
+    "in_support_alarm_gate": false,
+    "control_safety": {
+      "clean": true,
+      "regime": true,
+      "unseen_regime": false,
+      "drift": false
+    },
+    "interval_family_noninferiority": {
+      "level": "INCONCLUSIVE",
+      "inversion": "INCONCLUSIVE",
+      "frequency": "INCONCLUSIVE",
+      "repeated": "INCONCLUSIVE",
+      "omission": "PASS"
+    },
+    "anomaly_normal_fpr_means": {
+      "point": 0.024127796738718243,
+      "level": 0.028624564203638115,
+      "inversion": 0.052293855094057505,
+      "frequency": 0.03752132775473008,
+      "repeated": 0.05362346701015697,
+      "omission": 0.028937744450768698
+    }
+  },
+  "family_means": {
+    "point": {
+      "candidate": {
+        "raw_point_ap": 0.059740197527077404,
+        "event_top1pct_localization": 0.041666666666666664,
+        "event_recall": 0.16666666666666666,
+        "normal_fpr": 0.024127796738718243,
+        "alarm_fraction": 0.02428977272727273,
+        "point_precision": null,
+        "anomaly_point_recall": 0.16666666666666666,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "mean": {
+        "raw_point_ap": 0.09461902458549916,
+        "event_top1pct_localization": 0.125,
+        "event_recall": 0.25,
+        "normal_fpr": 0.024981039059537354,
+        "alarm_fraction": 0.025236742424242425,
+        "point_precision": null,
+        "anomaly_point_recall": 0.25,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "max": {
+        "raw_point_ap": 0.09405470079163973,
+        "event_top1pct_localization": 0.125,
+        "event_recall": 0.25,
+        "normal_fpr": 0.02445961319681456,
+        "alarm_fraction": 0.024715909090909094,
+        "point_precision": null,
+        "anomaly_point_recall": 0.25,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "hardgate": {
+        "raw_point_ap": 0.052712334071694594,
+        "event_top1pct_localization": 0.041666666666666664,
+        "event_recall": 0.08333333333333333,
+        "normal_fpr": 0.024364808494501327,
+        "alarm_fraction": 0.024431818181818183,
+        "point_precision": null,
+        "anomaly_point_recall": 0.08333333333333333,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "fusion_only": {
+        "raw_point_ap": 0.09152348224120349,
+        "event_top1pct_localization": 0.125,
+        "event_recall": 0.25,
+        "normal_fpr": 0.02445961319681456,
+        "alarm_fraction": 0.024715909090909094,
+        "point_precision": null,
+        "anomaly_point_recall": 0.25,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "local_only": {
+        "raw_point_ap": 0.37762576852025626,
+        "event_top1pct_localization": 0.4166666666666667,
+        "event_recall": 0.4583333333333333,
+        "normal_fpr": 0.013462267728479332,
+        "alarm_fraction": 0.01396780303030303,
+        "point_precision": null,
+        "anomaly_point_recall": 0.4583333333333333,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      }
+    },
+    "level": {
+      "candidate": {
+        "raw_point_ap": 0.48213906675806073,
+        "event_top1pct_localization": 0.7916666666666666,
+        "event_recall": 0.75,
+        "normal_fpr": 0.028624564203638115,
+        "alarm_fraction": 0.05232007575757577,
+        "point_precision": null,
+        "anomaly_point_recall": 0.4265991569622867,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "mean": {
+        "raw_point_ap": 0.49367993365233165,
+        "event_top1pct_localization": 0.7916666666666666,
+        "event_recall": 0.7083333333333334,
+        "normal_fpr": 0.029891981834343728,
+        "alarm_fraction": 0.053929924242424244,
+        "point_precision": null,
+        "anomaly_point_recall": 0.4296949823382299,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "max": {
+        "raw_point_ap": 0.49192600539297576,
+        "event_top1pct_localization": 0.7916666666666666,
+        "event_recall": 0.7083333333333334,
+        "normal_fpr": 0.0293364732695794,
+        "alarm_fraction": 0.053409090909090906,
+        "point_precision": null,
+        "anomaly_point_recall": 0.4296949823382299,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "hardgate": {
+        "raw_point_ap": 0.4782661787265612,
+        "event_top1pct_localization": 0.7916666666666666,
+        "event_recall": 0.7083333333333334,
+        "normal_fpr": 0.028923879985168387,
+        "alarm_fraction": 0.051846590909090905,
+        "point_precision": null,
+        "anomaly_point_recall": 0.4122475164101605,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "fusion_only": {
+        "raw_point_ap": 0.4964220732309934,
+        "event_top1pct_localization": 0.8333333333333334,
+        "event_recall": 0.7083333333333334,
+        "normal_fpr": 0.0293364732695794,
+        "alarm_fraction": 0.053409090909090906,
+        "point_precision": null,
+        "anomaly_point_recall": 0.4296949823382299,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "local_only": {
+        "raw_point_ap": 0.08683979084584807,
+        "event_top1pct_localization": 0.4166666666666667,
+        "event_recall": 0.4166666666666667,
+        "normal_fpr": 0.013379762855160354,
+        "alarm_fraction": 0.013683712121212119,
+        "point_precision": null,
+        "anomaly_point_recall": 0.015482200656163028,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      }
+    },
+    "inversion": {
+      "candidate": {
+        "raw_point_ap": 0.6138060263379964,
+        "event_top1pct_localization": 0.9166666666666666,
+        "event_recall": 0.9583333333333334,
+        "normal_fpr": 0.052293855094057505,
+        "alarm_fraction": 0.08892045454545455,
+        "point_precision": 0.5122038153222103,
+        "anomaly_point_recall": 0.6776116536021929,
+        "event_precision": 0.08486530400713838,
+        "nearest_alarm_distance": 0.041666666666666664
+      },
+      "mean": {
+        "raw_point_ap": 0.6343035310715859,
+        "event_top1pct_localization": 0.9166666666666666,
+        "event_recall": 0.9583333333333334,
+        "normal_fpr": 0.05474048753312056,
+        "alarm_fraction": 0.09303977272727275,
+        "point_precision": 0.5060822958191808,
+        "anomaly_point_recall": 0.705943720684788,
+        "event_precision": 0.09563254639559886,
+        "nearest_alarm_distance": 1.9166666666666667
+      },
+      "max": {
+        "raw_point_ap": 0.6359010444300095,
+        "event_top1pct_localization": 0.9166666666666666,
+        "event_recall": 0.9583333333333334,
+        "normal_fpr": 0.05412533725012316,
+        "alarm_fraction": 0.09223484848484849,
+        "point_precision": 0.5068481415871209,
+        "anomaly_point_recall": 0.7036289058699731,
+        "event_precision": 0.09539187077150633,
+        "nearest_alarm_distance": 1.9166666666666667
+      },
+      "hardgate": {
+        "raw_point_ap": 0.613043430164562,
+        "event_top1pct_localization": 0.9166666666666666,
+        "event_recall": 0.9583333333333334,
+        "normal_fpr": 0.051616078422553134,
+        "alarm_fraction": 0.08702651515151516,
+        "point_precision": 0.5045058658068965,
+        "anomaly_point_recall": 0.6620616547464822,
+        "event_precision": 0.08477332934514198,
+        "nearest_alarm_distance": 1.9166666666666667
+      },
+      "fusion_only": {
+        "raw_point_ap": 0.6367373841508943,
+        "event_top1pct_localization": 0.9166666666666666,
+        "event_recall": 0.9583333333333334,
+        "normal_fpr": 0.05412533725012316,
+        "alarm_fraction": 0.09223484848484849,
+        "point_precision": 0.5068481415871209,
+        "anomaly_point_recall": 0.7036289058699731,
+        "event_precision": 0.09539187077150633,
+        "nearest_alarm_distance": 1.9166666666666667
+      },
+      "local_only": {
+        "raw_point_ap": 0.1285139117654983,
+        "event_top1pct_localization": 0.7083333333333334,
+        "event_recall": 0.6666666666666666,
+        "normal_fpr": 0.016205624105664406,
+        "alarm_fraction": 0.018844696969696966,
+        "point_precision": 0.20506438969980634,
+        "anomaly_point_recall": 0.05782332836332904,
+        "event_precision": 0.08435621091871093,
+        "nearest_alarm_distance": 16.125
+      }
+    },
+    "frequency": {
+      "candidate": {
+        "raw_point_ap": 0.6215371304611411,
+        "event_top1pct_localization": 0.9166666666666666,
+        "event_recall": 0.875,
+        "normal_fpr": 0.03752132775473008,
+        "alarm_fraction": 0.0734375,
+        "point_precision": null,
+        "anomaly_point_recall": 0.5945454903654307,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "mean": {
+        "raw_point_ap": 0.6471089736712538,
+        "event_top1pct_localization": 0.9166666666666666,
+        "event_recall": 0.9166666666666666,
+        "normal_fpr": 0.03880501109637312,
+        "alarm_fraction": 0.07679924242424242,
+        "point_precision": null,
+        "anomaly_point_recall": 0.6258072028723513,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "max": {
+        "raw_point_ap": 0.6464282453823116,
+        "event_top1pct_localization": 0.9166666666666666,
+        "event_recall": 0.875,
+        "normal_fpr": 0.03803737098072636,
+        "alarm_fraction": 0.0759469696969697,
+        "point_precision": null,
+        "anomaly_point_recall": 0.6225914682582779,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "hardgate": {
+        "raw_point_ap": 0.6087633106948562,
+        "event_top1pct_localization": 0.9166666666666666,
+        "event_recall": 0.875,
+        "normal_fpr": 0.03707620697343652,
+        "alarm_fraction": 0.07116477272727273,
+        "point_precision": null,
+        "anomaly_point_recall": 0.5715117358100111,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "fusion_only": {
+        "raw_point_ap": 0.6469644169302557,
+        "event_top1pct_localization": 0.9166666666666666,
+        "event_recall": 0.875,
+        "normal_fpr": 0.03803737098072636,
+        "alarm_fraction": 0.0759469696969697,
+        "point_precision": null,
+        "anomaly_point_recall": 0.6225914682582779,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "local_only": {
+        "raw_point_ap": 0.19029309093502098,
+        "event_top1pct_localization": 0.5,
+        "event_recall": 0.5416666666666666,
+        "normal_fpr": 0.015583290068088758,
+        "alarm_fraction": 0.023484848484848487,
+        "point_precision": null,
+        "anomaly_point_recall": 0.1288646612432623,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      }
+    },
+    "repeated": {
+      "candidate": {
+        "raw_point_ap": 0.5097405342582444,
+        "event_top1pct_localization": 0.5694444444444443,
+        "event_recall": 0.75,
+        "normal_fpr": 0.05362346701015697,
+        "alarm_fraction": 0.09280303030303032,
+        "point_precision": null,
+        "anomaly_point_recall": 0.39804814178183534,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "mean": {
+        "raw_point_ap": 0.5172803703913518,
+        "event_top1pct_localization": 0.5555555555555555,
+        "event_recall": 0.736111111111111,
+        "normal_fpr": 0.05701560562761101,
+        "alarm_fraction": 0.09711174242424242,
+        "point_precision": null,
+        "anomaly_point_recall": 0.41007491377227745,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "max": {
+        "raw_point_ap": 0.516270234454366,
+        "event_top1pct_localization": 0.5555555555555555,
+        "event_recall": 0.736111111111111,
+        "normal_fpr": 0.05628124907315806,
+        "alarm_fraction": 0.09635416666666667,
+        "point_precision": null,
+        "anomaly_point_recall": 0.4092502216685156,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "hardgate": {
+        "raw_point_ap": 0.5063825819844515,
+        "event_top1pct_localization": 0.5416666666666666,
+        "event_recall": 0.736111111111111,
+        "normal_fpr": 0.053616594291274265,
+        "alarm_fraction": 0.09180871212121211,
+        "point_precision": null,
+        "anomaly_point_recall": 0.39032924418475295,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "fusion_only": {
+        "raw_point_ap": 0.5217310400555099,
+        "event_top1pct_localization": 0.5555555555555555,
+        "event_recall": 0.736111111111111,
+        "normal_fpr": 0.05628124907315806,
+        "alarm_fraction": 0.09635416666666667,
+        "point_precision": null,
+        "anomaly_point_recall": 0.4092502216685156,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "local_only": {
+        "raw_point_ap": 0.1443301198337371,
+        "event_top1pct_localization": 0.34722222222222215,
+        "event_recall": 0.4027777777777777,
+        "normal_fpr": 0.016589257642034696,
+        "alarm_fraction": 0.019412878787878788,
+        "point_precision": null,
+        "anomaly_point_recall": 0.04213206550825771,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      }
+    },
+    "omission": {
+      "candidate": {
+        "raw_point_ap": 0.5505275165250344,
+        "event_top1pct_localization": 0.8333333333333334,
+        "event_recall": 0.875,
+        "normal_fpr": 0.028937744450768698,
+        "alarm_fraction": 0.05923295454545455,
+        "point_precision": null,
+        "anomaly_point_recall": 0.4873991620531754,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "mean": {
+        "raw_point_ap": 0.5483406679056393,
+        "event_top1pct_localization": 0.8333333333333334,
+        "event_recall": 0.875,
+        "normal_fpr": 0.030948496800364895,
+        "alarm_fraction": 0.06079545454545454,
+        "point_precision": null,
+        "anomaly_point_recall": 0.4829660334310602,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "max": {
+        "raw_point_ap": 0.5496590565098809,
+        "event_top1pct_localization": 0.8333333333333334,
+        "event_recall": 0.8333333333333334,
+        "normal_fpr": 0.030187121505729664,
+        "alarm_fraction": 0.06013257575757577,
+        "point_precision": null,
+        "anomaly_point_recall": 0.483991917269444,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "hardgate": {
+        "raw_point_ap": 0.5498988163575841,
+        "event_top1pct_localization": 0.8333333333333334,
+        "event_recall": 0.875,
+        "normal_fpr": 0.029582050061421086,
+        "alarm_fraction": 0.05942234848484849,
+        "point_precision": null,
+        "anomaly_point_recall": 0.4822948794732684,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "fusion_only": {
+        "raw_point_ap": 0.5581831512294854,
+        "event_top1pct_localization": 0.8333333333333334,
+        "event_recall": 0.8333333333333334,
+        "normal_fpr": 0.030187121505729664,
+        "alarm_fraction": 0.06013257575757577,
+        "point_precision": null,
+        "anomaly_point_recall": 0.483991917269444,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "local_only": {
+        "raw_point_ap": 0.0508151964948968,
+        "event_top1pct_localization": 0.041666666666666664,
+        "event_recall": 0.041666666666666664,
+        "normal_fpr": 0.013970656053565886,
+        "alarm_fraction": 0.013210227272727271,
+        "point_precision": null,
+        "anomaly_point_recall": 0.0005341880341880341,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      }
+    },
+    "clean": {
+      "candidate": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.019412878787878788,
+        "alarm_fraction": 0.019412878787878788,
+        "point_precision": null,
+        "anomaly_point_recall": null,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "mean": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.020028409090909093,
+        "alarm_fraction": 0.020028409090909093,
+        "point_precision": null,
+        "anomaly_point_recall": null,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "max": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.01946022727272727,
+        "alarm_fraction": 0.01946022727272727,
+        "point_precision": null,
+        "anomaly_point_recall": null,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "hardgate": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.01955492424242424,
+        "alarm_fraction": 0.01955492424242424,
+        "point_precision": null,
+        "anomaly_point_recall": null,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "fusion_only": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.01946022727272727,
+        "alarm_fraction": 0.01946022727272727,
+        "point_precision": null,
+        "anomaly_point_recall": null,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "local_only": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.013446969696969699,
+        "alarm_fraction": 0.013446969696969699,
+        "point_precision": null,
+        "anomaly_point_recall": null,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      }
+    },
+    "regime": {
+      "candidate": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.014441287878787878,
+        "alarm_fraction": 0.014441287878787878,
+        "point_precision": null,
+        "anomaly_point_recall": null,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "mean": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.014914772727272726,
+        "alarm_fraction": 0.014914772727272726,
+        "point_precision": null,
+        "anomaly_point_recall": null,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "max": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.01477272727272727,
+        "alarm_fraction": 0.01477272727272727,
+        "point_precision": null,
+        "anomaly_point_recall": null,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "hardgate": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.01505681818181818,
+        "alarm_fraction": 0.01505681818181818,
+        "point_precision": null,
+        "anomaly_point_recall": null,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "fusion_only": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.01477272727272727,
+        "alarm_fraction": 0.01477272727272727,
+        "point_precision": null,
+        "anomaly_point_recall": null,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "local_only": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.011174242424242425,
+        "alarm_fraction": 0.011174242424242425,
+        "point_precision": null,
+        "anomaly_point_recall": null,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      }
+    },
+    "unseen_regime": {
+      "candidate": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.2669507575757576,
+        "alarm_fraction": 0.2669507575757576,
+        "point_precision": 0.0,
+        "anomaly_point_recall": null,
+        "event_precision": 0.0,
+        "nearest_alarm_distance": null
+      },
+      "mean": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.276751893939394,
+        "alarm_fraction": 0.276751893939394,
+        "point_precision": 0.0,
+        "anomaly_point_recall": null,
+        "event_precision": 0.0,
+        "nearest_alarm_distance": null
+      },
+      "max": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.2740056818181818,
+        "alarm_fraction": 0.2740056818181818,
+        "point_precision": 0.0,
+        "anomaly_point_recall": null,
+        "event_precision": 0.0,
+        "nearest_alarm_distance": null
+      },
+      "hardgate": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.2604640151515152,
+        "alarm_fraction": 0.2604640151515152,
+        "point_precision": 0.0,
+        "anomaly_point_recall": null,
+        "event_precision": 0.0,
+        "nearest_alarm_distance": null
+      },
+      "fusion_only": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.2740056818181818,
+        "alarm_fraction": 0.2740056818181818,
+        "point_precision": 0.0,
+        "anomaly_point_recall": null,
+        "event_precision": 0.0,
+        "nearest_alarm_distance": null
+      },
+      "local_only": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.08101325757575757,
+        "alarm_fraction": 0.08101325757575757,
+        "point_precision": null,
+        "anomaly_point_recall": null,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      }
+    },
+    "drift": {
+      "candidate": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.4149147727272727,
+        "alarm_fraction": 0.4149147727272727,
+        "point_precision": 0.0,
+        "anomaly_point_recall": null,
+        "event_precision": 0.0,
+        "nearest_alarm_distance": null
+      },
+      "mean": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.4277462121212121,
+        "alarm_fraction": 0.4277462121212121,
+        "point_precision": 0.0,
+        "anomaly_point_recall": null,
+        "event_precision": 0.0,
+        "nearest_alarm_distance": null
+      },
+      "max": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.4275568181818182,
+        "alarm_fraction": 0.4275568181818182,
+        "point_precision": 0.0,
+        "anomaly_point_recall": null,
+        "event_precision": 0.0,
+        "nearest_alarm_distance": null
+      },
+      "hardgate": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.41273674242424246,
+        "alarm_fraction": 0.41273674242424246,
+        "point_precision": 0.0,
+        "anomaly_point_recall": null,
+        "event_precision": 0.0,
+        "nearest_alarm_distance": null
+      },
+      "fusion_only": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.4275568181818182,
+        "alarm_fraction": 0.4275568181818182,
+        "point_precision": 0.0,
+        "anomaly_point_recall": null,
+        "event_precision": 0.0,
+        "nearest_alarm_distance": null
+      },
+      "local_only": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.010606060606060605,
+        "alarm_fraction": 0.010606060606060605,
+        "point_precision": null,
+        "anomaly_point_recall": null,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      }
+    }
+  },
+  "auxiliary_family_means": {
+    "point": {
+      "legacy_local_hgb": {
+        "raw_point_ap": 0.17605380002117066,
+        "event_top1pct_localization": 0.25,
+        "event_recall": 0.2916666666666667,
+        "normal_fpr": 0.009006446719757298,
+        "alarm_fraction": 0.009327651515151516,
+        "point_precision": null,
+        "anomaly_point_recall": 0.2916666666666667,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "legacy_local_global_hgb": {
+        "raw_point_ap": 0.01207964743540449,
+        "event_top1pct_localization": 0.0,
+        "event_recall": 0.041666666666666664,
+        "normal_fpr": 0.01820250284414107,
+        "alarm_fraction": 0.018229166666666668,
+        "point_precision": null,
+        "anomaly_point_recall": 0.041666666666666664,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "legacy_continuous_max": {
+        "raw_point_ap": 0.1988670297743054,
+        "event_top1pct_localization": 0.3333333333333333,
+        "event_recall": 0.4166666666666667,
+        "normal_fpr": 0.02033560864618885,
+        "alarm_fraction": 0.02078598484848485,
+        "point_precision": 0.025740360246662767,
+        "anomaly_point_recall": 0.4166666666666667,
+        "event_precision": 0.03399896785313452,
+        "nearest_alarm_distance": 57.208333333333336
+      }
+    },
+    "level": {
+      "legacy_local_hgb": {
+        "raw_point_ap": 0.06313581503796666,
+        "event_top1pct_localization": 0.4166666666666667,
+        "event_recall": 0.3333333333333333,
+        "normal_fpr": 0.009207106383500934,
+        "alarm_fraction": 0.009138257575757576,
+        "point_precision": null,
+        "anomaly_point_recall": 0.005288618432305686,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "legacy_local_global_hgb": {
+        "raw_point_ap": 0.4341337499825258,
+        "event_top1pct_localization": 0.7916666666666666,
+        "event_recall": 0.7083333333333334,
+        "normal_fpr": 0.020143143509777063,
+        "alarm_fraction": 0.03977272727272727,
+        "point_precision": null,
+        "anomaly_point_recall": 0.3315352317501797,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "legacy_continuous_max": {
+        "raw_point_ap": 0.5682454091807828,
+        "event_top1pct_localization": 0.8333333333333334,
+        "event_recall": 0.7916666666666666,
+        "normal_fpr": 0.0287634721287387,
+        "alarm_fraction": 0.0571969696969697,
+        "point_precision": 0.4627328412355359,
+        "anomaly_point_recall": 0.5051676584093446,
+        "event_precision": 0.09404642198759845,
+        "nearest_alarm_distance": 28.208333333333332
+      }
+    },
+    "inversion": {
+      "legacy_local_hgb": {
+        "raw_point_ap": 0.08045538776394746,
+        "event_top1pct_localization": 0.5833333333333334,
+        "event_recall": 0.5416666666666666,
+        "normal_fpr": 0.010608448273196465,
+        "alarm_fraction": 0.011742424242424242,
+        "point_precision": null,
+        "anomaly_point_recall": 0.027035887027000754,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "legacy_local_global_hgb": {
+        "raw_point_ap": 0.4020066619809944,
+        "event_top1pct_localization": 0.9166666666666666,
+        "event_recall": 0.8333333333333334,
+        "normal_fpr": 0.029101729298728674,
+        "alarm_fraction": 0.04895833333333333,
+        "point_precision": null,
+        "anomaly_point_recall": 0.37332228959060315,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "legacy_continuous_max": {
+        "raw_point_ap": 0.4348042545565069,
+        "event_top1pct_localization": 0.7916666666666666,
+        "event_recall": 0.8333333333333334,
+        "normal_fpr": 0.04786017773543636,
+        "alarm_fraction": 0.07632575757575756,
+        "point_precision": 0.3512305906491922,
+        "anomaly_point_recall": 0.5475317579381986,
+        "event_precision": 0.09370577339327339,
+        "nearest_alarm_distance": 10.458333333333334
+      }
+    },
+    "frequency": {
+      "legacy_local_hgb": {
+        "raw_point_ap": 0.13033967645513933,
+        "event_top1pct_localization": 0.375,
+        "event_recall": 0.5,
+        "normal_fpr": 0.010137820753953563,
+        "alarm_fraction": 0.015293560606060607,
+        "point_precision": null,
+        "anomaly_point_recall": 0.07416678751150095,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "legacy_local_global_hgb": {
+        "raw_point_ap": 0.46692895961741576,
+        "event_top1pct_localization": 0.8333333333333334,
+        "event_recall": 0.7916666666666666,
+        "normal_fpr": 0.024078253920431825,
+        "alarm_fraction": 0.04692234848484849,
+        "point_precision": null,
+        "anomaly_point_recall": 0.37754081984020305,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "legacy_continuous_max": {
+        "raw_point_ap": 0.4732958060672874,
+        "event_top1pct_localization": 0.8333333333333334,
+        "event_recall": 0.8333333333333334,
+        "normal_fpr": 0.03365925425795981,
+        "alarm_fraction": 0.06742424242424243,
+        "point_precision": 0.43026745178023446,
+        "anomaly_point_recall": 0.5202402685696474,
+        "event_precision": 0.10612140357206146,
+        "nearest_alarm_distance": 15.833333333333334
+      }
+    },
+    "repeated": {
+      "legacy_local_hgb": {
+        "raw_point_ap": 0.12239928745919659,
+        "event_top1pct_localization": 0.3333333333333333,
+        "event_recall": 0.29166666666666663,
+        "normal_fpr": 0.009117550999984571,
+        "alarm_fraction": 0.010179924242424242,
+        "point_precision": null,
+        "anomaly_point_recall": 0.019566772264213796,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "legacy_local_global_hgb": {
+        "raw_point_ap": 0.4329685605336649,
+        "event_top1pct_localization": 0.5694444444444443,
+        "event_recall": 0.7222222222222222,
+        "normal_fpr": 0.04493777249440236,
+        "alarm_fraction": 0.07414772727272727,
+        "point_precision": null,
+        "anomaly_point_recall": 0.30491565736306175,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "legacy_continuous_max": {
+        "raw_point_ap": 0.5471932994077617,
+        "event_top1pct_localization": 0.4861111111111111,
+        "event_recall": 0.6666666666666666,
+        "normal_fpr": 0.06163875313713091,
+        "alarm_fraction": 0.10071022727272727,
+        "point_precision": 0.453651971089067,
+        "anomaly_point_recall": 0.4078499261411122,
+        "event_precision": 0.15296370708038662,
+        "nearest_alarm_distance": 34.81944444444445
+      }
+    },
+    "omission": {
+      "legacy_local_hgb": {
+        "raw_point_ap": 0.06181916327852921,
+        "event_top1pct_localization": 0.3333333333333333,
+        "event_recall": 0.3333333333333333,
+        "normal_fpr": 0.009176415027773577,
+        "alarm_fraction": 0.009138257575757576,
+        "point_precision": null,
+        "anomaly_point_recall": 0.008152818009867334,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "legacy_local_global_hgb": {
+        "raw_point_ap": 0.3918916318832384,
+        "event_top1pct_localization": 0.7916666666666666,
+        "event_recall": 0.7083333333333334,
+        "normal_fpr": 0.01638921325067334,
+        "alarm_fraction": 0.03252840909090909,
+        "point_precision": null,
+        "anomaly_point_recall": 0.2199071147306821,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "legacy_continuous_max": {
+        "raw_point_ap": 0.44102052892584376,
+        "event_top1pct_localization": 0.7083333333333334,
+        "event_recall": 0.75,
+        "normal_fpr": 0.020391738208759298,
+        "alarm_fraction": 0.04015151515151515,
+        "point_precision": 0.4350957330401813,
+        "anomaly_point_recall": 0.2915383802930291,
+        "event_precision": 0.10488471563839212,
+        "nearest_alarm_distance": 10.333333333333334
+      }
+    },
+    "clean": {
+      "legacy_local_hgb": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.008948863636363637,
+        "alarm_fraction": 0.008948863636363637,
+        "point_precision": null,
+        "anomaly_point_recall": null,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "legacy_local_global_hgb": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.013162878787878788,
+        "alarm_fraction": 0.013162878787878788,
+        "point_precision": null,
+        "anomaly_point_recall": null,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "legacy_continuous_max": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.016571969696969696,
+        "alarm_fraction": 0.016571969696969696,
+        "point_precision": 0.0,
+        "anomaly_point_recall": null,
+        "event_precision": 0.0,
+        "nearest_alarm_distance": null
+      }
+    },
+    "regime": {
+      "legacy_local_hgb": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.006392045454545455,
+        "alarm_fraction": 0.006392045454545455,
+        "point_precision": null,
+        "anomaly_point_recall": null,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "legacy_local_global_hgb": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.011126893939393938,
+        "alarm_fraction": 0.011126893939393938,
+        "point_precision": null,
+        "anomaly_point_recall": null,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "legacy_continuous_max": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.01160037878787879,
+        "alarm_fraction": 0.01160037878787879,
+        "point_precision": null,
+        "anomaly_point_recall": null,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      }
+    },
+    "unseen_regime": {
+      "legacy_local_hgb": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.011221590909090908,
+        "alarm_fraction": 0.011221590909090908,
+        "point_precision": null,
+        "anomaly_point_recall": null,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "legacy_local_global_hgb": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.25923295454545453,
+        "alarm_fraction": 0.25923295454545453,
+        "point_precision": 0.0,
+        "anomaly_point_recall": null,
+        "event_precision": 0.0,
+        "nearest_alarm_distance": null
+      },
+      "legacy_continuous_max": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.4613162878787879,
+        "alarm_fraction": 0.4613162878787879,
+        "point_precision": 0.0,
+        "anomaly_point_recall": null,
+        "event_precision": 0.0,
+        "nearest_alarm_distance": null
+      }
+    },
+    "drift": {
+      "legacy_local_hgb": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.006818181818181818,
+        "alarm_fraction": 0.006818181818181818,
+        "point_precision": null,
+        "anomaly_point_recall": null,
+        "event_precision": null,
+        "nearest_alarm_distance": null
+      },
+      "legacy_local_global_hgb": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.3306344696969697,
+        "alarm_fraction": 0.3306344696969697,
+        "point_precision": 0.0,
+        "anomaly_point_recall": null,
+        "event_precision": 0.0,
+        "nearest_alarm_distance": null
+      },
+      "legacy_continuous_max": {
+        "raw_point_ap": null,
+        "event_top1pct_localization": null,
+        "event_recall": null,
+        "normal_fpr": 0.46453598484848485,
+        "alarm_fraction": 0.46453598484848485,
+        "point_precision": 0.0,
+        "anomaly_point_recall": null,
+        "event_precision": 0.0,
+        "nearest_alarm_distance": null
+      }
+    }
+  },
+  "bootstrap_shape": [
+    10000,
+    24
+  ],
+  "bootstrap_shared_draw_hash": "1faaebca461206532108be17d0d030102b9051a57d46457a95bffe45d8bcc87e",
+  "scope": "HELD_OUT_ARTIFICIAL_REALIZATIONS_ON_THIS_DESIGN",
+  "further_execution_authorized": false
+}

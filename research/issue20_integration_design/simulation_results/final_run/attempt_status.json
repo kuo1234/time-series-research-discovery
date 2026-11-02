@@ -1,0 +1,8 @@
+{
+  "status": "COST_CAP_INCOMPLETE",
+  "elapsed_seconds": 605,
+  "rows_emitted": false,
+  "efficacy_verdict": null,
+  "bottleneck": "Repeated descriptor generation and nearest-neighbor scoring across reference/calibration/test, branches, scales, and paired stress arms; output is serialized only after all seeds.",
+  "source_sha256": "57da23c021b74e5855dc18c359e3cf3d0a1ccb31baede692992293fab18a3b0a"
+}

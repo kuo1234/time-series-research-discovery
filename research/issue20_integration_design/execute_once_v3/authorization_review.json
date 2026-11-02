@@ -1,0 +1,42 @@
+{
+  "id": 5644201057,
+  "node_id": "PRR_kwDOVSn_7c8AAAABUGusYQ",
+  "user": {
+    "login": "kuo1234",
+    "id": 91017805,
+    "node_id": "MDQ6VXNlcjkxMDE3ODA1",
+    "avatar_url": "https://avatars.githubusercontent.com/u/91017805?u=acd4d0f35080df6887e603125b4266c21512a95a&v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/kuo1234",
+    "html_url": "https://github.com/kuo1234",
+    "followers_url": "https://api.github.com/users/kuo1234/followers",
+    "following_url": "https://api.github.com/users/kuo1234/following{/other_user}",
+    "gists_url": "https://api.github.com/users/kuo1234/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/kuo1234/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/kuo1234/subscriptions",
+    "organizations_url": "https://api.github.com/users/kuo1234/orgs",
+    "repos_url": "https://api.github.com/users/kuo1234/repos",
+    "events_url": "https://api.github.com/users/kuo1234/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/kuo1234/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "body": "## 第七輪獨立審查 — P07 真實 Normal Eligibility / commit `252887f`\n\n**驗收結果：`NORMAL_ELIGIBILITY_ACCEPTED`。下一階段執行決策：`P07_EXECUTE_ONCE_AUTHORIZED_ONCE`，嚴格限於目前凍結機制的24-episode人工 confirm；不代表方法效果通過或 PR 可以合併。**\n\n本次以 GitHub 已推送原件／收據核對：`normal_eligibility_once_v3/RESULT.md`、`summary.json`、`approval.json`、`artifact_manifest.json`、`run/execution_receipt.json`、`run/phase_journal.jsonl`、V3 frozen runner 與 `f3272d4..252887f` diff。收據中 launcher stage/status 為 `normal-eligibility / NORMAL_ELIGIBILITY_COMPLETE`，36 條 phase journal 全 `ELIGIBLE`；原模型/來源/protocol/receipt 身分相符。這是 repo 原件與封存記錄的**靜態核對**，沒有在本對話重跑 Windows 模型、重新運算36份NPZ的完整內容或對其聲稱「我已獨立執行」。Artifact manifest 與獨立 hash 核對由原執行工作流程回報。\n\n### 接受的測量與含義\n\n- Validation 12/12、Confirm normal calibration 24/24 eligible，失敗0，沒有動態修改 `P07_MAD_REJECT_V2`；confirm F branch MAD = `0.00013641684..0.00025571416`，robust scale `0.00020225161..0.00037912181`，normal scale lower-bound `r_min` 至多 `0.00002415988`，因此這批正常流沒有觸發預註冊 MAD 拒絕。這只證明 **normal calibration numerical eligibility**，不是 point retention、interval gain 或 all-control safety。\n- 四執行緒；launcher wall = **80.073977947s**，600 秒累計上限剩 **519.926022053s**。實際 individual forward duration **沒有紀錄**，不得推算成逐 call 量測，亦不得因欠缺細粒度時間資料重跑正常資格或改 runner。\n- `query_calls=0`；沒有 anomaly query、scores manifest、AP/FPR/CI/metrics，亦未建立 execute-once claim。36份已封存正常cache與context／threshold哈希可用於單次接續；不許改成重新校準。\n- 本 commit 變更為文件與 normal-only receipts/caches，無原科學 code／protocol／source-seal 改動。P0.6 `TRANSFER_FAIL/REFRAME` 及其原失敗證據不變。\n\n### 僅一次的 `execute-once` 科學執行授權（Codex 下次任務）\n\n此 GitHub review 表示**研究流程批准一次執行**，不是已寫在本機的 CLI approval JSON。可在原可信 Windows runner 上另建立**專用於 execute-once 的新 approval record**；不得修改或擴大已消耗的 normal-only approval。新 approval 必須包含：\n\n- `approved: true`，`allowed_stages: [\"execute-once\"]` **僅此一個 stage**；`max_seconds: 600`（**normal 80.074s + execute 合計600s；launcher 會從已核對 receipt 扣除**，可執行上限是剩餘519.926秒而非新的600秒），`max_threads: 4`。\n- `normal_receipt_sha256: \"4756abf00667c9c28d9b99a7de7bb53ec58756de4c36cc239d262ec5119394b0\"`；\n`source_seal_sha256: \"279dcd61ed2cfc0328a2a4ec578a863d8d6d853ea348f6aae77aa1ab709f02ff\"`；\n`protocol_sha256: \"bbcb0c278b6f13e174a3a28c124930a0d8fa9d97e2870754f590cd04ff3f417d\"`；\n`model_sha256: \"68eb90baa63cf6473d761f070913c5fba92c97350292e9d30558ada040ef8483\"`。建議另記 `authorization_review` URL及來源 HEAD `f3272d4`/證據 commit `252887f` 作人工審計欄位。所有13份 scientific/source/test pin 要與既有 seal 精確一致，模型不可改fit或替換。\n- **沿用**目前已封存之原始 `normal_eligibility_once_v3/run/normal_eligibility_receipt.json` 與相鄰36份 NPZ、同一launcher parent receipt；不拷貝整組到新路徑以逃避 `O_EXCL` single-use claim。不重新執行 `normal-eligibility`。 `--out` 使用另一全新空目錄；執行 `--stage execute-once` 時顯式指定原 `--normal-receipt`、同模型／source seal／新 approval。若 receipt/launcher/cache SHA 或身份不符、claim 已存在、來源不潔，記為 TECH_BLOCKED 並停止，不要透過重新打包/重新核發資料來繞過。\n- 執行內容 **只允許原封存24 confirm episodes（seed350000..350023）×六異常家族＋四正常controls的240個 query-family score sets**，用相同 L/F 兩輸入和同正常calibration，比對 S、max、mean、hard gate、L、F及已列工程aux controls。這是固定設計之**一次性人工資料 confirm**，不得用已曝露 P0.6 labels 或先讀本次 confirm scores 尋找更好權重／MAD floor／window／threshold。分數及 labels 首先完整落檔、hash freeze，24/24完成並再次驗證後才計算 metrics、10主要 contrasts 的共享10,000次 paired stratified bootstrap 與 safety gates。\n- 若 `QUERY_NUMERICAL_INELIGIBLE`、`TECH_INCOMPLETE_COST_CAP`、artifact/hash/schema錯誤、少於24 episodes、或其它 runtime error，**保留原始失敗與所有partial bytes，不得補跑／加預算／另換 output救分**。不允許重新訓練、建立第二批確認集、重選seed、換 normal support定義、增加GPU或擴大方法搜尋。超時為 `TECH_INCOMPLETE`，不是 method FAIL；若完整結果 `POINT_MECHANISM_STOP`／`P07_INCONCLUSIVE` 亦照實接受。\n- 回報須包含：執行狀態、wall及600s累計、query-family及方法數量、24×10×6主metrics及aux、spike AP / top1%／NI adjusted CI、五interval macro與逐家族 S-F、同輸入三must-beat、event recall、每個正常control/每個異常家族normal-point FPR、`ALL_CONTROL_SAFETY`、全部源/模型/normal-receipt/scores/metrics/bootstrap雜湊，以及工程異常/未完成原因。若完整結果出現 narrow `POINT_MECHANISM_GO` 但 all-control safety=false，必須明確標 `METHOD_NOT_ACCEPTED`；不能宣稱部署安全或真實benchmark優勢。\n\n### 討論範圍\n\n缺少逐次forward timing不構成此輪阻擋，不為補儀表而更動來源seal。研究假說仍是「固定 F expert＋局部突出度限制融合，在相同輸入/alpha 下是否能同時保留尖峰與區段效果」，不是研究新的校準器／家族平衡訓練。本輪允許**一次真正的科學否證**，成果成功或失敗都結束這次 confirm 執行，不自動啟動 Stage B。\n\n**PR #27 維持 Draft，Issue #26 保持 open；本 review 授權的是一次限時 execute-once，不是預先批准合併或新的研究方向。**",
+  "state": "COMMENTED",
+  "html_url": "https://github.com/kuo1234/time-series-research-discovery/pull/27#pullrequestreview-5644201057",
+  "pull_request_url": "https://api.github.com/repos/kuo1234/time-series-research-discovery/pulls/27",
+  "author_association": "OWNER",
+  "_links": {
+    "html": {
+      "href": "https://github.com/kuo1234/time-series-research-discovery/pull/27#pullrequestreview-5644201057"
+    },
+    "pull_request": {
+      "href": "https://api.github.com/repos/kuo1234/time-series-research-discovery/pulls/27"
+    }
+  },
+  "is_copilot_code_review": false,
+  "copilot_code_review_effort": null,
+  "submitted_at": "2026-10-25T16:49:21Z",
+  "commit_id": "252887fe2889099836d1aa471c130cf163462fcd"
+}
