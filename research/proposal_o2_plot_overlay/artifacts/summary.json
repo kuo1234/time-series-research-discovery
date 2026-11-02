@@ -1,0 +1,3780 @@
+{
+  "scope": "synthetic CPU renderer mechanism only; no TSAD/model/E2E cost claim",
+  "environment": {
+    "python": "3.12.3 (main, Jun 19 2026, 12:46:00) [GCC 13.3.0]",
+    "numpy": "1.26.4",
+    "pillow": "10.2.0"
+  },
+  "input_shape": [
+    128,
+    8
+  ],
+  "canvas_px": [
+    224,
+    224
+  ],
+  "renderer_script_sha256": "a60f83f42e9073af6375f2809525ffd8d9aec7624efa6934ae84813316e4f826",
+  "fit_config": {
+    "groups": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "random_groups": [
+      [
+        1,
+        0
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        5,
+        3
+      ]
+    ],
+    "scaler": {
+      "min": [
+        -0.9999235113880169,
+        -1.0000016098515485,
+        -0.9799953517302396,
+        -1.013062243091358,
+        -0.9996940572530831,
+        -1.0001381603418587,
+        -1.0043810141820035,
+        -1.0056062714653482
+      ],
+      "max": [
+        0.9999235113880169,
+        1.000120805204723,
+        1.0196338198739607,
+        1.0132516236521252,
+        1.0,
+        0.9999500004166653,
+        1.0015197879385447,
+        1.0059418047413342
+      ]
+    },
+    "units": [
+      "u",
+      "u",
+      "u",
+      "u",
+      "u",
+      "u",
+      "u",
+      "u"
+    ],
+    "sample_rates": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "seed": 17,
+    "max_group_size": 2,
+    "min_rank_rho": 0.8,
+    "grouping": "greedy complete-link average-rank correlation",
+    "train_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+    "channel_sha256": [
+      "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+      "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+      "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+      "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+      "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+      "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+      "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+      "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+    ]
+  },
+  "fit_train_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+  "group_config_sha256": "7f1ab2e4bfc60cc2c31f3788e15b801436c2b6d223500fee29b59d44960da568",
+  "arms": {
+    "SEP_C": {
+      "groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ]
+      ],
+      "lossy": false,
+      "provenance": [
+        {
+          "channel": 0,
+          "label": "channel_0",
+          "group": 0,
+          "representative_channel": null,
+          "contributors": [
+            0
+          ]
+        },
+        {
+          "channel": 1,
+          "label": "channel_1",
+          "group": 1,
+          "representative_channel": null,
+          "contributors": [
+            1
+          ]
+        },
+        {
+          "channel": 2,
+          "label": "channel_2",
+          "group": 2,
+          "representative_channel": null,
+          "contributors": [
+            2
+          ]
+        },
+        {
+          "channel": 3,
+          "label": "channel_3",
+          "group": 3,
+          "representative_channel": null,
+          "contributors": [
+            3
+          ]
+        },
+        {
+          "channel": 4,
+          "label": "channel_4",
+          "group": 4,
+          "representative_channel": null,
+          "contributors": [
+            4
+          ]
+        },
+        {
+          "channel": 5,
+          "label": "channel_5",
+          "group": 5,
+          "representative_channel": null,
+          "contributors": [
+            5
+          ]
+        },
+        {
+          "channel": 6,
+          "label": "channel_6",
+          "group": 6,
+          "representative_channel": null,
+          "contributors": [
+            6
+          ]
+        },
+        {
+          "channel": 7,
+          "label": "channel_7",
+          "group": 7,
+          "representative_channel": null,
+          "contributors": [
+            7
+          ]
+        }
+      ],
+      "render_config": {
+        "outside_fit_viewport_values": 0,
+        "outside_fit_viewport_by_channel": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clipping": "values outside viewport are clamped to subplot boundary and counted",
+        "viewport": [
+          -0.5,
+          1.5
+        ],
+        "alpha": 0.55,
+        "palette": [
+          "#1565c0",
+          "#c62828",
+          "#2e7d32",
+          "#6a1b9a",
+          "#ef6c00",
+          "#00838f",
+          "#4e342e",
+          "#ad1457"
+        ],
+        "color_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "antialias": 1,
+        "line_width_px": 1,
+        "group_order": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ]
+        ],
+        "similarity_groups": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "random_groups": [
+          [
+            1,
+            0
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "representative_channels": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+        "fit_channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "scaler_sha256": "3e2a366eb04d107b4db4d41e5ab9b089428bfa80e99d5fea6bf22503a90b9347"
+      },
+      "source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+      "channel_sha256": [
+        "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+        "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+        "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+        "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+        "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+        "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+        "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+        "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+      ],
+      "render_seconds_cpu_only": 0.002391468733549118
+    },
+    "OVERLAY_SIM_G": {
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "lossy": false,
+      "provenance": [
+        {
+          "channel": 0,
+          "label": "channel_0",
+          "group": 0,
+          "representative_channel": null,
+          "contributors": [
+            0
+          ]
+        },
+        {
+          "channel": 1,
+          "label": "channel_1",
+          "group": 0,
+          "representative_channel": null,
+          "contributors": [
+            1
+          ]
+        },
+        {
+          "channel": 2,
+          "label": "channel_2",
+          "group": 1,
+          "representative_channel": null,
+          "contributors": [
+            2
+          ]
+        },
+        {
+          "channel": 3,
+          "label": "channel_3",
+          "group": 1,
+          "representative_channel": null,
+          "contributors": [
+            3
+          ]
+        },
+        {
+          "channel": 4,
+          "label": "channel_4",
+          "group": 2,
+          "representative_channel": null,
+          "contributors": [
+            4
+          ]
+        },
+        {
+          "channel": 5,
+          "label": "channel_5",
+          "group": 2,
+          "representative_channel": null,
+          "contributors": [
+            5
+          ]
+        },
+        {
+          "channel": 6,
+          "label": "channel_6",
+          "group": 3,
+          "representative_channel": null,
+          "contributors": [
+            6
+          ]
+        },
+        {
+          "channel": 7,
+          "label": "channel_7",
+          "group": 3,
+          "representative_channel": null,
+          "contributors": [
+            7
+          ]
+        }
+      ],
+      "render_config": {
+        "outside_fit_viewport_values": 0,
+        "outside_fit_viewport_by_channel": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clipping": "values outside viewport are clamped to subplot boundary and counted",
+        "viewport": [
+          -0.5,
+          1.5
+        ],
+        "alpha": 0.55,
+        "palette": [
+          "#1565c0",
+          "#c62828",
+          "#2e7d32",
+          "#6a1b9a",
+          "#ef6c00",
+          "#00838f",
+          "#4e342e",
+          "#ad1457"
+        ],
+        "color_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "antialias": 1,
+        "line_width_px": 1,
+        "group_order": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "similarity_groups": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "random_groups": [
+          [
+            1,
+            0
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "representative_channels": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+        "fit_channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "scaler_sha256": "3e2a366eb04d107b4db4d41e5ab9b089428bfa80e99d5fea6bf22503a90b9347"
+      },
+      "source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+      "channel_sha256": [
+        "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+        "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+        "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+        "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+        "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+        "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+        "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+        "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+      ],
+      "render_seconds_cpu_only": 0.0022471649572253227
+    },
+    "OVERLAY_RANDOM_G": {
+      "groups": [
+        [
+          1,
+          0
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "lossy": false,
+      "provenance": [
+        {
+          "channel": 1,
+          "label": "channel_1",
+          "group": 0,
+          "representative_channel": null,
+          "contributors": [
+            1
+          ]
+        },
+        {
+          "channel": 0,
+          "label": "channel_0",
+          "group": 0,
+          "representative_channel": null,
+          "contributors": [
+            0
+          ]
+        },
+        {
+          "channel": 6,
+          "label": "channel_6",
+          "group": 1,
+          "representative_channel": null,
+          "contributors": [
+            6
+          ]
+        },
+        {
+          "channel": 4,
+          "label": "channel_4",
+          "group": 1,
+          "representative_channel": null,
+          "contributors": [
+            4
+          ]
+        },
+        {
+          "channel": 2,
+          "label": "channel_2",
+          "group": 2,
+          "representative_channel": null,
+          "contributors": [
+            2
+          ]
+        },
+        {
+          "channel": 7,
+          "label": "channel_7",
+          "group": 2,
+          "representative_channel": null,
+          "contributors": [
+            7
+          ]
+        },
+        {
+          "channel": 5,
+          "label": "channel_5",
+          "group": 3,
+          "representative_channel": null,
+          "contributors": [
+            5
+          ]
+        },
+        {
+          "channel": 3,
+          "label": "channel_3",
+          "group": 3,
+          "representative_channel": null,
+          "contributors": [
+            3
+          ]
+        }
+      ],
+      "render_config": {
+        "outside_fit_viewport_values": 0,
+        "outside_fit_viewport_by_channel": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clipping": "values outside viewport are clamped to subplot boundary and counted",
+        "viewport": [
+          -0.5,
+          1.5
+        ],
+        "alpha": 0.55,
+        "palette": [
+          "#1565c0",
+          "#c62828",
+          "#2e7d32",
+          "#6a1b9a",
+          "#ef6c00",
+          "#00838f",
+          "#4e342e",
+          "#ad1457"
+        ],
+        "color_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "antialias": 1,
+        "line_width_px": 1,
+        "group_order": [
+          [
+            1,
+            0
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "similarity_groups": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "random_groups": [
+          [
+            1,
+            0
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "representative_channels": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+        "fit_channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "scaler_sha256": "3e2a366eb04d107b4db4d41e5ab9b089428bfa80e99d5fea6bf22503a90b9347"
+      },
+      "source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+      "channel_sha256": [
+        "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+        "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+        "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+        "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+        "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+        "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+        "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+        "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+      ],
+      "render_seconds_cpu_only": 0.0026852115988731384
+    },
+    "REP_G": {
+      "groups": [
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          6
+        ]
+      ],
+      "lossy": true,
+      "provenance": [
+        {
+          "channel": 0,
+          "label": "channel_0",
+          "group": 0,
+          "representative_channel": 0,
+          "contributors": [
+            0
+          ]
+        },
+        {
+          "channel": 2,
+          "label": "channel_2",
+          "group": 1,
+          "representative_channel": 2,
+          "contributors": [
+            2
+          ]
+        },
+        {
+          "channel": 4,
+          "label": "channel_4",
+          "group": 2,
+          "representative_channel": 4,
+          "contributors": [
+            4
+          ]
+        },
+        {
+          "channel": 6,
+          "label": "channel_6",
+          "group": 3,
+          "representative_channel": 6,
+          "contributors": [
+            6
+          ]
+        }
+      ],
+      "render_config": {
+        "outside_fit_viewport_values": 0,
+        "outside_fit_viewport_by_channel": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clipping": "values outside viewport are clamped to subplot boundary and counted",
+        "viewport": [
+          -0.5,
+          1.5
+        ],
+        "alpha": 0.55,
+        "palette": [
+          "#1565c0",
+          "#c62828",
+          "#2e7d32",
+          "#6a1b9a",
+          "#ef6c00",
+          "#00838f",
+          "#4e342e",
+          "#ad1457"
+        ],
+        "color_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "antialias": 1,
+        "line_width_px": 1,
+        "group_order": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ],
+        "similarity_groups": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "random_groups": [
+          [
+            1,
+            0
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "representative_channels": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+        "fit_channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "scaler_sha256": "3e2a366eb04d107b4db4d41e5ab9b089428bfa80e99d5fea6bf22503a90b9347"
+      },
+      "source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+      "channel_sha256": [
+        "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+        "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+        "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+        "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+        "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+        "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+        "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+        "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+      ],
+      "render_seconds_cpu_only": 0.0011787815019488335
+    },
+    "MEAN_G": {
+      "groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "lossy": true,
+      "provenance": [
+        {
+          "channel": 0,
+          "label": "mean([0, 1])",
+          "group": 0,
+          "representative_channel": 0,
+          "contributors": [
+            0,
+            1
+          ]
+        },
+        {
+          "channel": 1,
+          "label": "mean([2, 3])",
+          "group": 1,
+          "representative_channel": 2,
+          "contributors": [
+            2,
+            3
+          ]
+        },
+        {
+          "channel": 2,
+          "label": "mean([4, 5])",
+          "group": 2,
+          "representative_channel": 4,
+          "contributors": [
+            4,
+            5
+          ]
+        },
+        {
+          "channel": 3,
+          "label": "mean([6, 7])",
+          "group": 3,
+          "representative_channel": 6,
+          "contributors": [
+            6,
+            7
+          ]
+        }
+      ],
+      "render_config": {
+        "outside_fit_viewport_values": 0,
+        "outside_fit_viewport_by_channel": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "clipping": "values outside viewport are clamped to subplot boundary and counted",
+        "viewport": [
+          -0.5,
+          1.5
+        ],
+        "alpha": 0.55,
+        "palette": [
+          "#1565c0",
+          "#c62828",
+          "#2e7d32",
+          "#6a1b9a",
+          "#ef6c00",
+          "#00838f",
+          "#4e342e",
+          "#ad1457"
+        ],
+        "color_indices": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "antialias": 1,
+        "line_width_px": 1,
+        "group_order": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "similarity_groups": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "random_groups": [
+          [
+            1,
+            0
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "representative_channels": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+        "fit_channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "scaler_sha256": "827b43abb7b73e6a72d734597c0cf17b74a0309a879415b909efa85aa9028e4d"
+      },
+      "source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+      "channel_sha256": [
+        "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+        "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+        "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+        "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+        "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+        "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+        "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+        "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+      ],
+      "render_seconds_cpu_only": 0.0011576469987630844
+    }
+  },
+  "scenarios": {
+    "spike": {
+      "SEP_C": {
+        "normal_vs_variant": {
+          "changed_pixels": 31,
+          "changed_16x16_patches": 3
+        },
+        "source_sha256": "a56e326f0c97e2e98e38c73adbbf1f0bf2229f8771d79e9efa519627afbaec3d",
+        "channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "a7722598cbef89fe8015985b90a459700610ac5fb50d2e9c4dca450d438b6ce4",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "outside_fit_viewport": 4,
+        "render_config": {
+          "outside_fit_viewport_values": 4,
+          "outside_fit_viewport_by_channel": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clipping": "values outside viewport are clamped to subplot boundary and counted",
+          "viewport": [
+            -0.5,
+            1.5
+          ],
+          "alpha": 0.55,
+          "palette": [
+            "#1565c0",
+            "#c62828",
+            "#2e7d32",
+            "#6a1b9a",
+            "#ef6c00",
+            "#00838f",
+            "#4e342e",
+            "#ad1457"
+          ],
+          "color_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "antialias": 1,
+          "line_width_px": 1,
+          "group_order": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ]
+          ],
+          "similarity_groups": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "random_groups": [
+            [
+              1,
+              0
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "representative_channels": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+          "fit_channel_sha256": [
+            "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+            "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+            "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+            "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+            "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+            "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+            "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+            "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+          ],
+          "scaler_sha256": "3e2a366eb04d107b4db4d41e5ab9b089428bfa80e99d5fea6bf22503a90b9347"
+        }
+      },
+      "OVERLAY_SIM_G": {
+        "normal_vs_variant": {
+          "changed_pixels": 56,
+          "changed_16x16_patches": 3
+        },
+        "source_sha256": "a56e326f0c97e2e98e38c73adbbf1f0bf2229f8771d79e9efa519627afbaec3d",
+        "channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "a7722598cbef89fe8015985b90a459700610ac5fb50d2e9c4dca450d438b6ce4",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "outside_fit_viewport": 4,
+        "render_config": {
+          "outside_fit_viewport_values": 4,
+          "outside_fit_viewport_by_channel": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clipping": "values outside viewport are clamped to subplot boundary and counted",
+          "viewport": [
+            -0.5,
+            1.5
+          ],
+          "alpha": 0.55,
+          "palette": [
+            "#1565c0",
+            "#c62828",
+            "#2e7d32",
+            "#6a1b9a",
+            "#ef6c00",
+            "#00838f",
+            "#4e342e",
+            "#ad1457"
+          ],
+          "color_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "antialias": 1,
+          "line_width_px": 1,
+          "group_order": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "similarity_groups": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "random_groups": [
+            [
+              1,
+              0
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "representative_channels": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+          "fit_channel_sha256": [
+            "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+            "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+            "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+            "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+            "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+            "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+            "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+            "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+          ],
+          "scaler_sha256": "3e2a366eb04d107b4db4d41e5ab9b089428bfa80e99d5fea6bf22503a90b9347"
+        }
+      },
+      "OVERLAY_RANDOM_G": {
+        "normal_vs_variant": {
+          "changed_pixels": 56,
+          "changed_16x16_patches": 3
+        },
+        "source_sha256": "a56e326f0c97e2e98e38c73adbbf1f0bf2229f8771d79e9efa519627afbaec3d",
+        "channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "a7722598cbef89fe8015985b90a459700610ac5fb50d2e9c4dca450d438b6ce4",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "outside_fit_viewport": 4,
+        "render_config": {
+          "outside_fit_viewport_values": 4,
+          "outside_fit_viewport_by_channel": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clipping": "values outside viewport are clamped to subplot boundary and counted",
+          "viewport": [
+            -0.5,
+            1.5
+          ],
+          "alpha": 0.55,
+          "palette": [
+            "#1565c0",
+            "#c62828",
+            "#2e7d32",
+            "#6a1b9a",
+            "#ef6c00",
+            "#00838f",
+            "#4e342e",
+            "#ad1457"
+          ],
+          "color_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "antialias": 1,
+          "line_width_px": 1,
+          "group_order": [
+            [
+              1,
+              0
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "similarity_groups": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "random_groups": [
+            [
+              1,
+              0
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "representative_channels": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+          "fit_channel_sha256": [
+            "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+            "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+            "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+            "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+            "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+            "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+            "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+            "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+          ],
+          "scaler_sha256": "3e2a366eb04d107b4db4d41e5ab9b089428bfa80e99d5fea6bf22503a90b9347"
+        }
+      },
+      "REP_G": {
+        "normal_vs_variant": {
+          "changed_pixels": 0,
+          "changed_16x16_patches": 0
+        },
+        "source_sha256": "a56e326f0c97e2e98e38c73adbbf1f0bf2229f8771d79e9efa519627afbaec3d",
+        "channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "a7722598cbef89fe8015985b90a459700610ac5fb50d2e9c4dca450d438b6ce4",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "outside_fit_viewport": 4,
+        "render_config": {
+          "outside_fit_viewport_values": 4,
+          "outside_fit_viewport_by_channel": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clipping": "values outside viewport are clamped to subplot boundary and counted",
+          "viewport": [
+            -0.5,
+            1.5
+          ],
+          "alpha": 0.55,
+          "palette": [
+            "#1565c0",
+            "#c62828",
+            "#2e7d32",
+            "#6a1b9a",
+            "#ef6c00",
+            "#00838f",
+            "#4e342e",
+            "#ad1457"
+          ],
+          "color_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "antialias": 1,
+          "line_width_px": 1,
+          "group_order": [
+            [
+              0
+            ],
+            [
+              2
+            ],
+            [
+              4
+            ],
+            [
+              6
+            ]
+          ],
+          "similarity_groups": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "random_groups": [
+            [
+              1,
+              0
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "representative_channels": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+          "fit_channel_sha256": [
+            "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+            "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+            "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+            "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+            "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+            "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+            "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+            "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+          ],
+          "scaler_sha256": "3e2a366eb04d107b4db4d41e5ab9b089428bfa80e99d5fea6bf22503a90b9347"
+        }
+      },
+      "MEAN_G": {
+        "normal_vs_variant": {
+          "changed_pixels": 42,
+          "changed_16x16_patches": 3
+        },
+        "source_sha256": "a56e326f0c97e2e98e38c73adbbf1f0bf2229f8771d79e9efa519627afbaec3d",
+        "channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "a7722598cbef89fe8015985b90a459700610ac5fb50d2e9c4dca450d438b6ce4",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "outside_fit_viewport": 0,
+        "render_config": {
+          "outside_fit_viewport_values": 0,
+          "outside_fit_viewport_by_channel": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "clipping": "values outside viewport are clamped to subplot boundary and counted",
+          "viewport": [
+            -0.5,
+            1.5
+          ],
+          "alpha": 0.55,
+          "palette": [
+            "#1565c0",
+            "#c62828",
+            "#2e7d32",
+            "#6a1b9a",
+            "#ef6c00",
+            "#00838f",
+            "#4e342e",
+            "#ad1457"
+          ],
+          "color_indices": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "antialias": 1,
+          "line_width_px": 1,
+          "group_order": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "similarity_groups": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "random_groups": [
+            [
+              1,
+              0
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "representative_channels": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+          "fit_channel_sha256": [
+            "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+            "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+            "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+            "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+            "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+            "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+            "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+            "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+          ],
+          "scaler_sha256": "827b43abb7b73e6a72d734597c0cf17b74a0309a879415b909efa85aa9028e4d"
+        }
+      }
+    },
+    "step": {
+      "SEP_C": {
+        "normal_vs_variant": {
+          "changed_pixels": 36,
+          "changed_16x16_patches": 2
+        },
+        "source_sha256": "62da7945f3994d9f5c65ec3fefd3fc1db44243196b76d6eb6e94c0c320f11d43",
+        "channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "d92b64cb44d5303bb9076390838e52cee14274cd0d6164ab15f67244da05b5d6",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "outside_fit_viewport": 0,
+        "render_config": {
+          "outside_fit_viewport_values": 0,
+          "outside_fit_viewport_by_channel": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clipping": "values outside viewport are clamped to subplot boundary and counted",
+          "viewport": [
+            -0.5,
+            1.5
+          ],
+          "alpha": 0.55,
+          "palette": [
+            "#1565c0",
+            "#c62828",
+            "#2e7d32",
+            "#6a1b9a",
+            "#ef6c00",
+            "#00838f",
+            "#4e342e",
+            "#ad1457"
+          ],
+          "color_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "antialias": 1,
+          "line_width_px": 1,
+          "group_order": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ]
+          ],
+          "similarity_groups": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "random_groups": [
+            [
+              1,
+              0
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "representative_channels": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+          "fit_channel_sha256": [
+            "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+            "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+            "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+            "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+            "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+            "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+            "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+            "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+          ],
+          "scaler_sha256": "3e2a366eb04d107b4db4d41e5ab9b089428bfa80e99d5fea6bf22503a90b9347"
+        }
+      },
+      "OVERLAY_SIM_G": {
+        "normal_vs_variant": {
+          "changed_pixels": 53,
+          "changed_16x16_patches": 4
+        },
+        "source_sha256": "62da7945f3994d9f5c65ec3fefd3fc1db44243196b76d6eb6e94c0c320f11d43",
+        "channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "d92b64cb44d5303bb9076390838e52cee14274cd0d6164ab15f67244da05b5d6",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "outside_fit_viewport": 0,
+        "render_config": {
+          "outside_fit_viewport_values": 0,
+          "outside_fit_viewport_by_channel": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clipping": "values outside viewport are clamped to subplot boundary and counted",
+          "viewport": [
+            -0.5,
+            1.5
+          ],
+          "alpha": 0.55,
+          "palette": [
+            "#1565c0",
+            "#c62828",
+            "#2e7d32",
+            "#6a1b9a",
+            "#ef6c00",
+            "#00838f",
+            "#4e342e",
+            "#ad1457"
+          ],
+          "color_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "antialias": 1,
+          "line_width_px": 1,
+          "group_order": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "similarity_groups": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "random_groups": [
+            [
+              1,
+              0
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "representative_channels": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+          "fit_channel_sha256": [
+            "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+            "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+            "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+            "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+            "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+            "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+            "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+            "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+          ],
+          "scaler_sha256": "3e2a366eb04d107b4db4d41e5ab9b089428bfa80e99d5fea6bf22503a90b9347"
+        }
+      },
+      "OVERLAY_RANDOM_G": {
+        "normal_vs_variant": {
+          "changed_pixels": 53,
+          "changed_16x16_patches": 4
+        },
+        "source_sha256": "62da7945f3994d9f5c65ec3fefd3fc1db44243196b76d6eb6e94c0c320f11d43",
+        "channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "d92b64cb44d5303bb9076390838e52cee14274cd0d6164ab15f67244da05b5d6",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "outside_fit_viewport": 0,
+        "render_config": {
+          "outside_fit_viewport_values": 0,
+          "outside_fit_viewport_by_channel": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clipping": "values outside viewport are clamped to subplot boundary and counted",
+          "viewport": [
+            -0.5,
+            1.5
+          ],
+          "alpha": 0.55,
+          "palette": [
+            "#1565c0",
+            "#c62828",
+            "#2e7d32",
+            "#6a1b9a",
+            "#ef6c00",
+            "#00838f",
+            "#4e342e",
+            "#ad1457"
+          ],
+          "color_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "antialias": 1,
+          "line_width_px": 1,
+          "group_order": [
+            [
+              1,
+              0
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "similarity_groups": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "random_groups": [
+            [
+              1,
+              0
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "representative_channels": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+          "fit_channel_sha256": [
+            "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+            "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+            "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+            "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+            "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+            "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+            "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+            "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+          ],
+          "scaler_sha256": "3e2a366eb04d107b4db4d41e5ab9b089428bfa80e99d5fea6bf22503a90b9347"
+        }
+      },
+      "REP_G": {
+        "normal_vs_variant": {
+          "changed_pixels": 0,
+          "changed_16x16_patches": 0
+        },
+        "source_sha256": "62da7945f3994d9f5c65ec3fefd3fc1db44243196b76d6eb6e94c0c320f11d43",
+        "channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "d92b64cb44d5303bb9076390838e52cee14274cd0d6164ab15f67244da05b5d6",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "outside_fit_viewport": 0,
+        "render_config": {
+          "outside_fit_viewport_values": 0,
+          "outside_fit_viewport_by_channel": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clipping": "values outside viewport are clamped to subplot boundary and counted",
+          "viewport": [
+            -0.5,
+            1.5
+          ],
+          "alpha": 0.55,
+          "palette": [
+            "#1565c0",
+            "#c62828",
+            "#2e7d32",
+            "#6a1b9a",
+            "#ef6c00",
+            "#00838f",
+            "#4e342e",
+            "#ad1457"
+          ],
+          "color_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "antialias": 1,
+          "line_width_px": 1,
+          "group_order": [
+            [
+              0
+            ],
+            [
+              2
+            ],
+            [
+              4
+            ],
+            [
+              6
+            ]
+          ],
+          "similarity_groups": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "random_groups": [
+            [
+              1,
+              0
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "representative_channels": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+          "fit_channel_sha256": [
+            "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+            "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+            "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+            "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+            "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+            "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+            "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+            "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+          ],
+          "scaler_sha256": "3e2a366eb04d107b4db4d41e5ab9b089428bfa80e99d5fea6bf22503a90b9347"
+        }
+      },
+      "MEAN_G": {
+        "normal_vs_variant": {
+          "changed_pixels": 43,
+          "changed_16x16_patches": 4
+        },
+        "source_sha256": "62da7945f3994d9f5c65ec3fefd3fc1db44243196b76d6eb6e94c0c320f11d43",
+        "channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "d92b64cb44d5303bb9076390838e52cee14274cd0d6164ab15f67244da05b5d6",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "outside_fit_viewport": 0,
+        "render_config": {
+          "outside_fit_viewport_values": 0,
+          "outside_fit_viewport_by_channel": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "clipping": "values outside viewport are clamped to subplot boundary and counted",
+          "viewport": [
+            -0.5,
+            1.5
+          ],
+          "alpha": 0.55,
+          "palette": [
+            "#1565c0",
+            "#c62828",
+            "#2e7d32",
+            "#6a1b9a",
+            "#ef6c00",
+            "#00838f",
+            "#4e342e",
+            "#ad1457"
+          ],
+          "color_indices": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "antialias": 1,
+          "line_width_px": 1,
+          "group_order": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "similarity_groups": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "random_groups": [
+            [
+              1,
+              0
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "representative_channels": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+          "fit_channel_sha256": [
+            "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+            "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+            "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+            "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+            "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+            "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+            "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+            "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+          ],
+          "scaler_sha256": "827b43abb7b73e6a72d734597c0cf17b74a0309a879415b909efa85aa9028e4d"
+        }
+      }
+    },
+    "phase_lag": {
+      "SEP_C": {
+        "normal_vs_variant": {
+          "changed_pixels": 391,
+          "changed_16x16_patches": 21
+        },
+        "source_sha256": "ee0a979a065a7260d5fa953e04dde9d7a98b0082fb3e222fb7594983bc61a0b2",
+        "channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "06ff6b4911ec6eb9079a6c022bf7f272588f51895162980b5382e8ef627bb888",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "outside_fit_viewport": 0,
+        "render_config": {
+          "outside_fit_viewport_values": 0,
+          "outside_fit_viewport_by_channel": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clipping": "values outside viewport are clamped to subplot boundary and counted",
+          "viewport": [
+            -0.5,
+            1.5
+          ],
+          "alpha": 0.55,
+          "palette": [
+            "#1565c0",
+            "#c62828",
+            "#2e7d32",
+            "#6a1b9a",
+            "#ef6c00",
+            "#00838f",
+            "#4e342e",
+            "#ad1457"
+          ],
+          "color_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "antialias": 1,
+          "line_width_px": 1,
+          "group_order": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ]
+          ],
+          "similarity_groups": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "random_groups": [
+            [
+              1,
+              0
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "representative_channels": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+          "fit_channel_sha256": [
+            "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+            "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+            "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+            "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+            "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+            "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+            "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+            "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+          ],
+          "scaler_sha256": "3e2a366eb04d107b4db4d41e5ab9b089428bfa80e99d5fea6bf22503a90b9347"
+        }
+      },
+      "OVERLAY_SIM_G": {
+        "normal_vs_variant": {
+          "changed_pixels": 498,
+          "changed_16x16_patches": 32
+        },
+        "source_sha256": "ee0a979a065a7260d5fa953e04dde9d7a98b0082fb3e222fb7594983bc61a0b2",
+        "channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "06ff6b4911ec6eb9079a6c022bf7f272588f51895162980b5382e8ef627bb888",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "outside_fit_viewport": 0,
+        "render_config": {
+          "outside_fit_viewport_values": 0,
+          "outside_fit_viewport_by_channel": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clipping": "values outside viewport are clamped to subplot boundary and counted",
+          "viewport": [
+            -0.5,
+            1.5
+          ],
+          "alpha": 0.55,
+          "palette": [
+            "#1565c0",
+            "#c62828",
+            "#2e7d32",
+            "#6a1b9a",
+            "#ef6c00",
+            "#00838f",
+            "#4e342e",
+            "#ad1457"
+          ],
+          "color_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "antialias": 1,
+          "line_width_px": 1,
+          "group_order": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "similarity_groups": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "random_groups": [
+            [
+              1,
+              0
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "representative_channels": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+          "fit_channel_sha256": [
+            "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+            "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+            "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+            "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+            "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+            "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+            "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+            "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+          ],
+          "scaler_sha256": "3e2a366eb04d107b4db4d41e5ab9b089428bfa80e99d5fea6bf22503a90b9347"
+        }
+      },
+      "OVERLAY_RANDOM_G": {
+        "normal_vs_variant": {
+          "changed_pixels": 498,
+          "changed_16x16_patches": 32
+        },
+        "source_sha256": "ee0a979a065a7260d5fa953e04dde9d7a98b0082fb3e222fb7594983bc61a0b2",
+        "channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "06ff6b4911ec6eb9079a6c022bf7f272588f51895162980b5382e8ef627bb888",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "outside_fit_viewport": 0,
+        "render_config": {
+          "outside_fit_viewport_values": 0,
+          "outside_fit_viewport_by_channel": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clipping": "values outside viewport are clamped to subplot boundary and counted",
+          "viewport": [
+            -0.5,
+            1.5
+          ],
+          "alpha": 0.55,
+          "palette": [
+            "#1565c0",
+            "#c62828",
+            "#2e7d32",
+            "#6a1b9a",
+            "#ef6c00",
+            "#00838f",
+            "#4e342e",
+            "#ad1457"
+          ],
+          "color_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "antialias": 1,
+          "line_width_px": 1,
+          "group_order": [
+            [
+              1,
+              0
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "similarity_groups": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "random_groups": [
+            [
+              1,
+              0
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "representative_channels": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+          "fit_channel_sha256": [
+            "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+            "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+            "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+            "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+            "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+            "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+            "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+            "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+          ],
+          "scaler_sha256": "3e2a366eb04d107b4db4d41e5ab9b089428bfa80e99d5fea6bf22503a90b9347"
+        }
+      },
+      "REP_G": {
+        "normal_vs_variant": {
+          "changed_pixels": 0,
+          "changed_16x16_patches": 0
+        },
+        "source_sha256": "ee0a979a065a7260d5fa953e04dde9d7a98b0082fb3e222fb7594983bc61a0b2",
+        "channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "06ff6b4911ec6eb9079a6c022bf7f272588f51895162980b5382e8ef627bb888",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "outside_fit_viewport": 0,
+        "render_config": {
+          "outside_fit_viewport_values": 0,
+          "outside_fit_viewport_by_channel": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clipping": "values outside viewport are clamped to subplot boundary and counted",
+          "viewport": [
+            -0.5,
+            1.5
+          ],
+          "alpha": 0.55,
+          "palette": [
+            "#1565c0",
+            "#c62828",
+            "#2e7d32",
+            "#6a1b9a",
+            "#ef6c00",
+            "#00838f",
+            "#4e342e",
+            "#ad1457"
+          ],
+          "color_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "antialias": 1,
+          "line_width_px": 1,
+          "group_order": [
+            [
+              0
+            ],
+            [
+              2
+            ],
+            [
+              4
+            ],
+            [
+              6
+            ]
+          ],
+          "similarity_groups": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "random_groups": [
+            [
+              1,
+              0
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "representative_channels": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+          "fit_channel_sha256": [
+            "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+            "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+            "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+            "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+            "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+            "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+            "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+            "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+          ],
+          "scaler_sha256": "3e2a366eb04d107b4db4d41e5ab9b089428bfa80e99d5fea6bf22503a90b9347"
+        }
+      },
+      "MEAN_G": {
+        "normal_vs_variant": {
+          "changed_pixels": 458,
+          "changed_16x16_patches": 28
+        },
+        "source_sha256": "ee0a979a065a7260d5fa953e04dde9d7a98b0082fb3e222fb7594983bc61a0b2",
+        "channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "06ff6b4911ec6eb9079a6c022bf7f272588f51895162980b5382e8ef627bb888",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "outside_fit_viewport": 0,
+        "render_config": {
+          "outside_fit_viewport_values": 0,
+          "outside_fit_viewport_by_channel": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "clipping": "values outside viewport are clamped to subplot boundary and counted",
+          "viewport": [
+            -0.5,
+            1.5
+          ],
+          "alpha": 0.55,
+          "palette": [
+            "#1565c0",
+            "#c62828",
+            "#2e7d32",
+            "#6a1b9a",
+            "#ef6c00",
+            "#00838f",
+            "#4e342e",
+            "#ad1457"
+          ],
+          "color_indices": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "antialias": 1,
+          "line_width_px": 1,
+          "group_order": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "similarity_groups": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "random_groups": [
+            [
+              1,
+              0
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "representative_channels": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+          "fit_channel_sha256": [
+            "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+            "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+            "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+            "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+            "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+            "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+            "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+            "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+          ],
+          "scaler_sha256": "827b43abb7b73e6a72d734597c0cf17b74a0309a879415b909efa85aa9028e4d"
+        }
+      }
+    },
+    "dissimilar_misgroup_spike": {
+      "SEP_C": {
+        "normal_vs_variant": {
+          "changed_pixels": 31,
+          "changed_16x16_patches": 3
+        },
+        "source_sha256": "a56e326f0c97e2e98e38c73adbbf1f0bf2229f8771d79e9efa519627afbaec3d",
+        "channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "a7722598cbef89fe8015985b90a459700610ac5fb50d2e9c4dca450d438b6ce4",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "outside_fit_viewport": 4,
+        "render_config": {
+          "outside_fit_viewport_values": 4,
+          "outside_fit_viewport_by_channel": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clipping": "values outside viewport are clamped to subplot boundary and counted",
+          "viewport": [
+            -0.5,
+            1.5
+          ],
+          "alpha": 0.55,
+          "palette": [
+            "#1565c0",
+            "#c62828",
+            "#2e7d32",
+            "#6a1b9a",
+            "#ef6c00",
+            "#00838f",
+            "#4e342e",
+            "#ad1457"
+          ],
+          "color_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "antialias": 1,
+          "line_width_px": 1,
+          "group_order": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ]
+          ],
+          "similarity_groups": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "random_groups": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "representative_channels": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+          "fit_channel_sha256": [
+            "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+            "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+            "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+            "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+            "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+            "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+            "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+            "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+          ],
+          "scaler_sha256": "3e2a366eb04d107b4db4d41e5ab9b089428bfa80e99d5fea6bf22503a90b9347"
+        }
+      },
+      "OVERLAY_SIM_G": {
+        "normal_vs_variant": {
+          "changed_pixels": 56,
+          "changed_16x16_patches": 5
+        },
+        "source_sha256": "a56e326f0c97e2e98e38c73adbbf1f0bf2229f8771d79e9efa519627afbaec3d",
+        "channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "a7722598cbef89fe8015985b90a459700610ac5fb50d2e9c4dca450d438b6ce4",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "outside_fit_viewport": 4,
+        "render_config": {
+          "outside_fit_viewport_values": 4,
+          "outside_fit_viewport_by_channel": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clipping": "values outside viewport are clamped to subplot boundary and counted",
+          "viewport": [
+            -0.5,
+            1.5
+          ],
+          "alpha": 0.55,
+          "palette": [
+            "#1565c0",
+            "#c62828",
+            "#2e7d32",
+            "#6a1b9a",
+            "#ef6c00",
+            "#00838f",
+            "#4e342e",
+            "#ad1457"
+          ],
+          "color_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "antialias": 1,
+          "line_width_px": 1,
+          "group_order": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "similarity_groups": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "random_groups": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "representative_channels": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+          "fit_channel_sha256": [
+            "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+            "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+            "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+            "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+            "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+            "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+            "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+            "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+          ],
+          "scaler_sha256": "3e2a366eb04d107b4db4d41e5ab9b089428bfa80e99d5fea6bf22503a90b9347"
+        }
+      },
+      "OVERLAY_RANDOM_G": {
+        "normal_vs_variant": {
+          "changed_pixels": 56,
+          "changed_16x16_patches": 5
+        },
+        "source_sha256": "a56e326f0c97e2e98e38c73adbbf1f0bf2229f8771d79e9efa519627afbaec3d",
+        "channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "a7722598cbef89fe8015985b90a459700610ac5fb50d2e9c4dca450d438b6ce4",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "outside_fit_viewport": 4,
+        "render_config": {
+          "outside_fit_viewport_values": 4,
+          "outside_fit_viewport_by_channel": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clipping": "values outside viewport are clamped to subplot boundary and counted",
+          "viewport": [
+            -0.5,
+            1.5
+          ],
+          "alpha": 0.55,
+          "palette": [
+            "#1565c0",
+            "#c62828",
+            "#2e7d32",
+            "#6a1b9a",
+            "#ef6c00",
+            "#00838f",
+            "#4e342e",
+            "#ad1457"
+          ],
+          "color_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "antialias": 1,
+          "line_width_px": 1,
+          "group_order": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "similarity_groups": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "random_groups": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "representative_channels": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+          "fit_channel_sha256": [
+            "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+            "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+            "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+            "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+            "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+            "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+            "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+            "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+          ],
+          "scaler_sha256": "3e2a366eb04d107b4db4d41e5ab9b089428bfa80e99d5fea6bf22503a90b9347"
+        }
+      },
+      "REP_G": {
+        "normal_vs_variant": {
+          "changed_pixels": 56,
+          "changed_16x16_patches": 5
+        },
+        "source_sha256": "a56e326f0c97e2e98e38c73adbbf1f0bf2229f8771d79e9efa519627afbaec3d",
+        "channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "a7722598cbef89fe8015985b90a459700610ac5fb50d2e9c4dca450d438b6ce4",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "outside_fit_viewport": 4,
+        "render_config": {
+          "outside_fit_viewport_values": 4,
+          "outside_fit_viewport_by_channel": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "clipping": "values outside viewport are clamped to subplot boundary and counted",
+          "viewport": [
+            -0.5,
+            1.5
+          ],
+          "alpha": 0.55,
+          "palette": [
+            "#1565c0",
+            "#c62828",
+            "#2e7d32",
+            "#6a1b9a",
+            "#ef6c00",
+            "#00838f",
+            "#4e342e",
+            "#ad1457"
+          ],
+          "color_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "antialias": 1,
+          "line_width_px": 1,
+          "group_order": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "similarity_groups": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "random_groups": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "representative_channels": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+          "fit_channel_sha256": [
+            "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+            "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+            "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+            "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+            "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+            "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+            "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+            "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+          ],
+          "scaler_sha256": "3e2a366eb04d107b4db4d41e5ab9b089428bfa80e99d5fea6bf22503a90b9347"
+        }
+      },
+      "MEAN_G": {
+        "normal_vs_variant": {
+          "changed_pixels": 39,
+          "changed_16x16_patches": 3
+        },
+        "source_sha256": "a56e326f0c97e2e98e38c73adbbf1f0bf2229f8771d79e9efa519627afbaec3d",
+        "channel_sha256": [
+          "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+          "a7722598cbef89fe8015985b90a459700610ac5fb50d2e9c4dca450d438b6ce4",
+          "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+          "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+          "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+          "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+          "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+          "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+        ],
+        "outside_fit_viewport": 0,
+        "render_config": {
+          "outside_fit_viewport_values": 0,
+          "outside_fit_viewport_by_channel": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "clipping": "values outside viewport are clamped to subplot boundary and counted",
+          "viewport": [
+            -0.5,
+            1.5
+          ],
+          "alpha": 0.55,
+          "palette": [
+            "#1565c0",
+            "#c62828",
+            "#2e7d32",
+            "#6a1b9a",
+            "#ef6c00",
+            "#00838f",
+            "#4e342e",
+            "#ad1457"
+          ],
+          "color_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "antialias": 1,
+          "line_width_px": 1,
+          "group_order": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "similarity_groups": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "random_groups": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "representative_channels": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fit_source_sha256": "128af8fa8cffb7450050d8ba2e5f637f0cf6d9eed8ae86f8d83739273d34564c",
+          "fit_channel_sha256": [
+            "f21bfc0e9153b461b34753c22f8c9ce3bd029de653834e0aaeedca5add33cd67",
+            "fb35fbbaea3ff7c8f3c498c99b2edceb127eaeee679909aac3537c8fc0986c8f",
+            "74a63174fc409c799a29b5fe4e2b5474a36c431f3154b9ed3d505b0d52a1f0b0",
+            "fafb896131bdbd6a337e0aea1074b3381bc06d165bdc30526f07f9991ec00585",
+            "e582ea2f8928a07419ee30f57103af5667a6cf92660a5fded9bd5a9b529b9102",
+            "308408141c3a2f388939ab760b67846622511415086e3b0879b4bc658bdaffd2",
+            "90f8f511f580893246aaecf06abe3458df4875caa7b9cf43464260a489d7cd1d",
+            "ad2b56c34ba429e1c6979c7bfaee347e6b42209e3ae98bd2be6f4396bd65d7e0"
+          ],
+          "scaler_sha256": "827b43abb7b73e6a72d734597c0cf17b74a0309a879415b909efa85aa9028e4d"
+        }
+      }
+    }
+  },
+  "misgroup_layout_normal_vs_similarity_layout_normal": {
+    "SEP_C": {
+      "changed_pixels": 0,
+      "changed_16x16_patches": 0
+    },
+    "OVERLAY_SIM_G": {
+      "changed_pixels": 2245,
+      "changed_16x16_patches": 143
+    },
+    "OVERLAY_RANDOM_G": {
+      "changed_pixels": 1755,
+      "changed_16x16_patches": 126
+    },
+    "REP_G": {
+      "changed_pixels": 1358,
+      "changed_16x16_patches": 99
+    },
+    "MEAN_G": {
+      "changed_pixels": 1940,
+      "changed_16x16_patches": 120
+    }
+  },
+  "exact_overlap_same_color_opaque": {
+    "single_vs_overlay": {
+      "changed_pixels": 0,
+      "changed_16x16_patches": 0
+    }
+  },
+  "nuisance_controls": {
+    "color": {
+      "changed_pixels": 891,
+      "changed_16x16_patches": 66
+    },
+    "alpha": {
+      "changed_pixels": 891,
+      "changed_16x16_patches": 66
+    },
+    "antialias": {
+      "changed_pixels": 4396,
+      "changed_16x16_patches": 81
+    }
+  }
+}
