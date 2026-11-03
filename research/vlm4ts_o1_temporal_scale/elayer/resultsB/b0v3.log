@@ -1,0 +1,1 @@
+AUDIT {"smd_prefiltered": 784, "n_read_series_hashed": 1971, "n_candidates": 806, "n_eligible": 46, "n_eligible_with_anomaly": 44, "eligible_windows": 17314, "by_status": {"NOT_SELECTED_QUOTA": 720, "ELIGIBLE": 46, "DUP_READ": 39, "NO_VARIATION": 1}, "groups": {"ELB_NABKC": 2, "ELB_NABNO": 2, "ELB_TSBStock": 2, "ELB_SMD": 40}, "rule_insufficient": false}

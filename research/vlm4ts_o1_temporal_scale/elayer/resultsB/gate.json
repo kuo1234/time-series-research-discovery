@@ -1,0 +1,13 @@
+{
+ "pass": true,
+ "gate": {
+  "A3Benchmark-TS2": {
+   "A0_vs_FIXED": 5.647365018679462e-08,
+   "PONLY_vs_PONLY": 1.5273690223693848e-07
+  },
+  "A3Benchmark-TS4": {
+   "A0_vs_FIXED": 8.579968451688513e-08,
+   "PONLY_vs_PONLY": 1.2665987014770508e-07
+  }
+ }
+}
