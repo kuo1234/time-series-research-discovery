@@ -1,0 +1,120 @@
+{
+ "series": {
+  "P30_s0": {
+   "sec": 0.74,
+   "peak_vram_bytes": 1530114048
+  },
+  "P30_s1": {
+   "sec": 0.62,
+   "peak_vram_bytes": 1859002368
+  },
+  "P30_s2": {
+   "sec": 0.62,
+   "peak_vram_bytes": 1859002368
+  },
+  "P30_s3": {
+   "sec": 0.62,
+   "peak_vram_bytes": 1859002368
+  },
+  "P60_s0": {
+   "sec": 0.62,
+   "peak_vram_bytes": 1859002368
+  },
+  "P60_s1": {
+   "sec": 0.62,
+   "peak_vram_bytes": 1859002368
+  },
+  "P60_s2": {
+   "sec": 0.63,
+   "peak_vram_bytes": 1859002368
+  },
+  "P60_s3": {
+   "sec": 0.63,
+   "peak_vram_bytes": 1859002368
+  },
+  "P40_s0": {
+   "sec": 0.62,
+   "peak_vram_bytes": 1859002368
+  },
+  "P40_s1": {
+   "sec": 0.62,
+   "peak_vram_bytes": 1859002368
+  },
+  "P40_s2": {
+   "sec": 0.62,
+   "peak_vram_bytes": 1859002368
+  },
+  "P40_s3": {
+   "sec": 0.62,
+   "peak_vram_bytes": 1859002368
+  },
+  "P120_s0": {
+   "sec": 0.62,
+   "peak_vram_bytes": 1859002368
+  },
+  "P120_s1": {
+   "sec": 0.62,
+   "peak_vram_bytes": 1859002368
+  },
+  "P120_s2": {
+   "sec": 0.64,
+   "peak_vram_bytes": 1859002368
+  },
+  "P120_s3": {
+   "sec": 0.63,
+   "peak_vram_bytes": 1859002368
+  },
+  "P80_s0": {
+   "sec": 0.63,
+   "peak_vram_bytes": 1859002368
+  },
+  "P80_s1": {
+   "sec": 0.63,
+   "peak_vram_bytes": 1859002368
+  },
+  "P80_s2": {
+   "sec": 0.62,
+   "peak_vram_bytes": 1859002368
+  },
+  "P80_s3": {
+   "sec": 0.63,
+   "peak_vram_bytes": 1859002368
+  },
+  "P100_s0": {
+   "sec": 0.62,
+   "peak_vram_bytes": 1859002368
+  },
+  "P100_s1": {
+   "sec": 0.62,
+   "peak_vram_bytes": 1859002368
+  },
+  "P100_s2": {
+   "sec": 0.63,
+   "peak_vram_bytes": 1859002368
+  },
+  "P100_s3": {
+   "sec": 0.62,
+   "peak_vram_bytes": 1859002368
+  },
+  "AR_s0": {
+   "sec": 0.63,
+   "peak_vram_bytes": 1859002368
+  },
+  "AR_s1": {
+   "sec": 0.63,
+   "peak_vram_bytes": 1859002368
+  },
+  "AR_s2": {
+   "sec": 0.62,
+   "peak_vram_bytes": 1859002368
+  },
+  "AR_s3": {
+   "sec": 0.63,
+   "peak_vram_bytes": 1859002368
+  }
+ },
+ "c0_max_admissible": 0.0,
+ "forwards": 2878,
+ "wall_s": 20.3,
+ "gate_c0_pass": true
+}
