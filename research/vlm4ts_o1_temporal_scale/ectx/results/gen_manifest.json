@@ -1,0 +1,291 @@
+{
+ "design": "E_CTX_PREREG v1 @ 48be20b",
+ "series": [
+  {
+   "name": "P30_s0",
+   "bg": "P30",
+   "seed": 0,
+   "P": 30,
+   "sd": 0.7823329112449973,
+   "fg_base": 117,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "P30_s1",
+   "bg": "P30",
+   "seed": 1,
+   "P": 30,
+   "sd": 0.7708246748486834,
+   "fg_base": 110,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "P30_s2",
+   "bg": "P30",
+   "seed": 2,
+   "P": 30,
+   "sd": 0.7756578900147794,
+   "fg_base": 113,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "P30_s3",
+   "bg": "P30",
+   "seed": 3,
+   "P": 30,
+   "sd": 0.7944977424426704,
+   "fg_base": 116,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "P60_s0",
+   "bg": "P60",
+   "seed": 0,
+   "P": 60,
+   "sd": 0.7861714892464039,
+   "fg_base": 104,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "P60_s1",
+   "bg": "P60",
+   "seed": 1,
+   "P": 60,
+   "sd": 0.7997596529379338,
+   "fg_base": 103,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "P60_s2",
+   "bg": "P60",
+   "seed": 2,
+   "P": 60,
+   "sd": 0.7531663540443814,
+   "fg_base": 101,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "P60_s3",
+   "bg": "P60",
+   "seed": 3,
+   "P": 60,
+   "sd": 0.7403146760489105,
+   "fg_base": 103,
+   "n_valid_cf": 74
+  },
+  {
+   "name": "P40_s0",
+   "bg": "P40",
+   "seed": 0,
+   "P": 40,
+   "sd": 0.7788519318310579,
+   "fg_base": 107,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "P40_s1",
+   "bg": "P40",
+   "seed": 1,
+   "P": 40,
+   "sd": 0.7799912187601596,
+   "fg_base": 112,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "P40_s2",
+   "bg": "P40",
+   "seed": 2,
+   "P": 40,
+   "sd": 0.7696787176432871,
+   "fg_base": 108,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "P40_s3",
+   "bg": "P40",
+   "seed": 3,
+   "P": 40,
+   "sd": 0.7722648889767776,
+   "fg_base": 109,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "P120_s0",
+   "bg": "P120",
+   "seed": 0,
+   "P": 120,
+   "sd": 0.7987562935446085,
+   "fg_base": 92,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "P120_s1",
+   "bg": "P120",
+   "seed": 1,
+   "P": 120,
+   "sd": 0.7423246302264885,
+   "fg_base": 93,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "P120_s2",
+   "bg": "P120",
+   "seed": 2,
+   "P": 120,
+   "sd": 0.7721299254717918,
+   "fg_base": 97,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "P120_s3",
+   "bg": "P120",
+   "seed": 3,
+   "P": 120,
+   "sd": 0.7968421104692125,
+   "fg_base": 97,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "P80_s0",
+   "bg": "P80",
+   "seed": 0,
+   "P": 80,
+   "sd": 0.7634304120303175,
+   "fg_base": 93,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "P80_s1",
+   "bg": "P80",
+   "seed": 1,
+   "P": 80,
+   "sd": 0.7525733046551562,
+   "fg_base": 98,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "P80_s2",
+   "bg": "P80",
+   "seed": 2,
+   "P": 80,
+   "sd": 0.8124507504370804,
+   "fg_base": 96,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "P80_s3",
+   "bg": "P80",
+   "seed": 3,
+   "P": 80,
+   "sd": 0.7782303414084624,
+   "fg_base": 99,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "P100_s0",
+   "bg": "P100",
+   "seed": 0,
+   "P": 100,
+   "sd": 0.770238929810169,
+   "fg_base": 94,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "P100_s1",
+   "bg": "P100",
+   "seed": 1,
+   "P": 100,
+   "sd": 0.738896381517889,
+   "fg_base": 94,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "P100_s2",
+   "bg": "P100",
+   "seed": 2,
+   "P": 100,
+   "sd": 0.7514104147074517,
+   "fg_base": 96,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "P100_s3",
+   "bg": "P100",
+   "seed": 3,
+   "P": 100,
+   "sd": 0.7648346416980228,
+   "fg_base": 95,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "AR_s0",
+   "bg": "AR",
+   "seed": 0,
+   "P": null,
+   "sd": 0.8996790069840118,
+   "fg_base": 92,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "AR_s1",
+   "bg": "AR",
+   "seed": 1,
+   "P": null,
+   "sd": 0.8545539853295893,
+   "fg_base": 91,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "AR_s2",
+   "bg": "AR",
+   "seed": 2,
+   "P": null,
+   "sd": 0.9368744365109707,
+   "fg_base": 92,
+   "n_valid_cf": 75
+  },
+  {
+   "name": "AR_s3",
+   "bg": "AR",
+   "seed": 3,
+   "P": null,
+   "sd": 0.8823202394829543,
+   "fg_base": 90,
+   "n_valid_cf": 75
+  }
+ ],
+ "u8_roundtrip_maxdiff": 0.0,
+ "sham_maxdiff": 0.0,
+ "clip_frac_max": 0.0,
+ "detrend_coef_maxdiff": 2.4424906541753444e-15,
+ "footprint_outcomes": {
+  "SPIKE": {
+   "VALID": 420
+  },
+  "LEVEL": {
+   "VALID": 420
+  },
+  "NOISE": {
+   "VALID": 420
+  },
+  "PHASE": {
+   "VALID": 420
+  },
+  "BENIGN": {
+   "VALID": 419,
+   "WIDE_FOOTPRINT": 1
+  }
+ },
+ "invalid_total": [
+  1,
+  2100
+ ],
+ "invalid_max_cell": 0.016666666666666666,
+ "fg_base_median": 97.5,
+ "gates": {
+  "G_REND_sham_bit_identical": true,
+  "u8_exact": true,
+  "detrend_equal": true
+ },
+ "stop_invalid_rule": false
+}
