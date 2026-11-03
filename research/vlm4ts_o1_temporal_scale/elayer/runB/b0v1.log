@@ -1,0 +1,1 @@
+AUDIT {"n_read_series_hashed": 1981, "n_candidates": 12, "n_eligible": 4, "n_eligible_with_anomaly": 2, "eligible_windows": 588, "by_status": {"DUP_READ": 7, "ELIGIBLE": 4, "NO_VARIATION": 1}, "groups": {"ELB_NABKC": 2, "ELB_NABNO": 2}, "rule_insufficient": true}

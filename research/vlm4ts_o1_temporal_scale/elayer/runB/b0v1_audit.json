@@ -1,0 +1,153 @@
+{
+ "nab_sha": "ea702d75cc2258d9d7dd35ca8e5e2539d71f3140",
+ "tsb_sha": "303dffbfc11612995b17b06633f8c9d0ea0e38e5",
+ "n_read_series_hashed": 1981,
+ "n_candidates": 12,
+ "n_eligible": 4,
+ "n_eligible_with_anomaly": 2,
+ "eligible_windows": 588,
+ "by_status": {
+  "DUP_READ": 7,
+  "ELIGIBLE": 4,
+  "NO_VARIATION": 1
+ },
+ "groups": {
+  "ELB_NABKC": 2,
+  "ELB_NABNO": 2
+ },
+ "rule_insufficient": true,
+ "candidates": [
+  {
+   "source": "NABKC",
+   "orig": "ambient_temperature_system_failure",
+   "name": "ELB_NABKC_ambient_temperature_system_failure",
+   "T": 7267,
+   "windows": 118,
+   "exact_frac": 0.9954545454545455,
+   "affine_frac": 0.999862258953168,
+   "status": "DUP_READ",
+   "has_labelled_anomaly": true
+  },
+  {
+   "source": "NABKC",
+   "orig": "cpu_utilization_asg_misconfiguration",
+   "name": "ELB_NABKC_cpu_utilization_asg_misconfiguration",
+   "T": 18050,
+   "windows": 297,
+   "exact_frac": 0.9999445768442055,
+   "affine_frac": 0.9999445768442055,
+   "status": "DUP_READ",
+   "has_labelled_anomaly": true
+  },
+  {
+   "source": "NABKC",
+   "orig": "ec2_request_latency_system_failure",
+   "name": "ELB_NABKC_ec2_request_latency_system_failure",
+   "T": 4032,
+   "windows": 64,
+   "exact_frac": 0.999751552795031,
+   "affine_frac": 0.999751552795031,
+   "status": "DUP_READ",
+   "has_labelled_anomaly": true
+  },
+  {
+   "source": "NABKC",
+   "orig": "machine_temperature_system_failure",
+   "name": "ELB_NABKC_machine_temperature_system_failure",
+   "T": 22695,
+   "windows": 375,
+   "exact_frac": 0.0,
+   "affine_frac": 0.0,
+   "status": "ELIGIBLE",
+   "has_labelled_anomaly": true
+  },
+  {
+   "source": "NABKC",
+   "orig": "nyc_taxi",
+   "name": "ELB_NABKC_nyc_taxi",
+   "T": 10320,
+   "windows": 169,
+   "exact_frac": 0.9999030350043634,
+   "affine_frac": 0.9999030350043634,
+   "status": "DUP_READ",
+   "has_labelled_anomaly": true
+  },
+  {
+   "source": "NABKC",
+   "orig": "rogue_agent_key_hold",
+   "name": "ELB_NABKC_rogue_agent_key_hold",
+   "T": 1882,
+   "windows": 28,
+   "exact_frac": 0.9991423670668954,
+   "affine_frac": 0.9990900818926297,
+   "status": "DUP_READ",
+   "has_labelled_anomaly": true
+  },
+  {
+   "source": "NABKC",
+   "orig": "rogue_agent_key_updown",
+   "name": "ELB_NABKC_rogue_agent_key_updown",
+   "T": 5315,
+   "windows": 85,
+   "exact_frac": 0.0,
+   "affine_frac": 0.04491017964071856,
+   "status": "ELIGIBLE",
+   "has_labelled_anomaly": true
+  },
+  {
+   "source": "NABNO",
+   "orig": "art_daily_no_noise",
+   "name": "ELB_NABNO_art_daily_no_noise",
+   "T": 4032,
+   "windows": 64,
+   "exact_frac": 0.0,
+   "affine_frac": 1.0,
+   "status": "DUP_READ",
+   "has_labelled_anomaly": false
+  },
+  {
+   "source": "NABNO",
+   "orig": "art_daily_perfect_square_wave",
+   "name": "ELB_NABNO_art_daily_perfect_square_wave",
+   "T": 4032,
+   "windows": 64,
+   "exact_frac": 0.0,
+   "affine_frac": 1.0,
+   "status": "DUP_READ",
+   "has_labelled_anomaly": false
+  },
+  {
+   "source": "NABNO",
+   "orig": "art_daily_small_noise",
+   "name": "ELB_NABNO_art_daily_small_noise",
+   "T": 4032,
+   "windows": 64,
+   "exact_frac": 0.0,
+   "affine_frac": 0.0,
+   "status": "ELIGIBLE",
+   "has_labelled_anomaly": false
+  },
+  {
+   "source": "NABNO",
+   "orig": "art_flatline",
+   "name": "ELB_NABNO_art_flatline",
+   "T": 4032,
+   "windows": 64,
+   "exact_frac": 1.0,
+   "affine_frac": 1.0,
+   "status": "NO_VARIATION",
+   "has_labelled_anomaly": false
+  },
+  {
+   "source": "NABNO",
+   "orig": "art_noisy",
+   "name": "ELB_NABNO_art_noisy",
+   "T": 4032,
+   "windows": 64,
+   "exact_frac": 0.0,
+   "affine_frac": 0.0,
+   "status": "ELIGIBLE",
+   "has_labelled_anomaly": false
+  }
+ ]
+}
