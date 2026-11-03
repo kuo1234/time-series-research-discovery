@@ -1,0 +1,265 @@
+{
+ "version": "B0v2",
+ "nab_sha": "ea702d75cc2258d9d7dd35ca8e5e2539d71f3140",
+ "tsb_sha": "303dffbfc11612995b17b06633f8c9d0ea0e38e5",
+ "n_read_series_hashed": 1971,
+ "n_candidates": 22,
+ "n_eligible": 6,
+ "n_eligible_with_anomaly": 4,
+ "eligible_windows": 914,
+ "by_status": {
+  "DUP_READ": 15,
+  "ELIGIBLE": 6,
+  "NO_VARIATION": 1
+ },
+ "groups": {
+  "ELB_NABKC": 2,
+  "ELB_NABNO": 2,
+  "ELB_TSBStock": 2
+ },
+ "rule_insufficient": true,
+ "candidates": [
+  {
+   "source": "NABKC",
+   "orig": "ambient_temperature_system_failure",
+   "name": "ELB_NABKC_ambient_temperature_system_failure",
+   "T": 7267,
+   "windows": 118,
+   "exact_frac": 0.9954545454545455,
+   "affine_frac": 0.999862258953168,
+   "status": "DUP_READ",
+   "has_labelled_anomaly": true
+  },
+  {
+   "source": "NABKC",
+   "orig": "cpu_utilization_asg_misconfiguration",
+   "name": "ELB_NABKC_cpu_utilization_asg_misconfiguration",
+   "T": 18050,
+   "windows": 297,
+   "exact_frac": 0.9999445768442055,
+   "affine_frac": 0.9999445768442055,
+   "status": "DUP_READ",
+   "has_labelled_anomaly": true
+  },
+  {
+   "source": "NABKC",
+   "orig": "ec2_request_latency_system_failure",
+   "name": "ELB_NABKC_ec2_request_latency_system_failure",
+   "T": 4032,
+   "windows": 64,
+   "exact_frac": 0.999751552795031,
+   "affine_frac": 0.999751552795031,
+   "status": "DUP_READ",
+   "has_labelled_anomaly": true
+  },
+  {
+   "source": "NABKC",
+   "orig": "machine_temperature_system_failure",
+   "name": "ELB_NABKC_machine_temperature_system_failure",
+   "T": 22695,
+   "windows": 375,
+   "exact_frac": 0.0,
+   "affine_frac": 0.0,
+   "status": "ELIGIBLE",
+   "has_labelled_anomaly": true
+  },
+  {
+   "source": "NABKC",
+   "orig": "nyc_taxi",
+   "name": "ELB_NABKC_nyc_taxi",
+   "T": 10320,
+   "windows": 169,
+   "exact_frac": 0.9999030350043634,
+   "affine_frac": 0.9999030350043634,
+   "status": "DUP_READ",
+   "has_labelled_anomaly": true
+  },
+  {
+   "source": "NABKC",
+   "orig": "rogue_agent_key_hold",
+   "name": "ELB_NABKC_rogue_agent_key_hold",
+   "T": 1882,
+   "windows": 28,
+   "exact_frac": 0.9991423670668954,
+   "affine_frac": 0.9990900818926297,
+   "status": "DUP_READ",
+   "has_labelled_anomaly": true
+  },
+  {
+   "source": "NABKC",
+   "orig": "rogue_agent_key_updown",
+   "name": "ELB_NABKC_rogue_agent_key_updown",
+   "T": 5315,
+   "windows": 85,
+   "exact_frac": 0.0,
+   "affine_frac": 0.04491017964071856,
+   "status": "ELIGIBLE",
+   "has_labelled_anomaly": true
+  },
+  {
+   "source": "NABNO",
+   "orig": "art_daily_no_noise",
+   "name": "ELB_NABNO_art_daily_no_noise",
+   "T": 4032,
+   "windows": 64,
+   "exact_frac": 0.0,
+   "affine_frac": 1.0,
+   "status": "DUP_READ",
+   "has_labelled_anomaly": false
+  },
+  {
+   "source": "NABNO",
+   "orig": "art_daily_perfect_square_wave",
+   "name": "ELB_NABNO_art_daily_perfect_square_wave",
+   "T": 4032,
+   "windows": 64,
+   "exact_frac": 0.0,
+   "affine_frac": 1.0,
+   "status": "DUP_READ",
+   "has_labelled_anomaly": false
+  },
+  {
+   "source": "NABNO",
+   "orig": "art_daily_small_noise",
+   "name": "ELB_NABNO_art_daily_small_noise",
+   "T": 4032,
+   "windows": 64,
+   "exact_frac": 0.0,
+   "affine_frac": 0.0,
+   "status": "ELIGIBLE",
+   "has_labelled_anomaly": false
+  },
+  {
+   "source": "NABNO",
+   "orig": "art_flatline",
+   "name": "ELB_NABNO_art_flatline",
+   "T": 4032,
+   "windows": 64,
+   "exact_frac": 1.0,
+   "affine_frac": 1.0,
+   "status": "NO_VARIATION",
+   "has_labelled_anomaly": false
+  },
+  {
+   "source": "NABNO",
+   "orig": "art_noisy",
+   "name": "ELB_NABNO_art_noisy",
+   "T": 4032,
+   "windows": 64,
+   "exact_frac": 0.0,
+   "affine_frac": 0.0,
+   "status": "ELIGIBLE",
+   "has_labelled_anomaly": false
+  },
+  {
+   "source": "TSBStock",
+   "orig": "150_Stock_id_2_Finance_tr_500_1st_7",
+   "name": "ELB_TSBStock_150_Stock_id_2_Finance_tr_500_1st_7",
+   "T": 10000,
+   "windows": 163,
+   "exact_frac": 0.2721518987341772,
+   "affine_frac": 0.27930672268907564,
+   "status": "ELIGIBLE",
+   "has_labelled_anomaly": true
+  },
+  {
+   "source": "TSBStock",
+   "orig": "153_Stock_id_5_Finance_tr_500_1st_1",
+   "name": "ELB_TSBStock_153_Stock_id_5_Finance_tr_500_1st_1",
+   "T": 10000,
+   "windows": 163,
+   "exact_frac": 0.6657211892005462,
+   "affine_frac": 0.6699153903823498,
+   "status": "DUP_READ",
+   "has_labelled_anomaly": true
+  },
+  {
+   "source": "TSBStock",
+   "orig": "154_Stock_id_6_Finance_tr_500_1st_38",
+   "name": "ELB_TSBStock_154_Stock_id_6_Finance_tr_500_1st_38",
+   "T": 20000,
+   "windows": 330,
+   "exact_frac": 0.8167136631632914,
+   "affine_frac": 0.8230721068558906,
+   "status": "DUP_READ",
+   "has_labelled_anomaly": true
+  },
+  {
+   "source": "TSBStock",
+   "orig": "157_Stock_id_9_Finance_tr_500_1st_19",
+   "name": "ELB_TSBStock_157_Stock_id_9_Finance_tr_500_1st_19",
+   "T": 10000,
+   "windows": 163,
+   "exact_frac": 0.4267718148299877,
+   "affine_frac": 0.43133951137320975,
+   "status": "DUP_READ",
+   "has_labelled_anomaly": true
+  },
+  {
+   "source": "TSBStock",
+   "orig": "158_Stock_id_10_Finance_tr_500_1st_2",
+   "name": "ELB_TSBStock_158_Stock_id_10_Finance_tr_500_1st_2",
+   "T": 20000,
+   "windows": 330,
+   "exact_frac": 0.8108982589492065,
+   "affine_frac": 0.8140446209310831,
+   "status": "DUP_READ",
+   "has_labelled_anomaly": true
+  },
+  {
+   "source": "TSBStock",
+   "orig": "159_Stock_id_11_Finance_tr_500_1st_5",
+   "name": "ELB_TSBStock_159_Stock_id_11_Finance_tr_500_1st_5",
+   "T": 20000,
+   "windows": 330,
+   "exact_frac": 0.4430495089602106,
+   "affine_frac": 0.4519503272015252,
+   "status": "DUP_READ",
+   "has_labelled_anomaly": true
+  },
+  {
+   "source": "TSBStock",
+   "orig": "163_Stock_id_15_Finance_tr_500_1st_3",
+   "name": "ELB_TSBStock_163_Stock_id_15_Finance_tr_500_1st_3",
+   "T": 10000,
+   "windows": 163,
+   "exact_frac": 0.4423018059381696,
+   "affine_frac": 0.4463312368972746,
+   "status": "DUP_READ",
+   "has_labelled_anomaly": true
+  },
+  {
+   "source": "TSBStock",
+   "orig": "164_Stock_id_16_Finance_tr_500_1st_8",
+   "name": "ELB_TSBStock_164_Stock_id_16_Finance_tr_500_1st_8",
+   "T": 20000,
+   "windows": 330,
+   "exact_frac": 0.4435341121731654,
+   "affine_frac": 0.45031200041256253,
+   "status": "DUP_READ",
+   "has_labelled_anomaly": true
+  },
+  {
+   "source": "TSBStock",
+   "orig": "167_Stock_id_19_Finance_tr_500_1st_7",
+   "name": "ELB_TSBStock_167_Stock_id_19_Finance_tr_500_1st_7",
+   "T": 10000,
+   "windows": 163,
+   "exact_frac": 0.6663867310518581,
+   "affine_frac": 0.672967457845559,
+   "status": "DUP_READ",
+   "has_labelled_anomaly": true
+  },
+  {
+   "source": "TSBStock",
+   "orig": "168_Stock_id_20_Finance_tr_500_1st_1",
+   "name": "ELB_TSBStock_168_Stock_id_20_Finance_tr_500_1st_1",
+   "T": 10000,
+   "windows": 163,
+   "exact_frac": 0.27849913096820367,
+   "affine_frac": 0.2870662460567823,
+   "status": "ELIGIBLE",
+   "has_labelled_anomaly": true
+  }
+ ]
+}
