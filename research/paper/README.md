@@ -12,3 +12,8 @@ Docs only：0 GPU、0 encode、0 下載、0 標籤存取、0 調參。引用基�
 | `appendix/` | 三條證據線的逐列表（O1 54、MM_E 26、Stage2 23 列）、筆記、OEWK 跨 family 表、P3 arm 表、先例定位 |
 
 數字來源分級：正文只引用已提交統計量；`appendix/*.csv` 中 `provenance = RECOMPUTED` 的列是以已提交逐序列 CSV 唯讀重算的描述值，不是封存結果。先例定位以 web 檢索完成，部分項目標 `NOT_VERIFIED`。
+
+## 附錄的釐清事項
+- `appendix/prior_art_positioning.md` §1 第 12 列「我們的 A3（已讀 8 條）」指的是 Stage 2（i42／i44）使用的 8 條 A3 點異常序列；A3 全集為 100 條（全部已讀）。
+- `appendix/evidence_notes_O1.md` 開頭的事故揭露（誤寫 `tree_main.txt`）已在當時經核准移至垃圾桶；本 PR 不含該檔。
+- 子代理筆記中的 `RECOMPUTED` 數字未經 Reviewer 審查；D1–D5 正文只在明確標示時引用。
