@@ -1,3 +1,5 @@
+> **Historical intermediate (index note added 2026-11-03).** This file records the B0 v1/v2 `STAGE_B_DATA_INSUFFICIENT` pause. It was **superseded** by amendment A2 (`runB/E_LAYER_B_AMENDMENT_A2.md`) and the final result `resultsB/E_LAYER_B_RESULT.md` (`STAGE_B_HARM`). The text below is kept unchanged.
+
 # E-LAYER Stage B — status: `STAGE_B_DATA_INSUFFICIENT` (stopped by the pre-registered rule; no rendering, no scoring)
 
 | Audit | kuo job | Candidates | DUP_READ | NO_VARIATION | Eligible | Eligible with labelled anomaly | Rule (≥ 10) |
