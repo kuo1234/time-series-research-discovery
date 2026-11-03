@@ -1,0 +1,65 @@
+{
+ "footprint_cols": {
+  "SPIKE": {
+   "1": 210
+  },
+  "LEVEL": {
+   "1": 210
+  },
+  "NOISE": {
+   "1": 210
+  },
+  "PHASE": {
+   "1": 210
+  },
+  "BENIGN": {
+   "1": 210
+  }
+ },
+ "nonadjacent": {
+  "SPIKE": 0,
+  "LEVEL": 0,
+  "NOISE": 0,
+  "PHASE": 0,
+  "BENIGN": 0
+ },
+ "empty": {
+  "SPIKE": 0,
+  "LEVEL": 0,
+  "NOISE": 0,
+  "PHASE": 0,
+  "BENIGN": 0
+ },
+ "clip_frac": 0.0,
+ "determinism_maxdiff": 0.0,
+ "rel_offsets": {
+  "SPIKE": {
+   "0": 210
+  },
+  "LEVEL": {
+   "0": 210
+  },
+  "NOISE": {
+   "0": 210
+  },
+  "PHASE": {
+   "0": 210
+  },
+  "BENIGN": {
+   "0": 210
+  }
+ },
+ "changed_patches_median": {
+  "SPIKE": 6.0,
+  "LEVEL": 5.0,
+  "NOISE": 6.0,
+  "PHASE": 4.0,
+  "BENIGN": 3.0
+ },
+ "n_cf": 1050,
+ "fg_patches_median": 96.0,
+ "fg_patches_minmax": [
+  91,
+  117
+ ]
+}
