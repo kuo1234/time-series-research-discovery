@@ -1,0 +1,19 @@
+family,arm,macro_VUS,M0_macro,mean,ci95,ci975,n,n_clusters,better,worse,provenance
+UCR,AP_k3_ovl,0.4826,0.1924,0.2901,"[0.2262, 0.3557]","[0.2177, 0.365]",82,82,73,6,COMMITTED p3_summary.json families.<F>.primary@ba37afc
+UCR,AP_k1_ovl,0.5153,0.1924,0.3229,"[0.256, 0.3907]","[0.246, 0.3998]",82,82,73,6,COMMITTED p3_summary.json families.<F>.secondary@ba37afc
+UCR,AP_med_self,0.3159,0.1924,0.1235,"[0.0809, 0.17]","[0.0746, 0.1773]",82,82,62,15,COMMITTED p51_review/out/r3_matched_contrasts.csv@f6a7cb4 (A0 row)
+UCR,AP_med_ovl,0.3158,0.1924,0.1233,"[0.0808, 0.1698]","[0.0744, 0.1769]",82,82,62,15,RECOMPUTED from committed p3_per_series_arm.csv with p3_metrics.py::boot (not committed as a contrast)
+UCR,AP_k3_self,0.481,0.1924,0.2885,"[0.2231, 0.3551]","[0.2135, 0.3654]",82,82,71,10,RECOMPUTED from committed p3_per_series_arm.csv with p3_metrics.py::boot (not committed as a contrast)
+UCR,AP_k1_self,0.4367,0.1924,0.2442,"[0.1715, 0.3181]","[0.1619, 0.3289]",82,82,66,16,RECOMPUTED from committed p3_per_series_arm.csv with p3_metrics.py::boot (not committed as a contrast)
+UCR,MP,0.3951,0.1924,0.2026,"[0.108, 0.299]","[0.0943, 0.3123]",82,82,53,28,"COMMITTED as M0 - MP = -0.2026 [-0.299, -0.108] (p3_summary.json secondary; sign reversed here)"
+UCR,POLY,0.135,0.1924,-0.0574,"[-0.129, 0.0117]","[-0.1398, 0.0211]",82,82,37,45,RECOMPUTED from committed p3_per_series_arm.csv with p3_metrics.py::boot (not committed as a contrast)
+UCR,DIFF,0.0479,0.1924,-0.1445,"[-0.2019, -0.0925]","[-0.212, -0.0854]",82,82,20,62,RECOMPUTED from committed p3_per_series_arm.csv with p3_metrics.py::boot (not committed as a contrast)
+WSD,AP_k3_ovl,0.6464,0.6261,0.0203,"[-0.0258, 0.068]","[-0.0323, 0.0757]",79,79,36,39,COMMITTED p3_summary.json families.<F>.primary@ba37afc
+WSD,AP_k1_ovl,0.6007,0.6261,-0.0254,"[-0.0791, 0.0293]","[-0.0856, 0.0367]",79,79,32,43,COMMITTED p3_summary.json families.<F>.secondary@ba37afc
+WSD,AP_med_self,0.6625,0.6261,0.0363,"[0.0162, 0.0596]","[0.0139, 0.0634]",79,79,48,24,COMMITTED p51_review/out/r3_matched_contrasts.csv@f6a7cb4 (A0 row)
+WSD,AP_med_ovl,0.6618,0.6261,0.0357,"[0.0157, 0.0589]","[0.0133, 0.0626]",79,79,48,24,RECOMPUTED from committed p3_per_series_arm.csv with p3_metrics.py::boot (not committed as a contrast)
+WSD,AP_k3_self,0.6021,0.6261,-0.0241,"[-0.0699, 0.0233]","[-0.0767, 0.0303]",79,79,32,44,RECOMPUTED from committed p3_per_series_arm.csv with p3_metrics.py::boot (not committed as a contrast)
+WSD,AP_k1_self,0.5039,0.6261,-0.1222,"[-0.167, -0.0769]","[-0.1731, -0.0694]",79,79,21,57,RECOMPUTED from committed p3_per_series_arm.csv with p3_metrics.py::boot (not committed as a contrast)
+WSD,MP,0.0249,0.6261,-0.6012,"[-0.6632, -0.5379]","[-0.6704, -0.53]",79,79,2,77,RECOMPUTED from committed p3_per_series_arm.csv with p3_metrics.py::boot (not committed as a contrast)
+WSD,POLY,0.3851,0.6261,-0.241,"[-0.3336, -0.1498]","[-0.3473, -0.1361]",79,79,23,56,"COMMITTED as M0 - POLY = +0.241 [+0.1498, +0.3336] (p3_summary.json secondary; sign reversed here)"
+WSD,DIFF,0.1707,0.6261,-0.4555,"[-0.5142, -0.3954]","[-0.5214, -0.388]",79,79,3,76,RECOMPUTED from committed p3_per_series_arm.csv with p3_metrics.py::boot (not committed as a contrast)
