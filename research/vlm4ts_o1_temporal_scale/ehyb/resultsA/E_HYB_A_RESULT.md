@@ -38,3 +38,16 @@ A0 mean VUS by group: A3 0.440, A4 0.268, NABDEV 0.336, NABU 0.393, ELB_SMD 0.42
    On SMD, H_max (−0.076) loses less than NV_max (−0.098). On NABDEV the order reverses.
 4. Only the dataset-type router, which uses dataset identity, wins everywhere. Label-free regime identification is
    therefore the open problem. It is the model-selection question studied in MSAD-style prior work.
+
+
+---
+
+## 稽核附註（2026-11-04，agent 技術稽核；附加於原文之後，原文未改動）
+
+由 `resultsA/ehyb_A_per_series.csv` 獨立重算：6 個 group 的 n（100／100／11／33／40／4）、所有候選的 group-mean ΔVUS、admissible set 為空、H\* = G_10、κ 中位數與 router 選擇都與上文一致。
+
+1. **NABU n = 33 vs 預註冊 34：** 封存腳本略過無標註異常的序列（`ehyb_stageA.py` 第 55 行）。
+2. **CI 的估計量：** ELB_SMD 的 CI 以 machine cluster 重採樣 cluster 平均（cluster-equal），點估計為 channel 平均；預註冊寫 series-bootstrap。channel-weighted cluster 重採樣：G_10 −0.0541 [−0.083, −0.028]。結論不變。
+3. **H_max − NV_max：** 上文 +0.075／+0.034 是兩個四捨五入後組平均的差；逐序列配對平均為 +0.074／+0.035。
+4. **B1 的 label-read 敘述**限於 E-HYB 的動作；720 條在 E-LAYER B0 v3 已有 label-presence 預篩。
+5. 本附註不是 Reviewer 判定。合併紀錄見 `../README.md`。
