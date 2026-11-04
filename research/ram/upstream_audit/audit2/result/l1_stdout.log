@@ -1,0 +1,49 @@
+patches (291718, 896) (291718, 768) 3.1
+labels built 239.4
+COUNTS {"n_pos": 17729, "n_neg": 75448, "n_excl": 198541, "series_with_pos": 100, "fold_pos_neg": [[3709, 14981], [3447, 15116], [3443, 14920], [3474, 15874], [3656, 14557]]}
+fits done 475.2
+{
+ "null_invalid_reasons": {},
+ "l0_manifest_sha256": "65f074da775ed880273e84125ec50865225666032c0dab27587bf02f7b527568",
+ "auroc_clip": 0.9340154656099947,
+ "auroc_pix": 0.616759047529034,
+ "delta_F": 0.3172564180809607,
+ "ci_clip": [
+  0.9251944342016133,
+  0.9421228833530774
+ ],
+ "ci_pix": [
+  0.6095740475551297,
+  0.6237872616936185
+ ],
+ "ci_delta_F": [
+  0.3065253043961473,
+  0.32712541754902014
+ ],
+ "null_valid": 100,
+ "null_invalid": 0,
+ "null_clip_mean": 0.6154831911616876,
+ "null_clip_p99": 0.6251320362428576,
+ "null_pix_mean": 0.5027410098067611,
+ "null_pix_p99": 0.5182171056827642,
+ "null_delta_mean": 0.11274218135492653,
+ "null_delta_p1_p99": [
+  0.08792154639814069,
+  0.12944620094645456
+ ],
+ "clip_above_null_p99": true,
+ "pix_above_null_p99": true,
+ "desc_m0p_auroc": 0.7497694015824516,
+ "desc_m0p_ci": [
+  0.7319811298005636,
+  0.7673243567729281
+ ],
+ "ap_clip": 0.8513734165937585,
+ "ap_pix": 0.34382858630044216,
+ "dedup_auroc_clip": 0.9379621888791537,
+ "dedup_auroc_pix": 0.6760701421339563,
+ "label": "F_PIPELINE_SUSPECT",
+ "wall_s": 666.4
+}
+LABEL F_PIPELINE_SUSPECT
+L1_EXIT 0 WALL_S 668
