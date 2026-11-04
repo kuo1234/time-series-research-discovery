@@ -1,0 +1,19 @@
+PASS T1 explicit bilinear == torch F.interpolate (float64, 20 maps) max|d|=8.9e-16
+PASS T1b weights in [0,1], (1-w)+w = 1, indices in [0,14] 
+PASS T2 eligible_mask == support of torch bilinear impulse (225 patches x 2 dtypes) mismatch 0/450
+PASS T3 vectorised eligibility == per-pixel reference (40 maps x 3 thresholds) mismatch 0/120
+PASS T4 R_fg(all-true mask) == upstream aggregate (float32, bitwise) max|d|=0.0e+00
+PASS T5 stitch_vec == upstream stitch_anomaly_maps (n=25, bitwise; length 1680) max|d|=0.0e+00
+PASS T6 E=30: R_fg = mean of all 30 eligible rows 
+PASS T7 E=0: official readout and flag 
+PASS T8 FFT circular overlap == brute-force roll overlap (all 240 shifts) 
+PASS T9 placebo: E per column preserved, deterministic (SeedSequence), min overlap, s in 1..239 (30 windows) 
+PASS T9b placebo overlap rate reported median 0.000, share>0.5 0.00
+PASS T10 roughness(R_pl)/roughness(R_fg) <= 1.5 (median over 30 synthetic windows) median ratio 1.011
+PASS T11 each decision label reachable 
+PASS T11b exhaustive: a label for every grid point ['C_FG_READOUT_GAIN_NOT_SPECIFIC', 'C_FG_READOUT_GAIN_SPECIFIC', 'C_FG_READOUT_HARM', 'C_GAIN_SPECIFICITY_INCONCLUSIVE', 'C_INCONCLUSIVE', 'C_NO_MATERIAL_EFFECT']
+PASS T11c gate failure -> TECH_BLOCKED_MECHANISM 
+PASS T12 boot_index deterministic (seed 20261104) 
+
+RESULT ALL_PASS 16/16
+EXIT 0
