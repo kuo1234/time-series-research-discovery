@@ -1,4 +1,6 @@
-# CLIP 機制選題比較（F／M／R）— evidence-to-hypothesis 排序與最小實驗選擇
+# CLIP 機制選題比較（F／M／R）— evidence-to-hypothesis 排序與最小實驗選擇（v2）
+
+> **v2（Reviewer 6631245197 P0-1）：** 更正 NABU 數字（+0.0702，v1 誤寫為「+0.13 到 +0.21」）；刪除「0.46 資訊損失」與「A3 損失不在 memory／NAB memory 是主要因素」等因果用語；補上 UCR +0.0016、WSD +0.0443、MM-D／RXF 對照。§5 的階梯草案已由 `audit2/AUDIT_2_PROTOCOL_DRAFT.md`（d0）取代。
 
 > **DOCS-ONLY。** 依 Issue #60 Reviewer 6630924297（`CLIP_MECHANISM_TRIAGE_DOCS_GO / NEW_EXECUTION_NOT_AUTHORIZED`）。本文件沒有啟動任何 CPU／GPU 研究 job、沒有新 encode、沒有補跑 AUDIT-1 L1、沒有讀新標籤。表中數字都取自已提交的結果檔（各列註明來源）；唯一新算的是把已提交 CSV 依群組取平均（MM-D、E-LAYER A），沒有新的模型運算。
 > 所有 A3／NAB 證據都是**已讀資料**，只能用來生成假說。
@@ -15,9 +17,9 @@
 
 | 研究 | 結果（來源） | 對 F | 對 M | 對 R |
 |---|---|---|---|---|
-| E-LAYER A（A3 100，已讀） | VUS：A0 0.440、PONLY 0.495、B6 0.470、**DIFF 0.903**、Chronos 0.881（`elayer_A_per_series.csv` 平均） | 原始序列裡的資訊在 A3 遠多於 vision 管線保留的：**落差 0.46**，是全專案最大且尚未解釋的損失 | — | PONLY > A0：L／M pooling＋harmonic 在 A3 損失 0.055 |
-| MM-D（A3／NABDEV／NABU，已讀） | M0 → OEWK(AP_k3_ovl)：A3 0.440 → 0.455；NABDEV 0.336 → 0.542；NABU 0.393 → 0.464（`mmd_per_series_arm.csv`） | — | **A3 上記憶幾乎不是瓶頸**（+0.015），NAB 上是（+0.13 到 +0.21） | — |
-| MM-3／P3（UCR 82、WSD 79，已讀） | UCR OEWK−M0 +0.290；排除重疊只 +0.002；WSD overlap 排除 +0.044 | — | 增益主要來自 median → order statistic，**不是**去除重疊／自我匹配 | — |
+| E-LAYER A（A3 100，已讀） | VUS：A0 0.440、PONLY 0.495、B6 0.470、**DIFF 0.903**、Chronos 0.881（`elayer_A_per_series.csv` 平均） | DIFF 與 A0 是**不同方法**的性能落差（0.463），可作探索動機；**不是**同一管線可逐層相減的「資訊損失」，也不是 oracle 上界 | — | 固定同一 scorer、移除 L／M 路徑後 A3 VUS 改變 +0.055；這沒有定位資訊在哪裡丟失 |
+| MM-D（A3／NABDEV／NABU，已讀） | M0 → OEWK(AP_k3_ovl)：A3 0.4404 → 0.4550（+0.0146）；NABDEV 0.3360 → 0.5415（+0.2056）；NABU 0.3934 → 0.4635（**+0.0702**）；NAB 合併 +0.1040（n = 44）（`mmd_per_series_arm.csv`） | — | 在已測的 M0 → OEWK 對照中，A3 增量較小；各 group 對參考政策的敏感度不同；**根因未識別** | — |
+| MM-3／P3（UCR 82、WSD 79，已讀） | UCR OEWK−M0 +0.290；UCR 排除重疊 +0.0016；WSD 排除重疊 +0.0443 | — | UCR 的增益主要來自 median → order statistic；但 UCR 的 +0.0016 不能代表所有資料的污染證據（WSD +0.0443；MM-D 的 NAB 時間排除 +0.0142、RXF 對照 F3 +0.0120） | — |
 | MM-D D5、LFAS-1a | RX_k3 − AP_k3_self = +0.0133（但 RX 控制本身會移除部分重疊窗口，不是完全與時間無關）；k 選擇無增益；CLEAN 序列 S1′ 最高 | — | 「污染」解釋沒有直接支持 | — |
 | E-ENC（TSB-AD Z，已讀） | FIXED − PIX +0.140 [0.042, 0.282]；random ViT ≈ 像素 | CLIP 特徵在序列層級**有增益** | — | — |
 | E-LAYER B（SMD 44；Stage B 時為新資料，現已讀） | B6 − A0 −0.0501；A0 0.426 ≫ DIFF 0.165 | 較淺層不是通用改善；SMD 上 vision 很強 | — | — |
@@ -25,17 +27,17 @@
 | GX | 配對 vs 不配對 render 只是操作檢查；rank 反例弱 | — | — | — |
 | AUDIT-1（A3，L0 only） | 前景讀出與官方讀出平均差 9.95e−5；E 中位 208／240 | — | — | 「ink-patch 可及 row」這個 lever 在 A3 **不可辨識**；不排除 R 的其他部分 |
 
-**交叉後的重點：** A3 與 NAB 的損失位置不同。A3：記憶幾乎無關（+0.015），但 vision 管線比 |diff| 低 0.46 → 損失在 F、R，或 render。NAB：記憶占大宗（+0.13 到 +0.21）。所以單一「CLIP 是根因」的敘事目前不成立，也還無法排除。
+**交叉後的重點（v2，依 Reviewer 6631245197 P0-1 改寫）：** 在已測的 M0 → OEWK 對照中，A3 的增量（+0.0146）比 NABDEV（+0.2056）和 NABU（+0.0702）小；不同 group 對參考政策的敏感度不同，但**根因未識別**。A3 上 A0 與 DIFF 的 0.463 落差是兩個方法之間的性能差，不能拆成 F／R 各層可加總的損失。單一「CLIP 是根因」的敘事目前沒有證據，也無法排除。
 
 ## 3. 排序
 
 | 排名 | 假說 | 證據強度 | 現有快取可否辨識 | 新穎性 | 成本 |
 |---|---|---|---|---|---|
-| 1 | **F＋R 在 A3 的分段損失**（同一張圖的 patch → column → 時間點，加上 token 層級 oracle 分離度與 PIX 對照） | 高：落差 0.46 已觀測且未解釋 | **可以**：`mmd_tokens_w240` A3 100 條（sha 已驗）＋已重繪驗證的影像；0 encode | 中：rendered-TS ViT 管線的分段歸因未見先例（搜尋非窮盡）；方法元件都是既有的 | 低：CPU＋GPU 矩陣運算，與 MM-D 同量級 |
+| 1 | **F 與 R 在 A3 的分開檢查**（v2：F 用無記憶的 patch 分離度＋PIX 對照；M／R 用單一 operator 替換、共用最終時間點 VUS-PR） | 中：A3 上 A0 與 DIFF 的方法落差大、PONLY 對 fusion 敏感，但都沒有定位 | **可以**：`mmd_tokens_w240` A3 100 條（sha 已驗）＋已重繪驗證的影像；0 encode | 中：rendered-TS ViT 管線的分段歸因未見先例（搜尋非窮盡）；方法元件都是既有的 | 低：CPU＋GPU 矩陣運算，與 MM-D 同量級 |
 | 2 | **M 最近參考 ID**（NAB） | 中：NAB 記憶效應大，但 MM-3／D5／LFAS 都不支持「污染」 | 部分：NABDEV／NABU 有 token；UCR／WSD 沒有 token（需 82,297 次 encode） | **低**：twin-freak／k-th NN discord（MP 文獻）、MuSc、SoftPatch、CleanCon 直接相關 | 低（NAB）／高（UCR） |
 | 3 | **F 的 encoder 根因**（需 encoder-level 介入） | 未知：要先有 1 的結果 | **不行**：需新 encode（random ViT、層、CLIP normalization 對照）與合成注入 | 中低：locality operators 都是既有方法 | 中 |
 
-**理由：** 排名 1 鎖定全專案最大的未解釋損失，用現有快取、0 encode 就能把損失定位到「token 本身」或「token 之後的投影」。M 在 NAB 的作用是 MM-3 論文主線的解釋分析，但新穎性低、上游意義有限，可留在論文的分析章節。排名 3 只有在 1 指向 token 層級時才有意義。
+**理由：** 排名 1 針對 A3 上最大、而且尚未定位的方法落差，用現有快取、0 encode 檢查 token 本身是否可分，以及哪一個單一 operator 對最終分數敏感。它**不會**產生可加總的「損失分解」。M 在 NAB 的作用是 MM-3 論文主線的解釋分析，但新穎性低、上游意義有限，可留在論文的分析章節。排名 3 只有在 1 指向 token 層級時才有意義。
 
 ## 4. 快取與資料清單（什麼可以做 matched comparison）
 
@@ -52,7 +54,7 @@
 
 **乾淨的確認資料目前不存在。** 任何診斷結果要升級成方法主張，都需要新的外部資料（例如 KPI／AIOps-2018、TSB-AD-U 以外的 UCR）並由 owner 決定。
 
-## 5. 最小實驗選擇：AUDIT-2「分段損失階梯」（只是設計方向，未授權）
+## 5. 最小實驗選擇：AUDIT-2（v1 草案；已被 `audit2/AUDIT_2_PROTOCOL_DRAFT.md` d0 取代，以下保留作紀錄。**下方判讀規則已撤回**：S1 混合了特徵與記憶，各階單位不同，且一次換多個 operator，見 Reviewer 6631245197 P0-2～P0-4）
 
 **唯一問題：** 在 A3 上，A0 管線比 |diff| 少掉的排序資訊，是在 token 層級就不存在，還是在 token 之後的投影步驟才丟失？
 
@@ -95,7 +97,7 @@
 | `M_DIAGNOSTIC_AS_THESIS_ANALYSIS` | M 最近參考 ID 只在 NAB 作為 MM-3 論文的解釋分析，不列為上游研究 |
 | `UPSTREAM_LINE_ARCHIVE` | 不再做上游診斷，論文以 MM-3／OEWK 主線加限制章節收尾 |
 
-**我的建議：** 第一選項。理由是 A3 上 0.46 的落差是現有資料中最大、而且用 0 encode 就可能定位的損失。如果 Reviewer 認為 A3 已讀過度，第三選項也可以接受。不建議直接做 encoder 介入（排名 3），因為還沒有證據指向 token 層級。
+**我的建議：** 第一選項。理由是 A3 上的方法落差是現有資料中最大、而且用 0 encode 就能做出部分可辨識檢查的問題（不是可加總的損失）。如果 Reviewer 認為 A3 已讀過度，第三選項也可以接受。不建議直接做 encoder 介入（排名 3），因為還沒有證據指向 token 層級。
 
 ## 8. 附帶的 docs-only 更正
 
