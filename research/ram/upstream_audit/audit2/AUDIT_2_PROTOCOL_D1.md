@@ -1,5 +1,7 @@
 # AUDIT-2 協定草稿 d1 — A3 上 A0 token 與配對像素的事件可解碼性（F-only）
 
+> **研究授權更新（2026-11-04，後續工作適用）：** Owner 已取消人為 CPU/GPU、時間、encode 與實驗次數限制，允許使用既有授權資源自由探索；請參見 [研究資源與探索授權調整](../RESEARCH_RESOURCE_EXPLORATION_POLICY_2026-11-04.md)。以下 d1 原有的 `CPU only`、`0 encode`、`≤60 分鐘`、`RUN_NOT_AUTHORIZED` 與「最後一次修訂」描述均為**當時版本的歷史條件**，對新啟動的探索性研究不再作為限制。若要嚴格重現 d1，仍保留原有方法及停止規則；新探索請另記錄契約變更，勿冒充原封存實驗。
+
 > **狀態：DOCS-ONLY 草稿，未封存，未授權執行。** 依 Reviewer 決策 `F_ONLY_D1_REVISE_GO / SEAL_NOT_AUTHORIZED / RUN_NOT_AUTHORIZED`。這份決策是 owner 在對話中轉達的：Reviewer 自己在 Issue #60 的留言兩次被工具的安全檢查擋下，沒有發布成功。d0（`AUDIT_2_PROTOCOL_DRAFT.md`）保留不改。
 > 本輪沒有執行任何 job、encode、probe 訓練，也沒有讀新標籤。這是 AUDIT-2 的**最後一次**精簡修訂：若 Reviewer 判定 d1 仍無法形成可靠的可分性檢定，就 `AUDIT_2_DESIGN_STOP`，回到 MM-3／OEWK 論文主線。
 
