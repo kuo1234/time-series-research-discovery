@@ -17,6 +17,8 @@
 | （報告）E = 240 欄比例 | — | 0.260 | — |
 | （報告）mean\|s_fg − s_off\| | — | 9.95e-05 | — |
 
+`E_median` 的定義：先對每條序列的全部 window×column 的 E 取中位，再跨 A3 100 條取中位；**不是**事件 column 的統計（L1 未跑，無法識別事件 column）。
+
 A3 序列中位 E 分佈：最小 160、P25 192、中位 208、P75 208、P90 224、最大 240；中位 E ≤ 200 的序列 44/100。
 
 ## 3. 前置檢查（全部通過）
@@ -36,10 +38,17 @@ A3 序列中位 E 分佈：最小 160、P25 192、中位 208、P75 208、P90 224
 | NABU | 34 | 80 | 0.230 | 0.295 | 0.935 | 0.564 | 0.560 | 0.919 | 2.81e-03 |
 
 解讀（不判定）：
-- A3 的折線在每個 240 窗口內做 min-max 縮放，線條幾乎走遍整個高度，加上 16×16 patch 與雙線性暈區，使可及 row 佔約 85%；placebo 的最小重疊平移在 A3 仍有 0.84 的重疊，所以即使跑 L1，Δ_spec 也幾乎不可能有鑑別力。
+- ~~A3 的折線在每個 240 窗口內做 min-max 縮放……~~ **〔docs-only 更正，Reviewer 6630924297 §2〕** 原句錯誤。上游 CLI 路徑（`preprocess.py` `__main__`，`standardization=True`）對**整條序列**做 detrend＋min-max，繪圖時固定 `ylim(0, 1)`（`process_dataset` L179–183），markersize 0.1（L302），因此窗口內**沒有**重新縮放；同一窗口內的線可能跨越多個高度。E 偏高的另一個已知來源是遮罩構造本身：`eligible_mask` 對雙線性來源 patch 取 OR，ink 經 16×16 patch 與雙線性支援擴張。兩者各貢獻多少**未驗證**，不作因果陳述。A3 placebo 的最小重疊平移仍有 0.84 重疊，所以即使跑 L1，Δ_spec 也很難有鑑別力（描述，不是結論）。
 - NABDEV／NABU 的 E 低很多（中位 96／80），s_fg 與 s_off 的差距大約是 A3 的 25 倍；但協定把 NAB 定為描述性，閘門只看 A3，不能事後改成以 NAB 為主要母體。
 
-## 5. 不可做的事
+## 5. 範圍限定（Reviewer 6630924297 採納）
+
+- `TECH_BLOCKED_MECHANISM` 指的是「ink-patch 可及 row 讀出」這個特定反事實在 A3 上**可辨識性／處理強度不足**；不是 CLIP、row aggregation 或所有前景遮罩的技術失效，也不是統計陰性。
+- 整體 score 平均差小，不代表 VUS-PR 差一定小（排名可能敏感）；診斷止於 L0。
+- 可寫成：image support dilation makes the current foreground-readout counterfactual poorly identifiable on A3。
+- Reviewer final gate：`AUDIT_1_ARCHIVE_WITH_SCOPE / NO_RERUN`。
+
+## 5b. 不可做的事
 
 - 不放寬門檻（208 vs 200 很接近，但門檻是事前封存的）、不改母體、不重跑；`audit1_l0.claim` 已存在。
 - 不把本結果寫成「讀出不是瓶頸」或「前景讀出無效」。
