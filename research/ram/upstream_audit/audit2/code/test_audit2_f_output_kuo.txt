@@ -1,0 +1,22 @@
+PASS F-T0 zseries == upstream preprocess_time_series max|d|=0.0e+00
+PASS F-T0b rendered windows n=25
+PASS F-T1 time->pixel: every sampled point has ink within +-1 px miss=0
+PASS F-T1b spike apex row within 1.5 px of y_px max_err=1.35px n=38
+PASS F-T1c frame present (row 0 ink mean ~1) and flat line at z=0.5 gives only line patches under F-ink row0_ink=1.00 audit1_def=69 F_def=15
+PASS F-T2 positives found for every non-boundary spike occurrence 30/30
+PASS F-T2b apex patch row is positive in every overlapping window {205: [True], 333: [True], 470: [True], 611: [True], 777: [True], 905: [True], 1049: [True], 1180: [True], 1333: [True], 1499: [True]}
+PASS F-T3 no negative within +-1 column of any event 
+PASS F-T3b all positives are ink patches 
+PASS F-T4 boundary event -> no positives x_px=79.33
+PASS F-T4b negative sampling deterministic and only stroke patches (each negative column has >=1 negative) 
+PASS F-T5 relocation deterministic, legal, preserves count/lengths 
+PASS F-T5b fail-closed when no legal position 
+PASS F-T6 fold-0 scores == model fitted on train rows only applied to perturbed val 
+PASS F-T6b other folds change when fold-0 rows (their training data) change 
+PASS F-T7 insufficient fold classes -> F_NOT_EVALUABLE path 
+PASS F-T8 auroc_w == sklearn weighted 
+PASS F-T9 uninformative: null mean in 0.50+-0.02 and observed not above null p99 obs=0.511 null_mean=0.500
+PASS F-T9b informative: observed above null p99 obs=0.942 null_p99=0.861
+PASS F-T10 all decision labels reachable ['F_CEILING', 'F_CLIP_MORE_DECODABLE', 'F_EQUIVALENT_WITHIN_0.02', 'F_NOT_DISTINGUISHABLE', 'F_NOT_EVALUABLE', 'F_PIPELINE_SUSPECT', 'F_PIX_MORE_DECODABLE']
+
+RESULT ALL_PASS 20/20
