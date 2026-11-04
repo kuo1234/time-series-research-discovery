@@ -1,0 +1,12 @@
+{
+ "label": "TECH_BLOCKED_MECHANISM",
+ "gate": {
+  "img_range_ok": true,
+  "white_median": 0.8405642361111112,
+  "E_median": 208.0,
+  "notall_share": 0.144045,
+  "E_share240": 0.26024,
+  "mean_abs_fg_off": 9.953120756359411e-05,
+  "pass": false
+ }
+}
