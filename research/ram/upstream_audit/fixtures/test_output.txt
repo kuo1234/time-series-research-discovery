@@ -1,0 +1,20 @@
+PASS bilinear==F.interpolate (trial 0) max|d|=6.66e-16
+PASS edge rows y<=7 use a single patch row (weight on row 0 only) 
+PASS edge rows y>=232 collapse to patch row 14 
+PASS i0, i1 within [0,14] 
+PASS four-corner weights sum to 1 (corners/edges/interior) min=1.00000000000000000 max=1.00000000000000000
+PASS contributor reconstruction == upstream readout (trial 0) max|d|=5.55e-16
+PASS contributor reconstruction == upstream readout (trial 1) max|d|=4.44e-16
+PASS contributor reconstruction == upstream readout (trial 2) max|d|=4.44e-16
+PASS contributor reconstruction == upstream readout (trial 3) max|d|=5.55e-16
+PASS contributor reconstruction == upstream readout (trial 4) max|d|=4.44e-16
+PASS constant map: deterministic attribution, weights sum to 1, ties = 240 
+PASS every column has eligible rows on a continuous line E min/med/max=48/64/96
+PASS R_fg with all-rows mask == official readout 
+PASS E=0 column falls back to official readout and is flagged 
+PASS placebo: same E per column, reproducible with fixed seed 
+PASS blank image -> no eligible rows (all fall back) 
+PASS stitch length for n=25 windows = 1680 
+
+RESULT ALL_PASS
+torch 2.13.0 numpy 2.5.3

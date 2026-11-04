@@ -5,6 +5,8 @@
 > v0 逐字保留在 [`CLIP_SCORE_FAILURE_LOCALIZATION_AUDIT_v0.md`](CLIP_SCORE_FAILURE_LOCALIZATION_AUDIT_v0.md)。事實勘誤 E-a／E-b 已另以 append-only 方式提交在 docs-only PR **#61**（branch `docs/errata-ea-eb`，94172ce），本文件不再重複，只引用。
 > **總判定不變：`NO_IDENTIFIABLE_UPSTREAM_FAILURE_YET`。** 本文件把「已核對的程式事實」與「尚未驗證的 CLIP／row／memory 因果假說」分開寫。
 
+> **v2 註記（2026-11-04，回應 Reviewer 6628063231）：** 本文件主體保留 v1（逐字副本見 [`_v1.md`](CLIP_SCORE_FAILURE_LOCALIZATION_AUDIT_v1.md)）。AUDIT-1 已縮小為**單一 C 層 operator-level 反事實**，見 [`AUDIT_1_PROTOCOL_DRAFT.md`](AUDIT_1_PROTOCOL_DRAFT.md)；A、B 降為延後、只能得到關聯性結論的項目。逐項處置見文末 §11。勘誤 PR #61 已獲 `ERRATA_MERGE_GO`。
+
 ## 0. 本版改了什麼（摘要；逐項見 §9）
 
 1. Ledger 拆成兩層：L0 完全不看 GT；L0 雜湊之後，才由 L1 接上已讀標籤做關聯分析（P0-A）。
@@ -157,3 +159,13 @@ L0 寫完即計算 sha256 並推送 commit；之後不得改 L0 的任何欄位�
 - [x] 成本數字取自已提交的 MMD info.json；沒有讀任何 token、影像或新標籤。
 - [x] 事件數 ≥ 2 的計數取自已提交的 `ec_per_series.csv`（歷史已讀資料的 metadata）；獨立性留待 L1。
 - [x] 沒有封存 runner、沒有任何計算、沒有開新的實驗 PR。執行仍需 Reviewer 判定 GO 與 owner 授權。
+
+## 11. v2 修訂（Reviewer 6628063231 → v2）
+
+| 項 | 處置 | 位置 |
+|---|---|---|
+| C1 control 不顯著 ≠ 無影響 | 主判定改用直接配對 contrast Δ_spec = VUS(s_fg) − VUS(s_pl)＋CI；事前固定最小實質效果 δ = 0.01；等價只以「CI 完全落在 ±δ 內」判定；CI 太寬一律 `C_INCONCLUSIVE` | 協定 §4 |
+| C2 A 只是關聯 | A 移出 AUDIT-1；日後只能標 `CONTEXT_ASSOCIATION_ONLY`；對照與 treatment 必須不重疊；不使用 `ENCODER_CAUSE_*` 標籤 | 協定 §8 |
+| C3 B 的污染與遮蔽分開 | B 移出 AUDIT-1；日後需要無歧義 mapping、matched contrast、正負對照；否則只能標 `MATCHING_ASSOCIATION_ONLY` | 協定 §8 |
+| C4 C 的多重候選與挑選偏差 | **唯一主要對照**：R_fg vs R_off；row max／top-16／top-32 從主判定中刪除；遮罩只來自影像；主要指標是整條序列的 VUS-PR，所以不需要依標籤配對 column；cluster 為序列；point（VUS-PR、AP）與 event（固定 α F1，描述）分開 | 協定 §1、§3、§4 |
+| C5 工程 | 雙線性公式對末端索引 clamp（i0、i1 ≤ 14），並以 `F.interpolate` 本身逐元素比對（float64，max \|d\| 6.7e−16）；四角權重和在角落、邊界與內部皆為 1；contributor 重建等於逐字複製的上游 `aggregate_anomaly_map`（max \|d\| ≤ 5.6e−16）；正式 runner 直接呼叫 `F.interpolate`；`TECH_BLOCKED_ENV` 與 `TECH_BLOCKED_PROVENANCE`、`TECH_BLOCKED_DATA` 分開；L0 記錄所有 sha256、序列與窗口索引、軟體版本，L1 不得修改 L0 | `fixtures/`（17/17 PASS，純合成）；協定 §3、§5 |
