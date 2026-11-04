@@ -1,0 +1,18 @@
+{
+ "n_labelled": 44,
+ "n_clusters": 27,
+ "n_smd_machines": 23,
+ "smd_channels": 40,
+ "machines_with_2_channels": 17,
+ "channel_weighted_mean": -0.05005066658767923,
+ "channel_weighted_ci95": [
+  -0.08901873855693762,
+  -0.01315301534082654
+ ],
+ "cluster_equal_mean": -0.050652963095919865,
+ "cluster_equal_ci95": [
+  -0.09503181549672246,
+  -0.011793457650224291
+ ],
+ "machines_B6_better": 5
+}
