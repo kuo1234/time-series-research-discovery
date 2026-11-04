@@ -86,7 +86,7 @@
 
 ### Stage 1 memory matching（MM／E-CTX）
 **O1-38～42 MM 系列**
-- 可主張：UCR 82 條 sequence-disjoint：OEWK−M0 +0.2901 [+0.2177, +0.3650]（73/82）`MEMORY_GAIN_CONFIRMED`；增益來自 median→kNN 的 order statistic（原型壓縮 +0.1235、距離聚合 +0.1650），時間排除約 0（+0.0016）；NAB（已讀）排除重疊窗口 +0.0263 [+0.0104, +0.0438]。
+- 可主張：UCR 82 條 sequence-disjoint：OEWK−M0 +0.2901 [+0.2177, +0.3650]（73/82）`MEMORY_GAIN_CONFIRMED`；增益來自 median→kNN 的 order statistic（固定路徑算術拆解：原型形式＋self-matching set +0.1235、距離聚合 +0.1650，不是隔離的因果比例），時間排除約 0（+0.0016）；NAB（已讀）排除重疊窗口 +0.0263 [+0.0104, +0.0438]。
 - 不可主張：source-disjoint／新 family holdout；時間排除或 k=3 是普遍主因（UCR k1 更好，WSD k3 更好）；WSD 改善（+0.0203，`INCONCLUSIVE`）；新穎性（Matrix Profile exclusion zone、MuSc、論文 all-pairs）；Facility domain 勝過 MP（−0.0695）。
 
 **O1-43 E-CTX-0**

@@ -13,7 +13,7 @@
 
 **研究問題**
 - RQ1：在含異常、無標註的自建記憶中，ViT4TS 的 median 聚合是否是瓶頸？換成 order statistic 是否改善偵測？→ UCR 確認（C）；NAB（E）
-- RQ2：增益來自哪個部件（原型壓縮／距離聚合／時間排除／k）？是否跨 family 一致？→ P51 軸分解、RXF、S1／S2（E／A）
+- RQ2：沿固定路徑的算術拆解中，各部件（原型形式＋self-matching set／距離聚合／時間排除／k）各佔多少？是否跨 family 一致？（拆解不是隔離的因果比例）→ P51 軸分解、RXF、S1／S2（E／A）
 - RQ3：在哪裡失敗？失敗是否可由事件重複數等性質預期？→ WSD、A3／A4 的 F1、合成 P1／MM-1 的重複異常邊界（E）
 - RQ4（範圍界定）：其他看似合理的內部改動（mid-layer token、融合）是否帶來改進？→ E-LAYER Stage B `HARM`、E-HYB `NO_NONINFERIOR_CANDIDATE`（負面結果）
 
@@ -25,14 +25,14 @@
 | 2 文獻 | VLM4TS、WinCLIP、MuSc、PatchCore、MP／DAMP、TSB-AD、MSAD | `appendix/prior_art_positioning.md` | 需補讀 MuSc §3 |
 | 3 基準重現與評估 | Phase R、計數規則、FIXED idx 修正、VUS-PR 協定 | D1 #1、#2、§2.1 | C／REPRODUCTION |
 | 4 方法：OEWK | median → k-th NN、重疊排除、k=3 事前固定、成本 | D1 #3–#5 | 設計已封存（P2 9bf7cd7） |
-| 5 確認實驗 | P0 資格稽核 → P2 封存 → P3 UCR／WSD | D1 #5、#6 | UCR C；WSD INCONCLUSIVE |
+| 5 確認實驗 | P0 資格稽核 → P2 封存 → P3 UCR／WSD；**主表並列 k1**（UCR k1 0.5153 > k3 0.4826；主判定仍為預封存 k3） | D1 #5、#6 | UCR C；WSD INCONCLUSIVE |
 | 6 機制與失敗分析 | 軸分解、RXF、k1／k3 反轉、合成邊界、指標不一致 | D1 #4、#7；MM-09 | E／A |
 | 7 範圍外的改動（負面結果） | E-CTX-0（context 效應存在但無害）、E-LAYER B6 HARM、E-HYB 無非劣候選 | D1 #8–#12 | C（合成）／HARM／E／NOT_RUN |
 | 8 討論與限制 | source-disjoint 缺口、SMD 標籤、Stage 2、成本、基準缺陷 | D2 全部 | — |
 | 附錄 | Stage 2 小型複核（i38–i48）、完整證據表 | D1 #13、#14 | E |
 
 **最小缺口（沒有新實驗也能寫，但必須在文中承認）：** G-a（UCR 來源）、G-f（k 反轉）、G-e（成本）、G-g（Stage 2）。
-**最有價值的補強（設計見 D5 §3.2）：** 在來源可追溯、從未讀過的 family 上做一次 OEWK 封存確認。
+**最有價值的補強：** 在來源可追溯、從未讀過的**新 family** 上做一次 OEWK 封存確認。D5 §3.2 的 SMD 方案已降級為未成熟候選（≤ 5 台 machine-disjoint、同一 family、任務未定義），**目前不封存**；寫作不需等待它（R2 更正；原句指向 D5 §3.2 作為此補強的設計）。
 
 ## 敘事 B（備選）：視覺 vs 數值偵測器的適用性研究
 

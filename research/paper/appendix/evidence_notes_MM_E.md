@@ -47,7 +47,7 @@ Refs：`origin/main`（tip d75623c，含 PR #2..#53）、`origin/research/e-laye
 - 可以：在 P0 凍結、P2 封存的 82 條 UCR 上，OEWK−M0 = +0.2901，97.5% CI [+0.2177, +0.3650]，73/6，且每個 domain 單獨與任一 leave-one-domain-out 下界皆 >0（Medical +0.2870、Facility +0.3116、HumanActivity +0.2496）。
 - 不可以：
   1. source-disjoint 或新 family 的 holdout（82 條=82 個內容群集，cluster bootstrap 等同逐序列）。
-  2. 把 +0.2901 全部歸因於時間排除（S1 +0.0016 [−0.0087, +0.0124]）或單純 k-th aggregation（原型壓縮 +0.1235、距離聚合 +0.1650 兩軸都有貢獻）。
+  2. 把 +0.2901 全部歸因於時間排除（S1 +0.0016 [−0.0087, +0.0124]）或單純 k-th aggregation（固定路徑算術拆解：原型壓縮 +0.1235、距離聚合 +0.1650；第一步同時混入 self-matching set 的變化，不是隔離的因果比例）。
   3. 穩健勝過 MP（95% [+0.0041, +0.1724]，97.5% [−0.0087, +0.1853]；Facility −0.0695，7/14）；MP 只是 TSB-AD 預設 MP，非 UCR 上最強的 MP／DAMP。
   4. k=3 較好（k1 好 0.0328，60/10）。
   5. 速度／部署優勢（GPU encode 466.7 s 不是端到端；arm 4,870.7 s；峰值 29,187.7 MiB）。
@@ -74,7 +74,7 @@ Refs：`origin/main`（tip d75623c，含 PR #2..#53）、`origin/research/e-laye
 - 不可以：任何改進主張；說 spike gate 可行（κ 中位數 A3 1.71、SMD 7.79，方向錯）；說 Stage B 已驗證非劣（未執行，B1 偏離計畫）。
 
 ## 2. (b) OEWK（AP_k3_ovl）vs M0 跨族「大贏／小輸」表（表 B）
-標籤規則（本次手工、機械式）：BIG_WIN = Δ ≥ 0.05 且 95% CI 下界 > 0；SMALL_WIN = 下界 > 0 但 Δ < 0.05；NO_DIFFERENCE = CI 含 0；LOSS／SMALL_LOSS = Δ < 0（CI 上界 < 0 為 LOSS）。F1 列無 CI，僅標方向。
+標籤規則（本次手工、機械式）：BIG_WIN = Δ ≥ 0.05 且 95% CI 下界 > 0；SMALL_WIN = 下界 > 0 但 Δ < 0.05；NO_DIFFERENCE = CI 含 0；LOSS = Δ < 0 且 CI 上界 < 0；`NEG_POINT_EST` = Δ < 0 但 CI 含 0（負向點估計／未確認損失，原名 SMALL_LOSS）。F1 列無 CI，標 `NEG_POINT_EST_NO_CI`，僅表方向。
 指標以 VUS-PR 為主（MM-1 例外為 AP-EWMA）。A3/A4 VUS 與 M2、固定 α=0.01 F1 方向不一致，並列。
 
 | family | metric | n | OEWK_macro | M0_macro | delta_OEWK_minus_M0 | CI | better_worse | label | provenance |
@@ -83,16 +83,16 @@ Refs：`origin/main`（tip d75623c，含 PR #2..#53）、`origin/research/e-laye
 | WSD (P3) | VUS-PR | 79 | 0.6464 | 0.6261 | +0.0203 | 97.5% [-0.0323, +0.0757]; 95% [-0.0258, +0.0680] | 36/39 | NO_DIFFERENCE (INCONCLUSIVE) | COMMITTED |
 | A3 (Yahoo, MM-2/MM-D/MMR) | VUS-PR | 100 | 0.455 | 0.4404 | +0.0146 | 95% [+0.0020, +0.0275] | 60/37 (3 ties) | SMALL_WIN | COMMITTED |
 | A3 | M2 (EWMA AP) | 100 | NOT_ASSESSED | NOT_ASSESSED | +0.0010 | 95% [-0.0018, +0.0038] | 62/37 (1 tie) | NO_DIFFERENCE | COMMITTED |
-| A3 | fixed α=0.01 pooled F1 | 100 | 0.412 | 0.435 | -0.023 (F1 difference; no CI) | NOT_ASSESSED | TP/FP/FN 255/45/684 vs 273/44/666 | SMALL_LOSS | COMMITTED |
+| A3 | fixed α=0.01 pooled F1 | 100 | 0.412 | 0.435 | -0.023 (F1 difference; no CI) | NOT_ASSESSED | TP/FP/FN 255/45/684 vs 273/44/666 | NEG_POINT_EST_NO_CI（原 SMALL_LOSS） | COMMITTED |
 | A4 (Yahoo, MM-2/MMR) | VUS-PR | 100 | 0.2796 | 0.2684 | +0.0112 | 95% [-0.0064, +0.0320] | 54/45 (1 tie) | NO_DIFFERENCE | COMMITTED |
-| A4 | fixed α=0.01 pooled F1 | 100 | 0.282 | 0.291 | -0.009 (F1 difference; no CI) | NOT_ASSESSED | 145/49/690 vs 150/45/685 | SMALL_LOSS | COMMITTED |
+| A4 | fixed α=0.01 pooled F1 | 100 | 0.282 | 0.291 | -0.009 (F1 difference; no CI) | NOT_ASSESSED | 145/49/690 vs 150/45/685 | NEG_POINT_EST_NO_CI（原 SMALL_LOSS） | COMMITTED |
 | NABDEV (Art 6 + AdEx 5) | VUS-PR | 11 | 0.5415 | 0.336 | +0.2056 | 95% [+0.0706, +0.3576] | 9/2/0 | BIG_WIN (n=11) | COMMITTED |
 | NABU (AWS 16 + Traffic 7 + Tweets 10 labeled) | VUS-PR | 33 | 0.4635 | 0.3934 | +0.0702 | 95% [+0.0348, +0.1106] | 26/7/0 | BIG_WIN (moderate) | COMMITTED |
 | NAB combined (NABDEV+NABU) | VUS-PR | 44 | 0.483 | 0.379 | +0.1040 | 95% [+0.0575, +0.1563] | NOT_ASSESSED (本次重算 35/9) | BIG_WIN | COMMITTED |
 | NAB family: Art | VUS-PR | 6 | 0.6798 | 0.3037 | +0.3761 | 95% [+0.2136, +0.5745] (series bootstrap 2,000, seed 20261031) | 6/0 | BIG_WIN (n=6) | RECOMPUTED |
 | NAB family: AdEx | VUS-PR | 5 | 0.3756 | 0.3746 | +0.0010 | 95% [-0.0420, +0.0364] (series bootstrap 2,000, seed 20261031) | 3/2 | NO_DIFFERENCE | RECOMPUTED |
 | NAB family: AWS | VUS-PR | 16 | 0.4919 | 0.3876 | +0.1044 | 95% [+0.0402, +0.1824] (series bootstrap 2,000, seed 20261031) | 11/5 | BIG_WIN | RECOMPUTED |
-| NAB family: Traffic | VUS-PR | 7 | 0.5576 | 0.5689 | -0.0113 | 95% [-0.0692, +0.0284] (series bootstrap 2,000, seed 20261031) | 5/2 | SMALL_LOSS (CI 含 0) | RECOMPUTED |
+| NAB family: Traffic | VUS-PR | 7 | 0.5576 | 0.5689 | -0.0113 | 95% [-0.0692, +0.0284] (series bootstrap 2,000, seed 20261031) | 5/2 | NEG_POINT_EST（未確認損失；CI 含 0；原 SMALL_LOSS） | RECOMPUTED |
 | NAB family: Tweets | VUS-PR | 10 | 0.3522 | 0.2798 | +0.0724 | 95% [+0.0522, +0.0938] (series bootstrap 2,000, seed 20261031) | 10/0 | SMALL_WIN | RECOMPUTED |
 | NAB combined (NABDEV+NABU) | fixed α=0.01 pooled F1 | 44 | 0.626 | 0.455 | +0.171 (F1 difference; no CI) | NOT_ASSESSED | TP/FP/FN 62/42/32 vs 60/110/34 | BIG_WIN | COMMITTED |
 | UCR (P3) | fixed α=0.01 pooled F1 | 82 | 0.293 | 0.128 | +0.165 (F1 difference; no CI) | NOT_ASSESSED | 60/268/22 vs 37/461/45 | BIG_WIN | COMMITTED |
@@ -172,14 +172,14 @@ MP／POLY 的 committed 版本是 M0−X，下表符號已反轉；詳見 `p3_ar
    1. MM-2：排除重疊的 window-kNN 是穩定贏家。
    2. RXF（NAB）：時間排除是主要機制。
    3. P3_RESULT 初稿（UCR）：重疊排除對 k3 無效，「增益來自 median→kNN」。
-   4. P51 R3：原型壓縮 +0.1235 與距離聚合 +0.1650 兩軸都有貢獻，時間排除約 0。
+   4. P51 R3：沿固定路徑的算術拆解為原型壓縮 +0.1235、距離聚合 +0.1650、時間排除約 0；不是隔離的因果比例（M0→AP_med_self 同時改變 self-matching set）。
    結論：機制依 family 不同（NAB／WSD：時間排除；UCR：壓縮＋聚合），沒有單一主要機制。P3_RESULT 的原句已被更正但原文保留（以 P51 為準）。
 3. **C3 k 的選擇證據互相矛盾。** k=3 的選擇理由是抗 masking：P1 合成支持（+0.0685），但 R=1 時 k1 較好（−0.015）；UCR（每條恰 1 事件）k1 較好（k3−k1 −0.0328，10/60）；WSD（事件數中位 4）k3 較好（+0.0457）；已讀 NAB 兩者無差（−0.0036）。E-CTX 預註冊把這個模式稱為「consistent with an event-count hypothesis；not causally isolated」。目前沒有不看標籤的 k 規則（P51 R6）。
 4. **C4 同一個事實錯誤跨文件。** P1_DESIGN §2 與 P1_RESULT §3.1 的「每窗口獨立 min-max」、以及 E-CTX v0 §1.1 的「重複波形跨窗口 pixel-identical」；上游實為整條序列 detrend+MinMax、ylim (0,1)。kuo 端 `preprocess.py` bytes `NOT_ASSESSED`（`SHA256SUMS` 未記錄）。另有 P3_RESULT「29.2 GB」應為 29,187.7 MiB。
 5. **C5 資料帳（read-status）連鎖消耗。**
    1. P3 的 UCR 82／WSD 79 現已讀過；P0 排除的 UCR 候選（58 近重複＋11 候選間＋Tuning 6）不是乾淨資料。
    2. E-LAYER Stage B 的 46 條 SMD 等為 unread confirm，之後 ELB44 在 E-HYB Stage A 被當選擇資料而成為已讀。
-   3. B0 v3 的 720 條 `NOT_SELECTED_QUOTA` SMD 通道仍未被內容測試、渲染或評分（E-HYB B1）。
+   3. B0 v3 的 720 條 `NOT_SELECTED_QUOTA` SMD 通道仍未被內容測試、渲染或評分（E-HYB B1），但已依非常數＋`interpretation_label` ≥ 1 點預篩；分屬 28 台 machine，E-LAYER 未讀的只有 5 台（R2 更正）。
    4. P0 的分類已窮盡：UCR 非 eval 152 = 83 ELIGIBLE + 58 近重複已讀 + 11 候選間重複；WSD 非 eval 86 = 79 + 6 + 1（P0_RESULT.md@c9b2448 §2 的算術核對）。P3 之後 UCR/WSD 沒有剩餘的已稽核乾淨序列。
 6. **C6 E 系列因果鏈被打斷。** E-CTX 的 mid-layer 觀察（B6 較局部、較敏感）是合成、post hoc，並成為 E-LAYER 的動機；E-LAYER Stage A（A3 +0.0297）在 Stage B 反轉成 −0.0501。E-CTX E2 本身為 NEGATIVE_STOP（未觸發 E-CTX-1）。
 7. **C7 S3「必須擊敗」的語意。** UCR 對 MP 在 95% 為 BEATS，97.5% CI 含 0，Facility 為負，去 Medical 或 HumanActivity 後含 0；WSD 對 POLY 的 BEATS 是因 POLY 本來就弱（M0−POLY +0.241）。P2 指定比較對象的依據（E-EXPAND：MP 0.340／POLY 0.411）屬已讀資料，本次未重驗（`NOT_ASSESSED`）。
