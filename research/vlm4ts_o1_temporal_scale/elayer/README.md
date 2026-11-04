@@ -18,3 +18,9 @@
 ## 檔案索引
 
 `E_LAYER_PREREG.md`（封存 7646e95）；`run/`（Stage A scorer／metrics＋SHA256SUMS）；`resultsA/`；`runB/`（B0 v1–v3 稽核、A1／A2 amendment、Stage B scorer／metrics＋SHA256SUMS_*、歷史 STATUS）；`resultsB/`（結果、逐序列 CSV、附錄、機台彙總、cluster 敏感度）。
+
+
+## 勘誤索引（2026-11-04）
+
+- `E_LAYER_PREREG.md` 是封存原件，不直接編輯；其 §1「0.25 row quantile」的名稱錯誤與 B6／B9 vs A0 的 `ln_post` 差異，見旁附 [`ERRATA_2026-11-04_Ea_Eb.md`](ERRATA_2026-11-04_Ea_Eb.md) 與總勘誤 `research/vlm4ts_o1_temporal_scale/ERRATA_2026-11-04_Ea_Eb.md`。
+- 所有 Stage A／B 數字與判定（含 `STAGE_B_HARM`）不變；只縮小「較淺層較局部」的因果解讀。

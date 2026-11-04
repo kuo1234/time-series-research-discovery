@@ -20,3 +20,5 @@ Docs only：0 GPU、0 encode、0 下載、0 標籤存取、0 調參。引用基�
 - `appendix/prior_art_positioning.md` §1 第 12 列「我們的 A3（已讀 8 條）」指的是 Stage 2（i42／i44）使用的 8 條 A3 點異常序列；A3 全集為 100 條（全部已讀）。
 - `appendix/evidence_notes_O1.md` 開頭的事故揭露（誤寫 `tree_main.txt`）已在當時經核准移至垃圾桶；本 PR 不含該檔。
 - 子代理筆記中的 `RECOMPUTED` 數字未經 Reviewer 審查；D1–D5 正文只在明確標示時引用。
+
+- 2026-11-04 勘誤 E-a／E-b（列讀出名稱、encoder 取層）的交叉引用見 [CORRECTIONS_Ea_Eb.md](CORRECTIONS_Ea_Eb.md)；主要判定與數字不變。

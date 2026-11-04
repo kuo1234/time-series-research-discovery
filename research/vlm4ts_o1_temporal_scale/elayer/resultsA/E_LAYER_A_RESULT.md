@@ -36,3 +36,9 @@ Carried to Stage B: **B6** (pre-registered primary).
    matches the E-CTX observation that locality grows at shallower depth (descriptive; not tested).
 4. Stage B tests B6 on unread data. A0 and PONLY will be reported side by side there, so that the improvement claim
    can be judged against the simpler alternative.
+
+---
+
+## 勘誤 E-b（2026-11-04，附加；原文未改）
+
+第 3 點「與 E-CTX 觀察到的『較淺層較局部』一致」需縮小解讀：B6／B9 是沒有經過 `ln_post` 的殘差流，A0 有經過 `ln_post`，所以深度效應與讀出正規化效應混在一起。所有數字與 `STAGE_A_SIGNAL(B6)` 判定不變。見 `../ERRATA_2026-11-04_Ea_Eb.md` 與 `research/vlm4ts_o1_temporal_scale/ERRATA_2026-11-04_Ea_Eb.md`。

@@ -369,3 +369,9 @@ Table 5（per-α，組內平均；我計算相對 default 的差）：
 ## 9. 檔案
 - `vlm4ts_optimization_points.csv`：候選點（本檔 §6 的完整欄位版）。
 - [vlm4ts_dataset_geometry.csv](evidence/vlm4ts_dataset_geometry.csv)、[vlm4ts_yahoo_window_density.csv](evidence/vlm4ts_yahoo_window_density.csv)、[vlm4ts_yahoo_event_geometry.csv](evidence/vlm4ts_yahoo_event_geometry.csv)、[vlm4ts_paper_f1_per_alpha_parsed.csv](evidence/vlm4ts_paper_f1_per_alpha_parsed.csv)、[vlm4ts_paper_precision_recall_parsed.csv](evidence/vlm4ts_paper_precision_recall_parsed.csv)、[vlm4ts_label_diagnostics.py](evidence/vlm4ts_label_diagnostics.py)
+
+
+## 附註（2026-11-04）
+
+- §2.4 **D4**（論文寫 q-th quantile，程式碼是最大 25% 列的平均）：程式碼側已再核對（`model_utils.py` L266–291）。後續 E-CTX 沿用了論文說法，以下四分位數實作 `fused_time`，見勘誤 E-a。
+- §2.4 **D5**（penultimate）：程式碼側已以 open_clip v3.2.0 tag（6f93905）逐行核對，A0 是最後一個 block 經 `ln_post`、未投影的 patch token；論文用語的語意仍為 UNVERIFIED。見勘誤 E-b：`research/vlm4ts_o1_temporal_scale/ERRATA_2026-11-04_Ea_Eb.md`。

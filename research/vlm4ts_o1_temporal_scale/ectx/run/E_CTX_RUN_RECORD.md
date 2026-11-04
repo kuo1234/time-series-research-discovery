@@ -32,3 +32,9 @@ Reviewer may still reject the design or the result interpretation. Reviewer verd
 8. Local logic test (not evidence): the generator ran locally (matplotlib 3.11.2) with 1/2,100 invalid CF
    (one BENIGN WIDE_FOOTPRINT, within the 5 % / 20 % rules); the analysis recovered a planted effect correctly on
    fake score files. kuo runs matplotlib 3.10.7 / Pillow 12.0.0, so the kuo gates are authoritative.
+
+---
+
+## 勘誤 E-a（2026-11-04，附加；原文未改）
+
+第 24 行「0.25-quantile over rows」描述的是本研究 `fused_time` 的下四分位數讀出（封存 `ectx_score.py` L42–53），不是上游 ViT4TS 的「每欄最高 60 個 row 的平均」。執行紀錄本身（job、forward 數、gate）不變。見 `research/vlm4ts_o1_temporal_scale/ERRATA_2026-11-04_Ea_Eb.md`。

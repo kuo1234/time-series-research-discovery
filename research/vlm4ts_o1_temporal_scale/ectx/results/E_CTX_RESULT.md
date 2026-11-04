@@ -1,3 +1,5 @@
+> **勘誤通知（2026-11-04）：** §3 的「0.25 row-quantile」不是上游讀出，觀察 4 的局部性比較混入 `ln_post` 差異。見文末「勘誤 E-a／E-b」。
+
 # E-CTX-0 v1 — result (owner-authorised run; awaiting joint Reviewer review of design v1 + result)
 
 **Pre-registered verdicts:** E1 = `CONTEXT_EFFECT_OBSERVED`; E2 = `NO_HARMFUL_SPILLOVER_DETECTED`.
@@ -88,3 +90,11 @@ Mean feature drift D by patch-column distance d (FG patches, series means):
 2. **Row-collapse readout check:** which rows set the 0.25-quantile, and whether a foreground-restricted collapse
    improves localisation. This can be computed from re-encoded maps.
 3. Both need a real-data comparison vs original ViT4TS with matched simple baselines.
+
+---
+
+## 勘誤 E-a／E-b（2026-11-04，附加；原文未改）
+
+- **E-a：** 上方 §3 的「融合時間分數」與第 2 個候選步驟所說的「0.25 row-quantile」，是本研究 `fused_time`（封存 `ectx_score.py` L42–53）實作的**下四分位數**，不是上游 ViT4TS 的列讀出。上游的列讀出是「每欄最高 60 個 row 的平均」（`model_utils.py` L266–291）。因此 §3 的遠場 Δt 與 argmax 比例只描述下四分位數單窗讀出；§3 的事後假說（6.7/15 列前景 → 由空白 patch 決定）就上游讀出而言**撤回**。E1、E2 的預註冊判定不受影響。
+- **E-b：** A0 是最後一個 block 經 `ln_post` 的未投影 token，B6／B9 是 `resblocks[5]`／`[8]` 的殘差流，沒有經過 `ln_post`。觀察 4 的「B6 較局部、較敏感」同時混入深度與正規化的差異，不能只歸因於深度。
+- 完整來源、不變／撤回清單：`research/vlm4ts_o1_temporal_scale/ERRATA_2026-11-04_Ea_Eb.md`。

@@ -28,3 +28,9 @@
   re-encoding is not authorised.
 - Wording correction requested by the Reviewer: the "CPU preflight" job `ef85031d` also ran a **4-image GPU
   smoke** (shapes only). It is a preflight GPU smoke, not counted in the 2,878 main forwards.
+
+---
+
+## 勘誤 E-a（2026-11-04，附加；原文未改）
+
+上方「融合時間分數遠場上升為局部的 29–63%」與「0.25 row-quantile 的 row 來源」都是指本研究的下四分位數單窗讀出，不是上游 ViT4TS 的列讀出（每欄最高 60 個 row 的平均）。`REPRODUCED_EXACT` 與逐序列 CSV 不變。見 `research/vlm4ts_o1_temporal_scale/ERRATA_2026-11-04_Ea_Eb.md`。
