@@ -1,130 +1,159 @@
-# RAM-0 — Reliability-aware Memory（RAM）設計審查請求
+# RAM-0 v1 — Label-free Aggregation Selection（LFAS）設計審查（RAM 研究線）
 
-> **狀態：docs-only 設計審查。未授權、未執行。** 0 GPU、0 encode、0 下載、0 新標籤讀取、0 調參。
-> 基準：`main` **d75623c**；Paper-P0 修正後 PR #59 head **b03338e**；P3 結果 **ba37afc**；PR #55 head **0997d52**。
-> 依 Reviewer 在 PR #59 review 5762959811 §5 的要求（「請勿開更多 Draft PR」），本設計只放在分支 `research/ram-design-review` 並以 Issue 請求審查，**不開 Draft PR**。
-> 本文件不改變 Paper-P0 的判定：論文寫作（`THESIS_DRAFT_GO`）不需要等待 RAM。
+> **狀態：docs-only 設計修訂（v1）。未授權、未執行。** 0 GPU、0 encode、0 下載、0 新標籤讀取、0 調參；本輪也**沒有讀任何 P1 或 P3 的分數檔**來決定設計（只讀了 P1 的設計文件、arm 程式的契約，以及已在 v0 用過的 P3 逐序列 VUS 表做同政策的比較值更正）。
+> 回應：Issue #60 Reviewer comment 6625849780（`RAM_RESEARCH_DIRECTION_CONDITIONALLY_GO / RAM_B_DESIGN_REVISION_REQUIRED / RAM_1_EXECUTION_NOT_AUTHORIZED`，gate `RAM_0_REVISE_BEFORE_SEAL / NO_NEW_DRAFT_PR / NO_EXECUTION`）。
+> v0 原文逐字保留在 [`RAM_DESIGN_REVIEW_v0.md`](RAM_DESIGN_REVIEW_v0.md)（sha256 3f584c58…）。逐項對照見 §9 Change Log，事實錯誤見 §10 勘誤，自審見 §11。
+> 基準：`main` **7647869**（含 #55、#57、#59）；P3 結果 **ba37afc**；P1 設計 `mm/p1_masking_design/P1_DESIGN.md`；arm 程式 `mm/mm1/mm_score.py`。分支 `research/ram-design-review`，只用本分支＋Issue #60 審查，不開 Draft PR。論文寫作不等待本研究。
 
-## 0. 一句話
+## 0. 定位（P0-1 修正）
 
-**RAM = 讓 ViT4TS 的自建記憶「知道哪些參考窗口不可靠」，用不看標籤的污染估計，決定跨參考窗口的聚合要多穩健（k1 → k3 → 下尾平均 → median），而不是像 OEWK 一樣把 k 固定為 3。**
+- **RAM** 保留為研究線名稱（Reliability-aware Memory）。
+- 本設計要檢定的方法改名為 **LFAS（Label-free Aggregation Selection）**：每條序列用一個不看標籤的統計量，在**已算好的兩個聚合 arm**（k1、k3）之間二選一。**它是 aggregation router，不是 reference-reliability estimation**：它不判斷任何個別參考窗口是否含異常，也不給參考窗口權重。
+- 「記憶被重複異常污染」只是 LFAS 為何可能有效的**未確認解釋假說**。稀有正常模式、多 regime、渲染／相位差、分數尺度都可能造成同樣的 k1／k3 分歧。
+- 若日後要主張「reliability-aware memory」，需要另一個直接機制或歸因實驗（例如 RAM-A 的參考窗口過濾，或檢查異常 query 的最近參考是否正是另一次異常）。這些都不在本 v1 範圍內。
 
-「Reliability-aware Memory」這個名稱先前不在 repo、記憶或 Reviewer 文字中出現；以下定義是我根據現有證據提出的，owner 若另有指涉，請以 owner 版本取代 §2。
+## 1. 動機（P0-2、P0-6 修正：描述，不是因果證據）
 
-## 1. 動機：現有證據指出的同一個瓶頸
+| 證據 | 數字 | 狀態 |
+|---|---|---|
+| UCR：k1 優於預封存的 k3 | AP_k1_ovl 0.5153 vs AP_k3_ovl 0.4826；S2 k3−k1 −0.0328 [−0.0470, −0.0206] | P3 封存結果（已讀） |
+| WSD：k3 優於 k1，median 型更好 | AP_k3_ovl 0.6464 vs AP_k1_ovl 0.6007；AP_med_ovl 0.6618 | P3 封存結果（已讀） |
+| P1 合成：R ∈ {2,3} 時 k3 較抗 masking；R = 1 時 k1 較好 | H1a +0.0685 [0.036, 0.105]；R=1 k3−k1 −0.015 | 合成、已封存；**P1 也是選 k3 與啟發 RAM 的資料** |
+| P1 合成：kNN 對稀有正常模式誤報較多 | 前 q 名落在稀有正常段：kNN ≈ 0.60 vs median ≈ 0.45 | 合成描述 |
 
-ViT4TS 的記憶是從**同一條測試序列**自建的，所以記憶本身含異常。已封存或已提交的結果顯示，最佳聚合器隨「記憶被污染的程度」改變：
+**同一 eligible-reference 政策的比較值（全部用 `_ovl`，|i−j| > 3；由 `p3_per_series_arm.csv`@ba37afc 重算，描述用）：**
 
-| 證據 | 數字 | 來源 | 狀態 |
-|---|---|---|---|
-| UCR（每條恰 1 個事件）k1 優於預封存的 k3 | AP_k1_ovl 0.5153 vs OEWK 0.4826；S2 k3−k1 −0.0328 [−0.0470, −0.0206]；k1 勝 60、k3 勝 10 | `p3_summary.json`@ba37afc；逐序列重算 | 封存結果＋描述 |
-| WSD（事件數中位數 4）k3 優於 k1，median 型最好 | S2 +0.0457 [+0.0273, +0.0670]；AP_med_self 0.6625 > OEWK 0.6464 | 同上 | 封存結果 |
-| P1 合成：重複異常會遮蔽 k1 | H1a k3−k1 +0.0685 [0.036, 0.105]（R ∈ {2,3}）；R=1 時 k1 較好 −0.015 | P1 result fc617e8 | 合成、已封存 |
-| P1 合成：kNN 對稀有正常模式誤報較多 | 前 q 名落在稀有正常段：kNN ≈ 0.60 vs median ≈ 0.45 | 同上 | 合成 |
-| MuSc（影像 AD）偏好下尾平均 30% 而非 1-NN | MVTec 影像 AUROC 97.8 vs 96.8 | MuSc Table 4（文獻稽核） | 外部 |
-
-**本輪新做的設計算術（唯讀，用已提交的 `p3_per_series_arm.csv`@ba37afc；事後、依標籤分層，只作描述）：**
-
-| WSD 子集（依標註事件數） | n | AP_k1_ovl | OEWK（k3） | AP_med_ovl | M0 |
+| family | AP_k1_ovl | AP_k3_ovl（OEWK） | AP_med_ovl | oracle {k1, k3} | oracle {k1, k3, med} |
 |---|---|---|---|---|---|
-| 1 個事件 | 17 | **0.541** | 0.540 | 0.379 | 0.340 |
-| 2–3 個事件 | 22 | 0.573 | **0.652** | 0.634 | 0.580 |
-| ≥ 4 個事件 | 40 | 0.641 | 0.688 | **0.797** | 0.773 |
+| UCR（82） | 0.515309 | 0.482558 | 0.315784 | 0.517153 | 0.517673 |
+| WSD（79） | 0.600705 | 0.646389 | 0.661786 | 0.652832 | 0.743066 |
 
-- 這張表在同一個 family 裡重現了「事件越多（記憶污染越重）→ 需要越穩健的聚合」的梯度：1 個事件時 k1 ≈ k3 ≫ median；2–3 個時 k3 最好；≥ 4 個時 median 最好。UCR 全部是 1 個事件，k1 最好，與此一致。
-- **可得空間（oracle，依標籤逐序列選 arm，不可部署，只表上限）：**
+- oracle 是依標籤逐序列選 arm，不可部署，且含選擇偏差。
+- **對本設計的直接含意：** LFAS 只在 k1／k3 之間選，它在 P3 上的上限是 oracle {k1, k3}：UCR 比 OEWK 多 +0.0346，WSD 只多 +0.0064。WSD 的大部分空間來自 median，而 k1／k3 的分歧統計量**沒有理由**能指出何時該用 median。所以 v1 **不**把 median 納入路由，只把它當描述性對照；若要做三選一，需要另一個獨立論證的統計量，屬於另一份設計。
+- v0 的「WSD 依事件數分層」表保留在 v0 檔案中，但**不再作為動機證據**：分層同時改變事件密度、正常 regime 與難度（M0 本身從 0.340 升到 0.773），而且標註事件數 R 不等於每個 query 合法可用的相似異常參考窗口數（OEWK 還排除重疊窗口）。
 
-| family | OEWK | 最佳固定 arm | 逐序列 oracle {k1, k3, med}（ovl） |
-|---|---|---|---|
-| UCR（82） | 0.4826 | AP_k1_ovl 0.5153 | 0.5177 |
-| WSD（79） | 0.6464 | AP_med_self 0.6625 | 0.7431 |
+## 2. LFAS 的唯一主要統計量（P0-3）
 
-  WSD 的逐序列上限比 OEWK 高約 0.097，比最佳固定 arm 高約 0.081；UCR 的空間主要就是「選 k1」（約 0.03）。
-- **限制：** 這是在已讀資料上、依標籤事件數分層的事後描述；事件數是標籤量，RAM 本身不能用它。這張表只證明「若能不看標籤估出污染程度，就有東西可贏」，**不**證明這種估計做得到。
+**S1′ = 1 − Jaccard(Top_q(k1), Top_q(k3))**，q = 10%。S1′ 越高表示 k1 與 k3 的高分點越不一致；在污染假說下應路由到 k3。方向因此與 H-B0 一致（v0 的方向矛盾見 §10 E2）。
 
-## 2. 候選定義（三個變體；本審查建議只推進 RAM-B）
+| 細節 | 固定規則 |
+|---|---|
+| 輸入 | 兩個 arm 已對齊到原始時間軸的逐點 raw 分數（與 VUS 的輸入相同，長度 T），不平滑 |
+| 有效遮罩 | V = 兩個 arm 都為有限值的點。若 \|V\| < 0.99·T → `NOT_EVALUABLE`，路由到預設 arm k3（現任 OEWK），並計數報告 |
+| Top 集合 | n_top = ⌈0.10·\|V\|⌉；若 n_top < 10 → `NOT_EVALUABLE`。各 arm 依（分數由高到低、時間索引由小到大）做 stable 排序，取前 n_top 點 |
+| 平手 | 以時間索引決定（可重現但任意）；逐序列報告邊界平手數（分數等於第 n_top 名的點數），超過 n_top 的 50% 時標記 |
+| 定義 | S1′ = 1 − \|T1 ∩ T3\| / \|T1 ∪ T3\| ∈ [0, 1] |
+| 其他統計量 | S2（1 − Spearman ρ）只作描述；S3 刪除。兩者都不得用來挽救 S1′ 的失敗 |
 
-記號：查詢窗口 i，參考窗口 j ∉ 時間重疊區（|i−j| ≤ 3，與 P2 相同）；d_ij = 查詢 patch 對窗口 j 所有 patch 的最小 cosine 距離（AP 系列已有）。
+**q = 10% 的理由（事前，不看分數或標籤）：** P1 的設計事件佔比 R·L/T 為 0.5%（R1, L30）到 20%（R5, L240）。q = 10% ≥ 事件佔比的格子有 10/12（只有 R3·L240 = 12% 與 R5·L240 = 20% 超過），因此 top-10% 在多數格子裡能容納全部事件點。這是工程上的固定值，不是最佳化的結果。**唯一的替代值 q = 5%**（事件佔比 ≤ 5% 的格子 7/12）只作敏感度報告，不得取代主結果。
 
-| 變體 | 機制 | 需要什麼 | 最近先例（見 `prior_art/`） | 碰撞 |
-|---|---|---|---|---|
-| **RAM-B（建議）** | **不看標籤的污染估計 → 選擇聚合強度**：每條序列先算 k1、k3、median（以及新增的 MuSc 型下尾平均 IA30）分數，用一個事先凍結的 label-free 統計量估計「被遮蔽的異常量」，據此選 arm（或在 arm 之間插值）| 只要每個 arm 的逐點分數；P1／P3 已有快取 → **0 encode** | MMPAD（固定 k、排除區）、MuSc IA（固定 30%）、AnomalyDINO batched（固定 α） | **PARTIAL**：固定參數的順序統計量是先例；**不看標籤地選 k／X 的規則**未找到（非窮盡） |
-| RAM-A（二階段淨化） | 第一階段以穩健統計（k ≥ 3）給每個參考窗口可疑度，丟棄（A-hard）或降權（A-soft）後再算 k1 | 需要 patch token；只有 A3／NABDEV／NABU 有快取（`mmd_tokens_w240`，5.2 GB），UCR／WSD／P1 需重新 encode | ReMem（CVPR 2026 Findings）、SoftPatch（NeurIPS 2022）、InReaCh（ICCV 2023）、CleanCon（2026 預印本） | **DIRECT**：只能當有出處的遷移，不能主張二階段想法 |
-| RAM-C（patch 可靠度） | 以 renderer 精確算出的墨跡佔有率加權 patch，降低空白 patch 的影響 | 需要 token 與 render 幾何 | ReMem DPFE、AnomalyDINO masking | PARTIAL–DIRECT；增量小 |
+## 3. 路由規則與校準（P0-5：一次封存，不做多 arm × 多 q × 多閾值搜尋）
 
-**為什麼建議 RAM-B，而不是 RAM-A：**
-1. RAM-A 的核心想法被 ReMem 直接占據；RAM-B 的「label-free k 選擇」是文獻稽核找到的唯一真實缺口（但很薄）。
-2. RAM-A 有一個已知的反效果風險：可疑度高的參考窗口裡也包含**稀有正常模式**；丟掉它們會讓稀有正常查詢看起來更異常。CleanCon 也報告「最乾淨的記憶不一定最準」。WSD ≥ 4 事件時 median 最好，正是 RAM-A 最可能傷害的 regime。
-3. RAM-B 第一步可以完全用已有快取做，**0 encode**；RAM-A 在 UCR／WSD／P1 上需要約 82,297＋42,195 次 encode。
+- **規則：** S1′ ≥ t → k3；否則 → k1。只有一個閾值 t，只有兩個 arm。
+- **校準與評估切分：** 以 P1 的背景生成器（TT／RG／OU）做 **leave-one-background-out cross-fitting**：在兩個背景上校準 t，在第三個背景上評估；每條序列只在其 held-out fold 被評估一次。
+- **t 的候選格（固定）：** 校準 fold 的 S1′ 十分位數 {10%, …, 90%}，加上兩個極端值（t = −∞ 即永遠 k3，t = +∞ 即永遠 k1），共 11 個。
+- **校準準則：** 在校準 fold 的 H1 序列上，使平均 VUS 最大的 t；平手時選路由到 k1 比例較小者（偏向現任 k3）。
+- **用到標籤的地方只有校準 fold 的 VUS**；held-out fold 的路由只用 S1′ 與已凍結的 t。
+- **範圍限制：** P1 曾用來選 k3 並啟發 RAM，所以即使做 cross-fitting，結果也只能稱為「**既有合成設計內的 exploratory falsification**」，不是新的確認。
 
-### 2.1 RAM-B 的 label-free 污染統計量（需在任何計算前凍結；以下為候選，供 Reviewer 選一）
+## 4. 假說與判定（P0-2、P0-4、P0-5）
 
-機制預測：若有 R ≥ 2 個相似異常，k1 會被互相遮蔽（異常處 k1 分數低），而 k3／median 不會；若 R = 1，k1 與 k3 的高分區一致。所以「k1 與 k3 高分區的不一致程度」是一個不看標籤、由機制推出的污染訊號。
+P1 的資料結構（`P1_DESIGN.md` §3）：T = 6000（97 窗口）；3 背景 × 5 seed = **15 個 cluster**；H1 masking 360 條（R ∈ {1,2,3,5} × L ∈ {30,120,240} × 2 形狀 × 3 背景 × 5 seed；每個 R 剛好 90 條）；H2 長事件 30；**RARE（H4）30**：R=1、L=120，外加一段未標記、只出現一次的 240 點正常 regime；**CLEAN 15**。
 
-| 候選 | 定義 | 預測方向 | 已知風險 |
-|---|---|---|---|
-| S1 top-overlap | k1 與 k3 各自前 q%（q 事先固定）分數點的 Jaccard 重疊 | 重疊低 → 污染高 → 選更穩健的 arm | **E-HYB 教訓**：以上尾百分位為基礎的統計（κ = max/p99）曾方向錯誤；必須先在 P1 合成上驗證方向 |
-| S2 rank-correlation | k1 與 k3 逐點分數的 Spearman ρ | ρ 低 → 污染高 | 對稀有正常模式也會降低 ρ，可能與污染混淆 |
-| S3 masked-mass | Σ max(0, z(k3) − z(k1))（robust z）佔 Σ|z(k3)| 的比例 | 比例高 → 被 k1 遮蔽的量多 | 依賴標準化方式 |
+在 P1 中，每次重複異常的波形完全相同，且彼此相距 > 3 個窗口，所以 **R − 1 正好是合法（未被 OEWK 排除）的相同異常來源數**。這是 P1 可以拿 R 當污染代理的理由，**WSD 沒有這個性質**。
 
-選擇規則（候選）：以 P1 合成的已知 R 事先校準一個單調閾值表（例如 S → {k1, k3, IA30, median}），**只用 P1 校準，不用 UCR／WSD／NAB 校準**；校準後凍結，再看真實資料。
-
-## 3. 假說與判定（草案，待 Reviewer 修正後才封存）
-
-主要指標沿用 P3：Stage 1 raw 分數的 VUS-PR（TSB-AD `generate_curve(..., 'opt', 250)[7]`）。
-
-| 代號 | 假說 | 判定草案 |
+| 代號 | 內容 | 判定（事前固定） |
 |---|---|---|
-| H-B0（機制方向，P1 合成） | 污染統計量 S 與已知 R 單調相關，且 R=1 與 RARE 對照不會被誤判為高污染 | Spearman(S, R) > 0 且 95% CI 下界 > 0；RARE 對照的 S 分佈與 R=1 無差（事先設界）。不成立 → **STOP，不碰真實資料** |
-| H-B1（取代選 k，P1 合成） | RAM-B 不比「每個 R 格最佳的固定 arm」差，且優於 OEWK | 所有 R 格 RAM-B ≥ 最佳固定 arm − 0.01，且合計 RAM-B − OEWK 的 CI 下界 > 0 |
-| H-B2（真實資料描述，已讀） | 在 UCR／WSD 上，RAM-B 接近各 family 的最佳固定 arm | 只報描述值與 CI；**不構成確認**（UCR／WSD 是已讀資料，且其結果已啟發本設計） |
-| H-B3（確認） | 在新的、來源可追溯的 family 上 RAM-B − OEWK > 0 | **CONFIRM_BLOCKED**：目前沒有乾淨資料（見 §5） |
+| **H-B0a 方向**（STOP gate） | 在 H1 的 360 條上，S1′ 與 R 的 Spearman ρ | ρ > 0 且 cluster bootstrap 95% CI 下界 > 0 → 通過；否則 **STOP LFAS** |
+| **H-B0b 稀有正常誤升級**（STOP gate） | FE = P(路由到 k3 \| RARE) − P(路由到 k3 \| 配對對照)。配對對照 = 同背景、seed、形狀的 H1 R=1、L=120 序列（恰好 30 條，與 RARE 一一配對） | FE ≤ +0.10（點估計）→ 通過；否則 **STOP LFAS**。完整報告 cluster CI 與 n = 30 的樣本限制；**不以「無顯著差異」推論兩組等價** |
+| **H-B0c 實際稀有正常誤報**（guard） | RN-FP = 前 q 高分點落在稀有正常段的比例（P1 H4 的定義，q = 標記事件點數）。比較 LFAS 與 always-k3 在 30 條 RARE 上的配對差 | 配對差 ≤ +0.05（點估計）→ 通過；否則標 `RARE_NORMAL_FP_GUARD_FAIL`，H-B1 的增益不得單獨宣稱 |
+| **H-B1 主要效益** | Δ = mean VUS(LFAS) − mean VUS(always-k3)，H1 的 360 條，全部 out-of-fold | 僅當 H-B0a、H-B0b 通過時評估。Δ 的 CI 下界 > 0 且 H-B0c 通過 → `LFAS_SYNTH_GAIN`；否則 `LFAS_SYNTH_NO_GAIN` |
+| **H-B2 真實資料描述** | P3 UCR／WSD，閾值 t_final = 用三個背景全部 P1 資料、同一準則校準後凍結 | **只有 H-B0 與 H-B1 都通過才執行**；只報描述值與 CI，標 `EXPLORATORY`；不得在 UCR／WSD 上再調 t 或 q |
+| **H-B3 確認** | 新的、來源可追溯的 family | `CONFIRM_BLOCKED`（需要 owner 決定資料來源） |
 
-必要對照（Reviewer 對 MM-3 的要求延續）：M0、AP_k1_ovl、OEWK、AP_med_ovl、**IA30_ovl（MuSc 型下尾平均，新增的歸屬基線）**、MP、POLY、DIFF；以及**隨機選 arm**（同樣比例隨機分配 arm，排除「混合本身」造成的增益）與 **oracle**（只作上限）。
+**統計：** 配對差以 (背景, seed) 的 15 個 cluster 做 bootstrap，2,000 次重抽，percentile 95% CI，seed 固定為 20261104。cross-fitting 的閾值在 bootstrap 中視為固定（不重新校準），這會讓 CI 偏窄，必須在結果中註明。
 
-## 4. 與既有結論的一致性檢查
+**必須完整公開的 tradeoff 表**（不論判定為何）：依 R、依 L、H2 長事件、RARE、CLEAN 分開列出。比較對象：
+- M0；
+- always-k1、always-k3（現任，P2 選定）、always-med（描述）；
+- **random routing**：每條序列的期望 VUS = π·VUS(k1) + (1 − π)·VUS(k3)，π 是 LFAS 在該 fold 路由到 k1 的比例。用解析期望值，避免抽樣種子；
+- oracle {k1, k3}（只作上限）；
+- MP_k3、DIFF（P1 已有的原始數值對照，描述）；
+- CLEAN 沒有標註事件，只報路由比例與 S1′ 分布。
 
-- **不重開已關閉路線：** RAM-B 不是決策層／後處理調參（已關閉），也不是 E-HYB 的 vision × numeric 融合（`NO_NONINFERIOR_CANDIDATE`）；它只在 ViT4TS 自己的記憶聚合內部選擇，且選擇統計量由遮蔽機制推出。但它**本質上仍是一個 router**，E-HYB「label-free router 失敗」的教訓直接適用，所以 H-B0 必須先在合成資料上通過。
-- **不改 OEWK 的封存主張：** MM-3 主判定仍是預封存 k3；RAM 是之後的獨立研究，不能回頭替換 P3 的主方法。
-- **forking paths：** UCR k1 較好、WSD median 較好，都是在設計 RAM 之前就看過的。所以 UCR／WSD 只能是開發資料，RAM 在它們上面的任何數字都只能寫成 `EXPLORATORY`。
+「大贏小輸」依 owner 政策是允許的：H-B1 只要求合計的主要效益，不要求每個 R 格都不輸；各格的損失照實列在 tradeoff 表。
 
-## 5. 資料與確認能力（誠實的上限）
+## 5. Arm 契約與 0-encode 範圍（P0-6）
 
-| 資料 | 狀態 | 可用於 |
+- **第一個 CPU screen 只用已快取的 `AP_k1_ovl`、`AP_k3_ovl`（路由）與 `AP_med_ovl`（描述）。** IA30 不在 P1／P3 的快取裡，也沒有可重建它的逐 query–reference 距離 `d_ij`；任何 IA30 arm 都需要另外的 token／距離快取與運算授權，**不屬於本 v1**。
+- Arm 定義沿用 `mm/mm1/mm_score.py`（sha256 與 MM-D／RXF／P1 相同）：`AP_kq_ovl` 是 j ∈ V_i = {j : |i − j| > 3} 上 d_ij 的第 q 小（`k = min(q, |V_i|)`）；`AP_med_ovl` 是下中位數；fusion 前 `nan_to_num`。
+- **n_eligible ≥ k：** P1 每條 97 窗口，|V_i| ≥ 90；P3 依 P2 政策 `n_windows ≥ 10`（最短 108），|V_i| ≥ 3。k3 永遠有效，不需要 fallback。
+- **成本：** LFAS 不需要額外 encode；k1 與 k3 來自同一個 d_ij 張量，只差一個 order statistic，部署時相對 OEWK 的額外成本可忽略。但 arm scoring／memory matching 本身不是零成本（P1 42,195 次 encode、P3 82,297 次，都是已發生成本）。router 自身的 CPU 時間會另外報告。
+
+## 6. 資料帳
+
+| 資料 | 狀態 | 本設計的用途 |
 |---|---|---|
-| P1 合成 435 條（OU／RG／TT；BUMP／BURST；R ∈ {1,2,3,5}＋RARE 30＋CLEAN 15；7 個 arm 的逐點分數已快取） | 已讀、已知真值 | H-B0／H-B1 的機制檢定（0 encode） |
-| P3 UCR 82／WSD 79（7 個 arm 的逐點分數已快取，無 token） | 已讀，且已啟發本設計 | H-B2 描述（0 encode）；IA30 需要 d_ij，**快取中沒有** → 需重新 encode |
-| A3／NABDEV／NABU（`mmd_tokens_w240` token 已快取） | 已讀、大量探索 | RAM-A／IA30 的 0-encode 描述 |
-| SMD 720 條保留 channel | 同一 family；machine-disjoint ≤ 5 台；已依 label-presence 預篩 | **不建議使用**（Reviewer 5762959811 R2） |
-| 新的獨立 family（例如 KPI／AIOps-2018，或 UCR 以外來源可追溯的資料） | 尚未取得 | H-B3 唯一可信的確認；**需要 owner 決定** |
+| P1 合成 435 條（kuo `p1_masking/scores`；arm 逐點分數已快取） | 已讀、已知真值；曾用於選 k3 | H-B0、H-B1（0 encode） |
+| P3 UCR 82／WSD 79（kuo `p3_holdout/scores`） | 已讀，且已啟發本設計 | H-B2 描述（條件性） |
+| SMD 720 條保留 channel | 同 family；≤ 5 台 machine-disjoint；已依 label-presence 預篩 | 不使用 |
+| 新的獨立 family | 尚未取得 | H-B3，需要 owner 決定 |
 
-因此 RAM 目前能達到的最高主張是：**「在合成機制檢定上成立、在已讀真實資料上描述性接近最佳固定 k」**。這比 OEWK 的 UCR 封存確認弱。依 owner 在 Issue #38 的標準，這仍值得作為一個有對照的探索章節，但不能寫成已確認的方法改進。
+## 7. 分階段計畫（全部待授權）
 
-## 6. 分階段計畫與成本（全部待授權）
+| 階段 | 內容 | 計算 | 前置條件 |
+|---|---|---|---|
+| RAM-0 v1（本文件） | 設計修訂 | 0 | — |
+| LFAS-1a | 封存協定＋腳本（SHA256）；在 P1 快取上算 S1′、cross-fit t、檢定 H-B0、H-B1 | CPU、0 encode | Reviewer 允許有界 CPU-only exploratory preflight；owner 授權 |
+| LFAS-1b | H-B2 描述（P3） | CPU、0 encode | H-B0 與 H-B1 都通過 |
+| 後續 | IA30、三選一路由、RAM-A／RAM-C、新 family 確認 | 視情況 | 各自另提設計 |
 
-| 階段 | 內容 | 計算 | 前置條件 | 停損 |
-|---|---|---|---|---|
-| RAM-0（本文件） | 設計審查 | 0 | — | Reviewer 判定 |
-| RAM-1a | 在 P1 快取分數上凍結 S 與選擇規則，檢定 H-B0、H-B1 | CPU、0 encode（kuo `p1_masking/scores`） | Reviewer 接受設計＋協定封存（推送＋SHA256） | H-B0 不成立 → STOP |
-| RAM-1b | 在 P3 快取分數上做 H-B2 描述 | CPU、0 encode | RAM-1a 通過 | 描述性，無判定 |
-| RAM-1c（可選） | 新的獨立合成產生器（新增稀有正常模式與不同 R），作為 Reviewer 允許的「獨立合成壓力測試」；並補 IA30 arm | GPU，約數萬次 encode（kuo GB10 上 2.9k 次約 20 s，量級為數分鐘） | owner 授權 GPU | 同 H-B1 |
-| RAM-2 | 新 family 上的一次性確認 | 視資料而定 | owner 決定新資料來源＋另一次預註冊 | 依預註冊 |
+## 8. 我仍認為最可能失敗的地方
 
-## 7. 自我審查：我認為 RAM 最可能失敗的地方
+1. **S1′ 可能把稀有正常模式當成污染**（H-B0b／H-B0c 直接檢查；失敗就停）。
+2. **上限本來就小：** 在 P3 上，k1／k3 二選一的 oracle 只比 OEWK 多 +0.0346（UCR）／+0.0064（WSD）；P1 上 R=1 時 k1 只好 0.015。即使 LFAS 完美，合成上的主要效益也可能是小數字。
+3. **router 的歷史紀錄不好**（E-HYB、S2）；S1′ 由遮蔽機制推出，但這仍可能不夠。
+4. **cross-fitting 只有 3 個 fold**；閾值的變異沒有被 bootstrap 捕捉。
 
-1. **污染統計量可能分不開「重複異常」與「稀有正常模式」。** 兩者都會讓 k1 與 k3 不一致。P1 有 RARE 對照，所以 H-B0 能直接檢查；若分不開，RAM-B 應停。
-2. **WSD 的 oracle 空間可能大多來自雜訊。** 逐序列 oracle 必然大於任何固定 arm（選擇偏差）；+0.097 不是可得增益。隨機選 arm 的對照用來量化這一點。
-3. **router 的歷史紀錄不好。** E-HYB 和 S2 的 label-free 選擇規則都失敗過。RAM-B 的差別只在於統計量由遮蔽機制推出，這仍可能不夠。
-4. **新穎性薄。** 即使成功，貢獻是「把 MMPAD／MuSc 的固定順序統計量改成 label-free 選擇，並與時間排除結合」，必須明確歸屬。
+## 9. Change Log（Reviewer 6625849780 → v1）
 
-## 8. 請 Reviewer 回答
+| Reviewer 項目 | v1 處置 | 位置 |
+|---|---|---|
+| P0-1 RAM-B 是 router，不是 reliability estimation | 改名 LFAS；明寫不評估個別參考窗口；污染只是未確認的解釋假說；reliability 主張需另做機制／歸因實驗 | §0 |
+| P0-2 WSD 事件數梯度不是因果驗證 | 移出動機證據，並寫明混淆因素；H-B0 改在 P1 上做，並說明為何 P1 的 R 才是合法相同異常來源數；新增 RARE 配對對照與 CLEAN，報告 S1′ 分布與路由誤差 | §1、§4 |
+| P0-3 唯一主要 proxy、q、方向、技術細節 | S1′ = 1 − Jaccard、q = 10%；方向修正；點數不足、平手、有效遮罩、時間對齊、不平滑、非有限值的規則；q 理由用 P1 設計參數；唯一替代 q = 5% 只作敏感度；S2 描述、S3 刪除 | §2 |
+| P0-4 RARE 不能用無顯著差異當等價 | FE ≤ +10pp（點估計）作 screening＋完整 cluster CI；加上實際 RN-FP 的 guard；明寫不推論等價 | §4 H-B0b、H-B0c |
+| P0-5 H-B1 不可用「每格不輸事後最佳 arm」 | 改為單一主要效益（LFAS − always-k3，現任 arm）＋稀有正常 guard；完整 tradeoff 表；random routing、always-k1／k3／med、M0；leave-one-background-out 切分校準與評估；單一路由策略；H-B0 失敗即 STOP，不送 UCR／WSD | §3、§4 |
+| P0-6 0-encode 範圍與 arm 契約 | 第一個 screen 只用 cached k1_ovl／k3_ovl（＋med_ovl 描述）；IA30 移出 v1；所有比較值改為同一 `_ovl` 政策；n_eligible ≥ k 已核對 | §1、§5 |
+| Q1 RAM-B 為 conditional design GO | 接受；RAM-A 保留為有先例的後續候選 | §0、§7 |
+| Q2 主 proxy 與 RARE 界限 | 照 Reviewer 決定實作 | §2、§4 |
+| Q3 只有合成＋已讀資料時的論文定位 | 接受：最多是標 `EXPLORATORY` 的方法假說／負面分析小節；若只有 S1′ 與 R 相關、沒有穩定增益或稀有正常安全性，列 future work；不取代 MM-3 OEWK | §4、§8 |
+| Q4 只用 branch＋Issue | 接受；v0 逐字保留為獨立檔，本檔加 Change Log／勘誤／自審 | 本檔頁首 |
+| 成本 | router-only 成本另報；arm scoring 成本不寫成零 | §5 |
 
-1. RAM-B 作為下一個研究候選是否成立？或 Reviewer 認為 RAM-A（ReMem／SoftPatch 遷移）更值得做？
-2. §2.1 的 S1／S2／S3 選哪一個當唯一主要統計量？H-B0 的 RARE 對照界限應如何設定？
-3. 在沒有新 family 的情況下，「合成機制檢定＋已讀資料描述」是否足以讓 RAM 成為論文的一節（標 `EXPLORATORY`），或應只列為 future work？
-4. 是否同意本設計不開 Draft PR、只用分支＋Issue 審查，等設計通過後再決定是否開 PR？
+### 我與 Reviewer 的不同看法（不影響本版設計）
 
-## 附錄
+1. **三選一路由。** Reviewer 的 P0-6 把 med_ovl 列在 0-encode screen 的 arm 內。我同意它能算，但 S1′ 只量 k1／k3 的分歧，沒有理由指出何時該用 median。所以 v1 只把 median 當描述性對照，不放進路由。
+2. **主要效益的比較對象。** Reviewer 建議比較「最佳事前選定的固定 arm」。v1 用 always-k3，因為 k3 是 P2 在任何 UCR／WSD 結果之前選定的現任 arm；always-k1 與 always-med 也完整列出，但不作主要判定。
 
-- `prior_art/ram_prior_art.csv`（23 列；DIRECT 6、PARTIAL 8、BACKGROUND 9；`verified_from` 欄逐列標示讀取深度）與 `prior_art/ram_prior_art.md`。部分條目只讀摘要或搜尋片段；「未找到先例」不是窮盡結論。
-- MuSc MSM 已核對到原始碼：每個其他影像取 patch 間 L2 最小距離，再取**最小 ⌊0.3(N−1)⌋ 個參考分數的平均**（`models/modules/_MSM.py`、`models/musc.py` 第 211 行 `topmin_max=0.3`）。這可以解掉 Paper-P0 prior-art 中「MuSc §3 聚合公式 `NOT_VERIFIED`」的一項，但要寫進論文方法章前仍需由論文正文再確認一次。
+## 10. 勘誤（v0 的事實錯誤；v0 原文不改）
+
+| # | v0 位置 | 錯誤 | 更正 |
+|---|---|---|---|
+| E1 | §1 oracle 表 | WSD「最佳固定 arm」寫 AP_med_self 0.6625，與 `_ovl` 的 oracle 混用不同 eligible-reference 政策 | 同政策：AP_med_ovl 0.661786；oracle {k1, k3, med}_ovl 0.743066（§1） |
+| E2 | §2.1、§3 | S1／S2 定義為「重疊／相關越低 → 污染越高」，但 H-B0 要求 Spearman(S, R) > 0，未做反向轉換，方向自相矛盾 | S1′ = 1 − Jaccard，越高越污染（§2） |
+| E3 | §2 變體表 | 寫「P1／P3 已有快取 → 0 encode」並在同處提 IA30，暗示 IA30 也是 0 encode | IA30 不在快取，需要另外授權（§5） |
+| E4 | §3 H-B1 | 「每個 R 格不比事後最佳 arm 差超過 0.01」等於用 conditional oracle 當門檻，也違反大贏小輸政策 | 改為單一主要效益＋guard（§4） |
+| E5 | §1、§2 | 把 WSD 事件數梯度寫成「同一 family 重現污染梯度」 | 只是描述，有混淆（§1） |
+
+## 11. 自審清單
+
+- [x] LFAS 定位為 aggregation router；全文沒有把它寫成參考窗口可靠度估計。
+- [x] 單一主要統計量、單一 q、單一閾值、兩個 arm；替代 q 與 S2 只作敏感度／描述。
+- [x] q 的理由只用 P1 設計參數（R、L、T），沒有讀 P1 分數或任何標籤。
+- [x] S1′ 的方向與 H-B0a 一致。
+- [x] 校準與評估以背景生成器切分；明寫 P1 只能支持 exploratory falsification。
+- [x] RARE 的 FE 與 RN-FP 都有事前界限，且不以 p > 0.05 推論等價。
+- [x] H-B0 失敗即 STOP，不碰 UCR／WSD。
+- [x] 比較值全部改為同一 `_ovl` 政策；IA30 移出 0-encode 範圍。
+- [x] v0 逐字保留；勘誤列出 5 項；沒有開 Draft PR；沒有任何計算或授權。
