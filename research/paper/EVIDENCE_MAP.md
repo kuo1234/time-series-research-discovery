@@ -70,3 +70,9 @@ DUET、CvLoss、IGAD、CANDI、frozen-CLIP P2、HAI、O2、P0.5–P0.7、referen
 - `RECOMPUTED`：只用在 `appendix/oewk_vs_m0_all_families.csv` 與 `p3_arm_vs_M0_per_family.csv` 中 `provenance = RECOMPUTED` 的列（NAB 子族、P1／MM-1 分層、P3 的非封存 arm）。這些重算對已封存的 4 個 P3 對比逐位元重現，對 MMR 的 12 個對比也重現了 mean 與 CI；合併 NAB 的 CI 有 bootstrap 順序造成的小差異（重算 [+0.0574, +0.1606] vs 已提交 [+0.0575, +0.1563]）。**論文正文只引用已提交值。**
 - 不同研究的 CI 慣例不同（P3：10,000 次、cluster、97.5%；MM-2／MMR／MMD：2,000 次、series、95%；E-LAYER：封存 bootstrap 視 channel 為獨立），**跨研究的 CI 不可直接比較**。
 - Reviewer verdict：證據表只收錄 commit 檔案中出現的逐字標籤。另外，本 session 先前讀過的 PR 審查中有兩個最終標籤：E-CTX-0（PR #53）`REPRO_SUPPLEMENT_ACCEPTED / E_CTX_0_ARCHIVAL_GO`；E-LAYER（PR #55）`E_LAYER_TECHNICAL_ACCEPT / B6_NO_GO / ARCHIVAL_READY_AFTER_DOC_TIDY`。MMR、P0、P1 的 Reviewer 原文為 `NOT_ASSESSED`；E-HYB（PR #57）**尚未審查**。
+
+## 5. 勘誤交叉引用（2026-11-04，附加）
+
+- E-a：E-CTX 結果中的「0.25 row-quantile 融合時間分數」是 E-CTX 自己的下四分位數讀出，不是上游 ViT4TS 的讀出（每欄最高 60 個 row 的平均）。第 8 列的 E1／E2 判定不變。
+- E-b：A0 token 經 `ln_post`，E-LAYER 的 B6／B9 沒有經過；第 9–10 列的數字與 `STAGE_B_HARM` 不變，但「較淺層較局部」的解讀要加註混淆。
+- 詳見 [CORRECTIONS_Ea_Eb.md](CORRECTIONS_Ea_Eb.md)。

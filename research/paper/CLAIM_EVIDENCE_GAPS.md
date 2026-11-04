@@ -73,3 +73,7 @@
 3. **基準本身的缺陷：** Yahoo、NAB、NASA 屬於 Wu & Keogh（2009.13807）批評的資料集（triviality、run-to-failure）。
 4. **owner 授權 ≠ Reviewer PASS：** E-CTX-0、E-LAYER、E-HYB 的執行由 owner 授權（seal → run → joint review），不是 Reviewer 事前 PASS。
 5. **附錄 w28 0.906 未重現**（最大 0.862）；論文 A4 一格不符（0.442 vs 0.565）。
+
+## 附加限制（2026-11-04，勘誤 E-a／E-b）
+
+6. **讀出名稱與取層：** 上游列讀出是每欄最高 60 個 row 的平均（不是 0.25 分位數）；E-CTX 的時間分數描述用的是下四分位數，不能當作 ViT4TS 定位行為的證據。A0 token 是最後一個 block 經 `ln_post` 的未投影 token；E-LAYER 的 B6／B9 沒有經過 `ln_post`，所以層的比較混入正規化差異。見 [CORRECTIONS_Ea_Eb.md](CORRECTIONS_Ea_Eb.md)。
