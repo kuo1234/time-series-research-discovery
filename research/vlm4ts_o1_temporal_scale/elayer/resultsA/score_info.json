@@ -1,0 +1,562 @@
+{
+ "planned": 3000,
+ "series": {
+  "A3/A3Benchmark-TS1": {
+   "windows": 25,
+   "sec": 0.76,
+   "peak_vram": 1175018496
+  },
+  "A3/A3Benchmark-TS2": {
+   "windows": 25,
+   "sec": 0.29,
+   "peak_vram": 1235835904
+  },
+  "A3/A3Benchmark-TS3": {
+   "windows": 25,
+   "sec": 0.3,
+   "peak_vram": 1236805632
+  },
+  "A3/A3Benchmark-TS4": {
+   "windows": 25,
+   "sec": 0.29,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS5": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236557824
+  },
+  "A3/A3Benchmark-TS6": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS7": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS8": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS9": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS10": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS11": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS12": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS13": {
+   "windows": 25,
+   "sec": 0.3,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS14": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS15": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS16": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS17": {
+   "windows": 25,
+   "sec": 0.3,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS18": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS19": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS20": {
+   "windows": 25,
+   "sec": 0.3,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS21": {
+   "windows": 25,
+   "sec": 0.3,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS22": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS23": {
+   "windows": 25,
+   "sec": 0.3,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS24": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS25": {
+   "windows": 25,
+   "sec": 0.43,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS26": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS27": {
+   "windows": 25,
+   "sec": 0.3,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS28": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS29": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS30": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS31": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS32": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS33": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS34": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS35": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS36": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS37": {
+   "windows": 25,
+   "sec": 0.3,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS38": {
+   "windows": 25,
+   "sec": 0.3,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS39": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS40": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS41": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS42": {
+   "windows": 25,
+   "sec": 0.3,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS43": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS44": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS45": {
+   "windows": 25,
+   "sec": 0.3,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS46": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS47": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS48": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS49": {
+   "windows": 25,
+   "sec": 0.3,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS50": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS51": {
+   "windows": 25,
+   "sec": 0.3,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS52": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS53": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS54": {
+   "windows": 25,
+   "sec": 0.3,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS55": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS56": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS57": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS58": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS59": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS60": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS61": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS62": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS63": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS64": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS65": {
+   "windows": 25,
+   "sec": 0.3,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS66": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS67": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS68": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS69": {
+   "windows": 25,
+   "sec": 0.3,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS70": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS71": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS72": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS73": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS74": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS75": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS76": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS77": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS78": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS79": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS80": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS81": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS82": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS83": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS84": {
+   "windows": 25,
+   "sec": 0.3,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS85": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS86": {
+   "windows": 25,
+   "sec": 0.3,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS87": {
+   "windows": 25,
+   "sec": 0.3,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS88": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS89": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS90": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS91": {
+   "windows": 25,
+   "sec": 0.3,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS92": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS93": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS94": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS95": {
+   "windows": 25,
+   "sec": 0.43,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS96": {
+   "windows": 25,
+   "sec": 0.3,
+   "peak_vram": 1236468224
+  },
+  "A3/A3Benchmark-TS97": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS98": {
+   "windows": 25,
+   "sec": 0.3,
+   "peak_vram": 1236626432
+  },
+  "A3/A3Benchmark-TS99": {
+   "windows": 25,
+   "sec": 0.3,
+   "peak_vram": 1236716032
+  },
+  "A3/A3Benchmark-TS100": {
+   "windows": 25,
+   "sec": 0.31,
+   "peak_vram": 1236468224
+  },
+  "NABDEV/art_daily_flatmiddle": {
+   "windows": 64,
+   "sec": 0.9,
+   "peak_vram": 1296717312
+  },
+  "NABDEV/art_daily_jumpsdown": {
+   "windows": 64,
+   "sec": 0.88,
+   "peak_vram": 1390660096
+  },
+  "NABDEV/art_daily_jumpsup": {
+   "windows": 64,
+   "sec": 0.78,
+   "peak_vram": 1391576576
+  },
+  "NABDEV/art_daily_nojump": {
+   "windows": 64,
+   "sec": 0.83,
+   "peak_vram": 1390660096
+  },
+  "NABDEV/art_increase_spike_density": {
+   "windows": 64,
+   "sec": 0.84,
+   "peak_vram": 1391576576
+  },
+  "NABDEV/art_load_balancer_spikes": {
+   "windows": 64,
+   "sec": 0.8,
+   "peak_vram": 1390660096
+  },
+  "NABDEV/exchange-2_cpc_results": {
+   "windows": 24,
+   "sec": 0.29,
+   "peak_vram": 1316919296
+  },
+  "NABDEV/exchange-2_cpm_results": {
+   "windows": 24,
+   "sec": 0.3,
+   "peak_vram": 1218512896
+  },
+  "NABDEV/exchange-3_cpc_results": {
+   "windows": 22,
+   "sec": 0.38,
+   "peak_vram": 1196724224
+  },
+  "NABDEV/exchange-3_cpm_results": {
+   "windows": 22,
+   "sec": 0.26,
+   "peak_vram": 1187679232
+  },
+  "NABDEV/exchange-4_cpm_results": {
+   "windows": 24,
+   "sec": 0.28,
+   "peak_vram": 1212707840
+  }
+ },
+ "forwards": 3000,
+ "wall_s": 39.3
+}

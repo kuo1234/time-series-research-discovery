@@ -1,0 +1,237 @@
+{
+ "planned": 17364,
+ "series": {
+  "ELB_NABKC_machine_temperature_system_failure": {
+   "windows": 375,
+   "sec": 6.94,
+   "peak_vram": 2916693504
+  },
+  "ELB_NABKC_rogue_agent_key_updown": {
+   "windows": 85,
+   "sec": 1.16,
+   "peak_vram": 2916693504
+  },
+  "ELB_NABNO_art_daily_small_noise": {
+   "windows": 64,
+   "sec": 0.85,
+   "peak_vram": 2916693504
+  },
+  "ELB_NABNO_art_noisy": {
+   "windows": 64,
+   "sec": 0.86,
+   "peak_vram": 2916693504
+  },
+  "ELB_TSBStock_150_Stock_id_2_Finance_tr_500_1st_7": {
+   "windows": 163,
+   "sec": 2.51,
+   "peak_vram": 2916693504
+  },
+  "ELB_TSBStock_168_Stock_id_20_Finance_tr_500_1st_1": {
+   "windows": 163,
+   "sec": 2.54,
+   "peak_vram": 2916693504
+  },
+  "ELB_SMD_machine_3_2_ch10": {
+   "windows": 392,
+   "sec": 6.3,
+   "peak_vram": 3189311488
+  },
+  "ELB_SMD_machine_1_6_ch36": {
+   "windows": 391,
+   "sec": 6.11,
+   "peak_vram": 3736252928
+  },
+  "ELB_SMD_machine_3_8_ch26": {
+   "windows": 475,
+   "sec": 7.85,
+   "peak_vram": 4151032832
+  },
+  "ELB_SMD_machine_3_4_ch11": {
+   "windows": 391,
+   "sec": 7.0,
+   "peak_vram": 4151032832
+  },
+  "ELB_SMD_machine_1_3_ch35": {
+   "windows": 392,
+   "sec": 6.0,
+   "peak_vram": 4151032832
+  },
+  "ELB_SMD_machine_3_3_ch21": {
+   "windows": 392,
+   "sec": 5.63,
+   "peak_vram": 4151032832
+  },
+  "ELB_SMD_machine_2_1_ch6": {
+   "windows": 391,
+   "sec": 6.02,
+   "peak_vram": 4151032832
+  },
+  "ELB_SMD_machine_1_6_ch21": {
+   "windows": 391,
+   "sec": 6.15,
+   "peak_vram": 4151032832
+  },
+  "ELB_SMD_machine_1_7_ch15": {
+   "windows": 391,
+   "sec": 5.81,
+   "peak_vram": 4151032832
+  },
+  "ELB_SMD_machine_2_6_ch23": {
+   "windows": 476,
+   "sec": 7.59,
+   "peak_vram": 4151032832
+  },
+  "ELB_SMD_machine_3_6_ch20": {
+   "windows": 475,
+   "sec": 8.34,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_1_1_ch24": {
+   "windows": 471,
+   "sec": 8.02,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_2_6_ch35": {
+   "windows": 476,
+   "sec": 8.23,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_3_6_ch29": {
+   "windows": 475,
+   "sec": 8.76,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_1_7_ch31": {
+   "windows": 391,
+   "sec": 6.9,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_1_1_ch15": {
+   "windows": 471,
+   "sec": 7.35,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_1_8_ch2": {
+   "windows": 391,
+   "sec": 6.59,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_1_3_ch22": {
+   "windows": 392,
+   "sec": 5.92,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_3_10_ch19": {
+   "windows": 391,
+   "sec": 6.15,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_1_2_ch14": {
+   "windows": 391,
+   "sec": 6.1,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_1_4_ch21": {
+   "windows": 392,
+   "sec": 6.18,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_3_3_ch31": {
+   "windows": 392,
+   "sec": 6.38,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_1_8_ch15": {
+   "windows": 391,
+   "sec": 6.07,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_1_2_ch21": {
+   "windows": 391,
+   "sec": 5.9,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_1_4_ch9": {
+   "windows": 392,
+   "sec": 6.23,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_3_4_ch3": {
+   "windows": 391,
+   "sec": 6.0,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_2_5_ch35": {
+   "windows": 391,
+   "sec": 6.92,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_2_5_ch22": {
+   "windows": 391,
+   "sec": 6.51,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_1_5_ch36": {
+   "windows": 392,
+   "sec": 6.67,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_2_4_ch19": {
+   "windows": 391,
+   "sec": 6.67,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_2_3_ch16": {
+   "windows": 391,
+   "sec": 6.9,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_2_7_ch11": {
+   "windows": 391,
+   "sec": 6.51,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_2_9_ch19": {
+   "windows": 475,
+   "sec": 7.95,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_3_5_ch16": {
+   "windows": 391,
+   "sec": 6.48,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_2_7_ch28": {
+   "windows": 391,
+   "sec": 6.45,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_3_2_ch14": {
+   "windows": 392,
+   "sec": 6.29,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_2_1_ch36": {
+   "windows": 391,
+   "sec": 6.61,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_3_8_ch22": {
+   "windows": 475,
+   "sec": 8.37,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_2_4_ch23": {
+   "windows": 391,
+   "sec": 6.76,
+   "peak_vram": 4355942912
+  },
+  "ELB_SMD_machine_2_8_ch34": {
+   "windows": 392,
+   "sec": 6.8,
+   "peak_vram": 4355942912
+  }
+ },
+ "forwards": 17364,
+ "wall_s": 286.8
+}
