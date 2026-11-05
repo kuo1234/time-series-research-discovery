@@ -1,0 +1,1602 @@
+{
+ "n_rows": 300,
+ "parity_max_abs": 4.983848628320464e-06,
+ "parity_pass": true,
+ "nonphase_fallback_identity_all": true,
+ "group_mean_VUS": {
+  "A3": {
+   "kNN": 0.4564,
+   "PPM": 0.4807,
+   "PXE": 0.4807,
+   "H2p": 0.4983,
+   "FUSE": 0.4721,
+   "RANKAVG": 0.473,
+   "NEG_CARD": 0.436,
+   "NEG_WINPHASE": 0.3762
+  },
+  "A4": {
+   "kNN": 0.2873,
+   "PPM": 0.3127,
+   "PXE": 0.3158,
+   "H2p": 0.3258,
+   "FUSE": 0.3043,
+   "RANKAVG": 0.3027,
+   "NEG_CARD": 0.251,
+   "NEG_WINPHASE": 0.2403
+  },
+  "NABDEV": {
+   "kNN": 0.5127,
+   "PPM": 0.5609,
+   "PXE": 0.5269,
+   "H2p": 0.5146,
+   "FUSE": 0.5507,
+   "RANKAVG": 0.5406,
+   "NEG_CARD": 0.3716,
+   "NEG_WINPHASE": 0.4423
+  },
+  "NABU": {
+   "kNN": 0.5241,
+   "PPM": 0.4795,
+   "PXE": 0.4571,
+   "H2p": 0.4108,
+   "FUSE": 0.5119,
+   "RANKAVG": 0.5133,
+   "NEG_CARD": 0.3862,
+   "NEG_WINPHASE": 0.4373
+  },
+  "ELB_SMD": {
+   "kNN": 0.5406,
+   "PPM": 0.5346,
+   "PXE": 0.4933,
+   "H2p": 0.4964,
+   "FUSE": 0.5395,
+   "RANKAVG": 0.541,
+   "NEG_CARD": 0.4793,
+   "NEG_WINPHASE": 0.4488
+  },
+  "TELCO": {
+   "kNN": 0.6211,
+   "PPM": 0.6047,
+   "PXE": 0.5687,
+   "H2p": 0.5681,
+   "FUSE": 0.627,
+   "RANKAVG": 0.6252,
+   "NEG_CARD": 0.5131,
+   "NEG_WINPHASE": 0.5514
+  },
+  "SPARSE_le3_all": {
+   "kNN": 0.6274,
+   "PPM": 0.6113,
+   "PXE": 0.6158,
+   "H2p": 0.5891,
+   "FUSE": 0.6336,
+   "RANKAVG": 0.6338,
+   "NEG_CARD": 0.4877,
+   "NEG_WINPHASE": 0.5754
+  },
+  "SPARSE_le3_noTELCO": {
+   "kNN": 0.6301,
+   "PPM": 0.6142,
+   "PXE": 0.636,
+   "H2p": 0.5982,
+   "FUSE": 0.6364,
+   "RANKAVG": 0.6375,
+   "NEG_CARD": 0.4768,
+   "NEG_WINPHASE": 0.5856
+  },
+  "DENSE_gt3": {
+   "kNN": 0.3719,
+   "PPM": 0.3953,
+   "PXE": 0.3868,
+   "H2p": 0.4009,
+   "FUSE": 0.3868,
+   "RANKAVG": 0.3862,
+   "NEG_CARD": 0.3437,
+   "NEG_WINPHASE": 0.3012
+  },
+  "ALL_phase_valid": {
+   "kNN": 0.4115,
+   "PPM": 0.4288,
+   "PXE": 0.4223,
+   "H2p": 0.4301,
+   "FUSE": 0.4251,
+   "RANKAVG": 0.4246,
+   "NEG_CARD": 0.366,
+   "NEG_WINPHASE": 0.3437
+  },
+  "ALL_eligible": {
+   "kNN": 0.4191,
+   "PPM": 0.4339,
+   "PXE": 0.4284,
+   "H2p": 0.435,
+   "FUSE": 0.4308,
+   "RANKAVG": 0.4303,
+   "NEG_CARD": 0.38,
+   "NEG_WINPHASE": 0.3608
+  }
+ },
+ "contrasts": {
+  "A3": {
+   "PXE - kNN": {
+    "mean": 0.0243,
+    "ci95": [
+     0.0149,
+     0.0339
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 67,
+    "losses": 29
+   },
+   "PXE - PPM": {
+    "mean": -0.0,
+    "ci95": [
+     -0.009,
+     0.0091
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 52,
+    "losses": 45
+   },
+   "PXE - H2p": {
+    "mean": -0.0176,
+    "ci95": [
+     -0.0288,
+     -0.0062
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 31,
+    "losses": 68
+   },
+   "PXE - FUSE": {
+    "mean": 0.0086,
+    "ci95": [
+     -0.0006,
+     0.0177
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 56,
+    "losses": 40
+   },
+   "PXE - RANKAVG": {
+    "mean": 0.0077,
+    "ci95": [
+     -0.001,
+     0.0163
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 58,
+    "losses": 39
+   },
+   "PXE - NEG_CARD": {
+    "mean": 0.0447,
+    "ci95": [
+     0.0305,
+     0.0595
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 78,
+    "losses": 19
+   },
+   "PXE - NEG_WINPHASE": {
+    "mean": 0.1046,
+    "ci95": [
+     0.0864,
+     0.1234
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 90,
+    "losses": 7
+   },
+   "H2p - kNN": {
+    "mean": 0.0418,
+    "ci95": [
+     0.0276,
+     0.0561
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 73,
+    "losses": 26
+   },
+   "NEG_CARD - kNN": {
+    "mean": -0.0204,
+    "ci95": [
+     -0.0339,
+     -0.0072
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 39,
+    "losses": 58
+   },
+   "NEG_WINPHASE - kNN": {
+    "mean": -0.0803,
+    "ci95": [
+     -0.0982,
+     -0.0634
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 18,
+    "losses": 78
+   },
+   "FUSE - kNN": {
+    "mean": 0.0157,
+    "ci95": [
+     0.0099,
+     0.0211
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 79,
+    "losses": 18
+   },
+   "RANKAVG - kNN": {
+    "mean": 0.0166,
+    "ci95": [
+     0.0123,
+     0.0209
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 81,
+    "losses": 16
+   }
+  },
+  "A4": {
+   "PXE - kNN": {
+    "mean": 0.0285,
+    "ci95": [
+     0.0068,
+     0.053
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 66,
+    "losses": 34
+   },
+   "PXE - PPM": {
+    "mean": 0.0031,
+    "ci95": [
+     -0.0163,
+     0.0267
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 55,
+    "losses": 45
+   },
+   "PXE - H2p": {
+    "mean": -0.01,
+    "ci95": [
+     -0.033,
+     0.015
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 41,
+    "losses": 59
+   },
+   "PXE - FUSE": {
+    "mean": 0.0115,
+    "ci95": [
+     -0.009,
+     0.0347
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 63,
+    "losses": 37
+   },
+   "PXE - RANKAVG": {
+    "mean": 0.0131,
+    "ci95": [
+     -0.007,
+     0.0367
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 63,
+    "losses": 37
+   },
+   "PXE - NEG_CARD": {
+    "mean": 0.0648,
+    "ci95": [
+     0.0388,
+     0.0944
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 75,
+    "losses": 25
+   },
+   "PXE - NEG_WINPHASE": {
+    "mean": 0.0755,
+    "ci95": [
+     0.0474,
+     0.1042
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 81,
+    "losses": 18
+   },
+   "H2p - kNN": {
+    "mean": 0.0385,
+    "ci95": [
+     0.0129,
+     0.0639
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 73,
+    "losses": 27
+   },
+   "NEG_CARD - kNN": {
+    "mean": -0.0363,
+    "ci95": [
+     -0.0581,
+     -0.0144
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 25,
+    "losses": 75
+   },
+   "NEG_WINPHASE - kNN": {
+    "mean": -0.047,
+    "ci95": [
+     -0.0673,
+     -0.0255
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 30,
+    "losses": 70
+   },
+   "FUSE - kNN": {
+    "mean": 0.0169,
+    "ci95": [
+     0.0082,
+     0.0297
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 79,
+    "losses": 20
+   },
+   "RANKAVG - kNN": {
+    "mean": 0.0153,
+    "ci95": [
+     0.0075,
+     0.0274
+    ],
+    "n": 100,
+    "n_clusters": 100,
+    "wins": 77,
+    "losses": 22
+   }
+  },
+  "NABDEV": {
+   "PXE - kNN": {
+    "mean": 0.0142,
+    "ci95": [
+     -0.0933,
+     0.1357
+    ],
+    "n": 10,
+    "n_clusters": 10,
+    "wins": 3,
+    "losses": 7
+   },
+   "PXE - PPM": {
+    "mean": -0.034,
+    "ci95": [
+     -0.099,
+     0.025
+    ],
+    "n": 10,
+    "n_clusters": 10,
+    "wins": 4,
+    "losses": 6
+   },
+   "PXE - H2p": {
+    "mean": 0.0123,
+    "ci95": [
+     -0.0678,
+     0.0813
+    ],
+    "n": 10,
+    "n_clusters": 10,
+    "wins": 7,
+    "losses": 3
+   },
+   "PXE - FUSE": {
+    "mean": -0.0238,
+    "ci95": [
+     -0.1015,
+     0.0511
+    ],
+    "n": 10,
+    "n_clusters": 10,
+    "wins": 3,
+    "losses": 7
+   },
+   "PXE - RANKAVG": {
+    "mean": -0.0137,
+    "ci95": [
+     -0.0992,
+     0.0798
+    ],
+    "n": 10,
+    "n_clusters": 10,
+    "wins": 3,
+    "losses": 7
+   },
+   "PXE - NEG_CARD": {
+    "mean": 0.1552,
+    "ci95": [
+     -0.0169,
+     0.3417
+    ],
+    "n": 10,
+    "n_clusters": 10,
+    "wins": 5,
+    "losses": 5
+   },
+   "PXE - NEG_WINPHASE": {
+    "mean": 0.0845,
+    "ci95": [
+     -0.0368,
+     0.1953
+    ],
+    "n": 10,
+    "n_clusters": 10,
+    "wins": 7,
+    "losses": 2
+   },
+   "H2p - kNN": {
+    "mean": 0.002,
+    "ci95": [
+     -0.1008,
+     0.1141
+    ],
+    "n": 10,
+    "n_clusters": 10,
+    "wins": 3,
+    "losses": 7
+   },
+   "NEG_CARD - kNN": {
+    "mean": -0.141,
+    "ci95": [
+     -0.2426,
+     -0.0312
+    ],
+    "n": 10,
+    "n_clusters": 10,
+    "wins": 2,
+    "losses": 7
+   },
+   "NEG_WINPHASE - kNN": {
+    "mean": -0.0703,
+    "ci95": [
+     -0.1985,
+     0.043
+    ],
+    "n": 10,
+    "n_clusters": 10,
+    "wins": 3,
+    "losses": 7
+   },
+   "FUSE - kNN": {
+    "mean": 0.038,
+    "ci95": [
+     -0.0126,
+     0.1033
+    ],
+    "n": 10,
+    "n_clusters": 10,
+    "wins": 6,
+    "losses": 4
+   },
+   "RANKAVG - kNN": {
+    "mean": 0.0279,
+    "ci95": [
+     -0.0026,
+     0.0691
+    ],
+    "n": 10,
+    "n_clusters": 10,
+    "wins": 5,
+    "losses": 5
+   }
+  },
+  "NABU": {
+   "PXE - kNN": {
+    "mean": -0.0671,
+    "ci95": [
+     -0.1242,
+     -0.0141
+    ],
+    "n": 15,
+    "n_clusters": 15,
+    "wins": 5,
+    "losses": 10
+   },
+   "PXE - PPM": {
+    "mean": -0.0224,
+    "ci95": [
+     -0.0764,
+     0.0245
+    ],
+    "n": 15,
+    "n_clusters": 15,
+    "wins": 6,
+    "losses": 9
+   },
+   "PXE - H2p": {
+    "mean": 0.0463,
+    "ci95": [
+     0.0009,
+     0.0854
+    ],
+    "n": 15,
+    "n_clusters": 15,
+    "wins": 12,
+    "losses": 3
+   },
+   "PXE - FUSE": {
+    "mean": -0.0548,
+    "ci95": [
+     -0.1091,
+     -0.0079
+    ],
+    "n": 15,
+    "n_clusters": 15,
+    "wins": 5,
+    "losses": 10
+   },
+   "PXE - RANKAVG": {
+    "mean": -0.0562,
+    "ci95": [
+     -0.1092,
+     -0.0078
+    ],
+    "n": 15,
+    "n_clusters": 15,
+    "wins": 5,
+    "losses": 10
+   },
+   "PXE - NEG_CARD": {
+    "mean": 0.0709,
+    "ci95": [
+     -0.0242,
+     0.1649
+    ],
+    "n": 15,
+    "n_clusters": 15,
+    "wins": 11,
+    "losses": 4
+   },
+   "PXE - NEG_WINPHASE": {
+    "mean": 0.0198,
+    "ci95": [
+     -0.0406,
+     0.0916
+    ],
+    "n": 15,
+    "n_clusters": 15,
+    "wins": 9,
+    "losses": 6
+   },
+   "H2p - kNN": {
+    "mean": -0.1133,
+    "ci95": [
+     -0.1502,
+     -0.0771
+    ],
+    "n": 15,
+    "n_clusters": 15,
+    "wins": 1,
+    "losses": 14
+   },
+   "NEG_CARD - kNN": {
+    "mean": -0.1379,
+    "ci95": [
+     -0.2001,
+     -0.0842
+    ],
+    "n": 15,
+    "n_clusters": 15,
+    "wins": 1,
+    "losses": 14
+   },
+   "NEG_WINPHASE - kNN": {
+    "mean": -0.0868,
+    "ci95": [
+     -0.1708,
+     -0.0101
+    ],
+    "n": 15,
+    "n_clusters": 15,
+    "wins": 6,
+    "losses": 9
+   },
+   "FUSE - kNN": {
+    "mean": -0.0122,
+    "ci95": [
+     -0.0203,
+     -0.0046
+    ],
+    "n": 15,
+    "n_clusters": 15,
+    "wins": 5,
+    "losses": 10
+   },
+   "RANKAVG - kNN": {
+    "mean": -0.0108,
+    "ci95": [
+     -0.0198,
+     -0.0017
+    ],
+    "n": 15,
+    "n_clusters": 15,
+    "wins": 5,
+    "losses": 10
+   }
+  },
+  "ELB_SMD": {
+   "PXE - kNN": {
+    "mean": -0.0473,
+    "ci95": [
+     -0.1015,
+     -0.0234
+    ],
+    "n": 21,
+    "n_clusters": 16,
+    "wins": 5,
+    "losses": 16
+   },
+   "PXE - PPM": {
+    "mean": -0.0413,
+    "ci95": [
+     -0.0884,
+     -0.0209
+    ],
+    "n": 21,
+    "n_clusters": 16,
+    "wins": 8,
+    "losses": 13
+   },
+   "PXE - H2p": {
+    "mean": -0.0031,
+    "ci95": [
+     -0.0462,
+     0.0231
+    ],
+    "n": 21,
+    "n_clusters": 16,
+    "wins": 9,
+    "losses": 12
+   },
+   "PXE - FUSE": {
+    "mean": -0.0463,
+    "ci95": [
+     -0.096,
+     -0.0245
+    ],
+    "n": 21,
+    "n_clusters": 16,
+    "wins": 5,
+    "losses": 16
+   },
+   "PXE - RANKAVG": {
+    "mean": -0.0477,
+    "ci95": [
+     -0.0998,
+     -0.0241
+    ],
+    "n": 21,
+    "n_clusters": 16,
+    "wins": 6,
+    "losses": 15
+   },
+   "PXE - NEG_CARD": {
+    "mean": 0.014,
+    "ci95": [
+     -0.0508,
+     0.0461
+    ],
+    "n": 21,
+    "n_clusters": 16,
+    "wins": 10,
+    "losses": 11
+   },
+   "PXE - NEG_WINPHASE": {
+    "mean": 0.0444,
+    "ci95": [
+     -0.0036,
+     0.1403
+    ],
+    "n": 21,
+    "n_clusters": 16,
+    "wins": 12,
+    "losses": 8
+   },
+   "H2p - kNN": {
+    "mean": -0.0442,
+    "ci95": [
+     -0.1006,
+     -0.0092
+    ],
+    "n": 21,
+    "n_clusters": 16,
+    "wins": 9,
+    "losses": 12
+   },
+   "NEG_CARD - kNN": {
+    "mean": -0.0613,
+    "ci95": [
+     -0.1116,
+     -0.0104
+    ],
+    "n": 21,
+    "n_clusters": 16,
+    "wins": 6,
+    "losses": 15
+   },
+   "NEG_WINPHASE - kNN": {
+    "mean": -0.0918,
+    "ci95": [
+     -0.1969,
+     -0.051
+    ],
+    "n": 21,
+    "n_clusters": 16,
+    "wins": 7,
+    "losses": 14
+   },
+   "FUSE - kNN": {
+    "mean": -0.001,
+    "ci95": [
+     -0.0182,
+     0.013
+    ],
+    "n": 21,
+    "n_clusters": 16,
+    "wins": 11,
+    "losses": 10
+   },
+   "RANKAVG - kNN": {
+    "mean": 0.0004,
+    "ci95": [
+     -0.0157,
+     0.0175
+    ],
+    "n": 21,
+    "n_clusters": 16,
+    "wins": 11,
+    "losses": 10
+   }
+  },
+  "TELCO": {
+   "PXE - kNN": {
+    "mean": -0.0524,
+    "ci95": [
+     -0.1111,
+     -0.0056
+    ],
+    "n": 12,
+    "n_clusters": 12,
+    "wins": 4,
+    "losses": 8
+   },
+   "PXE - PPM": {
+    "mean": -0.036,
+    "ci95": [
+     -0.0699,
+     -0.0055
+    ],
+    "n": 12,
+    "n_clusters": 12,
+    "wins": 3,
+    "losses": 9
+   },
+   "PXE - H2p": {
+    "mean": 0.0006,
+    "ci95": [
+     -0.0388,
+     0.0347
+    ],
+    "n": 12,
+    "n_clusters": 12,
+    "wins": 6,
+    "losses": 6
+   },
+   "PXE - FUSE": {
+    "mean": -0.0583,
+    "ci95": [
+     -0.1076,
+     -0.0179
+    ],
+    "n": 12,
+    "n_clusters": 12,
+    "wins": 2,
+    "losses": 10
+   },
+   "PXE - RANKAVG": {
+    "mean": -0.0566,
+    "ci95": [
+     -0.1055,
+     -0.0164
+    ],
+    "n": 12,
+    "n_clusters": 12,
+    "wins": 2,
+    "losses": 10
+   },
+   "PXE - NEG_CARD": {
+    "mean": 0.0555,
+    "ci95": [
+     -0.0246,
+     0.1275
+    ],
+    "n": 12,
+    "n_clusters": 12,
+    "wins": 8,
+    "losses": 4
+   },
+   "PXE - NEG_WINPHASE": {
+    "mean": 0.0173,
+    "ci95": [
+     -0.0091,
+     0.0494
+    ],
+    "n": 12,
+    "n_clusters": 12,
+    "wins": 9,
+    "losses": 3
+   },
+   "H2p - kNN": {
+    "mean": -0.053,
+    "ci95": [
+     -0.1122,
+     -0.001
+    ],
+    "n": 12,
+    "n_clusters": 12,
+    "wins": 4,
+    "losses": 8
+   },
+   "NEG_CARD - kNN": {
+    "mean": -0.1079,
+    "ci95": [
+     -0.1829,
+     -0.0275
+    ],
+    "n": 12,
+    "n_clusters": 12,
+    "wins": 2,
+    "losses": 10
+   },
+   "NEG_WINPHASE - kNN": {
+    "mean": -0.0697,
+    "ci95": [
+     -0.1202,
+     -0.0276
+    ],
+    "n": 12,
+    "n_clusters": 12,
+    "wins": 2,
+    "losses": 10
+   },
+   "FUSE - kNN": {
+    "mean": 0.0059,
+    "ci95": [
+     -0.011,
+     0.0198
+    ],
+    "n": 12,
+    "n_clusters": 12,
+    "wins": 8,
+    "losses": 4
+   },
+   "RANKAVG - kNN": {
+    "mean": 0.0042,
+    "ci95": [
+     -0.0109,
+     0.0182
+    ],
+    "n": 12,
+    "n_clusters": 12,
+    "wins": 7,
+    "losses": 5
+   }
+  },
+  "SPARSE_le3_all": {
+   "PXE - kNN": {
+    "mean": -0.0116,
+    "ci95": [
+     -0.0494,
+     0.027
+    ],
+    "n": 40,
+    "n_clusters": 38,
+    "wins": 17,
+    "losses": 23
+   },
+   "PXE - PPM": {
+    "mean": 0.0045,
+    "ci95": [
+     -0.0171,
+     0.0266
+    ],
+    "n": 40,
+    "n_clusters": 38,
+    "wins": 21,
+    "losses": 19
+   },
+   "PXE - H2p": {
+    "mean": 0.0267,
+    "ci95": [
+     0.0081,
+     0.0476
+    ],
+    "n": 40,
+    "n_clusters": 38,
+    "wins": 25,
+    "losses": 15
+   },
+   "PXE - FUSE": {
+    "mean": -0.0177,
+    "ci95": [
+     -0.0459,
+     0.0077
+    ],
+    "n": 40,
+    "n_clusters": 38,
+    "wins": 17,
+    "losses": 23
+   },
+   "PXE - RANKAVG": {
+    "mean": -0.018,
+    "ci95": [
+     -0.0486,
+     0.0107
+    ],
+    "n": 40,
+    "n_clusters": 38,
+    "wins": 16,
+    "losses": 24
+   },
+   "PXE - NEG_CARD": {
+    "mean": 0.1281,
+    "ci95": [
+     0.0738,
+     0.1908
+    ],
+    "n": 40,
+    "n_clusters": 38,
+    "wins": 31,
+    "losses": 9
+   },
+   "PXE - NEG_WINPHASE": {
+    "mean": 0.0405,
+    "ci95": [
+     0.0113,
+     0.0787
+    ],
+    "n": 40,
+    "n_clusters": 38,
+    "wins": 24,
+    "losses": 15
+   },
+   "H2p - kNN": {
+    "mean": -0.0382,
+    "ci95": [
+     -0.0706,
+     -0.0038
+    ],
+    "n": 40,
+    "n_clusters": 38,
+    "wins": 13,
+    "losses": 27
+   },
+   "NEG_CARD - kNN": {
+    "mean": -0.1397,
+    "ci95": [
+     -0.1825,
+     -0.1024
+    ],
+    "n": 40,
+    "n_clusters": 38,
+    "wins": 3,
+    "losses": 36
+   },
+   "NEG_WINPHASE - kNN": {
+    "mean": -0.052,
+    "ci95": [
+     -0.0967,
+     -0.0183
+    ],
+    "n": 40,
+    "n_clusters": 38,
+    "wins": 17,
+    "losses": 23
+   },
+   "FUSE - kNN": {
+    "mean": 0.0062,
+    "ci95": [
+     -0.0079,
+     0.026
+    ],
+    "n": 40,
+    "n_clusters": 38,
+    "wins": 22,
+    "losses": 18
+   },
+   "RANKAVG - kNN": {
+    "mean": 0.0065,
+    "ci95": [
+     -0.0033,
+     0.0195
+    ],
+    "n": 40,
+    "n_clusters": 38,
+    "wins": 21,
+    "losses": 19
+   }
+  },
+  "SPARSE_le3_noTELCO": {
+   "PXE - kNN": {
+    "mean": 0.0059,
+    "ci95": [
+     -0.0374,
+     0.059
+    ],
+    "n": 28,
+    "n_clusters": 26,
+    "wins": 13,
+    "losses": 15
+   },
+   "PXE - PPM": {
+    "mean": 0.0218,
+    "ci95": [
+     -0.0013,
+     0.0473
+    ],
+    "n": 28,
+    "n_clusters": 26,
+    "wins": 18,
+    "losses": 10
+   },
+   "PXE - H2p": {
+    "mean": 0.0379,
+    "ci95": [
+     0.0187,
+     0.0628
+    ],
+    "n": 28,
+    "n_clusters": 26,
+    "wins": 19,
+    "losses": 9
+   },
+   "PXE - FUSE": {
+    "mean": -0.0004,
+    "ci95": [
+     -0.031,
+     0.03
+    ],
+    "n": 28,
+    "n_clusters": 26,
+    "wins": 15,
+    "losses": 13
+   },
+   "PXE - RANKAVG": {
+    "mean": -0.0015,
+    "ci95": [
+     -0.0376,
+     0.0359
+    ],
+    "n": 28,
+    "n_clusters": 26,
+    "wins": 14,
+    "losses": 14
+   },
+   "PXE - NEG_CARD": {
+    "mean": 0.1592,
+    "ci95": [
+     0.0958,
+     0.2418
+    ],
+    "n": 28,
+    "n_clusters": 26,
+    "wins": 23,
+    "losses": 5
+   },
+   "PXE - NEG_WINPHASE": {
+    "mean": 0.0504,
+    "ci95": [
+     0.0119,
+     0.103
+    ],
+    "n": 28,
+    "n_clusters": 26,
+    "wins": 15,
+    "losses": 12
+   },
+   "H2p - kNN": {
+    "mean": -0.0319,
+    "ci95": [
+     -0.0706,
+     0.0139
+    ],
+    "n": 28,
+    "n_clusters": 26,
+    "wins": 9,
+    "losses": 19
+   },
+   "NEG_CARD - kNN": {
+    "mean": -0.1533,
+    "ci95": [
+     -0.2045,
+     -0.1158
+    ],
+    "n": 28,
+    "n_clusters": 26,
+    "wins": 1,
+    "losses": 26
+   },
+   "NEG_WINPHASE - kNN": {
+    "mean": -0.0445,
+    "ci95": [
+     -0.1055,
+     -0.0003
+    ],
+    "n": 28,
+    "n_clusters": 26,
+    "wins": 15,
+    "losses": 13
+   },
+   "FUSE - kNN": {
+    "mean": 0.0063,
+    "ci95": [
+     -0.0127,
+     0.0343
+    ],
+    "n": 28,
+    "n_clusters": 26,
+    "wins": 14,
+    "losses": 14
+   },
+   "RANKAVG - kNN": {
+    "mean": 0.0075,
+    "ci95": [
+     -0.0047,
+     0.0261
+    ],
+    "n": 28,
+    "n_clusters": 26,
+    "wins": 14,
+    "losses": 14
+   }
+  },
+  "DENSE_gt3": {
+   "PXE - kNN": {
+    "mean": 0.0149,
+    "ci95": [
+     0.0024,
+     0.029
+    ],
+    "n": 218,
+    "n_clusters": 216,
+    "wins": 133,
+    "losses": 81
+   },
+   "PXE - PPM": {
+    "mean": -0.0085,
+    "ci95": [
+     -0.0194,
+     0.0041
+    ],
+    "n": 218,
+    "n_clusters": 216,
+    "wins": 107,
+    "losses": 108
+   },
+   "PXE - H2p": {
+    "mean": -0.0141,
+    "ci95": [
+     -0.0274,
+     -0.001
+    ],
+    "n": 218,
+    "n_clusters": 216,
+    "wins": 81,
+    "losses": 136
+   },
+   "PXE - FUSE": {
+    "mean": -0.0,
+    "ci95": [
+     -0.0114,
+     0.0132
+    ],
+    "n": 218,
+    "n_clusters": 216,
+    "wins": 117,
+    "losses": 97
+   },
+   "PXE - RANKAVG": {
+    "mean": 0.0007,
+    "ci95": [
+     -0.0106,
+     0.0135
+    ],
+    "n": 218,
+    "n_clusters": 216,
+    "wins": 121,
+    "losses": 94
+   },
+   "PXE - NEG_CARD": {
+    "mean": 0.0431,
+    "ci95": [
+     0.0285,
+     0.0586
+    ],
+    "n": 218,
+    "n_clusters": 216,
+    "wins": 156,
+    "losses": 59
+   },
+   "PXE - NEG_WINPHASE": {
+    "mean": 0.0856,
+    "ci95": [
+     0.0694,
+     0.1036
+    ],
+    "n": 218,
+    "n_clusters": 216,
+    "wins": 184,
+    "losses": 29
+   },
+   "H2p - kNN": {
+    "mean": 0.029,
+    "ci95": [
+     0.0148,
+     0.0446
+    ],
+    "n": 218,
+    "n_clusters": 216,
+    "wins": 150,
+    "losses": 67
+   },
+   "NEG_CARD - kNN": {
+    "mean": -0.0282,
+    "ci95": [
+     -0.0406,
+     -0.015
+    ],
+    "n": 218,
+    "n_clusters": 216,
+    "wins": 72,
+    "losses": 143
+   },
+   "NEG_WINPHASE - kNN": {
+    "mean": -0.0707,
+    "ci95": [
+     -0.086,
+     -0.0563
+    ],
+    "n": 218,
+    "n_clusters": 216,
+    "wins": 49,
+    "losses": 165
+   },
+   "FUSE - kNN": {
+    "mean": 0.0149,
+    "ci95": [
+     0.0097,
+     0.0214
+    ],
+    "n": 218,
+    "n_clusters": 216,
+    "wins": 166,
+    "losses": 48
+   },
+   "RANKAVG - kNN": {
+    "mean": 0.0143,
+    "ci95": [
+     0.0098,
+     0.0206
+    ],
+    "n": 218,
+    "n_clusters": 216,
+    "wins": 165,
+    "losses": 49
+   }
+  },
+  "ALL_phase_valid": {
+   "PXE - kNN": {
+    "mean": 0.0108,
+    "ci95": [
+     -0.001,
+     0.0243
+    ],
+    "n": 258,
+    "n_clusters": 253,
+    "wins": 150,
+    "losses": 104
+   },
+   "PXE - PPM": {
+    "mean": -0.0065,
+    "ci95": [
+     -0.0163,
+     0.0048
+    ],
+    "n": 258,
+    "n_clusters": 253,
+    "wins": 128,
+    "losses": 127
+   },
+   "PXE - H2p": {
+    "mean": -0.0077,
+    "ci95": [
+     -0.0198,
+     0.0041
+    ],
+    "n": 258,
+    "n_clusters": 253,
+    "wins": 106,
+    "losses": 151
+   },
+   "PXE - FUSE": {
+    "mean": -0.0028,
+    "ci95": [
+     -0.0136,
+     0.0089
+    ],
+    "n": 258,
+    "n_clusters": 253,
+    "wins": 134,
+    "losses": 120
+   },
+   "PXE - RANKAVG": {
+    "mean": -0.0022,
+    "ci95": [
+     -0.0129,
+     0.0098
+    ],
+    "n": 258,
+    "n_clusters": 253,
+    "wins": 137,
+    "losses": 118
+   },
+   "PXE - NEG_CARD": {
+    "mean": 0.0563,
+    "ci95": [
+     0.0399,
+     0.0731
+    ],
+    "n": 258,
+    "n_clusters": 253,
+    "wins": 187,
+    "losses": 68
+   },
+   "PXE - NEG_WINPHASE": {
+    "mean": 0.0786,
+    "ci95": [
+     0.0646,
+     0.0959
+    ],
+    "n": 258,
+    "n_clusters": 253,
+    "wins": 208,
+    "losses": 44
+   },
+   "H2p - kNN": {
+    "mean": 0.0186,
+    "ci95": [
+     0.0051,
+     0.0334
+    ],
+    "n": 258,
+    "n_clusters": 253,
+    "wins": 163,
+    "losses": 94
+   },
+   "NEG_CARD - kNN": {
+    "mean": -0.0455,
+    "ci95": [
+     -0.0585,
+     -0.032
+    ],
+    "n": 258,
+    "n_clusters": 253,
+    "wins": 75,
+    "losses": 179
+   },
+   "NEG_WINPHASE - kNN": {
+    "mean": -0.0678,
+    "ci95": [
+     -0.0826,
+     -0.0547
+    ],
+    "n": 258,
+    "n_clusters": 253,
+    "wins": 66,
+    "losses": 188
+   },
+   "FUSE - kNN": {
+    "mean": 0.0136,
+    "ci95": [
+     0.0086,
+     0.02
+    ],
+    "n": 258,
+    "n_clusters": 253,
+    "wins": 188,
+    "losses": 66
+   },
+   "RANKAVG - kNN": {
+    "mean": 0.0131,
+    "ci95": [
+     0.009,
+     0.0188
+    ],
+    "n": 258,
+    "n_clusters": 253,
+    "wins": 186,
+    "losses": 68
+   }
+  },
+  "ALL_eligible": {
+   "PXE - kNN": {
+    "mean": 0.0093,
+    "ci95": [
+     0.0002,
+     0.0228
+    ],
+    "n": 300,
+    "n_clusters": 283,
+    "wins": 150,
+    "losses": 104
+   },
+   "PXE - PPM": {
+    "mean": -0.0056,
+    "ci95": [
+     -0.0139,
+     0.0046
+    ],
+    "n": 300,
+    "n_clusters": 283,
+    "wins": 128,
+    "losses": 127
+   },
+   "PXE - H2p": {
+    "mean": -0.0067,
+    "ci95": [
+     -0.0174,
+     0.0033
+    ],
+    "n": 300,
+    "n_clusters": 283,
+    "wins": 106,
+    "losses": 151
+   },
+   "PXE - FUSE": {
+    "mean": -0.0024,
+    "ci95": [
+     -0.011,
+     0.0088
+    ],
+    "n": 300,
+    "n_clusters": 283,
+    "wins": 134,
+    "losses": 120
+   },
+   "PXE - RANKAVG": {
+    "mean": -0.0019,
+    "ci95": [
+     -0.0106,
+     0.0097
+    ],
+    "n": 300,
+    "n_clusters": 283,
+    "wins": 137,
+    "losses": 118
+   },
+   "PXE - NEG_CARD": {
+    "mean": 0.0484,
+    "ci95": [
+     0.036,
+     0.0654
+    ],
+    "n": 300,
+    "n_clusters": 283,
+    "wins": 187,
+    "losses": 68
+   },
+   "PXE - NEG_WINPHASE": {
+    "mean": 0.0676,
+    "ci95": [
+     0.0566,
+     0.0845
+    ],
+    "n": 300,
+    "n_clusters": 283,
+    "wins": 208,
+    "losses": 44
+   },
+   "H2p - kNN": {
+    "mean": 0.016,
+    "ci95": [
+     0.0059,
+     0.031
+    ],
+    "n": 300,
+    "n_clusters": 283,
+    "wins": 163,
+    "losses": 94
+   },
+   "NEG_CARD - kNN": {
+    "mean": -0.0391,
+    "ci95": [
+     -0.0511,
+     -0.0277
+    ],
+    "n": 300,
+    "n_clusters": 283,
+    "wins": 75,
+    "losses": 179
+   },
+   "NEG_WINPHASE - kNN": {
+    "mean": -0.0583,
+    "ci95": [
+     -0.0716,
+     -0.047
+    ],
+    "n": 300,
+    "n_clusters": 283,
+    "wins": 66,
+    "losses": 188
+   },
+   "FUSE - kNN": {
+    "mean": 0.0117,
+    "ci95": [
+     0.0081,
+     0.0179
+    ],
+    "n": 300,
+    "n_clusters": 283,
+    "wins": 188,
+    "losses": 66
+   },
+   "RANKAVG - kNN": {
+    "mean": 0.0112,
+    "ci95": [
+     0.0082,
+     0.0171
+    ],
+    "n": 300,
+    "n_clusters": 283,
+    "wins": 186,
+    "losses": 68
+   }
+  }
+ },
+ "stop_rules_fired": [
+  "(i) PXE-kNN<=0 in SPARSE_le3_all",
+  "(iii) PXE-kNN<-0.02 in NABU",
+  "(iii) PXE-kNN<-0.02 in ELB_SMD",
+  "(iii) PXE-kNN<-0.02 in TELCO"
+ ],
+ "label": "PHASE_I_STOP_NO_UNIQUE_INTEGRATION_GAIN",
+ "parsimony_carry_forward": "PXE"
+}

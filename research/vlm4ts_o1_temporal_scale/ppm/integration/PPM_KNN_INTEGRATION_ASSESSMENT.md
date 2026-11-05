@@ -1,4 +1,5 @@
 # PPM × window-kNN: is there genuine complementary information? (research assessment; docs-only)
+> **Phase I outcome (2026-11-06, appended):** `PHASE_I_STOP_NO_UNIQUE_INTEGRATION_GAIN`. Stop rules (i) and (iii) fired (NABU −0.067, ELB_SMD −0.047, TELCO −0.052; sparse pool −0.012). Verdict per §0: `NO_UNIQUE_INTEGRATION_GAIN`; recommendation H0. See `phase1/PXE_PHASE1_RESULT.md`.
 
 This responds to the Reviewer/owner question in PR #62 comment 6664975559.
 
