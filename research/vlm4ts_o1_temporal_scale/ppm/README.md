@@ -8,6 +8,8 @@ anomalies? And can it make the E-HYB H_max fusion non-inferior where it previous
 | `PPM_PRERUN.md` | Pre-run record, pushed before the six-group run: candidates, comparators, rule, labels and disclosures. |
 | `run/ppm_stageA.py`, `run/SHA256SUMS_PRERUN` | Six-group Stage A runner and the hashes taken at seal time. |
 | `PPM_A_RESULT.md`, `results/` | Stage A results: `ppm_A_result.json`, `ppm_A_per_series.csv` and `stage1.json` (parity, periods). |
+| `addendum/PPM_A_ADDENDUM_1.md` | Append-only addendum: ELB_SMD estimand sensitivity and the label-free NABU phase diagnostic (Reviewer 6660730641). |
+| `confirm_p0/P0_EXTERNAL_CONFIRM.md` | Desk-only P0 for external confirmation: ESA-ADB is not eligible for unchanged PPM; TELCO is proposed for P0b. |
 | `dev/` | Ad-hoc dev run on A3 and NABDEV that motivated the candidates. It also holds the rejected post-processing arms (ASH, VG). |
 | `synthetic/` | Synthetic diagnostics: point-vs-contextual trade-off, layer readout, patch-blur FWHM, gradient saliency, and phase attribution controls. |
 
