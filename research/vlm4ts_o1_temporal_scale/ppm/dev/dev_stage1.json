@@ -1,0 +1,673 @@
+{
+ "parity_max": 0.0,
+ "info": {
+  "A3Benchmark-TS1": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS2": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS3": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS4": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 168
+  },
+  "A3Benchmark-TS5": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS6": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS7": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS8": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS9": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS10": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS11": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS12": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS13": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 168
+  },
+  "A3Benchmark-TS14": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS15": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 168
+  },
+  "A3Benchmark-TS16": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS17": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS18": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS19": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS20": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 168
+  },
+  "A3Benchmark-TS21": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS22": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS23": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS24": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS25": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS26": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS27": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS28": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS29": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS30": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS31": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS32": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS33": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 168
+  },
+  "A3Benchmark-TS34": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS35": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS36": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS37": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS38": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 168
+  },
+  "A3Benchmark-TS39": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS40": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS41": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS42": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS43": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS44": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS45": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS46": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS47": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS48": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS49": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS50": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS51": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS52": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS53": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS54": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS55": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS56": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS57": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS58": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS59": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS60": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS61": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS62": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS63": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS64": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS65": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS66": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS67": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS68": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS69": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS70": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS71": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS72": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS73": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS74": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS75": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS76": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS77": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS78": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS79": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS80": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS81": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS82": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS83": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS84": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 168
+  },
+  "A3Benchmark-TS85": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS86": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS87": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS88": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS89": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS90": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS91": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS92": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS93": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS94": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS95": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS96": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS97": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS98": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS99": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "A3Benchmark-TS100": {
+   "group": "A3",
+   "T": 1680,
+   "windows": 25,
+   "P": 24
+  },
+  "art_daily_flatmiddle": {
+   "group": "NABDEV",
+   "T": 4032,
+   "windows": 64,
+   "P": 288
+  },
+  "art_daily_jumpsdown": {
+   "group": "NABDEV",
+   "T": 4032,
+   "windows": 64,
+   "P": 288
+  },
+  "art_daily_jumpsup": {
+   "group": "NABDEV",
+   "T": 4032,
+   "windows": 64,
+   "P": 288
+  },
+  "art_daily_nojump": {
+   "group": "NABDEV",
+   "T": 4032,
+   "windows": 64,
+   "P": 288
+  },
+  "art_increase_spike_density": {
+   "group": "NABDEV",
+   "T": 4032,
+   "windows": 64,
+   "P": 100
+  },
+  "art_load_balancer_spikes": {
+   "group": "NABDEV",
+   "T": 4032,
+   "windows": 64,
+   "P": null
+  },
+  "exchange-2_cpc_results": {
+   "group": "NABDEV",
+   "T": 1624,
+   "windows": 24,
+   "P": 24
+  },
+  "exchange-2_cpm_results": {
+   "group": "NABDEV",
+   "T": 1624,
+   "windows": 24,
+   "P": 24
+  },
+  "exchange-3_cpc_results": {
+   "group": "NABDEV",
+   "T": 1538,
+   "windows": 22,
+   "P": 23
+  },
+  "exchange-3_cpm_results": {
+   "group": "NABDEV",
+   "T": 1538,
+   "windows": 22,
+   "P": 23
+  },
+  "exchange-4_cpm_results": {
+   "group": "NABDEV",
+   "T": 1643,
+   "windows": 24,
+   "P": 125
+  }
+ },
+ "encodes": 3000,
+ "wall_s": 466.8
+}
