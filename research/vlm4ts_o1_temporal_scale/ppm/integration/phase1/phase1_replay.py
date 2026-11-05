@@ -53,7 +53,7 @@ if __name__ == "__main__":
     from multiprocessing import Pool
     A, Tc = loaders()
     iA = json.load(open(IN / "stage1_A.json"))["info"]; iT = json.load(open(IN / "stage1_TELCO.json"))["info"]
-    J = [(G, ds, f, iA[f]["P"]) for G, ds, f in A.jobs()] + [("TELCO", "TELCO", f, iT[f]["P"]) for f in Tc.NAMES]
+    J = [(G, ds, f, iA[f]["P"]) for G, ds, f in A.jobs() if f in iA]  # amendment 1: restrict to the 288 committed Stage A series + [("TELCO", "TELCO", f, iT[f]["P"]) for f in Tc.NAMES]
     with Pool(12) as p: rows = [r for r in p.map(one, J, chunksize=1) if r is not None]
     df = pd.DataFrame(rows)
     # parity gate against committed per-series VUS (kNN, PPM)
