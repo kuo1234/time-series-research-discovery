@@ -1,0 +1,34 @@
+{
+ "train_end": "2021-03-31 23:55:00",
+ "val_start": "2021-04-01 00:00:00",
+ "val_end": "2021-04-30 23:55:00",
+ "test_start": "2021-05-01 00:00:00",
+ "contiguous_train_val": true,
+ "contiguous_val_test": true,
+ "duplicate_timestamps": {
+  "train": 0,
+  "val": 0,
+  "test": 0
+ },
+ "monotonic": {
+  "train": true,
+  "val": true,
+  "test": true
+ },
+ "timestamp_overlap_between_splits": 0,
+ "test_rows_identical_to_train_or_val": 0,
+ "phase_geometry_test_N438": {
+  "288": {
+   "adm_frac": 0.0139,
+   "adm_windows_min": 181,
+   "adm_cols_total": 181.6,
+   "frac_window_pairs_no_admissible_col": 0.7908
+  },
+  "285": {
+   "adm_frac": 0.0177,
+   "adm_windows_min": 229,
+   "adm_cols_total": 229.8667,
+   "frac_window_pairs_no_admissible_col": 0.7352
+  }
+ }
+}

@@ -11,6 +11,8 @@ anomalies? And can it make the E-HYB H_max fusion non-inferior where it previous
 | `addendum/PPM_A_ADDENDUM_1.md` | Append-only addendum: ELB_SMD estimand sensitivity and the label-free NABU phase diagnostic (Reviewer 6660730641). |
 | `confirm_p0/P0_EXTERNAL_CONFIRM.md` | Desk-only P0 for external confirmation: ESA-ADB is not eligible for unchanged PPM; TELCO is proposed for P0b. |
 | `telco/` | External confirmation on TELCO (owner-provided, CC BY 4.0): P0b audit, pre-run `PPM_TELCO_PRERUN.md` (sealed before labels), result `PPM_TELCO_RESULT.md`. |
+| `telco/PPM_TELCO_ADDENDUM_1.md` | Append-only TELCO corrections (Reviewer 6663102912): P0b gap fill, scope and dependence, raw-baseline qualification, worst cases. |
+| `integration/` | PPM × window-kNN complementarity assessment (Reviewer/owner 6664975559): decomposition, geometry, zero-encode synthetic controls, novelty boundary, Phase I–III design. |
 | `dev/` | Ad-hoc dev run on A3 and NABDEV that motivated the candidates. It also holds the rejected post-processing arms (ASH, VG). |
 | `synthetic/` | Synthetic diagnostics: point-vs-contextual trade-off, layer readout, patch-blur FWHM, gradient saliency, and phase attribution controls. |
 
