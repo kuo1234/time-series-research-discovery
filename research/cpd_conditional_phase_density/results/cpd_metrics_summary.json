@@ -1,0 +1,271 @@
+{
+  "benchmark_elapsed_seconds": 6.589050054550171,
+  "parameters": {
+    "kappa": 5.0,
+    "K_phase_neighbors": 15,
+    "lambda_phase": 1.0,
+    "arms": [
+      "window_knn_k3",
+      "hard_ppm",
+      "rand_matched",
+      "mult_phase_penalty",
+      "add_linear_penalty",
+      "uncorrected_circular_kde",
+      "cpd_ratio",
+      "score_fusion_baseline"
+    ],
+    "scenarios": [
+      "pure_phase",
+      "multimodal_normal",
+      "phase_drift",
+      "phase_independent",
+      "sparse_correlated",
+      "reference_contamination",
+      "point_vs_contextual"
+    ],
+    "seeds": {
+      "exploration": [
+        101,
+        102,
+        103
+      ],
+      "confirmation": [
+        201,
+        202,
+        203,
+        204,
+        205
+      ]
+    }
+  },
+  "gate_statistics": {
+    "exploration": {
+      "window_knn_k3": {
+        "mean_delta_AP": 0.0,
+        "min_AP": 0.02991662589214018,
+        "worst_delta_AP": 0.0,
+        "scenario_means": {
+          "pure_phase": 0.0,
+          "multimodal_normal": 0.0,
+          "phase_drift": 0.0,
+          "phase_independent": 0.0,
+          "sparse_correlated": 0.0,
+          "reference_contamination": 0.0,
+          "point_vs_contextual": 0.0
+        }
+      },
+      "hard_ppm": {
+        "mean_delta_AP": 0.22055555400370896,
+        "min_AP": 0.11317537430013522,
+        "worst_delta_AP": -0.09397195403403646,
+        "scenario_means": {
+          "pure_phase": 0.6169156835762232,
+          "multimodal_normal": 0.6722690553726794,
+          "phase_drift": -0.0737809146873396,
+          "phase_independent": 0.13842963059645794,
+          "sparse_correlated": 0.04298314523889316,
+          "reference_contamination": -0.04133687413895267,
+          "point_vs_contextual": 0.18840915206800116
+        }
+      },
+      "rand_matched": {
+        "mean_delta_AP": -0.03654321062471701,
+        "min_AP": 0.05266646217671237,
+        "worst_delta_AP": -0.23502888697690416,
+        "scenario_means": {
+          "pure_phase": -0.11021789941630085,
+          "multimodal_normal": -0.05151249661573046,
+          "phase_drift": -0.04285316815029905,
+          "phase_independent": 0.27678248731849786,
+          "sparse_correlated": -0.056910042295693936,
+          "reference_contamination": -0.20544844853256736,
+          "point_vs_contextual": -0.06564290668092528
+        }
+      },
+      "mult_phase_penalty": {
+        "mean_delta_AP": 0.003484817292302311,
+        "min_AP": 0.029910413756552907,
+        "worst_delta_AP": -0.04501984038309273,
+        "scenario_means": {
+          "pure_phase": 0.014794482071587747,
+          "multimodal_normal": 0.0077526522008800934,
+          "phase_drift": 0.00551436647294586,
+          "phase_independent": -1.491532593289833e-05,
+          "sparse_correlated": -0.014573936686889758,
+          "reference_contamination": 0.0,
+          "point_vs_contextual": 0.010921072313525135
+        }
+      },
+      "add_linear_penalty": {
+        "mean_delta_AP": 0.19825804201842756,
+        "min_AP": 0.029878156350706748,
+        "worst_delta_AP": -0.2874206812785264,
+        "scenario_means": {
+          "pure_phase": 0.6178397896060894,
+          "multimodal_normal": 0.24060355787574406,
+          "phase_drift": -0.25052150078556584,
+          "phase_independent": -5.321128014437043e-05,
+          "sparse_correlated": 0.21477422987232245,
+          "reference_contamination": 0.0,
+          "point_vs_contextual": 0.5651634288405472
+        }
+      },
+      "uncorrected_circular_kde": {
+        "mean_delta_AP": 0.28348999270122993,
+        "min_AP": 0.025456637539633183,
+        "worst_delta_AP": -0.921729244512478,
+        "scenario_means": {
+          "pure_phase": 0.8194539544412504,
+          "multimodal_normal": 0.43497121631755814,
+          "phase_drift": -0.9023580891120897,
+          "phase_independent": 0.002303420893623754,
+          "sparse_correlated": 0.7823268835004308,
+          "reference_contamination": -0.01108587638527995,
+          "point_vs_contextual": 0.8588184392531164
+        }
+      },
+      "cpd_ratio": {
+        "mean_delta_AP": 0.2743359157457541,
+        "min_AP": 0.02296643770977844,
+        "worst_delta_AP": -0.9242194443423327,
+        "scenario_means": {
+          "pure_phase": 0.8164660385171881,
+          "multimodal_normal": 0.42625707931053597,
+          "phase_drift": -0.9096526106169033,
+          "phase_independent": 0.00027478294483547033,
+          "sparse_correlated": 0.7415441835967963,
+          "reference_contamination": 0.0,
+          "point_vs_contextual": 0.8454619364678265
+        }
+      },
+      "score_fusion_baseline": {
+        "mean_delta_AP": 0.16807659391240795,
+        "min_AP": 0.029878156350706748,
+        "worst_delta_AP": -0.301377330518685,
+        "scenario_means": {
+          "pure_phase": 0.5792200643930365,
+          "multimodal_normal": 0.23551757779100446,
+          "phase_drift": -0.15200080429676818,
+          "phase_independent": -5.171602749402931e-05,
+          "sparse_correlated": 0.22803931061766136,
+          "reference_contamination": 0.0,
+          "point_vs_contextual": 0.2858117249094155
+        }
+      }
+    },
+    "confirmation": {
+      "window_knn_k3": {
+        "mean_delta_AP": 0.0,
+        "min_AP": 0.029958932387078422,
+        "worst_delta_AP": 0.0,
+        "scenario_means": {
+          "pure_phase": 0.0,
+          "multimodal_normal": 0.0,
+          "phase_drift": 0.0,
+          "phase_independent": 0.0,
+          "sparse_correlated": 0.0,
+          "reference_contamination": 0.0,
+          "point_vs_contextual": 0.0
+        }
+      },
+      "hard_ppm": {
+        "mean_delta_AP": 0.18912980602289467,
+        "min_AP": 0.06575269493075672,
+        "worst_delta_AP": -0.20549618182704488,
+        "scenario_means": {
+          "pure_phase": 0.5496237633286472,
+          "multimodal_normal": 0.6324702769325167,
+          "phase_drift": -0.1147785789160857,
+          "phase_independent": 0.18638106013333386,
+          "sparse_correlated": 0.037234752670394715,
+          "reference_contamination": -0.152104375466694,
+          "point_vs_contextual": 0.18508174347814998
+        }
+      },
+      "rand_matched": {
+        "mean_delta_AP": -0.052649403603379795,
+        "min_AP": 0.05130071388284281,
+        "worst_delta_AP": -0.30049385848625154,
+        "scenario_means": {
+          "pure_phase": -0.15479977721481003,
+          "multimodal_normal": -0.03005272486456455,
+          "phase_drift": -0.0800719798666294,
+          "phase_independent": 0.2462392198766592,
+          "sparse_correlated": -0.03540377432691805,
+          "reference_contamination": -0.2467347856578011,
+          "point_vs_contextual": -0.06772200316959451
+        }
+      },
+      "mult_phase_penalty": {
+        "mean_delta_AP": 0.005019952909078619,
+        "min_AP": 0.029946188609682935,
+        "worst_delta_AP": -0.006360690192896756,
+        "scenario_means": {
+          "pure_phase": 0.012600331367604873,
+          "multimodal_normal": 0.010750764477850668,
+          "phase_drift": 0.0017121055699841569,
+          "phase_independent": -2.2764778799958667e-05,
+          "sparse_correlated": 0.0002888443030144239,
+          "reference_contamination": -0.002534057869460771,
+          "point_vs_contextual": 0.01234444729335694
+        }
+      },
+      "add_linear_penalty": {
+        "mean_delta_AP": 0.15532260293394878,
+        "min_AP": 0.029920758953683565,
+        "worst_delta_AP": -0.4639688384026947,
+        "scenario_means": {
+          "pure_phase": 0.5224758766439231,
+          "multimodal_normal": 0.294345095079215,
+          "phase_drift": -0.32344678629423046,
+          "phase_independent": -8.037828616723891e-05,
+          "sparse_correlated": 0.14354766836650043,
+          "reference_contamination": -0.01951524553888162,
+          "point_vs_contextual": 0.469931990567282
+        }
+      },
+      "uncorrected_circular_kde": {
+        "mean_delta_AP": 0.23719859676090002,
+        "min_AP": 0.029021064859153314,
+        "worst_delta_AP": -0.9461856937699833,
+        "scenario_means": {
+          "pure_phase": 0.757108186745718,
+          "multimodal_normal": 0.2692615283202038,
+          "phase_drift": -0.9006432243557322,
+          "phase_independent": 0.004467865439440477,
+          "sparse_correlated": 0.7282786203442588,
+          "reference_contamination": -0.04746746869289442,
+          "point_vs_contextual": 0.8493846695253058
+        }
+      },
+      "cpd_ratio": {
+        "mean_delta_AP": 0.22965076370905507,
+        "min_AP": 0.024905031283581982,
+        "worst_delta_AP": -0.9521389408261796,
+        "scenario_means": {
+          "pure_phase": 0.749013201649299,
+          "multimodal_normal": 0.2608670840866364,
+          "phase_drift": -0.9142442240139669,
+          "phase_independent": 0.001588389513512469,
+          "sparse_correlated": 0.708334917808018,
+          "reference_contamination": -0.01185440214112592,
+          "point_vs_contextual": 0.8138503790610125
+        }
+      },
+      "score_fusion_baseline": {
+        "mean_delta_AP": 0.1238371902249768,
+        "min_AP": 0.029920758953683565,
+        "worst_delta_AP": -0.37674078814554635,
+        "scenario_means": {
+          "pure_phase": 0.45869537411418027,
+          "multimodal_normal": 0.2134529899194355,
+          "phase_drift": -0.1989919014733131,
+          "phase_independent": -7.886011282899272e-05,
+          "sparse_correlated": 0.16917198397873354,
+          "reference_contamination": -0.03723204424726172,
+          "point_vs_contextual": 0.2618427893958922
+        }
+      }
+    }
+  }
+}
