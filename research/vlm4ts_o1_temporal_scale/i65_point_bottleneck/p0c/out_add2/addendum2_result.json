@@ -1,0 +1,13 @@
+{
+ "addendum2_sha256": "2a251be450909a4ccbff086ce40e97983274e812aab953e461425f488fe18ee0",
+ "script_sha256": "0035517c98768656e755fe41c8f832166b31b3ce3d096fc4ec47197af9170e7e",
+ "tsb_metrics_sha256": "13957d15d3ebb2b743a4bebfa3a68af31e82a58ecc568557b4081ad90e38094d",
+ "tsb_basic_metrics_sha256": "1fcddedf5ada1d5221f39ee568c7fddb9e7181bd7e1c19636c2cbecf40c97707",
+ "win": 24,
+ "wall_s": 358.7,
+ "A3_committed_VUS_means_elayer_A": {
+  "A0_FIXED": 0.44,
+  "PONLY": 0.495,
+  "DIFF": 0.903
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "addendum_sha256": "d220a1dd70e15d1f7320c30fa7b45eb6749a8fad38b73f058b60e11048d5d4b9",
+ "script_sha256": "3c3da77a0ce58d548fa2acfa300c9d0ea339fef6a245c7fa6f54865fb012bc19",
+ "harmonic_gates_maxabs": 8.326672684688674e-17,
+ "n_series": 24,
+ "K": 10,
+ "G1_committed_M1": {
+  "A_w240": 0.065,
+  "B_w28": 0.3101
+ },
+ "ceiling_ORIG_s0.01": {
+  "240": 0.05778687256016071,
+  "60": 0.1961856645453586,
+  "28": 0.3236769743321287
+ },
+ "wall_s": 117.7
+}
