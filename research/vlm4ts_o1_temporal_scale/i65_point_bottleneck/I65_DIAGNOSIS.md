@@ -1,5 +1,7 @@
 # Issue #65 — ViT4TS 單點異常資訊瓶頸：研究診斷與路線裁決
 
+> **修訂通知（2026-11-07，append-only）：** Reviewer（PR #66 comment 6702468004）判定 `DIAG_READOUT_PRIORITY_ACCEPTED_WITH_SCOPE / RO1_PROTOCOL_REVISION_REQUIRED / NO_RO1_EXECUTION_AUTHORIZED`。本文的「上限／ceiling」、C1 的解讀、A2／A3 與 AUDIT 比較的措辭，以 [`I65_REVISION_1.md`](I65_REVISION_1.md) 勘誤 E1–E6 為準。§9 的 RO-1 v1 作廢，改由 [`RO1_PROTOCOL_v2.md`](RO1_PROTOCOL_v2.md) 取代（未封存、未授權）。以下原文保留不改。
+
 > **性質：** 研究診斷（docs＋最小 CPU 合成）。依 Issue #65 授權：repo／文獻唯讀、已提交結果唯讀核對、有界 CPU 純合成。
 > **本次做了：** 讀 repo（`main` 6417bed、`research/ram-design-review` 78a99e9、`research/ppm-patch-phase-memory` 2cfeeb6、`research/cpd-conditional-phase-density` 7c3c8bd）與上游 VLM4TS `0be0fc5`（5 個檔案 sha256 與 `gx_geometry/sources/SOURCE_MANIFEST.json` 相符）；重算已提交 CSV 的分組平均；P0-C 純合成 CPU 診斷（宣告先於執行，見 `p0c/`）。
 > **沒有做：** 0 CLIP 載入、0 encode、0 GPU、0 新真實資料、0 新標籤讀取、0 token cache 讀取、0 kuo 存取、0 VLM API、0 訓練；沒有改任何 sealed 檔、主線 scorer 或 PR #62／#64。
