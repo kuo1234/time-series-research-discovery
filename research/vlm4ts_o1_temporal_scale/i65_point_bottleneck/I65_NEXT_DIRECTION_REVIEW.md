@@ -190,3 +190,16 @@ Q1–Q4 都指向同一個從未被變動的元件：**兩個 token 怎麼比**�
 - [x] 反方論證包含直接先例與污染失敗模式，並轉成可否證的預測（H-G3）與對照（Wx、C）。
 - [x] 第一步是 label-free 閘門，可以在讀標籤前判 NO-GO（記取 GIR 的教訓）。
 - [ ] Ledoit–Wolf 在 896 維、A3 每條約 5,625 個 token（25 窗 × 225）下的條件數尚未檢查；若病態，需在封存前以合成資料確認數值穩定。這是工程前置，不是調參。
+
+## 11. 補充：與 `VIT4TS_REDESIGN_PROPOSAL.md`（main）的關係（append）
+
+該提案的 R1–R8 中，沒有任何模組是比較度量，所以 M-G 不重複。另外兩個模組與本評估相關：
+
+- **R4（局部性較好的 backbone，例如 DINOv2＋registers）** 與 O1（背景 outlier token）同源。M-G0 的 i3 可以先以 label-free 方式量測 outlier token 是否集中在背景，作為 R4／O1 的前置證據。i3 只作描述，不作 gate。
+- **R5（寬畫布：解耦時間解析度與上下文）** 是 readout／尺度線上最強的競爭方向：
+  - **支持它的新證據：** P0-C Addendum 1 顯示讀出寬度固定在像素上，所以提高 px／點而保留 240 點上下文，理論上能同時取得 w28 的定位與 w240 的脈絡。
+  - **列為第二順位的理由：**
+    1. 它需要更換 backbone（DINOv2）或內插 CLIP 位置嵌入，這兩者都會同時改變特徵，與 E-ENC、E-LAYER「換特徵就有 family 反轉」的教訓混淆；
+    2. 需要大量新 encode，也需要先查新（R5 原文的要求）；
+    3. 主要收益仍在 |diff| 領先的點族。
+  - 若 M-G0 判 `MG_NOT_IDENTIFIABLE`，建議 owner 在「R5 查新＋最小合成可辨識性檢查」與 readout backlog 之間選擇。
