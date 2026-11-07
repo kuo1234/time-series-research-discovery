@@ -1,4 +1,4 @@
-"""M-G1 launch wrapper (MG1_PROTOCOL_v1_AMENDMENT_1). Runs BEFORE any GT read; leaves the sealed mg1_eval.py unchanged.
+"""M-G1 launch wrapper (MG1_PROTOCOL_v1_AMENDMENT_1; length spec corrected by AMENDMENT_2). Runs BEFORE any GT read; leaves the sealed mg1_eval.py unchanged.
 Pre-label (A1-1, A1-2): SHA of every sealed input vs constants below; label-free completeness of the 145 vectors and the committed
 MM-D reference table. Any failure -> TECH_STOP, mg1_eval.py is never started (no claim file, no label read).
 Then runs mg1_eval.py once. Post-run (A1-3): completeness of mg1 outputs per arm; failure -> M-G1 result marked INVALID (kept, not rerun).
@@ -37,10 +37,11 @@ def main():
         z = np.load(p)
         if sorted(z.files) != sorted(ARMS): probs.append([k, "arms", z.files]); continue
         if (G, f) not in T.index: probs.append([k, "no_T"]); continue
-        n = int((int(T[(G, f)]) - W) / S) + 1
+        Tn = int(T[(G, f)]); n = int((Tn - W) / S) + 1; L = (n - 1) * S + W          # A2: stitched point-level length (mm_score.fuse)
+        if not (0 <= Tn - L < S): probs.append([k, "stitch_vs_T", L, Tn]); continue  # align_anomaly_vector pads the < S tail to T
         for a in ARMS:
             v = z[a]
-            if v.ndim != 1 or len(v) != n or not np.isfinite(v).all(): probs.append([k, a, v.shape, n])
+            if v.ndim != 1 or len(v) != L or not np.isfinite(v).all(): probs.append([k, a, v.shape, L])
     rep["checks"]["vectors"] = {"n": len(vman), "problems": probs}
     if probs: fail("pre_label", "vector_completeness", problems=probs[:30])
     # A1-2b committed MM-D reference table: unique keys, exact series set, labeled counts per arm
