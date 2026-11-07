@@ -6,8 +6,10 @@ import numpy as np
 UPG, MANG, SEAL, P0C, OUTG = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3]), pathlib.Path(sys.argv[4]).resolve(), pathlib.Path(sys.argv[5])
 NWG = int(sys.argv[6]) if len(sys.argv) > 6 else 8
 OUTG.mkdir(parents=True, exist_ok=True)
+_ARGV = list(sys.argv)  # engineering fix (run-1 hung): restore argv after loading A1, else spawned Pool workers re-parse a clobbered argv
 sys.argv = [sys.argv[0], UPG, MANG, str(P0C / "P0C_ADDENDUM_1.md"), str(OUTG)]
 spec = importlib.util.spec_from_file_location("a1", P0C / "p0c_addendum1.py"); A1 = importlib.util.module_from_spec(spec); spec.loader.exec_module(A1)
+sys.argv = _ARGV
 R = A1.R; WIN = 24; T = A1.T; W = 240; ST = 60; N = (T - W) // ST + 1
 def _strokes(k): return A1.strokes(k)
 
@@ -73,10 +75,10 @@ def main():
     tech_ok = par <= 1e-9 and checks["stitch_mean_vs_upstream_max"] <= 1e-12 and checks["nearest_vs_kron_exact"]
     sv = V.groupby(["map", "readout", "s"])[["VUS", "AP"]].mean().reset_index(); sv.to_csv(OUTG / "gate0_summary.csv", index=False)
     sp = Pf.groupby(["map", "readout"]).agg(fwhm_med=("fwhm", "median"), offset_med=("offset", "median")).reset_index(); sp.to_csv(OUTG / "gate0_psf_summary.csv", index=False)
-    g = {}
+    g = {}  # engineering fix (run-2 crash): DataFrame.map is a method, so column access must be df["map"]
     for m in ("FUSED_OR", "FUSED_MEAN"):
-        fF = float(sp[(sp.map == m) & (sp.readout == "FIXED")].fwhm_med.iloc[0]); fG = float(sp[(sp.map == m) & (sp.readout == "GIR")].fwhm_med.iloc[0])
-        vF = float(sv[(sv.map == m) & (sv.readout == "FIXED") & (sv.s == 0.01)].VUS.iloc[0]); vG = float(sv[(sv.map == m) & (sv.readout == "GIR") & (sv.s == 0.01)].VUS.iloc[0])
+        fF = float(sp[(sp["map"] == m) & (sp.readout == "FIXED")].fwhm_med.iloc[0]); fG = float(sp[(sp["map"] == m) & (sp.readout == "GIR")].fwhm_med.iloc[0])
+        vF = float(sv[(sv["map"] == m) & (sv.readout == "FIXED") & (sv.s == 0.01)].VUS.iloc[0]); vG = float(sv[(sv["map"] == m) & (sv.readout == "GIR") & (sv.s == 0.01)].VUS.iloc[0])
         g[m] = {"fwhm_FIXED": fF, "fwhm_GIR": fG, "ratio": fG / fF, "G0b": fG <= 0.70 * fF, "VUS_FIXED": vF, "VUS_GIR": vG, "dVUS": vG - vF, "G0c": vG - vF >= 0.03}
     label = ("GATE0_TECH_FAIL" if not tech_ok else "GATE0_PASS" if all(v["G0b"] and v["G0c"] for v in g.values()) else "RO_PURE_NOT_IDENTIFIABLE")
     res = {"label": label, "seal_sha256": sha(SEAL), "script_sha256": sha(__file__), "G0a": {"fixed_vs_addendum2_maxabs": par, **checks}, "bounds": g,
