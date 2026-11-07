@@ -1,0 +1,91 @@
+{
+ "amendment_sha256": "3a4e7f83b7cc6d8668ed1f9703693183328ed5e2b4a66ded26c289a358280110",
+ "script_sha256": "5cfefc8400037b816265a738667ae396172ed1dc015997f64550fbe810cf6e2c",
+ "env": {
+  "python": "3.11.16",
+  "numpy": "2.4.6",
+  "sklearn": "1.9.1",
+  "scipy": "1.17.1",
+  "dtype": "float64",
+  "eigh": "numpy.linalg.eigh",
+  "cpu_count": 15
+ },
+ "selftest_maxabs": 0.0,
+ "cases": {
+  "S1": {
+   "shrinkage": 0.09760197032859416,
+   "lam_min": 0.005444969286479152,
+   "lam_max": 1.4862653419126874,
+   "lam_mean": 0.05578749351214983,
+   "cond_before": 272.96119844116555,
+   "participation_ratio": 55.208872818249844,
+   "cond_after": 272.96119844116555,
+   "n_floored": 0,
+   "status": "OK"
+  },
+  "S2": {
+   "shrinkage": 0.03950861014019432,
+   "lam_min": 0.009040701240415583,
+   "lam_max": 1.802366382759984,
+   "lam_mean": 0.22567527253236805,
+   "cond_before": 199.36134762452707,
+   "participation_ratio": 189.37825152957404,
+   "cond_after": 199.36134762452707,
+   "n_floored": 0,
+   "status": "OK",
+   "fit_seconds": 0.344
+  },
+  "S3": {
+   "shrinkage": 0.026681231852471437,
+   "lam_min": 0.01898167646534035,
+   "lam_max": 132.77683467313634,
+   "lam_mean": 0.674723602140762,
+   "cond_before": 6995.000410821489,
+   "participation_ratio": 7.097562243608933,
+   "cond_after": 6995.000410821489,
+   "n_floored": 0,
+   "status": "OK",
+   "outlier_dir_gain_over_random_median": [
+    0.014401553174021229,
+    0.014396933659667993,
+    0.014672162333088837
+   ]
+  },
+  "S4": {
+   "shrinkage": 0.996508365770274,
+   "lam_min": 0.9974677535771913,
+   "lam_max": 1.0029982000376712,
+   "lam_mean": 0.9996810123367954,
+   "cond_before": 1.0055444864665009,
+   "participation_ratio": 895.9982523473691,
+   "cond_after": 1.0055444864665009,
+   "n_floored": 0,
+   "status": "OK",
+   "oewk_P_seconds": 0.196,
+   "rho_W_C": 0.9999612755375622
+  },
+  "S5": {
+   "shrinkage": 0.006402417993891759,
+   "lam_min": 0.0057789221242758775,
+   "lam_max": 10.233323943511769,
+   "lam_mean": 0.3304382367820756,
+   "cond_before": 1770.8014960997673,
+   "participation_ratio": 34.14296735712599,
+   "cond_after": 1770.8014960997673,
+   "n_floored": 0,
+   "status": "OK",
+   "rho_W_C": 0.02074412394456142,
+   "synthetic_auroc_C": 0.4934116809116809,
+   "synthetic_auroc_Wcos": 0.41000910098132326
+  }
+ },
+ "requirements": {
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S4": true,
+  "S5": true
+ },
+ "label": "MG0_NUMERIC_PREFLIGHT_PASS",
+ "wall_s": 2.8
+}
