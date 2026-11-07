@@ -203,3 +203,7 @@ Q1–Q4 都指向同一個從未被變動的元件：**兩個 token 怎麼比**�
     2. 需要大量新 encode，也需要先查新（R5 原文的要求）；
     3. 主要收益仍在 |diff| 領先的點族。
   - 若 M-G0 判 `MG_NOT_IDENTIFIABLE`，建議 owner 在「R5 查新＋最小合成可辨識性檢查」與 readout backlog 之間選擇。
+
+## 12. 修訂指標（append，2026-11-07）
+
+Reviewer 第四輪（6704708378、6704713728）接受 M-G 方向（`MG_DIRECTION_GO`），但要求修訂 M-G0。§6.1 的 M-G0 草稿與其 pooled-median 閘門**作廢**，由 [`MG0_PROTOCOL_v1.md`](MG0_PROTOCOL_v1.md) 取代。§0、§3、§4 中「已窮盡」、「repo 0 筆」與 2609.03826 的措辭，以該檔 §6 的收回與降級為準。
