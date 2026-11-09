@@ -1,0 +1,3 @@
+P11SC_SMOKE=1 on kuo (cached tokens only; 0 encode; no labels), series A3 TS1, A3 TS10, NAB_Art art_daily_flatmiddle, A4 TS1, A4 TS10:
+S1 FULL vs Paper11-C OEWK stitched vector: max|d| = 0.0 for all 5 (bit-identical).
+S2 single-scale path, M0 (medref) P-only vs saved PONLY: max|d| <= 1.56e-7; M0 FULL vs saved FIXED <= 1.16e-7.
