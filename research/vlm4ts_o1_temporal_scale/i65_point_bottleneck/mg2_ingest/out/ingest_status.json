@@ -1,0 +1,36 @@
+{
+ "status": "DONE",
+ "commit": "b2c0d46c2971dcbfe71e26087b6d231998bb91c2",
+ "n_files": 35,
+ "n_eligible_sessions": 33,
+ "T_min": 745,
+ "T_max": 1327,
+ "n_win_min": 9,
+ "n_win_max": 19,
+ "total_q_V_lt3": 3,
+ "sessions_degenerate": 0,
+ "channel_session_ineligible": 33,
+ "nonfinite_total": 0,
+ "dup_ts_total": 0,
+ "nonmonotonic_total": 0,
+ "bad_timestamps_total": 0,
+ "distinct_start_dates": 3,
+ "start_dates": [
+  "2020-02-08",
+  "2020-03-01",
+  "2020-03-09"
+ ],
+ "sessions_spanning_dates": 0,
+ "sessions_per_date": {
+  "2020-02-08": 10,
+  "2020-03-01": 4,
+  "2020-03-09": 19
+ },
+ "parity_all_ok": true,
+ "header_variants": [
+  "datetime|Accelerometer1RMS|Accelerometer2RMS|Current|Pressure|Temperature|Thermocouple|Voltage|Volume Flow RateRMS",
+  "datetime|Accelerometer1RMS|Accelerometer2RMS|Current|Pressure|Temperature|Thermocouple|Voltage|Volume Flow RateRMS|anomaly|changepoint"
+ ],
+ "wall_s": 19.9,
+ "runner_sha256": "2fcfef1f7be76bdb132c4074cde232431aa77c0d7bea811dc5b90281bc572e04"
+}
