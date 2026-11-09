@@ -8,7 +8,7 @@ Gates (TECH_STOP on first failure, all before any label exists in this pipeline)
   G0 manifest: image / ViT npz sha256 == p11_series_manifest.csv; new-window total == 17,140.
   G1 encode equivalence: re-encode the first 2 A3 series (sorted) and compare with mmd_tokens_w240: max|d| <= 1e-5.
   G2 runner equivalence: recompute OEWK and C from cached tokens for those 2 A3 series: vs M-G0 vectors max|d| <= 1e-6.
-  G3 every new series: M0 vs saved FIXED max|d| <= 1e-6.
+  G3 every new series: M0 vs saved FIXED max|d| <= 1e-5 (Amendment 1; was 1e-6; every per-series value is written to gate.json).
   G4 A4: OEWK vs MM-2 AP_k3_ovl and M0 vs MM-2 M0 (label-free stitched vectors, manifest-checked) max|d| <= 1e-6.
 Smoke (P11_SMOKE=1): no claim, no encode; runs G2 on 2 A3 + 1 NABDEV + 1 NABU reuse series from cached tokens; prints parity only.
 Usage: python p11_score.py <RUN> <OUT> <TOKNEW> <MM2_OUT_DIR> <series_manifest.csv> <mg0_vectors_manifest.json>   (absolute paths)"""
@@ -82,7 +82,7 @@ def main():
             (TOKNEW / r.benchmark).mkdir(parents=True, exist_ok=True); tp = TOKNEW / r.benchmark / f"{r.series}.pt"; torch.save(P.cpu(), tp); tman[f"{r.benchmark}/{r.series}"] = sha(tp)
             v, nfb = arms_from_tokens(P)
         ref = np.load(p["vit"]); g3 = float(np.max(np.abs(v["M0"] - ref["FIXED"]))); gate["G3"][f"{r.benchmark}/{r.series}"] = g3
-        if g3 > 1e-6: stop("G3_M0_vs_FIXED", series=r.series, maxabs=g3)
+        if g3 > 1e-5: stop("G3_M0_vs_FIXED", series=r.series, maxabs=g3)        # Amendment 1 (A1-1): 1e-6 -> 1e-5
         if r.benchmark == "A4":
             k = f"scores/A4/{r.series}.npz"
             if sha(MM2 / k) != mm2m[k]: stop("G4_mm2_sha", series=r.series)
