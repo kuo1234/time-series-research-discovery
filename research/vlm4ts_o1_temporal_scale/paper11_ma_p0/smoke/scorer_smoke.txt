@@ -1,0 +1,1 @@
+P11MA_SMOKE=1 on kuo (cached tokens only, 0 encode, no labels): MA1 recompute of 6 AP arms vs MM-2 vectors for A3 TS1, A3 TS10, NAB_Art art_daily_flatmiddle, A4 TS1, A4 TS10 -> max|d| = 0.0 for every arm (bit-identical).
