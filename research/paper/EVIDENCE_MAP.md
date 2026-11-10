@@ -76,3 +76,16 @@ DUET、CvLoss、IGAD、CANDI、frozen-CLIP P2、HAI、O2、P0.5–P0.7、referen
 - E-a：E-CTX 結果中的「0.25 row-quantile 融合時間分數」是 E-CTX 自己的下四分位數讀出，不是上游 ViT4TS 的讀出（每欄最高 60 個 row 的平均）。第 8 列的 E1／E2 判定不變。
 - E-b：A0 token 經 `ln_post`，E-LAYER 的 B6／B9 沒有經過；第 9–10 列的數字與 `STAGE_B_HARM` 不變，但「較淺層較局部」的解讀要加註混淆。
 - 詳見 [CORRECTIONS_Ea_Eb.md](CORRECTIONS_Ea_Eb.md)。
+
+## 6. 原論文 11 組三軌（2026-11-10，附加）
+
+> 本節只附加交叉引用；§0–§5 原文不改。引用基準：PR #70 head `0b052e0`（PR #66 → #68 → #70 堆疊）。
+
+| # | 研究 | 改動 | 封存／結果 | 主結果（P1，11 組等權 VUS-PR） | 狀態 |
+|---|---|---|---|---|---|
+| 15 | **PAPER11-C** | (OEWK+C) − OEWK | v1 `f5769c8`＋Amend. 1 `0eef001`；結果 `48713ba`；勘誤 `5b68cb3` | +0.0174 [−0.0037, +0.0408] INCONCLUSIVE；S1（C 從未計算過的 5 組）−0.0429 HARM；OEWK − FIXED +0.0681 [+0.0475, +0.0902] | `EXPLORATORY`（C 停止） |
+| 16 | **PAPER11-MA-P0** | memory 聚合 R0–R5 | `7cf8b46`；結果 `ce16402`；勘誤 `d97dac5` | R0 +0.0323 GAIN、R2 +0.0295 GAIN、R1 +0.0064 NS；R5 = OEWK − FIXED +0.0681 | `EXPLORATORY` |
+| 17 | **PAPER11-SCALE-P0** | 單尺度 vs FULL 融合 | `37b5f57`；結果 `0b052e0`；勘誤 1（2026-11-10） | SP −0.0119 NS（Holm）、SL −0.0151 NS、SM −0.0187 HARM → `FUSION_BASELINE_RETAINED`；H-DIL `DIL_SOURCE_CONFOUNDED_NOT_IDENTIFIED` | `EXPLORATORY` |
+
+- 三軌的總表、增量基準（相對 FIXED，不是 ORIG）、解釋上限、失敗範圍、兩個候選問題，以及主線選項，見 [PAPER11_THREE_TRACKS_SYNTHESIS.md](PAPER11_THREE_TRACKS_SYNTHESIS.md)。
+- §3 讀資料帳不變：paper-11 的 11 組全部已讀。
