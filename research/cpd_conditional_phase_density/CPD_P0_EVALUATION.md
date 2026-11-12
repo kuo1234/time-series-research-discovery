@@ -1,5 +1,8 @@
 # CPD: Conditional Phase Density × Window-kNN — Synthetic P0 Verification & Novelty Audit
 
+> **2026-11-12 REVIEW CORRECTION (authoritative):** [CPD_P0_REVIEW_ERRATUM_20261112.md](CPD_P0_REVIEW_ERRATUM_20261112.md) provides the corrected absolute AP table (notably drift+period error: **0.9412 → 0.0270**, not 0.984 → 0.070) and withdraws unsupported universal-drift/false-alarm, upstream-parity, and mathematical-equivalence claims. All uncorrected figures and scope claims below are historical and superseded.
+
+
 > **Scope / Status:** `SYNTHETIC_CPU_P0_AUTHORIZED / METHOD_FALSIFIED / NO_REAL_DATA / DECISION: P0_NO_GO_MECHANISM`  
 > **Associated Issue:** [Issue #63](https://github.com/kuo1234/time-series-research-discovery/issues/63)  
 > **Relation to Prior Work:** Follow-up to [PR #62](https://github.com/kuo1234/time-series-research-discovery/pull/62) (PPM / PXE negative results) and [Issue #20](https://github.com/kuo1234/time-series-research-discovery/issues/20) (ViT4TS memory matching). Fully isolated independent investigation. No real benchmark data (Yahoo, NAB, SMD, TELCO, UCR) accessed; zero CLIP encodes; zero model weights loaded; zero GPU used; strictly pure NumPy/SciPy CPU synthetic evaluation.
