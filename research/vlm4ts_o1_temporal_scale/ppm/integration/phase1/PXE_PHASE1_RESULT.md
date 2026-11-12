@@ -1,5 +1,8 @@
 # PXE Phase I result: `PHASE_I_STOP_NO_UNIQUE_INTEGRATION_GAIN`
 
+> **2026-11-12 REVIEW CORRECTION (authoritative):** [PXE_PHASE1_REVIEW_ADDENDUM_20261112.md](PXE_PHASE1_REVIEW_ADDENDUM_20261112.md) supersedes the incorrect amendment chronology and the ELB_SMD mixed-estimand CI. The sealed run/results below are historical and unchanged. Do not read the original SMD mean and machine-cluster CI as a matched pair.
+
+
 - **Run.** kuo job 6a246496, using `phase1_replay.py` as amended (amendments 1–2; hash in `SHA256SUMS_PHASE1_AMENDMENT_2`).
   - Pre-registration commit: 0b3c1a8. Amendments: 09d4deb and e38c6e5. Both are execution fixes made before any contrast was computed.
   - Compute: 0 encodes, CPU only.
