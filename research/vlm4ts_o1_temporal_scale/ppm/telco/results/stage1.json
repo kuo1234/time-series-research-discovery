@@ -1,0 +1,66 @@
+{
+ "encodes": 5256,
+ "wall_s": 1757.5,
+ "info": {
+  "TELCO_TS1": {
+   "T": 26496,
+   "windows": 438,
+   "P": 288
+  },
+  "TELCO_TS2": {
+   "T": 26496,
+   "windows": 438,
+   "P": 288
+  },
+  "TELCO_TS3": {
+   "T": 26496,
+   "windows": 438,
+   "P": 288
+  },
+  "TELCO_TS4": {
+   "T": 26496,
+   "windows": 438,
+   "P": 288
+  },
+  "TELCO_TS5": {
+   "T": 26496,
+   "windows": 438,
+   "P": 288
+  },
+  "TELCO_TS6": {
+   "T": 26496,
+   "windows": 438,
+   "P": 288
+  },
+  "TELCO_TS7": {
+   "T": 26496,
+   "windows": 438,
+   "P": 288
+  },
+  "TELCO_TS8": {
+   "T": 26496,
+   "windows": 438,
+   "P": 288
+  },
+  "TELCO_TS9": {
+   "T": 26496,
+   "windows": 438,
+   "P": 288
+  },
+  "TELCO_TS10": {
+   "T": 26496,
+   "windows": 438,
+   "P": 288
+  },
+  "TELCO_TS11": {
+   "T": 26496,
+   "windows": 438,
+   "P": 285
+  },
+  "TELCO_TS12": {
+   "T": 26496,
+   "windows": 438,
+   "P": 288
+  }
+ }
+}

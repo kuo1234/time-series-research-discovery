@@ -1,0 +1,478 @@
+{
+ "decomposition": {
+  "A3": {
+   "n_phase_valid": 100,
+   "phase_gain": {
+    "mean": 0.0291,
+    "ci95": [
+     0.0205,
+     0.039
+    ],
+    "n": 100
+   },
+   "restrict_cost": {
+    "mean": -0.0048,
+    "ci95": [
+     -0.0192,
+     0.008
+    ],
+    "n": 100
+   },
+   "net": {
+    "mean": 0.0243,
+    "ci95": [
+     0.0156,
+     0.0323
+    ],
+    "n": 100
+   },
+   "oracle_gain_mean": 0.0305,
+   "frac_ppm_better": 0.8
+  },
+  "A4": {
+   "n_phase_valid": 100,
+   "phase_gain": {
+    "mean": 0.0232,
+    "ci95": [
+     0.0144,
+     0.0325
+    ],
+    "n": 100
+   },
+   "restrict_cost": {
+    "mean": 0.0022,
+    "ci95": [
+     -0.0114,
+     0.0163
+    ],
+    "n": 100
+   },
+   "net": {
+    "mean": 0.0254,
+    "ci95": [
+     0.015,
+     0.0379
+    ],
+    "n": 100
+   },
+   "oracle_gain_mean": 0.0303,
+   "frac_ppm_better": 0.72
+  },
+  "NABDEV": {
+   "n_phase_valid": 10,
+   "phase_gain": {
+    "mean": 0.1707,
+    "ci95": [
+     0.031,
+     0.3415
+    ],
+    "n": 10
+   },
+   "restrict_cost": {
+    "mean": -0.1224,
+    "ci95": [
+     -0.2606,
+     -0.0093
+    ],
+    "n": 10
+   },
+   "net": {
+    "mean": 0.0483,
+    "ci95": [
+     -0.0217,
+     0.1352
+    ],
+    "n": 10
+   },
+   "oracle_gain_mean": 0.068,
+   "frac_ppm_better": 0.5
+  },
+  "NABU": {
+   "n_phase_valid": 15,
+   "phase_gain": {
+    "mean": 0.0336,
+    "ci95": [
+     -0.0138,
+     0.0989
+    ],
+    "n": 15
+   },
+   "restrict_cost": {
+    "mean": -0.0782,
+    "ci95": [
+     -0.1506,
+     -0.0253
+    ],
+    "n": 15
+   },
+   "net": {
+    "mean": -0.0446,
+    "ci95": [
+     -0.0799,
+     -0.0174
+    ],
+    "n": 15
+   },
+   "oracle_gain_mean": 0.0029,
+   "frac_ppm_better": 0.267
+  },
+  "ELB_SMD": {
+   "n_phase_valid": 21,
+   "phase_gain": {
+    "mean": 0.0111,
+    "ci95": [
+     -0.0053,
+     0.0375
+    ],
+    "n": 21
+   },
+   "restrict_cost": {
+    "mean": -0.0171,
+    "ci95": [
+     -0.0495,
+     0.0077
+    ],
+    "n": 21
+   },
+   "net": {
+    "mean": -0.006,
+    "ci95": [
+     -0.0256,
+     0.0106
+    ],
+    "n": 21
+   },
+   "oracle_gain_mean": 0.0086,
+   "frac_ppm_better": 0.524
+  },
+  "TELCO": {
+   "n_phase_valid": 12,
+   "phase_gain": {
+    "mean": 0.0148,
+    "ci95": [
+     -0.0194,
+     0.0451
+    ],
+    "n": 12
+   },
+   "restrict_cost": {
+    "mean": -0.0312,
+    "ci95": [
+     -0.0667,
+     0.0111
+    ],
+    "n": 12
+   },
+   "net": {
+    "mean": -0.0164,
+    "ci95": [
+     -0.0587,
+     0.0207
+    ],
+    "n": 12
+   },
+   "oracle_gain_mean": 0.0179,
+   "frac_ppm_better": 0.667
+  }
+ },
+ "geometry_spearman": {
+  "restrict_cost~adm_frac": [
+   0.384,
+   1.8e-10
+  ],
+  "restrict_cost~cycles_per_window": [
+   0.379,
+   3.03e-10
+  ],
+  "phase_gain~adm_frac": [
+   -0.235,
+   0.000137
+  ],
+  "phase_gain~cycles_per_window": [
+   -0.212,
+   0.000592
+  ],
+  "net~adm_frac": [
+   0.194,
+   0.00174
+  ],
+  "net~cycles_per_window": [
+   0.213,
+   0.000579
+  ]
+ },
+ "regimes": {
+  "<=1 cycle/window": {
+   "n": 19,
+   "phase_gain": 0.0996,
+   "restrict_cost": -0.0906,
+   "net": 0.0089,
+   "groups": {
+    "TELCO": 12,
+    "NABDEV": 4,
+    "NABU": 2,
+    "ELB_SMD": 1
+   }
+  },
+  "1-3": {
+   "n": 21,
+   "phase_gain": 0.1328,
+   "restrict_cost": -0.1714,
+   "net": -0.0386,
+   "groups": {
+    "A3": 7,
+    "A4": 5,
+    "ELB_SMD": 5,
+    "NABDEV": 2,
+    "NABU": 2
+   }
+  },
+  ">3": {
+   "n": 218,
+   "phase_gain": 0.0146,
+   "restrict_cost": 0.0088,
+   "net": 0.0234,
+   "groups": {
+    "A4": 95,
+    "A3": 93,
+    "ELB_SMD": 15,
+    "NABU": 11,
+    "NABDEV": 4
+   }
+  }
+ },
+ "synthetic": {
+  "A0": {
+   "NEG_cardinality kNN+z(RAND-kNN)": {
+    "ctx": 0.5563,
+    "point": 0.0527,
+    "ctxAP_P24": 0.6339,
+    "ctxAP_P168": 0.4148
+   },
+   "NEG_windowphase kNN+z(PHWIN-RAND)": {
+    "ctx": 0.6526,
+    "point": 0.0609,
+    "ctxAP_P24": 0.6389,
+    "ctxAP_P168": 0.6776
+   },
+   "PPM": {
+    "ctx": 0.7597,
+    "point": 0.0552,
+    "ctxAP_P24": 0.8454,
+    "ctxAP_P168": 0.6033
+   },
+   "PXE=kNN+z(PPM-RAND)": {
+    "ctx": 0.8466,
+    "point": 0.0616,
+    "ctxAP_P24": 0.9134,
+    "ctxAP_P168": 0.7247
+   },
+   "kNN": {
+    "ctx": 0.6656,
+    "point": 0.0696,
+    "ctxAP_P24": 0.6496,
+    "ctxAP_P168": 0.6946
+   },
+   "kNN+z(PPM)": {
+    "ctx": 0.7378,
+    "point": 0.0642,
+    "ctxAP_P24": 0.754,
+    "ctxAP_P168": 0.7083
+   },
+   "kNN+z(PPM-kNN)": {
+    "ctx": 0.8386,
+    "point": 0.0547,
+    "ctxAP_P24": 0.9568,
+    "ctxAP_P168": 0.6231
+   },
+   "rankavg(kNN,PPM)": {
+    "ctx": 0.723,
+    "point": 0.0665,
+    "ctxAP_P24": 0.7245,
+    "ctxAP_P168": 0.7204
+   }
+  },
+  "A0_contrasts_ctxAP": {
+   "PXE - NEG_cardinality kNN+z(RAND-kNN)": {
+    "mean": 0.2902,
+    "ci95": [
+     0.2295,
+     0.3487
+    ],
+    "n": 48
+   },
+   "PXE - NEG_windowphase kNN+z(PHWIN-RAND)": {
+    "mean": 0.1939,
+    "ci95": [
+     0.1427,
+     0.2495
+    ],
+    "n": 48
+   },
+   "PXE - PPM": {
+    "mean": 0.0869,
+    "ci95": [
+     0.0525,
+     0.1192
+    ],
+    "n": 48
+   },
+   "PXE - kNN": {
+    "mean": 0.181,
+    "ci95": [
+     0.1281,
+     0.2377
+    ],
+    "n": 48
+   },
+   "PXE - kNN+z(PPM)": {
+    "mean": 0.1088,
+    "ci95": [
+     0.068,
+     0.151
+    ],
+    "n": 48
+   },
+   "PXE - kNN+z(PPM-kNN)": {
+    "mean": 0.008,
+    "ci95": [
+     -0.0264,
+     0.0428
+    ],
+    "n": 48
+   },
+   "PXE - rankavg(kNN,PPM)": {
+    "mean": 0.1235,
+    "ci95": [
+     0.0804,
+     0.1682
+    ],
+    "n": 48
+   }
+  },
+  "A0_contrast_pointAP_PXE-kNN": {
+   "mean": -0.008,
+   "ci95": [
+    -0.026,
+    0.0118
+   ],
+   "n": 48
+  },
+  "B7": {
+   "NEG_cardinality kNN+z(RAND-kNN)": {
+    "ctx": 0.7868,
+    "point": 0.0674,
+    "ctxAP_P24": 0.81,
+    "ctxAP_P168": 0.7447
+   },
+   "NEG_windowphase kNN+z(PHWIN-RAND)": {
+    "ctx": 0.8472,
+    "point": 0.0696,
+    "ctxAP_P24": 0.8209,
+    "ctxAP_P168": 0.8951
+   },
+   "PPM": {
+    "ctx": 0.8917,
+    "point": 0.0605,
+    "ctxAP_P24": 0.9252,
+    "ctxAP_P168": 0.8305
+   },
+   "PXE=kNN+z(PPM-RAND)": {
+    "ctx": 0.9389,
+    "point": 0.0714,
+    "ctxAP_P24": 0.9465,
+    "ctxAP_P168": 0.9251
+   },
+   "kNN": {
+    "ctx": 0.8011,
+    "point": 0.0868,
+    "ctxAP_P24": 0.7553,
+    "ctxAP_P168": 0.8848
+   },
+   "kNN+z(PPM)": {
+    "ctx": 0.875,
+    "point": 0.0786,
+    "ctxAP_P24": 0.8564,
+    "ctxAP_P168": 0.9089
+   },
+   "kNN+z(PPM-kNN)": {
+    "ctx": 0.9478,
+    "point": 0.0654,
+    "ctxAP_P24": 0.9776,
+    "ctxAP_P168": 0.8936
+   },
+   "rankavg(kNN,PPM)": {
+    "ctx": 0.8526,
+    "point": 0.0774,
+    "ctxAP_P24": 0.8195,
+    "ctxAP_P168": 0.9129
+   }
+  },
+  "B7_contrasts_ctxAP": {
+   "PXE - NEG_cardinality kNN+z(RAND-kNN)": {
+    "mean": 0.1521,
+    "ci95": [
+     0.1118,
+     0.1953
+    ],
+    "n": 48
+   },
+   "PXE - NEG_windowphase kNN+z(PHWIN-RAND)": {
+    "mean": 0.0917,
+    "ci95": [
+     0.0628,
+     0.1233
+    ],
+    "n": 48
+   },
+   "PXE - PPM": {
+    "mean": 0.0472,
+    "ci95": [
+     0.0233,
+     0.0754
+    ],
+    "n": 48
+   },
+   "PXE - kNN": {
+    "mean": 0.1378,
+    "ci95": [
+     0.0959,
+     0.1838
+    ],
+    "n": 48
+   },
+   "PXE - kNN+z(PPM)": {
+    "mean": 0.0639,
+    "ci95": [
+     0.0438,
+     0.0863
+    ],
+    "n": 48
+   },
+   "PXE - kNN+z(PPM-kNN)": {
+    "mean": -0.0089,
+    "ci95": [
+     -0.0236,
+     0.0068
+    ],
+    "n": 48
+   },
+   "PXE - rankavg(kNN,PPM)": {
+    "mean": 0.0863,
+    "ci95": [
+     0.0569,
+     0.1181
+    ],
+    "n": 48
+   }
+  },
+  "B7_contrast_pointAP_PXE-kNN": {
+   "mean": -0.0154,
+   "ci95": [
+    -0.0346,
+    0.0054
+   ],
+   "n": 48
+  }
+ }
+}
