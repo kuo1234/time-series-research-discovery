@@ -1,0 +1,95 @@
+{
+ "n_series": 492,
+ "per_benchmark": {
+  "A1": {
+   "series": 67,
+   "windows": 1338
+  },
+  "A2": {
+   "series": 100,
+   "windows": 2000
+  },
+  "A3": {
+   "series": 100,
+   "windows": 2500
+  },
+  "A4": {
+   "series": 100,
+   "windows": 2500
+  },
+  "MSL": {
+   "series": 27,
+   "windows": 2105
+  },
+  "NAB_AWS": {
+   "series": 17,
+   "windows": 1071
+  },
+  "NAB_AdEx": {
+   "series": 5,
+   "windows": 116
+  },
+  "NAB_Art": {
+   "series": 6,
+   "windows": 384
+  },
+  "NAB_Traffic": {
+   "series": 7,
+   "windows": 236
+  },
+  "NAB_Tweets": {
+   "series": 10,
+   "windows": 2610
+  },
+  "SMAP": {
+   "series": 53,
+   "windows": 9197
+  }
+ },
+ "windows_total": 24057,
+ "reuse_series": 145,
+ "reuse_windows": 6917,
+ "new_series": 347,
+ "new_windows": 17140,
+ "n_win_mismatch": 0,
+ "nonfinite": 0,
+ "series_with_V_lt3": [
+  {
+   "benchmark": "A1",
+   "series": "YAHOOA1_real_54",
+   "n_win": 9,
+   "q_V_lt3": 3
+  },
+  {
+   "benchmark": "A1",
+   "series": "YAHOOA1_real_62",
+   "n_win": 9,
+   "q_V_lt3": 3
+  }
+ ],
+ "reuse_missing_vector": 0,
+ "reuse_missing_token": 0,
+ "duplicate_value_groups": [
+  [
+   "A3Benchmark-TS4",
+   "A4Benchmark-TS4"
+  ],
+  [
+   "YAHOOA1_real_24",
+   "YAHOOA1_real_53"
+  ],
+  [
+   "YAHOOA1_real_18",
+   "YAHOOA1_real_49"
+  ],
+  [
+   "YAHOOA1_real_12",
+   "YAHOOA1_real_33"
+  ]
+ ],
+ "label_files_sha256": {
+  "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw/anomalies.csv": "6cf32d4b91cfb9b9f47d3b717379f08a7b20dee885bccc03c6157b5e8bf2e633",
+  "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw/anomalies.csv": "e9c117fe883bcdd4a007659ae9c29a67c73e183cb7194f3e0653b5d67ae20156",
+  "/home/p76141495/vlm4ts_phase_r/e_expand/data/raw/anomalies.csv": "fa5fcf42a080ae282eae409db28df65eca80a0389196434b55ee41708fce9aae"
+ }
+}
