@@ -1,0 +1,188 @@
+{
+ "repo": "waico/SKAB",
+ "commit": "b2c0d46c2971dcbfe71e26087b6d231998bb91c2",
+ "tag_v0.9.0_commit": "80bac4a00d9cd2a277a6fda8f6a6d5936b892bd2",
+ "note": "GitHub tree API metadata only (path, bytes, git blob sha1); no file content read",
+ "files": [
+  {
+   "path": "data/README.md",
+   "bytes": 2462,
+   "git_blob_sha1": "34b96e57d7efa68bda18884527618d166052d0c8"
+  },
+  {
+   "path": "data/anomaly-free/anomaly-free.csv",
+   "bytes": 814703,
+   "git_blob_sha1": "cbad1cdbe8c64db96e4a750c89af327224987469"
+  },
+  {
+   "path": "data/other/1.csv",
+   "bytes": 70326,
+   "git_blob_sha1": "1d5cb568fbd330367d3af3f57d2ffe37bc3d68b6"
+  },
+  {
+   "path": "data/other/10.csv",
+   "bytes": 124516,
+   "git_blob_sha1": "ef35c57b869390be8ca1ddf9a6de518f86cd744c"
+  },
+  {
+   "path": "data/other/11.csv",
+   "bytes": 112720,
+   "git_blob_sha1": "9887341c06a845f372f64ddc26cb3b71e2dd94c5"
+  },
+  {
+   "path": "data/other/12.csv",
+   "bytes": 99534,
+   "git_blob_sha1": "5f1e94f1ff74992c92c632fee358299dd8a8bc85"
+  },
+  {
+   "path": "data/other/13.csv",
+   "bytes": 87634,
+   "git_blob_sha1": "3a6a89a7c5e63d1a5beb6358748ba1aafed9456c"
+  },
+  {
+   "path": "data/other/14.csv",
+   "bytes": 85828,
+   "git_blob_sha1": "c3934e4d80b842fb114711dbf586798d25f5c82e"
+  },
+  {
+   "path": "data/other/2.csv",
+   "bytes": 73661,
+   "git_blob_sha1": "dd66fd4413c28890447d062a69759b42c06fbbb1"
+  },
+  {
+   "path": "data/other/3.csv",
+   "bytes": 107404,
+   "git_blob_sha1": "42c6ba2e36ff3b7e25e4a90dfa6c25a93dc7ac82"
+  },
+  {
+   "path": "data/other/4.csv",
+   "bytes": 112334,
+   "git_blob_sha1": "c453c17da21df13c6609d76df0dbfab2d4a62426"
+  },
+  {
+   "path": "data/other/5.csv",
+   "bytes": 108203,
+   "git_blob_sha1": "f302805c7afb73e215cb9b8af874232720871678"
+  },
+  {
+   "path": "data/other/6.csv",
+   "bytes": 107422,
+   "git_blob_sha1": "8fbda89f0245c38fee59bac9e7349394bb660d5d"
+  },
+  {
+   "path": "data/other/7.csv",
+   "bytes": 102054,
+   "git_blob_sha1": "326c7b4f2f0beb430674e7328fcbc8daf22d4c9a"
+  },
+  {
+   "path": "data/other/8.csv",
+   "bytes": 107600,
+   "git_blob_sha1": "2676697f46974ae32de8c1a9775a89431dc9e0ab"
+  },
+  {
+   "path": "data/other/9.csv",
+   "bytes": 108481,
+   "git_blob_sha1": "5f7ec3c03b535dbafa1ed3d18e0f4679e0c4a69a"
+  },
+  {
+   "path": "data/valve1/0.csv",
+   "bytes": 110346,
+   "git_blob_sha1": "2ce187800cfc29a3fc533250b62149f68f55c0ee"
+  },
+  {
+   "path": "data/valve1/1.csv",
+   "bytes": 110330,
+   "git_blob_sha1": "d4ce8f6ed422f22efb2c2679f735fc3dd5ea60c5"
+  },
+  {
+   "path": "data/valve1/10.csv",
+   "bytes": 110623,
+   "git_blob_sha1": "a441bf8e7038af7cb52cd0e7005e9cbeccceb37e"
+  },
+  {
+   "path": "data/valve1/11.csv",
+   "bytes": 110166,
+   "git_blob_sha1": "026521ed3d29a0ca86845f3514260973c59d8571"
+  },
+  {
+   "path": "data/valve1/12.csv",
+   "bytes": 110061,
+   "git_blob_sha1": "51b0d94b3e53375a2eab9ef5ac85789e6e08afbc"
+  },
+  {
+   "path": "data/valve1/13.csv",
+   "bytes": 110455,
+   "git_blob_sha1": "fe426d4fc5d495d7c4abcab6d9ddc4fa100ea2a5"
+  },
+  {
+   "path": "data/valve1/14.csv",
+   "bytes": 110181,
+   "git_blob_sha1": "d1cab0dce9c90c1a47ff844cb6a16e66e2c2ef42"
+  },
+  {
+   "path": "data/valve1/15.csv",
+   "bytes": 111352,
+   "git_blob_sha1": "dc0813ec1163e1e43ae6947ce99556c90971cedd"
+  },
+  {
+   "path": "data/valve1/2.csv",
+   "bytes": 103507,
+   "git_blob_sha1": "70e2f50cbe6463c4dfcc95c6f6d40d67be94e7e5"
+  },
+  {
+   "path": "data/valve1/3.csv",
+   "bytes": 110534,
+   "git_blob_sha1": "2792f18d7832e79117725da7046a17a5f40f2dee"
+  },
+  {
+   "path": "data/valve1/4.csv",
+   "bytes": 105634,
+   "git_blob_sha1": "2cfb48e20657e00562e49ba5658a1ef304750404"
+  },
+  {
+   "path": "data/valve1/5.csv",
+   "bytes": 111575,
+   "git_blob_sha1": "65418bfb531d7e4ef894a0d6b00eac3a27b0dabd"
+  },
+  {
+   "path": "data/valve1/6.csv",
+   "bytes": 111676,
+   "git_blob_sha1": "3a3fd32f0f232fcfb31e9268629837a0c8228a58"
+  },
+  {
+   "path": "data/valve1/7.csv",
+   "bytes": 105941,
+   "git_blob_sha1": "3fb99f907437f4e0419e7737dd2619abe4b14a03"
+  },
+  {
+   "path": "data/valve1/8.csv",
+   "bytes": 110305,
+   "git_blob_sha1": "290ba1a262657e06ff04cee5a022655d0068e463"
+  },
+  {
+   "path": "data/valve1/9.csv",
+   "bytes": 110586,
+   "git_blob_sha1": "4e57a96cb5739ceba6c2ca9318c1d5f43e3b80ff"
+  },
+  {
+   "path": "data/valve2/0.csv",
+   "bytes": 109156,
+   "git_blob_sha1": "85ec83c9a4c3c2af065387466dc5d5b45758c8d9"
+  },
+  {
+   "path": "data/valve2/1.csv",
+   "bytes": 102680,
+   "git_blob_sha1": "d2426c2390c2a5b14f973ff418a8becb8938c970"
+  },
+  {
+   "path": "data/valve2/2.csv",
+   "bytes": 109005,
+   "git_blob_sha1": "a4c1abe69c1caedf0ccc9bd86d62bf421acc2b75"
+  },
+  {
+   "path": "data/valve2/3.csv",
+   "bytes": 96048,
+   "git_blob_sha1": "12475370ef2d4817ce7158dcb42b4664442c8a41"
+  }
+ ]
+}

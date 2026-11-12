@@ -1,0 +1,787 @@
+{
+ "status": "DONE",
+ "encodes_new": 17140,
+ "encodes_G1": 50,
+ "n_scores": 492,
+ "G1_max": 0.0,
+ "G2_max": 9.840678959205373e-08,
+ "G3_max": 4.784825308637912e-06,
+ "G4_max": 0.0,
+ "k_fallback_queries": {
+  "A1/YAHOOA1_real_54": 3,
+  "A1/YAHOOA1_real_62": 3
+ },
+ "scores_manifest_sha256": "db0b4c147b90b6b6b35d6a49f82d3649f5145d6141a802a405b7b4b14da1e883",
+ "runner_sha256": "000ca6f9cbc409ec67abf5fb00c52cface446ab1097234c91b3277523eb3b29a",
+ "mm_score_sha256": "33f37bf6280b3f1ca2c3f6300e159e875ef58a248bcc2602329d874e9ebbf351",
+ "wall_s": 1092.2,
+ "detail": {
+  "G1": {
+   "A3Benchmark-TS1": 0.0,
+   "A3Benchmark-TS10": 0.0
+  },
+  "G2": {
+   "A3/A3Benchmark-TS1": {
+    "OEWK_vs_mg0cos": 0.0,
+    "C_vs_mg0C": 0.0,
+    "M0_vs_FIXED": 8.627307912512094e-08
+   },
+   "A3/A3Benchmark-TS10": {
+    "OEWK_vs_mg0cos": 0.0,
+    "C_vs_mg0C": 0.0,
+    "M0_vs_FIXED": 9.840678959205373e-08
+   }
+  },
+  "G3": {
+   "MSL/MSL_M-6": 9.847553498337769e-08,
+   "MSL/MSL_M-1": 5.990415043177766e-08,
+   "MSL/MSL_M-2": 7.475964468317553e-08,
+   "MSL/MSL_S-2": 1.0902841756667541e-07,
+   "MSL/MSL_P-10": 7.898017570506788e-08,
+   "MSL/MSL_T-4": 8.139578798471714e-08,
+   "MSL/MSL_T-5": 7.265394739172995e-08,
+   "MSL/MSL_F-7": 7.396292824035644e-08,
+   "MSL/MSL_M-3": 7.345912589329373e-08,
+   "MSL/MSL_M-4": 6.889697948264661e-08,
+   "MSL/MSL_M-5": 6.882031557131629e-08,
+   "MSL/MSL_P-15": 7.282229759486558e-08,
+   "MSL/MSL_C-1": 8.569674478375866e-08,
+   "MSL/MSL_C-2": 6.760262169502873e-08,
+   "MSL/MSL_T-12": 9.149926430418454e-08,
+   "MSL/MSL_T-13": 9.430069224103388e-08,
+   "MSL/MSL_F-4": 7.633386467365e-08,
+   "MSL/MSL_F-5": 8.356340663873141e-08,
+   "MSL/MSL_D-14": 1.4114838069873015e-07,
+   "MSL/MSL_T-9": 6.850689315829328e-08,
+   "MSL/MSL_P-14": 8.41306166260436e-08,
+   "MSL/MSL_T-8": 1.0263499505142049e-07,
+   "MSL/MSL_P-11": 1.2130915175156964e-07,
+   "MSL/MSL_D-15": 6.727192225497447e-08,
+   "MSL/MSL_D-16": 6.781558101187635e-08,
+   "MSL/MSL_M-7": 1.2028105905725894e-07,
+   "MSL/MSL_F-8": 1.3145401286940306e-07,
+   "SMAP/SMAP_P-1": 9.533359172919642e-08,
+   "SMAP/SMAP_S-1": 7.037565017548042e-08,
+   "SMAP/SMAP_E-1": 9.555606714922726e-08,
+   "SMAP/SMAP_E-2": 1.1471784464034407e-07,
+   "SMAP/SMAP_E-3": 8.560999710527373e-08,
+   "SMAP/SMAP_E-4": 7.941409377321129e-08,
+   "SMAP/SMAP_E-5": 6.226361241867817e-08,
+   "SMAP/SMAP_E-6": 1.1775524678958593e-07,
+   "SMAP/SMAP_E-7": 7.879351206913077e-08,
+   "SMAP/SMAP_E-8": 7.185998134040528e-08,
+   "SMAP/SMAP_E-9": 6.02796913634629e-08,
+   "SMAP/SMAP_E-10": 8.038635920804005e-08,
+   "SMAP/SMAP_E-11": 6.900705876167201e-08,
+   "SMAP/SMAP_E-12": 8.670353762729732e-08,
+   "SMAP/SMAP_E-13": 7.58694947977645e-08,
+   "SMAP/SMAP_A-1": 7.231096340360953e-07,
+   "SMAP/SMAP_D-1": 8.808826310047202e-08,
+   "SMAP/SMAP_P-3": 6.335742520902077e-08,
+   "SMAP/SMAP_D-2": 1.2337872891399204e-07,
+   "SMAP/SMAP_D-3": 8.681432098200936e-08,
+   "SMAP/SMAP_D-4": 7.48071073558565e-08,
+   "SMAP/SMAP_A-2": 8.428265783899658e-08,
+   "SMAP/SMAP_A-3": 7.114908123773134e-08,
+   "SMAP/SMAP_A-4": 6.125959545189019e-08,
+   "SMAP/SMAP_G-1": 6.139121122572533e-08,
+   "SMAP/SMAP_G-2": 4.784825308637912e-06,
+   "SMAP/SMAP_D-5": 8.298315433419301e-08,
+   "SMAP/SMAP_D-6": 7.559635457898839e-08,
+   "SMAP/SMAP_D-7": 7.841975548789071e-08,
+   "SMAP/SMAP_F-1": 7.564025352596593e-08,
+   "SMAP/SMAP_P-4": 4.784825308637912e-06,
+   "SMAP/SMAP_G-3": 8.034378615705273e-08,
+   "SMAP/SMAP_T-1": 7.257375675417954e-08,
+   "SMAP/SMAP_T-2": 7.110065027016166e-08,
+   "SMAP/SMAP_D-8": 4.784825308637912e-06,
+   "SMAP/SMAP_D-9": 1.1273723588001161e-07,
+   "SMAP/SMAP_F-2": 8.50707951235985e-08,
+   "SMAP/SMAP_G-4": 9.259915658040019e-08,
+   "SMAP/SMAP_T-3": 1.0505036513938637e-07,
+   "SMAP/SMAP_D-11": 7.898430225139474e-08,
+   "SMAP/SMAP_D-12": 1.0424488754157135e-07,
+   "SMAP/SMAP_B-1": 8.650704072521442e-08,
+   "SMAP/SMAP_G-6": 7.331408520550031e-08,
+   "SMAP/SMAP_G-7": 8.192284690206053e-08,
+   "SMAP/SMAP_P-7": 1.1226743096282021e-07,
+   "SMAP/SMAP_R-1": 7.231096340360953e-07,
+   "SMAP/SMAP_A-5": 1.21261224179936e-07,
+   "SMAP/SMAP_A-6": 1.3225126429400325e-07,
+   "SMAP/SMAP_A-7": 1.0122930045597389e-07,
+   "SMAP/SMAP_D-13": 9.23378624395621e-08,
+   "SMAP/SMAP_A-8": 8.673029075478844e-08,
+   "SMAP/SMAP_A-9": 8.384319967469356e-08,
+   "SMAP/SMAP_F-3": 7.70850818454516e-08,
+   "A1/YAHOOA1_real_1": 1.1005218895215885e-07,
+   "A1/YAHOOA1_real_2": 1.5393920033135444e-07,
+   "A1/YAHOOA1_real_3": 8.754834619068008e-08,
+   "A1/YAHOOA1_real_4": 7.202671652162262e-08,
+   "A1/YAHOOA1_real_5": 6.639701173594137e-08,
+   "A1/YAHOOA1_real_6": 8.063760078419469e-08,
+   "A1/YAHOOA1_real_7": 6.65418128098505e-08,
+   "A1/YAHOOA1_real_8": 7.026060798442924e-08,
+   "A1/YAHOOA1_real_9": 8.802583623818139e-08,
+   "A1/YAHOOA1_real_10": 1.0900902472354979e-07,
+   "A1/YAHOOA1_real_11": 8.119934388761685e-08,
+   "A1/YAHOOA1_real_12": 1.0475585798114251e-07,
+   "A1/YAHOOA1_real_13": 8.670389241294263e-08,
+   "A1/YAHOOA1_real_14": 1.046542524307803e-07,
+   "A1/YAHOOA1_real_15": 7.571425889030259e-08,
+   "A1/YAHOOA1_real_16": 8.793378168583249e-08,
+   "A1/YAHOOA1_real_17": 5.7232431280307416e-08,
+   "A1/YAHOOA1_real_18": 6.224700595247601e-08,
+   "A1/YAHOOA1_real_19": 7.530137106914747e-08,
+   "A1/YAHOOA1_real_20": 8.115026137178738e-08,
+   "A1/YAHOOA1_real_21": 8.377730306707853e-08,
+   "A1/YAHOOA1_real_22": 1.0787777132703624e-07,
+   "A1/YAHOOA1_real_23": 9.151194509116056e-08,
+   "A1/YAHOOA1_real_24": 8.159393646844926e-08,
+   "A1/YAHOOA1_real_25": 1.0087657726504107e-07,
+   "A1/YAHOOA1_real_26": 6.281160656179674e-08,
+   "A1/YAHOOA1_real_27": 8.557988925850246e-08,
+   "A1/YAHOOA1_real_28": 5.864891897133795e-08,
+   "A1/YAHOOA1_real_29": 5.885083895207366e-08,
+   "A1/YAHOOA1_real_30": 1.3429446406310053e-07,
+   "A1/YAHOOA1_real_31": 5.299843283679273e-08,
+   "A1/YAHOOA1_real_32": 7.025723837428277e-08,
+   "A1/YAHOOA1_real_33": 1.0475585798114251e-07,
+   "A1/YAHOOA1_real_34": 7.947647670536462e-08,
+   "A1/YAHOOA1_real_35": 5.3235115357597174e-08,
+   "A1/YAHOOA1_real_36": 7.428673381298934e-08,
+   "A1/YAHOOA1_real_37": 9.44833008359458e-08,
+   "A1/YAHOOA1_real_38": 8.728872555319178e-08,
+   "A1/YAHOOA1_real_39": 7.817306080237785e-08,
+   "A1/YAHOOA1_real_40": 5.6250778340816154e-08,
+   "A1/YAHOOA1_real_41": 7.688793819682349e-08,
+   "A1/YAHOOA1_real_42": 7.968476635478172e-08,
+   "A1/YAHOOA1_real_43": 1.345877188585476e-07,
+   "A1/YAHOOA1_real_44": 9.412068139452723e-08,
+   "A1/YAHOOA1_real_45": 9.284121210706431e-08,
+   "A1/YAHOOA1_real_46": 8.158122485196762e-08,
+   "A1/YAHOOA1_real_47": 6.512837739253152e-08,
+   "A1/YAHOOA1_real_48": 8.37651809443285e-08,
+   "A1/YAHOOA1_real_49": 6.224700595247601e-08,
+   "A1/YAHOOA1_real_50": 8.281236484747323e-08,
+   "A1/YAHOOA1_real_51": 1.1946650984445695e-07,
+   "A1/YAHOOA1_real_52": 1.2477966161023035e-07,
+   "A1/YAHOOA1_real_53": 8.159393646844926e-08,
+   "A1/YAHOOA1_real_54": 1.352013894520554e-07,
+   "A1/YAHOOA1_real_55": 1.0128995620722892e-07,
+   "A1/YAHOOA1_real_56": 1.3792888629154954e-07,
+   "A1/YAHOOA1_real_57": 8.560783849864695e-08,
+   "A1/YAHOOA1_real_58": 1.1782442500135604e-07,
+   "A1/YAHOOA1_real_59": 8.986980561814795e-08,
+   "A1/YAHOOA1_real_60": 6.524826814957585e-08,
+   "A1/YAHOOA1_real_61": 1.0038537924528246e-07,
+   "A1/YAHOOA1_real_62": 9.394408118437725e-08,
+   "A1/YAHOOA1_real_63": 6.32444768083884e-08,
+   "A1/YAHOOA1_real_64": 1.0073462555076906e-07,
+   "A1/YAHOOA1_real_65": 8.787736724413797e-08,
+   "A1/YAHOOA1_real_66": 6.796458845714781e-08,
+   "A1/YAHOOA1_real_67": 8.285563597894285e-08,
+   "A2/YAHOOA2_synthetic_1": 7.089336494237042e-08,
+   "A2/YAHOOA2_synthetic_2": 1.2170421366530793e-07,
+   "A2/YAHOOA2_synthetic_3": 8.414391315658687e-08,
+   "A2/YAHOOA2_synthetic_4": 1.3877878303480973e-07,
+   "A2/YAHOOA2_synthetic_5": 8.475386591849654e-08,
+   "A2/YAHOOA2_synthetic_6": 9.083197242965024e-08,
+   "A2/YAHOOA2_synthetic_7": 1.4896438793599032e-07,
+   "A2/YAHOOA2_synthetic_8": 1.145631822463411e-07,
+   "A2/YAHOOA2_synthetic_9": 1.1481516015710014e-07,
+   "A2/YAHOOA2_synthetic_10": 1.1804367433532192e-07,
+   "A2/YAHOOA2_synthetic_11": 7.995596036647346e-08,
+   "A2/YAHOOA2_synthetic_12": 1.1347348410906122e-07,
+   "A2/YAHOOA2_synthetic_13": 8.840232182394381e-08,
+   "A2/YAHOOA2_synthetic_14": 5.8370553557285376e-08,
+   "A2/YAHOOA2_synthetic_15": 8.019751987498047e-08,
+   "A2/YAHOOA2_synthetic_16": 9.487056794321713e-08,
+   "A2/YAHOOA2_synthetic_17": 5.396457039563707e-08,
+   "A2/YAHOOA2_synthetic_18": 8.589397059582948e-08,
+   "A2/YAHOOA2_synthetic_19": 8.534508208479785e-08,
+   "A2/YAHOOA2_synthetic_20": 1.327765827424665e-07,
+   "A2/YAHOOA2_synthetic_21": 9.328014517057115e-08,
+   "A2/YAHOOA2_synthetic_22": 9.707782104573237e-08,
+   "A2/YAHOOA2_synthetic_23": 1.0850158920633346e-07,
+   "A2/YAHOOA2_synthetic_24": 6.566165136612234e-08,
+   "A2/YAHOOA2_synthetic_25": 1.0119411138209689e-07,
+   "A2/YAHOOA2_synthetic_26": 1.1183186371388487e-07,
+   "A2/YAHOOA2_synthetic_27": 8.543954662515452e-08,
+   "A2/YAHOOA2_synthetic_28": 7.832203822305539e-08,
+   "A2/YAHOOA2_synthetic_29": 1.3943983906417046e-07,
+   "A2/YAHOOA2_synthetic_30": 1.2604997627618797e-07,
+   "A2/YAHOOA2_synthetic_31": 7.738940832613395e-08,
+   "A2/YAHOOA2_synthetic_32": 9.507664603530808e-08,
+   "A2/YAHOOA2_synthetic_33": 9.354008723844176e-08,
+   "A2/YAHOOA2_synthetic_34": 6.940332267918459e-08,
+   "A2/YAHOOA2_synthetic_35": 7.622214769076319e-08,
+   "A2/YAHOOA2_synthetic_36": 5.642808646733055e-08,
+   "A2/YAHOOA2_synthetic_37": 5.702812502089705e-08,
+   "A2/YAHOOA2_synthetic_38": 4.8090256346555726e-08,
+   "A2/YAHOOA2_synthetic_39": 1.3056116886234204e-07,
+   "A2/YAHOOA2_synthetic_40": 8.385305904495821e-08,
+   "A2/YAHOOA2_synthetic_41": 8.693779438712079e-08,
+   "A2/YAHOOA2_synthetic_42": 9.40041071581521e-08,
+   "A2/YAHOOA2_synthetic_43": 1.3418928311581535e-07,
+   "A2/YAHOOA2_synthetic_44": 8.708151671282804e-08,
+   "A2/YAHOOA2_synthetic_45": 9.983268541013945e-08,
+   "A2/YAHOOA2_synthetic_46": 1.0492336238038247e-07,
+   "A2/YAHOOA2_synthetic_47": 1.3645969640374567e-07,
+   "A2/YAHOOA2_synthetic_48": 5.989893874652763e-08,
+   "A2/YAHOOA2_synthetic_49": 1.329581758302556e-07,
+   "A2/YAHOOA2_synthetic_50": 8.301133139210215e-08,
+   "A2/YAHOOA2_synthetic_51": 6.71969171764375e-08,
+   "A2/YAHOOA2_synthetic_52": 8.243849895089861e-08,
+   "A2/YAHOOA2_synthetic_53": 7.116955852426443e-08,
+   "A2/YAHOOA2_synthetic_54": 6.834543386097236e-08,
+   "A2/YAHOOA2_synthetic_55": 7.384119537351408e-08,
+   "A2/YAHOOA2_synthetic_56": 6.945620239368067e-08,
+   "A2/YAHOOA2_synthetic_57": 7.851021500970834e-08,
+   "A2/YAHOOA2_synthetic_58": 1.3842841008887552e-07,
+   "A2/YAHOOA2_synthetic_59": 9.126737543496688e-08,
+   "A2/YAHOOA2_synthetic_60": 9.45138668023704e-08,
+   "A2/YAHOOA2_synthetic_61": 6.591942540434825e-08,
+   "A2/YAHOOA2_synthetic_62": 7.592346723539478e-08,
+   "A2/YAHOOA2_synthetic_63": 5.8038198982868217e-08,
+   "A2/YAHOOA2_synthetic_64": 6.885575612458616e-08,
+   "A2/YAHOOA2_synthetic_65": 9.728680305277904e-08,
+   "A2/YAHOOA2_synthetic_66": 9.09564487200365e-08,
+   "A2/YAHOOA2_synthetic_67": 1.2520715832187168e-07,
+   "A2/YAHOOA2_synthetic_68": 1.3031073311381425e-07,
+   "A2/YAHOOA2_synthetic_69": 1.1728398412527707e-07,
+   "A2/YAHOOA2_synthetic_70": 1.1101688300596546e-07,
+   "A2/YAHOOA2_synthetic_71": 1.3277564765712402e-07,
+   "A2/YAHOOA2_synthetic_72": 1.2959847468796415e-07,
+   "A2/YAHOOA2_synthetic_73": 6.259233932548458e-08,
+   "A2/YAHOOA2_synthetic_74": 7.319587350812506e-08,
+   "A2/YAHOOA2_synthetic_75": 8.827168380964867e-08,
+   "A2/YAHOOA2_synthetic_76": 8.449839117297131e-08,
+   "A2/YAHOOA2_synthetic_77": 1.0198796775336139e-07,
+   "A2/YAHOOA2_synthetic_78": 8.688608582607671e-08,
+   "A2/YAHOOA2_synthetic_79": 1.0485807104554379e-07,
+   "A2/YAHOOA2_synthetic_80": 8.832894989041495e-08,
+   "A2/YAHOOA2_synthetic_81": 8.999627770095442e-08,
+   "A2/YAHOOA2_synthetic_82": 6.983811758065617e-08,
+   "A2/YAHOOA2_synthetic_83": 1.0893887606583386e-07,
+   "A2/YAHOOA2_synthetic_84": 8.470579699465519e-08,
+   "A2/YAHOOA2_synthetic_85": 8.194853295950821e-08,
+   "A2/YAHOOA2_synthetic_86": 8.582857142364064e-08,
+   "A2/YAHOOA2_synthetic_87": 9.317620586202224e-08,
+   "A2/YAHOOA2_synthetic_88": 7.248488551742094e-08,
+   "A2/YAHOOA2_synthetic_89": 8.898834402693012e-08,
+   "A2/YAHOOA2_synthetic_90": 8.044573692606027e-08,
+   "A2/YAHOOA2_synthetic_91": 9.758143256800855e-08,
+   "A2/YAHOOA2_synthetic_92": 6.758187863498133e-08,
+   "A2/YAHOOA2_synthetic_93": 8.898774035356882e-08,
+   "A2/YAHOOA2_synthetic_94": 1.2716950479468858e-07,
+   "A2/YAHOOA2_synthetic_95": 7.093214539344306e-08,
+   "A2/YAHOOA2_synthetic_96": 1.2878740782151787e-07,
+   "A2/YAHOOA2_synthetic_97": 1.010526414699231e-07,
+   "A2/YAHOOA2_synthetic_98": 9.003755254907708e-08,
+   "A2/YAHOOA2_synthetic_99": 7.387197899222375e-08,
+   "A2/YAHOOA2_synthetic_100": 1.1949497096680473e-07,
+   "A4/A4Benchmark-TS1": 7.084743970653395e-08,
+   "A4/A4Benchmark-TS2": 8.588064696890552e-08,
+   "A4/A4Benchmark-TS3": 7.811253489170555e-08,
+   "A4/A4Benchmark-TS4": 8.579968451688513e-08,
+   "A4/A4Benchmark-TS5": 9.177706716823053e-08,
+   "A4/A4Benchmark-TS6": 7.183850518621693e-08,
+   "A4/A4Benchmark-TS7": 1.0320356518683793e-07,
+   "A4/A4Benchmark-TS8": 5.440945097939798e-08,
+   "A4/A4Benchmark-TS9": 6.658383218394182e-08,
+   "A4/A4Benchmark-TS10": 1.1617010835240915e-07,
+   "A4/A4Benchmark-TS11": 7.81741862493357e-08,
+   "A4/A4Benchmark-TS12": 1.1622746982908883e-07,
+   "A4/A4Benchmark-TS13": 5.720798076924716e-08,
+   "A4/A4Benchmark-TS14": 1.164732268132962e-07,
+   "A4/A4Benchmark-TS15": 4.793662171376223e-08,
+   "A4/A4Benchmark-TS16": 6.99520751948346e-08,
+   "A4/A4Benchmark-TS17": 7.892924756142117e-08,
+   "A4/A4Benchmark-TS18": 6.88137553606083e-08,
+   "A4/A4Benchmark-TS19": 6.41706084797411e-08,
+   "A4/A4Benchmark-TS20": 7.154688538152376e-08,
+   "A4/A4Benchmark-TS21": 1.2372435322094422e-07,
+   "A4/A4Benchmark-TS22": 1.4853978139162116e-07,
+   "A4/A4Benchmark-TS23": 7.67620362829291e-08,
+   "A4/A4Benchmark-TS24": 9.248106712378412e-08,
+   "A4/A4Benchmark-TS25": 9.425670427498645e-08,
+   "A4/A4Benchmark-TS26": 7.145533083285915e-08,
+   "A4/A4Benchmark-TS27": 7.33226361085415e-08,
+   "A4/A4Benchmark-TS28": 1.6651849858023704e-07,
+   "A4/A4Benchmark-TS29": 6.75001170721834e-08,
+   "A4/A4Benchmark-TS30": 5.7127165969950155e-08,
+   "A4/A4Benchmark-TS31": 8.566662097059252e-08,
+   "A4/A4Benchmark-TS32": 6.101119714996273e-08,
+   "A4/A4Benchmark-TS33": 1.0942565979721319e-07,
+   "A4/A4Benchmark-TS34": 6.285993131571743e-08,
+   "A4/A4Benchmark-TS35": 8.104187872171043e-08,
+   "A4/A4Benchmark-TS36": 8.534756219119588e-08,
+   "A4/A4Benchmark-TS37": 6.375569799182967e-08,
+   "A4/A4Benchmark-TS38": 6.257903829853806e-08,
+   "A4/A4Benchmark-TS39": 7.342520055853008e-08,
+   "A4/A4Benchmark-TS40": 7.343388491731773e-08,
+   "A4/A4Benchmark-TS41": 8.378140772813403e-08,
+   "A4/A4Benchmark-TS42": 1.0422337821253125e-07,
+   "A4/A4Benchmark-TS43": 1.0760639786167037e-07,
+   "A4/A4Benchmark-TS44": 5.987535586782222e-08,
+   "A4/A4Benchmark-TS45": 6.647854663976993e-08,
+   "A4/A4Benchmark-TS46": 9.104313248436968e-08,
+   "A4/A4Benchmark-TS47": 7.510978972113946e-08,
+   "A4/A4Benchmark-TS48": 1.2086108270442653e-07,
+   "A4/A4Benchmark-TS49": 1.0033637132950135e-07,
+   "A4/A4Benchmark-TS50": 1.0169544198412872e-07,
+   "A4/A4Benchmark-TS51": 1.260340175834873e-07,
+   "A4/A4Benchmark-TS52": 5.904997343181284e-08,
+   "A4/A4Benchmark-TS53": 1.2188907626276002e-07,
+   "A4/A4Benchmark-TS54": 6.86870192251332e-08,
+   "A4/A4Benchmark-TS55": 7.564261186865373e-08,
+   "A4/A4Benchmark-TS56": 6.252371456683115e-08,
+   "A4/A4Benchmark-TS57": 5.999321553429304e-08,
+   "A4/A4Benchmark-TS58": 9.088367436405065e-08,
+   "A4/A4Benchmark-TS59": 7.029846531281247e-08,
+   "A4/A4Benchmark-TS60": 7.017123040964357e-08,
+   "A4/A4Benchmark-TS61": 6.264479065348771e-08,
+   "A4/A4Benchmark-TS62": 1.1435152399985604e-07,
+   "A4/A4Benchmark-TS63": 7.856530202798861e-08,
+   "A4/A4Benchmark-TS64": 5.858952498161152e-08,
+   "A4/A4Benchmark-TS65": 8.414303117459943e-08,
+   "A4/A4Benchmark-TS66": 5.536308327058759e-08,
+   "A4/A4Benchmark-TS67": 5.2871288722111665e-08,
+   "A4/A4Benchmark-TS68": 8.256377134058246e-08,
+   "A4/A4Benchmark-TS69": 8.418004099342014e-08,
+   "A4/A4Benchmark-TS70": 9.154615310258407e-08,
+   "A4/A4Benchmark-TS71": 9.160454489398617e-08,
+   "A4/A4Benchmark-TS72": 9.995711613280944e-08,
+   "A4/A4Benchmark-TS73": 6.1833206943529e-08,
+   "A4/A4Benchmark-TS74": 7.476827844354883e-08,
+   "A4/A4Benchmark-TS75": 1.5720825798093419e-07,
+   "A4/A4Benchmark-TS76": 5.496461870369007e-08,
+   "A4/A4Benchmark-TS77": 7.564641720664289e-08,
+   "A4/A4Benchmark-TS78": 1.1677078590177636e-07,
+   "A4/A4Benchmark-TS79": 8.365225505346796e-08,
+   "A4/A4Benchmark-TS80": 6.67573464147031e-08,
+   "A4/A4Benchmark-TS81": 8.977776493751533e-08,
+   "A4/A4Benchmark-TS82": 1.0332602439627747e-07,
+   "A4/A4Benchmark-TS83": 5.261857091709565e-08,
+   "A4/A4Benchmark-TS84": 8.93609638091819e-08,
+   "A4/A4Benchmark-TS85": 7.46973392723449e-08,
+   "A4/A4Benchmark-TS86": 1.0826520564083397e-07,
+   "A4/A4Benchmark-TS87": 6.7368328915407e-08,
+   "A4/A4Benchmark-TS88": 7.619441565187568e-08,
+   "A4/A4Benchmark-TS89": 1.1495252754539775e-07,
+   "A4/A4Benchmark-TS90": 6.045452666247897e-08,
+   "A4/A4Benchmark-TS91": 6.772796598553121e-08,
+   "A4/A4Benchmark-TS92": 6.690160019723335e-08,
+   "A4/A4Benchmark-TS93": 1.2592066535310753e-07,
+   "A4/A4Benchmark-TS94": 8.027684370026655e-08,
+   "A4/A4Benchmark-TS95": 7.654065253132059e-08,
+   "A4/A4Benchmark-TS96": 8.482241531382329e-08,
+   "A4/A4Benchmark-TS97": 7.325107939659681e-08,
+   "A4/A4Benchmark-TS98": 6.954280692972326e-08,
+   "A4/A4Benchmark-TS99": 7.292973373818068e-08,
+   "A4/A4Benchmark-TS100": 1.0009896350693381e-07
+  },
+  "G4": {
+   "A4Benchmark-TS1": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS2": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS3": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS4": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS5": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS6": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS7": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS8": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS9": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS10": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS11": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS12": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS13": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS14": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS15": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS16": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS17": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS18": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS19": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS20": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS21": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS22": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS23": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS24": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS25": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS26": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS27": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS28": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS29": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS30": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS31": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS32": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS33": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS34": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS35": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS36": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS37": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS38": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS39": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS40": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS41": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS42": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS43": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS44": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS45": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS46": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS47": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS48": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS49": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS50": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS51": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS52": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS53": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS54": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS55": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS56": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS57": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS58": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS59": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS60": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS61": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS62": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS63": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS64": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS65": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS66": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS67": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS68": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS69": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS70": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS71": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS72": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS73": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS74": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS75": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS76": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS77": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS78": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS79": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS80": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS81": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS82": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS83": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS84": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS85": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS86": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS87": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS88": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS89": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS90": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS91": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS92": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS93": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS94": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS95": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS96": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS97": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS98": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS99": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   },
+   "A4Benchmark-TS100": {
+    "OEWK_vs_MM2": 0.0,
+    "M0_vs_MM2": 0.0
+   }
+  }
+ }
+}

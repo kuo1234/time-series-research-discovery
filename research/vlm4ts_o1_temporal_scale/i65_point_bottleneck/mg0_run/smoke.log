@@ -1,0 +1,6 @@
+TOKENS_OK {'A3': 1, 'NABDEV': 1, 'NABU': 1}
+FIT_DONE 9.6
+A3 A3Benchmark-TS1 25 1.57 parity 0.00e+00
+NABDEV art_daily_flatmiddle 64 4.8 parity 0.00e+00
+NABU TravelTime_387 38 2.01 parity 0.00e+00
+SMOKE_DONE parity {'A3/A3Benchmark-TS1': 0.0, 'NABDEV/art_daily_flatmiddle': 0.0, 'NABU/TravelTime_387': 0.0} cells {('C', 'OK'): 9, ('Wcos', 'OK'): 9, ('WcosR64', 'OK'): 9, ('WxS', 'OK'): 9, ('Wxms', 'OK'): 9, ('cos', 'OK'): 9} fit_status {'OK': 9} tech [] finite_metrics True wall 18.0

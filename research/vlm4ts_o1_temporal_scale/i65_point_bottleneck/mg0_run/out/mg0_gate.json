@@ -1,0 +1,61 @@
+{
+ "label_NAB_primary": "MG0_DISTANCE_PERTURBATION_OBSERVED",
+ "NAB_n": 45,
+ "NAB_perturbed_Wcos": 41,
+ "NAB_perturbed_C": 39,
+ "NAB_perturbed_WxS": 44,
+ "A3_perturbed_Wcos_secondary": 98,
+ "strata_perturbed_counts": {
+  "NABDEV": {
+   "n": 11,
+   "Wcos|cos": 10,
+   "C|cos": 10,
+   "WxS|cos": 11,
+   "Wxms|cos": 9,
+   "WcosR64|cos": 10,
+   "Wcos|C": 10,
+   "Wcos|WxS": 10
+  },
+  "NABU": {
+   "n": 34,
+   "Wcos|cos": 31,
+   "C|cos": 29,
+   "WxS|cos": 33,
+   "Wxms|cos": 30,
+   "WcosR64|cos": 33,
+   "Wcos|C": 32,
+   "Wcos|WxS": 33
+  },
+  "A3": {
+   "n": 100,
+   "Wcos|cos": 98,
+   "C|cos": 75,
+   "WxS|cos": 98,
+   "Wxms|cos": 91,
+   "WcosR64|cos": 100,
+   "Wcos|C": 96,
+   "Wcos|WxS": 95
+  }
+ },
+ "tech": [],
+ "parity_max": 0.0,
+ "Wcos_fallback_frac": 0.0,
+ "cell_status_counts": {
+  "C|OK": 435,
+  "Wcos|OK": 435,
+  "WcosR64|OK": 435,
+  "WxS|OK": 435,
+  "Wxms|OK": 435,
+  "cos|OK": 435
+ },
+ "env": {
+  "sklearn": "1.7.2",
+  "numpy": "1.26.4",
+  "torch": "2.13.0+cu130",
+  "mm_score_sha256": "33f37bf6280b3f1ca2c3f6300e159e875ef58a248bcc2602329d874e9ebbf351",
+  "runner_sha256": "dcd61bde566691bf2edc26dfb31f8a6780f1fd7d600e7831118286a6298130b2",
+  "eigh": "numpy.linalg.eigh float64",
+  "lw": "sklearn LedoitWolf(assume_centered=False)"
+ },
+ "wall_s": 1065.4
+}
