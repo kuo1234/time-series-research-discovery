@@ -22,3 +22,10 @@ Docs only：0 GPU、0 encode、0 下載、0 標籤存取、0 調參。引用基�
 - 子代理筆記中的 `RECOMPUTED` 數字未經 Reviewer 審查；D1–D5 正文只在明確標示時引用。
 
 - 2026-11-04 勘誤 E-a／E-b（列讀出名稱、encoder 取層）的交叉引用見 [CORRECTIONS_Ea_Eb.md](CORRECTIONS_Ea_Eb.md)；主要判定與數字不變。
+
+## 2026-11-10 附加：原論文 11 組三軌綜整
+
+- Reviewer 第十四輪（PR #70 comment 6759117088）`RESEARCH_SYNTHESIS_NEXT`。
+- [PAPER11_THREE_TRACKS_SYNTHESIS.md](PAPER11_THREE_TRACKS_SYNTHESIS.md)：Centering／Memory／Scale 三輪的 protocol／commit／hash／主結果／負面／異質性／因果限制／先例總表；增量基準分層；兩個可被反例推翻的候選問題（未授權）；主線選項交 Owner。docs-only。
+- `appendix/paper11_three_tracks_descriptive.csv`：由 `p11sc_per_series_arm.csv`（@`0b052e0`）唯讀重算的描述表（`RECOMPUTED`，非封存統計量）。
+- EVIDENCE_MAP 附加 §6（第 15–17 列）。
