@@ -44,3 +44,20 @@ def fixture(scenario, seed):
         np.testing.assert_array_equal(order(test[:,2:]),order(original[:,2:]))
         np.testing.assert_array_equal(test[:,:2],original[:,:2])
     return ref, cal, test, labels, original
+
+
+def relation_diagnostic(scenario, x):
+    """Generator-truth diagnostic only; never passed to a detector or pair filter."""
+    if scenario not in ('linear_relation', 'nonlinear_relation'):
+        return {'applicable': False}
+    a, b = x[:, :2], x[:, 2:]
+    if scenario == 'linear_relation':
+        expected, radius = a, .30
+    else:
+        angle = 2 * np.arctan2(a[:, 1], a[:, 0])
+        expected = np.column_stack([np.cos(angle), np.sin(angle)])
+        radius = .20
+    distance = np.linalg.norm(b - expected, axis=1)
+    return dict(applicable=True, radius=radius, rows=len(x),
+                fraction_within_radius=float(np.mean(distance <= radius)),
+                median_distance=float(np.median(distance)))

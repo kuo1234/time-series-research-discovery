@@ -26,3 +26,13 @@ class ModelContract(unittest.TestCase):
             with self.assertRaises(ValueError): Detector('joint_gaussian').fit(value)
 
 if __name__=='__main__': unittest.main()
+
+class NeuralOrientation(unittest.TestCase):
+    def test_nce_scores_broken_relation_higher(self):
+        from data import sample,derangement
+        ref=sample('nonlinear_relation',1024,9001)
+        query=sample('nonlinear_relation',512,9002)
+        broken=query.copy()
+        broken[:,2:]=query[derangement(len(query),np.random.default_rng(9003)),2:]
+        model=Detector('nce',seed=9004).fit(ref)
+        self.assertGreater(float(model.score(broken).mean()),float(model.score(query).mean()))

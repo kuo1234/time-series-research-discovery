@@ -1,7 +1,7 @@
 """Immutable CPU assay runs; output path must not exist."""
 import argparse,csv,hashlib,json,pathlib,platform,time
 import numpy as np
-from data import fixture
+from data import fixture,relation_diagnostic
 from models import Detector
 from evaluate import metrics,contrast
 
@@ -23,6 +23,10 @@ def main():
         for seed in seeds:
             ref,cal,test,labels,original=fixture(scenario,seed)
             stem=f'{scenario}_{seed}'
+            save(out/(stem+'_construction.json'),dict(
+                original=relation_diagnostic(scenario,original),
+                constructed=relation_diagnostic(scenario,test),
+                changed_rows=relation_diagnostic(scenario,test[np.any(test!=original,axis=1)])))
             np.savez_compressed(out/(stem+'_fixture.npz'),reference=ref,calibration=cal,test=test,labels=labels,original=original)
             scores={}; costs={}
             for arm in Detector.ARMS:
@@ -42,7 +46,7 @@ def main():
     contrasts={a:contrast([lookup[('nonlinear_relation','nce',s)]-lookup[('nonlinear_relation',a,s)] for s in seeds]) for a in ['joint_gaussian','joint_knn','mlp_predictor']}
     viable=means['nonlinear_relation']['nce']>=.8 and .45<=means['independent_null']['nce']<=.55
     save(out/'summary.json',dict(means_auroc=means,contrasts=contrasts,assay_viable=viable,
-        decision='FEATURE_ASSAY_INCREMENT_ONLY' if viable and all(c['increment'] for c in contrasts.values()) else 'NO_DEMONSTRATED_INCREMENT_OVER_STANDARD_JOINT_MODELS',
+        decision=('FEATURE_ASSAY_INCREMENT_ONLY' if viable and all(c['increment'] for c in contrasts.values()) else 'NO_DEMONSTRATED_INCREMENT_OVER_STANDARD_JOINT_MODELS') if args.phase=='heldout' else 'TECHNICAL_OR_EXPLORATORY_ONLY',
         wall_seconds=time.monotonic()-started,phase=args.phase,evidence='SYNTHETIC_FEATURE_ONLY_NOT_TSAD_CONFIRMATION'))
     save(out/'manifest.json',{p.name:sha(p) for p in sorted(out.iterdir()) if p.is_file()})
 if __name__=='__main__': main()

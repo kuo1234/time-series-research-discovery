@@ -20,3 +20,9 @@ Still required before scientific execution: scorer/evaluator isolation and manif
 Commit4e7f563 adds separate reference-only scoring and label-bearing evaluation, calibration-only thresholds, per-seed fixture/score seals, complete outputs and Bonferroni-adjusted paired bootstrap contrasts. Remote unit verification: **12 tests passed in1.330s**. Independent reviewer requested again; no review outcome yet.
 
 Started one technical smoke run, fixed seed901 (outside development/heldout), all four scenarios and100 epochs, output `kuo:~/tsad_next_round_20261113/g1a_smoke_4e7f563`. Unified exec handle48638 was live at last poll. No development or heldout launch. Next action is poll that same handle or inspect its authoritative process state, then inspect smoke outputs and independent review before further execution. Do not restart because an observation times out.
+
+## Review corrections and freeze
+
+Smoke 4e7f563 completed exit 0 in 29.92 s. Technical nonlinear AUROC: NCE .96922, joint kNN .96911, MLP predictor .97570. These are one engineering seed, not independent evidence or a gate decision. Original outputs retained unchanged.
+
+Independent read-only Fable reviewer found no direct fit/score/calibration leakage, requested moving invariant seed and adding near-match diagnostics. Amendment 2 records both changes and their limits. Added learned-score orientation test on separate engineering seeds. Remote unit suite: **14 tests passed in 3.160 s**. No scientific dev/heldout score inspection before this freeze. Model definitions and budgets unchanged. Proceed with fixed development and heldout phases without adaptive tuning.
