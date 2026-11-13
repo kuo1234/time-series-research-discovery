@@ -1,0 +1,23 @@
+{
+  "original": {
+    "applicable": true,
+    "radius": 0.3,
+    "rows": 1024,
+    "fraction_within_radius": 0.869140625,
+    "median_distance": 0.17815596417063584
+  },
+  "constructed": {
+    "applicable": true,
+    "radius": 0.3,
+    "rows": 1024,
+    "fraction_within_radius": 0.4501953125,
+    "median_distance": 0.37303807270938216
+  },
+  "changed_rows": {
+    "applicable": true,
+    "radius": 0.3,
+    "rows": 512,
+    "fraction_within_radius": 0.033203125,
+    "median_distance": 1.5547572689820273
+  }
+}
