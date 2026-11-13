@@ -86,7 +86,8 @@ def _segment(block_count: int, rng: np.random.Generator, *, test: bool = False,
         # are then localized to the motif while observation noise stays in raw.
         geometry_block = b // 2 if test else b
         desired_patch_offset = (int(global_offset) + geometry_block * 7) % 16
-        local_start = 32 + ((desired_patch_offset - (lo + 32) % 16) % 16)
+        phase_origin = 32 + (28 if test and geometry_block % 2 else 0)
+        local_start = phase_origin + ((desired_patch_offset - (lo + phase_origin) % 16) % 16)
         motif_start = lo + local_start
         taper_start = motif_start - 16
         taper_end = motif_start + MOTIF + 16

@@ -46,6 +46,7 @@ def main():
     except IneligibleReferenceBank as exc:
         write(out/'score_failure.json',dict(reason=str(exc),phase='label-blind structural preflight'));return
     write(out/'random_bank.json',ids.tolist())
+    write(out/'native_ineligibility.json',dict(reason='calibration has 9 windows; middle query has only 2 nonoverlap references, below k3; native comparator excluded from this pilot'))
     enc=Encoder();features={};cost={}
     for k,w in windows.items():
         before=time.monotonic(); chunks=[]; stats=[]
@@ -62,7 +63,7 @@ def main():
         except ValueError as exc:
             write(out/'score_failure.json',dict(split=k,error=str(exc)));raise
         for kind,key in [('final','patch_final'),('b3','patch_b3')]:
-            for policy in ('reference','native'):
+            for policy in ('reference',):
                 qry=features[k][key];bank=features['ref'][key] if policy=='reference' else qry
                 arms=legacy(bank,qry,native=policy=='native',ink=features[k]['ink_weights'])
                 scores[k].update({f'{policy}_{kind}_{a}':s for a,s in arms.items()})
@@ -84,4 +85,8 @@ def main():
     with (out/'metrics.csv').open('w') as f:
         writer=csv.DictWriter(f,rows[0]);writer.writeheader();writer.writerows(rows)
     write(out/'runtime.json',dict(post_encoding_seconds=time.monotonic()-tick))
-if __name__=='__main__':main()
+if __name__=='__main__':
+    import traceback
+    try: main()
+    except Exception:
+        traceback.print_exc();raise
