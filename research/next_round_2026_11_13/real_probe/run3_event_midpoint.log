@@ -1,0 +1,23 @@
+      arm  center  window  span_start  span_end  score_before  score_noop    noop_delta  score_after  score_drop  map_delta_l1  render_max_abs  waveform_l1_mean  offspan_exact
+     P_M0     325       3         319       331      0.061414    0.061414 -5.033281e-09      0.06131    0.000104      0.007176             0.0          0.001176           True
+P_OEWK_k3     325       3         319       331      0.065247    0.065247  1.629194e-08      0.06447    0.000777      0.006177             0.0          0.001176           True
+{
+  "series": "exchange-2_cpc_results",
+  "center": 325,
+  "selection": "post-hoc midpoint of broad labeled event [index 244,406]; diagnostic only",
+  "window": 3,
+  "span": [
+    319,
+    331
+  ],
+  "width": 12,
+  "source_sha256": "4c9c8df5cb185183af2999b03cfdc69355f2ce9af96012c97c7f5e7273d0893e",
+  "render_cache_sha256": "87495b1c6373fc9adfc2df9b56d8c8347c9f7ca0c602e1ca27496b04f7753380",
+  "raw_length": 1624,
+  "window_count": 24,
+  "model": "same frozen ViT-B-16-plus-240; same original-window bank as run2",
+  "readouts": "P-only final-token M0 and nonoverlap k3 means; not stitched detector score",
+  "label_use": "label location used only for this isolated oracle diagnostic after run2 scores froze",
+  "max_render_error": 0.0,
+  "runtime_s": 1.78
+}

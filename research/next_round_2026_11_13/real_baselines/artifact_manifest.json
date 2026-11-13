@@ -1,0 +1,19 @@
+{
+  "mm_common.py": "d7cdcbd00026003e189d8aa8f72ac5ab556be2809d9e8c3219038ba414a37425",
+  "run_real_baselines.py": "0a61f3e1f5a7893b7c0ec039a8054b4ac0aa6cfe25bcd644e3b5d47c8fb2fe81",
+  "run_metadata.json": "9ac00c793796b1f86048005ee9164070dbe0c195aca522da782334116ec14a22",
+  "score_hashes_and_alignment.json": "9f88486fa8e75d038db92ecf07acfffdcb552335914d310028523eaae5434d47",
+  "macro_by_group.csv": "a114d405f294ec1e13db5a28ad0d71e608f6f1596b8a3e0248652988738e37f4",
+  "per_series_point_metrics.csv": "bc0fb64054ad6627ba36c9c1f535d596dd32e4b5ade77f1561b48fd5cbf18c4e",
+  "selection.csv": "cd769a03c5ca734ee655231007345b0225509ff737e584787522745622303875",
+  "aligned_arrays/NABDEV_realAdExchange__exchange-3_cpc_results.npz": "cb5132eb4f1c81acf002fc73e6c5d807d9e19cbf191b840813eec482475c4ed4",
+  "aligned_arrays/NABDEV_realAdExchange__exchange-2_cpc_results.npz": "e94dd4c7111954d07d685f94c0b90215b54c0c563abdb080ab66316b5ccfe781",
+  "aligned_arrays/A3__A3Benchmark-TS100.npz": "32bfe5c94a0f8a5f29eee7e0b615a462477378664ec843012ad170cff0ca51c0",
+  "aligned_arrays/A3__A3Benchmark-TS1.npz": "d7390fa73d5b6d6317edb0150f0ffa283d9d6c1ded4791d9b8251d9777aa84ec",
+  "aligned_arrays/NABDEV_realAdExchange__exchange-2_cpm_results.npz": "547203c32a07e95f7713823504f6a5038b8bdaa6ce7db3e6d9f264986ff325cf",
+  "aligned_arrays/NABDEV_realAdExchange__exchange-3_cpm_results.npz": "53bc429614dbb70ccc278ede6189fed05f3e5e3df42551a6dfc9ccd7bf62a2a6",
+  "aligned_arrays/A3__A3Benchmark-TS10.npz": "fd4cc3cb529e9f8fd3f695daa9ddd1595578e8f640417cb57859991a48bf5264",
+  "aligned_arrays/A3__A3Benchmark-TS11.npz": "f1760ef0944c3ab03e9d02bd0efc300decaa23fd73cf7cf1583ee0b9048f672e",
+  "aligned_arrays/NABDEV_realAdExchange__exchange-4_cpm_results.npz": "cc9b956cc0bacf9836dfadba187f28ff6b206fddba8be6d7b8a28fa126ae9a4e",
+  "aligned_arrays/A3__A3Benchmark-TS12.npz": "f72b70dd73e858e14a942d88fd20e3ed12628ed0e6180bac7ae74b804abbd802"
+}

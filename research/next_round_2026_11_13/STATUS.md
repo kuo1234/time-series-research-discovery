@@ -33,3 +33,22 @@ waveform57509); no live experiment to restart. Remote Python:
 Follow-up architecture/PSM source agents hit service usage limits; no missing
 reviews or source clearance may be inferred from their dispatch. Root continued
 waveform implementation; its experiment has not received independent code review.
+
+## Real-data continuation after explicit remote-data authorization
+
+Existing remote data now used for actual exploratory experiments. See
+`real_baselines/RESULT.md` and `real_probe/RESULT.md`.
+
+- Ten fixed-selected series: five observed NAB realAdExchange and five synthetic
+  Yahoo A3; original/FIXED/OEWK plus difference/median/seasonal controls. Sixty
+  rows × four metrics independently recomputed from persisted aligned arrays.
+- One observed NAB series: fixed-bank GPU interpolation interventions with exact
+  untouched render parity and near-zero no-op score deltas. Initial invalid
+  boundary/marker attempt preserved. Score-selected target turned out to be
+  outside benchmark event; cannot infer true-anomaly repair failure from it.
+- A separately labeled post-hoc oracle event-midpoint diagnostic was run with
+  identical width and bank. P-only score drop is small and within sham ranges;
+  no method increment or deployable selection has been established.
+
+These runs supersede the earlier statement that no real-data exploration exists.
+They do not complete the fair new-detector comparison or independent confirmation.
