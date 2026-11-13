@@ -26,3 +26,11 @@ Started one technical smoke run, fixed seed901 (outside development/heldout), al
 Smoke 4e7f563 completed exit 0 in 29.92 s. Technical nonlinear AUROC: NCE .96922, joint kNN .96911, MLP predictor .97570. These are one engineering seed, not independent evidence or a gate decision. Original outputs retained unchanged.
 
 Independent read-only Fable reviewer found no direct fit/score/calibration leakage, requested moving invariant seed and adding near-match diagnostics. Amendment 2 records both changes and their limits. Added learned-score orientation test on separate engineering seeds. Remote unit suite: **14 tests passed in 3.160 s**. No scientific dev/heldout score inspection before this freeze. Model definitions and budgets unchanged. Proceed with fixed development and heldout phases without adaptive tuning.
+
+## Artifact verification
+
+Development completed 20 scenario/seed fixtures (200 metric rows), unchanged settings, 136.59 s. No selection or tuning followed. Smoke/development complete manifests verified locally. Persisted-score metrics and paired bootstrap contrasts independently recomputed with the recorded remote environment: 40 smoke and 200 development rows pass.
+
+An initial recomputation on local NumPy 2.5.3 failed a 1e-12 threshold comparison against remote NumPy 1.26.4: float32 quantile return precision changed across versions. Explicit float64 quantile on the same saved calibration scores reproduced the recorded value. No recorded score/metric was edited. Verifier now requires the recorded NumPy version; recomputation passes under 1.26.4. Preserve environment versions for reproduction.
+
+Heldout run continues under original process handle 59498, unchanged model/scoring code. `verify_results.py` was added after launch as a separate read-only checker; it is not part of the frozen scientific scorer's code manifest.
