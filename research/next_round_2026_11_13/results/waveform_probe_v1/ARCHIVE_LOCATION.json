@@ -1,0 +1,13 @@
+{
+  "complete_archive": "kuo:~/tsad_next_round_20261113/waveform_probe_v1",
+  "remote_manifest_verified_files": 18,
+  "remote_manifest_verified_bytes": 1052586768,
+  "omitted_from_git": [
+    "tokens/*.npy"
+  ],
+  "reason": "1.05 GB of intermediate tensors retained remotely; inputs, response maps, metrics and full checksum manifest committed",
+  "additional_local_derived_files": [
+    "descriptive_means.csv",
+    "ARCHIVE_LOCATION.json"
+  ]
+}

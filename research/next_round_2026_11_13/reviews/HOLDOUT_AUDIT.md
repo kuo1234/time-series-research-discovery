@@ -56,3 +56,16 @@ A new investigator-side dataset can be held out from this repo's experiments, bu
 ## Practical recommendation
 
 Keep the next method question exploratory until a fresh source gate passes. Do not promote Exathlon, SKAB, UCR/WSD, or any previously read benchmark split into confirmatory status. If pursuing public data, first audit PSM upstream rights/history without retrieving its labels; otherwise identify an original new source with provider-approved access. If the intended #71/#74 result only concerns shallow/deep complementarity or temporal resolution, a new dataset with adequate time-indexed labels and sufficient independent source clusters must be selected by a label-blind rule before any score run. If no such source clears provenance and clustering, report `CONFIRM_BLOCKED_NO_UNSEEN_SOURCE` rather than using a convenient known benchmark.
+
+## Root clarification after subsequent review
+
+The wording above that the user explicitly bars named dataset families is too
+strong. The user's actual instructions require avoiding repeated failures and
+strictly distinguishing exploration from independent confirmation. Family-level
+exclusion is this research protocol's conservative choice, not a quotation of a
+user prohibition. Previously exposed sources remain usable for clearly labeled
+exploration and fair baseline checks. A limited within-source heldout claim need
+not demonstrate multiple independent physical sites or prove absence from all
+pretraining data; it must instead state its actual independence unit and exposure
+limits. The PSM follow-up agent hit a service usage limit before completing the
+source gate. No source clearance or new label access is claimed.
