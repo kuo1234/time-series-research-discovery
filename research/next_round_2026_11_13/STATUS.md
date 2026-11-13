@@ -52,3 +52,7 @@ Existing remote data now used for actual exploratory experiments. See
 
 These runs supersede the earlier statement that no real-data exploration exists.
 They do not complete the fair new-detector comparison or independent confirmation.
+
+## Response to PR review 5893711004
+
+The prospective [G2 scoring protocol](G2_DEPLOYABLE_SCORER_PROTOCOL.md) freezes the proposed offline score, reference policy, matched comparisons, ablations, effect threshold and source eligibility. The [independent waveform implementation review](reviews/WAVEFORM_IMPLEMENTATION_REVIEW.md) records the inspection scope and maintainer verification of upstream renderer defaults. G2 generator, scoring implementation, measured increment and independent replication remain outstanding. Keep PR #76 in draft.

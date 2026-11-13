@@ -28,7 +28,7 @@ def main():
         base,variants=pairs(seed)
         for width,wave in [(0,base),*variants.items()]:
             img,_=draw_image(str(seed)+'_'+str(width),str(out/'render_tmp'),wave,np.arange(240),
-                anomaly_intervals=None,save_image=False,plot_params=('-',1,'*',.1,'black',(-2,2)))
+                anomaly_intervals=None,save_image=False,image_size=(240,240),dpi=100,transform_type='line',plot_params=('-',1,'*',.1,'black',(-2,2)))
             images.append(img); waves.append(wave); index.append(dict(seed=seed,width=width))
     images=np.stack(images); waves=np.stack(waves)
     np.savez_compressed(out/'inputs.npz',images=images,waves=waves)
@@ -69,7 +69,10 @@ def main():
             pixel_column=np.sqrt((delta.astype('float64')**2).mean(axis=(0,1)))
             for name,z in tokens.items():
                 a=z[clean].astype('float64'); b=z[perturbed].astype('float64')
-                distance=np.maximum(0,1-(a*b).sum(-1)/(np.linalg.norm(a,axis=-1)*np.linalg.norm(b,axis=-1)))
+                norm_product=np.linalg.norm(a,axis=-1)*np.linalg.norm(b,axis=-1)
+                if not np.all(np.isfinite(norm_product) & (norm_product>0)):
+                    raise ValueError(f'undefined token cosine: seed={seed}, width={width}, layer={name}')
+                distance=np.maximum(0,1-(a*b).sum(-1)/norm_product)
                 response_maps[f'{seed}_{width}_{name}']=distance.astype('float32')
                 column=distance.reshape(15,15).sum(axis=0); mass=float(column.sum())
                 fraction=float(column[support].sum()/mass) if mass>1e-12 else None
