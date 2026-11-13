@@ -195,8 +195,7 @@ def _numeric_concordance(ref_windows: np.ndarray, windows: np.ndarray) -> np.nda
         ref_contrast = rc[:, :8].mean(axis=1) - rc[:, 8:].mean(axis=1)
         level_cut = float(np.median(ref_level))
         contrast_cut = float(np.median(ref_contrast))
-        products = np.sign(ref_level - level_cut) * np.sign(ref_contrast - contrast_cut)
-        products[products == 0] = 1.0  # zero belongs to the positive side
+        products = np.where(ref_level >= level_cut, 1.0, -1.0) * np.where(ref_contrast >= contrast_cut, 1.0, -1.0)
         expected = 1.0 if np.sum(products) >= 0 else -1.0
 
         q_available = np.stack((ql.mean(axis=1), qr.mean(axis=1)), axis=1)
