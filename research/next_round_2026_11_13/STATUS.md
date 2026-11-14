@@ -56,3 +56,7 @@ They do not complete the fair new-detector comparison or independent confirmatio
 ## Response to PR review 5893711004
 
 The prospective [G2 scoring protocol](G2_DEPLOYABLE_SCORER_PROTOCOL.md) freezes the proposed offline score, reference policy, matched comparisons, ablations, effect threshold and source eligibility. The [independent waveform implementation review](reviews/WAVEFORM_IMPLEMENTATION_REVIEW.md) records the inspection scope and maintainer verification of upstream renderer defaults. G2 generator, scoring implementation, measured increment and independent replication remain outstanding. Keep PR #76 in draft.
+
+## G2 executed
+
+The second-review contract amendment, GPU scorer, mechanism tests, 26-arm comparisons, and MSL_P-10 exposed-data feasibility run are delivered. [G2 results](g2/RESULT.md) records a NO-GO for the current masked-context B3 scorer. The original 33-window design failed bank eligibility. The separate 117-window sensitivity ran all five pilot seeds and missed each numerical/fusion increment criterion. The single real trace also fell below strong controls and experienced 63.54% test clipping. Reserved synthetic replication seeds remain unopened. The pull request remains draft and the thesis-method objective remains open.

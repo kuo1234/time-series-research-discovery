@@ -1,0 +1,61 @@
+{
+  "calibration": [
+    7440,
+    8160
+  ],
+  "candidate_count_annotated_length_9600_plus": 275,
+  "candidate_definition": "annotated CSV with >=9600 rows in the six listed roots; numeric timestamp axis",
+  "eligible_full_split_count": 155,
+  "first_eligible": {
+    "annotation_event_count": 1,
+    "annotation_path": "/home/p76141495/vlm4ts_phase_r/e_expand/VLM4TS/data/raw/anomalies.csv",
+    "annotation_sha256": "fa5fcf42a080ae282eae409db28df65eca80a0389196434b55ee41708fce9aae",
+    "annotation_status": "MAPPED",
+    "cal_end_exclusive": 8160,
+    "cal_start": 7440,
+    "dataset_root": "/home/p76141495/vlm4ts_phase_r/e_expand/VLM4TS/data/raw",
+    "exclusion_reasons": [],
+    "known_annotation_samples_cal": 0,
+    "known_annotation_samples_ref": 0,
+    "ref_end_exclusive": 7200,
+    "ref_start": 0,
+    "series": "MSL_P-10",
+    "source_length": 10408,
+    "source_path": "/home/p76141495/vlm4ts_phase_r/e_expand/VLM4TS/data/raw/MSL_P-10.csv",
+    "source_sha256": "b59588f6cf53ad61176c76c7149fca3c84cc1853e4ee8ec0f6587f972c8fff71",
+    "status": "ELIGIBLE_EXPLORATORY",
+    "test_annotation_overlap_consulted": false,
+    "test_end_exclusive": 9840,
+    "test_start": 8400,
+    "timestamp_column": "timestamp"
+  },
+  "ineligible_or_too_short_count": 120,
+  "lexicographic_key": [
+    "series",
+    "source_path"
+  ],
+  "minimum_full_split_length": 9840,
+  "minimum_scan_length": 9600,
+  "reference": [
+    0,
+    7200
+  ],
+  "reference_calibration_clean_count_before_full_length_check": 155,
+  "roots": [
+    "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_Adet/data/raw",
+    "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+    "/home/p76141495/vlm4ts_phase_r/e_enc/VLM4TS/data/raw",
+    "/home/p76141495/vlm4ts_phase_r/e_expand/VLM4TS/data/raw",
+    "/home/p76141495/vlm4ts_phase_r/e_align_a4/data/raw",
+    "/home/p76141495/vlm4ts_phase_r/telco_20261106/E/VLM4TS/data/raw"
+  ],
+  "status_counts": {
+    "ELIGIBLE_EXPLORATORY": 155,
+    "INELIGIBLE": 120
+  },
+  "test_annotation_overlap_consulted": false,
+  "test_coverage_frozen_without_test_label_read": [
+    8400,
+    9840
+  ]
+}

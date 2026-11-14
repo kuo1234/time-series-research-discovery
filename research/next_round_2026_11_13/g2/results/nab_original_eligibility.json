@@ -1,0 +1,129 @@
+{
+  "exchange-2_cpc_results": {
+    "source_sha256": "4c9c8df5cb185183af2999b03cfdc69355f2ce9af96012c97c7f5e7273d0893e",
+    "source_length": 1624,
+    "splits": {
+      "ref": [
+        0,
+        812
+      ],
+      "cal": [
+        1052,
+        1136
+      ],
+      "test": [
+        1376,
+        1624
+      ]
+    },
+    "reference_spaced_capacity_240": 3,
+    "eligibility": "INELIGIBLE",
+    "eligibility_reasons": [
+      "FEWER_THAN_8_SPACED_REFERENCE_WINDOWS",
+      "NO_VALID_CALIBRATION_WINDOW",
+      "REFERENCE_INTERSECTS_KNOWN_ANNOTATION"
+    ]
+  },
+  "exchange-2_cpm_results": {
+    "source_sha256": "291f48b7e8e0bffd7c7e4e117cdc0e9670fb06b6c62c92e58031a5ba6908c5d9",
+    "source_length": 1624,
+    "splits": {
+      "ref": [
+        0,
+        812
+      ],
+      "cal": [
+        1052,
+        1136
+      ],
+      "test": [
+        1376,
+        1624
+      ]
+    },
+    "reference_spaced_capacity_240": 3,
+    "eligibility": "INELIGIBLE",
+    "eligibility_reasons": [
+      "FEWER_THAN_8_SPACED_REFERENCE_WINDOWS",
+      "NO_VALID_CALIBRATION_WINDOW",
+      "REFERENCE_INTERSECTS_KNOWN_ANNOTATION"
+    ]
+  },
+  "exchange-3_cpc_results": {
+    "source_sha256": "005a3720dcf460b8e41898b79280edb6799a40c785a377b24cd64aea5f440ca3",
+    "source_length": 1538,
+    "splits": {
+      "ref": [
+        0,
+        769
+      ],
+      "cal": [
+        1009,
+        1076
+      ],
+      "test": [
+        1316,
+        1538
+      ]
+    },
+    "reference_spaced_capacity_240": 3,
+    "eligibility": "INELIGIBLE",
+    "eligibility_reasons": [
+      "FEWER_THAN_8_SPACED_REFERENCE_WINDOWS",
+      "NO_VALID_CALIBRATION_WINDOW",
+      "NO_VALID_TEST_WINDOW",
+      "REFERENCE_INTERSECTS_KNOWN_ANNOTATION"
+    ]
+  },
+  "exchange-3_cpm_results": {
+    "source_sha256": "27c382f6449135ca3ed9b59b1488a8d3efa93e28adf33da60211de0b259f65ab",
+    "source_length": 1538,
+    "splits": {
+      "ref": [
+        0,
+        769
+      ],
+      "cal": [
+        1009,
+        1076
+      ],
+      "test": [
+        1316,
+        1538
+      ]
+    },
+    "reference_spaced_capacity_240": 3,
+    "eligibility": "INELIGIBLE",
+    "eligibility_reasons": [
+      "FEWER_THAN_8_SPACED_REFERENCE_WINDOWS",
+      "NO_VALID_CALIBRATION_WINDOW",
+      "NO_VALID_TEST_WINDOW",
+      "CALIBRATION_INTERSECTS_KNOWN_ANNOTATION"
+    ]
+  },
+  "exchange-4_cpm_results": {
+    "source_sha256": "3f87aa83f17c27840419529d894eb0abd05f5930131e47c93e83afca5325436d",
+    "source_length": 1643,
+    "splits": {
+      "ref": [
+        0,
+        821
+      ],
+      "cal": [
+        1061,
+        1150
+      ],
+      "test": [
+        1390,
+        1643
+      ]
+    },
+    "reference_spaced_capacity_240": 3,
+    "eligibility": "INELIGIBLE",
+    "eligibility_reasons": [
+      "FEWER_THAN_8_SPACED_REFERENCE_WINDOWS",
+      "NO_VALID_CALIBRATION_WINDOW",
+      "REFERENCE_INTERSECTS_KNOWN_ANNOTATION"
+    ]
+  }
+}
