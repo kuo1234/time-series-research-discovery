@@ -1,0 +1,66 @@
+{
+ "series": 492,
+ "windows": 24057,
+ "R0_max": 0.0,
+ "probe": {
+  "PROD|flat0.5": {
+   "n_ink_rows": 240,
+   "ink_row_min": 0,
+   "ink_row_max": 239,
+   "ink_px": 2142
+  },
+  "PROD|flat0.0": {
+   "n_ink_rows": 240,
+   "ink_row_min": 0,
+   "ink_row_max": 239,
+   "ink_px": 1431
+  },
+  "PROD|flat1.0": {
+   "n_ink_rows": 240,
+   "ink_row_min": 0,
+   "ink_row_max": 239,
+   "ink_px": 1431
+  },
+  "NOFRAME|flat0.5": {
+   "n_ink_rows": 3,
+   "ink_row_min": 119,
+   "ink_row_max": 121,
+   "ink_px": 720
+  },
+  "NOFRAME|flat0.0": {
+   "n_ink_rows": 1,
+   "ink_row_min": 239,
+   "ink_row_max": 239,
+   "ink_px": 240
+  },
+  "NOFRAME|flat1.0": {
+   "n_ink_rows": 2,
+   "ink_row_min": 0,
+   "ink_row_max": 1,
+   "ink_px": 480
+  },
+  "NOFRAME_PAD|flat0.5": {
+   "n_ink_rows": 3,
+   "ink_row_min": 119,
+   "ink_row_max": 121,
+   "ink_px": 720
+  },
+  "NOFRAME_PAD|flat0.0": {
+   "n_ink_rows": 3,
+   "ink_row_min": 232,
+   "ink_row_max": 234,
+   "ink_px": 720
+  },
+  "NOFRAME_PAD|flat1.0": {
+   "n_ink_rows": 3,
+   "ink_row_min": 6,
+   "ink_row_max": 8,
+   "ink_px": 720
+  }
+ },
+ "ink_fraction_mean": {
+  "NOFRAME": 0.08802377374533331,
+  "NOFRAME_PAD": 0.08390266872003602
+ },
+ "wall_s": 29.8
+}
