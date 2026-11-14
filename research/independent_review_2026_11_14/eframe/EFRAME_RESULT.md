@@ -40,4 +40,4 @@ Per-benchmark Δ VUS-PR of the incumbent under NOFRAME (DEV): A3 −0.010, A4 +0
 SMAP +0.005, NAB_Art +0.066 (n = 3), NAB_AdEx −0.024 (n = 3), NAB_AWS +0.015, NAB_Traffic −0.016, NAB_Tweets +0.021.
 
 Files: `results/dev/` (per-series CSVs, `EFR_DEV_stats.json`), `results/run/` (render and score gates). Re-rendered
-images and score vectors stay on kuo under `~/eframe_20261114/` (8.4 GB of uint8 images; not committed).
+images and score vectors stay on kuo under `~/eframe_20261114/` (7.8 GB of uint8 images; not committed).
