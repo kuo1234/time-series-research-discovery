@@ -1,0 +1,2496 @@
+{
+ "status": "DONE",
+ "smoke": false,
+ "series": 492,
+ "hooked_forward_windows": 24057,
+ "arms_per_series": 161,
+ "GA": 0.0,
+ "GB": 0.0,
+ "GC": 2.384185791015625e-06,
+ "GD_max": 5.551115123125783e-17,
+ "GE_max": {
+  "M0_vs_FIXED": 4.784825308637912e-06,
+  "OEWK_vs_saved": 3.725290298461914e-08,
+  "ORIG_vs_saved": 4.759149048286256e-06
+ },
+ "scores_manifest_sha256": "7933e2876cec5eec9ae666662dcf3eee1c4bc84ba2555d59539b6163c05a9179",
+ "runner_sha256": "f32240d3e8212728de436dfb0389b46a01db330a947cd77dcc3d364dff426a77",
+ "mm_score_sha256": "33f37bf6280b3f1ca2c3f6300e159e875ef58a248bcc2602329d874e9ebbf351",
+ "peak_cuda_bytes": 5219892224,
+ "wall_s": 1752.6,
+ "detail": {
+  "GA": 0.0,
+  "GB": 0.0,
+  "GC": 2.384185791015625e-06,
+  "GD": {
+   "art_daily_flatmiddle|M0": 5.551115123125783e-17,
+   "art_daily_flatmiddle|OEWK": 4.163336342344337e-17,
+   "art_daily_jumpsdown|M0": 5.551115123125783e-17,
+   "art_daily_jumpsdown|OEWK": 2.7755575615628914e-17,
+   "art_daily_jumpsup|M0": 4.163336342344337e-17,
+   "art_daily_jumpsup|OEWK": 2.7755575615628914e-17
+  },
+  "GE": {
+   "NAB_Art/art_daily_flatmiddle": {
+    "M0_vs_FIXED": 8.135684241572516e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 8.34879879674233e-08
+   },
+   "NAB_Art/art_daily_jumpsdown": {
+    "M0_vs_FIXED": 8.911349494433729e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.3412406008050937e-07
+   },
+   "NAB_Art/art_daily_jumpsup": {
+    "M0_vs_FIXED": 1.0245956962723346e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.887742543485123e-08
+   },
+   "NAB_Art/art_daily_nojump": {
+    "M0_vs_FIXED": 8.881155796891527e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.435062146510241e-08
+   },
+   "NAB_Art/art_increase_spike_density": {
+    "M0_vs_FIXED": 8.501791687320903e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.359556955856885e-08
+   },
+   "NAB_Art/art_load_balancer_spikes": {
+    "M0_vs_FIXED": 6.997250282664291e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 7.670249215635527e-08
+   },
+   "NAB_AdEx/exchange-2_cpc_results": {
+    "M0_vs_FIXED": 1.0340834692701417e-07,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 8.423154812531308e-08
+   },
+   "NAB_AdEx/exchange-2_cpm_results": {
+    "M0_vs_FIXED": 1.2528466480921097e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.146201761234263e-08
+   },
+   "NAB_AdEx/exchange-3_cpc_results": {
+    "M0_vs_FIXED": 5.473149140150513e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.66634194146665e-08
+   },
+   "NAB_AdEx/exchange-3_cpm_results": {
+    "M0_vs_FIXED": 9.712500707859117e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 6.729357764773125e-08
+   },
+   "NAB_AdEx/exchange-4_cpm_results": {
+    "M0_vs_FIXED": 9.063302519596306e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 7.954188481484881e-08
+   },
+   "NAB_AWS/ec2_cpu_utilization_5f5533": {
+    "M0_vs_FIXED": 7.997450612168278e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.507780526080145e-08
+   },
+   "NAB_AWS/ec2_cpu_utilization_24ae8d": {
+    "M0_vs_FIXED": 1.1633431861585164e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 8.187018587374473e-08
+   },
+   "NAB_AWS/ec2_cpu_utilization_53ea38": {
+    "M0_vs_FIXED": 6.927906549131224e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.111247647684227e-08
+   },
+   "NAB_AWS/ec2_cpu_utilization_77c1ca": {
+    "M0_vs_FIXED": 8.649424199091982e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 6.157156356989546e-08
+   },
+   "NAB_AWS/ec2_cpu_utilization_825cc2": {
+    "M0_vs_FIXED": 1.0603229466665809e-07,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 8.800833311423117e-08
+   },
+   "NAB_AWS/ec2_cpu_utilization_ac20cd": {
+    "M0_vs_FIXED": 8.747081889359798e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.58840410680839e-08
+   },
+   "NAB_AWS/ec2_cpu_utilization_c6585a": {
+    "M0_vs_FIXED": 9.958126341580442e-08,
+    "OEWK_vs_saved": 1.3877787807814457e-17,
+    "ORIG_vs_saved": 6.953106024970568e-08
+   },
+   "NAB_AWS/ec2_cpu_utilization_fe7f93": {
+    "M0_vs_FIXED": 7.362982507030935e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 8.163505517411185e-08
+   },
+   "NAB_AWS/ec2_disk_write_bytes_1ef3de": {
+    "M0_vs_FIXED": 1.0414510852319037e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 7.756077213122436e-08
+   },
+   "NAB_AWS/ec2_disk_write_bytes_c0d644": {
+    "M0_vs_FIXED": 7.931835264984866e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 7.316620544844943e-08
+   },
+   "NAB_AWS/ec2_network_in_5abac7": {
+    "M0_vs_FIXED": 5.8995507035142225e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 5.98532263196283e-08
+   },
+   "NAB_AWS/ec2_network_in_257a54": {
+    "M0_vs_FIXED": 8.879029926578408e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 8.508597912348925e-08
+   },
+   "NAB_AWS/elb_request_count_8c0756": {
+    "M0_vs_FIXED": 7.708916835436064e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.25900960799053e-08
+   },
+   "NAB_AWS/grok_asg_anomaly": {
+    "M0_vs_FIXED": 6.59591187224251e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 7.42728518410285e-08
+   },
+   "NAB_AWS/iio_us-east-1_i-a2eb1cd9_NetworkIn": {
+    "M0_vs_FIXED": 5.5785981181721844e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 8.954532655647274e-08
+   },
+   "NAB_AWS/rds_cpu_utilization_cc0c53": {
+    "M0_vs_FIXED": 7.160580026144281e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.173342434802944e-08
+   },
+   "NAB_AWS/rds_cpu_utilization_e47b3b": {
+    "M0_vs_FIXED": 8.823148021225302e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.955073304781845e-08
+   },
+   "NAB_Traffic/occupancy_6005": {
+    "M0_vs_FIXED": 1.2047656985925137e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.456019097100807e-08
+   },
+   "NAB_Traffic/occupancy_t4013": {
+    "M0_vs_FIXED": 6.065677026628746e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 7.545903282779598e-08
+   },
+   "NAB_Traffic/speed_6005": {
+    "M0_vs_FIXED": 8.451823634014755e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 7.483933867069581e-08
+   },
+   "NAB_Traffic/speed_7578": {
+    "M0_vs_FIXED": 7.80370956604548e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.1751563936540643e-07
+   },
+   "NAB_Traffic/speed_t4013": {
+    "M0_vs_FIXED": 7.053323657080224e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.3690818825376e-08
+   },
+   "NAB_Traffic/TravelTime_387": {
+    "M0_vs_FIXED": 7.196639094375623e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 6.293499008047654e-08
+   },
+   "NAB_Traffic/TravelTime_451": {
+    "M0_vs_FIXED": 7.527531839524038e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.919197928309753e-08
+   },
+   "NAB_Tweets/Twitter_volume_AAPL": {
+    "M0_vs_FIXED": 1.0527725138875788e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.769541385595826e-08
+   },
+   "NAB_Tweets/Twitter_volume_AMZN": {
+    "M0_vs_FIXED": 1.0075838431655715e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.47353671587403e-08
+   },
+   "NAB_Tweets/Twitter_volume_CRM": {
+    "M0_vs_FIXED": 9.017799675742344e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 1.1187963753350738e-07
+   },
+   "NAB_Tweets/Twitter_volume_CVS": {
+    "M0_vs_FIXED": 1.2162801632867315e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.5749018565311412e-07
+   },
+   "NAB_Tweets/Twitter_volume_FB": {
+    "M0_vs_FIXED": 7.501924821282091e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.1251331794026598e-07
+   },
+   "NAB_Tweets/Twitter_volume_GOOG": {
+    "M0_vs_FIXED": 1.2921154814160563e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.0411199685700367e-07
+   },
+   "NAB_Tweets/Twitter_volume_IBM": {
+    "M0_vs_FIXED": 8.90781861641321e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.762773239147758e-08
+   },
+   "NAB_Tweets/Twitter_volume_KO": {
+    "M0_vs_FIXED": 1.2123045042833347e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0813448909213763e-07
+   },
+   "NAB_Tweets/Twitter_volume_PFE": {
+    "M0_vs_FIXED": 1.449129733502308e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.2901146096561122e-07
+   },
+   "NAB_Tweets/Twitter_volume_UPS": {
+    "M0_vs_FIXED": 8.530627746555774e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.575761403257665e-08
+   },
+   "MSL/MSL_M-6": {
+    "M0_vs_FIXED": 9.847553498337769e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 7.854452146321966e-08
+   },
+   "MSL/MSL_M-1": {
+    "M0_vs_FIXED": 5.990415045953323e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.490741918749546e-08
+   },
+   "MSL/MSL_M-2": {
+    "M0_vs_FIXED": 7.475964473868668e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.026337074140688e-08
+   },
+   "MSL/MSL_S-2": {
+    "M0_vs_FIXED": 1.0902841756656699e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0446494989749602e-07
+   },
+   "MSL/MSL_P-10": {
+    "M0_vs_FIXED": 7.898017570506788e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 8.67731165393737e-08
+   },
+   "MSL/MSL_T-4": {
+    "M0_vs_FIXED": 8.139578798471714e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 6.716303246889765e-08
+   },
+   "MSL/MSL_T-5": {
+    "M0_vs_FIXED": 7.265394739194679e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 6.98630458109261e-08
+   },
+   "MSL/MSL_F-7": {
+    "M0_vs_FIXED": 7.396292825423423e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 7.65229132976275e-08
+   },
+   "MSL/MSL_M-3": {
+    "M0_vs_FIXED": 7.345912589329373e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 7.863250159334534e-08
+   },
+   "MSL/MSL_M-4": {
+    "M0_vs_FIXED": 6.889697948264661e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 9.8949553689609e-08
+   },
+   "MSL/MSL_M-5": {
+    "M0_vs_FIXED": 6.882031558519408e-08,
+    "OEWK_vs_saved": 8.326672684688674e-17,
+    "ORIG_vs_saved": 6.006592129237376e-08
+   },
+   "MSL/MSL_P-15": {
+    "M0_vs_FIXED": 7.28222975809878e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.08399227472567e-08
+   },
+   "MSL/MSL_C-1": {
+    "M0_vs_FIXED": 8.569674478375866e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.484927709912938e-08
+   },
+   "MSL/MSL_C-2": {
+    "M0_vs_FIXED": 6.760262169502873e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 5.966899271903081e-08
+   },
+   "MSL/MSL_T-12": {
+    "M0_vs_FIXED": 9.149926430418454e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 7.648322794540086e-08
+   },
+   "MSL/MSL_T-13": {
+    "M0_vs_FIXED": 9.430069224103388e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.0549949580607176e-07
+   },
+   "MSL/MSL_F-4": {
+    "M0_vs_FIXED": 7.633386467365e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.607448785142747e-08
+   },
+   "MSL/MSL_F-5": {
+    "M0_vs_FIXED": 8.356340662485362e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 8.321242400688433e-08
+   },
+   "MSL/MSL_D-14": {
+    "M0_vs_FIXED": 1.4114838069873015e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.1759904568892088e-07
+   },
+   "MSL/MSL_T-9": {
+    "M0_vs_FIXED": 6.850689321380443e-08,
+    "OEWK_vs_saved": 8.326672684688674e-17,
+    "ORIG_vs_saved": 8.187526631675546e-08
+   },
+   "MSL/MSL_P-14": {
+    "M0_vs_FIXED": 8.41306166260436e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 7.56394296919094e-08
+   },
+   "MSL/MSL_T-8": {
+    "M0_vs_FIXED": 1.026349950375427e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 8.12062260421853e-08
+   },
+   "MSL/MSL_P-11": {
+    "M0_vs_FIXED": 1.2130915175156964e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.3622632865500917e-07
+   },
+   "MSL/MSL_D-15": {
+    "M0_vs_FIXED": 6.727192225497447e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 6.24988486935818e-08
+   },
+   "MSL/MSL_D-16": {
+    "M0_vs_FIXED": 6.781558101187635e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 6.634381382458754e-08
+   },
+   "MSL/MSL_M-7": {
+    "M0_vs_FIXED": 1.2028105907113673e-07,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 1.1068092161184429e-07
+   },
+   "MSL/MSL_F-8": {
+    "M0_vs_FIXED": 1.3145401286940306e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.055351404946614e-07
+   },
+   "SMAP/SMAP_P-1": {
+    "M0_vs_FIXED": 9.533359170837974e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.0242157962025988e-07
+   },
+   "SMAP/SMAP_S-1": {
+    "M0_vs_FIXED": 7.037565017548042e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 9.357985494146126e-08
+   },
+   "SMAP/SMAP_E-1": {
+    "M0_vs_FIXED": 9.555606715616616e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 8.379335458830184e-08
+   },
+   "SMAP/SMAP_E-2": {
+    "M0_vs_FIXED": 1.1471784462646628e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.192675948835653e-07
+   },
+   "SMAP/SMAP_E-3": {
+    "M0_vs_FIXED": 8.560999710527373e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.963370568855101e-08
+   },
+   "SMAP/SMAP_E-4": {
+    "M0_vs_FIXED": 7.941409380096687e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0451896544083628e-07
+   },
+   "SMAP/SMAP_E-5": {
+    "M0_vs_FIXED": 6.226361240480038e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 6.632607815748592e-08
+   },
+   "SMAP/SMAP_E-6": {
+    "M0_vs_FIXED": 1.1775524678958593e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.243215629180235e-08
+   },
+   "SMAP/SMAP_E-7": {
+    "M0_vs_FIXED": 7.879351208300855e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 1.02650850090924e-07
+   },
+   "SMAP/SMAP_E-8": {
+    "M0_vs_FIXED": 7.185998135428306e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 1.0928552002936742e-07
+   },
+   "SMAP/SMAP_E-9": {
+    "M0_vs_FIXED": 6.02796913634629e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 6.565066723585034e-08
+   },
+   "SMAP/SMAP_E-10": {
+    "M0_vs_FIXED": 8.038635919416226e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 9.669386458188711e-08
+   },
+   "SMAP/SMAP_E-11": {
+    "M0_vs_FIXED": 6.900705873391644e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 7.108523866761196e-08
+   },
+   "SMAP/SMAP_E-12": {
+    "M0_vs_FIXED": 8.670353761341953e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 7.709699853530871e-08
+   },
+   "SMAP/SMAP_E-13": {
+    "M0_vs_FIXED": 7.58694948047034e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.34997906842727e-08
+   },
+   "SMAP/SMAP_A-1": {
+    "M0_vs_FIXED": 7.231096340360953e-07,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 7.673545564755147e-07
+   },
+   "SMAP/SMAP_D-1": {
+    "M0_vs_FIXED": 8.808826311434981e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.319339768546257e-07
+   },
+   "SMAP/SMAP_P-3": {
+    "M0_vs_FIXED": 6.335742520902077e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.070394844073014e-08
+   },
+   "SMAP/SMAP_D-2": {
+    "M0_vs_FIXED": 1.2337872890011425e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.3628356841655087e-07
+   },
+   "SMAP/SMAP_D-3": {
+    "M0_vs_FIXED": 8.681432100976494e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 8.569754009202235e-08
+   },
+   "SMAP/SMAP_D-4": {
+    "M0_vs_FIXED": 7.48071073558565e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.827996758609125e-08
+   },
+   "SMAP/SMAP_A-2": {
+    "M0_vs_FIXED": 8.428265783899658e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 8.222195420348744e-08
+   },
+   "SMAP/SMAP_A-3": {
+    "M0_vs_FIXED": 7.114908123773134e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.805391946836716e-08
+   },
+   "SMAP/SMAP_A-4": {
+    "M0_vs_FIXED": 6.125959546576798e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.503799581004555e-08
+   },
+   "SMAP/SMAP_G-1": {
+    "M0_vs_FIXED": 6.13912112534809e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0673444492126372e-07
+   },
+   "SMAP/SMAP_G-2": {
+    "M0_vs_FIXED": 4.784825308637912e-06,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 4.759149048286256e-06
+   },
+   "SMAP/SMAP_D-5": {
+    "M0_vs_FIXED": 8.298315433419301e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 8.773200936562642e-08
+   },
+   "SMAP/SMAP_D-6": {
+    "M0_vs_FIXED": 7.55963545720495e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 9.122187297205819e-08
+   },
+   "SMAP/SMAP_D-7": {
+    "M0_vs_FIXED": 7.841975548095181e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.224189151917471e-08
+   },
+   "SMAP/SMAP_F-1": {
+    "M0_vs_FIXED": 7.564025353290482e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.832381229341047e-08
+   },
+   "SMAP/SMAP_P-4": {
+    "M0_vs_FIXED": 4.784825308637912e-06,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 4.759149048286256e-06
+   },
+   "SMAP/SMAP_G-3": {
+    "M0_vs_FIXED": 8.034378615705273e-08,
+    "OEWK_vs_saved": 3.725290298461914e-08,
+    "ORIG_vs_saved": 7.642313712549406e-08
+   },
+   "SMAP/SMAP_T-1": {
+    "M0_vs_FIXED": 7.257375674030175e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 1.3262977134609333e-07
+   },
+   "SMAP/SMAP_T-2": {
+    "M0_vs_FIXED": 7.110065026322276e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.642936566438664e-08
+   },
+   "SMAP/SMAP_D-8": {
+    "M0_vs_FIXED": 4.784825308637912e-06,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 4.759149048286256e-06
+   },
+   "SMAP/SMAP_D-9": {
+    "M0_vs_FIXED": 1.1273723585225603e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.1131845800704809e-07
+   },
+   "SMAP/SMAP_F-2": {
+    "M0_vs_FIXED": 8.50707951166596e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.619375732599188e-08
+   },
+   "SMAP/SMAP_G-4": {
+    "M0_vs_FIXED": 9.259915658040019e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.665264779334324e-08
+   },
+   "SMAP/SMAP_T-3": {
+    "M0_vs_FIXED": 1.0505036513938637e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0596000475995848e-07
+   },
+   "SMAP/SMAP_D-11": {
+    "M0_vs_FIXED": 7.898430223751696e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.872383691292061e-08
+   },
+   "SMAP/SMAP_D-12": {
+    "M0_vs_FIXED": 1.0424488754157135e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 8.765805732668941e-08
+   },
+   "SMAP/SMAP_B-1": {
+    "M0_vs_FIXED": 8.650704073215332e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.1096820140554797e-07
+   },
+   "SMAP/SMAP_G-6": {
+    "M0_vs_FIXED": 7.331408520550031e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.794556176026312e-08
+   },
+   "SMAP/SMAP_G-7": {
+    "M0_vs_FIXED": 8.192284689512164e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.282199218291985e-08
+   },
+   "SMAP/SMAP_P-7": {
+    "M0_vs_FIXED": 1.1226743096282021e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.38300741340492e-08
+   },
+   "SMAP/SMAP_R-1": {
+    "M0_vs_FIXED": 7.231096340360953e-07,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 7.673545564755147e-07
+   },
+   "SMAP/SMAP_A-5": {
+    "M0_vs_FIXED": 1.2126122416605822e-07,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 1.0561349926552221e-07
+   },
+   "SMAP/SMAP_A-6": {
+    "M0_vs_FIXED": 1.3225126429400325e-07,
+    "OEWK_vs_saved": 8.326672684688674e-17,
+    "ORIG_vs_saved": 1.5442371604015848e-07
+   },
+   "SMAP/SMAP_A-7": {
+    "M0_vs_FIXED": 1.0122930045597389e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.272170997330019e-08
+   },
+   "SMAP/SMAP_D-13": {
+    "M0_vs_FIXED": 9.23378624395621e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 1.0905097677649245e-07
+   },
+   "SMAP/SMAP_A-8": {
+    "M0_vs_FIXED": 8.673029078254402e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 9.21572453072006e-08
+   },
+   "SMAP/SMAP_A-9": {
+    "M0_vs_FIXED": 8.384319968857135e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 1.0696931339315707e-07
+   },
+   "SMAP/SMAP_F-3": {
+    "M0_vs_FIXED": 7.708508180381823e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 8.424020284114597e-08
+   },
+   "A1/YAHOOA1_real_1": {
+    "M0_vs_FIXED": 1.1005218893828106e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.282364527019027e-08
+   },
+   "A1/YAHOOA1_real_2": {
+    "M0_vs_FIXED": 1.5393920033135444e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.293750396258453e-07
+   },
+   "A1/YAHOOA1_real_3": {
+    "M0_vs_FIXED": 8.754834618721063e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.123483139111821e-08
+   },
+   "A1/YAHOOA1_real_4": {
+    "M0_vs_FIXED": 7.202671652162262e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.589795342043514e-08
+   },
+   "A1/YAHOOA1_real_5": {
+    "M0_vs_FIXED": 6.639701174288026e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 7.239535852049395e-08
+   },
+   "A1/YAHOOA1_real_6": {
+    "M0_vs_FIXED": 8.063760079113358e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.3501483419470217e-07
+   },
+   "A1/YAHOOA1_real_7": {
+    "M0_vs_FIXED": 6.65418128098505e-08,
+    "OEWK_vs_saved": 8.326672684688674e-17,
+    "ORIG_vs_saved": 6.410750350016592e-08
+   },
+   "A1/YAHOOA1_real_8": {
+    "M0_vs_FIXED": 7.026060798442924e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 6.764946608450728e-08
+   },
+   "A1/YAHOOA1_real_9": {
+    "M0_vs_FIXED": 8.802583623818139e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.39289140841626e-08
+   },
+   "A1/YAHOOA1_real_10": {
+    "M0_vs_FIXED": 1.0900902472354979e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.1721959863181253e-07
+   },
+   "A1/YAHOOA1_real_11": {
+    "M0_vs_FIXED": 8.119934388067795e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 1.0094965345597284e-07
+   },
+   "A1/YAHOOA1_real_12": {
+    "M0_vs_FIXED": 1.0475585798114251e-07,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 9.413663391161231e-08
+   },
+   "A1/YAHOOA1_real_13": {
+    "M0_vs_FIXED": 8.670389241294263e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.132539428857722e-08
+   },
+   "A1/YAHOOA1_real_14": {
+    "M0_vs_FIXED": 1.046542524307803e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.395943832332991e-07
+   },
+   "A1/YAHOOA1_real_15": {
+    "M0_vs_FIXED": 7.571425889030259e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.422616129711736e-08
+   },
+   "A1/YAHOOA1_real_16": {
+    "M0_vs_FIXED": 8.793378168583249e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 1.2524590470557734e-07
+   },
+   "A1/YAHOOA1_real_17": {
+    "M0_vs_FIXED": 5.7232431280307416e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 7.95108674317424e-08
+   },
+   "A1/YAHOOA1_real_18": {
+    "M0_vs_FIXED": 6.224700595247601e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.4261453332215e-08
+   },
+   "A1/YAHOOA1_real_19": {
+    "M0_vs_FIXED": 7.530137105526968e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 7.528822106028787e-08
+   },
+   "A1/YAHOOA1_real_20": {
+    "M0_vs_FIXED": 8.115026135790959e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 8.721078673112892e-08
+   },
+   "A1/YAHOOA1_real_21": {
+    "M0_vs_FIXED": 8.377730306013964e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 8.37619764243458e-08
+   },
+   "A1/YAHOOA1_real_22": {
+    "M0_vs_FIXED": 1.0787777135479182e-07,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 6.173324289260318e-08
+   },
+   "A1/YAHOOA1_real_23": {
+    "M0_vs_FIXED": 9.151194509116056e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.978001293791227e-08
+   },
+   "A1/YAHOOA1_real_24": {
+    "M0_vs_FIXED": 8.159393646151036e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.358463393642879e-08
+   },
+   "A1/YAHOOA1_real_25": {
+    "M0_vs_FIXED": 1.0087657725116328e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.188229467249946e-07
+   },
+   "A1/YAHOOA1_real_26": {
+    "M0_vs_FIXED": 6.281160654791895e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.691910358486153e-08
+   },
+   "A1/YAHOOA1_real_27": {
+    "M0_vs_FIXED": 8.557988926544136e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.068215754462809e-07
+   },
+   "A1/YAHOOA1_real_28": {
+    "M0_vs_FIXED": 5.864891897133795e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 6.567171534355154e-08
+   },
+   "A1/YAHOOA1_real_29": {
+    "M0_vs_FIXED": 5.885083895901255e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.159860221708005e-08
+   },
+   "A1/YAHOOA1_real_30": {
+    "M0_vs_FIXED": 1.3429446406310053e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.862753109184496e-08
+   },
+   "A1/YAHOOA1_real_31": {
+    "M0_vs_FIXED": 5.2998432809037155e-08,
+    "OEWK_vs_saved": 8.326672684688674e-17,
+    "ORIG_vs_saved": 9.721638455362225e-08
+   },
+   "A1/YAHOOA1_real_32": {
+    "M0_vs_FIXED": 7.025723836040498e-08,
+    "OEWK_vs_saved": 8.326672684688674e-17,
+    "ORIG_vs_saved": 6.444056015186828e-08
+   },
+   "A1/YAHOOA1_real_33": {
+    "M0_vs_FIXED": 1.0475585798114251e-07,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 9.413663391161231e-08
+   },
+   "A1/YAHOOA1_real_34": {
+    "M0_vs_FIXED": 7.947647669842572e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.111172180441661e-08
+   },
+   "A1/YAHOOA1_real_35": {
+    "M0_vs_FIXED": 5.3235115357597174e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.547477008986505e-08
+   },
+   "A1/YAHOOA1_real_36": {
+    "M0_vs_FIXED": 7.428673380605044e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.1145468452322671e-07
+   },
+   "A1/YAHOOA1_real_37": {
+    "M0_vs_FIXED": 9.44833008359458e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 5.450613824176109e-08
+   },
+   "A1/YAHOOA1_real_38": {
+    "M0_vs_FIXED": 8.728872556706957e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 6.643461451794064e-08
+   },
+   "A1/YAHOOA1_real_39": {
+    "M0_vs_FIXED": 7.817306079543895e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.168964837913733e-07
+   },
+   "A1/YAHOOA1_real_40": {
+    "M0_vs_FIXED": 5.6250778340816154e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.0848331032098368e-07
+   },
+   "A1/YAHOOA1_real_41": {
+    "M0_vs_FIXED": 7.688793819682349e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.17405002659466e-08
+   },
+   "A1/YAHOOA1_real_42": {
+    "M0_vs_FIXED": 7.968476635478172e-08,
+    "OEWK_vs_saved": 8.326672684688674e-17,
+    "ORIG_vs_saved": 8.371203003010308e-08
+   },
+   "A1/YAHOOA1_real_43": {
+    "M0_vs_FIXED": 1.345877188516087e-07,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 1.3902889050426692e-07
+   },
+   "A1/YAHOOA1_real_44": {
+    "M0_vs_FIXED": 9.412068140840502e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.1151105858142607e-07
+   },
+   "A1/YAHOOA1_real_45": {
+    "M0_vs_FIXED": 9.284121210706431e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.908058292233067e-08
+   },
+   "A1/YAHOOA1_real_46": {
+    "M0_vs_FIXED": 8.158122484502872e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.646813680178832e-08
+   },
+   "A1/YAHOOA1_real_47": {
+    "M0_vs_FIXED": 6.512837739947042e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 6.950758828228043e-08
+   },
+   "A1/YAHOOA1_real_48": {
+    "M0_vs_FIXED": 8.376518095820629e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 7.76228864310391e-08
+   },
+   "A1/YAHOOA1_real_49": {
+    "M0_vs_FIXED": 6.224700595247601e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.4261453332215e-08
+   },
+   "A1/YAHOOA1_real_50": {
+    "M0_vs_FIXED": 8.281236484747323e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.247296803485458e-08
+   },
+   "A1/YAHOOA1_real_51": {
+    "M0_vs_FIXED": 1.1946650985139584e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.475531454802619e-08
+   },
+   "A1/YAHOOA1_real_52": {
+    "M0_vs_FIXED": 1.2477966161023035e-07,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 1.1429979632215925e-07
+   },
+   "A1/YAHOOA1_real_53": {
+    "M0_vs_FIXED": 8.159393646151036e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.358463393642879e-08
+   },
+   "A1/YAHOOA1_real_54": {
+    "M0_vs_FIXED": 1.352013894520554e-07,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 9.603329724494625e-08
+   },
+   "A1/YAHOOA1_real_55": {
+    "M0_vs_FIXED": 1.012899562211067e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 6.19549717639778e-08
+   },
+   "A1/YAHOOA1_real_56": {
+    "M0_vs_FIXED": 1.3792888629154954e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.749710268291967e-08
+   },
+   "A1/YAHOOA1_real_57": {
+    "M0_vs_FIXED": 8.560783849170805e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 6.180073502948247e-08
+   },
+   "A1/YAHOOA1_real_58": {
+    "M0_vs_FIXED": 1.1782442498747825e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 5.906030997593348e-08
+   },
+   "A1/YAHOOA1_real_59": {
+    "M0_vs_FIXED": 8.986980561120905e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.736468833786537e-08
+   },
+   "A1/YAHOOA1_real_60": {
+    "M0_vs_FIXED": 6.524826814957585e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.239420525024688e-08
+   },
+   "A1/YAHOOA1_real_61": {
+    "M0_vs_FIXED": 1.0038537925916025e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 7.212257539801481e-08
+   },
+   "A1/YAHOOA1_real_62": {
+    "M0_vs_FIXED": 9.394408118437725e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.5575489397540165e-07
+   },
+   "A1/YAHOOA1_real_63": {
+    "M0_vs_FIXED": 6.32444768222662e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 6.671252722467713e-08
+   },
+   "A1/YAHOOA1_real_64": {
+    "M0_vs_FIXED": 1.0073462554383017e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.606578249387153e-08
+   },
+   "A1/YAHOOA1_real_65": {
+    "M0_vs_FIXED": 8.787736724413797e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 8.454524851042589e-08
+   },
+   "A1/YAHOOA1_real_66": {
+    "M0_vs_FIXED": 6.79645884710256e-08,
+    "OEWK_vs_saved": 8.326672684688674e-17,
+    "ORIG_vs_saved": 9.592060075391817e-08
+   },
+   "A1/YAHOOA1_real_67": {
+    "M0_vs_FIXED": 8.285563597720813e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 1.2792084788659785e-07
+   },
+   "A2/YAHOOA2_synthetic_1": {
+    "M0_vs_FIXED": 7.089336494237042e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.415768244258604e-08
+   },
+   "A2/YAHOOA2_synthetic_2": {
+    "M0_vs_FIXED": 1.217042136791857e-07,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 9.400506073564685e-08
+   },
+   "A2/YAHOOA2_synthetic_3": {
+    "M0_vs_FIXED": 8.414391315658687e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.515389529617501e-08
+   },
+   "A2/YAHOOA2_synthetic_4": {
+    "M0_vs_FIXED": 1.3877878302093194e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.813731893792976e-08
+   },
+   "A2/YAHOOA2_synthetic_5": {
+    "M0_vs_FIXED": 8.475386591155765e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.594391853744554e-08
+   },
+   "A2/YAHOOA2_synthetic_6": {
+    "M0_vs_FIXED": 9.083197242965024e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.078997389138198e-08
+   },
+   "A2/YAHOOA2_synthetic_7": {
+    "M0_vs_FIXED": 1.4896438793599032e-07,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 1.358886940749926e-07
+   },
+   "A2/YAHOOA2_synthetic_8": {
+    "M0_vs_FIXED": 1.1456318223246331e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.618767417285401e-08
+   },
+   "A2/YAHOOA2_synthetic_9": {
+    "M0_vs_FIXED": 1.1481516015710014e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.297067046776242e-08
+   },
+   "A2/YAHOOA2_synthetic_10": {
+    "M0_vs_FIXED": 1.1804367434919971e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.1377663472478261e-07
+   },
+   "A2/YAHOOA2_synthetic_11": {
+    "M0_vs_FIXED": 7.995596036647346e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 8.658693859131539e-08
+   },
+   "A2/YAHOOA2_synthetic_12": {
+    "M0_vs_FIXED": 1.1347348410906122e-07,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 1.2803940647315715e-07
+   },
+   "A2/YAHOOA2_synthetic_13": {
+    "M0_vs_FIXED": 8.84023218308827e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.3542639085151187e-07
+   },
+   "A2/YAHOOA2_synthetic_14": {
+    "M0_vs_FIXED": 5.8370553571163164e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 8.713668629700688e-08
+   },
+   "A2/YAHOOA2_synthetic_15": {
+    "M0_vs_FIXED": 8.019751987498047e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.207737124676928e-08
+   },
+   "A2/YAHOOA2_synthetic_16": {
+    "M0_vs_FIXED": 9.487056795709492e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 9.693814916056365e-08
+   },
+   "A2/YAHOOA2_synthetic_17": {
+    "M0_vs_FIXED": 5.396457039563707e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.983985645526603e-08
+   },
+   "A2/YAHOOA2_synthetic_18": {
+    "M0_vs_FIXED": 8.589397060276838e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 5.739665229209656e-08
+   },
+   "A2/YAHOOA2_synthetic_19": {
+    "M0_vs_FIXED": 8.534508207785896e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.289563068482269e-07
+   },
+   "A2/YAHOOA2_synthetic_20": {
+    "M0_vs_FIXED": 1.327765827424665e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.593059545007996e-08
+   },
+   "A2/YAHOOA2_synthetic_21": {
+    "M0_vs_FIXED": 9.328014516363226e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.491892404706048e-08
+   },
+   "A2/YAHOOA2_synthetic_22": {
+    "M0_vs_FIXED": 9.707782104573237e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.3890995297083375e-07
+   },
+   "A2/YAHOOA2_synthetic_23": {
+    "M0_vs_FIXED": 1.0850158920633346e-07,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 1.1337119733279e-07
+   },
+   "A2/YAHOOA2_synthetic_24": {
+    "M0_vs_FIXED": 6.566165135224455e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.089043351475976e-08
+   },
+   "A2/YAHOOA2_synthetic_25": {
+    "M0_vs_FIXED": 1.0119411137515799e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.226049975386008e-08
+   },
+   "A2/YAHOOA2_synthetic_26": {
+    "M0_vs_FIXED": 1.1183186372082377e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.200945057074138e-08
+   },
+   "A2/YAHOOA2_synthetic_27": {
+    "M0_vs_FIXED": 8.543954662515452e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 7.051595136975397e-08
+   },
+   "A2/YAHOOA2_synthetic_28": {
+    "M0_vs_FIXED": 7.832203822999428e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 5.057435743111016e-08
+   },
+   "A2/YAHOOA2_synthetic_29": {
+    "M0_vs_FIXED": 1.3943983907804824e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.0560440323603704e-07
+   },
+   "A2/YAHOOA2_synthetic_30": {
+    "M0_vs_FIXED": 1.2604997627618797e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.221359960737467e-07
+   },
+   "A2/YAHOOA2_synthetic_31": {
+    "M0_vs_FIXED": 7.738940834001173e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.378165319844477e-08
+   },
+   "A2/YAHOOA2_synthetic_32": {
+    "M0_vs_FIXED": 9.507664604918586e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.1376906458582248e-07
+   },
+   "A2/YAHOOA2_synthetic_33": {
+    "M0_vs_FIXED": 9.354008724538065e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 1.1432560950708215e-07
+   },
+   "A2/YAHOOA2_synthetic_34": {
+    "M0_vs_FIXED": 6.940332270000127e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.794515842820317e-08
+   },
+   "A2/YAHOOA2_synthetic_35": {
+    "M0_vs_FIXED": 7.622214769770208e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 8.467743108087067e-08
+   },
+   "A2/YAHOOA2_synthetic_36": {
+    "M0_vs_FIXED": 5.642808646733055e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0645835939182557e-07
+   },
+   "A2/YAHOOA2_synthetic_37": {
+    "M0_vs_FIXED": 5.702812502089705e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 7.696213552566e-08
+   },
+   "A2/YAHOOA2_synthetic_38": {
+    "M0_vs_FIXED": 4.8090256360433514e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 5.854858571574528e-08
+   },
+   "A2/YAHOOA2_synthetic_39": {
+    "M0_vs_FIXED": 1.3056116885540314e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0912135824797664e-07
+   },
+   "A2/YAHOOA2_synthetic_40": {
+    "M0_vs_FIXED": 8.385305903801932e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 5.9476825853277404e-08
+   },
+   "A2/YAHOOA2_synthetic_41": {
+    "M0_vs_FIXED": 8.693779438712079e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.890500706627448e-08
+   },
+   "A2/YAHOOA2_synthetic_42": {
+    "M0_vs_FIXED": 9.40041071581521e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.307506524530718e-08
+   },
+   "A2/YAHOOA2_synthetic_43": {
+    "M0_vs_FIXED": 1.3418928310193756e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.2731064556736893e-07
+   },
+   "A2/YAHOOA2_synthetic_44": {
+    "M0_vs_FIXED": 8.708151671976694e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.036366245742997e-08
+   },
+   "A2/YAHOOA2_synthetic_45": {
+    "M0_vs_FIXED": 9.983268542401724e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0189448530761869e-07
+   },
+   "A2/YAHOOA2_synthetic_46": {
+    "M0_vs_FIXED": 1.0492336238038247e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.230462784393101e-08
+   },
+   "A2/YAHOOA2_synthetic_47": {
+    "M0_vs_FIXED": 1.3645969638986788e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.477744205786063e-08
+   },
+   "A2/YAHOOA2_synthetic_48": {
+    "M0_vs_FIXED": 5.989893873958874e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.637693601707628e-08
+   },
+   "A2/YAHOOA2_synthetic_49": {
+    "M0_vs_FIXED": 1.329581758233167e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.510569879875634e-07
+   },
+   "A2/YAHOOA2_synthetic_50": {
+    "M0_vs_FIXED": 8.301133140597994e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.71894652673777e-08
+   },
+   "A2/YAHOOA2_synthetic_51": {
+    "M0_vs_FIXED": 6.71969171694986e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 1.1518923154207883e-07
+   },
+   "A2/YAHOOA2_synthetic_52": {
+    "M0_vs_FIXED": 8.243849895089861e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.424520981682338e-08
+   },
+   "A2/YAHOOA2_synthetic_53": {
+    "M0_vs_FIXED": 7.116955852426443e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.627793998683408e-08
+   },
+   "A2/YAHOOA2_synthetic_54": {
+    "M0_vs_FIXED": 6.834543385403347e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 7.567407557529382e-08
+   },
+   "A2/YAHOOA2_synthetic_55": {
+    "M0_vs_FIXED": 7.384119538045297e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.195963071943146e-08
+   },
+   "A2/YAHOOA2_synthetic_56": {
+    "M0_vs_FIXED": 6.945620238674177e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 7.202898751751396e-08
+   },
+   "A2/YAHOOA2_synthetic_57": {
+    "M0_vs_FIXED": 7.851021500970834e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0079805869145364e-07
+   },
+   "A2/YAHOOA2_synthetic_58": {
+    "M0_vs_FIXED": 1.3842841007499773e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.2107566457059127e-07
+   },
+   "A2/YAHOOA2_synthetic_59": {
+    "M0_vs_FIXED": 9.126737543496688e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 6.84803692363456e-08
+   },
+   "A2/YAHOOA2_synthetic_60": {
+    "M0_vs_FIXED": 9.45138668023704e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0211297046119894e-07
+   },
+   "A2/YAHOOA2_synthetic_61": {
+    "M0_vs_FIXED": 6.591942540434825e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.982044870040838e-08
+   },
+   "A2/YAHOOA2_synthetic_62": {
+    "M0_vs_FIXED": 7.592346723539478e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 8.813509776162132e-08
+   },
+   "A2/YAHOOA2_synthetic_63": {
+    "M0_vs_FIXED": 5.8038198982868217e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.05671992467124e-07
+   },
+   "A2/YAHOOA2_synthetic_64": {
+    "M0_vs_FIXED": 6.885575611070838e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.0023696490890632e-07
+   },
+   "A2/YAHOOA2_synthetic_65": {
+    "M0_vs_FIXED": 9.728680305451376e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 1.0324786001159048e-07
+   },
+   "A2/YAHOOA2_synthetic_66": {
+    "M0_vs_FIXED": 9.09564487200365e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0880392344037038e-07
+   },
+   "A2/YAHOOA2_synthetic_67": {
+    "M0_vs_FIXED": 1.2520715832187168e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.1669395001689953e-07
+   },
+   "A2/YAHOOA2_synthetic_68": {
+    "M0_vs_FIXED": 1.3031073311381425e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.1254581101100003e-07
+   },
+   "A2/YAHOOA2_synthetic_69": {
+    "M0_vs_FIXED": 1.1728398412874652e-07,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 9.363189609062905e-08
+   },
+   "A2/YAHOOA2_synthetic_70": {
+    "M0_vs_FIXED": 1.1101688300596546e-07,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 9.345262690085843e-08
+   },
+   "A2/YAHOOA2_synthetic_71": {
+    "M0_vs_FIXED": 1.3277564764324623e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.2498378763881046e-07
+   },
+   "A2/YAHOOA2_synthetic_72": {
+    "M0_vs_FIXED": 1.2959847468796415e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.5819759766055874e-07
+   },
+   "A2/YAHOOA2_synthetic_73": {
+    "M0_vs_FIXED": 6.259233932548458e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.557031563882767e-08
+   },
+   "A2/YAHOOA2_synthetic_74": {
+    "M0_vs_FIXED": 7.319587350118617e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 7.369140156421317e-08
+   },
+   "A2/YAHOOA2_synthetic_75": {
+    "M0_vs_FIXED": 8.827168381658757e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 9.446955298586523e-08
+   },
+   "A2/YAHOOA2_synthetic_76": {
+    "M0_vs_FIXED": 8.449839117297131e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 9.880345112206479e-08
+   },
+   "A2/YAHOOA2_synthetic_77": {
+    "M0_vs_FIXED": 1.0198796775336139e-07,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 8.163361196744656e-08
+   },
+   "A2/YAHOOA2_synthetic_78": {
+    "M0_vs_FIXED": 8.688608581219892e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.197210482092544e-08
+   },
+   "A2/YAHOOA2_synthetic_79": {
+    "M0_vs_FIXED": 1.0485807105942158e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0593808769110424e-07
+   },
+   "A2/YAHOOA2_synthetic_80": {
+    "M0_vs_FIXED": 8.832894989041495e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.967969449159453e-08
+   },
+   "A2/YAHOOA2_synthetic_81": {
+    "M0_vs_FIXED": 8.999627770095442e-08,
+    "OEWK_vs_saved": 3.469446951953614e-17,
+    "ORIG_vs_saved": 1.1161647615193226e-07
+   },
+   "A2/YAHOOA2_synthetic_82": {
+    "M0_vs_FIXED": 6.983811756677838e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.449623352391189e-08
+   },
+   "A2/YAHOOA2_synthetic_83": {
+    "M0_vs_FIXED": 1.0893887607277275e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.2380846575732463e-07
+   },
+   "A2/YAHOOA2_synthetic_84": {
+    "M0_vs_FIXED": 8.470579699465519e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.3043781115634756e-07
+   },
+   "A2/YAHOOA2_synthetic_85": {
+    "M0_vs_FIXED": 8.194853295950821e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.076266120813578e-08
+   },
+   "A2/YAHOOA2_synthetic_86": {
+    "M0_vs_FIXED": 8.582857143057954e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 6.919822692630362e-08
+   },
+   "A2/YAHOOA2_synthetic_87": {
+    "M0_vs_FIXED": 9.317620586202224e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.3063477122265965e-07
+   },
+   "A2/YAHOOA2_synthetic_88": {
+    "M0_vs_FIXED": 7.248488551048204e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 6.353842450790292e-08
+   },
+   "A2/YAHOOA2_synthetic_89": {
+    "M0_vs_FIXED": 8.898834403386902e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 5.836469029601998e-08
+   },
+   "A2/YAHOOA2_synthetic_90": {
+    "M0_vs_FIXED": 8.044573691912138e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.15016383465949e-07
+   },
+   "A2/YAHOOA2_synthetic_91": {
+    "M0_vs_FIXED": 9.758143256974328e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.4989791420789988e-07
+   },
+   "A2/YAHOOA2_synthetic_92": {
+    "M0_vs_FIXED": 6.758187863498133e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.362034550040253e-08
+   },
+   "A2/YAHOOA2_synthetic_93": {
+    "M0_vs_FIXED": 8.898774035356882e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0672811171993923e-07
+   },
+   "A2/YAHOOA2_synthetic_94": {
+    "M0_vs_FIXED": 1.2716950480856637e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.118142987538878e-08
+   },
+   "A2/YAHOOA2_synthetic_95": {
+    "M0_vs_FIXED": 7.093214539344306e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 8.37758591179516e-08
+   },
+   "A2/YAHOOA2_synthetic_96": {
+    "M0_vs_FIXED": 1.2878740782151787e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.3043657720590573e-07
+   },
+   "A2/YAHOOA2_synthetic_97": {
+    "M0_vs_FIXED": 1.010526414699231e-07,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 1.1774079260173931e-07
+   },
+   "A2/YAHOOA2_synthetic_98": {
+    "M0_vs_FIXED": 9.003755254907708e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0156147676326777e-07
+   },
+   "A2/YAHOOA2_synthetic_99": {
+    "M0_vs_FIXED": 7.387197899222375e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.340649705618208e-08
+   },
+   "A2/YAHOOA2_synthetic_100": {
+    "M0_vs_FIXED": 1.1949497097374362e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.715616420408191e-08
+   },
+   "A3/A3Benchmark-TS1": {
+    "M0_vs_FIXED": 8.627307911124316e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.36327190262176e-08
+   },
+   "A3/A3Benchmark-TS2": {
+    "M0_vs_FIXED": 5.647365018679462e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 5.1810319409706374e-08
+   },
+   "A3/A3Benchmark-TS3": {
+    "M0_vs_FIXED": 6.103706178678392e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 5.952118324603628e-08
+   },
+   "A3/A3Benchmark-TS4": {
+    "M0_vs_FIXED": 8.579968450300735e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.860402709616078e-08
+   },
+   "A3/A3Benchmark-TS5": {
+    "M0_vs_FIXED": 8.869538721534287e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.587118320053545e-08
+   },
+   "A3/A3Benchmark-TS6": {
+    "M0_vs_FIXED": 6.847037319068772e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 4.908980045376099e-08
+   },
+   "A3/A3Benchmark-TS7": {
+    "M0_vs_FIXED": 7.645387090082778e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.273156766961607e-08
+   },
+   "A3/A3Benchmark-TS8": {
+    "M0_vs_FIXED": 7.333012370935865e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.38794105961671e-08
+   },
+   "A3/A3Benchmark-TS9": {
+    "M0_vs_FIXED": 5.922184259654628e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.45473401811314e-08
+   },
+   "A3/A3Benchmark-TS10": {
+    "M0_vs_FIXED": 9.840678958511484e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.96649512260772e-08
+   },
+   "A3/A3Benchmark-TS11": {
+    "M0_vs_FIXED": 6.693162455523316e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.829018573545342e-08
+   },
+   "A3/A3Benchmark-TS12": {
+    "M0_vs_FIXED": 6.122134856706429e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.896937227914625e-08
+   },
+   "A3/A3Benchmark-TS13": {
+    "M0_vs_FIXED": 7.247477853272732e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 8.572997767242185e-08
+   },
+   "A3/A3Benchmark-TS14": {
+    "M0_vs_FIXED": 1.042751210204862e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0345701618660885e-07
+   },
+   "A3/A3Benchmark-TS15": {
+    "M0_vs_FIXED": 8.226032760516588e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 6.541509633972709e-08
+   },
+   "A3/A3Benchmark-TS16": {
+    "M0_vs_FIXED": 6.110923330554519e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 5.2893567456524515e-08
+   },
+   "A3/A3Benchmark-TS17": {
+    "M0_vs_FIXED": 6.750500786828484e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.119991168175188e-08
+   },
+   "A3/A3Benchmark-TS18": {
+    "M0_vs_FIXED": 8.94112021920801e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0296713165436344e-07
+   },
+   "A3/A3Benchmark-TS19": {
+    "M0_vs_FIXED": 7.503155940308259e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.411311441467671e-08
+   },
+   "A3/A3Benchmark-TS20": {
+    "M0_vs_FIXED": 8.975541995054348e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.43607979514327e-08
+   },
+   "A3/A3Benchmark-TS21": {
+    "M0_vs_FIXED": 1.1165644794169927e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.60524282855668e-08
+   },
+   "A3/A3Benchmark-TS22": {
+    "M0_vs_FIXED": 1.1523431858728728e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0278868935176266e-07
+   },
+   "A3/A3Benchmark-TS23": {
+    "M0_vs_FIXED": 6.644186065218882e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.562944741469236e-08
+   },
+   "A3/A3Benchmark-TS24": {
+    "M0_vs_FIXED": 7.348954237512695e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.975890731730772e-08
+   },
+   "A3/A3Benchmark-TS25": {
+    "M0_vs_FIXED": 7.611440766552846e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 5.319126515634931e-08
+   },
+   "A3/A3Benchmark-TS26": {
+    "M0_vs_FIXED": 8.019967109168524e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.0737348301453897e-07
+   },
+   "A3/A3Benchmark-TS27": {
+    "M0_vs_FIXED": 7.52989093438794e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.3677797466860042e-07
+   },
+   "A3/A3Benchmark-TS28": {
+    "M0_vs_FIXED": 5.275964105877495e-08,
+    "OEWK_vs_saved": 1.3877787807814457e-17,
+    "ORIG_vs_saved": 7.119992459503344e-08
+   },
+   "A3/A3Benchmark-TS29": {
+    "M0_vs_FIXED": 7.114389223572548e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.893655447511639e-08
+   },
+   "A3/A3Benchmark-TS30": {
+    "M0_vs_FIXED": 7.964190319037501e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.76702945118535e-08
+   },
+   "A3/A3Benchmark-TS31": {
+    "M0_vs_FIXED": 1.445093273239051e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.1651510550131361e-07
+   },
+   "A3/A3Benchmark-TS32": {
+    "M0_vs_FIXED": 7.310083006972778e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.1197117372185872e-07
+   },
+   "A3/A3Benchmark-TS33": {
+    "M0_vs_FIXED": 1.204246559347033e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.417356800628385e-08
+   },
+   "A3/A3Benchmark-TS34": {
+    "M0_vs_FIXED": 7.41197430861873e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 8.650767634177381e-08
+   },
+   "A3/A3Benchmark-TS35": {
+    "M0_vs_FIXED": 8.292753723299073e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 6.219563014608909e-08
+   },
+   "A3/A3Benchmark-TS36": {
+    "M0_vs_FIXED": 7.499856301274033e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.164046456065165e-08
+   },
+   "A3/A3Benchmark-TS37": {
+    "M0_vs_FIXED": 5.993230850487308e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 5.8115965692606686e-08
+   },
+   "A3/A3Benchmark-TS38": {
+    "M0_vs_FIXED": 9.294403393450557e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.792170520105502e-08
+   },
+   "A3/A3Benchmark-TS39": {
+    "M0_vs_FIXED": 7.084634198739614e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.84045043455872e-08
+   },
+   "A3/A3Benchmark-TS40": {
+    "M0_vs_FIXED": 5.664127751547898e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.183411008220396e-08
+   },
+   "A3/A3Benchmark-TS41": {
+    "M0_vs_FIXED": 6.925210069286258e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.357742768000387e-08
+   },
+   "A3/A3Benchmark-TS42": {
+    "M0_vs_FIXED": 6.879665746112318e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0936288423468721e-07
+   },
+   "A3/A3Benchmark-TS43": {
+    "M0_vs_FIXED": 8.46776123733517e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.417280904059576e-08
+   },
+   "A3/A3Benchmark-TS44": {
+    "M0_vs_FIXED": 4.9985725218693045e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.00218469648528e-08
+   },
+   "A3/A3Benchmark-TS45": {
+    "M0_vs_FIXED": 1.5078561735326623e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.49249805201513e-08
+   },
+   "A3/A3Benchmark-TS46": {
+    "M0_vs_FIXED": 8.971273933455759e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.743591915436831e-08
+   },
+   "A3/A3Benchmark-TS47": {
+    "M0_vs_FIXED": 6.655014099521406e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 8.094578299311372e-08
+   },
+   "A3/A3Benchmark-TS48": {
+    "M0_vs_FIXED": 9.226281997426478e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0230931572763335e-07
+   },
+   "A3/A3Benchmark-TS49": {
+    "M0_vs_FIXED": 5.530331058378746e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 5.559752012246344e-08
+   },
+   "A3/A3Benchmark-TS50": {
+    "M0_vs_FIXED": 6.494472880314017e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.067669084703798e-08
+   },
+   "A3/A3Benchmark-TS51": {
+    "M0_vs_FIXED": 8.266859734262777e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 5.360141958760112e-08
+   },
+   "A3/A3Benchmark-TS52": {
+    "M0_vs_FIXED": 9.400720046848221e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0725141898204615e-07
+   },
+   "A3/A3Benchmark-TS53": {
+    "M0_vs_FIXED": 7.0065445959e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.718309063930006e-08
+   },
+   "A3/A3Benchmark-TS54": {
+    "M0_vs_FIXED": 7.169994000605362e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.632100043954761e-08
+   },
+   "A3/A3Benchmark-TS55": {
+    "M0_vs_FIXED": 6.757784866417982e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.419099602029577e-08
+   },
+   "A3/A3Benchmark-TS56": {
+    "M0_vs_FIXED": 6.103811536067871e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 7.02586839262942e-08
+   },
+   "A3/A3Benchmark-TS57": {
+    "M0_vs_FIXED": 9.893888011647256e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.980081669605287e-08
+   },
+   "A3/A3Benchmark-TS58": {
+    "M0_vs_FIXED": 6.361836670659704e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 5.4993678860748574e-08
+   },
+   "A3/A3Benchmark-TS59": {
+    "M0_vs_FIXED": 6.720055048536899e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.796712397755256e-08
+   },
+   "A3/A3Benchmark-TS60": {
+    "M0_vs_FIXED": 8.736008763610137e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.275858224577771e-08
+   },
+   "A3/A3Benchmark-TS61": {
+    "M0_vs_FIXED": 1.1532487385890189e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0550286284882748e-07
+   },
+   "A3/A3Benchmark-TS62": {
+    "M0_vs_FIXED": 8.902376065489381e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.714006507175686e-08
+   },
+   "A3/A3Benchmark-TS63": {
+    "M0_vs_FIXED": 1.0036050358125381e-07,
+    "OEWK_vs_saved": 3.469446951953614e-17,
+    "ORIG_vs_saved": 1.1548599593985687e-07
+   },
+   "A3/A3Benchmark-TS64": {
+    "M0_vs_FIXED": 6.944160170496705e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.967557704215757e-08
+   },
+   "A3/A3Benchmark-TS65": {
+    "M0_vs_FIXED": 6.4658416565333e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.710641991397592e-08
+   },
+   "A3/A3Benchmark-TS66": {
+    "M0_vs_FIXED": 6.595375681706095e-08,
+    "OEWK_vs_saved": 1.3877787807814457e-17,
+    "ORIG_vs_saved": 6.840008789227303e-08
+   },
+   "A3/A3Benchmark-TS67": {
+    "M0_vs_FIXED": 6.712004234354918e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.86784887882408e-08
+   },
+   "A3/A3Benchmark-TS68": {
+    "M0_vs_FIXED": 7.326557404513379e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.280655496376797e-08
+   },
+   "A3/A3Benchmark-TS69": {
+    "M0_vs_FIXED": 6.619855581757594e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 5.100567736227024e-08
+   },
+   "A3/A3Benchmark-TS70": {
+    "M0_vs_FIXED": 1.2295256160421708e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.953235071385013e-08
+   },
+   "A3/A3Benchmark-TS71": {
+    "M0_vs_FIXED": 7.451631435506645e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.3040882769488338e-07
+   },
+   "A3/A3Benchmark-TS72": {
+    "M0_vs_FIXED": 5.374288766096802e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 5.4096516266533e-08
+   },
+   "A3/A3Benchmark-TS73": {
+    "M0_vs_FIXED": 6.330279278543571e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.125080731500532e-08
+   },
+   "A3/A3Benchmark-TS74": {
+    "M0_vs_FIXED": 6.163265270364704e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 5.889917922136112e-08
+   },
+   "A3/A3Benchmark-TS75": {
+    "M0_vs_FIXED": 7.464036423654452e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.698858900395678e-08
+   },
+   "A3/A3Benchmark-TS76": {
+    "M0_vs_FIXED": 1.461581246586796e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.0675171877028156e-07
+   },
+   "A3/A3Benchmark-TS77": {
+    "M0_vs_FIXED": 1.1634383774439261e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.342312637216187e-08
+   },
+   "A3/A3Benchmark-TS78": {
+    "M0_vs_FIXED": 9.532274031220922e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 5.759446898567777e-08
+   },
+   "A3/A3Benchmark-TS79": {
+    "M0_vs_FIXED": 6.53909735665037e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 5.7931258325150115e-08
+   },
+   "A3/A3Benchmark-TS80": {
+    "M0_vs_FIXED": 8.169930773571643e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0500782071654058e-07
+   },
+   "A3/A3Benchmark-TS81": {
+    "M0_vs_FIXED": 1.20381150561788e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.888406419383822e-08
+   },
+   "A3/A3Benchmark-TS82": {
+    "M0_vs_FIXED": 8.11194067334986e-08,
+    "OEWK_vs_saved": 3.469446951953614e-17,
+    "ORIG_vs_saved": 9.747588570335752e-08
+   },
+   "A3/A3Benchmark-TS83": {
+    "M0_vs_FIXED": 8.445571201415314e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.126125101646451e-08
+   },
+   "A3/A3Benchmark-TS84": {
+    "M0_vs_FIXED": 9.328892792981325e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.257897576331331e-08
+   },
+   "A3/A3Benchmark-TS85": {
+    "M0_vs_FIXED": 8.182239972370775e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.173917359991732e-08
+   },
+   "A3/A3Benchmark-TS86": {
+    "M0_vs_FIXED": 8.273512791534543e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.715978872502305e-08
+   },
+   "A3/A3Benchmark-TS87": {
+    "M0_vs_FIXED": 9.471326163634775e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.423722592214688e-08
+   },
+   "A3/A3Benchmark-TS88": {
+    "M0_vs_FIXED": 1.0502423068020628e-07,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 8.751168674436816e-08
+   },
+   "A3/A3Benchmark-TS89": {
+    "M0_vs_FIXED": 8.56796707193741e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.1666334831517133e-07
+   },
+   "A3/A3Benchmark-TS90": {
+    "M0_vs_FIXED": 8.278523605520505e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.689450947841793e-08
+   },
+   "A3/A3Benchmark-TS91": {
+    "M0_vs_FIXED": 7.75490739263196e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.696387097078095e-08
+   },
+   "A3/A3Benchmark-TS92": {
+    "M0_vs_FIXED": 6.631438267262757e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.945074142172825e-08
+   },
+   "A3/A3Benchmark-TS93": {
+    "M0_vs_FIXED": 6.828070909375983e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.947505959420397e-08
+   },
+   "A3/A3Benchmark-TS94": {
+    "M0_vs_FIXED": 6.683235007770572e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.17233517907767e-08
+   },
+   "A3/A3Benchmark-TS95": {
+    "M0_vs_FIXED": 8.768015294369214e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.339918083049124e-08
+   },
+   "A3/A3Benchmark-TS96": {
+    "M0_vs_FIXED": 4.404259159457302e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.564847698786735e-08
+   },
+   "A3/A3Benchmark-TS97": {
+    "M0_vs_FIXED": 7.090713091684187e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.662161529200297e-08
+   },
+   "A3/A3Benchmark-TS98": {
+    "M0_vs_FIXED": 5.8998477603378063e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 5.45824943853912e-08
+   },
+   "A3/A3Benchmark-TS99": {
+    "M0_vs_FIXED": 8.452370082318028e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 7.11022016541829e-08
+   },
+   "A3/A3Benchmark-TS100": {
+    "M0_vs_FIXED": 8.382697347375512e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 5.017947212609952e-08
+   },
+   "A4/A4Benchmark-TS1": {
+    "M0_vs_FIXED": 7.084743970653395e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.114662599865373e-08
+   },
+   "A4/A4Benchmark-TS2": {
+    "M0_vs_FIXED": 8.588064697584441e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.00375662673891e-08
+   },
+   "A4/A4Benchmark-TS3": {
+    "M0_vs_FIXED": 7.811253489864445e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 5.428552879438442e-08
+   },
+   "A4/A4Benchmark-TS4": {
+    "M0_vs_FIXED": 8.579968450300735e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.860402709616078e-08
+   },
+   "A4/A4Benchmark-TS5": {
+    "M0_vs_FIXED": 9.177706716823053e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.329705886156447e-08
+   },
+   "A4/A4Benchmark-TS6": {
+    "M0_vs_FIXED": 7.183850518621693e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 5.599212447165991e-08
+   },
+   "A4/A4Benchmark-TS7": {
+    "M0_vs_FIXED": 1.0320356517989904e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 8.208948950455541e-08
+   },
+   "A4/A4Benchmark-TS8": {
+    "M0_vs_FIXED": 5.440945098633687e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.859028314071258e-08
+   },
+   "A4/A4Benchmark-TS9": {
+    "M0_vs_FIXED": 6.65838321978196e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 5.133960513659108e-08
+   },
+   "A4/A4Benchmark-TS10": {
+    "M0_vs_FIXED": 1.1617010833853136e-07,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 6.510738396331428e-08
+   },
+   "A4/A4Benchmark-TS11": {
+    "M0_vs_FIXED": 7.81741862493357e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 5.6548437800396645e-08
+   },
+   "A4/A4Benchmark-TS12": {
+    "M0_vs_FIXED": 1.1622746984296661e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 8.25785468339113e-08
+   },
+   "A4/A4Benchmark-TS13": {
+    "M0_vs_FIXED": 5.720798076924716e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.183962279748823e-08
+   },
+   "A4/A4Benchmark-TS14": {
+    "M0_vs_FIXED": 1.164732267994184e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.451048564422914e-08
+   },
+   "A4/A4Benchmark-TS15": {
+    "M0_vs_FIXED": 4.793662171376223e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 6.880092191796638e-08
+   },
+   "A4/A4Benchmark-TS16": {
+    "M0_vs_FIXED": 6.99520751878957e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 8.137878490521722e-08
+   },
+   "A4/A4Benchmark-TS17": {
+    "M0_vs_FIXED": 7.892924756836006e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 8.655729089729336e-08
+   },
+   "A4/A4Benchmark-TS18": {
+    "M0_vs_FIXED": 6.881375534673051e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 5.6675914017478846e-08
+   },
+   "A4/A4Benchmark-TS19": {
+    "M0_vs_FIXED": 6.417060846586331e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 7.880849775543375e-08
+   },
+   "A4/A4Benchmark-TS20": {
+    "M0_vs_FIXED": 7.154688538846266e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 6.661626940351884e-08
+   },
+   "A4/A4Benchmark-TS21": {
+    "M0_vs_FIXED": 1.2372435321400532e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0973713032713661e-07
+   },
+   "A4/A4Benchmark-TS22": {
+    "M0_vs_FIXED": 1.4853978139162116e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.4754073575373727e-07
+   },
+   "A4/A4Benchmark-TS23": {
+    "M0_vs_FIXED": 7.67620362829291e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 4.755437939957252e-08
+   },
+   "A4/A4Benchmark-TS24": {
+    "M0_vs_FIXED": 9.248106712378412e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 7.517571665172085e-08
+   },
+   "A4/A4Benchmark-TS25": {
+    "M0_vs_FIXED": 9.425670427498645e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.18340610692081e-08
+   },
+   "A4/A4Benchmark-TS26": {
+    "M0_vs_FIXED": 7.145533083285915e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 5.9013347541991834e-08
+   },
+   "A4/A4Benchmark-TS27": {
+    "M0_vs_FIXED": 7.332263610160261e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.052570094590038e-08
+   },
+   "A4/A4Benchmark-TS28": {
+    "M0_vs_FIXED": 1.6651849858717593e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.406457119795812e-07
+   },
+   "A4/A4Benchmark-TS29": {
+    "M0_vs_FIXED": 6.75001170721834e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.700256454522657e-08
+   },
+   "A4/A4Benchmark-TS30": {
+    "M0_vs_FIXED": 5.7127165969950155e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 5.954796504503701e-08
+   },
+   "A4/A4Benchmark-TS31": {
+    "M0_vs_FIXED": 8.566662097059252e-08,
+    "OEWK_vs_saved": 5.551115123125783e-17,
+    "ORIG_vs_saved": 8.99256992342723e-08
+   },
+   "A4/A4Benchmark-TS32": {
+    "M0_vs_FIXED": 6.101119714996273e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.526500832635065e-08
+   },
+   "A4/A4Benchmark-TS33": {
+    "M0_vs_FIXED": 1.0942565982496877e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.23127438986937e-08
+   },
+   "A4/A4Benchmark-TS34": {
+    "M0_vs_FIXED": 6.285993131571743e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 5.1124423201820424e-08
+   },
+   "A4/A4Benchmark-TS35": {
+    "M0_vs_FIXED": 8.104187870783264e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.511744484240857e-08
+   },
+   "A4/A4Benchmark-TS36": {
+    "M0_vs_FIXED": 8.534756218425699e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 6.775699578492889e-08
+   },
+   "A4/A4Benchmark-TS37": {
+    "M0_vs_FIXED": 6.375569797795189e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 5.896208980782358e-08
+   },
+   "A4/A4Benchmark-TS38": {
+    "M0_vs_FIXED": 6.257903831241585e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.706897613673046e-08
+   },
+   "A4/A4Benchmark-TS39": {
+    "M0_vs_FIXED": 7.342520055159119e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.848950325795023e-08
+   },
+   "A4/A4Benchmark-TS40": {
+    "M0_vs_FIXED": 7.343388491731773e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.0467676964109884e-07
+   },
+   "A4/A4Benchmark-TS41": {
+    "M0_vs_FIXED": 8.378140771425624e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.881004654765935e-08
+   },
+   "A4/A4Benchmark-TS42": {
+    "M0_vs_FIXED": 1.0422337819865346e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 6.021095318164971e-08
+   },
+   "A4/A4Benchmark-TS43": {
+    "M0_vs_FIXED": 1.0760639786167037e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.18939788360773e-08
+   },
+   "A4/A4Benchmark-TS44": {
+    "M0_vs_FIXED": 5.987535586088333e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 5.989354303487238e-08
+   },
+   "A4/A4Benchmark-TS45": {
+    "M0_vs_FIXED": 6.647854663976993e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 5.88826892661265e-08
+   },
+   "A4/A4Benchmark-TS46": {
+    "M0_vs_FIXED": 9.104313249130858e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.1847898322842054e-07
+   },
+   "A4/A4Benchmark-TS47": {
+    "M0_vs_FIXED": 7.510978972113946e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.525111929753471e-08
+   },
+   "A4/A4Benchmark-TS48": {
+    "M0_vs_FIXED": 1.2086108271136542e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.174113096677476e-07
+   },
+   "A4/A4Benchmark-TS49": {
+    "M0_vs_FIXED": 1.0033637132950135e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.848765600810715e-08
+   },
+   "A4/A4Benchmark-TS50": {
+    "M0_vs_FIXED": 1.0169544198412872e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 6.550432311847043e-08
+   },
+   "A4/A4Benchmark-TS51": {
+    "M0_vs_FIXED": 1.260340176112429e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 6.541121121139692e-08
+   },
+   "A4/A4Benchmark-TS52": {
+    "M0_vs_FIXED": 5.904997343181284e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.375732075266429e-08
+   },
+   "A4/A4Benchmark-TS53": {
+    "M0_vs_FIXED": 1.218890762766378e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.3941021126395725e-07
+   },
+   "A4/A4Benchmark-TS54": {
+    "M0_vs_FIXED": 6.868701921819431e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 6.039862010531749e-08
+   },
+   "A4/A4Benchmark-TS55": {
+    "M0_vs_FIXED": 7.564261186865373e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.380196040742472e-08
+   },
+   "A4/A4Benchmark-TS56": {
+    "M0_vs_FIXED": 6.252371457377004e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.359752482976155e-08
+   },
+   "A4/A4Benchmark-TS57": {
+    "M0_vs_FIXED": 5.999321553429304e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.21055333410725e-08
+   },
+   "A4/A4Benchmark-TS58": {
+    "M0_vs_FIXED": 9.088367436405065e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.756805224691133e-08
+   },
+   "A4/A4Benchmark-TS59": {
+    "M0_vs_FIXED": 7.029846529893469e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.792499841230427e-08
+   },
+   "A4/A4Benchmark-TS60": {
+    "M0_vs_FIXED": 7.017123042352136e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.117890111514203e-08
+   },
+   "A4/A4Benchmark-TS61": {
+    "M0_vs_FIXED": 6.264479065348771e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 8.794382219678987e-08
+   },
+   "A4/A4Benchmark-TS62": {
+    "M0_vs_FIXED": 1.1435152401373383e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.3523672875992432e-07
+   },
+   "A4/A4Benchmark-TS63": {
+    "M0_vs_FIXED": 7.856530202798861e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.575558162193797e-08
+   },
+   "A4/A4Benchmark-TS64": {
+    "M0_vs_FIXED": 5.858952498161152e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0732386246381509e-07
+   },
+   "A4/A4Benchmark-TS65": {
+    "M0_vs_FIXED": 8.414303118153832e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.035344909042224e-07
+   },
+   "A4/A4Benchmark-TS66": {
+    "M0_vs_FIXED": 5.53630832567098e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.579945941749155e-08
+   },
+   "A4/A4Benchmark-TS67": {
+    "M0_vs_FIXED": 5.2871288732520005e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 5.422052441056424e-08
+   },
+   "A4/A4Benchmark-TS68": {
+    "M0_vs_FIXED": 8.256377134752135e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.238690853840103e-08
+   },
+   "A4/A4Benchmark-TS69": {
+    "M0_vs_FIXED": 8.418004100729792e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.994080653330517e-08
+   },
+   "A4/A4Benchmark-TS70": {
+    "M0_vs_FIXED": 9.154615310258407e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.315318772792677e-08
+   },
+   "A4/A4Benchmark-TS71": {
+    "M0_vs_FIXED": 9.160454489398617e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.0053481831057143e-07
+   },
+   "A4/A4Benchmark-TS72": {
+    "M0_vs_FIXED": 9.995711612587055e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.1266805769599708e-07
+   },
+   "A4/A4Benchmark-TS73": {
+    "M0_vs_FIXED": 6.1833206943529e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.72417258540392e-08
+   },
+   "A4/A4Benchmark-TS74": {
+    "M0_vs_FIXED": 7.476827844354883e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 5.5888770451872904e-08
+   },
+   "A4/A4Benchmark-TS75": {
+    "M0_vs_FIXED": 1.5720825799481197e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 1.3181340555168397e-07
+   },
+   "A4/A4Benchmark-TS76": {
+    "M0_vs_FIXED": 5.496461870369007e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 6.750178899173065e-08
+   },
+   "A4/A4Benchmark-TS77": {
+    "M0_vs_FIXED": 7.564641721358178e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 8.927769719335732e-08
+   },
+   "A4/A4Benchmark-TS78": {
+    "M0_vs_FIXED": 1.1677078591565415e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 7.859857584224805e-08
+   },
+   "A4/A4Benchmark-TS79": {
+    "M0_vs_FIXED": 8.365225506734575e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 7.729111858867377e-08
+   },
+   "A4/A4Benchmark-TS80": {
+    "M0_vs_FIXED": 6.67573464147031e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.786140997917412e-08
+   },
+   "A4/A4Benchmark-TS81": {
+    "M0_vs_FIXED": 8.977776493057643e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0053811944771285e-07
+   },
+   "A4/A4Benchmark-TS82": {
+    "M0_vs_FIXED": 1.0332602440321637e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 5.8266721933430965e-08
+   },
+   "A4/A4Benchmark-TS83": {
+    "M0_vs_FIXED": 5.261857088934008e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 4.5518221719609286e-08
+   },
+   "A4/A4Benchmark-TS84": {
+    "M0_vs_FIXED": 8.936096380224301e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.040283058618035e-08
+   },
+   "A4/A4Benchmark-TS85": {
+    "M0_vs_FIXED": 7.46973392723449e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.474380423784122e-08
+   },
+   "A4/A4Benchmark-TS86": {
+    "M0_vs_FIXED": 1.0826520564083397e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.2701261799252794e-07
+   },
+   "A4/A4Benchmark-TS87": {
+    "M0_vs_FIXED": 6.73683289223459e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 7.046180464792551e-08
+   },
+   "A4/A4Benchmark-TS88": {
+    "M0_vs_FIXED": 7.619441563799789e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 8.626291307656242e-08
+   },
+   "A4/A4Benchmark-TS89": {
+    "M0_vs_FIXED": 1.1495252754539775e-07,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 7.925889378146422e-08
+   },
+   "A4/A4Benchmark-TS90": {
+    "M0_vs_FIXED": 6.045452666247897e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.545803750424017e-08
+   },
+   "A4/A4Benchmark-TS91": {
+    "M0_vs_FIXED": 6.7727965999409e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 5.847391539026692e-08
+   },
+   "A4/A4Benchmark-TS92": {
+    "M0_vs_FIXED": 6.690160019029445e-08,
+    "OEWK_vs_saved": 2.0816681711721685e-17,
+    "ORIG_vs_saved": 8.46908487645015e-08
+   },
+   "A4/A4Benchmark-TS93": {
+    "M0_vs_FIXED": 1.2592066533922974e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.4375351211487475e-07
+   },
+   "A4/A4Benchmark-TS94": {
+    "M0_vs_FIXED": 8.027684371414434e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.029719488795607e-08
+   },
+   "A4/A4Benchmark-TS95": {
+    "M0_vs_FIXED": 7.654065253132059e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 9.134336792504527e-08
+   },
+   "A4/A4Benchmark-TS96": {
+    "M0_vs_FIXED": 8.482241531382329e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 6.55705848229271e-08
+   },
+   "A4/A4Benchmark-TS97": {
+    "M0_vs_FIXED": 7.325107938965791e-08,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 7.246346313966034e-08
+   },
+   "A4/A4Benchmark-TS98": {
+    "M0_vs_FIXED": 6.954280693666215e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 9.48299714031986e-08
+   },
+   "A4/A4Benchmark-TS99": {
+    "M0_vs_FIXED": 7.292973374511957e-08,
+    "OEWK_vs_saved": 4.163336342344337e-17,
+    "ORIG_vs_saved": 7.09793731568098e-08
+   },
+   "A4/A4Benchmark-TS100": {
+    "M0_vs_FIXED": 1.000989635208116e-07,
+    "OEWK_vs_saved": 2.7755575615628914e-17,
+    "ORIG_vs_saved": 1.0185275022001061e-07
+   }
+  }
+ }
+}
