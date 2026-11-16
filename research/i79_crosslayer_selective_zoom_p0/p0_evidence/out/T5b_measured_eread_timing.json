@@ -1,0 +1,8 @@
+{
+ "series": 492,
+ "windows": 24057,
+ "encode_s": 293.833,
+ "total_s": 1740.659,
+ "encode_ms_per_window": 12.214033337490129,
+ "encode_share": 0.16880560753140048
+}
