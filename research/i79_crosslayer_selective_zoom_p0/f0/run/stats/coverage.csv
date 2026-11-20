@@ -1,0 +1,12 @@
+benchmark,n_series,n_events,exact_rescuable,exact_G0_mapped,exact_G0_tail_lost,exact_G0_tile_not_in_miss,exact_G30_mapped,exact_G30_tail_lost,exact_G30_tile_not_in_miss,pm8_rescuable,pm8_G0_mapped,pm8_G0_tail_lost,pm8_G0_tile_not_in_miss,pm8_G30_mapped,pm8_G30_tail_lost,pm8_G30_tile_not_in_miss,eligible_series_primary,primary_status
+A1,67,178,25,17,1,7,19,1,5,25,21,1,3,23,1,1,15,OK
+A2,100,200,35,22,0,13,31,0,4,33,23,0,10,33,0,0,22,OK
+A3,100,939,69,47,0,22,46,4,19,81,75,0,6,73,3,5,35,OK
+A4,100,835,58,39,0,19,36,1,21,64,60,0,4,56,3,5,35,OK
+MSL,27,36,1,1,0,0,1,0,0,1,1,0,0,1,0,0,1,OK
+NAB_AWS,17,30,3,3,0,0,3,0,0,3,3,0,0,3,0,0,2,OK
+NAB_AdEx,5,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,N/A
+NAB_Art,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,N/A
+NAB_Traffic,7,14,1,0,0,1,0,0,1,1,0,0,1,0,0,1,0,N/A
+NAB_Tweets,10,33,5,5,0,0,4,0,1,4,4,0,0,4,0,0,4,OK
+SMAP,53,67,1,1,0,0,1,0,0,1,1,0,0,1,0,0,1,OK

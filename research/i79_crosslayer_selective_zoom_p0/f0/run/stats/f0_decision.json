@@ -1,0 +1,106 @@
+{
+ "verdict": "F0_H1_FAIL / NO_CROSSLAYER_ROUTING_ADVANTAGE",
+ "tags": [
+  "YAHOO_ONLY_SCOPE",
+  "RETROSPECTIVE_ORACLE_SCORING_DIAGNOSTIC",
+  "NOT_STREAMING_DEPLOYABLE"
+ ],
+ "gate0": {
+  "rescuable_exact": 198,
+  "mapped_exact_G0": 135,
+  "mapped_exact_G0_nonyahoo": 10,
+  "eligible_series": 115,
+  "eligible_benchmarks": 8,
+  "na_benchmarks": [
+   "NAB_AdEx",
+   "NAB_Art",
+   "NAB_Traffic"
+  ],
+  "identifiable": true,
+  "yahoo_only_scope": true
+ },
+ "h1_pass": false,
+ "c3_ok": false,
+ "c4_ok": false,
+ "conditions": {
+  "C1": {
+   "R_INC": {
+    "point": -0.5040475157895001,
+    "p_holm": 1.0,
+    "ok": false
+   },
+   "R_SC": {
+    "point": -0.5186289614913896,
+    "p_holm": 1.0,
+    "ok": false
+   },
+   "R_FINP": {
+    "point": -0.5126956330577246,
+    "p_holm": 1.0,
+    "ok": false
+   },
+   "R_DIFF": {
+    "point": -0.3827126654886581,
+    "p_holm": 1.0,
+    "ok": false
+   },
+   "R_SCALE": {
+    "point": -0.04073878931846635,
+    "p_holm": 1.0,
+    "ok": false
+   }
+  },
+  "C2": {
+   "point": -0.5092489454873331,
+   "p": 1.0,
+   "ok": false
+  },
+  "C3": {
+   "DEV": {
+    "R_INC": -0.4496880714371905,
+    "R_SC": -0.4709737948257873,
+    "R_FINP": -0.4536239407318968,
+    "R_DIFF": -0.4066150334495415,
+    "R_SCALE": 0.10100771172301395,
+    "R_B6": -0.4632050779902502
+   },
+   "HOLD": {
+    "R_INC": -0.4980302217476547,
+    "R_SC": -0.5076590444687615,
+    "R_FINP": -0.5131208914939132,
+    "R_DIFF": -0.3557038506528847,
+    "R_SCALE": -0.08360267842083369,
+    "R_B6": -0.49354590470860255
+   },
+   "G30": {
+    "R_INC": -0.5047311812264138,
+    "R_SC": -0.5191396774801174,
+    "R_FINP": -0.5131312635324672,
+    "R_DIFF": -0.45492091215613484,
+    "R_SCALE": -0.004629708502330951,
+    "R_B6": -0.5034949479002172
+   },
+   "PM8": {
+    "R_INC": -0.4994035145994147,
+    "R_SC": -0.5135597353040054,
+    "R_FINP": -0.5055712822887592,
+    "R_DIFF": -0.38010759652307863,
+    "R_SCALE": -0.02119228322748643,
+    "R_B6": -0.5032741375813177
+   }
+  },
+  "C4": {
+   "R_INC": -0.5146464646464647,
+   "R_SC": -0.4994949494949495,
+   "R_FINP": -0.5146464646464647,
+   "R_DIFF": -0.4654401154401155,
+   "R_SCALE": 0.27171717171717163,
+   "R_B6": -0.4994949494949495
+  }
+ },
+ "frozen_predictions_held": {
+  "P1_C1_fails_on_SCALE_or_SC": true,
+  "P2_yahoo_only_scope": true
+ },
+ "B": 10000
+}
