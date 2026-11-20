@@ -97,3 +97,10 @@
 
 ## 不在本計畫內（明確排除）
 新來源標籤確認；以 test 標籤選 ROI、門檻、層、權重；LoRA／訓練 router；無限臂 grid；主線 scorer 覆寫；G2 保留種子；PR 自動合併；因果串流版本（需另立協定：left-only 記憶、running 正規化）。
+
+
+---
+
+## 增補 2026-11-20：F0 v2 封存（只附加，以上原文未改）
+
+Owner 於 Issue #79 留言 6907813422 授權 `F0_CONDITIONAL_GO`（PR #80 review 5915251656）。依其要求補強的 F0 協議為 **`f0/F0_PROTOCOL.md`（v2）**，本段以上的 F0 文字僅保留為 P0 草案紀錄，**執行一律以 v2 為準**。v2 補上：(a) 可定義性／benchmark N/A／Yahoo 與非 Yahoo 的 coverage 規則；(b) 單側 bootstrap p、Holm adjusted p 與 Bonferroni 同時下界的實作，未校正 CI 不得稱 Holm-adjusted；(c) 分列 final-only／coarse+B6／fine-only（1.061×）／full dual（2.061×）／routed（1.115×、補 bank 1.337×）成本，B6 matching 非零；(d) R_DIFF、R_SCALE、R_B6、R_SC、R_D6rank、格網平移與 exact／±8 全部保留；(e) F0 僅為 retrospective oracle-scoring 診斷，不具 streaming deployability。完整 v1→v2 差異見 v2 §13。程式與 SHA 見 `f0/SEAL.sha256`。`MANIFEST.sha256` 仍對應 369b5d6 的 P0 版本，未改寫。
