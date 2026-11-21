@@ -1,0 +1,8 @@
+{
+ "status": "DONE",
+ "smoke": false,
+ "series": 65,
+ "wall_s": 37.8,
+ "qb_common_sha256": "29d8e5a49cf77fab11f6fd6580d12051601e5fafae159c4f51883e6590afb4a4",
+ "runner_sha256": "34840ca89c54e6b963ca55fd76c89322dfa4455f538b1cd81aef2c021dd78659"
+}
