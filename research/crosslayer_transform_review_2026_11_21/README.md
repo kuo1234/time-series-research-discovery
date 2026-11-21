@@ -3,7 +3,8 @@
 研究題目：*Can Cross-Layer Representation Transformation Extract Useful Anomaly Evidence from Frozen CLIP ViT Features?*
 
 **決策：`RECOMMEND_PIVOT`。** A（跨層條件殘差）、B（Shared/Private）＝`PRIOR_ART_SUBSUMED`；A 在 CLP-0 另為 `MECHANISM_NOT_IDENTIFIABLE`（1–4 點事件、合成）；
-C（KAN）、D（CfC/LNN）＝`NO_GO`。保留分析型問題「跨層可解碼性 ≠ 異常可分性」；唯一建議的最小實驗 CLP-1 需 Owner 授權（未封存、未執行）。
+C（KAN）、D（CfC/LNN）＝`NO_GO`。保留分析型問題「跨層可解碼性 ≠ 異常可分性」。
+**CLP-1（Owner 授權後執行，封存 `d58ad76`）：`CROSSLAYER_RESIDUAL_CLOSED`**——真實資料上殘差與零訓練的置中 Final 無差異（非 Yahoo +0.0053 [−0.035, +0.049]），Yahoo 輸給原始 B6；見 `clp1/CLP1_RESULT.md`。
 
 | 文件 | 內容 |
 |---|---|
@@ -12,6 +13,7 @@ C（KAN）、D（CfC/LNN）＝`NO_GO`。保留分析型問題「跨層可解碼�
 | `03_CROSS_LAYER_CANDIDATES.md` | RQ1–RQ3 理論與分辨實驗；候選 A–D 的完整分析與判定 |
 | `04_ADVERSARIAL_REVIEW.md` | Q1–Q10 自我反駁、邏輯漏洞、洩漏、不公平比較、對 CLP-0 的自我攻擊 |
 | `05_RESEARCH_DECISION.md` | 最終判定、七個問題的回答、CLP-1 設計草案、需 Owner 決定的事 |
+| `clp1/` | CLP-1 封存協定、程式、SEAL、一次執行結果（`run/`）與 `CLP1_RESULT.md` |
 | `clp0/` | CLP-0 事前協定（含 Amendment 1 與 sha256）、程式、結果 JSON、`CLP0_RESULT.md` |
 | `appendix/` | 兩份子代理文獻報告（逐篇 12 欄表與核實來源） |
 

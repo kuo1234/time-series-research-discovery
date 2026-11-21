@@ -84,3 +84,15 @@ B。線性 B 就是 A 的 Ridge 殘差；在 CLP-0 中，它（＝R）在短事�
 * 做了：讀完 Issue #71–#75、#79、PR #68、#76–#78、#80 的本文、Reviewer 留言與主要結果檔；兩位子代理獨立核實 2024–2026 文獻；在本機 CPU 執行事前封存的 CLP-0（0 標籤、0 GPU、0 保留種子）。
 * 沒做：沒有 GPU 訓練、沒有重跑任何 CLIP benchmark、沒有開新確認集、沒有修改任何封存檔、沒有合併 PR、沒有把任何候選稱為新方法。
 * 偏離：kuo SSH 逾時，CLP-0 改在本機 CPU 執行（技術閘門 T1/T2 確認與 GB10 結果一致）；CLP-0 協定只在本機記錄 sha256，未在計算前推送 seal commit；AWAD／TunCLIP 只讀到摘要。
+
+---
+## 附錄（2026-11-21，CLP-1 執行後；附加，上文未改）
+
+Owner 授權 CLP-1 後，協定先封存推送（`d58ad76`），在 kuo 執行一次（job `797a026c`）。詳見 `clp1/CLP1_RESULT.md`。
+
+* **判定 `CROSSLAYER_RESIDUAL_CLOSED`**（C1 ✗、C2 ✓、C3 ✗）。非 Yahoo 7 組上，殘差 − 最佳零訓練對照（置中 Final）ΔVUS-PR **+0.0053**
+  [−0.035, +0.049]；Yahoo 上殘差 − 原始 B6 **−0.025** [−0.041, −0.009]。
+* 真實資料可解碼性：held-out benchmark R²(Final→B6) 0.75–0.84、R²(B6→Final) 0.56–0.74，與 CLP-0 一致。
+* 殘差相對原始 B6 的非 Yahoo 增益（+0.108）大半來自逐序列置中（B6C − B6 +0.065；FC − F +0.053），置中在 Yahoo 則有害（−0.027／−0.031）。
+* 因此 §1 的判定升級為：A ＝ `PRIOR_ART_SUBSUMED` ＋ **`CROSSLAYER_RESIDUAL_CLOSED`（真實資料）**；B 同；C、D 維持 `NO_GO`；整體維持 `RECOMMEND_PIVOT`。
+* §4 的「分析三」現在有真實資料證據：跨層可解碼性高且可遷移，但可分性增量可由距離幾何（逐序列置中）解釋，且依族群反向。
