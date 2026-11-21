@@ -85,3 +85,22 @@ AUROC / AP：
 擬合集與評估集來自同一分布，沒有「合法但稀有的正常模式」，因此無法測候選 A 的誤報風險（研究問題 A-3）；
 Q3 是 reference-only、同位置 kNN，不是正式 transductive OEWK，也沒有 L/M/P 讀出與縫合；CPU 與 GB10 的浮點差 ≤ 3.4e-4（cosine 距離）。
 結論只說明「在 PR #76 的 waveform fixture 上，Ridge(Final→B6) 殘差沒有可辨識的短事件增量」，不推論到真實資料。
+
+---
+## 附錄 T3（2026-11-21，附加；上文未改）— 與 GB10 原始 token 的對等與敏感度
+
+kuo 恢復連線後，以唯讀方式取回 PR #76 waveform probe 在 GB10 上的原始 token（`~/tsad_next_round_20261113/waveform_probe_v1/tokens/`，
+`final`、`B3/B6/B9_shared_ln`；下載後 sha256 與 kuo 端一致，見 `T3_SHA256_kuo.txt`）。0 次 encode、0 次 GPU。
+
+**T3 逐 token 對等（本機 CPU vs GB10，100 張評估影像）：**
+
+| 層 | max \|Δ\| | 相對 L2 | 最小 token cosine |
+|---|---|---|---|
+| Final | 1.13e-2 | 1.94e-5 | 0.99999982 |
+| B3 | 2.12e-4 | 6.6e-6 | 0.99999999991 |
+| B6 | 7.27e-3 | 1.33e-5 | 0.99999988 |
+| B9 | 5.97e-3 | 1.47e-5 | 0.99999986 |
+
+**敏感度：** 以 GB10 token 取代評估集（擬合集仍為本機 CPU 編碼），其餘程式完全相同（`clp0_analyze_gb10eval.py` 與原程式只差輸入/輸出檔名），
+Q1–Q3 所有報告量的最大絕對差為 **1.03e-5**，D1/D2/D3 與判定 `MECHANISM_NOT_IDENTIFIABLE` 完全不變。
+CPU 執行這項偏離不影響任何結論。
