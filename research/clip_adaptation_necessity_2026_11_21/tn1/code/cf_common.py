@@ -26,7 +26,7 @@ def base(family, seed):
     else:                                              # QPER: quasi-periodic profile with slow amplitude jitter + noise
         P = int(g.integers(48, 97)); h = g.uniform(0.2, 0.6, 2); ph = g.uniform(0, 2 * np.pi, 3); sd = g.uniform(0.03, 0.08)
         cyc = np.sin(2 * np.pi * t / P + ph[0]) + h[0] * np.sin(4 * np.pi * t / P + ph[1]) + h[1] * np.sin(6 * np.pi * t / P + ph[2])
-        jit = 1.0 + 0.1 * np.interp(t, np.arange(0, N + P, P), g.normal(0, 1, N // P + 2).clip(-2, 2))
+        kn = np.arange(0, N + P, P); jit = 1.0 + 0.1 * np.interp(t, kn, g.normal(0, 1, len(kn)).clip(-2, 2))   # TN-1 Amendment 1: knot count = len(kn) (no-op unless N % P == 0)
         x = cyc * jit + g.normal(0, sd, N); meta = {"period": P, "noise_sd": float(sd)}
     lo, hi = x[:REF_LEN].min(), x[:REF_LEN].max(); v = 0.2 + R * (x - lo) / (hi - lo)
     meta.update(clean_test_clipped=int(((v[REF_LEN:] < 0) | (v[REF_LEN:] > 1)).sum())); v = np.clip(v, 0.0, 1.0)
