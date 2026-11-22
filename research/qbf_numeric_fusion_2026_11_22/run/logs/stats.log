@@ -1,0 +1,6 @@
+QBF_STATS_DONE {"VERDICT": "NUMERIC_FUSION_INSUFFICIENT", "noninferior_all3": false, "loc_guardrail": false, "harm": true, "complementarity": "COMPLEMENTARITY_SUPPORTED", "vs_existing_fusion": "WORSE", "source_robustness": "SOURCE_SENSITIVE"}
+MIX-INC VUS: -0.1429 98.33%[-0.2202,-0.0715] 95%[-0.2071,-0.0822] NI=False
+MIX-INC EVT: -0.0345 98.33%[-0.0548,-0.0155] 95%[-0.0512,-0.0188] NI=False
+MIX-INC AP: -0.1308 98.33%[-0.2072,-0.0588] 95%[-0.1947,-0.0713] NI=False
+LOC inside MIX-INC: -0.0917 [-0.1667,-0.0185] MIX 0.688 INC 0.780
+COMP COMPLEMENTARITY_SUPPORTED C1 [0.017924750119470093, 0.07116648489737566] C2 [0.0441183048254727, 0.08348653107822704] vsRAWAPk3 WORSE ROBUST {'label': 'SOURCE_SENSITIVE', 'triggers': ['VUS:cluster_lb', 'VUS:lobo_min', 'VUS:NAB_or_NASA_point', 'EVT:cluster_lb', 'EVT:lobo_min', 'EVT:NAB_or_NASA_point', 'AP:cluster_lb', 'AP:lobo_min', 'AP:NAB_or_NASA_point']}
