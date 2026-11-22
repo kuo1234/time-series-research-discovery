@@ -1,0 +1,65 @@
+{
+ "n_series": 65,
+ "expected": 65,
+ "tarball_series": 65,
+ "series_set_equal": true,
+ "all_checks": {
+  "qb_npz_sha_match_tarball": true,
+  "value_csv_sha_match_manifest": true,
+  "T_match_manifest": true,
+  "n_match_manifest": true,
+  "prealign_len_ok": true,
+  "lineB_len_ok": true,
+  "finite_ok": true,
+  "reread_identical": true
+ },
+ "any_const_MIX": false,
+ "const_s16": 0,
+ "const_s240": 0,
+ "mix_range": [
+  0.0016241957865522896,
+  0.9990096208262591
+ ],
+ "invariance": {
+  "affine": {
+   "max_abs": 0.2198864178677102,
+   "series_changed": 32,
+   "series_changed_without_new_ties": 0
+  },
+  "cube": {
+   "max_abs": 0.0,
+   "series_changed": 0,
+   "series_changed_without_new_ties": 0
+  },
+  "log1p": {
+   "max_abs": 0.0001092418614814239,
+   "series_changed": 3,
+   "series_changed_without_new_ties": 0
+  }
+ },
+ "fixture_max": {
+  "dVUS": 0.0,
+  "dAP": 0.0,
+  "dAP8": 0.0,
+  "dEVT": 0.0,
+  "dLOC": 0
+ },
+ "score_stage_has_no_knn_calls": true,
+ "median": {
+  "rho_s16_s240": 0.32691975370779675,
+  "rho_MIX_INC": 0.6815556747663517,
+  "rho_MIX_RAWAPk3": 0.8144434837571053,
+  "rho_s240_INC": 0.510276732325246,
+  "j1_MIX_INC": 0.23655913978494625,
+  "j1_s16_s240": 0.13978494623655913,
+  "tiefrac_s16": 0.008282208588957007,
+  "tiefrac_s240": 0.9834477901038915,
+  "tiefrac_MIX": 0.19512195121951215
+ },
+ "tail_pad_range": [
+  0,
+  59
+ ],
+ "mix_sha_manifest_sha": "63a76db766f9ac9a1ba02891825947f44d84df8f188e8dffab3539270f68eca1",
+ "GATE0_PASS": true
+}
