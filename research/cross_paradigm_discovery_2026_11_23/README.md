@@ -16,13 +16,25 @@
 - [#88](https://github.com/kuo1234/time-series-research-discovery/issues/88) / [Draft PR #87](https://github.com/kuo1234/time-series-research-discovery/pull/87) 做證據勘誤與論文素材稽核；**它們不在本分支修改**。
 - 局部異常資訊讀出、渲染/patch 時間尺度、簡單 numeric baseline、標籤與評估器敏感性、Domain/generalization 是高價值已知缺口，但不是完整的候選範圍。
 
-## Start here
+## Current study map
 
-1. **Literature index**：先匯入可存取的公開論文與 repo 既有引用。Owner 的本地 PDF 書庫**尚未連接或提供路徑**，請標記 `LOCAL_LIBRARY_NOT_YET_ACCESSIBLE`，取得路徑後再做批量索引/去重。請勿提交整份有著作權的 PDF。
-2. **Failure-mode × mechanism matrix**：記錄既有問題、為何目前方法無法解決、其他領域哪種機制可能提供新的歸納偏置、反例、匹配的簡單基線。
-3. **Candidate notes**：每個候選獨立提供 title、problem, mechanism, sources, closest prior art, falsifiable prediction, controls, expected domain, novelty risk, decision status；不要只把方法名相加。
-4. **Smallest useful test**：針對高信號候選選擇 read-only artifact check、數學反例、合成資料、小 pilot；實驗前固定最重要比較規則，避免反覆使用同一批已曝光標籤聲稱獨立確認。
-5. **Adversarial review**：新發現與負面結果都保存；依實驗範圍更新 hypothesis status，留下 owner 的 GO/NO-GO 決策點。
+- [Public prior-art index](literature/public_prior_art.md)：首輪直接先例與閱讀深度。Broad few-shot support/query, wavelet/time-frequency TSAD, causal-mechanism residual, and irregular-time continuous TSAD claims all have direct collisions.
+- [Local library manifest](literature/local_library_manifest.csv)：959 local asset metadata rows, with relative paths, SHA-256, duplicate counts, and reading depth. The adjacent [reading log](literature/local_library_reading_log.csv) applies the 22 selectively reviewed PDFs to rebuilds. Rebuild using [the standard-library script](scripts/build_local_library_manifest.py); it auto-loads the adjacent log. The CSV exposes no absolute local root. PDFs are not bulk-parsed; archives are not extracted; collected `.py` samples are not executed.
+- [Failure-mode × mechanism map](hypotheses/failure_mode_mechanism_map.md)：bounds carried forward from #88 and earlier repository results, plus remaining falsifiable questions.
+- [Candidate adversarial review](reviews/candidate_adversarial_review.md)：independent challenge, identified missing direct priors, and resolved scope corrections.
+
+### Candidate cards
+
+- [Few-shot support/query reliability](hypotheses/few_shot_support_query.md) — `NO_GO_PRIOR_ART_SUBSUMED` for generic support/query matching, support-set reliability/reduction, and negative-transfer handling. A narrow label-free mismatch diagnostic is still unvalidated and is not a method candidate.
+- [Causal structure under irregular sampling](hypotheses/causal_continuous_time.md) — `HYPOTHESIS_NEEDS_PRIOR_ART_AND_DATA_CHECK`. Generic causal-residual and continuous-time irregular TSAD are already occupied. Only a narrow question about logged benign context changes under irregular/missing observations remains; no suitable dataset has been established.
+- [Native-scale detail scores for point anomalies in rendered TSAD](hypotheses/wavelet_frequency_candidate.md) — `HYPOTHESIS_NEEDS_TEST` only for a narrow rendered-image application question. Generic wavelet TSAD and causal raw-plus-Haar fusion are `PRIOR_ART_SUBSUMED`; a result that loses to simple numeric controls is `SIMPLE_BASELINE_SUBSUMED`.
+
+### Current decision
+
+- `METHOD_CANDIDATE_READY`: **none**.
+- Experiments or model training performed for this issue: **none**.
+- Most valuable next gate: determine whether there is an accessible dataset with timestamps, observation masks, independently logged benign context/interventions, and event labels. If not, retain the causal idea as a synthetic protocol question rather than a real-world claim. For wavelets, any pilot must include difference, local residuals, kNN, and Matrix Profile controls and be interpreted in light of RC-WMRAD/TFCdetector; improvement over the rendered-image arm alone is not a method increment.
+- Issue #88 measurements and scope corrections remain constraints; they are not a universal NO-GO on other mechanisms. See the [evidence handoff in Issue #89](https://github.com/kuo1234/time-series-research-discovery/issues/89#issuecomment-7104674789).
 
 ## Recommended working layout (extend when justified)
 
@@ -44,7 +56,8 @@ These directories are optional; do not create empty filler artifacts.
 
 ## Current checkpoint — 2026-11-23
 
-- `STATE: SCAFFOLD_ONLY`
-- New study performed in this PR: **none**.
-- Local paper library: `LOCAL_LIBRARY_NOT_YET_ACCESSIBLE`.
-- Candidate selection and actual experiments: **pending future contributions on this shared branch**.
+- `STATE: FIRST_PASS_PRIOR_ART_AND_CANDIDATE_CARDS`
+- Shared Draft PR: [#90](https://github.com/kuo1234/time-series-research-discovery/pull/90); branch `research/cross-paradigm-discovery-2026-11-23`; base `main`.
+- Local inventory: **959 assets**; metadata-only, no PDF/archive bulk ingestion. Selective first-page/abstract review is disclosed in each candidate card.
+- Candidate decisions: generic few-shot mechanisms are prior-art-subsumed; a narrow causal/context test question remains unvalidated; no method candidate is ready.
+- Latest integrated HEAD: the PR #90 branch tip; the Issue #89 handoff comment records this round's commit SHA.
