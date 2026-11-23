@@ -8,13 +8,19 @@
 
 ## Objective
 
-從時序、訊號處理、Few-Shot／FSOD、連續時間模型、因果/不變性、wavelet/time-frequency 等跨範式研究中，辨識 TSAD 的**尚未解決失效機制**與可測試的新資訊。研究問題、候選模型與驗證路線允許依閱讀/反例調整，不預設要保留 ViT4TS。
+從時序、訊號處理、Few-Shot／FSOD、連續時間模型、因果/不變性、wavelet/time-frequency 等跨範式研究中，辨識 TSAD 的**尚未解決失效機制**與可測試的新資訊。研究問題、候選模型與驗證路線允許依閱讀/反例調整，但**必須回到具體的 ViT4TS 組件改進**；其他範式只作為改善 ViT4TS 的技術來源，不另開全新 TSAD 主線。
 
 ## Existing evidence is a constraint, not a universal stop
 
 - PR #76/#77/#78/#80/#81/#82/#83/#85 的原始紀錄現位於 `main` 的獨立 `research/` 目錄。請回溯原始協定、分數與限制，避免只複述結論。
 - [#88](https://github.com/kuo1234/time-series-research-discovery/issues/88) / [Draft PR #87](https://github.com/kuo1234/time-series-research-discovery/pull/87) 做證據勘誤與論文素材稽核；**它們不在本分支修改**。
 - 局部異常資訊讀出、渲染/patch 時間尺度、簡單 numeric baseline、標籤與評估器敏感性、Domain/generalization 是高價值已知缺口，但不是完整的候選範圍。
+
+> **OWNER SCOPE CORRECTION — 2026-11-23: ViT4TS OPTIMIZATION FIRST.**
+>
+> The scientific target of [Issue #89](https://github.com/kuo1234/time-series-research-discovery/issues/89) is a **credible, scoped improvement of ViT4TS**, not an independently novel TSAD architecture. FSOD/few-shot, wavelets, LNN, causal/context, and other papers are mechanism sources for improving ViT4TS. A known primitive can be adapted if its integration yields a verified ViT4TS gain and the contribution is attributed honestly. A single event family/benchmark gain can justify further research; universal wins or global novelty are not prerequisites. The first-round cards and prior-art rejections below remain *historical* and are not blanket negative tests of ViT4TS-specific adaptations.
+>
+> **Next gate**: inspect the original ViT4TS components and the scoped prior results; produce a component-level optimization shortlist (failure → proposed ViT4TS change → differential mechanism → smallest paired test → relevant simple controls) and select a high-information pilot. **Do not default to hunting irregular/causal datasets**. Continue on this shared Draft PR; do not overwrite sealed/historical work. [Full corrected scope in Issue #89](https://github.com/kuo1234/time-series-research-discovery/issues/89).
 
 ## Current study map
 
@@ -33,7 +39,7 @@
 
 - `METHOD_CANDIDATE_READY`: **none**.
 - Experiments or model training performed for this issue: **none**.
-- Most valuable next gate: determine whether there is an accessible dataset with timestamps, observation masks, independently logged benign context/interventions, and event labels. If not, retain the causal idea as a synthetic protocol question rather than a real-world claim. For wavelets, any pilot must include difference, local residuals, kNN, and Matrix Profile controls and be interpreted in light of RC-WMRAD/TFCdetector; improvement over the rendered-image arm alone is not a method increment.
+- **Updated Owner priority (supersedes the first-round causal-data gate):** find a promising, concrete ViT4TS component change first, then select the data and paired pilot that can falsify its incremental mechanism. Causal/irregular dataset search is optional, not the compulsory next task. Numeric difference, local residuals, kNN and Matrix Profile are *interpretive controls* where relevant, not an across-all-tasks requirement for universal dominance. A ViT4TS-specific improvement can be a useful scoped adaptation without inventing the imported primitive.
 - Issue #88 measurements and scope corrections remain constraints; they are not a universal NO-GO on other mechanisms. See the [evidence handoff in Issue #89](https://github.com/kuo1234/time-series-research-discovery/issues/89#issuecomment-7104674789).
 
 ## Recommended working layout (extend when justified)
