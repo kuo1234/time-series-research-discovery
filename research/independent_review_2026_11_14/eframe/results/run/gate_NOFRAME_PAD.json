@@ -1,0 +1,12 @@
+{
+ "status": "DONE",
+ "variant": "NOFRAME_PAD",
+ "series": 492,
+ "windows": 24057,
+ "GA": 0.0,
+ "GB": 0.0,
+ "GC": 0.0,
+ "runner_sha256": "3a42a54223ff3e6aac4db188373d82dd5340ef034360200d804aa104c7927eaf",
+ "eread_score_sha256": "f32240d3e8212728de436dfb0389b46a01db330a947cd77dcc3d364dff426a77",
+ "wall_s": 596.7
+}
