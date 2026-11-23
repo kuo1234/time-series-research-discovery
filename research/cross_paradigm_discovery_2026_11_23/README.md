@@ -42,6 +42,13 @@
 - **Updated Owner priority (supersedes the first-round causal-data gate):** find a promising, concrete ViT4TS component change first, then select the data and paired pilot that can falsify its incremental mechanism. Causal/irregular dataset search is optional, not the compulsory next task. Numeric difference, local residuals, kNN and Matrix Profile are *interpretive controls* where relevant, not an across-all-tasks requirement for universal dominance. A ViT4TS-specific improvement can be a useful scoped adaptation without inventing the imported primitive.
 - Issue #88 measurements and scope corrections remain constraints; they are not a universal NO-GO on other mechanisms. See the [evidence handoff in Issue #89](https://github.com/kuo1234/time-series-research-discovery/issues/89#issuecomment-7104674789).
 
+### Second-round component shortlist — 2026-11-24
+
+- Integrated shortlist and pilot choice: [COMPONENT_OPTIMIZATION_SHORTLIST.md](COMPONENT_OPTIMIZATION_SHORTLIST.md).
+- Component notes: [phase-conditioned overlap stitch](hypotheses/vit4ts_rendering_optimization.md), [normal-reference eligibility](hypotheses/vit4ts_memory_scoring.md), and [predictive context-conditioned reference eligibility](hypotheses/vit4ts_context_scoring.md).
+- Selected next pilot design: test the previously exploratory `FIXED` alignment repair × offline zero-phase smoother signal on an unexposed source, with `ORIG`/`FIXED` × causal/ZP arms and a lag-compensated causal control. **This is design only**; first verify source cleanliness without opening labels or scores. No new experiment or model run was performed.
+- The first-round cards and their NO-GO/REFRAME results remain historical and unchanged. The current state is still `METHOD_CANDIDATE_READY: none`.
+
 ## Recommended working layout (extend when justified)
 
 - `literature/` — indexed papers, reading depth, source provenance, prior-art collision.
@@ -60,10 +67,17 @@ These directories are optional; do not create empty filler artifacts.
 - Do not adopt "stop all method work" as an Owner decision: analysis-only thesis is a fallback, not a mandatory pivot.
 - Update Issue #89 with links, HEAD and actionable findings after each completed discovery round.
 
-## Current checkpoint — 2026-11-23
+## First-round checkpoint — 2026-11-23
 
 - `STATE: FIRST_PASS_PRIOR_ART_AND_CANDIDATE_CARDS`
 - Shared Draft PR: [#90](https://github.com/kuo1234/time-series-research-discovery/pull/90); branch `research/cross-paradigm-discovery-2026-11-23`; base `main`.
 - Local inventory: **959 assets**; metadata-only, no PDF/archive bulk ingestion. Selective first-page/abstract review is disclosed in each candidate card.
 - Candidate decisions: generic few-shot mechanisms are prior-art-subsumed; a narrow causal/context test question remains unvalidated; no method candidate is ready.
 - Latest integrated HEAD: the PR #90 branch tip; the Issue #89 handoff comment records this round's commit SHA.
+
+## Current checkpoint — 2026-11-24
+
+- `STATE: COMPONENT_OPTIMIZATION_SHORTLIST_COMPLETE / PILOT_DESIGNED_NOT_RUN`
+- Selected quality-pilot design: alignment repair × offline zero-phase smoothing, gated on label-blind verification that a candidate source remains unexposed and has a complete evaluator contract.
+- `METHOD_CANDIDATE_READY`: **none**. The selected pilot is a scoped integration question, not a novelty claim. No new model inference, training, or label access occurred.
+- The user-supplied reference shelf received selective filename and first-page/abstract review only; no archive was extracted, and no broad PDF ingestion was run.
