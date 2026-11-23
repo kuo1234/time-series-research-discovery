@@ -1,0 +1,15 @@
+{
+ "status": "DONE",
+ "set": "DEV",
+ "bases": 30,
+ "encoded_images": 141002,
+ "arms_per_class": 121,
+ "gates": {
+  "GF": 0.0,
+  "GP": 0.0,
+  "GH": 2.220446049250313e-16,
+  "GB6": 0.0
+ },
+ "peak_cuda_bytes": 7435030528,
+ "wall_s": 1432.9
+}
