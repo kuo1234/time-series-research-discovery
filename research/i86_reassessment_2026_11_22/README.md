@@ -1,5 +1,17 @@
 # Issue #86：全研究證據盤點與新突破點探索（獨立 Draft PR，不合併）
 
+> **Issue #88 Reviewer status: `ACCEPT_WITH_REVISIONS`.** The evidence map, research inventory, EVAL-ART-0, and EXT-JOIN-0 remain reviewable research assets with the claim limits recorded below. This is not a thesis or venue acceptance, does not close method research, and does not authorize new experiments. [Draft PR #87](https://github.com/kuo1234/time-series-research-discovery/pull/87) · [Issue #88](https://github.com/kuo1234/time-series-research-discovery/issues/88)
+
+## Issue #88 reviewer follow-up
+
+The original summary and sealed results are retained as history. Start with the additive review package:
+
+- [Reviewer errata and claim corrections](REVIEWER_ERRATA_AND_CLAIMS.md)
+- [Evidence validation method and results](EVIDENCE_VALIDATION.md)
+- [Prior-art boundary](NOVELTY_BOUNDARY.md)
+- [Analysis-thesis outline draft](THESIS_OUTLINE_DRAFT.md)
+- [Open research questions](OPEN_RESEARCH_QUESTIONS.md)
+
 **決策**：重新定義研究問題，不轉向原生 TSAD 方法，也不再改造 ViT4TS。以「ViT4TS＋有出處的記憶協定修復（OEWK）」為對象寫分析型論文，主軸為 (A) OEWK 的範圍化改進與 (C2) 評估條件分解；表徵是否必要只用一組輕量的配對簡單替代（C1-min）收尾。沒有候選能支撐方法型論文。詳見 `report/D_RESEARCH_DECISION.md`。
 
 ## 本輪新增的三項證據
