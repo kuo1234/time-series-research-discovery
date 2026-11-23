@@ -1,0 +1,362 @@
+{
+  "status": "EXPLORATORY_SYNTHETIC_ONLY",
+  "images": 54,
+  "raw_nonwhite_patches": [
+    102,
+    125.5,
+    134
+  ],
+  "curve_only_foreground_patches": [
+    54,
+    78.5,
+    88
+  ],
+  "columns_with_ge2_fg_rows": 1.0,
+  "ot_gate": {
+    "fraction_columns_with_at_least_2_foreground_rows": 1.0,
+    "mean_max_foreground_reference_token_collision_share_on_normal_calibration": 0.018518518518518517,
+    "gate_thresholds": {
+      "columns_with_ge2_foreground_rows_fraction": 0.5,
+      "mean_max_token_collision_share": 0.1
+    },
+    "shared_threshold_order_increment_pass": false,
+    "shared_threshold_benign_controls_not_worse": false,
+    "paired_order_delta": {
+      "event_recall": 0.0,
+      "event_non_event_fpr": 0.0,
+      "event_iou": 0.0
+    },
+    "decision_gates": {
+      "order_increment": false,
+      "phase_and_period_no_harm": false,
+      "foreground_capacity": false
+    },
+    "decision": "NOT_RUN_DEGENERATE_OR_UNWARRANTED",
+    "reason": "at least one of the banded-NN increment, benign-control, or foreground-capacity gates failed"
+  },
+  "encoder_seconds_per_image": 0.14626991053659436,
+  "order_scramble_metrics": {
+    "perwin_universal": {
+      "event_recall": 1.0,
+      "non_event_false_positive_rate": 0.3974358974358974,
+      "event_iou": 0.2797619047619047,
+      "event_hit": 1.0,
+      "threshold_q99": 0.021492619067430496,
+      "n_calibration_values": 90,
+      "n_test_windows": 6
+    },
+    "perwin_universal_fg_bank": {
+      "event_recall": 1.0,
+      "non_event_false_positive_rate": 0.4102564102564103,
+      "event_iou": 0.2738095238095238,
+      "event_hit": 1.0,
+      "threshold_q99": 0.021492619067430496,
+      "n_calibration_values": 90,
+      "n_test_windows": 6
+    },
+    "perwin_identity_band": {
+      "event_recall": 1.0,
+      "non_event_false_positive_rate": 0.3974358974358974,
+      "event_iou": 0.2797619047619047,
+      "event_hit": 1.0,
+      "threshold_q99": 0.021492619067430496,
+      "n_calibration_values": 90,
+      "n_test_windows": 6
+    },
+    "perwin_lag_band": {
+      "event_recall": 1.0,
+      "non_event_false_positive_rate": 0.3974358974358974,
+      "event_iou": 0.2797619047619047,
+      "event_hit": 1.0,
+      "threshold_q99": 0.021492619067430496,
+      "n_calibration_values": 90,
+      "n_test_windows": 6
+    },
+    "perwin_lag_band_fg_bank": {
+      "event_recall": 1.0,
+      "non_event_false_positive_rate": 0.4102564102564103,
+      "event_iou": 0.2738095238095238,
+      "event_hit": 1.0,
+      "threshold_q99": 0.021492619067430496,
+      "n_calibration_values": 90,
+      "n_test_windows": 6
+    },
+    "median_universal": {
+      "event_recall": 1.0,
+      "non_event_false_positive_rate": 0.4487179487179487,
+      "event_iou": 0.25859788359788366,
+      "event_hit": 1.0,
+      "threshold_q99": 0.019091688096523285,
+      "n_calibration_values": 90,
+      "n_test_windows": 6
+    },
+    "median_universal_fg_bank": {
+      "event_recall": 1.0,
+      "non_event_false_positive_rate": 0.4615384615384615,
+      "event_iou": 0.2526455026455026,
+      "event_hit": 1.0,
+      "threshold_q99": 0.019091865047812462,
+      "n_calibration_values": 90,
+      "n_test_windows": 6
+    },
+    "median_identity_band": {
+      "event_recall": 1.0,
+      "non_event_false_positive_rate": 0.4487179487179487,
+      "event_iou": 0.25859788359788366,
+      "event_hit": 1.0,
+      "threshold_q99": 0.019091865047812462,
+      "n_calibration_values": 90,
+      "n_test_windows": 6
+    },
+    "median_lag_band": {
+      "event_recall": 1.0,
+      "non_event_false_positive_rate": 0.4487179487179487,
+      "event_iou": 0.25859788359788366,
+      "event_hit": 1.0,
+      "threshold_q99": 0.019091865047812462,
+      "n_calibration_values": 90,
+      "n_test_windows": 6
+    },
+    "median_lag_band_fg_bank": {
+      "event_recall": 1.0,
+      "non_event_false_positive_rate": 0.4615384615384615,
+      "event_iou": 0.2526455026455026,
+      "event_hit": 1.0,
+      "threshold_q99": 0.019091865047812462,
+      "n_calibration_values": 90,
+      "n_test_windows": 6
+    }
+  },
+  "phase_control_metrics": {
+    "perwin_universal": {
+      "normal": {
+        "alert_window": 0.3333333333333333,
+        "alert_fraction": 0.022222222222222223,
+        "threshold_q99": 0.08750096708536148,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      },
+      "period_plus4pct": {
+        "alert_window": 1.0,
+        "alert_fraction": 0.08888888888888889,
+        "threshold_q99": 0.08750096708536148,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      },
+      "phase_plus24": {
+        "alert_window": 1.0,
+        "alert_fraction": 0.35555555555555557,
+        "threshold_q99": 0.08750096708536148,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      }
+    },
+    "perwin_universal_fg_bank": {
+      "normal": {
+        "alert_window": 0.0,
+        "alert_fraction": 0.0,
+        "threshold_q99": 0.1951417624950409,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      },
+      "period_plus4pct": {
+        "alert_window": 1.0,
+        "alert_fraction": 0.06666666666666667,
+        "threshold_q99": 0.1951417624950409,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      },
+      "phase_plus24": {
+        "alert_window": 0.0,
+        "alert_fraction": 0.0,
+        "threshold_q99": 0.1951417624950409,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      }
+    },
+    "perwin_identity_band": {
+      "normal": {
+        "alert_window": 0.5,
+        "alert_fraction": 0.03333333333333333,
+        "threshold_q99": 0.08941653370857239,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      },
+      "period_plus4pct": {
+        "alert_window": 1.0,
+        "alert_fraction": 0.12222222222222222,
+        "threshold_q99": 0.08941653370857239,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      },
+      "phase_plus24": {
+        "alert_window": 1.0,
+        "alert_fraction": 0.6333333333333333,
+        "threshold_q99": 0.08941653370857239,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      }
+    },
+    "perwin_lag_band": {
+      "normal": {
+        "alert_window": 0.3333333333333333,
+        "alert_fraction": 0.03333333333333333,
+        "threshold_q99": 0.09916156530380249,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      },
+      "period_plus4pct": {
+        "alert_window": 1.0,
+        "alert_fraction": 0.08888888888888889,
+        "threshold_q99": 0.09916156530380249,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      },
+      "phase_plus24": {
+        "alert_window": 1.0,
+        "alert_fraction": 0.5333333333333333,
+        "threshold_q99": 0.09916156530380249,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      }
+    },
+    "perwin_lag_band_fg_bank": {
+      "normal": {
+        "alert_window": 0.0,
+        "alert_fraction": 0.0,
+        "threshold_q99": 0.20087316632270813,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      },
+      "period_plus4pct": {
+        "alert_window": 1.0,
+        "alert_fraction": 0.06666666666666667,
+        "threshold_q99": 0.20087316632270813,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      },
+      "phase_plus24": {
+        "alert_window": 1.0,
+        "alert_fraction": 0.13333333333333333,
+        "threshold_q99": 0.20087316632270813,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      }
+    },
+    "median_universal": {
+      "normal": {
+        "alert_window": 0.16666666666666666,
+        "alert_fraction": 0.011111111111111112,
+        "threshold_q99": 0.12911546230316162,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      },
+      "period_plus4pct": {
+        "alert_window": 0.16666666666666666,
+        "alert_fraction": 0.011111111111111112,
+        "threshold_q99": 0.12911546230316162,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      },
+      "phase_plus24": {
+        "alert_window": 0.8333333333333334,
+        "alert_fraction": 0.06666666666666667,
+        "threshold_q99": 0.12911546230316162,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      }
+    },
+    "median_universal_fg_bank": {
+      "normal": {
+        "alert_window": 0.16666666666666666,
+        "alert_fraction": 0.011111111111111112,
+        "threshold_q99": 0.1327117383480072,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      },
+      "period_plus4pct": {
+        "alert_window": 0.16666666666666666,
+        "alert_fraction": 0.011111111111111112,
+        "threshold_q99": 0.1327117383480072,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      },
+      "phase_plus24": {
+        "alert_window": 0.6666666666666666,
+        "alert_fraction": 0.05555555555555555,
+        "threshold_q99": 0.1327117383480072,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      }
+    },
+    "median_identity_band": {
+      "normal": {
+        "alert_window": 0.16666666666666666,
+        "alert_fraction": 0.011111111111111112,
+        "threshold_q99": 0.1291152685880661,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      },
+      "period_plus4pct": {
+        "alert_window": 0.16666666666666666,
+        "alert_fraction": 0.011111111111111112,
+        "threshold_q99": 0.1291152685880661,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      },
+      "phase_plus24": {
+        "alert_window": 1.0,
+        "alert_fraction": 0.19999999999999998,
+        "threshold_q99": 0.1291152685880661,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      }
+    },
+    "median_lag_band": {
+      "normal": {
+        "alert_window": 0.16666666666666666,
+        "alert_fraction": 0.011111111111111112,
+        "threshold_q99": 0.1291152685880661,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      },
+      "period_plus4pct": {
+        "alert_window": 0.16666666666666666,
+        "alert_fraction": 0.011111111111111112,
+        "threshold_q99": 0.1291152685880661,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      },
+      "phase_plus24": {
+        "alert_window": 1.0,
+        "alert_fraction": 0.2222222222222222,
+        "threshold_q99": 0.1291152685880661,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      }
+    },
+    "median_lag_band_fg_bank": {
+      "normal": {
+        "alert_window": 0.16666666666666666,
+        "alert_fraction": 0.011111111111111112,
+        "threshold_q99": 0.1327117383480072,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      },
+      "period_plus4pct": {
+        "alert_window": 1.0,
+        "alert_fraction": 0.07777777777777778,
+        "threshold_q99": 0.1327117383480072,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      },
+      "phase_plus24": {
+        "alert_window": 1.0,
+        "alert_fraction": 0.19999999999999998,
+        "threshold_q99": 0.1327117383480072,
+        "n_calibration_values": 90,
+        "n_test_windows": 6
+      }
+    }
+  }
+}

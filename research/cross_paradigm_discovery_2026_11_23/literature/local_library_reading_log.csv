@@ -2,7 +2,7 @@ relative_path,reading_status,reading_depth,review_source
 小样本顶会顶刊论文100篇/A broader study of cross-domain few-shot learning.pdf,INSPECTED_FIRST_PAGE_ONLY,"First page: title, abstract, and visible setup text",hypotheses/few_shot_support_query.md
 小样本顶会顶刊论文100篇/Anomaly detection-inspired few-shot medical image segmentation through self-supervision with supervoxels.pdf,INSPECTED_FIRST_PAGE_ONLY,"First page: title, abstract, and visible setup text",hypotheses/few_shot_support_query.md
 小样本顶会顶刊论文100篇/Enhancing few-shot image classification with unlabelled examples.pdf,INSPECTED_FIRST_PAGE_ONLY,"First page: title, abstract, and visible setup text",hypotheses/few_shot_support_query.md
-小样本顶会顶刊论文100篇/Matching Feature Sets for Few-Shot Image Classification.pdf,INSPECTED_FIRST_PAGE_ONLY,"First page: title, abstract, and visible setup text",hypotheses/few_shot_support_query.md
+小样本顶会顶刊论文100篇/Matching Feature Sets for Few-Shot Image Classification.pdf,SCOPED_METHOD_AND_RELEVANT_EXPERIMENTS,"Read method, set-distance variants and relevant experiment conclusions; not a full-paper reproduction or TSAD result",reviews/track_b_prior_art_audit_2026_11_24.md
 小样本顶会顶刊论文100篇/Revisiting Learnable Affines for Batch Norm in Few-Shot Transfer Learning.pdf,INSPECTED_FIRST_PAGE_ONLY,"First page: title, abstract, and visible setup text",hypotheses/few_shot_support_query.md
 12.1Mamba+小波变换/2405.09873v2.pdf,INSPECTED_FRONT_MATTER_ABSTRACT_ONLY,"Front matter and available abstract within first two pages",hypotheses/wavelet_frequency_candidate.md
 12.1Mamba+小波变换/2408.01276v1.pdf,INSPECTED_FRONT_MATTER_ABSTRACT_ONLY,"Front matter and available abstract within first two pages",hypotheses/wavelet_frequency_candidate.md
@@ -21,3 +21,4 @@ relative_path,reading_status,reading_depth,review_source
 时间序列因果推断/揭示域外干预下事件序列的因果关系变化.pdf,INSPECTED_ABSTRACT_FIRST_TWO_PAGES,"Cover and abstract / first two pages",hypotheses/causal_continuous_time.md
 时间序列因果推断/因果先驱：用于时间因果发现的可解释变换器.pdf,INSPECTED_ABSTRACT_FIRST_TWO_PAGES,"Cover and abstract / first two pages",hypotheses/causal_continuous_time.md
 时间序列因果推断/半平稳时间序列中的因果发现.pdf,INSPECTED_ABSTRACT_FIRST_TWO_PAGES,"Cover and abstract / first two pages",hypotheses/causal_continuous_time.md
+小样本顶会顶刊论文100篇/TA2N Two-stage action alignment network for few-shot action recognition.pdf,SCOPED_METHOD_AND_RELEVANT_EXPERIMENTS,"Read temporal transformation and alignment modules, relevant ablations, and task setup; supervised video recognition is only a mechanism analogy",reviews/track_b_prior_art_audit_2026_11_24.md

@@ -3,11 +3,13 @@
 日期：2026-11-24  
 範圍：Issue #89 修正後的目標是改善 VLM4TS Stage 1（ViT4TS）的實際整合，不提出另一套獨立 TSAD 方法。本文依官方 ViT4TS 論文、pinned source、CANDI 與近期 normal-only TTA primary source，提出三個可配對反證的方向。未執行實驗、程式或測試，也未開啟原始 benchmark 資料、標籤檔、逐點 score arrays 或獨立結果檔。探索時的廣泛 `rg` 摘錄意外顯示少量本地歷史彙總分數列；這些數值未被複製、引用或用來判斷候選。本文的方法結論依 primary source 與 pinned architecture。
 
+> **後續修正（2026-11-24）：** §1 的模型是未驗證假說，先前對 `few_shot(row_wise=True)`、median-map／per-window memory、第三近鄰聚合，以及固定 ±1 帶寬的描述已由 [Track B 對應機制與相位容忍度審閱](../reviews/track_b_prior_art_audit_2026_11_24.md) 逐項校正。請以該審閱中的 pinned code 語義和配對 ladder 為準；這份 scout 不構成新方法或正面結果的證據。
+
 ## 摘要與排序
 
 | 優先 | 整合構想 | 改動邊界 | 判斷 |
 |---|---|---|---|
-| 1 | 時序軸受限、容量受限的 patch-set transport | 改 `few_shot` 的特徵對應核；輸出仍是 ViT4TS 點位圖 | 最值得做小型反證；確有新機制，但 OT、patch 記憶與 motif matching 的先例很強，不能把「用 OT」本身當新穎性。 |
+| 1 | 相位容忍的時序軸 patch correspondence | 改 `few_shot` 的特徵對應核；輸出仍是 ViT4TS 點位圖 | 最值得做小型反證的假說；不宣稱有新機制或方法新穎性。OT、patch 記憶與 motif matching 的先例很強，不能把「用 OT」本身當新穎性。 |
 | 2 | 重疊 views 的 phase-conditioned block calibration | 保留 embedding、memory 和局部 map，替換 stitch 後的 null / threshold calibration | 最低算力且容易判斷是否只是閾值效應；conformal thresholding 已有先例，創新只能落在 ViT4TS 的四視角相關性與 phase。 |
 | 3 | CANDI 啟發的 no-gradient hard-normal reference transfer | 凍結 CLIP，只調整乾淨正常參照記憶的內容與查詢分數 | 確實可測；不是新方法保證。簡單正常記憶替換已被 NREF-16 覆蓋，擴充版可能只是 CANDI-FPM 與 NREF 的工程移植，需非常保守地主張。 |
 
@@ -41,17 +43,17 @@ Pinned upstream 是 [`ZLHe0/VLM4TS@0be0fc57112debc488b646202884547465d4a0fa`](ht
 
 **失效機制。** `few_shot` 的獨立 universal `min` 對每個 patch 都可選任意位置的 prototype，會丟掉 line plot 的水平時間順序，也不懲罰 many-to-one 對應。這能容忍季節相位／窗口偏移，也可能讓一個異常 column 透過不相關時間位置的偶然 CLIP 相似度找到近鄰，或讓整段局部形狀被破壞仍逐 patch 匹配成功。候選先只改 P 分支的讀取；M/L 分支、融合、upsample、stitch 保持原樣，避免把不同 token grid 的回投一起改掉。
 
-**新 ViT4TS 內部機制（候選，不是既定方法）。** 第一階只用 P 分支的 15×15 grid。對每個 query/reference 窗，令 query column `a` 與 reference column `b` 的垂直 token sets 分別為 `Q_a={z^q_{r,a}}_{r=1}^{15}`、`R_b={z^j_{r,b}}_{r=1}^{15}`。用均勻質量的 entropic OT 求 plan `Π_ab`，再定義 column cost：
+**新 ViT4TS 內部機制（候選假說，不是既定方法）。** 第一階只用 P 分支的 15×15 grid。對每個 query/reference 窗，令 query column `a` 與 reference column `b` 的垂直 token sets 分別為 `Q_a={z^q_{r,a}}_{r=1}^{15}`、`R_b={z^j_{r,b}}_{r=1}^{15}`。若前置 phase-tolerant NN 顯示位置資訊有增量，再用均勻質量的 entropic OT 求 plan `Π_ab`，定義 column cost：
 
 \[
-C_{ab}=\langle \Pi_{ab},\,1-\cos(Q_a,R_b)\rangle+\lambda |a-b|,
+C_{ab}=\langle \Pi_{ab},\,1-\cos(Q_a,R_b)\rangle+\lambda |(b-a)-\delta|,
 \]
 
-其中 `(1−cos)(Q_a,R_b)` 是 15×15 token-pair cost matrix，`Π_ab` 的雙邊質量約束避免任意 many-to-one。從 `C_ab` 求單一 reference window 內的帶狀單調 DTW path `π(a)`，固定 `|a−π(a)|≤1` 且限制連續重用一個 reference column 最多兩次；不跨不同 reference windows 接 path。對路徑選中的 column pair，再用 `Π_{a,π(a)}` 的 query-side row-normalized 代價，為 15 個 query row token 各自回寫一個 P-map 分數；加入同一個固定時間偏移代價，得回 15×15 P map。每個正常 reference window 產生一張 query-sized P map，按預先指定的跨 reference 第三近鄰規則聚合。M/L 分支、L/M/P 融合、upsample、stitch 保持原樣。第一個消融只比較同 column NN、同 column balanced OT；只有它顯示容量約束的增量時，才測 ±1 band 的 monotone path。
+其中 `(1−cos)(Q_a,R_b)` 是 15×15 token-pair cost matrix，`Π_ab` 的雙邊質量約束避免任意 many-to-one。`δ` 表示預先指定或 label-free 估計的正常全域 phase lag；單調路徑只在 `|(b-a)-δ|≤w` 的 lag-centred band 內搜尋，帶寬 `w`、邊界與 reference-column 重用規則都須預先固定。路徑成本和回寫分數只能保留一處同義位移懲罰，避免雙重收緊相位容忍。不跨不同 reference windows 接 path。對路徑選中的 column pair，再用 `Π_{a,π(a)}` 的 query-side row-normalized 代價，為 query token 回寫一個 P-map 分數。跨 reference 的聚合規則在所有幾何 arm 中固定；paper all-window median 與 OEWK third-nearest 是不同規則，後者不是 pinned `few_shot` 或 paper all-window 預設。M/L 分支、L/M/P 融合、upsample、stitch 保持原樣。垂直 balanced OT 與時間 path 必須分階測，不將背景遮罩或 memory summary 一起混入。
 
 **互補增益假說。** ViT4TS 的 CLIP patch embedding 提供視覺特徵，Matrix Profile 提供數值 subsequence 的時序對齊，PatchCore／PRADOT／PATS 提供 feature memory 或結構化對應。三者合起來可測一個很窄的命題：在不改 ViT 表徵、不訓練、不新增時間尺度的情況下，保持 token 集合的時間順序和 reference 質量，是否能減少偶然 patch 匹配並提高局部定位。它可直接插在 `few_shot` 中，輸出形式與 Stage 1 完全相容。
 
-**最小配對反證（分階段，所有候選使用完全相同的 clean reference window IDs、query split、特徵與 map/scoring 其餘設定）。** (0) 先重現同一 clean support bank 下的 median-map universal-NN anchor。 (1) 比較它與「逐 reference window 的 universal NN、再以相同第三近鄰規則聚合」，分離 prototype memory 與 per-window aggregation。 (2) 在 (1) 上改成同時間位置 NN，分離位置限制。 (3) 比較同 column NN 與 balanced OT，分離 token 容量約束。 (4) 最後只把同-column OT 換成上面的 ±1 band monotone path，分離跨時間順序。只有一階對它的緊鄰控制有 paired increment 才進下一階；不把所有改動一次混成一個候選。另以水平 column shuffle 作負控制。使用按序列配對的 point ranking 與 event-level localization／false-alarm 報告，並報每階增量。外部 numeric DTW 或 Matrix Profile 是效用與簡單機制控制，不能取代 ViT4TS matched baseline。
+**最小配對反證（分階段）。** 幾何 ladder 的所有 arm 使用完全相同的 per-window clean reference IDs、query split、feature cache 與跨 reference aggregator：(1) 對每個 query token，在每個 reference window 的所有 P 位置做 universal NN，然後固定聚合 per-window 分數；(2) 改為 lag-centred soft/banded time-position NN，仍允許垂直 row 自由匹配；(3) 以 same-time-column NN 作零帶寬控制；(4) 只在 NN 有增量後，測同欄 balanced OT；(5) 只在 capacity control 有增量後，測 lag-centred short monotone path。論文的 exact-position NN / position-aligned ablation另列為 paper control，不能與 same-column NN 混稱。將 pinned position-wise median prototype 與 per-window memory 比較作獨立 factor，不納入幾何 ladder 的 matched increment。合成必須重繪波形以建立正常 phase/period shift 與熟悉局部 patch 被打亂順序兩條 fixture；水平 column shuffle 只是額外負控制。另報 numeric DTW／Matrix Profile。逐階按序列配對報 point localization、event recall／FAR 和成本；前一階不勝緊鄰 ViT4TS 控制就停止。
 
 **不確定性與止損。** 15×15 patch 的 vertical axis 是經標準化 line plot 的像素幅度位置，不是傳感器維度；同一 column 的 token multiset 可能把折返、多值曲線或渲染 aliasing 當成集合語義。單調 path 也可能把真實異常「扭曲對齊」掉。若 candidate 未勝過其緊鄰的 ViT4TS control、paired increment 落在不確定範圍內、或點位收益以明顯降低 event recall 換來，停止該階。若增量只在一個固定 phase／renderer 成立，就只支持該狹窄結果。另行報告 numeric DTW／Matrix Profile：它們若達到相同結果會降低 ViT 特有機制的歸因與獨立效用，但 Issue #89 接受可重現的 scoped ViT4TS increment，因此不以「未勝 numeric DTW」單獨抹除該配對增量。創新風險高：SINBAD 已直接涵蓋 orderless set anomaly，PRADOT 已結合 feature/spatial structure，Matrix Profile 已涵蓋 subsequence alignment；主張只能是 ViT4TS 特有的跨窗 time-axis transport/localization integration。
 
@@ -95,10 +97,14 @@ s^*(q)=s_0(q)-\gamma\,\mathbf 1[s_0(q)>\tau\ \land\ d(q,B_{hard})<\delta\ \land\
 
 ## 本輪結論與來源狀態
 
-1. 最具機制辨識力的候選是 **time-axis constrained patch-set matching**：它能與 universal nearest-neighbor 做一個很小的 matched test，且不改 encoder、renderer、fusion、VLM Stage 2。OT / sequence alignment 先例很強，效果必須來自對 ViT4TS 位置／順序結構的正確利用。
+1. 最具機制辨識力的待測假說是 **phase-tolerant time-axis patch matching**：它能與 per-window universal nearest-neighbor 做一個小型 matched test，且不改 encoder、renderer、fusion、VLM Stage 2。OT / sequence alignment 先例很強；在實驗前不作方法新穎性判定。
 2. 最可靠、最小成本的 candidate 是 **joint phase/block calibration**；若成功應主張為 score calibration / operating reliability，而不是 ViT4TS representation 改進。因 temporal dependence，報告 empirical block FAR 與 uncertainty，不做無條件 conformal guarantee 聲稱。
 3. **No-gradient memory-only transfer remains testable: yes.** 最新 parameter-TTA paper 不回答它；NREF-16 已覆蓋最簡單 clean memory replacement。Hard-normal support + cross-view-gated score correction 是可反證的上限小試，但先驗新穎性低，應先以 matched reference budget 的 NREF 對照確認它究竟增加了什麼。
 4. 不建議這一輪把 BOCPD／change point 當成 memory update 的可信安全閘。它估計的是 regime change，不是語義正常；同一慢漂移可能是良性新常態或異常，單靠 run-length posterior 無法判定。
+
+### 後續結果校正 — 2026-11-24
+
+後續 V2 合成 probe 未找到 lag-centred band 相對 universal NN 的增量，且在 benign phase/period controls 的 shared-threshold alert fraction 更高；reference-token collision share 低於預先設定的 OT gate。依序接續 OT 或 monotone path 沒有依據，因此該方向暫停在目前 V2 configuration。新的候選優先設計為 ViT4TS P/M/L scale-disagreement × overlapping-view support；完整 Track A/B/C 狀態與止損條件見[第四輪整合紀錄](../ROUND4_INTEGRATED_FINDINGS_2026-11-24.md)。
 
 ### Primary sources
 
