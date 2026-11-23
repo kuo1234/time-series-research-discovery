@@ -1,0 +1,25 @@
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+Traceback (most recent call last):
+  File "/home/p76141495/i86_evalart/preseal/code/ea_selftest.py", line 24, in <module>
+    ok(R["SPIKE"]["VUS_core"] > R["PLATEAU"]["VUS_core"], "spike wins core VUS")
+  File "/home/p76141495/i86_evalart/preseal/code/ea_selftest.py", line 20, in ok
+    global n; assert c, m; n += 1
+                     ^
+AssertionError: spike wins core VUS
+selftest_exit=1
+smoke=ok
+EA_EVAL_DONE SMOKE 4 9.3
+True 4 1.1102230246251565e-16
+core cols present: []
+['A16_RAW', 'A240_RAW', 'A60_RAW', 'B16_RAW', 'B240_RAW', 'B60_RAW', 'CHRONOS', 'DIFF', 'FIXED', 'FP', 'INC', 'MIX', 'MP', 'POLY', 'RAW_APk3_ovl', 'SubPCA']

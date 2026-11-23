@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/p76141495/i86_evalart/preseal2/code/ea_selftest.py", line 28, in <module>
+    ok(R["SPIKE"]["AP_core_masked"] > R["PLATEAU"]["AP_core_masked"], "spike wins masked core AP")
+  File "/home/p76141495/i86_evalart/preseal2/code/ea_selftest.py", line 23, in ok
+    global n; assert c, m; n += 1
+                     ^
+AssertionError: spike wins masked core AP
