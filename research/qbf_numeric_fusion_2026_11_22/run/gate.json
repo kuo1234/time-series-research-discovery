@@ -1,0 +1,12 @@
+{
+ "status": "DONE",
+ "smoke": false,
+ "series": 65,
+ "wall_s": 0.5,
+ "cpu_s_sum": 0.4390993279999997,
+ "parent_peak_rss_mb": 152.7109375,
+ "children_peak_rss_mb": 169.26171875,
+ "qbf_common_sha256": "fc80e0cdaaa3476b7cd850d9a4b906e7be5eceeda9108acea9a5a6e944ddb315",
+ "runner_sha256": "d3924c10f730db306d506ca57ef4b5a83f999c8fb259df5592e4ce5546562d9d",
+ "mix_sha_manifest_sha": "63a76db766f9ac9a1ba02891825947f44d84df8f188e8dffab3539270f68eca1"
+}

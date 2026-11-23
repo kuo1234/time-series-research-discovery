@@ -1,0 +1,28 @@
+FUSION_PROTOCOL.md: OK
+clp1_per_series_arm_DEV.csv: OK
+eread_split.csv: OK
+p11_common.py: OK
+p11_series_manifest.csv: OK
+qb_common.py: OK
+qb_metrics.py: OK
+qb_per_event_arm_DEV.csv: OK
+qb_per_series_arm_DEV.csv: OK
+qb_tarball_npz_sha256.csv: OK
+qbf_common.py: OK
+qbf_gate0.py: OK
+qbf_gate0_per_series.csv: OK
+qbf_metrics.py: OK
+qbf_pre_seal.sh: OK
+qbf_run.sh: OK
+qbf_score.py: OK
+qbf_stats.py: OK
+qbf_tests.py: OK
+QBF_TESTS_PASS 19
+QBF_SCORE_DONE {"status": "DONE", "smoke": false, "series": 65, "wall_s": 0.5, "cpu_s_sum": 0.4390993279999997, "parent_peak_rss_mb": 152.7109375, "children_peak_rss_mb": 169.26171875, "qbf_common_sha256": "fc80e0cdaaa3476b7cd850d9a4b906e7be5eceeda9108acea9a5a6e944ddb315", "runner_sha256": "d3924c10f730db306d506ca57ef4b5a83f999c8fb259df5592e4ce5546562d9d", "mix_sha_manifest_sha": "63a76db766f9ac9a1ba02891825947f44d84df8f188e8dffab3539270f68eca1"}
+QBF_METRICS_DONE FULL series 65 wall_s 36.0
+QBF_STATS_DONE {"VERDICT": "NUMERIC_FUSION_INSUFFICIENT", "noninferior_all3": false, "loc_guardrail": false, "harm": true, "complementarity": "COMPLEMENTARITY_SUPPORTED", "vs_existing_fusion": "WORSE", "source_robustness": "SOURCE_SENSITIVE"}
+MIX-INC VUS: -0.1429 98.33%[-0.2202,-0.0715] 95%[-0.2071,-0.0822] NI=False
+MIX-INC EVT: -0.0345 98.33%[-0.0548,-0.0155] 95%[-0.0512,-0.0188] NI=False
+MIX-INC AP: -0.1308 98.33%[-0.2072,-0.0588] 95%[-0.1947,-0.0713] NI=False
+LOC inside MIX-INC: -0.0917 [-0.1667,-0.0185] MIX 0.688 INC 0.780
+COMP COMPLEMENTARITY_SUPPORTED C1 [0.017924750119470093, 0.07116648489737566] C2 [0.0441183048254727, 0.08348653107822704] vsRAWAPk3 WORSE ROBUST {'label': 'SOURCE_SENSITIVE', 'triggers': ['VUS:cluster_lb', 'VUS:lobo_min', 'VUS:NAB_or_NASA_point', 'EVT:cluster_lb', 'EVT:lobo_min', 'EVT:NAB_or_NASA_point', 'AP:cluster_lb', 'AP:lobo_min', 'AP:NAB_or_NASA_point']}

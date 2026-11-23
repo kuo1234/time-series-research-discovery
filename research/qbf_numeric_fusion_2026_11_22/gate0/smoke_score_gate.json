@@ -1,0 +1,11 @@
+{
+ "status": "DONE",
+ "smoke": true,
+ "series": 3,
+ "wall_s": 0.41,
+ "cpu_s_sum": 0.013601600000000102,
+ "parent_peak_rss_mb": 152.328125,
+ "children_peak_rss_mb": 163.58203125,
+ "qbf_common_sha256": "fc80e0cdaaa3476b7cd850d9a4b906e7be5eceeda9108acea9a5a6e944ddb315",
+ "runner_sha256": "d3924c10f730db306d506ca57ef4b5a83f999c8fb259df5592e4ce5546562d9d"
+}
