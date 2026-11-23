@@ -1,0 +1,3 @@
+8945cfd2bf1f8514ccef0ef2b6c4303c1d8e69e1d62bdcf35bb87f50b71e98b5  clp0/tokens_eval.npz
+e7655454bd2e5b043aa5cf96f9eeee551f20b6500d2d25caf839bc7bbe08cf91  clp0/tokens_fit.npz
+8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba  weights/vit_b_16_plus_240-laion400m_e31-8fb26589.pt
