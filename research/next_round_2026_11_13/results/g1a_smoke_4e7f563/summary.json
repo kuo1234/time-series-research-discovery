@@ -1,0 +1,83 @@
+{
+  "means_auroc": {
+    "linear_relation": {
+      "shallow_gaussian": 0.5139541625976562,
+      "deep_gaussian": 0.5215950012207031,
+      "marginal_mean": 0.5794296264648438,
+      "joint_gaussian": 0.9717254638671875,
+      "joint_knn": 0.9497108459472656,
+      "ridge": 0.9840545654296875,
+      "mlp_predictor": 0.9825439453125,
+      "nce": 0.9874382019042969,
+      "shuffled_nce": 0.6112747192382812,
+      "same_layer_nce": 0.53179931640625
+    },
+    "nonlinear_relation": {
+      "shallow_gaussian": 0.4966468811035156,
+      "deep_gaussian": 0.4997749328613281,
+      "marginal_mean": 0.49517822265625,
+      "joint_gaussian": 0.49666595458984375,
+      "joint_knn": 0.9691085815429688,
+      "ridge": 0.5035438537597656,
+      "mlp_predictor": 0.9756965637207031,
+      "nce": 0.9692192077636719,
+      "shuffled_nce": 0.5153923034667969,
+      "same_layer_nce": 0.5129280090332031
+    },
+    "independent_null": {
+      "shallow_gaussian": 0.5139541625976562,
+      "deep_gaussian": 0.5111808776855469,
+      "marginal_mean": 0.5130767822265625,
+      "joint_gaussian": 0.5130767822265625,
+      "joint_knn": 0.5136756896972656,
+      "ridge": 0.5097732543945312,
+      "mlp_predictor": 0.5051841735839844,
+      "nce": 0.4775810241699219,
+      "shuffled_nce": 0.4802513122558594,
+      "same_layer_nce": 0.53179931640625
+    },
+    "marginal_shift": {
+      "shallow_gaussian": 0.5139541625976562,
+      "deep_gaussian": 0.9487800598144531,
+      "marginal_mean": 0.915435791015625,
+      "joint_gaussian": 0.915435791015625,
+      "joint_knn": 0.8932647705078125,
+      "ridge": 0.9487838745117188,
+      "mlp_predictor": 0.9438934326171875,
+      "nce": 0.649658203125,
+      "shuffled_nce": 0.6324539184570312,
+      "same_layer_nce": 0.53179931640625
+    }
+  },
+  "contrasts": {
+    "joint_gaussian": {
+      "mean": 0.4725532531738281,
+      "ci98_333": [
+        0.4725532531738281,
+        0.4725532531738281
+      ],
+      "increment": true
+    },
+    "joint_knn": {
+      "mean": 0.000110626220703125,
+      "ci98_333": [
+        0.000110626220703125,
+        0.000110626220703125
+      ],
+      "increment": false
+    },
+    "mlp_predictor": {
+      "mean": -0.00647735595703125,
+      "ci98_333": [
+        -0.00647735595703125,
+        -0.00647735595703125
+      ],
+      "increment": false
+    }
+  },
+  "assay_viable": true,
+  "decision": "NO_DEMONSTRATED_INCREMENT_OVER_STANDARD_JOINT_MODELS",
+  "wall_seconds": 29.917721902020276,
+  "phase": "smoke",
+  "evidence": "SYNTHETIC_FEATURE_ONLY_NOT_TSAD_CONFIRMATION"
+}

@@ -1,0 +1,65 @@
+ probe  center  window  span_start  span_end     arm  score_before  score_after  score_drop  map_delta_l1  noop_score    noop_delta  render_max_abs  waveform_delta_l1  offspan_exact
+target    1195      18        1189      1201      M0      0.071377     0.073523   -0.002146      0.006787    0.071378 -2.980232e-08             0.0           0.000611           True
+target    1195      18        1189      1201 OEWK_k3      0.074297     0.076852   -0.002555      0.006323    0.074297 -2.980232e-08             0.0           0.000611           True
+ sham1     340       4         334       346      M0      0.060746     0.062748   -0.002003      0.004613    0.060746  1.862645e-08             0.0           0.000738           True
+ sham1     340       4         334       346 OEWK_k3      0.063001     0.065065   -0.002064      0.004588    0.063001  2.980232e-08             0.0           0.000738           True
+ sham2     342       4         336       348      M0      0.060746     0.062158   -0.001412      0.004141    0.060746  1.862645e-08             0.0           0.000751           True
+ sham2     342       4         336       348 OEWK_k3      0.063001     0.064709   -0.001707      0.004043    0.063001  2.980232e-08             0.0           0.000751           True
+ sham3     386       4         380       392      M0      0.060746     0.061786   -0.001041      0.003423    0.060746  1.862645e-08             0.0           0.000686           True
+ sham3     386       4         380       392 OEWK_k3      0.063001     0.064626   -0.001625      0.003252    0.063001  2.980232e-08             0.0           0.000686           True
+ sham4     390       4         384       396      M0      0.060746     0.065296   -0.004551      0.006311    0.060746  1.862645e-08             0.0           0.000582           True
+ sham4     390       4         384       396 OEWK_k3      0.063001     0.067637   -0.004636      0.006084    0.063001  2.980232e-08             0.0           0.000582           True
+ sham5     417       5         411       423      M0      0.062361     0.060262    0.002099      0.004025    0.062361 -5.215406e-08             0.0           0.000515           True
+ sham5     417       5         411       423 OEWK_k3      0.066136     0.064606    0.001530      0.003513    0.066136 -4.470348e-08             0.0           0.000515           True
+ sham6     471       6         465       477      M0      0.061264     0.062289   -0.001024      0.002822    0.061264  2.607703e-08             0.0           0.000408           True
+ sham6     471       6         465       477 OEWK_k3      0.065260     0.066670   -0.001409      0.002831    0.065260 -1.490116e-08             0.0           0.000408           True
+ sham7     536       7         530       542      M0      0.064537     0.062392    0.002145      0.004159    0.064537 -5.960464e-08             0.0           0.000809           True
+ sham7     536       7         530       542 OEWK_k3      0.067492     0.065645    0.001847      0.003940    0.067492 -2.235174e-08             0.0           0.000809           True
+ sham8     675       9         669       681      M0      0.060741     0.069078   -0.008337      0.010301    0.060741  3.725290e-08             0.0           0.001118           True
+ sham8     675       9         669       681 OEWK_k3      0.065261     0.072065   -0.006804      0.009441    0.065261 -5.215406e-08             0.0           0.001118           True
+{
+  "series": "exchange-2_cpc_results",
+  "source_tree": "g1_nab/VLM4TS_Adet",
+  "remote_source_csv": "/home/p76141495/vlm4ts_phase_r/g1_nab/VLM4TS_Adet/data/raw/exchange-2_cpc_results.csv",
+  "raw_csv_sha256": "4c9c8df5cb185183af2999b03cfdc69355f2ce9af96012c97c7f5e7273d0893e",
+  "render_input_sha256": "87495b1c6373fc9adfc2df9b56d8c8347c9f7ca0c602e1ca27496b04f7753380",
+  "cached_images_shape": [
+    24,
+    3,
+    240,
+    240
+  ],
+  "raw_length": 1624,
+  "render_window": 240,
+  "step": 60,
+  "num_windows": 24,
+  "model": "ViT-B-16-plus-240 / frozen CLIP_AD",
+  "device": "cuda",
+  "encoder_tokens_shape": [
+    24,
+    225,
+    896
+  ],
+  "candidate_selection": "argmax of pre-existing label-free p11 OEWK point scores; labels never loaded",
+  "candidate_point": 1195,
+  "candidate_window": 18,
+  "target_center": 1195,
+  "width": 12,
+  "sham_seed": 7113,
+  "sham_centers": [
+    340,
+    342,
+    386,
+    390,
+    417,
+    471,
+    536,
+    675
+  ],
+  "reference_bank": "all original windows unchanged, potentially anomalous; k3 excludes |window_id-query_id|<=3",
+  "intervention": "linear shoulder interpolation inside fixed 12-sample interval; full-series detrend/minmax frozen; original y limits [0,1]",
+  "scoring": "P-only mean final-token cosine anomaly map (interpretation names P_M0/P_OEWK_k3); M0 tokenwise median all-window bank and OEWK k3 non-overlap bank; not full three-scale stitched score",
+  "labels_read": false,
+  "duration_s": 2.114,
+  "source_revision": "0be0fc57112debc488b646202884547465d4a0fa"
+}

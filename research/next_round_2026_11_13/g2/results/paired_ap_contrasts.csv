@@ -1,0 +1,7 @@
+arm,mean_difference
+numeric_contextual,-0.05177548826771601
+numeric_joint_knn,-0.09773161764192934
+numeric_concordance,-0.03686495785379884
+reference_OEWK_fusion,-0.06193333433790302
+candidate_b3_unmasked_context,0.008271787426700691
+candidate_b3_permuted_context,0.008119674354403916

@@ -1,0 +1,47 @@
+{
+  "seeds": [
+    3001,
+    3002,
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009,
+    3010,
+    3011,
+    3012,
+    3013,
+    3014,
+    3015,
+    3016,
+    3017,
+    3018,
+    3019,
+    3020
+  ],
+  "widths": [
+    1,
+    4,
+    16,
+    64
+  ],
+  "torch": "2.13.0+cu130",
+  "numpy": "1.26.4",
+  "open_clip": "3.2.0",
+  "matplotlib": "3.10.7",
+  "code_hashes": {
+    "run.py": "fcefb8f372ebc1f4bf70729ca08734002f9d4f01e8ce238ce5a4e78183714f35",
+    "generator.py": "36b986e1b89fa4e67660357bcc5f8527c591e79b8048485512273a4ed3deba8f",
+    "test_generator.py": "d9099efc5955612b6da26625736ca8c5ee03659e3dd2a750240d714a5655bf9c"
+  },
+  "upstream_hashes": {
+    "models/clip_vision.py": "4bdedd3cc63b21b0c2f8735e7f46e8170a43a3fa9b2e3a23be11d890ea21313f",
+    "preprocessing/draw_image.py": "7838a40d69a7a5ff5efde70d73f58f8315d0f1798ea105ddc1a474d2d0221432"
+  },
+  "checkpoint_tensor_sha256": "5a0a7ae78b90ecc9e4d3ddc1f534b7237dfb55ebe196c02b32ea3724fdd00c63",
+  "final_parity": 0.0,
+  "wall_seconds": 9.622864691074938,
+  "evidence": "ORACLE_PAIRED_INFORMATION_DIAGNOSIS_NOT_DETECTOR"
+}

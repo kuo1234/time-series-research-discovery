@@ -1,0 +1,83 @@
+{
+  "means_auroc": {
+    "linear_relation": {
+      "shallow_gaussian": 0.5080314636230469,
+      "deep_gaussian": 0.5099777221679688,
+      "marginal_mean": 0.5661834716796875,
+      "joint_gaussian": 0.9792007446289063,
+      "joint_knn": 0.9598640441894531,
+      "ridge": 0.9875968933105469,
+      "mlp_predictor": 0.9873703002929688,
+      "nce": 0.9886566162109375,
+      "shuffled_nce": 0.5046417236328125,
+      "same_layer_nce": 0.5146026611328125
+    },
+    "nonlinear_relation": {
+      "shallow_gaussian": 0.5034713745117188,
+      "deep_gaussian": 0.4996604919433594,
+      "marginal_mean": 0.5031463623046875,
+      "joint_gaussian": 0.5032814025878907,
+      "joint_knn": 0.9668655395507812,
+      "ridge": 0.5004478454589844,
+      "mlp_predictor": 0.9732421875,
+      "nce": 0.97227783203125,
+      "shuffled_nce": 0.49686508178710936,
+      "same_layer_nce": 0.5042259216308593
+    },
+    "independent_null": {
+      "shallow_gaussian": 0.5080314636230469,
+      "deep_gaussian": 0.49004592895507815,
+      "marginal_mean": 0.5057998657226562,
+      "joint_gaussian": 0.5058876037597656,
+      "joint_knn": 0.5135307312011719,
+      "ridge": 0.49019012451171873,
+      "mlp_predictor": 0.49208221435546873,
+      "nce": 0.5029411315917969,
+      "shuffled_nce": 0.5056846618652344,
+      "same_layer_nce": 0.5146026611328125
+    },
+    "marginal_shift": {
+      "shallow_gaussian": 0.5080314636230469,
+      "deep_gaussian": 0.9449638366699219,
+      "marginal_mean": 0.9179718017578125,
+      "joint_gaussian": 0.9180557250976562,
+      "joint_knn": 0.9063232421875,
+      "ridge": 0.9449974060058594,
+      "mlp_predictor": 0.9444076538085937,
+      "nce": 0.5859977722167968,
+      "shuffled_nce": 0.44542617797851564,
+      "same_layer_nce": 0.5146026611328125
+    }
+  },
+  "contrasts": {
+    "joint_gaussian": {
+      "mean": 0.4689964294433594,
+      "ci98_333": [
+        0.44995651245117185,
+        0.48566436767578125
+      ],
+      "increment": true
+    },
+    "joint_knn": {
+      "mean": 0.00541229248046875,
+      "ci98_333": [
+        0.001885223388671875,
+        0.009066009521484375
+      ],
+      "increment": false
+    },
+    "mlp_predictor": {
+      "mean": -0.00096435546875,
+      "ci98_333": [
+        -0.004328155517578125,
+        0.001910400390625
+      ],
+      "increment": false
+    }
+  },
+  "assay_viable": true,
+  "decision": "TECHNICAL_OR_EXPLORATORY_ONLY",
+  "wall_seconds": 136.58992570405826,
+  "phase": "development",
+  "evidence": "SYNTHETIC_FEATURE_ONLY_NOT_TSAD_CONFIRMATION"
+}

@@ -1,0 +1,46 @@
+{
+  "scores_sha256": "5d7261a5c83cefd24711b9210197f630d45205b02ccf331cfecf1b09dc7558a0",
+  "fixture_sha256": "42321ad66e080d5dec800063aa7a4b153d9c40b2d6dc05ebb927c7ec22ba51dd",
+  "costs": {
+    "shallow_gaussian": {
+      "wall_seconds": 0.001172871794551611,
+      "parameters": 0
+    },
+    "deep_gaussian": {
+      "wall_seconds": 0.0008649709634482861,
+      "parameters": 0
+    },
+    "marginal_mean": {
+      "wall_seconds": 0.0008412429597228765,
+      "parameters": 0
+    },
+    "joint_gaussian": {
+      "wall_seconds": 0.0006660281214863062,
+      "parameters": 0
+    },
+    "joint_knn": {
+      "wall_seconds": 0.0028225101996213198,
+      "parameters": 0
+    },
+    "ridge": {
+      "wall_seconds": 0.0009539460297673941,
+      "parameters": 0
+    },
+    "mlp_predictor": {
+      "wall_seconds": 1.163636351004243,
+      "parameters": 4482
+    },
+    "nce": {
+      "wall_seconds": 1.9451710139401257,
+      "parameters": 4545
+    },
+    "shuffled_nce": {
+      "wall_seconds": 2.0114066700916737,
+      "parameters": 4545
+    },
+    "same_layer_nce": {
+      "wall_seconds": 1.729035739088431,
+      "parameters": 4417
+    }
+  }
+}

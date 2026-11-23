@@ -1,0 +1,11 @@
+group,dataset,series,selection_rule
+NABDEV_realAdExchange,realAdExchange,exchange-2_cpc_results,first five available files after Python lexical sort of dataset index; selection before score inspection
+NABDEV_realAdExchange,realAdExchange,exchange-2_cpm_results,first five available files after Python lexical sort of dataset index; selection before score inspection
+NABDEV_realAdExchange,realAdExchange,exchange-3_cpc_results,first five available files after Python lexical sort of dataset index; selection before score inspection
+NABDEV_realAdExchange,realAdExchange,exchange-3_cpm_results,first five available files after Python lexical sort of dataset index; selection before score inspection
+NABDEV_realAdExchange,realAdExchange,exchange-4_cpm_results,first five available files after Python lexical sort of dataset index; selection before score inspection
+A3,YAHOOA3,A3Benchmark-TS1,first five available files after Python lexical sort of dataset index; selection before score inspection
+A3,YAHOOA3,A3Benchmark-TS10,first five available files after Python lexical sort of dataset index; selection before score inspection
+A3,YAHOOA3,A3Benchmark-TS100,first five available files after Python lexical sort of dataset index; selection before score inspection
+A3,YAHOOA3,A3Benchmark-TS11,first five available files after Python lexical sort of dataset index; selection before score inspection
+A3,YAHOOA3,A3Benchmark-TS12,first five available files after Python lexical sort of dataset index; selection before score inspection

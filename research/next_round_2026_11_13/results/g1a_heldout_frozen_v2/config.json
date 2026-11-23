@@ -1,0 +1,59 @@
+{
+  "phase": "heldout",
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220
+  ],
+  "scenarios": [
+    "linear_relation",
+    "nonlinear_relation",
+    "independent_null",
+    "marginal_shift"
+  ],
+  "epochs": 100,
+  "arms": [
+    "shallow_gaussian",
+    "deep_gaussian",
+    "marginal_mean",
+    "joint_gaussian",
+    "joint_knn",
+    "ridge",
+    "mlp_predictor",
+    "nce",
+    "shuffled_nce",
+    "same_layer_nce"
+  ],
+  "python": "3.12.3",
+  "numpy": "1.26.4",
+  "torch": "2.13.0+cu130",
+  "sklearn": "1.7.2",
+  "code_hashes": {
+    "run.py": "8f830df657185753576fa4cc3bb844cb2bc77d8a9a5c74545b9190836b8574d2",
+    "models.py": "9d30aedf1f8e340d84ee947397566059a74b6a9fd761202abf3f15c3e99e2e2a",
+    "test_models.py": "c1a37af039bc155d84c0884e876e0e9ac0a8e7e8d34d15a0d5961ecbdc10c3f1",
+    "test_fixture.py": "7e7bece3897504e9b11bf2b9d594293076012218695e733001dce3cbb6eb8814",
+    "test_data.py": "edc38f9d181f039ea7d0b9138edc3662aa19649ed3e2c036e2589b8cfc748a4c",
+    "data.py": "5a01a5c48c1e5fe91903efa0f6b66039db44e572d827a93127e239001928f1e2",
+    "evaluate.py": "002b22edf9b0257840c633f5450a9c24e0313e7b7685b57f6bb9b0420ba04f05",
+    "test_evaluate.py": "f5221bf99c0524bca8bb2e20ef4479914d7ad1252caf4a13c1eb6884a6c8efa2"
+  },
+  "evidence": "SYNTHETIC_FEATURE_ONLY"
+}

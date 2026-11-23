@@ -1,0 +1,84 @@
+{
+  "purpose": "Descriptive pointwise re-evaluation of existing real-data scores; no new method or independent confirmation claim.",
+  "selection": {
+    "realAdExchange": [
+      "exchange-2_cpc_results",
+      "exchange-2_cpm_results",
+      "exchange-3_cpc_results",
+      "exchange-3_cpm_results",
+      "exchange-4_cpm_results"
+    ],
+    "YAHOOA3": [
+      "A3Benchmark-TS1",
+      "A3Benchmark-TS10",
+      "A3Benchmark-TS100",
+      "A3Benchmark-TS11",
+      "A3Benchmark-TS12"
+    ]
+  },
+  "group_mapping": {
+    "NABDEV_realAdExchange": "realAdExchange",
+    "A3": "YAHOOA3"
+  },
+  "labels": {
+    "path": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw/anomalies.csv",
+    "sha256": "6cf32d4b91cfb9b9f47d3b717379f08a7b20dee885bccc03c6157b5e8bf2e633",
+    "contract": "events parsed as JSON; timestamp interval start/end located with left/right searchsorted; both endpoints inclusive, matching g1_pilot_metrics.labels"
+  },
+  "reference_contract_sources": {
+    "/home/p76141495/vlm4ts_phase_r/e_confirm_scripts/ec_metrics.py": "5653c9a4fc458b72380baaab6d7268e2da160a58177362c91bd612d4d263f563",
+    "/home/p76141495/vlm4ts_phase_r/e_confirm_scripts/ec_sets.py": "8f3074fdacdcd07f46364e8b72fe7ea8a2d587fcc5d457ab6d3e85419e35b6b2",
+    "/home/p76141495/vlm4ts_phase_r/e_confirm_scripts/g1_pilot_metrics.py": "8ba0d15b7859f47e012c3e070a82b82ea74ac4e4a0cde51b51738e89870c70a8",
+    "/home/p76141495/vlm4ts_phase_r/VLM4TS/src/evaluation/evaluation_utils.py": "1bc86c8475c303c9232e96d3aaa0812ecd3908f3ddec391ec7caf962044626ae"
+  },
+  "dataset_index_sha256": "60874d62e81fc83825f4bf2e952437668c917e9711aa555f5a308d03febd8270",
+  "OEWK": {
+    "path": "/home/p76141495/vlm4ts_phase_r/p11ma_20261109/score",
+    "method_used": "existing AP_k3_ovl score",
+    "source_manifest_entry": "source=MM2 for the selected A3 and NAB_AdEx series",
+    "manifest_sha256": "52f26ac44dfc5a4c352a86a180001fa65510d5c5f2464e4a33bcbf610f56e23b",
+    "gate_json_sha256": "a1a10ea7a0972b3d2b8976b4e6c6b859646515a361a8d6ef403c9f9fc10e88f9"
+  },
+  "ViT": {
+    "path": "/home/p76141495/vlm4ts_phase_r/e_align_20261027/scores",
+    "arrays": [
+      "ORIG",
+      "FIXED"
+    ],
+    "window": 240,
+    "step": 60
+  },
+  "metrics": {
+    "AP_point": "sklearn average_precision_score on point labels and raw score",
+    "AUROC_point": "sklearn roc_auc_score on point labels and raw score"
+  },
+  "baselines": {
+    "DIFF_abs_first_difference": "abs(x[t]-x[t-1]); score[0]=0",
+    "rolling_median_residual_abs_trailing_w7": "abs(x - trailing rolling median), window=7, min_periods=1, no centered/future samples"
+  },
+  "seasonal_lag_baseline": {
+    "score": "abs(x[t]-x[t-lag]) with zero prefix",
+    "lag_source": "mm_common.period_estimate(x), label-free ACF estimator on detrended min-max series",
+    "lag_rule": "round estimate to integer, lower-bounded at 1; deterministic lag 1 fallback when estimate is None",
+    "source_path": "/home/p76141495/tsad_next_round_20261113/real_baselines/mm_common.py",
+    "source_sha256": "d7cdcbd00026003e189d8aa8f72ac5ab556be2809d9e8c3219038ba414a37425"
+  },
+  "runtime": {
+    "total_seconds_including_io_and_metrics": 0.1361912100110203,
+    "per_series_seconds": {
+      "NABDEV_realAdExchange/exchange-2_cpc_results": 0.003711976110935211,
+      "NABDEV_realAdExchange/exchange-2_cpm_results": 0.0025417341385036707,
+      "NABDEV_realAdExchange/exchange-3_cpc_results": 0.002748711034655571,
+      "NABDEV_realAdExchange/exchange-3_cpm_results": 0.002366916975006461,
+      "NABDEV_realAdExchange/exchange-4_cpm_results": 0.0024572371039539576,
+      "A3/A3Benchmark-TS1": 0.003074903041124344,
+      "A3/A3Benchmark-TS10": 0.002908503171056509,
+      "A3/A3Benchmark-TS100": 0.002977574011310935,
+      "A3/A3Benchmark-TS11": 0.002783878007903695,
+      "A3/A3Benchmark-TS12": 0.0031324548181146383
+    },
+    "interpretation": "audit IO and CPU metric/baseline computation only; not ViT or OEWK detector inference cost"
+  },
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "scope": "A3 and NABDEV/realAdExchange only; no artificial NAB; macro means over n=5 series/group, not point-pooled; descriptive and selection-limited."
+}

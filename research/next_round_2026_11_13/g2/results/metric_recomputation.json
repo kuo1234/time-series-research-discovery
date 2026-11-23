@@ -1,0 +1,44 @@
+[
+  {
+    "run": "smoke_recovery",
+    "rows": 26,
+    "verified": true,
+    "verified_vus": true
+  },
+  {
+    "run": "pilot_7101",
+    "rows": 26,
+    "verified": true,
+    "verified_vus": true
+  },
+  {
+    "run": "pilot_7102",
+    "rows": 26,
+    "verified": true,
+    "verified_vus": true
+  },
+  {
+    "run": "pilot_7103",
+    "rows": 26,
+    "verified": true,
+    "verified_vus": true
+  },
+  {
+    "run": "pilot_7104",
+    "rows": 26,
+    "verified": true,
+    "verified_vus": true
+  },
+  {
+    "run": "pilot_7105",
+    "rows": 26,
+    "verified": true,
+    "verified_vus": true
+  },
+  {
+    "run": "real_msl_p10",
+    "rows": 26,
+    "verified": true,
+    "verified_vus": true
+  }
+]

@@ -1,0 +1,161 @@
+{
+  "series": "exchange-2_cpc_results",
+  "postscore_label_audit": [
+    {
+      "center": 1195,
+      "span": [
+        1189,
+        1201
+      ],
+      "timestamps": [
+        1313769601,
+        1313812801
+      ],
+      "overlaps_benchmark_event": false,
+      "hit_intervals": []
+    },
+    {
+      "center": 340,
+      "span": [
+        334,
+        346
+      ],
+      "timestamps": [
+        1310673601,
+        1310716801
+      ],
+      "overlaps_benchmark_event": true,
+      "hit_intervals": [
+        [
+          1310349601,
+          1310932801
+        ]
+      ]
+    },
+    {
+      "center": 342,
+      "span": [
+        336,
+        348
+      ],
+      "timestamps": [
+        1310680801,
+        1310724001
+      ],
+      "overlaps_benchmark_event": true,
+      "hit_intervals": [
+        [
+          1310349601,
+          1310932801
+        ]
+      ]
+    },
+    {
+      "center": 386,
+      "span": [
+        380,
+        392
+      ],
+      "timestamps": [
+        1310839201,
+        1310882401
+      ],
+      "overlaps_benchmark_event": true,
+      "hit_intervals": [
+        [
+          1310349601,
+          1310932801
+        ]
+      ]
+    },
+    {
+      "center": 390,
+      "span": [
+        384,
+        396
+      ],
+      "timestamps": [
+        1310853601,
+        1310896801
+      ],
+      "overlaps_benchmark_event": true,
+      "hit_intervals": [
+        [
+          1310349601,
+          1310932801
+        ]
+      ]
+    },
+    {
+      "center": 417,
+      "span": [
+        411,
+        423
+      ],
+      "timestamps": [
+        1310950801,
+        1310994001
+      ],
+      "overlaps_benchmark_event": false,
+      "hit_intervals": []
+    },
+    {
+      "center": 471,
+      "span": [
+        465,
+        477
+      ],
+      "timestamps": [
+        1311145201,
+        1311188401
+      ],
+      "overlaps_benchmark_event": false,
+      "hit_intervals": []
+    },
+    {
+      "center": 536,
+      "span": [
+        530,
+        542
+      ],
+      "timestamps": [
+        1311382801,
+        1311426001
+      ],
+      "overlaps_benchmark_event": false,
+      "hit_intervals": []
+    },
+    {
+      "center": 675,
+      "span": [
+        669,
+        681
+      ],
+      "timestamps": [
+        1311883201,
+        1311926401
+      ],
+      "overlaps_benchmark_event": false,
+      "hit_intervals": []
+    }
+  ],
+  "source_rows": 1624,
+  "timestamp_min": 1309471201,
+  "timestamp_max": 1315400401,
+  "score_length": 1620,
+  "p11_manifest_entry": {
+    "source": "mg0_vectors",
+    "n": 24,
+    "score_sha256_manifest_key": "scores/NAB_AdEx/exchange-2_cpc_results.npz",
+    "score_sha256": "bb88c909ac768a7e83906c191c052ce10e8eb5c6cac9ea28d82894d1827effa6"
+  },
+  "cache_windows": 24,
+  "render_window_step_samples": {
+    "window": 240,
+    "step": 60
+  },
+  "rendered_coverage_samples": 1620,
+  "rendered_prefix_matches_score_length": true,
+  "p11_scores_sha256": "bb88c909ac768a7e83906c191c052ce10e8eb5c6cac9ea28d82894d1827effa6",
+  "annotation_note": "labels opened only after candidate/shams and score files were frozen; intervals are broad benchmark labels"
+}

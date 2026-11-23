@@ -1,0 +1,34 @@
+{
+  "pass_gate": true,
+  "errors": {
+    "final_repeat": 0.0,
+    "final_ln": 0.0
+  },
+  "checkpoint_tensor_sha256": "5a0a7ae78b90ecc9e4d3ddc1f534b7237dfb55ebe196c02b32ea3724fdd00c63",
+  "input_sha256": "2399e3f004f5ebecd8b2687e4d41ce36ed486ab04fc425e90ed5b73b824c09b2",
+  "source_sha256": "4bdedd3cc63b21b0c2f8735e7f46e8170a43a3fa9b2e3a23be11d890ea21313f",
+  "code_sha256": "306312ddc9f7a37ef1a4ea3dd5699d4c01828f6d0c53649e0412c05912d71fe7",
+  "torch": "2.13.0+cu130",
+  "open_clip": "3.2.0",
+  "epsilon": 1e-05,
+  "input_range": [
+    0.0,
+    1.0
+  ],
+  "norms": {
+    "final": 28.276569366455078,
+    "B3_raw": 4.925323009490967,
+    "B3_shared_ln": 37.74797058105469,
+    "B3_unit_ln": 29.927602767944336,
+    "B6_raw": 7.6012725830078125,
+    "B6_shared_ln": 35.047733306884766,
+    "B6_unit_ln": 29.9290714263916,
+    "B9_raw": 13.076667785644531,
+    "B9_shared_ln": 34.14183044433594,
+    "B9_unit_ln": 29.932126998901367,
+    "B12_raw": 22.344236373901367,
+    "B12_shared_ln": 28.276569366455078,
+    "B12_unit_ln": 29.93294334411621
+  },
+  "evidence": "ENGINEERING_PARITY_ONLY_NO_TSAD_RESULTS"
+}

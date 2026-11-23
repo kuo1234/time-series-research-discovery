@@ -1,0 +1,128 @@
+{
+  "probe_count": 9,
+  "source_count": 1,
+  "arms": {
+    "M0": {
+      "target_score_drop": -0.0021455660462379,
+      "sham_mean_score_drop": -0.0017655435949563752,
+      "sham_median_score_drop": -0.0012264735996722499,
+      "target_minus_sham_median_gap": -0.0009190924465656502,
+      "sham_min": -0.0083374269306659,
+      "sham_max": 0.0021449886262416,
+      "max_abs_noop_delta": 5.960464477539064e-08,
+      "max_render_pixel_error": 0.0
+    },
+    "OEWK_k3": {
+      "target_score_drop": -0.0025548562407493,
+      "sham_mean_score_drop": -0.0018586162477731375,
+      "sham_median_score_drop": -0.0016664192080497499,
+      "target_minus_sham_median_gap": -0.0008884370326995503,
+      "sham_min": -0.0068042203783988,
+      "sham_max": 0.0018470287322998,
+      "max_abs_noop_delta": 5.21540641784668e-08,
+      "max_render_pixel_error": 0.0
+    }
+  },
+  "numeric_controls": [
+    {
+      "probe": "target",
+      "center": 1195,
+      "firstdiff_abs_mean_before": 0.06998768507517739,
+      "firstdiff_abs_mean_after": 0.01668306920066515,
+      "firstdiff_delta_after_minus_before": -0.05330461587451224,
+      "rolling_median31_abs_resid_before": 0.14322294064244445,
+      "rolling_median31_abs_resid_after": 0.06114294901783918,
+      "rolling_median31_resid_delta_after_minus_before": -0.08207999162460528,
+      "waveform_abs_l1_total": 0.992497253559544
+    },
+    {
+      "probe": "sham1",
+      "center": 340,
+      "firstdiff_abs_mean_before": 0.05992417665593776,
+      "firstdiff_abs_mean_after": 0.019977402567607543,
+      "firstdiff_delta_after_minus_before": -0.039946774088330216,
+      "rolling_median31_abs_resid_before": 0.1845667243731883,
+      "rolling_median31_abs_resid_after": 0.0704745653296123,
+      "rolling_median31_resid_delta_after_minus_before": -0.114092159043576,
+      "waveform_abs_l1_total": 1.1981960021782891
+    },
+    {
+      "probe": "sham2",
+      "center": 342,
+      "firstdiff_abs_mean_before": 0.07639261127574007,
+      "firstdiff_abs_mean_after": 0.04019470362675647,
+      "firstdiff_delta_after_minus_before": -0.0361979076489836,
+      "rolling_median31_abs_resid_before": 0.18333328474896593,
+      "rolling_median31_abs_resid_after": 0.11456131908815938,
+      "rolling_median31_resid_delta_after_minus_before": -0.06877196566080655,
+      "waveform_abs_l1_total": 1.219708554058024
+    },
+    {
+      "probe": "sham3",
+      "center": 386,
+      "firstdiff_abs_mean_before": 0.05098777570968688,
+      "firstdiff_abs_mean_after": 0.0202201148561967,
+      "firstdiff_delta_after_minus_before": -0.030767660853490177,
+      "rolling_median31_abs_resid_before": 0.08617680606319396,
+      "rolling_median31_abs_resid_after": 0.06611337340868449,
+      "rolling_median31_resid_delta_after_minus_before": -0.020063432654509467,
+      "waveform_abs_l1_total": 1.1141949656562944
+    },
+    {
+      "probe": "sham4",
+      "center": 390,
+      "firstdiff_abs_mean_before": 0.05513629109462841,
+      "firstdiff_abs_mean_after": 0.008548506548530236,
+      "firstdiff_delta_after_minus_before": -0.046587784546098174,
+      "rolling_median31_abs_resid_before": 0.10906449786016159,
+      "rolling_median31_abs_resid_after": 0.042027453338187325,
+      "rolling_median31_resid_delta_after_minus_before": -0.06703704452197426,
+      "waveform_abs_l1_total": 0.9455833906452724
+    },
+    {
+      "probe": "sham5",
+      "center": 417,
+      "firstdiff_abs_mean_before": 0.06496069292579183,
+      "firstdiff_abs_mean_after": 0.03421000866341955,
+      "firstdiff_delta_after_minus_before": -0.030750684262372284,
+      "rolling_median31_abs_resid_before": 0.14802744525680162,
+      "rolling_median31_abs_resid_after": 0.11127050762921183,
+      "rolling_median31_resid_delta_after_minus_before": -0.03675693762758979,
+      "waveform_abs_l1_total": 0.8360075437685353
+    },
+    {
+      "probe": "sham6",
+      "center": 471,
+      "firstdiff_abs_mean_before": 0.04563123371682128,
+      "firstdiff_abs_mean_after": 0.018586431447748412,
+      "firstdiff_delta_after_minus_before": -0.02704480226907287,
+      "rolling_median31_abs_resid_before": 0.1177416809549906,
+      "rolling_median31_abs_resid_after": 0.11895573403636843,
+      "rolling_median31_resid_delta_after_minus_before": 0.0012140530813778277,
+      "waveform_abs_l1_total": 0.663065404784541
+    },
+    {
+      "probe": "sham7",
+      "center": 536,
+      "firstdiff_abs_mean_before": 0.07647660955042708,
+      "firstdiff_abs_mean_after": 0.03281987872346937,
+      "firstdiff_delta_after_minus_before": -0.04365673082695771,
+      "rolling_median31_abs_resid_before": 0.18778610289193653,
+      "rolling_median31_abs_resid_after": 0.09728693139498447,
+      "rolling_median31_resid_delta_after_minus_before": -0.09049917149695207,
+      "waveform_abs_l1_total": 1.313357224186076
+    },
+    {
+      "probe": "sham8",
+      "center": 675,
+      "firstdiff_abs_mean_before": 0.07129209628821793,
+      "firstdiff_abs_mean_after": 0.017761352346655934,
+      "firstdiff_delta_after_minus_before": -0.053530743941562,
+      "rolling_median31_abs_resid_before": 0.1169419314036025,
+      "rolling_median31_abs_resid_after": 0.04706741063224653,
+      "rolling_median31_resid_delta_after_minus_before": -0.06987452077135597,
+      "waveform_abs_l1_total": 1.81568572656698
+    }
+  ],
+  "interpretation": "Exploratory one-series counterfactual assay. Negative detector score_drop means score increased after repair. P-only mean final-token score; no B3 support, no three-scale stitch, one target and eight sham placements."
+}

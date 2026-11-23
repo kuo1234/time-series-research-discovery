@@ -1,0 +1,18 @@
+{
+  "seed": 7100,
+  "target_column": 7,
+  "matched_motif_distant_flanks_pixel_equal": true,
+  "matched_motif_pixel_sha256": [
+    "580e2a8e4467f452e33ba027cf7f61f1ca2f73d0e495943221952739267a7342",
+    "580e2a8e4467f452e33ba027cf7f61f1ca2f73d0e495943221952739267a7342"
+  ],
+  "different_hidden_centers_fixed_flanks_pixel_equal": true,
+  "hidden_center_pixel_sha256": [
+    "bb1ebfe2f2f6fe5870b0a3fb0d7ff21d3ff158d34b48281b0210dea9f7edce7a",
+    "bb1ebfe2f2f6fe5870b0a3fb0d7ff21d3ff158d34b48281b0210dea9f7edce7a"
+  ],
+  "b0_center_feature_cosine_drift": 5.960464477539063e-08,
+  "b3_center_feature_cosine_drift": 0.001406252384185791,
+  "fixture_forward_calls": 1,
+  "fixture_images": 4
+}

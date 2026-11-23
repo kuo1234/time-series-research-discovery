@@ -1,0 +1,17 @@
+{
+  "config.json": "3479e33c72de56747cd894db049fe3c308fa1c00ef00cb8ad4013003bcaf249a",
+  "independent_null_901_fixture.npz": "1261fba0d99fd5252eeeda93003c3089cb795f352d5546d7389a8650e7e56079",
+  "independent_null_901_scores.npz": "d2bd3c1d119a759c2d191397362b26c21c026811a6ebc5bbcd5ce5448611a29a",
+  "independent_null_901_seal.json": "8d5e8d4e79773970f0f6d9ee258b65f4e74f541d912fde176ece2a730f09e193",
+  "linear_relation_901_fixture.npz": "324f5429a5aad8daf83ce7ec384623380ebc8176c0d48902becf0acc703fa981",
+  "linear_relation_901_scores.npz": "18c6eb4b90fa56e50be0a32ac7621e3d7eb206d62545959e0a87cd1d27a3113e",
+  "linear_relation_901_seal.json": "2b9f8fd63bcd22c00b6048b5cb35b6ddb56135a9d34257ffa37fd324f581dff4",
+  "marginal_shift_901_fixture.npz": "ef211965c1b2badfc0d5bb91ecfa06a59d3b0e063c620ef4d79c8b396a858c4d",
+  "marginal_shift_901_scores.npz": "dc77ff938437b3c3fdc299935f0b555d12c35ba3fb948d5bc4565e2d4cc17b4b",
+  "marginal_shift_901_seal.json": "a855e8a8e1dd895b2f40973b0b0657dfe5890e459737b907f5344af676298553",
+  "metrics.csv": "5a6f25ab868f5ae20e7fa02a5980659e726d3c5a822d263f077a692b76679565",
+  "nonlinear_relation_901_fixture.npz": "c684fdfdd7acbaa522de57c516a0486c234c9e5330f115caada4af980f3cb0df",
+  "nonlinear_relation_901_scores.npz": "6ac6d650722f0e89687bf0981f4105cfbec35f665053c1a718ad25f8464254af",
+  "nonlinear_relation_901_seal.json": "e44347146d64086657174e5a52457c7cdb6550797417645caa9d8c67fa8cfaea",
+  "summary.json": "ae723949a007c2b0cabacb7f7bd5c5ebf185b791db7f88c1558d891cf35393b4"
+}

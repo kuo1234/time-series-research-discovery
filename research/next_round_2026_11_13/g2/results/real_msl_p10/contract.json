@@ -1,0 +1,109 @@
+{
+  "split_bounds": {
+    "ref": [
+      0, 7200
+    ],
+    "cal": [
+      7440, 8160
+    ],
+    "test": [
+      8400, 9840
+    ]
+  },
+  "fixture": {
+    "dataset": "MSL",
+    "series": "MSL_P-10",
+    "source_path": "/home/p76141495/vlm4ts_phase_r/e_expand/VLM4TS/data/raw/MSL_P-10.csv",
+    "ref_blocks": 60,
+    "source_sha256": "b59588f6cf53ad61176c76c7149fca3c84cc1853e4ee8ec0f6587f972c8fff71",
+    "source_length": 10408,
+    "source_columns": [
+      "timestamp",
+      "value"
+    ],
+    "annotation_path": "/home/p76141495/vlm4ts_phase_r/e_expand/VLM4TS/data/raw/anomalies.csv",
+    "annotation_status": "MAPPED_EPOCH_INTERVALS",
+    "annotation_events": [
+      [
+        1415016000.0, 1417824000.0
+      ]
+    ],
+    "annotation_label_count_by_split": {
+      "ref": 0,
+      "cal": 0,
+      "test": 131
+    },
+    "split_rule": "fixed_lengths_prefix",
+    "splits": {
+      "ref": [
+        0, 7200
+      ],
+      "cal": [
+        7440, 8160
+      ],
+      "test": [
+        8400, 9840
+      ]
+    },
+    "window_starts": {
+      "ref": [
+        0, 60, 120, 180, 240, 300, 360, 420, 480, 540, 600, 660,
+        720, 780, 840, 900, 960, 1020, 1080, 1140, 1200, 1260, 1320, 1380,
+        1440, 1500, 1560, 1620, 1680, 1740, 1800, 1860, 1920, 1980, 2040, 2100,
+        2160, 2220, 2280, 2340, 2400, 2460, 2520, 2580, 2640, 2700, 2760, 2820,
+        2880, 2940, 3000, 3060, 3120, 3180, 3240, 3300, 3360, 3420, 3480, 3540,
+        3600, 3660, 3720, 3780, 3840, 3900, 3960, 4020, 4080, 4140, 4200, 4260,
+        4320, 4380, 4440, 4500, 4560, 4620, 4680, 4740, 4800, 4860, 4920, 4980,
+        5040, 5100, 5160, 5220, 5280, 5340, 5400, 5460, 5520, 5580, 5640, 5700,
+        5760, 5820, 5880, 5940, 6000, 6060, 6120, 6180, 6240, 6300, 6360, 6420,
+        6480, 6540, 6600, 6660, 6720, 6780, 6840, 6900, 6960
+      ],
+      "cal": [
+        7440, 7500, 7560, 7620, 7680, 7740, 7800, 7860, 7920
+      ],
+      "test": [
+        8400, 8460, 8520, 8580, 8640, 8700, 8760, 8820, 8880, 8940, 9000, 9060,
+        9120, 9180, 9240, 9300, 9360, 9420, 9480, 9540, 9600
+      ]
+    },
+    "reference_spaced_capacity_240": 30,
+    "eligibility": "ELIGIBLE_EXPLORATORY",
+    "eligibility_reasons": [],
+    "contamination": {
+      "reference_known_anomaly_samples": 0,
+      "calibration_known_anomaly_samples": 0,
+      "test_known_anomaly_samples": 131,
+      "unknown_normality_assumption": false
+    },
+    "raw_sha256": "90d0fe0d61c3f9dce8ec2b7c2c7bd105269943cfda598ee9a9a057ece3d718e0",
+    "labels_sha256": "c89c5a2aaa58c758ed6aa19d28b652e73f1f1235654cf3cefe72b78321209ee8"
+  },
+  "trend": [
+    1.0207777222280659e-07,
+    0.9931823851677835
+  ],
+  "ref_minmax": [
+    -0.007649088054330955, 0.007735982915255901
+  ],
+  "fill": 0.49852374393559457,
+  "splits": {
+    "ref": {
+      "starts_sha": "d267d28395e7ec1450e47f5ccf2d5cf9b7bb4f584ff4557d4cfc82e838124eb4",
+      "n": 117,
+      "clip_fraction": 0.0,
+      "sample_sha": "ad4640001099cd975ccec0808c8233d8bcfac79d85a41d6b7dbc82b14f35059e"
+    },
+    "cal": {
+      "starts_sha": "e734d44023552e326980eebf3392727d1f139f1452f1008ca6c852fc85312c6b",
+      "n": 9,
+      "clip_fraction": 0.0,
+      "sample_sha": "d2e423709e6b5d76d058e9a1fabf52919d2743dcac47fd9ef32e04deb2444d76"
+    },
+    "test": {
+      "starts_sha": "7507ae466e046281ae781eaa2cc4171544f32046d6d23160b9bcb6dc18ac1f0b",
+      "n": 21,
+      "clip_fraction": 0.6354166666666666,
+      "sample_sha": "817361848d33af56de8a230cca0d169be3c9e281536de5ed3ca504e28c005e1c"
+    }
+  }
+}
