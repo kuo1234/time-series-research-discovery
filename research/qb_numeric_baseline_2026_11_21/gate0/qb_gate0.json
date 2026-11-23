@@ -1,0 +1,26 @@
+{
+ "n_series": 65,
+ "T1_maxabs": 3.9474169413245e-05,
+ "T1_maxrel": 0.0002453541491639694,
+ "T1_len_ok": true,
+ "lineA_nonoverlap_ok": true,
+ "len_finite_ok": true,
+ "min_refwin": 8,
+ "budget_median": {
+  "vision_pairs_P": 710876250.0,
+  "A16_pairs": 3159450.0,
+  "A60_pairs": 2373098.0,
+  "A240_pairs": 14042.0,
+  "B16_pairs": 56017720.0,
+  "B60_pairs": 55197230.0,
+  "B240_pairs": 51901160.0
+ },
+ "time_total_s": {
+  "A16_s": 2.158,
+  "A60_s": 1.8609999999999998,
+  "A240_s": 0.165,
+  "B16_s": 273.691,
+  "B60_s": 7.122,
+  "B240_s": 7.946
+ }
+}
