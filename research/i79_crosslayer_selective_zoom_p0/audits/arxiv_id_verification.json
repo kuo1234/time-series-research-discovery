@@ -1,0 +1,102 @@
+{
+ "2311.11235v2": {
+  "title": "Unraveling the \"Anomaly\" in Time Series Anomaly Detection: A Self-supervised Tri-domain Solution",
+  "published": "2023-11-19",
+  "first_author": "Yuting Sun"
+ },
+ "2407.04092v3": {
+  "title": "Learning to Be a Transformer to Pinpoint Anomalies",
+  "published": "2024-07-04",
+  "first_author": "Alex Costanzino"
+ },
+ "2509.12650v1": {
+  "title": "Leveraging Intermediate Representations of Time Series Foundation Models for Anomaly Detection",
+  "published": "2025-09-16",
+  "first_author": "Chan Sik Han"
+ },
+ "2103.09136v2": {
+  "title": "QueryDet: Cascaded Sparse Query for Accelerating High-Resolution Small Object Detection",
+  "published": "2021-03-16",
+  "first_author": "Chenhongyi Yang"
+ },
+ "2401.16753v1": {
+  "title": "MuSc: Zero-Shot Industrial Anomaly Classification and Segmentation with Mutual Scoring of the Unlabeled Images",
+  "published": "2024-01-30",
+  "first_author": "Xurui Li"
+ },
+ "2506.06836v2": {
+  "title": "Harnessing Vision-Language Models for Time Series Anomaly Detection",
+  "published": "2025-06-07",
+  "first_author": "Zelin He"
+ },
+ "2604.06912v1": {
+  "title": "Q-Zoom: Query-Aware Adaptive Perception for Efficient Multimodal Large Language Models",
+  "published": "2026-04-08",
+  "first_author": "Yuheng Shi"
+ },
+ "2605.30344v3": {
+  "title": "Tiny but Trusted: Efficient Vision-Language Reasoning for Time-Series Anomaly Detection",
+  "published": "2026-05-28",
+  "first_author": "Xiaona Zhou"
+ },
+ "2006.04152v3": {
+  "title": "BERT Loses Patience: Fast and Robust Inference with Early Exit",
+  "published": "2020-06-07",
+  "first_author": "Wangchunshu Zhou"
+ },
+ "2309.03883v2": {
+  "title": "DoLa: Decoding by Contrasting Layers Improves Factuality in Large Language Models",
+  "published": "2023-09-07",
+  "first_author": "Yung-Sung Chuang"
+ },
+ "2502.17812v2": {
+  "title": "Can Multimodal LLMs Perform Time Series Anomaly Detection?",
+  "published": "2025-02-25",
+  "first_author": "Xiongxiao Xu"
+ },
+ "2608.01885v1": {
+  "title": "CARE: A Cascaded Framework for Efficient and Reliable Time Series Anomaly Detection",
+  "published": "2026-08-03",
+  "first_author": "Zemin Chao"
+ },
+ "2606.18749v1": {
+  "title": "Toward Training-Free Zero-Shot Anomaly Detection in 3D Medical Images: A Batch-Based Approach Using 2D Foundation Models",
+  "published": "2026-06-17",
+  "first_author": "Tai Le-Gia"
+ },
+ "2602.16681v4": {
+  "title": "VETime: Vision Enhanced Zero-Shot Time Series Anomaly Detection",
+  "published": "2026-02-18",
+  "first_author": "Yingyuan Yang"
+ },
+ "2202.06934v5": {
+  "title": "Slicing Aided Hyper Inference and Fine-tuning for Small Object Detection",
+  "published": "2022-02-14",
+  "first_author": "Fatih Cagatay Akyon"
+ },
+ "2510.12489v1": {
+  "title": "CrossAD: Time Series Anomaly Detection with Cross-scale Associations and Cross-window Modeling",
+  "published": "2025-10-14",
+  "first_author": "Beibu Li"
+ },
+ "2502.17422v1": {
+  "title": "MLLMs Know Where to Look: Training-free Perception of Small Visual Details with Multimodal LLMs",
+  "published": "2025-02-24",
+  "first_author": "Jiarui Zhang"
+ },
+ "2607.08555v1": {
+  "title": "CAAD: Causality-Aware Multivariate Time Series Anomaly Detection via Multi-Scale Alignment and Structural Causal Consistency",
+  "published": "2026-07-09",
+  "first_author": "Xin Wang"
+ },
+ "2607.27830v1": {
+  "title": "Thinking Once Is Enough: Intermediate-Layer Evidence Routing for High-Resolution VQA",
+  "published": "2026-07-30",
+  "first_author": "Zhongkuan Mao"
+ },
+ "2611.08140v2": {
+  "title": "FATE: Fault-Aware Transfer Error for Unsupervised Anomaly Detection",
+  "published": "2026-11-05",
+  "first_author": "Tao Wang"
+ }
+}

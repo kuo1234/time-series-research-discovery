@@ -1,0 +1,18 @@
+{
+ "series.csv": "1133ec6b913f58820559798ca936e5f590fe564f2738c2ce2f314526ce20a304",
+ "tiles.csv.gz": "ca68f3b5d398a7baf31325540e5c9f3a1276e3717611b9fffbd5d6b4b8a385e9",
+ "roi.csv.gz": "1f9de8de3b12d234de719d262d8b3eb621a6d06556a202839ec5cede9bdc978c",
+ "scsf_manifest.json": "5eb2cb9214ac265a2f9974c63ffeb18eb2fe7d460c009d4e31615dfb710b07af",
+ "code": {
+  "f0_core.py": "50e015ab9794ef23fb9285bea1f56c9f39c25dd34baff80431effe2d1edf2eb3",
+  "f0_router_replay.py": "b19abd0cb3c9a0da78d2972b530ae0508f578c4eda53171f2b49123f809c203f",
+  "f0_stats.py": "bf55c3bc3eb9cf0bd49e81d3ee5feb2e816e475238fec2d5e332b070b9a22216"
+ },
+ "n_series": 492,
+ "smoke": false,
+ "wall_s": 2.9,
+ "inputs": {
+  "run1_manifest": "7933e2876cec5eec9ae666662dcf3eee1c4bc84ba2555d59539b6163c05a9179",
+  "split": "6e70b90df88d85f6a5e287ec24ff31a08f34bab1b7526e78be2b6ce5ef2ee6bd"
+ }
+}
