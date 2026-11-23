@@ -1,0 +1,41 @@
+A MSEAS 9001 65.1
+A MSEAS 9002 125.9
+A MSEAS 9003 187.1
+A MSEAS 9004 248.5
+A MSEAS 9005 311.7
+A ARSM 9001 379.2
+A ARSM 9002 445.9
+A ARSM 9003 510.6
+A ARSM 9004 575.0
+A ARSM 9005 640.3
+A QPER 9001 705.2
+A QPER 9002 770.3
+A QPER 9003 836.0
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/Users/kuo/.claude-science/conda/envs/clipts/lib/python3.11/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/Users/kuo/.claude-science/orgs/baed755c-e699-4352-9ba2-d57c7a8dd2a3/workspaces/88862716-1bf1-48c8-828d-7624d69992a1/tn1/code/tn1_run.py", line 31, in render_base
+    fam, seed = args; vr, vt, meta = cc.base(fam, seed); starts, signs = cc.event_starts(fam, seed)
+                                     ^^^^^^^^^^^^^^^^^^
+  File "/Users/kuo/.claude-science/orgs/baed755c-e699-4352-9ba2-d57c7a8dd2a3/workspaces/88862716-1bf1-48c8-828d-7624d69992a1/tn1/code/cf_common.py", line 29, in base
+    jit = 1.0 + 0.1 * np.interp(t, np.arange(0, N + P, P), g.normal(0, 1, N // P + 2).clip(-2, 2))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kuo/.claude-science/conda/envs/clipts/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py", line 1675, in interp
+    return interp_func(x, xp, fp, left, right)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: fp and xp are not of the same length.
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kuo/.claude-science/orgs/baed755c-e699-4352-9ba2-d57c7a8dd2a3/workspaces/88862716-1bf1-48c8-828d-7624d69992a1/tn1/code/tn1_run.py", line 165, in <module>
+    main()
+  File "/Users/kuo/.claude-science/orgs/baed755c-e699-4352-9ba2-d57c7a8dd2a3/workspaces/88862716-1bf1-48c8-828d-7624d69992a1/tn1/code/tn1_run.py", line 156, in main
+    for res in pool.imap(render_base, cc.base_ids(SEEDS)):
+  File "/Users/kuo/.claude-science/conda/envs/clipts/lib/python3.11/multiprocessing/pool.py", line 873, in next
+    raise value
+ValueError: fp and xp are not of the same length.
