@@ -1,0 +1,17 @@
+{
+  "attempt_number": 1,
+  "checkpoint_requested": "/private/tmp/trackb_hf_cache/models--timm--vit_base_patch16_plus_clip_240.laion400m_e31/snapshots/6dbe024bee4f13f90ad3676d92957e68868a616d/open_clip_model.safetensors",
+  "completed_local": "2026-11-24T12:27:42+0800",
+  "error": "pinned HF resolver could not use the cached checkpoint: No module named 'huggingface_hub'",
+  "event_labels_loaded": false,
+  "evidence": {},
+  "failed_gate": "CHECKPOINT_HF_RESOLVER",
+  "mode": "phase0",
+  "open_clip_source_requested": "/tmp/trackb_openclip_3_2_0",
+  "phase0_gate": "FAIL",
+  "quality_metrics_computed": false,
+  "real_data_or_benchmark_labels_read": false,
+  "runner_sha256": "0955f428c96ff4175cfdc5eb9f66a0b41a8352ffac4efa1c41ccb8600a10a7da",
+  "schema": "round5-phase0-preflight-v1",
+  "status": "INCONCLUSIVE"
+}

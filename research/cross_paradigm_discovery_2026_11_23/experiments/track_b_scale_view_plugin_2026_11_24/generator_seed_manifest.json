@@ -1,0 +1,141 @@
+{
+  "base_seeds_disjoint": true,
+  "condition_generation_uses_only_frozen_formulas": true,
+  "conditions": [
+    "normal",
+    "spike1",
+    "spike4",
+    "reversal8",
+    "medium16",
+    "long64",
+    "phase_plus8",
+    "period_drift_plus3pct",
+    "linewidth2",
+    "expanded_y",
+    "spike4_linewidth2"
+  ],
+  "event_interval_labels_written": false,
+  "generator_allocation": {
+    "gate_calibration": {
+      "near_resonant_ar2": 6,
+      "regime_switch_oscillator": 6,
+      "two_frequency_chirp": 6
+    },
+    "rank_fit": {
+      "near_resonant_ar2": 6,
+      "regime_switch_oscillator": 6,
+      "two_frequency_chirp": 6
+    },
+    "support": {
+      "near_resonant_ar2": 4,
+      "regime_switch_oscillator": 4,
+      "two_frequency_chirp": 4
+    },
+    "test": {
+      "near_resonant_ar2": 10,
+      "regime_switch_oscillator": 10,
+      "two_frequency_chirp": 10
+    }
+  },
+  "generator_formulas": {
+    "near_resonant_ar2": "x[u]=1.90*x[u-1]-0.91*x[u-2]+0.025*t5/sqrt(5/3), 500 burn-in",
+    "regime_switch_oscillator": "phase-continuous oscillator, P=64/72/60 at u<240/240<=u<480/u>=480",
+    "two_frequency_chirp": "sealed two-frequency chirp; three independent Uniform(0,2pi) phases per base seed"
+  },
+  "schema": "round5-generator-seed-manifest-v1",
+  "seed_namespaces": {
+    "gate_calibration": [
+      202612053001,
+      202612053002,
+      202612053003,
+      202612053004,
+      202612053005,
+      202612053006,
+      202612053007,
+      202612053008,
+      202612053009,
+      202612053010,
+      202612053011,
+      202612053012,
+      202612053013,
+      202612053014,
+      202612053015,
+      202612053016,
+      202612053017,
+      202612053018
+    ],
+    "paired_bootstrap": 202612059002,
+    "random_view_support": 202612059001,
+    "rank_fit": [
+      202612052001,
+      202612052002,
+      202612052003,
+      202612052004,
+      202612052005,
+      202612052006,
+      202612052007,
+      202612052008,
+      202612052009,
+      202612052010,
+      202612052011,
+      202612052012,
+      202612052013,
+      202612052014,
+      202612052015,
+      202612052016,
+      202612052017,
+      202612052018
+    ],
+    "support": [
+      202612051001,
+      202612051002,
+      202612051003,
+      202612051004,
+      202612051005,
+      202612051006,
+      202612051007,
+      202612051008,
+      202612051009,
+      202612051010,
+      202612051011,
+      202612051012
+    ],
+    "test_base": [
+      202612054001,
+      202612054002,
+      202612054003,
+      202612054004,
+      202612054005,
+      202612054006,
+      202612054007,
+      202612054008,
+      202612054009,
+      202612054010,
+      202612054011,
+      202612054012,
+      202612054013,
+      202612054014,
+      202612054015,
+      202612054016,
+      202612054017,
+      202612054018,
+      202612054019,
+      202612054020,
+      202612054021,
+      202612054022,
+      202612054023,
+      202612054024,
+      202612054025,
+      202612054026,
+      202612054027,
+      202612054028,
+      202612054029,
+      202612054030
+    ]
+  },
+  "source": "ROUND5_PROTOCOL.md sections 2 and 5",
+  "warps": {
+    "period_drift_plus3pct": "interpolate padded base at u=t-0.03*t^2/(2*720)",
+    "phase_plus8": "interpolate padded base at u=t+8"
+  }
+}

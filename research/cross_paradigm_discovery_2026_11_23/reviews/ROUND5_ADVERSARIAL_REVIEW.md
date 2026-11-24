@@ -1,0 +1,27 @@
+# Round 5 adversarial review — frozen scale × view plug-in
+
+## Review scope
+
+Read-only review of the frozen A1–A8 protocol, Phase 0 artifact, runner, manifests, all 366 raw score arrays, paired per-seed metrics, and the generated result. The reviewer independently recomputed the reported primary contrasts and generator-stratified bootstrap intervals from `round5_metrics_by_seed.json`; the stored values and runner/manifest hashes matched. Array audit found 366/366 expected files with shape `9×240×4`, no nonfinite values, and no missing primary random-support timestamps.
+
+## What survives adversarial scrutiny
+
+1. **Parity is well supported for the pinned implementation.** Phase 0 checked the checkpoint/source identities, frozen mode, token shapes, direct LMP/P reconstructions, pre-stitch per-view projections, timestamp/view geometry, and coverage. The observed projection differences were below `2.7e-7`; official P-only and LMP reconstructions had zero maximum error. This supports implementation parity for the tested normal fixture, not broad numerical equivalence on every possible input.
+2. **The candidate adds to calibrated LMP but does not meet the target baseline.** `S11−S00=+0.0616 [0.0312,0.0915]`, while `S11−LMP_RAW=+0.0031 [−0.0280,0.0368]`. It loses to `P_CAL` by `−0.2050 [−0.2693,−0.1412]` and to `P_RAW` by `−0.1988 [−0.2600,−0.1382]`.
+3. **A scale-only constituent accounts for the stronger aggregate gain.** `S10−S00=+0.2074 [0.1530,0.2621]`; `S11−S10=−0.1458 [−0.2024,−0.0920]`. `S10` exactly matches `REDUCER_MEAN`. The negative operational factorial contrast is `−0.1744 [−0.2338,−0.1174]`.
+4. **Same-timestamp support has a limited signal under the tested random donor null.** `S11−S11_RANDOM_VIEW_SUPPORT=+0.0629 [0.0316,0.0936]`, and `S11−S01=+0.0330 [0.0101,0.0583]`. Thus `SCALE_ONLY_EXPLAINS_GAIN` must not be paraphrased as “views have no value.” It means the scale-only factorial constituent improves while the combined candidate adds no useful increment over it.
+
+## Failure modes and interpretation limits
+
+- **Primary ViT4TS improvement gate fails.** The candidate does not beat P-only and does not show a reliable required gain over raw LMP. The synthetic result does not justify a trainable gate/adapter or a real-world performance claim.
+- **Gain is generator-dependent.** `S11−S00` is approximately `−0.0003` on AR2, `+0.1793` on regime-switch oscillator, and `+0.0058` on chirp. The regime-switch increase remains below `P_CAL` and `S10`; family-specific analysis is descriptive with only ten test bases per generator.
+- **The constituent story is mixed.** `S01−S00` is also positive (`+0.0286 [0.0084,0.0555]`) and `S11−S01` is positive. The A8 precedence selects the scale explanation first because `S10` meets its predicate, not because the view-only arm has zero effect.
+- **The phase-slot permutation is not a negative control for phase alignment.** `S11_PHASE_SLOT_PERM` is identical to `S11` within `1.33e-15` because A2 is symmetric. This is a useful implementation invariance check, but it does not test a donor assignment that deliberately mismatches phase slots. The random-support derangement does break same-timestamp support while preserving exact signatures; it supports same-timestamp correspondence under that null, not independent-view evidence or phase-specific causality. Any phase-alignment claim needs a new pre-registered cross-phase mismatch control.
+- **Guard passes are point-estimate screens.** The medium AP paired CI `[-0.0410,0.0650]` crosses the frozen `−0.03` margin, so the observed `+0.0114` mean does not establish statistical noninferiority. Long AP loses `−0.0080 [-0.0206,-0.0005]` but remains within the point-estimate margin.
+- **Relative benign gates do not imply useful absolute calibration.** Held-out full-domain normal point FAR is 4.31% for `S11` and 4.40% for `LMP_CAL`, despite 1.00% gate-calibration FAR. Under expanded-y, full-domain FAR is 0.31% for `S11` versus 0.11% for `LMP_CAL`; this passes the frozen relative benign margin. Benign FAR/episode guards use the full domain, while primary event AP uses the common four-view interval.
+- **Localization/ranking disagree in places.** On `spike4`, `S11` event recall (0.333) is modestly above `P_CAL` (0.292), but its AP (0.483 versus 0.826) and IoU (0.104 versus 0.142) are lower. On `reversal8`, S11 AP exceeds raw LMP descriptively but remains below P-only and the scale-only excess arm. On `spike1`, false-positive burden is very high; `spike4_linewidth2` is an anomaly-under-renderer secondary and must not be counted as a benign-noise pass.
+- **The scope is synthetic and center-specific.** There is no eligible clean real source or source-independent confirmation. Events are centered at 360, and overlapping views share samples; results do not establish generalization across event positions, renderer families, or datasets.
+
+## Decision check
+
+The stored `SCALE_ONLY_EXPLAINS_GAIN` follows the predeclared A8 precedence: `S10−S00` is positive with a CI lower bound above zero, while `S11−S10` has no positive increment. The correct practical decision is to stop this frozen candidate configuration before Phase 4. Preserve the scale-only, view-only, random-support, reducer, and P-only results for any future design; any follow-up should be a new protocol and must address the P-only baseline and a genuinely phase-mismatched donor control if phase alignment is claimed.

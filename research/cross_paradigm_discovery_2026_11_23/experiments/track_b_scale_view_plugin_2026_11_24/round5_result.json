@@ -1,0 +1,1302 @@
+{
+  "anomaly_under_renderer_nuisance_spike4_linewidth2": {
+    "E_ONLY": {
+      "event_coverage": 1.0,
+      "event_iou": 0.0,
+      "event_recall": 0.0,
+      "point_ap": 0.39162999646552266
+    },
+    "LMP_CAL": {
+      "event_coverage": 1.0,
+      "event_iou": 0.03527934437762946,
+      "event_recall": 0.225,
+      "point_ap": 0.30860013938796677
+    },
+    "LMP_RAW": {
+      "event_coverage": 1.0,
+      "event_iou": 0.03502687288776355,
+      "event_recall": 0.21666666666666667,
+      "point_ap": 0.3710078429462971
+    },
+    "P_CAL": {
+      "event_coverage": 1.0,
+      "event_iou": 0.035,
+      "event_recall": 0.05,
+      "point_ap": 0.6485823108040786
+    },
+    "P_RAW": {
+      "event_coverage": 1.0,
+      "event_iou": 0.03740740740740741,
+      "event_recall": 0.05,
+      "point_ap": 0.6503361370275189
+    },
+    "REDUCER_MAX": {
+      "event_coverage": 1.0,
+      "event_iou": 0.0,
+      "event_recall": 0.0,
+      "point_ap": 0.5006127120608493
+    },
+    "REDUCER_MEAN": {
+      "event_coverage": 1.0,
+      "event_iou": 0.05558974358974359,
+      "event_recall": 0.13333333333333333,
+      "point_ap": 0.4004452252664258
+    },
+    "REDUCER_MEDIAN": {
+      "event_coverage": 1.0,
+      "event_iou": 0.0453927553927554,
+      "event_recall": 0.13333333333333333,
+      "point_ap": 0.3324194762584929
+    },
+    "REDUCER_MIN": {
+      "event_coverage": 1.0,
+      "event_iou": 0.035848926186257526,
+      "event_recall": 0.225,
+      "point_ap": 0.30860013938796677
+    },
+    "S01": {
+      "event_coverage": 1.0,
+      "event_iou": 0.03590390939810451,
+      "event_recall": 0.225,
+      "point_ap": 0.30860013938796677
+    },
+    "S10": {
+      "event_coverage": 1.0,
+      "event_iou": 0.05558974358974359,
+      "event_recall": 0.13333333333333333,
+      "point_ap": 0.4004452252664258
+    },
+    "S11": {
+      "event_coverage": 1.0,
+      "event_iou": 0.03969567261702093,
+      "event_recall": 0.21666666666666667,
+      "point_ap": 0.30860013938796677
+    },
+    "S11_PHASE_SLOT_PERM": {
+      "event_coverage": 1.0,
+      "event_iou": 0.03969567261702093,
+      "event_recall": 0.21666666666666667,
+      "point_ap": 0.30860013938796677
+    },
+    "S11_RANDOM_VIEW_SUPPORT": {
+      "event_coverage": 1.0,
+      "event_iou": 0.03592163160953639,
+      "event_recall": 0.225,
+      "point_ap": 0.30860013938796677
+    },
+    "S11_minus_LMP_CAL_paired": {
+      "event_iou": {
+        "ci95": [
+          -0.0008978351976630229,
+          0.010860612196203216
+        ],
+        "mean": 0.0044163282393914725,
+        "n_base_seeds": 30
+      },
+      "event_recall": {
+        "ci95": [
+          -0.025,
+          0.0
+        ],
+        "mean": -0.008333333333333333,
+        "n_base_seeds": 30
+      },
+      "point_ap": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n_base_seeds": 30
+      }
+    },
+    "SUPPORT_ONLY": {
+      "event_coverage": 1.0,
+      "event_iou": 0.0,
+      "event_recall": 0.0,
+      "point_ap": 0.011111111111111115
+    }
+  },
+  "arm_thresholds_q99": {
+    "E_ONLY": 1.8365188803667711,
+    "LMP_CAL": 3.319280516453176,
+    "LMP_RAW": 0.11951591536179124,
+    "P_CAL": 3.307660200790345,
+    "P_RAW": 0.19141229782253505,
+    "REDUCER_MAX": 6.013273511321999,
+    "REDUCER_MEAN": 4.233192906775204,
+    "REDUCER_MEDIAN": 4.1733109017245775,
+    "REDUCER_MIN": 3.3355775098243967,
+    "S01": 3.347254150160712,
+    "S10": 4.233192906775204,
+    "S11": 3.4305998600053855,
+    "S11_PHASE_SLOT_PERM": 3.4305998600053855,
+    "S11_RANDOM_VIEW_SUPPORT": 3.352100377667715,
+    "SUPPORT_ONLY": 0.16666666666666666
+  },
+  "benign_noninferiority": {
+    "expanded_y": {
+      "alert_episode_increase_per_series": 0.2,
+      "point_far_increase": 0.0019444444444444444
+    },
+    "linewidth2": {
+      "alert_episode_increase_per_series": -0.1,
+      "point_far_increase": -0.0024537037037037027
+    },
+    "normal": {
+      "alert_episode_increase_per_series": 0.1,
+      "point_far_increase": -0.0009259259259259255
+    },
+    "period_drift_plus3pct": {
+      "alert_episode_increase_per_series": 0.06666666666666667,
+      "point_far_increase": -0.0018981481481481484
+    },
+    "phase_plus8": {
+      "alert_episode_increase_per_series": 0.26666666666666666,
+      "point_far_increase": -0.003101851851851854
+    }
+  },
+  "best_simple_reducer": "REDUCER_MEAN",
+  "decision_precedence": "A8: inconclusive, reducer only if neither constituent explains, scale explanation, view explanation, scoped no-go, mechanism pass",
+  "full_domain_edge_guards": {
+    "E_ONLY": {
+      "expanded_y": {
+        "mean_alert_episodes": 1.2333333333333334,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.010185185185185186
+      },
+      "linewidth2": {
+        "mean_alert_episodes": 0.13333333333333333,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.0010648148148148147
+      },
+      "long64": {
+        "mean_alert_episodes": 1.0333333333333334,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.013465447154471547
+      },
+      "medium16": {
+        "mean_alert_episodes": 1.3,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.014583333333333335
+      },
+      "normal": {
+        "mean_alert_episodes": 1.9333333333333333,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.02208333333333333
+      },
+      "period_drift_plus3pct": {
+        "mean_alert_episodes": 1.1,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.011064814814814814
+      },
+      "phase_plus8": {
+        "mean_alert_episodes": 1.6,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.013796296296296298
+      },
+      "reversal8": {
+        "mean_alert_episodes": 1.8,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.020833333333333332
+      },
+      "spike1": {
+        "mean_alert_episodes": 0.0,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.0
+      },
+      "spike4": {
+        "mean_alert_episodes": 0.3,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.0014432029795158285
+      },
+      "spike4_linewidth2": {
+        "mean_alert_episodes": 0.0,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.0
+      }
+    },
+    "LMP_CAL": {
+      "expanded_y": {
+        "mean_alert_episodes": 0.06666666666666667,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.0011111111111111111
+      },
+      "linewidth2": {
+        "mean_alert_episodes": 0.7666666666666667,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.021527777777777774
+      },
+      "long64": {
+        "mean_alert_episodes": 1.1666666666666667,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.021290650406504068
+      },
+      "medium16": {
+        "mean_alert_episodes": 0.8333333333333334,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.02798295454545455
+      },
+      "normal": {
+        "mean_alert_episodes": 1.5666666666666667,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.04402777777777778
+      },
+      "period_drift_plus3pct": {
+        "mean_alert_episodes": 1.1,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.03476851851851852
+      },
+      "phase_plus8": {
+        "mean_alert_episodes": 1.7,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.038148148148148146
+      },
+      "reversal8": {
+        "mean_alert_episodes": 1.2666666666666666,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.03951310861423221
+      },
+      "spike1": {
+        "mean_alert_episodes": 5.433333333333334,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.4649049605934169
+      },
+      "spike4": {
+        "mean_alert_episodes": 1.0,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.021694599627560523
+      },
+      "spike4_linewidth2": {
+        "mean_alert_episodes": 1.9,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.05079143389199256
+      }
+    },
+    "LMP_RAW": {
+      "expanded_y": {
+        "mean_alert_episodes": 0.06666666666666667,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.0010185185185185184
+      },
+      "linewidth2": {
+        "mean_alert_episodes": 0.7,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.021111111111111112
+      },
+      "long64": {
+        "mean_alert_episodes": 1.0,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.021189024390243904
+      },
+      "medium16": {
+        "mean_alert_episodes": 0.9333333333333333,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.02765151515151515
+      },
+      "normal": {
+        "mean_alert_episodes": 1.5666666666666667,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.04481481481481482
+      },
+      "period_drift_plus3pct": {
+        "mean_alert_episodes": 1.2,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.03569444444444445
+      },
+      "phase_plus8": {
+        "mean_alert_episodes": 1.7,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.03861111111111111
+      },
+      "reversal8": {
+        "mean_alert_episodes": 1.2666666666666666,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.04030898876404495
+      },
+      "spike1": {
+        "mean_alert_episodes": 4.1,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.44469170143718123
+      },
+      "spike4": {
+        "mean_alert_episodes": 1.0333333333333334,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.020158286778398517
+      },
+      "spike4_linewidth2": {
+        "mean_alert_episodes": 1.6666666666666667,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.04497206703910615
+      }
+    },
+    "P_CAL": {
+      "expanded_y": {
+        "mean_alert_episodes": 0.16666666666666666,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.0014814814814814816
+      },
+      "linewidth2": {
+        "mean_alert_episodes": 0.36666666666666664,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.005092592592592593
+      },
+      "long64": {
+        "mean_alert_episodes": 1.2,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.016666666666666666
+      },
+      "medium16": {
+        "mean_alert_episodes": 1.1666666666666667,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.019839015151515156
+      },
+      "normal": {
+        "mean_alert_episodes": 2.1666666666666665,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.036111111111111115
+      },
+      "period_drift_plus3pct": {
+        "mean_alert_episodes": 1.3333333333333333,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.019074074074074073
+      },
+      "phase_plus8": {
+        "mean_alert_episodes": 2.2666666666666666,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.02805555555555556
+      },
+      "reversal8": {
+        "mean_alert_episodes": 2.2,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.03277153558052435
+      },
+      "spike1": {
+        "mean_alert_episodes": 0.5666666666666667,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.003987019007881317
+      },
+      "spike4": {
+        "mean_alert_episodes": 0.5,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.004422718808193668
+      },
+      "spike4_linewidth2": {
+        "mean_alert_episodes": 0.06666666666666667,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.00023277467411545626
+      }
+    },
+    "P_RAW": {
+      "expanded_y": {
+        "mean_alert_episodes": 0.43333333333333335,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.00324074074074074
+      },
+      "linewidth2": {
+        "mean_alert_episodes": 0.5,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.0061574074074074074
+      },
+      "long64": {
+        "mean_alert_episodes": 1.6666666666666667,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.021544715447154472
+      },
+      "medium16": {
+        "mean_alert_episodes": 1.6666666666666667,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.02509469696969697
+      },
+      "normal": {
+        "mean_alert_episodes": 2.7,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.040879629629629634
+      },
+      "period_drift_plus3pct": {
+        "mean_alert_episodes": 1.8,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.022083333333333333
+      },
+      "phase_plus8": {
+        "mean_alert_episodes": 2.8,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.03231481481481482
+      },
+      "reversal8": {
+        "mean_alert_episodes": 2.6,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.03834269662921348
+      },
+      "spike1": {
+        "mean_alert_episodes": 0.36666666666666664,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.0019007881316643487
+      },
+      "spike4": {
+        "mean_alert_episodes": 0.6333333333333333,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.0057262569832402235
+      },
+      "spike4_linewidth2": {
+        "mean_alert_episodes": 0.13333333333333333,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.0005121042830540037
+      }
+    },
+    "REDUCER_MAX": {
+      "expanded_y": {
+        "mean_alert_episodes": 0.2,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.0017592592592592592
+      },
+      "linewidth2": {
+        "mean_alert_episodes": 0.26666666666666666,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.0027314814814814814
+      },
+      "long64": {
+        "mean_alert_episodes": 0.7333333333333333,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.007876016260162603
+      },
+      "medium16": {
+        "mean_alert_episodes": 0.8,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.008759469696969696
+      },
+      "normal": {
+        "mean_alert_episodes": 1.8,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.021527777777777778
+      },
+      "period_drift_plus3pct": {
+        "mean_alert_episodes": 1.3,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.014166666666666664
+      },
+      "phase_plus8": {
+        "mean_alert_episodes": 1.3666666666666667,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.017407407407407406
+      },
+      "reversal8": {
+        "mean_alert_episodes": 1.7333333333333334,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.016479400749063674
+      },
+      "spike1": {
+        "mean_alert_episodes": 1.2333333333333334,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.01121928604543347
+      },
+      "spike4": {
+        "mean_alert_episodes": 0.43333333333333335,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.002327746741154562
+      },
+      "spike4_linewidth2": {
+        "mean_alert_episodes": 0.03333333333333333,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.0004189944134078213
+      }
+    },
+    "REDUCER_MEAN": {
+      "expanded_y": {
+        "mean_alert_episodes": 0.23333333333333334,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.0021296296296296293
+      },
+      "linewidth2": {
+        "mean_alert_episodes": 0.5333333333333333,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.008564814814814813
+      },
+      "long64": {
+        "mean_alert_episodes": 1.3333333333333333,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.017987804878048783
+      },
+      "medium16": {
+        "mean_alert_episodes": 1.2333333333333334,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.02362689393939394
+      },
+      "normal": {
+        "mean_alert_episodes": 2.3333333333333335,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.042499999999999996
+      },
+      "period_drift_plus3pct": {
+        "mean_alert_episodes": 1.4666666666666666,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.025509259259259256
+      },
+      "phase_plus8": {
+        "mean_alert_episodes": 2.3333333333333335,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.031574074074074074
+      },
+      "reversal8": {
+        "mean_alert_episodes": 2.433333333333333,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.03993445692883895
+      },
+      "spike1": {
+        "mean_alert_episodes": 6.2,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.22994900324524808
+      },
+      "spike4": {
+        "mean_alert_episodes": 0.6666666666666666,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.008705772811918063
+      },
+      "spike4_linewidth2": {
+        "mean_alert_episodes": 0.6666666666666666,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.009357541899441341
+      }
+    },
+    "REDUCER_MEDIAN": {
+      "expanded_y": {
+        "mean_alert_episodes": 0.3,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.002685185185185185
+      },
+      "linewidth2": {
+        "mean_alert_episodes": 0.6,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.008796296296296295
+      },
+      "long64": {
+        "mean_alert_episodes": 1.3666666666666667,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.017428861788617887
+      },
+      "medium16": {
+        "mean_alert_episodes": 1.4,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.02353219696969697
+      },
+      "normal": {
+        "mean_alert_episodes": 2.3666666666666667,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.042129629629629635
+      },
+      "period_drift_plus3pct": {
+        "mean_alert_episodes": 1.5666666666666667,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.025648148148148146
+      },
+      "phase_plus8": {
+        "mean_alert_episodes": 2.2333333333333334,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.02888888888888889
+      },
+      "reversal8": {
+        "mean_alert_episodes": 2.4,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.040730337078651695
+      },
+      "spike1": {
+        "mean_alert_episodes": 5.766666666666667,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.24255910987482612
+      },
+      "spike4": {
+        "mean_alert_episodes": 0.7333333333333333,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.008891992551210428
+      },
+      "spike4_linewidth2": {
+        "mean_alert_episodes": 0.6666666666666666,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.010335195530726258
+      }
+    },
+    "REDUCER_MIN": {
+      "expanded_y": {
+        "mean_alert_episodes": 0.4666666666666667,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.005416666666666666
+      },
+      "linewidth2": {
+        "mean_alert_episodes": 0.9,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.022129629629629628
+      },
+      "long64": {
+        "mean_alert_episodes": 1.9,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.03201219512195122
+      },
+      "medium16": {
+        "mean_alert_episodes": 1.6666666666666667,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.03697916666666667
+      },
+      "normal": {
+        "mean_alert_episodes": 2.533333333333333,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.05851851851851851
+      },
+      "period_drift_plus3pct": {
+        "mean_alert_episodes": 1.4666666666666666,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.03944444444444444
+      },
+      "phase_plus8": {
+        "mean_alert_episodes": 2.433333333333333,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.047361111111111104
+      },
+      "reversal8": {
+        "mean_alert_episodes": 2.6333333333333333,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.054868913857677906
+      },
+      "spike1": {
+        "mean_alert_episodes": 5.266666666666667,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.4622160407974038
+      },
+      "spike4": {
+        "mean_alert_episodes": 1.3666666666666667,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.023370577281191806
+      },
+      "spike4_linewidth2": {
+        "mean_alert_episodes": 1.7666666666666666,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.04958100558659218
+      }
+    },
+    "S01": {
+      "expanded_y": {
+        "mean_alert_episodes": 0.06666666666666667,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.0013425925925925925
+      },
+      "linewidth2": {
+        "mean_alert_episodes": 0.7,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.021157407407407406
+      },
+      "long64": {
+        "mean_alert_episodes": 1.2666666666666666,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.021239837398373984
+      },
+      "medium16": {
+        "mean_alert_episodes": 0.9666666666666667,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.027793560606060603
+      },
+      "normal": {
+        "mean_alert_episodes": 1.5666666666666667,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.04412037037037037
+      },
+      "period_drift_plus3pct": {
+        "mean_alert_episodes": 1.1,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.03398148148148148
+      },
+      "phase_plus8": {
+        "mean_alert_episodes": 1.7,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.038240740740740735
+      },
+      "reversal8": {
+        "mean_alert_episodes": 1.3666666666666667,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.039606741573033705
+      },
+      "spike1": {
+        "mean_alert_episodes": 5.466666666666667,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.45943439962911453
+      },
+      "spike4": {
+        "mean_alert_episodes": 1.0333333333333334,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.021508379888268155
+      },
+      "spike4_linewidth2": {
+        "mean_alert_episodes": 1.8666666666666667,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.04874301675977654
+      }
+    },
+    "S10": {
+      "expanded_y": {
+        "mean_alert_episodes": 0.23333333333333334,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.0021296296296296293
+      },
+      "linewidth2": {
+        "mean_alert_episodes": 0.5333333333333333,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.008564814814814813
+      },
+      "long64": {
+        "mean_alert_episodes": 1.3333333333333333,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.017987804878048783
+      },
+      "medium16": {
+        "mean_alert_episodes": 1.2333333333333334,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.02362689393939394
+      },
+      "normal": {
+        "mean_alert_episodes": 2.3333333333333335,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.042499999999999996
+      },
+      "period_drift_plus3pct": {
+        "mean_alert_episodes": 1.4666666666666666,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.025509259259259256
+      },
+      "phase_plus8": {
+        "mean_alert_episodes": 2.3333333333333335,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.031574074074074074
+      },
+      "reversal8": {
+        "mean_alert_episodes": 2.433333333333333,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.03993445692883895
+      },
+      "spike1": {
+        "mean_alert_episodes": 6.2,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.22994900324524808
+      },
+      "spike4": {
+        "mean_alert_episodes": 0.6666666666666666,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.008705772811918063
+      },
+      "spike4_linewidth2": {
+        "mean_alert_episodes": 0.6666666666666666,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.009357541899441341
+      }
+    },
+    "S11": {
+      "expanded_y": {
+        "mean_alert_episodes": 0.26666666666666666,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.0030555555555555553
+      },
+      "linewidth2": {
+        "mean_alert_episodes": 0.6666666666666666,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.019074074074074077
+      },
+      "long64": {
+        "mean_alert_episodes": 1.1,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.019054878048780487
+      },
+      "medium16": {
+        "mean_alert_episodes": 1.0333333333333334,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.02670454545454545
+      },
+      "normal": {
+        "mean_alert_episodes": 1.6666666666666667,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.04310185185185185
+      },
+      "period_drift_plus3pct": {
+        "mean_alert_episodes": 1.1666666666666667,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.03287037037037037
+      },
+      "phase_plus8": {
+        "mean_alert_episodes": 1.9666666666666666,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.0350462962962963
+      },
+      "reversal8": {
+        "mean_alert_episodes": 1.7333333333333334,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.03955992509363295
+      },
+      "spike1": {
+        "mean_alert_episodes": 5.566666666666666,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.4382939267501159
+      },
+      "spike4": {
+        "mean_alert_episodes": 0.9333333333333333,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.019599627560521415
+      },
+      "spike4_linewidth2": {
+        "mean_alert_episodes": 1.7666666666666666,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.042411545623836124
+      }
+    },
+    "S11_PHASE_SLOT_PERM": {
+      "expanded_y": {
+        "mean_alert_episodes": 0.26666666666666666,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.0030555555555555553
+      },
+      "linewidth2": {
+        "mean_alert_episodes": 0.6666666666666666,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.019074074074074077
+      },
+      "long64": {
+        "mean_alert_episodes": 1.1,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.019054878048780487
+      },
+      "medium16": {
+        "mean_alert_episodes": 1.0333333333333334,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.02670454545454545
+      },
+      "normal": {
+        "mean_alert_episodes": 1.6666666666666667,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.04310185185185185
+      },
+      "period_drift_plus3pct": {
+        "mean_alert_episodes": 1.1666666666666667,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.03287037037037037
+      },
+      "phase_plus8": {
+        "mean_alert_episodes": 1.9666666666666666,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.0350462962962963
+      },
+      "reversal8": {
+        "mean_alert_episodes": 1.7333333333333334,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.03955992509363295
+      },
+      "spike1": {
+        "mean_alert_episodes": 5.566666666666666,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.4382939267501159
+      },
+      "spike4": {
+        "mean_alert_episodes": 0.9333333333333333,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.019599627560521415
+      },
+      "spike4_linewidth2": {
+        "mean_alert_episodes": 1.7666666666666666,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.042411545623836124
+      }
+    },
+    "S11_RANDOM_VIEW_SUPPORT": {
+      "expanded_y": {
+        "mean_alert_episodes": 0.13333333333333333,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.0013888888888888887
+      },
+      "linewidth2": {
+        "mean_alert_episodes": 0.7,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.02074074074074074
+      },
+      "long64": {
+        "mean_alert_episodes": 1.7,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.02179878048780488
+      },
+      "medium16": {
+        "mean_alert_episodes": 1.2666666666666666,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.027698863636363636
+      },
+      "normal": {
+        "mean_alert_episodes": 2.3333333333333335,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.04462962962962964
+      },
+      "period_drift_plus3pct": {
+        "mean_alert_episodes": 1.3666666666666667,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.03439814814814814
+      },
+      "phase_plus8": {
+        "mean_alert_episodes": 2.1666666666666665,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.037314814814814815
+      },
+      "reversal8": {
+        "mean_alert_episodes": 1.8666666666666667,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.0398876404494382
+      },
+      "spike1": {
+        "mean_alert_episodes": 5.566666666666666,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.45790449698655544
+      },
+      "spike4": {
+        "mean_alert_episodes": 0.9333333333333333,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.021135940409683425
+      },
+      "spike4_linewidth2": {
+        "mean_alert_episodes": 1.8,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.04827746741154563
+      }
+    },
+    "SUPPORT_ONLY": {
+      "expanded_y": {
+        "mean_alert_episodes": 1.1,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.008055555555555555
+      },
+      "linewidth2": {
+        "mean_alert_episodes": 0.03333333333333333,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.0004166666666666667
+      },
+      "long64": {
+        "mean_alert_episodes": 0.8666666666666667,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.0067581300813008135
+      },
+      "medium16": {
+        "mean_alert_episodes": 0.9,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.004687500000000001
+      },
+      "normal": {
+        "mean_alert_episodes": 1.2333333333333334,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.009629629629629629
+      },
+      "period_drift_plus3pct": {
+        "mean_alert_episodes": 0.8666666666666667,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.006157407407407407
+      },
+      "phase_plus8": {
+        "mean_alert_episodes": 0.8666666666666667,
+        "mean_event_coverage": null,
+        "mean_point_false_positive_fraction": 0.005972222222222223
+      },
+      "reversal8": {
+        "mean_alert_episodes": 1.4,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.010252808988764043
+      },
+      "spike1": {
+        "mean_alert_episodes": 0.0,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.0
+      },
+      "spike4": {
+        "mean_alert_episodes": 0.1,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.0007914338919925511
+      },
+      "spike4_linewidth2": {
+        "mean_alert_episodes": 0.0,
+        "mean_event_coverage": 1.0,
+        "mean_point_false_positive_fraction": 0.0
+      }
+    }
+  },
+  "gates": {
+    "baseline_gain_over_LMP_RAW_P_RAW_P_CAL_S00": false,
+    "benign_control_noninferiority": true,
+    "best_simple_reducer_margin": false,
+    "factorial_interaction": false,
+    "gain_over_constituent_and_random_arms": false,
+    "long64_guard": true,
+    "medium16_guard": true,
+    "phase_slot_permutation_invariance": true,
+    "random_support_margin": true,
+    "random_support_primary_complete": true
+  },
+  "input_runner_sha256": "0955f428c96ff4175cfdc5eb9f66a0b41a8352ffac4efa1c41ccb8600a10a7da",
+  "limitations": [
+    "Synthetic mechanism falsification only; no real-source confirmation.",
+    "Events are centered at timestamp 360; positive results are scoped to these tested positions and renderer/patch phases.",
+    "Factorial interaction is an operational attribution contrast for this fixed construction, not a causal effect or factor-independence claim."
+  ],
+  "medium_long_guard_delta_vs_LMP_CAL": {
+    "long64": {
+      "event_recall_change": {
+        "ci95": [
+          0.0,
+          0.009375
+        ],
+        "mean": 0.003125,
+        "n_base_seeds": 30
+      },
+      "macro_ap_change": {
+        "ci95": [
+          -0.02060723000975545,
+          -0.0004936008357551376
+        ],
+        "mean": -0.008010130735595032,
+        "n_base_seeds": 30
+      }
+    },
+    "medium16": {
+      "event_recall_change": {
+        "ci95": [
+          -0.00625,
+          0.00625
+        ],
+        "mean": 0.0,
+        "n_base_seeds": 30
+      },
+      "macro_ap_change": {
+        "ci95": [
+          -0.041033862542366475,
+          0.06504339108582995
+        ],
+        "mean": 0.011360002247114564,
+        "n_base_seeds": 30
+      }
+    }
+  },
+  "normal_gate_calibration_far": {
+    "E_ONLY": 0.010030864197530864,
+    "LMP_CAL": 0.010030864197530864,
+    "LMP_RAW": 0.010030864197530864,
+    "P_CAL": 0.010030864197530864,
+    "P_RAW": 0.010030864197530864,
+    "REDUCER_MAX": 0.010030864197530864,
+    "REDUCER_MEAN": 0.010030864197530864,
+    "REDUCER_MEDIAN": 0.010030864197530864,
+    "REDUCER_MIN": 0.010030864197530864,
+    "S01": 0.010030864197530864,
+    "S10": 0.010030864197530864,
+    "S11": 0.010030864197530864,
+    "S11_PHASE_SLOT_PERM": 0.010030864197530864,
+    "S11_RANDOM_VIEW_SUPPORT": 0.010030864197530864,
+    "SUPPORT_ONLY": 0.0032407407407407406
+  },
+  "paired_bootstrap": {
+    "cluster_unit": "30 independent test base seeds; all condition variants retained within each resampled cluster",
+    "factorial_interaction_operational_attribution": {
+      "ci95": [
+        -0.23377726192303694,
+        -0.11736879677346479
+      ],
+      "mean": -0.17441981546096308,
+      "n_base_seeds": 30
+    },
+    "interpretation_scope": "fixed score construction attribution check, not general causal interaction or factor independence",
+    "primary_gain_contrasts": {
+      "S01_minus_LMP_CAL_S00": {
+        "ci95": [
+          0.008434798872114369,
+          0.05549734960834563
+        ],
+        "mean": 0.028625758367662256,
+        "n_base_seeds": 30
+      },
+      "S10_minus_LMP_CAL_S00": {
+        "ci95": [
+          0.15298557233713636,
+          0.2621418702212387
+        ],
+        "mean": 0.20741709006568365,
+        "n_base_seeds": 30
+      },
+      "S11_minus_LMP_CAL_S00": {
+        "ci95": [
+          0.03117329437624091,
+          0.09146650507450504
+        ],
+        "mean": 0.061623032972382835,
+        "n_base_seeds": 30
+      },
+      "S11_minus_LMP_RAW": {
+        "ci95": [
+          -0.027957986320291558,
+          0.03676792785201008
+        ],
+        "mean": 0.003135353005675107,
+        "n_base_seeds": 30
+      },
+      "S11_minus_P_CAL": {
+        "ci95": [
+          -0.2693139616847593,
+          -0.14121437007017998
+        ],
+        "mean": -0.2049651796058384,
+        "n_base_seeds": 30
+      },
+      "S11_minus_P_RAW": {
+        "ci95": [
+          -0.2600405440192589,
+          -0.13817049988309565
+        ],
+        "mean": -0.19881098159269503,
+        "n_base_seeds": 30
+      },
+      "S11_minus_S01": {
+        "ci95": [
+          0.0101120730310959,
+          0.05834657918354979
+        ],
+        "mean": 0.03299727460472059,
+        "n_base_seeds": 30
+      },
+      "S11_minus_S10": {
+        "ci95": [
+          -0.20235737537609336,
+          -0.09198027669470372
+        ],
+        "mean": -0.1457940570933008,
+        "n_base_seeds": 30
+      },
+      "S11_minus_best_simple_reducer": {
+        "ci95": [
+          -0.20235737537609336,
+          -0.09198027669470372
+        ],
+        "mean": -0.1457940570933008,
+        "n_base_seeds": 30
+      },
+      "S11_minus_random_support": {
+        "ci95": [
+          0.03160063683678407,
+          0.09357712850942977
+        ],
+        "mean": 0.0628555332477278,
+        "n_base_seeds": 30
+      }
+    },
+    "resamples": 10000,
+    "seed": 202612059002,
+    "stratification": {
+      "near_resonant_ar2": 10,
+      "regime_switch_oscillator": 10,
+      "two_frequency_chirp": 10
+    }
+  },
+  "phase0_attempt_path": "/Users/kuo/.codex/worktrees/issue-89-cross-paradigm/time-series-research-discovery/research/cross_paradigm_discovery_2026_11_23/experiments/track_b_scale_view_plugin_2026_11_24/phase0_attempts/phase0_preflight_attempt_02.json",
+  "phase_slot_permutation_max_abs_error": 1.3322676295501878e-15,
+  "primary_domain": {
+    "count": 360,
+    "start": 180,
+    "stop_exclusive": 540
+  },
+  "primary_local_detail_macro_ap_by_arm": {
+    "E_ONLY": 0.47303841377365785,
+    "LMP_CAL": 0.2704277397950448,
+    "LMP_RAW": 0.3289154197617525,
+    "P_CAL": 0.5370159523732662,
+    "P_RAW": 0.5308617543601228,
+    "REDUCER_MAX": 0.4673487904018892,
+    "REDUCER_MEAN": 0.47784482986072857,
+    "REDUCER_MEDIAN": 0.418579402152044,
+    "REDUCER_MIN": 0.37823311139981036,
+    "S01": 0.2990534981627071,
+    "S10": 0.47784482986072857,
+    "S11": 0.3320507727674277,
+    "S11_PHASE_SLOT_PERM": 0.3320507727674277,
+    "S11_RANDOM_VIEW_SUPPORT": 0.2691952395196999,
+    "SUPPORT_ONLY": 0.10789142518713982
+  },
+  "quality_metrics_computed": true,
+  "random_support_missing_primary_timestamps": [],
+  "rank_fit_table_counts": {
+    "LMP_phase_0": 2430,
+    "LMP_phase_1": 2430,
+    "LMP_phase_10": 2430,
+    "LMP_phase_11": 2430,
+    "LMP_phase_12": 2430,
+    "LMP_phase_13": 2430,
+    "LMP_phase_14": 2430,
+    "LMP_phase_15": 2430,
+    "LMP_phase_2": 2430,
+    "LMP_phase_3": 2430,
+    "LMP_phase_4": 2430,
+    "LMP_phase_5": 2430,
+    "LMP_phase_6": 2430,
+    "LMP_phase_7": 2430,
+    "LMP_phase_8": 2430,
+    "LMP_phase_9": 2430,
+    "L_phase_0": 2430,
+    "L_phase_1": 2430,
+    "L_phase_10": 2430,
+    "L_phase_11": 2430,
+    "L_phase_12": 2430,
+    "L_phase_13": 2430,
+    "L_phase_14": 2430,
+    "L_phase_15": 2430,
+    "L_phase_2": 2430,
+    "L_phase_3": 2430,
+    "L_phase_4": 2430,
+    "L_phase_5": 2430,
+    "L_phase_6": 2430,
+    "L_phase_7": 2430,
+    "L_phase_8": 2430,
+    "L_phase_9": 2430,
+    "M_phase_0": 2430,
+    "M_phase_1": 2430,
+    "M_phase_10": 2430,
+    "M_phase_11": 2430,
+    "M_phase_12": 2430,
+    "M_phase_13": 2430,
+    "M_phase_14": 2430,
+    "M_phase_15": 2430,
+    "M_phase_2": 2430,
+    "M_phase_3": 2430,
+    "M_phase_4": 2430,
+    "M_phase_5": 2430,
+    "M_phase_6": 2430,
+    "M_phase_7": 2430,
+    "M_phase_8": 2430,
+    "M_phase_9": 2430,
+    "P_phase_0": 2430,
+    "P_phase_1": 2430,
+    "P_phase_10": 2430,
+    "P_phase_11": 2430,
+    "P_phase_12": 2430,
+    "P_phase_13": 2430,
+    "P_phase_14": 2430,
+    "P_phase_15": 2430,
+    "P_phase_2": 2430,
+    "P_phase_3": 2430,
+    "P_phase_4": 2430,
+    "P_phase_5": 2430,
+    "P_phase_6": 2430,
+    "P_phase_7": 2430,
+    "P_phase_8": 2430,
+    "P_phase_9": 2430
+  },
+  "runtime": {
+    "evaluation_postprocessing": {
+      "scope": "rank-fit transforms, normal-only tau_E and q99 calibration, test rank transforms, and A2 arm scoring; excludes encoder, AP/bootstrap computation, and report writing",
+      "seconds_per_series": 0.027647131376949397,
+      "seconds_per_view": 0.003071903486327711,
+      "series_count": 366,
+      "total_wall_seconds": 10.11885008396348
+    },
+    "shared_encoder_and_raw_map_scoring": {
+      "mean_seconds_per_series": 4.252041819663318,
+      "mean_seconds_per_view": 0.472449091073702,
+      "scope": "per-series condition generation, rendering, frozen encoder, raw map readout, and score-array save; excludes shared support-memory encoding and --evaluate post-processing"
+    }
+  },
+  "schema": "round5-evaluation-summary-v1",
+  "source_protocol": "ROUND5_PROTOCOL.md with Amendments A1-A8",
+  "status": "SCALE_ONLY_EXPLAINS_GAIN",
+  "tau_E": 1.666015297056018
+}
