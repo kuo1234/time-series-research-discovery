@@ -1,0 +1,125 @@
+{
+  "audit_script_sha256": "e2e86e0942dabcd7e2e76826bbce5935b93f348ee9e70362f43deafebb84ae58",
+  "benign_contrasts": {
+    "expanded_y": {
+      "contiguous_alert_episodes": {
+        "ci95": [
+          0.06666666666666667,
+          0.3333333333333333
+        ],
+        "mean": 0.2,
+        "n_base_seeds": 30
+      },
+      "point_false_positive_fraction": {
+        "ci95": [
+          0.0006944444444444445,
+          0.0032407407407407406
+        ],
+        "mean": 0.0019444444444444444,
+        "n_base_seeds": 30
+      }
+    },
+    "linewidth2": {
+      "contiguous_alert_episodes": {
+        "ci95": [
+          -0.3333333333333333,
+          0.06666666666666667
+        ],
+        "mean": -0.1,
+        "n_base_seeds": 30
+      },
+      "point_false_positive_fraction": {
+        "ci95": [
+          -0.004444444444444442,
+          -0.0007870370370370368
+        ],
+        "mean": -0.0024537037037037027,
+        "n_base_seeds": 30
+      }
+    },
+    "normal": {
+      "contiguous_alert_episodes": {
+        "ci95": [
+          -0.23333333333333334,
+          0.4666666666666667
+        ],
+        "mean": 0.1,
+        "n_base_seeds": 30
+      },
+      "point_false_positive_fraction": {
+        "ci95": [
+          -0.004814814814814814,
+          0.0028703703703703703
+        ],
+        "mean": -0.0009259259259259255,
+        "n_base_seeds": 30
+      }
+    },
+    "period_drift_plus3pct": {
+      "contiguous_alert_episodes": {
+        "ci95": [
+          -0.13333333333333333,
+          0.23333333333333334
+        ],
+        "mean": 0.06666666666666667,
+        "n_base_seeds": 30
+      },
+      "point_false_positive_fraction": {
+        "ci95": [
+          -0.003333333333333334,
+          -0.00046296296296296303
+        ],
+        "mean": -0.0018981481481481484,
+        "n_base_seeds": 30
+      }
+    },
+    "phase_plus8": {
+      "contiguous_alert_episodes": {
+        "ci95": [
+          -0.2,
+          0.6666666666666666
+        ],
+        "mean": 0.26666666666666666,
+        "n_base_seeds": 30
+      },
+      "point_false_positive_fraction": {
+        "ci95": [
+          -0.008287037037037042,
+          0.0012962962962962954
+        ],
+        "mean": -0.003101851851851854,
+        "n_base_seeds": 30
+      }
+    }
+  },
+  "bootstrap": {
+    "cluster_unit": "30 independent test base seeds",
+    "interval": "percentile 95% CI",
+    "resamples": 10000,
+    "seed": 202612059002,
+    "stratification": {
+      "near_resonant_ar2": 10,
+      "regime_switch_oscillator": 10,
+      "two_frequency_chirp": 10
+    }
+  },
+  "domain": "full 720-point series; benign FAR/episode gates use full-domain thresholds and masks",
+  "evaluation_output_files_modified": false,
+  "frozen_decision_before_and_after_replay": "SCALE_ONLY_EXPLAINS_GAIN",
+  "frozen_point_estimate_margins": {
+    "alert_episode_increase_per_series_max": 0.5,
+    "point_far_increase_max": 0.01
+  },
+  "input_encode_manifest_sha256": "37373f49f0441c9a9521180dd322ac43f50883be5bba11449bd144dac8a8f13b",
+  "input_per_seed_metrics_sha256": "53301ff571a0365b2d640688a89b720f7906699fa69a54633d35badb140c4718",
+  "input_phase0_sha256": "0955f428c96ff4175cfdc5eb9f66a0b41a8352ffac4efa1c41ccb8600a10a7da",
+  "input_runner_sha256": "0955f428c96ff4175cfdc5eb9f66a0b41a8352ffac4efa1c41ccb8600a10a7da",
+  "interpretation": "The original evaluator applied the frozen benign gates to paired mean deltas but omitted their CIs. This addendum fills the reporting gap; it does not tune thresholds or alter the A8 point-estimate decision.",
+  "paired_contrast": "S11 minus LMP_CAL, paired by independent test base seed",
+  "point_deltas_match_round5_result": true,
+  "purpose": "Supplement the frozen evaluator's benign point-delta summaries with the protocol-required paired 95% CIs.",
+  "replay_decision_unchanged": true,
+  "schema": "round5-benign-guard-ci-audit-v1",
+  "source_protocol": "ROUND5_PROTOCOL.md with Amendments A1-A8",
+  "status": "PASS"
+}
