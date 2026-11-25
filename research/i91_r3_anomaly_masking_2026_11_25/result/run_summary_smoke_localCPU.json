@@ -1,0 +1,31 @@
+{
+ "stage": "smoke",
+ "gates": {
+  "R0": {
+   "AR2": 0,
+   "SEAS": 0,
+   "RWS": 0
+  },
+  "G1": 2.0816681711721685e-17,
+  "G2": 1.3877787807814457e-17,
+  "G3": true
+ },
+ "n_bases": 1,
+ "encodes": 447,
+ "render_s": 3.4,
+ "wall_s": 75.0,
+ "timing": {
+  "AR2_202611269001": {
+   "unique_images": 447,
+   "encode_s": 49.2,
+   "score_s": 12.3
+  }
+ },
+ "scores_manifest": {
+  "AR2_202611269001.npz": "86aa4afe4516411671693a4c3ef6cc3c3f4569a8c481561dbc0082ffe895ade0"
+ },
+ "runner_sha256": "9a5b93960e43cfda38a53bf215533696f98641e694ec9741523e6aadde1c9063",
+ "common_sha256": "b7c39fd0dc5a596c884933a28a56a04aed5d598c2e0a1d2dd89c743cbef6f7cd",
+ "weights_sha256": "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba",
+ "torch_threads": 8
+}

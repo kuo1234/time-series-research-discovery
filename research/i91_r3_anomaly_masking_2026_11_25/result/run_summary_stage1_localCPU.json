@@ -1,0 +1,205 @@
+{
+ "stage": "1",
+ "gates": {
+  "R0": {
+   "AR2": 0,
+   "SEAS": 0,
+   "RWS": 0
+  },
+  "G1": 2.0816681711721685e-17,
+  "G2": 1.3877787807814457e-17,
+  "G3": true
+ },
+ "n_bases": 30,
+ "encodes": 13406,
+ "render_s": 13.8,
+ "wall_s": 1841.3,
+ "timing": {
+  "AR2_202611260001": {
+   "unique_images": 453,
+   "encode_s": 46.4,
+   "score_s": 11.7
+  },
+  "AR2_202611260002": {
+   "unique_images": 447,
+   "encode_s": 45.5,
+   "score_s": 11.7
+  },
+  "AR2_202611260003": {
+   "unique_images": 453,
+   "encode_s": 46.4,
+   "score_s": 11.8
+  },
+  "AR2_202611260004": {
+   "unique_images": 447,
+   "encode_s": 45.9,
+   "score_s": 11.8
+  },
+  "AR2_202611260005": {
+   "unique_images": 441,
+   "encode_s": 45.4,
+   "score_s": 11.8
+  },
+  "AR2_202611260006": {
+   "unique_images": 453,
+   "encode_s": 47.6,
+   "score_s": 11.7
+  },
+  "AR2_202611260007": {
+   "unique_images": 447,
+   "encode_s": 46.0,
+   "score_s": 11.8
+  },
+  "AR2_202611260008": {
+   "unique_images": 447,
+   "encode_s": 45.9,
+   "score_s": 11.7
+  },
+  "AR2_202611260009": {
+   "unique_images": 447,
+   "encode_s": 46.1,
+   "score_s": 11.8
+  },
+  "AR2_202611260010": {
+   "unique_images": 447,
+   "encode_s": 46.1,
+   "score_s": 11.8
+  },
+  "SEAS_202611260001": {
+   "unique_images": 447,
+   "encode_s": 50.8,
+   "score_s": 12.7
+  },
+  "SEAS_202611260002": {
+   "unique_images": 447,
+   "encode_s": 53.6,
+   "score_s": 11.6
+  },
+  "SEAS_202611260003": {
+   "unique_images": 447,
+   "encode_s": 50.8,
+   "score_s": 11.6
+  },
+  "SEAS_202611260004": {
+   "unique_images": 447,
+   "encode_s": 50.2,
+   "score_s": 11.9
+  },
+  "SEAS_202611260005": {
+   "unique_images": 441,
+   "encode_s": 50.2,
+   "score_s": 11.6
+  },
+  "SEAS_202611260006": {
+   "unique_images": 447,
+   "encode_s": 50.5,
+   "score_s": 11.5
+  },
+  "SEAS_202611260007": {
+   "unique_images": 445,
+   "encode_s": 50.3,
+   "score_s": 11.6
+  },
+  "SEAS_202611260008": {
+   "unique_images": 447,
+   "encode_s": 50.9,
+   "score_s": 12.1
+  },
+  "SEAS_202611260009": {
+   "unique_images": 447,
+   "encode_s": 53.1,
+   "score_s": 12.2
+  },
+  "SEAS_202611260010": {
+   "unique_images": 447,
+   "encode_s": 53.2,
+   "score_s": 13.1
+  },
+  "RWS_202611260001": {
+   "unique_images": 447,
+   "encode_s": 57.3,
+   "score_s": 11.6
+  },
+  "RWS_202611260002": {
+   "unique_images": 447,
+   "encode_s": 51.4,
+   "score_s": 11.7
+  },
+  "RWS_202611260003": {
+   "unique_images": 447,
+   "encode_s": 50.5,
+   "score_s": 11.5
+  },
+  "RWS_202611260004": {
+   "unique_images": 447,
+   "encode_s": 48.8,
+   "score_s": 11.9
+  },
+  "RWS_202611260005": {
+   "unique_images": 447,
+   "encode_s": 48.1,
+   "score_s": 11.7
+  },
+  "RWS_202611260006": {
+   "unique_images": 447,
+   "encode_s": 48.2,
+   "score_s": 11.5
+  },
+  "RWS_202611260007": {
+   "unique_images": 447,
+   "encode_s": 46.6,
+   "score_s": 11.5
+  },
+  "RWS_202611260008": {
+   "unique_images": 445,
+   "encode_s": 45.9,
+   "score_s": 11.5
+  },
+  "RWS_202611260009": {
+   "unique_images": 441,
+   "encode_s": 46.3,
+   "score_s": 11.8
+  },
+  "RWS_202611260010": {
+   "unique_images": 447,
+   "encode_s": 47.2,
+   "score_s": 11.7
+  }
+ },
+ "scores_manifest": {
+  "AR2_202611260001.npz": "567a4f654498bb12d82a9ae647ae54b8a761f2993a9a92f721abdab71ffd6db8",
+  "AR2_202611260002.npz": "c37bc9673bfce55627ca48ee83b48e91bab4b1e54f2d98f3ec0ec443a0a94e99",
+  "AR2_202611260003.npz": "27c29c18267f092cb73920e08ec7d0af64f476302e9aa2f8c4d2f4a0f93a4bfe",
+  "AR2_202611260004.npz": "c74eeb7f3887f452ab27b8863db01ffb68b49c5e44915ce4d10a4ec89e7c547e",
+  "AR2_202611260005.npz": "bb48439e0d41043c69e48ee87d21a61fe79459dd13879c11a287bf8ae124a21c",
+  "AR2_202611260006.npz": "d168f3e127cb7c7d3c9e07defe9f820a793d83f2b94c6c516a5fca796ecc0889",
+  "AR2_202611260007.npz": "5009ece966fae2f400cd1867cb736ced17ace052824e94f5be0bbfa6ab68829e",
+  "AR2_202611260008.npz": "0d6e2f23cb132768d46ed095391a234a34f030f26011d66c7f9a341d7306aabb",
+  "AR2_202611260009.npz": "520382a78935359df3beb4d569734eb74d7f4e1a51761f2366505064835efb62",
+  "AR2_202611260010.npz": "08c4786631f68147ca5837674e22855a105054308bb64d3734ed3b394905d3e5",
+  "RWS_202611260001.npz": "1e08d1467b60f5e83066737170330076b668b357157a641ec99fc4e5f8d04d8a",
+  "RWS_202611260002.npz": "f17bb571b62de44c7115e8a686fea615d5b6f08698ada1c9f7598d5a5bffb6f1",
+  "RWS_202611260003.npz": "5a64c84d4c456759c5cdc44f662322d9b1abf27980135f37a612863d33e14414",
+  "RWS_202611260004.npz": "f98f43d8a5c77ea44886c333253cf78c04666fa835079de8c799e60c9798846d",
+  "RWS_202611260005.npz": "ce94917c294695b603b6220f650f2cca1aa99a9725a25961447484a9ecd7eb63",
+  "RWS_202611260006.npz": "b2c7b71d9a1c8edf6398f993c6bc4e6426eed6ec39b6c57b4587a069e8a901e2",
+  "RWS_202611260007.npz": "60116d91afd2e87c7ec1665e5d69ce6c7faa45643934db6f9e5d00a8894fd1fd",
+  "RWS_202611260008.npz": "22d2183787e341c6a5fd31c9e57b15bcc7d499c663c631dd58eaa8093cc9bb37",
+  "RWS_202611260009.npz": "49063df7f968b613bee8c809e1217dc207e58de959a16f33648daedfb04f207c",
+  "RWS_202611260010.npz": "24fb4ce626a504d8bc2e2235966477a40e6988d31d1e4f84a65c6855bddcc002",
+  "SEAS_202611260001.npz": "e4bdde976c0aa59b69df1cffbf9967b1d42b81b60b693c7d406b2660a55134ef",
+  "SEAS_202611260002.npz": "52bdc99405d6f7d035cfb0d6e9be0420532e28b0a7892e2e6b8f22f63f8bfc72",
+  "SEAS_202611260003.npz": "6bd8a45e69daa12fe16b9c0611b531838ecde023a536d9887a47d13f038134c1",
+  "SEAS_202611260004.npz": "ea2f73890bf1c8b95c23cc8a516fd9827f99fc3db2188b3dced6b75f19ffba37",
+  "SEAS_202611260005.npz": "1cd1aa520451a4f2d7307ebc3a927681ba0463b5abe5e2bf3084f0c061042443",
+  "SEAS_202611260006.npz": "985a21cc10eafd81f5129255280c0f7986e177e6a4a4326039517443a535a0b2",
+  "SEAS_202611260007.npz": "4337276eacbe05378da6a798466e25b7745f0b03770bf61d94d927b4b8bd914c",
+  "SEAS_202611260008.npz": "3b393a5fb9da83f47b78cbb9507c7e93953142f16f53e11803e8a994be96bb18",
+  "SEAS_202611260009.npz": "1cefadc51a8a4eba8d148aaa073f3f9eed4696931e8b3c72e3cbda26a69dac54",
+  "SEAS_202611260010.npz": "3838221677773e85da717787f4c21cc387ad3e36c29a69153b2a56263657db5b"
+ },
+ "runner_sha256": "9a5b93960e43cfda38a53bf215533696f98641e694ec9741523e6aadde1c9063",
+ "common_sha256": "b7c39fd0dc5a596c884933a28a56a04aed5d598c2e0a1d2dd89c743cbef6f7cd",
+ "weights_sha256": "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba",
+ "torch_threads": 8
+}
