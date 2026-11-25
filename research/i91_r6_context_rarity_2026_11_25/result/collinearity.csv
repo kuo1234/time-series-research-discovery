@@ -1,0 +1,11 @@
+level,a,b,NMI,a_determines_b,b_determines_a
+pre-stitch obs (9x240),PH,PC,8.10343e-17,False,False
+pre-stitch obs (9x240),PH,WE,0.00159249,False,False
+pre-stitch obs (9x240),PC,WE,0.556568,False,False
+pre-stitch obs (9x240),PH,AP,0.506266,False,False
+pre-stitch obs (9x240),PH,VS,-7.59831e-17,False,False
+pre-stitch obs (9x240),AP,VS,-7.59831e-17,False,False
+pre-stitch obs (9x240),"(PC,PH)",WE,0.42353,True,False
+pre-stitch obs (9x240),"(PH,VS)",AP,0.818207,True,False
+post-stitch t (720),series-edge band (60-pt),CV,1,True,True
+post-stitch t (720),CV=1,window-edge cols only,,True,False

@@ -1,0 +1,17 @@
+group,e_exceed_FITq99,e_ci_lo,e_ci_hi,q99_HO_pooled,q50_HO_pooled,n_values_HO
+m=1 (stitched),0.0571181,0.0279514,0.0956684,0.139587,0.0917315,5760
+m=2 (stitched),0.0164931,0.00173611,0.0413194,0.132462,0.0922813,5760
+m=3 (stitched),0.00520833,0,0.015625,0.125234,0.0921377,5760
+m=4 (stitched),0.00300926,0,0.00902778,0.122122,0.0902845,17280
+interior k=1 subset mean,0.016522,0.00791377,0.0289218,0.132367,0.0902924,69120
+interior k=2 subset mean,0.00659722,0.00116705,0.016244,0.126217,0.0902408,103680
+interior k=3 subset mean,0.00381944,4.34028e-05,0.0111256,0.123635,0.090283,69120
+interior k=4 subset mean,0.00300926,0,0.00902778,0.122122,0.0902845,17280
+"interior k=1, window-edge cols j<60 or j>=180",0.0197338,0.00969256,0.0331019,0.1338,0.0903396,34560
+"interior k=1, window-center cols 60<=j<180",0.0133102,0.005034,0.0256959,0.130618,0.09023,34560
+"series edge m=1 (single view, j<60 or j>=180)",0.0571181,0.0279514,0.0956684,0.139587,0.0917315,5760
+RATIO e(m=1)/e(m=4),18.9808,7.99459,25.0457,,,
+RATIO e(k=1)/e(k=4) interior,5.49038,2.64363,7.0268,,,
+RATIO (c) series-edge / interior matched window-edge cols,2.89443,2.14391,4.15041,,,
+RATIO (b) interior window-edge cols / window-center cols,1.48261,1.02096,2.82278,,,
+RATIO e(m=1) / e(interior k=1 all cols),3.45709,2.50421,5.17006,,,
