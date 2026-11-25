@@ -21,6 +21,7 @@ WEIGHTS_SHA = "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba"
 OVL = 3
 BS = 32
 NTHREADS = 8
+DEVICE = os.environ.get("R3_DEVICE", "cpu")   # Amendment A1: "cuda" on kuo for Stage 2; tokens are moved to CPU for scoring
 
 
 def sha(p: Path) -> str:
@@ -77,6 +78,7 @@ def setup():
     vision_cfg = {"output_tokens": True, "width": 896, "image_size": 240, "layers": 12, "patch_size": 16}
     model, _, _ = open_clip.create_model_and_transforms("ViT-B-16-plus-240", pretrained=str(WEIGHTS), vision_cfg=vision_cfg)
     model.eval()
+    model.to(DEVICE)
     return torch, mu, multi_scale_aggregation, patch_scale(image_size=(240, 240)), model
 
 
@@ -158,7 +160,7 @@ def encode(torch, model, imgs_u8):
     with torch.inference_mode():
         for i in range(0, len(imgs_u8), BS):
             x = torch.from_numpy(np.ascontiguousarray(imgs_u8[i:i + BS])).float().div_(255.0).unsqueeze(1).expand(-1, 3, -1, -1)
-            out.append(model.encode_image(x)[1])
+            out.append(model.encode_image(x.to(DEVICE))[1].float().cpu())
     return torch.cat(out)
 
 
@@ -258,7 +260,7 @@ def main():
     summ = {"stage": STAGE, "gates": g, "n_bases": len(bases), "encodes": n_enc, "render_s": round(t_render, 1),
             "wall_s": round(time.time() - t0, 1), "timing": timing, "scores_manifest": man,
             "runner_sha256": sha(Path(__file__)), "common_sha256": sha(HERE / "r3_common.py"), "weights_sha256": WEIGHTS_SHA,
-            "torch_threads": NTHREADS}
+            "torch_threads": NTHREADS, "device": DEVICE}
     (OUT / "run_summary.json").write_text(json.dumps(summ, indent=1))
     print("R3_RUN_DONE", STAGE, n_enc, round(time.time() - t0, 1), flush=True)
 

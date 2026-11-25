@@ -177,6 +177,11 @@ def conditions(gen: str, seed: int, stage: int) -> tuple[dict, dict]:
         for r in RATIOS:
             C[f"S_r{r}|OWN"] = (S[r], "OWN", None)
         C["BANK_OWN"] = (bank, "OWN", None)
+        for wt in WTYPES:                      # Amendment A1: same-platform OWN references for Stage 2
+            C[f"W_{wt}|OWN"] = (W[wt], "OWN", None)
+            for r in RATIOS:
+                for d in DISTS:
+                    C[f"WS_{wt}_r{r}_{d}|OWN"] = (WS[(wt, r, d)], "OWN", None)
         for D in ("D1", "D2"):
             C[f"BANK_{D}"] = (bank, D, None)
             for r in RATIOS:

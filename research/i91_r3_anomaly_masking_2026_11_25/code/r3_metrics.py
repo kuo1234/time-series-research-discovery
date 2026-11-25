@@ -140,6 +140,12 @@ def stage1():
         print("REF ", x)
 
 
+def own(S1, S2, key, arm):
+    """Amendment A1: prefer the same-platform OWN reference rendered in the Stage 2 run."""
+    k2 = f"{key}|OWN#{arm}"
+    return S2[k2] if k2 in S2.files else S1[f"{key}#{arm}"]
+
+
 def stage2():
     s1, s2 = ROOT / "stage1", ROOT / "stage2"
     lab1 = json.loads((s1 / "labels_stage1.json").read_text())
@@ -156,12 +162,13 @@ def stage2():
                     for d in rc.DISTS:
                         neg = neg_mask(span, meta["t_s"][d])
                         for r in rc.RATIOS:
-                            ws_own, ws_d = S1[f"WS_{wt}_r{r}_{d}#{arm}"], S2[f"WS_{wt}_r{r}_{d}|{D}#{arm}"]
+                            ws_own, ws_d = own(S1, S2, f"WS_{wt}_r{r}_{d}", arm), S2[f"WS_{wt}_r{r}_{d}|{D}#{arm}"]
+                            w_own = own(S1, S2, f"W_{wt}", arm)
                             rows.append({"gen": g, "seed": s, "D": D, "arm": arm, "wtype": wt, "d": d, "r": r,
-                                         "ER_W_OWN": er(S1[f"W_{wt}#{arm}"], span, neg), "ER_W_D": er(S2[f"W_{wt}|{D}#{arm}"], span, neg),
+                                         "ER_W_OWN": er(w_own, span, neg), "ER_W_D": er(S2[f"W_{wt}|{D}#{arm}"], span, neg),
                                          "ER_WS_OWN": er(ws_own, span, neg), "ER_WS_D": er(ws_d, span, neg),
                                          "AP_WS_OWN": ap(ws_own, span, neg), "AP_WS_D": ap(ws_d, span, neg),
-                                         "AP_W_OWN": ap(S1[f"W_{wt}#{arm}"], span, neg), "AP_W_D": ap(S2[f"W_{wt}|{D}#{arm}"], span, neg)})
+                                         "AP_W_OWN": ap(w_own, span, neg), "AP_W_D": ap(S2[f"W_{wt}|{D}#{arm}"], span, neg)})
                 # strong-event guard (S-only, FAR position; weak band excluded for comparability)
                 sspan = (tsf - 2, tsf + 2)
                 negs = np.ones(rc.T, bool)
