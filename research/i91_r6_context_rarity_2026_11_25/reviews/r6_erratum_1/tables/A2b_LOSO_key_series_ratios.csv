@@ -1,0 +1,31 @@
+subset,metric,ratio,num_point,den_point,point_ratio,finite_ci_lo,finite_ci_hi,n_draws,n_valid_positive,"n_valid_zero_ratio(num=0,den>0)",n_0_over_0,n_positive_over_0,n_undefined_empty_subset
+ALL,e,e(m=1)/e(m=4),0.0429078,0,inf,nan,nan,2000,0,0,0,2000,0
+ALL,w,e(m=1)/e(m=4),0.124113,0.0293735,4.22535,2.64755,6.94422,2000,2000,0,0,0,0
+ALL,e,e(k=1)/e(k=4) interior,0.0114805,0,inf,nan,nan,2000,0,0,0,2000,0
+ALL,w,e(k=1)/e(k=4) interior,0.0852246,0.0293735,2.90141,2.26654,3.97067,2000,2000,0,0,0,0
+ALL,e,(c) series-edge / interior matched window-edge cols,0.0429078,0.0148345,2.89243,1.96658,4.55951,2000,2000,0,0,0,0
+ALL,w,(c) series-edge / interior matched window-edge cols,0.124113,0.0821513,1.51079,1.12536,1.96571,2000,2000,0,0,0,0
+ALL,e,(b) interior window-edge cols / window-center cols,0.0148345,0.00812648,1.82545,1.05449,3.20006,2000,2000,0,0,0,0
+ALL,w,(b) interior window-edge cols / window-center cols,0.0821513,0.0882979,0.930388,0.772218,1.13587,2000,2000,0,0,0,0
+ALL,e,e(m=1) / e(interior k=1 all cols),0.0429078,0.0114805,3.73745,2.37675,5.71882,2000,2000,0,0,0,0
+ALL,w,e(m=1) / e(interior k=1 all cols),0.124113,0.0852246,1.45631,1.02825,1.9952,2000,2000,0,0,0,0
+only regime_switch_oscillator,e,e(m=1)/e(m=4),0.0994444,0,inf,nan,nan,2000,0,0,0,2000,0
+only regime_switch_oscillator,w,e(m=1)/e(m=4),0.211667,0.00444444,47.625,16.3326,174,2000,1751,0,0,249,0
+only regime_switch_oscillator,e,e(k=1)/e(k=4) interior,0.0284259,0,inf,nan,nan,2000,0,0,0,2000,0
+only regime_switch_oscillator,w,e(k=1)/e(k=4) interior,0.079537,0.00444444,17.8958,7.88351,58.3906,2000,1751,0,0,249,0
+only regime_switch_oscillator,e,(c) series-edge / interior matched window-edge cols,0.0994444,0.0412963,2.40807,1.99039,2.89114,2000,2000,0,0,0,0
+only regime_switch_oscillator,w,(c) series-edge / interior matched window-edge cols,0.211667,0.100926,2.09725,1.6219,2.67688,2000,2000,0,0,0,0
+only regime_switch_oscillator,e,(b) interior window-edge cols / window-center cols,0.0412963,0.0155556,2.65476,1.57827,5.66242,2000,2000,0,0,0,0
+only regime_switch_oscillator,w,(b) interior window-edge cols / window-center cols,0.100926,0.0581481,1.73567,1.37447,2.40943,2000,2000,0,0,0,0
+only regime_switch_oscillator,e,e(m=1) / e(interior k=1 all cols),0.0994444,0.0284259,3.49837,2.65492,4.45189,2000,2000,0,0,0,0
+only regime_switch_oscillator,w,e(m=1) / e(interior k=1 all cols),0.211667,0.079537,2.66123,1.98979,3.53314,2000,2000,0,0,0,0
+drop regime_switch_oscillator,e,e(m=1)/e(m=4),0.0164063,0,inf,nan,nan,2000,0,0,86,1914,0
+drop regime_switch_oscillator,w,e(m=1)/e(m=4),0.0830729,0.041059,2.02326,1.20653,3.33449,2000,2000,0,0,0,0
+drop regime_switch_oscillator,e,e(k=1)/e(k=4) interior,0.00353733,0,inf,nan,nan,2000,0,0,1,1999,0
+drop regime_switch_oscillator,w,e(k=1)/e(k=4) interior,0.0878906,0.041059,2.14059,1.70818,2.80477,2000,2000,0,0,0,0
+drop regime_switch_oscillator,e,(c) series-edge / interior matched window-edge cols,0.0164063,0.00243056,6.75,0,77.3727,2000,1898,86,0,16,0
+drop regime_switch_oscillator,w,(c) series-edge / interior matched window-edge cols,0.0830729,0.0733507,1.13254,0.691879,1.77202,2000,2000,0,0,0,0
+drop regime_switch_oscillator,e,(b) interior window-edge cols / window-center cols,0.00243056,0.0046441,0.523364,0.0564716,1.37612,2000,1977,15,1,7,0
+drop regime_switch_oscillator,w,(b) interior window-edge cols / window-center cols,0.0733507,0.102431,0.716102,0.588586,0.871154,2000,2000,0,0,0,0
+drop regime_switch_oscillator,e,e(m=1) / e(interior k=1 all cols),0.0164063,0.00353733,4.63804,0,23.2034,2000,1913,86,0,1,0
+drop regime_switch_oscillator,w,e(m=1) / e(interior k=1 all cols),0.0830729,0.0878906,0.945185,0.564089,1.49159,2000,2000,0,0,0,0

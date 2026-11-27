@@ -1,0 +1,5 @@
+scale,Het_PH,Het_AP,diff_point(PH-AP),diff_ci_lo,diff_ci_hi,frac_draws_diff>0,n_valid_draws,orig_B4_cond1(PH Het CI lo > AP Het point),paired_diff_CI_excludes_0,note
+P,0.87535,0.262947,0.612404,0.463139,0.779471,1,2000,True,True,post-hoc paired sensitivity on identical draws; not a new gate
+M,0.276719,0.103323,0.173396,0.0955947,0.254738,1,2000,True,True,post-hoc paired sensitivity on identical draws; not a new gate
+L,0.0919441,0.0471279,0.0448162,0.0176218,0.0873454,0.9975,2000,True,True,post-hoc paired sensitivity on identical draws; not a new gate
+LMP,0.314481,0.10972,0.204761,0.147439,0.268529,1,2000,True,True,post-hoc paired sensitivity on identical draws; not a new gate
