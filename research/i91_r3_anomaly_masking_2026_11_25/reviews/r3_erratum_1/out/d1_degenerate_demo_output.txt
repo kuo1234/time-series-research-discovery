@@ -1,0 +1,16 @@
+all zeros (detrend range exactly 0)                  OWN finite=True n_nan=0 n_inf=0 min=0
+    D1 divisor q99.5-q0.5 = 0
+all zeros (detrend range exactly 0)                  D1  finite=False n_nan=5040 n_inf=0 min=nan
+all zeros (detrend range exactly 0)                  D2  finite=True n_nan=0 n_inf=0 min=0
+constant 1.0 (detrend range ~1e-16 float noise)      OWN finite=True n_nan=0 n_inf=0 min=0
+    D1 divisor q99.5-q0.5 = 1.11e-15
+constant 1.0 (detrend range ~1e-16 float noise)      D1  finite=True n_nan=0 n_inf=0 min=0.1
+constant 1.0 (detrend range ~1e-16 float noise)      D2  finite=True n_nan=0 n_inf=0 min=0
+pure linear ramp (detrend range ~1e-16 float noise)  OWN finite=True n_nan=0 n_inf=0 min=0
+    D1 divisor q99.5-q0.5 = 1.67e-16
+pure linear ramp (detrend range ~1e-16 float noise)  D1  finite=True n_nan=0 n_inf=0 min=0.1
+pure linear ramp (detrend range ~1e-16 float noise)  D2  finite=True n_nan=0 n_inf=0 min=0
+ordinary white noise                                 OWN finite=True n_nan=0 n_inf=0 min=0
+    D1 divisor q99.5-q0.5 = 5.32
+ordinary white noise                                 D1  finite=True n_nan=0 n_inf=0 min=-0.0537
+ordinary white noise                                 D2  finite=True n_nan=0 n_inf=0 min=0

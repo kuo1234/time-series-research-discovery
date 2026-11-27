@@ -1,0 +1,32 @@
+{
+ "stage": "smoke",
+ "gates": {
+  "R0": {
+   "AR2": 0,
+   "SEAS": 0,
+   "RWS": 0
+  },
+  "G1": 2.7755575615628914e-17,
+  "G2": 2.7755575615628914e-17,
+  "G3": true
+ },
+ "n_bases": 1,
+ "encodes": 447,
+ "render_s": 4.6,
+ "wall_s": 30.8,
+ "timing": {
+  "AR2_202611269001": {
+   "unique_images": 447,
+   "encode_s": 4.4,
+   "score_s": 15.2
+  }
+ },
+ "scores_manifest": {
+  "AR2_202611269001.npz": "ebd30f81446ac0851ea8516869bee5373674fbd93fcb1b37cfe6bc0279b71cd5"
+ },
+ "runner_sha256": "71e5feb984dd42c8c0f07ac4281d8bfe2fe3306d7124bd3b4feb7bafd6278dbc",
+ "common_sha256": "211d291b60ac3ab312eda7d5800078775426ead0b08350781d2806ebe926b734",
+ "weights_sha256": "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba",
+ "torch_threads": 8,
+ "device": "cuda"
+}

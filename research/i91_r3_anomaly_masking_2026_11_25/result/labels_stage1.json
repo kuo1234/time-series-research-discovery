@@ -1,0 +1,103 @@
+{
+ "self": "MASKING_PRESENT_SELF",
+ "ref": "MASKING_PRESENT_REF",
+ "attribution": {
+  "SPIKE4_FAR": "NORM_ATTRIBUTED",
+  "REV16_FAR": "NORM_ATTRIBUTED"
+ },
+ "decision_cells": {
+  "self": [
+   {
+    "wtype": "SPIKE4",
+    "d": "NEAR",
+    "floor": false,
+    "masking": false,
+    "norm_attributed": false,
+    "OEWK_dER": -0.02214912280701754,
+    "OEWK_hi9875": -0.01442434210526314,
+    "M0_dER": -0.007480506822612095,
+    "OEWK_dER_r1": -0.0005360623781676381,
+    "OEWK_rec": 0.021442495126705652,
+    "OEWK_rec_lo95": 0.014936038011695917
+   },
+   {
+    "wtype": "SPIKE4",
+    "d": "FAR",
+    "floor": false,
+    "masking": true,
+    "norm_attributed": true,
+    "OEWK_dER": -0.10752923976608185,
+    "OEWK_hi9875": -0.07702211257309939,
+    "M0_dER": -0.10043859649122806,
+    "OEWK_dER_r1": -0.0038011695906432718,
+    "OEWK_rec": 0.10604288499025341,
+    "OEWK_rec_lo95": 0.08289290935672516
+   },
+   {
+    "wtype": "REV16",
+    "d": "NEAR",
+    "floor": false,
+    "masking": false,
+    "norm_attributed": false,
+    "OEWK_dER": 0.08389872173058013,
+    "OEWK_hi9875": 0.17731379056047206,
+    "M0_dER": 0.13694690265486728,
+    "OEWK_dER_r1": 0.05921828908554572,
+    "OEWK_rec": -0.0640117994100295,
+    "OEWK_rec_lo95": -0.1246116027531957
+   },
+   {
+    "wtype": "REV16",
+    "d": "FAR",
+    "floor": false,
+    "masking": true,
+    "norm_attributed": true,
+    "OEWK_dER": -0.24609144542772862,
+    "OEWK_hi9875": -0.16001905113077658,
+    "M0_dER": -0.20231071779744347,
+    "OEWK_dER_r1": -0.07534414945919371,
+    "OEWK_rec": 0.22205014749262536,
+    "OEWK_rec_lo95": 0.14862094395280237
+   }
+  ],
+  "ref": [
+   {
+    "wtype": "SPIKE4",
+    "d": "NEAR",
+    "floor": false,
+    "masking": true,
+    "REF_dER": -0.1536549707602339,
+    "REF_hi9875": -0.021126797027290197,
+    "REF_dER_r1": -0.05594541910331385
+   },
+   {
+    "wtype": "SPIKE4",
+    "d": "FAR",
+    "floor": false,
+    "masking": false,
+    "REF_dER": -0.0756578947368421,
+    "REF_hi9875": 0.01611324317738805,
+    "REF_dER_r1": -0.0013888888888888896
+   },
+   {
+    "wtype": "REV16",
+    "d": "NEAR",
+    "floor": false,
+    "masking": false,
+    "REF_dER": -0.1269174041297935,
+    "REF_hi9875": 0.04252550393313718,
+    "REF_dER_r1": -0.0817109144542773
+   },
+   {
+    "wtype": "REV16",
+    "d": "FAR",
+    "floor": false,
+    "masking": false,
+    "REF_dER": -0.10688298918387412,
+    "REF_hi9875": 0.026206674041297978,
+    "REF_dER_r1": -0.1116273352999017
+   }
+  ]
+ },
+ "stage2_trigger": true
+}
