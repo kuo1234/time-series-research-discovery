@@ -1,0 +1,57 @@
+{
+  "renderer": {
+    "R0": {
+      "0": 0,
+      "7": 0,
+      "14": 0
+    },
+    "G1": 1.3877787807814457e-17,
+    "G2": 2.0816681711721685e-17,
+    "ORIG_vs_FIXED_max_abs_diff": 0.03448715305406024,
+    "ORIG_vs_FIXED_spearman": 0.8572411903501271,
+    "G3": true,
+    "ok": true
+  },
+  "memory": {
+    "M0_max_abs_diff_vs_numpy": 8.940696716308594e-08,
+    "OEWK_max_abs_diff_vs_numpy": 1.1920928955078125e-07,
+    "overlap_copy_excluded_min_dist(expect>0.1)": 0.13591590523719788,
+    "disjoint_copy_included_min_dist(expect~0)": -1.7881393432617188e-07,
+    "exclusion_iff_disjoint": true,
+    "ref_sets_are_window_disjoint": true
+  },
+  "projection": {
+    "ok": true,
+    "cases": {
+      "130": {
+        "len": 1440,
+        "argmax": 130,
+        "n_nonzero": 1,
+        "max": 1.0
+      },
+      "721": {
+        "len": 1440,
+        "argmax": 721,
+        "n_nonzero": 1,
+        "max": 1.0
+      },
+      "1000": {
+        "len": 1440,
+        "argmax": 1000,
+        "n_nonzero": 1,
+        "max": 1.0
+      },
+      "1439": {
+        "len": 1440,
+        "argmax": 1439,
+        "n_nonzero": 1,
+        "max": 1.0
+      }
+    }
+  },
+  "versions": {
+    "torch": "2.13.0+cu130",
+    "open_clip": "3.2.0",
+    "device": "cuda"
+  }
+}

@@ -9,13 +9,13 @@ import numpy as np, pandas as pd
 import i94_eval as ev
 
 FARS = (0.01, 0.02, 0.05)
-EMPTY = ev.make_labels(1440, [])
 
 
-def eval_all(S, M, SPEC=None, conds_filter=None, fars=FARS, with_vus=True, calibs=("pooled_other_bases_normal", "pure_normal")):
+def eval_all(S, M, SPEC=None, conds_filter=None, fars=FARS, with_vus=True, calibs=("pooled_other_bases_normal", "pure_normal"), methods=None):
     SPEC = SPEC or {}
     bases = sorted(S)
-    methods = sorted({m for b in bases for m in S[b]})
+    if methods is None:
+        methods = sorted({m for b in bases for m in S[b]})
     rows = []
     for meth in methods:
         sp = SPEC.get(meth, {})
@@ -25,28 +25,47 @@ def eval_all(S, M, SPEC=None, conds_filter=None, fars=FARS, with_vus=True, calib
         for b in bases:
             if meth not in S[b]:
                 continue
-            oth = [x for o in bases if o != b for x in (n0[o], n1[o]) if x is not None]
+            oth = [(score, M[o][name]["labels"]) for o in bases if o != b
+                   for name, score in (("N0", n0[o]), ("N1", n1[o])) if score is not None]
+            pools = {}
+            if "pooled_other_bases_normal" in calibs and oth:
+                pools["pooled_other_bases_normal"] = oth
+            if "pure_normal" in calibs:
+                for name, score in (("N0", n0[b]), ("N1", n1[b])):
+                    if score is not None:
+                        pools[name] = [(score, M[b][name]["labels"])]
+            cutoffs = {}
+            for name, pool in pools.items():
+                scores, labels = zip(*pool)
+                source = "pure_normal" if name in ("N0", "N1") else name
+                ev.check_calibration(scores, labels, source)
+                cutoffs[name] = {f: ev.calibrate_threshold(scores, f)["tau"] for f in fars}
             for cond, v in S[b][meth].items():
                 if conds_filter and not conds_filter(cond):
                     continue
                 lab, meta = M[b][cond]["labels"], M[b][cond]["meta"]
                 parts = cond.split("|")
                 ctype = parts[0] if parts[0] in ("W", "S", "WS") else (cond if cond in ("N0", "N1") else "BEN")
-                pure = n0[b] if cond == "N1" else n1[b]
+                pure_name = "N0" if cond == "N1" else "N1"
                 variants = []
-                if "pooled_other_bases_normal" in calibs and oth:
-                    variants.append(("pooled_other_bases_normal", oth))
-                if "pure_normal" in calibs and pure is not None:
-                    variants.append(("pure_normal", [pure]))
+                if "pooled_other_bases_normal" in cutoffs:
+                    variants.append(("pooled_other_bases_normal", "pooled_other_bases_normal"))
+                if pure_name in cutoffs:
+                    variants.append(("pure_normal", pure_name))
                 first = True
-                for src, calib in variants:
-                    r = ev.evaluate(v, lab, calib, calib_source=src, calib_labels=[EMPTY] * len(calib), far=fars, tol=8, compute_vus=(first and with_vus))
+                for src, pool_key in variants:
+                    thresholds = cutoffs[pool_key]
+                    pool_scores = [score for score, _ in pools[pool_key]]
+                    ev.check_calibration(pool_scores, None, src, v)
+                    r = ev.evaluate(v, lab, thresholds=thresholds, tol=8, compute_vus=(first and with_vus))
+                    r["calib_source"] = src
+                    r["calib_n_points"] = sum(score.size for score in pool_scores)
                     if first:
                         vus = r.get("vus_pr_all", np.nan)
                     first = False
                     r["vus_pr_all"] = vus
                     r.update({"base": b, "gen": meta["gen"], "ph": meta["ph"], "method": meth, "cond": cond, "ctype": ctype, "weak": meta.get("weak"),
-                              "strong": meta.get("strong"), "pos": meta.get("pos"), "calib": src, "kappa": meta.get("kappa"),
+                              "strong": meta.get("strong"), "pos": meta.get("pos"), "calib": src, "calib_method": cm_, "pair_method": pm_, "kappa": meta.get("kappa"),
                               **{k: meta.get(k) for k in ("n_views_weak_full", "n_views_both_any", "oewk_ref_strong_share", "m0_strong_share")}})
                     if ctype == "WS":
                         w = S[b].get(pm_, {}).get(f"W|{parts[1]}")
@@ -57,7 +76,8 @@ def eval_all(S, M, SPEC=None, conds_filter=None, fars=FARS, with_vus=True, calib
                         so = S[b].get(pm_, {}).get(f"S|{parts[2]}|{parts[3]}")
                         wsp = [e for e in lab["events"] if e["cls"] == "weak"][0]
                         if so is not None:
-                            rs = ev.evaluate(so, M[b][f"S|{parts[2]}|{parts[3]}"]["labels"], calib, calib_source=src, calib_labels=[EMPTY] * len(calib), far=fars, tol=8,
+                            ev.check_calibration(pool_scores, None, src, so)
+                            rs = ev.evaluate(so, M[b][f"S|{parts[2]}|{parts[3]}"]["labels"], thresholds=thresholds, tol=8,
                                              compute_vus=False, mask_spans=[(wsp["start"], wsp["end"])])
                             r["ap_strong_masked_S_paired"], r["ap_strong_halo_S_paired"], r["ap_strong_local_S_paired"] = rs["ap_strong_masked"], rs["ap_strong_halo"], rs["ap_strong_local"]
                             for f in fars:

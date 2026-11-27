@@ -67,6 +67,12 @@ def select_trusted(x, rho=2.0, iters=2, forced=None):
     T = len(x)
     st = starts(T)
     n = len(st)
+    if not n or (forced is None and iters < 1):
+        raise ValueError("trusted selection requires a complete window and a positive iteration count")
+    if forced is not None:
+        forced = np.asarray(forced, bool)
+        if forced.shape != (n,):
+            raise ValueError("forced trust requires one flag per view")
     t_idx = np.arange(T, dtype=float)
     line = x - detrend(x)
     scale = float(np.max(np.abs(x))) + 1e-300
@@ -77,7 +83,7 @@ def select_trusted(x, rho=2.0, iters=2, forced=None):
         r = np.array([np.ptp(y[s:s + WIN]) for s in st])
         m = float(np.median(r))
         if forced is not None:
-            trust = np.asarray(forced, bool)
+            trust = forced
             if trust.sum() < 3:
                 trust = np.ones(n, bool); fallback = True
         elif m <= EPS * scale:
@@ -88,7 +94,7 @@ def select_trusted(x, rho=2.0, iters=2, forced=None):
         for s, tk in zip(st, trust):
             if tk:
                 mask[s:s + WIN] = True
-        if mask.sum() >= 3 * WIN // 2 and forced is None or forced is not None:
+        if forced is not None or mask.sum() >= 3 * WIN // 2:
             co = np.polyfit(t_idx[mask], x[mask], 1)
             line = np.polyval(co, t_idx)
     y = x - line
@@ -223,6 +229,20 @@ class RCTRScorer(pl.ViT4TSScorer):
          M0g / OEWKg       : memory (median) / kNN references restricted to trusted windows (query windows are still all scored);
                              OEWK falls back to ungated references when <KNN trusted windows are window-disjoint.
          REF               : median memory of `bankP` (few-shot)"""
+
+    def score_images(self, imgs, bank_imgs=None, which=("M0", "OEWK"), *, trust=None):
+        import time
+
+        P = self.encode(imgs)
+        bankP = self.encode(bank_imgs) if bank_imgs is not None else None
+        start = time.monotonic()
+        out = self.score_P(P, trust, bankP, which)
+        length = WIN + STEP * (len(imgs) - 1)
+        for v in out.values():
+            assert v.shape == (length,), v.shape
+        self.stats["t_score"] += time.monotonic() - start
+        self.stats["n_series"] += 1
+        return out
 
     def score_P(self, P, trust=None, bankP=None, which=("M0", "OEWK")):
         pr = self._prims()

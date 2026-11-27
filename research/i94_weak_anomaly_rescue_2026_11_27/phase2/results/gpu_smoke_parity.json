@@ -1,0 +1,10 @@
+{
+  "rows": 224,
+  "score_max_abs": 1.7359367047303786e-07,
+  "metric_max_abs": {
+    "ap_weak_local": 0.0,
+    "ap_weak_halo": 0.0,
+    "ap_strong_masked": 1.7190625568264117e-05,
+    "ap_all": 1.034871699090445e-05
+  }
+}
