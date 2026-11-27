@@ -1,0 +1,20 @@
+{
+  "official_pt": {
+    "path": "/Users/kuo/.claude-science/orgs/baed755c-e699-4352-9ba2-d57c7a8dd2a3/artifacts/proj_d822960d4a7a/50a75b50-ab82-47ad-9740-b168de90cc28/v0a08f1ce_vit_b_16_plus_240-laion400m_e31-8fb26589.pt",
+    "bytes": 833559975,
+    "sha256": "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba"
+  },
+  "pinned_safetensors": {
+    "path": "/tmp/trackb_hf_cache/models--timm--vit_base_patch16_plus_clip_240.laion400m_e31/snapshots/6dbe024bee4f13f90ad3676d92957e68868a616d/open_clip_model.safetensors",
+    "bytes": 833543412,
+    "sha256": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840"
+  },
+  "pt_key_count": 302,
+  "safetensors_key_count": 302,
+  "exact_shape_dtype_value_comparisons": 302,
+  "scalar_values_compared": 208377345,
+  "mismatch_count": 0,
+  "max_abs_difference": 0.0,
+  "mismatches": [],
+  "result": "PASS"
+}

@@ -1,0 +1,72 @@
+{
+  "checkpoint": {
+    "bytes": 833543412,
+    "path": "/private/tmp/trackb_hf_cache/blobs/27/273c2db93e5da6409d215f510e32d2be45658b71f21c0c12b3e7e09152290106",
+    "repo": "timm/vit_base_patch16_plus_clip_240.laion400m_e31",
+    "revision": "6dbe024bee4f13f90ad3676d92957e68868a616d",
+    "sha256": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840"
+  },
+  "event_labels_loaded": false,
+  "mode": "encode",
+  "model_config": {
+    "image_size": [
+      240,
+      240
+    ],
+    "model_name": "ViT-B-16-plus-240",
+    "pretrained": "laion400m_e31",
+    "vision_cfg": {
+      "image_size": 240,
+      "layers": 12,
+      "output_tokens": true,
+      "patch_size": 16,
+      "width": 896
+    },
+    "visual_image_size": [
+      240,
+      240
+    ],
+    "visual_patch_size": [
+      16,
+      16
+    ],
+    "visual_transformer_layers": 12,
+    "visual_width": null
+  },
+  "quality_metrics_computed": false,
+  "raw_score_array_root": "raw_scores/",
+  "raw_series_count": 366,
+  "runner_sha256": "0955f428c96ff4175cfdc5eb9f66a0b41a8352ffac4efa1c41ccb8600a10a7da",
+  "runtime_seconds": 1604.6532828749623,
+  "schema": "round5-encode-manifest-v1",
+  "seed_manifest_sha256": "e5bf62c789613f58404e8f9e13fdc9a95f11ca0773fcf5686846cc1a5d694cf0",
+  "series_manifest_sha256": "f331c42ea26ef7a8221c74ff83a21674cb900d27dbc48161e574e0eced11f085",
+  "source_commit": "0be0fc57112debc488b646202884547465d4a0fa",
+  "source_hashes": {
+    "models/clip_vision.py": "4bdedd3cc63b21b0c2f8735e7f46e8170a43a3fa9b2e3a23be11d890ea21313f",
+    "models/model_utils.py": "1a71411ce0a9ccfe67fb758161ed6060d4544cb5c62dc892134d80af1f25efc3",
+    "preprocessing/draw_image.py": "7838a40d69a7a5ff5efde70d73f58f8315d0f1798ea105ddc1a474d2d0221432",
+    "preprocessing/preprocess.py": "ea28f2da6a2722de4b4f5841ad959c719177f1b6dba5f9dc5aa80cc66085c6b3"
+  },
+  "status": "PASS",
+  "support_bank": {
+    "base_seeds": [
+      202612051001,
+      202612051002,
+      202612051003,
+      202612051004,
+      202612051005,
+      202612051006,
+      202612051007,
+      202612051008,
+      202612051009,
+      202612051010,
+      202612051011,
+      202612051012
+    ],
+    "fit_or_query_series_excluded": true,
+    "series_count": 12,
+    "window_count": 108
+  },
+  "timestamp_manifest_sha256": "2b371712597cb392d879695e8560c4a2745e08e38e1f2b375e372635532f8a94"
+}

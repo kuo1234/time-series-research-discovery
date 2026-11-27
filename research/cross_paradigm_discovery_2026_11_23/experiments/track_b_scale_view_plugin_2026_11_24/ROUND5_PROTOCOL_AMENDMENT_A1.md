@@ -1,0 +1,12 @@
+# Round 5 protocol amendment A1 — pre-score clarifications
+
+**Amendment status:** sealed before Phase 0 and before any Round 5 quality metric.
+**Base protocol:** [ROUND5_PROTOCOL.md](ROUND5_PROTOCOL.md), committed at `205c3bc`.
+**Reason:** make the source-gate boundary, random-support null, and result precedence fully deterministic.
+
+1. **Source-gate interpretation.** Track A's lack of a clean real source blocks real-source confirmation, not the synthetic mechanism falsification authorized by Issue #89 Round 5. Any synthetic pass remains non-confirmatory for real data.
+2. **Baseline increment.** In addition to the original raw LMP and calibrated P-only arms, the candidate must exceed the calibrated-LMP factorial base (S_{00}=LMP_{CAL}) by at least `+0.02` primary local-detail macro AP with a paired 95% CI lower bound above zero. This separates a plug-in increment from the normal-only calibration transform itself.
+3. **Random-view donor strata.** For each test series/condition, derange peer-support values only among timestamps with the exact same ordered view signature: `(coverage_count, [(phase_slot, local_patch_phase), ...])`, ordered by view ID. Use the fixed random-view seed namespace; include all timestamps in each stratum before labels are created or loaded. This preserves view count, phase slots, local patch phases, and the overall event prevalence under permutation while breaking same-timestamp support. If a stratum has fewer than two timestamps, leave it missing and report its count; never fill missing donors with zero.
+4. **Decision precedence.** First return `INCONCLUSIVE` for any Phase 0 failure or fixture alias. Next, when no constituent arm explains a positive gain but a basic reducer matches the candidate within the frozen `0.01` AP margin, return `SIMPLE_REDUCER_SUBSUMED`. If (S_{10}) improves over (S_{00}) but the candidate adds no positive paired increment over (S_{10}), return `SCALE_ONLY_EXPLAINS_GAIN`; analogously for (S_{01}) return `VIEW_ONLY_EXPLAINS_GAIN`. Otherwise, if any frozen baseline/interaction/random-support/noninferiority gate fails, return `SCALE_VIEW_PLUGIN_SCOPED_NO_GO`. Return `SCALE_VIEW_PLUGIN_MECHANISM_PASS` only if every preregistered gate in the base protocol and this amendment passes.
+
+No quality metric has been computed at the time of this amendment. The original protocol remains unchanged; implementation and score evaluation must follow both documents.

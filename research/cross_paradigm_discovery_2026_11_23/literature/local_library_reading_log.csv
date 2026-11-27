@@ -1,0 +1,24 @@
+relative_path,reading_status,reading_depth,review_source
+小样本顶会顶刊论文100篇/A broader study of cross-domain few-shot learning.pdf,INSPECTED_FIRST_PAGE_ONLY,"First page: title, abstract, and visible setup text",hypotheses/few_shot_support_query.md
+小样本顶会顶刊论文100篇/Anomaly detection-inspired few-shot medical image segmentation through self-supervision with supervoxels.pdf,INSPECTED_FIRST_PAGE_ONLY,"First page: title, abstract, and visible setup text",hypotheses/few_shot_support_query.md
+小样本顶会顶刊论文100篇/Enhancing few-shot image classification with unlabelled examples.pdf,INSPECTED_FIRST_PAGE_ONLY,"First page: title, abstract, and visible setup text",hypotheses/few_shot_support_query.md
+小样本顶会顶刊论文100篇/Matching Feature Sets for Few-Shot Image Classification.pdf,SCOPED_METHOD_AND_RELEVANT_EXPERIMENTS,"Read method, set-distance variants and relevant experiment conclusions; not a full-paper reproduction or TSAD result",reviews/track_b_prior_art_audit_2026_11_24.md
+小样本顶会顶刊论文100篇/Revisiting Learnable Affines for Batch Norm in Few-Shot Transfer Learning.pdf,INSPECTED_FIRST_PAGE_ONLY,"First page: title, abstract, and visible setup text",hypotheses/few_shot_support_query.md
+12.1Mamba+小波变换/2405.09873v2.pdf,INSPECTED_FRONT_MATTER_ABSTRACT_ONLY,"Front matter and available abstract within first two pages",hypotheses/wavelet_frequency_candidate.md
+12.1Mamba+小波变换/2408.01276v1.pdf,INSPECTED_FRONT_MATTER_ABSTRACT_ONLY,"Front matter and available abstract within first two pages",hypotheses/wavelet_frequency_candidate.md
+12.1Mamba+小波变换/2411.15941v1.pdf,INSPECTED_FRONT_MATTER_ABSTRACT_ONLY,"Front matter and available abstract within first two pages",hypotheses/wavelet_frequency_candidate.md
+12.1Mamba+小波变换/2505.04369v1.pdf,INSPECTED_FRONT_MATTER_ABSTRACT_ONLY,"Front matter and available abstract within first two pages",hypotheses/wavelet_frequency_candidate.md
+小波变换+CNN/FE-UNet：频域增强U-Net，具备分段任意功能，实现多功能图像分割.pdf,INSPECTED_FRONT_MATTER_ABSTRACT_ONLY,"Front matter and available abstract within first two pages",hypotheses/wavelet_frequency_candidate.md
+小波变换+CNN/SFFNet：基于小波的空间和频域融合网络，用于遥感分割.pdf,INSPECTED_FRONT_MATTER_ABSTRACT_ONLY,"Front matter and available abstract within first two pages",hypotheses/wavelet_frequency_candidate.md
+小波变换+CNN/SigWavNet：用于语音情感识别的学习多分辨率信号小波网络.pdf,INSPECTED_FRONT_MATTER_ABSTRACT_ONLY,"Front matter and available abstract within first two pages",hypotheses/wavelet_frequency_candidate.md
+小波变换+CNN/WaveDH：用于高效图像去雾的小波子带引导ConvNet.pdf,INSPECTED_FRONT_MATTER_ABSTRACT_ONLY,"Front matter and available abstract within first two pages",hypotheses/wavelet_frequency_candidate.md
+小波变换+CNN/利用基于小波变换的CNN模型从心电图信号检测心律失常心跳.pdf,INSPECTED_FRONT_MATTER_ABSTRACT_ONLY,"Front matter and available abstract within first two pages",hypotheses/wavelet_frequency_candidate.md
+小波变换+CNN/利用深层卷积神经网络改进小波变换的心电图分类.pdf,INSPECTED_FRONT_MATTER_ABSTRACT_ONLY,"Front matter and available abstract within first two pages",hypotheses/wavelet_frequency_candidate.md
+小波变换+CNN/大感受野的小波卷积.pdf,INSPECTED_FRONT_MATTER_ABSTRACT_ONLY,"Front matter and available abstract within first two pages",hypotheses/wavelet_frequency_candidate.md
+小波变换+CNN/用于心电图信号去噪的小波集成卷积神经网络.pdf,INSPECTED_FRONT_MATTER_ABSTRACT_ONLY,"Front matter and available abstract within first two pages",hypotheses/wavelet_frequency_candidate.md
+小波变换+CNN/高效的多尺度网络，采用可学习的离散小波变换实现盲运动去模糊.pdf,INSPECTED_FRONT_MATTER_ABSTRACT_ONLY,"Front matter and available abstract within first two pages",hypotheses/wavelet_frequency_candidate.md
+时间序列因果推断/CUTS：从不规则时间序列数据中发现神经因果.pdf,INSPECTED_ABSTRACT_FIRST_TWO_PAGES,"Cover and abstract / first two pages",hypotheses/causal_continuous_time.md
+时间序列因果推断/揭示域外干预下事件序列的因果关系变化.pdf,INSPECTED_ABSTRACT_FIRST_TWO_PAGES,"Cover and abstract / first two pages",hypotheses/causal_continuous_time.md
+时间序列因果推断/因果先驱：用于时间因果发现的可解释变换器.pdf,INSPECTED_ABSTRACT_FIRST_TWO_PAGES,"Cover and abstract / first two pages",hypotheses/causal_continuous_time.md
+时间序列因果推断/半平稳时间序列中的因果发现.pdf,INSPECTED_ABSTRACT_FIRST_TWO_PAGES,"Cover and abstract / first two pages",hypotheses/causal_continuous_time.md
+小样本顶会顶刊论文100篇/TA2N Two-stage action alignment network for few-shot action recognition.pdf,SCOPED_METHOD_AND_RELEVANT_EXPERIMENTS,"Read temporal transformation and alignment modules, relevant ablations, and task setup; supervised video recognition is only a mechanism analogy",reviews/track_b_prior_art_audit_2026_11_24.md

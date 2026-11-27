@@ -1,0 +1,215 @@
+{
+  "num_images": 54,
+  "patch_grid": [
+    15,
+    15
+  ],
+  "raw_nonwhite_patches_min_median_max_including_frame": [
+    102,
+    125.5,
+    134
+  ],
+  "curve_only_foreground_patches_min_median_max": [
+    54,
+    78.5,
+    88
+  ],
+  "curve_only_blank_patches_min_median_max": [
+    137,
+    146.5,
+    171
+  ],
+  "mean_foreground_rows_per_column": 4.661728395061728,
+  "fraction_columns_with_at_least_2_foreground_rows": 1.0,
+  "fraction_columns_without_foreground": 0.0,
+  "foreground_row_count_median_min_max": [
+    4.0,
+    0,
+    15
+  ],
+  "examples": {
+    "order": {
+      "sample_id": "order_support_normal_00",
+      "raw_nonwhite_by_row": [
+        15,
+        2,
+        2,
+        2,
+        4,
+        9,
+        9,
+        15,
+        10,
+        8,
+        5,
+        2,
+        2,
+        2,
+        15
+      ],
+      "raw_nonwhite_by_column": [
+        15,
+        6,
+        5,
+        5,
+        6,
+        6,
+        6,
+        5,
+        5,
+        6,
+        6,
+        6,
+        5,
+        5,
+        15
+      ],
+      "foreground_by_row": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        9,
+        9,
+        15,
+        9,
+        6,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "foreground_by_column": [
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        4,
+        3,
+        3,
+        4
+      ]
+    },
+    "phase": {
+      "sample_id": "phase_support_normal_00",
+      "raw_nonwhite_by_row": [
+        15,
+        2,
+        2,
+        9,
+        9,
+        12,
+        12,
+        12,
+        12,
+        8,
+        8,
+        8,
+        8,
+        2,
+        15
+      ],
+      "raw_nonwhite_by_column": [
+        15,
+        8,
+        8,
+        10,
+        6,
+        8,
+        8,
+        10,
+        6,
+        8,
+        8,
+        10,
+        6,
+        8,
+        15
+      ],
+      "foreground_by_row": [
+        0,
+        0,
+        0,
+        8,
+        8,
+        11,
+        10,
+        11,
+        11,
+        7,
+        7,
+        7,
+        7,
+        0,
+        0
+      ],
+      "foreground_by_column": [
+        3,
+        6,
+        6,
+        8,
+        4,
+        6,
+        6,
+        8,
+        4,
+        6,
+        6,
+        8,
+        4,
+        6,
+        6
+      ]
+    }
+  },
+  "empty_renderer_frame_pixels": 1431,
+  "foreground_definition": "raw nonwhite includes fixed axes spines/frame; curve-only subtracts the pixel mask of an all-NaN empty plot rendered with identical source/parameters",
+  "curve_only_mask_used_for_metrics": true,
+  "raw_render_passed_to_clip_unchanged": true,
+  "p_mask_indices_row_major": true,
+  "p_map_writeback_probe": {
+    "(3,11)": 56,
+    "(14,14)": 224
+  },
+  "score_mass_normalization": "none in upstream few_shot; each feature vector is L2-normalized and cosine dissimilarity is multiplied by 0.5",
+  "same_column_ot_geometry_gate": "POTENTIAL: inspect many-to-one diagnostics before deciding on OT",
+  "source_hashes": {
+    "draw_image.py": "7838a40d69a7a5ff5efde70d73f58f8315d0f1798ea105ddc1a474d2d0221432",
+    "model_utils.py": "1a71411ce0a9ccfe67fb758161ed6060d4544cb5c62dc892134d80af1f25efc3",
+    "clip_vision.py": "4bdedd3cc63b21b0c2f8735e7f46e8170a43a3fa9b2e3a23be11d890ea21313f"
+  },
+  "synthetic_seed": 20261125,
+  "row_semantics": "vertical signal-amplitude bins; flattened row-major index=15*r+c",
+  "column_semantics": "horizontal time bins; one P column spans 16 renderer pixels (approximately 16 of 240 samples)",
+  "same_column_ot_gate": {
+    "fraction_columns_with_at_least_2_foreground_rows": 1.0,
+    "mean_max_foreground_reference_token_collision_share_on_normal_calibration": 0.018518518518518517,
+    "gate_thresholds": {
+      "columns_with_ge2_foreground_rows_fraction": 0.5,
+      "mean_max_token_collision_share": 0.1
+    },
+    "shared_threshold_order_increment_pass": false,
+    "shared_threshold_benign_controls_not_worse": false,
+    "paired_order_delta": {
+      "event_recall": 0.0,
+      "event_non_event_fpr": 0.0,
+      "event_iou": 0.0
+    },
+    "decision_gates": {
+      "order_increment": false,
+      "phase_and_period_no_harm": false,
+      "foreground_capacity": false
+    },
+    "decision": "NOT_RUN_DEGENERATE_OR_UNWARRANTED",
+    "reason": "at least one of the banded-NN increment, benign-control, or foreground-capacity gates failed"
+  }
+}
