@@ -1,0 +1,124 @@
+{
+ "script": "r6_erratum1_check.py",
+ "bootstrap": {
+  "B": 2000,
+  "seed": 202611250001,
+  "unit": "series",
+  "stratified_by": "split FIT/HO_G/HO_T (same as original)"
+ },
+ "key_series_info": {
+  "key_series": "test_202612054024_normal",
+  "HO_T_index": 23,
+  "p_theory_missing_(29/30)^30": 0.3616615134616106,
+  "empirical_frac_draws_missing_key_series": 0.344,
+  "n_draws_missing": 688,
+  "m4_exceed_total_HO": 52.0,
+  "m4_exceed_in_key_series": 52.0,
+  "m4_exceed_in_HO_G": 0.0,
+  "m4_exceed_other_HO_T_series": 0.0,
+  "draws_with_e(m=4)==0": 688,
+  "draws_e(m=4)==0_identical_to_missing_key_draws": true
+ },
+ "baseline_point_differences_ALL": {
+  "e_m1-m4": 0.054108796296296294,
+  "e_k1-k4": 0.01351273148148148,
+  "e_C": 0.040596064814814814,
+  "e_edge-matched_interior": 0.037384259259259256,
+  "w_m1-m4": 0.09554398148148148,
+  "w_k1-k4": 0.055078125000000006,
+  "w_C": 0.040465856481481474,
+  "w_edge-matched_interior": 0.0427951388888889
+ },
+ "coverage_points_per_m": {
+  "1": 120,
+  "2": 120,
+  "3": 120,
+  "4": 360
+ },
+ "global_point_FAR_at_FIT_q99": {
+  "P_RAW(stitched)": {
+   "FIT": 0.010030864197530864,
+   "HO_G": 0.008564814814814815,
+   "HO_T": 0.015416666666666667
+  },
+  "P(pre-stitch)": {
+   "FIT": 0.01000514403292181,
+   "HO_G": 0.00992798353909465,
+   "HO_T": 0.015015432098765432
+  },
+  "M_RAW(stitched)": {
+   "FIT": 0.010030864197530864,
+   "HO_G": 0.013503086419753086,
+   "HO_T": 0.012916666666666667
+  },
+  "M(pre-stitch)": {
+   "FIT": 0.01000514403292181,
+   "HO_G": 0.010853909465020576,
+   "HO_T": 0.016373456790123458
+  },
+  "L_RAW(stitched)": {
+   "FIT": 0.010030864197530864,
+   "HO_G": 0.028395061728395062,
+   "HO_T": 0.015277777777777777
+  },
+  "L(pre-stitch)": {
+   "FIT": 0.01000514403292181,
+   "HO_G": 0.010108024691358025,
+   "HO_T": 0.008811728395061728
+  },
+  "LMP_RAW(stitched)": {
+   "FIT": 0.010030864197530864,
+   "HO_G": 0.011882716049382716,
+   "HO_T": 0.016296296296296295
+  },
+  "LMP(pre-stitch)": {
+   "FIT": 0.01000514403292181,
+   "HO_G": 0.01044238683127572,
+   "HO_T": 0.018780864197530864
+  }
+ },
+ "theta_pre": {
+  "P": 0.20845279693603513,
+  "M": 0.12524197746250515,
+  "L": 0.0997939177264646,
+  "LMP": 0.13048036977210847
+ },
+ "theta_post": {
+  "P_RAW": 0.20040782496333123,
+  "M_RAW": 0.12217013775540965,
+  "L_RAW": 0.08961352160209088,
+  "LMP_RAW": 0.128791828641956
+ },
+ "files_opened": {
+  "n_total": 204,
+  "n_normal_npz": 198,
+  "other_files": [
+   "generator_seed_manifest.json",
+   "rank_calibration_tables.npz",
+   "round5_scale_view_plugin.py",
+   "series_manifest.json",
+   "timestamp_mapping_manifest.json"
+  ],
+  "event_bearing_score_file_opened": false
+ },
+ "contract_checks": {
+  "n": 56,
+  "PASS": 51,
+  "FAIL": [],
+  "DOCUMENTED_DIFF": [
+   "series_manifest.json raw-byte sha256 vs encode_manifest hash",
+   "timestamp_mapping_manifest.json raw-byte sha256 vs encode_manifest hash",
+   "generator_seed_manifest.json raw-byte sha256 vs encode_manifest hash"
+  ],
+  "GAP": [
+   "rank_calibration_tables.npz sha256 recorded by Round 5 itself",
+   "Round 5 per-file hash record for raw_scores/*.npz"
+  ]
+ },
+ "regression": {
+  "n_ratio_checked": 55,
+  "ratios_all_match": true,
+  "n_het_checked": 28,
+  "het_all_match": true
+ }
+}

@@ -1,0 +1,5 @@
+P    q99 across phases 0.1987..0.2202  range/IQR=0.63  KS vs pooled 0.021..0.131
+M    q99 across phases 0.1220..0.1282  range/IQR=0.28  KS vs pooled 0.009..0.034
+L    q99 across phases 0.0978..0.1008  range/IQR=0.14  KS vs pooled 0.005..0.012
+LMP  q99 across phases 0.1277..0.1348  range/IQR=0.36  KS vs pooled 0.012..0.062
+{1: (0.0905, 0.1384), 2: (0.0913, 0.1354), 3: (0.0933, 0.1274), 4: (0.0902, 0.1238)}

@@ -1,0 +1,71 @@
+analysis,subset,metric,contrast,n_series,point,ci_lo,ci_hi,n_draws_valid,frac_draws_gt_0,frac_draws_lt_0
+paired draws (orig seed),ALL,e,D1 m1-m4,48,0.0541088,0.027947,0.0877329,2000,1,0
+paired draws (orig seed),ALL,e,D2 k1-k4 (interior single view - m4),48,0.0135127,0.00779731,0.0204572,2000,1,0
+paired draws (orig seed),ALL,e,D3 series-edge - matched interior edge-col,48,0.0373843,0.0163194,0.0646419,2000,1,0
+paired draws (orig seed),ALL,e,D3L left edge - interior j<60,48,0.0888889,0.0442708,0.146703,2000,1,0
+paired draws (orig seed),ALL,e,D3R right edge - interior j>=180,48,-0.0141204,-0.0326403,0.00758102,2000,0.0855,0.9145
+paired draws (orig seed),ALL,e,D4 interior edge-col - interior center-col,48,0.00642361,0.000376157,0.0135995,2000,0.982,0.018
+paired draws (orig seed),ALL,e,C [(m1-m4)-(k1-k4)] (m4/k4 cancels = e(m1)-e(interior k1)),48,0.0405961,0.0186466,0.0695942,2000,1,0
+paired draws (orig seed),ALL,w,D1 m1-m4,48,0.095544,0.0630758,0.126911,2000,1,0
+paired draws (orig seed),ALL,w,D2 k1-k4 (interior single view - m4),48,0.0550781,0.0432726,0.0672616,2000,1,0
+paired draws (orig seed),ALL,w,D3 series-edge - matched interior edge-col,48,0.0427951,0.0118924,0.0728646,2000,0.997,0.003
+paired draws (orig seed),ALL,w,D3L left edge - interior j<60,48,0.125926,0.0631916,0.189815,2000,1,0
+paired draws (orig seed),ALL,w,D3R right edge - interior j>=180,48,-0.0403356,-0.0798061,0.00573351,2000,0.044,0.9555
+paired draws (orig seed),ALL,w,D4 interior edge-col - interior center-col,48,-0.00465856,-0.0240755,0.0119821,2000,0.318,0.6815
+paired draws (orig seed),ALL,w,C [(m1-m4)-(k1-k4)] (m4/k4 cancels = e(m1)-e(interior k1)),48,0.0404659,0.00536712,0.0738184,2000,0.9895,0.0105
+paired draws (orig seed),only regime_switch_oscillator,e,D1 m1-m4,16,0.129514,0.0702321,0.206332,2000,1,0
+paired draws (orig seed),only regime_switch_oscillator,e,D2 k1-k4 (interior single view - m4),16,0.0334635,0.020994,0.0488157,2000,1,0
+paired draws (orig seed),only regime_switch_oscillator,e,D3 series-edge - matched interior edge-col,16,0.0842014,0.0390374,0.149083,2000,1,0
+paired draws (orig seed),only regime_switch_oscillator,e,D3L left edge - interior j<60,16,0.22691,0.127773,0.344485,2000,1,0
+paired draws (orig seed),only regime_switch_oscillator,e,D3R right edge - interior j>=180,16,-0.0585069,-0.0931379,-0.0226466,2000,0.0015,0.998
+paired draws (orig seed),only regime_switch_oscillator,e,D4 interior edge-col - interior center-col,16,0.0236979,0.00971955,0.0394617,2000,0.998,0.002
+paired draws (orig seed),only regime_switch_oscillator,e,C [(m1-m4)-(k1-k4)] (m4/k4 cancels = e(m1)-e(interior k1)),16,0.0960503,0.0486788,0.161374,2000,1,0
+paired draws (orig seed),only regime_switch_oscillator,w,D1 m1-m4,16,0.202604,0.169097,0.234032,2000,1,0
+paired draws (orig seed),only regime_switch_oscillator,w,D2 k1-k4 (interior single view - m4),16,0.0715712,0.0584586,0.0838792,2000,1,0
+paired draws (orig seed),only regime_switch_oscillator,w,D3 series-edge - matched interior edge-col,16,0.108941,0.0705961,0.144302,2000,1,0
+paired draws (orig seed),only regime_switch_oscillator,w,D3L left edge - interior j<60,16,0.36059,0.294439,0.423418,2000,1,0
+paired draws (orig seed),only regime_switch_oscillator,w,D3R right edge - interior j>=180,16,-0.142708,-0.176623,-0.10074,2000,0,1
+paired draws (orig seed),only regime_switch_oscillator,w,D4 interior edge-col - interior center-col,16,0.044184,0.029774,0.0595394,2000,1,0
+paired draws (orig seed),only regime_switch_oscillator,w,C [(m1-m4)-(k1-k4)] (m4/k4 cancels = e(m1)-e(interior k1)),16,0.131033,0.0933976,0.165975,2000,1,0
+paired draws (orig seed),only near_resonant_ar2,e,D1 m1-m4,16,0.0328125,0,0.076674,2000,0.96,0
+paired draws (orig seed),only near_resonant_ar2,e,D2 k1-k4 (interior single view - m4),16,0.00364583,0.000198413,0.00842071,2000,0.9865,0
+paired draws (orig seed),only near_resonant_ar2,e,D3 series-edge - matched interior edge-col,16,0.0302951,-0.00287698,0.0754922,2000,0.9365,0.0605
+paired draws (orig seed),only near_resonant_ar2,e,D3L left edge - interior j<60,16,0.0397569,-0.0104807,0.129969,2000,0.8115,0.1715
+paired draws (orig seed),only near_resonant_ar2,e,D3R right edge - interior j>=180,16,0.0208333,0,0.0666667,2000,0.6415,0
+paired draws (orig seed),only near_resonant_ar2,e,D4 interior edge-col - interior center-col,16,-0.00225694,-0.00816059,0.00153529,2000,0.2175,0.7635
+paired draws (orig seed),only near_resonant_ar2,e,C [(m1-m4)-(k1-k4)] (m4/k4 cancels = e(m1)-e(interior k1)),16,0.0291667,-0.00439815,0.0745041,2000,0.923,0.076
+paired draws (orig seed),only near_resonant_ar2,w,D1 m1-m4,16,0.0583333,-0.00130758,0.117594,2000,0.9725,0.0275
+paired draws (orig seed),only near_resonant_ar2,w,D2 k1-k4 (interior single view - m4),16,0.047309,0.0208333,0.0794487,2000,1,0
+paired draws (orig seed),only near_resonant_ar2,w,D3 series-edge - matched interior edge-col,16,0.027691,-0.0342634,0.0932483,2000,0.7745,0.225
+paired draws (orig seed),only near_resonant_ar2,w,D3L left edge - interior j<60,16,0.0444444,-0.054492,0.152507,2000,0.7795,0.22
+paired draws (orig seed),only near_resonant_ar2,w,D3R right edge - interior j>=180,16,0.0109375,-0.0621947,0.111499,2000,0.5595,0.4405
+paired draws (orig seed),only near_resonant_ar2,w,D4 interior edge-col - interior center-col,16,-0.0333333,-0.0783498,-0.000425347,2000,0.0225,0.9765
+paired draws (orig seed),only near_resonant_ar2,w,C [(m1-m4)-(k1-k4)] (m4/k4 cancels = e(m1)-e(interior k1)),16,0.0110243,-0.0587158,0.0830476,2000,0.594,0.406
+paired draws (orig seed),only two_frequency_chirp,e,D1 m1-m4,16,0,0,0,2000,0,0
+paired draws (orig seed),only two_frequency_chirp,e,D2 k1-k4 (interior single view - m4),16,0.00342882,9.25926e-05,0.00818039,2000,0.981,0
+paired draws (orig seed),only two_frequency_chirp,e,D3 series-edge - matched interior edge-col,16,-0.00234375,-0.00659773,0,2000,0,0.9535
+paired draws (orig seed),only two_frequency_chirp,e,D3L left edge - interior j<60,16,0,0,0,2000,0,0
+paired draws (orig seed),only two_frequency_chirp,e,D3R right edge - interior j>=180,16,-0.0046875,-0.0131955,0,2000,0,0.9535
+paired draws (orig seed),only two_frequency_chirp,e,D4 interior edge-col - interior center-col,16,-0.00217014,-0.00782203,0.000877359,2000,0.2645,0.6955
+paired draws (orig seed),only two_frequency_chirp,e,C [(m1-m4)-(k1-k4)] (m4/k4 cancels = e(m1)-e(interior k1)),16,-0.00342882,-0.00818039,-9.25926e-05,2000,0,0.981
+paired draws (orig seed),only two_frequency_chirp,w,D1 m1-m4,16,0.0256944,-0.00662202,0.0616338,2000,0.9345,0.065
+paired draws (orig seed),only two_frequency_chirp,w,D2 k1-k4 (interior single view - m4),16,0.0463542,0.0294433,0.0641985,2000,1,0
+paired draws (orig seed),only two_frequency_chirp,w,D3 series-edge - matched interior edge-col,16,-0.00824653,-0.0430556,0.0299141,2000,0.333,0.666
+paired draws (orig seed),only two_frequency_chirp,w,D3L left edge - interior j<60,16,-0.0272569,-0.0649653,0.0130382,2000,0.0835,0.916
+paired draws (orig seed),only two_frequency_chirp,w,D3R right edge - interior j>=180,16,0.0107639,-0.0470417,0.0812547,2000,0.627,0.373
+paired draws (orig seed),only two_frequency_chirp,w,D4 interior edge-col - interior center-col,16,-0.0248264,-0.0424145,-0.00833333,2000,0.0015,0.9985
+paired draws (orig seed),only two_frequency_chirp,w,C [(m1-m4)-(k1-k4)] (m4/k4 cancels = e(m1)-e(interior k1)),16,-0.0206597,-0.056887,0.0200764,2000,0.163,0.8365
+paired draws (orig seed),drop regime_switch_oscillator,e,D1 m1-m4,32,0.0164063,0,0.0398825,2000,0.96,0
+paired draws (orig seed),drop regime_switch_oscillator,e,D2 k1-k4 (interior single view - m4),32,0.00353733,0.000933908,0.00673401,2000,0.9995,0
+paired draws (orig seed),drop regime_switch_oscillator,e,D3 series-edge - matched interior edge-col,32,0.0139757,-0.00273441,0.0374563,2000,0.908,0.0875
+paired draws (orig seed),drop regime_switch_oscillator,e,D3L left edge - interior j<60,32,0.0198785,-0.00504204,0.0650262,2000,0.8115,0.1715
+paired draws (orig seed),drop regime_switch_oscillator,e,D3R right edge - interior j>=180,32,0.00807292,-0.00539227,0.031902,2000,0.6415,0.34
+paired draws (orig seed),drop regime_switch_oscillator,e,D4 interior edge-col - interior center-col,32,-0.00221354,-0.00599509,0.000716885,2000,0.0975,0.8975
+paired draws (orig seed),drop regime_switch_oscillator,e,C [(m1-m4)-(k1-k4)] (m4/k4 cancels = e(m1)-e(interior k1)),32,0.0128689,-0.00418881,0.0369464,2000,0.8895,0.109
+paired draws (orig seed),drop regime_switch_oscillator,w,D1 m1-m4,32,0.0420139,0.00815326,0.0772637,2000,0.996,0.004
+paired draws (orig seed),drop regime_switch_oscillator,w,D2 k1-k4 (interior single view - m4),32,0.0468316,0.0313417,0.0637251,2000,1,0
+paired draws (orig seed),drop regime_switch_oscillator,w,D3 series-edge - matched interior edge-col,32,0.00972222,-0.0266946,0.0490455,2000,0.6805,0.319
+paired draws (orig seed),drop regime_switch_oscillator,w,D3L left edge - interior j<60,32,0.00859375,-0.0436029,0.0676295,2000,0.5965,0.4035
+paired draws (orig seed),drop regime_switch_oscillator,w,D3R right edge - interior j>=180,32,0.0108507,-0.0379655,0.069371,2000,0.632,0.368
+paired draws (orig seed),drop regime_switch_oscillator,w,D4 interior edge-col - interior center-col,32,-0.0290799,-0.0507623,-0.0100063,2000,0,1
+paired draws (orig seed),drop regime_switch_oscillator,w,C [(m1-m4)-(k1-k4)] (m4/k4 cancels = e(m1)-e(interior k1)),32,-0.00481771,-0.0452572,0.0360077,2000,0.3995,0.6005

@@ -1,0 +1,56 @@
+source,subset,metric,ratio,orig_point,new_point,orig_ci_lo,new_ci_lo,orig_ci_hi,new_ci_hi,match
+"diag (primary, e)",ALL,e,e(m=1)/e(m=4),18.9808,18.9808,7.99459,7.99459,25.0457,25.0457,True
+"diag (primary, e)",ALL,e,e(k=1)/e(k=4) interior,5.49038,5.49038,2.64363,2.64363,7.0268,7.0268,True
+"diag (primary, e)",ALL,e,(c) series-edge / interior matched window-edge cols,2.89443,2.89443,2.14391,2.14391,4.15041,4.15041,True
+"diag (primary, e)",ALL,e,(b) interior window-edge cols / window-center cols,1.48261,1.48261,1.02096,1.02096,2.82278,2.82278,True
+"diag (primary, e)",ALL,e,e(m=1) / e(interior k=1 all cols),3.45709,3.45709,2.50421,2.50421,5.17006,5.17006,True
+posthoc,ALL,e,edge_both / interior_single matched (j<60 or j>=180),2.89443,2.89443,2.14391,2.14391,4.15041,4.15041,True
+posthoc,ALL,e,edge_left (view0 j<60) / interior_single j<60,12.6364,12.6364,7.19982,7.19982,30.5361,30.5361,True
+posthoc,ALL,e,edge_right (view8 j>=180) / interior_single j>=180,0.556364,0.556364,0,0,1.29396,1.29396,True
+posthoc,ALL,e,m=1 stitched / m=4 stitched,18.9808,18.9808,7.99459,7.99459,25.0457,25.0457,True
+posthoc,ALL,e,interior_single all cols / m=4 stitched,5.49038,5.49038,2.64363,2.64363,7.0268,7.0268,True
+posthoc,ALL,w,edge_both / interior_single matched (j<60 or j>=180),1.51949,1.51949,1.13768,1.13768,1.9649,1.9649,True
+posthoc,ALL,w,edge_left (view0 j<60) / interior_single j<60,3.44494,3.44494,2.02917,2.02917,5.78097,5.78097,True
+posthoc,ALL,w,edge_right (view8 j>=180) / interior_single j>=180,0.643843,0.643843,0.344085,0.344085,1.06072,1.06072,True
+posthoc,ALL,w,m=1 stitched / m=4 stitched,4.22461,4.22461,2.66101,2.66101,6.97178,6.97178,True
+posthoc,ALL,w,interior_single all cols / m=4 stitched,2.85889,2.85889,2.23434,2.23434,3.9102,3.9102,True
+posthoc,only regime_switch_oscillator,e,edge_both / interior_single matched (j<60 or j>=180),2.54952,2.54952,2.08689,2.08689,2.90022,2.90022,True
+posthoc,only regime_switch_oscillator,e,edge_left (view0 j<60) / interior_single j<60,13.6893,13.6893,9.13568,9.13568,33.47,33.47,True
+posthoc,only regime_switch_oscillator,e,edge_right (view8 j>=180) / interior_single j>=180,0.355641,0.355641,0,0,0.78931,0.78931,True
+posthoc,only regime_switch_oscillator,e,m=1 stitched / m=4 stitched,15.3462,15.3462,7.04688,7.04688,21.225,21.225,True
+posthoc,only regime_switch_oscillator,e,interior_single all cols / m=4 stitched,4.70673,4.70673,2.37151,2.37151,6.15493,6.15493,True
+posthoc,only regime_switch_oscillator,w,edge_both / interior_single matched (j<60 or j>=180),2.0847,2.0847,1.63207,1.63207,2.60893,2.60893,True
+posthoc,only regime_switch_oscillator,w,edge_left (view0 j<60) / interior_single j<60,12.6034,12.6034,8.30914,8.30914,20.6276,20.6276,True
+posthoc,only regime_switch_oscillator,w,edge_right (view8 j>=180) / interior_single j>=180,0.159509,0.159509,0.0506246,0.0506246,0.325177,0.325177,True
+posthoc,only regime_switch_oscillator,w,m=1 stitched / m=4 stitched,30.9231,30.9231,12.7812,12.7812,144.862,144.862,True
+posthoc,only regime_switch_oscillator,w,interior_single all cols / m=4 stitched,11.5705,11.5705,5.59117,5.59117,46.7094,46.7094,True
+posthoc,only near_resonant_ar2,e,edge_both / interior_single matched (j<60 or j>=180),13.0345,13.0345,0,0,151.5,151.5,True
+posthoc,only near_resonant_ar2,e,edge_left (view0 j<60) / interior_single j<60,8.89655,8.89655,0,0,121.5,121.5,True
+posthoc,only near_resonant_ar2,e,edge_right (view8 j>=180) / interior_single j>=180,nan,nan,nan,nan,nan,nan,True
+posthoc,only near_resonant_ar2,e,m=1 stitched / m=4 stitched,nan,nan,nan,nan,nan,nan,True
+posthoc,only near_resonant_ar2,e,interior_single all cols / m=4 stitched,nan,nan,nan,nan,nan,nan,True
+posthoc,only near_resonant_ar2,w,edge_both / interior_single matched (j<60 or j>=180),1.38855,1.38855,0.633621,0.633621,2.91843,2.91843,True
+posthoc,only near_resonant_ar2,w,edge_left (view0 j<60) / interior_single j<60,1.64322,1.64322,0.420087,0.420087,4.77163,4.77163,True
+posthoc,only near_resonant_ar2,w,edge_right (view8 j>=180) / interior_single j>=180,1.14894,1.14894,0.242944,0.242944,3.18002,3.18002,True
+posthoc,only near_resonant_ar2,w,m=1 stitched / m=4 stitched,2.4359,2.4359,0.978883,0.978883,5.95088,5.95088,True
+posthoc,only near_resonant_ar2,w,interior_single all cols / m=4 stitched,2.16453,2.16453,1.44621,1.44621,3.74503,3.74503,True
+posthoc,only two_frequency_chirp,e,edge_both / interior_single matched (j<60 or j>=180),0,0,0,0,0,0,True
+posthoc,only two_frequency_chirp,e,edge_left (view0 j<60) / interior_single j<60,nan,nan,nan,nan,nan,nan,True
+posthoc,only two_frequency_chirp,e,edge_right (view8 j>=180) / interior_single j>=180,0,0,0,0,0,0,True
+posthoc,only two_frequency_chirp,e,m=1 stitched / m=4 stitched,nan,nan,nan,nan,nan,nan,True
+posthoc,only two_frequency_chirp,e,interior_single all cols / m=4 stitched,nan,nan,nan,nan,nan,nan,True
+posthoc,only two_frequency_chirp,w,edge_both / interior_single matched (j<60 or j>=180),0.890679,0.890679,0.48844,0.48844,1.44037,1.44037,True
+posthoc,only two_frequency_chirp,w,edge_left (view0 j<60) / interior_single j<60,0.498403,0.498403,0.0241887,0.0241887,1.34838,1.34838,True
+posthoc,only two_frequency_chirp,w,edge_right (view8 j>=180) / interior_single j>=180,1.11151,1.11151,0.516,0.516,1.88546,1.88546,True
+posthoc,only two_frequency_chirp,w,m=1 stitched / m=4 stitched,1.61925,1.61925,0.858725,0.858725,2.84858,2.84858,True
+posthoc,only two_frequency_chirp,w,interior_single all cols / m=4 stitched,2.11715,2.11715,1.64943,1.64943,2.76734,2.76734,True
+posthoc,drop regime_switch_oscillator,e,edge_both / interior_single matched (j<60 or j>=180),6.75,6.75,0,0,89.4,89.4,True
+posthoc,drop regime_switch_oscillator,e,edge_left (view0 j<60) / interior_single j<60,8.89655,8.89655,0,0,121.5,121.5,True
+posthoc,drop regime_switch_oscillator,e,edge_right (view8 j>=180) / interior_single j>=180,4.44444,4.44444,0,0,80,80,True
+posthoc,drop regime_switch_oscillator,e,m=1 stitched / m=4 stitched,nan,nan,nan,nan,nan,nan,True
+posthoc,drop regime_switch_oscillator,e,interior_single all cols / m=4 stitched,nan,nan,nan,nan,nan,nan,True
+posthoc,drop regime_switch_oscillator,w,edge_both / interior_single matched (j<60 or j>=180),1.13254,1.13254,0.680519,0.680519,1.81878,1.81878,True
+posthoc,drop regime_switch_oscillator,w,edge_left (view0 j<60) / interior_single j<60,1.13924,1.13924,0.430069,0.430069,2.46091,2.46091,True
+posthoc,drop regime_switch_oscillator,w,edge_right (view8 j>=180) / interior_single j>=180,1.12768,1.12768,0.590241,0.590241,1.91586,1.91586,True
+posthoc,drop regime_switch_oscillator,w,m=1 stitched / m=4 stitched,2.02326,2.02326,1.15959,1.15959,3.51919,3.51919,True
+posthoc,drop regime_switch_oscillator,w,interior_single all cols / m=4 stitched,2.14059,2.14059,1.69055,1.69055,2.80939,2.80939,True
