@@ -1,0 +1,134 @@
+{
+  "code_sha256": {
+    "stageD_jbu.py": "3272bf04b735a94bae6a717d28352269429693ee8f172e4928c74aef35a4fce0",
+    "i96_core.py": "b67be82f986a0be68e44fd6aa0e4dc6e2f08b5c1a47c740708ef701d0df9f1f8",
+    "i94_eval.py": "62690409166f13cf8001a5cc0c5126bffd46c65dca23357d9837f6d6f311f11d",
+    "i94_fixture.py": "32634634817d82765d116e4f81166e45af7ba2ae529dddb886f2a25ab0484300",
+    "i94_pipeline.py": "ac1d3472c357f0cb6c59ed53e91f2f8d293aae316b3c3b6d1305569ad8c1128c",
+    "p2x_numeric.py": "f647c77e775793c16fc346993c48f739162219f87c02e343224b6351daaa9f9a",
+    "test_i94_eval.py": "d551a141b19611442f077a192634d396693de0586a9241c90171bcd3a2f63fce",
+    "tsbad_basic_metrics_v1_5.py": "1fcddedf5ada1d5221f39ee568c7fddb9e7181bd7e1c19636c2cbecf40c97707"
+  },
+  "items": {
+    "AR2_202612010001": {
+      "sha256": "32de5cffab69889354d2a8baecb7a68621c1c804cabb789103d08b798c1cd459",
+      "seconds": 26.1
+    },
+    "SEAS_202612010001": {
+      "sha256": "d5a801774e00211914e485108ca9963416562be22814984e5feccfb024b6fe1e",
+      "seconds": 25.1
+    },
+    "RWS_202612010001": {
+      "sha256": "21a1eafbee935388d026ccedac415d43afcda21a32b2196aec76570030c9fd58",
+      "seconds": 25.2
+    },
+    "AR2_202612010002": {
+      "sha256": "5165fb886fd96fa6fa564b6d2a614a069423b257ef609767a77ba2d6586194ec",
+      "seconds": 25.3
+    },
+    "SEAS_202612010002": {
+      "sha256": "44bf32bbf6035f6d7a9be2a3f9947177b96cd4cc4d130dfc69a03f0fa4df8c49",
+      "seconds": 25.3
+    },
+    "RWS_202612010002": {
+      "sha256": "caf2c7098e1a10f06c452aeff3e931b1f4751a6433ef3174c54c11527c9bd3ab",
+      "seconds": 25.4
+    },
+    "AR2_202612010003": {
+      "sha256": "dbfa69f78c3e9e9968475a44107a4795d82a8d7989f06ed72f1d708c4f32dff9",
+      "seconds": 25.3
+    },
+    "SEAS_202612010003": {
+      "sha256": "2d94acabb9b858759aac569c4a15c7e2f90e39a6141837f0dd4185476597ecca",
+      "seconds": 25.4
+    },
+    "RWS_202612010003": {
+      "sha256": "bfb2b3bc29804ce0a04f39128408e8472ea287f4ac5b6ecf03650e6f7f761d44",
+      "seconds": 25.4
+    },
+    "AR2_202612010004": {
+      "sha256": "803d2692d33c78c451dd6ebe93c7f828928dbd1f7a82dd374b2edfcc3153d635",
+      "seconds": 25.4
+    },
+    "SEAS_202612010004": {
+      "sha256": "d0238ed0dd8aaa7f28e378cc1cc819769ab83ce0ece8a3cc989bf8bfe1580d63",
+      "seconds": 25.4
+    },
+    "RWS_202612010004": {
+      "sha256": "5620784628c9dee9f0fd50308e796e4146a7c38ec2a689e867bbf905291cf33e",
+      "seconds": 25.4
+    },
+    "AR2_202612010005": {
+      "sha256": "82cdc38d61c915b5b81f4faf62e02efbddc6aa5b45e19b7fc9fae4ed9a838e3d",
+      "seconds": 25.4
+    },
+    "SEAS_202612010005": {
+      "sha256": "8dbb63627a34b3d31e226cd9a8c2566526f7dba48ec889d13c12827e5a06917d",
+      "seconds": 25.4
+    },
+    "RWS_202612010005": {
+      "sha256": "3a4932ad8a9197f58144601b9bd90ebe89418570f95c5554e3b49b6866165e27",
+      "seconds": 25.4
+    },
+    "AR2_202612010006": {
+      "sha256": "2f916f287dca826abef8cd912c006765077502b00717e11202e633bb924ea100",
+      "seconds": 25.4
+    },
+    "SEAS_202612010006": {
+      "sha256": "f4a4013d584c3235589a17a04b6f1f27852b41a6e95a9942e714726b243ec43a",
+      "seconds": 25.4
+    },
+    "RWS_202612010006": {
+      "sha256": "0a67ee363ae28e581ffb21852c59d7c816764a27919bd562bd02fb08377b4ac5",
+      "seconds": 25.3
+    },
+    "AR2_202612010007": {
+      "sha256": "84d37ae0cd8068380eda50dfa0ebb55d13e984142f8d9e4b94afef7e16753a76",
+      "seconds": 25.4
+    },
+    "SEAS_202612010007": {
+      "sha256": "be088fef73bb5ddbd37c42f10b4548ce04b63f24cc517b7c7322d85748bf8d78",
+      "seconds": 25.5
+    },
+    "RWS_202612010007": {
+      "sha256": "8edceb4e0cfa69f28a33e5863e79f894352cade40f2368b4e71630b566416390",
+      "seconds": 25.4
+    },
+    "AR2_202612010008": {
+      "sha256": "160eb7a0fc129cbe7d93908af10db4634dfa2cb3b1d57210cf38da9d0123b250",
+      "seconds": 25.4
+    },
+    "SEAS_202612010008": {
+      "sha256": "826f7659c42cc4eca4862955cb0bee0e1dff804ce97529d9b1313874b6173151",
+      "seconds": 25.4
+    },
+    "RWS_202612010008": {
+      "sha256": "bb601c974bf61657c8c3f9f7ac7f2131a397d85dac896b68064dd28be0bbb43f",
+      "seconds": 25.4
+    },
+    "AR2_202612010009": {
+      "sha256": "603255d201b5be6bba712716cdc3797c95f3e63e372ef4d36821b6010dedea7d",
+      "seconds": 25.4
+    },
+    "SEAS_202612010009": {
+      "sha256": "053df0deaaca4032c0a42a850580cdf91cdd962fb6c5e15d532aacd5db87d849",
+      "seconds": 25.4
+    },
+    "RWS_202612010009": {
+      "sha256": "7be83adbe4dde8e808fae27dd826b563a7b7a5318a39fe55d905cb032e195044",
+      "seconds": 25.4
+    },
+    "AR2_202612010010": {
+      "sha256": "0f744ff262249fc88afff0ead3cd3cd2a4944cfc9744bd056dd9a5fe3cae39cc",
+      "seconds": 25.4
+    },
+    "SEAS_202612010010": {
+      "sha256": "dd3c9d295e3d2fc80a0f6d70741e010b14c89929d8acbf0b342476b89c46f5b6",
+      "seconds": 25.5
+    },
+    "RWS_202612010010": {
+      "sha256": "e38470a4953b45dfabcf21df6324c2e1c6d1140b4852e82d0b78801a3b865172",
+      "seconds": 25.4
+    }
+  }
+}

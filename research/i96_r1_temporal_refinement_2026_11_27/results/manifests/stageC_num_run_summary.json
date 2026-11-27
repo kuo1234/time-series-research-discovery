@@ -1,0 +1,1720 @@
+{
+  "series": {
+    "A3Benchmark-TS1": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "7384068a5f353ea74681fef4815cfcc5e69c60c61649186afb13a8480e48d2f7"
+    },
+    "A3Benchmark-TS2": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "70e91f2721c6ec5f2ec2f1d958a456bd77611348b5986c695a644416106d66d9"
+    },
+    "A3Benchmark-TS3": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "68e56d9de6131692cef024157a5fcd5fbceaf91bc45f8a5956aeb7c88ad8cddd"
+    },
+    "A3Benchmark-TS4": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "aea5942376f33821cf3c6a70209c258d80c6133ba32b3bd7d49b657b03b92779"
+    },
+    "A3Benchmark-TS5": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "172e3e07eb61c3dc548dfdb11c11e7b54f25983e1e7fe39890849129b446251e"
+    },
+    "A3Benchmark-TS6": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "7fe75ed461a146c44ea12993cf777aec99e5b13223164f72a35a618999d13b9e"
+    },
+    "A3Benchmark-TS7": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "f98ca2a9abb69e53872e1cfc2fc71730fad861339574e1f5bba32fdaefbfe374"
+    },
+    "A3Benchmark-TS8": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "58abc5fafea8f8833f087c57ce410ee8facbb8a8d9c91afaba8b103ff627df80"
+    },
+    "A3Benchmark-TS9": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "6d7c1e6df5025e3986ca5cc4a8a758a952a4e8eb2bdb716104e1f677bc61c635"
+    },
+    "A3Benchmark-TS10": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "d01b345d3dbea65763593d75e9092b24e562d0eee9fbe2ba1be20224a1b860ec"
+    },
+    "A3Benchmark-TS11": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "efafce562700836573bb070a6dcb27cb7efae8aebfaaa81b33e44a6f2a81ddca"
+    },
+    "A3Benchmark-TS12": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "cb5195a421666e5831810308da0d2388835f179b47800d21baf46bf2648cdda6"
+    },
+    "A3Benchmark-TS13": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "01d486d70c87a534ee06e79f3b0730c931af522086d2fd9455fa904476ffbf21"
+    },
+    "A3Benchmark-TS14": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "5d5249409edc53e5c4450606ef6ec6710be33f7ecf1a8f74213bd7f4f85ad36b"
+    },
+    "A3Benchmark-TS15": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "e260990b03e9c793f48e7abee147a0cf7cfa69f6d02f00fa0ca730e31c8c3858"
+    },
+    "A3Benchmark-TS16": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "c3eacea0e93b58b1497d318203547c3458c1a961f0e866fbd7bf4ad04a38042d"
+    },
+    "A3Benchmark-TS17": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "8a00132a984f83d9e2071cfc41e289ea63bbff683e4c121b44301b77eb4c907b"
+    },
+    "A3Benchmark-TS18": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "051f4025c8a3f9cb169c74d440dcf76278cc8f2022b680ad98d0a36a12c0a20f"
+    },
+    "A3Benchmark-TS19": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "6183a9e60e263359fc9b97f8d497c78c05a224aa9fc8ca7f7811a46d8cd8c496"
+    },
+    "A3Benchmark-TS20": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "ddee145db5e3cb8f2751f444be26c841d460d207f0ecb038b13ff014c2b5ef48"
+    },
+    "A3Benchmark-TS21": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "ad82ccbd651f706cda6d062e12d5642517aa7321660279d978c9006a57d8ce5c"
+    },
+    "A3Benchmark-TS22": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "09d5d46369396c23202aed35aaee373b6022405690d7976896c560acd7c0b7bc"
+    },
+    "A3Benchmark-TS23": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "7e6dcfd82db40d3ece6a066cdb02aee1af4933cf0e366af39e8f6b1db981c19e"
+    },
+    "A3Benchmark-TS24": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "03ae4c9d48a0b62b846ce9f292b01c187e0e62be05a578373845c9dca81027f5"
+    },
+    "A3Benchmark-TS25": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "c47780bb205af61705344269073f1e465f05f6880d1d4e8eafd240bcacd333aa"
+    },
+    "A3Benchmark-TS26": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "cd34df5d3fcb90be392b2907f6b496b7626ffa76a999605cd86eabe8974cc80a"
+    },
+    "A3Benchmark-TS27": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "5af2823afa39d8e0f746a69ec95e096d5e9da8ff02b1cb5d10fbabe6a79a4ba9"
+    },
+    "A3Benchmark-TS28": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "a09c09edfad392db4df3b244e86c8a10112a83930c580e65e9a5f5970a8e627d"
+    },
+    "A3Benchmark-TS29": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "9decdce36487b182ffa27a96cfce14384a10f787b3c236e67e38616dbac26984"
+    },
+    "A3Benchmark-TS30": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "433e5106bccf050565db1db95d6934fd9141f6b9081dd0cad5e091a90269c38e"
+    },
+    "A3Benchmark-TS31": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "e4b9e23afff179cd48eaa9b17cd469165eca78a3a5ecd9f392c7f69f56a5dbf1"
+    },
+    "A3Benchmark-TS32": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "4ff003b21f7aae1e2c714a79ca79835d5f444b4ed14b37851f11e68542289f34"
+    },
+    "A3Benchmark-TS33": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "4ac60d462c1ec9a285ad10abc291bbcb03f95ad3a08c138434c5f7173753f1fe"
+    },
+    "A3Benchmark-TS34": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "f6afb052d5d4024fb478cadcc403ab81c3e50ce5d855201a8da47262cd50704a"
+    },
+    "A3Benchmark-TS35": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "0b030f44e830f0fe4282ffcd6c8073918757c94b8f10d94b6e574abbd6c41bf9"
+    },
+    "A3Benchmark-TS36": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "f291c3711b856b5305e8f03b7eafea268dd18960f31a75333e0778843650c351"
+    },
+    "A3Benchmark-TS37": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "cefe83d64a880796ab1074ad7bac3bf09c4dacff211e388d53c889b9352df327"
+    },
+    "A3Benchmark-TS38": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "06a55a514544015d40c3b9ff960c5144d92297e807c47014b87b57a3c4dbbca5"
+    },
+    "A3Benchmark-TS39": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "d461c87e037a79ba54f22544c6e11cada43c71ecf897b8bdb7d37539f2f1a7f5"
+    },
+    "A3Benchmark-TS40": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "59f4d880c471bc4b0fb01f2cc4e065e8b20d2cbf3e91e380b13a29c0d1f02063"
+    },
+    "A3Benchmark-TS42": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "f07277d011b5122bbaa9250af74d75120145783c63f7210a14cdc4ab9c7e117b"
+    },
+    "A3Benchmark-TS41": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "8f65fe809d983da42e889c42f9a9fd8975cb787c238edd128beb3ac391989e37"
+    },
+    "A3Benchmark-TS43": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "8437dde991a07fa9dd87daf956994b099e795dbc4e6366dcc99d99c3e99e8b91"
+    },
+    "A3Benchmark-TS45": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "d044762ba5dad43cd86024c3b71847db2b9f95f221acb35746a3f24dd7c8502c"
+    },
+    "A3Benchmark-TS44": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "b58ac4b214c877b9605e16342a463febbdc1fe0cee740f61c1e1eab8d355b166"
+    },
+    "A3Benchmark-TS46": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "f9491e646aa97d73c6061ef779f139d3a39e8ab7545abf646dd4238f720352c1"
+    },
+    "A3Benchmark-TS48": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "fcc004457a3a425f8dc1911e400e83b93286c0f71eaf56dd14fcfe2a0e3041de"
+    },
+    "A3Benchmark-TS47": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "3e9a8278f8286dc679bfc37a0f49253c25e5093f4dcc7fa6600d8cb003c0d1ce"
+    },
+    "A3Benchmark-TS49": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "8d33fec42ef33266e34e08d7e05f09876381c855382e07d18774c9ba90d65435"
+    },
+    "A3Benchmark-TS50": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "0a2e2a469951446c3ccf54a72e7ab27984f65aaa56dbcf89cff63ad70ab35ac3"
+    },
+    "A3Benchmark-TS51": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "30066dde7f2808c2cb0d3f961168959457189cdfabd0829e3aa509bdd83149c8"
+    },
+    "A3Benchmark-TS52": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "f874188bcfd8be0b75eceab37da580402abcb83ebeb1c21d7457128aa1e76e09"
+    },
+    "A3Benchmark-TS53": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "acad9e3b1b7421ce921b922c0e893dafcd44ba8f7c23f063c13738ed7db1ba97"
+    },
+    "A3Benchmark-TS54": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "328ec41349c720f529ea624653bc1d74ef37d3e6bf5103a4e5da753e989c7acd"
+    },
+    "A3Benchmark-TS55": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "edc4594719d3660fa89bd1267f7fc40b8d374c3df7d1da84bcc26e33c4f5cf82"
+    },
+    "A3Benchmark-TS56": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "376b9f1b2a0f0a9941bc6d56d03c363c77491308ed2d2a8ea44f7a41194284c2"
+    },
+    "A3Benchmark-TS57": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "7eb7839cdff76adeacaab57b7598de48b3ed05f3fce17957efb4b3ef92759754"
+    },
+    "A3Benchmark-TS58": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "63dc63d865ef0be18c0892159c7ef879a43cb15b1017c4dfb08a73d1726d9019"
+    },
+    "A3Benchmark-TS59": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "cbed67663dd0766ea5a403103aa4a2d66cb50dcada22b92c020eafee3d27fe7b"
+    },
+    "A3Benchmark-TS60": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "7a266db7f109859c33949d5d5fc9aeaccf2cad3c866de0aae6abf45db93a6c4b"
+    },
+    "A3Benchmark-TS61": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "0844bc6ff06b1802a475b6ad2a5a98de32267c2fb9efadbe32fb6e3ae58060d9"
+    },
+    "A3Benchmark-TS62": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "43c93923354608a163d00a4e01d9f819bca7c7986288d6cd5b7bad50579caae9"
+    },
+    "A3Benchmark-TS63": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "22ed5e5cbeb22c21d281562568e0f08345de5aaa5ae6a88336cb238552572aff"
+    },
+    "A3Benchmark-TS64": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "0c176756a448430c39390e215f066d9aa212d0e2ec180310e0ea3f296897536f"
+    },
+    "A3Benchmark-TS65": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "e53b955a1f4ac9727c5e7f7f7e919a840cf0dfd9638134c4ccff62aadb1fe397"
+    },
+    "A3Benchmark-TS66": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "8e88677ca693a5849b4f9bef2bd3573c38f1e0c3a24d2c9b9d7265627384da4e"
+    },
+    "A3Benchmark-TS67": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "9e35a709479323d5f0c055c983c425b6b060594d6ef45cfb4b05f46f020bef98"
+    },
+    "A3Benchmark-TS68": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "62b27bd1528c7e8dfab7bbd53ab88a2ca64814a23ab6a7359e8531fdff58cdd9"
+    },
+    "A3Benchmark-TS69": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "eac406fb9a6e36d93418715fda722ed3d3c2c2441ad05f4bafec830ee2b7ae8c"
+    },
+    "A3Benchmark-TS70": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "ec368596fa515ddad766dcc568515fd7d4a300ec631224a2fb7d144285a9a88e"
+    },
+    "A3Benchmark-TS71": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "a956da94eda8b579e10d0013af21d9fd1adecd722f2e5eeb2040c1912cb050e6"
+    },
+    "A3Benchmark-TS72": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "81f4cdd81a471706e1db0488b758c5a8391e2d545d66d100300ba6b6277b7947"
+    },
+    "A3Benchmark-TS73": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "a18ef5a192f0efdca770ee197c1ed2b4398e14ed8671f8ceee8c675b6cb23119"
+    },
+    "A3Benchmark-TS74": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "957265d1757be33ecbd088bb74d67531bf6c77344f1e192438ab0ef1cfa6409e"
+    },
+    "A3Benchmark-TS75": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "6041e4c7bd19ff89321738b0f71b3f2d202ca86c91951a29c3ae1e4f3e44cd7f"
+    },
+    "A3Benchmark-TS76": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "1e1219b5a1faa0f85dffe1633328d421c9657872f9ecd175942ef1619f68dc71"
+    },
+    "A3Benchmark-TS77": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "fffe802519d4e1873a477feb7756d0a4087f56958a09e7220c3537c43e78eed2"
+    },
+    "A3Benchmark-TS78": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "1eefafc57f9710827ff8aa697ed5ea72e7c1ebfed5b01cca11d9be1ef6a53a80"
+    },
+    "A3Benchmark-TS79": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "bbe89ad61f39c687ecbd3eb3a0a41a14b2824d4ceb6dbe6e260f49da69aeb511"
+    },
+    "A3Benchmark-TS80": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "e87528a531a3da7e09fe76e93b88a7e1427f88d9bb120dddb20febb9c573632d"
+    },
+    "A3Benchmark-TS81": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "d348e3d52fc42307e0c4fcbbd0de157e17aa4377a4e4c9c2e89651d824727c06"
+    },
+    "A3Benchmark-TS82": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "85e475add86f4c62f46943b25cfa6a418236c2f8a81e0a80433f36b7bbce4180"
+    },
+    "A3Benchmark-TS83": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "981cfee0af39fcb079bd2c7f481b2d7e5b6c5e3dfa4186d792e000eb5c6588c1"
+    },
+    "A3Benchmark-TS84": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "81a544428b89793b6bd5f179ea8d786ce149f5efae2df902d0d1a16a22f1f6e9"
+    },
+    "A3Benchmark-TS85": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "58dd2dbc47f7f3bfa017afb8c0cd808d645670c0f6563b65a7868d5a5160ad11"
+    },
+    "A3Benchmark-TS86": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "6479df802bab76fa868a057f0d34ac950a6052ae68ff8c01886c405941e3876d"
+    },
+    "A3Benchmark-TS87": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "510bc651f09d8335699ecb2e5d72e1ee025776e2a9a0f2add6dd27ef9fd3bae3"
+    },
+    "A3Benchmark-TS88": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "ed73604de3e0b42840e2fe034bc4fe743dd90e4314ff10547ca8328f7797f5e8"
+    },
+    "A3Benchmark-TS89": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "8ad3a1d0675220e33c96dd3b4621dd801b14c68908c5e6f3a9f7dee9b92bea19"
+    },
+    "A3Benchmark-TS90": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "a6db0954461f67ca1b8f2be7d68ec96ae931fb8b67ca93d38215c3a351bf685b"
+    },
+    "A3Benchmark-TS91": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "4e8840b04a1e3956339a210c5e4ef81cae6e08fac2671eaa88d572e2d6b2df2c"
+    },
+    "A3Benchmark-TS92": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "ef5bf4fae7a759b76e1793095c5e70a3b3360bcba528811e0c8ed0d875205bd1"
+    },
+    "A3Benchmark-TS93": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "4a736f292b623ff9a59b2fca3d2dd85f9143e6ec8ab0034b5aaa516425d7c1e3"
+    },
+    "A3Benchmark-TS94": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "04e968c1d1e4d1688f04eddab24dbb1e98458754aa800461c17f698cc72f63e0"
+    },
+    "A3Benchmark-TS95": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "428489a04c96a37c9c0e72dbfb383d0bfe12cbaba61ba27c5225f674414e7651"
+    },
+    "A3Benchmark-TS96": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "bd1d8183c9593f3de5cb833be22e7a31fc06dc1e06d1d88c2c29c1c50585ac3d"
+    },
+    "A3Benchmark-TS97": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "32c6f730a9c6401c4c87e9d389344254e36c0616133b7e826f563e12a74fb326"
+    },
+    "A3Benchmark-TS98": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "4ab0b0b8fa0af4e6f2bd64178cf2e82dec9f83bd0566a4f962cd27a0a5d8fb9b"
+    },
+    "A3Benchmark-TS99": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "5875e5286365e67b38f64ab1944561062a1c05662262817f27b3f584b890c6eb"
+    },
+    "A3Benchmark-TS100": {
+      "bench": "A3",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "240db096d0bd7c02870cfece4a35e233c5796d5a6104d990c42fce4880b1a6d0"
+    },
+    "A4Benchmark-TS1": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "ad4e8f29e2c28e91635c532746189fd449bf513303e40b85334ecf39cd62a8ad"
+    },
+    "A4Benchmark-TS2": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "a68f52c68f0b72ee0de739fcbc1d8b8c6dd09d54eb428e17f69c0a50da3aaf21"
+    },
+    "A4Benchmark-TS3": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "b3eb441cde69a94ee9aaaab27faafebf5bf762cb42115de5823926f6851a7afd"
+    },
+    "A4Benchmark-TS4": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "aea5942376f33821cf3c6a70209c258d80c6133ba32b3bd7d49b657b03b92779"
+    },
+    "A4Benchmark-TS5": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "431c58b2a45e27d78736c4bfe6a54db1e3af033dc408b60a6fdfd6fe2929bc43"
+    },
+    "A4Benchmark-TS6": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "4fc59c74e89c418328d47390ce8c0cc7598ea2bb7231ce81f92ef5fc07842405"
+    },
+    "A4Benchmark-TS7": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "6e9c7faf319335de293b75cbf35a448d4fc3350db8900c9bfa32d36e522d65fb"
+    },
+    "A4Benchmark-TS8": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "b8cc11b86e1c0fc38a5d03409177d97c40a8daff7aa75c6a65aa0757ac7f85a3"
+    },
+    "A4Benchmark-TS9": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "f0529d4bdc9ecf14143835c4c6cfd2de3854b4a3e7b06836dee1eba1d29306cc"
+    },
+    "A4Benchmark-TS10": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "d0ef40b20dfab0078e38049162c20dac15e6a1b724f8e888988b2d49ae457a3e"
+    },
+    "A4Benchmark-TS11": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "0991504a08235311939ee3fc55212c932447dd2035bfb546238faf0d5417f8ff"
+    },
+    "A4Benchmark-TS12": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "5dcf8668ca2c6c20b2c46d614ce93db73be09dfb505656adf8f35f21479071e1"
+    },
+    "A4Benchmark-TS13": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "f8cffd7d5be9fa75b2ade745f76f4fed09edf6c2732885302a0b9393ce382520"
+    },
+    "A4Benchmark-TS14": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "f58743df85c598d496e7ec7188230e594e081915e693974f4370baeb328a64bb"
+    },
+    "A4Benchmark-TS15": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "12e1b71984a923c1313d0c050090bc453b6590ee84651538a5b5bf8286f5b68e"
+    },
+    "A4Benchmark-TS16": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "d02c22edca49bd6106e496f3055db196ed99b5c7629fead2a6ac5a342849fdc1"
+    },
+    "A4Benchmark-TS17": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "d81c428d8ab9f78957f7217f1687a42701bb7b44815db9a04971d327ac1e251c"
+    },
+    "A4Benchmark-TS18": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "81922f685533b4eb8fc026c42973226a12914a3d578875045bfda352d2a8be06"
+    },
+    "A4Benchmark-TS19": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "0fa95b9b47bcd323e460949e9302c1a393a1c6512bd2c676a98cb4b8904e2b12"
+    },
+    "A4Benchmark-TS20": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "9bad66a0c617397b2a956e6862ea380eca4c0170d0b0a53c1b1e79ea7bf07716"
+    },
+    "A4Benchmark-TS21": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "7e18bbd6c712d715587d1b112bfc20a6a4730beaa10fe480271ebe13057fd43c"
+    },
+    "A4Benchmark-TS22": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "0e0f853cb7da8adf4f11f6ec0391f7933f8a720f5c42f875d7e8a3ee3da5c7ac"
+    },
+    "A4Benchmark-TS23": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "8eff64e92ac267ce1f79c3605a87f9a556ad990064be27b651321dccf14ea30b"
+    },
+    "A4Benchmark-TS24": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "7c04fcef867e9c208aa5d01cd4edfc539e42b0aed962e318e85d40d99267c19b"
+    },
+    "A4Benchmark-TS25": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "f47a6ae09a91586ddf6f89bfe9d45d376971d9baf81c60f3130ea8f462f3006d"
+    },
+    "A4Benchmark-TS26": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "121f68dd55118c0d4dc7c4819e90260a726ff645a18de0292a577adf26daed3f"
+    },
+    "A4Benchmark-TS27": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "378b5bdb52d7235a32948f7cc45d98848d0fcbc5ab3d27ad6c14ae4cf390daca"
+    },
+    "A4Benchmark-TS28": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "1b4b55c2c34cae70d1aeca4d7c35c6cdf47b9b163aead63fdd09aaeb41b33736"
+    },
+    "A4Benchmark-TS29": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "a91dbfeb68fa643a9b53bb8a92022e9ac9a10060406091d9a5fb67b47d3d4fbb"
+    },
+    "A4Benchmark-TS30": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "2d2938d9433fd07a744190628b1d4e75ff14ef99303543a8de290e43a6d09116"
+    },
+    "A4Benchmark-TS31": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "edd436ad9d9f1fb1479429a3966de94dbc05fdd632a04473d58d123699e83cc1"
+    },
+    "A4Benchmark-TS32": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "54c4675a50b598b96e37a8641b2200bc468267718f930c1b88f53ca187c29bbd"
+    },
+    "A4Benchmark-TS33": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "0f77ea529c1b2d539b29e2f728ed6784ee7d04de14bc2f3f4f85bec9b99f7dfe"
+    },
+    "A4Benchmark-TS34": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "5fd69cac217bf48e667513c6b47cc947a7f37a4bf0291f03a05b4a0f620972d7"
+    },
+    "A4Benchmark-TS35": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "1f690df871eec96c30d300cd7494de49ffd92c51ca47f0244c99f14b74d32d3c"
+    },
+    "A4Benchmark-TS36": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "a5a5feac875ddcee3ef857ba5a531f3c610f96ef626f224c076cfda12a0b28f1"
+    },
+    "A4Benchmark-TS37": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "c6f875e176144d9af029ea33ce70023f2b919e632dcd151d49d777ba40d43d4e"
+    },
+    "A4Benchmark-TS38": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "ad2ab9a427a732ac0c47c98504ff2550baadbb058b12b0e6ad01c398af89090c"
+    },
+    "A4Benchmark-TS39": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "ced03dbadc50d6a266fef12e181615f13706d7118f84cd4c58e908bf8e336b19"
+    },
+    "A4Benchmark-TS40": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "2a7673017f479499837cc4234b235e3b2f2bfd3e86eb6f9a780b9b624cdec6c8"
+    },
+    "A4Benchmark-TS42": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "0b9abe497008219b7d9fd80cfd0213f25e0cd5b5319bc11c99d90faef2258e85"
+    },
+    "A4Benchmark-TS41": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "929577a9a71b5c50ad33c0e9c720ecb5218da7e3546ec23d6fc5bc6137ddc6ee"
+    },
+    "A4Benchmark-TS43": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "ebf84be2fe177b69e4b3633581722606313ba23298940380a7e4a077f4f303bf"
+    },
+    "A4Benchmark-TS44": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "74f73f0bd4dd13248c3dfa97b3e7bdfc06b39161040c2b8043b8ee2eb322810e"
+    },
+    "A4Benchmark-TS45": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "6eae8c0cc07296eafac038b5d83d98ff899503440fc38d828199e9cf6ff066c0"
+    },
+    "A4Benchmark-TS46": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "06e7a921bfe8c43392e738f4065bc68b537638c6ac73dca94e347affc692f51f"
+    },
+    "A4Benchmark-TS47": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "e56f827a206d91b9dc53e99dcb1959b315719cf9d43bbb346bd76e030c7de4e8"
+    },
+    "A4Benchmark-TS48": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "cb250d042c4935cb5138917d473386afafd85219535848c1a59f095f04a93862"
+    },
+    "A4Benchmark-TS49": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "d579c529cc6744774f9db136ae14dae98c3d7d59e679e4f50e04cd7fd35c9c6a"
+    },
+    "A4Benchmark-TS50": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "1316378fee9b0a63ad885778c4cf66b2167a53af19cb5decbe195b291214b0bc"
+    },
+    "A4Benchmark-TS51": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "7e97e00152be68f7cf60a84478fc0e579e85a890306923dca1abc91074cc2628"
+    },
+    "A4Benchmark-TS52": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "e2925d747dedfde4920c16baacdf414954e84e46e69cd2861452a60e5c787d34"
+    },
+    "A4Benchmark-TS53": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "b83f3d3c0c71706d51bc12858c42a3da44b315e980114f6eeca7542993d22cb5"
+    },
+    "A4Benchmark-TS54": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "8284443e5c7869b2d2e680746fd8731aaa61abdf6bc3e4763279f15f752dc682"
+    },
+    "A4Benchmark-TS55": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "373a8332915c1e3777dc1d7eb100cb0eb7d5d5634c62623e48e32a8ddf55a9d5"
+    },
+    "A4Benchmark-TS56": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "8230e1e2fcbaedb3e2cec1b6b3d4cf4ccb87cc836955c114ee45e73e91798397"
+    },
+    "A4Benchmark-TS57": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "440d8c5dc344791056f2e885b177780eb846186c296e60af711fc963b98451ca"
+    },
+    "A4Benchmark-TS58": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "79f87d7ced56093cd15a5f80ecfd5f3417a5e660cee4adaff324f7132792e75b"
+    },
+    "A4Benchmark-TS59": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "024ca7eaf7e582c3a848ff10e18883c3dc250471f8133f14a0d7482d78d4dd84"
+    },
+    "A4Benchmark-TS60": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "9eb88b9041d8e7af54e6531a287e7d44d4b5ecbd813afcc01293c612064dccff"
+    },
+    "A4Benchmark-TS61": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "c1e98b8cdc93ae20ebf3c227147442be59c04f49084206ec5cf9684a964f3644"
+    },
+    "A4Benchmark-TS62": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "58ff30a5c39e114dc0a792fc19692d052292ce1c852017ed870f2f313d0df1dd"
+    },
+    "A4Benchmark-TS63": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "7b9d837d7c81c1c97df06fe4b389a04709c2bfa495026fa4b06935af0867c00a"
+    },
+    "A4Benchmark-TS64": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "591527e4f8dbb7511584443e4f4425768ebb7faea97ec531324475e5920e762c"
+    },
+    "A4Benchmark-TS65": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "3a58cbd8fca521c95e9186a9ee9cc7b53800f11b83b6a7b93699505799feb411"
+    },
+    "A4Benchmark-TS66": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "8814b583421e025f1505601935dd3c41e3d7c05430de526f81e3de620ce82d9b"
+    },
+    "A4Benchmark-TS67": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "9e12cb72204010fafe1c3b290a5c085afb580e88ec40f83f467dca478859f928"
+    },
+    "A4Benchmark-TS68": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "27f0bcde171be56677290bb6ea3ec3696fb7af5e07c773d7d90b8317476904cd"
+    },
+    "A4Benchmark-TS69": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "606ed7436243c861c942215d25753065bc666c38dc80c0040384061356160f6a"
+    },
+    "A4Benchmark-TS70": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "277d0ef5c242eba9f8dee78c17cfa502b2b98ae9fc1cd00cfb2f753082a9478b"
+    },
+    "A4Benchmark-TS71": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "4e99a88dbb53b58a72a04d78f412ad77c708356c0ceccd59e23fe2b95d472e71"
+    },
+    "A4Benchmark-TS72": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "0741abfda3ba46255df7419de1b7ab92d681f2ac60de83cb2542dd9e2ff188cd"
+    },
+    "A4Benchmark-TS73": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "4fee07157a96b46fd06c1c6a05ac64137e9774d6096e07ecfd32e54048886706"
+    },
+    "A4Benchmark-TS74": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "7532b0d7523c8551cf4544f385efc211d06272a1ac2a8d6c3f3bd6bffc2efefc"
+    },
+    "A4Benchmark-TS75": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "d8b592c5a339da7d326ef84c96c321b9a3f27c5d469bd42ac158408dc98c571d"
+    },
+    "A4Benchmark-TS76": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "2d272d31fa3864d3d942d7dabb93eca3c2264a48606273e20ad98bdc77acfae4"
+    },
+    "A4Benchmark-TS77": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "0960273c39d40c9043f2998a1b72c316c7f3ec92f6e5b6831a5b47396b442c8d"
+    },
+    "A4Benchmark-TS78": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "4801f903bb19813fa10066e6caf1edd230a0cc2ce0469c6f5d95d8149caa44c9"
+    },
+    "A4Benchmark-TS79": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "0e684fd2ade16a41bcf9493aff913cfde356c2ffa0519ee714194baaa1b91906"
+    },
+    "A4Benchmark-TS80": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "65edfbafaf82c08589cbd3b955e9aee3ceba789dae802b3316db97c19fc0e73f"
+    },
+    "A4Benchmark-TS81": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "a29ead5a5f8bca0149e14d172f3660bc710ff19f40dc57cc0b51dacc2ff6336a"
+    },
+    "A4Benchmark-TS82": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "887e4aae060ad5730604c697e4e0846f35d1fb7344d6255f4f3f93972a43b236"
+    },
+    "A4Benchmark-TS83": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "0e94dc66269cc140bed0e5476db0a905f8d96d30c31ddc6cc1f41d0dddd0d633"
+    },
+    "A4Benchmark-TS84": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "e43e3247353d990a7bd75310addb406ecdbfbf7ee523898fa067d511ddf8ad23"
+    },
+    "A4Benchmark-TS85": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "44b0dd8de9490a40bf3ed4598999ed84b1e023a39959d39c055d26ecd08fb8b5"
+    },
+    "A4Benchmark-TS86": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "c2051ab00b5407e046c6897792204750133e6225cf86dd2f313a57c6213b9f6a"
+    },
+    "A4Benchmark-TS87": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "a37db8a455068986576d6d0e47422e96b7d420ee1a0f5a4c24d60df329efd0ee"
+    },
+    "A4Benchmark-TS88": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "7a0c9efda8071d63f08be5987fae5d58a2c32a8b559167dd786e156d07a7effb"
+    },
+    "A4Benchmark-TS89": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "f7f9163658c59c70ab27937c229692aac31a8a99ef6deff841f792772e3a186c"
+    },
+    "A4Benchmark-TS90": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "36ad931b0a0c5f96a0337450269c3a403e20fef0543bae110893a15a4ef36d20"
+    },
+    "A4Benchmark-TS91": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "0457d24e46222e4d86966259c61ab06941a0dcbb820b2194956aec1a452ae212"
+    },
+    "A4Benchmark-TS92": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "8b1a221f6bb67c1f26d5f741e356f45d5303676038b17295b164218033c46989"
+    },
+    "A4Benchmark-TS93": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "ccb4d26764d38c22aff5715bf360d737f9d79fae3b5a2905d90c06015d584f7a"
+    },
+    "A4Benchmark-TS94": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "fa130bac377008876be8c9067d4df415849bcf3f2ff1cefc433c1be42b01fd80"
+    },
+    "A4Benchmark-TS95": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "b1da398646b85d598b52c92194341a3f3d37970fa21f46f922d2e726ab590ffc"
+    },
+    "A4Benchmark-TS96": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "bbe41ab0062420af3f0535ab0dbf6398f572a872f31db07cb086b0962c5ffbd0"
+    },
+    "A4Benchmark-TS97": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "55c70a1922dbf24cf18657f0a6a93e71eb47ce5df06ce367d85ac85255e6d0a8"
+    },
+    "A4Benchmark-TS98": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "f56138a6293baeb93e40149b0c1092e2c8fb8c462619a8436c4d886e2ffae94b"
+    },
+    "A4Benchmark-TS99": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "2424e96ccf82bc3628f816ec02c020e228c218e99ff86b743690b318dc954b53"
+    },
+    "A4Benchmark-TS100": {
+      "bench": "A4",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1680,
+      "Tc": 1680,
+      "scores_sha256": "1598163ea9c518cd01a7750b1bf0f6c3f1a0a0f505b2de30d07c5295fb1ead8c"
+    },
+    "art_daily_flatmiddle": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 4032,
+      "Tc": 4020,
+      "scores_sha256": "d417e7c90aa3910abe83fabd4d0e5170909d73984c8ef4783fab1bf21a2e18c2"
+    },
+    "art_daily_jumpsdown": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 4032,
+      "Tc": 4020,
+      "scores_sha256": "fb3100f287d08b90e327a51c520e2ef48eda1fe3302ea12668dcd9850c239cc0"
+    },
+    "art_daily_jumpsup": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 4032,
+      "Tc": 4020,
+      "scores_sha256": "d81370e7ef6c02a9502e38e5aefab1e490c19c0331bce7f748242aef1e074ed2"
+    },
+    "art_daily_nojump": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 4032,
+      "Tc": 4020,
+      "scores_sha256": "f5b7724e6a08629e1dd1514b71d5d46db14a555189868053b5f8ce015cd319f4"
+    },
+    "art_increase_spike_density": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 4032,
+      "Tc": 4020,
+      "scores_sha256": "43a5c2992c0d176ee301e78ea9e27f8e3995488007d7c320ec4ad50d33928fce"
+    },
+    "art_load_balancer_spikes": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 4032,
+      "Tc": 4020,
+      "scores_sha256": "ead024d6882c20a826a59a4ef1f4c39f0e5de11ce54710e4c0d8d92c99b4a81e"
+    },
+    "exchange-2_cpc_results": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1624,
+      "Tc": 1620,
+      "scores_sha256": "63b0c435e3e302f070aad02442b7338826a6ed8ba5787917afdba9a8e9b58fd6"
+    },
+    "exchange-3_cpc_results": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1538,
+      "Tc": 1500,
+      "scores_sha256": "938f7d215a75bf140021c353dcc8d15c8334c8bf949f67964513eb48bb70f4ea"
+    },
+    "exchange-2_cpm_results": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1624,
+      "Tc": 1620,
+      "scores_sha256": "6283e5c0988d6225c2ec1b46b2e4d5c8639d0e0c83fd6c20421ae9e0e0df09cb"
+    },
+    "exchange-3_cpm_results": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1538,
+      "Tc": 1500,
+      "scores_sha256": "b4ae95d22cb5e07a3dc9fc3a18d39dd9a67a4a6afb4195ac37804f1e9ab9e082"
+    },
+    "exchange-4_cpm_results": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw",
+      "T": 1643,
+      "Tc": 1620,
+      "scores_sha256": "9ddc5a0ec37224ca8859af742199db5f76922c3f934d60678a722695ca2189da"
+    },
+    "TravelTime_451": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 2162,
+      "Tc": 2160,
+      "scores_sha256": "0623b1e45425bbc33211c96f5bd0b38b72a188a2597847130348ee98063bddfb"
+    },
+    "TravelTime_387": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 2500,
+      "Tc": 2460,
+      "scores_sha256": "2c0cfbce91e7fb00ac57e096fbe680825bac4291ed5cd63bffa3056c81d907c2"
+    },
+    "Twitter_volume_AAPL": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 15902,
+      "Tc": 15900,
+      "scores_sha256": "e7f4fa7a4f4571979ac444b6d0ad30a5fce87860354d0da217bba6004fa0ab56"
+    },
+    "Twitter_volume_AMZN": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 15831,
+      "Tc": 15780,
+      "scores_sha256": "6cefd64952aa09641c5425685ba26d6830138a009e772713574c8f51c44a375c"
+    },
+    "Twitter_volume_CRM": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 15902,
+      "Tc": 15900,
+      "scores_sha256": "5a48f2bf2342b9ee56efe6e41571de79b5a6483e433858b1fa1bb06dfdd34a65"
+    },
+    "Twitter_volume_CVS": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 15853,
+      "Tc": 15840,
+      "scores_sha256": "df0ad52f0d033241e0ad9290aa4023c2c4fd044af73505fa389bffe16e8459a2"
+    },
+    "Twitter_volume_FB": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 15833,
+      "Tc": 15780,
+      "scores_sha256": "31b16ad5f26b603382eedd3be2fccd5e27f70d1a102715445e61e8e653d9fcd1"
+    },
+    "Twitter_volume_GOOG": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 15842,
+      "Tc": 15840,
+      "scores_sha256": "469ad90fe60adde5ebfc3239e6aca83e8ffacd7dd1d82406d9d967d9da0a24d9"
+    },
+    "Twitter_volume_IBM": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 15893,
+      "Tc": 15840,
+      "scores_sha256": "1bfd3e37d9e0445c29772ab3efe4867be9c61a85b161910bdc4209132da8ca01"
+    },
+    "Twitter_volume_KO": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 15851,
+      "Tc": 15840,
+      "scores_sha256": "e6ad7a5762ac426a4a1b0c89b5a2835a3ad0d41c25875cf10b638f922852b338"
+    },
+    "ec2_cpu_utilization_24ae8d": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 4032,
+      "Tc": 4020,
+      "scores_sha256": "0ff04469f9bdc9b7de919ebbbb118ca0601a96f74215bae884c413b85a7007a6"
+    },
+    "Twitter_volume_PFE": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 15858,
+      "Tc": 15840,
+      "scores_sha256": "5999f73159bcf2b907e9d401d2681637a89a1cab20afc7ffbdc193882c952d13"
+    },
+    "ec2_cpu_utilization_53ea38": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 4032,
+      "Tc": 4020,
+      "scores_sha256": "f974e8cbb36da3376cc5aeb85c6b49403048763b28a56a87d3e6d1a29492cbdf"
+    },
+    "ec2_cpu_utilization_5f5533": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 4032,
+      "Tc": 4020,
+      "scores_sha256": "405089de6bc3d6cdf82a3196163523f341dacf383aa4779e3d9e987c2928f97b"
+    },
+    "ec2_cpu_utilization_77c1ca": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 4032,
+      "Tc": 4020,
+      "scores_sha256": "ba511d58f257c0a1ad8ea1566de97352a76c1a51bbefe1624e3b622ce9cb5734"
+    },
+    "ec2_cpu_utilization_825cc2": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 4032,
+      "Tc": 4020,
+      "scores_sha256": "3d407190bfd4a0528ac8a7b55196370c6d3ed198174f56a2dff66d66208bc103"
+    },
+    "ec2_cpu_utilization_ac20cd": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 4032,
+      "Tc": 4020,
+      "scores_sha256": "437d32b40a99eef0ee2d715efbe5eef53ea48f37f7e1e554f936c77ae5663f8f"
+    },
+    "ec2_cpu_utilization_c6585a": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 4032,
+      "Tc": 4020,
+      "scores_sha256": "80924135a508f037fb533c08adb31f22378bc5ce01d786e2e5e1ac480737bf6d"
+    },
+    "ec2_cpu_utilization_fe7f93": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 3958,
+      "Tc": 3900,
+      "scores_sha256": "26e5246839f7fdcbcf617edecb984bf3310dd2543244880c78532a3934889ac0"
+    },
+    "ec2_disk_write_bytes_1ef3de": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 4730,
+      "Tc": 4680,
+      "scores_sha256": "8947cf43a5dcbe5e1c733e66da8dd38acf1a82b3b13f9d0618f227ae505bff07"
+    },
+    "ec2_disk_write_bytes_c0d644": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 4032,
+      "Tc": 4020,
+      "scores_sha256": "e4b98e16bbf0dc9649155430fee3da084960d5647b1fe6514bf31f45bda6cba7"
+    },
+    "ec2_network_in_257a54": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 4032,
+      "Tc": 4020,
+      "scores_sha256": "ee7b6384f30c7a4ae7a23cf9f14aa77675b8a0414c2e2e250077ca4652478ce2"
+    },
+    "ec2_network_in_5abac7": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 4730,
+      "Tc": 4680,
+      "scores_sha256": "8e9bc919f6c2d4f71b1bb9171eea1d443edff3bf41f8bbd7be9eee1bb0241f00"
+    },
+    "elb_request_count_8c0756": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 4032,
+      "Tc": 4020,
+      "scores_sha256": "0e3a227fe0f116f726e3024a096cf39f6dbfbe5f9ba75e714d127171b9e5345a"
+    },
+    "iio_us-east-1_i-a2eb1cd9_NetworkIn": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1243,
+      "Tc": 1200,
+      "scores_sha256": "34538193fb1d4d2d4454e1645b104989be3ce3ead6465ea88affdeeee9a51873"
+    },
+    "occupancy_6005": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 2380,
+      "Tc": 2340,
+      "scores_sha256": "4820b58100b48b58cf1915c5cb5dc99f8a12c7b18e7ec2d4f0cca074204589cd"
+    },
+    "occupancy_t4013": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 2500,
+      "Tc": 2460,
+      "scores_sha256": "2428138b9515e008466684b553b874fbb02d27d5d050c93b7956a59822de6af8"
+    },
+    "grok_asg_anomaly": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 4621,
+      "Tc": 4620,
+      "scores_sha256": "f2da2a0f5f6712adadbed05b4f758330a118964fd735145fb53e8a12b8140b56"
+    },
+    "rds_cpu_utilization_cc0c53": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 4032,
+      "Tc": 4020,
+      "scores_sha256": "dc0ec960b9e2dcb2c7ed374683a56d07478ff7516cfebaf0cdb3d3cf79f1b7bf"
+    },
+    "rds_cpu_utilization_e47b3b": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 4032,
+      "Tc": 4020,
+      "scores_sha256": "5b626e7431f70c72a2163d27b7e8e444eb1395fb496369e0e6515238ba0db36e"
+    },
+    "speed_7578": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 1127,
+      "Tc": 1080,
+      "scores_sha256": "4718cdf5b9281e32c6d430622474b2ffc714dad9fbaa4132692e500e074a3699"
+    },
+    "speed_6005": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 2500,
+      "Tc": 2460,
+      "scores_sha256": "513a91f4a3a8cbda654cbc279d715b3dd9da876ab03208dc6dcbd8a2e1eecd27"
+    },
+    "speed_t4013": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 2495,
+      "Tc": 2460,
+      "scores_sha256": "e8e66a8874f732ffbfe184173c3ec4bd825944a35b4cfd72112c50cdc30a2e76"
+    },
+    "Twitter_volume_UPS": {
+      "bench": "NAB",
+      "dir": "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw",
+      "T": 15866,
+      "Tc": 15840,
+      "scores_sha256": "3a0e808b07f09052c34438851a4f4a63f2b0e8172cc121e60acd18b68c4b7676"
+    }
+  },
+  "p2x_numeric_sha256": "f647c77e775793c16fc346993c48f739162219f87c02e343224b6351daaa9f9a"
+}
