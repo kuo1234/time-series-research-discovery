@@ -1,0 +1,42 @@
+{
+ "digest": {
+  "stage1": {
+   "n_npz": 30,
+   "n_manifest": 30,
+   "mismatch": [],
+   "missing": []
+  },
+  "stage2": {
+   "n_npz": 30,
+   "n_manifest": 30,
+   "mismatch": [],
+   "missing": []
+  }
+ },
+ "ap": {
+  "stage1": {
+   "n": 3600,
+   "mismatch_6sig": 0,
+   "max_abs_diff_vs_csv": 4.941267647551317e-07
+  },
+  "stage2": {
+   "n": 9720,
+   "mismatch_6sig": 0,
+   "max_abs_diff_vs_csv": 4.969023303519338e-07
+  }
+ },
+ "er": {
+  "stage1": {
+   "n": 3600,
+   "mismatch_6sig": 0,
+   "max_abs_diff_vs_csv": 4.985250737776781e-07
+  }
+ },
+ "cells": {
+  "stage1_dAP": {
+   "n_cells": 36,
+   "max_abs_diff_vs_csv": 5.24133333262844e-07,
+   "note": "inputs are the 6-sig CSV values, so ~1e-6 rounding is expected"
+  }
+ }
+}
