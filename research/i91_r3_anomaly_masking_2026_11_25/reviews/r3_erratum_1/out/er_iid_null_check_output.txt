@@ -1,0 +1,2 @@
+SPIKE4 (span 4): k=20  k/(k+1)=0.9524  Monte-Carlo mean ER over 20000 iid N(0,1) vectors = 0.9524 (se 0.0003)
+REV16 (span 16): k=32  k/(k+1)=0.9697  Monte-Carlo mean ER over 20000 iid N(0,1) vectors = 0.9700 (se 0.0002)
