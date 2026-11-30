@@ -1,0 +1,3166 @@
+{
+  "scope": "exploratory_exposed_yahoo_nab",
+  "candidate_mode": "RS_SOFT",
+  "candidate_arm": "OEWKg",
+  "archive_arm": "OEWK",
+  "archive_revision": "547f3e9eaf05350cd5defa0f00d2c942db540a3d",
+  "archive_sha256": "20a7d8e7d63edb39d4bcce8f48505edf7f6731d92d97ad652b2c29c7477d9372",
+  "upstream_revision": "0be0fc57112debc488b646202884547465d4a0fa",
+  "weights_sha256": "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba",
+  "stats": {
+    "encoded": 16909,
+    "cache_hit_mem": 5788,
+    "cache_hit_disk": 0,
+    "t_render": 0.0,
+    "t_encode": 157.6204309463501,
+    "t_score": 57.8341123550199,
+    "n_series": 872
+  },
+  "versions": {
+    "torch": "2.13.0+cu130",
+    "open_clip": "3.2.0",
+    "device": "cuda"
+  },
+  "raw_series_sha256": {
+    "A3Benchmark-TS1": "6293cfb440991468a108dbe135b02b4652b4b249f884623607c2f27b57e1f62f",
+    "A3Benchmark-TS27": "7ed523daf9d0315d3c8e1540443eea357efb036d4866885ae1a2c7eadaba986b",
+    "A3Benchmark-TS39": "253ca72247066f7afaa83e2b7504082b0222ce1202c9512e8d4549d34d3bce0d",
+    "A3Benchmark-TS42": "d0e4ee54c14b2ea6c8c8b7518a43726a2bfcb87831f51e2dea57e0bad3661d9e",
+    "A3Benchmark-TS48": "06282cda0cf4288d1cae8c9f8407a8b9a898865cdaf707461c131001c0f76b49",
+    "A3Benchmark-TS55": "54a4b7a31104137b05c6addaaf15589d513bac1d8a91a78ba4d2cc3fa836dac4",
+    "A3Benchmark-TS57": "fe406bc20934660ff56a9f4700d71875a4bd9e4c9288db266ca1370640fc8d1f",
+    "A3Benchmark-TS76": "233e64322a893390aec6c816bf9d2aec333ced50c0c3b652b31257599e4beea6",
+    "A3Benchmark-TS79": "39d219164a1e76f5e584156456a1dadf0b280805fe1231a979a2fb4d1fb87326",
+    "A4Benchmark-TS10": "028f5601df2c3b2135bef9c2a9807db5c20656a0f3a7f6cbc6749e3f1ec0c8d0",
+    "A4Benchmark-TS34": "40c1da17c869e25abc35b82d2e8345a94c6cab0faa55932caa0b9f3f66a91b88",
+    "A4Benchmark-TS64": "0537bde93246d10b0a0f1b87e5ec172f347377ab298602856b586981789dfa12",
+    "A4Benchmark-TS65": "aa3dc8efe204441a52cac6a07c7326f01af36af5e2c461c450d827a5e865a016",
+    "A4Benchmark-TS69": "c3b299f6c21932e90e3bf4d08e2570c381c43ac5f1955b8a4c0b6dbbc2efe8d3",
+    "A4Benchmark-TS75": "1f1ffb8fe45c02dca707bdc418454c81f281ae83282d2f3bc25ca6b31c4ca013",
+    "A4Benchmark-TS76": "15a0eae63ec01c3153e654d72d4c27118c17d017a4d121f1023df0d5e11591c5",
+    "A4Benchmark-TS85": "ae81a83e2b8d8d5c4a80d4089503a097e534089a5d8151bb8d299a3c63e15d6b",
+    "A4Benchmark-TS95": "d515ec49643c1394331a5427051cb4bcf4b285a94575262b7e87c46fc344667a",
+    "YAHOOA1_real_13": "7608c99d2e79e38e34e182620fbc16d4f5d6f9b313df1a7c9a2fbd82eb45a959",
+    "YAHOOA1_real_15": "0b57f77c58657cdc48a3609edf69e61a61376757a0c62fc3e5c265deece73345",
+    "YAHOOA1_real_27": "9bda1b32df263073697508ef09e360a14fd7436a6fd06011e32e8e1eb56e971e",
+    "YAHOOA1_real_34": "815bb58c0ac7864b2b89fd7e23ba306163f4753a162861428cc6217b441bf636",
+    "YAHOOA1_real_43": "0f1b86747fe81bd8ed2b4fa4ad875d6af315b380ac848410b3c1039acfc488da",
+    "YAHOOA1_real_47": "ea32f300656fc3f7d40dfe0d598cae19829180a32b89268e3a6de78699a60de4",
+    "YAHOOA1_real_55": "dd0259b78563594c4acd4e5ccc5c4f8012ee794d87c94ec89aabd5136bbff09c",
+    "YAHOOA1_real_57": "981051b4dcb8fa937cf00b78ac0c43d5b2040f9c56d377c13fa11c96a843e237",
+    "YAHOOA2_synthetic_25": "3ee406224609160de36e3ed95e1af2517bbd0168524b00609d184142a2a13efb",
+    "YAHOOA2_synthetic_28": "6fb45afa6b5f103a0ad341ff3c19766b71df2adc4d7394b34cac72d78f75758e",
+    "YAHOOA2_synthetic_41": "3c76c89f20986dfa3683eb8ca76947fc10acab60a9ef80923856f883c2e7be88",
+    "YAHOOA2_synthetic_82": "67303687f63a8fbfd5a6f0b1e6097929ac253da1a34910d48461b85b92578ff4",
+    "art_daily_nojump": "b60ade44068c7f4dea70a3dcc0a4358bdadc0837e6079893580d2f66853a5f90",
+    "art_increase_spike_density": "4c7788be604f93c9882bb7dbe3c1389710ad3f9b474de6c096a2b044c2d66826",
+    "ec2_cpu_utilization_53ea38": "16090cf87f98951343fca2e880f6847aa547dda55fbbcc1af8ab265a9ff28ac8",
+    "ec2_cpu_utilization_fe7f93": "7a8a55a9cc3eeff9414a46c658eea759c900c9290f854f37226425e0ae4039dc",
+    "exchange-2_cpc_results": "4c9c8df5cb185183af2999b03cfdc69355f2ce9af96012c97c7f5e7273d0893e",
+    "exchange-2_cpm_results": "291f48b7e8e0bffd7c7e4e117cdc0e9670fb06b6c62c92e58031a5ba6908c5d9",
+    "exchange-3_cpc_results": "005a3720dcf460b8e41898b79280edb6799a40c785a377b24cd64aea5f440ca3",
+    "exchange-3_cpm_results": "27c382f6449135ca3ed9b59b1488a8d3efa93e28adf33da60211de0b259f65ab",
+    "exchange-4_cpm_results": "3f87aa83f17c27840419529d894eb0abd05f5930131e47c93e83afca5325436d",
+    "occupancy_6005": "41c348010b7a7a6fdf8690a36e52c338c2ee7e9803c355141b89f713f7aae03c",
+    "occupancy_t4013": "45e24c56011d8360fcfc812834fa55ccaca0a420e3b0b99bc0b3738e7c44e4a7",
+    "speed_t4013": "d00a4fbaada4397857ddbe3741b5dffc96c62ca15fc796aa282a975d6ce34282",
+    "A3Benchmark-TS10": "594b4d566a0553997bb085c44c874adad0ec985ccf0318cf72f318b21f668028",
+    "A3Benchmark-TS100": "7d3a7f8c4e981b1ca05268679e971a4fb363f2e2c9f6e0aacd41aed7e602e06e",
+    "A3Benchmark-TS11": "2e3e42299449f29629c8927d67bd178031df5a826d83ce138ad5262d4734e634",
+    "A3Benchmark-TS12": "0ff630b2620555b7aca3a43700a08ad9e98906dbea2d3c0d6360a6d242e27ee2",
+    "A3Benchmark-TS13": "16cc326dd681bcee98b2ff905bb73ee00cb1d812868c32947f8bccef1259e717",
+    "A3Benchmark-TS14": "8d2a73db01f7cb8f92e1206626e83e07f294f5d13debbb12010072bda994ef76",
+    "A3Benchmark-TS15": "b35624e636b9d72dc823a95bc0d4960823645f6af22a6b0ce3c5a85aaeff572c",
+    "A3Benchmark-TS16": "99db0e939321861296f09060d7ae7cddd24f3539b3f932e2f500518b1bb3de7b",
+    "A3Benchmark-TS17": "9cae695528cd4ef884f6f35f23d175def45bec438bb8228d7db51b0faf129dc0",
+    "A3Benchmark-TS18": "5ee87620cb73e3c3b683d23b64dfe496924fefeb905b2c1b24fee391e8123402",
+    "A3Benchmark-TS19": "6f7f0b20226d3fee24126a681e7027152ef865b3a8c9ed5e156d6fca26984fa5",
+    "A3Benchmark-TS2": "b79cf733c2bee053a345d554bc9b08acc0bfd2128e33f53858e3b1f61dd92a8b",
+    "A3Benchmark-TS20": "8697aa064d35c420dc0154b61ed51f899aab4375e83a3ee2bd38d7ca98b511de",
+    "A3Benchmark-TS21": "923c67d9c5e1c5bb4cf8a9e20ea198836cb39c648de2cbb89ae5d9c66ad4920f",
+    "A3Benchmark-TS22": "7ec1fdd11e36c811efa8f9152989300a92f81383eff5cd51639ff7b4e01d5eb9",
+    "A3Benchmark-TS23": "9fd9b4f04c6a6e1ca9c5246b0f95a9901953099c532206870db4619be55545f1",
+    "A3Benchmark-TS24": "55ee5809da4520270018f5b9b9330b92094bfa4ca4e1bca8bbb5329a6ef4184d",
+    "A3Benchmark-TS25": "55513d2727e2631be607cd330d840d18b6911f892d6cfa42d81887a09a10ad9a",
+    "A3Benchmark-TS26": "2dbd0e050c04fdb65c450e5ad09eaae0f3b03504cd31596320c87865478055fd",
+    "A3Benchmark-TS28": "e2bab677f9fb57d4c301ae492d2ebf61e0d509405a0653b7be4f601bfc08d68f",
+    "A3Benchmark-TS29": "e4e8768120dc15268f92fa604f9ec25bd4b75159d62549098c3b1b1111d0cf02",
+    "A3Benchmark-TS3": "e59a0c2b9f69afca212a3c3349e6400aa8e6daa500d3238c9de7af2f7fbf7851",
+    "A3Benchmark-TS30": "f97b343216e371b717c831f644336f890a31341804422f3df0d9c86c1472248d",
+    "A3Benchmark-TS31": "6e38f70445e5b1aeafc405a5b19e5a1ea47cb8b79c94c80692b8f651569b2ff7",
+    "A3Benchmark-TS32": "7b3d247d004a279c641d836669089429697a7af0eb062fae0fee8894678c65fb",
+    "A3Benchmark-TS33": "1ecf8036db8dd8d661ed643d1cd6366866e5c69c16512b744401f80dd1d2e917",
+    "A3Benchmark-TS34": "d886b8e2dc84d59c8179feed3e79ad8ffc3cde88c0275479270cc419818824b4",
+    "A3Benchmark-TS35": "aea4798c12b4b340d3647de03e1a0e693ce5424aee1e649478cb96225172a691",
+    "A3Benchmark-TS36": "a7aa5b8685d6857156f2fc8a49326e3ac0a878d5fa3feb45e9e95cdb4d8f1511",
+    "A3Benchmark-TS37": "ac0a27342c47b4aa9d89b4c7dc44d2c9d5f9d9dbe0bada408334d08ed42c5d56",
+    "A3Benchmark-TS38": "110fad549ee4b90c2611aebc668aa22ff194abdfbc95c7772edf675af92231c3",
+    "A3Benchmark-TS4": "4c279662831cf497ed325cec58d8d9a812406bae774cf8d5b319e8784336aaf4",
+    "A3Benchmark-TS40": "7e210a2fd82ac2312921ce03dfea03917319cbe70ca622d275c7b0f3e7c3bb03",
+    "A3Benchmark-TS41": "c2a70ba729fe82bc5d7356c890fcf9821cacfee7e19a5604b453e4b7a6a744c7",
+    "A3Benchmark-TS43": "7bebaaf89bf155f5be64179b0f62a18ff9530b04751ac232f09347bdd1356a91",
+    "A3Benchmark-TS44": "81ea63962355d19d046e3d35efc7039a660a969c54031e968bbd7456ddfff561",
+    "A3Benchmark-TS45": "70c6322e80cdf0aef0ba0683d10a86c4be4bcfaa29706e0c2ecc63f5576323ce",
+    "A3Benchmark-TS46": "ac91abd03250ba77309ff3b2f016111406b43b815d29ac1efbec5f3746c76fbb",
+    "A3Benchmark-TS47": "cc17b3603ccd94f074f039cacac55ef0fa9432c4f6118deb25b3f1f8b162f184",
+    "A3Benchmark-TS49": "52cf53ab4f2f22107fc8758c6ef8f83544b0d04b0ab148a004cfb360499b9290",
+    "A3Benchmark-TS5": "a5987a4c8988a59f4b65741b127f0f832902a9795e38c16b87405cceb56d0247",
+    "A3Benchmark-TS50": "385d3a7e341f401a799c1b15bccdb2e32b7004c3089ea4fdd35b82b1d5c567ab",
+    "A3Benchmark-TS51": "7e5838439537a542fea98ff7d45bb19ee74246c4cda7ab92cca37563be8d0082",
+    "A3Benchmark-TS52": "4da2b24877cdd0a4affc24944a3ce70d2d5ada0e261ce29cc57977871f1ac84a",
+    "A3Benchmark-TS53": "0276dc1addc4bce17f18f960c50e1b1cf9a850f32194816493bfb88d1c1c707e",
+    "A3Benchmark-TS54": "f43fd2ffb0b799bcdf854686e41bd354ba07f5d15ffe797c1c79886d6e64d0ce",
+    "A3Benchmark-TS56": "d38038d98cb212a2ba34d3e24d8872fa45fe0b474b0697296b28f699ab5f4c07",
+    "A3Benchmark-TS58": "6433cdfd2a6b54604117c76c7dd67c3bb110109aa7d7195657586e6ed962a917",
+    "A3Benchmark-TS59": "204e3682a69cfd585072ebc895b25edf595b42c5e6e928957c14757bbe1b1bd1",
+    "A3Benchmark-TS6": "b3f23b7d2e4ebff2024821cc9fd63833096644cb99d7493950ed7f83bbd21d49",
+    "A3Benchmark-TS60": "1c397526975fd5134d68e281d025b8f6daa8f89e4f32ddf0ad96c7a96c1b15f4",
+    "A3Benchmark-TS61": "ab7b37438623ab06085ab639d6e7071efc0af6dd394a18e93306e82170756f45",
+    "A3Benchmark-TS62": "bd44c8a73d094cdadb969990553f8cd610d0ec3576edec4b0daf69a54a27f845",
+    "A3Benchmark-TS63": "cdd8d247b00e0e7b5f37a0f87e5e543bf455f17f954047ca535a8abddfce3e93",
+    "A3Benchmark-TS64": "99276040bd7be6068fbaecf801af4271aee9fcf9e8ffa4cafdd8539b24f4d099",
+    "A3Benchmark-TS65": "fb1d3d088b9ba3255020b8b0ba2b303a52a71e80bbb0932c634020ab3b0e428e",
+    "A3Benchmark-TS66": "382daef6b6d3e98c5a74ee3701718cf62281e84d986de267d1c957d369006722",
+    "A3Benchmark-TS67": "1cb4352d595e83f7cf681b448935fecc32e193afb98b00639aa0b8faeaa73707",
+    "A3Benchmark-TS68": "acf2bfb56b961a2bb7254fc53d350ac5039cb7d2758fedf269157363a76ff466",
+    "A3Benchmark-TS69": "ddec6b3c73100a70d4d78b80050f98a2ff45f0fd824b97d72f0a0e35b106d20f",
+    "A3Benchmark-TS7": "1d3e88c678dfa1b65f238e40fc7702c1415b8399bc81d2ef73107decdfea0698",
+    "A3Benchmark-TS70": "e172aa73e393f0e785bd757afbf737f0c7919b861310764384cfc08bb05ce279",
+    "A3Benchmark-TS71": "446d042e1ebde754eb1cdb67420b122ce1f79663817379ae60075ad773fa75e3",
+    "A3Benchmark-TS72": "9eceb6094df5da41c9a25ba48049b19b41b88c0217deaa635f3be4f56f6f91e4",
+    "A3Benchmark-TS73": "88dc42d82c6ed4cfc251c664551755dc1c20ba61485f31f92ca8ce8275280005",
+    "A3Benchmark-TS74": "d5d0cb37726a9ec2f76dd2af71f59962298cedb684f2eddf25bc7ec00f628e44",
+    "A3Benchmark-TS75": "746fad136e83994fa660f1af4ae2c1e3e4bfa00cd600268b8dfc49d1942f840d",
+    "A3Benchmark-TS77": "e572951f03c774e23bea0c422eb8da9dfe24cfecbabeec6f86f7da10a39ef009",
+    "A3Benchmark-TS78": "90cb9e060d40f305a03dc84111fddf7f5e6e4d65f05e2975668e78f6ea6e20f3",
+    "A3Benchmark-TS8": "fccc5ca3bea47daf96283f4112ea9d92541bc1d46c60ca4cc6561fa788d84502",
+    "A3Benchmark-TS80": "7997842bca2cd42178f8d30c9108d00a04f2a9f456c62b0f10f8e69ec824de9c",
+    "A3Benchmark-TS81": "9f50aeffe02f742abb27d3c0fc3cce8782be5ac9c12d174d03e5ffb1f3f5dd55",
+    "A3Benchmark-TS82": "8d365a001f3d51656dde572b755b3cbe5a47e6c54881cffff016558fbd8cca70",
+    "A3Benchmark-TS83": "0b4264b381a3402f3efa6cc279ef334530024633c43fe2668afd0e24d674db31",
+    "A3Benchmark-TS84": "53f804c2cde331386a3a36c693b1e98f5738a6c084ca8c200c1687a0c0b6e941",
+    "A3Benchmark-TS85": "bbfd603c445fa7402dc0bf0131e565cb215fbbf7eef8db281bccc727fd9c97f3",
+    "A3Benchmark-TS86": "fdd6eb313f3898937dea578aafa9317ec7288362739b55446426c81c44b697c2",
+    "A3Benchmark-TS87": "7fcc2d4e95a27d1ddd2a894bfd6afee71861c2cfdc07afab1c58581f108d02ce",
+    "A3Benchmark-TS88": "9ec939538a2dae2e99360ebf79099c07457a4ad7e840b538db18209b430faf65",
+    "A3Benchmark-TS89": "fe92b66cbafd3218ecb454854ede138ffda23993e390af096de56fb4a393c00e",
+    "A3Benchmark-TS9": "3ef79cbfa747c5ea4e6964085d0af20cdde14f0195be39d9dc73bf1a733c138d",
+    "A3Benchmark-TS90": "8cc70bd045473d473084b6f083bc0db540e2b933c2c03d857b9aab41aa203dae",
+    "A3Benchmark-TS91": "98f73bc3b06d889730521de154dee1e0fcc0651596530ee50797e49609a91687",
+    "A3Benchmark-TS92": "65eecf721fd1312ffce520af63505647d7a646d5bb12e88e82209324bc4c6747",
+    "A3Benchmark-TS93": "58408ad24f58ca382783515dc4ff4efe021e43951d56baeb90523d0b46f95ecf",
+    "A3Benchmark-TS94": "2a2488194d82092e2893d47b5a266575351ab91e969eb517d09d703d4fbdeb19",
+    "A3Benchmark-TS95": "7e83bd72c224f6cf0b4c4dddac1caff83054fcf7667977e7d493b31a8b270ab2",
+    "A3Benchmark-TS96": "aa9879b6d5e44f12571ed31d1c1543bde6b6882f8060a556ef99fcd3569f7ba1",
+    "A3Benchmark-TS97": "215e8b3273835027bd4774dfd3a4667fb845964804f1aedffc5405f114601321",
+    "A3Benchmark-TS98": "f6ac1d39b608d7277775fca0dbb07e6f2af54518851910bc12a4e7a98937dc66",
+    "A3Benchmark-TS99": "b354819ff353c1ca1128eff04660688810c3a52251bf7851121f326c2ba17987",
+    "A4Benchmark-TS1": "f80d12be2f1d5ade140b914944ca66afd7b1b344bf96135d8037d0a22fbbb495",
+    "A4Benchmark-TS100": "33459747ce1e53a8ece3abdb03cc0dce9b5c60a0d049c8153806a5a6525cb743",
+    "A4Benchmark-TS11": "1780c4b78c2085eaf0a98d3921c61d92b362de2c0ba90517386139053931fc22",
+    "A4Benchmark-TS12": "0ebcfbccb52a39f14367f94d54dbaeefc85b81e9edf3473a8c959ffb07ad10de",
+    "A4Benchmark-TS13": "0a05a9f32817c4c0b983d3997931ba5d109320307a76ce0855f98e0f746a135d",
+    "A4Benchmark-TS14": "e22ec79374cf29968e4866917c9b90dd6764190c6e452813d541bfe401f24c70",
+    "A4Benchmark-TS15": "75e6240c3735b7d3e07d0a6f7acb214cb955ee5bdac2819ba44dc2677be94dde",
+    "A4Benchmark-TS16": "919c48265f33c42a33150c3a30a2258adebb586cbcab693f97dba383201fe7e9",
+    "A4Benchmark-TS17": "3a94044a0b0abf5fae4f2a66ec590dfcfe83156bb92d531578e30dc859122779",
+    "A4Benchmark-TS18": "fec8d7a95f86f4e1d2dfe1120f9dd684e161b973b310f8e0e9b9c29e2d99f0c8",
+    "A4Benchmark-TS19": "248acd7358a5d11bdec15a12e2864569877312fff7444533568f556ed3db6fde",
+    "A4Benchmark-TS2": "e9a275dcd7b0b1b26598f8bc3a21a70d4f026dea56de6e9844a73711186ba7d6",
+    "A4Benchmark-TS20": "de7c07b7a32a91adc9f013768bce80128379722f703aaf8deac719a6be6c9058",
+    "A4Benchmark-TS21": "2eb4618d6b98211f78b9c501fd104f487b5fc03cf8a44606c931a65018319013",
+    "A4Benchmark-TS22": "3134905c5e1f17412d3b53e80b2947e40fd68efa5f2ee5863fbfa767f9998c89",
+    "A4Benchmark-TS23": "c03069c86d27319f1a23288fbbfb98ffef92efb16940432336ca8845a1901df8",
+    "A4Benchmark-TS24": "afad1a56850ffb7cb5d838eb70b97612238cc8f1f73bc4d1e7272ccd6ce59e90",
+    "A4Benchmark-TS25": "a248e4926bbe8dd71d071e8a85556bd8001fd8d3ae748c61a911f713c56562c3",
+    "A4Benchmark-TS26": "a010defbbd5950b9cd737ecf867c8324fb1c9c890f4e5726c43675abec264170",
+    "A4Benchmark-TS27": "136dfd61d00aba2b23652ed1b23ee20cebeb28c3d4115e28a048297ff82af60d",
+    "A4Benchmark-TS28": "f851619db3b540e46fe935b2a01b2836551c4f3e821cdd50d7f25c88b1ac08b0",
+    "A4Benchmark-TS29": "8c92f1ba161f7b8aa1fd3bd5a6ed29ff072ec2bab839cc628711a6807f489c4b",
+    "A4Benchmark-TS3": "60a6aea2f58b215ee087b81bcd0ea7c9b396b87a26839707335d7042b7192f76",
+    "A4Benchmark-TS30": "6668dade7a7d7300b4093704db43f2a31a1cb73053b8f9b73286a098fcb4a804",
+    "A4Benchmark-TS31": "7969662a469cd034a5170e0a00b0f6154ad7fba3cf6759d562234bd5e725b062",
+    "A4Benchmark-TS32": "ff23c4e422038422c9a5f955b49a8837956eb45c502a2e89392701e0de058512",
+    "A4Benchmark-TS33": "ff273c0eaaa09f5d1e1951b67e671179b0bcb7f6cfaa309cd06696287eddf645",
+    "A4Benchmark-TS35": "b8fc03a4fc20c316f03ac554e50ec2156bbfe668675ef36a008049a36464d906",
+    "A4Benchmark-TS36": "2fd2e4b59814fe4e5115a34e3f068956758ce61f2af6558b9b84c270bae9af30",
+    "A4Benchmark-TS37": "5fa76503b368d2ef4ed85b9644f10dfa1ed59083ff4a8ef5de59fa3290c2ec11",
+    "A4Benchmark-TS38": "cc7f93ff0ebdaa093de6fbca0cd89f2bbf118dc9db7b793f2c843a42f954d7e5",
+    "A4Benchmark-TS39": "db59e1c6c8d1209e75915183994ff5625ad96b6b5f189b0ae1de0b3b16563175",
+    "A4Benchmark-TS4": "4c279662831cf497ed325cec58d8d9a812406bae774cf8d5b319e8784336aaf4",
+    "A4Benchmark-TS40": "259733c01e45e67a88d2173c15886e8abc8a4b88907f8d8495ef2231fb47feba",
+    "A4Benchmark-TS41": "468f7d44f7519344dd7618d2bea320df33c015cc9a57123401cad1da5822f90f",
+    "A4Benchmark-TS42": "98d85877895600ab3d96f2c95646e3d103e91f4882cf66186e9782eb6fd73386",
+    "A4Benchmark-TS43": "4e9eb6081a501bb953ab9278ae20198f0900849fff8d95903efa15e6a09e518b",
+    "A4Benchmark-TS44": "439d8de8f72e967d4fe433b96f5a063e6de46290d5f040a0d6daaca9f82d3458",
+    "A4Benchmark-TS45": "6e5060e756fa2d25d813f09ead7cddbbb9d5c17e01b241cc5ee8927409dbd684",
+    "A4Benchmark-TS46": "6e078e6cbf9a7cff8708553e4c8e45a6c78d2c6434a18164995df5f927195d6b",
+    "A4Benchmark-TS47": "bf7f313397e35e7c5e13c1a677adf2ce2af0281171657d956ecaa1ae7e9f974a",
+    "A4Benchmark-TS48": "ad26fb6faff4d21bb7fca7c3b241677fafdfb573a99cb81e9fe7557e757cc439",
+    "A4Benchmark-TS49": "48fd72c894f56a0ba001a29a7ff9e254b086b799dcbf6e908968b3ebadadc21f",
+    "A4Benchmark-TS5": "79f0a589355483507432100a82d2c00fa77e066e673b10241b85c4bf5b3740f1",
+    "A4Benchmark-TS50": "4bd1322d4cfe478af940fc0283f2723c2d427d6625dd531c32ee0636b6fbe768",
+    "A4Benchmark-TS51": "09162532115d383df9c98ac9a6cf63c16e03ab15801ee625fdc6b15f7f32fc46",
+    "A4Benchmark-TS52": "922d8724ab56d5e51b8127602ff3fc9eca59889873956e32fbdc92e997190feb",
+    "A4Benchmark-TS53": "ec9b5b39a2fd54d37751ffa34781c21c4148ac063727c78e84678d282c8a3f23",
+    "A4Benchmark-TS54": "974a7d55ef22385b60c1164a4595de64e5f008cdc3cd9a5c401491ffc2e599f1",
+    "A4Benchmark-TS55": "90828b5456a79c3ca4973ebc2e0220ff5bd5333db98e439afcf0c721a91ba0da",
+    "A4Benchmark-TS56": "c3ca58e30f40d52c29589c4f3242a18cd786bbab3c25de01b3182837a20ab5cc",
+    "A4Benchmark-TS57": "6377dadbab085571b0b79f272fee8501ec5c8cbda8408394c5b831fe85fbd525",
+    "A4Benchmark-TS58": "89811951d9798513b4fa3ee3731cc23079533ec4d8c759fed02c93f4af6f16dc",
+    "A4Benchmark-TS59": "62a921554871117493bdc8f94acd5381ee3aec6fda0a4b9909e27b2074bdd991",
+    "A4Benchmark-TS6": "f5f85ea9fcda2f44b424ba33baf4d18437fcc4c13bcc0cd79f4897e6a3d7cf63",
+    "A4Benchmark-TS60": "664eb8b662f117f6ba804c735fe189435a44be8a417fb1776a33c2bd8f4942dc",
+    "A4Benchmark-TS61": "38a4363e95935a48e11efb2c6813ce493db720ba439e19638ab360438d0f7b0d",
+    "A4Benchmark-TS62": "d968d649b0bb36b8e8233f8221991434a3c0d330085b9abdf0f0c1347d8edfa1",
+    "A4Benchmark-TS63": "f82b9db577aaa3f76c05414ce57c23d49bb9af50cc1264bc417dd28efaa05407",
+    "A4Benchmark-TS66": "acd73a3cfc63cc0cf7a727f49a051df1cde5a299884791195bff5271a5e21dfe",
+    "A4Benchmark-TS67": "45bdaa8ec72e1ab5bfec418b624360b9b743f82ac2a464032fd92922a3953ac2",
+    "A4Benchmark-TS68": "1d98c10d00f23c09198455015f3147fe7b0e36a776fcbb75cba4903b23a4a90f",
+    "A4Benchmark-TS7": "c468282455ceb1cb7263f3bc84c51e3aeaf5cb33fa9274dafcac2b662870328e",
+    "A4Benchmark-TS70": "f0a7cdd2557bc47f1ee9b9271619e9fd8acded3b9d436cdf71a74ceb8bda154c",
+    "A4Benchmark-TS71": "7517cfb28e5de22921cb64ede10f14fcdcff2dbc3b7dbcd22f16a6bba6f99c2f",
+    "A4Benchmark-TS72": "82eee69622d44bd9c934b372af0213e1db02098dd22ed9258d479fb4f7ea3240",
+    "A4Benchmark-TS73": "705b65f106537a5ca601b62dfb6da48b10ef261d52769028c8a104c280a5dbfc",
+    "A4Benchmark-TS74": "8741ff53e8f032910313696932d7e8379edb60849f47b8e7c3cd1351c94516eb",
+    "A4Benchmark-TS77": "09284fc893032ca14cc9d2bf289f55080d84c2eeb30006ea7ecd340f8f67af20",
+    "A4Benchmark-TS78": "b9436015c633a96acc5b22bee52a978fd0505d46a419746c5a94c620afb00e53",
+    "A4Benchmark-TS79": "5c3badea9121547ad0c1ae13ce3a24a8f23a8f3801f3f7bc88162212a63efffc",
+    "A4Benchmark-TS8": "75239d6b758612f082e2aa7b718b9a32a63e89042563de81dcda0bf7bec6c084",
+    "A4Benchmark-TS80": "b171cda7a65db0cbb467935d5a7e523e4a44ae2aaf1e3abb15845b915d5ed7f3",
+    "A4Benchmark-TS81": "971805ea2cf8d1d822305ce319ada82fac5f33e31a83200ee4e6da85be051523",
+    "A4Benchmark-TS82": "48ba4c515086dfe963110687452abaccd549c549f0e5abf8888b82cf607b6ace",
+    "A4Benchmark-TS83": "19a2a51847503e9bbf8a6c6dde038bbda7f7992d8ace2f987bb9f14a8782af7c",
+    "A4Benchmark-TS84": "a9cae9f74e2ea5619d298799c35c2fd259800a0ff789ea7da7d1c4fa6196cb04",
+    "A4Benchmark-TS86": "2b86975b10f2c37a5c60277e29d7d5d15db7558d5783864bcfc75f6e314b8d00",
+    "A4Benchmark-TS87": "fe72fa9618027c965aa97cf792ac1b3425e464f5a6d4a79c497842d57e030845",
+    "A4Benchmark-TS88": "4dac4e857ff0da0c28434dd4be4828e43b6543c873baaa51ac85c62173503d36",
+    "A4Benchmark-TS89": "57be880ebfa0af09964e8de15442453a7d3cce9edd92d6fe95ec2b0a9e8ad0fc",
+    "A4Benchmark-TS9": "3e4aeeb1d91d46f37dc1078212fd14dc45f9f9b3f904ecd5e69e6ea39106239c",
+    "A4Benchmark-TS90": "530bb97743aec3c9426e37f518f8017ed002395766d1bf4ad682040f3f344ce0",
+    "A4Benchmark-TS91": "efd72de8ec57b3fbec2e934c58d6a8a35128cf48cee7e9746df2ba6d073082c0",
+    "A4Benchmark-TS92": "7a8c452755fec9a22d8ab5c5a52b8a3db69cc90a7ba338662746851571f3da44",
+    "A4Benchmark-TS93": "ad80cf6f6a4ae4d3153b20a7011523472e1eb2d4c21e79894be531c7762260f5",
+    "A4Benchmark-TS94": "94dc28dbe27def4ccd93d7717a64546106420be62a3580faca222872d8767aa9",
+    "A4Benchmark-TS96": "b963c4aef5fa68d09aa52afa2eb8a970b5096d93c250163beb63052877aa36dd",
+    "A4Benchmark-TS97": "fe7e6a039e1939d683f912fe7edc5e43925bc026fe44b1ce5e579ee882c10de4",
+    "A4Benchmark-TS98": "d9c64050f4e79f1315c2551b8228f2118dcb0489a7526e192c46c1f74ef774e9",
+    "A4Benchmark-TS99": "4df5ae6d8a45aacb470870fe9354ad0ad3a3346a67bae88032229b038da43f4b",
+    "YAHOOA1_real_1": "aba3e3216ae79b02349570483bc604f8b4a0b8d01ec8bc85af01d9f662ec5a2a",
+    "YAHOOA1_real_12": "84007ce7e1901d5aea690bac2cebcca149a45595da9d3d719f9269b200a8243d",
+    "YAHOOA1_real_14": "daffb5188a5af1c7b56f082b22848708f4c1e8ec7a1ae96bcf9dcd911a4ac457",
+    "YAHOOA1_real_16": "640982be7e16cb9db4a1a7e0f72b5bca0207e2e3b021b078da572a8c227fd025",
+    "YAHOOA1_real_17": "a4e3903923d603a7603cab3f1a559b0665a1133a95361d681ce567de23dd46b1",
+    "YAHOOA1_real_18": "954b1b3147b7380063276e1f123b4f46e610f8cf63d2ab12ae7ab27cff4a3d30",
+    "YAHOOA1_real_19": "d544dfc77d8573f8a1c87f0aa6af10cb524996235a279913843cca24e3ea5df7",
+    "YAHOOA1_real_2": "1f9b7b3475a904ca310b2db063e883ceeaa1828a78c509f76db741839ef65c0c",
+    "YAHOOA1_real_20": "be2fcd581de7c5acf819411765a264657ae5e15def1f5a1991e09e9e8a035352",
+    "YAHOOA1_real_21": "04bb9734395b357470d099541240418001e5097a0a4fdff4f71f112c9b54b5e2",
+    "YAHOOA1_real_22": "6eae9698899f6519608ff261e3992a5699763398268f849e0fd6cbb079499507",
+    "YAHOOA1_real_23": "50e5ae26e4fbef23203b929e336ff4f06f9bef9a8708cc942438dbba30dd88c9",
+    "YAHOOA1_real_24": "9d8e80c3ad5ce25e45e6cfc5bf3a05ef2ec4541400a21e885e0018d1a02ba379",
+    "YAHOOA1_real_26": "77a0314776827b5f8394ffe9f51f19e6a3b21aa6caca221c0ae2410ea2ba9c0b",
+    "YAHOOA1_real_28": "737ec9612d657d2c46c5fc700786f3a0ca9010ca333a8b09bcdb0fd794261b61",
+    "YAHOOA1_real_29": "d891387d72f06e68bac72c17e1bd9e214ceda3377b5324398bde8e2372aac2aa",
+    "YAHOOA1_real_3": "e81a66aef129cd19d57aff6c782653816ca710bd5b1e5f31c1dd7ba0b2e09ab9",
+    "YAHOOA1_real_30": "85af2404d142b6ccf6ff792495d55fc2dae4263276bc96b8b3765028f84c8465",
+    "YAHOOA1_real_31": "2624bc20c905537791e228f1212b9b522a896391babcf615b76005cbe035fb36",
+    "YAHOOA1_real_32": "4afc024ae31476622e92c947df06ab2b3823cd773390b07cd37ae893df3b8f6c",
+    "YAHOOA1_real_36": "5f0598649a467f93b727d3877da954417013355f68d42e10d3726955e8bd549b",
+    "YAHOOA1_real_37": "d4e1acdb7130c5d38488a95c7fddf244ae4a7ca78f923e7a2f61755506a018df",
+    "YAHOOA1_real_38": "a7ee420118367a107a4cabf6c9eda1f697c3e3bda56f28090d239e89c7b2c861",
+    "YAHOOA1_real_39": "89b8e0084047874b03cd7af3dbd1059a76f8235d58e25fd8cc2458749fd8a51d",
+    "YAHOOA1_real_40": "49dbdc6e9706b44d19b510187ce3f300c00937804427ec3faca20482586f507e",
+    "YAHOOA1_real_41": "dab93d207851fea2f693c9feeaa5a2f58532677b1c49b7dec6cc915767ee6766",
+    "YAHOOA1_real_42": "abe8dc9636fcd52aed3e5e3a4e576806eaf66a558ea2a7718b0b0c575b58f689",
+    "YAHOOA1_real_44": "0c341dbd3a51f82143ee64e4105ec8f34b5a9963d40a1c935270c7260f3252ca",
+    "YAHOOA1_real_45": "4e3c5c6782e35336a14c87df16b6e59ad6b86c9ca5d97428683bcacc9001f250",
+    "YAHOOA1_real_46": "a7dcbe3001eecbd7f2d64b208e3e71178e8130e71c932da5a2038d557a4838d8",
+    "YAHOOA1_real_48": "19989ec029677725ac083e2e2db892af01555933b4a13384e79dd7471aab0c6c",
+    "YAHOOA1_real_49": "954b1b3147b7380063276e1f123b4f46e610f8cf63d2ab12ae7ab27cff4a3d30",
+    "YAHOOA1_real_5": "7dcccfa625fde494e41c18f2f0bfcd399f31f263a9e4c00300ac66a1086fc0d9",
+    "YAHOOA1_real_51": "7ec631f9615d0de9e5993aa19d6373acc3903fb6ec93dbdeea41ae99cade2ad8",
+    "YAHOOA1_real_52": "c05ca139dd34de156ff62ab4037169493d9d65c2ce3c597b8b2ca1f65ae6521c",
+    "YAHOOA1_real_53": "9d8e80c3ad5ce25e45e6cfc5bf3a05ef2ec4541400a21e885e0018d1a02ba379",
+    "YAHOOA1_real_54": "b671a2fb2f6fbaa2279983c0d9ad5e4d346b385248eb8d6983d75ca1a1bfde8b",
+    "YAHOOA1_real_56": "b3b55b6e1a0304c2ab5a9cea0a2cf2202c47a4e9167b50d92d64508acfe740a6",
+    "YAHOOA1_real_60": "0af5ccbc178578dc9282f585b8fe829707e4d981fd95ddfbc3bf3831c9be79f3",
+    "YAHOOA1_real_61": "147ecf327a92af8c4243d3b9032570cda2e3df355815cb98fcfc635c10ec616b",
+    "YAHOOA1_real_62": "a77cebcf2dcf5c42ec39bfdc0070eb0c3e52d7a812a085ec82d03dcb216406f4",
+    "YAHOOA1_real_65": "abf9d94d5e952ad6485ae1883cef6633acc6671d5269191097a2cd5fcb38c2ec",
+    "YAHOOA1_real_66": "2a072d2c3d38f55fb4b9e25139d63271f599bbda658437f0c650435b88945ef3",
+    "YAHOOA1_real_7": "97f2aff43d827d1abbefe4247e7e855198384c6a405d91f1036b9d7b11da1076",
+    "YAHOOA1_real_8": "91017509662b82bdca0c2e78a565730a44b8405f4c9a00781805f6990daead3a",
+    "YAHOOA1_real_9": "97e2c3bf1df84c240bbcb877d9e8afdbdc5223a454d215a50a7cbf2a76431502",
+    "YAHOOA2_synthetic_1": "b4f1cac8442027b8960778168b0d109a50f555f9b2d0f84b5fdf049c0277af55",
+    "YAHOOA2_synthetic_10": "4ca5602db2773044d9b2db4aad40d502c29ca70053ce899a0c8bbacda0531dfc",
+    "YAHOOA2_synthetic_100": "28df6ee0a7a196b5a8ff21324fc0e9279bf1a6edd04787459d70d2c881a74fea",
+    "YAHOOA2_synthetic_11": "eddadea6d212b813f60f1c7a0f653500390d1c91c310d2bdcf184fff6fb24c20",
+    "YAHOOA2_synthetic_12": "a5986ab2d177dc2a0b1535dd4e6c99676e32eb34d89772938b2b701d944cd96c",
+    "YAHOOA2_synthetic_13": "4e8b2aa4aa56d59f7624991babf12859e92f48fdea057f9211bf6d7e6bae8410",
+    "YAHOOA2_synthetic_14": "f7dd334b3ce5d17c2a51a52b627c6ac380b091138ec1b86466872aeeaf620317",
+    "YAHOOA2_synthetic_15": "ed55dfda0338074266034fc93becc4b0bcd552b7f3cecd5d1aa4965fed70d890",
+    "YAHOOA2_synthetic_16": "788d4c127ded21a5f33f3ec4177d95329311216bbb5faeca144dca4e4e0d853b",
+    "YAHOOA2_synthetic_17": "d2bb39254a15df1f519e413356445c78a2f29c89de463cfedd010de114fc8143",
+    "YAHOOA2_synthetic_18": "5727a34a8201cb6ad4025612427eae97dab638e1f8caeb792d275850e34caa40",
+    "YAHOOA2_synthetic_19": "757022cef8f86344d70eae65b9ef93a95e09bf0b520e396d70bc23e6a3ddf74b",
+    "YAHOOA2_synthetic_2": "f96c1e4d81c149c08268abc0a0639a76b66fe5b23f7c12ac1c20fa22c147ee1e",
+    "YAHOOA2_synthetic_20": "621bacaa767089d2777f9cc77f4c5f8890a8de05a3c79134fc6ec72da8998a49",
+    "YAHOOA2_synthetic_21": "62e2db0dff8888305686a289fd86338a46db408e9f92f40a8a61eac7d3704342",
+    "YAHOOA2_synthetic_22": "455c6e981b6b0a4df290083e1e059340a2b7415c1ad4ae4ebe29fc6b5c97d280",
+    "YAHOOA2_synthetic_23": "f98716b6ad1e4e4f55e5b663fd50c1b504de72a71cbc86fd74ed0e7290bf1666",
+    "YAHOOA2_synthetic_24": "14046b9008b12d70435e8d97c2d32df742969db72380af585df191bb0fe024e8",
+    "YAHOOA2_synthetic_26": "817cd3eccc19628b129af8aa5f24cceffe212b6b2dab2a24e8e4f507b1a7c1a4",
+    "YAHOOA2_synthetic_27": "284c5cfcc974220e916976f276197cc9a7add229420521ca5e3f49d0b591b410",
+    "YAHOOA2_synthetic_29": "e95f1784d0ff534906ada6edd638bbfcb9f50d41d4bf2976c64e861e17f9377c",
+    "YAHOOA2_synthetic_3": "dc41de16cf71ec78d8115c962d2ae4d135bcab31e0f0646d856f045a22169b4c",
+    "YAHOOA2_synthetic_30": "8ea4156148e2ddb05f1f0ca67ee816438a02b3072db4bb692243e8ca9ffd1ff5",
+    "YAHOOA2_synthetic_31": "ec3474f8427319f476edc0dc21c9fce27b01758a9fc1f83fdc1234b78ef42410",
+    "YAHOOA2_synthetic_32": "a8effabf56bdea5c97d3e0e0b5f78a730a06da976c8c918f4c944b4777f8b902",
+    "YAHOOA2_synthetic_33": "24df70e230325f879233968be5886739ffd9a6fafbacdf34a0b36835ceea760f",
+    "YAHOOA2_synthetic_34": "9805051781835e9198fe679d6085cb84f3e76e639fe6d711c4fbfb80d5442fda",
+    "YAHOOA2_synthetic_35": "829130f5b47d45112a7aca55f81a074bd0644b86848e36d7d44f5001c66348ed",
+    "YAHOOA2_synthetic_36": "a66e0b64f842761299646df42de1c4a06c2d6b5b1e18f57cc84345b6cf0fdd1b",
+    "YAHOOA2_synthetic_37": "791c205c741a3887999f79489469c975d7bb2ba735d50f8c291ef7bf01e9f6fa",
+    "YAHOOA2_synthetic_38": "6f57557170131efff8ab12c6005f5c1a13259d2ed0643fb0138f2a91a974bec1",
+    "YAHOOA2_synthetic_39": "4dde4fac30715fa356961f7b0e35c59af75d46c21372ef2a9e5b02a6a89f9d5f",
+    "YAHOOA2_synthetic_4": "b98a53f563eb6494bd625555817a4a2e7a14f5a6310d3fc4955f931fd2a000e4",
+    "YAHOOA2_synthetic_40": "3acd25bedc096f02bf71454dec41d1cfa6f0eb8fc2b657d360642d25af26676b",
+    "YAHOOA2_synthetic_42": "6ca5d46c67a0d8c84220e28669d9c128cf5fc4675d4503f31f2789e183d849e4",
+    "YAHOOA2_synthetic_43": "fac8ce220d924aec3f7b99b0e3384e6becd472fdb69a80cc3747b9f7118e1741",
+    "YAHOOA2_synthetic_44": "600e7d7442a7539cd9480be4e854208d970c473f35f46002bffdf1a06aee4a5c",
+    "YAHOOA2_synthetic_45": "0a7f84e15ba64fb6ea170df12c031ea56dcfd223dd14df92d492fb088c7e03e9",
+    "YAHOOA2_synthetic_46": "eb6c20c439c0b671962c48b14290801cae097e4b9d896ad98fa7b0fe568e33e8",
+    "YAHOOA2_synthetic_47": "9a52fba365458a4a5c7852fb2fa77333f3d5e95b272bb12dd9c77684ef666b4e",
+    "YAHOOA2_synthetic_48": "3fa116053afabf5cd66d08d2994727b5a2f22ff93e6b5ac4c1b9ffb974c76c0b",
+    "YAHOOA2_synthetic_49": "5193f9387de940d8858d3361a78b656dbf99816dfed40d3531a66283c1fd34ad",
+    "YAHOOA2_synthetic_5": "cde15941e9b04b4e20ee09ecf6a464a30b9100b953091bdbcd1acc5c193f6a0a",
+    "YAHOOA2_synthetic_50": "52467c7f87ed3c5729c31260f0a6ca7d09ad97cf7d0bf53c4c77e4c67f9fdb59",
+    "YAHOOA2_synthetic_51": "7be20d5a820ec4aecdbd492485d0e846458c3eefe67060c5b608cd9d35d4b32d",
+    "YAHOOA2_synthetic_52": "91e42c2bce89958ddff5b883cf1e6d45c5da1e31b11d9a7595636daf7ef527c3",
+    "YAHOOA2_synthetic_53": "e9b8f6cacbd0a2803b5dd8e5a5ad8348cc4c0c1b83c6b3169f7b699ffe9ec8a7",
+    "YAHOOA2_synthetic_54": "a6c16faf1b8ad80050a391a71043a5b9296a6881763a1999633875051e27060b",
+    "YAHOOA2_synthetic_55": "907e91c37076a139519795fa5989053f5acfdd4a6842e89aa08799b00d6af67b",
+    "YAHOOA2_synthetic_56": "5e020235fb14fd489272a7724aa39739a74db528353fb6dcb5ed4bee18ce10f7",
+    "YAHOOA2_synthetic_57": "a61b2900660dae81dc5e8478ef8bf7ba9ea3f788eef8d0ea41f05daa50239e7f",
+    "YAHOOA2_synthetic_58": "3bd470f743586abe63f3250d1c787f8925df775aeed0f3b03520707ce2868264",
+    "YAHOOA2_synthetic_59": "53bb6d305a67e1413d0258716311d2023fab11abf3b01f50a109532ad3e10f6f",
+    "YAHOOA2_synthetic_6": "e02f21ae5637de719318b805c2fd8a223160a5d3807b1c9b130277dd76cb4ddc",
+    "YAHOOA2_synthetic_60": "dd38256cc76aaab955057da9fd473d486d9d74eead79466037193124ec3169dd",
+    "YAHOOA2_synthetic_61": "d56a4e8f2ee68edd86f69fb202f3261db47c64e5fc725cdb45fe36b0ba306164",
+    "YAHOOA2_synthetic_62": "a72a45cfc2fd5a2e279a1837675cb85bc09a68743e035f9b453758c1ffa65789",
+    "YAHOOA2_synthetic_63": "02eb4f6a2a1f35d6d74c7d90812de556e59683c7e8418dafbb84cd20215cb661",
+    "YAHOOA2_synthetic_64": "0fbde655d5d63432f158a1c7dac5abdef6ac4545a975e290aaa75b67deccc370",
+    "YAHOOA2_synthetic_65": "7ab3aa7cc264f4c4cf3b1bd3c2fed1eb29f7b0d1eea260d18919626abe684f62",
+    "YAHOOA2_synthetic_66": "309fac5353a3b720472248bca2d91f8d635dbdbc31e6af8e7ffca32333118266",
+    "YAHOOA2_synthetic_67": "e88e867aa340660e044b43dec36899e73448ca835d1b8556b31add0998fb521b",
+    "YAHOOA2_synthetic_68": "9a16cc4c0ca3aab866b29cf2ec788779b3a563a9f3214b868666b8837e0f1f2d",
+    "YAHOOA2_synthetic_69": "43ee974a6b655d2d1eeff67350eac61fb91500299253e65a417738c7dd9141ce",
+    "YAHOOA2_synthetic_7": "5f61c4d4411a117a9f293eef9628efd1783eca63596c3b28a81eb2543ad36fb3",
+    "YAHOOA2_synthetic_70": "f57642d362ffe703355c115a70552a4325d7d0ef9dc22fc3f9b1794f0024f9b7",
+    "YAHOOA2_synthetic_71": "1a180174f54b6315d2274d264c0c65db982a04b09fd77b61afd6b5c54c9f143e",
+    "YAHOOA2_synthetic_72": "f2707976193a2c126e3e9f68e383e83b6f62653816ea8f2665badfbd2f379eec",
+    "YAHOOA2_synthetic_73": "bec092b3e6f596161e0bdd2aedb1e8c26d6d2ed8017464c686e10f85b4cd887f",
+    "YAHOOA2_synthetic_74": "8f3ba0af87fd3907134f899b204af890549f66e61ef85e1b6e3a93cc9978ea3d",
+    "YAHOOA2_synthetic_75": "aa990613552f5b7d5360ebf16432e1fe9c36dd4f98efc00768f69ae5007d646a",
+    "YAHOOA2_synthetic_76": "114d7c4900ff07e4b03b8a4438fc14fd7d9a0402bf7b93e57b13f68423a70194",
+    "YAHOOA2_synthetic_77": "4d77fafe1f9431f97362cf403d98e449f27d1a47b28ec10539ab92a9d8f38fa7",
+    "YAHOOA2_synthetic_78": "07c06eb092403c6105b2bcfad6ad2cb1b44eae19d23ec80c8924dbaf9bbcae1c",
+    "YAHOOA2_synthetic_79": "e9d29c95be7d1920890d5bfc6089b1244fcfc5722dfbe9412723fbb867531c38",
+    "YAHOOA2_synthetic_8": "2a228ef815c6113108c1542a1d8f78ec8bb330d10fb2c3f8f84acc2013b91060",
+    "YAHOOA2_synthetic_80": "d526e787fc1b0fd63cb39c563ede428ebaee714080e1f4dea63c85d97d80f11d",
+    "YAHOOA2_synthetic_81": "9d2f6372787320f533d65847e2d0642776993b449de33b2df02856a08a596774",
+    "YAHOOA2_synthetic_83": "3970c2ac3886a1c6c92b840bfcdb15a51ed61462b7a41830569733c55c65aa1a",
+    "YAHOOA2_synthetic_84": "eb45332d81a90c1494e8c1e97ec32b3c0bf9fb08badafad122700e3052c903d9",
+    "YAHOOA2_synthetic_85": "ce9e5bc8ae5672d97a08cea7674cbc2e1ea0573a1a246d7680f10b5f622029d2",
+    "YAHOOA2_synthetic_86": "481d663742f25ca9638fa3c9ead27c6432ccd91be17a9ac7a5564bb8d3af3fb7",
+    "YAHOOA2_synthetic_87": "ce47df83467e92b3d9fe82442c931989af4e62819eb76635fd6102ceb12cf49c",
+    "YAHOOA2_synthetic_88": "7f28f4d7c5d7fe9a4eda26ae1922627cbb9654b44ff3ffc48bf7bf0cde280e72",
+    "YAHOOA2_synthetic_89": "68e1c70e75440cfcc714c61c2068c797a92a2c66d19c91858b79335595aaad9e",
+    "YAHOOA2_synthetic_9": "b56b5e8e3665230de584cd3c72b62166b4d013bf80986e1456bf1aacca0ea436",
+    "YAHOOA2_synthetic_90": "f32f0125710dfc3bb2776ef4a4628007957a99a44462b9ed32cb8590b11de4d0",
+    "YAHOOA2_synthetic_91": "03a0ae936270541966b5e4b604392dc5ca3a11adfc4cb475c9069b6fe7938502",
+    "YAHOOA2_synthetic_92": "af489ba5aa5f0d66ef6598992dd490ab191adb9e3a9be3e9b0d16a0c25b04018",
+    "YAHOOA2_synthetic_93": "72b08c3a7324c227f3e711b66eeb0a960dcfe4046af3853245e39f6aa2567500",
+    "YAHOOA2_synthetic_94": "a0fb2a2ccbfa3d29c58500391d184c9ff13b17dba491d958eb45308adb714cfa",
+    "YAHOOA2_synthetic_95": "a765022dfe98d5a3cccbe79298dbce99122312dcdc0a8864bbf5bbd239d07336",
+    "YAHOOA2_synthetic_96": "8141355cbd85f72da5aba58a82bf843819c15ffcabf5f81cd46fdeeeb0dbad7c",
+    "YAHOOA2_synthetic_97": "7ff588e3d12518914fe8070fe2c00659830e1518189e43ffb7ad8835374064f5",
+    "YAHOOA2_synthetic_98": "4dec6c6dd008e9d64dbb017df0fe43f5c2b9a48d24f765f4fcfc726176a1cb65",
+    "YAHOOA2_synthetic_99": "2588a1e44fbbbd0436493378707e5d37d2fdeeb7819dabc73991343281485092"
+  },
+  "source_sha256": {
+    "run_real_candidate.py": "fb08d0004635c7fb3c828ddbf1ff72ad82743813771a9721f9ba848c8f7475e0",
+    "i94_semisyn_eval.py": "ef70dfa7c973c9055704bf3ee67b684c47f5b1b16d1503b82c89cec1e6f62739",
+    "i94_pipeline.py": "ac1d3472c357f0cb6c59ed53e91f2f8d293aae316b3c3b6d1305569ad8c1128c",
+    "i94_rctr.py": "75a28296dba5bc0697c996263040fe4b6758f42db9cbf3613ea449977cb92905",
+    "tp_norms.py": "dd723b82c7d97ba8954e5fcece5fce8da5176bd093f9bafb1d4f23cad7dd388e",
+    "verify_real_archive.py": "6bde6288bb684d008d2754bd35c636fb324ff5b50a57621effcb924cdcefd8f5",
+    "gpu_scoring.py": "77ae081e1fca40bd44423e4d0ac0731630a2f6a929f1835aa17181dfe6d114b9"
+  },
+  "score_sha256": {
+    "A3Benchmark-TS1.npz": "1d0b56834b8756999232eb09e92d756f1108ecd0121f55bfbb67172a67fc8912",
+    "A3Benchmark-TS27.npz": "65ba6ee88b2f5a93b73c827f695d60099c1bd355c5fb7aae68e9f317258a2bb3",
+    "A3Benchmark-TS39.npz": "7102ab2f62d77234f7763a3cffad36beb8c8de15b0f74effab1213f928c72d76",
+    "A3Benchmark-TS42.npz": "43166b82ce8ff94a622360b63ce3033604d871836d4ade601d204e3474e86ce0",
+    "A3Benchmark-TS48.npz": "79ac65f2b73fe0c7529edc3aa6acfd0bbc450365be031a45f98e322f9467f649",
+    "A3Benchmark-TS55.npz": "634c62c03eecf8d6129841d07bf4cd383c2e9f10a2bb9be9267e624592d4fa9c",
+    "A3Benchmark-TS57.npz": "e0a4b3d75f3089290b40171ac9de31762ba451f581615e938ecffe02bf76741a",
+    "A3Benchmark-TS76.npz": "c3a0edc67764d1e8e2617fe10d61c88bee8fd83f1de8fdb64510b31629ce3bab",
+    "A3Benchmark-TS79.npz": "c3a9cef1414b161e320cf514766197f3005d72f7b9f41eadc4e69af288433327",
+    "A4Benchmark-TS10.npz": "5d5ffc4b6465e761a1143ae796532e55ba897f98ed2ccab4da836c839fddf9c0",
+    "A4Benchmark-TS34.npz": "00e2d9132c9496308900b2696448e10cdb7b2cb94ba6d44e246ff0b6e60cc571",
+    "A4Benchmark-TS64.npz": "f76dbc1ee5002ae1d49117f975e19177b1346d318332b5e27fbf9653acd03a12",
+    "A4Benchmark-TS65.npz": "dca19ca7bbe77c8a338e85ef63c8c13638520a87b344a58f5c9257d23fbb91b8",
+    "A4Benchmark-TS69.npz": "cc73f2d336794a152b6915429dac2acb7c0ecc9d79338b14607a7459af8ea5ed",
+    "A4Benchmark-TS75.npz": "3b1d4d0290e34c3fc95b50e48418b241449b6b9c0eaf0c94bda86de0ce244de9",
+    "A4Benchmark-TS76.npz": "b47b36e2c07e6dd8234d7f05244d4af46e4859f7daddc19f117940d0f4ed5945",
+    "A4Benchmark-TS85.npz": "db5bccbb0346aff5465ac623b2c278fe9c26d75c4c4a972b8e00db56aa7a19e9",
+    "A4Benchmark-TS95.npz": "d33be61b0a45b861a23c716f34f5d569c8ad8e7813804fbd61cd6695b0ff521f",
+    "YAHOOA1_real_13.npz": "a64e087d7f7c6b2b8cdbc64970c0354d255c843b5f64837b57fef1ac1322a1fa",
+    "YAHOOA1_real_15.npz": "30b1f8ea2c62b08c8cd030d69c1f0b3b03d35f3f57cf9f91553a0a391fbbc921",
+    "YAHOOA1_real_27.npz": "38ca7bdccd4c7923bf949e58ef3990350576c94bfb27c8797419d404f29e611a",
+    "YAHOOA1_real_34.npz": "ae70e90a39ffb4700deb32394b93a16c0cc79782f4bf21cb2a8b5aa3a652ec6f",
+    "YAHOOA1_real_43.npz": "0567cdad7ce1e99c552f1cdb768fc7e6b06559b5383b73d099de6379876151ee",
+    "YAHOOA1_real_47.npz": "593f5c63a2b229ceb43b7ef883cd5c0160e3d3560af0fe9b30f1cae19feae3d2",
+    "YAHOOA1_real_55.npz": "a427035ed4f64e70547b2b7e9f3dd1de6fdfbcadbac01ffa0c693f2c704bfcb2",
+    "YAHOOA1_real_57.npz": "dc04ef6411fec41dc227a3d89026f879390d257e1170bf873c4794e96c9c494e",
+    "YAHOOA2_synthetic_25.npz": "9dff7c784e8d07306555d8a11b1b26dcc2c6ee5d6501af3550e8517963f2c264",
+    "YAHOOA2_synthetic_28.npz": "b7a281adb1f1010b5f5ad5bdb2fecc1b4fd43e54e3cf92a02075d08e59a44038",
+    "YAHOOA2_synthetic_41.npz": "6c60136d07bdfaceb1b798df2312122e6a6ead815d6bde1e830f19c111e40f72",
+    "YAHOOA2_synthetic_82.npz": "dc922b148c3d4d39e826ecbdde38aca2013d9b7557fbdc876c307d3f42b93838",
+    "art_daily_nojump.npz": "c3479424a88ecd32b112c93f552ec592eff96e9f67ec71c196710169a472d3a3",
+    "art_increase_spike_density.npz": "70daaff80fde8f9308f68ba9f859688f32fab4402aacd1b24e6fe1700c1842a3",
+    "ec2_cpu_utilization_53ea38.npz": "800606442b1fd11631abeb7b13ef59e4ff223aca2a463a9859c9afcb4d7e8690",
+    "ec2_cpu_utilization_fe7f93.npz": "3fe99ccf4e3e7cf69bd8e3b8a460ab34277bb7e53d25cf8d19d44147cf7dc723",
+    "exchange-2_cpc_results.npz": "606608c35b47b22c11ccf1cfd141522a32dc086e1eaa8a3b674552d61703269d",
+    "exchange-2_cpm_results.npz": "a928f91b7c75f9408358ca61d80ccb19df28387f0d1829de3acb1f1340ad12cb",
+    "exchange-3_cpc_results.npz": "98abcdc6110dc3db7ca175d6f52e41c2c7c4a4ff6b6c7d89c653f13272e56a4a",
+    "exchange-3_cpm_results.npz": "ae24dd8fb727557aeeec0108c8e1340c2937e5352d7bd4fefba80f1b1f6455e7",
+    "exchange-4_cpm_results.npz": "67b2bedc9831ac05dd515a3dabf4edf83bd860e94d9aeb0b00f935822a1edcf8",
+    "occupancy_6005.npz": "01c3da353b87ab020f7640845fbdc55f1f436fc4ce919dd8b7f3930e7b501406",
+    "occupancy_t4013.npz": "660110f4075a4f46530518e6503971b1ffbd6a7be09aef4d4d73da73e60b3bdd",
+    "speed_t4013.npz": "21e7b34de6070dc3dc2923a06c6815187e1696848b71894f0574097841e4daa9",
+    "A3Benchmark-TS10.npz": "2729d3feccd02587a2a9b304b6c3937dd72b1ee248a8ce6ffb35f3f7100a0fce",
+    "A3Benchmark-TS100.npz": "a42caf24236526961871a181ce1b76431abd87c68fa0b99e73a3cd8594ddc459",
+    "A3Benchmark-TS11.npz": "02d7f5d104590fa835168861239f911149070fe65cd0d38e7b25c9fb71fb7cf1",
+    "A3Benchmark-TS12.npz": "c467f46032aaa0078f07388dff4bb5092e7589fc3fa7e4561f793647c34180cd",
+    "A3Benchmark-TS13.npz": "f122db61201e3450df9a8bda82fa10354909a62f271b6f3142ea42e88a3fbe02",
+    "A3Benchmark-TS14.npz": "8d45a65d7d466accf36de69b2ad7c9ce429c517cfe389090dc0319d998660423",
+    "A3Benchmark-TS15.npz": "d75453a7034fb0364fdbc07cab925f498d5f0608c0943cd1fcba37f5ddb5e186",
+    "A3Benchmark-TS16.npz": "6a3ccb65085a533869f52cc1725cb377b4dba69557996aada49792d130a17648",
+    "A3Benchmark-TS17.npz": "296df5a48fa5ec3192ab63f2bf1263eea6b4c65d627ce9bf034bd437a948ed8d",
+    "A3Benchmark-TS18.npz": "959856752dc469d041c67e54524142be91efbfc3bf5acf4dfd2098188bbefc18",
+    "A3Benchmark-TS19.npz": "f2eca76c85a12144448862d12878343f88d32242b8e285320d4a6a0b048207f7",
+    "A3Benchmark-TS2.npz": "c13a0f48ec1e6fc0164c0caa96cbf35f916d090acde0f209982fcdd3318f1911",
+    "A3Benchmark-TS20.npz": "ec96d2747be3b7f461294e7df5d8224050a9dfb7bf49b760c9a56cab1e317ab4",
+    "A3Benchmark-TS21.npz": "f9083e425870e647851297cb90124713400fadbf4801e3711c57ebce8dbdfdc3",
+    "A3Benchmark-TS22.npz": "7c287cc142c9b1bae283efeaad689d86ac00bf9d8044fa82ba04f5b9bff92c4e",
+    "A3Benchmark-TS23.npz": "484960eebdbd6c943e618890671d8e290b752d2508dfb3fe53408040e5aaef9f",
+    "A3Benchmark-TS24.npz": "aa80e27712ff99a615e86138d27fb8e414edd4f9353931dae1422b29d25c71ff",
+    "A3Benchmark-TS25.npz": "31f559bfdab770c719ae398644860db5b2964c8d6b7b80ec2e93191885ea9569",
+    "A3Benchmark-TS26.npz": "85187c5ed4f911ad76f71495f8eb8459807d10b460b234fac48b45ab62139032",
+    "A3Benchmark-TS28.npz": "5171878aeb9254a4a2844a6ca92c4bfe293bcee5eeb1bf0abe83805f31e483f1",
+    "A3Benchmark-TS29.npz": "d77131f2fda58ecadac8ad87fd4c6f0ce3682e6a334929f23e1dc841049bce69",
+    "A3Benchmark-TS3.npz": "c268895b781d0120706610b19cf0fb544838e0b2bf1127b00eb060162cf657bc",
+    "A3Benchmark-TS30.npz": "757e1c262ec9670b9257e0fb5e6db8ed5641f68680f04e1931e1e9462af8a485",
+    "A3Benchmark-TS31.npz": "3cb574b28d23e6cd2df3be5c12c70873f534b2f4908b7eb6a4dd022dc2dbd4a1",
+    "A3Benchmark-TS32.npz": "3c809cc1335abcf597da604c32c7fbb6188e859c0ee300b3d489d0367527574b",
+    "A3Benchmark-TS33.npz": "26bcd9c0b57fcd1b4754dc9158a3c56d68766592974c90427984c6846cab3b4c",
+    "A3Benchmark-TS34.npz": "9fdfdf9c426f45a65361b827c97ea0336f2e8c7748eb4b68021d69586c9d504a",
+    "A3Benchmark-TS35.npz": "b82a80e4a6aba7e67b7547ae78c93858db664c07308bf5d9ff7ce5fa0eb1f260",
+    "A3Benchmark-TS36.npz": "2dfaa8d2d02e5e8b76822f7b4165da4455c428408df617856fef1d5f7fbea09d",
+    "A3Benchmark-TS37.npz": "b21625e27fcdbe1c9979f0d692117dcb6f99dc2dc88c6e6bb78e1a82fd8cef3c",
+    "A3Benchmark-TS38.npz": "4d8e782e98bb9625f85c67ddcd1ae113773a39b1f709761b1c26737e3598d886",
+    "A3Benchmark-TS4.npz": "4a8574547a7a8ffaa89baedeccb15152275b4ccacca4a3123b5787cf2fc147e9",
+    "A3Benchmark-TS40.npz": "3ac7b0b1a36d74217a499effceef1a8af905287a66ebaa087b4b78eda480d616",
+    "A3Benchmark-TS41.npz": "9e16c871f0cb4bc1b0073bd1afc37d0c18d210b0f3df5d34757ac3d40af41c3d",
+    "A3Benchmark-TS43.npz": "6d9fd0aa017c1dad95bba34330bb5a1abde27e6ec175c9dfe7f1e373dfa2f70a",
+    "A3Benchmark-TS44.npz": "95a6f7c6a2c81c11707e2daf9b33cea0d07ac2916b302bc6336051b1d74e8a0f",
+    "A3Benchmark-TS45.npz": "de168422acc15e34d7f3cc4ce147791b9ab1fa27cd8f23e06af82766a1db67e5",
+    "A3Benchmark-TS46.npz": "a5efa681bd81856734ef76fb2fe9fa8f343fbb5cd3f0eab93ba6b67d3f3df32d",
+    "A3Benchmark-TS47.npz": "2dd4e53d43935da3ea648dd57450cb7319ce17887b536fed8e60b577bfa05470",
+    "A3Benchmark-TS49.npz": "800e7fd140907b408a1bfc1dfe2ae8b71f9ace059d6c09f43b91bfb193a8a0d2",
+    "A3Benchmark-TS5.npz": "2232686c648a7fd5ec1259863a0699304d592c64ce66366e2b49ffb1987b4192",
+    "A3Benchmark-TS50.npz": "fa5155605def021bc30df88c86cfa979f05f7f6e53a6ba1f7f1e149738c4802c",
+    "A3Benchmark-TS51.npz": "f8f364a26494532099cdbf1893f8032fdc674bb65024271376afe1e0bd510ba2",
+    "A3Benchmark-TS52.npz": "45a8bd9eb95dfbb605ff8a7acb295c0da439010f112c31003da736504fed5e9f",
+    "A3Benchmark-TS53.npz": "a28fb69564ce196dbb2ba1f8abc0cad561a640a83e66500e74c4070305db74a5",
+    "A3Benchmark-TS54.npz": "e8512ac307defbe39975cc3e2b1407de51771ad5a4815e574dad4345e142ffe2",
+    "A3Benchmark-TS56.npz": "24c5644423a34443865b4da0231206b722b5075c9570acf43fd05e27988b0f38",
+    "A3Benchmark-TS58.npz": "9763e65f45b89f94d4f088c5ba3ca4de2a2f052bea907f327000f3bb6a45b8ae",
+    "A3Benchmark-TS59.npz": "16c99b2fc5dc982e9cc9a4e464895b5ddb104570377ad55e59634ce8d3ea9f68",
+    "A3Benchmark-TS6.npz": "017656087a4b655000aa2b5f3b86498ade5b5659620397ea73b5ebefc8fba43a",
+    "A3Benchmark-TS60.npz": "76aa220ad844cc55ac170be51d3e9a0eb6c071b125c40614796c6ccdf3a2eb15",
+    "A3Benchmark-TS61.npz": "6155d13e333aabe9aeb3021f4092aae0a82fdac57374cd584c0fd1360281de35",
+    "A3Benchmark-TS62.npz": "630ed0ac347e3e55d525e6b65a8686d74a40636fc8de2bdb8392daecc5bef6ca",
+    "A3Benchmark-TS63.npz": "ec6a0733e4bae048d7238117edbfa4b859e7663562263d09ffd38afd40f0b389",
+    "A3Benchmark-TS64.npz": "145f3024f52592c3f1c297ac3fb47e23747354c8519e8c6c985996a474f95398",
+    "A3Benchmark-TS65.npz": "e30fba88c791ec1566f9c0df34b66bd9ad0f387e42c0ba03d3f6a8f63a71133c",
+    "A3Benchmark-TS66.npz": "f5c029bf729f22a266bab4c39cffdb1b381f53b812b8d04cd18a084d06fb4cc1",
+    "A3Benchmark-TS67.npz": "4cc101556ff94f59d279d886daf6fb570610035b2e0e6892450992123b5457d8",
+    "A3Benchmark-TS68.npz": "7c8fb08a3c097205299744d1390a6a891322a2ce76f9254a268d5b0d4b9d4728",
+    "A3Benchmark-TS69.npz": "bfd57ab3e8f90eb344dfbec4dc4cf31a8b3127459de22095511c6106ac66869f",
+    "A3Benchmark-TS7.npz": "e562268cea1ceca6f0ef272b40025c603057e5001b96c09de64631faf1426f9e",
+    "A3Benchmark-TS70.npz": "28506b803eddeafe062e39252c5d14e08ce449faa7096367f2b33305d5645f9a",
+    "A3Benchmark-TS71.npz": "b7d8ab706f39c46cb9479e8ba4cf821bb410161ead8cfdb9e374183114f8b1a5",
+    "A3Benchmark-TS72.npz": "5998a830843514d8382f7d9a59be6231a148b740fd2ec438e3aefb4f811e4e06",
+    "A3Benchmark-TS73.npz": "024c6798d9267ca8f1615fe2dd567c739a4520266152c29d126a5cbad93c7f0f",
+    "A3Benchmark-TS74.npz": "3487428956f16834cbdd794884a51f92bc28d94845534dbdc32e16ccbb44ac0c",
+    "A3Benchmark-TS75.npz": "8beba0b89f4057cff7a98eefb884647a8776926b8e2d15e516631673cce63103",
+    "A3Benchmark-TS77.npz": "ba2067b8694c00d157f4ee7be3979cccd6bc643f2d6726580020e7de247f1278",
+    "A3Benchmark-TS78.npz": "03b42c3bde7b5f769e399de29eca328793138668f5b2338f0c57ea1944df7128",
+    "A3Benchmark-TS8.npz": "ceda0514f2d81b6413c292174edc9a3679b19f66dd208bc4ef997eac384285bd",
+    "A3Benchmark-TS80.npz": "ba7cc2c971e3afba49b37e3fe565cc202f31480013aaebffabaaaaae55fa75ef",
+    "A3Benchmark-TS81.npz": "85ed8ae058e53bab1aa301e7686ec756ae783bb2807efe3500c741c423d3b8e9",
+    "A3Benchmark-TS82.npz": "cad7836de7e88d399ae3e45cf019b26678ce9c4341a5ea9f12326d4942383717",
+    "A3Benchmark-TS83.npz": "e6774aacbda5ff8190ee5395ef4a262f10ac31c7df8c0dff7e73050ad9f828cd",
+    "A3Benchmark-TS84.npz": "47ebccc7504998bf13d486575f2a6656353b940be988526edf6ed708dd234769",
+    "A3Benchmark-TS85.npz": "15c26e5084ce69a8fa3def73882f72f8fda48f0eaec5935b13fb1e39814a6069",
+    "A3Benchmark-TS86.npz": "c08823306d5017d1e4889c4352703c18ef66b81a86edcee73726fbbed7ed9cf4",
+    "A3Benchmark-TS87.npz": "6e2c125a0e3e1ad97fe2b4d40c0dd454705a92ab5a0622b8519c4bcaddb39e4d",
+    "A3Benchmark-TS88.npz": "bdecc43021db366fb393ddfa7b44aa16f0d244349cc78a4102197af7cc719187",
+    "A3Benchmark-TS89.npz": "3ce87a360a4855655c95521963fb7e810e532b339f56030e26bbaaf4c2f66008",
+    "A3Benchmark-TS9.npz": "44f298943baa61aef5f6e9f7d14543b55c0be2295341c27e80a6439377fc2b6e",
+    "A3Benchmark-TS90.npz": "cc2efb79fe6b94e71583bb580c78972ba02e77071285de948545e4aa6309cbf0",
+    "A3Benchmark-TS91.npz": "5025a9c36caab11e31188872ea5fbc005501ef0c63a228e7eb941fb35333d94c",
+    "A3Benchmark-TS92.npz": "2d6c0f3d9df5ab7a9f6bb251ba75942fc828bef67eb07066a473c04aa477ad1e",
+    "A3Benchmark-TS93.npz": "c7ef9a0d1de5538b8f5a54b651d906073d096c15856ffbcd55a9bdb17219f741",
+    "A3Benchmark-TS94.npz": "85303c331f2b0f3b6963948bc48291c202ac54582d2075d28803b54d57f0cc1f",
+    "A3Benchmark-TS95.npz": "1076c7e6f8f453885c762667223e3402da1af27c9bd5370c56afc9c1f1bbd43b",
+    "A3Benchmark-TS96.npz": "c1a6c76ac1fa3a7433e8fa962d70767cb4366a7070913493dabc0e51e3148d24",
+    "A3Benchmark-TS97.npz": "25c41c792cc702e0d56fa1a171e2603528b298c1a083607deb7b37d757f5a1d0",
+    "A3Benchmark-TS98.npz": "4ac90a38b875f3319e1525ab8b5956d201d96fa20621f3b29c053808449732e4",
+    "A3Benchmark-TS99.npz": "b844aa46e5672033c4d5aa0978bc08f4cd572209806b8c8dc804f7893dbe9904",
+    "A4Benchmark-TS1.npz": "d14f0bdcf10d7f872ff720ce0d37df00850b045fe8f2b53316bc251c1501e35d",
+    "A4Benchmark-TS100.npz": "2bf4c92024e0a694bca61175804635ac3d5fb77de726c74559073b6c936e3a77",
+    "A4Benchmark-TS11.npz": "970b3b5472999a558679f96405bc01c553c0f5b950084c7d4e0a568202e53f74",
+    "A4Benchmark-TS12.npz": "d28c32cbf0bef904e946449c74fd0cd090e6a07412896cd0920e2897dcb58c84",
+    "A4Benchmark-TS13.npz": "a6c76ed1d8c5c7643843a142ecf772f49a3a21b157a5afa70671fb16adc53611",
+    "A4Benchmark-TS14.npz": "62df9d5a520bad5811f96d0805bc6b54a7c8bde512512715d2338e106c2efc60",
+    "A4Benchmark-TS15.npz": "2b123933f3c4015089764290f140b6f80f7b89bfa4dc44a9ca18373e279d64e3",
+    "A4Benchmark-TS16.npz": "efb0de86b3126a2dcb795187e3926081b9e4a41b340ff96513a34237ac87df8c",
+    "A4Benchmark-TS17.npz": "b02074131a14949368a94e996241b27a53bfe9f69506b0811d0b61d72e891e40",
+    "A4Benchmark-TS18.npz": "f4be0df85a2f562130ccb5cd71ef6783c541c6902f28849845c5c86bf4e854ca",
+    "A4Benchmark-TS19.npz": "8fc0418f1eba67d742a1ee82c7d52aaf791f78e2d6b242428a1f2993cfb4f451",
+    "A4Benchmark-TS2.npz": "858a803c3417c9b803f525853e3643b0d3e30a146aa3f884ec45059a95deb9e7",
+    "A4Benchmark-TS20.npz": "0541c4c9b86fd2d61dc28a8a6ff14b8047058a9086e6f86ab045a4ddf50f0156",
+    "A4Benchmark-TS21.npz": "bd9d9e8ffbe8656a5fc84184b80fc49d635adf67c9e2c4245c955067be7b4de1",
+    "A4Benchmark-TS22.npz": "e1e2d4e578be697cc5e45c3911d97c6da24c7a0950a00a22b0c04c9deb5a6091",
+    "A4Benchmark-TS23.npz": "ad4c20a8f00a0ed79c5b358c014e930025e3e23cd240f7e38cf13e8e41526a77",
+    "A4Benchmark-TS24.npz": "893aa6b9bb5893751489a5f4f6285c692023f28082b0fe0052d0642c24980c5e",
+    "A4Benchmark-TS25.npz": "cc4e1b11ff2deb9cb9ca31c9b376fd3de5a7abdfa0bdc11f73efa20dd0d221fb",
+    "A4Benchmark-TS26.npz": "fee2735ebae071e83d820c7172852768d042b30b8a47a2ede49f99290329b150",
+    "A4Benchmark-TS27.npz": "552d758b38e0817d5c2f5fb389f3c2acb11466459d3acde8483887a1140b2fcf",
+    "A4Benchmark-TS28.npz": "6502171cef3aee565b25e4cc28ed0e7e668733a34fa36835ed3ad513c124eb49",
+    "A4Benchmark-TS29.npz": "20ba3d2f78543c592a4739a8b7cec5b11aa46adfd45ac457bf4cc93ca65a0906",
+    "A4Benchmark-TS3.npz": "50facbcb50e7fbcbe0334a85160ad8cae55a6cefaaeb39a7f9d836b49086dd4e",
+    "A4Benchmark-TS30.npz": "43dec2ad5e147552b14828d7f15c6673397a5af87b879ce07570a30198b28151",
+    "A4Benchmark-TS31.npz": "caec23fbf25ad758341de4115bc8e9d2aae095f679e7316ef73dc29b4b10d03c",
+    "A4Benchmark-TS32.npz": "b867ebb57958cd76f20206881c5cfe1e46797d12b0b7a237b080574c5a7785fe",
+    "A4Benchmark-TS33.npz": "e5b61fa22d33d3e267195c9a0153e934fd8e6a207fbd02579c87112f02c83caf",
+    "A4Benchmark-TS35.npz": "0e432b3c758b0c98ec44f8ffe2cd3648fc37bd68ad4d9f4e4442b8afe4640129",
+    "A4Benchmark-TS36.npz": "1fe2b47f26e4b59d0c57bc2eeacc7fb4ecc9ccb05f5bdebf314a68204478efac",
+    "A4Benchmark-TS37.npz": "c27924d027a8228602c8bd11d0b9fe8e6eb0c3713e7443804a9e612876ae9e17",
+    "A4Benchmark-TS38.npz": "7d322116aefa73a88920b1d34a48ab8609e569ffc4cfc5bd9f52a93a7b1c7401",
+    "A4Benchmark-TS39.npz": "13c8a985d3041c04bc9e48b4e752af858cdc92de7fe937d285c5cc4dc79f40e5",
+    "A4Benchmark-TS4.npz": "4a8574547a7a8ffaa89baedeccb15152275b4ccacca4a3123b5787cf2fc147e9",
+    "A4Benchmark-TS40.npz": "5d77116b2ad960ef5e6b27e047659e0bf2f6b996dffc1d714ffdcb6cc7b50466",
+    "A4Benchmark-TS41.npz": "f3868ef204c32b88f8ffb2b886e265846e6f0e495c38aca3391ff32a7fa3b401",
+    "A4Benchmark-TS42.npz": "c76ff1241a4a875b327cbf1d52bf44f6340daf6dbcd4894df3d3438cf2b5ae40",
+    "A4Benchmark-TS43.npz": "5d559612790bd986b40a77e029b8687948aaf42983112b52fda16d4734a5e074",
+    "A4Benchmark-TS44.npz": "4fc32165f815830bba4ec50c2ba740ad521f30010d204e6e46585865d3a74c34",
+    "A4Benchmark-TS45.npz": "93d3622b6610116ccb0643c1fc3d5fc6edd29b8e5d9e6c4d7da0273d5d0703af",
+    "A4Benchmark-TS46.npz": "f0c1305a8e0d996881657b533852587869aeb52b06d28b29f82d52783fce0cb4",
+    "A4Benchmark-TS47.npz": "1de0f9e969eea97298dcadc33e92c27eaf89d2aa717635c7d0d3c0eb747a2c1c",
+    "A4Benchmark-TS48.npz": "97e25065a34fd8bbbd90224c11fa95e9071a5db155dbc827eaeddbc90d53cf47",
+    "A4Benchmark-TS49.npz": "afe82c1efb70361217a333de006bd293516591fc8341258922620ff848bc3183",
+    "A4Benchmark-TS5.npz": "4696ef6efd9cbf3ec3e21e49862400c9edd03b49e016739fe822b0e810d6274c",
+    "A4Benchmark-TS50.npz": "325aa45d0d37ef699aad344ebb0734bfd44a7c47b105ff66a1a5fd67097d0952",
+    "A4Benchmark-TS51.npz": "d1a7c83a1bac93bb254de956f8701d6cbf17176653e03e842a63646b30fbaf1f",
+    "A4Benchmark-TS52.npz": "f93be1b6c49b4bce3b1068691fd3786f79407804df1638e579d8d5522d87d8df",
+    "A4Benchmark-TS53.npz": "61bef436d628a3edd99a72406646f8aad746f4381ffdb5e93a86b3672fc48f2d",
+    "A4Benchmark-TS54.npz": "d3e3556c555841846a470c39e63ea6233604a973af049c82f1da7b6b7a666479",
+    "A4Benchmark-TS55.npz": "1b7d15bea4ee39d42ab64fbd0cf3920a695201e148d1002365b4d25981b8d4c8",
+    "A4Benchmark-TS56.npz": "82d3cc890e9ea0ca88225e7c68e3fc4e53e0b0d1afea69f8630cb56059ece4d3",
+    "A4Benchmark-TS57.npz": "6599ee6d26c912d634842ddfee027f4939b931807a76a9ba4b056f37648010c4",
+    "A4Benchmark-TS58.npz": "fdcc750de30cbc4c97827d72452343d644ef65e46d2a7dd5963a748da723234f",
+    "A4Benchmark-TS59.npz": "e11750ec056bf58d568261edc67a1b44d9411e0fa7550fe0b4640032ac8d83e1",
+    "A4Benchmark-TS6.npz": "1718210a2740277a878cfde725de7d185a68e4ccce479ead83b574ba927e511c",
+    "A4Benchmark-TS60.npz": "410ccbbca0016cfc851178d03ca72d84e511e76a0c5ca5720a8e144775779504",
+    "A4Benchmark-TS61.npz": "5b89442a36318c13b78968205ee82009c7decdf7f2cb81f12ca663947b082c4a",
+    "A4Benchmark-TS62.npz": "37375eaff9fba467f17f495de0a3443274f4df7d755c8015a7a3cd64606833a8",
+    "A4Benchmark-TS63.npz": "6b82afa2f5636457ae5aa5330b1690fe824d18438cee61aeb601e51d1c050a23",
+    "A4Benchmark-TS66.npz": "00d53f329faef5d47cd57c87117b806c14011d94c5b2294eeefbb57828aae83e",
+    "A4Benchmark-TS67.npz": "7ad1b8e826e1d321fd0848a25243c95f7b6f1ec03c51e6368fe49f0e42370ecf",
+    "A4Benchmark-TS68.npz": "4b7269bc344e948420fb3dc24e78ab94cc125a1bcb3fec36d7f9d8eb56e6e2bc",
+    "A4Benchmark-TS7.npz": "e4f06c1f48cf76bb5f8a109a38c949bbe818684344687b7ea5c2f3b53efebd93",
+    "A4Benchmark-TS70.npz": "ca7977d30c4f3ec0dd9be4295f87bbe1745c6a3bd8a9046048ad151f0c9b8625",
+    "A4Benchmark-TS71.npz": "a454c22f7881efaa400326a3392aeaa8914db43bc4a1b8cacb78228fa67a3bb0",
+    "A4Benchmark-TS72.npz": "97da7a2c29b0bf5704e5667d74cd6f69c55f3dc04b9d19d65cfa4ceb08ecdd58",
+    "A4Benchmark-TS73.npz": "92235c3df1b82f5a9790b30c57167256362b29379d4875bcc3e9734b4c8f2e11",
+    "A4Benchmark-TS74.npz": "305e9cebb6a4280d4957b2b2361ffe4b00f63904be39602d36dcedf536bdf7ba",
+    "A4Benchmark-TS77.npz": "80d2bd773133ea69e25fc599c6a227efe2e86ad4e0e93c1fec9b49ee01b3aa9d",
+    "A4Benchmark-TS78.npz": "ba622140ae2337df0db8cf03152ddb5cf21b0b9a01f2d708928828df374d2b56",
+    "A4Benchmark-TS79.npz": "453966065e234d3aef155a9a1ff4f25d7381d7ddad67eb9e266b7595fd389812",
+    "A4Benchmark-TS8.npz": "a02e8c84d2c40a665b3cfa5232a47e91a2fbbfddd1fadb89a73e481da73a16d9",
+    "A4Benchmark-TS80.npz": "256e20c8e9482231018dda58758c1311c9541ca6736c55e971e96fdd6ac724d7",
+    "A4Benchmark-TS81.npz": "fadef5b6707f2eabf4951d2399fa46cfae45d6d002a4f684e701d332cbe3c038",
+    "A4Benchmark-TS82.npz": "531a6ff676a8a1b493a2fadba0f6db421ed02c92c4f0514226f78f70528be15f",
+    "A4Benchmark-TS83.npz": "7809b508e4f1a3d6ed777e7a768601a7e1a8bffebd6abc89d596f0f8efc181bd",
+    "A4Benchmark-TS84.npz": "5e46cc090671e5948a549b60f637b95657445dc9741bd44c22b08def467c6b9e",
+    "A4Benchmark-TS86.npz": "ac72ec4724ebf8fc6416704eeb509afd0a74aaf782cbf3707c29799937c96667",
+    "A4Benchmark-TS87.npz": "4e7a0cc76ce0dbb0d34873d327b437280b84edbf10cd6c2efdf3ec12dee9dd07",
+    "A4Benchmark-TS88.npz": "e9bf2933b390ca5d5cff74d6b6ae952b853a5dd419c168b02706feb9d07cb51d",
+    "A4Benchmark-TS89.npz": "6ecc65e9ca051d30207e50943bd9764b9210405c1977e553f6f6febc8bda210d",
+    "A4Benchmark-TS9.npz": "ed98794d75bb807bf7300f4ad27a20ae0fbffc3e962d1ee76fa532c96d30210e",
+    "A4Benchmark-TS90.npz": "e419ab4c01e6e090dd692cf55dd50dfecaa751a37f43e8ba191c7ffc3fb7fd13",
+    "A4Benchmark-TS91.npz": "002757b15efe7966a1f4d1dc03a4b9be159e4548e21138cfdf0bc21a05196338",
+    "A4Benchmark-TS92.npz": "55db3a4ffde42526154f14e1adfcdfd0068ef6afbfb5706acc434c99c25c89e7",
+    "A4Benchmark-TS93.npz": "a0382bf211a15d9b2a9228e1da19e2d1eec5bffa9a02d8a27080a400f9f7882d",
+    "A4Benchmark-TS94.npz": "73b20412433cf9a303ca223f3eb166026e8fa1c7b2a03d603087c3c522a31c83",
+    "A4Benchmark-TS96.npz": "70cd1f4f0e7fb65b162c6c32e1cb9f949ab6dcca9381b6ea59d2014e9e2832fe",
+    "A4Benchmark-TS97.npz": "5311ef0fb73b0337084885608d1b06136e40cd3078d464b791f8b073b26fc292",
+    "A4Benchmark-TS98.npz": "e5ecde0272e684a42c262f81bfe8164ddabe5c5e4767a9add409e95cf55b2aa7",
+    "A4Benchmark-TS99.npz": "da6e1ff2152e952be9c098a4c766b4f0c6025ccaf336c0a8d494cb2b3b07f1db",
+    "YAHOOA1_real_1.npz": "0929e8b6e4a1e3df734237dae71c086554203c7189e5f7147f3bdad46833f7a1",
+    "YAHOOA1_real_12.npz": "e3744a08c8119a2d224ef955388885c6338c0c1bb6a35c902f401dcd47ddc2c1",
+    "YAHOOA1_real_14.npz": "d727ab80345487e06d9cb4f569250faf25b757b68deb219df957b4cd5d65fa1a",
+    "YAHOOA1_real_16.npz": "125090a4b0c7661e2fcb7d6b0134b1379f0fd28f2ca25ab68b98ab7c416b7341",
+    "YAHOOA1_real_17.npz": "9cc0dbc1f4dee8e7459c597d1d8921e4cd24fc236a6c0edbbf41cf2e19e9cc54",
+    "YAHOOA1_real_18.npz": "b4b70253fcff38cb5e6e0c2454aab22d5e9dbc701a04a5c6587c03126078c4d0",
+    "YAHOOA1_real_19.npz": "307aae5d829bb99d03ee29f8baeab576af5f4db6be0849376c927a30b294c3dd",
+    "YAHOOA1_real_2.npz": "93fcb1f99ab8e0ea8d6ca318dcf0dcf9947118802b57f44fd4577d852a1f13a8",
+    "YAHOOA1_real_20.npz": "f82380871a9d6dbe1abfe4b847f2dfacce5feba25ef9716f409470dcc1df554c",
+    "YAHOOA1_real_21.npz": "0c39a33f2f50591ce184570697345328f36c5552ada22cfecd01f504fd425c24",
+    "YAHOOA1_real_22.npz": "344fd9b8a08924e6a977f90917c6190733f914ebdce8a2dd29ae578d6d60db26",
+    "YAHOOA1_real_23.npz": "37acac9a275cc3f799b2d4a99d47415af3c17901b704224c426144dbe03a76b3",
+    "YAHOOA1_real_24.npz": "6de970f1a41431186e4a366006331705caa88590edd54e360bbfe64c75f7aa42",
+    "YAHOOA1_real_26.npz": "0181b8906d60896a871a8c4bc4046ab296d4bda4cef40dc1dc734d654fa65a7d",
+    "YAHOOA1_real_28.npz": "6287521da819e532f0fbc0cb2f98f68390bc285c7a9614f68e1f5932c92eeb14",
+    "YAHOOA1_real_29.npz": "5b8b4cbe77bc10f716a185da3ae194f723dace179af27a9527a8caa5513fd7ae",
+    "YAHOOA1_real_3.npz": "3f6a80397a9e6c20a7969cb979b044c542c9c378fc4a17286512f95835efcfe9",
+    "YAHOOA1_real_30.npz": "5febefea807d34a10c91049f73a1029469a6466353755f95ff043e22133180da",
+    "YAHOOA1_real_31.npz": "7b01243b9f1613d5fcd43e4e4402759f0a104bf9c46763bbb68feae77bd835b1",
+    "YAHOOA1_real_32.npz": "1fad4664a08612d4ad50cb990a2ef6276dd995d0b3a92c2883215691ee06fed0",
+    "YAHOOA1_real_36.npz": "61626f690e2ff58edfeefee160f936d3df5c13eef6fecce82b2184546444daa4",
+    "YAHOOA1_real_37.npz": "d0bc9174277986c4c0b7b8db33735896bdfe5336a7894d69411bcc419a9b47a0",
+    "YAHOOA1_real_38.npz": "1c16b458146776a7075e75f70332f5776f7b85ce3749f0dcb74c6d7d0827a8fe",
+    "YAHOOA1_real_39.npz": "c3d9884cd263fc6285d186b09c6b20d922897d7000fcb42bb44916f9a80fe36c",
+    "YAHOOA1_real_40.npz": "d8d125822c8bd8f0721391f7da49abeb16fd2a37e18eea5d7a9e1f58a28e4e7d",
+    "YAHOOA1_real_41.npz": "7e658edf80e009eadf76086f796d66913062ecc6826e73bcb8ff5b415640d604",
+    "YAHOOA1_real_42.npz": "096e524d3ee91d838ae178afce05e0508eb5bcf9a6e8ad08c278436dd6a1d7e6",
+    "YAHOOA1_real_44.npz": "14b3f51e2f1fe760593ecd39827b4be4804e68f0b26313e0a306af372f45ec6c",
+    "YAHOOA1_real_45.npz": "304101e20527e0294248ba762392445fae748c94b314b23d84ec8ded912c5bed",
+    "YAHOOA1_real_46.npz": "958d50a8b26059e86bda8e399b073a260aa2959b8a202aa6d5b43e863c622b2f",
+    "YAHOOA1_real_48.npz": "d7b6a7fe83d480e80c786f67a749851b453c2eb563070c3382f1d2cdea1af0f3",
+    "YAHOOA1_real_49.npz": "b4b70253fcff38cb5e6e0c2454aab22d5e9dbc701a04a5c6587c03126078c4d0",
+    "YAHOOA1_real_5.npz": "6935837f81fdeb3b3ff5a125e9d039e59c37da2d51ccdf5e715239cf0fbe671e",
+    "YAHOOA1_real_51.npz": "c7c2a9f95b69f65f454f9d8a0e215afd05c83a053f016902145bfdff3f3d0c7d",
+    "YAHOOA1_real_52.npz": "868f1d0cab9638936624c8b53f7e2c17414f81aa7508370d28747828eaf32bad",
+    "YAHOOA1_real_53.npz": "6de970f1a41431186e4a366006331705caa88590edd54e360bbfe64c75f7aa42",
+    "YAHOOA1_real_54.npz": "49b1f5ec577f5b48f20c70fcc98fa2739ac669c58b23c852c6ccd2258d7746ab",
+    "YAHOOA1_real_56.npz": "c44f1629662cd028d70c3126b7764975b94eb476ceba6a9ae6350689bc874f84",
+    "YAHOOA1_real_60.npz": "f6bee65b9f498e8715b0e19140587855744c8564b8d60054b5998f529696063a",
+    "YAHOOA1_real_61.npz": "2ea4215df9ea31b7a9229b748db963ba40d347aa85ce42a19104b454f8020532",
+    "YAHOOA1_real_62.npz": "42b1c8712ba445aa4dc46a13c4b4c1607725bd94b649f9fbdd3516a0b315587c",
+    "YAHOOA1_real_65.npz": "854bd39cabd8a717670928818cd1af36fbd58881255db503a4bcd79ff8920e5e",
+    "YAHOOA1_real_66.npz": "63d802712cd6bce5a68eabd977336be230a045334c91d180b0c81b09af34c2fd",
+    "YAHOOA1_real_7.npz": "c17aad8219f4e57c321cc816efa2dd00ded65cb9ab633690cf3d06959cc91048",
+    "YAHOOA1_real_8.npz": "99e7e3ec7fb3d52dd114cf46923698c1ad142d30973268b1256407e6842e537a",
+    "YAHOOA1_real_9.npz": "143b936838ac564df4d80d0a985ec00c5ca1830b66ba4a3cc9bd265b9f438f06",
+    "YAHOOA2_synthetic_1.npz": "ad99db0d6ff117d48d95441f382e01679b09dbfc9149a6dfca86c0fdd05613c0",
+    "YAHOOA2_synthetic_10.npz": "a37ec194032f679d025570d23fc2507aa3ed4b0b78e83ff0f76cd6c2bc86b080",
+    "YAHOOA2_synthetic_100.npz": "0aff3e6b925808baa2011a40eafa3a4692a34ddf384e9aca500517153bd8e166",
+    "YAHOOA2_synthetic_11.npz": "d61c63abeb7f66e0f349d617c90c750497b91d5314681f339a70ab40aa165d18",
+    "YAHOOA2_synthetic_12.npz": "b4318ec021e1c84b008931e6160bb2d79085a6a9f82148f3c42164630ac5e954",
+    "YAHOOA2_synthetic_13.npz": "445e3ec3d0fd92930e8b9dafb70ab279210d2e979c64c7907ae1ba7be1843dcd",
+    "YAHOOA2_synthetic_14.npz": "17ba71989d70906fd7870470f87bb21f966a241d5293e3bb58486040adc8522a",
+    "YAHOOA2_synthetic_15.npz": "6e8ff6afb69d16591c44824e79aaca9791e0ca63e682b0c52dafb19d942c222b",
+    "YAHOOA2_synthetic_16.npz": "021fba88ec2a177ca1fa9b08516e75ee3418d157a3d08f7aee3a32ea75796649",
+    "YAHOOA2_synthetic_17.npz": "0b1944376e5e967a28a0f1bc719ba689e80d4d4be8f972051f2d453a21ffff74",
+    "YAHOOA2_synthetic_18.npz": "d76c44970fa26948223e004a9ed13f68a952ece8267ede5f37504d77faf4c677",
+    "YAHOOA2_synthetic_19.npz": "fc4a5409c20bd873f51d7caa50fc5511a3d4583ed29fac0b3c74901f5b35300e",
+    "YAHOOA2_synthetic_2.npz": "a06966af440d5b5e66ce3aa7cfc3c824b8ed4170e65138fd172760ce2fc44a9a",
+    "YAHOOA2_synthetic_20.npz": "d0cab6b9adec9b262559fa064ba721b14a93f6ba3c8bed00fef9dd9d26929a91",
+    "YAHOOA2_synthetic_21.npz": "7330938c2af9adf256c21b40603f3b9710cef5ca11d0d0845f3f9048132b6fac",
+    "YAHOOA2_synthetic_22.npz": "89d7f00993eab6567da1303b32354d3f4cfa80f6860a7e5d7b249966ce42d81d",
+    "YAHOOA2_synthetic_23.npz": "c370bd2bd053ae5d1ed25fb89f147048d849c3fc4fe06a4f0e4d4bfc74c31329",
+    "YAHOOA2_synthetic_24.npz": "936432bc727772f144c411d6240f528a8f439a0a35d207ddded00a5d6af8206f",
+    "YAHOOA2_synthetic_26.npz": "7a43f6c797e4fe7bc6a1e24b09e457e8c1b384fc4bcf7238626410a27f6b69e4",
+    "YAHOOA2_synthetic_27.npz": "57c7cac7947587db5b528a2aa309826c4b70e40433f40f65cfc66749af02f4ec",
+    "YAHOOA2_synthetic_29.npz": "f10b26089eebd1826e5570a21c09c3b5ee8cbd2144f440659b2c6570c048797e",
+    "YAHOOA2_synthetic_3.npz": "06a8fd9db6a2642a88dfdb39d40d51c75c22a6f01fba6be7ffce8935fec617b2",
+    "YAHOOA2_synthetic_30.npz": "444cedc0cff7e17ca58793bd563963f33547e7b6ccbab0e9a57cc681ef944d5e",
+    "YAHOOA2_synthetic_31.npz": "94d656612ac3a9d6560edbf39532bab9f88e8a80fefdb9086c35fd18608b5fc2",
+    "YAHOOA2_synthetic_32.npz": "ac4425458c22afd0017833f81aec37577cc068b6ad67685abcbf40b84e896efb",
+    "YAHOOA2_synthetic_33.npz": "4c83d668f512a3470fb6a3d4bb8f7441f5705bc80790bb2829fff6ef73e90295",
+    "YAHOOA2_synthetic_34.npz": "790e54a11e5935647554442abdb47fb1c75c620d118e3ecf07541d142bb2fd72",
+    "YAHOOA2_synthetic_35.npz": "62b171af8a3a7924cec3097937ad5fc5907f611d0e41cf822dd0b0bbc60ffb9c",
+    "YAHOOA2_synthetic_36.npz": "a6a09f897a9ed9dafa5bc0d26f94132fb9e328d6669247d6003816384df389e6",
+    "YAHOOA2_synthetic_37.npz": "3d43a56e26f7675066bcb5ebcdf2a9e1fee2b119e9771e5aa004b837badb021e",
+    "YAHOOA2_synthetic_38.npz": "3c6d20423b0917bed8e114e499c9035c618fa94aec1578d4eaa4b041b8f6b3dd",
+    "YAHOOA2_synthetic_39.npz": "2cc9a845c8f298566ea352d18ee7783bfcb328ab6315de114e547a52afd8d513",
+    "YAHOOA2_synthetic_4.npz": "ca840d254fb3beecabf331f7718f6a6aac1cb7769cce3ec142be16a306faaf91",
+    "YAHOOA2_synthetic_40.npz": "4a14772f9325192fa583bbe4fd08735f88df9f2ff95663fbde6df05ad0e3d95e",
+    "YAHOOA2_synthetic_42.npz": "f4deaf0772e217de9f7586136408280acac084c941e3516ece38fd5d8de43779",
+    "YAHOOA2_synthetic_43.npz": "ba7a5e92e58cd68badf6be8583d92ea458f2a4c80538ea7bd167c4dec1bc8822",
+    "YAHOOA2_synthetic_44.npz": "5a91695830501ba05291eff10386e490927890cce0bad83f221c8fae71b41b24",
+    "YAHOOA2_synthetic_45.npz": "32755718f419d7b4c1c3ac8f9e7531070faaa27e601b3679bd44cb5aa5882df9",
+    "YAHOOA2_synthetic_46.npz": "72a7869b592ebd5d1b62ce12d10300fbc053b3ace8a7ad11c5c81a7e21bc9b0b",
+    "YAHOOA2_synthetic_47.npz": "657f68e2bd2db763c3eca1eb7bd16519614c1192f87c5ed953d19bc7fd8a1104",
+    "YAHOOA2_synthetic_48.npz": "09e373d2854d096d0143b070fc3a6575ece8edd93196e0cad0c5b125e77696b3",
+    "YAHOOA2_synthetic_49.npz": "43c9159f1c49913017c5d14bfb089765cd2826cd60c7ec8d0f12dc10c1ea1f50",
+    "YAHOOA2_synthetic_5.npz": "a5ca37433abb477f81c8fc3cf62d66eef3734bfaddf854f77ef2f793749812c4",
+    "YAHOOA2_synthetic_50.npz": "911733cdd414abf22356319af80686026d9e6c2e0be478fd75f3fc45d5201495",
+    "YAHOOA2_synthetic_51.npz": "8a2527cdd58b748b5228fe27ba708f21d63c57266f459b02b0fa9f0d445a1bbb",
+    "YAHOOA2_synthetic_52.npz": "7be4564bd0831bec2fd18d477637084fa4b096d9ef0462c85ac181cd26fdca93",
+    "YAHOOA2_synthetic_53.npz": "77c76abf94f956e27f07762c44c4ba3e1f39d0fb5cc74a9fcc673534a3a8b07b",
+    "YAHOOA2_synthetic_54.npz": "5068d5e6c437077af3c74afb884186d4da6c52c7c077e56a51c090235c8784e2",
+    "YAHOOA2_synthetic_55.npz": "fc208054a330831becc0143b8505a77b51bc425b753a426aea1f99c872ba55e5",
+    "YAHOOA2_synthetic_56.npz": "1501d0409678bd89996d1763128677fbe463d607db7775337e3b4a8cc76ff6c9",
+    "YAHOOA2_synthetic_57.npz": "7bb9c33573dc2ac2b3848e47643a78b528abeb274fa890932541b44854e080db",
+    "YAHOOA2_synthetic_58.npz": "f927fd15d86c646b3be773ad44f195254d6d1dc53d77cebf8dae1ffe1c5a65a8",
+    "YAHOOA2_synthetic_59.npz": "7ad6c75f680aa523ff56ca4e66093d755b0205f16b4b33aaaf58888648639a4c",
+    "YAHOOA2_synthetic_6.npz": "84190eacd76505a785e3e3a8db730a1ea50f7999caa4436cce70de00f960d8d8",
+    "YAHOOA2_synthetic_60.npz": "a8f92e44baabaaa65382706e96d0ba2cb3e343593d62ec073b05a22055580d93",
+    "YAHOOA2_synthetic_61.npz": "46d9df81a7508b043b4cb7bbf3fe3b1678fde809eaa719cf29041a1ad62e3497",
+    "YAHOOA2_synthetic_62.npz": "19904355ed316cb3bf5f2b2a084527c8070d558a7afcd0f3044ace2de15cface",
+    "YAHOOA2_synthetic_63.npz": "b8edfeada991f630d3bef0cc170d229d4fbcf4b751af6c8513f3a3e7bbedad5f",
+    "YAHOOA2_synthetic_64.npz": "c05e6668d33806b5a394ffad6c3e3e2b6adacedacb9b2eb77ddee6dccb332ce2",
+    "YAHOOA2_synthetic_65.npz": "102e74009d63a880a8cd3703f6a9908ec3f5abf6a110caf05324894d452f14ff",
+    "YAHOOA2_synthetic_66.npz": "1724d62125966fb3ae3bda0010145437f5cf52d3a61e0185e6e9e563bc5d8835",
+    "YAHOOA2_synthetic_67.npz": "8d3dea6337b42dfe620da937d578e6e70a5854e659f9ac780df46d97ddd905f9",
+    "YAHOOA2_synthetic_68.npz": "dfd607fcbfde204479e15ddedeaaf7378bb043f807b2b3fd2b750ca2f98ef106",
+    "YAHOOA2_synthetic_69.npz": "8daf95bcb9385ef048bc466212e3396e6bbed07e309fbc6258984ba04901a2c7",
+    "YAHOOA2_synthetic_7.npz": "91a099626485d1aae01e7c84eaa02bcb887b33042c7935cda09c3f7e47aa7dd7",
+    "YAHOOA2_synthetic_70.npz": "078c55f799096f982a8673aca6a23edd13ec9101f71e04d1c3cd0051f89f670b",
+    "YAHOOA2_synthetic_71.npz": "d68e886bdaba785431ad43b6112e48d53f619cdae752d786596fa894f6ef3aff",
+    "YAHOOA2_synthetic_72.npz": "531ed1d41dd8675f9e227aecc1bfb7aa9152fa9d06519c888599a0c06a87c952",
+    "YAHOOA2_synthetic_73.npz": "7360720ca7517fe4a4cc8455ea3629862ec4a551a26507762df0ed1d692101f4",
+    "YAHOOA2_synthetic_74.npz": "e42ddfbe7e6df046f2cff7c89c829f296668d8d70f58dfdb8310f2c5bf7e96a3",
+    "YAHOOA2_synthetic_75.npz": "f024c97fd69453f366c8735c52b37bbe53da6f003ba940725264714f4c171c23",
+    "YAHOOA2_synthetic_76.npz": "d52432a0987132953759d6acac105f64a154652018ac63d5174fa65b38e9d460",
+    "YAHOOA2_synthetic_77.npz": "40e8fd1c5691e018013ce88b24b6f31713995c65b4488988b0ab8f865f539f9b",
+    "YAHOOA2_synthetic_78.npz": "d48391b9d7c764f7eeeee7e7e24383b8f9f4642f2ddebc19241419e2c8942180",
+    "YAHOOA2_synthetic_79.npz": "ba3ab83c44ce63b6797a6faa6e314f8d5caa6894f3d2c0f8a39a48e88284bf91",
+    "YAHOOA2_synthetic_8.npz": "9af12bd2edf13bb1bea53868a49f50b849794fbda87ad0d6107ccea090037331",
+    "YAHOOA2_synthetic_80.npz": "cdec09eb52f097f42097cf8a25bb9fef8f6fb44e595de231a81fe1a4b661aedf",
+    "YAHOOA2_synthetic_81.npz": "a0003266846c22c8141b17a2aa784fb82b568529254d84bb1a3594d2bb6db34d",
+    "YAHOOA2_synthetic_83.npz": "f3c4d67415f915f1dd7078922c80064ada8d363aaed5ee29520f33c2db3906e5",
+    "YAHOOA2_synthetic_84.npz": "f03229ecbd978eb65cc6d2cdb327c9527d469e2493d6bb7352faf65fe288520f",
+    "YAHOOA2_synthetic_85.npz": "d0a20acc5247e3a4d92fcae8b829a460958a526e4a4553741bed27ace53502a8",
+    "YAHOOA2_synthetic_86.npz": "6e3e282be6263008ced3a843b3e95e714f9fca6f3cb0c310675791171b3d27e4",
+    "YAHOOA2_synthetic_87.npz": "fd493e2aec515e3516a29f12714312cca9513f6694d07724c49051ff479f36f2",
+    "YAHOOA2_synthetic_88.npz": "ddd370c943827dc174f394bc9af01b3cd0e689b4d4c5a6900deee478d59038d2",
+    "YAHOOA2_synthetic_89.npz": "9978b69523833cb391d0806baa3edaeb8861f271d748fa2557339526a4886df8",
+    "YAHOOA2_synthetic_9.npz": "24b249f06cad72b6770f9cd5046d9e72d485ad0d4de6a5f69d5b85f5b67efa89",
+    "YAHOOA2_synthetic_90.npz": "d5201ebd837a639b93561f614a41bfe797fe02a27bae35742ece4436b250673c",
+    "YAHOOA2_synthetic_91.npz": "40f25fb80d094390bfea2240a4e71df7a0a1422d04dee9c96f5c3e310142f917",
+    "YAHOOA2_synthetic_92.npz": "568b26eaf9ef18ae139255c8fb8c965e69c8e0643f97476b6c31bea2a651c613",
+    "YAHOOA2_synthetic_93.npz": "5df661e22e10c2dddce95c4585cb78ef13b0b146f272fb3c2d88838758c5c891",
+    "YAHOOA2_synthetic_94.npz": "192e180b17079373992536708912e138fdcd901f6d6958fbd75bac411dcbfa7a",
+    "YAHOOA2_synthetic_95.npz": "b47b3422796fa15d536eba6e3a312fbd5470279ca5269690408b22de70e06f79",
+    "YAHOOA2_synthetic_96.npz": "ad0c8e1860cd2bf77010cf283059ffcc03d4e6b53ba170d71e22a30607ca9ad3",
+    "YAHOOA2_synthetic_97.npz": "b842a5019eb5224d52ed36ae8e3a4d76af163a9e039e1187cd8c325469f7e468",
+    "YAHOOA2_synthetic_98.npz": "01776fd412f3ca3540c099c7cbfb2737f6331609c9f7cb7cea6fe6d8cd42e49e",
+    "YAHOOA2_synthetic_99.npz": "5e49d6b2cbed470269aae68878097994410b9126b965f290652e85ef517e7d92"
+  },
+  "selected_natural": "all",
+  "include_semisynthetic": true,
+  "archive_baseline_max_abs_score_deltas": {
+    "OWN": 3.2577774602970955e-08,
+    "D1": 1.7259653123380403e-08
+  },
+  "candidate_windows_before_deduplication": 22647,
+  "wall_seconds": 287.24,
+  "paired_rows": 1740,
+  "bootstrap_replicates": 4000,
+  "bootstrap_seed": 94,
+  "summaries": [
+    {
+      "dataset": "semisynthetic",
+      "comparator": "D1",
+      "length": 4,
+      "position": "FAR",
+      "multiplier": 4,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": -0.06288584714470584,
+          "ci95": [
+            -0.10292031506608698,
+            -0.026170980455603655
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": -0.037508331172785125,
+          "ci95": [
+            -0.06970484209374637,
+            -0.011736065900504121
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": -0.016329827448783335,
+          "ci95": [
+            -0.10591376553686929,
+            0.07048661454442288
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": -0.019179200429200426,
+          "ci95": [
+            -0.08871313871313871,
+            0.05435247044622047
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": -0.06578947368421052,
+          "ci95": [
+            -0.15350877192982457,
+            0.0
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": -0.04939234882143396,
+          "ci95": [
+            -0.1524896349199787,
+            0.05458422063135955
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": -0.05976880027759589,
+          "ci95": [
+            -0.09477754358986117,
+            -0.024602006344452077
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": -0.001499316904248252,
+          "ci95": [
+            -0.01583881834334014,
+            0.010199102435736327
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": -0.028265424027474766,
+          "ci95": [
+            -0.06108203893949827,
+            -0.0010002182425987182
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": 0.004914515668929166,
+          "ci95": [
+            -0.06027590752839617,
+            0.05879552140590974
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "semisynthetic",
+      "comparator": "D1",
+      "length": 4,
+      "position": "FAR",
+      "multiplier": 16,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": -0.04266276805553602,
+          "ci95": [
+            -0.08950218054248091,
+            0.0006364704869523162
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": -0.046526729701973545,
+          "ci95": [
+            -0.09277651888225694,
+            -0.008169820771429335
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": 0.060707893522949974,
+          "ci95": [
+            -0.03573246902460197,
+            0.16309843529883905
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": 0.002295389795389796,
+          "ci95": [
+            -0.06337791837791835,
+            0.07533098845598846
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": -0.017543859649122806,
+          "ci95": [
+            -0.05263157894736842,
+            0.0
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": 0.019095063722922252,
+          "ci95": [
+            -0.08690872296618965,
+            0.12137442304724007
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": -0.013172121139487191,
+          "ci95": [
+            -0.05170000120680441,
+            0.029910035751142604
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": -0.006720730564639484,
+          "ci95": [
+            -0.022402368887155348,
+            0.006932893685309221
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": -0.008042344938304937,
+          "ci95": [
+            -0.06097120890721643,
+            0.042973118042616436
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": -0.0041038828602592515,
+          "ci95": [
+            -0.07938247128517613,
+            0.06554382126962333
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "semisynthetic",
+      "comparator": "D1",
+      "length": 4,
+      "position": "NEAR",
+      "multiplier": 4,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": -0.02371577333999052,
+          "ci95": [
+            -0.061968761081994006,
+            0.012706489197592746
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": -0.019710067789959932,
+          "ci95": [
+            -0.05711511230746533,
+            0.024552306396084238
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": 0.050682048084924734,
+          "ci95": [
+            -0.03733270613396555,
+            0.15404606106245594
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": -0.00027911902911902694,
+          "ci95": [
+            -0.07378336940836941,
+            0.07241673257298259
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": -0.06892230576441101,
+          "ci95": [
+            -0.15350877192982457,
+            0.023182957393483708
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": 0.036958773801787345,
+          "ci95": [
+            -0.01947719758825865,
+            0.10660856094156941
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": -0.007630819326375214,
+          "ci95": [
+            -0.041599260143639835,
+            0.026734280580386537
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": -0.016498273372205847,
+          "ci95": [
+            -0.06829360156339007,
+            0.0159300953091145
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": 0.011643287223815555,
+          "ci95": [
+            -0.01997317226138191,
+            0.04431944189009796
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": 0.022477982824492416,
+          "ci95": [
+            -0.012473397895788314,
+            0.060042908760231085
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "semisynthetic",
+      "comparator": "D1",
+      "length": 4,
+      "position": "NEAR",
+      "multiplier": 16,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": -0.022192818674232,
+          "ci95": [
+            -0.062203320581247154,
+            0.01627786129054215
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": -0.044004204456899475,
+          "ci95": [
+            -0.10410692283430734,
+            0.013787285149939633
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": 0.0426709572406513,
+          "ci95": [
+            -0.04628131939753176,
+            0.1403833067389151
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": -0.01275576275576276,
+          "ci95": [
+            -0.09273892773892775,
+            0.06310600857475857
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": -0.06892230576441101,
+          "ci95": [
+            -0.16541353383458646,
+            0.027568922305764413
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": 0.09565254983290081,
+          "ci95": [
+            0.004355895733540336,
+            0.20028216557279982
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": 0.006373002466903023,
+          "ci95": [
+            -0.03450576363847615,
+            0.05260145219009427
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": -0.01855013118793907,
+          "ci95": [
+            -0.07195495538726214,
+            0.017120745079952794
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": 0.013166241889574078,
+          "ci95": [
+            -0.01975280855598358,
+            0.04779474416743187
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": -0.001816153842447121,
+          "ci95": [
+            -0.04741872138136106,
+            0.04126021377659805
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "semisynthetic",
+      "comparator": "D1",
+      "length": 32,
+      "position": "FAR",
+      "multiplier": 4,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": 0.14120987763313636,
+          "ci95": [
+            0.07361324544196292,
+            0.21188944496315001
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": 0.03959922982575583,
+          "ci95": [
+            0.00699444904954908,
+            0.08787810360822076
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": 0.21592155807788263,
+          "ci95": [
+            0.10161331243172135,
+            0.33823170293492655
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": 0.2248233248233248,
+          "ci95": [
+            0.12229557479557479,
+            0.3265419071669072
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": 0.09649122807017543,
+          "ci95": [
+            0.0,
+            0.22807017543859648
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": -0.050209957162745296,
+          "ci95": [
+            -0.11537927902513818,
+            0.0017019121025130372
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": 0.004259758605416873,
+          "ci95": [
+            -0.05153914263497943,
+            0.04521668722845446
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": -0.011398752184457106,
+          "ci95": [
+            -0.02904360395937404,
+            0.004990506230313459
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": 0.17587418875523556,
+          "ci95": [
+            0.09321972267479535,
+            0.2578959602949721
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": 0.08205465959047796,
+          "ci95": [
+            -0.0066502442876357785,
+            0.16589247032431112
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "semisynthetic",
+      "comparator": "D1",
+      "length": 32,
+      "position": "FAR",
+      "multiplier": 16,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": 0.17492407873365257,
+          "ci95": [
+            0.11195830634078943,
+            0.23791799880297873
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": 0.0431091661388409,
+          "ci95": [
+            0.004549426774917894,
+            0.10807018022701079
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": 0.257461742976039,
+          "ci95": [
+            0.14978573957130412,
+            0.3667024783754205
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": 0.2912638287638287,
+          "ci95": [
+            0.20593374218374216,
+            0.38110449735449725
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": 0.057017543859649106,
+          "ci95": [
+            -0.10526315789473684,
+            0.21929824561403505
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": -0.070776663662987,
+          "ci95": [
+            -0.1439070811868945,
+            -0.011620977371065305
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": 0.018770112651465713,
+          "ci95": [
+            -0.04408465271083751,
+            0.0704124416560237
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": -0.02989504884309645,
+          "ci95": [
+            -0.05682841395849293,
+            -0.007217846233601999
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": 0.20958838985575182,
+          "ci95": [
+            0.12719660991737744,
+            0.28901570753190403
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": 0.08556459590356302,
+          "ci95": [
+            -0.005245188525002171,
+            0.17859841016518246
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "semisynthetic",
+      "comparator": "D1",
+      "length": 32,
+      "position": "NEAR",
+      "multiplier": 4,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": 0.20245361016690422,
+          "ci95": [
+            0.12947933152385369,
+            0.2768059920497308
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": 0.07194955859424775,
+          "ci95": [
+            0.0060428486030185665,
+            0.1500112818320701
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": 0.43573498749995554,
+          "ci95": [
+            0.2864166212272576,
+            0.5787163914774842
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": 0.3166483978983979,
+          "ci95": [
+            0.22151058432308432,
+            0.42086900946275946
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": 0.17731829573934835,
+          "ci95": [
+            0.047619047619047616,
+            0.33460213032581454
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": -0.0386395445043458,
+          "ci95": [
+            -0.09857135723090646,
+            0.00026311735114061967
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": -0.006151667287135903,
+          "ci95": [
+            -0.06554090071157666,
+            0.03928948844032234
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": -0.03180550513141368,
+          "ci95": [
+            -0.08632000954881389,
+            0.00682451844109841
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": 0.23743199706117876,
+          "ci95": [
+            0.15612151189125845,
+            0.31936587585106246
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": 0.11424982403932384,
+          "ci95": [
+            0.005891525073614574,
+            0.22224148906716487
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "semisynthetic",
+      "comparator": "D1",
+      "length": 32,
+      "position": "NEAR",
+      "multiplier": 16,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": 0.24427113993883096,
+          "ci95": [
+            0.16340635546360177,
+            0.3272638578783605
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": 0.04151632367507779,
+          "ci95": [
+            -0.004791818910200723,
+            0.1080102047627821
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": 0.5192898845098152,
+          "ci95": [
+            0.3707726508705788,
+            0.659954189915603
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": 0.37966246716246715,
+          "ci95": [
+            0.2847555338180338,
+            0.48133905446405445
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": 0.16228070175438594,
+          "ci95": [
+            0.030701754385964907,
+            0.3201754385964912
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": -0.0585541798505415,
+          "ci95": [
+            -0.13328978346300213,
+            -0.0003387438242619905
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": 0.0056163218064216895,
+          "ci95": [
+            -0.0659491310274637,
+            0.06303450083460477
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": -0.06112837248875989,
+          "ci95": [
+            -0.11437141683633775,
+            -0.01978856546384801
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": 0.2792495268331055,
+          "ci95": [
+            0.18674672215915683,
+            0.3679954081352721
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": 0.08381658912015387,
+          "ci95": [
+            -0.01023340696581924,
+            0.1782603160149457
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "semisynthetic",
+      "comparator": "D1",
+      "length": 128,
+      "position": "FAR",
+      "multiplier": 4,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": 0.08059430141952106,
+          "ci95": [
+            0.033109333717480205,
+            0.1322800497981348
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": 0.024925999387471608,
+          "ci95": [
+            -0.0025556519630742704,
+            0.07579879075430121
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": 0.12199781307728616,
+          "ci95": [
+            0.05029907987192438,
+            0.205597231148681
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": 0.12916666666666668,
+          "ci95": [
+            0.033134920634920635,
+            0.22738095238095235
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": 0.05263157894736842,
+          "ci95": [
+            0.0,
+            0.15789473684210525
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": -0.026492864024396656,
+          "ci95": [
+            -0.06500665861365773,
+            -0.0014444028688656854
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": -0.0001044498398303797,
+          "ci95": [
+            -0.021771485621508022,
+            0.02272822168971735
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": -0.016935513044036024,
+          "ci95": [
+            -0.06610409343013227,
+            0.017092288206266328
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": 0.11950000643377394,
+          "ci95": [
+            0.05794858198984251,
+            0.1851733089292299
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": 0.06649145605728335,
+          "ci95": [
+            -0.0216289616349409,
+            0.152946851429606
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "semisynthetic",
+      "comparator": "D1",
+      "length": 128,
+      "position": "FAR",
+      "multiplier": 16,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": 0.10714815372121367,
+          "ci95": [
+            0.05155990468820339,
+            0.1696769302935049
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": 0.008949945668485145,
+          "ci95": [
+            0.0012994468822802815,
+            0.020851985199993556
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": 0.17598485622396676,
+          "ci95": [
+            0.08062876975906098,
+            0.27809037157370464
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": 0.20462962962962963,
+          "ci95": [
+            0.11276455026455028,
+            0.2980208333333333
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": 0.013157894736842105,
+          "ci95": [
+            0.0,
+            0.039473684210526314
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": -0.08836610443723364,
+          "ci95": [
+            -0.1292633619815972,
+            -0.053370610456012615
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": -0.027690780663082986,
+          "ci95": [
+            -0.062363897345465644,
+            0.005805713354170158
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": -0.05236076095505341,
+          "ci95": [
+            -0.11070511745319406,
+            -0.005910419701645013
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": 0.14605385873546653,
+          "ci95": [
+            0.08172672219935245,
+            0.21366144827940137
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": 0.050515402338296884,
+          "ci95": [
+            -0.02418621975082909,
+            0.11625452221658847
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "semisynthetic",
+      "comparator": "D1",
+      "length": 128,
+      "position": "NEAR",
+      "multiplier": 4,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": 0.08632416875268804,
+          "ci95": [
+            0.03802449754502459,
+            0.13905957922561288
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": 0.01375749710285983,
+          "ci95": [
+            0.0003180734969796702,
+            0.03942417912046185
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": 0.2325130270381721,
+          "ci95": [
+            0.11651288393289139,
+            0.35567331298546917
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": 0.13997715247715248,
+          "ci95": [
+            0.04311327561327562,
+            0.23838985088985085
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": 0.05263157894736842,
+          "ci95": [
+            0.0,
+            0.15789473684210525
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": -0.016934523565868644,
+          "ci95": [
+            -0.031012840224285722,
+            -0.005639007560730011
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": -0.011990594277539427,
+          "ci95": [
+            -0.030244315907102137,
+            0.0031754844219038
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": -0.012605173976426767,
+          "ci95": [
+            -0.0692463638815986,
+            0.02847834424617469
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": 0.11784304094757912,
+          "ci95": [
+            0.05305401613503423,
+            0.18236949035392686
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": 0.050054023655745676,
+          "ci95": [
+            -0.029318170006958827,
+            0.12256600140102403
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "semisynthetic",
+      "comparator": "D1",
+      "length": 128,
+      "position": "NEAR",
+      "multiplier": 16,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": 0.06356679679856793,
+          "ci95": [
+            0.019682515906187397,
+            0.1126121223316049
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": 0.004900343518164983,
+          "ci95": [
+            0.0006413554713871028,
+            0.011116444007579737
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": 0.140850913764141,
+          "ci95": [
+            0.051810718678699116,
+            0.24345131580719512
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": 0.13300264550264548,
+          "ci95": [
+            0.05853174603174603,
+            0.2179249338624339
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": -0.08563108949213567,
+          "ci95": [
+            -0.12427160254736044,
+            -0.05286237056763225
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": -0.04617479571318444,
+          "ci95": [
+            -0.0749455109282105,
+            -0.02170491236279821
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": -0.029786940061728894,
+          "ci95": [
+            -0.0918379797577714,
+            0.022393485219280633
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": 0.09508566899345901,
+          "ci95": [
+            0.038461757004284766,
+            0.15394333730218424
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": 0.04119687007105082,
+          "ci95": [
+            -0.032648009269833494,
+            0.106511983174941
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "semisynthetic",
+      "comparator": "OWN",
+      "length": 4,
+      "position": "FAR",
+      "multiplier": 4,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": 0.19071101401516427,
+          "ci95": [
+            0.10559270028998259,
+            0.27294140970979325
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": 0.05889298692362513,
+          "ci95": [
+            0.005462351225246088,
+            0.13146577218690322
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": 0.33303206398575524,
+          "ci95": [
+            0.19013794900436015,
+            0.47751026191574725
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": 0.2136638824138824,
+          "ci95": [
+            0.10285214207089206,
+            0.31980722402597406
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": 0.12468671679197996,
+          "ci95": [
+            0.02819548872180451,
+            0.25
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": -0.21149827823487688,
+          "ci95": [
+            -0.32780926274266264,
+            -0.09899376757991259
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": 0.06215555811851227,
+          "ci95": [
+            -0.009175337363497947,
+            0.1291885515873643
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": -0.010236137558336283,
+          "ci95": [
+            -0.027676972968643423,
+            0.004492340090162923
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": 0.20974994869011482,
+          "ci95": [
+            0.12681110152156186,
+            0.28670320533834925
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": 0.04036994003601142,
+          "ci95": [
+            -0.03783052677255123,
+            0.11897365348693208
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "semisynthetic",
+      "comparator": "OWN",
+      "length": 4,
+      "position": "FAR",
+      "multiplier": 16,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": 0.22968540559256131,
+          "ci95": [
+            0.15172345337387094,
+            0.30562287502984425
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": 0.052132380187000255,
+          "ci95": [
+            0.013300726691657477,
+            0.11575398036156954
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": 0.38303606702985094,
+          "ci95": [
+            0.24667507829762317,
+            0.5183535214370097
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": 0.3560131997631998,
+          "ci95": [
+            0.23275455447330445,
+            0.4731298273485774
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": 0.10964912280701752,
+          "ci95": [
+            0.013157894736842105,
+            0.24122807017543857
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": -0.1383306146264598,
+          "ci95": [
+            -0.2410573318027098,
+            -0.047004544587897504
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": 0.13421887859205292,
+          "ci95": [
+            0.06544782394862624,
+            0.19571765616967324
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": 0.0008553009428512915,
+          "ci95": [
+            -0.014722081948742558,
+            0.013446971828573675
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": 0.24872434026751178,
+          "ci95": [
+            0.165506739650858,
+            0.3269004690190017
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": 0.033609333299386555,
+          "ci95": [
+            -0.036083903394679546,
+            0.09766326971303699
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "semisynthetic",
+      "comparator": "OWN",
+      "length": 4,
+      "position": "NEAR",
+      "multiplier": 4,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": 0.19035732487314078,
+          "ci95": [
+            0.11222800082851074,
+            0.2696455967194681
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": 0.0898070139021106,
+          "ci95": [
+            0.030751316998253606,
+            0.16212378059950153
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": 0.4016284342564752,
+          "ci95": [
+            0.24883729466514387,
+            0.5538987785893716
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": 0.2811820124320124,
+          "ci95": [
+            0.1553660170847671,
+            0.40012418715543724
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": 0.12468671679197996,
+          "ci95": [
+            0.02819548872180451,
+            0.2518796992481203
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": -0.15225585246709922,
+          "ci95": [
+            -0.274051843075911,
+            -0.04814201436609346
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": 0.08944767716008968,
+          "ci95": [
+            0.016476845809762056,
+            0.15698344384043533
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": -0.027707745252943172,
+          "ci95": [
+            -0.06197544797338401,
+            -0.0042342976878114195
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": 0.20989915745760146,
+          "ci95": [
+            0.13601014406996953,
+            0.28285528709309377
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": 0.07120536212104556,
+          "ci95": [
+            0.010238762436764639,
+            0.14178556628051311
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "semisynthetic",
+      "comparator": "OWN",
+      "length": 4,
+      "position": "NEAR",
+      "multiplier": 16,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": 0.26546726127187104,
+          "ci95": [
+            0.18703225573810375,
+            0.3456359978548795
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": 0.07758211503366187,
+          "ci95": [
+            0.018690445966589968,
+            0.14945118794001747
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": 0.5148725964657566,
+          "ci95": [
+            0.3762953277135136,
+            0.6480678244114234
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": 0.41696567321567324,
+          "ci95": [
+            0.2912322110759611,
+            0.5390533309283309
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": 0.11152882205513785,
+          "ci95": [
+            0.02631578947368421,
+            0.23684210526315785
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": -0.06450471440707958,
+          "ci95": [
+            -0.1568690754802907,
+            0.005165601594173022
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": 0.15696218712012736,
+          "ci95": [
+            0.09031375516375002,
+            0.21555140946443407
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": -0.008979032267495909,
+          "ci95": [
+            -0.026970438877739516,
+            0.009552512051506524
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": 0.2850090938563316,
+          "ci95": [
+            0.20275806226382806,
+            0.365474671000178
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": 0.05898046325259684,
+          "ci95": [
+            0.0036217429226117013,
+            0.12269993643734334
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "semisynthetic",
+      "comparator": "OWN",
+      "length": 32,
+      "position": "FAR",
+      "multiplier": 4,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": 0.10985374942356559,
+          "ci95": [
+            0.02625011602900655,
+            0.19367881026805892
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": 0.0060234845107912105,
+          "ci95": [
+            -0.07884378774830908,
+            0.07380770645133909
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": 0.18130698278123836,
+          "ci95": [
+            0.05101277106842142,
+            0.3198198251965774
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": 0.1805111555111555,
+          "ci95": [
+            0.07251752876752877,
+            0.28488916176416174
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": 0.043859649122807015,
+          "ci95": [
+            -0.10526315789473684,
+            0.20175438596491227
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": -0.04865405410682634,
+          "ci95": [
+            -0.11156945124044153,
+            0.001983645358661501
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": -0.006568438803254954,
+          "ci95": [
+            -0.06413853319335287,
+            0.04138154677050471
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": -0.00553543664960628,
+          "ci95": [
+            -0.021718582047309674,
+            0.008427268552904175
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": 0.12893969292174792,
+          "ci95": [
+            0.04521573742685626,
+            0.20981710540189172
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": -0.012491344140326483,
+          "ci95": [
+            -0.10779054965649998,
+            0.06404912240699186
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "semisynthetic",
+      "comparator": "OWN",
+      "length": 32,
+      "position": "FAR",
+      "multiplier": 16,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": 0.1699457960252065,
+          "ci95": [
+            0.09929639495744136,
+            0.24041044298543718
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": 0.04853306916920206,
+          "ci95": [
+            0.01037832225447586,
+            0.11184170177567282
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": 0.25599216491671334,
+          "ci95": [
+            0.14242883426533598,
+            0.3739117364917681
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": 0.27658128908128904,
+          "ci95": [
+            0.16639114357864357,
+            0.38116372053872055
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": 0.10964912280701752,
+          "ci95": [
+            0.013157894736842105,
+            0.24122807017543857
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": -0.0713307292980162,
+          "ci95": [
+            -0.14581660872350902,
+            -0.012142893359593126
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": 0.01321907781913165,
+          "ci95": [
+            -0.055070510942387345,
+            0.06886289322546824
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": -0.009485616920637327,
+          "ci95": [
+            -0.027564650499117486,
+            0.00552712044723319
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": 0.18903173952338884,
+          "ci95": [
+            0.11010986677835187,
+            0.26350813574582604
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": 0.03001824051808436,
+          "ci95": [
+            -0.03926125922456462,
+            0.09418110963161579
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "semisynthetic",
+      "comparator": "OWN",
+      "length": 32,
+      "position": "NEAR",
+      "multiplier": 4,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": 0.17355508146180879,
+          "ci95": [
+            0.09444367449170943,
+            0.25096731495273755
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": 0.06345374533003638,
+          "ci95": [
+            0.004299650711503163,
+            0.13357212440919375
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": 0.4062267501464059,
+          "ci95": [
+            0.24936213962699072,
+            0.5590154098616796
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": 0.31238252488252494,
+          "ci95": [
+            0.20981218434343432,
+            0.42202035233285234
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": 0.15977443609022557,
+          "ci95": [
+            0.03007518796992481,
+            0.3176691729323308
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": -0.0391272510874891,
+          "ci95": [
+            -0.09892180882455298,
+            -0.0002661343711435655
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": -0.017353601899925616,
+          "ci95": [
+            -0.07969011142753289,
+            0.03451747351149219
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": -0.01811868125663923,
+          "ci95": [
+            -0.07262846150155891,
+            0.019243883124003887
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": 0.19323168826980328,
+          "ci95": [
+            0.12084233121913138,
+            0.2666967239662032
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": 0.045115124233820046,
+          "ci95": [
+            -0.03844039609105825,
+            0.13126464796354442
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "semisynthetic",
+      "comparator": "OWN",
+      "length": 32,
+      "position": "NEAR",
+      "multiplier": 16,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": 0.2501252472279327,
+          "ci95": [
+            0.17133463781359234,
+            0.3314326141423569
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": 0.04438116599904772,
+          "ci95": [
+            0.0017578206086095451,
+            0.10785101122320767
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": 0.5231960829091047,
+          "ci95": [
+            0.3796422058818945,
+            0.6623090694386193
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": 0.4096227846227847,
+          "ci95": [
+            0.3104318829318829,
+            0.5158625864875864
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": 0.17731829573934835,
+          "ci95": [
+            0.047619047619047616,
+            0.33460213032581454
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": -0.058387981614490325,
+          "ci95": [
+            -0.13296569690270232,
+            -0.0001950924857577117
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": 0.015553637164982344,
+          "ci95": [
+            -0.056656528524476675,
+            0.07373714335085307
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": -0.02931623876562297,
+          "ci95": [
+            -0.08533564240067389,
+            0.014677795910986962
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": 0.26980185403592727,
+          "ci95": [
+            0.1888040151429138,
+            0.3525291773542131
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": 0.026042544902831408,
+          "ci95": [
+            -0.04287187407318716,
+            0.09118793815506161
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "semisynthetic",
+      "comparator": "OWN",
+      "length": 128,
+      "position": "FAR",
+      "multiplier": 4,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": 0.06065236253181476,
+          "ci95": [
+            0.016272869870585523,
+            0.10879255247213777
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": 0.021634772158084358,
+          "ci95": [
+            -0.0011206156675520223,
+            0.06464649758729767
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": 0.07997773866225495,
+          "ci95": [
+            -0.001481073658246343,
+            0.1735611671420726
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": 0.08551587301587302,
+          "ci95": [
+            -0.015877976190476192,
+            0.18611111111111112
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": 0.05263157894736842,
+          "ci95": [
+            0.0,
+            0.15789473684210525
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": -0.026312060754252367,
+          "ci95": [
+            -0.06473011060293762,
+            -0.0012933990708715365
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": -0.002519835532481672,
+          "ci95": [
+            -0.024300825286438302,
+            0.02074281782563112
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": -0.006489962226181657,
+          "ci95": [
+            -0.060126504374565154,
+            0.03340016431103551
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": 0.07939507379354627,
+          "ci95": [
+            0.02581511120766655,
+            0.134587361992233
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": 0.002055430884771996,
+          "ci95": [
+            -0.06344592291852175,
+            0.055053932613983246
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "semisynthetic",
+      "comparator": "OWN",
+      "length": 128,
+      "position": "FAR",
+      "multiplier": 16,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": 0.07641347931368651,
+          "ci95": [
+            0.017113305241498643,
+            0.13549498577981428
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": 0.006685921379876516,
+          "ci95": [
+            0.0006763879519408154,
+            0.015110725307781334
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": 0.14246781265651673,
+          "ci95": [
+            0.04789964134676357,
+            0.24588661386823324
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": 0.1966931216931217,
+          "ci95": [
+            0.11249834656084655,
+            0.28657407407407404
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": 0.013157894736842105,
+          "ci95": [
+            0.0,
+            0.039473684210526314
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": -0.08682685101899766,
+          "ci95": [
+            -0.12687100968556042,
+            -0.05310330398409022
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": -0.02837642339925393,
+          "ci95": [
+            -0.060938158175485826,
+            0.004503940124019438
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": -0.031840182686615384,
+          "ci95": [
+            -0.09406393359154541,
+            0.018962679290529128
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": 0.09515619057541802,
+          "ci95": [
+            0.02330440706901213,
+            0.16613994171458488
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": -0.012893419893435842,
+          "ci95": [
+            -0.07068847957647552,
+            0.025761958310392147
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "semisynthetic",
+      "comparator": "OWN",
+      "length": 128,
+      "position": "NEAR",
+      "multiplier": 4,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": 0.08058662975898426,
+          "ci95": [
+            0.02699550722698079,
+            0.13633958410551442
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": 0.013502530656308246,
+          "ci95": [
+            0.0008864031190016644,
+            0.037504887779517944
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": 0.2246440855931641,
+          "ci95": [
+            0.10299335685676399,
+            0.35078479197722984
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": 0.10227873977873977,
+          "ci95": [
+            0.00680465367965368,
+            0.196630291005291
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": 0.05263157894736842,
+          "ci95": [
+            0.0,
+            0.15789473684210525
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": -0.016056603494685275,
+          "ci95": [
+            -0.02996395005507786,
+            -0.004847914596350248
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": -0.010747758672405544,
+          "ci95": [
+            -0.030602742416239302,
+            0.006285774091331211
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": 0.00041679419070027925,
+          "ci95": [
+            -0.05493411642857055,
+            0.03985857019726962
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": 0.0957252227008911,
+          "ci95": [
+            0.04001968409876219,
+            0.15155025005386702
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": -0.012054015217436513,
+          "ci95": [
+            -0.07071413062976653,
+            0.025263534968247667
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "semisynthetic",
+      "comparator": "OWN",
+      "length": 128,
+      "position": "NEAR",
+      "multiplier": 16,
+      "series_count": 42,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 42,
+          "mean": 0.07882117351889963,
+          "ci95": [
+            0.03542453167378832,
+            0.125453962704902
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 19,
+          "mean": 0.004913524786784258,
+          "ci95": [
+            0.0006283630742261352,
+            0.010813936879503987
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 35,
+          "mean": 0.16480475934898905,
+          "ci95": [
+            0.08399564122924524,
+            0.2624308892250903
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 42,
+          "mean": 0.1525997150997151,
+          "ci95": [
+            0.05008203601953602,
+            0.2566175722425722
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 19,
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "delta_ap_injected_strong": {
+          "n": 42,
+          "mean": -0.08605151596173512,
+          "ci95": [
+            -0.12523037603883388,
+            -0.05286520547261435
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 42,
+          "mean": -0.041109901395287765,
+          "ci95": [
+            -0.07099250682121291,
+            -0.015904431521254574
+          ]
+        },
+        "delta_far_at_base_threshold": {
+          "n": 42,
+          "mean": 0.007165195323383573,
+          "ci95": [
+            -0.05153072658699672,
+            0.052868646049831866
+          ]
+        },
+        "delta_recovery_ap_all": {
+          "n": 42,
+          "mean": 0.09395976646080648,
+          "ci95": [
+            0.036141235259682845,
+            0.1551272638499763
+          ]
+        },
+        "delta_recovery_ap_weak": {
+          "n": 19,
+          "mean": -0.020643021086960502,
+          "ci95": [
+            -0.07779544244325032,
+            0.015365988618997855
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "natural",
+      "comparator": "D1",
+      "stratum": "evaluated",
+      "series_count": 366,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 366,
+          "mean": -0.04072504004547879,
+          "ci95": [
+            -0.0633519443027358,
+            -0.017314068600085022
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 166,
+          "mean": -0.009908528151355612,
+          "ci95": [
+            -0.04762943518010912,
+            0.026155797993007716
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 281,
+          "mean": -0.006750444830405273,
+          "ci95": [
+            -0.04701522928306016,
+            0.03362258571736105
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 366,
+          "mean": -0.03365502894191419,
+          "ci95": [
+            -0.0568481495735594,
+            -0.00865121795705812
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 166,
+          "mean": -0.030486230636833044,
+          "ci95": [
+            -0.08586429049531459,
+            0.023460508701472566
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 366,
+          "mean": -0.04072504004547879,
+          "ci95": [
+            -0.0633519443027358,
+            -0.017314068600085022
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "natural",
+      "comparator": "D1",
+      "stratum": "ratio_q_ge_4",
+      "series_count": 32,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 32,
+          "mean": 0.06467118974213747,
+          "ci95": [
+            -0.05206600104233165,
+            0.19183549231277777
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 4,
+          "mean": 0.467138745404463,
+          "ci95": [
+            -0.014884156722286823,
+            0.9491616475312128
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 31,
+          "mean": 0.016982852025067552,
+          "ci95": [
+            -0.09002308914759356,
+            0.1286497442076903
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 32,
+          "mean": 0.0546875,
+          "ci95": [
+            -0.0625,
+            0.1796875
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 4,
+          "mean": 0.5,
+          "ci95": [
+            0.0,
+            1.0
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 32,
+          "mean": 0.06467118974213747,
+          "ci95": [
+            -0.05206600104233165,
+            0.19183549231277777
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "natural",
+      "comparator": "OWN",
+      "stratum": "evaluated",
+      "series_count": 366,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 366,
+          "mean": -0.020263243751912283,
+          "ci95": [
+            -0.03996088946680912,
+            -0.0023959883705199267
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 166,
+          "mean": 0.035255828721877554,
+          "ci95": [
+            0.011133309869524967,
+            0.06031783599037724
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 281,
+          "mean": -0.09874613850916754,
+          "ci95": [
+            -0.1323551433236872,
+            -0.06692203795448083
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 366,
+          "mean": -0.011828506193260294,
+          "ci95": [
+            -0.03381388050701575,
+            0.010658543793789697
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 166,
+          "mean": 0.028800917957544463,
+          "ci95": [
+            -0.01903363453815261,
+            0.07389582138076115
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 366,
+          "mean": -0.020263243751912283,
+          "ci95": [
+            -0.03996088946680912,
+            -0.0023959883705199267
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "natural",
+      "comparator": "OWN",
+      "stratum": "ratio_q_ge_4",
+      "series_count": 32,
+      "endpoints": {
+        "delta_ap_all": {
+          "n": 32,
+          "mean": -0.05627076361851595,
+          "ci95": [
+            -0.15356164887658796,
+            0.024822244950468957
+          ]
+        },
+        "delta_ap_weak": {
+          "n": 4,
+          "mean": 0.22804989857335295,
+          "ci95": [
+            0.0,
+            0.6808549986598768
+          ]
+        },
+        "delta_ap_strong_real": {
+          "n": 31,
+          "mean": -0.09905732476490962,
+          "ci95": [
+            -0.21027422612977958,
+            -0.008287808085574324
+          ]
+        },
+        "delta_recall_at_within_series_far": {
+          "n": 32,
+          "mean": -0.03125,
+          "ci95": [
+            -0.109375,
+            0.03125
+          ]
+        },
+        "delta_weak_recall_at_within_series_far": {
+          "n": 4,
+          "mean": 0.25,
+          "ci95": [
+            0.0,
+            0.75
+          ]
+        },
+        "delta_ap_real_and_injected": {
+          "n": 32,
+          "mean": -0.05627076361851595,
+          "ci95": [
+            -0.15356164887658796,
+            0.024822244950468957
+          ]
+        }
+      }
+    }
+  ]
+}

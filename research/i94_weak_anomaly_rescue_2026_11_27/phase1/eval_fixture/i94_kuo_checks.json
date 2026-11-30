@@ -1,0 +1,121 @@
+{
+ "versions": {
+  "torch": "2.13.0+cu130",
+  "open_clip": "3.2.0",
+  "device": "cuda"
+ },
+ "gates_i94_fixture_series": {
+  "R0": {
+   "0": 0,
+   "7": 0,
+   "14": 0
+  },
+  "G1": 1.3877787807814457e-17,
+  "G2": 2.7755575615628914e-17,
+  "ORIG_vs_FIXED_max_abs_diff": 0.03411629139345287,
+  "ORIG_vs_FIXED_spearman": 0.8568739744176423,
+  "G3": true,
+  "ok": true
+ },
+ "memory_eligibility": {
+  "M0_max_abs_diff_vs_numpy": 8.940696716308594e-08,
+  "OEWK_max_abs_diff_vs_numpy": 1.1920928955078125e-07,
+  "oewk_min_k1_view0": 8.940696716308594e-08,
+  "exclusion_iff_disjoint": true,
+  "ref_sets_are_window_disjoint": true
+ },
+ "stitch_projection": {
+  "ok": true,
+  "cases": {
+   "130": {
+    "len": 1440,
+    "argmax": 130,
+    "n_nonzero": 1,
+    "max": 1.0
+   },
+   "721": {
+    "len": 1440,
+    "argmax": 721,
+    "n_nonzero": 1,
+    "max": 1.0
+   },
+   "1000": {
+    "len": 1440,
+    "argmax": 1000,
+    "n_nonzero": 1,
+    "max": 1.0
+   },
+   "1439": {
+    "len": 1440,
+    "argmax": 1439,
+    "n_nonzero": 1,
+    "max": 1.0
+   }
+  }
+ },
+ "r3_parity_max_abs_diff": {
+  "stage2_GPU:W_SPIKE4|OWN": {
+   "M0": 0.0,
+   "OEWK": 0.0,
+   "REF": 0.0,
+   "spearman_OEWK": 1.0
+  },
+  "stage2_GPU:WS_SPIKE4_r16_FAR|OWN": {
+   "M0": 0.0,
+   "OEWK": 0.0,
+   "REF": 0.0,
+   "spearman_OEWK": 1.0
+  },
+  "stage2_GPU:WS_REV16_r16_NEAR|OWN": {
+   "M0": 0.0,
+   "OEWK": 0.0,
+   "REF": 0.0,
+   "spearman_OEWK": 1.0
+  },
+  "stage2_GPU:WS_SPIKE4_r16_FAR|D1": {
+   "M0": 0.0,
+   "OEWK": 0.0,
+   "REF": 0.0,
+   "spearman_OEWK": 1.0
+  },
+  "stage2_GPU:W_SPIKE4|D1": {
+   "M0": 0.0,
+   "OEWK": 0.0,
+   "REF": 0.0,
+   "spearman_OEWK": 1.0
+  },
+  "stage1_CPU:W_SPIKE4": {
+   "M0": 8.51676939750412e-07,
+   "OEWK": 1.7122343050485211e-06,
+   "REF": 1.1476187173065089e-06,
+   "spearman_OEWK": 0.9999999799061048
+  },
+  "stage1_CPU:WS_SPIKE4_r16_FAR": {
+   "M0": 3.1751071487284843e-07,
+   "OEWK": 2.2095168535074539e-07,
+   "REF": 1.2236490486983165e-06,
+   "spearman_OEWK": 0.999999995981221
+  },
+  "stage1_CPU:FULLFIX_SPIKE4_r16_FAR": {
+   "M0": 3.739307798122926e-07,
+   "OEWK": 4.0459820530025503e-07,
+   "REF": 2.5947850763874403e-07,
+   "spearman_OEWK": 0.999999995981221
+  },
+  "stage1_CPU:DTFIX_SPIKE4_r16_FAR": {
+   "M0": 1.9407147740929664e-07,
+   "OEWK": 3.2564297191423064e-07,
+   "REF": 4.19860380074244e-07,
+   "spearman_OEWK": 0.999999995981221
+  }
+ },
+ "scorer_stats": {
+  "encoded": 193,
+  "cache_hit_mem": 206,
+  "cache_hit_disk": 0,
+  "t_render": 0.0,
+  "t_encode": 1.9757788181304932,
+  "t_score": 5.816547155380249,
+  "n_series": 9
+ }
+}
