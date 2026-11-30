@@ -1,0 +1,14 @@
+{
+  "actual_images": 15120,
+  "budget_images": 15120,
+  "conditions": 144,
+  "global_images": 3024,
+  "tile_images": 12096,
+  "interrupted_or_retried_conditions": 0,
+  "cache_bytes": 12192840864,
+  "render_encode_seconds": 96.98800673242658,
+  "replay_seconds": 90.0237104985863,
+  "scoring_diagnostics_seconds": 107.07177645806223,
+  "joint_grid_max_abs": 1.4156103134155271e-06,
+  "joint_stitch_max_abs": 4.071121414428447e-07
+}

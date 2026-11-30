@@ -1,0 +1,125 @@
+{
+  "archive": "/home/p76141495/i94_resume_547f3e9.vZVC7Q/numeric_core",
+  "bases": {
+    "AR2_202612010001": {
+      "src_sha256": "c93e99ddfd5a6401e4568c5940cb5bd4465aacaea44204b01607f9dded0ef65c",
+      "n": 318
+    },
+    "SEAS_202612010001": {
+      "src_sha256": "560fdf1e1f65b9df88619938081745ca3f5c39fae6656f3928cb626416464f7b",
+      "n": 318
+    },
+    "RWS_202612010001": {
+      "src_sha256": "e62caf973cf733f622a8b49b87fec62a26940b71828b4486456aafacfea85d09",
+      "n": 318
+    },
+    "AR2_202612010002": {
+      "src_sha256": "5b02813e79f2240ef77aab531d14f209b3d140f8e76af8925e297a46addfd998",
+      "n": 318
+    },
+    "SEAS_202612010002": {
+      "src_sha256": "de2cbd86a438b75719285a7ee3265d4dd66c91fb3d65276db6d3adf5164f070e",
+      "n": 318
+    },
+    "RWS_202612010002": {
+      "src_sha256": "87fda2d89729638caa4c944b64f7c424f4407a5e91e3c139261aa43a4625468a",
+      "n": 318
+    },
+    "AR2_202612010003": {
+      "src_sha256": "c0ac115ed620cff2857b5953fe08f1d7c313714cc82cec56e4c8c1f7155f6f1c",
+      "n": 318
+    },
+    "SEAS_202612010003": {
+      "src_sha256": "b7ee2afff9af9f3ff555d5965ed2abc27129553b0755a06e6ab9165aa49e17df",
+      "n": 318
+    },
+    "RWS_202612010003": {
+      "src_sha256": "c6c443993b2d47b7e6778518d59f9d89fbbf4dd64caed5852049712c86571516",
+      "n": 318
+    },
+    "AR2_202612010004": {
+      "src_sha256": "4adbd32dc222429faf399e8f46be490ffd0df6a00a52747fa07d5a3dbaebd2d9",
+      "n": 318
+    },
+    "SEAS_202612010004": {
+      "src_sha256": "cdf319101974113db7f4cf8ba390d55b3e685fac4ced2dc0815836c8c7ede02d",
+      "n": 318
+    },
+    "RWS_202612010004": {
+      "src_sha256": "7672bbc7c027664624499b9bce0891576287fd1513e6c73d08244511dbecf299",
+      "n": 318
+    },
+    "AR2_202612010005": {
+      "src_sha256": "ba6929c5fd4bf3364e8b77704f88853668fd7ad8746e0d39dcf587da66fd9af0",
+      "n": 318
+    },
+    "SEAS_202612010005": {
+      "src_sha256": "6b0cdb3ae8b98d89d2c1b94df4fa1fc6a458bdb922c09ba5d4400e73dfa3009b",
+      "n": 318
+    },
+    "RWS_202612010005": {
+      "src_sha256": "174d47a2e67a60b733e6f0add712d325f24c0ebeebc2f368cafc7cabbad2785b",
+      "n": 318
+    },
+    "AR2_202612010006": {
+      "src_sha256": "b32ebac6a4451c98156a25c1dcc064d233b790e38b577bbae6a0af3a408ac11c",
+      "n": 318
+    },
+    "SEAS_202612010006": {
+      "src_sha256": "8ab051df75afff4d036fda698b997325385dc327073a23eeb579e22f072081e6",
+      "n": 318
+    },
+    "RWS_202612010006": {
+      "src_sha256": "9f39dd81466ac09cd17488a5e2b027eecdb0b01b2b33cc836836ace7ca9adcb9",
+      "n": 318
+    },
+    "AR2_202612010007": {
+      "src_sha256": "d73d0ec5996fb6b42e430c7c9db135fe002870dadc242f755b94150ac6b966ce",
+      "n": 318
+    },
+    "SEAS_202612010007": {
+      "src_sha256": "46748d5b7d46ba0ebc5cd7909786ba991c000ee7f6dd46546979381243ccd86f",
+      "n": 318
+    },
+    "RWS_202612010007": {
+      "src_sha256": "d723353b47627733797eb41f32faaf862cf0230c1a6cee60c5de4fb9f7a78088",
+      "n": 318
+    },
+    "AR2_202612010008": {
+      "src_sha256": "4ce89b680ab3179bbf201690d0b2a8d38a621d2afc6e74db7200223bbcb8b8b9",
+      "n": 318
+    },
+    "SEAS_202612010008": {
+      "src_sha256": "83d84865d8d39847a180a461fffab2be583ee84d39ff69532ce7e217d51f4fce",
+      "n": 318
+    },
+    "RWS_202612010008": {
+      "src_sha256": "e1bdfecfbff2b6e6eb7004b0b26ac1619e0840ebf1ef532dee4de006787af65c",
+      "n": 318
+    },
+    "AR2_202612010009": {
+      "src_sha256": "06b2d522e61262fa466f779119f6eb51c80b0d5e81b50eef04e7efeb7b924833",
+      "n": 318
+    },
+    "SEAS_202612010009": {
+      "src_sha256": "c4e368e670b6bded966cc11a4d1fc337b6e050c0e9c19e6b334367ba2ba12bd7",
+      "n": 318
+    },
+    "RWS_202612010009": {
+      "src_sha256": "46c564ecb60bf60eece9e79fedf21604f95059b35da17e07008b28c7892b7bfe",
+      "n": 318
+    },
+    "AR2_202612010010": {
+      "src_sha256": "ac7e4b8f2273b007bcc3b10651c27965761d0d7ca4bd1d5c6f6a8869a7051bc5",
+      "n": 318
+    },
+    "SEAS_202612010010": {
+      "src_sha256": "06b8efc5ed7e0da8521b0c2828ec202b6abcfa942b9997eedd925f2c75b4c9b1",
+      "n": 318
+    },
+    "RWS_202612010010": {
+      "src_sha256": "91d003c576f0eb4daa158634e9af9db1d4252be4dea0977c66a5509038b2a5a7",
+      "n": 318
+    }
+  }
+}

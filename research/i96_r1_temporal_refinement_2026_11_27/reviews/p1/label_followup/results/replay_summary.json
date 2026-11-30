@@ -1,0 +1,31 @@
+{
+  "series": 245,
+  "scored_series": 244,
+  "original_ids": 1868,
+  "scored_ids": 1868,
+  "scored_fragments": 1869,
+  "unscored_ids": 0,
+  "clipped_ids": 1,
+  "overlap_rows": 0,
+  "adjoining_ids": 0,
+  "changed_length_series": [
+    "Twitter_volume_UPS"
+  ],
+  "removed_legacy_positive_rows": [
+    {
+      "row": 8704,
+      "timestamp": 1427590973
+    },
+    {
+      "row": 8705,
+      "timestamp": 1427591273
+    },
+    {
+      "row": 8706,
+      "timestamp": 1427591573
+    }
+  ],
+  "replayed_score_vectors": 6832,
+  "point_metrics_recomputed": false,
+  "image_encodes": 0
+}

@@ -1,0 +1,121 @@
+{
+  "dev": {
+    "stageA": {
+      "arms": [
+        "BASE_LMP",
+        "BASE_P",
+        "JOINT_P",
+        "M0_LMP",
+        "R5S4_P",
+        "R5S8_P",
+        "SHIFT15_P",
+        "TILE_P",
+        "TINT_P",
+        "ZFUSE"
+      ],
+      "files": 30,
+      "arrays": 15900
+    },
+    "stageB": {
+      "arms": [
+        "JSTU_COARSE_P",
+        "JSTU_FULL_MIS8_P",
+        "JSTU_FULL_P",
+        "JSTU_FULL_SHUF_P",
+        "JSTU_GUIDE_P",
+        "STU_COARSE_P",
+        "STU_FULL_MIS8_P",
+        "STU_FULL_P",
+        "STU_FULL_SHUF_P",
+        "STU_GUIDE_P"
+      ],
+      "files": 30,
+      "arrays": 15900
+    },
+    "stageB_aug": {
+      "arms": [
+        "JSTU_COARSE_AUG_P",
+        "JSTU_FULL_AUG_MIS8_P",
+        "JSTU_FULL_AUG_P",
+        "JSTU_FULL_AUG_SHUF_P",
+        "JSTU_GUIDE_AUG_P",
+        "STU_COARSE_AUG_P",
+        "STU_FULL_AUG_MIS8_P",
+        "STU_FULL_AUG_P",
+        "STU_FULL_AUG_SHUF_P",
+        "STU_GUIDE_AUG_P"
+      ],
+      "files": 30,
+      "arrays": 15900
+    },
+    "stageD": {
+      "arms": [
+        "BASE_P_D",
+        "JBU1D_P",
+        "JBU2D_P",
+        "JBU2D_SHUF_P",
+        "SMOOTH_P"
+      ],
+      "files": 30,
+      "arrays": 7950
+    },
+    "numeric": {
+      "arms": [
+        "NUM_diff1",
+        "NUM_knn1_m16",
+        "NUM_knn1_m4",
+        "NUM_knn3_ens",
+        "NUM_knn_ens",
+        "NUM_num_ens"
+      ],
+      "files": 30,
+      "arrays": 9540
+    }
+  },
+  "real": {
+    "stageC": {
+      "files": 245,
+      "arms": [
+        "BASE_LMP",
+        "BASE_P",
+        "JOINT_P",
+        "JSTU_COARSE_AUG_P",
+        "JSTU_FULL_AUG_P",
+        "JSTU_FULL_P",
+        "JSTU_GUIDE_AUG_P",
+        "STU_COARSE_AUG_P",
+        "STU_FULL_AUG_P",
+        "STU_FULL_P",
+        "STU_GUIDE_AUG_P",
+        "TILE_P",
+        "TINT_P"
+      ],
+      "arrays": 3185
+    },
+    "stageC_num": {
+      "files": 245,
+      "arms": [
+        "NUM_diff1",
+        "NUM_knn1_m16",
+        "NUM_knn1_m4",
+        "NUM_knn_ens"
+      ],
+      "arrays": 980
+    },
+    "stageD_real": {
+      "files": 245,
+      "arms": [
+        "BASE_P_D",
+        "JBU1D_P",
+        "JBU2D_P",
+        "JBU2D_SHUF_P",
+        "SMOOTH_P"
+      ],
+      "arrays": 1225
+    }
+  },
+  "label_file_sha256": {
+    "/home/p76141495/vlm4ts_phase_r/VLM4TS/data/raw/anomalies.csv": "6cf32d4b91cfb9b9f47d3b717379f08a7b20dee885bccc03c6157b5e8bf2e633",
+    "/home/p76141495/vlm4ts_phase_r/e_confirm/data/raw/anomalies.csv": "e9c117fe883bcdd4a007659ae9c29a67c73e183cb7194f3e0653b5d67ae20156"
+  }
+}

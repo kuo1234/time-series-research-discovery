@@ -1,0 +1,146 @@
+{
+  "bases": {
+    "AR2_202612010001": {
+      "sha256": "66a4d4381cc416cfcc3d87a0ace1690930b5fa50d05a66b132689a65baf68df9",
+      "seconds": 135.1
+    },
+    "SEAS_202612010001": {
+      "sha256": "bb973603396ca5a0144a880a2684122f4ad5e09142fe98126fd690ae395e1b6c",
+      "seconds": 132.8
+    },
+    "RWS_202612010001": {
+      "sha256": "198d554be81a57640b833dac5379c4001dea1ed651513003df3aef2133f761d9",
+      "seconds": 131.7
+    },
+    "AR2_202612010002": {
+      "sha256": "afa0a21ec9615a4d7b85786a1846989ccab1f7a1c5e738da3c20b7f8d17a651c",
+      "seconds": 131.3
+    },
+    "SEAS_202612010002": {
+      "sha256": "ce80f599b8cc66feb395b2fd00958980b6dcd63b272c31da66bc0f120155d9d5",
+      "seconds": 131.0
+    },
+    "RWS_202612010002": {
+      "sha256": "c6b304dea6f75751130456c881fe1d0b1edd34ea8a2e9867af0f92f340f9e1b1",
+      "seconds": 131.4
+    },
+    "AR2_202612010003": {
+      "sha256": "d13898759426fe0adef036dae2c7b210bc72d9bf08b111b215b860fa3b1c0e37",
+      "seconds": 132.1
+    },
+    "SEAS_202612010003": {
+      "sha256": "c1f162aefa5884fb1724a4f259930c9a785607361fd3a4e5f5ac8f11c57c7d13",
+      "seconds": 133.4
+    },
+    "RWS_202612010003": {
+      "sha256": "fb10e2be34c176c3dcf45a367d95e93270638c369bb00a8a56e9ecd66639fec9",
+      "seconds": 133.6
+    },
+    "AR2_202612010004": {
+      "sha256": "a6832fa0d4ae307c4db68294740cdff52937f8258aceba402656ebb8aac83913",
+      "seconds": 131.8
+    },
+    "SEAS_202612010004": {
+      "sha256": "5c31a3969d2302667491fb60d58a2f90abea817725594f5b0eede63e7d80b24f",
+      "seconds": 133.7
+    },
+    "RWS_202612010004": {
+      "sha256": "b97d364f1743e9599b2a5f1daa7d20d1bf49d6a6a1818101ecb6e0b04453b70d",
+      "seconds": 133.0
+    },
+    "AR2_202612010005": {
+      "sha256": "fe76349a730ceb5c87e52a3134d293b546f597a499da2348a3d62be1b2433171",
+      "seconds": 133.7
+    },
+    "SEAS_202612010005": {
+      "sha256": "455b0e1b6d24ef4d6f567bde82b80ef3858c40d238485aa07aeec398bc1cba1e",
+      "seconds": 133.1
+    },
+    "RWS_202612010005": {
+      "sha256": "abb915012795f7cc760f8fb7bebb9574c08c79c1c71e8fca042dc5c635fbd5ce",
+      "seconds": 132.8
+    },
+    "AR2_202612010006": {
+      "sha256": "4dd541521f5c759582054fb6272b1af0392181e5bb070d082a9e01dae222af92",
+      "seconds": 132.9
+    },
+    "SEAS_202612010006": {
+      "sha256": "8afb0de7c37ed0a6ec457431d422a4e1423fb4ad1336dcb8350ae4902505a6fc",
+      "seconds": 130.9
+    },
+    "RWS_202612010006": {
+      "sha256": "9d27dc30e25530d77fb5abfda892ee904e73232a65abf76dc8e4de6497e7e2c4",
+      "seconds": 131.2
+    },
+    "AR2_202612010007": {
+      "sha256": "6bb40c05bda9e57a8c1b6c3bf75cc47a8ca0cd217692643563abe2235ab303ee",
+      "seconds": 130.6
+    },
+    "SEAS_202612010007": {
+      "sha256": "5357bedac2f20eb0e81cd9809c23861dccb0cc8a084459baffaa0ffec2b19eed",
+      "seconds": 132.0
+    },
+    "RWS_202612010007": {
+      "sha256": "62e130dd10725994effdf87bd8b7f9aec14e6dbb7c245f79c8c8cd8879b639d8",
+      "seconds": 132.1
+    },
+    "AR2_202612010008": {
+      "sha256": "1a0b658b2ba889542d870266e6d52997ebbf13bed23ccf2575452f131b6561e9",
+      "seconds": 148.5
+    },
+    "SEAS_202612010008": {
+      "sha256": "4dbc79da67d05b14b3045e6d67d8b63e8613d168de3bffabe5ebf769f39cda98",
+      "seconds": 134.5
+    },
+    "RWS_202612010008": {
+      "sha256": "8290754faa8a71f3187b65f39a0e8b213b2170157bfeafb2d11d812305240fb3",
+      "seconds": 132.7
+    },
+    "AR2_202612010009": {
+      "sha256": "bc2f8eb7efff5f5d3ed7e9877142a0693d8bfda16ffa698a66136f00c26ebc07",
+      "seconds": 131.2
+    },
+    "SEAS_202612010009": {
+      "sha256": "b0274dcec1548d472119bb7310e0ac427439eea4d1fa2077aeadeb3d8b7a5b9f",
+      "seconds": 131.4
+    },
+    "RWS_202612010009": {
+      "sha256": "7915ae56835effdd2efae37b88179bad1d1f1a201531404235bb88ef3d999184",
+      "seconds": 131.4
+    },
+    "AR2_202612010010": {
+      "sha256": "f8b91b1a3e320ffc51c5260939de8cd3dde87fd0f988cf3600bb493bfc4dac0a",
+      "seconds": 211.3
+    },
+    "SEAS_202612010010": {
+      "sha256": "884e2d22189bb46f3bc916b09d073c9fe65b890bee6ac562730218ab9f643def",
+      "seconds": 235.1
+    },
+    "RWS_202612010010": {
+      "sha256": "2ac48bbc8c906e791864521c5284eb73ec63862140c7619e617d5246038217b2",
+      "seconds": 226.4
+    }
+  },
+  "code_sha256": {
+    "stageB_run.py": "6277ddc3c18feabed03cefecbc2f7db13b4f7d4217fae62f8c2204c572efebb6",
+    "i96_core.py": "99bc3aa3369cd1a511c9956a63046ca2c64a6c72975541877da9f8322d0a9fd8",
+    "i96_student.py": "82d9402c8e39076bc64b76e18988496fdca5cea3215750d8289ed4bc2260f77a",
+    "i94_eval.py": "62690409166f13cf8001a5cc0c5126bffd46c65dca23357d9837f6d6f311f11d",
+    "i94_fixture.py": "32634634817d82765d116e4f81166e45af7ba2ae529dddb886f2a25ab0484300",
+    "i94_pipeline.py": "ac1d3472c357f0cb6c59ed53e91f2f8d293aae316b3c3b6d1305569ad8c1128c",
+    "test_i94_eval.py": "d551a141b19611442f077a192634d396693de0586a9241c90171bcd3a2f63fce",
+    "tsbad_basic_metrics_v1_5.py": "1fcddedf5ada1d5221f39ee568c7fddb9e7181bd7e1c19636c2cbecf40c97707"
+  },
+  "model_sha256": {
+    "FULL": "6d4ce72562855e4283b9dd1acc4296572ae213aab1a22ba1ca6a68136d6063eb",
+    "GUIDE": "224c0e724d15a372c804c930f28f7e0280f612b83e28a61ac68cab5390ae6e30",
+    "COARSE": "c75fb23b3503f91a4017dc2d653a05e7fffe3d3df8f3eae663a9e462c4fc5b45"
+  },
+  "decoder_seconds": {
+    "FULL": 52.54,
+    "GUIDE": 48.94,
+    "COARSE": 51.13
+  },
+  "encode_seconds": 3.2,
+  "images": 33390
+}
