@@ -1,0 +1,39 @@
+set,arm,metric,replay,reference,source,abs_diff
+DEV_WS,Z_HAAR,ap_weak_local,0.8804892310336412,0.8804892310336412,rejudge1/tables_dev_ws_levels.csv,0.0
+DEV_WS,Z_HAAR,vus_pr_all,0.7562317303620775,0.7562317303620775,rejudge1/tables_dev_ws_levels.csv,0.0
+DEV_WS,Z_HAAR,cover_strong@0.01,0.8159939236111111,0.8159939236111111,rejudge1/tables_dev_ws_levels.csv,0.0
+DEV_WS,Z_DIFF1,ap_weak_local,0.7323666571474514,0.7323666571474514,rejudge1/tables_dev_ws_levels.csv,0.0
+DEV_WS,Z_DIFF1,vus_pr_all,0.8003926257597375,0.8003926257597375,rejudge1/tables_dev_ws_levels.csv,0.0
+DEV_WS,Z_DIFF1,cover_strong@0.01,0.9171513310185185,0.9171513310185184,rejudge1/tables_dev_ws_levels.csv,1.1102230246251565e-16
+DEV_WS,Z_RICKER,ap_weak_local,0.9067551445561254,0.9067551445561254,rejudge1/tables_dev_ws_levels.csv,0.0
+DEV_WS,Z_RICKER,vus_pr_all,0.754927557901659,0.754927557901659,rejudge1/tables_dev_ws_levels.csv,0.0
+DEV_WS,Z_RICKER,cover_strong@0.01,0.8736906828703703,0.8736906828703703,rejudge1/tables_dev_ws_levels.csv,0.0
+DEV_WS,BASE_LMP,ap_weak_local,0.6942476356971486,0.6942476356971486,rejudge1/tables_dev_ws_levels.csv,0.0
+DEV_WS,BASE_LMP,vus_pr_all,0.6971748062660675,0.6971748062660675,rejudge1/tables_dev_ws_levels.csv,0.0
+DEV_WS,BASE_LMP,cover_strong@0.01,0.9992838541666667,0.9992838541666668,rejudge1/tables_dev_ws_levels.csv,1.1102230246251565e-16
+DEV_WS,HAAR,ap_weak_local,0.8172888211427332,0.8172888211427332,rejudge1/tables_dev_ws_levels.csv,0.0
+DEV_WS,HAAR,vus_pr_all,0.6530529117403927,0.6530529117403927,rejudge1/tables_dev_ws_levels.csv,0.0
+DEV_WS,HAAR,cover_strong@0.01,0.6336877893518519,0.6336877893518519,rejudge1/tables_dev_ws_levels.csv,0.0
+DEV_WS,DIFF1,ap_weak_local,0.49747844016433784,0.4974784401643378,rejudge1/tables_dev_ws_levels.csv,5.551115123125783e-17
+DEV_WS,DIFF1,vus_pr_all,0.4832020762394862,0.4832020762394862,rejudge1/tables_dev_ws_levels.csv,0.0
+DEV_WS,DIFF1,cover_strong@0.01,0.1927951388888889,0.1927951388888889,rejudge1/tables_dev_ws_levels.csv,0.0
+DEV_WS,RICKER,ap_weak_local,0.8829372034400773,0.8829372034400773,rejudge1/tables_dev_ws_levels.csv,0.0
+DEV_WS,RICKER,vus_pr_all,0.6571552082103502,0.6571552082103502,rejudge1/tables_dev_ws_levels.csv,0.0
+DEV_WS,RICKER,cover_strong@0.01,0.7042173032407407,0.7042173032407407,rejudge1/tables_dev_ws_levels.csv,0.0
+DEV_WS,NUM_knn1_m4,ap_weak_local,0.8835771547299918,0.8835771547299917,PR99 results/dev/levels.csv,1.1102230246251565e-16
+DEV_WS,NUM_knn1_m4,vus_pr_all,0.7997573397299332,0.7997573397299331,PR99 results/dev/levels.csv,1.1102230246251565e-16
+REAL,Z_HAAR,vus_A3,0.846667852340958,0.846667852340958,rejudge1/tables_real_vus_levels.csv,0.0
+REAL,Z_HAAR,vus_A4,0.6518439010679807,0.6518439010679807,rejudge1/tables_real_vus_levels.csv,0.0
+REAL,Z_HAAR,vus_NAB,0.3436691546571219,0.3436691546571219,rejudge1/tables_real_vus_levels.csv,0.0
+REAL,Z_DIFF1,vus_A3,0.7879430795448252,0.7879430795448252,rejudge1/tables_real_vus_levels.csv,0.0
+REAL,Z_DIFF1,vus_A4,0.6081548328219588,0.6081548328219588,rejudge1/tables_real_vus_levels.csv,0.0
+REAL,Z_DIFF1,vus_NAB,0.32631600895161056,0.3263160089516105,rejudge1/tables_real_vus_levels.csv,5.551115123125783e-17
+REAL,Z_RICKER,vus_A3,0.8960607972233643,0.8960607972233643,rejudge1/tables_real_vus_levels.csv,0.0
+REAL,Z_RICKER,vus_A4,0.7545589663763715,0.7545589663763715,rejudge1/tables_real_vus_levels.csv,0.0
+REAL,Z_RICKER,vus_NAB,0.33442923922612444,0.3343838167694766,rejudge1/tables_real_vus_levels.csv,4.542245664784783e-05
+REAL,BASE_LMP,vus_A3,0.3525612397745511,0.3525612397745511,rejudge1/tables_real_vus_levels.csv,0.0
+REAL,BASE_LMP,vus_A4,0.22056811520126235,0.2205681152012623,rejudge1/tables_real_vus_levels.csv,5.551115123125783e-17
+REAL,BASE_LMP,vus_NAB,0.452619721159359,0.452619721159359,rejudge1/tables_real_vus_levels.csv,0.0
+REAL,NUM_knn1_m4,vus_A3,0.7619422000806293,0.7619422000806294,PR99 results/real/levels.csv,1.1102230246251565e-16
+REAL,NUM_knn1_m4,vus_A4,0.6383049198238943,0.6383049198238943,PR99 results/real/levels.csv,0.0
+REAL,NUM_knn1_m4,vus_NAB,0.18381464830381733,0.1838146483038173,PR99 results/real/levels.csv,2.7755575615628914e-17
