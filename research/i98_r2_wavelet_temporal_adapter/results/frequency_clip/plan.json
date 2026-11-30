@@ -1,0 +1,898 @@
+{
+  "upstream": "0be0fc57112debc488b646202884547465d4a0fa",
+  "checkpoint_sha256": "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba",
+  "device": "NVIDIA GB10",
+  "starts": [
+    0,
+    60,
+    120,
+    180,
+    240,
+    300,
+    360,
+    420,
+    480,
+    540,
+    600,
+    660,
+    720,
+    780,
+    840,
+    900,
+    960,
+    1020,
+    1080,
+    1140,
+    1200
+  ],
+  "layer": 12,
+  "dtype": "float32",
+  "shape": [
+    21,
+    15,
+    15,
+    896
+  ],
+  "budget": 1260,
+  "code_sha256": {
+    "frequency_clip.py": "a62a8db1b9cf69e2fe0cdd53742570e679e12079d6ec18a5f40ece51795516cc",
+    "i96_core.py": "b67be82f986a0be68e44fd6aa0e4dc6e2f08b5c1a47c740708ef701d0df9f1f8",
+    "frequency_fixture.py": "be793c0b36fd26e9a80d0852746e647e3235dbfb3a7300b36ebbf27efdfad2fc",
+    "model_utils.py": "1a71411ce0a9ccfe67fb758161ed6060d4544cb5c62dc892134d80af1f25efc3",
+    "clip_vision.py": "4bdedd3cc63b21b0c2f8735e7f46e8170a43a3fa9b2e3a23be11d890ea21313f"
+  },
+  "fixture": [
+    {
+      "base": "I98F_202612980001",
+      "cond": "N0",
+      "raw_sha256": "5cd7001e8b195dcfcc3c6c5ef994fad86a30ca27920a8e1a6edbd50798b4575b",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980001",
+      "cond": "N1",
+      "raw_sha256": "aed3b8b9a6e15617a8b57ac36ddc175ee7cdae8438fe13c848a4682bc916b4f6",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980001",
+      "cond": "FREQ",
+      "raw_sha256": "8ccf1c7eb62b2d2dd2735144674d1fc420c553ba73b7dd7f49468647c474598c",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "freq0",
+            "cls": "weak",
+            "start": 324,
+            "end": 420
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980001",
+      "cond": "BURST",
+      "raw_sha256": "0515ba0fef6b1fbb77317b744a88bb537c6d5c38713db218b8a96a1ff0384e45",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "burst0",
+            "cls": "weak",
+            "start": 1173,
+            "end": 1197
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980001",
+      "cond": "PHASE",
+      "raw_sha256": "cc9cc3b68abb3a120677937d5ffb5e095275a82337fb3a9c3813a4109f3afe9b",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "phase0",
+            "cls": "weak",
+            "start": 648,
+            "end": 712
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980002",
+      "cond": "N0",
+      "raw_sha256": "a09521c150215ece73706cc3698904f2281cbc6616c92e2343cd4d4069eb7919",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980002",
+      "cond": "N1",
+      "raw_sha256": "4734527f3a43ece77351a148917d41024ebce02f77d7980587d4df2fe169ecd5",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980002",
+      "cond": "FREQ",
+      "raw_sha256": "f3dea6d198f4233ab02b48ca13f4eb88f6efb4576a8e7cc20d61ef148d583aa5",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "freq0",
+            "cls": "weak",
+            "start": 729,
+            "end": 825
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980002",
+      "cond": "BURST",
+      "raw_sha256": "6b985a6dfe643b8bdacea5ebe4b8f89b515202735f0de93597d583ec0297cfde",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "burst0",
+            "cls": "weak",
+            "start": 1101,
+            "end": 1125
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980002",
+      "cond": "PHASE",
+      "raw_sha256": "1541bcfb94d2d8cd7f2106bfb8c18f3b83995a998fa8c669b5ac4aa3fe2371e1",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "phase0",
+            "cls": "weak",
+            "start": 204,
+            "end": 268
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980003",
+      "cond": "N0",
+      "raw_sha256": "9fe1988de0de6d2da9db355d13fb029f7fe40589ca1705eada29ebfa5fb3c18d",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980003",
+      "cond": "N1",
+      "raw_sha256": "315d5352ec6ad570d4649bcde618b35980e528cfd7da1ef7d7176677520af13c",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980003",
+      "cond": "FREQ",
+      "raw_sha256": "e25a526c51fb76aa50dec4c1870d414907af42b468af12a251a0811fc051260f",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "freq0",
+            "cls": "weak",
+            "start": 176,
+            "end": 272
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980003",
+      "cond": "BURST",
+      "raw_sha256": "0df96c71a940c416556d040b3ab2d52c5988140b5b27f2c73ba55c74d86c05e6",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "burst0",
+            "cls": "weak",
+            "start": 1147,
+            "end": 1171
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980003",
+      "cond": "PHASE",
+      "raw_sha256": "b205905909c76633b267380498ea67ca476f6f28037be9b71e90c89cffafe5c6",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "phase0",
+            "cls": "weak",
+            "start": 710,
+            "end": 774
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980004",
+      "cond": "N0",
+      "raw_sha256": "5ae112198c0964f3859e572e9a3a051c847433b2af529ba347e54e72523b06c7",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980004",
+      "cond": "N1",
+      "raw_sha256": "6278de6e425bc4d3a24d8580f7c49be6a7137c6c91918a7757507e6550c5b8ba",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980004",
+      "cond": "FREQ",
+      "raw_sha256": "1c673e4789760437274e6bf6e924be90e2602039aa328f391adf60a7ca615f67",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "freq0",
+            "cls": "weak",
+            "start": 984,
+            "end": 1080
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980004",
+      "cond": "BURST",
+      "raw_sha256": "6381402152a7f72aedd0977a19235059e885198b7e1cb33af1a8f2b9fecb5ca8",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "burst0",
+            "cls": "weak",
+            "start": 321,
+            "end": 345
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980004",
+      "cond": "PHASE",
+      "raw_sha256": "b70097b29f665afc4769fc4b2083d426c2c38bed4f9c435d757ae300bc574549",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "phase0",
+            "cls": "weak",
+            "start": 734,
+            "end": 798
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980005",
+      "cond": "N0",
+      "raw_sha256": "d11fe101a970def588bb9ac58894d55ffb0bae0abc84f5a2df1bc6891d3e3dec",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980005",
+      "cond": "N1",
+      "raw_sha256": "e7046c14bcfcaec20c148d7df86aa82120608e24bca46d6df848515bc4a1eabe",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980005",
+      "cond": "FREQ",
+      "raw_sha256": "0220ef8bc302e1d235eb5fbe892efc3390f240fcb8f728826737e45e10ce22c4",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "freq0",
+            "cls": "weak",
+            "start": 612,
+            "end": 708
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980005",
+      "cond": "BURST",
+      "raw_sha256": "2e868c4cc8e943d70099a18a7508c9b47eb8da8458f611c275f455c4f83295f2",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "burst0",
+            "cls": "weak",
+            "start": 1046,
+            "end": 1070
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980005",
+      "cond": "PHASE",
+      "raw_sha256": "f632dfa99937691382dac4606c8874bdef33e81dc3076d5ebb47b53ba07c8a6d",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "phase0",
+            "cls": "weak",
+            "start": 272,
+            "end": 336
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980006",
+      "cond": "N0",
+      "raw_sha256": "0981fd87f66cdb59e5e4efa3e00c6e5f1240980fc7df064b99e0eb57b9eed273",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980006",
+      "cond": "N1",
+      "raw_sha256": "bdf050a45c6be5a48a03c54bd4ae11891757462b4dcb80da1a5873301d4c5b1c",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980006",
+      "cond": "FREQ",
+      "raw_sha256": "0a1a28f1ac7c27602f58f6d05dc6bf415d41da197186d9e4726e24df381cd9ce",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "freq0",
+            "cls": "weak",
+            "start": 597,
+            "end": 693
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980006",
+      "cond": "BURST",
+      "raw_sha256": "4ea088a432c4b2767e018df1c4def27e45a114066e891964811c25e041cecefc",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "burst0",
+            "cls": "weak",
+            "start": 1179,
+            "end": 1203
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980006",
+      "cond": "PHASE",
+      "raw_sha256": "61ad98a0845c5004da9106322b5ce7a6f1484372f6dd633f5b4e6c3c8ff9d491",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "phase0",
+            "cls": "weak",
+            "start": 216,
+            "end": 280
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980007",
+      "cond": "N0",
+      "raw_sha256": "94dcb6b2d1d37bef6ffb5127607db0cb3293a5164a7260919757d6764e8d3bc5",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980007",
+      "cond": "N1",
+      "raw_sha256": "922b1dd462d52da99c14f932569ea8c53c16466461bd0394dfa10e9c5a016ee3",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980007",
+      "cond": "FREQ",
+      "raw_sha256": "d2360ab6dee9892dda8958b4e7bd8a544f23e9c991b8b6a46332146ebf20e315",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "freq0",
+            "cls": "weak",
+            "start": 607,
+            "end": 703
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980007",
+      "cond": "BURST",
+      "raw_sha256": "cadd2e1da5a88b023912262cda3ae7b71990f6bb6fc4d42b86ab64e400b2952a",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "burst0",
+            "cls": "weak",
+            "start": 1209,
+            "end": 1233
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980007",
+      "cond": "PHASE",
+      "raw_sha256": "a367987f6b54e39146c717e4639b880b6e43b14d93bf42f166884c153804fbc1",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "phase0",
+            "cls": "weak",
+            "start": 252,
+            "end": 316
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980008",
+      "cond": "N0",
+      "raw_sha256": "cccb97dde0cd7b842679863946e00cf39509bb9d026bfd51363290347d231fcd",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980008",
+      "cond": "N1",
+      "raw_sha256": "f302c21a6a726163834005a69c2a6b9df978f71e151f7f4ba036cae0db802973",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980008",
+      "cond": "FREQ",
+      "raw_sha256": "7bd7060f940cf5f095f769aff3daba3c273670ce5e38d3095d354fa6b42f29b8",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "freq0",
+            "cls": "weak",
+            "start": 181,
+            "end": 277
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980008",
+      "cond": "BURST",
+      "raw_sha256": "614a7fd07f6122d076f3f79b13d4a39c0f9abd45d650f4ba858e7cadcc781bad",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "burst0",
+            "cls": "weak",
+            "start": 655,
+            "end": 679
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980008",
+      "cond": "PHASE",
+      "raw_sha256": "e7f08063f10fd129e186ebfd87eaea44173d883b0aad3abb7c1907dfb1695d17",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "phase0",
+            "cls": "weak",
+            "start": 1097,
+            "end": 1161
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980009",
+      "cond": "N0",
+      "raw_sha256": "2f89c1bb6cd57da9a426632b7bc5ee9ff971c7c966465846b60b24d19377bfd7",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980009",
+      "cond": "N1",
+      "raw_sha256": "ae6a24d3e80a66ac709af643071d43175dd2fa5bfe74bd69719e37c1f02b67ec",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980009",
+      "cond": "FREQ",
+      "raw_sha256": "47fdc71acd2dfd3ffb520bc968a30323bdc9d3c682f89241eb66ac8f86934bb9",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "freq0",
+            "cls": "weak",
+            "start": 1176,
+            "end": 1272
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980009",
+      "cond": "BURST",
+      "raw_sha256": "f45a15d8ca0f6c9c641cd295802f4add59c7d0e453f1bd8613a4c82d839d5f55",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "burst0",
+            "cls": "weak",
+            "start": 265,
+            "end": 289
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980009",
+      "cond": "PHASE",
+      "raw_sha256": "d80193cf3ad30483ff1891cff02355fdb1c20716fdf403754c304c5c381ff916",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "phase0",
+            "cls": "weak",
+            "start": 658,
+            "end": 722
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980010",
+      "cond": "N0",
+      "raw_sha256": "9e07fe36e2f33704e131052c3a6e085d4f2cf69a6a76316a718ce71ef41bc4ea",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980010",
+      "cond": "N1",
+      "raw_sha256": "b8edfa24884249726223f8fac16632e099e50c451fc3d12ac40975041d7e0e6a",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980010",
+      "cond": "FREQ",
+      "raw_sha256": "3fb64701c44de6fe9a93e23a60fda9a98ba4a3531ca0a10f059b28931ece967d",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "freq0",
+            "cls": "weak",
+            "start": 590,
+            "end": 686
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980010",
+      "cond": "BURST",
+      "raw_sha256": "2fa669a94bfb531e134fd1c8183bb5cabd2dea1643bb76a0b1670c8b5fa0f60a",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "burst0",
+            "cls": "weak",
+            "start": 288,
+            "end": 312
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980010",
+      "cond": "PHASE",
+      "raw_sha256": "1b032bfe81455b60480210f02e5892527993fba79b85d7fa97b8b7d7c24e2b62",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "phase0",
+            "cls": "weak",
+            "start": 1136,
+            "end": 1200
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980011",
+      "cond": "N0",
+      "raw_sha256": "02fafe4bd4ed466852f310744c3b478f62717f6752ef597c4ad158210705af2a",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980011",
+      "cond": "N1",
+      "raw_sha256": "090df8bb52ab772a4476abefc3c9913134320cd11e68e6709ad1c8016c803eeb",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980011",
+      "cond": "FREQ",
+      "raw_sha256": "2eacfca130ad775d51e9e998c6fee32a6bb9e1b3af9894ed702796ee43ccbef8",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "freq0",
+            "cls": "weak",
+            "start": 658,
+            "end": 754
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980011",
+      "cond": "BURST",
+      "raw_sha256": "c95ce1fb8d71538593044a60d2b03a69a3541b3afb54d1ac4bced9dbeaed51ee",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "burst0",
+            "cls": "weak",
+            "start": 1165,
+            "end": 1189
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980011",
+      "cond": "PHASE",
+      "raw_sha256": "1935ef059ebed762b9063044d958011b051fe9a4e71b77b22a8ecc1a0d98029d",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "phase0",
+            "cls": "weak",
+            "start": 324,
+            "end": 388
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980012",
+      "cond": "N0",
+      "raw_sha256": "7a9e84c7b45e2ba8743f4e3b3dee1754e2ab839127e85272ee72d9b066567127",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980012",
+      "cond": "N1",
+      "raw_sha256": "085eec1ce34cd19da4df16beac620f26644a7d066c67d619b765ed85ac0d2770",
+      "labels": {
+        "T": 1440,
+        "kind": "normal",
+        "events": []
+      }
+    },
+    {
+      "base": "I98F_202612980012",
+      "cond": "FREQ",
+      "raw_sha256": "92a4b36d0468bc8ec318b05a2f77324f36f67a284ebed721de839a0a7a00680a",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "freq0",
+            "cls": "weak",
+            "start": 760,
+            "end": 856
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980012",
+      "cond": "BURST",
+      "raw_sha256": "ec0f59d9aaca8533b295a3c6808857ae1aae56f583a663e14d114fe991d961e7",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "burst0",
+            "cls": "weak",
+            "start": 285,
+            "end": 309
+          }
+        ]
+      }
+    },
+    {
+      "base": "I98F_202612980012",
+      "cond": "PHASE",
+      "raw_sha256": "0571f22b1f6309330de80a2eb108add82f5f103c9b20fcc037965741961c0f2d",
+      "labels": {
+        "T": 1440,
+        "kind": "anomalous",
+        "events": [
+          {
+            "id": "phase0",
+            "cls": "weak",
+            "start": 1117,
+            "end": 1181
+          }
+        ]
+      }
+    }
+  ]
+}
