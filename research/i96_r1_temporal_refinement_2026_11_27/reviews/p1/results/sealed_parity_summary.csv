@@ -1,0 +1,5 @@
+arm,conditions,event_conditions,max_point_abs,mean_point_abs,min_spearman,max_ap_abs,max_vus_abs
+BASE_P,144,120,0.0,0.0,1.0,0.0,0.0
+JOINT_P,144,120,0.0,0.0,1.0,0.0,0.0
+TILE_P,144,120,0.0,0.0,1.0,0.0,0.0
+TINT_P,144,120,0.0,0.0,1.0,0.0,0.0

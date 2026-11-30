@@ -170,3 +170,10 @@ python eval_real.py $R/stageC $R/real_eval --refs BASE_LMP BASE_P JOINT_P NUM_kn
   - 真實資料的 VUS 用固定 window 16，和 #77/#83 依資料決定 window 的 VUS 不同，不可直接互比。
 - **數值基線**：數值基線是同一序列的 self-join，ViT4TS 是 transductive OEWK，兩者的資料假設相同（離線、整條序列可得）。
 - **算力量測**：計時時有其他作業共用 GPU，只能看相對大小。
+
+## 8. Reviewer 目前狀態（追加）
+
+- **P0 二審已驗收，附限定條件。** [P0 勘誤](reviews/R1_REVIEW_ERRATUM_1.md) 補上固定等權融合、直接配對消融、JBU 權重與 REAL 標籤核對。REAL 全序列 point AP/VUS 以 P0 corrected CSV 為主；長度切片應依[原標註事件 ID 的補充重放](reviews/p1/label_followup/LABEL_FOLLOWUP.md)。JBU stable 版修正權重正規化，模型分數和效果尚未重算。
+- **P1 有限機制 pilot。** 見[凍結規格](reviews/p1/PROTOCOL.md)、[結果](reviews/p1/RESULTS.md)與[重放／cache](reviews/p1/REPLAY.md)。DEV 和 REAL 既有結果都屬探索性，CONFIRM 仍封存。
+- **成本勘誤。** 相同 window 下，`TILE` 自身是 **4× image encode**，`JOINT` 是全局 1＋tile 4，即 **5×**；歷史 Stage A 在同批還計算其他臂。這些是 image encode 次數，總時間另受 renderer、解碼、matching 和 readout 影響。
+- 原 `MANIFEST.sha256` 對應歷史提交 `94d6475` 的 README 與封存結果；目前的追加內容與覆核程式、結果見 [P0/P1 SHA-256 清單](reviews/REVIEW_MANIFEST.sha256)。
