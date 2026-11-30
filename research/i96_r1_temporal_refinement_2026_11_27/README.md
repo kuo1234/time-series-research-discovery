@@ -177,3 +177,10 @@ python eval_real.py $R/stageC $R/real_eval --refs BASE_LMP BASE_P JOINT_P NUM_kn
 - **P1 有限機制 pilot。** 見[凍結規格](reviews/p1/PROTOCOL.md)、[結果](reviews/p1/RESULTS.md)與[重放／cache](reviews/p1/REPLAY.md)。DEV 和 REAL 既有結果都屬探索性，CONFIRM 仍封存。
 - **成本勘誤。** 相同 window 下，`TILE` 自身是 **4× image encode**，`JOINT` 是全局 1＋tile 4，即 **5×**；歷史 Stage A 在同批還計算其他臂。這些是 image encode 次數，總時間另受 renderer、解碼、matching 和 readout 影響。
 - 原 `MANIFEST.sha256` 對應歷史提交 `94d6475` 的 README 與封存結果；目前的追加內容與覆核程式、結果見 [P0/P1 SHA-256 清單](reviews/REVIEW_MANIFEST.sha256)。
+
+## 9. Reviewer 勘誤 2（追加）
+
+- [R1 勘誤 2](reviews/R1_REVIEW_ERRATUM_2.md)：P1 的四處解讀修正，以及 0-encode 補充對照（融合 2×2、相同誤報率比較、壓縮 κ）。
+- §表 H-A5「全局＋tile 聯合記憶優於分數融合」依 P1 與勘誤 2 改判為**不成立**：增益可由兩支 OEWK 分數在 readout 前的等權融合（P1 的 V）重現。
+- 停止 shared-token 候選的判定不變，CONFIRM 仍封存。
+- 本次追加使 `reviews/REVIEW_MANIFEST.sha256` 中 `README.md` 與 `reviews/p1/RESULTS.md` 的雜湊失效；該清單對應 `652cd67`。現行雜湊見 `reviews/REVIEW_MANIFEST_E2.sha256`。

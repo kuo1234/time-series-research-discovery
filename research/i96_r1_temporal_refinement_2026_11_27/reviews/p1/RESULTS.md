@@ -58,3 +58,13 @@ V=`INDEP_VIEW`、I=`SHARED_VIEW`、J=`SHARED_TOKEN`。配對先在同 base、同
 REAL 全序列 AP/VUS 仍引用 [P0 修正版](../R1_REVIEW_ERRATUM_1.md#4-完整性與已知缺口)。NAB `Twitter_volume_UPS` 的 9 點與 317 點 fragments 同屬原 annotation #5，共 326 個 scored rows、分到長事件。依原 annotation ID 重放後，NAB 5–64 切片支援從 5 降回 4 條；原 event 與 contiguous fragment 兩種定義見[補充說明及配對表](label_followup/LABEL_FOLLOWUP.md)。
 
 同一視窗 `TILE` 自身 4× image encode；`JOINT` 為 1＋4=5×。這不是總執行成本。JBU stable 只修正權重正規化；本輪沒有再估計 JBU 模型分數。CONFIRM 仍封存。
+
+## 勘誤（追加，見 [R1 勘誤 2](../R1_REVIEW_ERRATUM_2.md)）
+
+以上原文保留。勘誤 2 修正四處解讀：
+1. V 在算術上等於兩支 OEWK 格點在 readout 前的平均。「保留全局＋tile 表徵的增量」應讀為兩支分數的融合，與聯合表徵無關。
+2. Gap 章節的 `minus_aligned_N0` 混入了強異常造成的整條序列位移。改以同序列對照後，事件專屬抬升存在，強事件 6/6 為正，但沒有轉成排序增益。
+3. 「J−I 強覆蓋 −0.0323」是門檻轉移造成的；在相同序列內誤報率下為 +0.004。
+4. 「fusion recall 1.0／強覆蓋更高」是因為 fusion 在 WS 序列中以約 2 倍誤報率運作。
+
+停止 shared-token 候選的判定不變。
