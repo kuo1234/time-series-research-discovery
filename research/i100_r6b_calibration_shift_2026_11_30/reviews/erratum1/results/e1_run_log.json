@@ -1,0 +1,27 @@
+{
+ "integrity": "SA 30x53x5 hashes/sets/lengths/labels OK; DV manifests OK",
+ "qlin_vs_original_bg8_q99_max_abs": 1.7763568394002505e-15,
+ "phaseB_verdicts_c1": {
+  "BASE_LMP|0.01|disc|medser": "NOT_IDENTIFIED",
+  "BASE_LMP|0.01|disc|pooled": "NOT_IDENTIFIED",
+  "BASE_LMP|0.01|lin|pooled": "NOT_IDENTIFIED",
+  "BASE_LMP|0.02|disc|medser": "NOT_IDENTIFIED",
+  "BASE_LMP|0.02|disc|pooled": "NOT_IDENTIFIED",
+  "BASE_LMP|0.02|lin|pooled": "NOT_IDENTIFIED",
+  "M0_LMP|0.01|disc|medser": "NOT_IDENTIFIED",
+  "M0_LMP|0.01|disc|pooled": "NOT_IDENTIFIED",
+  "M0_LMP|0.01|lin|pooled": "NOT_IDENTIFIED",
+  "M0_LMP|0.02|disc|medser": "NOT_IDENTIFIED",
+  "M0_LMP|0.02|disc|pooled": "NOT_IDENTIFIED",
+  "M0_LMP|0.02|lin|pooled": "NOT_IDENTIFIED",
+  "ZFUSE|0.01|disc|medser": "NOT_IDENTIFIED",
+  "ZFUSE|0.01|disc|pooled": "NOT_IDENTIFIED",
+  "ZFUSE|0.01|lin|pooled": "NOT_IDENTIFIED",
+  "ZFUSE|0.02|disc|medser": "NOT_IDENTIFIED",
+  "ZFUSE|0.02|disc|pooled": "NOT_IDENTIFIED",
+  "ZFUSE|0.02|lin|pooled": "NOT_IDENTIFIED"
+ },
+ "oracle_budget_shortfall_max": 7,
+ "oracle_budget_violations": 0,
+ "zero_budget_series": 83
+}

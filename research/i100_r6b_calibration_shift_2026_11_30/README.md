@@ -1,3 +1,5 @@
+> **勘誤（2026-11-30，Reviewer 6115017674）**：Phase B 的 fold 契約、α=2% 事後目標與「oracle 前緣」的定義已修正，A／C 的解讀已限縮；見 [reviews/R6B_REVIEW_ERRATUM_1.md](reviews/R6B_REVIEW_ERRATUM_1.md)。以下原文保留不變。
+
 # I100 R6-B｜Normalization-induced Calibration Shift：ViT4TS 門檻轉移的識別結果
 
 Issue #100。起點 main `3d2465b`。執行契約 [PROTOCOL.md](PROTOCOL.md) 在任何以標籤定義的計算之前提交（`b086d73`）；偏離記錄在 [DEVIATIONS.md](DEVIATIONS.md)。0 新 CLIP encode、0 GPU、0 訓練；CONFIRM 維持封存。所有資料都是已曝光 DEV，結果屬**探索性**。
