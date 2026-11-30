@@ -1,0 +1,1 @@
+{"adapter_forward_ms_per_series_21_views_gpu": 0.7448, "p_readout_ms_per_series_gpu": 5.648, "lmp_readout_cpu_seconds_per_series": 0.2974, "note": "adapter fwd on random tokens, 50 repeats, cuda-synchronised; LMP readout = score_ledger lmp_cpu_seconds/lmp_calls"}
