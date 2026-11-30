@@ -1,0 +1,11 @@
+0 train AR1N WS 0.3
+20 train PWLIN STRONG 2.4
+40 train MULTISIN STRONG 4.5
+60 train MULTISIN STRONG 6.6
+80 train PWLIN FQT 8.7
+100 train SAW FQT 11.0
+120 train AR1N WEAK 13.3
+140 train SAW WS 15.4
+160 val PWLIN WS 17.5
+180 val AR1N WEAK 19.6
+{'images_encoded': 3990, 'encode_gpu_seconds': 20.567666053771973, 'process_wall_seconds': 69.94385194778442, 'versions': {'torch': '2.13.0+cu130', 'open_clip': '3.2.0', 'device': 'cuda'}, 'device': 'NVIDIA GB10', 'weights_sha256': '8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba', 'tokens_sha256': 'a58bd9991f7c975ee0086149ceb78c377246a63c7df5b1e7b940b977e6def4ac', 'z_sha256': '3372ca097a30e1bed41385fd50151836b576d27bfc80c3685135ea0fade430e2'}

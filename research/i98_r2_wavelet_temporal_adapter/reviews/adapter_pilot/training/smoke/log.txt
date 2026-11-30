@@ -1,0 +1,11 @@
+/home/p76141495/i98_adapter/pilot/code/train.py:60: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  tok[j] = torch.from_numpy(np.asarray(coarse[r0:r1])).to(dev)
+/home/p76141495/i98_adapter/pilot/code/train.py:142: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  tot["rank"] += float(lr_); tot["delta"] += float(ld_)
+{'step': 1, 'rank': 0.6236337224700987, 'tail': 2.2311455821424118, 'delta': 0.0}
+{'step': 11, 'rank': 0.26482583545694616, 'tail': 0.10294169328028642, 'delta': 0.9927567690610886}
+{'step': 21, 'rank': 0.4570325761089864, 'tail': 0.37199958457428345, 'delta': 16.4283367395401}
+{'step': 31, 'rank': 0.39719721147938836, 'tail': 0.07934065391193265, 'delta': 34.63022518157959}
+{'step': 40, 'rank': 0.12408378283578814, 'tail': 0.41110577894663863, 'delta': 28.21609330177307, 'val_ap': 0.48313072522282496}
+DONE {'arm': 'MOR', 'seed': 0, 'guide': 'MORLET', 'params': 255233, 'flops_per_series_fwd': 2399846400, 'steps_run': 40, 'best_step': 40, 'best_val_ap': 0.48313072522282496, 'gpu_busy_seconds': 8.425956010818481, 'smoke': 40, 'cfg': {'hid': 128, 'lr': 0.001, 'wd': 0.01, 'lr_min_frac': 0.1, 'max_steps': 600, 'batch_events': 4, 'batch_normals': 4, 'eval_every': 50, 'patience': 3, 'kappa': 4.0, 'w_tail': 0.2, 'w_delta': 0.05, 'wall_cap_s': 480.0}, 'checkpoint_sha256': '6798a3290cf680235e5121be87221b048d47d63bd06cff32f8c9346c1ca48c03', 'torch': '2.13.0+cu130', 'device': 'NVIDIA GB10'}
