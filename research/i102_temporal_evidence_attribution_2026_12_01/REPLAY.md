@@ -22,3 +22,14 @@ TEA_P1_RUN=~/i96_r1/p1/run python -m pytest -q ../tests      # 6 passed
 - 步驟 1 的輸出已提交在 `results/factorial/`（雜湊見各 `log_*.json`），所以步驟 2–3 可以直接從 repo 重跑，不需 12 GB token cache。
 - Phase 2 另外需要 `~/i96_r1/numeric/scores/<base>.npz`（`NUM_diff1`）；6 個檔案的 SHA-256 列在 [MANIFEST.sha256](MANIFEST.sha256) 的註解中。
 - `tea_core.py` 透過相對路徑匯入 `../i96_r1_temporal_refinement_2026_11_27/code`（main `3d2465b`），可用 `TEA_I96_CODE` 覆寫。
+
+## I1（固定 renderer 介入，Owner 授權；需 GPU）
+
+```sh
+W=$HOME/.claude-science-scratch/weights/vit_b_16_plus_240-laion400m_e31-8fb26589.pt
+python tea_i1_encode.py ~/i96_r1/p1/run "$W" <out>/i1                  # 2,289 張；已完成條件不重編；ledger.jsonl 記帳
+python tea_i1_run.py ~/i96_r1/p1/run <out>/i1 <out>/i1fact              # CPU，約 2 分鐘
+python tea_i1_attr.py <out>/factorial <out>/i1fact ~/i96_r1/p1/scoring_final/meta <out>/i1attr
+```
+
+`results/i1/factorial/` 已提交（15 MB，雜湊見 `log_*.json`），所以 `tea_i1_attr.py` 可直接從 repo 重跑。token 檔（1.8 GB）留在 `kuo:~/i102/out/i1/tokens`，逐檔雜湊見 `results/i1/ledger.jsonl`。

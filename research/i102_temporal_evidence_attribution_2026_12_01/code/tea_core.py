@@ -155,8 +155,10 @@ def grid_vectors(grid, centres):
 def arm_inputs(P, Tt):
     """From cached tokens build the grid inputs of BASE_P (coarse), TILE_P and JOINT_P (sealed definitions)."""
     P = torch.as_tensor(P)
-    Tt = torch.as_tensor(Tt)
     cc, tc = core.coarse_centres(), core.tile_centres()
+    if Tt is None:                      # global-only tokens (I1 counterfactuals)
+        return {"BASE_P": (P, cc)}
+    Tt = torch.as_tensor(Tt)
     g = core.interp_cols(P, cc, tc)
     joint = torch.cat([F.normalize(g, dim=-1), F.normalize(Tt, dim=-1)], dim=-1)
     return {"BASE_P": (P, cc), "TILE_P": (Tt, tc), "JOINT_P": (joint, tc)}
@@ -176,8 +178,8 @@ def window_vectors(q_tokens, r_tokens, arms=ARMS, rule="OEWK"):
         out["LMP_M0"] = lmp_vectors(Pq, Pr, "M0")
     need = [a for a in arms if a in ("BASE_P", "TILE_P", "JOINT_P")]
     if need:
-        qa = arm_inputs(q_tokens["global"], q_tokens["tile"])
-        ra = qa if r_tokens is q_tokens else arm_inputs(r_tokens["global"], r_tokens["tile"])
+        qa = arm_inputs(q_tokens["global"], q_tokens.get("tile"))
+        ra = qa if r_tokens is q_tokens else arm_inputs(r_tokens["global"], r_tokens.get("tile"))
         for a in need:
             (Gq, c), (Gr, _) = qa[a], ra[a]
             out[a] = grid_vectors(grid_oewk_cross(Gq, Gr, rule), c)

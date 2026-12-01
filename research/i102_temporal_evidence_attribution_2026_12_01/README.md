@@ -1,5 +1,7 @@
 # I102｜Temporal Evidence Attribution：ViT4TS 的 Halo 從哪裡來
 
+> **追加（I1，Owner 授權）**：固定 renderer 的事件移除介入已執行，共 2,289 張 global encode，契約見 [PROTOCOL_I1.md](PROTOCOL_I1.md)（`7c6414f`，在 encode 前提交）。下表中「memory／reference」一列由「未識別」更新為「已識別、次要」。結果見 [§2.6](#26-i1固定-renderer-的四項分解)。原文其餘部分保留。
+
 Issue #102。起點 main `3d2465b`。契約見 [PROTOCOL.md](PROTOCOL.md)（`a9cdd54`，在任何標籤彙總之前提交），偏離見 [DEVIATIONS.md](DEVIATIONS.md)。
 
 - 預算：0 新 CLIP encode、0 render、0 訓練，只用 CPU 重放 #97 P1 token cache。
@@ -12,7 +14,8 @@ Issue #102。起點 main `3d2465b`。契約見 [PROTOCOL.md](PROTOCOL.md)（`a9c
 |---|---|
 | 強事件旁的高分（Halo）主要來自哪裡？ | **`IN_WINDOW_CONTEXT_IDENTIFIED`**：同一時間點、同一像素內容下，含強事件的 view 比不含的 view 高 +7.0／+5.0／+3.2 IQR（距離 8–60／60–120／120–240），6/6 base 同號。context 受限的 TILE 支近乎 0（+0.2／0.0／0.0）。 |
 | renderer（全域 min-max）？ | **不是 halo 來源，是反向抵銷**：不含強事件的 view 全面被壓低 −1.1～−2.9 IQR。淨 halo ＝ 視窗內 context 抬升 − 全域壓縮。 |
-| memory／reference？ | **調整幅度，不是來源**：M0 與 OEWK 的 context DiD 相近（+5.0 vs +7.0）。M0 halo 較小，主因是全域壓縮較深（遠背景 −2.6 vs −1.1）。允許重疊 view 當 reference（ALLJ）只把 DiD 降到 +5.6。原始 query × reference token 交換因 renderer 不一致而不可解讀（交互作用約 −22 IQR）。 |
+| memory／reference？ | **調整幅度，不是來源**：M0 與 OEWK 的 context DiD 相近（+5.0 vs +7.0）。M0 halo 較小，主因是全域壓縮較深（遠背景 −2.6 vs −1.1）。允許重疊 view 當 reference（ALLJ）只把 DiD 降到 +5.6。原始 query × reference token 交換因 renderer 不一致而不可解讀（交互作用約 −22 IQR）。**I1 後**：reference 污染 R 為 +0.08／+0.14／+0.23（H1／H2／H3，6/6 base 為正），只占 query 項的 1%–22%，判定**已識別、次要**；交互作用降到 −0.12。 |
+| **I1 四項分解**（LMP_OEWK，H1） | 原 halo +5.03 ＝ renderer −1.34 ＋ query context **+6.41** ＋ reference +0.08 ＋ 交互作用 −0.12。query 項占事件效果的 100%，6/6 base。弱事件局部對比的損失（SAME 4.05 → 2.27）也幾乎全部來自 query 側：只換 reference 時為 4.61，只換 query 時為 2.31。 |
 | overlap／readout？ | **只是傳遞**：stitch 平均把含事件 view 的抬升帶到 ±240。距強事件 8–60 點的超門檻點，只有 30% 有任何不含事件的 view 可用，所以 min／median／挑 view 原理上救不了最近的 halo。 |
 | 弱事件 | 在 WS 中，LMP 的 weak hit 上升（W 0.33 → SAME 0.92），但局部對比下降（4.05 → 2.27）。**WS 的 weak recall 含 halo 加分**，不是局部證據。 |
 | 方法候選 CWD（事後設計） | 可識別（跨視窗差異 R² ≈ 0.33，6 fold 的 β 0.0227–0.0249），但作為 readout **劣於既有 ZFUSE／TILE／overlap-min**。**不建議發展**。 |
@@ -94,6 +97,49 @@ LMP_OEWK、LOBO 門檻下：
 
 共享視窗時，弱事件的峰值被 context 抬高，周圍抬得更多：hit 增加，局部可分性下降。WS 的 weak recall（含 #101 Sliding 的 +.205）應與 local AP／局部對比並列解讀。只有 FAR（不共享視窗）的對比上升，來自全域壓縮讓周圍更低。
 
+### 2.6 I1：固定 renderer 的四項分解
+
+**設計**：c̃ 是把 c 的 `Own` 擬合參數（detrend 線、min、max）套到 c⁻ 上：renderer 與 c 完全相同，只少了強事件。
+
+**完整性**：
+- 108 條 c 以 `Own()` 重繪，影像雜湊與 P1 逐張相同（[`render_parity.json`](results/i1/render_parity.json)）。
+- encode smoke（重編 c 本身）與 cache max|Δ| = 0。
+- 共 2,289 張（＝ 上限），帳見 [`ledger.jsonl`](results/i1/ledger.jsonl)。
+- per-window 向量在 `results/i1/factorial/`（15 MB）；1.8 GB token 留在 `kuo:~/i102/out/i1/tokens`。
+
+**分解**：s(c,c) − s(c⁻,c⁻) = REND [s(c̃,c̃) − s(c⁻,c⁻)] ＋ Q [s(c,c̃) − s(c̃,c̃)] ＋ R [s(c̃,c) − s(c̃,c̃)] ＋ I。
+
+結果見 [`i1_summary.csv`](results/i1/i1_summary.csv)，單位 N0 IQR，括號為正／負 base：
+
+| 臂 | 區域 | 原 halo | REND | **Q** | R | I |
+|---|---|---:|---:|---:|---:|---:|
+| LMP_OEWK | H1 | +5.03 | −1.34 (0/6) | **+6.41 (6/0)** | +0.08 (6/0) | −0.12 |
+| | H2 | +1.98 | −1.29 | **+3.25 (6/0)** | +0.14 (6/0) | −0.11 |
+| | H3 | −0.18 | −1.40 | **+1.05 (6/0)** | +0.23 (6/0) | −0.06 |
+| | FAR | −1.12 | −1.48 | 0 | +0.35 (6/0) | 0 |
+| LMP_M0 | H1 | +1.97 | −2.73 | +5.55 | +0.44 | −1.29 |
+| BASE_P | H1 | +3.14 | −1.37 | +4.55 | +0.06 | −0.09 |
+
+**依預先聲明規則**：
+- **query context 主導**：在 H1–H3，Q 占 (Q+R+I) 約 100%，6/6 base。
+- **reference 污染已識別但次要**：R > 0，6/6 base，但 |R| < 0.25|Q|。R 在 FAR 最大（+0.35）：含事件的 reference view 讓遠處正常 token 稍難匹配，與 halo 無關。
+- **renderer**：在 halo 與 FAR 都是幾乎等量的負值（約 −1.3 至 −1.5）。這是全域、與距離無關的壓縮。
+  - SPIKE4（−2.1～−2.3）比 SHIFT128（−0.5～−0.6）深得多。
+  - 兩者的 Q 相近：H1 分別為 +6.0 與 +6.8。
+- **一致性**：固定 renderer 的 DiD（c vs c̃）在 LMP_OEWK 為 +6.51／+4.82／+3.47，6/6 base，重現 Phase 1 B2 的 +6.97／+4.99／+3.23。
+- **交互作用**：I 從 Phase 1 單純交換的約 −22 降到 −0.12，確認 Phase 1 的大交互作用是 renderer 不一致的假象。
+  - M0 的 I = −1.29 較明顯：query 與 median memory 同時含事件時，效應會部分相消。
+
+**弱事件**（WS，LMP_OEWK，局部對比；[`i1_summary_ws_pos.csv`](results/i1/i1_summary_ws_pos.csv)）：
+
+| 位置 | W（c⁻） | 只換 renderer（c̃） | 只換 reference（q=c̃, r=c） | 只換 query（q=c, r=c̃） | WS（c） |
+|---|---:|---:|---:|---:|---:|
+| SAME | 4.05 | 4.68 | 4.61 | **2.31** | 2.27 |
+| NEAR | 4.05 | 4.75 | 4.67 | **3.85** | 3.83 |
+| FAR | 4.05 | 4.89 | 4.83 | 4.89 | 4.83 |
+
+共享視窗時，弱事件的可分性損失幾乎全部來自 query tokens 內的強事件 context。reference 污染不是遮蔽來源；全域壓縮反而讓對比略升。
+
 ## 3. 方法探索（Phase 2，事後設計，D2）
 
 **CWD（cross-window context deconvolution）**：
@@ -164,9 +210,11 @@ LMP_OEWK、LOBO 門檻下：
 
 建議順序：只有在需要論文層級的「reference 污染」量化時才做 I1。方法上不建議再開 readout 類候選。
 
+**更新**：I1 已執行（§2.6）。I2／I3 仍未執行。I3 是剩下唯一能把 attention 與 L/M pooling 再拆開的介入；不過 BASE_P（無 L/M）的 Q 仍有 +4.55，所以 pooling 不是必要條件。
+
 ## 6. 建議
 
-1. **把 #101 的 `MECHANISM_NOT_FULLY_ISOLATED` 更新為**：halo ＝ 視窗內 context 抬升（主要成分，TILE 對照下消失）× overlap 平均傳遞，被全域 renderer 壓縮部分抵銷；memory 規則與重疊排除只改變幅度。reference 污染仍未識別（需 I1）。
+1. **把 #101 的 `MECHANISM_NOT_FULLY_ISOLATED` 更新為**：halo ＝ 視窗內 context 抬升（主要成分，TILE 對照下消失）× overlap 平均傳遞，被全域 renderer 壓縮部分抵銷；memory 規則與重疊排除只改變幅度。I1 進一步顯示 reference 污染為正但次要（約 Q 的 1%–22%），弱事件遮蔽也來自 query 側 context。
 2. **評估規約**：含強事件共存的 WS weak recall 必須並列 weak local AP 或局部對比，並依 SAME／NEAR／FAR 分層。共享視窗時 hit 會被 context 抬高。
 3. **方法**：不發展 CWD 或任何 readout／min／median 變體。要減少 halo，有效的是縮短 token 的 context（tile／短支援數值分支），這是 #97／#99 已知的元件。是否值得作為論文主張，取決於能否超越 ZFUSE／LMP_DIFF1；本輪證據不支持。
 4. 本輪結果只有 6 base，同時用於機制分析與事後評估，不能作為確認。
