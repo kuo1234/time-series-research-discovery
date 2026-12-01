@@ -1,0 +1,50 @@
+{
+ "conservative_gpu_device_hours": 1.2655357151561313,
+ "budget_hours": 4,
+ "new_images_encoded": 3780,
+ "encode_budget": 4000,
+ "components_seconds": {
+  "diagA_wall_s": 2716.438235282898,
+  "smoke_R4_s": 7.202685117721558,
+  "train_R4_gpu_busy_s": 1046.5488367080688,
+  "alpha_select_wall_s": 18.5,
+  "h3_build_wall_s": 110.5903525352478,
+  "h3_score_wall_s": 656.6484649181366
+ },
+ "runs": [
+  {
+   "arm": "R4",
+   "seed": 0,
+   "params": 255233,
+   "steps_run": 600,
+   "best_step": 550,
+   "best_val": 0.7358534771504476,
+   "val_step0": 0.6727039474685774,
+   "gpu_busy_seconds": 392.40292167663574,
+   "checkpoint_sha256": "15dda0a9245d7bd24cc69cd420e2b8ed8ef0da2bf8b5d355194181a27dc3c0c4"
+  },
+  {
+   "arm": "R4",
+   "seed": 1,
+   "params": 255233,
+   "steps_run": 600,
+   "best_step": 600,
+   "best_val": 0.7376343394196317,
+   "val_step0": 0.6727039474685774,
+   "gpu_busy_seconds": 392.36233282089233,
+   "checkpoint_sha256": "6da60e28212034e1f502156d9848059022336057153eb654c911db291c523a03"
+  },
+  {
+   "arm": "R4",
+   "seed": 2,
+   "params": 255233,
+   "steps_run": 400,
+   "best_step": 250,
+   "best_val": 0.7259392865733101,
+   "val_step0": 0.6727039474685774,
+   "gpu_busy_seconds": 261.78358221054077,
+   "checkpoint_sha256": "df727d3ea7ba32c4fddec649e8ce4072bffa2ad0a864a386ac43d2d8255fb314"
+  }
+ ],
+ "note": "conservative: diagnostic A wall (incl. CPU numeric controls), smoke, R4 training busy, alpha selection, H3 build and H3 scoring wall all counted as GPU; single NVIDIA GB10"
+}

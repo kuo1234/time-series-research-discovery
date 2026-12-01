@@ -108,3 +108,12 @@ WS VUS 差 CI [−.0832,−.0455]、strong coverage 差 CI [−.0019,+.0649]。N
   - 改用事件平衡目標＋共模移除／距離保持（A4）後，H1-WS（新 seed）的 weak local AP 相對 P1 +0.172 [+0.123, +0.213]，但相對原 ViT4TS 仍 −0.095 [−0.171, −0.006]：負遷移沒有完全修正。
   - H2-FREQ 上 VUS +0.142 [+0.085, +0.204]，且超過 `RK(LMP+NUM)`、`RK(LMP+GO_STFT)`。這是 synthetic-supervised 的 CLIP-only 增量，不是 guide 帶來的。
   - 時頻 guide 在 P2 下沒有增量（Morlet − 無 guide 在 H1-WS／FREQ／PHASE 皆為負），BURST 以 STFT 簡單融合最強。停止時頻 guide adapter 路線。
+
+## 10. P3 追加（append-only）
+
+- **P2 勘誤（P3 期間）**：[P2_ERRATUM_P3](reviews/p3/erratum_p2/P2_ERRATUM_P3.md)。D1 的 local AP 與正式 evaluator 的負樣本定義不同；D4 的 ~70% 是初始化時逐事件梯度範數份額；EB／GP 都是複合因子，EB×GP 的超加成只是統計交互，而且 seed 間不一致；停止 guide 只限已測的 Morlet／STFT 設定；P1 的 oracle_own 不是同一事件序列的 FP 預算（已補 #101 契約診斷）；H1 沒有 BEN，P2 的 benign 守衛沒有驗證；hash 與 key 已核對。
+- **P3**：[P3_PROTOCOL](reviews/p3/P3_PROTOCOL.md)、[P3_RESULTS](reviews/p3/P3_RESULTS.md)、[文獻](reviews/p3/LITERATURE_P3.md)。
+  - 讀出分解：P-scale 訓練的 adapter 傷害的是 L／M 池化尺度。
+  - 改用可微 LMP 讀出訓練（R4，與封存 scorer 對等），並在 VAL 上選殘差縮放 α=0.75。在含 benign 與頻率外推的新 seed H3 上：WS 弱定位相對原 ViT4TS 為 −0.022 [−0.066, +0.019]，預登記的安全規則以小幅差距不成立；相對 P-scale 版 +0.084 [+0.052, +0.119]。
+  - FREQ VUS +0.157、FREQX +0.155，勝過數值、STFT 與自建頻率融合；BURST 沒有增量。
+  - 屬 synthetic-supervised，不宣稱新穎性。
