@@ -1,0 +1,137 @@
+## D1 VAL_EV: mean AP by family x arm (seed-pooled)
+       ap_all                      ap_local_weak                      ap_local_strong                     
+arm      BASE    MOR   NONE   STFT          BASE    MOR   NONE   STFT            BASE    MOR   NONE   STFT
+fam                                                                                                       
+FQT     0.339  0.388  0.362  0.442         0.518  0.607  0.588  0.662             NaN    NaN    NaN    NaN
+STRONG  0.858  0.794  0.833  0.882           NaN    NaN    NaN    NaN           0.945  0.931  0.945  0.943
+WEAK    0.539  0.573  0.659  0.602         0.685  0.784  0.834  0.768             NaN    NaN    NaN    NaN
+WS      0.559  0.529  0.560  0.537         0.256  0.128  0.112  0.147           0.939  0.947  0.953  0.967
+
+## D1 E1: mean AP by family x arm (seed-pooled)
+        ap_all                      ap_local_weak                      ap_local_strong                     
+arm       BASE    MOR   NONE   STFT          BASE    MOR   NONE   STFT            BASE    MOR   NONE   STFT
+fam                                                                                                        
+BEN_AMP    NaN    NaN    NaN    NaN           NaN    NaN    NaN    NaN             NaN    NaN    NaN    NaN
+BEN_LVL    NaN    NaN    NaN    NaN           NaN    NaN    NaN    NaN             NaN    NaN    NaN    NaN
+N0         NaN    NaN    NaN    NaN           NaN    NaN    NaN    NaN             NaN    NaN    NaN    NaN
+N1         NaN    NaN    NaN    NaN           NaN    NaN    NaN    NaN             NaN    NaN    NaN    NaN
+S        0.712  0.726  0.700  0.745           NaN    NaN    NaN    NaN           0.936  0.949  0.942  0.961
+W        0.605  0.601  0.543  0.574         0.858  0.917  0.900  0.891             NaN    NaN    NaN    NaN
+WS       0.518  0.503  0.499  0.518         0.452  0.291  0.267  0.306           0.875  0.933  0.921  0.944
+
+## D1 E2: mean AP by family x arm (seed-pooled)
+      ap_all                      ap_local_weak                      ap_local_strong              
+arm     BASE    MOR   NONE   STFT          BASE    MOR   NONE   STFT            BASE MOR NONE STFT
+fam                                                                                               
+BURST  0.506  0.677  0.604  0.613         0.900  0.996  0.974  0.998             NaN NaN  NaN  NaN
+FREQ   0.295  0.405  0.411  0.446         0.669  0.801  0.808  0.848             NaN NaN  NaN  NaN
+N0       NaN    NaN    NaN    NaN           NaN    NaN    NaN    NaN             NaN NaN  NaN  NaN
+N1       NaN    NaN    NaN    NaN           NaN    NaN    NaN    NaN             NaN NaN  NaN  NaN
+PHASE  0.256  0.321  0.315  0.320         0.625  0.780  0.800  0.827             NaN NaN  NaN  NaN
+
+## D1 VAL FQT kinds point AP
+arm        BASE    MOR   NONE   STFT
+sub                                 
+BURSTAMP  0.755  0.401  0.429  0.298
+FDOWN     0.274  0.265  0.181  0.328
+FUP       0.660  0.815  0.834  0.955
+PHASE     0.096  0.168  0.144  0.179
+
+## D1 VAL WS weak local AP per seed
+arm   seed
+BASE  -1      0.256
+MOR    0      0.144
+       1      0.148
+       2      0.092
+NONE   0      0.120
+       1      0.111
+       2      0.105
+STFT   0      0.150
+       1      0.178
+       2      0.112
+
+## D2 geometry by set
+                rel  cm_frac    cos    rho    jac
+set    arm                                       
+E1     MOR    2.284    0.861  0.870  0.911  0.749
+       NONE   9.207    0.923  0.772  0.913  0.810
+       STFT   0.704    0.734  0.937  0.929  0.752
+E2     MOR    3.942    0.920  0.846  0.893  0.708
+       NONE  14.419    0.938  0.759  0.909  0.763
+       STFT   1.113    0.853  0.918  0.908  0.697
+VAL_EV MOR    3.885    0.913  0.843  0.902  0.738
+       NONE  13.091    0.940  0.758  0.912  0.784
+       STFT   1.137    0.824  0.917  0.900  0.725
+VAL_N  MOR    4.621    0.929  0.832  0.868  0.741
+       NONE  14.644    0.945  0.753  0.885  0.777
+       STFT   1.425    0.864  0.906  0.860  0.720
+
+## D2 geometry by generator (VAL_N, E1)
+                        rel  cm_frac    rho    jac
+set   sub      arm                                
+E1    AR2      MOR    2.301    0.869  0.916  0.741
+               NONE   9.421    0.927  0.915  0.798
+               STFT   0.697    0.742  0.929  0.741
+      RWS      MOR    1.967    0.851  0.896  0.753
+               NONE   8.040    0.921  0.899  0.808
+               STFT   0.613    0.711  0.923  0.760
+      SEAS     MOR    2.585    0.863  0.923  0.753
+               NONE  10.161    0.922  0.926  0.823
+               STFT   0.801    0.750  0.935  0.754
+VAL_N AR1N     MOR    7.522    0.945  0.860  0.685
+               NONE  19.556    0.953  0.872  0.744
+               STFT   2.225    0.901  0.809  0.645
+      MULTISIN MOR    3.936    0.927  0.896  0.781
+               NONE  14.030    0.942  0.904  0.817
+               STFT   1.290    0.863  0.900  0.770
+      PWLIN    MOR    3.545    0.923  0.836  0.747
+               NONE  12.799    0.944  0.861  0.778
+               STFT   1.159    0.858  0.864  0.727
+      SAW      MOR    3.787    0.924  0.873  0.742
+               NONE  12.702    0.941  0.898  0.764
+               STFT   1.117    0.840  0.858  0.729
+
+## D3 E1-WS mean token-distance change (adapted-base) by distance from weak centre
+b                   (0, 16]  (16, 40]  (40, 80]  (80, 120]  (120, 160]  (160, 240]  (240, 2000]
+arm  view_has_weak                                                                             
+MOR  0                  NaN   -0.0322   -0.0435    -0.0320     -0.0434     -0.0359      -0.0300
+     1              -0.0492   -0.0420   -0.0477    -0.0355     -0.0421     -0.0431          NaN
+NONE 0                  NaN   -0.0390   -0.0521    -0.0394     -0.0517     -0.0436      -0.0362
+     1              -0.0590   -0.0509   -0.0570    -0.0440     -0.0509     -0.0519          NaN
+STFT 0                  NaN   -0.0242   -0.0325    -0.0231     -0.0318     -0.0258      -0.0221
+     1              -0.0358   -0.0296   -0.0350    -0.0249     -0.0308     -0.0321          NaN
+
+## D4 per-event loss / gradient (train events)
+                               L  loss_share  grad_norm  mean_pair_near  mean_pair_far
+arm  state family cls                                                                 
+MOR  init  FQT    weak    69.434       1.000      0.161           0.469          0.486
+           STRONG strong  65.250       1.000      0.009           0.056          0.015
+           WEAK   weak    25.455       1.000      0.067           0.149          0.160
+           WS     strong  65.333       0.334      0.007           0.054          0.021
+                  weak    29.583       0.666      0.019           0.180          0.121
+     s0    FQT    weak    69.434       1.000      1.329           0.277          0.248
+           STRONG strong  65.250       1.000      0.155           0.037          0.007
+           WEAK   weak    25.455       1.000      0.596           0.060          0.070
+           WS     strong  65.333       0.318      0.124           0.047          0.009
+                  weak    29.583       0.682      0.257           0.213          0.124
+NONE init  FQT    weak    69.434       1.000      0.084           0.469          0.486
+           STRONG strong  65.250       1.000      0.006           0.056          0.015
+           WEAK   weak    25.455       1.000      0.037           0.149          0.160
+           WS     strong  65.333       0.334      0.005           0.054          0.021
+                  weak    29.583       0.666      0.011           0.180          0.121
+     s0    FQT    weak    69.434       1.000      1.295           0.242          0.226
+           STRONG strong  65.250       1.000      0.165           0.034          0.006
+           WEAK   weak    25.455       1.000      0.580           0.064          0.052
+           WS     strong  65.333       0.307      0.140           0.043          0.008
+                  weak    29.583       0.693      0.269           0.198          0.120
+
+## D4 share of summed per-event gradient norm at init
+arm   family
+MOR   FQT       0.702
+      STRONG    0.012
+      WEAK      0.182
+      WS        0.104
+NONE  FQT       0.679
+      STRONG    0.016
+      WEAK      0.185
+      WS        0.121
