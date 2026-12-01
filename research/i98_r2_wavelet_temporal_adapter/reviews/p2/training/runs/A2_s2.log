@@ -1,0 +1,32 @@
+/home/p76141495/i98_adapter/pilot/code/train.py:60: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  tok[j] = torch.from_numpy(np.asarray(coarse[r0:r1])).to(dev)
+val step0 0.6559591033710248 {'STRONG': 0.901216324039019, 'WS': 0.6826646108354557, 'FQT': 0.4281422640841202, 'WEAK': 0.6118132145255046}
+/home/p76141495/i98_adapter/p2/code/p2_train.py:95: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  tot["rank"] += float(lr_); tot["delta"] += float(ld_)
+{'step': 1, 'rank': 0.25461876791839755, 'tail': 2.1781708324830023, 'delta': 0.0, 'geo': 0.0}
+{'step': 11, 'rank': 0.12267816371351865, 'tail': 0.2227956857770588, 'delta': 0.5419150106608868, 'geo': 0.0}
+{'step': 21, 'rank': 0.10644566930113619, 'tail': 4.678273193873737, 'delta': 23.43018627166748, 'geo': 0.0}
+{'step': 31, 'rank': 0.3581142472818455, 'tail': 6.542032741961974, 'delta': 28.34068763256073, 'geo': 0.0}
+{'step': 41, 'rank': 0.29541894645436595, 'tail': 0.16956561678989254, 'delta': 8.199948877096176, 'geo': 0.0}
+{'step': 50, 'rank': 0.3444588921490769, 'tail': 0.43543833570058743, 'delta': 13.328873932361603, 'geo': 0.0, 'val': 0.6601560912377454, 'val_fam': {'STRONG': 0.8315248225504505, 'WS': 0.6302575104174879, 'FQT': 0.43283414001199244, 'WEAK': 0.7460078919710513}}
+{'step': 51, 'rank': 0.1855490434706888, 'tail': 0.08188962671986605, 'delta': 19.67865264415741, 'geo': 0.0}
+{'step': 61, 'rank': 0.08537115780483237, 'tail': 0.2001124548653907, 'delta': 31.409263134002686, 'geo': 0.0}
+{'step': 71, 'rank': 0.05072427400428585, 'tail': 1.6683681773112138, 'delta': 13.93105959892273, 'geo': 0.0}
+{'step': 81, 'rank': 0.2445816977112925, 'tail': 0.018840280446225408, 'delta': 9.329183995723724, 'geo': 0.0}
+{'step': 91, 'rank': 0.13355228030900587, 'tail': 0.0, 'delta': 3.879227429628372, 'geo': 0.0}
+{'step': 100, 'rank': 0.11127475749979242, 'tail': 2.709075194129759e-05, 'delta': 6.623350769281387, 'geo': 0.0, 'val': 0.6242669064053714, 'val_fam': {'STRONG': 0.8318602008470228, 'WS': 0.5552542659570784, 'FQT': 0.4233454969677868, 'WEAK': 0.6866076618495977}}
+{'step': 101, 'rank': 0.2749013950586033, 'tail': 0.392037816679073, 'delta': 4.706658959388733, 'geo': 0.0}
+{'step': 111, 'rank': 0.008072846566260545, 'tail': 0.4058898810090916, 'delta': 7.161572098731995, 'geo': 0.0}
+{'step': 121, 'rank': 0.09338066799405156, 'tail': 0.14827817249600608, 'delta': 5.3088109493255615, 'geo': 0.0}
+{'step': 131, 'rank': 0.15764399606011562, 'tail': 0.2636218939014527, 'delta': 7.910817503929138, 'geo': 0.0}
+{'step': 141, 'rank': 0.22721669132789082, 'tail': 0.04231561246396035, 'delta': 11.43588137626648, 'geo': 0.0}
+{'step': 150, 'rank': 0.25143518561708605, 'tail': 0.2803389151532768, 'delta': 9.19791865348816, 'geo': 0.0, 'val': 0.6307243491040047, 'val_fam': {'STRONG': 0.8392104741011884, 'WS': 0.5350440634983523, 'FQT': 0.43920048166327574, 'WEAK': 0.7094423771532017}}
+{'step': 151, 'rank': 0.3647691755691752, 'tail': 0.0, 'delta': 8.094470143318176, 'geo': 0.0}
+{'step': 161, 'rank': 0.047703723184453886, 'tail': 0.9022678035735424, 'delta': 3.5808553844690323, 'geo': 0.0}
+{'step': 171, 'rank': 0.14966880879344457, 'tail': 0.002781948204985812, 'delta': 6.219748437404633, 'geo': 0.0}
+{'step': 181, 'rank': 0.01595567096818499, 'tail': 0.2074048419479348, 'delta': 11.53389710187912, 'geo': 0.0}
+{'step': 191, 'rank': 0.06888319658777063, 'tail': 0.09060673408920164, 'delta': 8.957823932170868, 'geo': 0.0}
+{'step': 200, 'rank': 0.22943472923105887, 'tail': 0.0, 'delta': 6.894241660833359, 'geo': 0.0, 'val': 0.6473316992793268, 'val_fam': {'STRONG': 0.8692972432495393, 'WS': 0.5347790812546599, 'FQT': 0.44691120833705306, 'WEAK': 0.7383392642760548}}
+early stop 200
+DONE {'arm': 'A2', 'objective': 'EB', 'gp': False, 'guide': None, 'seed': 2, 'params': 255233, 'flops_per_series_fwd': 2399846400, 'steps_run': 200, 'best_step': 50, 'best_val': 0.6601560912377454, 'val_step0': 0.6559591033710248, 'val_step0_fam': {'STRONG': 0.901216324039019, 'WS': 0.6826646108354557, 'FQT': 0.4281422640841202, 'WEAK': 0.6118132145255046}, 'gpu_busy_seconds': 39.81928253173828, 'smoke': 0, 'cfg': {'hid': 128, 'lr': 0.001, 'wd': 0.01, 'lr_min_frac': 0.1, 'max_steps': 600, 'batch_events': 4, 'batch_normals': 4, 'eval_every': 50, 'patience': 3, 'kappa': 4.0, 'w_tail': 0.2, 'w_delta': 0.05, 'wall_cap_s': 480.0, 'w_geo': 1.0, 'local_r': 240, 'val': 'VAL_BAL'}, 'checkpoint_sha256': '4b0571f9d98bb7bbeb10114045d57614468a4e6d9f1f4800ea37c6130946c259', 'torch': '2.13.0+cu130', 'device': 'NVIDIA GB10'}
