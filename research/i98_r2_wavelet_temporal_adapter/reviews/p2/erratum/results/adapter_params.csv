@@ -1,0 +1,4 @@
+arm,din,use_tok,zero_init_D,params_analytic,ledger_arm,ledger_params,ledger_flops_per_series_fwd
+AD-MOR/AD-STFT/AD-NONE,64,True,True,255233,MOR,255233,2399846400
+AD-RAWD,32,True,True,251073,RAWD,251073,2361139200
+AD-NUMONLY,64,False,False,140545,NUMONLY,140545,1316044800

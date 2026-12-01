@@ -98,3 +98,13 @@ WS VUS 差 CI [−.0832,−.0455]、strong coverage 差 CI [−.0019,+.0649]。N
 - 原 DEV／REAL 和情境反證均 **0 encode**。新頻率參照只編碼 **1,260 張**（60×21）、0 training；原 global LMP/P 共享 token，沒有 tile。新 cache 位於 `kuo:~/i98_r2/out/frequency_clip/tokens/`，float32、60 組約 1.016 GB；[plan、ledger、版本、渲染／token／score hash](results/frequency_clip/)。建 cache＋雙讀出含 I/O 約 **76.6 秒**、CUDA peak allocated/reserved **1.08/1.24 GB**、程序 RSS peak **3.24 GB**；歷史 encoder instrumentation 非同步，不把 enqueue 時間當 encode wall time。
 - 首輪 12 workers 的 DEV／REAL 數值分數、融合與讀檔寫檔牆鐘約 **5.2／11.7 秒**，單 worker RSS peak 約 **130／117 MiB**；未把每 worker RSS 當整機總量、不含統計重放。檔案和覆核重放版本列在各 `results/*/manifest.json`。
 - CONFIRM 沒有產生；YAHOO/NAB 與 DEV 皆已曝光，頻率夾具也已在本輪公開。較合理的優先方向是**先驗證固定獨立多尺度分支的 scoped 實用增量**：預先鎖定本輪 ordinary/FIR/Haar 與 diff 對照，再選一個非 Yahoo、有可信頻率／長事件註釋的未曝光來源，以長事件與 alarm episodes 量代價。未有這種證據前，不訓練更大的 adapter。
+
+## 9. 後續追加（append-only；上方原文不改）
+
+- [獨立重判 1](reviews/R2_INDEPENDENT_REJUDGE_1.md)、[P0 勘誤 1](reviews/R2_REVIEW_ERRATUM_1.md)、[P1 有限 adapter pilot](reviews/adapter_pilot/ADAPTER_PILOT_RESULTS.md)。
+- **P1 勘誤（P2 期間追加）**：[P1_ERRATUM_P2](reviews/p2/erratum/P1_ERRATUM_P2.md)。guide 由 OWN canvas 序列計算，對 min-max 仿射不變（與 raw-x guide 只差去趨勢線與窗邊 padding，視野與 CLIP 相同），所以不是獨立 raw 分支，也不是尺度被壓縮的 guide。`AD-NUMONLY` 是含每序列常數 CLIP 中位 token 錨點的 guide-only 解碼器（0.14M 參數、隨機初始化），不是容量匹配的純數值對照。BURST 的 guide 增量（C3）對 bootstrap 次數與 RNG、訓練 seed、個別 base 都敏感（精確 sign-flip p=0.105），不穩健。名目 1% 門檻在 E1 的實測 FAR 偏離名目值；matched-FAR 只作 oracle 診斷。
+- **P2（自審＋改良＋新 held-out 確認）**：[P2_PROTOCOL](reviews/p2/P2_PROTOCOL.md)、[P2_RESULTS](reviews/p2/P2_RESULTS.md)、[文獻重查](reviews/p2/LITERATURE_P2.md)。
+  - P1 負遷移的主因：殘差 71%–95% 是 view 共模偏移，加上 FQT 長事件主導梯度。
+  - 改用事件平衡目標＋共模移除／距離保持（A4）後，H1-WS（新 seed）的 weak local AP 相對 P1 +0.172 [+0.123, +0.213]，但相對原 ViT4TS 仍 −0.095 [−0.171, −0.006]：負遷移沒有完全修正。
+  - H2-FREQ 上 VUS +0.142 [+0.085, +0.204]，且超過 `RK(LMP+NUM)`、`RK(LMP+GO_STFT)`。這是 synthetic-supervised 的 CLIP-only 增量，不是 guide 帶來的。
+  - 時頻 guide 在 P2 下沒有增量（Morlet − 無 guide 在 H1-WS／FREQ／PHASE 皆為負），BURST 以 STFT 簡單融合最強。停止時頻 guide adapter 路線。
