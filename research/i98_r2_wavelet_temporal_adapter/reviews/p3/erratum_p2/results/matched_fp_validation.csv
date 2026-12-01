@@ -1,0 +1,7 @@
+metric,n_rows,max_abs_diff,n_rows_mine_nominal
+tau@0.01,1134,0.0,1134
+far_point@0.01,1134,0.0,1134
+recall_weak@0.01,1134,0.0,1134
+cover_weak@0.01,1134,0.0,1134
+cover_strong@0.01,648,0.0,1134
+fa_ep_per_1k@0.01,1134,0.0,1134
