@@ -1,0 +1,216 @@
+{
+ "encode": {
+  "images": 3990,
+  "budget_images": 4000,
+  "encode_gpu_seconds": 20.567666053771973,
+  "process_wall_seconds": 69.94385194778442
+ },
+ "smoke_run": {
+  "steps": 40,
+  "gpu_busy_seconds": 8.425956010818481
+ },
+ "training": [
+  {
+   "arm": "MOR",
+   "seed": 0,
+   "params": 255233,
+   "flops_per_series_fwd": 2399846400,
+   "steps_run": 400,
+   "best_step": 250,
+   "val_ap_step0": 0.5000934981331273,
+   "best_val_ap": 0.520048220719085,
+   "gpu_busy_seconds": 78.93174028396606,
+   "checkpoint_sha256": "833e7cc1d015607baf91d0ae25d56747c57b0d4f999193d2f232d77696d4bc98"
+  },
+  {
+   "arm": "MOR",
+   "seed": 1,
+   "params": 255233,
+   "flops_per_series_fwd": 2399846400,
+   "steps_run": 500,
+   "best_step": 350,
+   "val_ap_step0": 0.5000934981331273,
+   "best_val_ap": 0.5186125762558584,
+   "gpu_busy_seconds": 99.931391954422,
+   "checkpoint_sha256": "2f61b016ef16232531b2d4d76f1a3e1c7dac0e211d62934a950ca01ce7ad1f8d"
+  },
+  {
+   "arm": "MOR",
+   "seed": 2,
+   "params": 255233,
+   "flops_per_series_fwd": 2399846400,
+   "steps_run": 300,
+   "best_step": 150,
+   "val_ap_step0": 0.5000934981331273,
+   "best_val_ap": 0.5061947681258838,
+   "gpu_busy_seconds": 59.60698866844177,
+   "checkpoint_sha256": "645492d149a2226a4ddc84f15c889956b2bb190afab9a31ca9d5904471ef56bf"
+  },
+  {
+   "arm": "NONE",
+   "seed": 0,
+   "params": 255233,
+   "flops_per_series_fwd": 2399846400,
+   "steps_run": 550,
+   "best_step": 400,
+   "val_ap_step0": 0.5000934981331273,
+   "best_val_ap": 0.5609683956496628,
+   "gpu_busy_seconds": 108.80618715286255,
+   "checkpoint_sha256": "a8366af29ce699d000e6918c4658e8025a15f53f4ffc5d83dcc6084367af48b1"
+  },
+  {
+   "arm": "NONE",
+   "seed": 1,
+   "params": 255233,
+   "flops_per_series_fwd": 2399846400,
+   "steps_run": 200,
+   "best_step": 50,
+   "val_ap_step0": 0.5000934981331273,
+   "best_val_ap": 0.5115594775248542,
+   "gpu_busy_seconds": 40.0397367477417,
+   "checkpoint_sha256": "f20f082b74d5d24862384113cd10ab733adff4395f2151f639267f5f68185abb"
+  },
+  {
+   "arm": "NONE",
+   "seed": 2,
+   "params": 255233,
+   "flops_per_series_fwd": 2399846400,
+   "steps_run": 300,
+   "best_step": 150,
+   "val_ap_step0": 0.5000934981331273,
+   "best_val_ap": 0.5290648287980273,
+   "gpu_busy_seconds": 59.732404947280884,
+   "checkpoint_sha256": "6ecde33f517c87a0f9deae69d1fb81fa5b8847f84eeb084f303ef83afcebb88b"
+  },
+  {
+   "arm": "NUMONLY",
+   "seed": 0,
+   "params": 140545,
+   "flops_per_series_fwd": 1316044800,
+   "steps_run": 350,
+   "best_step": 200,
+   "val_ap_step0": 0.16311040855833334,
+   "best_val_ap": 0.3952041295104288,
+   "gpu_busy_seconds": 73.16490840911865,
+   "checkpoint_sha256": "491c2cd37c7b67e396e38b93bd94ce2b5a5fe2488f596a545a7f5804906a6ba7"
+  },
+  {
+   "arm": "NUMONLY",
+   "seed": 1,
+   "params": 140545,
+   "flops_per_series_fwd": 1316044800,
+   "steps_run": 300,
+   "best_step": 150,
+   "val_ap_step0": 0.1864514109710405,
+   "best_val_ap": 0.34084385673332857,
+   "gpu_busy_seconds": 62.08103394508362,
+   "checkpoint_sha256": "ff0e2a6d22a607010a1a9ee8c03a9d8b1778a3f8e1b437aade602c8852ebbc1d"
+  },
+  {
+   "arm": "NUMONLY",
+   "seed": 2,
+   "params": 140545,
+   "flops_per_series_fwd": 1316044800,
+   "steps_run": 250,
+   "best_step": 100,
+   "val_ap_step0": 0.1370743289080418,
+   "best_val_ap": 0.34294086352335623,
+   "gpu_busy_seconds": 52.03503656387329,
+   "checkpoint_sha256": "e4e45cb6148e8d56e375852d44cb5d1aaa9ef2c42cc46e130d00c64a587348e3"
+  },
+  {
+   "arm": "RAWD",
+   "seed": 0,
+   "params": 251073,
+   "flops_per_series_fwd": 2361139200,
+   "steps_run": 200,
+   "best_step": 50,
+   "val_ap_step0": 0.5000934981331273,
+   "best_val_ap": 0.5362222730565037,
+   "gpu_busy_seconds": 39.416266202926636,
+   "checkpoint_sha256": "b2585750471d34b450a91c550531af707ee5e5331b9c27a47bf0e1bef016f313"
+  },
+  {
+   "arm": "RAWD",
+   "seed": 1,
+   "params": 251073,
+   "flops_per_series_fwd": 2361139200,
+   "steps_run": 350,
+   "best_step": 200,
+   "val_ap_step0": 0.5000934981331273,
+   "best_val_ap": 0.5407575715528355,
+   "gpu_busy_seconds": 68.3577651977539,
+   "checkpoint_sha256": "f720e4af87ef02e98aab49aacd2f5141924247e420741f8d5548057581a94692"
+  },
+  {
+   "arm": "RAWD",
+   "seed": 2,
+   "params": 251073,
+   "flops_per_series_fwd": 2361139200,
+   "steps_run": 300,
+   "best_step": 150,
+   "val_ap_step0": 0.5000934981331273,
+   "best_val_ap": 0.5202316471232409,
+   "gpu_busy_seconds": 60.084513425827026,
+   "checkpoint_sha256": "92e07ec220a6487f463e126bafa795cbadb6eb8958735ca80ee47c733ca32ab0"
+  },
+  {
+   "arm": "STFT",
+   "seed": 0,
+   "params": 255233,
+   "flops_per_series_fwd": 2399846400,
+   "steps_run": 600,
+   "best_step": 550,
+   "val_ap_step0": 0.5000934981331273,
+   "best_val_ap": 0.5719628561351073,
+   "gpu_busy_seconds": 119.92411708831787,
+   "checkpoint_sha256": "a161a562c15a8b5910f99a6530c0ddaa7bc03d49e03f6ce9ae55c48146d88323"
+  },
+  {
+   "arm": "STFT",
+   "seed": 1,
+   "params": 255233,
+   "flops_per_series_fwd": 2399846400,
+   "steps_run": 600,
+   "best_step": 600,
+   "val_ap_step0": 0.5000934981331273,
+   "best_val_ap": 0.5571311330827321,
+   "gpu_busy_seconds": 116.78269600868225,
+   "checkpoint_sha256": "c708c93276bedf2a45ba25f2b36df4f94a1a01d49595fa51daea1121837c234f"
+  },
+  {
+   "arm": "STFT",
+   "seed": 2,
+   "params": 255233,
+   "flops_per_series_fwd": 2399846400,
+   "steps_run": 500,
+   "best_step": 350,
+   "val_ap_step0": 0.5000934981331273,
+   "best_val_ap": 0.5535555948129602,
+   "gpu_busy_seconds": 99.16006183624268,
+   "checkpoint_sha256": "a9de061e1c33cf72cea8c8ab9928c0489253d561474eacfd2ae8a56e8c9219ad"
+  }
+ ],
+ "training_gpu_seconds_total": 1138.054848432541,
+ "rawd_first_attempt": "3 runs crashed at the first forward pass (guide dim 32 vs Adapter din=64 hard-coded); no optimisation step ran; fixed in train.py/score_pilot.py (din = guide dim) and rerun; crash logs kept as RAWD_s*.crash_din64.log",
+ "scoring": {
+  "n_series": 204,
+  "n_models": 21,
+  "lmp_cpu_seconds": 1274.1451208591461,
+  "lmp_calls": 4284,
+  "wall_seconds": 1333.244965314865,
+  "parity_max_abs_p": 0.0,
+  "parity_max_abs_lmp": 0.0,
+  "parity_n": 17,
+  "shift": 120,
+  "torch": "2.13.0+cu130"
+ },
+ "latency": {
+  "adapter_forward_ms_per_series_21_views_gpu": 0.7448,
+  "p_readout_ms_per_series_gpu": 5.648,
+  "lmp_readout_cpu_seconds_per_series": 0.2974,
+  "note": "adapter fwd on random tokens, 50 repeats, cuda-synchronised; LMP readout = score_ledger lmp_cpu_seconds/lmp_calls"
+ },
+ "gpu_device_hours_conservative": 0.7082415615850025,
+ "gpu_device_hours_budget": 4.0
+}

@@ -1,0 +1,40 @@
+{
+  "dev": {
+    "rows": 9540,
+    "max_abs": {
+      "ap_all": 0.0,
+      "vus_pr_all": 0.0,
+      "ap_weak_local": 0.0,
+      "recall_weak@0.01": 0.0,
+      "cover_strong@0.01": 0.0,
+      "far_point@0.01": 0.0
+    }
+  },
+  "real": {
+    "rows": 1458,
+    "max_abs": {
+      "ap_all": 0.0,
+      "vus_pr_all": 0.0
+    },
+    "p0_corrected_csv": {
+      "rows": 6,
+      "max_abs": {
+        "ap_all": 4.791914920421192e-10,
+        "vus_pr_all": 4.613774917672231e-10
+      }
+    },
+    "p1_original_id_slice_csv": {
+      "rows": 6,
+      "max_abs": {
+        "ap_le4": null,
+        "ap_5to64": null,
+        "ap_gt64": 4.986057122735588e-10
+      }
+    }
+  },
+  "frequency": {
+    "numeric_array_pairs": 360,
+    "vision_array_pairs": 120,
+    "encoded_images": 1260
+  }
+}

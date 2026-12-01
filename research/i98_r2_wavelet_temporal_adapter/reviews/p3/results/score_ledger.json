@@ -1,0 +1,44 @@
+{
+ "n_series": 180,
+ "jobs": {
+  "BASE": [
+   null,
+   0.0
+  ],
+  "C1": [
+   "R4",
+   0.75
+  ],
+  "C2": [
+   "A4",
+   0.75
+  ],
+  "R4F": [
+   "R4",
+   1.0
+  ],
+  "A4F": [
+   "A4",
+   1.0
+  ]
+ },
+ "wall_seconds": 656.6484649181366,
+ "base_lmp_parity_vs_build": 0.0,
+ "files": {
+  "A4F_s0.npz": "7a5876e2e41227bedc0722b523121e29be1af2148e94e3bfea4bd636017db467",
+  "A4F_s1.npz": "45f07448903c5a75c211402643c2b96117c101081cc0ac76fc470f9a8d95ab5c",
+  "A4F_s2.npz": "9bf875f683072c35a54359840ddcec0d0abb4684e4b46f5357eb14a87f4c57a9",
+  "BASE_s0.npz": "553792b24bf7e30582fb6fbadc635e402fbdf359b3151e3b2be028e3c471047e",
+  "C1_s0.npz": "aecacad92119523740b7a097a3c3e6edde5aad9d1f6c4bfa7f8f34e38e880a27",
+  "C1_s1.npz": "70f33119f5a89287a70cccdd54bda38d77d51f6509af27c50a2cc97252df0893",
+  "C1_s2.npz": "0189faba7e35eb602df24b74d933b1c1d4594fbc182301d204034fe46cd08147",
+  "C2_s0.npz": "08f8444b8dbd0fad8c6664ac3430a9733338950b33579d363a82eac446ec7e4a",
+  "C2_s1.npz": "f05f9ba794670c470439c461ea79dad443e37a2fad65fba570ed00eec1ed0b19",
+  "C2_s2.npz": "3cc65afc3d51be3f10ce9711065f5e0dc6fc3db5c147e69b7313a886b0456448",
+  "R4F_s0.npz": "e7be5e2474efd1cc4da87fca87d8ca07fe208fea2b0889ea5432c3a538bcc7cd",
+  "R4F_s1.npz": "bfc304969398be75dccd9171941d36fb6ad2849953a7f5dbc0dd1ff06fb69dff",
+  "R4F_s2.npz": "7ac15fd78e3027540d8ef1c68bc49524b4e9f1b92873739956c1b29d62abbe9e",
+  "baselines.npz": "39a37bf72046d9b0c6cb73736fb520168fb8719ada6ac8d95f7e3fffe54632cd"
+ },
+ "labels_sha256": "8836757f282378a8ce90eb8f5f2865bcb49d1df3cd112b5a6cc6f2f0ce432e93"
+}

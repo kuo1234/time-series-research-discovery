@@ -1,0 +1,33 @@
+/home/p76141495/i98_adapter/pilot/code/train.py:60: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  tok[j] = torch.from_numpy(np.asarray(coarse[r0:r1])).to(dev)
+Traceback (most recent call last):
+  File "/home/p76141495/i98_adapter/pilot/code/train.py", line 187, in <module>
+    main()
+  File "/home/p76141495/i98_adapter/pilot/code/train.py", line 130, in main
+    val_ap0 = val_ap(model, va_e, kind, a.arm, dev)          # reference only (== BASE_P on val for the zero-init arms); not a selection candidate
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/p76141495/.local/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/p76141495/i98_adapter/pilot/code/train.py", line 98, in val_ap
+    xp, _ = run_series(model, ev_bank, i, kind, arm, dev, False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/p76141495/i98_adapter/pilot/code/train.py", line 89, in run_series
+    delta = model.delta(x, g)
+            ^^^^^^^^^^^^^^^^^
+  File "/home/p76141495/i98_adapter/pilot/code/adapter.py", line 46, in delta
+    h = self.B(self.ln(g))
+               ^^^^^^^^^^
+  File "/home/p76141495/.local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/p76141495/.local/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/p76141495/.local/lib/python3.12/site-packages/torch/nn/modules/normalization.py", line 228, in forward
+    return F.layer_norm(
+           ^^^^^^^^^^^^^
+  File "/home/p76141495/.local/lib/python3.12/site-packages/torch/nn/functional.py", line 2987, in layer_norm
+    return torch.layer_norm(
+           ^^^^^^^^^^^^^^^^^
+RuntimeError: Given normalized_shape=[64], expected input with shape [*, 64], but got input of size[21, 225, 32]

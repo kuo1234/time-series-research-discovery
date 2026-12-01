@@ -1,0 +1,22 @@
+{
+  "series_conditions": {
+    "DEV": 1590,
+    "REAL": 245,
+    "FREQUENCY": 60
+  },
+  "affected_in_scored_raw_arms": [],
+  "artificial_impulse_probe_mad_columns_under_floor": {
+    "raw": [],
+    "detrend": [
+      1,
+      4
+    ],
+    "OWN": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}

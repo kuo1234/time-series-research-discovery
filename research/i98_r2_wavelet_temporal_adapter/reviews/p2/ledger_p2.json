@@ -1,0 +1,18 @@
+{
+ "conservative_gpu_device_hours": 1.4111192825105454,
+ "budget_hours": 4,
+ "new_images_encoded": 3528,
+ "encode_budget": 4000,
+ "encode_gpu_seconds": 18.11426544189453,
+ "lmp_cpu_seconds": 2976.7119274139404,
+ "lmp_calls": 10044,
+ "metrics_wall_s": 69,
+ "components_seconds": {
+  "diag_wall_s": 80.0,
+  "smoke_gpu_s": 5.814117670059204,
+  "train_gpu_busy_s": 1814.2197940349579,
+  "heldout_process_wall_s": 103.98905539512634,
+  "scoring_wall_s": 3076.0064499378204
+ },
+ "note": "conservative: diagnostics wall, smoke, all training busy time, the whole held-out build process wall (incl. CPU LMP) and the whole scoring wall (mostly CPU LMP readout) are all counted as GPU time; device NVIDIA GB10 (single)"
+}

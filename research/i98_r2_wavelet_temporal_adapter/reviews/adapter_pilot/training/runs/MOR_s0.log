@@ -1,0 +1,56 @@
+/home/p76141495/i98_adapter/pilot/code/train.py:60: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  tok[j] = torch.from_numpy(np.asarray(coarse[r0:r1])).to(dev)
+val_ap step0 0.5000934981331273
+/home/p76141495/i98_adapter/pilot/code/train.py:144: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  tot["rank"] += float(lr_); tot["delta"] += float(ld_)
+{'step': 1, 'rank': 0.6236337224700987, 'tail': 2.2311455821424118, 'delta': 0.0}
+{'step': 11, 'rank': 0.2656152485427891, 'tail': 0.1129060613678265, 'delta': 1.2399428486824036}
+{'step': 21, 'rank': 0.4493185429232939, 'tail': 0.32248115730315213, 'delta': 37.82773017883301}
+{'step': 31, 'rank': 0.38102129109057714, 'tail': 0.48935208939660063, 'delta': 25.372661113739014}
+{'step': 41, 'rank': 0.062280753967633495, 'tail': 0.6789432767448081, 'delta': 16.149906277656555}
+{'step': 50, 'rank': 0.03699124849017123, 'tail': 0.0, 'delta': 13.770330905914307, 'val_ap': 0.44303101326592864}
+{'step': 51, 'rank': 0.1799501807589987, 'tail': 0.022058688809433305, 'delta': 17.622044920921326}
+{'step': 61, 'rank': 0.23258093219805864, 'tail': 0.006832786198715489, 'delta': 8.55515056848526}
+{'step': 71, 'rank': 0.07915524712087224, 'tail': 0.17089055399855216, 'delta': 9.923453688621521}
+{'step': 81, 'rank': 0.2245751162367086, 'tail': 0.03638052168871631, 'delta': 6.967998564243317}
+{'step': 91, 'rank': 0.028131542333758457, 'tail': 0.44441330739327356, 'delta': 2.479486584663391}
+{'step': 100, 'rank': 0.18557530975978856, 'tail': 0.0, 'delta': 4.852652668952942, 'val_ap': 0.48169783385899}
+{'step': 101, 'rank': 0.16164676882860818, 'tail': 0.0, 'delta': 4.65270322561264}
+{'step': 111, 'rank': 0.10209181538006809, 'tail': 0.434100450666155, 'delta': 6.353983372449875}
+{'step': 121, 'rank': 0.3079443426913306, 'tail': 0.21328275490893261, 'delta': 15.562426567077637}
+{'step': 131, 'rank': 0.17916935546810867, 'tail': 0.0, 'delta': 5.169162690639496}
+{'step': 141, 'rank': 0.03260968195464544, 'tail': 0.2326455466518572, 'delta': 3.2566447257995605}
+{'step': 150, 'rank': 0.03368371563412285, 'tail': 1.3892118470938757, 'delta': 3.5066313445568085, 'val_ap': 0.4686952798426659}
+{'step': 151, 'rank': 0.06783792302358845, 'tail': 0.37153878891087566, 'delta': 3.8140532970428467}
+{'step': 161, 'rank': 0.04346802616906133, 'tail': 0.0, 'delta': 6.963927805423737}
+{'step': 171, 'rank': 0.4196244462530413, 'tail': 0.0, 'delta': 8.216340005397797}
+{'step': 181, 'rank': 0.5342052077308623, 'tail': 0.0012433486114509459, 'delta': 2.513479009270668}
+{'step': 191, 'rank': 0.06438124372111576, 'tail': 0.08568420865842469, 'delta': 2.486352227628231}
+{'step': 200, 'rank': 0.26636646820452703, 'tail': 0.030053046450677735, 'delta': 4.280328124761581, 'val_ap': 0.49427862966583236}
+{'step': 201, 'rank': 0.030965638587864025, 'tail': 0.0, 'delta': 3.0411388874053955}
+{'step': 211, 'rank': 0.11764239452454146, 'tail': 0.0009497566846840957, 'delta': 2.9087557196617126}
+{'step': 221, 'rank': 0.10248864376273999, 'tail': 0.0007374356501551094, 'delta': 2.0581369400024414}
+{'step': 231, 'rank': 0.03931876784373201, 'tail': 0.00043172567220533967, 'delta': 2.040639564394951}
+{'step': 241, 'rank': 0.08716894565152974, 'tail': 0.0, 'delta': 2.802879072725773}
+{'step': 250, 'rank': 0.3165242663687504, 'tail': 0.009281656645854966, 'delta': 3.5338155925273895, 'val_ap': 0.520048220719085}
+{'step': 251, 'rank': 0.12486659404359361, 'tail': 0.22227587906608356, 'delta': 3.4442264437675476}
+{'step': 261, 'rank': 0.30898172477740565, 'tail': 0.024852746044094008, 'delta': 3.450707122683525}
+{'step': 271, 'rank': 0.1275212364105181, 'tail': 0.006207573718203141, 'delta': 1.8144377544522285}
+{'step': 281, 'rank': 0.11232887769080974, 'tail': 0.0, 'delta': 2.778966508805752}
+{'step': 291, 'rank': 0.1966013503758943, 'tail': 2.0266810551080734e-05, 'delta': 5.703164160251617}
+{'step': 300, 'rank': 0.19667466926214364, 'tail': 0.658829878187723, 'delta': 7.17049765586853, 'val_ap': 0.5124971810076074}
+{'step': 301, 'rank': 0.1689417347704775, 'tail': 0.1971107172701571, 'delta': 6.442348331212997}
+{'step': 311, 'rank': 0.1342351841782314, 'tail': 0.0326686750185882, 'delta': 12.397179067134857}
+{'step': 321, 'rank': 0.12107679515317916, 'tail': 0.0, 'delta': 5.166959136724472}
+{'step': 331, 'rank': 0.11000966498580715, 'tail': 0.0, 'delta': 2.5713866353034973}
+{'step': 341, 'rank': 0.053977532106417855, 'tail': 0.0015264972540156652, 'delta': 2.143616959452629}
+{'step': 350, 'rank': 0.1784857095568644, 'tail': 0.009770468553576606, 'delta': 2.113143876194954, 'val_ap': 0.5081164147684742}
+{'step': 351, 'rank': 0.01388252527443271, 'tail': 0.0, 'delta': 2.1252770125865936}
+{'step': 361, 'rank': 0.34145504396816756, 'tail': 0.0, 'delta': 2.034349247813225}
+{'step': 371, 'rank': 0.03490484448788972, 'tail': 0.002188994054922809, 'delta': 1.4868160113692284}
+{'step': 381, 'rank': 0.06323218378770547, 'tail': 0.2163875859960509, 'delta': 1.1648919954895973}
+{'step': 391, 'rank': 0.36789067960362554, 'tail': 0.0, 'delta': 1.503724418580532}
+{'step': 400, 'rank': 0.2577535336879329, 'tail': 0.0, 'delta': 0.9656991921365261, 'val_ap': 0.5165598514982225}
+early stop 400
+DONE {'arm': 'MOR', 'seed': 0, 'guide': 'MORLET', 'params': 255233, 'flops_per_series_fwd': 2399846400, 'steps_run': 400, 'best_step': 250, 'best_val_ap': 0.520048220719085, 'val_ap_step0': 0.5000934981331273, 'gpu_busy_seconds': 78.93174028396606, 'smoke': 0, 'cfg': {'hid': 128, 'lr': 0.001, 'wd': 0.01, 'lr_min_frac': 0.1, 'max_steps': 600, 'batch_events': 4, 'batch_normals': 4, 'eval_every': 50, 'patience': 3, 'kappa': 4.0, 'w_tail': 0.2, 'w_delta': 0.05, 'wall_cap_s': 480.0}, 'checkpoint_sha256': '833e7cc1d015607baf91d0ae25d56747c57b0d4f999193d2f232d77696d4bc98', 'torch': '2.13.0+cu130', 'device': 'NVIDIA GB10'}

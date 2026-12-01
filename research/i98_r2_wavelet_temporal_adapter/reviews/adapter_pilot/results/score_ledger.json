@@ -1,0 +1,12 @@
+{
+ "n_series": 204,
+ "n_models": 21,
+ "lmp_cpu_seconds": 1274.1451208591461,
+ "lmp_calls": 4284,
+ "wall_seconds": 1333.244965314865,
+ "parity_max_abs_p": 0.0,
+ "parity_max_abs_lmp": 0.0,
+ "parity_n": 17,
+ "shift": 120,
+ "torch": "2.13.0+cu130"
+}

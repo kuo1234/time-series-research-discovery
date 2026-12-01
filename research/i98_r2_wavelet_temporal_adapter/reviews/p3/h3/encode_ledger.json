@@ -1,0 +1,7 @@
+{
+ "images_encoded": 3780,
+ "encode_gpu_seconds": 19.310832738876343,
+ "process_wall_seconds": 110.5903525352478,
+ "device": "NVIDIA GB10",
+ "base_scores_sha256": "1e6f272be5dd63f929a3add54218432bfffad84d98cb684e4b27f22467fd4c5d"
+}

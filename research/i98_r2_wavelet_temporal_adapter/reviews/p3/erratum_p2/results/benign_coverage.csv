@@ -1,0 +1,5 @@
+set,n_conds,n_ben_conds,n_normal_conds,n_bases
+E1,24,2,2,6
+E2,5,0,2,12
+H1,12,0,2,9
+H2,5,0,2,12

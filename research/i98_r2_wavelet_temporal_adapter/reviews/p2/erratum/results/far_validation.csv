@@ -1,0 +1,19 @@
+scope,metric,n_rows,max_abs_diff,n_rows_diff_gt_1e9,n_nominal_rows_mine,n_matched_to_eval_rows
+BASE_LMP,far_point@0.01,204,0.0,0,10488,10488
+BASE_LMP,fa_ep_per_1k@0.01,204,0.0,0,10488,10488
+BASE_LMP,tau@0.01,204,0.0,0,10488,10488
+BASE_LMP,recall_weak@0.01,120,0.0,0,10488,10488
+BASE_LMP,cover_weak@0.01,120,0.0,0,10488,10488
+BASE_LMP,cover_strong@0.01,108,0.0,0,10488,10488
+AD-MOR[LMP],far_point@0.01,612,0.0,0,10488,10488
+AD-MOR[LMP],fa_ep_per_1k@0.01,612,0.0,0,10488,10488
+AD-MOR[LMP],tau@0.01,612,0.0,0,10488,10488
+AD-MOR[LMP],recall_weak@0.01,360,0.0,0,10488,10488
+AD-MOR[LMP],cover_weak@0.01,360,0.0,0,10488,10488
+AD-MOR[LMP],cover_strong@0.01,324,0.0,0,10488,10488
+all arms,far_point@0.01,10488,0.0,0,10488,10488
+all arms,fa_ep_per_1k@0.01,10488,0.0,0,10488,10488
+all arms,tau@0.01,10488,0.0,0,10488,10488
+all arms,recall_weak@0.01,6168,0.0,0,10488,10488
+all arms,cover_weak@0.01,6168,0.0,0,10488,10488
+all arms,cover_strong@0.01,5616,0.0,0,10488,10488
