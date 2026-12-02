@@ -1,0 +1,58 @@
+{
+  "bases": [
+    "AR2_202612010001",
+    "AR2_202612010002",
+    "RWS_202612010001",
+    "RWS_202612010002",
+    "SEAS_202612010001",
+    "SEAS_202612010002"
+  ],
+  "conditions_per_base": {
+    "AR2_202612010001": 24,
+    "AR2_202612010002": 24,
+    "RWS_202612010001": 24,
+    "RWS_202612010002": 24,
+    "SEAS_202612010001": 24,
+    "SEAS_202612010002": 24
+  },
+  "confirm_accessed": false,
+  "count_augmented_slots": "one separate OEWK reference entry for each source-S reference view with clean tokens",
+  "device": "cuda",
+  "generated_score_file_bytes": 11952394,
+  "generated_score_file_sha256": "8accd434c4b7bb6ea42afcb76ea0897a3abce4dd3d55e25baf5fa849a1b9b70e",
+  "k": 3,
+  "m_primary": 1,
+  "m_sensitivity": [
+    1,
+    0,
+    2
+  ],
+  "n_bases": 6,
+  "n_conditions": 144,
+  "no_new_encode": true,
+  "no_training": true,
+  "parity": {
+    "max_abs": 1.1409041084098348e-07,
+    "mean_abs": 1.2101290126907616e-08,
+    "n_checks": 288,
+    "n_conditions": 144,
+    "passed": true,
+    "seconds": 6.182149410247803,
+    "tolerance": 1e-05
+  },
+  "readouts": [
+    "P",
+    "LMP"
+  ],
+  "threads": 4,
+  "total_seconds": 186.8997220993042,
+  "variants": [
+    "AUG_XTYPE",
+    "AUG_XPOS",
+    "AUG_ORACLE",
+    "AUG_RAND",
+    "AUG_RAND_XPOS",
+    "AUG_RAND_ORACLE"
+  ],
+  "window_disjoint_rule": "abs(view_start_query-view_start_ref)>=240 (same as abs(i-j)>=4)"
+}

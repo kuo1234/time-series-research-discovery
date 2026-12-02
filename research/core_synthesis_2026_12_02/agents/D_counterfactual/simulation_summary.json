@@ -1,0 +1,47 @@
+{
+  "seed": 2026120204,
+  "n_train_bases": 160,
+  "n_test_bases": 480,
+  "test_base_count_per_event": 120,
+  "alpha_true": 0.22,
+  "did_lambda_fit_from_train_pairs": 0.2199999999999999,
+  "metric_feature_weights": [
+    0.07295936991141608,
+    0.23863251906572633,
+    0.13664093013683298,
+    0.5517671808860246
+  ],
+  "context_readout": {
+    "context_shrink": 1.5,
+    "halo_gain": 0.65,
+    "score": "knn/(1+shrink*tanh(alpha/alpha0*||context||/2)) + halo_gain*tanh(...)"
+  },
+  "attention_windows_patches_stride": [
+    [
+      30,
+      8
+    ],
+    [
+      16,
+      4
+    ],
+    [
+      8,
+      2
+    ]
+  ],
+  "positions_gap_samples": {
+    "SAME": 24,
+    "NEAR": 120,
+    "FAR": 300
+  },
+  "contextual_counterexample": {
+    "local": 0.5504986346488641,
+    "invariant": 0.5504986346488641,
+    "factorized_relation": 1.0000000000000002,
+    "n": 500,
+    "positive": 123
+  },
+  "threshold_rule": "training-N0 patch-score 99.5th percentile; base-level bootstrap",
+  "caveat": "Synthetic controlled toy; event type is assigned per base; no CLIP/ViT4TS encoding."
+}

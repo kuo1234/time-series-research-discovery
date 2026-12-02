@@ -1,0 +1,273 @@
+# ViT4TS 共同研究核心探索：視窗情境（context）是雙面通道
+
+日期：2026-12-02｜分支：`research/core-synthesis-2026-12-02`（起點 main `3d2465b`）｜狀態：Draft，不 merge
+
+- PR #99、#101、#103 只讀取，沒有修改、合併或改寫。
+- 本輪：**0 新 CLIP encode、0 adapter／backbone 訓練、CONFIRM 未解封**。只重放既有 token、score cache 與 checkpoint，另加 CPU 模擬。
+- 子代理一律使用 `openai/gpt-6-luna`，variant `xhigh`（OpenCode 已配置的 GPT-6 Luna XHigh），共 11 個任務。主模型負責整合、勘誤與判決。
+- 所有數字都來自已曝光的 DEV／held-out 資料，屬**探索性**證據。
+
+證據分級：
+- **【事實】**：已驗證，附來源。
+- **【推論】**：合理推論，有多項證據支持，但沒有單一介入識別。
+- **【假說】**：未驗證。
+
+---
+
+## 0. 主模型結論（一頁版）
+
+**共同研究核心**：ViT4TS 的視窗內 self-attention context 是一條**雙面通道**。
+
+- **有利的一面**：讓長事件內部、頻率型事件被偵測到。這些位置的局部像素看起來正常。
+- **有害的一面**：同一條通道不記錄證據「屬於哪裡」，因此把強事件的證據寫進同視窗的正常 token，造成 halo，並壓低共存弱事件的局部可分性。
+- **對策的極限**：任何只抑制 context 的做法（TILE、記憶增強、局部殘差、context 不變性）都會同時切掉長事件內部的偵測。adapter 則會進一步放大這條通道。
+
+R1–R6 及 #99、#101、#103 的取捨，都可以由這個機制統一解釋。
+
+| 判決 | 方向 |
+|---|---|
+| **主推** | ① 情境洩漏的歸因與「洩漏—覆蓋糾纏」分析（論文主軸，證據最完整）；② 情境歸屬（context attribution）方法：只讓 context 留在證據所屬的事件段內（需 encode 驗證，附條件） |
+| **保留為範圍性副線** | ③ 頻率型 adapter（必須在 adapter 自身尺度報 halo 放大） |
+| **不建議** | ChatGPT 原構想（DiD／context 不變性訓練）作為主方法；context-matched memory 作為主方法；training-free token 投影；readout／CWD 類變體；序列層級 τ(c)；Morlet／STFT guide |
+
+---
+
+## 1. R1–R6 的共同問題與研究證據
+
+完整回顧：[agents/A_history/A_HISTORY_REVIEW.md](agents/A_history/A_HISTORY_REVIEW.md)。
+
+**共同現象**：每一個改善 A 類異常的介入，都在 B 類付出代價。
+
+| 介入 | 得到 | 付出 | 來源 |
+|---|---|---|---|
+| 縮短 token 時間支援（tile、E-CAUSE U） | 短點 AP +0.450 | 長事件 −0.101～−0.247 coverage | E-CAUSE、#97 |
+| P-only 讀出（去掉 L/M） | WS weak local +0.137 | NAB −0.052、頻率族下降 | #97、#99 diagA |
+| 數值融合（`|diff|`、NUM） | Yahoo、WS | NAB、長事件 | #95、#99 rejudge |
+| P3 adapter（readout-aligned） | FREQ/FREQX VUS +0.157/+0.155 | WS 弱事件不劣規則未過；事件外 FAR 4.1%→7.1% | #99 P3 |
+| 每序列 τ(c)／TMS | N/BEN/W FAR | WS weak recall −0.570 | #101 |
+| 上游 sliding threshold | WS weak recall 0.818 | strong coverage 0.546 | #101 |
+
+**分層失效圖**【事實＋推論】。這是 A 的整合，不是單一因果：
+- A. patch 時間支援；
+- B. 查詢側（query）視窗內 context；
+- C. 全域 renderer 壓縮（方向與 halo 相反）；
+- D. memory、readout 與門檻轉移；
+- E. 簡單基線很強。
+
+本輪新增的證據把 B 確立為**連結 #99 與 #103 的共同機制**（§4）。
+
+---
+
+## 2. 各子代理獨立提出的方向
+
+各代理先獨立工作，Round 1 不互相提供結論。
+
+| 代理 | 任務 | 主要主張 | 報告 |
+|---|---|---|---|
+| A | 全歷史回顧 | 多層失效圖；論文宜採「受控分析＋適用邊界」 | [A](agents/A_history/A_HISTORY_REVIEW.md) |
+| B | CLIP／attention 機制 | 跨 patch token 位移只能經 self-attention 傳遞；位移以方向為主；4 種 training-free 投影全部失敗；提 identity-attention factorial | [B](agents/B_attention/B_ATTENTION_REPORT.md) |
+| C | adapter 訓練 | 事件外誤報集中在強事件 17–32 點（+30.8 pp）；提 hard-negative＋排序蒸餾 | [C](agents/C_adapter/C_ADAPTER_REPORT.md) |
+| D | 反事實數學與模擬 | DiD 是分數交互作用，不是局部證據；context 不變性會刪掉 contextual anomaly | [D](agents/D_counterfactual/D_COUNTERFACTUAL_REPORT.md) |
+| E | 文獻 | 元件層先例密集；可守差異在歸因協議 | [E](agents/E_literature/E_LITERATURE_REPORT.md) |
+| E2 | 定向新穎性 | **BoundarySupport**（arXiv 2608.23299）幾乎就是 context-matched memory | [E2](agents/E2_novelty/E2_NOVELTY_REPORT.md)、[補充](agents/E2_novelty/E2_NOVELTY_ADDENDUM.md) |
+| F | 替代方向 | 雙頭（LMP＋預測創新局部頭）；局部殘差錨點相對 P-only 無增量 | [F](agents/F_alternatives/F_ALTERNATIVES_REPORT.md) |
+| G | 反方審查 | 7 個候選逐一攻擊與判決 | [G](agents/G_reviewer/G_REVIEW.md) |
+| H1 | adapter × I1 重放 | 分解重放；主模型勘誤後確立 adapter 放大 Q | [H1](agents/H1_replay/REPORT.md) |
+| H2 | context-matched memory | halo 下降，但 SHIFT128 內部 coverage 下降 | [H2](agents/H2_ctxmem/H2_CTXMEM_REPORT.md) |
+| H3 | context 去耦合的 oracle 上界 | **執行中**，結果將以 append 方式加入 | `agents/H3_headroom/` |
+
+---
+
+## 3. 文獻與新穎性
+
+詳見 E、E2、E2 補充稿與 `sources.csv`。
+
+| 方向 | 最接近先例 | 新穎性風險 |
+|---|---|---|
+| context-matched／near-defect normal memory | **BoundarySupport**（Chae et al., arXiv 2608.23299，2026-08；主模型已親自核實存在與摘要） | **高**：同一方法鏈已在影像 AD 出現 |
+| mask-and-rescore／兩段式重評 | MMA Dynamic Anomaly Filtering（`rejudge`） | 高（算子）；中（若主張 ViT4TS 歸因） |
+| attention 修改 | AnomalyCLIP DPAM、SCLIP、ClearCLIP、NACLIP、ProxyCLIP、α-entmax | 高（算子） |
+| hard-negative／排序蒸餾 adapter | CFA、AnoMix、SimpleNet、CAP | 高（元件） |
+| 反事實 TSAD | Anlu（reference-conditioned counterfactual supervision） | 高（若泛稱「首次反事實」） |
+| 同位置跨 tile 不一致 | Buglakova tile-mismatch | 高（若只做 dispersion） |
+| 視覺式 TSAD 的 context／mixed | VETime、VISTA、VAN-AD | 廣義高；精確問題中 |
+| **同 timestamp × covering view × 共窗事件的固定 renderer 歸因協議** | 有限查核未見完全相同設計 | **中**（最可守） |
+
+**主模型判斷**：任何「新算子」層級的主張都有直接先例。可辯護的貢獻落在三處：
+- 問題識別；
+- 洩漏—覆蓋糾纏的實證與理論；
+- 時間序列特有的反例（BoundarySupport 原則在長事件上失效，見 §4.4）。
+
+---
+
+## 4. 數學推導、模擬、實驗與反例
+
+### 4.1 query context 由 self-attention 傳遞【事實＋架構推論】
+
+- I1 固定 renderer：H1 halo +5.03 IQR = renderer −1.34 ＋ **query +6.41** ＋ reference +0.08 ＋ 交互 −0.12。（#103）
+- B 的觀察：H1 token 的像素未變，方向仍偏移 27.35°；70.4% 的最近 reference 配對改變；norm 只下降 1.26%。
+- 架構推論：patch embedding、LayerNorm、MLP 都是逐 token 運算，**跨 patch 路徑只有 self-attention**。
+- 尚未拆開：哪一層、哪個 head，以及移除 attention 後效能如何。E-READ 末段 identity attention 反而有輕微傷害。
+
+### 4.2 adapter 放大 query context：#99 與 #103 共享同一機制【事實】
+
+C 的觀察：P3 C1 事件外 FAR +2.94 pp（12/12 base），集中在強事件附近。
+
+| 距強事件 | C1 − BASE |
+|---|---|
+| 17–32 點 | **+30.8 pp** |
+| 33–60 點 | +15.7 pp |
+| 不與強事件共享視窗 | 只有 +0.48 pp |
+
+H1 重放（主模型勘誤後）：
+
+- H1 原摘要寫「adapter 降低 Q」，只在 BASE-N0-IQR 單位下成立。
+- adapter 把正常分數 IQR 縮成 BASE 的 0.57–0.60（P1 為 0.14）。
+- 改用門檻實際依據的**各臂自有 N0-IQR**後，H1 區的 Q 如下：
+
+| 臂 | H1 區 Q（BASE＝6.41） | 正負 base |
+|---|---|---|
+| P1 | +9.97 [+5.5, +14.4] | 6/6 正 |
+| P2 A4 | +3.05～+3.36 | 6/6 正 |
+| P3 R4／C1 | +3.12～+3.38 | 6/6 正 |
+
+- 尺度無關的比值「Q／弱事件局部對比」也是 6/6 上升；LOBO halo 超門檻率 6/6 上升。
+
+**含意**：#99 殘留的 WS 代價，就是 #103 的 halo 機制，相對正常變異被放大約 1.5 倍。adapter 在被 context 污染的 token 上學習，把它學到的「異常方向」也套用到被 context 推移的正常 token 上。
+
+### 4.3 理論：DiD／context 不變性不是局部證據估計器【事實（數學）＋玩具】
+
+完整推導見 D。
+
+- **命題 1**：只有在分數可加、而且支援是局部時，DiD = S(WS) − S(S) − S(W) + S(N0) 才等於 0，並可解讀為局部證據。
+  - 加法注入本身不保證這件事。反例：S(x) = x²；clip；全域 min-max。
+- **contextual 反例**：令 Y = u·r（局部形狀 u 只在 regime r 才算異常）。
+  - 任何對 r 不變的分數，AP 上界只有 0.5，而關係分數可達 1.0。
+  - 玩具中嚴格投影掉 context，弱 spike AP 從 0.205 降到 0.107。
+- **命題 2**（充分條件）：只有當 context 是純 nuisance（Y ⊥ c | z）、混合可逆、且移除的子空間與異常訊號正交時，去 context 才安全。
+
+### 4.4 洩漏與覆蓋糾纏：三個獨立反例【事實＋推論】
+
+**觀察**：凡是降低 halo 的介入，都同時傷害長事件內部的 coverage。
+
+| 介入 | halo | SHIFT128 內部／長事件 coverage | 來源 |
+|---|---|---|---|
+| TILE（短 context） | H1 uplift 0.69（BASE_P 3.27） | 中心 64 點 coverage **0.058**（BASE_P 0.914） | H2 表、#97 |
+| context-matched memory（XTYPE-P） | H1 −0.465 IQR（6/6）；相對等容量隨機記憶 −0.442 | 中心 coverage **−0.141**（5/6） | H2 |
+| 局部殘差＋LMP 錨點 | WS 事件外 FAR −2.51 pp | SHIFT128 coverage **−0.415**（0/6 正） | F |
+| identity attention（末 3 層，Yahoo） | — | VUS −0.028 | E-READ |
+
+**機制推論**：
+- OEWK 是跨位置 min matching，不看絕對高度。長 level shift 內部的局部像素是「一條平線」，和正常相同，只能靠 context 偵測。
+- halo token 同樣是「正常像素＋強事件 context」。兩者在 token 空間中都是「被 context 推移的局部正常 patch」。
+- context 本身不攜帶證據**屬於哪個位置**，所以「去 context」與「加入 context 正常樣本」都分不開兩者。
+
+**時間序列特有反例**：BoundarySupport 在影像有效，因為缺陷是局部的。在時間序列中，長事件內部「局部正常、情境異常」，同一原則會把真異常也解釋掉。H2 的 RAND 對照排除了「只是記憶變大」的解釋。
+
+### 4.5 其他已驗證的負結果
+
+- **training-free token 修正**（B）：VIEW_CENTER、VIEW_CENTER_HALF、PATCH_PC16、VIEWPC8 都沒有在 WS 上同時改善排序與弱事件操作點。VIEW_CENTER 的 weak local AP −0.366。
+- **context 位移的結構**：只是中度低秩（共模能量 23%，前 8 個奇異方向 62%）。跨事件類型的位移有共享成分（cosine 0.445，打亂對照 0.162）。
+- **簡單對照很強**（同 LOBO）：
+
+| 方法 | WS weak local AP | weak recall | strong coverage |
+|---|---|---|---|
+| ZFUSE | 0.892 | 1.000 | 0.904 |
+| TILE_P | 0.858 | 0.889 | 0.640 |
+| BASE_LMP | 0.624 | 0.625 | 1.000 |
+
+  `NUM_knn1_m4`（#97）的 WS weak local AP 為 0.884。新方法至少要勝過 ZFUSE，並保住 LMP 的長事件覆蓋。
+
+---
+
+## 5. 主模型對各候選的交叉審查
+
+整合 G 的審查與實際證據，不以多數決判定。
+
+| 候選 | 解決什麼 | 支持證據 | 反對證據 | 與先例差異 | 勝簡單法？ | 保留 ViT4TS？ | 判決 |
+|---|---|---|---|---|---|---|---|
+| **K6 歸因＋糾纏分析** | 解釋 R1–R6 的取捨來源 | I1、B、H1 勘誤、H2、C 分層 | n=6 DEV；缺獨立 base；attention 層級未拆 | 固定 renderer 的 covering-view 歸因（中風險）；BoundarySupport 的 TS 反例 | 不需要（分析型） | — | **主軸** |
+| **K4′ 情境歸屬方法** | 只讓 context 留在證據所屬的事件段 | 理論上能分開 halo 與長事件內部（§4.4）；I1 c̃ 為上界 | proposal 品質未知；MMA 先例；需 encode | 不是「移除事件」而是「限制 context 流向」；以局部證據劃界 | 未知（等 H3 上界） | 設計上保留事件內 context | **附條件繼續**（先 0-encode 上界，再小型 encode） |
+| K3 identity-attention factorial | 確認 attention 因果 | 架構推論、B 幾何 | E-READ 末層手術有害 | 機制用途，非方法 | — | — | **附條件**（機制 pilot，與 K4′ 共用 forward） |
+| K1 context-matched memory | halo | H2 halo −0.465 | SHIFT128 −0.141；弱 recall −0.042；BoundarySupport 先例 | 幾乎無 | 否（遠不如 TILE／ZFUSE） | 否 | **降級為反例**（論文中當作糾纏證據） |
+| K2 halo-aware adapter | adapter 的 halo | C 分層定位 | adapter 放大 Q；元件全有先例 | 弱 | 未知 | 有風險 | **降級為對照** |
+| K5 雙頭 | 定位與偵測分工 | 保留 LMP 原輸出 | 不壓 LMP 就不會減少 halo；局部殘差無增量 | 弱 | 未證明 | 是 | **降級**（K4′ 的評估框架可吸收） |
+| K7 ChatGPT 反事實去耦合 | 弱事件證據 | — | 命題 1、contextual 反例；需要乾淨雙胞胎；Anlu 先例 | 弱 | 否 | 否 | **淘汰主方法**（保留為反例／消融） |
+| 頻率 adapter（#99 P3） | 頻率型 | FREQ/FREQX +0.15，勝 3 種簡單控制 | 合成監督；放大 halo | 中低 | FREQ 是 | WS 未過 | **範圍性副線** |
+
+---
+
+## 6. 最值得繼續的方向
+
+### 方向 1（主軸）：視覺式 TSAD 的視窗情境洩漏——歸因、糾纏與適配交互
+
+暫名：*Context Is a Double-Edged Channel in Vision-based Time-Series Anomaly Detection*。
+
+**預期貢獻**：
+1. 固定 renderer 的 query／reference／renderer／readout 分解協議與評估規約（弱事件 hit 必須並列局部對比；adapter 必須在自身尺度報 halo）。
+2. 架構與幾何證據：query context 經 self-attention 傳遞，位移以方向為主。
+3. **洩漏—覆蓋糾纏定理與三個實證反例**；BoundarySupport 原則在時間序列失效。
+4. adapter 放大情境洩漏，統一解釋 #99 的取捨。
+
+**目前缺口**：
+- 只有 6 個 DEV base；
+- attention 的層級尚未拆開；
+- 沒有新生成器確認。
+
+### 方向 2（方法，附條件）：情境歸屬（Context Attribution）
+
+【假說】只在「局部證據支持的事件段」內允許 context，阻斷事件外 token 讀取事件 token。這樣 halo 消失，長事件內部仍保有 context。
+
+做法分兩階段：
+1. 第一階段：LMP 提出候選區域；局部證據（TILE／P／數值）界定邊界。
+2. 第二階段：在 attention 中做非對稱遮罩，事件外 token 不能注意事件 token（CLS 路徑也要處理），重新打分事件外位置。
+
+與 MMA 的差異：不修補輸入、不改 renderer，只限制 context 的流向。這需要以 H3 上界和 K3 機制結果決定是否值得做。
+
+### 方向 3（副線）：頻率型 adapter
+
+保留 #99 P3 的 FREQ 增量作為範圍性結果。條件：
+- 一律在 adapter 自身尺度報告 Q 放大與 halo 超門檻率；
+- 不宣稱是安全替代；
+- 真實頻率異常資料不足，不宣稱可泛化。
+
+---
+
+## 7. 建議架構與最小驗證實驗（需另行授權，本輪未執行）
+
+| 代號 | 內容 | encode | GPU | 預先判定 |
+|---|---|---|---|---|
+| **V0**（0 encode，進行中） | H3：I1 c̃ 的 oracle 組合（事件內保留原分數、事件外用 c̃），以及 label-free 偵測範圍版本 | 0 | 0 | 若 oracle 在弱局部指標上不勝 ZFUSE／TILE／NUM_knn1_m4，或代價明顯，方向 2 停止 |
+| **V1**（K3＋K4′ 共用 forward） | I1 的 108 對 c/c̃，一次 forward 分叉出 FINAL／ID1／ID3／ID6／ID12，加上非對稱事件遮罩（gold mask、proposal mask、隨機 sham mask） | 4,536 | ≈0.25 h | 機制：ID3 讓 H1 Q 減半，且 ≥5/6 base。方法：proposal mask 的 WS weak local AP 不劣於 ZFUSE，halo FAR 下降，SHIFT128 中心 coverage 下降 ≤5 pp，N/BEN FAR 不升 |
+| **V2**（確認） | 全新生成器的 12 base × 10 條件 × 21 views（不重用 DEV／H1–H3 seed） | 2,520 | ≤0.5 h | 只有 V1 通過才執行；預先凍結判定規則 |
+| V3（副線，選用） | C 提案的 R4／R5／R6／R7 adapter 2×2 | 2,772＋訓練 | ≈1.5 h | 以各臂自有尺度的 Q 與 halo FAR 為共同主終點 |
+
+---
+
+## 8. 不建議繼續的方向及原因
+
+- **K7 DiD／context 不變性訓練**：命題 1 與 contextual 反例；需要不可得的乾淨雙胞胎；Anlu 先例。
+- **K1 context-matched memory 作主方法**：BoundarySupport 先例；長事件 coverage 下降；效應遠小於 TILE。
+- **training-free 投影**（view 共模、正常 PCA）：B 的 4 種做法全部失敗。
+- **readout 類**（CWD、overlap min／median、挑 view）：#103 已被 ZFUSE／TILE 支配；H1 區只有 30% 的點有乾淨 view 可用。
+- **序列層級 τ(c)**：#101 判定 NOT_IDENTIFIED；問題是局部的。
+- **Morlet／STFT guide、Haar gate**：#99 P2 為負；增量多來自差分。
+- **大範圍 attention 手術或 adapter 掃參**：E-READ 與 H1 是反證。
+
+---
+
+## 9. 主模型最終研究決策
+
+1. **論文主軸採方向 1**：以情境洩漏的歸因與「洩漏—覆蓋糾纏」作為共同研究核心，統整 R1–R6、#99、#101、#103。這是目前唯一有完整實證、理論與反例支持的核心。誠實定位為分析與機制貢獻，不宣稱新 detector。
+2. **方法線只保留方向 2**，而且以 V0 → V1 → V2 的門檻推進。V0 不通過就停止。V1 需要 Owner 授權 4,536 張 encode（約 0.25 GPU-h）。
+3. **淘汰 ChatGPT 原構想作為主方法**，只保留為反例與消融。
+4. **頻率 adapter 降為副線**，報告規約必須改為自身尺度。
+5. **需要 Owner 決定**：是否授權 V1 encode；以及論文是否接受「分析＋一個附條件方法」的定位。
+
+## 程序與偏差紀錄
+
+- **F 的程序偏差**：初版程式匯入 `i94_fixture.py`，該檔含保留 split 的 seed 宣告。只建立了 DEV base，沒有呼叫或存取 CONFIRM。交付版已移除這個匯入，並在報告中揭露。
+- **H1 尺度誤讀**：原摘要以 BASE 尺度宣稱 Q 下降，主模型指出後由 H1 append 勘誤 1。
+- **E2 範圍偏差**：E2 初稿沒有審查指定的候選，經追問後補充 addendum，找到 BoundarySupport。
+- **H2 donor 選擇**：XTYPE 臂會讀取 query 的強事件類型，G 指出這屬標籤資訊；但 H2 的主要結論是負向，所以不會因此膨脹正向主張。
+- 大型 token、score 留在遠端 `~/core2612/<agent>/`。repo 只保存程式、摘要 CSV 與雜湊。
