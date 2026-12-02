@@ -74,7 +74,7 @@ R1–R6 及 #99、#101、#103 的取捨，都可以由這個機制統一解釋�
 | G | 反方審查 | 7 個候選逐一攻擊與判決 | [G](agents/G_reviewer/G_REVIEW.md) |
 | H1 | adapter × I1 重放 | 分解重放；主模型勘誤後確立 adapter 放大 Q | [H1](agents/H1_replay/REPORT.md) |
 | H2 | context-matched memory | halo 下降，但 SHIFT128 內部 coverage 下降 | [H2](agents/H2_ctxmem/H2_CTXMEM_REPORT.md) |
-| H3 | context 去耦合的 oracle 上界 | **執行中**，結果將以 append 方式加入 | `agents/H3_headroom/` |
+| H3 | context 去耦合的 oracle 上界 | 完美去耦合能大幅消除 halo、保住強覆蓋，但弱召回回到 W-only 水準；以 LMP 自身高分區做遮罩會失去大部分空間（見 §10） | [H3](agents/H3_headroom/H3_HEADROOM_REPORT.md) |
 
 ---
 
@@ -271,3 +271,41 @@ H1 重放（主模型勘誤後）：
 - **E2 範圍偏差**：E2 初稿沒有審查指定的候選，經追問後補充 addendum，找到 BoundarySupport。
 - **H2 donor 選擇**：XTYPE 臂會讀取 query 的強事件類型，G 指出這屬標籤資訊；但 H2 的主要結論是負向，所以不會因此膨脹正向主張。
 - 大型 token、score 留在遠端 `~/core2612/<agent>/`。repo 只保存程式、摘要 CSV 與雜湊。
+
+---
+
+## 10. 追加：H3 oracle 上界結果與決策更新（2026-12-02，append）
+
+來源：[agents/H3_headroom/H3_HEADROOM_REPORT.md](agents/H3_headroom/H3_HEADROOM_REPORT.md)。6 個 DEV base、108 個 S/WS 條件；0 encode。
+
+各臂定義：
+- **OR_FULL**：用真實強事件範圍 ±8 作遮罩。遮罩內保留原分數，遮罩外用 I1 的 c̃（固定 renderer、移除強事件）分數。屬 label 知情的上界。
+- **OR_DET**：遮罩由 BASE_LMP 的 LOBO 99.9% 超標段 ±8 決定，屬 label-free。
+
+| WS（LOBO 1%） | 弱局部 AP | 弱召回 | 強覆蓋 | 事件外 far_point | VUS-PR |
+|---|---|---|---|---|---|
+| BASE_LMP | .624 | .667 | 1.000 | .056 | .574 |
+| ZFUSE | .837 | .986 | .922 | .050 | .669 |
+| JOINT_P | .893 | .889 | .776 | .019 | .703 |
+| TILE_P | .858 | .847 | .629 | .009 | .689 |
+| NUM_knn1_m4 | .815 | 1.000 | .632 | .007 | .681 |
+| **OR_FULL（LMP，m=8）** | **1.000** | **.417** | **1.000** | **.004** | **.790** |
+| OR_DET（LMP，m=8） | .716 | .500 | .969 | .045 | .602 |
+
+**主模型解讀**：
+
+1. **【事實】空間存在，而且很大。** 完美 context 去耦合是唯一同時具備「強覆蓋 1.000」與「事件外誤報 0.004」的臂。VUS 0.790 高於所有簡單對照（最佳 JOINT 0.703）。這支持方向 2 的價值上限。
+2. **【推論】弱召回被另一層限制。** OR_FULL 的弱召回只有 .417，低於 LMP 的 .667。
+   - 去掉 context 後，弱事件回到它自身的偵測靈敏度，而 LMP 在 WS 的弱命中原本含 halo 加分（#103 W-only 的 weak hit 為 0.33）。
+   - 也就是說，context 去耦合解決的是「洩漏」，不是「patch 時間支援不足」。兩者是**可分離的兩層失效**，需要各自的對策（例如去耦合後再與短支援通道融合）。
+   - H3 追加分析正在核對 W-only 弱召回，以確認這一點。
+3. **【事實】以 LMP 自身高分區做遮罩會失去大部分空間。** 遮罩 precision 只有 .46，VUS 降到 .602，事件外誤報 .045。原因是 LMP 的高分區本身就包含 halo。這與 §4.4 的糾纏結論一致，也表示**事件邊界必須由局部證據決定**。H3 正在測試「LMP 段修剪到局部證據最外側超標點」的 label-free 遮罩（0 encode）。
+4. **【事實】結果對遮罩邊界很敏感。** VUS 在 m=0／8／16／32 時為 .953／.790／.682／.598；方法必須預先固定邊界規則。
+
+**決策更新**：
+
+- 方向 2 的 V0 閘門改為兩項：
+  - (a) 局部證據劃界的 label-free 遮罩，要保住 OR_FULL 相對最佳簡單對照的大部分增益（VUS、事件外誤報、強覆蓋）；
+  - (b) 加入短支援通道後，弱召回不劣於 ZFUSE。
+- 只有兩項都成立，才申請 V1 encode。
+- 論文主軸（方向 1）新增一個可驗證的主張：「洩漏」與「時間支援」是兩層獨立失效。
