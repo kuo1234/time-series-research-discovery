@@ -46,11 +46,15 @@ WEIGHTS = (
     / "vit_b_16_plus_240-laion400m_e31-8fb26589.pt"
 )
 MAX_BASES = 12
+FROZEN_CONFIRM_BASE_COUNT = 9
 FORWARDS_PER_BASE = fx.CONDITIONS_PER_BASE * fx.N_VIEWS
 DET_FAR = 0.001
 EVAL_FAR = 0.01
 BOOT_N = 10_000
-BOOTSTRAP_SEED = 202612021003
+BOOTSTRAP_SEED = 202701010000
+PREREG_CONFIRM_SHA256 = (
+    "e126d04a7ddf4643ecd9879d850b31645f3d9d08c9183f3e6a295b34557143fe"
+)
 EXPECTED_RUNTIME_VERSIONS = {
     "numpy": "1.26.4",
     "torch": "2.13.0+cu130",
@@ -99,6 +103,22 @@ def validate_candidate_methods(candidate_methods: list[str] | tuple[str, ...]) -
     return methods
 
 
+def verify_confirmation_prereg() -> tuple[Path, str]:
+    candidates = (
+        ROOT / "research/core_synthesis_2026_12_02/stage2/PREREG_CONFIRM.md",
+        OUT / "PREREG_CONFIRM.md",
+    )
+    path = next((item for item in candidates if item.is_file()), None)
+    if path is None:
+        raise FileNotFoundError("frozen PREREG_CONFIRM.md is unavailable")
+    actual = sha_file(path)
+    if actual != PREREG_CONFIRM_SHA256:
+        raise RuntimeError(
+            f"PREREG_CONFIRM SHA mismatch: expected {PREREG_CONFIRM_SHA256}, got {actual}"
+        )
+    return path, actual
+
+
 def confirmation_capacity(snapshot: dict) -> dict:
     """Read the canonical phase cap and currently unreserved capacity."""
     try:
@@ -138,6 +158,15 @@ def build_confirmation_plan(
     snapshot: dict,
 ) -> dict:
     methods = validate_candidate_methods(candidate_methods)
+    if set(methods) != set(METHOD_CANDIDATES):
+        raise ValueError("CONF2 candidates must exactly match frozen PREREG_CONFIRM.md")
+    if n_bases != FROZEN_CONFIRM_BASE_COUNT:
+        raise ValueError(
+            f"frozen PREREG_CONFIRM.md requires exactly "
+            f"{FROZEN_CONFIRM_BASE_COUNT} bases"
+        )
+    methods = METHOD_CANDIDATES
+    prereg_path, prereg_sha = verify_confirmation_prereg()
     base_ids = resolve_base_ids(n_bases)
     capacity = confirmation_capacity(snapshot)
     planned = len(base_ids) * FORWARDS_PER_BASE
@@ -153,7 +182,9 @@ def build_confirmation_plan(
         for family in fx.GENERATORS
     }
     return {
-        "status": "MAIN_MODEL_PLAN",
+        "status": "FROZEN",
+        "preregistration": prereg_path.name,
+        "prereg_sha256": prereg_sha,
         "seed_namespace": fx.CONF2_NAMESPACE,
         "base_ids": base_ids,
         "n_bases": n_bases,
@@ -179,6 +210,7 @@ def build_confirmation_plan(
         "max_whole_bases_at_plan": capacity["max_whole_bases_now"],
         "family_counts": family_counts,
         "scope_descriptions": dict(SCOPE_DESCRIPTIONS),
+        "max_encode_forwards": planned,
     }
 
 
@@ -629,6 +661,8 @@ def read_freeze(path: Path) -> dict:
         raise PermissionError("freeze manifest status must be FROZEN")
     required = (
         "status",
+        "preregistration",
+        "prereg_sha256",
         "seed_namespace",
         "base_ids",
         "candidate_methods",
@@ -647,12 +681,21 @@ def read_freeze(path: Path) -> dict:
         raise ValueError(f"freeze manifest is missing: {missing}")
     if freeze["seed_namespace"] != fx.CONF2_NAMESPACE:
         raise PermissionError("freeze manifest does not authorize S2H:CONF2:v1")
+    _, prereg_sha = verify_confirmation_prereg()
+    if freeze["prereg_sha256"] != prereg_sha:
+        raise PermissionError("freeze manifest does not pin the finalized preregistration")
+    if int(freeze["bootstrap_seed"]) != BOOTSTRAP_SEED:
+        raise PermissionError("freeze manifest bootstrap seed differs from preregistration")
     if freeze["primary_method"] not in freeze["candidate_methods"]:
         raise ValueError("primary method must be in the frozen candidate list")
-    if not set(freeze["candidate_methods"]).issubset(METHOD_CANDIDATES):
-        raise ValueError("frozen candidate method is not implemented in this pipeline")
+    if tuple(freeze["candidate_methods"]) != METHOD_CANDIDATES:
+        raise ValueError("frozen candidates differ from finalized PREREG_CONFIRM.md")
     if not freeze["base_ids"]:
         raise ValueError("frozen base_ids cannot be empty")
+    if len(freeze["base_ids"]) != FROZEN_CONFIRM_BASE_COUNT:
+        raise ValueError("frozen base count differs from finalized PREREG_CONFIRM.md")
+    if freeze["base_ids"] != resolve_base_ids(FROZEN_CONFIRM_BASE_COUNT):
+        raise ValueError("frozen base IDs differ from finalized PREREG_CONFIRM.md")
     base_keys = {
         (str(item.get("family")), int(item.get("seed", -1)))
         for item in freeze["base_ids"]
@@ -671,6 +714,8 @@ def read_freeze(path: Path) -> dict:
         raise ValueError("freeze manifest exceeds the 12-base confirmation plan limit")
     if int(freeze["max_encode_forwards"]) < planned:
         raise ValueError("frozen encode cap is below the full fixture plan")
+    if int(freeze["max_encode_forwards"]) != planned:
+        raise ValueError("frozen encode cap must equal the preregistered plan")
     if not isinstance(freeze["s2b_source_sha256"], dict) or not freeze["s2b_source_sha256"]:
         raise ValueError("freeze must pin the S2B candidate source hashes")
     if not isinstance(freeze["s2c_source_sha256"], dict) or not freeze["s2c_source_sha256"]:
@@ -1519,6 +1564,106 @@ def followup2_decisions(
     return rows, counts
 
 
+def prereg_hypothesis_summary(
+    paired_deltas: list[dict],
+    h1_summary: dict,
+) -> dict:
+    paired_index = {
+        (row["group"], row["method"], row["control"], row["metric"]): row
+        for row in paired_deltas
+    }
+    tests: dict[str, list[dict]] = {"H2": [], "H3": []}
+
+    def add(
+        hypothesis: str,
+        group: str,
+        method: str,
+        control: str,
+        metric: str,
+        rule: str,
+        check,
+    ) -> None:
+        observed = paired_index.get((group, method, control, metric))
+        tests[hypothesis].append({
+            "group": group,
+            "method": method,
+            "control": control,
+            "metric": metric,
+            "passed": bool(check(observed)) if observed is not None else False,
+            "observed": observed,
+            "required": rule,
+        })
+
+    viewex = "PRESERVE_VIEWEX_DET_TRIM_NUM"
+    add(
+        "H2", "WS", viewex, PRIMARY_METHOD, "weak_local_ap",
+        "paired 95% CI lower > 0",
+        lambda row: row["ci95_lo"] > 0,
+    )
+    add(
+        "H2", "WS", viewex, PRIMARY_METHOD, "far_point_1pct",
+        "paired 95% CI upper <= +0.01",
+        lambda row: row["ci95_hi"] <= 0.01,
+    )
+    add(
+        "H2", "WS", viewex, PRIMARY_METHOD, "fa_ep_per_1k_1pct",
+        "paired 95% CI upper <= +0.25",
+        lambda row: row["ci95_hi"] <= 0.25,
+    )
+    add(
+        "H2", "S", viewex, PRIMARY_METHOD, "strong_coverage_1pct",
+        "paired 95% CI lower >= -0.05",
+        lambda row: row["ci95_lo"] >= -0.05,
+    )
+    add(
+        "H3", "WS", PRIMARY_METHOD, "BASE_LMP", "weak_local_ap",
+        "paired 95% CI lower > 0",
+        lambda row: row["ci95_lo"] > 0,
+    )
+    add(
+        "H3", "WS", PRIMARY_METHOD, "BASE_LMP", "vus_pr",
+        "paired 95% CI lower > 0",
+        lambda row: row["ci95_lo"] > 0,
+    )
+    add(
+        "H3", "WS", PRIMARY_METHOD, "BASE_LMP", "far_point_1pct",
+        "paired 95% CI upper < 0",
+        lambda row: row["ci95_hi"] < 0,
+    )
+
+    h1_primary = h1_summary.get(PRIMARY_METHOD, {})
+    h1_call = (
+        "Reproduced"
+        if h1_primary.get("passed") == h1_primary.get("total") == 22
+        else "Not reproduced"
+    )
+    result = {
+        "H1": {
+            **h1_primary,
+            "call": h1_call,
+            "criteria_method": PRIMARY_METHOD,
+            "control": "ZFUSE_NUM",
+        }
+    }
+    for hypothesis, label in (
+        ("H2", "View-exclusion adds weak-event localization"),
+        ("H3", "Primary improves over original ViT4TS anchor"),
+    ):
+        passed = sum(row["passed"] for row in tests[hypothesis])
+        total = len(tests[hypothesis])
+        result[hypothesis] = {
+            "call": (
+                "Supported" if passed == total
+                else "Not supported"
+            ),
+            "passed": passed,
+            "total": total,
+            "description": label,
+            "criteria": tests[hypothesis],
+        }
+    return result
+
+
 def summarize_outer_lobo(
     metric_rows: list[dict],
     threshold_rows: list[dict],
@@ -1541,12 +1686,25 @@ def summarize_outer_lobo(
             groups = [f"SCOPE|{row['scope']}"]
         else:
             groups = [row["group"]]
+        if row["group"] in ("S", "WS") and row.get("position"):
+            groups.append(f"{row['group']}|{row['position']}")
         for metric in metric_names:
             if metric in row and np.isfinite(row[metric]):
                 for group in groups:
                     base_metrics.setdefault(
                         (row["base"], group, row["method"], metric), []
                     ).append(float(row[metric]))
+    per_base_rows = [
+        {
+            "base": base,
+            "group": group,
+            "method": method,
+            "metric": metric,
+            "mean": float(np.mean(values)),
+            "n_condition": len(values),
+        }
+        for (base, group, method, metric), values in sorted(base_metrics.items())
+    ]
     by_method_group_metric: dict[tuple[str, str, str], dict[str, float]] = {}
     for (base, group, method, metric), values in base_metrics.items():
         by_method_group_metric.setdefault((group, method, metric), {})[base] = float(np.mean(values))
@@ -1570,7 +1728,10 @@ def summarize_outer_lobo(
     candidate_methods = tuple(freeze["candidate_methods"])
     for group in sorted({r["group"] for r in summary_rows}):
         for method in candidate_methods:
-            for control in controls:
+            comparisons = list(controls)
+            if method == "PRESERVE_VIEWEX_DET_TRIM_NUM":
+                comparisons.append(PRIMARY_METHOD)
+            for control in comparisons:
                 for metric in metric_names:
                     m = by_method_group_metric.get((group, method, metric), {})
                     c = by_method_group_metric.get((group, control, metric), {})
@@ -1613,6 +1774,9 @@ def summarize_outer_lobo(
     decisions, decision_counts = followup2_decisions(
         summary_rows, paired_rows, candidate_methods
     )
+    hypothesis_summary = prereg_hypothesis_summary(
+        paired_rows, decision_counts
+    )
     scope_checks = []
     for scope, description in SCOPE_DESCRIPTIONS.items():
         group = f"SCOPE|{scope}"
@@ -1630,6 +1794,7 @@ def summarize_outer_lobo(
         })
     result = {
         "condition_metrics": metric_rows,
+        "per_base_metrics": per_base_rows,
         "metric_summary": summary_rows,
         "paired_deltas": paired_rows,
         "thresholds": threshold_rows,
@@ -1637,6 +1802,7 @@ def summarize_outer_lobo(
         "trigger_summary": trigger_rows,
         "followup2_decision_rows": decisions,
         "followup2_decision_summary": decision_counts,
+        "confirm_hypotheses": hypothesis_summary,
         "secondary_comparisons": {
             "candidate_vs_controls": [
                 "ZFUSE_NUM", "BASE_LMP", "BASE_P", "NUM_knn1_m4",
@@ -1679,6 +1845,20 @@ def run_confirm(
     ledger_client = ledger_client or canonical_ledger_client()
     snapshot = ledger_client.snapshot()
     plan = build_confirmation_plan(n_bases, candidate_methods, snapshot)
+    sources = code_source_manifest(s2b_dir)
+    plan["s2b_source_sha256"] = sources["s2b"]
+    plan["s2c_source_sha256"] = sources["s2c"]
+    plan["manifest_id"] = sha_json(plan)
+    freeze_path = OUT / "confirm_freeze.json"
+    if freeze_path.exists():
+        existing = json.loads(freeze_path.read_text())
+        if freeze_protocol_sha(freeze_path) != sha_json(plan):
+            raise RuntimeError(
+                "an existing CONF2 freeze manifest differs from this plan"
+            )
+    freeze_path.write_text(json.dumps(plan, indent=2) + "\n")
+    read_freeze(freeze_path)
+    verify_frozen_code_sources(plan, s2b_dir)
     summary = snapshot["summary"]
     gpu_cap = float(snapshot["policy"]["gpu_device_hours_cap"])
     gpu_remaining = gpu_cap - float(
@@ -1699,6 +1879,12 @@ def run_confirm(
     if planned != int(plan["planned_encode_forwards"]):
         raise RuntimeError("generated conditions differ from the canonical forward plan")
     render_gate = _render_manifest(cases, "CONF2", s2b_dir)
+    render_gate["freeze_protocol_sha256"] = freeze_protocol_sha(freeze_path)
+    render_gate["freeze_manifest_id"] = plan["manifest_id"]
+    render_gate_path = OUT / "confirm_render_gate.json"
+    render_gate_path.write_text(json.dumps(render_gate, indent=2) + "\n")
+    plan["render_gate_sha256"] = sha_file(render_gate_path)
+    freeze_path.write_text(json.dumps(plan, indent=2) + "\n")
     render_rows = render_gate["conditions"]
     images_by_key = {
         key: render_case(case)[1] for key, case in sorted(cases.items())
@@ -1717,6 +1903,10 @@ def run_confirm(
         "status": "CONF2_EXECUTED",
         "seed_namespace": fx.CONF2_NAMESPACE,
         "plan": plan,
+        "freeze_manifest_path": str(freeze_path),
+        "freeze_manifest_sha256": sha_file(freeze_path),
+        "render_gate_path": str(render_gate_path),
+        "render_gate_sha256": sha_file(render_gate_path),
         "render_gate": render_gate,
         "fixture_sha256": sha_file(HERE / "s2_fixture_v2.py"),
         "pipeline_sha256": sha_file(HERE / "run_confirm.py"),

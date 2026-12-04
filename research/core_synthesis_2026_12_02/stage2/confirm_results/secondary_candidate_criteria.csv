@@ -1,0 +1,45 @@
+candidate,criterion,passed,required,observed
+PRESERVE_VIEWEX_DET_TRIM_NUM,WS shift128_inner64_coverage_1pct,False,mean difference >= 0.1; 95% CI lower > 0,mean_diff=0.0196759; ci95_lo=-0.0801649; ci95_hi=0.122114; n_base=9; n_pos=5; n_neg=3
+PRESERVE_VIEWEX_DET_TRIM_NUM,WS strong_coverage_1pct,False,mean difference >= 0.03; 95% CI lower > 0,mean_diff=-0.0249566; ci95_lo=-0.0695891; ci95_hi=0.0248119; n_base=9; n_pos=3; n_neg=6
+PRESERVE_VIEWEX_DET_TRIM_NUM,WS weak_local_ap,True,95% CI lower >= -0.02,mean_diff=0.101805; ci95_lo=0.0523088; ci95_hi=0.156236; n_base=9; n_pos=9; n_neg=0
+PRESERVE_VIEWEX_DET_TRIM_NUM,WS vus_pr,False,95% CI lower >= -0.02,mean_diff=-0.0185876; ci95_lo=-0.0669; ci95_hi=0.0251487; n_base=9; n_pos=5; n_neg=4
+PRESERVE_VIEWEX_DET_TRIM_NUM,WS far_point_1pct,True,95% CI upper <= 0.01,mean_diff=-0.0062082; ci95_lo=-0.00898944; ci95_hi=-0.0033395; n_base=9; n_pos=1; n_neg=8
+PRESERVE_VIEWEX_DET_TRIM_NUM,WS fa_ep_per_1k_1pct,False,95% CI upper <= 0.25,mean_diff=0.199331; ci95_lo=0.0450103; ci95_hi=0.353652; n_base=9; n_pos=6; n_neg=2
+PRESERVE_VIEWEX_DET_TRIM_NUM,S strong_coverage_1pct,False,95% CI lower >= -0.05,mean_diff=-0.0409433; ci95_lo=-0.0886863; ci95_hi=0.00969329; n_base=9; n_pos=3; n_neg=6
+PRESERVE_VIEWEX_DET_TRIM_NUM,S shift128_inner64_coverage_1pct,False,95% CI lower >= -0.05,mean_diff=-0.00868056; ci95_lo=-0.111111; ci95_hi=0.0931713; n_base=9; n_pos=6; n_neg=3
+PRESERVE_VIEWEX_DET_TRIM_NUM,N0 far_point_1pct,True,"full 95% CI in [-0.005, 0.005]",mean_diff=-9.63735e-20; ci95_lo=-0.000231481; ci95_hi=0.000231481; n_base=9; n_pos=1; n_neg=1
+PRESERVE_VIEWEX_DET_TRIM_NUM,N0 fa_ep_per_1k_1pct,True,"full 95% CI in [-0.25, 0.25]",mean_diff=0; ci95_lo=0; ci95_hi=0; n_base=9; n_pos=0; n_neg=0
+PRESERVE_VIEWEX_DET_TRIM_NUM,N0 candidate mean FAR,True,candidate mean <= 0.02,mean=0.00887346; ci95_lo=0.00648148; ci95_hi=0.0114198; n_base=9
+PRESERVE_VIEWEX_DET_TRIM_NUM,N1 far_point_1pct,True,"full 95% CI in [-0.005, 0.005]",mean_diff=0.000308642; ci95_lo=-0.00123457; ci95_hi=0.00193094; n_base=9; n_pos=3; n_neg=2
+PRESERVE_VIEWEX_DET_TRIM_NUM,N1 fa_ep_per_1k_1pct,False,"full 95% CI in [-0.25, 0.25]",mean_diff=0.231481; ci95_lo=0; ci95_hi=0.694444; n_base=9; n_pos=1; n_neg=0
+PRESERVE_VIEWEX_DET_TRIM_NUM,N1 candidate mean FAR,True,candidate mean <= 0.02,mean=0.012037; ci95_lo=0.00694444; ci95_hi=0.0171296; n_base=9
+PRESERVE_VIEWEX_DET_TRIM_NUM,BEN_LVL far_point_1pct,True,95% CI upper <= 0.01,mean_diff=0; ci95_lo=0; ci95_hi=0; n_base=9; n_pos=0; n_neg=0
+PRESERVE_VIEWEX_DET_TRIM_NUM,BEN_LVL fa_ep_per_1k_1pct,True,95% CI upper <= 0.5,mean_diff=0; ci95_lo=0; ci95_hi=0; n_base=9; n_pos=0; n_neg=0
+PRESERVE_VIEWEX_DET_TRIM_NUM,BEN_LVL candidate mean FAR,True,candidate mean <= 0.05,mean=0.0111111; ci95_lo=0.00686728; ci95_hi=0.0158951; n_base=9
+PRESERVE_VIEWEX_DET_TRIM_NUM,BEN_LVL candidate episodes,True,candidate mean <= 3.5 episodes/1k,mean=1.38889; ci95_lo=0.925926; ci95_hi=1.85185; n_base=9
+PRESERVE_VIEWEX_DET_TRIM_NUM,BEN_AMP far_point_1pct,True,95% CI upper <= 0.01,mean_diff=-7.71605e-05; ci95_lo=-0.000694444; ci95_hi=0.000462963; n_base=9; n_pos=1; n_neg=1
+PRESERVE_VIEWEX_DET_TRIM_NUM,BEN_AMP fa_ep_per_1k_1pct,True,95% CI upper <= 0.5,mean_diff=0.0771605; ci95_lo=0; ci95_hi=0.231481; n_base=9; n_pos=1; n_neg=0
+PRESERVE_VIEWEX_DET_TRIM_NUM,BEN_AMP candidate mean FAR,True,candidate mean <= 0.05,mean=0.0066358; ci95_lo=0.00308642; ci95_hi=0.0111883; n_base=9
+PRESERVE_VIEWEX_DET_TRIM_NUM,BEN_AMP candidate episodes,True,candidate mean <= 3.5 episodes/1k,mean=1.08025; ci95_lo=0.540123; ci95_hi=1.69753; n_base=9
+SCALE_SAFE_VIEWEX_DET_TRIM_NUM,WS shift128_inner64_coverage_1pct,False,mean difference >= 0.1; 95% CI lower > 0,mean_diff=0.205729; ci95_lo=-0.188657; ci95_hi=0.5625; n_base=9; n_pos=6; n_neg=3
+SCALE_SAFE_VIEWEX_DET_TRIM_NUM,WS strong_coverage_1pct,False,mean difference >= 0.03; 95% CI lower > 0,mean_diff=0.062283; ci95_lo=-0.10236; ci95_hi=0.209131; n_base=9; n_pos=6; n_neg=3
+SCALE_SAFE_VIEWEX_DET_TRIM_NUM,WS weak_local_ap,False,95% CI lower >= -0.02,mean_diff=-0.0455797; ci95_lo=-0.0829725; ci95_hi=-0.00580095; n_base=9; n_pos=3; n_neg=6
+SCALE_SAFE_VIEWEX_DET_TRIM_NUM,WS vus_pr,False,95% CI lower >= -0.02,mean_diff=-0.0247162; ci95_lo=-0.0561929; ci95_hi=0.00896308; n_base=9; n_pos=3; n_neg=6
+SCALE_SAFE_VIEWEX_DET_TRIM_NUM,WS far_point_1pct,False,95% CI upper <= 0.01,mean_diff=0.0151518; ci95_lo=0.000576194; ci95_hi=0.0287429; n_base=9; n_pos=6; n_neg=3
+SCALE_SAFE_VIEWEX_DET_TRIM_NUM,WS fa_ep_per_1k_1pct,True,95% CI upper <= 0.25,mean_diff=-0.237912; ci95_lo=-0.552984; ci95_hi=0.0514403; n_base=9; n_pos=2; n_neg=7
+SCALE_SAFE_VIEWEX_DET_TRIM_NUM,S strong_coverage_1pct,False,95% CI lower >= -0.05,mean_diff=0.0435475; ci95_lo=-0.122978; ci95_hi=0.191844; n_base=9; n_pos=6; n_neg=3
+SCALE_SAFE_VIEWEX_DET_TRIM_NUM,S shift128_inner64_coverage_1pct,False,95% CI lower >= -0.05,mean_diff=0.171875; ci95_lo=-0.239583; ci95_hi=0.540509; n_base=9; n_pos=6; n_neg=3
+SCALE_SAFE_VIEWEX_DET_TRIM_NUM,N0 far_point_1pct,False,"full 95% CI in [-0.005, 0.005]",mean_diff=-0.00787037; ci95_lo=-0.0107253; ci95_hi=-0.00532407; n_base=9; n_pos=0; n_neg=9
+SCALE_SAFE_VIEWEX_DET_TRIM_NUM,N0 fa_ep_per_1k_1pct,False,"full 95% CI in [-0.25, 0.25]",mean_diff=-1.00309; ci95_lo=-1.38889; ci95_hi=-0.617284; n_base=9; n_pos=0; n_neg=8
+SCALE_SAFE_VIEWEX_DET_TRIM_NUM,N0 candidate mean FAR,True,candidate mean <= 0.02,mean=0.00100309; ci95_lo=0; ci95_hi=0.00239198; n_base=9
+SCALE_SAFE_VIEWEX_DET_TRIM_NUM,N1 far_point_1pct,False,"full 95% CI in [-0.005, 0.005]",mean_diff=0.0128086; ci95_lo=-0.00609568; ci95_hi=0.0344136; n_base=9; n_pos=3; n_neg=6
+SCALE_SAFE_VIEWEX_DET_TRIM_NUM,N1 fa_ep_per_1k_1pct,False,"full 95% CI in [-0.25, 0.25]",mean_diff=-1.23457; ci95_lo=-1.69753; ci95_hi=-0.848765; n_base=9; n_pos=0; n_neg=9
+SCALE_SAFE_VIEWEX_DET_TRIM_NUM,N1 candidate mean FAR,False,candidate mean <= 0.02,mean=0.024537; ci95_lo=0.00154321; ci95_hi=0.0486883; n_base=9
+SCALE_SAFE_VIEWEX_DET_TRIM_NUM,BEN_LVL far_point_1pct,True,95% CI upper <= 0.01,mean_diff=-0.00902778; ci95_lo=-0.0136574; ci95_hi=-0.00478395; n_base=9; n_pos=0; n_neg=8
+SCALE_SAFE_VIEWEX_DET_TRIM_NUM,BEN_LVL fa_ep_per_1k_1pct,True,95% CI upper <= 0.5,mean_diff=-1.08025; ci95_lo=-1.69753; ci95_hi=-0.540123; n_base=9; n_pos=0; n_neg=7
+SCALE_SAFE_VIEWEX_DET_TRIM_NUM,BEN_LVL candidate mean FAR,True,candidate mean <= 0.05,mean=0.00208333; ci95_lo=0.000540123; ci95_hi=0.0037037; n_base=9
+SCALE_SAFE_VIEWEX_DET_TRIM_NUM,BEN_LVL candidate episodes,True,candidate mean <= 3.5 episodes/1k,mean=0.308642; ci95_lo=0.0771605; ci95_hi=0.540123; n_base=9
+SCALE_SAFE_VIEWEX_DET_TRIM_NUM,BEN_AMP far_point_1pct,True,95% CI upper <= 0.01,mean_diff=-0.00640432; ci95_lo=-0.0115741; ci95_hi=-0.00262346; n_base=9; n_pos=0; n_neg=7
+SCALE_SAFE_VIEWEX_DET_TRIM_NUM,BEN_AMP fa_ep_per_1k_1pct,True,95% CI upper <= 0.5,mean_diff=-0.925926; ci95_lo=-1.54321; ci95_hi=-0.385802; n_base=9; n_pos=0; n_neg=6
+SCALE_SAFE_VIEWEX_DET_TRIM_NUM,BEN_AMP candidate mean FAR,True,candidate mean <= 0.05,mean=0.000308642; ci95_lo=0; ci95_hi=0.000925926; n_base=9
+SCALE_SAFE_VIEWEX_DET_TRIM_NUM,BEN_AMP candidate episodes,True,candidate mean <= 3.5 episodes/1k,mean=0.0771605; ci95_lo=0; ci95_hi=0.231481; n_base=9

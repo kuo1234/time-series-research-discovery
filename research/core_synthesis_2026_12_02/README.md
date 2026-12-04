@@ -399,3 +399,17 @@ N0、N1、BEN、W 的 FAR 與 ZFUSE 相同。
 
 4. **V2**：V1 通過後，在全新生成器的 12 個 base（2,520 張）凍結確認，不重用任何已曝光 seed。
 5. ChatGPT 原構想維持淘汰為主方法；K1 context-matched memory 維持降級為糾纏反例。
+
+---
+
+## 12. Stage 2（2026-12-03～04，Reviewer 授權後；append）
+
+完整報告：[`stage2/STAGE2_REPORT.md`](stage2/STAGE2_REPORT.md)；勘誤：[`stage2/ERRATA_STAGE1.md`](stage2/ERRATA_STAGE1.md)；Reviewer 原文：[`stage2/REVIEW_PR104_2026-12-03.md`](stage2/REVIEW_PR104_2026-12-03.md)。本節取代 §9、§11 中與下列結論衝突的判決。
+
+- **勘誤**：§10–§11 的 LBCA 結果只是 oracle-assisted headroom；N/BEN/W 等於 ZFUSE 是分支契約，不是 no-harm 證據；洩漏—覆蓋糾纏是已測介入的經驗取捨，不是定理（共 13 條）。
+- **【事實】attention 路徑成立**（pilot Block M，c／c̃ 成對介入）：阻擋事件外 token 讀取事件 token，事件外、像素不變的 token 72% 回到無事件狀態，H1 halo 分數效應消除 86%；阻擋同數量非事件 key 無效（事件特異）；洩漏分布在多層。
+- **【事實】影像／attention 修補不勝 0-encode 讀出路由**（Block D，兩臂 `NOT_DEMONSTRATED`）。
+- **【事實】排除含強事件的 view（context 歸屬式讀出，0 encode、0 訓練）穩定改善弱事件定位**：DEV +.046；新生成機制 9 個 base 上 +.102（9/9 base），但伴隨 episodes 與強覆蓋代價。
+- **【事實】長事件覆蓋保留規則在 24 個 DEV base 上預先指定重現（22/22），但在新生成機制上未重現（20/22）**：遮罩邊界依賴 NUM 兩端超標，新生成器上 recall 只有 .36。
+- **判決**：論文主軸＝機制與歸因（attention 路徑、halo 的局部與尺度兩條通道、context 歸屬讀出）；方法增量限於弱事件定位與 point FAR；對生成機制穩健的事件範圍推斷是下一個未解問題。
+- 計算：8,884／9,520 forward、0.452／4 GPU-device-hours、0 訓練；CONFIRM 未使用。

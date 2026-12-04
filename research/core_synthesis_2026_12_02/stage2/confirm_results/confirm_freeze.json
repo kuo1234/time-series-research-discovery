@@ -1,0 +1,96 @@
+{
+  "status": "FROZEN",
+  "preregistration": "PREREG_CONFIRM.md",
+  "prereg_sha256": "e126d04a7ddf4643ecd9879d850b31645f3d9d08c9183f3e6a295b34557143fe",
+  "seed_namespace": "S2H:CONF2:v1",
+  "base_ids": [
+    {
+      "family": "ARMA21_T",
+      "seed": 202701010001
+    },
+    {
+      "family": "DUALDRIFT",
+      "seed": 202701010002
+    },
+    {
+      "family": "SMOOTH_SV",
+      "seed": 202701010003
+    },
+    {
+      "family": "ARMA21_T",
+      "seed": 202701010004
+    },
+    {
+      "family": "DUALDRIFT",
+      "seed": 202701010005
+    },
+    {
+      "family": "SMOOTH_SV",
+      "seed": 202701010006
+    },
+    {
+      "family": "ARMA21_T",
+      "seed": 202701010007
+    },
+    {
+      "family": "DUALDRIFT",
+      "seed": 202701010008
+    },
+    {
+      "family": "SMOOTH_SV",
+      "seed": 202701010009
+    }
+  ],
+  "n_bases": 9,
+  "candidate_methods": [
+    "STITCHED_PRESERVE_DET_TRIM_NUM",
+    "PRESERVE_VIEWEX_DET_TRIM_NUM",
+    "SCALE_SAFE_VIEWEX_DET_TRIM_NUM"
+  ],
+  "primary_method": "STITCHED_PRESERVE_DET_TRIM_NUM",
+  "primary_endpoints": [
+    "WS weak_local_ap",
+    "WS strong_coverage_1pct",
+    "WS shift128_inner64_coverage_1pct",
+    "WS far_point_1pct",
+    "WS fa_ep_per_1k_1pct",
+    "WS vus_pr",
+    "S strong_coverage_1pct",
+    "S shift128_inner64_coverage_1pct",
+    "N0/N1 and BEN_LVL/BEN_AMP false-alarm guardrails"
+  ],
+  "threshold_policy": "outer-LOBO; DET_FAR=0.001; evaluation FAR=0.01",
+  "decision_rules": "followup2 22-item criteria; scope checks are secondary",
+  "bootstrap_seed": 202701010000,
+  "planned_encode_forwards": 5103,
+  "canonical_confirm_cap": 5739,
+  "canonical_confirm_remaining_at_plan": 5739,
+  "max_whole_bases_at_plan": 10,
+  "family_counts": {
+    "ARMA21_T": 3,
+    "DUALDRIFT": 3,
+    "SMOOTH_SV": 3
+  },
+  "scope_descriptions": {
+    "BUMP16_a0.5": "\u77ed\u6642\u7a0b\u5f31 BUMP scope check\uff1b\u7368\u7acb\u5831\u544a\uff0c\u4e0d\u4f75\u5165 primary \u5224\u5b9a\u3002",
+    "VAR64_a0.06": "\u5c40\u90e8\u8b8a\u7570\u5f31\u4e8b\u4ef6 scope check\uff1b\u7368\u7acb\u5831\u544a\uff0c\u4e0d\u4f75\u5165 primary \u5224\u5b9a\u3002",
+    "FREQ96_a0.1": "\u5c40\u90e8\u983b\u7387\u8b8a\u5316\u5f31\u4e8b\u4ef6 scope check\uff1b\u7368\u7acb\u5831\u544a\uff0c\u4e0d\u4f75\u5165 primary \u5224\u5b9a\u3002"
+  },
+  "max_encode_forwards": 5103,
+  "s2b_source_sha256": {
+    "s2_harness.py": "3e4ee846f4c5f7aa91ed322b135c4642d784e18d1b431986d86cfd4ed1a5eec0",
+    "run_part_a.py": "acaf3258dc146c3aefe8abf07f275f2cb77f3e1628770eec24f0ef0d0d51694a",
+    "run_followup1.py": "ad834e9e70e6b51ee35698c8cd6bd67361102ac281bb391ffcd96f0a4f061bc3",
+    "score_block_d.py": "f52e54c68555aa1741c843ed2b8f0609bd2096fcddcf2401fd673e56f932d0ca",
+    "analyze_headroom.py": "66249d43fe0a13861661c3325bb1dac515f21824dffbacb7b87ee3e0a992cb61",
+    "analyze_local_boundary.py": "e691588236a9679c871d0fe845983c6beffb52d43fc1f1578547c94616a26975"
+  },
+  "s2c_source_sha256": {
+    "s2_fork_encoder.py": "25b676c8f2d4f11e9bc6006a8979863301b8d3e9f60899bcd3e0228109001190",
+    "i96_core.py": "b67be82f986a0be68e44fd6aa0e4dc6e2f08b5c1a47c740708ef701d0df9f1f8",
+    "i94_pipeline.py": "ac1d3472c357f0cb6c59ed53e91f2f8d293aae316b3c3b6d1305569ad8c1128c",
+    "p2x_numeric.py": "f647c77e775793c16fc346993c48f739162219f87c02e343224b6351daaa9f9a"
+  },
+  "manifest_id": "356127fb99d89249441076b8e483f5e66a239ede2b5f099011de0396d21adeb3",
+  "render_gate_sha256": "fb6bca21f92d402a99c793fce2b1b4e99b88cc7ea6be25fe9284964f27ae516b"
+}

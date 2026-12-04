@@ -86,25 +86,21 @@ class ConfirmPipelineTests(unittest.TestCase):
         import tempfile
         from pathlib import Path
 
-        base_ids = [
-            {"family": family, "seed": seed}
-            for family, seed in zip(
-                ("ARMA21_T", "DUALDRIFT", "SMOOTH_SV"),
-                (202701010001, 202701010002, 202701010003),
-            )
-        ]
+        base_ids = runner.resolve_base_ids(runner.FROZEN_CONFIRM_BASE_COUNT)
         manifest = {
             "status": "FROZEN",
+            "preregistration": "PREREG_CONFIRM.md",
+            "prereg_sha256": runner.PREREG_CONFIRM_SHA256,
             "seed_namespace": "S2H:CONF2:v1",
             "base_ids": base_ids,
-            "candidate_methods": ["STITCHED_PRESERVE_DET_TRIM_NUM"],
+            "candidate_methods": list(runner.METHOD_CANDIDATES),
             "primary_method": "STITCHED_PRESERVE_DET_TRIM_NUM",
             "primary_endpoints": ["weak_local_ap"],
             "threshold_policy": "outer LOBO",
             "decision_rules": ["frozen before generation"],
-            "bootstrap_seed": 7,
-            "planned_encode_forwards": 3 * runner.FORWARDS_PER_BASE,
-            "max_encode_forwards": runner.MAX_BASES * runner.FORWARDS_PER_BASE,
+            "bootstrap_seed": runner.BOOTSTRAP_SEED,
+            "planned_encode_forwards": runner.FROZEN_CONFIRM_BASE_COUNT * runner.FORWARDS_PER_BASE,
+            "max_encode_forwards": runner.FROZEN_CONFIRM_BASE_COUNT * runner.FORWARDS_PER_BASE,
             "s2b_source_sha256": {"s2_harness.py": "test"},
             "s2c_source_sha256": {"i96_core.py": "test"},
         }
@@ -113,7 +109,7 @@ class ConfirmPipelineTests(unittest.TestCase):
             path.write_text(json.dumps(manifest))
             self.assertEqual(
                 runner.read_freeze(path)["planned_encode_forwards"],
-                3 * runner.FORWARDS_PER_BASE,
+                runner.FROZEN_CONFIRM_BASE_COUNT * runner.FORWARDS_PER_BASE,
             )
 
             manifest["planned_encode_forwards"] += 1
@@ -126,41 +122,40 @@ class ConfirmPipelineTests(unittest.TestCase):
             "summary": {
                 "phase_caps": {
                     "confirm": {
-                        "cap": 2520,
-                        "remaining": 2520,
+                        "cap": 5739,
+                        "remaining": 5739,
                         "used_or_reserved": 0,
                     }
                 }
             }
         }
-        four = runner.build_confirmation_plan(
-            4, runner.METHOD_CANDIDATES, snapshot
+        nine = runner.build_confirmation_plan(
+            9, runner.METHOD_CANDIDATES, snapshot
         )
-        self.assertEqual(four["planned_encode_forwards"], 4 * 567)
-        self.assertEqual(four["family_counts"], {
-            "ARMA21_T": 2, "DUALDRIFT": 1, "SMOOTH_SV": 1,
+        self.assertEqual(nine["planned_encode_forwards"], 9 * 567)
+        self.assertEqual(nine["family_counts"], {
+            "ARMA21_T": 3, "DUALDRIFT": 3, "SMOOTH_SV": 3,
         })
         self.assertEqual(
-            [row["seed"] for row in four["base_ids"]],
-            [202701010001, 202701010002, 202701010003, 202701010004],
+            [row["seed"] for row in nine["base_ids"]],
+            list(range(202701010001, 202701010010)),
         )
-        with self.assertRaisesRegex(ValueError, "at most 4 whole bases"):
+        with self.assertRaisesRegex(ValueError, "exactly 9 bases"):
             runner.build_confirmation_plan(
-                5, runner.METHOD_CANDIDATES, snapshot
+                8, runner.METHOD_CANDIDATES, snapshot
             )
 
-        expanded = {
+        insufficient = {
             "summary": {
                 "phase_caps": {
-                    "confirm": {"cap": 7000, "remaining": 7000},
+                    "confirm": {"cap": 5739, "remaining": 5102},
                 },
             },
         }
-        twelve = runner.build_confirmation_plan(
-            12, runner.METHOD_CANDIDATES, expanded
-        )
-        self.assertEqual(twelve["planned_encode_forwards"], 6804)
-        self.assertEqual(set(twelve["family_counts"].values()), {4})
+        with self.assertRaisesRegex(ValueError, "at most 8 whole bases"):
+            runner.build_confirmation_plan(
+                9, runner.METHOD_CANDIDATES, insufficient
+            )
 
     def test_candidate_set_and_forward_math_are_explicit(self):
         self.assertEqual(runner.FORWARDS_PER_BASE, 567)

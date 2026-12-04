@@ -24,8 +24,10 @@
 
 ## 目前狀態（主模型維護）
 
-1. Round 1（0 encode）：完成。S2E、S2F 負結果；S2B 發現 `ZFUSE_NUM`（LMP＋NUM）是很強的簡單對照，並以 0-encode 路由取得大部分 oracle-assisted headroom。
-2. 24-base 預先指定重現（0 encode）：`STITCHED_PRESERVE_DET_TRIM_NUM` 22/22 判準通過（合成 DEV、已曝光於 #97，非確認）。
-3. Encode pilot（Block M 機制、Block D 修補 vs 路由）：預先登記 v3 待 Sol R3 後凍結。
-4. 新資料凍結確認：待 pilot 判讀後另立預先登記。
-5. 最終整合報告：待完成。
+**已完成。整合報告：[`STAGE2_REPORT.md`](STAGE2_REPORT.md)。**
+
+1. Round 1（0 encode）：S2E、S2F 負結果；S2B 發現 `ZFUSE_NUM` 是強對照，0-encode 路由取得大部分 oracle-assisted headroom。
+2. 24-base 預先指定重現（0 encode）：`STITCHED_PRESERVE_DET_TRIM_NUM` 22/22（合成 DEV、已曝光於 #97，非確認）。
+3. Encode pilot（`PREREG_V1P.md`，`pilot_results/`）：Block M attention 路徑成立（ρ .718、R .860、空間特異）；Block D 影像／attention 修補 `NOT_DEMONSTRATED`。
+4. 新生成機制凍結確認（`PREREG_CONFIRM.md`，`confirm_results/`）：H1 未重現（20/22，長事件覆蓋增益不外推）；H2 view exclusion 弱定位 +.102（9/9 base）但守門未過；H3 相對原 ViT4TS 支持。
+5. 計算：8,884／9,520 forward，GPU 0.452／4 device-hours，0 訓練。

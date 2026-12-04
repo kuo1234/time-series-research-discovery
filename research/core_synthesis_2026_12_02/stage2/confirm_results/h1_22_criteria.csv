@@ -1,0 +1,23 @@
+criterion,passed,required,observed
+WS shift128_inner64_coverage_1pct,False,mean difference >= 0.1; 95% CI lower > 0,mean_diff=0.0451389; ci95_lo=0.00289352; ci95_hi=0.113426; n_base=9; n_pos=3; n_neg=0
+WS strong_coverage_1pct,False,mean difference >= 0.03; 95% CI lower > 0,mean_diff=0.0185909; ci95_lo=0.00130208; ci95_hi=0.0485388; n_base=9; n_pos=3; n_neg=0
+WS weak_local_ap,True,95% CI lower >= -0.02,mean_diff=0; ci95_lo=0; ci95_hi=0; n_base=9; n_pos=0; n_neg=0
+WS vus_pr,True,95% CI lower >= -0.02,mean_diff=0.00422407; ci95_lo=0.000458193; ci95_hi=0.00958827; n_base=9; n_pos=3; n_neg=0
+WS far_point_1pct,True,95% CI upper <= 0.01,mean_diff=0; ci95_lo=0; ci95_hi=0; n_base=9; n_pos=0; n_neg=0
+WS fa_ep_per_1k_1pct,True,95% CI upper <= 0.25,mean_diff=0; ci95_lo=0; ci95_hi=0; n_base=9; n_pos=0; n_neg=0
+S strong_coverage_1pct,True,95% CI lower >= -0.05,mean_diff=0.0162037; ci95_lo=0.000289352; ci95_hi=0.0454282; n_base=9; n_pos=3; n_neg=0
+S shift128_inner64_coverage_1pct,True,95% CI lower >= -0.05,mean_diff=0.0387731; ci95_lo=0; ci95_hi=0.104745; n_base=9; n_pos=2; n_neg=0
+N0 far_point_1pct,True,"full 95% CI in [-0.005, 0.005]",mean_diff=0; ci95_lo=0; ci95_hi=0; n_base=9; n_pos=0; n_neg=0
+N0 fa_ep_per_1k_1pct,True,"full 95% CI in [-0.25, 0.25]",mean_diff=0; ci95_lo=0; ci95_hi=0; n_base=9; n_pos=0; n_neg=0
+N0 candidate mean FAR,True,candidate mean <= 0.02,mean=0.00887346; ci95_lo=0.0066358; ci95_hi=0.0112654; n_base=9
+N1 far_point_1pct,True,"full 95% CI in [-0.005, 0.005]",mean_diff=0; ci95_lo=0; ci95_hi=0; n_base=9; n_pos=0; n_neg=0
+N1 fa_ep_per_1k_1pct,True,"full 95% CI in [-0.25, 0.25]",mean_diff=0; ci95_lo=0; ci95_hi=0; n_base=9; n_pos=0; n_neg=0
+N1 candidate mean FAR,True,candidate mean <= 0.02,mean=0.0117284; ci95_lo=0.00709877; ci95_hi=0.0161265; n_base=9
+BEN_LVL far_point_1pct,True,95% CI upper <= 0.01,mean_diff=0; ci95_lo=0; ci95_hi=0; n_base=9; n_pos=0; n_neg=0
+BEN_LVL fa_ep_per_1k_1pct,True,95% CI upper <= 0.5,mean_diff=0; ci95_lo=0; ci95_hi=0; n_base=9; n_pos=0; n_neg=0
+BEN_LVL candidate mean FAR,True,candidate mean <= 0.05,mean=0.0111111; ci95_lo=0.00686728; ci95_hi=0.0158951; n_base=9
+BEN_LVL candidate episodes,True,candidate mean <= 3.5 episodes/1k,mean=1.38889; ci95_lo=0.925926; ci95_hi=1.85185; n_base=9
+BEN_AMP far_point_1pct,True,95% CI upper <= 0.01,mean_diff=0; ci95_lo=0; ci95_hi=0; n_base=9; n_pos=0; n_neg=0
+BEN_AMP fa_ep_per_1k_1pct,True,95% CI upper <= 0.5,mean_diff=0; ci95_lo=0; ci95_hi=0; n_base=9; n_pos=0; n_neg=0
+BEN_AMP candidate mean FAR,True,candidate mean <= 0.05,mean=0.00671296; ci95_lo=0.0029321; ci95_hi=0.0118056; n_base=9
+BEN_AMP candidate episodes,True,candidate mean <= 3.5 episodes/1k,mean=1.00309; ci95_lo=0.462963; ci95_hi=1.62037; n_base=9

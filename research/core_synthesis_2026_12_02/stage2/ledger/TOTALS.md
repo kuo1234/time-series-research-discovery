@@ -1,13 +1,15 @@
 # Stage 2 計算用量彙總（主模型維護）
 
-更新：2026-12-03（Round 1 結束時）
+更新：2026-12-04（Stage 2 結束）。權威紀錄：`canonical_stage2.jsonl`（遠端 `~/core2612/S2_LEDGER/` 鏡像），查詢 `python3 ledger_status.py`。
 
-| 代理 | 配額 | 已用 forward | 新輸入影像 | GPU 秒 | 來源 |
-|---|---:|---:|---:|---:|---|
-| S2C_forkenc | 200 | 182 | 33 | 1.323 | `S2C_forkenc.jsonl` |
-| 其他 Round 1 代理（S2B、S2D、S2E、S2F） | 0 | 0 | 0 | 0 | 報告聲明 |
-| **合計** | | **182** | **33** | **1.323** | |
+| 項目 | forward | 備註 |
+|---|---:|---|
+| 歷史（S2C parity／fork 測試） | 182 | Round 1 |
+| Pilot smoke | 108 | 第一次 54 因結果檔序列化失敗，照算 |
+| Pilot Block M | 2,139 | 7 臂 |
+| Pilot Block D 主臂 | 1,352 | D_KB、D_INTERP 各 676 |
+| Pilot Block D sham | 0 | 未觸發 |
+| CONF2 確認 | 5,103 | 9 base × 567 |
+| **合計** | **8,884** | 上限 9,520；剩 636 |
 
-剩餘額度（保守計數）：探索 7,000 − 182 = **6,818**；確認保留 **2,520**；合計硬上限剩 **9,338**。GPU-device-hours 已用約 0.0004 h／4 h。
-
-Throughput（S2C 實測，batch 64）：無遮罩 197.5 img/s、全層 key-block 146.2 img/s；encode 上限才是本階段的實際約束，GPU 時數不是。
+GPU-device-hours：0.452／4（含失敗 smoke 的保守 0.25 預留；CONF2 實際 encode GPU 時間 25.9 秒）。0 訓練；CONFIRM 未使用。
