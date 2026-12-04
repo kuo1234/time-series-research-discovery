@@ -407,9 +407,9 @@ N0、N1、BEN、W 的 FAR 與 ZFUSE 相同。
 完整報告：[`stage2/STAGE2_REPORT.md`](stage2/STAGE2_REPORT.md)；勘誤：[`stage2/ERRATA_STAGE1.md`](stage2/ERRATA_STAGE1.md)；Reviewer 原文：[`stage2/REVIEW_PR104_2026-12-03.md`](stage2/REVIEW_PR104_2026-12-03.md)。本節取代 §9、§11 中與下列結論衝突的判決。
 
 - **勘誤**：§10–§11 的 LBCA 結果只是 oracle-assisted headroom；N/BEN/W 等於 ZFUSE 是分支契約，不是 no-harm 證據；洩漏—覆蓋糾纏是已測介入的經驗取捨，不是定理（共 13 條）。
-- **【事實】attention 路徑成立**（pilot Block M，c／c̃ 成對介入）：阻擋事件外 token 讀取事件 token，事件外、像素不變的 token 72% 回到無事件狀態，H1 halo 分數效應消除 86%；阻擋同數量非事件 key 無效（事件特異）；洩漏分布在多層。
-- **【事實】影像／attention 修補不勝 0-encode 讀出路由**（Block D，兩臂 `NOT_DEMONSTRATED`）。
-- **【事實】排除含強事件的 view（context 歸屬式讀出，0 encode、0 訓練）穩定改善弱事件定位**：DEV +.046；新生成機制 9 個 base 上 +.102（9/9 base），但伴隨 episodes 與強覆蓋代價。
-- **【事實】長事件覆蓋保留規則在 24 個 DEV base 上預先指定重現（22/22），但在新生成機制上未重現（20/22）**：遮罩邊界依賴 NUM 兩端超標，新生成器上 recall 只有 .36。
-- **判決**：論文主軸＝機制與歸因（attention 路徑、halo 的局部與尺度兩條通道、context 歸屬讀出）；方法增量限於弱事件定位與 point FAR；對生成機制穩健的事件範圍推斷是下一個未解問題。
-- 計算：8,884／9,520 forward、0.452／4 GPU-device-hours、0 訓練；CONFIRM 未使用。
+- **【事實】attention 路徑（DEV 設定）**：六個已曝光合成 DEV base、36 個 S 條件，以 oracle raster footprint 對 c/c̃ 成對施作全 12 層 `key_block`，像素不變 token 的平均餘弦距離縮減 71.8% [70.1%,73.6%]，固定 reference 的 H1 LMP 配對效應縮減 86.0% [84.6%,87.4%]；在 137 個可放置 view 上，事件位置阻擋的縮減大於位移對照（Δρ=.957）。層段與 CLS 結果只作敏感度描述。
+- **【事實】Block D（6 DEV base）**：影像內插重繪與 attention 遮罩修補都未證實在 WS weak local AP 上優於 0-encode 的 view exclusion（`NOT_DEMONSTRATED`）；內插在次要指標的優勢只作探索。
+- **【事實】view exclusion（以估計遮罩排除相交 query view，不增加 encode 或訓練）**：WS weak AP 在 pilot DEV +.0455（探索性）、CONF2 次要 H2 +.102（9/9 base），但 H2 因 episodes 與 S-only 強覆蓋守門未過而整體不支持（2/4）。
+- **【事實】長事件覆蓋保留規則**：24 個未用於本輪選臂的合成 DEV base 上 22/22；新生成機制 9 個 base 上唯一主要假說 H1 **未重現**（20/22，WS inner64 +.045、強覆蓋 +.019 未達最小增量；遮罩 recall .361 是可能解釋，未經介入確認）。
+- **判決**：論文主軸＝機制與歸因；方法層面相對原 ViT4TS 的弱定位、VUS、point FAR 改善屬次要結果，並伴隨長事件覆蓋與 episodes 代價；對生成機制穩健的事件範圍推斷是下一個未解問題。CONF2 未做 matched-FP、未保存逐 view 分數；contextual 與真實資料未測。
+- 計算：8,884／9,520 forward（含第一次失敗的 smoke；重跑與額度調整見 [`stage2/PILOT_DEVIATIONS.md`](stage2/PILOT_DEVIATIONS.md)）、0.452／4 GPU-device-hours、0 訓練。本輪 CONF2 與未使用的 Stage 1 CONFIRM 保留集是不同資料。
