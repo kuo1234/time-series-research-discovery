@@ -1,0 +1,5 @@
+audit,value
+no_ctilde_conditions,36
+det_trim_num_trigger_conditions_unified,6
+det_trim_num_trigger_condition_names_unified,"['AR2_202612010001|BEN_LVL', 'SEAS_202612010002|W|SPIKE4_a0.4', 'RWS_202612010001|BEN_LVL', 'RWS_202612010002|BEN_LVL', 'RWS_202612010002|W|SHIFT32_a0.4', 'RWS_202612010002|W|SPIKE4_a0.4']"
+h3_old_contract_trigger_count_36,6

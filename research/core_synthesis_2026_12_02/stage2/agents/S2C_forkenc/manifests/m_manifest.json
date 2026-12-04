@@ -1,0 +1,140 @@
+{
+  "DISP_definition": "translate the complete unique K patch-column set without wrap; preserve count, gaps, and span width; require every displaced column to be at least two columns from every K column; one NumPy Generator seed 20261204, sorted condition/view order",
+  "ID3_definition": "SHIFT128_a3 S conditions only; K-nonempty views; identity layers 10-12, include_cls=True, paired c/c-tilde",
+  "INTERP_definition": "\u00a78.2 strong span [start,end), explicit endpoint interpolation; c and ctilde use c Own.fit; select the same views where c_interp versus c has raster pixel differences",
+  "INTERP_exact_unique_forwards": 183,
+  "INTERP_scheduled_forwards": 183,
+  "INTERP_status": "manifested",
+  "O_definition": "list all patches whose c and I1 c-tilde 16x16 pixels compare bitwise equal; separately list equal patches inside the column-expanded K (excluded from outside-K token analysis) and non-equal patches",
+  "block": "M",
+  "builder_script_sha256": "3a67e37865bfa2c991e883315e01007d02515f34eb1e0cbc97095dea3ccd0084",
+  "conditions": [
+    "AR2_202612010001|S|SHIFT128_a3|FAR",
+    "AR2_202612010001|S|SHIFT128_a3|NEAR",
+    "AR2_202612010001|S|SHIFT128_a3|SAME",
+    "AR2_202612010001|S|SPIKE4_a5|FAR",
+    "AR2_202612010001|S|SPIKE4_a5|NEAR",
+    "AR2_202612010001|S|SPIKE4_a5|SAME",
+    "AR2_202612010002|S|SHIFT128_a3|FAR",
+    "AR2_202612010002|S|SHIFT128_a3|NEAR",
+    "AR2_202612010002|S|SHIFT128_a3|SAME",
+    "AR2_202612010002|S|SPIKE4_a5|FAR",
+    "AR2_202612010002|S|SPIKE4_a5|NEAR",
+    "AR2_202612010002|S|SPIKE4_a5|SAME",
+    "RWS_202612010001|S|SHIFT128_a3|FAR",
+    "RWS_202612010001|S|SHIFT128_a3|NEAR",
+    "RWS_202612010001|S|SHIFT128_a3|SAME",
+    "RWS_202612010001|S|SPIKE4_a5|FAR",
+    "RWS_202612010001|S|SPIKE4_a5|NEAR",
+    "RWS_202612010001|S|SPIKE4_a5|SAME",
+    "RWS_202612010002|S|SHIFT128_a3|FAR",
+    "RWS_202612010002|S|SHIFT128_a3|NEAR",
+    "RWS_202612010002|S|SHIFT128_a3|SAME",
+    "RWS_202612010002|S|SPIKE4_a5|FAR",
+    "RWS_202612010002|S|SPIKE4_a5|NEAR",
+    "RWS_202612010002|S|SPIKE4_a5|SAME",
+    "SEAS_202612010001|S|SHIFT128_a3|FAR",
+    "SEAS_202612010001|S|SHIFT128_a3|NEAR",
+    "SEAS_202612010001|S|SHIFT128_a3|SAME",
+    "SEAS_202612010001|S|SPIKE4_a5|FAR",
+    "SEAS_202612010001|S|SPIKE4_a5|NEAR",
+    "SEAS_202612010001|S|SPIKE4_a5|SAME",
+    "SEAS_202612010002|S|SHIFT128_a3|FAR",
+    "SEAS_202612010002|S|SHIFT128_a3|NEAR",
+    "SEAS_202612010002|S|SHIFT128_a3|SAME",
+    "SEAS_202612010002|S|SPIKE4_a5|FAR",
+    "SEAS_202612010002|S|SPIKE4_a5|NEAR",
+    "SEAS_202612010002|S|SPIKE4_a5|SAME"
+  ],
+  "counts": {
+    "DISP_placed_pairs": 137,
+    "DISP_unplaced_pairs": 46,
+    "INTERP_forward_count": 183,
+    "INTERP_scheduled_forward_count": 183,
+    "INTERP_status": "manifested",
+    "M_forward_upper_cap": 2450,
+    "M_scheduled_exact_unique_forwards": 2139,
+    "SHIFT128_K_nonempty_condition_views_ID3": 109,
+    "all_S_K_nonempty_condition_views": 183,
+    "draft_budget_formula_for_six_183_pairs_plus_ID3": 2414,
+    "known_arms_exact_unique_forwards": 1956
+  },
+  "format_version": 1,
+  "forward_counts": {
+    "DISP": {
+      "c_or_repaired_c_input_rows": 137,
+      "ctilde_or_repaired_ctilde_input_rows": 137,
+      "exact_unique_forwards_by_image_bytes_plus_intervention": 274,
+      "paired_input_rows_before_exact_cache_dedupe": 274
+    },
+    "ID3": {
+      "c_or_repaired_c_input_rows": 109,
+      "ctilde_or_repaired_ctilde_input_rows": 109,
+      "exact_unique_forwards_by_image_bytes_plus_intervention": 218,
+      "paired_input_rows_before_exact_cache_dedupe": 218
+    },
+    "INTERP": {
+      "distinct_condition_view_pairs": 183,
+      "exact_unique_forwards_by_image_bytes_plus_intervention": 183,
+      "paired_input_rows_before_exact_cache_dedupe": 366,
+      "raster_nonempty_views": 183,
+      "removed_by_7_6_cap_rule": false,
+      "scheduled_forwards": 183,
+      "status": "manifested",
+      "view_manifest_rows": 756
+    },
+    "KB_ALL": {
+      "c_or_repaired_c_input_rows": 183,
+      "ctilde_or_repaired_ctilde_input_rows": 183,
+      "exact_unique_forwards_by_image_bytes_plus_intervention": 366,
+      "paired_input_rows_before_exact_cache_dedupe": 366
+    },
+    "KB_CLSOPEN": {
+      "c_or_repaired_c_input_rows": 183,
+      "ctilde_or_repaired_ctilde_input_rows": 183,
+      "exact_unique_forwards_by_image_bytes_plus_intervention": 366,
+      "paired_input_rows_before_exact_cache_dedupe": 366
+    },
+    "KB_EARLY": {
+      "c_or_repaired_c_input_rows": 183,
+      "ctilde_or_repaired_ctilde_input_rows": 183,
+      "exact_unique_forwards_by_image_bytes_plus_intervention": 366,
+      "paired_input_rows_before_exact_cache_dedupe": 366
+    },
+    "KB_LATE": {
+      "c_or_repaired_c_input_rows": 183,
+      "ctilde_or_repaired_ctilde_input_rows": 183,
+      "exact_unique_forwards_by_image_bytes_plus_intervention": 366,
+      "paired_input_rows_before_exact_cache_dedupe": 366
+    }
+  },
+  "input_artifacts": {
+    "d_fold_masks_sha256": "d42c4830794ad37bdc739f11f96b4e7baa2bf4707f880852f4cbb1cc815741ea",
+    "d_fold_masks_source_sha256": "7498906d4c72a538119fbc3425a306999d5e57aff371a37edf9bea79a05c0588",
+    "i1_ledger_sha256": "f2d4965c7e5a7263608a15f9fe99bb1994acc5367b4f7ac3697190b49af5c67e",
+    "p1_cache_manifest_sha256": "a0e82d49d77facd161212d991522d4cb5f83fa4b324900f8d46aec9fe46dfa18",
+    "p1_plan_sha256": "c959140284074d4b8a66df7c666c85b3c16a44f5c6889b1bda1249017f0136f0",
+    "verified_raw_inputs_sha256": "de0319a6dbc1b8f1093b7eaddac0372fd7175dc358a191702baf56dd525c8fdf"
+  },
+  "n_conditions": 36,
+  "n_view_rows": 756,
+  "outputs": {
+    "m_forward_counts.json": "5332604b5cd346c05aed3523cd3310c7c054a38e89b937cdd1a66749aa1cf2c9",
+    "m_interp_sequences.npz": "27ba787cdfddc3fcf4760c26b79e1952d2657191e5dc6f5c5eec4f40798ac85e",
+    "m_interp_view_manifest.jsonl": "3d8215bb5d06d138d98b6015d3c4d4c0ecce11edc6661588bdb75019567db4f1",
+    "m_token_masks.npz": "0e8a4c2aec9613038c5a863a8e1b57cb8fda17e488d853299463cd9a3cbaf203",
+    "m_view_manifest.jsonl": "02a854eb3fabe19e73ae393aa8cb99828aa15116f65aed7e4efeadd64718a6bc"
+  },
+  "raster_K_definition": "exact c versus I1 c-tilde changed pixel columns in the same view; map pixel column // 16 to patch column; expand each selected patch column across all 15 patch rows",
+  "renderer": {
+    "i94_fixture_sha256": "32634634817d82765d116e4f81166e45af7ba2ae529dddb886f2a25ab0484300",
+    "i94_pipeline_sha256": "ac1d3472c357f0cb6c59ed53e91f2f8d293aae316b3c3b6d1305569ad8c1128c",
+    "i96_core_sha256": "b67be82f986a0be68e44fd6aa0e4dc6e2f08b5c1a47c740708ef701d0df9f1f8",
+    "numpy": "1.26.4"
+  },
+  "status": "CPU_manifest_only_no_encode",
+  "verified_i1_ctilde_render_exact": 36,
+  "verified_p1_original_render_exact": 144,
+  "verified_raw_h1_and_p1_exact": 144,
+  "views_per_condition": 21
+}

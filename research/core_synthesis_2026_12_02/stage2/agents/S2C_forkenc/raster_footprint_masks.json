@@ -1,0 +1,10124 @@
+{
+  "n_bases": 6,
+  "bases": [
+    "AR2_202612010001",
+    "AR2_202612010002",
+    "SEAS_202612010001",
+    "SEAS_202612010002",
+    "RWS_202612010001",
+    "RWS_202612010002"
+  ],
+  "n_conditions": 144,
+  "methods": [
+    "DECAY_DET_TRIM_NUM",
+    "DECAY_DET_TRIM_TILE",
+    "GATE_CP_SEGMENT_NUM",
+    "GATE_CP_SEGMENT_TILE",
+    "GATE_DET_TRIM_NUM",
+    "GATE_DET_TRIM_TILE",
+    "GATE_HYSTERESIS_NUM",
+    "GATE_HYSTERESIS_TILE",
+    "VIEW_EXCLUDE_DET_TRIM_NUM",
+    "VIEW_EXCLUDE_DET_TRIM_TILE"
+  ],
+  "n_masks": 1440,
+  "mask_shape": [
+    144,
+    10,
+    1440
+  ],
+  "mask_point_mismatch_rows_vs_archived_s2b": 0,
+  "forward_view_mismatch_rows_vs_archived_s2b": 0,
+  "current_rule_mask_point_mismatch_rows_vs_archived_s2b": 26,
+  "current_rule_forward_view_mismatch_rows_vs_archived_s2b": 8,
+  "archive_rule_overrides": {
+    "GATE_CP_SEGMENT_TILE/NUM": "CP_SEGMENT_PM32 historical \u00b132 search; reproduces archived S2B mask"
+  },
+  "label_free_candidate_mask_reconstruction_matches_s2b": true,
+  "s2b_artifacts": {
+    "s2_harness.py": "3e4ee846f4c5f7aa91ed322b135c4642d784e18d1b431986d86cfd4ed1a5eec0",
+    "s2_manifest_harness.py": "3280a8ad470ca5afed86a4a8e32fa74ebc277cefa893a1e7c848659676572316",
+    "s2_manifest.json": "225518eb22306f50ce07c75406f4b007e24d92cf3fd731f74c4d358cde5b5c50",
+    "mask_diagnostics.csv": "9827b9ac93c80f93861dce655f8e54793e9cdf6034029203ac65d0274c94b64b",
+    "forward_view_requests.csv": "a7abaa307b62542449f08fc8cde315a16e47219c0b92bdb965bfacfeef4052d5",
+    "mask_reconstruction_comparison.csv": "2544a60bb91fb0b40edb45a9fbe8611ec3e1e63b8041d88368e4d3c189efab30"
+  },
+  "numpy": "2.5.3",
+  "mask_bundle_sha256": "4d75e66fbd1c1301208efacff7d586cc487a1bad443c4ece5680dafe0c52788f",
+  "requested_view_ids": {
+    "AR2_202612010001|BEN_AMP|DECAY_DET_TRIM_NUM": [],
+    "AR2_202612010001|BEN_AMP|DECAY_DET_TRIM_TILE": [],
+    "AR2_202612010001|BEN_AMP|GATE_CP_SEGMENT_NUM": [],
+    "AR2_202612010001|BEN_AMP|GATE_CP_SEGMENT_TILE": [],
+    "AR2_202612010001|BEN_AMP|GATE_DET_TRIM_NUM": [],
+    "AR2_202612010001|BEN_AMP|GATE_DET_TRIM_TILE": [],
+    "AR2_202612010001|BEN_AMP|GATE_HYSTERESIS_NUM": [],
+    "AR2_202612010001|BEN_AMP|GATE_HYSTERESIS_TILE": [],
+    "AR2_202612010001|BEN_AMP|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "AR2_202612010001|BEN_AMP|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "AR2_202612010001|BEN_LVL|DECAY_DET_TRIM_NUM": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "AR2_202612010001|BEN_LVL|DECAY_DET_TRIM_TILE": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "AR2_202612010001|BEN_LVL|GATE_CP_SEGMENT_NUM": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "AR2_202612010001|BEN_LVL|GATE_CP_SEGMENT_TILE": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "AR2_202612010001|BEN_LVL|GATE_DET_TRIM_NUM": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "AR2_202612010001|BEN_LVL|GATE_DET_TRIM_TILE": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "AR2_202612010001|BEN_LVL|GATE_HYSTERESIS_NUM": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "AR2_202612010001|BEN_LVL|GATE_HYSTERESIS_TILE": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "AR2_202612010001|BEN_LVL|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "AR2_202612010001|BEN_LVL|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "AR2_202612010001|N0|DECAY_DET_TRIM_NUM": [],
+    "AR2_202612010001|N0|DECAY_DET_TRIM_TILE": [],
+    "AR2_202612010001|N0|GATE_CP_SEGMENT_NUM": [],
+    "AR2_202612010001|N0|GATE_CP_SEGMENT_TILE": [],
+    "AR2_202612010001|N0|GATE_DET_TRIM_NUM": [],
+    "AR2_202612010001|N0|GATE_DET_TRIM_TILE": [],
+    "AR2_202612010001|N0|GATE_HYSTERESIS_NUM": [],
+    "AR2_202612010001|N0|GATE_HYSTERESIS_TILE": [],
+    "AR2_202612010001|N0|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "AR2_202612010001|N0|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "AR2_202612010001|N1|DECAY_DET_TRIM_NUM": [],
+    "AR2_202612010001|N1|DECAY_DET_TRIM_TILE": [],
+    "AR2_202612010001|N1|GATE_CP_SEGMENT_NUM": [],
+    "AR2_202612010001|N1|GATE_CP_SEGMENT_TILE": [],
+    "AR2_202612010001|N1|GATE_DET_TRIM_NUM": [],
+    "AR2_202612010001|N1|GATE_DET_TRIM_TILE": [],
+    "AR2_202612010001|N1|GATE_HYSTERESIS_NUM": [],
+    "AR2_202612010001|N1|GATE_HYSTERESIS_TILE": [],
+    "AR2_202612010001|N1|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "AR2_202612010001|N1|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "AR2_202612010001|S|SHIFT128_a3|FAR|DECAY_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|FAR|DECAY_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|FAR|GATE_CP_SEGMENT_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|FAR|GATE_CP_SEGMENT_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|FAR|GATE_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|FAR|GATE_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|FAR|GATE_HYSTERESIS_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|FAR|GATE_HYSTERESIS_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|NEAR|DECAY_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|NEAR|DECAY_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|NEAR|GATE_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|NEAR|GATE_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|NEAR|GATE_HYSTERESIS_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|NEAR|GATE_HYSTERESIS_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|SAME|DECAY_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|SAME|DECAY_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|SAME|GATE_CP_SEGMENT_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|SAME|GATE_CP_SEGMENT_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|SAME|GATE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|SAME|GATE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|SAME|GATE_HYSTERESIS_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|SAME|GATE_HYSTERESIS_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|S|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|FAR|DECAY_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|FAR|DECAY_DET_TRIM_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|FAR|GATE_CP_SEGMENT_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|FAR|GATE_CP_SEGMENT_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|FAR|GATE_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|FAR|GATE_DET_TRIM_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|FAR|GATE_HYSTERESIS_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|FAR|GATE_HYSTERESIS_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|NEAR|DECAY_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|NEAR|DECAY_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|NEAR|GATE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|NEAR|GATE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|NEAR|GATE_HYSTERESIS_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|NEAR|GATE_HYSTERESIS_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|SAME|DECAY_DET_TRIM_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|SAME|DECAY_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|SAME|GATE_CP_SEGMENT_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|SAME|GATE_CP_SEGMENT_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|SAME|GATE_DET_TRIM_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|SAME|GATE_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|SAME|GATE_HYSTERESIS_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|SAME|GATE_HYSTERESIS_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|S|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "AR2_202612010001|W|SHIFT32_a0.4|DECAY_DET_TRIM_NUM": [],
+    "AR2_202612010001|W|SHIFT32_a0.4|DECAY_DET_TRIM_TILE": [],
+    "AR2_202612010001|W|SHIFT32_a0.4|GATE_CP_SEGMENT_NUM": [],
+    "AR2_202612010001|W|SHIFT32_a0.4|GATE_CP_SEGMENT_TILE": [],
+    "AR2_202612010001|W|SHIFT32_a0.4|GATE_DET_TRIM_NUM": [],
+    "AR2_202612010001|W|SHIFT32_a0.4|GATE_DET_TRIM_TILE": [],
+    "AR2_202612010001|W|SHIFT32_a0.4|GATE_HYSTERESIS_NUM": [],
+    "AR2_202612010001|W|SHIFT32_a0.4|GATE_HYSTERESIS_TILE": [],
+    "AR2_202612010001|W|SHIFT32_a0.4|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "AR2_202612010001|W|SHIFT32_a0.4|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "AR2_202612010001|W|SPIKE4_a0.4|DECAY_DET_TRIM_NUM": [],
+    "AR2_202612010001|W|SPIKE4_a0.4|DECAY_DET_TRIM_TILE": [],
+    "AR2_202612010001|W|SPIKE4_a0.4|GATE_CP_SEGMENT_NUM": [],
+    "AR2_202612010001|W|SPIKE4_a0.4|GATE_CP_SEGMENT_TILE": [],
+    "AR2_202612010001|W|SPIKE4_a0.4|GATE_DET_TRIM_NUM": [],
+    "AR2_202612010001|W|SPIKE4_a0.4|GATE_DET_TRIM_TILE": [],
+    "AR2_202612010001|W|SPIKE4_a0.4|GATE_HYSTERESIS_NUM": [],
+    "AR2_202612010001|W|SPIKE4_a0.4|GATE_HYSTERESIS_TILE": [],
+    "AR2_202612010001|W|SPIKE4_a0.4|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "AR2_202612010001|W|SPIKE4_a0.4|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "AR2_202612010002|BEN_AMP|DECAY_DET_TRIM_NUM": [],
+    "AR2_202612010002|BEN_AMP|DECAY_DET_TRIM_TILE": [],
+    "AR2_202612010002|BEN_AMP|GATE_CP_SEGMENT_NUM": [],
+    "AR2_202612010002|BEN_AMP|GATE_CP_SEGMENT_TILE": [],
+    "AR2_202612010002|BEN_AMP|GATE_DET_TRIM_NUM": [],
+    "AR2_202612010002|BEN_AMP|GATE_DET_TRIM_TILE": [],
+    "AR2_202612010002|BEN_AMP|GATE_HYSTERESIS_NUM": [],
+    "AR2_202612010002|BEN_AMP|GATE_HYSTERESIS_TILE": [],
+    "AR2_202612010002|BEN_AMP|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "AR2_202612010002|BEN_AMP|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "AR2_202612010002|BEN_LVL|DECAY_DET_TRIM_NUM": [],
+    "AR2_202612010002|BEN_LVL|DECAY_DET_TRIM_TILE": [],
+    "AR2_202612010002|BEN_LVL|GATE_CP_SEGMENT_NUM": [],
+    "AR2_202612010002|BEN_LVL|GATE_CP_SEGMENT_TILE": [],
+    "AR2_202612010002|BEN_LVL|GATE_DET_TRIM_NUM": [],
+    "AR2_202612010002|BEN_LVL|GATE_DET_TRIM_TILE": [],
+    "AR2_202612010002|BEN_LVL|GATE_HYSTERESIS_NUM": [],
+    "AR2_202612010002|BEN_LVL|GATE_HYSTERESIS_TILE": [],
+    "AR2_202612010002|BEN_LVL|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "AR2_202612010002|BEN_LVL|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "AR2_202612010002|N0|DECAY_DET_TRIM_NUM": [],
+    "AR2_202612010002|N0|DECAY_DET_TRIM_TILE": [],
+    "AR2_202612010002|N0|GATE_CP_SEGMENT_NUM": [],
+    "AR2_202612010002|N0|GATE_CP_SEGMENT_TILE": [],
+    "AR2_202612010002|N0|GATE_DET_TRIM_NUM": [],
+    "AR2_202612010002|N0|GATE_DET_TRIM_TILE": [],
+    "AR2_202612010002|N0|GATE_HYSTERESIS_NUM": [],
+    "AR2_202612010002|N0|GATE_HYSTERESIS_TILE": [],
+    "AR2_202612010002|N0|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "AR2_202612010002|N0|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "AR2_202612010002|N1|DECAY_DET_TRIM_NUM": [],
+    "AR2_202612010002|N1|DECAY_DET_TRIM_TILE": [],
+    "AR2_202612010002|N1|GATE_CP_SEGMENT_NUM": [],
+    "AR2_202612010002|N1|GATE_CP_SEGMENT_TILE": [],
+    "AR2_202612010002|N1|GATE_DET_TRIM_NUM": [],
+    "AR2_202612010002|N1|GATE_DET_TRIM_TILE": [],
+    "AR2_202612010002|N1|GATE_HYSTERESIS_NUM": [],
+    "AR2_202612010002|N1|GATE_HYSTERESIS_TILE": [],
+    "AR2_202612010002|N1|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "AR2_202612010002|N1|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "AR2_202612010002|S|SHIFT128_a3|FAR|DECAY_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|FAR|DECAY_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|FAR|GATE_CP_SEGMENT_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|FAR|GATE_CP_SEGMENT_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|FAR|GATE_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|FAR|GATE_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|FAR|GATE_HYSTERESIS_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|FAR|GATE_HYSTERESIS_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|NEAR|DECAY_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|NEAR|DECAY_DET_TRIM_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|NEAR|GATE_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|NEAR|GATE_DET_TRIM_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|NEAR|GATE_HYSTERESIS_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|NEAR|GATE_HYSTERESIS_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|SAME|DECAY_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|SAME|DECAY_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|SAME|GATE_CP_SEGMENT_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|SAME|GATE_CP_SEGMENT_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|SAME|GATE_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|SAME|GATE_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|SAME|GATE_HYSTERESIS_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|SAME|GATE_HYSTERESIS_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|S|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|FAR|DECAY_DET_TRIM_NUM": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|FAR|DECAY_DET_TRIM_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|FAR|GATE_CP_SEGMENT_NUM": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|FAR|GATE_CP_SEGMENT_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|FAR|GATE_DET_TRIM_NUM": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|FAR|GATE_DET_TRIM_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|FAR|GATE_HYSTERESIS_NUM": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|FAR|GATE_HYSTERESIS_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|NEAR|DECAY_DET_TRIM_NUM": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|NEAR|DECAY_DET_TRIM_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_NUM": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|NEAR|GATE_DET_TRIM_NUM": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|NEAR|GATE_DET_TRIM_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|NEAR|GATE_HYSTERESIS_NUM": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|NEAR|GATE_HYSTERESIS_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|SAME|DECAY_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|SAME|DECAY_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|SAME|GATE_CP_SEGMENT_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|SAME|GATE_CP_SEGMENT_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|SAME|GATE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|SAME|GATE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|SAME|GATE_HYSTERESIS_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|SAME|GATE_HYSTERESIS_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|S|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_NUM": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_NUM": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_NUM": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_NUM": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_NUM": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_NUM": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_NUM": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_NUM": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_NUM": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_NUM": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_NUM": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_NUM": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_NUM": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_NUM": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_NUM": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_NUM": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "AR2_202612010002|W|SHIFT32_a0.4|DECAY_DET_TRIM_NUM": [],
+    "AR2_202612010002|W|SHIFT32_a0.4|DECAY_DET_TRIM_TILE": [],
+    "AR2_202612010002|W|SHIFT32_a0.4|GATE_CP_SEGMENT_NUM": [],
+    "AR2_202612010002|W|SHIFT32_a0.4|GATE_CP_SEGMENT_TILE": [],
+    "AR2_202612010002|W|SHIFT32_a0.4|GATE_DET_TRIM_NUM": [],
+    "AR2_202612010002|W|SHIFT32_a0.4|GATE_DET_TRIM_TILE": [],
+    "AR2_202612010002|W|SHIFT32_a0.4|GATE_HYSTERESIS_NUM": [],
+    "AR2_202612010002|W|SHIFT32_a0.4|GATE_HYSTERESIS_TILE": [],
+    "AR2_202612010002|W|SHIFT32_a0.4|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "AR2_202612010002|W|SHIFT32_a0.4|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "AR2_202612010002|W|SPIKE4_a0.4|DECAY_DET_TRIM_NUM": [],
+    "AR2_202612010002|W|SPIKE4_a0.4|DECAY_DET_TRIM_TILE": [],
+    "AR2_202612010002|W|SPIKE4_a0.4|GATE_CP_SEGMENT_NUM": [],
+    "AR2_202612010002|W|SPIKE4_a0.4|GATE_CP_SEGMENT_TILE": [],
+    "AR2_202612010002|W|SPIKE4_a0.4|GATE_DET_TRIM_NUM": [],
+    "AR2_202612010002|W|SPIKE4_a0.4|GATE_DET_TRIM_TILE": [],
+    "AR2_202612010002|W|SPIKE4_a0.4|GATE_HYSTERESIS_NUM": [],
+    "AR2_202612010002|W|SPIKE4_a0.4|GATE_HYSTERESIS_TILE": [],
+    "AR2_202612010002|W|SPIKE4_a0.4|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "AR2_202612010002|W|SPIKE4_a0.4|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "RWS_202612010001|BEN_AMP|DECAY_DET_TRIM_NUM": [],
+    "RWS_202612010001|BEN_AMP|DECAY_DET_TRIM_TILE": [],
+    "RWS_202612010001|BEN_AMP|GATE_CP_SEGMENT_NUM": [],
+    "RWS_202612010001|BEN_AMP|GATE_CP_SEGMENT_TILE": [],
+    "RWS_202612010001|BEN_AMP|GATE_DET_TRIM_NUM": [],
+    "RWS_202612010001|BEN_AMP|GATE_DET_TRIM_TILE": [],
+    "RWS_202612010001|BEN_AMP|GATE_HYSTERESIS_NUM": [],
+    "RWS_202612010001|BEN_AMP|GATE_HYSTERESIS_TILE": [],
+    "RWS_202612010001|BEN_AMP|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "RWS_202612010001|BEN_AMP|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "RWS_202612010001|BEN_LVL|DECAY_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010001|BEN_LVL|DECAY_DET_TRIM_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|BEN_LVL|GATE_CP_SEGMENT_NUM": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|BEN_LVL|GATE_CP_SEGMENT_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|BEN_LVL|GATE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010001|BEN_LVL|GATE_DET_TRIM_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|BEN_LVL|GATE_HYSTERESIS_NUM": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010001|BEN_LVL|GATE_HYSTERESIS_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|BEN_LVL|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010001|BEN_LVL|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|N0|DECAY_DET_TRIM_NUM": [],
+    "RWS_202612010001|N0|DECAY_DET_TRIM_TILE": [],
+    "RWS_202612010001|N0|GATE_CP_SEGMENT_NUM": [],
+    "RWS_202612010001|N0|GATE_CP_SEGMENT_TILE": [],
+    "RWS_202612010001|N0|GATE_DET_TRIM_NUM": [],
+    "RWS_202612010001|N0|GATE_DET_TRIM_TILE": [],
+    "RWS_202612010001|N0|GATE_HYSTERESIS_NUM": [],
+    "RWS_202612010001|N0|GATE_HYSTERESIS_TILE": [],
+    "RWS_202612010001|N0|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "RWS_202612010001|N0|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "RWS_202612010001|N1|DECAY_DET_TRIM_NUM": [],
+    "RWS_202612010001|N1|DECAY_DET_TRIM_TILE": [],
+    "RWS_202612010001|N1|GATE_CP_SEGMENT_NUM": [],
+    "RWS_202612010001|N1|GATE_CP_SEGMENT_TILE": [],
+    "RWS_202612010001|N1|GATE_DET_TRIM_NUM": [],
+    "RWS_202612010001|N1|GATE_DET_TRIM_TILE": [],
+    "RWS_202612010001|N1|GATE_HYSTERESIS_NUM": [],
+    "RWS_202612010001|N1|GATE_HYSTERESIS_TILE": [],
+    "RWS_202612010001|N1|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "RWS_202612010001|N1|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "RWS_202612010001|S|SHIFT128_a3|FAR|DECAY_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|FAR|DECAY_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|FAR|GATE_CP_SEGMENT_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|FAR|GATE_CP_SEGMENT_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|FAR|GATE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|FAR|GATE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|FAR|GATE_HYSTERESIS_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|FAR|GATE_HYSTERESIS_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|NEAR|DECAY_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|NEAR|DECAY_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|NEAR|GATE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|NEAR|GATE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|NEAR|GATE_HYSTERESIS_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|NEAR|GATE_HYSTERESIS_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|SAME|DECAY_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|SAME|DECAY_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|SAME|GATE_CP_SEGMENT_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|SAME|GATE_CP_SEGMENT_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|SAME|GATE_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|SAME|GATE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|SAME|GATE_HYSTERESIS_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|SAME|GATE_HYSTERESIS_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|S|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|FAR|DECAY_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|FAR|DECAY_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|FAR|GATE_CP_SEGMENT_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|FAR|GATE_CP_SEGMENT_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|FAR|GATE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|FAR|GATE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|FAR|GATE_HYSTERESIS_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|FAR|GATE_HYSTERESIS_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|NEAR|DECAY_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|NEAR|DECAY_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|NEAR|GATE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|NEAR|GATE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|NEAR|GATE_HYSTERESIS_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|NEAR|GATE_HYSTERESIS_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|SAME|DECAY_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|SAME|DECAY_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|SAME|GATE_CP_SEGMENT_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|SAME|GATE_CP_SEGMENT_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|SAME|GATE_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|SAME|GATE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|SAME|GATE_HYSTERESIS_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|SAME|GATE_HYSTERESIS_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|S|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_NUM": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_NUM": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_NUM": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_NUM": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_NUM": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_NUM": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_NUM": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_NUM": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_NUM": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_NUM": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_TILE": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_NUM": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_TILE": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_NUM": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_TILE": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_NUM": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_TILE": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "RWS_202612010001|W|SHIFT32_a0.4|DECAY_DET_TRIM_NUM": [],
+    "RWS_202612010001|W|SHIFT32_a0.4|DECAY_DET_TRIM_TILE": [],
+    "RWS_202612010001|W|SHIFT32_a0.4|GATE_CP_SEGMENT_NUM": [],
+    "RWS_202612010001|W|SHIFT32_a0.4|GATE_CP_SEGMENT_TILE": [],
+    "RWS_202612010001|W|SHIFT32_a0.4|GATE_DET_TRIM_NUM": [],
+    "RWS_202612010001|W|SHIFT32_a0.4|GATE_DET_TRIM_TILE": [],
+    "RWS_202612010001|W|SHIFT32_a0.4|GATE_HYSTERESIS_NUM": [],
+    "RWS_202612010001|W|SHIFT32_a0.4|GATE_HYSTERESIS_TILE": [],
+    "RWS_202612010001|W|SHIFT32_a0.4|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "RWS_202612010001|W|SHIFT32_a0.4|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "RWS_202612010001|W|SPIKE4_a0.4|DECAY_DET_TRIM_NUM": [],
+    "RWS_202612010001|W|SPIKE4_a0.4|DECAY_DET_TRIM_TILE": [],
+    "RWS_202612010001|W|SPIKE4_a0.4|GATE_CP_SEGMENT_NUM": [],
+    "RWS_202612010001|W|SPIKE4_a0.4|GATE_CP_SEGMENT_TILE": [],
+    "RWS_202612010001|W|SPIKE4_a0.4|GATE_DET_TRIM_NUM": [],
+    "RWS_202612010001|W|SPIKE4_a0.4|GATE_DET_TRIM_TILE": [],
+    "RWS_202612010001|W|SPIKE4_a0.4|GATE_HYSTERESIS_NUM": [],
+    "RWS_202612010001|W|SPIKE4_a0.4|GATE_HYSTERESIS_TILE": [],
+    "RWS_202612010001|W|SPIKE4_a0.4|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "RWS_202612010001|W|SPIKE4_a0.4|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "RWS_202612010002|BEN_AMP|DECAY_DET_TRIM_NUM": [],
+    "RWS_202612010002|BEN_AMP|DECAY_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14
+    ],
+    "RWS_202612010002|BEN_AMP|GATE_CP_SEGMENT_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010002|BEN_AMP|GATE_CP_SEGMENT_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010002|BEN_AMP|GATE_DET_TRIM_NUM": [],
+    "RWS_202612010002|BEN_AMP|GATE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14
+    ],
+    "RWS_202612010002|BEN_AMP|GATE_HYSTERESIS_NUM": [],
+    "RWS_202612010002|BEN_AMP|GATE_HYSTERESIS_TILE": [
+      11,
+      12,
+      13,
+      14
+    ],
+    "RWS_202612010002|BEN_AMP|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "RWS_202612010002|BEN_AMP|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14
+    ],
+    "RWS_202612010002|BEN_LVL|DECAY_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|BEN_LVL|DECAY_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|BEN_LVL|GATE_CP_SEGMENT_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "RWS_202612010002|BEN_LVL|GATE_CP_SEGMENT_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "RWS_202612010002|BEN_LVL|GATE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|BEN_LVL|GATE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|BEN_LVL|GATE_HYSTERESIS_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|BEN_LVL|GATE_HYSTERESIS_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "RWS_202612010002|BEN_LVL|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|BEN_LVL|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|N0|DECAY_DET_TRIM_NUM": [],
+    "RWS_202612010002|N0|DECAY_DET_TRIM_TILE": [],
+    "RWS_202612010002|N0|GATE_CP_SEGMENT_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "RWS_202612010002|N0|GATE_CP_SEGMENT_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "RWS_202612010002|N0|GATE_DET_TRIM_NUM": [],
+    "RWS_202612010002|N0|GATE_DET_TRIM_TILE": [],
+    "RWS_202612010002|N0|GATE_HYSTERESIS_NUM": [],
+    "RWS_202612010002|N0|GATE_HYSTERESIS_TILE": [],
+    "RWS_202612010002|N0|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "RWS_202612010002|N0|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "RWS_202612010002|N1|DECAY_DET_TRIM_NUM": [],
+    "RWS_202612010002|N1|DECAY_DET_TRIM_TILE": [],
+    "RWS_202612010002|N1|GATE_CP_SEGMENT_NUM": [],
+    "RWS_202612010002|N1|GATE_CP_SEGMENT_TILE": [],
+    "RWS_202612010002|N1|GATE_DET_TRIM_NUM": [],
+    "RWS_202612010002|N1|GATE_DET_TRIM_TILE": [],
+    "RWS_202612010002|N1|GATE_HYSTERESIS_NUM": [],
+    "RWS_202612010002|N1|GATE_HYSTERESIS_TILE": [],
+    "RWS_202612010002|N1|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "RWS_202612010002|N1|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "RWS_202612010002|S|SHIFT128_a3|FAR|DECAY_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|FAR|DECAY_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|FAR|GATE_CP_SEGMENT_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|FAR|GATE_CP_SEGMENT_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|FAR|GATE_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|FAR|GATE_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|FAR|GATE_HYSTERESIS_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|FAR|GATE_HYSTERESIS_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|NEAR|DECAY_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|NEAR|DECAY_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|NEAR|GATE_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|NEAR|GATE_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|NEAR|GATE_HYSTERESIS_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|NEAR|GATE_HYSTERESIS_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|SAME|DECAY_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|SAME|DECAY_DET_TRIM_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|SAME|GATE_CP_SEGMENT_NUM": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|SAME|GATE_CP_SEGMENT_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|SAME|GATE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|SAME|GATE_DET_TRIM_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|SAME|GATE_HYSTERESIS_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|SAME|GATE_HYSTERESIS_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "RWS_202612010002|S|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|FAR|DECAY_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|FAR|DECAY_DET_TRIM_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|FAR|GATE_CP_SEGMENT_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|FAR|GATE_CP_SEGMENT_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|FAR|GATE_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|FAR|GATE_DET_TRIM_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|FAR|GATE_HYSTERESIS_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|FAR|GATE_HYSTERESIS_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|NEAR|DECAY_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|NEAR|DECAY_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|NEAR|GATE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|NEAR|GATE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|NEAR|GATE_HYSTERESIS_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|NEAR|GATE_HYSTERESIS_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|SAME|DECAY_DET_TRIM_NUM": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|SAME|DECAY_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|SAME|GATE_CP_SEGMENT_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|SAME|GATE_CP_SEGMENT_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|SAME|GATE_DET_TRIM_NUM": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|SAME|GATE_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|SAME|GATE_HYSTERESIS_NUM": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|SAME|GATE_HYSTERESIS_TILE": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "RWS_202612010002|S|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_NUM": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_TILE": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_NUM": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_TILE": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|W|SHIFT32_a0.4|DECAY_DET_TRIM_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|W|SHIFT32_a0.4|DECAY_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|W|SHIFT32_a0.4|GATE_CP_SEGMENT_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010002|W|SHIFT32_a0.4|GATE_CP_SEGMENT_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010002|W|SHIFT32_a0.4|GATE_DET_TRIM_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|W|SHIFT32_a0.4|GATE_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|W|SHIFT32_a0.4|GATE_HYSTERESIS_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|W|SHIFT32_a0.4|GATE_HYSTERESIS_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|W|SHIFT32_a0.4|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|W|SHIFT32_a0.4|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|W|SPIKE4_a0.4|DECAY_DET_TRIM_NUM": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|W|SPIKE4_a0.4|DECAY_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|W|SPIKE4_a0.4|GATE_CP_SEGMENT_NUM": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010002|W|SPIKE4_a0.4|GATE_CP_SEGMENT_TILE": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "RWS_202612010002|W|SPIKE4_a0.4|GATE_DET_TRIM_NUM": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|W|SPIKE4_a0.4|GATE_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|W|SPIKE4_a0.4|GATE_HYSTERESIS_NUM": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|W|SPIKE4_a0.4|GATE_HYSTERESIS_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "RWS_202612010002|W|SPIKE4_a0.4|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "RWS_202612010002|W|SPIKE4_a0.4|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "SEAS_202612010001|BEN_AMP|DECAY_DET_TRIM_NUM": [],
+    "SEAS_202612010001|BEN_AMP|DECAY_DET_TRIM_TILE": [],
+    "SEAS_202612010001|BEN_AMP|GATE_CP_SEGMENT_NUM": [],
+    "SEAS_202612010001|BEN_AMP|GATE_CP_SEGMENT_TILE": [],
+    "SEAS_202612010001|BEN_AMP|GATE_DET_TRIM_NUM": [],
+    "SEAS_202612010001|BEN_AMP|GATE_DET_TRIM_TILE": [],
+    "SEAS_202612010001|BEN_AMP|GATE_HYSTERESIS_NUM": [],
+    "SEAS_202612010001|BEN_AMP|GATE_HYSTERESIS_TILE": [],
+    "SEAS_202612010001|BEN_AMP|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "SEAS_202612010001|BEN_AMP|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "SEAS_202612010001|BEN_LVL|DECAY_DET_TRIM_NUM": [],
+    "SEAS_202612010001|BEN_LVL|DECAY_DET_TRIM_TILE": [],
+    "SEAS_202612010001|BEN_LVL|GATE_CP_SEGMENT_NUM": [],
+    "SEAS_202612010001|BEN_LVL|GATE_CP_SEGMENT_TILE": [],
+    "SEAS_202612010001|BEN_LVL|GATE_DET_TRIM_NUM": [],
+    "SEAS_202612010001|BEN_LVL|GATE_DET_TRIM_TILE": [],
+    "SEAS_202612010001|BEN_LVL|GATE_HYSTERESIS_NUM": [],
+    "SEAS_202612010001|BEN_LVL|GATE_HYSTERESIS_TILE": [],
+    "SEAS_202612010001|BEN_LVL|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "SEAS_202612010001|BEN_LVL|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "SEAS_202612010001|N0|DECAY_DET_TRIM_NUM": [],
+    "SEAS_202612010001|N0|DECAY_DET_TRIM_TILE": [],
+    "SEAS_202612010001|N0|GATE_CP_SEGMENT_NUM": [],
+    "SEAS_202612010001|N0|GATE_CP_SEGMENT_TILE": [],
+    "SEAS_202612010001|N0|GATE_DET_TRIM_NUM": [],
+    "SEAS_202612010001|N0|GATE_DET_TRIM_TILE": [],
+    "SEAS_202612010001|N0|GATE_HYSTERESIS_NUM": [],
+    "SEAS_202612010001|N0|GATE_HYSTERESIS_TILE": [],
+    "SEAS_202612010001|N0|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "SEAS_202612010001|N0|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "SEAS_202612010001|N1|DECAY_DET_TRIM_NUM": [],
+    "SEAS_202612010001|N1|DECAY_DET_TRIM_TILE": [],
+    "SEAS_202612010001|N1|GATE_CP_SEGMENT_NUM": [],
+    "SEAS_202612010001|N1|GATE_CP_SEGMENT_TILE": [],
+    "SEAS_202612010001|N1|GATE_DET_TRIM_NUM": [],
+    "SEAS_202612010001|N1|GATE_DET_TRIM_TILE": [],
+    "SEAS_202612010001|N1|GATE_HYSTERESIS_NUM": [],
+    "SEAS_202612010001|N1|GATE_HYSTERESIS_TILE": [],
+    "SEAS_202612010001|N1|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "SEAS_202612010001|N1|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "SEAS_202612010001|S|SHIFT128_a3|FAR|DECAY_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|FAR|DECAY_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|FAR|GATE_CP_SEGMENT_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|FAR|GATE_CP_SEGMENT_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|FAR|GATE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|FAR|GATE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|FAR|GATE_HYSTERESIS_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|FAR|GATE_HYSTERESIS_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|NEAR|DECAY_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|NEAR|DECAY_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|NEAR|GATE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|NEAR|GATE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|NEAR|GATE_HYSTERESIS_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|NEAR|GATE_HYSTERESIS_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|SAME|DECAY_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|SAME|DECAY_DET_TRIM_TILE": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|SAME|GATE_CP_SEGMENT_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|SAME|GATE_CP_SEGMENT_TILE": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|SAME|GATE_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|SAME|GATE_DET_TRIM_TILE": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|SAME|GATE_HYSTERESIS_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|SAME|GATE_HYSTERESIS_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|S|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|FAR|DECAY_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|FAR|DECAY_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|FAR|GATE_CP_SEGMENT_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|FAR|GATE_CP_SEGMENT_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|FAR|GATE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|FAR|GATE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|FAR|GATE_HYSTERESIS_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|FAR|GATE_HYSTERESIS_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|NEAR|DECAY_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|NEAR|DECAY_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|NEAR|GATE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|NEAR|GATE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|NEAR|GATE_HYSTERESIS_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|NEAR|GATE_HYSTERESIS_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|SAME|DECAY_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|SAME|DECAY_DET_TRIM_TILE": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|SAME|GATE_CP_SEGMENT_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|SAME|GATE_CP_SEGMENT_TILE": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|SAME|GATE_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|SAME|GATE_DET_TRIM_TILE": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|SAME|GATE_HYSTERESIS_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|SAME|GATE_HYSTERESIS_TILE": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|S|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_TILE": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_TILE": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_TILE": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_TILE": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_TILE": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_TILE": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_TILE": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_TILE": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_TILE": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_TILE": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_TILE": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_TILE": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010001|W|SHIFT32_a0.4|DECAY_DET_TRIM_NUM": [],
+    "SEAS_202612010001|W|SHIFT32_a0.4|DECAY_DET_TRIM_TILE": [],
+    "SEAS_202612010001|W|SHIFT32_a0.4|GATE_CP_SEGMENT_NUM": [],
+    "SEAS_202612010001|W|SHIFT32_a0.4|GATE_CP_SEGMENT_TILE": [],
+    "SEAS_202612010001|W|SHIFT32_a0.4|GATE_DET_TRIM_NUM": [],
+    "SEAS_202612010001|W|SHIFT32_a0.4|GATE_DET_TRIM_TILE": [],
+    "SEAS_202612010001|W|SHIFT32_a0.4|GATE_HYSTERESIS_NUM": [],
+    "SEAS_202612010001|W|SHIFT32_a0.4|GATE_HYSTERESIS_TILE": [],
+    "SEAS_202612010001|W|SHIFT32_a0.4|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "SEAS_202612010001|W|SHIFT32_a0.4|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "SEAS_202612010001|W|SPIKE4_a0.4|DECAY_DET_TRIM_NUM": [],
+    "SEAS_202612010001|W|SPIKE4_a0.4|DECAY_DET_TRIM_TILE": [],
+    "SEAS_202612010001|W|SPIKE4_a0.4|GATE_CP_SEGMENT_NUM": [],
+    "SEAS_202612010001|W|SPIKE4_a0.4|GATE_CP_SEGMENT_TILE": [],
+    "SEAS_202612010001|W|SPIKE4_a0.4|GATE_DET_TRIM_NUM": [],
+    "SEAS_202612010001|W|SPIKE4_a0.4|GATE_DET_TRIM_TILE": [],
+    "SEAS_202612010001|W|SPIKE4_a0.4|GATE_HYSTERESIS_NUM": [],
+    "SEAS_202612010001|W|SPIKE4_a0.4|GATE_HYSTERESIS_TILE": [],
+    "SEAS_202612010001|W|SPIKE4_a0.4|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "SEAS_202612010001|W|SPIKE4_a0.4|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "SEAS_202612010002|BEN_AMP|DECAY_DET_TRIM_NUM": [],
+    "SEAS_202612010002|BEN_AMP|DECAY_DET_TRIM_TILE": [],
+    "SEAS_202612010002|BEN_AMP|GATE_CP_SEGMENT_NUM": [],
+    "SEAS_202612010002|BEN_AMP|GATE_CP_SEGMENT_TILE": [],
+    "SEAS_202612010002|BEN_AMP|GATE_DET_TRIM_NUM": [],
+    "SEAS_202612010002|BEN_AMP|GATE_DET_TRIM_TILE": [],
+    "SEAS_202612010002|BEN_AMP|GATE_HYSTERESIS_NUM": [],
+    "SEAS_202612010002|BEN_AMP|GATE_HYSTERESIS_TILE": [],
+    "SEAS_202612010002|BEN_AMP|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "SEAS_202612010002|BEN_AMP|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "SEAS_202612010002|BEN_LVL|DECAY_DET_TRIM_NUM": [],
+    "SEAS_202612010002|BEN_LVL|DECAY_DET_TRIM_TILE": [],
+    "SEAS_202612010002|BEN_LVL|GATE_CP_SEGMENT_NUM": [],
+    "SEAS_202612010002|BEN_LVL|GATE_CP_SEGMENT_TILE": [],
+    "SEAS_202612010002|BEN_LVL|GATE_DET_TRIM_NUM": [],
+    "SEAS_202612010002|BEN_LVL|GATE_DET_TRIM_TILE": [],
+    "SEAS_202612010002|BEN_LVL|GATE_HYSTERESIS_NUM": [],
+    "SEAS_202612010002|BEN_LVL|GATE_HYSTERESIS_TILE": [],
+    "SEAS_202612010002|BEN_LVL|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "SEAS_202612010002|BEN_LVL|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "SEAS_202612010002|N0|DECAY_DET_TRIM_NUM": [],
+    "SEAS_202612010002|N0|DECAY_DET_TRIM_TILE": [],
+    "SEAS_202612010002|N0|GATE_CP_SEGMENT_NUM": [],
+    "SEAS_202612010002|N0|GATE_CP_SEGMENT_TILE": [],
+    "SEAS_202612010002|N0|GATE_DET_TRIM_NUM": [],
+    "SEAS_202612010002|N0|GATE_DET_TRIM_TILE": [],
+    "SEAS_202612010002|N0|GATE_HYSTERESIS_NUM": [],
+    "SEAS_202612010002|N0|GATE_HYSTERESIS_TILE": [],
+    "SEAS_202612010002|N0|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "SEAS_202612010002|N0|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "SEAS_202612010002|N1|DECAY_DET_TRIM_NUM": [],
+    "SEAS_202612010002|N1|DECAY_DET_TRIM_TILE": [],
+    "SEAS_202612010002|N1|GATE_CP_SEGMENT_NUM": [],
+    "SEAS_202612010002|N1|GATE_CP_SEGMENT_TILE": [],
+    "SEAS_202612010002|N1|GATE_DET_TRIM_NUM": [],
+    "SEAS_202612010002|N1|GATE_DET_TRIM_TILE": [],
+    "SEAS_202612010002|N1|GATE_HYSTERESIS_NUM": [],
+    "SEAS_202612010002|N1|GATE_HYSTERESIS_TILE": [],
+    "SEAS_202612010002|N1|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "SEAS_202612010002|N1|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "SEAS_202612010002|S|SHIFT128_a3|FAR|DECAY_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|FAR|DECAY_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|FAR|GATE_CP_SEGMENT_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|FAR|GATE_CP_SEGMENT_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|FAR|GATE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|FAR|GATE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|FAR|GATE_HYSTERESIS_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|FAR|GATE_HYSTERESIS_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|NEAR|DECAY_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|NEAR|DECAY_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|NEAR|GATE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|NEAR|GATE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|NEAR|GATE_HYSTERESIS_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|NEAR|GATE_HYSTERESIS_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|SAME|DECAY_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|SAME|DECAY_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|SAME|GATE_CP_SEGMENT_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|SAME|GATE_CP_SEGMENT_TILE": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|SAME|GATE_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|SAME|GATE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|SAME|GATE_HYSTERESIS_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|SAME|GATE_HYSTERESIS_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|S|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|FAR|DECAY_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|FAR|DECAY_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|FAR|GATE_CP_SEGMENT_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|FAR|GATE_CP_SEGMENT_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|FAR|GATE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|FAR|GATE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|FAR|GATE_HYSTERESIS_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|FAR|GATE_HYSTERESIS_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|NEAR|DECAY_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|NEAR|DECAY_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|NEAR|GATE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|NEAR|GATE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|NEAR|GATE_HYSTERESIS_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|NEAR|GATE_HYSTERESIS_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|SAME|DECAY_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|SAME|DECAY_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|SAME|GATE_CP_SEGMENT_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|SAME|GATE_CP_SEGMENT_TILE": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|SAME|GATE_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|SAME|GATE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|SAME|GATE_HYSTERESIS_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|SAME|GATE_HYSTERESIS_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|S|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_NUM": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_TILE": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_NUM": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_NUM": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_TILE": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|WS|SHIFT32_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|DECAY_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_CP_SEGMENT_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_NUM": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|GATE_HYSTERESIS_TILE": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|DECAY_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_CP_SEGMENT_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|GATE_HYSTERESIS_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|DECAY_DET_TRIM_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_NUM": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_CP_SEGMENT_TILE": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_DET_TRIM_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|GATE_HYSTERESIS_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SHIFT128_a3|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|DECAY_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_CP_SEGMENT_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|GATE_HYSTERESIS_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|FAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|DECAY_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_CP_SEGMENT_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|GATE_HYSTERESIS_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|NEAR|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|DECAY_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_NUM": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_CP_SEGMENT_TILE": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|GATE_HYSTERESIS_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|WS|SPIKE4_a0.4|SPIKE4_a5|SAME|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "SEAS_202612010002|W|SHIFT32_a0.4|DECAY_DET_TRIM_NUM": [],
+    "SEAS_202612010002|W|SHIFT32_a0.4|DECAY_DET_TRIM_TILE": [],
+    "SEAS_202612010002|W|SHIFT32_a0.4|GATE_CP_SEGMENT_NUM": [],
+    "SEAS_202612010002|W|SHIFT32_a0.4|GATE_CP_SEGMENT_TILE": [],
+    "SEAS_202612010002|W|SHIFT32_a0.4|GATE_DET_TRIM_NUM": [],
+    "SEAS_202612010002|W|SHIFT32_a0.4|GATE_DET_TRIM_TILE": [],
+    "SEAS_202612010002|W|SHIFT32_a0.4|GATE_HYSTERESIS_NUM": [],
+    "SEAS_202612010002|W|SHIFT32_a0.4|GATE_HYSTERESIS_TILE": [],
+    "SEAS_202612010002|W|SHIFT32_a0.4|VIEW_EXCLUDE_DET_TRIM_NUM": [],
+    "SEAS_202612010002|W|SHIFT32_a0.4|VIEW_EXCLUDE_DET_TRIM_TILE": [],
+    "SEAS_202612010002|W|SPIKE4_a0.4|DECAY_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "SEAS_202612010002|W|SPIKE4_a0.4|DECAY_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "SEAS_202612010002|W|SPIKE4_a0.4|GATE_CP_SEGMENT_NUM": [],
+    "SEAS_202612010002|W|SPIKE4_a0.4|GATE_CP_SEGMENT_TILE": [],
+    "SEAS_202612010002|W|SPIKE4_a0.4|GATE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "SEAS_202612010002|W|SPIKE4_a0.4|GATE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "SEAS_202612010002|W|SPIKE4_a0.4|GATE_HYSTERESIS_NUM": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "SEAS_202612010002|W|SPIKE4_a0.4|GATE_HYSTERESIS_TILE": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "SEAS_202612010002|W|SPIKE4_a0.4|VIEW_EXCLUDE_DET_TRIM_NUM": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "SEAS_202612010002|W|SPIKE4_a0.4|VIEW_EXCLUDE_DET_TRIM_TILE": [
+      9,
+      10,
+      11,
+      12
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+criterion,passed,value,required
+WS shift128_inner64_coverage_1pct,True,"(np.float64(0.23904079861111113), np.float64(0.16308593750000003), np.float64(0.3233506944444444))",mean difference >= 0.1; CI lower > 0
+WS strong_coverage_1pct,True,"(np.float64(0.10221354166666664), np.float64(0.07456936306423609), np.float64(0.1321363661024305))",mean difference >= 0.03; CI lower > 0
+WS weak_local_ap,True,"(np.float64(0.006855118377764753), np.float64(-4.545041811743391e-05), np.float64(0.01580329868486558))",CI lower >= -0.02
+WS vus_pr,True,"(np.float64(0.02161017264739538), np.float64(0.013775571440743794), np.float64(0.03047082071018122))",CI lower >= -0.02
+WS far_point_1pct,True,"(np.float64(0.0021507458596216524), np.float64(0.0012839825492206361), np.float64(0.0031300587231503523))",CI upper <= 0.01
+WS fa_ep_per_1k_1pct,True,"(np.float64(-0.004822530864197535), np.float64(-0.012056327160493839), np.float64(0.0))",CI upper <= 0.25
+S strong_coverage_1pct,True,"(np.float64(0.10487196180555557), np.float64(0.07899034288194444), np.float64(0.13156602647569443))",CI lower >= -0.05
+S shift128_inner64_coverage_1pct,True,"(np.float64(0.2619357638888889), np.float64(0.18771701388888892), np.float64(0.3435329861111111))",CI lower >= -0.05
+N0 far_point_1pct,True,"(np.float64(0.0), np.float64(0.0), np.float64(0.0))","full CI within [-0.005, 0.005]"
+N0 fa_ep_per_1k_1pct,True,"(np.float64(0.0), np.float64(0.0), np.float64(0.0))","full CI within [-0.25, 0.25]"
+N0 candidate mean FAR,True,0.01189236111111111,mean <= 0.02
+N1 far_point_1pct,True,"(np.float64(0.0), np.float64(0.0), np.float64(0.0))","full CI within [-0.005, 0.005]"
+N1 fa_ep_per_1k_1pct,True,"(np.float64(0.0), np.float64(0.0), np.float64(0.0))","full CI within [-0.25, 0.25]"
+N1 candidate mean FAR,True,0.00888310185185185,mean <= 0.02
+BEN_LVL far_point_1pct,True,"(np.float64(0.00020254629629629645), np.float64(0.0), np.float64(0.0006076388888888893))",CI upper <= 0.01
+BEN_LVL fa_ep_per_1k_1pct,True,"(np.float64(-0.028935185185185185), np.float64(-0.08680555555555554), np.float64(0.0))",CI upper <= 0.5
+BEN_LVL candidate mean FAR,True,0.017216435185185185,mean <= 0.05
+BEN_LVL candidate episodes,True,1.8229166666666667,mean <= 3.5 episodes/1k
+BEN_AMP far_point_1pct,True,"(np.float64(0.0), np.float64(0.0), np.float64(0.0))",CI upper <= 0.01
+BEN_AMP fa_ep_per_1k_1pct,True,"(np.float64(0.0), np.float64(0.0), np.float64(0.0))",CI upper <= 0.5
+BEN_AMP candidate mean FAR,True,0.011429398148148149,mean <= 0.05
+BEN_AMP candidate episodes,True,1.0706018518518519,mean <= 3.5 episodes/1k

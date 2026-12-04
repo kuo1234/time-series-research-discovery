@@ -1,0 +1,29 @@
+{
+  "source_sha256": "6ab04aaa9182a4ef521eb7b40a2dd872ab30cadb9d9216195ff3ae7a46d05d93",
+  "remote_manifest_sha256": "e527519702fa06cc7af77696b2e37e439d4b67014853a10adac09ce21bfbaafd",
+  "prereg_sha256": "aa22d3ae4a1e3333562ee7444b1dfe242af66a72dd845ce0ea654f9f37176eec",
+  "binary_call": "REPRODUCED",
+  "criteria_passed": 22,
+  "criteria_total": 22,
+  "part_a_metric_parity": {
+    "part_a_methods_checked": {
+      "VIEWEX_0_SCALESAFE_0_PRESERVE_1": "STITCHED_PRESERVE_DET_TRIM_NUM",
+      "VIEWEX_0_SCALESAFE_1_PRESERVE_0": "SCALE_SAFE_ONLY",
+      "VIEWEX_0_SCALESAFE_1_PRESERVE_1": "SCALE_SAFE_PRESERVE_DET_TRIM_NUM",
+      "ZFUSE_NUM": "ZFUSE_NUM"
+    },
+    "summary_comparison_rows": 700,
+    "max_abs_metric_mean_difference": 5.445935009618097e-07,
+    "metric_summary_hash": "7540034aeca883b61e67b2214a5fa86e4cb4d745c7755f3ff90ac7425c4c7c83",
+    "part_a_primary_score_hash_rows": 144,
+    "part_a_primary_score_hash_exact_matches": 0,
+    "interpretation": "Part A used local NumPy 2.5.3; Part B is required to use remote NumPy 1.26.4. Raw hashes match for all 144 available reference conditions. Byte-level candidate score hashes are not asserted cross-runtime; aggregate metric means are compared explicitly."
+  },
+  "outputs": {
+    "per_base_metrics.csv": "064d6efcd580eb3952de4dca4fc3c82df14f46abe6c109f1f7b66abc07b338d9",
+    "per_base_paired_deltas.csv": "e38f12dcd3f34ea5c41b7694762036d3123f2e73cc73ec447e5c0d43eded134f",
+    "replication_decision.csv": "af8bd758455e33e250f55bf306c1696ed7e01431c2920feb8c946cc6649ff871",
+    "part_a_parity.json": "7f5297ed78cd84313a0b94d6cecf6de600cc7bd83c315a03f29c384141f4971e",
+    "part_a_metric_parity.csv": "4c1243c6ba5b082787b74d3b65d96b4fc3a81b8cd8317111f5cd489818a152b1"
+  }
+}
