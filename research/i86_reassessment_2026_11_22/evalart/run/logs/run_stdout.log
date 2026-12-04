@@ -1,0 +1,15 @@
+EA_PROTOCOL.md: OK
+ea_eval.py: OK
+ea_pre_seal.sh: OK
+ea_run.sh: OK
+ea_selftest.py: OK
+ea_stats.py: OK
+eread_split.csv: OK
+p11_common.py: OK
+p11_series_manifest.csv: OK
+qb_common.py: OK
+qbf_per_event_arm_DEV.csv: OK
+qbf_per_series_arm_DEV.csv: OK
+EA_SELFTEST_PASS 11
+EA_EVAL_DONE FULL 65 34.6
+EA_STATS_DONE {"partA_label": "INCONCLUSIVE", "partA_status": {"DIFF": {"window_adv": true, "core": "SURVIVES", "evt_core_noninferior": false}, "CHRONOS": {"window_adv": true, "core": "SURVIVES", "evt_core_noninferior": false}, "A16_RAW": {"window_adv": true, "core": "VANISHES", "evt_core_noninferior": true}}, "partA_population": {"nab_labeled_series": 23, "all_clean_series": 20, "nab_events": 55, "clean_events": 48, "all_clean_by_family": {"NAB_AWS": 8, "NAB_Art": 3, "NAB_AdEx": 3, "NAB_Traffic": 3, "NAB_Tweets": 3}}, "partB": {"DIFF": "NOT_MATCHED", "CHRONOS": "NOT_MATCHED", "A16_RAW": "NOT_MATCHED"}, "rank_INC": {"VUS": 2, "VUS_core": 4, "AP": 2, "AP_core": 5, "AP_core_masked": 2}}
