@@ -1,6 +1,6 @@
 {
   "bundle_id": "stage2-v1p-v4",
-  "content_sha256": "affe44d8f9e2e7aee9d92218124aea744194141514c8efdbac6e256f67c5203e",
+  "content_sha256": "d35b3f44c54a0b172f1ab8371205b05663d7284650c83323fcc47ef056691ca9",
   "files": {
     "research/core_synthesis_2026_12_02/stage2/PREREG_V1P.md": "b5b72a3ce79a5b5d8296ae01b9c626144bc3b312eb1943f39c87f5e18c187d70",
     "research/core_synthesis_2026_12_02/stage2/PREREG_V1P.sha256": "e0ab851e5d6329a53e8100c5f01ce4a2428a3a80671c03966eb39a075965be50",
@@ -13,7 +13,7 @@
     "research/core_synthesis_2026_12_02/stage2/agents/S2B_routing/pilot_d/sham_manifest.json": "21f3c4b1ebd8af79391fa175fea512e9e5e68fe4bd1887e626cd25968933aca0",
     "research/core_synthesis_2026_12_02/stage2/agents/S2B_routing/pilot_d/sham_manifest.sha256": "d460255946d4e77e4291b53448cea088211e8de94f281be06cfb2b4024e33f3d",
     "research/core_synthesis_2026_12_02/stage2/agents/S2B_routing/pilot_d/test_block_d.py": "ba65af61017a75243575a1f5e9e9374ffc9c0ef2f07b984921d0a89108c59fb6",
-    "research/core_synthesis_2026_12_02/stage2/agents/S2C_forkenc/analyze_block_m.py": "14b7f69741ef464c96ab08f6a06bd697c3869570190cdc03ea6856f620d3a95d",
+    "research/core_synthesis_2026_12_02/stage2/agents/S2C_forkenc/analyze_block_m.py": "1f8ee74b7e4b24619719a86be0b2b19ba2c9d70ad629d57bffdf8f4154649c8f",
     "research/core_synthesis_2026_12_02/stage2/agents/S2C_forkenc/build_pilot_manifests.py": "3a67e37865bfa2c991e883315e01007d02515f34eb1e0cbc97095dea3ccd0084",
     "research/core_synthesis_2026_12_02/stage2/agents/S2C_forkenc/manifests/d_fold_conditions.jsonl": "0f6bb91e6427f23a4b0c331b2dbbf1399b00036f40459ed6e6b7ad5738c18d72",
     "research/core_synthesis_2026_12_02/stage2/agents/S2C_forkenc/manifests/d_fold_masks.npz": "d42c4830794ad37bdc739f11f96b4e7baa2bf4707f880852f4cbb1cc815741ea",
@@ -38,10 +38,10 @@
     "research/core_synthesis_2026_12_02/stage2/agents/S2C_forkenc/pilot_v1p/dry_run_e2e.py": "ef807abc9a2308747dc23be75eb0ce901fb4a79bf0ba5e3cc79c900ca1cab4f6",
     "research/core_synthesis_2026_12_02/stage2/agents/S2C_forkenc/pilot_v1p/gate.py": "889483da031073bb5d6002b1ede5a3177db4716bc158e9511e166e1793d669f2",
     "research/core_synthesis_2026_12_02/stage2/agents/S2C_forkenc/pilot_v1p/runner.py": "33bbe899391d07586e97aa3a1d902b92419e447ac323c1f56775e89d3c5b9b1a",
-    "research/core_synthesis_2026_12_02/stage2/agents/S2C_forkenc/pilot_v1p/worker.py": "1734b75528eed3527d80cd8af651757937c583b2af27c3d17e5847e7e0bf492c",
+    "research/core_synthesis_2026_12_02/stage2/agents/S2C_forkenc/pilot_v1p/worker.py": "297d320f4c09003357a150e3edca718121ff2859a5c350e9b9d6e3fa4e69aff1",
     "research/core_synthesis_2026_12_02/stage2/agents/S2C_forkenc/s2_fork_encoder.py": "25b676c8f2d4f11e9bc6006a8979863301b8d3e9f60899bcd3e0228109001190",
-    "research/core_synthesis_2026_12_02/stage2/ledger/canonical_ledger.py": "5a4511c635e3d6fe228b7be276c923056194805c37665ac7a6290b6efd0a4a8d",
-    "research/core_synthesis_2026_12_02/stage2/ledger/canonical_policy.json": "cd22fd5a344e473d38293090be183126fcf2867b1ead0258779f80489a8a4fab"
+    "research/core_synthesis_2026_12_02/stage2/ledger/canonical_ledger.py": "ba56fb94043f23d845d8c7bb50229477286c9af3b1436deaccfe072dbff2f98c",
+    "research/core_synthesis_2026_12_02/stage2/ledger/canonical_policy.json": "f192bf1e0eca7b5fc42d5afccda0b46bf904d606868efa719841abfedd2b5eb9"
   },
   "format_version": 1,
   "preregistration": {

@@ -156,22 +156,34 @@ class Base:
 def _validate_authorization(
     base_ids: Sequence[Mapping], authorization: Mapping | None
 ) -> None:
-    if not authorization or authorization.get("status") != "FROZEN":
-        raise PermissionError("CONF2 generation requires a FROZEN Owner manifest")
+    if not authorization or authorization.get("status") not in {
+        "FROZEN", "MAIN_MODEL_PLAN",
+    }:
+        raise PermissionError(
+            "CONF2 generation requires a FROZEN manifest or explicit main-model plan"
+        )
     if authorization.get("seed_namespace") != CONF2_NAMESPACE:
         raise PermissionError("frozen manifest has the wrong seed namespace")
     if not authorization.get("candidate_methods"):
-        raise PermissionError("frozen manifest must list candidate methods")
-    if not authorization.get("primary_endpoints"):
-        raise PermissionError("frozen manifest must list primary endpoints")
-    if not authorization.get("decision_rules"):
-        raise PermissionError("frozen manifest must list decision rules")
+        raise PermissionError("authorization must list candidate methods")
+    if authorization.get("status") == "FROZEN":
+        if not authorization.get("primary_endpoints"):
+            raise PermissionError("frozen manifest must list primary endpoints")
+        if not authorization.get("decision_rules"):
+            raise PermissionError("frozen manifest must list decision rules")
     allowed = set(CONF2_SEED_RANGE)
     seeds = {int(item["seed"]) for item in base_ids}
     if not seeds.issubset(allowed):
         raise PermissionError("seed list is outside the proposed CONF2 range")
     if any(item.get("family") not in GENERATORS for item in base_ids):
         raise PermissionError("frozen manifest contains an unknown generator family")
+    if len(base_ids) > len(CONF2_SEED_RANGE):
+        raise PermissionError("authorization exceeds the 12-base CONF2 seed range")
+    if len({(row["family"], int(row["seed"])) for row in base_ids}) != len(base_ids):
+        raise PermissionError("authorization contains duplicate base IDs")
+    if authorization.get("status") == "MAIN_MODEL_PLAN":
+        if len(base_ids) != int(authorization.get("n_bases", -1)):
+            raise PermissionError("main-model plan base count does not match base_ids")
 
 
 def make_base(

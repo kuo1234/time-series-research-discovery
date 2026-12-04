@@ -47,6 +47,29 @@ def canonical_sha(value: object) -> str:
     ).hexdigest()
 
 
+def _json_default(value):
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+    if isinstance(value, np.generic):
+        return value.item()
+    raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")
+
+
+def _result_manifest_json(result: dict) -> str:
+    """Serialize metadata only; token arrays are already SHA-bound in the NPZ."""
+    payload = dict(result)
+    token_outputs = payload.get("token_outputs")
+    if isinstance(token_outputs, list):
+        payload["token_outputs"] = [
+            {key: value for key, value in row.items() if key != "tokens"}
+            if isinstance(row, dict) else row
+            for row in token_outputs
+        ]
+    return json.dumps(
+        payload, indent=2, sort_keys=True, allow_nan=False, default=_json_default
+    )
+
+
 def load_json(path: Path) -> dict:
     value = json.loads(path.read_text())
     require(isinstance(value, dict), f"expected JSON object in {path}")
@@ -335,7 +358,7 @@ def execute(args) -> dict:
         },
     }
     result_path = out_dir / "result_manifest.json"
-    result_path.write_text(json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n")
+    result_path.write_text(_result_manifest_json(result) + "\n")
     return {
         "status": "ok",
         "n_forward": n_forwards,

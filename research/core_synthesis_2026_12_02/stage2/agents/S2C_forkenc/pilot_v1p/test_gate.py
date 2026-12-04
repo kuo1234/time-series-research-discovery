@@ -13,9 +13,28 @@ from runner import (
     verify_sham_trigger,
     verify_smoke_receipt,
 )
+from worker import _result_manifest_json
 
 
 class ExplicitGateTests(unittest.TestCase):
+    def test_worker_result_manifest_serializes_numpy_and_keeps_token_hash_only(self):
+        import numpy as np
+
+        result = {
+            "token_outputs": [{
+                "token_sha256": "a" * 64,
+                "tokens": np.asarray([[1.0, 2.0]], dtype=np.float32),
+            }],
+            "n_forward": np.int64(54),
+            "runtime_seconds": np.float32(0.25),
+        }
+        encoded = _result_manifest_json(result)
+        decoded = json.loads(encoded)
+        self.assertNotIn("tokens", decoded["token_outputs"][0])
+        self.assertEqual(decoded["token_outputs"][0]["token_sha256"], "a" * 64)
+        self.assertEqual(decoded["n_forward"], 54)
+        self.assertEqual(decoded["runtime_seconds"], 0.25)
+
     def test_prereg_draft_detection_ignores_historical_draft_filename(self):
         self.assertFalse(preregistration_is_draft(
             "# Frozen preregistration\nHistory: PREREG_V1P_DRAFT.md\n"

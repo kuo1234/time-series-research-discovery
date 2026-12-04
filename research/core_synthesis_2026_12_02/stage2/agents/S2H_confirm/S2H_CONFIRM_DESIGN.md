@@ -67,7 +67,50 @@ S2B interface smoke 將明確標記為 mock 的分數陣列送入既有 S2B v2 r
 
 ```bash
 python3 -m unittest discover -s research/core_synthesis_2026_12_02/stage2/agents/S2H_confirm -p 'test_*.py' -v
-python3 research/core_synthesis_2026_12_02/stage2/agents/S2H_confirm/run_confirm.py --mode cpu-smoke
+~/vlm4ts_phase_r/venv/bin/python3 research/core_synthesis_2026_12_02/stage2/agents/S2H_confirm/run_confirm.py --mode cpu-smoke
 ```
 
 本報告不凍結任何候選或判準；CONF2 生成、render gate 與 encode 均未在本輪執行。
+
+## Update 1｜Direct plan、canonical ledger 與假 token E2E（2026-12-04）
+
+本節更新 runner 的啟動及驗證介面；本次仍**沒有**執行 CONF2、ViT forward 或 encode。
+
+- **直接規劃：** 主模型可提供 `--n-bases 1..12` 與候選清單，不再需要舊版固定最多 4 bases／寫死 2,520 的啟動流程。每 base 固定 `27 × 21 = 567` forwards；使用 seed `202701010001–012`，以 `ARMA21_T → DUALDRIFT → SMOOTH_SV` 輪替分配，使族群數盡量平均。outer-LOBO 的實際分析仍要求至少 3 bases。
+- **Canonical budget：** runner 讀 `CanonicalLedgerClient.snapshot()["summary"]["phase_caps"]["confirm"]` 的 `cap` 與 `remaining`，以目前剩額預檢整批計畫；每個 21-view batch 在呼叫 encoder 前先向同一 canonical lock `reserve(phase="confirm", scope="confirmation")`，完成後 `finish`。遠端 S2H 與 ledger 同機時使用同一 server handler／lock，工作站端仍走 SSH RPC。此次讀到 cap/remaining 均為 **2,520**、confirm used/reserved 為 **0**：4 bases（2,268）可排，5 bases（2,835）不可排；12 bases（6,804）須先有足夠的 canonical allocation。
+- **候選及對照：** 三個候選為 `STITCHED_PRESERVE_DET_TRIM_NUM`、`PRESERVE_VIEWEX_DET_TRIM_NUM`、`SCALE_SAFE_VIEWEX_DET_TRIM_NUM`；第二個直接呼叫 Block D 的 `candidate_score(..., "D_VIEWEX")`，並在每項目逐值核對 `D_NONE` 與 stitched primary 相同。固定對照為 `BASE_LMP`、`BASE_P`、`NUM_knn1_m4`、`ZFUSE_NUM`；沿用 v2 outer-LOBO：其他 bases 的 N0/N1 決定 gate 與各方法 1% tau，統計 bootstrap 單位為 base，10,000 次 paired bootstrap 使用 followup2 seed `202612021003`。
+- **判定與 scope：** 輸出 followup2 完整 22 項判準；primary 為 stitched candidate，另外兩候選套用同表但只作 secondary。候選對四個固定對照的 paired deltas 一併輸出。`BUMP16_a0.5`、`VAR64_a0.06`、`FREQ96_a0.1` 各自列 scope 說明與分層摘要，不混入核心 W 組或 22 項 primary 判定。
+- **GENSMOKE 假 token E2E：** 遠端 Linux CPU 環境使用 Python 3.12.3、NumPy 1.26.4、Torch 2.13.0+cu130；3 bases × 27 conditions × 21 views 共 1,701 renders。固定隨機假 token 逐 case 走 token scorer、raw-derived NUM、候選、控制、outer-LOBO 與判定器；得到 567 condition-metric rows、21 thresholds、66 判準列（每候選 22）及 147 scope summary rows。score contract 與候選 whitelist invariance 17 項通過。**假 token 演練數值不是 ViT 輸出、CONF2 結果或研究證據；其中 20/22 等假資料判定不得作研究解讀。**
+- **零執行副作用確認：** 本次 `cpu_sanity.json` 記錄 `encode_forwards=0`、`vit_forward=false`、`conf2_generated=false`。演練前後 canonical confirm used/reserved 都是 0；沒有建立 ledger reservation。完整摘要與 fake-token hash／source SHA 在 `cpu_sanity.json`、`cpu_render_hashes.json`。
+- **測試：** S2H 本機及遠端 unittest 均 **12/12 通過**。遠端 CPU E2E 命令：
+
+  ```bash
+  ~/vlm4ts_phase_r/venv/bin/python3 ~/core2612/S2_S2H_confirm/run_confirm.py \
+    --mode cpu-smoke --n-bases 3 \
+    --candidates STITCHED_PRESERVE_DET_TRIM_NUM \
+      PRESERVE_VIEWEX_DET_TRIM_NUM SCALE_SAFE_VIEWEX_DET_TRIM_NUM
+  ```
+
+- **正式命令（會生成 CONF2 並實際 encode；本次未執行）：**
+
+  ```bash
+  ssh kuo '~/vlm4ts_phase_r/venv/bin/python3 \
+    ~/core2612/S2_S2H_confirm/run_confirm.py --mode run-confirm --n-bases 4 \
+    --candidates STITCHED_PRESERVE_DET_TRIM_NUM \
+      PRESERVE_VIEWEX_DET_TRIM_NUM SCALE_SAFE_VIEWEX_DET_TRIM_NUM
+  ```
+
+  先以相同參數改用 `--mode plan` 可只讀 canonical snapshot、確認可用 cap，不生成資料或預留 forwards。`run-confirm` 僅應由主模型明確啟動；每批仍以 canonical reservation 作最後一道 cap 檢查。
+
+## Update 2｜Runtime／renderer parity gate（2026-12-04）
+
+- **指定環境已固定：** GENSMOKE、render-gate 與 run-confirm 僅允許由 `~/vlm4ts_phase_r/venv/bin/python3` 啟動。runtime gate 同時硬性要求 NumPy `1.26.4`、Torch `2.13.0+cu130`、`open_clip_torch 3.2.0`、Matplotlib `3.10.7`；任何版本或 interpreter 路徑不符都會在生成／render／forward 前停止。render-gate manifest 記錄完整 runtime，驗證時逐項比對。
+- **指定環境 E2E：** 使用該 venv 重跑 GENSMOKE CPU 假 token E2E；通過 score contract、S2B outer-LOBO、followup2 判定與 scope 摘要。仍是 1,701 renders，encode `0`、ViT forward `false`、CONF2 未生成。
+- **跨 venv 像素比較：** 同一 `ARMA21_T_202701019001 / N0` render，`vlm4ts_repo/.venv_a0`（Matplotlib 3.11.0／open_clip 3.3.0）及指定 `vlm4ts_phase_r/venv`（Matplotlib 3.10.7／open_clip 3.2.0）的 pixel SHA-256 均為 `aff9d98091f725c81f3df6ccb9c9dc955ea059c335378c84f7644ca040f65d96`，本次此序列比較相同。此單一 hash 比較不取代 runtime gate，也不推論其他 renderer inputs 必然相同。
+- **目前規範命令：** 以下 smoke、render-gate、run-confirm 一律使用指定 venv；render-gate/run-confirm 仍需各自參數與 canonical budget 通過。
+
+  ```bash
+  ssh kuo '~/vlm4ts_phase_r/venv/bin/python3 ~/core2612/S2_S2H_confirm/run_confirm.py --mode cpu-smoke --n-bases 3 --candidates STITCHED_PRESERVE_DET_TRIM_NUM PRESERVE_VIEWEX_DET_TRIM_NUM SCALE_SAFE_VIEWEX_DET_TRIM_NUM'
+  ssh kuo '~/vlm4ts_phase_r/venv/bin/python3 ~/core2612/S2_S2H_confirm/run_confirm.py --mode freeze-render-gate --freeze <FROZEN.json> --render-gate <gate.json>'
+  ssh kuo '~/vlm4ts_phase_r/venv/bin/python3 ~/core2612/S2_S2H_confirm/run_confirm.py --mode run-confirm --n-bases 4 --candidates STITCHED_PRESERVE_DET_TRIM_NUM PRESERVE_VIEWEX_DET_TRIM_NUM SCALE_SAFE_VIEWEX_DET_TRIM_NUM'
+  ```

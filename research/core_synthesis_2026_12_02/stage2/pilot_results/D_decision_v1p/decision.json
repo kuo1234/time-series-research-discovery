@@ -1,0 +1,79 @@
+{
+  "status": "NOT_DEMONSTRATED",
+  "primary_endpoint": "WS weak local AP",
+  "holm_method": "one-sided base bootstrap p=P(delta<=0); Holm step-down at .025 then .05; stop after first non-rejection; ties order D_KB first",
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261204,
+  "prereg_sha256": "b5b72a3ce79a5b5d8296ae01b9c626144bc3b312eb1943f39c87f5e18c187d70",
+  "freeze_bundle_sha256": "eab456628cd7c2ebf0084531c0309d5306d2928b6671612d4206def0083084da",
+  "arm_result_sha256": {
+    "D_KB": "d238b7b0d6971e347276a5d8f6aa1a8117e1705d2e546b0520d98dd7cfaf77be",
+    "D_INTERP": "75c3ee3bc6c85162b4efabfc2374429306d0bc6f1bd3900ffe2d0b91b5fc8c50"
+  },
+  "arm_decisions": [
+    {
+      "arm": "D_KB",
+      "status": "NOT_DEMONSTRATED",
+      "status_before_sham": "NOT_DEMONSTRATED",
+      "final_status": "NOT_DEMONSTRATED",
+      "holm_primary": {
+        "arm": "D_KB",
+        "contrast": "D_KB-D_VIEWEX",
+        "metric": "WS weak_local_ap",
+        "mean_diff": -0.058387161102627504,
+        "holm_rank": 2,
+        "bootstrap_one_sided_p": 1.0,
+        "step_alpha": 0.05,
+        "one_sided_ci_lower": -0.09529247178649237,
+        "one_sided_ci_upper": -0.026685892310317132,
+        "holm_pass": false,
+        "stepdown_stopped": true,
+        "n_pos": 1,
+        "n_neg": 5
+      },
+      "equivalence_90": {
+        "ci90": [
+          -0.09529247178649237,
+          -0.026685892310317132
+        ],
+        "equivalent_pm_0_02": false
+      },
+      "safety_failures": [],
+      "sham_effect": null
+    },
+    {
+      "arm": "D_INTERP",
+      "status": "NOT_DEMONSTRATED",
+      "status_before_sham": "NOT_DEMONSTRATED",
+      "final_status": "NOT_DEMONSTRATED",
+      "holm_primary": {
+        "arm": "D_INTERP",
+        "contrast": "D_INTERP-D_VIEWEX",
+        "metric": "WS weak_local_ap",
+        "mean_diff": -0.0054431622055908235,
+        "holm_rank": 1,
+        "bootstrap_one_sided_p": 0.9056,
+        "step_alpha": 0.025,
+        "one_sided_ci_lower": -0.013562874030978833,
+        "one_sided_ci_upper": 0.0018723600504196118,
+        "holm_pass": false,
+        "stepdown_stopped": false,
+        "n_pos": 3,
+        "n_neg": 3
+      },
+      "equivalence_90": {
+        "ci90": [
+          -0.012354613618170585,
+          0.0011024754555302347
+        ],
+        "equivalent_pm_0_02": true
+      },
+      "safety_failures": [],
+      "sham_effect": null
+    }
+  ],
+  "trigger_arms": [],
+  "safety_rule": "S strong coverage CI lower >= -.05; S inner64 lower >= -.10; N0/N1/BEN_LVL/BEN_AMP/W FAR and episodes CI upper <= +.01/+ .50",
+  "equivalence_rule": "90% base-bootstrap CI wholly within [-.02,+.02]",
+  "sham_manifest_seed": 20261204
+}

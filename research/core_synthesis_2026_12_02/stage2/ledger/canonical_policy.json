@@ -5,7 +5,7 @@
     "exploration": 7000,
     "confirm": 2520,
     "pilot_phase": {
-      "smoke": 60,
+      "smoke": 108,
       "M": 2450,
       "D_main": 1400,
       "D_sham": 1400,

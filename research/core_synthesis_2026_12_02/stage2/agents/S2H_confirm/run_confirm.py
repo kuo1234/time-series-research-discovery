@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""S2H v2 pipeline: GENSMOKE CPU preflight or frozen, gated CONF2 execution.
+"""S2H v2 pipeline with canonical-ledger-gated CONF2 and GENSMOKE CPU rehearsal.
 
-No CONF2 data is created unless a main-model FROZEN manifest is supplied.
-No ViT forward can be reached from ``--mode cpu-smoke``.
+``cpu-smoke`` only uses GENSMOKE fixtures and synthetic tokens. CONF2 data and
+ViT forwards are reachable only through the explicit ``run-confirm`` mode.
 """
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ import os
 import platform
 import sys
 import time
+import uuid
 from pathlib import Path
 
 import numpy as np
@@ -37,17 +38,28 @@ I96_REMOTE = Path.home() / "i96_r1" / "code_v5"
 S2C_LOCAL = ROOT / "research/core_synthesis_2026_12_02/stage2/agents/S2C_forkenc"
 S2C_REMOTE = OUT / "deps/s2c"
 S2B_LOCAL = ROOT / "research/core_synthesis_2026_12_02/stage2/agents/S2B_routing"
+LEDGER_DIR = ROOT / "research/core_synthesis_2026_12_02/stage2/ledger"
 UPSTREAM_REMOTE = Path.home() / "vlm4ts_repo" / "src"
 WEIGHTS = (
     Path.home()
     / ".claude-science-scratch/weights/"
     / "vit_b_16_plus_240-laion400m_e31-8fb26589.pt"
 )
-MAX_CONFIRM_FORWARD = 2_520
-GLOBAL_FORWARD_CAP = 9_520
+MAX_BASES = 12
+FORWARDS_PER_BASE = fx.CONDITIONS_PER_BASE * fx.N_VIEWS
 DET_FAR = 0.001
 EVAL_FAR = 0.01
 BOOT_N = 10_000
+BOOTSTRAP_SEED = 202612021003
+EXPECTED_RUNTIME_VERSIONS = {
+    "numpy": "1.26.4",
+    "torch": "2.13.0+cu130",
+    "open_clip_torch": "3.2.0",
+    "matplotlib": "3.10.7",
+}
+EXPECTED_PYTHON_EXECUTABLE = (
+    Path.home() / "vlm4ts_phase_r/venv/bin/python3"
+)
 
 METHOD_CONTROLS = (
     "BASE_LMP",
@@ -57,11 +69,117 @@ METHOD_CONTROLS = (
 )
 METHOD_CANDIDATES = (
     "STITCHED_PRESERVE_DET_TRIM_NUM",
-    "VIEW_EXCLUDE_DET_TRIM_NUM",
-    "VIEW_EXCLUDE_RAW0_DET_TRIM_NUM",
+    "PRESERVE_VIEWEX_DET_TRIM_NUM",
     "SCALE_SAFE_VIEWEX_DET_TRIM_NUM",
 )
 ALL_METHODS = METHOD_CONTROLS + METHOD_CANDIDATES
+PRIMARY_METHOD = "STITCHED_PRESERVE_DET_TRIM_NUM"
+SCOPE_DESCRIPTIONS = {
+    "BUMP16_a0.5": (
+        "短時程弱 BUMP scope check；獨立報告，不併入 primary 判定。"
+    ),
+    "VAR64_a0.06": (
+        "局部變異弱事件 scope check；獨立報告，不併入 primary 判定。"
+    ),
+    "FREQ96_a0.1": (
+        "局部頻率變化弱事件 scope check；獨立報告，不併入 primary 判定。"
+    ),
+}
+
+
+def validate_candidate_methods(candidate_methods: list[str] | tuple[str, ...]) -> tuple[str, ...]:
+    methods = tuple(dict.fromkeys(str(name) for name in candidate_methods))
+    if not methods:
+        raise ValueError("at least one candidate method is required")
+    unknown = sorted(set(methods) - set(METHOD_CANDIDATES))
+    if unknown:
+        raise ValueError(f"unsupported candidate methods: {unknown}")
+    if PRIMARY_METHOD not in methods:
+        raise ValueError(f"primary candidate {PRIMARY_METHOD} must be included")
+    return methods
+
+
+def confirmation_capacity(snapshot: dict) -> dict:
+    """Read the canonical phase cap and currently unreserved capacity."""
+    try:
+        confirm = snapshot["summary"]["phase_caps"]["confirm"]
+        cap = int(confirm["cap"])
+        remaining = int(confirm["remaining"])
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ValueError(
+            "canonical snapshot lacks summary.phase_caps.confirm.cap/remaining"
+        ) from exc
+    if cap < 0 or remaining < 0 or remaining > cap:
+        raise ValueError("canonical confirmation cap/remaining is invalid")
+    return {
+        "cap": cap,
+        "remaining": remaining,
+        "used_or_reserved": int(confirm.get("used_or_reserved", cap - remaining)),
+        "max_whole_bases_now": min(MAX_BASES, remaining // FORWARDS_PER_BASE),
+    }
+
+
+def resolve_base_ids(n_bases: int) -> list[dict]:
+    """Balance a 1–12 base plan over the three registered process families."""
+    if not isinstance(n_bases, int) or not 1 <= n_bases <= MAX_BASES:
+        raise ValueError(f"n_bases must be an integer in 1..{MAX_BASES}")
+    return [
+        {
+            "family": fx.GENERATORS[index % len(fx.GENERATORS)],
+            "seed": 202701010001 + index,
+        }
+        for index in range(n_bases)
+    ]
+
+
+def build_confirmation_plan(
+    n_bases: int,
+    candidate_methods: list[str] | tuple[str, ...],
+    snapshot: dict,
+) -> dict:
+    methods = validate_candidate_methods(candidate_methods)
+    base_ids = resolve_base_ids(n_bases)
+    capacity = confirmation_capacity(snapshot)
+    planned = len(base_ids) * FORWARDS_PER_BASE
+    if planned > capacity["remaining"]:
+        raise ValueError(
+            f"{n_bases} bases require {planned} forwards "
+            f"({FORWARDS_PER_BASE}/base), but canonical confirm remaining is "
+            f"{capacity['remaining']} (cap {capacity['cap']}); "
+            f"at most {capacity['max_whole_bases_now']} whole bases fit"
+        )
+    family_counts = {
+        family: sum(row["family"] == family for row in base_ids)
+        for family in fx.GENERATORS
+    }
+    return {
+        "status": "MAIN_MODEL_PLAN",
+        "seed_namespace": fx.CONF2_NAMESPACE,
+        "base_ids": base_ids,
+        "n_bases": n_bases,
+        "candidate_methods": list(methods),
+        "primary_method": PRIMARY_METHOD,
+        "primary_endpoints": [
+            "WS weak_local_ap",
+            "WS strong_coverage_1pct",
+            "WS shift128_inner64_coverage_1pct",
+            "WS far_point_1pct",
+            "WS fa_ep_per_1k_1pct",
+            "WS vus_pr",
+            "S strong_coverage_1pct",
+            "S shift128_inner64_coverage_1pct",
+            "N0/N1 and BEN_LVL/BEN_AMP false-alarm guardrails",
+        ],
+        "threshold_policy": "outer-LOBO; DET_FAR=0.001; evaluation FAR=0.01",
+        "decision_rules": "followup2 22-item criteria; scope checks are secondary",
+        "bootstrap_seed": BOOTSTRAP_SEED,
+        "planned_encode_forwards": planned,
+        "canonical_confirm_cap": capacity["cap"],
+        "canonical_confirm_remaining_at_plan": capacity["remaining"],
+        "max_whole_bases_at_plan": capacity["max_whole_bases_now"],
+        "family_counts": family_counts,
+        "scope_descriptions": dict(SCOPE_DESCRIPTIONS),
+    }
 
 
 def sha_file(path: Path) -> str:
@@ -92,15 +210,47 @@ def freeze_protocol_sha(path: Path) -> str:
     return sha_json(value)
 
 
+def validate_runtime_versions(actual: dict) -> None:
+    mismatches = {
+        name: {"expected": expected, "actual": actual.get(name)}
+        for name, expected in EXPECTED_RUNTIME_VERSIONS.items()
+        if actual.get(name) != expected
+    }
+    if mismatches:
+        raise RuntimeError(f"unverified S2H runtime versions: {mismatches}")
+
+
+def validate_python_executable(executable: str) -> None:
+    expected = os.path.abspath(str(EXPECTED_PYTHON_EXECUTABLE))
+    actual = os.path.abspath(executable)
+    if actual != expected:
+        raise RuntimeError(f"S2H must run with {expected}; got {actual}")
+
+
 def runtime_manifest() -> dict:
-    return {
+    import torch
+
+    try:
+        open_clip_version = importlib.metadata.version("open_clip_torch")
+    except importlib.metadata.PackageNotFoundError:
+        try:
+            open_clip_version = importlib.metadata.version("open-clip-torch")
+        except importlib.metadata.PackageNotFoundError:
+            open_clip_version = None
+    runtime = {
         "python": platform.python_version(),
+        "python_executable": os.path.abspath(sys.executable),
         "platform": platform.platform(),
         "numpy": np.__version__,
         "scipy": scipy.__version__,
         "matplotlib": importlib.import_module("matplotlib").__version__,
         "pillow": importlib.import_module("PIL").__version__,
+        "torch": torch.__version__,
+        "open_clip_torch": open_clip_version,
     }
+    validate_runtime_versions(runtime)
+    validate_python_executable(runtime["python_executable"])
+    return runtime
 
 
 def i96_sources() -> tuple[Path, Path]:
@@ -251,24 +401,46 @@ def cpu_score_contract_smoke() -> dict:
     }
 
 
-def cpu_s2b_interface_smoke(cases: dict) -> dict:
-    """Exercise S2B routing/outer-LOBO with explicitly mocked visual scores."""
-    from scipy.ndimage import uniform_filter1d
+def cpu_s2b_interface_smoke(
+    cases: dict,
+    candidate_methods: list[str] | tuple[str, ...] | None = None,
+) -> dict:
+    """Run GENSMOKE raw cases through random-token scoring and S2B outer-LOBO."""
+    try:
+        import torch
+    except ImportError:
+        return {
+            "status": "SKIPPED_TORCH_UNAVAILABLE",
+            "vit_forward": False,
+            "encode_forwards": 0,
+            "conf2_generated": False,
+        }
+
+    torch.set_num_threads(2)
+    i96_sources()
+    sys.path.insert(0, str(UPSTREAM_REMOTE))
+    import i96_core as core
 
     items = {}
     for (base, cond), case in sorted(cases.items()):
         raw = np.asarray(case["x"], dtype=np.float64)
-        # These score channels are deterministic API fixtures, not model output
-        # and must never be read as detection evidence or saved as results.
-        local_rng = np.random.default_rng(
-            int(fx.raw_sha(raw)[:16], 16) % (2**63 - 1)
+        token_seed = int.from_bytes(
+            hashlib.sha256(f"GENSMOKE_FAKE_TOKEN:{base}:{cond}".encode()).digest()[:8],
+            "little",
+        ) % (2**63 - 1)
+        token_rng = np.random.default_rng(token_seed)
+        fake_tokens = token_rng.standard_normal(
+            (fx.N_VIEWS, 225, 896), dtype=np.float32
         )
-        lmp = uniform_filter1d(raw, size=9, mode="nearest")
-        basep = local_rng.normal(0, 1, fx.T)
-        num = np.abs(np.diff(raw, prepend=raw[0]))
-        lmp_views = np.stack([
-            lmp[start:start + fx.WIN] for start in fx.STARTS
-        ])
+        lmp_views, basep_views = _token_score_views(fake_tokens)
+        lmp = np.asarray(
+            core.stitch(lmp_views, fx.STARTS, T_=fx.T), dtype=np.float64
+        )
+        basep = np.asarray(
+            core.stitch(basep_views, fx.STARTS, T_=fx.T), dtype=np.float64
+        )
+        del fake_tokens
+        num = numeric_knn1_m4(raw)
         items[(base, cond)] = {
             "lmp_views": lmp_views,
             "lmp": lmp,
@@ -279,10 +451,11 @@ def cpu_s2b_interface_smoke(cases: dict) -> dict:
         }
     s2b = load_s2b_modules()
     sources = code_source_manifest()
+    methods = validate_candidate_methods(candidate_methods or METHOD_CANDIDATES)
     plan = {
-        "candidate_methods": list(METHOD_CANDIDATES),
-        "primary_method": METHOD_CANDIDATES[0],
-        "bootstrap_seed": fx.GENSMOKE_SEEDS[0],
+        "candidate_methods": list(methods),
+        "primary_method": PRIMARY_METHOD,
+        "bootstrap_seed": BOOTSTRAP_SEED,
         "s2b_source_sha256": sources["s2b"],
         "s2c_source_sha256": sources["s2c"],
     }
@@ -295,30 +468,55 @@ def cpu_s2b_interface_smoke(cases: dict) -> dict:
     found_methods = {
         row["method"] for row in result["condition_metrics"]
     }
-    if not set(ALL_METHODS).issubset(found_methods):
+    expected_methods = set(METHOD_CONTROLS + methods)
+    if not expected_methods.issubset(found_methods):
         raise AssertionError(
-            f"S2B interface omitted methods: {set(ALL_METHODS) - found_methods}"
+            f"S2B interface omitted methods: {expected_methods - found_methods}"
         )
-    if len(result["thresholds"]) != len(fx.GENERATORS) * len(ALL_METHODS):
+    if len(result["thresholds"]) != len(fx.GENERATORS) * len(expected_methods):
         raise AssertionError("S2B outer-LOBO did not produce every method threshold")
     return {
-        "status": "PASS_S2B_ROUTING_OUTER_LOBO_INTERFACE",
-        "score_source": "deterministic mock arrays; not ViT/NUM evidence",
+        "status": "PASS_GENSMOKE_FAKE_TOKEN_S2B_OUTER_LOBO",
+        "score_source": (
+            "deterministic NumPy random token tensors + raw-derived NUM; "
+            "not ViT output or confirmation evidence"
+        ),
         "methods": sorted(found_methods),
         "n_base": len(fx.GENERATORS),
         "n_condition": len(cases),
         "condition_metric_rows": len(result["condition_metrics"]),
         "threshold_rows": len(result["thresholds"]),
         "mask_diagnostic_rows": len(result["mask_diagnostics"]),
+        "thresholds": result["thresholds"],
+        "metric_summary": result["metric_summary"],
+        "paired_deltas": result["paired_deltas"],
+        "outer_lobo": result["outer_lobo"],
+        "followup2_decision_rows": result["followup2_decision_rows"],
+        "followup2_decision_summary": result["followup2_decision_summary"],
+        "secondary_comparisons": result["secondary_comparisons"],
         "candidate_invariance": invariance,
         "source_sha256": sources,
+        "scope_checks": result["scope_checks"],
+        "scope_metric_summary": [
+            row for row in result["metric_summary"]
+            if str(row["group"]).startswith("SCOPE|")
+        ],
+        "fake_token_scoring": {
+            "token_shape_per_case": [fx.N_VIEWS, 225, 896],
+            "token_source": "deterministic NumPy random tensors",
+            "vit_forward": False,
+            "encode_forwards": 0,
+        },
         "vit_forward": False,
-        "confirm2_generated": False,
+        "conf2_generated": False,
     }
 
 
-def cpu_smoke() -> dict:
+def cpu_smoke(
+    candidate_methods: list[str] | tuple[str, ...] | None = None,
+) -> dict:
     """GENSMOKE-only generation/render sanity.  This function has no encoder path."""
+    runtime = runtime_manifest()
     if fx.verify_known_seed_disjointness()["overlap"]:
         raise RuntimeError("seed namespace overlap")
     i96_sources()
@@ -392,7 +590,7 @@ def cpu_smoke() -> dict:
         for base in smoke_bases
         for cond, case in fx.conditions(base, include_scope=True).items()
     }
-    s2b_interface = cpu_s2b_interface_smoke(smoke_cases)
+    s2b_interface = cpu_s2b_interface_smoke(smoke_cases, candidate_methods)
     result = {
         "status": "GENSMOKE_CPU_ONLY",
         "fixture_version": fx.VERSION,
@@ -409,7 +607,7 @@ def cpu_smoke() -> dict:
         "score_contract_smoke": score_contract,
         "s2b_interface_smoke": s2b_interface,
         "cpu_seconds": float(time.time() - started),
-        "runtime": runtime_manifest(),
+        "runtime": runtime,
         "source_sha256": {
             "fixture": sha_file(HERE / "s2_fixture_v2.py"),
             "pipeline": sha_file(HERE / "run_confirm.py"),
@@ -461,18 +659,16 @@ def read_freeze(path: Path) -> dict:
     }
     if len(base_keys) != len(freeze["base_ids"]):
         raise ValueError("frozen base_ids contain duplicates")
-    if len(base_keys) < 3:
-        raise ValueError("outer-LOBO requires at least three frozen base_ids")
-    if len(base_keys) > MAX_CONFIRM_FORWARD // (fx.CONDITIONS_PER_BASE * fx.N_VIEWS):
-        raise ValueError("frozen base count exceeds the confirmation encode reserve")
-    planned = len(base_keys) * fx.CONDITIONS_PER_BASE * fx.N_VIEWS
+    if len(base_keys) > MAX_BASES:
+        raise ValueError(f"frozen base count exceeds the {MAX_BASES}-base plan limit")
+    planned = len(base_keys) * FORWARDS_PER_BASE
     if int(freeze["planned_encode_forwards"]) != planned:
         raise ValueError(
             f"frozen plan says {freeze['planned_encode_forwards']} forwards; "
             f"the fixture requires {planned}"
         )
-    if int(freeze["max_encode_forwards"]) > MAX_CONFIRM_FORWARD:
-        raise ValueError("freeze manifest exceeds the reserved confirmation encode cap")
+    if int(freeze["max_encode_forwards"]) > MAX_BASES * FORWARDS_PER_BASE:
+        raise ValueError("freeze manifest exceeds the 12-base confirmation plan limit")
     if int(freeze["max_encode_forwards"]) < planned:
         raise ValueError("frozen encode cap is below the full fixture plan")
     if not isinstance(freeze["s2b_source_sha256"], dict) or not freeze["s2b_source_sha256"]:
@@ -485,6 +681,7 @@ def read_freeze(path: Path) -> dict:
 def _render_manifest(
     cases: dict, split: str, s2b_dir: Path | None = None
 ) -> dict:
+    runtime = runtime_manifest()
     import i94_pipeline as pl
 
     hashes, rows = [], []
@@ -506,7 +703,6 @@ def _render_manifest(
         })
         hashes.append(imgs)
     _, vendor = i96_sources()
-    runtime = runtime_manifest()
     sources = code_source_manifest(s2b_dir)
     return {
         "schema": "S2H_RENDER_GATE/1",
@@ -528,6 +724,7 @@ def freeze_render_gate(
     output_path: Path,
     s2b_dir: Path | None = None,
 ) -> dict:
+    runtime_manifest()
     freeze = read_freeze(freeze_path)
     verify_frozen_code_sources(freeze, s2b_dir)
     bases = fx.bases(
@@ -622,6 +819,19 @@ def load_s2b_modules(s2b_dir: Path | None = None):
     return harness, part_a, followup1
 
 
+def load_d_scorer(s2b_dir: Path | None = None):
+    module_dir = s2b_dir or (
+        S2B_LOCAL if S2B_LOCAL.is_dir()
+        else OUT / "deps/research/core_synthesis_2026_12_02/stage2/agents/S2B_routing"
+    )
+    pilot_d = module_dir / "pilot_d"
+    if not pilot_d.is_dir():
+        raise FileNotFoundError(f"Block D scorer directory not found: {pilot_d}")
+    if str(pilot_d) not in sys.path:
+        sys.path.insert(0, str(pilot_d))
+    return importlib.import_module("score_block_d")
+
+
 def code_source_manifest(s2b_dir: Path | None = None) -> dict:
     """Hash the candidate/scoring code that must be pinned before CONF2."""
     harness, part_a, followup1 = load_s2b_modules(s2b_dir)
@@ -629,20 +839,18 @@ def code_source_manifest(s2b_dir: Path | None = None) -> dict:
         "s2_harness.py": Path(harness.__file__),
         "run_part_a.py": Path(part_a.__file__),
         "run_followup1.py": Path(followup1.__file__),
+        "score_block_d.py": Path(load_d_scorer(s2b_dir).__file__),
         "analyze_headroom.py": Path(harness.h.__file__),
         "analyze_local_boundary.py": Path(harness.local.__file__),
     }
     code_dir, vendor = i96_sources()
     fork_path = S2C_LOCAL / "s2_fork_encoder.py"
-    ledger_path = S2C_LOCAL / "ledger_protocol.py"
     if not fork_path.is_file():
         fork_path = S2C_REMOTE / "s2_fork_encoder.py"
-        ledger_path = S2C_REMOTE / "ledger_protocol.py"
-    if not fork_path.is_file() or not ledger_path.is_file():
-        raise FileNotFoundError("S2C encoder/ledger sources are unavailable")
+    if not fork_path.is_file():
+        raise FileNotFoundError("S2C fork encoder source is unavailable")
     s2c_paths = {
         "s2_fork_encoder.py": fork_path,
-        "ledger_protocol.py": ledger_path,
         "i96_core.py": code_dir / "i96_core.py",
         "i94_pipeline.py": vendor / "i94_pipeline.py",
         "p2x_numeric.py": vendor / "p2x_numeric.py",
@@ -731,76 +939,73 @@ def _token_score_views(tokens: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return np.asarray(lmp_views, dtype=float), np.asarray(p_views, dtype=float)
 
 
-def _load_encoder_and_ledger(freeze: dict):
-    if platform.system() != "Linux" or np.__version__ != "1.26.4":
+def _load_encoder(freeze: dict):
+    runtime = runtime_manifest()
+    if platform.system() != "Linux":
         raise RuntimeError("CONF2 encode is pinned to the verified Linux/NumPy 1.26.4 runtime")
     code_dir = I96_REMOTE if I96_REMOTE.is_dir() else I96_LOCAL
     vendor = code_dir / "vendor_i94"
     sys.path[:0] = [str(code_dir), str(vendor)]
     fork_path = S2C_LOCAL / "s2_fork_encoder.py"
-    ledger_path = S2C_LOCAL / "ledger_protocol.py"
     if not fork_path.is_file():
         fork_path = S2C_REMOTE / "s2_fork_encoder.py"
-        ledger_path = S2C_REMOTE / "ledger_protocol.py"
-    if not fork_path.is_file() or not ledger_path.is_file():
-        raise FileNotFoundError("S2C encoder/ledger protocol must be present")
+    if not fork_path.is_file():
+        raise FileNotFoundError("S2C fork encoder source must be present")
     sys.path.insert(0, str(fork_path.parent))
     fork_module = importlib.import_module("s2_fork_encoder")
-    ledger_module = importlib.import_module("ledger_protocol")
     import i94_pipeline as pl
 
     if not WEIGHTS.is_file() or sha_file(WEIGHTS) != pl.WEIGHTS_SHA:
         raise RuntimeError("frozen CLIP weights are absent or have an unexpected SHA")
     torch = importlib.import_module("torch")
-    if torch.__version__ != "2.13.0+cu130":
-        raise RuntimeError(f"unexpected torch runtime: {torch.__version__}")
-    try:
-        open_clip_version = importlib.metadata.version("open_clip_torch")
-    except importlib.metadata.PackageNotFoundError:
-        open_clip_version = importlib.metadata.version("open-clip-torch")
-    if open_clip_version != "3.2.0":
-        raise RuntimeError(f"unexpected open_clip_torch runtime: {open_clip_version}")
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA unavailable: no forward may be attempted")
     source_sha256 = {
         "s2_fork_encoder.py": sha_file(fork_path),
-        "ledger_protocol.py": sha_file(ledger_path),
         "i96_core.py": sha_file(code_dir / "i96_core.py"),
         "i94_pipeline.py": sha_file(vendor / "i94_pipeline.py"),
     }
     runtime = {
-        "python": platform.python_version(),
-        "platform": platform.platform(),
-        "numpy": np.__version__,
-        "torch": torch.__version__,
-        "open_clip_torch": open_clip_version,
+        **runtime,
     }
-    return fork_module.ForkEncoder, ledger_module, pl, runtime, source_sha256
+    return fork_module.ForkEncoder, pl, runtime, source_sha256
 
 
-def _remote_ledger_writer(row: dict) -> None:
-    """Mirror S2H ledger rows to the dedicated remote S2H directory."""
-    remote_dir = Path.home() / "core2612/S2_S2H_confirm"
-    remote_ledger = remote_dir / "ledger.jsonl"
-    remote_lock = remote_dir / ".ledger_append.lock"
-    remote_dir.mkdir(parents=True, exist_ok=True)
-    import fcntl
-
-    with remote_lock.open("a+") as lock:
-        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
-        if remote_ledger.exists():
-            for line in remote_ledger.read_text().splitlines():
-                old = json.loads(line)
-                if (old.get("batch_id"), old.get("status")) == (
-                    row.get("batch_id"), row.get("status")
-                ):
-                    if old != row:
-                        raise RuntimeError("divergent duplicate S2H ledger row")
-                    return
-        with remote_ledger.open("a") as stream:
-            stream.write(json.dumps(row, sort_keys=True, separators=(",", ":")) + "\n")
-            stream.flush()
-            os.fsync(stream.fileno())
+def canonical_ledger_client():
+    package_candidates = (
+        LEDGER_DIR,
+        OUT / "deps/research/core_synthesis_2026_12_02/stage2/ledger",
+        Path.home() / "core2612/S2_LEDGER",
+    )
+    package_dir = next(
+        (path for path in package_candidates if (path / "canonical_ledger.py").is_file()),
+        None,
+    )
+    if package_dir is None:
+        raise FileNotFoundError(
+            "canonical_ledger.py missing; expected the repo ledger package or "
+            "~/core2612/S2_LEDGER"
+        )
+    if str(package_dir) not in sys.path:
+        sys.path.insert(0, str(package_dir))
+    module = importlib.import_module("canonical_ledger")
+    mirror_dir = (
+        LEDGER_DIR
+        if package_dir == LEDGER_DIR
+        else OUT / "stage2_ledger"
+    )
+    local_server_dir = Path.home() / "core2612/S2_LEDGER"
+    if package_dir == local_server_dir:
+        # S2H may run on the ledger host itself, where the workstation's SSH
+        # alias is intentionally not resolvable. Keep the same client contract
+        # and execute the canonical server handler against its shared lock.
+        return module.CanonicalLedgerClient(
+            mirror_dir / "canonical_stage2.jsonl",
+            rpc=module._serve,
+        )
+    return module.CanonicalLedgerClient(
+        mirror_dir / "canonical_stage2.jsonl"
+    )
 
 
 def encode_cases(
@@ -808,29 +1013,26 @@ def encode_cases(
     images_by_key: dict,
     freeze: dict,
     render_rows: list[dict],
+    ledger_client=None,
+    gpu_hours_per_batch: float = 0.01,
 ) -> tuple[dict, dict]:
-    """Forward only after full render gate; every planned view is charged once."""
+    """Forward after render validation; reserve every 21-view batch canonically."""
     import torch
 
-    Encoder, ledger_module, _pl, encode_runtime, encode_sources = (
-        _load_encoder_and_ledger(freeze)
+    Encoder, _pl, encode_runtime, encode_sources = _load_encoder(freeze)
+    ledger_client = ledger_client or canonical_ledger_client()
+    canonical_ledger_path = Path(
+        importlib.import_module("canonical_ledger").__file__
     )
+    encode_sources = {
+        **encode_sources,
+        "canonical_ledger.py": sha_file(canonical_ledger_path),
+    }
     planned = len(cases) * fx.N_VIEWS
     if planned != int(freeze.get("planned_encode_forwards", planned)):
-        raise RuntimeError("frozen encode count differs from generated condition plan")
-    if planned > min(MAX_CONFIRM_FORWARD, int(freeze.get("max_encode_forwards", MAX_CONFIRM_FORWARD))):
-        raise RuntimeError(f"planned {planned} forwards exceeds the CONF2 cap")
-
-    ledger_dir = OUT / "stage2_ledger"
-    ledger_dir.mkdir(parents=True, exist_ok=True)
-    coordinator = ledger_module.Stage2LedgerCoordinator(
-        ledger_dir,
-        agent="S2H_confirm",
-        total_cap=GLOBAL_FORWARD_CAP,
-        agent_cap=MAX_CONFIRM_FORWARD,
-        remote_reader=ledger_module._read_remote_ledgers,
-        remote_writer=_remote_ledger_writer,
-    )
+        raise RuntimeError("plan encode count differs from generated condition plan")
+    if not np.isfinite(gpu_hours_per_batch) or gpu_hours_per_batch <= 0:
+        raise ValueError("gpu_hours_per_batch must be positive and finite")
     enc = Encoder(WEIGHTS, device="cuda", bs=64)
     token_by_key, ledger_rows = {}, []
     code_sha = sha_json({
@@ -849,19 +1051,19 @@ def encode_cases(
             (image_sha + pl_weights_sha()).encode()
         ).hexdigest()
 
-        def forward(batch=imgs):
-            torch.cuda.synchronize()
-            tokens = enc.tokens(batch, layers=(12,))[12]
-            torch.cuda.synchronize()
-            return tokens.detach().float().cpu().numpy()
-
-        tokens, seconds, batch_id = coordinator.dispatch_batch(
-            forward,
+        batch_id = f"S2H-{uuid.uuid4().hex}"
+        reserved = ledger_client.reserve(
+            agent="S2H_confirm",
+            scope="confirmation",
+            phase="confirm",
             n_forward=len(imgs),
             n_new_input_images=len(imgs),
             purpose=f"CONF2:{base}:{cond}:global21",
             code_sha256=code_sha,
             inputs_sha256=inputs_sha,
+            gpu_job_id=f"S2H-{os.getpid()}-{batch_id}",
+            gpu_device_hours_reserved=float(gpu_hours_per_batch),
+            batch_id=batch_id,
             metadata={
                 "split": "CONF2",
                 "pixel_sha256": image_sha,
@@ -870,11 +1072,43 @@ def encode_cases(
                 "views": list(range(fx.N_VIEWS)),
             },
         )
-        if tokens.shape != (fx.N_VIEWS, 15, 15, 896) or not np.isfinite(tokens).all():
-            raise RuntimeError(f"invalid token tensor for {base}|{cond}: {tokens.shape}")
+        started = time.perf_counter()
+        try:
+            torch.cuda.synchronize()
+            tokens = enc.tokens(imgs, layers=(12,))[12]
+            torch.cuda.synchronize()
+            seconds = time.perf_counter() - started
+            token_array = tokens.detach().float().cpu().numpy()
+            if (
+                token_array.shape != (fx.N_VIEWS, 15, 15, 896)
+                or not np.isfinite(token_array).all()
+            ):
+                raise RuntimeError(
+                    f"invalid token tensor for {base}|{cond}: {token_array.shape}"
+                )
+            ledger_client.finish(
+                batch_id=batch_id,
+                status="ok",
+                gpu_device_hours_actual=seconds / 3600.0,
+                result_metadata={
+                    "gpu_seconds": seconds,
+                    "token_sha256": fx.array_sha(token_array),
+                },
+            )
+        except Exception as exc:
+            seconds = time.perf_counter() - started
+            ledger_client.finish(
+                batch_id=batch_id,
+                status="failed",
+                gpu_device_hours_actual=seconds / 3600.0,
+                result_metadata={"error": repr(exc)[:500]},
+            )
+            raise
+        tokens = token_array
         token_by_key[(base, cond)] = tokens
         ledger_rows.append({
             "batch_id": batch_id,
+            "reservation_event": reserved["row"],
             "base": base,
             "condition": cond,
             "n_forward": len(imgs),
@@ -886,6 +1120,7 @@ def encode_cases(
         "encoder_n_images": int(enc.n_images),
         "forward_batches": len(ledger_rows),
         "gpu_seconds": float(sum(r["gpu_seconds"] for r in ledger_rows)),
+        "canonical_ledger_batches": len(ledger_rows),
         "runtime": encode_runtime,
         "source_sha256": encode_sources,
         "ledger_rows": ledger_rows,
@@ -925,8 +1160,14 @@ def score_cases(cases: dict, tokens: dict) -> tuple[dict, dict]:
     return items, scores
 
 
-def _make_methods(item: dict, gate: dict, s2b) -> tuple[dict, dict]:
+def _make_methods(
+    item: dict,
+    gate: dict,
+    s2b,
+    s2b_dir: Path | None = None,
+) -> tuple[dict, dict]:
     harness, part_a, followup1 = s2b
+    d_scorer = load_d_scorer(s2b_dir)
     condition_inputs = harness.make_cond_inputs(item, gate)
     # The S2B whitelist is deliberately the only candidate input.  The caller
     # never passes labels, condition names, family names, or c-tilde availability.
@@ -950,14 +1191,23 @@ def _make_methods(item: dict, gate: dict, s2b) -> tuple[dict, dict]:
     }
     method_scores["STITCHED_PRESERVE_DET_TRIM_NUM"] = preserve
     diagnostics["STITCHED_PRESERVE_DET_TRIM_NUM"] = preserve_diag
-    for scoring, name in (
-        ("VIEW", "VIEW_EXCLUDE_DET_TRIM_NUM"),
-        ("VIEW_RAW0", "VIEW_EXCLUDE_RAW0_DET_TRIM_NUM"),
-    ):
-        fn = harness.make_candidate("DET_TRIM", "NUM", scoring)
-        value, diag = fn(condition_inputs)
-        method_scores[name] = value
-        diagnostics[name] = diag
+    viewex_mask, viewex_mask_diag = harness.make_mask(
+        "DET_TRIM", condition_inputs, "num"
+    )
+    viewex = d_scorer.candidate_score(item, viewex_mask, "D_VIEWEX")
+    d_none = d_scorer.candidate_score(item, viewex_mask, "D_NONE")
+    if not np.allclose(d_none, preserve, rtol=0.0, atol=1e-12):
+        raise AssertionError("Block D D_NONE does not reproduce stitched primary")
+    method_scores["PRESERVE_VIEWEX_DET_TRIM_NUM"] = viewex
+    diagnostics["PRESERVE_VIEWEX_DET_TRIM_NUM"] = {
+        **viewex_mask_diag,
+        "mask": viewex_mask,
+        "triggered": bool(viewex_mask.any()),
+        "mask_points": int(viewex_mask.sum()),
+        "need_forward_views": harness.views_for_mask(viewex_mask, footprint=16),
+        "view_exclusion_footprint": 16,
+        "block_d_method": "D_VIEWEX",
+    }
     scale_safe, scale_diag = followup1.route_candidate(
         condition_inputs, "SCALE_SAFE_VIEWEX", "DET_TRIM", "NUM"
     )
@@ -1003,17 +1253,15 @@ def evaluate_outer_lobo(
     """S2B v2 outer-LOBO: one other-base gate, then full-pipeline other-base tau."""
     s2b = load_s2b_modules(s2b_dir)
     sources = code_source_manifest(s2b_dir)
-    if (
-        freeze.get("s2b_source_sha256") != sources["s2b"]
-        or freeze.get("s2c_source_sha256") != sources["s2c"]
-    ):
-        raise RuntimeError("candidate/score source hashes are not frozen")
+    for key in ("s2b", "s2c"):
+        expected = freeze.get(f"{key}_source_sha256")
+        if expected is not None and expected != sources[key]:
+            raise RuntimeError(f"{key.upper()} source hashes differ from the plan")
     bases = sorted({base for base, _cond in cases})
     if len(bases) < 3:
         raise ValueError("outer-LOBO inference requires at least three independent bases")
-    requested = tuple(dict.fromkeys(
-        METHOD_CONTROLS + tuple(freeze["candidate_methods"])
-    ))
+    candidates = validate_candidate_methods(freeze["candidate_methods"])
+    requested = tuple(dict.fromkeys(METHOD_CONTROLS + candidates))
     if not set(requested).issubset(ALL_METHODS):
         raise ValueError(f"unsupported frozen method set: {requested}")
     score_rows, threshold_rows, diagnostic_rows = [], [], []
@@ -1022,7 +1270,9 @@ def evaluate_outer_lobo(
         gate = _fold_gate(items, bases, held, s2b)
         fold_scores, fold_diags = {}, {}
         for key in sorted(cases):
-            values, diagnostics = _make_methods(items[key], gate, s2b)
+            values, diagnostics = _make_methods(
+                items[key], gate, s2b, s2b_dir
+            )
             for method, value in values.items():
                 fold_scores[(key[0], key[1], method)] = value
             for method, diag in diagnostics.items():
@@ -1137,6 +1387,138 @@ def _finite_mean(values: list[float]) -> float:
     return float(finite.mean()) if finite.size else float("nan")
 
 
+def followup2_decisions(
+    metric_summary: list[dict],
+    paired_deltas: list[dict],
+    candidate_methods: list[str] | tuple[str, ...],
+) -> tuple[list[dict], dict]:
+    """Apply the frozen 22-item followup2 guardrail table to each candidate."""
+    absolute_index = {
+        (row["group"], row["method"], row["metric"]): row
+        for row in metric_summary
+    }
+    paired_index = {
+        (row["group"], row["method"], row["control"], row["metric"]): row
+        for row in paired_deltas
+    }
+    rows: list[dict] = []
+
+    def add(candidate: str, criterion: str, rule: str, check, observed) -> None:
+        rows.append({
+            "candidate": candidate,
+            "role": "primary" if candidate == PRIMARY_METHOD else "secondary",
+            "criterion": criterion,
+            "passed": bool(check),
+            "observed": observed,
+            "required": rule,
+        })
+
+    def paired(candidate: str, group: str, metric: str) -> dict | None:
+        return paired_index.get((group, candidate, "ZFUSE_NUM", metric))
+
+    def absolute(candidate: str, group: str, metric: str) -> dict | None:
+        return absolute_index.get((group, candidate, metric))
+
+    for candidate in candidate_methods:
+        for metric, minimum in (
+            ("shift128_inner64_coverage_1pct", 0.10),
+            ("strong_coverage_1pct", 0.03),
+        ):
+            value = paired(candidate, "WS", metric)
+            add(
+                candidate, f"WS {metric}",
+                f"mean difference >= {minimum}; 95% CI lower > 0",
+                value is not None
+                and value["mean_diff"] >= minimum
+                and value["ci95_lo"] > 0,
+                value,
+            )
+        for metric in ("weak_local_ap", "vus_pr"):
+            value = paired(candidate, "WS", metric)
+            add(
+                candidate, f"WS {metric}", "95% CI lower >= -0.02",
+                value is not None and value["ci95_lo"] >= -0.02, value,
+            )
+        for metric, upper in (
+            ("far_point_1pct", 0.01),
+            ("fa_ep_per_1k_1pct", 0.25),
+        ):
+            value = paired(candidate, "WS", metric)
+            add(
+                candidate, f"WS {metric}", f"95% CI upper <= {upper}",
+                value is not None and value["ci95_hi"] <= upper, value,
+            )
+        for metric in (
+            "strong_coverage_1pct", "shift128_inner64_coverage_1pct",
+        ):
+            value = paired(candidate, "S", metric)
+            add(
+                candidate, f"S {metric}", "95% CI lower >= -0.05",
+                value is not None and value["ci95_lo"] >= -0.05, value,
+            )
+        for group in ("N0", "N1"):
+            for metric, lower, upper in (
+                ("far_point_1pct", -0.005, 0.005),
+                ("fa_ep_per_1k_1pct", -0.25, 0.25),
+            ):
+                value = paired(candidate, group, metric)
+                add(
+                    candidate, f"{group} {metric}",
+                    f"full 95% CI in [{lower}, {upper}]",
+                    value is not None
+                    and value["ci95_lo"] >= lower
+                    and value["ci95_hi"] <= upper,
+                    value,
+                )
+            value = absolute(candidate, group, "far_point_1pct")
+            add(
+                candidate, f"{group} candidate mean FAR",
+                "candidate mean <= 0.02",
+                value is not None and value["mean"] <= 0.02, value,
+            )
+        for group in ("BEN_LVL", "BEN_AMP"):
+            for metric, upper in (
+                ("far_point_1pct", 0.01),
+                ("fa_ep_per_1k_1pct", 0.50),
+            ):
+                value = paired(candidate, group, metric)
+                add(
+                    candidate, f"{group} {metric}",
+                    f"95% CI upper <= {upper}",
+                    value is not None and value["ci95_hi"] <= upper, value,
+                )
+            value = absolute(candidate, group, "far_point_1pct")
+            add(
+                candidate, f"{group} candidate mean FAR",
+                "candidate mean <= 0.05",
+                value is not None and value["mean"] <= 0.05, value,
+            )
+            value = absolute(candidate, group, "fa_ep_per_1k_1pct")
+            add(
+                candidate, f"{group} candidate episodes",
+                "candidate mean <= 3.5 episodes/1k",
+                value is not None and value["mean"] <= 3.5, value,
+            )
+
+    counts = {}
+    for candidate in candidate_methods:
+        candidate_rows = [row for row in rows if row["candidate"] == candidate]
+        if len(candidate_rows) != 22:
+            raise AssertionError(
+                f"{candidate}: expected 22 followup2 criteria, got {len(candidate_rows)}"
+            )
+        passed = sum(row["passed"] for row in candidate_rows)
+        counts[candidate] = {
+            "passed": passed,
+            "total": len(candidate_rows),
+            "binary_call": (
+                ("REPRODUCED" if passed == 22 else "NOT_REPRODUCED")
+                if candidate == PRIMARY_METHOD else "SECONDARY_ONLY"
+            ),
+        }
+    return rows, counts
+
+
 def summarize_outer_lobo(
     metric_rows: list[dict],
     threshold_rows: list[dict],
@@ -1155,11 +1537,16 @@ def summarize_outer_lobo(
         and np.isfinite(value)
     })
     for row in metric_rows:
+        if row["group"] == "W" and row.get("scope") in SCOPE_DESCRIPTIONS:
+            groups = [f"SCOPE|{row['scope']}"]
+        else:
+            groups = [row["group"]]
         for metric in metric_names:
             if metric in row and np.isfinite(row[metric]):
-                base_metrics.setdefault(
-                    (row["base"], row["group"], row["method"], metric), []
-                ).append(float(row[metric]))
+                for group in groups:
+                    base_metrics.setdefault(
+                        (row["base"], group, row["method"], metric), []
+                    ).append(float(row[metric]))
     by_method_group_metric: dict[tuple[str, str, str], dict[str, float]] = {}
     for (base, group, method, metric), values in base_metrics.items():
         by_method_group_metric.setdefault((group, method, metric), {})[base] = float(np.mean(values))
@@ -1223,6 +1610,24 @@ def summarize_outer_lobo(
                 [r["mask_recall_event_pm8"] for r in values]
             ),
         })
+    decisions, decision_counts = followup2_decisions(
+        summary_rows, paired_rows, candidate_methods
+    )
+    scope_checks = []
+    for scope, description in SCOPE_DESCRIPTIONS.items():
+        group = f"SCOPE|{scope}"
+        conditions = [
+            row for row in metric_rows
+            if row["group"] == "W" and row["scope"] == scope
+        ]
+        scope_checks.append({
+            "scope": scope,
+            "description": description,
+            "n_base": len({row["base"] for row in conditions}),
+            "n_condition": len({(row["base"], row["condition"]) for row in conditions}),
+            "summary_group": group,
+            "primary_decision_included": False,
+        })
     result = {
         "condition_metrics": metric_rows,
         "metric_summary": summary_rows,
@@ -1230,6 +1635,19 @@ def summarize_outer_lobo(
         "thresholds": threshold_rows,
         "mask_diagnostics": diagnostic_rows,
         "trigger_summary": trigger_rows,
+        "followup2_decision_rows": decisions,
+        "followup2_decision_summary": decision_counts,
+        "secondary_comparisons": {
+            "candidate_vs_controls": [
+                "ZFUSE_NUM", "BASE_LMP", "BASE_P", "NUM_knn1_m4",
+            ],
+            "scope_only": list(SCOPE_DESCRIPTIONS),
+            "scope_note": (
+                "BUMP16, VAR64, and FREQ96 are reported separately; they do "
+                "not enter the 22-item primary decision."
+            ),
+        },
+        "scope_checks": scope_checks,
         "required_metric_names": [
             "weak_local_ap", "weak_recall_1pct", "weak_coverage_1pct",
             "strong_local_ap", "strong_coverage_1pct",
@@ -1250,48 +1668,65 @@ def summarize_outer_lobo(
 
 
 def run_confirm(
-    freeze_path: Path,
-    gate_path: Path,
+    n_bases: int,
+    candidate_methods: list[str] | tuple[str, ...],
     s2b_dir: Path | None = None,
+    ledger_client=None,
 ) -> dict:
-    freeze = read_freeze(freeze_path)
-    frozen_sources = verify_frozen_code_sources(freeze, s2b_dir)
-    bases = fx.bases("CONF2", authorization=freeze)
-    if len(bases) != len(freeze["base_ids"]):
-        raise AssertionError("generated CONF2 base count differs from freeze")
+    runtime_manifest()
+    if n_bases < 3:
+        raise ValueError("run-confirm needs at least three bases for outer-LOBO")
+    ledger_client = ledger_client or canonical_ledger_client()
+    snapshot = ledger_client.snapshot()
+    plan = build_confirmation_plan(n_bases, candidate_methods, snapshot)
+    summary = snapshot["summary"]
+    gpu_cap = float(snapshot["policy"]["gpu_device_hours_cap"])
+    gpu_remaining = gpu_cap - float(
+        summary["gpu_device_hours_used_or_reserved"]
+    )
+    if gpu_remaining <= 0:
+        raise RuntimeError("canonical GPU-device-hour budget is exhausted")
+    gpu_hours_per_batch = min(0.01, gpu_remaining)
+    bases = fx.bases("CONF2", authorization=plan)
+    if len(bases) != n_bases:
+        raise AssertionError("generated CONF2 base count differs from the main-model plan")
     cases = {
         (base.name, cond): case
         for base in bases
         for cond, case in fx.conditions(base, include_scope=True).items()
     }
     planned = len(cases) * fx.N_VIEWS
-    if planned > MAX_CONFIRM_FORWARD:
-        raise RuntimeError(
-            f"full confirmation plan needs {planned} forwards > {MAX_CONFIRM_FORWARD}"
-        )
-    _freeze, render_rows = validate_render_gate(
-        freeze_path, gate_path, cases, s2b_dir
-    )
+    if planned != int(plan["planned_encode_forwards"]):
+        raise RuntimeError("generated conditions differ from the canonical forward plan")
+    render_gate = _render_manifest(cases, "CONF2", s2b_dir)
+    render_rows = render_gate["conditions"]
     images_by_key = {
         key: render_case(case)[1] for key, case in sorted(cases.items())
     }
-    tokens, encoder_stats = encode_cases(cases, images_by_key, freeze, render_rows)
+    tokens, encoder_stats = encode_cases(
+        cases,
+        images_by_key,
+        plan,
+        render_rows,
+        ledger_client=ledger_client,
+        gpu_hours_per_batch=gpu_hours_per_batch,
+    )
     items, _score_items = score_cases(cases, tokens)
-    evaluated = evaluate_outer_lobo(cases, items, freeze, s2b_dir)
+    evaluated = evaluate_outer_lobo(cases, items, plan, s2b_dir)
     result = {
         "status": "CONF2_EXECUTED",
         "seed_namespace": fx.CONF2_NAMESPACE,
-        "freeze_sha256": sha_file(freeze_path),
-        "render_gate_sha256": sha_file(gate_path),
+        "plan": plan,
+        "render_gate": render_gate,
         "fixture_sha256": sha_file(HERE / "s2_fixture_v2.py"),
         "pipeline_sha256": sha_file(HERE / "run_confirm.py"),
-        "frozen_code_source_sha256": frozen_sources,
+        "code_source_sha256": code_source_manifest(s2b_dir),
         "n_bases": len(bases),
         "n_conditions": len(cases),
         "encode_forwards_conservative": planned,
         "encode_stats": encoder_stats,
-        "methods": list(METHOD_CONTROLS) + list(freeze["candidate_methods"]),
-        "confirm2_generated": True,
+        "methods": list(METHOD_CONTROLS) + list(plan["candidate_methods"]),
+        "conf2_generated": True,
         "vit_forward": True,
         "results": evaluated,
     }
@@ -1304,8 +1739,15 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--mode",
-        choices=("cpu-smoke", "freeze-render-gate", "run-confirm"),
+        choices=("cpu-smoke", "plan", "freeze-render-gate", "run-confirm"),
         default="cpu-smoke",
+    )
+    parser.add_argument("--n-bases", type=int)
+    parser.add_argument(
+        "--candidates",
+        nargs="+",
+        choices=METHOD_CANDIDATES,
+        default=list(METHOD_CANDIDATES),
     )
     parser.add_argument("--freeze", type=Path)
     parser.add_argument("--render-gate", type=Path)
@@ -1314,15 +1756,29 @@ def main() -> None:
 
     # This mode is intentionally the default and cannot instantiate/import a ViT.
     if args.mode == "cpu-smoke":
-        result = cpu_smoke()
+        if args.n_bases not in (None, len(fx.GENERATORS)):
+            parser.error(
+                f"GENSMOKE has exactly {len(fx.GENERATORS)} registered bases"
+            )
+        result = cpu_smoke(args.candidates)
+    elif args.mode == "plan":
+        if args.n_bases is None:
+            parser.error("--n-bases is required for --mode plan")
+        ledger = canonical_ledger_client()
+        result = build_confirmation_plan(
+            args.n_bases, args.candidates, ledger.snapshot()
+        )
+        result["status"] = "PLAN_ONLY_NO_CONF2_NO_FORWARD"
     elif args.mode == "freeze-render-gate":
         if not args.freeze or not args.render_gate:
             parser.error("--freeze and --render-gate are required")
         result = freeze_render_gate(args.freeze, args.render_gate, args.s2b_dir)
     else:
-        if not args.freeze or not args.render_gate:
-            parser.error("--freeze and --render-gate are required")
-        result = run_confirm(args.freeze, args.render_gate, args.s2b_dir)
+        if args.n_bases is None:
+            parser.error("--n-bases is required for --mode run-confirm")
+        result = run_confirm(
+            args.n_bases, args.candidates, args.s2b_dir
+        )
     print(json.dumps(result, indent=2))
 
 

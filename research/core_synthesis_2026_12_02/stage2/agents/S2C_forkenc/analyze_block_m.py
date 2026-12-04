@@ -771,9 +771,10 @@ def analyze(
         (base, cond, side)
         for base, cond in condition_keys for side in ("c", "ctilde")
     }
+    required_n0_keys = {(base, "N0", "c") for base in bases}
     require(
-        set(final) == expected_final_keys,
-        "FINAL token keys differ from the 36-condition manifest",
+        set(final) == expected_final_keys | required_n0_keys,
+        "FINAL token keys differ from the 36-condition manifest plus BASE N0",
     )
     for arm_name, arm_pack in arms.items():
         validate_arm_pack_keys(arm_name, arm_pack, view_rows)
