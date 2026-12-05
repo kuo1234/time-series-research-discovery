@@ -42,6 +42,7 @@
 | **G2 / H3–H5 / 覆蓋、Memory 與決策** | 探索 sparse fine、memory 子抽樣、overlap、驗證重查；H5 的特定 8+2 實驗為 **`H5_NO_INCREMENT`（pre-label）** | 需分離選窗覆蓋、參考庫品質、對齊及告警規則；**H5 沒有實測 AP/F1 改善或下降結論** |
 | **S1／S2 / Score-to-Alert** | 已測後處理／候選規則未達預定門檻；S2 更正後 NAB exact pooled oracle 增益 **+0.080**（標籤知情的探索上界） | 否定的是已測規則，不是所有動態決策方法的可能性 |
 | **GX / Rendering × Memory** | **198 次真實 ViT image forward、144 Query–M12 配對、288 native scoring calls**，Source–Adapter parity 最大差異 0；渲染和參考庫配置影響分數及部分排名 | matched Query/Memory 可以降低相對 canonical 的分數差異，**但不能保證異常排名，也沒有證明 PAD 可提升偵測品質** |
+| **Core synthesis Stage 1–3 / 視窗情境與證據支撐（PR #104）** | Stage 1–2 確立 attention 為 halo 路徑；Stage 3 預先登記確認：融合候選在新半合成（6 base）與 29 條 UCR 真實異常上**未勝過原始 ViT4TS**（UCR VUS −.131），原始 ViT4TS 在 UCR 平均排序最好 | 合成基準高估數值融合；後續以真實資料為開發與確認主體，見 [Stage 3 報告](research/core_synthesis_2026_12_02/stage3/STAGE3_REPORT.md) |
 
 以上實驗**彼此有不同的資料、預算與評估契約**，不可把 G1 的 AUPRC 與 GX 的 label-free score consistency 當成同一種效果。所有原始判定、失敗紀錄、結果與固定 SHA 均保留；程式與研究證據已從 [PR #21](https://github.com/kuo1234/time-series-research-discovery/pull/21)、[#28](https://github.com/kuo1234/time-series-research-discovery/pull/28)、[#29](https://github.com/kuo1234/time-series-research-discovery/pull/29)、[#36](https://github.com/kuo1234/time-series-research-discovery/pull/36) 合併至 `main`。
 
@@ -71,6 +72,7 @@
 | [GX 3×3 對照結果](research/vlm4ts_o1_temporal_scale/gx_geometry/GX_P2_MATCHED_MEMORY_SUMMARY.md) | Native scores、共同時間差異、Query 排名、支援範圍 |
 | [Issue #20](https://github.com/kuo1234/time-series-research-discovery/issues/20) | 目前主線、歷史演進與後續研究追蹤 |
 | [Issue #35](https://github.com/kuo1234/time-series-research-discovery/issues/35) | GX 的實作、真實 Pilot 與獨立複審 |
+| [Core synthesis（PR #104）](research/core_synthesis_2026_12_02/README.md) | 視窗情境洩漏、Stage 2 路由與 Stage 3 預先登記確認（含負結果） |
 | [完整研究狀態索引](research/RESEARCH_STATUS_2026-10-24.md) | 其他已探索方法的實驗範圍、舊 PR 與限制 |
 
 ## 5. 其他研究方向（目前非優先主線）

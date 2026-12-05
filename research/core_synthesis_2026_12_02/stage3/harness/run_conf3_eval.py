@@ -97,6 +97,11 @@ def semi_criteria(df):
 
 
 def ucr_criteria(df):
+    # POST-FREEZE BUG FIX (deviation D1, see stage3/CONF3_DEVIATIONS.md): s3_eval.per_base only aggregates
+    # s3_eval.METRICS, which did not include the class-agnostic UCR metrics, so every UCR paired comparison was
+    # empty and the run crashed before producing any number.  Adding them to the aggregation list changes no
+    # method, threshold, criterion or SEMI result.
+    E.METRICS = tuple(E.METRICS) + ("vus_pr_any", "event_recall_any", "local_ap_any", "coverage_any")
     df = df.copy()
     df.loc[df.condition == "UCR", "group"] = "UCR"
     rows = []

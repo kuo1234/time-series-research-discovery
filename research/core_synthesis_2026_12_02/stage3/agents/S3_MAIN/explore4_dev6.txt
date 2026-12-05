@@ -1,0 +1,108 @@
+== WS
+                        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+                      BASE_LMP          0.624             0.625                 1.000                           1.000           0.055              0.068   0.574
+                     ZFUSE_NUM          0.888             1.000                 0.830                           0.559           0.023              1.100   0.781
+STITCHED_PRESERVE_DET_TRIM_NUM          0.891             1.000                 0.907                           0.740           0.025              1.080   0.792
+  PRESERVE_VIEWEX_DET_TRIM_NUM          0.936             1.000                 0.906                           0.751           0.020              1.418   0.799
+                   OMNI_RZ_LMP          0.885             1.000                 0.821                           0.541           0.028              1.225   0.770
+                  DENSE_RZ_LMP          0.888             1.000                 0.829                           0.558           0.023              1.090   0.781
+                 SPARSE_RZ_LMP          0.873             1.000                 0.797                           0.499           0.030              1.167   0.742
+                   OMNI_EN_LMP          0.884             1.000                 0.893                           0.698           0.043              1.370   0.776
+                  DENSE_EN_LMP          0.890             1.000                 0.897                           0.717           0.036              1.341   0.787
+                 SPARSE_EN_LMP          0.866             1.000                 0.879                           0.668           0.046              1.302   0.744
+                    OMNI_RZ_GT          0.897             1.000                 0.847                           0.591           0.030              1.177   0.779
+                   DENSE_RZ_GT          0.899             1.000                 0.844                           0.576           0.024              1.061   0.785
+                  SPARSE_RZ_GT          0.888             1.000                 0.829                           0.571           0.031              1.167   0.759
+                    OMNI_EN_GT          0.901             1.000                 0.851                           0.606           0.030              1.196   0.785
+                   DENSE_EN_GT          0.899             1.000                 0.855                           0.608           0.027              1.196   0.791
+                  SPARSE_EN_GT          0.890             1.000                 0.838                           0.586           0.033              1.292   0.760
+== S
+                        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+                      BASE_LMP            NaN               NaN                 1.000                           1.000           0.044              0.077     NaN
+                     ZFUSE_NUM            NaN               NaN                 0.864                           0.617           0.025              1.235     NaN
+STITCHED_PRESERVE_DET_TRIM_NUM            NaN               NaN                 0.938                           0.827           0.026              1.196     NaN
+  PRESERVE_VIEWEX_DET_TRIM_NUM            NaN               NaN                 0.930                           0.830           0.017              1.408     NaN
+                   OMNI_RZ_LMP            NaN               NaN                 0.863                           0.605           0.031              1.331     NaN
+                  DENSE_RZ_LMP            NaN               NaN                 0.864                           0.617           0.025              1.235     NaN
+                 SPARSE_RZ_LMP            NaN               NaN                 0.846                           0.577           0.032              1.292     NaN
+                   OMNI_EN_LMP            NaN               NaN                 0.927                           0.766           0.047              1.427     NaN
+                  DENSE_EN_LMP            NaN               NaN                 0.922                           0.771           0.038              1.485     NaN
+                 SPARSE_EN_LMP            NaN               NaN                 0.927                           0.761           0.052              1.447     NaN
+                    OMNI_RZ_GT            NaN               NaN                 0.889                           0.668           0.030              1.312     NaN
+                   DENSE_RZ_GT            NaN               NaN                 0.884                           0.663           0.027              1.273     NaN
+                  SPARSE_RZ_GT            NaN               NaN                 0.885                           0.662           0.030              1.312     NaN
+                    OMNI_EN_GT            NaN               NaN                 0.901                           0.693           0.029              1.312     NaN
+                   DENSE_EN_GT            NaN               NaN                 0.902                           0.698           0.026              1.370     NaN
+                  SPARSE_EN_GT            NaN               NaN                 0.893                           0.659           0.032              1.447     NaN
+== W
+                        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+                      BASE_LMP          0.968             0.333                   NaN                             NaN           0.073              0.405     NaN
+                     ZFUSE_NUM          0.891             1.000                   NaN                             NaN           0.011              0.984     NaN
+STITCHED_PRESERVE_DET_TRIM_NUM          0.895             1.000                   NaN                             NaN           0.011              0.984     NaN
+  PRESERVE_VIEWEX_DET_TRIM_NUM          0.895             1.000                   NaN                             NaN           0.010              1.042     NaN
+                   OMNI_RZ_LMP          0.894             1.000                   NaN                             NaN           0.012              1.157     NaN
+                  DENSE_RZ_LMP          0.891             1.000                   NaN                             NaN           0.011              0.984     NaN
+                 SPARSE_RZ_LMP          0.890             1.000                   NaN                             NaN           0.012              1.215     NaN
+                   OMNI_EN_LMP          0.875             1.000                   NaN                             NaN           0.011              1.100     NaN
+                  DENSE_EN_LMP          0.880             1.000                   NaN                             NaN           0.009              0.810     NaN
+                 SPARSE_EN_LMP          0.879             1.000                   NaN                             NaN           0.012              1.273     NaN
+                    OMNI_RZ_GT          0.892             1.000                   NaN                             NaN           0.012              1.157     NaN
+                   DENSE_RZ_GT          0.894             1.000                   NaN                             NaN           0.011              1.042     NaN
+                  SPARSE_RZ_GT          0.881             1.000                   NaN                             NaN           0.013              1.215     NaN
+                    OMNI_EN_GT          0.881             1.000                   NaN                             NaN           0.012              1.157     NaN
+                   DENSE_EN_GT          0.886             1.000                   NaN                             NaN           0.011              0.984     NaN
+                  SPARSE_EN_GT          0.880             1.000                   NaN                             NaN           0.013              1.331     NaN
+== BEN_LVL
+                        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+                      BASE_LMP            NaN               NaN                   NaN                             NaN           0.080              1.273     NaN
+                     ZFUSE_NUM            NaN               NaN                   NaN                             NaN           0.035              2.431     NaN
+STITCHED_PRESERVE_DET_TRIM_NUM            NaN               NaN                   NaN                             NaN           0.035              2.431     NaN
+  PRESERVE_VIEWEX_DET_TRIM_NUM            NaN               NaN                   NaN                             NaN           0.032              2.315     NaN
+                   OMNI_RZ_LMP            NaN               NaN                   NaN                             NaN           0.034              2.431     NaN
+                  DENSE_RZ_LMP            NaN               NaN                   NaN                             NaN           0.035              2.431     NaN
+                 SPARSE_RZ_LMP            NaN               NaN                   NaN                             NaN           0.032              2.546     NaN
+                   OMNI_EN_LMP            NaN               NaN                   NaN                             NaN           0.040              3.125     NaN
+                  DENSE_EN_LMP            NaN               NaN                   NaN                             NaN           0.039              2.778     NaN
+                 SPARSE_EN_LMP            NaN               NaN                   NaN                             NaN           0.036              3.009     NaN
+                    OMNI_RZ_GT            NaN               NaN                   NaN                             NaN           0.032              2.431     NaN
+                   DENSE_RZ_GT            NaN               NaN                   NaN                             NaN           0.031              2.315     NaN
+                  SPARSE_RZ_GT            NaN               NaN                   NaN                             NaN           0.030              2.546     NaN
+                    OMNI_EN_GT            NaN               NaN                   NaN                             NaN           0.038              3.009     NaN
+                   DENSE_EN_GT            NaN               NaN                   NaN                             NaN           0.037              2.546     NaN
+                  SPARSE_EN_GT            NaN               NaN                   NaN                             NaN           0.038              3.125     NaN
+== BEN_AMP
+                        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+                      BASE_LMP            NaN               NaN                   NaN                             NaN           0.075              0.926     NaN
+                     ZFUSE_NUM            NaN               NaN                   NaN                             NaN           0.020              1.389     NaN
+STITCHED_PRESERVE_DET_TRIM_NUM            NaN               NaN                   NaN                             NaN           0.020              1.389     NaN
+  PRESERVE_VIEWEX_DET_TRIM_NUM            NaN               NaN                   NaN                             NaN           0.020              1.389     NaN
+                   OMNI_RZ_LMP            NaN               NaN                   NaN                             NaN           0.021              1.505     NaN
+                  DENSE_RZ_LMP            NaN               NaN                   NaN                             NaN           0.020              1.273     NaN
+                 SPARSE_RZ_LMP            NaN               NaN                   NaN                             NaN           0.020              1.505     NaN
+                   OMNI_EN_LMP            NaN               NaN                   NaN                             NaN           0.026              1.968     NaN
+                  DENSE_EN_LMP            NaN               NaN                   NaN                             NaN           0.025              1.968     NaN
+                 SPARSE_EN_LMP            NaN               NaN                   NaN                             NaN           0.026              2.083     NaN
+                    OMNI_RZ_GT            NaN               NaN                   NaN                             NaN           0.021              1.505     NaN
+                   DENSE_RZ_GT            NaN               NaN                   NaN                             NaN           0.020              1.620     NaN
+                  SPARSE_RZ_GT            NaN               NaN                   NaN                             NaN           0.020              1.505     NaN
+                    OMNI_EN_GT            NaN               NaN                   NaN                             NaN           0.026              1.968     NaN
+                   DENSE_EN_GT            NaN               NaN                   NaN                             NaN           0.025              1.736     NaN
+                  SPARSE_EN_GT            NaN               NaN                   NaN                             NaN           0.027              2.199     NaN
+== N0
+                        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+                      BASE_LMP            NaN               NaN                   NaN                             NaN           0.063              0.926     NaN
+                     ZFUSE_NUM            NaN               NaN                   NaN                             NaN           0.011              1.157     NaN
+STITCHED_PRESERVE_DET_TRIM_NUM            NaN               NaN                   NaN                             NaN           0.011              1.157     NaN
+  PRESERVE_VIEWEX_DET_TRIM_NUM            NaN               NaN                   NaN                             NaN           0.011              1.157     NaN
+                   OMNI_RZ_LMP            NaN               NaN                   NaN                             NaN           0.012              1.273     NaN
+                  DENSE_RZ_LMP            NaN               NaN                   NaN                             NaN           0.011              1.157     NaN
+                 SPARSE_RZ_LMP            NaN               NaN                   NaN                             NaN           0.012              1.273     NaN
+                   OMNI_EN_LMP            NaN               NaN                   NaN                             NaN           0.010              1.157     NaN
+                  DENSE_EN_LMP            NaN               NaN                   NaN                             NaN           0.008              0.926     NaN
+                 SPARSE_EN_LMP            NaN               NaN                   NaN                             NaN           0.011              1.389     NaN
+                    OMNI_RZ_GT            NaN               NaN                   NaN                             NaN           0.012              1.273     NaN
+                   DENSE_RZ_GT            NaN               NaN                   NaN                             NaN           0.011              1.273     NaN
+                  SPARSE_RZ_GT            NaN               NaN                   NaN                             NaN           0.012              1.273     NaN
+                    OMNI_EN_GT            NaN               NaN                   NaN                             NaN           0.010              1.273     NaN
+                   DENSE_EN_GT            NaN               NaN                   NaN                             NaN           0.009              0.926     NaN
+                  SPARSE_EN_GT            NaN               NaN                   NaN                             NaN           0.012              1.389     NaN

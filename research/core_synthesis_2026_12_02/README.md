@@ -413,3 +413,17 @@ N0、N1、BEN、W 的 FAR 與 ZFUSE 相同。
 - **【事實】長事件覆蓋保留規則**：24 個未用於本輪選臂的合成 DEV base 上 22/22；新生成機制 9 個 base 上唯一主要假說 H1 **未重現**（20/22，WS inner64 +.045、強覆蓋 +.019 未達最小增量；遮罩 recall .361 是可能解釋，未經介入確認）。
 - **判決**：論文主軸＝機制與歸因；方法層面相對原 ViT4TS 的弱定位、VUS、point FAR 改善屬次要結果，並伴隨長事件覆蓋與 episodes 代價；對生成機制穩健的事件範圍推斷是下一個未解問題。CONF2 未做 matched-FP、未保存逐 view 分數；contextual 與真實資料未測。
 - 計算：8,884／9,520 forward（含第一次失敗的 smoke；重跑與額度調整見 [`stage2/PILOT_DEVIATIONS.md`](stage2/PILOT_DEVIATIONS.md)）、0.452／4 GPU-device-hours、0 訓練。本輪 CONF2 與未使用的 Stage 1 CONFIRM 保留集是不同資料。
+
+---
+
+## 13. Stage 3（2026-12-05；自主創新與研究突破，append）
+
+完整報告：[`stage3/STAGE3_REPORT.md`](stage3/STAGE3_REPORT.md)｜索引：[`stage3/README.md`](stage3/README.md)｜預先登記：[`stage3/PREREG_S3_CONF3.md`](stage3/PREREG_S3_CONF3.md)（凍結 commit `1d2bb18`，encode 前 push）｜偏差與例外：[`stage3/CONF3_DEVIATIONS.md`](stage3/CONF3_DEVIATIONS.md)｜反方審查：[`stage3/reviews/S3_REVIEW_R1.md`](stage3/reviews/S3_REVIEW_R1.md)。本節不改寫 §0–§12 的歷史紀錄；與下列結論衝突處以本節為準。
+
+- **【事實】預先登記主假說未支持。** 主候選 OAEF（ViT4TS context＋窄支撐數值證據的事件條件化 view 排除與分支校準融合，0 額外 encode）在以真實正常段建構的 CONF3_SEMI（6 base）上相對原始 ViT4TS：VUS +.106 [.029,.164] 通過，但弱 AP CI 下界 −.003、point FAR 未降、強覆蓋 −.092、episodes +1.60/1k（6/6 增加）→ H1 未支持；29 條 UCR 真實異常 VUS −.131 [−.214,−.057] → H5 未支持；相對數值-only VUS −.102（0/6）→ H3 未支持。
+- **【事實】達登記判準的次要假說**：H2（相對 Stage 2 最佳方法強覆蓋 +.247、inner64 +.730）；H4（純讀出替換 GT：point FAR −.023，6/6 下降；代價 inner64 .868→.720、弱召回 .500→.417；UCR 未證明轉移）。
+- **【事實】在指定 UCR 裁切上，原始 ViT4TS 的平均排序最好**（VUS .617、local AP .783）；所有含數值通道的融合（含 Stage 2 方法）排序較差。
+- **【事實】Stage 2 失效拆解（CONF2，事後）**：長事件 inner64 淨損失 −.325 的 Shapley 分配約 numeric 融合 70%、view exclusion 32%；pooled 尾端校準取代每序列 robust-z 回收 +.155；遮罩對事件 ±8 recall .223。NEAR／SAME 的弱事件增量主要來自 NUM fallback（+.253／+.130），單獨排除 view 為 −.063／−.066 → 不能歸因於移除 attention 污染。
+- **【事實＋推論】** stitched LMP 中 SHIFT128 中心與其 9–32 點 halo 的平均水準相近（2.52 vs 2.07–2.26），解釋了已測 halo 抑制為何削減覆蓋；但逐 view grid 仍有小幅正對比，不是不可分離定理。matched-FP 下原始 ViT4TS 的覆蓋優勢部分由其較高工作點解釋。
+- **判決**：本輪沒有找到在新資料上全面保留原始 ViT4TS 能力又帶來增量的方法。最穩健的論文定位是「有預先登記負結果的實證診斷」：Stage 2 失效拆解、工作點對結論的影響、合成→真實的不轉移、ViT4TS 在真實異常上的排序穩定性。CONF3 有已揭露的來源重疊（E2），H5 在敏感度分析下不變。
+- **計算**：9,975／12,000 新 forward（CONF2 重 encode 5,103，243/243 token 與 Stage 2 逐位相同；CONF3 4,872），ledger forward 計時 51 秒，0 訓練；剩 2,025 未用。

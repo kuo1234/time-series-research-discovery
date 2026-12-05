@@ -1,0 +1,84 @@
+== WS
+                        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+                      BASE_LMP          0.624             0.625                 1.000                           1.000           0.055              0.068   0.574
+                   NUM_knn1_m4          0.815             1.000                 0.659                           0.277           0.013              1.273   0.681
+                     ZFUSE_NUM          0.888             1.000                 0.830                           0.559           0.023              1.100   0.781
+STITCHED_PRESERVE_DET_TRIM_NUM          0.891             1.000                 0.907                           0.740           0.025              1.080   0.792
+  PRESERVE_VIEWEX_DET_TRIM_NUM          0.936             1.000                 0.906                           0.751           0.020              1.418   0.799
+               CF_LMP_NUMZ_max          0.849             1.000                 0.995                           0.982           0.054              0.694   0.725
+             CF_LMP_NUMZ_dense          0.887             1.000                 0.954                           0.855           0.027              0.588   0.798
+              CF_LMP_NUMZ_omni          0.864             1.000                 0.993                           0.976           0.049              0.675   0.734
+                CF_GT_NUMZ_max          0.872             1.000                 0.942                           0.811           0.031              0.646   0.771
+              CF_GT_NUMZ_dense          0.894             0.986                 0.871                           0.630           0.013              0.511   0.805
+               CF_GT_NUMZ_omni          0.872             1.000                 0.927                           0.760           0.027              0.588   0.778
+                  CF_NUMZ_only          0.815             1.000                 0.668                           0.307           0.013              1.177   0.681
+== S
+                        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+                      BASE_LMP            NaN               NaN                 1.000                           1.000           0.044              0.077     NaN
+                   NUM_knn1_m4            NaN               NaN                 0.660                           0.277           0.014              1.350     NaN
+                     ZFUSE_NUM            NaN               NaN                 0.864                           0.617           0.025              1.235     NaN
+STITCHED_PRESERVE_DET_TRIM_NUM            NaN               NaN                 0.938                           0.827           0.026              1.196     NaN
+  PRESERVE_VIEWEX_DET_TRIM_NUM            NaN               NaN                 0.930                           0.830           0.017              1.408     NaN
+               CF_LMP_NUMZ_max            NaN               NaN                 0.996                           0.985           0.046              0.772     NaN
+             CF_LMP_NUMZ_dense            NaN               NaN                 0.954                           0.856           0.022              0.559     NaN
+              CF_LMP_NUMZ_omni            NaN               NaN                 0.993                           0.976           0.041              0.694     NaN
+                CF_GT_NUMZ_max            NaN               NaN                 0.936                           0.791           0.025              0.714     NaN
+              CF_GT_NUMZ_dense            NaN               NaN                 0.875                           0.650           0.009              0.482     NaN
+               CF_GT_NUMZ_omni            NaN               NaN                 0.925                           0.759           0.022              0.656     NaN
+                  CF_NUMZ_only            NaN               NaN                 0.671                           0.319           0.014              1.370     NaN
+== W
+                        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+                      BASE_LMP          0.968             0.333                   NaN                             NaN           0.073              0.405     NaN
+                   NUM_knn1_m4          0.812             1.000                   NaN                             NaN           0.013              1.562     NaN
+                     ZFUSE_NUM          0.891             1.000                   NaN                             NaN           0.011              0.984     NaN
+STITCHED_PRESERVE_DET_TRIM_NUM          0.895             1.000                   NaN                             NaN           0.011              0.984     NaN
+  PRESERVE_VIEWEX_DET_TRIM_NUM          0.895             1.000                   NaN                             NaN           0.010              1.042     NaN
+               CF_LMP_NUMZ_max          0.867             1.000                   NaN                             NaN           0.064              1.215     NaN
+             CF_LMP_NUMZ_dense          0.879             1.000                   NaN                             NaN           0.029              1.273     NaN
+              CF_LMP_NUMZ_omni          0.868             1.000                   NaN                             NaN           0.055              1.157     NaN
+                CF_GT_NUMZ_max          0.868             1.000                   NaN                             NaN           0.035              0.984     NaN
+              CF_GT_NUMZ_dense          0.883             1.000                   NaN                             NaN           0.018              0.926     NaN
+               CF_GT_NUMZ_omni          0.878             1.000                   NaN                             NaN           0.032              0.868     NaN
+                  CF_NUMZ_only          0.812             1.000                   NaN                             NaN           0.012              1.273     NaN
+== BEN_LVL
+                        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+                      BASE_LMP            NaN               NaN                   NaN                             NaN           0.080              1.273     NaN
+                   NUM_knn1_m4            NaN               NaN                   NaN                             NaN           0.023              2.546     NaN
+                     ZFUSE_NUM            NaN               NaN                   NaN                             NaN           0.035              2.431     NaN
+STITCHED_PRESERVE_DET_TRIM_NUM            NaN               NaN                   NaN                             NaN           0.035              2.431     NaN
+  PRESERVE_VIEWEX_DET_TRIM_NUM            NaN               NaN                   NaN                             NaN           0.032              2.315     NaN
+               CF_LMP_NUMZ_max            NaN               NaN                   NaN                             NaN           0.083              2.431     NaN
+             CF_LMP_NUMZ_dense            NaN               NaN                   NaN                             NaN           0.051              2.778     NaN
+              CF_LMP_NUMZ_omni            NaN               NaN                   NaN                             NaN           0.073              1.505     NaN
+                CF_GT_NUMZ_max            NaN               NaN                   NaN                             NaN           0.059              2.315     NaN
+              CF_GT_NUMZ_dense            NaN               NaN                   NaN                             NaN           0.042              2.546     NaN
+               CF_GT_NUMZ_omni            NaN               NaN                   NaN                             NaN           0.054              2.083     NaN
+                  CF_NUMZ_only            NaN               NaN                   NaN                             NaN           0.026              2.546     NaN
+== BEN_AMP
+                        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+                      BASE_LMP            NaN               NaN                   NaN                             NaN           0.075              0.926     NaN
+                   NUM_knn1_m4            NaN               NaN                   NaN                             NaN           0.039              3.125     NaN
+                     ZFUSE_NUM            NaN               NaN                   NaN                             NaN           0.020              1.389     NaN
+STITCHED_PRESERVE_DET_TRIM_NUM            NaN               NaN                   NaN                             NaN           0.020              1.389     NaN
+  PRESERVE_VIEWEX_DET_TRIM_NUM            NaN               NaN                   NaN                             NaN           0.020              1.389     NaN
+               CF_LMP_NUMZ_max            NaN               NaN                   NaN                             NaN           0.073              1.620     NaN
+             CF_LMP_NUMZ_dense            NaN               NaN                   NaN                             NaN           0.031              2.199     NaN
+              CF_LMP_NUMZ_omni            NaN               NaN                   NaN                             NaN           0.063              1.389     NaN
+                CF_GT_NUMZ_max            NaN               NaN                   NaN                             NaN           0.055              1.736     NaN
+              CF_GT_NUMZ_dense            NaN               NaN                   NaN                             NaN           0.023              1.852     NaN
+               CF_GT_NUMZ_omni            NaN               NaN                   NaN                             NaN           0.047              1.505     NaN
+                  CF_NUMZ_only            NaN               NaN                   NaN                             NaN           0.021              1.505     NaN
+== N0
+                        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+                      BASE_LMP            NaN               NaN                   NaN                             NaN           0.063              0.926     NaN
+                   NUM_knn1_m4            NaN               NaN                   NaN                             NaN           0.014              1.620     NaN
+                     ZFUSE_NUM            NaN               NaN                   NaN                             NaN           0.011              1.157     NaN
+STITCHED_PRESERVE_DET_TRIM_NUM            NaN               NaN                   NaN                             NaN           0.011              1.157     NaN
+  PRESERVE_VIEWEX_DET_TRIM_NUM            NaN               NaN                   NaN                             NaN           0.011              1.157     NaN
+               CF_LMP_NUMZ_max            NaN               NaN                   NaN                             NaN           0.056              1.389     NaN
+             CF_LMP_NUMZ_dense            NaN               NaN                   NaN                             NaN           0.023              1.736     NaN
+              CF_LMP_NUMZ_omni            NaN               NaN                   NaN                             NaN           0.047              1.157     NaN
+                CF_GT_NUMZ_max            NaN               NaN                   NaN                             NaN           0.030              1.389     NaN
+              CF_GT_NUMZ_dense            NaN               NaN                   NaN                             NaN           0.015              0.926     NaN
+               CF_GT_NUMZ_omni            NaN               NaN                   NaN                             NaN           0.024              0.926     NaN
+                  CF_NUMZ_only            NaN               NaN                   NaN                             NaN           0.013              1.273     NaN

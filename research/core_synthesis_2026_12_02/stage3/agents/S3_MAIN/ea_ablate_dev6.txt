@@ -1,0 +1,558 @@
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_MAIN/ea.py:102: RuntimeWarning: All-NaN slice encountered
+  cmin_clean = np.nanmin(Bc, 0)
+== WS
+        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+      BASE_LMP          0.624             0.625                 1.000                           1.000           0.055              0.068   0.574
+     ZFUSE_NUM          0.888             1.000                 0.830                           0.559           0.023              1.100   0.781
+ SHARP_ONLY_NL          0.850             1.000                 1.000                           1.000           0.022              0.733   0.862
+      LVL_ONLY          0.282             0.111                 0.497                           1.000           0.017              0.424   0.381
+        ZFUSE3          0.900             1.000                 1.000                           1.000           0.016              0.945   0.853
+        UNION3          0.854             1.000                 1.000                           1.000           0.057              0.666   0.824
+ EA_GT_NL_omni          0.915             1.000                 1.000                           1.000           0.025              0.559   0.867
+ EA_ST_NL_omni          0.909             1.000                 1.000                           1.000           0.022              0.521   0.854
+EAP_GT_NL_omni          0.937             1.000                 1.000                           1.000           0.026              0.550   0.846
+== S
+        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+      BASE_LMP            NaN               NaN                 1.000                           1.000           0.044              0.077     NaN
+     ZFUSE_NUM            NaN               NaN                 0.864                           0.617           0.025              1.235     NaN
+ SHARP_ONLY_NL            NaN               NaN                 1.000                           1.000           0.022              0.829     NaN
+      LVL_ONLY            NaN               NaN                 0.497                           1.000           0.017              0.502     NaN
+        ZFUSE3            NaN               NaN                 1.000                           1.000           0.019              1.196     NaN
+        UNION3            NaN               NaN                 1.000                           1.000           0.050              0.675     NaN
+ EA_GT_NL_omni            NaN               NaN                 1.000                           1.000           0.024              0.637     NaN
+ EA_ST_NL_omni            NaN               NaN                 1.000                           1.000           0.022              0.579     NaN
+EAP_GT_NL_omni            NaN               NaN                 1.000                           1.000           0.025              0.617     NaN
+== W
+        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+      BASE_LMP          0.968             0.333                   NaN                             NaN           0.073              0.405     NaN
+     ZFUSE_NUM          0.891             1.000                   NaN                             NaN           0.011              0.984     NaN
+ SHARP_ONLY_NL          0.851             1.000                   NaN                             NaN           0.011              0.926     NaN
+      LVL_ONLY          0.255             0.167                   NaN                             NaN           0.009              0.637     NaN
+        ZFUSE3          0.895             1.000                   NaN                             NaN           0.010              0.926     NaN
+        UNION3          0.874             1.000                   NaN                             NaN           0.057              1.215     NaN
+ EA_GT_NL_omni          0.873             1.000                   NaN                             NaN           0.028              0.868     NaN
+ EA_ST_NL_omni          0.864             1.000                   NaN                             NaN           0.026              0.868     NaN
+EAP_GT_NL_omni          0.894             1.000                   NaN                             NaN           0.014              0.810     NaN
+== BEN_LVL
+        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+      BASE_LMP            NaN               NaN                   NaN                             NaN           0.080              1.273     NaN
+     ZFUSE_NUM            NaN               NaN                   NaN                             NaN           0.035              2.431     NaN
+ SHARP_ONLY_NL            NaN               NaN                   NaN                             NaN           0.035              2.199     NaN
+      LVL_ONLY            NaN               NaN                   NaN                             NaN           0.026              1.042     NaN
+        ZFUSE3            NaN               NaN                   NaN                             NaN           0.032              1.968     NaN
+        UNION3            NaN               NaN                   NaN                             NaN           0.078              1.736     NaN
+ EA_GT_NL_omni            NaN               NaN                   NaN                             NaN           0.049              1.968     NaN
+ EA_ST_NL_omni            NaN               NaN                   NaN                             NaN           0.038              1.852     NaN
+EAP_GT_NL_omni            NaN               NaN                   NaN                             NaN           0.034              1.852     NaN
+== BEN_AMP
+        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+      BASE_LMP            NaN               NaN                   NaN                             NaN           0.075              0.926     NaN
+     ZFUSE_NUM            NaN               NaN                   NaN                             NaN           0.020              1.389     NaN
+ SHARP_ONLY_NL            NaN               NaN                   NaN                             NaN           0.025              1.273     NaN
+      LVL_ONLY            NaN               NaN                   NaN                             NaN           0.023              1.505     NaN
+        ZFUSE3            NaN               NaN                   NaN                             NaN           0.022              1.389     NaN
+        UNION3            NaN               NaN                   NaN                             NaN           0.065              1.620     NaN
+ EA_GT_NL_omni            NaN               NaN                   NaN                             NaN           0.041              1.505     NaN
+ EA_ST_NL_omni            NaN               NaN                   NaN                             NaN           0.035              1.273     NaN
+EAP_GT_NL_omni            NaN               NaN                   NaN                             NaN           0.021              1.620     NaN
+== N0
+        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+      BASE_LMP            NaN               NaN                   NaN                             NaN           0.063              0.926     NaN
+     ZFUSE_NUM            NaN               NaN                   NaN                             NaN           0.011              1.157     NaN
+ SHARP_ONLY_NL            NaN               NaN                   NaN                             NaN           0.012              1.042     NaN
+      LVL_ONLY            NaN               NaN                   NaN                             NaN           0.010              0.694     NaN
+        ZFUSE3            NaN               NaN                   NaN                             NaN           0.011              1.042     NaN
+        UNION3            NaN               NaN                   NaN                             NaN           0.050              1.157     NaN
+ EA_GT_NL_omni            NaN               NaN                   NaN                             NaN           0.025              0.926     NaN
+ EA_ST_NL_omni            NaN               NaN                   NaN                             NaN           0.027              0.810     NaN
+EAP_GT_NL_omni            NaN               NaN                   NaN                             NaN           0.014              0.926     NaN
+               weak_local_ap               weak_recall_1pct              
+position                 FAR   NEAR   SAME              FAR   NEAR   SAME
+method                                                                   
+BASE_LMP               0.798  0.532  0.540            0.417  0.542  0.917
+EAP_GT_NL_omni         0.950  0.937  0.924            1.000  1.000  1.000
+EA_GT_NL_omni          0.929  0.914  0.902            1.000  1.000  1.000
+EA_ST_NL_omni          0.882  0.908  0.939            1.000  1.000  1.000
+LVL_ONLY               0.253  0.290  0.303            0.083  0.083  0.167
+SHARP_ONLY_NL          0.838  0.850  0.861            1.000  1.000  1.000
+UNION3                 0.894  0.834  0.834            1.000  1.000  1.000
+ZFUSE3                 0.894  0.876  0.929            1.000  1.000  1.000
+ZFUSE_NUM              0.889  0.857  0.918            1.000  1.000  1.000
