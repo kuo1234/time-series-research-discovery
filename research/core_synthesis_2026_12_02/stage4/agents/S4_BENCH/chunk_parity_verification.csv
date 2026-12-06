@@ -1,0 +1,6 @@
+id,n_views,chunk_parity_verified,scoring_blocks,peak_allocated_bytes,peak_reserved_bytes,AP_arrays_compared,AP_arrays_different,different_AP_keys
+TSBADU::267_IOPS_id_8_WebService_tr_1534_1st_1882,99,True,"{""image_batch_size"": 32, ""query_batch"": 2, ""reference_batch"": 8}",1345573888,1755316224,56,0,
+TSBADU::269_IOPS_id_10_WebService_tr_1216_1st_1728,78,True,"{""image_batch_size"": 32, ""query_batch"": 2, ""reference_batch"": 8}",1286213632,1696595968,56,0,
+TSBADU::334_UCR_id_32_HumanActivity_tr_1671_1st_2764,108,True,"{""image_batch_size"": 32, ""query_batch"": 2, ""reference_batch"": 8}",1348878336,1755316224,56,0,
+TSBADU::401_UCR_id_99_HumanActivity_tr_1671_1st_5920,108,True,"{""image_batch_size"": 32, ""query_batch"": 2, ""reference_batch"": 8}",1348878336,1755316224,56,0,
+TSBADU::465_UCR_id_163_HumanActivity_tr_1671_1st_5920,108,True,"{""image_batch_size"": 32, ""query_batch"": 2, ""reference_batch"": 8}",1348878336,1755316224,56,0,

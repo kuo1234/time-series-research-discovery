@@ -1,0 +1,25 @@
+1/24 PROTO-12 332_UCR_id_30_Facility_tr_13750_1st_52600 views=914 patch_wall=16.29 mps_knn=9.58
+2/24 PROTO-12 406_UCR_id_104_Facility_tr_20000_1st_67950 views=1331 patch_wall=17.23 mps_knn=7.49
+3/24 PROTO-12 517_UCR_id_215_Facility_tr_7482_1st_24005 views=496 patch_wall=16.06 mps_knn=8.96
+4/24 PROTO-12 391_UCR_id_89_Medical_tr_1875_1st_5759 views=122 patch_wall=3.37 mps_knn=1.46
+5/24 PROTO-12 371_UCR_id_69_Medical_tr_1853_1st_6200 views=121 patch_wall=3.35 mps_knn=1.39
+6/24 PROTO-12 426_UCR_id_124_Sensor_tr_2827_1st_4711 views=186 patch_wall=4.91 mps_knn=2.62
+7/24 PROTO-12 439_UCR_id_137_HumanActivity_tr_48750_1st_110800 views=3247 patch_wall=10.69 mps_knn=4.53
+8/24 PROTO-12 326_UCR_id_24_Medical_tr_1875_1st_4187 views=123 patch_wall=2.05 mps_knn=1.21
+9/24 PROTO-12 304_UCR_id_2_Medical_tr_2499_1st_7000 views=164 patch_wall=2.92 mps_knn=1.94
+10/24 PROTO-12 504_UCR_id_202_Environment_tr_2046_1st_5549 views=134 patch_wall=2.63 mps_knn=1.50
+11/24 PROTO-12 387_UCR_id_85_Environment_tr_2046_1st_5549 views=134 patch_wall=2.26 mps_knn=1.41
+12/24 PROTO-12 500_UCR_id_198_Facility_tr_7482_1st_23357 views=496 patch_wall=9.29 mps_knn=5.47
+13/24 DEV-A-UCR-linked 359_UCR_id_57_Medical_tr_1913_1st_3474 views=125 patch_wall=2.86 mps_knn=1.21
+14/24 DEV-A-UCR-linked 140_MSL_id_1_Sensor_tr_530_1st_630 views=38 patch_wall=0.55 mps_knn=0.23
+15/24 DEV-A-UCR-linked 335_UCR_id_33_Medical_tr_1875_1st_4526 views=123 patch_wall=4.30 mps_knn=3.42
+16/24 DEV-A-UCR-linked 303_UCR_id_1_Medical_tr_2499_1st_8000 views=164 patch_wall=6.44 mps_knn=5.21
+17/24 DEV-A-UCR-linked 395_UCR_id_93_Medical_tr_7516_1st_17390 views=499 patch_wall=11.84 mps_knn=7.20
+18/24 DEV-A-UCR-linked 454_UCR_id_152_Medical_tr_9625_1st_20950 views=639 patch_wall=13.51 mps_knn=10.61
+19/24 DEV-A-UCR-linked 448_UCR_id_146_Facility_tr_7482_1st_23357 views=496 patch_wall=15.73 mps_knn=12.35
+20/24 DEV-A-UCR-linked 378_UCR_id_76_Medical_tr_9594_1st_11111 views=637 patch_wall=12.00 mps_knn=8.48
+21/24 DEV-A-UCR-linked 524_UCR_id_222_Medical_tr_1875_1st_5865 views=123 patch_wall=3.86 mps_knn=2.81
+22/24 DEV-A-UCR-linked 380_UCR_id_78_Medical_tr_1830_1st_4675 views=120 patch_wall=3.41 mps_knn=2.58
+23/24 DEV-A-UCR-linked 310_UCR_id_8_HumanActivity_tr_2631_1st_8285 views=173 patch_wall=5.07 mps_knn=3.41
+24/24 DEV-A-UCR-linked 508_UCR_id_206_Medical_tr_9567_1st_16000 views=635 patch_wall=15.38 mps_knn=10.99
+{"seed": 202712060602, "n_records": 24, "proto_count": 12, "dev_a_ucr_linked_count": 12, "cached_token_mps_knn_seconds": 116.07103263190947, "patch_scoring_wall_seconds": 185.4947533607483, "script_sha256": "cf370559eef8645d519c4a7cae7d58ff0b1fbe6ecf6ab445ba60b1e75971278d", "cache_misses": [], "encode_forwards": 0, "methods": ["X12", "W12", "PW12", "NWP12"], "nuisance_fit": "same-content j=1,2,3 interpolated pairs; deterministic RNG seed 0; 200k cap; lambda=.1", "covariance_component_note": "SigmaN after position removal and residual-content trace are operational proxies, not an orthogonal causal variance decomposition", "patch_label_rule": "positive if the 16-point temporal span of a P patch column intersects any DEV annotation", "query_sample_cap": 128, "reference_sample_cap": 400}

@@ -1,0 +1,33 @@
+{
+  "namespace": "S4:TOY:MECH",
+  "purpose": "single_spike ablation NW vs NWP",
+  "seed_start": 202712060301,
+  "seed_end": 202712060305,
+  "n_cases": 20,
+  "nuisance_regimes": {
+    "phase_low_amp_low": [
+      0.001,
+      0.04
+    ],
+    "phase_high_amp_low": [
+      0.012,
+      0.04
+    ],
+    "phase_low_amp_high": [
+      0.001,
+      0.3
+    ],
+    "phase_high_amp_high": [
+      0.012,
+      0.3
+    ]
+  },
+  "encode_count": 420,
+  "encode_gpu_seconds": 7.545390583924018,
+  "knn_gpu_seconds": 1.7564125400967896,
+  "device": "mps",
+  "code_sha256": "bae95b01fa213c5c776a181c8411b0bd4bb669615fce8982d5bc58effa7d8300",
+  "input_images_sha256": "ae24e23fc86c65621ab992036a21b69f07ed9611d6440976d8e5df29aa431036",
+  "encoder_weights_sha256": "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba",
+  "runtime_utc": "2026-12-06T10:22:27.646297+00:00"
+}

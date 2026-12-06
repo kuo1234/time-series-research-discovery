@@ -1,0 +1,162 @@
+{
+  "n_series": 12,
+  "cpu_seconds": 14.34998333081603,
+  "results": [
+    {
+      "id": "TSBADU::303_UCR_id_1_Medical_tr_2499_1st_8000",
+      "dataset": "TSB-AD-U",
+      "family": "UCR",
+      "T": 9998,
+      "status": "ok",
+      "path": "/home/p76141495/core2612/S4_BENCH/out/harness_repro_v1/baselines/da87367806916a0a4e976968.npz",
+      "output_sha256": "0e288c65cb6e5b9bbafa2dde4a1032512fa8295be88ba13c3a147480b1bd16cb",
+      "method_count": 1,
+      "failed": {},
+      "cpu_seconds": 12.144064777996391
+    },
+    {
+      "id": "TSBADU::310_UCR_id_8_HumanActivity_tr_2631_1st_8285",
+      "dataset": "TSB-AD-U",
+      "family": "UCR",
+      "T": 10524,
+      "status": "ok",
+      "path": "/home/p76141495/core2612/S4_BENCH/out/harness_repro_v1/baselines/fa2de99c5f0816ce727d9555.npz",
+      "output_sha256": "5321dd2ca65b57f4ce3f3e6d20638229e78941f322466460e668f68e5461d7f6",
+      "method_count": 1,
+      "failed": {},
+      "cpu_seconds": 0.07854787819087505
+    },
+    {
+      "id": "TSBADU::335_UCR_id_33_Medical_tr_1875_1st_4526",
+      "dataset": "TSB-AD-U",
+      "family": "UCR",
+      "T": 7501,
+      "status": "ok",
+      "path": "/home/p76141495/core2612/S4_BENCH/out/harness_repro_v1/baselines/6032a146ea8c6a5e793ee635.npz",
+      "output_sha256": "b16345096c96319b67ddfce39b3c3dbf1100e2a334d01431d96dd2965e27d2ac",
+      "method_count": 1,
+      "failed": {},
+      "cpu_seconds": 0.04302572086453438
+    },
+    {
+      "id": "TSBADU::359_UCR_id_57_Medical_tr_1913_1st_3474",
+      "dataset": "TSB-AD-U",
+      "family": "UCR",
+      "T": 7654,
+      "status": "ok",
+      "path": "/home/p76141495/core2612/S4_BENCH/out/harness_repro_v1/baselines/fd7bc46e9f47e827d0a7a893.npz",
+      "output_sha256": "ae4acf993f3fc0ec3fde463ef5ec2fab64d75c40c744b1238feefc138aab6a0c",
+      "method_count": 1,
+      "failed": {},
+      "cpu_seconds": 0.04583579581230879
+    },
+    {
+      "id": "TSBADU::378_UCR_id_76_Medical_tr_9594_1st_11111",
+      "dataset": "TSB-AD-U",
+      "family": "UCR",
+      "T": 38379,
+      "status": "ok",
+      "path": "/home/p76141495/core2612/S4_BENCH/out/harness_repro_v1/baselines/e15c185f8b09a87135b483c3.npz",
+      "output_sha256": "0bc3360ab0333d5f3d0d2e169db516c9e05ffbf89b28355e0dd355925853c047",
+      "method_count": 1,
+      "failed": {},
+      "cpu_seconds": 0.443575878161937
+    },
+    {
+      "id": "TSBADU::380_UCR_id_78_Medical_tr_1830_1st_4675",
+      "dataset": "TSB-AD-U",
+      "family": "UCR",
+      "T": 7321,
+      "status": "ok",
+      "path": "/home/p76141495/core2612/S4_BENCH/out/harness_repro_v1/baselines/e9600d77b2b0e3f64edb8f27.npz",
+      "output_sha256": "f002d4736881443cf65ae456339e4921ee4166b7ead3e1c0acbb33b4348a7393",
+      "method_count": 1,
+      "failed": {},
+      "cpu_seconds": 0.05615839688107371
+    },
+    {
+      "id": "TSBADU::395_UCR_id_93_Medical_tr_7516_1st_17390",
+      "dataset": "TSB-AD-U",
+      "family": "UCR",
+      "T": 30066,
+      "status": "ok",
+      "path": "/home/p76141495/core2612/S4_BENCH/out/harness_repro_v1/baselines/1d6d9cc653c3a2f489eab516.npz",
+      "output_sha256": "48c6da7cb16fb1a05bd54f41fc77f19361fcb630d08d29a18106202e954c0ea2",
+      "method_count": 1,
+      "failed": {},
+      "cpu_seconds": 0.2849621963687241
+    },
+    {
+      "id": "TSBADU::448_UCR_id_146_Facility_tr_7482_1st_23357",
+      "dataset": "TSB-AD-U",
+      "family": "UCR",
+      "T": 29931,
+      "status": "ok",
+      "path": "/home/p76141495/core2612/S4_BENCH/out/harness_repro_v1/baselines/0729a3e2d60f0d0bb62163a4.npz",
+      "output_sha256": "a7f8f2b75fbf2374af137efe92ae24c66240af128afed24db5f2f65068ec5cfd",
+      "method_count": 1,
+      "failed": {},
+      "cpu_seconds": 0.29660305799916387
+    },
+    {
+      "id": "TSBADU::454_UCR_id_152_Medical_tr_9625_1st_20950",
+      "dataset": "TSB-AD-U",
+      "family": "UCR",
+      "T": 38501,
+      "status": "ok",
+      "path": "/home/p76141495/core2612/S4_BENCH/out/harness_repro_v1/baselines/10494ac7319e503180002514.npz",
+      "output_sha256": "7b0c8ee694205b6fc460d0d62b305a57dfd06a1aab093c4d1de87ac378994e09",
+      "method_count": 1,
+      "failed": {},
+      "cpu_seconds": 0.4495298517867923
+    },
+    {
+      "id": "TSBADU::508_UCR_id_206_Medical_tr_9567_1st_16000",
+      "dataset": "TSB-AD-U",
+      "family": "UCR",
+      "T": 38269,
+      "status": "ok",
+      "path": "/home/p76141495/core2612/S4_BENCH/out/harness_repro_v1/baselines/85c73a97bd0277074b899374.npz",
+      "output_sha256": "8f511ff94b819d5853da4317f626c6c1af1520b344d4ef4fd74323909aa461d7",
+      "method_count": 1,
+      "failed": {},
+      "cpu_seconds": 0.4480095896869898
+    },
+    {
+      "id": "TSBADU::524_UCR_id_222_Medical_tr_1875_1st_5865",
+      "dataset": "TSB-AD-U",
+      "family": "UCR",
+      "T": 7501,
+      "status": "ok",
+      "path": "/home/p76141495/core2612/S4_BENCH/out/harness_repro_v1/baselines/3716f02ca2e4c34181d0a469.npz",
+      "output_sha256": "165c3702b2faa54c5ea2cb1ae99bebdd10dbf26bd974792839fef10d599c3525",
+      "method_count": 1,
+      "failed": {},
+      "cpu_seconds": 0.047443563118577003
+    },
+    {
+      "id": "TSBADU::615_YAHOO_id_65_WebService_tr_500_1st_348",
+      "dataset": "TSB-AD-U",
+      "family": "YAHOO",
+      "T": 1439,
+      "status": "ok",
+      "path": "/home/p76141495/core2612/S4_BENCH/out/harness_repro_v1/baselines/0dc3207742713635897fb0bd.npz",
+      "output_sha256": "02955fb16c43c5401994cb188c1010102683ab16263b91135dc6ae4b3f3a2f16",
+      "method_count": 1,
+      "failed": {},
+      "cpu_seconds": 0.011305691674351692
+    }
+  ],
+  "seed": 202712060001,
+  "numpy_seed": 848597089,
+  "code_sha256": "a34f9650aaab416bef8778fc9a32faf432f5b312115f7f5d0441cfae14466fff",
+  "package_versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2",
+    "stumpy": "1.14.1",
+    "numba": "0.66.0",
+    "TSB-AD": "1.5"
+  }
+}

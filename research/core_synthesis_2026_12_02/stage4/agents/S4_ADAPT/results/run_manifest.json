@@ -1,0 +1,87 @@
+{
+  "agent": "S4_ADAPT",
+  "alpha": 0.75,
+  "code_sha256": "ee295bd6f173fac9fa4eee3622e6656e27669647896e6f962790938c8d99c603",
+  "device": "NVIDIA GB10",
+  "forward_cap": 120000,
+  "gpu_work_wall_seconds": 128.98751793103293,
+  "harness_sha256": "82c869bd5afdef1d4eaa3f6bd6deb53c99510083d63c8a7b5937bfda6112cf76",
+  "host_available_gb_at_start": 38,
+  "inputs": {
+    "checkpoint_sha256": {
+      "0": "15dda0a9245d7bd24cc69cd420e2b8ed8ef0da2bf8b5d355194181a27dc3c0c4",
+      "1": "6da60e28212034e1f502156d9848059022336057153eb654c911db291c523a03",
+      "2": "df727d3ea7ba32c4fddec649e8ce4072bffa2ad0a864a386ac43d2d8255fb314"
+    },
+    "harness_sha256": "82c869bd5afdef1d4eaa3f6bd6deb53c99510083d63c8a7b5937bfda6112cf76",
+    "manifest_sha256": "3ae502adbe19f7bc30ff7bf1d9e54b2bde1a272ca05a6052e7cfa1a8112f7616",
+    "selection_sha256": "9a7649e32d4d931c72512edf5349b184de558f6fab1ff5c9377e921f8c1cfe77",
+    "weights_sha256": "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba"
+  },
+  "inputs_sha256": "fb5912907b2c202ec7ad9a5609b7bd669b129632a730fe35e124401b38d42f44",
+  "max_rss_gb": 4.915088653564453,
+  "memory_fraction": 0.05,
+  "n_forward": 1474,
+  "n_series_expected": 99,
+  "n_series_written": 5,
+  "package_versions": {
+    "Pillow": "12.0.0",
+    "matplotlib": "3.10.7",
+    "numpy": "1.26.4",
+    "open_clip_torch": "3.2.0",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "torch": "2.13.0"
+  },
+  "planned_forward": 1474,
+  "results": [
+    {
+      "id": "UCR2021::075_UCR_Anomaly_DISTORTEDqtdbSel100MLII_4000_13400_13800",
+      "n_forward": 497,
+      "n_views": 497,
+      "score_sha256": "27c93d9611b89033c1846bc87546b7b945cb63a4246733d7345b71e0393bea5c",
+      "series_wall_seconds": 48.00732976011932,
+      "status": "ok"
+    },
+    {
+      "id": "UCR2021::183_UCR_Anomaly_qtdbSel100MLII_4000_13400_13800",
+      "n_forward": 497,
+      "n_views": 497,
+      "score_sha256": "69ed940db6e57ae01d722e3965a3739fd39cf8cff960d0c8d8a8dcb90ad9ae64",
+      "series_wall_seconds": 47.374790823087096,
+      "status": "ok"
+    },
+    {
+      "id": "UCR2021::248_UCR_Anomaly_weallwalk_2000_4702_4707",
+      "n_forward": 137,
+      "n_views": 137,
+      "score_sha256": "2ba0ae30dba68bf5cf4e9859611d388c500d61e879932df5caae3ff4bfec0b5e",
+      "series_wall_seconds": 9.122601483017206,
+      "status": "ok"
+    },
+    {
+      "id": "UCR2021::249_UCR_Anomaly_weallwalk_2753_8285_8315",
+      "n_forward": 172,
+      "n_views": 172,
+      "score_sha256": "e958459a6640e54141136ad3b8ecd57b220de3d29874c85809a99cbde33bf8f8",
+      "series_wall_seconds": 12.366444532759488,
+      "status": "ok"
+    },
+    {
+      "id": "UCR2021::250_UCR_Anomaly_weallwalk_2951_7290_7296",
+      "n_forward": 171,
+      "n_views": 171,
+      "score_sha256": "81b0ec538834d2f14d31c9ee8e286cf312d7e854cf1f5ff7282fb3500be1c299",
+      "series_wall_seconds": 12.116351332049817,
+      "status": "ok"
+    }
+  ],
+  "seed_mean_rule": "pointwise score average in analysis",
+  "seed_scores": [
+    0,
+    1,
+    2
+  ],
+  "status": "ok",
+  "utc": "2026-12-06T11:04:08.180036+00:00"
+}
