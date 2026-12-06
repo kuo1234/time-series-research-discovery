@@ -1,6 +1,7 @@
 """CPU-only regression checks for the ViT4TS scoring helpers."""
 from __future__ import annotations
 
+import json
 import sys
 import tempfile
 from pathlib import Path
@@ -96,6 +97,29 @@ def test_all_plus_rarity_keeps_full_arms_and_enables_rarity() -> None:
         assert "unknown arm profile" in str(exc)
     else:
         raise AssertionError("unsupported arm profile was accepted")
+
+
+def test_dev_series_loader_does_not_materialize_labels_or_event_metadata() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "series.npz"
+        np.savez_compressed(
+            path,
+            id=np.asarray("DEV::one"),
+            x=np.arange(240, dtype=np.float64),
+            sha256=np.asarray("raw-hash"),
+            z_sha256=np.asarray("normalized-hash"),
+            label=np.ones(240, dtype=np.uint8),
+            meta_json=np.asarray(json.dumps({"event_start": 10, "event_end": 20})),
+        )
+        loaded = s4.load_series(
+            path,
+            include_all=False,
+            metadata={"source_dataset": "DEV", "source_file": "one.csv"},
+        )
+        assert set(loaded) == {"id", "x", "sha256", "z_sha256", "meta"}
+        assert loaded["meta"] == {
+            "source_dataset": "DEV", "source_file": "one.csv",
+        }
 
 
 def test_score_m0_returns_p_only_without_empty_concatenate() -> None:
@@ -335,6 +359,7 @@ if __name__ == "__main__":
     test_runtime_policy_uses_new_limits_and_reverts_when_vllm_returns()
     test_view_count_matches_stride_contract()
     test_all_plus_rarity_keeps_full_arms_and_enables_rarity()
+    test_dev_series_loader_does_not_materialize_labels_or_event_metadata()
     test_score_m0_returns_p_only_without_empty_concatenate()
     test_oewk_k1_and_k3_share_correct_patch_reference_distances()
     test_proportional_rarity_uses_ceil_counts_and_shared_distances()

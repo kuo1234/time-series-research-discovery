@@ -148,7 +148,9 @@ equal.
 For the complete DEV sweep, `s4_vit4ts.py --arms all_plus_rarity` preserves
 the full existing DEV arm set (including k1, NW/NWP, PC/W) and adds the same
 raw/PCW x05/x10/x30 arms. On raw geometry, requested k1, k3, and all X
-statistics share one distance matrix.
+statistics share one distance matrix. The DEV reader selects only ID, numeric
+values, and input hashes from each NPZ; it does not materialize labels or
+event metadata, and the manifest reader selects only label-free execution fields.
 Before freeze/push, `--execute` additionally requires
 the explicit `--owner-authorized-execute` override. It uses the same
 `score_one` ViT4TS implementation, marker size 0.1, and `s4_baselines` CPU suite.

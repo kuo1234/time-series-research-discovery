@@ -894,9 +894,23 @@ def fixed_harmonic_from_distance(dissim, mask):
     return (members / denom).view(sim.shape[0], SIDE, SIDE)
 
 
-def load_series(path: Path) -> dict:
+def load_series(
+    path: Path, *, include_all: bool = True, metadata: dict | None = None
+) -> dict:
     with np.load(path, allow_pickle=False) as z:
-        return {k: z[k] for k in z.files}
+        if include_all:
+            return {k: z[k] for k in z.files}
+        # DEV scoring only needs numeric values and label-free provenance.
+        # In particular, do not materialize the sealed label or event metadata.
+        required = {"id", "x", "sha256", "z_sha256"}
+        missing = required.difference(z.files)
+        if missing:
+            raise ValueError(f"{path}: missing required label-free fields {sorted(missing)}")
+        out = {key: z[key] for key in required}
+        if "input_file_sha256" in z.files:
+            out["input_file_sha256"] = z["input_file_sha256"]
+        out["meta"] = dict(metadata or {})
+        return out
 
 
 def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head: str) -> dict:
@@ -942,7 +956,11 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
             args.quantify_approx
             and n > args.exact_max_windows
             and n <= args.profile_max_windows
-            and getattr(args, "_approx_quantified_count", 0) < 5
+            and (
+                sid in args._approx_quantify_ids
+                if args._approx_quantify_ids is not None
+                else getattr(args, "_approx_quantified_count", 0) < 5
+            )
         )
         primary_refs = refs
         vit_arms = {}
@@ -1369,6 +1387,10 @@ def main() -> None:
     ap.add_argument("--profile-max-windows", type=int, default=3000)
     ap.add_argument("--quantify-approx", action="store_true",
                     help="for up to five >1500-view series, also score exact refs for VUS-PR comparison")
+    ap.add_argument(
+        "--quantify-approx-ids", nargs="*", default=None,
+        help="restrict exact-reference quantification to these series IDs",
+    )
     ap.add_argument("--tf32", action="store_true",
                     help="enable TF32 only in scoring GEMMs; evaluate parity before production use")
     ap.add_argument("--tf32-refine", action="store_true",
@@ -1397,6 +1419,13 @@ def main() -> None:
         raise ValueError("min-views and max-views must be non-negative")
     if args.max_views and args.min_views > args.max_views:
         raise ValueError("min-views cannot exceed max-views")
+    if args.quantify_approx_ids is not None:
+        if not args.quantify_approx:
+            raise ValueError("--quantify-approx-ids requires --quantify-approx")
+        if len(args.quantify_approx_ids) != len(set(args.quantify_approx_ids)):
+            raise ValueError("--quantify-approx-ids must be unique")
+        if len(args.quantify_approx_ids) > 5:
+            raise ValueError("at most five exact-reference quantification IDs are allowed")
     import torch
     if not torch.cuda.is_available():
         raise RuntimeError("Stage 4 anchor requires CUDA")
@@ -1422,7 +1451,13 @@ def main() -> None:
     if args.weights_sha256 not in (WEIGHTS_SHA256, "open_clip_cached_pretrained"):
         raise RuntimeError(f"unexpected checkpoint sha256: {args.weights_sha256}")
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    manifest = pd.read_csv(args.manifest)
+    manifest = pd.read_csv(
+        args.manifest,
+        usecols=[
+            "id", "dataset", "T", "source_file", "eva_member",
+            "ucr_archive_match", "ucr_match_type",
+        ],
+    )
     manifest = manifest[manifest.dataset.isin([args.dataset]) if args.dataset else np.ones(len(manifest), bool)]
     if args.eva_only and args.non_eva_only:
         raise ValueError("--eva-only and --non-eva-only are mutually exclusive")
@@ -1454,11 +1489,42 @@ def main() -> None:
         if not path.exists():
             # A package-compatible path layout may use per-id subdirectories.
             path = args.data_dir / (hashlib.sha256(row.id.encode()).hexdigest()[:24]) / "series.npz"
-        rec = load_series(path)
+        rec = load_series(
+            path,
+            include_all=False,
+            metadata={
+                "source_dataset": str(row.dataset),
+                "source_file": str(row.source_file),
+            },
+        )
         if str(rec["id"].item()) != row.id:
             raise RuntimeError(f"ID mismatch in remote data record: {path}")
-        rec["meta"] = json.loads(str(rec["meta_json"].item()))
         recs.append(rec)
+    requested_quantify_ids = (
+        set(args.quantify_approx_ids)
+        if args.quantify_approx_ids is not None else None
+    )
+    if requested_quantify_ids is not None:
+        available_ids = {str(rec["id"].item()) for rec in recs}
+        missing_ids = requested_quantify_ids.difference(available_ids)
+        if missing_ids:
+            raise ValueError(
+                f"exact-reference quantification IDs absent from this shard: "
+                f"{sorted(missing_ids)}"
+            )
+        too_short = [
+            sid for sid in requested_quantify_ids
+            if not (
+                args.exact_max_windows
+                < views_for_length(int(manifest.loc[manifest.id.eq(sid), "T"].iloc[0]))
+                <= args.profile_max_windows
+            )
+        ]
+        if too_short:
+            raise ValueError(
+                f"exact-reference quantification IDs outside supported view range: "
+                f"{sorted(too_short)}"
+            )
     total = 0
     for r in recs:
         target = args.out_dir / hashlib.sha256(str(r["id"]).encode()).hexdigest()[:24] / "vit4ts.npz"
@@ -1493,6 +1559,8 @@ def main() -> None:
                       "prior_forward_total": already, "cumulative_forward_total": already + total,
                       "cumulative_forward_cap": S4_BENCH_CUMULATIVE_FORWARD_CAP,
                       "forward_cap_authorization": S4_BENCH_FORWARD_CAP_AUTHORIZATION,
+                      "labels_read": False, "sealed_paths_read": False,
+                      "metrics_computed": False,
                         "device": torch.cuda.get_device_name(0),
                        "memory_fraction": args.memory_fraction,
                        "gpu_runtime_policy": args.runtime_policy,
@@ -1513,6 +1581,7 @@ def main() -> None:
                        "package_versions": args.package_versions}, sort_keys=True), flush=True)
     results = []
     args._approx_quantified_count = 0
+    args._approx_quantify_ids = requested_quantify_ids
     for idx, rec in enumerate(recs):
         # A file is a replayable batch; append ledgers even for failed cases.
         n = max(0, (len(rec["x"]) - W) // STEP + 1)
@@ -1555,9 +1624,24 @@ def main() -> None:
         if status == "failed":
             raise RuntimeError(f"GPU batch failed; stopping without retry: {row}")
         torch.cuda.empty_cache()
+    actual_quantified_ids = {
+        result["id"] for result in results
+        if result.get("approximation_error") is not None
+    }
+    if (
+        requested_quantify_ids is not None
+        and actual_quantified_ids != requested_quantify_ids
+    ):
+        raise RuntimeError(
+            "exact-reference quantification did not cover requested IDs: "
+            f"expected={sorted(requested_quantify_ids)} "
+            f"actual={sorted(actual_quantified_ids)}"
+        )
     (args.out_dir / f"run_{uuid.uuid4().hex[:12]}.json").write_text(json.dumps({
         "upstream_commit": head, "code_sha256": code_sha,
         "weights_sha256": args.weights_sha256, "package_versions": args.package_versions,
+        "labels_read": False, "sealed_paths_read": False, "metrics_computed": False,
+        "approx_quantified_ids": sorted(actual_quantified_ids),
         "cumulative_forward_cap": S4_BENCH_CUMULATIVE_FORWARD_CAP,
         "forward_cap_authorization": S4_BENCH_FORWARD_CAP_AUTHORIZATION,
         "device": torch.cuda.get_device_name(0), "memory_fraction": args.memory_fraction,

@@ -170,7 +170,13 @@ def main() -> None:
     group.add_argument("--non-eva-only", action="store_true",
                        help="alias only matched non-Eva TSB-AD-U members")
     args = ap.parse_args()
-    manifest = pd.read_csv(args.manifest)
+    manifest = pd.read_csv(
+        args.manifest,
+        usecols=[
+            "id", "dataset", "source_file", "sha256", "z_sha256",
+            "eva_member", "ucr_archive_match", "ucr_match_type",
+        ],
+    )
     aliases = alias_scores(
         manifest, args.vit_dir, overwrite=args.overwrite,
         eva_only=args.eva_only, non_eva_only=args.non_eva_only,
