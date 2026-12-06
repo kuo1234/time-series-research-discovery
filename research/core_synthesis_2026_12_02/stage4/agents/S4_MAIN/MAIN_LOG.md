@@ -99,6 +99,34 @@
 - (b) 非 UCR（37 組）：PW12 − X12 VUS +.010 [−.033,.059] ✓（≥ −.02）；AUC-PR −.008。族群：NAB +.32；IOPS −.08、SMD −.08、YAHOO −.04、OPPORTUNITY −.02。PW12 − MP +.344。
 - → 進入凍結確認。
 
+## E14 預訓練表徵的必要性（DEV-A UCR，76 條／18 組；group 平均）
+- VUS-PR：CLIP X12 .433｜CLIP PW12 **.658**｜像素 PIX .030｜PIX+PW .088｜隨機初始化同架構 ViT RV12 .130｜RV12+PW .102。top-1：.574｜.881｜.044｜.191｜.245｜.168。
+- → PW 不是獨立的偵測器；它釋放的是預訓練 CLIP 已學到、但被主導方向蓋住的形態資訊。
+
+## 正式 harness 重現（S4_BENCH `harness_repro_v1.csv`，12 條 DEV-A，官方 TSB-AD VUS-PR）
+- 11 條 UCR：PCW − AP_k3_ovl，P-only +.211（11/0）、LMP +.165（9/2）；Yahoo id_65（尖峰）PCW .633 vs .931。
+
+## 預先登記
+- `stage4/PREREG_S4.md`（記錄版；Owner 指示不做逐檔 sha 凍結）於 commit `485bf77`（2026-12-06T21:41:46+08:00）push 到 `origin/research/stage4-2026-12-06`，早於任何確認資料 encode／評分。
+- Owner 釋放 vLLM 記憶體；GPU 規則放寬為六程序 × fraction .08。另派 S4_LEARN（DEV-A 無標註自監督度量學習 pilot，DEV-B 評估）。
+
+## Owner 建議：RareCLIP 記憶庫＋MemStream 閘門（2026-12-07；Owner 授權主模型自主決定後續）
+- 主模型核對原文：RareCLIP 稀有度＝1 − mean（最高 30% 的「對歷史影像最大相似度」）、只保留最近 200 張、等權（文字分支用到輔助資料訓練的線性層，只有稀有度分支 training-free）；MemStream＝DAE＋記憶庫 FIFO、β 寫入門檻、未來方向為加權淘汰。
+- 關鍵連結：OEWK 的 k=3 與 RareCLIP／MuSc 的比例式稀有度，是同一個「每參考視窗最小距離」向量的不同統計量；k=3 不隨序列長度變化，可能被重複異常污染。
+
+## E15／E16 中間結果（2026-12-07 01:xx；DEV-A）
+- E16 UCR（54 條／12 組）：PCW_x10 − PCW_k3 −.007 [−.025,+.007]；PCW_x30 − PCW_k3 −.041 [−.081,−.003]；raw 比例在 UCR 上有害（x30 .424 vs k3 .527）。
+- E15 多事件（28 條／26 組，尚無 Yahoo／WSD）：PCW_x30 − PCW_k3 **+.119 [.066,.176] 24/2**；PCW_x30 − raw k3 +.063 [.025,.102]；raw x30 − raw k3 +.020（不顯著）。
+- 解讀（推論）：PCW 讓同類重複異常彼此更像 → k=3 互相解釋掉；比例式稀有度補回。兩者有交互作用。
+- **X 選擇規則（在 E15／E16 完成前寫下）**：X ∈ {.05,.10,.30} 中，取 DEV-A 聯集（E12 UCR＋E5 非 UCR＋E15 多事件，依 group 去重、group 等權）上 PCW_xX 平均 VUS-PR 最高者；平手（差 < .005）取較小的 X。選定後以登記修正案加入確認（解封前 commit）。
+
+## E17 光譜位置理論（DEV-A 診斷，讀標註）
+- 推導：正常 token ~ N(0,Σ)、異常偏離 δ，kNN 距離下 SNR_raw ∝ ‖δ‖²/trΣ、SNR_white ∝ δᵀΣ⁻¹δ/D；比值 ρ(δ)=(δᵀΣ⁻¹δ/‖δ‖²)(trΣ/D)＝λ̄/λ_i（沿特徵方向 i）。預測：ρ>1（低變異方向）白化有利，ρ<1（高變異方向，如尖峰）有害。
+- 結果（異常 patch 對原始 NN 的偏離，前 20 大）：UCR 76 條 Spearman(log ρ, ΔVUS)=.27（p=.018），方向一致 .96（含基礎率）；非 UCR 33 條 .07（ns），一致 .58；全部 109 條 .35（p=.0002），一致 .84。→ **部分支持**：UCR 上可預測方向與大小；非 UCR（尖峰離所有正常 token 很遠，不符小偏離近似）預測力弱。
+
+## 確認評分改為 prereg_plus_rarity（2026-12-07 01:15）
+- 為節省約 6 小時，停止 prereg-only run（輸出保留），以同一程式加上比例稀有度臂（raw／PCW × k3、x05、x10、x30）重跑 131 條確認序列；全部 label-free。X 仍依事先寫下的規則只用 DEV 選定，修正案 A1 在解封前 commit。
+
 ## S4_BLINDT（盲測，完成；不知道 PW）
 - DEV-A 79 組（TSB-AD-U 62、UCR 17），官方 VUS-PR：TSB-AD-U FIXED .674｜rank-2 融合 .670｜OEWK .667｜NUM_m4 .513｜Sub-PCA .508｜多視窗創新 .445｜相位殘差 .398｜MP .365；UCR OEWK .444｜多尺度 discord .391｜OEWK-P .381｜AB-join .327｜MP .314｜rank-2 .277｜FIXED .207。UCR top-1：MP、MSD 11/17，OEWK 10/17。
 - 三個候選（multiwindow innovation、prefix phase residual、rank-2 fusion）皆未勝過 anchor；rank-2 在 UCR 反例明顯。→ 獨立支持「簡單融合補不起 UCR 缺口」，也獨立重現「原始 OEWK 在 UCR 上無法明顯勝過 discord」。
@@ -118,3 +146,8 @@
 | S4_HIST_R | R1–R6、#77–#103、Stage 1–3 重審 | 完成 |
 | S4_HIST_O1 | O1 時期真實資料證據整合 | 完成 |
 | S4_LIT | 文獻第一輪（完成）；第二輪：位置偏差／白化先例 | 第二輪進行中 |
+
+## E15 完成與 X 選定（2026-12-07 02:xx）
+- E15（DEV-A 多事件 194 條／185 組）：raw k3 .763｜raw x30 .793｜PCW k3 .678｜PCW x30 .769｜因果 raw k3 .608、PCW 因果 k3 .337。PCW k3 − raw k3 **−.085** [−.108,−.063]（40/145）；PCW x30 − PCW k3 +.091；PCW x30 − raw k3 +.006（ns）；raw x30 − raw k3 +.031。WSD：raw .784｜PCW k3 .537｜PCW x30 .847；ECG：.556｜.422｜.643。
+- → **修正先前結論**：PCW 單獨使用只對單一異常（UCR）有利，在多事件／重複異常序列上有害；搭配比例式稀有度（X=.30）後，相對原始 OEWK 在 UCR、非 UCR 樣本、多事件三類都不輸，是最穩健的單一設定。因果化代價很大。
+- X 規則套用（聯集 222 組）：x05 .701｜x10 .727｜**x30 .753**｜k3 .680 → X=.30。修正案 A1 填入並在解封前 commit。

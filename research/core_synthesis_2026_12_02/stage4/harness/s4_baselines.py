@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 import os
+import tempfile
 import time
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
@@ -205,6 +206,7 @@ def run_one_array(
     row, x: np.ndarray, raw_sha256: str, out_dir: Path, selected: list[str],
     *, include_auxiliary: bool = True, input_npz_sha256: str | None = None,
     input_file_sha256: str | None = None, include_train_ab_join: bool = True,
+    auxiliary_methods: list[str] | None = None,
     omitted_methods: dict[str, str] | None = None,
 ) -> dict:
     x = np.asarray(x, dtype=np.float64)
@@ -240,23 +242,38 @@ def run_one_array(
         except Exception as exc:
             failed[method] = repr(exc)
     if include_auxiliary:
-        try:
-            scores["discord_multiscale"], provenance["discord_multiscale"] = discord_multiscale(x, period)
-        except Exception as exc:
-            failed["discord_multiscale"] = repr(exc)
-        if include_train_ab_join:
+        default_auxiliary = {
+            "discord_multiscale", "train_AB_join", "NUM_knn1_m4", "lvl", "DIFF",
+        }
+        requested_auxiliary = (
+            default_auxiliary if auxiliary_methods is None else set(auxiliary_methods)
+        )
+        unknown_auxiliary = requested_auxiliary - default_auxiliary
+        if unknown_auxiliary:
+            raise ValueError(f"unknown auxiliary baseline methods: {sorted(unknown_auxiliary)}")
+        if "discord_multiscale" in requested_auxiliary:
+            try:
+                scores["discord_multiscale"], provenance["discord_multiscale"] = discord_multiscale(x, period)
+            except Exception as exc:
+                failed["discord_multiscale"] = repr(exc)
+        if "train_AB_join" in requested_auxiliary and include_train_ab_join:
             try:
                 scores["train_AB_join"], provenance["train_AB_join"] = ab_join_train_prefix(x, train_end, period)
             except Exception as exc:
                 failed["train_AB_join"] = repr(exc)
-        scores["NUM_knn1_m4"] = num_knn1_m4(x)
-        scores["lvl"] = level_deviation(x)
-        scores["DIFF"] = np.abs(np.diff(x, prepend=x[0]))
-        provenance.update({
-            "NUM_knn1_m4": {"implementation": "Stage 3 p2x_numeric.knn_profile, m=4, robust detrend scale"},
-            "lvl": {"implementation": "Stage 3 s3_method.ch_lvl, median_filter width=17, nearest edge"},
-            "DIFF": {"implementation": "abs(diff(x, prepend=x[0]))"},
-        })
+        if "NUM_knn1_m4" in requested_auxiliary:
+            scores["NUM_knn1_m4"] = num_knn1_m4(x)
+            provenance["NUM_knn1_m4"] = {
+                "implementation": "Stage 3 p2x_numeric.knn_profile, m=4, robust detrend scale",
+            }
+        if "lvl" in requested_auxiliary:
+            scores["lvl"] = level_deviation(x)
+            provenance["lvl"] = {
+                "implementation": "Stage 3 s3_method.ch_lvl, median_filter width=17, nearest edge",
+            }
+        if "DIFF" in requested_auxiliary:
+            scores["DIFF"] = np.abs(np.diff(x, prepend=x[0]))
+            provenance["DIFF"] = {"implementation": "abs(diff(x, prepend=x[0]))"}
     for method, score in scores.items():
         if np.asarray(score).shape != (T,):
             raise RuntimeError(f"{row.id} {method} score shape {np.asarray(score).shape}, expected {(T,)}")
@@ -278,7 +295,16 @@ def run_one_array(
             "NUMBA_NUM_THREADS": os.environ.get("NUMBA_NUM_THREADS"),
         },
     }, sort_keys=True))
-    np.savez_compressed(target, **payload)
+    fd, temporary_name = tempfile.mkstemp(
+        prefix=f".{target.stem}.", suffix=".npz", dir=out_dir
+    )
+    os.close(fd)
+    temporary = Path(temporary_name)
+    try:
+        np.savez_compressed(temporary, **payload)
+        os.replace(temporary, target)
+    finally:
+        temporary.unlink(missing_ok=True)
     return {"id": row.id, "dataset": row.dataset, "family": row.family, "T": T,
             "status": "ok", "path": str(target), "output_sha256": file_sha256(target),
             "method_count": len(scores), "failed": failed}

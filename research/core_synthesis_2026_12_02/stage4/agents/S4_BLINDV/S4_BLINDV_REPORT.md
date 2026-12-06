@@ -1,12 +1,12 @@
 # S4_BLINDV：真實 DEV-A 下的視覺時序異常偵測盲測
 
-> **執行狀態：修正後的 GPU pilot 執行中，尚無最終指標。** 首次停止是錯把 `torch.cuda.mem_get_info()` 回報的約 7 GiB 當成啟動門檻；當時沒有執行模型 forward 或 tensor 配置。依主模型核對，runner 已改用 brief 規定的 `free -g` available ≥10 GiB 作唯一啟動門檻，CUDA 查詢只作診斷。修正後在 available 30 GiB、slot 4 空閒時啟動，並已留下 encoder/readout ledger 記錄；CPU 基線亦已啟動。`per_sequence_results.csv` 尚未產生，以下不是完整 benchmark 結果。
+> **執行狀態：GPU pilot 完成；CPU 強基線與官方評估尚未完成。** 33/33 DEV-A 序列已完成，共 31,413 次 forward，輸出摘要 SHA-256 為 `33b060f4d5ba4a4d3451d84099901134a1598c396d021db244ffbb8d9e0fc660`；slot 4 已釋放。CPU 強基線最近為 20/33，故 `per_sequence_results.csv` 與效能結論尚未產生。
 
 【事實】DEV-A 試驗集預先選定 33 條序列、33 個不同 `group_id`（UCR 17、TSB-AD-U 16）；選取規則與 hash 見 `selection_dev_a.csv`。
 【事實】我已先檢視 33 條原始波形與逐點標註，接著檢視兩個候選表示的事件窗影像；圖檔見 `contact_sheet.png`、`candidate_representations.png`。
 【假說】應測量三種不同瓶頸：跨位置任意 patch 配對遺失局部形狀、折線圖對斜率／曲率的編碼、以及稀疏折線對週期時間關係的編碼。
-【事實】首次 runner 因 `torch.cuda.mem_get_info()[0] < 10 GiB` 的程式門檻而退出；沒有執行模型 forward。依主模型指示修正門檻後已啟動 pilot；截至最近一次狀態檢查，slot 4 由本代理持有且已有 encoder/readout ledger 行。
-【推論】在逐序列輸出、CPU 基線與官方評估完成前，不能對新方法或 ViT4TS 相對 Matrix Profile 作效能結論。
+【事實】首次 runner 因 `torch.cuda.mem_get_info()[0] < 10 GiB` 的程式門檻而退出；沒有執行模型 forward。依主模型指示修正後，GPU pilot 已完成 33/33，完成摘要的 SHA-256 如上；31,413 次 forward 已寫入遠端與遠端 pending ledger，slot 4 已由 trap 釋放。
+【推論】在 CPU 基線、逐序列官方指標與本機輸出同步完成前，不能對新方法或 ViT4TS 相對 Matrix Profile 作效能結論。
 
 ## 1. 範圍、契約與執行狀態
 
@@ -37,7 +37,7 @@ For more detailed error information, run with CUDA_LOG_FILE=stderr
 
 【事實】修正後啟動前的資源檢查顯示 `free -g` Mem row：`121 95 5 0 22 26`（available 26 GiB）；`nvidia-smi` 為 `NVIDIA GB10, [N/A], [N/A], [N/A], 96 %`；slot 4 當時為空閒。runner 自身的正式 gate 隨後記錄 available 30 GiB，`mem_get_info()` 參考值成功回傳 free `4,075,864,064` bytes、total `130,661,208,064` bytes。執行程序使用 `torch.cuda.set_per_process_memory_fraction(0.05)`、batch size 32。外層 shell 預檢曾輸出 `bash: line 1: [: Mem: integer expression expected`（表頭解析錯誤），但沒有中止；runner 內部獨立重新解析 `free -g` 並確認 30 GiB 後才載入模型／開始執行。slot 4 由 trap 管理，完成或失敗時釋放。
 
-【事實】遠端 CPU 基線 launcher 已啟動；先前輸出檢查只見啟動警告，尚未見逐序列基線結果或評估檔。沒有重啟第二份工作。
+【事實】遠端 CPU 強基線 launcher 仍在執行；最近檢查已完成 20/33 序列，每序列輸出包含 11 個方法且 `failed` 為空。已有 20 個基線 `.npz`，全體基線與官方評估尚未完成。
 
 ## 2. 先驗資料檢視
 
@@ -80,8 +80,10 @@ For more detailed error information, run with CUDA_LOG_FILE=stderr
 - 選取與完整性：`select_dev_a.py`、`selection_dev_a.csv`、`inspect_waveforms.py`。
 - 編碼／候選臂：`blind_experiment.py`（直接重用共用 harness 的上游 renderer、M0、OEWK 與 stitching helper；以 `free -g` 作啟動 gate，CUDA 記憶體查詢僅記錄參考值）。
 - CPU 基線／官方評估包裝：`run_baselines.py`、`run_metrics.py`；分組彙總：`summarize_results.py`。
+- 後處理與絕對路徑同步：`finalize_remote.sh`、`sync_remote_outputs.sh`。
 - ledger 同步：`sync_ledger.py`。成功執行時需將遠端 `~/core2612/S4_LEDGER/stage4_ledger.jsonl` 與本機 `stage4/ledger/stage4_ledger.jsonl` 各追加同一批代理列。
 - 【事實】遠端 CPU helper 單元測試 3/3 通過；本機分組摘要器以合成資料 smoke test 通過。此測試不包含 backbone forward 或 benchmark 指標。
 - 預定 backbone：OpenCLIP `ViT-B-16-plus-240`、LAION-400M e31；checkpoint SHA-256 `8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba`。未使用 DINOv2／DINOv3／SigLIP。
 - 參考：Eckmann, Kamphorst & Ruelle, “Recurrence Plots of Dynamical Systems,” *Europhysics Letters* 4(9), 973–977 (1987), DOI: [10.1209/0295-5075/4/9/004](https://doi.org/10.1209/0295-5075/4/9/004)；Wang & Oates, “Imaging Time-Series to Improve Classification and Imputation,” IJCAI (2015), [arXiv:1506.00327](https://arxiv.org/abs/1506.00327).
-- 【事實】曾啟動的本機同步 shell（PID 32055，SSH 子程序 32056）使用相對路徑；依要求已停止。當時 shell 尚在等候遠端 `summarize.log`，尚未到達 `mkdir`／`scp`，且檢查確認錯誤 working copy 的 `/Users/kuo/Desktop/code/time-series-research-discovery/research/core_synthesis_2026_12_02/` 不存在；沒有誤建檔案或目錄可搬移／刪除。GPU runner 與 CPU 基線程序未被停止。後續同步一律使用 `/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage4/agents/S4_BLINDV/` 及絕對 ledger 路徑。
+- 【事實】曾啟動的本機同步 shell（PID 32055，SSH 子程序 32056）使用相對路徑；依要求已停止。當時 shell 尚在等候遠端 `summarize.log`，尚未到達 `mkdir`／`scp`，且檢查確認錯誤 working copy 的 `/Users/kuo/Desktop/code/time-series-research-discovery/research/core_synthesis_2026_12_02/` 不存在；沒有誤建檔案或目錄可搬移／刪除。GPU runner 與 CPU 基線程序未被停止。
+- 【事實】後續採絕對路徑的本機同步 shell 等候 6 小時後逾時；遠端 `summarize.log` 當時尚未建立，指令仍未進入 `mkdir`／`scp`，因此正確 worktree 與本機 ledger 尚未寫入。GPU runner 此後已完成 33/33；最近 CPU 基線為 20/33。已在遠端以 `finalize_remote.sh` 重新安排基線完成後的 metrics／group summary，並以絕對路徑 `sync_remote_outputs.sh` 重新安排本機同步（等待期限 48 小時）。目的地固定為 `/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage4/agents/S4_BLINDV/`，ledger 固定為 `/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage4/ledger/stage4_ledger.jsonl`；截至此狀態更新，本機同步仍在等待 finalization marker。

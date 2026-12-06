@@ -2,12 +2,12 @@
 
 ## 摘要
 
-- 【更新 2026-12-06】依 Owner 優先順序，DEV-A harness reproduction 與確認資料程式先完成；A/B 已回報，現恢復純 FP32 throughput profile。全量 cohort 尚未重啟。
+- 【更新 2026-12-06】DEV-A harness reproduction 與確認資料程式已完成；A 表已回報。TF32 refinement 在 GPU parity 未驗證前停止；現正以 IEEE FP32 執行 prereg label-free confirmation，全量 DEV cohort 等確認完成後再啟動。
 - 【完成】DEV-A harness reproduction 12/12 成功：3,743 forwards、770.66 GPU 秒；allocated/reserved peak=3.32/4.34 GiB。啟動前本研究 GPU 程序 1 個、`free -g` available=34 GiB；依 Owner 澄清不把 VLLM/MPS 計入研究程序數。12 條 MatrixProfile CPU baseline 全成功，總 CPU 時間 14.35 秒。
 - 【完成】`harness_repro_v1.csv` 含 108 列：每條序列的 `AP_k3_ovl`、`AP_k3_ovl_PCW`、`AP_k3_ovl_W`、`FIXED` 的 LMP/P-only，以及 MatrixProfile 單一輸出；official whole-series TSB-AD VUS-PR/AUC-PR 均無缺值，11 條 UCR 各方法均有 top-1，YAHOO 序列的 UCR top-1 為 N/A。官方 evaluator 12/12 evaluated、0 skipped、4,466 metric rows。
 - 【結果】DEV-A 11 條 UCR 上，PCW 相對原始 `AP_k3_ovl` 的 official VUS-PR：LMP 平均差 +0.1649（9 勝／2 負），P-only 平均差 +0.2113（11 勝／0 負）。與 lab 慣例的 +0.226 方向一致；完整逐序列 VUS-PR、AUC-PR、top-1 在 CSV。
 - 【修正】首輪 official metrics 未載入 MatrixProfile，原因為 baseline 路徑被重複拼接 `baselines/`；修正 `s4_metrics.py` 後在獨立輸出目錄重算，未重跑 GPU，保留首輪檔案作為 `*_vit_only_attempt`。新增路徑 CPU regression。
-- 【完成】新增 `harness/s4_confirm_run.py`：僅可讀 INCART 精確 numeric NPZ 欄位及 verified MCM `values/mcm` Timestamp/Value TSV；不 import metrics、不讀 labels/`sealed/`。GPU 門檻只計 `/proc` 命令列屬於 `core2612/S4_*` 的 Python CUDA 程序，排除 vLLM/MPS；`--execute` 額外要求 freeze commit 與明確 push confirmation；本輪只做 `--dry-run`。
+- 【更新】`harness/s4_confirm_run.py` 僅讀 INCART 精確 numeric NPZ 欄位及 verified MCM `values/mcm` Timestamp/Value TSV；不 import metrics、不讀 labels/`sealed/`。新增 Owner 明確授權的 pre-freeze `--execute` 路徑；manifest 保留執行授權、程式／權重／輸入雜湊、forward 與 GPU 秒數。無 vLLM 時採 available≥20 GiB、全體最多 6 個 GPU 程序、本 agent 最多 4 個及 per-process fraction=0.08；vLLM 出現即回退舊門檻。
 - 【完成】確認資料 dry-run：INCART 75 條、MCM 56 條，共 131 條、預估 99,686 image forwards；MCM 4 條 label-free 排除（3 條 manifest 標示 nonfinite、1 條短於 240 點）。零 encode、零指標、零 sealed 讀取。權重 SHA-256=`8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba`；runner SHA-256=`8cb2f78ea3c363e02b1c50ff8012f5a918e4512c795d4ec74b479701bc44b9d0`；程式碼 bundle SHA-256=`5f850d06340194f08e148fceaa370eb4407b8a154350e216a0d0cca537e6e682`。逐序列 hashes / inputs / forwards 見 `confirm_dry_run_manifest_v1.json`。
 - 【事實】資料 manifest 已涵蓋 TSB-AD-U 870 條、UCR Archive 2021 250 條；以原始值 SHA-256 配對後，去重工作範圍為 900 條、630,493 個 ViT 視窗。
 - 【事實】ViT4TS runner 已加入 PC、W、PCW、NW、NWP 幾何臂，以及 `AP_k1_ovl_PC`；新臂在同一次 encode 後評分，不增加 image forward。
@@ -50,9 +50,9 @@ Per-series 的 layer-12 P 診斷值為：
 ## Forward 預算與去重執行順序
 
 - 【事實】UCR-250 共 321,728 views；Eva-350 共 301,460 views，其中 69 條（62,383 views）與 UCR 有 exact raw-SHA match。兩側 keys 都會保留，UCR 先 encode 後可將相同分數檔 label-free alias 到 TSB key，Eva 其餘 281 條需 239,077 forwards。
-- 【事實】全 manifest 1,120 keys 有 881,560 views；220 組跨資料集 exact raw-SHA duplicates 共 251,067 views。按每個 raw 序列只 encode 一次，UCR+TSB 全集需 630,493 forwards，低於 800,000 cap。
+- 【事實】全 manifest 1,120 keys 有 881,560 views；220 組跨資料集 exact raw-SHA duplicates 共 251,067 views。按每個 raw 序列只 encode 一次，UCR+TSB 全集需 630,493 forwards，低於現行 1,200,000 累積 cap。
 - 【取消】曾並行啟動 UCR/Eva ≤3,000-view cohort，但因 64-view 序列已耗時約 28 GPU 秒而依 Owner 指示停止；UCR 完成 0 條、Eva 完成 19 條，輸出保留於遠端 `vit4ts_chunk2x8/`。之後需先完成新方法 throughput profile，再依全量預估決定 cohort 順序。
-- 【更新】本機 ledger 已與遠端對齊至 27,918 個 S4_BENCH forwards（含既有 DEV-A reproduction、保留輸出與先前 profile）。本輪 profile 預計新增 2,595 forwards，規劃累計 30,513；profile 完成後再同步新 ledger 記錄。
+- 【更新】本機 ledger 已以 JSON canonical row 去重合併遠端缺少的 242 筆（37,855 forwards）；目前 826 筆、234,542 forwards。新 TF32-refinement profile 執行中的記錄尚待結束後同步；confirmation／全量仍須逐序列記帳。
 
 ## 驗證與限制
 
@@ -66,7 +66,26 @@ Per-series 的 layer-12 P 診斷值為：
 - 【事實】TF32 scoring parity（query/ref=32/256）不符合容差：5 條序列、95 個共同 score arrays 的 max point-score diff=`2.9288e-5`；95 組 official whole-series VUS-PR max diff=`6.5561e-4`。已停用 TF32，parity 差異表保存在 `tf32_point_parity_diffs.csv` 與 `tf32_vus_parity_diffs.csv`。
 - 【事實】TF32 trial profile（query/ref=32/256）測得 78–108 views 約 5.84–8.38 GPU 秒、597 views 57.61 秒、1,497 views 221.51 秒；1,497-view allocated/reserved peak=3.62/5.30 GiB，fraction=0.05 下無 OOM。
 - 【暫停】runner 已改為每幾何/尺度只計算一次 query-patch×reference-window 距離，k=1/3 共用同一矩陣；harmonic readout 向量化。CPU/nuisance/alias regressions 通過。純 FP32 query/ref=32/320 profile 因 Owner 將 DEV-A reproduction 提升優先而中止：6/7 條完成，包含 78–597 views；597-view 為 123.70 GPU 秒，allocated/reserved peak=3.53/4.63 GiB。1,497-view、純 FP32 parity 和完整 profile 尚未完成；cohort 未重啟。
-- 【進行中】已恢復 pure-FP32 profile（batch/query/reference=32/32/320，fraction=0.05），遠端 PID `2349586`，7 條、2,595 forwards；包含 99、597、1,497 views，及其餘近 100-view 對照。啟動前本研究 S4 GPU 程序 1 個、`free -g` available=34 GiB，低於兩個 S4_BENCH 程序上限，且 ledger 預估未超 800,000 forwards。
-- 【待續門檻】此 profile 完成後仍須以純 FP32 與 anchor 逐點驗證 max abs ≤1e-5、official VUS-PR 差 ≤1e-4，且 allocated peak <5 GiB；再依 99/597/1,497-view GPU 秒估算 UCR+Eva cohort 時間。若估計逾 8 小時，依 Owner 規則先停在 profiling 並回報，不啟動全量 cohort。
+- 【完成】舊 pure-FP32 32/320 profile 已完成 7 條、2,595 forwards；1,497 views 花 666.85 GPU 秒，allocated/reserved peak=4.01/4.83 GiB（fraction=0.05）。
+- 【失敗並記帳】新額度下 64/512 在 INCART 1,282-view 試跑 OOM：GEMM 申請 6.18 GiB，process 當時已用 4.76 GiB、額度 9.74 GiB；已以 `failed` ledger 記錄 1,282 image forwards，未輸出分數。
+- 【未達吞吐門檻】pure-FP32 48/512、image batch=32、fraction=0.08 的 INCART I01（1,282 views）全臂成功，但需 882.48 GPU 秒，peak allocated/reserved=7.10/8.93 GiB；超出單條 180 秒目標。另一次重複 profile 在寫輸出前中斷；scratch 證實完成 1,282 image forwards，已另記 failed ledger、GPU 秒數未知。
+- 【停止】新增實驗路徑 TF32-screen/FP32-refinement 雖通過 CPU candidate-coverage regressions，但尚未完成 GPU 逐點 parity；依 Owner 指示不採用。INCART I01 profile 已在確認 1,282 image forwards 後中止並記為 failed，GPU 秒數未知。
+- 【更正】依 Owner 指示及 PREREG，確認集為 131 條可執行（INCART 75、MCM 56），MCM 原始 60 條中 4 條因非有限或短於窗口而排除；預估 99,686 forwards。
+- 【授權，2026-12-06】主模型授權將 S4_BENCH 累積 forward guard 從 800,000 提高至 1,200,000。原因：Owner 未設定 encode 上限，原 800,000 是主模型配額；提高後才能在已執行的 confirmation 與歷史 ledger forwards 之外完成 DEV 全量。`s4_vit4ts.py` 與 `s4_confirm_run.py` guard 及 provenance manifest 均記錄 cap、日期、原因與授權者 `main model`。
+- 【更新】`s4_confirm_run.py --arms prereg` 僅算 ORIG/FIXED、raw AP_k3_ovl、PCW 的 LMP/P-only，以及 W/PC 的 P-only；不算 k1、NW/NWP。all-pairs scale score 次數由 18 降為 8；CPU 僅算 MatrixProfile、Sub_PCA、POLY、IForest、多尺度 discord、NUM_knn1_m4、DIFF、train-prefix AB-join（MCM 不適用）。確認執行固定使用 IEEE FP32。
+- 【中止並記帳】新的 TF32-screen/FP32-refinement 1,282-view profile 依 Owner 要求在 parity 未通過前停止；1,282 forwards 已確認並列 failed ledger、GPU 秒數未知，不使用該路徑。
+- 【初始確認執行歷史】prereg dry-run v3 核對 INCART 75、MCM 56、排除 4、99,686 forwards；初始 bundle SHA-256=`c7e719104ae8422e4bdfa0e6910e6f006a6e132a9ae2bf807cbdbecb9b855a9a`，weights SHA-256=`8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba`。輸出保留於遠端 `~/core2612/S4_BENCH/out/confirm_prereg_v1/`；加速前核驗 12 條 GPU score artifacts（15,384 forwards）及 12 組 CPU baselines 完整有效，其餘序列未完成。
+- 【加速執行中，2026-12-06】未完成的 119 條分成 4 個 GPU-only shards（各約 21.1k forwards），CPU baselines 由 6 個 worker 分流、每個 2 threads（共 12）；worker 強制 `CUDA_VISIBLE_DEVICES=""`。第一次分離 CPU worker 時，TSB 依賴建立了 CUDA contexts，GPU context 數曾短暫達 7/6；4 個 GPU runner 因總程序 guard 在 scoring 前退出。停止該 CPU pool，保留其已原子寫入的 26 組 baselines，後續 worker 會驗證並跳過、不重算。重啟於 2026-12-06 16:30 UTC；目前為 1 個既有 S4_BLINDV + 4 個 scorer（5/6），CPU workers 無 CUDA context。預估 5–6 小時完成（約 21:30–22:30 UTC）。目前確認與 DEV 全量的 cumulative 上界為 765,820/1,200,000 forwards；全程不讀 labels、metrics 或 `sealed/`。輸出將合併至 `~/core2612/S4_BENCH/out/confirm_prereg_resume_v2/confirm_run_manifest_merged.json`。
+- 【RareCLIP/MuSc 式參數臂，預備中；尚未在確認資料執行】新增 `score_memory_geometry(xs=...)`，用同一個 per-query-patch × reference-window 矩陣，取每 query 最小 `ceil(X*m_q)` 距離平均；`m_q` 是排除 overlap 後的 reference 數、至少 1。`--arms prereg_plus_rarity` 保留 prereg 臂並新增 raw/PCW × X={0.05,0.10,0.30} 六個幾何臂，每臂輸出 LMP/P-only；不增加 image forwards。程式未同步到遠端，主確認 runner 維持原始 hash／工作集。
+- 【DEV 驗證】僅讀 `TSBADU::001_NAB_id_1_Facility_tr_1007_1st_2014` 的 Data 欄、重用既有 layer-12 token cache（T=4,031、65 views、0 新 forwards），使用 60 refs 使 `ceil(.05*m_q)=3`。raw 與 PCW 的 x05/x10/x30 patch scores 對照 S4_MAIN `e15_rarity.per_window_dist_stats` 最大絕對差分別為 raw `0/1.49e-8/1.49e-8`、PCW `0/5.96e-8/5.96e-8`；新臂 view readouts 皆有限。LMP/P-only 與三尺度整合另由 CPU regression 覆蓋。此 DEV 探索不讀 labels/metrics/`sealed/`。
+- 【定義澄清】當 x05 的選取數為 3 時，RareCLIP 統計是最小 3 距離的平均；現有 `k=3` 是第 3 小距離。實際 DEV 輸出不同（raw max abs `0.0406`、PCW `0.1061`），除非值相同，不應要求兩者相等。已按 e15 參考程式保留 top-3 mean 定義。
+- 【確認資料時間估算】確認 outputs 不保存 INCART/MCM 的 token12（現行 `token12_saved` 規則只保存符合條件的 UCR DEV），故若修正案核准後補跑 131 條，仍需重新 encode 99,686 forwards。以已完成 12 條 INCART 的 15,384 forwards / 11,353 GPU 秒估算，約 20.44 GPU-hours aggregate、四程序理想 wall time 5.11 小時；考量啟動與新 top-k scoring，保守估 **5.5–6.5 小時**。這是估算，未在確認資料執行。
+- 【預備程式 SHA-256】`s4_vit4ts.py`=`662724fc78615d715f521deb9965905cf7f76ecb0b2bb2cbaaf2845f7ef33915`；`s4_confirm_run.py`=`717580aa503c4f521c18cb8c9840b775f2497df5fadd8af7f449ba6ba3e51008`；bundle=`cf3a86aae18dda18984dd984e1bfd0bea63630b58d51f42a8a195c63a3a3ce0b`。以上僅本機預備版 hash。
 - 【新引用規則】n≤1,500 exact all-refs；n>1,500 固定使用 `np.unique(np.linspace(0,n-1,1500,dtype=int64))`。以至少 5 條可精確計算序列另跑 exact `AP_k3_ovl` LMP/P-only，兩者以獨立 score keys 保存供遠端官方 VUS-PR 比較。
-- 【預估】UCR-250 與 Eva-350 去重後約 560,805 forwards；以先前中斷 profile 的 597-view、123.70 秒僅作粗略參考，線性估計約 32.3 GPU 小時。必須以本輪 profile 的完整量測更新；目前未啟動 cohort。若新估計仍逾 8 小時，先回報並等 Owner 決定是否只跑 Eva 非 UCR 子集。
+- 【全量排序】先完成 UCR Archive 250 與 TSB-AD-U Eva 350（531 條實際 scoring、69 條 raw-SHA alias，560,805 forwards），回報該族群摘要後再跑其餘 DEV（369 條實際 scoring、151 條 alias，69,688 forwards）；合計 900 unique series、630,493 forwards。四 shard 分配與 5 條 exact-reference 量化序列見 `dev_full_execution_plan_v1.json`。
+- 【停止舊確認 runner，2026-12-06 17:11:56 UTC】依主模型決定，僅對舊 `--arms prereg` GPU PID `2569058/2569061/2569064/2569067` 發 SIGTERM；四者以 143 結束。舊 launcher 完成收尾，CPU workers 全部正常退出（status 0）；舊 `confirm_prereg_v1/` 與 `confirm_prereg_resume_v2/` 輸出均保留，未刪除或覆寫。
+- 【新確認 run 啟動，2026-12-06 17:25:39 UTC】遠端程式另存於 `~/core2612/S4_BENCH/code/confirm_prereg_plus_rarity_v1/`，輸出新目錄 `~/core2612/S4_BENCH/out/confirm_prereg_plus_rarity_v1/`。新 dry-run 核對 INCART 75、MCM 56、排除 4、99,686 forwards；四 GPU shards 分別 26/26/38/41 序列，24,924/24,924/24,918/24,920 forwards。
+- 【新 run CPU 基線】先驗證並以 symlink 重用舊目錄中的 131/131 個有效 baseline artifacts；六個 CPU worker 已全部完成，131 筆皆 `skipped_existing`、0 失敗，未重算基線。
+- 【預算與執行門檻】啟動前遠端 available=101 GiB、既有 GPU contexts=2、既有 S4_BENCH GPU 程序=0；新 runner 限四個 GPU 程序。遠端 ledger 已記 61,281 forwards；加上新確認 99,686 與後續 DEV 全量 630,493，上界為 791,460/1,200,000。
+- 【新 run provenance】dry-run 的 `s4_confirm_run.py` SHA-256=`af3de6f13d4db2bf2420419f90633b739d73a2e78c60eb2e960908dd57837f1d`、程式 bundle SHA-256=`1086e147e963e7216bd577026b69c0dbd828bf193f8c514f718fe17bf11ff337`；`s4_vit4ts.py` SHA-256=`662724fc78615d715f521deb9965905cf7f76ecb0b2bb2cbaaf2845f7ef33915`；權重 SHA-256=`8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba`。逐序列輸入雜湊及 forwards 保存在新 dry-run manifest；最終 manifest、GPU 秒數與 3 序列 consistency check 待執行完成後彙整。全程不讀 labels／`sealed/`，不計算 metrics。
+- 【後續 DEV 全量待確認完成後啟動】新增 `s4_vit4ts.py --arms all_plus_rarity`，保留既有完整 DEV 臂並加 raw/PCW × X={0.05,0.10,0.30}；raw k1/k3/X 共用距離矩陣。預定沿用 label-free DEV plan 的 900 unique series／630,493 forwards，輸出使用獨立目錄；確認 run 完成前不啟動。此 DEV 版本機 `s4_vit4ts.py` SHA-256=`df0fcb9a3a61284270414216b04baf7d548bc10ba984bd242c5cc7bf0c5b8bdb`。

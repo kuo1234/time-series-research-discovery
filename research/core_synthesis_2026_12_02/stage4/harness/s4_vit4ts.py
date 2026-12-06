@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import subprocess
 import sys
 import traceback
@@ -28,10 +29,26 @@ W, STEP, SIDE, PATCH = 240, 60, 15, 16
 SEED = 202712060001
 EXPECTED_COMMIT = "0be0fc5"
 WEIGHTS_SHA256 = "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba"
+RARITY_FRACTIONS = (0.05, 0.10, 0.30)
 DEFAULT_HOME = Path.home()
 OUT = DEFAULT_HOME / "core2612/S4_BENCH/out/vit4ts"
 REMOTE_LEDGER = DEFAULT_HOME / "core2612/S4_LEDGER/stage4_ledger.jsonl"
 LOCAL_PENDING = DEFAULT_HOME / "core2612/S4_BENCH/out/ledger_local_pending.jsonl"
+NEW_MEMORY_FRACTION = 0.08
+TF32_REFINEMENT_MARGIN = 0.01
+# Main-model authorization 2026-12-06: the Owner set no encode ceiling; the
+# former 800,000 limit was a main-model quota. Raise it for the requested full
+# DEV run after confirmation, while retaining a cumulative ledger guard.
+S4_BENCH_CUMULATIVE_FORWARD_CAP = 1_200_000
+S4_BENCH_FORWARD_CAP_AUTHORIZATION = {
+    "cap": S4_BENCH_CUMULATIVE_FORWARD_CAP,
+    "authorized_date": "2026-12-06",
+    "authorized_by": "main model",
+    "reason": (
+        "Owner set no encode cap; 800,000 was the main-model quota. "
+        "Raised to accommodate the requested DEV full run after confirmation."
+    ),
+}
 
 
 def sha256_file(path: Path) -> str:
@@ -105,6 +122,127 @@ def parse_free_available_gib(output: str) -> int:
 def host_available_gib() -> int:
     output = subprocess.check_output(["free", "-g"], text=True)
     return parse_free_available_gib(output)
+
+
+def runtime_policy_snapshot(
+    gpu_output: str | None = None,
+    ps_output: str | None = None,
+    proc_root: Path = Path("/proc"),
+    current_pid: int | None = None,
+) -> dict:
+    """Apply the owner-updated GPU limits, reverting if a vLLM process returns."""
+    if gpu_output is None:
+        gpu_output = subprocess.check_output(
+            ["nvidia-smi", "--query-compute-apps=pid,process_name", "--format=csv,noheader"],
+            text=True,
+        )
+    if ps_output is None:
+        ps_output = subprocess.check_output(["ps", "-eo", "pid=,comm=,args="], text=True)
+    current_pid = os.getpid() if current_pid is None else int(current_pid)
+
+    gpu_pids: set[int] = set()
+    s4_gpu_pids: set[int] = set()
+    vllm_present = False
+    for line in gpu_output.splitlines():
+        parts = [part.strip() for part in line.split(",", 1)]
+        if len(parts) != 2 or not parts[0].isdigit():
+            continue
+        pid, process_name = int(parts[0]), parts[1].lower()
+        try:
+            command = (proc_root / str(pid) / "cmdline").read_bytes().replace(
+                b"\0", b" "
+            ).decode(errors="replace").lower()
+        except OSError:
+            command = ""
+        if "vllm" in process_name or "vllm" in command:
+            vllm_present = True
+        is_auxiliary_gpu_service = (
+            "vllm" in process_name or "mps-server" in process_name
+        )
+        if pid != current_pid and not is_auxiliary_gpu_service:
+            gpu_pids.add(pid)
+        if (
+            pid != current_pid
+            and not is_auxiliary_gpu_service
+            and "/core2612/s4_" in command
+            and "python" in command
+        ):
+            s4_gpu_pids.add(pid)
+
+    s4_bench_pids: set[int] = set()
+    for line in ps_output.splitlines():
+        fields = line.strip().split(maxsplit=2)
+        if len(fields) != 3 or not fields[0].isdigit() or int(fields[0]) == current_pid:
+            continue
+        command = fields[2]
+        if (
+            Path(fields[1]).name.startswith("python")
+            and "/core2612/S4_BENCH/" in command
+            and any(f"/{name}.py" in command for name in (
+                "s4_vit4ts", "s4_confirm_run", "s4_baselines", "s4_metrics",
+            ))
+        ):
+            s4_bench_pids.add(int(fields[0]))
+
+    if vllm_present:
+        policy = {
+            "name": "legacy_vllm_present",
+            "min_available_gib": 10,
+            "max_total_gpu_processes": None,
+            "max_s4_gpu_processes": 3,
+            "max_s4_bench_processes": 2,
+            "memory_fraction": 0.05,
+        }
+    else:
+        policy = {
+            "name": "owner_updated_vllm_released",
+            "min_available_gib": 20,
+            "max_total_gpu_processes": 6,
+            "max_s4_gpu_processes": 6,
+            "max_s4_bench_processes": 4,
+            "memory_fraction": NEW_MEMORY_FRACTION,
+        }
+    return {
+        **policy,
+        "vllm_present": vllm_present,
+        "total_gpu_processes_before_start": len(gpu_pids),
+        "s4_gpu_processes_before_start": len(s4_gpu_pids),
+        "s4_bench_processes_before_start": len(s4_bench_pids),
+    }
+
+
+def validate_runtime_start(policy: dict, available_gib: int) -> None:
+    if available_gib < int(policy["min_available_gib"]):
+        raise RuntimeError(
+            f"host available memory is {available_gib} GiB "
+            f"(<{policy['min_available_gib']} GiB); do not start"
+        )
+    if (
+        policy["max_total_gpu_processes"] is not None
+        and policy["total_gpu_processes_before_start"] >= policy["max_total_gpu_processes"]
+    ):
+        raise RuntimeError(
+            "refusing to exceed the total GPU process limit: "
+            f"{policy['total_gpu_processes_before_start']} processes are active"
+        )
+    if policy["s4_gpu_processes_before_start"] >= policy["max_s4_gpu_processes"]:
+        raise RuntimeError(
+            f"refusing to exceed the {policy['max_s4_gpu_processes']}-process S4 GPU limit"
+        )
+    if policy["s4_bench_processes_before_start"] >= policy["max_s4_bench_processes"]:
+        raise RuntimeError(
+            "refusing to exceed the S4_BENCH process limit: "
+            f"{policy['s4_bench_processes_before_start']} runners are active"
+        )
+
+
+def scoring_blocks_for_policy(
+    policy: dict, query_batch: int, ref_batch: int,
+) -> tuple[int, int]:
+    """Use conservative pre-release chunks if the legacy vLLM policy returns."""
+    if policy["name"] == "legacy_vllm_present":
+        return min(int(query_batch), 32), min(int(ref_batch), 320)
+    return int(query_batch), int(ref_batch)
 
 
 def views_for_length(length: int) -> int:
@@ -326,14 +464,93 @@ def score_m0(mu, tokens, masks, key, batch_size, device="cuda"):
     }
 
 
+def tf32_refinement_candidate_mask(
+    approx_distances, overlap_mask, ks, margin: float, xs=(),
+):
+    """Select references that might enter an exact k or proportional prefix."""
+    import torch
+
+    valid = ~overlap_mask
+    valid_count = valid.sum(dim=1)
+    distances = approx_distances.masked_fill(overlap_mask[:, None, :], float("inf"))
+    needed = torch.full_like(
+        valid_count, min(max(int(k) for k in ks), approx_distances.shape[-1])
+    )
+    for x in xs:
+        if not 0.0 < float(x) <= 1.0:
+            raise ValueError(f"rarity fraction must be in (0,1], got {x}")
+        needed = torch.maximum(
+            needed,
+            torch.ceil(valid_count.float() * float(x)).long().clamp(
+                min=1, max=approx_distances.shape[-1]
+            ),
+        )
+    max_k = int(needed.max().item())
+    approximate_order = torch.topk(
+        distances, k=max_k, dim=-1, largest=False, sorted=True,
+    ).values
+    rank = (needed.clamp(min=1, max=max_k) - 1)[:, None, None]
+    cutoff = approximate_order.gather(
+        -1, rank.expand(-1, approx_distances.shape[1], 1)
+    )
+    return (
+        valid[:, None, :]
+        & (valid_count[:, None, None] > 0)
+        & (distances <= cutoff + float(margin))
+    )
+
+
+def proportional_top_counts(valid_count, x: float, reference_count: int):
+    """Per-query ceil(X*m_q), with m_q>=1 and a safe no-reference fallback."""
+    import torch
+
+    x = float(x)
+    if not 0.0 < x <= 1.0:
+        raise ValueError(f"rarity fraction must be in (0,1], got {x}")
+    if reference_count < 1:
+        raise ValueError("reference_count must be positive")
+    return torch.ceil(valid_count.float() * x).long().clamp(
+        min=1, max=reference_count
+    )
+
+
+def proportional_rarity_means(sorted_distances, valid_count, xs, reference_count):
+    """Mean of the smallest ceil(X*m_q) finite per-window distances."""
+    import torch
+
+    safe_distances = torch.where(
+        torch.isfinite(sorted_distances),
+        sorted_distances,
+        torch.zeros_like(sorted_distances),
+    )
+    prefix = torch.cumsum(safe_distances, dim=-1)
+    scores = {}
+    for x in xs:
+        key = f"x{int(round(float(x) * 100)):02d}"
+        counts = proportional_top_counts(valid_count, x, reference_count)
+        indices = (counts - 1).clamp(max=prefix.shape[-1] - 1)
+        sums = prefix.gather(
+            -1, indices[:, None, None].expand(-1, prefix.shape[1], 1)
+        ).squeeze(-1)
+        means = sums / counts[:, None].to(sums.dtype)
+        scores[key] = torch.where(
+            valid_count[:, None] > 0, means, torch.zeros_like(means)
+        )
+    return scores
+
+
 def disjoint_knn_many(tokens, starts, ref_ids, ks, query_batch, ref_batch,
-                      *, allow_tf32=False, device="cuda"):
-    """Compute several k-NN scores from one per-query-patch distance matrix.
+                      *, allow_tf32=False, refine_tf32=False,
+                      xs=(),
+                      tf32_refine_margin=TF32_REFINEMENT_MARGIN,
+                      refine_pair_batch=256,
+                      device="cuda"):
+    """Compute k-NN and proportional-rarity scores from one distance matrix.
 
     For each query block, materialize [query, query_patch, reference] minimum
-    cosine distances, exclude overlapping references, and select all requested
-    order statistics from that same matrix. The much larger patch-pair GEMM is
-    bounded by the configured query/reference blocks.
+    cosine distances, exclude overlapping references, then derive every order
+    statistic and smallest-X%-mean score from that same matrix. The much larger
+    patch-pair GEMM is bounded by the configured query/reference blocks.
     """
     import torch
 
@@ -346,6 +563,14 @@ def disjoint_knn_many(tokens, starts, ref_ids, ks, query_batch, ref_batch,
     ks = tuple(sorted(set(int(k) for k in ks)))
     if not ks or ks[0] < 1:
         raise ValueError("ks must contain positive order statistics")
+    xs = tuple(sorted(set(float(x) for x in xs)))
+    if any(not 0.0 < x <= 1.0 for x in xs):
+        raise ValueError(f"rarity fractions must be in (0,1], got {xs}")
+    x_keys = {
+        x: f"x{int(round(x * 100)):02d}" for x in xs
+    }
+    if len(set(x_keys.values())) != len(x_keys):
+        raise ValueError(f"rarity fractions map to duplicate arm keys: {xs}")
 
     # Normalize in place to keep the resident reference copy within the
     # per-process allocation budget.
@@ -359,8 +584,12 @@ def disjoint_knn_many(tokens, starts, ref_ids, ks, query_batch, ref_batch,
         k: torch.zeros((n, patches), dtype=torch.float32, device=device)
         for k in ks
     }
+    result.update({
+        key: torch.zeros((n, patches), dtype=torch.float32, device=device)
+        for key in x_keys.values()
+    })
     old_tf32 = torch.backends.cuda.matmul.allow_tf32
-    torch.backends.cuda.matmul.allow_tf32 = bool(allow_tf32)
+    torch.backends.cuda.matmul.allow_tf32 = bool(allow_tf32 or refine_tf32)
     try:
         for q0 in range(0, n, query_batch):
             q1 = min(n, q0 + query_batch)
@@ -387,10 +616,39 @@ def disjoint_knn_many(tokens, starts, ref_ids, ks, query_batch, ref_batch,
                 del sim, best
             query_starts = starts_t[q0:q1]
             overlap = (query_starts[:, None] - ref_starts[None, :]).abs() < W
+            if refine_tf32:
+                candidates = tf32_refinement_candidate_mask(
+                    block_distances, overlap, ks, tf32_refine_margin, xs=xs,
+                )
+                q_idx, p_idx, r_idx = torch.where(candidates)
+                if q_idx.numel():
+                    # TF32 only proposes candidates; exact returned distances
+                    # are recomputed with IEEE FP32 before rank selection.
+                    torch.backends.cuda.matmul.allow_tf32 = False
+                    exact_parts = []
+                    with torch.no_grad():
+                        for c0 in range(0, q_idx.numel(), refine_pair_batch):
+                            c1 = min(q_idx.numel(), c0 + refine_pair_batch)
+                            query = q_z[q_idx[c0:c1], p_idx[c0:c1]]
+                            references = ref_z[r_idx[c0:c1]]
+                            exact_sim = torch.bmm(
+                                query.unsqueeze(1), references.transpose(1, 2),
+                            ).squeeze(1)
+                            exact_parts.append(exact_sim.amax(dim=-1))
+                    exact_max = torch.cat(exact_parts)
+                    block_distances[q_idx, p_idx, r_idx] = 0.5 * (1.0 - exact_max)
+                    torch.backends.cuda.matmul.allow_tf32 = True
+                    del candidates, q_idx, p_idx, r_idx, exact_parts, exact_max
             block_distances.masked_fill_(overlap[:, None, :], float("inf"))
             valid_count = (~overlap).sum(dim=1)
+            max_selected = min(max(ks), len(ref_ids))
+            for x in xs:
+                max_selected = max(
+                    max_selected,
+                    min(len(ref_ids), math.ceil(x * len(ref_ids))),
+                )
             order = torch.topk(
-                block_distances, k=min(max(ks), len(ref_ids)), dim=-1,
+                block_distances, k=max_selected, dim=-1,
                 largest=False, sorted=True,
             ).values
             for k in ks:
@@ -401,6 +659,13 @@ def disjoint_knn_many(tokens, starts, ref_ids, ks, query_batch, ref_batch,
                     valid_count[:, None] > 0, selected, torch.zeros_like(selected)
                 )
                 result[k][q0:q1] = selected
+            if xs:
+                rarity_scores = proportional_rarity_means(
+                    order, valid_count, xs, len(ref_ids)
+                )
+                for x, key in x_keys.items():
+                    result[key][q0:q1] = rarity_scores[key]
+                del rarity_scores
             del block_distances, overlap, valid_count, order
             del q_z, q_flat
     finally:
@@ -410,8 +675,11 @@ def disjoint_knn_many(tokens, starts, ref_ids, ks, query_batch, ref_batch,
 
 
 def score_memory_geometry(tokens, masks, starts, refs, query_batch, ref_batch,
-                          *, ks=(3,), allow_tf32=False, device="cuda"):
-    """Compute each scale's distance matrix once, then reuse it for every k."""
+                          *, ks=(3,), allow_tf32=False, refine_tf32=False,
+                          xs=(),
+                          scales=("L", "M", "P"),
+                          readouts=("LMP", "PONLY"), device="cuda"):
+    """Compute each scale's distance matrix once, reusing it for k and X stats."""
     import torch
     import torch.nn.functional as F
     n = len(starts)
@@ -419,38 +687,56 @@ def score_memory_geometry(tokens, masks, starts, refs, query_batch, ref_batch,
     ks = tuple(sorted(set(int(k) for k in ks)))
     if not ks or ks[0] < 1:
         raise ValueError("ks must contain positive order statistics")
+    scales = tuple(scales)
+    readouts = tuple(readouts)
+    if not scales or not set(scales).issubset({"L", "M", "P"}):
+        raise ValueError(f"invalid token scales: {scales}")
+    if not readouts or not set(readouts).issubset({"LMP", "PONLY"}):
+        raise ValueError(f"invalid readouts: {readouts}")
+    if "LMP" in readouts and not {"L", "M", "P"}.issubset(scales):
+        raise ValueError("LMP readout requires L, M, and P scales")
+    if "PONLY" in readouts and "P" not in scales:
+        raise ValueError("PONLY readout requires the P scale")
 
-    per_k_grids = {k: {} for k in ks}
+    xs = tuple(sorted(set(float(x) for x in xs)))
+    x_keys = {x: f"x{int(round(x * 100)):02d}" for x in xs}
+    stats = (*ks, *x_keys.values())
+    per_stat_grids = {stat: {} for stat in stats}
 
-    for name in ("L", "M", "P"):
-        selected_by_k = disjoint_knn_many(
+    for name in scales:
+        selected_by_stat = disjoint_knn_many(
             tokens[name], starts, refs, ks, query_batch, ref_batch,
-            allow_tf32=allow_tf32, device=device,
+            allow_tf32=allow_tf32, refine_tf32=refine_tf32,
+            xs=xs, device=device,
         )
-        for k in ks:
-            selected = selected_by_k[k]
+        for stat in stats:
+            selected = selected_by_stat[stat]
             if name == "L":
                 grid = fixed_harmonic_from_distance(selected, masks[0])
             elif name == "M":
                 grid = fixed_harmonic_from_distance(selected, masks[1])
             else:
                 grid = selected.reshape(n, SIDE, SIDE)
-            per_k_grids[k][name] = grid
-        del selected_by_k
+            per_stat_grids[stat][name] = grid
+        del selected_by_stat
 
     result = {}
-    for k, grids in per_k_grids.items():
-        fused = torch.nan_to_num(
-            (grids["L"] + grids["M"] + grids["P"]) / 3.0,
-            nan=0.0, posinf=0.0, neginf=0.0,
-        )
+    for stat, grids in per_stat_grids.items():
         vecs = {}
-        for name, values in (("LMP", fused), ("PONLY", grids["P"])):
+        values_by_readout = {}
+        if "LMP" in readouts:
+            values_by_readout["LMP"] = torch.nan_to_num(
+                (grids["L"] + grids["M"] + grids["P"]) / 3.0,
+                nan=0.0, posinf=0.0, neginf=0.0,
+            )
+        if "PONLY" in readouts:
+            values_by_readout["PONLY"] = grids["P"]
+        for name, values in values_by_readout.items():
             img = F.interpolate(
                 values.unsqueeze(1), size=(W, W), mode="bilinear"
             ).squeeze(1)
             vecs[name] = view_reduce(img, torch, F).cpu().numpy()
-        result[k] = (grids, vecs)
+        result[stat] = (grids, vecs)
     return result
 
 
@@ -461,6 +747,17 @@ def score_memory_arm(tokens, masks, starts, T, k, refs, batch_size, ref_batch,
         tokens, masks, starts, refs, batch_size, ref_batch,
         ks=(k,), allow_tf32=allow_tf32, device=device,
     )[k]
+
+
+def arm_profile_flags(arm_profile: str) -> tuple[bool, bool]:
+    """Return (prereg_subset, include_proportional_rarity) for a run profile."""
+    supported = {"all", "prereg", "prereg_plus_rarity", "all_plus_rarity"}
+    if arm_profile not in supported:
+        raise ValueError(f"unknown arm profile: {arm_profile}")
+    return (
+        arm_profile in {"prereg", "prereg_plus_rarity"},
+        arm_profile in {"prereg_plus_rarity", "all_plus_rarity"},
+    )
 
 
 def center_positions(tokens: np.ndarray, path: Path, batch_views: int = 16) -> np.memmap:
@@ -631,6 +928,8 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
         m0 = score_m0(mu, toks, masks, Path(sid).name, args.batch_size)
 
         refs_exact = np.arange(n, dtype=np.int64)
+        arm_profile = getattr(args, "arms", "all")
+        prereg_arms, rarity_arms = arm_profile_flags(arm_profile)
         if n <= args.exact_max_windows:
             refs = refs_exact
             policy = "exact_all_refs"
@@ -638,6 +937,8 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
             refs = np.unique(np.linspace(0, n - 1, min(args.sample_refs, n), dtype=np.int64))
             policy = f"uniform_{len(refs)}_refs"
         quantify = (
+            not prereg_arms
+            and
             args.quantify_approx
             and n > args.exact_max_windows
             and n <= args.profile_max_windows
@@ -647,14 +948,20 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
         vit_arms = {}
         auxiliary_scores = {}
         approx_err = None
-        args._active_stage = "OEWK_native_k1_k3"
+        args._active_stage = "OEWK_native_k3" if prereg_arms else "OEWK_native_k1_k3"
         native_results = score_memory_geometry(
             toks, masks, starts, primary_refs, args.query_batch, args.ref_batch,
-            ks=(1, 3), allow_tf32=args.tf32,
+            ks=(3,) if prereg_arms else (1, 3), allow_tf32=args.tf32,
+            refine_tf32=getattr(args, "tf32_refine", False),
+            xs=RARITY_FRACTIONS if rarity_arms else (),
         )
-        for k in (3, 1):
+        for k in ((3,) if prereg_arms else (3, 1)):
             grid, vec = native_results[k]
             vit_arms[f"AP_k{k}_ovl"] = (grid, vec)
+        if rarity_arms:
+            for fraction in RARITY_FRACTIONS:
+                key = f"x{int(round(fraction * 100)):02d}"
+                vit_arms[f"AP_{key}_ovl"] = native_results[key]
         if quantify:
             args._active_stage = "OEWK_exact_reference_quantification"
             exact_native = score_memory_geometry(
@@ -729,16 +1036,25 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
                 pc_tokens[name], scratch / f"PCW_{name}.npy", shrinkage=0.1
             )
         args._active_stage = "OEWK_PCW_k3"
-        grid, vec = score_memory_geometry(
+        pcw_results = score_memory_geometry(
             pcw_tokens, masks, starts, primary_refs, args.query_batch, args.ref_batch,
             ks=(3,), allow_tf32=args.tf32,
-        )[3]
+            refine_tf32=getattr(args, "tf32_refine", False),
+            xs=RARITY_FRACTIONS if rarity_arms else (),
+        )
+        grid, vec = pcw_results[3]
         vit_arms["AP_k3_ovl_PCW"] = (grid, vec)
+        if rarity_arms:
+            for fraction in RARITY_FRACTIONS:
+                key = f"x{int(round(fraction * 100)):02d}"
+                vit_arms[f"AP_{key}_ovl_PCW"] = pcw_results[key]
+        del pcw_results
         del pcw_tokens
 
         whitened = {}
         zca_stats = {}
-        for name in ("L", "M", "P"):
+        whiten_scales = ("P",) if prereg_arms else ("L", "M", "P")
+        for name in whiten_scales:
             args._active_stage = f"fit_ZCA_W_{name}"
             whitened[name], zca_stats[name] = fit_zca(
                 toks[name], scratch / f"W_{name}.npy", shrinkage=0.1
@@ -747,48 +1063,67 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
         grid, vec = score_memory_geometry(
             whitened, masks, starts, primary_refs, args.query_batch, args.ref_batch,
             ks=(3,), allow_tf32=args.tf32,
+            refine_tf32=getattr(args, "tf32_refine", False),
+            scales=whiten_scales,
+            readouts=("PONLY",) if prereg_arms else ("LMP", "PONLY"),
         )[3]
         vit_arms["AP_k3_ovl_W"] = (grid, vec)
         del whitened
 
-        args._active_stage = "OEWK_PC_k1_k3"
-        pc_results = score_memory_geometry(
-            pc_tokens, masks, starts, primary_refs, args.query_batch, args.ref_batch,
-            ks=(1, 3), allow_tf32=args.tf32,
-        )
-        for k in (3, 1):
-            vit_arms[f"AP_k{k}_ovl_PC"] = pc_results[k]
-        del pc_tokens, pc_results
-
-        args._active_stage = "fit_nuisance_covariance"
-        nuisance_cov, nuisance_inv_sqrt, nuisance_global_mean, nuisance_stats = (
-            fit_nuisance_covariance(toks["P"], starts, stride=STEP, device="cuda")
-        )
-        for arm, center in (("AP_k3_ovl_NWP", "position"),
-                            ("AP_k3_ovl_NW", "global")):
-            args._active_stage = f"transform_{arm}"
-            p_tokens = transform_tokens(
-                toks["P"], nuisance_inv_sqrt, scratch / f"{arm}_P.npy",
-                center=center, global_mean=nuisance_global_mean,
-            )
-            arm_tokens = {
-                "P": p_tokens,
-                "L": pool_tokens_from_positions(
-                    p_tokens, masks[0], scratch / f"{arm}_L.npy"
-                ),
-                "M": pool_tokens_from_positions(
-                    p_tokens, masks[1], scratch / f"{arm}_M.npy"
-                ),
-            }
-            args._active_stage = f"OEWK_{arm}"
+        if prereg_arms:
+            args._active_stage = "OEWK_PC_k3_PONLY"
             grid, vec = score_memory_geometry(
-                arm_tokens, masks, starts, primary_refs,
+                {"P": pc_p}, masks, starts, primary_refs,
                 args.query_batch, args.ref_batch, ks=(3,),
                 allow_tf32=args.tf32,
+                refine_tf32=getattr(args, "tf32_refine", False),
+                scales=("P",), readouts=("PONLY",),
             )[3]
-            vit_arms[arm] = (grid, vec)
-            del arm_tokens, p_tokens
-        del nuisance_cov, nuisance_inv_sqrt
+            vit_arms["AP_k3_ovl_PC"] = (grid, vec)
+            del pc_tokens, pc_p
+        else:
+            args._active_stage = "OEWK_PC_k1_k3"
+            pc_results = score_memory_geometry(
+                pc_tokens, masks, starts, primary_refs, args.query_batch, args.ref_batch,
+                ks=(1, 3), allow_tf32=args.tf32,
+                refine_tf32=getattr(args, "tf32_refine", False),
+            )
+            for k in (3, 1):
+                vit_arms[f"AP_k{k}_ovl_PC"] = pc_results[k]
+            del pc_tokens, pc_results, pc_p
+
+        nuisance_stats = None
+        if not prereg_arms:
+            args._active_stage = "fit_nuisance_covariance"
+            nuisance_cov, nuisance_inv_sqrt, nuisance_global_mean, nuisance_stats = (
+                fit_nuisance_covariance(toks["P"], starts, stride=STEP, device="cuda")
+            )
+            for arm, center in (("AP_k3_ovl_NWP", "position"),
+                                ("AP_k3_ovl_NW", "global")):
+                args._active_stage = f"transform_{arm}"
+                p_tokens = transform_tokens(
+                    toks["P"], nuisance_inv_sqrt, scratch / f"{arm}_P.npy",
+                    center=center, global_mean=nuisance_global_mean,
+                )
+                arm_tokens = {
+                    "P": p_tokens,
+                    "L": pool_tokens_from_positions(
+                        p_tokens, masks[0], scratch / f"{arm}_L.npy"
+                    ),
+                    "M": pool_tokens_from_positions(
+                        p_tokens, masks[1], scratch / f"{arm}_M.npy"
+                    ),
+                }
+                args._active_stage = f"OEWK_{arm}"
+                grid, vec = score_memory_geometry(
+                    arm_tokens, masks, starts, primary_refs,
+                    args.query_batch, args.ref_batch, ks=(3,),
+                    allow_tf32=args.tf32,
+                    refine_tf32=getattr(args, "tf32_refine", False),
+                )[3]
+                vit_arms[arm] = (grid, vec)
+                del arm_tokens, p_tokens
+            del nuisance_cov, nuisance_inv_sqrt
         args._active_stage = "finalize_outputs"
         torch.cuda.synchronize()
         gpu_seconds = time.perf_counter() - batch_start
@@ -804,8 +1139,9 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
                 grids[f"{arm}_{part}"] = g.astype(np.float16)
         raw_p = m0["score_views"]["PONLY"]
         p_points = align_upstream(mu, stitch_vectors(raw_p, starts, T), T, n)
-        scores["PONLY"] = p_points
-        view_vectors["PONLY"] = raw_p.astype(np.float16)
+        if not prereg_arms:
+            scores["PONLY"] = p_points
+            view_vectors["PONLY"] = raw_p.astype(np.float16)
         # The P-only readout is identical for ORIG and FIXED: both differ only
         # in the L/M harmonic masks. Save explicit arm/readout keys as well as
         # the historical PONLY alias.
@@ -813,8 +1149,7 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
             scores[f"{arm}_PONLY"] = p_points
             view_vectors[f"{arm}_PONLY"] = raw_p.astype(np.float16)
         for armname, (gg, vv) in vit_arms.items():
-            for readout in ("LMP", "PONLY"):
-                raw = vv[readout]
+            for readout, raw in vv.items():
                 suffix = "" if readout == "LMP" else "_PONLY"
                 scores[f"{armname}{suffix}"] = align_upstream(
                     mu, stitch_vectors(raw, starts, T), T, n
@@ -848,10 +1183,15 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
             "random_token_pair_mean_cosine": random_pair_cosine(toks["P"], diag_seed),
             "random_token_pair_count": 8192,
             "random_token_pair_seed": diag_seed,
-            "nuis_trace_ratio": nuisance_stats["nuis_trace_ratio"],
-            "nuisance_pair_count": nuisance_stats["nuisance_pair_count"],
-            "nuisance_pair_available_count": nuisance_stats["nuisance_pair_available_count"],
         }
+        if nuisance_stats is not None:
+            diagnostics.update({
+                "nuis_trace_ratio": nuisance_stats["nuis_trace_ratio"],
+                "nuisance_pair_count": nuisance_stats["nuisance_pair_count"],
+                "nuisance_pair_available_count": (
+                    nuisance_stats["nuisance_pair_available_count"]
+                ),
+            })
         if not all(np.isfinite(v) for v in diagnostics.values()):
             raise FloatingPointError(f"non-finite layer-12 token diagnostics for {sid}")
         if not (-1e-7 <= diagnostics["pos_var_share"] <= 1.0000001
@@ -862,7 +1202,11 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
             arrays[f"diagnostic_{name}"] = np.asarray(value)
         geometric_arms = {
             "AP_k3_ovl_PC": {
-                "geometry": "per-position centering on P, then pinned upstream mean pooling to L/M",
+                "geometry": (
+                    "per-position centering on P; P-only readout"
+                    if prereg_arms
+                    else "per-position centering on P, then pinned upstream mean pooling to L/M"
+                ),
                 "center_scope": "all windows of the current sequence; per P patch position",
             },
             "AP_k1_ovl_PC": {
@@ -870,7 +1214,10 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
                 "center_scope": "all windows of the current sequence; per P patch position",
             },
             "AP_k3_ovl_W": {
-                "geometry": "global ZCA independently for L/M/P",
+                "geometry": (
+                    "global ZCA on P only for P-only readout"
+                    if prereg_arms else "global ZCA independently for L/M/P"
+                ),
                 "shrinkage_lambda": 0.1,
                 "covariance": "population over all view-position token rows",
             },
@@ -891,6 +1238,29 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
                 "covariance": nuisance_stats,
             },
         }
+        for fraction in RARITY_FRACTIONS:
+            key = f"x{int(round(fraction * 100)):02d}"
+            description = {
+                "geometry": (
+                    "mean of the smallest ceil(X*m_q) finite per-window "
+                    "patch distances after temporal-overlap exclusion"
+                ),
+                "X": fraction,
+                "m_q": "number of allowed reference windows for this query; clamped to at least 1",
+                "distance_matrix_reuse": (
+                    "same query-patch/reference-window distance matrix as "
+                    "other requested k/X statistics for this geometry"
+                ),
+            }
+            geometric_arms[f"AP_{key}_ovl"] = description
+            geometric_arms[f"AP_{key}_ovl_PCW"] = {
+                **description,
+                "token_geometry": "per-position centering then per-scale global ZCA (lambda=0.1)",
+            }
+        geometric_arms = {
+            name: value for name, value in geometric_arms.items()
+            if name in vit_arms
+        }
         render_settings = {
             "window": W, "stride": STEP, "canvas": [W, W], "dpi": 100, "marker": "*",
             "marker_size": args.marker_size, "linewidth": 1, "color": "black", "ylim": [0, 1],
@@ -899,7 +1269,8 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
             "n_views": n, "view_starts": starts.tolist(), "image_sha256": img_hash,
             "memory_policy": policy, "exact_max_windows": args.exact_max_windows,
             "sample_refs": args.sample_refs, "reference_ids": primary_refs.tolist(),
-            "OEWK_k": [1, 3],
+            "OEWK_k": [3] if prereg_arms else [1, 3],
+            "OEWK_X": list(RARITY_FRACTIONS) if rarity_arms else [],
             "overlap_exclusion": "abs(start_i-start_j) >= 240",
             "reference_rule": (
                 "all views when n_views <= 1500; otherwise 1500 unique "
@@ -924,8 +1295,28 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
                 "query_batch": args.query_batch,
                 "reference_batch": args.ref_batch,
             },
-            "scoring_matmul": "fp32",
-            "tf32_enabled_for_scoring_only": bool(args.tf32),
+            "arm_profile": arm_profile,
+            "score_readouts": {
+                name: sorted(readouts) for name, (_grids, readouts) in vit_arms.items()
+            },
+            "scoring_matmul": (
+                "tf32_screen_ieee_fp32_refinement"
+                if getattr(args, "tf32_refine", False)
+                else "tf32" if args.tf32 else "ieee_fp32"
+            ),
+            "tf32_enabled_for_scoring_only": bool(
+                args.tf32 or getattr(args, "tf32_refine", False)
+            ),
+            "tf32_coarse_fp32_refinement": bool(
+                getattr(args, "tf32_refine", False)
+            ),
+            "tf32_refinement_candidate_margin": (
+                TF32_REFINEMENT_MARGIN
+                if getattr(args, "tf32_refine", False) else None
+            ),
+            "memory_fraction": getattr(args, "memory_fraction", NEW_MEMORY_FRACTION),
+            "gpu_runtime_policy": getattr(args, "runtime_policy", {}),
+            "host_available_gib_at_start": getattr(args, "host_available_gib", None),
             "cuda_peak_allocated_bytes": cuda_peak_allocated_bytes,
             "cuda_peak_reserved_bytes": cuda_peak_reserved_bytes,
             "approximation_error": approx_err, "geometry_arms": geometric_arms,
@@ -967,8 +1358,8 @@ def main() -> None:
                     help="drop TSB rows with an exact raw-SHA UCR duplicate; alias their scores after UCR runs")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--batch-size", type=int, default=32)
-    ap.add_argument("--query-batch", type=int, default=32)
-    ap.add_argument("--ref-batch", type=int, default=320)
+    ap.add_argument("--query-batch", type=int, default=48)
+    ap.add_argument("--ref-batch", type=int, default=512)
     ap.add_argument("--min-views", type=int, default=0,
                     help="keep records with at least this many rendered windows")
     ap.add_argument("--max-views", type=int, default=0,
@@ -980,6 +1371,17 @@ def main() -> None:
                     help="for up to five >1500-view series, also score exact refs for VUS-PR comparison")
     ap.add_argument("--tf32", action="store_true",
                     help="enable TF32 only in scoring GEMMs; evaluate parity before production use")
+    ap.add_argument("--tf32-refine", action="store_true",
+                    help="screen references with TF32, then rerank all possible top-k candidates in FP32")
+    ap.add_argument(
+        "--arms",
+        choices=("all", "prereg", "prereg_plus_rarity", "all_plus_rarity"),
+        default="all",
+        help=(
+            "detector arm profile; all_plus_rarity keeps all DEV arms and adds "
+            "the raw/PCW proportional lower-tail arms"
+        ),
+    )
     # E-EXPAND's actual preprocessing entry point overrides the draw_image
     # library default with markersize=0.1; use that value for anchor parity.
     ap.add_argument("--marker-size", type=float, default=0.1)
@@ -998,7 +1400,14 @@ def main() -> None:
     import torch
     if not torch.cuda.is_available():
         raise RuntimeError("Stage 4 anchor requires CUDA")
-    torch.cuda.set_per_process_memory_fraction(0.05)
+    args.runtime_policy = runtime_policy_snapshot()
+    args.host_available_gib = host_available_gib()
+    validate_runtime_start(args.runtime_policy, args.host_available_gib)
+    args.query_batch, args.ref_batch = scoring_blocks_for_policy(
+        args.runtime_policy, args.query_batch, args.ref_batch
+    )
+    args.memory_fraction = float(args.runtime_policy["memory_fraction"])
+    torch.cuda.set_per_process_memory_fraction(args.memory_fraction)
     torch.manual_seed(SEED)
     np.random.seed(SEED % (2**32))
     torch.backends.cudnn.benchmark = False
@@ -1056,13 +1465,12 @@ def main() -> None:
         if args.overwrite or not target.exists():
             total += views_for_length(len(r["x"]))
     already = own_ledger_forwards()
-    if already + total > 800_000:
-        raise RuntimeError(f"planned cumulative forwards {already}+{total} exceed Stage 4 cap 800000")
-    available_gib = host_available_gib()
-    if available_gib < 10:
+    if already + total > S4_BENCH_CUMULATIVE_FORWARD_CAP:
         raise RuntimeError(
-            f"host available memory is {available_gib} GiB (<10 GiB); do not start"
+            f"planned cumulative forwards {already}+{total} exceed "
+            f"S4_BENCH cap {S4_BENCH_CUMULATIVE_FORWARD_CAP}"
         )
+    available_gib = args.host_available_gib
     # GB10 unified memory may report only resident free pages here and omit
     # reclaimable page cache. Record this value for context, but do not use it
     # as a start gate; the authorized gate is `free -g`'s available column.
@@ -1083,7 +1491,11 @@ def main() -> None:
     code_sha = args.code_sha256
     print(json.dumps({"n_series": len(recs), "planned_forward": total,
                       "prior_forward_total": already, "cumulative_forward_total": already + total,
-                       "device": torch.cuda.get_device_name(0), "memory_fraction": 0.05,
+                      "cumulative_forward_cap": S4_BENCH_CUMULATIVE_FORWARD_CAP,
+                      "forward_cap_authorization": S4_BENCH_FORWARD_CAP_AUTHORIZATION,
+                        "device": torch.cuda.get_device_name(0),
+                       "memory_fraction": args.memory_fraction,
+                       "gpu_runtime_policy": args.runtime_policy,
                        "host_available_gib": available_gib,
                        "cuda_free_gib_reference_only": cuda_free_gib_reference,
                        "scoring_blocks": {
@@ -1091,7 +1503,10 @@ def main() -> None:
                            "query_batch": args.query_batch,
                            "reference_batch": args.ref_batch,
                        },
-                       "tf32_enabled_for_scoring_only": bool(args.tf32),
+                        "tf32_enabled_for_scoring_only": bool(
+                            args.tf32 or args.tf32_refine
+                        ),
+                        "tf32_coarse_fp32_refinement": bool(args.tf32_refine),
                        "exact_max_windows": args.exact_max_windows,
                        "sample_refs": args.sample_refs,
                        "upstream_commit": head,
@@ -1143,7 +1558,11 @@ def main() -> None:
     (args.out_dir / f"run_{uuid.uuid4().hex[:12]}.json").write_text(json.dumps({
         "upstream_commit": head, "code_sha256": code_sha,
         "weights_sha256": args.weights_sha256, "package_versions": args.package_versions,
-        "device": torch.cuda.get_device_name(0), "memory_fraction": 0.05,
+        "cumulative_forward_cap": S4_BENCH_CUMULATIVE_FORWARD_CAP,
+        "forward_cap_authorization": S4_BENCH_FORWARD_CAP_AUTHORIZATION,
+        "device": torch.cuda.get_device_name(0), "memory_fraction": args.memory_fraction,
+        "gpu_runtime_policy": args.runtime_policy,
+        "host_available_gib_at_start": args.host_available_gib,
         "results": results,
     }, indent=2, default=str))
 

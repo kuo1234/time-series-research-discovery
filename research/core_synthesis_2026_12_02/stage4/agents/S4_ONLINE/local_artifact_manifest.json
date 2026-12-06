@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-12-06T17:18:49.761954+00:00",
+  "sha256": {
+    "select_samples.py": "0e62cde0537b96f0305d4631a2b69201466af3a5de00b53c222cabe26b2c1132",
+    "online_runner.py": "b8857b9fed4a2be4e74bea5d1a72fda431264cefa84ad3037f35f409b51f2af1",
+    "analyze_toys.py": "78564c4ccde48b48558b1a6ab06b4bdcaa9364c15f7f378b7084039ae879e807",
+    "cpu_smoke_test.py": "bbe0ac88a4eadf91697e00615dce597f141350f55d01f9863528a4d6f7527392",
+    "preregistration.md": "ad8ba7ed86d9feadfe66c2dbf3bcc136ff6be31effd7177ee823b630e14c2611",
+    "sample_manifest.csv": "d770c4fd926e902628b3df03401df965d23bf89e0b2cf0f7f3584e86369ec87d",
+    "toy_sources.csv": "028a9292278388af10f0fd0a86a311f901b48b89992ed8aeb98d30bbc021fe01",
+    "selection_metadata.json": "77959929707a87d5348da65c0d365cbdadac198b60db70f67e09c7cbeb8305e9",
+    "dependencies/s4_vit4ts.py": "53f75a0395edc7dcd9fd79f6cc84af25dee63920be7a4c193ee634f2dafdaec3",
+    "dependencies/s4_nuisance.py": "8488847f4a265b5fa0ca4491156e96693df5b8ef308f544a9d4b6e218b10880d"
+  }
+}

@@ -30,20 +30,26 @@ The remote CUDA runner reads data NPZs, renders upstream 240-point windows at
 stride 60, encodes once, and saves all arms and their diagnostics:
 
 ```bash
-free -g  # do not start if available <10 GB
+free -g  # owner-updated policy: do not start if available <20 GiB
 python s4_vit4ts.py --dataset UCR-Archive-2021 --limit 3 --batch-size 32
 ```
 
 Before a full run, use `--ids ...` to smoke-test and run parity selections.
 `--min-views` / `--max-views` filter manifest records by rendered 240-point,
 stride-60 window count before loading raw series. The current throughput
-defaults are image batch 32, query batch 32, and reference batch 320. Each
+defaults are image batch 32, query batch 48, and reference batch 512. Each
 successful output records these block sizes, scoring TF32 mode, and
 `torch.cuda.max_memory_allocated()`. Scoring matmuls use fp32; optional `--tf32`
 is confined to detector scoring and must pass the per-point/VUS-PR parity
-tolerances before production use. The frozen image encoder is unaffected.
-Each process gates startup on `free -g` Mem: available >=10 GiB and sets
-`torch.cuda.set_per_process_memory_fraction(0.05)` before model allocation;
+tolerances before production use. Experimental `--tf32-refine` uses TF32 only
+to screen references, then recomputes every candidate within a conservative
+distance margin using IEEE FP32 before selecting k; it must still pass point
+parity before production use. The frozen image encoder is unaffected.
+When vLLM is absent, each process requires `free -g` Mem: available >=20 GiB,
+respects a six-total-GPU-process limit and four S4_BENCH-process limit, and sets
+`torch.cuda.set_per_process_memory_fraction(0.08)` before model allocation.
+If vLLM reappears, it automatically reverts to the legacy >=10 GiB,
+0.05-fraction, three-S4-GPU/two-S4_BENCH limits.
 `torch.cuda.mem_get_info()` is logged as a GB10 reference only, not a gate.
 Batch size is capped at 128. It refuses a planned forward
 count above the cumulative 800,000 cap. Rendering uses global full-series
@@ -107,6 +113,10 @@ Remote output: `~/core2612/S4_BENCH/out/vit4ts/`. Remote ledger:
 written to `~/core2612/S4_BENCH/out/ledger_local_pending.jsonl` for sync to
 `stage4/ledger/stage4_ledger.jsonl`.
 
+The S4_BENCH cumulative forward guard is 1,200,000, authorized by the main
+model on 2026-12-06 because the Owner set no encode cap and the former 800,000
+was a main-model quota. The runner records this authorization in run metadata.
+
 ## Frozen confirmation runner
 
 `s4_confirm_run.py` is label-free and has no metrics/evaluator import. Its
@@ -118,14 +128,40 @@ and planned image forwards; it does not initialize the model or write scores.
 MCM rows without a 240-point finite, non-degenerate series are listed as
 excluded using only label-free manifest fields.
 
-Scoring is opt-in via `--execute` and requires both `--freeze-commit` and
-`--freeze-push-confirmed`. It uses the same `score_one` ViT4TS implementation,
-marker size 0.1, all specified LMP/P-only arms, and `s4_baselines` CPU suite.
-MCM has no protocol-defined train prefix, so only the train-prefix AB-join
-baseline is marked not applicable for MCM. The runner writes per-point score
+Scoring is opt-in via `--execute`. `--arms prereg` selects only `ORIG` and
+`FIXED` (LMP/P-only), raw `AP_k3_ovl` and `AP_k3_ovl_PCW` (LMP/P-only), and
+P-only `AP_k3_ovl_W` / `AP_k3_ovl_PC`; it skips k1, NW, and NWP scoring. The
+confirmation run uses IEEE FP32 scoring. In this profile, its CPU baselines are
+MatrixProfile, Sub_PCA, POLY, IForest, multiscale discord, NUM_knn1_m4, DIFF,
+and train-prefix AB-join (not applicable to MCM, which has no protocol-defined
+train prefix). The default `--arms all` remains available for DEV full runs.
+The opt-in exploratory `--arms prereg_plus_rarity` adds
+`AP_x05_ovl`, `AP_x10_ovl`, `AP_x30_ovl` and their `_PCW` variants, each with
+LMP and P-only readouts. For each query the statistic is the mean of the
+smallest `ceil(X * m_q)` allowed per-reference-window distances, where `m_q`
+counts references remaining after temporal-overlap exclusion and is at least 1.
+All X values share the same per-geometry query-patch/reference-window distance
+matrix with k=3 (and k=1 as well when requested); this adds no image forwards.
+`x05` with a selected count of 3 is the mean of the first three distances, not
+the existing `k=3` third order statistic, so those outputs are not generally
+equal.
+For the complete DEV sweep, `s4_vit4ts.py --arms all_plus_rarity` preserves
+the full existing DEV arm set (including k1, NW/NWP, PC/W) and adds the same
+raw/PCW x05/x10/x30 arms. On raw geometry, requested k1, k3, and all X
+statistics share one distance matrix.
+Before freeze/push, `--execute` additionally requires
+the explicit `--owner-authorized-execute` override. It uses the same
+`score_one` ViT4TS implementation, marker size 0.1, and `s4_baselines` CPU suite.
+For split execution, `--defer-cpu-baselines` makes this process score ViT4TS only;
+run `s4_confirm_cpu_worker.py` on the exact remaining ID lists. CPU workers cap
+each BLAS/Numba pool at 1–3 threads, force `CUDA_VISIBLE_DEVICES=""`, skip
+validated existing score artifacts, and refuse to overwrite an invalid artifact.
+Baseline NPZ writes use an atomic replace so an interrupted worker leaves prior
+completed series untouched.
+The runner writes per-point score
 NPZs and a provenance manifest only; it never reads a `sealed/` path and never
-computes evaluation metrics. Do not pass `--execute` until the model has been
-frozen and pushed.
+computes evaluation metrics. Without an owner override, wait until the model
+has been frozen and pushed before passing `--execute`.
 
 ## CPU baselines
 
