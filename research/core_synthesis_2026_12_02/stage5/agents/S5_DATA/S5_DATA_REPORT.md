@@ -1,7 +1,7 @@
 # S5_DATA｜可訓練 TSAD 防洩漏資料方案
 
 日期：2026-12-08  
-範圍：DEV-A 固定來源組五折、前綴標籤摘要、既有與新增外部候選交叉核對、訓練資料使用政策、Stage 1–3 合成資料盤點。未下載任何外部候選訊號或標註，未讀候選標籤檔、未執行偵測器、未訓練、未做影像編碼。  
+範圍：DEV-A 固定來源組五折、前綴摘要、既有與新增外部候選交叉核對、訓練資料政策、Stage 1–3 合成資料盤點及外部確認取得前置評估。此輪未下載任何外部訊號或標註 payload、未讀標籤陣列、未執行偵測器、未訓練、未做影像編碼。**候選檔名／路徑也可能直接洩漏標籤；本輪 NoBOOM 公開檔案清單即出現此風險，已按洩漏事件隔離，詳見第 9 節。**
 判讀標記：【事實】可由專案 manifest／公開一手來源支持；【推論】依防洩漏與統計單位作保守判斷；【假說】後續要取得授權或資料後再驗證。
 
 ## 一頁結論
@@ -13,6 +13,7 @@
 5. 【結論】目前 **0 個外部來源已證立同時符合：來源互斥、未曾暴露其訊號／標註、有可用授權、具足夠獨立來源組及合適標籤契約**。按本任務「優先至少 40 個獨立組」的規劃，CARE 的 turbine 上限為 36；ChronoGraph 的 708 services 共用一個生產平台且只有 17 個標註事件，不能算 708 個獨立確認組；NoBOOM 的獨立 plant/run 數與資料授權尚未核實。無資料達門檻時維持 `CONFIRM_BLOCKED`，不以 DEV-B、合成資料或已曝光資料替代。
 6. 【事實／限制】S4 scout 的 European ST-T 仍是標註型態最貼近的候選，但已被專案做過 metadata scout；它與 UCR 的 `qtdbSel*`、`ltstdbs*` stems 及 TSB-AD-U 的 LTDB family 有待逐記錄 crosswalk。只能稱「有條件候選」，不能宣稱來源互斥或未曾被專案碰過。
 7. 【推論】主要監督訓練只可從 DEV-A 外層訓練折取樣，且應先限制到來源與標籤語義可稽核的組；合成／注入與 `mixed_or_unresolved` 群不得當成主要自然異常監督。DEV-B 只能一次性開發驗證；INCART、MCM 及 Stage 4 既有暴露不能變成新確認或反覆選模資料。
+8. 【治理規則】檔名中的 `_1st_<index>` 可直接揭露第一個異常起點，屬標籤資訊，不是安全的「ID metadata」。所有 label-blind 流程必須在資料抵達分析環境時先以不透明 keyed-hash ID 改名，並移除路徑／目錄／manifest 中的類別線索；不得先把原始檔名交給模型、分析者或日誌。
 
 ## 1. DEV-A 五折 manifest
 
@@ -210,6 +211,60 @@ R1–R6／Stage 1–3 歷史回顧與 S4_DATA provenance 顯示，Yahoo、UCR �
 若未來另立協定且先通過授權／source-graph gate，單通道契約可預先固定為：在官方 schema 可辨認的數值 measurement 欄中，每檔只取儲存順序第 0 個 channel；只按 schema 排除 Label/time metadata 欄，不依標籤、分數、變異或效果選 channel。schema 不明或缺少固定 channel 時整檔排除。此契約只定義一個 univariate estimand，不解決 family overlap、獨立組數不足或授權缺口。
 
 TSB-AD 官方 README 指向逐資料集授權資訊，並說明 Apache 2.0 涵蓋 preprocessing/curation code；不能據此推定整個 TSB-AD-M 訊號資料具有單一授權。此輪沒有完成來源資料 license/DUA 審查。
+
+### 8.6 檔名本身是標籤通道；舊輸出隔離
+
+`_1st_<index>` 編碼第一個異常起點，因此即使沒有開啟 `Label` 欄，**檔名本身已洩漏標籤／事件位置**。同一規則適用於任何在目錄名稱、檔名、表格索引或排序中暴露 normal/anomalous、train/test、fault 類別或事件位置的來源；不得將其視為可供 label-blind 分析者使用的一般識別 metadata。
+
+既有 `dev_a_kfold_manifest_v1.csv`、`dev_a_prefix_summary_v1.csv` 是歷史 label-informed 輸出：其中 488/609 列的 `series_id` 檔名含有 `_1st_` 標記，且 manifest 另有 `prefix_contains_anomaly_label` 布林欄。它們只可保留作既有 DEV-A audit trail，**不得作為 label-blind 模型輸入、確認集 manifest 或新資料治理範本**。本次沒有改寫／刪除這些歷史輸出；後續若要發布不含標籤線索的 DEV-A 交付，應另產生不含 raw series ID 及前綴標籤欄的安全版本。
+
+外部清單本身也可能洩漏：本次查閱 NoBOOM 公開 Kaggle 檔案清單 metadata 時，看到部分路徑以資料分割及 normal/anomalous 狀態命名。**僅取得公開 metadata/listing；沒有下載訊號或標註檔、沒有開啟標籤欄／標註陣列，也沒有把原始路徑寫入本地交付。**由於路徑已將標籤語義暴露給本次審查，NoBOOM 對本次審查者標為 `NO-GO / QUARANTINED`，不再作本輪外部確認候選；不能靠事後改名消除已發生的資訊暴露。
+
+後續凡取得候選訊號，必須先由資料保管流程接收並在 ingress 階段即時以 **HMAC-SHA-256（保管人持有的獨立 secret）**產生 opaque ID；原檔名、上游 ID 對照及任何 labels 留在加密隔離區，secret／對照表不得進入 repo、日誌或分析環境。重新輸出的訊號只以 opaque ID 命名；移除含狀態的父目錄、附檔名註記及資料列順序線索。label steward 只可在 protocol/model/code 與 signal manifest 凍結後提供 sealed labels 或執行評估；公開 analyst manifest 不含標籤、原始檔名或可逆映射。
+
+## 9. 外部確認資料取得前置評估（metadata / 文件 / file-list only）
+
+### 9.1 European ST-T：最優先，但目前僅 CONDITIONAL
+
+公開文件給出的基線是 EDB **90 records／79 subjects**；每 record 為雙訊號、250 Hz、2 小時。PhysioNet 公開 QT Database Table 2 的 European ST-T 部分提供 **33 個逐記錄直接來源關係**；完整 ID 對照列於 `edb_qtdb_record_crosswalk_v1.csv`。QTDB 中相應條目是 EDB recording 的 excerpt，不是新的受試者。
+
+LTSTDB 公開文件稱其中 **10 records** 來自 Pisa 為 EDB 收集的同一批長時訊號；目前文件明確給出的一個逐記錄對照是 EDB `e0113` ↔ LTSTDB `s20021`。TSB-AD-U pinned metadata 中 LTDB family 為 **8 Eva + 1 Tuning**；UCR manifest 可見 `qtdbSel*`、`ltstdbs*` 系列 stem。上述是已確認的 lineage edges／family hits，並非完整逐檔 crosswalk。除已明示的一條 LTSTDB edge 外，其餘 LTSTDB↔EDB、UCR↔QTDB/LTSTDB、TSB-LTDB↔LTSTDB/EDB 的逐記錄關係，以及同一受試者重複紀錄的完整跨庫閉包，仍未解。
+
+因此，EDB 的 79 位是原始總人數，**排除所有已知／可能 lineage 後剩餘的實際獨立受試者數目前無法可靠計算；目前可「核准為 lineage-clean」的人數是 0（代表尚無人被證明乾淨，不代表實際剩餘必為零）**。完整 crosswalk 與 subject graph 未通過前不可下載標註、宣稱新確認或 GO。
+
+資料 schema 已足以在完全不讀 ST/T annotation 下預先固定 univariate contract：每 record 只用 header 中儲存順序第 0 個 ECG channel；時間範圍固定為該 record 全部 2 小時，不依標籤截窗、選 lead 或挑片段。若 protocol 要使用 train/eval 子區間，必須另行預註冊固定 sample-index 邊界，且不能以事件位置或表現調整。PhysioNet 所列 ODC-By 1.0 是 database license，ODC-By 本身明示不必然涵蓋 individual contents／隱私權；取得前仍須做適用範圍與臨床 header/comment 權利審查。
+
+### 9.2 排序候選及 GO／CONDITIONAL／NO-GO
+
+| 排序 | 候選 | 獨立單位／標註契約／授權（metadata） | 判決與理由 |
+|---:|---|---|---|
+| 1 | European ST-T | 90 records／79 subjects；雙通道、250 Hz、2 h；expert ST/T event annotations；PhysioNet ODC-By 1.0。33 QTDB record-level reuse、10 LTSTDB same-collection records、TSB LTDB 9 files 及 UCR stems 尚未完成 lineage closure。 | **CONDITIONAL（最優先繼續 metadata crosswalk）**。目前 0 位 subject 已證明 lineage-clean，不能稱 GO；固定單通道與全 record 時間範圍可先寫入 protocol。 |
+| 2 | NoBOOM v3 | Kaggle metadata 顯示約 8.0 GB、CC BY 4.0；論文描述 BASF industrial process 與多個 pilot/lab processes，但可獨立 plant/run 數及完整 label contract 尚不能由公開 summary 確認。 | **NO-GO / QUARANTINED（本次審查）**。公開檔案路徑本身暴露 normal/anomalous 及 train/test 語義；此外 independent plant/run 數及單通道 schema 未建立。不可由本次已見清單的分析者繼續作 blind confirmation。 |
+| 3 | SHAD（2026） | Repo README 述 215 組、171 維、約 18 h/run、1 min 取樣；83 nominal／132 anomalous；公開 AGPL-3.0-only。類別目錄、CSV label 欄、XML event annotations 均在同一公開資料樹。 | **NO-GO（目前 confirmation estimand）**。215 是同一 Scality RING platform/common topology 的 experiments，不是 215 個已證立的獨立設備來源；獨立 deployment 數未建立。論文已用 TSB-AD detectors/hyperparameters 做過 baseline，系列目錄直接帶類別線索。可供文獻對照，不作新外部確認。 |
+| 4 | CARE to Compare v6 | Zenodo v6：95 files、36 turbines、3 farms；45 anomaly-leading files、50 normal files；CC BY-SA 4.0。Farm A 來源包含 EDP public data。 | **NO-GO（40 組門檻／目標不符）**。獨立 turbine 數上限 36、farm cluster 僅 3，低於至少 40 的規劃；fault-leading/status labels 也不是目前目標 morphology estimand。 |
+| 5 | Continuous distillation mini-plant（2025） | Zenodo：28 experiments、630 h、3 process scenarios、單一 mini-plant；CC BY 4.0；metadata 描述每 experiment 有 anomaly 資訊。 | **NO-GO（本輪 ≥40 組門檻）**。即使樂觀地每 experiment 算獨立組，上限 28；單一 plant，且每 scenario 的 numeric channel schema 尚未檢查。 |
+| 6 | EngineAD（2026） | Borealis v2.2：25 commercial vehicles；CC BY-NC 4.0；公開描述的表示為 300-timestep segments、8 PCA components，expert segment labels。 | **NO-GO（本輪確認）**。vehicle 上限 25；segment 不是獨立 vehicle；PCA component 不是跨資料集可預註冊的實體 measurement channel，且授權排除商業用途。 |
+| 7 | Industrial screw-driving collection（2025） | Zenodo：>34,000 operation traces、6 scenarios、單一 station；833.33 Hz；torque/angle/gradient/time；scenario archive 提供 labels.csv；CC BY 4.0。 | **NO-GO（任務／獨立單位不符）**。operation 數不是獨立 plant/run；來源只有單一站點及 6 scenarios，標籤更接近操作／品質分類，不是長時連續 TSAD confirmation。 |
+
+候選、條件、證據來源及本機交叉核對狀態亦列於 `external_confirmation_readiness_v1.csv`。檔案列 metadata 的「未命中」一律只表示沒有完成的 exact identity match，不構成來源互斥或未曝光證明。
+
+### 9.3 取得流程及當前 gate
+
+本次 **沒有候選達 GO，故沒有啟動下載或標註取得**。下列流程是未來候選通過 lineage、授權、獨立組數與標籤契約 gate 後才可執行的預置 runbook：
+
+1. **先凍結 eligibility／source graph**：以公開 record ID、schema-only headers、受試者／plant/run ID 建立完整連通圖；對 UCR／TSB 等檔名中的 `_1st_<index>` 只在獨立 custodian 環境中解析來源 ID，原字串不得離開該環境。按 subject／plant／run 去重後確認至少 40 個有效獨立組。
+2. **權利及資料範圍 gate**：保存版本、來源 URL、license/DUA、citation、允許轉換／再散布範圍；不把資料庫 license 自動推廣到其中每個 record/content。下載清單只允許 signal payload 及由 custodian whitelist 解析的結構性 header metadata；排除 annotations、label sidecars、含事件語義的 README/config 和探索器快取。
+3. **下載時即改名**：signal 以 stream 寫入 opaque HMAC-SHA-256 ID；原檔名、原始目錄、record ID、上游 crosswalk 存在獨立加密保管區。分析區不保存 raw filenames、`_1st_`、normal/anomalous、train/test、fault type 或標籤型資料夾；日誌只記 opaque ID、byte count 和 signal checksum。
+4. **通道及時間範圍預註冊**：只按 schema 固定 channel selector（例如 ECG header order 第 0 通道），不按標籤、變異、可視化或效果選通道；時間窗以 sample index／固定時間邊界定義，不按事件位置裁切。signal manifest 凍結後不因標籤分布或 model output 改動。
+5. **標註隔離及 manifest freeze**：標註由 label steward 在獨立 vault 接收、驗證並封存；訓練／分析帳號無讀取權限。protocol、模型／程式、opaque signal manifest、source-group assignment、通道與時間窗、checksum 全部簽章凍結後，才由 steward 解封評估或代算一次性結果。任何標籤內容／彙總不得回流至選模。
+
+就 European ST-T 而言，下一步只做 metadata-only lineage closure：完成 90-record 人群群組表、33 QTDB 對照、10 LTSTDB source-record 對照、UCR `qtdbSel*`／`ltstdbs*` stems 及 TSB LTDB 9 檔的 opaque-ID join；在不開 annotation files 的前提下回報刪除重複／血緣群後的受試者數。未完成前不觸發 signal download。
+
+### 9.4 推薦
+
+維持 **`CONFIRM_BLOCKED`**。優先把 European ST-T 的 crosswalk 做完，因它最貼近 morphology/event estimand 且 public metadata 支持固定雙通道中一個 channel 的 blind estimand；但目前沒有任何獨立受試者可核准，不能承諾這個來源單獨達到 40 組。NoBOOM 不由本次審查者續用；CARE、continuous distillation、EngineAD、screw-driving 皆低於獨立組數門檻或 estimand 不符，SHAD 的 experiment 數不等於獨立來源數。若 EDB lineage closure 後仍不足，應找一個**新的、未由本次審查者接觸帶標籤檔名的來源**交給獨立 custodian 做 metadata gate；不能以 file count 補 n。
+
+本輪網路請求只取公開 dataset/documentation/license metadata，未在請求中附帶任何使用者個人資訊；未下載任何訊號或標註 payload。
 
 ### 8.5 判決與新增交付
 
