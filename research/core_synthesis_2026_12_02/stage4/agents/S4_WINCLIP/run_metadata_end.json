@@ -1,0 +1,32 @@
+{
+  "end_utc": "2026-12-07T14:05:14Z",
+  "image_forward_total": 12118,
+  "output_sha256": {
+    "pilot_bootstrap.json": "e4cd24f8f242b8c1346f1a6b2d4871f1b516b8c2082debb722e41dd524864100",
+    "pilot_per_series.csv": "d527f697c7f95db835bbf42ff347e6f2d30dd6e0ff5586a81095a2d7ec205864",
+    "run_metadata_start.json": "31f136c388babae76421b60e720cbae067fd91c010e2ab230ab36a0448abe79f",
+    "toy_mechanism.json": "edd842bcc72cf83d5c012d93f3d4a1423d6d1a1b53f69423e5c61b4c7b268815",
+    "toy_summary.csv": "4758d9f333f5e7ee5977f05c959dc36ded83ff393fbdf5b1244b2de2e9e5b617"
+  },
+  "toy_mechanism": {
+    "mechanism_expectation_met": false,
+    "n_sources": 3,
+    "n_sources_at_least_0.8_ratio": 3,
+    "per_source": {
+      "172_MITDB_id_3_Medical_tr_27274_1st_27374": {
+        "repeat5_event_above_background": false,
+        "repeat5_to_single_winclip_event_mean_ratio": 0.9836602182310212
+      },
+      "237_SVDB_id_1_Medical_tr_11587_1st_11687": {
+        "repeat5_event_above_background": false,
+        "repeat5_to_single_winclip_event_mean_ratio": 1.02772226189847
+      },
+      "253_SVDB_id_17_Medical_tr_17803_1st_17903": {
+        "repeat5_event_above_background": false,
+        "repeat5_to_single_winclip_event_mean_ratio": 0.9689588795862821
+      }
+    }
+  },
+  "vision_seconds": 5926.9461,
+  "wall_seconds": 8428.9338
+}
