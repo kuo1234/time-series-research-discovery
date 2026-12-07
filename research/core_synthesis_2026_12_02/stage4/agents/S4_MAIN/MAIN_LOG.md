@@ -282,3 +282,11 @@
 6. **A2-06 主要判決隔離**：先計算並原子寫入 `decision.json`（只含 PCW 路由、DEV-B、VUS-PR 的主要判決與 Level A／B），之後才算 RAW 路由、AUC-PR、分層表與診斷，寫入 `secondary.json`／`results.csv`，錯誤以 traceback 記錄、不影響 decision.json；JSON 一律 allow_nan=False（不可計算者為 null）；輸出目錄以結果檔指紋命名（run_<sha12>），舊輸出不會被誤認。
 7. **A2-07 遠端輸出證據（不揭露數值）**：523 個結果檔、0 損毀、0 殘留暫存檔、523 個 NPZ；code_sha 全部 `e3b4c158dd2ef6d5`；device 全為 cuda；分片 N=2（278＋245）。正式執行加上 --logs 與 --official：每條序列必須恰好出現在一個分片 log，且分片等於 sha256(name) 前 32 bits mod 2。
 8. **A2-08**：本修正案、評估器與測試先 commit，再在遠端以 --official 執行一次；結果原樣回報。
+
+## E21-A2 正式結果（OFFICIAL，結果檔指紋 1fba61013a32；完整性檢查全部通過，含分片 log 分配）
+- **層級 A：NEGATIVE_DEGENERATE_TAU；層級 B：NOT_ELIGIBLE。** DEV-A 上 PCW 路由的目標曲線單調：ALWAYS_X30 .7532 最高，q5 .7492 起隨 τ 增大一路下降到 q95 .6912，ALWAYS_K3 .6806 → 依凍結規則選固定政策 PCW-x30，路由 = PCW-x30，主要對比恆為 0（DEV-B 169 組）。
+- RR 的辨識力（診斷，PCW，operationally valid）：預測「PCW-x30 > PCW-k3」的 AUROC DEV-A .463（n=285）、DEV-B .590（n=228）；組級 Spearman DEV-A −.130、DEV-B .001。RRk／RRsym／RR_pct 同樣在 .45–.58 之間 → **RR 在真實序列上沒有可用的路由訊號**，toy 上的方向（n=3）沒有推廣。
+- 覆蓋：valid 98.6%（DEV-A）／97.4%（DEV-B），各 1 條 too_few_ok_windows；DEV-B constrained oracle 缺口只有 .0149、理論 oracle 缺口 .0156（低於 δ_min 的根據 .048——這份以多事件為主的清單上，PCW-x30 幾乎處處不輸 PCW-k3）。
+- 描述（非判決）：DEV-B PCW-x30 − PCW-k3 +.076 [.050,.104]；− RAW-k3 +.018 [−.004,.040]；− RAW-x30 −.003 [−.026,.020]。次要 RAW 路由（τ=q80，非退化）DEV-B − RAW-x30 +.005 [−.003,.014]，同樣沒有可用增量（次要，不得替代主要）。
+- E20 parity（診斷）：289 條四臂最大差 ≤ 9.5e−5。
+- 判讀：E15／E20 的「近鄰統計 × 型態」交互作用是真實的開發資料現象，但本輪的 label-free RR 無法在序列層級預測哪個統計量較好；在多事件占多數的清單上，固定 PCW-x30 已拿到幾乎全部可回收的增益。
