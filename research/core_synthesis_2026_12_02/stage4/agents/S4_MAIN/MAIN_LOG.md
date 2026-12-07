@@ -264,3 +264,4 @@
 - 派出 S4_TRANS：把分數從「罕見度」換成「可預測性」——凍結 token 空間的類比預測（找與前文相似的歷史片段，量當前視窗離其後繼多遠）；先查 Series2Graph／DAMP／contextual AD 先例；toy 對照＋DEV-A 預登記。
 - 派出 S4_BLINDX（盲測）：不讀主報告與日誌，只給問題設定與負結果清單，提出 3 個非罕見度框架的假說並做 ≤40 條 pilot。
 - 追加 4 個探索代理（共用規則 `agents/EXPLORE_BRIEF.md`）：S4_GRAPH（與主體的圖連通性，取代局部罕見度）、S4_POP（同家族其他來源組的 `_tr_` 前綴作族群參照，取代序列自參照）、S4_WINCLIP（同一 CLIP 的文字塔做 WinCLIP 式語意判讀）、S4_INTERNAL（ViT 內部跨層軌跡／attention／高範數 token 等單窗訊號）。後兩者各 ≤25,000 forwards。全部只用 DEV-A、先 ≤40 條 pilot。
+- S4_GRAPH（與主體圖連通性，PPR）：PILOT_NO_SIGNAL_STOP。40 條 pilot（MULTI/UCR/NONUCR 27/10/3）主要對比 MULTI RAW-PPR − RAW-x30 −.384 [−.494,−.269]（3/24）；全體 − RAW-k3 −.236 [−.349,−.116]。toy repeat5 只有 2/3 來源不崩潰（另一個 .053）。0 forwards。依預登記停止。

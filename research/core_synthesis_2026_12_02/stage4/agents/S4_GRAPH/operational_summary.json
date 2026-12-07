@@ -1,0 +1,87 @@
+{
+  "status": "PILOT_NO_SIGNAL_STOP",
+  "n_forward": 0,
+  "gpu_seconds": 0.0,
+  "device": "cpu",
+  "pilot_rows": 40,
+  "pilot_statuses": {
+    "ok": 40
+  },
+  "pilot_strata_groups": {
+    "MULTI": 27,
+    "NONUCR": 3,
+    "UCR": 10
+  },
+  "pilot_elapsed_sec_sum": 855.6390000000001,
+  "toy_rows": 9,
+  "toy_statuses": {
+    "ok": 9
+  },
+  "pilot_sample_sha256": "c966c17842fbefae023cca7e5928f41e0842218cf5da61a62ebe89918cd18efb",
+  "pilot_sample_reproduced_sha256": "c966c17842fbefae023cca7e5928f41e0842218cf5da61a62ebe89918cd18efb",
+  "source_e20_list_sha256": "7089885e41384d712b02d80facc3b2cee09428646aecab6f57a38a2eb2c0f029",
+  "graph_code_sha256": "c192ac3dd170dfc98426ce584f4a392b1f8847e7193d18900ded87f362233057",
+  "preregistration_sha256": "4276261fe196e2b1de1fb0a230bda1d0132b3587b0b32b03148f67b2bc9ae3a3",
+  "versions": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "sklearn": "1.7.2",
+    "torch": "2.13.0+cu130"
+  },
+  "pilot_run_metadata": {
+    "agent": "S4_GRAPH",
+    "mode": "pilot",
+    "started_utc": "2026-12-07T11:36:36Z",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "torch": "2.13.0+cu130",
+    "device": "cpu",
+    "n_forward": 0,
+    "gpu_seconds": 0.0,
+    "code_sha256": "c192ac3dd170dfc98426ce584f4a392b1f8847e7193d18900ded87f362233057",
+    "k_graph": 10,
+    "ppr_restart": 0.15,
+    "metric_workers": 2,
+    "coarse_grid": 5,
+    "pool_factor": 3,
+    "top_patch_fraction": 0.12,
+    "finished_utc": "2026-12-07T11:50:57Z"
+  },
+  "toy_run_metadata": {
+    "agent": "S4_GRAPH",
+    "mode": "toy",
+    "started_utc": "2026-12-07T11:34:15Z",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "torch": "2.13.0+cu130",
+    "device": "cpu",
+    "n_forward": 0,
+    "gpu_seconds": 0.0,
+    "code_sha256": "c192ac3dd170dfc98426ce584f4a392b1f8847e7193d18900ded87f362233057",
+    "k_graph": 10,
+    "ppr_restart": 0.15,
+    "metric_workers": 2,
+    "coarse_grid": 5,
+    "pool_factor": 3,
+    "top_patch_fraction": 0.12,
+    "finished_utc": "2026-12-07T11:35:57Z"
+  },
+  "secondary_analysis": {
+    "status": "secondary_only_no_change_to_preregistered_decision",
+    "bootstrap_seed": 202712070402,
+    "n_bootstrap": 10000,
+    "valid_joined": 40,
+    "sampled_rows": 40,
+    "baseline_group_mismatch_or_missing": 0
+  },
+  "secondary_outputs": [
+    "analysis/pilot_auc_contrasts.csv",
+    "analysis/pilot_top1_summary.csv"
+  ]
+}
