@@ -197,9 +197,14 @@ def load_series_file(data_dir: Path, row) -> tuple[dict, dict]:
     if not path.exists():
         path = data_dir / (hashlib.sha256(row.id.encode()).hexdigest()[:24]) / "series.npz"
     with np.load(path, allow_pickle=False) as z:
-        rec = {k: z[k] for k in z.files}
-    meta = json.loads(str(rec["meta_json"].item()))
-    return rec, meta
+        required = {"x", "sha256"}
+        missing = required.difference(z.files)
+        if missing:
+            raise ValueError(f"{path}: missing label-free fields {sorted(missing)}")
+        # Baselines need only raw numeric values and their input hash. Do not
+        # access labels, event metadata, or the source metadata JSON.
+        rec = {key: z[key] for key in required}
+    return rec, {}
 
 
 def run_one_array(
@@ -311,11 +316,13 @@ def run_one_array(
 
 
 def run_one(row, data_dir: Path, out_dir: Path, selected: list[str],
-            *, include_auxiliary: bool = True) -> dict:
+            *, include_auxiliary: bool = True,
+            auxiliary_methods: list[str] | None = None) -> dict:
     rec, _source_meta = load_series_file(data_dir, row)
     return run_one_array(
         row, rec["x"], str(rec["sha256"].item()), out_dir, selected,
         include_auxiliary=include_auxiliary,
+        auxiliary_methods=auxiliary_methods,
     )
 
 
@@ -333,6 +340,12 @@ def main() -> None:
                                                        "IForest", "KShapeAD", "Sub_KNN"])
     ap.add_argument("--methods-only", action="store_true",
                     help="run only the explicitly selected TSB-AD methods; skip auxiliary profiles")
+    ap.add_argument(
+        "--auxiliary-methods", nargs="*",
+        choices=("discord_multiscale", "train_AB_join", "NUM_knn1_m4", "lvl", "DIFF"),
+        default=None,
+        help="select auxiliary profiles when they are enabled (default: all existing auxiliaries)",
+    )
     args = ap.parse_args()
     global args_code_sha256, args_package_versions
     args_code_sha256 = file_sha256(Path(__file__).resolve())
@@ -354,7 +367,8 @@ def main() -> None:
     for i, row in enumerate(manifest.itertuples(index=False), start=1):
         tic = time.perf_counter()
         result = run_one(row, args.data_dir, args.out_dir, args.methods,
-                         include_auxiliary=not args.methods_only)
+                         include_auxiliary=not args.methods_only,
+                         auxiliary_methods=args.auxiliary_methods)
         result["cpu_seconds"] = time.perf_counter() - tic
         rows.append(result)
         print(json.dumps({"completed": i, "total": len(manifest), **result}, default=str), flush=True)

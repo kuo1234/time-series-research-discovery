@@ -187,3 +187,12 @@
 ## S4_BLINDV（盲測，完成）
 - DEV-A 33 組（UCR 17、TSB-AD-U 16），官方 VUS-PR：RP row/col .468｜OEWK-LMP .461｜RGB level/slope/curvature .424｜MP .292。RP − OEWK-LMP +.007 [−.061,+.073]；UCR top-1 RP 12/17 vs OEWK-LMP 8/17，+.235 [.059,.471]。
 - → 盲測代理獨立找到「把周期／狀態關係變成密集影像紋理」的 recurrence plot 表示，在 UCR 單事件定位上有訊號；列為後續方向（可與 PCW 結合）。
+
+## S4_SELECT（完成，負結果）
+- 每序列合成注入（6 種，值域內）→ 注入區間 AUC-PR 為代理，從 raw／PCW × k3／x30 選一。DEV-A 153 條／93 組（= E18 清單）：選擇器 .665 vs 最佳固定 PCW-x30 .716，−.051 [−.082,−.023]；逐序列 oracle .763。UCR、非 UCR 都輸各自最佳固定臂；多事件 −.036 [−.078,+.000]。12,285 forwards（本機 MPS）。
+- → 適應性有空間（oracle − 最佳固定 ≈ .047），但合成注入代理選不準；這也是「合成資料引導方向」的另一個例子。
+
+## E19（探索，DEV-A E18 清單 153 條／93 組）：recurrence plot × PCW × 近鄰統計
+- 動機：S4_BLINDV 盲測代理獨立提出 soft recurrence plot（R_ij = 1 − exp(−|z_i − z_j|/.10)），UCR top-1 有訊號但 VUS-PR 未確立；PCW 的增益假說是「細微周期形態差異落在低變異方向」。RP 把周期／狀態關係轉成密集紋理，兩者可能互補。
+- 設計：Own(x) 同折線圖；240 點視窗、stride 60；uint8 灰階 RP；同凍結 CLIP layer-12 token；同 OEWK 每參考視窗距離（R ≤ 400、排除時間重疊）；readout 依 BLINDV 為 patch grid 的列／行平均。臂：RP_RAW_k3／x30、RP_PCW_k3／x30；折線圖對照取 e18_split_all.csv 同清單。
+- 判準（事前寫下）：主要看 RP_PCW_k3 − LP_PCW_k3 與 RP_PCW_x30 − LP_PCW_x30 的組級 CI；分層 UCR／非 UCR／多事件；另報逐序列 max 的互補 oracle（不是可部署方法）。這份清單已曝光且用於選 X，結果只作探索。

@@ -91,6 +91,7 @@ def test_all_plus_rarity_keeps_full_arms_and_enables_rarity() -> None:
     assert s4.arm_profile_flags("all") == (False, False)
     assert s4.arm_profile_flags("prereg_plus_rarity") == (True, True)
     assert s4.arm_profile_flags("all_plus_rarity") == (False, True)
+    assert s4.arm_profile_flags("dev_core") == (False, False)
     try:
         s4.arm_profile_flags("unsupported")
     except ValueError as exc:
@@ -143,6 +144,18 @@ def test_score_m0_returns_p_only_without_empty_concatenate() -> None:
     for scores in result["score_views"].values():
         assert scores.shape == (3, 240)
         assert np.isfinite(scores).all()
+    fixed = s4.score_m0(
+        FakeModelUtils(), tokens, (lmask, mmask), "S4:TOY:score-m0",
+        batch_size=2, device="cpu", fixed_only=True,
+    )
+    assert set(fixed["score_views"]) == {"FIXED", "PONLY"}
+    assert set(fixed["grid"]) == {"FIXED"}
+    np.testing.assert_array_equal(
+        fixed["score_views"]["FIXED"], result["score_views"]["FIXED"]
+    )
+    np.testing.assert_array_equal(
+        fixed["score_views"]["PONLY"], result["score_views"]["PONLY"]
+    )
 
 
 def _naive_knn(tokens, starts, refs, ks):
@@ -292,11 +305,21 @@ def test_proportional_rarity_supports_lmp_and_p_only_readouts() -> None:
         query_batch=3, ref_batch=4, ks=(3,),
         xs=(0.05, 0.10, 0.30), device="cpu",
     )
+    chunked = s4.score_memory_geometry(
+        tokens, masks=(lmask, mmask), starts=starts, refs=refs,
+        query_batch=3, ref_batch=4, ks=(3,),
+        xs=(0.05, 0.10, 0.30), device="cpu", interpolation_batch=2,
+    )
     assert set(results) == {3, "x05", "x10", "x30"}
     for statistic, (grids, readouts) in results.items():
         assert set(grids) == {"L", "M", "P"}
         assert set(readouts) == {"LMP", "PONLY"}
         assert all(np.isfinite(value).all() for value in readouts.values())
+        chunked_grids, chunked_readouts = chunked[statistic]
+        for scale in grids:
+            torch.testing.assert_close(grids[scale], chunked_grids[scale], rtol=0, atol=0)
+        for readout in readouts:
+            np.testing.assert_array_equal(readouts[readout], chunked_readouts[readout])
 
 
 def test_tf32_refinement_candidates_cover_exact_topk_with_bounded_error() -> None:

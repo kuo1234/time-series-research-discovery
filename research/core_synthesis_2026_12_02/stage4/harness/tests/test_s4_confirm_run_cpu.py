@@ -58,6 +58,24 @@ def test_mcm_timestamp_value_export_is_verified_and_label_free() -> None:
         assert actual == expected
 
 
+def test_baseline_loader_reads_only_numeric_values_and_raw_hash() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        series_id = "DEV::label-free-baseline-loader"
+        path = root / (hashlib.sha256(series_id.encode()).hexdigest()[:24] + ".npz")
+        np.savez(
+            path,
+            x=np.arange(240, dtype=np.float64),
+            sha256=np.asarray("raw-sha"),
+            label=np.asarray([{"forbidden": True}], dtype=object),
+            meta_json=np.asarray(json.dumps({"event_start": 10})),
+        )
+        rec, metadata = baselines.load_series_file(root, SimpleNamespace(id=series_id))
+        assert set(rec) == {"x", "sha256"}
+        assert rec["sha256"].item() == "raw-sha"
+        assert metadata == {}
+
+
 def test_sealed_path_is_rejected_without_reading_it() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)

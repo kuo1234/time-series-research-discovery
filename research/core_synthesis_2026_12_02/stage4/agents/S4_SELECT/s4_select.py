@@ -412,7 +412,7 @@ def run_selection(lst: pd.DataFrame) -> pd.DataFrame:
                 "PCW_k3_AUPRC": _auc_pr(pcw_k3, start, length),
                 "PCW_x30_AUPRC": _auc_pr(pcw_x30, start, length),
             }
-            # `del` above is intentionally after the score arrays are used.
+            # Keep score arrays until all four proxy AUPRCs have been computed.
             score_seconds = time.perf_counter() - t0
             log_compute(
                 f"S4_SELECT label-free scoring {kind}: {name} rep{rep}",
@@ -822,7 +822,7 @@ def write_report(lst: pd.DataFrame, proxy: pd.DataFrame, analysis: dict) -> None
         "",
         "## 結果",
         "",
-        "下表為 group 等權平均 VUS-PR 與 95% paired cluster-bootstrap CI。固定設定、選擇器、oracle 均逐序列同資料比較。",
+        "下表為 group 等權平均 VUS-PR 與 10,000 次 paired cluster-bootstrap percentile 95% CI。固定設定、選擇器、oracle 均逐序列同資料比較。",
         "",
         "| 分層 | 序列 | group | RAW_k3 | RAW_x30 | PCW_k3 | PCW_x30 | 選擇結果 | Oracle | 選擇器 vs 該層最佳固定（差值，95% CI） |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -886,12 +886,14 @@ def write_report(lst: pd.DataFrame, proxy: pd.DataFrame, analysis: dict) -> None
             "",
             "## 方法與可重現性",
             "",
-            "- 六種依序注入：單點尖峰、水準偏移、60 點雜訊爆發、1.3 倍時間伸縮、振幅 ×0.5、平坦段。位置由每序列固定 seed 隨機抽取，起點至少距首尾各 240 點；週期用 `lab.period_acf`，估不到時週期型注入採 120 點、水準偏移採 60 點。",
+            "- 六種依序注入：單點尖峰、水準偏移、60 點雜訊爆發、1.3 倍時間伸縮、振幅 ×0.5、平坦段。位置由每序列固定 seed 隨機抽取，起點至少距首尾各 240 點；週期用 `lab.period_acf`（前 20,000 點、首個 ACF 零交叉後最多搜尋 5,000 lag），估不到時週期型注入採 120 點、水準偏移採 60 點。若周期長於可用內段則裁到 `T−480`。",
+            "- 固定幅度：robust 尺度為 Own 序列的 `1.4826×MAD`（退化時依序用 IQR/1.349、標準差）；尖峰幅度 4×尺度，往可用 headroom 較大的一側；水準偏移幅度 3×尺度、往總 headroom 較大的一側；雜訊爆發為標準差 3×尺度的高斯噪聲。時間伸縮先插值到 1.3 倍再置中裁回；縮放以片段中位數為中心乘 0.5；平坦段設為片段中位數。所有值限制在 `[0,1]`。",
             "- 為保持 Own 對所有版本不變，注入發生在原序列 Own 正規化後的 `[0,1]` 域，所有值裁限於原 min/max；只有像素影像不同的視窗才重新 encode，其他 layer-12 token 沿用原 token。這是本 pilot 的實作約定，不應誤稱為對「原始 raw 序列」重做 detrend 後完全等價。",
             "- PCW 每個合成版本都重新以全序列 token 擬合 per-position centering + ZCA（lambda=0.1），再計算 OEWK；k3 為第三小可用參考視窗距離，x30 為最小 30% 距離的平均。參考窗上限 400、重疊排除、點分數 readout 與 `S4_MAIN/lab.py` 相同。",
             "- Proxy 正例只有注入區間，其餘點（包含未知真實異常）均為負例；每份注入 AUC-PR 取六份平均後選設定。",
             "- TSB-AD VUS-PR 使用 `lab.vus_pr`，固定設定與 oracle 均由未注入原序列計算；group 為 `e18_list.csv` 的 `group_id`，bootstrap 在各 strata 中以 group 為 paired resampling unit。",
-            "- 論文查證：Goswami et al., *Unsupervised Model Selection for Time-series Anomaly Detection*, ICLR 2023，arXiv:2210.01078v3，§3 與 Appendix A.5。論文隨機注入 9 類異常，將注入範圍作 pseudo-positive、其他點作 pseudo-negative，並比較多種 surrogate；其結果指出沒有單一最佳 surrogate，合成注入指標整體表現較強，但真實異常型態不同及原有異常被當 pseudo-negative 是已知限制。其模型選擇在 dataset 層級，並採多指標 robust rank aggregation；本 pilot 是單序列選擇、四設定單一代理量，不能視為重現其完整方法。",
+            "- 論文查證：Goswami et al., *Unsupervised Model Selection for Time-series Anomaly Detection*, ICLR 2023，arXiv:2210.01078v3，§3、§5.3–5.4、Appendix A.5。論文對多份序列副本一次注入 9 類之一；依 ACF 找週期，除尖峰外在週期起點注入，長度於 `[1,max_length]` 均勻抽樣；注入區間作 pseudo-positive、其他點作 pseudo-negative，以 pseudo-label 的 adjusted best F1 衡量各候選模型。作者報告沒有單一 surrogate 能跨資料集穩定最佳，而合成注入這一類整體優於預測誤差與中心性；MIM/robust Borda 與部分標註 selection 大致相當。論文也明示真實異常型態可能與注入不符、既有異常會被當負例。",
+            "- 與該論文不同，本 pilot 固定六種注入類型各一份、在序列內部隨機放置（非週期起點）、固定 robust-scale 幅度/週期或 60 點長度，proxy 用 AUC-PR，直接逐序列 argmax，不做跨 proxy 的 rank aggregation。論文 §5.3 的五種注入代理（scale/noise/cutoff/contextual/speedup）是在先前用標籤做的初步比較後選出；因此本 pilot 僅受其 synthetic-injection surrogate 啟發，不是其 label-free 結果的重現。",
             "- 本結果只屬已曝光 DEV-A 的探索；沒有使用、解封或推論新的確認資料。",
             "",
             "### E18 parity 與解讀",
@@ -920,6 +922,7 @@ def write_report(lst: pd.DataFrame, proxy: pd.DataFrame, analysis: dict) -> None
             f"- `e18_list.csv` SHA-256：`{sha_file(LIST)}`",
             f"- `e18_split_all.csv` SHA-256：`{sha_file(E18_BASELINE)}`",
             f"- `s4_select.py` SHA-256：`{sha_file(Path(__file__))}`",
+            f"- 實際計分/選擇程式 SHA-256（帳本記錄）：`{', '.join(_ledger_code_hashes())}`；其後僅補充文獻做法與固定參數說明，沒有更動計分或選擇邏輯。",
             f"- CLIP 權重 SHA-256：`{sha_file(lab.WEIGHTS)}`",
             f"- Python `{platform.python_version()}`；torch `{_version('torch')}`；numpy `{np.__version__}`；scipy `{_version('scipy')}`；pandas `{pd.__version__}`；scikit-learn `{_version('scikit-learn')}`；open_clip `{_version('open_clip_torch')}`；裝置 `{'MPS' if _mps_available() else 'CPU'}`。",
             "- Goswami et al. (2023), https://arxiv.org/abs/2210.01078 ; ICLR poster: https://iclr.cc/virtual/2023/poster/11903",
@@ -962,6 +965,7 @@ def write_report(lst: pd.DataFrame, proxy: pd.DataFrame, analysis: dict) -> None
             "s4_select_baseline_evaluation.csv": sha_file(BASELINE_CSV),
         },
         "code_sha256": sha_file(Path(__file__)),
+        "compute_code_sha256_from_ledger": _ledger_code_hashes(),
         "versions": {
             "python": platform.python_version(),
             "torch": _version("torch"),
@@ -992,6 +996,18 @@ def _ledger_forward_total() -> int:
         if line.strip():
             total += int(json.loads(line)["n_forward"])
     return total
+
+
+def _ledger_code_hashes() -> list[str]:
+    if not LEDGER.exists():
+        return []
+    return sorted(
+        {
+            str(json.loads(line)["code_sha256"])
+            for line in LEDGER.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        }
+    )
 
 
 def main() -> None:

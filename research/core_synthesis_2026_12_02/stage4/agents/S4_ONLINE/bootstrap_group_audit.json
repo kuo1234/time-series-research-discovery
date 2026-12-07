@@ -1,0 +1,18 @@
+{
+  "real_series": 79,
+  "groups_by_cohort": {
+    "multi_event": 59,
+    "single_event_ucr": 13
+  },
+  "global_source_groups": 71,
+  "groups_in_multiple_cohorts": {
+    "G520d60c9514c": [
+      "multi_event",
+      "single_event_ucr"
+    ]
+  },
+  "bootstrap_seed": 202712070102,
+  "bootstrap_reps": 10000,
+  "output": "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage4/agents/S4_ONLINE/paired_group_bootstrap_corrected.csv",
+  "group_mean_summary": "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage4/agents/S4_ONLINE/group_mean_metrics_corrected.csv"
+}

@@ -1,0 +1,62 @@
+{
+  "agent": "S4_ONLINE",
+  "started_utc": "2026-12-06T17:08:16Z",
+  "sample_sha256": "d770c4fd926e902628b3df03401df965d23bf89e0b2cf0f7f3584e86369ec87d",
+  "toy_source_sha256": "028a9292278388af10f0fd0a86a311f901b48b89992ed8aeb98d30bbc021fe01",
+  "code_sha256": "b8857b9fed4a2be4e74bea5d1a72fda431264cefa84ad3037f35f409b51f2af1",
+  "upstream_commit": "0be0fc5",
+  "weights_sha256": "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba",
+  "helper_dependency_sha256": {
+    "s4_vit4ts.py": "53f75a0395edc7dcd9fd79f6cc84af25dee63920be7a4c193ee634f2dafdaec3",
+    "s4_nuisance.py": "8488847f4a265b5fa0ca4491156e96693df5b8ef308f544a9d4b6e218b10880d"
+  },
+  "package_versions": {
+    "torch": "2.13.0",
+    "open_clip_torch": "3.2.0",
+    "numpy": "1.26.4",
+    "scipy": "1.16.3",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.7",
+    "Pillow": "12.0.0",
+    "python": "3.12.3"
+  },
+  "runtime": {
+    "available_gib_at_start": 72,
+    "gpu_processes_before_start": 5,
+    "s4_bench_gpu_processes_before_start": 4,
+    "vllm_present": false,
+    "memory_fraction": 0.08,
+    "device_name": "NVIDIA GB10"
+  },
+  "planned_forwards": 27874,
+  "forward_cap": 150000,
+  "method_order": [
+    "OFF_X_k3",
+    "OFF_PCW_k3",
+    "OFF_PCW_x30",
+    "ON_K0",
+    "ON_K1",
+    "ON_M1",
+    "ON_M23",
+    "ON_FULL",
+    "ON_K1_raw",
+    "ON_FULL_raw"
+  ],
+  "drift_rule": "cosine distance between normalized layer12 token centroids of first/second window halves >0.05",
+  "parameters": {
+    "window": 240,
+    "stride": 60,
+    "marker": 0.1,
+    "X": 0.3,
+    "lambda": 0.1,
+    "half_life": 200.0,
+    "hard_cap": 200,
+    "decay_cap": 400,
+    "gate_min_history": 20,
+    "gate_quantile": 0.99,
+    "window_r_quantile": 0.95,
+    "isolation_L": 8,
+    "isolation_ratio": 0.75,
+    "pcw_refresh_every": 16
+  }
+}

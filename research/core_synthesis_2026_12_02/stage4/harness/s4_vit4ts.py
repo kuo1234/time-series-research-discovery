@@ -270,12 +270,17 @@ def load_source(src: Path, expected: str):
 
 def render_views(x: np.ndarray, preprocess, draw_image, marker_size: float,
                  scratch_dir: Path) -> tuple[np.ndarray, np.ndarray]:
-    """Use upstream full-series Own + 240x240 line-render contract."""
+    """Render upstream-equivalent 240x240 line views without PNG round trips.
+
+    The upstream helper creates and closes a Matplotlib figure per view, encodes
+    every figure as PNG, then decodes it with PIL.  Reusing the same Agg canvas
+    and reading its RGB buffer is pixel-identical for this pinned render
+    contract, while avoiding the PNG/PIL work and most figure setup overhead.
+    """
     z = np.asarray(preprocess(np.asarray(x, dtype=float)), dtype=np.float64)
     starts = np.arange(0, len(z) - W + 1, STEP, dtype=np.int64)
     if len(starts) == 0:
         return z, np.empty((0, 3, W, W), dtype=np.float32)
-    params = ("-", 1, "*", float(marker_size), "black", (0, 1))
     shape = (len(starts), 3, W, W)
     if len(starts) > 512:
         scratch_dir.mkdir(parents=True, exist_ok=True)
@@ -283,16 +288,32 @@ def render_views(x: np.ndarray, preprocess, draw_image, marker_size: float,
                                           dtype=np.float32, shape=shape)
     else:
         views = np.empty(shape, dtype=np.float32)
-    for i, s in enumerate(starts):
-        img, _ = draw_image(
-            series_id="s4", save_path=".", time_series=z[s:s + W],
-            time_points=np.arange(s, s + W, dtype=np.float64),
-            override=True, save_image=False, image_size=(W, W), dpi=100,
-            plot_params=params, transform_type="line",
-        )
-        if img.shape != (3, W, W):
-            raise RuntimeError(f"unexpected upstream image shape: {img.shape}")
-        views[i] = np.asarray(img, dtype=np.float32)
+    import matplotlib.pyplot as plt
+
+    fig = plt.figure(figsize=(W / 100, W / 100), dpi=100)
+    ax = plt.gca()
+    try:
+        for i, s in enumerate(starts):
+            ax.clear()
+            ax.plot(
+                np.arange(s, s + W, dtype=np.float64), z[s:s + W],
+                linestyle="-", linewidth=1, marker="*", markersize=float(marker_size),
+                color="black",
+            )
+            ax.set_ylim((0, 1))
+            ax.set_xticks([])
+            ax.set_yticks([])
+            fig.subplots_adjust(
+                top=1, bottom=0, right=1, left=0, hspace=0, wspace=0
+            )
+            ax.margins(0, 0)
+            fig.canvas.draw()
+            rgba = np.asarray(fig.canvas.buffer_rgba(), dtype=np.uint8)
+            if rgba.shape != (W, W, 4):
+                raise RuntimeError(f"unexpected upstream canvas shape: {rgba.shape}")
+            views[i] = np.moveaxis(rgba[..., :3], -1, 0).astype(np.float32) / 255.0
+    finally:
+        plt.close(fig)
     if isinstance(views, np.memmap):
         views.flush()
     return z, views
@@ -419,13 +440,14 @@ def median_memory(mu, tokens: dict[str, object], key: str, device: str = "cuda")
     return {key: out}
 
 
-def score_m0(mu, tokens, masks, key, batch_size, device="cuda"):
+def score_m0(mu, tokens, masks, key, batch_size, device="cuda", fixed_only=False):
     import torch
     import torch.nn.functional as F
     n = tokens["P"].shape[0]
     mem = median_memory(mu, tokens, key, device=device)
-    layer_grids = {k: [] for k in ("ORIG", "FIXED")}
-    vectors = {k: [] for k in ("ORIG", "FIXED")}
+    arm_names = ("FIXED",) if fixed_only else ("ORIG", "FIXED")
+    layer_grids = {k: [] for k in arm_names}
+    vectors = {k: [] for k in arm_names}
     p_vectors = []
     lmask, mmask = masks
     with torch.no_grad():
@@ -439,11 +461,14 @@ def score_m0(mu, tokens, masks, key, batch_size, device="cuda"):
             mm = mu.few_shot({key: mem[key]["M"]}, cur["M"], [key] * b)
             mp = mu.few_shot({key: mem[key]["P"]}, cur["P"], [key] * b)
             pg = mp.reshape(b, SIDE, SIDE).to(device)
-            lg_orig = harmonic_orig(mu, (b, SIDE, SIDE), ml, lmask).to(device)
-            mg_orig = harmonic_orig(mu, (b, SIDE, SIDE), mm, mmask).to(device)
             lg_fix = fixed_harmonic(mu, ml, lmask).to(device)
             mg_fix = fixed_harmonic(mu, mm, mmask).to(device)
-            for arm, lg, mg in (("ORIG", lg_orig, mg_orig), ("FIXED", lg_fix, mg_fix)):
+            arm_values = [("FIXED", lg_fix, mg_fix)]
+            if not fixed_only:
+                lg_orig = harmonic_orig(mu, (b, SIDE, SIDE), ml, lmask).to(device)
+                mg_orig = harmonic_orig(mu, (b, SIDE, SIDE), mm, mmask).to(device)
+                arm_values.insert(0, ("ORIG", lg_orig, mg_orig))
+            for arm, lg, mg in arm_values:
                 fused = torch.nan_to_num((lg + mg + pg) / 3.0, nan=0.0, posinf=0.0, neginf=0.0)
                 image = F.interpolate(fused.unsqueeze(1), size=(W, W), mode="bilinear").squeeze(1)
                 pimage = F.interpolate(pg.unsqueeze(1), size=(W, W), mode="bilinear").squeeze(1)
@@ -678,7 +703,8 @@ def score_memory_geometry(tokens, masks, starts, refs, query_batch, ref_batch,
                           *, ks=(3,), allow_tf32=False, refine_tf32=False,
                           xs=(),
                           scales=("L", "M", "P"),
-                          readouts=("LMP", "PONLY"), device="cuda"):
+                          readouts=("LMP", "PONLY"), device="cuda",
+                          interpolation_batch=128):
     """Compute each scale's distance matrix once, reusing it for k and X stats."""
     import torch
     import torch.nn.functional as F
@@ -689,6 +715,8 @@ def score_memory_geometry(tokens, masks, starts, refs, query_batch, ref_batch,
         raise ValueError("ks must contain positive order statistics")
     scales = tuple(scales)
     readouts = tuple(readouts)
+    if interpolation_batch < 1:
+        raise ValueError("interpolation_batch must be positive")
     if not scales or not set(scales).issubset({"L", "M", "P"}):
         raise ValueError(f"invalid token scales: {scales}")
     if not readouts or not set(readouts).issubset({"LMP", "PONLY"}):
@@ -732,10 +760,14 @@ def score_memory_geometry(tokens, masks, starts, refs, query_batch, ref_batch,
         if "PONLY" in readouts:
             values_by_readout["PONLY"] = grids["P"]
         for name, values in values_by_readout.items():
-            img = F.interpolate(
-                values.unsqueeze(1), size=(W, W), mode="bilinear"
-            ).squeeze(1)
-            vecs[name] = view_reduce(img, torch, F).cpu().numpy()
+            vectors = np.empty((n, W), dtype=np.float32)
+            for q0 in range(0, n, interpolation_batch):
+                q1 = min(n, q0 + interpolation_batch)
+                img = F.interpolate(
+                    values[q0:q1].unsqueeze(1), size=(W, W), mode="bilinear"
+                ).squeeze(1)
+                vectors[q0:q1] = view_reduce(img, torch, F).cpu().numpy()
+            vecs[name] = vectors
         result[stat] = (grids, vecs)
     return result
 
@@ -751,7 +783,9 @@ def score_memory_arm(tokens, masks, starts, T, k, refs, batch_size, ref_batch,
 
 def arm_profile_flags(arm_profile: str) -> tuple[bool, bool]:
     """Return (prereg_subset, include_proportional_rarity) for a run profile."""
-    supported = {"all", "prereg", "prereg_plus_rarity", "all_plus_rarity"}
+    supported = {
+        "all", "prereg", "prereg_plus_rarity", "all_plus_rarity", "dev_core",
+    }
     if arm_profile not in supported:
         raise ValueError(f"unknown arm profile: {arm_profile}")
     return (
@@ -909,14 +943,276 @@ def load_series(
         out = {key: z[key] for key in required}
         if "input_file_sha256" in z.files:
             out["input_file_sha256"] = z["input_file_sha256"]
-        out["meta"] = dict(metadata or {})
-        return out
+    out["meta"] = dict(metadata or {})
+    return out
+
+
+def score_dev_core(
+    rec, args, mu, upstream_head, *, sid, ds, T, starts, refs, policy,
+    n, img_hash, toks, masks, m0, scratch, mark_stage,
+    series_started_at, batch_start,
+):
+    """Score the reduced DEV core profile with exactly two P-scale pair matrices."""
+    import torch
+
+    query_batch, ref_batch = args.query_batch, args.ref_batch
+    mark_stage("OEWK_raw_P_k3_x30")
+    raw_results = score_memory_geometry(
+        toks, masks, starts, refs, query_batch, ref_batch,
+        ks=(3,), xs=(0.30,), allow_tf32=args.tf32,
+        refine_tf32=getattr(args, "tf32_refine", False),
+        scales=("P",), readouts=("PONLY",),
+    )
+
+    mark_stage("center_positions_PCW_P")
+    centered_p = center_positions(
+        toks["P"], scratch / "PC_P.npy",
+        batch_views=int(getattr(args, "token_batch_views", 8)),
+    )
+    mark_stage("fit_ZCA_PCW_P")
+    pcw_p, _pcw_stats = fit_zca(
+        centered_p, scratch / "PCW_P.npy",
+        batch_views=int(getattr(args, "token_batch_views", 8)),
+        shrinkage=0.1,
+    )
+    del centered_p
+    mark_stage("OEWK_PCW_P_k3_x30")
+    pcw_results = score_memory_geometry(
+        {"P": pcw_p}, masks, starts, refs, query_batch, ref_batch,
+        ks=(3,), xs=(0.30,), allow_tf32=args.tf32,
+        refine_tf32=getattr(args, "tf32_refine", False),
+        scales=("P",), readouts=("PONLY",),
+    )
+    del pcw_p
+
+    mark_stage("finalize_outputs")
+    torch.cuda.synchronize()
+    gpu_seconds = time.perf_counter() - batch_start
+    cuda_peak_allocated_bytes = int(torch.cuda.max_memory_allocated())
+    cuda_peak_reserved_bytes = int(torch.cuda.max_memory_reserved())
+
+    scores = {}
+    view_vectors = {}
+    grids = {}
+    raw = m0["score_views"]["FIXED"]
+    scores["FIXED"] = align_upstream(
+        mu, stitch_vectors(raw, starts, T), T, n
+    )
+    view_vectors["FIXED"] = raw.astype(np.float16)
+    for part, grid in m0["grid"]["FIXED"].items():
+        grids[f"FIXED_{part}"] = grid.astype(np.float16)
+    raw_p = m0["score_views"]["PONLY"]
+    scores["FIXED_PONLY"] = align_upstream(
+        mu, stitch_vectors(raw_p, starts, T), T, n
+    )
+    view_vectors["FIXED_PONLY"] = raw_p.astype(np.float16)
+
+    geometry_arms = {}
+    for result, name_map, geometry in (
+        (
+            raw_results,
+            {3: "AP_k3_ovl", "x30": "AP_x30_ovl"},
+            "raw layer-12 P-token cosine-distance geometry",
+        ),
+        (
+            pcw_results,
+            {3: "AP_k3_ovl_PCW", "x30": "AP_x30_ovl_PCW"},
+            "per-position centered P tokens followed by global P-scale ZCA "
+            "(shrinkage lambda=0.1)",
+        ),
+    ):
+        for statistic, arm in name_map.items():
+            arm_grids, readouts = result[statistic]
+            raw = readouts["PONLY"]
+            scores[f"{arm}_PONLY"] = align_upstream(
+                mu, stitch_vectors(raw, starts, T), T, n
+            )
+            view_vectors[f"{arm}_PONLY"] = raw.astype(np.float16)
+            for scale, grid in arm_grids.items():
+                grids[f"{arm}_{scale}"] = grid.cpu().numpy().astype(np.float16)
+            geometry_arms[arm] = {
+                "geometry": geometry,
+                "readout": "PONLY",
+                "statistic": (
+                    "third-smallest allowed reference distance"
+                    if statistic == 3 else
+                    "mean of the smallest ceil(0.30*m_q) allowed reference distances"
+                ),
+                "distance_matrix_reuse": (
+                    "k=3 and x30 are reduced from one P-scale query-patch/"
+                    "reference-window matrix per geometry"
+                ),
+            }
+    expected_score_names = {
+        "FIXED", "FIXED_PONLY",
+        "AP_k3_ovl_PONLY", "AP_x30_ovl_PONLY",
+        "AP_k3_ovl_PCW_PONLY", "AP_x30_ovl_PCW_PONLY",
+    }
+    if set(scores) != expected_score_names:
+        raise RuntimeError(f"dev_core produced unexpected score keys: {sorted(scores)}")
+    bad_scores = [name for name, value in scores.items()
+                  if not np.isfinite(value).all()]
+    if bad_scores:
+        raise FloatingPointError(
+            f"non-finite dev_core scores for {sid}: {bad_scores}"
+        )
+
+    token_saved = ds == "UCR-Archive-2021" and T <= 30000
+    arrays = {
+        f"score_{name}": np.asarray(value, dtype=np.float32)
+        for name, value in scores.items()
+    }
+    arrays.update({f"view_{name}": value for name, value in view_vectors.items()})
+    arrays.update({f"grid_{name}": value for name, value in grids.items()})
+    if token_saved:
+        arrays["token12"] = np.asarray(toks["P"], dtype=np.float16).reshape(
+            n, SIDE, SIDE, -1
+        )
+
+    input_file_sha = rec.get("input_file_sha256")
+    meta = {
+        "id": sid,
+        "dataset": ds,
+        "source_file": str(rec["meta"].get("source_file", "")),
+        "raw_sha256": str(
+            rec["sha256"].item() if hasattr(rec["sha256"], "item") else rec["sha256"]
+        ),
+        "z_sha256": str(
+            rec["z_sha256"].item()
+            if hasattr(rec["z_sha256"], "item") else rec["z_sha256"]
+        ),
+        "input_file_sha256": (
+            str(input_file_sha.item())
+            if hasattr(input_file_sha, "item") else input_file_sha
+        ),
+        "render_settings": {
+            "window": W,
+            "stride": STEP,
+            "canvas": [W, W],
+            "dpi": 100,
+            "marker": "*",
+            "marker_size": args.marker_size,
+            "linewidth": 1,
+            "color": "black",
+            "ylim": [0, 1],
+            "normalization": (
+                "upstream preprocess_time_series: full-series scipy detrend + minmax"
+            ),
+            "tail": (
+                "upstream align_anomaly_vector linear interpolation + slope extrapolation"
+            ),
+            "n_views": n,
+            "view_starts": starts.tolist(),
+            "image_sha256": img_hash,
+            "memory_policy": policy,
+            "exact_max_windows": args.exact_max_windows,
+            "sample_refs": args.sample_refs,
+            "reference_ids": refs.tolist(),
+            "OEWK_k": [3],
+            "OEWK_X": [0.30],
+            "geometry_scales": ["P"],
+            "reference_rule": (
+                "all views when n_views <= 1500; otherwise 1500 unique indices "
+                "from np.linspace(0, n_views-1, 1500, dtype=int64)"
+            ),
+        },
+        "upstream_commit": upstream_head,
+        "code_sha256": args.code_sha256,
+        "code_dependencies_sha256": args.code_dependencies_sha256,
+        "weights_sha256": args.weights_sha256,
+        "package_versions": args.package_versions,
+        "token12_saved": token_saved,
+        "forward_count": n,
+        "gpu_seconds": gpu_seconds,
+        "scoring_blocks": {
+            "image_batch_size": args.batch_size,
+            "query_batch": query_batch,
+            "reference_batch": ref_batch,
+        },
+        "arm_profile": "dev_core",
+        "dev_core_computation": {
+            "all_pairs_distance_matrices": 2,
+            "geometries": [
+                "raw layer-12 P",
+                "per-position centered and P-scale ZCA (lambda=0.1)",
+            ],
+            "statistics_from_each_matrix": ["k3", "x30"],
+            "readout": "PONLY",
+            "reference_policy": policy,
+        },
+        "score_readouts": {name: ["PONLY"] for name in geometry_arms},
+        "scoring_matmul": (
+            "tf32_screen_ieee_fp32_refinement"
+            if getattr(args, "tf32_refine", False)
+            else "tf32" if args.tf32 else "ieee_fp32"
+        ),
+        "tf32_enabled_for_scoring_only": bool(
+            args.tf32 or getattr(args, "tf32_refine", False)
+        ),
+        "tf32_coarse_fp32_refinement": bool(
+            getattr(args, "tf32_refine", False)
+        ),
+        "tf32_refinement_candidate_margin": (
+            TF32_REFINEMENT_MARGIN
+            if getattr(args, "tf32_refine", False) else None
+        ),
+        "memory_fraction": getattr(args, "memory_fraction", NEW_MEMORY_FRACTION),
+        "gpu_runtime_policy": getattr(args, "runtime_policy", {}),
+        "host_available_gib_at_start": getattr(args, "host_available_gib", None),
+        "cuda_peak_allocated_bytes": cuda_peak_allocated_bytes,
+        "cuda_peak_reserved_bytes": cuda_peak_reserved_bytes,
+        "geometry_arms": geometry_arms,
+        "diagnostics_layer12_P": {
+            "status": "not_computed_in_dev_core_profile"
+        },
+        "metrics_computed": False,
+        "labels_read": False,
+        "sealed_paths_read": False,
+    }
+    arrays["meta_json"] = np.asarray(json.dumps(meta, sort_keys=True))
+    target = args.out_dir / hashlib.sha256(sid.encode()).hexdigest()[:24] / "vit4ts.npz"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(target, **arrays)
+    output_sha256 = sha256_file(target)
+    mark_stage("complete")
+    return {
+        "id": sid,
+        "dataset": ds,
+        "status": "ok",
+        "path": str(target),
+        "output_sha256": output_sha256,
+        "n_forward": n,
+        "gpu_seconds": gpu_seconds,
+        "series_wall_seconds": time.perf_counter() - series_started_at,
+        "stage_seconds": dict(args._stage_seconds),
+        "cuda_peak_allocated_bytes": cuda_peak_allocated_bytes,
+        "cuda_peak_reserved_bytes": cuda_peak_reserved_bytes,
+        "n_views": n,
+        "memory_policy": policy,
+    }
 
 
 def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head: str) -> dict:
     import torch
     torch.cuda.reset_peak_memory_stats()
-    args._active_stage = "prepare_series"
+    args._stage_seconds = {}
+    args._active_stage = None
+    args._stage_started_at = time.perf_counter()
+    args._score_wall_started_at = None
+
+    def mark_stage(stage: str) -> None:
+        now = time.perf_counter()
+        previous = getattr(args, "_active_stage", None)
+        previous_start = getattr(args, "_stage_started_at", None)
+        if previous and previous_start is not None:
+            args._stage_seconds[previous] = (
+                args._stage_seconds.get(previous, 0.0) + now - previous_start
+            )
+        args._active_stage = stage
+        args._stage_started_at = now
+
+    mark_stage("prepare_series")
+    series_started_at = time.perf_counter()
     x = np.asarray(rec["x"], dtype=np.float64)
     sid = str(rec["id"])
     ds = str(rec["meta"].get("source_dataset", "unknown"))
@@ -931,15 +1227,19 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
     with tempfile.TemporaryDirectory(prefix="series-", dir=args.scratch_dir) as scratch_name:
         scratch = Path(scratch_name)
         render_dir, token_dir = scratch / "render", scratch / "tokens"
-        args._active_stage = "render_views"
+        mark_stage("render_views")
         z, imgs = render_views(x, preprocess, draw_image, args.marker_size, render_dir)
         n = len(imgs)
         img_hash = array_sha256(imgs)
         batch_start = time.perf_counter()
-        args._active_stage = "image_encode"
+        args._score_wall_started_at = batch_start
+        mark_stage("image_encode")
         toks, masks = encode(model, imgs, args.batch_size, token_dir)
-        args._active_stage = "M0_score"
-        m0 = score_m0(mu, toks, masks, Path(sid).name, args.batch_size)
+        mark_stage("M0_score")
+        m0 = score_m0(
+            mu, toks, masks, Path(sid).name, args.batch_size,
+            fixed_only=getattr(args, "arms", "all") == "dev_core",
+        )
 
         refs_exact = np.arange(n, dtype=np.int64)
         arm_profile = getattr(args, "arms", "all")
@@ -950,6 +1250,14 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
         else:
             refs = np.unique(np.linspace(0, n - 1, min(args.sample_refs, n), dtype=np.int64))
             policy = f"uniform_{len(refs)}_refs"
+        if arm_profile == "dev_core":
+            return score_dev_core(
+                rec, args, mu, upstream_head,
+                sid=sid, ds=ds, T=T, starts=starts, refs=refs, policy=policy,
+                n=n, img_hash=img_hash, toks=toks, masks=masks, m0=m0,
+                scratch=scratch, mark_stage=mark_stage,
+                series_started_at=series_started_at, batch_start=batch_start,
+            )
         quantify = (
             not prereg_arms
             and
@@ -966,7 +1274,7 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
         vit_arms = {}
         auxiliary_scores = {}
         approx_err = None
-        args._active_stage = "OEWK_native_k3" if prereg_arms else "OEWK_native_k1_k3"
+        mark_stage("OEWK_native_k3" if prereg_arms else "OEWK_native_k1_k3")
         native_results = score_memory_geometry(
             toks, masks, starts, primary_refs, args.query_batch, args.ref_batch,
             ks=(3,) if prereg_arms else (1, 3), allow_tf32=args.tf32,
@@ -981,7 +1289,7 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
                 key = f"x{int(round(fraction * 100)):02d}"
                 vit_arms[f"AP_{key}_ovl"] = native_results[key]
         if quantify:
-            args._active_stage = "OEWK_exact_reference_quantification"
+            mark_stage("OEWK_exact_reference_quantification")
             exact_native = score_memory_geometry(
                 toks, masks, starts, refs_exact, args.query_batch, args.ref_batch,
                 ks=(3,), allow_tf32=args.tf32,
@@ -1034,11 +1342,18 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
         # Independent per-scale geometries are required because the upstream
         # L/M harmonic aggregation is nonlinear and cannot be reconstructed
         # from transformed P tokens.
-        pc_p = center_positions(toks["P"], scratch / "PC_P.npy")
+        token_batch_views = int(getattr(args, "token_batch_views", 8))
+        pc_p = center_positions(
+            toks["P"], scratch / "PC_P.npy", batch_views=token_batch_views
+        )
         pc_tokens = {
             "P": pc_p,
-            "L": pool_tokens_from_positions(pc_p, masks[0], scratch / "PC_L.npy"),
-            "M": pool_tokens_from_positions(pc_p, masks[1], scratch / "PC_M.npy"),
+            "L": pool_tokens_from_positions(
+                pc_p, masks[0], scratch / "PC_L.npy", batch_views=token_batch_views
+            ),
+            "M": pool_tokens_from_positions(
+                pc_p, masks[1], scratch / "PC_M.npy", batch_views=token_batch_views
+            ),
         }
         for name in ("L", "M", "P"):
             if pc_tokens[name].shape != toks[name].shape:
@@ -1049,11 +1364,12 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
         pcw_tokens = {}
         pcw_stats = {}
         for name in ("L", "M", "P"):
-            args._active_stage = f"fit_ZCA_PCW_{name}"
+            mark_stage(f"fit_ZCA_PCW_{name}")
             pcw_tokens[name], pcw_stats[name] = fit_zca(
-                pc_tokens[name], scratch / f"PCW_{name}.npy", shrinkage=0.1
+                pc_tokens[name], scratch / f"PCW_{name}.npy",
+                batch_views=token_batch_views, shrinkage=0.1,
             )
-        args._active_stage = "OEWK_PCW_k3"
+        mark_stage("OEWK_PCW_k3")
         pcw_results = score_memory_geometry(
             pcw_tokens, masks, starts, primary_refs, args.query_batch, args.ref_batch,
             ks=(3,), allow_tf32=args.tf32,
@@ -1073,11 +1389,12 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
         zca_stats = {}
         whiten_scales = ("P",) if prereg_arms else ("L", "M", "P")
         for name in whiten_scales:
-            args._active_stage = f"fit_ZCA_W_{name}"
+            mark_stage(f"fit_ZCA_W_{name}")
             whitened[name], zca_stats[name] = fit_zca(
-                toks[name], scratch / f"W_{name}.npy", shrinkage=0.1
+                toks[name], scratch / f"W_{name}.npy",
+                batch_views=token_batch_views, shrinkage=0.1,
             )
-        args._active_stage = "OEWK_W_k3"
+        mark_stage("OEWK_W_k3")
         grid, vec = score_memory_geometry(
             whitened, masks, starts, primary_refs, args.query_batch, args.ref_batch,
             ks=(3,), allow_tf32=args.tf32,
@@ -1089,7 +1406,7 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
         del whitened
 
         if prereg_arms:
-            args._active_stage = "OEWK_PC_k3_PONLY"
+            mark_stage("OEWK_PC_k3_PONLY")
             grid, vec = score_memory_geometry(
                 {"P": pc_p}, masks, starts, primary_refs,
                 args.query_batch, args.ref_batch, ks=(3,),
@@ -1100,7 +1417,7 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
             vit_arms["AP_k3_ovl_PC"] = (grid, vec)
             del pc_tokens, pc_p
         else:
-            args._active_stage = "OEWK_PC_k1_k3"
+            mark_stage("OEWK_PC_k1_k3")
             pc_results = score_memory_geometry(
                 pc_tokens, masks, starts, primary_refs, args.query_batch, args.ref_batch,
                 ks=(1, 3), allow_tf32=args.tf32,
@@ -1112,27 +1429,34 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
 
         nuisance_stats = None
         if not prereg_arms:
-            args._active_stage = "fit_nuisance_covariance"
+            mark_stage("fit_nuisance_covariance")
             nuisance_cov, nuisance_inv_sqrt, nuisance_global_mean, nuisance_stats = (
-                fit_nuisance_covariance(toks["P"], starts, stride=STEP, device="cuda")
+                fit_nuisance_covariance(
+                    toks["P"], starts, stride=STEP,
+                    batch_pairs=int(getattr(args, "nuisance_batch_pairs", 8_192)),
+                    device="cuda",
+                )
             )
             for arm, center in (("AP_k3_ovl_NWP", "position"),
                                 ("AP_k3_ovl_NW", "global")):
-                args._active_stage = f"transform_{arm}"
+                mark_stage(f"transform_{arm}")
                 p_tokens = transform_tokens(
                     toks["P"], nuisance_inv_sqrt, scratch / f"{arm}_P.npy",
                     center=center, global_mean=nuisance_global_mean,
+                    batch_views=token_batch_views,
                 )
                 arm_tokens = {
                     "P": p_tokens,
                     "L": pool_tokens_from_positions(
-                        p_tokens, masks[0], scratch / f"{arm}_L.npy"
+                        p_tokens, masks[0], scratch / f"{arm}_L.npy",
+                        batch_views=token_batch_views,
                     ),
                     "M": pool_tokens_from_positions(
-                        p_tokens, masks[1], scratch / f"{arm}_M.npy"
+                        p_tokens, masks[1], scratch / f"{arm}_M.npy",
+                        batch_views=token_batch_views,
                     ),
                 }
-                args._active_stage = f"OEWK_{arm}"
+                mark_stage(f"OEWK_{arm}")
                 grid, vec = score_memory_geometry(
                     arm_tokens, masks, starts, primary_refs,
                     args.query_batch, args.ref_batch, ks=(3,),
@@ -1142,7 +1466,7 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
                 vit_arms[arm] = (grid, vec)
                 del arm_tokens, p_tokens
             del nuisance_cov, nuisance_inv_sqrt
-        args._active_stage = "finalize_outputs"
+        mark_stage("finalize_outputs")
         torch.cuda.synchronize()
         gpu_seconds = time.perf_counter() - batch_start
         cuda_peak_allocated_bytes = int(torch.cuda.max_memory_allocated())
@@ -1343,11 +1667,13 @@ def score_one(rec: dict, args, mu, model, preprocess, draw_image, upstream_head:
         arrays["meta_json"] = np.asarray(json.dumps(meta, sort_keys=True))
         target.parent.mkdir(parents=True, exist_ok=True)
         np.savez_compressed(target, **arrays)
-    args._active_stage = "complete"
     output_sha256 = sha256_file(target)
+    mark_stage("complete")
     return {
         "id": sid, "dataset": ds, "status": "ok", "path": str(target),
         "output_sha256": output_sha256, "n_forward": n, "gpu_seconds": gpu_seconds,
+        "series_wall_seconds": time.perf_counter() - series_started_at,
+        "stage_seconds": dict(args._stage_seconds),
         "cuda_peak_allocated_bytes": cuda_peak_allocated_bytes,
         "cuda_peak_reserved_bytes": cuda_peak_reserved_bytes,
         "n_views": n, "memory_policy": policy, "approximation_error": approx_err,
@@ -1378,6 +1704,14 @@ def main() -> None:
     ap.add_argument("--batch-size", type=int, default=32)
     ap.add_argument("--query-batch", type=int, default=48)
     ap.add_argument("--ref-batch", type=int, default=512)
+    ap.add_argument(
+        "--token-batch-views", type=int, default=8,
+        help="views per chunk for ZCA, centering, pooling, and nuisance transforms",
+    )
+    ap.add_argument(
+        "--nuisance-batch-pairs", type=int, default=8192,
+        help="sampled view pairs per covariance addmm chunk",
+    )
     ap.add_argument("--min-views", type=int, default=0,
                     help="keep records with at least this many rendered windows")
     ap.add_argument("--max-views", type=int, default=0,
@@ -1397,11 +1731,12 @@ def main() -> None:
                     help="screen references with TF32, then rerank all possible top-k candidates in FP32")
     ap.add_argument(
         "--arms",
-        choices=("all", "prereg", "prereg_plus_rarity", "all_plus_rarity"),
+        choices=("all", "prereg", "prereg_plus_rarity", "all_plus_rarity", "dev_core"),
         default="all",
         help=(
             "detector arm profile; all_plus_rarity keeps all DEV arms and adds "
-            "the raw/PCW proportional lower-tail arms"
+            "the raw/PCW proportional lower-tail arms; dev_core keeps FIXED and "
+            "four P-only raw/PCW arms, using two P-scale distance matrices"
         ),
     )
     # E-EXPAND's actual preprocessing entry point overrides the draw_image
@@ -1413,6 +1748,10 @@ def main() -> None:
         raise ValueError("batch-size must be in [1,128]")
     if args.query_batch < 1 or args.ref_batch < 1:
         raise ValueError("query-batch and ref-batch must be positive")
+    if args.token_batch_views < 1 or args.token_batch_views > 1024:
+        raise ValueError("token-batch-views must be in [1,1024]")
+    if args.nuisance_batch_pairs < 1 or args.nuisance_batch_pairs > 65536:
+        raise ValueError("nuisance-batch-pairs must be in [1,65536]")
     if args.exact_max_windows != 1500 or args.sample_refs != 1500:
         raise ValueError("Stage 4 reference policy is fixed at exact <=1500 and 1500 uniform refs")
     if args.min_views < 0 or args.max_views < 0:
@@ -1572,9 +1911,11 @@ def main() -> None:
                        "host_available_gib": available_gib,
                        "cuda_free_gib_reference_only": cuda_free_gib_reference,
                        "scoring_blocks": {
-                           "image_batch_size": args.batch_size,
-                           "query_batch": args.query_batch,
-                           "reference_batch": args.ref_batch,
+                            "image_batch_size": args.batch_size,
+                            "query_batch": args.query_batch,
+                            "reference_batch": args.ref_batch,
+                            "token_batch_views": args.token_batch_views,
+                            "nuisance_batch_pairs": args.nuisance_batch_pairs,
                        },
                         "tf32_enabled_for_scoring_only": bool(
                             args.tf32 or args.tf32_refine
@@ -1597,6 +1938,18 @@ def main() -> None:
         try:
             row = score_one(rec, args, mu, model, preprocess, draw_image, head)
         except Exception as exc:
+            failed_at = time.perf_counter()
+            stage_seconds = dict(getattr(args, "_stage_seconds", {}))
+            active_stage = getattr(args, "_active_stage", None)
+            active_started = getattr(args, "_stage_started_at", None)
+            if active_stage and active_started is not None:
+                stage_seconds[active_stage] = (
+                    stage_seconds.get(active_stage, 0.0) + failed_at - active_started
+                )
+            score_started = getattr(args, "_score_wall_started_at", None)
+            score_wall_seconds = (
+                failed_at - score_started if score_started is not None else 0.0
+            )
             try:
                 memory_stats = {
                     "cuda_peak_allocated_bytes": int(torch.cuda.max_memory_allocated()),
@@ -1608,8 +1961,11 @@ def main() -> None:
                 memory_stats = {}
             row = {
                 "id": str(rec["id"]), "status": "failed", "error": repr(exc),
-                "failure_stage": getattr(args, "_active_stage", "unknown"),
-                "traceback": traceback.format_exc(), "n_forward": n, **memory_stats,
+                "failure_stage": active_stage or "unknown",
+                "traceback": traceback.format_exc(), "n_forward": n,
+                "gpu_seconds": score_wall_seconds,
+                "series_wall_seconds": failed_at - t0,
+                "stage_seconds": stage_seconds, **memory_stats,
             }
             status = "failed"
         sec = float(row.get("gpu_seconds", 0.0))

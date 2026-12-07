@@ -27,6 +27,11 @@ def main() -> None:
     args = ap.parse_args()
     root = args.root.expanduser().resolve()
     run_rows = json.loads((root / "series_run_manifest.json").read_text())
+    source_rows = pd.read_csv(root / "toy_sources.csv")
+    source_by_key = {
+        hashlib.sha256(str(row.series).encode()).hexdigest()[:24]: str(row.series)
+        for row in source_rows.itertuples(index=False)
+    }
     output = []
     event_rows = []
     for meta in run_rows:
@@ -51,7 +56,8 @@ def main() -> None:
             rarity = np.asarray(arrays[f"window_r_{arm}"], dtype=float)
             scored = np.isfinite(rarity)
             base = {
-                "id": series_id, "source": meta["source_name"],
+                "id": series_id,
+                "source": source_by_key.get(series_id.split("::")[2], "unknown"),
                 "group": meta["group"], "scenario": scenario, "method": arm,
                 "n_scored": int(scored.sum()),
                 "n_blocked": int(blocked.sum()),
@@ -75,27 +81,24 @@ def main() -> None:
                     "m3_admitted_views_outside_injections": int(admitted.sum()) - admission_count,
                     "pre_change_r_median": np.nan,
                     "early_post_change_r_median": np.nan,
-                    "late_post_admission_r_median": np.nan,
+                    "late_post_change_r_median": np.nan,
                     "first_m3_admission_after_change": np.nan,
                 })
             else:
                 post = starts >= int(step)
                 pre = (starts + 240) <= int(step)
                 early = post & (starts < step + 8 * 60)
+                late = starts >= step + 8 * 60
                 admitted_post = np.flatnonzero(admitted & post)
                 first_admit = (
                     int(starts[admitted_post[0]] - step) if len(admitted_post) else np.nan
-                )
-                late = (
-                    post & (starts >= starts[admitted_post[0]] + 8 * 60)
-                    if len(admitted_post) else np.zeros(len(starts), dtype=bool)
                 )
                 output.append({
                     **base, "anomaly_overlapping_views_m3_admitted": 0,
                     "m3_admitted_views_outside_injections": np.nan,
                     "pre_change_r_median": med(rarity[pre]),
                     "early_post_change_r_median": med(rarity[early]),
-                    "late_post_admission_r_median": med(rarity[late]),
+                    "late_post_change_r_median": med(rarity[late]),
                     "first_m3_admission_after_change": first_admit,
                 })
     pd.DataFrame(output).to_csv(root / "toy_mechanism_summary.csv", index=False)

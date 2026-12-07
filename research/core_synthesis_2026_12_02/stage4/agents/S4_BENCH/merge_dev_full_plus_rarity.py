@@ -53,6 +53,7 @@ def merge(
     output_path: Path,
     manifest_path: Path,
     code_dir: Path,
+    phase_ids: set[str] | None = None,
 ) -> dict:
     plan = _read(plan_path)
     source_plan_path = Path(plan["source_plan"])
@@ -73,24 +74,54 @@ def merge(
         ],
     )
     manifest_rows = manifest_frame.set_index("id").to_dict("index")
+    source_phases = source_plan["phases"]
+    if phase_ids is None:
+        selected_phases = source_phases
+    else:
+        selected_phases = [
+            phase for phase in source_phases if phase["phase_id"] in phase_ids
+        ]
+        found_phase_ids = {phase["phase_id"] for phase in selected_phases}
+        if found_phase_ids != phase_ids:
+            raise ValueError(
+                f"unknown DEV phase IDs: {sorted(phase_ids - found_phase_ids)}"
+            )
     expected_scored = [
         sid
-        for phase in source_plan["phases"]
+        for phase in selected_phases
         for shard in phase["shards"]
         for sid in shard["series_ids"]
     ]
     expected_aliases = [
-        sid for phase in source_plan["phases"]
+        sid for phase in selected_phases
         for sid in phase["raw_sha_alias_ids"]
     ]
     expected_exact_ids = list(
-        source_plan["phases"][0].get("exact_reference_quantification_ids", [])
+        sid for phase in selected_phases
+        for sid in phase.get("exact_reference_quantification_ids", [])
     )
     expected_all = expected_scored + expected_aliases
     if (
-        len(expected_scored) != 900 or len(set(expected_scored)) != 900
-        or len(expected_aliases) != 220 or len(set(expected_aliases)) != 220
+        len(expected_scored) != len(set(expected_scored))
+        or len(expected_aliases) != len(set(expected_aliases))
         or set(expected_scored) & set(expected_aliases)
+    ):
+        raise ValueError("selected DEV phases contain duplicate unique/alias IDs")
+    expected_forward_count = sum(
+        int(phase["planned_forwards"]) for phase in selected_phases
+    )
+    expected_logical_counts = Counter()
+    expected_scored_counts = Counter()
+    expected_alias_counts = Counter()
+    for phase in selected_phases:
+        expected_logical_counts.update(phase["dataset_counts"])
+        expected_scored_counts.update(phase["unique_scored_counts"])
+        expected_alias_counts.update(phase["raw_sha_alias_counts"])
+    full_plan_selected = {phase["phase_id"] for phase in selected_phases} == {
+        phase["phase_id"] for phase in source_phases
+    }
+    if full_plan_selected and (
+        len(expected_scored) != 900 or len(expected_aliases) != 220
     ):
         raise ValueError("frozen DEV plan does not describe 900 unique + 220 alias IDs")
 
@@ -113,19 +144,28 @@ def merge(
         exact_ids_seen.extend(run.get("approx_quantified_ids", []))
         for row in run.get("results", []):
             sid = row.get("id")
-            if sid in run_rows:
-                raise ValueError(f"duplicate run result ID: {sid}")
-            run_rows[sid] = row
+            if sid not in expected_scored:
+                continue
+            previous = run_rows.get(sid)
+            if previous is None:
+                run_rows[sid] = row
+                continue
+            previous_reused = previous.get("status") == "skipped_existing"
+            current_reused = row.get("status") == "skipped_existing"
+            if current_reused:
+                continue
+            if previous_reused:
+                run_rows[sid] = row
+            else:
+                raise ValueError(f"duplicate non-resume run result ID: {sid}")
     if set(run_rows) != set(expected_scored):
         raise ValueError(
             f"run manifests cover {len(run_rows)}/{len(expected_scored)} unique IDs"
         )
     if len(code_hashes) != 1 or len(weights_hashes) != 1:
         raise ValueError(f"mixed code/weight hashes: {code_hashes}, {weights_hashes}")
-    if (
-        len(exact_ids_seen) != len(expected_exact_ids)
-        or set(exact_ids_seen) != set(expected_exact_ids)
-    ):
+    exact_ids_in_scope = set(exact_ids_seen).intersection(expected_scored)
+    if exact_ids_in_scope != set(expected_exact_ids):
         raise ValueError(
             "exact-reference quantification IDs differ from the frozen DEV plan"
         )
@@ -166,6 +206,7 @@ def merge(
     dataset_scored = Counter()
     dataset_aliases = Counter()
     input_hashes = {}
+    artifact_code_hashes = Counter()
     expected_alias_set = set(expected_aliases)
     for sid in expected_all:
         key = hashlib.sha256(sid.encode()).hexdigest()[:24]
@@ -188,6 +229,8 @@ def merge(
                 raise ValueError(f"{sid}: nonfinite score array")
         if meta.get("id") != sid or meta.get("arm_profile") != "all_plus_rarity":
             raise ValueError(f"{sid}: score artifact ID/profile mismatch")
+        artifact_code_sha = str(meta.get("code_sha256", "unknown"))
+        artifact_code_hashes[artifact_code_sha] += 1
         source_row = manifest_rows.get(sid)
         if source_row is None:
             raise ValueError(f"{sid}: ID is absent from the label-free DEV manifest")
@@ -230,7 +273,10 @@ def merge(
             }
         else:
             run_row = run_rows.get(sid, {})
-            if run_row.get("status") != "ok" or meta.get("status") == "failed":
+            if (
+                run_row.get("status") not in {"ok", "skipped_existing"}
+                or meta.get("status") == "failed"
+            ):
                 raise ValueError(f"{sid}: unique DEV scoring did not complete")
             count = int(meta.get("forward_count", -1))
             elapsed = float(meta.get("gpu_seconds", -1))
@@ -253,21 +299,22 @@ def merge(
             "normalized_values_sha256": meta.get("z_sha256"),
             "input_file_sha256": meta.get("input_file_sha256"),
             "source_file": source_row.get("source_file"),
+            "artifact_code_sha256": artifact_code_sha,
         }
         row["dataset"] = dataset
         row["raw_sha256"] = meta.get("raw_sha256")
         row["input_file_sha256"] = meta.get("input_file_sha256")
         series.append(row)
 
-    if forwards != int(plan["planned_image_forwards"]):
+    if forwards != expected_forward_count:
         raise ValueError(
-            f"actual DEV forwards {forwards} != planned {plan['planned_image_forwards']}"
+            f"actual DEV forwards {forwards} != planned {expected_forward_count}"
         )
-    if dataset_logical != Counter({"TSB-AD-U": 870, "UCR-Archive-2021": 250}):
+    if dataset_logical != expected_logical_counts:
         raise ValueError(f"unexpected logical DEV counts: {dict(dataset_logical)}")
-    if dataset_scored != Counter({"TSB-AD-U": 650, "UCR-Archive-2021": 250}):
+    if dataset_scored != expected_scored_counts:
         raise ValueError(f"unexpected unique scoring counts: {dict(dataset_scored)}")
-    if dataset_aliases != Counter({"TSB-AD-U": 220}):
+    if dataset_aliases != expected_alias_counts:
         raise ValueError(f"unexpected DEV alias counts: {dict(dataset_aliases)}")
 
     manifest = {
@@ -279,6 +326,7 @@ def merge(
         "manifest_sha256": source_plan["manifest_sha256"],
         "code_provenance": {
             "runner_sha256": expected_runner_sha,
+            "artifact_runner_sha256_counts": dict(artifact_code_hashes),
             "dependency_sha256": dependency_hashes,
             "bundle_sha256": bundle_sha256,
             "bundle_components_sha256": bundle_components,
@@ -288,14 +336,16 @@ def merge(
         "output_root": str(output_root),
         "run_manifests": [str(path) for path in run_manifests],
         "execution": {
-            "status": "complete",
+            "status": "complete" if full_plan_selected else "phase_complete",
             "dataset_logical_counts": dict(dataset_logical),
             "unique_scored_series": len(expected_scored),
             "raw_sha_aliased_series": len(expected_aliases),
             "dataset_unique_scored_counts": dict(dataset_scored),
             "dataset_alias_counts": dict(dataset_aliases),
             "actual_image_forwards": forwards,
-            "planned_image_forwards": int(plan["planned_image_forwards"]),
+            "planned_image_forwards": expected_forward_count,
+            "completed_phase_ids": [phase["phase_id"] for phase in selected_phases],
+            "artifact_runner_sha256_counts": dict(artifact_code_hashes),
             "gpu_seconds_sum": gpu_seconds,
             "input_sha256_by_series": input_hashes,
             "labels_read": False,
@@ -318,6 +368,10 @@ def main() -> None:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--code-dir", type=Path, required=True)
+    parser.add_argument(
+        "--phase", action="append", dest="phases",
+        help="validate only these frozen phase IDs (repeatable); default is all phases",
+    )
     args = parser.parse_args()
     result = merge(
         args.plan.expanduser().resolve(strict=True),
@@ -325,6 +379,7 @@ def main() -> None:
         args.out.expanduser().resolve(),
         args.manifest.expanduser().resolve(strict=True),
         args.code_dir.expanduser().resolve(strict=True),
+        phase_ids=set(args.phases) if args.phases else None,
     )
     print(json.dumps({
         "manifest": str(args.out),
