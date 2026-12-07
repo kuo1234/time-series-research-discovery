@@ -1445,6 +1445,10 @@ def main() -> None:
     args.scratch_dir = args.scratch_dir.expanduser().resolve()
     mu, ClipAD, preprocess, draw_image, head = load_source(args.upstream_src, args.expected_commit)
     args.code_sha256 = sha256_file(Path(__file__).resolve())
+    nuisance_path = Path(__file__).with_name("s4_nuisance.py")
+    args.code_dependencies_sha256 = {
+        nuisance_path.name: sha256_file(nuisance_path),
+    }
     args.package_versions = package_versions()
     weight_path = DEFAULT_HOME / ".claude-science-scratch/weights/vit_b_16_plus_240-laion400m_e31-8fb26589.pt"
     args.weights_sha256 = sha256_file(weight_path) if weight_path.exists() else "open_clip_cached_pretrained"
@@ -1561,6 +1565,7 @@ def main() -> None:
                       "forward_cap_authorization": S4_BENCH_FORWARD_CAP_AUTHORIZATION,
                       "labels_read": False, "sealed_paths_read": False,
                       "metrics_computed": False,
+                      "code_dependencies_sha256": args.code_dependencies_sha256,
                         "device": torch.cuda.get_device_name(0),
                        "memory_fraction": args.memory_fraction,
                        "gpu_runtime_policy": args.runtime_policy,
@@ -1641,6 +1646,7 @@ def main() -> None:
         "upstream_commit": head, "code_sha256": code_sha,
         "weights_sha256": args.weights_sha256, "package_versions": args.package_versions,
         "labels_read": False, "sealed_paths_read": False, "metrics_computed": False,
+        "code_dependencies_sha256": args.code_dependencies_sha256,
         "approx_quantified_ids": sorted(actual_quantified_ids),
         "cumulative_forward_cap": S4_BENCH_CUMULATIVE_FORWARD_CAP,
         "forward_cap_authorization": S4_BENCH_FORWARD_CAP_AUTHORIZATION,

@@ -89,7 +89,7 @@ def main() -> None:
         .agg(group_count="count", mean="mean", median="median", std="std")
         .reset_index()
     )
-    dataset_path = args.out_dir / "summary_by_dataset.csv"
+    dataset_path = args.out_dir / "group_summary_by_dataset.csv"
     dataset_summary.to_csv(dataset_path, index=False)
 
     rng = np.random.default_rng(SEED)

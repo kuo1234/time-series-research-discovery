@@ -97,6 +97,7 @@ def merge(
     run_manifests = sorted((output_root / "vit4ts").glob("run_*.json"))
     run_rows = {}
     code_hashes = set()
+    dependency_hash_sets = []
     weights_hashes = set()
     exact_ids_seen = []
     for path in run_manifests:
@@ -107,6 +108,7 @@ def merge(
         ):
             raise ValueError(f"{path}: run does not attest label/metric-free execution")
         code_hashes.add(str(run.get("code_sha256")))
+        dependency_hash_sets.append(run.get("code_dependencies_sha256", {}))
         weights_hashes.add(str(run.get("weights_sha256")))
         exact_ids_seen.extend(run.get("approx_quantified_ids", []))
         for row in run.get("results", []):
@@ -143,8 +145,14 @@ def merge(
             "merge_dev_full_plus_rarity.py",
         )
     }
+    dependency_hashes = {
+        "s4_nuisance.py": _sha256(code_dir / "s4_nuisance.py"),
+    }
+    if any(deps != dependency_hashes for deps in dependency_hash_sets):
+        raise ValueError("run code dependency hashes differ from deployed dependencies")
     bundle_components = {
         "s4_vit4ts.py": expected_runner_sha,
+        **dependency_hashes,
         **orchestration_hashes,
     }
     bundle_sha256 = hashlib.sha256(
@@ -271,6 +279,7 @@ def merge(
         "manifest_sha256": source_plan["manifest_sha256"],
         "code_provenance": {
             "runner_sha256": expected_runner_sha,
+            "dependency_sha256": dependency_hashes,
             "bundle_sha256": bundle_sha256,
             "bundle_components_sha256": bundle_components,
             "orchestration_sha256": orchestration_hashes,

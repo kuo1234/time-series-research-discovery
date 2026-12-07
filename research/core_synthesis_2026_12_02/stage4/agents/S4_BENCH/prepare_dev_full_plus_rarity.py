@@ -8,6 +8,8 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+import pandas as pd
+
 
 EXPECTED_PHASES = (
     ("ucr_and_tsb_eva", 531, 560_805, 69),
@@ -89,6 +91,11 @@ def prepare(plan_path: Path, manifest_path: Path, output_root: Path) -> dict:
         raise ValueError("raw-SHA alias IDs overlap the scored series")
     if sum(phase["planned_image_forwards"] for phase in phase_summaries) != 630_493:
         raise ValueError("full DEV forward count differs from the frozen plan")
+    manifest_ids = set(
+        pd.read_csv(manifest_path, usecols=["id"])["id"].astype(str)
+    )
+    if manifest_ids != set(all_scored + all_aliases):
+        raise ValueError("DEV manifest IDs differ from the frozen scoring/alias plan")
 
     output_root.mkdir(parents=True, exist_ok=True)
     allowed = {"preflight"}

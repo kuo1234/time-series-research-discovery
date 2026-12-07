@@ -1,0 +1,26 @@
+{
+  "n_manifest": 33,
+  "n_evaluated": 33,
+  "n_skipped": 0,
+  "skipped_ids": [],
+  "metrics_rows": 4360,
+  "window": 240,
+  "stride": 60,
+  "official_get_metrics": "TSB_AD.evaluation.metrics.get_metrics; pred=mean+3*std",
+  "legal_tau": "per-series train-prefix score 99.5th percentile; >=2 complete 240/60 train windows",
+  "false_episode_gap": 8,
+  "event_tolerance": 8,
+  "code_sha256": "506ea696cfd18b0ec888da99df9ed7206940605ea42b3baa6f6515a7b525ede5",
+  "manifest_sha256": "3ae502adbe19f7bc30ff7bf1d9e54b2bde1a272ca05a6052e7cfa1a8112f7616",
+  "package_versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "TSB-AD": "1.5"
+  },
+  "output_sha256": {
+    "per_series_metrics.csv.gz": "b4564bf3264fddbfc621dda917351f47ce59469c2e3f4a8fcb5aa373ba3e17ff",
+    "summary_by_dataset.csv": "9090d4b4ca7a4798870166f524b1c6bd4f2c3e4e914f684e4d7e5025619332dc",
+    "summary_by_family.csv": "5c2bbed5d32f2b74c381b0581307a3c816a6559fa9367afc748ceffa675c1601"
+  }
+}

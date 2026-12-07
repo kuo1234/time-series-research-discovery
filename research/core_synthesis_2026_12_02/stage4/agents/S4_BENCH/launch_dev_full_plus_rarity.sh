@@ -24,6 +24,7 @@ echo "labels_read=false sealed_paths_read=false metrics_computed=false"
 sha256sum \
   "${CODE}/prepare_dev_full_plus_rarity.py" \
   "${CODE}/s4_vit4ts.py" \
+  "${CODE}/s4_nuisance.py" \
   "${CODE}/s4_alias_duplicates.py" \
   "${CODE}/launch_dev_full_plus_rarity.sh" \
   "${CODE}/merge_dev_full_plus_rarity.py" \
