@@ -196,3 +196,8 @@
 - 動機：S4_BLINDV 盲測代理獨立提出 soft recurrence plot（R_ij = 1 − exp(−|z_i − z_j|/.10)），UCR top-1 有訊號但 VUS-PR 未確立；PCW 的增益假說是「細微周期形態差異落在低變異方向」。RP 把周期／狀態關係轉成密集紋理，兩者可能互補。
 - 設計：Own(x) 同折線圖；240 點視窗、stride 60；uint8 灰階 RP；同凍結 CLIP layer-12 token；同 OEWK 每參考視窗距離（R ≤ 400、排除時間重疊）；readout 依 BLINDV 為 patch grid 的列／行平均。臂：RP_RAW_k3／x30、RP_PCW_k3／x30；折線圖對照取 e18_split_all.csv 同清單。
 - 判準（事前寫下）：主要看 RP_PCW_k3 − LP_PCW_k3 與 RP_PCW_x30 − LP_PCW_x30 的組級 CI；分層 UCR／非 UCR／多事件；另報逐序列 max 的互補 oracle（不是可部署方法）。這份清單已曝光且用於選 X，結果只作探索。
+- E19 結果（153 條／93 組，lab VUS-PR sw=100，組級 bootstrap 10,000）：
+  - RP 對折線圖（LP）：RP_RAW_k3 − LP_RAW_k3 全體 −.044 [−.080,−.009]；UCR +.069 [−.005,+.155] 12/6；多事件 −.025；非 UCR −.112。RP_PCW_k3 − LP_PCW_k3 全體 −.128 [−.173,−.085]（UCR −.080、多事件 −.089、非 UCR −.176）；RP_PCW_x30 − LP_PCW_x30 −.168。→ RP＋PCW 結合為負結果。
+  - **交互作用在 RP 上重現**：RP_PCW_k3 − RP_RAW_k3：UCR +.077 [.035,.121] 14/4、多事件 −.134 [−.217,−.059]、非 UCR −.058 [−.105,−.015]。RP_PCW_x30 − RP_PCW_k3：UCR −.114 [−.162,−.071]、多事件 +.088 [.024,.158]。方向與折線圖完全一致 → 「幾何 × 型態」與「近鄰統計 × 型態」不是折線圖渲染特有。
+  - 互補 oracle（逐序列取大，非可部署）：max(LP_PCW_x30, RP_PCW_k3) − LP_PCW_x30 全體 +.027 [.015,.041]、UCR +.085 [.040,.136]。
+  - 限制：同一份已曝光、已用於選 X 的清單；RP 實作與 BLINDV 不同（Own 正規化、uint8 量化、R ≤ 400、本機 lab readout）。

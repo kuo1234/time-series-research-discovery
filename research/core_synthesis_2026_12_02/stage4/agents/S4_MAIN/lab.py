@@ -15,15 +15,17 @@ from pathlib import Path
 
 import numpy as np
 
-SP = Path("/private/tmp/claude-501/-Users-kuo-Desktop-code-time-series-research-discovery/5fb41114-37c0-41ee-8ecd-4fa51445ddbd/scratchpad")
+# Remote/other-host override (defaults = original local MPS setup): S4LAB_SP, S4LAB_DEVICE, S4LAB_CACHE, S4LAB_LEDGER, S4LAB_WEIGHTS.
+SP = Path(os.environ.get("S4LAB_SP", "/private/tmp/claude-501/-Users-kuo-Desktop-code-time-series-research-discovery/5fb41114-37c0-41ee-8ecd-4fa51445ddbd/scratchpad"))
+DEVICE = os.environ.get("S4LAB_DEVICE", "mps")
 A = SP / "assets"
 for p in [A / "remote/s2h", A / "remote/i96_code_v5/vendor_i94", A / "remote/i96_code_v5", A / "remote/s2c", A / "remote/vlm4ts_src"]:
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
-WEIGHTS = A / "weights/vit_b_16_plus_240-laion400m_e31-8fb26589.pt"
-CACHE = SP / "main/cache"
+WEIGHTS = Path(os.environ.get("S4LAB_WEIGHTS", A / "weights/vit_b_16_plus_240-laion400m_e31-8fb26589.pt"))
+CACHE = Path(os.environ.get("S4LAB_CACHE", SP / "main/cache"))
 CACHE.mkdir(parents=True, exist_ok=True)
-LEDGER = Path(__file__).resolve().parents[2] / "ledger/stage4_ledger.jsonl"
+LEDGER = Path(os.environ.get("S4LAB_LEDGER", Path(__file__).resolve().parents[2] / "ledger/stage4_ledger.jsonl"))
 
 _ENC = None
 
@@ -32,7 +34,10 @@ def enc():
     global _ENC
     if _ENC is None:
         import s2_fork_encoder as fe
-        _ENC = fe.ForkEncoder(WEIGHTS, device="mps", bs=64)
+        if DEVICE == "cuda":
+            import torch
+            torch.cuda.set_per_process_memory_fraction(0.08)
+        _ENC = fe.ForkEncoder(WEIGHTS, device=DEVICE, bs=64)
     return _ENC
 
 
@@ -84,14 +89,14 @@ def tokens(imgs, layers=(12,), tag="lab"):
     import torch
     t0 = time.perf_counter()
     out = enc().tokens(imgs, layers=layers)
-    torch.mps.synchronize()
+    (torch.cuda.synchronize() if DEVICE == "cuda" else torch.mps.synchronize())
     sec = time.perf_counter() - t0
     res = {L: out[L].detach().float().cpu().numpy().reshape(len(imgs), 225, -1).astype(np.float16) for L in layers}
     np.savez(f, **{f"L{L}": v for L, v in res.items()})
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
     with open(LEDGER, "a") as fh:
         fh.write(json.dumps({"agent": "S4_MAIN", "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "purpose": tag,
-                             "n_forward": int(len(imgs)), "gpu_seconds": round(sec, 3), "device": "mps",
+                             "n_forward": int(len(imgs)), "gpu_seconds": round(sec, 3), "device": DEVICE,
                              "code_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:16],
                              "inputs_sha256": _sha(imgs)[:16], "status": "ok"}) + "\n")
     return res
@@ -103,7 +108,7 @@ def knn_grid(Zq, Zr, excl, k=3, mode="cross"):
     'nbr': positions within +-1 column (and same row band +-1).  -> [n,N] k-th smallest over allowed ref windows."""
     import torch
     F = torch.nn.functional
-    dev = "mps" if torch.backends.mps.is_available() else "cpu"
+    dev = DEVICE if DEVICE == "cuda" else ("mps" if torch.backends.mps.is_available() else "cpu")
     zq = F.normalize(torch.from_numpy(np.asarray(Zq, np.float32)).to(dev), dim=-1)
     zr = F.normalize(torch.from_numpy(np.asarray(Zr, np.float32)).to(dev), dim=-1)
     n, N, D = zq.shape
