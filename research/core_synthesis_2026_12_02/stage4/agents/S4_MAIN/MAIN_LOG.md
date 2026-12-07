@@ -212,3 +212,8 @@
 - **DEV-B 評估**（234 條／170 組，多事件依 E15 規則重建＋E13 清單）：主要對比 R1 − PCW-x30（DEV-A 最佳固定臂）；另報 R1 − PCW-k3、R1 − raw-k3（OEWK）、oracle max(PCW-k3, PCW-x30) 的缺口補回比例；分層與排除 PROTO 4 組的敏感度。
 - 判準：DEV-B 上 R1 − PCW-x30 的 95% CI 下界 > 0 → 值得外部確認；點估計 > 0 且補回 ≥ 30% oracle 缺口 → 弱支持；否則負結果。DEV-B 有 4 組曾進入選模（PROTO-12），不是乾淨確認。
 - 相關先例：Ma, Zhao & Akoglu（2023）的內部評估策略回顧（多數無效）；kNN 偵測器 k 值與「遮蔽效應」（clustered anomalies masking）；MuSc 的 interval average。
+
+## S4_LIT 第 4 輪（文獻，2026-12-07）
+- E21：本次檢索未找到完整規則（同一 token 幾何下 x30/k3 比值、top 窗／全窗中位數比、逐序列路由）的直接先例；構件有先例：無監督內部選模（Ma, Zhao & Akoglu 2023；AutoUAD ICLR 2025；MetaEns ICML 2026；Idan 2024）、adaptive k（Niihori et al. NeurIPS 2025 的 deep-kNN selective inference 指出「逐點取使分數最大的 k」是常見 heuristic）、比例聚合（MuSc、PatchEAD）。
+- **措辭修正（不改規則）**：RR 在推論時不讀標籤，但 τ 以 DEV-A 標註的 VUS-PR 選出 → E21 應稱「測試時 label-free 路由、開發集監督校準」，不是完全無監督選模。
+- 未測候選（0 新 encode）：(1) 逐 patch 距離曲線 knee 的局部尺度選擇；(2) E21 RR 的參照集 block-subsample 穩定性閘門；(3) 互惠鄰居支持度；(4) LOF 式局部密度比。依 E20、E21 結果決定是否執行。
