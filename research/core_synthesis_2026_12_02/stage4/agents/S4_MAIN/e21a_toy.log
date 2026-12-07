@@ -1,0 +1,9 @@
+{"source": "253_SVDB_id_17_Medical_tr_17803_1st_17903", "variant": "none", "RAW_RR": 0.8489, "PCW_RR": 0.8931}
+{"source": "253_SVDB_id_17_Medical_tr_17803_1st_17903", "variant": "single", "RAW_RR": 0.6958, "RAW_k3|VUS_PR": 0.9795, "RAW_x30|VUS_PR": 0.9853, "PCW_RR": 0.796, "PCW_k3|VUS_PR": 0.9491, "PCW_x30|VUS_PR": 0.9855}
+{"source": "253_SVDB_id_17_Medical_tr_17803_1st_17903", "variant": "repeat5", "RAW_RR": 1.1074, "RAW_k3|VUS_PR": 0.9475, "RAW_x30|VUS_PR": 0.9997, "PCW_RR": 0.8387, "PCW_k3|VUS_PR": 0.6939, "PCW_x30|VUS_PR": 0.9964}
+{"source": "237_SVDB_id_1_Medical_tr_11587_1st_11687", "variant": "none", "RAW_RR": 0.9699, "PCW_RR": 0.9482}
+{"source": "237_SVDB_id_1_Medical_tr_11587_1st_11687", "variant": "single", "RAW_RR": 0.8865, "RAW_k3|VUS_PR": 0.9179, "RAW_x30|VUS_PR": 0.9179, "PCW_RR": 0.9241, "PCW_k3|VUS_PR": 0.9179, "PCW_x30|VUS_PR": 0.9179}
+{"source": "237_SVDB_id_1_Medical_tr_11587_1st_11687", "variant": "repeat5", "RAW_RR": 1.1188, "RAW_k3|VUS_PR": 0.2897, "RAW_x30|VUS_PR": 0.8301, "PCW_RR": 0.961, "PCW_k3|VUS_PR": 0.09, "PCW_x30|VUS_PR": 0.3496}
+{"source": "172_MITDB_id_3_Medical_tr_27274_1st_27374", "variant": "none", "RAW_RR": 0.9106, "PCW_RR": 0.9205}
+{"source": "172_MITDB_id_3_Medical_tr_27274_1st_27374", "variant": "single", "RAW_RR": 0.5736, "RAW_k3|VUS_PR": 0.9855, "RAW_x30|VUS_PR": 0.9853, "PCW_RR": 0.7223, "PCW_k3|VUS_PR": 0.9706, "PCW_x30|VUS_PR": 0.9828}
+{"source": "172_MITDB_id_3_Medical_tr_27274_1st_27374", "variant": "repeat5", "RAW_RR": 1.0079, "RAW_k3|VUS_PR": 0.492, "RAW_x30|VUS_PR": 0.9995, "PCW_RR": 0.8554, "PCW_k3|VUS_PR": 0.299, "PCW_x30|VUS_PR": 0.9581}
