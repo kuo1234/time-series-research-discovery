@@ -309,3 +309,8 @@
 - **機制預測（事前寫下，次要，DEV-A 與 DEV-B 都報）**：P1 幾何×近鄰統計交互作用在 PREF 下縮小（I_PREF_PCWp − I_SELF_PCWs < 0）；P2 多事件層中「事件中位長度 vs PCW x30−k3」的 Spearman 在 PREF 下低於 SELF（S4_WHY 的長度線索：自我解釋需要測試段內的副本，前綴參考不含它們）；P3 多事件層 PCW−RAW（k3）在 PREF＋PCWp 下高於 SELF＋PCWs；P4 白化統計量來源：PCWp − PCWs 在 SELF、PREF 下分別報。
 - 敏感度（只報告）：前綴 ≥ 10 個視窗子集；前綴標籤乾淨子集（prefix_pos=0，標籤只用於這個診斷）。toy（S4_ONLINE／E21-A1 同三個來源，single／repeat5，train_end=1200）只作機制診斷：預期 PREF 臂在 repeat5 上不像 SELF_PCWs_k3 那樣崩潰。
 - 限制：多事件序列前綴多半只有 500 點（5 個視窗）；DEV-A 合格多事件約 68 條（≥10 窗）～更多（≥5 窗）；TSB-AD 前綴不保證乾淨（S4_ONLINE：22/59 多事件前綴含異常標籤）；DEV-A／DEV-B 皆已曝光，結果只算探索性檢驗。
+
+## Owner 開啟 Stage 5（2026-12-08）
+- 新方向：重新審視 R1–R6、Stage 1–4 所有正負結果；不再侷限於 kNN／白化／距離／記憶聚合；**解除凍結 CLIP 與完全免訓練的硬限制**（可改 attention／token、adapter、LoRA、PEFT、微調、結合其他模型）；仍以 ViT4TS 為基礎、要有明確機制與貢獻、可接受大贏小輸；不要過早收斂成純診斷論文。
+- 共用規則：`stage5/STAGE5_BRIEF.md`（可訓練方法的資料切分：訓練／選擇只用 DEV-A 的 group-wise CV，DEV-B 只作一次性開發驗證，確認需要新的來源互斥未曝光資料）。
+- 第一批（只讀／設計，不訓練）：S5_HIST（失效機制分類、所有可訓練方案失敗的具體原因）、S5_LIT（可訓練／改架構的視覺 AD 與 TSAD 文獻：AnomalyCLIP、AdaCLIP、InCTRL、SCLIP／ClearCLIP 類 attention 修改、條件式 AD、反事實證據、TSFM 的 AD 微調）、S5_DATA（DEV-A K-fold、未曝光確認資料、輔助訓練資料）、S5_IDEA_A（知情構想）、S5_IDEA_B（盲測構想）。E22 照原規則跑完，結果作為 Stage 5 的輸入。
