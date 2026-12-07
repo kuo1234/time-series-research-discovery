@@ -1,0 +1,34 @@
+{
+  "geometry_soft_targets": {
+    "status": "PASS",
+    "series": 289,
+    "windows": 62637,
+    "mapping": "column j -> original points s+16*j through s+16*j+15, inclusive",
+    "tail_window": "all final windows start at T-240",
+    "soft_target": "mean of the 16 point labels in the column"
+  },
+  "zero_training_baseline_parity": {
+    "status": "FAIL",
+    "series": 289,
+    "arms": [
+      "RAW_k3",
+      "RAW_x30",
+      "PCW_k3",
+      "PCW_x30"
+    ],
+    "comparisons": 1156,
+    "comparisons_over_tolerance": 578,
+    "tolerance": 1e-6,
+    "maximum_absolute_difference": 0.02344476202498813,
+    "worst_case": {
+      "series": "374_UCR_id_72_Medical_tr_2500_1st_7000",
+      "arm": "PCW_k3",
+      "recomputed_VUS_PR": 0.47943377096726236,
+      "registered_VUS_PR": 0.5028785329922505,
+      "absolute_difference": 0.02344476202498813
+    }
+  },
+  "smoke_test": "BLOCKED_NOT_RUN",
+  "formal_oof_training": "NOT_RUN",
+  "oof_metrics_and_bootstrap": "NOT_GENERATED"
+}

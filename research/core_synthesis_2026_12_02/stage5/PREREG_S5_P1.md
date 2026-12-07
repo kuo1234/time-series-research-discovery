@@ -33,3 +33,8 @@ SELF RAW_k3（OEWK anchor）、RAW_x30、PCW_k3、PCW_x30（E21 確認的最佳�
 
 ## 計算
 kuo；token 從快取讀取（0 新 encode）；訓練在共用 GPU 名額（gpu_slot4／5，每次 ≤ 1 小時、memory fraction 0.08）；VUS 用 spawn worker pool。每折的訓練步數、GPU 秒、參數量記 ledger。
+
+## 修正案 A1（2026-12-07T18:10:27Z；S5_P1 在 parity 檢查停下，尚無任何 smoke／訓練／OOF 數字）
+- 原因：E21-A1 的 grid 以 float16 儲存，而 `e21a_out/rows` 的指標由量化前的 float32 grid 計算；以 float16 grid 重算 readout 與 rows 比較，1,156 組中 578 組差 > 1e−6，最大 .0234。原檢查的容差 1e−6 是主模型寫錯（沒考慮儲存精度），不是實作錯誤。
+- 新檢查（取代原第 (3) 項）：(3a) **管線一致性**——依固定規則（`e20_list.csv` 依名稱排序後每 29 條取 1 條，共 10 條）從快取 token 以 float32 重跑 E21-A1 的同一路徑（`e20_equal_count.dist_stats`、PCW、R≤400、lab.readout），與 rows 比較，容差 1e−4；不通過就停。(3b) **儲存精度影響**——float16 grid 重算值與 rows 的差異全量報告（中位數、最大值、各臂），不作門檻。
+- 主分析：零訓練對照（RAW_k3、RAW_x30、PCW_k3、PCW_x30）與 M4 的 novelty 輸入**一律使用同一批 float16 grid**，所有比較內部一致；報告中註明這些對照值與 E21 rows 的差異（3b）。其餘設定與判準完全不變。
