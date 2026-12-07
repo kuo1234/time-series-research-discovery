@@ -266,3 +266,19 @@
 - 追加 4 個探索代理（共用規則 `agents/EXPLORE_BRIEF.md`）：S4_GRAPH（與主體的圖連通性，取代局部罕見度）、S4_POP（同家族其他來源組的 `_tr_` 前綴作族群參照，取代序列自參照）、S4_WINCLIP（同一 CLIP 的文字塔做 WinCLIP 式語意判讀）、S4_INTERNAL（ViT 內部跨層軌跡／attention／高範數 token 等單窗訊號）。後兩者各 ≤25,000 forwards。全部只用 DEV-A、先 ≤40 條 pilot。
 - S4_GRAPH（與主體圖連通性，PPR）：PILOT_NO_SIGNAL_STOP。40 條 pilot（MULTI/UCR/NONUCR 27/10/3）主要對比 MULTI RAW-PPR − RAW-x30 −.384 [−.494,−.269]（3/24）；全體 − RAW-k3 −.236 [−.349,−.116]。toy repeat5 只有 2/3 來源不崩潰（另一個 .053）。0 forwards。依預登記停止。
 - S4_TRANS：toy 通過（repeat5 3/3 來源 TS 比 PCW-k3 高 ≥ .10；唯一通過重複異常 toy 的新框架方法）。主模型追加的資源門檻寫得不當：pilot 只有 3 條、MULTI 1 組（−.2095），不足以判去留——主模型的錯。改為 40 條分層 pilot（MULTI 25／UCR 10／NONUCR 5，seed 事先寫入預登記，已曝光內容如實揭露），MULTI 層 TS − RAW_x30 點估計 > 0 才跑全量。
+- S4_BLINDX（盲測）：30 組 pilot，CLIP 文字錨定（CLIP_TEXT）與可逆事件／regime 分割（REVERSIBLE）對四個對照臂的 VUS-PR 差與 CI 全負（CLIP_TEXT − RAW_k3 −.363 [−.493,−.237]；REVERSIBLE − RAW_k3 −.177 [−.275,−.084]）；反事實遮除（H2）未實測。9,045 forwards。依預登記停止。
+
+## S4_REVIEW R4（網頁版 GPT，審查 commit 0ad8258）——全部採用
+- 原文：`reviews/S4_REVIEW_R4.md`。判決 REVISE_BEFORE_ANALYSIS：E21-A1 研究設計與 router 核心接受；評估器完整性需 E21-A2；凍結的統計量、門檻、seed 一律不改。
+- 審查時主模型尚未執行 e21a_analyze.py、未看任何 E21-A1 數字；本段寫入時仍是如此。
+
+## E21-A2 修正案（2026-12-07T13:15:45Z；只改評估器，路由器輸出不重跑）
+新評估器 `e21a2_analyze.py`（取代從未執行的 `e21a_analyze.py`），回歸測試 `test_e21a2_analyze.py`（15/15 通過＋分片 log 檢查 3/3）。**凍結不變**：PCW RR 主統計量、top-23、RR 有效門檻（n_ok ≥ 10、1e-6、1e-12）、structural（中位 c ≤ 10）、fallback = PCW-x30、DEV-A 組加權選 τ、DEV-B 主要對比、PROTO 4 組、δ_min = +.015、harm −.010、oracle gap ≥ .01、補回 ≥ 30%、bootstrap 10,000 與 seed 202712070211。
+1. **A2-01 完整性與身分**：JSON 的 series 必須等於檔名與清單；清單、split manifest、series manifest 無重複 ID；crop 必須是 bool 且相等；T 必須等於 `data_manifests/dev_series_v1.csv` 的 T（crop 則 min(T, 40000)），n 等於由該 T 推得的視窗數，n_ref 等於參考抽樣規則的值；code_sha 必須等於 `e3b4c158dd2ef6d5`（commit dd49b90 的 router）；no_positive 必須以標籤核驗（--check-labels）否則 fail-closed；記錄清單、manifest、評估器與全部結果檔的 SHA-256。
+2. **A2-02 RR 有效性**：valid = RR 有限（isfinite，不是 notna）且 RR_reason == ok 且 structural 為 bool False 且 n_ok ≥ 10；reason=ok 時 RR、structural、n_ok、ntop、c_med、top_frac 必須存在且合法；reason ∈ {too_few_ok_windows, degenerate_median} 時 RR 必須為 null（合法 fallback）；reason = nonfinite_tokens（評分臂本身無效）→ fail-closed，不視為 fallback；未知 reason → fail-closed。固定政策 ALWAYS_K3 不使用 RR，因此不受 RR 有效性限制（數值 τ 政策則 invalid／structural 一律 fallback）。
+3. **A2-03 退化與空集合**：DEV-A 完全沒有有效 RR → 只剩固定政策 → NEGATIVE_DEGENERATE_TAU（不再 IndexError）；清單中每個 split × stratum 都必須有合法資料，否則 fail-closed；Level B 的分層傷害檢查以清單中的預期分層為準。
+4. **A2-04 τ 規則消歧義（不改選模結果的規則）**：相同 DEV-A 路由 mask 保留最先出現（最低 q）的候選；最長連續區段以去重後候選索引計；等長時取中點 q 最接近 50，再平手取較低 q；區段內取較低的中間元素；固定政策平手時 ALWAYS_X30 優先於 ALWAYS_K3；輸出原始 q→合併對應。
+5. **A2-05 反方診斷（只作診斷）**：RR、RRk、RRsym、RR_pct 四者都報逐序列 AUROC 與組級 Spearman，分「有限值」與「operationally valid」兩個樣本，同一診斷的統計量與效能差用同一組樣本，附序列數／組數；各 split／stratum 的 valid、structural、原因碼比例（序列與組加權）；eligible-only 路由效能與 constrained oracle 只作診斷，不取代主要 estimand；frac_k3 分序列與組加權。
+6. **A2-06 主要判決隔離**：先計算並原子寫入 `decision.json`（只含 PCW 路由、DEV-B、VUS-PR 的主要判決與 Level A／B），之後才算 RAW 路由、AUC-PR、分層表與診斷，寫入 `secondary.json`／`results.csv`，錯誤以 traceback 記錄、不影響 decision.json；JSON 一律 allow_nan=False（不可計算者為 null）；輸出目錄以結果檔指紋命名（run_<sha12>），舊輸出不會被誤認。
+7. **A2-07 遠端輸出證據（不揭露數值）**：523 個結果檔、0 損毀、0 殘留暫存檔、523 個 NPZ；code_sha 全部 `e3b4c158dd2ef6d5`；device 全為 cuda；分片 N=2（278＋245）。正式執行加上 --logs 與 --official：每條序列必須恰好出現在一個分片 log，且分片等於 sha256(name) 前 32 bits mod 2。
+8. **A2-08**：本修正案、評估器與測試先 commit，再在遠端以 --official 執行一次；結果原樣回報。
