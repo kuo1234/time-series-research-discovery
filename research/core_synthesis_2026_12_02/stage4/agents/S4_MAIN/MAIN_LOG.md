@@ -299,3 +299,13 @@
 - Owner 提供 NeurIPS 2026 時序論文整理（未核實）→ 派 S4_NIPS_A（RAMSAD、ViRe、RR-MoA；路由／檢索）、S4_NIPS_B（COMET、TENET、TimeFT、EntroPE；記憶／tokenization）、S4_NIPS_C（Tiny but Trusted、dStructAD、GAPS、STAR、CAPS、Anlu 等；並核實整理本身）。全部先核實存在與收錄，只讀不跑。
 - S4_WHY（移植失敗的前提稽核，DEV-A only，0 encode）：主模型的「缺乾淨正常參考」假說**只部分成立**——MuSc 本來就用未標註測試影像互評、BERT-whitening 也可用未標註語料；更關鍵的是**資料單位**（獨立影像 vs 同序列高度重疊的滑窗）、正常 patch 比例、語意對齊、監督訊號與評估契約不同，且多數移植不是忠實複現。新發現（相關、非因果、標籤相依）：MULTI 層內，**事件中位長度**與 PCW-x30 − PCW-k3（rho +.539）及幾何×近鄰統計交互作用（rho +.526）強相關，**事件數**則幾乎無關（+.057／+.043）；全體的 event_count 相關（−.285）是分層組成混淆。→ k3 的「遮蔽」更像是**長異常跨多個不重疊視窗而自我解釋**，不是「事件重複次數」。
 - S4_NIPS_A／B／C：清單中 17 篇中 15 篇可在 NeurIPS 2026 官方頁核實（Anlu、NCL 無法核實）；所有被核實的方法都依賴 ViT4TS 沒有的前提之一：監督（歷史效能知識庫、微調、任務標籤）、獨立正常參考（正常為主的訓練資料）或領域結構（離散狀態、多個同領域資料集）。
+
+## E22 規則凍結（2026-12-07T15:16:42Z；Owner 選擇「放寬：引入獨立正常參考」；任何 E22 數字之前）
+- 問題：ViT4TS 的失效是否來自「轉導式自參照」（正常記憶＝含異常的測試序列、白化統計量也來自它）？以 TSB-AD 本來定義的半監督設定測：每條序列自己的 `_tr_` 訓練前綴當獨立正常參考。上游 FIXED／M0 是全序列逐位置中位數（同樣自參照），所以這是新的一臂；概念上就是 PatchCore／PaDiM 式「正常訓練集記憶」，不主張新穎算子，主張的是診斷。
+- 程式：`e22_prefix.py`（code_sha b2af845e18d5dd85）、`e22_analyze.py`；清單 = `e21_list.csv`（DEV-A 289、DEV-B 234）。0 新 encode（權重路徑停用，cache miss 會報錯而不是 encode）。
+- 設計：參考 {SELF＝同序列不重疊視窗（R≤400），PREF＝完全落在前綴內的視窗（R≤400，排除重疊）} × 幾何 {RAW、PCWs＝全序列估計的 PCW、PCWp＝只用前綴估計、套用到全序列的 PCW} × 統計 {k3、x30} = 12 臂。只評估測試段 t ≥ train_end（所有臂同一區段）；沒有任何合法參考的 query 視窗不參與 stitch（不填 0），沒有被任何有效視窗覆蓋的測試點填該臂測試段中位數並計數。
+- 資格（label-free）：前綴 ≥ 5 個視窗且至少 1 個 query 視窗；指標可定義性：測試段至少 1 個正點。
+- **主要判決**（DEV-B 合格序列、測試段 VUS-PR、組級 paired bootstrap 10,000、seed 202712070221）：在 DEV-A 合格序列上，從 6 個 PREF 臂選組平均最高者（平手依 ARMS 順序），在 DEV-B 比較「選中的 PREF 臂 − SELF_PCWs_x30」（SELF_PCWs_x30 = E21 確認的最佳固定自參照臂）。層級 A：CI 下界 > 0 → SUPPORTED；點估計 > 0 → WEAK_SUPPORT；否則 NEGATIVE。層級 B（值得外部確認，全部成立）：A=SUPPORTED；點估計 ≥ +.015；排除 PROTO 4 組後 CI 下界 > 0；對 SELF_RAW_k3、SELF_RAW_x30 的點估計 ≥ −.010；沒有分層的 CI 上界 < 0。
+- **機制預測（事前寫下，次要，DEV-A 與 DEV-B 都報）**：P1 幾何×近鄰統計交互作用在 PREF 下縮小（I_PREF_PCWp − I_SELF_PCWs < 0）；P2 多事件層中「事件中位長度 vs PCW x30−k3」的 Spearman 在 PREF 下低於 SELF（S4_WHY 的長度線索：自我解釋需要測試段內的副本，前綴參考不含它們）；P3 多事件層 PCW−RAW（k3）在 PREF＋PCWp 下高於 SELF＋PCWs；P4 白化統計量來源：PCWp − PCWs 在 SELF、PREF 下分別報。
+- 敏感度（只報告）：前綴 ≥ 10 個視窗子集；前綴標籤乾淨子集（prefix_pos=0，標籤只用於這個診斷）。toy（S4_ONLINE／E21-A1 同三個來源，single／repeat5，train_end=1200）只作機制診斷：預期 PREF 臂在 repeat5 上不像 SELF_PCWs_k3 那樣崩潰。
+- 限制：多事件序列前綴多半只有 500 點（5 個視窗）；DEV-A 合格多事件約 68 條（≥10 窗）～更多（≥5 窗）；TSB-AD 前綴不保證乾淨（S4_ONLINE：22/59 多事件前綴含異常標籤）；DEV-A／DEV-B 皆已曝光，結果只算探索性檢驗。
