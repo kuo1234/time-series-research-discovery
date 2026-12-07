@@ -427,3 +427,16 @@ N0、N1、BEN、W 的 FAR 與 ZFUSE 相同。
 - **【事實＋推論】** stitched LMP 中 SHIFT128 中心與其 9–32 點 halo 的平均水準相近（2.52 vs 2.07–2.26），解釋了已測 halo 抑制為何削減覆蓋；但逐 view grid 仍有小幅正對比，不是不可分離定理。matched-FP 下原始 ViT4TS 的覆蓋優勢部分由其較高工作點解釋。
 - **判決**：本輪沒有找到在新資料上全面保留原始 ViT4TS 能力又帶來增量的方法。最穩健的論文定位是「有預先登記負結果的實證診斷」：Stage 2 失效拆解、工作點對結論的影響、合成→真實的不轉移、ViT4TS 在真實異常上的排序穩定性。CONF3 有已揭露的來源重疊（E2），H5 在敏感度分析下不變。
 - **計算**：9,975／12,000 新 forward（CONF2 重 encode 5,103，243/243 token 與 Stage 2 逐位相同；CONF3 4,872），ledger forward 計時 51 秒，0 訓練；剩 2,025 未用。
+
+---
+
+## 14. Stage 4（2026-12-06～07；真實資料驅動研究，append）
+
+完整報告：[`stage4/STAGE4_REPORT.md`](stage4/STAGE4_REPORT.md)｜索引：[`stage4/README.md`](stage4/README.md)｜預先登記：[`stage4/PREREG_S4.md`](stage4/PREREG_S4.md)（commit `485bf77`）、修正案 [`stage4/PREREG_S4_A1.md`](stage4/PREREG_S4_A1.md)（`a7b7908`）｜偏差：[`stage4/CONF4_DEVIATIONS.md`](stage4/CONF4_DEVIATIONS.md)｜反方審查：[`stage4/reviews/`](stage4/reviews/)（R1、R2）。本節不改寫 §0–§13；衝突處以本節為準。
+
+- **【事實】Stage 3「UCR 上原始 ViT4TS 排序最好」只在標註裁切＋m=4 數值對照下成立**；完整長度下周期 discord 是強對手、兩者互補。
+- **【事實】開發資料**：每序列 token 幾何正規化 PCW（每 patch 位置置中＋ZCA 白化，再做 OEWK）在 UCR-linked 序列大幅改善排序（DEV-A 18 組 +.226 [.153,.306]；DEV-B 13 組 +.185，排除進入過選模的 4 組後 +.166；正式 harness +.211），但在多事件序列有害（185 組 −.085）；比例式稀有度（MuSc／RareCLIP 式 30%）與 PCW 有交互作用。
+- **【事實】外部確認（INCART 12 筆／10 病患、MCM 50 條／8 domain）**：主假說 H1（PCW vs OEWK）−.043 [−.128,+.039] 未達；H4（MCM）未達；修正案 H6–H8 未達；只有次要 H3（PCW vs MatrixProfile）達標。OEWK 相對原始 ViT4TS 在 INCART 同 readout +.186（10/10，描述性）。INCART 前綴排除規則使 75→12 筆，改變了評估對象（協定設計失誤）。
+- **【事實】負結果**：NWP、部分白化、融合、截斷秩、光譜分割、跨序列自監督度量學習、P3 adapter 真實轉移（+.006）皆不成立；盲測代理六個候選都未在 VUS-PR 上確立增益（recurrence plot 在 UCR top-1 有訊號）。
+- **判決**：不是新偵測器；最穩健的論文定位是「帶預登記外部檢驗的離線視覺 TSAD 實證診斷：token 幾何與近鄰統計何時改善、何時傷害排序」。下一步：來源互斥、事前依異常型態分層的外部重驗（不以首分鐘正常為入選條件）。
+- **計算**：確認 run 99,686 forwards／92,273 GPU 秒；DEV 全量（900 條、630,493 forwards）進行中；主方法 0 訓練。

@@ -1,13 +1,13 @@
 # S4_BLINDV：真實 DEV-A 下的視覺時序異常偵測盲測
 
-> **執行狀態：GPU 與 CPU 基線已完成；使用 repo 正式版 harness 的 CPU 評估正在執行。** 33/33 DEV-A 序列完成 31,413 次 forward，GPU 摘要 SHA-256 為 `33b060f4d5ba4a4d3451d84099901134a1598c396d021db244ffbb8d9e0fc660`；slot 4 已釋放。基線也已產生 33 個逐序列檔。先前兩輪評估分別漏讀基線、使用版本不一致的遠端 harness，均不採信。
+> **執行狀態：GPU、CPU 基線與正式評估均已完成。** 33 個 DEV-A 群組（UCR 17、TSB-AD-U 16）全數評估，0 跳過、19 個方法（8 個 ViT 臂、11 個 CPU 基線）、10,355 筆逐序列 metrics。主要結果：group-mean whole-series VUS-PR 為 RP row/column `0.4681`、OEWK-LMP `0.4612`、Matrix Profile `0.2919`；RP 相對 OEWK-LMP 的 paired bootstrap 差值為 `+0.0069`，95% CI 跨 0，故尚無 VUS-PR 改善證據。GPU 共 31,413 次 forward，slot 4 已釋放。
 
 【事實】DEV-A 試驗集預先選定 33 條序列、33 個不同 `group_id`（UCR 17、TSB-AD-U 16）；選取規則與 hash 見 `selection_dev_a.csv`。
 【事實】我已先檢視 33 條原始波形與逐點標註，接著檢視兩個候選表示的事件窗影像；圖檔見 `contact_sheet.png`、`candidate_representations.png`。
 【假說】應測量三種不同瓶頸：跨位置任意 patch 配對遺失局部形狀、折線圖對斜率／曲率的編碼、以及稀疏折線對週期時間關係的編碼。
 【事實】首次 runner 因 `torch.cuda.mem_get_info()[0] < 10 GiB` 的程式門檻而退出；沒有執行模型 forward。依主模型指示修正後，GPU pilot 已完成 33/33，摘要 SHA-256 如上；31,413 次 forward 已同步至本機 ledger，slot 4 已由 trap 釋放。
-【事實】CPU 基線已完成 33 條；第一輪 metrics 因 wrapper 與當時遠端 harness 的 baseline 路徑語意不一致，只評估到 8 個 ViT 方法。第二輪雖修正路徑，但遠端 harness SHA-256 `506ea696…ede5` 與 repo 正式版不同；該輪亦不採信。目前遠端已同步 repo 正式版 harness（SHA-256 `f2665ca1…40f`），wrapper 使用其預期的 `out/baselines` 路徑，正式版評估正在重跑。
-【推論】待修正評估完成並核實 Matrix Profile 等基線皆納入後，才能對新方法或 ViT4TS 相對 Matrix Profile 作效能判斷。
+【事實】CPU 基線已完成 33 條；第一輪 metrics 因 wrapper 與當時遠端 harness 的 baseline 路徑語意不一致，只評估到 8 個 ViT 方法。第二輪雖納入基線，但遠端 harness SHA-256 `506ea696…ede5` 與 repo 正式版不同；兩輪輸出均不採信。最終使用 repo 正式版 harness，`evaluation_run.json` 記錄程式 SHA-256 `f2665ca158648b23721a53174c1e571a61d93b29bbd015442602d08c6ebbc40f`，並確認 19 個方法均納入。
+【推論】在這組 DEV-A group-mean 結果中，OEWK-LMP 的 VUS-PR 高於 Matrix Profile；三個新臂中 RP row/column 的點估計最高，但 paired VUS-PR bootstrap 尚不能支持它優於 OEWK-LMP。
 
 ## 1. 範圍、契約與執行狀態
 
@@ -38,7 +38,7 @@ For more detailed error information, run with CUDA_LOG_FILE=stderr
 
 【事實】修正後啟動前的資源檢查顯示 `free -g` Mem row：`121 95 5 0 22 26`（available 26 GiB）；`nvidia-smi` 為 `NVIDIA GB10, [N/A], [N/A], [N/A], 96 %`；slot 4 當時為空閒。runner 自身的正式 gate 隨後記錄 available 30 GiB，`mem_get_info()` 參考值成功回傳 free `4,075,864,064` bytes、total `130,661,208,064` bytes。執行程序使用 `torch.cuda.set_per_process_memory_fraction(0.05)`、batch size 32。外層 shell 預檢曾輸出 `bash: line 1: [: Mem: integer expression expected`（表頭解析錯誤），但沒有中止；runner 內部獨立重新解析 `free -g` 並確認 30 GiB 後才載入模型／開始執行。slot 4 由 trap 管理，完成或失敗時釋放。
 
-【事實】遠端 CPU 強基線已完成 33/33 序列，每序列包含 11 個方法；已同步 33 個基線 `.npz`。目前正在以 repo 正式版 `s4_metrics.py` 重跑官方評估與 group summary。
+【事實】遠端 CPU 強基線已完成 33/33 序列，每序列包含 11 個方法且沒有失敗；已同步 33 個基線 `.npz`。最終官方評估以 repo 正式版 `s4_metrics.py` 完成 33/33、0 跳過。
 
 ## 2. 先驗資料檢視
 
@@ -68,13 +68,31 @@ For more detailed error information, run with CUDA_LOG_FILE=stderr
 
 【事實】Recurrence plot 作為動力系統時間相關視覺化源自 Eckmann、Kamphorst、Ruelle (1987)；Gramian／Markov field 的時序影像化由 Wang & Oates (2015) 系統化。此處只測 recurrence 變體，未將分類結果外推至異常偵測。
 
-## 4. 尚待完成的比較與判決
+## 4. 結果、比較與判決
 
-【事實】所有 ViT 臂與 CPU 基線分數檔已產生；第一輪 metrics 漏讀基線，第二輪使用版本不一致的遠端 evaluator。兩輪輸出均不作結論；目前以 repo 正式版 evaluator 及正確 baseline 路徑重跑，預期納入 Matrix Profile、多尺度 discord、TSB-AD Sub-PCA、POLY、IForest、KShapeAD、Sub-KNN 等基線。
+【事實】最終官方評估使用 TSB-AD `get_metrics` 的 whole-series VUS-PR（`find_length_rank` sliding window），並使用同一 frozen DEV-A selection 計算 whole-series／test-only AUC-PR、test-only VUS-PR、UCR top-1 與 train-prefix 操作點。共 33 個唯一 `group_id`、19 個方法、10,355 列；Matrix Profile 與其餘 10 個 CPU baseline 均已納入。完整設定、套件版本與官方輸出雜湊見 `out/results/evaluation_run.json`。
 
-【待驗證】修正後以 TSB-AD 官方 `VUS-PR`（`find_length_rank` sliding window）為主，另報全序列／test-only AUC-PR、UCR top-1 與合法 train-prefix 操作點；group-level 彙總與 bootstrap 以 `group_id` 為單位，保留每序列長表及寬表。
+【事實】下表均為每個 `group_id` 等權平均；whole-series VUS-PR 同列中位數。UCR top-1 僅在 17 個 UCR 單事件群計算，判定 `argmax(score)` 是否落在事件前後 100 點範圍。
 
-【推論】只有完成上述同資料、同讀出與同評估契約後，才能分類 ViT4TS／MP 各自成功與失敗的族群；目前沒有足夠證據主張任一新臂勝出或失敗。
+| 方法 | whole VUS-PR mean (median) | whole AUC-PR mean | test VUS-PR mean | test AUC-PR mean | UCR top-1 |
+|---|---:|---:|---:|---:|---:|
+| RP_rowcol_PONLY | **0.4681** (0.4722) | **0.4003** | **0.5257** | **0.4324** | **12/17 (70.6%)** |
+| OEWK_LMP | 0.4612 (0.4981) | 0.3671 | 0.5121 | 0.4116 | 8/17 (47.1%) |
+| CTX3x3_PONLY | 0.4436 (0.4882) | 0.3548 | 0.4954 | 0.4085 | 7/17 (41.2%) |
+| OEWK_PONLY | 0.4256 (0.4061) | 0.3240 | 0.4850 | 0.3868 | 7/17 (41.2%) |
+| RGB_LSC_PONLY | 0.4240 (0.4133) | 0.3441 | 0.4714 | 0.3767 | 7/17 (41.2%) |
+| discord_multiscale | 0.3551 (0.2794) | 0.2871 | 0.3867 | 0.3048 | 11/17 (64.7%) |
+| MatrixProfile | 0.2919 (0.1468) | 0.2215 | 0.3194 | 0.2433 | 10/17 (58.8%) |
+
+【事實】whole VUS-PR 按資料集分層時，RP_rowcol_PONLY 在 TSB-AD-U／UCR 的 group mean 分別為 `0.5823`／`0.3605`；OEWK-LMP 為 `0.5748`／`0.3543`；MatrixProfile 為 `0.3321`／`0.2541`。
+
+【事實】以 `group_id` 作 paired bootstrap（10,000 次重抽樣）比較三個新臂與 OEWK-LMP 的 whole VUS-PR：CTX3x3 差值 `−0.0176`（95% CI `[-0.0493, 0.0126]`，13/33 群較高）；RGB-LSC `−0.0372`（`[-0.1231, 0.0470]`，12/33 群較高）；RP row/column `+0.0069`（`[-0.0610, 0.0734]`，17/33 群較高）。三者區間皆跨 0。UCR top-1 的 RP row/column 相對 OEWK-LMP 差值為 `+0.2353`（17 群 bootstrap 95% CI `[0.0588, 0.4706]`；4 群較高、13 群平手）。
+
+【推論】在此 DEV-A 樣本中，OEWK-LMP 的 group-mean whole VUS-PR 高於 MatrixProfile（`0.4612` vs `0.2919`），但 UCR top-1 命中數較低（8 vs 10/17）；因此方法排序依評估目標而異，不應概括為 ViT4TS 全面勝出。上表是點估計，並非 OEWK-LMP 對 MatrixProfile 的 paired 顯著性檢定。
+
+【推論】目前沒有證據顯示 3×3 context 或 RGB level/slope/curvature 提升 whole VUS-PR。RP row/column 的 whole VUS-PR 僅比 OEWK-LMP 高 `0.0069`，配對區間跨 0；它的 UCR top-1 是值得後續檢驗的訊號，但樣本只有 17 群且包含多項比較。
+
+【假說】Recurrence row/column readout 可作後續預先註冊測試候選；應在新的凍結 DEV split 或獨立資料集確認 UCR top-1 訊號及跨家族 VUS-PR，不應在本次 DEV-A 上再調參。當前結果不支持宣稱任何新臂已普遍勝過 OEWK-LMP。
 
 ## 5. 程式、重播與參考資料
 
@@ -82,7 +100,8 @@ For more detailed error information, run with CUDA_LOG_FILE=stderr
 - 編碼／候選臂：`blind_experiment.py`（直接重用共用 harness 的上游 renderer、M0、OEWK 與 stitching helper；以 `free -g` 作啟動 gate，CUDA 記憶體查詢僅記錄參考值）。
 - CPU 基線／官方評估包裝：`run_baselines.py`、`run_metrics.py`（搭配 repo 正式版 `s4_metrics.py`，baseline-dir 指向 `out/baselines`）；分組彙總：`summarize_results.py`。
 - 後處理與絕對路徑同步：`finalize_remote.sh`、`sync_remote_outputs.sh`。
-- ledger 同步：`sync_ledger.py`。同步器已改為冪等；本機現保留 231 筆唯一 S4_BLINDV ledger 記錄，合計 31,413 次 forward。
+- 結果：`out/results/per_series_metrics.csv.gz`（10,355 列）、`per_series_group_metrics.csv.gz`、`per_sequence_results.csv`（33 序列／33 群）、`group_summary_by_dataset.csv`、`summary_by_group_family.csv`、`paired_group_bootstrap.csv`、`evaluation_run.json`。各檔 SHA-256 已逐一核對；官方長表 SHA-256 為 `2e6081a7367c417faf002f566e05ff8fa91471cdd73b83b287fa711eb6462742`，逐序列寬表為 `9caabb85851987ff62af45abfa4a05b1aa084adb0ea9f8a335af3febf9dcdf48`。
+- ledger 同步：`sync_ledger.py`。同步器已改為冪等；本機與遠端 ledger 各保留 231 筆唯一 S4_BLINDV 記錄，合計 31,413 次 forward，無重複列。
 - 【事實】遠端 CPU helper 單元測試 3/3 通過；本機分組摘要器以合成資料 smoke test 通過。此測試不包含 backbone forward 或 benchmark 指標。
 - 預定 backbone：OpenCLIP `ViT-B-16-plus-240`、LAION-400M e31；checkpoint SHA-256 `8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba`。未使用 DINOv2／DINOv3／SigLIP。
 - 參考：Eckmann, Kamphorst & Ruelle, “Recurrence Plots of Dynamical Systems,” *Europhysics Letters* 4(9), 973–977 (1987), DOI: [10.1209/0295-5075/4/9/004](https://doi.org/10.1209/0295-5075/4/9/004)；Wang & Oates, “Imaging Time-Series to Improve Classification and Imputation,” IJCAI (2015), [arXiv:1506.00327](https://arxiv.org/abs/1506.00327).

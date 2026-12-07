@@ -178,3 +178,12 @@
 - 描述對比：INCART raw k3 − FIXED **+.162 [.029,.339] 10/0**；raw k3 − MP +.220；raw x30 − raw k3 +.037 [−.033,+.124]；PCW x30 − raw x30 +.030 [−.001,+.069]。MCM raw x30 − raw k3 +.029 [−.012,+.088]；PCW x30 − raw x30 −.082 [−.141,−.024]；raw k3 − MP +.371。
 - INCART 操作點：事件召回 FIXED .543｜raw k3 .699｜PCW x30 .764；point FAR .012｜.046｜.067；false ep/1k .698｜.803｜.671。
 - **判讀**：PCW 的增益沒有推廣到這兩個外部來源（ECG 重複異常拍、雲端 KPI 尖峰），和 DEV 上 PCW 在多事件／尖峰型資料有害的證據一致。PCW 是 UCR 類單一形態異常的範圍性改善，不是通用改善。OEWK 相對原始 ViT4TS（FIXED）的增益在 INCART 獨立重現（描述性）。偏差見 `CONF4_DEVIATIONS.md`。
+
+## E14b 完全隨機 ViT 對照（修正 E14；76 條／18 組）
+- 重設檢查：152 個參數張量中只剩 `proj`（ln_post 之後的影像投影，不在 patch token 路徑上）未變。
+- VUS-PR：CLIP raw .433｜CLIP PW .658｜RV seed1 .131／PW .122｜RV seed2 .128／PW .125；top-1 .574｜.881｜.291／.174｜.296／.170。CLIP_PW − mean(RV_PW) +.535 [.421,.639] 18/0。
+- → 「需要預訓練表徵」在正確的隨機對照下成立；未測其他預訓練 backbone（Owner 指示不換 backbone），不能稱「CLIP 特有」。
+
+## S4_BLINDV（盲測，完成）
+- DEV-A 33 組（UCR 17、TSB-AD-U 16），官方 VUS-PR：RP row/col .468｜OEWK-LMP .461｜RGB level/slope/curvature .424｜MP .292。RP − OEWK-LMP +.007 [−.061,+.073]；UCR top-1 RP 12/17 vs OEWK-LMP 8/17，+.235 [.059,.471]。
+- → 盲測代理獨立找到「把周期／狀態關係變成密集影像紋理」的 recurrence plot 表示，在 UCR 單事件定位上有訊號；列為後續方向（可與 PCW 結合）。

@@ -8,5 +8,6 @@
 | D4 | **INCART 凍結前 metadata 曝光**：S4_DATA 核對病患對照時，工作輸出意外包含部分診斷 metadata；未用於挑選記錄，beat 註記在凍結後才由隔離程式轉換。病患層級與 DEV（UCR ECG）互斥無法正式證明。 | 不能稱為已驗證的獨立確認集；稱為「外部、label-blind 取得的確認來源」。 |
 | D5 | **MCM 局部相似警示**：`purchase-01`、`unavail-01` 與 DEV 有局部相似連結；兩條在評估段皆無正標籤而被機械排除，所以 MCM 主結果即為排除後的敏感度結果。 | 無。 |
 | D6 | **MCM 無 train 前綴**：`train_end=0`，合法操作點指標為 NA；MCM 只報排序指標。 | 次要指標缺。 |
-| D7 | **基線缺項**：確認 run 沒有 KShapeAD（資源）與 AB-join（未納入 confirm runner）。 | 次要比較不完整。 |
+| D7 | **基線缺項（S4_REVIEW R2 更正）**：確認 run 沒有 KShapeAD（資源；它本來就不在 PREREG 列出的基線中）。INCART 其實有 `train_AB_join`（12/12，VUS .258，test-only .248），但前綴自我匹配會讓操作點失真；MCM 無前綴，不適用。 | 強基線完整度的差距，不影響 H3。 |
+| D9 | **確認 runner 的 manifest**：`freeze.commit=null`、`push_confirmed=false`（執行器沒有綁定 commit）；一致性檢查只涵蓋 3 筆 × 3 個 PREREG 分數鍵（逐點差 0），不代表 131 筆所有臂都驗過 parity。遠端 `s4_metrics.py`（`506ea696…`）與本機（`f2665ca1…`）的差異只在未使用的 CLI 路徑與 UCR top-1 條件，評估核心相同（R2 §2）。 | 無判定影響。 |
 | D8 | **評估連線中斷**：遠端評估在 SSH 斷線前已完成並寫出檔案（08:47–08:48 本地時間）；結果檔取回後以 CPU 重算主要對比，數值一致。 | 無。 |
