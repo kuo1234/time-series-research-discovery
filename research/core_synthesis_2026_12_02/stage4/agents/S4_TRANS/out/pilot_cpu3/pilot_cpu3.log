@@ -1,0 +1,4 @@
+{"rows": 3, "done": 0, "todo": 3, "device": "cpu", "cache_only": true}
+{"series": "169_Daphnet_id_1_HumanActivity_tr_9693_1st_20732", "status": "ok", "VUS_RAW_X30": 0.37075944360988605, "VUS_TS_RAW_K20": 0.1612315978770424}
+{"series": "140_MSL_id_1_Sensor_tr_530_1st_630", "status": "ok", "VUS_RAW_X30": 0.9512607190164744, "VUS_TS_RAW_K20": 0.9512607190164744}
+{"series": "145_MSL_id_6_Sensor_tr_530_1st_630", "status": "ok", "VUS_RAW_X30": 0.7881725022252327, "VUS_TS_RAW_K20": 0.7759938736481079}
