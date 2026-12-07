@@ -201,3 +201,14 @@
   - **交互作用在 RP 上重現**：RP_PCW_k3 − RP_RAW_k3：UCR +.077 [.035,.121] 14/4、多事件 −.134 [−.217,−.059]、非 UCR −.058 [−.105,−.015]。RP_PCW_x30 − RP_PCW_k3：UCR −.114 [−.162,−.071]、多事件 +.088 [.024,.158]。方向與折線圖完全一致 → 「幾何 × 型態」與「近鄰統計 × 型態」不是折線圖渲染特有。
   - 互補 oracle（逐序列取大，非可部署）：max(LP_PCW_x30, RP_PCW_k3) − LP_PCW_x30 全體 +.027 [.015,.041]、UCR +.085 [.040,.136]。
   - 限制：同一份已曝光、已用於選 X 的清單；RP 實作與 BLINDV 不同（Own 正規化、uint8 量化、R ≤ 400、本機 lab readout）。
+
+## E20（等近鄰數分解，探索）——2026-12-07 啟動
+- k3→x30 同時改「近鄰數」與「階次→平均」；E20 在同一距離向量上做 2×2：k3（階次, 3）、m3（平均, 3）、o30（階次, ⌈.3c⌉）、x30（平均, ⌈.3c⌉），外加 xall（全部平均）。清單：E15 多事件 194＋E18 的 UCR 75、非 UCR 20（共 289 條／222 組）。parity：與 E15 的 k3、x30 逐值一致；遠端 CUDA 與本機 MPS VUS 最大差 1.4e−4。
+- 依 Owner 要求，本機 E20 在 41 條後停止，其餘 248 條移到 kuo（slot4／slot5，lab.py 以環境變數切到 CUDA）。
+
+## E21 規則凍結（2026-12-07T05:36:35Z，任何 E21 數字之前）
+- 統計量（label-free，每個 token 空間各一）：s_w^stat = 視窗 w 的前 10% patch 分數平均；ratio_w = s_w^x30 / s_w^k3；top = s^x30 最大的 max(3, ⌈.01n⌉) 個視窗；**RR = median(ratio over top) / median(ratio over all)**。預期：重複或長異常 → RR 高（k3 被自身副本解釋）；唯一異常 → RR 低。
+- **主要路由 R1**：PCW 空間內，RR_PCW < τ → PCW-k3，否則 PCW-x30。τ 只在 DEV-A（E20 清單 289 條／222 組，指標取 E20）上選：候選為 DEV-A RR_PCW 的 5%…95% 分位（步長 5%）；目標為組平均 VUS-PR 最大；若有平手的高原，取高原中位的候選。次要 R2：RAW 空間 raw-k3 vs raw-x30（同法）。
+- **DEV-B 評估**（234 條／170 組，多事件依 E15 規則重建＋E13 清單）：主要對比 R1 − PCW-x30（DEV-A 最佳固定臂）；另報 R1 − PCW-k3、R1 − raw-k3（OEWK）、oracle max(PCW-k3, PCW-x30) 的缺口補回比例；分層與排除 PROTO 4 組的敏感度。
+- 判準：DEV-B 上 R1 − PCW-x30 的 95% CI 下界 > 0 → 值得外部確認；點估計 > 0 且補回 ≥ 30% oracle 缺口 → 弱支持；否則負結果。DEV-B 有 4 組曾進入選模（PROTO-12），不是乾淨確認。
+- 相關先例：Ma, Zhao & Akoglu（2023）的內部評估策略回顧（多數無效）；kNN 偵測器 k 值與「遮蔽效應」（clustered anomalies masking）；MuSc 的 interval average。
