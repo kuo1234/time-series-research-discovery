@@ -217,3 +217,33 @@
 - E21：本次檢索未找到完整規則（同一 token 幾何下 x30/k3 比值、top 窗／全窗中位數比、逐序列路由）的直接先例；構件有先例：無監督內部選模（Ma, Zhao & Akoglu 2023；AutoUAD ICLR 2025；MetaEns ICML 2026；Idan 2024）、adaptive k（Niihori et al. NeurIPS 2025 的 deep-kNN selective inference 指出「逐點取使分數最大的 k」是常見 heuristic）、比例聚合（MuSc、PatchEAD）。
 - **措辭修正（不改規則）**：RR 在推論時不讀標籤，但 τ 以 DEV-A 標註的 VUS-PR 選出 → E21 應稱「測試時 label-free 路由、開發集監督校準」，不是完全無監督選模。
 - 未測候選（0 新 encode）：(1) 逐 patch 距離曲線 knee 的局部尺度選擇；(2) E21 RR 的參照集 block-subsample 穩定性閘門；(3) 互惠鄰居支持度；(4) LOF 式局部密度比。依 E20、E21 結果決定是否執行。
+
+## E20 執行紀錄（2026-12-07）
+- 遠端（CUDA）完成 241 條、本機（MPS）41 條；遠端 encode 45,412 forwards（本機 cache 未傳輸），已記 ledger。
+- **I/O bug**：第一次遠端啟動（每條約 6.5 分鐘，瓶頸是多事件序列的 VUS-PR，單次可達 26 秒）在重啟改用 spawn 指標 worker pool 時，新程序以同名檔案覆寫了 `e20_sr*.csv` 與 `e20_r*.log`，第一次啟動完成的 7 條（Stock 16/18、TAO 3、TODS 1/7/8/9）結果遺失。修正：E20、E21 的輸出改為「續寫既有檔案、跳過已完成序列」，不再覆寫（E21 凍結規則未變）。7 條以遠端 CPU 補算（token 已在 cache；權重路徑停用，確保 0 encode），寫入 `e20_sc0.csv`。
+- 本機算的 41 條 token 不在遠端 cache → S4_ROBUST 的 cache-only runner 跳過 39 條；已授權 S4_ROBUST 以 ≤18,000 forwards 把這批補進共用 cache。
+
+## E20 完成（289 條／222 組；fail-closed 通過）
+- 輸出：`e20_all.csv`、`e20_contrasts.csv`、`e20_analysis.txt`。全體 VUS-PR：RAW k3 .728／m3 .722／o30 .737／x30 .746／xall .731；PCW k3 .681／m3 .659／o30 .708／x30 .753／xall .755。
+- 近鄰數 × 聚合交互作用 I=(x30−o30)−(m3−k3)：RAW +.014 [.006,.023]、PCW +.067 [.044,.090]；幾何 × 近鄰數 × 聚合 I_PCW − I_RAW +.052 [.033,.073]（222 組）。分層見 `e20_analysis.txt`。
+- E15 parity（R3 §3.4 更正）：k3 逐值一致；x30 除 `178_SMD_id_1`（VUS 差 .0013，可能來自整數 ceil 修正）外一致。
+
+## S4_REVIEW R3（網頁版 GPT，Owner 轉交；審查 commit 0248350）——全部採用
+- 原文：`reviews/S4_REVIEW_R3.md`。E21 執行前必須修正的 11 項 → 下方「E21-A1 修正案」；最終報告類修正（§0/§3/§10/§14、PR 描述、M3 的 RAW 臂 13 次接納、線上 PCW 門檻失效降為未隔離假說、E19 主張限縮到多事件分層的 geometry×statistic 交互作用、E14b 標題、E17 基礎率、E15 Yahoo/WSD 敏感度、INCART episodes 表、MCM app1-01、638/630 對比、D1/D3/D5、Long-Term AF 組數）留到最終報告統一處理。
+
+## E21-A1 修正案（2026-12-07T07:37:56Z；E21 尚未產生任何數字——e21_router.py／e21_analyze.py 從未執行，保留為原始凍結紀錄 commit ef05353）
+依 R3 §1–§2、§12 修正；新程式 `e21a_router.py`、`e21a_analyze.py`、`e21a_toy.py`。原 E21 的主要對比、τ 的選法精神與判準層級保留。
+1. **計數更正**：清單 523 條全部符合 split manifest、DEV-A／DEV-B 無共用 group；DEV-A 289 條／222 組；**DEV-B 234 條／169 組**（原寫 170；G3af99c13d1c1 跨 MULTI／NONUCR）；排除 PROTO 4 組後 188 條／165 組；PROTO 4 組占 DEV-B 46 條，全部在 UCR 分層（46/76）。
+2. **單一計算路徑**：E21-A1 在 DEV-A 與 DEV-B 都由同一次計算產生 RR 與 RAW／PCW × k3／x30 的 VUS-PR、AUC-PR；τ 只用 E21-A1 自己的 DEV-A 指標。與 E20 的 parity 只作診斷。
+3. **完整性 fail-closed**：每個清單項目必須恰有一筆結果（status = ok 或 no_positive），group／split／stratum／crop 與清單及 manifest 一致、視窗數與 T 一致、四臂兩指標皆有限；任一不符 → 不選 τ、不輸出任何 DEV-B 數字（`e21a_decision.json` status=INVALID_INCOMPLETE）。
+4. **分片與續跑**：分片＝sha256(name) mod N（不可變）；逐序列 JSON／NPZ 以 tmp＋rename 原子寫入；已存在的結果不重寫；不再用 CSV 覆寫或 drop_duplicates 掩蓋缺列。
+5. **退化防護**：ok 視窗 = 有效參考數 c ≥ 1、s^k3 > 1e-6、皆有限；n_ok < 10、中位數 ≤ 1e-12 或非有限、PCW token 非有限 → RR 無效；中位有效參考數 ≤ 10（此時 ⌈.3c⌉ ≤ 3，x30 ≤ k3 為結構性）→ 標記 structural。**無效或 structural 一律走 fallback = PCW-x30**（主要對比的比較臂，因此不貢獻增益）。不再把無參考的 +inf 轉成 0 進入 RR。
+6. **Top patch**：ceil(.10×225) = **23**（原程式 round 得 22，與凍結文字不符；以文字為準）。另存有效參考數、⌈.3c⌉、ntop、top 視窗占比、top 視窗彼此重疊比例、分子分母中位數。
+7. **τ 選擇**：候選 = DEV-A 有效 RR 的**組加權**分位數（每組總權重 1）q5…q95（步長 5），加上兩個固定政策 ALWAYS_X30（= PCW-x30）與 ALWAYS_K3（= PCW-k3）；在 DEV-A 上產生相同路由的候選合併。目標 = DEV-A 組平均 VUS-PR。最大值（容差 1e-9）若包含固定政策 → 選固定政策 → 判定 NEGATIVE_DEGENERATE_TAU；否則取最大值中最長的連續區段，區段等長時取中點最接近 q50 者，再取該區段中點（偶數取較小者）。
+8. **RR 的反方對照（只作診斷，不得換成主統計量）**：RRk（以 s^k3 選 top）、RRsym（以 √(s^k3·s^x30) 選 top，對分子分母對稱）、RRrand（200 組同大小隨機 top 的虛無分布，RR_pct = P(RRrand < RR)）；在 DEV-A／DEV-B 報各統計量預測「PCW-x30 > PCW-k3」的 AUROC 與組級 Spearman。合成機制對照 `e21a_toy.py`：S4_ONLINE 同樣的 3 段 DEV-A 正常前綴與 60 點型樣，none／single／repeat5；事前預期 PCW_RR(repeat5) > PCW_RR(single) 於 3 個來源都成立（n=3，只作機制描述）。
+9. **主要判決寫在程式裡**（`e21a_analyze.py` → `e21a_decision.json`），唯一主要對比：DEV-B 全體、PCW 路由 − PCW-x30、VUS-PR、組級 paired bootstrap 10,000（seed 202712070211）。
+   - **層級 A（路由假說）**：τ 為固定政策 → NEGATIVE_DEGENERATE_TAU；95% CI 下界 > 0 → SUPPORTED；否則點估計 > 0 且 oracle 缺口絕對值 ≥ .01 且補回 ≥ 30% → WEAK_SUPPORT；其餘 → NEGATIVE。
+   - **層級 B（是否值得外部確認，全部成立才算）**：A = SUPPORTED；點估計 ≥ **δ_min = +.015**（約 DEV-A oracle 缺口 .048 的 30%，於任何 E21 數字前決定）；排除 PROTO 後 CI 下界 > 0；路由 − PCW-k3、− RAW-k3（OEWK）、− RAW-x30 的點估計皆 ≥ −.010；沒有任何分層的路由 − PCW-x30 之 CI 上界 < 0。
+   - 次要（只報告、不得在主要失敗後替代）：RAW 路由、AUC-PR、分層、oracle 缺口與補回比例（分開存絕對值）、診斷統計量、toy。
+10. **選樣聲明**：DEV-B 多事件層依標籤事件數（≥3）選樣，是宣告過的標籤相依開發期研究；「多個標註區間」不等於「同形態重複」。DEV-B 有 4 組曾進入選模，不是乾淨確認。E21 只在 PCW-k3 與 PCW-x30 間選擇，不處理「是否該用 PCW」。
+11. 原始凍結規則（上方「E21 規則凍結」段與 commit ef05353）不覆蓋；本段為其具名修正案。執行順序：本修正案與程式 commit → toy → 全清單（DEV-B 先、DEV-A 後）→ `e21a_analyze.py`。

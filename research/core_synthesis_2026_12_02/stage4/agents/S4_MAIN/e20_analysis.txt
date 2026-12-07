@@ -1,0 +1,168 @@
+
+[VUS_PR] ALL: n=289 groups=222 RAW_k3=0.728 RAW_m3=0.722 RAW_o30=0.737 RAW_x30=0.746 RAW_xall=0.731 PCW_k3=0.681 PCW_m3=0.659 PCW_o30=0.708 PCW_x30=0.753 PCW_xall=0.755
+  RAW count|order  o30-k3: +0.009 [-0.010,+0.028] 108/113
+  RAW count|mean   x30-m3: +0.023 [+0.006,+0.041] 114/106
+  RAW aggr|3       m3-k3: -0.005 [-0.010,-0.001] 100/118
+  RAW aggr|30%     x30-o30: +0.009 [+0.001,+0.017] 134/83
+  RAW total        x30-k3: +0.018 [+0.003,+0.034] 117/103
+  RAW rarity       x30-xall: +0.015 [+0.005,+0.027] 139/78
+  PCW count|order  o30-k3: +0.028 [-0.008,+0.063] 99/122
+  PCW count|mean   x30-m3: +0.094 [+0.067,+0.122] 137/84
+  PCW aggr|3       m3-k3: -0.022 [-0.032,-0.013] 97/123
+  PCW aggr|30%     x30-o30: +0.045 [+0.023,+0.067] 132/90
+  PCW total        x30-k3: +0.073 [+0.050,+0.096] 138/83
+  PCW rarity       x30-xall: -0.002 [-0.011,+0.008] 113/109
+  RAW countXaggr I=(x30-o30)-(m3-k3): +0.014 [+0.006,+0.023] 143/77
+  PCW countXaggr I=(x30-o30)-(m3-k3): +0.067 [+0.044,+0.090] 159/62
+  geom x count x aggr (I_PCW - I_RAW): +0.052 [+0.033,+0.073] 141/80
+  PCWxstat total  (x30-k3): +0.054 [+0.036,+0.072] 145/77
+  PCWxstat count|order (o30-k3): +0.018 [-0.006,+0.042] 111/110
+  PCWxstat aggr|3 (m3-k3): -0.017 [-0.025,-0.008] 93/128
+  PCWxstat count|mean (x30-m3): +0.071 [+0.051,+0.092] 138/83
+
+[VUS_PR] MULTI: n=194 groups=185 RAW_k3=0.763 RAW_m3=0.755 RAW_o30=0.790 RAW_x30=0.793 RAW_xall=0.784 PCW_k3=0.678 PCW_m3=0.656 PCW_o30=0.741 PCW_x30=0.769 PCW_xall=0.774
+  RAW count|order  o30-k3: +0.027 [+0.010,+0.045] 103/82
+  RAW count|mean   x30-m3: +0.039 [+0.023,+0.056] 107/78
+  RAW aggr|3       m3-k3: -0.008 [-0.012,-0.004] 73/112
+  RAW aggr|30%     x30-o30: +0.003 [-0.006,+0.012] 103/79
+  RAW total        x30-k3: +0.031 [+0.017,+0.045] 108/77
+  RAW rarity       x30-xall: +0.009 [-0.002,+0.022] 108/74
+  PCW count|order  o30-k3: +0.063 [+0.029,+0.098] 91/94
+  PCW count|mean   x30-m3: +0.113 [+0.084,+0.143] 122/63
+  PCW aggr|3       m3-k3: -0.022 [-0.032,-0.013] 76/109
+  PCW aggr|30%     x30-o30: +0.028 [+0.008,+0.049] 104/81
+  PCW total        x30-k3: +0.091 [+0.067,+0.117] 124/61
+  PCW rarity       x30-xall: -0.005 [-0.011,+0.001] 92/93
+  RAW countXaggr I=(x30-o30)-(m3-k3): +0.011 [+0.003,+0.020] 116/69
+  PCW countXaggr I=(x30-o30)-(m3-k3): +0.050 [+0.029,+0.072] 129/56
+  geom x count x aggr (I_PCW - I_RAW): +0.038 [+0.020,+0.058] 115/70
+  PCWxstat total  (x30-k3): +0.060 [+0.043,+0.078] 120/65
+  PCWxstat count|order (o30-k3): +0.036 [+0.012,+0.060] 94/91
+  PCWxstat aggr|3 (m3-k3): -0.014 [-0.023,-0.005] 83/102
+  PCWxstat count|mean (x30-m3): +0.074 [+0.054,+0.096] 111/74
+
+[VUS_PR] NONUCR: n=20 groups=20 RAW_k3=0.664 RAW_m3=0.658 RAW_o30=0.673 RAW_x30=0.689 RAW_xall=0.660 PCW_k3=0.721 PCW_m3=0.676 PCW_o30=0.743 PCW_x30=0.764 PCW_xall=0.816
+  RAW count|order  o30-k3: +0.009 [-0.059,+0.106] 5/14
+  RAW count|mean   x30-m3: +0.031 [-0.038,+0.123] 7/11
+  RAW aggr|3       m3-k3: -0.006 [-0.030,+0.008] 10/6
+  RAW aggr|30%     x30-o30: +0.016 [-0.004,+0.036] 14/4
+  RAW total        x30-k3: +0.025 [-0.033,+0.108] 9/9
+  RAW rarity       x30-xall: +0.029 [+0.005,+0.054] 14/4
+  PCW count|order  o30-k3: +0.022 [-0.079,+0.140] 7/12
+  PCW count|mean   x30-m3: +0.088 [+0.012,+0.177] 11/8
+  PCW aggr|3       m3-k3: -0.045 [-0.109,-0.002] 8/10
+  PCW aggr|30%     x30-o30: +0.021 [-0.067,+0.095] 12/8
+  PCW total        x30-k3: +0.043 [-0.007,+0.108] 11/8
+  PCW rarity       x30-xall: -0.052 [-0.106,-0.010] 8/12
+  RAW countXaggr I=(x30-o30)-(m3-k3): +0.022 [-0.004,+0.056] 14/4
+  PCW countXaggr I=(x30-o30)-(m3-k3): +0.066 [-0.033,+0.159] 14/5
+  geom x count x aggr (I_PCW - I_RAW): +0.044 [-0.034,+0.116] 12/7
+  PCWxstat total  (x30-k3): +0.018 [-0.065,+0.098] 13/7
+  PCWxstat count|order (o30-k3): +0.012 [-0.053,+0.085] 10/9
+  PCWxstat aggr|3 (m3-k3): -0.039 [-0.081,-0.006] 7/12
+  PCWxstat count|mean (x30-m3): +0.056 [-0.026,+0.143] 15/4
+
+[VUS_PR] UCR: n=75 groups=18 RAW_k3=0.434 RAW_m3=0.462 RAW_o30=0.254 RAW_x30=0.317 RAW_xall=0.254 PCW_k3=0.661 PCW_m3=0.669 PCW_o30=0.324 PCW_x30=0.575 PCW_xall=0.488
+  RAW count|order  o30-k3: -0.180 [-0.264,-0.110] 0/18
+  RAW count|mean   x30-m3: -0.145 [-0.213,-0.086] 0/18
+  RAW aggr|3       m3-k3: +0.028 [+0.016,+0.041] 17/1
+  RAW aggr|30%     x30-o30: +0.063 [+0.036,+0.097] 18/0
+  RAW total        x30-k3: -0.117 [-0.175,-0.068] 0/18
+  RAW rarity       x30-xall: +0.063 [+0.038,+0.093] 18/0
+  PCW count|order  o30-k3: -0.336 [-0.480,-0.208] 1/17
+  PCW count|mean   x30-m3: -0.093 [-0.160,-0.040] 5/13
+  PCW aggr|3       m3-k3: +0.008 [+0.002,+0.014] 14/4
+  PCW aggr|30%     x30-o30: +0.251 [+0.144,+0.372] 17/1
+  PCW total        x30-k3: -0.086 [-0.149,-0.036] 4/14
+  PCW rarity       x30-xall: +0.087 [+0.033,+0.155] 14/4
+  RAW countXaggr I=(x30-o30)-(m3-k3): +0.035 [+0.009,+0.068] 14/4
+  PCW countXaggr I=(x30-o30)-(m3-k3): +0.243 [+0.136,+0.364] 17/1
+  geom x count x aggr (I_PCW - I_RAW): +0.208 [+0.105,+0.327] 15/3
+  PCWxstat total  (x30-k3): +0.032 [-0.052,+0.104] 13/5
+  PCWxstat count|order (o30-k3): -0.157 [-0.270,-0.053] 7/11
+  PCWxstat aggr|3 (m3-k3): -0.020 [-0.033,-0.007] 4/14
+  PCWxstat count|mean (x30-m3): +0.052 [-0.041,+0.132] 13/5
+
+[AUC_PR] ALL: n=289 groups=222 RAW_k3=0.368 RAW_m3=0.366 RAW_o30=0.390 RAW_x30=0.401 RAW_xall=0.389 PCW_k3=0.324 PCW_m3=0.303 PCW_o30=0.371 PCW_x30=0.379 PCW_xall=0.396
+  RAW count|order  o30-k3: +0.022 [-0.000,+0.043] 113/106
+  RAW count|mean   x30-m3: +0.035 [+0.015,+0.055] 121/98
+  RAW aggr|3       m3-k3: -0.002 [-0.009,+0.004] 107/112
+  RAW aggr|30%     x30-o30: +0.011 [+0.003,+0.020] 127/92
+  RAW total        x30-k3: +0.033 [+0.015,+0.051] 131/88
+  RAW rarity       x30-xall: +0.012 [+0.003,+0.021] 131/88
+  PCW count|order  o30-k3: +0.047 [+0.009,+0.083] 120/102
+  PCW count|mean   x30-m3: +0.076 [+0.051,+0.102] 141/81
+  PCW aggr|3       m3-k3: -0.021 [-0.031,-0.011] 91/130
+  PCW aggr|30%     x30-o30: +0.008 [-0.015,+0.033] 117/105
+  PCW total        x30-k3: +0.055 [+0.033,+0.077] 135/87
+  PCW rarity       x30-xall: -0.016 [-0.027,-0.006] 96/125
+  RAW countXaggr I=(x30-o30)-(m3-k3): +0.013 [+0.005,+0.022] 126/93
+  PCW countXaggr I=(x30-o30)-(m3-k3): +0.029 [+0.006,+0.054] 135/87
+  geom x count x aggr (I_PCW - I_RAW): +0.015 [-0.005,+0.037] 128/94
+  PCWxstat total  (x30-k3): +0.022 [+0.004,+0.041] 125/97
+  PCWxstat count|order (o30-k3): +0.026 [+0.002,+0.049] 116/106
+  PCWxstat aggr|3 (m3-k3): -0.019 [-0.029,-0.009] 96/126
+  PCWxstat count|mean (x30-m3): +0.041 [+0.021,+0.061] 130/92
+
+[AUC_PR] MULTI: n=194 groups=185 RAW_k3=0.330 RAW_m3=0.327 RAW_o30=0.373 RAW_x30=0.378 RAW_xall=0.372 PCW_k3=0.256 PCW_m3=0.236 PCW_o30=0.341 PCW_x30=0.327 PCW_xall=0.348
+  RAW count|order  o30-k3: +0.042 [+0.024,+0.063] 108/77
+  RAW count|mean   x30-m3: +0.052 [+0.034,+0.072] 115/70
+  RAW aggr|3       m3-k3: -0.004 [-0.010,+0.003] 80/105
+  RAW aggr|30%     x30-o30: +0.006 [-0.002,+0.013] 99/86
+  RAW total        x30-k3: +0.048 [+0.031,+0.066] 123/62
+  RAW rarity       x30-xall: +0.006 [-0.003,+0.015] 101/84
+  PCW count|order  o30-k3: +0.085 [+0.052,+0.119] 107/78
+  PCW count|mean   x30-m3: +0.090 [+0.066,+0.116] 125/60
+  PCW aggr|3       m3-k3: -0.020 [-0.029,-0.011] 71/114
+  PCW aggr|30%     x30-o30: -0.014 [-0.033,+0.005] 91/94
+  PCW total        x30-k3: +0.071 [+0.049,+0.093] 118/67
+  PCW rarity       x30-xall: -0.021 [-0.029,-0.013] 75/110
+  RAW countXaggr I=(x30-o30)-(m3-k3): +0.009 [+0.002,+0.016] 102/83
+  PCW countXaggr I=(x30-o30)-(m3-k3): +0.006 [-0.014,+0.026] 106/79
+  geom x count x aggr (I_PCW - I_RAW): -0.004 [-0.022,+0.015] 99/86
+  PCWxstat total  (x30-k3): +0.023 [+0.007,+0.038] 100/85
+  PCWxstat count|order (o30-k3): +0.042 [+0.022,+0.063] 99/86
+  PCWxstat aggr|3 (m3-k3): -0.016 [-0.027,-0.006] 86/99
+  PCWxstat count|mean (x30-m3): +0.039 [+0.022,+0.056] 102/83
+
+[AUC_PR] NONUCR: n=20 groups=20 RAW_k3=0.671 RAW_m3=0.659 RAW_o30=0.692 RAW_x30=0.696 RAW_xall=0.680 PCW_k3=0.631 PCW_m3=0.573 PCW_o30=0.726 PCW_x30=0.697 PCW_xall=0.761
+  RAW count|order  o30-k3: +0.020 [-0.045,+0.115] 5/12
+  RAW count|mean   x30-m3: +0.036 [-0.036,+0.129] 7/10
+  RAW aggr|3       m3-k3: -0.012 [-0.046,+0.007] 10/7
+  RAW aggr|30%     x30-o30: +0.004 [-0.022,+0.028] 11/6
+  RAW total        x30-k3: +0.024 [-0.034,+0.107] 9/8
+  RAW rarity       x30-xall: +0.015 [-0.015,+0.042] 13/4
+  PCW count|order  o30-k3: +0.094 [-0.018,+0.224] 12/8
+  PCW count|mean   x30-m3: +0.125 [+0.035,+0.231] 13/7
+  PCW aggr|3       m3-k3: -0.059 [-0.134,-0.007] 6/13
+  PCW aggr|30%     x30-o30: -0.028 [-0.129,+0.052] 9/11
+  PCW total        x30-k3: +0.066 [+0.009,+0.138] 13/7
+  PCW rarity       x30-xall: -0.064 [-0.118,-0.019] 8/11
+  RAW countXaggr I=(x30-o30)-(m3-k3): +0.016 [-0.020,+0.062] 12/5
+  PCW countXaggr I=(x30-o30)-(m3-k3): +0.031 [-0.075,+0.128] 14/6
+  geom x count x aggr (I_PCW - I_RAW): +0.014 [-0.069,+0.087] 14/6
+  PCWxstat total  (x30-k3): +0.041 [-0.045,+0.128] 13/7
+  PCWxstat count|order (o30-k3): +0.074 [-0.005,+0.168] 12/8
+  PCWxstat aggr|3 (m3-k3): -0.047 [-0.091,-0.010] 5/15
+  PCWxstat count|mean (x30-m3): +0.088 [-0.007,+0.187] 16/4
+
+[AUC_PR] UCR: n=75 groups=18 RAW_k3=0.437 RAW_m3=0.460 RAW_o30=0.242 RAW_x30=0.321 RAW_xall=0.246 PCW_k3=0.697 PCW_m3=0.707 PCW_o30=0.303 PCW_x30=0.580 PCW_xall=0.496
+  RAW count|order  o30-k3: -0.194 [-0.309,-0.104] 0/18
+  RAW count|mean   x30-m3: -0.139 [-0.209,-0.080] 0/18
+  RAW aggr|3       m3-k3: +0.024 [+0.015,+0.034] 17/1
+  RAW aggr|30%     x30-o30: +0.079 [+0.037,+0.142] 18/0
+  RAW total        x30-k3: -0.116 [-0.178,-0.062] 0/18
+  RAW rarity       x30-xall: +0.075 [+0.039,+0.129] 18/0
+  PCW count|order  o30-k3: -0.394 [-0.563,-0.238] 2/16
+  PCW count|mean   x30-m3: -0.127 [-0.222,-0.046] 4/14
+  PCW aggr|3       m3-k3: +0.010 [+0.001,+0.021] 14/4
+  PCW aggr|30%     x30-o30: +0.277 [+0.151,+0.422] 17/1
+  PCW total        x30-k3: -0.117 [-0.205,-0.041] 5/13
+  PCW rarity       x30-xall: +0.085 [+0.026,+0.157] 13/5
+  RAW countXaggr I=(x30-o30)-(m3-k3): +0.055 [+0.015,+0.119] 13/5
+  PCW countXaggr I=(x30-o30)-(m3-k3): +0.267 [+0.138,+0.413] 16/2
+  geom x count x aggr (I_PCW - I_RAW): +0.212 [+0.103,+0.338] 15/3
+  PCWxstat total  (x30-k3): -0.001 [-0.113,+0.100] 13/5
+  PCWxstat count|order (o30-k3): -0.199 [-0.338,-0.074] 6/12
+  PCWxstat aggr|3 (m3-k3): -0.013 [-0.028,+0.001] 5/13
+  PCWxstat count|mean (x30-m3): +0.012 [-0.110,+0.123] 13/5

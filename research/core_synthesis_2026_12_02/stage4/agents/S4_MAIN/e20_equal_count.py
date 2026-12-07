@@ -100,7 +100,8 @@ def main():
     tag = sys.argv[3] if len(sys.argv) > 3 else ""
     print("todo", len(lst), flush=True)
     pool = make_pool()
-    rows = []
+    out_csv = HERE / f"e20_s{tag}{shard}.csv"
+    rows = pd.read_csv(out_csv).to_dict("records") if out_csv.exists() else []   # append on restart (never overwrite)
     for _, r in lst.iterrows():
         x, y, tr = lab.load_tsbad(r["name"])
         if bool(r["crop"]):
@@ -128,7 +129,7 @@ def main():
         print(json.dumps({k: (round(v, 3) if isinstance(v, float) else v) for k, v in row.items()
                           if "VUS" in k or k == "series"}), flush=True)
         rows.append(row)
-        pd.DataFrame(rows).to_csv(HERE / f"e20_s{tag}{shard}.csv", index=False)
+        pd.DataFrame(rows).to_csv(out_csv, index=False)
 
 
 if __name__ == "__main__":
