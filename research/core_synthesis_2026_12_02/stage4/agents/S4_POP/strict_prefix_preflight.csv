@@ -1,0 +1,12 @@
+series_id,group_id,stratum,strict_candidate_windows,strict_selected_refs,strict_selected_ref_series,strict_selected_groups,selected_out_of_e20_forward_upper_bound
+188_SMD_id_11_Facility_tr_500_1st_392.csv,G520d60c9514c,MULTI,17360,400,95,25,265
+516_UCR_id_214_HumanActivity_tr_2108_1st_4702.csv,G013b81115915,UCR,20828,400,103,24,280
+454_UCR_id_152_Medical_tr_9625_1st_20950.csv,G0ea9f9ad0898,UCR,20312,400,103,25,286
+324_UCR_id_22_Medical_tr_1875_1st_5865.csv,G1f17f34b7156,UCR,20884,400,109,25,280
+380_UCR_id_78_Medical_tr_1830_1st_4675.csv,G3053d608d51f,UCR,20886,400,103,24,283
+460_UCR_id_158_Medical_tr_7487_1st_27862.csv,G4eb3d4f75aff,UCR,19482,400,96,25,300
+339_UCR_id_37_Sensor_tr_2750_1st_5400.csv,G5edd64436a51,UCR,20814,400,107,23,279
+467_UCR_id_165_Environment_tr_6166_1st_19280.csv,Ga0a2572901d0,UCR,20643,400,103,24,286
+378_UCR_id_76_Medical_tr_9594_1st_11111.csv,Gec27595de794,UCR,20628,400,105,24,285
+462_UCR_id_160_Medical_tr_1853_1st_6200.csv,Gf205d6c3831f,UCR,20830,400,99,23,284
+508_UCR_id_206_Medical_tr_9567_1st_16000.csv,Gf7752f880542,UCR,20472,400,102,25,290

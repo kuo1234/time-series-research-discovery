@@ -1,0 +1,49 @@
+{
+  "pilot_targets": 40,
+  "scored_targets": 40,
+  "MULTI_targets": 27,
+  "MULTI_scored": 27,
+  "MULTI_external_scored": 25,
+  "MULTI_fallback_scored": 2,
+  "UCR_scored": 10,
+  "NONUCR_scored": 3,
+  "sum_pool_windows": 717876,
+  "sum_selected_refs": 14411,
+  "sum_actual_refs": 14975,
+  "new_forwards": 5707,
+  "clean_prefix_sensitivity_groups": 6,
+  "target_prefix_audit": {
+    "audited_series": 40,
+    "clean_series": 25,
+    "contaminated_series": 15,
+    "prefix_anomaly_points": 185
+  },
+  "reference_prefix_audit": {
+    "unique_reference_series": 519,
+    "audited_series": 400,
+    "clean_series": 312,
+    "contaminated_series": 88,
+    "unknown_label_series": 119,
+    "audited_prefix_anomaly_points": 957,
+    "auditable_unique_sampled_windows": 4858,
+    "sampled_windows_with_anomaly": 294,
+    "sampled_window_positive_point_occurrences": 2244,
+    "bank_entries_with_anomaly": 1933,
+    "bank_entry_positive_point_occurrences": 5504
+  },
+  "route_gap_vs_delta_vus_spearman_rho": -0.3396969842847695,
+  "route_gap_vs_delta_vus_spearman_p": 0.031990214827696914,
+  "utc_completed": "2026-12-07T16:27:39Z",
+  "bootstrap_seed": 202712070402,
+  "n_bootstrap": 10000,
+  "input_sha256": {
+    "/home/p76141495/core2612/S4_POP/pilot_manifest.csv": "8bd84c06712ee0c9887523de2d9c332a6b530e36bb91390f0648c364b0604ccf",
+    "/home/p76141495/core2612/S4_POP/e20_all.csv": "e68576ae3a882db5f2dc6c6de32a20480f64d329a82d36f651244b9cefd207b7",
+    "/home/p76141495/core2612/S4_POP/e20_list.csv": "7089885e41384d712b02d80facc3b2cee09428646aecab6f57a38a2eb2c0f029",
+    "/home/p76141495/core2612/S4_POP/series_run_manifest.csv": "26c6d0164559c6cbe262ce88c6c50122bdd50da15f857430d4fbf93b242c7fc4",
+    "/home/p76141495/core2612/S4_POP/reference_manifest.csv": "ff12029c9d52c379ceea2e6d8054c1939d898fa8d5f652d30b5d62afce6e3cfe",
+    "/home/p76141495/core2612/S4_POP/reference_prefix_audit.csv": "063fe664fb8484ac82c4f6e3de6511ef6b84d208abad8ae2da0920ede6dfd727"
+  },
+  "labels_read": true,
+  "labels_used_only_for_metrics_and_posthoc_prefix_audit": true
+}

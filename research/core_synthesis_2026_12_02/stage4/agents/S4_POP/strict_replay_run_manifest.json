@@ -1,0 +1,26 @@
+{
+  "agent": "S4_POP",
+  "analysis": "post-result strict _tr_-only pool replay",
+  "status": "strict_scores_written_label_free",
+  "utc_started": "2026-12-07T16:43:28Z",
+  "wall_seconds": 7495.141,
+  "n_targets": 11,
+  "n_ok": 11,
+  "n_forward_agent": 2759,
+  "device": "cpu",
+  "r_max": 400,
+  "window": 240,
+  "stride": 60,
+  "pcw_lambda": 0.1,
+  "pool_rule": "DEV-A, same family, different group, filename contains _tr_<n>_; .txt without marker excluded",
+  "labels_read": false,
+  "metric_outputs_read": false,
+  "input_sha256": {
+    "/home/p76141495/core2612/S4_POP/pilot_manifest.csv": "8bd84c06712ee0c9887523de2d9c332a6b530e36bb91390f0648c364b0604ccf",
+    "/home/p76141495/core2612/S4_POP/dev_split_v1.csv": "c01e17421b4c6918577c10fe20db4872e409c1f2fb2ad55283af8f96d8a15573",
+    "/home/p76141495/core2612/S4_POP/e20_list.csv": "7089885e41384d712b02d80facc3b2cee09428646aecab6f57a38a2eb2c0f029",
+    "/home/p76141495/core2612/S4_POP/strict_replay_note.md": "05b8b628b9d8b94b93a039bc1fe57b856684dd007b6537cadeaa46375bd8b16f",
+    "/home/p76141495/core2612/S4_POP/strict_prefix_replay.py": "b4b51dd67a65a9eeca8d32271cad98711f4231824f7b2f70c10d9784f6f60741",
+    "/home/p76141495/core2612/S4_POP/pop_runner.py": "e94132824e88107fcc328243b0ba67a97638fd25f5b2503b9f4644ba6b17fb19"
+  }
+}

@@ -314,3 +314,4 @@
 - 新方向：重新審視 R1–R6、Stage 1–4 所有正負結果；不再侷限於 kNN／白化／距離／記憶聚合；**解除凍結 CLIP 與完全免訓練的硬限制**（可改 attention／token、adapter、LoRA、PEFT、微調、結合其他模型）；仍以 ViT4TS 為基礎、要有明確機制與貢獻、可接受大贏小輸；不要過早收斂成純診斷論文。
 - 共用規則：`stage5/STAGE5_BRIEF.md`（可訓練方法的資料切分：訓練／選擇只用 DEV-A 的 group-wise CV，DEV-B 只作一次性開發驗證，確認需要新的來源互斥未曝光資料）。
 - 第一批（只讀／設計，不訓練）：S5_HIST（失效機制分類、所有可訓練方案失敗的具體原因）、S5_LIT（可訓練／改架構的視覺 AD 與 TSAD 文獻：AnomalyCLIP、AdaCLIP、InCTRL、SCLIP／ClearCLIP 類 attention 修改、條件式 AD、反事實證據、TSFM 的 AD 微調）、S5_DATA（DEV-A K-fold、未曝光確認資料、輔助訓練資料）、S5_IDEA_A（知情構想）、S5_IDEA_B（盲測構想）。E22 照原規則跑完，結果作為 Stage 5 的輸入。
+- S4_POP（族群參考：同家族、不同來源組的 `_tr_` 前綴視窗當正常記憶）：pilot 主要對比 MULTI −.027 [−.061,−.003]，未過 gate、不跑全量。嚴格 `_tr_`-only 修正重播（11 組）後 −.026 [−.059,−.003]；UCR 的 POP_PCW_k3 − PCW_k3 −.606 [−.779,−.420]（跨序列參考完全破壞 UCR 的單一形態偵測）。8,612 CPU forwards。
