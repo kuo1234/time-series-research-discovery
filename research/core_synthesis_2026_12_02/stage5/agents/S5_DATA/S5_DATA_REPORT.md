@@ -171,3 +171,59 @@
 - `external_candidates_crosswalk_v1.csv`：S4 13 候選與擴充來源的 TSB/UCR、曝光、授權、獨立組、標籤與判決。
 - `auxiliary_training_policy_v1.csv`：可用、有條件與禁止訓練來源規則。
 - `synthetic_generator_inventory_v1.csv`：Stage 1–3 生成器與異常形態 inventory。
+
+## 8. DEV-C 內部保留候選曝光稽核與 TSB-AD-M metadata gate
+
+### 8.1 判讀與資料保護
+
+本節只盤點 DEV-B 的來源身分、連通組、Stage 4 產物身分、exposure registry 及 Stage 1–3 歷史來源 metadata；**不讀 DEV-B 的 `Label` 欄／標註陣列，也不計算或查看候選指標值**。最終重播腳本僅取 `dev_series_v1.csv` 的 `id`、`T`、`train_end`、`eva_member`、`tuning_member` 等 label-free 欄位；不使用 event count、event range 或其他標籤衍生統計。輸出不含 raw `series_id`；保留 Stage 4 預先建立的 opaque `group_id` 及組級 metadata。
+
+### 8.2 Stage 4 與歷史曝光聯集
+
+按 `group_id` 整組去重；同一連通組的 UCR／TSB 成員不可拆開保留。
+
+| 證據 | 直接匹配 | 連通組展開後 | 判讀 |
+|---|---:|---:|---|
+| Exposure registry 精確身分 | 266 個 DEV-B 序列中的匹配列 | 167 組／408 組內序列 | 已登記是 exposure 下限；未登記不表示未接觸。 |
+| S4_MAIN／S4_LEARN E13 | 113 序列 | 50 組／235 序列 | E13 名單及逐序列結果均列為已曝光。 |
+| S4_MAIN E21 | 234 序列 | 169 組／354 序列 | E21 名單／比較列為已曝光；包含 4 個 PROTO 選模組。 |
+| S4_MAIN PROTO-12 相關結果 | 6 序列 | 4 組／123 組內序列 | 已進入前期方法／比較，不是乾淨保留組。 |
+| S4_BENCH parity metrics 產物 | 5 個直接匹配序列 | 2 組／9 組內序列 | 這些產物有指標計算，作為已曝光處理。 |
+| Stage 3 annotation-derived UCR source identity | 16 個 DEV-B 成員身分 | 11 組／156 組內序列 | 僅以 `source_file` 身分匹配；不讀取該 manifest 的 range 欄位。 |
+
+以上身分／結果證據合併後，**240/266 組、481/511 序列**列為硬性已曝光；registry 精確匹配 266 個 DEV-B 身分／167 組，連通組展開後為 408 序列。沒有 registry-only 的 ambiguous 組可據以宣稱乾淨。其餘直接未匹配組為 **26 組／30 序列**：22 個 YAHOO 組（23 序列）、3 個 WSD 組及 1 個 UCR-linked-source 跨來源組（4 序列）。逐組 metadata、證據路徑、長度與 train-prefix 長度見 `dev_c_group_exposure_audit_v1.csv` 與 `dev_c_candidate_manifest_v1.csv`。
+
+R1–R6／Stage 1–3 歷史回顧與 S4_DATA provenance 顯示，Yahoo、UCR 及多個 TSB 家族曾被使用；其中 Yahoo A1–A4 與 TSB curated Yahoo 成員沒有已核實的逐檔 crosswalk。WSD 也有同家族的 registry exposure，而 registry 並非完整未曝光證明。因此 26 個直接未匹配組都只能標為 **lineage/exposure unresolved**，不能稱為 clean holdout。
+
+### 8.3 輸出事故及隔離處置
+
+稽核期間曾有一次暫存診斷輸出顯示上述 26 個殘餘組的原始 series identifiers；其中部分 benchmark 檔名含有 anomaly 起點索引。另有一次失敗的 metadata pass 曾將 `dev_series_v1.csv` 整列 materialize 到程序記憶體；event-derived 欄位未被選取、查看、輸出或用於計算。**沒有讀取候選 `Label` 欄／標註陣列，沒有計算候選指標，也沒有用這些索引或 event-derived 欄作評分或選模；但 identifier rendering 已足以觸發隔離。**因此 26 組已全部標記 `QUARANTINED_AFTER_RAW_ID_RENDERING`，不再作 DEV-C 候選或 clean set。最終交付不含 raw `series_id` 或成員 hash，只保留既有 group ID 與組級 metadata。
+
+另，S4_BENCH 報告記錄 UCR-250／TSB-Eva-350 的 label-free `dev_core` scoring cohort；當時有 79 個 full-profile score artifacts（19 UCR、60 TSB-Eva），沒有計算 metrics，但本機沒有該 79 個 artifact 的完整身分清單。這不是標註曝光證據，也沒有證據顯示 scores 被用來改變選模；然而不能排除 score-only 影響。UCR-linked-source 殘餘組因此另標記為 score-scope unresolved。Stage 4 其他新增 agent 的 selection/result manifests 經 identity-only 核對為 DEV-A；S4_BENCH parity metrics 的 DEV-B 命中已計入上表。
+
+### 8.4 TSB-AD-M metadata-only 評估
+
+只核對官方 pinned commit 的 `TSB-AD-M-Eva.csv` 與 `TSB-AD-M-Tuning.csv` filename metadata，沒有下載 ZIP、訊號或標註。名單為 **180 Eval、20 Tuning、17 個 family key**；Eval 檔名中的 `_tr_` 欄位提供訓練前綴長度，但不提供可核實的每檔 channel shape 或完整序列長度。
+
+17 個 family 中，**11 個與 Stage 4 DEV manifest 有相同 family key**，合計 151 個 Eval 檔；另 PSM 與 SWaT 的 3 個 Eval 檔有既有專案 metadata／資料接觸，排除於 fresh-family 候選。其餘 4 個 family（GHL、Genesis、CreditCard、GECCO）合計僅 **26 個 Eval 檔**。即使不切來源組且樂觀地把每檔當不同組，26 仍低於 40；實際獨立 source-group 數、跨資料集血緣、單通道可用性及個別資料授權均未建立。因此 TSB-AD-M **不能補足本輪 confirmation 門檻**。Family 級 Eval/Tuning 數與 train-prefix 長度摘要見 `tsbadm_family_metadata_audit_v1.csv`。
+
+若未來另立協定且先通過授權／source-graph gate，單通道契約可預先固定為：在官方 schema 可辨認的數值 measurement 欄中，每檔只取儲存順序第 0 個 channel；只按 schema 排除 Label/time metadata 欄，不依標籤、分數、變異或效果選 channel。schema 不明或缺少固定 channel 時整檔排除。此契約只定義一個 univariate estimand，不解決 family overlap、獨立組數不足或授權缺口。
+
+TSB-AD 官方 README 指向逐資料集授權資訊，並說明 Apache 2.0 涵蓋 preprocessing/curation code；不能據此推定整個 TSB-AD-M 訊號資料具有單一授權。此輪沒有完成來源資料 license/DUA 審查。
+
+### 8.5 判決與新增交付
+
+- DEV-B 原始 direct-residual 雖有 26 組，但未有任何一組能證明來源／曝光獨立；且 26 組均因上述輸出事故隔離。**可用 clean DEV-C 組數為 0，未達 40。**
+- TSB-AD-M 的最樂觀新 family Eval 檔案上限為 26，且不等於 26 個獨立來源組；不能作補充確認集。
+- DEV-C 只能稱為內部保留集候選；不升格為外部確認。`CONFIRM_BLOCKED` 維持。
+- Stage 4 檔案只讀；沒有修改、commit 或 push Stage 4。
+
+新增檔案：
+
+- `audit_dev_c_exposure_v1.py`：只輸出身分／metadata 的重播稽核腳本。
+- `dev_c_group_exposure_audit_v1.csv`：DEV-B 全 266 組的 exposure、score-scope 與 metadata 稽核表。
+- `dev_c_candidate_manifest_v1.csv`：26 組 direct-residual 的組級 metadata 及 quarantine 狀態；不含 raw series IDs。
+- `dev_c_exposure_summary_v1.json`：群組聯集摘要。
+- `tsbadm_family_metadata_audit_v1.csv`：TSB-AD-M family overlap、Eval/Tuning 數及 metadata gate。
+
+TSB-AD-M metadata 來源固定於 [TSB-AD commit `303dffbfc11612995b17b06633f8c9d0ea0e38e5`](https://github.com/TheDatumOrg/TSB-AD/tree/303dffbfc11612995b17b06633f8c9d0ea0e38e5/Datasets/File_List/)；只使用 `TSB-AD-M-Eva.csv`、`TSB-AD-M-Tuning.csv` 的 family 與 `_tr_` 長度欄位，忽略檔名後綴的 anomaly-location metadata。
