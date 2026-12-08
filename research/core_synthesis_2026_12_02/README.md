@@ -432,11 +432,24 @@ N0、N1、BEN、W 的 FAR 與 ZFUSE 相同。
 
 ## 14. Stage 4（2026-12-06～07；真實資料驅動研究，append）
 
-完整報告：[`stage4/STAGE4_REPORT.md`](stage4/STAGE4_REPORT.md)｜索引：[`stage4/README.md`](stage4/README.md)｜預先登記：[`stage4/PREREG_S4.md`](stage4/PREREG_S4.md)（commit `485bf77`）、修正案 [`stage4/PREREG_S4_A1.md`](stage4/PREREG_S4_A1.md)（`a7b7908`）｜偏差：[`stage4/CONF4_DEVIATIONS.md`](stage4/CONF4_DEVIATIONS.md)｜反方審查：[`stage4/reviews/`](stage4/reviews/)（R1、R2）。本節不改寫 §0–§13；衝突處以本節為準。
+完整報告：[`stage4/STAGE4_REPORT.md`](stage4/STAGE4_REPORT.md)｜索引：[`stage4/README.md`](stage4/README.md)｜預先登記：[`stage4/PREREG_S4.md`](stage4/PREREG_S4.md)（commit `485bf77`）、修正案 [`stage4/PREREG_S4_A1.md`](stage4/PREREG_S4_A1.md)（`a7b7908`）｜偏差：[`stage4/CONF4_DEVIATIONS.md`](stage4/CONF4_DEVIATIONS.md)｜反方審查：[`stage4/reviews/`](stage4/reviews/)（R1–R4）。本節不改寫 §0–§13；衝突處以本節為準。
 
-- **【事實】Stage 3「UCR 上原始 ViT4TS 排序最好」只在標註裁切＋m=4 數值對照下成立**；完整長度下周期 discord 是強對手、兩者互補。
-- **【事實】開發資料**：每序列 token 幾何正規化 PCW（每 patch 位置置中＋ZCA 白化，再做 OEWK）在 UCR-linked 序列大幅改善排序（DEV-A 18 組 +.226 [.153,.306]；DEV-B 13 組 +.185，排除進入過選模的 4 組後 +.166；正式 harness +.211），但在多事件序列有害（185 組 −.085）；比例式稀有度（MuSc／RareCLIP 式 30%）與 PCW 有交互作用。
-- **【事實】外部確認（INCART 12 筆／10 病患、MCM 50 條／8 domain）**：主假說 H1（PCW vs OEWK）−.043 [−.128,+.039] 未達；H4（MCM）未達；修正案 H6–H8 未達；只有次要 H3（PCW vs MatrixProfile）達標。OEWK 相對原始 ViT4TS 在 INCART 同 readout +.186（10/10，描述性）。INCART 前綴排除規則使 75→12 筆，改變了評估對象（協定設計失誤）。
-- **【事實】負結果**：NWP、部分白化、融合、截斷秩、光譜分割、跨序列自監督度量學習、P3 adapter 真實轉移（+.006）皆不成立；盲測代理六個候選都未在 VUS-PR 上確立增益（recurrence plot 在 UCR top-1 有訊號）。
-- **判決**：不是新偵測器；最穩健的論文定位是「帶預登記外部檢驗的離線視覺 TSAD 實證診斷：token 幾何與近鄰統計何時改善、何時傷害排序」。下一步：來源互斥、事前依異常型態分層的外部重驗（不以首分鐘正常為入選條件）。
-- **計算**：確認 run 99,686 forwards／92,273 GPU 秒；DEV 全量（900 條、630,493 forwards）進行中；主方法 0 訓練。
+- **【事實】Stage 3「UCR 上原始 ViT4TS 排序最好」不能外推**；完整長度與較強週期 discord 對照下排序改變。裁切、清單及基線差異未被分離。
+- **【事實】開發資料**：PCW（每 patch 位置置中＋ZCA 白化，再做 OEWK）在指定 UCR-linked 開發資料改善排序（DEV-A 18 組 +.226 [.153,.306]；DEV-B 13 組 +.185，排除歷史選模的 4 組後 +.166；同資料正式 harness +.211），但多事件序列 PCW-k3 有害（185 組 −.085）。E20 多事件 PCW `o30−k3` 勘誤為 **+.063303**；比例聚合有 MuSc／RareCLIP 先例，不能主張新算子。
+- **【事實】外部確認（INCART 12 筆／10 病患、MCM 50 條／8 domain）**：H1 −.043 [−.128,+.039]、H2 +.120 [−.026,+.290]、H4 −.078 [−.124,−.028] 與 A1 H6–H8 均未達；只有次要 H3（PCW 管線對 MatrixProfile）達標，不能歸因於 PCW。INCART 前綴條件使 75→12 筆，改變估計母體。
+- **【事實】E21 已完成且為負結果**：RR 路由退化為固定 PCW-x30，沒有增量。**E22 排序主要結果亦為負**；原 P2 對角 rho 同時更換參考與白化統計來源。事後分解見 [`stage4/agents/S4_MAIN/E22B_REPORT.md`](stage4/agents/S4_MAIN/E22B_REPORT.md)，不作因果識別。
+- **【事實】S4_BENCH 已完成**：官方 TSB-AD whole-series 比較池中 Eva 350、10 個方法的 PCW_x30 系列等權 VUS-PR 為 .6508；全 DEV 600 IDs 的 group macro 為 .6282，兩估計量不可互換，也不是對所有零樣本方法的普遍排名。FIXED 是 median-reference 記憶；OEWK 是跨窗近鄰統計。
+- **操作點限制**：S4_BENCH 使用指定 `_tr_` 前綴校準，92 條可連 audit 的 Eva 記錄中至少 20 條／16 組前綴有異常。S4_CALIB 的 conformal FAR 誤差 .0178 不如 no-alarm 對照 .0075；no-alarm 召回為 0。操作點不能只按 FAR 誤差排名。
+- **判決**：不是新偵測器；較穩健的定位是帶預登記外部檢驗的離線視覺 TSAD 實證診斷。WinCLIP+、Choose Wisely、Disk Aware Discord Discovery 與一般 MoE／gating 均有先例。下一步是來源互斥、事前依型態分層的外部重驗。
+- **計算**：確認 run 99,686 forwards／92,273 GPU 秒；S4_BENCH 已完成 600 IDs（UCR 250＋Eva 350）；E20 遠端 45,412 forwards；主方法 0 訓練。
+
+---
+
+## 15. Stage 5：R5 審查修訂摘要（2026-12-08）
+
+完整逐項回應：[`stage5/R5_RESPONSE.md`](stage5/R5_RESPONSE.md)。以下數字均為 DEV 開發分析，不作確認性結論。
+
+- **P1**：M4−PCW_x30 +.048594 [.024048,.072719]；UCR −.173220 [−.276405,−.080760]，分層守衛未通過。預登記的「訓練排除 UCR」敏感度，在 repo 與遠端 `~/core2612/S5_P1/` 未找到程式、結果或執行記錄；列為未交付，不能聲稱已完成。
+- **P2**：M5b−PCW_x30 +.045409 [.026864,.063421]，但 UCR −.08451 [−.15344,−.01770] 未過 −.05 守衛，故停止於 DEV-A，未評 DEV-B。P1/P2 q99.5 操作點以真實標籤排除異常前綴，是「有標註清理校準」，不是無標註部署校準。
+- **P3**：DEV-B `R−PCW_x30` +.084040 [.050352,.117095] 是**整套 pipeline 對指定 PCW_x30 anchor**，不是 router 自身增量；NONUCR −.051921 低於 −.05，依規則 **FAIL**。P3 使用的兩階段 OOF 未隔離整條管線，保留為有偏開發篩選。
+- **P4**：依 [`PREREG_S5_P4.md`](stage5/PREREG_S5_P4.md) 修正案 A1（commit `4619a73`）標示非巢狀篩選限制、nested cross-fitting、凍結目標、外部判決與 score-receipt 解封要求；開發數字已曝光，INCART 外部標籤尚未解封。

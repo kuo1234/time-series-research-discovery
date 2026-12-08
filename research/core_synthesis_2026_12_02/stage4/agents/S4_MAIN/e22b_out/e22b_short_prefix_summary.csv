@@ -1,0 +1,5 @@
+split,reference,short_prefix_series,short_prefix_groups,query_count,queries_without_legal_reference,valid_query_count,c_min,c_median,c_mean,c_p25,c_p75,x30_neighbors_mean,x30_neighbors_median,x30_neighbors_min,x30_neighbors_max
+DEV-A,PREF,126,121,8419,0,8419,2,5.0,4.9826582729540325,5.0,5.0,2.0061765055232215,2.0,1,3
+DEV-A,SELF,126,121,8419,0,8419,7,295.0,227.04988715999525,74.0,324.0,68.74189333650077,89.0,3,120
+DEV-B,PREF,95,94,6714,0,6714,2,5.0,4.915102770330653,5.0,5.0,1.9717009234435507,2.0,1,2
+DEV-B,SELF,95,94,6714,0,6714,6,295.0,238.39291033661007,74.0,395.0,72.10157879058683,89.0,2,120

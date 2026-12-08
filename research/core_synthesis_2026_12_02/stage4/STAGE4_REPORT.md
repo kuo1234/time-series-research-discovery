@@ -1,7 +1,7 @@
 # Stage 4 研究報告：以真實資料重新理解 ViT4TS——token 幾何與近鄰統計何時有用、何時有害
 
 日期：2026-12-06～07｜分支：`research/stage4-2026-12-06`（自 PR #104 HEAD `bfbb9d9` 分出，匯回 PR #104，不 merge）｜Stage 1–3、PR #99／#101／#103 既有檔案未修改。
-主模型：Claude Code（OpenCode 執行環境，`claude-opus-5-5`）。子代理：`openai/gpt-6-luna#xhigh`（OpenCode models 工具列出此 variant；執行環境沒有回報實際 variant 遙測，無法自行核實）；反方審查：R1、R2 為 `openai/gpt-6.2-sol#high`（要求的設定；實際 variant 同樣無法核實）；R3 為 Owner 以網頁版 GPT 對 commit `0248350` 所做的獨立審查（[`reviews/S4_REVIEW_R3.md`](reviews/S4_REVIEW_R3.md)）。
+主模型：Claude Code（OpenCode 執行環境，`claude-opus-5-5`）。子代理：`openai/gpt-6-luna#xhigh`（OpenCode models 工具列出此 variant；執行環境沒有回報實際 variant 遙測，無法自行核實）；反方審查：R1、R2 為 `openai/gpt-6.2-sol#high`（要求的設定；實際 variant 同樣無法核實）；R3 為 Owner 以網頁版 GPT 審查 commit `0248350`，R4 為 Owner 以網頁版 GPT 審查 commit `0ad8258`（[`reviews/S4_REVIEW_R3.md`](reviews/S4_REVIEW_R3.md)、[`reviews/S4_REVIEW_R4.md`](reviews/S4_REVIEW_R4.md)）。
 分級：【事實】已驗證並附來源；【推論】多項證據支持但沒有單一介入識別；【假說】未驗證。
 **DEV-A／DEV-B 都是歷史上已曝光的開發資料，而且 DEV-B 有 4 組進入過選模（§11）。唯一的外部確認是登記之後才解封的 INCART／MCM（§9）。**
 
@@ -9,7 +9,7 @@
 
 ## 0. 一頁結論
 
-1. **【事實】預先登記的主假說未支持。** 主方法 PCW（每序列每 patch 位置置中＋ZCA 白化，再做 OEWK）相對同 readout 的原始 OEWK，在外部 INCART 子集上 VUS-PR −.043 [−.128,+.039]（4/6 病患）→ **H1 未達**；在 MCM 雲端 KPI 上 −.078 [−.124,−.028] → H4 未達。只有次要 H3（PCW 對 MatrixProfile，INCART +.177 [.063,.318]）達標。修正案 A1 的「PCW＋比例式稀有度（X=.30）」在 INCART +.067 [−.001,+.146]（H6 未達）、MCM −.053（H8 未達）。
+1. **【事實】預先登記的主假說未支持。** 主方法 PCW（每序列每 patch 位置置中＋ZCA 白化，再做 OEWK）相對同 readout 的原始 OEWK，在外部 INCART 子集上 VUS-PR −.043 [−.128,+.039]（4/6 病患）→ **H1 未達**；在 MCM 雲端 KPI 上 −.078 [−.124,−.028] → H4 未達。H2（PCW-k3−FIXED-LMP）為 +.120 [−.026,+.290]，未達。只有次要 H3（PCW 對 MatrixProfile，INCART +.177 [.063,.318]）達標。修正案 A1 的「PCW＋比例式稀有度（X=.30）」在 INCART +.067 [−.001,+.146]（H6 未達）、MCM −.053（H8 未達）。
 2. **【事實】開發資料上，PCW 對 UCR-linked 序列的排序改善很大，而且可以重算**：DEV-A 18 組 .433→.658，+.226 [.153,.306]（18/0）；DEV-B 13 組 +.185 [.119,.255]（13/0），排除進入過選模的 4 組後 +.166 [.096,.239]（9/9）；正式 harness（官方 TSB-AD VUS-PR，11 條）P-only +.211 [.110,.314]。但它**不是通用改善**：非 UCR 分層樣本約持平（+.006、+.010），多事件序列明顯有害（E15，185 組 −.085 [−.108,−.063]），外部確認也沒有推廣。
 3. **【事實】近鄰統計會和幾何交互作用。** 在多事件序列上，把 OEWK 的「第 3 小」換成 RareCLIP／MuSc 式的比例統計（最小 30% 參考視窗距離的平均），PCW 的傷害被大部分補回（交互作用 +.060 [.044,.079]），但 PCW-x30 仍輸原始 token 的 x30（−.024 [−.041,−.008]）。等近鄰數分解（E20，DEV-A 289 條／222 組）顯示 k3→x30 的增益來自「增加近鄰數」與「階次改平均」的交互作用（PCW 空間 +.067 [.044,.090]），而且 PCW 放大這個交互作用（三因子 +.052 [.033,.073]）。這兩個交互作用在外部 INCART／MCM 上**沒有**確立（§9）。
 4. **【事實】OEWK 相對原始 ViT4TS（FIXED）的排序優勢在外部 INCART 子集上觀察到同方向**（同 readout P-only +.186 [.054,.364]、LMP +.181 [.037,.377]，10/10 病患，描述性），但前綴校準下 point FAR 上升；MCM 上沒有這個優勢。
@@ -80,9 +80,10 @@
 | S4_LEARN | 否 | 跨序列無標註對比學習投影能否超越 PCW | 否定（DEV-B：L2−PCW 非 UCR −.120） |
 | S4_ADAPT | 否 | P3 真實資料轉移 | 整體正向轉移未獲支持 |
 | S4_ONLINE | 否 | Owner 建議：RareCLIP 記憶庫＋MemStream 寫入閘門與淡出（M1–M3） | 未建立具實質價值的增量：全體 CI 含 0；多事件 FULL／M23 有極小正效應、單事件 UCR 的 M23 小幅負效應；M3 在 PCW 臂 0 次接納、RAW 臂 13 次（§8.5） |
-| S4_ROBUST | 否 | PCW 在多事件的傷害是否來自異常污染白化統計量（SoftPatch、trimmed covariance） | 進行中 |
-| S4_CALIB | 否 | conformal 等 label-free 分數校準能否穩定操作點 | 首輪完成、待補齊 cache 後定稿 |
-| S4_MUSC | 否 | MuSc 的 LNAMD、RsCIN 移植 | 進行中 |
+| S4_ROBUST | 否 | PCW 在多事件的傷害是否來自異常污染白化統計量（SoftPatch、trimmed covariance） | **完成**：指定 Σ trimming 未改善；指定參考清理在 MULTI 的 k3 較有益，但傷 UCR，且 q20 為事後最佳 |
+| S4_CALIB | 否 | conformal 等 label-free 分數校準能否穩定操作點 | **完成**：FAR 誤差排名最佳，但加入 no-alarm 對照後不稱實用校準成功 |
+| S4_BENCH | 是 | dev_core 全量官方方法比較 | **完成**：600 IDs（UCR Archive 250＋TSB Eva 350），官方 whole-series VUS-PR |
+| S4_MUSC | 否 | MuSc 的 LNAMD、RsCIN 移植 | **完成（探索性負結果）**：24 臂最佳與 PCW-OEWK-x30 幾乎相同；相對 RAW +.007 [−.013,+.028]，最佳臂事後選取 |
 | S4_SELECT | 否 | 以目標序列上的合成注入做每序列度量選擇 | 否定：比最佳固定設定差 −.051（§8.6）；只否定這個六類合成代理 |
 
 ## 6. 最新文獻與新穎性
@@ -91,9 +92,13 @@
 - 不可主張：視覺 TSAD（ViT4TS、ITF-TAD、VISTA、VAN-AD）、ACF 選窗（STAN）、周期折疊（VETime）、同序列 patch 自參照（ViT4TS）、凍結特徵＋最近鄰（PatchCore、AnomalyDINO、MuSc）。
 - 幾何：RASA、DVT、INSID3（ViT 位置去偏）；PaDiM、PNI（位置條件正常性）；BERT-whitening、Mahalanobis++、WDiscOOD、DCC（白化／正規化）；ACR（zero-shot AD 測試批適應性置中）。
 - 稀有度：**MuSc（ICLR 2024）§3.2 的 interval average 預設即 30%，幾乎就是本輪的比例式稀有度**；RareCLIP（ICCV 2025）為線上版本。
+- 參考互補與模型選擇：WinCLIP+（CVPR 2023）已融合語意與相對正常參考記憶；Choose Wisely（PVLDB 2023）已用時間序列分類器作監督式 AD 模型選擇；Disk Aware Discord Discovery 已討論互相接近的異常群與第 k 近鄰。故「兩類異常證據」抽象、監督式 sequence routing、近鄰遮蔽現象都非本案首創。
+- 一般元件非首創：ViT 時序異常偵測、凍結特徵最近鄰、自參照記憶、白化／位置去偏、比例式 top-X 聚合、Mixture-of-Experts／輸入依賴 gating 與模型路由均有前例。Stage 4 的可述差異限於特定 ViT4TS 時序折線圖、同序列 PCW-OEWK 與離線評估契約；其方法價值仍須由同專家、同監督與成本對照證明。
 - 線上記憶：MemStream（β 閘門、FIFO）、FOADS、LeMO、Online-InReaCh、AnDri、VAE4AS；「新常態 vs 反覆異常」沒有通用的無標籤判準。
-- 第 4 輪（[`S4_LIT_ROUND4.md`](agents/S4_LIT/S4_LIT_ROUND4.md)）：E21 的完整路由規則（同一 token 幾何下 x30/k3 比值、top 窗／全窗中位數比、逐序列路由）在本次檢索未找到直接先例，但構件都有先例——無監督內部選模（Ma, Zhao & Akoglu 2023；AutoUAD, ICLR 2025；MetaEns, ICML 2026）、逐點 adaptive k（Niihori et al., NeurIPS 2025）、比例聚合（MuSc、PatchEAD）。E21 的 τ 用 DEV-A 標註選定，應稱「測試時 label-free、開發集監督校準」。
+- 第 4 輪（[`S4_LIT_ROUND4.md`](agents/S4_LIT/S4_LIT_ROUND4.md)）：未找到 E21 這個精確統計量與整體規則的直接先例；這不是 sequence routing 或 gating 的首創。統計量構件、無監督內部選模（Ma, Zhao & Akoglu 2023；AutoUAD, ICLR 2025；MetaEns, ICML 2026）、逐點 adaptive k（Niihori et al., NeurIPS 2025）與比例聚合均有前例。E21 的 τ 用 DEV-A 標註選定，應稱「測試時 label-free、開發集監督校準」；正式結果是退化為固定 PCW-x30 的負結果（§8.8）。
 - 【推論】Stage 4 可描述的特定差異只是「時序折線圖中，每條測試序列先逐 patch 位置置中、再以共用收縮共變異數白化，配合不重疊視窗的跨位置檢索」——對 ViT4TS 的適配，不是新機制。
+
+補充文獻：WinCLIP+ [CVPR 2023](https://arxiv.org/html/2303.14814v1)；Choose Wisely [PVLDB 2023](https://www.paparrizos.org/papers/SylligardosVLDB23.pdf)；[Disk Aware Discord Discovery](https://www.cs.ucr.edu/~eamonn/DiskawareDiscords.pdf)；Mixture of Experts [1991](https://www.cs.toronto.edu/~hinton/absps/jjnh91.pdf)。
 
 ## 7. 候選方法與理論動機
 
@@ -122,6 +127,14 @@ E 系列腳本、CSV 與日誌在 [`agents/S4_MAIN/`](agents/S4_MAIN/)；時間�
 | DEV-B 非 UCR（E13） | 37／37 | .725 | .734 | +.010 [−.033,.059] | |
 | DEV-A 多事件（E15） | 194／185 | .763 | .678 | **−.085 [−.108,−.063]** 40/145 | 組成敏感，見下表 |
 
+**估計量與方法名稱須分開。** Stage 4 實驗台 `lab` 的 VUS-PR 使用 vendored TSB-AD v1.5 `RangeAUC_volume_opt`，固定 `sw=100`；官方 harness 也呼叫同一 VUS 核心，但以原始訊號估 window、使用 whole-series 契約與不同視窗／參考數／尾端處理。兩者不能直接互換；P1/P2 的 `AUC_PR` 是 sklearn `average_precision_score`（AP），不是官方 evaluator 的全部操作點指標。任何數字均應附其評估契約。
+
+`FIXED` 是 ViT4TS 原始 median-reference 記憶讀出；`RAW_k3`／`RAW_x30` 是本研究 OEWK 的跨視窗近鄰統計，不能把 OEWK 的 nearest-neighbor 解釋套到 FIXED。就 `S4_BENCH` 的**指定比較池**（官方 TSB-AD whole-series VUS-PR；10 個已列方法；Eva 350）而言，PCW_x30 的系列等權平均為 .6508，是該池最佳；同一 bench 的全 DEV 600 IDs、295 個來源組等權 macro 是 .6282，屬另一估計量。這不是對所有零樣本方法的普遍排名，也不能與實驗台 DEV-A 約 .753 的 lab 值相比。數字來源：[`S4_BENCH_DEV_TABLE.md`](agents/S4_BENCH/S4_BENCH_DEV_TABLE.md) §「TSB-AD 官方 Eva 350」及「全 DEV source-group macro」。
+
+Bench 的操作點使用指定 `_tr_` 前綴分數取 q99.5，程式未檢查前綴是否純正常，故稱「指定 `_tr_` 前綴校準」，不稱正常前綴校準。可連接 CALIB audit 的 92 條 Eva 記錄中，至少 20 條／16 組前綴含異常標籤；這不影響排序指標，但限制 FAR／recall 的操作點解讀（[`S4_BENCH_DEV_TABLE.md`](agents/S4_BENCH/S4_BENCH_DEV_TABLE.md)；`S4_CALIB/results/full_eligibility_audit.csv`）。
+
+S4_CALIB 的 Conformal window-p 在四種實測方法中平均 `|FAR−α|=.0178` 最小；但同一 α 集合 `.01/.005` 的 no-alarm 規則，其平均絕對誤差為 `.0075`，更低且事件召回為 0。故不能只憑 FAR 誤差稱校準成功。Conformal 的事件召回在 α=.01 約 .142、α=.005 約 .012；同名目 α 下 PCW−RAW 召回 +.0715 不是實際 FAR 完全配平後的比較。此比較屬 label-free、乾淨前綴子集的描述性操作點分析（來源：[`S4_CALIB_REPORT.md`](agents/S4_CALIB/S4_CALIB_REPORT.md) §結果）。
+
 E15 的組成敏感度（Yahoo 與 WSD 合占 138/185 組）：
 
 | 多事件子集 | PCW-k3 − raw-k3 | PCW-x30 − raw-k3 | PCW-x30 − raw-x30 |
@@ -142,22 +155,23 @@ E15 的組成敏感度（Yahoo 與 WSD 合占 138/185 組）：
 
 X=.30 以事先寫下的規則在 DEV-A 聯集（222 組；先依序列 ID 去重、再以來源組等權——兩種口徑 x30 為 .75295／.75322，都選中 .30）上選定（x05 .701、x10 .727、x30 .753、k3 .680）；規則寫下時已看過部分中間結果。E15／E16 的 float32 ceil 讓 X=.30 時 1–1,500 中有 61 個參考數多取 1 個近鄰（E15 6/194、E16 2/115 條受影響；確認資料 131 條無影響）；E20 起改用整數 ceil。
 
-### 8.2b 等近鄰數分解（E20，DEV-A 289 條／222 組，fail-closed 完整）
+### 8.2b 等近鄰數分解（E20，DEV-A 289 條／222 組；完成清單覆蓋、group 去重與各臂有限性檢查）
 
 k3→x30 同時改了「近鄰數」（3 → ⌈.3c⌉）與「聚合」（階次 → 平均）。E20 在同一距離向量上做 2×2：k3（第 3 小）、m3（最小 3 個平均）、o30（第 ⌈.3c⌉ 小）、x30（最小 ⌈.3c⌉ 個平均），另加 xall（全部平均）。
 
 | 對比（VUS-PR，組級） | RAW 全體 | PCW 全體 | PCW 多事件（185 組） | PCW UCR（18 組） |
 |---|---|---|---|---|
-| o30 − k3（階次下增加近鄰數） | +.009 [−.010,.028] | +.028 [−.008,.063] | +.065 | **−.336** |
+| o30 − k3（階次下增加近鄰數） | +.009 [−.010,.028] | +.028 [−.008,.063] | **+.063303** | **−.336** |
 | x30 − m3（平均下增加近鄰數） | +.023 [.006,.041] | **+.094 [.067,.122]** | +.116 | −.093 |
 | m3 − k3（3 個近鄰下改平均） | −.005 | −.022 [−.032,−.013] | −.023 | +.008 |
 | x30 − o30（比例近鄰數下改平均） | +.009 | +.045 [.023,.067] | +.028 | **+.251** |
 | 交互作用 I = (x30−o30) − (m3−k3) | +.014 [.006,.023] | **+.067 [.044,.090]** | | |
 | 幾何 × 近鄰數 × 聚合（I_PCW − I_RAW） | | **+.052 [.033,.073]** | | |
 
-- 【事實】在多事件序列，增加近鄰數本身就有利（PCW o30 − k3 +.065），平均再穩定它；在 UCR，單一階次統計量 o30 很差（PCW .324），改成平均回升到 .575——x30 在 UCR 的損失主要來自「近鄰數變多」，而「平均」緩和了它。
+- 【事實】E20 的已匯出組等權點差是 PCW MULTI `o30−k3=+.063303`（表格避免將此精度錯寫為 +.065）；增加近鄰數本身有利，平均再穩定它。在 UCR，單一階次統計量 o30 很差（PCW .324），改成平均回升到 .575——x30 在 UCR 的損失主要來自「近鄰數變多」，而「平均」緩和了它。
 - 【事實】與 E15 對照：k3 逐值一致；x30 除 `178_SMD_id_1`（VUS 差 .0013，可能來自整數 ceil）外一致。前 41 條在本機 MPS、其餘在遠端 CUDA 計算（VUS 最大差 1.4e−4）。
 - 【推論】結果與「重複異常在小 k 下互相解釋」的假說相容，但 E20 只分解統計量，沒有直接觀察異常副本是否互為近鄰。
+- 【稽核界線】這些檢查不等於全面 fail-closed：沒有涵蓋所有 metadata、版本與重複 ID 的一致性條件。R4 的獨立審查未認定 E20 具完整 fail-closed 保證；應限稱本段列明的覆蓋、分組與有限性檢查。
 
 ### 8.3 消融與反例
 
@@ -224,19 +238,22 @@ E15 的「因果」只限制參考時間，仍用整段 `Own`／PCW 統計量：
 
 假說：在最可疑視窗上，x30／k3 比值（RR）異常偏高代表異常重複，應用 x30；偏低代表唯一異常，應用 k3。規則在任何數字前凍結（E21 `ef05353`），R3 審查後改為具名修正案 E21-A1（`dd49b90`），R4 審查後評估器改為 E21-A2（`9aa3005`）；凍結的統計量、門檻與 seed 都沒有改。τ 只在 DEV-A（289 條／222 組）上選，DEV-B（234 條／169 組）評估；判決由評估器自動產生（[`agents/S4_MAIN/e21a2_eval/`](agents/S4_MAIN/e21a2_eval/)）。
 
-- 【事實】**層級 A：NEGATIVE_DEGENERATE_TAU。** DEV-A 上任何 RR 門檻都不如固定使用 PCW-x30：ALWAYS_X30 .753，q5 .749 起隨 τ 增大單調下降到 q95 .691，ALWAYS_K3 .681。依凍結規則選中固定政策，路由退化為 PCW-x30，主要對比恆為 0；層級 B 不符合外部確認資格。
+- 【事實】**層級 A：NEGATIVE_DEGENERATE_TAU。** DEV-A 上任何 RR 門檻都不如固定使用 PCW-x30：ALWAYS_X30 .753，q5 .749 起隨 τ 增大**整體下降**至 q95 .691（中間有局部例外），ALWAYS_K3 .681。依凍結規則選中固定政策，路由退化為 PCW-x30，主要對比恆為 0；層級 B 不符合外部確認資格。
 - 【事實】RR 沒有辨識力：預測「PCW-x30 優於 PCW-k3」的 AUROC 在 DEV-A .463、DEV-B .590，組級 Spearman −.130／.001；三個反方統計量（RRk、RRsym、RR_pct）也在 .45–.58。合成 toy（n=3）上的方向沒有推廣到真實序列。
 - 【事實】在這份多事件占多數的清單上，可回收的空間本來就小：DEV-B 理論 oracle 缺口 .016（constrained .015）。描述：DEV-B PCW-x30 − PCW-k3 +.076 [.050,.104]、− RAW-k3 +.018 [−.004,.040]、− RAW-x30 −.003 [−.026,.020]。
 - 【推論】E15／E20 的「近鄰統計 × 型態」交互作用是開發資料上的真實現象，但 RR 這個統計量無法在序列層級預測該用哪個；這只否定這個具體的路由統計量，不否定所有 label-free 路由（R4 §11）。
 
-### 8.9 以訓練前綴當獨立正常參考（E22，2×2：參考來源 × 白化統計量來源）——排序負結果，但機制得到介入證據
+### 8.9 以訓練前綴當參考（E22，參考來源 × 白化統計量來源）——排序負結果，原 P2 對角比較不能作單因子因果解讀
 
-設計（規則在任何數字前凍結，`f05e5dc`；E22-A1 把前綴白化退化的 2 條歸為不合格）：參考 {同序列自參照 SELF、訓練前綴 PREF} × 幾何 {RAW、PCWs（全序列估計）、PCWp（只用前綴估計）} × {k3、x30}，只評估測試段。DEV-A 選臂、DEV-B 檢驗（合格 233 條／168 組）。
+設計（規則在任何數字前凍結，`f05e5dc`；E22-A1 把前綴白化退化的 2 條歸為不合格）：參考 `{同序列自參照 SELF、訓練前綴 PREF}` × 幾何／統計量來源 `{RAW、PCWs（全序列估計）、PCWp（只用前綴估計）}` × `{k3、x30}`，只評估測試段。遠端共 523 份逐序列 JSON、519 個 grid；因 `no_positive_test` 與前綴白化退化排除後，DEV-A 合格 286 條／220 組、DEV-B 233 條／168 組。主判決為 DEV-A 選臂、DEV-B 組級評估。
 
-- 【事實】**排序：負結果。** DEV-A 選出 PREF_RAW_k3；DEV-B 上 − SELF_PCWs_x30 = −.021 [−.048,+.005]（UCR −.137、NONUCR −.125、MULTI +.006），與 OEWK（SELF_RAW_k3）打平。
-- 【事實】**機制：只換參考來源，長度依存就反轉。** 多事件層「事件中位長度 vs PCW x30 − k3」的組級 Spearman：DEV-A 自參照 +.52 → 前綴參考 −.51；DEV-B +.45 → −.38（事前預測方向，兩個 split 都成立）。合成 toy 中前綴參考救回重複異常遮蔽（PCW-k3 .70／.09／.31 → .999／.49／.999）。
-- 【推論】**長異常的 x30 優勢來自自參照中的異常副本**（E20、S4_WHY 的相關在此得到介入證據）。但真實 TSB-AD 前綴太短（多事件中位 5 個視窗），前綴估計的白化極不穩定（PREF_PCWp_k3 .54），而 UCR 異常佔比極小、整條序列幾乎都是正常樣本，自參照的參考量反而更有利。
-- 【事實】PCW 對多事件的傷害在乾淨前綴參考下仍存在（PREF 下 PCW − RAW k3 為負）→ 不是參考污染造成；白化統計量來源的效應由前綴長度主導，「Σ 被異常污染」不被支持。
+- **排序：負結果。** DEV-A 選出 PREF_RAW_k3；DEV-B 的 PREF_RAW_k3−SELF_PCWs_x30 為 −.021 [−.048,+.005]（UCR −.137、NONUCR −.125、MULTI +.006），與 SELF_RAW_k3 點估計打平。這不改 E22 預登記的負向主要判決。
+- **P1 預測：** `I_PREF_PCWp − I_SELF_PCWs < 0`，其中 `I=(x30−k3)_PCW−(x30−k3)_RAW`。**結果相反**：DEV-A +.119 [.077,.162]；DEV-B +.115 [.072,.160]。交互作用未縮小。
+- **P2 預測：** MULTI 中事件中位長度與 `x30−k3` 的組級 Spearman 在 PREF 下低於 SELF。原始對角比較重現為 DEV-A `SELF_PCWs +.517 → PREF_PCWp −.512`、DEV-B `+.445 → −.382`；但它同時換了參考及統計量來源。事後 E22B 固定來源分解後，RAW、PCWs、PCWp 三種統計量下，PREF−SELF 的 rho 差在兩個 split 都為負，所有 bootstrap 95% CI 均低於 0；固定 reference 改 PCWs→PCWp 的 rho 差則較小，PREF 下區間跨 0。完整六格 rho 與 10,000 次組級 paired-bootstrap CI 見 [`E22B_REPORT.md`](agents/S4_MAIN/E22B_REPORT.md)。這補強 P2 的**描述性方向**，不識別 reference 單獨造成反轉或異常副本因果。
+- **P3 預測：** MULTI 中 PREF+PCWp 的 `PCW−RAW (k3)` 應高於 SELF+PCWs。結果相反：DEV-A SELF 差 −.090 [−.113,−.067]、PREF 差 −.278 [−.321,−.235]，兩組均值之差 −.188；DEV-B SELF −.085 [−.115,−.055]、PREF −.244 [−.293,−.195]，均值之差 −.158。以上兩個跨條件差是既有組均值的相減；原 E22 匯出沒有為該差另存 CI。預測未成立。
+- **短前綴的統計意義。** MULTI 且 `n_pre<10` 時，PREF 合法參考數 `c` 的中位數在 DEV-A／DEV-B 都是 5；query-level `c=5` 比例為 91.9%／95.8%。x30 實際平均近鄰數為 2.006／1.972，而非「比 k3 使用更多鄰居」；SELF 對照的平均實際近鄰數為 68.742／72.102。合法 `c` 與 x30 近鄰數完整頻數見 E22B 輸出。全序列 detrend/min-max 也代表前綴表示並非與後段完全獨立。
+- **Toy 限制。** 三個事先指定合成來源的 repeat5 條件下，PCW-k3 VUS .700／.090／.306，PREF-PCW-k3 .999／.486／.999。這與前綴參考可緩解該 toy 的遮蔽相容；但注入次數、總異常點數、全序列正規化與白化統計都改變，且未追蹤實際近鄰標籤，故不是異常副本因果證據。
+- **Σ 與 reference 清理。** S4_ROBUST 的指定 Σ-trimming 主要對比 MULTI `T-PCW(q10)−PCW-k3 = −.132 [−.167,−.098]`，未改善；指定 reference trimming 的 MULTI k3 主效應為 +.116 [.084,.149]，但 UCR trade-off 明顯，且最佳 q 是事後挑選。結論限定為「指定 Σ 去污未改善；指定 reference 清理在 MULTI 較有益」，不能寫成「Σ 不是原因」或「所有乾淨參考皆能修復 PCW」。前綴估計不穩定與刪除正常罕見型態仍是替代解釋。
 
 ## 9. 外部確認（INCART、MCM）
 
@@ -288,20 +305,30 @@ raw-k3 − FIXED 的 FAR +.034 [.011,.061]；PCW-k3 − raw-k3 召回 −.158 [�
 2. 近鄰統計與幾何有可測的交互作用（E15），等近鄰數分解（E20）把它定位到「近鄰數 × 聚合方式」並顯示 PCW 放大它；多事件分層的這個交互作用在 recurrence plot 上相近（E19）。外部資料沒有確立。
 3. OEWK 相對原始 ViT4TS 的排序優勢在外部 INCART 子集同方向（描述性；FAR 代價）。
 4. 預訓練表徵在同架構隨機對照下明顯較強（E14b）。
-5. 已建立重要的資料與研究基礎建設：來源分組、曝光登記、DEV-A／DEV-B、label-blind 外部取得、可重放 harness、預登記與三輪反方審查。仍有缺口：病患來源互斥未證實、資料血緣未完全解析、確認評估器沒有 fail-closed、runner manifest 未綁定凍結 commit。
+5. 已建立重要的資料與研究基礎建設：來源分組、曝光登記、DEV-A／DEV-B、label-blind 外部取得、可重放 harness、預登記與四輪反方審查。仍有缺口：病患來源互斥未證實、資料血緣未完全解析、確認評估器沒有 fail-closed、runner manifest 未綁定凍結 commit。
 
 **負向**
 1. 主假說 H1（INCART）、H4（MCM）與 A1 的 H6–H8 未達。
 2. PCW 在多事件序列有害；PCW-x30 不勝原始 x30。
 3. NWP、部分白化、融合、截斷秩、光譜分割、Σ 插值、跨序列自監督度量學習、P3 adapter 轉移都沒有取得足以發展的整體增量（P3 +.006 的 CI 跨 0，只表示整體轉移未獲支持）。
-7. 線上記憶 M1–M3 沒有實質增量；合成注入的每序列選擇比最佳固定設定差 −.051；recurrence plot＋PCW 全面輸給折線圖 PCW。
-4. 盲測代理的六個候選沒有一個在 VUS-PR 上確立增益。
-5. 光譜位置理論在組級沒有穩健支持。
-6. 協定設計失誤：INCART 前綴排除規則使 75→12 筆，且改變了評估對象。
+4. H2（PCW-k3−FIXED-LMP）點差 +.120、95% CI [−.026,+.290]，未達；CI 跨 0 表示未支持改善，不是證明等效。
+5. 線上記憶 M1–M3 沒有實質增量；合成注入的每序列選擇比最佳固定設定差 −.051；recurrence plot＋PCW 全面輸給折線圖 PCW。
+6. 盲測代理的六個候選沒有一個在 VUS-PR 上確立增益。
+7. 光譜位置理論在組級沒有穩健支持。
+8. 協定設計失誤：INCART 前綴排除規則使 75→12 筆，且改變了評估對象。
 
-## 11. 主模型反方審查（含兩輪獨立審查）
+## 11. 主模型反方審查（R1–R4 逐項驗收）
 
-審查：[`reviews/S4_REVIEW_R1.md`](reviews/S4_REVIEW_R1.md)、[`reviews/S4_REVIEW_R2.md`](reviews/S4_REVIEW_R2.md)（`openai/gpt-6.2-sol#high`）、[`reviews/S4_REVIEW_R3.md`](reviews/S4_REVIEW_R3.md)（Owner 以網頁版 GPT 審查 commit `0248350`）。R3 驗收時發現前版宣稱「R1、R2 全部採用」其實沒有全部落實（R3 §8–§9）；本版依 R3 補齊。主要修正：
+審查：[`reviews/S4_REVIEW_R1.md`](reviews/S4_REVIEW_R1.md)、[`reviews/S4_REVIEW_R2.md`](reviews/S4_REVIEW_R2.md)（`openai/gpt-6.2-sol#high`）、[`reviews/S4_REVIEW_R3.md`](reviews/S4_REVIEW_R3.md)（Owner 以網頁版 GPT 審查 commit `0248350`）、[`reviews/S4_REVIEW_R4.md`](reviews/S4_REVIEW_R4.md)（Owner 以網頁版 GPT 審查 commit `0ad8258`）。R3 已指出早期「R1、R2 全部採用」的概括不準確；因此不再用「R1–R4 全部採用」作總判斷，以下按輪次列出驗收與未解項。
+
+| 審查輪次 | 已採用／已執行 | 限縮、未採用或仍待處理 |
+|---|---|---|
+| R1 | 更正 PROTO-12 對 DEV-B 的曝光、E12b oracle 組級／序列級口徑、E14 隨機 Q/K/V 重設缺陷與 E17 組級相關；補 E15 分層及適用範圍。 | UCR-linked 是選擇性開發資料；多事件異常副本機制未識別；引用轉換與訓練／樣本差異不能被概括為算子新穎性。詳見 §1、§8、§6。 |
+| R2 | 重算 638 項外部對比（630 有效）；保留 H1／H4／H6–H8 未達、次要 H3 達標；補 INCART 選樣、H2、同 readout FIXED 比較、MCM 排除與操作點限制。 | H3 不歸因於 PCW；INCART 只代表指定前綴條件 cohort；病患血緣互斥及確認評估器 fail-closed 仍是限制。詳見 §9。 |
+| R3 | 對 E21 原 11 項程式／設計要求建立具名 E21-A1，於任何 E21 數字前修正；更正 E19 範圍、線上因果語句、M3 啟動次數、E14b／E17／E15／INCART／MCM 數值。 | Toy 只作機制診斷；E21 尚需正式評估器稽核。不得把修正案等同獨立外部驗證。 |
+| R4 | 依凍結規則建立 E21-A2；15 個回歸測試全通過，正式分片 log 檢查通過；正式結果為 `NEGATIVE_DEGENERATE_TAU`。 | R4 指出的 E20 fail-closed 並非全面完成；本文已將其限定為清單覆蓋、group 去重與各臂有限性檢查。S4_BENCH 後續已完成，但需限定比較池及操作點前綴純度。詳見 §8.2b、§8.8、§4。 |
+
+下表記錄已落實的主報告修正，不能解讀為每項原始審查建議都已解決：
 
 | 問題 | 處理 |
 |---|---|
@@ -328,8 +355,8 @@ raw-k3 − FIXED 的 FAR +.034 [.011,.061]；PCW-k3 − raw-k3 召回 −.158 [�
 ## 12. 最值得繼續的方向
 
 1. **來源互斥、事前依異常型態分層的外部重驗（最優先）**：固定 raw-k3／PCW-k3／raw-x30／PCW-x30 四臂及 W、PC、FIXED、MP、多尺度 discord、強非視覺基線；主要對比為「單次形態異常層」的 PCW-k3 − raw-k3；**排序評估不以首分鐘正常為入選條件**，正常校準段另找。R2 以本次病患差 SD .139 粗估：Δ=.05、80% power 約需 61 個有效獨立組。INCART 其餘 25 分鐘（同病患、未讀標註）只能作為較弱的補充，不能當獨立確認。 資料盤點（[`agents/S4_DATA/S4_DATA_SCOUT.md`](agents/S4_DATA/S4_DATA_SCOUT.md)，13 個公開候選，只看文件與檔案清單）：**目前沒有任何方案已證明同時滿足來源互斥、≥61 個獨立組與事前形態分層**。European ST-T（79 位受試者、ST/T 形態事件逐拍標註、ODC-By）是條件式首選，但它與 QTDB、LTSTDB 有血緣，而 UCR 已含 `qtdbSel*`、`ltstdbs*` stems，必須先完成逐病患 crosswalk；CAP Sleep（108 筆 PSG）可作分開報告的 EEG 次要 cohort（盤點時搜尋預覽曾意外顯示兩個標註檔片段，未用於判斷）；PTB-XL、睡眠呼吸類大型 cohort 的標籤粒度不合；Long-Term AF 的獨立病患數其實尚未確立（盤點表把 84 筆直接判為不足 61 組是邏輯錯誤），但標籤是 AF 節律、仍不適合主要確認。61 組是以 INCART 10 位選樣病患的 SD 粗估的功效規劃參考，而且需要的是**主要分層**的有效組數，不是絕對門檻。
-2. **label-free 近鄰統計路由（E21：RR 路由為負結果，§8.8）**：E20 已把 k3→x30 的效應定位到近鄰數 × 聚合方式；S4_SELECT 的合成代理選擇失敗；E21-A1 測試「最可疑視窗上 x30/k3 比值」能否在 PCW-k3 與 PCW-x30 間選擇（規則與判決已凍結）。即使成功，它也只處理近鄰統計，不處理「是否該用 PCW」。若進入外部確認，要在型態可事前分層的資料上同時估計「表示 × 幾何 × 近鄰統計」並統一 PCW 共變異數契約。
-3. **操作點（記憶策略已是負結果）**：M1–M3 沒有實質增量；尚待解決的是 PCW 的操作點——先做固定 vs 動態白化的辨識實驗，並看 S4_CALIB 的 conformal 校準結果。
+2. **label-free 近鄰統計路由（E21：RR 路由已完成，負結果，§8.8）**：E20 已把 k3→x30 的效應定位到近鄰數 × 聚合方式；S4_SELECT 的合成代理選擇失敗；E21-A2 正式評估顯示 RR 路由退化為固定 PCW-x30，未取得增量。它只檢驗 PCW 內近鄰統計的特定路由，不處理「是否該用 PCW」；結果不否定所有 label-free 路由。
+3. **操作點（記憶策略已是負結果）**：M1–M3 沒有實質增量。S4_CALIB 已完成：Conformal 在四種實測方法中平均 `|FAR−α|=.0178` 最小，但 no-alarm 對照為 `.0075` 且事件召回為 0，不能據此宣稱實用校準成功（§4）。固定 vs 動態白化的辨識實驗仍是後續問題。
 
 不建議：在 UCR 或任何單一族群上繼續調白化變體；把比例稀有度包裝成新算子；在 INCART／MCM（已曝光）上再選模。
 
@@ -339,18 +366,18 @@ raw-k3 − FIXED 的 FAR +.034 [.011,.061]；PCW-k3 − raw-k3 召回 −.158 [�
 |---|---|
 | 共用規則 | `STAGE4_BRIEF.md` |
 | 正式 harness | `harness/`（`s4_vit4ts.py`、`s4_nuisance.py`、`s4_confirm_run.py`、`s4_metrics.py`、`s4_baselines.py`、`s4_data.py`、`HARNESS_API.md`） |
-| 主模型實驗台與 E1–E21 | `agents/S4_MAIN/`（`lab.py`（環境變數切換本機 MPS／遠端 CUDA）、`e*.py`、`e*.csv`、`s4_confirm_eval.py`、`MAIN_LOG.md`）；E21-A1：`e21a_router.py`、`e21a_analyze.py`、`e21a_toy.py`，遠端輸出 `~/core2612/S4_MAIN/lab_remote/code/e21a_out/` |
+| 主模型實驗台與 E1–E22 | `agents/S4_MAIN/`（`lab.py`（環境變數切換本機 MPS／遠端 CUDA）、`e*.py`、`e*.csv`、`s4_confirm_eval.py`、`MAIN_LOG.md`）；E21-A2：`e21a_router.py`、`e21a2_analyze.py`、`test_e21a2_analyze.py`，遠端輸出 `~/core2612/S4_MAIN/lab_remote/code/e21a_out/`；E22 rows/grids 遠端輸出 `~/core2612/S4_MAIN/lab_remote/code/e22_out/`；E22B CPU 分解與逐序列匯出見 `E22B_PLAN.md`、`E22B_REPORT.md`、`e22b_out/` |
 | 資料 manifest、解封腳本 | `data_manifests/`、`agents/S4_DATA/` |
 | 登記與偏差 | `PREREG_S4.md`（`485bf77`）、`PREREG_S4_A1.md`（`a7b7908`）、`CONF4_DEVIATIONS.md` |
 | 確認結果 | `results/confirm_v1/`（遠端 `~/core2612/S4_MAIN/confirm_eval_v1/`；分數 `~/core2612/S4_BENCH/out/confirm_prereg_plus_rarity_v1/`） |
 | 子代理報告 | `agents/S4_*/` |
-| 審查 | `reviews/S4_REVIEW_R1.md`、`S4_REVIEW_R2.md`、`S4_REVIEW_R3.md` |
-| ledger | `ledger/stage4_ledger.jsonl`（遠端 `~/core2612/S4_LEDGER/`）；確認 run 99,686 forwards、92,273 GPU 秒；E20 遠端 45,412 forwards；DEV 全量官方對照縮減為 dev_core 臂（進行中） |
+| 審查 | `reviews/S4_REVIEW_R1.md` 至 `S4_REVIEW_R4.md` |
+| ledger | `ledger/stage4_ledger.jsonl`（遠端 `~/core2612/S4_LEDGER/`）；確認 run 99,686 forwards、92,273 GPU 秒；E20 遠端 45,412 forwards；S4_BENCH dev_core 官方對照已完成（600 IDs：UCR 250＋Eva 350） |
 
 運算環境：遠端 DGX Spark GB10（Owner 先後保留 20／30 GB，之後釋放 vLLM）；本機 Apple M5 Pro MPS（與 CUDA token cosine ≥ 0.9999997）。0 個模型訓練用於主方法；S4_LEARN 訓練 35 GPU 秒。
 
 ## 14. 論文可行性判斷
 
 - **新偵測器論文：目前不可行。** 主外部假說未過，運算子層級有直接先例。
-- **實證診斷論文：可行，但需要第 12 節方向 1 的外部重驗才夠強。** 現有材料足以支撐：(i) 視覺 TSAD 的方法相對效能具有強烈的資料族群依賴性（合成 CONF2、UCR-linked、多事件、ECG、KPI 各自不同），與異常型態假說相容但尚未因果分離；(ii) 同一架構下 token 幾何與近鄰統計造成的大幅排序變化、其交互作用的等近鄰數分解（E20），以及 label-free 路由的檢驗（E21-A1，進行中）；(iii) 一次誠實的預登記外部負結果，以及協定設計（前綴排除）如何改變估計對象的教訓。暫定標題：*When Token Geometry and Neighbor Aggregation Matter in Offline Visual Time-Series Anomaly Detection*。
-- 投稿前必須補：方向 1 的外部重驗、全量 DEV 官方對照表（S4_BENCH 進行中）、統一 PCW 共變異數契約後的表示 × 幾何 × 近鄰統計分析、至少一個非 CLIP 預訓練表示的對照（若要宣稱表示性質；本輪依 Owner 指示未換 backbone）。
+- **實證診斷論文：可行，但需要第 12 節方向 1 的外部重驗才夠強。** 現有材料足以支撐：(i) 視覺 TSAD 的方法相對效能具有強烈的資料族群依賴性，與異常型態假說相容但尚未因果分離；(ii) token 幾何與近鄰統計造成的排序變化、E20 的等近鄰數分解、E21 的負向 label-free 路由結果及 E22 的描述性雙因子分解；(iii) 預登記外部負結果與選樣如何改變估計對象。這些都不能把已知算子組合寫成新機制。暫定標題：*When Token Geometry and Neighbor Aggregation Matter in Offline Visual Time-Series Anomaly Detection*。
+- 投稿前必須補：方向 1 的來源互斥外部重驗、同專家／同監督／成本對照及統一 PCW 契約；S4_BENCH 官方 dev_core 表已完成，不再列待辦。若宣稱預訓練表示本身的普遍價值，仍需至少一個非 CLIP 預訓練表示對照。

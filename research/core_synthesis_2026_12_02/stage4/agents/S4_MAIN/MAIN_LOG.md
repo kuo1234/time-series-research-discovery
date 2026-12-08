@@ -333,3 +333,14 @@
 - S4_CALIB（label-free 分數校準，196 條、0 新 encode）：依預登記 FAR 誤差排名最佳為 conformal window-p（macro |FAR−α| .0178 [.011,.027]，bias +.005）。同方法同名目 α 下，α=.01 的 PCW − raw 事件召回 +.072 [.029,.119]；α=.005 +.000。限制：非重疊窗 p 值解析度中位約 .026，α=.005 時四臂召回僅 ~1.2%——FAR 指標的勝者不等於兩個操作點都可用。對照 S4_ONLINE 的線上 PCW q99 召回 4%：conformal 校準在離線下讓 PCW 與 raw 的操作點可比，PCW 在 α=.01 有召回優勢。
 - S4_BENCH DEV 官方對照（dev_core，600 IDs × 10 方法，官方 TSB-AD VUS-PR，10,000 組級 bootstrap seed 20261208；3 條全零標籤 UCR 的 VUS 標 NA）：Eva 350 PCW_x30 .651 最佳；PCW_x30 − RAW_k3 +.082 [.062,.102]；− RAW_x30 +.062 [.036,.088]；RAW_k3 − FIXED_PONLY +.088 [.050,.125]；PCW_k3 − RAW_k3 −.001（Eva）；最強非視覺 Sub_PCA .423。操作點（q99.5）PCW_x30 召回 .820、FAR .058。
 - S4_MUSC（MuSc 的 LNAMD 多尺度鄰域聚合與 RsCIN 視窗級重評分，零訓練移植，289/289、0 forward）：pilot 過門檻後跑全量；24 臂中最佳 PCW_LNAMD_r1_x30 VUS-PR .753176 與 PCW-OEWK-x30 .753177 幾乎相同（差 −6.8e−7）；對 RAW anchor +.007 [−.013,+.028]。最佳臂由 24 臂中事後選出、未校正多重比較 → 無增益，探索性負結果。
+
+## R5 後 E22／CALIB／BENCH 勘誤與 E22B 事後分解（2026-12-08；不改寫以上凍結紀錄）
+
+- **E22 P2 因果用語撤回。** 上方 E22 結果段「只換參考來源」「從相關升級為介入證據」及後續「參考庫／近鄰路徑，不是 Σ 污染」屬過度推論。原始對角比較 `(SELF, PCWs) → (PREF, PCWp)` 同時改變參考與白化統計量來源，不能識別單一 reference 效應或異常副本機制；toy 亦非真實資料因果證據。
+- **E22B 方法與來源。** 依 R5 B1/B2，建立 [`E22B_PLAN.md`](E22B_PLAN.md)、[`E22B_REPORT.md`](E22B_REPORT.md) 及 `e22b_out/`。讀取既有遠端 523 份 rows、519 個 grids，CPU-only；沒有新 encode。row code SHA `b2af845e18d5dd85`；12 臂逐序列匯出 SHA `2ef27ebb97aa4b2e6f4fef386bd49853137ee6a372654f5874f3dd4a84edb1af`。DEV-A／DEV-B 的 MULTI 組級 Spearman 及 paired bootstrap 各 10,000 次，seed `202712090101`；完整指紋與所有結果見 [`e22b_out/e22b_provenance.json`](e22b_out/e22b_provenance.json)、[`e22b_out/e22b_rho_results.csv`](e22b_out/e22b_rho_results.csv)。
+- **固定統計量來源的 SELF→PREF 相關差。** DEV-A RAW／PCWs／PCWp：−.420 [−.607,−.219]、−.950 [−1.103,−.779]、−.715 [−.901,−.505]；DEV-B：−.622 [−.836,−.390]、−.752 [−.950,−.535]、−.643 [−.865,−.399]。方向一致，所有 CI 均低於 0。固定 reference 改 PCWs→PCWp 時，PREF 的 DEV-A／DEV-B 差為 −.079 [−.220,+.061]／−.076 [−.241,+.092]，CI 跨 0；故「reference 單獨導致反轉」仍未識別。這是事後描述性分析，不變更 E22 `NEGATIVE` 判決。
+- **短前綴解讀。** MULTI 且 `n_pre<10`：PREF 的合法參考數 `c` 中位數兩 split 皆為 5，`c=5` query 比例 DEV-A 91.9%、DEV-B 95.8%；x30 實際平均近鄰數分別 2.006、1.972。`c=5` 時 x30 平均兩個近鄰，不是比 k3 多取鄰居。SELF 對照的平均實際近鄰數為 68.742、72.102。逐 query 分布見 E22B 輸出。
+- **E22 預測需完整呈現。** P1 的交互作用差預測 `<0`，實際 DEV-A／DEV-B 為 +.119／+.115，未支持；P2 的相關方向在六格固定來源分解下仍一致向下，但不能因果解讀；P3 的跨條件點差 DEV-A −.188、DEV-B −.158，與預測相反。P3 跨條件差沒有另存 bootstrap CI；詳 E22B 報告。
+- **Σ trimming 限定。** S4_ROBUST 預登記 `T-PCW(q10)−PCW-k3` 為 −.132 [−.167,−.098]；2×2 factorial 的 Σ trimming 主效應為 −.098 [−.123,−.073]。reference trimming 主效應 +.116 [.084,.149]，但 UCR 有代價且 q20 是事後最佳。結論只限已測策略：「指定 Σ 去污未改善；指定 reference 清理在 MULTI k3 較有益」，不能排除 Σ 污染或推論所有乾淨參考皆有效。
+- **CALIB／BENCH 操作點更正。** CALIB 的 Conformal window-p 平均 FAR 誤差 `.0178` 雖為四種實測法最佳，no-alarm 對照 `.0075` 更低且召回為 0；故不是實用校準成功證據。BENCH 的 q99.5 使用指定 `_tr_` 前綴，沒有檢查其純正常性；連到 audit 的 92 條 Eva 記錄中至少 20 條／16 組前綴含異常。應稱「指定前綴校準」，不能稱「正常前綴校準」。排序結果不受此操作點限制影響。
+- **保留事項。** 本段只更正解讀與補充既有資料分析；不改 E22 預登記主判決、不以事後分解取代外部驗證，也不覆寫上方任何執行紀錄。
