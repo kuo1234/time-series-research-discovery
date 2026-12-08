@@ -1,0 +1,31 @@
+{
+  "scope": "DEV-A E20 list only; no DEV-B labels read",
+  "manifest": "stage4/data_manifests/dev_series_v1.csv; match name to id after stripping TSBADU::",
+  "n_series": 289,
+  "n_unique_source_groups": 222,
+  "source_group_regime_memberships": {
+    "single": 31,
+    "multi": 192
+  },
+  "mixed_source_groups": [
+    {
+      "group": "G520d60c9514c",
+      "regimes": [
+        "multi",
+        "single"
+      ]
+    }
+  ],
+  "source_group_stratum_regime_memberships": {
+    "single": 31,
+    "multi": 193
+  },
+  "group_stratum_regime_counts": {
+    "MULTI/multi": 185,
+    "NONUCR/multi": 7,
+    "NONUCR/single": 13,
+    "UCR/multi": 1,
+    "UCR/single": 18
+  },
+  "status": "BLOCKED_NEEDS_SAMPLING_UNIT_CLARIFICATION"
+}
