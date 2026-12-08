@@ -27,7 +27,7 @@
 ## 計算（Owner 要求：計算在 kuo，不在本機）
 - `ssh -o BatchMode=yes kuo`；python `~/vlm4ts_phase_r/venv/bin/python3`（torch cu130、open_clip）；CLIP 權重 `~/.claude-science-scratch/weights/vit_b_16_plus_240-laion400m_e31-8fb26589.pt`；工作目錄 `~/core2612/<代理名>/`。
 - 實驗台（唯讀，可複製）：`~/core2612/S4_MAIN/lab_remote/code/`（`lab.py`、`e20_equal_count.py`、`e21a_router.py`、`e22_prefix.py`、`run_e21a.sh`）；環境變數見 `stage4/agents/EXPLORE_BRIEF.md`。layer-12 token cache：`~/core2612/S4_MAIN/lab_remote/cache`（E20／E21 清單 523 條）。
-- **GPU 名額**：全體最多 6 個 GPU 程序；S4_BENCH 占 4（可能陸續釋放）；共用名額 `~/core2612/S4_LEDGER/gpu_slot4.lock`、`gpu_slot5.lock`（mkdir 取得、寫 owner、trap 釋放；每次 ≤1 小時；計算程序 < 6、`free -g` available ≥ 20 GB）。每程序 `torch.cuda.set_per_process_memory_fraction(0.08)`。訓練若需要更多記憶體，先回報主模型，不要自行提高。OOM 立刻停止並回報。
+- **GPU 名額（2026-12-08 更新：S4_BENCH 已完成）**：全體最多 6 個 GPU 程序；共用名額擴為 `~/core2612/S4_LEDGER/gpu_slot0.lock` … `gpu_slot5.lock` 共 6 個（依序嘗試 mkdir 取得）（mkdir 取得、寫 owner、trap 釋放；每次 ≤1 小時；計算程序 < 6、`free -g` available ≥ 20 GB）。每程序 `torch.cuda.set_per_process_memory_fraction(0.08)`。訓練若需要更多記憶體，先回報主模型，不要自行提高。OOM 立刻停止並回報。
 - 每次 forward／訓練步都記 ledger（遠端 `~/core2612/S4_LEDGER/stage4_ledger.jsonl`，欄位見 `stage4/STAGE4_BRIEF.md`），訓練另記 GPU 秒、epoch、資料、參數量。
 - `pkill -f` 會比對到自己的 ssh 指令列，請用 PID。
 - 交付：繁中報告（標【事實】【推論】【假說】，附出處）＋腳本＋CSV。不要 commit／push。網路請求不要附任何使用者個人資訊。
