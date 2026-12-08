@@ -1,0 +1,7 @@
+{
+  "status": "PASS_EXTERNAL_EVALUATION",
+  "primary_classification": "HARMFUL",
+  "n_records_common_valid": 34,
+  "n_patients_common_valid": 15,
+  "labels_read_after_receipt_and_ledger_validation": true
+}
