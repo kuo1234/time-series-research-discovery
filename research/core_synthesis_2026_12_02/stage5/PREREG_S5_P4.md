@@ -29,3 +29,9 @@
 
 ## 澄清 C1（2026-12-08T06:55:49Z；S5_P4 在保真檢查前提問，尚無任何 P4 數字）
 保真檢查的 10 條序列：把 `stage4/agents/S4_MAIN/e21_list.csv` 的 523 條依 `name` 字典序排序，取位置 0、52、104、156、208、260、312、364、416、468（0-based，每隔 52 條取 1 條）。每條檢查 4 個 novelty 專家（one-hot 閘門）與 lab readout 的 VUS-PR，共 40 項，容差 1e−6。
+
+## 澄清 C2（2026-12-08T11:29:16Z；開發篩選已 PASS，外部標籤未讀，尚無任何外部分數）
+MCM（次要、已曝光）的範圍以 metadata 定義，不用標籤篩選：
+- **準備範圍**：`~/core2612/S4_DATA/confirm_v1/unsealed_mcm/mcm_domain_map.csv` 的全部 60 筆／9 domain。`point_count` < 240 的序列無法形成視窗，記為 `ineligible_short`、不計分。所有臂都依 E22 的規則處理無有效參考的 query 視窗（不參與 stitch、不填 0）；若整條序列沒有任何有效 query，記為 `no_valid_reference`、不計分。
+- **評估範圍**：在分數凍結後讀標籤時，才依指標可定義性排除沒有任何正例的序列（與 INCART 相同），並報告各排除類別的筆數。Stage 4 的「50 筆／8 domain」只是當時依標籤得到的結果，不作為 P4 的事前清單。統計單位：domain。
+- INCART 各子集照 `stage5/incart_s5_cohorts_v1.csv`；INCART-E 與 INCART-P 同樣在評估時依可定義性排除沒有正例者。
