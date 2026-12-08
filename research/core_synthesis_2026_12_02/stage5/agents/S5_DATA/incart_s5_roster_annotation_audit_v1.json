@@ -1,0 +1,11 @@
+{
+  "annotation_contents_parsed": false,
+  "annotation_hash_manifest_sha256": "13fb982d314cbba023870125e8aa2fe6ecbd498ce71a1931d79658ad370f58bb",
+  "incart_p_records": 16,
+  "incart_s_records": 34,
+  "matched_annotation_files_hash_verified": 50,
+  "protocol_sha256": "9eef3d17773f2c130cbd66f26dc5552a29ffc67c2ef1c65ed234e6e0cc130997",
+  "record_count": 50,
+  "record_list_sha256": "393744bb11cecf786f18210ac3c79f20ab41feda30fafae2077648a03132223d",
+  "status": "PASS_HASH_ONLY"
+}
