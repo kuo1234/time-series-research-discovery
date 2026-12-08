@@ -26,3 +26,6 @@
 - 流程：(1) label-free 準備：encode（新 forward，記 ledger）、E21 式 grid（RAW／PCW × k3／x30，R ≤ 400）、零樣本對照；(2) 以全部 523 條重訓 EGR-v2 一次、以合併 OOF 訓練最終 R4，凍結 checkpoint／路由器／程式 SHA；(3) 套用、凍結分數並核驗 checksum；(4) 才解封標籤並評估一次。
 - **主要外部判準（INCART-S，病人級 paired bootstrap 10,000，seed 202712080402）**：R4 − PCW_x30：CI 下界 > 0 → SUPPORTED；點估計 > 0 → WEAK_SUPPORT；否則 NEGATIVE。另報 R4 − RAW_k3（OEWK）、EGR-v2 − PCW_x30。次要資料只描述，不改判定。
 - 限制（事前揭露）：INCART-S 只有 15 個病人，功效有限；INCART 病人與 DEV 中 ECG 來源（MITDB／SVDB／LTDB）的互斥未能證明；INCART-S 是「前 60 秒含異常」的記錄，異常負荷可能偏高；P1～P3 已在 DEV-A／DEV-B 上適應性開發，P4 的開發篩選不是確認。
+
+## 澄清 C1（2026-12-08T06:55:49Z；S5_P4 在保真檢查前提問，尚無任何 P4 數字）
+保真檢查的 10 條序列：把 `stage4/agents/S4_MAIN/e21_list.csv` 的 523 條依 `name` 字典序排序，取位置 0、52、104、156、208、260、312、364、416、468（0-based，每隔 52 條取 1 條）。每條檢查 4 個 novelty 專家（one-hot 閘門）與 lab readout 的 VUS-PR，共 40 項，容差 1e−6。
