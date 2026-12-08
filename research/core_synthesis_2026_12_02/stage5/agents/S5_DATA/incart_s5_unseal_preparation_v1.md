@@ -1,8 +1,8 @@
 # INCART-S5 controlled-unseal preparation
 
-Date: 2026-12-08  
-Status: **Roster and targeted hash audit PASS (34 S + 16 P); converter parity
-PASS on all 25 Stage 4-exposed records. No S/P labels were unsealed.**
+Updated: 2026-12-09
+Status: **Roster, receipt, and targeted hash audits PASS; converter parity
+PASS on all 25 Stage 4-exposed records; authorized S+P unseal PASS (50 files).**
 
 ## Remote audit
 
@@ -56,11 +56,50 @@ receipt, parity, and unseal operations:
 - `unseal` itself repeats cohort and receipt validation before reading labels,
   hashes only the fixed S+P set, and releases exactly all 50 S+P records. The
   score receipt is revalidated again before output publication. It requires
-  receipt SHA, roster SHA, and explicit confirmation; output is a new
-  `unsealed_s5/` with a ledger. The confirmation explicitly attests that the
-  receipt was committed and pushed to GitHub; the remote data workspace is not
-  a Git checkout, so this operational prerequisite is not independently
-  queried by the script.
+  receipt SHA, roster SHA, GitHub commit ID, and explicit confirmation; output
+  is a new `unsealed_s5/` with a ledger containing UTC time, receipt/commit/
+  roster hashes, and each output label file SHA. Saved NPZs are reopened only
+  to validate key set, identity, dtype, and length; no label statistics are
+  computed. The confirmation explicitly attests that the receipt was committed
+  and pushed to GitHub; the remote data workspace is not a Git checkout, so
+  this operational prerequisite is not independently queried by the script.
+
+## Authorized unseal
+
+The frozen receipt at `~/core2612/S5_P4/A1/freeze_receipt.json` was verified
+against GitHub commit `c378ec3` on `research/stage4-2026-12-06`; commit-file,
+local, and remote receipt SHA-256 all equal
+`787111a6757b121d515dba2a12bef8b4cdf8c07b963b8f3d18a08ce796885215`.
+Before release, `verify-receipt` passed all 1,040 rows (INCART 75×8, MCM
+55×8), including score-file hashes, lengths, finiteness, patient/domain,
+artifact, cohort, and roster checks.
+
+The first authorized unseal attempt was recorded at
+`2026-12-08T17:04:37.872Z` and failed with `KeyError` because the two-column
+roster has no `patient_id`. It produced zero label files and published no
+output directory. The minimal fix sources patient IDs by `record_id` from the
+frozen cohort CSV and cross-checks them against `numeric_npz`; the roster and
+its SHA were not changed. Regression coverage explicitly reproduces the
+two-column lookup failure and verifies the cohort-map lookup.
+
+After the fix, the full 16-test suite passed locally and remotely and the full
+receipt verification passed again. The one authorized retry completed at
+`2026-12-08T17:11:27+00:00`, releasing exactly S+P (50 records, 34 S / 16 P),
+each with a 40,000-point label array. Only output schema, identity, dtype,
+length, and SHA-256 were checked; no label statistics or method metrics were
+computed.
+
+Remote release ledger:
+`~/core2612/S4_DATA/confirm_incart_v1/unsealed_s5/ledger.jsonl`
+SHA-256: `1ce734a978ce1311a45f4a174b708db91301351d978d003bb31b1c4f9c5b569f`
+
+The ledger contains the unseal UTC, receipt SHA, GitHub commit, roster SHA, and
+the SHA-256 of each of the 50 output NPZ files. A copy is
+`incart_s5_unseal_ledger_v1.jsonl`. The append-only attempt log records both
+the first failure and successful release:
+`~/core2612/S5_DATA/incart_s5_unseal_attempts_v1.jsonl`
+SHA-256: `0f2dbb166e81772ddbab5703b602e44b3b0490ecc5f30b1a6f1b18e47ea7a387`
+(`incart_s5_unseal_attempts_v1.jsonl` locally).
 
 Receipt score rows use fields `dataset,record_id,method,path,sha256,length,
 finite` plus `patient_id,cohort` for INCART or `domain` for MCM; NPZ rows also
@@ -69,17 +108,22 @@ roster_sha256,score_files,artifact_sha256`. Each artifact entry has `path` and
 `sha256`; all required code/model/metric/cohort/roster/MCM artifacts are
 mandatory.
 
-The full 15-test synthetic suite passed locally and remotely. Its fake receipt
+The full 16-test synthetic suite passed locally and remotely. Its fake receipt
 has 1,040 record-method rows: the correct receipt passes; a changed score file,
 deleted row, empty receipt/score file, missing field, roster SHA mismatch, and
 unexpected receipt field, INCART patient mismatch, and arbitrary roster subset
-all fail. No real score-freeze receipt was available, so receipt validation
-used synthetic score files only; `unseal` was not run.
+all fail. The regression test replays the two-column roster `KeyError` and checks
+the frozen cohort map resolves patient IDs.
 
 The script was deployed at
 `~/core2612/S5_DATA/unseal_incart_s5_after_score_freeze.py`; its remote SHA-256
 matches the local delivered script. The generated roster was also deployed to
 `~/core2612/S5_DATA/incart_s5_unseal_roster_v1.csv`.
+
+Script SHA-256 before the patient-map fix:
+`e3c6095bba5e2bfe6c4d6374618262ee3d183bf70edef0b2a1f71629774363ec`
+After the fix, local and remote script SHA-256:
+`e6fa63f5057db696065a256e22585d37039b3184a28b371998960d9fadcae3b7`
 
 Reproduce the completed remote checks:
 
@@ -93,6 +137,6 @@ ssh -o BatchMode=yes kuo \
   --root ~/core2612/S4_DATA/confirm_incart_v1'
 ```
 
-Do not run `unseal` until the model owner announces score freeze and supplies
-the frozen receipt SHA-256. No INCART-S/INCART-P unseal was run. Stage 4 files
-were not changed; no commit or push was made.
+No commit or push was made as part of this operation. Released label files
+remain on the remote data host; only the ledger and attempt log were copied
+locally. No method metrics or label-content statistics were calculated.

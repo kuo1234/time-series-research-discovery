@@ -98,6 +98,26 @@ class FrozenRosterTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 custodian.derive_or_validate_roster(SOURCE_COHORT, bad_roster)
 
+    def test_two_column_roster_patient_id_comes_from_cohort_map(self) -> None:
+        roster_rows, _ = custodian.derive_or_validate_roster(
+            SOURCE_COHORT,
+            SOURCE_ROSTER,
+        )
+        first = roster_rows[0]
+        self.assertEqual(set(first), {"record_id", "cohort"})
+        with self.assertRaises(KeyError):
+            _ = first["patient_id"]
+
+        patient_ids = custodian.cohort_patient_id_map(SOURCE_COHORT)
+        cohort_rows = custodian.read_cohort_source(SOURCE_COHORT)
+        source_by_record = {row["record_id"]: row for row in cohort_rows}
+        self.assertEqual(
+            patient_ids[first["record_id"]],
+            source_by_record[first["record_id"]]["patient_id"],
+        )
+        for row in roster_rows:
+            self.assertIn(row["record_id"], patient_ids)
+
 
 class SyntheticReceiptTests(unittest.TestCase):
     def setUp(self) -> None:

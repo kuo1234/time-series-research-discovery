@@ -96,6 +96,7 @@ S5_EVAL_END = 40_000
 TRAIN_END = 15_420
 RECORD_ID_RE = re.compile(r"^I[0-9]{2}$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+GIT_COMMIT_RE = re.compile(r"^[0-9a-f]{7,40}$")
 P4_METHODS = (
     "R4",
     "EGR-v2",
@@ -272,6 +273,13 @@ def read_cohort_source(path: Path) -> list[dict[str, str]]:
         ):
             raise RuntimeError("Stage 4-exposed cohort metadata mismatch")
     return rows
+
+
+def cohort_patient_id_map(path: Path) -> dict[str, str]:
+    return {
+        row["record_id"]: row["patient_id"]
+        for row in read_cohort_source(path)
+    }
 
 
 def roster_bytes(cohort_rows: list[dict[str, str]]) -> bytes:
@@ -676,6 +684,37 @@ def validate_numeric_record(
     return patient_id, numeric_hash
 
 
+def save_s5_label(
+    output_path: Path,
+    labels: np.ndarray,
+    record_id: str,
+    patient_id: int,
+) -> str:
+    """Write one S5 label file; verify only its schema, identity, and length."""
+    if labels.shape != (S5_EVAL_END,) or labels.dtype != np.uint8:
+        raise RuntimeError("S5 label output shape or dtype mismatch")
+    np.savez_compressed(
+        output_path,
+        label=labels,
+        record_id=np.asarray(record_id),
+        patient_id=np.asarray(patient_id, dtype=np.int16),
+    )
+    with np.load(output_path, allow_pickle=False) as saved:
+        if set(saved.files) != {"label", "record_id", "patient_id"}:
+            raise RuntimeError("S5 label output schema mismatch")
+        saved_labels = saved["label"]
+        saved_record_id = str(saved["record_id"].item())
+        saved_patient_id = int(saved["patient_id"].item())
+        if (
+            saved_labels.shape != (S5_EVAL_END,)
+            or saved_labels.dtype != np.uint8
+            or saved_record_id != record_id
+            or saved_patient_id != patient_id
+        ):
+            raise RuntimeError("S5 label output format, length, or identity mismatch")
+    return sha256_file(output_path)
+
+
 def reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     result: dict[str, Any] = {}
     for key, value in pairs:
@@ -985,8 +1024,11 @@ def command_unseal(args: argparse.Namespace) -> None:
     expected_receipt_hash = args.receipt_sha256.lower()
     if not SHA256_RE.fullmatch(expected_list_hash) or not SHA256_RE.fullmatch(expected_receipt_hash):
         raise RuntimeError("expected SHA-256 argument malformed")
+    if not GIT_COMMIT_RE.fullmatch(args.receipt_github_commit):
+        raise RuntimeError("GitHub receipt commit identifier malformed")
 
     rows, roster_sha256 = derive_or_validate_roster(cohort_csv, roster_path)
+    cohort_patient_ids = cohort_patient_id_map(cohort_csv)
     if roster_sha256 != expected_list_hash:
         raise RuntimeError("frozen record-list SHA-256 mismatch")
     check_frozen_protocol(root)
@@ -1022,12 +1064,13 @@ def command_unseal(args: argparse.Namespace) -> None:
     try:
         label_dir = temporary / "labels"
         label_dir.mkdir(mode=0o700)
+        output_hashes: dict[str, str] = {}
         for row in rows:
             record_id = row["record_id"]
             patient_id, numeric_hash = validate_numeric_record(
                 root, record_id, numeric_series
             )
-            if normalize_patient_id(patient_id) != row["patient_id"]:
+            if normalize_patient_id(patient_id) != cohort_patient_ids[record_id]:
                 raise RuntimeError("numeric patient ID differs from frozen cohort")
             record_length = get_record_length(root, record_id)
             full_mask = convert_record_to_frozen_mask(root, record_id, record_length)
@@ -1035,11 +1078,11 @@ def command_unseal(args: argparse.Namespace) -> None:
             if labels.shape != (S5_EVAL_END,):
                 raise RuntimeError("S5 label crop length mismatch")
             output_path = label_dir / f"{record_id}.npz"
-            np.savez_compressed(
+            output_hashes[f"labels/{record_id}.npz"] = save_s5_label(
                 output_path,
-                label=labels,
-                record_id=np.asarray(record_id),
-                patient_id=np.asarray(patient_id, dtype=np.int16),
+                labels,
+                record_id,
+                patient_id,
             )
             # Recheck the label-free numeric input remained byte-identical.
             if sha256_file(root / "numeric_npz" / f"{record_id}.npz") != numeric_hash:
@@ -1076,6 +1119,7 @@ def command_unseal(args: argparse.Namespace) -> None:
             "unseal_completed_at_utc": now,
             "record_list_sha256": expected_list_hash,
             "score_freeze_receipt_sha256": expected_receipt_hash,
+            "receipt_github_commit": args.receipt_github_commit,
             "score_rows_reverified": receipt_result["score_rows"],
             "cohort_sha256": EXPECTED_COHORT_SHA256,
             "annotation_hash_manifest_sha256": initial_annotation_manifest_hash,
@@ -1083,6 +1127,7 @@ def command_unseal(args: argparse.Namespace) -> None:
             "record_count": len(rows),
             "cohort_record_counts": cohort_counts,
             "label_length": S5_EVAL_END,
+            "label_file_sha256": output_hashes,
             "label_contents_logged": False,
         }
         (temporary / "ledger.jsonl").write_text(
@@ -1178,6 +1223,7 @@ def build_parser() -> argparse.ArgumentParser:
     add_root_argument(unseal)
     add_receipt_arguments(unseal)
     unseal.add_argument("--record-list-sha256", required=True)
+    unseal.add_argument("--receipt-github-commit", required=True)
     unseal.add_argument(
         "--confirm-score-freeze",
         action="store_true",
