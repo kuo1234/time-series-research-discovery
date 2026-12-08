@@ -28,3 +28,9 @@
 - **DEV-B 一次性驗證（全 DEV-A 重訓 M5＋路由器，凍結 SHA 後評分、核驗 checksum，之後才讀標籤）：`DEV_B_FAIL`**。R − PCW_x30 全體 **+.084 [.050,.117]**、MULTI +.108 [.071,.146]、UCR +.030 [.014,.047]、**NONUCR −.052 [−.154,+.026]**（守衛 −.05，差 .002）；排除 PROTO 全體 +.086，判定不變。依預登記判 FAIL，不重跑、不調整。
 - 事故／修正揭露：DEV-B 標籤裁切（crop=true 序列需截至 40,000 點）在靜態稽核發現，於任何 DEV-B 標籤讀取前修正並凍結。
 - 【推論】整體增益在 DEV-B 重現且更大（多事件大贏、UCR 小贏）；失敗點是 NONUCR（21 組、CI 寬）。可修正的已知缺陷：專家轉換丟失 .07–.12 的 VUS（D1）。但 DEV-B 已在這條路線上使用過，後續任何修正都不能再以 DEV-B 當驗證。
+
+## S5-P4 進度（PREREG_S5_P4 ＋ C1、C2；2026-12-08）
+- 保真檢查（C1 的 10 條 × 4 專家）通過後才訓練。
+- **開發篩選 PASS**（DEV-A＋DEV-B 合併 523 條／391 組，5 折 OOF；適應性、已曝光）：R4 − PCW_x30 **+.048 [.032,.063]**，UCR、MULTI、NONUCR 點估計都 ≥ −.05。
+- 外部 label-free 準備完成（`PASS_LABEL_FREE_ONLY`；外部標籤未讀、未重訓、分數未凍結）：INCART 75 筆／32 病人（S 34、P 16、已解封 25），MCM 60 筆／9 domain 中 55 筆可計分（1 ineligible_short、1 no_valid_reference、**3 ineligible_nonfinite**——值欄含缺失共 42 個、不插補；此類別未列於 C2，判定只依資料本身、不依標籤，主模型接受並記錄）。合計 53,349 forwards／288 GPU 秒。manifest SHA：INCART `d19689c9…`、MCM `b57803b0…`。
+- **暫停**：等 Owner 的外部審查。凍結（全 DEV 重訓 EGR-v2、最終 R4）與 INCART-S 解封都在審查之後才進行。
