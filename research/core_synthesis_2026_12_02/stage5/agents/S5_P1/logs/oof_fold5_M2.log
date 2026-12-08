@@ -1,0 +1,40 @@
+oof fold=5 model=M2 epoch=1/10 steps=176 loss=1.2373136
+oof fold=5 model=M2 epoch=2/10 steps=352 loss=1.1922683
+oof fold=5 model=M2 epoch=3/10 steps=528 loss=1.1674422
+oof fold=5 model=M2 epoch=4/10 steps=704 loss=1.1275236
+oof fold=5 model=M2 epoch=5/10 steps=880 loss=1.0857374
+oof fold=5 model=M2 epoch=6/10 steps=1056 loss=1.0411851
+oof fold=5 model=M2 epoch=7/10 steps=1232 loss=1.0296389
+oof fold=5 model=M2 epoch=8/10 steps=1408 loss=0.9779628
+oof fold=5 model=M2 epoch=9/10 steps=1584 loss=0.9488577
+oof fold=5 model=M2 epoch=10/10 steps=1760 loss=0.9320631
+{
+  "training": {
+    "fold": 5,
+    "model": "M2",
+    "purpose": "oof",
+    "epochs": 10,
+    "steps": 1760,
+    "steps_per_epoch": 176,
+    "training_gpu_seconds": 249.66203983034939,
+    "trainable_params": 2689,
+    "training_groups": 176,
+    "data_draws": 450560,
+    "pos_weight": 39.271102451722236,
+    "losses": [
+      1.2373135719786992,
+      1.19226826320995,
+      1.1674422354183414,
+      1.1275235573676499,
+      1.0857373858717354,
+      1.04118510234085,
+      1.0296388776464895,
+      0.9779627804051746,
+      0.9488577490503137,
+      0.9320630837570537
+    ],
+    "prediction_gpu_seconds": 3.3446878218092024,
+    "gpu_seconds_total": 253.0067276521586
+  },
+  "predictions": 50
+}

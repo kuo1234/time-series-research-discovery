@@ -167,74 +167,156 @@ def check_geometry_and_targets(items: pd.DataFrame):
     return summary
 
 
-def baseline_parity(items: pd.DataFrame):
-    """Recompute all E21-A1 VUS-PR arms, without touching any learned OOF result."""
-    tasks = []
+def check_3a_float32_pipeline():
+    """Rerun the exact E21-A1 distance/readout path on the preregistered 10 rows."""
+    expected_weights = "/nonexistent/no_encode_allowed.pt"
+    if os.environ.get("S4LAB_WEIGHTS") != expected_weights:
+        raise RuntimeError("S4LAB_WEIGHTS must be nonexistent to fail closed on cache misses")
+    if lab.CACHE.resolve() != (Path.home() / "core2612/S4_MAIN/lab_remote/cache").resolve():
+        raise RuntimeError(f"Unexpected token cache path: {lab.CACHE}")
     from multiprocessing import get_context
+    from e20_equal_count import dist_stats
+    from e8_pw_design import pw
 
-    for row in items.itertuples(index=False):
+    listed = pd.read_csv(LIST_CSV).sort_values("name", kind="stable").reset_index(drop=True)
+    selected = listed.iloc[::29].copy()
+    if len(listed) != 289 or len(selected) != 10:
+        raise RuntimeError(f"3a selection mismatch: list={len(listed)}, selected={len(selected)}")
+    selected["sorted_position0"] = np.arange(len(listed), dtype=np.int64)[::29]
+    selected.to_csv(CHECKS / "check3a_selected_series.csv", index=False)
+
+    tasks = []
+    for row in selected.itertuples(index=False):
         x, y, _ = load_registered_series(row.name, row.crop)
-        p = GRID_DIR / f"{row.name}.npz"
-        r = ROWS_DIR / f"{row.name}.json"
-        if not p.exists() or not r.exists():
-            raise RuntimeError(f"Missing registered E21 grid/row for {row.name}")
-        z = np.load(p)
-        starts = z["starts"].astype(np.int64)
-        expected_starts = window_starts(len(y))
-        if not np.array_equal(starts, expected_starts):
-            raise RuntimeError(f"{row.name}: E21 grid starts differ from 240/60 render windows")
-        saved = json.loads(r.read_text())
-        if saved.get("series") != row.name or saved.get("status") != "ok":
-            raise RuntimeError(f"{row.name}: invalid E21-A1 row identity/status")
-        if int(saved.get("T", -1)) != len(y) or bool(saved.get("crop")) != bool(row.crop):
-            raise RuntimeError(f"{row.name}: E21 row length/crop does not match registered E20 crop")
-        for arm in ARMS:
-            grid = np.asarray(z[arm])
-            if grid.shape != (len(starts), 225):
-                raise RuntimeError(f"{row.name}/{arm}: unexpected grid shape {grid.shape}")
-            score = lab.readout(grid, starts, len(y), W)
-            tasks.append((row.name, arm, score, y.astype(np.int8), float(saved[f"{arm}|VUS_PR"])))
-    # Spawn is required because the VUS metric is CPU-heavy and can be costly.
-    ctx = get_context("spawn")
-    with ctx.Pool(processes=3) as pool:
-        vals = pool.map(_vus_parity_worker, tasks, chunksize=1)
-    rows = []
-    max_abs = 0.0
-    for name, arm, recalculated, registered in vals:
-        delta = abs(recalculated - registered)
-        max_abs = max(max_abs, delta)
-        rows.append(
-            {
-                "series": name,
-                "arm": arm,
-                "recomputed_VUS_PR": recalculated,
-                "registered_VUS_PR": registered,
-                "abs_difference": delta,
-                "within_1e-6": delta <= 1e-6,
-            }
+        T = len(x)
+        starts = lab.starts_of(T, W, STRIDE)
+        z = lab.own(x)
+        # Match E21-A1's render path exactly (240-point slices; no interpolation).
+        imgs = np.stack([lab.draw(z[s:s + W]) for s in starts]).astype(np.uint8)
+        token = lab.tokens(imgs, layers=(12,), tag="S5_P1_CHECK3A")[12].astype(np.float32)
+        n = len(starts)
+        ref = (
+            np.arange(n)
+            if n <= 400
+            else np.unique(np.linspace(0, n - 1, 400).round().astype(int))
         )
+        starts_q = np.asarray(starts)
+        allowed = np.abs(starts_q[:, None] - starts_q[ref][None, :]) >= W
+        for space, features in (("RAW", token), ("PCW", pw(token, 0.1))):
+            stats = dist_stats(features, features[ref], allowed)
+            for stat_name, arm in (("k3", f"{space}_k3"), ("x30", f"{space}_x30")):
+                score = lab.readout(stats[stat_name], starts_q, T, W)
+                tasks.append((row.name, arm, score, np.asarray(y, dtype=np.int8)))
+
+    # Keep VUS on spawn workers (at most three); the parent only builds E21 features.
+    with get_context("spawn").Pool(processes=3) as pool:
+        recalculated = pool.map(_metric_worker, tasks, chunksize=1)
+    rows = []
+    for name, arm, vus, aucpr in recalculated:
+        saved = json.loads((ROWS_DIR / f"{name}.json").read_text())
+        if saved.get("series") != name or saved.get("status") != "ok":
+            raise RuntimeError(f"{name}: missing/invalid E21-A1 row")
+        for metric, value in (("VUS_PR", vus), ("AUC_PR", aucpr)):
+            registered = float(saved[f"{arm}|{metric}"])
+            delta = float(value - registered)
+            rows.append(
+                {
+                    "series": name,
+                    "arm": arm,
+                    "metric": metric,
+                    "recomputed_float32": float(value),
+                    "registered_row": registered,
+                    "signed_difference": delta,
+                    "absolute_difference": abs(delta),
+                    "within_1e-4": abs(delta) <= 1e-4,
+                }
+            )
     df = pd.DataFrame(rows)
-    df.to_csv(CHECKS / "baseline_vus_parity.csv", index=False)
+    df.to_csv(CHECKS / "check3a_float32_pipeline_comparison.csv", index=False)
     summary = {
-        "status": "PASS" if df["within_1e-6"].all() else "FAIL",
-        "n_series": len(items),
-        "n_series_arm_comparisons": len(df),
-        "n_over_tolerance": int((~df["within_1e-6"]).sum()),
+        "status": "PASS" if bool(df["within_1e-4"].all()) else "FAIL",
+        "selection_rule": "e20_list sorted by name, zero-based rows 0,29,...,261",
+        "selected_series": selected["name"].tolist(),
+        "n_series": len(selected),
+        "n_comparisons": len(df),
         "arms": list(ARMS),
-        "max_abs_difference": max_abs,
-        "tolerance": 1e-6,
+        "metrics": ["VUS_PR", "AUC_PR"],
+        "max_absolute_difference": float(df["absolute_difference"].max()),
+        "n_over_tolerance": int((~df["within_1e-4"]).sum()),
+        "tolerance": 1e-4,
+        "token_dtype_for_rerun": "float32 (from cached layer-12 token)",
+        "new_encode_forwards": 0,
         "workers": 3,
     }
-    (CHECKS / "baseline_vus_parity_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-    if not df["within_1e-6"].all():
-        raise RuntimeError(f"E21-A1 VUS parity failed; max absolute difference={max_abs:.12g}")
+    (CHECKS / "check3a_float32_pipeline_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     return summary
 
 
-def _vus_parity_worker(task):
-    name, arm, score, y, registered = task
-    val = float(lab.vus_pr(score, y, sw=100))
-    return name, arm, val, registered
+def _metric_worker(task):
+    name, arm, score, label = task
+    result = lab.metrics(score, label)
+    return name, arm, float(result["VUS_PR"]), float(result["AUC_PR"])
+
+
+def summarize_3b_float16_deltas():
+    """Summarize the already-computed all-series float16-grid vs rows differences."""
+    source = CHECKS / "baseline_vus_parity.csv"
+    if not source.exists():
+        raise RuntimeError(f"Missing previously computed 3b input: {source}")
+    df = pd.read_csv(source)
+    if len(df) != 289 * 4:
+        raise RuntimeError(f"Expected 1,156 previous float16 comparisons, got {len(df)}")
+    df["signed_difference"] = df["recomputed_VUS_PR"] - df["registered_VUS_PR"]
+    df["absolute_difference"] = df["signed_difference"].abs()
+    df.to_csv(CHECKS / "check3b_float16_grid_row_differences.csv", index=False)
+    rows = []
+    for arm in ARMS:
+        d = df[df.arm == arm]
+        signed = d["signed_difference"]
+        absolute = d["absolute_difference"]
+        rows.append(
+            {
+                "arm": arm,
+                "n_series": len(d),
+                "mean_signed_difference": float(signed.mean()),
+                "median_signed_difference": float(signed.median()),
+                "q25_signed_difference": float(signed.quantile(0.25)),
+                "q75_signed_difference": float(signed.quantile(0.75)),
+                "n_positive_difference": int((signed > 0).sum()),
+                "n_negative_difference": int((signed < 0).sum()),
+                "median_absolute_difference": float(absolute.median()),
+                "q95_absolute_difference": float(absolute.quantile(0.95)),
+                "max_absolute_difference": float(absolute.max()),
+                "n_within_1e-6_descriptive_only": int((absolute <= 1e-6).sum()),
+            }
+        )
+    result = pd.DataFrame(rows)
+    result.to_csv(CHECKS / "check3b_float16_delta_distribution.csv", index=False)
+    summary = {
+        "status": "REPORTED_NO_THRESHOLD",
+        "n_series": int(df.series.nunique()),
+        "n_series_arm_comparisons": len(df),
+        "metric": "VUS_PR",
+        "threshold_applied": False,
+        "arms": result.to_dict("records"),
+        "overall_median_absolute_difference": float(df.absolute_difference.median()),
+        "overall_maximum_absolute_difference": float(df.absolute_difference.max()),
+    }
+    (CHECKS / "check3b_float16_delta_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    return summary
+
+
+def assert_prereq_pass(require_smoke=False):
+    p = CHECKS / "pre_oof_checks_summary.json"
+    if not p.exists():
+        raise RuntimeError("No completed preregistered pre-OOF checks")
+    summary = json.loads(p.read_text())
+    if summary.get("status") != "PASS" or summary.get("3a_float32_pipeline", {}).get("status") != "PASS":
+        raise RuntimeError("3a/geometry pre-OOF gate has not passed")
+    if require_smoke:
+        smoke = CHECKS / "one_epoch_smoke.json"
+        if not smoke.exists() or json.loads(smoke.read_text()).get("status") != "PASS":
+            raise RuntimeError("One-epoch smoke test has not passed")
 
 
 def rank01(x: np.ndarray) -> np.ndarray:
@@ -259,6 +341,7 @@ def novelty_features(grid_file: Path, n_windows: int) -> np.ndarray:
 
 
 def prepare(items: pd.DataFrame):
+    assert_prereq_pass()
     expected_weights = "/nonexistent/no_encode_allowed.pt"
     if os.environ.get("S4LAB_WEIGHTS") != expected_weights:
         raise RuntimeError("S4LAB_WEIGHTS must be /nonexistent/no_encode_allowed.pt to fail closed on cache misses")
@@ -568,6 +651,7 @@ def train_model(items: pd.DataFrame, fold: int, model_name: str, epochs: int, pu
 
 def run_smoke(items: pd.DataFrame):
     """One exact-configuration training epoch, no OOF scoring."""
+    assert_prereq_pass()
     fold, model_name = 1, "M4"
     device = "cuda"
     if os.environ.get("S4LAB_DEVICE") != "cuda" or not torch.cuda.is_available():
@@ -686,6 +770,7 @@ def predict(model, items: pd.DataFrame, fold: int, model_name: str):
 
 
 def train_one(items: pd.DataFrame, fold: int, model_name: str):
+    assert_prereq_pass(require_smoke=True)
     model, info = train_model(items, fold, model_name, epochs=10, purpose="oof")
     torch.cuda.synchronize()
     pred_start = time.perf_counter()
@@ -937,10 +1022,27 @@ def bootstrap(df: pd.DataFrame):
 
 
 def check_all(items: pd.DataFrame):
-    g = check_geometry_and_targets(items)
-    p = baseline_parity(items)
-    summary = {"geometry_and_soft_targets": g, "zero_training_baseline_parity": p}
+    geometry_path = CHECKS / "geometry_soft_target_summary.json"
+    if not geometry_path.exists():
+        raise RuntimeError("Missing previously passed geometry/soft-target check")
+    geometry = json.loads(geometry_path.read_text())
+    if geometry.get("status") != "PASS" or geometry.get("n_series") != 289:
+        raise RuntimeError("Existing geometry/soft-target gate is not PASS")
+    threea = check_3a_float32_pipeline()
+    threeb = summarize_3b_float16_deltas()
+    status = "PASS" if threea["status"] == "PASS" else "FAIL"
+    summary = {
+        "status": status,
+        "geometry_and_soft_targets": geometry,
+        "3a_float32_pipeline": threea,
+        "3b_float16_grid_delta_distribution": threeb,
+    }
     (CHECKS / "pre_oof_checks_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    if status != "PASS":
+        raise RuntimeError(
+            "3a float32 E21-A1 pipeline consistency failed; stop before smoke and training "
+            f"(max abs delta={threea['max_absolute_difference']:.12g})"
+        )
     print(json.dumps(summary, indent=2), flush=True)
 
 
@@ -962,11 +1064,7 @@ def main():
             parser.error("train requires --fold 1..5 and --model M1..M4")
         train_one(items, args.fold, args.model)
     elif args.mode == "evaluate":
-        required = [CHECKS / "pre_oof_checks_summary.json", CHECKS / "one_epoch_smoke.json"]
-        if not all(p.exists() for p in required):
-            raise RuntimeError("Evaluation forbidden until preregistered checks and smoke test pass")
-        if json.loads(required[1].read_text()).get("status") != "PASS":
-            raise RuntimeError("Evaluation forbidden because smoke test did not pass")
+        assert_prereq_pass(require_smoke=True)
         evaluate(items)
 
 
