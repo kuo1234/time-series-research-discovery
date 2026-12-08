@@ -1,0 +1,7 @@
+{
+  "checkpoint_sha256": "1529ad924a310eef54ee2b2e88319fba87009ce5aac784f147157c4e887ab902",
+  "router_sha256": "66f7df78a36d7e4bac643b55a8bbacaf78d707ed0df8739e79cd57c6d2334168",
+  "score_freeze_manifest_sha256": "f6d9b19df3fb2806ce40c54f961e857b87ddce8ad9fbfb0a4284a42f5897b4fd",
+  "scoring_code_sha256": "3e0b80cbd7705bd711a84c54cebd50b6d9ce89d5401a3297af0be9f4776590e3",
+  "started_utc": "2026-12-08T06:07:35Z"
+}

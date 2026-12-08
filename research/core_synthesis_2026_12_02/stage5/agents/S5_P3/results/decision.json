@@ -1,0 +1,19 @@
+{
+  "all_stratum_point_differences_at_least_minus_0_05": true,
+  "criterion_source": "PREREG_S5_P3.md \u00a7D3 DEV-A filter",
+  "dev_b_labels_read": false,
+  "dev_b_training_or_scoring_run": false,
+  "devb_authorized": true,
+  "primary_95pct_CI": [
+    0.0264785379253494,
+    0.06993651309905287
+  ],
+  "primary_VUS_PR_difference": 0.04793933621455556,
+  "primary_contrast": "R-PCW_x30",
+  "status": "PASS_DEV_A_SCREEN",
+  "stratum_point_differences": {
+    "MULTI": 0.055077138891319766,
+    "NONUCR": -0.034059135410652516,
+    "UCR": 0.05960537087898929
+  }
+}
