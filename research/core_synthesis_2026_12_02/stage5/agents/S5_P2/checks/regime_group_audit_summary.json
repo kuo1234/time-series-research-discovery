@@ -1,13 +1,15 @@
 {
-  "scope": "DEV-A E20 list only; no DEV-B labels read",
-  "manifest": "stage4/data_manifests/dev_series_v1.csv; match name to id after stripping TSBADU::",
-  "n_series": 289,
-  "n_unique_source_groups": 222,
-  "source_group_regime_memberships": {
-    "single": 31,
-    "multi": 192
+  "status": "C1_VERIFIED",
+  "scope": "DEV-A E20 list only; DEV-B label columns not read",
+  "event_count_source": "stage4/data_manifests/dev_series_v1.csv via the DEV-A-only derivative dev_a_event_lengths.csv",
+  "n_dev_a_series": 289,
+  "n_global_source_groups": 222,
+  "sampling_unit": "(global source group, event type) pair; event type per sequence event_count (1=single, >=2=multi)",
+  "pair_counts": {
+    "multi": 192,
+    "single": 31
   },
-  "mixed_source_groups": [
+  "mixed_global_groups": [
     {
       "group": "G520d60c9514c",
       "regimes": [
@@ -16,16 +18,22 @@
       ]
     }
   ],
-  "source_group_stratum_regime_memberships": {
-    "single": 31,
-    "multi": 193
+  "mixed_group_pair_rule": "G520d60c9514c creates separate single and multi pairs from the corresponding sequences",
+  "sampling_weights_per_epoch": {
+    "single": 0.5,
+    "multi": 0.5,
+    "within_class": "equal per pair",
+    "window_cap_per_pair": 256
   },
-  "group_stratum_regime_counts": {
-    "MULTI/multi": 185,
-    "NONUCR/multi": 7,
-    "NONUCR/single": 13,
+  "fold_and_inference_statistical_unit": "global source group",
+  "group_stratum_type_memberships_descriptive_only": {
+    "UCR/single": 18,
     "UCR/multi": 1,
-    "UCR/single": 18
+    "MULTI/single": 0,
+    "MULTI/multi": 185,
+    "NONUCR/single": 13,
+    "NONUCR/multi": 7
   },
-  "status": "BLOCKED_NEEDS_SAMPLING_UNIT_CLARIFICATION"
+  "new_encode_forwards": 0,
+  "dev_b_labels_read": false
 }

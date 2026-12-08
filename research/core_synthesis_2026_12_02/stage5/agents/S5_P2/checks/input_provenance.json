@@ -1,0 +1,31 @@
+{
+  "prereg_commit": "9545e81e7d4e9868f595230faa2c3b422b725a28",
+  "prereg_commit_short": "9545e81",
+  "input_sha256": {
+    "s5_p2.py": "93bcc1402adafd072b75a11deb2e2f567d0dae6518e00d14b11495bd9def8103",
+    "run_one.sh": "2481b9e8c070ab0569510a73c28f93f2bcb5dee38b09468c59ca1f3b3b2de47d",
+    "run_oof_queue.sh": "f7272382450cd0dc6111fbf3df091defabd1940829c12f39b5ec76ce16f9d722",
+    "inputs/e20_list.csv": "7089885e41384d712b02d80facc3b2cee09428646aecab6f57a38a2eb2c0f029",
+    "inputs/e21_list.csv": "ec3acb127cc1356d0c3b803a7586ac37b26f5ba213a70cfd2f1dc6344b046ff0",
+    "inputs/dev_a_kfold_groups_v1.csv": "dfcce48843bb4c310ab44983bf6c514b95482689aa17db7c7eaf39a1e132ad69",
+    "inputs/dev_a_event_lengths.csv": "effdaa34430ed89c22399f6b4a6f281cbedfe946eac41fb203488d103346c32c",
+    "inputs/devb_label_free_metadata.csv": "972ae27a5c59a77a3c34d3b899a2b8f23b350bf03ff03740a7dc160d8be05ad4",
+    "source_manifest_dev_series_v1.csv": "3ae502adbe19f7bc30ff7bf1d9e54b2bde1a272ca05a6052e7cfa1a8112f7616",
+    "prereg_s5_p2.md": "9f65acdbfa8dbbb359fd1e91e37e60990efb221e64ce24e22e3ca3ddd0c64d9c"
+  },
+  "dev_b_label_access_policy": {
+    "DEV-A_event_data": "289-row DEV-A-only derivative of stage4/data_manifests/dev_series_v1.csv",
+    "DEV-B_metadata": "only id,T,train_end fields in devb_label_free_metadata.csv",
+    "DEV-B_labels": "not read during checks, DEV-A preparation, or OOF training/evaluation"
+  },
+  "oof_training_code_sha256": "18cc874c9ea2cab52ff1182de38807ecf9ec194fe5074777c126df8b582a74d6",
+  "post_training_code_change": "Gate summary merge validation corrected one_to_one -> many_to_one; model training, frozen OOF scores, and scoring logic unchanged.",
+  "final_dev_a_evaluation_code_sha256": "93bcc1402adafd072b75a11deb2e2f567d0dae6518e00d14b11495bd9def8103",
+  "initial_dev_a_evaluation_code_sha256": "f6847b9985c11fb27b326399715dffae65f4030fccc1a9ab8bee38bf2d6cf387",
+  "dev_b_scoring_run": false,
+  "dev_b_scoring_authorized": false,
+  "post_training_code_changes": [
+    "DEV-B PROTO sensitivity set corrected to the exact four Stage-4 E21 group IDs; this branch was not executed.",
+    "DEV-A gate-summary merge validation corrected from one_to_one to many_to_one; frozen OOF predictions and scoring logic were unchanged."
+  ]
+}

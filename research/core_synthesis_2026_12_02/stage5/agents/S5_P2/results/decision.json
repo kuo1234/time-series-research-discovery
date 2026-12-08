@@ -1,0 +1,17 @@
+{
+  "all_stratum_point_differences_at_least_minus_0_05": false,
+  "criterion_source": "PREREG_S5_P2.md \u00a7\u8a55\u4f30 plus committed clarification C1",
+  "devb_authorized": false,
+  "primary_95pct_CI": [
+    0.026863773576391727,
+    0.0634205353680669
+  ],
+  "primary_VUS_PR_difference": 0.0454089233686708,
+  "primary_contrast": "M5b-PCW_x30",
+  "status": "STOP_AFTER_DEV_A",
+  "stratum_point_differences": {
+    "MULTI": 0.06513231274820593,
+    "NONUCR": -0.024278904981688894,
+    "UCR": -0.08450943765118069
+  }
+}

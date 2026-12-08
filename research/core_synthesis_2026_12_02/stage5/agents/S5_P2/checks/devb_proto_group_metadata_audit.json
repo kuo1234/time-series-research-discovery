@@ -1,0 +1,36 @@
+{
+  "status": "PASS_METADATA_ONLY",
+  "source": "stage4/agents/S4_MAIN/e21_analyze.py PROTO_DEVB constant and E21 list metadata",
+  "proto_groups": [
+    "G6d6389bc3b33",
+    "G79bab158ebeb",
+    "G7f61bb3c10e6",
+    "Gc47be4b1840e"
+  ],
+  "n_proto_groups": 4,
+  "n_devb_series_in_proto_groups": 46,
+  "groups_by_stratum": [
+    {
+      "group": "G6d6389bc3b33",
+      "stratum": "UCR",
+      "n_series": 11
+    },
+    {
+      "group": "G79bab158ebeb",
+      "stratum": "UCR",
+      "n_series": 11
+    },
+    {
+      "group": "G7f61bb3c10e6",
+      "stratum": "UCR",
+      "n_series": 13
+    },
+    {
+      "group": "Gc47be4b1840e",
+      "stratum": "UCR",
+      "n_series": 11
+    }
+  ],
+  "labels_read": false,
+  "scores_read": false
+}
