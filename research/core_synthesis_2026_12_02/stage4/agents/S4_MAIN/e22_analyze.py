@@ -20,7 +20,7 @@ ARMS = [f"{ref}_{g}_{k}" for ref in ("SELF", "PREF") for g in ("RAW", "PCWs", "P
 PREF_ARMS = [a for a in ARMS if a.startswith("PREF")]
 COMPARATOR = "SELF_PCWs_x30"                  # best fixed self-reference arm (E21: DEV-A ALWAYS_X30)
 DELTA_MIN, HARM, SEED = 0.015, -0.010, 202712070221
-OK_STATUS = {"ok", "ineligible_prefix", "no_positive_test"}
+OK_STATUS = {"ok", "ineligible_prefix", "no_positive_test", "nonfinite_PCWp"}   # E22-A1: degenerate prefix whitening = ineligible
 
 
 def isnum(v):

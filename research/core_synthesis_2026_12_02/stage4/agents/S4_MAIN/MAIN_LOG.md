@@ -315,3 +315,7 @@
 - 共用規則：`stage5/STAGE5_BRIEF.md`（可訓練方法的資料切分：訓練／選擇只用 DEV-A 的 group-wise CV，DEV-B 只作一次性開發驗證，確認需要新的來源互斥未曝光資料）。
 - 第一批（只讀／設計，不訓練）：S5_HIST（失效機制分類、所有可訓練方案失敗的具體原因）、S5_LIT（可訓練／改架構的視覺 AD 與 TSAD 文獻：AnomalyCLIP、AdaCLIP、InCTRL、SCLIP／ClearCLIP 類 attention 修改、條件式 AD、反事實證據、TSFM 的 AD 微調）、S5_DATA（DEV-A K-fold、未曝光確認資料、輔助訓練資料）、S5_IDEA_A（知情構想）、S5_IDEA_B（盲測構想）。E22 照原規則跑完，結果作為 Stage 5 的輸入。
 - S4_POP（族群參考：同家族、不同來源組的 `_tr_` 前綴視窗當正常記憶）：pilot 主要對比 MULTI −.027 [−.061,−.003]，未過 gate、不跑全量。嚴格 `_tr_`-only 修正重播（11 組）後 −.026 [−.059,−.003]；UCR 的 POP_PCW_k3 − PCW_k3 −.606 [−.779,−.420]（跨序列參考完全破壞 UCR 的單一形態偵測）。8,612 CPU forwards。
+
+## E22-A1 修正案（2026-12-08T03:50:31Z；runner 已完成 523/523，評估器尚未執行、未看任何 E22 指標）
+- 結果檔狀態：ok 519、no_positive_test 2、**nonfinite_PCWp 2**（只用前綴估計的白化產生非有限值，最可能是前綴平直、共變異數退化）。預登記未寫明此情況；評估器會 fail-closed。
+- 修正：`nonfinite_PCWp` 是只由前綴 token 決定、不需要標籤的退化條件，歸為「前綴不合格」（與 ineligible_prefix 同類），從主要分析的合格母體排除並計數報告；其他規則、判準、seed 不變。toy 對照（診斷）已完成。
