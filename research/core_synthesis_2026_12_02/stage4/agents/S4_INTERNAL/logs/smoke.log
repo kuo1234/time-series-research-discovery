@@ -1,0 +1,2 @@
+pilot rows=1 pending=1
+{"series": "112_WSD_id_84_WebService_tr_2442_1st_2542", "stratum": "MULTI", "n_forward": 304, "INTERNAL_trajectory|VUS_PR": 0.18575283863789116, "RAW_k3|VUS_PR": 0.8720623652524279}

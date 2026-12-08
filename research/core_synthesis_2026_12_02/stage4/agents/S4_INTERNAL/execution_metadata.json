@@ -1,0 +1,48 @@
+{
+  "pilot_reused": {
+    "n_series": 40,
+    "strata": {
+      "MULTI": 27,
+      "UCR": 10,
+      "NONUCR": 3
+    },
+    "n_forward": 9541,
+    "device": "cpu",
+    "first_ledger_utc": "2026-12-07T11:34:17Z",
+    "last_ledger_utc": "2026-12-07T13:30:42Z",
+    "code_sha256_counts": {
+      "d46351f3cf83693869bbf3e63424a73dd253a16cc7eac9043717d60fecc0c136": 1,
+      "dad2f8aa479ab159e7c6d87b0d41dc8727300cb73545b7c91ea9d71f4200e86f": 39
+    }
+  },
+  "toy_run": {
+    "n_variants": 9,
+    "n_forward": 1476,
+    "device": "cuda",
+    "gpu_model": "NVIDIA GB10",
+    "lock": "gpu_slot4.lock",
+    "started_utc": "2026-12-08T03:57:23Z",
+    "last_forward_ledger_utc": "2026-12-08T03:58:16Z",
+    "exit_status": 0,
+    "code_sha256": "ded9662caac921c002867b1ef48e6aa21439eae690620df6e00b711106be14b5",
+    "executed_source_file": "run_internal_executed.py",
+    "device_verification": [
+      "run environment set S4LAB_DEVICE=cuda",
+      "CUDA preflight reported NVIDIA GB10",
+      "shared lab.py maps S4LAB_DEVICE to DEVICE and constructs ForkEncoder with that device",
+      "gpu_slot4.lock owner file recorded S4_INTERNAL and was released after completion"
+    ],
+    "ledger_field_caveat": "The executed run_internal.py hard-coded device=cpu and gpu_seconds=0.0 in its ledger writer. The nine toy ledger rows therefore mislabel the device; do not use those fields to infer hardware or GPU-seconds. The execution environment and shared encoder path confirm CUDA. Exact GPU-seconds were not measured."
+  },
+  "failed_preflight_attempt": {
+    "started_utc": "2026-12-08T03:55:46Z",
+    "exit_status": 1,
+    "n_forward": 0,
+    "cause": "The forward-count preflight imported lab.py before setting S4LAB_CACHE, inheriting an invalid forwarded local temporary path.",
+    "recovery": "Removed only the S4_INTERNAL-owned stale slot4 lock; set the remote cache environment before importing lab.py; reran the toy once successfully."
+  },
+  "total_successful_forwards": 11017,
+  "forward_budget": 25000,
+  "within_budget": true,
+  "pilot_manifest_sample_sha256": "be6b7581a97e36360fc6ab14f3edc2d6f5d5a4c0a1e06b1c88fc9e8a552fece2"
+}

@@ -329,3 +329,4 @@
 - **P4**：PCWp − PCWs 整體為負（SELF −.248、PREF −.102，DEV-A），只有 UCR 的 PREF 為正（+.044；UCR 前綴長）→ 白化統計量來源的效應由前綴長度（估計雜訊）主導，「Σ 被異常污染」假說不被支持。
 - 判讀：獨立正常參考在機制上有效（解除自我解釋、救回合成重複遮蔽），但真實 TSB-AD 前綴太短（MULTI 中位 5 窗），在排序上沒有勝過自參照；UCR 異常佔比極小，自參照的參考量反而更有利。
 - S4_ROBUST（抗污染 PCW，289/289 全量）：主要 MULTI T-PCW-k3(q10) − PCW-k3 = −.132 [−.167,−.098] → H_R（Σ 去污染修復 PCW 傷害）**不支持**。2×2：Σ trimming 主效應 −.098 [−.123,−.073]；參考去污（SoftPatch 式移除最離群的 q% 參考視窗）主效應 **+.116 [.084,.149]**。最佳 SP-REF(q20) MULTI .773（vs PCW-k3 +.095），但 UCR −.158 [−.257,−.069]；q 為事後挑選。與 E22 一致：多事件的 PCW-k3 損失走「參考庫／近鄰」路徑，不是 Σ 污染；label-free 參考去污在 MULTI 上約等於 x30 的效果，但傷 UCR。
+- S4_INTERNAL（ViT 內部單窗訊號：跨層軌跡、attention 熵、高範數 token）：40 條 pilot 主訊號（trajectory）− RAW_k3 −.359 [−.460,−.253]；attention entropy、high-norm 也都低於 RAW_k3。toy repeat5 − single 三來源皆正（+.100），但真實序列無效。11,017 forwards。不擴大；Stage 5 若用中間層表示，可做低優先級的可移除 ablation。
