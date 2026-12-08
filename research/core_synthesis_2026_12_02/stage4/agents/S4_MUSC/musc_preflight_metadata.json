@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "candidate_rows": 289,
+  "candidate_groups": 222,
+  "e20_rows": 289,
+  "e20_unique_series": 289,
+  "evaluation_rows": 289,
+  "evaluation_groups": 222,
+  "cache_files_present": 289,
+  "cache_shape_finite_valid": 289,
+  "cache_invalid": 0,
+  "pilot_rows": 20,
+  "pilot_groups": 18,
+  "strata": {
+    "MULTI": {
+      "series": 194,
+      "groups": 185
+    },
+    "NONUCR": {
+      "series": 20,
+      "groups": 20
+    },
+    "UCR": {
+      "series": 75,
+      "groups": 18
+    }
+  },
+  "sha256": {
+    "e20_list.csv": "7089885e41384d712b02d80facc3b2cee09428646aecab6f57a38a2eb2c0f029",
+    "e20_s0.csv": "0a9f886ed3a75b41b83fe015a0888a09767570540049d41819ed753450b21b3a",
+    "e20_s1.csv": "332d3c544405313e3297da4a75ba37bb3f6021293c9e3dbe92bc3e96d8902a42",
+    "e20_sc0.csv": "f2460bceb195bda4d98e5e99a7e33e5baf39ec619d2424bbb1db5809f50c2a84",
+    "e20_sr0.csv": "2a517939510822b6a93523a44365da4d8116f7c1e72a0cf203f0166739f8ed2a",
+    "e20_sr1.csv": "15e0f7dc41c599981978a06d260ffd024063f9866a5f50a7c242755c3774d62b",
+    "musc_cache_audit.csv": "286dcf04aac8cfecc9258ad6d4e5dcb3c20188817332afefcce3a8959206090c",
+    "musc_eval_list.csv": "7089885e41384d712b02d80facc3b2cee09428646aecab6f57a38a2eb2c0f029",
+    "musc_pilot_list.csv": "09a83b09374e4097abddf303c7a3a54bc0f7f128dd7ddb79f1c95b1a571c41b5"
+  }
+}

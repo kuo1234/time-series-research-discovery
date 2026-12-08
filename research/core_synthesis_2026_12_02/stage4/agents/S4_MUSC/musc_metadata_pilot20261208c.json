@@ -1,0 +1,34 @@
+{
+  "tag": "pilot20261208c",
+  "utc": "2026-12-08T04:30:24Z",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39",
+  "versions": {
+    "torch": "2.13.0",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2"
+  },
+  "source_sha256": {
+    "musc_ts.py": "ec7f1e3cee06c641c6a995b18f8f8a1610fae37f5d538b9f30065dcb5ca3ed35",
+    "lab.py": "2a0ad3e16fa4d0dfdf93ef62a724c3cf7284cdca26bed041e6e3593280bc8ef5",
+    "e8_pw_design.py": "816166fab867def313746ef2b22ca12bd9bad94183122c99a0cdfeccc87a2a55",
+    "e3_whiten_mech.py": "ec277f60528bf68a511386e3360d2f77e6a0f0dfac308baba9629b3f36c87d8d",
+    "e4_axis_debias.py": "e0d6bb81c41b3a746a654ac9d0e147a706ce8c43e3463e655e1dc3ee3b7f46fb",
+    "i96_core.py": "b67be82f986a0be68e44fd6aa0e4dc6e2f08b5c1a47c740708ef701d0df9f1f8",
+    "tsbad_basic_metrics_v1_5.py": "1fcddedf5ada1d5221f39ee568c7fddb9e7181bd7e1c19636c2cbecf40c97707"
+  },
+  "list_file": "/home/p76141495/core2612/S4_MUSC/code/musc_pilot_list.csv",
+  "list_sha256": "09a83b09374e4097abddf303c7a3a54bc0f7f128dd7ddb79f1c95b1a571c41b5",
+  "range": [
+    0,
+    20
+  ],
+  "device": "cpu",
+  "cuda_device": null,
+  "torch_threads": 3,
+  "metric_workers": 1,
+  "distance_batch_size": 4,
+  "n_forward": 0
+}
