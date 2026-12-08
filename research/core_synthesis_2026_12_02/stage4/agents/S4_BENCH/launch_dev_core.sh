@@ -12,8 +12,9 @@ MANIFEST=$(realpath "$3")
 FROZEN_PLAN=$(realpath "$4")
 GPU_OUT=$(realpath "$5")
 SCOPE="${6:-all}"
-if [[ "${SCOPE}" != "all" && "${SCOPE}" != "--ucr-only" ]]; then
-  echo "scope must be 'all' or '--ucr-only'" >&2
+if [[ "${SCOPE}" != "all" && "${SCOPE}" != "--ucr-only" \
+      && "${SCOPE}" != "--gpu-only" ]]; then
+  echo "scope must be 'all', '--ucr-only', or '--gpu-only'" >&2
   exit 64
 fi
 PYTHON="${HOME}/vlm4ts_phase_r/venv/bin/python3"
@@ -41,11 +42,15 @@ if [[ ! -x "${PYTHON}" || ! -s "${CAMPAIGN}/dev_core_execution_plan.json" ]]; th
   echo "missing Python environment or prepared dev_core plan" >&2
   exit 69
 fi
-if ! mkdir "${CAMPAIGN}/launcher.lock" 2>/dev/null; then
+lock_name="launcher.lock"
+if [[ "${SCOPE}" == "--gpu-only" ]]; then
+  lock_name="launcher_gpu.lock"
+fi
+if ! mkdir "${CAMPAIGN}/${lock_name}" 2>/dev/null; then
   echo "refusing duplicate dev_core launcher" >&2
   exit 65
 fi
-trap 'rmdir "${CAMPAIGN}/launcher.lock" 2>/dev/null || true' EXIT
+trap 'rmdir "${CAMPAIGN}/${lock_name}" 2>/dev/null || true' EXIT
 
 available_gib=$(free -g | awk '/^Mem:/ {print $7}')
 if [[ -z "${available_gib}" || "${available_gib}" -lt 10 ]]; then
@@ -76,30 +81,32 @@ if [[ "${SCOPE}" == "--ucr-only" ]]; then
   gpu_cohorts=(ucr)
 fi
 cpu_pids=()
-for worker in 00 01 02 03 04 05; do
-  ids_file="${cpu_dir}/worker_${worker}.txt"
-  mapfile -t ids <"${ids_file}"
-  if ((${#ids[@]} == 0)); then
-    continue
-  fi
-  worker_out="${CAMPAIGN}/cpu_workers/worker_${worker}"
-  mkdir -p "${worker_out}"
-  log="${CAMPAIGN}/cpu_workers/worker_${worker}.log"
-  env \
-    CUDA_VISIBLE_DEVICES="" \
-    OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 \
-    "${PYTHON}" "${CODE}/s4_baselines.py" \
-      --manifest "${MANIFEST}" \
-      --data-dir "${HOME}/core2612/S4_BENCH/data/series" \
-      --out-dir "${worker_out}" \
-      --ids "${ids[@]}" \
-      --methods MatrixProfile Sub_PCA \
-      --auxiliary-methods discord_multiscale NUM_knn1_m4 \
-      >"${log}" 2>&1 &
-  pid=$!
-  cpu_pids+=("${pid}")
-  echo "started_cpu_worker=${worker} pid=${pid} ids=${#ids[@]} log=${log} utc=$(date -u +%FT%TZ)"
-done
+if [[ "${SCOPE}" != "--gpu-only" ]]; then
+  for worker in 00 01 02 03 04 05; do
+    ids_file="${cpu_dir}/worker_${worker}.txt"
+    mapfile -t ids <"${ids_file}"
+    if ((${#ids[@]} == 0)); then
+      continue
+    fi
+    worker_out="${CAMPAIGN}/cpu_workers/worker_${worker}"
+    mkdir -p "${worker_out}"
+    log="${CAMPAIGN}/cpu_workers/worker_${worker}.log"
+    env \
+      CUDA_VISIBLE_DEVICES="" \
+      OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 \
+      "${PYTHON}" "${CODE}/s4_baselines.py" \
+        --manifest "${MANIFEST}" \
+        --data-dir "${HOME}/core2612/S4_BENCH/data/series" \
+        --out-dir "${worker_out}" \
+        --ids "${ids[@]}" \
+        --methods MatrixProfile Sub_PCA \
+        --auxiliary-methods discord_multiscale NUM_knn1_m4 \
+        >"${log}" 2>&1 &
+    pid=$!
+    cpu_pids+=("${pid}")
+    echo "started_cpu_worker=${worker} pid=${pid} ids=${#ids[@]} log=${log} utc=$(date -u +%FT%TZ)"
+  done
+fi
 
 wait_gpu_shards() {
   local cohort="$1"
@@ -174,7 +181,7 @@ for pid in "${cpu_pids[@]}"; do
   fi
 done
 
-if ((CPU_STATUS == 0)); then
+if ((CPU_STATUS == 0)) && [[ "${SCOPE}" != "--gpu-only" ]]; then
   mkdir -p "${CAMPAIGN}/baselines"
   for worker in "${CAMPAIGN}"/cpu_workers/worker_*; do
     [[ -d "${worker}" ]] || continue
@@ -188,7 +195,7 @@ if ((CPU_STATUS == 0)); then
   done
 fi
 
-if ((GPU_STATUS == 0)) && [[ "${SCOPE}" == "all" ]]; then
+if ((GPU_STATUS == 0)) && [[ "${SCOPE}" != "--ucr-only" ]]; then
   "${PYTHON}" "${CODE}/s4_alias_duplicates.py" \
     --manifest "${MANIFEST}" --vit-dir "${GPU_OUT}" --eva-only \
     >"${CAMPAIGN}/alias.log" 2>&1 || GPU_STATUS=1
@@ -197,7 +204,8 @@ if ((GPU_STATUS == 0)) && [[ "${SCOPE}" == "all" ]]; then
   fi
 fi
 
-if ((GPU_STATUS == 0)) && ((CPU_STATUS == 0)); then
+if ((GPU_STATUS == 0)) && ((CPU_STATUS == 0)) \
+    && [[ "${SCOPE}" != "--gpu-only" ]]; then
   merge_scope="all"
   [[ "${SCOPE}" == "--ucr-only" ]] && merge_scope="ucr"
   "${PYTHON}" "${CODE}/merge_dev_core.py" \

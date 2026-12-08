@@ -299,6 +299,9 @@ def run_one_array(
             "MKL_NUM_THREADS": os.environ.get("MKL_NUM_THREADS"),
             "NUMBA_NUM_THREADS": os.environ.get("NUMBA_NUM_THREADS"),
         },
+        "labels_read": False,
+        "sealed_paths_read": False,
+        "metrics_computed": False,
     }, sort_keys=True))
     fd, temporary_name = tempfile.mkstemp(
         prefix=f".{target.stem}.", suffix=".npz", dir=out_dir
@@ -351,7 +354,10 @@ def main() -> None:
     args_code_sha256 = file_sha256(Path(__file__).resolve())
     args_package_versions = package_versions()
     np.random.seed(SEED % (2**32))
-    manifest = pd.read_csv(args.manifest)
+    manifest = pd.read_csv(
+        args.manifest,
+        usecols=["id", "dataset", "family", "T", "train_end"],
+    )
     if args.dataset:
         manifest = manifest[manifest.dataset == args.dataset]
     if args.unique_only:

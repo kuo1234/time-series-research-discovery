@@ -68,7 +68,7 @@
 | 只做每位置置中（PC） | PROTO 不穩（紋理型大傷）；INCART .343（高於 PCW .238）、MCM .197（崩潰） | E3、確認 |
 | 中間層 | PCW 下 layer 9 ≈ 12（.730 vs .731） | E8 |
 | 數值 m=4 | UCR 差；MCM 最佳 | Stage 3、確認 |
-| 全量 DEV 對照表 | S4_BENCH 進行中（900 條唯一序列、所有臂含比例稀有度） | `agents/S4_BENCH/` |
+| 全量 DEV 官方對照（S4_BENCH，UCR 250＋TSB-AD Eva 350，600 IDs，官方 VUS-PR） | Eva 350：PCW_x30 .651、RAW_x30 .589、RAW_k3 .569、PCW_k3 .568、FIXED_LMP .545、Sub_PCA .423、NUM_knn1_m4 .404、discord .366、MP .350。PCW_x30 − RAW_k3 +.082 [.062,.102]；− RAW_x30 +.062 [.036,.088]；RAW_k3 − FIXED_PONLY +.088 [.050,.125]（已曝光 DEV、描述性） | `agents/S4_BENCH/S4_BENCH_DEV_TABLE.md` |
 
 ## 5. 子代理獨立研究假說
 

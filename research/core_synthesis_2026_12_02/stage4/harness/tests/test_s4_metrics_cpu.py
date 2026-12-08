@@ -27,6 +27,16 @@ def test_baseline_directory_is_not_nested_twice() -> None:
         assert meta == {"source": "fixture"}
 
 
+def test_false_episodes_use_test_relative_intervals_and_event_tolerance() -> None:
+    detected = np.zeros(40, dtype=bool)
+    detected[2] = True  # global index 12: within tolerance of event [20, 22)
+    detected[30] = True  # global index 40: one false episode
+    assert metrics.count_false_episodes(
+        detected, [(20, 22)], cut=10, length=50
+    ) == 1
+
+
 if __name__ == "__main__":
     test_baseline_directory_is_not_nested_twice()
+    test_false_episodes_use_test_relative_intervals_and_event_tolerance()
     print("metrics baseline path CPU regression: PASS")

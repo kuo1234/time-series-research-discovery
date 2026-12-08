@@ -76,6 +76,24 @@ def merge_episodes(indices: np.ndarray, gap: int = EP_GAP) -> list[tuple[int, in
     return out
 
 
+def count_false_episodes(
+    detected: np.ndarray,
+    test_intervals: list[tuple[int, int]],
+    cut: int,
+    length: int,
+) -> int:
+    false_eps = 0
+    for a0, b0 in merge_episodes(detected, EP_GAP):
+        ga, gb = a0 + cut, b0 + cut
+        overlaps_tolerance = any(
+            ga < min(length, b + TOL) and gb > max(cut, a - TOL)
+            for a, b in test_intervals
+        )
+        if not overlaps_tolerance:
+            false_eps += 1
+    return false_eps
+
+
 def _metric_row(rows, sid, dataset, family, method, metric, value, scope, T, train_end):
     rows.append({"id": sid, "dataset": dataset, "family": family, "T": T,
                  "train_end": train_end, "method": method, "metric": metric,
@@ -100,14 +118,43 @@ def evaluate_one(row, label: np.ndarray, raw_x: np.ndarray,
         if len(signal) != T or not np.isfinite(signal).all():
             continue
         pred = signal > (np.mean(signal) + 3.0 * np.std(signal))
-        try:
-            official = get_metrics(signal, label.astype(np.int64), slidingWindow=window, pred=pred)
-        except Exception as exc:
-            official = {k: np.nan for k in ("VUS-PR", "VUS-ROC", "AUC-PR", "AUC-ROC",
-                                             "Standard-F1", "PA-F1", "Event-based-F1",
-                                             "R-based-F1", "Affiliation-F")}
-            _metric_row(rows, sid, dataset, family, method, "official_error", repr(exc),
-                        "whole_series", T, cut)
+        if not np.any(label):
+            # TSB-AD's VUS implementation assumes at least one anomaly range
+            # and indexes that range unconditionally.  For a zero-event series
+            # AUC-PR remains the official basic_metricor value, while VUS-PR
+            # is undefined rather than a harness/runtime failure.
+            grader = basic_metricor()
+            try:
+                auc_pr = float(grader.metric_PR(label.astype(np.int64), signal))
+            except Exception:
+                auc_pr = np.nan
+            official = {
+                "VUS-PR": np.nan,
+                "VUS-ROC": np.nan,
+                "AUC-PR": auc_pr,
+                "AUC-ROC": np.nan,
+                "Standard-F1": np.nan,
+                "PA-F1": np.nan,
+                "Event-based-F1": np.nan,
+                "R-based-F1": np.nan,
+                "Affiliation-F": np.nan,
+            }
+            _metric_row(
+                rows, sid, dataset, family, method, "official_vus_pr_status",
+                "undefined_no_positive_events", "whole_series", T, cut,
+            )
+        else:
+            try:
+                official = get_metrics(
+                    signal, label.astype(np.int64),
+                    slidingWindow=window, pred=pred,
+                )
+            except Exception as exc:
+                official = {k: np.nan for k in ("VUS-PR", "VUS-ROC", "AUC-PR", "AUC-ROC",
+                                                 "Standard-F1", "PA-F1", "Event-based-F1",
+                                                 "R-based-F1", "Affiliation-F")}
+                _metric_row(rows, sid, dataset, family, method, "official_error", repr(exc),
+                            "whole_series", T, cut)
         for metric, val in official.items():
             _metric_row(rows, sid, dataset, family, method, metric,
                         float(val) if np.isfinite(val) else np.nan, "whole_series", T, cut)
@@ -135,7 +182,7 @@ def evaluate_one(row, label: np.ndarray, raw_x: np.ndarray,
         # Legal operating point: train-only 99.5th percentile; require >=2 full train windows.
         if n_train_windows < 2 or cut < 2:
             for metric in ("op_tau_train995", "op_event_recall_tol8", "op_point_far",
-                           "op_false_episodes_per_1000"):
+                           "op_false_episodes", "op_false_episodes_per_1000"):
                 _metric_row(rows, sid, dataset, family, method, metric, np.nan, "test_operating_point", T, cut)
             continue
         tau = float(np.quantile(signal[:cut], 0.995))
@@ -148,17 +195,11 @@ def evaluate_one(row, label: np.ndarray, raw_x: np.ndarray,
         test_normal = ~label[cut:].astype(bool)
         far = (float(np.sum(detected & test_normal) / np.sum(test_normal))
                if np.any(test_normal) else np.nan)
-        eps = merge_episodes(detected, EP_GAP)
-        false_eps = 0
-        for a0, b0 in eps:
-            ga, gb = a0 + cut, b0 + cut
-            overlaps_tolerance = any(ga < min(T, b + TOL) and gb > max(cut, a - TOL)
-                                     for a, b in test_intervals)
-            if not overlaps_tolerance:
-                false_eps += 1
+        false_eps = count_false_episodes(detected, test_intervals, cut, T)
         ep_rate = float(false_eps * 1000 / max(1, T - cut))
         for metric, val in (("op_tau_train995", tau), ("op_event_recall_tol8", recall),
-                            ("op_point_far", far), ("op_false_episodes_per_1000", ep_rate),
+                            ("op_point_far", far), ("op_false_episodes", float(false_eps)),
+                            ("op_false_episodes_per_1000", ep_rate),
                             ("op_train_windows", float(n_train_windows))):
             _metric_row(rows, sid, dataset, family, method, metric, val, "test_operating_point", T, cut)
     return rows

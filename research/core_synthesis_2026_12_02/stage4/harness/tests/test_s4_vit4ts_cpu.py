@@ -49,7 +49,14 @@ def test_runtime_policy_uses_new_limits_and_reverts_when_vllm_returns() -> None:
         (proc_root / "202" / "cmdline").write_bytes(b"vllm::EngineCore")
         (proc_root / "303").mkdir()
         (proc_root / "303" / "cmdline").write_bytes(b"nvidia-cuda-mps-server")
-        ps = "101 python3 /venv/bin/python3 /home/user/core2612/S4_BENCH/s4_vit4ts.py\n"
+        (proc_root / "404").mkdir()
+        (proc_root / "404" / "cmdline").write_bytes(
+            b"/venv/bin/python3\0/home/user/core2612/S4_BENCH/s4_baselines.py"
+        )
+        ps = (
+            "101 python3 /venv/bin/python3 /home/user/core2612/S4_BENCH/s4_vit4ts.py\n"
+            "404 python3 /venv/bin/python3 /home/user/core2612/S4_BENCH/s4_baselines.py\n"
+        )
         new = s4.runtime_policy_snapshot(
             "101, /venv/bin/python3\n303, nvidia-cuda-mps-server\n",
             ps, proc_root=proc_root, current_pid=999,

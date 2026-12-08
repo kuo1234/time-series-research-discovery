@@ -179,7 +179,7 @@ def runtime_policy_snapshot(
             Path(fields[1]).name.startswith("python")
             and "/core2612/S4_BENCH/" in command
             and any(f"/{name}.py" in command for name in (
-                "s4_vit4ts", "s4_confirm_run", "s4_baselines", "s4_metrics",
+                "s4_vit4ts", "s4_confirm_run",
             ))
         ):
             s4_bench_pids.add(int(fields[0]))
