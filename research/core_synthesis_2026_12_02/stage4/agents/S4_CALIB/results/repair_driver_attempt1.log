@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/home/p76141495/vlm4ts_phase_r/venv/lib/python3.12/site-packages/pandas/core/indexes/base.py", line 3812, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7088, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7096, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'name'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/p76141495/core2612/S4_CALIB/code/repair_cache_misses.py", line 233, in <module>
+    main()
+  File "/home/p76141495/core2612/S4_CALIB/code/repair_cache_misses.py", line 93, in main
+    scored_rows, row_audit, result_status = scorer.series_rows(
+                                            ^^^^^^^^^^^^^^^^^^^
+  File "/home/p76141495/core2612/S4_CALIB/code/calibrate_scores.py", line 185, in series_rows
+    name = str(row["name"])
+               ~~~^^^^^^^^
+  File "/home/p76141495/vlm4ts_phase_r/venv/lib/python3.12/site-packages/pandas/core/series.py", line 1133, in __getitem__
+    return self._get_value(key)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/p76141495/vlm4ts_phase_r/venv/lib/python3.12/site-packages/pandas/core/series.py", line 1249, in _get_value
+    loc = self.index.get_loc(label)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/p76141495/vlm4ts_phase_r/venv/lib/python3.12/site-packages/pandas/core/indexes/base.py", line 3819, in get_loc
+    raise KeyError(key) from err
+KeyError: 'name'

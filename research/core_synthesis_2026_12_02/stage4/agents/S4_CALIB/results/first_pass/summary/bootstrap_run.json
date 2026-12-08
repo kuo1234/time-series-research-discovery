@@ -1,0 +1,43 @@
+{
+  "agent": "S4_CALIB",
+  "purpose": "10k stratified paired source-group bootstrap",
+  "started_utc": "2026-12-07T09:44:25Z",
+  "n_boot": 10000,
+  "seed": 202712070401,
+  "device": "cpu",
+  "gpu_seconds": 0.0,
+  "n_input_rows": 5440,
+  "n_group_cells": 3520,
+  "n_complete_groups": 110,
+  "complete_groups_by_stratum": {
+    "UCR": 17,
+    "MULTI": 75,
+    "NONUCR": 18
+  },
+  "code_sha256": "5a3d1a6a299757c5db72e3a8e62217c8be450e842fa3c8cd927ecc7c5718eeb4",
+  "n_cross_stratum_groups_excluded": 1,
+  "cross_stratum_groups_excluded": [
+    "G520d60c9514c"
+  ],
+  "inputs_sha256": "89ec1b5ae782e81e276752f3afcc642c97d0ae8a9c2db31f82c4804fa40a93b5",
+  "outputs_sha256": {
+    "arm_calibration_summary.csv": "d7c153065356d6a6d551b0b84c66e08db03e02a8f91f75299bb85bee3e3433e0",
+    "calibration_method_paired_bootstrap.csv": "f797befab7c4f34fe7c600be1ae048863498d6c22718274efa48741a772150d2",
+    "calibration_primary_summary.csv": "9cc8b36aaa486f5002413d7e45a25251cb1d8427c14f1654c898111d417e51a4",
+    "complete_case_groups.csv": "5afc38244f922126a81f79ad1944fa97e8cf7cfc9ddc71d2fc2418ad9cd3bb03",
+    "conformal_resolution_by_series.csv": "36c1bf9c350dfd2ae492ece34c465d98b2d52cd6f6589ad62e60ff1202245ba0",
+    "conformal_resolution_summary.csv": "4dc61ce9467ed5445f509a51aa074dfff4b6874b05282b5a8ecf5a795f36a7c9",
+    "coverage_summary.csv": "934d99bff992c636895e82f95fa3f448dc9c9fb8e65727f766548ef46e156fd7",
+    "cross_stratum_group_exclusions.csv": "219c404a0965d19d610285ffc32bb31e50799158208bb120ff5a1abcda1c565b",
+    "group_auxiliary_summary.csv": "6b1a93928ff0ec1e3010473d6a1ca3817fa0dd3e06c8f8bd7ec22feb97d0ad0f",
+    "group_metrics.csv": "4d586216785ef33109092fd90e5c2876e2e22ae3b215877993920f1daa282ed1",
+    "pcw_raw_recall_bootstrap.csv": "5380ce684328ceb31f6b15affba4868fd4f02a3367028e3f09a59609539869df",
+    "stratum_calibration_summary.csv": "56eb12a5d38f4a2d88756a30633b5ae7251fe6eabc5dcef1ba9fe365eae704ed"
+  },
+  "elapsed_seconds": 4.062,
+  "versions": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3"
+  }
+}

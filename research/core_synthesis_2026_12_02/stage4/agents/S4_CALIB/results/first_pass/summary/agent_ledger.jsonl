@@ -1,0 +1,1 @@
+{"agent": "S4_CALIB", "code_sha256": "5a3d1a6a299757c5db72e3a8e62217c8be450e842fa3c8cd927ecc7c5718eeb4", "device": "cpu", "gpu_seconds": 0.0, "inputs_sha256": "89ec1b5ae782e81e276752f3afcc642c97d0ae8a9c2db31f82c4804fa40a93b5", "n_forward": 0, "purpose": "10k stratified paired group bootstrap for train-prefix calibration; no encode", "status": "ok", "utc": "2026-12-07T09:44:29Z"}
