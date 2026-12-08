@@ -34,3 +34,8 @@
 - **開發篩選 PASS**（DEV-A＋DEV-B 合併 523 條／391 組，5 折 OOF；適應性、已曝光）：R4 − PCW_x30 **+.048 [.032,.063]**，UCR、MULTI、NONUCR 點估計都 ≥ −.05。
 - 外部 label-free 準備完成（`PASS_LABEL_FREE_ONLY`；外部標籤未讀、未重訓、分數未凍結）：INCART 75 筆／32 病人（S 34、P 16、已解封 25），MCM 60 筆／9 domain 中 55 筆可計分（1 ineligible_short、1 no_valid_reference、**3 ineligible_nonfinite**——值欄含缺失共 42 個、不插補；此類別未列於 C2，判定只依資料本身、不依標籤，主模型接受並記錄）。合計 53,349 forwards／288 GPU 秒。manifest SHA：INCART `d19689c9…`、MCM `b57803b0…`。
 - **暫停**：等 Owner 的外部審查。凍結（全 DEV 重訓 EGR-v2、最終 R4）與 INCART-S 解封都在審查之後才進行。
+
+## 獨立審查 R5 與 P4 修正案 A1（2026-12-08）
+- R5（新審查者，commit `0b152cf`）：重算 P1–P3 共 236 筆對比，與提交表最大差 2.2e−16；Stage 4 的 630 筆有效對比，最大差 8.9e−16。四個嚴重問題：路由器 OOF 未巢狀、解封工具只驗 manifest 檔的 hash、P1／P2 操作點用真實標籤清理前綴、E22 同時換了參考與統計量來源。全部採用（逐項回應見 `R5_RESPONSE.md`）。
+- 開發篩選的補充資訊（寫 A1 前已看過）：EGR-v2 單獨 .797 > R4 .791；路由器的價值只在 UCR（.450→.624），在 MULTI 損失 .027。主要方法仍維持 R4，不換成 EGR-v2。
+- A1（`4619a73`）：篩選改稱「有偏的開發篩選」，並補做巢狀交叉擬合（描述性）；凍結既有的訓練目標；外部判準改為 SUPPORTED／POSITIVE_SMALL／INCONCLUSIVE／HARMFUL；外部只驗排序，不報 INCART-S 操作點；預列 R4−EGR-v2、R4−FUSE 等次要對比；凍結收據推送 GitHub 後才可解封；解封工具改為逐檔驗分數，並在 25 筆已曝光記錄上驗證標籤轉換一致性。
