@@ -1,0 +1,19 @@
+{
+  "cohort_sha256": "28f7dc593a425fdf1299466d9c3fb48835273277953af1397b308b85034f3ff6",
+  "external_labels_read": false,
+  "incart_records": 75,
+  "mcm_records": 55,
+  "methods_per_record": 8,
+  "receipt_commit_push_required_before_unseal": true,
+  "receipt_contents_parsed": true,
+  "receipt_path": "S5_P4/A1/freeze_receipt.json",
+  "receipt_sha256": "787111a6757b121d515dba2a12bef8b4cdf8c07b963b8f3d18a08ce796885215",
+  "roster_sha256": "393744bb11cecf786f18210ac3c79f20ab41feda30fafae2077648a03132223d",
+  "score_arrays_finite_and_length_checked": 1040,
+  "score_files_rehashed": 1040,
+  "score_rows": 1040,
+  "status": "PASS_RECEIPT",
+  "unseal_invoked": false,
+  "validator_path": "S5_DATA/unseal_incart_s5_after_score_freeze.py",
+  "validator_sha256": "a75bbeb85bfecd35d103329b97139a0775a931fac618302c5cc0b05a9a7ce4bd"
+}
