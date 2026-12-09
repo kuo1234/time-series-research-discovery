@@ -10,8 +10,8 @@
 
 ## 結論
 
-1. **目前沒有可直接 GO 的新外部來源。** EDB 是最符合形態事件目標的候選，但其與 QTDB、LTSTDB、TSB-AD-U LTDB、UCR 的來源與受試者閉包仍不完整；目前仍是 `CONDITIONAL / CONFIRM_BLOCKED`，不是可下載或可解封狀態。P5 是預登記中的最後一輪；若外部 gate 不通過，依停止規則收束，不自行延伸 P6。
-2. **第二順位為 CARE to Compare v6，僅作條件式能源領域備援。** 公開 metadata 記錄 36 部風機、3 個風場；資產數在本任務的 ≥30 規劃線附近，但 farm/source clustering、DEV 中泛稱 `Power` 的來源血緣、特徵 schema 差異與標籤 estimand 尚未解決。
+1. **目前沒有可直接 GO 的新外部來源。** 依本輪 EDB graph，嚴格保守情境下可認證 eligible 為 0；E1 建議狀態為 `INELIGIBLE`，不是可下載或可解封狀態。若 custodian 在 E1 freeze 前閉合 lineage 並通過全部六項 gate，才可重新判定。P5 是預登記中的最後一輪；若外部 gate 不通過，依停止規則收束，不自行延伸 P6。
+2. **CARE to Compare v6 的 E1 建議狀態為 `INELIGIBLE`（custodian gate 尚未執行）。** 公開 metadata 記錄 36 部風機、3 個風場；資產數在本任務的 ≥30 規劃線附近，但 farm/source clustering、DEV 中泛稱 `Power` 的來源血緣、特徵 schema 差異與標籤 estimand 尚未解決。本輪只列 custodian gate，未執行 CARE 資料審查。
 3. **沒有合格的第三順位。** 其餘已查候選不是已曝光／隔離、獨立單位不足，便是沒有符合 P5 的逐點連續事件標籤或共同單通道契約。不要以檔案數、切片數或重複實驗數代替獨立單位。
 4. 本次任務採用的最低規劃數為 **≥30 個獨立病人／設備／系統**；舊版 `S5_DATA_REPORT.md` 的 ≥40 是更嚴格的規劃門檻。若最終只有 30–39 組，須在 E1 明列為降級／探索性確認，不能把它描述成達到舊版 ≥40 目標。
 
@@ -27,18 +27,18 @@
 ### 已確認的公開 metadata
 
 - 【事實】PhysioNet EDB v1.0.0 的 `RECORDS` 清單有 90 個 record；公開描述稱 79 位受試者、每筆 2 小時、雙通道、250 Hz。標註由兩位心臟科醫師獨立製作並經協調，但本次未讀 `.atr` 或任何標註檔。
-- 【事實】EDB 公開描述明列七組重複受試者記錄，群組大小為 **5、4、2、2、2、2、2**。若清單外每筆都視為單一受試者，這些重複組與 90 筆總數算出 78 位，而不是公開摘要的 79 位；可能是摘要／記錄關係的文件不一致。**不自行修正官方數字，也不把 78 或 79 當已稽核完成的 cohort n。**
-- 【事實】本地 `edb_qtdb_record_crosswalk_v1.csv` 有 **33 筆 EDB→QTDB** 來源記錄對照。按 EDB 公開重複受試者說明，其中 3 筆 QTDB-linked EDB records 落在 2 個重複受試者群；僅計已知 subject grouping 時，33 筆記錄至少代表 32 個受試者群。這是來源排除量的估計，不是 clean cohort 計數。
+- 【事實】EDB 公開描述明列七組重複受試者記錄，範圍大小為 5、4、2、2、2、2、2；與純 `RECORDS` 清單 join 後，第一組範圍內有一個 ID 不在清單，實際可合併記錄數為 **4、4、2、2、2、2、2**。90 筆記錄依此形成 **79 個 subject group**，與官方 79 位摘要一致。未出現在 `RECORDS` 的 ID 不建立節點。
+- 【事實】本地 `edb_qtdb_record_crosswalk_v1.csv` 有 **33 筆 EDB→QTDB** 來源記錄對照。套用官方重複受試者群後，這 33 筆涵蓋 **30 個 subject group**；同一 subject 的衍生記錄整組排除。這是 lineage 排除量，不是 clean cohort 計數。
 - 【事實】LTSTDB 官方文件稱有 10 筆來自 Pisa 為 EDB 收集的同批長時記錄；本地 crosswalk 只有 **1 筆精確對照**，其餘 9 筆未由公開文件完成逐記錄配對。
 - 【事實】本地 pinned TSB-AD-U metadata 有 LTDB family **9 檔（8 Eva、1 Tuning）**；既有 UCR audit 有 QTDB／LTSTDB stems。這些是已存在的來源家族交集，不代表已完成 EDB→UCR/TSB 的個別記錄及病人配對。
-- 【事實】依官方 79 位摘要與上述 QTDB-linked subject 粗估，僅扣除已知 QTDB 衍生關係後約最多剩 **47 位**；若依重複列表算出的 78 位則約最多剩 **46 位**。LTSTDB、TSB-LTDB、UCR 關係及既有 exposure 尚未扣除，且 79/78 不一致，故此數字不是 eligibility count。
+- 【事實】僅扣除 30 個 QTDB-linked subject group 後，尚有 49 組；再排除已確認與 LTSTDB 同源、且被搜尋預覽曝光的受試者後，最多剩 **48 組**。這仍未扣除 9 筆未配對 LTSTDB Pisa 記錄及未閉合的 UCR／TSB-LTDB 關係，不能當 eligibility count。
 
 ### Exposure、blindness 與決策
 
 - 【事實】Stage 4 exposure registry 未見 EDB 作為獨立 dataset 的直接使用紀錄；但 DEV 有 QTDB／LTDB 相關來源家族，且 EDB 已在前輪作 metadata scout。registry 沒有命中不能證明來源互斥或未曾接觸。
 - 【事實／稽核揭露】本次及前序 web search 曾顯示 EDB/LTSTDB 公開文件中的受試者／來源 metadata；其中一次搜尋預覽還返回一筆 EDB 衍生 LTSTDB 記錄 header 的敘述文字。沒有下載或讀取 `.dat`、`.atr`、`Label` 欄或標註陣列，但該記錄所屬受試者對本次審查者視為 **reviewer-exposed**，必須由 custodian 在盲測候選名冊中排除。不要把該 header 文字複製到分析 manifest。
 - 【事實】ODC-By 1.0 是 EDB database license；license 本文說明個別內容可能另受著作權、隱私／資料保護或其他權利約束。取得前需確認 ECG signal、clinical header/comment 的權利範圍；不得將 database license 自動延伸至個別內容。
-- **判決：`CONDITIONAL / CONFIRM_BLOCKED`。** 目前核准為 lineage-clean 的 EDB 受試者仍是 **0**（意為尚無人被完整證明乾淨，不代表實際剩餘為零）。公開文件支持至少有 ≥30 的可能性，但在閉合所有 lineage 與 reviewer exposure 前，不能聲稱達標或 GO。
+- **本輪 E1 建議：`INELIGIBLE`。** 嚴格保守情境下可認證為 lineage-clean 的 EDB 受試者為 **0**（不表示實際剩餘為零）；只排已證明重疊時暫留 48 群，但最多 9 個未配對 LTSTDB 來源可能涉及未證明互斥的群，且 UCR／TSB lineage 仍未閉合。須完成全部六項資格後才可重新判定。
 
 ### EDB 的預註冊 lab／label contract 候選
 
@@ -53,8 +53,8 @@
 
 | 排序 | 候選 | 獨立單位、lineage 與曝光 | 標註／lab 適配與授權 | 決策 |
 |---:|---|---|---|---|
-| 1 | **European ST-T** | 90 records、官方稱 79 subjects；33 QTDB record links、10 筆 LTSTDB 同批來源、TSB-LTDB 9 檔及 UCR stems。完整 subject graph 未閉合；一位受試者因 header 預覽列為 reviewer-exposed。 | 雙訊號 250 Hz、2 h；專家 ST/T event annotations；ODC-By 1.0，但個別 signal/header 權利仍需審查。可制定固定 univariate 契約。 | **CONDITIONAL，第一順位；先完成 custodian crosswalk，≥30 個可用病人並排除已知 exposure 才可 GO。** |
-| 2 | **CARE to Compare v6（wind SCADA）** | Zenodo metadata：95 個資料檔、36 部 turbine、3 個 wind farm。若以 turbine 為單位，名目上達本輪 30 下限；若 farm 是主要獨立 cluster，只有 3 組。Farm A 的 5 部 turbine 來源含 EDP open data；DEV 有 generic `Power` family，未證明相同也未證明互斥。 | 多變量 SCADA；每 farm feature 數不同（86/257/957），含逐時間狀態與 fault-leading event metadata；CC BY-SA 4.0。單通道可按 schema 固定，但跨 farm 同一物理量尚未建立；需 steward 輸出不含事件路徑的 opaque manifest。 | **CONDITIONAL，第二順位／跨領域備援；不可當主確認，除非 E1 明定 turbine-level estimand、farm 分層、label mapping 與 lineage。** |
+| 1 | **European ST-T** | 90 records、官方稱 79 subjects；33 QTDB record links、10 筆 LTSTDB 同批來源、TSB-LTDB 9 檔及 UCR stems。完整 subject graph 未閉合；一位受試者因搜尋預覽曝光。 | 雙訊號 250 Hz、2 h；專家 ST/T event annotations；ODC-By 1.0，但個別 signal 權利仍需審查。固定 univariate 契約仍需 schema gate。 | **E1 建議 `INELIGIBLE`；目前可認證 0。先閉合 custodian crosswalk 與全部六項資格，之後才可重新判定。** |
+| 2 | **CARE to Compare v6（wind SCADA）** | Zenodo metadata：95 個資料檔、36 部 turbine、3 個 wind farm。若以 turbine 為單位，名目上達本輪 30 下限；若 farm 是主要獨立 cluster，只有 3 組。Farm A 的 5 部 turbine 來源含 EDP open data；DEV 有 generic `Power` family，未證明相同也未證明互斥。 | 多變量 SCADA；每 farm feature 數不同（86/257/957），含逐時間狀態與 fault-leading event metadata；CC BY-SA 4.0。單通道可按 schema 固定，但跨 farm 同一物理量尚未建立；需 steward 輸出不含事件路徑的 opaque manifest。 | **E1 建議 `INELIGIBLE`（custodian gate 未完成）；本輪只列六項 gate，不做 CARE 審查。** |
 | — | Paderborn Bearing Dataset | 公開 summary 描述 32 個 bearing states（26 damaged、6 healthy）；多條測量／工況不能當 32 以上獨立單位。尚無與 DEV/Stage 4/5 的完整來源交叉核對。 | 主要是 bearing 狀態／故障類別，不是自然發生的點級事件邊界；官方資料權利範圍未在本輪完成確認。 | **NO-GO（目前 P5 estimand）。** 可另作故障分類研究，不作本輪逐點 TSAD 確認。 |
 | — | MetroPT-3 | UCI 描述來自單一 metro train 的 compressor APU；多月讀數、多個感測器不增加獨立 train/system 數。 | UCI 列 CC BY 4.0；failure reports 提供事件資訊，但 dataset 說明稱資料本身未標註。15 個 signal，且公開文字對 logging rate 有不一致敘述。 | **NO-GO：單一來源設備，且 event-to-point label contract 未建立。** |
 | — | MIMII／MIMII DUE | 多種機器型別與產品／錄音 ID；本輪未從官方 metadata 證立 ≥30 個獨立實體機器。錄音 clip 數不能代替設備數。 | 音訊 clip 的正常／異常狀態適合 machine-sound anomaly detection，但不等於 P5 的逐點感測器事件；MIMII 為 CC BY-SA 4.0，MIMII DG 為 CC BY-NC-SA 4.0。 | **NO-GO（本輪）；設備數與 clip 標註契約不足。** |
@@ -69,8 +69,8 @@
 
 ## 3. 排名建議與停止條件
 
-1. **主路徑：EDB metadata closure。** 公開資料的受試者重複資訊、QTDB direct crosswalk 與 LTSTDB collection-level reuse 已能做更精確的候選上界；但 QTDB 之外的 lineage 可能使剩餘數掉到 30 以下。先要求 PhysioNet／資料 custodian 澄清 78/79 計數差異，並完成 EDB–QTDB–LTSTDB–UCR–TSB-LTDB 的 record/person graph。
-2. **副路徑：CARE custodian-only gate。** 僅交由未接觸 fault/status metadata 的 custodian 盤點 schema、每個 turbine 的檔案／事件連結與原始 EDP lineage；分 farm 形成 opaque source IDs。若只能以 3 個 farm 作可辯護的獨立單位，或無法固定跨 farm 的單通道／label contract，停止，不用 95 個檔案補 n。
+1. **EDB：E1 建議 `INELIGIBLE`。** 已建立 record-to-subject graph，但 LTSTDB、UCR、TSB-LTDB 的剩餘 lineage 尚未閉合；不得以 confirmed-only 48 群當合格 cohort。
+2. **CARE：維持 custodian-only gate，E1 建議 `INELIGIBLE`（待 custodian 提交證據後重新判定）。** 僅交由未接觸 fault/status metadata 的 custodian 盤點 schema、每個 turbine 的檔案／事件連結與原始 EDP lineage；分 farm 形成 opaque source IDs。若只能以 3 個 farm 作可辯護的獨立單位，或無法固定跨 farm 的單通道／label contract，停止，不用 95 個檔案補 n。
 3. **沒有第三順位 GO 候選。** Paderborn 的 bearing specimen 數雖達 30，但其狀態標籤與 point-event estimand 不同；MetroPT、MIMII 等 unit/contract gate 未過。不可為滿足「1–3 個」而把 NO-GO 資料包裝成推薦。
 4. 任一資料集經完整 source graph、exposure audit、rights review、單位去重或 label contract 後低於 30 組，即停止；不把 30 份記錄／裝置的技術上限宣稱為 30 個獨立組。
 
