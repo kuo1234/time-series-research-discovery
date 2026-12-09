@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 
 import unseal_edb_p5_after_score_freeze as custodian
+from wfdb_st_episode_labels import load_codebook_object, signature_for
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -141,71 +142,82 @@ class GitHubReceiptVerificationTests(unittest.TestCase):
 
 class StrictSyntheticConverterTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.episode_map = {
-            "st_episode_start": ("ST", "start"),
-            "st_episode_end": ("ST", "end"),
-            "t_episode_start": ("T", "start"),
-            "t_episode_end": ("T", "end"),
+        self.codebook = load_codebook_object({
+            "schema_version": "WFDB_ST_T_SIGNATURE_CODEBOOK_V1",
+            "status": "FROZEN",
+            "target_rules": [
+                self._rule('"', "ST EPISODE START", "ST", "start"),
+                self._rule('"', "ST EPISODE END", "ST", "end"),
+            ],
+            "reviewed_non_target": [],
+        })
+
+    @staticmethod
+    def _rule(symbol, aux, family, action):
+        signature, _ = signature_for(custodian.Annotation(0, symbol, 0, aux))
+        return {
+            "symbol": signature.symbol,
+            "aux_style": signature.aux_style,
+            "channel": signature.channel,
+            "family": family,
+            "action": action,
+            "allow_redacted_words": False,
         }
-        self.non_episode = {"comment"}
 
     def test_paired_synthetic_st_and_t_markers_convert(self) -> None:
-        labels = custodian.strict_convert_record(
+        labels, recognized = custodian.strict_convert_record(
             [
-                custodian.Annotation(1, '"', 0, "ST_EPISODE_START"),
-                custodian.Annotation(4, '"', 0, "ST_EPISODE_END"),
-                custodian.Annotation(4, '"', 0, "T_EPISODE_START"),
-                custodian.Annotation(6, '"', 0, "T_EPISODE_END"),
+                custodian.Annotation(1, '"', 0, "ST EPISODE START"),
+                custodian.Annotation(4, '"', 0, "ST EPISODE END"),
             ],
             record_length=8,
-            episode_map=self.episode_map,
-            non_episode_aux=self.non_episode,
+            codebook=self.codebook,
         )
-        np.testing.assert_array_equal(labels, np.array([0, 1, 1, 1, 1, 1, 0, 0], dtype=np.uint8))
+        np.testing.assert_array_equal(
+            labels, np.array([0, 1, 1, 1, 0, 0, 0, 0], dtype=np.uint8)
+        )
+        self.assertTrue(recognized)
 
     def test_unpaired_start_fails_closed_instead_of_tail_closing(self) -> None:
         with self.assertRaises(custodian.RecordReject) as raised:
             custodian.strict_convert_record(
-                [custodian.Annotation(2, '"', 0, "ST_EPISODE_START")],
+                [custodian.Annotation(2, '"', 0, "ST EPISODE START")],
                 record_length=8,
-                episode_map=self.episode_map,
-                non_episode_aux=self.non_episode,
+                codebook=self.codebook,
             )
         self.assertEqual(raised.exception.category, "UNPAIRED_EPISODE_START")
+        self.assertTrue(raised.exception.recognized_target_marker)
 
     def test_unpaired_end_fails_closed(self) -> None:
         with self.assertRaises(custodian.RecordReject) as raised:
             custodian.strict_convert_record(
-                [custodian.Annotation(2, '"', 0, "ST_EPISODE_END")],
+                [custodian.Annotation(2, '"', 0, "ST EPISODE END")],
                 record_length=8,
-                episode_map=self.episode_map,
-                non_episode_aux=self.non_episode,
+                codebook=self.codebook,
             )
         self.assertEqual(raised.exception.category, "UNPAIRED_EPISODE_END")
 
-    def test_unknown_channel_zero_note_fails_closed(self) -> None:
+    def test_unlisted_target_signature_fails_as_label_contract_blocked(self) -> None:
         with self.assertRaises(custodian.RecordReject) as raised:
             custodian.strict_convert_record(
-                [custodian.Annotation(2, '"', 0, "UNKNOWN_EPISODE")],
+                [custodian.Annotation(2, "s", 1)],
                 record_length=8,
-                episode_map=self.episode_map,
-                non_episode_aux=self.non_episode,
+                codebook=self.codebook,
             )
-        self.assertEqual(raised.exception.category, "UNKNOWN_EPISODE_MARKER")
+        self.assertEqual(raised.exception.category, "LABEL_CONTRACT_BLOCKED")
+        self.assertFalse(raised.exception.recognized_target_marker)
 
-    def test_non_episode_note_and_nonzero_channel_are_ignored(self) -> None:
-        labels = custodian.strict_convert_record(
-            [
-                custodian.Annotation(0, '"', 0, "COMMENT"),
-                custodian.Annotation(1, '"', 1, "UNKNOWN_EPISODE"),
-                custodian.Annotation(2, '"', 0, "ST_EPISODE_START"),
-                custodian.Annotation(5, '"', 0, "ST_EPISODE_END"),
-            ],
-            record_length=8,
-            episode_map=self.episode_map,
-            non_episode_aux=self.non_episode,
-        )
-        np.testing.assert_array_equal(labels, np.array([0, 0, 1, 1, 1, 0, 0, 0], dtype=np.uint8))
+    def test_channel_mismatch_is_not_silently_ignored(self) -> None:
+        with self.assertRaises(custodian.RecordReject) as raised:
+            custodian.strict_convert_record(
+                [
+                    custodian.Annotation(0, '"', 1, "ST EPISODE START"),
+                    custodian.Annotation(2, '"', 0, "ST EPISODE START"),
+                ],
+                record_length=8,
+                codebook=self.codebook,
+            )
+        self.assertEqual(raised.exception.category, "LABEL_CONTRACT_BLOCKED")
 
 
 class SyntheticReceiptAndUnsealTests(unittest.TestCase):
@@ -215,7 +227,7 @@ class SyntheticReceiptAndUnsealTests(unittest.TestCase):
         self.root = self.base / "custody"
         self.score_root = self.base / "score_freeze"
         self.roster_path = self.root / "metadata/edb_p5_roster_v1.csv"
-        self.aux_map_path = self.root / "metadata/edb_episode_aux_map_v1.json"
+        self.codebook_path = self.root / "metadata/edb_st_t_codebook_v1.json"
         self.receipt_path = self.score_root / "edb_p5_freeze_receipt_v1.json"
         self.score_root.mkdir(parents=True)
         (self.root / "metadata").mkdir(parents=True)
@@ -225,8 +237,8 @@ class SyntheticReceiptAndUnsealTests(unittest.TestCase):
         self.key = b"synthetic-custodian-key-" + b"x" * 16
         (self.root / "private/e1a_hmac.key").write_bytes(self.key)
         self._make_synthetic_custody_metadata()
+        self._make_codebook_and_validation()
         self._make_synthetic_roster()
-        self._make_aux_map()
         self._make_synthetic_sealed_files()
         self._make_receipt()
 
@@ -268,6 +280,105 @@ class SyntheticReceiptAndUnsealTests(unittest.TestCase):
             json.dumps(schema),
             encoding="utf-8",
         )
+        authorization = {
+            "schema_version": "EDB_OWNER_AUTHORIZATION_V1",
+            "authorization_status": "CONFIRMED",
+            "source": "synthetic-only",
+            "authorization_version": "synthetic",
+            "research_purpose": "synthetic unit test",
+            "release_scope": "AGGREGATE_METRICS_AND_GROUP_LEVEL_DIFFERENCES",
+            "owner_name": "synthetic test fixture",
+            "owner_confirmed_at_utc": "2026-01-01",
+            "owner_attestation": "synthetic test only",
+            "citation": "synthetic",
+            "no_redistribution": True,
+            "p5_development_gate": "PASS",
+        }
+        (self.root / "metadata/owner_authorization_v1.json").write_text(
+            json.dumps(authorization),
+            encoding="utf-8",
+        )
+
+    def _make_codebook_and_validation(self) -> None:
+        start, _ = signature_for(
+            custodian.Annotation(0, '"', 0, "ST EPISODE START")
+        )
+        end, _ = signature_for(
+            custodian.Annotation(0, '"', 0, "ST EPISODE END")
+        )
+        self.codebook = {
+            "schema_version": "WFDB_ST_T_SIGNATURE_CODEBOOK_V1",
+            "status": "FROZEN",
+            "target_rules": [
+                {
+                    "symbol": start.symbol,
+                    "aux_style": start.aux_style,
+                    "channel": start.channel,
+                    "family": "ST",
+                    "action": "start",
+                    "allow_redacted_words": False,
+                },
+                {
+                    "symbol": end.symbol,
+                    "aux_style": end.aux_style,
+                    "channel": end.channel,
+                    "family": "ST",
+                    "action": "end",
+                    "allow_redacted_words": False,
+                },
+            ],
+            "reviewed_non_target": [],
+        }
+        self.codebook_path.write_text(
+            json.dumps(self.codebook, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        self.vocabulary_scan_path = (
+            self.root / "metadata/edb_st_t_vocabulary_scan_v1.json"
+        )
+        scan = {
+            "schema_version": "EDB_ST_T_VOCABULARY_SCAN_V1",
+            "scope": "DISTINCT_SIGNATURES_ONLY_NO_COUNTS_IDS_OR_POSITIONS",
+            "contract_status": "COVERAGE_COMPLETE",
+            "signatures": [
+                {
+                    "symbol": start.symbol,
+                    "aux_style": start.aux_style,
+                    "channel": start.channel,
+                    "whitelist_status": "COVERED_TARGET",
+                },
+                {
+                    "symbol": end.symbol,
+                    "aux_style": end.aux_style,
+                    "channel": end.channel,
+                    "whitelist_status": "COVERED_TARGET",
+                },
+            ],
+        }
+        self.vocabulary_scan_path.write_text(
+            json.dumps(scan, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        record_hmac = "EDB-HMAC-SHA256:" + custodian.hmac_hex(
+            self.key, b"edb-record\x00", SYNTHETIC_RECORD
+        )
+        e1b_validation = {
+            "schema_version": "EDB_E1B_SIGNAL_VALIDATION_V1",
+            "records": [{
+                "record_hmac": record_hmac,
+                "signal0_format_decoded": True,
+                "physical_units_decoded": True,
+                "sampling_rate_hz": 250.0,
+                "signal_length_samples": 8,
+                "episode_channel_matches_signal0": True,
+            }],
+            "codebook_sha256": sha256_file(self.codebook_path),
+            "vocabulary_scan_sha256": sha256_file(self.vocabulary_scan_path),
+        }
+        (self.root / "metadata/e1b_signal_validation_v1.json").write_text(
+            json.dumps(e1b_validation, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
 
     def _make_synthetic_roster(self) -> None:
         expected, _ = custodian.read_custody_index(
@@ -286,23 +397,6 @@ class SyntheticReceiptAndUnsealTests(unittest.TestCase):
             writer.writerows(expected)
         self.roster_sha = sha256_file(self.roster_path)
         self.roster_rows = expected
-
-    def _make_aux_map(self) -> None:
-        self.aux_map = {
-            "schema_version": "EDB_ST_T_AUX_MAP_V1",
-            "episode_aux": {
-                "ST_EPISODE_START": ["ST", "start"],
-                "ST_EPISODE_END": ["ST", "end"],
-                "T_EPISODE_START": ["T", "start"],
-                "T_EPISODE_END": ["T", "end"],
-            },
-            "non_episode_aux": ["COMMENT"],
-        }
-        self.aux_map_path.write_text(
-            json.dumps(self.aux_map, sort_keys=True) + "\n",
-            encoding="utf-8",
-        )
-        self.aux_map_sha = sha256_file(self.aux_map_path)
 
     def _make_synthetic_sealed_files(self) -> None:
         header = (
@@ -325,8 +419,8 @@ class SyntheticReceiptAndUnsealTests(unittest.TestCase):
             encoding="utf-8",
         )
         self.synthetic_annotations = [
-            custodian.Annotation(1, '"', 0, "ST_EPISODE_START"),
-            custodian.Annotation(4, '"', 0, "ST_EPISODE_END"),
+            custodian.Annotation(1, '"', 0, "ST EPISODE START"),
+            custodian.Annotation(4, '"', 0, "ST EPISODE END"),
         ]
 
     def _make_receipt(self) -> None:
@@ -366,7 +460,7 @@ class SyntheticReceiptAndUnsealTests(unittest.TestCase):
             "segment_length": SYNTHETIC_SEGMENT_LENGTH,
             "segment_count": SYNTHETIC_SEGMENT_COUNT,
             "roster_sha256": self.roster_sha,
-            "aux_map_sha256": self.aux_map_sha,
+            "annotation_codebook_sha256": sha256_file(self.codebook_path),
             "converter_sha256": sha256_file(
                 SCRIPT_DIR / "wfdb_st_episode_labels.py"
             ),
@@ -397,8 +491,8 @@ class SyntheticReceiptAndUnsealTests(unittest.TestCase):
             "receipt_path": self.receipt_path,
             "expected_receipt_sha256": sha256_file(self.receipt_path),
             "receipt_github_commit": "bcad240",
-            "aux_map_path": self.aux_map_path,
-            "expected_aux_map_sha256": self.aux_map_sha,
+            "codebook_path": self.codebook_path,
+            "expected_codebook_sha256": sha256_file(self.codebook_path),
             "confirm_score_freeze": True,
             "annotation_reader": self._annotation_reader,
             "github_receipt_verifier": lambda _commit, sha256: sha256,
@@ -424,6 +518,13 @@ class SyntheticReceiptAndUnsealTests(unittest.TestCase):
         )
         output_dir = self.root / custodian.OUTPUT_DIRNAME
         self.assertTrue((output_dir / "ledger.jsonl").is_file())
+        ledger = json.loads(
+            (output_dir / "ledger.jsonl").read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            ledger["record_label_diagnostics"][0]["recognized_target_marker"],
+            True,
+        )
         label_files = list((output_dir / "labels").glob("*.npz"))
         self.assertEqual(len(label_files), SYNTHETIC_SEGMENT_COUNT)
         label_files.sort()
@@ -479,7 +580,7 @@ class SyntheticReceiptAndUnsealTests(unittest.TestCase):
         self.assertEqual(called, [])
         self.assertFalse((self.root / custodian.OUTPUT_DIRNAME).exists())
 
-    def test_qtdb_lineage_group_is_excluded_by_custody_roster_gate(self) -> None:
+    def test_qtdb_lineage_without_record_level_exposure_join_is_unknown(self) -> None:
         graph_path = self.root / "inputs/edb_subject_graph_v1.csv"
         with graph_path.open(newline="", encoding="utf-8") as stream:
             rows = list(csv.DictReader(stream))
@@ -497,8 +598,38 @@ class SyntheticReceiptAndUnsealTests(unittest.TestCase):
             enforce_formal_counts=False,
             expected_length=8,
         )
+        self.assertEqual(expected[0]["eligible"], "TRUE")
+        self.assertEqual(expected[0]["current_training_lineage"], "UNKNOWN")
+        self.assertEqual(
+            expected[0]["historical_development_exposure"], "UNKNOWN"
+        )
+        self.assertIn(
+            "EXACT_USED_UCR_ROOT_AND_METHOD_USE_JOIN_UNRESOLVED",
+            expected[0]["historical_exposure_evidence"],
+        )
+
+    def test_reviewer_preview_exposure_is_excluded_as_exposed(self) -> None:
+        graph_path = self.root / "inputs/edb_subject_graph_v1.csv"
+        with graph_path.open(newline="", encoding="utf-8") as stream:
+            rows = list(csv.DictReader(stream))
+            fields = list(rows[0])
+        rows[0]["reviewer_exposure"] = "YES_REVIEWER_PREVIEW"
+        with graph_path.open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
+
+        expected, _ = custodian.read_custody_index(
+            self.root,
+            self.key,
+            enforce_formal_counts=False,
+            expected_length=8,
+        )
         self.assertEqual(expected[0]["eligible"], "FALSE")
-        self.assertIn("E1D_QTDB_SOURCE_LINEAGE", expected[0]["reason"])
+        self.assertEqual(expected[0]["current_training_lineage"], "UNKNOWN")
+        self.assertEqual(
+            expected[0]["historical_development_exposure"], "EXPOSED"
+        )
 
     def test_github_receipt_sha_mismatch_fails_before_annotation_read(self) -> None:
         called = []

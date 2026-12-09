@@ -1,0 +1,14 @@
+{
+  "schema_version": "EDB_OWNER_AUTHORIZATION_V1",
+  "authorization_status": "CONFIRMED",
+  "source": "PhysioNet European ST-T Database v1.0.0",
+  "authorization_version": "Open Data Commons Attribution License v1.0 (ODC-By 1.0)",
+  "research_purpose": "Academic research: P5 external cross-dataset transfer test",
+  "release_scope": "AGGREGATE_METRICS_AND_GROUP_LEVEL_DIFFERENCES",
+  "owner_name": "Human Owner; recorded in PREREG_S5_P5.md section 7, commit 2e3fd36",
+  "owner_confirmed_at_utc": "2026-12-09",
+  "owner_attestation": "Owner confirmation recorded in PREREG_S5_P5.md section 7, commit 2e3fd36",
+  "citation": "Taddei et al. 1992 (Eur Heart J 13:1164–1172); Goldberger et al. 2000 (Circulation 101:e215–e220)",
+  "no_redistribution": true,
+  "p5_development_gate": "PENDING"
+}

@@ -17,6 +17,8 @@ import time
 import urllib.request
 from pathlib import Path
 
+from edb_owner_authorization import require_owner_authorization
+
 
 BASE_URL = "https://physionet.org/files/edb/1.0.0/"
 ROOT = Path.home() / "core2612/S5_DATA/edb_custody"
@@ -118,6 +120,7 @@ def read_header_schema(record_id: str) -> dict[str, object]:
 
 
 def main() -> None:
+    require_owner_authorization(META_DIR)
     ROOT.mkdir(parents=True, exist_ok=True, mode=0o700)
     RECORD_DIR.mkdir(parents=True, exist_ok=True, mode=0o700)
     META_DIR.mkdir(parents=True, exist_ok=True, mode=0o700)

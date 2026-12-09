@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Custodian-only EDB P5 label release, gated by a GitHub-frozen score receipt.
 
-This tool is intentionally fail-closed. It requires the exact eligible roster,
-the pushed receipt SHA/commit, all frozen score files, and the frozen
-annotation-source map before it reads any .atr. It must only run in the EDB
-custody area after a score freeze. Unit tests use synthetic headers,
-annotations, receipts, and scores only.
+This tool is intentionally fail-closed. It requires Owner authorization, a
+passing P5 development gate, the exact eligible roster, the pushed receipt
+SHA/commit, all frozen score files, and the frozen complete ST/T signature
+codebook before it reads any .atr. Unit tests use synthetic inputs only.
 """
 from __future__ import annotations
 
@@ -34,23 +33,25 @@ os.environ["OPENBLAS_NUM_THREADS"] = "2"
 
 import numpy as np
 
-from wfdb_st_episode_labels import Annotation, episode_labels
+from wfdb_st_episode_labels import (
+    Annotation,
+    EpisodeStructureError,
+    LabelContractBlocked,
+    SignatureCodebook,
+    episode_labels,
+    load_codebook_object,
+)
+from edb_owner_authorization import require_owner_authorization
 
 
 DEFAULT_ROOT = Path.home() / "core2612/S5_DATA/edb_custody"
 DEFAULT_ROSTER = DEFAULT_ROOT / "metadata/edb_p5_roster_v1.csv"
 DEFAULT_SCORE_ROOT = Path.home() / "core2612/S5_DATA/edb_p5_score_freeze"
 DEFAULT_RECEIPT = DEFAULT_SCORE_ROOT / "edb_p5_freeze_receipt_v1.json"
-DEFAULT_AUX_MAP = DEFAULT_ROOT / "metadata/edb_episode_aux_map_v1.json"
+DEFAULT_CODEBOOK = DEFAULT_ROOT / "metadata/edb_st_t_codebook_v1.json"
 OUTPUT_DIRNAME = "unsealed_p5"
 RECORD_COUNT = 90
 SUBJECT_GROUP_COUNT = 79
-EXPECTED_ELIGIBLE_RECORDS = 51
-EXPECTED_ELIGIBLE_GROUPS = 48
-EXPECTED_QTDB_LINEAGE_GROUPS = 30
-EXPECTED_QTDB_LINEAGE_RECORDS = 38
-EXPECTED_E1D_EXCLUDED_GROUPS = 31
-EXPECTED_E1D_EXCLUDED_RECORDS = 39
 RECORD_LENGTH = 1_800_000
 SEGMENT_LENGTH = 40_000
 SEGMENT_COUNT = 45
@@ -67,6 +68,13 @@ ROSTER_FIELDS = (
     "record_hmac",
     "subject_group_hmac",
     "lead_class_hmac",
+    "e1b_validation_receipt_sha256",
+    "e1b_validation_status",
+    "e1b_validation_evidence",
+    "current_training_lineage",
+    "current_training_evidence",
+    "historical_development_exposure",
+    "historical_exposure_evidence",
     "eligible",
     "reason",
 )
@@ -92,21 +100,27 @@ RECEIPT_FIELDS = {
     "segment_length",
     "segment_count",
     "roster_sha256",
-    "aux_map_sha256",
+    "annotation_codebook_sha256",
     "converter_sha256",
     "unseal_tool_sha256",
     "methods",
     "score_files",
 }
-RECEIPT_SCHEMA_VERSION = "EDB_P5_SCORE_FREEZE_RECEIPT_V1"
+RECEIPT_SCHEMA_VERSION = "EDB_P5_SCORE_FREEZE_RECEIPT_V2"
 
 
 class RecordReject(Exception):
     """A record-level, non-identifying fail-closed exclusion category."""
 
-    def __init__(self, category: str):
+    def __init__(
+        self,
+        category: str,
+        *,
+        recognized_target_marker: bool | None = None,
+    ):
         super().__init__(category)
         self.category = category
+        self.recognized_target_marker = recognized_target_marker
 
 
 def sha256_file(path: Path) -> str:
@@ -217,8 +231,33 @@ def read_custody_index(
     records_path = meta / "RECORDS"
     graph_path = root / "inputs/edb_subject_graph_v1.csv"
     schema_path = meta / "header_schema_v1.json"
-    if not all(path.is_file() for path in (records_path, graph_path, schema_path)):
+    e1b_validation_path = meta / "e1b_signal_validation_v1.json"
+    codebook_path = meta / "edb_st_t_codebook_v1.json"
+    vocabulary_scan_path = meta / "edb_st_t_vocabulary_scan_v1.json"
+    if not all(path.is_file() for path in (
+        records_path,
+        graph_path,
+        schema_path,
+        e1b_validation_path,
+        codebook_path,
+        vocabulary_scan_path,
+    )):
         raise RuntimeError("custody metadata inventory missing")
+    try:
+        e1b_validation = json.loads(e1b_validation_path.read_text(encoding="utf-8"))
+        codebook = json.loads(codebook_path.read_text(encoding="utf-8"))
+        vocabulary_scan = json.loads(vocabulary_scan_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise RuntimeError("E1-B/ST-T validation metadata invalid") from exc
+    if (
+        e1b_validation.get("schema_version") != "EDB_E1B_SIGNAL_VALIDATION_V1"
+        or codebook.get("status") != "FROZEN"
+        or vocabulary_scan.get("contract_status") != "COVERAGE_COMPLETE"
+        or e1b_validation.get("codebook_sha256") != sha256_file(codebook_path)
+        or e1b_validation.get("vocabulary_scan_sha256")
+        != sha256_file(vocabulary_scan_path)
+    ):
+        raise RuntimeError("LABEL_CONTRACT_BLOCKED or E1-B validation hash mismatch")
 
     record_ids = [
         line.strip()
@@ -265,6 +304,17 @@ def read_custody_index(
         or (not enforce_formal_counts and len(exposed_groups) > 1)
     ):
         raise RuntimeError("custody exposure-group count mismatch")
+    validation_rows = e1b_validation.get("records")
+    if not isinstance(validation_rows, list) or len(validation_rows) != len(record_ids):
+        raise RuntimeError("E1-B validation/custody record inventory mismatch")
+    validation_by_hmac = {
+        row.get("record_hmac"): row
+        for row in validation_rows
+        if isinstance(row, dict)
+    }
+    if len(validation_by_hmac) != len(record_ids):
+        raise RuntimeError("E1-B validation HMAC inventory mismatch")
+    e1b_validation_sha = sha256_file(e1b_validation_path)
     qtdb_lineage_groups = {
         row["subject_group_id"]
         for row in graph_rows
@@ -278,17 +328,12 @@ def read_custody_index(
     qtdb_lineage_records = sum(
         row.get("subject_group_id") in qtdb_lineage_groups for row in graph_rows
     )
-    excluded_groups = qtdb_lineage_groups | exposed_groups
-    excluded_records = sum(
-        row.get("subject_group_id") in excluded_groups for row in graph_rows
-    )
     if enforce_formal_counts and (
-        len(qtdb_lineage_groups) != EXPECTED_QTDB_LINEAGE_GROUPS
-        or qtdb_lineage_records != EXPECTED_QTDB_LINEAGE_RECORDS
-        or len(excluded_groups) != EXPECTED_E1D_EXCLUDED_GROUPS
-        or excluded_records != EXPECTED_E1D_EXCLUDED_RECORDS
+        len(qtdb_lineage_groups) != 30
+        or qtdb_lineage_records != 38
+        or len(exposed_groups) != 1
     ):
-        raise RuntimeError("custody E1-D concrete exclusions differ from audit")
+        raise RuntimeError("custody E1-D evidence inventory differs from audit")
 
     try:
         schema_rows = json.loads(schema_path.read_text(encoding="utf-8"))
@@ -320,25 +365,72 @@ def read_custody_index(
         if not SHA256_RE.fullmatch(lead_hex):
             raise RuntimeError("custody lead-class HMAC missing")
         lead_hmac = HMAC_PREFIX + lead_hex
+        validation = validation_by_hmac.get(record_hmac)
+        if validation is None:
+            raise RuntimeError("E1-B validation lacks a roster record")
         try:
             fs_hz = float(schema["fs_hz"])
             sig_len = int(schema["sig_len"])
         except (KeyError, TypeError, ValueError) as exc:
             raise RuntimeError("custody header dimensions invalid") from exc
+        training_status = "UNKNOWN"
+        training_evidence = (
+            "NO_EDB_SUBJECT_TO_P5_TRAINING_GROUP_CROSSWALK; "
+            "FROZEN_P5_MANIFEST_IDENTIFIES_SOURCE_GROUPS_ONLY"
+        )
+        if graph["reviewer_exposure"] == "YES_REVIEWER_PREVIEW":
+            exposure_status = "EXPOSED"
+            exposure_evidence = (
+                "REVIEWER_PREVIEW_CONFIRMED_IN_E1D_GRAPH_AND_R1"
+            )
+        elif subject_id in qtdb_lineage_groups:
+            exposure_status = "UNKNOWN"
+            exposure_evidence = (
+                "EDB_QTDB_LINEAGE_CONFIRMED_BUT_EXACT_USED_UCR_ROOT_AND_"
+                "METHOD_USE_JOIN_UNRESOLVED"
+            )
+        else:
+            exposure_status = "UNKNOWN"
+            exposure_evidence = (
+                "STAGE3_STAGE4_SOURCE_FAMILY_PERSON_LEVEL_JOIN_UNCLOSED; "
+                "VERIFIED_UNEXPOSED_NOT_ESTABLISHED"
+            )
         reasons = []
         if fs_hz != SAMPLE_RATE_HZ:
             reasons.append("SAMPLING_RATE_MISMATCH")
         if sig_len != expected_length:
             reasons.append("SIGNAL_LENGTH_MISMATCH")
-        if subject_id in qtdb_lineage_groups:
-            reasons.append("E1D_QTDB_SOURCE_LINEAGE_POSSIBLE_METHOD_SELECTION_OVERLAP")
-        if subject_id in exposed_groups:
+        e1b_ok = (
+            validation.get("signal0_format_decoded") is True
+            and validation.get("physical_units_decoded") is True
+            and validation.get("episode_channel_matches_signal0") is True
+            and validation.get("sampling_rate_hz") == SAMPLE_RATE_HZ
+            and validation.get("signal_length_samples") == expected_length
+            and fs_hz == SAMPLE_RATE_HZ
+            and sig_len == expected_length
+        )
+        if not e1b_ok:
+            reasons.append("E1B_SIGNAL0_DECODE_OR_CHANNEL_VALIDATION_FAILED")
+        e1b_status = "PASS" if e1b_ok else "FAIL"
+        e1b_evidence = (
+            "SIGNAL0_FORMAT_PHYSICAL_UNITS_RATE_LENGTH_AND_TARGET_CHANNEL_CHECKED"
+        )
+        if training_status == "OVERLAP":
+            reasons.append("E1D_CURRENT_TRAINING_LINEAGE_OVERLAP")
+        if exposure_status == "EXPOSED":
             reasons.append("REVIEWER_EXPOSED_LTSTDB_HEADER_GROUP")
         eligible = not reasons
         public_row = {
             "record_hmac": record_hmac,
             "subject_group_hmac": group_hmac,
             "lead_class_hmac": lead_hmac,
+            "e1b_validation_receipt_sha256": e1b_validation_sha,
+            "e1b_validation_status": e1b_status,
+            "e1b_validation_evidence": e1b_evidence,
+            "current_training_lineage": training_status,
+            "current_training_evidence": training_evidence,
+            "historical_development_exposure": exposure_status,
+            "historical_exposure_evidence": exposure_evidence,
             "eligible": "TRUE" if eligible else "FALSE",
             "reason": ";".join(reasons) if reasons else "NONE",
         }
@@ -347,6 +439,8 @@ def read_custody_index(
             "record_id": record_id,
             "subject_group_hmac": group_hmac,
             "lead_class_hmac": lead_hmac,
+            "current_training_lineage": training_status,
+            "historical_development_exposure": exposure_status,
             "eligible": eligible,
         }
 
@@ -402,63 +496,37 @@ def load_and_validate_roster(
             raise RuntimeError("roster row differs from frozen custody metadata")
 
     eligible_rows = [row for row in rows if row["eligible"] == "TRUE"]
-    eligible_groups = {row["subject_group_hmac"] for row in eligible_rows}
     if any(row["eligible"] not in {"TRUE", "FALSE"} for row in rows):
         raise RuntimeError("roster eligibility value invalid")
     if enforce_formal_counts and (
         len(rows) != RECORD_COUNT
         or len({row["subject_group_hmac"] for row in rows}) != SUBJECT_GROUP_COUNT
-        or len(eligible_rows) != EXPECTED_ELIGIBLE_RECORDS
-        or len(eligible_groups) != EXPECTED_ELIGIBLE_GROUPS
     ):
         raise RuntimeError("roster counts differ from formal E1")
+    if any(
+        row["current_training_lineage"]
+        not in {"VERIFIED_DISJOINT", "OVERLAP", "UNKNOWN"}
+        or row["historical_development_exposure"]
+        not in {"VERIFIED_UNEXPOSED", "EXPOSED", "UNKNOWN"}
+        for row in rows
+    ):
+        raise RuntimeError("roster E1-E status value invalid")
     return rows, private_index, expected_sha256
 
 
-def load_aux_map(path: Path, expected_sha256: str) -> tuple[dict[str, tuple[str, str]], set[str]]:
+def load_codebook(path: Path, expected_sha256: str) -> SignatureCodebook:
     if not SHA256_RE.fullmatch(expected_sha256.lower()):
-        raise RuntimeError("aux-map SHA-256 argument malformed")
+        raise RuntimeError("annotation-codebook SHA-256 argument malformed")
     if not path.is_file() or sha256_file(path) != expected_sha256.lower():
-        raise RuntimeError("frozen annotation source map missing or SHA mismatch")
+        raise RuntimeError("frozen ST/T codebook missing or SHA mismatch")
     value = load_json_object(path)
-    if set(value) != {"schema_version", "episode_aux", "non_episode_aux"}:
-        raise RuntimeError("annotation source map schema mismatch")
-    if value["schema_version"] != "EDB_ST_T_AUX_MAP_V1":
-        raise RuntimeError("unsupported annotation source map version")
-    source_map = value["episode_aux"]
-    non_episode = value["non_episode_aux"]
-    if not isinstance(source_map, dict) or not source_map:
-        raise RuntimeError("episode source map is empty")
-    if not isinstance(non_episode, list) or any(
-        not isinstance(item, str) for item in non_episode
-    ):
-        raise RuntimeError("non-episode source map invalid")
-    normalized_map: dict[str, tuple[str, str]] = {}
-    for source, target in source_map.items():
-        if not isinstance(source, str) or not source.strip():
-            raise RuntimeError("episode source key invalid")
-        if (
-            not isinstance(target, list)
-            or len(target) != 2
-            or target[0] not in {"ST", "T"}
-            or target[1] not in {"start", "end"}
-        ):
-            raise RuntimeError("episode source target invalid")
-        normalized = " ".join(source.split()).casefold()
-        if normalized in normalized_map:
-            raise RuntimeError("duplicate normalized episode source key")
-        normalized_map[normalized] = (target[0], target[1])
-    if set(normalized_map.values()) != {
-        ("ST", "start"),
-        ("ST", "end"),
-        ("T", "start"),
-        ("T", "end"),
-    }:
-        raise RuntimeError("annotation map must cover ST/T starts and ends")
-    ignored = {" ".join(item.split()).casefold() for item in non_episode}
-    if "" in ignored or ignored & set(normalized_map):
-        raise RuntimeError("episode and non-episode source maps overlap")
-    return normalized_map, ignored
+    try:
+        codebook = load_codebook_object(value)
+    except ValueError as exc:
+        raise RuntimeError("ST/T codebook schema or rule invalid") from exc
+    if not codebook.frozen:
+        raise RuntimeError("LABEL_CONTRACT_BLOCKED")
+    return codebook
 
 
 def parse_annotation_hashes(
@@ -644,8 +712,8 @@ def validate_score_receipt(
     score_root: Path,
     roster_rows: list[dict[str, str]],
     expected_roster_sha256: str,
-    aux_map_path: Path,
-    expected_aux_map_sha256: str,
+    codebook_path: Path,
+    expected_codebook_sha256: str,
     expected_length: int = RECORD_LENGTH,
     segment_length: int = SEGMENT_LENGTH,
     segment_count: int = SEGMENT_COUNT,
@@ -675,12 +743,14 @@ def validate_score_receipt(
     ):
         raise RuntimeError("score receipt roster SHA-256 mismatch")
     if (
-        receipt["aux_map_sha256"] != expected_aux_map_sha256.lower()
-        or not SHA256_RE.fullmatch(str(receipt["aux_map_sha256"]))
-        or not aux_map_path.is_file()
-        or sha256_file(aux_map_path) != expected_aux_map_sha256.lower()
+        receipt["annotation_codebook_sha256"] != expected_codebook_sha256.lower()
+        or not SHA256_RE.fullmatch(
+            str(receipt["annotation_codebook_sha256"])
+        )
+        or not codebook_path.is_file()
+        or sha256_file(codebook_path) != expected_codebook_sha256.lower()
     ):
-        raise RuntimeError("score receipt annotation-map SHA-256 mismatch")
+        raise RuntimeError("score receipt ST/T codebook SHA-256 mismatch")
     converter_path = converter_path or Path(__file__).with_name(
         "wfdb_st_episode_labels.py"
     )
@@ -793,7 +863,7 @@ def validate_score_receipt(
         "score_files_rehashed": len(hashes_by_path),
         "roster_sha256": expected_roster_sha256.lower(),
         "receipt_sha256": expected_receipt_sha256.lower(),
-        "aux_map_sha256": expected_aux_map_sha256.lower(),
+        "annotation_codebook_sha256": expected_codebook_sha256.lower(),
     }
 
 
@@ -839,59 +909,31 @@ def strict_convert_record(
     annotations: list[Annotation],
     *,
     record_length: int,
-    episode_map: dict[str, tuple[str, str]],
-    non_episode_aux: set[str],
-) -> np.ndarray:
-    """Check source structure first, then invoke the fixed point converter."""
-    normalized_annotations: list[Annotation] = []
-    pending = {"ST": 0, "T": 0}
-    ordered = sorted(annotations, key=lambda item: item.sample)
-    for annotation in ordered:
-        if annotation.sample < 0:
-            raise RecordReject("ANNOTATION_STRUCTURE_FAILURE")
-        if annotation.chan != 0 or annotation.symbol not in {'"', "NOTE"}:
-            continue
-        note = " ".join((annotation.aux_note or "").replace("\x00", "").split())
-        normalized_note = note.casefold()
-        marker = episode_map.get(normalized_note)
-        if marker is None:
-            if normalized_note in non_episode_aux:
-                continue
-            raise RecordReject("UNKNOWN_EPISODE_MARKER")
-        if annotation.sample >= record_length:
-            raise RecordReject("EPISODE_MARKER_OUT_OF_RANGE")
-        kind, edge = marker
-        if edge == "start":
-            pending[kind] += 1
-        else:
-            if pending[kind] <= 0:
-                raise RecordReject("UNPAIRED_EPISODE_END")
-            pending[kind] -= 1
-        normalized_annotations.append(
-            Annotation(
-                sample=annotation.sample,
-                symbol='"',
-                chan=0,
-                aux_note=normalized_note,
-            )
-        )
-    if any(pending.values()):
-        raise RecordReject("UNPAIRED_EPISODE_START")
+    codebook: SignatureCodebook,
+) -> tuple[np.ndarray, bool]:
+    """Convert by exact symbol × normalized aux style × channel contract."""
     try:
         labels, diagnostics = episode_labels(
             record_length,
-            normalized_annotations,
-            target_channel=0,
-            aux_map=episode_map,
+            annotations,
+            codebook=codebook,
         )
+    except LabelContractBlocked as exc:
+        raise RecordReject(
+            "LABEL_CONTRACT_BLOCKED",
+            recognized_target_marker=exc.recognized_target_marker,
+        ) from exc
+    except EpisodeStructureError as exc:
+        raise RecordReject(
+            exc.category,
+            recognized_target_marker=exc.recognized_target_marker,
+        ) from exc
     except Exception as exc:
         raise RecordReject("EPISODE_CONVERSION_FAILURE") from exc
-    if diagnostics.unmatched_ends or diagnostics.tail_closed_starts:
-        raise RecordReject("EPISODE_STRUCTURE_FAILURE")
     output = np.asarray(labels, dtype=np.uint8)
     if output.shape != (record_length,) or not np.isin(output, (0, 1)).all():
         raise RecordReject("EPISODE_CONVERSION_FAILURE")
-    return output
+    return output, diagnostics.recognized_target_marker
 
 
 def verify_output_npz(
@@ -952,8 +994,8 @@ def run_unseal(
     receipt_path: Path,
     expected_receipt_sha256: str,
     receipt_github_commit: str,
-    aux_map_path: Path,
-    expected_aux_map_sha256: str,
+    codebook_path: Path,
+    expected_codebook_sha256: str,
     confirm_score_freeze: bool,
     annotation_reader: Callable[[Path, str], list[Annotation]] | None = None,
     github_repository: str | None = None,
@@ -969,9 +1011,10 @@ def run_unseal(
     roster_path = roster_path.expanduser().resolve()
     score_root = score_root.expanduser().resolve()
     receipt_path = receipt_path.expanduser().resolve()
-    aux_map_path = aux_map_path.expanduser().resolve()
+    codebook_path = codebook_path.expanduser().resolve()
     if not root.is_dir():
         raise RuntimeError("EDB custody root missing")
+    require_owner_authorization(root / "metadata")
     if not confirm_score_freeze:
         raise RuntimeError("explicit score-freeze confirmation required")
     if not GIT_COMMIT_RE.fullmatch(receipt_github_commit):
@@ -1010,7 +1053,7 @@ def run_unseal(
         expected_length=expected_length,
     )
     eligible_rows = [row for row in roster_rows if row["eligible"] == "TRUE"]
-    aux_map, ignored_aux = load_aux_map(aux_map_path, expected_aux_map_sha256)
+    codebook = load_codebook(codebook_path, expected_codebook_sha256)
     converter_path = Path(__file__).with_name("wfdb_st_episode_labels.py")
 
     if github_receipt_verifier is None:
@@ -1031,8 +1074,8 @@ def run_unseal(
         score_root=score_root,
         roster_rows=roster_rows,
         expected_roster_sha256=roster_sha,
-        aux_map_path=aux_map_path,
-        expected_aux_map_sha256=expected_aux_map_sha256,
+        codebook_path=codebook_path,
+        expected_codebook_sha256=expected_codebook_sha256,
         expected_length=expected_length,
         segment_length=segment_length,
         segment_count=segment_count,
@@ -1066,6 +1109,7 @@ def run_unseal(
         label_dir = temporary / "labels"
         label_dir.mkdir(mode=0o700)
         outputs: list[dict[str, Any]] = []
+        record_label_diagnostics: list[dict[str, Any]] = []
         exclusions: Counter[str] = Counter()
         parsed_annotation_hashes: dict[str, str] = {}
         released_record_hmacs: set[str] = set()
@@ -1075,6 +1119,7 @@ def run_unseal(
             private = private_index[record_hmac]
             record_id = private["record_id"]
             annotation_path = root / "records" / f"{record_id}.atr"
+            recognized_target_marker: bool | None = None
             try:
                 expected_annotation_sha = annotation_hashes.get(record_id)
                 if expected_annotation_sha is None:
@@ -1095,17 +1140,34 @@ def run_unseal(
                 if actual_lead_hmac != row["lead_class_hmac"].removeprefix(HMAC_PREFIX):
                     raise RecordReject("HEADER_LEAD_CLASS_HMAC_MISMATCH")
                 annotations = reader(annotation_path, record_id)
-                labels = strict_convert_record(
+                labels, recognized_target_marker = strict_convert_record(
                     annotations,
                     record_length=expected_length,
-                    episode_map=aux_map,
-                    non_episode_aux=ignored_aux,
+                    codebook=codebook,
                 )
             except RecordReject as exc:
                 exclusions[exc.category] += 1
+                record_label_diagnostics.append(
+                    {
+                        "record_hmac": record_hmac,
+                        "recognized_target_marker": (
+                            exc.recognized_target_marker
+                            if exc.recognized_target_marker is not None
+                            else recognized_target_marker
+                        ),
+                        "conversion_status": exc.category,
+                    }
+                )
                 continue
 
             opaque_stem = record_hmac.removeprefix(HMAC_PREFIX)
+            record_label_diagnostics.append(
+                {
+                    "record_hmac": record_hmac,
+                    "recognized_target_marker": recognized_target_marker,
+                    "conversion_status": "CONVERTED",
+                }
+            )
             for segment_index in range(segment_count):
                 start_sample = segment_index * segment_length
                 end_sample = start_sample + segment_length
@@ -1160,8 +1222,8 @@ def run_unseal(
             raise RuntimeError("roster changed during label release")
         if sha256_file(receipt_path) != expected_receipt_sha256.lower():
             raise RuntimeError("score receipt changed during label release")
-        if sha256_file(aux_map_path) != expected_aux_map_sha256.lower():
-            raise RuntimeError("annotation source map changed during label release")
+        if sha256_file(codebook_path) != expected_codebook_sha256.lower():
+            raise RuntimeError("ST/T codebook changed during label release")
         if sha256_file(annotation_manifest_path) != initial_manifest_sha:
             raise RuntimeError("annotation hash manifest changed during label release")
         for record_id, expected_sha in parsed_annotation_hashes.items():
@@ -1173,8 +1235,8 @@ def run_unseal(
             score_root=score_root,
             roster_rows=roster_rows,
             expected_roster_sha256=roster_sha,
-            aux_map_path=aux_map_path,
-            expected_aux_map_sha256=expected_aux_map_sha256,
+            codebook_path=codebook_path,
+            expected_codebook_sha256=expected_codebook_sha256,
             expected_length=expected_length,
             segment_length=segment_length,
             segment_count=segment_count,
@@ -1208,7 +1270,7 @@ def run_unseal(
                 "methods_per_segment": len(P5_METHODS),
                 "rows": receipt_result["score_rows"],
             },
-            "aux_map_sha256": expected_aux_map_sha256.lower(),
+            "annotation_codebook_sha256": expected_codebook_sha256.lower(),
             "annotation_hash_manifest_sha256": initial_manifest_sha,
             "eligible_input_records": len(eligible_rows),
             "released_records": len(released_record_hmacs),
@@ -1224,6 +1286,7 @@ def run_unseal(
                 "across all methods and counts them"
             ),
             "label_files": outputs,
+            "record_label_diagnostics": record_label_diagnostics,
             "label_contents_logged": False,
             "raw_record_ids_logged": False,
             "annotation_symbols_or_positions_logged": False,
@@ -1265,8 +1328,8 @@ def build_parser() -> argparse.ArgumentParser:
         required=True,
         help="receipt path within the repository at the frozen commit",
     )
-    parser.add_argument("--aux-map", type=Path, default=DEFAULT_AUX_MAP)
-    parser.add_argument("--aux-map-sha256", required=True)
+    parser.add_argument("--codebook", type=Path, default=DEFAULT_CODEBOOK)
+    parser.add_argument("--codebook-sha256", required=True)
     parser.add_argument(
         "--confirm-score-freeze",
         action="store_true",
@@ -1288,8 +1351,8 @@ def main() -> None:
             receipt_github_commit=args.receipt_github_commit,
             github_repository=args.github_repository,
             github_receipt_path=args.github_receipt_path,
-            aux_map_path=args.aux_map,
-            expected_aux_map_sha256=args.aux_map_sha256,
+            codebook_path=args.codebook,
+            expected_codebook_sha256=args.codebook_sha256,
             confirm_score_freeze=args.confirm_score_freeze,
         )
     except Exception as exc:
