@@ -12,6 +12,7 @@ import re
 import subprocess
 import sys
 import time
+import resource
 from pathlib import Path
 from typing import Callable
 
@@ -30,6 +31,7 @@ from prepare_w1c_materials import fixed_view_starts
 from s6_analysis import paired_w3_comparisons
 from s6_evaluation import evaluate_w3_group
 from s6_w3_scoring import raw_window_features, score_w3_feature_banks
+from hydra_adapter import require_official_hydra_repo
 
 W3_VISUAL_METHODS = (
     "clip",
@@ -40,9 +42,6 @@ W3_VISUAL_METHODS = (
     "random_vit_seed20261214",
 )
 W3_METHODS = (*W3_VISUAL_METHODS, "raw")
-LAB_GPU_MIN_FREE_GIB = 16.0
-LAB_PROCESS_RSS_LIMIT_GIB = 12.0
-LAB_GPU_UTILIZATION_LIMIT_PERCENT = 95
 
 
 def _sha256_file(path: Path) -> str:
@@ -132,8 +131,6 @@ def _encode_to_memmap(
             import torch
 
             torch.cuda.synchronize()
-        if host == "lab":
-            _check_lab_process_memory()
         elapsed = time.perf_counter() - started
         ledger.parent.mkdir(parents=True, exist_ok=True)
         with ledger.open("a") as stream:
@@ -166,26 +163,71 @@ def _encode_to_memmap(
     return np.load(destination, mmap_mode="r", allow_pickle=False)
 
 
-def validate_lab_resource_snapshot(
-    *,
-    gpu_free_gib: float,
-    gpu_utilization_percent: float,
-    process_rss_gib: float,
-) -> None:
-    """Fail closed on the S6-A3 shared-lab resource limits."""
-    if gpu_free_gib < LAB_GPU_MIN_FREE_GIB:
-        raise RuntimeError(
-            f"lab requires >=16 GiB free GPU memory, got {gpu_free_gib:.2f} GiB"
+def _clear_disabled_parity_check(
+    encoder, images: np.ndarray, *, ledger: Path
+) -> dict:
+    """Verify the W3 host's CLEAR-disabled path against standard CLIP exactly."""
+    import torch
+
+    from clearclip import clearclip_visual_tokens
+
+    with torch.inference_mode():
+        started = time.perf_counter()
+        standard = encoder.tokens(images, layers=(12,))[12]
+        torch.cuda.synchronize()
+    standard_seconds = time.perf_counter() - started
+    with torch.inference_mode():
+        started = time.perf_counter()
+        disabled = clearclip_visual_tokens(
+            encoder.visual,
+            images,
+            device=str(encoder.device),
+            clear_last=False,
         )
-    if gpu_utilization_percent >= LAB_GPU_UTILIZATION_LIMIT_PERCENT:
-        raise RuntimeError(
-            "lab GPU utilization is too high to start a new shared workload "
-            f"({gpu_utilization_percent:.0f}%)"
-        )
-    if process_rss_gib > LAB_PROCESS_RSS_LIMIT_GIB:
-        raise RuntimeError(
-            f"lab W3 process RSS exceeds 12 GiB ({process_rss_gib:.2f} GiB)"
-        )
+        torch.cuda.synchronize()
+    disabled_seconds = time.perf_counter() - started
+    arrays = {
+        "standard": standard.detach().float().cpu().numpy().reshape(len(images), 225, -1),
+        "clear_disabled": disabled.detach().float().cpu().numpy().reshape(len(images), 225, -1),
+    }
+    exact = np.array_equal(arrays["standard"], arrays["clear_disabled"])
+    for name, seconds in (
+        ("standard", standard_seconds),
+        ("clear_disabled", disabled_seconds),
+    ):
+        ledger.parent.mkdir(parents=True, exist_ok=True)
+        with ledger.open("a") as stream:
+            stream.write(
+                json.dumps(
+                    {
+                        "agent": "S6_W3",
+                        "host": "kuo",
+                        "utc": dt.datetime.now(dt.timezone.utc).strftime(
+                            "%Y-%m-%dT%H:%M:%SZ"
+                        ),
+                        "purpose": f"W3 CLEAR-disabled parity {name}",
+                        "n_forward": int(len(images)),
+                        "gpu_seconds": round(float(seconds), 6),
+                        "device": "cuda",
+                        "inputs_sha256": _sha(images, "|u1")[:16],
+                        "code_sha256": hashlib.sha256(
+                            Path(__file__).read_bytes()
+                        ).hexdigest(),
+                        "status": "ok",
+                    },
+                    sort_keys=True,
+                )
+                + "\n"
+            )
+    return {
+        "pass": bool(exact),
+        "comparison": "bitwise equality",
+        "standard_sha256": _sha(arrays["standard"], "<f4"),
+        "clear_disabled_sha256": _sha(arrays["clear_disabled"], "<f4"),
+        "max_abs_difference": float(
+            np.max(np.abs(arrays["standard"] - arrays["clear_disabled"]))
+        ),
+    }
 
 
 def _initialize_host_manifest(output: Path, host: str) -> Path:
@@ -219,52 +261,97 @@ def _initialize_host_manifest(output: Path, host: str) -> Path:
     return host_manifest
 
 
-def _process_rss_gib() -> float:
+def _process_memory_snapshot() -> dict:
     try:
         import psutil
 
-        rss = psutil.Process().memory_info().rss
+        process = psutil.Process()
+        current_rss = process.memory_info().rss
+        vm = psutil.virtual_memory()
     except ImportError:
-        import resource
+        import resource as resource_module
 
-        rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
-    return float(rss / (1024**3))
-
-
-def _check_lab_resources() -> None:
-    snapshots = []
-    for sample in range(3):
-        completed = subprocess.run(
-            [
-                "nvidia-smi",
-                "--query-gpu=memory.free,utilization.gpu",
-                "--format=csv,noheader,nounits",
-            ],
-            check=True,
-            capture_output=True,
-            text=True,
-            timeout=15,
+        usage = resource_module.getrusage(resource_module.RUSAGE_SELF)
+        current_rss = usage.ru_maxrss * (1024 if sys.platform.startswith("linux") else 1)
+        vm = None
+    peak_rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    if sys.platform.startswith("linux"):
+        peak_rss *= 1024
+    snapshot = {
+        "process_rss_gib": float(current_rss / (1024**3)),
+        "process_peak_rss_gib": float(peak_rss / (1024**3)),
+    }
+    if vm is not None:
+        snapshot.update(
+            {
+                "host_total_memory_gib": float(vm.total / (1024**3)),
+                "host_available_memory_gib": float(vm.available / (1024**3)),
+            }
         )
-        first = completed.stdout.strip().splitlines()[0]
-        free_mib, utilization = (
-            float(part.strip()) for part in first.split(",")
-        )
-        snapshots.append((free_mib / 1024.0, utilization))
-        if sample < 2:
-            time.sleep(3)
-    free_gib = min(snapshot[0] for snapshot in snapshots)
-    utilization = max(snapshot[1] for snapshot in snapshots)
-    validate_lab_resource_snapshot(
-        gpu_free_gib=free_gib,
-        gpu_utilization_percent=utilization,
-        process_rss_gib=_process_rss_gib(),
+    return snapshot
+
+
+def _lab_resource_snapshot() -> dict:
+    """Observe shared-host use without enforcing the superseded fixed caps."""
+    gpu = subprocess.run(
+        [
+            "nvidia-smi",
+            "--query-gpu=memory.free,utilization.gpu",
+            "--format=csv,noheader,nounits",
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=15,
     )
+    first = gpu.stdout.strip().splitlines()[0]
+    free_mib, utilization = (float(part.strip()) for part in first.split(","))
+    return {
+        **_process_memory_snapshot(),
+        "gpu_free_gib": free_mib / 1024.0,
+        "gpu_utilization_percent": utilization,
+        "observed_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+    }
 
 
-def _check_lab_process_memory() -> None:
-    rss = _process_rss_gib()
-    if rss > LAB_PROCESS_RSS_LIMIT_GIB:
-        raise RuntimeError(f"lab W3 process RSS exceeds 12 GiB ({rss:.2f} GiB)")
+def _validate_lab_memory_profile(profile_path: Path, snapshot: dict) -> dict:
+    profile = json.loads(profile_path.read_text())
+    shape = profile.get("feature_shape", [])
+    if (
+        profile.get("status") != "PASS_SYNTHETIC_RESOURCE_PROFILE"
+        or int(profile.get("sequence_length", 0)) < 650_000
+        or len(shape) != 3
+        or int(shape[2]) != 896
+    ):
+        raise RuntimeError(
+            "lab W3 requires a passing synthetic peak-memory profile for a "
+            ">=650k-point, 896-dimensional feature bank"
+        )
+    measured_peak = float(profile["process_peak_rss_gib"])
+    available = float(snapshot["host_available_memory_gib"])
+    if (
+        not np.isfinite(measured_peak)
+        or measured_peak <= 0
+        or not np.isfinite(available)
+        or available < 0
+    ):
+        raise RuntimeError("lab W3 memory profile and live RAM must be finite")
+    required_headroom = measured_peak * 1.5
+    if available < required_headroom:
+        raise RuntimeError(
+            "lab W3 profile leaves insufficient live RAM headroom; run the "
+            "complete W3 comparison on kuo instead "
+            f"(available={available:.2f} GiB, profile peak ×1.5="
+            f"{required_headroom:.2f} GiB)"
+        )
+    return {
+        "path": str(profile_path.resolve()),
+        "measured_sequence_length": int(profile["sequence_length"]),
+        "measured_process_peak_rss_gib": measured_peak,
+        "available_ram_at_w3_start_gib": available,
+        "required_available_ram_gib": required_headroom,
+        "pass": True,
+    }
 
 
 def _acquire_host_gpu_guard(host: str) -> Path:
@@ -428,35 +515,37 @@ def run(args) -> dict:
     host = str(args.host)
     if host not in {"kuo", "lab"}:
         raise ValueError("--host must be kuo or lab")
+    hydra_repo = require_official_hydra_repo(args.hydra_repo)
     if os.environ.get("S4LAB_DEVICE") != "cuda":
         raise RuntimeError("real W3 scoring requires S4LAB_DEVICE=cuda")
     import torch
 
     if not torch.cuda.is_available():
         raise RuntimeError("real W3 scoring requires CUDA; CPU fallback is forbidden")
-    torch.set_num_threads(16 if host == "lab" else 1)
-    if host == "lab":
-        torch.set_num_interop_threads(1)
-    if host == "lab":
-        os.environ["OMP_NUM_THREADS"] = "16"
-        os.environ["MKL_NUM_THREADS"] = "16"
-        os.environ["OPENBLAS_NUM_THREADS"] = "16"
-        try:
-            from threadpoolctl import threadpool_limits
-
-            threadpool_limits(limits=16)
-        except ImportError as exc:
-            raise RuntimeError(
-                "lab W3 requires threadpoolctl to enforce the 16-CPU limit"
-            ) from exc
-    if host == "lab":
-        _check_lab_resources()
-        torch.cuda.set_per_process_memory_fraction(0.25)
-    else:
-        _check_kuo_host_memory()
-        torch.cuda.set_per_process_memory_fraction(0.08)
     gpu_guard = _acquire_host_gpu_guard(host)
     atexit.register(_release_host_gpu_guard, gpu_guard)
+    try:
+        lab_resources = _lab_resource_snapshot() if host == "lab" else None
+        lab_memory_check = None
+        if host == "lab":
+            profile_path = getattr(args, "lab_memory_profile", None)
+            if profile_path is None:
+                raise RuntimeError(
+                    "lab W3 requires --lab-memory-profile from the 650k synthetic "
+                    "preflight; use --host kuo if unavailable"
+                )
+            lab_memory_check = _validate_lab_memory_profile(
+                Path(profile_path), lab_resources
+            )
+        if host == "kuo":
+            _check_kuo_host_memory()
+            os.environ.setdefault("NUMBA_NUM_THREADS", "1")
+            torch.set_num_threads(1)
+            torch.cuda.set_per_process_memory_fraction(0.08)
+    except Exception:
+        _release_host_gpu_guard(gpu_guard)
+        atexit.unregister(_release_host_gpu_guard)
+        raise
     import lab
 
     from s6_w3_scoring import score_w3_feature_banks
@@ -483,7 +572,7 @@ def run(args) -> dict:
     if device != "cuda":
         raise RuntimeError(f"unexpected Stage 4 encoder device {device}")
     if host == "lab":
-        _check_lab_process_memory()
+        lab_resources["after_encoder_load"] = _process_memory_snapshot()
     default_ledger = (
         Path.home() / "HDD" / "ledgers" / "stage6_w3_ledger.jsonl"
         if host == "lab"
@@ -501,6 +590,7 @@ def run(args) -> dict:
         )
     }
     encoder_set = None
+    clear_parity = None
     try:
         for _, row in selected.sort_values("group_id", kind="stable").iterrows():
             values, labels = _load_w3_group(args.data_dir, row)
@@ -515,6 +605,19 @@ def run(args) -> dict:
             starts = fixed_view_starts(len(values))
             normalized = lab.own(values)
             if encoder_set is None:
+                parity_images = render_view_batch(
+                    normalized,
+                    starts[: min(2, len(starts))],
+                    draw=lab.draw,
+                    resample=lab.resample,
+                )
+                clear_parity = _clear_disabled_parity_check(
+                    encoder, parity_images, ledger=ledger
+                )
+                if not clear_parity["pass"]:
+                    raise RuntimeError(
+                        "W3 CLEAR-disabled path differs from standard CLIP"
+                    )
                 encoder_set = _visual_encoders(encoder, device)
             token_banks = {}
             for method in W3_VISUAL_METHODS:
@@ -531,8 +634,6 @@ def run(args) -> dict:
                     ledger=ledger,
                     host=host,
                 )
-            if host == "lab":
-                _check_lab_process_memory()
             safe_group = re.sub(r"[^A-Za-z0-9_.-]+", "_", str(row.group_id))
             raw_tokens = raw_window_features(values, starts).astype(np.float32)
             raw_path = args.output / "features" / safe_group / "raw.npy"
@@ -547,7 +648,7 @@ def run(args) -> dict:
                 token_banks=token_banks,
                 readout=lab.readout,
                 vus_pr=lab.vus_pr,
-                hydra_repo=args.hydra_repo,
+                hydra_repo=hydra_repo,
                 device="cuda",
             )
             result["series_id"] = str(row.series_id)
@@ -585,6 +686,8 @@ def run(args) -> dict:
 
     for result in results:
         result.pop("_paired_rows", None)
+    if host == "lab":
+        lab_resources["after_scoring"] = _lab_resource_snapshot()
     scored = [result for result in results if result["status"] == "SCORED"]
     output = {
         "status": "SCORED" if scored else "NO_ELIGIBLE_GROUPS",
@@ -619,11 +722,21 @@ def run(args) -> dict:
             "bootstrap_unit": "source group",
             "bootstrap_replicates": 10_000,
             "gpu_device": device,
-            "gpu_memory_fraction": 0.25 if host == "lab" else 0.08,
-            "host_memory_limit_gib": 12 if host == "lab" else None,
+            "gpu_memory_fraction": 0.08 if host == "kuo" else None,
+            "lab_resource_snapshots": lab_resources,
+            "lab_memory_profile_check": lab_memory_check,
+            "lab_resource_policy": (
+                "no fixed CPU/GPU/RSS caps; require a 650k synthetic memory "
+                "profile and live measured headroom"
+                if host == "lab"
+                else "kuo slot lock, >=20 GiB available RAM, 0.08 GPU fraction"
+                if host == "kuo"
+                else None
+            ),
             "feature_storage_dtype": "float16",
             "raw_feature_storage_dtype": "float32",
             "hydra_primary_role": "descriptive sensitivity only",
+            "clear_disabled_parity": clear_parity,
         },
         "material_manifest_sha256": _sha256_file(args.materials),
         "eligible_group_count": len(scored),
@@ -687,6 +800,16 @@ def main() -> None:
             if os.environ.get("HYDRA_REPO")
             else None
         ),
+    )
+    parser.add_argument(
+        "--lab-memory-profile",
+        type=Path,
+        default=(
+            Path(os.environ["S6_W3_MEMORY_PROFILE"])
+            if os.environ.get("S6_W3_MEMORY_PROFILE")
+            else None
+        ),
+        help="pre-run synthetic 650k-point peak-memory profile for shared lab",
     )
     args = parser.parse_args()
     report = run(args)

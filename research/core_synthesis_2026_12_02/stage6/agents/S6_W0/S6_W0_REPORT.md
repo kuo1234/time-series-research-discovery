@@ -2,9 +2,10 @@
 
 **Date:** 2026-12-10
 **Status:** W0 materials, implementation checks, cache inventory, and backbone
-profiling are complete. The S6-A3 scoring additions described below are
-implemented but have not been run on real materials; independent Sonnet review
-is still required before any real scoring or analysis.
+profiling are complete. Audit-requested W0 technical checks and a synthetic
+650k-point memory profile passed. The S6-A3 scoring additions described below
+have not been run on study materials. Independent Sonnet review is still
+required before any real scoring or analysis.
 
 ## Scope
 
@@ -79,11 +80,21 @@ representation-specific ε_M. These real-data entry points have not been run.
   the required window size and otherwise uses official constructor defaults.
 - W1 cross-backbone outputs are explicitly descriptive and never contribute to
   the primary CLIP-PCW-k3 routing decision.
-- `run_s6_w3.py` has a single-host `--host kuo|lab` switch. Lab mode records
-  `host=lab`, applies the Stage 7 GPU/RAM/CPU limits, checks shared GPU headroom,
-  and blocks mixed-host feature-bank output. `setup_s6_w3_lab_env.sh` builds an
-  isolated environment under `~/HDD/envs/`; neither the environment setup nor
-  any W3 scoring has been run.
+- W3 keeps chunked feature encoding and float16 memmap storage, validates
+  feature banks in chunks, and closes each backbone mapping after scoring.
+  The latest Stage 7 lab rule has no fixed CPU/GPU/RAM caps; avoiding
+  interference and OOM is the constraint. The current lab SSH environment has
+  23 GiB available RAM but no `nvidia-smi`/visible CUDA utility, and has active
+  shared workloads. No lab memory profile or scoring was run; the entire W3
+  comparison is assigned to kuo, where CUDA is available. Kuo uses its shared slot lock,
+  `free -g` available-memory preflight, and established 0.08 GPU fraction.
+  A synthetic 650k-point peak-RSS profile measured a 6.38 GiB process peak for
+  chunked float16 feature-bank write/validation and PCW fit/transform (4.07 GiB
+  bank; 118.58 GiB available before, 118.46 GiB after). The profile is
+  `results/S6_W3_memory_profile_650k.json`; it does not measure STUMPY,
+  HYDRA, VUS-PR, or study scoring. The 30 frozen W3 sequences require about
+  57.34 GiB for six float16 visual banks plus raw banks; Kuo had 457 GiB free
+  disk space at inspection.
 
 ## W0 technical checks
 
@@ -91,10 +102,10 @@ Remote GPU token-contract checks passed on all 40 W1 groups:
 
 - query tokens were bitwise invariant to R at both Q levels;
 - reference-bank tokens were bitwise invariant to Q at both R levels;
-- Fixed-PCW behavior was not measured by the original W0 runner. The Stage 6
-  scorer now records the clean-fitted state hash and asserts that it is shared
-  by every intervention arm; this contract still requires synthetic tests and
-  independent pre-run review before any real scoring.
+- actual encoded A-arm reference tokens were independently used to fit and
+  hash PCW state for both normal and weak targets in all 40 groups (80 fit
+  records; 22 references × 225 patches, feature dimension 896). These are
+  technical fingerprints, not intervention scoring.
 
 The following implementation fixtures also passed:
 
@@ -102,10 +113,11 @@ The following implementation fixtures also passed:
 - outside-window sham leaves the rendered query unchanged;
 - P-only/LMP readout and point-stitch parity.
 
-The current W0 runner also checks W1a Q0/Q1 target-region pixel equality and
-reports fixed-renderer clipping fractions. Those additions are code-only at
-this point; the existing JSON results predate them and must not be treated as
-verification of the updated runner.
+The updated W0 runner also checks W1a Q0/Q1 target-region pixel equality for
+all 40 groups (`PASS`), reports fixed-renderer clipping fractions as a
+diagnostic only, and measures PCW state hashes from clean A-arm tokens. The
+refreshed `results/S6_W0_real_checks.json` matches the frozen material manifest
+and explicitly sets `effect_metrics_computed` to false.
 
 The W1b seam-quality gate is a preregistered construction diagnostic, not an
 effect result: 33 groups met the ACF applicability condition and 24 passed the
@@ -179,8 +191,13 @@ the profile JSON. The checkpoint hashes and geometry checks are recorded in
 
 - **HYDRA:** The official `thedatumorg/HYDRA` repository is Apache-2.0. Its
   univariate scoring path can serve as a separate baseline, and a thin adapter
-  is provided. It does not directly implement W1's controlled query/reference
-  bank intervention; no study-material scoring was run.
+  is provided. W1c/W3 now fail closed unless the official repository is
+  configured and validated; only an exception after attempting that official
+  call can be recorded as infeasible. The adapter supplies only the required
+  `win_size=30` (the frozen event-window scale) and leaves other constructor
+  options at official defaults. A synthetic 120-point smoke test against
+  official revision `5f76abee37833eed0365c2da69f1afc2d22ef0ab` returned 120
+  finite point scores. No study-material scoring was run.
 - **VETime:** The public `yyyangcoder/VETime` code and Hugging Face checkpoints
   are Apache-2.0; checkpoint files total approximately 1.56 GB. Its interface
   does not directly accept W1a's controlled query/reference-bank intervention,
@@ -192,25 +209,69 @@ Sources: [HYDRA](https://github.com/thedatumorg/HYDRA),
 [DINOv1](https://github.com/facebookresearch/dino), and
 [DINOv2](https://github.com/facebookresearch/dinov2).
 
+## Audit disposition
+
+| Finding | Handling |
+|---|---|
+| M-A | Added synthetic runner/connector coverage with real 22-reference, 225-patch, 896/768-dimensional shapes; added CPU/CUDA parity coverage for k3, x30, masks, invalid references, DENOISE, and W1c scoring. The complete remote S6 suite passed 54/54, including every CUDA-dependent case. |
+| M-B | W1/W1c/cross runners use the shared kuo slot lock and `free -g` ≥20 GiB guard; launch helper uses detached execution. W1c/W3 require an existing official HYDRA clone before scoring. Official HYDRA revision `5f76abee…` passed a 120-point synthetic smoke test. |
+| M-C | Complete W3 comparison is assigned to kuo. Chunked float16 memmaps, chunked validation, sequential map closure, and a 650k synthetic peak-RSS profile are retained. Lab was not used because its current SSH environment has no visible CUDA utility and shared GPU workloads were active. |
+| M-D | Updated W0 checks passed remotely: 40 groups, normal/weak token-contract checks, Q0/Q1 target pixels, renderer clipping diagnostic, and 80 clean-A PCW state fingerprints. Refreshed JSON matches the frozen manifest. |
+| M-E | PCW pass-to-pass comparison uses a measured maximum absolute delta with `1e-6` tolerance and records both hashes and per-component deltas. The fixed-state check hashes the actual state supplied to each intervention arm. |
+| M-F | W3 LEFT and DENOISE are in the common PCW-k3 contract and are tested as such. |
+
+Light findings: L1 fixed with actual per-arm state hashes and a negative test.
+L2 remains a self-consistency readout fixture, not an independent Stage 4
+oracle. L3 now records the full-segment σ used by intervention construction
+and the query-window σ as diagnostic. L4's W1b gate still checks only the two
+outer seam jumps and raw-patch kNN remains k=1/global-z; neither gate was
+changed. L5 selection audit has 111 W1 MULTI-eligible groups (24 selected;
+family quotas include 15 WSD, 3 SMD, 3 SVDB, and 1 each IOPS/MITDB/NAB) and
+164 W3-eligible groups (30 selected); zero-quota families are documented in
+`S6_material_selection_audit.json`. L6 gains synthetic CLIP anchor parity
+between the primary and descriptive pipelines; comparing real CLIP scores is
+deferred until reviewed scoring. L7's LEFT zero-reference leading windows
+remain zero-valued and counted, so the leading-edge bias is disclosed in the
+analysis contract. L8 records the two random-ViT seeds and within-group
+averaging convention. L9's generic routing outcomes when Holm/sample gates
+fail are documented in the analysis contract. L10 W1c material freezing is
+still a separate pre-scoring step and has not been performed. L11 W3 will run
+a bitwise CLEAR-disabled parity check on its selected host before encoding.
+L12 removed the unused Stage 5 import path and replaced the fixed P5 boolean
+with a no-P5-inputs description. L13 random-ViT primary metrics average the
+two seed scores within group; seed-specific metric sensitivity remains
+uncomputed. L14 W3 is descriptive, 1% candidate-budget recall is primary,
+other budgets/metrics are sensitivities without multiplicity adjustment,
+`win_size=30` is documented, and VUS-PR/W1c repeated-PCW runtime remains
+unmeasured because no study scoring was run.
+The optional 650k synthetic STUMPY experiment was stopped after sustained CPU
+use to avoid burdening the shared host; the final memory profile excludes
+Matrix Profile, whose runtime remains unmeasured.
+
 ## Compute ledger and verification
 
 Remote GPU work used `ssh -o BatchMode=yes kuo`, the prescribed
 `~/vlm4ts_phase_r/venv/bin/python3`, and a shared GPU slot lock. Slot 0 remained
 owned by S5_P5; W0 used slot 1 and released it. `free -g` showed at least
-114 GiB available at profiling start. The final cumulative Stage 6 ledger
-contains 1,728 W0 records covering 11,312 encoded-image forwards; all records
-are marked `ok`. This includes the technical geometry and reporting reruns,
-with every encode recorded.
+113 GiB available during W0 checks and 118.58 GiB before the synthetic memory
+profile. The cumulative Stage 6 ledger contains 3,968 S6_W0 records covering
+26,032 encoded-image forwards; all records are marked `ok`. No W1/W1c/W3 study
+scores or outcomes were computed.
 
 Verification:
 
-- Earlier remote W0 synthetic suite: 10/10 passed.
-- Current local S6 synthetic suite: 36 passed, 4 PyTorch-dependent tests
-  skipped because PyTorch is unavailable locally.
-- Current remote S6 synthetic suite: 40/40 passed with PyTorch available in an
-  isolated snapshot; remote Python compilation passed.
-- Local Python compilation and `git diff --check` passed. Real W1/W1c/W3 runners,
-  GPU scoring branches, HYDRA, and W1c study-material freezing were not run.
+- Updated remote W0 technical checks: `PASS_W0_TECHNICAL_CHECKS`; token
+  independence and Q0/Q1 target pixels passed for all 40 groups; 80 measured
+  clean-A PCW state hashes; `effect_metrics_computed=false`.
+- Synthetic 650k W3 memory profile: `PASS_SYNTHETIC_RESOURCE_PROFILE`,
+  `process_peak_rss_gib=6.3771`, `feature_bank_gib=4.0671`.
+- Official HYDRA synthetic smoke: passed with output shape `[120]`, all finite.
+- Current local S6 synthetic suite: 43 passed, 11 PyTorch/CUDA-dependent tests
+  skipped because this local environment lacks PyTorch.
+- Complete remote S6 synthetic/CUDA suite: 54/54 passed; remote Python
+  compilation passed.
+- Local Python compilation and `git diff --check` passed. Real W1/W1c/W3 study
+  scoring and W1c study-material freezing were not run.
 - No commit or push was made. Existing Stage 5 and Stage 7 work was preserved.
 
 ## Review gate

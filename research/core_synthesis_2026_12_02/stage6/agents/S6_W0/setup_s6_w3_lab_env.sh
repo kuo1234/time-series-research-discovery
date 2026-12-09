@@ -19,8 +19,7 @@ mkdir -p "$(dirname "$ENV_ROOT")"
   open_clip_torch \
   timm \
   stumpy \
-  psutil \
-  threadpoolctl
+  psutil
 
 cat <<EOF
 Created isolated S6 W3 environment: $ENV_ROOT
@@ -32,10 +31,19 @@ pinned CLIP weights, frozen Stage-6 manifest, and DEV data to ~/HDD. Then set:
   export S4LAB_WEIGHTS="\$S4LAB_SP/assets/weights/vit_b_16_plus_240-laion400m_e31-8fb26589.pt"
   export S4LAB_CACHE="\$HOME/HDD/cache/s6_w3"
   export S4LAB_LEDGER="\$HOME/HDD/ledgers/stage6_w3_ledger.jsonl"
-  export OMP_NUM_THREADS=16 MKL_NUM_THREADS=16 OPENBLAS_NUM_THREADS=16
+  export HYDRA_REPO="\$HOME/HDD/HYDRA"
+  export S6_W3_MEMORY_PROFILE="\$HOME/HDD/reports/s6_w3_memory_profile_650k.json"
 
-The W3 runner's --host lab mode enforces a 0.25 GPU-memory fraction, requires
-at least 16 GiB free GPU memory and less than 95% utilization at launch, limits
-this process to 12 GiB RSS, and holds one exclusive S6 W3 GPU lock. The entire
-backbone comparison must be run on lab; do not combine feature banks from kuo.
+Before any W3 scoring, run the synthetic, chunked resource preflight:
+  \$ENV_ROOT/bin/python measure_s6_w3_memory.py \\
+    --length 650000 \\
+    --output "\\$S6_W3_MEMORY_PROFILE"
+Pass --lab-memory-profile "\\$S6_W3_MEMORY_PROFILE" to run_s6_w3.py only if
+the report confirms enough live RAM headroom. Otherwise run the complete W3
+comparison on kuo. No fixed CPU-thread, process-RSS, or GPU-memory fraction
+cap is applied on lab; avoid disturbing other users or exhausting shared RAM.
+
+The W3 runner holds one exclusive S6 W3 lock on lab and records live host/GPU
+resource snapshots. The entire backbone comparison must be run on one host; do
+not combine feature banks from kuo and lab.
 EOF

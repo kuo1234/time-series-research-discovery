@@ -21,6 +21,7 @@ from w0_checks import (
     token_independence_check,
     w1a_target_pixel_check,
 )
+from s6_scoring import fit_pcw_state, state_sha256
 from w1_probes import (
     PREF_LENGTH,
     QUERY_START,
@@ -335,12 +336,22 @@ def run(args) -> dict:
                     reference_tokens_q0_r1=ref_pair_tokens["r1"][0::2],
                     reference_tokens_q1_r1=ref_pair_tokens["r1"][1::2],
                 )
+                clean_a_references = ref_pair_tokens["r0"][0::2]
+                fitted_state = fit_pcw_state(clean_a_references)
+                per_target[target]["pcw_clean_a_fit"] = {
+                    "reference_token_sha256": _sha256_array(
+                        clean_a_references, "<f4"
+                    ),
+                    "state_sha256": state_sha256(fitted_state),
+                    "reference_count": int(len(clean_a_references)),
+                    "patch_count": int(clean_a_references.shape[1]),
+                    "feature_dimension": int(clean_a_references.shape[2]),
+                    "fit_source": "actual encoded clean A-arm reference tokens",
+                }
             token_checks[str(row.group_id)] = {
                 "pass": bool(all(result["pass"] for result in per_target.values())),
                 "targets": per_target,
-                "pcw_state_status": (
-                    "NOT_MEASURED_IN_W0; scorer records and verifies a state hash"
-                ),
+                "pcw_state_status": "MEASURED_FROM_CLEAN_A_REFERENCE_TOKENS",
             }
 
         group_diagnostics.append(

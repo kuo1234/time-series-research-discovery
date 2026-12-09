@@ -1,0 +1,30 @@
+{
+  "chunk_windows": 8,
+  "estimated_working_set_gib": 7.067140817642212,
+  "feature_bank_bytes": 4367059200,
+  "feature_bank_gib": 4.067140817642212,
+  "feature_dtype": "float16",
+  "feature_shape": [
+    10831,
+    225,
+    896
+  ],
+  "headroom_rule": "profile only runs when live available memory covers estimated bank + PCW working set + 25% safety headroom; Kuo slot guard also requires >=20 GiB available; no fixed RSS cap",
+  "host_available_after_gib": 118.45564651489258,
+  "host_available_before_gib": 118.58252716064453,
+  "host_total_memory_gib": 121.6877326965332,
+  "process_peak_rss_gib": 6.377063751220703,
+  "profiled_components": [
+    "chunked float16 visual feature bank write and validation",
+    "PCW fit and transform over the fixed 400-window reference pool"
+  ],
+  "purpose": "synthetic memory measurement only; no study data or evaluation metrics",
+  "reference_pool_size": 400,
+  "required_live_headroom_gib": 8.833926022052765,
+  "sampled_peak_rss_gib": 4.876289367675781,
+  "sequence_length": 650000,
+  "status": "PASS_SYNTHETIC_RESOURCE_PROFILE",
+  "stride": 60,
+  "window": 240,
+  "window_count": 10831
+}

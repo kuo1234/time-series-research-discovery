@@ -11,6 +11,27 @@ from pathlib import Path
 import numpy as np
 
 
+def require_official_hydra_repo(repo_root: str | Path | None) -> Path:
+    """Require a configured clone before any scoring that promises HYDRA."""
+    if repo_root is None:
+        raise RuntimeError(
+            "HYDRA is required for this S6 run; set --hydra-repo or HYDRA_REPO"
+        )
+    root = Path(repo_root).expanduser().resolve()
+    required_files = (
+        root / "HYDRA" / "HYDRA_loader.py",
+        root / "HYDRA" / "models" / "HYDRA_approx.py",
+        root / "HYDRA" / "models" / "HYDRA_exact.py",
+    )
+    missing = [str(path.relative_to(root)) for path in required_files if not path.is_file()]
+    if missing:
+        raise FileNotFoundError(
+            "official HYDRA package is incomplete under configured repository "
+            f"{root}; missing: {', '.join(missing)}"
+        )
+    return root
+
+
 def run_official_hydra(
     series: np.ndarray,
     *,
@@ -18,9 +39,7 @@ def run_official_hydra(
     window_size: int = 30,
 ) -> np.ndarray:
     """Call official HYDRA using upstream constructor defaults."""
-    root = Path(repo_root).resolve()
-    if not (root / "HYDRA" / "HYDRA_loader.py").is_file():
-        raise FileNotFoundError(f"official HYDRA package not found under {root}")
+    root = require_official_hydra_repo(repo_root)
     values = np.asarray(series, dtype=np.float32)
     if values.ndim != 1 or len(values) <= window_size or not np.isfinite(values).all():
         raise ValueError("HYDRA input must be finite univariate data longer than its window")
@@ -43,4 +62,4 @@ def run_official_hydra(
     return result
 
 
-__all__ = ["run_official_hydra"]
+__all__ = ["require_official_hydra_repo", "run_official_hydra"]

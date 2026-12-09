@@ -31,7 +31,9 @@ from s6_w1c_scoring import (
     score_w1c_replays,
     score_w1c_view,
 )
+from s6_runtime import kuo_gpu_slot_guard
 from w1_probes import denoise_reference_patch_mask
+from hydra_adapter import require_official_hydra_repo
 
 
 def _sha(values: np.ndarray, dtype: str) -> str:
@@ -177,6 +179,7 @@ def _score_group(
     hydra_repo: Path | None,
     ledger: Path,
 ) -> dict:
+    hydra_repo = require_official_hydra_repo(hydra_repo)
     normalized = lab.own(values)
     required_starts = _event_required_starts(group)
     clean_begin, clean_end = group["w1_clean_interval"]
@@ -309,63 +312,58 @@ def _score_group(
         }
         events.append(event_result)
 
+    repo = require_official_hydra_repo(hydra_repo)
     hydra_result = {
         "status": "INFEASIBLE",
-        "reason": (
-            "HYDRA_REPO was not configured; set --hydra-repo to the official clone"
-            if hydra_repo is None
-            else None
-        ),
+        "reason": None,
+        "repository": str(repo),
     }
-    if hydra_repo is not None:
-        try:
-            from hydra_adapter import run_official_hydra
+    try:
+        from hydra_adapter import run_official_hydra
 
-            hydra_scores = run_official_hydra(
-                values, repo_root=hydra_repo
-            )
-            hydra_result = {
-                "status": "CALLED",
-                "point_count": int(len(hydra_scores)),
-                "point_scores_sha256": _sha(hydra_scores, "<f4"),
-                "repository": str(hydra_repo.resolve()),
+        hydra_scores = run_official_hydra(values, repo_root=repo)
+        hydra_result = {
+            "status": "CALLED",
+            "point_count": int(len(hydra_scores)),
+            "point_scores_sha256": _sha(hydra_scores, "<f4"),
+            "repository": str(repo),
+        }
+        for event in events:
+            point = event["event_point"]
+            score = float(hydra_scores[point])
+            for view in event["frozen_material"]["covering_views"]:
+                event["covering_view_scores"].append(
+                    {
+                        "start": int(view["start"]),
+                        "contains_other_event": bool(
+                            view["contains_other_event"]
+                        ),
+                        "method": "hydra",
+                        "score": score,
+                    }
+                )
+            event["replay_scores"]["hydra"] = {
+                "baseline": score,
+                "random_normal": score
+                if event["frozen_material"]["normal_replay_available"]
+                else None,
+                "other_event": score
+                if event["frozen_material"]["other_event_replay_available"]
+                else None,
+                "normal_replay_available": bool(
+                    event["frozen_material"]["normal_replay_available"]
+                ),
+                "other_event_replay_available": bool(
+                    event["frozen_material"]["other_event_replay_available"]
+                ),
+                "reference_independent": True,
             }
-            for event in events:
-                point = event["event_point"]
-                score = float(hydra_scores[point])
-                for view in event["frozen_material"]["covering_views"]:
-                    event["covering_view_scores"].append(
-                        {
-                            "start": int(view["start"]),
-                            "contains_other_event": bool(
-                                view["contains_other_event"]
-                            ),
-                            "method": "hydra",
-                            "score": score,
-                        }
-                    )
-                event["replay_scores"]["hydra"] = {
-                    "baseline": score,
-                    "random_normal": score
-                    if event["frozen_material"]["normal_replay_available"]
-                    else None,
-                    "other_event": score
-                    if event["frozen_material"]["other_event_replay_available"]
-                    else None,
-                    "normal_replay_available": bool(
-                        event["frozen_material"]["normal_replay_available"]
-                    ),
-                    "other_event_replay_available": bool(
-                        event["frozen_material"]["other_event_replay_available"]
-                    ),
-                    "reference_independent": True,
-                }
-        except Exception as exc:
-            hydra_result = {
-                "status": "INFEASIBLE",
-                "reason": f"{type(exc).__name__}: {exc}",
-                "repository": str(hydra_repo),
-            }
+    except Exception as exc:
+        hydra_result = {
+            "status": "INFEASIBLE",
+            "reason": f"{type(exc).__name__}: {exc}",
+            "repository": str(repo),
+        }
     return {
         "group_id": str(group["group_id"]),
         "series_id": str(group["series_id"]),
@@ -377,7 +375,8 @@ def _score_group(
     }
 
 
-def run(args) -> dict:
+def _run_unlocked(args) -> dict:
+    require_official_hydra_repo(args.hydra_repo)
     manifest = json.loads(args.materials.read_text())
     if manifest.get("status") != "FROZEN_BEFORE_SCORING":
         raise RuntimeError("W1c manifest is not frozen")
@@ -427,6 +426,14 @@ def run(args) -> dict:
         json.dumps(output, indent=2, sort_keys=True, allow_nan=False) + "\n"
     )
     return output
+
+
+def run(args) -> dict:
+    with kuo_gpu_slot_guard(
+        agent="S6_W1C",
+        purpose="W1c descriptive scoring and official HYDRA",
+    ):
+        return _run_unlocked(args)
 
 
 def main() -> None:

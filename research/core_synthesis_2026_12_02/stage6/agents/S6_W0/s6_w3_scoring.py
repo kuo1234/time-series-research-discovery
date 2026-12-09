@@ -49,9 +49,13 @@ def _validate_starts(
         or np.any(start_array < 0)
         or np.any(start_array + WINDOW > int(length))
         or len(np.unique(start_array)) != len(start_array)
-        or not np.isfinite(tokens).all()
     ):
         raise ValueError("W3 tokens and unique nonnegative starts must match")
+    # Feature banks can exceed 4 GiB. Keep the finite-value check chunked so it
+    # does not allocate a full-sized boolean array alongside a mapped bank.
+    for begin in range(0, len(tokens), 16):
+        if not np.isfinite(tokens[begin : begin + 16]).all():
+            raise ValueError("W3 tokens contain nonfinite values")
     return start_array
 
 
@@ -358,12 +362,20 @@ def score_w3_feature_banks(
     readout: Callable,
     vus_pr: Callable[[np.ndarray, np.ndarray], float],
     device: str = "cpu",
-    hydra_scores: Sequence[float] | None = None,
     hydra_repo: str | Path | None = None,
     hydra_runner: Callable[[np.ndarray], Sequence[float]] | None = None,
     matrix_profile: Callable | None = None,
 ) -> dict:
     """Score both S6-A3 W3 contracts from whole-sequence representation banks."""
+    if hydra_repo is None and hydra_runner is None:
+        raise RuntimeError(
+            "HYDRA is required; configure the official repository or inject "
+            "a synthetic test runner"
+        )
+    if hydra_repo is not None:
+        from hydra_adapter import require_official_hydra_repo
+
+        hydra_repo = require_official_hydra_repo(hydra_repo)
     values = np.asarray(series, dtype=np.float64)
     y = np.asarray(labels)
     start_array = np.asarray(starts, dtype=np.int64)
@@ -386,9 +398,10 @@ def score_w3_feature_banks(
         "native_reference_pipeline": {},
     }
 
-    for method, tokens in token_banks.items():
+    for method in list(token_banks):
         if method == "raw":
             continue
+        tokens = token_banks.pop(method)
         if method.startswith("random_vit_seed"):
             output_method = "random_vit"
             seed_name = method.removeprefix("random_vit_")
@@ -434,35 +447,38 @@ def score_w3_feature_banks(
             "statistic": "PCW-x30",
             "readout": "Stage 4 P-only",
         }
+        if method == "clip":
+            # S6-A1 LEFT-k3 and DENOISE-k3 retain the common PCW-k3 statistic.
+            for sensitivity, options in (
+                ("left", {"left_only": True}),
+                ("denoise", {"denoise": True}),
+            ):
+                result = score_native_visual_reference(
+                    tokens,
+                    start_array,
+                    length=len(values),
+                    readout=readout,
+                    statistic="k3",
+                    **options,
+                    device=device,
+                )
+                common_pipeline[sensitivity] = result["point_scores"]
+                diagnostics["zero_shot_common_pipeline"][sensitivity] = {
+                    "pcw_fit_window_count": result["pcw_fit_window_count"],
+                    "pcw_state_sha256": result["pcw_state_sha256"],
+                    "zero_reference_windows": result["zero_reference_windows"],
+                    "reference_pool_rule": result["reference_pool_rule"],
+                    "left_only": result["left_only"],
+                    "statistic": "PCW-k3",
+                    "denoise": result["denoise"],
+                }
+        if isinstance(tokens, np.memmap):
+            mapped_file = tokens._mmap
+            del tokens
+            mapped_file.close()
 
-    # S6-A1's memory-selection controls are native-pipeline-only sensitivities.
-    for method, options in (
-        ("left", {"left_only": True}),
-        ("denoise", {"denoise": True}),
-    ):
-        if method in native:
-            continue
-        result = score_native_visual_reference(
-            token_banks["clip"],
-            start_array,
-            length=len(values),
-            readout=readout,
-            statistic="x30",
-            **options,
-            device=device,
-        )
-        native[method] = result["point_scores"]
-        diagnostics["native_reference_pipeline"][method] = {
-            "pcw_fit_window_count": result["pcw_fit_window_count"],
-            "pcw_state_sha256": result["pcw_state_sha256"],
-            "zero_reference_windows": result["zero_reference_windows"],
-            "reference_pool_rule": result["reference_pool_rule"],
-            "left_only": result["left_only"],
-            "statistic": "PCW-x30",
-            "denoise": result["denoise"],
-        }
-
-    raw_tokens = np.asarray(token_banks["raw"]) if "raw" in token_banks else None
+    raw_bank = token_banks.pop("raw") if "raw" in token_banks else None
+    raw_tokens = np.asarray(raw_bank) if raw_bank is not None else None
     raw_common = score_zero_shot_raw_reference(
         values,
         start_array,
@@ -487,10 +503,12 @@ def score_w3_feature_banks(
         "normalization": raw_native["normalization"],
         "readout": raw_native["readout"],
     }
-    hydra_status = {
-        "status": "INFEASIBLE",
-        "reason": "HYDRA_REPO was not configured",
-    }
+    if isinstance(raw_bank, np.memmap):
+        mapped_file = raw_bank._mmap
+        del raw_bank
+        mapped_file.close()
+    hydra_status = {"status": "INFEASIBLE", "reason": None}
+    hydra_scores = None
     if hydra_repo is not None:
         try:
             from hydra_adapter import run_official_hydra
@@ -518,11 +536,6 @@ def score_w3_feature_banks(
                 "status": "INFEASIBLE",
                 "reason": f"{type(exc).__name__}: {exc}",
             }
-    elif hydra_scores is not None:
-        hydra_status = {
-            "status": "PRECOMPUTED_SUPPLIED",
-            "reason": "scores were supplied by caller; official HYDRA call not verified",
-        }
     if hydra_scores is not None:
         hydra = np.asarray(hydra_scores, dtype=np.float64)
         if hydra.shape != values.shape or not np.isfinite(hydra).all():

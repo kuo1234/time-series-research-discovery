@@ -42,6 +42,7 @@ from w1_probes import (
     build_w1a,
 )
 from s6_w3_scoring import raw_window_tokens
+from s6_runtime import kuo_gpu_slot_guard
 
 PROBE_METHODS = (
     "clip",
@@ -370,7 +371,7 @@ def _clean_tokens(
     return np.stack([token_map[f"clean_reference/{index}"] for index in range(22)]), audit
 
 
-def run(args) -> dict:
+def _run_unlocked(args) -> dict:
     if str(args.host) != "kuo":
         raise RuntimeError("S6-A3 W1 cross-backbone probes must remain on kuo")
     if os.environ.get("S4LAB_DEVICE") != "cuda":
@@ -526,6 +527,14 @@ def run(args) -> dict:
         json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n"
     )
     return report
+
+
+def run(args) -> dict:
+    with kuo_gpu_slot_guard(
+        agent="S6_W1_CROSS_BACKBONES",
+        purpose="descriptive W1 cross-backbone scoring",
+    ):
+        return _run_unlocked(args)
 
 
 def main() -> None:

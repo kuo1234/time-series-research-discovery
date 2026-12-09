@@ -20,10 +20,9 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[4]
-STAGE5 = REPO / "research/core_synthesis_2026_12_02/stage5/agents/S5_P5"
 STAGE2 = REPO / "research/core_synthesis_2026_12_02/stage2/agents/S2C_forkenc"
 STAGE4 = REPO / "research/core_synthesis_2026_12_02/stage4/agents/S4_MAIN"
-for source in (STAGE5, STAGE2, STAGE4):
+for source in (STAGE2, STAGE4):
     if str(source) not in sys.path:
         sys.path.insert(0, str(source))
 
@@ -37,14 +36,16 @@ from s6_analysis import (
 )
 from s6_scoring import (
     apply_pcw_state,
+    compare_pcw_states,
     encode_unique_images,
+    fixed_state_assertion,
     fit_pcw_state,
     score_common_anchors,
     score_probe,
     state_sha256,
     w1b_reference_offsets,
 )
-from w0_checks import pcw_fixed_state_check
+from s6_runtime import kuo_gpu_slot_guard
 from w1_probes import (
     PREF_LENGTH,
     QUERY_START,
@@ -337,18 +338,21 @@ def _score_method_group(
     base_keys = arm_keys["normal"]["A"]["references"]
     clean_tokens = np.stack([token_map[key] for key in base_keys])
     actual_state = fit_pcw_state(clean_tokens)
-    actual_hash = state_sha256(actual_state)
-    if actual_hash != expected_state_hash:
+    state_comparison = compare_pcw_states(state, actual_state)
+    if not state_comparison["pass"]:
         raise AssertionError(
-            f"{method}/{group_id}: clean PCW state changed between passes"
+            f"{method}/{group_id}: clean PCW state differs between passes "
+            f"(max_abs={state_comparison['max_abs_difference']:.9g}, "
+            f"tolerance={state_comparison['tolerance']:.9g})"
         )
-    if state_sha256(state) != expected_state_hash:
+    saved_state_hash = state_sha256(state)
+    if saved_state_hash != expected_state_hash:
         raise AssertionError(f"{method}/{group_id}: saved PCW state hash mismatch")
 
     method_records = []
     for target in ("normal", "weak"):
         arm_scores = {}
-        arm_state_hashes = {}
+        arm_states = {}
         for arm_name, keys in arm_keys[target].items():
             q_tokens = token_map[keys["query"]][None, ...]
             ref_tokens = np.stack([token_map[key] for key in keys["references"]])
@@ -368,7 +372,7 @@ def _score_method_group(
                 device="cuda",
             )
             arm_scores[arm_name] = float(result["score"])
-            arm_state_hashes[arm_name] = state_sha256(state)
+            arm_states[arm_name] = state
         anchor_keys = arm_keys[target]["A"]
         anchor_query = apply_pcw_state(
             token_map[anchor_keys["query"]][None, ...], state
@@ -391,8 +395,8 @@ def _score_method_group(
             device="cuda",
         )
         arm_scores["A_X30"] = float(x30_anchor["score"])
-        arm_state_hashes["A_X30"] = state_sha256(state)
-        fixed_state = pcw_fixed_state_check(arm_state_hashes)
+        arm_states["A_X30"] = state
+        fixed_state = fixed_state_assertion(arm_states)
         if not fixed_state["pass"]:
             raise AssertionError(f"{method}/{group_id}/{target}: PCW refit detected")
         anchor = calibration["groups"][str(group_id)]
@@ -405,6 +409,14 @@ def _score_method_group(
             {
                 "group_id": str(group_id),
                 "target": target,
+                "sigma_seg": float(np.std(clean, ddof=0)),
+                "sigma_window": float(
+                    np.std(clean[QUERY_START : QUERY_START + 240], ddof=0)
+                ),
+                "target_sigma_definition": (
+                    "sigma_seg is the 1740-point clean-segment population SD "
+                    "used by the intervention; sigma_window is diagnostic only"
+                ),
                 "a_score": arm_scores["A"],
                 "iqr_a": float(anchor["iqr"]),
                 "mad_a": float(anchor["mad_scaled"]),
@@ -488,6 +500,7 @@ def _score_method_group(
     return method_records, w1b_record, {
         "image_dedup": image_audit,
         "pcw_state_sha256": expected_state_hash,
+        "pcw_state_pass_comparison": state_comparison,
         "w1b_applicable": bool(w1b_info["applicable"]),
         "w1b_quality_pass": (
             bool(w1b_info["quality"]["pass"])
@@ -537,7 +550,7 @@ def _clear_parity_check(
     }
 
 
-def run(args) -> dict:
+def _run_unlocked(args) -> dict:
     manifest = pd.read_csv(args.materials, dtype=str, keep_default_na=False)
     w1 = manifest.loc[manifest.material_class.isin(W1_CLASSES)].copy()
     if len(w1) != 40 or w1.group_id.nunique() != 40:
@@ -696,7 +709,10 @@ def run(args) -> dict:
             "w1a_query_zone": [105, 135],
             "w1b_query_zone": [108, 132],
             "bootstrap_replicates": 10_000,
-            "no_p5_results_read": True,
+            "p5_inputs": (
+                "none; Stage 5 is excluded from this runner's import paths and "
+                "no P5 result files are referenced"
+            ),
             "clear_parity": clear_parity,
             "material_manifest_sha256": sha256_file(args.materials),
             "runner_sha256": code_sha,
@@ -707,6 +723,14 @@ def run(args) -> dict:
         json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n"
     )
     return report
+
+
+def run(args) -> dict:
+    with kuo_gpu_slot_guard(
+        agent="S6_W1",
+        purpose="W1 clean calibration and intervention scoring",
+    ):
+        return _run_unlocked(args)
 
 
 def main() -> None:

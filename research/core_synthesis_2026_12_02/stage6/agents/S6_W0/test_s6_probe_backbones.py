@@ -4,6 +4,7 @@ import unittest
 
 import numpy as np
 
+from s6_scoring import apply_pcw_state, fit_pcw_state, score_common_anchors
 from s6_probe_backbones import (
     score_common_anchor_bank,
     score_probe_tokens,
@@ -19,6 +20,35 @@ def p_only_mean_readout(grid, starts, length, window):
 
 
 class S6CrossBackboneProbeSyntheticTests(unittest.TestCase):
+    def test_clip_cross_backbone_anchor_matches_primary_pipeline(self):
+        rng = np.random.default_rng(20261225)
+        references = rng.normal(size=(22, 225, 896)).astype(np.float32)
+        state = fit_pcw_state(references)
+        primary = score_common_anchors(
+            apply_pcw_state(references, state),
+            REFERENCE_STARTS,
+            p_only_mean_readout,
+        )
+        descriptive, descriptive_state = score_common_anchor_bank(
+            references,
+            REFERENCE_STARTS,
+            readout=p_only_mean_readout,
+        )
+        self.assertTrue(
+            np.allclose(
+                primary["scores"],
+                descriptive["scores"],
+                atol=1e-6,
+                rtol=1e-6,
+            )
+        )
+        self.assertTrue(
+            all(
+                np.allclose(left, right, atol=1e-10, rtol=1e-10)
+                for left, right in zip(state, descriptive_state)
+            )
+        )
+
     def test_raw_240_token_geometry_and_point_expansion(self):
         t = np.arange(240, dtype=np.float64)
         tokens = raw_window_tokens(np.sin(t / 7.0) + 0.1 * np.cos(t / 3.0))
@@ -29,7 +59,7 @@ class S6CrossBackboneProbeSyntheticTests(unittest.TestCase):
 
     def test_pcw_k3_anchor_and_probe_scoring_for_visual_and_raw_grids(self):
         rng = np.random.default_rng(20261217)
-        for patch_count, feature_count in ((225, 8), (15, 24)):
+        for patch_count, feature_count in ((225, 896), (15, 24)):
             with self.subTest(patch_count=patch_count):
                 refs = rng.normal(
                     size=(22, patch_count, feature_count)

@@ -89,8 +89,19 @@ try:
         and checks["q_r_token_independence"]["groups_checked"] == 40
         and all(
             item["pass"]
+            and set(item["targets"]) == {"normal", "weak"}
+            and all(
+                target.get("pcw_clean_a_fit", {}).get("state_sha256")
+                and target["pcw_clean_a_fit"].get("fit_source")
+                == "actual encoded clean A-arm reference tokens"
+                for target in item["targets"].values()
+            )
             for item in checks["q_r_token_independence"]["details"].values()
         )
+        and checks["w1a_q_target_pixels"]["status"] == "PASS"
+        and checks["w1a_q_target_pixels"]["group_count"] == 40
+        and checks["renderer_ylim_clipping"]["status"]
+        == "DIAGNOSTIC_ONLY_NO_MATERIAL_FILTERING"
         and checks["w1b_central_column_7_pixels"]["status"] == "PASS"
         and checks["outside_window_sham"]["status"] == "PASS"
         and checks["p_only_lmp_readout_parity_fixture"]["status"] == "PASS"
@@ -108,6 +119,11 @@ else
     --data-dir "$DATA" \
     --output "$RESULTS/S6_W0_real_checks.json" \
     --encode-token-contract
+fi
+
+if [[ "${S6_W0_CHECKS_ONLY:-0}" == "1" ]]; then
+  echo "Completed updated W0 technical checks only; backbone profiling was not requested."
+  exit 0
 fi
 
 nice -n 10 timeout --signal=TERM --kill-after=45s 6500s \

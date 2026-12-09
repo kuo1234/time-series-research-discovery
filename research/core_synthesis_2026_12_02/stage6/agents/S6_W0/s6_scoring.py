@@ -13,6 +13,8 @@ import numpy as np
 from s6_analysis import W1_COMMON_ANCHOR_SLOTS, W1A_TARGET_ZONE, W1B_TARGET_ZONE
 from w0_checks import pcw_fixed_state_check
 
+PCW_STATE_ATOL = 1e-6
+
 
 def state_sha256(state: tuple[np.ndarray, np.ndarray, np.ndarray]) -> str:
     digest = hashlib.sha256()
@@ -21,6 +23,33 @@ def state_sha256(state: tuple[np.ndarray, np.ndarray, np.ndarray]) -> str:
         digest.update(str(values.shape).encode("ascii"))
         digest.update(values.view(np.uint8))
     return digest.hexdigest()
+
+
+def compare_pcw_states(
+    expected: tuple[np.ndarray, np.ndarray, np.ndarray],
+    actual: tuple[np.ndarray, np.ndarray, np.ndarray],
+    *,
+    tolerance: float = PCW_STATE_ATOL,
+) -> dict:
+    """Compare independently fitted PCW states with a measured max-abs delta."""
+    if tolerance < 0 or len(expected) != len(actual):
+        raise ValueError("invalid PCW state comparison")
+    differences = []
+    for expected_array, actual_array in zip(expected, actual):
+        left = np.asarray(expected_array, dtype=np.float64)
+        right = np.asarray(actual_array, dtype=np.float64)
+        if left.shape != right.shape or not np.isfinite(left).all() or not np.isfinite(right).all():
+            raise ValueError("PCW states must be finite and have matching shapes")
+        differences.append(float(np.max(np.abs(left - right))))
+    maximum = max(differences, default=0.0)
+    return {
+        "pass": bool(maximum <= tolerance),
+        "max_abs_difference": maximum,
+        "tolerance": float(tolerance),
+        "component_max_abs_differences": differences,
+        "expected_state_sha256": state_sha256(expected),
+        "actual_state_sha256": state_sha256(actual),
+    }
 
 
 def fit_pcw_state(
@@ -389,10 +418,15 @@ def score_common_anchors(
 
 
 def fixed_state_assertion(
-    state: tuple[np.ndarray, np.ndarray, np.ndarray], arm_names: list[str]
+    states_by_arm: Mapping[
+        str, tuple[np.ndarray, np.ndarray, np.ndarray]
+    ]
 ) -> dict:
-    digest = state_sha256(state)
-    check = pcw_fixed_state_check({name: digest for name in arm_names})
+    hashes = {
+        str(name): state_sha256(state)
+        for name, state in states_by_arm.items()
+    }
+    check = pcw_fixed_state_check(hashes)
     if not check["pass"]:
         raise AssertionError("PCW state changed across intervention arms")
     return check
@@ -416,6 +450,7 @@ def w1b_reference_offsets(
 
 __all__ = [
     "apply_pcw_state",
+    "compare_pcw_states",
     "encode_unique_images",
     "fit_pcw_state",
     "fixed_state_assertion",

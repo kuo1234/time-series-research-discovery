@@ -7,6 +7,7 @@ import numpy as np
 from s6_analysis import W1_COMMON_ANCHOR_SLOTS
 from s6_scoring import (
     apply_pcw_state,
+    compare_pcw_states,
     encode_unique_images,
     fit_pcw_state,
     fixed_state_assertion,
@@ -22,7 +23,7 @@ from s6_scoring import (
 def fixture_tokens(seed: int = 27, count: int = 22) -> np.ndarray:
     rng = np.random.default_rng(seed)
     # Realistic nested shape: 22 windows × 15×15 patches × token features.
-    values = rng.normal(size=(count, 225, 12)).astype(np.float32)
+    values = rng.normal(size=(count, 225, 896)).astype(np.float32)
     values += np.linspace(-0.2, 0.2, 225, dtype=np.float32)[None, :, None]
     return values
 
@@ -40,9 +41,26 @@ class S6ScoringSyntheticTests(unittest.TestCase):
         self.assertEqual(transformed.shape, tokens.shape)
         self.assertTrue(np.isfinite(transformed).all())
         self.assertEqual(state_hash, state_sha256(state))
-        check = fixed_state_assertion(state, ["A", "B", "C", "D"])
+        check = fixed_state_assertion(
+            {"A": state, "B": state, "C": state, "D": state}
+        )
         self.assertTrue(check["pass"])
         self.assertEqual(check["state_sha256"], state_hash)
+        different = tuple(array + 2e-6 for array in state)
+        with self.assertRaises(AssertionError):
+            fixed_state_assertion({"A": state, "B": different})
+
+    def test_pcw_pass_comparison_uses_max_absolute_tolerance(self):
+        rng = np.random.default_rng(2718)
+        state = tuple(rng.normal(size=size) for size in ((1, 225, 3), (3,), (3, 3)))
+        within = tuple(array + 5e-7 for array in state)
+        comparison = compare_pcw_states(state, within)
+        self.assertTrue(comparison["pass"])
+        self.assertLessEqual(comparison["max_abs_difference"], 1e-6)
+        beyond = tuple(array + 1.1e-6 for array in state)
+        comparison = compare_pcw_states(state, beyond)
+        self.assertFalse(comparison["pass"])
+        self.assertGreater(comparison["max_abs_difference"], 1e-6)
 
     def test_unique_image_encoding_shares_exact_duplicates(self):
         base = np.arange(240 * 240, dtype=np.uint32).reshape(240, 240)

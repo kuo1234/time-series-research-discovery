@@ -10,8 +10,8 @@ import numpy as np
 from run_s6_w3 import (
     _encode_to_memmap,
     _initialize_host_manifest,
+    _validate_lab_memory_profile,
     render_view_batch,
-    validate_lab_resource_snapshot,
 )
 from s6_w3_scoring import (
     raw_window_features,
@@ -32,7 +32,7 @@ def synthetic_series():
     labels = np.zeros(length, dtype=np.uint8)
     labels[600:630] = 1
     rng = np.random.default_rng(61)
-    tokens = rng.normal(size=(len(starts), 225, 10)).astype(np.float32)
+    tokens = rng.normal(size=(len(starts), 225, 896)).astype(np.float32)
     for index, start in enumerate(starts):
         if labels[start : start + 240].any():
             tokens[index, 100:125] += 1.5
@@ -44,6 +44,18 @@ def mean_readout(grid, starts, length, window):
 
 
 class S6W3ScoringSyntheticTests(unittest.TestCase):
+    def test_w3_requires_a_hydra_source_before_any_scoring(self):
+        with self.assertRaisesRegex(RuntimeError, "HYDRA is required"):
+            score_w3_feature_banks(
+                group_id="synthetic",
+                series=np.arange(300, dtype=np.float64),
+                labels=np.zeros(300, dtype=np.uint8),
+                starts=np.asarray([0, 60]),
+                token_banks={},
+                readout=mean_readout,
+                vus_pr=lambda *_: 0.0,
+            )
+
     def test_w3_runner_renders_and_streams_synthetic_patch_tokens(self):
         normalized = np.linspace(0.0, 1.0, 480, dtype=np.float32)
 
@@ -84,32 +96,30 @@ class S6W3ScoringSyntheticTests(unittest.TestCase):
                 "kuo",
             )
 
-    def test_lab_resource_guard_enforces_shared_host_limits(self):
-        validate_lab_resource_snapshot(
-            gpu_free_gib=16.0,
-            gpu_utilization_percent=94.0,
-            process_rss_gib=12.0,
-        )
-        for snapshot in (
-            {
-                "gpu_free_gib": 15.99,
-                "gpu_utilization_percent": 40,
-                "process_rss_gib": 1,
-            },
-            {
-                "gpu_free_gib": 30,
-                "gpu_utilization_percent": 95,
-                "process_rss_gib": 1,
-            },
-            {
-                "gpu_free_gib": 30,
-                "gpu_utilization_percent": 40,
-                "process_rss_gib": 12.01,
-            },
-        ):
-            with self.subTest(snapshot=snapshot):
-                with self.assertRaises(RuntimeError):
-                    validate_lab_resource_snapshot(**snapshot)
+    def test_lab_memory_profile_checks_live_headroom_not_fixed_caps(self):
+        with tempfile.TemporaryDirectory() as directory:
+            profile = Path(directory) / "profile.json"
+            profile.write_text(
+                json.dumps(
+                    {
+                        "status": "PASS_SYNTHETIC_RESOURCE_PROFILE",
+                        "sequence_length": 650000,
+                        "feature_shape": [10831, 225, 896],
+                        "process_peak_rss_gib": 8.0,
+                    }
+                )
+            )
+            checked = _validate_lab_memory_profile(
+                profile,
+                {"host_available_memory_gib": 20.0},
+            )
+            self.assertTrue(checked["pass"])
+            self.assertEqual(checked["required_available_ram_gib"], 12.0)
+            with self.assertRaisesRegex(RuntimeError, "run the complete W3"):
+                _validate_lab_memory_profile(
+                    profile,
+                    {"host_available_memory_gib": 11.9},
+                )
 
     def test_w3_host_manifest_rejects_mixed_or_unlabeled_feature_banks(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -215,14 +225,14 @@ class S6W3ScoringSyntheticTests(unittest.TestCase):
         rng = np.random.default_rng(62)
         tokens = {
             "clip": clip,
-            "dino": rng.normal(size=(len(starts), 225, 7)).astype(np.float32),
+            "dino": rng.normal(size=(len(starts), 225, 768)).astype(np.float32),
             "random_vit_seed20261213": rng.normal(
-                size=(len(starts), 225, 9)
+                size=(len(starts), 225, 896)
             ).astype(np.float32),
             "random_vit_seed20261214": rng.normal(
-                size=(len(starts), 225, 9)
+                size=(len(starts), 225, 896)
             ).astype(np.float32),
-            "dino_v2": rng.normal(size=(len(starts), 225, 6)).astype(np.float32),
+            "dino_v2": rng.normal(size=(len(starts), 225, 768)).astype(np.float32),
         }
         result = score_w3_feature_banks(
             group_id="synthetic-w3",
@@ -274,6 +284,19 @@ class S6W3ScoringSyntheticTests(unittest.TestCase):
             ],
             "PCW-x30",
         )
+        for sensitivity in ("left", "denoise"):
+            self.assertIn(
+                sensitivity, result["contracts"]["zero_shot_common_pipeline"]
+            )
+            self.assertEqual(
+                result["scoring_diagnostics"]["zero_shot_common_pipeline"][
+                    sensitivity
+                ]["statistic"],
+                "PCW-k3",
+            )
+            self.assertNotIn(
+                sensitivity, result["contracts"]["native_reference_pipeline"]
+            )
 
 
 if __name__ == "__main__":

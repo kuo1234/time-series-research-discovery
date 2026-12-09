@@ -23,6 +23,10 @@ authorization to score study materials.
   `z=(score−A_score)/max(IQR_A,epsilon_M)`. W1b contrasts subtract a common
   anchor-mean baseline before dividing by the same fixed denominator; that
   baseline cancels algebraically in each balanced contrast.
+- Each W1a result records `sigma_seg`, the 1,740-point clean-segment
+  population standard deviation used to build interventions, and
+  `sigma_window`, the 240-point query-window standard deviation as a diagnostic
+  only.
 - Equal deletion is a descriptive x30 sensitivity: report `DELETE_x30 −
   A_x30` with the 17/22-window banks (thus 6/7 nearest references), and never
   use it in routing. R1 and DF are scored only for T-weak; their same-slot
@@ -67,8 +71,10 @@ authorization to score study materials.
 - W1c operation (i) records the same event-center score in every covering
   view, grouped by whether another event is present. Operation (ii) is
   descriptive only and holds each method/event's reference count fixed.
-  HYDRA is called by `run_s6_w1c.py` when its official repository is supplied;
-  import/runtime failures and an unconfigured repository are recorded.
+  W1c requires a configured official HYDRA repository before scoring and
+  attempts the official call; import/runtime failures after that attempt are
+  recorded as infeasible. Missing or invalid repository configuration aborts
+  before scoring.
 - W3 metrics use each whole selected W3_EXTRA sequence. Sequences without both
   positive and negative labels are excluded and counted. The paired bootstrap
   unit is the source group; the three fixed primary comparisons are CLIP−DINO,
@@ -87,19 +93,31 @@ authorization to score study materials.
   and the first four non-DC FFT magnitudes). Raw uses the same PCW-k3 and legal
   reference rule; each of its 15 column scores is repeated over 16 time points,
   then overlapping views are averaged.
+- LEFT-k3 and DENOISE-k3 are W3 sensitivities in the common zero-shot
+  contract, using CLIP tokens and the same PCW-k3 statistic. LEFT windows with
+  no legal prior reference currently receive zero window scores; their count
+  is reported and this can depress the sequence's leading-edge score.
 - S6-A3 native contract 2 uses representation-specific PCW-x30 plus P-only
   readout for each visual backbone. Its raw arm is STUMPY's z-normalized
   univariate Matrix Profile with `m=64`; subsequence scores are overlap-averaged
   over their 64-point support. HYDRA is called with official constructor
-  defaults (only its required `win_size` argument is supplied), or its
-  infeasibility is recorded.
+  defaults (only its required `win_size=30` argument is supplied; 30 is the
+  frozen W1c/W3 event-window scale), or a failed official call is recorded as
+  infeasible. Missing/invalid HYDRA configuration aborts before scoring.
+- W3 outputs are descriptive; the 1% candidate-budget recall is the primary
+  candidate-retrieval summary, while other budgets/metrics are sensitivity
+  summaries without multiplicity adjustment. Random-ViT seed scores are
+  averaged within group before metric calculation (an ensemble-like
+  operationalization, not a mean of seed-specific metrics). VUS-PR uses the
+  fixed Stage-4 `sw=100`; the longest-sequence runtime is not yet measured.
 - `run_s6_w3.py --host kuo|lab` keeps a complete W3 comparison on one host and
-  refuses to mix feature-bank output directories across hosts. `lab` mode
-  applies the Stage 7 shared-host limits: at least 16 GiB free GPU memory,
-  launch utilization below 95%, 0.25 per-process GPU-memory fraction, at most
-  12 GiB process RSS, and an exclusive S6 W3 lock. Each encode ledger row
-  includes the host. `setup_s6_w3_lab_env.sh` creates an isolated environment
-  under `~/HDD/envs`; it has not been run.
+  refuses to mix feature-bank output directories across hosts. The current
+  execution choice is **kuo**: lab's current SSH environment has no
+  `nvidia-smi`/visible CUDA device, while Kuo has the required CUDA encoder.
+  Kuo uses the shared slot0–5 lock, requires `free -g` available memory of at
+  least 20 GiB, and applies the existing 0.08 per-process GPU fraction.
+  Chunked float16 memmaps and a synthetic 650k-point peak-RSS profile are
+  retained. No W3 feature banks are being split across machines.
 - `run_s6_w1_cross_backbones.py` scores W1a/W1b on CLIP, DINOv1, two separately
   seeded random ViTs, and raw 1×15×24 tokens using PCW-k3/P-only and each
   representation's own `epsilon_M` fitted from all 40 clean W1 groups. It
@@ -108,6 +126,6 @@ authorization to score study materials.
 
 ## Execution gate
 
-Only synthetic tests and static checks were run during implementation. The
-W1, W1c, W3, and updated W0 real-data entry points remain unexecuted until
-independent Sonnet review returns `READY_TO_RUN`.
+Synthetic tests, updated W0 technical checks, and the synthetic memory profile
+are verification-only. W1/W1c/W3 study-material scoring and outcome analysis
+remain prohibited until independent Sonnet review returns `READY_TO_RUN`.
