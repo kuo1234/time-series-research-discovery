@@ -466,6 +466,13 @@
 - 報告寫明修正的時序：E1-E 與 E1-F 都寫在主模型收到任何 P-REF 結果之前；實作代理是否已算出 P-REF 分數，由它在報告中如實記錄。
 - **主要判定用 E1-F 版**。
 
+**EDB 使用權（Owner 確認，2026-12-09）**：Owner 在對話中授權依下列範圍使用 EDB，E1-E 第 3 點因此滿足。
+- 來源：PhysioNet，European ST-T Database v1.0.0。
+- 授權：Open Data Commons Attribution License v1.0（ODC-By 1.0）。
+- 用途：學術研究（本 PR 的 P5 外部轉移測試）。
+- 發布範圍：只發布彙總指標與逐受試者群的差值；不重新散布訊號、標註或逐點標籤。
+- 引用：Taddei et al. 1992（Eur Heart J 13:1164–1172）；Goldberger et al. 2000（Circulation 101:e215–e220）。
+
 **EDB 分配**（R9 §6）：P5 若通過開發閘門，照原計畫完成 EDB 轉移測試；P5 STOP 則不評分，由 Owner 決定是否重新分配。若 Owner 因成本（約 152 萬次 encoder forward）決定取消，必須在任何 EDB 分數產生之前登記為資源決策，並記為 CONFIRM_BLOCKED。
 
 ## 8. 外部確認
