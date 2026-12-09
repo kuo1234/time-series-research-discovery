@@ -235,6 +235,11 @@ def _full_eva_reference(
 
 
 def run(args) -> dict:
+    raise PermissionError(
+        "S7-A3 locks candidate metrics, selection, and evaluation until R10; "
+        "only check_s7_b0_parity.py may compute official metrics"
+    )
+
     import torch
     from encode_s7_tokens import (
         assert_runtime_gate,
@@ -275,6 +280,7 @@ def run(args) -> dict:
     }
     official_metric = s7.official_metric_fn(
         args.data_dir, manifest_by_id, harness_dir=args.metrics_dir,
+        metric_scope="selection",
         method_name="S7_phase1",
     )
     period_acf_fn = _load_period_acf(args.lab_path, args.output_dir)
@@ -289,11 +295,13 @@ def run(args) -> dict:
     raw_window_scores: dict[str, np.ndarray] = {}
     score_status: dict[str, list[dict]] = defaultdict(list)
 
-    def evaluate_metric(sid: str, score: np.ndarray) -> dict:
+    def evaluate_metric(sid: str, score: np.ndarray, *, arm: str) -> dict:
         key = (str(sid), _score_digest(score))
         if key not in metric_results:
             try:
-                metric_results[key] = official_metric(str(sid), score)
+                metric_results[key] = official_metric(
+                    str(sid), score, arm=arm
+                )
             except Exception as exc:
                 metric_results[key] = {
                     "metric_status": "official_exception",
@@ -303,7 +311,11 @@ def run(args) -> dict:
         return metric_results[key]
 
     def record_metric(arm: str, sid: str, score: np.ndarray) -> dict:
-        result = evaluate_metric(sid, score)
+        if arm != "visual:B0__T70":
+            raise PermissionError(
+                f"official metrics are locked to B0 parity, not {arm!r}"
+            )
+        result = evaluate_metric(sid, score, arm="B0")
         metric_maps[arm][sid] = result
         return result
 

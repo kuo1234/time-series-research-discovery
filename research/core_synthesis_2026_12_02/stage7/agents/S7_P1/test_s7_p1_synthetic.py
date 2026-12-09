@@ -8,6 +8,8 @@ import importlib.util
 import sys
 import json
 import copy
+import time
+from types import SimpleNamespace
 from pathlib import Path
 from unittest import mock
 
@@ -17,6 +19,8 @@ import pandas as pd
 import s7_p1 as s7
 import run_s7_phase1 as s7_runner
 import encode_s7_tokens as s7_encoder
+import encode_s7_stream as stream_encoder
+import s7_streaming_scores as stream_scores
 from token_cache_format import (
     read_token_cache,
     read_token_cache_memmap,
@@ -1362,6 +1366,230 @@ class S7SyntheticTests(unittest.TestCase):
                 )
             np.testing.assert_array_equal(variants[scheme], individual)
 
+        calls.clear()
+        specifications = stream_scores.preregistered_reference_variants()
+        with mock.patch.object(
+            s7, "patch_distance_matrix", side_effect=fake_distances
+        ):
+            streamed = s7.score_patch_grid_variant_specs(
+                features,
+                starts,
+                refs,
+                variant_specs=specifications,
+                raw_x30_window_scores=raw_scores,
+                query_batch=4,
+                ref_batch=7,
+            )
+        self.assertEqual(len(calls), 2)  # 40 queries in two bounded chunks
+        self.assertEqual(set(streamed), set(specifications))
+        for scheme, arm in (
+            ("B0", "B0"),
+            ("R1a", "R1a"),
+            ("R1b-x30", "R1b-x30"),
+            ("R1b-k3", "R1b-k3"),
+            ("R2", "R2"),
+        ):
+            np.testing.assert_array_equal(streamed[arm], variants[scheme])
+
+    def test_streamed_point_score_store_real_token_shape_and_no_tokens_or_metrics(self):
+        rng = np.random.default_rng(20271210)
+        n_views = 24
+        series_length = 240 + (n_views - 1) * 60
+        tokens = rng.normal(size=(n_views, 225, 896)).astype(np.float32)
+        starts = np.arange(n_views, dtype=np.int64) * 60
+
+        def fake_grid_variants(_features, _starts, _refs, *, variant_specs, **_kw):
+            return {
+                name: np.full(
+                    (n_views, 225), index / 20.0, dtype=np.float32
+                )
+                for index, name in enumerate(variant_specs)
+            }
+
+        def fake_points(grid, _starts, length, _harness, **_kw):
+            return np.full(length, float(grid[0, 0]), dtype=np.float32)
+
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            with (
+                mock.patch.object(
+                    s7, "score_patch_grid",
+                    return_value=np.zeros((n_views, 225), dtype=np.float32),
+                ),
+                mock.patch.object(
+                    s7, "fit_pcw_official",
+                    side_effect=lambda values, **_kw: np.asarray(
+                        values, dtype=np.float32
+                    ),
+                ),
+                mock.patch.object(
+                    s7, "score_patch_grid_variant_specs",
+                    side_effect=fake_grid_variants,
+                ),
+                mock.patch.object(
+                    s7, "patch_grids_to_official_points",
+                    side_effect=fake_points,
+                ),
+            ):
+                metadata = stream_scores.score_preregistered_points(
+                    tokens,
+                    starts,
+                    series_id="real-shape-stream-test",
+                    series_length=series_length,
+                    image_sha256="a" * 64,
+                    score_dir=root / "scores",
+                    scratch_dir=root / "tmp",
+                    harness_dir=root,
+                    query_batch=4,
+                    ref_batch=8,
+                    device="cpu",
+                    provenance={"fixture": "real-token-shape"},
+                )
+            loaded_meta, b0 = stream_scores.load_score_store(
+                root / "scores",
+                "real-shape-stream-test",
+                expected_image_sha256="a" * 64,
+                expected_token_sha256=stream_scores.token_sha256(tokens),
+            )
+            self.assertEqual(metadata["n_point_score_arms"], 48)
+            self.assertEqual(len(metadata["grid_sha256_by_variant_and_scale"]), 48)
+            self.assertEqual(b0.dtype, np.float32)
+            self.assertEqual(b0.shape, (series_length,))
+            self.assertEqual(loaded_meta["official_metrics_computed"], False)
+            self.assertNotIn("metrics", loaded_meta)
+            score_directory = stream_scores.score_store_dir(
+                root / "scores", "real-shape-stream-test"
+            )
+            files = list(score_directory.iterdir())
+            self.assertEqual(sum(path.suffix == ".npy" for path in files), 48)
+            self.assertEqual(sum(path.name == "meta.json" for path in files), 1)
+            matched_visual, visual_meta = stream_encoder._visual_score_store_matches(
+                root / "scores",
+                "real-shape-stream-test",
+                image_sha256="a" * 64,
+                provenance={"fixture": "real-token-shape"},
+            )
+            self.assertTrue(matched_visual)
+            self.assertEqual(
+                visual_meta["expert_scores_present"], False
+            )
+            expert_points = np.linspace(
+                1, 0, series_length, dtype=np.float32
+            )
+            with (
+                mock.patch.object(
+                    s7,
+                    "h1_matrix_profile_score",
+                    return_value=(None, {"gate_open": False}),
+                ) as h1,
+                mock.patch.object(
+                    s7,
+                    "official_hydra_score",
+                    return_value=(expert_points, {"all_finite": True}),
+                ) as h2,
+            ):
+                completed_meta = stream_encoder._append_expert_scores(
+                    np.arange(series_length, dtype=np.float64),
+                    series_id="real-shape-stream-test",
+                    args=SimpleNamespace(
+                        score_dir=root / "scores",
+                        hydra_repo=root,
+                        batch_reserve_seconds=30,
+                        _slot_deadline=time.monotonic() + 60,
+                    ),
+                    period_acf_fn=lambda _x: 10,
+                )
+            h1.assert_called_once()
+            h2.assert_called_once()
+            stream_scores.load_score_store(
+                root / "scores",
+                "real-shape-stream-test",
+                require_expert_scores=True,
+            )
+            self.assertEqual(completed_meta["n_point_score_arms"], 338)
+            self.assertEqual(
+                completed_meta["expert_fusion_weights"], [0.3, 0.5, 0.7]
+            )
+            self.assertEqual(
+                len(list(score_directory.glob("*.npy"))), 338
+            )
+            self.assertGreaterEqual(
+                stream_scores.point_score_storage_upper_bound(series_length),
+                338 * series_length * 4,
+            )
+
+    def test_official_metric_guard_allows_only_b0_parity(self):
+        s7.assert_official_metric_allowed("b0_parity", "B0")
+        for scope, arm in (
+            ("selection", "B0"),
+            ("b0_parity", "R1a"),
+            ("b0_parity", "B0__T7_k3"),
+        ):
+            with self.assertRaisesRegex(PermissionError, "locked to B0"):
+                s7.assert_official_metric_allowed(scope, arm)
+        with self.assertRaisesRegex(PermissionError, "until R10"):
+            s7_runner.run(object())
+
+    def test_h_fusion_sensitivity_is_point_score_only(self):
+        visual = np.linspace(0, 1, 32, dtype=np.float32)
+        expert = np.linspace(1, 0, 32, dtype=np.float32)
+        fused = stream_scores.fuse_expert_sensitivity_points(
+            {"B0": visual}, {"H1": expert}
+        )
+        self.assertEqual(
+            set(fused),
+            {"B0__H1_fusion_w30", "B0__H1_fusion_w50", "B0__H1_fusion_w70"},
+        )
+        self.assertTrue(all(value.dtype == np.float32 for value in fused.values()))
+        self.assertTrue(all(value.shape == visual.shape for value in fused.values()))
+
+    def test_h2_unavailable_is_recorded_without_fabricated_scores(self):
+        sid = "h2-unavailable-score-store"
+        length = 32
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            directory = stream_scores.score_store_dir(root, sid)
+            directory.mkdir(parents=True)
+            point_scores = {}
+            visual_names = set(stream_scores.preregistered_reference_variants())
+            visual_names.update(
+                f"{name}__T7_k{k}"
+                for name in stream_scores.preregistered_reference_variants()
+                for k in stream_scores.T7_POOL_SENSITIVITY
+            )
+            for index, arm in enumerate(sorted(visual_names)):
+                values = np.full(length, index / 100.0, dtype=np.float32)
+                point_scores[arm] = stream_scores._write_point_score(
+                    directory / f"{arm}.npy", values, n_points=length
+                )
+            (directory / "meta.json").write_text(json.dumps({
+                "schema": "s7-streamed-point-scores-v1",
+                "status": "complete",
+                "id": sid,
+                "series_length": length,
+                "point_scores": point_scores,
+                "expert_scores_present": False,
+                "official_metrics_computed": False,
+                "point_score_dtype": "float32",
+            }))
+            metadata = stream_scores.append_expert_point_scores(
+                root,
+                sid,
+                expert_points={"H1": None, "H2": None},
+                expert_gate_info={
+                    "H1": {"gate_open": False},
+                    "H2": {"status": "unavailable", "reason": "missing source"},
+                },
+            )
+            checked, _b0 = stream_scores.load_score_store(
+                root, sid, require_expert_scores=True
+            )
+        self.assertEqual(metadata["n_point_score_arms"], 193)
+        self.assertEqual(metadata["available_experts"], ["H1"])
+        self.assertEqual(metadata["expert_availability"]["H2"], "unavailable")
+        self.assertNotIn("H2", checked["point_scores"])
+        self.assertFalse(any("__H2_fusion_" in name for name in checked["point_scores"]))
+
     def test_score_visual_component_official_path_real_shape(self):
         rng = np.random.default_rng(721)
         n = 40
@@ -1530,6 +1758,7 @@ class S7SyntheticTests(unittest.TestCase):
                     }
                 },
                 harness_dir=Path(s4_metrics.__file__).parent,
+                metric_scope="b0_parity",
                 method_name="M5_test",
             )
             with mock.patch.object(
@@ -1546,7 +1775,9 @@ class S7SyntheticTests(unittest.TestCase):
                     },
                 ],
             ):
-                failed = evaluator(sid, np.zeros(2400, dtype=np.float32))
+                failed = evaluator(
+                    sid, np.zeros(2400, dtype=np.float32), arm="B0"
+                )
             self.assertEqual(failed["metric_status"], "official_error")
             self.assertIn("fixture error", failed["official_error"])
 

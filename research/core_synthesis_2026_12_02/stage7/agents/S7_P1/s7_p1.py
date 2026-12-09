@@ -499,13 +499,20 @@ def fit_pcw_official(
         scratch / "position_centered.npy",
         batch_views=batch_views,
     )
-    transformed, _stats = s4_vit4ts.fit_zca(
-        centered,
-        scratch / "pcw_tokens.npy",
-        batch_views=batch_views,
-        shrinkage=PCW_SHRINKAGE,
-        device="cuda",
-    )
+    centered_path = scratch / "position_centered.npy"
+    try:
+        transformed, _stats = s4_vit4ts.fit_zca(
+            centered,
+            scratch / "pcw_tokens.npy",
+            batch_views=batch_views,
+            shrinkage=PCW_SHRINKAGE,
+            device="cuda",
+        )
+    finally:
+        if isinstance(centered, np.memmap):
+            centered.flush()
+        del centered
+        centered_path.unlink(missing_ok=True)
     return transformed
 
 
@@ -923,6 +930,177 @@ def score_patch_grid_variants(
                         candidate, baseline_patch,
                         eligible_count=block_distances.shape[1],
                     )
+    return result
+
+
+def score_patch_grid_variant_specs(
+    features: np.ndarray,
+    starts: np.ndarray,
+    ref_ids: np.ndarray,
+    *,
+    variant_specs: Mapping[str, Mapping[str, object]],
+    raw_x30_window_scores: np.ndarray,
+    query_batch: int = 4,
+    ref_batch: int = 32,
+    device: str = "cpu",
+) -> dict[str, np.ndarray]:
+    """Score named preregistered parameter variants from one distance pass.
+
+    Each specification has ``scheme`` plus the applicable ``r1a_gap``,
+    ``r1b_block_width``, or ``r2_exclusion_fraction``. This keeps the
+    sensitivity sweep from recomputing the expensive patch-to-reference
+    distances for every setting.
+    """
+    x = np.asarray(features, dtype=np.float32)
+    starts = np.asarray(starts, dtype=np.int64)
+    refs = np.asarray(ref_ids, dtype=np.int64)
+    if x.ndim != 3 or len(x) != len(starts):
+        raise ValueError("features and starts must have matching [view,patch,dim]")
+    if not variant_specs:
+        raise ValueError("at least one named variant is required")
+    if query_batch < 1 or ref_batch < 1:
+        raise ValueError("query_batch and ref_batch must be positive")
+    specs = {str(name): dict(spec) for name, spec in variant_specs.items()}
+    if len(specs) != len(variant_specs):
+        raise ValueError("variant names must be unique strings")
+    allowed_schemes = {"B0", "R1a", "R1b-x30", "R1b-k3", "R2"}
+    for name, spec in specs.items():
+        scheme = str(spec.get("scheme", ""))
+        if scheme not in allowed_schemes:
+            raise ValueError(f"{name}: unknown reference scheme {scheme!r}")
+        if scheme == "R1a" and int(spec.get("r1a_gap", R1A_GAP)) < W:
+            raise ValueError(f"{name}: R1a gap must be at least one window")
+        if scheme.startswith("R1b") and int(
+            spec.get("r1b_block_width", R1B_BLOCK_WIDTH)
+        ) < 1:
+            raise ValueError(f"{name}: R1b block width must be positive")
+        if scheme == "R2" and not 0.0 <= float(
+            spec.get("r2_exclusion_fraction", R2_EXCLUSION_FRACTION)
+        ) < 1.0:
+            raise ValueError(f"{name}: R2 exclusion fraction must be in [0,1)")
+    raw_scores = np.asarray(raw_x30_window_scores, dtype=np.float64).reshape(-1)
+    if len(raw_scores) != len(x):
+        raise ValueError("raw-x30 window scores must match the view count")
+
+    r2_columns_by_q: dict[float, tuple[np.ndarray, np.ndarray]] = {}
+    for spec in specs.values():
+        if str(spec["scheme"]) != "R2":
+            continue
+        q = float(spec.get("r2_exclusion_fraction", R2_EXCLUSION_FRACTION))
+        if q in r2_columns_by_q:
+            continue
+        r2_refs = sp_ref_keep_ids(raw_scores, refs, q=q)
+        if not len(r2_refs):
+            r2_refs = refs
+        columns = {int(ref): i for i, ref in enumerate(refs)}
+        r2_columns_by_q[q] = (
+            r2_refs,
+            np.asarray([columns[int(ref)] for ref in r2_refs], dtype=np.int64),
+        )
+
+    result = {
+        name: np.empty((len(x), x.shape[1]), dtype=np.float32)
+        for name in specs
+    }
+    if device == "cuda":
+        import torch
+
+        reference_bank = torch.as_tensor(
+            np.ascontiguousarray(x[refs]), dtype=torch.float32, device="cuda"
+        )
+        reference_bank = reference_bank / reference_bank.norm(
+            dim=-1, keepdim=True
+        ).clamp_min(1e-12)
+    elif device == "cpu":
+        reference_bank = normalize_features(x[refs])
+    else:
+        raise ValueError("device must be 'cpu' or 'cuda'")
+
+    # Small query chunks bound host-side [Q,P,R] distances while keeping one
+    # normalized reference bank resident for the entire sensitivity sweep.
+    distance_chunk = max(query_batch, min(32, query_batch * 8))
+    for q0 in range(0, len(x), distance_chunk):
+        query_ids = np.arange(q0, min(len(x), q0 + distance_chunk), dtype=np.int64)
+        distances = patch_distance_matrix(
+            x,
+            refs,
+            query_ids=query_ids,
+            query_batch=query_batch,
+            ref_batch=ref_batch,
+            device=device,
+            normalized_reference_bank=reference_bank,
+        )
+        base_masks = np.stack([
+            legal_reference_mask(starts, int(q), refs, W) for q in query_ids
+        ])
+        base_scores = x30_patch_reduce_many(
+            distances, base_masks, fraction=0.30, device=device
+        )
+        for local_q, query_id in enumerate(query_ids):
+            width_cache: dict[int, np.ndarray] = {}
+            for name, spec in specs.items():
+                scheme = str(spec["scheme"])
+                baseline = base_scores[local_q]
+                if scheme == "B0":
+                    result[name][query_id] = baseline
+                    continue
+                if scheme == "R1a":
+                    allowed = legal_reference_mask(
+                        starts,
+                        int(query_id),
+                        refs,
+                        int(spec.get("r1a_gap", R1A_GAP)),
+                    )
+                    candidate = x30_patch_reduce_one(
+                        distances[local_q], allowed, fraction=0.30, device=device
+                    )
+                    result[name][query_id] = apply_fallback(
+                        candidate, baseline, eligible_count=int(allowed.sum())
+                    )
+                    continue
+                if scheme == "R2":
+                    q = float(spec.get(
+                        "r2_exclusion_fraction", R2_EXCLUSION_FRACTION
+                    ))
+                    r2_refs, r2_columns = r2_columns_by_q[q]
+                    allowed = legal_reference_mask(starts, int(query_id), r2_refs, W)
+                    candidate = x30_patch_reduce_one(
+                        distances[local_q][:, r2_columns],
+                        allowed,
+                        fraction=0.30,
+                        device=device,
+                    )
+                    result[name][query_id] = apply_fallback(
+                        candidate, baseline, eligible_count=int(allowed.sum())
+                    )
+                    continue
+
+                width = int(spec.get("r1b_block_width", R1B_BLOCK_WIDTH))
+                if width not in width_cache:
+                    width_cache[width], _ = block_min_patch_distances(
+                        distances[local_q],
+                        starts,
+                        int(query_id),
+                        refs,
+                        block_width=width,
+                        overlap_gap=W,
+                    )
+                block_distances = width_cache[width]
+                candidate = (
+                    x30_patch_reduce_one(
+                        block_distances,
+                        np.isfinite(block_distances).all(axis=0),
+                        fraction=0.30,
+                        device=device,
+                    )
+                    if scheme == "R1b-x30"
+                    else kth_patch_reduce(block_distances, 3)
+                )
+                result[name][query_id] = apply_fallback(
+                    candidate,
+                    baseline,
+                    eligible_count=block_distances.shape[1],
+                )
     return result
 
 
@@ -2081,18 +2259,36 @@ def fail_closed_common_cohort(
     return retained, excluded
 
 
+def assert_official_metric_allowed(metric_scope: str, arm: str) -> None:
+    if metric_scope != "b0_parity" or arm != "B0":
+        raise PermissionError(
+            "official metrics are locked to B0 endpoint parity until R10; "
+            f"scope={metric_scope!r}, arm={arm!r}"
+        )
+
+
 def official_metric_fn(
     data_dir: Path,
     manifest_by_id: Mapping[str, Mapping],
     *,
     harness_dir: Path,
+    metric_scope: str,
     method_name: str = "S7_candidate",
-) -> Callable[[str, np.ndarray], dict[str, object]]:
-    """Create an evaluator backed only by stage4/harness/s4_metrics.evaluate_one."""
+) -> Callable[..., dict[str, object]]:
+    """Create the pre-R10 B0 parity metric only.
+
+    Candidate-arm official metrics remain unauthorized until the separate R10
+    evaluation approval. Requiring the explicit scope here prevents accidental
+    metric reads/computation through a generic callback.
+    """
+    assert_official_metric_allowed(metric_scope, "B0")
     sys.path.insert(0, str(Path(harness_dir).resolve()))
     import s4_metrics
 
-    def evaluate(sid: str, score: np.ndarray) -> dict[str, object]:
+    def evaluate(
+        sid: str, score: np.ndarray, *, arm: str,
+    ) -> dict[str, object]:
+        assert_official_metric_allowed(metric_scope, arm)
         row = manifest_by_id[str(sid)]
         record = s4_metrics.load_record(Path(data_dir), str(sid))
         output = s4_metrics.evaluate_one(

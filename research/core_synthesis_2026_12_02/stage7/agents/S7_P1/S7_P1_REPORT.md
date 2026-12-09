@@ -4,34 +4,61 @@
 **Branch:** `research/stage4-2026-12-06`
 **Protocol:** `stage7/PREREG_S7.md`, adopted at commit `b775b86`
 
-### Current implementation status (2026-12-10)
+### Current implementation status — S7-A3 (2026-12-10)
 
-The focused Sonnet review's initial **FIX_BEFORE_ENCODE** findings and final
-two-item differential review are recorded below. The final verdict in
-`S7_ENCODE_READINESS.md` is **READY_TO_ENCODE**, and the Owner authorized the
-S7-A2 pilot. The manifest-selected mixed-profile S4 cohort now passes the
-per-ID B0 metadata preflight. **No encode, endpoint parity, or pilot has
-started** because the current filesystem fails the conservative full-cohort
-token-cache disk reservation.
+S7-A3's streaming implementation and synthetic verification are complete.
+For each successfully completed sequence, the encoder runs once in memory;
+visual reference variants and T7 scales are scored without a persistent token
+cache. H1/H2 produce point vectors after token discard, and their fusion
+sensitivities use point-score ranks. The score store contains only float32
+point vectors and metadata/hashes. When both experts are available it
+contains 338 arms; if official HYDRA is unavailable, that status is explicit
+and no fabricated H2 scores are written. The saved-fp16 diagnostic remains
+in-memory. Official metrics fail closed to B0 parity, and the Phase 1
+candidate runner is disabled until R10.
 
-Local checks: **42 tests, 37 passed and 5 CUDA/PyTorch tests skipped** because
-local PyTorch is unavailable; `py_compile`, JSON/shell syntax checks, and
-`git diff --check` pass. On `kuo`, the complete 42-test suite passed with CUDA
-and the S4 reference path enabled (execution record below).
+Verification:
 
-The Owner resolved the parity scope as **589 lineage-eligible IDs**. S7-A1
-item 1 re-encodes only the Stage 7 data pool after lineage exclusions; item 2
-checks the end-to-end flow and data Stage 7 will actually use. Thus the 11
-lineage-excluded IDs are neither encoded nor included in endpoint parity.
-This interprets S7-A1 item 2 as superseding PREREG §6.1's original 600-ID
-parity clause. The encoder/checker use the 589-ID cohort and still require the
-S4_BENCH reference table to cover its complete 600-ID source table.
+- Local: **46 tests passed; 5 CUDA-dependent tests skipped** because local
+  PyTorch is unavailable. `py_compile` and `git diff --check` passed.
+- `kuo` isolated tree: **46 tests passed in 276.893 seconds**, including the
+  CUDA/S4 reference tests. At the gate: 106 GiB available RAM, two GPU
+  processes, no vLLM, memory fraction 0.08. Canonical slot 1 was released
+  after the run. Log:
+  `/home/p76141495/core2612/S7_P1_READINESS_20261210.t5r60v/S7_A3_kuo_full_cuda_test_final.log`.
 
-The latest `kuo` checks met the RAM/GPU-count thresholds and found no vLLM.
-The pilot may use any free canonical slot; slots 0/1 were occupied while
-2–5 were free at the last check. The blocking condition is disk headroom, not
-artifact provenance. Candidate selection/evaluation remains outside this run
-and must not be executed. No commit or push is authorized.
+No sequence encoding, B0 endpoint parity, pilot, full-pool run, candidate
+metric computation, selection, or evaluation was started. The earlier S7-A2
+token-cache disk shortfall is historical and its estimate no longer applies
+to point-score-only storage; production storage/resource gates have not been
+rechecked by running the encoder. S7-A3 now awaits Sonnet's read-only
+differential review. `PREREG_S7.md` was not modified. No commit or push was
+made.
+
+The authorized cohort remains **589 lineage-eligible IDs**; the 11 excluded
+IDs are neither encoded nor included in endpoint parity. The official S4
+reference table must still cover all 600 source IDs.
+
+### S7-A3 implementation notes
+
+- `encode_s7_stream.py` is the supported encoder entry point;
+  `encode_s7_tokens.py` delegates to it and its legacy encode function rejects
+  token-cache writes. Each completed score store is per-sequence float32 point
+  arrays plus JSON metadata, including token/image/grid hashes and provenance.
+- `s7_streaming_scores.py` computes the preregistered R variants together from
+  shared distance passes per PCW scale (plus the raw-x30 helper pass used by
+  R2). It covers R1a gaps 480/960, R1b widths 480/960/1920 for x30 and k3,
+  R2 exclusions 5/10/20%, and T7 k=1/3/5 with PCW refit after pooling.
+- H1's gated-off case preserves each visual score. H2 unavailability is
+  recorded explicitly rather than replaced with synthetic values. Available
+  experts receive score-level rank fusion at weights .3/.5/.7; no metric is
+  computed by the score-store code.
+- A visual-only score store can resume the H1/H2 layer from the raw series
+  without re-encoding. This handles slot deadlines after visual scoring.
+- Synthetic coverage includes a real token tensor shape `[24,225,896]`,
+  point-score-only persistence and hashes, score-store validation, H2
+  unavailable handling, metric-scope rejection, and shared distance-pass
+  variants. `PREREG_S7.md` remains unchanged.
 
 ## Scope and implementation
 
