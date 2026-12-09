@@ -1,0 +1,44 @@
+{
+  "amendment": "E1-H",
+  "artifact_receipts": {
+    "d_a_evaluation": {
+      "path": "/home/p76141495/core2612/S5_P5/results/d_a_evaluation.json",
+      "sha256": "e60c5cc1d250ea7ba88e1c623d653e67d2d6b018d88c1e7c0564f044d0489076"
+    },
+    "d_b_evaluation": {
+      "path": "/home/p76141495/core2612/S5_P5/results/d_b_evaluation.json",
+      "sha256": "bb10b016f754c379754ef444ae59ed12c86e0a45bee885bce3bad8324bbc9936"
+    }
+  },
+  "decision": "STOP",
+  "finished_utc": "2026-12-09T19:16:30Z",
+  "frozen_rule": {
+    "EGR-RR": "D-A G1 and D-B G2 and D-A RR-vs-shuffle >= .01 and D-A RR-vs-old >= .01 and D-B INCART RR-vs-old >= 0",
+    "EGR-old": "D-A G1 and D-B G2",
+    "tie_break": "EGR-RR priority if both pass"
+  },
+  "gates": {
+    "EGR-RR_DA_RR_selection": false,
+    "EGR-RR_DB_INCART_RR_selection": false,
+    "EGR-RR_G1": true,
+    "EGR-RR_G2": true,
+    "EGR-old_G1": false,
+    "EGR-old_G2": true
+  },
+  "lineage_manifest_sha256": "50bbd140ba2d78fdf6f34a89aa5343cdaefd14ef71ea477c3cde5d2321973142",
+  "probe_policy": {
+    "MP4b": "not run per E1-H",
+    "P-REAL": "reported separately; not a decision prerequisite",
+    "P-REF": "reported separately; not a decision prerequisite",
+    "decision_inputs": "D-A G1, D-B G2, and the frozen RR selection conditions only"
+  },
+  "reason": "Neither registered candidate passed its frozen development conditions.",
+  "scope_boundary": {
+    "EDB_accessed": false,
+    "EDB_preparation_performed": false,
+    "EDB_scoring_authorized": false,
+    "final_model_training_performed": false
+  },
+  "selected_candidate": null,
+  "status": "PASS_P5_DEVELOPMENT_DECISION"
+}

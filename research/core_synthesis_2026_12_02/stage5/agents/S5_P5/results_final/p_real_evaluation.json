@@ -1,0 +1,790 @@
+{
+  "EDB_accessed": false,
+  "K": 10,
+  "aggregation_recovery": {
+    "failed_attempt_log_path": "/home/p76141495/core2612/S5_P5/logs/p_real_failed_group_stratum.log",
+    "failed_attempt_log_sha256": "68b46ac89a44dd1614b499d29dd8f56a38fb47f6dcc270549450e36d9c5f456b",
+    "groups_spanning_multiple_strata": [
+      {
+        "group": "G3af99c13d1c1",
+        "strata": [
+          "MULTI",
+          "NONUCR"
+        ]
+      },
+      {
+        "group": "G520d60c9514c",
+        "strata": [
+          "MULTI",
+          "UCR"
+        ]
+      }
+    ],
+    "n_series_chunks_reused": 511,
+    "original_manifest_backup_path": "/home/p76141495/core2612/S5_P5/results/probes/p_real/run_manifest_before_aggregation_recovery.json",
+    "original_manifest_backup_sha256": "a2058b2d952417051a70c679a9fdba032d66a537e481f8599182e2bd9cbb1901",
+    "receipt_path": "/home/p76141495/core2612/S5_P5/results/probes/p_real/aggregation_recovery.json",
+    "receipt_sha256": "bb3cdde62c002dd2776a5e505b26297eafe0795614f2b9c87d5025239c517be4"
+  },
+  "common_valid_series": 511,
+  "correlation_method": "Spearman; nominal p-values descriptive, no multiplicity adjustment",
+  "cuda_event_seconds": 780.7655625,
+  "d_a_common_valid_series_path": "/home/p76141495/core2612/S5_P5/results/development_evaluation/d_a_common_valid_series.csv",
+  "d_a_common_valid_series_sha256": "6dcc1366ecd8bdd03a393af56ad089415bad44f72e9f4fbf375b3ef0d010b0a3",
+  "d_a_evaluation_sha256": "e60c5cc1d250ea7ba88e1c623d653e67d2d6b018d88c1e7c0564f044d0489076",
+  "d_a_metrics_sha256": "14d6443c35c52e15cf9d809d9bf1c0084d875a1c19383493a3e88ab22ac03793",
+  "encoder_forwards": 0,
+  "external_data_or_labels_accessed": false,
+  "finished_utc": "2026-12-09T21:28:39Z",
+  "gpu": {
+    "cuda_mem_get_info_free_bytes_informational": 4231356416,
+    "device": "NVIDIA GB10",
+    "host_available_gib": 103,
+    "host_available_min_gib": 20,
+    "per_process_memory_fraction": 0.08,
+    "slot_lock_dir": "/home/p76141495/core2612/S4_LEDGER/gpu_slot2.lock"
+  },
+  "group_summary_path": "/home/p76141495/core2612/S5_P5/results/probes/p_real/p_real_group_proxy_summary.csv",
+  "group_summary_sha256": "c376c13797a27305dc05fafd64d464eddcbbc26620e4ae1b2c11f58ad6f09cdb",
+  "groups": 380,
+  "groups_spanning_multiple_strata": 2,
+  "labels_used_only_for": [
+    "selecting anomalous query patches",
+    "marking whether each reference window overlaps an anomaly",
+    "summarizing event count and lengths"
+  ],
+  "lineage_manifest_sha256": "50bbd140ba2d78fdf6f34a89aa5343cdaefd14ef71ea477c3cde5d2321973142",
+  "overall": {
+    "ALL": {
+      "correlations": {
+        "PCW_G3_max/PCW_contamination": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 2.588709613545029e-18,
+          "rho": 0.4274812588316081
+        },
+        "PCW_G3_max/RAW_contamination": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 1.030635549269787e-15,
+          "rho": 0.39594228493316536
+        },
+        "PCW_G3_max/event_count": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 2.2699409248198795e-12,
+          "rho": 0.3496802816307306
+        },
+        "PCW_G3_max/mean_event_length": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 0.0005913253121518445,
+          "rho": -0.17544967472695602
+        },
+        "PCW_G3_max/median_event_length": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 0.018594463297684133,
+          "rho": -0.1206911920951678
+        },
+        "PCW_NR_max/PCW_contamination": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 0.2639952106855624,
+          "rho": -0.05744270333372351
+        },
+        "PCW_NR_max/RAW_contamination": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 0.04211552184622867,
+          "rho": -0.10431779336822372
+        },
+        "PCW_NR_max/event_count": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 0.9314864911609321,
+          "rho": 0.004424967813382373
+        },
+        "PCW_NR_max/mean_event_length": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 1.8813768146345777e-26,
+          "rho": 0.5091335125179118
+        },
+        "PCW_NR_max/median_event_length": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 4.100124701077494e-19,
+          "rho": 0.43655713055373
+        },
+        "PCW_TDR_max/PCW_contamination": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 2.1639102456392067e-09,
+          "rho": 0.30087242721544716
+        },
+        "PCW_TDR_max/RAW_contamination": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 3.2385872487508572e-09,
+          "rho": 0.29770817300279506
+        },
+        "PCW_TDR_max/event_count": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 0.002740249013928892,
+          "rho": 0.15326032290934155
+        },
+        "PCW_TDR_max/mean_event_length": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 5.751057261787415e-11,
+          "rho": -0.3277645236851943
+        },
+        "PCW_TDR_max/median_event_length": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 2.777336374082102e-07,
+          "rho": -0.2598856486164345
+        },
+        "PCW_delta_R3_max/PCW_contamination": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 1.1534356258546442e-09,
+          "rho": 0.30573487023832896
+        },
+        "PCW_delta_R3_max/RAW_contamination": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 5.6930033190885196e-08,
+          "rho": 0.27401525765610707
+        },
+        "PCW_delta_R3_max/event_count": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 1.6270521159746026e-05,
+          "rho": 0.21916435034115253
+        },
+        "PCW_delta_R3_max/mean_event_length": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 0.665677136581198,
+          "rho": 0.022236184635875567
+        },
+        "PCW_delta_R3_max/median_event_length": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 0.2620134855409861,
+          "rho": 0.05768127712441825
+        },
+        "contamination_rate_k10_PCW/event_count": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 3.5609102522570874e-137,
+          "rho": 0.898433706292434
+        },
+        "contamination_rate_k10_PCW/mean_event_length": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 3.524872247390432e-24,
+          "rho": -0.4884499184709656
+        },
+        "contamination_rate_k10_PCW/median_event_length": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 3.221789400007128e-32,
+          "rho": -0.5560181467653457
+        },
+        "contamination_rate_k10_RAW/event_count": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 2.353974736974606e-130,
+          "rho": 0.8890944052140078
+        },
+        "contamination_rate_k10_RAW/mean_event_length": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 5.244723677028854e-27,
+          "rho": -0.5139752338395153
+        },
+        "contamination_rate_k10_RAW/median_event_length": {
+          "defined": true,
+          "n_groups": 380,
+          "p_value_nominal": 1.3315586997786221e-35,
+          "rho": -0.5804378752124097
+        }
+      },
+      "n_groups": 380
+    }
+  },
+  "patch_observations": 510,
+  "patch_rows_path": "/home/p76141495/core2612/S5_P5/results/probes/p_real/p_real_anomalous_query_patches.csv",
+  "patch_rows_sha256": "ed806b3d38e5f4af161fedf96e30de4aeb1dec0914c7e64645410feef1c5a54c",
+  "pool_audit": {
+    "e21_sha256": "ec3acb127cc1356d0c3b803a7586ac37b26f5ba213a70cfd2f1dc6344b046ff0",
+    "folds": {
+      "1": {
+        "groups": 69,
+        "series": 98
+      },
+      "2": {
+        "groups": 79,
+        "series": 117
+      },
+      "3": {
+        "groups": 79,
+        "series": 100
+      },
+      "4": {
+        "groups": 73,
+        "series": 100
+      },
+      "5": {
+        "groups": 81,
+        "series": 96
+      }
+    },
+    "input_series": 523,
+    "labels_read": false,
+    "lineage_exclusion": {
+      "excluded_rows": 12,
+      "input_rows": 523,
+      "manifest_path": "/home/p76141495/core2612/S5_P5/inputs/p5_training_lineage_exclusion_v1.csv",
+      "manifest_sha256": "50bbd140ba2d78fdf6f34a89aa5343cdaefd14ef71ea477c3cde5d2321973142",
+      "match_strategy": "group",
+      "matched_key_columns": {
+        "group": [
+          "group_id"
+        ]
+      },
+      "remaining_rows": 511
+    },
+    "lineage_sha256": "50bbd140ba2d78fdf6f34a89aa5343cdaefd14ef71ea477c3cde5d2321973142",
+    "n_groups": 381,
+    "n_series": 511,
+    "remaining_groups": 381,
+    "remaining_series": 511,
+    "scores_or_metrics_read": false,
+    "signals_read": false,
+    "source_index_sha256": "5dc2932f4cc4b6d443d9bb9632d3e3d483861dc0f11c96fff02830b0c17fa20f",
+    "status": "PASS_METADATA_POOL_LINEAGE_FILTERED"
+  },
+  "primary_geometry": "PCW",
+  "run_code_sha256": "49cdda89cc48aac8c2d121a74e6b00ed4c8ce031970ed80f5747cbbcca74e107",
+  "run_manifest_path": "/home/p76141495/core2612/S5_P5/results/probes/p_real/run_manifest.json",
+  "run_output_artifacts": {
+    "p_real_anomalous_query_patches.csv": {
+      "path": "/home/p76141495/core2612/S5_P5/results/probes/p_real/p_real_anomalous_query_patches.csv",
+      "sha256": "ed806b3d38e5f4af161fedf96e30de4aeb1dec0914c7e64645410feef1c5a54c"
+    },
+    "p_real_group_proxy_summary.csv": {
+      "path": "/home/p76141495/core2612/S5_P5/results/probes/p_real/p_real_group_proxy_summary.csv",
+      "sha256": "c376c13797a27305dc05fafd64d464eddcbbc26620e4ae1b2c11f58ad6f09cdb"
+    },
+    "p_real_sequence_audit.csv": {
+      "path": "/home/p76141495/core2612/S5_P5/results/probes/p_real/p_real_sequence_audit.csv",
+      "sha256": "6c760e88c913e88e3f97df93d3dd9a723cc9f964b048abb9072e02a4db549ca0"
+    }
+  },
+  "s1_expert_input_fix": true,
+  "scope": "D-A common-valid OOF series; lineage-filtered frozen DEV pool",
+  "secondary_geometry": "RAW",
+  "sequence_audit_path": "/home/p76141495/core2612/S5_P5/results/probes/p_real/p_real_sequence_audit.csv",
+  "sequence_audit_sha256": "6c760e88c913e88e3f97df93d3dd9a723cc9f964b048abb9072e02a4db549ca0",
+  "series_chunk_code_sha256": "9d99edfb7ae5c71c364b717c3bfa52bdd9a3c50cae71307faf6af3776ceb6147",
+  "series_chunk_count": 511,
+  "series_chunk_inventory_sha256": "09286e714a72d1629c7859ec6e73345056a019d522c602d1eb2bb8a6e488ed6d",
+  "series_with_anomaly_labels": 511,
+  "series_with_scored_k10_patches": 510,
+  "series_without_anomaly_labels": 0,
+  "series_without_k10_references": 1,
+  "status": "PASS_P_REAL_ANALYSIS",
+  "strata": {
+    "MULTI": {
+      "correlations": {
+        "PCW_G3_max/PCW_contamination": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 7.315872651622993e-05,
+          "rho": 0.2225880597296359
+        },
+        "PCW_G3_max/RAW_contamination": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 0.00157115748374095,
+          "rho": 0.17824831729550777
+        },
+        "PCW_G3_max/event_count": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 0.01666838049822164,
+          "rho": 0.13544879911456023
+        },
+        "PCW_G3_max/mean_event_length": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 0.5536349213383001,
+          "rho": -0.03365923381517341
+        },
+        "PCW_G3_max/median_event_length": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 0.21375594901432335,
+          "rho": 0.0705836993457191
+        },
+        "PCW_NR_max/PCW_contamination": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 5.017989181110272e-06,
+          "rho": 0.2551232255759044
+        },
+        "PCW_NR_max/RAW_contamination": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 0.0007911773326999557,
+          "rho": 0.1890313684559004
+        },
+        "PCW_NR_max/event_count": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 1.5563166684702925e-11,
+          "rho": 0.36960387332910993
+        },
+        "PCW_NR_max/mean_event_length": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 9.395288616750981e-18,
+          "rho": 0.4601374502752301
+        },
+        "PCW_NR_max/median_event_length": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 3.184241737155838e-10,
+          "rho": 0.34638165376062396
+        },
+        "PCW_TDR_max/PCW_contamination": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 0.17019697225568658,
+          "rho": 0.07784450539343941
+        },
+        "PCW_TDR_max/RAW_contamination": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 0.17883779607649472,
+          "rho": 0.07630365277065058
+        },
+        "PCW_TDR_max/event_count": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 0.13477649813620193,
+          "rho": -0.08485546451973326
+        },
+        "PCW_TDR_max/mean_event_length": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 1.692961527113547e-07,
+          "rho": -0.2908454905618251
+        },
+        "PCW_TDR_max/median_event_length": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 0.0021511996011506227,
+          "rho": -0.17310241735378165
+        },
+        "PCW_delta_R3_max/PCW_contamination": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 0.006215136046752448,
+          "rho": 0.15459555247154022
+        },
+        "PCW_delta_R3_max/RAW_contamination": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 0.043020180377590825,
+          "rho": 0.11464111597690124
+        },
+        "PCW_delta_R3_max/event_count": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 0.08783964485993408,
+          "rho": 0.09679597221881463
+        },
+        "PCW_delta_R3_max/mean_event_length": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 0.05437621310771481,
+          "rho": 0.10902801294573186
+        },
+        "PCW_delta_R3_max/median_event_length": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 0.0012329472101126483,
+          "rho": 0.18212638934699787
+        },
+        "contamination_rate_k10_PCW/event_count": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 4.1427952217544574e-98,
+          "rho": 0.8718421029081631
+        },
+        "contamination_rate_k10_PCW/mean_event_length": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 1.6207821856331786e-09,
+          "rho": -0.3330269512244743
+        },
+        "contamination_rate_k10_PCW/median_event_length": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 9.953715868300214e-16,
+          "rho": -0.43353765925935267
+        },
+        "contamination_rate_k10_RAW/event_count": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 4.488018232626843e-90,
+          "rho": 0.8542433512014204
+        },
+        "contamination_rate_k10_RAW/mean_event_length": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 1.9711459100304594e-11,
+          "rho": -0.3678520974826263
+        },
+        "contamination_rate_k10_RAW/median_event_length": {
+          "defined": true,
+          "n_groups": 312,
+          "p_value_nominal": 2.425183628498973e-18,
+          "rho": -0.4674470388924442
+        }
+      },
+      "n_groups": 312
+    },
+    "NONUCR": {
+      "correlations": {
+        "PCW_G3_max/PCW_contamination": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 5.2614045984135713e-08,
+          "rho": 0.7323507551765479
+        },
+        "PCW_G3_max/RAW_contamination": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 9.160934028455057e-08,
+          "rho": 0.7233529501864242
+        },
+        "PCW_G3_max/event_count": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 0.21782286199999293,
+          "rho": 0.19665444105759491
+        },
+        "PCW_G3_max/mean_event_length": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 0.00015372663968761966,
+          "rho": 0.5573085670795628
+        },
+        "PCW_G3_max/median_event_length": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 0.00015372663968761966,
+          "rho": 0.5573085670795628
+        },
+        "PCW_NR_max/PCW_contamination": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 0.7872023026536351,
+          "rho": -0.043483177742402165
+        },
+        "PCW_NR_max/RAW_contamination": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 0.5467150055923967,
+          "rho": -0.09689906106047994
+        },
+        "PCW_NR_max/event_count": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 0.7649334971294368,
+          "rho": 0.04815954511392161
+        },
+        "PCW_NR_max/mean_event_length": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 0.25262377486011967,
+          "rho": -0.18280555454623576
+        },
+        "PCW_NR_max/median_event_length": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 0.25262377486011967,
+          "rho": -0.18280555454623576
+        },
+        "PCW_TDR_max/PCW_contamination": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 7.579413688862863e-05,
+          "rho": 0.5779766499538355
+        },
+        "PCW_TDR_max/RAW_contamination": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 0.00015359411695811556,
+          "rho": 0.5573346267411986
+        },
+        "PCW_TDR_max/event_count": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 0.9172810722657003,
+          "rho": 0.01673654817511446
+        },
+        "PCW_TDR_max/mean_event_length": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 0.0009079581429905849,
+          "rho": 0.49856193364014684
+        },
+        "PCW_TDR_max/median_event_length": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 0.0009079581429905849,
+          "rho": 0.49856193364014684
+        },
+        "PCW_delta_R3_max/PCW_contamination": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 5.501271729387252e-07,
+          "rho": 0.6916842051721649
+        },
+        "PCW_delta_R3_max/RAW_contamination": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 2.448874472526868e-06,
+          "rho": 0.6618679494205781
+        },
+        "PCW_delta_R3_max/event_count": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 0.6585386156134794,
+          "rho": 0.07113032974423646
+        },
+        "PCW_delta_R3_max/mean_event_length": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 0.0001600490183480711,
+          "rho": 0.5560883105986253
+        },
+        "PCW_delta_R3_max/median_event_length": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 0.0001600490183480711,
+          "rho": 0.5560883105986253
+        },
+        "contamination_rate_k10_PCW/event_count": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 0.013327048014119597,
+          "rho": 0.3834712177120182
+        },
+        "contamination_rate_k10_PCW/mean_event_length": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 0.0003519119788637714,
+          "rho": 0.5312386261142329
+        },
+        "contamination_rate_k10_PCW/median_event_length": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 0.0003519119788637714,
+          "rho": 0.5312386261142329
+        },
+        "contamination_rate_k10_RAW/event_count": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 0.011264796065354738,
+          "rho": 0.3919457197609025
+        },
+        "contamination_rate_k10_RAW/mean_event_length": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 0.0006477277493550813,
+          "rho": 0.5105840047782304
+        },
+        "contamination_rate_k10_RAW/median_event_length": {
+          "defined": true,
+          "n_groups": 41,
+          "p_value_nominal": 0.0006477277493550813,
+          "rho": 0.5105840047782304
+        }
+      },
+      "n_groups": 41
+    },
+    "UCR": {
+      "correlations": {
+        "PCW_G3_max/PCW_contamination": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 0.02584101037993603,
+          "rho": -0.4133172069292025
+        },
+        "PCW_G3_max/RAW_contamination": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 0.06791650571898657,
+          "rho": -0.3437047514259267
+        },
+        "PCW_G3_max/event_count": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 0.09467610100466274,
+          "rho": -0.31622776601683794
+        },
+        "PCW_G3_max/mean_event_length": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 0.07439308050713121,
+          "rho": -0.3363805942689521
+        },
+        "PCW_G3_max/median_event_length": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 0.07439308050713121,
+          "rho": -0.3363805942689521
+        },
+        "PCW_NR_max/PCW_contamination": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 0.004969135138084848,
+          "rho": -0.5073242934592485
+        },
+        "PCW_NR_max/RAW_contamination": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 0.002326454110716438,
+          "rho": -0.5431952768076167
+        },
+        "PCW_NR_max/event_count": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 0.07511870759194161,
+          "rho": -0.3355910595103824
+        },
+        "PCW_NR_max/mean_event_length": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 0.038944945133893426,
+          "rho": -0.3854155537860294
+        },
+        "PCW_NR_max/median_event_length": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 0.038944945133893426,
+          "rho": -0.3854155537860294
+        },
+        "PCW_TDR_max/PCW_contamination": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 0.11683163710176436,
+          "rho": 0.29765743959638863
+        },
+        "PCW_TDR_max/RAW_contamination": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 0.05401205984391839,
+          "rho": 0.3614825833962333
+        },
+        "PCW_TDR_max/event_count": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 0.09467610100466274,
+          "rho": 0.31622776601683794
+        },
+        "PCW_TDR_max/mean_event_length": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 0.3635923282810114,
+          "rho": 0.17510561037935907
+        },
+        "PCW_TDR_max/median_event_length": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 0.3635923282810114,
+          "rho": 0.17510561037935907
+        },
+        "PCW_delta_R3_max/PCW_contamination": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 0.5340478205839225,
+          "rho": -0.12034534426100883
+        },
+        "PCW_delta_R3_max/RAW_contamination": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 0.7913321957366505,
+          "rho": -0.051358181247552266
+        },
+        "PCW_delta_R3_max/event_count": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 0.12209193462177387,
+          "rho": 0.29364006844420665
+        },
+        "PCW_delta_R3_max/mean_event_length": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 0.33671339279098444,
+          "rho": -0.18498462930062054
+        },
+        "PCW_delta_R3_max/median_event_length": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 0.33671339279098444,
+          "rho": -0.18498462930062054
+        },
+        "contamination_rate_k10_PCW/event_count": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 0.09424741850644278,
+          "rho": 0.316617929972778
+        },
+        "contamination_rate_k10_PCW/mean_event_length": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 1.972898747240825e-05,
+          "rho": 0.7047485501643692
+        },
+        "contamination_rate_k10_PCW/median_event_length": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 1.972898747240825e-05,
+          "rho": 0.7047485501643692
+        },
+        "contamination_rate_k10_RAW/event_count": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 0.09381862242260877,
+          "rho": 0.31700954166231415
+        },
+        "contamination_rate_k10_RAW/mean_event_length": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 9.729480121986335e-06,
+          "rho": 0.7222084895777097
+        },
+        "contamination_rate_k10_RAW/median_event_length": {
+          "defined": true,
+          "n_groups": 29,
+          "p_value_nominal": 9.729480121986335e-06,
+          "rho": 0.7222084895777097
+        }
+      },
+      "n_groups": 29
+    }
+  },
+  "unit": "source group; anomalous query patches averaged within series, then series averaged within group; stratum analyses use group-by-stratum",
+  "valid_query_windows_with_fewer_than_k10_references": 90,
+  "wall_seconds": 781.178029878065
+}
