@@ -186,6 +186,192 @@ def file_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def canonical_central_ledger_path() -> Path:
+    return Path.home() / "core2612" / "S4_LEDGER" / "stage4_ledger.jsonl"
+
+
+def validate_central_ledger(path: Path) -> Path:
+    """Require the existing shared ledger; never create a private lock root."""
+    expected_path = canonical_central_ledger_path().resolve(strict=True)
+    supplied_path = Path(path).expanduser().resolve(strict=True)
+    if not expected_path.is_file():
+        raise FileNotFoundError(
+            f"canonical shared central ledger is not a regular file: {expected_path}"
+        )
+    if not supplied_path.is_file() or supplied_path != expected_path:
+        raise ValueError(
+            f"--central-ledger must be the existing canonical shared ledger "
+            f"{expected_path}, not {supplied_path}"
+        )
+    return expected_path
+
+
+def parity_input_sha256(
+    *,
+    manifest: Path,
+    groups: Path,
+    lineage: Path,
+    official_table: Path,
+    harness_dir: Path,
+    metrics_dir: Path,
+) -> dict[str, str]:
+    """Shared provenance fingerprint used by parity and full-mode pilot gates."""
+    s7_dir = Path(__file__).resolve().parent
+    return {
+        "dev_manifest": file_sha256(manifest),
+        "groups_manifest": file_sha256(groups),
+        "lineage_exclusion": file_sha256(lineage),
+        "official_per_series": file_sha256(official_table),
+        "s4_metrics": file_sha256(metrics_dir / "s4_metrics.py"),
+        "s4_vit4ts": file_sha256(harness_dir / "s4_vit4ts.py"),
+        "s4_nuisance": file_sha256(harness_dir / "s4_nuisance.py"),
+        "s7_p1": file_sha256(s7_dir / "s7_p1.py"),
+        "s7_parity_checker": file_sha256(s7_dir / "check_s7_b0_parity.py"),
+        "s7_encoder": file_sha256(Path(__file__).resolve()),
+        "token_cache_format": file_sha256(s7_dir / "token_cache_format.py"),
+    }
+
+
+def validate_pilot_parity_summary(
+    summary_path: Path,
+    *,
+    pilot_ids: set[str],
+    expected_input_sha256: dict[str, str],
+    token_meta_by_id: dict[str, dict],
+    tolerance: float = 1e-6,
+) -> dict:
+    """Fail closed unless the exact current five-ID pilot parity has passed."""
+    summary_path = Path(summary_path).expanduser().resolve(strict=True)
+    try:
+        summary = json.loads(summary_path.read_text())
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"cannot read pilot parity summary: {summary_path}") from exc
+    expected_pilot_ids = {str(sid) for sid in pilot_ids}
+    if (
+        summary.get("status") != "pilot"
+        or summary.get("pilot_only") is not True
+        or summary.get("n_compared_ids") != 5
+        or summary.get("n_pending_ids") != 0
+        or summary.get("failed_ids") != []
+        or set(map(str, summary.get("pilot_ids", []))) != expected_pilot_ids
+        or summary.get("input_sha256") != expected_input_sha256
+    ):
+        raise RuntimeError(
+            "full mode requires a passed five-ID pilot parity summary "
+            "for the current inputs"
+        )
+    rows = summary.get("per_series_B0_only")
+    if not isinstance(rows, list) or len(rows) != 5:
+        raise RuntimeError("pilot parity summary does not contain five result rows")
+    rows_by_id = {}
+    for row in rows:
+        sid = str(row.get("id", ""))
+        if sid in rows_by_id or sid not in expected_pilot_ids:
+            raise RuntimeError("pilot parity summary has duplicate or unexpected IDs")
+        rows_by_id[sid] = row
+    if set(rows_by_id) != expected_pilot_ids:
+        raise RuntimeError("pilot parity summary is missing a required pilot ID")
+    for sid, row in rows_by_id.items():
+        token_meta = token_meta_by_id.get(sid)
+        if not isinstance(token_meta, dict):
+            raise RuntimeError(f"{sid}: current pilot token cache is unavailable")
+        try:
+            difference = float(row["absolute_difference"])
+            official = float(row["official_S4_BENCH_PCW_x30_VUS-PR"])
+            recomputed = float(row["recomputed_S7_B0_VUS-PR"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise RuntimeError(f"{sid}: malformed pilot parity result row") from exc
+        both_undefined = row.get("both_undefined") is True
+        valid_undefined = (
+            both_undefined
+            and row.get("metric_status") == "undefined_no_positive_events"
+            and not np.isfinite(official)
+            and not np.isfinite(recomputed)
+            and difference == 0.0
+        )
+        valid_defined = (
+            not both_undefined
+            and row.get("metric_status") == "ok"
+            and np.isfinite(official)
+            and np.isfinite(recomputed)
+            and np.isfinite(difference)
+            and difference == abs(official - recomputed)
+            and difference <= tolerance
+        )
+        if (
+            row.get("record_type") != "per_series"
+            or row.get("status") != "ok"
+            or row.get("input_sha256") != expected_input_sha256
+            or row.get("token_sha256") != token_meta.get("token_sha256")
+            or row.get("image_sha256") != token_meta.get("image_sha256")
+            or not (valid_undefined or valid_defined)
+        ):
+            raise RuntimeError(f"{sid}: pilot parity row is stale or did not pass")
+    return summary
+
+
+def validate_s4_artifact_metadata(
+    row: dict,
+    meta: dict,
+    *,
+    image_sha: str,
+    expected_package_versions: dict[str, str],
+    expected_code_dependencies: dict[str, str],
+) -> dict:
+    """Validate S4_BENCH's actual render/scoring/runtime metadata contract."""
+    sid = str(row["id"])
+    series_length = int(row["series_length"])
+    n_views = max(0, (series_length - 240) // 60 + 1)
+    view_starts = list(range(0, series_length - 240 + 1, 60))
+    reference_ids = (
+        np.arange(n_views, dtype=np.int64)
+        if n_views <= 1500
+        else np.unique(np.linspace(0, n_views - 1, 1500, dtype=np.int64))
+    )
+    expected_memory_policy = (
+        "exact_all_refs"
+        if n_views <= 1500
+        else f"uniform_{len(reference_ids)}_refs"
+    )
+    render = meta.get("render_settings", {})
+    runtime_policy = meta.get("gpu_runtime_policy")
+    scoring_blocks = meta.get("scoring_blocks")
+    if (
+        meta.get("scoring_matmul") != "ieee_fp32"
+        or meta.get("arm_profile") != "dev_core"
+        or meta.get("package_versions") != expected_package_versions
+        or meta.get("code_dependencies_sha256") != expected_code_dependencies
+        or not isinstance(scoring_blocks, dict)
+        or int(scoring_blocks.get("image_batch_size", -1)) != DEFAULT_BATCH_SIZE
+        or int(scoring_blocks.get("query_batch", 0)) < 1
+        or int(scoring_blocks.get("reference_batch", 0)) < 1
+        or int(render.get("window", -1)) != 240
+        or int(render.get("stride", -1)) != 60
+        or float(render.get("marker_size", -1.0)) != 0.1
+        or render.get("image_sha256") != image_sha
+        or int(render.get("n_views", -1)) != n_views
+        or render.get("memory_policy") != expected_memory_policy
+        or not isinstance(runtime_policy, dict)
+        or bool(runtime_policy.get("vllm_present"))
+        or runtime_policy.get("name") != "owner_updated_vllm_released"
+        or int(runtime_policy.get("min_available_gib", -1)) != MIN_AVAILABLE_GIB
+        or int(runtime_policy.get("max_total_gpu_processes", -1))
+        != MAX_GPU_PROCESSES
+        or float(runtime_policy.get("memory_fraction", -1.0)) != MEMORY_FRACTION
+        or float(meta.get("memory_fraction", -1.0)) != MEMORY_FRACTION
+        or render.get("view_starts") != view_starts
+        or render.get("reference_ids") != reference_ids.tolist()
+    ):
+        raise RuntimeError(
+            f"{sid}: S4_BENCH render/scoring/runtime metadata mismatch"
+        )
+    return {
+        "image_batch_size": int(scoring_blocks["image_batch_size"]),
+        "query_batch": int(scoring_blocks["query_batch"]),
+        "reference_batch": int(scoring_blocks["reference_batch"]),
+    }
+
+
 def artifact_meta_path(vit_dir: Path, series_id: str) -> Path:
     key = hashlib.sha256(series_id.encode("utf-8")).hexdigest()[:24]
     return Path(vit_dir) / key / "vit4ts.npz"
@@ -258,49 +444,13 @@ def validate_s4_artifact_cohort(
             raise RuntimeError(
                 f"{sid}: S4_BENCH checkpoint SHA-256 mismatch"
             )
-        render = meta.get("render_settings", {})
-        policy = render.get("memory_policy")
-        scoring_blocks = meta.get("scoring_blocks")
-        n_views = max(0, (int(row["series_length"]) - 240) // 60 + 1)
-        expected_reference_ids = (
-            np.arange(n_views, dtype=np.int64)
-            if n_views <= 1500
-            else np.unique(
-                np.linspace(0, n_views - 1, 1500, dtype=np.int64)
-            )
+        scoring_blocks = validate_s4_artifact_metadata(
+            row,
+            meta,
+            image_sha=image_sha,
+            expected_package_versions=expected_package_versions,
+            expected_code_dependencies=expected_code_dependencies,
         )
-        if (
-            meta.get("scoring_matmul") != "ieee_fp32"
-            or meta.get("arm_profile") != "dev_core"
-            or meta.get("package_versions") != expected_package_versions
-            or meta.get("code_dependencies_sha256")
-            != expected_code_dependencies
-            or not isinstance(scoring_blocks, dict)
-            or int(scoring_blocks.get("image_batch_size", -1))
-            != DEFAULT_BATCH_SIZE
-            or int(scoring_blocks.get("query_batch", 0)) < 1
-            or int(scoring_blocks.get("reference_batch", 0)) < 1
-            or int(render.get("window", -1)) != 240
-            or int(render.get("stride", -1)) != 60
-            or float(render.get("marker_size", -1.0)) != 0.1
-            or render.get("image_sha256") != image_sha
-            or not isinstance(policy, dict)
-            or meta.get("gpu_runtime_policy") != policy
-            or bool(policy.get("vllm_present"))
-            or policy.get("name") != "owner_updated_vllm_released"
-            or int(policy.get("min_available_gib", -1)) != MIN_AVAILABLE_GIB
-            or int(policy.get("max_total_gpu_processes", -1))
-            != MAX_GPU_PROCESSES
-            or float(policy.get("memory_fraction", -1.0)) != MEMORY_FRACTION
-            or float(meta.get("memory_fraction", -1.0)) != MEMORY_FRACTION
-            or render.get("view_starts")
-            != list(range(0, int(row["series_length"]) - 240 + 1, 60))
-            or render.get("reference_ids")
-            != expected_reference_ids.tolist()
-        ):
-            raise RuntimeError(
-                f"{sid}: S4_BENCH render/scoring/runtime metadata mismatch"
-            )
         if (
             str(row.get("dataset")) == "UCR-Archive-2021"
             and int(row.get("series_length", 0)) <= 30_000
@@ -320,11 +470,7 @@ def validate_s4_artifact_cohort(
         dependency_fingerprints.add(json.dumps(
             meta["code_dependencies_sha256"], sort_keys=True
         ))
-        scoring_blocks_by_id[sid] = {
-            "image_batch_size": int(scoring_blocks["image_batch_size"]),
-            "query_batch": int(scoring_blocks["query_batch"]),
-            "reference_batch": int(scoring_blocks["reference_batch"]),
-        }
+        scoring_blocks_by_id[sid] = scoring_blocks
     if (
         len(code_hashes) != 1 or len(commits) != 1
         or len(weight_hashes) != 1 or len(package_fingerprints) != 1
@@ -1146,6 +1292,9 @@ def main() -> int:
     parser.add_argument("--cache-dir", type=Path, required=True)
     parser.add_argument("--scratch-dir", type=Path, required=True)
     parser.add_argument("--harness-dir", type=Path, required=True)
+    parser.add_argument("--official-table", type=Path)
+    parser.add_argument("--metrics-dir", type=Path)
+    parser.add_argument("--pilot-parity-summary", type=Path)
     parser.add_argument("--upstream-src", type=Path, required=True)
     parser.add_argument("--expected-commit", default="0be0fc5")
     parser.add_argument(
@@ -1183,11 +1332,28 @@ def main() -> int:
     if not 30 <= args.batch_reserve_seconds <= 300:
         raise ValueError("--batch-reserve-seconds must be in [30,300]")
     assert_kuo_host()
+    args.central_ledger = validate_central_ledger(args.central_ledger)
+    if not args.pilot_only and any(
+        value is None
+        for value in (
+            args.official_table, args.metrics_dir, args.pilot_parity_summary,
+        )
+    ):
+        raise ValueError(
+            "full encode mode requires --official-table, --metrics-dir, "
+            "and --pilot-parity-summary"
+        )
     for name in (
         "manifest", "groups", "lineage", "data_dir", "s4_vit_dir",
         "harness_dir", "upstream_src",
     ):
         setattr(args, name, getattr(args, name).expanduser().resolve(strict=True))
+    for name in ("official_table", "metrics_dir"):
+        value = getattr(args, name)
+        if value is not None:
+            setattr(args, name, value.expanduser().resolve(strict=True))
+    if args.pilot_parity_summary is not None:
+        args.pilot_parity_summary = args.pilot_parity_summary.expanduser()
     for name in ("cache_dir", "scratch_dir", "ledger", "central_ledger"):
         setattr(args, name, getattr(args, name).expanduser().resolve())
     args.cache_dir.mkdir(parents=True, exist_ok=True)
@@ -1309,6 +1475,32 @@ def main() -> int:
             }
             for row in selected
         }
+        if not args.pilot_only:
+            parity_inputs = parity_input_sha256(
+                manifest=args.manifest,
+                groups=args.groups,
+                lineage=args.lineage,
+                official_table=args.official_table,
+                harness_dir=args.harness_dir,
+                metrics_dir=args.metrics_dir,
+            )
+            pilot_token_meta = {}
+            for sid in sorted(pilot_ids):
+                expected = expected_cache_meta[sid]
+                if not verified_existing(args.cache_dir, sid, expected=expected):
+                    raise RuntimeError(
+                        f"{sid}: full encode requires the current pilot token cache"
+                    )
+                token_path = stage7_token_path(args.cache_dir, sid)
+                pilot_token_meta[sid] = json.loads(
+                    token_path.with_name("meta.json").read_text()
+                )
+            validate_pilot_parity_summary(
+                args.pilot_parity_summary,
+                pilot_ids=pilot_ids,
+                expected_input_sha256=parity_inputs,
+                token_meta_by_id=pilot_token_meta,
+            )
         if args.pilot_only:
             work_selected = [
                 row for row in selected if str(row["id"]) in pilot_ids

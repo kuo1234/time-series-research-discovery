@@ -1,22 +1,20 @@
 # Stage 7 Phase 1 Implementation Report
 
-**Date:** 2026-12-09
+**Date:** 2026-12-10
 **Branch:** `research/stage4-2026-12-06`
-**Protocol:** `stage7/PREREG_S7.md`, frozen at commit `d173aa2`
+**Protocol:** `stage7/PREREG_S7.md`, adopted at commit `b775b86`
 
 ### Current implementation status (2026-12-10)
 
-The focused Sonnet read-only review returned **NOT READY** for encode and
-endpoint parity. The 589-ID scope ambiguity is resolved below; the remaining
-findings are being addressed locally, including canonical shared-slot locks,
-S4-matched x30 reduction/scoring blocks, streaming token decode, parity RAM/GPU/
-disk bounds, checksum-keyed progress, fail-fast parity, and per-forward ledger
-rows. This updated implementation has **not yet** been re-reviewed.
+The focused Sonnet read-only review returned **FIX_BEFORE_ENCODE**. Its E1/E2,
+M1, and M3 findings are fixed below, along with the S4 point-readout mismatch
+found by the requested CUDA comparison. The fresh implementation is ready for
+Sonnet re-review; it is **not yet authorized to encode or run endpoint parity**.
 
-Current local checks pass: `py_compile`, `git diff --check`, and **32 synthetic
-tests passed; 5 were skipped (37 total)**. The CUDA/PyTorch-dependent checks
-were skipped because local PyTorch is unavailable; CUDA parity must still be
-verified on `kuo`. The earlier `kuo` run covered a much older implementation.
+Local checks: **41 tests, 36 passed and 5 CUDA/PyTorch tests skipped** because
+local PyTorch is unavailable; `py_compile`, JSON/shell syntax checks, and
+`git diff --check` pass. On `kuo`, the complete 41-test suite passed with CUDA
+and the S4 reference path enabled (execution record below).
 
 The Owner resolved the parity scope as **589 lineage-eligible IDs**. S7-A1
 item 1 re-encodes only the Stage 7 data pool after lineage exclusions; item 2
@@ -75,6 +73,55 @@ The post-audit implementation now also includes:
 - Expanded realistic-shape tests, including formal CUDA distance parity,
   query-range equivalence, token-cache round-trip, and official metric error
   status propagation.
+
+### Sonnet readiness corrections and `kuo` verification (2026-12-10)
+
+- **E1/E2:** S4 `render_settings.memory_policy` is validated as the string
+  `exact_all_refs` or `uniform_<n>_refs`, derived from the view/reference
+  contract. The separate `gpu_runtime_policy` dict is checked in its actual
+  location. Encode and parity share this validator. Parity now constructs the
+  eligible `expected_ids` before validating that the official PCW_x30 reference
+  table covers all 600 source IDs.
+- **Fixtures/tests:** `fixtures/s4_dev_core_meta_shapes.json` records the
+  structures of two real `dev_core_parity_v1` S4_BENCH artifacts read on `kuo`:
+  one `exact_all_refs` UCR artifact and one `uniform_1500_refs` TSB-AD-U
+  artifact. Tests preserve their string/dict field shapes and runtime/scoring
+  metadata; the S4 metadata and 600-ID reference-table preflight helpers are
+  directly exercised, without mocking `_check_locked` to bypass them.
+- **M1:** parity checkpoint chunks are the largest configured chunk that is a
+  multiple of that ID's S4 `query_batch`; the inner scoring chunk uses the same
+  alignment. Checkpoints from the old boundary are rejected by their changed
+  fingerprint. CUDA tests compare a nonzero resumed query range to S4.
+- **M3:** full encode and full parity require a five-ID pilot parity summary
+  with the current complete input fingerprint, exact pilot IDs, and matching
+  current pilot token hashes. Both CLIs reject a missing/wrong/nonexistent
+  central ledger; it must resolve to the existing
+  `~/core2612/S4_LEDGER/stage4_ledger.jsonl`, so a typo cannot create a private
+  slot root.
+- **S4 readout correction:** the CUDA comparison exposed that S7 had selected
+  the top 25% of the 15-row patch grid (4 rows), rather than using S4's
+  `view_reduce` on the 240-row interpolated map (60 rows). S7 now calls the
+  S4 reducer directly and preserves S4's aligned point-score dtype.
+- Added `launch_s7_background.sh`, which launches an explicit command under
+  `nohup setsid` and records its PID.
+
+**Remote execution record:** the current S7_P1 sources and S4 harness files
+were staged in an isolated tree on SSH host alias `kuo` (system hostname
+`spark-3994`), under
+`/home/p76141495/core2612/S7_P1_READINESS_20261210.t5r60v/`. Command:
+`/home/p76141495/vlm4ts_phase_r/venv/bin/python3 -m unittest -v
+test_s7_p1_synthetic.py`, run from its `.../stage7/agents/S7_P1/` directory.
+The runtime preflight recorded 111 GiB available RAM, one other GPU process
+(cap 6), no vLLM, and the authorized 0.08 memory fraction. The test process
+held canonical shared GPU slot 1; `setUpClass` set CUDA memory fraction to 0.08.
+Result: **Ran 41 tests in 270.968s — OK**. Both CUDA tests ran, including
+S7-vs-S4 B0 patch-grid/point-readout equivalence with `query_batch=48`,
+nonzero resume start, and a non-multiple final query block. Full log:
+`/home/p76141495/core2612/S7_P1_READINESS_20261210.t5r60v/kuo_full_test.log`.
+No cohort encoding, Stage 7 cohort-cache entry, real-data parity, or cohort
+candidate selection/evaluation was run. The temporary shared slot was released.
+The SSH alias `kuo` reported system hostname `spark-3994`; these tests did not
+invoke the S7 CLI host guard. Confirm that guard's host mapping before any pilot.
 
 On `kuo`, the earlier 22-test implementation passed `py_compile` and all
 **22/22** synthetic tests, including CUDA checks. That result predates the

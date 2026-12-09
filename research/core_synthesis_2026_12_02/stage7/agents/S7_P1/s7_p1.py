@@ -848,7 +848,11 @@ def score_patch_grid_variants(
     # normalizing/transferring the reference bank less often than once per
     # four-query CUDA minibatch. patch_distance_matrix still computes in
     # ``query_batch`` minibatches internally.
-    distance_chunk = max(query_batch, min(64, query_stop - query_start))
+    bounded_queries = min(64, query_stop - query_start)
+    distance_chunk = max(
+        query_batch,
+        (bounded_queries // query_batch) * query_batch,
+    )
     for q0 in range(query_start, query_stop, distance_chunk):
         query_ids = np.arange(
             q0, min(query_stop, q0 + distance_chunk), dtype=np.int64
@@ -980,7 +984,6 @@ def patch_grids_to_official_points(
     side = int(round(math.sqrt(grids.shape[1])))
     if side * side != grids.shape[1] or len(grids) != len(starts):
         raise ValueError("patch grids must be square and match the view starts")
-    top_rows = max(1, int(math.ceil(side * 0.25)))
     vectors = np.empty((len(grids), W), dtype=np.float32)
     with torch.no_grad():
         for start in range(0, len(grids), interpolation_batch):
@@ -991,15 +994,13 @@ def patch_grids_to_official_points(
             image = F.interpolate(
                 grid.unsqueeze(1), size=(W, W), mode="bilinear"
             ).squeeze(1)
-            view_scores = torch.topk(
-                image, top_rows, dim=-2
-            ).values.mean(dim=-2)
+            view_scores = s4_vit4ts.view_reduce(image, torch, F)
             vectors[start:stop] = view_scores.cpu().numpy()
     stitched = s4_vit4ts.stitch_vectors(vectors, starts, int(length))
     aligned = s4_vit4ts.align_upstream(None, stitched, int(length), len(starts))
     if len(aligned) != int(length) or not np.isfinite(aligned).all():
         raise RuntimeError("official S4 scoring contract returned invalid point scores")
-    return np.asarray(aligned, dtype=np.float32)
+    return np.asarray(aligned)
 
 
 def score_visual_component(

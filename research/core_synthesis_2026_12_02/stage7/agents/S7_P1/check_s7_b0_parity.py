@@ -39,6 +39,40 @@ PARITY_RAM_RESERVE_BYTES = 1 << 30
 PARITY_INTERPOLATION_BATCH = 128
 
 
+def parity_query_chunk_size(query_batch: int) -> int:
+    """Choose bounded checkpoint chunks whose starts match S4 query groups."""
+    query_batch = int(query_batch)
+    if query_batch < 1:
+        raise ValueError("query_batch must be positive")
+    return max(
+        query_batch,
+        (PARITY_QUERY_CHUNK // query_batch) * query_batch,
+    )
+
+
+def validate_official_reference_table(
+    records: list[dict],
+    excluded: list[str],
+    official: pd.DataFrame,
+) -> tuple[set[str], dict[str, object]]:
+    """Validate the complete 600-ID S4 table against the 589-ID cohort."""
+    expected_ids = {str(row["id"]) for row in records}
+    excluded_ids = {str(sid) for sid in excluded}
+    expected_all_ids = expected_ids | excluded_ids
+    official = official[official["method"].eq("PCW_x30")].copy()
+    official_by_id = official.set_index("id")["VUS-PR"].to_dict()
+    if (
+        len(expected_ids) != 589
+        or len(excluded_ids) != 11
+        or len(expected_all_ids) != 600
+        or len(official_by_id) != len(official)
+        or official["id"].astype(str).duplicated().any()
+        or set(map(str, official_by_id)) != expected_all_ids
+    ):
+        raise ValueError("S4_BENCH PCW_x30 table must cover the full 600-ID cohort")
+    return expected_ids, {str(sid): value for sid, value in official_by_id.items()}
+
+
 class ResourceGateDeferred(RuntimeError):
     """A transient runtime, host-resource, or disk preflight blocked this slot."""
 
@@ -179,6 +213,7 @@ def _check_locked(
     max_runtime_seconds: int,
     tolerance: float = 1e-6,
     pilot_only: bool = False,
+    pilot_parity_summary: Path | None = None,
     lock_dir: Path,
     run_id: str,
     slot_started: float,
@@ -212,36 +247,21 @@ def _check_locked(
     official = pd.read_csv(
         official_table, usecols=["id", "method", "VUS-PR"], dtype={"id": str}
     )
-    official = official[official["method"].eq("PCW_x30")].copy()
-    official_by_id = official.set_index("id")["VUS-PR"].to_dict()
     manifest_frame = pd.read_csv(manifest, dtype={"id": str})
     metric_manifest = manifest_frame.set_index("id")
-    expected_all_ids = expected_ids | {str(sid) for sid in excluded}
-    if (
-        len(expected_all_ids) != 600
-        or len(official_by_id) != len(official)
-        or official["id"].astype(str).duplicated().any()
-        or set(official_by_id) != expected_all_ids
-    ):
-        raise ValueError("S4_BENCH PCW_x30 table must cover the full 600-ID cohort")
-    expected_ids = {str(row["id"]) for row in records}
+    expected_ids, official_by_id = validate_official_reference_table(
+        records, excluded, official
+    )
     if not expected_ids.issubset(official_by_id):
         raise ValueError("S4_BENCH PCW_x30 table misses eligible parity IDs")
-    input_sha256 = {
-        "dev_manifest": sha256_file(manifest),
-        "groups_manifest": sha256_file(groups),
-        "lineage_exclusion": sha256_file(lineage),
-        "official_per_series": sha256_file(official_table),
-        "s4_metrics": sha256_file(metrics_dir / "s4_metrics.py"),
-        "s4_vit4ts": sha256_file(harness_dir / "s4_vit4ts.py"),
-        "s4_nuisance": sha256_file(harness_dir / "s4_nuisance.py"),
-        "s7_p1": sha256_file(Path(s7.__file__).resolve()),
-        "s7_parity_checker": sha256_file(Path(__file__).resolve()),
-        "s7_encoder": sha256_file(Path(s7_encoder.__file__).resolve()),
-        "token_cache_format": sha256_file(
-            Path(s7.__file__).with_name("token_cache_format.py")
-        ),
-    }
+    input_sha256 = s7_encoder.parity_input_sha256(
+        manifest=manifest,
+        groups=groups,
+        lineage=lineage,
+        official_table=official_table,
+        harness_dir=harness_dir,
+        metrics_dir=metrics_dir,
+    )
     current_s4_code_sha = input_sha256["s4_vit4ts"]
     provenance = set()
     current_token_meta = {}
@@ -267,34 +287,14 @@ def _check_locked(
         (
             image_sha, _artifact, code_sha, commit, weight_sha, s4_meta,
         ) = official_image_hash(s4_vit_dir, sid)
-        scoring_blocks = s4_meta.get("scoring_blocks")
-        render = s4_meta.get("render_settings", {})
-        policy = s4_meta.get("gpu_runtime_policy")
-        if (
-            s4_meta.get("scoring_matmul") != "ieee_fp32"
-            or s4_meta.get("arm_profile") != "dev_core"
-            or s4_meta.get("package_versions") != runtime_package_versions
-            or s4_meta.get("code_dependencies_sha256")
-            != runtime_code_dependencies
-            or not isinstance(scoring_blocks, dict)
-            or int(scoring_blocks.get("image_batch_size", -1)) != 32
-            or int(scoring_blocks.get("query_batch", 0)) < 1
-            or int(scoring_blocks.get("reference_batch", 0)) < 1
-            or render.get("image_sha256") != image_sha
-            or not isinstance(policy, dict)
-            or render.get("memory_policy") != policy
-            or policy.get("name") != "owner_updated_vllm_released"
-            or bool(policy.get("vllm_present"))
-            or float(policy.get("memory_fraction", -1.0)) != 0.08
-            or int(policy.get("min_available_gib", -1)) != 20
-            or int(policy.get("max_total_gpu_processes", -1)) != 6
-            or float(s4_meta.get("memory_fraction", -1.0)) != 0.08
-            or render.get("view_starts")
-            != list(range(0, lengths_by_id[sid] - 240 + 1, 60))
-            or render.get("reference_ids")
-            != s7.reference_ids(len(render.get("view_starts", []))).tolist()
-        ):
-            raise ValueError(f"{sid}: invalid S4_BENCH runtime/scoring metadata")
+        scoring_blocks = s7_encoder.validate_s4_artifact_metadata(
+            {"id": sid, "series_length": lengths_by_id[sid]},
+            s4_meta,
+            image_sha=image_sha,
+            expected_package_versions=runtime_package_versions,
+            expected_code_dependencies=runtime_code_dependencies,
+        )
+        render = s4_meta["render_settings"]
         s4_provenance.add((code_sha, commit, weight_sha))
         s4_artifact_meta_by_id[sid] = s4_meta
         if sid not in token_validation_ids:
@@ -361,6 +361,21 @@ def _check_locked(
             json.dumps(token_package_versions, sort_keys=True),
         ))
         current_token_meta[sid] = meta
+
+    if not pilot_only:
+        if pilot_parity_summary is None:
+            raise ValueError(
+                "full parity mode requires --pilot-parity-summary"
+            )
+        s7_encoder.validate_pilot_parity_summary(
+            pilot_parity_summary,
+            pilot_ids=pilot_ids,
+            expected_input_sha256=input_sha256,
+            token_meta_by_id={
+                sid: current_token_meta[sid] for sid in pilot_ids
+            },
+            tolerance=tolerance,
+        )
     if len(s4_provenance) != 1:
         raise ValueError("S4_BENCH scoring/encoder provenance differs by ID")
     if len(provenance) != 1:
@@ -588,6 +603,7 @@ def _check_locked(
             scoring_blocks = artifact_meta["scoring_blocks"]
             query_batch = int(scoring_blocks["query_batch"])
             ref_batch = int(scoring_blocks["reference_batch"])
+            query_chunk_size = parity_query_chunk_size(query_batch)
             pcw_meta_expected = {
                 "id": sid,
                 "token_sha256": token_meta["token_sha256"],
@@ -661,7 +677,7 @@ def _check_locked(
                 "reference_ids_sha256": hashlib.sha256(
                     np.ascontiguousarray(refs).view(np.uint8)
                 ).hexdigest(),
-                "query_chunk_size": PARITY_QUERY_CHUNK,
+                "query_chunk_size": query_chunk_size,
                 "x_fraction": 0.30,
                 "overlap_gap": 240,
             }
@@ -682,8 +698,8 @@ def _check_locked(
                         raise ValueError("patch-grid checkpoint shape mismatch")
                     chunks = grid_meta.get("completed_chunk_sha256")
                     expected_chunks = [
-                        (start, min(start + PARITY_QUERY_CHUNK, next_query))
-                        for start in range(0, next_query, PARITY_QUERY_CHUNK)
+                        (start, min(start + query_chunk_size, next_query))
+                        for start in range(0, next_query, query_chunk_size)
                     ]
                     if not isinstance(chunks, list) or len(chunks) != len(
                         expected_chunks
@@ -738,7 +754,7 @@ def _check_locked(
                     os.replace(grid_tmp, grid_meta_path)
                     break
                 stop_query = min(
-                    next_query + PARITY_QUERY_CHUNK, len(starts)
+                    next_query + query_chunk_size, len(starts)
                 )
                 batch_grid = s7.score_patch_grid(
                     pcw_tokens,
@@ -1065,6 +1081,7 @@ def check(
     max_runtime_seconds: int,
     tolerance: float = 1e-6,
     pilot_only: bool = False,
+    pilot_parity_summary: Path | None = None,
 ) -> dict:
     """Hold the canonical slot for all preflight, scoring, and finalization."""
     if pilot_only and slot != 0:
@@ -1077,6 +1094,9 @@ def check(
         raise ValueError("max_runtime_seconds must be in [60,3540]")
     if not 0.0 < tolerance <= 1e-6:
         raise ValueError("parity tolerance must be in (0, 1e-6]")
+    central_ledger = s7_encoder.validate_central_ledger(central_ledger)
+    if not pilot_only and pilot_parity_summary is None:
+        raise ValueError("full parity mode requires --pilot-parity-summary")
     run_id = f"{int(time.time())}-slot{slot}-{os.getpid()}"
     lock_dir = acquire_shared_gpu_slot(
         central_ledger,
@@ -1120,6 +1140,7 @@ def check(
             max_runtime_seconds=max_runtime_seconds,
             tolerance=tolerance,
             pilot_only=pilot_only,
+            pilot_parity_summary=pilot_parity_summary,
             lock_dir=lock_dir,
             run_id=run_id,
             slot_started=slot_started,
@@ -1163,6 +1184,7 @@ def main() -> int:
     parser.add_argument("--progress-jsonl", type=Path, required=True)
     parser.add_argument("--ledger", type=Path, required=True)
     parser.add_argument("--central-ledger", type=Path, required=True)
+    parser.add_argument("--pilot-parity-summary", type=Path)
     parser.add_argument("--slot", type=int, choices=range(6), required=True)
     parser.add_argument("--max-runtime-seconds", type=int, default=3300)
     parser.add_argument(
@@ -1171,6 +1193,20 @@ def main() -> int:
         help="run only the preregistered deterministic five-ID parity pilot",
     )
     args = parser.parse_args()
+    try:
+        s7_encoder.assert_kuo_host()
+        args.central_ledger = s7_encoder.validate_central_ledger(
+            args.central_ledger
+        )
+    except (RuntimeError, FileNotFoundError, ValueError) as exc:
+        print(json.dumps({
+            "status": "failed_preflight",
+            "host": s7_encoder.socket.gethostname(),
+            "error": repr(exc),
+        }, sort_keys=True))
+        return 1
+    if not args.pilot_only and args.pilot_parity_summary is None:
+        parser.error("full mode requires --pilot-parity-summary")
     for name in (
         "manifest", "groups", "lineage", "data_dir", "s4_vit_dir",
         "official_table", "harness_dir", "metrics_dir",
@@ -1178,18 +1214,11 @@ def main() -> int:
         setattr(args, name, getattr(args, name).expanduser().resolve(strict=True))
     for name in (
         "s7_cache_dir", "scratch_dir", "out_json", "out_csv",
-        "progress_jsonl", "ledger", "central_ledger",
+        "progress_jsonl", "ledger",
     ):
         setattr(args, name, getattr(args, name).expanduser().resolve())
-    try:
-        s7_encoder.assert_kuo_host()
-    except RuntimeError as exc:
-        print(json.dumps({
-            "status": "paused",
-            "host": s7_encoder.socket.gethostname(),
-            "error": repr(exc),
-        }, sort_keys=True))
-        return 2
+    if args.pilot_parity_summary is not None:
+        args.pilot_parity_summary = args.pilot_parity_summary.expanduser()
     args.scratch_dir.mkdir(parents=True, exist_ok=True)
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
     try:
@@ -1210,6 +1239,7 @@ def main() -> int:
             slot=args.slot,
             max_runtime_seconds=args.max_runtime_seconds,
             pilot_only=args.pilot_only,
+            pilot_parity_summary=args.pilot_parity_summary,
         )
     except Exception as exc:
         failure_status = (
@@ -1223,21 +1253,14 @@ def main() -> int:
             "error": repr(exc),
             "host": s7_encoder.socket.gethostname(),
             "slot": args.slot,
-            "input_sha256": {
-                "dev_manifest": sha256_file(args.manifest),
-                "groups_manifest": sha256_file(args.groups),
-                "lineage_exclusion": sha256_file(args.lineage),
-                "official_per_series": sha256_file(args.official_table),
-                "s4_metrics": sha256_file(args.metrics_dir / "s4_metrics.py"),
-                "s4_vit4ts": sha256_file(args.harness_dir / "s4_vit4ts.py"),
-                "s4_nuisance": sha256_file(args.harness_dir / "s4_nuisance.py"),
-                "s7_p1": sha256_file(Path(s7.__file__).resolve()),
-                "s7_parity_checker": sha256_file(Path(__file__).resolve()),
-                "s7_encoder": sha256_file(Path(s7_encoder.__file__).resolve()),
-                "token_cache_format": sha256_file(
-                    Path(s7.__file__).with_name("token_cache_format.py")
-                ),
-            },
+            "input_sha256": s7_encoder.parity_input_sha256(
+                manifest=args.manifest,
+                groups=args.groups,
+                lineage=args.lineage,
+                official_table=args.official_table,
+                harness_dir=args.harness_dir,
+                metrics_dir=args.metrics_dir,
+            ),
             "recorded_utc": utc_now(),
         }
         args.out_json.write_text(

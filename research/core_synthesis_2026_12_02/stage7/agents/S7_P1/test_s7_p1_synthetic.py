@@ -7,10 +7,12 @@ import tempfile
 import importlib.util
 import sys
 import json
+import copy
 from pathlib import Path
 from unittest import mock
 
 import numpy as np
+import pandas as pd
 
 import s7_p1 as s7
 import run_s7_phase1 as s7_runner
@@ -23,6 +25,23 @@ from token_cache_format import (
 
 
 class S7SyntheticTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if importlib.util.find_spec("torch") is not None:
+            import torch
+
+            if torch.cuda.is_available():
+                torch.cuda.set_per_process_memory_fraction(0.08)
+
+    @staticmethod
+    def s4_dev_core_meta_shapes():
+        fixture = (
+            Path(__file__).resolve().parent
+            / "fixtures"
+            / "s4_dev_core_meta_shapes.json"
+        )
+        return json.loads(fixture.read_text())["samples"]
+
     def test_stage7_token_cache_lossless_real_shape(self):
         rng = np.random.default_rng(227)
         tokens = rng.normal(size=(6, 225, 896)).astype(np.float32)
@@ -187,69 +206,75 @@ class S7SyntheticTests(unittest.TestCase):
     def test_encoder_provenance_gate_requires_uniform_s4_artifacts(self):
         with tempfile.TemporaryDirectory() as work:
             vit_dir = Path(work)
-            rows = [
-                {"id": "artifact-a", "series_length": 300},
-                {"id": "artifact-b", "series_length": 360},
-            ]
+            samples = self.s4_dev_core_meta_shapes()
+            rows = []
             versions = s7_encoder.package_versions()
-            dependencies = {"s4_nuisance.py": "c" * 64}
-            policy = {
-                "name": "owner_updated_vllm_released",
-                "min_available_gib": 20,
-                "max_total_gpu_processes": 6,
-                "memory_fraction": 0.08,
-                "vllm_present": False,
-            }
-            for index, row in enumerate(rows):
+            dependencies = samples[0]["code_dependencies_sha256"]
+            for index, sample in enumerate(samples):
+                sid = f"artifact-{index}"
+                series_length = 300 if index == 0 else 240 + 60 * 1500
+                row = {
+                    "id": sid,
+                    "dataset": "TSB-AD-U",
+                    "series_length": series_length,
+                }
+                rows.append(row)
                 path = s7_encoder.artifact_meta_path(vit_dir, row["id"])
                 path.parent.mkdir(parents=True)
-                meta = {
-                    "id": row["id"],
-                    "render_settings": {
-                        "image_sha256": f"{index + 1:x}" * 64,
-                        "window": 240,
-                        "stride": 60,
-                        "marker_size": 0.1,
-                        "view_starts": list(
-                            range(0, row["series_length"] - 240 + 1, 60)
-                        ),
-                        "reference_ids": list(range(
-                            len(range(
-                                0, row["series_length"] - 240 + 1, 60
-                            ))
-                        )),
-                        "memory_policy": policy,
-                    },
-                    "code_sha256": "a" * 64,
-                    "upstream_commit": "0be0fc5abcdef",
-                    "weights_sha256": "b" * 64,
-                    "package_versions": versions,
-                    "code_dependencies_sha256": dependencies,
-                    "scoring_blocks": {
-                        "image_batch_size": 32,
-                        "query_batch": 48,
-                        "reference_batch": 512,
-                    },
-                    "arm_profile": "dev_core",
-                    "scoring_matmul": "ieee_fp32",
-                    "gpu_runtime_policy": policy,
-                    "memory_fraction": 0.08,
-                }
+                meta = copy.deepcopy(sample)
+                meta["id"] = sid
+                meta["package_versions"] = versions
+                render = meta["render_settings"]
+                n_views = max(0, (series_length - 240) // 60 + 1)
+                refs = (
+                    np.arange(n_views, dtype=np.int64)
+                    if n_views <= 1500
+                    else np.unique(
+                        np.linspace(0, n_views - 1, 1500, dtype=np.int64)
+                    )
+                )
+                render.update({
+                    "n_views": n_views,
+                    "view_starts": list(range(0, series_length - 240 + 1, 60)),
+                    "reference_ids": refs.tolist(),
+                })
                 np.savez(path, meta_json=np.asarray(json.dumps(meta)))
             result = s7_encoder.validate_s4_artifact_cohort(
                 rows,
                 vit_dir,
                 expected_commit="0be0fc5",
-                expected_weight_sha256="b" * 64,
+                expected_weight_sha256=samples[0]["weights_sha256"],
                 expected_package_versions=versions,
                 expected_code_dependencies=dependencies,
             )
             self.assertEqual(result["n_verified_image_hashes"], 2)
-            self.assertEqual(result["s4_vit4ts_sha256"], "a" * 64)
             self.assertEqual(
-                result["scoring_blocks_by_id"]["artifact-a"]["reference_batch"],
+                result["s4_vit4ts_sha256"], samples[0]["code_sha256"]
+            )
+            self.assertEqual(
+                result["scoring_blocks_by_id"]["artifact-0"]["reference_batch"],
                 512,
             )
+            self.assertEqual(
+                result["scoring_blocks_by_id"]["artifact-1"]["query_batch"],
+                48,
+            )
+            bad_meta_path = s7_encoder.artifact_meta_path(vit_dir, "artifact-0")
+            with np.load(bad_meta_path, allow_pickle=False) as archive:
+                bad_meta = json.loads(str(archive["meta_json"].item()))
+            bad_meta["render_settings"]["memory_policy"] = (
+                bad_meta["gpu_runtime_policy"]
+            )
+            np.savez(bad_meta_path, meta_json=np.asarray(json.dumps(bad_meta)))
+            with self.assertRaisesRegex(RuntimeError, "metadata mismatch"):
+                s7_encoder.validate_s4_artifact_cohort(
+                    rows[:1],
+                    vit_dir,
+                    expected_commit="0be0fc5",
+                    expected_weight_sha256=samples[0]["weights_sha256"],
+                    expected_package_versions=versions,
+                    expected_code_dependencies=dependencies,
+                )
 
     def test_saved_s4_fp16_token_diagnostic_is_fail_closed(self):
         s7_encoder.require_saved_s4_token12_equivalence({
@@ -332,21 +357,139 @@ class S7SyntheticTests(unittest.TestCase):
             s7_encoder.release_shared_gpu_slot(lock, run_id="test-run")
             self.assertFalse(lock.exists())
 
-    def test_parity_holds_slot_during_preamble_and_releases_on_error(self):
+    def test_central_ledger_must_be_existing_canonical_path(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            canonical = root / "S4_LEDGER" / "stage4_ledger.jsonl"
+            canonical.parent.mkdir()
+            canonical.write_text("")
+            private = root / "private" / "stage4_ledger.jsonl"
+            private.parent.mkdir()
+            private.write_text("")
+            with mock.patch.object(
+                s7_encoder,
+                "canonical_central_ledger_path",
+                return_value=canonical,
+            ):
+                self.assertEqual(
+                    s7_encoder.validate_central_ledger(canonical),
+                    canonical.resolve(),
+                )
+                with self.assertRaisesRegex(ValueError, "canonical shared ledger"):
+                    s7_encoder.validate_central_ledger(private)
+                with self.assertRaises(FileNotFoundError):
+                    s7_encoder.validate_central_ledger(private.parent / "missing")
+
+    def test_full_mode_requires_current_five_id_pilot_parity(self):
+        pilot_ids = {f"pilot-{index}" for index in range(5)}
+        fingerprint = {"manifest": "a" * 64, "encoder": "b" * 64}
+        token_meta = {
+            sid: {
+                "token_sha256": f"{index + 1:x}" * 64,
+                "image_sha256": f"{index + 6:x}" * 64,
+            }
+            for index, sid in enumerate(sorted(pilot_ids))
+        }
+        rows = [
+            {
+                "record_type": "per_series",
+                "id": sid,
+                "status": "ok",
+                "official_S4_BENCH_PCW_x30_VUS-PR": 0.5,
+                "recomputed_S7_B0_VUS-PR": 0.5,
+                "absolute_difference": 0.0,
+                "both_undefined": False,
+                "metric_status": "ok",
+                "token_sha256": token_meta[sid]["token_sha256"],
+                "image_sha256": token_meta[sid]["image_sha256"],
+                "input_sha256": fingerprint,
+            }
+            for sid in sorted(pilot_ids)
+        ]
+        summary = {
+            "status": "pilot",
+            "pilot_only": True,
+            "n_compared_ids": 5,
+            "n_pending_ids": 0,
+            "failed_ids": [],
+            "pilot_ids": sorted(pilot_ids),
+            "input_sha256": fingerprint,
+            "per_series_B0_only": rows,
+        }
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / "pilot.json"
+            path.write_text(json.dumps(summary))
+            self.assertEqual(
+                s7_encoder.validate_pilot_parity_summary(
+                    path,
+                    pilot_ids=pilot_ids,
+                    expected_input_sha256=fingerprint,
+                    token_meta_by_id=token_meta,
+                )["status"],
+                "pilot",
+            )
+            stale = dict(summary, input_sha256={"manifest": "stale"})
+            path.write_text(json.dumps(stale))
+            with self.assertRaisesRegex(RuntimeError, "current inputs"):
+                s7_encoder.validate_pilot_parity_summary(
+                    path,
+                    pilot_ids=pilot_ids,
+                    expected_input_sha256=fingerprint,
+                    token_meta_by_id=token_meta,
+                )
+
+    def test_parity_official_table_preflight_covers_all_600_ids(self):
+        import check_s7_b0_parity as parity
+
+        records = [{"id": f"eligible-{index:03d}"} for index in range(589)]
+        excluded = [f"excluded-{index:03d}" for index in range(11)]
+        all_ids = [row["id"] for row in records] + excluded
+        official = pd.DataFrame({
+            "id": all_ids + all_ids,
+            "method": ["PCW_x30"] * len(all_ids) + ["RAW_x30"] * len(all_ids),
+            "VUS-PR": [0.5] * (2 * len(all_ids)),
+        })
+        expected_ids, official_by_id = parity.validate_official_reference_table(
+            records, excluded, official
+        )
+        self.assertEqual(len(expected_ids), 589)
+        self.assertEqual(set(official_by_id), set(all_ids))
+        with self.assertRaisesRegex(ValueError, "full 600-ID"):
+            parity.validate_official_reference_table(
+                records, excluded, official.iloc[1:]
+            )
+
+    def test_parity_query_chunks_align_to_s4_query_batches(self):
+        import check_s7_b0_parity as parity
+
+        for query_batch, expected in ((48, 240), (64, 256), (300, 300)):
+            chunk = parity.parity_query_chunk_size(query_batch)
+            self.assertEqual(chunk, expected)
+            self.assertEqual(chunk % query_batch, 0)
+        with self.assertRaisesRegex(ValueError, "positive"):
+            parity.parity_query_chunk_size(0)
+
+    def test_parity_full_mode_refuses_to_start_without_pilot_summary(self):
         import check_s7_b0_parity as parity
 
         with tempfile.TemporaryDirectory() as work:
             root = Path(work)
             central = root / "S4_LEDGER" / "stage4_ledger.jsonl"
+            central.parent.mkdir()
+            central.write_text("")
             with (
                 mock.patch.object(
                     s7_encoder, "assert_kuo_host", return_value="kuo"
                 ),
                 mock.patch.object(
-                    parity, "_check_locked", side_effect=ValueError("synthetic")
+                    s7_encoder,
+                    "canonical_central_ledger_path",
+                    return_value=central,
                 ),
             ):
-                with self.assertRaisesRegex(ValueError, "synthetic"):
+                with self.assertRaisesRegex(
+                    ValueError, "requires --pilot-parity-summary"
+                ):
                     parity.check(
                         manifest=root / "manifest.csv",
                         groups=root / "groups.csv",
@@ -811,8 +954,8 @@ class S7SyntheticTests(unittest.TestCase):
             masked = d.masked_fill(~mask[:, None, :], float("inf"))
             order = torch.topk(
                 masked, k=max_selected, dim=-1, largest=False, sorted=True
-            ).values.reshape(q_count * patches, max_selected)
-            valid_count = mask.sum(dim=-1).repeat_interleave(patches)
+            ).values
+            valid_count = mask.sum(dim=-1)
             expected = s4_vit4ts.proportional_rarity_means(
                 order, valid_count, (0.30,), refs
             )["x30"].reshape(q_count, patches)
@@ -837,7 +980,7 @@ class S7SyntheticTests(unittest.TestCase):
         if not torch.cuda.is_available():
             self.skipTest("CUDA is not available")
         rng = np.random.default_rng(8901)
-        n = 32
+        n = 80
         features = rng.normal(size=(n, 225, 896)).astype(np.float32)
         starts = np.arange(n, dtype=np.int64) * 60
         refs = np.arange(n, dtype=np.int64)
@@ -850,23 +993,34 @@ class S7SyntheticTests(unittest.TestCase):
                 {},
                 starts,
                 refs,
-                query_batch=4,
-                ref_batch=8,
+                query_batch=48,
+                ref_batch=64,
                 ks=(3,),
                 xs=(0.30,),
                 scales=("P",),
                 readouts=("PONLY",),
                 device="cuda",
             )["x30"]
-            expected = reference[0]["P"].reshape(n, 225)
-            expected_vectors = reference[1]["P"]
+            expected = reference[0]["P"].reshape(n, 225).cpu().numpy()
+            expected_vectors = reference[1]["PONLY"]
             got = s7.score_patch_grid(
                 features,
                 starts,
                 refs,
                 scheme="B0",
-                query_batch=4,
-                ref_batch=8,
+                query_batch=48,
+                ref_batch=64,
+                device="cuda",
+            )
+            resumed = s7.score_patch_grid(
+                features,
+                starts,
+                refs,
+                scheme="B0",
+                query_start=48,
+                query_stop=n,
+                query_batch=48,
+                ref_batch=64,
                 device="cuda",
             )
             got_points = s7.patch_grids_to_official_points(
@@ -875,11 +1029,12 @@ class S7SyntheticTests(unittest.TestCase):
                 length,
                 harness,
                 device="cuda",
-                interpolation_batch=8,
+                interpolation_batch=128,
             )
         finally:
             torch.backends.cuda.matmul.allow_tf32 = old_tf32
         np.testing.assert_array_equal(got, expected)
+        np.testing.assert_array_equal(resumed, expected[48:])
         stitched = s4_vit4ts.stitch_vectors(expected_vectors, starts, length)
         expected_points = s4_vit4ts.align_upstream(
             None, stitched, length, len(starts)
@@ -1133,11 +1288,11 @@ class S7SyntheticTests(unittest.TestCase):
             size=(240, 240),
             mode="bilinear",
         ).squeeze(1)
-        expected_views = torch.topk(image, 4, dim=-2).values.mean(dim=-2).numpy()
+        expected_views = s4_vit4ts.view_reduce(image, torch, F).numpy()
         stitched = s4_vit4ts.stitch_vectors(expected_views, starts, length)
         expected = s4_vit4ts.align_upstream(
             None, stitched, length, len(starts)
-        ).astype(np.float32)
+        )
         np.testing.assert_array_equal(actual, expected)
 
     @unittest.skipUnless(
