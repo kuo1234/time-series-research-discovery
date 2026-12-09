@@ -3,13 +3,464 @@
 from __future__ import annotations
 
 import unittest
+import tempfile
+import importlib.util
+import sys
+import json
+from pathlib import Path
+from unittest import mock
 
 import numpy as np
 
 import s7_p1 as s7
+import run_s7_phase1 as s7_runner
+import encode_s7_tokens as s7_encoder
+from token_cache_format import (
+    read_token_cache,
+    read_token_cache_memmap,
+    write_token_cache,
+)
 
 
 class S7SyntheticTests(unittest.TestCase):
+    def test_stage7_token_cache_lossless_real_shape(self):
+        rng = np.random.default_rng(227)
+        tokens = rng.normal(size=(6, 225, 896)).astype(np.float32)
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / "token12.s7tok"
+            written_sha = write_token_cache(path, tokens)
+            loaded = read_token_cache(path)
+            decoded, decoded_sha = read_token_cache_memmap(
+                path, Path(work) / "decoded.npy"
+            )
+            decoded_copy = np.array(decoded)
+            file_bytes = path.stat().st_size
+        self.assertEqual(loaded.shape, tokens.shape)
+        self.assertEqual(loaded.dtype, np.float32)
+        np.testing.assert_array_equal(loaded, tokens)
+        np.testing.assert_array_equal(decoded_copy, tokens)
+        expected_sha = __import__("hashlib").sha256(
+            np.ascontiguousarray(tokens).view(np.uint8)
+        ).hexdigest()
+        self.assertEqual(written_sha, expected_sha)
+        self.assertEqual(decoded_sha, expected_sha)
+        self.assertLessEqual(
+            file_bytes,
+            s7_encoder.token_cache_upper_bound(len(tokens)),
+        )
+
+    def test_stage7_token_loader_checks_provenance_hash_and_starts(self):
+        sid = "stage7-cache-loader"
+        tokens = np.arange(4 * 225 * 896, dtype=np.float32).reshape(
+            4, 225, 896
+        )
+        with tempfile.TemporaryDirectory() as work:
+            path = s7.stage7_token_path(Path(work), sid)
+            path.parent.mkdir(parents=True)
+            token_sha = write_token_cache(path, tokens)
+            meta = {
+                "id": sid,
+                "token_source": "S4_BENCH.s4_vit4ts.encode_image.layer12.P",
+                "token_dtype": "float32",
+                "cache_codec": "byte-shuffle+zlib-level1",
+                "token_shape": list(tokens.shape),
+                "n_views": 4,
+                "view_starts": [0, 60, 120, 180],
+                "token_sha256": token_sha,
+            }
+            path.with_name("meta.json").write_text(json.dumps(meta))
+            loaded, starts, got_meta = s7.load_stage7_token(Path(work), sid)
+            np.testing.assert_array_equal(loaded, tokens)
+            np.testing.assert_array_equal(starts, [0, 60, 120, 180])
+            self.assertEqual(got_meta["id"], sid)
+
+            meta["token_sha256"] = "0" * 64
+            path.with_name("meta.json").write_text(json.dumps(meta))
+            with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+                s7.load_stage7_token(Path(work), sid)
+
+    def test_runner_parity_gate_rejects_stale_tokens_and_metric_errors(self):
+        sid = "parity-gate-synthetic"
+        input_hashes = {"manifest": "a" * 64}
+        with tempfile.TemporaryDirectory() as work:
+            cache = Path(work) / "cache"
+            token_path = s7.stage7_token_path(cache, sid)
+            token_path.parent.mkdir(parents=True)
+            meta_path = token_path.with_name("meta.json")
+            meta_path.write_text(json.dumps({
+                "token_sha256": "b" * 64,
+                "image_sha256": "c" * 64,
+            }))
+            parity_path = Path(work) / "parity.json"
+            row = {
+                "id": sid,
+                "status": "ok",
+                "both_undefined": False,
+                "absolute_difference": 0.0,
+                "metric_status": "ok",
+                "token_sha256": "b" * 64,
+                "image_sha256": "c" * 64,
+                "input_sha256": input_hashes,
+            }
+            result = {
+                "status": "passed",
+                "n_compared_ids": 1,
+                "n_over_tolerance": 0,
+                "n_pending_ids": 0,
+                "tolerance": 1e-6,
+                "max_absolute_difference": 0.0,
+                "input_sha256": input_hashes,
+                "per_series_B0_only": [row],
+            }
+            parity_path.write_text(json.dumps(result))
+            self.assertEqual(
+                s7_runner._check_parity(
+                    parity_path, [{"id": sid}], cache, input_hashes
+                )["status"],
+                "passed",
+            )
+
+            meta_path.write_text(json.dumps({
+                "token_sha256": "d" * 64,
+                "image_sha256": "c" * 64,
+            }))
+            with self.assertRaisesRegex(RuntimeError, "stale"):
+                s7_runner._check_parity(
+                    parity_path, [{"id": sid}], cache, input_hashes
+                )
+            meta_path.write_text(json.dumps({
+                "token_sha256": "b" * 64,
+                "image_sha256": "c" * 64,
+            }))
+            row["both_undefined"] = True
+            row["metric_status"] = "official_error"
+            parity_path.write_text(json.dumps(result))
+            with self.assertRaisesRegex(RuntimeError, "zero-event status"):
+                s7_runner._check_parity(
+                    parity_path, [{"id": sid}], cache, input_hashes
+                )
+
+    def test_encoder_resume_requires_current_s4_provenance(self):
+        sid = "encoder-resume-synthetic"
+        with tempfile.TemporaryDirectory() as work:
+            cache = Path(work) / "cache"
+            token_path = s7.stage7_token_path(cache, sid)
+            token_path.parent.mkdir(parents=True)
+            token_path.write_bytes(b"token")
+            expected = {
+                "image_sha256": "a" * 64,
+                "s4_bench_image_sha256": "a" * 64,
+                "s4_bench_code_sha256": "b" * 64,
+                "s4_vit4ts_sha256": "b" * 64,
+                "upstream_commit": "0be0fc5abcdef",
+                "s4_bench_upstream_commit": "0be0fc5abcdef",
+                "weights_sha256": "c" * 64,
+                "s4_bench_weights_sha256": "c" * 64,
+                "raw_series_sha256": "d" * 64,
+                "encode_batch_size": 32,
+                "token_shape": [1, 225, 896],
+                "token_sha256": "e" * 64,
+                "n_views": 1,
+                "view_starts": [0],
+            }
+            meta = {
+                "id": sid,
+                "token_source": s7_encoder.TOKEN_SOURCE,
+                "token_dtype": "float32",
+                "cache_codec": s7_encoder.CODEC,
+                "token_file_bytes": token_path.stat().st_size,
+                "token_shape": [1, 225, 896],
+                "view_starts": [0],
+                **expected,
+            }
+            token_path.with_name("meta.json").write_text(json.dumps(meta))
+            self.assertTrue(
+                s7_encoder.verified_existing(
+                    cache, sid, expected=expected
+                )
+            )
+            stale = dict(expected, image_sha256="e" * 64)
+            self.assertFalse(
+                s7_encoder.verified_existing(cache, sid, expected=stale)
+            )
+
+    def test_encoder_provenance_gate_requires_uniform_s4_artifacts(self):
+        with tempfile.TemporaryDirectory() as work:
+            vit_dir = Path(work)
+            rows = [
+                {"id": "artifact-a", "series_length": 300},
+                {"id": "artifact-b", "series_length": 360},
+            ]
+            versions = s7_encoder.package_versions()
+            dependencies = {"s4_nuisance.py": "c" * 64}
+            policy = {
+                "name": "owner_updated_vllm_released",
+                "min_available_gib": 20,
+                "max_total_gpu_processes": 6,
+                "memory_fraction": 0.08,
+                "vllm_present": False,
+            }
+            for index, row in enumerate(rows):
+                path = s7_encoder.artifact_meta_path(vit_dir, row["id"])
+                path.parent.mkdir(parents=True)
+                meta = {
+                    "id": row["id"],
+                    "render_settings": {
+                        "image_sha256": f"{index + 1:x}" * 64,
+                        "window": 240,
+                        "stride": 60,
+                        "marker_size": 0.1,
+                        "view_starts": list(
+                            range(0, row["series_length"] - 240 + 1, 60)
+                        ),
+                        "reference_ids": list(range(
+                            len(range(
+                                0, row["series_length"] - 240 + 1, 60
+                            ))
+                        )),
+                        "memory_policy": policy,
+                    },
+                    "code_sha256": "a" * 64,
+                    "upstream_commit": "0be0fc5abcdef",
+                    "weights_sha256": "b" * 64,
+                    "package_versions": versions,
+                    "code_dependencies_sha256": dependencies,
+                    "scoring_blocks": {
+                        "image_batch_size": 32,
+                        "query_batch": 48,
+                        "reference_batch": 512,
+                    },
+                    "arm_profile": "dev_core",
+                    "scoring_matmul": "ieee_fp32",
+                    "gpu_runtime_policy": policy,
+                    "memory_fraction": 0.08,
+                }
+                np.savez(path, meta_json=np.asarray(json.dumps(meta)))
+            result = s7_encoder.validate_s4_artifact_cohort(
+                rows,
+                vit_dir,
+                expected_commit="0be0fc5",
+                expected_weight_sha256="b" * 64,
+                expected_package_versions=versions,
+                expected_code_dependencies=dependencies,
+            )
+            self.assertEqual(result["n_verified_image_hashes"], 2)
+            self.assertEqual(result["s4_vit4ts_sha256"], "a" * 64)
+            self.assertEqual(
+                result["scoring_blocks_by_id"]["artifact-a"]["reference_batch"],
+                512,
+            )
+
+    def test_saved_s4_fp16_token_diagnostic_is_fail_closed(self):
+        s7_encoder.require_saved_s4_token12_equivalence({
+            "status": "compared",
+            "fraction_equal_after_fp16_rounding": 1.0,
+        })
+        with self.assertRaisesRegex(RuntimeError, "do not exactly match"):
+            s7_encoder.require_saved_s4_token12_equivalence({
+                "status": "compared",
+                "fraction_equal_after_fp16_rounding": 0.999,
+            })
+        with self.assertRaisesRegex(RuntimeError, "do not exactly match"):
+            s7_encoder.require_saved_s4_token12_equivalence({
+                "status": "not_available",
+            })
+
+    def test_encoder_partial_progress_requires_current_provenance(self):
+        expected = {
+            "id": "resume-id",
+            "image_sha256": "a" * 64,
+            "batch_size": 32,
+            "token_shape": [9, 225, 896],
+        }
+        progress = {
+            **expected,
+            "next_view": 8,
+            "encode_gpu_seconds": 12.5,
+        }
+        self.assertTrue(
+            s7_encoder.valid_partial_progress(progress, expected, 9)
+        )
+        self.assertFalse(
+            s7_encoder.valid_partial_progress(
+                dict(progress, image_sha256="b" * 64), expected, 9
+            )
+        )
+        self.assertFalse(
+            s7_encoder.valid_partial_progress(
+                dict(progress, next_view=10), expected, 9
+            )
+        )
+
+    def test_canonical_gpu_slot_lock_stale_pid_and_disk_reservation(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work) / "S4_LEDGER"
+            root.mkdir()
+            central = root / "stage4_ledger.jsonl"
+            stale = root / "gpu_slot2.lock"
+            stale.mkdir()
+            (stale / "owner.json").write_text(json.dumps({
+                "agent": "S4_BENCH",
+                "host": s7_encoder.socket.gethostname(),
+                "pid": 2_000_000_000,
+                "run_id": "stale",
+            }))
+            lock = s7_encoder.acquire_shared_gpu_slot(
+                central, 2, agent="S7_TEST", run_id="test-run",
+                max_runtime_seconds=3300,
+            )
+            self.assertEqual(lock, root / "gpu_slot2.lock")
+            scratch = Path(work) / "scratch"
+            cache = Path(work) / "cache"
+            scratch.mkdir()
+            cache.mkdir()
+            gate = s7_encoder.reserve_disk_space(
+                central_ledger=central,
+                lock_dir=lock,
+                run_id="test-run",
+                cache_dir=cache,
+                scratch_dir=scratch,
+                required_cache_bytes=0,
+                scratch_reserve_bytes=4096,
+            )
+            self.assertEqual(gate["this_slot_scratch_reserve_bytes"], 4096)
+            self.assertEqual(
+                json.loads((lock / "owner.json").read_text())
+                ["scratch_reserve_bytes"],
+                4096,
+            )
+            s7_encoder.release_shared_gpu_slot(lock, run_id="test-run")
+            self.assertFalse(lock.exists())
+
+    def test_parity_holds_slot_during_preamble_and_releases_on_error(self):
+        import check_s7_b0_parity as parity
+
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            central = root / "S4_LEDGER" / "stage4_ledger.jsonl"
+            with (
+                mock.patch.object(
+                    s7_encoder, "assert_kuo_host", return_value="kuo"
+                ),
+                mock.patch.object(
+                    parity, "_check_locked", side_effect=ValueError("synthetic")
+                ),
+            ):
+                with self.assertRaisesRegex(ValueError, "synthetic"):
+                    parity.check(
+                        manifest=root / "manifest.csv",
+                        groups=root / "groups.csv",
+                        lineage=root / "lineage.csv",
+                        data_dir=root / "data",
+                        s4_vit_dir=root / "s4-vit",
+                        s7_cache_dir=root / "s7-cache",
+                        official_table=root / "official.csv",
+                        harness_dir=root / "harness",
+                        metrics_dir=root / "metrics",
+                        scratch_dir=root / "scratch",
+                        progress_jsonl=root / "progress.jsonl",
+                        ledger=root / "ledger.jsonl",
+                        central_ledger=central,
+                        slot=3,
+                        max_runtime_seconds=60,
+                    )
+            self.assertFalse(
+                (central.parent / "gpu_slot3.lock").exists()
+            )
+
+    def test_disk_reservations_include_other_live_s7_slots(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work) / "S4_LEDGER"
+            root.mkdir()
+            central = root / "stage4_ledger.jsonl"
+            cache = Path(work) / "cache"
+            scratch = Path(work) / "scratch"
+            cache.mkdir()
+            scratch.mkdir()
+            locks = [
+                s7_encoder.acquire_shared_gpu_slot(
+                    central, slot, agent="S7_TEST", run_id=f"run-{slot}",
+                    max_runtime_seconds=3300,
+                )
+                for slot in (0, 1)
+            ]
+            try:
+                s7_encoder.reserve_disk_space(
+                    central_ledger=central,
+                    lock_dir=locks[0],
+                    run_id="run-0",
+                    cache_dir=cache,
+                    scratch_dir=scratch,
+                    required_cache_bytes=0,
+                    scratch_reserve_bytes=4096,
+                )
+                gate = s7_encoder.reserve_disk_space(
+                    central_ledger=central,
+                    lock_dir=locks[1],
+                    run_id="run-1",
+                    cache_dir=cache,
+                    scratch_dir=scratch,
+                    required_cache_bytes=0,
+                    scratch_reserve_bytes=8192,
+                )
+                self.assertEqual(
+                    gate["other_s7_scratch_reserved_bytes"], 4096
+                )
+            finally:
+                for slot, lock in enumerate(locks):
+                    s7_encoder.release_shared_gpu_slot(
+                        lock, run_id=f"run-{slot}"
+                    )
+
+    def test_deterministic_pilot_includes_long_and_fp16_diagnostic_ids(self):
+        records = [
+            {"id": f"TSB-{i:03}", "dataset": "TSB-AD-U"}
+            for i in range(10)
+        ]
+        records.extend(
+            {"id": f"UCR-{i:03}", "dataset": "UCR-Archive-2021"}
+            for i in range(5)
+        )
+        lengths = {row["id"]: 10_000 for row in records}
+        lengths["TSB-009"] = 90_000
+        lengths["UCR-000"] = 25_000
+        selected = s7_encoder.deterministic_pilot_ids(records, lengths)
+        self.assertEqual(len(selected), 5)
+        self.assertIn("TSB-009", selected)
+        self.assertIn("UCR-000", selected)
+        self.assertIn("TSB-004", selected)
+        self.assertIn("TSB-007", selected)
+        self.assertIn("UCR-001", selected)
+        self.assertEqual(
+            selected,
+            s7_encoder.deterministic_pilot_ids(records, lengths),
+        )
+        self.assertEqual(s7_encoder.assert_kuo_host("kuo.example"), "kuo")
+        with self.assertRaisesRegex(RuntimeError, "only on kuo"):
+            s7_encoder.assert_kuo_host("local-dev")
+
+    def test_saved_s4_token_loader_accepts_4d_and_3d_layouts(self):
+        for layout in ("grid4d", "flat3d"):
+            sid = f"s4-saved-{layout}"
+            tokens = np.arange(3 * 225 * 896, dtype=np.float32).reshape(
+                3, 225, 896
+            )
+            raw = (
+                tokens.reshape(3, 15, 15, 896)
+                if layout == "grid4d" else tokens
+            )
+            with tempfile.TemporaryDirectory() as work:
+                path = s7.saved_token12_path(Path(work), sid)
+                path.parent.mkdir(parents=True)
+                meta = {
+                    "id": sid,
+                    "render_settings": {"view_starts": [0, 60, 120]},
+                }
+                np.savez(path, token12=raw, meta_json=np.asarray(json.dumps(meta)))
+                loaded, starts, _ = s7.load_saved_token12(Path(work), sid)
+            np.testing.assert_array_equal(loaded, tokens)
+            np.testing.assert_array_equal(starts, [0, 60, 120])
+
     def test_gap_boundary_and_r1a_fallback(self):
         starts = np.array([0, 239, 240, 479, 480, 720])
         refs = np.arange(len(starts))
@@ -18,10 +469,12 @@ class S7SyntheticTests(unittest.TestCase):
 
         # Only two R1a-legal references: use the exact supplied B0 scores.
         distances = np.tile(
-            np.arange(2 * len(refs), dtype=np.float32).reshape(1, 2, len(refs)),
+            np.arange(225 * len(refs), dtype=np.float32).reshape(
+                1, 225, len(refs)
+            ),
             (len(starts), 1, 1),
         )
-        baseline = np.array([0.125, 0.25], dtype=np.float32)
+        baseline = np.full(225, 0.125, dtype=np.float32)
         got = s7.score_reference_scheme(
             distances, starts, refs, scheme="R1a", query_index=0,
             baseline_patch_scores=baseline,
@@ -32,15 +485,19 @@ class S7SyntheticTests(unittest.TestCase):
         # Starts at 959 and 960 belong to different half-open 960-point blocks.
         starts = np.array([0, 239, 959, 960, 1199, 1920])
         refs = np.array([0, 1, 2, 3, 4, 5])
-        d = np.array([[9, 1, 7, 6, 2, 3]], dtype=np.float32)
+        d = np.tile(
+            np.array([[9, 1, 7, 6, 2, 3]], dtype=np.float32), (225, 1)
+        )
         blocks, ids = s7.block_min_patch_distances(
             d, starts, 0, refs, block_width=960, overlap_gap=240
         )
         np.testing.assert_array_equal(ids, [0, 1, 2])
         # Block 0 has start=0/239/959 but only start=959 is legal;
         # block 1 min is min(6,2)=2; block 2 is 3.
-        np.testing.assert_array_equal(blocks, [[7, 2, 3]])
-        baseline = np.array([0.4], dtype=np.float32)
+        np.testing.assert_array_equal(
+            blocks, np.tile(np.array([[7, 2, 3]], dtype=np.float32), (225, 1))
+        )
+        baseline = np.full(225, 0.4, dtype=np.float32)
         fallback = s7.apply_fallback(
             s7.x30_patch_reduce(blocks), baseline, eligible_count=2
         )
@@ -54,10 +511,10 @@ class S7SyntheticTests(unittest.TestCase):
         kept = s7.sp_ref_keep_ids(raw_scores, refs, q=0.10)
         np.testing.assert_array_equal(kept, [0, 1, 2, 3])
         # Query at 0 has only refs 1/2 after overlap; <3 must fall back.
-        baseline = np.array([0.7, 0.8], dtype=np.float32)
+        baseline = np.full(225, 0.7, dtype=np.float32)
         np.testing.assert_array_equal(
             s7.sp_ref_query_fallback(
-                np.array([0.01, 0.02], dtype=np.float32), baseline,
+                np.full(225, 0.01, dtype=np.float32), baseline,
                 starts, query_index=0, kept_refs=kept[:3],
             ),
             baseline,
@@ -65,13 +522,13 @@ class S7SyntheticTests(unittest.TestCase):
 
     def test_pool_boundaries_normalize_then_refit_pcw(self):
         rng = np.random.default_rng(7)
-        tokens = rng.normal(size=(6, 225, 4)).astype(np.float32)
+        tokens = rng.normal(size=(6, 225, 896)).astype(np.float32)
         # Make each 3x3 block distinguishable to catch any stride/boundary shift.
-        grid = tokens.reshape(6, 15, 15, 4)
+        grid = tokens.reshape(6, 15, 15, 896)
         grid[:, :3, :3] += 10
         grid[:, :3, 3:6] -= 10
         pooled = s7.pool_tokens_nonoverlap(tokens, 3)
-        self.assertEqual(pooled.shape, (6, 25, 4))
+        self.assertEqual(pooled.shape, (6, 25, 896))
         np.testing.assert_allclose(
             pooled[:, 0], grid[:, :3, :3].mean(axis=(1, 2))
         )
@@ -81,8 +538,8 @@ class S7SyntheticTests(unittest.TestCase):
         normalized = s7.l2_normalize_tokens(pooled)
         expected = s7.fit_pcw(normalized)
         scales = s7.prepare_t7_scales(tokens)
-        self.assertEqual(scales[1].shape, (6, 225, 4))
-        self.assertEqual(scales[3].shape, (6, 25, 4))
+        self.assertEqual(scales[1].shape, (6, 225, 896))
+        self.assertEqual(scales[3].shape, (6, 25, 896))
         np.testing.assert_allclose(scales[3], expected, atol=1e-6)
         # Re-estimating PCW after pooling is not equivalent to pooling PCW tokens.
         wrong_order = s7.pool_tokens_nonoverlap(s7.fit_pcw(tokens), 3)
@@ -100,7 +557,22 @@ class S7SyntheticTests(unittest.TestCase):
         self.assertTrue(enabled)
         self.assertEqual(found_period, period)
         self.assertGreaterEqual(value, 0.5)
-        score, meta = s7.h1_matrix_profile_score(signal, period_fn)
+        fake_stumpy = mock.Mock()
+        fake_stumpy.stump.side_effect = lambda values, m, ignore_trivial: (
+            np.column_stack((
+                np.arange(len(values) - m + 1),
+                np.zeros(len(values) - m + 1),
+            ))
+        )
+        fake_baselines = mock.Mock()
+        fake_baselines._cover_subsequence.side_effect = (
+            lambda values, _m, length: np.resize(values, length)
+        )
+        with mock.patch.dict(
+            "sys.modules",
+            {"stumpy": fake_stumpy, "s4_baselines": fake_baselines},
+        ):
+            score, meta = s7.h1_matrix_profile_score(signal, period_fn)
         self.assertTrue(meta["gate_open"])
         self.assertEqual(score.shape, signal.shape)
         self.assertTrue(np.isfinite(score).all())
@@ -136,6 +608,10 @@ class S7SyntheticTests(unittest.TestCase):
             visual_vus, visual_vus, corr_scores, corr_scores, groups
         )
         self.assertFalse(rejected["admitted"])
+        current = np.linspace(0, 1, 2400, dtype=np.float32)
+        np.testing.assert_array_equal(
+            s7.fuse_gated_expert_score(current, None), current
+        )
 
     def test_halo_profile_and_fixed_candidate_budget(self):
         n = 2400
@@ -276,7 +752,7 @@ class S7SyntheticTests(unittest.TestCase):
                     "R1b-k3": 0.53,
                     "R2": 0.51,
                 }[reference_component]
-            return np.full(4, value, dtype=np.float32)
+            return np.full(2400, value, dtype=np.float32)
 
         def metric_fn(sid, score):
             metric_calls[sid] = metric_calls.get(sid, 0) + 1
@@ -299,43 +775,502 @@ class S7SyntheticTests(unittest.TestCase):
         summary = s7.summarize_oof(result["oof"])
         self.assertEqual(summary["decision"], "COMBINATION_EFFECTIVE")
 
-    def test_oewk_distance_and_baseline_fallback(self):
-        # Orthogonal descriptors make the patch-wise nearest distances exact.
-        x = np.eye(4, dtype=np.float32).reshape(2, 2, 4)
-        d = s7.patch_distance_matrix(x, np.array([0]), query_batch=1)
-        self.assertEqual(d.shape, (2, 2, 1))
-        self.assertAlmostEqual(float(d[0, 0, 0]), 0.0)
-        baseline = np.array([0.2, 0.3], dtype=np.float32)
-        distances = np.ones((1, 2, 2), dtype=np.float32)
-        got = s7.score_reference_scheme(
-            distances, np.array([0]), np.array([0, 0]), scheme="R1a",
-            query_index=0, baseline_patch_scores=baseline,
-        )
-        np.testing.assert_array_equal(got, baseline)
+    def test_x30_uses_s4_float32_ceil_and_prefix_mean(self):
+        for count, expected_k in ((50, 16), (100, 31), (1500, 451)):
+            distances = np.tile(
+                np.arange(count, dtype=np.float32), (225, 1)
+            )
+            got = s7.x30_patch_reduce(distances)
+            self.assertTrue(np.all(got == np.float32((expected_k - 1) / 2)))
+            self.assertEqual(s7.x30_topk_capacity(count), expected_k)
 
+    @unittest.skipUnless(
+        importlib.util.find_spec("torch") is not None,
+        "PyTorch is not installed",
+    )
+    def test_x30_batched_reduction_matches_s4_torch_implementation(self):
+        import torch
+        harness = Path(__file__).resolve().parents[3] / "stage4" / "harness"
+        sys.path.insert(0, str(harness))
+        import s4_vit4ts
+
+        rng = np.random.default_rng(3917)
+        q_count, patches, refs = 7, 31, 41
+        distances = rng.random((q_count, patches, refs), dtype=np.float32)
+        masks = rng.random((q_count, refs)) > 0.15
+        masks[:, 0] = False
+        max_selected = int(np.ceil(0.30 * refs))
+
+        devices = ["cpu"] + (["cuda"] if torch.cuda.is_available() else [])
+        for device in devices:
+            got = s7.x30_patch_reduce_many(
+                distances, masks, fraction=0.30, device=device
+            )
+            d = torch.as_tensor(distances, dtype=torch.float32, device=device)
+            mask = torch.as_tensor(masks, dtype=torch.bool, device=device)
+            masked = d.masked_fill(~mask[:, None, :], float("inf"))
+            order = torch.topk(
+                masked, k=max_selected, dim=-1, largest=False, sorted=True
+            ).values.reshape(q_count * patches, max_selected)
+            valid_count = mask.sum(dim=-1).repeat_interleave(patches)
+            expected = s4_vit4ts.proportional_rarity_means(
+                order, valid_count, (0.30,), refs
+            )["x30"].reshape(q_count, patches)
+            if device == "cuda":
+                np.testing.assert_array_equal(got, expected.cpu().numpy())
+            else:
+                np.testing.assert_allclose(
+                    got, expected.cpu().numpy(), rtol=0, atol=1e-7
+                )
+
+    @unittest.skipUnless(
+        importlib.util.find_spec("torch") is not None,
+        "PyTorch is not installed",
+    )
+    def test_cuda_b0_patch_grid_matches_s4_geometry_path(self):
+        import torch
+
+        harness = Path(__file__).resolve().parents[3] / "stage4" / "harness"
+        sys.path.insert(0, str(harness))
+        import s4_vit4ts
+
+        if not torch.cuda.is_available():
+            self.skipTest("CUDA is not available")
+        rng = np.random.default_rng(8901)
+        n = 32
+        features = rng.normal(size=(n, 225, 896)).astype(np.float32)
+        starts = np.arange(n, dtype=np.int64) * 60
+        refs = np.arange(n, dtype=np.int64)
+        old_tf32 = torch.backends.cuda.matmul.allow_tf32
+        torch.backends.cuda.matmul.allow_tf32 = False
+        length = (n - 1) * 60 + 240
+        try:
+            reference = s4_vit4ts.score_memory_geometry(
+                {"P": features},
+                {},
+                starts,
+                refs,
+                query_batch=4,
+                ref_batch=8,
+                ks=(3,),
+                xs=(0.30,),
+                scales=("P",),
+                readouts=("PONLY",),
+                device="cuda",
+            )["x30"]
+            expected = reference[0]["P"].reshape(n, 225)
+            expected_vectors = reference[1]["P"]
+            got = s7.score_patch_grid(
+                features,
+                starts,
+                refs,
+                scheme="B0",
+                query_batch=4,
+                ref_batch=8,
+                device="cuda",
+            )
+            got_points = s7.patch_grids_to_official_points(
+                got,
+                starts,
+                length,
+                harness,
+                device="cuda",
+                interpolation_batch=8,
+            )
+        finally:
+            torch.backends.cuda.matmul.allow_tf32 = old_tf32
+        np.testing.assert_array_equal(got, expected)
+        stitched = s4_vit4ts.stitch_vectors(expected_vectors, starts, length)
+        expected_points = s4_vit4ts.align_upstream(
+            None, stitched, length, len(starts)
+        )
+        np.testing.assert_array_equal(got_points, expected_points)
+
+    @unittest.skipUnless(
+        importlib.util.find_spec("torch") is not None,
+        "PyTorch is not installed",
+    )
+    def test_point_readout_interpolation_batching_is_exact(self):
+        rng = np.random.default_rng(7203)
+        grids = rng.random((5, 225), dtype=np.float32)
+        starts = np.arange(5, dtype=np.int64) * 60
+        harness = Path(__file__).resolve().parents[3] / "stage4" / "harness"
+        single = s7.patch_grids_to_official_points(
+            grids, starts, 480, harness, device="cpu", interpolation_batch=1
+        )
+        batched = s7.patch_grids_to_official_points(
+            grids, starts, 480, harness, device="cpu", interpolation_batch=128
+        )
+        np.testing.assert_array_equal(single, batched)
+
+    def test_parity_progress_rejects_stale_and_invalid_undefined_rows(self):
+        import check_s7_b0_parity as parity
+
+        token_meta = {"token_sha256": "a" * 64, "image_sha256": "b" * 64}
+        input_hashes = {"s7_p1": "c" * 64}
+        base = {
+            "record_type": "per_series",
+            "id": "parity-row",
+            "status": "ok",
+            "metric_status": "ok",
+            "both_undefined": False,
+            "absolute_difference": 0.0,
+            "official_S4_BENCH_PCW_x30_VUS-PR": 0.5,
+            "recomputed_S7_B0_VUS-PR": 0.5,
+            "token_sha256": "a" * 64,
+            "image_sha256": "b" * 64,
+            "input_sha256": input_hashes,
+        }
+        self.assertTrue(
+            parity.valid_progress_row(
+                base, "parity-row", token_meta, input_hashes, 1e-6
+            )
+        )
+        stale = dict(base, input_sha256={"s7_p1": "d" * 64})
+        self.assertFalse(
+            parity.valid_progress_row(
+                stale, "parity-row", token_meta, input_hashes, 1e-6
+            )
+        )
+        undefined = dict(
+            base,
+            metric_status="undefined_no_positive_events",
+            both_undefined=True,
+            absolute_difference=0.0,
+            **{
+                "official_S4_BENCH_PCW_x30_VUS-PR": float("nan"),
+                "recomputed_S7_B0_VUS-PR": float("nan"),
+            },
+        )
+        self.assertTrue(
+            parity.valid_progress_row(
+                undefined, "parity-row", token_meta, input_hashes, 1e-6
+            )
+        )
+        undefined["metric_status"] = "official_error"
+        self.assertFalse(
+            parity.valid_progress_row(
+                undefined, "parity-row", token_meta, input_hashes, 1e-6
+            )
+        )
+
+    def test_parity_failure_marker_is_keyed_to_exact_inputs(self):
+        import check_s7_b0_parity as parity
+
+        with tempfile.TemporaryDirectory() as work:
+            progress = Path(work) / "progress.jsonl"
+            inputs = {"checker": "a" * 64}
+            parity.write_failure_marker(
+                progress, inputs, {"id": "failed-id", "status": "failed"}
+            )
+            with self.assertRaisesRegex(RuntimeError, "concurrent"):
+                parity.fail_if_parity_failed(progress, inputs)
+            parity.fail_if_parity_failed(
+                progress, {"checker": "b" * 64}
+            )
+
+    def test_score_patch_grid_formal_path_matches_reference_reductions(self):
         rng = np.random.default_rng(3107)
-        features = rng.normal(size=(8, 225, 8)).astype(np.float32)
-        starts = np.arange(8, dtype=np.int64) * 240
-        refs = np.arange(8, dtype=np.int64)
-        full = s7.patch_distance_matrix(
-            features, refs, query_batch=2, ref_batch=3,
-        )
-        subset = s7.patch_distance_matrix(
-            features, refs, query_ids=np.array([1, 4, 7]),
-            query_batch=2, ref_batch=3,
-        )
-        np.testing.assert_allclose(subset, full[[1, 4, 7]], atol=1e-7)
-        for scheme in ("B0", "R1a", "R1b-x30", "R1b-k3", "R2"):
+        n = 40
+        # S4_BENCH layer-12 token geometry: [views, 15*15 patches, 896 dims].
+        features = rng.normal(size=(n, 225, 896)).astype(np.float32)
+        starts = np.arange(n, dtype=np.int64) * 60
+        refs = np.arange(n, dtype=np.int64)
+        distance_bank = rng.random((n, 225, n), dtype=np.float32)
+        raw_scores = np.linspace(0, 1, n, dtype=np.float32)
+
+        def fake_distances(_features, ref_ids, *, query_ids=None, **_kwargs):
+            qids = np.arange(n) if query_ids is None else np.asarray(query_ids)
+            return distance_bank[qids][:, :, np.asarray(ref_ids)]
+
+        with mock.patch.object(s7, "patch_distance_matrix", side_effect=fake_distances):
+            for scheme in ("B0", "R1a", "R1b-x30", "R1b-k3", "R2"):
+                kwargs = (
+                    {"raw_x30_window_scores": raw_scores}
+                    if scheme == "R2" else {}
+                )
+                got = s7.score_patch_grid(
+                    features, starts, refs, scheme=scheme,
+                    query_batch=4, ref_batch=7, **kwargs,
+                )
+                chunk = s7.score_patch_grid(
+                    features, starts, refs, scheme=scheme,
+                    query_batch=4, ref_batch=7,
+                    query_start=7, query_stop=22, **kwargs,
+                )
+                np.testing.assert_array_equal(chunk, got[7:22])
+                expected = np.empty((n, 225), dtype=np.float32)
+                for q in range(n):
+                    baseline = s7.x30_patch_reduce(
+                        distance_bank[q],
+                        s7.legal_reference_mask(starts, q, refs, s7.W),
+                    )
+                    if scheme == "R2":
+                        kept = s7.sp_ref_keep_ids(raw_scores, refs)
+                        allowed = s7.legal_reference_mask(
+                            starts, q, kept, s7.W
+                        )
+                        candidate = s7.x30_patch_reduce(
+                            distance_bank[q][:, kept], allowed
+                        )
+                        expected[q] = s7.apply_fallback(
+                            candidate, baseline, eligible_count=int(allowed.sum())
+                        )
+                    else:
+                        expected[q] = s7.score_reference_scheme(
+                            distance_bank, starts, refs, scheme=scheme,
+                            query_index=q, baseline_patch_scores=baseline,
+                        )
+                np.testing.assert_array_equal(got, expected)
+
+    def test_patch_grid_variants_share_one_distance_pass(self):
+        rng = np.random.default_rng(2113)
+        n = 40
+        features = rng.normal(size=(n, 225, 896)).astype(np.float32)
+        starts = np.arange(n, dtype=np.int64) * 60
+        refs = np.arange(n, dtype=np.int64)
+        distance_bank = rng.random((n, 225, n), dtype=np.float32)
+        raw_scores = np.linspace(0, 1, n, dtype=np.float32)
+        calls = []
+
+        def fake_distances(_features, ref_ids, *, query_ids=None, **_kwargs):
+            qids = np.arange(n) if query_ids is None else np.asarray(query_ids)
+            calls.append(qids.copy())
+            return distance_bank[qids][:, :, np.asarray(ref_ids)]
+
+        schemes = ("B0", "R1a", "R1b-x30", "R1b-k3", "R2")
+        with mock.patch.object(s7, "patch_distance_matrix", side_effect=fake_distances):
+            variants = s7.score_patch_grid_variants(
+                features,
+                starts,
+                refs,
+                schemes=schemes,
+                raw_x30_window_scores=raw_scores,
+                query_batch=4,
+                ref_batch=7,
+            )
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(set(variants), set(schemes))
+        for scheme in schemes:
             kwargs = (
-                {"raw_x30_window_scores": np.arange(8, dtype=np.float32)}
+                {"raw_x30_window_scores": raw_scores}
                 if scheme == "R2" else {}
             )
-            score = s7.score_patch_grid(
-                features, starts, refs, scheme=scheme,
-                query_batch=2, ref_batch=3, **kwargs,
+            with mock.patch.object(
+                s7, "patch_distance_matrix", side_effect=fake_distances
+            ):
+                individual = s7.score_patch_grid(
+                    features, starts, refs, scheme=scheme,
+                    query_batch=4, ref_batch=7, **kwargs,
+                )
+            np.testing.assert_array_equal(variants[scheme], individual)
+
+    def test_score_visual_component_official_path_real_shape(self):
+        rng = np.random.default_rng(721)
+        n = 40
+        tokens = rng.normal(size=(n, 225, 896)).astype(np.float32)
+        starts = np.arange(n, dtype=np.int64) * 60
+        refs = np.arange(n, dtype=np.int64)
+        distance_bank = rng.random((n, 225, n), dtype=np.float32)
+
+        def fake_distances(features, ref_ids, *, query_ids=None, **_kwargs):
+            qids = np.arange(len(features)) if query_ids is None else np.asarray(query_ids)
+            return distance_bank[qids][:, :features.shape[1], :][
+                :, :, np.asarray(ref_ids)
+            ]
+
+        def fake_readout(grids, _starts, length, _harness_dir, **_kwargs):
+            values = np.asarray(grids).mean(axis=1)
+            return np.resize(values, length).astype(np.float32)
+
+        with (
+            mock.patch.object(s7, "patch_distance_matrix", side_effect=fake_distances),
+            mock.patch.object(s7, "patch_grids_to_official_points", side_effect=fake_readout),
+            tempfile.TemporaryDirectory() as work,
+        ):
+            for reference, use_t7 in (
+                (None, False),
+                (None, True),
+                ("R1a", False),
+                ("R1b-x30", False),
+                ("R1b-k3", False),
+                ("R2", False),
+            ):
+                score = s7.score_visual_component(
+                    tokens, starts, refs, series_length=2600,
+                    reference_component=reference, use_t7=use_t7,
+                    harness_dir=Path(work), device="cpu",
+                    raw_x30_window_scores=np.arange(n, dtype=np.float32),
+                    scratch_dir=Path(work) / f"{reference}-{use_t7}",
+                )
+                self.assertEqual(score.shape, (2600,))
+                self.assertTrue(np.isfinite(score).all())
+
+    @unittest.skipUnless(
+        importlib.util.find_spec("torch") is not None,
+        "PyTorch is not installed",
+    )
+    def test_s4_point_readout_adapter_matches_reference_path(self):
+        import torch
+        import torch.nn.functional as F
+
+        harness = (
+            Path(__file__).resolve().parents[5]
+            / "research/core_synthesis_2026_12_02/stage4/harness"
+        )
+        sys.path.insert(0, str(harness))
+        import s4_vit4ts
+
+        rng = np.random.default_rng(718)
+        starts = np.array([0, 60, 120, 180], dtype=np.int64)
+        grids = rng.random((len(starts), 225), dtype=np.float32)
+        length = 420
+        actual = s7.patch_grids_to_official_points(
+            grids, starts, length, harness, device="cpu"
+        )
+        image = F.interpolate(
+            torch.from_numpy(grids.reshape(-1, 15, 15)).unsqueeze(1),
+            size=(240, 240),
+            mode="bilinear",
+        ).squeeze(1)
+        expected_views = torch.topk(image, 4, dim=-2).values.mean(dim=-2).numpy()
+        stitched = s4_vit4ts.stitch_vectors(expected_views, starts, length)
+        expected = s4_vit4ts.align_upstream(
+            None, stitched, length, len(starts)
+        ).astype(np.float32)
+        np.testing.assert_array_equal(actual, expected)
+
+    @unittest.skipUnless(
+        importlib.util.find_spec("torch") is not None,
+        "PyTorch is not installed",
+    )
+    def test_cuda_distance_matches_cpu_with_non_query_references(self):
+        import torch
+
+        if not torch.cuda.is_available():
+            self.skipTest("CUDA is not available")
+        rng = np.random.default_rng(901)
+        tokens = rng.normal(size=(8, 225, 896)).astype(np.float32)
+        query_ids = np.array([6, 7], dtype=np.int64)
+        ref_ids = np.array([0, 1, 2], dtype=np.int64)
+        cpu = s7.patch_distance_matrix(
+            tokens, ref_ids, query_ids=query_ids,
+            query_batch=1, ref_batch=2, device="cpu",
+        )
+        gpu = s7.patch_distance_matrix(
+            tokens, ref_ids, query_ids=query_ids,
+            query_batch=1, ref_batch=2, device="cuda",
+        )
+        np.testing.assert_allclose(gpu, cpu, rtol=2e-5, atol=2e-5)
+        ref_bank = torch.as_tensor(
+            tokens[ref_ids], dtype=torch.float32, device="cuda"
+        )
+        ref_bank = ref_bank / ref_bank.norm(dim=-1, keepdim=True).clamp_min(1e-12)
+        gpu_preloaded = s7.patch_distance_matrix(
+            tokens,
+            ref_ids,
+            query_ids=query_ids,
+            query_batch=1,
+            ref_batch=2,
+            device="cuda",
+            normalized_reference_bank=ref_bank,
+        )
+        np.testing.assert_array_equal(gpu_preloaded, gpu)
+
+    def test_fail_closed_common_exclusion_and_two_percent_limit(self):
+        records = [
+            {"id": f"s{i}", "group_id": f"g{i}", "stratum": "UCR"}
+            for i in range(100)
+        ]
+        good = {row["id"]: {"VUS-PR": 0.5, "metric_status": "ok"} for row in records}
+        bad = dict(good)
+        bad["s1"] = {
+            "VUS-PR": np.nan,
+            "metric_status": "undefined_no_positive_events",
+        }
+        retained, excluded = s7.fail_closed_common_cohort(
+            records, {"B0": good, "R1": bad}
+        )
+        self.assertEqual(len(retained), 99)
+        self.assertEqual(excluded[0]["id"], "s1")
+        too_many = dict(bad)
+        too_many["s2"] = {"VUS-PR": np.nan, "metric_status": "official_error"}
+        too_many["s3"] = {"VUS-PR": np.nan, "metric_status": "official_error"}
+        with self.assertRaisesRegex(RuntimeError, "fail-closed exclusion limit"):
+            s7.fail_closed_common_cohort(
+                records, {"B0": good, "R1": too_many}
             )
-            self.assertEqual(score.shape, (8, 225))
-            self.assertTrue(np.isfinite(score).all())
+
+    def test_official_metric_callback_preserves_failure_status(self):
+        sys.path.insert(
+            0,
+            str(
+                Path(__file__).resolve().parents[5]
+                / "research/core_synthesis_2026_12_02/stage4/harness"
+            ),
+        )
+        import hashlib
+        import s4_metrics
+
+        sid = "metric-status-series"
+        with tempfile.TemporaryDirectory() as work:
+            data_dir = Path(work)
+            key = hashlib.sha256(sid.encode()).hexdigest()[:24]
+            np.savez(
+                data_dir / f"{key}.npz",
+                id=np.asarray(sid),
+                x=np.arange(2400, dtype=np.float64),
+                label=np.r_[np.zeros(1200, dtype=np.uint8), np.ones(1200, dtype=np.uint8)],
+            )
+            evaluator = s7.official_metric_fn(
+                data_dir,
+                {
+                    sid: {
+                        "dataset": "TSB-AD-U",
+                        "family": "TSB",
+                        "train_end": 1200,
+                    }
+                },
+                harness_dir=Path(s4_metrics.__file__).parent,
+                method_name="M5_test",
+            )
+            with mock.patch.object(
+                s4_metrics,
+                "evaluate_one",
+                return_value=[
+                    {
+                        "method": "M5_test", "scope": "whole_series",
+                        "metric": "official_error", "value": "fixture error",
+                    },
+                    {
+                        "method": "M5_test", "scope": "whole_series",
+                        "metric": "VUS-PR", "value": np.nan,
+                    },
+                ],
+            ):
+                failed = evaluator(sid, np.zeros(2400, dtype=np.float32))
+            self.assertEqual(failed["metric_status"], "official_error")
+            self.assertIn("fixture error", failed["official_error"])
+
+    def test_final_selection_uses_amendment_fold_zero(self):
+        with mock.patch.object(s7, "nested_select", return_value={"fold": 0}) as select:
+            got = s7.select_final_combination(
+                [], lambda *_: np.empty(0), lambda *_: {},
+                lambda *_: None, hydra_available=False,
+            )
+        self.assertEqual(got["fold"], 0)
+        self.assertEqual(select.call_args.kwargs["fold"], 0)
+
+    def test_r2_empty_reference_input_fails_closed(self):
+        features = np.zeros((2, 225, 896), dtype=np.float32)
+        with self.assertRaisesRegex(ValueError, "nonempty"):
+            s7.score_patch_grid(
+                features,
+                np.array([0, 60]),
+                np.array([], dtype=np.int64),
+                scheme="R2",
+                raw_x30_window_scores=np.zeros(2, dtype=np.float32),
+            )
 
 
 if __name__ == "__main__":

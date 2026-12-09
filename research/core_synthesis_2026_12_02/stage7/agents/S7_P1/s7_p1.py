@@ -26,6 +26,8 @@ R1A_GAP = 480
 R1B_BLOCK_WIDTH = 960
 R2_EXCLUSION_FRACTION = 0.10
 T7_POOL_K = 3
+FINAL_SELECTION_FOLD = 0
+FAIL_CLOSED_MAX_FRACTION = 0.02
 BOOTSTRAP_OUTER = 10_000
 BOOTSTRAP_INNER = 1_000
 BOOTSTRAP_OUTER_SEED = 202712100701
@@ -60,6 +62,62 @@ def reference_ids(n_views: int, max_references: int = 1500) -> np.ndarray:
 def saved_token12_path(vit_dir: Path, series_id: str) -> Path:
     key = hashlib.sha256(str(series_id).encode("utf-8")).hexdigest()[:24]
     return Path(vit_dir) / key / "vit4ts.npz"
+
+
+def stage7_token_path(cache_dir: Path, series_id: str) -> Path:
+    key = hashlib.sha256(str(series_id).encode("utf-8")).hexdigest()[:24]
+    return Path(cache_dir) / key / "token12.s7tok"
+
+
+def load_stage7_token(
+    cache_dir: Path,
+    series_id: str,
+    *,
+    scratch_path: Path | None = None,
+) -> tuple[np.ndarray, np.ndarray, dict]:
+    """Load and verify one Stage 7-owned float32 token cache entry."""
+    token_path = stage7_token_path(cache_dir, series_id)
+    meta_path = token_path.with_name("meta.json")
+    if not token_path.is_file() or not meta_path.is_file():
+        raise FileNotFoundError(f"{series_id}: incomplete Stage 7 token cache")
+    meta = json.loads(meta_path.read_text())
+    if meta.get("id") != str(series_id):
+        raise ValueError(f"{series_id}: Stage 7 token provenance ID mismatch")
+    if meta.get("token_source") != "S4_BENCH.s4_vit4ts.encode_image.layer12.P":
+        raise ValueError(f"{series_id}: unexpected token source")
+    if meta.get("cache_codec") != "byte-shuffle+zlib-level1":
+        raise ValueError(f"{series_id}: unexpected Stage 7 token cache codec")
+    from token_cache_format import read_token_cache, read_token_cache_memmap
+
+    decoded_sha = None
+    if scratch_path is None:
+        tokens = read_token_cache(token_path)
+    else:
+        tokens, decoded_sha = read_token_cache_memmap(
+            token_path, Path(scratch_path)
+        )
+    if (
+        tokens.dtype != np.float32
+        or tokens.ndim != 3
+        or tokens.shape[1:] != (PATCH_SIDE * PATCH_SIDE, 896)
+    ):
+        raise ValueError(f"{series_id}: invalid Stage 7 token shape/dtype {tokens.shape}/{tokens.dtype}")
+    if list(tokens.shape) != meta.get("token_shape"):
+        raise ValueError(f"{series_id}: token shape differs from metadata")
+    if int(meta.get("n_views", -1)) != len(tokens):
+        raise ValueError(f"{series_id}: token count differs from metadata")
+    starts = np.asarray(meta.get("view_starts", []), dtype=np.int64)
+    if len(starts) != len(tokens) or not len(starts):
+        raise ValueError(f"{series_id}: token cache lacks matching view starts")
+    # Verify a full token hash once at load; it detects truncation/corruption.
+    if decoded_sha is None:
+        digest = hashlib.sha256()
+        for i in range(0, len(tokens), 64):
+            digest.update(np.ascontiguousarray(tokens[i:i + 64]).view(np.uint8))
+        decoded_sha = digest.hexdigest()
+    if decoded_sha != meta.get("token_sha256"):
+        raise ValueError(f"{series_id}: Stage 7 token SHA-256 mismatch")
+    return tokens, starts, meta
 
 
 def load_saved_token12(vit_dir: Path, series_id: str) -> tuple[np.ndarray, np.ndarray, dict]:
@@ -155,12 +213,17 @@ def legal_reference_mask(
 
 
 def x30_patch_reduce(
-    distances: np.ndarray, valid_mask: np.ndarray | None = None,
+    distances: np.ndarray,
+    valid_mask: np.ndarray | None = None,
+    *,
+    fraction: float = 0.30,
 ) -> np.ndarray:
-    """Mean of the smallest ceil(.30*m_q) distances for each patch."""
-    distances = np.asarray(distances, dtype=np.float64)
+    """S4_BENCH float32 ceil and prefix-mean of the smallest X references."""
+    distances = np.asarray(distances, dtype=np.float32)
     if distances.ndim != 2:
         raise ValueError("distances must have shape [patch, reference]")
+    if not 0.0 < float(fraction) <= 1.0:
+        raise ValueError("fraction must be in (0,1]")
     n_patch, n_ref = distances.shape
     if valid_mask is None:
         valid = np.isfinite(distances)
@@ -169,13 +232,102 @@ def x30_patch_reduce(
         if valid.shape != (n_ref,):
             raise ValueError("valid_mask length must equal reference count")
         valid = np.broadcast_to(valid[None, :], distances.shape) & np.isfinite(distances)
-    out = np.zeros(n_patch, dtype=np.float64)
+    out = np.zeros(n_patch, dtype=np.float32)
     for p in range(n_patch):
         vals = distances[p, valid[p]]
         if len(vals):
-            k = max(1, int(math.ceil(0.30 * len(vals))))
-            out[p] = float(np.partition(vals, k - 1)[:k].mean())
-    return out.astype(np.float32)
+            # S4_BENCH uses torch.ceil(valid_count.float() * float(X)); the
+            # multiplication therefore rounds in float32 (e.g. 50 * .30 -> 15.000001).
+            k = max(
+                1,
+                int(np.ceil(np.float32(len(vals)) * np.float32(fraction))),
+            )
+            ordered = np.sort(np.partition(vals, k - 1)[:k])
+            prefix = np.cumsum(ordered, dtype=np.float32)
+            out[p] = prefix[-1] / np.float32(k)
+    return out
+
+
+def x30_topk_capacity(reference_count: int, fraction: float = 0.30) -> int:
+    """Maximum S4 float32-ceil prefix length for the given reference pool."""
+    if reference_count < 1 or not 0.0 < float(fraction) <= 1.0:
+        raise ValueError("reference_count and fraction must be positive/in range")
+    return min(
+        int(reference_count),
+        max(
+            1,
+            int(np.ceil(
+                np.float32(reference_count) * np.float32(fraction)
+            )),
+        ),
+    )
+
+
+def x30_patch_reduce_many(
+    distances: np.ndarray,
+    valid_masks: np.ndarray,
+    *,
+    fraction: float = 0.30,
+    device: str = "cpu",
+) -> np.ndarray:
+    """Batched S4 top-k/prefix mean over [query, patch, reference] distances."""
+    values = np.asarray(distances, dtype=np.float32)
+    masks = np.asarray(valid_masks, dtype=bool)
+    if values.ndim != 3 or masks.shape != (values.shape[0], values.shape[2]):
+        raise ValueError("distances/masks must be [Q,P,R] and [Q,R]")
+    if not 0.0 < float(fraction) <= 1.0:
+        raise ValueError("fraction must be in (0,1]")
+    q_count, _patches, ref_count = values.shape
+    if device == "cuda":
+        import torch
+
+        d = torch.as_tensor(
+            np.ascontiguousarray(values), dtype=torch.float32, device=device
+        )
+        mask = torch.as_tensor(masks, dtype=torch.bool, device=device)
+        d = d.masked_fill(~mask[:, None, :], float("inf"))
+        max_selected = x30_topk_capacity(ref_count, fraction)
+        order = torch.topk(
+            d, k=max_selected, dim=-1, largest=False, sorted=True
+        ).values
+        valid_count = mask.sum(dim=-1)
+        safe = torch.where(torch.isfinite(order), order, torch.zeros_like(order))
+        prefix = torch.cumsum(safe, dim=-1)
+        counts = torch.ceil(
+            valid_count.to(torch.float32) * float(fraction)
+        ).to(torch.long).clamp(min=1, max=ref_count)
+        positions = (counts - 1)[:, None, None].expand(-1, values.shape[1], 1)
+        sums = prefix.gather(-1, positions).squeeze(-1)
+        means = sums / counts[:, None].to(sums.dtype)
+        means = torch.where(
+            valid_count[:, None] > 0, means, torch.zeros_like(means)
+        )
+        return means.cpu().numpy()
+    if device != "cpu":
+        raise ValueError("device must be 'cpu' or 'cuda'")
+    return np.stack([
+        x30_patch_reduce(values[q], masks[q], fraction=fraction)
+        for q in range(q_count)
+    ])
+
+
+def x30_patch_reduce_one(
+    distances: np.ndarray,
+    valid_mask: np.ndarray,
+    *,
+    fraction: float = 0.30,
+    device: str = "cpu",
+) -> np.ndarray:
+    values = np.asarray(distances, dtype=np.float32)
+    mask = np.asarray(valid_mask, dtype=bool)
+    if values.ndim != 2 or mask.shape != (values.shape[1],):
+        raise ValueError("expected [patch,reference] distances and [reference] mask")
+    return x30_patch_reduce_many(
+        values[None, :, :],
+        mask[None, :],
+        fraction=fraction,
+        device=device,
+    )[0]
 
 
 def kth_patch_reduce(distances: np.ndarray, k: int = 3) -> np.ndarray:
@@ -249,28 +401,111 @@ def overlap_safe_reference_indices(
     return refs[legal_reference_mask(starts, query_index, refs, gap)]
 
 
-def fit_pcw(tokens: np.ndarray, shrinkage: float = PCW_SHRINKAGE) -> np.ndarray:
-    """Per-position center, then re-fit pooled global-token ZCA (S4 PCW)."""
-    x = np.asarray(tokens, dtype=np.float64)
+def fit_pcw(
+    tokens: np.ndarray,
+    shrinkage: float = PCW_SHRINKAGE,
+    *,
+    batch_views: int = 8,
+    scratch_dir: Path | None = None,
+) -> np.ndarray:
+    """Streaming S4_BENCH PCW: float32 position centering, float64 ZCA fit."""
+    x = np.asarray(tokens, dtype=np.float32)
     if x.ndim != 3 or not len(x):
         raise ValueError("tokens must have shape [views, patches, dim]")
     if not 0.0 <= shrinkage <= 1.0:
         raise ValueError("shrinkage must be in [0,1]")
-    pos_mean = x.mean(axis=0, keepdims=True)
-    centered = x - pos_mean
-    flat = centered.reshape(-1, centered.shape[-1])
-    mean = flat.mean(axis=0)
-    centered_flat = flat - mean
-    cov = centered_flat.T @ centered_flat / len(centered_flat)
+    if batch_views < 1:
+        raise ValueError("batch_views must be positive")
+    n, positions, dim = x.shape
+    pos_sum = np.zeros((positions, dim), dtype=np.float64)
+    for i in range(0, n, batch_views):
+        pos_sum += np.asarray(x[i:i + batch_views], dtype=np.float64).sum(axis=0)
+    pos_mean = (pos_sum / n).astype(np.float32)
+
+    if scratch_dir is None:
+        centered = np.empty((n, positions, dim), dtype=np.float32)
+    else:
+        scratch_dir = Path(scratch_dir)
+        scratch_dir.mkdir(parents=True, exist_ok=True)
+        centered = np.lib.format.open_memmap(
+            scratch_dir / "pcw_centered.npy",
+            mode="w+",
+            dtype=np.float32,
+            shape=(n, positions, dim),
+        )
+    centered_pos_sum = np.zeros((positions, dim), dtype=np.float64)
+    for i in range(0, n, batch_views):
+        j = min(n, i + batch_views)
+        centered[i:j] = x[i:j] - pos_mean[None, :, :]
+        centered_pos_sum += np.asarray(
+            centered[i:j], dtype=np.float64
+        ).sum(axis=0)
+    rows = n * positions
+    mean = centered_pos_sum.sum(axis=0) / rows
+
+    cov = np.zeros((dim, dim), dtype=np.float64)
+    for i in range(0, n, batch_views):
+        block = np.asarray(centered[i:i + batch_views], dtype=np.float64)
+        flat = block.reshape(-1, dim) - mean
+        cov += flat.T @ flat
+    cov /= rows
     trace = float(np.trace(cov))
     shrunk = (1.0 - shrinkage) * cov
     shrunk.flat[:: len(shrunk) + 1] += shrinkage * trace / cov.shape[0]
     values, vectors = np.linalg.eigh(shrunk)
     floor = max(1e-12, float(values[-1]) * 1e-8)
     inverse_sqrt = (vectors * np.maximum(values, floor) ** -0.5) @ vectors.T
-    transformed = ((centered - mean) @ inverse_sqrt).astype(np.float32)
+    if scratch_dir is None:
+        transformed = np.empty((n, positions, dim), dtype=np.float32)
+    else:
+        transformed = np.lib.format.open_memmap(
+            scratch_dir / "pcw_tokens.npy",
+            mode="w+",
+            dtype=np.float32,
+            shape=(n, positions, dim),
+        )
+    for i in range(0, n, batch_views):
+        j = min(n, i + batch_views)
+        block = np.asarray(centered[i:j], dtype=np.float64).reshape(-1, dim)
+        transformed[i:j] = ((block - mean) @ inverse_sqrt).astype(
+            np.float32
+        ).reshape(j - i, positions, dim)
     if not np.isfinite(transformed).all():
         raise FloatingPointError("PCW produced non-finite tokens")
+    if isinstance(centered, np.memmap):
+        centered.flush()
+    if isinstance(transformed, np.memmap):
+        transformed.flush()
+    return transformed
+
+
+def fit_pcw_official(
+    tokens: np.ndarray,
+    *,
+    harness_dir: Path,
+    scratch_dir: Path,
+    batch_views: int = 8,
+) -> np.ndarray:
+    """Delegate PCW centering/ZCA to the exact S4_BENCH implementation."""
+    if batch_views < 1:
+        raise ValueError("batch_views must be positive")
+    sys.path.insert(0, str(Path(harness_dir).resolve()))
+    import s4_vit4ts
+
+    scratch = Path(scratch_dir)
+    scratch.mkdir(parents=True, exist_ok=True)
+    centered = s4_vit4ts.center_positions(
+        np.asarray(tokens, dtype=np.float32),
+        scratch / "position_centered.npy",
+        batch_views=batch_views,
+    )
+    transformed, _stats = s4_vit4ts.fit_zca(
+        centered,
+        scratch / "pcw_tokens.npy",
+        batch_views=batch_views,
+        shrinkage=PCW_SHRINKAGE,
+        device="cuda",
+    )
     return transformed
 
 
@@ -296,12 +531,38 @@ def l2_normalize_tokens(tokens: np.ndarray, eps: float = 1e-12) -> np.ndarray:
     return x / np.maximum(norm, eps)
 
 
-def prepare_t7_scales(tokens: np.ndarray) -> dict[int, np.ndarray]:
+def prepare_t7_scales(
+    tokens: np.ndarray,
+    *,
+    pool_k: int = T7_POOL_K,
+    scratch_dir: Path | None = None,
+    harness_dir: Path | None = None,
+    device: str = "cpu",
+) -> dict[int, np.ndarray]:
     """Prepare k=1 and pooled k=3 features; k=3 is normalized then PCW re-fit."""
     source = np.asarray(tokens, dtype=np.float32)
+    scratch_dir = Path(scratch_dir) if scratch_dir is not None else None
+    if device == "cuda":
+        if harness_dir is None or scratch_dir is None:
+            raise ValueError(
+                "official CUDA PCW requires harness_dir and scratch_dir"
+            )
+        fit = lambda values, subdir: fit_pcw_official(
+            values, harness_dir=harness_dir, scratch_dir=subdir
+        )
+    elif device == "cpu":
+        fit = lambda values, subdir: fit_pcw(
+            values, scratch_dir=subdir
+        )
+    else:
+        raise ValueError("device must be 'cpu' or 'cuda'")
+    pooled_key = 0 if pool_k == 1 else pool_k
     return {
-        1: fit_pcw(source),
-        3: fit_pcw(l2_normalize_tokens(pool_tokens_nonoverlap(source, 3))),
+        1: fit(source, scratch_dir / "k1" if scratch_dir else None),
+        pooled_key: fit(
+            l2_normalize_tokens(pool_tokens_nonoverlap(source, pool_k)),
+            scratch_dir / f"pooled_k{pool_k}" if scratch_dir else None,
+        ),
     }
 
 
@@ -328,6 +589,7 @@ def patch_distance_matrix(
     query_batch: int = 4,
     ref_batch: int = 32,
     device: str = "cpu",
+    normalized_reference_bank=None,
 ) -> np.ndarray:
     """Exact cross-patch min cosine distance, returned as [Q,P,R].
 
@@ -353,7 +615,13 @@ def patch_distance_matrix(
     if device == "cpu":
         q = normalize_features(x[queries])
         # q indexes selected queries, while references are drawn from all views.
-        r = normalize_features(x[refs])
+        r = (
+            normalize_features(x[refs])
+            if normalized_reference_bank is None
+            else np.asarray(normalized_reference_bank, dtype=np.float32)
+        )
+        if r.shape != (len(refs), x.shape[1], x.shape[2]):
+            raise ValueError("normalized reference bank has an invalid shape")
         out = np.empty((len(queries), x.shape[1], len(refs)), dtype=np.float32)
         for q0 in range(0, len(queries), query_batch):
             q1 = min(len(queries), q0 + query_batch)
@@ -368,22 +636,46 @@ def patch_distance_matrix(
         raise ValueError("device must be 'cpu' or 'cuda'")
     import torch
 
-    q = torch.as_tensor(x[queries], dtype=torch.float32, device=device)
-    q = torch.nn.functional.normalize(q, dim=-1)
-    ref_index = torch.as_tensor(refs, dtype=torch.long, device=device)
-    r = q.index_select(0, ref_index)
+    q = torch.as_tensor(
+        np.ascontiguousarray(x[queries]), dtype=torch.float32, device=device
+    )
+    q = q / q.norm(dim=-1, keepdim=True).clamp_min(1e-12)
+    # Reference IDs index the complete feature bank, not the query minibatch.
+    # Normalize once here, outside the query/reference chunk loops.
+    if normalized_reference_bank is None:
+        r = torch.as_tensor(
+            np.ascontiguousarray(x[refs]), dtype=torch.float32, device=device
+        )
+        r = r / r.norm(dim=-1, keepdim=True).clamp_min(1e-12)
+    else:
+        r = normalized_reference_bank
+        if not torch.is_tensor(r):
+            r = torch.as_tensor(r, dtype=torch.float32, device=device)
+        if r.device.type != "cuda" or tuple(r.shape) != (
+            len(refs), x.shape[1], x.shape[2]
+        ):
+            raise ValueError("normalized reference bank has an invalid shape/device")
     out = np.empty((len(queries), x.shape[1], len(refs)), dtype=np.float32)
+    old_tf32 = torch.backends.cuda.matmul.allow_tf32
+    torch.backends.cuda.matmul.allow_tf32 = False
     with torch.no_grad():
-        for q0 in range(0, len(queries), query_batch):
-            q1 = min(len(queries), q0 + query_batch)
-            for r0 in range(0, len(refs), ref_batch):
-                r1 = min(len(refs), r0 + ref_batch)
-                sims = torch.einsum(
-                    "qpd,rkd->qprk", q[q0:q1], r[r0:r1]
-                ).amax(dim=-1)
-                out[q0:q1, :, r0:r1] = (
-                    0.5 * (1.0 - sims)
-                ).cpu().numpy()
+        try:
+            for q0 in range(0, len(queries), query_batch):
+                q1 = min(len(queries), q0 + query_batch)
+                q_flat = q[q0:q1].reshape(-1, x.shape[-1])
+                for r0 in range(0, len(refs), ref_batch):
+                    r1 = min(len(refs), r0 + ref_batch)
+                    sim = (q_flat @ r[r0:r1].reshape(
+                        -1, x.shape[-1]
+                    ).T).reshape(
+                        q1 - q0, x.shape[1], r1 - r0, x.shape[1]
+                    )
+                    best = sim.amax(dim=-1)
+                    out[q0:q1, :, r0:r1] = (
+                        0.5 * (1.0 - best)
+                    ).cpu().numpy()
+        finally:
+            torch.backends.cuda.matmul.allow_tf32 = old_tf32
     return out
 
 
@@ -397,6 +689,8 @@ def score_reference_scheme(
     baseline_patch_scores: np.ndarray,
     block_width: int = R1B_BLOCK_WIDTH,
     overlap_gap: int = W,
+    r1a_gap: int = R1A_GAP,
+    x_fraction: float = 0.30,
 ) -> np.ndarray:
     """One-query implementation of B0/R1/R2 reductions and fallback."""
     d_all = np.asarray(distances, dtype=np.float32)
@@ -409,11 +703,15 @@ def score_reference_scheme(
     q = int(query_index)
     allowed = legal_reference_mask(starts, q, refs, overlap_gap)
     if scheme == "B0":
-        return x30_patch_reduce(d_all[q], allowed)
+        return x30_patch_reduce_one(
+            d_all[q], allowed, fraction=x_fraction, device="cpu"
+        )
     if scheme in {"R1a", "R2"}:
         if scheme == "R1a":
-            allowed = legal_reference_mask(starts, q, refs, R1A_GAP)
-        candidate = x30_patch_reduce(d_all[q], allowed)
+            allowed = legal_reference_mask(starts, q, refs, r1a_gap)
+        candidate = x30_patch_reduce_one(
+            d_all[q], allowed, fraction=x_fraction, device="cpu"
+        )
         return apply_fallback(
             candidate, baseline_patch_scores, eligible_count=int(allowed.sum())
         )
@@ -423,7 +721,12 @@ def score_reference_scheme(
             block_width=block_width, overlap_gap=overlap_gap,
         )
         candidate = (
-            x30_patch_reduce(block_d)
+            x30_patch_reduce_one(
+                block_d,
+                np.isfinite(block_d).all(axis=0),
+                fraction=x_fraction,
+                device="cpu",
+            )
             if scheme == "R1b-x30"
             else kth_patch_reduce(block_d, 3)
         )
@@ -473,6 +776,152 @@ def sp_ref_query_fallback(
     )
 
 
+def score_patch_grid_variants(
+    features: np.ndarray,
+    starts: np.ndarray,
+    ref_ids: np.ndarray,
+    *,
+    schemes: Sequence[str],
+    raw_x30_window_scores: np.ndarray | None = None,
+    query_batch: int = 4,
+    ref_batch: int = 32,
+    device: str = "cpu",
+    r1a_gap: int = R1A_GAP,
+    r1b_block_width: int = R1B_BLOCK_WIDTH,
+    r2_exclusion_fraction: float = R2_EXCLUSION_FRACTION,
+    x_fraction: float = 0.30,
+    query_start: int = 0,
+    query_stop: int | None = None,
+) -> dict[str, np.ndarray]:
+    """Compute several reference schemes from one streamed distance pass."""
+    x = np.asarray(features, dtype=np.float32)
+    starts = np.asarray(starts, dtype=np.int64)
+    refs = np.asarray(ref_ids, dtype=np.int64)
+    if len(x) != len(starts):
+        raise ValueError("features and starts must have matching view counts")
+    query_start = int(query_start)
+    query_stop = len(x) if query_stop is None else int(query_stop)
+    if not 0 <= query_start < query_stop <= len(x):
+        raise ValueError("query range must be a nonempty subset of the view range")
+    if refs.ndim != 1 or not len(refs):
+        raise ValueError("ref_ids must be a nonempty one-dimensional array")
+    ordered_schemes = tuple(dict.fromkeys(str(value) for value in schemes))
+    known_schemes = {"B0", "R1a", "R1b-x30", "R1b-k3", "R2"}
+    if not ordered_schemes or set(ordered_schemes) - known_schemes:
+        raise ValueError(f"unknown or empty reference schemes: {ordered_schemes}")
+    if "R2" in ordered_schemes:
+        if raw_x30_window_scores is None:
+            raise ValueError("R2 requires raw-x30 per-window scores")
+        r2_refs = sp_ref_keep_ids(
+            raw_x30_window_scores, refs, q=r2_exclusion_fraction
+        )
+        if not len(r2_refs):
+            r2_refs = refs
+        ref_columns = {int(ref_id): index for index, ref_id in enumerate(refs)}
+        r2_columns = np.asarray(
+            [ref_columns[int(ref_id)] for ref_id in r2_refs], dtype=np.int64
+        )
+    else:
+        r2_refs = refs
+        r2_columns = np.arange(len(refs), dtype=np.int64)
+    result = {
+        scheme: np.empty(
+            (query_stop - query_start, x.shape[1]), dtype=np.float32
+        )
+        for scheme in ordered_schemes
+    }
+    if device == "cuda":
+        import torch
+
+        normalized_reference_bank = torch.as_tensor(
+            np.ascontiguousarray(x[refs]), dtype=torch.float32, device="cuda"
+        )
+        normalized_reference_bank = (
+            normalized_reference_bank
+            / normalized_reference_bank.norm(dim=-1, keepdim=True).clamp_min(1e-12)
+        )
+    elif device == "cpu":
+        normalized_reference_bank = normalize_features(x[refs])
+    else:
+        raise ValueError("device must be 'cpu' or 'cuda'")
+    # Keep the full query×patch×reference distance output bounded while
+    # normalizing/transferring the reference bank less often than once per
+    # four-query CUDA minibatch. patch_distance_matrix still computes in
+    # ``query_batch`` minibatches internally.
+    distance_chunk = max(query_batch, min(64, query_stop - query_start))
+    for q0 in range(query_start, query_stop, distance_chunk):
+        query_ids = np.arange(
+            q0, min(query_stop, q0 + distance_chunk), dtype=np.int64
+        )
+        distances = patch_distance_matrix(
+            x, refs, query_ids=query_ids,
+            query_batch=query_batch, ref_batch=ref_batch, device=device,
+            normalized_reference_bank=normalized_reference_bank,
+        )
+        base_masks = np.stack([
+            legal_reference_mask(starts, int(q), refs, W)
+            for q in query_ids
+        ])
+        baseline_chunk = x30_patch_reduce_many(
+            distances,
+            base_masks,
+            fraction=x_fraction,
+            device=device,
+        )
+        for local_index, q in enumerate(query_ids):
+            allowed_base = base_masks[local_index]
+            baseline_patch = baseline_chunk[local_index]
+            for scheme in ordered_schemes:
+                if scheme == "B0":
+                    result[scheme][q - query_start] = baseline_patch
+                elif scheme == "R1a":
+                    allowed = legal_reference_mask(
+                        starts, int(q), refs, r1a_gap
+                    )
+                    candidate = x30_patch_reduce_one(
+                        distances[local_index], allowed,
+                        fraction=x_fraction, device=device,
+                    )
+                    result[scheme][q - query_start] = apply_fallback(
+                        candidate, baseline_patch,
+                        eligible_count=int(allowed.sum()),
+                    )
+                elif scheme == "R2":
+                    allowed = legal_reference_mask(
+                        starts, int(q), r2_refs, W
+                    )
+                    candidate = x30_patch_reduce_one(
+                        distances[local_index][:, r2_columns],
+                        allowed,
+                        fraction=x_fraction,
+                        device=device,
+                    )
+                    result[scheme][q - query_start] = apply_fallback(
+                        candidate, baseline_patch,
+                        eligible_count=int(allowed.sum()),
+                    )
+                else:
+                    block_distances, _ = block_min_patch_distances(
+                        distances[local_index], starts, int(q), refs,
+                        block_width=r1b_block_width, overlap_gap=W,
+                    )
+                    candidate = (
+                        x30_patch_reduce_one(
+                            block_distances,
+                            np.isfinite(block_distances).all(axis=0),
+                            fraction=x_fraction,
+                            device=device,
+                        )
+                        if scheme == "R1b-x30"
+                        else kth_patch_reduce(block_distances, 3)
+                    )
+                    result[scheme][q - query_start] = apply_fallback(
+                        candidate, baseline_patch,
+                        eligible_count=block_distances.shape[1],
+                    )
+    return result
+
+
 def score_patch_grid(
     features: np.ndarray,
     starts: np.ndarray,
@@ -483,75 +932,30 @@ def score_patch_grid(
     query_batch: int = 4,
     ref_batch: int = 32,
     device: str = "cpu",
+    r1a_gap: int = R1A_GAP,
+    r1b_block_width: int = R1B_BLOCK_WIDTH,
+    r2_exclusion_fraction: float = R2_EXCLUSION_FRACTION,
+    x_fraction: float = 0.30,
+    query_start: int = 0,
+    query_stop: int | None = None,
 ) -> np.ndarray:
-    """Compute patch-grid scores without materializing all Q×P×R distances."""
-    x = np.asarray(features, dtype=np.float32)
-    starts = np.asarray(starts, dtype=np.int64)
-    refs = np.asarray(ref_ids, dtype=np.int64)
-    if len(x) != len(starts):
-        raise ValueError("features and starts must have matching view counts")
-    if scheme not in {"B0", "R1a", "R1b-x30", "R1b-k3", "R2"}:
-        raise ValueError(f"unknown reference scheme {scheme!r}")
-    if scheme == "R2":
-        if raw_x30_window_scores is None:
-            raise ValueError("R2 requires raw-x30 per-window scores")
-        scoring_refs = sp_ref_keep_ids(raw_x30_window_scores, refs)
-        if not len(scoring_refs):
-            scheme = "B0"
-            scoring_refs = refs
-        else:
-            refs_for_score = scoring_refs
-    else:
-        refs_for_score = refs
-    result = np.empty((len(x), x.shape[1]), dtype=np.float32)
-    for q0 in range(0, len(x), query_batch):
-        query_ids = np.arange(q0, min(len(x), q0 + query_batch), dtype=np.int64)
-        distances = patch_distance_matrix(
-            x, refs_for_score, query_ids=query_ids,
-            query_batch=query_batch, ref_batch=ref_batch, device=device,
-        )
-        baseline_distances = distances
-        if scheme not in {"B0"} and not np.array_equal(refs_for_score, refs):
-            baseline_distances = patch_distance_matrix(
-                x, refs, query_ids=query_ids, query_batch=query_batch,
-                ref_batch=ref_batch, device=device,
-            )
-        for local_index, q in enumerate(query_ids):
-            allowed_base = legal_reference_mask(starts, int(q), refs, W)
-            baseline_patch = x30_patch_reduce(
-                baseline_distances[local_index], allowed_base
-            )
-            if scheme == "B0":
-                result[q] = baseline_patch
-            elif scheme == "R1a":
-                allowed = legal_reference_mask(starts, int(q), refs, R1A_GAP)
-                candidate = x30_patch_reduce(distances[local_index], allowed)
-                result[q] = apply_fallback(
-                    candidate, baseline_patch, eligible_count=int(allowed.sum())
-                )
-            elif scheme == "R2":
-                allowed = legal_reference_mask(
-                    starts, int(q), refs_for_score, W
-                )
-                candidate = x30_patch_reduce(distances[local_index], allowed)
-                result[q] = apply_fallback(
-                    candidate, baseline_patch, eligible_count=int(allowed.sum())
-                )
-            else:
-                block_distances, _ = block_min_patch_distances(
-                    distances[local_index], starts, int(q), refs_for_score,
-                    block_width=R1B_BLOCK_WIDTH, overlap_gap=W,
-                )
-                candidate = (
-                    x30_patch_reduce(block_distances)
-                    if scheme == "R1b-x30"
-                    else kth_patch_reduce(block_distances, 3)
-                )
-                result[q] = apply_fallback(
-                    candidate, baseline_patch,
-                    eligible_count=block_distances.shape[1],
-                )
-    return result
+    """Compute one patch grid without materializing all Q×P×R distances."""
+    return score_patch_grid_variants(
+        features,
+        starts,
+        ref_ids,
+        schemes=(scheme,),
+        raw_x30_window_scores=raw_x30_window_scores,
+        query_batch=query_batch,
+        ref_batch=ref_batch,
+        device=device,
+        r1a_gap=r1a_gap,
+        r1b_block_width=r1b_block_width,
+        r2_exclusion_fraction=r2_exclusion_fraction,
+        x_fraction=x_fraction,
+        query_start=query_start,
+        query_stop=query_stop,
+    )[scheme]
 
 
 def patch_grids_to_official_points(
@@ -559,6 +963,9 @@ def patch_grids_to_official_points(
     starts: np.ndarray,
     length: int,
     harness_dir: Path,
+    *,
+    device: str = "cpu",
+    interpolation_batch: int = 128,
 ) -> np.ndarray:
     """Use S4_BENCH interpolation, top-row view reduction, stitching and tail."""
     sys.path.insert(0, str(Path(harness_dir).resolve()))
@@ -568,15 +975,26 @@ def patch_grids_to_official_points(
 
     grids = np.asarray(patch_grids, dtype=np.float32)
     starts = np.asarray(starts, dtype=np.int64)
+    if interpolation_batch < 1:
+        raise ValueError("interpolation_batch must be positive")
     side = int(round(math.sqrt(grids.shape[1])))
     if side * side != grids.shape[1] or len(grids) != len(starts):
         raise ValueError("patch grids must be square and match the view starts")
+    top_rows = max(1, int(math.ceil(side * 0.25)))
+    vectors = np.empty((len(grids), W), dtype=np.float32)
     with torch.no_grad():
-        grid = torch.from_numpy(grids.reshape(-1, side, side))
-        image = F.interpolate(grid.unsqueeze(1), size=(W, W), mode="bilinear").squeeze(1)
-        top_rows = max(1, int(math.ceil(side * 0.25)))
-        view_scores = torch.topk(image, top_rows, dim=-2).values.mean(dim=-2)
-        vectors = view_scores.cpu().numpy()
+        for start in range(0, len(grids), interpolation_batch):
+            stop = min(len(grids), start + interpolation_batch)
+            grid = torch.from_numpy(
+                np.ascontiguousarray(grids[start:stop].reshape(-1, side, side))
+            ).to(device)
+            image = F.interpolate(
+                grid.unsqueeze(1), size=(W, W), mode="bilinear"
+            ).squeeze(1)
+            view_scores = torch.topk(
+                image, top_rows, dim=-2
+            ).values.mean(dim=-2)
+            vectors[start:stop] = view_scores.cpu().numpy()
     stitched = s4_vit4ts.stitch_vectors(vectors, starts, int(length))
     aligned = s4_vit4ts.align_upstream(None, stitched, int(length), len(starts))
     if len(aligned) != int(length) or not np.isfinite(aligned).all():
@@ -597,11 +1015,54 @@ def score_visual_component(
     query_batch: int = 4,
     ref_batch: int = 32,
     device: str = "cpu",
+    scratch_dir: Path | None = None,
+    r1a_gap: int = R1A_GAP,
+    r1b_block_width: int = R1B_BLOCK_WIDTH,
+    r2_exclusion_fraction: float = R2_EXCLUSION_FRACTION,
+    x_fraction: float = 0.30,
+    t7_pool_k: int = T7_POOL_K,
+    prepared_scale_features: Mapping[int, np.ndarray] | None = None,
 ) -> np.ndarray:
     """Full visual scoring adapter used by the nested runner callback."""
     source = np.asarray(tokens, dtype=np.float32)
     scheme = reference_component or "B0"
-    scale_features = prepare_t7_scales(source) if use_t7 else {1: fit_pcw(source)}
+    scratch_dir = Path(scratch_dir) if scratch_dir is not None else None
+    if prepared_scale_features is not None:
+        scale_features = {
+            int(k): np.asarray(value, dtype=np.float32)
+            for k, value in prepared_scale_features.items()
+        }
+        pooled_key = 0 if t7_pool_k == 1 else t7_pool_k
+        required = {1, pooled_key} if use_t7 else {1}
+        if not required.issubset(scale_features):
+            raise ValueError(
+                f"prepared PCW scales must include {sorted(required)}"
+            )
+    else:
+        scale_features = (
+            prepare_t7_scales(
+                source,
+                pool_k=t7_pool_k,
+                scratch_dir=scratch_dir,
+                harness_dir=harness_dir,
+                device=device,
+            )
+            if use_t7
+            else {
+                1: (
+                    fit_pcw_official(
+                        source,
+                        harness_dir=harness_dir,
+                        scratch_dir=scratch_dir / "k1",
+                    )
+                    if device == "cuda"
+                    else fit_pcw(
+                        source,
+                        scratch_dir=(scratch_dir / "k1" if scratch_dir else None),
+                    )
+                )
+            }
+        )
     scale_points = []
     for k in sorted(scale_features):
         raw_scores = raw_x30_window_scores
@@ -610,16 +1071,21 @@ def score_visual_component(
             raw_grid = score_patch_grid(
                 raw_features, starts, ref_ids, scheme="B0",
                 query_batch=query_batch, ref_batch=ref_batch, device=device,
+                x_fraction=x_fraction,
             )
             raw_scores = raw_grid.mean(axis=1)
         grids = score_patch_grid(
             scale_features[k], starts, ref_ids, scheme=scheme,
             raw_x30_window_scores=raw_scores,
             query_batch=query_batch, ref_batch=ref_batch, device=device,
+            r1a_gap=r1a_gap,
+            r1b_block_width=r1b_block_width,
+            r2_exclusion_fraction=r2_exclusion_fraction,
+            x_fraction=x_fraction,
         )
         scale_points.append(
             patch_grids_to_official_points(
-                grids, starts, int(series_length), harness_dir
+                grids, starts, int(series_length), harness_dir, device=device
             )
         )
     if use_t7:
@@ -905,6 +1371,15 @@ def fuse_rank_scores(
     return ((1.0 - weight) * rank_percentile(v) + weight * rank_percentile(e))
 
 
+def fuse_gated_expert_score(
+    current: np.ndarray, expert: np.ndarray | None, weight: float = 0.5,
+) -> np.ndarray:
+    """Keep gate-disabled series byte-for-byte at the current score."""
+    if expert is None:
+        return np.asarray(current, dtype=np.float32).copy()
+    return fuse_rank_scores(current, expert, weight=weight)
+
+
 def _group_values(
     values_by_id: Mapping[str, float], groups_by_id: Mapping[str, str],
 ) -> tuple[np.ndarray, tuple[str, ...]]:
@@ -971,7 +1446,7 @@ def admission_diagnostics(
     """PREREG §2 complementarity admission using train-fold series only."""
     gap_by_id: dict[str, float] = {}
     correlations: list[float] = []
-    for sid in visual_vus.keys() & expert_vus.keys():
+    for sid in sorted(visual_vus.keys() & expert_vus.keys()):
         v_vus, e_vus = float(visual_vus[sid]), float(expert_vus[sid])
         if not np.isfinite(v_vus) or not np.isfinite(e_vus):
             continue
@@ -1183,6 +1658,21 @@ def _ordered_candidates(slot: str, hydra_available: bool) -> tuple[str, ...]:
     raise ValueError(f"unknown slot {slot!r}")
 
 
+def _metric_vus(result: Mapping, sid: str, arm: str) -> float:
+    status = str(result.get("metric_status", "ok"))
+    if status != "ok":
+        raise RuntimeError(
+            f"{sid}: fail-closed official metric status for {arm}: "
+            f"{status}; {result.get('official_error', '')}"
+        )
+    value = float(result.get("VUS-PR", np.nan))
+    if not np.isfinite(value):
+        raise RuntimeError(
+            f"{sid}: fail-closed non-finite VUS-PR for {arm}"
+        )
+    return value
+
+
 def nested_select(
     train_records: Sequence[Mapping],
     score_fn: Callable[[str, str | None, bool], np.ndarray],
@@ -1210,7 +1700,9 @@ def nested_select(
     current_metrics = {
         sid: metric_fn(sid, current_scores[sid]) for sid in ids
     }
-    current_vus = {sid: float(current_metrics[sid]["VUS-PR"]) for sid in ids}
+    current_vus = {
+        sid: _metric_vus(current_metrics[sid], sid, "current") for sid in ids
+    }
     audit = []
     selected: dict[str, str | None] = {"R": None, "T": None, "H": None}
 
@@ -1237,17 +1729,21 @@ def nested_select(
                 expert_vus: dict[str, float] = {}
                 visual_by_id: dict[str, np.ndarray] = {}
                 expert_by_id: dict[str, np.ndarray] = {}
+                disabled_ids: set[str] = set()
                 for sid in ids:
                     expert = expert_score_fn(sid, candidate)
                     visual_by_id[sid] = current_scores[sid]
                     if expert is None:
-                        # An ACF-disabled H1 is the visual baseline, not an
-                        # artificial missing case that could pass admission.
+                        # The gate-off score equals the current combination.
+                        # Its admission contribution is therefore exactly zero.
+                        disabled_ids.add(sid)
                         expert = current_scores[sid]
                     expert = np.asarray(expert, dtype=np.float32)
                     expert_by_id[sid] = expert
                     visual_vus[sid] = current_vus[sid]
-                    expert_vus[sid] = float(metric_fn(sid, expert)["VUS-PR"])
+                    expert_vus[sid] = _metric_vus(
+                        metric_fn(sid, expert), sid, f"expert:{candidate}"
+                    )
                 diag = admission_diagnostics(
                     visual_vus, expert_vus, visual_by_id, expert_by_id, groups
                 )
@@ -1255,12 +1751,18 @@ def nested_select(
                 if not diag["admitted"]:
                     continue
                 scores = {
-                    sid: fuse_rank_scores(current_scores[sid], expert_by_id[sid])
+                    sid: fuse_gated_expert_score(
+                        current_scores[sid],
+                        None if sid in disabled_ids else expert_by_id[sid],
+                    )
                     for sid in ids
                 }
             candidate_scores[candidate] = scores
             candidate_metrics[candidate] = {
-                sid: float(metric_fn(sid, scores[sid])["VUS-PR"]) for sid in ids
+                sid: _metric_vus(
+                    metric_fn(sid, scores[sid]), sid, candidate
+                )
+                for sid in ids
             }
 
         deltas = {
@@ -1304,6 +1806,25 @@ def nested_select(
         "train_vus": current_vus,
         "selection_audit": audit,
     }
+
+
+def select_final_combination(
+    records: Sequence[Mapping],
+    score_fn: Callable[[str, str | None, bool], np.ndarray],
+    metric_fn: Callable[[str, np.ndarray], Mapping[str, object]],
+    expert_score_fn: Callable[[str, str], np.ndarray | None],
+    *,
+    hydra_available: bool,
+) -> dict:
+    """Run the frozen full-pool selector using S7-A1's fixed fold number 0."""
+    return nested_select(
+        records,
+        score_fn,
+        metric_fn,  # type: ignore[arg-type]
+        expert_score_fn,
+        fold=FINAL_SELECTION_FOLD,
+        hydra_available=hydra_available,
+    )
 
 
 def nested_outer_evaluate(
@@ -1386,6 +1907,8 @@ def nested_outer_evaluate(
                     combo = fuse_rank_scores(combo, np.asarray(expert))
             base_metrics = cached_metric(sid, base)
             combo_metrics = cached_metric(sid, combo)
+            base_vus = _metric_vus(base_metrics, sid, "outer:B0")
+            combo_vus = _metric_vus(combo_metrics, sid, "outer:combo")
             oof.append({
                 "id": sid,
                 "group_id": str(row["group_id"]),
@@ -1394,11 +1917,9 @@ def nested_outer_evaluate(
                 "selected_R": choice["selected"]["R"],
                 "selected_T": choice["selected"]["T"],
                 "selected_H": h_name,
-                "B0_VUS-PR": float(base_metrics["VUS-PR"]),
-                "combo_VUS-PR": float(combo_metrics["VUS-PR"]),
-                "delta_VUS-PR": (
-                    float(combo_metrics["VUS-PR"]) - float(base_metrics["VUS-PR"])
-                ),
+                "B0_VUS-PR": base_vus,
+                "combo_VUS-PR": combo_vus,
+                "delta_VUS-PR": combo_vus - base_vus,
                 "B0_AP": float(base_metrics.get("AUC-PR", np.nan)),
                 "combo_AP": float(combo_metrics.get("AUC-PR", np.nan)),
             })
@@ -1421,18 +1942,18 @@ def nested_outer_evaluate(
                 single_specs.append((expert_name, fused))
             for component, single_score in single_specs:
                 single_metrics = cached_metric(sid, single_score)
+                single_vus = _metric_vus(
+                    single_metrics, sid, f"outer:single:{component}"
+                )
                 single_component_oof.append({
                     "id": sid,
                     "group_id": str(row["group_id"]),
                     "fold": fold,
                     "stratum": str(row["stratum"]),
                     "component": component,
-                    "B0_VUS-PR": float(base_metrics["VUS-PR"]),
-                    "component_VUS-PR": float(single_metrics["VUS-PR"]),
-                    "delta_VUS-PR": (
-                        float(single_metrics["VUS-PR"])
-                        - float(base_metrics["VUS-PR"])
-                    ),
+                    "B0_VUS-PR": base_vus,
+                    "component_VUS-PR": single_vus,
+                    "delta_VUS-PR": single_vus - base_vus,
                 })
     if len(oof) != len(records) or len({r["id"] for r in oof}) != len(records):
         raise AssertionError("outer fold assignment did not evaluate each ID once")
@@ -1509,18 +2030,68 @@ def build_official_eva_table(
     return output
 
 
+def fail_closed_common_cohort(
+    records: Sequence[Mapping],
+    metrics_by_arm: Mapping[str, Mapping[str, Mapping]],
+    *,
+    max_fraction: float = FAIL_CLOSED_MAX_FRACTION,
+) -> tuple[list[Mapping], list[dict]]:
+    """Apply S7-A1's shared exclusion mask before any arm is compared."""
+    ids = [str(row["id"]) for row in records]
+    if len(ids) != len(set(ids)):
+        raise ValueError("fail-closed cohort contains duplicate IDs")
+    if not 0.0 <= float(max_fraction) <= 1.0:
+        raise ValueError("max_fraction must be in [0,1]")
+    failures: dict[str, list[dict]] = {sid: [] for sid in ids}
+    for arm in sorted(metrics_by_arm):
+        arm_rows = metrics_by_arm[arm]
+        for sid in ids:
+            result = arm_rows.get(sid)
+            if result is None:
+                failures[sid].append({
+                    "arm": arm, "reason": "missing_metric_result",
+                })
+                continue
+            status = str(result.get("metric_status", "ok"))
+            value = float(result.get("VUS-PR", np.nan))
+            if status != "ok":
+                failures[sid].append({
+                    "arm": arm,
+                    "reason": status,
+                    "detail": str(result.get("official_error", "")),
+                })
+            elif not np.isfinite(value):
+                failures[sid].append({
+                    "arm": arm, "reason": "non_finite_VUS-PR",
+                })
+    excluded = [
+        {"id": sid, "reasons": failures[sid]}
+        for sid in ids if failures[sid]
+    ]
+    fraction = len(excluded) / len(ids) if ids else 0.0
+    if fraction > max_fraction:
+        raise RuntimeError(
+            "S7-A1 fail-closed exclusion limit exceeded: "
+            f"{len(excluded)}/{len(ids)} ({fraction:.6%}) > "
+            f"{max_fraction:.6%}; stop without selection"
+        )
+    excluded_ids = {row["id"] for row in excluded}
+    retained = [row for row in records if str(row["id"]) not in excluded_ids]
+    return retained, excluded
+
+
 def official_metric_fn(
     data_dir: Path,
     manifest_by_id: Mapping[str, Mapping],
     *,
     harness_dir: Path,
     method_name: str = "S7_candidate",
-) -> Callable[[str, np.ndarray], dict[str, float]]:
+) -> Callable[[str, np.ndarray], dict[str, object]]:
     """Create an evaluator backed only by stage4/harness/s4_metrics.evaluate_one."""
     sys.path.insert(0, str(Path(harness_dir).resolve()))
     import s4_metrics
 
-    def evaluate(sid: str, score: np.ndarray) -> dict[str, float]:
+    def evaluate(sid: str, score: np.ndarray) -> dict[str, object]:
         row = manifest_by_id[str(sid)]
         record = s4_metrics.load_record(Path(data_dir), str(sid))
         output = s4_metrics.evaluate_one(
@@ -1534,14 +2105,31 @@ def official_metric_fn(
             np.asarray(record["x"], dtype=np.float64),
             {method_name: np.asarray(score, dtype=np.float64)},
         )
-        result = {}
+        result: dict[str, object] = {}
+        official_errors = []
+        metric_status = []
         for item in output:
-            if (
-                item["method"] == method_name
-                and item["scope"] == "whole_series"
-                and item["metric"] in {"VUS-PR", "AUC-PR"}
-            ):
+            if item["method"] != method_name or item["scope"] != "whole_series":
+                continue
+            if item["metric"] == "official_error":
+                official_errors.append(str(item["value"]))
+            elif item["metric"] == "official_vus_pr_status":
+                metric_status.append(str(item["value"]))
+            elif item["metric"] in {"VUS-PR", "AUC-PR"}:
                 result[str(item["metric"])] = float(item["value"])
+        if official_errors:
+            result["metric_status"] = "official_error"
+            result["official_error"] = " | ".join(official_errors)
+        elif "VUS-PR" not in result:
+            result["metric_status"] = (
+                metric_status[0] if metric_status else "missing_VUS-PR_row"
+            )
+        elif not np.isfinite(float(result["VUS-PR"])):
+            result["metric_status"] = (
+                metric_status[0] if metric_status else "non_finite_VUS-PR"
+            )
+        else:
+            result["metric_status"] = "ok"
         return result
 
     return evaluate
