@@ -781,19 +781,25 @@ def deterministic_pilot_ids(records: list[dict], lengths_by_id: dict[str, int]) 
 
 def records_for_slot(
     records: list[dict],
-    slot: int,
+    slot: int | None,
     *,
+    shard: int | None = None,
     pilot_ids: set[str] | None = None,
 ) -> list[dict]:
-    """Assign all pilot IDs to the chosen free slot; shard only full runs."""
-    if int(slot) not in range(6):
+    """Assign pilot IDs freely; full-run shards are independent of GPU slots."""
+    if slot is not None and int(slot) not in range(6):
         raise ValueError("slot must be one of the six canonical GPU slots")
     if pilot_ids is not None:
         return [
             row for row in records if str(row["id"]) in pilot_ids
         ]
+    if shard is None and slot is None:
+        raise ValueError("a GPU slot or explicit work shard is required")
+    shard_id = int(slot) if shard is None else int(shard)
+    if shard_id not in range(6):
+        raise ValueError("shard must be one of the six canonical work shards")
     return [
-        row for index, row in enumerate(records) if index % 6 == int(slot)
+        row for index, row in enumerate(records) if index % 6 == shard_id
     ]
 
 
@@ -809,6 +815,58 @@ def _pid_is_running(pid: int) -> bool:
 
 def _slot_owner_path(lock_dir: Path) -> Path:
     return lock_dir / "owner.json"
+
+
+def _parse_slot_owner_text(text: str) -> dict:
+    """Parse the JSON and key=value owner formats used by shared slot users."""
+    value = text.strip()
+    if not value:
+        return {}
+    try:
+        parsed = json.loads(value)
+    except json.JSONDecodeError:
+        parsed = None
+    if isinstance(parsed, dict):
+        return parsed
+    fields = {}
+    for line in value.splitlines():
+        key, separator, item = line.partition("=")
+        if separator:
+            fields[key.strip()] = item.strip()
+    return fields
+
+
+def _read_slot_owner(lock_dir: Path) -> tuple[dict, str]:
+    """Read owner metadata without changing the lock directory."""
+    for name in ("owner.json", "owner"):
+        owner_path = Path(lock_dir) / name
+        try:
+            text = owner_path.read_text()
+        except FileNotFoundError:
+            continue
+        except OSError:
+            continue
+        owner = _parse_slot_owner_text(text)
+        if owner:
+            return owner, name
+    return {}, "unreadable"
+
+
+def _slot_owner_description(owner: dict, source: str) -> str:
+    agent = str(owner.get("agent") or owner.get("owner") or "unknown agent")
+    pid = str(owner.get("pid") or "unknown PID")
+    host = str(owner.get("host") or "unknown host")
+    return f"{agent} (PID {pid}, host {host}; metadata={source})"
+
+
+def _is_s7_slot_owner(owner: dict, source: str) -> bool:
+    agent = str(owner.get("agent", ""))
+    return (
+        source == "owner.json"
+        and agent in {"S7_P1_STREAM", "S7_P1_B0_PARITY"}
+        and bool(owner.get("run_id"))
+        and "slot" in owner
+    )
 
 
 def acquire_shared_gpu_slot(
@@ -827,22 +885,30 @@ def acquire_shared_gpu_slot(
         try:
             lock_dir.mkdir()
         except FileExistsError:
-            owner_path = _slot_owner_path(lock_dir)
+            owner, owner_source = _read_slot_owner(lock_dir)
+            description = _slot_owner_description(owner, owner_source)
+            if not _is_s7_slot_owner(owner, owner_source):
+                raise RuntimeError(
+                    f"GPU slot {slot} is occupied by {description}; "
+                    f"left lock untouched: {lock_dir}"
+                )
             try:
-                owner = json.loads(owner_path.read_text())
                 owner_host = str(owner["host"])
                 owner_pid = int(owner["pid"])
-            except (OSError, ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
+            except (ValueError, TypeError, KeyError) as exc:
                 raise RuntimeError(
-                    f"GPU slot lock exists without readable owner metadata: {lock_dir}"
+                    f"GPU slot {slot} is occupied by unreadable S7 owner "
+                    f"metadata ({description}); left lock untouched: {lock_dir}"
                 ) from exc
             if owner_host != socket.gethostname():
                 raise RuntimeError(
-                    f"GPU slot {slot} is owned by another host ({owner_host})"
+                    f"GPU slot {slot} is occupied by {description}; "
+                    f"left lock untouched: {lock_dir}"
                 )
             if _pid_is_running(owner_pid):
                 raise RuntimeError(
-                    f"GPU slot {slot} is already reserved by live PID {owner_pid}"
+                    f"GPU slot {slot} is occupied by {description}; "
+                    f"left lock untouched: {lock_dir}"
                 )
             stale = lock_dir.with_name(
                 f".{lock_dir.name}.stale.{time.time_ns()}.{owner_pid}"
@@ -911,10 +977,8 @@ def release_shared_gpu_slot(lock_dir: Path, *, run_id: str) -> None:
     try:
         owner = json.loads(owner_path.read_text())
     except FileNotFoundError:
-        try:
-            lock_dir.rmdir()
-        except OSError:
-            pass
+        # The owner marker may have been replaced or removed by someone else.
+        # Without proof of ownership, never remove even an empty lock directory.
         return
     if (
         int(owner.get("pid", -1)) != os.getpid()

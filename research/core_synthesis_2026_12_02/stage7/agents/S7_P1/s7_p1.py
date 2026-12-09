@@ -366,14 +366,22 @@ def block_min_patch_distances(
         raise ValueError("block_width must be positive")
     allowed = legal_reference_mask(starts, query_index, ref_ids, overlap_gap)
     block_ids = starts[ref_ids] // int(block_width)
-    present = np.unique(block_ids[allowed])
+    legal_columns = np.flatnonzero(allowed)
+    present = np.unique(block_ids[legal_columns])
     if not len(present):
         return np.empty((distances.shape[0], 0), dtype=np.float32), present
-    mins = np.full((distances.shape[0], len(present)), np.inf, dtype=np.float64)
-    for col, block_id in enumerate(present):
-        members = allowed & (block_ids == block_id)
-        if np.any(members):
-            mins[:, col] = np.min(distances[:, members], axis=1)
+    # Group the legal columns by block, then reduce each contiguous group in
+    # one NumPy call instead of launching one reduction per block.
+    legal_block_ids = block_ids[legal_columns]
+    order = np.argsort(legal_block_ids, kind="stable")
+    ordered_columns = legal_columns[order]
+    ordered_block_ids = legal_block_ids[order]
+    group_starts = np.r_[
+        0, np.flatnonzero(np.diff(ordered_block_ids)) + 1
+    ]
+    mins = np.minimum.reduceat(
+        distances[:, ordered_columns], group_starts, axis=1
+    )
     mins[~np.isfinite(mins)] = np.inf
     return mins.astype(np.float32), present.astype(np.int64)
 
@@ -1018,7 +1026,7 @@ def score_patch_grid_variant_specs(
 
     # Small query chunks bound host-side [Q,P,R] distances while keeping one
     # normalized reference bank resident for the entire sensitivity sweep.
-    distance_chunk = max(query_batch, min(32, query_batch * 8))
+    distance_chunk = max(query_batch, (32 // query_batch) * query_batch)
     for q0 in range(0, len(x), distance_chunk):
         query_ids = np.arange(q0, min(len(x), q0 + distance_chunk), dtype=np.int64)
         distances = patch_distance_matrix(
@@ -2271,6 +2279,7 @@ def official_metric_fn(
     data_dir: Path,
     manifest_by_id: Mapping[str, Mapping],
     *,
+    expected_b0_score_sha256: Mapping[str, str],
     harness_dir: Path,
     metric_scope: str,
     method_name: str = "S7_candidate",
@@ -2279,9 +2288,12 @@ def official_metric_fn(
 
     Candidate-arm official metrics remain unauthorized until the separate R10
     evaluation approval. Requiring the explicit scope here prevents accidental
-    metric reads/computation through a generic callback.
+    metric reads/computation through a generic callback. The stored B0 digest
+    additionally binds each allowed metric input to the score-store B0 vector.
     """
     assert_official_metric_allowed(metric_scope, "B0")
+    if not expected_b0_score_sha256:
+        raise ValueError("B0 parity requires stored per-ID B0 score digests")
     sys.path.insert(0, str(Path(harness_dir).resolve()))
     import s4_metrics
 
@@ -2289,6 +2301,17 @@ def official_metric_fn(
         sid: str, score: np.ndarray, *, arm: str,
     ) -> dict[str, object]:
         assert_official_metric_allowed(metric_scope, arm)
+        expected_digest = expected_b0_score_sha256.get(str(sid))
+        if expected_digest is None:
+            raise PermissionError(
+                f"{sid}: no stored B0 score digest is authorized for parity"
+            )
+        score_f32 = np.ascontiguousarray(score, dtype=np.float32)
+        actual_digest = hashlib.sha256(score_f32.view(np.uint8)).hexdigest()
+        if actual_digest != expected_digest:
+            raise PermissionError(
+                f"{sid}: official metric input does not match stored B0 score SHA-256"
+            )
         row = manifest_by_id[str(sid)]
         record = s4_metrics.load_record(Path(data_dir), str(sid))
         output = s4_metrics.evaluate_one(
@@ -2300,7 +2323,7 @@ def official_metric_fn(
             ),
             np.asarray(record["label"], dtype=np.uint8),
             np.asarray(record["x"], dtype=np.float64),
-            {method_name: np.asarray(score, dtype=np.float64)},
+            {method_name: np.asarray(score_f32, dtype=np.float64)},
         )
         result: dict[str, object] = {}
         official_errors = []

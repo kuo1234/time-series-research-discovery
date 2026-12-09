@@ -446,10 +446,11 @@ class S7SyntheticTests(unittest.TestCase):
             stale = root / "gpu_slot2.lock"
             stale.mkdir()
             (stale / "owner.json").write_text(json.dumps({
-                "agent": "S4_BENCH",
+                "agent": "S7_P1_STREAM",
                 "host": s7_encoder.socket.gethostname(),
                 "pid": 2_000_000_000,
                 "run_id": "stale",
+                "slot": 2,
             }))
             lock = s7_encoder.acquire_shared_gpu_slot(
                 central, 2, agent="S7_TEST", run_id="test-run",
@@ -477,6 +478,67 @@ class S7SyntheticTests(unittest.TestCase):
             )
             s7_encoder.release_shared_gpu_slot(lock, run_id="test-run")
             self.assertFalse(lock.exists())
+
+    def test_shared_slot_foreign_owner_formats_are_read_only_and_identified(self):
+        foreign_owners = (
+            (
+                "owner",
+                json.dumps({
+                    "agent": "S6_W0",
+                    "pid": 2468,
+                    "host": "spark-3994",
+                }) + "\n",
+                ("S6_W0", "2468", "spark-3994"),
+            ),
+            (
+                "owner",
+                "agent=S5_P5\npid=1357\nhost=kuo\nstarted_utc=now\n",
+                ("S5_P5", "1357", "kuo"),
+            ),
+            (
+                "owner.json",
+                json.dumps({
+                    "agent": "S4_BENCH",
+                    "pid": 9876,
+                    "host": "kuo",
+                    "run_id": "foreign-stale",
+                    "slot": 3,
+                }) + "\n",
+                ("S4_BENCH", "9876", "kuo"),
+            ),
+        )
+        for index, (name, content, expected) in enumerate(foreign_owners):
+            with self.subTest(owner_format=name, agent=expected[0]), tempfile.TemporaryDirectory() as work:
+                root = Path(work) / "S4_LEDGER"
+                root.mkdir()
+                central = root / "stage4_ledger.jsonl"
+                central.write_text("")
+                lock = root / f"gpu_slot{index}.lock"
+                lock.mkdir()
+                owner_path = lock / name
+                owner_path.write_text(content)
+                before = owner_path.read_bytes()
+                with self.assertRaises(RuntimeError) as caught:
+                    s7_encoder.acquire_shared_gpu_slot(
+                        central,
+                        index,
+                        agent="S7_TEST",
+                        run_id="must-not-acquire",
+                        max_runtime_seconds=3300,
+                    )
+                message = str(caught.exception)
+                for field in expected:
+                    self.assertIn(field, message)
+                self.assertEqual(owner_path.read_bytes(), before)
+                self.assertTrue(lock.is_dir())
+                self.assertEqual(list(root.glob(f".gpu_slot{index}.lock.stale.*")), [])
+
+    def test_release_without_own_owner_marker_leaves_lock_untouched(self):
+        with tempfile.TemporaryDirectory() as work:
+            lock = Path(work) / "gpu_slot4.lock"
+            lock.mkdir()
+            s7_encoder.release_shared_gpu_slot(lock, run_id="not-owner")
+            self.assertTrue(lock.is_dir())
 
     def test_central_ledger_must_be_existing_canonical_path(self):
         with tempfile.TemporaryDirectory() as work:
@@ -726,6 +788,18 @@ class S7SyntheticTests(unittest.TestCase):
         ]
         self.assertEqual(set.union(*shards), {row["id"] for row in records})
         self.assertEqual(sum(map(len, shards)), len(records))
+        self.assertEqual(
+            [row["id"] for row in s7_encoder.records_for_slot(
+                records, 5, shard=0
+            )],
+            [row["id"] for row in records if int(row["id"].split("-")[1]) % 6 == 0],
+        )
+        self.assertEqual(
+            [row["id"] for row in s7_encoder.records_for_slot(
+                records, None, pilot_ids=pilot_ids
+            )],
+            expected,
+        )
 
     def test_saved_s4_token_loader_accepts_4d_and_3d_layouts(self):
         for layout in ("grid4d", "flat3d"):
@@ -791,6 +865,40 @@ class S7SyntheticTests(unittest.TestCase):
         )
         np.testing.assert_array_equal(fallback, baseline)
         self.assertEqual(float(s7.kth_patch_reduce(blocks, 3)[0]), 7.0)
+
+    def test_vectorized_block_min_is_bitwise_equal_to_reference_loop(self):
+        rng = np.random.default_rng(20261210)
+        starts = np.arange(61, dtype=np.int64) * 60
+        refs = np.sort(rng.choice(len(starts), size=47, replace=False))
+        distances = rng.normal(size=(225, len(refs))).astype(np.float64)
+        distances[:, 3] = np.inf
+
+        def reference(query_index, width, gap):
+            legal = s7.legal_reference_mask(starts, query_index, refs, gap)
+            block_ids = starts[refs] // width
+            present = np.unique(block_ids[legal])
+            mins = np.full((distances.shape[0], len(present)), np.inf)
+            for column, block_id in enumerate(present):
+                members = legal & (block_ids == block_id)
+                if np.any(members):
+                    mins[:, column] = np.min(distances[:, members], axis=1)
+            mins[~np.isfinite(mins)] = np.inf
+            return mins.astype(np.float32), present.astype(np.int64)
+
+        for width in (480, 960, 1920):
+            for query_index, gap in ((0, 240), (19, 480), (60, 240)):
+                with self.subTest(width=width, query=query_index, gap=gap):
+                    expected, expected_ids = reference(query_index, width, gap)
+                    actual, actual_ids = s7.block_min_patch_distances(
+                        distances,
+                        starts,
+                        query_index,
+                        refs,
+                        block_width=width,
+                        overlap_gap=gap,
+                    )
+                    np.testing.assert_array_equal(actual_ids, expected_ids)
+                    np.testing.assert_array_equal(actual, expected)
 
     def test_r2_removal_and_query_local_fallback(self):
         starts = np.array([0, 240, 480, 720, 960])
@@ -1391,6 +1499,32 @@ class S7SyntheticTests(unittest.TestCase):
         ):
             np.testing.assert_array_equal(streamed[arm], variants[scheme])
 
+    def test_variant_query_chunk_is_aligned_for_nonstandard_query_batch(self):
+        n = 40
+        features = np.zeros((n, 225, 8), dtype=np.float32)
+        starts = np.arange(n, dtype=np.int64) * 60
+        refs = np.arange(n, dtype=np.int64)
+        calls = []
+
+        def fake_distances(_features, ref_ids, *, query_ids=None, **_kwargs):
+            qids = np.arange(n) if query_ids is None else np.asarray(query_ids)
+            calls.append(qids.copy())
+            return np.ones((len(qids), 225, len(ref_ids)), dtype=np.float32)
+
+        with mock.patch.object(
+            s7, "patch_distance_matrix", side_effect=fake_distances
+        ):
+            s7.score_patch_grid_variant_specs(
+                features,
+                starts,
+                refs,
+                variant_specs={"B0": {"scheme": "B0"}},
+                raw_x30_window_scores=np.zeros(n, dtype=np.float32),
+                query_batch=6,
+            )
+        self.assertEqual([len(call) for call in calls], [30, 10])
+        self.assertTrue(all(len(call) % 6 == 0 for call in calls[:-1]))
+
     def test_streamed_point_score_store_real_token_shape_and_no_tokens_or_metrics(self):
         rng = np.random.default_rng(20271210)
         n_views = 24
@@ -1494,10 +1628,12 @@ class S7SyntheticTests(unittest.TestCase):
                     args=SimpleNamespace(
                         score_dir=root / "scores",
                         hydra_repo=root,
-                        batch_reserve_seconds=30,
-                        _slot_deadline=time.monotonic() + 60,
                     ),
                     period_acf_fn=lambda _x: 10,
+                    expert_provenance={
+                        "host": "spark-3994",
+                        "hydra_available": True,
+                    },
                 )
             h1.assert_called_once()
             h2.assert_called_once()
@@ -1506,6 +1642,20 @@ class S7SyntheticTests(unittest.TestCase):
                 "real-shape-stream-test",
                 require_expert_scores=True,
             )
+            with mock.patch.object(
+                stream_encoder.common,
+                "assert_kuo_host",
+                return_value="spark-3994",
+            ):
+                matched_complete, _complete_meta = (
+                    stream_encoder._score_store_matches(
+                        root / "scores",
+                        "real-shape-stream-test",
+                        image_sha256="a" * 64,
+                        provenance={"fixture": "real-token-shape"},
+                    )
+                )
+            self.assertTrue(matched_complete)
             self.assertEqual(completed_meta["n_point_score_arms"], 338)
             self.assertEqual(
                 completed_meta["expert_fusion_weights"], [0.3, 0.5, 0.7]
@@ -1589,6 +1739,55 @@ class S7SyntheticTests(unittest.TestCase):
         self.assertEqual(metadata["expert_availability"]["H2"], "unavailable")
         self.assertNotIn("H2", checked["point_scores"])
         self.assertFalse(any("__H2_fusion_" in name for name in checked["point_scores"]))
+
+    def test_cpu_hydra_unavailability_is_global_and_does_not_need_slot_deadline(self):
+        x = np.arange(64, dtype=np.float64)
+        unavailable = {
+            "available": False,
+            "reason": "HYDRA import unavailable on this host",
+        }
+        expected_meta = {"status": "saved"}
+        with (
+            mock.patch.object(
+                s7,
+                "h1_matrix_profile_score",
+                return_value=(None, {"gate_open": False}),
+            ),
+            mock.patch.object(
+                s7, "official_hydra_score",
+                side_effect=AssertionError("unavailable H2 must not run"),
+            ),
+            mock.patch.object(
+                stream_encoder,
+                "append_expert_point_scores",
+                return_value=expected_meta,
+            ) as append,
+        ):
+            result = stream_encoder._append_expert_scores(
+                x,
+                series_id="cpu-h-only",
+                args=SimpleNamespace(
+                    score_dir=Path("unused"),
+                    hydra_repo=Path("unused"),
+                ),
+                period_acf_fn=lambda _values: 8,
+                expert_provenance={"host": "spark-3994"},
+                hydra_status=unavailable,
+            )
+        self.assertIs(result, expected_meta)
+        append.assert_called_once()
+        kwargs = append.call_args.kwargs
+        self.assertIsNone(kwargs["expert_points"]["H2"])
+        self.assertEqual(
+            kwargs["expert_gate_info"]["H2"],
+            {
+                "status": "unavailable",
+                "reason": "HYDRA import unavailable on this host",
+            },
+        )
+        self.assertEqual(
+            kwargs["expert_provenance"]["host"], "spark-3994"
+        )
 
     def test_score_visual_component_official_path_real_shape(self):
         rng = np.random.default_rng(721)
@@ -1757,10 +1956,17 @@ class S7SyntheticTests(unittest.TestCase):
                         "train_end": 1200,
                     }
                 },
+                expected_b0_score_sha256={
+                    sid: hashlib.sha256(
+                        np.zeros(2400, dtype=np.float32).view(np.uint8)
+                    ).hexdigest()
+                },
                 harness_dir=Path(s4_metrics.__file__).parent,
                 metric_scope="b0_parity",
                 method_name="M5_test",
             )
+            with self.assertRaisesRegex(PermissionError, "does not match stored B0"):
+                evaluator(sid, np.ones(2400, dtype=np.float32), arm="B0")
             with mock.patch.object(
                 s4_metrics,
                 "evaluate_one",

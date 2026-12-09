@@ -465,6 +465,7 @@ def append_expert_point_scores(
     *,
     expert_points: Mapping[str, np.ndarray | None],
     expert_gate_info: Mapping[str, object],
+    expert_provenance: Mapping[str, object] | None = None,
 ) -> dict:
     """Persist H1/H2 and score-level fusion sensitivities, without metrics."""
     if set(expert_points) != set(EXPERT_NAMES):
@@ -550,6 +551,7 @@ def append_expert_point_scores(
         "available_experts": available_experts,
         "expert_availability": expert_availability,
         "expert_gate_info": dict(expert_gate_info),
+        "expert_provenance": dict(expert_provenance or {}),
         "expert_fusion_weights": list(EXPERT_FUSION_WEIGHTS),
         "n_point_score_arms": len(score_manifest),
         "official_metrics_computed": False,

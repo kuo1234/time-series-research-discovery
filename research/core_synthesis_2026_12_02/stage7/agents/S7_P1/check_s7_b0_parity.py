@@ -233,6 +233,7 @@ def _check_locked(
     ledger: Path,
     central_ledger: Path,
     slot: int,
+    shard: int | None,
     max_runtime_seconds: int,
     tolerance: float = 1e-6,
     pilot_only: bool = False,
@@ -308,7 +309,10 @@ def _check_locked(
     assigned_ids = {
         str(row["id"])
         for row in s7_encoder.records_for_slot(
-            records, slot, pilot_ids=pilot_ids if pilot_only else None
+            records,
+            slot,
+            shard=shard,
+            pilot_ids=pilot_ids if pilot_only else None,
         )
     }
     score_validation_ids = pilot_ids if pilot_only else expected_ids
@@ -368,7 +372,6 @@ def _check_locked(
             sid,
             expected_image_sha256=image_sha,
             verify_all_scores=False,
-            require_expert_scores=True,
         )
         if score_meta.get("provenance") != expected_provenance:
             raise ValueError(f"{sid}: streamed score provenance is stale")
@@ -412,9 +415,16 @@ def _check_locked(
         sid: metric_manifest.loc[sid].to_dict()
         for sid in metric_manifest.index.astype(str)
     }
+    expected_b0_score_sha256 = {
+        sid: current_score_meta[sid]["point_scores"]["B0"][
+            "point_score_sha256"
+        ]
+        for sid in current_score_meta
+    }
     score_metric = s7.official_metric_fn(
         data_dir,
         metric_by_id,
+        expected_b0_score_sha256=expected_b0_score_sha256,
         harness_dir=metrics_dir,
         metric_scope="b0_parity",
         method_name="S7_B0_endpoint_parity",
@@ -438,7 +448,10 @@ def _check_locked(
                 progress_by_id[sid] = item
 
     assigned_records = s7_encoder.records_for_slot(
-        records, slot, pilot_ids=pilot_ids if pilot_only else None
+        records,
+        slot,
+        shard=shard,
+        pilot_ids=pilot_ids if pilot_only else None,
     )
     started = slot_started
     score_wall_seconds = 0.0
@@ -504,7 +517,6 @@ def _check_locked(
                 expected_image_sha256=meta["image_sha256"],
                 expected_token_sha256=meta["token_sha256"],
                 verify_all_scores=False,
-                require_expert_scores=True,
             )
             metric = score_metric(sid, b0_points, arm="B0")
             actual = float(metric.get("VUS-PR", np.nan))
@@ -736,6 +748,7 @@ def check(
     ledger: Path,
     central_ledger: Path,
     slot: int,
+    shard: int | None = None,
     max_runtime_seconds: int,
     tolerance: float = 1e-6,
     pilot_only: bool = False,
@@ -807,6 +820,7 @@ def check(
             ledger=ledger,
             central_ledger=central_ledger,
             slot=slot,
+            shard=shard,
             max_runtime_seconds=max_runtime_seconds,
             tolerance=tolerance,
             pilot_only=pilot_only,
@@ -862,6 +876,12 @@ def main() -> int:
     parser.add_argument("--central-ledger", type=Path, required=True)
     parser.add_argument("--pilot-parity-summary", type=Path)
     parser.add_argument("--slot", type=int, choices=range(6), required=True)
+    parser.add_argument(
+        "--shard",
+        type=int,
+        choices=range(6),
+        help="full-cohort work shard; defaults to --slot",
+    )
     parser.add_argument("--max-runtime-seconds", type=int, default=3300)
     parser.add_argument(
         "--pilot-only",
@@ -924,6 +944,7 @@ def main() -> int:
             ledger=args.ledger,
             central_ledger=args.central_ledger,
             slot=args.slot,
+            shard=args.shard,
             max_runtime_seconds=args.max_runtime_seconds,
             pilot_only=args.pilot_only,
             pilot_parity_summary=args.pilot_parity_summary,

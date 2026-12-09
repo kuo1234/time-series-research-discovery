@@ -7,15 +7,16 @@
 ### Current implementation status — S7-A3 (2026-12-10)
 
 S7-A3's streaming implementation and synthetic verification are complete.
-For each successfully completed sequence, the encoder runs once in memory;
+For each successfully completed sequence, the GPU encoder runs once in memory;
 visual reference variants and T7 scales are scored without a persistent token
-cache. H1/H2 produce point vectors after token discard, and their fusion
-sensitivities use point-score ranks. The score store contains only float32
-point vectors and metadata/hashes. When both experts are available it
-contains 338 arms; if official HYDRA is unavailable, that status is explicit
+cache. H1/H2 are a separate CPU-only continuation after visual scoring, and
+their fusion sensitivities use point-score ranks. The score store contains
+only float32 point vectors and metadata/hashes. When both experts are available
+it contains 338 arms; if official HYDRA is unavailable, that status is explicit
 and no fabricated H2 scores are written. The saved-fp16 diagnostic remains
-in-memory. Official metrics fail closed to B0 parity, and the Phase 1
-candidate runner is disabled until R10.
+in-memory. Official metrics fail closed to B0 parity, which verifies the
+supplied score hash against the stored B0 hash; the Phase 1 candidate runner is
+disabled until R10.
 
 Verification:
 
@@ -27,13 +28,61 @@ Verification:
   after the run. Log:
   `/home/p76141495/core2612/S7_P1_READINESS_20261210.t5r60v/S7_A3_kuo_full_cuda_test_final.log`.
 
-No sequence encoding, B0 endpoint parity, pilot, full-pool run, candidate
+No cohort sequence encoding, B0 endpoint parity, pilot, full-pool run, candidate
 metric computation, selection, or evaluation was started. The earlier S7-A2
 token-cache disk shortfall is historical and its estimate no longer applies
 to point-score-only storage; production storage/resource gates have not been
 rechecked by running the encoder. S7-A3 now awaits Sonnet's read-only
 differential review. `PREREG_S7.md` was not modified. No commit or push was
-made.
+made for this follow-up; the S7-A3 baseline is commit `35a9615`.
+
+### S7-A3 feasibility and audit follow-up (2026-12-10)
+
+- **A — R1b:** `block_min_patch_distances` now groups legal reference columns
+  and uses `np.minimum.reduceat`, replacing one Python/NumPy reduction per
+  block. Synthetic tests compare it bit-for-bit against the former loop over
+  all preregistered widths and temporal gaps. Query chunks are aligned to any
+  positive S4 `query_batch`.
+- **A — synthetic timing:** on `spark-3994`, 1,501 synthetic views
+  (`T=90,240`) completed rendering in 6.533 s, ViT encoding in 14.075 s, and
+  all 48 visual point-score arms in 130.836 s; total including model load was
+  155.226 s. Linear projection to the longest 900,000-point sequence
+  (14,997 views; 1,500 references) is 1,550.919 s / 25.85 min, below the
+  3,300-second slot budget. This benchmark used random synthetic input only;
+  it used canonical slot 0 after the slot was free, and temporary scores were
+  removed from `/dev/shm`. At this benchmark gate 118 GiB were available, no
+  other GPU process was active, and vLLM was absent. No checkpoint was added
+  because the measured projection has about 1.75× headroom. This is a
+  feasibility estimate, not a cohort measurement.
+- **B — H continuation:** GPU encoding now writes the visual-only score store
+  and releases its slot. `encode_s7_stream.py --experts-only` resumes H1/H2 on
+  CPU without acquiring a GPU slot; it records the execution host and H2
+  availability in per-series metadata. H2 import availability is determined
+  once per continuation, so an unavailable installation is cohort-consistent.
+  Full encode still requires current, H-complete pilot stores; B0 parity accepts
+  complete visual-only stores and does not wait for H.
+- **C — locks/shards:** occupied `owner.json` and `owner` metadata are parsed
+  read-only (JSON and key=value); diagnostics identify agent/PID/host. Foreign
+  locks are never renamed or deleted, and release refuses to remove a lock
+  without proof of ownership. Full-run `--shard` is independent of `--slot`.
+- **D/E/F:** official metric callbacks now compare their input SHA-256 with the
+  stored per-ID B0 digest; variant query chunks use a general batch-alignment
+  formula; the unreachable legacy candidate implementation was removed while
+  the R10 fail-closed guard remains. HYDRA import errors are represented once
+  for the whole CPU continuation instead of varying by sequence.
+- **Verification:** local synthetic suite **51 passed, 5 CUDA-dependent tests
+  skipped** (PyTorch unavailable). The isolated `kuo` CUDA suite passed
+  **51/51 in 58.563 s**, exit code 0; all CUDA/S4 comparison tests ran. The
+  test used canonical slot 1 and released it; at its resource gate there were
+  108 GiB available RAM, one other GPU process, and no vLLM.
+- Logs:
+  `/home/p76141495/core2612/S7_P1_READINESS_20261210.t5r60v/S7_A3_followup_full_cuda_test_20261210.log`
+  and
+  `/home/p76141495/core2612/S7_P1_READINESS_20261210.t5r60v/S7_A3_synthetic_full_stream_benchmark_20261210.log`.
+- No cohort encode, B0 parity, pilot, full-pool run, or candidate metric,
+  selection, or evaluation was run. `PREREG_S7.md` remains unchanged. This
+  follow-up is uncommitted and was not pushed; hand off for Sonnet's
+  A/B/C differential review before any pilot authorization.
 
 The authorized cohort remains **589 lineage-eligible IDs**; the 11 excluded
 IDs are neither encoded nor included in endpoint parity. The official S4
@@ -180,8 +229,8 @@ validation are recorded below.
 - This run's slot lock was removed on completion. At the later post-run check,
   slot 1 had already been reacquired by a different owner; that lock was left
   untouched. No cohort encoding, endpoint parity, or pilot was started. The
-  two corrections are ready for Sonnet's requested differential review; no
-  commit or push was made.
+  two corrections were ready for Sonnet's requested differential review. They
+  were later included in the S7-A3 baseline commit `35a9615`.
 
 ### S7-A2 mixed-profile preflight and disk gate (2026-12-10)
 
@@ -322,5 +371,7 @@ No nested selection, outer-fold candidate evaluation, final selection, Eva
 candidate evaluation, EDB transfer, or Stage 6 mechanism evaluation was run.
 The first Claude Sonnet read-only review returned NOT READY_TO_RUN. A focused
 post-fix encode/parity review is currently pending. No work past the requested
-encoding and B0 parity checks is authorized here. No commit or push was made.
+encoding and B0 parity checks was authorized at that point. This is the
+historical pre-S7-A3 stop boundary; the later baseline is commit `35a9615`,
+and the current uncommitted follow-up status is recorded above.
 Existing unrelated Stage 5 changes were left intact.
