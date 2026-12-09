@@ -1,6 +1,6 @@
 # E1 執行摘要：EDB E1-B／C／D／E／F
 
-**狀態（2026-12-09）：Owner 已確認使用權；P5 開發閘門仍為 PENDING。依 Owner 的時序澄清，已先完成 E1-E 保管人 metadata／格式工作；P5 encode/grid/RR 特徵與計分仍未開始。** 真實 `.atr` 僅用於保管區內的去識別詞彙及 channel metadata 掃描，沒有轉換逐點標籤。
+**狀態（2026-12-09）：Owner 已確認使用權；P5 開發閘門仍為 PENDING。依 Owner 的時序澄清，已先完成 E1-E／E1-G 保管人 metadata／格式工作；P5 encode/grid/RR 特徵與計分仍未開始。** 真實 `.atr` 僅在 custody 內用於去識別詞彙、channel metadata 及 E1-G 分類／配對計數，沒有轉換逐點標籤。
 
 ## 決定摘要
 
@@ -9,8 +9,8 @@
 | EDB E1-B | 90/90 signal-0 格式與物理單位可解碼、250 Hz、1,800,000 點；所有掃描列出的可能 ST/T signature channel 均為 0，對應 signal 0。標籤契約仍 blocked |
 | EDB E1-C | 45 段與 record×segment×method score receipt 工具僅以合成資料測試 |
 | EDB E1-D | 已按訓練血緣、歷史開發曝光兩欄重判；個人層級未知使 metadata claim class 為 **`TRANSFER_EDB`** |
-| EDB E1-E | custody 詞彙掃描已完成；空白 pending codebook 未涵蓋候選 signature，狀態 **`LABEL_CONTRACT_BLOCKED`**，未擅自凍結語義規則 |
-| EDB roster | 已在 custody 取代舊版：90 records／79 groups；metadata 條件下 89 records／78 groups eligible；因 label contract blocked，`evaluation_authorized=false`、外部狀態 `CONFIRM_BLOCKED` |
+| EDB E1-E／E1-G | E1-G raw-aux codebook 已依修正案實作並完成 custody 分類／計數；歧義排除 87 筆、未配對排除 0 筆、有效群 2；未出現新正規化樣式。依 >20% 排除及 <30 群兩項門檻，**`LABEL_CONTRACT_BLOCKED`**；codebook 未凍結 |
+| EDB roster | custody metadata roster 仍為 90 records／79 groups；E1-B／E1-D 資格 89 records／78 groups。E1-G 有效群數 2；收據為 `evaluation_authorized=false`、外部狀態 `CONFIRM_BLOCKED` |
 | Owner 權利確認 | 已記入 `PREREG_S5_P5.md` §7（commit `2e3fd36`）；ODC-By 1.0、學術研究、只發布彙總指標與逐群差值，不重新散布訊號／標註 |
 | P5 開發閘門 | **PENDING**；僅 EDB encode/grid/RR 特徵與計分待通過後進行；metadata／格式 audit 已先完成；未檢視或重算 P5 結果 |
 | CARE | 獨立 `care_custody/` 已依指示刪除；刪除記錄在 custody 上層 |
@@ -39,9 +39,11 @@
 - aux 樣式先將數字、時間、識別碼及未核准文字正規化；詞彙掃描器只會輸出相異三元組與白名單狀態，不含次數、record ID、sample time／position 或 raw aux。每筆轉換診斷記錄「是否辨識到目標標記」。
 - 起訖、中間、未配對、巢狀、重疊、越界、尾端與分段邊界規則均有合成測試。整筆先轉換，再依固定 40,000 點邊界切段；事件跨界時標籤在相鄰段自然延續；未配對起點不在尾端自動閉合。
 - 保管區內的 scanner 只輸出相異 `(symbol, normalized aux style, channel, whitelist status)`；沒有輸出出現次數、record ID、時間／位置或 raw aux。清單與 SHA 保留在 custody metadata。
-- codebook 仍未凍結；空白 pending codebook 使 scan status 為 `LABEL_CONTRACT_BLOCKED`。未依通用 WFDB codebook 猜測 EDB aux 的事件起訖語義。
+- E1-G codebook 將正規表示式直接套在 custody 內的原始 aux，按 `(類型, 方向)` 計數；INFO／OTHER_LEAD、節律 `+` 及其他 symbol 依規格忽略。歧義標記與未配對標記均採整筆記錄排除，歧義類別優先計數。
+- 合成測試涵蓋表列類別及前次 scan 的 34 個 `(symbol, normalized style, channel)` signature；每個 signature 均以原始 aux 範例 round-trip，另測試 counter 配對與 fail-closed 門檻。
+- custody audit 結果：歧義排除 87 筆、未配對排除 0 筆、有效受試者群 2；沒有出現新正規化樣式。合計排除超過合格記錄 20%，且有效群少於 30，因此 E1-G 為 `LABEL_CONTRACT_BLOCKED`；codebook 維持 `PENDING`，沒有凍結。
 - E1-B physical decode 已執行：90/90 格式與物理單位解碼成功、250 Hz、1,800,000 點；全體可能 ST/T signature 的 channel 為 0。schema 類別只作描述性分層，不等同導程。
-- `.atr` 僅解析供詞彙與候選 channel metadata 核對；未呼叫 episode converter，未產生逐點標籤。
+- `.atr` 僅在 custody 解析供詞彙／候選 channel 核對及 E1-G 分類／配對計數；未呼叫逐點 episode converter，未產生逐點標籤。
 
 ## 3. 授權、CARE 與 custody 狀態
 
@@ -52,9 +54,9 @@
 
 ## 4. 名冊與下一個 gate
 
-- custody `metadata/edb_p5_roster_v1.csv` 已取代舊版；其 89/78 是 E1-B/E1-D metadata eligibility，不能用於評分。因 E1-E blocked，receipt `external_status=CONFIRM_BLOCKED`、`evaluation_authorized=false`。
+- custody `metadata/edb_p5_roster_v1.csv` 已取代舊版；其 89/78 是 E1-B/E1-D metadata eligibility，不等於 E1-G 有效群數且不能用於評分。E1-G receipt 與 roster receipt 均記錄 `LABEL_CONTRACT_BLOCKED`、有效群 2；`external_status=CONFIRM_BLOCKED`、`evaluation_authorized=false`。
 - repository 中舊的非 custody 草稿未以逐筆 HMAC 名冊覆寫；正式新 roster 留在 custody，避免將逐筆 pseudonymous roster 移出保管區。
-- SHA-256：roster `00486a36435331da23bf51433af6820fb29d15dca0600b4f89adad7b11180c27`；roster receipt `f20843e5dca82ccb29c7e9edc44844fd32f604644db05854ab14476bc522db25`；E1-B `54bed97da0aa86baf4e22638d7a4e99bc8c8002e582517655f9b5bf5465e9062`；scan `47c79d245f2227fb4c4a33b92bc1b6d9c6ec3cc68b24af10513880aedd1654a2`；未凍結 codebook `d436b73d6d2e0337671445cca64b6383937abe3930968b90c1263e78eb52ef43`。
+- SHA-256：roster `00486a36435331da23bf51433af6820fb29d15dca0600b4f89adad7b11180c27`；更新後 roster receipt `5d27be6fb001e035346fda2895da0680dfd68b7946ffa64b9b58c9abf1784b6f`；E1-G receipt `a94e0b60a3b27224de427fa5c6992a1c9e9706a2f7021f47d861e440b908289d`；E1-G **未凍結** codebook `6e1db5dcd3e76996db0a07ec0256ac27364e8d3e70f838d63b4bab8da38b0dad`；E1-B `54bed97da0aa86baf4e22638d7a4e99bc8c8002e582517655f9b5bf5465e9062`；scan `47c79d245f2227fb4c4a33b92bc1b6d9c6ec3cc68b24af10513880aedd1654a2`。
 - score receipt、真實分數、標籤解封與 CARE 均未執行。
 
 ## 5. 交付位置
@@ -63,6 +65,7 @@
 - 逐群 E1-D audit：`agents/S5_DATA/edb_e1d_group_status_v1.csv`。
 - 通用 codebook 與 pending template：`agents/S5_DATA/wfdb_st_t_codebook_v1.md`、`wfdb_st_t_codebook_v1.json`。
 - 授權格式／確認紀錄：`agents/S5_DATA/owner_authorization_template_v1.json`、`owner_authorization_v1.json`。
+- E1-G 分類／配對 audit 與合成測試：`edb_e1g_contract.py`、`run_edb_e1g_custody.py`、`test_edb_e1g_contract.py`。
 - 合成轉換器、掃描器與 E1-B 測試：`wfdb_st_episode_labels.py`、`scan_wfdb_st_t_vocabulary.py`、`validate_edb_e1b_custody.py`、對應 `test_*.py`。
 
-下一步需由有權 reviewer 依掃描樣式補齊／核准 EDB-specific signature 語義，再以逐組合合成測試凍結 codebook 並重跑 E1-E／roster。P5 gate 通過前仍不得做 EDB encode/grid/RR 特徵或評分；在 codebook 凍結前不得解封或產生逐點標籤。
+E1-G 門檻未通過，故不得凍結或解封標籤；若要改變此判定，須另有正式修正案／審核依據，不可依結果反推放寬規則。P5 gate 通過前仍不得做 EDB encode/grid/RR 特徵或評分。
