@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Optional GPU-only timing of RR recomputation on at most two C1 sequences.
+"""Optional GPU-only timing of RR recomputation on at most two D-A sequences.
 
-The script refuses to start unless the shared slot has >=20 GiB free and
-applies the registered 0.08 per-process memory fraction.
+The admission threshold is host ``free -g`` available memory (>=20 GiB), not
+``torch.cuda.mem_get_info`` on GB10 unified memory. The script applies the
+registered 0.08 per-process CUDA memory fraction.
 """
 from __future__ import annotations
 
 import hashlib
 import json
 import os
+import subprocess
 import time
 from pathlib import Path
 
@@ -18,7 +20,6 @@ import torch
 
 from p5_parity import (
     E21_CSV,
-    NO_ENCODE_SENTINEL,
     P4_ROOT,
     S4_CODE,
     import_lab,
@@ -31,9 +32,10 @@ OUT = Path.home() / "core2612/S5_P5/results/rr_gpu_cost_estimate.json"
 PARITY_RESULT = Path.home() / "core2612/S5_P5/results/rr_parity_c1/parity_result.json"
 S5_DATA_EXCLUSION = default_lineage_exclusion_path()
 P4_INDEX = P4_ROOT / "store/sequence_index.csv"
-GPU_MIN_FREE = 20 * 1024**3
+HOST_AVAILABLE_MIN_GIB = 20
 MEMORY_FRACTION = 0.08
 GPU_LEDGER = Path.home() / "core2612/S4_LEDGER/stage4_ledger.jsonl"
+NO_ENCODE_SENTINEL = "/nonexistent/p5_gpu_cost_estimate_encode_forbidden.pt"
 
 
 def sha256_file(path: Path) -> str:
@@ -44,7 +46,16 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def validate_gpu() -> tuple[int, int]:
+def host_available_gib() -> int:
+    output = subprocess.check_output(["free", "-g"], text=True)
+    for line in output.splitlines():
+        fields = line.split()
+        if fields and fields[0] == "Mem:" and len(fields) >= 7:
+            return int(fields[6])
+    raise RuntimeError("Could not read the host Mem available value from free -g")
+
+
+def validate_gpu() -> tuple[int, int, int]:
     lock_dir = os.environ.get("S5P5_GPU_LOCK_DIR")
     if not lock_dir:
         raise RuntimeError("GPU timing must be launched through run_gpu_cost_estimate.sh")
@@ -62,18 +73,20 @@ def validate_gpu() -> tuple[int, int]:
         raise RuntimeError("GPU timing requires a no-encode weight sentinel")
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is unavailable")
-    torch.cuda.set_device(0)
-    free, total = torch.cuda.mem_get_info(0)
-    if free < GPU_MIN_FREE:
+    available_gib = host_available_gib()
+    if available_gib < HOST_AVAILABLE_MIN_GIB:
         raise RuntimeError(
-            f"Shared slot requires >=20 GiB free; currently {free / 1024**3:.2f} GiB"
+            "Shared slot requires host free -g available >=20 GiB; "
+            f"currently {available_gib} GiB"
         )
+    torch.cuda.set_device(0)
+    cuda_free, total = torch.cuda.mem_get_info(0)
     torch.cuda.set_per_process_memory_fraction(MEMORY_FRACTION, device=0)
-    return int(free), int(total)
+    return available_gib, int(cuda_free), int(total)
 
 
 def main() -> None:
-    free_bytes, total_bytes = validate_gpu()
+    host_available, cuda_free_bytes, total_bytes = validate_gpu()
     if not PARITY_RESULT.is_file():
         raise FileNotFoundError(
             "C1 parity result is required before starting the D-A GPU estimate"
@@ -162,9 +175,12 @@ def main() -> None:
         "gpu": {
             "device": torch.cuda.get_device_name(0),
             "slot": 0,
-            "free_bytes_at_start": free_bytes,
+            "host_available_gib_at_start": host_available,
+            "host_available_threshold_gib": HOST_AVAILABLE_MIN_GIB,
+            "cuda_mem_get_info_free_bytes_informational": cuda_free_bytes,
             "total_bytes_at_start": total_bytes,
             "per_process_memory_fraction": MEMORY_FRACTION,
+            "cuda_mem_get_info_free_is_not_the_admission_threshold": True,
         },
         "projection": {
             "candidate_series": candidate_series,

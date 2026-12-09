@@ -1,0 +1,79 @@
+{
+  "c1_parity_result_sha256": "4917d243650e916e363c2df3a5579f047a63c4cbbaf3b152abb037442905b3ab",
+  "e21_metadata_sha256": "ec3acb127cc1356d0c3b803a7586ac37b26f5ba213a70cfd2f1dc6344b046ff0",
+  "encoder_invocations": 0,
+  "external_data_accessed": false,
+  "finished_utc": "2026-12-09T05:07:13Z",
+  "gpu": {
+    "cuda_mem_get_info_free_bytes_informational": 10797563904,
+    "cuda_mem_get_info_free_is_not_the_admission_threshold": true,
+    "device": "NVIDIA GB10",
+    "host_available_gib_at_start": 118,
+    "host_available_threshold_gib": 20,
+    "per_process_memory_fraction": 0.08,
+    "slot": 0,
+    "total_bytes_at_start": 130661208064
+  },
+  "labels_read": false,
+  "metrics_computed": false,
+  "observations": [
+    {
+      "cuda_event_seconds_per_window": 0.0373387112904744,
+      "n_windows": 664,
+      "pcw_fit_cpu_seconds": 3.545741937123239,
+      "rr_pipeline_cuda_event_seconds": 24.792904296875,
+      "rr_pipeline_wall_seconds": 24.793151108082384,
+      "rr_wall_seconds_per_window": 0.03733908299409998,
+      "series": "172_MITDB_id_3_Medical_tr_27274_1st_27374",
+      "valid_windows": 664
+    },
+    {
+      "cuda_event_seconds_per_window": 0.037396734398531625,
+      "n_windows": 664,
+      "pcw_fit_cpu_seconds": 4.177527481224388,
+      "rr_pipeline_cuda_event_seconds": 24.831431640625,
+      "rr_pipeline_wall_seconds": 24.831551471259445,
+      "rr_wall_seconds_per_window": 0.03739691486635459,
+      "series": "173_MITDB_id_4_Medical_tr_13620_1st_13720",
+      "valid_windows": 664
+    }
+  ],
+  "projection": {
+    "candidate_series": 511,
+    "candidate_windows": 101998,
+    "elapsed_hours_estimate": 1.0587392096903674,
+    "estimated_cuda_event_seconds": 3811.4329946936186,
+    "estimated_pcw_fit_cpu_seconds": 1973.2953363878187,
+    "estimated_rr_pipeline_wall_seconds": 3811.4611548853227,
+    "interpretation": "Projection after applying the frozen S5_DATA lineage exclusion manifest.",
+    "lineage_exclusion_applied": true,
+    "lineage_exclusion_manifest": "/home/p76141495/core2612/S5_P5/inputs/p5_training_lineage_exclusion_v1.csv",
+    "lineage_exclusion_manifest_present": true,
+    "metadata_pool_audit": {
+      "input_series": 523,
+      "labels_read": false,
+      "lineage_exclusion": {
+        "excluded_rows": 12,
+        "input_rows": 523,
+        "manifest_path": "/home/p76141495/core2612/S5_P5/inputs/p5_training_lineage_exclusion_v1.csv",
+        "manifest_sha256": "50bbd140ba2d78fdf6f34a89aa5343cdaefd14ef71ea477c3cde5d2321973142",
+        "match_strategy": "group",
+        "matched_key_columns": {
+          "group": [
+            "group_id"
+          ]
+        },
+        "remaining_rows": 511
+      },
+      "remaining_groups": 381,
+      "remaining_series": 511,
+      "scores_or_metrics_read": false,
+      "signals_read": false,
+      "status": "PASS_METADATA_POOL_LINEAGE_FILTERED"
+    }
+  },
+  "sample_count": 2,
+  "sample_selection": "two longest sequences in the lineage-filtered D-A metadata pool; conservative for per-window cost; ties by series ID",
+  "status": "PASS_DA_RR_GPU_COST_ESTIMATE",
+  "training_performed": false
+}
