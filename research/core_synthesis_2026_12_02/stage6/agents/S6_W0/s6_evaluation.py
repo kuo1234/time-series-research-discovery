@@ -12,7 +12,7 @@ from s6_analysis import (
 )
 
 W3_PRIMARY_CONTRACTS = (
-    "same_time_support_head",
+    "zero_shot_common_pipeline",
     "native_reference_pipeline",
 )
 W3_PRIMARY_METHODS = ("clip", "dino", "random_vit", "raw")

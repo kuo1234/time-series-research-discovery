@@ -16,6 +16,8 @@ from s6_scoring import (
     fit_pcw_state,
     k3_patch_grid,
     readout_point_scores,
+    state_sha256,
+    x30_patch_grid,
 )
 from s6_evaluation import evaluate_w3_group
 from w1_probes import WINDOW
@@ -23,6 +25,9 @@ from w1_probes import WINDOW
 W3_REFERENCE_LIMIT = 400
 W3_REFERENCE_POOL_RULE = "all if <=400 else rounded evenly spaced indices"
 W3_SCALE_FLOOR = 1e-6
+W3_RAW_COLUMN_POINTS = 16
+W3_RAW_GRID_COLUMNS = 15
+W3_MATRIX_PROFILE_WINDOW = 64
 
 
 def reference_pool_indices(count: int, limit: int = W3_REFERENCE_LIMIT) -> np.ndarray:
@@ -80,50 +85,6 @@ def stitch_window_points(
     return total / counts, counts
 
 
-def score_same_time_visual_head(
-    tokens: np.ndarray,
-    starts: Sequence[int],
-    *,
-    length: int,
-    readout: Callable,
-) -> dict:
-    """Common label-free position-wise standardized prototype head.
-
-    Mean/scale are fit from all views in the sequence, without labels. This is
-    a transductive, per-sequence representation comparison.
-    """
-    values = np.asarray(tokens)
-    start_array = _validate_starts(values, starts, length=length)
-    total = np.zeros(values.shape[1:], dtype=np.float64)
-    total_squares = np.zeros_like(total)
-    fit_batch_size = 128
-    for begin in range(0, len(values), fit_batch_size):
-        batch = np.asarray(values[begin : begin + fit_batch_size], dtype=np.float64)
-        total += batch.sum(axis=0)
-        total_squares += np.square(batch).sum(axis=0)
-    mean = total / len(values)
-    variance = np.maximum(total_squares / len(values) - np.square(mean), 0.0)
-    scale = np.maximum(np.sqrt(variance), W3_SCALE_FLOOR)
-    point_scores = []
-    for begin in range(0, len(values), fit_batch_size):
-        batch = np.asarray(values[begin : begin + fit_batch_size], dtype=np.float64)
-        normalized = (batch - mean) / scale
-        for window_tokens in normalized:
-            grid = np.sqrt(np.mean(np.square(window_tokens), axis=-1)).astype(
-                np.float32
-            )
-            point_scores.append(readout_point_scores(grid, readout))
-    stitched, coverage = stitch_window_points(
-        np.stack(point_scores), start_array, length
-    )
-    return {
-        "point_scores": stitched,
-        "coverage_counts": coverage,
-        "fit_window_count": int(len(values)),
-        "head": "all-view position-wise standardized Euclidean distance to mean; P-only readout",
-    }
-
-
 def score_native_visual_reference(
     tokens: np.ndarray,
     starts: Sequence[int],
@@ -134,12 +95,21 @@ def score_native_visual_reference(
     denoise: bool = False,
     reference_limit: int = W3_REFERENCE_LIMIT,
     device: str = "cpu",
+    statistic: str = "k3",
 ) -> dict:
-    """PCW-k3 native visual reference pipeline with fixed pool and LEFT option."""
+    """PCW scoring over a fixed R<=400 pool.
+
+    ``k3`` is the common zero-shot contract; ``x30`` is the native visual
+    contract. Each invocation independently fits PCW on its own reference pool.
+    """
     from w1_probes import denoise_reference_patch_mask
 
+    if statistic not in ("k3", "x30"):
+        raise ValueError("visual reference statistic must be k3 or x30")
     values = np.asarray(tokens)
     start_array = _validate_starts(values, starts, length=length)
+    if values.shape[1] != 225:
+        raise ValueError("visual W3 representations must have a 15x15 patch grid")
     pool_indices = reference_pool_indices(len(values), reference_limit)
     if len(pool_indices) < 2:
         raise ValueError("native W3 PCW requires at least two reference windows")
@@ -171,7 +141,8 @@ def score_native_visual_reference(
         active = np.flatnonzero(allowed.any(axis=1))
         if not len(active):
             continue
-        grids = k3_patch_grid(
+        scorer = k3_patch_grid if statistic == "k3" else x30_patch_grid
+        grids = scorer(
             queries[active],
             references,
             allowed_references=allowed[active],
@@ -189,15 +160,17 @@ def score_native_visual_reference(
         "reference_counts": reference_counts,
         "zero_reference_windows": int((reference_counts == 0).sum()),
         "pcw_fit_window_count": int(len(pool_indices)),
+        "pcw_state_sha256": state_sha256(state),
         "reference_pool_indices": pool_indices,
         "reference_pool_rule": W3_REFERENCE_POOL_RULE,
+        "statistic": statistic,
         "left_only": bool(left_only),
         "denoise": bool(denoise),
     }
 
 
 def raw_window_features(series: Sequence[float], starts: Sequence[int]) -> np.ndarray:
-    """Fixed raw subsequence + morphology/spectrum feature bank."""
+    """Return the S6-A3 1x15 grid of 24-feature raw tokens per W240 view."""
     values = np.asarray(series, dtype=np.float64)
     start_array = np.asarray(starts, dtype=np.int64)
     if values.ndim != 1 or not np.isfinite(values).all():
@@ -207,105 +180,171 @@ def raw_window_features(series: Sequence[float], starts: Sequence[int]) -> np.nd
         window = values[int(start) : int(start) + WINDOW]
         if window.shape != (WINDOW,):
             raise ValueError("raw W3 view falls outside the source sequence")
-        centered = window - window.mean()
-        std = float(window.std(ddof=0))
-        z = centered / max(std, W3_SCALE_FLOOR)
-        spectrum = np.abs(np.fft.rfft(z, n=WINDOW))[1:4]
-        morphology = np.asarray(
-            [
-                window.mean(),
-                std,
-                window.max() - window.min(),
-                np.abs(np.diff(window)).mean(),
-                np.sqrt(np.mean(np.square(np.diff(window)))),
-                *spectrum.tolist(),
-            ],
-            dtype=np.float64,
-        )
-        windows.append(np.r_[z, morphology])
+        windows.append(raw_window_tokens(window))
     return np.asarray(windows, dtype=np.float64)
 
 
-def score_native_raw_reference(
-    series: Sequence[float],
+def raw_window_tokens(window: Sequence[float]) -> np.ndarray:
+    """Encode one W240 raw view as the fixed 1x15x24 representation."""
+    values = np.asarray(window, dtype=np.float64)
+    if values.shape != (WINDOW,) or not np.isfinite(values).all():
+        raise ValueError("raw tokenization requires one finite 240-point window")
+    columns = []
+    for column in range(W3_RAW_GRID_COLUMNS):
+        begin = column * W3_RAW_COLUMN_POINTS
+        segment = values[begin : begin + W3_RAW_COLUMN_POINTS]
+        mean = float(segment.mean())
+        std = float(segment.std(ddof=0))
+        z = (segment - mean) / max(std, W3_SCALE_FLOOR)
+        differences = np.diff(segment)
+        second_differences = np.diff(segment, n=2)
+        morphology = np.asarray(
+            [
+                segment.max() - segment.min(),
+                differences.mean(),
+                np.abs(second_differences).mean(),
+                np.count_nonzero(np.signbit(z[1:]) != np.signbit(z[:-1])),
+            ],
+            dtype=np.float64,
+        )
+        fft_magnitudes = np.abs(np.fft.rfft(z))[1:5]
+        token = np.r_[z, morphology, fft_magnitudes]
+        if token.shape != (24,):
+            raise AssertionError("raw W3 token must contain exactly 24 values")
+        columns.append(token)
+    return np.asarray(columns, dtype=np.float64)
+
+
+def _score_raw_reference_tokens(
+    tokens: np.ndarray,
     starts: Sequence[int],
     *,
     length: int,
     reference_limit: int = W3_REFERENCE_LIMIT,
+    device: str = "cpu",
 ) -> dict:
-    """Raw subsequence/morphology/spectrum k3 Euclidean reference baseline."""
-    values = np.asarray(series, dtype=np.float64)
+    """PCW-k3 over raw 1x15 tokens, repeated over each 16-point column."""
+    values = np.asarray(tokens, dtype=np.float32)
     start_array = np.asarray(starts, dtype=np.int64)
-    if values.ndim != 1 or not np.isfinite(values).all():
-        raise ValueError("raw W3 series must be a finite vector")
-    features = raw_window_features(values, start_array)
-    pool = reference_pool_indices(len(features), reference_limit)
-    center = features[pool].mean(axis=0)
-    scale = np.maximum(
-        features[pool].std(axis=0, ddof=0), W3_SCALE_FLOOR
-    )
-    normalized = (features - center) / scale
-    reference_features = normalized[pool]
+    if (
+        values.ndim != 3
+        or values.shape[1:] != (W3_RAW_GRID_COLUMNS, 24)
+        or len(values) != len(start_array)
+        or not np.isfinite(values).all()
+    ):
+        raise ValueError("raw W3 tokens must be finite [N,15,24] arrays")
+    pool = reference_pool_indices(len(values), reference_limit)
+    if len(pool) < 2:
+        raise ValueError("raw W3 PCW requires at least two reference windows")
+    state = fit_pcw_state(values[pool])
+    references = apply_pcw_state(values[pool], state)
     reference_starts = start_array[pool]
-    window_values = np.zeros(len(features), dtype=np.float64)
-    reference_counts = np.zeros(len(features), dtype=np.int64)
-    for index, (start, query) in enumerate(zip(start_array, normalized)):
-        allowed = np.abs(reference_starts - start) >= WINDOW
-        reference_counts[index] = int(allowed.sum())
-        if not allowed.any():
+    window_points = np.zeros((len(values), WINDOW), dtype=np.float64)
+    reference_counts = np.zeros(len(values), dtype=np.int64)
+    for begin in range(0, len(values), 8):
+        end = min(len(values), begin + 8)
+        queries = apply_pcw_state(values[begin:end], state)
+        allowed = (
+            np.abs(start_array[begin:end, None] - reference_starts[None, :])
+            >= WINDOW
+        )
+        reference_counts[begin:end] = allowed.sum(axis=1)
+        active = np.flatnonzero(allowed.any(axis=1))
+        if not len(active):
             continue
-        distances = np.linalg.norm(reference_features[allowed] - query, axis=1)
-        k = min(3, len(distances))
-        window_values[index] = float(np.partition(distances, k - 1)[k - 1])
-    # A native raw window distance is constant over that window's support.
-    window_points = np.repeat(window_values[:, None], WINDOW, axis=1)
+        grids = k3_patch_grid(
+            queries[active],
+            references,
+            allowed_references=allowed[active],
+            device=device,
+        )
+        for local_index, grid in zip(active, grids):
+            window_points[begin + int(local_index)] = np.repeat(
+                grid, W3_RAW_COLUMN_POINTS
+            )
     stitched, coverage = stitch_window_points(window_points, start_array, length)
     return {
         "point_scores": stitched,
         "coverage_counts": coverage,
         "reference_counts": reference_counts,
         "zero_reference_windows": int((reference_counts == 0).sum()),
-        "fit_window_count": int(len(pool)),
+        "pcw_fit_window_count": int(len(pool)),
+        "pcw_state_sha256": state_sha256(state),
         "reference_pool_indices": pool,
         "reference_pool_rule": W3_REFERENCE_POOL_RULE,
-        "feature_dim": int(features.shape[1]),
-        "feature_contract": "z-normalized 240-point subsequence plus 8 fixed morphology/spectrum features",
+        "feature_dim": int(values.shape[-1]),
+        "feature_contract": (
+            "15 columns x 24 values: z-normalized 16 raw values, amplitude, "
+            "mean slope, mean absolute second difference, zero-crossing count, "
+            "and first four non-DC FFT magnitudes"
+        ),
+        "readout": "repeat each column score over its 16-point support; overlap-average views",
     }
 
 
-def raw_same_time_scores(
+def score_zero_shot_raw_reference(
     series: Sequence[float],
     starts: Sequence[int],
     *,
     length: int,
+    tokens: np.ndarray | None = None,
+    reference_limit: int = W3_REFERENCE_LIMIT,
+    device: str = "cpu",
 ) -> dict:
-    """Common support raw baseline: aligned all-view mean/SD deviations."""
+    """Apply the shared PCW-k3 reference rule to the fixed raw token grid."""
+    token_bank = (
+        raw_window_features(series, starts)
+        if tokens is None
+        else np.asarray(tokens)
+    )
+    return _score_raw_reference_tokens(
+        token_bank,
+        starts,
+        length=length,
+        reference_limit=reference_limit,
+        device=device,
+    )
+
+
+def score_native_raw_reference(
+    series: Sequence[float],
+    *,
+    matrix_profile: Callable | None = None,
+    window_size: int = W3_MATRIX_PROFILE_WINDOW,
+) -> dict:
+    """Native raw baseline using a z-normalized univariate Matrix Profile."""
     values = np.asarray(series, dtype=np.float64)
-    start_array = np.asarray(starts, dtype=np.int64)
     if values.ndim != 1 or not np.isfinite(values).all():
-        raise ValueError("raw W3 series must be finite")
-    if (
-        start_array.ndim != 1
-        or not len(start_array)
-        or np.any(start_array < 0)
-        or np.any(start_array + WINDOW > len(values))
-        or len(np.unique(start_array)) != len(start_array)
-    ):
-        raise ValueError("raw W3 view starts fall outside the source sequence")
-    windows = np.stack(
-        [values[start : start + WINDOW] for start in start_array]
-    )
-    mean = windows.mean(axis=0)
-    scale = np.maximum(
-        windows.std(axis=0, ddof=0), W3_SCALE_FLOOR
-    )
-    window_points = np.abs((windows - mean) / scale)
-    stitched, coverage = stitch_window_points(window_points, start_array, length)
+        raise ValueError("raw Matrix Profile input must be finite and univariate")
+    if window_size < 3 or len(values) <= window_size:
+        raise ValueError("raw Matrix Profile series must exceed its window size")
+    z = (values - values.mean()) / max(float(values.std(ddof=0)), W3_SCALE_FLOOR)
+    if matrix_profile is None:
+        try:
+            import stumpy
+        except ImportError as exc:
+            raise RuntimeError("STUMPY is required for the W3 native raw arm") from exc
+        matrix_profile = stumpy.stump
+    profile = np.asarray(matrix_profile(z, m=int(window_size)))
+    if profile.ndim != 2 or profile.shape[0] != len(values) - window_size + 1:
+        raise ValueError("Matrix Profile adapter returned an invalid profile shape")
+    subsequence_scores = np.asarray(profile[:, 0], dtype=np.float64)
+    if not np.isfinite(subsequence_scores).all():
+        raise ValueError("Matrix Profile distances must be finite")
+    total = np.zeros(len(values), dtype=np.float64)
+    counts = np.zeros(len(values), dtype=np.int64)
+    for index, score in enumerate(subsequence_scores):
+        total[index : index + window_size] += score
+        counts[index : index + window_size] += 1
+    if np.any(counts == 0):
+        raise AssertionError("Matrix Profile subsequences failed to cover the series")
     return {
-        "point_scores": stitched,
-        "coverage_counts": coverage,
-        "fit_window_count": int(len(windows)),
-        "head": "aligned absolute standardized deviation from all-view pointwise mean",
+        "point_scores": total / counts,
+        "coverage_counts": counts,
+        "matrix_profile_window_size": int(window_size),
+        "matrix_profile_subsequence_count": int(len(subsequence_scores)),
+        "normalization": "whole-series z normalization; STUMPY default z-normalized MP",
+        "readout": "overlap-average each subsequence MP distance across its m points",
     }
 
 
@@ -322,13 +361,9 @@ def score_w3_feature_banks(
     hydra_scores: Sequence[float] | None = None,
     hydra_repo: str | Path | None = None,
     hydra_runner: Callable[[np.ndarray], Sequence[float]] | None = None,
+    matrix_profile: Callable | None = None,
 ) -> dict:
-    """Connect whole-series feature banks to both fixed W3 contracts/metrics.
-
-    Required token keys are ``clip``, ``dino``, and the two named random-ViT
-    seeds. CLEAR and DINOv2 are optional A1 sensitivity banks. All arrays are
-    whole-sequence windows at the supplied starts.
-    """
+    """Score both S6-A3 W3 contracts from whole-sequence representation banks."""
     values = np.asarray(series, dtype=np.float64)
     y = np.asarray(labels)
     start_array = np.asarray(starts, dtype=np.int64)
@@ -344,55 +379,63 @@ def score_w3_feature_banks(
     }
     if not required.issubset(token_banks):
         raise ValueError(f"W3 token banks missing {sorted(required - set(token_banks))}")
-    same_time: dict[str, object] = {}
+    common_pipeline: dict[str, object] = {}
     native: dict[str, object] = {}
-    diagnostics: dict[str, dict] = {"same_time": {}, "native": {}}
+    diagnostics: dict[str, dict] = {
+        "zero_shot_common_pipeline": {},
+        "native_reference_pipeline": {},
+    }
 
     for method, tokens in token_banks.items():
+        if method == "raw":
+            continue
         if method.startswith("random_vit_seed"):
             output_method = "random_vit"
             seed_name = method.removeprefix("random_vit_")
         else:
             output_method = method
             seed_name = None
-        same = score_same_time_visual_head(
+        common_result = score_native_visual_reference(
             tokens,
             start_array,
             length=len(values),
             readout=readout,
+            device=device,
+            statistic="k3",
         )
         native_result = score_native_visual_reference(
             tokens,
             start_array,
             length=len(values),
             readout=readout,
-            denoise=(method == "denoise"),
-            left_only=(method == "left"),
             device=device,
+            statistic="x30",
         )
-        same_time.setdefault(output_method, {})
+        common_pipeline.setdefault(output_method, {})
         native.setdefault(output_method, {})
         if seed_name is not None:
-            same_time[output_method][seed_name] = same["point_scores"]
+            common_pipeline[output_method][seed_name] = common_result["point_scores"]
             native[output_method][seed_name] = native_result["point_scores"]
         else:
-            same_time[output_method] = same["point_scores"]
+            common_pipeline[output_method] = common_result["point_scores"]
             native[output_method] = native_result["point_scores"]
-        diagnostics["same_time"][method] = {
-            "fit_window_count": same["fit_window_count"],
-            "head": same["head"],
+        diagnostics["zero_shot_common_pipeline"][method] = {
+            "pcw_fit_window_count": common_result["pcw_fit_window_count"],
+            "pcw_state_sha256": common_result["pcw_state_sha256"],
+            "reference_pool_rule": common_result["reference_pool_rule"],
+            "statistic": "PCW-k3",
+            "readout": "Stage 4 P-only",
         }
-        diagnostics["native"][method] = {
+        diagnostics["native_reference_pipeline"][method] = {
             "pcw_fit_window_count": native_result["pcw_fit_window_count"],
+            "pcw_state_sha256": native_result["pcw_state_sha256"],
             "zero_reference_windows": native_result["zero_reference_windows"],
             "reference_pool_rule": native_result["reference_pool_rule"],
-            "left_only": native_result["left_only"],
-            "denoise": native_result["denoise"],
+            "statistic": "PCW-x30",
+            "readout": "Stage 4 P-only",
         }
 
-    # S6-A1's memory-selection controls do not need separate backbone tokens.
-    # Use the same CLIP representation and fixed PCW state, changing only the
-    # preregistered reference selection rule.
+    # S6-A1's memory-selection controls are native-pipeline-only sensitivities.
     for method, options in (
         ("left", {"left_only": True}),
         ("denoise", {"denoise": True}),
@@ -404,34 +447,45 @@ def score_w3_feature_banks(
             start_array,
             length=len(values),
             readout=readout,
+            statistic="x30",
             **options,
             device=device,
         )
         native[method] = result["point_scores"]
-        diagnostics["native"][method] = {
+        diagnostics["native_reference_pipeline"][method] = {
             "pcw_fit_window_count": result["pcw_fit_window_count"],
+            "pcw_state_sha256": result["pcw_state_sha256"],
             "zero_reference_windows": result["zero_reference_windows"],
             "reference_pool_rule": result["reference_pool_rule"],
             "left_only": result["left_only"],
+            "statistic": "PCW-x30",
             "denoise": result["denoise"],
         }
 
-    raw_same = raw_same_time_scores(
-        values, start_array, length=len(values)
+    raw_tokens = np.asarray(token_banks["raw"]) if "raw" in token_banks else None
+    raw_common = score_zero_shot_raw_reference(
+        values,
+        start_array,
+        length=len(values),
+        tokens=raw_tokens,
+        device=device,
     )
-    raw_native = score_native_raw_reference(
-        values, start_array, length=len(values)
-    )
-    same_time["raw"] = raw_same["point_scores"]
+    raw_native = score_native_raw_reference(values, matrix_profile=matrix_profile)
+    common_pipeline["raw"] = raw_common["point_scores"]
     native["raw"] = raw_native["point_scores"]
-    diagnostics["same_time"]["raw"] = {
-        "head": raw_same["head"]
+    diagnostics["zero_shot_common_pipeline"]["raw"] = {
+        "pcw_fit_window_count": raw_common["pcw_fit_window_count"],
+        "pcw_state_sha256": raw_common["pcw_state_sha256"],
+        "reference_pool_rule": raw_common["reference_pool_rule"],
+        "statistic": "PCW-k3",
+        "readout": raw_common["readout"],
+        "feature_contract": raw_common["feature_contract"],
     }
-    diagnostics["native"]["raw"] = {
-        "fit_window_count": raw_native["fit_window_count"],
-        "zero_reference_windows": raw_native["zero_reference_windows"],
-        "reference_pool_rule": raw_native["reference_pool_rule"],
-        "feature_contract": raw_native["feature_contract"],
+    diagnostics["native_reference_pipeline"]["raw"] = {
+        "matrix_profile_window_size": raw_native["matrix_profile_window_size"],
+        "matrix_profile_subsequence_count": raw_native["matrix_profile_subsequence_count"],
+        "normalization": raw_native["normalization"],
+        "readout": raw_native["readout"],
     }
     hydra_status = {
         "status": "INFEASIBLE",
@@ -473,14 +527,14 @@ def score_w3_feature_banks(
         hydra = np.asarray(hydra_scores, dtype=np.float64)
         if hydra.shape != values.shape or not np.isfinite(hydra).all():
             raise ValueError("HYDRA W3 scores must be finite and series-length")
-        # HYDRA is an A1 sensitivity baseline, not a primary comparison.
-        same_time["hydra"] = hydra
+        # HYDRA is the official-default arm of native contract 2, not part of
+        # the shared zero-shot PCW-k3 pipeline in contract 1.
         native["hydra"] = hydra
     evaluation = evaluate_w3_group(
         str(group_id),
         y,
         {
-            "same_time_support_head": same_time,
+            "zero_shot_common_pipeline": common_pipeline,
             "native_reference_pipeline": native,
         },
         vus_pr=vus_pr,
@@ -491,14 +545,17 @@ def score_w3_feature_banks(
 
 
 __all__ = [
+    "W3_MATRIX_PROFILE_WINDOW",
     "W3_REFERENCE_LIMIT",
+    "W3_RAW_COLUMN_POINTS",
+    "W3_RAW_GRID_COLUMNS",
     "W3_SCALE_FLOOR",
-    "raw_same_time_scores",
     "raw_window_features",
+    "raw_window_tokens",
     "reference_pool_indices",
     "score_native_raw_reference",
     "score_native_visual_reference",
-    "score_same_time_visual_head",
     "score_w3_feature_banks",
+    "score_zero_shot_raw_reference",
     "stitch_window_points",
 ]

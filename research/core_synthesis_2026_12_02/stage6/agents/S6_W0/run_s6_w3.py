@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import argparse
+import atexit
 import datetime as dt
 import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -27,9 +29,9 @@ for source in (HERE, STAGE4, STAGE2):
 from prepare_w1c_materials import fixed_view_starts
 from s6_analysis import paired_w3_comparisons
 from s6_evaluation import evaluate_w3_group
-from s6_w3_scoring import score_w3_feature_banks
+from s6_w3_scoring import raw_window_features, score_w3_feature_banks
 
-W3_METHODS = (
+W3_VISUAL_METHODS = (
     "clip",
     "clear",
     "dino",
@@ -37,6 +39,10 @@ W3_METHODS = (
     "random_vit_seed20261213",
     "random_vit_seed20261214",
 )
+W3_METHODS = (*W3_VISUAL_METHODS, "raw")
+LAB_GPU_MIN_FREE_GIB = 16.0
+LAB_PROCESS_RSS_LIMIT_GIB = 12.0
+LAB_GPU_UTILIZATION_LIMIT_PERCENT = 95
 
 
 def _sha256_file(path: Path) -> str:
@@ -87,6 +93,7 @@ def _encode_to_memmap(
     resample: Callable,
     encode: Callable[[np.ndarray], np.ndarray],
     ledger: Path,
+    host: str,
 ) -> np.ndarray:
     safe_group = re.sub(r"[^A-Za-z0-9_.-]+", "_", group_id)
     feature_dir = output / "features" / safe_group
@@ -125,6 +132,8 @@ def _encode_to_memmap(
             import torch
 
             torch.cuda.synchronize()
+        if host == "lab":
+            _check_lab_process_memory()
         elapsed = time.perf_counter() - started
         ledger.parent.mkdir(parents=True, exist_ok=True)
         with ledger.open("a") as stream:
@@ -132,6 +141,7 @@ def _encode_to_memmap(
                 json.dumps(
                     {
                         "agent": "S6_W3",
+                        "host": host,
                         "utc": dt.datetime.now(dt.timezone.utc).strftime(
                             "%Y-%m-%dT%H:%M:%SZ"
                         ),
@@ -154,6 +164,171 @@ def _encode_to_memmap(
     mapped.flush()
     del mapped
     return np.load(destination, mmap_mode="r", allow_pickle=False)
+
+
+def validate_lab_resource_snapshot(
+    *,
+    gpu_free_gib: float,
+    gpu_utilization_percent: float,
+    process_rss_gib: float,
+) -> None:
+    """Fail closed on the S6-A3 shared-lab resource limits."""
+    if gpu_free_gib < LAB_GPU_MIN_FREE_GIB:
+        raise RuntimeError(
+            f"lab requires >=16 GiB free GPU memory, got {gpu_free_gib:.2f} GiB"
+        )
+    if gpu_utilization_percent >= LAB_GPU_UTILIZATION_LIMIT_PERCENT:
+        raise RuntimeError(
+            "lab GPU utilization is too high to start a new shared workload "
+            f"({gpu_utilization_percent:.0f}%)"
+        )
+    if process_rss_gib > LAB_PROCESS_RSS_LIMIT_GIB:
+        raise RuntimeError(
+            f"lab W3 process RSS exceeds 12 GiB ({process_rss_gib:.2f} GiB)"
+        )
+
+
+def _initialize_host_manifest(output: Path, host: str) -> Path:
+    output.mkdir(parents=True, exist_ok=True)
+    host_manifest = output / "S6_W3_host.json"
+    if host_manifest.exists():
+        previous = json.loads(host_manifest.read_text())
+        if previous.get("host") != host:
+            raise RuntimeError(
+                "refusing to mix W3 feature banks from different hosts in one output directory"
+            )
+        return host_manifest
+
+    feature_dir = output / "features"
+    if feature_dir.exists() and any(feature_dir.rglob("*.npy")):
+        raise RuntimeError(
+            "existing W3 feature banks have no host manifest; use a fresh output directory"
+        )
+    host_manifest.write_text(
+        json.dumps(
+            {
+                "host": host,
+                "status": "IN_PROGRESS",
+                "feature_banks_must_not_be_mixed_across_hosts": True,
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n"
+    )
+    return host_manifest
+
+
+def _process_rss_gib() -> float:
+    try:
+        import psutil
+
+        rss = psutil.Process().memory_info().rss
+    except ImportError:
+        import resource
+
+        rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
+    return float(rss / (1024**3))
+
+
+def _check_lab_resources() -> None:
+    snapshots = []
+    for sample in range(3):
+        completed = subprocess.run(
+            [
+                "nvidia-smi",
+                "--query-gpu=memory.free,utilization.gpu",
+                "--format=csv,noheader,nounits",
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
+        first = completed.stdout.strip().splitlines()[0]
+        free_mib, utilization = (
+            float(part.strip()) for part in first.split(",")
+        )
+        snapshots.append((free_mib / 1024.0, utilization))
+        if sample < 2:
+            time.sleep(3)
+    free_gib = min(snapshot[0] for snapshot in snapshots)
+    utilization = max(snapshot[1] for snapshot in snapshots)
+    validate_lab_resource_snapshot(
+        gpu_free_gib=free_gib,
+        gpu_utilization_percent=utilization,
+        process_rss_gib=_process_rss_gib(),
+    )
+
+
+def _check_lab_process_memory() -> None:
+    rss = _process_rss_gib()
+    if rss > LAB_PROCESS_RSS_LIMIT_GIB:
+        raise RuntimeError(f"lab W3 process RSS exceeds 12 GiB ({rss:.2f} GiB)")
+
+
+def _acquire_host_gpu_guard(host: str) -> Path:
+    if host == "lab":
+        lock_root = Path.home() / "HDD" / "locks"
+        lock_root.mkdir(parents=True, exist_ok=True)
+        lock = lock_root / "s6_w3_lab.lock"
+        try:
+            lock.mkdir()
+        except FileExistsError as exc:
+            raise RuntimeError(f"another S6 W3 job holds {lock}") from exc
+    else:
+        lock_root = Path.home() / "core2612" / "S4_LEDGER"
+        lock_root.mkdir(parents=True, exist_ok=True)
+        lock = None
+        for slot in range(6):
+            candidate = lock_root / f"gpu_slot{slot}.lock"
+            try:
+                candidate.mkdir()
+                lock = candidate
+                break
+            except FileExistsError:
+                continue
+        if lock is None:
+            raise RuntimeError("no approved kuo GPU slot (gpu_slot0..5) is available")
+    (lock / "owner").write_text(
+        json.dumps(
+            {
+                "agent": "S6_W3",
+                "host": host,
+                "pid": os.getpid(),
+                "started_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+            },
+            sort_keys=True,
+        )
+        + "\n"
+    )
+    return lock
+
+
+def _release_host_gpu_guard(lock: Path) -> None:
+    try:
+        (lock / "owner").unlink(missing_ok=True)
+        lock.rmdir()
+    except OSError:
+        pass
+
+
+def _check_kuo_host_memory() -> None:
+    completed = subprocess.run(
+        ["free", "-g"],
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=10,
+    )
+    rows = [row.split() for row in completed.stdout.splitlines() if row.startswith("Mem:")]
+    if not rows or len(rows[0]) < 7:
+        raise RuntimeError("could not read kuo available memory from free -g")
+    available_gib = int(rows[0][6])
+    if available_gib < 20:
+        raise RuntimeError(
+            f"kuo GPU work requires >=20 GiB available RAM, got {available_gib} GiB"
+        )
 
 
 def _load_w3_group(data_dir: Path, row: pd.Series) -> tuple[np.ndarray, np.ndarray]:
@@ -250,38 +425,78 @@ def _visual_encoders(encoder, device: str) -> dict[str, Callable]:
 
 
 def run(args) -> dict:
+    host = str(args.host)
+    if host not in {"kuo", "lab"}:
+        raise ValueError("--host must be kuo or lab")
     if os.environ.get("S4LAB_DEVICE") != "cuda":
         raise RuntimeError("real W3 scoring requires S4LAB_DEVICE=cuda")
     import torch
 
     if not torch.cuda.is_available():
         raise RuntimeError("real W3 scoring requires CUDA; CPU fallback is forbidden")
+    torch.set_num_threads(16 if host == "lab" else 1)
+    if host == "lab":
+        torch.set_num_interop_threads(1)
+    if host == "lab":
+        os.environ["OMP_NUM_THREADS"] = "16"
+        os.environ["MKL_NUM_THREADS"] = "16"
+        os.environ["OPENBLAS_NUM_THREADS"] = "16"
+        try:
+            from threadpoolctl import threadpool_limits
+
+            threadpool_limits(limits=16)
+        except ImportError as exc:
+            raise RuntimeError(
+                "lab W3 requires threadpoolctl to enforce the 16-CPU limit"
+            ) from exc
+    if host == "lab":
+        _check_lab_resources()
+        torch.cuda.set_per_process_memory_fraction(0.25)
+    else:
+        _check_kuo_host_memory()
+        torch.cuda.set_per_process_memory_fraction(0.08)
+    gpu_guard = _acquire_host_gpu_guard(host)
+    atexit.register(_release_host_gpu_guard, gpu_guard)
     import lab
 
     from s6_w3_scoring import score_w3_feature_banks
+
+    try:
+        host_manifest = _initialize_host_manifest(args.output, host)
+    except Exception:
+        _release_host_gpu_guard(gpu_guard)
+        atexit.unregister(_release_host_gpu_guard)
+        raise
 
     manifest = pd.read_csv(args.materials, dtype=str, keep_default_na=False)
     selected = manifest.loc[manifest.material_class.eq("W3_EXTRA")].copy()
     if len(selected) != 30 or selected.group_id.nunique() != 30:
         raise RuntimeError("W3 requires the 30 frozen W3_EXTRA source groups")
-    encoder = lab.enc()
+    if host == "lab":
+        from s2_fork_encoder import ForkEncoder
+
+        encoder = ForkEncoder(lab.WEIGHTS, device="cuda", bs=8)
+    else:
+        encoder = lab.enc()
     encoder.bs = min(int(encoder.bs), 8)
     device = str(encoder.device)
     if device != "cuda":
         raise RuntimeError(f"unexpected Stage 4 encoder device {device}")
-    ledger = Path(
-        os.environ.get(
-            "S4LAB_LEDGER",
-            str(Path.home() / "core2612/S4_LEDGER/stage4_ledger.jsonl"),
-        )
+    if host == "lab":
+        _check_lab_process_memory()
+    default_ledger = (
+        Path.home() / "HDD" / "ledgers" / "stage6_w3_ledger.jsonl"
+        if host == "lab"
+        else Path.home() / "core2612" / "S4_LEDGER" / "stage4_ledger.jsonl"
     )
+    ledger = Path(os.environ.get("S4LAB_LEDGER", str(default_ledger)))
     args.output.mkdir(parents=True, exist_ok=True)
     results = []
     excluded = []
     paired = {
         contract: {method: [] for method in ("clip", "dino", "random_vit", "raw")}
         for contract in (
-            "same_time_support_head",
+            "zero_shot_common_pipeline",
             "native_reference_pipeline",
         )
     }
@@ -302,7 +517,7 @@ def run(args) -> dict:
             if encoder_set is None:
                 encoder_set = _visual_encoders(encoder, device)
             token_banks = {}
-            for method in W3_METHODS:
+            for method in W3_VISUAL_METHODS:
                 token_banks[method] = _encode_to_memmap(
                     group_id=str(row.group_id),
                     method=method,
@@ -314,7 +529,16 @@ def run(args) -> dict:
                     resample=lab.resample,
                     encode=encoder_set[method],
                     ledger=ledger,
+                    host=host,
                 )
+            if host == "lab":
+                _check_lab_process_memory()
+            safe_group = re.sub(r"[^A-Za-z0-9_.-]+", "_", str(row.group_id))
+            raw_tokens = raw_window_features(values, starts).astype(np.float32)
+            raw_path = args.output / "features" / safe_group / "raw.npy"
+            raw_path.parent.mkdir(parents=True, exist_ok=True)
+            np.save(raw_path, raw_tokens, allow_pickle=False)
+            token_banks["raw"] = np.load(raw_path, mmap_mode="r", allow_pickle=False)
             result = score_w3_feature_banks(
                 group_id=str(row.group_id),
                 series=values,
@@ -336,7 +560,7 @@ def run(args) -> dict:
                     "path": str(
                         args.output
                         / "features"
-                        / re.sub(r"[^A-Za-z0-9_.-]+", "_", str(row.group_id))
+                        / safe_group
                         / f"{method}.npy"
                     ),
                     "sha256": _sha256_file(
@@ -366,9 +590,25 @@ def run(args) -> dict:
         "status": "SCORED" if scored else "NO_ELIGIBLE_GROUPS",
         "contract": {
             "sequence_scope": "entire selected W3_EXTRA DEV series",
+            "host": host,
             "window": 240,
             "stride": 60,
             "terminal_window_included": True,
+            "zero_shot_common_pipeline": {
+                "reference_limit": 400,
+                "legal_reference_rule": "absolute start difference >=240",
+                "visual": "representation-specific PCW-k3 with Stage 4 P-only readout",
+                "raw": (
+                    "1x15 grid of 24-feature columns; PCW-k3, repeat each column "
+                    "score over 16 points, then overlap-average"
+                ),
+                "one_dimensional_encoder": False,
+            },
+            "native_reference_pipeline": {
+                "visual": "representation-specific PCW-x30 with Stage 4 P-only readout",
+                "raw": "STUMPY z-normalized Matrix Profile, m=64",
+                "hydra": "official constructor defaults",
+            },
             "random_vit_seeds": [20261213, 20261214],
             "random_seed_unit": "mean point score within group before metrics",
             "primary_comparisons": [
@@ -379,7 +619,10 @@ def run(args) -> dict:
             "bootstrap_unit": "source group",
             "bootstrap_replicates": 10_000,
             "gpu_device": device,
+            "gpu_memory_fraction": 0.25 if host == "lab" else 0.08,
+            "host_memory_limit_gib": 12 if host == "lab" else None,
             "feature_storage_dtype": "float16",
+            "raw_feature_storage_dtype": "float32",
             "hydra_primary_role": "descriptive sensitivity only",
         },
         "material_manifest_sha256": _sha256_file(args.materials),
@@ -408,6 +651,20 @@ def run(args) -> dict:
     args.output.joinpath("S6_W3_scores_analysis.json").write_text(
         json.dumps(output, indent=2, sort_keys=True, allow_nan=False) + "\n"
     )
+    host_manifest.write_text(
+        json.dumps(
+            {
+                "host": host,
+                "status": "COMPLETED",
+                "feature_banks_must_not_be_mixed_across_hosts": True,
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n"
+    )
+    _release_host_gpu_guard(gpu_guard)
+    atexit.unregister(_release_host_gpu_guard)
     return output
 
 
@@ -416,6 +673,12 @@ def main() -> None:
     parser.add_argument("--materials", type=Path, required=True)
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--host",
+        choices=("kuo", "lab"),
+        default="kuo",
+        help="run the complete W3 backbone comparison on exactly one host",
+    )
     parser.add_argument(
         "--hydra-repo",
         type=Path,

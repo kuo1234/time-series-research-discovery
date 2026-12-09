@@ -211,7 +211,7 @@ class S6AnalysisSyntheticTests(unittest.TestCase):
 
         comparisons = paired_w3_comparisons(
             {
-                "same_time_support_head": {
+                "zero_shot_common_pipeline": {
                     "clip": rows(0.0),
                     "dino": rows(0.1),
                     "random_vit": rows(0.2, seed_repeats=2),
@@ -227,7 +227,7 @@ class S6AnalysisSyntheticTests(unittest.TestCase):
             replicates=1000,
         )
         self.assertEqual(len(comparisons), 2)
-        random_effect = comparisons["same_time_support_head"]["random_vit"]["vus_pr"]
+        random_effect = comparisons["zero_shot_common_pipeline"]["random_vit"]["vus_pr"]
         self.assertAlmostEqual(random_effect["estimate"], 0.19, places=6)
         self.assertEqual(len(random_effect["group_ids"]), 30)
 

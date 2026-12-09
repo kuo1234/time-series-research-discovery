@@ -2,19 +2,24 @@ from __future__ import annotations
 
 import unittest
 import tempfile
+import json
 from pathlib import Path
 
 import numpy as np
 
-from run_s6_w3 import _encode_to_memmap, render_view_batch
+from run_s6_w3 import (
+    _encode_to_memmap,
+    _initialize_host_manifest,
+    render_view_batch,
+    validate_lab_resource_snapshot,
+)
 from s6_w3_scoring import (
-    raw_same_time_scores,
     raw_window_features,
     reference_pool_indices,
     score_native_raw_reference,
     score_native_visual_reference,
-    score_same_time_visual_head,
     score_w3_feature_banks,
+    score_zero_shot_raw_reference,
     stitch_window_points,
 )
 
@@ -68,28 +73,85 @@ class S6W3ScoringSyntheticTests(unittest.TestCase):
                     (len(batch), 225, 8), dtype=np.float32
                 ),
                 ledger=ledger,
+                host="kuo",
             )
             self.assertEqual(tokens.shape, (5, 225, 8))
             self.assertEqual(tokens.dtype, np.float16)
             self.assertTrue(np.all(tokens == 1))
             self.assertEqual(len(ledger.read_text().splitlines()), 3)
+            self.assertEqual(
+                json.loads(ledger.read_text().splitlines()[0])["host"],
+                "kuo",
+            )
 
-    def test_same_time_visual_and_raw_heads_cover_whole_sequence(self):
+    def test_lab_resource_guard_enforces_shared_host_limits(self):
+        validate_lab_resource_snapshot(
+            gpu_free_gib=16.0,
+            gpu_utilization_percent=94.0,
+            process_rss_gib=12.0,
+        )
+        for snapshot in (
+            {
+                "gpu_free_gib": 15.99,
+                "gpu_utilization_percent": 40,
+                "process_rss_gib": 1,
+            },
+            {
+                "gpu_free_gib": 30,
+                "gpu_utilization_percent": 95,
+                "process_rss_gib": 1,
+            },
+            {
+                "gpu_free_gib": 30,
+                "gpu_utilization_percent": 40,
+                "process_rss_gib": 12.01,
+            },
+        ):
+            with self.subTest(snapshot=snapshot):
+                with self.assertRaises(RuntimeError):
+                    validate_lab_resource_snapshot(**snapshot)
+
+    def test_w3_host_manifest_rejects_mixed_or_unlabeled_feature_banks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "tagged"
+            manifest = _initialize_host_manifest(output, "lab")
+            self.assertEqual(json.loads(manifest.read_text())["host"], "lab")
+            with self.assertRaises(RuntimeError):
+                _initialize_host_manifest(output, "kuo")
+
+            untagged = Path(directory) / "untagged"
+            features = untagged / "features" / "group"
+            features.mkdir(parents=True)
+            np.save(features / "clip.npy", np.zeros((1,), dtype=np.float32))
+            with self.assertRaises(RuntimeError):
+                _initialize_host_manifest(untagged, "lab")
+
+    def test_contract1_visual_and_raw_reference_pipelines_cover_real_shapes(self):
         series, starts, labels, tokens = synthetic_series()
-        visual = score_same_time_visual_head(
+        visual = score_native_visual_reference(
             tokens,
             starts,
             length=len(series),
             readout=mean_readout,
+            statistic="k3",
         )
-        raw = raw_same_time_scores(
-            series, starts, length=len(series)
+        raw_tokens = raw_window_features(series, starts)
+        raw = score_zero_shot_raw_reference(
+            series,
+            starts,
+            length=len(series),
+            tokens=raw_tokens,
         )
+        self.assertEqual(raw_tokens.shape, (26, 15, 24))
         self.assertEqual(visual["point_scores"].shape, (len(series),))
         self.assertEqual(raw["point_scores"].shape, (len(series),))
         self.assertTrue(np.isfinite(visual["point_scores"]).all())
         self.assertTrue(np.isfinite(raw["point_scores"]).all())
         self.assertTrue(np.all(visual["coverage_counts"] >= 1))
+        self.assertEqual(visual["statistic"], "k3")
+        self.assertEqual(raw["pcw_fit_window_count"], 26)
+        self.assertEqual(raw["feature_dim"], 24)
+        self.assertTrue(np.all(raw["reference_counts"] > 0))
 
     def test_native_visual_reference_pcw_left_and_denoise_contracts(self):
         series, starts, labels, tokens = synthetic_series()
@@ -123,12 +185,21 @@ class S6W3ScoringSyntheticTests(unittest.TestCase):
     def test_raw_native_features_and_reference_pool_are_fixed(self):
         series, starts, labels, _tokens = synthetic_series()
         features = raw_window_features(series, starts)
-        self.assertEqual(features.shape, (len(starts), 248))
+        self.assertEqual(features.shape, (26, 15, 24))
         raw = score_native_raw_reference(
-            series, starts, length=len(series)
+            series,
+            matrix_profile=lambda z, m: np.column_stack(
+                (
+                    np.linspace(0.0, 1.0, len(z) - m + 1),
+                    np.zeros((len(z) - m + 1, 3)),
+                )
+            ),
         )
         self.assertEqual(raw["point_scores"].shape, (len(series),))
         self.assertTrue(np.isfinite(raw["point_scores"]).all())
+        self.assertEqual(raw["matrix_profile_window_size"], 64)
+        self.assertEqual(raw["matrix_profile_subsequence_count"], len(series) - 63)
+        self.assertTrue(np.all(raw["coverage_counts"] > 0))
         pool = reference_pool_indices(401)
         self.assertEqual(len(pool), 400)
         self.assertEqual(pool[0], 0)
@@ -166,20 +237,42 @@ class S6W3ScoringSyntheticTests(unittest.TestCase):
             hydra_runner=lambda raw: np.linspace(
                 0, 1, len(raw), dtype=np.float64
             ),
+            matrix_profile=lambda raw, m: np.column_stack(
+                (
+                    np.linspace(0.0, 1.0, len(raw) - m + 1),
+                    np.zeros((len(raw) - m + 1, 3)),
+                )
+            ),
         )
         self.assertEqual(result["status"], "SCORED")
         self.assertEqual(result["hydra"]["status"], "CALLED")
-        self.assertIn("same_time_support_head", result["contracts"])
+        self.assertIn("zero_shot_common_pipeline", result["contracts"])
         self.assertIn("native_reference_pipeline", result["contracts"])
+        self.assertNotIn(
+            "hydra", result["contracts"]["zero_shot_common_pipeline"]
+        )
+        self.assertIn("hydra", result["contracts"]["native_reference_pipeline"])
         self.assertIn(
             "dino_v2",
             result["contracts"]["native_reference_pipeline"],
         )
         self.assertEqual(
-            result["contracts"]["same_time_support_head"]["random_vit"][
+            result["contracts"]["zero_shot_common_pipeline"]["random_vit"][
                 "event_count"
             ],
             1,
+        )
+        self.assertEqual(
+            result["scoring_diagnostics"]["zero_shot_common_pipeline"]["clip"][
+                "statistic"
+            ],
+            "PCW-k3",
+        )
+        self.assertEqual(
+            result["scoring_diagnostics"]["native_reference_pipeline"]["clip"][
+                "statistic"
+            ],
+            "PCW-x30",
         )
 
 

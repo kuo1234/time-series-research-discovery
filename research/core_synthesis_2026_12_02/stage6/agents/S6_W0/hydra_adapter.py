@@ -16,11 +16,8 @@ def run_official_hydra(
     *,
     repo_root: str | Path,
     window_size: int = 30,
-    stride: int = 1,
-    k: int = 2,
-    seed: int = 20261213,
 ) -> np.ndarray:
-    """Call official HYDRA on one univariate array without labels or training."""
+    """Call official HYDRA using upstream constructor defaults."""
     root = Path(repo_root).resolve()
     if not (root / "HYDRA" / "HYDRA_loader.py").is_file():
         raise FileNotFoundError(f"official HYDRA package not found under {root}")
@@ -32,15 +29,10 @@ def run_official_hydra(
         from HYDRA import HYDRA_loader
     except Exception as exc:
         raise RuntimeError(f"could not import official HYDRA code: {exc}") from exc
-    detector = HYDRA_loader.HYDRA(
-        win_size=int(window_size),
-        stride=int(stride),
-        K=int(k),
-        include_all_windows=True,
-        mode="approx",
-        random_state=int(seed),
-        ann_threads=1,
-    )
+    # Only win_size is required by the upstream API. Leave stride, K,
+    # include_all_windows, ANN settings, mode, and random_state at official
+    # defaults; S6-A3 specifies the official default HYDRA sensitivity arm.
+    detector = HYDRA_loader.HYDRA(win_size=int(window_size))
     detector.compress_and_score_multi(values)
     point_scores, _window_scores = detector.ensemble_maxpool_windows()
     result = np.asarray(point_scores, dtype=np.float32).reshape(-1)

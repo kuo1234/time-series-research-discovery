@@ -1,8 +1,8 @@
 # Stage 6 W0 Technical Report
 
-**Date:** 2026-12-09  
+**Date:** 2026-12-10
 **Status:** W0 materials, implementation checks, cache inventory, and backbone
-profiling are complete. The S6-A2 scoring additions described below are
+profiling are complete. The S6-A3 scoring additions described below are
 implemented but have not been run on real materials; independent Sonnet review
 is still required before any real scoring or analysis.
 
@@ -10,9 +10,10 @@ is still required before any real scoring or analysis.
 
 W0 prepared label-confirmed materials, implemented intervention builders and
 technical checks, inventoried existing token caches, and measured encoding
-runtime on two representative materials. The later S6-A2 implementation adds
-synthetic-tested W1 scoring/analysis and W1c material/scoring entry points; no
-real W1/W1c/W3 scoring or anomaly-detection evaluation has been run.
+runtime on two representative materials. The later S6-A2/A3 implementation
+adds synthetic-tested W1 scoring/analysis, W1c material/scoring entry points,
+S6-A3 W3 contracts, and descriptive W1 cross-backbone probes; no real
+W1/W1c/W3 scoring or anomaly-detection evaluation has been run.
 
 `Δ_Q`, `Δ_R`, `C_ctx`, halo, VUS, and other effect/outcome metrics remain
 uncomputed on study materials. HYDRA was not run on study materials; VETime
@@ -59,9 +60,30 @@ assignments before scoring; `run_s6_w1c.py` scores those materials and attempts
 an official HYDRA call when configured. `s6_scoring.py`, `s6_analysis.py`, and
 `run_s6_w1.py` implement W1 token scoring, fixed scales, paired bootstrap
 analysis, and routing. `s6_evaluation.py` defines the group-paired W3 metrics
-and comparisons; `s6_w3_scoring.py` and `run_s6_w3.py` produce W3 whole-sequence
-score banks, two comparison contracts, candidate metrics, group comparisons,
-and a HYDRA call path. These real-data entry points have not been run.
+and comparisons; `s6_w3_scoring.py` and `run_s6_w3.py` implement the S6-A3
+zero-shot PCW-k3 and native PCW-x30/Matrix-Profile contracts, candidate
+metrics, group comparisons, and official-default HYDRA call path.
+`run_s6_w1_cross_backbones.py` implements descriptive W1a/W1b comparisons for
+CLIP, DINOv1, two random-ViT seeds, and 24-dimensional raw tokens, with
+representation-specific ε_M. These real-data entry points have not been run.
+
+## S6-A3 implementation clarifications
+
+- W3 contract 1 no longer uses the transductive common head. Visual methods
+  share W240/stride-60 views, the fixed R=400 legal-reference rule, independent
+  PCW-k3 fits, and Stage 4 P-only readout. Raw uses 1×15 tokens with 24 values
+  per 16-point column and expands each column score over its 16-point support
+  before overlap averaging.
+- W3 contract 2 independently fits visual PCW-x30 states and uses P-only
+  readout; raw uses STUMPY Matrix Profile (m=64). HYDRA is invoked with only
+  the required window size and otherwise uses official constructor defaults.
+- W1 cross-backbone outputs are explicitly descriptive and never contribute to
+  the primary CLIP-PCW-k3 routing decision.
+- `run_s6_w3.py` has a single-host `--host kuo|lab` switch. Lab mode records
+  `host=lab`, applies the Stage 7 GPU/RAM/CPU limits, checks shared GPU headroom,
+  and blocks mixed-host feature-bank output. `setup_s6_w3_lab_env.sh` builds an
+  isolated environment under `~/HDD/envs/`; neither the environment setup nor
+  any W3 scoring has been run.
 
 ## W0 technical checks
 
@@ -182,20 +204,21 @@ with every encode recorded.
 
 Verification:
 
-- Remote synthetic suite: 10/10 passed.
-- Current local S6 synthetic suite: 35 passed, 4 PyTorch-dependent tests
+- Earlier remote W0 synthetic suite: 10/10 passed.
+- Current local S6 synthetic suite: 36 passed, 4 PyTorch-dependent tests
   skipped because PyTorch is unavailable locally.
-- Python compilation and `git diff --check` passed. Real W1/W1c/W3 runners,
+- Current remote S6 synthetic suite: 40/40 passed with PyTorch available in an
+  isolated snapshot; remote Python compilation passed.
+- Local Python compilation and `git diff --check` passed. Real W1/W1c/W3 runners,
   GPU scoring branches, HYDRA, and W1c study-material freezing were not run.
 - No commit or push was made. Existing Stage 5 and Stage 7 work was preserved.
 
 ## Review gate
 
-The S6-A2 implementation is ready for independent, read-only Sonnet review.
-No Sonnet review has been performed yet. In particular, the W3 common-head and
-label-free per-sequence normalization operationalizations in
-`S6_ANALYSIS_CONTRACT.md` require review against §4 before execution; the W3
-runner currently implements the 30 W3_EXTRA primary comparison groups but not
-cross-backbone scoring of the W1a/W1b controlled probes. Do not start
-W1/W1c/W3 outcome scoring or downstream mechanism analysis until these scope
-questions are resolved and the review returns `READY_TO_RUN`.
+The S6-A3 implementation is ready for independent, read-only Sonnet review.
+No Sonnet review has been performed yet. In particular, review the raw
+24-dimensional feature operationalization, the Matrix-Profile-to-point
+overlap readout, official-default HYDRA path, lab resource guards, and the new
+descriptive W1 cross-backbone pipeline against the frozen plan. Do not start
+W1/W1c/W3 outcome scoring or downstream mechanism analysis until Sonnet
+returns `READY_TO_RUN`.

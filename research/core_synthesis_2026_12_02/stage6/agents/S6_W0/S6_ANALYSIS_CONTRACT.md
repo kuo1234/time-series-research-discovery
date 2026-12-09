@@ -1,9 +1,11 @@
-# Stage 6 analysis contract (S6-A2 implementation)
+# Stage 6 analysis contract (S6-A3 implementation)
 
 This file records the fixed estimator choices in `s6_analysis.py`,
-`s6_scoring.py`, `s6_w1c_scoring.py`, `s6_w3_scoring.py`, and the W1/W1c/W3
-entry points. It is an implementation contract for independent pre-run review,
-not authorization to score study materials.
+`s6_scoring.py`, `s6_w1c_scoring.py`, `s6_w3_scoring.py`,
+`s6_probe_backbones.py`, and the W1/W1c/W3 entry points. It implements S6-A2
+together with the superseding W3 and cross-backbone clarifications in S6-A3.
+It is an implementation contract for independent pre-run review, not
+authorization to score study materials.
 
 ## W1 calibration and scores
 
@@ -67,28 +69,42 @@ not authorization to score study materials.
   descriptive only and holds each method/event's reference count fixed.
   HYDRA is called by `run_s6_w1c.py` when its official repository is supplied;
   import/runtime failures and an unconfigured repository are recorded.
-- W3 metrics are computed on full selected sequences. Sequences without both
+- W3 metrics use each whole selected W3_EXTRA sequence. Sequences without both
   positive and negative labels are excluded and counted. The paired bootstrap
   unit is the source group; the three fixed primary comparisons are CLIP−DINO,
-  CLIP−within-group-mean random ViT, and CLIP−raw, under both named contracts.
+  CLIP−within-group-mean random ViT, and CLIP−raw, under both S6-A3 contracts.
   Candidate budgets are fixed at 0.5, 1, 2, 5, and 10 percent with greedy NMS
-  at 120 points; 1 percent is primary. DINOv2 and A1 descriptive arms do not
-  enter those three primary comparisons.
-- W3 score construction never reads labels. Its common-support visual head fits
-  per-position feature mean/scale from all views in the sequence, reduces
-  standardized patch residuals with the Stage 4 P-only readout, and is
-  explicitly transductive. The native visual pipeline fits PCW from the fixed
-  evenly spaced pool of at most 400 views; raw-native features use the same
-  pool for feature scaling. Labels enter only eligibility checks and outcome
-  metrics. These label-free normalization/head choices are implementation
-  operationalizations that Sonnet should review against §4 before execution.
-- `run_s6_w3.py` renders and encodes whole W3_EXTRA sequences in batches,
-  stores per-group feature banks as float16 memmaps, then produces both score
-  contracts, candidate metrics, paired group comparisons, and the official
-  HYDRA sensitivity call when configured. It is an unexecuted entry point.
-  It currently covers the 30 W3_EXTRA primary comparison groups; scoring the
-  W1a/W1b controlled probes across W3 backbones is not implemented in this
-  runner and must be resolved in review against §4's broader material scope.
+  at 120 points; 1 percent is primary. DINOv2 and CLEAR are sensitivity arms,
+  not members of those three primary comparisons.
+- W3 uses W240 views at stride 60, including the terminal view. Both contracts
+  use the same R=400 pool (all views when fewer than 400; otherwise rounded
+  evenly spaced indices) and legal references satisfy `abs(start difference)
+  >=240`. Every visual representation fits its own PCW state from this pool.
+- S6-A3 zero-shot contract 1 uses visual patch tokens with PCW-k3 and the Stage
+  4 P-only readout, changing only the token source. Raw has no 1D encoder: each
+  W240 view becomes a 1×15 grid of 24-value tokens (16 per-column z-values,
+  amplitude, mean slope, mean absolute second difference, zero-crossing count,
+  and the first four non-DC FFT magnitudes). Raw uses the same PCW-k3 and legal
+  reference rule; each of its 15 column scores is repeated over 16 time points,
+  then overlapping views are averaged.
+- S6-A3 native contract 2 uses representation-specific PCW-x30 plus P-only
+  readout for each visual backbone. Its raw arm is STUMPY's z-normalized
+  univariate Matrix Profile with `m=64`; subsequence scores are overlap-averaged
+  over their 64-point support. HYDRA is called with official constructor
+  defaults (only its required `win_size` argument is supplied), or its
+  infeasibility is recorded.
+- `run_s6_w3.py --host kuo|lab` keeps a complete W3 comparison on one host and
+  refuses to mix feature-bank output directories across hosts. `lab` mode
+  applies the Stage 7 shared-host limits: at least 16 GiB free GPU memory,
+  launch utilization below 95%, 0.25 per-process GPU-memory fraction, at most
+  12 GiB process RSS, and an exclusive S6 W3 lock. Each encode ledger row
+  includes the host. `setup_s6_w3_lab_env.sh` creates an isolated environment
+  under `~/HDD/envs`; it has not been run.
+- `run_s6_w1_cross_backbones.py` scores W1a/W1b on CLIP, DINOv1, two separately
+  seeded random ViTs, and raw 1×15×24 tokens using PCW-k3/P-only and each
+  representation's own `epsilon_M` fitted from all 40 clean W1 groups. It
+  reports group-level ΔQ, ΔR, I, C_ctx, and C_ctx_mask descriptively and never
+  enters W1 routing. Its real-data entry point is restricted to the kuo host.
 
 ## Execution gate
 

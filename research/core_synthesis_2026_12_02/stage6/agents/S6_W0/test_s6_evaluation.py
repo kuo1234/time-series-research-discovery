@@ -24,7 +24,7 @@ def w3_fixture(group_index: int):
     base[900:930] += 2.0 + group_index / 100.0
     contracts = {}
     for contract_index, contract in enumerate(
-        ("same_time_support_head", "native_reference_pipeline")
+        ("zero_shot_common_pipeline", "native_reference_pipeline")
     ):
         contracts[contract] = {
             "clip": base,
@@ -82,7 +82,7 @@ class S6EvaluationSyntheticTests(unittest.TestCase):
         self.assertEqual(len(report["paired_primary_comparisons"]), 2)
         self.assertAlmostEqual(
             report["paired_primary_comparisons"][
-                "same_time_support_head"
+                "zero_shot_common_pipeline"
             ]["random_vit"]["average_precision"]["estimate"],
             0.0,
         )
