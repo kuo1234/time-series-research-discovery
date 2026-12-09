@@ -121,7 +121,38 @@ nonzero resume start, and a non-multiple final query block. Full log:
 No cohort encoding, Stage 7 cohort-cache entry, real-data parity, or cohort
 candidate selection/evaluation was run. The temporary shared slot was released.
 The SSH alias `kuo` reported system hostname `spark-3994`; these tests did not
-invoke the S7 CLI host guard. Confirm that guard's host mapping before any pilot.
+invoke the S7 CLI host guard; the subsequent host-guard correction and live-host
+validation are recorded below.
+
+### Sonnet two-item follow-up and `kuo` verification (2026-12-10)
+
+- **Host guard:** `assert_kuo_host` now accepts only the explicit allowlist
+  `{"kuo", "spark-3994"}` after lowercase short-host normalization. Encode and
+  parity continue to use this shared guard, and `validate_central_ledger`
+  remains a separate required check. Tests accept both allowed names (including
+  FQDN forms) and reject `lab`, `local-dev`, and another host.
+- **Official metric dtype:** `patch_grids_to_official_points` now returns
+  float32, matching S4's persisted `score_*` arrays before official metrics.
+  The CUDA/S4 and point-readout tests compare against `align_upstream` output
+  cast to stored float32 and assert the output dtype.
+- **Live guard preflight:** on `kuo`, `socket.gethostname()` was
+  `spark-3994`; `assert_kuo_host()` returned `spark-3994`, and
+  `validate_central_ledger()` resolved the existing canonical ledger at
+  `/home/p76141495/core2612/S4_LEDGER/stage4_ledger.jsonl`.
+- **Complete test run:** executed
+  `/home/p76141495/vlm4ts_phase_r/venv/bin/python3 -m unittest -v
+  test_s7_p1_synthetic.py` from the isolated
+  `/home/p76141495/core2612/S7_P1_READINESS_20261210.t5r60v/research/core_synthesis_2026_12_02/stage7/agents/S7_P1/`
+  tree, holding canonical shared GPU slot 1. The runtime preflight recorded
+  108 GiB available RAM, one other GPU process, no vLLM, and memory fraction
+  0.08. **Result: Ran 41 tests in 221.806s — OK; `exit_code=0`.** Both CUDA
+  comparison tests ran. Full log:
+  `/home/p76141495/core2612/S7_P1_READINESS_20261210.t5r60v/kuo_full_test_host_dtype_fix.log`.
+- This run's slot lock was removed on completion. At the later post-run check,
+  slot 1 had already been reacquired by a different owner; that lock was left
+  untouched. No cohort encoding, endpoint parity, or pilot was started. The
+  two corrections are ready for Sonnet's requested differential review; no
+  commit or push was made.
 
 On `kuo`, the earlier 22-test implementation passed `py_compile` and all
 **22/22** synthetic tests, including CUDA checks. That result predates the

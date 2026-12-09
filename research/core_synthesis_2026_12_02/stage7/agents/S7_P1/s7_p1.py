@@ -1000,7 +1000,7 @@ def patch_grids_to_official_points(
     aligned = s4_vit4ts.align_upstream(None, stitched, int(length), len(starts))
     if len(aligned) != int(length) or not np.isfinite(aligned).all():
         raise RuntimeError("official S4 scoring contract returned invalid point scores")
-    return np.asarray(aligned)
+    return np.asarray(aligned, dtype=np.float32)
 
 
 def score_visual_component(

@@ -579,8 +579,14 @@ class S7SyntheticTests(unittest.TestCase):
             s7_encoder.deterministic_pilot_ids(records, lengths),
         )
         self.assertEqual(s7_encoder.assert_kuo_host("kuo.example"), "kuo")
-        with self.assertRaisesRegex(RuntimeError, "only on kuo"):
-            s7_encoder.assert_kuo_host("local-dev")
+        self.assertEqual(
+            s7_encoder.assert_kuo_host("spark-3994.cluster"), "spark-3994"
+        )
+        for hostname in ("lab", "local-dev", "other-compute"):
+            with self.subTest(hostname=hostname), self.assertRaisesRegex(
+                RuntimeError, "spark-3994"
+            ):
+                s7_encoder.assert_kuo_host(hostname)
 
     def test_saved_s4_token_loader_accepts_4d_and_3d_layouts(self):
         for layout in ("grid4d", "flat3d"):
@@ -1038,7 +1044,8 @@ class S7SyntheticTests(unittest.TestCase):
         stitched = s4_vit4ts.stitch_vectors(expected_vectors, starts, length)
         expected_points = s4_vit4ts.align_upstream(
             None, stitched, length, len(starts)
-        )
+        ).astype(np.float32)
+        self.assertEqual(got_points.dtype, np.float32)
         np.testing.assert_array_equal(got_points, expected_points)
 
     @unittest.skipUnless(
@@ -1292,7 +1299,8 @@ class S7SyntheticTests(unittest.TestCase):
         stitched = s4_vit4ts.stitch_vectors(expected_views, starts, length)
         expected = s4_vit4ts.align_upstream(
             None, stitched, length, len(starts)
-        )
+        ).astype(np.float32)
+        self.assertEqual(actual.dtype, np.float32)
         np.testing.assert_array_equal(actual, expected)
 
     @unittest.skipUnless(

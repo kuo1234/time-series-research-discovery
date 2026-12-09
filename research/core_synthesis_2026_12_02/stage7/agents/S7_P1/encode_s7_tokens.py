@@ -33,6 +33,7 @@ DEFAULT_SLOT_SECONDS = 3300
 DEFAULT_BATCH_RESERVE_SECONDS = 75
 DEFAULT_BATCH_SIZE = 32
 DISK_SAFETY_MARGIN_BYTES = 1 << 30
+ALLOWED_COMPUTE_HOSTS = {"kuo", "spark-3994"}
 
 
 def utc_now() -> str:
@@ -41,9 +42,10 @@ def utc_now() -> str:
 
 def assert_kuo_host(hostname: str | None = None) -> str:
     observed = (hostname or socket.gethostname()).split(".", 1)[0].lower()
-    if observed != "kuo":
+    if observed not in ALLOWED_COMPUTE_HOSTS:
         raise RuntimeError(
-            f"S7 encode/parity is authorized only on kuo, not {observed!r}"
+            "S7 encode/parity is authorized only on "
+            f"{sorted(ALLOWED_COMPUTE_HOSTS)}, not {observed!r}"
         )
     return observed
 
