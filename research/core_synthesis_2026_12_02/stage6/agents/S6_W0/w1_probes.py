@@ -48,13 +48,6 @@ def _finite_1d(values: np.ndarray, name: str = "series") -> np.ndarray:
     return result
 
 
-def _spans(mask: np.ndarray) -> list[tuple[int, int]]:
-    padded = np.r_[False, np.asarray(mask, dtype=bool), False].astype(np.int8)
-    edges = np.diff(padded)
-    return list(zip(np.flatnonzero(edges == 1).tolist(),
-                    np.flatnonzero(edges == -1).tolist()))
-
-
 def acf_period(
     clean_segment: np.ndarray,
     *,
@@ -124,27 +117,41 @@ def _similar_reference(
     result = np.asarray(reference, dtype=np.float64).copy()
     start = 105 + int(shift)
     destination = result[start : start + 30]
-    # Copy the target's local morphology at the destination's baseline.  The
-    # weak target's level change is retained as a separate, perturbed component.
     centered_pattern = target_clean_patch - target_clean_patch.mean()
-    copied = destination.mean() + amplitude * centered_pattern
-    if target == "weak":
-        copied = copied + amplitude * sigma
-    result[start : start + 30] = copied
+    if target == "normal":
+        # The normal-repeat control remains a replacement, as frozen in S6-A2.
+        result[start : start + 30] = (
+            destination.mean() + amplitude * centered_pattern
+        )
+    elif target == "weak":
+        # For T-weak, R1 is additive so its nuisance injection has the same
+        # location/amplitude perturbation contract as DF; only its shape differs.
+        result[start : start + 30] += amplitude * (
+            centered_pattern + float(sigma)
+        )
+    else:
+        raise ValueError("target must be 'normal' or 'weak'")
     return result
 
 
 def _df_reference(
-    reference: np.ndarray, *, target: str, sigma: float, slot: int
+    reference: np.ndarray,
+    *,
+    sigma: float,
+    amplitude: float,
+    shift: int,
 ) -> np.ndarray:
     result = np.asarray(reference, dtype=np.float64).copy()
-    if target == "weak":
-        # Frequency-shaped DF for a level-shift target.
-        positions = np.arange(30, dtype=np.float64)
-        result[105:135] += 2.0 * sigma * np.sin(2.0 * np.pi * positions / 10.0)
-    else:
-        # A point spike is dissimilar to a naturally occurring local pattern.
-        result[120 + (slot % 3) - 1] += 6.0 * sigma
+    # Frequency-shaped weak-event control. It uses exactly R1's slot-specific
+    # amplitude and location perturbations and is added to the clean slot.
+    positions = np.arange(30, dtype=np.float64)
+    start = 105 + int(shift)
+    result[start : start + 30] += (
+        float(amplitude)
+        * 2.0
+        * float(sigma)
+        * np.sin(2.0 * np.pi * positions / 10.0)
+    )
     return result
 
 
@@ -172,9 +179,8 @@ def build_w1a(
         [clean[int(start) : int(start) + WINDOW] for start in REFERENCE_STARTS]
     )
     similar_refs = base_refs.copy()
-    df_refs = base_refs.copy()
+    df_refs = None
     clean_patch = query_clean[105:135]
-    target_patch = query_target[105:135]
     for slot in SIMILAR_SLOTS:
         amp, shift, _seed = _copy_parameters(group_index, slot)
         similar_refs[slot] = _similar_reference(
@@ -185,9 +191,12 @@ def build_w1a(
             amplitude=amp,
             shift=shift,
         )
-        df_refs[slot] = _df_reference(
-            base_refs[slot], target=target, sigma=sigma, slot=slot
-        )
+        if target == "weak":
+            if df_refs is None:
+                df_refs = base_refs.copy()
+            df_refs[slot] = _df_reference(
+                base_refs[slot], sigma=sigma, amplitude=amp, shift=shift
+            )
 
     starts = REFERENCE_STARTS.copy()
     arms = {
@@ -195,9 +204,10 @@ def build_w1a(
         "B": W1aArm("B", q0, similar_refs.copy(), starts, 0, "R1"),
         "C": W1aArm("C", q1, base_refs.copy(), starts, 1, "R0"),
         "D": W1aArm("D", q1, similar_refs.copy(), starts, 1, "R1"),
-        "DF_Q0": W1aArm("DF_Q0", q0, df_refs.copy(), starts, 0, "DF"),
-        "DF_Q1": W1aArm("DF_Q1", q1, df_refs.copy(), starts, 1, "DF"),
     }
+    if df_refs is not None:
+        arms["DF_Q0"] = W1aArm("DF_Q0", q0, df_refs.copy(), starts, 0, "DF")
+        arms["DF_Q1"] = W1aArm("DF_Q1", q1, df_refs.copy(), starts, 1, "DF")
     keep = np.asarray([i for i in range(len(starts)) if i not in SIMILAR_SLOTS])
     deleted_starts = starts[keep]
     arms["DELETE"] = W1aArm(
@@ -441,103 +451,6 @@ def outside_window_sham(
     return values
 
 
-def natural_event_spans(labels: np.ndarray) -> list[tuple[int, int]]:
-    y = np.asarray(labels)
-    if y.ndim != 1 or not np.isin(y, (0, 1)).all():
-        raise ValueError("natural anomaly labels must be a binary vector")
-    return _spans(y > 0)
-
-
-def covering_views(
-    event_point: int, starts: np.ndarray, *, window: int = WINDOW
-) -> np.ndarray:
-    s = np.asarray(starts, dtype=np.int64)
-    return np.flatnonzero((s <= int(event_point)) & (s + window > int(event_point)))
-
-
-def natural_replay_plan(
-    labels: np.ndarray,
-    starts: np.ndarray,
-    *,
-    seed: int = 20261215,
-    replacements: int = 5,
-) -> list[dict]:
-    """Prepare W1c natural-anomaly view and fixed-count reference replay plans."""
-    y = np.asarray(labels)
-    s = np.asarray(starts, dtype=np.int64)
-    if y.ndim != 1 or not np.isin(y, (0, 1)).all():
-        raise ValueError("labels must be a binary vector")
-    if s.ndim != 1 or np.any(s < 0) or (len(s) and np.any(s + WINDOW > len(y))):
-        raise ValueError("view starts fall outside the label vector")
-    anomalous = np.asarray(
-        [i for i, start in enumerate(s) if y[start : start + WINDOW].any()],
-        dtype=np.int64,
-    )
-    normal = np.asarray(
-        [i for i, start in enumerate(s) if not y[start : start + WINDOW].any()],
-        dtype=np.int64,
-    )
-    rng = np.random.default_rng(seed)
-    plans = []
-    for event_index, (begin, end) in enumerate(natural_event_spans(y)):
-        point = int((begin + end - 1) // 2)
-        cover = covering_views(point, s)
-        query = int(cover[0]) if len(cover) else None
-        if query is None:
-            eligible_normal = np.asarray([], dtype=np.int64)
-            other_anomaly = np.asarray([], dtype=np.int64)
-        else:
-            query_start = int(s[query])
-            disjoint = np.abs(s - query_start) >= WINDOW
-            eligible_normal = normal[disjoint[normal]]
-            other_anomaly = anomalous[
-                (anomalous != query) & disjoint[anomalous]
-            ]
-        normal_pick = (
-            rng.choice(eligible_normal, size=replacements, replace=False)
-            if len(eligible_normal) >= replacements
-            else np.asarray([], dtype=np.int64)
-        )
-        anomaly_pick = (
-            rng.choice(other_anomaly, size=replacements, replace=False)
-            if len(other_anomaly) >= replacements
-            else np.asarray([], dtype=np.int64)
-        )
-        plans.append(
-            {
-                "event_index": event_index,
-                "event_span": (int(begin), int(end)),
-                "event_point": point,
-                "covering_views": cover.tolist(),
-                "query_view": query,
-                "normal_reference_replacements": normal_pick.tolist(),
-                "other_anomaly_reference_replacements": anomaly_pick.tolist(),
-                "normal_replay_available": len(normal_pick) == replacements,
-                "anomaly_replay_available": len(anomaly_pick) == replacements,
-                "reference_count": int(replacements),
-            }
-        )
-    return plans
-
-
-def replay_five_references(
-    reference_indices: np.ndarray,
-    candidate_indices: np.ndarray,
-    *,
-    seed: int,
-    replacements: int = 5,
-) -> np.ndarray:
-    """Replace the nearest five IDs by a fixed-count sampled candidate set."""
-    refs = np.asarray(reference_indices, dtype=np.int64).copy()
-    candidates = np.asarray(candidate_indices, dtype=np.int64)
-    if len(refs) < replacements or len(np.unique(candidates)) < replacements:
-        raise ValueError("five distinct replacement references are required")
-    rng = np.random.default_rng(seed)
-    chosen = rng.choice(np.unique(candidates), size=replacements, replace=False)
-    refs[:replacements] = chosen
-    return refs
-
-
 def left_reference_indices(
     query_start: int,
     reference_starts: np.ndarray,
@@ -566,12 +479,16 @@ def denoise_reference_patch_mask(
     *,
     drop_fraction: float = 0.10,
     knn_k: int = 3,
+    device: str = "cpu",
 ) -> tuple[np.ndarray, np.ndarray]:
-    """DENOISE-k3 leave-one-out patch kNN mask, excluding highest-score 10%.
+    """DENOISE-k3 patch kNN mask, excluding same-window patches and top 10%.
 
     Returns a Boolean keep-mask with the original ``[references, patches]``
     shape and flat patch outlier scores.  Exact score ties are broken by the
-    stable flattened patch index, so the retained count is deterministic.
+    stable flattened patch index, so the retained count is deterministic. The
+    kNN population excludes every patch from the query patch's own reference
+    window, preventing within-window texture from making the outlier score
+    artificially small.
     """
     refs = np.asarray(reference_tokens, dtype=np.float32)
     if refs.ndim != 3 or not np.isfinite(refs).all():
@@ -580,19 +497,53 @@ def denoise_reference_patch_mask(
         raise ValueError("invalid DENOISE fraction or k")
     n_ref, n_patch, dim = refs.shape
     flat = refs.reshape(-1, dim)
-    if len(flat) < 2:
-        raise ValueError("DENOISE requires at least two reference patches")
+    if n_ref < 2:
+        raise ValueError("DENOISE requires at least two reference windows")
     norm = np.linalg.norm(flat, axis=1, keepdims=True)
     normalized = flat / np.maximum(norm, np.float32(1e-12))
     # Chunk query patches to bound memory for the real 22x225x896 bank.
     kth = np.empty(len(flat), dtype=np.float32)
-    k = min(int(knn_k), len(flat) - 1)
-    for begin in range(0, len(flat), 128):
-        end = min(len(flat), begin + 128)
-        distances = 1.0 - normalized[begin:end] @ normalized.T
-        rows = np.arange(end - begin)
-        distances[rows, np.arange(begin, end)] = np.inf
-        kth[begin:end] = np.partition(distances, kth=k - 1, axis=1)[:, k - 1]
+    k = min(int(knn_k), (n_ref - 1) * n_patch)
+    if device == "cpu":
+        for begin in range(0, len(flat), 128):
+            end = min(len(flat), begin + 128)
+            distances = 1.0 - normalized[begin:end] @ normalized.T
+            query_windows = np.arange(begin, end) // n_patch
+            reference_windows = np.arange(len(flat)) // n_patch
+            same_window = query_windows[:, None] == reference_windows[None, :]
+            distances[same_window] = np.inf
+            kth[begin:end] = np.partition(distances, kth=k - 1, axis=1)[:, k - 1]
+    else:
+        try:
+            import torch
+            import torch.nn.functional as F
+        except ImportError as exc:
+            raise RuntimeError(
+                "PyTorch is required for accelerated DENOISE scoring"
+            ) from exc
+        target = torch.device(device)
+        normalized_tensor = F.normalize(
+            torch.from_numpy(np.ascontiguousarray(flat)).to(target), dim=-1
+        )
+        reference_windows = (
+            torch.arange(len(flat), device=target) // n_patch
+        )
+        for begin in range(0, len(flat), 128):
+            end = min(len(flat), begin + 128)
+            query_windows = torch.arange(begin, end, device=target) // n_patch
+            distances = 1.0 - (
+                normalized_tensor[begin:end] @ normalized_tensor.T
+            )
+            distances.masked_fill_(
+                query_windows[:, None] == reference_windows[None, :],
+                float("inf"),
+            )
+            kth[begin:end] = (
+                torch.kthvalue(distances, k, dim=1)
+                .values.detach()
+                .cpu()
+                .numpy()
+            )
     drop_count = int(np.ceil(drop_fraction * len(flat)))
     # Descending score then original position gives deterministic tie handling.
     order = np.lexsort((np.arange(len(flat)), -kth))
@@ -668,16 +619,12 @@ __all__ = [
     "build_w1a",
     "build_w1b",
     "context_mask",
-    "covering_views",
     "fit_fixed_renderer",
     "local_detector_features",
     "left_reference_indices",
     "denoise_k3_grid",
     "denoise_reference_patch_mask",
-    "natural_event_spans",
-    "natural_replay_plan",
     "outside_window_sham",
     "render_w1b_images",
-    "replay_five_references",
     "seam_quality",
 ]

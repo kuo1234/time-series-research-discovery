@@ -2,18 +2,21 @@
 
 **Date:** 2026-12-09  
 **Status:** W0 materials, implementation checks, cache inventory, and backbone
-profiling are complete. Ready for independent Sonnet review.
+profiling are complete. The S6-A2 scoring additions described below are
+implemented but have not been run on real materials; independent Sonnet review
+is still required before any real scoring or analysis.
 
 ## Scope
 
 W0 prepared label-confirmed materials, implemented intervention builders and
 technical checks, inventoried existing token caches, and measured encoding
-runtime on two representative materials. It did not run W1/W3 scoring or
-evaluate anomaly-detection performance. No S6-A1 or secondary/descriptive
-scoring arms were run.
+runtime on two representative materials. The later S6-A2 implementation adds
+synthetic-tested W1 scoring/analysis and W1c material/scoring entry points; no
+real W1/W1c/W3 scoring or anomaly-detection evaluation has been run.
 
-`Δ_Q`, `Δ_R`, `C_ctx`, halo, VUS, and other effect/outcome metrics were not
-computed. HYDRA was not run on study materials; VETime inference was not run.
+`Δ_Q`, `Δ_R`, `C_ctx`, halo, VUS, and other effect/outcome metrics remain
+uncomputed on study materials. HYDRA was not run on study materials; VETime
+inference was not run.
 
 ## Frozen materials
 
@@ -49,12 +52,16 @@ The audit records input hashes for `e21_list.csv`
 - W1a Q×R arms, DF control, and equal-deletion control;
 - W1b balanced context/local-waveform cells, fixed clean-fitted renderer,
   context masks, seam-quality checks, and short-support detector features;
-- W1c natural-event view/replay plans with fixed-count reference replacement;
 - LEFT-k3 and DENOISE-k3 reference-grid builders.
 
-`clearclip.py` supplies CLEAR-k3 token extraction; `hydra_adapter.py` is a thin
-adapter to the official HYDRA implementation. The builders do not calculate
-W1 contrasts or score study outcomes.
+`prepare_w1c_materials.py` freezes whole-sequence W1c event views and replay
+assignments before scoring; `run_s6_w1c.py` scores those materials and attempts
+an official HYDRA call when configured. `s6_scoring.py`, `s6_analysis.py`, and
+`run_s6_w1.py` implement W1 token scoring, fixed scales, paired bootstrap
+analysis, and routing. `s6_evaluation.py` defines the group-paired W3 metrics
+and comparisons; `s6_w3_scoring.py` and `run_s6_w3.py` produce W3 whole-sequence
+score banks, two comparison contracts, candidate metrics, group comparisons,
+and a HYDRA call path. These real-data entry points have not been run.
 
 ## W0 technical checks
 
@@ -62,13 +69,21 @@ Remote GPU token-contract checks passed on all 40 W1 groups:
 
 - query tokens were bitwise invariant to R at both Q levels;
 - reference-bank tokens were bitwise invariant to Q at both R levels;
-- PCW statistics were not refit under intervention.
+- Fixed-PCW behavior was not measured by the original W0 runner. The Stage 6
+  scorer now records the clean-fitted state hash and asserts that it is shared
+  by every intervention arm; this contract still requires synthetic tests and
+  independent pre-run review before any real scoring.
 
 The following implementation fixtures also passed:
 
 - W1b central patch-column pixel equality;
 - outside-window sham leaves the rendered query unchanged;
 - P-only/LMP readout and point-stitch parity.
+
+The current W0 runner also checks W1a Q0/Q1 target-region pixel equality and
+reports fixed-renderer clipping fractions. Those additions are code-only at
+this point; the existing JSON results predate them and must not be treated as
+verification of the updated runner.
 
 The W1b seam-quality gate is a preregistered construction diagnostic, not an
 effect result: 33 groups met the ACF applicability condition and 24 passed the
@@ -118,9 +133,10 @@ For compute planning only, the final measured rates imply approximately:
 
 - W1: 6,000 CLIP windows — 0.61 minutes;
 - W2-Q: 101,998 layer-4/8/12 CLIP windows — 10.43 minutes;
-- W3-mini: 12,000 windows each — DINOv1 1.22, DINOv2 sensitivity 0.94,
-  random seed `20261213` 1.30, random seed `20261214` 1.21 minutes;
-- CLEAR-k3 additional 12,000 CLIP forwards — 1.17 minutes.
+- W3_EXTRA: approximately 25,000 whole-sequence windows per backbone —
+  DINOv1 2.55, DINOv2 sensitivity 1.95, random seed `20261213` 2.71,
+  random seed `20261214` 2.53, and CLEAR-k3 2.43 minutes. CLIP at the measured
+  0.00613 seconds/image is approximately 2.56 minutes.
 
 These are encode-time extrapolations for resource planning only; they are not
 model-quality or research-performance conclusions.
@@ -167,14 +183,19 @@ with every encode recorded.
 Verification:
 
 - Remote synthetic suite: 10/10 passed.
-- Local synthetic suite: 7 passed; 3 PyTorch-dependent tests skipped because
-  PyTorch is unavailable locally.
-- Python compilation, shell syntax checks, CPU material/technical checks, and
-  manifest/audit hash agreement passed.
-- No commit or push was made. Existing S5_P5 work was left untouched.
+- Current local S6 synthetic suite: 35 passed, 4 PyTorch-dependent tests
+  skipped because PyTorch is unavailable locally.
+- Python compilation and `git diff --check` passed. Real W1/W1c/W3 runners,
+  GPU scoring branches, HYDRA, and W1c study-material freezing were not run.
+- No commit or push was made. Existing Stage 5 and Stage 7 work was preserved.
 
 ## Review gate
 
-W0 is ready for independent Sonnet review. No Sonnet review has been performed
-yet. Do not start W1/W3 outcome scoring or downstream mechanism analysis until
-that review is complete.
+The S6-A2 implementation is ready for independent, read-only Sonnet review.
+No Sonnet review has been performed yet. In particular, the W3 common-head and
+label-free per-sequence normalization operationalizations in
+`S6_ANALYSIS_CONTRACT.md` require review against §4 before execution; the W3
+runner currently implements the 30 W3_EXTRA primary comparison groups but not
+cross-backbone scoring of the W1a/W1b controlled probes. Do not start
+W1/W1c/W3 outcome scoring or downstream mechanism analysis until these scope
+questions are resolved and the review returns `READY_TO_RUN`.

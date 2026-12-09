@@ -87,6 +87,60 @@ def sham_input_check(
     }
 
 
+def w1a_target_pixel_check(
+    q0_image: np.ndarray,
+    q1_image: np.ndarray,
+    *,
+    columns: tuple[int, int] = (96, 144),
+) -> dict:
+    """Verify the intended W1a target region is pixel-identical across Q."""
+    left = np.asarray(q0_image)
+    right = np.asarray(q1_image)
+    begin, end = columns
+    shape_ok = (
+        left.shape == right.shape
+        and left.ndim == 2
+        and left.shape[1] == 240
+        and 0 <= begin < end <= left.shape[1]
+    )
+    if not shape_ok:
+        return {"pass": False, "reason": "shape_mismatch"}
+    left_region = left[:, begin:end]
+    right_region = right[:, begin:end]
+    return {
+        "pass": bool(np.array_equal(left_region, right_region)),
+        "pixel_columns_half_open": [int(begin), int(end)],
+        "q0_sha256": _sha256_array(left_region),
+        "q1_sha256": _sha256_array(right_region),
+    }
+
+
+def renderer_clip_check(values_by_arm: dict[str, np.ndarray]) -> dict:
+    """Report, but never filter on, the fraction outside fixed renderer ylim."""
+    result = {}
+    for arm, values in values_by_arm.items():
+        array = np.asarray(values, dtype=np.float64)
+        if array.size == 0 or not np.isfinite(array).all():
+            result[str(arm)] = {
+                "point_count": int(array.size),
+                "clipped_point_count": None,
+                "clipped_fraction": None,
+                "pass": False,
+                "reason": "empty_or_nonfinite",
+            }
+            continue
+        clipped = (array < 0.0) | (array > 1.0)
+        result[str(arm)] = {
+            "point_count": int(array.size),
+            "clipped_point_count": int(clipped.sum()),
+            "clipped_fraction": float(clipped.mean()),
+            "below_ylim_count": int((array < 0.0).sum()),
+            "above_ylim_count": int((array > 1.0).sum()),
+            "pass": True,
+        }
+    return result
+
+
 def _native_view_reduce(grids: np.ndarray) -> np.ndarray:
     """Reference implementation of Stage 4 rows+columns interpolation/readout."""
     import torch
@@ -185,6 +239,8 @@ __all__ = [
     "central_patch_pixel_check",
     "pcw_fixed_state_check",
     "readout_parity_fixture",
+    "renderer_clip_check",
     "sham_input_check",
     "token_independence_check",
+    "w1a_target_pixel_check",
 ]

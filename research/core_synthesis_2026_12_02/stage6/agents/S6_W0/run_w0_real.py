@@ -16,8 +16,10 @@ from clearclip import clearclip_visual_tokens
 from w0_checks import (
     central_patch_pixel_check,
     readout_parity_fixture,
+    renderer_clip_check,
     sham_input_check,
     token_independence_check,
+    w1a_target_pixel_check,
 )
 from w1_probes import (
     PREF_LENGTH,
@@ -183,6 +185,8 @@ def run(args) -> dict:
     sham_checks = {}
     quality_checks = {}
     token_checks = {}
+    w1a_pixel_checks = {}
+    renderer_clipping = {}
     group_diagnostics = []
     applicable_groups = 0
     quality_pass_groups = 0
@@ -205,6 +209,21 @@ def run(args) -> dict:
             central_checks[str(row.group_id)] = central
             quality = seam_quality(w1b, clean)
             quality_checks[str(row.group_id)] = quality
+            w1b_fit = fit_fixed_renderer(clean)
+            clipped_values = {
+                f"w1b:{name}": apply_fixed_renderer_fit(
+                    values, absolute_start=QUERY_START, fit=w1b_fit
+                )
+                for name, values in w1b.windows.items()
+            }
+            clipped_values.update(
+                {
+                    f"w1b_masked:{name}": apply_fixed_renderer_fit(
+                        values, absolute_start=QUERY_START, fit=w1b_fit
+                    )
+                    for name, values in w1b.masked_windows.items()
+                }
+            )
             if bool(period["applicable"]):
                 applicable_groups += 1
                 quality_pass_groups += int(bool(quality["pass"]))
@@ -217,6 +236,29 @@ def run(args) -> dict:
                 "pass": False,
                 "reason": "no_acf_period",
             }
+            clipped_values = {}
+
+        group_index = _manifest_integer(
+            row.copy_group_index, "copy_group_index"
+        )
+        pixel_results = {}
+        for target in ("normal", "weak"):
+            arms = build_w1a(clean, group_index=group_index, target=target)
+            q0_image = _render_w1a_query(arms["A"], clean, lab.draw)
+            q1_image = _render_w1a_query(arms["C"], clean, lab.draw)
+            pixel_results[target] = w1a_target_pixel_check(q0_image, q1_image)
+            fit = fit_fixed_renderer(clean)
+            clipped_values[f"w1a:{target}:Q0"] = apply_fixed_renderer_fit(
+                arms["A"].query, absolute_start=QUERY_START, fit=fit
+            )
+            clipped_values[f"w1a:{target}:Q1"] = apply_fixed_renderer_fit(
+                arms["C"].query, absolute_start=QUERY_START, fit=fit
+            )
+        w1a_pixel_checks[str(row.group_id)] = {
+            "pass": bool(all(value["pass"] for value in pixel_results.values())),
+            "targets": pixel_results,
+        }
+        renderer_clipping[str(row.group_id)] = renderer_clip_check(clipped_values)
 
         fit = fit_fixed_renderer(clean)
         query_raw = clean[QUERY_START : QUERY_START + 240].copy()
@@ -240,9 +282,6 @@ def run(args) -> dict:
         )
 
         if encoder is not None:
-            group_index = _manifest_integer(
-                row.copy_group_index, "copy_group_index"
-            )
             per_target = {}
             for target in ("normal", "weak"):
                 arms = build_w1a(
@@ -299,8 +338,9 @@ def run(args) -> dict:
             token_checks[str(row.group_id)] = {
                 "pass": bool(all(result["pass"] for result in per_target.values())),
                 "targets": per_target,
-                "pcw_refit_under_intervention": False,
-                "pcw_policy": "intervention builders do not fit or update PCW statistics",
+                "pcw_state_status": (
+                    "NOT_MEASURED_IN_W0; scorer records and verifies a state hash"
+                ),
             }
 
         group_diagnostics.append(
@@ -345,6 +385,21 @@ def run(args) -> dict:
                 "group_count": int(len(central_checks)),
                 "details": central_checks,
             },
+            "w1a_q_target_pixels": {
+                "status": (
+                    "PASS"
+                    if all(result["pass"] for result in w1a_pixel_checks.values())
+                    else "FAIL"
+                ),
+                "group_count": int(len(w1a_pixel_checks)),
+                "columns_checked": [96, 144],
+                "details": w1a_pixel_checks,
+            },
+            "renderer_ylim_clipping": {
+                "status": "DIAGNOSTIC_ONLY_NO_MATERIAL_FILTERING",
+                "ylim": [0.0, 1.0],
+                "details": renderer_clipping,
+            },
             "outside_window_sham": {
                 "status": "PASS"
                 if all(result["pass"] for result in sham_checks.values())
@@ -387,6 +442,7 @@ def run(args) -> dict:
             if result["pass"] is not None
         )
         and all(result["pass"] for result in sham_checks.values())
+        and all(result["pass"] for result in w1a_pixel_checks.values())
         and (token_pass is None or token_pass)
     )
     report["status"] = "PASS_W0_TECHNICAL_CHECKS" if technical_pass else "FAIL_W0_TECHNICAL_CHECKS"

@@ -7,9 +7,14 @@ import numpy as np
 from clearclip import clearclip_attention_only, clearclip_visual_tokens
 from prepare_materials import _clean_interval, _stratified_group_sample
 from run_w0_real import _manifest_integer
-from w0_checks import pcw_fixed_state_check
+from w0_checks import (
+    pcw_fixed_state_check,
+    renderer_clip_check,
+    w1a_target_pixel_check,
+)
 from w1_probes import (
     PREF_LENGTH,
+    QUERY_START,
     REFERENCE_STARTS,
     acf_period,
     build_w1a,
@@ -18,9 +23,11 @@ from w1_probes import (
     denoise_reference_patch_mask,
     left_reference_indices,
     local_detector_features,
-    natural_replay_plan,
     render_w1b_images,
     seam_quality,
+    _copy_parameters,
+    _df_reference,
+    _similar_reference,
 )
 
 
@@ -56,6 +63,62 @@ class W1ProbeSyntheticTests(unittest.TestCase):
         self.assertEqual(int(np.ceil(0.30 * len(arms["A"].references))), 7)
         self.assertEqual(int(np.ceil(0.30 * len(arms["DELETE"].references))), 6)
         self.assertFalse(np.array_equal(arms["DF_Q0"].references, arms["B"].references))
+
+    def test_s6_a2_weak_r1_and_df_share_additive_location_and_amplitude(self):
+        clean = periodic_fixture()
+        sigma = clean.std(ddof=0)
+        group_index, slot = 2, 9
+        amplitude, shift, _seed = _copy_parameters(group_index, slot)
+        base = clean[REFERENCE_STARTS[slot] : REFERENCE_STARTS[slot] + 240]
+        target_patch = clean[QUERY_START + 105 : QUERY_START + 135]
+        start = 105 + shift
+
+        r1 = _similar_reference(
+            base,
+            target_patch,
+            target="weak",
+            sigma=sigma,
+            amplitude=amplitude,
+            shift=shift,
+        )
+        df = _df_reference(
+            base, sigma=sigma, amplitude=amplitude, shift=shift
+        )
+        expected_r1_delta = amplitude * (
+            target_patch - target_patch.mean() + sigma
+        )
+        expected_df_delta = (
+            amplitude
+            * 2.0
+            * sigma
+            * np.sin(2.0 * np.pi * np.arange(30, dtype=np.float64) / 10.0)
+        )
+        self.assertTrue(
+            np.allclose(r1[start : start + 30] - base[start : start + 30], expected_r1_delta)
+        )
+        self.assertTrue(
+            np.allclose(df[start : start + 30] - base[start : start + 30], expected_df_delta)
+        )
+        outside = np.ones(240, dtype=bool)
+        outside[start : start + 30] = False
+        self.assertTrue(np.array_equal(r1[outside], base[outside]))
+        self.assertTrue(np.array_equal(df[outside], base[outside]))
+
+        normal = _similar_reference(
+            base,
+            target_patch,
+            target="normal",
+            sigma=sigma,
+            amplitude=amplitude,
+            shift=shift,
+        )
+        self.assertTrue(
+            np.allclose(
+                normal[start : start + 30],
+                base[start : start + 30].mean()
+                + amplitude * (target_patch - target_patch.mean()),
+            )
+        )
 
     def test_w1b_balanced_cells_fixed_pixels_mask_quality_and_detectors(self):
         clean = periodic_fixture()
@@ -123,18 +186,6 @@ class W1ProbeSyntheticTests(unittest.TestCase):
         self.assertEqual(grid.shape, (2, 9))
         self.assertTrue(np.isfinite(grid).all())
 
-    def test_natural_replay_prepares_fixed_reference_count(self):
-        labels = np.zeros(1200, dtype=np.uint8)
-        labels[240:250] = 1
-        labels[720:740] = 1
-        starts = np.arange(0, 961, 30)
-        plans = natural_replay_plan(labels, starts, seed=44)
-        self.assertEqual(len(plans), 2)
-        self.assertEqual(plans[0]["reference_count"], 5)
-        self.assertTrue(plans[0]["covering_views"])
-        self.assertEqual(len(plans[0]["normal_reference_replacements"]), 5)
-        self.assertEqual(len(plans[0]["other_anomaly_reference_replacements"]), 5)
-
     def test_material_helpers_are_label_oracle_and_seed_stable(self):
         labels = np.zeros(2000, dtype=np.uint8)
         labels[:100] = 1
@@ -167,6 +218,75 @@ class W1ProbeSyntheticTests(unittest.TestCase):
         self.assertEqual(_manifest_integer("12.0", "copy_group_index"), 12)
         with self.assertRaises(ValueError):
             _manifest_integer("12.5", "copy_group_index")
+
+    def test_w0_q_target_pixels_and_renderer_clipping_diagnostics(self):
+        q0 = np.zeros((240, 240), dtype=np.uint8)
+        q1 = q0.copy()
+        q1[:, 60] = 255
+        self.assertTrue(w1a_target_pixel_check(q0, q1)["pass"])
+        q1[:, 120] = 128
+        self.assertFalse(w1a_target_pixel_check(q0, q1)["pass"])
+        clipped = renderer_clip_check(
+            {
+                "clean": np.asarray([0.0, 0.5, 1.0]),
+                "injected": np.asarray([-0.1, 0.2, 1.2]),
+            }
+        )
+        self.assertEqual(clipped["clean"]["clipped_fraction"], 0.0)
+        self.assertAlmostEqual(clipped["injected"]["clipped_fraction"], 2 / 3)
+        self.assertTrue(clipped["injected"]["pass"])
+
+    def test_clear_disabled_path_reproduces_full_visual_forward(self):
+        try:
+            import torch
+            from types import SimpleNamespace
+        except ImportError:
+            self.skipTest("PyTorch is unavailable in the local test environment")
+
+        class EarlierBlock(torch.nn.Module):
+            def forward(self, x):
+                return x + 0.01
+
+        class LastBlock(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.ln_1 = torch.nn.LayerNorm(8)
+                self.attn = torch.nn.MultiheadAttention(8, 2, batch_first=True)
+                self.ffn_scale = torch.nn.Parameter(torch.tensor(0.2))
+
+            def forward(self, x):
+                normalized = self.ln_1(x)
+                attention = self.attn(
+                    normalized, normalized, normalized, need_weights=False
+                )[0]
+                return x + attention + self.ffn_scale * torch.tanh(x)
+
+        class Visual(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.conv1 = torch.nn.Conv2d(3, 8, kernel_size=16, stride=16)
+                self.class_embedding = torch.nn.Parameter(torch.zeros(8))
+                self.positional_embedding = torch.nn.Parameter(torch.zeros(226, 8))
+                self.ln_pre = torch.nn.LayerNorm(8)
+                self.ln_post = torch.nn.LayerNorm(8)
+                self.transformer = SimpleNamespace(
+                    resblocks=torch.nn.ModuleList([EarlierBlock(), LastBlock()]),
+                    batch_first=True,
+                )
+
+        visual = Visual().eval()
+        images = np.random.default_rng(9).integers(
+            0, 256, size=(2, 240, 240), dtype=np.uint8
+        )
+        with torch.inference_mode():
+            regular = clearclip_visual_tokens(
+                visual, images, device="cpu", clear_last=False
+            )
+            clear = clearclip_visual_tokens(
+                visual, images, device="cpu", clear_last=True
+            )
+        self.assertEqual(tuple(regular.shape), (2, 15, 15, 8))
+        self.assertFalse(torch.equal(regular, clear))
 
     def test_clearclip_attention_only_skips_residual_and_ffn(self):
         class Norm:

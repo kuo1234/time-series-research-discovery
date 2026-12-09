@@ -29,7 +29,13 @@ def clearclip_attention_only(block, x):
     return attention_output
 
 
-def clearclip_visual_tokens(visual, images: np.ndarray, *, device: str):
+def clearclip_visual_tokens(
+    visual,
+    images: np.ndarray,
+    *,
+    device: str,
+    clear_last: bool = True,
+):
     """Return final patch tokens from a CLIP visual tower with CLEAR last block.
 
     Input images are the ViT4TS grayscale uint8 renderings.  The contract is
@@ -70,7 +76,10 @@ def clearclip_visual_tokens(visual, images: np.ndarray, *, device: str):
         x = x.transpose(0, 1)
     for block in blocks[:-1]:
         x = block(x)
-    x = clearclip_attention_only(blocks[-1], x)
+    if clear_last:
+        x = clearclip_attention_only(blocks[-1], x)
+    else:
+        x = blocks[-1](x)
     if not batch_first:
         x = x.transpose(0, 1)
     x = visual.ln_post(x)[:, 1:]
