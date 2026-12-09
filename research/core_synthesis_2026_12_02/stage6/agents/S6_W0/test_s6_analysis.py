@@ -66,6 +66,7 @@ def synthetic_w1a_records(floor: dict) -> list[dict]:
                     "iqr_a": calibration["iqr"],
                     "mad_a": calibration["mad_scaled"],
                     "epsilon_m": floor["epsilon_m"],
+                    "q1_spike_clipped_fraction": 0.0 if index % 5 == 0 else 0.25,
                     "scores": scores,
                 }
             )
@@ -93,6 +94,12 @@ def synthetic_w1b_records() -> list[dict]:
                 "group_id": f"periodic-{index:02d}",
                 "period": 80,
                 "quality_pass": index != 11,
+                "render_clipping_fractions": {
+                    "u0_c0": 0.0,
+                    "u0_c1": 0.0,
+                    "u1_c0": 0.0,
+                    "u1_c1": 0.75 if index == 10 else 0.0,
+                },
                 "z_cells": cells,
                 "z_masked_cells": masked,
                 "local_cells": {
@@ -161,7 +168,27 @@ class S6AnalysisSyntheticTests(unittest.TestCase):
         self.assertAlmostEqual(
             w1b["primary"]["estimates"]["c_ctx_minus_mask"]["estimate"], 0.4
         )
-        self.assertEqual(w1b["primary"]["n_groups"], 11)
+        self.assertEqual(w1b["primary"]["n_groups"], 10)
+        self.assertEqual(w1b["seam_quality_pass_groups"], 11)
+        self.assertEqual(w1b["rendering_quality_pass_groups"], 11)
+        self.assertEqual(w1b["rendering_excluded_from_primary_groups"], 1)
+        self.assertEqual(
+            w1a["targets"]["normal"]["q1_spike_truncation"][
+                "truncated_group_target_count"
+            ],
+            32,
+        )
+        self.assertEqual(
+            w1a["targets"]["normal"]["q1_spike_truncation"][
+                "untruncated_group_count"
+            ],
+            8,
+        )
+        self.assertIsNotNone(
+            w1a["targets"]["normal"]["q1_spike_truncation"][
+                "untruncated_delta_q_sensitivity"
+            ]
+        )
         route = route_from_analyses(w1a, w1b)
         self.assertEqual(route["routing"]["Q"]["decision"], "FULL_W2_Q")
         self.assertEqual(route["routing"]["R"]["decision"], "W2_R")

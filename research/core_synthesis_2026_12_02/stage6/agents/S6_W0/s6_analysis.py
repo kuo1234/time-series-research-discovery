@@ -378,7 +378,22 @@ def analyze_w1a(records: Sequence[Mapping], *, replicates: int = BOOTSTRAP_REPLI
             "delete_x30_raw": (
                 float(scores["DELETE"]) - float(scores["A_X30"])
             ),
+            "q1_spike_clipped_fraction": (
+                float(record["q1_spike_clipped_fraction"])
+                if record.get("q1_spike_clipped_fraction") is not None
+                else None
+            ),
+            "q1_spike_truncated": (
+                bool(record["q1_spike_clipped_fraction"] > 0.0)
+                if record.get("q1_spike_clipped_fraction") is not None
+                else None
+            ),
         }
+        clipped_fraction = row["q1_spike_clipped_fraction"]
+        if clipped_fraction is not None and (
+            not np.isfinite(clipped_fraction) or not 0.0 <= clipped_fraction <= 1.0
+        ):
+            raise ValueError(f"{group_id}/{target}: invalid Q1 renderer clipping")
         by_target[target].append(row)
 
     if not by_target["normal"] or not by_target["weak"]:
@@ -389,6 +404,14 @@ def analyze_w1a(records: Sequence[Mapping], *, replicates: int = BOOTSTRAP_REPLI
         raise ValueError("T-normal and T-weak must contain the same paired groups")
     summaries = {}
     for target, rows in by_target.items():
+        clipping_rows = [
+            row for row in rows
+            if row["q1_spike_clipped_fraction"] is not None
+        ]
+        untruncated = [
+            row for row in clipping_rows
+            if row["q1_spike_clipped_fraction"] == 0.0
+        ]
         summaries[target] = {
             "n_groups": len(rows),
             "groups": rows,
@@ -435,6 +458,44 @@ def analyze_w1a(records: Sequence[Mapping], *, replicates: int = BOOTSTRAP_REPLI
                 if target == "weak"
                 else None
             ),
+            "q1_spike_truncation": {
+                "group_target_count": len(clipping_rows),
+                "truncated_group_target_count": sum(
+                    row["q1_spike_clipped_fraction"] > 0.0
+                    for row in clipping_rows
+                ),
+                "truncated_group_target_fraction": (
+                    float(
+                        sum(
+                            row["q1_spike_clipped_fraction"] > 0.0
+                            for row in clipping_rows
+                        ) / len(clipping_rows)
+                    )
+                    if clipping_rows
+                    else None
+                ),
+                "mean_clipped_point_fraction": (
+                    float(np.mean([
+                        row["q1_spike_clipped_fraction"]
+                        for row in clipping_rows
+                    ]))
+                    if clipping_rows
+                    else None
+                ),
+                "untruncated_group_count": len(untruncated),
+                "untruncated_delta_q_sensitivity": (
+                    _effect_summary(
+                        [row["delta_q"] for row in untruncated],
+                        direction="greater",
+                        seed=BOOTSTRAP_SEED + (1000 if target == "normal" else 1010),
+                        replicates=replicates,
+                        raw_values=[row["delta_q_raw"] for row in untruncated],
+                        mad_values=[row["delta_q_mad"] for row in untruncated],
+                    )
+                    if untruncated
+                    else None
+                ),
+            },
         }
     return {
         "contract": {
@@ -466,6 +527,22 @@ def analyze_w1b(
         masked = {name: float(masked_values[name]) for name in expected}
         if not np.isfinite([*cell.values(), *masked.values()]).all():
             raise ValueError("W1b cells must be finite")
+        clipping_fractions = record.get("render_clipping_fractions")
+        if not isinstance(clipping_fractions, Mapping) or set(
+            clipping_fractions
+        ) != expected:
+            raise ValueError(
+                "W1b requires renderer clipping fractions for all four unmasked cells"
+            )
+        clipping = {
+            str(name): float(clipping_fractions[name])
+            for name in expected
+        }
+        if not np.isfinite(list(clipping.values())).all() or any(
+            value < 0.0 or value > 1.0 for value in clipping.values()
+        ):
+            raise ValueError("W1b renderer clipping fractions must be in [0,1]")
+        render_pass = all(value <= 0.50 for value in clipping.values())
 
         def contrast(values):
             return (
@@ -552,6 +629,11 @@ def analyze_w1b(
                 "masked_cells": masked,
                 "period": int(record["period"]),
                 "quality_pass": bool(record["quality_pass"]),
+                "render_clipping_fractions": clipping,
+                "rendering_quality_pass": bool(render_pass),
+                "primary_quality_pass": bool(
+                    record["quality_pass"] and render_pass
+                ),
                 "nearest_reference_offsets": record.get(
                     "nearest_reference_offsets", {}
                 ),
@@ -623,15 +705,22 @@ def analyze_w1b(
         result["local_detectors"] = local_summaries
         return result
 
-    quality = [row for row in rows if row["quality_pass"]]
+    quality = [row for row in rows if row["primary_quality_pass"]]
+    seam_quality = [row for row in rows if row["quality_pass"]]
+    rendering_quality = [row for row in rows if row["rendering_quality_pass"]]
     return {
         "contract": {
             "target_zone": list(W1B_TARGET_ZONE),
             "bootstrap_unit": "source group",
             "bootstrap_replicates": int(replicates),
             "confidence_level": CONFIDENCE_LEVEL,
-            "primary_subset": "ACF applicable and W0 quality contract passed",
+            "primary_subset": (
+                "ACF applicable and both seam quality and all four unmasked "
+                "cell renderer clipping fractions <=0.50"
+            ),
             "sensitivity_subset": "all ACF-applicable groups",
+            "render_clipping_threshold": 0.50,
+            "render_clipping_cells": "four unmasked balanced 2x2 cells",
         },
         "primary": {
             "n_groups": len(quality),
@@ -643,7 +732,13 @@ def analyze_w1b(
             "estimates": summaries(rows, 200),
             "groups": rows,
         },
-        "quality_pass_groups": len(quality),
+        "quality_pass_groups": len(seam_quality),
+        "seam_quality_pass_groups": len(seam_quality),
+        "rendering_quality_pass_groups": len(rendering_quality),
+        "primary_quality_pass_groups": len(quality),
+        "rendering_excluded_from_primary_groups": int(
+            sum(row["quality_pass"] and not row["rendering_quality_pass"] for row in rows)
+        ),
     }
 
 

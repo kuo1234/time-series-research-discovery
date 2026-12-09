@@ -59,6 +59,7 @@ from w1_probes import (
     local_detector_features,
     render_w1b_images,
     seam_quality,
+    w1b_renderer_clip_fractions,
 )
 
 METHODS = ("pcw_k3", "denoise_pcw_k3", "clear_pcw_k3")
@@ -122,9 +123,23 @@ def _prepare_group(
     named_images: dict[str, np.ndarray] = {}
     arm_image_keys: dict[str, dict] = {}
     arms_by_target = {}
+    w1a_q1_clipping = {}
     for target in ("normal", "weak"):
         arms = build_w1a(clean, group_index=group_index, target=target)
         arms_by_target[target] = arms
+        fit = fit_fixed_renderer(clean)
+        q1_values = apply_fixed_renderer_fit(
+            arms["C"].query, absolute_start=QUERY_START, fit=fit
+        )
+        w1a_q1_clipping[target] = {
+            "clipped_point_count": int(
+                np.count_nonzero((q1_values < 0.0) | (q1_values > 1.0))
+            ),
+            "point_count": int(q1_values.size),
+            "clipped_fraction": float(
+                np.mean((q1_values < 0.0) | (q1_values > 1.0))
+            ),
+        }
         arm_image_keys[target] = {}
         for arm_name, arm in arms.items():
             query_key = f"w1a/{target}/{arm_name}/query"
@@ -167,12 +182,16 @@ def _prepare_group(
                 "cell_keys": cell_keys,
                 "masked_keys": masked_keys,
                 "quality": seam_quality(material, clean),
+                "render_clipping_fractions": w1b_renderer_clip_fractions(
+                    material, clean
+                ),
                 "local_features": local_detector_features(material, clean),
                 "nearest_reference_offsets": w1b_reference_offsets(
                     material.context_starts, REFERENCE_STARTS
                 ),
             }
         )
+    w1b_info["w1a_q1_clipping"] = w1a_q1_clipping
     return named_images, arm_image_keys, w1b_info
 
 
@@ -405,6 +424,7 @@ def _score_method_group(
             if target == "weak"
             else ("A", "B", "C", "D")
         )
+        analysis_arms = (*required, "A_X30", "DELETE")
         method_records.append(
             {
                 "group_id": str(group_id),
@@ -417,13 +437,19 @@ def _score_method_group(
                     "sigma_seg is the 1740-point clean-segment population SD "
                     "used by the intervention; sigma_window is diagnostic only"
                 ),
+                "q1_spike_clipped_fraction": float(
+                    w1b_info["w1a_q1_clipping"][target]["clipped_fraction"]
+                ),
+                "q1_spike_truncated": bool(
+                    w1b_info["w1a_q1_clipping"][target]["clipped_fraction"] > 0.0
+                ),
                 "a_score": arm_scores["A"],
                 "iqr_a": float(anchor["iqr"]),
                 "mad_a": float(anchor["mad_scaled"]),
                 "epsilon_m": float(calibration["epsilon_m"]),
                 "scores": {
                     name: arm_scores[name]
-                    for name in (*required, "DELETE")
+                    for name in analysis_arms
                     if name in arm_scores
                 },
                 "raw_scores": arm_scores,
@@ -487,6 +513,12 @@ def _score_method_group(
             "group_id": str(group_id),
             "period": int(w1b_info["acf"]["period"]),
             "quality_pass": bool(w1b_info["quality"]["pass"]),
+            "render_clipping_fractions": dict(
+                w1b_info["render_clipping_fractions"]["unmasked"]
+            ),
+            "masked_render_clipping_fractions": dict(
+                w1b_info["render_clipping_fractions"]["masked"]
+            ),
             "z_cells": scores,
             "z_masked_cells": masked_scores,
             "raw_cells": raw_cells,
@@ -507,6 +539,12 @@ def _score_method_group(
             if w1b_info["applicable"]
             else False
         ),
+        "w1b_render_clipping_fractions": (
+            w1b_info.get("render_clipping_fractions")
+            if w1b_info["applicable"]
+            else None
+        ),
+        "w1a_q1_clipping": w1b_info["w1a_q1_clipping"],
     }
 
 
@@ -708,6 +746,15 @@ def _run_unlocked(args) -> dict:
             "anchor_query_zone": [105, 135],
             "w1a_query_zone": [105, 135],
             "w1b_query_zone": [108, 132],
+            "w1b_render_clipping_rule": (
+                "each of the four unmasked 2x2 cells must have <=0.5 of "
+                "points outside fixed ylim [0,1]; primary requires both seam "
+                "quality and render criteria; all applicable groups are sensitivity"
+            ),
+            "w1a_q1_spike_truncation": (
+                "reported per target/group; no exclusion; delta_q on "
+                "untruncated groups is descriptive sensitivity only"
+            ),
             "bootstrap_replicates": 10_000,
             "p5_inputs": (
                 "none; Stage 5 is excluded from this runner's import paths and "

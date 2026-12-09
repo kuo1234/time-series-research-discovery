@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import tempfile
 import types
 import unittest
@@ -16,7 +17,12 @@ import run_s6_w1
 import run_s6_w1c
 import run_s6_w1_cross_backbones as run_cross
 from prepare_w1c_materials import fixed_view_starts
-from s6_analysis import fit_method_scale_floor
+from s6_analysis import (
+    analyze_w1a,
+    analyze_w1b,
+    fit_method_scale_floor,
+    route_from_analyses,
+)
 from s6_probe_backbones import w1a_effects_from_scores
 from s6_scoring import fit_pcw_state, state_sha256
 
@@ -236,13 +242,17 @@ class S6RunnerIntegrationSyntheticTests(unittest.TestCase):
             )
 
             def synthetic_effects(group_id, target):
-                return w1a_effects_from_scores(
+                return {
+                    **w1a_effects_from_scores(
                     group_id,
                     target,
                     {"A": 1.0, "B": 0.8, "C": 1.2, "D": 1.1},
                     epsilon_m=0.1,
                     anchor_iqr=0.5,
-                )
+                    ),
+                    "q1_spike_clipped_fraction": 0.0,
+                    "q1_spike_truncated": False,
+                }
 
             score_group = lambda **kwargs: (
                 [
@@ -323,7 +333,21 @@ class S6RunnerIntegrationSyntheticTests(unittest.TestCase):
             patch.object(
                 run_s6_w1,
                 "_prepare_group",
-                return_value=({}, arm_keys, {"applicable": False}),
+                return_value=(
+                    {},
+                    arm_keys,
+                    {
+                        "applicable": False,
+                        "w1a_q1_clipping": {
+                            target: {
+                                "clipped_fraction": 0.0,
+                                "clipped_point_count": 0,
+                                "point_count": 240,
+                            }
+                            for target in ("normal", "weak")
+                        },
+                    },
+                ),
             ),
             patch.object(
                 run_s6_w1,
@@ -352,6 +376,94 @@ class S6RunnerIntegrationSyntheticTests(unittest.TestCase):
             records[0]["sigma_window"],
             np.std(periodic_series(1740)[1500:1740]),
         )
+
+    @unittest.skipUnless(CUDA_AVAILABLE, "requires remote CUDA end-to-end analysis")
+    def test_w1_real_group_scores_flow_through_analysis_route_and_json(self):
+        clean = 0.5 + 0.35 * np.sin(
+            2.0 * np.pi * np.arange(1740, dtype=np.float64) / 30.0
+        )
+
+        def draw(values):
+            row = np.asarray(
+                np.clip(np.asarray(values) * 200.0 + 27.0, 0, 255),
+                dtype=np.uint8,
+            )
+            return np.tile(row, (240, 1))
+
+        def encode(images):
+            tokens = []
+            for image in images:
+                digest = hashlib.sha256(
+                    np.ascontiguousarray(image).view(np.uint8)
+                ).digest()
+                rng = np.random.default_rng(int.from_bytes(digest[:8], "little"))
+                values = rng.standard_normal((225, 896), dtype=np.float32)
+                values += np.float32(np.asarray(image).mean() / 255.0)
+                tokens.append(values.reshape(15, 15, 896))
+            return np.stack(tokens)
+
+        clean_tokens, _ = run_s6_w1._clean_base_tokens(
+            clean, 0, draw, encode
+        )
+        state = fit_pcw_state(clean_tokens)
+        anchor_scores = np.linspace(0.1, 1.1, 11).tolist()
+        calibration = {
+            "epsilon_m": 0.05,
+            "groups": {
+                "e2e-periodic": {
+                    "iqr": 0.5,
+                    "mad_scaled": 0.3,
+                    "anchor_scores": anchor_scores,
+                }
+            },
+        }
+        records, w1b_record, diagnostics = run_s6_w1._score_method_group(
+            method="denoise_pcw_k3",
+            clean=clean,
+            group_index=0,
+            group_id="e2e-periodic",
+            draw=draw,
+            readout=p_only_mean_readout,
+            encode=encode,
+            state=state,
+            expected_state_hash=state_sha256(state),
+            calibration=calibration,
+        )
+
+        # An aperiodic construction follows the same real preparation path and
+        # confirms the non-applicable W1b branch without affecting the analysis.
+        noise = np.random.default_rng(20261223).normal(size=1740)
+        _images, _keys, non_applicable = run_s6_w1._prepare_group(
+            noise, 1, draw
+        )
+        self.assertFalse(non_applicable["applicable"])
+
+        self.assertEqual(len(records), 2)
+        by_target = {record["target"]: record for record in records}
+        self.assertTrue({"DF_Q0", "DF_Q1", "DELETE"}.issubset(
+            by_target["weak"]["raw_scores"]
+        ))
+        self.assertIn("DELETE", by_target["normal"]["raw_scores"])
+        self.assertIsNotNone(w1b_record)
+        self.assertTrue(w1b_record["quality_pass"])
+        self.assertTrue(
+            all(value <= 0.5 for value in w1b_record["render_clipping_fractions"].values())
+        )
+        self.assertTrue(diagnostics["pcw_state_pass_comparison"]["pass"])
+
+        w1a = analyze_w1a(records, replicates=64)
+        w1b = analyze_w1b([w1b_record], replicates=64)
+        route = route_from_analyses(w1a, w1b)
+        payload = {
+            "method": "denoise_pcw_k3",
+            "w1a_records": records,
+            "w1b_record": w1b_record,
+            "w1a_analysis": w1a,
+            "w1b_analysis": w1b,
+            "routing": route,
+        }
+        serialized = json.dumps(payload, allow_nan=False, sort_keys=True)
+        self.assertIn('"routing"', serialized)
 
     @unittest.skipUnless(CUDA_AVAILABLE, "requires remote CUDA scoring")
     def test_w1c_score_group_connects_fake_encoder_to_cuda_scoring(self):
@@ -476,7 +588,17 @@ class S6RunnerIntegrationSyntheticTests(unittest.TestCase):
             return_value=(
                 token_map,
                 arm_keys,
-                {"applicable": False},
+                {
+                    "applicable": False,
+                    "w1a_q1_clipping": {
+                        target: {
+                            "clipped_fraction": 0.0,
+                            "clipped_point_count": 0,
+                            "point_count": 240,
+                        }
+                        for target in ("normal", "weak")
+                    },
+                },
                 {"synthetic": True},
             ),
         ):
@@ -495,6 +617,9 @@ class S6RunnerIntegrationSyntheticTests(unittest.TestCase):
         self.assertEqual(len(records), 2)
         self.assertIsNone(w1b)
         self.assertTrue(audit["w1b_applicable"] is False)
+        self.assertTrue(
+            all("q1_spike_clipped_fraction" in record for record in records)
+        )
         self.assertTrue(np.isfinite([record["interaction"] for record in records]).all())
 
 

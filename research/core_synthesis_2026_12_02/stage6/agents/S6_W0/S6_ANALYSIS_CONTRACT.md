@@ -1,11 +1,12 @@
-# Stage 6 analysis contract (S6-A3 implementation)
+# Stage 6 analysis contract (S6-A4 implementation)
 
 This file records the fixed estimator choices in `s6_analysis.py`,
 `s6_scoring.py`, `s6_w1c_scoring.py`, `s6_w3_scoring.py`,
 `s6_probe_backbones.py`, and the W1/W1c/W3 entry points. It implements S6-A2
 together with the superseding W3 and cross-backbone clarifications in S6-A3.
-It is an implementation contract for independent pre-run review, not
-authorization to score study materials.
+It records the implementation contract, including the S6-A4 rendering rules.
+The plan remains frozen; scoring authorization is separately recorded in the
+S6 W1 execution report.
 
 ## W1 calibration and scores
 
@@ -27,6 +28,16 @@ authorization to score study materials.
   population standard deviation used to build interventions, and
   `sigma_window`, the 240-point query-window standard deviation as a diagnostic
   only.
+- The Q1 spike's fixed-renderer clipping is measured per source group and
+  target against the same clean-fitted `ylim=[0,1]`. It is reported but never
+  excludes a group. `Δ_Q` is additionally summarized on the untruncated
+  group subset as descriptive sensitivity; the primary W1a estimand and route
+  still use all frozen groups.
+- W1b's primary subset requires ACF applicability, the original seam-quality
+  contract, and each of the four unmasked balanced 2×2 cells having at most
+  50% of points outside the fixed renderer's `[0,1]` y-limits. Masked-cell
+  clipping is reported diagnostically but is not an additional gate. All
+  applicable W1b groups remain in the sensitivity analysis.
 - Equal deletion is a descriptive x30 sensitivity: report `DELETE_x30 −
   A_x30` with the 17/22-window banks (thus 6/7 nearest references), and never
   use it in routing. R1 and DF are scored only for T-weak; their same-slot
@@ -55,7 +66,7 @@ authorization to score study materials.
   Otherwise W2-Q is not entered. W2-R is entered only when its full
   Holm-adjusted intersection passes.
 - Report raw score differences, MAD-scale sensitivity, leave-one-group-out
-  mean ranges, all component CIs/p-values, W1b quality-subset and all-
+  mean ranges, all component CIs/p-values, W1b joint seam/render-quality subset and all-
   applicable sensitivity estimates, local-detector C_local contrasts and
   fixed-direction AUCs. No result-dependent contrast selection is performed.
 
@@ -122,10 +133,13 @@ authorization to score study materials.
   seeded random ViTs, and raw 1×15×24 tokens using PCW-k3/P-only and each
   representation's own `epsilon_M` fitted from all 40 clean W1 groups. It
   reports group-level ΔQ, ΔR, I, C_ctx, and C_ctx_mask descriptively and never
-  enters W1 routing. Its real-data entry point is restricted to the kuo host.
+  enters W1 routing. It also reports A4 Q1 clipping and W1b joint
+  seam/render-quality counts. Its real-data entry point is restricted to kuo.
 
 ## Execution gate
 
-Synthetic tests, updated W0 technical checks, and the synthetic memory profile
-are verification-only. W1/W1c/W3 study-material scoring and outcome analysis
-remain prohibited until independent Sonnet review returns `READY_TO_RUN`.
+S6-A4 pre-run rendering audit, R1 end-to-end CUDA test, W1c manifest freeze,
+and W3 timing preflight must pass before their respective scoring stages.
+Sonnet's third pre-run audit returned `READY_TO_RUN`; the owner separately
+authorized W1/W1c/W3-mini scoring on 2026-12-10. The frozen plan and estimator
+rules are not altered by that authorization.

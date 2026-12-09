@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ $# -lt 1 ]]; then
-  echo "Usage: $0 w1|w1c|cross [runner arguments...]" >&2
+  echo "Usage: $0 w1|w1c|cross|w3 [runner arguments...]" >&2
   exit 2
 fi
 kind="$1"
@@ -20,14 +20,15 @@ case "$kind" in
   w1) runner="run_s6_w1.py" ;;
   w1c) runner="run_s6_w1c.py" ;;
   cross) runner="run_s6_w1_cross_backbones.py" ;;
+  w3) runner="run_s6_w3.py" ;;
   *)
-    echo "Unknown S6 runner: $kind (expected w1, w1c, or cross)" >&2
+    echo "Unknown S6 runner: $kind (expected w1, w1c, cross, or w3)" >&2
     exit 2
     ;;
 esac
 
-if [[ "$kind" == "w1c" && -z "${HYDRA_REPO:-}" ]]; then
-  echo "W1c requires HYDRA_REPO pointing to the official HYDRA clone." >&2
+if [[ "$kind" =~ ^(w1c|w3)$ && -z "${HYDRA_REPO:-}" ]]; then
+  echo "$kind requires HYDRA_REPO pointing to the official HYDRA clone." >&2
   exit 3
 fi
 if [[ ! -f "$WEIGHTS" ]]; then
@@ -45,8 +46,16 @@ export PYTHONPATH="$W0:$ROOT/S4_MAIN/lab_remote/code${PYTHONPATH:+:$PYTHONPATH}"
 export S4LAB_SP="$SP"
 export S4LAB_DEVICE=cuda
 export S4LAB_CACHE="${S4LAB_CACHE:-$ROOT/S4_MAIN/lab_remote/cache}"
+mkdir -p "$S4LAB_CACHE"
+if [[ ! -w "$S4LAB_CACHE" ]]; then
+  echo "S4LAB_CACHE is not writable: $S4LAB_CACHE" >&2
+  exit 3
+fi
 export S4LAB_LEDGER="$LEDGER"
 export S4LAB_WEIGHTS="$WEIGHTS"
+if [[ "$kind" == "w3" ]]; then
+  export NUMBA_NUM_THREADS="${NUMBA_NUM_THREADS:-8}"
+fi
 
 log_dir="${S6_LOG_DIR:-$W0/logs}"
 mkdir -p "$log_dir"
@@ -54,7 +63,21 @@ timestamp="$(date -u +%Y%m%dT%H%M%SZ)"
 log_file="${S6_LOG_FILE:-$log_dir/${kind}_${timestamp}.log}"
 
 cd "$W0"
-setsid nohup "$PYTHON" "$runner" "$@" \
+runner_command=("$PYTHON" "$runner" "$@")
+if [[ -n "${S6_CUDA_MEMORY_FRACTION:-}" ]]; then
+  if [[ "$kind" != "w1c" ]]; then
+    echo "S6_CUDA_MEMORY_FRACTION override is currently allowed only for w1c." >&2
+    exit 3
+  fi
+  runner_command=(
+    "$PYTHON"
+    "$W0/s6_gpu_memory_fraction_wrapper.py"
+    --fraction "$S6_CUDA_MEMORY_FRACTION"
+    "$W0/$runner"
+    "$@"
+  )
+fi
+setsid nohup "${runner_command[@]}" \
   >"$log_file" 2>&1 < /dev/null &
 pid=$!
 printf 'Started S6 %s with PID %s; log: %s\n' "$kind" "$pid" "$log_file"

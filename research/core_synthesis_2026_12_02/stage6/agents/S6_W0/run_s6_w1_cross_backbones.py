@@ -287,13 +287,21 @@ def _score_group(
                 device="cuda",
             )["score"]
         method_records.append(
-            w1a_effects_from_scores(
+            {
+                **w1a_effects_from_scores(
                 str(group_id),
                 target,
                 scores,
                 epsilon_m=epsilon,
                 anchor_iqr=anchor_iqr,
-            )
+                ),
+                "q1_spike_clipped_fraction": float(
+                    w1b_info["w1a_q1_clipping"][target]["clipped_fraction"]
+                ),
+                "q1_spike_truncated": bool(
+                    w1b_info["w1a_q1_clipping"][target]["clipped_fraction"] > 0
+                ),
+            }
         )
 
     w1b_record = None
@@ -336,6 +344,21 @@ def _score_group(
             epsilon_m=epsilon,
         )
         w1b_record["quality_pass"] = bool(w1b_info["quality"]["pass"])
+        w1b_record["render_clipping_fractions"] = dict(
+            w1b_info["render_clipping_fractions"]["unmasked"]
+        )
+        w1b_record["masked_render_clipping_fractions"] = dict(
+            w1b_info["render_clipping_fractions"]["masked"]
+        )
+        w1b_record["rendering_quality_pass"] = bool(
+            all(
+                fraction <= 0.50
+                for fraction in w1b_record["render_clipping_fractions"].values()
+            )
+        )
+        w1b_record["primary_quality_pass"] = bool(
+            w1b_record["quality_pass"] and w1b_record["rendering_quality_pass"]
+        )
         w1b_record["period"] = int(w1b_info["acf"]["period"])
     return method_records, w1b_record, {
         "image_or_raw_audit": audit,
@@ -489,12 +512,46 @@ def _run_unlocked(args) -> dict:
                     "mean_interaction": float(
                         np.mean([row["interaction"] for row in rows])
                     ),
+                    "q1_spike_truncation": {
+                        "group_target_count": sum(
+                            row["q1_spike_clipped_fraction"] is not None
+                            for row in rows
+                        ),
+                        "truncated_group_target_count": sum(
+                            row["q1_spike_truncated"] for row in rows
+                        ),
+                        "truncated_group_target_fraction": (
+                            float(np.mean([
+                                row["q1_spike_truncated"] for row in rows
+                            ]))
+                            if rows
+                            else None
+                        ),
+                        "untruncated_group_count": sum(
+                            not row["q1_spike_truncated"] for row in rows
+                        ),
+                        "untruncated_delta_q_mean": (
+                            float(np.mean([
+                                row["delta_q"]
+                                for row in rows
+                                if not row["q1_spike_truncated"]
+                            ]))
+                            if any(not row["q1_spike_truncated"] for row in rows)
+                            else None
+                        ),
+                    },
                 }
                 for target, rows in by_target.items()
             },
             "w1b": {
                 "applicable_group_count": len(w1b),
                 "quality_pass_group_count": sum(row["quality_pass"] for row in w1b),
+                "rendering_pass_group_count": sum(
+                    row["rendering_quality_pass"] for row in w1b
+                ),
+                "primary_group_count": sum(
+                    row["primary_quality_pass"] for row in w1b
+                ),
                 "group_effects": w1b,
                 "mean_c_ctx": float(np.mean([row["c_ctx"] for row in w1b]))
                 if w1b

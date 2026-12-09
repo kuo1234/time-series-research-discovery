@@ -378,6 +378,34 @@ def render_w1b_images(
     return output
 
 
+def w1b_renderer_clip_fractions(
+    material: W1bMaterial, clean_segment: np.ndarray
+) -> dict[str, dict[str, float]]:
+    """Measure fixed-ylim clipping for each balanced W1b cell.
+
+    The primary contract is evaluated on the four unmasked cells. Masked-cell
+    clipping is retained as a diagnostic and does not change eligibility.
+    """
+    fit = fit_fixed_renderer(clean_segment)
+    result: dict[str, dict[str, float]] = {}
+    for label, windows in (
+        ("unmasked", material.windows),
+        ("masked", material.masked_windows),
+    ):
+        fractions = {}
+        for name, values in windows.items():
+            scaled = apply_fixed_renderer_fit(
+                values, absolute_start=QUERY_START, fit=fit
+            )
+            if scaled.shape != (WINDOW,) or not np.isfinite(scaled).all():
+                raise ValueError(f"W1b {label}/{name} renderer values are invalid")
+            fractions[name] = float(
+                np.mean((scaled < 0.0) | (scaled > 1.0))
+            )
+        result[label] = fractions
+    return result
+
+
 def seam_quality(
     material: W1bMaterial, clean_segment: np.ndarray, *, multiplier: float = 2.0
 ) -> dict:
@@ -626,5 +654,6 @@ __all__ = [
     "denoise_reference_patch_mask",
     "outside_window_sham",
     "render_w1b_images",
+    "w1b_renderer_clip_fractions",
     "seam_quality",
 ]

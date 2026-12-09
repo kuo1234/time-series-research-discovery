@@ -25,6 +25,7 @@ from w1_probes import (
     local_detector_features,
     render_w1b_images,
     seam_quality,
+    w1b_renderer_clip_fractions,
     _copy_parameters,
     _df_reference,
     _similar_reference,
@@ -145,6 +146,16 @@ class W1ProbeSyntheticTests(unittest.TestCase):
         images = render_w1b_images(material, clean, raster_fixture)
         masked_images = render_w1b_images(
             material, clean, raster_fixture, masked=True
+        )
+        clipping = w1b_renderer_clip_fractions(material, clean)
+        self.assertEqual(set(clipping), {"unmasked", "masked"})
+        self.assertEqual(set(clipping["unmasked"]), set(material.windows))
+        self.assertTrue(
+            all(
+                0.0 <= fraction <= 1.0
+                for section in clipping.values()
+                for fraction in section.values()
+            )
         )
         for donor in ("u0", "u1"):
             self.assertTrue(
