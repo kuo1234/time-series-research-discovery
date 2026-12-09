@@ -1,73 +1,68 @@
-# E1 執行摘要：EDB E1-B／C／D
+# E1 執行摘要：EDB E1-B／C／D／E／F
 
-**狀態：E1-D metadata 判讀已完成；custody 名冊重產與 SHA 收據仍待遠端環境。** 本文件不代表 roster 已重產，也不授權真實解封。
+**狀態（2026-12-09）：Owner 已確認使用權；P5 開發閘門仍為 PENDING。依 Owner 的時序澄清，已先完成 E1-E 保管人 metadata／格式工作；P5 encode/grid/RR 特徵與計分仍未開始。** 真實 `.atr` 僅用於保管區內的去識別詞彙及 channel metadata 掃描，沒有轉換逐點標籤。
 
 ## 決定摘要
 
 | 項目 | 狀態 |
 |---|---|
-| EDB E1-B：固定第 0 訊號、全長 schema gate、lead-class HMAC | 契約／本機程式已更新；遠端 roster 尚未重產 |
-| EDB E1-C：45 段標籤與 record×segment×method score receipt | 本機 custody 工具已更新；僅合成測試 |
-| EDB E1-D：歷史曝光與 lineage | 具體可辨認群採保守排除；未閉合的個人層級關係使外部結論固定為 **`TRANSFER_EDB`**，不得稱獨立確認 |
-| CARE to Compare | 維持停止；本輪未進行 CARE 工作 |
-| 真實 EDB 解封 | **禁止／未執行**；未讀取或解析任何真實 `.atr` |
+| EDB E1-B | 90/90 signal-0 格式與物理單位可解碼、250 Hz、1,800,000 點；所有掃描列出的可能 ST/T signature channel 均為 0，對應 signal 0。標籤契約仍 blocked |
+| EDB E1-C | 45 段與 record×segment×method score receipt 工具僅以合成資料測試 |
+| EDB E1-D | 已按訓練血緣、歷史開發曝光兩欄重判；個人層級未知使 metadata claim class 為 **`TRANSFER_EDB`** |
+| EDB E1-E | custody 詞彙掃描已完成；空白 pending codebook 未涵蓋候選 signature，狀態 **`LABEL_CONTRACT_BLOCKED`**，未擅自凍結語義規則 |
+| EDB roster | 已在 custody 取代舊版：90 records／79 groups；metadata 條件下 89 records／78 groups eligible；因 label contract blocked，`evaluation_authorized=false`、外部狀態 `CONFIRM_BLOCKED` |
+| Owner 權利確認 | 已記入 `PREREG_S5_P5.md` §7（commit `2e3fd36`）；ODC-By 1.0、學術研究、只發布彙總指標與逐群差值，不重新散布訊號／標註 |
+| P5 開發閘門 | **PENDING**；僅 EDB encode/grid/RR 特徵與計分待通過後進行；metadata／格式 audit 已先完成；未檢視或重算 P5 結果 |
+| CARE | 獨立 `care_custody/` 已依指示刪除；刪除記錄在 custody 上層 |
+| 逐點標籤／P5 評分 | **未執行**；未產生逐點標籤、特徵、分數或 score receipt |
 
-正式依據為 `PREREG_S5_P5.md` 的 E1（`bcad240`）及 E1-C／E1-D／P-REF-A 修正（`d91d0e4`）。本輪沒有 commit／push。
+本輪不 commit／push。P5 開發目錄中的既有使用者工作未修改。
 
-## 1. E1-D 歷史曝光核查（僅 metadata）
+## 1. E1-D：逐群雙欄判定（僅既有 lineage metadata）
 
-### (i) 與 P5 實際訓練資料互斥
+`agents/S5_DATA/edb_e1d_group_status_v1.csv` 對既有 79 個 pseudonymous subject groups 逐群記錄兩欄及證據；它是 metadata audit，不是新 HMAC roster。
 
-- E1-A 的凍結名單將 **12 列／10 組**從 P5 訓練與開發池移除；P5 池因此為 511 列／381 組。
-- 這 10 組含 8 個 LTDB 來源組及 2 個 QTDB-derived UCR 來源組。E1-A 可證明這些具體訓練組已移出本輪 P5 池，但不會消除更早的 Stage 3／4 方法選擇曝光。
-- 現有 EDB crosswalk 沒有將 UCR／LTSTDB／TSB-LTDB 的全部來源關係逐人閉合；因此不能把訓練端排除誤寫成整個研究歷史都互斥。
+| 證據群 | 本輪訓練血緣 | 歷史開發曝光 | E1-E 處理 |
+|---|---|---|---|
+| 30 個有明確 EDB→QTDB lineage 的群 | `UNKNOWN`：沒有 EDB 個人到凍結 P5 訓練 group 的 crosswalk | `UNKNOWN`：QTDB lineage 已知，但不能逐人確認哪個衍生 UCR root 實際進入歷史方法選擇 | 不因 UNKNOWN 排除；保留並標為 `TRANSFER_EDB` |
+| 1 個 reviewer-preview 群 | `UNKNOWN`：同上，沒有 EDB 個人到 P5 訓練 group 的 crosswalk | `EXPOSED`：E1-D graph 與 R1 確認 reviewer preview | 整群排除 |
+| 其餘 48 群 | `UNKNOWN`：沒有 EDB 個人到凍結 P5 訓練 group 的 crosswalk | `UNKNOWN`：Stage 3／4 的來源家族關係未能個人層級閉合；不能證明 `VERIFIED_UNEXPOSED` | 不因 UNKNOWN 排除；整體仍為 `TRANSFER_EDB` |
 
-### (ii) 與歷史方法選擇資料互斥
+因此 30 個 QTDB 群不是已證實 `EXPOSED`；可證明的是來源 lineage，無法證明它們逐一對應至實際使用的歷史開發記錄。依 E1-E，只有 `OVERLAP`／`EXPOSED` 排除，`UNKNOWN` 保留但降低主張等級。E1-B 格式與 channel 檢核全數通過；正式 metadata roster 為 89 records／78 groups。此資格不代表可計分，因標籤契約仍 blocked。
 
-- **Stage 3：** `manifest_conf3_ucr.json`／`S3_DATA_REPORT.md` 的 CONF3_UCR 共 29 個 UCR cases，其中含一個 LTSTDB-root case（`ltstdbs30791ES`）。目前沒有此 root 到 EDB 個別受試者的可用 crosswalk。
-- **Stage 4 及 R1–R6：** `groups_v1.csv` 將 QTDB／LTSTDB UCR roots 連到 **5 個來源組**（10 個 UCR Archive rows，另有 10 個 TSB-linked rows）；其中 4 組在 DEV-A、1 組在 DEV-B。`exposure_registry_v1.csv` 記錄這些組曾進入 P3 UCR-WSD 等研究輪次；選擇清單的直接 group-ID 對照為 E5 0 組、E12 1 組、E13 1 組、E21 2 組。R1 另確認 PROTO-12 實際用於方法選擇，且涉及 DEV-B UCR 組。
-- 上述資料都沒有精確連回 EDB 個人。故已知曾用來源家族，但不能聲稱歷史方法選擇與 EDB 受試者完全互斥。
-- Stage 2 的 repo-local 搜尋未找到這些 exact source stems；Stage 1 在目前工作樹沒有可供逐檔核對的對應目錄。這是檢索範圍的限制，不是「從未曝光」的證明。
+依據：`edb_subject_graph_v1.csv`、`edb_qtdb_record_crosswalk_v1.csv`、`p5_training_lineage_exclusion_v1.csv`、Stage 3 UCR manifest、Stage 4 `groups_v1.csv`／`exposure_registry_v1.csv`、`S4_REVIEW_R1.md`。歷史核查顯示 Stage 3 有 LTSTDB-root case；Stage 4 有 5 個 QTDB／LTSTDB UCR source groups，且 R1 確認 PROTO-12 曾用於方法選擇。這些沒有足夠的 EDB 個人 join key。
 
-### (iii) 未閉合來源關係與具體排除
+## 2. E1-E：WFDB 標註契約與 E1-B
 
-既有 EDB graph 有 90 records／79 subject groups。只按 graph 的明確關係，並以整個 subject group 為單位：
+- 通用 codebook 參照 WFDB `ecgcodes.h`：`s`／18 = STCH（ST change）、`T`／19 = TCH（T-wave change）、`"`／22 = NOTE、`+`／28 = RHYTHM。通用標準不把 NOTE／rhythm aux 定義成 ST/T episode，也不賦予 `s`／`T` 起訖語義；沒有查閱 EDB 資料庫說明。
+- 新 converter 依精確 `symbol × privacy-normalized aux style × channel` 規則轉換。未列入 frozen codebook 的目標候選標記會回報 **`LABEL_CONTRACT_BLOCKED`**，不會因 channel 或 symbol 不同而 `continue` 忽略。
+- aux 樣式先將數字、時間、識別碼及未核准文字正規化；詞彙掃描器只會輸出相異三元組與白名單狀態，不含次數、record ID、sample time／position 或 raw aux。每筆轉換診斷記錄「是否辨識到目標標記」。
+- 起訖、中間、未配對、巢狀、重疊、越界、尾端與分段邊界規則均有合成測試。整筆先轉換，再依固定 40,000 點邊界切段；事件跨界時標籤在相鄰段自然延續；未配對起點不在尾端自動閉合。
+- 保管區內的 scanner 只輸出相異 `(symbol, normalized aux style, channel, whitelist status)`；沒有輸出出現次數、record ID、時間／位置或 raw aux。清單與 SHA 保留在 custody metadata。
+- codebook 仍未凍結；空白 pending codebook 使 scan status 為 `LABEL_CONTRACT_BLOCKED`。未依通用 WFDB codebook 猜測 EDB aux 的事件起訖語義。
+- E1-B physical decode 已執行：90/90 格式與物理單位解碼成功、250 Hz、1,800,000 點；全體可能 ST/T signature 的 channel 為 0。schema 類別只作描述性分層，不等同導程。
+- `.atr` 僅解析供詞彙與候選 channel metadata 核對；未呼叫 episode converter，未產生逐點標籤。
 
-| 具體排除理由 | Records | Groups |
-|---|---:|---:|
-| EDB→QTDB 已知 lineage；對曾使用的 QTDB-derived UCR roots 作保守可能重疊排除 | 38 | 30 |
-| 已知 reviewer-preview exposure group | 1 | 1 |
-| **合計** | **39** | **31** |
+## 3. 授權、CARE 與 custody 狀態
 
-第一列代表「來源關係已知、對應到歷史上已用的哪一個 UCR record 尚未證實」，不是宣稱 30 組都曾逐一進入模型。為避免把可能同源者當成乾淨個案，整組排除。上述兩類不重疊。
+- Owner 使用權紀錄：PhysioNet European ST-T Database v1.0.0；ODC-By 1.0；P5 學術研究；只發布彙總指標與逐群差值，不散布訊號、標註或逐點標籤；引用 Taddei et al. 1992 與 Goldberger et al. 2000。鏡像格式為 `agents/S5_DATA/owner_authorization_v1.json`。
+- Owner 澄清：P5 gate 只限制 EDB encode/grid/RR 特徵及評分；E1-E metadata／格式工作可先完成。授權紀錄的 `p5_development_gate` 仍為 `PENDING`，未改成 PASS。metadata scanner／E1-B／roster 使用 Owner 權利確認但不要求 P5 gate；unseal 仍要求明確 PASS。
+- 正確 custody 主機為 `kuo` 經 `lab` 跳板。WFDB 4.3.1 僅安裝於 `private/vendor/`；header schema 在 custody 內重算 signal-0／lead HMAC，未輸出導程原文。32-byte HMAC key 僅供 custody 內 HMAC 計算讀取，key bytes 未輸出或匯出。
+- `care_custody/` 原大小 3,347,066,229 bytes、6 files；確認 ingress process 不在執行後刪除。遠端記錄：`~/core2612/S5_DATA/care_custody_deletion.log`。EDB 獨立 custody 未刪除。
 
-目前不能定位到特定 EDB group 的關係包括：LTSTDB 其餘 9 筆 Pisa 同批來源記錄、UCR 的 QTDB／LTSTDB roots，以及 TSB-AD-U 的 LTDB 9 檔。它們沒有足以完成 EDB 個人層級 join 的 key；不猜測受試者、不對 48 個未排除群任意分派 lineage。這個缺口觸發 **`TRANSFER_EDB`**：任何後續結果只可稱跨資料集轉移測試，不是獨立確認。
+## 4. 名冊與下一個 gate
 
-沿用既有 E1-B signal-0 schema 結果（90 筆皆為 250 Hz／1,800,000 點），套用上述 39 筆／31 群具體排除後，預期 roster 為 **51 records／48 groups**。這是既有 metadata 的計數，不是新產生的 HMAC roster 計數；最終值必須由 custody 重產與 receipt 核實。
+- custody `metadata/edb_p5_roster_v1.csv` 已取代舊版；其 89/78 是 E1-B/E1-D metadata eligibility，不能用於評分。因 E1-E blocked，receipt `external_status=CONFIRM_BLOCKED`、`evaluation_authorized=false`。
+- repository 中舊的非 custody 草稿未以逐筆 HMAC 名冊覆寫；正式新 roster 留在 custody，避免將逐筆 pseudonymous roster 移出保管區。
+- SHA-256：roster `00486a36435331da23bf51433af6820fb29d15dca0600b4f89adad7b11180c27`；roster receipt `f20843e5dca82ccb29c7e9edc44844fd32f604644db05854ab14476bc522db25`；E1-B `54bed97da0aa86baf4e22638d7a4e99bc8c8002e582517655f9b5bf5465e9062`；scan `47c79d245f2227fb4c4a33b92bc1b6d9c6ec3cc68b24af10513880aedd1654a2`；未凍結 codebook `d436b73d6d2e0337671445cca64b6383937abe3930968b90c1263e78eb52ef43`。
+- score receipt、真實分數、標籤解封與 CARE 均未執行。
 
-## 2. 凍結的 EDB 契約
+## 5. 交付位置
 
-- 第 0 訊號；不按導程名稱排除。lead class 只以 HMAC 作為描述性分層。
-- 250 Hz、1,800,000 點；不裁切、不重採樣。
-- 每 record 切成 45 段，每段 40,000 點，`[k×40000,(k+1)×40000)`。
-- 每段獨立計分與正規化；標籤輸出為 record×segment。段級無正例／無負例的共同有效性由評估器對所有方法一起判斷、排除並計數；unseal 不依標籤內容篩段。
-- annotation 結構錯誤時整 record fail-closed 排除並計數。
-- score receipt 必須精確涵蓋 eligible record×45 segment×13 method 矩陣；roster SHA、annotation map、converter、unseal code、所有 score 檔及 GitHub 凍結 commit 上的 receipt bytes 均需驗證。
-- 若 roster 仍為預期的 51 筆，score matrix 預期為 **29,835 rows**；實際 score receipt 必須與重產後 roster 精確相符。
+- 正式契約及 Owner 確認：`PREREG_S5_P5.md` §7。
+- 逐群 E1-D audit：`agents/S5_DATA/edb_e1d_group_status_v1.csv`。
+- 通用 codebook 與 pending template：`agents/S5_DATA/wfdb_st_t_codebook_v1.md`、`wfdb_st_t_codebook_v1.json`。
+- 授權格式／確認紀錄：`agents/S5_DATA/owner_authorization_template_v1.json`、`owner_authorization_v1.json`。
+- 合成轉換器、掃描器與 E1-B 測試：`wfdb_st_episode_labels.py`、`scan_wfdb_st_t_vocabulary.py`、`validate_edb_e1b_custody.py`、對應 `test_*.py`。
 
-## 3. 實作、測試與阻擋
-
-- `build_edb_roster_custody.py`／`unseal_edb_p5_after_score_freeze.py` 現在將 30 個 QTDB-linked groups 與 1 個 preview-exposed group 整組排除，預期 formal roster 為 51／48；未加入未知個人關係的猜測性排除。
-- unseal 輸出每筆結構合格 record 的 45 個 NPZ segment labels，帶 segment index／sample bounds；ledger 明示 `TRANSFER_EDB`。
-- 在沒有網路或真實資料的合成測試中驗證：GitHub receipt bytes SHA、tampered／missing receipt、score-file 缺失、roster SHA 不符、record×segment×method 缺列、segment 標籤切片及 label-structure fail-closed。
-- 20 個解封／converter 合成測試通過；`py_compile` 與 `git diff --check` 通過。
-- 預期遠端路徑 `~/core2612/S5_DATA/edb_custody`、HMAC key 與 header schema 均不存在；因此尚無符合 E1-B／D 的新名冊 SHA 或新 roster receipt。repo 內舊 `edb_p5_roster_v1.csv` 是不同 schema，舊 receipt 記錄 0 eligible，不能作本版名冊或 score gate。沒有已推送的 score-freeze receipt；真實 EDB 解封仍被阻擋。
-
-## 4. 交付位置
-
-- 正式契約與修正：`PREREG_S5_P5.md` §7。
-- lineage metadata：`agents/S5_DATA/edb_subject_graph_v1.csv`、`edb_qtdb_record_crosswalk_v1.csv`、`stage4/data_manifests/groups_v1.csv`、`dev_split_v1.csv`、`exposure_registry_v1.csv`。
-- Stage 3／4 使用證據：`stage3/agents/S3_DATA/manifest_conf3_ucr.json`、`stage3/agents/S3_DATA/S3_DATA_REPORT.md`、`stage4/reviews/S4_REVIEW_R1.md`。
-- custody 工具及合成測試：`agents/S5_DATA/build_edb_roster_custody.py`、`unseal_edb_p5_after_score_freeze.py`、`test_unseal_edb_p5_after_score_freeze.py`。
-
-本摘要不包含原始 EDB record／subject IDs、annotation 內容或真實標籤。下一個必要 gate 是在授權的 EDB custody 主機重產 HMAC roster 與安全 receipt；在此之前不建立真實 score receipt、不解封、不做 CARE 工作。
+下一步需由有權 reviewer 依掃描樣式補齊／核准 EDB-specific signature 語義，再以逐組合合成測試凍結 codebook 並重跑 E1-E／roster。P5 gate 通過前仍不得做 EDB encode/grid/RR 特徵或評分；在 codebook 凍結前不得解封或產生逐點標籤。

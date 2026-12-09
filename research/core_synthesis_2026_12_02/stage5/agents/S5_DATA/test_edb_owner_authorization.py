@@ -40,6 +40,16 @@ class OwnerAuthorizationGateTests(unittest.TestCase):
         with self.assertRaises(EDBPreparationBlocked):
             require_owner_authorization(self.metadata)
 
+    def test_pending_p5_gate_allows_e1_metadata_audit(self) -> None:
+        self.path.write_text(json.dumps(self.value), encoding="utf-8")
+        self.assertEqual(
+            require_owner_authorization(
+                self.metadata,
+                require_p5_gate=False,
+            )["p5_development_gate"],
+            "PENDING",
+        )
+
     def test_confirmed_owner_and_passing_p5_gate_allow_preparation(self) -> None:
         self.value["p5_development_gate"] = "PASS"
         self.path.write_text(json.dumps(self.value), encoding="utf-8")

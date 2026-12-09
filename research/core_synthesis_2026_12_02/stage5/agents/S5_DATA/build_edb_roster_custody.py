@@ -6,6 +6,7 @@ import csv
 import hashlib
 import hmac
 import json
+import os
 import re
 from collections import Counter
 from pathlib import Path
@@ -36,7 +37,7 @@ def hmac_hex(key: bytes, domain: bytes, value: str) -> str:
 
 
 def main() -> None:
-    require_owner_authorization(META)
+    require_owner_authorization(META, require_p5_gate=False)
     schemas = json.loads((META / "header_schema_v1.json").read_text(encoding="utf-8"))
     try:
         e1b_validation = json.loads(E1B_VALIDATION.read_text(encoding="utf-8"))
@@ -50,13 +51,24 @@ def main() -> None:
         raise SystemExit("unexpected EDB record count")
     if e1b_validation.get("schema_version") != "EDB_E1B_SIGNAL_VALIDATION_V1":
         raise SystemExit("unsupported E1-B signal validation receipt")
+    label_contract_status = vocabulary_scan.get("contract_status")
     if (
-        codebook.get("status") != "FROZEN"
-        or vocabulary_scan.get("contract_status") != "COVERAGE_COMPLETE"
+        codebook.get("status") not in {"FROZEN", "PENDING_EDB_VOCAB_SCAN"}
+        or label_contract_status not in {
+            "COVERAGE_COMPLETE",
+            "LABEL_CONTRACT_BLOCKED",
+        }
+        or (
+            label_contract_status == "COVERAGE_COMPLETE"
+            and codebook.get("status") != "FROZEN"
+        )
+        or e1b_validation.get("label_contract_status") != label_contract_status
+        or e1b_validation.get("header_schema_sha256")
+        != sha256(META / "header_schema_v1.json")
         or e1b_validation.get("codebook_sha256") != sha256(CODEBOOK)
         or e1b_validation.get("vocabulary_scan_sha256") != sha256(VOCAB_SCAN)
     ):
-        raise SystemExit("LABEL_CONTRACT_BLOCKED or E1-B receipt hash mismatch")
+        raise SystemExit("ST/T or E1-B receipt status/hash mismatch")
     validation_rows = e1b_validation.get("records")
     if not isinstance(validation_rows, list) or len(validation_rows) != 90:
         raise SystemExit("E1-B signal validation record inventory mismatch")
@@ -185,6 +197,7 @@ def main() -> None:
                 "e1b_validation_receipt_sha256": e1b_validation_sha,
                 "e1b_validation_status": e1b_status,
                 "e1b_validation_evidence": e1b_evidence,
+                "label_contract_status": label_contract_status,
                 "current_training_lineage": training_status,
                 "current_training_evidence": training_evidence,
                 "historical_development_exposure": exposure_status,
@@ -213,6 +226,7 @@ def main() -> None:
                 "e1b_validation_receipt_sha256",
                 "e1b_validation_status",
                 "e1b_validation_evidence",
+                "label_contract_status",
                 "current_training_lineage",
                 "current_training_evidence",
                 "historical_development_exposure",
@@ -249,8 +263,16 @@ def main() -> None:
     )
     lead_class_counts = Counter(row["lead_class_hmac"] for row in roster_rows)
     result = {
-        "schema_version": "EDB_P5_ROSTER_RECEIPT_V2",
+        "schema_version": "EDB_P5_ROSTER_RECEIPT_V3",
         "external_claim_classification": "TRANSFER_EDB",
+        "external_status": (
+            "CONFIRM_BLOCKED"
+            if label_contract_status != "COVERAGE_COMPLETE"
+            else "TRANSFER_EDB"
+        ),
+        "label_contract_status": label_contract_status,
+        "evaluation_authorized": label_contract_status == "COVERAGE_COMPLETE",
+        "eligibility_scope": "E1B_AND_E1D_METADATA_ONLY",
         "historical_person_level_lineage_closed": False,
         "records": len(roster_rows),
         "subject_groups": len({row["subject_group_hmac"] for row in roster_rows}),
@@ -297,17 +319,23 @@ def main() -> None:
         "roster_sha256": sha256(ROSTER),
         "schema_sha256": sha256(SCHEMA_OUT),
         "hmac_secret_exported": False,
-        "annotation_files_hashed_only": 90,
-        "annotation_contents_parsed": False,
+        "annotation_files_hashed": 90,
+        "annotation_contents_parsed": True,
+        "raw_annotation_aux_exported": False,
+        "annotation_occurrence_counts_exported": False,
+        "annotation_positions_exported": False,
         "raw_record_ids_exported": False,
         "raw_subject_ids_exported": False,
         "raw_signal_descriptions_exported": False,
         "lead_class_exported_as_hmac_only": True,
     }
-    (META / "roster_receipt_v1.json").write_text(
+    receipt_path = META / "roster_receipt_v1.json"
+    receipt_path.write_text(
         json.dumps(result, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
+    for output_path in (ROSTER, SCHEMA_OUT, receipt_path):
+        os.chmod(output_path, 0o600)
     print(json.dumps(result, sort_keys=True), flush=True)
 
 

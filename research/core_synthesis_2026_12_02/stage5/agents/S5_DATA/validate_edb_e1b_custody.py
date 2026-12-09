@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -106,11 +107,18 @@ def validate_record(
 def validate_vocabulary_scan(
     scan: dict[str, object],
     codebook: object,
+    *,
+    allow_blocked: bool = False,
 ) -> set[Signature]:
     signatures = scan.get("signatures")
+    contract_status = scan.get("contract_status")
     if (
-        scan.get("schema_version") != "EDB_ST_T_VOCABULARY_SCAN_V1"
-        or scan.get("contract_status") != "COVERAGE_COMPLETE"
+        set(scan) != {"schema_version", "scope", "contract_status", "signatures"}
+        or scan.get("schema_version") != "EDB_ST_T_VOCABULARY_SCAN_V1"
+        or scan.get("scope")
+        != "DISTINCT_POSSIBLE_ST_T_SIGNATURES_ONLY_NO_COUNTS_IDS_OR_POSITIONS"
+        or contract_status not in {"COVERAGE_COMPLETE", "LABEL_CONTRACT_BLOCKED"}
+        or (contract_status == "LABEL_CONTRACT_BLOCKED" and not allow_blocked)
         or not isinstance(signatures, list)
     ):
         raise ValueError("LABEL_CONTRACT_BLOCKED")
@@ -126,7 +134,12 @@ def validate_vocabulary_scan(
             or not isinstance(row["channel"], int)
             or isinstance(row["channel"], bool)
             or row["channel"] < 0
-            or row["whitelist_status"] != "COVERED_TARGET"
+            or row["whitelist_status"]
+            not in {
+                "COVERED_TARGET",
+                "REVIEW_REDACTED_STYLE",
+                "UNMAPPED_OR_AUX_SEMANTICS_UNRESOLVED",
+            }
         ):
             raise ValueError("LABEL_CONTRACT_BLOCKED")
         signature = Signature(
@@ -134,10 +147,29 @@ def validate_vocabulary_scan(
             row["aux_style"],
             row["channel"],
         )
-        if signature not in codebook.target_rules or signature in parsed:
+        status = row["whitelist_status"]
+        if (
+            signature in parsed
+            or (
+                status
+                in {"COVERED_TARGET", "REVIEW_REDACTED_STYLE"}
+                and signature not in codebook.target_rules
+            )
+            or (
+                status == "UNMAPPED_OR_AUX_SEMANTICS_UNRESOLVED"
+                and (
+                    signature in codebook.target_rules
+                    or signature in codebook.reviewed_non_target
+                )
+            )
+        ):
             raise ValueError("LABEL_CONTRACT_BLOCKED")
         parsed.add(signature)
     if not parsed:
+        raise ValueError("LABEL_CONTRACT_BLOCKED")
+    if contract_status == "COVERAGE_COMPLETE" and any(
+        row["whitelist_status"] != "COVERED_TARGET" for row in signatures
+    ):
         raise ValueError("LABEL_CONTRACT_BLOCKED")
     return parsed
 
@@ -150,7 +182,7 @@ def validate_annotation_channel(
 ) -> tuple[bool, set[Signature]]:
     parsed = wfdb_module.rdann(str(root / "records" / record_id), "atr")
     channel_matches = True
-    observed_targets: set[Signature] = set()
+    observed_candidates: set[Signature] = set()
     for sample, symbol, channel, aux in zip(
         parsed.sample,
         parsed.symbol,
@@ -166,27 +198,29 @@ def validate_annotation_channel(
         )
         if not is_potential_st_t(annotation):
             continue
-        signature, has_redacted_words = signature_for(annotation)
-        rule = codebook.target_rules.get(signature)
-        if rule is not None:
-            if has_redacted_words and not rule.allow_redacted_words:
-                raise ValueError("LABEL_CONTRACT_BLOCKED")
-            observed_targets.add(signature)
+        signature, _ = signature_for(annotation)
+        if signature not in codebook.reviewed_non_target:
+            observed_candidates.add(signature)
             if annotation.chan != 0:
                 channel_matches = False
-        elif signature not in codebook.reviewed_non_target:
-            raise ValueError("LABEL_CONTRACT_BLOCKED")
-    return channel_matches, observed_targets
+    return channel_matches, observed_candidates
 
 
 def main() -> None:
-    require_owner_authorization(ROOT / "metadata")
+    require_owner_authorization(ROOT / "metadata", require_p5_gate=False)
     metadata = ROOT / "metadata"
     codebook_path = metadata / "edb_st_t_codebook_v1.json"
     scan_path = metadata / "edb_st_t_vocabulary_scan_v1.json"
     key_path = ROOT / "private/e1a_hmac.key"
     records_path = metadata / "RECORDS"
-    if not all(path.is_file() for path in (codebook_path, scan_path, key_path, records_path)):
+    header_schema_path = metadata / "header_schema_v1.json"
+    if not all(path.is_file() for path in (
+        codebook_path,
+        scan_path,
+        key_path,
+        records_path,
+        header_schema_path,
+    )):
         raise SystemExit("E1-B validation prerequisites missing")
 
     codebook_value = json.loads(codebook_path.read_text(encoding="utf-8"))
@@ -195,14 +229,21 @@ def main() -> None:
         codebook = load_codebook_object(codebook_value)
     except ValueError as exc:
         raise SystemExit("LABEL_CONTRACT_BLOCKED") from exc
-    if not codebook.frozen:
+    if (
+        not codebook.frozen
+        and scan.get("contract_status") != "LABEL_CONTRACT_BLOCKED"
+    ):
         raise SystemExit("LABEL_CONTRACT_BLOCKED")
     try:
-        scanned_target_signatures = validate_vocabulary_scan(scan, codebook)
+        scanned_candidate_signatures = validate_vocabulary_scan(
+            scan,
+            codebook,
+            allow_blocked=True,
+        )
     except ValueError as exc:
         raise SystemExit(str(exc)) from exc
 
-    vendor = ROOT / "vendor"
+    vendor = ROOT / "private/vendor"
     if vendor.is_dir() and str(vendor) not in sys.path:
         sys.path.insert(0, str(vendor))
     import wfdb
@@ -230,7 +271,7 @@ def main() -> None:
     if len(annotation_hashes) != len(record_ids):
         raise SystemExit("EDB annotation hash inventory invalid")
     results = []
-    observed_target_signatures: set[Signature] = set()
+    observed_candidate_signatures: set[Signature] = set()
     for record_id in record_ids:
         base = ROOT / "records" / record_id
         annotation_path = base.with_suffix(".atr")
@@ -259,7 +300,7 @@ def main() -> None:
                 ROOT, record_id, wfdb, codebook
             )
             record_result["episode_channel_matches_signal0"] = channel_matches
-            observed_target_signatures.update(record_targets)
+            observed_candidate_signatures.update(record_targets)
         except ValueError as exc:
             if str(exc) == "LABEL_CONTRACT_BLOCKED":
                 raise SystemExit("LABEL_CONTRACT_BLOCKED") from exc
@@ -276,13 +317,18 @@ def main() -> None:
             **record_result,
         })
 
-    if observed_target_signatures != scanned_target_signatures:
+    if observed_candidate_signatures != scanned_candidate_signatures:
         raise SystemExit("LABEL_CONTRACT_BLOCKED: vocabulary scan mismatch")
 
     output = {
         "schema_version": "EDB_E1B_SIGNAL_VALIDATION_V1",
         "signal_index": 0,
+        "label_contract_status": scan["contract_status"],
+        "episode_channel_validation_basis": (
+            "ALL_SCAN_LISTED_POSSIBLE_ST_T_SIGNATURES"
+        ),
         "records": results,
+        "header_schema_sha256": sha256_file(header_schema_path),
         "codebook_sha256": sha256_file(codebook_path),
         "vocabulary_scan_sha256": sha256_file(scan_path),
         "raw_signal_samples_exported": False,
@@ -295,8 +341,14 @@ def main() -> None:
         json.dumps(output, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
+    os.chmod(destination, 0o600)
     print(json.dumps({
-        "status": "E1B_VALIDATED",
+        "status": (
+            "E1B_VALIDATED"
+            if scan["contract_status"] == "COVERAGE_COMPLETE"
+            else "E1B_SCHEMA_VALIDATED_LABEL_CONTRACT_BLOCKED"
+        ),
+        "label_contract_status": scan["contract_status"],
         "record_rows": len(results),
         "receipt_sha256": sha256_file(destination),
     }, sort_keys=True))

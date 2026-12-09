@@ -62,6 +62,9 @@ class E1BSyntheticValidationTests(unittest.TestCase):
     def test_episode_channel_must_map_to_signal_zero(self) -> None:
         passing = {
             "schema_version": "EDB_ST_T_VOCABULARY_SCAN_V1",
+            "scope": (
+                "DISTINCT_POSSIBLE_ST_T_SIGNATURES_ONLY_NO_COUNTS_IDS_OR_POSITIONS"
+            ),
             "contract_status": "COVERAGE_COMPLETE",
             "signatures": [{
                 "symbol": "s",
@@ -110,6 +113,9 @@ class E1BSyntheticValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "LABEL_CONTRACT_BLOCKED"):
             validate_vocabulary_scan({
                 "schema_version": "EDB_ST_T_VOCABULARY_SCAN_V1",
+                "scope": (
+                    "DISTINCT_POSSIBLE_ST_T_SIGNATURES_ONLY_NO_COUNTS_IDS_OR_POSITIONS"
+                ),
                 "contract_status": "COVERAGE_COMPLETE",
                 "signatures": [{
                     "symbol": "s",
@@ -119,7 +125,53 @@ class E1BSyntheticValidationTests(unittest.TestCase):
                 }],
             }, codebook)
 
-    def test_redacted_target_text_requires_explicit_codebook_permission(self) -> None:
+    def test_pending_codebook_allows_metadata_channel_audit_but_stays_blocked(self) -> None:
+        codebook = load_codebook_object({
+            "schema_version": "WFDB_ST_T_SIGNATURE_CODEBOOK_V1",
+            "status": "PENDING_EDB_VOCAB_SCAN",
+            "target_rules": [],
+            "reviewed_non_target": [],
+        })
+
+        class CandidateOnSignal0WFDB(SyntheticWFDBChannelOne):
+            @staticmethod
+            def rdann(_base, _extension):
+                return SimpleNamespace(
+                    sample=[1],
+                    symbol=["s"],
+                    chan=[0],
+                    aux_note=[None],
+                )
+
+        scan = {
+            "schema_version": "EDB_ST_T_VOCABULARY_SCAN_V1",
+            "scope": (
+                "DISTINCT_POSSIBLE_ST_T_SIGNATURES_ONLY_NO_COUNTS_IDS_OR_POSITIONS"
+            ),
+            "contract_status": "LABEL_CONTRACT_BLOCKED",
+            "signatures": [{
+                "symbol": "s",
+                "aux_style": "<EMPTY>",
+                "channel": 0,
+                "whitelist_status": "UNMAPPED_OR_AUX_SEMANTICS_UNRESOLVED",
+            }],
+        }
+        candidates = validate_vocabulary_scan(
+            scan,
+            codebook,
+            allow_blocked=True,
+        )
+        channel_matches, observed = validate_annotation_channel(
+            Path("/synthetic-only"),
+            "synthetic-only",
+            CandidateOnSignal0WFDB,
+            codebook,
+        )
+        self.assertFalse(codebook.frozen)
+        self.assertEqual(candidates, observed)
+        self.assertTrue(channel_matches)
+
+    def test_redacted_target_text_keeps_scan_contract_blocked(self) -> None:
         codebook = load_codebook_object({
             "schema_version": "WFDB_ST_T_SIGNATURE_CODEBOOK_V1",
             "status": "FROZEN",
@@ -144,18 +196,36 @@ class E1BSyntheticValidationTests(unittest.TestCase):
                     aux_note=["private"],
                 )
 
+        channel_matches, observed = validate_annotation_channel(
+            Path("/synthetic-only"),
+            "synthetic-only",
+            RedactedTargetWFDB,
+            codebook,
+        )
+        self.assertTrue(channel_matches)
+        self.assertEqual(len(observed), 1)
         with self.assertRaisesRegex(ValueError, "LABEL_CONTRACT_BLOCKED"):
-            validate_annotation_channel(
-                Path("/synthetic-only"),
-                "synthetic-only",
-                RedactedTargetWFDB,
-                codebook,
-            )
+            validate_vocabulary_scan({
+                "schema_version": "EDB_ST_T_VOCABULARY_SCAN_V1",
+                "scope": (
+                    "DISTINCT_POSSIBLE_ST_T_SIGNATURES_ONLY_NO_COUNTS_IDS_OR_POSITIONS"
+                ),
+                "contract_status": "COVERAGE_COMPLETE",
+                "signatures": [{
+                    "symbol": "s",
+                    "aux_style": "<WORD>",
+                    "channel": 0,
+                    "whitelist_status": "REVIEW_REDACTED_STYLE",
+                }],
+            }, codebook)
 
     def test_unresolved_signature_blocks_e1b(self) -> None:
         with self.assertRaisesRegex(ValueError, "LABEL_CONTRACT_BLOCKED"):
             validate_vocabulary_scan({
                 "schema_version": "EDB_ST_T_VOCABULARY_SCAN_V1",
+                "scope": (
+                    "DISTINCT_POSSIBLE_ST_T_SIGNATURES_ONLY_NO_COUNTS_IDS_OR_POSITIONS"
+                ),
                 "contract_status": "LABEL_CONTRACT_BLOCKED",
                 "signatures": [],
             }, load_codebook_object({
@@ -170,7 +240,7 @@ class E1BSyntheticValidationTests(unittest.TestCase):
                     "allow_redacted_words": False,
                 }],
                 "reviewed_non_target": [],
-            }))
+            }), allow_blocked=True)
 
 
 if __name__ == "__main__":

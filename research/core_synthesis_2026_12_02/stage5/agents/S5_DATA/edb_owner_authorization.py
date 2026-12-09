@@ -27,8 +27,17 @@ class EDBPreparationBlocked(RuntimeError):
     pass
 
 
-def require_owner_authorization(metadata_dir: Path) -> dict[str, Any]:
-    """Require human rights confirmation and a passing P5 development gate."""
+def require_owner_authorization(
+    metadata_dir: Path,
+    *,
+    require_p5_gate: bool = True,
+) -> dict[str, Any]:
+    """Require Owner rights; optionally require the P5 development gate.
+
+    E1-E metadata/format audits are permitted before P5 gate passage.
+    P5 encode/grid/RR-feature preparation and label release must use the
+    default ``require_p5_gate=True``.
+    """
     path = metadata_dir / AUTHORIZATION_FILENAME
     try:
         value = json.loads(path.read_text(encoding="utf-8"))
@@ -55,13 +64,16 @@ def require_owner_authorization(metadata_dir: Path) -> dict[str, Any]:
         or value["release_scope"]
         != "AGGREGATE_METRICS_AND_GROUP_LEVEL_DIFFERENCES"
         or value["no_redistribution"] is not True
-        or value["p5_development_gate"] != "PASS"
+        or (
+            require_p5_gate
+            and value["p5_development_gate"] != "PASS"
+        )
         or any(
             not isinstance(value[field], str) or not value[field].strip()
             for field in nonempty
         )
     ):
         raise EDBPreparationBlocked(
-            "EDB_PREPARATION_BLOCKED: owner confirmation or P5 gate is pending"
+            "EDB_PREPARATION_BLOCKED: owner confirmation or required P5 gate is pending"
         )
     return value

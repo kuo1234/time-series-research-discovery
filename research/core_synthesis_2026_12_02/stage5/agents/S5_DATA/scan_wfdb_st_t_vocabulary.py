@@ -79,7 +79,7 @@ def scan_annotation_objects(
 
 
 def _read_annotations(record_base: Path) -> list[Annotation]:
-    vendor = ROOT / "vendor"
+    vendor = ROOT / "private/vendor"
     if vendor.is_dir() and str(vendor) not in sys.path:
         sys.path.insert(0, str(vendor))
     import wfdb
@@ -106,7 +106,7 @@ def _read_annotations(record_base: Path) -> list[Annotation]:
 
 def main() -> None:
     metadata = ROOT / "metadata"
-    require_owner_authorization(metadata)
+    require_owner_authorization(metadata, require_p5_gate=False)
     codebook_path = Path(__file__).with_name("wfdb_st_t_codebook_v1.json")
     codebook_value = json.loads(codebook_path.read_text(encoding="utf-8"))
     codebook = load_codebook_object(codebook_value)

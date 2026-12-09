@@ -71,6 +71,7 @@ ROSTER_FIELDS = (
     "e1b_validation_receipt_sha256",
     "e1b_validation_status",
     "e1b_validation_evidence",
+    "label_contract_status",
     "current_training_lineage",
     "current_training_evidence",
     "historical_development_exposure",
@@ -251,8 +252,11 @@ def read_custody_index(
         raise RuntimeError("E1-B/ST-T validation metadata invalid") from exc
     if (
         e1b_validation.get("schema_version") != "EDB_E1B_SIGNAL_VALIDATION_V1"
+        or e1b_validation.get("label_contract_status") != "COVERAGE_COMPLETE"
         or codebook.get("status") != "FROZEN"
         or vocabulary_scan.get("contract_status") != "COVERAGE_COMPLETE"
+        or e1b_validation.get("header_schema_sha256")
+        != sha256_file(schema_path)
         or e1b_validation.get("codebook_sha256") != sha256_file(codebook_path)
         or e1b_validation.get("vocabulary_scan_sha256")
         != sha256_file(vocabulary_scan_path)
@@ -427,6 +431,7 @@ def read_custody_index(
             "e1b_validation_receipt_sha256": e1b_validation_sha,
             "e1b_validation_status": e1b_status,
             "e1b_validation_evidence": e1b_evidence,
+            "label_contract_status": "COVERAGE_COMPLETE",
             "current_training_lineage": training_status,
             "current_training_evidence": training_evidence,
             "historical_development_exposure": exposure_status,
@@ -871,7 +876,7 @@ def load_aux_annotations(
     wfdb_root: Path,
     record_id: str,
 ) -> list[Annotation]:
-    vendor = wfdb_root / "vendor"
+    vendor = wfdb_root / "private/vendor"
     if vendor.is_dir() and str(vendor) not in sys.path:
         sys.path.insert(0, str(vendor))
     try:

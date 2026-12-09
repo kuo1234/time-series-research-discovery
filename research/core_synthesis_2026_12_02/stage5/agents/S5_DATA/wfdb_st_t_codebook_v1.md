@@ -23,8 +23,10 @@ auxiliary value must be included in the frozen complete
 - WFDB annotation format: <https://physionet.org/physiotools/wag/annot-5.htm>
 - WFDB header format: <https://physionet.org/physiotools/wag/header-5.htm>
 
-These are generic WFDB references, not EDB database documentation. The EDB
-vocabulary scan has **not** been run: Owner rights confirmation is pending, and
-E1-F permits EDB preparation only after the P5 development gate passes. Until
-the scan and synthetic signature-coverage tests are complete, the operative
-label-contract state is `LABEL_CONTRACT_BLOCKED`.
+These are generic WFDB references, not EDB database documentation. Owner rights
+are confirmed. E1-E metadata and format audits (the private vocabulary scan,
+physical-format validation, and roster audit) are permitted before the P5
+development gate; encode/grid/RR-feature preparation and score generation
+remain gated. The EDB vocabulary scan and signature-specific synthetic tests
+must still complete before the operative label-contract state can leave
+`LABEL_CONTRACT_BLOCKED`.

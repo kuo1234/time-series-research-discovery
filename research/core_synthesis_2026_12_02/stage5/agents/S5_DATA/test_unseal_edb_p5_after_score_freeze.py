@@ -364,6 +364,7 @@ class SyntheticReceiptAndUnsealTests(unittest.TestCase):
         )
         e1b_validation = {
             "schema_version": "EDB_E1B_SIGNAL_VALIDATION_V1",
+            "label_contract_status": "COVERAGE_COMPLETE",
             "records": [{
                 "record_hmac": record_hmac,
                 "signal0_format_decoded": True,
@@ -372,6 +373,9 @@ class SyntheticReceiptAndUnsealTests(unittest.TestCase):
                 "signal_length_samples": 8,
                 "episode_channel_matches_signal0": True,
             }],
+            "header_schema_sha256": sha256_file(
+                self.root / "metadata/header_schema_v1.json"
+            ),
             "codebook_sha256": sha256_file(self.codebook_path),
             "vocabulary_scan_sha256": sha256_file(self.vocabulary_scan_path),
         }
