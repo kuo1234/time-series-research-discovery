@@ -10,7 +10,7 @@
   - S4_WHY 的事件長度相關；
   - E12b 的 MP 互補缺口。
 
-本階段只含**零樣本、不需新 encode** 的元件。需要 encode 的探針（T1、T6、T4）、監督式讀出層（H5）與操作點（H10），之後以修正案另行登記，而且都要在其結果出現之前登記。
+本階段只含**零樣本**元件。S7-A1 已取代此處「不需新 encode」的舊前提：Stage 7 必須用 S4_BENCH encoder 重新編碼完整入池序列。需要其他 encoder 的探針（T1、T6、T4）、監督式讀出層（H5）與操作點（H10），仍須在其結果出現之前另行登記。
 
 ## 1. 資料與評估契約
 - **資料池**：S4_BENCH 的 `dev_core` 600 個 DEV logical IDs（UCR Archive 250＋TSB-AD-U 官方 Eva 350），扣除 `stage5/p5_training_lineage_exclusion_v1.csv` 中的序列（保持 EDB 轉移測試的血緣互斥）。來源組依 `stage4/data_manifests/groups_v1.csv`。
@@ -86,7 +86,7 @@
 - EDB：只有在其標籤契約修正並通過之後，才以 `TRANSFER_` 等級另行登記評估。
 
 ## 6. 實作前檢查（不通過就停止，不看任何結果）
-1. B0 在全部 600 IDs 上與 S4_BENCH 的逐序列 PCW_x30 官方 VUS-PR 一致（容差 1e−6）。
+1. **（已由 S7-A1 §2／S7-A2 §1 取代）** B0 parity 的舊範圍為全部 600 IDs；正式端到端 parity 現為 589 lineage-eligible IDs，容差 `1e−6`。600-ID 官方表仍須完整，僅做參照表完整性檢查。
 2. R1a、R1b、R2、T7、H1 的合成單元測試，包括退回規則、區塊邊界、池化後重新估計 PCW、ACF 閘門。
 3. H2：確認官方程式能在 3 條序列上執行並產生逐點分數，記錄版本與授權。
 4. 實作完成後，由 Claude Sonnet 唯讀審查程式是否符合本預登記，審查通過才執行。
@@ -116,7 +116,19 @@ R1a 的排除帶 ∈ {2W, 4W}；R1b 的區塊寬度 ∈ {480, 960, 1920}；R2 �
    - 審查 §3 的輕度項。
    - 全部完成後，再做一次 Sonnet 接線審查，判定 `READY_TO_RUN` 才執行。
 
+## 修正案 S7-A2（2026-12-10；執行前範圍與失敗處置）
+> **出處揭露**：本修正案由實作代理起草，並直接寫入本檔（違反「只有主模型修改預登記」的規則）；主模型逐行審核後**正式採用**。內容只收緊執行條件、未放寬任何判準，且寫於任何 Stage 7 候選元件或 parity 數字出現之前。主模型另修正第 4 點：原文「169 個保存 token12 的 UCR IDs」與其規則不一致（依 S4_BENCH 的保存規則，UCR 且 T ≤ 30,000 只有 121 條；Sonnet 審查 `S7_ENCODE_READINESS.md`），改為只依規則認定，不寫固定數字。
+1. **端點 parity cohort**：S7-A1 §2 的端到端檢查只涵蓋 **589 個 lineage-eligible IDs**；11 個排除 ID 不 encode、不進 Stage 7 計算。這取代 §6.1 原先的 600-ID parity 範圍。S4_BENCH 的 PCW_x30 官方表仍須完整涵蓋來源 600 IDs，僅作參照表完整性檢查。
+2. **Parity 失敗處置**：任何 eligible ID 的官方指標錯誤、非預期 undefined，或 VUS-PR 絕對差異 `>1e-6`，立即停止該 parity 工作並保留 ledger/checkpoint；回報主模型。不得放寬容差、排除失敗序列或依結果改演算法。只有修正已確認的實作缺陷並重新通過唯讀審查後，才能重算受影響 ID；最後報告仍須列出所有 589 IDs。
+3. **固定五序列 pilot**：全量 encode 前，先對以下五個 eligible IDs 做同一條 S4_BENCH float32 encode 路徑與端到端 B0 parity：
+   - 最長序列（同長度時取 ID 字典序最前）；
+   - ID 字典序最前、且 `T≤30,000` 的 UCR-Archive-2021 序列（涵蓋已存 fp16 token 的診斷）；
+   - 依 ID 字典序排列 cohort，在 `round(q·(N−1))`（Python ties-to-even）位置、`q∈{0.25,0.50,0.75}` 依序選取；若已選過，從該位置往後循環取第一個尚未選 ID。若前兩類 ID 重疊而仍未滿五個，從 75% 選取位置之後循環補足至五個。
+   五條都須 `≤1e-6`、官方指標狀態正確，且 runtime/disk/slot ledger 正常，才可繼續其餘序列。Pilot 只屬於 589-ID 正式範圍，不另形成可選的 parity cohort。
+4. **既存 fp16 token 診斷**：S4_BENCH 依其保存規則（UCR 且 T ≤ 30,000）存有 `token12` 的 IDs；對其中屬於 589-ID eligible cohort 的每個 ID，重新 encode 的 float32 P token cast 成 fp16 後必須與既存 token **逐元素完全相等**。lineage-excluded IDs 不 encode、不做此 Stage 7 診斷。eligible ID 缺少 token12 或任何元素不同即停止並回報；不以影像雜湊一致取代此診斷。
+5. **受限執行**：沿用 `STAGE7_BRIEF.md` 的 `kuo` 規則：fraction `0.08`、`free -g` available 至少 20 GiB、最多六個 GPU 程序、每個 canonical shared slot 最長一小時；vLLM 存在時不啟動。每個 forward batch 都要記錄 `n_forward`、GPU 秒、device、code SHA 與輸入 SHA。
+
 ## 8. 計算
-- 重用 S4_BENCH 的 token cache，不需新 encode。
+- **本節舊 token-cache 前提已由 S7-A1 取代**：589 個 eligible IDs 均須重新 encode 成 Stage 7 自有 float32 cache；不可混用 S4_BENCH fp16 或 S4_MAIN token。
 - 每個臂約一次全池 kNN；MP 與 HYDRA 在 CPU 上執行。
 - 遵守 `stage7/STAGE7_BRIEF.md` 的運算規則。
