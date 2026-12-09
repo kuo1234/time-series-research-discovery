@@ -236,7 +236,11 @@ def _full_eva_reference(
 
 def run(args) -> dict:
     import torch
-    from encode_s7_tokens import assert_runtime_gate
+    from encode_s7_tokens import (
+        assert_runtime_gate,
+        default_s4_artifact_manifest_path,
+        parity_input_sha256,
+    )
 
     if not torch.cuda.is_available():
         raise RuntimeError("Stage 7 candidate scoring requires CUDA")
@@ -249,14 +253,15 @@ def run(args) -> dict:
     records, lineage_excluded = s7.build_cohort_metadata(
         args.manifest, args.groups, args.lineage
     )
-    parity_inputs = {
-        "dev_manifest": _sha256_file(args.manifest),
-        "groups_manifest": _sha256_file(args.groups),
-        "lineage_exclusion": _sha256_file(args.lineage),
-        "official_per_series": _sha256_file(args.official_per_series),
-        "s4_metrics": _sha256_file(args.metrics_dir / "s4_metrics.py"),
-        "s4_vit4ts": _sha256_file(args.harness_dir / "s4_vit4ts.py"),
-    }
+    parity_inputs = parity_input_sha256(
+        manifest=args.manifest,
+        s4_artifact_manifest=args.s4_artifact_manifest,
+        groups=args.groups,
+        lineage=args.lineage,
+        official_table=args.official_per_series,
+        harness_dir=args.harness_dir,
+        metrics_dir=args.metrics_dir,
+    )
     _check_parity(
         args.parity_json, records, args.token_cache, parity_inputs
     )
@@ -663,6 +668,7 @@ def main() -> int:
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--token-cache", type=Path, required=True)
     parser.add_argument("--s4-vit-dir", type=Path, required=True)
+    parser.add_argument("--s4-artifact-manifest", type=Path)
     parser.add_argument("--official-per-series", type=Path, required=True)
     parser.add_argument("--harness-dir", type=Path, required=True)
     parser.add_argument("--metrics-dir", type=Path, required=True)
@@ -688,6 +694,13 @@ def main() -> int:
         "metrics_dir",
     ):
         setattr(args, name, getattr(args, name).expanduser().resolve(strict=True))
+    if args.s4_artifact_manifest is None:
+        args.s4_artifact_manifest = default_s4_artifact_manifest_path(
+            args.s4_vit_dir
+        )
+    args.s4_artifact_manifest = args.s4_artifact_manifest.expanduser().resolve(
+        strict=True
+    )
     for name in (
         "token_cache", "score_cache", "scratch_dir", "output_dir",
     ):

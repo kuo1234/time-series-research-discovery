@@ -6,14 +6,17 @@
 
 ### Current implementation status (2026-12-10)
 
-The focused Sonnet read-only review returned **FIX_BEFORE_ENCODE**. Its E1/E2,
-M1, and M3 findings are fixed below, along with the S4 point-readout mismatch
-found by the requested CUDA comparison. The fresh implementation is ready for
-Sonnet re-review; it is **not yet authorized to encode or run endpoint parity**.
+The focused Sonnet review's initial **FIX_BEFORE_ENCODE** findings and final
+two-item differential review are recorded below. The final verdict in
+`S7_ENCODE_READINESS.md` is **READY_TO_ENCODE**, and the Owner authorized the
+S7-A2 pilot. The manifest-selected mixed-profile S4 cohort now passes the
+per-ID B0 metadata preflight. **No encode, endpoint parity, or pilot has
+started** because the current filesystem fails the conservative full-cohort
+token-cache disk reservation.
 
-Local checks: **41 tests, 36 passed and 5 CUDA/PyTorch tests skipped** because
+Local checks: **42 tests, 37 passed and 5 CUDA/PyTorch tests skipped** because
 local PyTorch is unavailable; `py_compile`, JSON/shell syntax checks, and
-`git diff --check` pass. On `kuo`, the complete 41-test suite passed with CUDA
+`git diff --check` pass. On `kuo`, the complete 42-test suite passed with CUDA
 and the S4 reference path enabled (execution record below).
 
 The Owner resolved the parity scope as **589 lineage-eligible IDs**. S7-A1
@@ -24,12 +27,11 @@ This interprets S7-A1 item 2 as superseding PREREG §6.1's original 600-ID
 parity clause. The encoder/checker use the 589-ID cohort and still require the
 S4_BENCH reference table to cover its complete 600-ID source table.
 
-No S7 token encoding or new endpoint parity has started. Next gates are a
-passing read-only review, the required `kuo` runtime/disk/slot preflight, and
-the fixed five-ID encode-plus-parity pilot in PREREG S7-A2. Only after the pilot
-passes may the remaining eligible IDs proceed. Candidate selection/evaluation
-remains outside this run and must not be executed. No commit or push is
-authorized.
+The latest `kuo` checks met the RAM/GPU-count thresholds and found no vLLM.
+The pilot may use any free canonical slot; slots 0/1 were occupied while
+2–5 were free at the last check. The blocking condition is disk headroom, not
+artifact provenance. Candidate selection/evaluation remains outside this run
+and must not be executed. No commit or push is authorized.
 
 ## Scope and implementation
 
@@ -63,8 +65,8 @@ The post-audit implementation now also includes:
   marker, and defers transient resource-gate failures without recording a
   parity failure.
 - A deterministic five-ID encode/parity pilot and fail-closed saved-fp16 token
-  diagnostic are preregistered. Neither has run; the updated implementation
-  still needs focused read-only review.
+  diagnostic are preregistered. Neither has run; their launch remains gated on
+  the disk headroom recorded below.
 - Endpoint parity now decodes tokens to a disk-backed memmap, checks code/input/
   parameter fingerprints and partial-grid hashes, uses the per-ID S4 scoring
   blocks, batches interpolation, and stops at the first parity failure.
@@ -153,6 +155,61 @@ validation are recorded below.
   untouched. No cohort encoding, endpoint parity, or pilot was started. The
   two corrections are ready for Sonnet's requested differential review; no
   commit or push was made.
+
+### S7-A2 mixed-profile preflight and disk gate (2026-12-10)
+
+- The pinned Stage 4 manifest
+  `S4_BENCH/out/dev_full_plus_rarity_v1/dev_core_v1/dev_core_manifest.json`
+  has SHA-256
+  `de903a2401803bdf563e8d38f574643cb755dff75157c301568f8d643111e62f`,
+  schema `stage4-dev-core-manifest-v1`, and 600 unique logical IDs. Its
+  authoritative artifact map is mixed by design: 512 `dev_core` and 88
+  inherited `all_plus_rarity` rows. The artifacts use three `code_sha256`
+  values (512 at `a775695c…`, 60 at `0a46280d…`, 28 at `a97c9f37…`); the
+  full-profile rows have no `code_dependencies_sha256` field.
+- The validator now resolves each selected ID through that exact manifest
+  path, validates its manifest profile and B0-relevant render/PCW x30/P-only
+  contract, and records the profile, artifact code SHA, manifest output SHA,
+  alias status/source, and scoring blocks per ID. It does not require cohort-
+  wide profile or code-SHA uniformity. The render image SHA is independently
+  checked against a fresh render during encode. The S4 PCW x30 contracts
+  checked for both profiles use P-only readout, IEEE FP32 scoring, P-scale
+  centering/ZCA with shrinkage 0.1, x=0.30, and the same 240/60 window/stride
+  and reference rule; each profile's overlap-exclusion representation is
+  checked explicitly.
+- S4 evidence: `S4_BENCH_REPORT.md` records two full-profile-to-`dev_core`
+  series comparisons with 12/12 score-array comparisons equal, maximum
+  absolute difference 0.0, and identical reference IDs. The separate
+  `chunk_parity_verification.csv` has five `chunk_parity_verified=True` rows,
+  each comparing 56 AP arrays with 0 differing keys; it is treated as
+  chunking evidence, not as a cohort-wide mixed-profile equivalence test.
+- The new read-only `kuo` preflight validated the pinned manifest and B0
+  metadata for all 589 eligible IDs / 11 excluded IDs, including the five
+  fixed pilot IDs, without reading score arrays or labels and without writing
+  token cache or ledger rows. Pilot profiles are four `dev_core` plus one
+  `all_plus_rarity` (`UCR2021::004…`); the TSBADU `331…` row is an S4 manifest
+  alias. All five pilot artifact output hashes matched the manifest.
+- The local suite passed **42/42** (5 CUDA-dependent tests skipped because
+  local PyTorch is absent). On `kuo`, the complete CUDA-enabled suite passed:
+  **42 tests in 268.921s — OK**, using canonical `gpu_slot2.lock`; the lock
+  was released. Log:
+  `/home/p76141495/core2612/S7_P1_READINESS_20261210.t5r60v/kuo_full_test_manifest_slot_agnostic.log`.
+  At that run's gate: 104 GiB available RAM, two other GPU processes, vLLM
+  absent, fraction 0.08. No S7 encode/parity ran.
+- **Disk gate blocks the pilot before any GPU work.** The conservative
+  uncompressed cache upper bound for all 589 IDs is
+  `491,694,517,005` bytes (`457.93 GiB`), plus the 1 GiB safety margin. The
+  cache filesystem had `486,578,663,424` bytes available at preflight
+  (`453.16 GiB`), a shortfall of about 5.76 GiB against that gate. A later
+  read-only check found `486,538,350,592` bytes (`453.12 GiB`), still short by
+  5.80 GiB. Pilot-only mode currently reserves the full cohort cache, so it
+  cannot pass this gate either. The five pilot entries alone are estimated at
+  12.32 GiB, but do not establish space for the required subsequent full run.
+- No execution root was created; no encode/parity CLI, token cache write,
+  fp16 comparison, pilot summary, or new S7 ledger row was produced. No
+  candidate selection/evaluation was run. Resume only after adequate
+  owner-authorized storage is available; then recheck disk/RAM/GPU/vLLM/slot
+  gates and rerun the manifest preflight before the authorized pilot.
 
 On `kuo`, the earlier 22-test implementation passed `py_compile` and all
 **22/22** synthetic tests, including CUDA checks. That result predates the

@@ -86,14 +86,27 @@ def sha256_file(path: Path) -> str:
 
 
 def official_image_hash(
-    vit_dir: Path, sid: str,
+    vit_dir: Path,
+    sid: str,
+    *,
+    manifest_row: dict,
+    artifact_manifest_sha256: str,
+    verify_output_sha256: bool = False,
 ) -> tuple[str, str, str, str, str, dict]:
-    path = s7.saved_token12_path(vit_dir, sid)
-    if not path.is_file():
-        raise FileNotFoundError(f"{sid}: S4_BENCH artifact not found: {path}")
+    path = s7_encoder.s4_artifact_path(vit_dir, manifest_row)
+    if verify_output_sha256:
+        actual_sha256 = sha256_file(path)
+        if actual_sha256 != str(manifest_row["output_sha256"]).lower():
+            raise ValueError(
+                f"{sid}: S4_BENCH artifact SHA-256 differs from manifest"
+            )
     with np.load(path, allow_pickle=False) as archive:
         if "meta_json" not in archive.files:
             raise ValueError(f"{sid}: S4_BENCH artifact lacks meta_json")
+        if "score_AP_x30_ovl_PCW_PONLY" not in archive.files:
+            raise ValueError(
+                f"{sid}: manifest artifact lacks the B0 PCW x30 P-only score"
+            )
         meta = json.loads(str(archive["meta_json"].item()))
     if meta.get("id") != sid:
         raise ValueError(f"{sid}: S4_BENCH meta ID mismatch")
@@ -103,6 +116,13 @@ def official_image_hash(
     weights_sha = meta.get("weights_sha256")
     if not all((image_sha, code_sha, upstream_commit, weights_sha)):
         raise ValueError(f"{sid}: S4_BENCH artifact lacks encoder provenance")
+    if str(meta.get("arm_profile")) != str(manifest_row["arm_profile"]):
+        raise ValueError(f"{sid}: manifest/artifact profile mismatch")
+    meta["_s7_artifact_manifest_sha256"] = artifact_manifest_sha256
+    meta["_s7_artifact_sha256"] = str(manifest_row["output_sha256"]).lower()
+    meta["_s7_manifest_status"] = str(manifest_row["status"])
+    meta["_s7_manifest_profile"] = str(manifest_row["arm_profile"])
+    meta["_s7_source_id"] = manifest_row.get("source_id")
     return (
         str(image_sha).lower(),
         str(path),
@@ -197,6 +217,7 @@ def write_failure_marker(
 def _check_locked(
     *,
     manifest: Path,
+    s4_artifact_manifest: Path,
     groups: Path,
     lineage: Path,
     data_dir: Path,
@@ -256,6 +277,7 @@ def _check_locked(
         raise ValueError("S4_BENCH PCW_x30 table misses eligible parity IDs")
     input_sha256 = s7_encoder.parity_input_sha256(
         manifest=manifest,
+        s4_artifact_manifest=s4_artifact_manifest,
         groups=groups,
         lineage=lineage,
         official_table=official_table,
@@ -266,6 +288,11 @@ def _check_locked(
     provenance = set()
     current_token_meta = {}
     s4_artifact_meta_by_id = {}
+    s4_manifest = s7_encoder.load_s4_artifact_manifest(
+        s4_artifact_manifest
+    )
+    if expected_ids - set(s4_manifest["rows_by_id"]):
+        raise ValueError("pinned S4_BENCH manifest misses eligible parity IDs")
     runtime_package_versions = s7_encoder.package_versions()
     runtime_code_dependencies = {
         "s4_nuisance.py": input_sha256["s4_nuisance"],
@@ -280,22 +307,38 @@ def _check_locked(
     pilot_ids = set(
         s7_encoder.deterministic_pilot_ids(records, lengths_by_id)
     )
+    assigned_ids = {
+        str(row["id"])
+        for row in s7_encoder.records_for_slot(
+            records,
+            slot,
+            pilot_ids=pilot_ids if pilot_only else None,
+        )
+    }
     token_validation_ids = pilot_ids if pilot_only else expected_ids
-    s4_provenance = set()
     record_by_id = {str(row["id"]): row for row in records}
     for sid in sorted(expected_ids):
+        artifact_manifest_row = s4_manifest["rows_by_id"].get(sid)
+        if artifact_manifest_row is None:
+            raise ValueError(f"{sid}: missing from pinned S4_BENCH manifest")
         (
             image_sha, _artifact, code_sha, commit, weight_sha, s4_meta,
-        ) = official_image_hash(s4_vit_dir, sid)
+        ) = official_image_hash(
+            s4_vit_dir,
+            sid,
+            manifest_row=artifact_manifest_row,
+            artifact_manifest_sha256=s4_manifest["sha256"],
+            verify_output_sha256=sid in assigned_ids,
+        )
         scoring_blocks = s7_encoder.validate_s4_artifact_metadata(
             {"id": sid, "series_length": lengths_by_id[sid]},
             s4_meta,
             image_sha=image_sha,
+            artifact_profile=str(artifact_manifest_row["arm_profile"]),
             expected_package_versions=runtime_package_versions,
             expected_code_dependencies=runtime_code_dependencies,
         )
         render = s4_meta["render_settings"]
-        s4_provenance.add((code_sha, commit, weight_sha))
         s4_artifact_meta_by_id[sid] = s4_meta
         if sid not in token_validation_ids:
             continue
@@ -312,7 +355,17 @@ def _check_locked(
             or meta.get("s4_bench_image_sha256") != image_sha
             or meta.get("s4_bench_code_sha256") != code_sha
             or meta.get("s4_bench_code_dependencies_sha256")
-            != runtime_code_dependencies
+            != s4_meta.get("code_dependencies_sha256")
+            or meta.get("s4_artifact_manifest_sha256")
+            != s4_manifest["sha256"]
+            or meta.get("s4_artifact_sha256")
+            != s4_meta["_s7_artifact_sha256"]
+            or meta.get("s4_arm_profile")
+            != artifact_manifest_row["arm_profile"]
+            or meta.get("s4_manifest_status")
+            != artifact_manifest_row["status"]
+            or meta.get("s4_source_id")
+            != artifact_manifest_row.get("source_id")
             or meta.get("s4_vit4ts_sha256") != current_s4_code_sha
             or meta.get("s4_bench_upstream_commit") != commit
             or meta.get("s4_bench_weights_sha256") != weight_sha
@@ -353,7 +406,6 @@ def _check_locked(
                     f"{sid}: saved S4_BENCH token12 equivalence diagnostic failed"
                 )
         provenance.add((
-            code_sha,
             commit,
             weight_sha,
             encoder_sha,
@@ -376,10 +428,8 @@ def _check_locked(
             },
             tolerance=tolerance,
         )
-    if len(s4_provenance) != 1:
-        raise ValueError("S4_BENCH scoring/encoder provenance differs by ID")
     if len(provenance) != 1:
-        raise ValueError("S4_BENCH encoder provenance is not uniform across cohort")
+        raise ValueError("S7 token encoder provenance is not uniform across cohort")
     metric_by_id = {
         sid: metric_manifest.loc[sid].to_dict()
         for sid in metric_manifest.index.astype(str)
@@ -417,15 +467,11 @@ def _check_locked(
             if valid_progress_row(item, sid, meta, input_sha256, tolerance):
                 progress_by_id[sid] = item
 
-    if pilot_only:
-        assigned_records = (
-            [row for row in records if str(row["id"]) in pilot_ids]
-            if slot == 0 else []
-        )
-    else:
-        assigned_records = [
-            row for index, row in enumerate(records) if index % 6 == slot
-        ]
+    assigned_records = s7_encoder.records_for_slot(
+        records,
+        slot,
+        pilot_ids=pilot_ids if pilot_only else None,
+    )
     run_started_utc = utc_now()
     try:
         s7_cache_dir.mkdir(parents=True, exist_ok=True)
@@ -567,7 +613,12 @@ def _check_locked(
             (
                 expected_image_sha, s4_artifact, _code_sha, _commit,
                 _weight_sha, artifact_meta,
-            ) = official_image_hash(s4_vit_dir, sid)
+            ) = official_image_hash(
+                s4_vit_dir,
+                sid,
+                manifest_row=s4_manifest["rows_by_id"][sid],
+                artifact_manifest_sha256=s4_manifest["sha256"],
+            )
             if token_meta.get("image_sha256") != expected_image_sha:
                 raise RuntimeError(
                     f"{sid}: Stage 7 token image SHA-256 differs from S4_BENCH meta"
@@ -867,6 +918,17 @@ def _check_locked(
                 "input_sha256": input_sha256,
                 "s4_bench_image_sha256": expected_image_sha,
                 "s4_bench_artifact": s4_artifact,
+                "s4_artifact_manifest_sha256":
+                    s4_manifest["sha256"],
+                "s4_artifact_sha256":
+                    artifact_meta["_s7_artifact_sha256"],
+                "s4_arm_profile":
+                    artifact_meta["_s7_manifest_profile"],
+                "s4_bench_code_sha256": artifact_meta["code_sha256"],
+                "s4_manifest_status":
+                    s4_manifest["rows_by_id"][sid]["status"],
+                "s4_source_id":
+                    s4_manifest["rows_by_id"][sid].get("source_id"),
                 "score_wall_seconds": elapsed_score,
                 "disk_gate": series_disk_gate,
                 "ram_available_bytes_at_start": available_bytes,
@@ -1058,6 +1120,8 @@ def _check_locked(
         "initial_disk_gate": initial_disk_gate,
         "slot_pause_reason": slot_pause_reason,
         "input_sha256": input_sha256,
+        "s4_artifact_manifest_sha256": s4_manifest["sha256"],
+        "s4_artifact_profile_counts": s4_manifest["profile_counts"],
         "per_series_B0_only": rows,
     }
 
@@ -1065,6 +1129,7 @@ def _check_locked(
 def check(
     *,
     manifest: Path,
+    s4_artifact_manifest: Path | None = None,
     groups: Path,
     lineage: Path,
     data_dir: Path,
@@ -1084,8 +1149,6 @@ def check(
     pilot_parity_summary: Path | None = None,
 ) -> dict:
     """Hold the canonical slot for all preflight, scoring, and finalization."""
-    if pilot_only and slot != 0:
-        raise ValueError("--pilot-only is assigned exclusively to slot 0")
     try:
         s7_encoder.assert_kuo_host()
     except RuntimeError as exc:
@@ -1097,6 +1160,13 @@ def check(
     central_ledger = s7_encoder.validate_central_ledger(central_ledger)
     if not pilot_only and pilot_parity_summary is None:
         raise ValueError("full parity mode requires --pilot-parity-summary")
+    if s4_artifact_manifest is None:
+        s4_artifact_manifest = s7_encoder.default_s4_artifact_manifest_path(
+            s4_vit_dir
+        )
+    s4_artifact_manifest = Path(s4_artifact_manifest).expanduser().resolve(
+        strict=True
+    )
     run_id = f"{int(time.time())}-slot{slot}-{os.getpid()}"
     lock_dir = acquire_shared_gpu_slot(
         central_ledger,
@@ -1124,6 +1194,7 @@ def check(
         append_jsonl(central_ledger, start_row)
         return _check_locked(
             manifest=manifest,
+            s4_artifact_manifest=s4_artifact_manifest,
             groups=groups,
             lineage=lineage,
             data_dir=data_dir,
@@ -1174,6 +1245,7 @@ def main() -> int:
     parser.add_argument("--lineage", type=Path, required=True)
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--s4-vit-dir", type=Path, required=True)
+    parser.add_argument("--s4-artifact-manifest", type=Path)
     parser.add_argument("--s7-cache-dir", type=Path, required=True)
     parser.add_argument("--official-table", type=Path, required=True)
     parser.add_argument("--harness-dir", type=Path, required=True)
@@ -1212,6 +1284,13 @@ def main() -> int:
         "official_table", "harness_dir", "metrics_dir",
     ):
         setattr(args, name, getattr(args, name).expanduser().resolve(strict=True))
+    if args.s4_artifact_manifest is None:
+        args.s4_artifact_manifest = (
+            s7_encoder.default_s4_artifact_manifest_path(args.s4_vit_dir)
+        )
+    args.s4_artifact_manifest = args.s4_artifact_manifest.expanduser().resolve(
+        strict=True
+    )
     for name in (
         "s7_cache_dir", "scratch_dir", "out_json", "out_csv",
         "progress_jsonl", "ledger",
@@ -1228,6 +1307,7 @@ def main() -> int:
             lineage=args.lineage,
             data_dir=args.data_dir,
             s4_vit_dir=args.s4_vit_dir,
+            s4_artifact_manifest=args.s4_artifact_manifest,
             s7_cache_dir=args.s7_cache_dir,
             official_table=args.official_table,
             harness_dir=args.harness_dir,
@@ -1255,6 +1335,7 @@ def main() -> int:
             "slot": args.slot,
             "input_sha256": s7_encoder.parity_input_sha256(
                 manifest=args.manifest,
+                s4_artifact_manifest=args.s4_artifact_manifest,
                 groups=args.groups,
                 lineage=args.lineage,
                 official_table=args.official_table,

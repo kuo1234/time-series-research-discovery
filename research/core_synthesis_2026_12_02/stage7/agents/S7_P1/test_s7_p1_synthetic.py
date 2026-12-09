@@ -203,13 +203,16 @@ class S7SyntheticTests(unittest.TestCase):
                 s7_encoder.verified_existing(cache, sid, expected=stale)
             )
 
-    def test_encoder_provenance_gate_requires_uniform_s4_artifacts(self):
+    def test_encoder_provenance_gate_uses_manifest_and_allows_mixed_profiles(self):
         with tempfile.TemporaryDirectory() as work:
             vit_dir = Path(work)
             samples = self.s4_dev_core_meta_shapes()
             rows = []
             versions = s7_encoder.package_versions()
             dependencies = samples[0]["code_dependencies_sha256"]
+            profile_counts = {"dev_core": 1, "all_plus_rarity": 1}
+            manifest_rows = []
+            artifact_paths = {}
             for index, sample in enumerate(samples):
                 sid = f"artifact-{index}"
                 series_length = 300 if index == 0 else 240 + 60 * 1500
@@ -219,11 +222,56 @@ class S7SyntheticTests(unittest.TestCase):
                     "series_length": series_length,
                 }
                 rows.append(row)
-                path = s7_encoder.artifact_meta_path(vit_dir, row["id"])
-                path.parent.mkdir(parents=True)
+                profile = "dev_core" if index == 0 else "all_plus_rarity"
+                path = vit_dir / "manifest-selected" / f"{sid}.npz"
+                path.parent.mkdir(parents=True, exist_ok=True)
                 meta = copy.deepcopy(sample)
                 meta["id"] = sid
+                meta["arm_profile"] = profile
                 meta["package_versions"] = versions
+                meta["code_sha256"] = ("b" if index == 0 else "f") * 64
+                meta["code_dependencies_sha256"] = (
+                    dependencies if profile == "dev_core" else None
+                )
+                meta["scoring_matmul"] = "ieee_fp32"
+                meta["score_readouts"] = {
+                    "AP_x30_ovl_PCW": (
+                        ["PONLY"]
+                        if profile == "dev_core"
+                        else ["LMP", "PONLY"]
+                    )
+                }
+                meta["geometry_arms"] = {
+                    "AP_x30_ovl_PCW": (
+                        {
+                            "geometry": (
+                                "per-position centered P tokens followed by "
+                                "global P-scale ZCA (shrinkage lambda=0.1)"
+                            ),
+                            "statistic": (
+                                "mean of the smallest ceil(0.30*m_q) "
+                                "allowed reference distances"
+                            ),
+                        }
+                        if profile == "dev_core"
+                        else {
+                            "X": 0.3,
+                            "geometry": (
+                                "mean of the smallest ceil(X*m_q) finite "
+                                "per-window patch distances after "
+                                "temporal-overlap exclusion"
+                            ),
+                            "token_geometry": (
+                                "per-position centering then per-scale "
+                                "global ZCA (lambda=0.1)"
+                            ),
+                            "m_q": (
+                                "number of allowed reference windows for this "
+                                "query; clamped to at least 1"
+                            ),
+                        }
+                    )
+                }
                 render = meta["render_settings"]
                 n_views = max(0, (series_length - 240) // 60 + 1)
                 refs = (
@@ -237,19 +285,77 @@ class S7SyntheticTests(unittest.TestCase):
                     "n_views": n_views,
                     "view_starts": list(range(0, series_length - 240 + 1, 60)),
                     "reference_ids": refs.tolist(),
+                    "window": 240,
+                    "stride": 60,
+                    "marker": "*",
+                    "dpi": 100,
+                    "color": "black",
+                    "linewidth": 1,
+                    "canvas": [240, 240],
+                    "normalization": (
+                        "upstream preprocess_time_series: full-series "
+                        "scipy detrend + minmax"
+                    ),
+                    "ylim": [0, 1],
+                    "tail": (
+                        "upstream align_anomaly_vector linear interpolation "
+                        "+ slope extrapolation"
+                    ),
+                    "overlap_exclusion": (
+                        None
+                        if profile == "dev_core"
+                        else "abs(start_i-start_j) >= 240"
+                    ),
                 })
-                np.savez(path, meta_json=np.asarray(json.dumps(meta)))
+                np.savez(
+                    path,
+                    meta_json=np.asarray(json.dumps(meta)),
+                    score_AP_x30_ovl_PCW_PONLY=np.zeros(series_length),
+                )
+                artifact_paths[sid] = path
+                manifest_rows.append({
+                    "id": sid,
+                    "arm_profile": profile,
+                    "path": str(path),
+                    "output_sha256": __import__("hashlib").sha256(
+                        path.read_bytes()
+                    ).hexdigest(),
+                    "status": "ok",
+                    "source_id": None,
+                })
+            artifact_manifest = vit_dir / "dev_core_manifest.json"
+            artifact_manifest.write_text(json.dumps({
+                "schema": s7_encoder.S4_ARTIFACT_MANIFEST_SCHEMA,
+                "status": "complete",
+                "scope": "all",
+                "logical_series_count": len(manifest_rows),
+                "gpu_profile_counts": profile_counts,
+                "series": manifest_rows,
+            }))
+            artifact_manifest_sha = s7_encoder.file_sha256(artifact_manifest)
             result = s7_encoder.validate_s4_artifact_cohort(
                 rows,
                 vit_dir,
+                artifact_manifest_path=artifact_manifest,
                 expected_commit="0be0fc5",
                 expected_weight_sha256=samples[0]["weights_sha256"],
                 expected_package_versions=versions,
                 expected_code_dependencies=dependencies,
+                verify_artifact_ids={row["id"] for row in rows},
+                expected_manifest_sha256=artifact_manifest_sha,
+                expected_manifest_series_count=2,
             )
             self.assertEqual(result["n_verified_image_hashes"], 2)
-            self.assertEqual(
-                result["s4_vit4ts_sha256"], samples[0]["code_sha256"]
+            self.assertEqual(result["artifact_manifest_sha256"], artifact_manifest_sha)
+            self.assertEqual(result["artifact_profile_counts"], profile_counts)
+            self.assertNotEqual(
+                result["provenance_by_id"]["artifact-0"]["code_sha256"],
+                result["provenance_by_id"]["artifact-1"]["code_sha256"],
+            )
+            self.assertIsNone(
+                result["provenance_by_id"]["artifact-1"][
+                    "code_dependencies_sha256"
+                ]
             )
             self.assertEqual(
                 result["scoring_blocks_by_id"]["artifact-0"]["reference_batch"],
@@ -259,21 +365,32 @@ class S7SyntheticTests(unittest.TestCase):
                 result["scoring_blocks_by_id"]["artifact-1"]["query_batch"],
                 48,
             )
-            bad_meta_path = s7_encoder.artifact_meta_path(vit_dir, "artifact-0")
+            bad_meta_path = artifact_paths["artifact-0"]
             with np.load(bad_meta_path, allow_pickle=False) as archive:
                 bad_meta = json.loads(str(archive["meta_json"].item()))
-            bad_meta["render_settings"]["memory_policy"] = (
-                bad_meta["gpu_runtime_policy"]
+                bad_score = np.asarray(
+                    archive["score_AP_x30_ovl_PCW_PONLY"]
+                )
+            bad_meta["geometry_arms"]["AP_x30_ovl_PCW"]["statistic"] = (
+                "mean of all reference distances"
             )
-            np.savez(bad_meta_path, meta_json=np.asarray(json.dumps(bad_meta)))
-            with self.assertRaisesRegex(RuntimeError, "metadata mismatch"):
+            np.savez(
+                bad_meta_path,
+                meta_json=np.asarray(json.dumps(bad_meta)),
+                score_AP_x30_ovl_PCW_PONLY=bad_score,
+            )
+            with self.assertRaisesRegex(RuntimeError, "geometry mismatch"):
                 s7_encoder.validate_s4_artifact_cohort(
                     rows[:1],
                     vit_dir,
+                    artifact_manifest_path=artifact_manifest,
                     expected_commit="0be0fc5",
                     expected_weight_sha256=samples[0]["weights_sha256"],
                     expected_package_versions=versions,
                     expected_code_dependencies=dependencies,
+                    verify_artifact_ids=set(),
+                    expected_manifest_sha256=artifact_manifest_sha,
+                    expected_manifest_series_count=2,
                 )
 
     def test_saved_s4_fp16_token_diagnostic_is_fail_closed(self):
@@ -587,6 +704,24 @@ class S7SyntheticTests(unittest.TestCase):
                 RuntimeError, "spark-3994"
             ):
                 s7_encoder.assert_kuo_host(hostname)
+
+    def test_pilot_assignment_uses_any_canonical_slot(self):
+        records = [{"id": f"id-{index}"} for index in range(18)]
+        pilot_ids = {"id-1", "id-4", "id-9", "id-12", "id-17"}
+        expected = [row["id"] for row in records if row["id"] in pilot_ids]
+        for slot in range(6):
+            self.assertEqual(
+                [row["id"] for row in s7_encoder.records_for_slot(
+                    records, slot, pilot_ids=pilot_ids
+                )],
+                expected,
+            )
+        shards = [
+            {row["id"] for row in s7_encoder.records_for_slot(records, slot)}
+            for slot in range(6)
+        ]
+        self.assertEqual(set.union(*shards), {row["id"] for row in records})
+        self.assertEqual(sum(map(len, shards)), len(records))
 
     def test_saved_s4_token_loader_accepts_4d_and_3d_layouts(self):
         for layout in ("grid4d", "flat3d"):

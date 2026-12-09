@@ -128,6 +128,19 @@ R1a 的排除帶 ∈ {2W, 4W}；R1b 的區塊寬度 ∈ {480, 960, 1920}；R2 �
 4. **既存 fp16 token 診斷**：S4_BENCH 依其保存規則（UCR 且 T ≤ 30,000）存有 `token12` 的 IDs；對其中屬於 589-ID eligible cohort 的每個 ID，重新 encode 的 float32 P token cast 成 fp16 後必須與既存 token **逐元素完全相等**。lineage-excluded IDs 不 encode、不做此 Stage 7 診斷。eligible ID 缺少 token12 或任何元素不同即停止並回報；不以影像雜湊一致取代此診斷。
 5. **受限執行**：沿用 `STAGE7_BRIEF.md` 的 `kuo` 規則：fraction `0.08`、`free -g` available 至少 20 GiB、最多六個 GPU 程序、每個 canonical shared slot 最長一小時；vLLM 存在時不啟動。每個 forward batch 都要記錄 `n_forward`、GPU 秒、device、code SHA 與輸入 SHA。
 
+## 修正案 S7-A3：串流計算取代 token cache（2026-12-10；主模型撰寫；尚無任何 Stage 7 數字）
+- **原因**：全池 float32 token cache 約需 459 GiB，kuo 可用 453 GiB（資源守衛正確擋下）。token cache 只是實作手段，不是科學要求。
+- **新做法**（取代 S7-A1 第 1 點「存到 Stage 7 自己的 cache」）：
+  - 每條序列用 S4_BENCH 的 encoder encode **一次**；token 仍在記憶體時，一次計算**全部預登記的臂**：B0、R1a、R1b-x30、R1b-k3、R2、T7（含 R 與 T7 的組合，T7 依規則在池化後重新估計 PCW），以及 §7 的敏感度設定。
+  - 只保存逐序列的**點分數**（float32，與 S4 存檔一致）、grid 雜湊、token 雜湊與影像雜湊；然後丟棄 token。
+  - H1、H2 與融合在分數層計算，不需要 token。
+- **不變的部分**：
+  - S7-A2 的 5 條序列 pilot 與 fail-stop 規則不變；
+  - fp16 token 診斷在記憶體中進行；
+  - manifest 為準的參考集合不變。
+- **限制**：在 Stage 7 第一階段的評估授權（外部審查 R10 之後）之前，**只能計算 B0 的官方指標（parity 用）**；其他臂只存點分數，不計算、不讀取任何指標。
+- **代價**：若之後需要新的、依賴 token 的元件，就必須重新 encode。
+
 ## 8. 計算
 - **本節舊 token-cache 前提已由 S7-A1 取代**：589 個 eligible IDs 均須重新 encode 成 Stage 7 自有 float32 cache；不可混用 S4_BENCH fp16 或 S4_MAIN token。
 - 每個臂約一次全池 kNN；MP 與 HYDRA 在 CPU 上執行。
