@@ -99,11 +99,21 @@ def read_header_schema(record_id: str) -> dict[str, object]:
         b"edb-signal0-schema\x00" + " ".join(schema_tokens).encode("utf-8"),
         hashlib.sha256,
     ).hexdigest()
+    description_start = 8 if len(fields) > 8 and fields[7].isdigit() else 7
+    lead_class = " ".join(fields[description_start:]).strip().casefold()
+    if not lead_class:
+        lead_class = "__NO_SIGNAL0_DESCRIPTION__"
+    lead_class_hmac = hmac.new(
+        key,
+        b"edb-lead-class\x00" + lead_class.encode("utf-8"),
+        hashlib.sha256,
+    ).hexdigest()
     return {
         "record_id": record_id,
         "fs_hz": fs,
         "sig_len": sig_len,
         "signal0_schema_hmac": signal0_schema_hmac,
+        "lead_class_hmac": lead_class_hmac,
     }
 
 
