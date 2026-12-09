@@ -94,6 +94,28 @@
 ## 7. 敏感度（只報告，不參與選擇）
 R1a 的排除帶 ∈ {2W, 4W}；R1b 的區塊寬度 ∈ {480, 960, 1920}；R2 的 q ∈ {5%, 20%}；T7 的 k ∈ {1, 5}；H 的融合權重 ∈ {.3, .7}。
 
+## 修正案 S7-A1（2026-12-09；依 Sonnet 開跑前審查 `stage7/agents/S7_AUDIT/S7_PRE_RUN_AUDIT.md`；尚無任何 Stage 7 候選元件的數字）
+1. **token 來源（審查 S3；取代 §8 的「不需新 encode」）**：
+   - S4_BENCH 只存了 UCR 且 T ≤ 30,000 的 layer-12 token（fp16），Eva 350 全部沒有。
+   - 改為：**所有序列一律用 S4_BENCH 的 encoder 實作**（同模型、同渲染、同前處理）重新 encode 成 float32 token，存到 Stage 7 自己的 cache。不混用 S4_MAIN cache 或 S4_BENCH 的 fp16 token。
+   - 每個 ID 記錄 token 來源、影像雜湊與 token 雜湊。S4_BENCH meta 中有影像雜湊的 ID，必須逐一相符，不符就停止。
+   - 所有 encode 記入 ledger；預計約 27–30 個序列小時，分散到共享 GPU 名額執行。
+2. **B0 端到端 parity（審查 S2、M1；取代 §6 第 1 點）**：
+   - 用 Stage 7 自己的完整流程（token → 距離 → x30 → readout → 官方指標）重算 B0，與 S4_BENCH 逐序列的 PCW_x30 官方 VUS-PR 比較，容差 1e−6。
+   - 數值細節**完全比照 S4_BENCH**，包括 `ceil(0.3·n)` 的浮點精度與型別。所有使用 x30 的元件也套用同一個實作。
+   - 先前的 1.1e−16 只驗證了官方指標可重現，不算 B0 parity。
+3. **H1 的閘門（審查 M2）**：ACF(m) < .5 的序列，融合後的分數就等於當前組合的分數。准入門檻的量測與選擇判準，都在**全部**訓練折序列上計算（閘門關閉的序列差值為 0）；外折評估使用相同規則。
+4. **最終組合的 bootstrap（審查 M3）**：在全池選出最終組合時，選擇判準的 bootstrap seed 為 202712100702（折號 = 0）。
+5. **fail-closed（審查 M5）**：
+   - 任何序列在任何臂出現 NaN 或官方指標失敗，就在**所有臂**一起排除並計數；不允許靜默丟棄。
+   - 排除超過資料池的 2% 時停止，回報主模型。
+6. **實作修正**（不改規格）：
+   - S1：修正 CUDA 距離函式從查詢子集取參考的錯誤，並為 GPU 路徑加測試；
+   - M4：測試要覆蓋正式的 `score_patch_grid` 路徑；
+   - M6：補端到端 runner；
+   - 審查 §3 的輕度項。
+   - 全部完成後，再做一次 Sonnet 接線審查，判定 `READY_TO_RUN` 才執行。
+
 ## 8. 計算
 - 重用 S4_BENCH 的 token cache，不需新 encode。
 - 每個臂約一次全池 kNN；MP 與 HYDRA 在 CPU 上執行。
