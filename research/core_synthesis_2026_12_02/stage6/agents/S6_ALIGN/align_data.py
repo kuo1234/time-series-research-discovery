@@ -20,11 +20,11 @@ try:
     from .alignment import (  # noqa: E402
         AlignmentCache,
         AlignmentConfig,
-        build_pair_views,
+        build_pair_view,
     )
     from .align_contract import ALIGNMENT_ARMS, ARM_MATCH_MODE  # noqa: E402
 except ImportError:  # direct script/test invocation from this directory
-    from alignment import AlignmentCache, AlignmentConfig, build_pair_views  # noqa: E402
+    from alignment import AlignmentCache, AlignmentConfig, build_pair_view  # noqa: E402
     from align_contract import ALIGNMENT_ARMS, ARM_MATCH_MODE  # noqa: E402
 
 
@@ -122,29 +122,25 @@ class AlignmentBatchSource(W2RBatchSource):
             row_selection = slice_pair_selection(
                 self.selection_by_sequence[sequence], [index]
             )
-            views = build_pair_views(
+            view, _, diagnostics = build_pair_view(
                 batch["query_tokens"][batch_index : batch_index + 1],
                 self.reference_bank_by_sequence[sequence],
                 row_selection,
                 [int(feature.starts[index])],
                 self.raw_signal_by_sequence[sequence],
+                mode=self.match_mode,
                 reference_window_indices=(
                     self.reference_window_indices_by_sequence[sequence]
                 ),
                 config=self.alignment_config,
                 alignment_cache=self.alignment_caches[sequence],
             )
-            view = (
-                views.aligned
-                if self.match_mode == "aligned"
-                else views.misaligned
-            )
             pair_tokens[batch_index] = view.reference_tokens[0]
             pair_distances[batch_index] = view.distances[0]
             pair_masks[batch_index] = view.mask[0]
             self.alignment_totals.update(
                 {
-                    key: int(views.diagnostics[key])
+                    key: int(diagnostics[key])
                     for key in (
                         "valid_entries",
                         "fallback_entries",

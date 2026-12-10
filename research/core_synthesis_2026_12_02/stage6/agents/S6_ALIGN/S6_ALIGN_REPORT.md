@@ -71,7 +71,7 @@ should select the primary bandwidth, temperature, threshold, correlation lag
 range, and misalignment seed before writing the preregistration. Report both
 entry-weighted and unique-query/reference-pair fallback proportions.
 
-## Cost estimate (not measured)
+## Cost estimate
 
 All five arms have the same parameter count, batch shape, optimizer, 10 epochs,
 and optimizer steps as W2-R C. With pre-materialized pair tensors, the
@@ -90,11 +90,25 @@ The ratios use the W2-R pair encoder's approximately 123,584 MACs per pair and
 exclude raw-waveform correlation and CPU/mmap materialization. For planning,
 budget **up to 1.20× W2-R C wall time per arm** for `C-aligned`,
 `C-misaligned`, and `C-aligned-scalar`, including cache misses and data
-preparation. This is a conservative cap, not a profiled estimate; global and
-time-distance arms do not need the soft-match candidate loop. The aligned
-scalar control still computes the band and its distances, but adds no matching
-FLOPs inside the model. `align_cost.estimate_arm_cost()` exposes the arithmetic
-estimate.
+preparation. Global and time-distance arms do not need the soft-match candidate
+loop. The aligned scalar control still computes the band and its distances, but
+adds no matching FLOPs inside the model. `align_cost.estimate_arm_cost()`
+exposes the arithmetic estimate.
+
+### Lab2 CPU microbenchmark
+
+On 2026-12-11, a synthetic batch with W2-R's training microbatch size (B=32)
+and shapes `[32,225,896]`, `[32,225,8,896]`, and `[32,15,42]` was timed on
+lab2. The timed scope includes C reference gathering or aligned feature
+materialization, pair encoding, model forward, and scalar-loss backward. Three
+alternating timed batches per arm (after one warmup per arm) gave median times
+of **0.905 s for W2-R C** and **0.984 s for C-aligned**, a ratio of
+**1.087×**, within the 1.20× planning cap. All aligned pairs were active (0%
+fallback), using b=1, τ=0.05, and confidence threshold 0.05.
+
+This is a small CPU diagnostic using synthetic tokens and repeated synthetic
+waveforms, not a full training or real-data profile. It used one CPU thread and
+no GPU; it performed no optimizer update and computed no research metric.
 
 ## Verification
 
@@ -112,4 +126,12 @@ and W2-R parameter-count/forward-shape parity.
 On the current local Python 3.14.6 environment, the test run completed
 **6 passed, 1 skipped**. The skipped test is the Torch model/parameter parity
 test because this interpreter has no `torch` installation. `compileall` passed.
-No training or metric-producing experiment was executed.
+
+The complete suite was also run on lab2 with Python 3.12.16, torch 2.13.0+cu130,
+NumPy 1.26.4, and pytest 9.2.0: **7 passed, no skips**. The parameter test
+confirmed exactly **603,521 parameters** for both `C-aligned` and W2-R C.
+With identical weights and real-shape inputs, pair columns, attention, and
+logits passed numerical parity (`rtol=atol=1e-6`). Peak RSS was 777,240 KiB for
+pytest and 1,334,480 KiB for the microbenchmark. `CUDA_VISIBLE_DEVICES` was
+empty and the benchmark asserted CPU execution. No optimizer update or
+metric-producing experiment was executed.

@@ -301,12 +301,15 @@ def _soft_match_one_query(
     if mode not in ("global_argmax", "aligned", "misaligned"):
         raise ValueError("mode must be global_argmax, aligned, or misaligned")
     mask = selection.mask[0].copy()
-    refs_out = gather_selected_reference_tokens(
-        selection, reference_bank, mapping
+    refs_out = np.empty(
+        (1, PATCH_COUNT, K_REFERENCES, TOKEN_DIM), dtype=np.float32
     )
-    refs_out = np.asarray(refs_out, dtype=np.float32)
     distances = selection.distances.astype(np.float32, copy=True)
     if mode == "global_argmax":
+        refs_out = np.asarray(
+            gather_selected_reference_tokens(selection, reference_bank, mapping),
+            dtype=np.float32,
+        )
         return (
             refs_out,
             distances,
@@ -360,7 +363,18 @@ def _soft_match_one_query(
     fallback = mask & (confidence < config.confidence_threshold)
     active = mask & ~fallback
     # Fallback entries are exactly the original W2-R full-grid argmax.
-    # The selected token/distance were initialized from that frozen selection.
+    # Gather only fallbacks; the aligned path should not materialize a second
+    # copy of every selected W2-R token when confidence is high.
+    fallback_rows, fallback_ranks = np.nonzero(fallback)
+    if len(fallback_rows):
+        fallback_ref_ids = mapping[ref_ids[fallback_rows, fallback_ranks]]
+        fallback_patch_ids = selection.patch_indices[0][
+            fallback_rows, fallback_ranks
+        ]
+        refs_out[0, fallback_rows, fallback_ranks] = np.asarray(
+            reference_bank[fallback_ref_ids, fallback_patch_ids],
+            dtype=np.float32,
+        )
     rows, ranks = np.nonzero(active)
     if len(rows):
         lower_center = int(config.bandwidth)
@@ -392,33 +406,24 @@ def _soft_match_one_query(
         candidate_patch_ids = candidate_rows * GRID_SIDE + candidate_cols
         mapped_ref_ids = mapping[ref_ids[rows, ranks]]
         flat_reference = reference_bank.reshape(-1, TOKEN_DIM)
-        similarities = np.empty(
-            (len(rows), len(candidate_offsets)), dtype=np.float32
+        candidate_flat_rows = (
+            mapped_ref_ids[:, None] * PATCH_COUNT + candidate_patch_ids
         )
-        for candidate_index in range(len(candidate_offsets)):
-            flat_rows = (
-                mapped_ref_ids * PATCH_COUNT
-                + candidate_patch_ids[:, candidate_index]
-            )
-            candidates = np.asarray(flat_reference[flat_rows], dtype=np.float32)
-            similarities[:, candidate_index] = np.einsum(
-                "nd,nd->n", query[0, rows], candidates, optimize=True
-            )
+        candidates = np.asarray(
+            flat_reference[candidate_flat_rows], dtype=np.float32
+        )
+        similarities = np.einsum(
+            "nd,ncd->nc",
+            query[0, rows],
+            candidates,
+            optimize=True,
+        )
         logits = similarities / np.float32(config.temperature)
         logits -= logits.max(axis=1, keepdims=True)
         weights = np.exp(logits).astype(np.float32)
         weights /= np.maximum(weights.sum(axis=1, keepdims=True), 1e-30)
-        matched = np.zeros((len(rows), TOKEN_DIM), dtype=np.float32)
-        expected_similarity = np.zeros(len(rows), dtype=np.float32)
-        for candidate_index in range(len(candidate_offsets)):
-            flat_rows = (
-                mapped_ref_ids * PATCH_COUNT
-                + candidate_patch_ids[:, candidate_index]
-            )
-            candidates = np.asarray(flat_reference[flat_rows], dtype=np.float32)
-            weight = weights[:, candidate_index]
-            matched += candidates * weight[:, None]
-            expected_similarity += similarities[:, candidate_index] * weight
+        matched = np.einsum("nc,ncd->nd", weights, candidates, optimize=True)
+        expected_similarity = np.sum(similarities * weights, axis=1)
         refs_out[0, rows, ranks] = matched
         distances[0, rows, ranks] = np.clip(
             0.5 * (1.0 - expected_similarity), 0.0, 1.0
@@ -457,6 +462,135 @@ def _soft_match_one_query(
     )
 
 
+def build_pair_view(
+    query_tokens: np.ndarray,
+    reference_tokens: np.ndarray,
+    selection: PairSelection,
+    query_starts: Sequence[int],
+    raw_signal: np.ndarray,
+    *,
+    mode: str,
+    reference_window_indices: Sequence[int] | None = None,
+    config: AlignmentConfig = AlignmentConfig(),
+    alignment_cache: AlignmentCache | None = None,
+) -> tuple[PairFeatureView, tuple[tuple[AlignmentEstimate, ...], ...], dict]:
+    """Materialize only one arm's view, avoiding work for unused controls."""
+    mode_to_name = {
+        "global_argmax": "global_argmax",
+        "aligned": "estimated_alignment_band",
+        "misaligned": "same_width_misaligned_band",
+    }
+    if mode not in mode_to_name:
+        raise ValueError(f"unsupported pair matching mode: {mode}")
+    config.validate()
+    query, references, qstarts, signal, mapping = _validate_inputs(
+        query_tokens,
+        reference_tokens,
+        selection,
+        query_starts,
+        raw_signal,
+        reference_window_indices,
+    )
+    if mode == "global_argmax":
+        tokens = gather_selected_reference_tokens(selection, references, mapping)
+        view = PairFeatureView(
+            reference_tokens=np.asarray(tokens, dtype=np.float32),
+            distances=selection.distances.astype(np.float32, copy=True),
+            delta_t_points=selection.delta_t.astype(np.float32, copy=True),
+            mask=selection.mask.copy(),
+            fallback_mask=np.zeros_like(selection.mask),
+            match_mode=mode_to_name[mode],
+        )
+        totals = {
+            "valid_entries": int(selection.mask.sum()),
+            "fallback_entries": 0,
+            "unique_selected_pairs": 0,
+            "fallback_unique_pairs": 0,
+            "alignment_cache_hits": 0,
+            "alignment_cache_misses": 0,
+        }
+        estimates_rows: tuple[tuple[AlignmentEstimate, ...], ...] = tuple(
+            () for _ in range(selection.n_queries)
+        )
+    else:
+        tokens = np.zeros(
+            (selection.n_queries, PATCH_COUNT, K_REFERENCES, TOKEN_DIM),
+            dtype=np.float32,
+        )
+        distances = np.zeros_like(selection.distances, dtype=np.float32)
+        fallback_mask = np.zeros_like(selection.mask)
+        estimates_rows_list = []
+        totals = {
+            "valid_entries": 0,
+            "fallback_entries": 0,
+            "unique_selected_pairs": 0,
+            "fallback_unique_pairs": 0,
+            "alignment_cache_hits": 0,
+            "alignment_cache_misses": 0,
+        }
+        cache = alignment_cache or AlignmentCache()
+        # One query at a time bounds temporary memory for realistic batches.
+        for qi in range(selection.n_queries):
+            row = PairSelection(
+                selection.reference_indices[qi : qi + 1].copy(),
+                selection.reference_starts[qi : qi + 1].copy(),
+                selection.patch_indices[qi : qi + 1].copy(),
+                selection.distances[qi : qi + 1].copy(),
+                selection.delta_t[qi : qi + 1].copy(),
+                selection.mask[qi : qi + 1].copy(),
+            )
+            matched = _soft_match_one_query(
+                query[qi : qi + 1],
+                references,
+                mapping,
+                row,
+                int(qstarts[qi]),
+                raw_signal=signal,
+                mode=mode,
+                config=config,
+                alignment_cache=cache,
+            )
+            tokens[qi] = matched[0][0]
+            distances[qi] = matched[1][0]
+            fallback_mask[qi] = matched[4][0]
+            for key in totals:
+                totals[key] += int(matched[5][key])
+            estimates_rows_list.append(matched[3])
+        estimates_rows = tuple(estimates_rows_list)
+        view = PairFeatureView(
+            tokens,
+            distances,
+            selection.delta_t.astype(np.float32, copy=True),
+            selection.mask.copy(),
+            fallback_mask,
+            mode_to_name[mode],
+        )
+
+    if not np.array_equal(view.mask, selection.mask):
+        raise AssertionError("matching condition changed the frozen W2-R mask")
+    if not np.array_equal(
+        view.delta_t_points[view.mask], selection.delta_t[view.mask]
+    ):
+        raise AssertionError("matching condition changed selected reference times")
+    valid_entries = totals["valid_entries"]
+    diagnostics = {
+        **totals,
+        "fallback_fraction": (
+            totals["fallback_entries"] / valid_entries if valid_entries else 0.0
+        ),
+        "bandwidth": int(config.bandwidth),
+        "band_candidate_count": 2 * int(config.bandwidth) + 1,
+        "candidate_width_fixed": True,
+        "temperature": float(config.temperature),
+        "confidence_threshold": float(config.confidence_threshold),
+        "control_seed": int(config.control_seed),
+        "confidence_is_label_free": True,
+        "reference_count_and_mask_multiplier": 1.0,
+        "matching_mode": mode,
+    }
+    return view, estimates_rows, diagnostics
+
+
 def build_pair_views(
     query_tokens: np.ndarray,
     reference_tokens: np.ndarray,
@@ -475,124 +609,45 @@ def build_pair_views(
     validity mask.  ``reference_window_indices`` is the W2-R disk-store map
     from its sampled reference bank into the full token memmap.
     """
-    config.validate()
-    query, references, qstarts, signal, mapping = _validate_inputs(
+    cache = alignment_cache or AlignmentCache()
+    global_view, _, _ = build_pair_view(
         query_tokens,
         reference_tokens,
         selection,
         query_starts,
         raw_signal,
-        reference_window_indices,
+        mode="global_argmax",
+        reference_window_indices=reference_window_indices,
+        config=config,
+        alignment_cache=cache,
     )
-    global_tokens = gather_selected_reference_tokens(
-        selection, references, mapping
+    aligned_view, estimates, diagnostics = build_pair_view(
+        query_tokens,
+        reference_tokens,
+        selection,
+        query_starts,
+        raw_signal,
+        mode="aligned",
+        reference_window_indices=reference_window_indices,
+        config=config,
+        alignment_cache=cache,
     )
-    global_view = PairFeatureView(
-        reference_tokens=np.asarray(global_tokens, dtype=np.float32),
-        distances=selection.distances.astype(np.float32, copy=True),
-        delta_t_points=selection.delta_t.astype(np.float32, copy=True),
-        mask=selection.mask.copy(),
-        fallback_mask=np.zeros_like(selection.mask),
-        match_mode="global_argmax",
+    misaligned_view, _, _ = build_pair_view(
+        query_tokens,
+        reference_tokens,
+        selection,
+        query_starts,
+        raw_signal,
+        mode="misaligned",
+        reference_window_indices=reference_window_indices,
+        config=config,
+        alignment_cache=cache,
     )
-    aligned_tokens = np.zeros_like(global_view.reference_tokens)
-    aligned_distances = np.zeros_like(global_view.distances)
-    misaligned_tokens = np.zeros_like(global_view.reference_tokens)
-    misaligned_distances = np.zeros_like(global_view.distances)
-    fallback_mask = np.zeros_like(selection.mask)
-    estimates_rows = []
-    totals = {
-        "valid_entries": 0,
-        "fallback_entries": 0,
-        "unique_selected_pairs": 0,
-        "fallback_unique_pairs": 0,
-        "alignment_cache_hits": 0,
-        "alignment_cache_misses": 0,
-    }
-    cache = alignment_cache or AlignmentCache()
-    # Row-wise materialization bounds peak RAM to one query's candidate band.
-    for qi in range(selection.n_queries):
-        row = PairSelection(
-            selection.reference_indices[qi : qi + 1].copy(),
-            selection.reference_starts[qi : qi + 1].copy(),
-            selection.patch_indices[qi : qi + 1].copy(),
-            selection.distances[qi : qi + 1].copy(),
-            selection.delta_t[qi : qi + 1].copy(),
-            selection.mask[qi : qi + 1].copy(),
-        )
-        aligned = _soft_match_one_query(
-            query[qi : qi + 1],
-            references,
-            mapping,
-            row,
-            int(qstarts[qi]),
-            raw_signal=signal,
-            mode="aligned",
-            config=config,
-            alignment_cache=cache,
-        )
-        misaligned = _soft_match_one_query(
-            query[qi : qi + 1],
-            references,
-            mapping,
-            row,
-            int(qstarts[qi]),
-            raw_signal=signal,
-            mode="misaligned",
-            config=config,
-            alignment_cache=cache,
-        )
-        aligned_tokens[qi] = aligned[0][0]
-        aligned_distances[qi] = aligned[1][0]
-        misaligned_tokens[qi] = misaligned[0][0]
-        misaligned_distances[qi] = misaligned[1][0]
-        fallback_mask[qi] = aligned[4][0]
-        for key in totals:
-            totals[key] += int(aligned[5][key])
-        estimates_rows.append(aligned[3])
-
-    aligned_view = PairFeatureView(
-        aligned_tokens,
-        aligned_distances,
-        selection.delta_t.astype(np.float32, copy=True),
-        selection.mask.copy(),
-        fallback_mask,
-        "estimated_alignment_band",
-    )
-    misaligned_view = PairFeatureView(
-        misaligned_tokens,
-        misaligned_distances,
-        selection.delta_t.astype(np.float32, copy=True),
-        selection.mask.copy(),
-        fallback_mask.copy(),
-        "same_width_misaligned_band",
-    )
-    for view in (global_view, aligned_view, misaligned_view):
-        if not np.array_equal(view.mask, selection.mask):
-            raise AssertionError("matching condition changed the frozen W2-R mask")
-        if not np.array_equal(view.delta_t_points[view.mask], selection.delta_t[view.mask]):
-            raise AssertionError("matching condition changed selected reference times")
-    diagnostics = {
-        **totals,
-        "fallback_fraction": (
-            totals["fallback_entries"] / totals["valid_entries"]
-            if totals["valid_entries"]
-            else 0.0
-        ),
-        "bandwidth": int(config.bandwidth),
-        "band_candidate_count": 2 * int(config.bandwidth) + 1,
-        "candidate_width_fixed": True,
-        "temperature": float(config.temperature),
-        "confidence_threshold": float(config.confidence_threshold),
-        "control_seed": int(config.control_seed),
-        "confidence_is_label_free": True,
-        "reference_count_and_mask_multiplier": 1.0,
-    }
     return PairFeatureViews(
         global_view,
         aligned_view,
         misaligned_view,
-        tuple(estimates_rows),
+        estimates,
         diagnostics,
     )
 
@@ -604,6 +659,7 @@ __all__ = [
     "AlignmentEstimate",
     "PairFeatureView",
     "PairFeatureViews",
+    "build_pair_view",
     "build_pair_views",
     "estimate_alignment",
 ]

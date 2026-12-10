@@ -6,6 +6,7 @@ from .alignment import (
     AlignmentEstimate,
     PairFeatureView,
     PairFeatureViews,
+    build_pair_view,
     build_pair_views,
     estimate_alignment,
 )
@@ -17,6 +18,7 @@ __all__ = [
     "AlignmentEstimate",
     "PairFeatureView",
     "PairFeatureViews",
+    "build_pair_view",
     "build_pair_views",
     "estimate_alignment",
     "predict_alignment_windows",

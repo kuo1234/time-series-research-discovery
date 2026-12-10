@@ -16,6 +16,7 @@ for path in (HERE, W2R_DIR):
 
 from alignment import (  # noqa: E402
     AlignmentConfig,
+    build_pair_view,
     build_pair_views,
     estimate_alignment,
 )
@@ -121,6 +122,22 @@ def test_three_matching_views_preserve_real_w2r_mask_and_reference_counts():
     assert not np.array_equal(
         views.aligned.reference_tokens, views.misaligned.reference_tokens
     )
+    one_arm, estimates, diagnostics = build_pair_view(
+        q,
+        refs,
+        selection,
+        starts,
+        signal,
+        mode="aligned",
+        config=AlignmentConfig(
+            bandwidth=1,
+            temperature=0.05,
+            confidence_threshold=0.0,
+        ),
+    )
+    assert np.array_equal(one_arm.reference_tokens, views.aligned.reference_tokens)
+    assert len(estimates) == 1
+    assert diagnostics["matching_mode"] == "aligned"
 
 
 def test_soft_match_stays_in_the_query_patch_row():
@@ -236,20 +253,30 @@ def test_alignment_model_arms_keep_w2r_parameter_budget_and_same_dimensions():
     assert all(count_parameters(model) == expected for model in models)
     assert len({count_parameters(model) for model in models}) == 1
 
+    w2r_model = create_w2r_model("C").eval()
     model = create_alignment_model("C-aligned").eval()
+    model.load_state_dict(w2r_model.state_dict(), strict=True)
     query = torch.randn(1, 225, 896)
     references = torch.randn(1, 225, 8, 896)
     distances = torch.full((1, 225, 8), 0.2)
     delta_t = torch.full((1, 225, 8), -240.0)
     mask = torch.ones((1, 225, 8), dtype=torch.bool)
+    e_features = torch.randn(1, 15, 42)
     with torch.no_grad():
         pair_columns, attention = model.encode_pair(
             query, references, distances, delta_t, mask
         )
-        logits = model(query, torch.zeros(1, 15, 42), pair_columns)
+        w2r_pair_columns, w2r_attention = w2r_model.encode_pair(
+            query, references, distances, delta_t, mask
+        )
+        logits = model(query, e_features, pair_columns)
+        w2r_logits = w2r_model(query, e_features, w2r_pair_columns)
     assert pair_columns.shape == (1, 15, 128)
     assert attention.shape == (1, 225, 8)
     assert logits.shape == (1, 240)
+    torch.testing.assert_close(pair_columns, w2r_pair_columns, rtol=1e-6, atol=1e-6)
+    torch.testing.assert_close(attention, w2r_attention, rtol=1e-6, atol=1e-6)
+    torch.testing.assert_close(logits, w2r_logits, rtol=1e-6, atol=1e-6)
 
 
 def test_bandwidth_is_limited_to_preregisterable_candidates():

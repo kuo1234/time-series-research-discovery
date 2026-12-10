@@ -15,10 +15,10 @@ if str(W2R_DIR) not in sys.path:
 from w2r_selection import PairSelection  # noqa: E402
 
 try:
-    from .alignment import AlignmentCache, AlignmentConfig, build_pair_views
+    from .alignment import AlignmentCache, AlignmentConfig, build_pair_view
     from .align_contract import ALIGNMENT_ARMS
 except ImportError:  # direct script/test invocation from this directory
-    from alignment import AlignmentCache, AlignmentConfig, build_pair_views
+    from alignment import AlignmentCache, AlignmentConfig, build_pair_view
     from align_contract import ALIGNMENT_ARMS
 
 
@@ -82,25 +82,21 @@ def predict_alignment_windows(
                 distances = row.distances
                 fallback_mask = np.zeros_like(row.mask)
             else:
-                views = build_pair_views(
+                view, _, diagnostics = build_pair_view(
                     query[qi : qi + 1],
                     reference_tokens,
                     row,
                     [int(starts[qi])],
                     raw_signal,
+                    mode=model.match_mode,
                     reference_window_indices=reference_window_indices,
                     config=config,
                     alignment_cache=cache,
                 )
-                view = (
-                    views.aligned
-                    if model.match_mode == "aligned"
-                    else views.misaligned
-                )
                 refs = view.reference_tokens
                 distances = view.distances
                 fallback_mask = view.fallback_mask
-                pair_records.append(views.diagnostics)
+                pair_records.append(diagnostics)
             q_tensor = torch.as_tensor(query[qi : qi + 1], device=target)
             e_tensor = torch.as_tensor(e_values[qi : qi + 1], device=target)
             ref_tensor = torch.as_tensor(
