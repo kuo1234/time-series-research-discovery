@@ -1,0 +1,609 @@
+"""Label-free, bounded time/phase alignment for the Stage 6 reference pilot.
+
+This module deliberately accepts only raw signal windows, frozen W2-R tokens,
+and W2-R's already-selected references.  It has no label/event/copy input.
+"""
+from __future__ import annotations
+
+from collections import OrderedDict
+from dataclasses import dataclass
+import sys
+from pathlib import Path
+from typing import Sequence
+
+import numpy as np
+
+W2R_DIR = Path(__file__).resolve().parents[1] / "S6_W2R"
+if str(W2R_DIR) not in sys.path:
+    sys.path.insert(0, str(W2R_DIR))
+
+from w2r_selection import (
+    K_REFERENCES,
+    PATCH_COUNT,
+    TOKEN_DIM,
+    WINDOW,
+    PairSelection,
+    gather_selected_reference_tokens,
+)
+
+GRID_SIDE = 15
+POINTS_PER_COLUMN = 16
+MAX_LAG_COLUMNS = 7
+ALLOWED_BANDWIDTHS = (0, 1, 2)
+
+
+@dataclass(frozen=True)
+class AlignmentConfig:
+    """Frozen-at-registration alignment settings (candidate values only here)."""
+
+    bandwidth: int = 1
+    temperature: float = 0.05
+    confidence_threshold: float = 0.05
+    max_lag_columns: int = MAX_LAG_COLUMNS
+    control_seed: int = 20261216
+
+    def validate(self) -> None:
+        if (
+            isinstance(self.bandwidth, bool)
+            or not isinstance(self.bandwidth, (int, np.integer))
+            or int(self.bandwidth) not in ALLOWED_BANDWIDTHS
+        ):
+            raise ValueError(
+                f"bandwidth must be one of {ALLOWED_BANDWIDTHS}, got {self.bandwidth}"
+            )
+        if not np.isfinite(self.temperature) or self.temperature <= 0:
+            raise ValueError("soft-match temperature must be positive and finite")
+        if (
+            not np.isfinite(self.confidence_threshold)
+            or self.confidence_threshold < 0
+            or self.confidence_threshold > 2
+        ):
+            raise ValueError("confidence threshold must be in [0,2]")
+        if (
+            isinstance(self.max_lag_columns, bool)
+            or not isinstance(self.max_lag_columns, (int, np.integer))
+            or not 1 <= int(self.max_lag_columns) <= MAX_LAG_COLUMNS
+        ):
+            raise ValueError(f"max_lag_columns must be in [1,{MAX_LAG_COLUMNS}]")
+
+
+@dataclass(frozen=True)
+class AlignmentEstimate:
+    """Estimated reference-column offset and label-free cross-correlation receipt."""
+
+    shift_columns: int
+    lag_points: int
+    peak_correlation: float
+    confidence: float
+
+
+class AlignmentCache:
+    """Small per-sequence LRU for deterministic raw-waveform alignment estimates."""
+
+    def __init__(self, max_entries: int = 100_000):
+        if int(max_entries) < 1:
+            raise ValueError("alignment cache capacity must be positive")
+        self.max_entries = int(max_entries)
+        self._values: OrderedDict[tuple[int, int], AlignmentEstimate] = OrderedDict()
+        self.hits = 0
+        self.misses = 0
+
+    def get(self, key: tuple[int, int]) -> AlignmentEstimate | None:
+        value = self._values.get(key)
+        if value is None:
+            self.misses += 1
+            return None
+        self._values.move_to_end(key)
+        self.hits += 1
+        return value
+
+    def put(self, key: tuple[int, int], value: AlignmentEstimate) -> None:
+        self._values[key] = value
+        self._values.move_to_end(key)
+        if len(self._values) > self.max_entries:
+            self._values.popitem(last=False)
+
+
+@dataclass(frozen=True)
+class PairFeatureView:
+    """Reference tokens/scalars for one matching rule, with the frozen W2-R mask."""
+
+    reference_tokens: np.ndarray  # [Q,225,8,896]
+    distances: np.ndarray  # [Q,225,8]
+    delta_t_points: np.ndarray  # [Q,225,8]
+    mask: np.ndarray  # [Q,225,8], copied without modification
+    fallback_mask: np.ndarray  # [Q,225,8], true only for valid fallback entries
+    match_mode: str
+
+    @property
+    def fallback_fraction(self) -> float:
+        valid = int(self.mask.sum())
+        return float(self.fallback_mask.sum() / valid) if valid else 0.0
+
+
+@dataclass(frozen=True)
+class PairFeatureViews:
+    """The global-argmax primary and the two same-selection matching controls."""
+
+    global_argmax: PairFeatureView
+    aligned: PairFeatureView
+    misaligned: PairFeatureView
+    estimates: tuple[tuple[AlignmentEstimate, ...], ...]
+    diagnostics: dict
+
+
+def _as_channels(values: np.ndarray, name: str) -> np.ndarray:
+    array = np.asarray(values, dtype=np.float32)
+    if array.ndim == 1:
+        array = array[:, None]
+    if (
+        array.ndim != 2
+        or array.shape[0] < WINDOW
+        or array.shape[1] < 1
+        or not np.isfinite(array).all()
+    ):
+        raise ValueError(f"{name} must be finite [time,channels] with >=240 points")
+    return array
+
+
+def estimate_alignment(
+    query_waveform: np.ndarray,
+    reference_waveform: np.ndarray,
+    *,
+    max_lag_columns: int = MAX_LAG_COLUMNS,
+) -> AlignmentEstimate:
+    """Estimate coarse lag by channel-wise normalized raw-waveform correlation.
+
+    The correlation at lag ``l`` compares ``query[t]`` with ``reference[t+l]``.
+    Thus a positive lag means the matching reference patch is to the right of
+    the query column.  Lags are sampled at 16 raw points (one ViT patch column).
+    Confidence is positive peak strength times the gap to the strongest
+    non-neighbouring peak (outside ±1 column), reducing sensitivity to broad
+    peaks and avoiding confident anti-correlation.
+    """
+    if isinstance(max_lag_columns, bool) or not 1 <= int(max_lag_columns) <= 7:
+        raise ValueError("max_lag_columns must be an integer in [1,7]")
+    query = _as_channels(query_waveform, "query_waveform")
+    reference = _as_channels(reference_waveform, "reference_waveform")
+    if query.shape != reference.shape or query.shape[0] != WINDOW:
+        raise ValueError("query and reference waveforms must both have shape [240,C]")
+
+    correlations: list[float] = []
+    lag_columns = np.arange(
+        -int(max_lag_columns), int(max_lag_columns) + 1, dtype=np.int32
+    )
+    for lag_column in lag_columns:
+        lag = int(lag_column) * POINTS_PER_COLUMN
+        if lag >= 0:
+            left, right = query[: WINDOW - lag], reference[lag:]
+        else:
+            left, right = query[-lag:], reference[: WINDOW + lag]
+        if len(left) < WINDOW // 2:
+            correlations.append(0.0)
+            continue
+        left_centered = left - left.mean(axis=0, keepdims=True)
+        right_centered = right - right.mean(axis=0, keepdims=True)
+        numerator = np.sum(left_centered * right_centered, axis=0, dtype=np.float64)
+        left_energy = np.sum(np.square(left_centered), axis=0, dtype=np.float64)
+        right_energy = np.sum(np.square(right_centered), axis=0, dtype=np.float64)
+        denominator = np.sqrt(left_energy * right_energy)
+        usable = denominator > 1e-12
+        channel_corr = np.zeros(query.shape[1], dtype=np.float64)
+        channel_corr[usable] = numerator[usable] / denominator[usable]
+        correlations.append(
+            float(np.mean(channel_corr[usable])) if usable.any() else 0.0
+        )
+
+    values = np.asarray(correlations, dtype=np.float64)
+    best_index = int(np.argmax(values))
+    peak = float(values[best_index])
+    separated = np.abs(lag_columns - lag_columns[best_index]) > 1
+    runner_up = float(np.max(values[separated])) if separated.any() else peak
+    confidence = max(0.0, peak) * max(0.0, peak - runner_up)
+    lag_column = int(lag_columns[best_index])
+    return AlignmentEstimate(
+        shift_columns=lag_column,
+        lag_points=lag_column * POINTS_PER_COLUMN,
+        peak_correlation=peak,
+        confidence=float(confidence),
+    )
+
+
+def _validate_inputs(
+    query_tokens: np.ndarray,
+    reference_tokens: np.ndarray,
+    selection: PairSelection,
+    query_starts: Sequence[int],
+    raw_signal: np.ndarray,
+    reference_window_indices: Sequence[int] | None,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    query = np.asarray(query_tokens, dtype=np.float32)
+    references = np.asanyarray(reference_tokens)
+    qstarts = np.asarray(query_starts, dtype=np.int64)
+    signal = _as_channels(raw_signal, "raw_signal")
+    selection.validate(allow_empty_patch=True, allow_empty_query=True)
+    if query.shape != (selection.n_queries, PATCH_COUNT, TOKEN_DIM):
+        raise ValueError("query_tokens must match [Q,225,896] selection rows")
+    if (
+        references.ndim != 3
+        or references.shape[1:] != (PATCH_COUNT, TOKEN_DIM)
+        or references.dtype not in (np.dtype("float16"), np.dtype("float32"))
+        or not len(references)
+    ):
+        raise ValueError("reference_tokens must be float16/float32 [R,225,896]")
+    if qstarts.shape != (selection.n_queries,) or np.any(qstarts < 0):
+        raise ValueError("query_starts must match selection rows and be nonnegative")
+    if not np.isfinite(query).all():
+        raise ValueError("query token bank contains nonfinite values")
+    if reference_window_indices is None:
+        mapping = np.arange(len(references), dtype=np.int64)
+    else:
+        mapping = np.asarray(reference_window_indices, dtype=np.int64)
+        if (
+            mapping.ndim != 1
+            or np.any(mapping < 0)
+            or np.any(mapping >= len(references))
+            or np.any(selection.reference_indices[selection.mask] >= len(mapping))
+        ):
+            raise ValueError("reference_window_indices is malformed or out of range")
+    if np.any(selection.reference_starts[selection.mask] + WINDOW > len(signal)):
+        raise ValueError("selected reference window extends beyond raw waveform")
+    if np.any(qstarts + WINDOW > len(signal)):
+        raise ValueError("query window extends beyond raw waveform")
+    return query, references, qstarts, signal, mapping
+
+
+def _control_center(
+    aligned_center: int,
+    query_start: int,
+    reference_start: int,
+    seed: int,
+    bandwidth: int,
+) -> int:
+    """Pick another legal band center with a stable signal-independent hash."""
+    lower = int(bandwidth)
+    upper = GRID_SIDE - 1 - int(bandwidth)
+    candidates = [
+        center
+        for center in range(lower, upper + 1)
+        if center != int(aligned_center)
+    ]
+    if not candidates:
+        return int(aligned_center)
+    value = (
+        (int(query_start) * 0x9E3779B1)
+        ^ (int(reference_start) * 0x85EBCA77)
+        ^ int(seed)
+    ) & 0xFFFFFFFF
+    return int(candidates[value % len(candidates)])
+
+
+def _soft_match_one_query(
+    query: np.ndarray,
+    reference_bank: np.ndarray,
+    mapping: np.ndarray,
+    selection: PairSelection,
+    query_start: int,
+    *,
+    raw_signal: np.ndarray,
+    mode: str,
+    config: AlignmentConfig,
+    alignment_cache: AlignmentCache | None,
+) -> tuple[
+    np.ndarray,
+    np.ndarray,
+    np.ndarray,
+    tuple[AlignmentEstimate, ...],
+    np.ndarray,
+    dict,
+]:
+    """Vectorized over 225×K; only one query window is resident at a time."""
+    if mode not in ("global_argmax", "aligned", "misaligned"):
+        raise ValueError("mode must be global_argmax, aligned, or misaligned")
+    mask = selection.mask[0].copy()
+    refs_out = gather_selected_reference_tokens(
+        selection, reference_bank, mapping
+    )
+    refs_out = np.asarray(refs_out, dtype=np.float32)
+    distances = selection.distances.astype(np.float32, copy=True)
+    if mode == "global_argmax":
+        return (
+            refs_out,
+            distances,
+            mask,
+            (),
+            np.zeros_like(mask),
+            {
+                "valid_entries": int(mask.sum()),
+                "fallback_entries": 0,
+                "unique_selected_pairs": 0,
+                "fallback_unique_pairs": 0,
+                "alignment_cache_hits": 0,
+                "alignment_cache_misses": 0,
+            },
+        )
+
+    ref_ids = selection.reference_indices[0].astype(np.int64, copy=False)
+    ref_starts = selection.reference_starts[0].astype(np.int64, copy=False)
+    unique_refs = np.unique(ref_ids[mask])
+    estimates_by_ref: dict[int, AlignmentEstimate] = {}
+    query_wave = raw_signal[int(query_start) : int(query_start) + WINDOW]
+    cache_hit_before = alignment_cache.hits if alignment_cache else 0
+    cache_miss_before = alignment_cache.misses if alignment_cache else 0
+    for ref_id in unique_refs:
+        locations = np.argwhere(mask & (ref_ids == ref_id))
+        ref_start = int(ref_starts[tuple(locations[0])])
+        key = (int(query_start), ref_start)
+        estimate = alignment_cache.get(key) if alignment_cache else None
+        if estimate is None:
+            ref_wave = raw_signal[ref_start : ref_start + WINDOW]
+            estimate = estimate_alignment(
+                query_wave,
+                ref_wave,
+                max_lag_columns=config.max_lag_columns,
+            )
+            if alignment_cache:
+                alignment_cache.put(key, estimate)
+        estimates_by_ref[int(ref_id)] = estimate
+
+    row = np.arange(PATCH_COUNT, dtype=np.int64) // GRID_SIDE
+    col = np.arange(PATCH_COUNT, dtype=np.int64) % GRID_SIDE
+    center_shift = np.zeros((PATCH_COUNT, K_REFERENCES), dtype=np.int16)
+    confidence = np.zeros((PATCH_COUNT, K_REFERENCES), dtype=np.float32)
+    estimates: list[AlignmentEstimate] = []
+    for ref_id, estimate in estimates_by_ref.items():
+        pair_mask = mask & (ref_ids == ref_id)
+        center_shift[pair_mask] = np.int16(estimate.shift_columns)
+        confidence[pair_mask] = np.float32(estimate.confidence)
+        estimates.append(estimate)
+
+    fallback = mask & (confidence < config.confidence_threshold)
+    active = mask & ~fallback
+    # Fallback entries are exactly the original W2-R full-grid argmax.
+    # The selected token/distance were initialized from that frozen selection.
+    rows, ranks = np.nonzero(active)
+    if len(rows):
+        lower_center = int(config.bandwidth)
+        upper_center = GRID_SIDE - 1 - int(config.bandwidth)
+        center = np.clip(
+            col[rows] + center_shift[rows, ranks],
+            lower_center,
+            upper_center,
+        )
+        if mode == "misaligned":
+            center = np.asarray(
+                [
+                    _control_center(
+                        int(current_center),
+                        int(query_start),
+                        int(ref_starts[p, k]),
+                        config.control_seed,
+                        config.bandwidth,
+                    )
+                    for current_center, p, k in zip(center, rows, ranks)
+                ],
+                dtype=np.int16,
+            )
+        candidate_offsets = np.arange(
+            -config.bandwidth, config.bandwidth + 1, dtype=np.int16
+        )
+        candidate_cols = center[:, None] + candidate_offsets[None, :]
+        candidate_rows = np.broadcast_to(row[rows, None], candidate_cols.shape)
+        candidate_patch_ids = candidate_rows * GRID_SIDE + candidate_cols
+        mapped_ref_ids = mapping[ref_ids[rows, ranks]]
+        flat_reference = reference_bank.reshape(-1, TOKEN_DIM)
+        similarities = np.empty(
+            (len(rows), len(candidate_offsets)), dtype=np.float32
+        )
+        for candidate_index in range(len(candidate_offsets)):
+            flat_rows = (
+                mapped_ref_ids * PATCH_COUNT
+                + candidate_patch_ids[:, candidate_index]
+            )
+            candidates = np.asarray(flat_reference[flat_rows], dtype=np.float32)
+            similarities[:, candidate_index] = np.einsum(
+                "nd,nd->n", query[0, rows], candidates, optimize=True
+            )
+        logits = similarities / np.float32(config.temperature)
+        logits -= logits.max(axis=1, keepdims=True)
+        weights = np.exp(logits).astype(np.float32)
+        weights /= np.maximum(weights.sum(axis=1, keepdims=True), 1e-30)
+        matched = np.zeros((len(rows), TOKEN_DIM), dtype=np.float32)
+        expected_similarity = np.zeros(len(rows), dtype=np.float32)
+        for candidate_index in range(len(candidate_offsets)):
+            flat_rows = (
+                mapped_ref_ids * PATCH_COUNT
+                + candidate_patch_ids[:, candidate_index]
+            )
+            candidates = np.asarray(flat_reference[flat_rows], dtype=np.float32)
+            weight = weights[:, candidate_index]
+            matched += candidates * weight[:, None]
+            expected_similarity += similarities[:, candidate_index] * weight
+        refs_out[0, rows, ranks] = matched
+        distances[0, rows, ranks] = np.clip(
+            0.5 * (1.0 - expected_similarity), 0.0, 1.0
+        )
+
+    # Masked padding must remain exact zero after all operations.
+    refs_out[0, ~mask] = 0.0
+    distances[0, ~mask] = 0.0
+    if not np.isfinite(refs_out).all() or not np.isfinite(distances).all():
+        raise FloatingPointError("soft-matched pair features are nonfinite")
+    if np.any(refs_out[0, ~mask] != 0) or np.any(distances[0, ~mask] != 0):
+        raise AssertionError("soft matching changed masked padding")
+    return (
+        refs_out,
+        distances,
+        mask,
+        tuple(estimates),
+        fallback,
+        {
+            "valid_entries": int(mask.sum()),
+            "fallback_entries": int(fallback.sum()),
+            "unique_selected_pairs": int(len(unique_refs)),
+            "fallback_unique_pairs": int(
+                sum(
+                    estimate.confidence < config.confidence_threshold
+                    for estimate in estimates_by_ref.values()
+                )
+            ),
+            "alignment_cache_hits": (
+                alignment_cache.hits - cache_hit_before if alignment_cache else 0
+            ),
+            "alignment_cache_misses": (
+                alignment_cache.misses - cache_miss_before if alignment_cache else 0
+            ),
+        },
+    )
+
+
+def build_pair_views(
+    query_tokens: np.ndarray,
+    reference_tokens: np.ndarray,
+    selection: PairSelection,
+    query_starts: Sequence[int],
+    raw_signal: np.ndarray,
+    *,
+    reference_window_indices: Sequence[int] | None = None,
+    config: AlignmentConfig = AlignmentConfig(),
+    alignment_cache: AlignmentCache | None = None,
+) -> PairFeatureViews:
+    """Build global, estimated-alignment and same-width misaligned views.
+
+    All views use the exact same W2-R ``PairSelection``.  No view reselects a
+    reference, changes K, applies a second de-duplication rule, or changes the
+    validity mask.  ``reference_window_indices`` is the W2-R disk-store map
+    from its sampled reference bank into the full token memmap.
+    """
+    config.validate()
+    query, references, qstarts, signal, mapping = _validate_inputs(
+        query_tokens,
+        reference_tokens,
+        selection,
+        query_starts,
+        raw_signal,
+        reference_window_indices,
+    )
+    global_tokens = gather_selected_reference_tokens(
+        selection, references, mapping
+    )
+    global_view = PairFeatureView(
+        reference_tokens=np.asarray(global_tokens, dtype=np.float32),
+        distances=selection.distances.astype(np.float32, copy=True),
+        delta_t_points=selection.delta_t.astype(np.float32, copy=True),
+        mask=selection.mask.copy(),
+        fallback_mask=np.zeros_like(selection.mask),
+        match_mode="global_argmax",
+    )
+    aligned_tokens = np.zeros_like(global_view.reference_tokens)
+    aligned_distances = np.zeros_like(global_view.distances)
+    misaligned_tokens = np.zeros_like(global_view.reference_tokens)
+    misaligned_distances = np.zeros_like(global_view.distances)
+    fallback_mask = np.zeros_like(selection.mask)
+    estimates_rows = []
+    totals = {
+        "valid_entries": 0,
+        "fallback_entries": 0,
+        "unique_selected_pairs": 0,
+        "fallback_unique_pairs": 0,
+        "alignment_cache_hits": 0,
+        "alignment_cache_misses": 0,
+    }
+    cache = alignment_cache or AlignmentCache()
+    # Row-wise materialization bounds peak RAM to one query's candidate band.
+    for qi in range(selection.n_queries):
+        row = PairSelection(
+            selection.reference_indices[qi : qi + 1].copy(),
+            selection.reference_starts[qi : qi + 1].copy(),
+            selection.patch_indices[qi : qi + 1].copy(),
+            selection.distances[qi : qi + 1].copy(),
+            selection.delta_t[qi : qi + 1].copy(),
+            selection.mask[qi : qi + 1].copy(),
+        )
+        aligned = _soft_match_one_query(
+            query[qi : qi + 1],
+            references,
+            mapping,
+            row,
+            int(qstarts[qi]),
+            raw_signal=signal,
+            mode="aligned",
+            config=config,
+            alignment_cache=cache,
+        )
+        misaligned = _soft_match_one_query(
+            query[qi : qi + 1],
+            references,
+            mapping,
+            row,
+            int(qstarts[qi]),
+            raw_signal=signal,
+            mode="misaligned",
+            config=config,
+            alignment_cache=cache,
+        )
+        aligned_tokens[qi] = aligned[0][0]
+        aligned_distances[qi] = aligned[1][0]
+        misaligned_tokens[qi] = misaligned[0][0]
+        misaligned_distances[qi] = misaligned[1][0]
+        fallback_mask[qi] = aligned[4][0]
+        for key in totals:
+            totals[key] += int(aligned[5][key])
+        estimates_rows.append(aligned[3])
+
+    aligned_view = PairFeatureView(
+        aligned_tokens,
+        aligned_distances,
+        selection.delta_t.astype(np.float32, copy=True),
+        selection.mask.copy(),
+        fallback_mask,
+        "estimated_alignment_band",
+    )
+    misaligned_view = PairFeatureView(
+        misaligned_tokens,
+        misaligned_distances,
+        selection.delta_t.astype(np.float32, copy=True),
+        selection.mask.copy(),
+        fallback_mask.copy(),
+        "same_width_misaligned_band",
+    )
+    for view in (global_view, aligned_view, misaligned_view):
+        if not np.array_equal(view.mask, selection.mask):
+            raise AssertionError("matching condition changed the frozen W2-R mask")
+        if not np.array_equal(view.delta_t_points[view.mask], selection.delta_t[view.mask]):
+            raise AssertionError("matching condition changed selected reference times")
+    diagnostics = {
+        **totals,
+        "fallback_fraction": (
+            totals["fallback_entries"] / totals["valid_entries"]
+            if totals["valid_entries"]
+            else 0.0
+        ),
+        "bandwidth": int(config.bandwidth),
+        "band_candidate_count": 2 * int(config.bandwidth) + 1,
+        "candidate_width_fixed": True,
+        "temperature": float(config.temperature),
+        "confidence_threshold": float(config.confidence_threshold),
+        "control_seed": int(config.control_seed),
+        "confidence_is_label_free": True,
+        "reference_count_and_mask_multiplier": 1.0,
+    }
+    return PairFeatureViews(
+        global_view,
+        aligned_view,
+        misaligned_view,
+        tuple(estimates_rows),
+        diagnostics,
+    )
+
+
+__all__ = [
+    "ALLOWED_BANDWIDTHS",
+    "AlignmentCache",
+    "AlignmentConfig",
+    "AlignmentEstimate",
+    "PairFeatureView",
+    "PairFeatureViews",
+    "build_pair_views",
+    "estimate_alignment",
+]

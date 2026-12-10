@@ -1,0 +1,267 @@
+from __future__ import annotations
+
+import ast
+import inspect
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+HERE = Path(__file__).resolve().parent
+W2R_DIR = HERE.parent / "S6_W2R"
+for path in (HERE, W2R_DIR):
+    if str(path) not in sys.path:
+        sys.path.insert(0, str(path))
+
+from alignment import (  # noqa: E402
+    AlignmentConfig,
+    build_pair_views,
+    estimate_alignment,
+)
+from align_cost import estimate_arm_cost  # noqa: E402
+from align_inference import predict_alignment_windows  # noqa: E402
+from align_contract import ARM_FEATURE_MODE, ARM_MATCH_MODE  # noqa: E402
+from raw_signal import load_raw_signal_column  # noqa: E402
+from w2r_selection import K_REFERENCES, PATCH_COUNT, TOKEN_DIM, PairSelection  # noqa: E402
+
+
+def _unit_tokens(rng: np.random.Generator, n: int) -> np.ndarray:
+    values = rng.normal(size=(n, PATCH_COUNT, TOKEN_DIM)).astype(np.float32)
+    values /= np.maximum(np.linalg.norm(values, axis=-1, keepdims=True), 1e-12)
+    return values
+
+
+def _selection(reference_starts: np.ndarray, query_start: int) -> PairSelection:
+    q = 1
+    refs = np.broadcast_to(
+        np.arange(K_REFERENCES, dtype=np.int32)[None, None, :],
+        (q, PATCH_COUNT, K_REFERENCES),
+    ).copy()
+    starts = np.broadcast_to(
+        reference_starts.astype(np.int64)[None, None, :],
+        (q, PATCH_COUNT, K_REFERENCES),
+    ).copy()
+    patch_ids = np.broadcast_to(
+        np.arange(K_REFERENCES, dtype=np.int16)[None, None, :],
+        (q, PATCH_COUNT, K_REFERENCES),
+    ).copy()
+    rng = np.random.default_rng(90210)
+    distances = rng.uniform(0.01, 0.45, size=refs.shape).astype(np.float32)
+    delta_t = (starts.astype(np.float32) - np.float32(query_start)).astype(np.float32)
+    mask = np.ones(refs.shape, dtype=bool)
+    result = PairSelection(refs, starts, patch_ids, distances, delta_t, mask)
+    result.validate()
+    return result
+
+
+def _fixture(seed: int = 17):
+    rng = np.random.default_rng(seed)
+    query_tokens = _unit_tokens(rng, 1)
+    reference_tokens = _unit_tokens(rng, K_REFERENCES)
+    reference_starts = np.asarray(
+        [0, 240, 480, 720, 1680, 1920, 2160, 2400], dtype=np.int64
+    )
+    query_start = 1200
+    raw_signal = rng.normal(size=(3000, 1)).astype(np.float32)
+    selection = _selection(reference_starts, query_start)
+    return (
+        query_tokens,
+        reference_tokens,
+        selection,
+        np.asarray([query_start], dtype=np.int64),
+        raw_signal,
+    )
+
+
+def test_raw_cross_correlation_recovers_known_three_column_shift():
+    rng = np.random.default_rng(11)
+    shared = rng.normal(size=(288, 2)).astype(np.float32)
+    # query[t] == reference[t+48], hence the reference match is +3 columns.
+    reference = shared[:240]
+    query = shared[48:288]
+    estimate = estimate_alignment(query, reference, max_lag_columns=7)
+    assert estimate.shift_columns == 3
+    assert estimate.lag_points == 48
+    assert estimate.peak_correlation > 0.999
+    assert estimate.confidence > 0.5
+
+
+def test_three_matching_views_preserve_real_w2r_mask_and_reference_counts():
+    q, refs, selection, starts, signal = _fixture()
+    views = build_pair_views(
+        q,
+        refs,
+        selection,
+        starts,
+        signal,
+        config=AlignmentConfig(
+            bandwidth=1,
+            temperature=0.05,
+            confidence_threshold=0.0,
+        ),
+    )
+    for view in (views.global_argmax, views.aligned, views.misaligned):
+        assert view.reference_tokens.shape == (1, 225, 8, 896)
+        assert view.mask.shape == (1, 225, 8)
+        assert np.array_equal(view.mask, selection.mask)
+        assert np.array_equal(
+            view.mask.sum(axis=-1), views.global_argmax.mask.sum(axis=-1)
+        )
+        assert np.isfinite(view.reference_tokens).all()
+        assert np.isfinite(view.distances).all()
+    assert views.aligned.match_mode == "estimated_alignment_band"
+    assert views.misaligned.match_mode == "same_width_misaligned_band"
+    assert views.diagnostics["bandwidth"] == 1
+    assert views.diagnostics["band_candidate_count"] == 3
+    assert views.diagnostics["candidate_width_fixed"] is True
+    assert views.diagnostics["valid_entries"] == int(selection.mask.sum())
+    assert views.diagnostics["reference_count_and_mask_multiplier"] == 1.0
+    assert views.misaligned.fallback_fraction == views.aligned.fallback_fraction
+    assert not np.array_equal(
+        views.aligned.reference_tokens, views.misaligned.reference_tokens
+    )
+
+
+def test_soft_match_stays_in_the_query_patch_row():
+    q, _refs, selection, starts, signal = _fixture(seed=21)
+    refs = np.zeros((K_REFERENCES, PATCH_COUNT, TOKEN_DIM), dtype=np.float32)
+    for row in range(15):
+        refs[:, row * 15 : (row + 1) * 15, row] = 1.0
+    views = build_pair_views(
+        q,
+        refs,
+        selection,
+        starts,
+        signal,
+        config=AlignmentConfig(bandwidth=1, confidence_threshold=0.0),
+    )
+    matched_grid = views.aligned.reference_tokens[0].reshape(15, 15, 8, TOKEN_DIM)
+    for row in range(15):
+        assert np.allclose(matched_grid[row, :, :, row], 1.0)
+        other_row_dims = [index for index in range(15) if index != row]
+        assert np.allclose(matched_grid[row, :, :, other_row_dims], 0.0)
+
+
+def test_low_confidence_falls_back_exactly_to_global_argmax():
+    q, refs, selection, starts, _signal = _fixture(seed=18)
+    constant_signal = np.ones((3000, 1), dtype=np.float32)
+    views = build_pair_views(
+        q,
+        refs,
+        selection,
+        starts,
+        constant_signal,
+        config=AlignmentConfig(
+            bandwidth=2,
+            temperature=0.05,
+            confidence_threshold=0.01,
+        ),
+    )
+    assert views.diagnostics["fallback_entries"] == int(selection.mask.sum())
+    assert views.diagnostics["fallback_fraction"] == 1.0
+    assert np.array_equal(views.aligned.fallback_mask, selection.mask)
+    assert np.array_equal(
+        views.aligned.reference_tokens, views.global_argmax.reference_tokens
+    )
+    assert np.array_equal(views.aligned.distances, views.global_argmax.distances)
+    assert np.array_equal(
+        views.misaligned.reference_tokens, views.global_argmax.reference_tokens
+    )
+
+
+def test_pair_features_are_label_independent_and_loader_reads_only_data(tmp_path):
+    q, refs, selection, starts, signal = _fixture(seed=19)
+    labels = np.zeros(len(signal), dtype=np.uint8)
+    label_variant = np.random.default_rng(20).integers(
+        0, 2, size=len(signal), dtype=np.uint8
+    )
+    signature = inspect.signature(build_pair_views)
+    for label_free_signature in (
+        signature,
+        inspect.signature(predict_alignment_windows),
+    ):
+        assert not any(
+            token in name.lower()
+            for name in label_free_signature.parameters
+            for token in ("label", "event", "copy")
+        )
+    syntax = ast.parse((HERE / "alignment.py").read_text(encoding="utf-8"))
+    forbidden_names = {
+        "label",
+        "labels",
+        "event",
+        "events",
+        "event_count",
+        "copy_id",
+        "copy_identity",
+    }
+    assert not any(
+        isinstance(node, ast.Name) and node.id.lower() in forbidden_names
+        for node in ast.walk(syntax)
+    )
+    assert not any(
+        isinstance(node, ast.Attribute) and node.attr.lower() in forbidden_names
+        for node in ast.walk(syntax)
+    )
+    config = AlignmentConfig(confidence_threshold=0.0)
+    original = build_pair_views(q, refs, selection, starts, signal, config=config)
+    changed = build_pair_views(q, refs, selection, starts, signal, config=config)
+    assert not np.array_equal(labels, label_variant)
+    for first, second in (
+        (original.global_argmax, changed.global_argmax),
+        (original.aligned, changed.aligned),
+        (original.misaligned, changed.misaligned),
+    ):
+        assert np.array_equal(first.reference_tokens, second.reference_tokens)
+        assert np.array_equal(first.distances, second.distances)
+        assert np.array_equal(first.mask, second.mask)
+
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    (data_dir / "series_a.csv").write_text(
+        "Data,Label\n0.25,0\n-0.5,1\n1.0,0\n", encoding="utf-8"
+    )
+    loaded_signal = load_raw_signal_column(data_dir, "series_a")
+    assert np.array_equal(loaded_signal, np.asarray([0.25, -0.5, 1.0], np.float32))
+
+
+def test_alignment_model_arms_keep_w2r_parameter_budget_and_same_dimensions():
+    torch = pytest.importorskip("torch")
+    from align_model import ALIGNMENT_ARMS, count_parameters, create_alignment_model
+    from w2r_model import create_w2r_model
+
+    expected = count_parameters(create_w2r_model("C"))
+    models = [create_alignment_model(arm) for arm in ALIGNMENT_ARMS]
+    assert all(count_parameters(model) == expected for model in models)
+    assert len({count_parameters(model) for model in models}) == 1
+
+    model = create_alignment_model("C-aligned").eval()
+    query = torch.randn(1, 225, 896)
+    references = torch.randn(1, 225, 8, 896)
+    distances = torch.full((1, 225, 8), 0.2)
+    delta_t = torch.full((1, 225, 8), -240.0)
+    mask = torch.ones((1, 225, 8), dtype=torch.bool)
+    with torch.no_grad():
+        pair_columns, attention = model.encode_pair(
+            query, references, distances, delta_t, mask
+        )
+        logits = model(query, torch.zeros(1, 15, 42), pair_columns)
+    assert pair_columns.shape == (1, 15, 128)
+    assert attention.shape == (1, 225, 8)
+    assert logits.shape == (1, 240)
+
+
+def test_bandwidth_is_limited_to_preregisterable_candidates():
+    assert ARM_MATCH_MODE["C-time-distance"] == "global_argmax"
+    assert ARM_FEATURE_MODE["C-time-distance"] == "time_distance"
+    assert ARM_MATCH_MODE["C-aligned-scalar"] == "aligned"
+    assert ARM_FEATURE_MODE["C-aligned-scalar"] == "scalar"
+    for bandwidth in (0, 1, 2):
+        cost = estimate_arm_cost(bandwidth)
+        assert cost["candidate_positions_per_pair"] == 2 * bandwidth + 1
+        assert cost["reference_count_and_mask_multiplier"] == 1.0
+    for bandwidth in (-1, 3, True):
+        with pytest.raises(ValueError):
+            AlignmentConfig(bandwidth=bandwidth).validate()
+
