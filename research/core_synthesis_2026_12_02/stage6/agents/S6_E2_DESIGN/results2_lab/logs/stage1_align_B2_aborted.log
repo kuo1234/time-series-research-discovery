@@ -1,0 +1,32 @@
+17:48:19 host USCC gpu 5952 MiB, 46068 MiB, 30 %
+17:48:20 d0=0.14855
+17:59:17    alpha_adj iter 0: 1.000  log(A/N)[x30,k3]=+0.056
+Traceback (most recent call last):
+  File "/mnt/wsl/HDD/p76141495/e2_hb/code/hb2_run.py", line 349, in <module>
+    hb2_clip.main(mode)
+  File "/mnt/wsl/HDD/p76141495/e2_hb/code/hb2_clip.py", line 199, in main
+    stage1(be, conds=conds)
+  File "/mnt/wsl/HDD/p76141495/e2_hb/code/hb2_clip.py", line 166, in stage1
+    a, hist = R.calibrate_alpha(be, cfg0, cal, log)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/wsl/HDD/p76141495/e2_hb/code/hb2_run.py", line 211, in calibrate_alpha
+    pools = process_part(backend, cfg, cal, "alpha", N_ALPHA, ("raw",), None, get_ex())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/wsl/HDD/p76141495/e2_hb/code/hb2_run.py", line 177, in process_part
+    T = backend.embed(res["imgs"])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/wsl/HDD/p76141495/e2_hb/code/hb2_run.py", line 57, in embed
+    out = self.enc.tokens(np.asarray(imgs), layers=(12,))[12]          # [n,15,15,896] float32 (cuda)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/wsl/HDD/p76141495/e2_hb/code/s2_fork_encoder.py", line 409, in tokens
+    return super().tokens(imgs, stride_w=stride_w, layers=layers)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/wsl/HDD/p76141495/e2_hb/code/i96_core.py", line 115, in tokens
+    x = torch.from_numpy(imgs[i:i + self.bs]).to(self.device).float().div_(255.0).unsqueeze(1).expand(-1, 3, -1, -1)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: unspecified launch failure
+Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
