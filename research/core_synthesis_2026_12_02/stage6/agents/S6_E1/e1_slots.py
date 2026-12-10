@@ -19,7 +19,7 @@ from typing import Callable, Iterator
 
 SLOTS = tuple(range(6, 10))
 MIN_AVAILABLE_GIB_TO_START = 6
-GPU_MEMORY_FRACTION = 0.05
+GPU_MEMORY_FRACTION = 0.08
 
 
 def available_gib() -> int:

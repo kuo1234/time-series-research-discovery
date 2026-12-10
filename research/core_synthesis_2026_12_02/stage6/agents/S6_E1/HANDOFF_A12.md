@@ -4,7 +4,7 @@
 
 ## 1. 一句話狀態
 
-**S6-A12 四項的計分全部已跑完，結果 JSON 都在；`S6_E1_REPORT.md` 的 §11 已寫完（內容依結果撰寫）。只剩 (a) kuo 上 A12 測試仍在跑（一個程序，持 slot6），(b) 讓審查者／你核對 §11 的數字，(c) 把 kuo 測試結果追加成 §11.8。** 沒有任何尚未執行的計分。
+**S6-A12 四項計分與全部測試收尾已完成；kuo 的 A12 測試 33／33、舊三檔測試 99／99 均通過。** §11 主要數字的獨立核對記錄於 `S6_E1_REPORT.md` §11.7，測試結果與耗時記錄於 §11.8。沒有尚未執行的計分。
 
 ## 2. 四項各自的狀態
 
@@ -19,28 +19,23 @@
 
 回歸檢查已通過：與主 E1 對應的 13 個契約格，W1a／W1b′ 的 raw 估計與 `S6_E1_scores_analysis.json` **逐位元相同**；key-block 的 CLIP／DINOv1／隨機 ViT 13 與先前 `S6_E1_keyblock_target_fixed.json` 相同。
 
-## 3. kuo 上現在還在跑的東西、PID、slot、log
+## 3. kuo 上的測試結果、slot 與 log
 
 | 項目 | 值 |
 |---|---|
-| 唯一還在跑的程序 | PID **1675167**（`python3 -m unittest test_e1_a12_numpy test_e1_a12_torch -v`，父殼 `bash run_e1_tests.sh kuo …` PID 1675103）|
-| 它持有的 slot | **gpu_slot6.lock**（`owner.json` 內 pid 1675167、`memory_fraction` 0.05）。程序結束時 `slot_guard` 會自己刪鎖；**不要手動刪，除非確認該 PID 已不存在且 `owner.json` 的 pid 確實是它**|
-| log | `~/core2612/S6/agents/S6_E1/logs/kuo_tests_a12.txt`（完成後有 `Ran N tests` 與 `OK`／`FAILED`）；測試日誌 JSON：`logs/e1_test_log_a12_kuo.json` |
+| A12 測試 | 33／33 通過，3,504.258 s；`gpu_slot6.lock` 已由程序自行釋放 |
+| 舊三檔測試 | 99／99 通過，unittest 3,740.876 s、牆鐘 3,754 s；slot 守衛聲明 0.08，`gpu_slot6.lock` 已釋放 |
+| A12 日誌 | kuo：`~/core2612/S6/agents/S6_E1/logs/kuo_tests_a12.txt`；本機摘要：`logs/e1_test_log_a12_kuo.json` |
+| 舊測試日誌 | kuo：`~/core2612/S6/agents/S6_E1/logs/kuo_tests_legacy_after_a12_20261211.txt`；本機另存兩份測試 JSON：`logs/e1_test_log_kuo_legacy_after_a12.json`、`logs/e1_test_log_backbones_kuo_legacy_after_a12.json` |
 | slot2 | **已釋放**（`run_e1_a12.py` 在舊規則下持有 slot2，已跑完並自己刪鎖）。目前 kuo 的 `gpu_slot2.lock` 不是我的 |
 | 其他 slot | slot0、3、4、5 是 W2-R 的；**不要碰**。slot7–9 沒有我的鎖 |
 | 先前的計分程序 | `run_e1_a12.py`、兩個 `run_e1_a12_keyblock.py` **全部已結束**（沒有殘留程序；一個等待 slot 的重複程序在取得鎖前就被我終止，沒有留下鎖）|
 
-kuo 測試結束後請：
-```bash
-ssh -n -o BatchMode=yes kuo 'grep -E "^Ran|^OK|FAILED|^(FAIL|ERROR):" ~/core2612/S6/agents/S6_E1/logs/kuo_tests_a12.txt; ls ~/core2612/S4_LEDGER | grep lock'   # 確認 slot6 已被釋放
-cd /Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage6/agents/S6_E1
-scp -q kuo:core2612/S6/agents/S6_E1/logs/kuo_tests_a12.txt kuo:core2612/S6/agents/S6_E1/logs/e1_test_log_a12_kuo.json logs/
-```
-若 kuo 測試失敗：先看 `grep -A15 "^FAIL\|^ERROR" logs/kuo_tests_a12.txt`。lab 上同兩檔已 33／33 通過（§4），失敗最可能是 kuo 的負載／時序，不是邏輯問題；一個失敗測試不影響已存的結果 JSON。
+A12 與舊三檔測試日誌均已複製至本機 `logs/`；兩組測試結果已寫入 §11.8。舊測試日誌結尾為 `Ran 99 tests … / OK / exit_code=0`。
 
-## 4. 尚未執行的部分（只有測試收尾；沒有計分）
+## 4. 已完成計分；若未來需重跑
 
-沒有未執行的計分。若要**重跑**某一項（例如審查發現問題），指令如下（都在 kuo；資源規則：**只用 slot6–9**、可用 RAM ≥ 6 GiB 才啟動、CUDA 宣告 0.05（`lab.enc()` 實際 torch 上限 0.08；實測每程序約 1.0–1.2 GiB）、batch 8；slot 滿時會等待最多 `E1_WAIT_HOURS`，預設 12）：
+沒有未執行的計分。若要**重跑**某一項（例如審查發現問題），指令如下（都在 kuo；資源規則：**只用 slot6–9**、可用 RAM ≥ 6 GiB 才啟動、CUDA 宣告 0.08（與 `lab.enc()` 實際 torch 上限 0.08 一致；A12 期間實測每程序約 1.0–1.2 GiB）、batch 8；slot 滿時會等待最多 `E1_WAIT_HOURS`，預設 12）：
 
 ```bash
 cd ~/core2612/S6/agents/S6_E1
@@ -63,15 +58,11 @@ cd /Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage6/a
 python3 e1_a12_tables.py results/S6_E1_a12_decomp_tracking_seamx.json results/S6_E1_a12_keyblock_pretrained.json results/S6_E1_a12_keyblock_random.json > results/S6_E1_a12_tables.md
 ```
 
-## 5. 跑完之後的分析與報告步驟（大部分已完成；請你接手核對與收尾）
+## 5. 分析、資源與報告狀態
 
-1. **核對 §11 的數字**：`S6_E1_REPORT.md` 的 §11 是我依 `S6_E1_a12_tables.md` 與 JSON 寫的。建議用腳本抽樣核對下列最重要的數字（我是用 python 直接讀 JSON 取得，沒有獨立重算）：
-   - §11.1 主要格子表與「分解對比」（`decomposition.w1a.contrasts`、`…w1bp_primary.contrasts`、`geometry_share_of_pipeline_total`）；norm／角度／有效 rank 取自 `cell_results.*.geometry`（`final.erank_centered` 等）；copy−clean 間隔取自 `cell_results.*.tracking["weak/B"].margin_mean_eq`。§11.1 末段「copy 與 clean 的最近距離間隔」的數字已在交接前對照 JSON 核對並修正（a +0.047、b／d 管線 +0.122／+0.130、b／d 歸因 −0.006／−0.003；`tracking["weak/B"].margin_mean_eq`）。
-   - §11.2 追蹤表（`tracking["weak/B"]` 各欄 `_eq`／`_weighted`）。
-   - §11.3 接縫×遠端表（`seam_x_remote.all_constructible.raw.wave` 與 `.seam_quality_subset`；`wave_minus_fill`；`seam_x_remote_audit.*.boundary_jumps` 的 jump／threshold 比：wave 中位數 0.93、54% ≤1；fill 0.55、81%）。
-   - §11.4 的分層表與第二個隨機 seed（`a12_analysis.stratified.query_only.<target>.<stratum>.specific_reduction.<est>`）。
-2. **在 §11 末尾補 §11.8**：kuo 測試結果（項數、耗時、日誌路徑）。lab 已通過 33／33（`logs/e1_test_log_a12_lab.json`；A12 兩檔）。
-3. **仍需注意的資源／宣告一致性**：`e1_slots.py` 由主模型改寫（slot6–9、`owner.json`、`memory_fraction`＝0.05）；`lab.enc()` 的 torch 上限是 0.08，與宣告的 0.05 不一致（實際用量約 0.01）。§11.0 已寫明；若要一致，需要改 `lab.py`（不屬 S6_E1，**我沒有改**）或把宣告改成 0.08。
+1. **核對 §11 的數字**：已完成。逐 patch NPZ 與逐組 JSON 重建 24 格弱 ΔR、18 個 W1a 弱 ΔR 分解、追蹤比例、可用的 W1b′ 接縫逐組結果，以及 key-block 96 個有效分層組合；結果和限制記錄於 `S6_E1_REPORT.md` §11.7。幾何特徵譜與缺少逐組原始分數的中間交叉格無法獨立重算，未宣稱重現。
+2. **測試紀錄**：A12 兩檔（33／33）與舊三檔（99／99）結果、耗時、日誌均已記錄於報告 §11.8。
+3. **資源／宣告一致性**：A12 原程序的 `owner.json` 歷史聲明為 0.05；`lab.enc()` 的 torch 上限是 0.08，實際用量約 0.01。`e1_slots.py` 已改為並同步至 kuo 的 0.08；舊三檔測試以此設定執行。
 4. **對外回報的主要數字**（§11 已有；回報時請引用 JSON 欄位並標明「描述性」）：
    - 弱目標 ΔR 在固定 a 幾何時，移除 residual 的表示效應為 **+0.026**（變少遮蔽），幾何效應 **−0.064**，管線總效應 −0.038（幾何占 1.68 倍）；單換 covariance 來源只有 +0.002，單換均值來源 −0.022，兩者交互 −0.044：弱 ΔR 的加深需要自己的均值與自己的 covariance 同時出現。
    - 追蹤：b、d 管線格最近窗在副本槽 97.7–99.2%，但 argmax patch 落在副本事件形狀內只有 18–20%（a：29%；加權 43%）；DF_Q0 在 b、d 管線格也有 0.73／0.80 的最近窗落在副本槽。
@@ -93,15 +84,15 @@ python3 e1_a12_tables.py results/S6_E1_a12_decomp_tracking_seamx.json results/S6
 | `launch_e1_a12_kuo.sh` | kuo 啟動腳本（`decomp`｜`keyblock`）|
 | `test_e1_a12_numpy.py`（21 項）、`test_e1_a12_torch.py`（12 項）| 測試；`run_e1_tests.sh <host> test_e1_a12_numpy test_e1_a12_torch` |
 | `e1_scoring.py`（小改）| `score_w1a_group` 新增 `pretransformed`、`arm_hook`；`score_w1bp_group` 新增 `pretransformed`；預設行為不變（回歸 0.0）|
-| `test_e1_torch.py`、`test_e1_backbones.py`（小改）| slot 守衛改用 `e1_slots`（尚未在 kuo 重跑這兩個舊檔；它們在新規則前已 99／99 通過）|
+| `test_e1_torch.py`、`test_e1_backbones.py`（小改）| slot 守衛改用 `e1_slots`；更新守衛後 kuo 舊三檔 99／99 通過（§11.8）|
 
 ## 7. 測試狀態與已知問題
 
-- lab：`test_e1_a12_numpy`＋`test_e1_a12_torch` **33／33 通過**（832 s）。
-- kuo：同兩檔**執行中**（PID 1675167，上面的 log）；numpy 部分已通過，torch 部分進行中。
-- 舊三檔（`test_e1_numpy`、`test_e1_torch`、`test_e1_backbones`）：kuo 99／99（kbfix，3,573 s）；lab 最終完整跑在 A12 開始前仍在執行，結果不明（見 §10.1）。我之後只改了它們的 slot 守衛 import，**請在 kuo 重跑一次確認**（`bash run_e1_tests.sh kuo test_e1_numpy test_e1_torch test_e1_backbones`，約 1 小時，host 忙碌時更久；GPU slot 需用 slot6–9，守衛會自動等）。
+- lab：A12 兩檔 **33／33 通過**（832 s；`logs/e1_test_log_a12_lab.json`）。
+- kuo：A12 兩檔 **33／33 通過**（3,504.258 s；`logs/kuo_tests_a12.txt`）。
+- kuo：更新 slot 守衛後的舊三檔 **99／99 通過**（unittest 3,740.876 s、牆鐘 3,754 s；`logs/kuo_tests_legacy_after_a12_20261211.txt`）。
 - 已知問題／限制：
-  1. 宣告 0.05 與 torch 上限 0.08 不一致（§5.3）。
+  1. A12 歷史程序聲明 0.05、torch 上限 0.08；後續 slot 聲明已同步調整為 0.08。
   2. 「a 均值＋own cov」格的 anchor IQR 約 9e-5，z 無意義（只看 raw）。
   3. `wave` 格的新遠端邊界混淆（§11.3）。
   4. 控制集 `mixed` 層為空：尖峰足跡都是單欄。
@@ -110,4 +101,4 @@ python3 e1_a12_tables.py results/S6_E1_a12_decomp_tracking_seamx.json results/S6
 
 ## 8. 不要做的事
 
-不要中斷 kuo 上的 PID 1675167 與其父殼；不要刪 slot0/3/4/5（W2-R）；不要刪 slot2（現在不是我的）；不要改 `S6_W0`、`PREREG_*`、計畫檔；不要 commit／push。
+不要刪 slot0/3/4/5（W2-R）；不要刪 slot2（現在不是我的）；不要改 `S6_W0`、`PREREG_*`、計畫檔；不要 commit／push。
