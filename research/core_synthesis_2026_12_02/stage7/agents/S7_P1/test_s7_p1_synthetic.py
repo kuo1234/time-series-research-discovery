@@ -612,7 +612,7 @@ class S7SyntheticTests(unittest.TestCase):
             s7_encoder.release_shared_gpu_slot(lock, run_id="not-owner")
             self.assertTrue(lock.is_dir())
 
-    def test_gpu_fraction_gate_uses_fallback_and_refuses_over_090(self):
+    def test_gpu_fraction_gate_uses_fallback_and_refuses_over_095(self):
         with tempfile.TemporaryDirectory() as work:
             root = Path(work) / "S4_LEDGER"
             root.mkdir()
@@ -625,11 +625,11 @@ class S7SyntheticTests(unittest.TestCase):
                 report = s7_encoder.gpu_process_fraction_report(
                     central, requested_fraction=0.25
                 )
-            self.assertEqual(report["existing_fraction_sum"], 0.16)
+            self.assertEqual(report["existing_fraction_sum"], 0.50)
             self.assertTrue(report["allowed"])
             self.assertEqual(
                 report["fractions_by_pid"]["101"],
-                {"fraction": 0.08, "source": "fallback"},
+                {"fraction": 0.25, "source": "fallback"},
             )
 
             owner_lock = root / "gpu_slot4.lock"

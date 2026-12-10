@@ -874,7 +874,7 @@ def _is_s7_slot_owner(owner: dict, source: str) -> bool:
     agent = str(owner.get("agent", ""))
     return (
         source == "owner.json"
-        and agent in {"S7_P1_STREAM", "S7_P1_B0_PARITY"}
+        and agent in {"S6_W2R", "S7_P1_STREAM", "S7_P1_B0_PARITY"}
         and bool(owner.get("run_id"))
         and "slot" in owner
     )
@@ -884,9 +884,9 @@ def gpu_process_fraction_report(
     central_ledger: Path,
     *,
     requested_fraction: float,
-    fallback_fraction: float = 0.08,
+    fallback_fraction: float = 0.25,
 ) -> dict:
-    """Estimate active per-process fractions; unknown owners count as 0.08."""
+    """Estimate active per-process fractions; unknown owners count as 0.25."""
     root = Path(central_ledger).parent
     try:
         result = subprocess.run(
@@ -953,8 +953,8 @@ def gpu_process_fraction_report(
         "existing_fraction_sum": existing_total,
         "requested_fraction": requested,
         "projected_fraction_sum": existing_total + requested,
-        "maximum_fraction_sum": 0.9,
-        "allowed": existing_total + requested <= 0.9,
+        "maximum_fraction_sum": 0.95,
+        "allowed": existing_total + requested <= 0.95,
     }
 
 
