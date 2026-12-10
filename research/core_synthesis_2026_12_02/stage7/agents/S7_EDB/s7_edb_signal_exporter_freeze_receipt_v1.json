@@ -1,0 +1,39 @@
+{
+  "annotations_or_atr_opened": false,
+  "commit_or_push_performed": false,
+  "edb_scores_produced": false,
+  "export_output_receipt": "s7_edb_signal_export_receipt_v1.json (detached; complete exported file list and SHA-256 values are written at export time)",
+  "export_run_status": "NOT_EXECUTED_PENDING_MAIN_MODEL_INSTRUCTION",
+  "freeze_status": "FROZEN_NOT_RUN",
+  "frozen_annotation_core_sha256": "3fcc4f27f53ea4a5945ddbf62aa20002893590b2b49282bc5968dd8f2675d0b6",
+  "frozen_audit_entry_sha256": "e905ecef6856f45cc25c89e2fb5b51b482db319dd7a7f7b5518c1bb467b4e2f6",
+  "frozen_codebook_sha256": "b71fa0b9c7a58bc3147dddb004bb8aa01640ad845fcd3199226bd7157303d4bb",
+  "frozen_label_converter_sha256": "6f11505d658bf0d534e19d533cd3d160481384665acdcb32d42b24335da79c85",
+  "metadata_roster_receipt_sha256": "3a71672c2a5c0f654892f17b631b7e2d5db4b5dfb93db67cc2cb22e47ce0dceb",
+  "metadata_roster_sha256": "32a8636a0f1113529f657b06b23050ed876b83bedc6c11f41e5796159cedf8e7",
+  "official_harness_s4_metrics_sha256": "accf58f95992c389a9af1653f9a59bc512613894aa754518c12f65b93302020e",
+  "prepared_at_utc": "2026-12-10T08:09:03Z",
+  "real_signal_export_executed": false,
+  "runtime_guard": "CLI refuses unless --execute-export is explicitly supplied.",
+  "schema_version": "S7_EDB_SIGNAL_EXPORTER_FREEZE_RECEIPT_V1",
+  "scope": {
+    "annotation_files_opened": false,
+    "expected_segment_files": 4005,
+    "metadata_qualified_records": 89,
+    "record_length_samples": 1800000,
+    "sampling_hz": 250,
+    "segment_length_samples": 40000,
+    "segments_per_record": 45,
+    "signal_index": 0,
+    "source_signal_file_extensions": [
+      ".hea",
+      ".dat"
+    ]
+  },
+  "stage7_preregistration_sha256": "1ac9dec55b9a942aee0710e4990ab644ab67b2f143bc57266bd410a2019c09c4",
+  "synthetic_tests_passed": 33,
+  "test_file_sha256": "9a4db238013dc481b7a0a0f5fed9ba418698260eacf91bf2d92c475fc6805f7d",
+  "tool": "s7_edb_signal_exporter.py",
+  "tool_sha256": "f4630573de8a30a46beee3b8bbbdc0764131a62d007f3ec2a0ad4d922ecdd1b1",
+  "unseal_performed": false
+}

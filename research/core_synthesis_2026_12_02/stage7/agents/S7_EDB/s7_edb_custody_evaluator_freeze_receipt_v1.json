@@ -1,0 +1,37 @@
+{
+  "annotations_or_atr_opened": false,
+  "commit_or_push_performed": false,
+  "computation_failure_categories": [
+    "official_error",
+    "undefined_no_positive_events",
+    "missing_VUS-PR_row",
+    "nonfinite_VUS-PR_value",
+    "evaluate_one_exception"
+  ],
+  "edb_scores_produced": false,
+  "execution_status": "NOT_EXECUTED_NO_LABELS_READ_NO_SCORES_PRODUCED",
+  "fixed_window_sensitivity_lengths": [
+    100,
+    250
+  ],
+  "freeze_status": "PREPARED_NOT_UNLOCKED",
+  "frozen_annotation_core_sha256": "3fcc4f27f53ea4a5945ddbf62aa20002893590b2b49282bc5968dd8f2675d0b6",
+  "frozen_audit_entry_sha256": "e905ecef6856f45cc25c89e2fb5b51b482db319dd7a7f7b5518c1bb467b4e2f6",
+  "frozen_codebook_sha256": "b71fa0b9c7a58bc3147dddb004bb8aa01640ad845fcd3199226bd7157303d4bb",
+  "frozen_label_converter_sha256": "6f11505d658bf0d534e19d533cd3d160481384665acdcb32d42b24335da79c85",
+  "metadata_roster_receipt_sha256": "3a71672c2a5c0f654892f17b631b7e2d5db4b5dfb93db67cc2cb22e47ce0dceb",
+  "metadata_roster_sha256": "32a8636a0f1113529f657b06b23050ed876b83bedc6c11f41e5796159cedf8e7",
+  "metric_entry": "stage4/harness/s4_metrics.py::evaluate_one",
+  "official_harness_s4_metrics_sha256": "accf58f95992c389a9af1653f9a59bc512613894aa754518c12f65b93302020e",
+  "prepared_at_utc": "2026-12-10T08:09:03Z",
+  "real_signal_export_executed": false,
+  "receipt_arm_allowlist_enforced": true,
+  "schema_version": "S7_EDB_CUSTODY_EVALUATOR_FREEZE_RECEIPT_V1",
+  "stage7_preregistration_sha256": "1ac9dec55b9a942aee0710e4990ab644ab67b2f143bc57266bd410a2019c09c4",
+  "synthetic_tests_passed": 33,
+  "test_file_sha256": "9a4db238013dc481b7a0a0f5fed9ba418698260eacf91bf2d92c475fc6805f7d",
+  "tool": "s7_edb_custody_evaluator.py",
+  "tool_sha256": "d996f540fd652f2274bd40a6dfa78107b7666d9629235944b18126f1f2694726",
+  "unseal_capability_present": false,
+  "unseal_performed": false
+}
