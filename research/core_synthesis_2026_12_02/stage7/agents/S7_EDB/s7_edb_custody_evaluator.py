@@ -24,12 +24,13 @@ from types import SimpleNamespace
 from typing import Any, Callable, Iterable, Mapping, Sequence
 
 import numpy as np
+from sklearn.metrics import average_precision_score
 
 
 HERE = Path(__file__).resolve().parent
 SUMMARY_SCHEMA = "S7_EDB_CUSTODY_EVALUATION_SUMMARY_V1"
 SCORE_RECEIPT_SCHEMA = "S7_EDB_SCORE_RECEIPT_V1"
-LABEL_RECEIPT_SCHEMA = "S7_EDB_LABEL_RECEIPT_V1"
+LABEL_RECEIPT_SCHEMA = "S7_EDB_LABEL_RECEIPT_V2"
 SIGNAL_RECEIPT_SCHEMA = "S7_EDB_SIGNAL_EXPORT_RECEIPT_V1"
 TOKEN_RE = re.compile(r"EDB-HMAC-SHA256:[0-9a-f]{64}\Z")
 EXPECTED_RECORDS = 89
@@ -46,8 +47,20 @@ STATUS_CATEGORIES = (
     "missing_VUS-PR_row",
     "nonfinite_VUS-PR_value",
     "evaluate_one_exception",
+    "score_computation_failure",
 )
 SENSITIVITY_WINDOWS = (100, 250)
+CONTRACT_EXCLUSION_CATEGORIES = {
+    "AMBIGUOUS_AUX",
+    "AMBIGUOUS_NOTE_EPISODE",
+    "AMBIGUOUS_STRUCTURE",
+    "EXTREMUM_OUTSIDE_EPISODE",
+    "UNPAIRED_ST_START",
+    "UNPAIRED_ST_END",
+    "UNPAIRED_T_START",
+    "UNPAIRED_T_END",
+}
+PRIMARY_REQUIRED_ARMS = {"B0"}
 _WINDOW_PATCH_LOCK = threading.RLock()
 
 
@@ -176,6 +189,87 @@ def _validate_keyset(
         raise ValueError("receipts do not cover the complete roster/segment grid")
 
 
+def _label_dispositions(
+    receipt: Mapping[str, Any],
+    record_tokens: Iterable[str],
+    *,
+    segment_count: int,
+) -> tuple[dict[str, Mapping[str, Any]], set[str]]:
+    rows = receipt.get("record_dispositions")
+    if not isinstance(rows, list):
+        raise ValueError("label receipt has no record_dispositions list")
+    by_token: dict[str, Mapping[str, Any]] = {}
+    included: set[str] = set()
+    expected_tokens = set(record_tokens)
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("malformed label record disposition")
+        token = row.get("record_token")
+        _opaque_digest(token)
+        if token in by_token:
+            raise ValueError("duplicate label record disposition")
+        if row.get("disposition") == "INCLUDE":
+            if row.get("reason_category") is not None or row.get("reason_categories") != []:
+                raise ValueError("INCLUDE disposition contains an exclusion reason")
+            included.add(token)
+        elif row.get("disposition") == "CONTRACT_EXCLUDED":
+            categories = row.get("reason_categories")
+            if (
+                row.get("reason_category") not in CONTRACT_EXCLUSION_CATEGORIES
+                or not isinstance(categories, list)
+                or not categories
+                or any(category not in CONTRACT_EXCLUSION_CATEGORIES for category in categories)
+                or row.get("reason_category") not in categories
+            ):
+                raise ValueError("contract exclusion must have a named parser category")
+        else:
+            raise ValueError("unknown label record disposition")
+        provenance = row.get("parser_provenance")
+        if not isinstance(provenance, dict) or provenance.get("parser") != (
+            "edb_annotation_core.parse_record"
+        ):
+            raise ValueError("label disposition lacks frozen parser provenance")
+        for key in ("codebook_sha256", "annotation_core_sha256", "converter_sha256"):
+            if not isinstance(provenance.get(key), str) or not re.fullmatch(
+                r"[0-9a-f]{64}", provenance[key]
+            ):
+                raise ValueError("label parser provenance hash is invalid")
+        by_token[token] = row
+    if set(by_token) != expected_tokens:
+        raise ValueError("label dispositions do not cover the complete metadata roster")
+    if receipt.get("metadata_qualified_records") != len(expected_tokens):
+        raise ValueError("label receipt metadata record count is inconsistent")
+    if receipt.get("included_records") != len(included):
+        raise ValueError("label receipt INCLUDE count is inconsistent")
+    if receipt.get("contract_excluded_records") != len(expected_tokens) - len(included):
+        raise ValueError("label receipt exclusion count is inconsistent")
+    return by_token, included
+
+
+def _events(label: np.ndarray) -> list[tuple[int, int]]:
+    padded = np.r_[False, label.astype(bool), False]
+    edges = np.diff(padded.astype(np.int8))
+    starts = np.flatnonzero(edges == 1)
+    ends = np.flatnonzero(edges == -1)
+    return list(zip(starts.tolist(), ends.tolist(), strict=True))
+
+
+def _candidate_budget_event_recall(
+    label: np.ndarray,
+    score: np.ndarray,
+    fraction: float,
+) -> float | None:
+    events = _events(label)
+    if not events:
+        return None
+    count = max(1, int(math.ceil(len(score) * fraction)))
+    selected = np.zeros(len(score), dtype=bool)
+    selected[np.argpartition(score, -count)[-count:]] = True
+    return float(
+        sum(bool(np.any(selected[start:end])) for start, end in events) / len(events)
+    )
+
+
 def _load_arm_scores(
     *,
     entry: Mapping[str, Any],
@@ -183,10 +277,18 @@ def _load_arm_scores(
     score_root: Path,
 ) -> dict[str, np.ndarray]:
     arm_files = entry.get("scores")
-    if not isinstance(arm_files, dict) or set(arm_files) != set(allowed_arms):
+    failed_arms = entry.get("failed_arms", [])
+    if (
+        not isinstance(arm_files, dict)
+        or not isinstance(failed_arms, list)
+        or len(failed_arms) != len(set(failed_arms))
+        or any(arm not in allowed_arms for arm in failed_arms)
+        or set(arm_files) & set(failed_arms)
+        or set(arm_files) | set(failed_arms) != set(allowed_arms)
+    ):
         raise ValueError("score entry contains an unlisted or missing arm")
     loaded: dict[str, np.ndarray] = {}
-    for arm in allowed_arms:
+    for arm in arm_files:
         descriptor = arm_files[arm]
         if not isinstance(descriptor, dict) or set(descriptor) != {"path", "sha256"}:
             raise ValueError("malformed score-file descriptor")
@@ -194,7 +296,10 @@ def _load_arm_scores(
         values = _read_npy(path, str(descriptor["sha256"]))
         if len(values) != SEGMENT_LENGTH:
             raise ValueError("score segment has the wrong length")
-        loaded[arm] = np.asarray(values, dtype=np.float64)
+        values = np.asarray(values, dtype=np.float64)
+        if not np.isfinite(values).all():
+            raise ValueError("score segment contains non-finite values")
+        loaded[arm] = values
     return loaded
 
 
@@ -302,11 +407,17 @@ def evaluate_score_receipt(
     evaluate_one: Callable[..., list[dict[str, Any]]] | None = None,
     expected_segment_count: int = SEGMENT_COUNT,
 ) -> dict[str, Any]:
-    """Evaluate a complete custody bundle and return aggregate-only results."""
+    """Evaluate a receipt bundle using record dispositions and paired contrasts.
+
+    This function is a metric helper, not the release/unseal entry point. The
+    Stage 7 orchestrator is the only production route to label receipts.
+    """
     if score_receipt.get("schema_version") != SCORE_RECEIPT_SCHEMA:
         raise ValueError("unsupported score receipt")
     if score_receipt.get("status") != "FROZEN":
         raise ValueError("score receipt is not frozen")
+    if label_receipt.get("status") != "COMPLETE":
+        raise ValueError("label disposition receipt is not complete")
     if score_receipt.get("signal_index") != 0:
         raise ValueError("score receipt must bind signal zero")
     allowed_arms = score_receipt.get("allowed_arms")
@@ -348,12 +459,16 @@ def evaluate_score_receipt(
         key = (token, segment)
         if key in score_map:
             raise ValueError("duplicate score segment")
-        if set(entry) != {
+        base_fields = {
             "record_token",
             "segment_index",
             "window_length",
             "source_segment_sha256",
             "scores",
+        }
+        if frozenset(entry) not in {
+            frozenset(base_fields),
+            frozenset(base_fields | {"failed_arms"}),
         }:
             raise ValueError("score entry has unexpected fields")
         score_map[key] = entry
@@ -370,30 +485,62 @@ def evaluate_score_receipt(
     record_tokens = tuple(roster_groups)
     _validate_keyset(score_map, record_tokens, segment_count=expected_segment_count)
     _validate_keyset(signal_map, record_tokens, segment_count=expected_segment_count)
-    _validate_keyset(label_map, record_tokens, segment_count=expected_segment_count)
+    dispositions, included_tokens = _label_dispositions(
+        label_receipt,
+        record_tokens,
+        segment_count=expected_segment_count,
+    )
+    _validate_keyset(
+        label_map,
+        included_tokens,
+        segment_count=expected_segment_count,
+    )
+    excluded_tokens = set(record_tokens) - included_tokens
+    if any(token in {key[0] for key in label_map} for token in excluded_tokens):
+        raise ValueError("CONTRACT_EXCLUDED record unexpectedly has label files")
 
     counters = {
         arm: Counter({category: 0 for category in STATUS_CATEGORIES})
         for arm in allowed_arms
     }
-    sensitivity_counters = {
+    window_counters = {
         window: {
             arm: Counter({category: 0 for category in STATUS_CATEGORIES})
             for arm in allowed_arms
         }
         for window in SENSITIVITY_WINDOWS
     }
-    window_scores: dict[
-        str, dict[str, dict[int, dict[str, float]]]
-    ] = {
-        "receipt": defaultdict(dict),
-        **{f"sw_{window}": defaultdict(dict) for window in SENSITIVITY_WINDOWS},
-    }
-    failure_pairs: Counter[str] = Counter()
+    segment_metrics: dict[
+        str, dict[int, dict[str, dict[str, tuple[str, float | None]]]]
+    ] = defaultdict(dict)
+    segment_labels: dict[str, dict[int, np.ndarray]] = defaultdict(dict)
+    segment_arm_scores: dict[str, dict[int, dict[str, np.ndarray]]] = defaultdict(dict)
     definable_segments = 0
     single_class_segments = 0
+    all_normal_segments = 0
+    all_abnormal_segments = 0
     receipt_windows: list[int] = []
+    exclusion_reasons = Counter()
+    group_excluded_records = Counter()
+    boundary_split_events = 0
+    total_positive_points = 0
+    total_included_points = 0
+    group_positive_points = Counter()
+    group_included_points = Counter()
+    group_included_records = Counter()
+    group_definable_segments = Counter()
+    included_record_count = len(included_tokens)
+
+    for token in excluded_tokens:
+        reason = dispositions[token]["reason_category"]
+        exclusion_reasons[str(reason)] += 1
+        group_excluded_records[roster_groups[token]] += 1
+
     for token in record_tokens:
+        if token not in included_tokens:
+            continue
+        group_included_records[roster_groups[token]] += 1
+        record_label_parts: list[np.ndarray] = []
         for segment in range(expected_segment_count):
             key = (token, segment)
             score_entry = score_map[key]
@@ -418,11 +565,22 @@ def evaluate_score_receipt(
                 raise ValueError("signal or label segment violates the frozen contract")
             label = np.asarray(label, dtype=np.uint8)
             raw_signal = np.asarray(raw_signal)
+            record_label_parts.append(label)
+            total_positive_points += int(np.count_nonzero(label))
+            total_included_points += len(label)
+            group_positive_points[roster_groups[token]] += int(np.count_nonzero(label))
+            group_included_points[roster_groups[token]] += len(label)
             is_definable = bool(np.any(label) and np.any(label == 0))
             if not is_definable:
                 single_class_segments += 1
+                if np.any(label):
+                    all_abnormal_segments += 1
+                else:
+                    all_normal_segments += 1
             else:
                 definable_segments += 1
+                group_definable_segments[roster_groups[token]] += 1
+                segment_labels[token][segment] = label
 
             scores = _load_arm_scores(
                 entry=score_entry,
@@ -433,6 +591,10 @@ def evaluate_score_receipt(
             if not 1 <= receipt_window <= SEGMENT_LENGTH:
                 raise ValueError("receipt window length is outside the segment")
             receipt_windows.append(receipt_window)
+            segment_arm_scores[token][segment] = scores
+            if not is_definable:
+                continue
+
             row = {
                 "id": f"synthetic-custody-segment-{segment}",
                 "dataset": "European-ST-T",
@@ -442,6 +604,7 @@ def evaluate_score_receipt(
             windows = [("receipt", receipt_window)] + [
                 (f"sw_{window}", window) for window in SENSITIVITY_WINDOWS
             ]
+            segment_metrics[token][segment] = {}
             for window_name, window_length in windows:
                 try:
                     metric_rows = _invoke_evaluate_one(
@@ -454,145 +617,281 @@ def evaluate_score_receipt(
                         evaluate_one=evaluate_one,
                     )
                 except Exception:
+                    failed_arms = set(score_entry.get("failed_arms", []))
                     results = {
-                        arm: ("evaluate_one_exception", None) for arm in allowed_arms
+                        arm: (
+                            ("score_computation_failure", None)
+                            if arm in failed_arms
+                            else ("evaluate_one_exception", None)
+                        )
+                        for arm in allowed_arms
                     }
                 else:
+                    failed_arms = set(score_entry.get("failed_arms", []))
                     results = {
-                        arm: _arm_result(metric_rows, arm) for arm in allowed_arms
+                        arm: (
+                            ("score_computation_failure", None)
+                            if arm in failed_arms
+                            else _arm_result(metric_rows, arm)
+                        )
+                        for arm in allowed_arms
                     }
-
-                segment_values: dict[str, float] = {}
-                any_failed = False
+                segment_metrics[token][segment][window_name] = results
                 for arm, (status, value) in results.items():
                     if status != "ok":
-                        any_failed = True
                         if window_name == "receipt":
                             if status in counters[arm]:
                                 counters[arm][status] += 1
-                            if is_definable:
-                                failure_pairs[arm] += 1
-                        else:
-                            window = int(window_name.removeprefix("sw_"))
-                            if status in sensitivity_counters[window][arm]:
-                                sensitivity_counters[window][arm][status] += 1
-                    elif value is not None:
-                        segment_values[arm] = value
-                if (
-                    is_definable
-                    and not any_failed
-                    and len(segment_values) == len(allowed_arms)
-                ):
-                    window_scores[window_name][token][segment] = segment_values
 
-    def aggregate_window(
-        scores_by_record: Mapping[str, Mapping[int, Mapping[str, float]]],
-    ) -> tuple[dict[str, dict[str, float]], dict[str, float | None], int, int]:
-        record_arm_scores = {}
-        for token, segment_map in scores_by_record.items():
-            if segment_map:
-                record_arm_scores[token] = {
-                    arm: float(
-                        np.mean([entry[arm] for entry in segment_map.values()])
-                    )
-                    for arm in allowed_arms
-                }
-        grouped: dict[str, dict[str, list[float]]] = defaultdict(
-            lambda: {arm: [] for arm in allowed_arms}
+        full_label = np.concatenate(record_label_parts)
+        if len(full_label) != SEGMENT_LENGTH * expected_segment_count:
+            raise ValueError("included record label length is inconsistent")
+        boundary_split_events += sum(
+            start // SEGMENT_LENGTH != (end - 1) // SEGMENT_LENGTH
+            for start, end in _events(full_label)
         )
-        for token, arm_values in record_arm_scores.items():
-            group = roster_groups[token]
-            for arm in allowed_arms:
-                grouped[group][arm].append(arm_values[arm])
-        group_values = {
-            group: {
-                arm: float(np.mean(values))
-                for arm, values in arms.items()
-                if values
-            }
-            for group, arms in grouped.items()
-        }
-        group_values = {
-            group: values
-            for group, values in group_values.items()
-            if set(values) == set(allowed_arms)
-        }
-        means = {
-            arm: (
-                float(np.mean([values[arm] for values in group_values.values()]))
-                if group_values
-                else None
-            )
-            for arm in allowed_arms
-        }
-        return record_arm_scores, group_values, len(group_values), len(record_arm_scores)
 
-    record_scores, group_scores, effective_groups, _ = aggregate_window(
-        window_scores["receipt"]
+    definable_keys = {
+        (token, segment)
+        for token, segments in segment_labels.items()
+        for segment in segments
+    }
+    failed_by_arm = {
+        arm: sum(
+            segment_metrics[token][segment]["receipt"][arm][0] != "ok"
+            for token, segment in definable_keys
+        )
+        for arm in allowed_arms
+    }
+    failure_fractions = {
+        arm: float(failed_by_arm[arm] / definable_segments) if definable_segments else 0.0
+        for arm in allowed_arms
+    }
+    primary_failed_union = sum(
+        any(
+            segment_metrics[token][segment]["receipt"][arm][0] != "ok"
+            for arm in (reference_arm, contrast_arm)
+        )
+        for token, segment in definable_keys
     )
-    sensitivity_summaries = {}
-    for window in SENSITIVITY_WINDOWS:
-        _, sensitivity_group_scores, sensitivity_group_count, sensitivity_records = (
-            aggregate_window(window_scores[f"sw_{window}"])
-        )
-        sensitivity_means = {
-            arm: (
-                float(
-                    np.mean(
-                        [values[arm] for values in sensitivity_group_scores.values()]
-                    )
-                )
-                if sensitivity_group_scores
-                else None
-            )
-            for arm in allowed_arms
-        }
-        sensitivity_summaries[str(window)] = {
-            "effective_subject_groups": sensitivity_group_count,
-            "records_with_defined_scores": sensitivity_records,
-            "group_equal_mean_vus_pr_by_arm": sensitivity_means,
-            "computation_failure_counts_by_arm": {
-                arm: {
-                    category: int(sensitivity_counters[window][arm][category])
-                    for category in STATUS_CATEGORIES
+    primary_failed_union_fraction = (
+        float(primary_failed_union / definable_segments) if definable_segments else 0.0
+    )
+    blocked_compute = primary_failed_union_fraction > COMPUTE_FAILURE_LIMIT
+
+    def pair_summary(arm: str) -> dict[str, Any]:
+        per_record: dict[str, dict[str, Any]] = {}
+        for token in included_tokens:
+            differences: list[float] = []
+            ref_values: list[float] = []
+            arm_values: list[float] = []
+            for segment in segment_labels.get(token, {}):
+                result_map = segment_metrics[token][segment]["receipt"]
+                if result_map[reference_arm][0] == "ok" and result_map[arm][0] == "ok":
+                    ref_value = float(result_map[reference_arm][1])
+                    arm_value = float(result_map[arm][1])
+                    ref_values.append(ref_value)
+                    arm_values.append(arm_value)
+                    differences.append(arm_value - ref_value)
+            if differences:
+                per_record[token] = {
+                    "difference": float(np.mean(differences)),
+                    "reference": float(np.mean(ref_values)),
+                    "contrast": float(np.mean(arm_values)),
+                    "common_segments": len(differences),
                 }
-                for arm in allowed_arms
+        grouped: dict[str, list[tuple[str, Mapping[str, Any]]]] = defaultdict(list)
+        for token, values in per_record.items():
+            grouped[roster_groups[token]].append((token, values))
+        group_rows: dict[str, dict[str, Any]] = {}
+        for group, members in grouped.items():
+            group_rows[group] = {
+                "mean_difference": float(np.mean([row["difference"] for _, row in members])),
+                "mean_reference_vus_pr": float(np.mean([row["reference"] for _, row in members])),
+                "mean_contrast_vus_pr": float(np.mean([row["contrast"] for _, row in members])),
+                "included_records_with_common_scores": len(members),
+                "included_records": int(group_included_records[group]),
+                "definable_segments": int(group_definable_segments[group]),
+                "common_definable_segment_count": int(
+                    sum(row["common_segments"] for _, row in members)
+                ),
+                "positive_rate": (
+                    float(
+                        group_positive_points[group]
+                        / group_included_points[group]
+                    )
+                    if group_included_points[group]
+                    else None
+                ),
+                "contract_excluded_records": int(group_excluded_records[group]),
+            }
+        return {
+            "per_record": per_record,
+            "groups": group_rows,
+            "effective_groups": len(group_rows),
+            "mean_difference": (
+                float(np.mean([row["mean_difference"] for row in group_rows.values()]))
+                if group_rows
+                else None
+            ),
+            "mean_reference": (
+                float(np.mean([row["mean_reference_vus_pr"] for row in group_rows.values()]))
+                if group_rows
+                else None
+            ),
+            "mean_contrast": (
+                float(np.mean([row["mean_contrast_vus_pr"] for row in group_rows.values()]))
+                if group_rows
+                else None
+            ),
+            "common_segments": int(
+                sum(row["common_segments"] for row in per_record.values())
+            ),
+        }
+
+    primary_pair = pair_summary(contrast_arm)
+    effective_groups = primary_pair["effective_groups"]
+    contrast = primary_pair["mean_difference"]
+    arm_group_means = {
+        reference_arm: primary_pair["mean_reference"],
+        contrast_arm: primary_pair["mean_contrast"],
+    }
+    leave_one_out = {}
+    for arm in allowed_arms:
+        if arm in {reference_arm, contrast_arm}:
+            continue
+        paired = pair_summary(arm)
+        leave_one_out[arm] = {
+            "reference_arm": reference_arm,
+            "contrast_arm": arm,
+            "effective_subject_groups": paired["effective_groups"],
+            "common_successful_definable_segments": paired["common_segments"],
+            "mean_difference_vs_B0": paired["mean_difference"],
+            "computation_failure_counts_by_arm": {
+                pair_arm: int(failed_by_arm[pair_arm])
+                for pair_arm in (reference_arm, arm)
             },
         }
 
-    effective_groups = len(group_scores)
-    failure_fractions = {
-        arm: (
-            float(failure_pairs[arm] / definable_segments)
-            if definable_segments
-            else 0.0
+    per_segment_metric_summaries: dict[str, dict[str, Any]] = {}
+    for arm in allowed_arms:
+        ap_by_record: dict[str, list[float]] = defaultdict(list)
+        candidate_by_record: dict[str, dict[str, list[float]]] = defaultdict(
+            lambda: {"1%": [], "5%": []}
         )
-        for arm in allowed_arms
-    }
-    blocked_compute = any(
-        fraction > COMPUTE_FAILURE_LIMIT for fraction in failure_fractions.values()
-    )
+        for token, segment in definable_keys:
+            label = segment_labels[token][segment]
+            score = segment_arm_scores[token][segment].get(arm)
+            if score is None:
+                continue
+            ap_by_record[token].append(
+                float(average_precision_score(label, score))
+            )
+            for key, fraction in (("1%", 0.01), ("5%", 0.05)):
+                value = _candidate_budget_event_recall(label, score, fraction)
+                if value is not None:
+                    candidate_by_record[token][key].append(value)
+        ap_values = [float(np.mean(values)) for values in ap_by_record.values() if values]
+        candidate_recall = {
+            key: [
+                float(np.mean(record_values[key]))
+                for record_values in candidate_by_record.values()
+                if record_values[key]
+            ]
+            for key in ("1%", "5%")
+        }
+        lab_vus_rows = [
+            segment_metrics[token][segment]["sw_100"][arm][1]
+            for token, segment in definable_keys
+            if segment_metrics[token][segment]["sw_100"][arm][0] == "ok"
+        ]
+        per_segment_metric_summaries[arm] = {
+            "mean_average_precision": float(np.mean(ap_values)) if ap_values else None,
+            "lab_vus_pr_sw_100": (
+                float(np.mean(lab_vus_rows)) if lab_vus_rows else None
+            ),
+            "candidate_budget_event_recall": {
+                key: float(np.mean(values)) if values else None
+                for key, values in candidate_recall.items()
+            },
+            "candidate_budget_defined_segment_count": {
+                key: sum(
+                    len(record_values[key])
+                    for record_values in candidate_by_record.values()
+                )
+                for key in ("1%", "5%")
+            },
+        }
 
-    arm_group_means = {
-        arm: (
-            float(np.mean([values[arm] for values in group_scores.values()]))
-            if group_scores
-            else None
+    sensitivity_summaries = {}
+    for window in SENSITIVITY_WINDOWS:
+        window_name = f"sw_{window}"
+        window_pair_values: dict[str, list[float]] = defaultdict(list)
+        per_record: dict[str, list[float]] = defaultdict(list)
+        for token, segment in definable_keys:
+            results = segment_metrics[token][segment][window_name]
+            for arm in (reference_arm, contrast_arm):
+                if results[arm][0] != "ok":
+                    window_counters[window][arm][results[arm][0]] += 1
+            if results[reference_arm][0] == "ok" and results[contrast_arm][0] == "ok":
+                delta = float(results[contrast_arm][1]) - float(results[reference_arm][1])
+                per_record[token].append(delta)
+        grouped_window: dict[str, list[float]] = defaultdict(list)
+        for token, values in per_record.items():
+            if values:
+                grouped_window[roster_groups[token]].append(float(np.mean(values)))
+        for group, values in grouped_window.items():
+            window_pair_values[group].append(float(np.mean(values)))
+        sensitivity_summaries[str(window)] = {
+            "effective_subject_groups": len(window_pair_values),
+            "mean_paired_difference_vs_B0": (
+                float(np.mean([values[0] for values in window_pair_values.values()]))
+                if window_pair_values
+                else None
+            ),
+            "common_successful_definable_segments": sum(
+                len(values) for values in per_record.values()
+            ),
+            "computation_failure_counts_by_arm": {
+                arm: {
+                    category: int(window_counters[window][arm][category])
+                    for category in STATUS_CATEGORIES
+                }
+                for arm in (reference_arm, contrast_arm)
+            },
+        }
+
+    # Failures do not remove the primary segment set for these preregistered
+    # sensitivity analyses: failed pair differences are imputed as 0 or -1.
+    failure_sensitivity: dict[str, float | None] = {}
+    for label_name, failed_difference in (("failed_as_zero", 0.0), ("failed_worst_case", -1.0)):
+        record_differences: dict[str, list[float]] = defaultdict(list)
+        for token, segment in definable_keys:
+            result_map = segment_metrics[token][segment]["receipt"]
+            if (
+                result_map[reference_arm][0] == "ok"
+                and result_map[contrast_arm][0] == "ok"
+            ):
+                delta = float(result_map[contrast_arm][1]) - float(
+                    result_map[reference_arm][1]
+                )
+            else:
+                delta = failed_difference
+            record_differences[token].append(delta)
+        group_differences: dict[str, list[float]] = defaultdict(list)
+        for token, values in record_differences.items():
+            group_differences[roster_groups[token]].append(float(np.mean(values)))
+        group_means = [
+            float(np.mean(values)) for values in group_differences.values()
+        ]
+        failure_sensitivity[label_name] = (
+            float(np.mean(group_means)) if group_means else None
         )
-        for arm in allowed_arms
-    }
-    contrast = (
-        arm_group_means[contrast_arm] - arm_group_means[reference_arm]
-        if group_scores
-        else None
-    )
+
     ci: tuple[float, float] | None = None
     if effective_groups >= 30:
         group_differences = np.asarray(
-            [
-                values[contrast_arm] - values[reference_arm]
-                for values in group_scores.values()
-            ],
+            [row["mean_difference"] for row in primary_pair["groups"].values()],
             dtype=np.float64,
         )
         generator = np.random.default_rng(BOOTSTRAP_SEED)
@@ -613,28 +912,56 @@ def evaluate_score_receipt(
             ci=ci,
         )
     )
+    positive_rate = (
+        float(total_positive_points / total_included_points)
+        if total_included_points
+        else None
+    )
+    group_difference_rows = []
+    for group, values in sorted(primary_pair["groups"].items()):
+        group_difference_rows.append(
+            {
+                "subject_group_token": group,
+                **values,
+            }
+        )
     return {
         "schema_version": SUMMARY_SCHEMA,
         "evaluation_status": decision,
         "metadata_qualified_records": len(roster_groups),
         "metadata_qualified_subject_groups": len(set(roster_groups.values())),
+        "included_records": included_record_count,
+        "contract_excluded_records": len(excluded_tokens),
+        "contract_exclusion_counts_by_reason": dict(sorted(exclusion_reasons.items())),
         "allowed_arm_count": len(allowed_arms),
-        "evaluated_segment_count": len(score_map),
+        "score_segment_count": len(score_map),
+        "label_segment_count": len(label_map),
         "evaluate_one_calls_including_test_only_metrics": (
-            len(score_map) * (1 + len(SENSITIVITY_WINDOWS))
+            definable_segments * (1 + len(SENSITIVITY_WINDOWS))
         ),
         "definable_segment_count": definable_segments,
         "single_class_segment_count": single_class_segments,
+        "all_normal_segment_count": all_normal_segments,
+        "all_abnormal_segment_count": all_abnormal_segments,
+        "boundary_split_event_count": int(boundary_split_events),
+        "positive_point_fraction_over_included_records": positive_rate,
         "computation_failure_counts_by_arm": {
             arm: {category: int(counters[arm][category]) for category in STATUS_CATEGORIES}
             for arm in allowed_arms
         },
         "computation_failure_fraction_by_arm": failure_fractions,
         "computation_failure_limit": COMPUTE_FAILURE_LIMIT,
+        "primary_failed_segment_union_count": int(primary_failed_union),
+        "primary_failed_segment_union_fraction": primary_failed_union_fraction,
+        "primary_failed_segment_union_limit": COMPUTE_FAILURE_LIMIT,
         "computation_gate_passed": not blocked_compute,
-        "records_with_defined_scores": len(record_scores),
+        "records_with_defined_scores": len(primary_pair["per_record"]),
         "effective_subject_groups": effective_groups,
         "group_equal_mean_vus_pr_by_arm": arm_group_means,
+        "group_level_primary_differences": group_difference_rows,
+        "leave_one_out_vs_B0": leave_one_out,
+        "failure_sensitivity_mean_group_difference": failure_sensitivity,
+        "descriptive_metrics_by_arm": per_segment_metric_summaries,
         "median_receipt_window_length": (
             float(np.median(receipt_windows)) if receipt_windows else None
         ),
@@ -648,6 +975,15 @@ def evaluate_score_receipt(
             "reference_arm": reference_arm,
             "contrast_arm": contrast_arm,
             "mean_difference": contrast,
+            "common_successful_definable_segments": primary_pair["common_segments"],
+            "common_successful_failure_fraction": (
+                float(
+                    (definable_segments - primary_pair["common_segments"])
+                    / definable_segments
+                )
+                if definable_segments
+                else 0.0
+            ),
             "bootstrap_ci_95": list(ci) if ci is not None else None,
             "bootstrap_draws": BOOTSTRAP_DRAWS,
             "bootstrap_seed": BOOTSTRAP_SEED,
@@ -698,43 +1034,11 @@ def evaluate_from_custody(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--score-receipt", type=Path, required=True)
-    parser.add_argument("--signal-receipt", type=Path, required=True)
-    parser.add_argument("--label-receipt", type=Path, required=True)
-    parser.add_argument("--roster", type=Path, required=True)
-    parser.add_argument("--score-root", type=Path, required=True)
-    parser.add_argument("--signal-root", type=Path, required=True)
-    parser.add_argument("--label-root", type=Path, required=True)
-    parser.add_argument(
-        "--harness-dir",
-        type=Path,
-        default=HERE.parents[2] / "stage4" / "harness",
+    parser.error(
+        "direct evaluator execution is disabled; use "
+        "s7_edb_unseal_orchestrator.py after all pre-label gates pass"
     )
-    parser.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args()
-    result = evaluate_from_custody(
-        score_receipt_path=args.score_receipt,
-        signal_receipt_path=args.signal_receipt,
-        label_receipt_path=args.label_receipt,
-        roster_path=args.roster,
-        score_root=args.score_root,
-        signal_root=args.signal_root,
-        label_root=args.label_root,
-        harness_dir=args.harness_dir,
-        output_path=args.output,
-    )
-    print(
-        json.dumps(
-            {
-                "evaluation_status": result["evaluation_status"],
-                "metadata_qualified_records": result["metadata_qualified_records"],
-                "effective_subject_groups": result["effective_subject_groups"],
-                "computation_gate_passed": result["computation_gate_passed"],
-            },
-            sort_keys=True,
-        )
-    )
-    return 0
+    return 2
 
 
 if __name__ == "__main__":

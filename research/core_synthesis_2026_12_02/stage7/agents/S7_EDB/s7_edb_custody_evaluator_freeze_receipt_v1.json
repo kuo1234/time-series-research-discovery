@@ -18,7 +18,7 @@
   "frozen_annotation_core_sha256": "3fcc4f27f53ea4a5945ddbf62aa20002893590b2b49282bc5968dd8f2675d0b6",
   "frozen_audit_entry_sha256": "e905ecef6856f45cc25c89e2fb5b51b482db319dd7a7f7b5518c1bb467b4e2f6",
   "frozen_codebook_sha256": "b71fa0b9c7a58bc3147dddb004bb8aa01640ad845fcd3199226bd7157303d4bb",
-  "frozen_label_converter_sha256": "6f11505d658bf0d534e19d533cd3d160481384665acdcb32d42b24335da79c85",
+  "frozen_label_converter_sha256": "4b85c4df2625fac47cd222fcaa10bdf5083dff3f742ef37647f708780990827f",
   "metadata_roster_receipt_sha256": "3a71672c2a5c0f654892f17b631b7e2d5db4b5dfb93db67cc2cb22e47ce0dceb",
   "metadata_roster_sha256": "32a8636a0f1113529f657b06b23050ed876b83bedc6c11f41e5796159cedf8e7",
   "metric_entry": "stage4/harness/s4_metrics.py::evaluate_one",
@@ -28,10 +28,24 @@
   "receipt_arm_allowlist_enforced": true,
   "schema_version": "S7_EDB_CUSTODY_EVALUATOR_FREEZE_RECEIPT_V1",
   "stage7_preregistration_sha256": "1ac9dec55b9a942aee0710e4990ab644ab67b2f143bc57266bd410a2019c09c4",
-  "synthetic_tests_passed": 33,
-  "test_file_sha256": "9a4db238013dc481b7a0a0f5fed9ba418698260eacf91bf2d92c475fc6805f7d",
+  "synthetic_test_files": {
+    "test_edb_annotation_core.py": {
+      "sha256": "3244f1955315a5569e9f041e9abef5b348a97aa7c3b44866b7b58b0dbd4b6eb5",
+      "test_methods_passed": 25
+    },
+    "test_s7_edb_preparation.py": {
+      "sha256": "ac79c12c6f5b1d2cf31d000d67a5a601a9540e1dda51c600c46cfdb9564ac47b",
+      "test_methods_passed": 16
+    }
+  },
+  "synthetic_tests_passed": 41,
+  "test_file_sha256": "ac79c12c6f5b1d2cf31d000d67a5a601a9540e1dda51c600c46cfdb9564ac47b",
   "tool": "s7_edb_custody_evaluator.py",
-  "tool_sha256": "d996f540fd652f2274bd40a6dfa78107b7666d9629235944b18126f1f2694726",
+  "tool_sha256": "2d0b9347ebd30e2ce6213417302877e7a27fd6356815003319d8ca7fe469de1e",
+  "orchestrator_sha256": "a6d10e8d908a50b8b8a72aac578f0d355a039615e2800836fcb16eddda76b418",
+  "mdd_tool_sha256": "c1cc775da75b98e4453477c7d97704c5065ae3825ec811f9913a785873b425d4",
+  "readiness_review_status": "PENDING_EXTERNAL_SONNET_READ_ONLY_REVIEW",
+  "sanitized_receipt_chain_status": "INCOMPLETE_PENDING_CUSTODIAN_LEDGER_RECONCILIATION",
   "unseal_capability_present": false,
   "unseal_performed": false
 }

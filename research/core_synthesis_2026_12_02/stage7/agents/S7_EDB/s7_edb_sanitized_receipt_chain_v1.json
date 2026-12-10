@@ -1,0 +1,61 @@
+{
+  "schema_version": "S7_EDB_SANITIZED_RECEIPT_CHAIN_V1",
+  "status": "INCOMPLETE_PENDING_CUSTODIAN_LEDGER_RECONCILIATION",
+  "contains_record_ids": false,
+  "contains_contract_excluded_ids": false,
+  "header_derivation": {
+    "old_ingress_header_schema_manifest_sha256": "edca6aad9b2dc59d6d61ce085653e43bd4e3068f46aa22268462242f8dd5cdd3",
+    "new_rebuilt_header_schema_sha256": "1948710cdd73ca2366628724a0cb87ba7b54eeafd9e9d32b2695933324b7cf9a",
+    "relationship": "REBUILT_FROM_E1B_HEADER_SCHEMA; OWNER_ACCEPTED_OPERATIONAL_RECONSTRUCTION; ANNOTATION_HASH_MATCH_IS_SEPARATE_EVIDENCE",
+    "producer": "stage5/agents/S5_DATA/build_edb_roster_custody.py",
+    "producer_sha256": "37f9dd674557fc11ca22817203adf6b9ef56e19ad18ac29cfb8573e275f06fad",
+    "configuration_sha256": "0ce22f562276acd84900ba773859a0f6f31ad02c76c28045afd7535a1c105e91"
+  },
+  "input_inventory": {
+    "records_inventory_sha256": "777bc439274b078f2545b79d44cb85384912ec8045cd77bfc46fae0b3a332266",
+    "annotation_hash_manifest_sha256": "51fa18fa8819c229e8f4b76e0f5c76c974be157b7450cadf3e4f6596a7e93524",
+    "annotation_files_hashed_only": 90,
+    "annotation_contents_parsed_by_ingress": false,
+    "metadata_roster_annotation_hashes_matching_ingress": 89,
+    "wfdb_file_count": 270
+  },
+  "roster_binding": {
+    "model_metadata_roster_sha256": "32a8636a0f1113529f657b06b23050ed876b83bedc6c11f41e5796159cedf8e7",
+    "model_roster_receipt_sha256": "3a71672c2a5c0f654892f17b631b7e2d5db4b5dfb93db67cc2cb22e47ce0dceb",
+    "sorted_record_group_pair_digest_sha256": "e388b881a32c813f93fc91a1b35732dfbac04ef124a361cc287fbd432c862e54",
+    "metadata_qualified_records": 89,
+    "metadata_subject_groups": 78,
+    "group_digest_method": "SHA256_OF_SORTED_UTF8_RECORD_TOKEN_TAB_GROUP_TOKEN_NEWLINE_PAIRS"
+  },
+  "audit_tools": {
+    "frozen_audit_runner_sha256": "e905ecef6856f45cc25c89e2fb5b51b482db319dd7a7f7b5518c1bb467b4e2f6",
+    "frozen_codebook_sha256": "b71fa0b9c7a58bc3147dddb004bb8aa01640ad845fcd3199226bd7157303d4bb",
+    "frozen_annotation_core_sha256": "3fcc4f27f53ea4a5945ddbf62aa20002893590b2b49282bc5968dd8f2675d0b6",
+    "frozen_converter_sha256": "6f11505d658bf0d534e19d533cd3d160481384665acdcb32d42b24335da79c85",
+    "custody_wrapper_sha256": "NOT_RECORDED_IN_PUBLIC_ARTIFACTS"
+  },
+  "successful_audit": {
+    "status": "PASS",
+    "date_utc": "2026-12-10",
+    "completed_at_utc": "NOT_RECORDED_IN_PUBLIC_ARTIFACTS",
+    "unique_ledger_entry_sha256": "NOT_RECORDED_IN_PUBLIC_ARTIFACTS",
+    "audit_summary_sha256": "3a739f158e9c76a688c38895b15a861f7e5104c895bc45b5fd86fe9ddce79e9e",
+    "rule_audit_rerun": false
+  },
+  "historical_prechecks": [
+    {
+      "attempt": 1,
+      "result": "FAILED_BEFORE_FROZEN_AUDIT_ENTRY",
+      "reason": "WRAPPER_FIELD_NAME_MISMATCH",
+      "classification_result_produced": false
+    },
+    {
+      "attempt": 2,
+      "result": "FAILED_BEFORE_FROZEN_AUDIT_ENTRY",
+      "reason": "RECEIPT_CHAIN_MISMATCH",
+      "classification_result_produced": false,
+      "atr_access_status": "UNABLE_TO_DETERMINE"
+    }
+  ],
+  "completeness_note": "Public artifacts do not contain the custody wrapper hash, exact successful audit timestamp, unique successful ledger-entry hash, or audit-summary digest. Preserve these gaps until the custodian supplies existing evidence; do not rerun the frozen rule audit."
+}
