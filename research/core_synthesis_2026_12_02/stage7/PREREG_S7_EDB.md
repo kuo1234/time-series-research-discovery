@@ -319,3 +319,12 @@
    - 失敗段記 0 與記最壞情形的兩種敏感度。
    - 單位門檻套用在**最後實際納入分析的群數**上（< 30 或 30–39 的規則），不是稽核摘要中的 62。
 8. **MDD（R11-6G）**：在任何 EDB 分數之前，以實際的 DEV 逐群差值 SD 計算，並附 σ ∈ {.05, .10, .15, .20} 的網格與「方差不可移轉」的限制。
+
+## 修正案 S7-EDB-A3：converter 的 SHA 更新（2026-12-11；早於任何 EDB 分數與解封）
+- S7-EDB-A1 凍結的 converter SHA 是 `6f11505d…`。為了實作 S7-EDB-A2 第 1 點（記錄層級的 `INCLUDE`／`CONTRACT_EXCLUDED` disposition 與標籤收據），保管人在 `edb_s7_label_converter.py` 新增了 `build_label_bundle` 等收據包裝。新的 SHA 是 `4b85c4df2625fac47cd222fcaa10bdf5083dff3f742ef37647f708780990827f`。
+- **標籤規則沒有改變**，主模型已核對：
+  - `convert_record` 與 `segment_mask` 兩個函式與 A1 版逐字相同，仍然只呼叫共用核心的 `parse_record` 與 `point_labels_by_signal`；
+  - 共用核心 `3fcc4f27…`、codebook `b71fa0b9…`、稽核入口 `e905ecef…` 都沒有改變。
+- 所以唯一一次的稽核（PASS，11/89）仍然有效，不重跑。
+- 解封時以新的 converter SHA 為準，並寫入收據。
+- 這個改動是在任何標籤釋放與任何 EDB 分數之前，由保管人為了實作 A2 而做的。
