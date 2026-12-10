@@ -14,7 +14,6 @@ import csv
 import hashlib
 import json
 import math
-import os
 import re
 import sys
 import threading
@@ -394,7 +393,7 @@ def _decision(
     return f"EXPLORATORY_{result}" if effective_groups < 40 else result
 
 
-def evaluate_score_receipt(
+def _evaluate_score_receipt(
     *,
     score_receipt: Mapping[str, Any],
     signal_receipt: Mapping[str, Any],
@@ -482,7 +481,7 @@ def evaluate_score_receipt(
         schema=LABEL_RECEIPT_SCHEMA,
         list_key="label_files",
     )
-    record_tokens = tuple(roster_groups)
+    record_tokens = tuple(sorted(roster_groups))
     _validate_keyset(score_map, record_tokens, segment_count=expected_segment_count)
     _validate_keyset(signal_map, record_tokens, segment_count=expected_segment_count)
     dispositions, included_tokens = _label_dispositions(
@@ -531,7 +530,7 @@ def evaluate_score_receipt(
     group_definable_segments = Counter()
     included_record_count = len(included_tokens)
 
-    for token in excluded_tokens:
+    for token in sorted(excluded_tokens):
         reason = dispositions[token]["reason_category"]
         exclusion_reasons[str(reason)] += 1
         group_excluded_records[roster_groups[token]] += 1
@@ -651,11 +650,11 @@ def evaluate_score_receipt(
             for start, end in _events(full_label)
         )
 
-    definable_keys = {
+    definable_keys = sorted({
         (token, segment)
         for token, segments in segment_labels.items()
         for segment in segments
-    }
+    })
     failed_by_arm = {
         arm: sum(
             segment_metrics[token][segment]["receipt"][arm][0] != "ok"
@@ -681,7 +680,7 @@ def evaluate_score_receipt(
 
     def pair_summary(arm: str) -> dict[str, Any]:
         per_record: dict[str, dict[str, Any]] = {}
-        for token in included_tokens:
+        for token in sorted(included_tokens):
             differences: list[float] = []
             ref_values: list[float] = []
             arm_values: list[float] = []
@@ -704,7 +703,7 @@ def evaluate_score_receipt(
         for token, values in per_record.items():
             grouped[roster_groups[token]].append((token, values))
         group_rows: dict[str, dict[str, Any]] = {}
-        for group, members in grouped.items():
+        for group, members in sorted(grouped.items()):
             group_rows[group] = {
                 "mean_difference": float(np.mean([row["difference"] for _, row in members])),
                 "mean_reference_vus_pr": float(np.mean([row["reference"] for _, row in members])),
@@ -730,17 +729,35 @@ def evaluate_score_receipt(
             "groups": group_rows,
             "effective_groups": len(group_rows),
             "mean_difference": (
-                float(np.mean([row["mean_difference"] for row in group_rows.values()]))
+                float(
+                    np.mean(
+                        [group_rows[group]["mean_difference"] for group in sorted(group_rows)]
+                    )
+                )
                 if group_rows
                 else None
             ),
             "mean_reference": (
-                float(np.mean([row["mean_reference_vus_pr"] for row in group_rows.values()]))
+                float(
+                    np.mean(
+                        [
+                            group_rows[group]["mean_reference_vus_pr"]
+                            for group in sorted(group_rows)
+                        ]
+                    )
+                )
                 if group_rows
                 else None
             ),
             "mean_contrast": (
-                float(np.mean([row["mean_contrast_vus_pr"] for row in group_rows.values()]))
+                float(
+                    np.mean(
+                        [
+                            group_rows[group]["mean_contrast_vus_pr"]
+                            for group in sorted(group_rows)
+                        ]
+                    )
+                )
                 if group_rows
                 else None
             ),
@@ -791,12 +808,16 @@ def evaluate_score_receipt(
                 value = _candidate_budget_event_recall(label, score, fraction)
                 if value is not None:
                     candidate_by_record[token][key].append(value)
-        ap_values = [float(np.mean(values)) for values in ap_by_record.values() if values]
+        ap_values = [
+            float(np.mean(ap_by_record[token]))
+            for token in sorted(ap_by_record)
+            if ap_by_record[token]
+        ]
         candidate_recall = {
             key: [
-                float(np.mean(record_values[key]))
-                for record_values in candidate_by_record.values()
-                if record_values[key]
+                float(np.mean(candidate_by_record[token][key]))
+                for token in sorted(candidate_by_record)
+                if candidate_by_record[token][key]
             ]
             for key in ("1%", "5%")
         }
@@ -816,8 +837,8 @@ def evaluate_score_receipt(
             },
             "candidate_budget_defined_segment_count": {
                 key: sum(
-                    len(record_values[key])
-                    for record_values in candidate_by_record.values()
+                    len(candidate_by_record[token][key])
+                    for token in sorted(candidate_by_record)
                 )
                 for key in ("1%", "5%")
             },
@@ -840,12 +861,19 @@ def evaluate_score_receipt(
         for token, values in per_record.items():
             if values:
                 grouped_window[roster_groups[token]].append(float(np.mean(values)))
-        for group, values in grouped_window.items():
+        for group, values in sorted(grouped_window.items()):
             window_pair_values[group].append(float(np.mean(values)))
         sensitivity_summaries[str(window)] = {
             "effective_subject_groups": len(window_pair_values),
             "mean_paired_difference_vs_B0": (
-                float(np.mean([values[0] for values in window_pair_values.values()]))
+                float(
+                    np.mean(
+                        [
+                            window_pair_values[group][0]
+                            for group in sorted(window_pair_values)
+                        ]
+                    )
+                )
                 if window_pair_values
                 else None
             ),
@@ -882,7 +910,8 @@ def evaluate_score_receipt(
         for token, values in record_differences.items():
             group_differences[roster_groups[token]].append(float(np.mean(values)))
         group_means = [
-            float(np.mean(values)) for values in group_differences.values()
+            float(np.mean(group_differences[group]))
+            for group in sorted(group_differences)
         ]
         failure_sensitivity[label_name] = (
             float(np.mean(group_means)) if group_means else None
@@ -891,7 +920,10 @@ def evaluate_score_receipt(
     ci: tuple[float, float] | None = None
     if effective_groups >= 30:
         group_differences = np.asarray(
-            [row["mean_difference"] for row in primary_pair["groups"].values()],
+            [
+                primary_pair["groups"][group]["mean_difference"]
+                for group in sorted(primary_pair["groups"])
+            ],
             dtype=np.float64,
         )
         generator = np.random.default_rng(BOOTSTRAP_SEED)
@@ -989,47 +1021,6 @@ def evaluate_score_receipt(
             "bootstrap_seed": BOOTSTRAP_SEED,
         },
     }
-
-
-def evaluate_from_custody(
-    *,
-    score_receipt_path: Path,
-    signal_receipt_path: Path,
-    label_receipt_path: Path,
-    roster_path: Path,
-    score_root: Path,
-    signal_root: Path,
-    label_root: Path,
-    harness_dir: Path,
-    output_path: Path | None = None,
-    evaluate_one: Callable[..., list[dict[str, Any]]] | None = None,
-) -> dict[str, Any]:
-    roster_groups = _read_roster(roster_path, require_production=True)
-    score_receipt = _load_receipt(score_receipt_path)
-    signal_receipt = _load_receipt(signal_receipt_path)
-    label_receipt = _load_receipt(label_receipt_path)
-    if signal_receipt.get("status") != "COMPLETE":
-        raise ValueError("signal export receipt is not complete")
-    if label_receipt.get("status") != "COMPLETE":
-        raise ValueError("label receipt is not complete")
-    result = evaluate_score_receipt(
-        score_receipt=score_receipt,
-        signal_receipt=signal_receipt,
-        label_receipt=label_receipt,
-        roster_groups=roster_groups,
-        score_root=score_root,
-        signal_root=signal_root,
-        label_root=label_root,
-        harness_dir=harness_dir,
-    )
-    if output_path is not None:
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-        with output_path.open("x", encoding="utf-8") as stream:
-            json.dump(result, stream, indent=2, sort_keys=True)
-            stream.write("\n")
-            stream.flush()
-            os.fsync(stream.fileno())
-    return result
 
 
 def main() -> int:

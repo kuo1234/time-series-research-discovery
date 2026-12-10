@@ -6,7 +6,8 @@
     "undefined_no_positive_events",
     "missing_VUS-PR_row",
     "nonfinite_VUS-PR_value",
-    "evaluate_one_exception"
+    "evaluate_one_exception",
+    "score_computation_failure"
   ],
   "edb_scores_produced": false,
   "execution_status": "NOT_EXECUTED_NO_LABELS_READ_NO_SCORES_PRODUCED",
@@ -34,18 +35,20 @@
       "test_methods_passed": 25
     },
     "test_s7_edb_preparation.py": {
-      "sha256": "ac79c12c6f5b1d2cf31d000d67a5a601a9540e1dda51c600c46cfdb9564ac47b",
-      "test_methods_passed": 16
+      "sha256": "0dd158edc620ab5666f3f8744eb29dae94510e6d471f7ac6c7f965dcd9341300",
+      "test_methods_passed": 27
     }
   },
-  "synthetic_tests_passed": 41,
-  "test_file_sha256": "ac79c12c6f5b1d2cf31d000d67a5a601a9540e1dda51c600c46cfdb9564ac47b",
+  "synthetic_tests_passed": 52,
+  "test_file_sha256": "0dd158edc620ab5666f3f8744eb29dae94510e6d471f7ac6c7f965dcd9341300",
   "tool": "s7_edb_custody_evaluator.py",
-  "tool_sha256": "2d0b9347ebd30e2ce6213417302877e7a27fd6356815003319d8ca7fe469de1e",
-  "orchestrator_sha256": "a6d10e8d908a50b8b8a72aac578f0d355a039615e2800836fcb16eddda76b418",
+  "tool_sha256": "6922776f7a9415b5e4683f25d5a3b08fc5a4559afa98e950c219ad9c9f15169c",
+  "orchestrator_sha256": "63e2ababcc6905430f79254da2ff3e762316954331c7ba550e2a6eeb5a1695b1",
   "mdd_tool_sha256": "c1cc775da75b98e4453477c7d97704c5065ae3825ec811f9913a785873b425d4",
-  "readiness_review_status": "PENDING_EXTERNAL_SONNET_READ_ONLY_REVIEW",
-  "sanitized_receipt_chain_status": "INCOMPLETE_PENDING_CUSTODIAN_LEDGER_RECONCILIATION",
+  "readiness_review_status": "PENDING_INCREMENTAL_EXTERNAL_SONNET_READ_ONLY_REVIEW",
+  "sanitized_receipt_chain_status": "COMPLETE_HASH_AND_ROSTER_BINDING_VERIFIED",
+  "custody_permission_check_tool_sha256": "e2450d24bc3dc06a3eace42d3c37e5dbca7664c94546b3912a9e3fbd5e058113",
+  "custody_permission_probe_real_custody_executed": false,
   "unseal_capability_present": false,
   "unseal_performed": false
 }

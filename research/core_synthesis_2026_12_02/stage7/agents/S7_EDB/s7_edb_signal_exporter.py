@@ -13,6 +13,7 @@ import hashlib
 import json
 import os
 import re
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Mapping
@@ -26,6 +27,8 @@ SEGMENT_LENGTH = 40_000
 SEGMENT_COUNT = 45
 TOKEN_RE = re.compile(r"EDB-HMAC-SHA256:([0-9a-f]{64})\Z")
 RECEIPT_SCHEMA = "S7_EDB_SIGNAL_EXPORT_RECEIPT_V1"
+_ACTIVE_OPEN_CAPTURE: dict[str, Any] | None = None
+_OPEN_AUDIT_INSTALLED = False
 
 
 def sha256_file(path: Path) -> str:
@@ -34,6 +37,90 @@ def sha256_file(path: Path) -> str:
         for block in iter(lambda: stream.read(1 << 20), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def _runtime_open_hook(event: str, args: tuple[Any, ...]) -> None:
+    capture = _ACTIVE_OPEN_CAPTURE
+    if capture is None or event != "open" or not args:
+        return
+    raw_path = args[0]
+    if not isinstance(raw_path, (str, bytes, os.PathLike)):
+        return
+    try:
+        input_path = Path(os.fsdecode(raw_path))
+    except (OSError, TypeError, ValueError):
+        return
+    if input_path.suffix.lower() == ".atr":
+        capture["annotation_open_attempts"] += 1
+        raise PermissionError("runtime custody guard denies WFDB annotation access")
+    try:
+        path = input_path.resolve()
+        path.relative_to(capture["records_root"])
+    except (OSError, TypeError, ValueError):
+        return
+    suffix = path.suffix.lower()
+    if suffix not in {".hea", ".dat"}:
+        return
+    mode = args[1] if len(args) > 1 else None
+    flags = args[2] if len(args) > 2 and isinstance(args[2], int) else 0
+    if isinstance(mode, str) and any(char in mode for char in "wax+"):
+        return
+    if flags and flags & os.O_ACCMODE != os.O_RDONLY:
+        return
+    capture["opened_paths"].add(path)
+
+
+def _begin_runtime_open_audit(records_root: Path) -> dict[str, Any]:
+    global _ACTIVE_OPEN_CAPTURE, _OPEN_AUDIT_INSTALLED
+    if _ACTIVE_OPEN_CAPTURE is not None:
+        raise RuntimeError("another signal-export open audit is already active")
+    if not _OPEN_AUDIT_INSTALLED:
+        sys.addaudithook(_runtime_open_hook)
+        _OPEN_AUDIT_INSTALLED = True
+    capture = {
+        "records_root": records_root.resolve(),
+        "opened_paths": set(),
+        "annotation_open_attempts": 0,
+    }
+    _ACTIVE_OPEN_CAPTURE = capture
+    return capture
+
+
+def _end_runtime_open_audit() -> None:
+    global _ACTIVE_OPEN_CAPTURE
+    _ACTIVE_OPEN_CAPTURE = None
+
+
+def _runtime_open_evidence(
+    capture: Mapping[str, Any],
+    *,
+    token_by_path: Mapping[Path, str],
+    expected_headers: set[Path],
+) -> dict[str, Any]:
+    opened_paths = set(capture["opened_paths"])
+    if not expected_headers.issubset(opened_paths):
+        raise RuntimeError("runtime open audit did not observe every WFDB header")
+    if capture["annotation_open_attempts"]:
+        raise RuntimeError("runtime open audit observed an annotation access attempt")
+    if not opened_paths.issubset(set(token_by_path)):
+        raise RuntimeError("runtime open audit observed an unlisted custody signal path")
+    files = []
+    for path in sorted(opened_paths, key=lambda item: (token_by_path[item], item.suffix)):
+        files.append(
+            {
+                "record_token": token_by_path[path],
+                "extension": path.suffix.lower(),
+                "sha256": sha256_file(path),
+                "bytes": path.stat().st_size,
+            }
+        )
+    return {
+        "capture_status": "RUNTIME_OPEN_AUDIT_COMPLETE",
+        "mechanism": "python.audit.open",
+        "annotation_open_attempt_count": 0,
+        "opened_source_files": files,
+        "opened_source_file_count": len(files),
+    }
 
 
 def token_filename(token: str) -> str:
@@ -178,6 +265,7 @@ def write_export_receipt(
     tool_sha256: str,
     export_rows: Iterable[Mapping[str, Any]],
     source_metadata_sha256: Mapping[str, str],
+    runtime_open_evidence: Mapping[str, Any],
 ) -> dict[str, Any]:
     """Write a detached receipt listing and hashing every exported file."""
     if (
@@ -207,6 +295,45 @@ def write_export_receipt(
         for digest in [tool_sha256, *source_metadata_sha256.values()]
     ):
         raise ValueError("malformed receipt hash")
+    runtime_files = runtime_open_evidence.get("opened_source_files")
+    if (
+        runtime_open_evidence.get("capture_status") != "RUNTIME_OPEN_AUDIT_COMPLETE"
+        or runtime_open_evidence.get("mechanism") != "python.audit.open"
+        or runtime_open_evidence.get("annotation_open_attempt_count") != 0
+        or not isinstance(runtime_files, list)
+        or runtime_open_evidence.get("opened_source_file_count") != len(runtime_files)
+    ):
+        raise ValueError("runtime source-file open evidence is incomplete")
+    runtime_headers = set()
+    runtime_data = set()
+    runtime_rows = set()
+    for row in runtime_files:
+        if (
+            not isinstance(row, dict)
+            or row.get("record_token") not in tokens
+            or row.get("extension") not in {".hea", ".dat"}
+            or not re.fullmatch(r"[0-9a-f]{64}", str(row.get("sha256", "")))
+            or not isinstance(row.get("bytes"), int)
+            or row["bytes"] <= 0
+        ):
+            raise ValueError("runtime source-file open evidence is malformed")
+        identity = (
+            row["record_token"],
+            row["extension"],
+            row["sha256"],
+            row["bytes"],
+        )
+        if identity in runtime_rows:
+            raise ValueError("runtime source-file open evidence has duplicate entries")
+        runtime_rows.add(identity)
+        if row["extension"] == ".hea":
+            runtime_headers.add(row["record_token"])
+        else:
+            runtime_data.add(row["record_token"])
+    if runtime_headers != tokens or runtime_data != tokens:
+        raise ValueError(
+            "runtime open evidence does not include every roster header and data file"
+        )
 
     listed_paths = {str(row["path"]) for row in rows}
     actual_paths = {
@@ -239,6 +366,7 @@ def write_export_receipt(
         "record_count": len({row["record_token"] for row in rows}),
         "segment_file_count": len(rows),
         "export_directory_files": manifest,
+        "runtime_open_evidence": dict(runtime_open_evidence),
         "created_at_utc": datetime.now(timezone.utc)
         .isoformat(timespec="seconds")
         .replace("+00:00", "Z"),
@@ -268,32 +396,51 @@ def export_records(
         raise FileExistsError("refusing to overwrite a non-empty export directory")
     output_dir.mkdir(parents=True, exist_ok=True)
     export_rows: list[dict[str, Any]] = []
-    for row in records:
-        if row.get("metadata_qualified") not in (True, "True", "TRUE"):
-            raise ValueError("export roster contains a non-qualified record")
-        if (
-            int(row.get("signal_index", 0)) != 0
-            or float(row.get("sampling_hz", SAMPLE_RATE_HZ)) != SAMPLE_RATE_HZ
-            or int(row.get("record_length_samples", RECORD_LENGTH)) != RECORD_LENGTH
-        ):
-            raise ValueError("custody roster signal metadata differs from the export contract")
-        record_id = row.get("record_basename")
-        if not isinstance(record_id, str) or not re.fullmatch(r"e[0-9]{4}", record_id):
-            raise ValueError("invalid custody record basename")
-        record_base = records_root / record_id
-        export_rows.extend(
-            export_one_record(
-                record_base=record_base,
-                record_token=str(row["record_token"]),
-                output_dir=output_dir,
+    capture = _begin_runtime_open_audit(records_root)
+    token_by_path: dict[Path, str] = {}
+    expected_headers: set[Path] = set()
+    try:
+        for row in records:
+            if row.get("metadata_qualified") not in (True, "True", "TRUE"):
+                raise ValueError("custody roster contains a non-qualified record")
+            if (
+                int(row.get("signal_index", 0)) != 0
+                or float(row.get("sampling_hz", SAMPLE_RATE_HZ)) != SAMPLE_RATE_HZ
+                or int(row.get("record_length_samples", RECORD_LENGTH)) != RECORD_LENGTH
+            ):
+                raise ValueError("custody roster signal metadata differs from the export contract")
+            record_id = row.get("record_basename")
+            if not isinstance(record_id, str) or not re.fullmatch(r"e[0-9]{4}", record_id):
+                raise ValueError("invalid custody record basename")
+            record_base = records_root / record_id
+            token = str(row["record_token"])
+            header_path = record_base.with_suffix(".hea").resolve()
+            _, _, _, dat_paths = _header_dat_files(header_path)
+            expected_headers.add(header_path)
+            token_by_path[header_path] = token
+            for dat_path in dat_paths:
+                token_by_path[dat_path.resolve()] = token
+            export_rows.extend(
+                export_one_record(
+                    record_base=record_base,
+                    record_token=token,
+                    output_dir=output_dir,
+                )
             )
+        runtime_open_evidence = _runtime_open_evidence(
+            capture,
+            token_by_path=token_by_path,
+            expected_headers=expected_headers,
         )
+    finally:
+        _end_runtime_open_audit()
     return write_export_receipt(
         receipt_path=receipt_path,
         output_dir=output_dir,
         tool_sha256=sha256_file(Path(__file__)),
         export_rows=export_rows,
         source_metadata_sha256=source_metadata_sha256,
+        runtime_open_evidence=runtime_open_evidence,
     )
 
 

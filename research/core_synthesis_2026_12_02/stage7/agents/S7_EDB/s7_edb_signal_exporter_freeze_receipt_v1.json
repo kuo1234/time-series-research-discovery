@@ -4,6 +4,7 @@
   "edb_scores_produced": false,
   "export_output_receipt": "s7_edb_signal_export_receipt_v1.json (detached; complete exported file list and SHA-256 values are written at export time)",
   "export_run_status": "NOT_EXECUTED_PENDING_MAIN_MODEL_INSTRUCTION",
+  "runtime_open_audit_status": "IMPLEMENTED_AND_SYNTHETICALLY_TESTED_NOT_EXECUTED",
   "freeze_status": "FROZEN_NOT_RUN",
   "frozen_annotation_core_sha256": "3fcc4f27f53ea4a5945ddbf62aa20002893590b2b49282bc5968dd8f2675d0b6",
   "frozen_audit_entry_sha256": "e905ecef6856f45cc25c89e2fb5b51b482db319dd7a7f7b5518c1bb467b4e2f6",
@@ -37,13 +38,13 @@
       "test_methods_passed": 25
     },
     "test_s7_edb_preparation.py": {
-      "sha256": "ac79c12c6f5b1d2cf31d000d67a5a601a9540e1dda51c600c46cfdb9564ac47b",
-      "test_methods_passed": 16
+      "sha256": "0dd158edc620ab5666f3f8744eb29dae94510e6d471f7ac6c7f965dcd9341300",
+      "test_methods_passed": 27
     }
   },
-  "synthetic_tests_passed": 41,
-  "test_file_sha256": "ac79c12c6f5b1d2cf31d000d67a5a601a9540e1dda51c600c46cfdb9564ac47b",
+  "synthetic_tests_passed": 52,
+  "test_file_sha256": "0dd158edc620ab5666f3f8744eb29dae94510e6d471f7ac6c7f965dcd9341300",
   "tool": "s7_edb_signal_exporter.py",
-  "tool_sha256": "f4630573de8a30a46beee3b8bbbdc0764131a62d007f3ec2a0ad4d922ecdd1b1",
+  "tool_sha256": "8293eedda7d53639d31ad5f08c00575a9e66355c816d3577df206b7852856b71",
   "unseal_performed": false
 }

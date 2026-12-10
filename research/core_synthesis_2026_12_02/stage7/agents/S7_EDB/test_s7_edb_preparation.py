@@ -2,10 +2,15 @@ from __future__ import annotations
 
 import hashlib
 import csv
+from datetime import datetime, timedelta, timezone
 import json
+import os
 import shutil
+import subprocess
 import sys
 import tempfile
+import inspect
+import urllib.error
 import types
 import unittest
 from pathlib import Path
@@ -19,6 +24,7 @@ import edb_annotation_core as core
 import edb_s7_label_converter as converter
 import run_s7_edb_audit as audit
 import s7_edb_custody_evaluator as evaluator
+import s7_edb_custody_permission_check as permission_check
 import s7_edb_signal_exporter as exporter
 import s7_edb_unseal_orchestrator as orchestrator
 
@@ -84,37 +90,58 @@ def _orchestrator_prerequisites(root: Path) -> dict[str, Path | dict]:
             Path(__file__).resolve().parents[3] / "stage4" / "harness" / "s4_metrics.py"
         ),
         "signal_exporter": Path(exporter.__file__),
-        "custody_permission_test": None,
+        "custody_permission_test": Path(permission_check.__file__),
     }
     for role, source in source_paths.items():
         target = repository / "deps" / f"{role}.artifact"
         target.parent.mkdir(parents=True, exist_ok=True)
         if source is None:
-            if role == "custody_permission_test":
-                _write_json(
-                    target,
-                    {
-                        "schema_version": "S7_EDB_CUSTODY_BOUNDARY_V1",
-                        "status": "VERIFIED",
-                        "annotation_directory_read_denied_to_model": True,
-                        "performed_at_utc": "2026-12-10T00:00:00Z",
-                        "permission_test_command_sha256": "4" * 64,
-                        "annotation_directory_acl_sha256": "5" * 64,
-                        "same_account_or_agent": True,
-                        "same_identity_disclosed": True,
-                        "same_identity_compensating_controls_verified": True,
-                    },
-                )
-            else:
-                target.write_text(f"synthetic {role}\n", encoding="utf-8")
+            target.write_text(f"synthetic {role}\n", encoding="utf-8")
         else:
             shutil.copyfile(source, target)
         digest = _sha(target)
         dependency_paths[target.relative_to(repository).as_posix()] = digest
         dependency_roles[role] = digest
     dependency_hashes = dependency_paths
+    permission_receipt = {
+        "schema_version": "S7_EDB_CUSTODY_BOUNDARY_V1",
+        "status": "SAME_IDENTITY_LIMITATION",
+        "annotation_directory_read_denied_to_model": False,
+        "performed_at_utc": "2026-12-10T00:00:00Z",
+        "permission_test_command_sha256": "4" * 64,
+        "permission_test_tool_sha256": dependency_roles["custody_permission_test"],
+        "annotation_directory_acl_sha256": "5" * 64,
+        "same_account_or_agent": True,
+        "same_identity_disclosed": True,
+        "same_identity_compensating_controls_verified": True,
+        "directory_open_succeeded": True,
+        "directory_list_succeeded": True,
+        "directory_open_errno": None,
+        "directory_list_errno": None,
+        "annotation_directory_path_sha256": "6" * 64,
+    }
+    permission_receipt_path = repository / "deps" / "custody-permission-receipt.json"
+    _write_json(permission_receipt_path, permission_receipt)
+    permission_receipt_rel = permission_receipt_path.relative_to(repository).as_posix()
+    permission_receipt_sha256 = _sha(permission_receipt_path)
+    dependency_hashes[permission_receipt_rel] = permission_receipt_sha256
     scorer_sha = dependency_roles["streaming_scorer"]
     final_commit = "a" * 40
+    phase1_result = {
+        "schema": "s7-a4-phase1-result-v1",
+        "outer": {"summary": {"decision": "POSITIVE_SMALL"}},
+        "final": {"combination": "COMB", "selected": {"combination": "COMB"}},
+    }
+    phase1_result_path = repository / "phase1-result.json"
+    _write_json(phase1_result_path, phase1_result)
+    phase1_result_sha256 = _sha(phase1_result_path)
+    mdd_receipt = {
+        "schema_version": "S7_EDB_MDD_V1",
+        "effective_edb_groups": 62,
+        "dev_artifact_sha256": phase1_result_sha256,
+    }
+    mdd_receipt_path = repository / "mdd-receipt.json"
+    _write_json(mdd_receipt_path, mdd_receipt)
     eligibility = {
         "schema_version": orchestrator.ELIGIBILITY_SCHEMA,
         "first_complete_dev_run": {
@@ -128,6 +155,7 @@ def _orchestrator_prerequisites(root: Path) -> dict[str, Path | dict]:
         "final_combination": {
             "is_b0": False,
             "arm_name": "COMB",
+            "combination": "COMB",
             "commit_sha": final_commit,
             "leave_one_out_arms": [],
         },
@@ -138,6 +166,7 @@ def _orchestrator_prerequisites(root: Path) -> dict[str, Path | dict]:
         "final_combination": {
             "is_b0": False,
             "arm_name": "COMB",
+            "combination": "COMB",
             "commit_sha": final_commit,
         },
         "dependencies": [{"path": "scorer.py", "sha256": scorer_sha}],
@@ -152,8 +181,10 @@ def _orchestrator_prerequisites(root: Path) -> dict[str, Path | dict]:
         "custody_boundary": {
             "schema_version": "S7_EDB_CUSTODY_BOUNDARY_V1",
             "status": "VERIFIED",
-            "annotation_directory_read_denied_to_model": True,
+            "annotation_directory_read_denied_to_model": False,
             "permission_test_sha256": dependency_roles["custody_permission_test"],
+            "permission_receipt_path": permission_receipt_rel,
+            "permission_receipt_sha256": permission_receipt_sha256,
             "same_account_or_agent": True,
             "same_identity_disclosed": True,
             "same_identity_compensating_controls_verified": True,
@@ -178,54 +209,11 @@ def _orchestrator_prerequisites(root: Path) -> dict[str, Path | dict]:
     }
     auth_path = repository / "authorization.json"
     _write_json(auth_path, authorization)
-    sanitized = {
-        "schema_version": orchestrator.SANITIZED_CHAIN_SCHEMA,
-        "status": "COMPLETE",
-        "historical_prechecks": [
-            {
-                "attempt": 1,
-                "result": "FAILED_BEFORE_FROZEN_AUDIT_ENTRY",
-                "reason": "WRAPPER_FIELD_NAME_MISMATCH",
-                "classification_result_produced": False,
-            },
-            {
-                "attempt": 2,
-                "result": "FAILED_BEFORE_FROZEN_AUDIT_ENTRY",
-                "reason": "RECEIPT_CHAIN_MISMATCH",
-                "classification_result_produced": False,
-                "atr_access_status": "UNABLE_TO_DETERMINE",
-            },
-        ],
-        "header_derivation": {
-            "old_ingress_header_schema_manifest_sha256": "1" * 64,
-            "new_rebuilt_header_schema_sha256": "2" * 64,
-            "producer_sha256": "3" * 64,
-            "configuration_sha256": "4" * 64,
-        },
-        "input_inventory": {
-            "records_inventory_sha256": "5" * 64,
-            "annotation_hash_manifest_sha256": "6" * 64,
-        },
-        "roster_binding": {
-            "model_metadata_roster_sha256": "7" * 64,
-            "model_roster_receipt_sha256": "8" * 64,
-            "sorted_record_group_pair_digest_sha256": "9" * 64,
-        },
-        "audit_tools": {
-            "frozen_audit_runner_sha256": "a" * 64,
-            "frozen_codebook_sha256": "b" * 64,
-            "frozen_annotation_core_sha256": "c" * 64,
-            "frozen_converter_sha256": "d" * 64,
-            "custody_wrapper_sha256": "e" * 64,
-        },
-        "successful_audit": {
-            "completed_at_utc": "2026-12-10T01:02:03Z",
-            "wrapper_sha256": "e" * 64,
-            "unique_ledger_entry_sha256": "f" * 64,
-            "audit_summary_sha256": "1" * 64,
-            "rule_audit_rerun": False,
-        },
-    }
+    sanitized = json.loads(
+        Path(orchestrator.__file__)
+        .with_name("s7_edb_sanitized_receipt_chain_v1.json")
+        .read_text(encoding="utf-8")
+    )
     paths = {}
     for name, value in (
         ("eligibility.json", eligibility),
@@ -259,6 +247,8 @@ def _orchestrator_prerequisites(root: Path) -> dict[str, Path | dict]:
     _write_json(readiness_path, readiness)
     paths["readiness.json"] = readiness_path
     paths["authorization.json"] = auth_path
+    paths["phase1-result.json"] = phase1_result_path
+    paths["mdd-receipt.json"] = mdd_receipt_path
     paths["repository"] = repository
     paths["dependency_hashes"] = dependency_hashes
     paths["dependency_roles"] = dependency_roles
@@ -444,6 +434,22 @@ class ExporterPreparationTests(unittest.TestCase):
                 tool_sha256="a" * 64,
                 export_rows=rows,
                 source_metadata_sha256={"roster": "b" * 64},
+                runtime_open_evidence={
+                    "capture_status": "RUNTIME_OPEN_AUDIT_COMPLETE",
+                    "mechanism": "python.audit.open",
+                    "annotation_open_attempt_count": 0,
+                    "opened_source_files": [
+                        {
+                            "record_token": _token(record_index + 1),
+                            "extension": extension,
+                            "sha256": "c" * 64,
+                            "bytes": 1024,
+                        }
+                        for record_index in range(89)
+                        for extension in (".hea", ".dat")
+                    ],
+                    "opened_source_file_count": 178,
+                },
             )
             self.assertEqual(receipt["record_count"], 89)
             self.assertEqual(receipt["segment_file_count"], 4_005)
@@ -453,9 +459,370 @@ class ExporterPreparationTests(unittest.TestCase):
                 _sha(output / receipt["export_directory_files"][0]["path"]),
             )
             self.assertFalse(receipt_path.is_relative_to(output))
+            self.assertEqual(
+                receipt["runtime_open_evidence"]["annotation_open_attempt_count"], 0
+            )
+
+    def test_runtime_open_guard_denies_atr_without_recording_path(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            capture = {
+                "records_root": root.resolve(),
+                "opened_paths": set(),
+                "annotation_open_attempts": 0,
+            }
+            with patch.object(exporter, "_ACTIVE_OPEN_CAPTURE", capture):
+                with self.assertRaisesRegex(PermissionError, "annotation"):
+                    exporter._runtime_open_hook(
+                        "open", (str(root / "e0001.atr"), "rb", os.O_RDONLY)
+                    )
+            self.assertEqual(capture["annotation_open_attempts"], 1)
+            self.assertEqual(capture["opened_paths"], set())
+
+    def test_runtime_open_audit_captures_header_data_and_hashes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            records_root = root / "records"
+            records_root.mkdir()
+            header = records_root / "e0001.hea"
+            data = records_root / "e0001.dat"
+            header.write_bytes(b"e0001 1 250 1800000\ne0001.dat 16 200(0)/mV 16 0 0 0 0\n")
+            data.write_bytes(b"synthetic signal payload")
+            token = _token(1)
+            capture = exporter._begin_runtime_open_audit(records_root)
+            try:
+                header.read_bytes()
+                data.read_bytes()
+                evidence = exporter._runtime_open_evidence(
+                    capture,
+                    token_by_path={header.resolve(): token, data.resolve(): token},
+                    expected_headers={header.resolve()},
+                )
+            finally:
+                exporter._end_runtime_open_audit()
+            self.assertEqual(evidence["opened_source_file_count"], 2)
+            self.assertEqual(
+                {row["extension"] for row in evidence["opened_source_files"]},
+                {".hea", ".dat"},
+            )
+            self.assertEqual(
+                {row["sha256"] for row in evidence["opened_source_files"]},
+                {_sha(header), _sha(data)},
+            )
+
+    def test_signal_preflight_requires_runtime_data_file_evidence(self):
+        token = _token(17)
+        receipt = {
+            "schema_version": evaluator.SIGNAL_RECEIPT_SCHEMA,
+            "status": "COMPLETE",
+            "signal_index": 0,
+            "sampling_hz": 250,
+            "record_length_samples": 1_800_000,
+            "segment_length_samples": 40_000,
+            "segments_per_record": 45,
+            "record_count": 1,
+            "segment_file_count": 45,
+            "runtime_open_evidence": {
+                "capture_status": "RUNTIME_OPEN_AUDIT_COMPLETE",
+                "mechanism": "python.audit.open",
+                "annotation_open_attempt_count": 0,
+                "opened_source_files": [
+                    {
+                        "record_token": token,
+                        "extension": ".hea",
+                        "sha256": "a" * 64,
+                        "bytes": 128,
+                    }
+                ],
+                "opened_source_file_count": 1,
+            },
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaisesRegex(
+                orchestrator.PrelabelGateError, "header and data file"
+            ):
+                orchestrator._validate_signal_receipt(
+                    receipt,
+                    signal_root=Path(directory),
+                    record_tokens=[token],
+                    expected_records=1,
+                )
+
+    def test_custody_permission_probe_discloses_same_identity_limit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            annotations = root / "annotations"
+            annotations.mkdir()
+            (annotations / "synthetic-record.atr").write_bytes(b"synthetic")
+            receipt_path = root / "permission.json"
+            receipt = permission_check.run_check(annotations, receipt_path)
+            self.assertEqual(
+                receipt["status"],
+                "SAME_IDENTITY_LIMITATION"
+                if receipt["same_account_or_agent"]
+                else "ACCESS_NOT_DENIED",
+            )
+            self.assertTrue(receipt["same_identity_disclosed"])
+            self.assertFalse(receipt["same_identity_compensating_controls_verified"])
+            rendered = receipt_path.read_text(encoding="utf-8")
+            self.assertNotIn("synthetic-record", rendered)
+            self.assertNotIn(".atr", rendered)
+
+
+def _synthetic_audit_annotations(index: int):
+    if index < 62:
+        return [
+            core.Annotation(30, "s", 0, "(ST0+"),
+            core.Annotation(50, "s", 0, "ST0-)"),
+        ]
+    if index < 78:
+        return []
+    if index < 84:
+        annotations = [
+            core.Annotation(2, '"', 0, "(ST0+"),
+            core.Annotation(2, "s", 0, "(ST0-"),
+            core.Annotation(6, "s", 0, "ST0-)"),
+        ]
+        if index < 82:
+            annotations.append(core.Annotation(10, "T", 0, "(T0+"))
+        return annotations
+    if index < 86:
+        return [
+            core.Annotation(2, "s", 0, "(ST0+"),
+            core.Annotation(7, "s", 0, "AST0+250"),
+            core.Annotation(6, "s", 0, "ST0+)"),
+        ]
+    if index < 88:
+        return [core.Annotation(3, "s", 0, "(ST0+")]
+    return [core.Annotation(3, "T", 0, "(T0+")]
 
 
 class UnsealOrchestratorTests(unittest.TestCase):
+    def test_github_push_verifier_checks_external_proof_bytes_ancestry_and_http(self):
+        class Response:
+            def __init__(self, payload):
+                self.payload = payload
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_):
+                return False
+
+            def read(self):
+                return self.payload
+
+        with tempfile.TemporaryDirectory() as directory:
+            repository = Path(directory) / "repo"
+            repository.mkdir()
+            subprocess.run(
+                ["git", "init", "-b", "main", str(repository)],
+                check=True,
+                capture_output=True,
+            )
+            subprocess.run(
+                ["git", "-C", str(repository), "config", "user.email", "test@example.invalid"],
+                check=True,
+            )
+            subprocess.run(
+                ["git", "-C", str(repository), "config", "user.name", "Synthetic Test"],
+                check=True,
+            )
+            subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(repository),
+                    "remote",
+                    "add",
+                    "origin",
+                    "https://github.com/example-owner/repo.with.dots.git",
+                ],
+                check=True,
+            )
+            score_path = repository / "receipts" / "score.v1.json"
+            score_path.parent.mkdir()
+            score_bytes = b'{"schema_version":"synthetic"}\n'
+            score_path.write_bytes(score_bytes)
+            extra_bytes = b'{"schema":"phase1"}\n'
+            (repository / "phase1.json").write_bytes(extra_bytes)
+            subprocess.run(["git", "-C", str(repository), "add", "."], check=True)
+            subprocess.run(
+                ["git", "-C", str(repository), "commit", "-m", "synthetic receipt"],
+                check=True,
+                capture_output=True,
+            )
+            commit = subprocess.run(
+                ["git", "-C", str(repository), "rev-parse", "HEAD"],
+                check=True,
+                capture_output=True,
+                text=True,
+            ).stdout.strip()
+            commit_time = datetime.fromisoformat(
+                subprocess.run(
+                    ["git", "-C", str(repository), "show", "-s", "--format=%cI", "HEAD"],
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                ).stdout.strip()
+            )
+            attestation = {
+                "schema_version": orchestrator.PUSH_ATTESTATION_SCHEMA,
+                "score_receipt_path": "receipts/score.v1.json",
+                "score_receipt_sha256": hashlib.sha256(score_bytes).hexdigest(),
+                "github_commit_sha": commit,
+                "attested_at_utc": (
+                    commit_time.astimezone(timezone.utc) + timedelta(minutes=1)
+                ).isoformat().replace("+00:00", "Z"),
+            }
+            mode = {
+                "bytes_mismatch": False,
+                "not_ancestor": False,
+                "http_failure": False,
+            }
+
+            def opener(request, timeout):
+                url = request.full_url
+                if mode["http_failure"]:
+                    raise urllib.error.URLError("synthetic HTTP failure")
+                if url.endswith(f"/commits/{commit}"):
+                    payload = {
+                        "sha": commit,
+                        "commit": {
+                            "committer": {
+                                "date": commit_time.isoformat().replace("+00:00", "Z")
+                            }
+                        },
+                    }
+                    return Response(json.dumps(payload).encode())
+                if url.endswith("/repos/example-owner/repo.with.dots"):
+                    return Response(b'{"default_branch":"main"}')
+                if "/compare/" in url:
+                    status = "diverged" if mode["not_ancestor"] else "identical"
+                    return Response(json.dumps({"status": status}).encode())
+                if "/contents/receipts/score.v1.json?" in url:
+                    return Response(b"different" if mode["bytes_mismatch"] else score_bytes)
+                if "/contents/phase1.json?" in url:
+                    return Response(extra_bytes)
+                raise AssertionError(f"unexpected GitHub URL: {url}")
+
+            verified = orchestrator.verify_github_pushed_receipt(
+                repository=repository,
+                score_receipt_path=score_path,
+                push_attestation=attestation,
+                local_bytes=score_bytes,
+                additional_files={"phase1.json": extra_bytes},
+                opener=opener,
+            )
+            self.assertEqual(verified["commit_sha"], commit)
+            self.assertIn("phase1.json", verified["verified_files_sha256"])
+            mode["bytes_mismatch"] = True
+            with self.assertRaisesRegex(
+                orchestrator.PrelabelGateError, "differs from GitHub-pushed"
+            ):
+                orchestrator.verify_github_pushed_receipt(
+                    repository=repository,
+                    score_receipt_path=score_path,
+                    push_attestation=attestation,
+                    local_bytes=score_bytes,
+                    opener=opener,
+                )
+            mode["bytes_mismatch"] = False
+            mode["not_ancestor"] = True
+            with self.assertRaisesRegex(orchestrator.PrelabelGateError, "not reachable"):
+                orchestrator.verify_github_pushed_receipt(
+                    repository=repository,
+                    score_receipt_path=score_path,
+                    push_attestation=attestation,
+                    local_bytes=score_bytes,
+                    opener=opener,
+                )
+            mode["not_ancestor"] = False
+            mode["http_failure"] = True
+            with self.assertRaisesRegex(
+                orchestrator.PrelabelGateError, "verification failed"
+            ):
+                orchestrator.verify_github_pushed_receipt(
+                    repository=repository,
+                    score_receipt_path=score_path,
+                    push_attestation=attestation,
+                    local_bytes=score_bytes,
+                    opener=opener,
+                )
+
+    def test_real_committed_sanitized_chain_and_roster_binding_pass(self):
+        module_dir = Path(orchestrator.__file__).parent
+        chain_path = module_dir / "s7_edb_sanitized_receipt_chain_v1.json"
+        roster_path = module_dir / "s7_edb_model_metadata_roster_v1.csv"
+        roster_receipt_path = module_dir / "s7_edb_model_metadata_roster_receipt_v1.json"
+        chain_bytes = chain_path.read_bytes()
+        chain = json.loads(chain_bytes)
+        groups = orchestrator._read_roster(roster_path, require_production=True)
+        roster_receipt = json.loads(roster_receipt_path.read_text(encoding="utf-8"))
+        self.assertEqual(
+            orchestrator._group_pair_digest(groups),
+            chain["roster_binding"]["sorted_record_group_pair_digest_sha256"],
+        )
+        orchestrator._validate_sanitized_chain(
+            chain,
+            chain_bytes=chain_bytes,
+            model_roster_sha256=_sha(roster_path),
+            model_roster_receipt_sha256=_sha(roster_receipt_path),
+            group_pair_digest_sha256=orchestrator._group_pair_digest(groups),
+        )
+        self.assertEqual(
+            chain["audit_tools"]["custody_wrapper_sha256"],
+            "e905ecef6856f45cc25c89e2fb5b51b482db319dd7a7f7b5518c1bb467b4e2f6",
+        )
+        self.assertNotIn("wrapper_sha256", chain["successful_audit"])
+
+    def test_audit_tripwire_matches_11_exclusions_62_groups_and_categories(self):
+        summary = json.loads(
+            Path(orchestrator.__file__)
+            .with_name("s7_edb_audit_summary_v1.json")
+            .read_text(encoding="utf-8")
+        )
+        categories = [
+            ("AMBIGUOUS_NOTE_EPISODE", ["AMBIGUOUS_NOTE_EPISODE", "UNPAIRED_T_START"])
+            for _ in range(4)
+        ] + [
+            ("AMBIGUOUS_NOTE_EPISODE", ["AMBIGUOUS_NOTE_EPISODE"])
+            for _ in range(2)
+        ] + [
+            ("EXTREMUM_OUTSIDE_EPISODE", ["EXTREMUM_OUTSIDE_EPISODE"])
+            for _ in range(2)
+        ] + [
+            ("UNPAIRED_ST_START", ["UNPAIRED_ST_START"]),
+            ("UNPAIRED_ST_START", ["UNPAIRED_ST_START"]),
+            ("UNPAIRED_T_START", ["UNPAIRED_T_START"]),
+        ]
+        receipt = {
+            "contract_excluded_records": 11,
+            "effective_subject_groups_with_signal0_intervals": 62,
+            "record_dispositions": [
+                {
+                    "disposition": "CONTRACT_EXCLUDED",
+                    "reason_category": primary,
+                    "reason_categories": category_list,
+                }
+                for primary, category_list in categories
+            ],
+        }
+        result = orchestrator._validate_audit_tripwire(
+            receipt, audit_summary=summary
+        )
+        self.assertEqual(result["contract_excluded_records"], 11)
+        self.assertEqual(
+            result["ambiguous_exclusion_category_record_counts"],
+            summary["ambiguous_exclusion_category_record_counts"],
+        )
+        broken = dict(receipt)
+        broken["effective_subject_groups_with_signal0_intervals"] = 61
+        with self.assertRaisesRegex(
+            orchestrator.PostlabelIntegrityError, "effective-group"
+        ):
+            orchestrator._validate_audit_tripwire(broken, audit_summary=summary)
+
     def test_generated_label_file_inventory_is_exact_and_hash_bound(self):
         with tempfile.TemporaryDirectory() as directory:
             label_root = Path(directory) / "labels"
@@ -512,7 +879,8 @@ class UnsealOrchestratorTests(unittest.TestCase):
         repository = prereqs["repository"]
         tokens = [_token(401 + index) for index in range(record_count)]
         groups = {
-            token: _token(1401 + index) for index, token in enumerate(tokens)
+            token: _token(1401 + min(index, 77))
+            for index, token in enumerate(tokens)
         }
         roster_path = repository / "roster.csv"
         fields = [
@@ -552,7 +920,7 @@ class UnsealOrchestratorTests(unittest.TestCase):
                 "schema_version": "S7_EDB_ROSTER_RECEIPT_V1",
                 "model_roster_sha256": _sha(roster_path),
                 "metadata_qualified_records": record_count,
-                "metadata_qualified_subject_groups": record_count,
+                "metadata_qualified_subject_groups": len(set(groups.values())),
             },
         )
         sanitized_path = prereqs["sanitized.json"]
@@ -622,6 +990,30 @@ class UnsealOrchestratorTests(unittest.TestCase):
                 "model_roster_sha256": _sha(roster_path),
                 "model_roster_receipt_sha256": _sha(roster_receipt_path),
             },
+            "runtime_open_evidence": {
+                "capture_status": "RUNTIME_OPEN_AUDIT_COMPLETE",
+                "mechanism": "python.audit.open",
+                "annotation_open_attempt_count": 0,
+                "opened_source_files": [
+                    {
+                        "record_token": token,
+                        "extension": ".hea",
+                        "sha256": "e" * 64,
+                        "bytes": 128,
+                    }
+                    for token in tokens
+                ]
+                + [
+                    {
+                        "record_token": token,
+                        "extension": ".dat",
+                        "sha256": "f" * 64,
+                        "bytes": 4096,
+                    }
+                    for token in tokens
+                ],
+                "opened_source_file_count": record_count * 2,
+            },
             "export_directory_files": signal_entries,
         }
         signal_receipt_path = repository / "signal-receipt.json"
@@ -640,12 +1032,28 @@ class UnsealOrchestratorTests(unittest.TestCase):
             "signal_receipt_sha256": _sha(signal_receipt_path),
             "model_roster_sha256": _sha(roster_path),
             "model_roster_receipt_sha256": _sha(roster_receipt_path),
-            "github_commit_sha": "b" * 40,
-            "github_path": "score-receipt.json",
+            "dev_result_artifact_path": "phase1-result.json",
+            "eligibility_receipt_sha256": _sha(prereqs["eligibility.json"]),
+            "dev_result_artifact_sha256": _sha(prereqs["phase1-result.json"]),
+            "readiness_receipt_sha256": _sha(prereqs["readiness.json"]),
+            "authorization_sha256": _sha(prereqs["authorization.json"]),
+            "sanitized_chain_sha256": _sha(prereqs["sanitized.json"]),
+            "mdd_receipt_sha256": _sha(prereqs["mdd-receipt.json"]),
             "segments": score_entries,
         }
         score_receipt_path = repository / "score-receipt.json"
         _write_json(score_receipt_path, score_receipt)
+        score_push_attestation_path = repository / "score-push-attestation.json"
+        _write_json(
+            score_push_attestation_path,
+            {
+                "schema_version": orchestrator.PUSH_ATTESTATION_SCHEMA,
+                "score_receipt_path": "score-receipt.json",
+                "score_receipt_sha256": _sha(score_receipt_path),
+                "github_commit_sha": "b" * 40,
+                "attested_at_utc": "2026-12-11T00:00:00Z",
+            },
+        )
         prereqs.update(
             {
                 "token": token,
@@ -660,6 +1068,7 @@ class UnsealOrchestratorTests(unittest.TestCase):
                 "score_root": score_root,
                 "signal_receipt_path": signal_receipt_path,
                 "score_receipt_path": score_receipt_path,
+                "score_push_attestation_path": score_push_attestation_path,
                 "custody_root": root / "custody",
                 "label_root": root / "custody" / "stage7_s7_unsealed" / "labels",
                 "label_receipt_output_path": (
@@ -681,6 +1090,9 @@ class UnsealOrchestratorTests(unittest.TestCase):
             "authorization_path": prereqs["authorization.json"],
             "readiness_path": prereqs["readiness.json"],
             "sanitized_chain_path": prereqs["sanitized.json"],
+            "phase1_result_path": prereqs["phase1-result.json"],
+            "mdd_receipt_path": prereqs["mdd-receipt.json"],
+            "score_push_attestation_path": prereqs["score_push_attestation_path"],
             "score_receipt_path": prereqs["score_receipt_path"],
             "signal_receipt_path": prereqs["signal_receipt_path"],
             "roster_path": prereqs["roster_path"],
@@ -705,6 +1117,15 @@ class UnsealOrchestratorTests(unittest.TestCase):
             "segment_length": prereqs["test_segment_length"],
         }
 
+    def test_fixed_production_api_has_no_injection_parameters(self):
+        parameters = inspect.signature(orchestrator.run_unseal).parameters
+        self.assertNotIn("annotation_loader", parameters)
+        self.assertNotIn("github_verifier", parameters)
+        self.assertNotIn("evaluate_one", parameters)
+        self.assertNotIn("expected_records", parameters)
+        self.assertNotIn("custody_root", parameters)
+        self.assertNotIn("repository", parameters)
+
     def test_two_final_nan_segments_fail_score_gate_before_label_loader(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -723,7 +1144,7 @@ class UnsealOrchestratorTests(unittest.TestCase):
             with self.assertRaisesRegex(
                 orchestrator.PrelabelGateError, "non-finite"
             ):
-                orchestrator.run_unseal(
+                orchestrator._run_unseal_for_tests(
                     **self._run_kwargs(prereqs, loader, github_verifier)
                 )
             self.assertEqual(len(github_calls), 1)
@@ -736,16 +1157,16 @@ class UnsealOrchestratorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             prereqs = self._write_preflight_bundle(root)
-            public_chain = (
-                Path(__file__).with_name("s7_edb_sanitized_receipt_chain_v1.json")
-                .read_text(encoding="utf-8")
+            incomplete_chain = json.loads(
+                prereqs["sanitized.json"].read_text(encoding="utf-8")
             )
-            prereqs["sanitized.json"].write_text(public_chain, encoding="utf-8")
+            incomplete_chain["status"] = "INCOMPLETE"
+            _write_json(prereqs["sanitized.json"], incomplete_chain)
             label_calls, github_calls = [], []
             with self.assertRaisesRegex(
                 orchestrator.PrelabelGateError, "sanitized custody receipt chain"
             ):
-                orchestrator.run_unseal(
+                orchestrator._run_unseal_for_tests(
                     **self._run_kwargs(
                         prereqs,
                         lambda groups: label_calls.append(groups) or [],
@@ -755,6 +1176,81 @@ class UnsealOrchestratorTests(unittest.TestCase):
             self.assertEqual(label_calls, [])
             self.assertEqual(github_calls, [])
             self.assertFalse(prereqs["ledger_path"].exists())
+
+    def test_prelabel_failure_is_logged_and_allows_same_bundle_retry(self):
+        with tempfile.TemporaryDirectory() as directory:
+            prereqs = self._write_preflight_bundle(Path(directory))
+
+            def fail_before_open(groups, *, on_annotation_access):
+                raise RuntimeError("synthetic key/configuration preflight failure")
+
+            fake_github = lambda **kwargs: {
+                "commit_sha": "b" * 40,
+                "receipt_sha256": "1" * 64,
+            }
+            for _ in range(2):
+                with self.assertRaisesRegex(RuntimeError, "preflight failure"):
+                    orchestrator._run_unseal_for_tests(
+                        **self._run_kwargs(prereqs, fail_before_open, fake_github)
+                    )
+            events = [
+                json.loads(line)
+                for line in prereqs["ledger_path"].read_text(encoding="utf-8").splitlines()
+            ]
+            self.assertEqual(
+                [event["event"] for event in events],
+                [
+                    "UNSEAL_ATTEMPT_RESERVED",
+                    "UNSEAL_ATTEMPT_FAILED",
+                    "RETRY_AFTER_PRELABEL_FAILURE",
+                    "UNSEAL_ATTEMPT_FAILED",
+                ],
+            )
+            self.assertTrue(
+                all(
+                    event["label_access_started"] is False
+                    for event in events
+                    if event["event"] == "UNSEAL_ATTEMPT_FAILED"
+                )
+            )
+            self.assertFalse(prereqs["label_receipt_output_path"].exists())
+
+    def test_postlabel_failure_consumes_unseal_and_requires_recompute_route(self):
+        with tempfile.TemporaryDirectory() as directory:
+            prereqs = self._write_preflight_bundle(Path(directory))
+            calls = []
+
+            def fail_after_open(groups, *, on_annotation_access):
+                on_annotation_access()
+                calls.append("annotation-access-started")
+                raise RuntimeError("synthetic post-label failure")
+
+            fake_github = lambda **kwargs: {
+                "commit_sha": "b" * 40,
+                "receipt_sha256": "1" * 64,
+            }
+            with self.assertRaisesRegex(RuntimeError, "post-label failure"):
+                orchestrator._run_unseal_for_tests(
+                    **self._run_kwargs(prereqs, fail_after_open, fake_github)
+                )
+            events = [
+                json.loads(line)
+                for line in prereqs["ledger_path"].read_text(encoding="utf-8").splitlines()
+            ]
+            failure = next(event for event in events if event["event"] == "UNSEAL_ATTEMPT_FAILED")
+            self.assertTrue(failure["label_access_started"])
+            self.assertEqual(calls, ["annotation-access-started"])
+            with self.assertRaisesRegex(
+                orchestrator.PrelabelGateError, "label access already started"
+            ):
+                orchestrator._run_unseal_for_tests(
+                    **self._run_kwargs(
+                        prereqs,
+                        lambda groups, **kwargs: [],
+                        fake_github,
+                    )
+                )
+            self.assertEqual(calls, ["annotation-access-started"])
 
     def test_score_computation_failures_over_two_percent_fail_before_labels(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -766,7 +1262,7 @@ class UnsealOrchestratorTests(unittest.TestCase):
             with self.assertRaisesRegex(
                 orchestrator.PrelabelGateError, "exceeds 2%"
             ):
-                orchestrator.run_unseal(
+                orchestrator._run_unseal_for_tests(
                     **self._run_kwargs(
                         prereqs,
                         lambda groups: label_calls.append(groups) or [],
@@ -786,25 +1282,23 @@ class UnsealOrchestratorTests(unittest.TestCase):
             root = Path(directory)
             prereqs = self._write_preflight_bundle(
                 root,
-                record_count=30,
+                record_count=89,
                 segment_count=45,
                 segment_length=40,
             )
             calls = []
 
-            def annotation_loader(groups):
+            def annotation_loader(groups, *, on_annotation_access):
                 calls.append("labels-opened")
+                on_annotation_access()
                 return [
                     converter.LabelRecordInput(
                         token,
                         groups[token],
-                        [
-                            core.Annotation(30, "s", 0, "(ST0+"),
-                            core.Annotation(50, "s", 0, "ST0-)"),
-                        ],
+                        _synthetic_audit_annotations(index),
                         1_800,
                     )
-                    for token in groups
+                    for index, token in enumerate(groups)
                 ]
 
             def synthetic_metric(row, label, raw_signal, scores):
@@ -830,19 +1324,19 @@ class UnsealOrchestratorTests(unittest.TestCase):
                 "commit_sha": "b" * 40,
                 "receipt_sha256": "1" * 64,
             }
-            result = orchestrator.run_unseal(
+            result = orchestrator._run_unseal_for_tests(
                 **self._run_kwargs(prereqs, annotation_loader, fake_github),
                 evaluate_one=synthetic_metric,
             )
             self.assertEqual(calls, ["labels-opened"])
             self.assertEqual(result["orchestrator_status"], "UNSEALED_ONCE")
-            self.assertEqual(result["evaluation_status"], "EXPLORATORY_TRANSFER_SUPPORTED")
-            self.assertEqual(result["effective_subject_groups"], 30)
-            self.assertEqual(result["included_records"], 30)
-            self.assertEqual(result["contract_excluded_records"], 0)
-            self.assertEqual(result["primary_contrast"]["common_successful_definable_segments"], 60)
-            self.assertEqual(result["boundary_split_event_count"], 30)
-            self.assertEqual(len(result["group_level_primary_differences"]), 30)
+            self.assertEqual(result["evaluation_status"], "TRANSFER_SUPPORTED")
+            self.assertEqual(result["effective_subject_groups"], 62)
+            self.assertEqual(result["included_records"], 78)
+            self.assertEqual(result["contract_excluded_records"], 11)
+            self.assertEqual(result["primary_contrast"]["common_successful_definable_segments"], 124)
+            self.assertEqual(result["boundary_split_event_count"], 62)
+            self.assertEqual(len(result["group_level_primary_differences"]), 62)
             self.assertIsNotNone(
                 result["descriptive_metrics_by_arm"]["B0"]["mean_average_precision"]
             )
@@ -851,7 +1345,7 @@ class UnsealOrchestratorTests(unittest.TestCase):
             self.assertTrue(group_table.is_file())
             with group_table.open(newline="", encoding="utf-8") as stream:
                 table_rows = list(csv.DictReader(stream))
-            self.assertEqual(len(table_rows), 30)
+            self.assertEqual(len(table_rows), 62)
             self.assertEqual(group_table.stat().st_mode & 0o777, 0o600)
             self.assertTrue(
                 {
@@ -862,14 +1356,61 @@ class UnsealOrchestratorTests(unittest.TestCase):
                     "positive_rate",
                 }.issubset(table_rows[0])
             )
-            self.assertEqual({row["effective_n"] for row in table_rows}, {"30"})
+            self.assertEqual({row["effective_n"] for row in table_rows}, {"62"})
+            recompute_dir = (
+                prereqs["custody_root"]
+                / "stage7_s7_unsealed"
+                / "recomputations"
+            )
+            recompute_output = recompute_dir / "summary-recompute-001.json"
+            recompute_table = recompute_dir / "groups-recompute-001.csv"
+            recomputed = orchestrator._recompute_from_persisted_labels_impl(
+                eligibility_path=prereqs["eligibility.json"],
+                final_freeze_path=prereqs["final-freeze.json"],
+                authorization_path=prereqs["authorization.json"],
+                readiness_path=prereqs["readiness.json"],
+                sanitized_chain_path=prereqs["sanitized.json"],
+                phase1_result_path=prereqs["phase1-result.json"],
+                mdd_receipt_path=prereqs["mdd-receipt.json"],
+                score_push_attestation_path=prereqs["score_push_attestation_path"],
+                score_receipt_path=prereqs["score_receipt_path"],
+                signal_receipt_path=prereqs["signal_receipt_path"],
+                roster_path=prereqs["roster_path"],
+                roster_receipt_path=prereqs["roster_receipt_path"],
+                score_root=prereqs["score_root"],
+                signal_root=prereqs["signal_root"],
+                output_path=recompute_output,
+                group_table_path=recompute_table,
+                repository=prereqs["repository"],
+                harness_dir=Path(__file__).resolve().parents[3] / "stage4" / "harness",
+                custody_root=prereqs["custody_root"],
+                github_verifier=fake_github,
+                evaluate_one=synthetic_metric,
+                expected_records=89,
+                expected_groups=78,
+                segment_count=45,
+                segment_length=40,
+            )
+            self.assertEqual(
+                recomputed["orchestrator_status"],
+                "RECOMPUTED_FROM_PERSISTED_LABELS",
+            )
+            self.assertEqual(recomputed["previous_summary_sha256"], _sha(prereqs["output_path"]))
+            self.assertEqual(recomputed["effective_subject_groups"], 62)
+            self.assertTrue(recompute_table.is_file())
             ledger_events = [
                 json.loads(line)
                 for line in prereqs["ledger_path"].read_text(encoding="utf-8").splitlines()
             ]
             self.assertEqual(
                 [event["event"] for event in ledger_events],
-                ["UNSEAL_ATTEMPT_RESERVED", "UNSEAL_COMPLETED"],
+                [
+                    "UNSEAL_ATTEMPT_RESERVED",
+                    "LABEL_ACCESS_STARTED",
+                    "UNSEAL_COMPLETED",
+                    "RECOMPUTE_STARTED",
+                    "RECOMPUTE_COMPLETED",
+                ],
             )
             self.assertEqual(
                 prereqs["label_receipt_output_path"].stat().st_mode & 0o777,
@@ -894,6 +1435,147 @@ class SyntheticCustodyEvaluationTests(unittest.TestCase):
         cls.codebook = core.load_codebook(
             Path(converter.__file__).with_name("edb_s7_codebook_v1.json")
         )
+
+    def test_complete_evaluation_json_is_stable_across_python_hash_seeds(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            signal_root, score_root, label_root = (
+                root / "signals",
+                root / "scores",
+                root / "labels",
+            )
+            tokens = [_token(index + 3000) for index in range(30)]
+            groups = {token: _token(index + 5000) for index, token in enumerate(tokens)}
+            signal_entries, label_entries, score_entries = [], [], []
+            dispositions = []
+            for index, token in reversed(list(enumerate(tokens))):
+                stem = f"{token.split(':', 1)[1]}/segment-00.npy"
+                signal = np.linspace(-1, 1, 40_000, dtype=np.float32)
+                label = np.zeros(40_000, dtype=np.uint8)
+                label[100 + index : 200 + index] = 1
+                signal_sha = _save_npy(signal_root / stem, signal)
+                label_sha = _save_npy(label_root / stem, label)
+                signal_entries.append(
+                    {
+                        "record_token": token,
+                        "segment_index": 0,
+                        "path": stem,
+                        "sha256": signal_sha,
+                    }
+                )
+                label_entries.append(
+                    {
+                        "record_token": token,
+                        "segment_index": 0,
+                        "path": stem,
+                        "sha256": label_sha,
+                    }
+                )
+                score_files = {}
+                for arm, values in (
+                    ("B0", np.linspace(0, 1, 40_000, dtype=np.float32)),
+                    ("COMB", np.linspace(1, 0, 40_000, dtype=np.float32)),
+                ):
+                    relative = f"{arm}/{stem}"
+                    score_sha = _save_npy(
+                        score_root / relative,
+                        values + np.float32(index / 1000),
+                    )
+                    score_files[arm] = {"path": relative, "sha256": score_sha}
+                score_entries.append(
+                    {
+                        "record_token": token,
+                        "segment_index": 0,
+                        "window_length": 100,
+                        "source_segment_sha256": signal_sha,
+                        "scores": score_files,
+                    }
+                )
+                dispositions.append(_label_disposition(token))
+            bundle_path = root / "bundle.json"
+            _write_json(
+                bundle_path,
+                {
+                    "groups": [
+                        {"token": token, "group": groups[token]}
+                        for token in reversed(tokens)
+                    ],
+                    "score_receipt": {
+                        "schema_version": evaluator.SCORE_RECEIPT_SCHEMA,
+                        "status": "FROZEN",
+                        "signal_index": 0,
+                        "allowed_arms": ["B0", "COMB"],
+                        "primary_contrast": {
+                            "reference_arm": "B0",
+                            "contrast_arm": "COMB",
+                        },
+                        "segments": score_entries,
+                    },
+                    "signal_receipt": {
+                        "schema_version": evaluator.SIGNAL_RECEIPT_SCHEMA,
+                        "export_directory_files": signal_entries,
+                    },
+                    "label_receipt": {
+                        "schema_version": evaluator.LABEL_RECEIPT_SCHEMA,
+                        "status": "COMPLETE",
+                        "record_dispositions": dispositions,
+                        "metadata_qualified_records": 30,
+                        "included_records": 30,
+                        "contract_excluded_records": 0,
+                        "label_files": label_entries,
+                    },
+                    "score_root": str(score_root),
+                    "signal_root": str(signal_root),
+                    "label_root": str(label_root),
+                },
+            )
+            program = r'''
+import hashlib, json, sys
+from pathlib import Path
+import s7_edb_custody_evaluator as evaluator
+bundle = json.loads(Path(sys.argv[1]).read_text())
+groups = {row["token"]: row["group"] for row in bundle["groups"]}
+def metric(row, label, signal, scores):
+    return [
+        {"method": arm, "metric": "VUS-PR", "value": 0.4 if arm == "B0" else 0.6,
+         "scope": "whole_series"}
+        for arm in scores
+    ]
+result = evaluator._evaluate_score_receipt(
+    score_receipt=bundle["score_receipt"],
+    signal_receipt=bundle["signal_receipt"],
+    label_receipt=bundle["label_receipt"],
+    roster_groups=groups,
+    score_root=Path(bundle["score_root"]),
+    signal_root=Path(bundle["signal_root"]),
+    label_root=Path(bundle["label_root"]),
+    harness_dir=Path("unused"),
+    evaluate_one=metric,
+    expected_segment_count=1,
+)
+payload = json.dumps(result, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+print(hashlib.sha256(payload).hexdigest())
+'''
+            digests = []
+            for hash_seed in ("1", "8675309"):
+                environment = dict(os.environ)
+                environment["PYTHONHASHSEED"] = hash_seed
+                completed = subprocess.run(
+                    [
+                        sys.executable,
+                        "-B",
+                        "-c",
+                        program,
+                        str(bundle_path),
+                    ],
+                    cwd=Path(__file__).parent,
+                    env=environment,
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                )
+                digests.append(completed.stdout.strip())
+            self.assertEqual(digests[0], digests[1])
 
     def test_converter_to_segments_to_aggregate_and_shared_parser(self):
         annotations = [
@@ -1032,7 +1714,7 @@ class SyntheticCustodyEvaluationTests(unittest.TestCase):
                         "scores": score_map,
                     }
                 )
-            result = evaluator.evaluate_score_receipt(
+            result = evaluator._evaluate_score_receipt(
                 score_receipt={
                     "schema_version": evaluator.SCORE_RECEIPT_SCHEMA,
                     "status": "FROZEN",
@@ -1186,7 +1868,7 @@ class SyntheticCustodyEvaluationTests(unittest.TestCase):
                 label_root=root,
                 harness_dir=Path("unused"),
             )
-            result = evaluator.evaluate_score_receipt(
+            result = evaluator._evaluate_score_receipt(
                 **common, evaluate_one=status_fixture, expected_segment_count=1
             )
             self.assertEqual(result["evaluation_status"], "TRANSFER_BLOCKED_COMPUTE")
@@ -1206,7 +1888,7 @@ class SyntheticCustodyEvaluationTests(unittest.TestCase):
                 "sha256": score_files["COMB"]["sha256"],
             }
             with self.assertRaisesRegex(ValueError, "unlisted or missing arm"):
-                evaluator.evaluate_score_receipt(
+                evaluator._evaluate_score_receipt(
                     **common,
                     evaluate_one=status_fixture,
                     expected_segment_count=1,
@@ -1332,7 +2014,7 @@ class SyntheticCustodyEvaluationTests(unittest.TestCase):
                     for arm in scores
                 ]
 
-            result = evaluator.evaluate_score_receipt(
+            result = evaluator._evaluate_score_receipt(
                 score_receipt={
                     "schema_version": evaluator.SCORE_RECEIPT_SCHEMA,
                     "status": "FROZEN",
@@ -1463,7 +2145,7 @@ class SyntheticCustodyEvaluationTests(unittest.TestCase):
                         )
                 return rows
 
-            result = evaluator.evaluate_score_receipt(
+            result = evaluator._evaluate_score_receipt(
                 score_receipt={
                     "schema_version": evaluator.SCORE_RECEIPT_SCHEMA,
                     "status": "FROZEN",
