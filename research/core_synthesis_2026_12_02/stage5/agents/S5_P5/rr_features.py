@@ -241,7 +241,9 @@ def _one_patch_stats(
     distances: np.ndarray,
     reference_starts: np.ndarray,
     sham_order: np.ndarray,
-) -> tuple[np.ndarray, int, int]:
+    *,
+    include_nonlearning_diagnostics: bool = False,
+):
     """Nine RR values for one patch, plus td_lt3 and rm_lt3 flags."""
     order = stable_distance_order(distances, reference_starts)
     sorted_d = np.asarray(distances[order], dtype=np.float32)
@@ -274,8 +276,10 @@ def _one_patch_stats(
         r3 = 0.0
         delta_r3 = 0.0
         rm_lt3 = 1
+        lbo_d3 = d3
     else:
         d3_removed = float(np.sort(remaining, kind="stable")[2])
+        lbo_d3 = d3_removed
         r3 = (d3_removed - d3) / (d3 + EPS)
         remove_count = c - c_prime
         sham_removed = sham_order[:remove_count]
@@ -303,6 +307,8 @@ def _one_patch_stats(
         ],
         dtype=np.float32,
     )
+    if include_nonlearning_diagnostics:
+        return result, td_lt3, rm_lt3, td3, lbo_d3
     return result, td_lt3, rm_lt3
 
 
@@ -325,6 +331,8 @@ class RRFeatureResult:
     reference_counts: np.ndarray
     sequence_context: np.ndarray
     feature_names: tuple[str, ...]
+    td_k3_grid: np.ndarray
+    lbo_k3_grid: np.ndarray
 
 
 def compute_rr_features(
@@ -362,6 +370,8 @@ def compute_rr_features(
     counts = allowed.sum(axis=1).astype(np.int32)
     valid = counts > 0
     output = np.full((len(start_array), PATCH_SIDE, 40), np.nan, dtype=np.float32)
+    td_k3_grid = np.full((len(start_array), PATCH_COUNT), np.nan, dtype=np.float32)
+    lbo_k3_grid = np.full_like(td_k3_grid, np.nan)
 
     stat_indices = {name: i for i, name in enumerate(PATCH_STATS)}
     for window_index in np.flatnonzero(valid):
@@ -377,9 +387,18 @@ def compute_rr_features(
             patch_values = np.empty((PATCH_COUNT, len(PATCH_STATS)), dtype=np.float32)
             distances_for_window = grids[geometry][window_index][:, mask]
             for patch_index in range(PATCH_COUNT):
-                values, td_lt3, rm_lt3 = _one_patch_stats(
-                    distances_for_window[patch_index], ref_starts, sham_order
+                patch_result = _one_patch_stats(
+                    distances_for_window[patch_index],
+                    ref_starts,
+                    sham_order,
+                    include_nonlearning_diagnostics=(geometry == "PCW"),
                 )
+                if geometry == "PCW":
+                    values, td_lt3, rm_lt3, td3, lbo_d3 = patch_result
+                    td_k3_grid[window_index, patch_index] = td3
+                    lbo_k3_grid[window_index, patch_index] = lbo_d3
+                else:
+                    values, td_lt3, rm_lt3 = patch_result
                 patch_values[patch_index] = values
                 td_lt3_any |= bool(td_lt3)
                 rm_lt3_any |= bool(rm_lt3)
@@ -430,6 +449,8 @@ def compute_rr_features(
         reference_counts=counts,
         sequence_context=context,
         feature_names=feature_names(),
+        td_k3_grid=td_k3_grid,
+        lbo_k3_grid=lbo_k3_grid,
     )
 
 

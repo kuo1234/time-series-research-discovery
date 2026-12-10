@@ -27,16 +27,19 @@ QUERY_START = 1500
 COPY_SEED_BASE = 20261212
 SHAPES = ("spike", "level", "frequency")
 SIMILAR_COPY_SLOTS = (1, 5, 9, 13, 17)
+ADJACENT_COPY_SLOTS = tuple(range(8, 13))
 ARM_SLOTS = {
     "A": (),
     "B1": (9,),
     "C5": SIMILAR_COPY_SLOTS,
     "D5": SIMILAR_COPY_SLOTS,
-    "F5": tuple(range(8, 13)),
+    "F5": ADJACENT_COPY_SLOTS,
+    "DF5": ADJACENT_COPY_SLOTS,
     "F8": tuple(range(7, 15)),
     "E5": SIMILAR_COPY_SLOTS,
     "A0": (),
 }
+COMMON_ANCHOR_SLOTS = (0, 2, 3, 4, 6, 15, 16, 18, 19, 20, 21)
 CopyMode = Literal["perturbed", "exact"]
 Renderer = Callable[[np.ndarray], np.ndarray]
 
@@ -220,9 +223,10 @@ def render_pref_arm(
             )
             references[slot] = copied
             metadata.append(info)
-    elif arm == "D5":
+    elif arm in ("D5", "DF5"):
         alternatives = _shape_alternatives(query_shape)
-        for i, slot in enumerate(SIMILAR_COPY_SLOTS):
+        slots = ARM_SLOTS[arm]
+        for i, slot in enumerate(slots):
             copied, info = _perturbed_copy(
                 reference_clean[slot],
                 alternatives[i % len(alternatives)],
@@ -441,7 +445,7 @@ def synthetic_pref_checks() -> dict:
             if current.query_start != QUERY_START:
                 raise AssertionError(f"{shape}/{arm}: query start mismatch")
         anomalous_query = rendered[(shape, "A")].query_image
-        for arm in ("B1", "C5", "D5", "F5", "F8"):
+        for arm in ("B1", "C5", "D5", "F5", "DF5", "F8"):
             if not np.array_equal(anomalous_query, rendered[(shape, arm)].query_image):
                 raise AssertionError(f"{shape}: intervention changed the fixed query")
         if not np.array_equal(
@@ -461,6 +465,14 @@ def synthetic_pref_checks() -> dict:
         "spike",
     ):
         raise AssertionError("D5 must alternate the two non-query shapes")
+    if tuple(
+        level_arms["DF5"].intervention_metadata[i]["slot"] for i in range(5)
+    ) != ADJACENT_COPY_SLOTS:
+        raise AssertionError("DF5 must use the same adjacent slots as F5")
+    if tuple(
+        level_arms["F5"].intervention_metadata[i]["slot"] for i in range(5)
+    ) != tuple(level_arms["DF5"].intervention_metadata[i]["slot"] for i in range(5)):
+        raise AssertionError("F5 and DF5 must have matched adjacent slot placement")
 
     def synthetic_encoder(images: np.ndarray) -> np.ndarray:
         encoded = np.empty((len(images), PATCH_COUNT, TOKEN_DIM), dtype=np.float32)
@@ -501,6 +513,7 @@ def synthetic_pref_checks() -> dict:
     return {
         "status": "PASS_SYNTHETIC_PREF_RENDER_AND_TOKEN_SHAPES",
         "arms": list(ARM_SLOTS),
+        "common_anchor_slots": list(COMMON_ANCHOR_SLOTS),
         "query_shapes": list(SHAPES),
         "reference_slots": 22,
         "query_start": QUERY_START,

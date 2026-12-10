@@ -11,6 +11,15 @@ import pandas as pd
 from p5_nonlearning import synthetic_nonlearning_checks
 from p5_pref import select_pref_ucr_groups, synthetic_pref_checks
 from p5_data import read_d_a_metadata_pool
+from p5_pref_analysis import (
+    apply_fixed_a_scales,
+    contrast_difference_of_differences,
+    contrast_table,
+    cross_method_difference_of_differences,
+    fixed_a_scales,
+    percentile_midrank,
+    summarize_pref_outputs,
+)
 from rr_features import (
     PATCH_COUNT,
     RRFoldStandardizer,
@@ -225,6 +234,196 @@ class PRefAndArmFixtureTests(unittest.TestCase):
         result = synthetic_nonlearning_checks()
         self.assertEqual(result["status"], "PASS_SYNTHETIC_NONLEARNING_SHAPES")
         self.assertEqual(result["parameter_count"], 0)
+
+    def test_e1f_fixed_a_scale_and_percentile_retention(self):
+        calibration_rows = []
+        score_rows = []
+        arms = ("A", "C5", "D5", "F5", "DF5", "E5", "A0")
+        methods = ("PCW_k3",)
+        for group_index in range(16):
+            group = f"g{group_index:02d}"
+            anchors = np.linspace(0.1, 0.9, 11) + group_index * 0.001
+            calibration_rows.append(
+                {
+                    "group": group,
+                    "method": "PCW_k3",
+                    "a_common_anchor_scores": anchors.tolist(),
+                }
+            )
+            for shape in ("spike", "level", "frequency"):
+                for arm_index, arm in enumerate(arms):
+                    score_rows.append(
+                        {
+                            "group": group,
+                            "method": "PCW_k3",
+                            "shape": shape,
+                            "arm": arm,
+                            "copy_mode": "perturbed",
+                            "query_zone_mean": 0.5 + arm_index * 0.01,
+                            "pct_arm_anchors_secondary": arm_index / 10,
+                            "pct_common_anchors_secondary": arm_index / 10,
+                            "group_status": "PRIMARY_LINEAGE_CLEAN",
+                        }
+                    )
+        calibration, floors = fixed_a_scales(pd.DataFrame(calibration_rows))
+        self.assertEqual(len(calibration), 16)
+        scores = apply_fixed_a_scales(
+            pd.DataFrame(score_rows), calibration, floors
+        )
+        self.assertTrue(np.isfinite(scores.z).all())
+        self.assertTrue(np.isfinite(scores.z_mad_sensitivity).all())
+        self.assertTrue(np.allclose(scores.loc[scores.arm.eq("A"), "z"], 0.0))
+        self.assertEqual(
+            percentile_midrank(0.5, [0.1, 0.5, 0.5, 0.9]),
+            0.5,
+        )
+        h5a = contrast_table(
+            scores,
+            value_column="z",
+            left_arm="D5",
+            right_arm="C5",
+            method="PCW_k3",
+            scale="E1-F z",
+        )
+        self.assertEqual(h5a["n_groups"], 16)
+        self.assertIn("leave_one_group_out_min", h5a)
+        h5c = contrast_difference_of_differences(
+            scores,
+            value_column="z",
+            method="PCW_k3",
+            left_arms=("A", "F5"),
+            right_arms=("A", "F5"),
+            scale="E1-F z",
+        )
+        self.assertEqual(h5c["difference"], 0.0)
+        # Give both methods the complete paired design used by the frozen H5c.
+        compare_methods = pd.concat(
+            [
+                scores[scores.arm.isin(["A", "F5", "E5", "A0"])].assign(
+                    method="EGR-RR"
+                ),
+                scores[scores.arm.isin(["A", "F5", "E5", "A0"])].assign(
+                    method="RR-shuffle"
+                ),
+            ],
+            ignore_index=True,
+        )
+        cross = cross_method_difference_of_differences(
+            compare_methods,
+            value_column="z",
+            left_method="EGR-RR",
+            right_method="RR-shuffle",
+            left_arms=("A", "F5"),
+            right_arms=("A", "F5"),
+            scale="E1-F z",
+        )
+        self.assertEqual(cross["difference"], 0.0)
+
+    def test_e1f_floor_fails_closed_if_scale_is_zero(self):
+        calibration = pd.DataFrame(
+            [
+                {
+                    "group": f"g{i:02d}",
+                    "method": "PCW_k3",
+                    "a_common_anchor_scores": [1.0] * 11,
+                }
+                for i in range(16)
+            ]
+        )
+        with self.assertRaisesRegex(RuntimeError, "epsilon_M"):
+            fixed_a_scales(calibration)
+
+    def test_complete_e1f_percentile_and_proxy_summary_fixture(self):
+        from rr_features import feature_names
+
+        methods = (
+            "PCW_k3",
+            "RAW_k3",
+            "PCW_x30",
+            "RAW_x30",
+            "EGR-old",
+            "RR-gate-only",
+            "RR-shuffle",
+            "EGR-RR",
+            "APP",
+        )
+        arms = ("A", "B1", "C5", "D5", "F5", "DF5", "F8", "E5", "A0")
+        score_rows = []
+        raw_rows = []
+        for group_i in range(16):
+            group = f"g{group_i:02d}"
+            anchors = (np.linspace(0.1, 0.9, 11) + group_i * 0.001).tolist()
+            for shape_i, shape in enumerate(("spike", "level", "frequency")):
+                for arm_i, arm in enumerate(arms):
+                    modes = (
+                        ("perturbed", "exact")
+                        if arm in ("C5", "D5", "F5", "DF5", "F8")
+                        else ("perturbed",)
+                    )
+                    for mode in modes:
+                        for method_i, method in enumerate(methods):
+                            score_rows.append(
+                                {
+                                    "group": group,
+                                    "group_status": "PRIMARY_LINEAGE_CLEAN",
+                                    "method": method,
+                                    "shape": shape,
+                                    "arm": arm,
+                                    "copy_mode": mode,
+                                    "query_zone_mean": (
+                                        0.3
+                                        + method_i * 0.001
+                                        + arm_i * 0.002
+                                        + shape_i * 0.0001
+                                    ),
+                                    "pct_arm_anchors_secondary": arm_i / 10,
+                                    "pct_common_anchors_secondary": arm_i / 10,
+                                    "a_common_anchor_scores": (
+                                        anchors if arm == "A" else []
+                                    ),
+                                }
+                            )
+                        raw_rows.append(
+                            {
+                                "group": group,
+                                "group_status": "PRIMARY_LINEAGE_CLEAN",
+                                "shape": shape,
+                                "arm": arm,
+                                "copy_mode": mode,
+                                "rr_query_features_standardized": np.linspace(
+                                    -1, 1, 600
+                                ).reshape(15, 40).tolist(),
+                                "raw_d3_mean": 0.2 + arm_i * 0.001,
+                                "raw_x30_mean": 0.3 + arm_i * 0.001,
+                                "pcw_d3_mean": 0.25 + arm_i * 0.001,
+                                "pcw_x30_mean": 0.35 + arm_i * 0.001,
+                            }
+                        )
+        report, scales, zframe, proxies = summarize_pref_outputs(
+            pd.DataFrame(score_rows),
+            pd.DataFrame(raw_rows),
+            common_anchor_slots=(0, 2, 3, 4, 6, 15, 16, 18, 19, 20, 21),
+            feature_names=feature_names(),
+        )
+        self.assertEqual(report["status"], "PASS_P_REF_A_REAL")
+        self.assertEqual(len(scales), 16 * len(methods))
+        self.assertEqual(len(zframe), len(score_rows))
+        self.assertGreater(len(proxies), 0)
+        self.assertIn("H5a_legacy_percentile", report)
+        self.assertIn("H5a_MAD_sensitivity", report)
+        self.assertIn("H5c_E1F", report)
+        reduced_report, _, _, _ = summarize_pref_outputs(
+            pd.DataFrame(score_rows).loc[
+                pd.DataFrame(score_rows).group.ne("g15")
+            ],
+            pd.DataFrame(raw_rows).loc[
+                pd.DataFrame(raw_rows).group.ne("g15")
+            ],
+            common_anchor_slots=(0, 2, 3, 4, 6, 15, 16, 18, 19, 20, 21),
+            feature_names=feature_names(),
+        )
+        self.assertEqual(reduced_report["primary_group_count"], 15)
+        self.assertEqual(reduced_report["bootstrap"]["primary_groups"], 15)
 
 
 if __name__ == "__main__":
