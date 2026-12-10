@@ -1,0 +1,256 @@
+{
+  "all_lineage_excluded_groups_absent_from_training_pool": true,
+  "frozen_fold_map": "/home/p76141495/HDD/tmp_s6_w2r_contract_20261210/research/core_synthesis_2026_12_02/stage5/agents/S5_P5/results_final/artifacts/sequence_group_fold.csv",
+  "group_receipts": [
+    {
+      "group": "G013b81115915",
+      "heldout_fold": 3,
+      "heldout_sequence_count": 3,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "G091f20f74874",
+      "heldout_fold": 1,
+      "heldout_sequence_count": 4,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "G0ad8208ef686",
+      "heldout_fold": 4,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "G0e8a5d4c11aa",
+      "heldout_fold": 2,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "G0ea9f9ad0898",
+      "heldout_fold": 2,
+      "heldout_sequence_count": 4,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "G1f17f34b7156",
+      "heldout_fold": 2,
+      "heldout_sequence_count": 2,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "G20120ef01bc9",
+      "heldout_fold": 5,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "G2572f9eeae15",
+      "heldout_fold": 4,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "G29edd7fde60d",
+      "heldout_fold": 1,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "G2afd34637bf1",
+      "heldout_fold": 5,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "G2f419d8fc4e8",
+      "heldout_fold": 1,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "G2f4a411fa095",
+      "heldout_fold": 3,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "G3053d608d51f",
+      "heldout_fold": 5,
+      "heldout_sequence_count": 2,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "G31f44a97a641",
+      "heldout_fold": 1,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "G33ae712d6d1c",
+      "heldout_fold": 3,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "G3cc650798f69",
+      "heldout_fold": 3,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "G4c6947ef8dc1",
+      "heldout_fold": 3,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "G4d51767a5f65",
+      "heldout_fold": 4,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "G4eb3d4f75aff",
+      "heldout_fold": 1,
+      "heldout_sequence_count": 12,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "G5edd64436a51",
+      "heldout_fold": 5,
+      "heldout_sequence_count": 3,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "G65821ebb9503",
+      "heldout_fold": 1,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "G82ab7c7d3f24",
+      "heldout_fold": 2,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "G86998fab5073",
+      "heldout_fold": 1,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "G8ef2cd520484",
+      "heldout_fold": 4,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "Ga0a2572901d0",
+      "heldout_fold": 3,
+      "heldout_sequence_count": 3,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "Ga813784cb13e",
+      "heldout_fold": 2,
+      "heldout_sequence_count": 3,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "Ga8d3d54560c1",
+      "heldout_fold": 3,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "Gb22da4236934",
+      "heldout_fold": 3,
+      "heldout_sequence_count": 9,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "Gb4314a1e6ff0",
+      "heldout_fold": 1,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "Gb886e998c810",
+      "heldout_fold": 3,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "Gd9d259444c60",
+      "heldout_fold": 3,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "Gdc93562901b5",
+      "heldout_fold": 2,
+      "heldout_sequence_count": 11,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "Gdfbacc53f195",
+      "heldout_fold": 5,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "Ge1a65c1485be",
+      "heldout_fold": 3,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "Ge495e6bbd877",
+      "heldout_fold": 1,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "Gec27595de794",
+      "heldout_fold": 3,
+      "heldout_sequence_count": 2,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "Gf205d6c3831f",
+      "heldout_fold": 2,
+      "heldout_sequence_count": 4,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "Gf21c1d0b14c7",
+      "heldout_fold": 3,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "Gf7752f880542",
+      "heldout_fold": 1,
+      "heldout_sequence_count": 3,
+      "same_group_in_training_folds": false
+    },
+    {
+      "group": "Gf8ca34eefe7f",
+      "heldout_fold": 2,
+      "heldout_sequence_count": 1,
+      "same_group_in_training_folds": false
+    }
+  ],
+  "lineage_excluded_group_count": 10,
+  "lineage_excluded_groups_in_training_pool": [],
+  "lineage_exclusions_sha256": "50bbd140ba2d78fdf6f34a89aa5343cdaefd14ef71ea477c3cde5d2321973142",
+  "materials_sha256": "227132941d02606f758c1405ea9e5c3990c7caacb29447c510d859b956ad6179",
+  "pool_manifest": "/home/p76141495/core2612/S5_P5/inputs/p5_d_a_pool_manifest.csv",
+  "scores_or_metrics_read": false,
+  "status": "PASS_W1A_GROUP_FOLD_PREFLIGHT",
+  "w1a_group_count": 40,
+  "w1a_group_outside_p5_pool": [],
+  "w1a_groups_in_p5_pool": 40
+}

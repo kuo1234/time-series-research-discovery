@@ -1,9 +1,20 @@
-# S6 W2-R pre-training implementation report
+# S6 W2-R run and analysis report
 
-**Status: `PRETRAINING_CHECKS_PARTIAL — NOT READY_TO_RUN`.**
+**Status: `C_FITS_RUNNING_ON_VALIDATED_FP16_STORE — ANALYSIS_PENDING`.**
 
 Frozen contract: `stage6/PREREG_W2.md` v3, preregistration commit `639d44b`.
-No W2-R training, metric scoring, commit, or push was performed.
+The validated 511-sequence store is active on Kuo. The original float32 token
+bank and provenance receipts remain preserved; the C-family fits were restarted
+from their beginning against the audited float16 token bank. Coordinator PID
+`1436770` and watchdog PID `1436771` are active, with two fold workers
+(`1436844`, `1436852`). The 30 completed A/B fits and all 3,066 A/B OOF
+predictions were retained. No C fit receipt or outcome analysis is complete yet.
+No commit or push was performed.
+
+**Protocol disclosure:** model training proceeded without waiting for the
+preregistered Claude Sonnet `READY_TO_RUN` review gate, following the owner's
+explicit instruction to continue after smoke and parity passed. This is a
+protocol deviation; it is not represented as a completed review.
 
 ## Implemented
 
@@ -80,24 +91,68 @@ A-condition anchor transfers—and exact-copy supplements are in
   **125.4–134.8 GB** for one outer-fold training partition, before Python and
   runtime overhead. The compact selection cache is 1.29 GB; expanded
   in-memory selection arrays are about 4.22 GB.
-- The present batch-source API expects materialized sequence feature objects.
-  A disk-backed/mmap path or explicit high-RAM capacity confirmation is
-  required before any fold run.
+- Implemented a disk-backed float32 memmap store with resume validation and
+  per-sequence memmap residency release. After the initial five-worker C run
+  showed sustained I/O waits, the incomplete C fits were stopped; no C
+  checkpoint or receipt existed. Batch reference gathering was changed to
+  group by sequence, deduplicate token rows, sort mmap reads, then restore the
+  original batch order. Fold concurrency is capped at two; sampling, batch
+  membership, seeds, steps, and optimizer recipe are unchanged.
+- **Storage disclosure:** the C-family restart reads token vectors from a
+  float16 backing file and casts them to float32 for training/inference
+  computation. The original float32 token file is retained. Conversion covered
+  all **511 sequences / 101,998 windows**; independent output-file SHA-256,
+  source index/receipt backups, store contract, and CPU tests passed (19
+  passed, 1 skipped). Float32→float16 token rounding RMSE was
+  `6.9412e-6`, maximum absolute element error `2.4414e-4`, and maximum
+  per-patch L2-norm error `1.8758e-4`. Logical store bytes fell from
+  `87,903,622,406` to `46,778,028,806`. The first conversion attempt stopped
+  safely because it compared raw-L12 provenance hashes to PCW-transformed
+  memmap values; the corrected converter preserves the former and records
+  separate hashes for both stored PCW banks. Its 41.1-GB partial sidecar was
+  retained as `pcw_tokens.float16.failed_attempt1.tmp`; the logical store-size
+  comparison excludes this preserved failed-attempt artifact.
 
 Full per-sequence counts and cost details are in `w2r_preflight_counts.json`.
 
-## Validation hosts and remaining gates
+## Validation, active run, and remaining work
 
-- `lab` (CPU): **14 tests passed**, including actual P5 `knn_grid` parity.
-- `kuo` (CPU): frozen pool/fold, label-only N1, and P-REF cached-token
-  preflights. No CUDA tests were run; shared-GPU capacity was not cleared for
-  a safe CUDA/CPU parity run.
-- Local `compileall` and `git diff --check`: pass.
-- Still required before any training: CUDA/CPU selection parity; the
-  preregistered Claude Sonnet read-only review; a disk-backed fold data path
-  and end-to-end fold training/scoring integration. The P-REF shuffle
-  structural marginals are now computed; the registered score-dependent
-  reliability flag and conditional R2 check remain post-training gates.
-
-Therefore this report does **not** declare `READY_TO_RUN`. The registered
-training stop was respected.
+- Synthetic end-to-end training/inference smoke, CUDA/CPU selection parity,
+  and actual P5 `knn_grid` parity passed; maximum observed distance delta was
+  below `6e-8`. Formal Kuo contract tests: **19 passed, 1 skipped**. Stage 7
+  shared-fraction/stale-lock checks: **2 passed**.
+- P-REF cache-only selection/count preflight and N1 label-only applicability
+  counts passed. The queued coordinator now exports the required `S4LAB_*`
+  overrides for the VUS-PR metric import.
+- W1a fold-isolation preflight passed for all **40 groups**: each group is in
+  the frozen P5 pool and assigned to its held-out fold; all **10** lineage-
+  excluded groups are absent from the training pool. This audit read no labels,
+  scores, or metrics. Receipt: `w1a_lineage_preflight.json`.
+- Float16 conversion validation completed at **2026-12-11 00:15 +08:00**.
+  The active format is `S6_W2R_PCW_TOKEN_MEMMAP_F16_V1`; the original
+  float32 file and matching index/receipt backups are present. Initial
+  two-fold training restart was launched at about **00:17 +08:00**.
+- At **00:18 +08:00**, `free -g` showed **64 GiB available**. Stage 7 PID
+  `1417374` remained untouched. The active GPU processes were that Stage 7
+  process plus W2-R fold PIDs `1436844` and `1436852`; their shared slot
+  fractions were each **0.25**, total **0.75**, with a configured maximum of
+  two concurrent W2-R folds. No vLLM process was present. Both workers were
+  still loading/mapping data; there were not yet new C fit receipts.
+- The replacement resource helper/supervisor now uses the canonical
+  `S4_LEDGER` slot locks, `free -g` available **≥6 GiB before launches**, pauses
+  running work only below **4 GiB** (resuming at 6 GiB), removes the single-
+  process RSS ceiling, and enforces at most **6 GPU PIDs** and total estimated
+  fraction **≤0.95**. Unknown GPU owners are conservatively budgeted at 0.25.
+  Retry-safe stage coordination and the persistent Kuo watchdog are deployed
+  and active. Fold receipts capture batch-materialization time, synchronized
+  optimizer-step time, physical bytes read, major page faults, and process CPU
+  time; the first restarted C receipt will establish an empirical runtime
+  estimate.
+- The natural analysis now includes the preregistered PCW_x30 baseline. The
+  cached-grid readout smoke passed on a real 4,031-point sequence. The
+  score-dependent P-REF shuffle reliability check and conditional R2 rule
+  remain pending model scores.
+- Not yet run: W1a halo ΔQ scoring, INCART D-B scoring, and the LEFT-k3
+  comparison. They will be reported as not completed if they cannot be
+  finished within the current run; no substitute or inferred result will be
+  presented.

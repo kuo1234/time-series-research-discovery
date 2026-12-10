@@ -245,10 +245,25 @@ def select_reference_pairs(
 def gather_selected_reference_tokens(
     selection: PairSelection,
     reference_tokens: np.ndarray,
+    reference_window_indices: Sequence[int] | None = None,
 ) -> np.ndarray:
-    """Gather argmax-matched r_j tokens, using exact zeros for masked padding."""
+    """Gather argmax-matched r_j tokens, using exact zeros for masked padding.
+
+    `reference_window_indices` maps the cached selection-bank index to the
+    supplied token bank. It lets disk-backed callers keep only one full
+    float32 token memmap per sequence instead of duplicating a sampled bank.
+    """
     selection.validate(allow_empty_patch=True, allow_empty_query=True)
-    references = _finite_tokens(reference_tokens, "reference_tokens")
+    references = np.asanyarray(reference_tokens)
+    if (
+        references.ndim != 3
+        or references.shape[1:] != (PATCH_COUNT, TOKEN_DIM)
+        or references.dtype not in (np.dtype(np.float32), np.dtype(np.float16))
+        or not len(references)
+    ):
+        raise ValueError(
+            "reference token bank must be a nonempty float32/float16 [N,225,896] array"
+        )
     out = np.zeros(
         (*selection.mask.shape, TOKEN_DIM),
         dtype=np.float32,
@@ -256,12 +271,31 @@ def gather_selected_reference_tokens(
     valid = selection.mask
     ref_indices = selection.reference_indices[valid]
     patch_indices = selection.patch_indices[valid]
+    if reference_window_indices is None:
+        mapped_indices = ref_indices
+    else:
+        mapping = np.asarray(reference_window_indices, dtype=np.int64)
+        if (
+            mapping.ndim != 1
+            or np.any(mapping < 0)
+            or np.any(mapping >= len(references))
+            or np.any(ref_indices >= len(mapping))
+        ):
+            raise IndexError("reference-bank mapping is malformed or out of range")
+        mapped_indices = mapping[ref_indices]
     if (
-        np.any(ref_indices >= len(references))
+        np.any(mapped_indices >= len(references))
         or np.any(patch_indices >= PATCH_COUNT)
     ):
         raise IndexError("selection references a token outside the supplied bank")
-    out[valid] = references[ref_indices, patch_indices]
+    # Reading sorted unique token rows improves mmap locality and avoids
+    # refetching a token when multiple query patches selected the same pair.
+    # The inverse map restores the exact frozen [query, patch, rank] ordering.
+    flat_rows = mapped_indices * PATCH_COUNT + patch_indices
+    unique_rows, inverse = np.unique(flat_rows, return_inverse=True)
+    flat_references = references.reshape(-1, TOKEN_DIM)
+    unique_tokens = flat_references[unique_rows]
+    out[valid] = unique_tokens[inverse]
     if not np.isfinite(out).all():
         raise FloatingPointError("gathered pair tokens are nonfinite")
     return out
@@ -491,13 +525,15 @@ def cross_sequence_shuffle_inputs(
     source_selection: PairSelection,
     source_reference_tokens: np.ndarray,
     target_window_count: int,
+    *,
+    source_reference_window_indices: Sequence[int] | None = None,
 ) -> tuple[PairSelection, np.ndarray, np.ndarray]:
     """Materialize C-xshuffle's fixed donor blocks without a time-overlap mask."""
     selection, mapping = cross_sequence_shuffle_selection(
         source_selection, target_window_count
     )
     reference_pairs = gather_selected_reference_tokens(
-        selection, source_reference_tokens
+        selection, source_reference_tokens, source_reference_window_indices
     )
     return selection, reference_pairs, mapping
 

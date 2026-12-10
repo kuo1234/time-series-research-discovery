@@ -2,6 +2,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import os
+import resource
+import time
+from pathlib import Path
 from typing import Callable, Iterable, Mapping, Sequence
 
 import numpy as np
@@ -25,6 +29,20 @@ WEIGHT_DECAY = 1e-2
 POS_WEIGHT_CAP = 50.0
 GRADIENT_CLIP_NORM = 1.0
 MICROBATCH_SIZE = 32
+MAX_PROCESS_RSS_GIB = None
+
+
+def _proc_io_counters() -> dict[str, int]:
+    try:
+        lines = Path("/proc/self/io").read_text().splitlines()
+    except OSError:
+        return {"read_bytes": 0}
+    values = {}
+    for line in lines:
+        fields = line.split()
+        if len(fields) == 2 and fields[0] in {"read_bytes", "rchar"}:
+            values[fields[0]] = int(fields[1])
+    return values
 
 
 class W2RFoldStandardizer:
@@ -239,6 +257,12 @@ class TrainingReceipt:
     gradient_clip_retry: bool
     epoch_losses: tuple[float, ...]
     parameter_count: int
+    fit_pass_seconds: float = 0.0
+    batch_materialization_seconds: float = 0.0
+    optimizer_step_seconds: float = 0.0
+    mmap_read_bytes: int = 0
+    major_page_faults: int = 0
+    process_cpu_seconds: float = 0.0
 
 
 def _move_batch(
@@ -322,11 +346,22 @@ def _fit_pass(
     epochs: int,
     batch_size: int,
     gradient_clip: bool,
+    timing: dict[str, float] | None = None,
 ) -> tuple[list[float], bool]:
+    from w2r_data import assert_rss_limit
+    from w2r_resources import pause_if_critical, pause_if_gpu_budget_exceeded
+
+    assert_rss_limit(MAX_PROCESS_RSS_GIB)
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=LEARNING_RATE, weight_decay=WEIGHT_DECAY
     )
     epoch_losses: list[float] = []
+    fit_started = time.perf_counter()
+    io_before = _proc_io_counters()
+    usage_before = resource.getrusage(resource.RUSAGE_SELF)
+    batch_materialization_seconds = 0.0
+    optimizer_step_seconds = 0.0
+    last_memory_gate_check = fit_started
     for epoch in range(epochs):
         batches = batches_for_epoch(epoch)
         try:
@@ -340,7 +375,27 @@ def _fit_pass(
         weighted_loss = 0.0
         model.train()
         seen_batches = 0
-        for raw in batches:
+        batch_iterator = iter(batches)
+        while True:
+            now = time.perf_counter()
+            if now - last_memory_gate_check >= 5.0:
+                if device.type == "cuda":
+                    pause_if_critical()
+                    central_ledger = os.environ.get(
+                        "S4LAB_LEDGER",
+                        str(
+                            Path.home()
+                            / "core2612/S4_LEDGER/stage4_ledger.jsonl"
+                        ),
+                    )
+                    pause_if_gpu_budget_exceeded(central_ledger)
+                last_memory_gate_check = time.perf_counter()
+            materialize_started = time.perf_counter()
+            try:
+                raw = next(batch_iterator)
+            except StopIteration:
+                break
+            batch_materialization_seconds += time.perf_counter() - materialize_started
             seen_batches += 1
             if len(raw["weights"]) > batch_size:
                 raise ValueError("training batch exceeds preregistered batch size 256")
@@ -373,6 +428,7 @@ def _fit_pass(
                 if not torch.isfinite(loss):
                     raise FloatingPointError("W2-R loss is nonfinite")
                 loss.backward()
+                assert_rss_limit(MAX_PROCESS_RSS_GIB)
                 batch_loss += float(
                     (row_loss.detach() * batch["weights"]).sum().item()
                 )
@@ -392,7 +448,14 @@ def _fit_pass(
             ]
             if not grads or any(not torch.isfinite(grad).all() for grad in grads):
                 raise FloatingPointError("W2-R gradients are empty or nonfinite")
+            if device.type == "cuda":
+                torch.cuda.synchronize(device)
+            optimizer_started = time.perf_counter()
             optimizer.step()
+            if device.type == "cuda":
+                torch.cuda.synchronize(device)
+            optimizer_step_seconds += time.perf_counter() - optimizer_started
+            assert_rss_limit(MAX_PROCESS_RSS_GIB)
             if any(not torch.isfinite(parameter).all() for parameter in model.parameters()):
                 raise FloatingPointError("W2-R parameters became nonfinite")
             weighted_loss += batch_loss
@@ -401,6 +464,31 @@ def _fit_pass(
                 f"epoch {epoch} yielded {seen_batches} batches, expected {steps_per_epoch}"
             )
         epoch_losses.append(weighted_loss)
+    if timing is not None:
+        io_after = _proc_io_counters()
+        usage_after = resource.getrusage(resource.RUSAGE_SELF)
+        timing.update(
+            {
+                "fit_pass_seconds": float(time.perf_counter() - fit_started),
+                "batch_materialization_seconds": float(
+                    batch_materialization_seconds
+                ),
+                "optimizer_step_seconds": float(optimizer_step_seconds),
+                "mmap_read_bytes": int(
+                    max(0, io_after.get("read_bytes", 0) - io_before.get("read_bytes", 0))
+                ),
+                "major_page_faults": int(
+                    max(0, usage_after.ru_majflt - usage_before.ru_majflt)
+                ),
+                "process_cpu_seconds": float(
+                    max(
+                        0.0,
+                        (usage_after.ru_utime + usage_after.ru_stime)
+                        - (usage_before.ru_utime + usage_before.ru_stime),
+                    )
+                ),
+            }
+        )
     return epoch_losses, True
 
 
@@ -423,6 +511,7 @@ def train_one_arm(
         raise ValueError("W2-R fixes 10 epochs and batch size 256")
     target = torch.device(device)
     torch.manual_seed(int(seed))
+    timing: dict[str, float] = {}
     initial = create_w2r_model(arm).to(target)
     initial_state = {
         key: value.detach().clone() for key, value in initial.state_dict().items()
@@ -436,6 +525,7 @@ def train_one_arm(
             epochs=epochs,
             batch_size=batch_size,
             gradient_clip=False,
+            timing=timing,
         )
         clipped = False
         model = initial
@@ -452,6 +542,7 @@ def train_one_arm(
                 epochs=epochs,
                 batch_size=batch_size,
                 gradient_clip=True,
+                timing=timing,
             )
         except FloatingPointError as exc:
             raise FloatingPointError(
@@ -472,6 +563,14 @@ def train_one_arm(
         gradient_clip_retry=clipped,
         epoch_losses=tuple(float(value) for value in losses),
         parameter_count=count,
+        fit_pass_seconds=timing.get("fit_pass_seconds", 0.0),
+        batch_materialization_seconds=timing.get(
+            "batch_materialization_seconds", 0.0
+        ),
+        optimizer_step_seconds=timing.get("optimizer_step_seconds", 0.0),
+        mmap_read_bytes=int(timing.get("mmap_read_bytes", 0)),
+        major_page_faults=int(timing.get("major_page_faults", 0)),
+        process_cpu_seconds=float(timing.get("process_cpu_seconds", 0.0)),
     )
     return model, receipt
 

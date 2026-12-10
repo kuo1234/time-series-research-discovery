@@ -22,6 +22,7 @@ def predict_selected_windows(
     selection: PairSelection,
     reference_tokens: np.ndarray,
     *,
+    reference_window_indices: Sequence[int] | None = None,
     device: str = "cpu",
 ) -> dict:
     """Score supplied query windows and selected blocks (P-REF/shuffle primitive)."""
@@ -38,18 +39,24 @@ def predict_selected_windows(
     model = model.to(target).eval()
     q = torch.as_tensor(q_np, dtype=torch.float32, device=target)
     e = torch.as_tensor(e_np, dtype=torch.float32, device=target)
-    if model.arm in ("A", "B"):
-        pair = q.new_zeros((len(q), N_COLS, 128))
-        attention = None
-    else:
-        pair_tokens = gather_selected_reference_tokens(selection, reference_tokens)
-        refs = torch.as_tensor(pair_tokens, dtype=torch.float32, device=target)
-        distances = torch.as_tensor(selection.distances, dtype=torch.float32, device=target)
-        delta_t = torch.as_tensor(selection.delta_t, dtype=torch.float32, device=target)
-        mask = torch.as_tensor(selection.mask, dtype=torch.bool, device=target)
-        pair, attention_tensor = model.encode_pair(q, refs, distances, delta_t, mask)
-        attention = attention_tensor.cpu().numpy()
     with torch.no_grad():
+        if model.arm in ("A", "B"):
+            pair = q.new_zeros((len(q), N_COLS, 128))
+            attention = None
+        else:
+            pair_tokens = gather_selected_reference_tokens(
+                selection, reference_tokens, reference_window_indices
+            )
+            refs = torch.as_tensor(pair_tokens, dtype=torch.float32, device=target)
+            distances = torch.as_tensor(
+                selection.distances, dtype=torch.float32, device=target
+            )
+            delta_t = torch.as_tensor(
+                selection.delta_t, dtype=torch.float32, device=target
+            )
+            mask = torch.as_tensor(selection.mask, dtype=torch.bool, device=target)
+            pair, attention_tensor = model.encode_pair(q, refs, distances, delta_t, mask)
+            attention = attention_tensor.detach().cpu().numpy()
         probabilities = torch.sigmoid(model(q, e, pair)).cpu().numpy()
     if not np.isfinite(probabilities).all():
         raise FloatingPointError("W2-R selected-window prediction is nonfinite")
@@ -67,6 +74,7 @@ def predict_sequence(
     sequence_length: int,
     selection: PairSelection | None = None,
     reference_tokens: np.ndarray | None = None,
+    reference_window_indices: Sequence[int] | None = None,
     device: str = "cpu",
     batch_size: int = INFERENCE_BATCH_SIZE,
 ) -> dict:
@@ -103,6 +111,7 @@ def predict_sequence(
                     indexes,
                     selection=chosen,
                     reference_tokens=reference_tokens,
+                    reference_window_indices=reference_window_indices,
                 )
                 refs = torch.as_tensor(fields["reference_tokens"], dtype=torch.float32, device=target)
                 distances = torch.as_tensor(fields["distances"], dtype=torch.float32, device=target)

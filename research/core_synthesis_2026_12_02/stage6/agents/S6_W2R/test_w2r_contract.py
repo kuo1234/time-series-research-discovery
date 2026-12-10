@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import os
 from pathlib import Path
 
@@ -20,18 +21,22 @@ from w2r_analysis import (
     nms_event_recall,
 )
 from w2r_data import (
+    DiskBackedW2RStore,
     W2RBatchSource,
     W2RSequenceFeatures,
     assemble_e_features,
     build_selection_interventions,
     cyclic_sequence_donors,
     reference_pool_indices,
+    selected_pair_batch,
     stitch_window_probabilities,
     window_column_targets,
 )
 from w2r_inference import average_seed_probabilities
 from w2r_model import ARM_NAMES, E_DIM, W2RModel, count_parameters, create_w2r_model
 from w2r_n1 import aggregate_n1_by_group, n1_replay_event
+from run_w2r_analysis import _read_pcw_x30_score
+import w2r_resources
 from w2r_preflight import (
     PREF_COPY_SLOTS,
     PREF_REFERENCE_STARTS,
@@ -55,6 +60,7 @@ from w2r_selection import (
     pref_shuffle_sources,
     select_reference_pairs,
     shuffle_marginal_diagnostics,
+    slice_pair_selection,
     shuffle_selection_blocks,
     transfer_selection_block,
     unpack_selection_cache,
@@ -188,6 +194,13 @@ def test_cached_indices_gather_and_cpu_cuda_selection_match():
     cpu = select_reference_pairs(q, refs, starts, qstarts, device="cpu")
     gathered = gather_selected_reference_tokens(cpu, refs)
     assert gathered.shape == (2, 225, 8, 896)
+    gathered_fp16 = gather_selected_reference_tokens(
+        cpu, refs.astype(np.float16)
+    )
+    assert np.array_equal(
+        gathered_fp16,
+        gathered.astype(np.float16).astype(np.float32),
+    )
     packed = pack_selection_cache(cpu)
     assert set(packed) == {"reference_index", "argmax_patch_index", "distance"}
     restored = unpack_selection_cache(packed, starts, qstarts)
@@ -664,9 +677,9 @@ def test_fold_batch_source_supports_correct_natural_and_cross_sequence_pairs():
             e_features=np.zeros((2, 15, 42), dtype=np.float32),
             valid_windows=np.ones(2, dtype=bool),
             pcw_state=(
-                np.zeros((1, 225, 896), dtype=np.float32),
-                np.zeros(896, dtype=np.float32),
-                np.eye(896, dtype=np.float32),
+                np.zeros((1, 225, 896), dtype=np.float64),
+                np.zeros(896, dtype=np.float64),
+                np.eye(896, dtype=np.float64),
             ),
         )
     donors = cyclic_sequence_donors(list(features))
@@ -713,6 +726,15 @@ def test_fold_batch_source_supports_correct_natural_and_cross_sequence_pairs():
     assert batch["query_tokens"].shape == (2, 225, 896)
     assert batch["reference_tokens"].shape == (2, 225, 8, 896)
     assert batch["targets"].shape == (2, 15)
+    for batch_index, (sequence, query_index) in enumerate(
+        (("s1", 0), ("s2", 1))
+    ):
+        expected = gather_selected_reference_tokens(
+            slice_pair_selection(natural[sequence], [query_index]),
+            banks[sequence],
+            features[donors[sequence]].reference_window_indices,
+        )[0]
+        assert np.array_equal(batch["reference_tokens"][batch_index], expected)
     epoch_factory = source.batches_for_seed(20261208)
     assert len(epoch_factory(0)) == 2
 
@@ -722,4 +744,272 @@ def test_fold_batch_source_supports_correct_natural_and_cross_sequence_pairs():
     )
     # Mean sequence prevalence is .25 for g1 and 1 for g2.
     assert pos_weight == pytest.approx(0.6)
+
+
+def test_float32_disk_store_and_batch_reads_from_memmap(tmp_path):
+    rng = np.random.default_rng(12062026)
+    starts = np.arange(8, dtype=np.int32) * 60
+    query_tokens = rng.normal(size=(8, 225, 896)).astype(np.float32)
+    query_tokens /= np.maximum(
+        np.linalg.norm(query_tokens, axis=-1, keepdims=True), 1e-12
+    )
+    ref_indices = reference_pool_indices(len(starts))
+    reference_tokens = query_tokens[ref_indices].copy()
+    reference_starts = starts[ref_indices].copy()
+
+    shape = (8, 225, 8)
+    ref_index = np.full(shape, -1, dtype=np.int32)
+    patch_index = np.full(shape, -1, dtype=np.int16)
+    distances = np.zeros(shape, dtype=np.float32)
+    delta_t = np.zeros(shape, dtype=np.float32)
+    mask = np.zeros(shape, dtype=bool)
+    for qi, qstart in enumerate(starts):
+        legal = np.flatnonzero(np.abs(reference_starts - qstart) >= 240)
+        for patch in range(225):
+            count = min(8, len(legal))
+            chosen = legal[:count]
+            ref_index[qi, patch, :count] = chosen
+            patch_index[qi, patch, :count] = 0
+            distances[qi, patch, :count] = 0.1
+            delta_t[qi, patch, :count] = reference_starts[chosen] - qstart
+            mask[qi, patch, :count] = True
+    selected_starts = np.where(
+        mask, reference_starts[np.maximum(ref_index, 0)], -1
+    ).astype(np.int64)
+    selection = PairSelection(
+        ref_index,
+        selected_starts,
+        patch_index,
+        distances,
+        delta_t,
+        mask,
+    )
+    feature = W2RSequenceFeatures(
+        sequence="synthetic_train",
+        starts=starts,
+        query_tokens=query_tokens,
+        reference_tokens=reference_tokens,
+        reference_starts=reference_starts,
+        selection=selection,
+        e_features=rng.normal(size=(8, 15, 42)).astype(np.float32),
+        valid_windows=np.ones(8, dtype=bool),
+        pcw_state=(
+            np.zeros((1, 225, 896), dtype=np.float64),
+            np.zeros(896, dtype=np.float64),
+            np.eye(896, dtype=np.float64),
+        ),
+    )
+    root = tmp_path / "w2r-f32-store"
+    receipt = DiskBackedW2RStore.build(
+        root,
+        [(feature, "synthetic-group", 1)],
+        total_windows=8,
+        expected_sequences=1,
+        disk_reserve_fraction=0,
+    )
+    assert receipt["status"] == "PASS_FLOAT32_MEMMAP_STORE"
+    store = DiskBackedW2RStore(root)
+    loaded = store.load_sequence("synthetic_train")
+    assert isinstance(loaded.query_tokens, np.memmap)
+    assert loaded.query_tokens.dtype == np.float32
+    assert len(loaded.pcw_state) == 3
+    assert all(value.dtype == np.float64 for value in loaded.pcw_state)
+    assert loaded.reference_window_indices.tolist() == ref_indices.tolist()
+    pair_batch = selected_pair_batch(loaded, [0])
+    assert pair_batch["query_tokens"].dtype == np.float32
+    assert pair_batch["reference_tokens"].shape == (1, 225, 8, 896)
+    assert np.array_equal(pair_batch["query_tokens"][0], query_tokens[0])
+    expected_refs = gather_selected_reference_tokens(selection, reference_tokens)[0]
+    assert np.array_equal(pair_batch["reference_tokens"][0], expected_refs)
+    scaler = W2RFoldStandardizer().fit(
+        [loaded.e_features], [loaded.valid_windows], ["synthetic-group"]
+    )
+    source = W2RBatchSource(
+        {"synthetic_train": loaded},
+        {"synthetic_train": np.zeros(660, dtype=np.uint8)},
+        {"synthetic_train": "synthetic-group"},
+        "C",
+        standardizer=scaler,
+    )
+    train_batch = source._build_batch(
+        [("synthetic_train", 0)], np.asarray([1.0], dtype=np.float32)
+    )
+    assert train_batch["query_tokens"].shape == (1, 225, 896)
+    assert np.array_equal(train_batch["reference_tokens"][0], expected_refs)
+    fold_index = json.loads((root / "folds/fold_1.json").read_text())
+    assert fold_index["heldout_sequences"] == ["synthetic_train"]
+    assert fold_index["training_sequences"] == []
+    resumed = DiskBackedW2RStore.build(
+        root,
+        [(feature, "synthetic-group", 1)],
+        total_windows=8,
+        expected_sequences=1,
+        disk_reserve_fraction=0,
+        resume_existing=True,
+    )
+    assert resumed["status"] == "PASS_FLOAT32_MEMMAP_STORE"
+    assert DiskBackedW2RStore(root).index["sequence_count"] == 1
+
+    fp16_path = root / "pcw_tokens.float16"
+    fp16_tokens = np.memmap(
+        fp16_path,
+        dtype=np.float16,
+        mode="w+",
+        shape=(len(query_tokens), 225, 896),
+    )
+    fp16_tokens[:] = query_tokens.astype(np.float16)
+    fp16_tokens.flush()
+    del fp16_tokens
+    index_path = root / "index.json"
+    index = json.loads(index_path.read_text())
+    index.update(
+        {
+            "format": "S6_W2R_PCW_TOKEN_MEMMAP_F16_V1",
+            "status": "PASS_FLOAT16_MEMMAP_STORE",
+            "token_dtype": "float16",
+            "token_file": fp16_path.name,
+        }
+    )
+    index_path.write_text(json.dumps(index))
+    fp16_store = DiskBackedW2RStore(root)
+    fp16_loaded = fp16_store.load_sequence("synthetic_train")
+    assert fp16_loaded.query_tokens.dtype == np.float16
+    fp16_batch = selected_pair_batch(fp16_loaded, [0])
+    assert fp16_batch["query_tokens"].dtype == np.float32
+    assert np.array_equal(
+        fp16_batch["query_tokens"][0],
+        query_tokens[0].astype(np.float16).astype(np.float32),
+    )
+    expected_fp16_refs = gather_selected_reference_tokens(
+        selection, query_tokens.astype(np.float16), ref_indices
+    )[0]
+    assert np.array_equal(
+        fp16_batch["reference_tokens"][0], expected_fp16_refs
+    )
+
+
+def test_n1_zero_applicable_events_is_counts_only():
+    assert aggregate_n1_by_group([]) == {
+        "status": "COUNTS_ONLY_LT_8_GROUPS",
+        "applicable_events": 0,
+        "applicable_groups": 0,
+        "group_means": {},
+    }
+
+
+def test_pcw_x30_baseline_accepts_nonfinite_invalid_windows(tmp_path):
+    path = tmp_path / "sequence.npz"
+    grid = np.ones((2, 225), dtype=np.float32)
+    grid[1] = np.nan
+    np.savez(path, PCW_x30=grid)
+
+    class Readout:
+        @staticmethod
+        def readout(grid, starts, length, window):
+            assert window == 240
+            assert np.isnan(grid[1]).all()
+            return np.zeros(length, dtype=np.float64)
+
+    score = _read_pcw_x30_score(
+        path,
+        starts=np.asarray([0, 60], dtype=np.int64),
+        valid_windows=np.asarray([True, False]),
+        length=300,
+        lab=Readout(),
+    )
+    assert score.shape == (300,)
+    assert np.isfinite(score).all()
+
+
+def test_free_g_available_parser_uses_available_column(monkeypatch):
+    class Result:
+        stdout = (
+            "               total        used        free      shared  buff/cache   available\n"
+            "Mem:             121          16          92           0          12         105\n"
+            "Swap:             15          11           4\n"
+        )
+
+    monkeypatch.setattr(w2r_resources.subprocess, "run", lambda *args, **kwargs: Result())
+    assert w2r_resources.free_available_gib() == 105
+
+
+def test_w2r_slot_reservation_is_visible_to_shared_fraction_gate(
+    tmp_path, monkeypatch
+):
+    central_ledger = tmp_path / "stage4_ledger.jsonl"
+    monkeypatch.setattr(w2r_resources, "_gpu_pids", lambda: set())
+    monkeypatch.setattr(w2r_resources, "_pid_is_running", lambda pid: True)
+    monkeypatch.setattr(w2r_resources, "free_available_gib", lambda: 100)
+
+    lock_dir, reservation = w2r_resources.acquire_shared_gpu_slot(
+        central_ledger,
+        run_id="synthetic-run",
+        requested_fraction=0.12,
+        wait=False,
+    )
+    try:
+        owner = json.loads((lock_dir / "owner.json").read_text())
+        assert owner["agent"] == "S6_W2R"
+        assert owner["pid"] == os.getpid()
+        assert owner["memory_fraction"] == pytest.approx(0.12)
+        assert reservation["total_fraction"] == 0.0
+
+        snapshot = w2r_resources.gpu_resource_snapshot(central_ledger)
+        assert snapshot["active_pids"] == [os.getpid()]
+        assert snapshot["total_fraction"] == pytest.approx(0.12)
+        assert snapshot["fractions_by_pid"][str(os.getpid())]["source"] == (
+            "slot-owner:S6_W2R"
+        )
+    finally:
+        w2r_resources.release_shared_gpu_slot(lock_dir, run_id="synthetic-run")
+    assert not lock_dir.exists()
+
+
+def test_w2r_resource_gates_use_new_ram_and_gpu_limits(tmp_path, monkeypatch):
+    monkeypatch.setattr(w2r_resources, "_pid_is_running", lambda pid: True)
+    monkeypatch.setattr(
+        w2r_resources,
+        "free_available_gib",
+        lambda: next(available_to_launch),
+    )
+    waits = []
+    monkeypatch.setattr(w2r_resources.time, "sleep", waits.append)
+    # A new worker waits below 6 GiB, while a running worker only waits below 4.
+    available_to_launch = iter([5, 6])
+    assert w2r_resources.wait_for_launch_memory(poll_seconds=0) == 6
+    assert waits == [0]
+
+    waits.clear()
+    available = iter([3, 5, 6])
+    monkeypatch.setattr(
+        w2r_resources, "free_available_gib", lambda: next(available)
+    )
+    assert w2r_resources.pause_if_critical(poll_seconds=0) == 6
+    assert waits == [0]
+
+    central_ledger = tmp_path / "stage4_ledger.jsonl"
+    monkeypatch.setattr(w2r_resources, "free_available_gib", lambda: 100)
+    monkeypatch.setattr(w2r_resources, "_gpu_pids", lambda: {101, 102, 103})
+    lock_dir, _ = w2r_resources.acquire_shared_gpu_slot(
+        central_ledger,
+        run_id="at-ceiling",
+        requested_fraction=0.20,
+        wait=False,
+    )
+    try:
+        snapshot = w2r_resources.gpu_resource_snapshot(central_ledger)
+        assert snapshot["total_fraction"] == pytest.approx(0.95)
+    finally:
+        w2r_resources.release_shared_gpu_slot(lock_dir, run_id="at-ceiling")
+
+    monkeypatch.setattr(
+        w2r_resources, "_gpu_pids", lambda: {101, 102, 103, 104}
+    )
+    with pytest.raises(RuntimeError, match="GPU_FRACTION"):
+        w2r_resources.acquire_shared_gpu_slot(
+            central_ledger,
+            run_id="over-ceiling",
+            requested_fraction=0.08,
+            wait=False,
+        )
 

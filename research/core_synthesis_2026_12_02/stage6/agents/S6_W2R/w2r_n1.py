@@ -95,7 +95,7 @@ def n1_replay_event(
     covering = qstarts[(qstarts < end) & (qstarts + WINDOW > begin)]
     if not len(covering):
         raise ValueError("N1 target event has no covering query windows")
-    event_overlap = np.asarray(
+    other_event_overlap = np.asarray(
         [
             any(
                 event_index != target_event_index
@@ -107,14 +107,24 @@ def n1_replay_event(
         ],
         dtype=bool,
     )
+    any_event_overlap = np.asarray(
+        [
+            any(
+                max(int(start), other_begin) < min(int(start) + WINDOW, other_end)
+                for other_begin, other_end in events
+            )
+            for start in starts
+        ],
+        dtype=bool,
+    )
     legal_union = np.zeros(len(starts), dtype=bool)
     legal_all = np.ones(len(starts), dtype=bool)
     for query_start in covering:
         legal = np.abs(starts - int(query_start)) >= WINDOW
         legal_union |= legal
         legal_all &= legal
-    expected_event_refs = np.flatnonzero(event_overlap & legal_union)
-    expected_random_pool = np.flatnonzero((~event_overlap) & legal_all)
+    expected_event_refs = np.flatnonzero(other_event_overlap & legal_union)
+    expected_random_pool = np.flatnonzero((~any_event_overlap) & legal_all)
     if not np.array_equal(event_refs, expected_event_refs):
         raise ValueError("N1 event reference set disagrees with label-defined eligibility")
     if not np.array_equal(random_pool, expected_random_pool):
@@ -170,7 +180,12 @@ def n1_replay_event(
 
 def aggregate_n1_by_group(event_rows: Sequence[Mapping]) -> dict:
     if not event_rows:
-        raise ValueError("N1 aggregation requires at least one applicable event")
+        return {
+            "status": "COUNTS_ONLY_LT_8_GROUPS",
+            "applicable_events": 0,
+            "applicable_groups": 0,
+            "group_means": {},
+        }
     by_group: dict[str, list[float]] = {}
     for row in event_rows:
         group = str(row["group"])
