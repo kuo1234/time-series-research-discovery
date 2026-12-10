@@ -146,3 +146,89 @@
 5. 修完後我只需對 S1 與 M1 的差異做檢查；通過後才能重跑 5 條序列的 pilot，並把最長序列單獨先跑。
 
 FIX_BEFORE_ENCODE
+
+---
+
+## 第二輪（2026-12-10；commit `606a7e4`，對 `8c8c290` 的差異）
+
+範圍：我上一輪提出的 S1、M1、M2、M3，以及主模型特別關心的 L1（續跑時 encode 的可重現性）。唯讀；未讀 P5／Stage 6 結果、未 ssh、未修改其他檔案、未 commit／push；沒有重跑測試（kuo 同步測試 60/60、GPU 專用測試 3/3 採用報告所述）。
+
+### 摘要
+
+| 等級 | 項數 | 內容 |
+|---|---|---|
+| 【嚴重】 | 0 | — |
+| 【中】 | 0 | S1、M1（計分路徑）、M2、M3 已解決，未發現新的正確性風險 |
+| 【輕】 | 4 | L1（續跑的 encode 可重現性，尚無測試；可作為重跑的第一步）；N1 停止旗標的 encode 階段與信號處理器仍無測試；N2「配額改動」測試只驗證任意改動的雜湊會被拒；N3 central ledger 不再收 forward 批次列 |
+
+**結論：READY_TO_ENCODE，限 5 條序列的 pilot 重跑，附 §5 的三個條件**（最重要的是第一步先確認 encode 在獨立程序間位元可重現，失敗就停下）。
+
+### 1. S1　塊大小一律為 `query_batch` 的整數倍　→ **已解決**
+
+- **預設與來源**：塊大小預設等於該 ID 的 S4 `query_batch`（真實值 48）：`encode_s7_stream.py:1360-1396` 逐 ID 計算 `query_chunk_views`（`--score-query-chunk-views` 預設 `None`，指定時必須為 `query_batch` 的正整數倍，否則 `ValueError`，`:1372`），舊的 `[4,32]` 與 `≤32` 限制已移除。
+- **所有路徑都會重新驗證，沒有路徑能產生不對齊的塊**：
+  1. `main`：上述逐 ID 檢查（`encode_s7_stream.py:1360-1396`）；
+  2. `score_preregistered_points`：`query_chunk_views < query_batch or % query_batch` 即 `ValueError`（`s7_streaming_scores.py:810` 一帶）；
+  3. `score_variant_grid_chunks`：同樣條件（`:452`）；
+  4. 塊內部：`score_patch_grid_variant_specs` 的 `distance_chunk = max(qb, (32 // qb) * qb)`，且塊起點為 `query_chunk_views` 的倍數、因此是 `query_batch` 的倍數，所以內部每個 `patch_distance_matrix` 的起點都落在 S4 的 `range(0, n, query_batch)` 邊界上（`qb=48` 時每次呼叫恰好 48 個查詢，與 S4 的 GEMM 形狀相同）。
+- **記憶體上限**：`visual_query_chunk_memory_estimate`（`:322`）：0.25 配額減去 2 GiB 模型與配置器保留、參考庫、距離工作區後，每查詢視窗以「12 臂×225×4 位元組×2」估計輸出；上限取「記憶體可容納」與「該序列視窗數進位到整批」的較小者，並在 `qb=48` 時對 900,000 點序列、0.25 比例下遠大於 48，因此預設 48 永遠通過。我檢查過算式與單位，沒有發現錯誤。
+- **parity 的記錄與核對**：
+  - `_check_locked` 對每個 ID 核對 `visual_checkpointing.schema == "s7-visual-query-chunk-v2"`、`query_batch` 等於 S4 artifact 的值、`query_chunk_views ≥ query_batch` 且為其倍數、`query_chunk_aligned is True`、`alignment_multiple == views // batch`（`check_s7_b0_parity.py:391-422`）；
+  - 每個結果列記錄 `query_chunk_views`、`s4_query_batch`、`alignment_multiple`、`query_chunk_aligned`（`:605-615`），摘要有 `query_chunk_alignment_by_id`（`:757-768`）；
+  - `valid_progress_row` 也核對這些欄位（`:140-190`），舊格式的進度列會被視為過期；
+  - 完整模式的 pilot 閘 `validate_pilot_stream_summary` 逐 ID 比對對齊欄位並比對整份 `query_chunk_alignment_by_id`（`encode_s7_stream.py:651-715`），而 `_visual_layer_complete` 要求完成的儲存也帶有對齊資訊（`:130-145`）。
+
+### 2. M1　真實 GPU 測試　→ **計分路徑為 production；encode 與信號路徑仍不在內**
+
+- 檔案 `test_s7_checkpoint_cuda.py`（新）：
+  - `test_query_batch_48_stop_resume_is_bitwise_equal_for_all_point_arms`（`:104`）呼叫的是**正式的** `stream_scores.score_preregistered_points`，不是測試專用的捷徑：`query_batch=48`、`ref_batch=512`、`device="cuda"`、token 形狀 `[96,225,896]`、真正的 CUDA PCW 擬合（`_fit_official_scale`→S4 的 `center_positions`／`fit_zca`）、真正的 GPU 距離與 x30、官方拼接路徑；`query_chunk_views=None` 走預設 48。流程：先完整算一次；另一個目錄先在第一個 `pcw_k1` 塊提交後停止（`ScoreCheckpointPause`），確認有 `.npz`、沒有 `.tmp*`；再續跑完成。斷言：塊大小 48、`query_batch` 48、已對齊、`n_rejected_chunks_recomputed == 0`、兩個目錄的 48 個 `.npy` 檔名相同且 `tobytes()` 逐位元相同。這涵蓋我上輪 M1(a)(c) 的要求，並且**包含「兩次 GPU PCW 擬合得到相同特徵」**（否則指紋會失配、被拒塊數不為 0）。
+  - `test_real_shape_cuda_chunk_rejects_program_input_and_quota_fingerprints`（`:183`）：真實形狀的 CUDA 塊在程式 SHA、輸入、配額指紋改變時，`read_chunk` 回 `None` 並記錄 1 筆拒絕，且沒有 `.tmp*`。
+  - `test_cuda_stop_commits_one_file_and_releases_only_its_locks`（`:247`）：停止後恰有一個完整的 `.npz`、沒有暫存檔；擁有者為死 PID 的 Stage 6 風格 `owner` 鎖在 S7 自己取得／釋放另一個 slot 後仍完好。
+- 還有：同步測試新增了塊的單檔打包、預設 48 與配額上限、GPU 比例守衛、pilot 摘要對齊核對。
+- 限制（皆為【輕】，見 §4）：
+  - **N1**　測試的停止是由 `pause_requested` 回呼觸發，沒有走 `main()` 的 SIGINT／SIGTERM／SIGALRM 處理器，也沒有涵蓋 encode 批次邊界的停止；鎖的釋放也是測試自己呼叫，不是 `main` 的 `finally`。這些程式碼我逐行讀過（`encode_s7_stream.py:1118-1140,1605-1624` 一帶，沒有改動），邏輯正確，但仍沒有自動測試。
+  - **N2**　「配額」案例是以手動組出的雜湊（把 `memory_fraction` 放進一個測試自建的字典）驗證，並非驗證 `provenance.memory_fraction` 真的流入 `common_input`；我已讀程式確認它確實流入（`s7_streaming_scores.py` 的 `common_input["provenance"]`），而且首個測試傳入含 `memory_fraction` 的 `provenance`，所以風險很低。
+
+### 3. M2、M3　→ **沒有引入新的正確性風險**
+
+**M2　單檔打包**（`s7_streaming_scores.py:110-300`）
+
+- 一個（尺度、query 範圍）一個 `.npz`，內含 `__metadata__`（JSON）與各臂陣列。寫入：暫存檔→`fsync`→`os.replace`（`:290`）；暫存檔以 PID 命名，`finally` 會移除。
+- **部分寫入不會被誤判為完成**：`read_chunk` 以 `allow_pickle=False` 打開，並要求：`__metadata__` 存在；`schema`、尺度、輸入指紋、程式 SHA、範圍都相符；`chunk_sha256` 等於以這些欄位加上各臂陣列 SHA 重算的值；壓縮檔內的名稱集合恰好等於 metadata 的臂集合加 `__metadata__`；每個臂的 dtype／形狀／有限性與陣列 SHA 都相符。截斷或損毀的 zip 會得到 `BadZipFile`／`EOFError`／`ValueError`／`OSError`，都被捕捉後轉為「拒絕並重算」；缺少某個臂的檔案，在 `score_variant_grid_chunks` 的 `set(saved) != set(specs)`（`:464`）下被視為待算。
+- 取消的 `_fsync_directory` 不影響正確性：重新命名在崩潰後消失只會導致缺塊重算，而不是殘留不完整的檔案。
+- 最終拼接改為 `load_checkpointed_grids`（`:579`）一次讀每個塊並分給各臂，仍經 `read_chunk` 的完整驗證；缺塊或形狀不符就 `ValueError`。
+- 一次算完與續跑仍走同一條「存塊→讀塊→重組」的路徑，沒有第二條路徑。
+
+**M3　記憶體比例守衛**（`encode_s7_tokens.py:883-1052`）
+
+- 讀取：`nvidia-smi --query-compute-apps=pid`（失敗就 `RuntimeError`，fail-closed）與 `gpu_slot[0-5].lock` 內的擁有者（只讀，用既有的 `_read_slot_owner`，同時支援 `owner.json` 與 `owner`；不修改、不刪除）。只有同主機且 PID 存活的擁有者才計入；GPU 上的 PID 與擁有者 PID 取聯集，沒有重複計算；擁有者有 `memory_fraction`（S7 現在會寫入 `owner.json`）就用它，否則（含 Stage 5／6 與未知程序）以 0.08 計。已知偏差都偏向保守（例如 shell 腳本的 PID 與其 python 子程序都被計為 0.08）。
+- 序列化：取鎖前先對 `.gpu_memory_fraction_guard` 做 `flock`，在同一臨界區內檢查總和（現有＋要求的 0.25 ≤ 0.9）、`mkdir` 鎖目錄並寫入含 `memory_fraction` 的 `owner.json`，之後才釋放，因此兩個 S7 程序同時啟動不會雙雙通過；守衛失敗時沒有建立任何鎖目錄、並釋放 `flock`。
+- 呼叫端：串流編碼器（`encode_s7_stream.py:1115`）與 parity（`check_s7_b0_parity.py:841`）都傳入 `memory_fraction`。
+- 沒有發現讀錯其他程序的情況；`--experts-only` 不取 slot，不受影響。
+- 本地 ledger 與 central ledger：現在 central ledger 只收每序列的開始／完成與 slot 摘要（含計時彙總），forward 批次與每塊計時寫在本地 ledger 與序列目錄的 `visual_timing.jsonl`。這與先前我要求的方向一致（N3，見 §4）。
+
+### 4. L1（主模型特別關心）：新開程序的 ViT encode 是否位元可重現
+
+**測試是否涵蓋：沒有。** 上述 CUDA 續跑測試在**同一個程序**內以**同一份 token 陣列**呼叫兩次（`make_tokens` 產生，沒有經過 encoder），所以它證明了：PCW 擬合與距離計算在兩次呼叫之間可重現（`n_rejected_chunks_recomputed == 0` 且所有輸出位元相同）；但沒有證明：(a) 新開程序、重新渲染並重新 encode 後，token（`token_sha256`）與先前相同；(b) 新程序的 CUDA 內核選擇（cuDNN／cuBLAS）與先前相同。報告也如實承認這一點（L1 "not fully addressed"）。
+
+**如果不可重現的後果**（我同意主模型的判斷）：每個序列的塊指紋含 `token_sha256`，一旦它改變，所有舊塊被拒絕，第二段從零開始，不產生錯誤結果，但最長序列會一直沒有進展。這是效率風險，不是正確性風險。
+
+**我的判斷：不需要在重跑前另開一輪審查或獨立的前置工程；把「兩個獨立程序各 encode 一次並比對 SHA」做成重跑的第一步，失敗就停下即可。** 理由：(1) 失敗不會產生錯誤輸出，只會浪費時間；(2) 檢查本身很便宜；(3) 有一個零成本的既有證據可以先看——
+
+- **免費證據**：pilot 的 `TSBADU::279_NEK…`（T=1,073）已經在兩次**獨立程序**中完整計分過（0.08 的第一次嘗試，輸出在 `S7_A3_G1_PILOT_20261210/`；0.25 的重跑，輸出在 `S7_A3_G1_PILOT025_20261210/`，報告稱 1.992 秒重生成）。兩個分數儲存的 `meta.json` 各自記錄了 `token_sha256` 與 `B0.npy` 的 `point_score_sha256`（只是雜湊，不是任何效果數字）。請比對這兩組雜湊：若相同，代表 encode 與整條計分在獨立程序間位元可重現（這兩次的配額不同，反而更能說明不受配額影響）；若不同，就停下並回報。
+- **S4 對照證據**：pilot 中 `UCR2021::004_…DISTORTEDBIDMC1…`（T=11,000）屬於 S7-A2 §4 的 fp16 診斷範圍，重新 encode 的 float32 token 轉成 fp16 後必須與 S4 在另一個時間、另一個程序存下的 `token12` 逐元素完全相等；這雖然不能證明 float32 位元相同（fp16 會吸收小於約 1e-3 的差異），但可以排除 encode 大幅漂移。
+- **專用檢查（如果免費證據不可用）**：用 pilot 中最短的兩條或 T=11,000 那條，在兩個獨立程序中各 encode 一次（不計分），比對 `token_sha256`，約數分鐘。
+
+### 5. 重跑條件（限 5 條序列的 pilot）
+
+1. **第一步**：比對 §4 的免費證據（`279_NEK` 兩次輸出的 `token_sha256` 與 `B0` 雜湊）。相同→繼續；不同或無法取得→先做專用的兩程序 encode 比對，仍不同就停止並回報，不要重跑 900,000 點那條。
+2. **最長序列單獨先跑**：只有一個 S7 GPU 程序，上限 3,300 秒（不要再用 1,650 秒的外部停止），其他 S7 程序不啟動。若它在 slot 上限暫停，續跑時看序列目錄的 `visual_timing.jsonl`／ledger：第二段開始後第一個 `checkpoint_committed` 事件的 `n_rejected_chunks` 若接近已完成塊數（代表舊塊全被拒絕），立即停止並回報，不要再燒第三段。
+3. **同時 S7 GPU 程序上限**：守衛會拒絕總和 > 0.9 的啟動，但請操作上仍維持最多 3 個 S7 程序，並在 ledger 記錄每次啟動時守衛報告的 `fractions_by_pid`。
+
+### 6. 其他輕度項
+
+- **N1**：補測 `main()` 的信號處理器與 encode 批次邊界停止（例如以子程序送 SIGTERM，確認回報 `paused`、鎖已釋放、他人的鎖未動）。pilot 重跑中的真實停止就是第一個實地驗證，但建議之後補成自動測試。
+- **N2**：補一個測試，斷言改變 `provenance["memory_fraction"]` 會改變 `score_preregistered_points` 內部的輸入指紋（目前只有人工組合的雜湊）。
+- **N3**：central ledger 不再收 forward 批次列：請確認本地 ledger 路徑會在最終報告中被引用，並在 central 的每序列完成列內保留 `n_forward`、GPU 秒、裝置與程式 SHA（目前已有 `n_forward`、`gpu_seconds`、`code_sha256s`）。S7-A2 §5 與 brief 的「每個 forward batch 都要記錄」由本地 ledger 滿足。
+
+READY_TO_ENCODE
