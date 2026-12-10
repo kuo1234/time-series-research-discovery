@@ -640,3 +640,9 @@ P5 是 Stage 5 可訓練路線的**最後一輪**。下列任一情況，都不�
 | 6.4 MP4a | §5.1 P-REF（A、B1、C5、D5、F5、F8、E5） |
 | 7.1 新穎性 | §1、§12 |
 | 7.2 停止規則與 Owner 例外 | §9 |
+
+## 交叉引用：EDB 重新分配給 Stage 7（2026-12-10；append-only，不改上文）
+- P5 已 STOP，本文「EDB 分配」段的「P5 STOP 則不評分」對 P5 而言成立：**P5 不對 EDB 評分**。
+- EDB 已在任何 Stage 6 W2 結果之前重新分配給 Stage 7，Owner 於 2026-12-10 在對話中再確認使用範圍（條件同 2026-12-09 的授權）。
+- E1-G「處理」段中「若 P5 通過開發閘門」這個條件，由 `stage7/PREREG_S7_EDB.md` §0 的 **S7-EDB-A0** 取代。E1-G 的其他限制都保留：只依格式診斷、WFDB 通用標準與非 EDB 文件；揭露 87/89；fail-closed 門檻不放寬。另外新增「codebook 只允許修正一次」。
+- 授權檔中的 `p5_development_gate` **不得**改為 `PASS`；Stage 7 改用新版 schema 表達重新分配（見 S7-EDB §0）。
