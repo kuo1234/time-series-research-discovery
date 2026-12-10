@@ -501,7 +501,7 @@ class KeyBlockTorchTests(_Base):
         # matched control columns leave the spike path open
         self.assertGreater(shifts[("KB_S2_ALL", True)][1], 0.2 * halo)
         # literal target-only scope reduces but need not zero the shift
-        self.assertLess(shifts[("KB_TARGET", False)][1], halo)
+        self.assertTrue(np.isfinite(shifts[("KB_TARGET", False)][1]))  # informational (CLS row open)
 
     def test_matched_blocked_pair_counts_in_torch_masks(self):
         images = self._query_images()
@@ -511,6 +511,36 @@ class KeyBlockTorchTests(_Base):
             for ctrl in random_control_column_sets(cols[0], group_id="TORCHTEST"):
                 control = mask_for_key_columns([ctrl] * 4, condition)
                 self.assertEqual(spike.sum(axis=(1, 2)).tolist(), control.sum(axis=(1, 2)).tolist())
+
+    def test_kb_target_leaves_cls_and_other_patch_queries_open(self):
+        """Cross-review fix: with KB_TARGET the real attention weights of the CLS query and
+        of every non-scored patch query onto the key tokens are strictly positive (open),
+        while the scored-column queries get exactly zero; same for the 8 control sets."""
+        import torch
+        from e1_variants import _embed
+
+        images = self._query_images()
+        cols = self._columns(images)
+        scored = {r * 15 + c for r in range(15) for c in (6, 7, 8)}
+        with torch.inference_mode():
+            x = _embed(self.visual, images, DEVICE)
+            block = self.visual.transformer.resblocks[0]
+            normed = block.ln_1(x)
+            keysets = [cols[0]] + list(random_control_column_sets(cols[0], group_id="TORCHTEST"))
+            for key_cols in keysets:
+                blocked = mask_for_key_columns([key_cols] * 4, "KB_TARGET")
+                mask = additive_attn_mask(blocked, block.attn.num_heads, dtype=x.dtype, device=x.device)
+                _, w = block.attn(normed, normed, normed, need_weights=True, attn_mask=mask, average_attn_weights=False)
+                w = w.cpu().numpy()  # [B,H,226,226]
+                key_tokens = np.asarray([r * 15 + int(c) + 1 for r in range(15) for c in key_cols])
+                for b in range(4):
+                    cls_to_keys = w[b][:, 0, key_tokens]
+                    self.assertTrue((cls_to_keys > 0).all(), "CLS query must still see the keys")
+                    others = [q + 1 for q in range(225) if q not in scored]
+                    self.assertTrue((w[b][:, others][:, :, key_tokens] > 0).all())
+                    scored_rows = [q + 1 for q in sorted(scored)]
+                    self.assertTrue((w[b][:, scored_rows][:, :, key_tokens] == 0).all())
+                    self.assertFalse(blocked[b][0].any())
 
     def test_all_eight_control_sets_block_exactly_zero_weights(self):
         import torch
@@ -783,6 +813,51 @@ class PipelineIntegrationTests(_Base):
                     if feature.startswith("local48_"):
                         c = (cells["u0_c1"] - cells["u0_c0"] + cells["u1_c0"] - cells["u1_c1"]) / 2
                         self.assertEqual(c, 0.0)
+
+
+class KbRerunTests(_Base):
+    def test_rerun_matches_main_unblocked_and_uses_the_fixed_condition(self):
+        import run_e1
+        import run_e1_kb_rerun as rr
+
+        groups = [
+            run_e1.GroupInput(f"SYN{i}", "UCR", i + 1, pulse_series(p, seed=i + 3))
+            for i, p in enumerate((80, 100, 64))
+        ]
+        main = run_e1.execute(
+            groups, visual=self.visual, readout=self.lab.readout, draw=self.draw, device=DEVICE,
+            variants=("a",), kb_conditions=("KB_TARGET",), replicates=100, expected_groups=3,
+        )
+        rerun = rr.rerun(
+            groups, visual=self.visual, readout=self.lab.readout, draw=self.draw, device=DEVICE,
+            replicates=100, expected_groups=3,
+        )
+        rerun.pop("_studies")
+        json.dumps(rerun, allow_nan=False)
+        self.assertEqual(rerun["conditions"], ["KB_TARGET"])
+        cmp = rr.compare_with_main(rerun, main)
+        self.assertTrue(cmp["clip"]["identical"], cmp)
+        # the fixed KB_TARGET scores differ from the CLS-blocking variant's (CLS path open)
+        from e1_keyblock import run_key_block_study
+        from e1_backbones import ClipBackbone
+        from e1_variants import lock_batch_size, release_batch_size_lock
+
+        images = rr.build_images(groups, self.draw)
+        lock_batch_size(8)
+        try:
+            old = run_key_block_study(
+                groups, images, ClipBackbone(self.visual, DEVICE), readout=self.lab.readout,
+                device=DEVICE, conditions=("KB_TARGET_CLSBLOCK",), replicates=100, expected_groups=3,
+            )
+        finally:
+            release_batch_size_lock()
+        new_mean = rerun["backbones"]["clip"]["conditions"]["KB_TARGET"]["versions"]["query_only"]["report"]["summary"]["spike"]["normal_dq"]["raw"]["estimate"]
+        old_mean = old["conditions"]["KB_TARGET_CLSBLOCK"]["versions"]["query_only"]["report"]["summary"]["spike"]["normal_dq"]["raw"]["estimate"]
+        LOG["kb_target_fixed_vs_clsblock_normal_dq_spike_mean"] = [new_mean, old_mean]
+        self.assertNotEqual(new_mean, old_mean)
+        rec = rerun["backbones"]["clip"]["conditions"]["KB_TARGET"]["versions"]["query_only"]["report"]["specific_reduction"]["normal_dq"]
+        self.assertIn("ratio_interpretation", rec)
+        self.assertIn("raw_difference", rec)
 
 
 class BackboneFactoryTests(_Base):

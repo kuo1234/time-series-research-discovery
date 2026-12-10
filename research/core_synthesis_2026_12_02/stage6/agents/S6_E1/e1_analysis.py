@@ -566,7 +566,31 @@ def specific_reduction(
             [1.0 - c[index].mean(axis=1)[valid] / den[valid] for c in controls]
         ).mean(axis=0)
         specific = spike_red - ctrl_red
+        # raw (scale-free-of-ratio) differences, always reported (S6-A8 item 7)
+        raw_spike_change = spike[index].mean(axis=1) - base[index].mean(axis=1)
+        raw_ctrl_change = np.stack([c[index].mean(axis=1) for c in controls]).mean(axis=0) - base[
+            index
+        ].mean(axis=1)
+        raw_specific = raw_ctrl_change - raw_spike_change  # >0: blocking F lowers the estimand more than controls
+        qci = lambda samples: [float(np.quantile(samples, 0.025)), float(np.quantile(samples, 0.975))]  # noqa: E731
         out[estimand] = {
+            "raw_difference": {
+                "spike_minus_none": {
+                    "point": float(spike.mean() - base.mean()),
+                    "ci": qci(raw_spike_change),
+                },
+                "control_mean_minus_none": {
+                    "point": float(controls.mean() - base.mean()),
+                    "ci": qci(raw_ctrl_change),
+                },
+                "specific_raw_difference_control_minus_spike": {
+                    "point": float(controls.mean() - spike.mean()),
+                    "ci": qci(raw_specific),
+                },
+                "control_set_means_minus_none": [
+                    float(x) for x in controls.mean(axis=1) - base.mean()
+                ],
+            },
             "mean_none": float(base.mean()),
             "mean_spike_blocked": float(spike.mean()),
             "mean_control_blocked_by_set": [float(x) for x in controls.mean(axis=1)],
@@ -635,11 +659,42 @@ def key_block_version_report(
         out["paired"]["spike-control_mean"] = _paired(
             spike_rows, control_mean, estimands, calibration, None, seed=seed + 300, replicates=replicates
         )
-        out["specific_reduction"] = specific_reduction(
+        sr = specific_reduction(
             none_rows, spike_rows, control_rows, estimands=estimands,
             replicates=replicates, seed=seed + 5000,
         )
+        apply_ratio_gate(sr, out["summary"]["none"])
+        out["specific_reduction"] = sr
     return out
+
+
+GATED_DQ = ("normal_dq", "weak_dq")
+
+
+def apply_ratio_gate(specific: dict, none_summary: Mapping) -> dict:
+    """S6-A8 item 7: interpret a reduction ratio only if the UNBLOCKED Delta_Q of this
+    backbone and target type has a group-level bootstrap CI whose lower bound is > 0
+    (raw scale, 10,000 replicates, the ``summary.none`` estimate).  Otherwise the ratio is
+    marked ``not_interpreted`` and only the raw differences are to be read.
+    Estimands other than Delta_Q (Delta_R, DF-R1) are not named by S6-A8.7; for them the
+    same logic is applied with 'CI excludes 0' (either sign) and labelled as an extension.
+    """
+    for estimand, entry in specific.items():
+        if not isinstance(entry, dict) or "reduction_spike" not in entry:
+            continue
+        ci = none_summary[estimand]["raw"]["ci"]
+        if estimand in GATED_DQ:
+            passed = bool(ci[0] > 0)
+            rule = "A8.7: unblocked Delta_Q raw 95% CI lower bound > 0"
+        else:
+            passed = bool(ci[0] > 0 or ci[1] < 0)
+            rule = "extension (not in A8.7): unblocked raw 95% CI excludes 0"
+        entry["ratio_interpretation"] = {
+            "status": "interpreted" if passed else "not_interpreted",
+            "rule": rule,
+            "unblocked_raw_ci": [float(ci[0]), float(ci[1])],
+        }
+    return specific
 
 
 __all__ = [
@@ -650,6 +705,7 @@ __all__ = [
     "KB_ESTIMANDS",
     "W1BP_SUBSETS",
     "analyze_w1bp",
+    "apply_ratio_gate",
     "in_subset",
     "key_block_version_report",
     "mean_rows",

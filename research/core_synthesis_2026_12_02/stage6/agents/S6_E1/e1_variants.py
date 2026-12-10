@@ -172,7 +172,13 @@ def random_control_column_sets(
 KB_CONDITIONS: dict[str, tuple[str, str]] = {
     "KB_S2_ALL": ("all_outside", "both"),  # == Stage 2 KB_ALL
     "KB_S2_CLSOPEN": ("all_outside", "none"),  # == Stage 2 KB_CLSOPEN
-    "KB_TARGET": ("target_only", "cls_blocked_from_in"),  # literal S6-A6 wording
+    # S6-A8 item 3 (cross-review fix): ONLY the scored-column patch queries are blocked from
+    # the keys; the CLS query row and every other patch query stay fully open, so indirect
+    # paths (keys -> CLS -> scored columns, keys -> other patches -> scored columns) remain.
+    "KB_TARGET": ("target_only", "none"),
+    # The first-run variant (commit 3c98801 main run): additionally blocks CLS -> keys.
+    # Reported separately as "with CLS blocking"; not the primary reading.
+    "KB_TARGET_CLSBLOCK": ("target_only", "cls_blocked_from_in"),
 }
 
 

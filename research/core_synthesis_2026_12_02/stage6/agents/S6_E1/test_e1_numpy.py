@@ -34,6 +34,8 @@ from e1_analysis import (  # noqa: E402
     analyze_w1bp,
     in_subset,
     route_w1bp,
+    apply_ratio_gate,
+    key_block_version_report,
     specific_reduction,
     w1bp_estimand_rows,
 )
@@ -325,15 +327,25 @@ class KeyBlockMaskTests(unittest.TestCase):
 
     def test_target_only_scope_blocks_exactly_target_queries(self):
         keys = [tokens_of_columns([3])]
-        mask = build_blocked(keys, scope="target_only", cls_mode="cls_blocked_from_in")[0]
         key_ids = np.asarray(keys[0]) + 1
         target = np.asarray([r * 15 + c for r in range(15) for c in (6, 7, 8)]) + 1
+        # primary KB_TARGET: scored patch queries only; CLS row and all other rows open
+        mask = mask_for_key_columns([[3]], "KB_TARGET")[0]
         expected = np.zeros_like(mask)
         expected[np.ix_(target, key_ids)] = True
-        expected[0, key_ids] = True  # CLS cannot relay the spike
         np.fill_diagonal(expected, False)
         np.testing.assert_array_equal(mask, expected)
         self.assertEqual(int(mask[target][:, key_ids].sum()), 45 * 15)
+        self.assertFalse(mask[0].any())  # CLS query row: nothing blocked
+        self.assertFalse(mask[:, 0].any())  # nobody blocked from CLS as a key
+        non_target = np.setdiff1d(np.arange(226), target)
+        self.assertFalse(mask[non_target].any())  # every other query row open
+        # the first-run variant additionally blocked CLS -> keys
+        old = mask_for_key_columns([[3]], "KB_TARGET_CLSBLOCK")[0]
+        expected_old = expected.copy()
+        expected_old[0, key_ids] = True
+        np.testing.assert_array_equal(old, expected_old)
+        self.assertEqual(int(old.sum() - mask.sum()), 15)
 
     def test_blocked_count_matches_between_spike_and_control(self):
         columns = [[3], [3, 4]]
@@ -390,9 +402,12 @@ class RandomControlSetTests(unittest.TestCase):
     def test_target_scope_blocks_only_scored_queries(self):
         for c in random_control_column_sets([3], group_id="G1"):
             mask = mask_for_key_columns([c], "KB_TARGET")[0]
+            self.assertFalse(mask[0].any())  # CLS row untouched for controls too
             queries = np.flatnonzero(mask.any(axis=1))
-            queries = queries[queries > 0] - 1
-            self.assertTrue(set((queries % 15).tolist()) <= {6, 7, 8})
+            self.assertTrue(queries.min() >= 1)  # no CLS row
+            self.assertEqual(set(((queries - 1) % 15).tolist()), {6, 7, 8})
+            self.assertEqual(len(queries), 45)  # all rows of the 3 scored columns
+            self.assertTrue((mask[:, 0] == False).all())  # noqa: E712  nobody blocked from CLS
 
     def test_impossible_requests_raise(self):
         with self.assertRaises(ValueError):
@@ -579,6 +594,46 @@ class SpecificReductionTests(unittest.TestCase):
         lo, hi = e["specific_reduction"]["ci"]
         self.assertLessEqual(lo, e["specific_reduction"]["point"] + 1e-9)
         self.assertGreaterEqual(hi, e["specific_reduction"]["point"] - 1e-9)
+
+    def test_raw_differences_are_reported(self):
+        none, spike = self.rows(1.0), self.rows(0.1)
+        controls = [self.rows(0.9)] * 8
+        e = specific_reduction(none, spike, controls, estimands=("normal_dq",), replicates=300)["normal_dq"]
+        mean_none = np.mean([1.0 + 0.1 * i for i in range(12)])
+        self.assertAlmostEqual(e["raw_difference"]["spike_minus_none"]["point"], -0.9 * mean_none, places=12)
+        self.assertAlmostEqual(e["raw_difference"]["control_mean_minus_none"]["point"], -0.1 * mean_none, places=12)
+        self.assertAlmostEqual(
+            e["raw_difference"]["specific_raw_difference_control_minus_spike"]["point"], 0.8 * mean_none, places=12
+        )
+        self.assertEqual(len(e["raw_difference"]["control_set_means_minus_none"]), 8)
+        lo, hi = e["raw_difference"]["specific_raw_difference_control_minus_spike"]["ci"]
+        self.assertLessEqual(lo, 0.8 * mean_none + 1e-9)
+        self.assertGreaterEqual(hi, 0.8 * mean_none - 1e-9)
+
+    def test_ratio_gate_passes_and_fails_on_unblocked_ci_lower_bound(self):
+        calib = {"epsilon_m": 0.01, "groups": {f"G{i}": {"iqr": 1.0} for i in range(12)}}
+        # strongly positive unblocked dQ -> interpreted
+        none = {f"G{i}": {"normal_dq": 1.0 + 0.1 * i, "weak_dq": 0.0} for i in range(12)}
+        spike = {g: {k: v * 0.1 for k, v in r.items()} for g, r in none.items()}
+        none["G0"]["weak_dq"] = 1.0
+        for i in range(12):  # weak: zero-mean noise around 0 -> CI includes 0
+            none[f"G{i}"]["weak_dq"] = (-1.0) ** i * 0.5
+        spike = {g: {k: v * 0.1 for k, v in r.items()} for g, r in none.items()}
+        controls = [{g: {k: v * 0.9 for k, v in r.items()} for g, r in none.items()}] * 8
+        report = key_block_version_report(
+            none, spike, controls, calib, estimands=("normal_dq", "weak_dq"), replicates=500
+        )
+        sr = report["specific_reduction"]
+        self.assertEqual(sr["normal_dq"]["ratio_interpretation"]["status"], "interpreted")
+        self.assertGreater(sr["normal_dq"]["ratio_interpretation"]["unblocked_raw_ci"][0], 0)
+        self.assertEqual(sr["weak_dq"]["ratio_interpretation"]["status"], "not_interpreted")
+        self.assertLessEqual(sr["weak_dq"]["ratio_interpretation"]["unblocked_raw_ci"][0], 0)
+        # raw differences are present either way
+        self.assertIn("raw_difference", sr["weak_dq"])
+        # a CI lower bound of exactly 0 is NOT enough (strict >)
+        fake = {"normal_dq": {"reduction_spike": {}}}
+        apply_ratio_gate(fake, {"normal_dq": {"raw": {"ci": [0.0, 1.0]}}})
+        self.assertEqual(fake["normal_dq"]["ratio_interpretation"]["status"], "not_interpreted")
 
     def test_zero_baseline_has_no_ratio(self):
         none = {f"G{i}": {"normal_dr": 0.0} for i in range(5)}

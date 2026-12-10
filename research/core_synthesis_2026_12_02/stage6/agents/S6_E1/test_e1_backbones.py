@@ -133,7 +133,19 @@ class _KeyBlockMixin:
         halo = float(np.abs(free[1][:, 6:9] - free[0][:, 6:9]).mean())
         _o, blocked_target = self._shifts(self.queries, "KB_TARGET", False)
         LOG[f"{self.backbone.name}_KB_TARGET_spike_target_shift"] = blocked_target
-        self.assertLess(blocked_target, halo)
+        LOG[f"{self.backbone.name}_KB_TARGET_free_halo"] = halo
+        # informational: with the CLS row open, indirect paths remain, so the shift need not
+        # fall below the free halo for every backbone
+        self.assertTrue(np.isfinite(blocked_target))
+
+    def test_kb_target_cls_row_is_not_masked(self):
+        cols = self._columns(self.queries)
+        for key_cols in [cols[0]] + list(random_control_column_sets(cols[0], group_id="BBTEST")):
+            blocked = mask_for_key_columns([key_cols] * 4, "KB_TARGET")
+            self.assertFalse(blocked[:, 0].any())  # CLS query row open
+            self.assertFalse(blocked[:, :, 0].any())  # CLS key column open
+            scored = {r * 15 + c + 1 for r in range(15) for c in (6, 7, 8)}
+            self.assertEqual(set(np.flatnonzero(blocked[0].any(axis=1)).tolist()), scored)
 
     def test_blocked_counts_equal_for_spike_and_control(self):
         cols = self._columns(self.queries)
@@ -232,6 +244,28 @@ class RandomViTKeyBlockTests(_KeyBlockMixin, unittest.TestCase):
             np.testing.assert_allclose(w[b].sum(-1), 1.0, atol=1e-5)
 
 
+    def test_kb_target_attention_weights_cls_open_scored_zero_layer_1(self):
+        import torch
+        from e1_variants import _embed
+
+        cols = self._columns(self.queries)
+        scored = {r * 15 + c + 1 for r in range(15) for c in (6, 7, 8)}
+        with torch.inference_mode():
+            x = _embed(self.backbone.visual, self.queries, DEVICE)
+            block = self.backbone.visual.transformer.resblocks[0]
+            normed = block.ln_1(x)
+            for key_cols in [cols[0]] + list(random_control_column_sets(cols[0], group_id="BBTEST")):
+                blocked = mask_for_key_columns([key_cols] * 4, "KB_TARGET")
+                mask = additive_attn_mask(blocked, block.attn.num_heads, dtype=x.dtype, device=x.device)
+                _, w = block.attn(normed, normed, normed, need_weights=True, attn_mask=mask, average_attn_weights=False)
+                w = w.cpu().numpy()
+                keys = np.asarray([r * 15 + int(c) + 1 for r in range(15) for c in key_cols])
+                other = [q for q in range(226) if q not in scored]
+                for b in range(4):
+                    self.assertTrue((w[b][:, other][:, :, keys] > 0).all())  # CLS row included
+                    self.assertTrue((w[b][:, sorted(scored)][:, :, keys] == 0).all())
+
+
 class DinoV1KeyBlockTests(_KeyBlockMixin, unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -289,6 +323,32 @@ class DinoV1KeyBlockTests(_KeyBlockMixin, unittest.TestCase):
                 for b in range(4):
                     self.assertTrue(np.all(w[b][:, blocked[b]] == 0.0), (layer, b))
                     np.testing.assert_allclose(w[b].sum(-1), 1.0, atol=1e-5)
+                x = e1_backbones.dino_block(block, x, mask)
+
+    def test_kb_target_attention_weights_cls_open_scored_zero_every_layer(self):
+        import torch
+        from profile_backbones import _dino_input
+
+        cols = self._columns(self.queries)
+        scored = {r * 15 + c + 1 for r in range(15) for c in (6, 7, 8)}
+        other = [q for q in range(226) if q not in scored]
+        model = self.backbone.model
+        key_cols = cols[0]
+        blocked = mask_for_key_columns([key_cols] * 4, "KB_TARGET")
+        keys = np.asarray([r * 15 + int(c) + 1 for r in range(15) for c in key_cols])
+        with torch.inference_mode():
+            x = model.prepare_tokens(_dino_input(self.queries, size=240).to(DEVICE))
+            mask = additive_attn_mask(blocked, 12, dtype=x.dtype, device=x.device)
+            for layer, block in enumerate(model.blocks):
+                normed = block.norm1(x)
+                _, weights = dino_masked_attention(block.attn, normed, mask)
+                _, free_weights = dino_masked_attention(block.attn, normed, None)
+                w, free = weights.cpu().numpy(), free_weights.cpu().numpy()
+                for b in range(4):
+                    # open rows (CLS and every non-scored patch query) are untouched by the mask
+                    np.testing.assert_array_equal(w[b][:, other], free[b][:, other], str(layer))
+                    self.assertTrue((w[b][:, sorted(scored)][:, :, keys] == 0).all(), layer)
+                    self.assertGreater(float(free[b][:, sorted(scored)][:, :, keys].sum()), 0.0)
                 x = e1_backbones.dino_block(block, x, mask)
 
     def test_mask_reaches_every_layer(self):
