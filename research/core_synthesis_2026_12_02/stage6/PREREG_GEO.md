@@ -62,3 +62,10 @@
 2. 末層 b 的實作與 `agents/S6_E1/e1_variants.py` 的 (b) 逐位元相同（在同一主機上）。
 3. 秩融合的單元測試。
 4. 煙霧測試通過就直接執行（Owner 指示加快）。
+
+## 修正案 GEO-A1（2026-12-11；依交接文件 `agents/S6_GEO/HANDOFF.md`；全量執行約完成 147/511，尚無任何評估或分析數字）
+1. **判定表補一列**：
+   - P1、P2 都未通過，但其中任一（融合 G3 − G0，或單路徑 G1 − G0）的 CI 下界 > 0，而點估計 < +.01 或有分層低於 −.02 → `GEO_POSITIVE_SMALL`，並註明是哪一臂。
+   - 判定的優先序：`GEO_FUSION_PROMISING` > `GEO_SINGLE_PROMISING` > `GEO_POSITIVE_SMALL` > `GEO_HARMFUL` > `GEO_NO_GAIN`。
+2. **G0 的基準契約**：G0 指的是「P5 管線的 PCW_x30」：lab.readout 的讀出，加上官方 harness 的 `evaluate_one` 計分。它與 S4_BENCH 那條 P-only harness 讀出管線不同，所以 G0 的絕對值可能與 S4_BENCH 有差異（抽查的 MULTI 序列差 .108）。GEO 的所有比較都在同一主機、同一管線的 G0–G4 之間進行，結論只對這個管線成立。報告中並列 G0 的絕對值與 P5 PCW_x30 的對照。
+3. §5「若成本允許」的 W1a 探針重現，延後到判定之後，再視情況執行。
