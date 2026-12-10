@@ -9,7 +9,8 @@ BOOTSTRAPS = 10_000
 BOOTSTRAP_SEED = 202712100601
 NATURAL_GROUP_COUNT = 381
 PREF_GROUP_COUNT = 16
-PREF_ARMS = ("A", "B", "C", "C-shuffle", "C-xshuffle", "C-scalar")
+PREF_ARMS = ("A", "B", "C", "C-shuffle")
+DEFERRED_ARMS = ("C-xshuffle", "C-scalar")
 PREF_CONDITIONS = ("A", "B1", "C5", "D5", "F5", "DF5", "F8", "E5", "A0")
 
 
@@ -76,9 +77,9 @@ def calculate_pref_z(
     """
     arms = tuple(condition_scores)
     if set(arms) != set(PREF_ARMS):
-        raise ValueError("P-REF must provide all six registered arms")
+        raise ValueError("P-REF scored-arm inventory differs from W2-A1 scope")
     if set(anchor_scores_a) != set(PREF_ARMS):
-        raise ValueError("P-REF anchor calibration must provide all six arms")
+        raise ValueError("P-REF anchor calibration differs from W2-A1 scope")
     groups_by_arm = {}
     anchor_iqrs: dict[str, dict[str, float]] = {}
     for arm in arms:
@@ -281,12 +282,25 @@ def evaluate_r3(
         "primary_masking_C_minus_B": float(np.mean(list(primary.values()))),
         "fixed_B_denominator_masking_C_minus_B": float(np.mean(list(fixed.values()))),
     }
+    intervals = {
+        "natural_vus_pr_C_minus_B": group_bootstrap(natural),
+        "primary_masking_C_minus_B": group_bootstrap(primary),
+        "fixed_B_denominator_masking_C_minus_B": group_bootstrap(fixed),
+    }
     passed = (
         means["natural_vus_pr_C_minus_B"] >= 0
         and means["primary_masking_C_minus_B"] <= 0
         and means["fixed_B_denominator_masking_C_minus_B"] <= 0
     )
-    return {"means": means, "passed": bool(passed)}
+    return {
+        "means": means,
+        "descriptive_group_bootstrap_intervals": intervals,
+        "passed": bool(passed),
+        "criterion": (
+            "point estimates only: natural VUS C-B >= 0 and both P-REF "
+            "masking C-B estimates <= 0"
+        ),
+    }
 
 
 def evaluate_r4(
@@ -326,6 +340,10 @@ def evaluate_r4(
         results[name] = {
             "absolute_normal_repeat_increment": {
                 arm: float(np.mean(list(increments[arm].values())))
+                for arm in increments
+            },
+            "absolute_normal_repeat_increment_group_bootstrap": {
+                arm: group_bootstrap(increments[arm])
                 for arm in increments
             },
             "contrasts": current,

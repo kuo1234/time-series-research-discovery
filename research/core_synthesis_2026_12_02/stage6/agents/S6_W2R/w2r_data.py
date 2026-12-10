@@ -8,9 +8,10 @@ import mmap
 import os
 import shutil
 import sys
+import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Sequence
+from typing import Mapping, Sequence
 
 import numpy as np
 
@@ -22,7 +23,9 @@ from w2r_selection import (
     gather_selected_reference_tokens,
     l2_normalize,
     natural_shuffle_selection,
+    pack_selected_reference_candidates,
     pack_selection_cache,
+    selected_reference_file_offsets,
     slice_pair_selection,
     select_reference_pairs,
     unpack_selection_cache,
@@ -982,6 +985,8 @@ class W2RBatchSource:
         donor_by_sequence: dict[str, str] | None = None,
         standardizer: W2RFoldStandardizer | None = None,
         max_rss_gib: float | None = DEFAULT_RSS_LIMIT_GIB,
+        token_bank: np.ndarray | None = None,
+        token_window_offsets: Mapping[str, int] | None = None,
     ):
         if str(arm) not in ("A", "B", "C", "C-shuffle", "C-xshuffle", "C-scalar"):
             raise ValueError(f"unknown W2-R arm: {arm}")
@@ -996,6 +1001,24 @@ class W2RBatchSource:
         self.max_rss_gib = (
             float(max_rss_gib) if max_rss_gib is not None else None
         )
+        self.token_bank = token_bank
+        self.token_window_offsets = (
+            {str(key): int(value) for key, value in token_window_offsets.items()}
+            if token_window_offsets is not None
+            else None
+        )
+        if (self.token_bank is None) != (self.token_window_offsets is None):
+            raise ValueError("global token-bank reads require sequence file offsets")
+        if self.token_bank is not None:
+            if (
+                self.token_bank.ndim != 3
+                or self.token_bank.shape[1:] != (PATCH_COUNT, TOKEN_DIM)
+                or self.token_bank.dtype
+                not in (np.dtype(np.float16), np.dtype(np.float32))
+            ):
+                raise ValueError("global token bank has an unsupported shape or dtype")
+            if set(self.token_window_offsets or {}) != set(self.features):
+                raise ValueError("global token offsets must cover every fold sequence")
         assert_rss_limit(self.max_rss_gib)
         self.groups = {str(key): str(value) for key, value in group_by_sequence.items()}
         self.targets: dict[str, np.ndarray] = {}
@@ -1065,9 +1088,13 @@ class W2RBatchSource:
         }
         if use_pairs:
             batch_size = len(samples)
-            refs = np.zeros(
-                (batch_size, PATCH_COUNT, K_REFERENCES, TOKEN_DIM),
-                dtype=np.float32,
+            candidate_chunks = []
+            candidate_count = 0
+            global_row_chunks = []
+            global_destination_chunks = []
+            token_read_seconds = 0.0
+            candidate_ids = np.zeros(
+                (batch_size, PATCH_COUNT, K_REFERENCES), dtype=np.int32
             )
             distances = np.zeros(
                 (batch_size, PATCH_COUNT, K_REFERENCES), dtype=np.float32
@@ -1076,31 +1103,112 @@ class W2RBatchSource:
             masks = np.zeros(
                 (batch_size, PATCH_COUNT, K_REFERENCES), dtype=bool
             )
-            for sequence, rows in grouped_pair_rows.items():
+            for sequence, rows in sorted(
+                grouped_pair_rows.items(),
+                key=lambda item: (
+                    self.token_window_offsets.get(item[0], 0)
+                    if self.token_window_offsets is not None
+                    else 0,
+                    item[0],
+                ),
+            ):
                 batch_positions = np.asarray(
                     [row[0] for row in rows], dtype=np.int64
                 )
                 query_indices = [row[1] for row in rows]
                 row_selection = slice_pair_selection(
-                    self.selection_by_sequence[sequence], query_indices
+                    self.selection_by_sequence[sequence],
+                    query_indices,
+                    validate_source=False,
                 )
-                refs[batch_positions] = gather_selected_reference_tokens(
-                    row_selection,
-                    self.reference_bank_by_sequence[sequence],
-                    self.reference_window_indices_by_sequence[sequence],
+                bank_sequence = str(
+                    self.intervention_receipts.get(sequence, {}).get(
+                        "donor_sequence", sequence
+                    )
                 )
+                if self.token_bank is not None:
+                    query_i, patch_i, rank_i, file_rows = (
+                        selected_reference_file_offsets(
+                            row_selection,
+                            self.reference_window_indices_by_sequence[sequence],
+                            sequence_window_offset=self.token_window_offsets[
+                                bank_sequence
+                            ],
+                        )
+                    )
+                    if len(file_rows):
+                        destinations = np.ravel_multi_index(
+                            (
+                                batch_positions[query_i],
+                                patch_i,
+                                rank_i,
+                            ),
+                            candidate_ids.shape,
+                        )
+                        global_row_chunks.append(file_rows)
+                        global_destination_chunks.append(destinations)
+                else:
+                    candidates, local_ids = pack_selected_reference_candidates(
+                        row_selection,
+                        self.reference_bank_by_sequence[sequence],
+                        self.reference_window_indices_by_sequence[sequence],
+                    )
+                    valid = row_selection.mask
+                    candidate_ids[batch_positions] = np.where(
+                        valid, local_ids + candidate_count, 0
+                    )
+                    candidate_chunks.append(candidates)
+                    candidate_count += len(candidates)
                 distances[batch_positions] = row_selection.distances
                 delta_t[batch_positions] = row_selection.delta_t
                 masks[batch_positions] = row_selection.mask
+            if self.token_bank is not None:
+                if global_row_chunks:
+                    all_file_rows = np.concatenate(global_row_chunks)
+                    all_destinations = np.concatenate(global_destination_chunks)
+                    unique_file_rows, inverse = np.unique(
+                        all_file_rows, return_inverse=True
+                    )
+                    read_started = time.perf_counter()
+                    candidate_tokens = np.ascontiguousarray(
+                        self.token_bank.reshape(-1, TOKEN_DIM)[unique_file_rows]
+                    )
+                    token_read_seconds = time.perf_counter() - read_started
+                    candidate_ids.reshape(-1)[all_destinations] = inverse.astype(
+                        np.int32, copy=False
+                    )
+                else:
+                    unique_file_rows = np.zeros(0, dtype=np.int64)
+                    candidate_tokens = np.zeros(
+                        (1, TOKEN_DIM), dtype=self.token_bank.dtype
+                    )
+            else:
+                candidate_dtype = (
+                    candidate_chunks[0].dtype if candidate_chunks else np.float16
+                )
+                candidate_tokens = (
+                    np.concatenate(candidate_chunks, axis=0)
+                    if candidate_chunks
+                    else np.zeros((1, TOKEN_DIM), dtype=candidate_dtype)
+                )
             batch.update(
                 {
-                    "reference_tokens": refs,
+                    "reference_candidate_tokens": candidate_tokens,
+                    "reference_candidate_indices": candidate_ids,
                     "distances": distances,
                     "delta_t_points": delta_t,
                     "mask": masks,
                 }
             )
-        self._release_token_map_residency()
+            if self.token_bank is not None:
+                batch["_pair_token_read_seconds"] = token_read_seconds
+                batch["_pair_selected_row_count"] = int(
+                    sum(len(rows) for rows in global_row_chunks)
+                )
+                batch["_pair_unique_file_row_count"] = int(len(unique_file_rows))
+                batch["_pair_io_mode"] = "global-sorted-deduplicated-memmap"
+        if self.max_rss_gib is not None:
+            self._release_token_map_residency()
         assert_rss_limit(self.max_rss_gib)
         return batch
 

@@ -301,10 +301,112 @@ def gather_selected_reference_tokens(
     return out
 
 
-def slice_pair_selection(
-    selection: PairSelection, query_indices: Sequence[int]
-) -> PairSelection:
+def pack_selected_reference_candidates(
+    selection: PairSelection,
+    reference_tokens: np.ndarray,
+    reference_window_indices: Sequence[int] | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Pack unique reference rows; leave the final pair gather to the device."""
     selection.validate(allow_empty_patch=True, allow_empty_query=True)
+    references = np.asanyarray(reference_tokens)
+    if (
+        references.ndim != 3
+        or references.shape[1:] != (PATCH_COUNT, TOKEN_DIM)
+        or references.dtype not in (np.dtype(np.float32), np.dtype(np.float16))
+        or not len(references)
+    ):
+        raise ValueError(
+            "reference token bank must be a nonempty float32/float16 [N,225,896] array"
+        )
+
+    candidate_ids = np.zeros(selection.mask.shape, dtype=np.int32)
+    valid = selection.mask
+    if not valid.any():
+        return np.zeros((1, TOKEN_DIM), dtype=references.dtype), candidate_ids
+
+    ref_indices = selection.reference_indices[valid]
+    patch_indices = selection.patch_indices[valid]
+    if reference_window_indices is None:
+        mapped_indices = ref_indices
+    else:
+        mapping = np.asarray(reference_window_indices, dtype=np.int64)
+        if (
+            mapping.ndim != 1
+            or np.any(mapping < 0)
+            or np.any(mapping >= len(references))
+            or np.any(ref_indices >= len(mapping))
+        ):
+            raise IndexError("reference-bank mapping is malformed or out of range")
+        mapped_indices = mapping[ref_indices]
+    if (
+        np.any(mapped_indices >= len(references))
+        or np.any(patch_indices < 0)
+        or np.any(patch_indices >= PATCH_COUNT)
+    ):
+        raise IndexError("selection references a token outside the supplied bank")
+
+    flat_rows = mapped_indices * PATCH_COUNT + patch_indices
+    unique_rows, inverse = np.unique(flat_rows, return_inverse=True)
+    candidates = np.ascontiguousarray(
+        references.reshape(-1, TOKEN_DIM)[unique_rows]
+    )
+    if not np.isfinite(candidates).all():
+        raise FloatingPointError("selected reference candidates are nonfinite")
+    candidate_ids[valid] = inverse.astype(np.int32, copy=False)
+    return candidates, candidate_ids
+
+
+def selected_reference_file_offsets(
+    selection: PairSelection,
+    reference_window_indices: Sequence[int] | None,
+    *,
+    sequence_window_offset: int,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Map valid pairs to sorted-file coordinates without reading token data."""
+    selection.validate(allow_empty_patch=True, allow_empty_query=True)
+    if int(sequence_window_offset) < 0:
+        raise ValueError("sequence_window_offset must be nonnegative")
+    query_i, query_patch_i, rank_i = np.nonzero(selection.mask)
+    reference_i = selection.reference_indices[
+        query_i, query_patch_i, rank_i
+    ].astype(np.int64, copy=False)
+    reference_patch_i = selection.patch_indices[
+        query_i, query_patch_i, rank_i
+    ].astype(np.int64, copy=False)
+    if reference_window_indices is None:
+        mapped_i = reference_i
+    else:
+        mapping = np.asarray(reference_window_indices, dtype=np.int64)
+        if (
+            mapping.ndim != 1
+            or np.any(mapping < 0)
+            or np.any(reference_i < 0)
+            or np.any(reference_i >= len(mapping))
+        ):
+            raise IndexError("reference-bank mapping is malformed or out of range")
+        mapped_i = mapping[reference_i]
+    if np.any(reference_patch_i < 0) or np.any(reference_patch_i >= PATCH_COUNT):
+        raise IndexError("selection references a patch outside the token bank")
+    file_rows = (
+        (int(sequence_window_offset) + mapped_i) * PATCH_COUNT
+        + reference_patch_i
+    )
+    return (
+        query_i.astype(np.int64, copy=False),
+        query_patch_i.astype(np.int64, copy=False),
+        rank_i.astype(np.int64, copy=False),
+        file_rows.astype(np.int64, copy=False),
+    )
+
+
+def slice_pair_selection(
+    selection: PairSelection,
+    query_indices: Sequence[int],
+    *,
+    validate_source: bool = True,
+) -> PairSelection:
+    if validate_source:
+        selection.validate(allow_empty_patch=True, allow_empty_query=True)
     indices = np.asarray(query_indices, dtype=np.int64)
     if indices.ndim != 1 or not len(indices) or np.any(indices < 0) or np.any(
         indices >= selection.n_queries
@@ -760,23 +862,33 @@ def shuffle_marginal_diagnostics(
         return result.astype(np.float64)
 
     def cos_values(selection: PairSelection) -> np.ndarray:
-        values = []
-        for qi in range(selection.n_queries):
-            for patch in range(PATCH_COUNT):
-                for rank in np.flatnonzero(selection.mask[qi, patch]):
-                    ref_i = int(selection.reference_indices[qi, patch, rank])
-                    ref_patch = int(selection.patch_indices[qi, patch, rank])
-                    if not (0 <= ref_i < len(references) and 0 <= ref_patch < PATCH_COUNT):
-                        raise ValueError("selection points outside token reference bank")
-                    q = query[qi, patch]
-                    r = references[ref_i, ref_patch]
-                    denom = max(
-                        float(np.linalg.norm(q) * np.linalg.norm(r)), 1e-12
-                    )
-                    values.append(float(np.dot(q, r) / denom))
-        if not values or not np.isfinite(values).all():
+        query_index, patch_index, rank_index = np.nonzero(selection.mask)
+        reference_index = selection.reference_indices[
+            query_index, patch_index, rank_index
+        ].astype(np.int64, copy=False)
+        reference_patch = selection.patch_indices[
+            query_index, patch_index, rank_index
+        ].astype(np.int64, copy=False)
+        if (
+            not len(query_index)
+            or np.any(reference_index < 0)
+            or np.any(reference_index >= len(references))
+            or np.any(reference_patch < 0)
+            or np.any(reference_patch >= PATCH_COUNT)
+        ):
+            raise ValueError("selection points outside token reference bank")
+        q = query[query_index, patch_index].astype(np.float64, copy=False)
+        r = references[reference_index, reference_patch].astype(
+            np.float64, copy=False
+        )
+        numerator = np.einsum("ij,ij->i", q, r, optimize=True)
+        denominator = np.maximum(
+            np.linalg.norm(q, axis=1) * np.linalg.norm(r, axis=1), 1e-12
+        )
+        values = numerator / denominator
+        if not np.isfinite(values).all():
             raise ValueError("cos(q,r) diagnostic is empty or nonfinite")
-        return np.asarray(values, dtype=np.float64)
+        return values
 
     comparisons = (
         ("distance", correct.distances, shuffled.distances),

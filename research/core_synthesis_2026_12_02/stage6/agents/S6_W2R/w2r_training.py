@@ -1,6 +1,7 @@
 """Frozen W2-R optimizer, fold scaler, and training-only input contracts."""
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 import os
 import resource
@@ -16,6 +17,7 @@ from w2r_model import (
     ARM_NAMES,
     E_DIM,
     N_COLS,
+    TOKEN_DIM,
     W2RModel,
     column_logits,
     create_w2r_model,
@@ -28,7 +30,7 @@ LEARNING_RATE = 1e-3
 WEIGHT_DECAY = 1e-2
 POS_WEIGHT_CAP = 50.0
 GRADIENT_CLIP_NORM = 1.0
-MICROBATCH_SIZE = 32
+MICROBATCH_SIZE = 16
 MAX_PROCESS_RSS_GIB = None
 
 
@@ -259,10 +261,22 @@ class TrainingReceipt:
     parameter_count: int
     fit_pass_seconds: float = 0.0
     batch_materialization_seconds: float = 0.0
+    pair_token_read_seconds: float = 0.0
     optimizer_step_seconds: float = 0.0
     mmap_read_bytes: int = 0
     major_page_faults: int = 0
     process_cpu_seconds: float = 0.0
+
+
+def _to_device_tensor(value, device: torch.device) -> torch.Tensor:
+    tensor = value if isinstance(value, torch.Tensor) else torch.as_tensor(value)
+    if device.type == "cuda" and tensor.device.type == "cpu":
+        if not tensor.is_pinned():
+            tensor = tensor.pin_memory()
+        tensor = tensor.to(device, non_blocking=True)
+    elif tensor.device != device:
+        tensor = tensor.to(device)
+    return tensor
 
 
 def _move_batch(
@@ -271,34 +285,64 @@ def _move_batch(
     *,
     need_pairs: bool,
 ) -> dict[str, torch.Tensor]:
-    required = [
-        "query_tokens",
-        "e_features",
-        "targets",
-        "weights",
-    ]
+    required = ["query_tokens", "e_features", "targets", "weights"]
     if need_pairs:
         required.extend(
-            ("reference_tokens", "distances", "delta_t_points", "mask")
+            (
+                "reference_candidate_tokens",
+                "reference_candidate_indices",
+                "distances",
+                "delta_t_points",
+                "mask",
+            )
         )
     missing = set(required) - set(batch)
     if missing:
         raise ValueError(f"W2-R training batch missing fields: {sorted(missing)}")
     result = {}
+    candidate_keys = {
+        "reference_candidate_tokens",
+        "reference_candidate_indices",
+    }
     for key in required:
-        value = batch[key]
-        result[key] = (
-            value.to(device)
-            if isinstance(value, torch.Tensor)
-            else torch.as_tensor(value, device=device)
-        )
+        if key in candidate_keys:
+            continue
+        result[key] = _to_device_tensor(batch[key], device)
     result["query_tokens"] = result["query_tokens"].float()
     result["e_features"] = result["e_features"].float()
     if need_pairs:
-        result["reference_tokens"] = result["reference_tokens"].float()
         result["distances"] = result["distances"].float()
         result["delta_t_points"] = result["delta_t_points"].float()
         result["mask"] = result["mask"].bool()
+
+        candidate_tokens = np.asarray(batch["reference_candidate_tokens"])
+        candidate_ids = np.asarray(
+            batch["reference_candidate_indices"], dtype=np.int64
+        )
+        valid = np.asarray(batch["mask"], dtype=bool)
+        if candidate_ids.shape != valid.shape:
+            raise ValueError("reference candidate indices and mask disagree")
+        if valid.any():
+            selected_ids = candidate_ids[valid]
+            if np.any(selected_ids < 0) or np.any(selected_ids >= len(candidate_tokens)):
+                raise IndexError("reference candidate index is outside its token pool")
+            unique_ids, inverse = np.unique(selected_ids, return_inverse=True)
+            selected_candidates = np.ascontiguousarray(candidate_tokens[unique_ids])
+            remapped_ids = np.zeros(candidate_ids.shape, dtype=np.int64)
+            remapped_ids[valid] = inverse
+        else:
+            selected_candidates = np.zeros(
+                (1, TOKEN_DIM), dtype=candidate_tokens.dtype
+            )
+            remapped_ids = np.zeros(candidate_ids.shape, dtype=np.int64)
+        candidate_tensor = _to_device_tensor(selected_candidates, device).float()
+        index_tensor = _to_device_tensor(remapped_ids, device).long()
+        reference_tokens = candidate_tensor.index_select(
+            0, index_tensor.reshape(-1)
+        ).view(*index_tensor.shape, TOKEN_DIM)
+        result["reference_tokens"] = reference_tokens.masked_fill(
+            ~result["mask"].unsqueeze(-1), 0.0
+        )
     result["targets"] = result["targets"].float()
     result["weights"] = result["weights"].float()
     b = result["query_tokens"].shape[0]
@@ -319,6 +363,44 @@ def _move_batch(
     ):
         raise FloatingPointError("W2-R training batch contains nonfinite values")
     return result
+
+
+class _PrefetchIterator:
+    """Build one CPU batch ahead while the current batch runs on CUDA."""
+
+    def __init__(self, iterable):
+        self._source = iter(iterable)
+        self._executor = ThreadPoolExecutor(
+            max_workers=1, thread_name_prefix="w2r-batch-prefetch"
+        )
+        self.last_materialization_seconds = 0.0
+        self._future = self._executor.submit(self._next_item)
+
+    def _next_item(self):
+        started = time.perf_counter()
+        try:
+            value = next(self._source)
+        except StopIteration:
+            return False, None, time.perf_counter() - started
+        return True, value, time.perf_counter() - started
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        available, value, elapsed = self._future.result()
+        if not available:
+            self.close()
+            raise StopIteration
+        self.last_materialization_seconds = float(elapsed)
+        self._future = self._executor.submit(self._next_item)
+        return value
+
+    def close(self):
+        executor = getattr(self, "_executor", None)
+        if executor is not None:
+            self._executor = None
+            executor.shutdown(wait=True, cancel_futures=True)
 
 
 def _forward_batch(model: W2RModel, batch: Mapping[str, torch.Tensor]) -> torch.Tensor:
@@ -347,6 +429,8 @@ def _fit_pass(
     batch_size: int,
     gradient_clip: bool,
     timing: dict[str, float] | None = None,
+    progress_callback: Callable[[dict], None] | None = None,
+    fit_pass_number: int = 1,
 ) -> tuple[list[float], bool]:
     from w2r_data import assert_rss_limit
     from w2r_resources import pause_if_critical, pause_if_gpu_budget_exceeded
@@ -360,6 +444,7 @@ def _fit_pass(
     io_before = _proc_io_counters()
     usage_before = resource.getrusage(resource.RUSAGE_SELF)
     batch_materialization_seconds = 0.0
+    pair_token_read_seconds = 0.0
     optimizer_step_seconds = 0.0
     last_memory_gate_check = fit_started
     for epoch in range(epochs):
@@ -375,7 +460,8 @@ def _fit_pass(
         weighted_loss = 0.0
         model.train()
         seen_batches = 0
-        batch_iterator = iter(batches)
+        async_prefetch = device.type == "cuda" and model.arm not in ("A", "B")
+        batch_iterator = _PrefetchIterator(batches) if async_prefetch else iter(batches)
         while True:
             now = time.perf_counter()
             if now - last_memory_gate_check >= 5.0:
@@ -390,12 +476,31 @@ def _fit_pass(
                     )
                     pause_if_gpu_budget_exceeded(central_ledger)
                 last_memory_gate_check = time.perf_counter()
-            materialize_started = time.perf_counter()
+            step_started = time.perf_counter()
             try:
                 raw = next(batch_iterator)
             except StopIteration:
                 break
-            batch_materialization_seconds += time.perf_counter() - materialize_started
+            batch_wait_seconds = time.perf_counter() - step_started
+            materialization_seconds = (
+                batch_iterator.last_materialization_seconds
+                if async_prefetch
+                else batch_wait_seconds
+            )
+            batch_token_read_seconds = float(
+                raw.pop("_pair_token_read_seconds", 0.0)
+            )
+            batch_selected_row_count = int(
+                raw.pop("_pair_selected_row_count", 0)
+            )
+            batch_unique_file_row_count = int(
+                raw.pop("_pair_unique_file_row_count", 0)
+            )
+            pair_io_mode = str(
+                raw.pop("_pair_io_mode", "legacy-per-sequence")
+            )
+            batch_materialization_seconds += materialization_seconds
+            pair_token_read_seconds += batch_token_read_seconds
             seen_batches += 1
             if len(raw["weights"]) > batch_size:
                 raise ValueError("training batch exceeds preregistered batch size 256")
@@ -405,7 +510,12 @@ def _fit_pass(
             for begin in range(0, sample_count, MICROBATCH_SIZE):
                 end = min(sample_count, begin + MICROBATCH_SIZE)
                 micro_raw = {
-                    key: value[begin:end] for key, value in raw.items()
+                    key: (
+                        value
+                        if key == "reference_candidate_tokens"
+                        else value[begin:end]
+                    )
+                    for key, value in raw.items()
                 }
                 batch = _move_batch(
                     micro_raw,
@@ -459,6 +569,38 @@ def _fit_pass(
             if any(not torch.isfinite(parameter).all() for parameter in model.parameters()):
                 raise FloatingPointError("W2-R parameters became nonfinite")
             weighted_loss += batch_loss
+            if progress_callback is not None:
+                progress_callback(
+                    {
+                        "event": "optimizer_step",
+                        "fit_pass": int(fit_pass_number),
+                        "epoch": int(epoch + 1),
+                        "step": int(seen_batches),
+                        "steps_per_epoch": int(steps_per_epoch),
+                        "optimizer_step": int(
+                            epoch * steps_per_epoch + seen_batches
+                        ),
+                        "optimizer_steps_total": int(epochs * steps_per_epoch),
+                        "step_seconds": float(time.perf_counter() - step_started),
+                        "batch_materialization_seconds": float(
+                            materialization_seconds
+                        ),
+                        "batch_wait_seconds": float(batch_wait_seconds),
+                        "batch_token_read_seconds": batch_token_read_seconds,
+                        "batch_selected_row_count": batch_selected_row_count,
+                        "batch_unique_file_row_count": batch_unique_file_row_count,
+                        "pair_io_mode": pair_io_mode,
+                        "microbatch_size": int(MICROBATCH_SIZE),
+                        "effective_batch_size": int(batch_size),
+                        "gradient_accumulation_microbatches": int(
+                            (sample_count + MICROBATCH_SIZE - 1)
+                            // MICROBATCH_SIZE
+                        ),
+                        "prefetch_enabled": bool(async_prefetch),
+                    }
+                )
+        if async_prefetch:
+            batch_iterator.close()
         if seen_batches != steps_per_epoch:
             raise ValueError(
                 f"epoch {epoch} yielded {seen_batches} batches, expected {steps_per_epoch}"
@@ -473,6 +615,7 @@ def _fit_pass(
                 "batch_materialization_seconds": float(
                     batch_materialization_seconds
                 ),
+                "pair_token_read_seconds": float(pair_token_read_seconds),
                 "optimizer_step_seconds": float(optimizer_step_seconds),
                 "mmap_read_bytes": int(
                     max(0, io_after.get("read_bytes", 0) - io_before.get("read_bytes", 0))
@@ -501,6 +644,7 @@ def train_one_arm(
     device: str = "cpu",
     epochs: int = EPOCHS,
     batch_size: int = BATCH_SIZE,
+    progress_callback: Callable[[dict], None] | None = None,
 ) -> tuple[W2RModel, TrainingReceipt]:
     """Train one arm; on numeric failure restart once with norm-1 clipping."""
     if arm not in ARM_NAMES or int(seed) not in SEEDS:
@@ -526,6 +670,8 @@ def train_one_arm(
             batch_size=batch_size,
             gradient_clip=False,
             timing=timing,
+            progress_callback=progress_callback,
+            fit_pass_number=1,
         )
         clipped = False
         model = initial
@@ -543,6 +689,8 @@ def train_one_arm(
                 batch_size=batch_size,
                 gradient_clip=True,
                 timing=timing,
+                progress_callback=progress_callback,
+                fit_pass_number=2,
             )
         except FloatingPointError as exc:
             raise FloatingPointError(
@@ -567,6 +715,7 @@ def train_one_arm(
         batch_materialization_seconds=timing.get(
             "batch_materialization_seconds", 0.0
         ),
+        pair_token_read_seconds=timing.get("pair_token_read_seconds", 0.0),
         optimizer_step_seconds=timing.get("optimizer_step_seconds", 0.0),
         mmap_read_bytes=int(timing.get("mmap_read_bytes", 0)),
         major_page_faults=int(timing.get("major_page_faults", 0)),

@@ -384,15 +384,39 @@ def run_n1(
                 full_scores=full_scores,
                 covering_selection=covering_selection,
             )
+            random_top_k_fractions = receipt[
+                "removed_random_reference_fraction_in_union_of_top_K"
+            ]
             event_rows.append(
                 {
-                    "sequence": sequence,
-                    "group": group,
-                    "stratum": str(row.stratum),
-                    "fold": fold,
-                    **receipt,
-                }
-            )
+                "sequence": sequence,
+                "group": group,
+                "stratum": str(row.stratum),
+                "fold": fold,
+                "sequence_length": int(len(labels)),
+                "event_start_fraction": float(span[0] / len(labels)),
+                "event_midpoint_fraction": float(
+                    ((span[0] + span[1]) / 2.0) / len(labels)
+                ),
+                "time_position_tercile": (
+                    "early"
+                    if ((span[0] + span[1]) / 2.0) / len(labels) < (1.0 / 3.0)
+                    else (
+                        "middle"
+                        if ((span[0] + span[1]) / 2.0) / len(labels)
+                        < (2.0 / 3.0)
+                        else "late"
+                    )
+                ),
+                "random_removal_minus_full_mean": float(
+                    np.mean(receipt["random_removal_minus_full"])
+                ),
+                "removed_random_reference_fraction_in_union_of_top_K_mean": float(
+                    np.mean(random_top_k_fractions)
+                ),
+                **receipt,
+            }
+        )
             sequence_event_count += 1
             store.release_mmap_residency()
             assert_rss_limit(MAX_RSS_GIB)

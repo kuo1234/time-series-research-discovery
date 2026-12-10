@@ -12,6 +12,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from w2r_model import ARM_NAMES, PRIMARY_TRAINING_ARMS
+from w2r_training import SEEDS
 from w2r_resources import (
     MAX_GPU_PROCESSES,
     MAX_TOTAL_GPU_FRACTION,
@@ -21,8 +23,9 @@ from w2r_resources import (
     gpu_resource_snapshot,
 )
 
-MIN_W2R_SLOT_FRACTION = 0.08
+MIN_W2R_SLOT_FRACTION = 0.05
 MAX_W2R_SLOT_FRACTION = 0.25
+MAX_W2R_CONCURRENT_FOLDS = 2
 
 
 def _vllm_present() -> bool:
@@ -39,6 +42,121 @@ def _write_state(path: Path, payload: dict) -> None:
         json.dumps(payload, indent=2, sort_keys=True, allow_nan=False) + "\n"
     )
     os.replace(temporary, path)
+
+
+def _parse_fold_worker_command(
+    argv: list[str],
+    *,
+    runner: Path,
+    pool_manifest: Path,
+    feature_store: Path,
+    output_root: Path,
+) -> int | None:
+    """Return the fold only for a runner matching this exact W2-R run."""
+    expected_runner = str(runner.resolve())
+    if expected_runner not in argv:
+        return None
+
+    def option_path(option: str) -> Path | None:
+        try:
+            value = argv[argv.index(option) + 1]
+        except (ValueError, IndexError):
+            return None
+        return Path(value).resolve()
+
+    try:
+        fold = int(argv[argv.index("--fold") + 1])
+    except (ValueError, IndexError):
+        return None
+    if (
+        option_path("--pool-manifest") != pool_manifest.resolve()
+        or option_path("--feature-store") != feature_store.resolve()
+        or option_path("--output-root") != output_root.resolve()
+        or fold not in (1, 2, 3, 4, 5)
+    ):
+        return None
+    return fold
+
+
+def _fold_receipt_passes(receipt: dict | None, fold: int, token_dtype: str) -> bool:
+    expected_fits = {
+        (arm, int(seed))
+        for arm in PRIMARY_TRAINING_ARMS
+        for seed in SEEDS
+    }
+    actual_fits = (
+        {
+            (str(item.get("arm")), int(item.get("seed", -1)))
+            for item in receipt.get("fits", [])
+            if isinstance(item, dict)
+        }
+        if receipt
+        else set()
+    )
+    return bool(
+        receipt
+        and receipt.get("status") == "PASS_FOLD_TRAINING_AND_OOF"
+        and int(receipt.get("fold", -1)) == int(fold)
+        and int(receipt.get("fit_count", -1)) == len(expected_fits)
+        and receipt.get("token_storage_dtype") == token_dtype
+        and len(receipt.get("fits", [])) == len(expected_fits)
+        and actual_fits == expected_fits
+        and all(
+            isinstance(item, dict)
+            and isinstance(item.get("training_receipt"), dict)
+            and item["training_receipt"].get("status") == "PASS_TRAINED"
+            for item in receipt["fits"]
+        )
+    )
+
+
+def _run_manifest_compatible_for_resume(existing: dict, requested: dict) -> bool:
+    """Allow scheduler-only GPU reservation changes without changing training."""
+    if existing == requested:
+        return True
+    existing_contract = dict(existing)
+    requested_contract = dict(requested)
+    old_fraction = existing_contract.pop("memory_fraction", None)
+    new_fraction = requested_contract.pop("memory_fraction", None)
+    old_arms = existing_contract.pop("training_arms", None)
+    new_arms = requested_contract.pop("training_arms", None)
+    old_scope = existing_contract.pop("execution_scope_amendment", None)
+    new_scope = requested_contract.pop("execution_scope_amendment", None)
+    old_deferred = existing_contract.pop("deferred_arms", None)
+    new_deferred = requested_contract.pop("deferred_arms", None)
+    if old_arms is None and new_arms is None:
+        old_arms = new_arms = list(ARM_NAMES)
+    elif old_arms is None:
+        old_arms = list(ARM_NAMES)
+    elif new_arms is None:
+        new_arms = list(ARM_NAMES)
+    try:
+        old_fraction = float(old_fraction)
+        new_fraction = float(new_fraction)
+    except (TypeError, ValueError):
+        return False
+    return bool(
+        existing_contract == requested_contract
+        and isinstance(old_arms, list)
+        and isinstance(new_arms, list)
+        and set(new_arms).issubset(set(old_arms))
+        and old_scope in (None, new_scope)
+        and new_scope == "W2-A1"
+        and old_deferred in (None, new_deferred)
+        and new_deferred == ["C-xshuffle", "C-scalar"]
+        and math.isfinite(old_fraction)
+        and math.isfinite(new_fraction)
+        and 0.0 < old_fraction <= MAX_W2R_SLOT_FRACTION
+        and MIN_W2R_SLOT_FRACTION <= new_fraction <= MAX_W2R_SLOT_FRACTION
+    )
+
+
+def _read_fold_receipt(output_root: Path, fold: int) -> dict | None:
+    path = output_root / f"fold_{fold}" / "fold_receipt.json"
+    try:
+        return json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError):
+        return None
 
 
 def _validate_store_receipt(feature_store: Path, pool_manifest: Path) -> dict:
@@ -173,7 +291,7 @@ def supervise(
     if not (
         MIN_W2R_SLOT_FRACTION <= memory_fraction <= MAX_W2R_SLOT_FRACTION
     ):
-        raise ValueError("W2-R minimum slot fraction must be in [0.08,0.25]")
+        raise ValueError("W2-R minimum slot fraction must be in [0.05,0.25]")
     if max_concurrent_folds is not None and max_concurrent_folds < 1:
         raise ValueError("max_concurrent_folds must be positive when supplied")
     if not feature_store.is_dir():
@@ -195,13 +313,20 @@ def supervise(
         },
         "folds": list(folds),
         "memory_fraction": float(memory_fraction),
+        "training_arms": list(PRIMARY_TRAINING_ARMS),
+        "execution_scope_amendment": "W2-A1",
+        "deferred_arms": ["C-xshuffle", "C-scalar"],
     }
     if run_manifest_path.exists():
         existing = json.loads(run_manifest_path.read_text())
-        if not resume or existing != run_manifest:
+        if not resume or not _run_manifest_compatible_for_resume(
+            existing, run_manifest
+        ):
             raise FileExistsError(
                 "existing W2-R output requires --resume and an identical run contract"
             )
+        if existing != run_manifest:
+            _write_state(run_manifest_path, run_manifest)
     elif any(output_root.iterdir()):
         raise FileExistsError(
             f"refusing to adopt a nonempty output root without W2R_RUN.json: {output_root}"
@@ -212,13 +337,82 @@ def supervise(
     initially_active = gpu_resource_snapshot(central_ledger)
     max_slots = min(
         len(folds),
+        MAX_W2R_CONCURRENT_FOLDS,
         len(folds) if max_concurrent_folds is None else max_concurrent_folds,
     )
 
+    previous_state = {}
+    if resume and state_path.is_file():
+        try:
+            previous_state = json.loads(state_path.read_text())
+        except (OSError, json.JSONDecodeError):
+            previous_state = {}
+
     started = time.time()
-    pending = list(folds)
     active: dict[int, dict] = {}
     completed: dict[int, dict] = {}
+    if resume:
+        resource_fractions = initially_active.get("fractions_by_pid", {})
+        for fold_key, old_item in previous_state.get("active", {}).items():
+            try:
+                fold = int(fold_key)
+                pid = int(old_item["pid"])
+            except (TypeError, ValueError, KeyError):
+                continue
+            if fold not in folds:
+                continue
+            proc = Path(f"/proc/{pid}")
+            try:
+                argv = [
+                    value.decode(errors="replace")
+                    for value in (proc / "cmdline").read_bytes().split(b"\0")
+                    if value
+                ]
+                proc_state = (proc / "stat").read_text().split()[2]
+            except OSError:
+                continue
+            if proc_state == "Z" or _parse_fold_worker_command(
+                argv,
+                runner=runner,
+                pool_manifest=pool_manifest,
+                feature_store=feature_store,
+                output_root=output_root,
+            ) != fold:
+                continue
+            fraction_row = resource_fractions.get(str(pid), {})
+            fraction = float(old_item.get("memory_fraction", 0.0))
+            if (
+                not str(fraction_row.get("source", "")).startswith("slot-owner:S6_W2R")
+                or abs(float(fraction_row.get("fraction", -1.0)) - fraction) > 1e-9
+            ):
+                raise RuntimeError(
+                    f"cannot adopt fold {fold} PID {pid}: matching shared W2-R slot owner is absent"
+                )
+            active[fold] = {
+                "pid": pid,
+                "process": None,
+                "adopted": True,
+                "log": str(old_item.get("log", log_root / f"fold_{fold}.log")),
+                "started_unix": float(old_item.get("started_unix", started)),
+                "memory_fraction": fraction,
+            }
+
+        for fold in folds:
+            if fold in active:
+                continue
+            receipt = _read_fold_receipt(output_root, fold)
+            if _fold_receipt_passes(
+                receipt, fold, str(validated_store["index"]["token_dtype"])
+            ):
+                completed[fold] = {
+                    "pid": None,
+                    "return_code": 0,
+                    "log": str(log_root / f"fold_{fold}.log"),
+                    "receipt": receipt,
+                    "ended_unix": time.time(),
+                    "resumed_from_fold_receipt": True,
+                }
+    pending = [fold for fold in folds if fold not in active and fold not in completed]
     failed = False
     state = {
         "status": "W2R_TRAINING_SLOTS_LAUNCHING",
@@ -230,15 +424,29 @@ def supervise(
         "w2r_minimum_slot_fraction": float(memory_fraction),
         "w2r_maximum_slot_fraction": MAX_W2R_SLOT_FRACTION,
         "w2r_max_concurrent_slots": max_slots,
+        "w2r_concurrency_cap": MAX_W2R_CONCURRENT_FOLDS,
+        "w2r_slot_ids": [6, 7, 8, 9],
         "configured_max_concurrent_folds": max_concurrent_folds,
+        "active_over_configured_limit_on_resume": len(active) > max_slots,
         "max_total_fraction": MAX_TOTAL_GPU_FRACTION,
         "max_gpu_processes": MAX_GPU_PROCESSES,
         "vllm_present_at_launch": _vllm_present(),
         "min_free_gib_to_launch": MIN_FREE_GIB_TO_LAUNCH,
         "pause_running_work_below_free_gib": 4,
         "single_process_rss_limit_gib": None,
-        "active": {},
-        "completed": {},
+        "active": {
+            str(key): {
+                "pid": value["pid"],
+                "log": value["log"],
+                "memory_fraction": value["memory_fraction"],
+                "started_unix": value["started_unix"],
+                "adopted": bool(value.get("adopted", False)),
+            }
+            for key, value in active.items()
+        },
+        "completed": {str(key): value for key, value in completed.items()},
+        "adopted_folds": sorted(active),
+        "pending_folds": list(pending),
     }
     _write_state(state_path, state)
 
@@ -287,15 +495,9 @@ def supervise(
             return
 
         vllm_present = _vllm_present()
-        assigned_fraction = (
-            MIN_W2R_SLOT_FRACTION
-            if vllm_present
-            else min(
-                MAX_W2R_SLOT_FRACTION,
-                remaining_fraction / slot_count,
-            )
-        )
-        assigned_fraction = max(memory_fraction, assigned_fraction)
+        # Reserve only the measured W2-R footprint.  Do not consume all
+        # remaining shared headroom merely because it is available.
+        assigned_fraction = float(memory_fraction)
         fold = pending[0]
         log_path = log_root / f"fold_{fold}.log"
         log_stream = log_path.open("ab", buffering=0)
@@ -316,9 +518,10 @@ def supervise(
             f"{assigned_fraction:.6f}",
         ]
         env = os.environ.copy()
-        env["OMP_NUM_THREADS"] = "2"
-        env["MKL_NUM_THREADS"] = "2"
-        env["OPENBLAS_NUM_THREADS"] = "2"
+        env["OMP_NUM_THREADS"] = "1"
+        env["MKL_NUM_THREADS"] = "1"
+        env["OPENBLAS_NUM_THREADS"] = "1"
+        env["S6_W2R_TORCH_THREADS"] = "1"
         env["VLLM_PRESENT"] = "1" if vllm_present else "0"
         env["S4LAB_LEDGER"] = str(central_ledger.resolve())
         try:
@@ -368,6 +571,9 @@ def supervise(
             }
             for key, value in active.items()
         }
+        state["active_over_configured_limit_on_resume"] = (
+            len(active) > max_slots
+        )
         state["pending_folds"] = list(pending)
         state["last_launch_available_free_gib"] = available
         state["last_resource_snapshot"] = latest
@@ -382,15 +588,42 @@ def supervise(
     while active or pending:
         for fold, item in list(active.items()):
             process = item["process"]
-            return_code = process.poll()
+            if process is None:
+                proc = Path(f"/proc/{int(item['pid'])}")
+                if proc.exists():
+                    try:
+                        argv = [
+                            value.decode(errors="replace")
+                            for value in (proc / "cmdline").read_bytes().split(b"\0")
+                            if value
+                        ]
+                        proc_state = (proc / "stat").read_text().split()[2]
+                    except OSError:
+                        argv = []
+                        proc_state = "Z"
+                    if proc_state != "Z" and _parse_fold_worker_command(
+                        argv,
+                        runner=runner,
+                        pool_manifest=pool_manifest,
+                        feature_store=feature_store,
+                        output_root=output_root,
+                    ) == fold:
+                        continue
+                receipt = _read_fold_receipt(output_root, fold)
+                return_code = (
+                    0
+                    if _fold_receipt_passes(
+                        receipt,
+                        fold,
+                        str(validated_store["index"]["token_dtype"]),
+                    )
+                    else 1
+                )
+            else:
+                return_code = process.poll()
             if return_code is None:
                 continue
-            fold_receipt_path = output_root / f"fold_{fold}" / "fold_receipt.json"
-            receipt = (
-                json.loads(fold_receipt_path.read_text())
-                if fold_receipt_path.is_file()
-                else None
-            )
+            receipt = _read_fold_receipt(output_root, fold)
             completed[fold] = {
                 "pid": item["pid"],
                 "return_code": int(return_code),
@@ -410,6 +643,9 @@ def supervise(
             }
             for key, value in active.items()
         }
+        state["active_over_configured_limit_on_resume"] = (
+            len(active) > max_slots
+        )
         state["completed"] = {str(key): value for key, value in completed.items()}
         state["pending_folds"] = list(pending)
         state["vllm_present"] = _vllm_present()

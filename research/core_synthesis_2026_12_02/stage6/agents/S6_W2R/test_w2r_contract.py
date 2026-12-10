@@ -11,6 +11,8 @@ import torch
 import torch.nn.functional as F
 
 from w2r_analysis import (
+    PREF_ARMS,
+    PREF_CONDITIONS,
     calculate_pref_z,
     decide_w2r,
     evaluate_r1,
@@ -19,6 +21,12 @@ from w2r_analysis import (
     evaluate_r4,
     group_bootstrap,
     nms_event_recall,
+)
+from launch_w2r_train_slots import (
+    MIN_W2R_SLOT_FRACTION,
+    _fold_receipt_passes,
+    _parse_fold_worker_command,
+    _run_manifest_compatible_for_resume,
 )
 from w2r_data import (
     DiskBackedW2RStore,
@@ -33,9 +41,16 @@ from w2r_data import (
     window_column_targets,
 )
 from w2r_inference import average_seed_probabilities
-from w2r_model import ARM_NAMES, E_DIM, W2RModel, count_parameters, create_w2r_model
+from w2r_model import (
+    ARM_NAMES,
+    E_DIM,
+    PRIMARY_TRAINING_ARMS,
+    W2RModel,
+    count_parameters,
+    create_w2r_model,
+)
 from w2r_n1 import aggregate_n1_by_group, n1_replay_event
-from run_w2r_analysis import _read_pcw_x30_score
+from run_w2r_analysis import _analyze_pref, _read_pcw_x30_score
 import w2r_resources
 from w2r_preflight import (
     PREF_COPY_SLOTS,
@@ -56,6 +71,7 @@ from w2r_selection import (
     gather_selected_reference_tokens,
     knn_grid_selection_parity,
     natural_shuffle_permutation,
+    pack_selected_reference_candidates,
     pack_selection_cache,
     pref_shuffle_sources,
     select_reference_pairs,
@@ -66,7 +82,9 @@ from w2r_selection import (
     unpack_selection_cache,
 )
 from w2r_training import (
+    SEEDS,
     W2RFoldStandardizer,
+    _move_batch,
     column_targets,
     group_equal_positive_weight,
     group_epoch_batches,
@@ -77,6 +95,182 @@ HERE = Path(__file__).resolve().parent
 TEST_DEVICE = os.environ.get("S6_W2R_TEST_DEVICE", "cpu")
 if TEST_DEVICE == "cuda" and not torch.cuda.is_available():
     pytest.skip("S6_W2R_TEST_DEVICE=cuda but CUDA is unavailable", allow_module_level=True)
+
+
+def test_supervisor_can_identify_matching_live_workers_and_complete_fold_receipts(
+    tmp_path,
+):
+    runner = tmp_path / "run_w2r_train.py"
+    pool = tmp_path / "pool.csv"
+    feature_store = tmp_path / "feature_store"
+    output_root = tmp_path / "training"
+    argv = [
+        "/venv/bin/python",
+        str(runner),
+        "--fold",
+        "3",
+        "--pool-manifest",
+        str(pool),
+        "--feature-store",
+        str(feature_store),
+        "--output-root",
+        str(output_root),
+        "--device",
+        "cuda",
+        "--memory-fraction",
+        "0.1",
+    ]
+    assert (
+        _parse_fold_worker_command(
+            argv,
+            runner=runner,
+            pool_manifest=pool,
+            feature_store=feature_store,
+            output_root=output_root,
+        )
+        == 3
+    )
+    assert (
+        _parse_fold_worker_command(
+            argv,
+            runner=runner,
+            pool_manifest=pool,
+            feature_store=feature_store,
+            output_root=tmp_path / "other-training",
+        )
+        is None
+    )
+
+    receipt = {
+        "status": "PASS_FOLD_TRAINING_AND_OOF",
+        "fold": 3,
+        "fit_count": len(PRIMARY_TRAINING_ARMS) * len(SEEDS),
+        "token_storage_dtype": "float16",
+        "fits": [
+            {
+                "arm": arm,
+                "seed": seed,
+                "training_receipt": {"status": "PASS_TRAINED"},
+            }
+            for arm in PRIMARY_TRAINING_ARMS
+            for seed in SEEDS
+        ],
+    }
+    assert _fold_receipt_passes(receipt, 3, "float16")
+    assert not _fold_receipt_passes(receipt, 3, "float32")
+
+
+def test_scheduler_fraction_can_change_on_resume_without_changing_fit_contract():
+    original = {
+        "protocol": "W2-R_PREREG_v3_639d44b",
+        "pool_manifest": "/frozen/pool.csv",
+        "memory_fraction": 0.08,
+        "training_arms": list(ARM_NAMES),
+    }
+    reduced_reservation = {
+        **original,
+        "memory_fraction": 0.05,
+        "training_arms": list(PRIMARY_TRAINING_ARMS),
+        "execution_scope_amendment": "W2-A1",
+        "deferred_arms": ["C-xshuffle", "C-scalar"],
+    }
+    changed_training_contract = {
+        **reduced_reservation,
+        "protocol": "different-preregistration",
+    }
+    assert MIN_W2R_SLOT_FRACTION == pytest.approx(0.05)
+    assert _run_manifest_compatible_for_resume(original, reduced_reservation)
+    assert not _run_manifest_compatible_for_resume(
+        original, changed_training_contract
+    )
+
+
+def test_pref_analysis_accepts_json_stringified_seed_keys():
+    groups = [f"g{index:02d}" for index in range(16)]
+    query_by_seed = {}
+    anchors_by_seed = {}
+    for seed_index, seed in enumerate((20261208, 20261209, 20261210)):
+        query_by_seed[str(seed)] = {
+            arm: {
+                condition: {
+                    group: (
+                        0.35
+                        + 0.001 * group_index
+                        + 0.002 * condition_index
+                        + 0.003 * PREF_ARMS.index(arm)
+                        + 0.0001 * seed_index
+                    )
+                    for group_index, group in enumerate(groups)
+                }
+                for condition_index, condition in enumerate(PREF_CONDITIONS)
+            }
+            for arm in PREF_ARMS
+        }
+        anchors_by_seed[str(seed)] = {
+            arm: {
+                group: [
+                    0.2 + 0.001 * group_index + 0.01 * anchor_index
+                    + 0.001 * PREF_ARMS.index(arm)
+                    + 0.0001 * seed_index
+                    for anchor_index in range(11)
+                ]
+                for group_index, group in enumerate(groups)
+            }
+            for arm in PREF_ARMS
+        }
+    ensemble_scores = {
+        arm: {
+            condition: {
+                group: float(
+                    np.mean(
+                        [
+                            query_by_seed[str(seed)][arm][condition][group]
+                            for seed in (20261208, 20261209, 20261210)
+                        ]
+                    )
+                )
+                for group in groups
+            }
+            for condition in PREF_CONDITIONS
+        }
+        for arm in PREF_ARMS
+    }
+    ensemble_anchors = {
+        arm: {
+            group: np.mean(
+                np.asarray(
+                    [
+                        anchors_by_seed[str(seed)][arm][group]
+                        for seed in (20261208, 20261209, 20261210)
+                    ],
+                    dtype=np.float64,
+                ),
+                axis=0,
+            ).tolist()
+            for group in groups
+        }
+        for arm in PREF_ARMS
+    }
+    receipt = {
+        "status": "PASS_W2R_PREF_CACHE_ONLY_SCORES",
+        "encoder_invocations": 0,
+        "metric_or_natural_score_reads": 0,
+        "query_scores_shape_averaged_per_seed": query_by_seed,
+        "common_anchor_scores_per_seed": anchors_by_seed,
+        "ensemble_condition_scores": ensemble_scores,
+        "ensemble_anchor_scores": ensemble_anchors,
+    }
+    result = _analyze_pref(receipt)
+    assert set(result["per_seed_z"]) == {
+        20261208,
+        20261209,
+        20261210,
+    }
+    assert set(result["per_seed_fixed_B_denominator_z"]) == {
+        20261208,
+        20261209,
+        20261210,
+    }
 
 
 def _normalized_fixture(seed: int = 13):
@@ -121,7 +315,7 @@ def _pref_z_fixture():
     groups = [f"g{i:02d}" for i in range(16)]
     condition_scores = {}
     anchors = {}
-    for arm_i, arm in enumerate(ARM_NAMES):
+    for arm_i, arm in enumerate(PREF_ARMS):
         condition_scores[arm] = {}
         anchors[arm] = {}
         for condition in ("A", "B1", "C5", "D5", "F5", "DF5", "F8", "E5", "A0"):
@@ -144,8 +338,6 @@ def _pref_z_effect_fixture():
         ("B", 0.0, 0.0),
         ("C", -1.0, 0.1),
         ("C-shuffle", 0.1, 0.0),
-        ("C-xshuffle", 0.0, 0.0),
-        ("C-scalar", 0.0, 0.0),
     ):
         data[arm] = {condition: {} for condition in ("A", "B1", "C5", "D5", "F5", "DF5", "F8", "E5", "A0")}
         for group in groups:
@@ -556,7 +748,7 @@ def test_z_scales_r1_to_r4_decisions_and_nan_rejection():
     assert calibrated["anchor_count"] == 11
     assert calibrated["seed_average_before_s"] is True
     assert calibrated["epsilon_m_by_arm"]["C"] > 0
-    assert set(calibrated["primary"]) == set(ARM_NAMES)
+    assert set(calibrated["primary"]) == set(PREF_ARMS)
 
     groups = [f"g{i:03d}" for i in range(381)]
     values = {group: 0.5 for group in groups}
@@ -724,8 +916,11 @@ def test_fold_batch_source_supports_correct_natural_and_cross_sequence_pairs():
         [("s1", 0), ("s2", 1)], np.array([0.5, 0.5], dtype=np.float32)
     )
     assert batch["query_tokens"].shape == (2, 225, 896)
-    assert batch["reference_tokens"].shape == (2, 225, 8, 896)
+    assert batch["reference_candidate_tokens"].ndim == 2
+    assert batch["reference_candidate_tokens"].shape[1] == 896
+    assert batch["reference_candidate_indices"].shape == (2, 225, 8)
     assert batch["targets"].shape == (2, 15)
+    moved_batch = _move_batch(batch, torch.device("cpu"), need_pairs=True)
     for batch_index, (sequence, query_index) in enumerate(
         (("s1", 0), ("s2", 1))
     ):
@@ -734,7 +929,9 @@ def test_fold_batch_source_supports_correct_natural_and_cross_sequence_pairs():
             banks[sequence],
             features[donors[sequence]].reference_window_indices,
         )[0]
-        assert np.array_equal(batch["reference_tokens"][batch_index], expected)
+        assert np.array_equal(
+            moved_batch["reference_tokens"][batch_index].numpy(), expected
+        )
     epoch_factory = source.batches_for_seed(20261208)
     assert len(epoch_factory(0)) == 2
 
@@ -835,7 +1032,40 @@ def test_float32_disk_store_and_batch_reads_from_memmap(tmp_path):
         [("synthetic_train", 0)], np.asarray([1.0], dtype=np.float32)
     )
     assert train_batch["query_tokens"].shape == (1, 225, 896)
-    assert np.array_equal(train_batch["reference_tokens"][0], expected_refs)
+    moved_train_batch = _move_batch(
+        train_batch, torch.device("cpu"), need_pairs=True
+    )
+    assert np.array_equal(
+        moved_train_batch["reference_tokens"][0].numpy(), expected_refs
+    )
+    optimized_source = W2RBatchSource(
+        {"synthetic_train": loaded},
+        {"synthetic_train": np.zeros(660, dtype=np.uint8)},
+        {"synthetic_train": "synthetic-group"},
+        "C",
+        standardizer=scaler,
+        token_bank=store.maps["tokens"],
+        token_window_offsets={
+            "synthetic_train": int(
+                store.records["synthetic_train"]["window_offset"]
+            )
+        },
+    )
+    optimized_batch = optimized_source._build_batch(
+        [("synthetic_train", 0)], np.asarray([1.0], dtype=np.float32)
+    )
+    moved_optimized_batch = _move_batch(
+        optimized_batch, torch.device("cpu"), need_pairs=True
+    )
+    assert optimized_batch["_pair_io_mode"] == (
+        "global-sorted-deduplicated-memmap"
+    )
+    assert optimized_batch["_pair_unique_file_row_count"] <= (
+        optimized_batch["_pair_selected_row_count"]
+    )
+    assert np.array_equal(
+        moved_optimized_batch["reference_tokens"][0].numpy(), expected_refs
+    )
     fold_index = json.loads((root / "folds/fold_1.json").read_text())
     assert fold_index["heldout_sequences"] == ["synthetic_train"]
     assert fold_index["training_sequences"] == []
@@ -883,8 +1113,55 @@ def test_float32_disk_store_and_batch_reads_from_memmap(tmp_path):
     expected_fp16_refs = gather_selected_reference_tokens(
         selection, query_tokens.astype(np.float16), ref_indices
     )[0]
+    packed_fp16, packed_indices = pack_selected_reference_candidates(
+        selection, query_tokens.astype(np.float16), ref_indices
+    )
+    unpacked_fp16 = packed_fp16[packed_indices[0]].astype(np.float32)
+    unpacked_fp16[~selection.mask[0]] = 0.0
+    assert packed_fp16.dtype == np.float16
+    assert np.array_equal(unpacked_fp16, expected_fp16_refs)
     assert np.array_equal(
-        fp16_batch["reference_tokens"][0], expected_fp16_refs
+        fp16_batch["reference_tokens"][0],
+        expected_fp16_refs,
+    )
+    fp16_source = W2RBatchSource(
+        {"synthetic_train": fp16_loaded},
+        {"synthetic_train": np.zeros(660, dtype=np.uint8)},
+        {"synthetic_train": "synthetic-group"},
+        "C",
+        standardizer=scaler,
+    )
+    fp16_train_batch = fp16_source._build_batch(
+        [("synthetic_train", 0)], np.asarray([1.0], dtype=np.float32)
+    )
+    moved_fp16_train_batch = _move_batch(
+        fp16_train_batch, torch.device("cpu"), need_pairs=True
+    )
+    assert fp16_train_batch["reference_candidate_tokens"].dtype == np.float16
+    assert np.array_equal(
+        moved_fp16_train_batch["reference_tokens"][0].numpy(), expected_fp16_refs
+    )
+    optimized_fp16_source = W2RBatchSource(
+        {"synthetic_train": fp16_loaded},
+        {"synthetic_train": np.zeros(660, dtype=np.uint8)},
+        {"synthetic_train": "synthetic-group"},
+        "C",
+        standardizer=scaler,
+        token_bank=fp16_store.maps["tokens"],
+        token_window_offsets={
+            "synthetic_train": int(
+                fp16_store.records["synthetic_train"]["window_offset"]
+            )
+        },
+    )
+    optimized_fp16_batch = optimized_fp16_source._build_batch(
+        [("synthetic_train", 0)], np.asarray([1.0], dtype=np.float32)
+    )
+    moved_optimized_fp16 = _move_batch(
+        optimized_fp16_batch, torch.device("cpu"), need_pairs=True
+    )
+    assert np.array_equal(
+        moved_optimized_fp16["reference_tokens"][0].numpy(), expected_fp16_refs
     )
 
 
@@ -950,6 +1227,7 @@ def test_w2r_slot_reservation_is_visible_to_shared_fraction_gate(
     try:
         owner = json.loads((lock_dir / "owner.json").read_text())
         assert owner["agent"] == "S6_W2R"
+        assert lock_dir.name == "gpu_slot6.lock"
         assert owner["pid"] == os.getpid()
         assert owner["memory_fraction"] == pytest.approx(0.12)
         assert reservation["total_fraction"] == 0.0
@@ -963,6 +1241,31 @@ def test_w2r_slot_reservation_is_visible_to_shared_fraction_gate(
     finally:
         w2r_resources.release_shared_gpu_slot(lock_dir, run_id="synthetic-run")
     assert not lock_dir.exists()
+
+
+def test_shared_fraction_snapshot_reads_e1_owner_json_in_slots_six_to_nine(
+    tmp_path, monkeypatch
+):
+    ledger = tmp_path / "stage4_ledger.jsonl"
+    lock = tmp_path / "gpu_slot7.lock"
+    lock.mkdir()
+    (lock / "owner.json").write_text(
+        json.dumps(
+            {
+                "agent": "S6_E1",
+                "host": w2r_resources.socket.gethostname(),
+                "pid": 707,
+                "slot": 7,
+                "memory_fraction": 0.05,
+            }
+        )
+    )
+    monkeypatch.setattr(w2r_resources, "_gpu_pids", lambda: {707})
+    monkeypatch.setattr(w2r_resources, "_pid_is_running", lambda pid: True)
+    snapshot = w2r_resources.gpu_resource_snapshot(ledger)
+    assert snapshot["active_pids"] == [707]
+    assert snapshot["fractions_by_pid"]["707"]["fraction"] == pytest.approx(0.05)
+    assert snapshot["fractions_by_pid"]["707"]["source"] == "slot-owner:S6_E1"
 
 
 def test_w2r_resource_gates_use_new_ram_and_gpu_limits(tmp_path, monkeypatch):

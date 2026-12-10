@@ -8,6 +8,8 @@ from torch import nn
 import torch.nn.functional as F
 
 ARM_NAMES = ("A", "B", "C", "C-shuffle", "C-xshuffle", "C-scalar")
+PRIMARY_TRAINING_ARMS = ("C", "C-shuffle")
+CORE_ANALYSIS_ARMS = ("A", "B", *PRIMARY_TRAINING_ARMS)
 N_COLS = 15
 N_ROWS = 15
 PATCH_COUNT = N_COLS * N_ROWS
@@ -228,9 +230,11 @@ def column_logits(point_logits: torch.Tensor) -> torch.Tensor:
 
 __all__ = [
     "ARM_NAMES",
+    "CORE_ANALYSIS_ARMS",
     "E_DIM",
     "PAIR_K",
     "PairSetEncoder",
+    "PRIMARY_TRAINING_ARMS",
     "W2RModel",
     "column_logits",
     "count_parameters",

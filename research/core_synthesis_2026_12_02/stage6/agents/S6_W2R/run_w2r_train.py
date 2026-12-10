@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run one frozen outer-fold W2-R shard (all six arms × three seeds)."""
+"""Run one frozen outer-fold W2-R shard (C and C-shuffle × three seeds)."""
 from __future__ import annotations
 
 import argparse
@@ -9,6 +9,7 @@ import json
 import os
 import resource
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -24,11 +25,12 @@ from w2r_data import (
     current_rss_bytes,
 )
 from w2r_inference import predict_sequence
-from w2r_model import ARM_NAMES
+from w2r_model import PRIMARY_TRAINING_ARMS
 from w2r_preflight import load_label_array
 from w2r_training import (
     BATCH_SIZE,
     EPOCHS,
+    MICROBATCH_SIZE,
     SEEDS,
     W2RFoldStandardizer,
     group_equal_positive_weight,
@@ -46,7 +48,7 @@ from w2r_resources import (
 MAX_RSS_GIB = None
 MIN_AVAILABLE_GIB = 6
 MAX_GPU_PROCESSES = RESOURCE_GPU_PROCESS_LIMIT
-SLOT_MEMORY_FRACTION = 0.08
+SLOT_MEMORY_FRACTION = 0.05
 
 
 def _available_gib() -> float:
@@ -293,9 +295,11 @@ def _run_fold_reserved(
     if len(pids_before) > MAX_GPU_PROCESSES:
         raise RuntimeError(f"GPU process cap blocks this fold: active PIDs={pids_before}")
     if os.environ.get("VLLM_PRESENT", "0") == "1":
-        memory_fraction = 0.08
+        memory_fraction = SLOT_MEMORY_FRACTION
     torch.cuda.set_per_process_memory_fraction(float(memory_fraction), 0)
-    torch.set_num_threads(2)
+    torch.set_num_threads(
+        max(1, int(os.environ.get("S6_W2R_TORCH_THREADS", "1")))
+    )
 
     pool, metadata = _manifest_index(pool_manifest)
     store = DiskBackedW2RStore(feature_store, max_rss_gib=MAX_RSS_GIB)
@@ -353,7 +357,12 @@ def _run_fold_reserved(
     started = time.perf_counter()
     fit_receipts = []
     prediction_count = 0
-    for arm in ARM_NAMES:
+    token_bank = store.maps["tokens"]
+    token_window_offsets = {
+        name: int(store.records[name]["window_offset"])
+        for name in set(train_names) | set(heldout_names)
+    }
+    for arm in PRIMARY_TRAINING_ARMS:
         source = W2RBatchSource(
             train_features,
             train_labels,
@@ -362,6 +371,10 @@ def _run_fold_reserved(
             sequence_indices=sequence_indices,
             standardizer=scaler,
             max_rss_gib=MAX_RSS_GIB,
+            token_bank=token_bank,
+            token_window_offsets={
+                name: token_window_offsets[name] for name in train_names
+            },
         )
         batches_by_seed = {
             seed: source.batches_for_seed(seed) for seed in SEEDS
@@ -377,6 +390,10 @@ def _run_fold_reserved(
             sequence_indices=sequence_indices,
             standardizer=scaler,
             max_rss_gib=MAX_RSS_GIB,
+            token_bank=token_bank,
+            token_window_offsets={
+                name: token_window_offsets[name] for name in heldout_names
+            },
         )
         for seed in SEEDS:
             pause_if_critical()
@@ -392,13 +409,74 @@ def _run_fold_reserved(
             training_receipt = _load_checkpoint(checkpoint, arm, seed, fold)
             fit_seconds = 0.0
             if training_receipt is None:
+                if device_name == "cuda":
+                    torch.cuda.reset_peak_memory_stats(device_name)
                 fit_started = time.perf_counter()
+                steps_per_epoch = len(source.samples_by_group)
+                print(
+                    json.dumps(
+                        {
+                            "event": "fit_start",
+                            "fold": int(fold),
+                            "arm": str(arm),
+                            "seed": int(seed),
+                            "epochs": int(EPOCHS),
+                            "steps_per_epoch": int(steps_per_epoch),
+                            "optimizer_steps_total": int(steps_per_epoch * EPOCHS),
+                            "torch_num_threads": int(torch.get_num_threads()),
+                            "microbatch_size": int(MICROBATCH_SIZE),
+                            "effective_batch_size": int(BATCH_SIZE),
+                            "gradient_accumulation_microbatches": int(
+                                BATCH_SIZE // MICROBATCH_SIZE
+                            ),
+                            "pair_io_mode": "global-sorted-deduplicated-memmap",
+                            "cuda_memory_fraction": float(memory_fraction),
+                            "token_storage_dtype": str(store.index["token_dtype"]),
+                            "time_unix": time.time(),
+                        },
+                        sort_keys=True,
+                    ),
+                    file=sys.stdout,
+                    flush=True,
+                )
+
+                def report_step(progress: dict) -> None:
+                    if device_name == "cuda":
+                        progress = {
+                            **progress,
+                            "cuda_allocated_bytes": int(
+                                torch.cuda.memory_allocated(device_name)
+                            ),
+                            "cuda_peak_reserved_bytes": int(
+                                torch.cuda.max_memory_reserved(device_name)
+                            ),
+                            "cuda_total_memory_bytes": int(
+                                torch.cuda.get_device_properties(device_name).total_memory
+                            ),
+                        }
+                    print(
+                        json.dumps(
+                            {
+                                **progress,
+                                "fold": int(fold),
+                                "arm": str(arm),
+                                "seed": int(seed),
+                                "time_unix": time.time(),
+                            },
+                            sort_keys=True,
+                            allow_nan=False,
+                        ),
+                        file=sys.stdout,
+                        flush=True,
+                    )
+
                 model, receipt = train_one_arm(
                     arm,
                     seed,
                     batches_by_seed[seed],
                     pos_weight=pos_weight,
                     device=device_name,
+                    progress_callback=report_step,
                 )
                 fit_seconds = time.perf_counter() - fit_started
                 checkpoint_tmp = checkpoint.with_suffix(".pt.tmp")
@@ -416,7 +494,6 @@ def _run_fold_reserved(
                     checkpoint_tmp,
                 )
                 os.replace(checkpoint_tmp, checkpoint)
-                steps_per_epoch = len(source.samples_by_group)
                 optimizer_steps = steps_per_epoch * EPOCHS
                 fit_pass_seconds = float(receipt.fit_pass_seconds)
                 training_receipt = {
@@ -425,6 +502,11 @@ def _run_fold_reserved(
                     "train_group_count": len(source.samples_by_group),
                     "train_sequence_count": len(train_names),
                     "optimizer_steps": optimizer_steps,
+                    "microbatch_size": int(MICROBATCH_SIZE),
+                    "effective_batch_size": int(BATCH_SIZE),
+                    "gradient_accumulation_microbatches": int(
+                        BATCH_SIZE // MICROBATCH_SIZE
+                    ),
                     "fit_wall_seconds": float(fit_seconds),
                     "mean_fit_seconds_per_optimizer_step": float(
                         fit_seconds / optimizer_steps
@@ -446,7 +528,7 @@ def _run_fold_reserved(
                     "cuda_memory_fraction": float(memory_fraction),
                     "token_storage_dtype": str(store.index["token_dtype"]),
                     "reference_gather": (
-                        "per-sequence-batch-grouped-deduplicated-sorted"
+                        "global-batch-deduplicated-file-offset-sorted"
                     ),
                     "process_peak_rss_bytes": _peak_rss_bytes(),
                     "process_current_rss_bytes": current_rss_bytes(),
@@ -526,12 +608,14 @@ def _run_fold_reserved(
         "train_sequence_count": len(train_names),
         "train_group_count": len(set(train_groups.values())),
         "heldout_sequence_count": len(heldout_names),
-        "arm_count": len(ARM_NAMES),
+        "arm_count": len(PRIMARY_TRAINING_ARMS),
         "seed_count": len(SEEDS),
-        "fit_count": len(ARM_NAMES) * len(SEEDS),
+        "fit_count": len(PRIMARY_TRAINING_ARMS) * len(SEEDS),
+        "executed_arms": list(PRIMARY_TRAINING_ARMS),
+        "deferred_arms": ["C-xshuffle", "C-scalar"],
         "optimizer_steps_per_fit": int(len(set(train_groups.values())) * EPOCHS),
         "token_storage_dtype": str(store.index["token_dtype"]),
-        "reference_gather": "per-sequence-batch-grouped-deduplicated-sorted",
+        "reference_gather": "global-batch-deduplicated-file-offset-sorted",
         "new_oof_predictions_written": prediction_count,
         "elapsed_wall_seconds": float(elapsed),
         "device": device_name,

@@ -21,7 +21,7 @@ import torch
 from w2r_data import DiskBackedW2RStore
 from w2r_inference import predict_selected_windows
 from w2r_model import create_w2r_model
-from w2r_selection import slice_pair_selection
+from w2r_selection import select_reference_pairs, slice_pair_selection
 from w2r_training import W2RFoldStandardizer, SEEDS
 
 
@@ -40,6 +40,62 @@ def _sha256_file(path: Path) -> str:
         for block in iter(lambda: stream.read(8 * 1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def _selection_delta(source, rounded) -> dict:
+    if source.mask.shape != rounded.mask.shape:
+        raise ValueError("float32/float16 reselected pair shapes differ")
+    slot_difference = source.mask != rounded.mask
+    shared = source.mask & rounded.mask
+    ref_difference = (source.reference_indices != rounded.reference_indices) & shared
+    patch_difference = (source.patch_indices != rounded.patch_indices) & shared
+    return {
+        "query_patch_count": int(source.mask.shape[0] * source.mask.shape[1]),
+        "selection_slot_count": int(source.mask.size),
+        "mask_disagreement_fraction": float(np.mean(slot_difference)),
+        "valid_slot_count_source": int(source.mask.sum()),
+        "valid_slot_count_float16": int(rounded.mask.sum()),
+        "reference_index_disagreement_fraction_on_shared_valid_slots": (
+            float(ref_difference.sum() / shared.sum()) if shared.any() else None
+        ),
+        "argmax_patch_disagreement_fraction_on_shared_valid_slots": (
+            float(patch_difference.sum() / shared.sum()) if shared.any() else None
+        ),
+        "any_pair_change_fraction_by_query_patch": float(
+            np.mean(
+                np.any(
+                    slot_difference
+                    | ref_difference
+                    | patch_difference,
+                    axis=-1,
+                )
+            )
+        ),
+        "mean_abs_distance_delta_on_shared_valid_slots": (
+            float(
+                np.mean(
+                    np.abs(
+                        source.distances[shared].astype(np.float64)
+                        - rounded.distances[shared].astype(np.float64)
+                    )
+                )
+            )
+            if shared.any()
+            else None
+        ),
+        "mean_abs_delta_t_change_on_shared_valid_slots": (
+            float(
+                np.mean(
+                    np.abs(
+                        source.delta_t[shared].astype(np.float64)
+                        - rounded.delta_t[shared].astype(np.float64)
+                    )
+                )
+            )
+            if shared.any()
+            else None
+        ),
+    }
 
 
 def diagnose(
@@ -65,6 +121,27 @@ def diagnose(
     original_path = feature_store / str(store.index["source_float32_token_file"])
     if not original_path.is_file():
         raise FileNotFoundError(f"original float32 token source missing: {original_path}")
+    conversion_receipt_path = feature_store.parent / "feature_store_fp16_conversion.json"
+    if not conversion_receipt_path.is_file():
+        raise FileNotFoundError(
+            f"float16 conversion receipt missing: {conversion_receipt_path}"
+        )
+    conversion_receipt = json.loads(conversion_receipt_path.read_text())
+    active_token_path = feature_store / str(store.index["token_file"])
+    if (
+        conversion_receipt.get("status") != "PASS_FLOAT16_TOKEN_STORE_CONVERSION"
+        or Path(conversion_receipt.get("source_token_file", "")).resolve()
+        != original_path.resolve()
+        or Path(conversion_receipt.get("converted_token_file", "")).resolve()
+        != active_token_path.resolve()
+        or int(conversion_receipt.get("source_token_file_bytes", -1))
+        != original_path.stat().st_size
+        or int(conversion_receipt.get("converted_token_file_bytes", -1))
+        != active_token_path.stat().st_size
+        or conversion_receipt.get("converted_token_file_sha256") is None
+        or conversion_receipt.get("source_float32_token_sha256") is None
+    ):
+        raise ValueError("float16 conversion receipt does not bind both token files")
 
     checkpoint = training_root / "models" / f"fold_{fold}" / arm / f"seed_{seed}.pt"
     checkpoint_receipt = checkpoint.with_suffix(".receipt.json")
@@ -98,11 +175,14 @@ def diagnose(
     rows = []
     all_f32 = []
     all_f16 = []
+    all_reselected_f32 = []
+    all_reselected_f16 = []
     selected_sequences = []
     started = time.perf_counter()
     try:
         for name in fold_index["heldout_sequences"]:
             feature = store.load_sequence(name, load_pcw_state=False)
+            starts = np.asarray(feature.starts, dtype=np.int64)
             valid = np.flatnonzero(feature.valid_windows)
             if len(valid) < 1:
                 continue
@@ -121,6 +201,20 @@ def diagnose(
             rounded_query = np.asarray(feature.query_tokens[indexes])
             rounded_bank = feature.reference_tokens
             reference_map = feature.reference_window_indices
+            source_reselected = select_reference_pairs(
+                source_query,
+                np.asarray(source_bank[reference_map], dtype=np.float32),
+                feature.reference_starts,
+                starts[indexes],
+                device="cpu",
+            )
+            rounded_reselected = select_reference_pairs(
+                rounded_query,
+                np.asarray(rounded_bank[reference_map], dtype=np.float32),
+                feature.reference_starts,
+                starts[indexes],
+                device="cpu",
+            )
             source_scores = predict_selected_windows(
                 model,
                 source_query,
@@ -139,11 +233,39 @@ def diagnose(
                 reference_window_indices=reference_map,
                 device="cpu",
             )["window_probabilities"]
+            source_reselected_scores = predict_selected_windows(
+                model,
+                source_query,
+                scaled_e,
+                source_reselected,
+                source_bank,
+                reference_window_indices=reference_map,
+                device="cpu",
+            )["window_probabilities"]
+            rounded_reselected_scores = predict_selected_windows(
+                model,
+                rounded_query,
+                scaled_e,
+                rounded_reselected,
+                rounded_bank,
+                reference_window_indices=reference_map,
+                device="cpu",
+            )["window_probabilities"]
             differences = rounded_scores.astype(np.float64) - source_scores.astype(
                 np.float64
             )
+            reselected_differences = (
+                rounded_reselected_scores.astype(np.float64)
+                - source_reselected_scores.astype(np.float64)
+            )
             all_f32.extend(source_scores.reshape(-1).tolist())
             all_f16.extend(rounded_scores.reshape(-1).tolist())
+            all_reselected_f32.extend(
+                source_reselected_scores.reshape(-1).tolist()
+            )
+            all_reselected_f16.extend(
+                rounded_reselected_scores.reshape(-1).tolist()
+            )
             rows.append(
                 {
                     "sequence": str(name),
@@ -152,6 +274,18 @@ def diagnose(
                     "max_abs_probability_delta": float(np.max(np.abs(differences))),
                     "rmse_probability_delta": float(
                         np.sqrt(np.mean(np.square(differences)))
+                    ),
+                    "reselected_pair_selection": _selection_delta(
+                        source_reselected, rounded_reselected
+                    ),
+                    "reselected_score_mean_abs_probability_delta": float(
+                        np.mean(np.abs(reselected_differences))
+                    ),
+                    "reselected_score_max_abs_probability_delta": float(
+                        np.max(np.abs(reselected_differences))
+                    ),
+                    "reselected_score_rmse_probability_delta": float(
+                        np.sqrt(np.mean(np.square(reselected_differences)))
                     ),
                 }
             )
@@ -165,6 +299,10 @@ def diagnose(
     source_scores = np.asarray(all_f32, dtype=np.float64)
     rounded_scores = np.asarray(all_f16, dtype=np.float64)
     delta = rounded_scores - source_scores
+    source_reselected_scores = np.asarray(all_reselected_f32, dtype=np.float64)
+    rounded_reselected_scores = np.asarray(all_reselected_f16, dtype=np.float64)
+    reselected_delta = rounded_reselected_scores - source_reselected_scores
+    selection_rows = [row["reselected_pair_selection"] for row in rows]
     payload = {
         "status": "PASS_FP16_VS_FLOAT32_SCORE_DIAGNOSTIC",
         "scope": "label-free small held-out subset; same trained model and frozen pair selection",
@@ -175,7 +313,16 @@ def diagnose(
         "checkpoint_sha256": _sha256_file(checkpoint),
         "checkpoint_token_storage_dtype": receipt["token_storage_dtype"],
         "float32_token_file": str(original_path),
-        "float16_token_file": str(feature_store / store.index["token_file"]),
+        "float32_token_file_bytes": int(original_path.stat().st_size),
+        "float32_token_file_sha256_from_conversion_receipt": conversion_receipt[
+            "source_float32_token_sha256"
+        ],
+        "float16_token_file": str(active_token_path),
+        "float16_token_file_sha256_from_conversion_receipt": conversion_receipt[
+            "converted_token_file_sha256"
+        ],
+        "conversion_receipt": str(conversion_receipt_path),
+        "conversion_receipt_sha256": _sha256_file(conversion_receipt_path),
         "sequence_count": len(rows),
         "query_count": int(sum(row["query_count"] for row in rows)),
         "window_column_score_count": int(len(source_scores)),
@@ -186,6 +333,87 @@ def diagnose(
         "p95_abs_probability_delta": float(np.quantile(np.abs(delta), 0.95)),
         "max_abs_probability_delta": float(np.max(np.abs(delta))),
         "rmse_probability_delta": float(np.sqrt(np.mean(np.square(delta)))),
+        "same_frozen_selection_score_delta": {
+            "mean_abs_probability_delta": float(np.mean(np.abs(delta))),
+            "median_abs_probability_delta": float(np.median(np.abs(delta))),
+            "p95_abs_probability_delta": float(np.quantile(np.abs(delta), 0.95)),
+            "max_abs_probability_delta": float(np.max(np.abs(delta))),
+            "rmse_probability_delta": float(
+                np.sqrt(np.mean(np.square(delta)))
+            ),
+        },
+        "reselected_pair_score_delta": {
+            "mean_abs_probability_delta": float(
+                np.mean(np.abs(reselected_delta))
+            ),
+            "median_abs_probability_delta": float(
+                np.median(np.abs(reselected_delta))
+            ),
+            "p95_abs_probability_delta": float(
+                np.quantile(np.abs(reselected_delta), 0.95)
+            ),
+            "max_abs_probability_delta": float(
+                np.max(np.abs(reselected_delta))
+            ),
+            "rmse_probability_delta": float(
+                np.sqrt(np.mean(np.square(reselected_delta)))
+            ),
+        },
+        "selection_difference": {
+            "scope": (
+                "same held-out queries; independently rerun deterministic KNN "
+                "selection on float32 and rounded float16 token banks"
+            ),
+            "mean_mask_disagreement_fraction": float(
+                np.mean(
+                    [row["mask_disagreement_fraction"] for row in selection_rows]
+                )
+            ),
+            "mean_reference_index_disagreement_fraction_on_shared_valid_slots": float(
+                np.mean(
+                    [
+                        row[
+                            "reference_index_disagreement_fraction_on_shared_valid_slots"
+                        ]
+                        for row in selection_rows
+                    ]
+                )
+            ),
+            "mean_argmax_patch_disagreement_fraction_on_shared_valid_slots": float(
+                np.mean(
+                    [
+                        row[
+                            "argmax_patch_disagreement_fraction_on_shared_valid_slots"
+                        ]
+                        for row in selection_rows
+                    ]
+                )
+            ),
+            "mean_any_pair_change_fraction_by_query_patch": float(
+                np.mean(
+                    [
+                        row["any_pair_change_fraction_by_query_patch"]
+                        for row in selection_rows
+                    ]
+                )
+            ),
+            "mean_abs_distance_delta_on_shared_valid_slots": float(
+                np.mean(
+                    [
+                        row["mean_abs_distance_delta_on_shared_valid_slots"]
+                        for row in selection_rows
+                    ]
+                )
+            ),
+            "mean_abs_delta_t_change_on_shared_valid_slots": float(
+                np.mean(
+                    [
+                        row["mean_abs_delta_t_change_on_shared_valid_slots"]
+                        for row in selection_rows
+                    ]
+                )
+            ),
+        },
         "per_sequence": rows,
         "elapsed_wall_seconds": float(time.perf_counter() - started),
         "training_recipe_changed": False,

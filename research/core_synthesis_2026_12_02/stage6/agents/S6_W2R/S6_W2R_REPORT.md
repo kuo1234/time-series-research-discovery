@@ -1,14 +1,17 @@
 # S6 W2-R run and analysis report
 
-**Status: `C_FITS_RUNNING_ON_VALIDATED_FP16_STORE — ANALYSIS_PENDING`.**
+**Status: `W2_A1_C_AND_C_SHUFFLE_RUNNING — ANALYSIS_PENDING`.**
 
 Frozen contract: `stage6/PREREG_W2.md` v3, preregistration commit `639d44b`.
 The validated 511-sequence store is active on Kuo. The original float32 token
-bank and provenance receipts remain preserved; the C-family fits were restarted
-from their beginning against the audited float16 token bank. Coordinator PID
-`1436770` and watchdog PID `1436771` are active, with two fold workers
-(`1436844`, `1436852`). The 30 completed A/B fits and all 3,066 A/B OOF
-predictions were retained. No C fit receipt or outcome analysis is complete yet.
+bank and provenance receipts remain preserved. Under W2-A1, only C and
+C-shuffle are being trained (5 folds × 3 seeds each); C-xshuffle and C-scalar
+are deferred and must be reported as **not executed**. The 30 completed A/B
+fits and all 3,066 A/B OOF predictions were retained. The optimized restart is
+active under coordinator PID `1710095`, supervisor PID `1805953`, and fold
+workers `1805983` / `1805990` (folds 1 / 2); the effective W2-R concurrency cap
+is two. At the latest check these workers were training C, seed `20261208`,
+without a completed C receipt yet. No outcome analysis is complete.
 No commit or push was performed.
 
 **Protocol disclosure:** model training proceeded without waiting for the
@@ -19,12 +22,14 @@ protocol deviation; it is not represented as a completed review.
 ## Implemented
 
 The W2-R directory contains the pair selector and cache format, PCW/RR feature
-preparation, all six equal-capacity model arms, natural and cross-sequence
-shuffle interventions, group-equal batch sampling, training/retry primitives,
-inference/stitching, P-REF z and R1–R4 analysis, N1 replay, and the preflight
-scripts. The code includes fail-closed input, shape, finiteness, and result
-checks. P-REF selection and label-only N1 counts are saved alongside this
-report.
+preparation, all six equal-capacity model definitions, natural and
+cross-sequence shuffle interventions, group-equal batch sampling,
+training/retry primitives, inference/stitching, P-REF z and R1–R4 analysis, N1
+replay, and the preflight scripts. The active score/analysis inventory is
+limited to A, B, C, and C-shuffle; W2-A1 deferred-arm contrasts are explicitly
+marked not executed, and C-scalar interpretation is not applicable until that
+arm is completed. P-REF selection and label-only N1 counts are saved alongside
+this report.
 
 ## Pre-training checks and counts
 
@@ -83,21 +88,28 @@ A-condition anchor transfers—and exact-copy supplements are in
 
 ## Cost and storage estimate
 
-- 90 fits (5 folds × 6 arms × 3 seeds), 10 epochs, **274,320 optimizer steps**.
-- Heuristic training estimate: **5.2–26.2 GPU hours**, anchored conservatively
-  to the P5 EGR-RR receipt (69.14 s / 3,020 steps) and a 3×–15× pair-compute
-  factor. This is a planning range, not a benchmark.
+- 30 target fits (5 folds × 2 arms × 3 seeds), 10 epochs, effective batch 256,
+  **91,440 optimizer steps**. The active microbatch is 16 with gradient
+  accumulation; the optimizer batch and training recipe remain unchanged.
+- Current planning estimate is about **9–10 wall hours** with two fold workers,
+  based on the early optimized median of about 0.72 s per optimizer step.
+  This excludes analysis and is subject to load and fold variation.
 - Fully materialized float32 feature footprint: **160.2 GB** for the pool;
   **125.4–134.8 GB** for one outer-fold training partition, before Python and
   runtime overhead. The compact selection cache is 1.29 GB; expanded
   in-memory selection arrays are about 4.22 GB.
-- Implemented a disk-backed float32 memmap store with resume validation and
-  per-sequence memmap residency release. After the initial five-worker C run
-  showed sustained I/O waits, the incomplete C fits were stopped; no C
-  checkpoint or receipt existed. Batch reference gathering was changed to
-  group by sequence, deduplicate token rows, sort mmap reads, then restore the
-  original batch order. Fold concurrency is capped at two; sampling, batch
-  membership, seeds, steps, and optimizer recipe are unchanged.
+- Implemented a disk-backed memmap store with resume validation and
+  per-sequence memmap residency release. Batch reference gathering now
+  deduplicates across the whole batch, sorts by global token-file row, reads the
+  memmap once, then gathers on device while prefetch overlaps model compute.
+  On real fold-2 C batches (256 windows), median materialization fell from
+  **1.560 s to 0.870 s** (1.79×); subsequent training logs showed fold-2
+  medians of **0.823 s to 0.421 s**. Details are in
+  `W2R_IO_BENCHMARK_20261211.json`. Two in-memory C fits were interrupted after
+  1,778 / 1,762 optimizer steps, without receipts; those seeds restarted from
+  step 0 in the same output tree. Fold concurrency is capped at two. Sampling,
+  batch membership, effective batch 256, seeds, epochs, and optimizer recipe
+  are unchanged.
 - **Storage disclosure:** the C-family restart reads token vectors from a
   float16 backing file and casts them to float32 for training/inference
   computation. The original float32 token file is retained. Conversion covered
@@ -119,8 +131,8 @@ Full per-sequence counts and cost details are in `w2r_preflight_counts.json`.
 
 - Synthetic end-to-end training/inference smoke, CUDA/CPU selection parity,
   and actual P5 `knn_grid` parity passed; maximum observed distance delta was
-  below `6e-8`. Formal Kuo contract tests: **19 passed, 1 skipped**. Stage 7
-  shared-fraction/stale-lock checks: **2 passed**.
+  below `6e-8`. Latest formal Kuo contract tests: **23 passed, 1 skipped**.
+  Stage 7 shared-fraction/stale-lock checks: **2 passed**.
 - P-REF cache-only selection/count preflight and N1 label-only applicability
   counts passed. The queued coordinator now exports the required `S4LAB_*`
   overrides for the VUS-PR metric import.
@@ -132,22 +144,24 @@ Full per-sequence counts and cost details are in `w2r_preflight_counts.json`.
   The active format is `S6_W2R_PCW_TOKEN_MEMMAP_F16_V1`; the original
   float32 file and matching index/receipt backups are present. Initial
   two-fold training restart was launched at about **00:17 +08:00**.
-- At **00:18 +08:00**, `free -g` showed **64 GiB available**. Stage 7 PID
-  `1417374` remained untouched. The active GPU processes were that Stage 7
-  process plus W2-R fold PIDs `1436844` and `1436852`; their shared slot
-  fractions were each **0.25**, total **0.75**, with a configured maximum of
-  two concurrent W2-R folds. No vLLM process was present. Both workers were
-  still loading/mapping data; there were not yet new C fit receipts.
+- The earlier legacy workers were stopped only after the real-data batch
+  benchmark showed a clear speedup. The replacement uses global batch-level
+  token-row deduplication and 16-window microbatches with 16-way gradient
+  accumulation; the effective optimizer batch remains 256. On the latest
+  observation, optimized C/seed `20261208` had reached optimizer steps 737/3120
+  (fold 1) and 756/3020 (fold 2), with recent materialization around 0.35–0.50 s.
+  The interrupted legacy C fits had no complete receipts; the lost in-memory
+  steps are recorded in
+  `training/io_optimization_restart_20261211.json`.
 - The replacement resource helper/supervisor now uses the canonical
   `S4_LEDGER` slot locks, `free -g` available **≥6 GiB before launches**, pauses
   running work only below **4 GiB** (resuming at 6 GiB), removes the single-
-  process RSS ceiling, and enforces at most **6 GPU PIDs** and total estimated
+  process RSS ceiling, and enforces at most **10 GPU PIDs** and total estimated
   fraction **≤0.95**. Unknown GPU owners are conservatively budgeted at 0.25.
   Retry-safe stage coordination and the persistent Kuo watchdog are deployed
   and active. Fold receipts capture batch-materialization time, synchronized
   optimizer-step time, physical bytes read, major page faults, and process CPU
-  time; the first restarted C receipt will establish an empirical runtime
-  estimate.
+  time. The early optimized median is about 0.72 s per optimizer step.
 - The natural analysis now includes the preregistered PCW_x30 baseline. The
   cached-grid readout smoke passed on a real 4,031-point sequence. The
   score-dependent P-REF shuffle reliability check and conditional R2 rule

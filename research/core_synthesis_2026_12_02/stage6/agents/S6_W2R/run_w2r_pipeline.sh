@@ -194,10 +194,25 @@ run_with_retry training "$RUN/train_supervisor.log" \
   --log-root "$RUN/train_logs" \
   --state "$RUN/train_supervisor.json" \
   --central-ledger "$CENTRAL_LEDGER" \
-  --memory-fraction 0.08 \
+  --memory-fraction 0.05 \
   --max-concurrent-folds 2 \
   --resume
 record_event PASS "all five fold receipts passed"
+
+CURRENT_STAGE=precision_diagnostic
+record_event RUNNING "comparing float16-storage and float32 token scores and reselection"
+wait_for_launch_ram
+run_with_retry precision_diagnostic "$RUN/fp16_float32_diagnostic.log" \
+  "$PY" "$CODE/diagnose_w2r_fp16_score_delta.py" \
+  --feature-store "$STORE" \
+  --training-root "$TRAIN" \
+  --fold 1 \
+  --arm C \
+  --seed 20261208 \
+  --sequence-count 4 \
+  --queries-per-sequence 8 \
+  --output "$TRAIN/fp16_float32_precision_diagnostic.json"
+record_event PASS "float16/float32 score and pair-selection diagnostic saved"
 
 CURRENT_STAGE=p_ref
 record_event RUNNING "scoring P-REF with the frozen checkpoints"
@@ -238,6 +253,9 @@ run_with_retry analysis "$RUN/analysis.log" \
   --grid-root "$HOME/core2612/S4_MAIN/lab_remote/code/e21a_out/grids" \
   --lab "$HOME/core2612/S4_MAIN/lab_remote/code/lab.py" \
   --metric-vendor "$HOME/core2612/S4_MAIN/lab_remote/sp/assets/remote/i96_code_v5/vendor_i94" \
+  --lineage-audit "$CODE/w1a_lineage_preflight.json" \
+  --pref-selection-counts "$CODE/w2r_pref_selection_counts.json" \
+  --precision-diagnostic "$TRAIN/fp16_float32_precision_diagnostic.json" \
   --output "$TRAIN/analysis.json"
 record_event PASS "primary and implemented secondary analyses passed"
 

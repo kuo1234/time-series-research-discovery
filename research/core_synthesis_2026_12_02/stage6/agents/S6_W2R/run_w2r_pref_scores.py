@@ -13,17 +13,17 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
-from scipy.stats import ks_2samp
 
 from w2r_data import assemble_e_features, assert_rss_limit, current_rss_bytes
 from w2r_inference import predict_selected_windows
-from w2r_model import ARM_NAMES, create_w2r_model
+from w2r_model import CORE_ANALYSIS_ARMS, create_w2r_model
 from w2r_selection import (
     PREF_COMMON_ANCHOR_SLOTS,
     PairSelection,
     build_pref_shuffle_interventions,
     l2_normalize,
     select_reference_pairs,
+    shuffle_marginal_diagnostics,
 )
 from w2r_training import SEEDS, W2RFoldStandardizer
 from w2r_resources import (
@@ -85,41 +85,15 @@ def _concat(rows: list[PairSelection]) -> PairSelection:
     )
 
 
-def _selection_marginals(correct: PairSelection, altered: PairSelection) -> dict:
-    correct.validate(allow_empty_patch=True, allow_empty_query=True)
-    altered.validate(allow_empty_patch=True, allow_empty_query=True)
-    if correct.mask.shape != altered.mask.shape:
-        raise ValueError("P-REF selection marginal shapes differ")
-    result = {}
-    for name in ("distances", "delta_t"):
-        left = np.asarray(getattr(correct, name))[correct.mask].astype(np.float64)
-        right = np.asarray(getattr(altered, name))[altered.mask].astype(np.float64)
-        if not len(left) or not len(right) or not np.isfinite(left).all() or not np.isfinite(right).all():
-            raise ValueError(f"P-REF {name} marginal is empty or nonfinite")
-        test = ks_2samp(left, right, alternative="two-sided", method="auto")
-        result[name] = {
-            "n_correct": int(len(left)),
-            "n_altered": int(len(right)),
-            "mean_correct": float(left.mean()),
-            "mean_altered": float(right.mean()),
-            "median_correct": float(np.median(left)),
-            "median_altered": float(np.median(right)),
-            "ks_statistic": float(test.statistic),
-            "ks_pvalue": float(test.pvalue),
-        }
-    left_mask = correct.mask.reshape(-1).astype(np.float64)
-    right_mask = altered.mask.reshape(-1).astype(np.float64)
-    test = ks_2samp(left_mask, right_mask, alternative="two-sided", method="auto")
-    result["mask"] = {
-        "n_slots": int(len(left_mask)),
-        "valid_fraction_correct": float(left_mask.mean()),
-        "valid_fraction_altered": float(right_mask.mean()),
-        "masked_fraction_correct": float(1.0 - left_mask.mean()),
-        "masked_fraction_altered": float(1.0 - right_mask.mean()),
-        "ks_statistic": float(test.statistic),
-        "ks_pvalue": float(test.pvalue),
-    }
-    return result
+def _selection_marginals(
+    correct: PairSelection,
+    altered: PairSelection,
+    query_tokens: np.ndarray,
+    reference_tokens: np.ndarray,
+) -> dict:
+    return shuffle_marginal_diagnostics(
+        correct, altered, query_tokens, reference_tokens
+    )["marginals"]
 
 
 def _cache_only_tokens(lab, batch, *, layers=(12,), tag=None):
@@ -161,7 +135,7 @@ def _load_scaler(state: dict) -> W2RFoldStandardizer:
 def _load_fold_models(training_root: Path, fold: int):
     models = {}
     scalers = {}
-    for arm in ARM_NAMES:
+    for arm in CORE_ANALYSIS_ARMS:
         for seed in SEEDS:
             checkpoint = (
                 training_root
@@ -332,16 +306,19 @@ def score_pref(
         fold: _load_fold_models(training_root, fold) for fold in sorted(refs_by_fold)
     }
     query_by_seed: dict[int, dict[str, dict[str, dict[str, float]]]] = {
-        seed: {arm: {condition: {} for condition in PREF_CONDITIONS} for arm in ARM_NAMES}
+        seed: {
+            arm: {condition: {} for condition in PREF_CONDITIONS}
+            for arm in CORE_ANALYSIS_ARMS
+        }
         for seed in SEEDS
     }
     anchors_by_seed: dict[int, dict[str, dict[str, list[float]]]] = {
-        seed: {arm: {} for arm in ARM_NAMES} for seed in SEEDS
+        seed: {arm: {} for arm in CORE_ANALYSIS_ARMS} for seed in SEEDS
     }
     exact_query_by_seed: dict[int, dict[str, dict[str, dict[str, dict[str, float]]]]] = {
         seed: {
             arm: {condition: {} for condition in PREF_EXACT_CONDITIONS}
-            for arm in ARM_NAMES
+            for arm in CORE_ANALYSIS_ARMS
         }
         for seed in SEEDS
     }
@@ -412,9 +389,17 @@ def score_pref(
                     [feature["query_selection"]]
                     * len(PREF_COMMON_ANCHOR_SLOTS)
                 )
+                repeated_query = np.repeat(
+                    feature["query"], len(PREF_COMMON_ANCHOR_SLOTS), axis=0
+                )
                 shuffle_marginals.setdefault(group, {}).setdefault(shape, {})[
                     condition_name
-                ] = _selection_marginals(correct_query, shuffled_query)
+                ] = _selection_marginals(
+                    correct_query,
+                    shuffled_query,
+                    repeated_query,
+                    feature["references"],
+                )
                 if condition_name == "A":
                     shuffled_anchor = _concat(
                         [
@@ -423,10 +408,15 @@ def score_pref(
                         ]
                     )
                     shuffle_marginals[group][shape]["A_anchor_sigma"] = (
-                        _selection_marginals(anchor_selection, shuffled_anchor)
+                        _selection_marginals(
+                            anchor_selection,
+                            shuffled_anchor,
+                            feature["anchor_tokens"],
+                            feature["references"],
+                        )
                     )
                 query_arm_values = {}
-                for arm in ARM_NAMES:
+                for arm in CORE_ANALYSIS_ARMS:
                     for seed in SEEDS:
                         model = models[(arm, seed)]
                         scaler = scalers[(arm, seed)]
@@ -518,7 +508,7 @@ def score_pref(
                             for slot in PREF_COMMON_ANCHOR_SLOTS
                         ]
                     )
-                    for arm in ARM_NAMES:
+                for arm in CORE_ANALYSIS_ARMS:
                         for seed in SEEDS:
                             model = models[(arm, seed)]
                             scaler = scalers[(arm, seed)]
@@ -592,7 +582,7 @@ def score_pref(
             }
             for condition in PREF_CONDITIONS
         }
-        for arm in ARM_NAMES
+        for arm in CORE_ANALYSIS_ARMS
     }
     ensemble_anchors = {
         arm: {
@@ -607,7 +597,7 @@ def score_pref(
             ).tolist()
             for group in anchors_by_seed[SEEDS[0]][arm]
         }
-        for arm in ARM_NAMES
+        for arm in CORE_ANALYSIS_ARMS
     }
     exact_condition_scores_by_seed = {
         seed: {
@@ -637,7 +627,7 @@ def score_pref(
             }
             for condition in PREF_EXACT_CONDITIONS
         }
-        for arm in ARM_NAMES
+        for arm in CORE_ANALYSIS_ARMS
     }
     for fold_models, _fold_scalers in models_by_fold.values():
         for model in fold_models.values():
@@ -648,6 +638,8 @@ def score_pref(
         "status": "PASS_W2R_PREF_CACHE_ONLY_SCORES",
         "protocol": "PREREG_W2.md v3; frozen commit 639d44b",
         "training_started": False,
+        "scored_arms": list(CORE_ANALYSIS_ARMS),
+        "deferred_arms": ["C-xshuffle", "C-scalar"],
         "encoder_invocations": 0,
         "real_labels_used_only_for_registered_purity_check": True,
         "metric_or_natural_score_reads": 0,

@@ -13,10 +13,11 @@ from pathlib import Path
 MIN_FREE_GIB_TO_LAUNCH = 6
 PAUSE_FREE_GIB_BELOW = 4
 RESUME_FREE_GIB_AT = 6
-MAX_GPU_PROCESSES = 6
+MAX_GPU_PROCESSES = 10
 MAX_TOTAL_GPU_FRACTION = 0.95
 UNKNOWN_GPU_PROCESS_FRACTION = 0.25
 W2R_AGENT = "S6_W2R"
+W2R_GPU_SLOTS = (6, 7, 8, 9)
 
 
 def free_available_gib() -> int:
@@ -125,17 +126,29 @@ def gpu_resource_snapshot(
     extra_fractions: dict[int, float] | None = None,
     fallback_fraction: float = UNKNOWN_GPU_PROCESS_FRACTION,
 ) -> dict:
-    """Mirror the shared S4/S7 slot fraction accounting for active GPU PIDs."""
+    """Account for active GPU PIDs and reservations across slots 0–9."""
     root = Path(central_ledger).resolve().parent
     gpu_pids = _gpu_pids()
     owners: dict[int, tuple[float, str]] = {}
-    for lock_dir in root.glob("gpu_slot[0-5].lock"):
-        owner_path = lock_dir / "owner.json"
+    for lock_dir in root.glob("gpu_slot[0-9].lock"):
+        owner_path = next(
+            (
+                path
+                for path in (lock_dir / "owner.json", lock_dir / "owner")
+                if path.is_file()
+            ),
+            None,
+        )
+        if owner_path is None:
+            continue
         try:
             owner = json.loads(owner_path.read_text())
             pid = int(owner["pid"])
             fraction = float(
-                owner.get("memory_fraction", owner.get("gpu_memory_fraction"))
+                owner.get(
+                    "memory_fraction",
+                    owner.get("gpu_memory_fraction", fallback_fraction),
+                )
             )
         except (OSError, ValueError, TypeError, KeyError, json.JSONDecodeError):
             continue
@@ -186,10 +199,12 @@ def gpu_fraction_guard(central_ledger: str | Path):
 
 
 def _read_owner(lock_dir: Path) -> dict | None:
-    try:
-        return json.loads((lock_dir / "owner.json").read_text())
-    except (OSError, json.JSONDecodeError):
-        return None
+    for owner_path in (lock_dir / "owner.json", lock_dir / "owner"):
+        try:
+            return json.loads(owner_path.read_text())
+        except (OSError, json.JSONDecodeError):
+            continue
+    return None
 
 
 def _remove_stale_owned_slot(lock_dir: Path, *, owner: dict) -> bool:
@@ -213,9 +228,9 @@ def _remove_stale_owned_slot(lock_dir: Path, *, owner: dict) -> bool:
     except OSError:
         return False
     try:
-        _read = stale / "owner.json"
-        if _read.is_file():
-            _read.unlink()
+        for owner_path in (stale / "owner.json", stale / "owner"):
+            if owner_path.is_file():
+                owner_path.unlink()
         stale.rmdir()
     except OSError:
         return False
@@ -227,7 +242,7 @@ def acquire_shared_gpu_slot(
     *,
     run_id: str,
     requested_fraction: float,
-    preferred_slots: tuple[int, ...] = (3, 4, 5, 0, 1, 2),
+    preferred_slots: tuple[int, ...] = W2R_GPU_SLOTS,
     wait: bool = True,
     poll_seconds: float = 15.0,
 ) -> tuple[Path, dict]:
