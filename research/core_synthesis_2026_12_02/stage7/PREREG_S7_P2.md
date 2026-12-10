@@ -1,0 +1,60 @@
+# PREREG S7 第二階段：監督式閘控讀出層（H5；ViT4TS++ Phase 2）
+
+**狀態：v1 定稿。** 寫於 2026-12-11，早於任何 Stage 7 候選指標（Phase 1 的全池 encode 仍在進行）與任何 Phase 2 數字。只做一輪。
+
+## 0. 依據與揭露
+- `stage7/COMPONENT_CATALOG.md` 的 H5，以及「Step 5：在零樣本核心凍結後，把凍結核心當專家輸入」。
+- **已知的先前結果**（都已曝光，影響本設計）：
+  - P5 的 EGR-RR − PCW_x30 = +.100 [.082, .117]，MULTI +.121、UCR +.005、NONUCR −.010；但 RR 特徵沒有貢獻（RR − RR-shuffle +.004），INCART 上 RR − EGR-old 為 −.037（`stage5/STAGE5_LOG.md`）。
+  - P1 的 M4 在 UCR −.173；P4 在 INCART-S 判 HARMFUL。
+  - 所以監督式讀出的已知風險是 **UCR 與跨域**。
+- 本階段**不使用 RR 特徵**，因為 P5 證明它沒有增量。
+- 這是工程路線（Owner 底線中的退路），新意不在讀出層本身。結論限定為「已曝光 DEV 上的巢狀估計」。
+
+## 1. 資料與分折
+- 與 Phase 1 相同：589 個 lineage-eligible IDs、相同的來源組與 5 折公式（`PREREG_S7.md` §1），以及 S7-A5 的共同有效集合與零事件移除。
+- **標籤**：只用真實逐點標籤，不使用合成增強。
+
+## 2. 輸入
+- **專家**：每個外折 k 都使用「在折 k 以外選出的 Phase 1 組合」的點分數（Phase 1 巢狀選擇的產物），以及 B0。兩者都轉成序列內的欄級 rank logit，同 P5 EGR 的專家轉換。全池最終模型使用全池選出的 Phase 1 最終組合。
+  - Phase 1 的組合若在某折就是 B0，該折就只有一個專家，加上外觀專家。
+- **外觀專家**：layer 12 的欄平均 token（15×896），經 P5 的 APP 結構（LayerNorm → 128 → 2 層 Transformer）。
+  - token 由 Stage 7 的同一個 encoder 與渲染（S4_BENCH）產生，**只保存欄平均**，在 `agents/S7_P2/` 中另行編碼；不修改已凍結的 `S7_P1/`。
+- **閘門的序列脈絡**：P5 EGR 的 44 維序列統計（`ctx44`），不含 RR。
+- 閘門以 softmax 混合各專家的欄 logit（同 P5 EGR 的 forward）。
+
+## 3. 訓練
+- 沿用 P5 A1-2 凍結的配方：AdamW lr 1e−3、wd 1e−2、10 epochs、組等權取樣（每組每 epoch 256 個視窗）、pos_weight 上限 50、欄目標為 16 點的標籤平均、取最後一個 epoch。
+- 3 種子（20261208／09／10），先平均點機率再算指標。
+- **巢狀**：外折 k 的模型只用折 k 以外的序列訓練；scaler 也只在訓練部分擬合。
+- 數值問題：梯度裁剪到 norm 1.0，並重跑該種子一次。
+
+## 4. 指標與判準（外折；組級 bootstrap 10,000 次，seed 202712110701）
+- 官方 harness 的 VUS-PR；每條序列算完先在組內平均，再取組等權；分層為 UCR、TSB-MULTI、TSB-SINGLE（同 Phase 1）。
+
+| 判定 | 條件 |
+|---|---|
+| **READOUT_EFFECTIVE** | P2 − P1 ≥ +.02、CI 下界 > 0，**且** UCR 的點估計 ≥ −.02、CI 下界 > −.05，**且**另外兩層的點估計都 ≥ −.03 |
+| READOUT_POSITIVE_SMALL | P2 − P1 的 CI 下界 > 0，但未達上一列 |
+| READOUT_NO_GAIN | CI 包含 0 |
+| READOUT_HARMFUL | CI 上界 < 0，或 UCR 的 CI 上界 < −.05 |
+
+- P1 是 Phase 1 的外折組合分數，也就是同一外折、同一序列上的 Phase 1 輸出。
+- 另報 P2 − B0。
+- UCR 的守衛比 Phase 1 嚴，因為 UCR 是監督讀出的已知弱點。
+
+## 5. 次要（描述）
+- 外觀專家單獨的表現（APP）；只用閘門、不含外觀專家的版本（gate-only）。
+- AP、p = 1% 的候選預算召回、長事件覆蓋；各種子數值。
+- 閘門權重的分布；各層與各資料族。
+- **INCART 轉移**：用 P5 的 D-B 管線，對 INCART 報告 P2 − P1（P5 曾在 INCART 上退化 .037）。
+
+## 6. 與 EDB 的關係
+- 若 P2 達到 `READOUT_EFFECTIVE`，EDB 轉移所測的「最終組合」改為「Phase 1 最終組合＋Phase 2 讀出」；EDB 的主要對比仍是最終系統 − B0。這必須在任何 EDB 分數之前，以具名修正案寫入 `PREREG_S7_EDB.md`。
+- 否則 EDB 照原規格，只測 Phase 1 的最終組合。
+
+## 7. 開跑前檢查
+1. 外觀專家所用 token 的 parity：在 3 條序列上，與 S4_BENCH encoder 的 layer-12 token 欄平均一致。
+2. 巢狀隔離：外折標籤改變，不影響該折的模型，只影響其評分。
+3. 專家輸入確實是「折 k 以外選出的組合」，不是全池最終組合。
+4. 煙霧測試通過就直接執行（Owner 指示加快）。
