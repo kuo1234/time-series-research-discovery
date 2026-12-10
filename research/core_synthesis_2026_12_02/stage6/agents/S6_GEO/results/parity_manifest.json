@@ -1,0 +1,23 @@
+[
+  {
+    "series": "326_UCR_id_24_Medical_tr_1875_1st_4187",
+    "stratum": "UCR",
+    "n_windows": 123,
+    "image_sha24": "663f4bb664bb7c345c03431d",
+    "cache_file": "tok_663f4bb664bb7c345c03431d_12.npz"
+  },
+  {
+    "series": "001_NAB_id_1_Facility_tr_1007_1st_2014",
+    "stratum": "MULTI",
+    "n_windows": 65,
+    "image_sha24": "546f43ea2f2a1444981e2a45",
+    "cache_file": "tok_546f43ea2f2a1444981e2a45_12.npz"
+  },
+  {
+    "series": "019_NAB_id_19_Facility_tr_1007_1st_1171",
+    "stratum": "NONUCR",
+    "n_windows": 65,
+    "image_sha24": "4e3dfe174db9d936d8f307e7",
+    "cache_file": "tok_4e3dfe174db9d936d8f307e7_12.npz"
+  }
+]
