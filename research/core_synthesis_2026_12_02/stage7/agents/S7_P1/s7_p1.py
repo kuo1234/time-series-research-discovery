@@ -219,7 +219,7 @@ def x30_patch_reduce(
     *,
     fraction: float = 0.30,
 ) -> np.ndarray:
-    """S4_BENCH float32 ceil and prefix-mean of the smallest X references."""
+    """Match S4_BENCH's top-k capacity and float32 per-query prefix mean."""
     distances = np.asarray(distances, dtype=np.float32)
     if distances.ndim != 2:
         raise ValueError("distances must have shape [patch, reference]")
@@ -234,32 +234,38 @@ def x30_patch_reduce(
             raise ValueError("valid_mask length must equal reference count")
         valid = np.broadcast_to(valid[None, :], distances.shape) & np.isfinite(distances)
     out = np.zeros(n_patch, dtype=np.float32)
+    if n_ref == 0:
+        return out
+    capacity = x30_topk_capacity(n_ref, fraction)
     for p in range(n_patch):
         vals = distances[p, valid[p]]
         if len(vals):
             # S4_BENCH uses torch.ceil(valid_count.float() * float(X)); the
             # multiplication therefore rounds in float32 (e.g. 50 * .30 -> 15.000001).
+            # Its topk capacity, however, is math.ceil(X * reference_count)
+            # using Python float. If the float32 per-query count exceeds that
+            # capacity, S4 clamps the prefix index to the last available value
+            # but keeps the larger count as the divisor.
             k = max(
                 1,
                 int(np.ceil(np.float32(len(vals)) * np.float32(fraction))),
             )
-            ordered = np.sort(np.partition(vals, k - 1)[:k])
+            selected = min(k, capacity)
+            ordered = np.sort(np.partition(vals, selected - 1)[:selected])
             prefix = np.cumsum(ordered, dtype=np.float32)
             out[p] = prefix[-1] / np.float32(k)
     return out
 
 
 def x30_topk_capacity(reference_count: int, fraction: float = 0.30) -> int:
-    """Maximum S4 float32-ceil prefix length for the given reference pool."""
+    """S4_BENCH ``topk`` capacity computed from the full reference pool."""
     if reference_count < 1 or not 0.0 < float(fraction) <= 1.0:
         raise ValueError("reference_count and fraction must be positive/in range")
     return min(
         int(reference_count),
         max(
             1,
-            int(np.ceil(
-                np.float32(reference_count) * np.float32(fraction)
-            )),
+            int(math.ceil(float(fraction) * int(reference_count))),
         ),
     )
 
@@ -279,6 +285,8 @@ def x30_patch_reduce_many(
     if not 0.0 < float(fraction) <= 1.0:
         raise ValueError("fraction must be in (0,1]")
     q_count, _patches, ref_count = values.shape
+    if ref_count == 0:
+        return np.zeros(values.shape[:2], dtype=np.float32)
     if device == "cuda":
         import torch
 
@@ -297,7 +305,10 @@ def x30_patch_reduce_many(
         counts = torch.ceil(
             valid_count.to(torch.float32) * float(fraction)
         ).to(torch.long).clamp(min=1, max=ref_count)
-        positions = (counts - 1)[:, None, None].expand(-1, values.shape[1], 1)
+        positions = (counts - 1).clamp(max=max_selected - 1)
+        positions = positions[:, None, None].expand(
+            -1, values.shape[1], 1
+        )
         sums = prefix.gather(-1, positions).squeeze(-1)
         means = sums / counts[:, None].to(sums.dtype)
         means = torch.where(

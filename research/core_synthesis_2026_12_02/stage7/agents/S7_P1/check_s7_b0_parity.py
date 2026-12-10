@@ -171,10 +171,9 @@ def valid_progress_row(
         )
     else:
         both_values_undefined = False
-    return bool(
+    row_identity_valid = bool(
         item.get("record_type") == "per_series"
         and str(item.get("id", "")) == sid
-        and item.get("status") == "ok"
         and item.get("input_sha256") == input_sha256
         and item.get("token_sha256") == score_meta.get("token_sha256")
         and item.get("image_sha256") == score_meta.get("image_sha256")
@@ -185,7 +184,9 @@ def valid_progress_row(
         and query_batch > 0
         and query_chunk_views >= query_batch
         and query_chunk_views % query_batch == 0
-        and valid_metric_status
+    )
+    valid_comparison = bool(
+        valid_metric_status
         and (
             both_values_undefined
             or (
@@ -195,10 +196,16 @@ def valid_progress_row(
                 and np.isfinite(difference)
                 and difference >= 0.0
                 and difference == abs(official_value - recomputed_value)
-                and difference <= tolerance
             )
         )
     )
+    if not row_identity_valid or not valid_comparison:
+        return False
+    if item.get("status") == "ok":
+        return bool(both_values_undefined or difference <= tolerance)
+    if item.get("status") == "failed":
+        return bool(not both_values_undefined and difference > tolerance)
+    return False
 
 
 def _failure_marker(progress_jsonl: Path, input_sha256: dict) -> Path:
@@ -499,7 +506,8 @@ def _check_locked(
     )
     try:
         for cohort_row in assigned_records:
-            fail_if_parity_failed(progress_jsonl, input_sha256)
+            if pilot_only:
+                fail_if_parity_failed(progress_jsonl, input_sha256)
             sid = str(cohort_row["id"])
             active_sid = sid
             if sid in progress_by_id:
@@ -621,21 +629,22 @@ def _check_locked(
             })
             progress_by_id[sid] = result_row
             if result_row["status"] != "ok":
-                write_failure_marker(
-                    progress_jsonl,
-                    input_sha256,
-                    {
-                        "id": sid,
-                        "status": result_row["status"],
-                        "absolute_difference": difference,
-                        "metric_status": metric_status,
-                        "run_id": run_id,
-                        "recorded_utc": utc_now(),
-                    },
-                )
-                raise RuntimeError(
-                    f"{sid}: B0 endpoint parity failed; stopping immediately"
-                )
+                if pilot_only:
+                    write_failure_marker(
+                        progress_jsonl,
+                        input_sha256,
+                        {
+                            "id": sid,
+                            "status": result_row["status"],
+                            "absolute_difference": difference,
+                            "metric_status": metric_status,
+                            "run_id": run_id,
+                            "recorded_utc": utc_now(),
+                        },
+                    )
+                    raise RuntimeError(
+                        f"{sid}: B0 endpoint parity failed; stopping immediately"
+                    )
             del b0_points
 
         if progress_jsonl.is_file():
@@ -742,12 +751,18 @@ def _check_locked(
         "max_absolute_difference": float(diffs.max()) if len(diffs) else 0.0,
         "mean_absolute_difference": float(diffs.mean()) if len(diffs) else 0.0,
         "n_over_tolerance": int(sum(
-            row.get("status") == "ok"
+            row.get("metric_status") == "ok"
+            and row.get("status") == "failed"
             and not row["both_undefined"]
             and row["absolute_difference"] > tolerance
             for row in rows
         )),
-        "n_metric_errors": int(sum(row.get("status") != "ok" for row in rows)),
+        "n_metric_errors": int(sum(
+            row.get("metric_status") not in {
+                "ok", "undefined_no_positive_events"
+            }
+            for row in rows
+        )),
         "failed_ids": [row["id"] for row in failed],
         "score_wall_seconds": float(score_wall_seconds),
         "cumulative_score_wall_seconds": float(sum(

@@ -1296,13 +1296,79 @@ class S7SyntheticTests(unittest.TestCase):
         self.assertEqual(summary["decision"], "COMBINATION_EFFECTIVE")
 
     def test_x30_uses_s4_float32_ceil_and_prefix_mean(self):
-        for count, expected_k in ((50, 16), (100, 31), (1500, 451)):
+        for count, expected_capacity, expected_k in (
+            (50, 15, 16),
+            (100, 30, 31),
+            (1500, 450, 451),
+        ):
             distances = np.tile(
                 np.arange(count, dtype=np.float32), (225, 1)
             )
             got = s7.x30_patch_reduce(distances)
-            self.assertTrue(np.all(got == np.float32((expected_k - 1) / 2)))
-            self.assertEqual(s7.x30_topk_capacity(count), expected_k)
+            expected_sum = np.sum(
+                np.arange(expected_capacity, dtype=np.float32),
+                dtype=np.float32,
+            )
+            self.assertTrue(
+                np.all(got == expected_sum / np.float32(expected_k))
+            )
+            self.assertEqual(s7.x30_topk_capacity(count), expected_capacity)
+
+    @unittest.skipUnless(
+        importlib.util.find_spec("torch") is not None,
+        "PyTorch is not installed",
+    )
+    def test_b0_over_1500_windows_is_bitwise_s4_original_path(self):
+        import torch
+
+        harness = Path(__file__).resolve().parents[3] / "stage4" / "harness"
+        sys.path.insert(0, str(harness))
+        import s4_vit4ts
+
+        # The selected query is outside the 1,500-reference subset, so all
+        # 1,500 references are legal. float32 ceil(1500 * .30) is 451 while
+        # S4's Python-float topk capacity is 450; this is the production edge.
+        n_views = 2501
+        refs = np.arange(1500, dtype=np.int64)
+        starts = np.arange(n_views, dtype=np.int64) * 60
+        features = np.zeros((n_views, 1, 2), dtype=np.float32)
+        features[:, 0, 1] = 1.0
+        features[:450, 0, 0] = 1.0
+        features[:450, 0, 1] = 0.0
+        features[2500, 0] = (1.0, 0.0)
+
+        reference = s4_vit4ts.disjoint_knn_many(
+            features,
+            starts,
+            refs,
+            ks=(3,),
+            query_batch=48,
+            ref_batch=512,
+            xs=(0.30,),
+            device="cpu",
+        )["x30"]
+        actual = s7.score_patch_grid_variant_specs(
+            features,
+            starts,
+            refs,
+            variant_specs={"B0": {"scheme": "B0"}},
+            raw_x30_window_scores=np.zeros(n_views, dtype=np.float32),
+            query_batch=48,
+            ref_batch=512,
+            device="cpu",
+        )["B0"]
+
+        self.assertEqual(len(features), 2501)
+        self.assertEqual(
+            s7.x30_topk_capacity(len(refs), 0.30),
+            450,
+        )
+        self.assertEqual(
+            int(torch.ceil(torch.tensor(1500, dtype=torch.float32) * 0.30)),
+            451,
+        )
+        np.testing.assert_array_equal(actual, reference)
+        self.assertEqual(float(reference[2500, 0]), 0.0)
 
     @unittest.skipUnless(
         importlib.util.find_spec("torch") is not None,
@@ -1470,6 +1536,27 @@ class S7SyntheticTests(unittest.TestCase):
         self.assertTrue(
             parity.valid_progress_row(
                 base, "parity-row", token_meta, input_hashes, 1e-6
+            )
+        )
+        failed = dict(
+            base,
+            status="failed",
+            absolute_difference=0.125,
+            **{"recomputed_S7_B0_VUS-PR": 0.625},
+        )
+        self.assertTrue(
+            parity.valid_progress_row(
+                failed, "parity-row", token_meta, input_hashes, 1e-6
+            )
+        )
+        self.assertFalse(
+            parity.valid_progress_row(
+                dict(failed, absolute_difference=0.0,
+                     **{"recomputed_S7_B0_VUS-PR": 0.5}),
+                "parity-row",
+                token_meta,
+                input_hashes,
+                1e-6,
             )
         )
         stale = dict(base, input_sha256={"s7_p1": "d" * 64})
