@@ -84,3 +84,31 @@
 由於 §6 的直接 evaluator bypass 與 parity/store 綁定不足，在完成修正與測試前不應簽發 unlock file。沒有修改任何 S7_P1/S7_A4 程式檔案。
 
 FIX_BEFORE_UNLOCK
+
+## 第二輪（`e98e99e` 唯讀複審）
+
+審查日期：2026-12-10。逐項複核 `e98e99e` 修正的 §6.1、§6.2、§7 與敏感度融合；未修改 `S7_P1/` 或 `S7_A4/`，未計算候選指標，未解鎖、commit 或 push。`git diff --check b91ef20 e98e99e` 通過。
+
+### §6.1 原始 evaluator 路徑：已修正
+
+`make_official_evaluator` 已移除；公開建構子 `make_gated_official_metric` 回傳 `GatedMetric`。私有 `_make_official_evaluator` 執行前會消耗同一 `EvaluationLock` 簽發的單次 token，token 綁定 series、arm、scope、score SHA；鎖定時只能為一次寫入的 B0 digest registry 簽發 `B0/b0_parity` token。以公開名稱掃描與直接呼叫 raw callable 的測試覆蓋此邊界。對 `consume_token` 放行的突變，`test_private_raw_evaluator_is_useless_without_a_live_token` 失敗，突變被攔截。
+
+### §6.2 parity/store 綁定：已修正
+
+`check_parity_against_store` 現在核對 cohort ID 集合、當前 parity input fingerprints（頂層及逐列）、每個有效 store ID 的 B0 point-score SHA、official/recomputed/difference 的一致性，以及頂層最大差值；store provenance 另與本次重算的輸入指紋及執行時 manifest raw SHA 綁定。對移除 B0 digest 比對的突變，`test_b0_in_the_store_changed_after_parity_is_detected` 失敗，突變被攔截。88 項合成測試包含過期／缺漏指紋、數值不一致與 store provenance 錯誤案例。
+
+### 敏感度融合：已修正
+
+`PointScoreStore._verify_fusion` 會重算 48 個視覺臂、可用 H 專家及 w30/w50/w70 融合；H1 gate 關閉時要求融合結果等於該視覺臂本身。對只驗證 primary visual arms、跳過 sensitivity visual arms 的突變，`test_semantically_wrong_sensitivity_fusion_with_a_consistent_hash_is_rejected` 失敗，突變被攔截。
+
+### §7 alias record 與當前 DEV manifest：仍未修正
+
+`verify_record()` 雖會重新核對 S4 table、`analyze_dev_core.py`、S4 report、harness 四項 SHA 並重跑名稱檢查，但其簽名沒有當前 manifest 輸入，重跑 `run_checks()` 時也未傳 `manifest_ids`。目前 `--manifest` 仍是 alias record 建立時的可選參數；Phase 1 呼叫 `verify_record()` 時亦未提供當前 DEV manifest。因此，一筆未做 manifest ID 集合核對、但其他項目通過的 record，仍可在 verify 階段被接受。以現有合成 fixture 驗證：`build_record()` 未傳 `manifest_ids` 時 status 為 passed，`verify_record()` 接受該紀錄，且 record 中沒有 `table_ids_equal_dev_core_manifest_ids` 檢查。這留下 S4 table ID 集合未必對應目前 DEV manifest 的 stale-input 缺口。
+
+全套命令 `PYTHONDONTWRITEBYTECODE=1 python3 -B -W error::ResourceWarning -m unittest test_s7_a4_synthetic`：88 tests passed（106.9 s）。三項定向突變（raw token consumption、parity B0 digest binding、只驗 primary visual arms）各由指定測試攔截，皆為 1 failure／0 error。
+
+## 第二輪判定
+
+§6.1、§6.2 與敏感度融合修正通過複審；§7 的當前 manifest ID 集合重驗缺口仍在。修正並補測前，不應簽發 unlock file。本輪未解鎖。
+
+FIX_BEFORE_UNLOCK
