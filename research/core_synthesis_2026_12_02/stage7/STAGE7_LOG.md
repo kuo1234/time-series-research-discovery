@@ -34,3 +34,9 @@
   - Stage 7 名冊：89 筆、78 個 metadata 群，只含 metadata 欄位。
   - 兩個血緣欄位全部是 UNKNOWN。589 條選擇池中仍有 6 筆 LTSTDB 檔名線索與 1 筆 TSB-LTDB 家族記錄，與 EDB 的逐筆交叉表未閉合，所以「選擇池不含 EDB 衍生內容」無法證明。這維持 `TRANSFER_` 前綴，也代表不能使用「從 ECG 轉移」的語氣。
   - 分段匯出器 `f4630573…`、保管區評估器 `d996f540…` 已凍結；33 項合成測試通過。
+
+## 2026-12-10 全池 encode 啟動
+- `S7_P1/` 的程式樹已凍結，SHA-256 `08e35c1d6c1edc08a2e7b2e7e76ab1cf5b8834d9cea9da7bc0a07b703192592a`。執行層腳本一律放在此目錄之外。
+- 先前的重試 retry5～retry8：retry5 因 helper provenance 過舊而作廢；其餘都在計分前就失敗。紀錄都保留。
+- 依 Owner 加快的指示，不再單獨重跑 pilot 的 parity（上一版 pilot 5/5 通過，最大差 5.55e−17）；pilot 的 5 個 ID 會在全池 parity 中一起檢查。
+- 流程：全池 589 條 encode（retry9）→ H 的 CPU 續跑 → 全池 B0 parity，依序自動進行。
