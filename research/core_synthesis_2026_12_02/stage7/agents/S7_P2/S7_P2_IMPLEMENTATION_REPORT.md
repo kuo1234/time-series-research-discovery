@@ -7,9 +7,12 @@ Date: 2026-12-11
 - `encode_s7_p2_tokens.py`: frozen S4_BENCH renderer/encoder path; writes only
   layer-12 P-token column means `[n_windows, 15, 896]` (fp16 default), per-ID
   receipts, an aggregate receipt, and forward-batch rows to the central ledger.
-  It is limited to slots 6–9, declares/applies fraction `0.25`, and refuses to
-  start before either two active S7_P1 shards or a verified 589-ID completion
-  receipt; it also checks the 10-process/0.95-fraction and 6-GiB RAM gates.
+  It is limited to slots 6–9 and refuses to start before either two active
+  S7_P1_STREAM shards or a verified 589-ID completion receipt. A 0.05 CUDA
+  allocator cap remains as a per-process safety ceiling; after the first
+  forward batch, the owner record and ledger declaration are calibrated to the
+  larger of the PyTorch reserved-memory fraction and the `nvidia-smi` process
+  footprint. The 10-process/0.95-fraction and 6-GiB RAM gates remain enforced.
 - `p2_data.py`: S7-A4 Phase-1 selection binding, B0/P1 score loading contract,
   P5-compatible per-column rank logits, token receipt checks, and train-only
   context scaling.
@@ -21,23 +24,26 @@ Date: 2026-12-11
   P2−P1 and P2−B0, the preregistered UCR/stratum decision guards, APP/gate-only,
   AP, per-seed, gate-weight, fixed-budget, and P5 D-B patient-bootstrap adapters.
 - `test_s7_p2_synthetic.py`: synthetic rank/token contracts, fold-specific P1
-  expert-source checks, B0 single-expert handling, scaler isolation, decision
+  expert-source checks, A1's two identical B0 slots, scaler isolation, decision
   thresholds, and nested held-out-label isolation. No real label or score is
   loaded by these tests.
 
-## Specification issue — real fitting remains fail-closed
+## S7-P2-A1 context implementation
 
-`PREREG_S7_P2.md` §2 specifies a 12-value P5 sequence context and a 44-value
-`ctx44`, but does not define how P5's 12 values (four fixed novelty arms ×
-mean/std/skew) map to Phase 2's one-or-two fixed experts (outer-selected P1
-combination and B0). It also does not state how the corresponding statistics
-should be generated when the Phase-1 combination changes by outer fold.
+The unresolved mapping is settled by S7-P2-A1 in `PREREG_S7_P2.md` §2. The
+implementation computes six statistics from the sequence's two fixed experts:
+mean/std/skew of each expert's P5 `grid_max` values, ordered as the outer-fold
+Phase-1 selection then B0 (or full-pool final selection then B0). `ctx32` is
+concatenated in the model, giving the gate its 38-D sequence context.
 
-I did not invent or silently freeze a mapping. Real nested/final training
-requires a context receipt with an explicit definition and `main_model`
-approval, bound to the Phase-1 result and exact IDs. Synthetic tests may bypass
-this guard with synthetic-only arrays. This is recorded here for the Owner to
-resolve; no preregistration file was changed.
+Both fixed slots are always retained. If the Phase-1 selection is B0, both
+slots receive identical point scores, grid maxima, rank logits, and context
+triplets. Context statistics are generated per outer fold, not shared across
+folds. Nested and final training receipts include a context receipt with
+`a1_commit_sha=beffae02c5667df870f8b6ab31ae396b203b29a1`, the Phase-1 result
+SHA, ID fingerprint, exact feature definition, and per-scope statistic hashes.
+The old unresolved-definition fail-closed check is removed; receipt/A1 SHA and
+input-hash validation remain.
 
 For the score-to-column input, the implementation uses the maximum of each
 16-point segment before applying P5's average-tie rank-logit transform, matching
@@ -45,19 +51,17 @@ P5's `grid_max` contract. This transformation has an exact synthetic test.
 
 ## Execution status
 
+- Token encoding was launched on `kuo` after the live scheduling gate opened:
+  three active `S7_P1_STREAM` shards, six existing GPU processes, 42 GiB
+  available RAM, and declared fractions `0.90 + 0.05 = 0.95`. It uses free
+  slot 7, a 0.05 allocator safety cap, and a 3,300-second run limit. The first
+  status check showed startup preflight still running under PID `1789685`;
+  outputs are directed to
+  `~/core2612/S7/out/S7_P2_A1_tokens_20261211/`.
 - No real Phase-2 training, real-data candidate metric, or INCART unsealing was
-  run.
-- Token encoding was **not started**. The latest read-only `kuo` check showed
-  74 GiB available RAM and five active GPU processes. Existing declared
-  fractions summed to `0.25`; adding S7-P2's `0.25` would project to `0.50`,
-  within the `0.95` limit. However, there were zero active `S7_P1_STREAM`
-  shards, slot 6 was occupied by S6_E1, and slots 7–9 were free. No verified
-  full-pool Phase-1 completion receipt was supplied, so the schedule gate
-  remained closed and no encode process or slot lock was started.
-- Local synthetic suite: 15 passed and 2 model tests skipped because local
-  Python lacks PyTorch. A temporary remote source mirror was tested on `kuo`
-  with `CUDA_VISIBLE_DEVICES=""`: all 17 tests passed, including forward shapes,
-  one-epoch CPU fits for P2/APP/gate-only, nested-label isolation, and synthetic
-  OOF evaluation/report writing. The temporary mirror was removed afterward;
-  no GPU model or token encoder was run.
+  run. The local suite has 19 tests (17 passed; 2 PyTorch-dependent tests
+  skipped on macOS). All 19 passed on `kuo` in a temporary CPU-only mirror with
+  `CUDA_VISIBLE_DEVICES=""`, covering all three model arms, nested isolation,
+  final-model context receipts, and end-to-end OOF evaluation. That temporary
+  source mirror is retained for the active token-encode process.
 

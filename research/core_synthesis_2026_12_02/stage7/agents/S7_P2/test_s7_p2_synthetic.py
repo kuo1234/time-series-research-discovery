@@ -164,26 +164,76 @@ class TokenAndRankContracts(unittest.TestCase):
 
     def test_scaler_is_fit_only_from_explicit_training_ids(self):
         context = {
-            "train-a": np.arange(12, dtype=np.float32),
-            "train-b": np.arange(12, dtype=np.float32) + 2,
-            "held-out": np.full(12, 1e6, dtype=np.float32),
+            "train-a": np.arange(6, dtype=np.float32),
+            "train-b": np.arange(6, dtype=np.float32) + 2,
+            "held-out": np.full(6, 1e6, dtype=np.float32),
         }
         scaler = data.SequenceStatsScaler.fit(["train-a", "train-b"], context)
-        np.testing.assert_array_equal(scaler.mean, np.arange(12, dtype=np.float32) + 1)
+        np.testing.assert_array_equal(scaler.mean, np.arange(6, dtype=np.float32) + 1)
         self.assertEqual(set(scaler.fit_ids), {"train-a", "train-b"})
         self.assertEqual(scaler.receipt()["fit_scope"], "outer training partition only")
 
-    def test_real_ctx44_requires_explicit_semantics_approval(self):
+    def test_a1_grid_context_definition_and_receipt_binding(self):
+        starts = np.asarray([0, 60, 120], dtype=np.int64)
+        first_score = np.linspace(-2.0, 3.0, 360, dtype=np.float32)
+        second_score = np.square(np.linspace(-1.0, 1.0, 360)).astype(np.float32)
+        first_grid = data.point_scores_to_grid_max(first_score, starts)
+        second_grid = data.point_scores_to_grid_max(second_score, starts)
+        actual = data.grid_context_stats([first_grid, second_grid])
+        expected = []
+        for grid in (first_grid, second_grid):
+            x = grid.astype(np.float64).reshape(-1)
+            mean = x.mean()
+            std = x.std(ddof=0)
+            skew = np.mean(((x - mean) / std) ** 3) if std > 0 else 0.0
+            expected.extend((mean, std, skew))
+        np.testing.assert_allclose(actual, expected, rtol=0, atol=1e-7)
+        self.assertEqual(actual.shape, (6,))
+
+        scopes = {
+            "fold_1": {"a": actual, "b": actual + 1},
+            "final": {"a": actual, "b": actual + 2},
+        }
+        receipt = data.make_context_stats_receipt(
+            scopes,
+            expected_ids=["a", "b"],
+            phase1_result_sha256="phase1-sha",
+        )
+        self.assertEqual(
+            receipt["a1_commit_sha"], data.CONTEXT_A1_COMMIT_SHA
+        )
+        self.assertEqual(receipt["feature_dim"], 6)
+        data.require_context_stats_receipt(
+            receipt,
+            expected_ids=["a", "b"],
+            context_stats_by_scope=scopes,
+            expected_phase1_result_sha256="phase1-sha",
+        )
+        stale = dict(receipt, a1_commit_sha="0" * 40)
         with self.assertRaises(data.ContextStatsSpecificationError):
             data.require_context_stats_receipt(
-                {"schema": data.CONTEXT_SCHEMA},
-                expected_ids=["a"],
+                stale,
+                expected_ids=["a", "b"],
+                context_stats_by_scope=scopes,
+                expected_phase1_result_sha256="phase1-sha",
             )
-        data.require_context_stats_receipt(
-            {"synthetic_only": True},
-            expected_ids=["synthetic"],
-            allow_synthetic=True,
-        )
+        with self.assertRaises(data.P2InputError):
+            data.require_context_stats_receipt(
+                receipt,
+                expected_ids=["a", "b"],
+                context_stats_by_scope={
+                    **scopes,
+                    "fold_1": {"a": actual + 0.01, "b": actual + 1},
+                },
+                expected_phase1_result_sha256="phase1-sha",
+            )
+        with self.assertRaises(data.P2InputError):
+            data.require_context_stats_receipt(
+                receipt,
+                expected_ids=["a", "b"],
+                context_stats_by_scope=scopes,
+                expected_phase1_result_sha256="different-phase1-sha",
+            )
 
     def test_slot_lock_uses_only_6_to_9_and_releases_only_own_lock(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -194,6 +244,10 @@ class TokenAndRankContracts(unittest.TestCase):
                 encoder,
                 "active_fraction_report",
                 return_value={"allowed": True},
+            ), mock.patch.object(
+                encoder,
+                "active_s7_p1_shards",
+                return_value=[],
             ):
                 lock = encoder.acquire_p2_slot(
                     ledger,
@@ -204,6 +258,21 @@ class TokenAndRankContracts(unittest.TestCase):
                     phase1_complete=True,
                 )
             self.assertTrue((lock / "owner.json").is_file())
+            measured = encoder.update_p2_slot_observed_fraction(
+                ledger,
+                6,
+                run_id="synthetic-run",
+                observed_fraction=0.0125,
+                memory_cap_fraction=0.1,
+            )
+            owner = __import__("json").loads((lock / "owner.json").read_text())
+            self.assertEqual(measured, 0.0125)
+            self.assertEqual(owner["memory_fraction"], 0.0125)
+            self.assertEqual(owner["memory_cap_fraction"], 0.1)
+            self.assertEqual(
+                owner["memory_fraction_source"],
+                "max_cuda_reserved_or_nvidia_smi_process_peak_fraction",
+            )
             self.assertTrue(encoder.release_p2_slot(lock, run_id="synthetic-run"))
             self.assertFalse(lock.exists())
             with self.assertRaises(ValueError):
@@ -225,8 +294,46 @@ class TokenAndRankContracts(unittest.TestCase):
             )
             self.assertTrue((foreign / "owner.json").is_file())
 
+    def test_gpu_memory_read_uses_nvidia_smi_process_bytes(self):
+        with mock.patch.object(
+            encoder.subprocess,
+            "check_output",
+            return_value="123, 42\n456, 128\n",
+        ):
+            self.assertEqual(
+                encoder.gpu_process_memory_bytes(123), 42 * (1 << 20)
+            )
+            self.assertIsNone(encoder.gpu_process_memory_bytes(789))
+
+    def test_gpu_fraction_gate_accepts_exact_decimal_limit(self):
+        with tempfile.TemporaryDirectory() as temp:
+            ledger = Path(temp) / "stage4_ledger.jsonl"
+            pids = [1001, 1002, 1003, 1004, 1005, 1006]
+            fractions = [0.05, 0.25, 0.25, 0.25, 0.05, 0.05]
+            for slot, (pid, fraction) in enumerate(zip(pids, fractions)):
+                lock = Path(temp) / f"gpu_slot{slot}.lock"
+                lock.mkdir()
+                (lock / "owner.json").write_text(__import__("json").dumps({
+                    "host": encoder.socket.gethostname(),
+                    "pid": pid,
+                    "slot": slot,
+                    "memory_fraction": fraction,
+                }))
+            with mock.patch.object(encoder, "gpu_pids", return_value=set(pids)), \
+                 mock.patch.object(encoder, "_pid_running", return_value=True):
+                exact = encoder.active_fraction_report(
+                    ledger, requested_fraction=0.05
+                )
+                over = encoder.active_fraction_report(
+                    ledger, requested_fraction=0.05001
+                )
+        self.assertEqual(exact["existing_fraction_sum"], 0.9)
+        self.assertEqual(exact["projected_fraction_sum"], 0.95)
+        self.assertTrue(exact["allowed"])
+        self.assertFalse(over["allowed"])
+
     def test_encode_schedule_requires_two_p1_shards_or_completion_receipt(self):
-        self.assertEqual(encoder.DEFAULT_MEMORY_FRACTION, 0.25)
+        self.assertEqual(encoder.DEFAULT_MEMORY_CAP_FRACTION, 0.05)
         with mock.patch.object(encoder, "free_available_gib", return_value=75), \
              mock.patch.object(
                  encoder,
@@ -236,12 +343,12 @@ class TokenAndRankContracts(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "schedule is closed"):
                 encoder.check_runtime_resources(
                     central_ledger=Path("/unused/stage4_ledger.jsonl"),
-                    requested_fraction=0.25,
+                    requested_fraction=0.05,
                     starting=True,
                 )
             gate = encoder.check_runtime_resources(
                 central_ledger=Path("/unused/stage4_ledger.jsonl"),
-                requested_fraction=0.25,
+                requested_fraction=0.05,
                 starting=True,
                 s7_p1_shards=[
                     {"pid": 1001, "slot": 0},
@@ -249,6 +356,18 @@ class TokenAndRankContracts(unittest.TestCase):
                 ],
             )
         self.assertTrue(gate["schedule_ready"])
+        with mock.patch.object(encoder, "free_available_gib", return_value=75), \
+             mock.patch.object(
+                 encoder,
+                 "active_fraction_report",
+                 return_value={"allowed": False, "projected_fraction_sum": 1.0},
+             ):
+            with self.assertRaisesRegex(RuntimeError, "stop or pause"):
+                encoder.check_runtime_resources(
+                    central_ledger=Path("/unused/stage4_ledger.jsonl"),
+                    requested_fraction=0.01,
+                    starting=False,
+                )
 
     def test_active_shards_require_live_p1_stream_slot_owners(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -271,7 +390,10 @@ class TokenAndRankContracts(unittest.TestCase):
                         "run_id": f"slot-{slot}",
                     })
                 )
-            shards = encoder.active_s7_p1_shards(ledger)
+            with mock.patch.object(
+                encoder, "gpu_pids", return_value={__import__("os").getpid()}
+            ):
+                shards = encoder.active_s7_p1_shards(ledger)
         self.assertEqual([row["slot"] for row in shards], [0, 1])
 
     def test_phase1_receipt_must_attest_all_589_ids(self):
@@ -307,10 +429,6 @@ class NestedExpertContracts(unittest.TestCase):
         self.records = synthetic_records()
         self.phase1 = make_phase1_result(self.records)
         self.tokens = synthetic_token_inputs(self.records)
-        self.context = {
-            row["id"]: np.arange(12, dtype=np.float32) + index
-            for index, row in enumerate(self.records)
-        }
         self.store = SyntheticPointStore(self.records)
 
     def test_fold_selection_is_the_train_only_p1_choice_for_all_ids(self):
@@ -320,7 +438,6 @@ class NestedExpertContracts(unittest.TestCase):
             phase1_result=self.phase1,
             point_score_store=self.store,
             token_inputs_by_id=self.tokens,
-            context_stats_by_id=self.context,
         )
         self.assertEqual(set(inputs), {row["id"] for row in self.records})
         self.assertTrue(all(item.expert_names == ("P1", "B0") for item in inputs.values()))
@@ -331,18 +448,38 @@ class NestedExpertContracts(unittest.TestCase):
                 for _, selection in self.store.selected_calls
             )
         )
+        for item in inputs.values():
+            self.assertFalse(
+                np.array_equal(item.sequence_stats[:3], item.sequence_stats[3:])
+            )
 
-    def test_b0_selected_fold_uses_one_fixed_expert_not_duplicate_b0(self):
-        inputs, _, _ = data.build_nested_inputs(
+    def test_b0_selected_fold_keeps_two_identical_fixed_expert_slots(self):
+        inputs, p1_scores, b0_scores = data.build_nested_inputs(
             self.records,
             fold=2,
             phase1_result=self.phase1,
             point_score_store=self.store,
             token_inputs_by_id=self.tokens,
-            context_stats_by_id=self.context,
         )
-        self.assertTrue(all(item.expert_names == ("P1",) for item in inputs.values()))
-        self.assertTrue(all(item.expert_logits.shape[-1] == 1 for item in inputs.values()))
+        self.assertTrue(all(item.expert_names == ("P1", "B0") for item in inputs.values()))
+        self.assertTrue(all(item.expert_logits.shape[-1] == 2 for item in inputs.values()))
+        for sid, item in inputs.items():
+            np.testing.assert_array_equal(p1_scores[sid], b0_scores[sid])
+            np.testing.assert_array_equal(item.expert_logits[..., 0], item.expert_logits[..., 1])
+            np.testing.assert_array_equal(item.sequence_stats[:3], item.sequence_stats[3:])
+
+        b0_final = copy.deepcopy(self.phase1)
+        b0_final["final"]["selected"] = {"R": None, "T": None, "H": None}
+        final_inputs, _, _ = data.build_final_inputs(
+            self.records,
+            phase1_result=b0_final,
+            point_score_store=self.store,
+            token_inputs_by_id=self.tokens,
+        )
+        for item in final_inputs.values():
+            self.assertEqual(item.expert_names, ("P1", "B0"))
+            np.testing.assert_array_equal(item.expert_logits[..., 0], item.expert_logits[..., 1])
+            np.testing.assert_array_equal(item.sequence_stats[:3], item.sequence_stats[3:])
 
     def test_phase1_wrong_oof_fold_is_rejected(self):
         broken = copy.deepcopy(self.phase1)
@@ -461,14 +598,17 @@ class EvaluationContracts(unittest.TestCase):
 class ModelAndNestedIsolationContracts(unittest.TestCase):
     @unittest.skipIf(torch is None, "PyTorch is unavailable in this environment")
     def test_all_model_modes_have_registered_shapes(self):
+        self.assertEqual(model.CONTEXT_STATS_DIM, 6)
+        self.assertEqual(model.SEQUENCE_CONTEXT_DIM, 38)
         for mode_name, n_fixed, expected_gate in (
             ("P2", 2, 3),
-            ("gate-only", 1, 1),
+            ("gate-only", 2, 2),
         ):
             network = model.make_model(mode_name, n_fixed).eval()
+            self.assertEqual(network.gate[0].in_features, 128 + 38)
             token = torch.randn(2, 15, 896)
             expert = torch.randn(2, 15, n_fixed)
-            stats = torch.randn(2, 12)
+            stats = torch.randn(2, 6)
             hidden = torch.randn(2, 128)
             logits, gate, _ = network(
                 token, expert, stats, hidden, return_gate=True
@@ -495,19 +635,19 @@ class ModelAndNestedIsolationContracts(unittest.TestCase):
         for sid, offset in (("train", 0.0), ("heldout", 0.25)):
             input_by_id[sid] = data.P2SeriesInput(
                 tokens=np.full((1, 15, 896), offset, dtype=np.float16),
-                expert_logits=np.zeros((1, 15, 1), dtype=np.float32),
+                expert_logits=np.zeros((1, 15, 2), dtype=np.float32),
                 starts=np.asarray([0], dtype=np.int64),
                 length=240,
-                sequence_stats=np.zeros(12, dtype=np.float32),
+                sequence_stats=np.zeros(6, dtype=np.float32),
                 token_sha256=f"synthetic-{sid}",
-                expert_names=("P1",),
+                expert_names=("P1", "B0"),
             )
         with mock.patch.object(
             torch.cuda,
             "is_available",
             return_value=False,
         ):
-            for mode, gate_dim in (("P2", 2), ("APP", None), ("gate-only", 1)):
+            for mode, gate_dim in (("P2", 3), ("APP", None), ("gate-only", 2)):
                 probabilities, gates, receipt = model.train_predict_seed(
                     mode=mode,
                     seed=20261208,
@@ -516,8 +656,8 @@ class ModelAndNestedIsolationContracts(unittest.TestCase):
                     train_labels={"train": train_label},
                     inputs_by_id=input_by_id,
                     transformed_context_by_id={
-                        "train": np.zeros(12, dtype=np.float32),
-                        "heldout": np.zeros(12, dtype=np.float32),
+                        "train": np.zeros(6, dtype=np.float32),
+                        "heldout": np.zeros(6, dtype=np.float32),
                     },
                     recipe=recipe,
                     device="cpu",
@@ -543,10 +683,6 @@ class ModelAndNestedIsolationContracts(unittest.TestCase):
         records = synthetic_records()
         phase1 = make_phase1_result(records)
         token_inputs = synthetic_token_inputs(records)
-        context = {
-            row["id"]: np.arange(12, dtype=np.float32) + i
-            for i, row in enumerate(records)
-        }
         folds = s7.make_outer_folds(records)
         fold1_test = set(folds[1])
         original_labels = {
@@ -608,8 +744,6 @@ class ModelAndNestedIsolationContracts(unittest.TestCase):
                 phase1_result=phase1,
                 point_score_store=SyntheticPointStore(records),
                 token_inputs_by_id=token_inputs,
-                context_stats_by_id=context,
-                context_receipt={"synthetic_only": True},
                 labels_by_id=original_labels,
                 seeds=(17,),
                 modes=("P2", "APP", "gate-only"),
@@ -623,8 +757,6 @@ class ModelAndNestedIsolationContracts(unittest.TestCase):
                 phase1_result=phase1,
                 point_score_store=SyntheticPointStore(records),
                 token_inputs_by_id=token_inputs,
-                context_stats_by_id=context,
-                context_receipt={"synthetic_only": True},
                 labels_by_id=changed_labels,
                 seeds=(17,),
                 modes=("P2", "APP", "gate-only"),
@@ -656,12 +788,38 @@ class ModelAndNestedIsolationContracts(unittest.TestCase):
             )
             self.assertEqual(evaluated["cohort_n"], len(records))
             self.assertTrue(Path(evaluation_files["json"]).is_file())
+            self.assertEqual(
+                first["receipt"]["context_receipt"]["a1_commit_sha"],
+                data.CONTEXT_A1_COMMIT_SHA,
+            )
+            final_receipt = pipeline.train_final_models(
+                records=records,
+                phase1_result=phase1,
+                point_score_store=SyntheticPointStore(records),
+                token_inputs_by_id=token_inputs,
+                labels_by_id=original_labels,
+                phase1_result_sha256="synthetic-phase1-sha",
+                seeds=(17,),
+                modes=("P2",),
+                device="cpu",
+                output_dir=Path(temp) / "final",
+                train_one=fake_train,
+                allow_synthetic_context=True,
+            )
+            self.assertEqual(
+                final_receipt["context_receipt"]["a1_commit_sha"],
+                data.CONTEXT_A1_COMMIT_SHA,
+            )
+            self.assertEqual(
+                final_receipt["context_receipt"]["phase1_result_sha256"],
+                "synthetic-phase1-sha",
+            )
         for sid in fold1_test:
             np.testing.assert_array_equal(
                 first["scores_by_mode"]["P2"][sid],
                 second["scores_by_mode"]["P2"][sid],
             )
-        self.assertEqual(len(observed_training_rows), 30)
+        self.assertEqual(len(observed_training_rows), 31)
 
 
 if __name__ == "__main__":

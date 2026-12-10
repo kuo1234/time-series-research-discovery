@@ -33,9 +33,9 @@ S5_P5_MODELS = (
 N_COLS = 15
 COL_POINTS = 16
 D_TOKEN = 896
-CONTEXT_STATS_DIM = 12
+CONTEXT_STATS_DIM = 6
 HIDDEN_CONTEXT_DIM = 32
-CTX44_DIM = CONTEXT_STATS_DIM + HIDDEN_CONTEXT_DIM
+SEQUENCE_CONTEXT_DIM = CONTEXT_STATS_DIM + HIDDEN_CONTEXT_DIM
 SEEDS = (20261208, 20261209, 20261210)
 
 
@@ -62,19 +62,19 @@ class P2EGRModel(nn.Module):
 
     S7-P2 has no registered source for P5's legacy ``novelty8`` input and does
     not fabricate one.  The gate therefore sees the learned 128-D token
-    features and the registered 44-D sequence context (12 fixed-score
+    features and the registered 38-D sequence context (6 fixed-score
     statistics + projected 32-D sequence feature mean).
     """
 
     def __init__(self, n_fixed_experts: int):
         super().__init__()
-        if n_fixed_experts not in (1, 2):
-            raise ValueError("P2 EGR requires one or two distinct fixed experts")
+        if n_fixed_experts != 2:
+            raise ValueError("S7-P2-A1 requires exactly two fixed expert slots")
         self.n_fixed_experts = int(n_fixed_experts)
         self.app = P5_MODELS.APPPointModel()
         self.context_proj = nn.Linear(128, HIDDEN_CONTEXT_DIM)
         self.gate = nn.Sequential(
-            nn.Linear(128 + CTX44_DIM, 64),
+            nn.Linear(128 + SEQUENCE_CONTEXT_DIM, 64),
             nn.GELU(),
             nn.Linear(64, self.n_fixed_experts + 1),
         )
@@ -98,7 +98,7 @@ class P2EGRModel(nn.Module):
         ):
             raise ValueError("fixed expert logits do not align to the P2 model")
         if sequence_stats.shape != (len(token), CONTEXT_STATS_DIM):
-            raise ValueError("sequence_stats must have shape [B,12]")
+            raise ValueError("sequence_stats must have shape [B,6]")
         if sequence_hidden_mean.shape != (len(token), 128):
             raise ValueError("sequence_hidden_mean must have shape [B,128]")
 
@@ -108,10 +108,10 @@ class P2EGRModel(nn.Module):
             len(token), N_COLS, COL_POINTS
         ).mean(dim=-1)
         ctx32 = self.context_proj(sequence_hidden_mean)
-        ctx44 = torch.cat((sequence_stats, ctx32), dim=-1)
-        ctx44 = ctx44[:, None, :].expand(-1, N_COLS, -1)
+        context38 = torch.cat((sequence_stats, ctx32), dim=-1)
+        context38 = context38[:, None, :].expand(-1, N_COLS, -1)
         gate_weights = torch.softmax(
-            self.gate(torch.cat((hidden, ctx44), dim=-1)), dim=-1
+            self.gate(torch.cat((hidden, context38), dim=-1)), dim=-1
         )
         all_experts = torch.cat(
             (fixed_expert_logits, app_column_logits.unsqueeze(-1)), dim=-1
@@ -127,14 +127,14 @@ class GateOnlyModel(nn.Module):
 
     def __init__(self, n_fixed_experts: int):
         super().__init__()
-        if n_fixed_experts not in (1, 2):
-            raise ValueError("gate-only requires one or two fixed experts")
+        if n_fixed_experts != 2:
+            raise ValueError("S7-P2-A1 requires exactly two fixed expert slots")
         self.n_fixed_experts = int(n_fixed_experts)
         self.norm = nn.LayerNorm(D_TOKEN)
         self.proj = nn.Linear(D_TOKEN, 128)
         self.context_proj = nn.Linear(128, HIDDEN_CONTEXT_DIM)
         self.gate = nn.Sequential(
-            nn.Linear(128 + CTX44_DIM, 64),
+            nn.Linear(128 + SEQUENCE_CONTEXT_DIM, 64),
             nn.GELU(),
             nn.Linear(64, self.n_fixed_experts),
         )
@@ -153,10 +153,10 @@ class GateOnlyModel(nn.Module):
     ):
         hidden = self.encode_features(token)
         ctx32 = self.context_proj(sequence_hidden_mean)
-        ctx44 = torch.cat((sequence_stats, ctx32), dim=-1)
-        ctx44 = ctx44[:, None, :].expand(-1, N_COLS, -1)
+        context38 = torch.cat((sequence_stats, ctx32), dim=-1)
+        context38 = context38[:, None, :].expand(-1, N_COLS, -1)
         gate_weights = torch.softmax(
-            self.gate(torch.cat((hidden, ctx44), dim=-1)), dim=-1
+            self.gate(torch.cat((hidden, context38), dim=-1)), dim=-1
         )
         if fixed_expert_logits.shape != (
             len(token), N_COLS, self.n_fixed_experts
@@ -699,7 +699,7 @@ def mean_seed_probabilities(
 
 __all__ = [
     "APPOnlyModel",
-    "CTX44_DIM",
+    "SEQUENCE_CONTEXT_DIM",
     "DEFAULT_RECIPE",
     "GateOnlyModel",
     "P2EGRModel",

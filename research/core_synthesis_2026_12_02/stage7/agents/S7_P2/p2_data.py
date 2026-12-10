@@ -23,14 +23,22 @@ import s7_a4_eval as a4  # noqa: E402
 
 
 TOKEN_SCHEMA = "s7-p2-column-token-v1"
-CONTEXT_SCHEMA = "s7-p2-ctx44-input-v1"
+CONTEXT_SCHEMA = "s7-p2-grid-context-receipt-v1"
+CONTEXT_A1_COMMIT_SHA = "beffae02c5667df870f8b6ab31ae396b203b29a1"
+CONTEXT_DEFINITION = (
+    "P5 grid_context_stats: for each fixed expert [outer-fold Phase-1 "
+    "combination, B0], compute per-window/per-column grid_max as the maximum "
+    "of each 16-point segment; flatten the sequence grid and append population "
+    "mean, population std (ddof=0), and standardized third moment (zero when "
+    "std=0). Concatenate the two expert triplets in that order."
+)
 TOKEN_DTYPE = np.dtype(np.float16)
 WINDOW = 240
 STRIDE = 60
 N_COLS = 15
 COL_POINTS = 16
 D_TOKEN = 896
-CONTEXT_DIM = 12
+CONTEXT_DIM = 6
 
 
 class P2InputError(RuntimeError):
@@ -38,7 +46,7 @@ class P2InputError(RuntimeError):
 
 
 class ContextStatsSpecificationError(P2InputError):
-    """The preregistration does not define the required 12-D context inputs."""
+    """The serialized context receipt does not attest the frozen S7-P2-A1."""
 
 
 def sha256_bytes(value: bytes) -> str:
@@ -74,7 +82,7 @@ class P2SeriesInput:
 
 @dataclass(frozen=True)
 class SequenceStatsScaler:
-    """Standardize 12-D sequence context using only the current train IDs."""
+    """Standardize six fixed-expert context values using only train IDs."""
 
     mean: np.ndarray
     scale: np.ndarray
@@ -120,88 +128,135 @@ def validate_context_stats(values: np.ndarray) -> np.ndarray:
     stats = np.asarray(values, dtype=np.float32)
     if stats.shape != (CONTEXT_DIM,) or not np.isfinite(stats).all():
         raise P2InputError(
-            f"ctx44 context stats must be 12 finite values, got {stats.shape}"
+            f"S7-P2-A1 context stats must be 6 finite values, got {stats.shape}"
         )
     return stats
+
+
+def point_scores_to_grid_max(
+    point_scores: np.ndarray,
+    starts: np.ndarray,
+) -> np.ndarray:
+    """Return P5 grid_max values [n_windows,15] from a point-score sequence."""
+    score = np.asarray(point_scores, dtype=np.float64).reshape(-1)
+    starts = np.asarray(starts, dtype=np.int64)
+    if not np.isfinite(score).all() or not len(starts):
+        raise P2InputError("expert point score/start array is empty or non-finite")
+    columns = np.empty((len(starts), N_COLS), dtype=np.float64)
+    for index, start in enumerate(starts):
+        stop = int(start) + WINDOW
+        if start < 0 or stop > len(score):
+            raise P2InputError("expert score does not cover a complete model window")
+        columns[index] = score[int(start):stop].reshape(
+            N_COLS, COL_POINTS
+        ).max(axis=1)
+    return columns
+
+
+def grid_context_stats(grid_max_by_expert: Sequence[np.ndarray]) -> np.ndarray:
+    """Mirror P5 ``grid_context_stats`` for the two fixed Phase-2 experts."""
+    if len(grid_max_by_expert) != 2:
+        raise P2InputError("S7-P2-A1 context requires exactly two fixed expert slots")
+    output = []
+    for values in grid_max_by_expert:
+        x = np.asarray(values, dtype=np.float64)
+        if x.ndim != 2 or x.shape[1] != N_COLS or not x.size:
+            raise P2InputError(
+                f"grid_max must have shape [n_windows,15], got {x.shape}"
+            )
+        if not np.isfinite(x).all():
+            raise P2InputError("grid_max contains non-finite values")
+        x = x.reshape(-1)
+        mean = float(x.mean())
+        std = float(x.std(ddof=0))
+        skew = float(np.mean(((x - mean) / std) ** 3)) if std > 0 else 0.0
+        output.extend((mean, std, skew))
+    result = np.asarray(output, dtype=np.float32)
+    return validate_context_stats(result)
+
+
+def _context_scope_sha256(
+    values_by_id: Mapping[str, np.ndarray],
+    expected_ids: Sequence[str],
+) -> str:
+    ids = sorted(map(str, expected_ids))
+    if set(map(str, values_by_id)) != set(ids):
+        raise P2InputError("context receipt scope IDs differ from the cohort")
+    payload = {
+        sid: validate_context_stats(values_by_id[sid]).tolist()
+        for sid in ids
+    }
+    return sha256_bytes(json.dumps(
+        payload, sort_keys=True, separators=(",", ":"), allow_nan=False
+    ).encode("utf-8"))
+
+
+def make_context_stats_receipt(
+    context_stats_by_scope: Mapping[str, Mapping[str, np.ndarray]],
+    *,
+    expected_ids: Sequence[str],
+    phase1_result_sha256: str | None,
+) -> dict:
+    """Create the data-bound receipt for the frozen S7-P2-A1 feature definition."""
+    ids = sorted(map(str, expected_ids))
+    if not context_stats_by_scope:
+        raise P2InputError("context receipt requires at least one named scope")
+    scope_hashes = {
+        str(scope): _context_scope_sha256(values, ids)
+        for scope, values in sorted(context_stats_by_scope.items())
+    }
+    identity = {
+        "a1_commit_sha": CONTEXT_A1_COMMIT_SHA,
+        "phase1_result_sha256": phase1_result_sha256,
+        "ids_sha256": id_list_sha256(ids),
+        "context_stats_sha256_by_scope": scope_hashes,
+    }
+    return {
+        "schema": CONTEXT_SCHEMA,
+        **identity,
+        "definition": CONTEXT_DEFINITION,
+        "feature_dim": CONTEXT_DIM,
+        "n_fixed_experts": 2,
+        "fixed_expert_slots": ["outer_phase1_selection", "B0"],
+        "input_sha256": sha256_bytes(json.dumps(
+            identity, sort_keys=True, separators=(",", ":"), allow_nan=False
+        ).encode("utf-8")),
+    }
 
 
 def require_context_stats_receipt(
     receipt: Mapping,
     *,
     expected_ids: Sequence[str],
-    expected_input_sha256: str | None = None,
-    expected_phase1_result_sha256: str | None = None,
-    allow_synthetic: bool = False,
+    context_stats_by_scope: Mapping[str, Mapping[str, np.ndarray]],
+    expected_phase1_result_sha256: str | None,
 ) -> None:
-    """Fail closed until the preregistered meaning of the 12 context values is fixed.
-
-    PREREG_S7_P2 names P5's 12-D/44-D context but does not say how P5's four
-    per-arm (mean/std/skew) triplets map to the Phase-2 two-expert inputs.  A
-    real run therefore needs a main-model-approved, data-bound receipt.  Tests
-    may explicitly bypass this requirement with synthetic-only artifacts.
-    """
-    if allow_synthetic and receipt.get("synthetic_only") is True:
-        return
+    """Verify A1 commit attestation and hashes for every fold/final context."""
+    expected = make_context_stats_receipt(
+        context_stats_by_scope,
+        expected_ids=expected_ids,
+        phase1_result_sha256=expected_phase1_result_sha256,
+    )
     if receipt.get("schema") != CONTEXT_SCHEMA:
         raise ContextStatsSpecificationError(
-            "12-D ctx44 semantics are unresolved; expected an approved "
-            f"{CONTEXT_SCHEMA} receipt"
+            f"expected S7-P2-A1 context receipt schema {CONTEXT_SCHEMA}"
         )
-    if receipt.get("semantics_approved_by") != "main_model":
+    if receipt.get("a1_commit_sha") != CONTEXT_A1_COMMIT_SHA:
         raise ContextStatsSpecificationError(
-            "ctx44 semantics require explicit main-model approval"
+            "context receipt does not attest the S7-P2-A1 commit"
         )
-    ids = tuple(sorted(map(str, expected_ids)))
-    if receipt.get("ids_sha256") != id_list_sha256(ids):
-        raise P2InputError("context receipt ID fingerprint differs from the cohort")
-    if expected_input_sha256 is not None and (
-        receipt.get("input_sha256") != expected_input_sha256
+    for key in (
+        "phase1_result_sha256",
+        "ids_sha256",
+        "context_stats_sha256_by_scope",
+        "definition",
+        "feature_dim",
+        "n_fixed_experts",
+        "fixed_expert_slots",
+        "input_sha256",
     ):
-        raise P2InputError("context receipt input fingerprint is stale")
-    if expected_phase1_result_sha256 is not None and (
-        receipt.get("phase1_result_sha256") != expected_phase1_result_sha256
-    ):
-        raise P2InputError("ctx44 input is not bound to the frozen Phase-1 result")
-    if not isinstance(receipt.get("definition"), str) or not receipt["definition"].strip():
-        raise P2InputError("approved context receipt lacks a feature definition")
-
-
-def load_context_bundle(
-    context_dir: Path,
-    expected_ids: Sequence[str],
-    *,
-    expected_phase1_result_sha256: str | None = None,
-    allow_synthetic: bool = False,
-) -> tuple[dict[str, np.ndarray], dict]:
-    """Load per-ID 12-D arrays and their approved frozen receipt."""
-    context_dir = Path(context_dir)
-    receipt_path = context_dir / "context_receipt.json"
-    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
-    ids = sorted(map(str, expected_ids))
-    hashes = receipt.get("artifact_sha256_by_id")
-    if not isinstance(hashes, dict) or set(map(str, hashes)) != set(ids):
-        raise P2InputError("ctx44 receipt lacks a complete per-ID artifact hash map")
-    input_fingerprint = sha256_bytes(json.dumps(
-        {sid: hashes[sid] for sid in ids},
-        sort_keys=True,
-        separators=(",", ":"),
-    ).encode("utf-8"))
-    require_context_stats_receipt(
-        receipt,
-        expected_ids=ids,
-        expected_input_sha256=input_fingerprint,
-        expected_phase1_result_sha256=expected_phase1_result_sha256,
-        allow_synthetic=allow_synthetic,
-    )
-    values = {}
-    for sid in ids:
-        path = context_dir / f"{id_file_stem(sid)}.npy"
-        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != hashes[sid]:
-            raise P2InputError(f"{sid}: ctx44 artifact missing or SHA-256 mismatch")
-        values[sid] = validate_context_stats(
-            np.load(path, allow_pickle=False)
-        )
-    return values, receipt
+        if receipt.get(key) != expected[key]:
+            raise P2InputError(f"context receipt {key} differs from frozen inputs")
 
 
 def point_scores_to_column_rank_logits(
@@ -216,16 +271,7 @@ def point_scores_to_column_rank_logits(
     """
     from scipy.stats import rankdata
 
-    score = np.asarray(point_scores, dtype=np.float64).reshape(-1)
-    starts = np.asarray(starts, dtype=np.int64)
-    if not np.isfinite(score).all() or not len(starts):
-        raise P2InputError("expert point score/start array is empty or non-finite")
-    columns = np.empty((len(starts), N_COLS), dtype=np.float64)
-    for index, start in enumerate(starts):
-        stop = int(start) + WINDOW
-        if start < 0 or stop > len(score):
-            raise P2InputError("expert score does not cover a complete model window")
-        columns[index] = score[int(start):stop].reshape(N_COLS, COL_POINTS).max(axis=1)
+    columns = point_scores_to_grid_max(point_scores, starts)
     ranks = np.stack(
         [
             rankdata(columns[:, col], method="average") - 1.0
@@ -328,7 +374,6 @@ def build_nested_inputs(
     phase1_result: Mapping,
     point_score_store,
     token_inputs_by_id: Mapping[str, Mapping],
-    context_stats_by_id: Mapping[str, np.ndarray],
 ) -> tuple[dict[str, P2SeriesInput], dict[str, np.ndarray], dict[str, np.ndarray]]:
     """Build fold-k inputs using its train-only Phase-1 choice for every ID."""
     oof_rows = validate_phase1_oof(phase1_result, records)
@@ -350,17 +395,18 @@ def build_nested_inputs(
         expected_starts = np.arange(0, max(0, length - WINDOW + 1), STRIDE)
         if not np.array_equal(starts, expected_starts):
             raise P2InputError(f"{sid}: token view starts differ from S7 geometry")
-        phase1_score = np.asarray(
-            point_score_store.combination_score(sid, selection), dtype=np.float32
-        )
         b0_score = np.asarray(point_score_store.b0(sid), dtype=np.float32)
+        if selection == {"R": None, "T": None, "H": None}:
+            # A1 keeps both fixed-expert slots and makes the values identical.
+            phase1_score = b0_score.copy()
+        else:
+            phase1_score = np.asarray(
+                point_score_store.combination_score(sid, selection),
+                dtype=np.float32,
+            )
         if phase1_score.shape != (length,) or b0_score.shape != (length,):
             raise P2InputError(f"{sid}: selected Phase-1/B0 point score length mismatch")
-        experts = [("P1", phase1_score)]
-        # The preregistration calls for one expert, not a duplicate, when the
-        # Phase-1 outer selection itself is B0.
-        if selection != {"R": None, "T": None, "H": None}:
-            experts.append(("B0", b0_score))
+        experts = [("P1", phase1_score), ("B0", b0_score)]
         expert_names = tuple(name for name, _ in experts)
         if fixed_count is None:
             fixed_count = len(experts)
@@ -372,7 +418,10 @@ def build_nested_inputs(
             [point_scores_to_column_rank_logits(values, starts) for _, values in experts],
             axis=-1,
         )
-        stats = validate_context_stats(context_stats_by_id[sid])
+        stats = grid_context_stats([
+            point_scores_to_grid_max(values, starts)
+            for _, values in experts
+        ])
         inputs[sid] = P2SeriesInput(
             tokens=np.asarray(tokens, dtype=np.float16 if tokens.dtype == np.float16 else np.float32),
             expert_logits=logits,
@@ -393,7 +442,6 @@ def build_final_inputs(
     phase1_result: Mapping,
     point_score_store,
     token_inputs_by_id: Mapping[str, Mapping],
-    context_stats_by_id: Mapping[str, np.ndarray],
 ) -> tuple[dict[str, P2SeriesInput], dict[str, np.ndarray], dict[str, np.ndarray]]:
     """Build full-pool training inputs from the frozen Phase-1 final choice."""
     if phase1_result.get("schema") != "s7-a4-phase1-result-v1":
@@ -410,23 +458,29 @@ def build_final_inputs(
         starts = np.asarray(token_item["starts"], dtype=np.int64)
         length = int(token_item["length"])
         selection = {key: selected.get(key) for key in ("R", "T", "H")}
-        phase1_score = np.asarray(
-            point_score_store.combination_score(sid, selection), dtype=np.float32
-        )
         b0_score = np.asarray(point_score_store.b0(sid), dtype=np.float32)
-        experts = [("P1", phase1_score)]
-        if selection != {"R": None, "T": None, "H": None}:
-            experts.append(("B0", b0_score))
+        if selection == {"R": None, "T": None, "H": None}:
+            phase1_score = b0_score.copy()
+        else:
+            phase1_score = np.asarray(
+                point_score_store.combination_score(sid, selection),
+                dtype=np.float32,
+            )
+        experts = [("P1", phase1_score), ("B0", b0_score)]
         logits = np.stack(
             [point_scores_to_column_rank_logits(values, starts) for _, values in experts],
             axis=-1,
         )
+        stats = grid_context_stats([
+            point_scores_to_grid_max(values, starts)
+            for _, values in experts
+        ])
         inputs[sid] = P2SeriesInput(
             tokens=np.asarray(token_item["tokens"]),
             expert_logits=logits,
             starts=starts,
             length=length,
-            sequence_stats=validate_context_stats(context_stats_by_id[sid]),
+            sequence_stats=stats,
             token_sha256=str(token_item["token_sha256"]),
             expert_names=tuple(name for name, _ in experts),
         )
@@ -467,6 +521,8 @@ def load_column_token(token_dir: Path, series_id: str) -> dict:
 
 __all__ = [
     "CONTEXT_DIM",
+    "CONTEXT_A1_COMMIT_SHA",
+    "CONTEXT_DEFINITION",
     "CONTEXT_SCHEMA",
     "ContextStatsSpecificationError",
     "P2InputError",
@@ -476,9 +532,11 @@ __all__ = [
     "array_sha256",
     "build_final_inputs",
     "build_nested_inputs",
+    "grid_context_stats",
     "id_file_stem",
     "id_list_sha256",
-    "load_context_bundle",
+    "make_context_stats_receipt",
+    "point_scores_to_grid_max",
     "load_column_token",
     "point_scores_to_column_rank_logits",
     "phase1_outer_selection",

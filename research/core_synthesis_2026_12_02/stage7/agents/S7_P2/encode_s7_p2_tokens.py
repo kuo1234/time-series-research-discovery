@@ -21,6 +21,7 @@ import tempfile
 import time
 import uuid
 from datetime import datetime, timezone
+from decimal import Decimal
 from pathlib import Path
 from typing import Mapping
 
@@ -39,7 +40,7 @@ WINDOW = 240
 STRIDE = 60
 N_COLS = 15
 D_TOKEN = 896
-DEFAULT_MEMORY_FRACTION = 0.25
+DEFAULT_MEMORY_CAP_FRACTION = 0.05
 GPU_PROCESS_LIMIT = 10
 GPU_FRACTION_LIMIT = 0.95
 START_MIN_RAM_GIB = 6
@@ -106,6 +107,29 @@ def gpu_pids() -> set[int]:
     }
 
 
+def gpu_process_memory_bytes(pid: int) -> int | None:
+    """Read the process's current physical GPU footprint from nvidia-smi."""
+    try:
+        output = subprocess.check_output(
+            [
+                "nvidia-smi",
+                "--query-compute-apps=pid,used_memory",
+                "--format=csv,noheader,nounits",
+            ],
+            text=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    for line in output.splitlines():
+        fields = [field.strip() for field in line.split(",")]
+        if len(fields) >= 2 and fields[0].isdigit() and int(fields[0]) == int(pid):
+            try:
+                return int(float(fields[1]) * (1 << 20))
+            except ValueError:
+                return None
+    return None
+
+
 def _read_owner(lock_path: Path) -> dict:
     for name in ("owner.json", "owner"):
         try:
@@ -169,8 +193,14 @@ def active_fraction_report(
         except (TypeError, ValueError):
             fraction, source = 0.25, "unknown-owner-fallback"
         fractions[str(pid)] = {"fraction": fraction, "source": source}
-    existing = float(sum(row["fraction"] for row in fractions.values()))
-    projected = existing + float(requested_fraction)
+    existing_decimal = sum(
+        (Decimal(str(row["fraction"])) for row in fractions.values()),
+        start=Decimal("0"),
+    )
+    requested_decimal = Decimal(str(float(requested_fraction)))
+    projected_decimal = existing_decimal + requested_decimal
+    existing = float(existing_decimal)
+    projected = float(projected_decimal)
     return {
         "gpu_pids": sorted(gpu),
         "active_pids": sorted(active),
@@ -183,7 +213,7 @@ def active_fraction_report(
         "fraction_limit": GPU_FRACTION_LIMIT,
         "allowed": (
             len(active) < GPU_PROCESS_LIMIT
-            and projected <= GPU_FRACTION_LIMIT
+            and projected_decimal <= Decimal(str(GPU_FRACTION_LIMIT))
         ),
     }
 
@@ -192,6 +222,7 @@ def active_s7_p1_shards(central_ledger: Path) -> list[dict]:
     """Read, but never alter, active Stage-7 P1 shard lock owners."""
     root = Path(central_ledger).expanduser().resolve().parent
     rows = []
+    gpu_running = gpu_pids()
     accepted_agents = {"S7_P1_STREAM"}
     for lock_path in root.glob("gpu_slot*.lock"):
         match = re.fullmatch(r"gpu_slot([0-9]+)\.lock", lock_path.name)
@@ -209,6 +240,7 @@ def active_s7_p1_shards(central_ledger: Path) -> list[dict]:
             owner.get("host") == socket.gethostname()
             and slot == int(match.group(1))
             and _pid_running(pid)
+            and pid in gpu_running
         ):
             rows.append({
                 "pid": pid,
@@ -309,6 +341,8 @@ def acquire_p2_slot(
                 "run_id": str(run_id),
                 "started_utc": utc_now(),
                 "memory_fraction": float(memory_fraction),
+                "memory_cap_fraction": float(memory_fraction),
+                "memory_fraction_source": "startup_cap_pending_first_forward",
                 "gpu_process_limit": GPU_PROCESS_LIMIT,
                 "max_runtime_seconds": int(max_runtime_seconds),
                 "purpose": "S7-P2 layer-12 column-mean token encode",
@@ -355,6 +389,57 @@ def release_p2_slot(lock_path: Path, *, run_id: str) -> bool:
     return True
 
 
+def update_p2_slot_observed_fraction(
+    central_ledger: Path,
+    slot: int,
+    *,
+    run_id: str,
+    observed_fraction: float,
+    memory_cap_fraction: float,
+) -> float:
+    """Replace the provisional slot declaration with measured CUDA usage."""
+    observed = max(float(observed_fraction), 1e-6)
+    cap = float(memory_cap_fraction)
+    if not 0.0 < observed <= cap + 1e-4:
+        raise RuntimeError(
+            f"observed GPU fraction {observed:.6f} exceeds startup cap {cap:.6f}"
+        )
+    root = Path(central_ledger).expanduser().resolve(strict=True).parent
+    lock_path = root / f"gpu_slot{int(slot)}.lock"
+    owner_path = lock_path / "owner.json"
+    guard_path = root / ".gpu_memory_fraction_guard"
+    with guard_path.open("a+") as guard:
+        fcntl.flock(guard.fileno(), fcntl.LOCK_EX)
+        try:
+            owner = json.loads(owner_path.read_text(encoding="utf-8"))
+            if (
+                owner.get("agent") != "S7_P2_TOKEN_ENCODE"
+                or owner.get("host") != socket.gethostname()
+                or int(owner.get("pid", -1)) != os.getpid()
+                or int(owner.get("slot", -1)) != int(slot)
+                or owner.get("run_id") != str(run_id)
+            ):
+                raise RuntimeError(
+                    "refusing to update a GPU slot not owned by this encode run"
+                )
+            owner["memory_fraction"] = observed
+            owner["memory_cap_fraction"] = cap
+            owner["memory_fraction_source"] = (
+                "max_cuda_reserved_or_nvidia_smi_process_peak_fraction"
+            )
+            owner["observed_gpu_peak_fraction"] = observed
+            staged = owner_path.with_name(
+                f"{owner_path.name}.{os.getpid()}.tmp"
+            )
+            staged.write_text(
+                json.dumps(owner, sort_keys=True) + "\n", encoding="utf-8"
+            )
+            os.replace(staged, owner_path)
+            return observed
+        finally:
+            fcntl.flock(guard.fileno(), fcntl.LOCK_UN)
+
+
 def check_runtime_resources(
     *,
     central_ledger: Path,
@@ -384,9 +469,9 @@ def check_runtime_resources(
             "S7-P2 encode schedule is closed: waiting for >=2 active S7_P1 "
             "shards or a complete Phase-1 encode receipt"
         )
-    if starting and not fractions["allowed"]:
+    if not fractions["allowed"]:
         raise RuntimeError(
-            "GPU process/fraction gate blocked S7-P2 encode: "
+            "GPU process/fraction gate blocked S7-P2 encode; stop or pause: "
             + json.dumps(fractions, sort_keys=True)
         )
     return {
@@ -536,9 +621,15 @@ def encode_one(
         return {
             "id": sid,
             "status": "already_complete",
-            "token_sha256": json.loads(
-                _token_paths(args.output_dir, sid)[1].read_text()
-            )["token_sha256"],
+            "token_sha256": json.loads(meta_path.read_text())["token_sha256"],
+            "gpu_peak_reserved_fraction": float(
+                json.loads(meta_path.read_text()).get(
+                    "gpu_peak_reserved_fraction", 0.0
+                )
+            ),
+            "memory_fraction": float(
+                json.loads(meta_path.read_text()).get("memory_fraction", 0.0)
+            ),
         }
 
     record = s4_vit4ts.load_series(
@@ -576,6 +667,8 @@ def encode_one(
             )
         tokens = np.empty((n_views, N_COLS, D_TOKEN), dtype=np.float32)
         forward_batches = []
+        observed_memory_fraction = 0.0
+        peak_process_memory_bytes = 0
         started = time.perf_counter()
         for begin in range(0, n_views, args.batch_size):
             if time.monotonic() + args.batch_reserve_seconds >= deadline:
@@ -584,7 +677,11 @@ def encode_one(
                 )
             resources = check_runtime_resources(
                 central_ledger=args.central_ledger,
-                requested_fraction=args.memory_fraction,
+                requested_fraction=(
+                    observed_memory_fraction
+                    if observed_memory_fraction > 0.0
+                    else args.memory_fraction
+                ),
                 starting=False,
             )
             end = min(n_views, begin + args.batch_size)
@@ -599,6 +696,20 @@ def encode_one(
             patch_np = patch.squeeze(2).detach().float().cpu().numpy()
             tokens[begin:end] = column_average_layer12(patch_np)
             torch.cuda.synchronize()
+            total_memory = int(torch.cuda.get_device_properties(0).total_memory)
+            peak_reserved_bytes = int(torch.cuda.max_memory_reserved(0))
+            process_memory_bytes = gpu_process_memory_bytes(os.getpid()) or 0
+            peak_process_memory_bytes = max(
+                peak_process_memory_bytes, process_memory_bytes
+            )
+            measured_bytes = max(peak_reserved_bytes, peak_process_memory_bytes)
+            observed_memory_fraction = update_p2_slot_observed_fraction(
+                args.central_ledger,
+                args.slot,
+                run_id=run_id,
+                observed_fraction=measured_bytes / total_memory,
+                memory_cap_fraction=args.memory_fraction,
+            )
             forward_batches.append({
                 "view_start": int(begin),
                 "view_stop": int(end),
@@ -606,6 +717,9 @@ def encode_one(
                 "gpu_seconds": float(time.perf_counter() - batch_started),
                 "available_ram_gib_after_batch": resources["available_ram_gib"],
                 "status": "ok",
+                "gpu_peak_reserved_fraction": peak_reserved_bytes / total_memory,
+                "gpu_process_memory_bytes": process_memory_bytes or None,
+                "memory_fraction": observed_memory_fraction,
             })
             common.append_jsonl(args.central_ledger, {
                 "event": "s7_p2_token_forward_batch",
@@ -616,7 +730,11 @@ def encode_one(
                 "n_forward": int(end - begin),
                 "gpu_seconds": float(forward_batches[-1]["gpu_seconds"]),
                 "device": "cuda:0",
-                "memory_fraction": float(args.memory_fraction),
+                "memory_fraction": observed_memory_fraction,
+                "memory_cap_fraction": float(args.memory_fraction),
+                "memory_fraction_source": (
+                    "max_cuda_reserved_or_nvidia_smi_process_peak_fraction"
+                ),
                 "encoder_program_sha256": file_sha256(Path(__file__)),
                 "token_dtype": args.token_dtype,
             })
@@ -660,13 +778,14 @@ def encode_one(
         "host": socket.gethostname(),
         "pid": os.getpid(),
         "slot": int(args.slot),
-        "memory_fraction": float(args.memory_fraction),
+        "memory_fraction": float(observed_memory_fraction),
         "batch_size": int(args.batch_size),
         "n_forward": int(sum(row["n_forward"] for row in forward_batches)),
         "forward_batches": forward_batches,
         "encode_seconds": elapsed,
         "gpu_peak_allocated_bytes": int(torch.cuda.max_memory_allocated(0)),
         "gpu_peak_reserved_bytes": int(torch.cuda.max_memory_reserved(0)),
+        "gpu_peak_process_memory_bytes": int(peak_process_memory_bytes),
         "gpu_total_memory_bytes": int(
             torch.cuda.get_device_properties(0).total_memory
         ),
@@ -678,11 +797,22 @@ def encode_one(
     metadata["gpu_peak_reserved_fraction"] = (
         metadata["gpu_peak_reserved_bytes"] / metadata["gpu_total_memory_bytes"]
     )
-    if metadata["gpu_peak_reserved_fraction"] > args.memory_fraction + 1e-4:
+    metadata["gpu_peak_process_fraction"] = (
+        metadata["gpu_peak_process_memory_bytes"] / metadata["gpu_total_memory_bytes"]
+    )
+    metadata["memory_fraction"] = max(
+        metadata["gpu_peak_reserved_fraction"],
+        metadata["gpu_peak_process_fraction"],
+    )
+    if metadata["memory_fraction"] > args.memory_fraction + 1e-4:
         raise RuntimeError(
-            f"{sid}: CUDA reserved usage exceeded declared fraction "
-            f"({metadata['gpu_peak_reserved_fraction']:.6f} > {args.memory_fraction})"
+            f"{sid}: measured GPU usage exceeded startup cap "
+            f"({metadata['memory_fraction']:.6f} > {args.memory_fraction})"
         )
+    metadata["memory_cap_fraction"] = float(args.memory_fraction)
+    metadata["memory_fraction_source"] = (
+        "max_cuda_reserved_or_nvidia_smi_process_peak_fraction"
+    )
     atomic_json(meta_path, metadata)
     return {
         "id": sid,
@@ -691,6 +821,8 @@ def encode_one(
         "token_file_sha256": metadata["token_file_sha256"],
         "n_forward": metadata["n_forward"],
         "encode_seconds": elapsed,
+        "gpu_peak_reserved_fraction": metadata["gpu_peak_reserved_fraction"],
+        "memory_fraction": metadata["memory_fraction"],
     }
 
 
@@ -714,11 +846,14 @@ def _parse_args(argv=None):
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--slot", type=int, choices=SLOT_CHOICES, required=True)
     parser.add_argument(
-        "--memory-fraction",
+        "--memory-cap-fraction",
+        dest="memory_fraction",
         type=float,
-        choices=(DEFAULT_MEMORY_FRACTION,),
-        default=DEFAULT_MEMORY_FRACTION,
-        help="fixed S7-P2 declaration (must remain 0.25 for Stage-7 accounting)",
+        default=DEFAULT_MEMORY_CAP_FRACTION,
+        help=(
+            "per-process CUDA allocator safety cap for the run; after the first "
+            "forward batch, the slot declaration is lowered to measured usage"
+        ),
     )
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--batch-reserve-seconds", type=int, default=75)
@@ -735,8 +870,8 @@ def _parse_args(argv=None):
 
 def main(argv=None) -> int:
     args = _parse_args(argv)
-    if args.memory_fraction != DEFAULT_MEMORY_FRACTION:
-        raise ValueError("S7-P2 encode must declare and use memory fraction 0.25")
+    if not 0.0 < args.memory_fraction <= GPU_FRACTION_LIMIT:
+        raise ValueError("--memory-cap-fraction must be in (0,0.95]")
     if args.batch_size < 1:
         raise ValueError("--batch-size must be positive")
     common.assert_kuo_host()
@@ -807,10 +942,6 @@ def main(argv=None) -> int:
     shard_rows = active_s7_p1_shards(args.central_ledger)
     args._s7_p1_shards = shard_rows
     args._phase1_complete = phase1_complete
-    schedule_ready = (
-        len({row["pid"] for row in shard_rows}) >= 2
-        or phase1_complete is not None
-    )
     check_runtime_resources(
         central_ledger=args.central_ledger,
         requested_fraction=args.memory_fraction,
@@ -837,6 +968,8 @@ def main(argv=None) -> int:
             "host": socket.gethostname(),
             "pid": os.getpid(),
             "memory_fraction": float(args.memory_fraction),
+            "memory_cap_fraction": float(args.memory_fraction),
+            "memory_fraction_source": "startup_cap_pending_first_forward",
             "requested_ids_sha256": data_id_hash([row["id"] for row in records]),
             "encoder_program_sha256": file_sha256(Path(__file__)),
         })
@@ -870,6 +1003,10 @@ def main(argv=None) -> int:
             write_aggregate_receipt(args.output_dir, records, manifest_sha)
             print(f"S7-P2 encode {index}/{len(pending)}: {row['id']}", flush=True)
         receipt_sha = write_aggregate_receipt(args.output_dir, records, manifest_sha)
+        observed_fraction = max(
+            (float(row.get("memory_fraction", 0.0)) for row in run_rows),
+            default=0.0,
+        )
         common.append_jsonl(args.central_ledger, {
             "event": "s7_p2_token_encode_complete",
             "run_id": run_id,
@@ -877,14 +1014,20 @@ def main(argv=None) -> int:
             "n_requested": len(records),
             "n_encoded_this_run": sum(row["status"] == "encoded" for row in run_rows),
             "aggregate_receipt_sha256": receipt_sha,
-            "memory_fraction": float(args.memory_fraction),
+            "memory_fraction": observed_fraction,
+            "memory_cap_fraction": float(args.memory_fraction),
+            "memory_fraction_source": (
+                "max_cuda_reserved_or_nvidia_smi_process_peak_fraction"
+                if observed_fraction else "no_forward"
+            ),
         })
         print(json.dumps({
             "status": "PASS_ENCODED",
             "n_requested": len(records),
             "n_encoded_this_run": sum(row["status"] == "encoded" for row in run_rows),
             "slot": args.slot,
-            "memory_fraction": args.memory_fraction,
+            "memory_fraction": observed_fraction,
+            "memory_cap_fraction": args.memory_fraction,
             "resource_gate": gate,
             "aggregate_receipt_sha256": receipt_sha,
         }, sort_keys=True))

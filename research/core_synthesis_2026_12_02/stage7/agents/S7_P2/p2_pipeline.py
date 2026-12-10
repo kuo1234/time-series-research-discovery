@@ -104,7 +104,6 @@ def _train_fold_modes(
     test_records: Sequence[Mapping],
     labels_by_id: Mapping[str, np.ndarray],
     inputs_by_id: Mapping[str, object],
-    context_stats_by_id: Mapping[str, np.ndarray],
     recipe,
     seeds: Sequence[int],
     modes: Sequence[str],
@@ -114,6 +113,10 @@ def _train_fold_modes(
 ) -> tuple[dict[str, dict[str, np.ndarray]], dict[str, dict[str, np.ndarray]], list[dict], dict]:
     train_ids = [str(row["id"]) for row in train_records]
     test_ids = [str(row["id"]) for row in test_records]
+    context_stats_by_id = {
+        str(sid): data.validate_context_stats(item.sequence_stats)
+        for sid, item in inputs_by_id.items()
+    }
     scaler = data.SequenceStatsScaler.fit(train_ids, context_stats_by_id)
     transformed = {
         sid: scaler.transform(context_stats_by_id[sid])
@@ -202,8 +205,6 @@ def run_nested_training(
     phase1_result: Mapping,
     point_score_store,
     token_inputs_by_id: Mapping[str, Mapping],
-    context_stats_by_id: Mapping[str, np.ndarray],
-    context_receipt: Mapping,
     labels_by_id: Mapping[str, np.ndarray],
     phase1_result_sha256: str | None = None,
     recipe=None,
@@ -224,18 +225,9 @@ def run_nested_training(
         )
     if len(ids) != len(set(ids)) or not ids:
         raise ValueError("nested Phase-2 cohort must have unique IDs")
-    data.require_context_stats_receipt(
-        context_receipt,
-        expected_ids=ids,
-        expected_phase1_result_sha256=phase1_result_sha256,
-        allow_synthetic=allow_synthetic_context,
-    )
     missing = set(ids) - set(labels_by_id)
     if missing:
         raise ValueError(f"label loader misses {len(missing)} Phase-2 cohort IDs")
-    missing = set(ids) - set(context_stats_by_id)
-    if missing:
-        raise ValueError(f"context input misses {len(missing)} Phase-2 cohort IDs")
     missing = set(ids) - set(token_inputs_by_id)
     if missing:
         raise ValueError(f"token store misses {len(missing)} Phase-2 cohort IDs")
@@ -249,6 +241,7 @@ def run_nested_training(
     fold_receipts = []
     training_rows = []
     fold_assignments = {}
+    context_stats_by_scope = {}
 
     for fold in range(1, 6):
         test_ids = set(map(str, outer_folds[fold]))
@@ -262,19 +255,20 @@ def run_nested_training(
             phase1_result=phase1_result,
             point_score_store=point_score_store,
             token_inputs_by_id=token_inputs_by_id,
-            context_stats_by_id=context_stats_by_id,
         )
         if set(fold_inputs) != set(ids):
             raise RuntimeError(f"fold {fold}: expert inputs do not cover the cohort")
         if any(int(oof_rows[sid]["fold"]) != fold for sid in test_ids):
             raise RuntimeError(f"fold {fold}: Phase-1 selected experts are not OOF")
+        context_stats_by_scope[f"fold_{fold}"] = {
+            sid: fold_inputs[sid].sequence_stats for sid in ids
+        }
         scores, gates, receipt_rows, scaler_receipt = _train_fold_modes(
             fold=fold,
             train_records=train_records,
             test_records=test_records,
             labels_by_id=labels_by_id,
             inputs_by_id=fold_inputs,
-            context_stats_by_id=context_stats_by_id,
             recipe=recipe,
             seeds=seeds,
             modes=modes,
@@ -336,6 +330,17 @@ def run_nested_training(
                 f"{mode_name}: OOF IDs differ from Phase-2 cohort "
                 f"({len(all_scores[mode_name])} != {len(ids)})"
             )
+    context_receipt = data.make_context_stats_receipt(
+        context_stats_by_scope,
+        expected_ids=ids,
+        phase1_result_sha256=phase1_result_sha256,
+    )
+    data.require_context_stats_receipt(
+        context_receipt,
+        expected_ids=ids,
+        context_stats_by_scope=context_stats_by_scope,
+        expected_phase1_result_sha256=phase1_result_sha256,
+    )
     score_files = {}
     for mode_name, scores in all_scores.items():
         path = output_dir / "oof_scores" / f"{mode_name}.npz"
@@ -403,8 +408,6 @@ def train_final_models(
     phase1_result: Mapping,
     point_score_store,
     token_inputs_by_id: Mapping[str, Mapping],
-    context_stats_by_id: Mapping[str, np.ndarray],
-    context_receipt: Mapping,
     labels_by_id: Mapping[str, np.ndarray],
     phase1_result_sha256: str | None = None,
     recipe=None,
@@ -423,18 +426,26 @@ def train_final_models(
         raise ValueError(
             "real final training must be bound to the frozen Phase-1 result SHA-256"
         )
-    data.require_context_stats_receipt(
-        context_receipt,
-        expected_ids=ids,
-        expected_phase1_result_sha256=phase1_result_sha256,
-        allow_synthetic=allow_synthetic_context,
-    )
     inputs, _p1_scores, _b0_scores = data.build_final_inputs(
         records,
         phase1_result=phase1_result,
         point_score_store=point_score_store,
         token_inputs_by_id=token_inputs_by_id,
-        context_stats_by_id=context_stats_by_id,
+    )
+    final_context_stats = {
+        sid: inputs[sid].sequence_stats for sid in ids
+    }
+    context_stats_by_scope = {"final": final_context_stats}
+    context_receipt = data.make_context_stats_receipt(
+        context_stats_by_scope,
+        expected_ids=ids,
+        phase1_result_sha256=phase1_result_sha256,
+    )
+    data.require_context_stats_receipt(
+        context_receipt,
+        expected_ids=ids,
+        context_stats_by_scope=context_stats_by_scope,
+        expected_phase1_result_sha256=phase1_result_sha256,
     )
     scores, gates, training_rows, scaler_receipt = _train_fold_modes(
         fold=None,
@@ -442,7 +453,6 @@ def train_final_models(
         test_records=[],
         labels_by_id=labels_by_id,
         inputs_by_id=inputs,
-        context_stats_by_id=context_stats_by_id,
         recipe=recipe,
         seeds=seeds,
         modes=modes,
