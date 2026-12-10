@@ -1,6 +1,6 @@
 # Stage 6 W1 Execution Report
 
-**Status:** BLOCKED_DURING_W1C_SCORING  
+**Status:** BLOCKED_DURING_W3_SCORING
 **Date:** 2026-12-10  
 **Authorized by:** Owner, following Sonnet `READY_TO_RUN` audit 3  
 **Plan:** Frozen S6-A4; no analysis rules changed.
@@ -103,29 +103,138 @@ sensitivity uses only two groups (normal 0.370 [0.150, 0.589]; weak 0.108
 Full analyzer output: `results/S6_W1_scores_analysis.json` (remote
 `~/core2612/S6/agents/S6_W1/results/S6_W1_scores_analysis.json`).
 
-## Stop condition: W1c scoring OOM
+### W1 interaction, MAD sensitivity, low-IQR, and leave-one-group-out
 
-W1c scoring was started from the frozen 24-group/340-event manifest, but did
-not produce its final analysis JSON. The first attempt hit CUDA OOM with the
-default 0.08 allocator fraction. As an environment-only response, the Kuo
-launcher gained an opt-in startup wrapper and was retried at fractions 0.10
-and 0.12; no `lab.py`, scoring, analysis, or selection logic was changed.
-`PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` was also used on the last
-attempt.
+The interaction I and interval estimates below are the existing W1 analyzer
+outputs. MAD columns are the analyzer's bootstrap sensitivity summaries
+(estimate [95% CI]); they do not replace the primary fixed-floor z-scale
+results above.
 
-The final attempt failed in the W1c CLEAR token-generation path:
-`clearclip_visual_tokens`'s full-group attention allocation requested 13.67
-GiB while only 5.84 GiB was free; the process already used 10.18 GiB. The
-runner exited before writing `S6_W1c_scores_analysis.json`. Completing this
-would require changing how the result-producing CLEAR path batches or stores
-activations, which could alter token scores. Under the research-result stop
-rule, I did not modify that path or make another attempt. The final-attempt
-log is `~/core2612/S6/agents/S6_W0/logs/w1c_20261209T214232Z.log`; earlier
-resource-failure logs are `w1c_20261209T185509Z.log` and
-`w1c_20261209T210920Z.log` in the same directory. S6 locks were released.
+| Arm | Target | I, z-scale [95% CI] |
+|---|---|---:|
+| PCW-k3 | Normal | 0.030 [−0.135, 0.212] |
+| PCW-k3 | Weak | −0.346 [−0.598, −0.118] |
+| Denoise-k3 | Normal | 0.021 [−0.141, 0.205] |
+| Denoise-k3 | Weak | −0.320 [−0.573, −0.070] |
+| CLEAR-k3 | Normal | −0.444 [−1.112, 0.158] |
+| CLEAR-k3 | Weak | −3.536 [−5.178, −2.038] |
+
+| Arm | Target | MAD ΔQ | MAD ΔR | MAD I | MAD DF−R1 |
+|---|---|---:|---:|---:|---:|
+| PCW-k3 | Normal | 1.738 [1.301, 2.278] | −0.858 [−1.252, −0.492] | 0.026 [−0.166, 0.234] | — |
+| PCW-k3 | Weak | 0.358 [0.227, 0.502] | −4.844 [−6.280, −3.569] | −0.429 [−0.712, −0.165] | 3.333 [2.107, 4.815] |
+| Denoise-k3 | Normal | 1.758 [1.266, 2.394] | −1.014 [−1.469, −0.590] | 0.004 [−0.196, 0.224] | — |
+| Denoise-k3 | Weak | 0.253 [0.131, 0.381] | −5.591 [−7.358, −4.045] | −0.429 [−0.738, −0.135] | 3.639 [2.187, 5.393] |
+| CLEAR-k3 | Normal | 0.890 [0.624, 1.186] | −2.013 [−3.131, −1.096] | −0.503 [−1.336, 0.298] | — |
+| CLEAR-k3 | Weak | 0.291 [0.152, 0.436] | −12.407 [−15.734, −9.281] | −4.043 [−6.041, −2.209] | 6.224 [2.825, 9.690] |
+
+All three arms had **4 low-IQR groups out of 40** under their method-specific
+calibration. The method-specific epsilon_M values were 0.004193 (PCW-k3),
+0.003595 (Denoise-k3), and 0.004286 (CLEAR-k3).
+
+Leave-one-group-out ranges below are the analyzer's existing ranges for
+z-scale group-mean estimates; the JSON does not provide MAD-scale LOO ranges.
+For each W1a cell the order is ΔQ / ΔR / I / DF−R1 (the last is weak-target
+only).
+
+| Arm | Target | Leave-one-group-out ranges |
+|---|---|---|
+| PCW-k3 | Normal | 1.244–1.396 / −0.773–−0.633 / −0.027–0.055 / — |
+| PCW-k3 | Weak | 0.273–0.318 / −3.850–−3.565 / −0.391–−0.272 / 2.305–2.647 |
+| Denoise-k3 | Normal | 1.203–1.385 / −0.901–−0.774 / −0.027–0.048 / — |
+| Denoise-k3 | Weak | 0.178–0.220 / −4.470–−4.058 / −0.387–−0.253 / 2.553–2.963 |
+| CLEAR-k3 | Normal | 0.670–0.775 / −1.614–−1.334 / −0.563–−0.287 / — |
+| CLEAR-k3 | Weak | 0.221–0.271 / −10.048–−9.170 / −3.710–−3.146 / 4.247–5.552 |
+
+W1b MAD sensitivity and z-scale leave-one-group-out ranges are summarized as
+`C_ctx / C_ctx_mask / (C_ctx−C_ctx_mask)`. MAD entries are estimate [95% CI];
+LOO entries are min–max ranges.
+
+| Arm | W1b subset (n) | MAD C_ctx / C_ctx_mask / contrast | z-scale LOO C_ctx / C_ctx_mask / contrast |
+|---|---|---|---|
+| PCW-k3 | Primary (23) | 0.923 [0.309, 1.621] / 0.193 [−0.010, 0.396] / 0.731 [0.246, 1.298] | 0.640–0.894 / 0.121–0.194 / 0.519–0.735 |
+| PCW-k3 | All applicable (33) | 1.370 [0.756, 2.053] / 0.274 [0.121, 0.433] / 1.095 [0.564, 1.659] | 1.019–1.194 / 0.196–0.246 / 0.823–0.977 |
+| Denoise-k3 | Primary (23) | 0.885 [0.283, 1.577] / 0.149 [−0.074, 0.358] / 0.736 [0.254, 1.287] | 0.570–0.783 / 0.084–0.155 / 0.485–0.654 |
+| Denoise-k3 | All applicable (33) | 1.317 [0.707, 1.973] / 0.226 [0.062, 0.386] / 1.091 [0.560, 1.652] | 0.940–1.086 / 0.157–0.205 / 0.778–0.900 |
+| CLEAR-k3 | Primary (23) | 0.103 [−0.113, 0.312] / 0.001 [−0.114, 0.108] / 0.103 [−0.156, 0.351] | 0.039–0.151 / −0.020–0.032 / 0.046–0.164 |
+| CLEAR-k3 | All applicable (33) | 0.225 [0.036, 0.414] / −0.006 [−0.099, 0.088] / 0.231 [0.002, 0.453] | 0.131–0.208 / −0.020–0.015 / 0.140–0.224 |
+
+## CLEAR batching parity audit
+
+The initial W1c attempts stopped after CLEAR attention's full-group allocation
+requested 13.67 GiB with only 5.84 GiB free. Following explicit authorization,
+`clearclip_visual_tokens` was changed to process bounded image batches
+(default 32) and return retained tokens on CPU. No score, analysis, or
+selection rule changed. Before resuming W1c, a CUDA audit compared the original
+full-batch and batched paths on two already-scored W1 groups:
+
+| Group | Unique images | W1a normal/weak score max difference | W1b score max difference | Token max difference |
+|---|---:|---:|---:|---:|
+| G013b81115915 | 41 | 0 | n/a | 0 |
+| G3cc650798f69 | 47 | 0 | 0 | 0 |
+
+Both saved PCW states reproduced. The audit passed all frozen gates (token
+maximum absolute difference ≤1e−5; score difference ≤1e−6). The complete Kuo
+S6 test suite passed **56/56**. Audit:
+`results/S6_CLEAR_batch_equivalence.json`; remote test log:
+`~/core2612/S6/agents/S6_W0/logs/S6_CLEAR_batch_tests_20261209T221237Z.log`.
+
+## W1c descriptive analysis
+
+W1c completed on the frozen manifest (SHA-256
+`7f257f974966c0521940deb1180f0a9f99676fafc01a8f17b10caa2e8b3329ad`) with
+status `DESCRIPTIVE_ONLY`: **24 groups, 340 events**, and official HYDRA
+called successfully for 24/24 groups. The analysis JSON SHA-256 is
+`6d742e7d820bb7aaabda329d83919f609436cfa9d88f0be14f8918f5c52a9da0`.
+
+Operation I contains 6,773 scored covering views and two unavailable views.
+Scores are grouped by whether the same event-center view also contains another
+event; these are descriptive view-level summaries, not independent-event
+inference.
+
+| Method | Other event absent (n; mean / median) | Other event present (n; mean / median) |
+|---|---:|---:|
+| CLEAR | 1,227; 0.3122 / 0.3260 | 128; 0.3510 / 0.4053 |
+| Denoise | 1,227; 0.3891 / 0.4076 | 128; 0.4058 / 0.4331 |
+| HYDRA | 1,227; 6.2166 / 5.7093 | 128; 6.5109 / 4.9053 |
+| LEFT | 1,225; 0.3824 / 0.4011 | 128; 0.3938 / 0.4306 |
+| PCW | 1,227; 0.3861 / 0.4042 | 128; 0.4038 / 0.4309 |
+
+Operation II has 340 events × five methods = 1,700 event-method rows. Each
+replay holds that event/method's baseline reference count fixed, replaces five
+nearest references, and uses seed 20261215. Deltas are replacement score minus
+baseline score:
+
+| Method | Random-normal replay available; mean / median Δ | Other-event replay available; mean / median Δ |
+|---|---:|---:|
+| CLEAR | 340; 0.009925 / 0.000002 | 334; −0.070007 / −0.031544 |
+| Denoise | 340; 0.004371 / 0.000172 | 334; −0.033372 / −0.019459 |
+| HYDRA | 340; 0 / 0 | 334; 0 / 0 |
+| LEFT | 332; 0.005122 / 0.000213 | 291; −0.026431 / −0.018004 |
+| PCW | 340; 0.004729 / 0.000352 | 334; −0.032992 / −0.020478 |
+
+Full descriptive output: `results/S6_W1c_scores_analysis.json`.
+
+## W3-mini stop: DENOISE sensitivity error on Kuo
+
+W3-mini was launched on Kuo after W1c completion. It exited before writing
+`S6_W3_scores_analysis.json`. The traceback occurred while building the CLIP
+DENOISE-k3 sensitivity in the common pipeline:
+`denoise_reference_patch_mask` raised
+`AssertionError: DENOISE removed every patch from a reference window`.
+Therefore the frozen W3 contracts, their three primary paired comparisons,
+and W3 sensitivity summaries are **not available**; no partial feature-bank
+data is treated as a scored result.
+
+The remote host manifest remains `IN_PROGRESS`; partial feature files and the
+log are retained at `~/core2612/S6/agents/S6_W3/results/` and
+`~/core2612/S6/agents/S6_W0/logs/w3_20261210T001714Z.log`. This is a result-path
+error, so execution stopped without retrying or changing DENOISE behavior.
+Under the same stop rule, the subsequent cross-backbone probe was **not
+launched**.
 
 ## Not performed
 
-- Completion of W1c scoring or its descriptive analysis.
-- W3-mini scoring and analysis.
+- Completion of W3-mini or its primary/sensitivity analysis.
+- Cross-backbone Q/R probe and visual-Transformer-specificity comparison.
 - Any P5-result access, commit, or push.

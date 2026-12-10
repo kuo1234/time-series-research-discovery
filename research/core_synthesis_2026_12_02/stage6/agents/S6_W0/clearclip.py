@@ -35,21 +35,56 @@ def clearclip_visual_tokens(
     *,
     device: str,
     clear_last: bool = True,
+    batch_size: int = 32,
 ):
-    """Return final patch tokens from a CLIP visual tower with CLEAR last block.
+    """Return final patch tokens, running no more than ``batch_size`` images on
+    the accelerator at once.
 
     Input images are the ViT4TS grayscale uint8 renderings.  The contract is
     replicated RGB in [0,1], no CLIP mean/std normalization, and a 240x240
-    15x15 patch grid.
+    15x15 patch grid. Outputs are accumulated on CPU to avoid retaining every
+    batch's activations and output tokens in accelerator memory.
     """
+    imgs = _validate_clearclip_images(images)
+    if isinstance(batch_size, bool) or int(batch_size) != batch_size or batch_size < 1:
+        raise ValueError("CLEAR-k3 batch_size must be a positive integer")
     import torch
-    import torch.nn.functional as F
 
+    parts = []
+    for start in range(0, len(imgs), int(batch_size)):
+        end = min(start + int(batch_size), len(imgs))
+        output = _clearclip_visual_tokens_single_batch(
+            visual,
+            imgs[start:end],
+            device=device,
+            clear_last=clear_last,
+        )
+        parts.append(output.detach().to(device="cpu"))
+        del output
+    return parts[0] if len(parts) == 1 else torch.cat(parts, dim=0)
+
+
+def _validate_clearclip_images(images: np.ndarray) -> np.ndarray:
     imgs = np.ascontiguousarray(np.asarray(images))
     if imgs.ndim != 3 or imgs.shape[1:] != (240, 240):
         raise ValueError("CLEAR-k3 expects [N,240,240] grayscale images")
     if not len(imgs):
         raise ValueError("CLEAR-k3 needs at least one image")
+    return imgs
+
+
+def _clearclip_visual_tokens_single_batch(
+    visual,
+    images: np.ndarray,
+    *,
+    device: str,
+    clear_last: bool = True,
+):
+    """Original single-batch CLEAR forward; retained for parity verification."""
+    import torch
+    import torch.nn.functional as F
+
+    imgs = _validate_clearclip_images(images)
     blocks = visual.transformer.resblocks
     if not len(blocks):
         raise ValueError("CLIP visual transformer has no residual blocks")

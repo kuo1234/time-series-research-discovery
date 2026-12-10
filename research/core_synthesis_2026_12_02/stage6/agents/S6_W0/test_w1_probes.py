@@ -4,7 +4,11 @@ import unittest
 
 import numpy as np
 
-from clearclip import clearclip_attention_only, clearclip_visual_tokens
+from clearclip import (
+    _clearclip_visual_tokens_single_batch,
+    clearclip_attention_only,
+    clearclip_visual_tokens,
+)
 from prepare_materials import _clean_interval, _stratified_group_sample
 from run_w0_real import _manifest_integer
 from w0_checks import (
@@ -360,9 +364,31 @@ class W1ProbeSyntheticTests(unittest.TestCase):
         visual = Visual().eval()
         images = np.zeros((2, 240, 240), dtype=np.uint8)
         with torch.inference_mode():
-            tokens = clearclip_visual_tokens(visual, images, device="cpu")
+            reference = _clearclip_visual_tokens_single_batch(
+                visual, images, device="cpu"
+            )
+            tokens = clearclip_visual_tokens(
+                visual, images, device="cpu", batch_size=1
+            )
         self.assertEqual(tuple(tokens.shape), (2, 15, 15, 8))
         self.assertTrue(torch.isfinite(tokens).all().item())
+        self.assertLessEqual(
+            float(torch.max(torch.abs(tokens - reference))),
+            1e-5,
+        )
+        self.assertEqual(tokens.device.type, "cpu")
+
+    def test_clearclip_rejects_nonpositive_batch_size(self):
+        class Unused:
+            pass
+
+        with self.assertRaisesRegex(ValueError, "batch_size"):
+            clearclip_visual_tokens(
+                Unused(),
+                np.zeros((1, 240, 240), dtype=np.uint8),
+                device="cpu",
+                batch_size=0,
+            )
 
     def test_dino_encoder_returns_patch_tokens_without_class_token(self):
         try:
