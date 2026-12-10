@@ -1,0 +1,668 @@
+#!/usr/bin/env python3
+"""CPU-only synthetic contracts for S7-P2; no real labels/scores are read."""
+from __future__ import annotations
+
+import copy
+import sys
+import tempfile
+import unittest
+from unittest import mock
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+import encode_s7_p2_tokens as encoder  # noqa: E402
+import p2_data as data  # noqa: E402
+import p2_eval as ev  # noqa: E402
+
+try:
+    import torch
+    import p2_model as model
+except ModuleNotFoundError as exc:
+    if exc.name != "torch":
+        raise
+    torch = None
+    model = None
+import p2_pipeline as pipeline  # noqa: E402
+
+import s7_p1 as s7  # noqa: E402
+
+
+class SyntheticPointStore:
+    def __init__(self, records):
+        self.records = {str(row["id"]): row for row in records}
+        self.selected_calls = []
+
+    def b0(self, sid):
+        sid = str(sid)
+        return np.linspace(0.0, 1.0, int(self.records[sid]["T"]), dtype=np.float32)
+
+    def combination_score(self, sid, selected):
+        sid = str(sid)
+        normalized = {key: selected.get(key) for key in ("R", "T", "H")}
+        self.selected_calls.append((sid, normalized))
+        base = self.b0(sid)
+        if normalized == {"R": None, "T": None, "H": None}:
+            return base
+        return np.roll(base, 13).astype(np.float32)
+
+
+def synthetic_records():
+    records = []
+    assigned = set()
+    index = 0
+    while len(assigned) < 5:
+        row = {
+            "id": f"synthetic-{index:03d}",
+            "group_id": f"group-{index:03d}",
+            "stratum": STRATA_BY_INDEX[index % 3],
+            "dataset": "UCR-Archive-2021",
+            "T": 360,
+        }
+        fold = next(
+            key for key, ids in s7.make_outer_folds([row]).items()
+            if row["id"] in ids
+        )
+        if fold not in assigned:
+            records.append(row)
+            assigned.add(fold)
+        index += 1
+    records.sort(key=lambda row: row["id"])
+    return records
+
+
+STRATA_BY_INDEX = ("UCR", "TSB-MULTI", "TSB-SINGLE")
+
+
+def make_phase1_result(records):
+    folds = s7.make_outer_folds(records)
+    choice_by_fold = {
+        1: {"R": "R1a", "T": None, "H": None},
+        2: {"R": None, "T": None, "H": None},
+        3: {"R": "R1b-x30", "T": "T7", "H": "H1"},
+        4: {"R": None, "T": None, "H": None},
+        5: {"R": "R2", "T": None, "H": None},
+    }
+    oof = []
+    audit = []
+    for fold in range(1, 6):
+        choice = choice_by_fold[fold]
+        audit.append({
+            "fold": fold,
+            "selected": choice,
+            "combination": "B0" if choice == {"R": None, "T": None, "H": None} else "synthetic",
+        })
+        for sid in folds[fold]:
+            row = next(item for item in records if item["id"] == sid)
+            oof.append({
+                "id": sid,
+                "group_id": row["group_id"],
+                "fold": fold,
+                "stratum": row["stratum"],
+                "selected_R": choice["R"],
+                "selected_T": choice["T"],
+                "selected_H": choice["H"],
+            })
+    return {
+        "schema": "s7-a4-phase1-result-v1",
+        "cohort": {"n_retained": len(records)},
+        "outer": {"oof": oof, "fold_audit": audit},
+        "final": {"selected": {"R": "R1a", "T": None, "H": None}},
+    }
+
+
+def synthetic_token_inputs(records):
+    result = {}
+    for i, row in enumerate(records):
+        tokens = np.full((3, 15, 896), i / 10.0, dtype=np.float16)
+        result[row["id"]] = {
+            "tokens": tokens,
+            "starts": np.asarray([0, 60, 120], dtype=np.int64),
+            "length": 360,
+            "token_sha256": data.array_sha256(tokens),
+        }
+    return result
+
+
+class TokenAndRankContracts(unittest.TestCase):
+    def test_column_average_matches_row_mean_contract(self):
+        patch = np.arange(2 * 225 * 896, dtype=np.float32).reshape(2, 225, 896)
+        actual = encoder.column_average_layer12(patch)
+        expected = patch.reshape(2, 15, 15, 896).mean(axis=1)
+        self.assertEqual(actual.shape, (2, 15, 896))
+        np.testing.assert_array_equal(actual, expected)
+
+    def test_rank_logits_match_p5_average_tie_formula(self):
+        from scipy.stats import rankdata
+
+        starts = np.asarray([0, 60, 120], dtype=np.int64)
+        score = np.tile(np.arange(360, dtype=np.float32), 1)
+        actual = data.point_scores_to_column_rank_logits(score, starts)
+        columns = np.stack([
+            score.astype(np.float64)[start:start + 240].reshape(15, 16).max(axis=1)
+            for start in starts
+        ])
+        ranks = np.stack(
+            [rankdata(columns[:, col], method="average") - 1
+             for col in range(15)],
+            axis=1,
+        )
+        p = (ranks + 0.5) / len(starts)
+        expected = np.log(p / (1.0 - p)).astype(np.float32)
+        np.testing.assert_array_equal(actual, expected)
+        self.assertTrue(np.isfinite(actual).all())
+
+    def test_column_score_rejects_incomplete_window(self):
+        with self.assertRaises(data.P2InputError):
+            data.point_scores_to_column_rank_logits(
+                np.zeros(239, dtype=np.float32), np.asarray([0])
+            )
+
+    def test_scaler_is_fit_only_from_explicit_training_ids(self):
+        context = {
+            "train-a": np.arange(12, dtype=np.float32),
+            "train-b": np.arange(12, dtype=np.float32) + 2,
+            "held-out": np.full(12, 1e6, dtype=np.float32),
+        }
+        scaler = data.SequenceStatsScaler.fit(["train-a", "train-b"], context)
+        np.testing.assert_array_equal(scaler.mean, np.arange(12, dtype=np.float32) + 1)
+        self.assertEqual(set(scaler.fit_ids), {"train-a", "train-b"})
+        self.assertEqual(scaler.receipt()["fit_scope"], "outer training partition only")
+
+    def test_real_ctx44_requires_explicit_semantics_approval(self):
+        with self.assertRaises(data.ContextStatsSpecificationError):
+            data.require_context_stats_receipt(
+                {"schema": data.CONTEXT_SCHEMA},
+                expected_ids=["a"],
+            )
+        data.require_context_stats_receipt(
+            {"synthetic_only": True},
+            expected_ids=["synthetic"],
+            allow_synthetic=True,
+        )
+
+    def test_slot_lock_uses_only_6_to_9_and_releases_only_own_lock(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            ledger = root / "stage4_ledger.jsonl"
+            ledger.write_text("")
+            with mock.patch.object(
+                encoder,
+                "active_fraction_report",
+                return_value={"allowed": True},
+            ):
+                lock = encoder.acquire_p2_slot(
+                    ledger,
+                    6,
+                    run_id="synthetic-run",
+                    memory_fraction=0.1,
+                    max_runtime_seconds=60,
+                    phase1_complete=True,
+                )
+            self.assertTrue((lock / "owner.json").is_file())
+            self.assertTrue(encoder.release_p2_slot(lock, run_id="synthetic-run"))
+            self.assertFalse(lock.exists())
+            with self.assertRaises(ValueError):
+                encoder.acquire_p2_slot(
+                    ledger,
+                    5,
+                    run_id="not-allowed",
+                    memory_fraction=0.1,
+                    max_runtime_seconds=60,
+                    phase1_complete=True,
+                )
+            foreign = root / "gpu_slot7.lock"
+            foreign.mkdir()
+            (foreign / "owner.json").write_text(
+                '{"agent":"S6_E1","pid":1,"run_id":"other","slot":7}'
+            )
+            self.assertFalse(
+                encoder.release_p2_slot(foreign, run_id="synthetic-run")
+            )
+            self.assertTrue((foreign / "owner.json").is_file())
+
+    def test_encode_schedule_requires_two_p1_shards_or_completion_receipt(self):
+        self.assertEqual(encoder.DEFAULT_MEMORY_FRACTION, 0.25)
+        with mock.patch.object(encoder, "free_available_gib", return_value=75), \
+             mock.patch.object(
+                 encoder,
+                 "active_fraction_report",
+                 return_value={"allowed": True},
+             ):
+            with self.assertRaisesRegex(RuntimeError, "schedule is closed"):
+                encoder.check_runtime_resources(
+                    central_ledger=Path("/unused/stage4_ledger.jsonl"),
+                    requested_fraction=0.25,
+                    starting=True,
+                )
+            gate = encoder.check_runtime_resources(
+                central_ledger=Path("/unused/stage4_ledger.jsonl"),
+                requested_fraction=0.25,
+                starting=True,
+                s7_p1_shards=[
+                    {"pid": 1001, "slot": 0},
+                    {"pid": 1002, "slot": 1},
+                ],
+            )
+        self.assertTrue(gate["schedule_ready"])
+
+    def test_active_shards_require_live_p1_stream_slot_owners(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            ledger = root / "stage4_ledger.jsonl"
+            ledger.write_text("")
+            for slot, agent in (
+                (0, "S7_P1_STREAM"),
+                (1, "S7_P1_STREAM"),
+                (2, "S7_P1_B0_PARITY"),
+            ):
+                lock = root / f"gpu_slot{slot}.lock"
+                lock.mkdir()
+                (lock / "owner.json").write_text(
+                    __import__("json").dumps({
+                        "agent": agent,
+                        "host": encoder.socket.gethostname(),
+                        "pid": __import__("os").getpid(),
+                        "slot": slot,
+                        "run_id": f"slot-{slot}",
+                    })
+                )
+            shards = encoder.active_s7_p1_shards(ledger)
+        self.assertEqual([row["slot"] for row in shards], [0, 1])
+
+    def test_phase1_receipt_must_attest_all_589_ids(self):
+        ids = [f"id-{index:03d}" for index in range(589)]
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "phase1.json"
+            path.write_text(
+                __import__("json").dumps({
+                    "status": "PASS_ENCODED",
+                    "n_ids": 589,
+                    "ids_sha256": encoder.data_id_hash(ids),
+                })
+            )
+            receipt = encoder.validate_phase1_complete_receipt(
+                path, expected_ids=ids
+            )
+            self.assertEqual(receipt["n_completed_ids"], 589)
+            path.write_text(
+                __import__("json").dumps({
+                    "status": "PASS_ENCODED",
+                    "n_ids": 588,
+                    "ids_sha256": encoder.data_id_hash(ids),
+                })
+            )
+            with self.assertRaises(ValueError):
+                encoder.validate_phase1_complete_receipt(
+                    path, expected_ids=ids
+                )
+
+
+class NestedExpertContracts(unittest.TestCase):
+    def setUp(self):
+        self.records = synthetic_records()
+        self.phase1 = make_phase1_result(self.records)
+        self.tokens = synthetic_token_inputs(self.records)
+        self.context = {
+            row["id"]: np.arange(12, dtype=np.float32) + index
+            for index, row in enumerate(self.records)
+        }
+        self.store = SyntheticPointStore(self.records)
+
+    def test_fold_selection_is_the_train_only_p1_choice_for_all_ids(self):
+        inputs, p1, b0 = data.build_nested_inputs(
+            self.records,
+            fold=1,
+            phase1_result=self.phase1,
+            point_score_store=self.store,
+            token_inputs_by_id=self.tokens,
+            context_stats_by_id=self.context,
+        )
+        self.assertEqual(set(inputs), {row["id"] for row in self.records})
+        self.assertTrue(all(item.expert_names == ("P1", "B0") for item in inputs.values()))
+        self.assertEqual(len(p1), len(b0))
+        self.assertTrue(
+            all(
+                selection == {"R": "R1a", "T": None, "H": None}
+                for _, selection in self.store.selected_calls
+            )
+        )
+
+    def test_b0_selected_fold_uses_one_fixed_expert_not_duplicate_b0(self):
+        inputs, _, _ = data.build_nested_inputs(
+            self.records,
+            fold=2,
+            phase1_result=self.phase1,
+            point_score_store=self.store,
+            token_inputs_by_id=self.tokens,
+            context_stats_by_id=self.context,
+        )
+        self.assertTrue(all(item.expert_names == ("P1",) for item in inputs.values()))
+        self.assertTrue(all(item.expert_logits.shape[-1] == 1 for item in inputs.values()))
+
+    def test_phase1_wrong_oof_fold_is_rejected(self):
+        broken = copy.deepcopy(self.phase1)
+        broken["outer"]["oof"][0]["fold"] = 99
+        with self.assertRaises(data.P2InputError):
+            data.validate_phase1_oof(broken, self.records)
+
+
+class DecisionContracts(unittest.TestCase):
+    def test_decision_thresholds(self):
+        strata = {
+            "UCR": {"delta": -0.01, "ci95_low": -0.04, "ci95_high": 0.02},
+            "TSB-MULTI": {"delta": 0.01, "ci95_low": -0.02, "ci95_high": 0.04},
+            "TSB-SINGLE": {"delta": 0.00, "ci95_low": -0.03, "ci95_high": 0.03},
+        }
+        self.assertEqual(
+            ev.classify_p2_effect(
+                {"delta": 0.025, "ci95_low": 0.005, "ci95_high": 0.04},
+                strata,
+            ),
+            "READOUT_EFFECTIVE",
+        )
+        self.assertEqual(
+            ev.classify_p2_effect(
+                {"delta": 0.01, "ci95_low": 0.001, "ci95_high": 0.04},
+                strata,
+            ),
+            "READOUT_POSITIVE_SMALL",
+        )
+        harmful = copy.deepcopy(strata)
+        harmful["UCR"]["ci95_high"] = -0.051
+        self.assertEqual(
+            ev.classify_p2_effect(
+                {"delta": 0.02, "ci95_low": 0.001, "ci95_high": 0.03},
+                harmful,
+            ),
+            "READOUT_HARMFUL",
+        )
+
+
+class EvaluationContracts(unittest.TestCase):
+    class FakeOfficialMetrics:
+        @staticmethod
+        def evaluate_one(row, label, raw_x, scores):
+            rows = []
+            prevalence = float(np.mean(label))
+            for method, values in scores.items():
+                mean = float(np.mean(values))
+                for metric, value in (
+                    ("VUS-PR", 0.5 + 0.1 * mean + prevalence),
+                    ("AUC-PR", 0.4 + 0.1 * mean + prevalence),
+                ):
+                    rows.append({
+                        "id": row.id,
+                        "method": method,
+                        "metric": metric,
+                        "value": value,
+                        "scope": "whole_series",
+                    })
+            return rows
+
+    def test_synthetic_official_eval_summary_and_report(self):
+        records = synthetic_records()
+        ids = [row["id"] for row in records]
+        labels = {}
+        raw_x = {}
+        for index, sid in enumerate(ids):
+            label = np.zeros(360, dtype=np.uint8)
+            label[100 + index:140 + index] = 1
+            labels[sid] = label
+            raw_x[sid] = np.linspace(0.0, 1.0, 360, dtype=np.float64)
+        scores = {
+            method: {
+                sid: np.linspace(
+                    0.0,
+                    1.0 + (0.2 if method == "P2" else 0.0),
+                    360,
+                    dtype=np.float32,
+                )
+                for sid in ids
+            }
+            for method in ("P2", "APP", "gate-only", "P1", "B0")
+        }
+        gates = {
+            "P2": {
+                sid: np.asarray([0.2, 0.3, 0.5], dtype=np.float32)
+                for sid in ids
+            },
+            "gate-only": {
+                sid: np.asarray([0.4, 0.6], dtype=np.float32)
+                for sid in ids
+            },
+        }
+        expert_names = {sid: ["P1", "B0"] for sid in ids}
+        result = ev.summarize_oof(
+            scores_by_method=scores,
+            labels_by_id=labels,
+            raw_x_by_id=raw_x,
+            records=records,
+            s4_metrics=self.FakeOfficialMetrics,
+            gates_by_mode=gates,
+            expert_names_by_id=expert_names,
+            seed_scores_by_mode={"P2": {20261208: scores["P2"]}},
+        )
+        self.assertEqual(result["schema"], "s7-p2-oof-evaluation-v1")
+        self.assertEqual(result["primary_P2_minus_P1"]["overall"]["n_groups"], 5)
+        self.assertIn("P2", result["candidate_budget_p1"])
+        self.assertIn("APP", result["method_performance"])
+        self.assertIn("20261208", result["per_seed_metrics"]["P2"])
+        with tempfile.TemporaryDirectory() as temp:
+            written = ev.write_evaluation_result(result, Path(temp))
+            self.assertTrue(Path(written["json"]).is_file())
+            self.assertTrue(Path(written["per_id_csv"]).is_file())
+
+
+class ModelAndNestedIsolationContracts(unittest.TestCase):
+    @unittest.skipIf(torch is None, "PyTorch is unavailable in this environment")
+    def test_all_model_modes_have_registered_shapes(self):
+        for mode_name, n_fixed, expected_gate in (
+            ("P2", 2, 3),
+            ("gate-only", 1, 1),
+        ):
+            network = model.make_model(mode_name, n_fixed).eval()
+            token = torch.randn(2, 15, 896)
+            expert = torch.randn(2, 15, n_fixed)
+            stats = torch.randn(2, 12)
+            hidden = torch.randn(2, 128)
+            logits, gate, _ = network(
+                token, expert, stats, hidden, return_gate=True
+            )
+            self.assertEqual(tuple(logits.shape), (2, 15))
+            self.assertEqual(tuple(gate.shape), (2, 15, expected_gate))
+            torch.testing.assert_close(
+                gate.sum(dim=-1), torch.ones(2, 15), atol=1e-6, rtol=0
+            )
+        app = model.make_model("APP", 1).eval()
+        with torch.no_grad():
+            self.assertEqual(tuple(app(torch.randn(2, 15, 896)).shape), (2, 240))
+
+    @unittest.skipIf(torch is None, "PyTorch is unavailable in this environment")
+    def test_cpu_synthetic_fit_and_oof_prediction(self):
+        recipe = model.TrainingRecipe(
+            epochs=1,
+            batch_size=2,
+            windows_per_group_per_epoch=2,
+        )
+        train_label = np.zeros(240, dtype=np.uint8)
+        train_label[40:90] = 1
+        input_by_id = {}
+        for sid, offset in (("train", 0.0), ("heldout", 0.25)):
+            input_by_id[sid] = data.P2SeriesInput(
+                tokens=np.full((1, 15, 896), offset, dtype=np.float16),
+                expert_logits=np.zeros((1, 15, 1), dtype=np.float32),
+                starts=np.asarray([0], dtype=np.int64),
+                length=240,
+                sequence_stats=np.zeros(12, dtype=np.float32),
+                token_sha256=f"synthetic-{sid}",
+                expert_names=("P1",),
+            )
+        with mock.patch.object(
+            torch.cuda,
+            "is_available",
+            return_value=False,
+        ):
+            for mode, gate_dim in (("P2", 2), ("APP", None), ("gate-only", 1)):
+                probabilities, gates, receipt = model.train_predict_seed(
+                    mode=mode,
+                    seed=20261208,
+                    train_records=[{"id": "train", "group_id": "g-train"}],
+                    test_records=[{"id": "heldout", "group_id": "g-heldout"}],
+                    train_labels={"train": train_label},
+                    inputs_by_id=input_by_id,
+                    transformed_context_by_id={
+                        "train": np.zeros(12, dtype=np.float32),
+                        "heldout": np.zeros(12, dtype=np.float32),
+                    },
+                    recipe=recipe,
+                    device="cpu",
+                )
+                self.assertEqual(set(probabilities), {"heldout"})
+                self.assertEqual(probabilities["heldout"].shape, (240,))
+                self.assertTrue(np.isfinite(probabilities["heldout"]).all())
+                self.assertTrue(np.all((probabilities["heldout"] >= 0) & (
+                    probabilities["heldout"] <= 1
+                )))
+                if gate_dim is None:
+                    self.assertEqual(gates, {})
+                else:
+                    self.assertEqual(gates["heldout"].shape, (gate_dim,))
+                    np.testing.assert_allclose(
+                        gates["heldout"].sum(), 1.0, atol=1e-6
+                    )
+                self.assertEqual(receipt["status"], "PASS_TRAINED")
+                self.assertEqual(receipt["train_ids"], ["train"])
+                self.assertEqual(receipt["test_ids"], ["heldout"])
+
+    def test_outer_test_labels_do_not_reach_that_fold_trainer(self):
+        records = synthetic_records()
+        phase1 = make_phase1_result(records)
+        token_inputs = synthetic_token_inputs(records)
+        context = {
+            row["id"]: np.arange(12, dtype=np.float32) + i
+            for i, row in enumerate(records)
+        }
+        folds = s7.make_outer_folds(records)
+        fold1_test = set(folds[1])
+        original_labels = {
+            row["id"]: np.tile(
+                np.asarray([0, 0, 1, 0], dtype=np.uint8), 90
+            )
+            for row in records
+        }
+        changed_labels = {sid: value.copy() for sid, value in original_labels.items()}
+        for sid in fold1_test:
+            changed_labels[sid][:] = 1 - changed_labels[sid]
+        observed_training_rows = []
+
+        def fake_train(**kwargs):
+            train_ids = [row["id"] for row in kwargs["train_records"]]
+            test_ids = [row["id"] for row in kwargs["test_records"]]
+            self.assertEqual(set(kwargs["train_labels"]), set(train_ids))
+            self.assertFalse(set(test_ids) & set(kwargs["train_labels"]))
+            observed_training_rows.append((set(train_ids), set(test_ids)))
+            influence = float(np.mean([
+                kwargs["train_labels"][sid].mean() for sid in train_ids
+            ]))
+            mode_offset = {
+                "P2": 0.03,
+                "APP": 0.02,
+                "gate-only": 0.01,
+            }[kwargs["mode"]]
+            scores = {
+                sid: np.full(
+                    kwargs["inputs_by_id"][sid].length,
+                    0.4 + mode_offset + 0.01 * influence,
+                    dtype=np.float32,
+                )
+                for sid in test_ids
+            }
+            gates = {
+                sid: np.full(
+                    kwargs["inputs_by_id"][sid].expert_logits.shape[-1]
+                    + (1 if kwargs["mode"] == "P2" else 0),
+                    1.0 / (
+                        kwargs["inputs_by_id"][sid].expert_logits.shape[-1]
+                        + (1 if kwargs["mode"] == "P2" else 0)
+                    ),
+                    dtype=np.float32,
+                )
+                for sid in test_ids
+            }
+            return scores, gates, {
+                "status": "PASS_TRAINED",
+                "mode": kwargs["mode"],
+                "seed": kwargs["seed"],
+                "train_ids": train_ids,
+                "test_ids": test_ids,
+            }
+
+        with tempfile.TemporaryDirectory() as temp:
+            first = pipeline.run_nested_training(
+                records=records,
+                phase1_result=phase1,
+                point_score_store=SyntheticPointStore(records),
+                token_inputs_by_id=token_inputs,
+                context_stats_by_id=context,
+                context_receipt={"synthetic_only": True},
+                labels_by_id=original_labels,
+                seeds=(17,),
+                modes=("P2", "APP", "gate-only"),
+                device="cpu",
+                output_dir=Path(temp) / "first",
+                train_one=fake_train,
+                allow_synthetic_context=True,
+            )
+            second = pipeline.run_nested_training(
+                records=records,
+                phase1_result=phase1,
+                point_score_store=SyntheticPointStore(records),
+                token_inputs_by_id=token_inputs,
+                context_stats_by_id=context,
+                context_receipt={"synthetic_only": True},
+                labels_by_id=changed_labels,
+                seeds=(17,),
+                modes=("P2", "APP", "gate-only"),
+                device="cpu",
+                output_dir=Path(temp) / "second",
+                train_one=fake_train,
+                allow_synthetic_context=True,
+            )
+            score_methods = {
+                **first["scores_by_mode"],
+                "P1": first["baseline_scores"]["P1"],
+                "B0": first["baseline_scores"]["B0"],
+            }
+            raw_x = {
+                row["id"]: np.linspace(0.0, 1.0, row["T"], dtype=np.float64)
+                for row in records
+            }
+            evaluated = ev.summarize_oof(
+                scores_by_method=score_methods,
+                labels_by_id=original_labels,
+                raw_x_by_id=raw_x,
+                records=records,
+                s4_metrics=EvaluationContracts.FakeOfficialMetrics,
+                gates_by_mode=first["gates_by_mode"],
+                expert_names_by_id=first["expert_names_by_id"],
+            )
+            evaluation_files = ev.write_evaluation_result(
+                evaluated, Path(temp) / "evaluation"
+            )
+            self.assertEqual(evaluated["cohort_n"], len(records))
+            self.assertTrue(Path(evaluation_files["json"]).is_file())
+        for sid in fold1_test:
+            np.testing.assert_array_equal(
+                first["scores_by_mode"]["P2"][sid],
+                second["scores_by_mode"]["P2"][sid],
+            )
+        self.assertEqual(len(observed_training_rows), 30)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
