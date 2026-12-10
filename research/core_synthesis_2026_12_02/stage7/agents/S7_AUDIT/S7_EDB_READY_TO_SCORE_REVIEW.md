@@ -1,0 +1,251 @@
+# EDB `READY_TO_SCORE` 程式審查（S7_EDB_READY_TO_SCORE_REVIEW）
+
+審查日期：2026-12-11。依據：`PREREG_S7_EDB.md` §6 第 5.5 點、§7 第 7 點與修正案 S7-EDB-A1／A2／A3；`stage5/reviews/S5_REVIEW_R11.md` §6、§10。
+審查對象：`stage7/agents/S7_EDB/` 於 HEAD `efc8a7e` 的內容（工作樹乾淨，無未 commit 的修改）。以下路徑都以 `research/core_synthesis_2026_12_02/stage7/agents/S7_EDB/` 為根；`PREREG`＝`stage7/PREREG_S7_EDB.md`。
+
+## 0. 範圍與做過的事
+
+- **只讀**。沒有執行 exporter、orchestrator 或 evaluator 的任何入口；沒有開啟任何 EDB 標註、標籤或訊號；沒有 ssh；沒有修改其他檔案；沒有 commit／push。
+- 讀過：orchestrator、evaluator、converter、exporter、MDD CLI、`run_s7_edb_audit.py`、`test_s7_edb_preparation.py`（16 項）、凍結收據、sanitized 收據鏈、授權檔、稽核摘要、`stage4/harness/s4_metrics.py::evaluate_one` 的窗長取得方式。
+- **做過的機械核對**
+  - 用 `git show 6da9b33:./…` 取出 A1 凍結的 converter，SHA-256 開頭 `6f11505d`，與 A1 所記相符；與目前檔案做 diff（見 §Q6）。
+  - 核對 core／codebook／稽核入口 3 個 SHA 與 A1 版逐一相同（`3fcc4f27`、`b71fa0b9`、`e905ecef`）。
+  - 核對 evaluator、exporter、orchestrator、MDD CLI、測試檔的目前 SHA 與兩份凍結收據相符。
+  - 以 `python3 -B -m unittest` 在本機跑兩個測試檔（不寫 bytecode）。結果是 **41 項中 40 項通過、1 項失敗**，見 S-2。
+  - 讀取 sanitized 收據鏈與稽核摘要，只做欄位與 SHA 核對；用 orchestrator 自己的函式 `_read_roster`、`_group_pair_digest` 重算名冊與群摘要，與鏈中記載相符。
+
+## 摘要
+
+| 等級 | 項數 |
+|---|---|
+| 【嚴重】 | 2 |
+| 【中】 | 10（M-1～M-8、M-10、M-11；M-9 空號） |
+| 【輕】 | 8 |
+
+**結論：`FIX_BEFORE_SCORE`。**
+
+- 正面：A2 要求的各項資料流與規則多數已正確實作並有合成測試——2% 閘門在標籤之前、5% 閘門用 B0 與最終組合的聯集、分母是 INCLUDE 記錄中的可定義段、契約排除不補零、單位門檻用最後納入分析的群數、A3 的 converter 改動沒有動標籤規則。
+- 擋住的原因：**orchestrator 在正式環境下不可能放行**（S-1、S-2），而且 R11 §10 清單裡幾項「機器核對」還停在自述欄位或欄位格式。這些都不是計分端接線，是現有工具本身的缺陷；修正會改變 orchestrator 的 SHA，所以需要一輪針對變更檔案的增量審查。
+- 計分端接線（Q4）整體尚未實作；那是預期的缺口（依賴最終組合），列在 M-10，不是這次判 FIX 的原因。
+
+---
+
+## 1. 【嚴重】
+
+### S-1【嚴重】GitHub 推送驗證是自我指涉，正式環境永遠通不過
+`s7_edb_unseal_orchestrator.py:359-360, 422-423`
+
+- `verify_github_pushed_receipt` 從**分數收據內部**讀 `github_commit_sha` 與 `github_path`，再要求 GitHub 上該 commit 的該檔案位元組**等於本機收據位元組**（`:422`）。
+- 收據的內容包含「它自己所在 commit 的 SHA」；commit SHA 由 tree 決定，tree 包含這份收據的內容。這是不動點，實務上不可能成立。
+- 所以真實流程只有兩種結果：本檢查永遠 `PrelabelGateError`（fail-closed，但等於沒有正式入口）；或有人注入一個替代 verifier（見 M-2），繞過這一關。
+- 測試完全沒有觸及：`test_s7_edb_preparation.py:643-644` 寫入 `"b"*40`，`:719, :829` 以 lambda 取代 verifier；`verify_github_pushed_receipt` 本身沒有任何測試，連使用假的 `opener` 的測試都沒有。
+- **建議修法**
+  - commit SHA 放在收據**之外**：以獨立的「推送證明」檔（內含分數收據的 SHA-256 與 commit SHA；本身後續再 commit）或命令列參數傳入，並寫進 ledger。
+  - 驗證：該 commit 存在；它是 GitHub 預設分支的祖先（現有 `compare` 邏輯可保留）；該 commit 的 `github_path` 檔案位元組等於本機收據；commit 時間早於 ledger 預約時間。
+  - 補測試：以假 `opener` 跑完整條 `verify_github_pushed_receipt`，包含「位元組不同」「不是祖先」「HTTP 失敗」。
+
+### S-2【嚴重】orchestrator 會拒絕已 commit 的真實 sanitized 收據鏈；測試現在有 1 項失敗
+`s7_edb_unseal_orchestrator.py:688-701`；`test_s7_edb_preparation.py:176-230, 735-757`；`s7_edb_sanitized_receipt_chain_v1.json`
+
+- `validate_prelabel_contract` 要求 `successful_audit.wrapper_sha256`（`:696`）。真實鏈的 `successful_audit` 沒有這個欄位；wrapper SHA 放在 `audit_tools.custody_wrapper_sha256`。我用 orchestrator 自己的 `SHA256_RE` 與同一條件跑過真實鏈：**不通過**。
+- 測試的 fixture 自行造出符合 orchestrator 的欄位（`test…:176-230`），所以合成測試全過，真實收據卻不符：fixture 與真實產物的 schema 已經分岔。
+- 實際後果：本機跑 41 項測試，`test_incomplete_sanitized_chain_stops_before_github_or_labels`（`:735-757`）失敗。原本它拿「當時仍不完整的公開收據鏈」當負例；收據鏈後來在 `efc8a7e` 補齊，它不再因「不完整」而失敗，改因 `wrapper_sha256` 缺漏而失敗，錯誤訊息與預期不符。
+- 這也使兩份凍結收據中的「41 項通過」（`s7_edb_custody_evaluator_freeze_receipt_v1.json`、`s7_edb_signal_exporter_freeze_receipt_v1.json`）不再成立（現在是 40／41）；收據同時仍寫 `sanitized_receipt_chain_status: INCOMPLETE_…`，已過時（見 L-6）。
+- **建議修法**
+  - 讓驗證器依真實鏈的欄位（`audit_tools.custody_wrapper_sha256`）；不要為了遷就驗證器而改已 commit 的鏈。
+  - 測試改為：（a）直接載入**已 commit 的真實鏈**並斷言通過（與真實名冊、群摘要核對）；（b）另寫一個刻意缺欄位的負例；（c）把「不完整」負例改成自造的 `status: INCOMPLETE` 鏈，不再依賴會隨 repo 演進的檔案。
+  - 凍結收據的測試數與狀態在修完之後重寫。
+
+---
+
+## 2. 逐項回答
+
+### Q1 orchestrator 是否以機器核對 A2 第 4 點？有沒有繞過路徑？
+
+**已實作並機器核對（`validate_prelabel_contract`，`:466-769`）**
+
+| A2 第 4 點條件 | 實作位置 | 狀態 |
+|---|---|---|
+| 第一次完整 DEV 判定 ≥ `POSITIVE_SMALL` | `:490-502`（`run_ordinal == 1`、`complete`、`classification ∈ {POSITIVE_SMALL, COMBINATION_EFFECTIVE}`） | 有，但**只檢查自述 JSON**（M-1） |
+| 最終組合 ≠ B0 | `:503-508, 526-533`；分數收據的臂清單 `:229-238` | 有（`is_b0` 與臂名；自述） |
+| 授權 V2 | `:627-642`；授權檔 SHA 綁在 readiness `:656` | 有 |
+| 組合與依賴已凍結 | `:524-560`、`_verify_dependency_hashes :439-463`、角色 SHA 對現行程式 `:561-570` | 有，且嚴謹 |
+| 分數收據已 push、以 GitHub SHA 驗證 | `:350-436, 755-760` | **無法通過**（S-1） |
+| 一次性 ledger | `:772-802`；`O_CREAT|O_EXCL`；`:1139` | 有，但語義與 D-6 衝突（M-3） |
+| 解封前後 hash | 前：`:1078-1112`；中：`:1177-1202`；後：`:1216-1262` | 有，涵蓋收據位元組、標籤檔、依賴、程式角色 SHA、分數與訊號輸入、GitHub 綁定 |
+
+**順序（已核對）**：讀全部收據 → `validate_prelabel_contract` → `validate_score_preflight`（2%）→ 輸出路徑衝突檢查 → 預約 ledger（`:1139`）→ **之後**才呼叫載入標註的函式（`:1143-1150`）。標籤之前的所有閘門都在 ledger 預約之前，順序正確。
+
+**繞過路徑**（程式層；CLI 沒有）
+- **M-2【中】** `run_unseal` 公開簽名含 `github_verifier`、`annotation_loader`、`evaluate_one`、`expected_records`、`expected_groups`、`segment_count`、`segment_length`、`custody_root`、`repository`（`:1004-1014`）。任何呼叫端可以傳入假 verifier 與假 loader 來跳過 GitHub 核對、換掉資料來源、縮小名冊要求（`:1049-1056` 依 `expected_*` 關掉 production 名冊檢查）。CLI（`main :1379-1445`）沒有暴露這些參數，但「沒有任何路徑」不成立。建議：把可注入版本改成 `_run_unseal_for_tests`，公開的 `run_unseal` 不接受這些參數，並固定常數。
+- **M-2b** `evaluator.evaluate_from_custody`（`s7_edb_custody_evaluator.py:994-1032`）仍是可匯入的裸入口：給它標籤收據與標籤檔就會計分，不檢查 ledger、不驗解封前後 hash。它不能自己產生標籤，所以不是讀標註的路徑，但繞過了 A2 第 4 點。建議刪除，或改成只在 ledger 已有 `UNSEAL_COMPLETED` 事件時才可用（同時是 D-6 的重算入口，見 M-3）。
+- **M-2c** `converter.build_label_bundle`（`edb_s7_label_converter.py:104-255`）與 `_load_custody_annotations`（`orchestrator:805-875`）可被直接呼叫產生標籤。這是保管程序問題，程式碼層無法擋；保管人與建模端同帳號時（PREREG §6.5）靠權限與 ledger 補強（見 M-5）。
+
+### Q2 2% 閘門、5% 閘門與 R11 的兩個反例
+
+- **2% 閘門在讀取任何標籤之前**：是。`validate_score_preflight :208-337` 讀完 89×45×臂，檢查段集合完整（`_receipt_file_map :133-139`）、每個分數檔的 SHA 與長度（`:302-307`）、窗長範圍（`:272-274`）、來源訊號 SHA 綁定（`:270-271`）、檔案目錄與清單一致（`:313-314`）、逐臂宣告失敗率 ≤ 2%（`:323-326`）。呼叫位置在預約 ledger 之前（`:1101-1112`）。**符合。**
+- **5% 閘門**：`evaluate_score_receipt :659-680`。分子是 B0 與最終組合兩臂失敗段的聯集（`:670-676`），分母是 INCLUDE 記錄中「同時有正例與負例」的段（`definable_segments`，`:573-582`），> 5% 判 `TRANSFER_BLOCKED_COMPUTE`（`:680, 906-907`）。留一法臂各自與 B0 取共同成功段（`pair_summary :682-750`），不影響主要對比的段。**符合 A2 第 2 點。**
+- **R11 的兩個反例**
+  - 「FINAL 有 2 段 NaN（4.44%）仍通過 5% 閘門」：`test…:708-733`；2 段 NaN 在 orchestrator 預檢被擋（`:308-309, 319-322`），且 ledger 與標籤路徑都沒有建立。通過。（evaluator 內部對非有限分數是 `ValueError`，不計入失敗，見 `:300-301`。）
+  - 「B0 與 FINAL 各 2/45 不同段失敗，聯集 8.89%」：`test…:1377-1513`；斷言各臂 2/45、聯集 4/45＋留一法 33 段、狀態 `TRANSFER_BLOCKED_COMPUTE`。通過。
+  - 另有 `test…:759-780` 測 `failed_arms` 超過 2%。
+- 備註（L-1）：預檢對非有限值零容忍，比 PREREG §6.6／A2 第 3 點的「> 2%」嚴格；評分器必須把失敗段寫成 `failed_arms`，不能留下 NaN 陣列。邊界值（80／81 段）沒有測試。
+
+### Q3 記錄層級 disposition 是否端到端接通？有沒有補零？
+
+- **converter**：`build_label_bundle :104-255`。被排除的記錄只有 disposition 與 parser provenance，**沒有標籤檔**（`:186-195`，`continue` 在寫檔之前）；全域類別（`NEW_STYLE`、`AMBIGUOUS_CHANNEL`）與未知類別丟 `LabelContractBlocked`（`:164-176`）；總體閘門 20%／30 群（`:231-237`）；先寫到暫存目錄再 `os.replace`（`:149-153, 238`），失敗不留部分標籤。
+- **evaluator**：`_label_dispositions :192-246` 檢查 `INCLUDE`／`CONTRACT_EXCLUDED` 與具名類別、parser provenance、計數一致；標籤只要求涵蓋 INCLUDE 記錄（`:493-497`）；排除記錄若出現標籤檔就拒絕（`:498-500`）；排除、單類段與計算失敗分開計數（`:534-537, 574-579, 659-665`）。
+- **orchestrator**：`_validate_generated_label_provenance :888-909`、`_verify_label_files :912-961` 只對 INCLUDE 的記錄核對檔案清單。
+- **端到端測試**：`test…:1215-1375` 走 converter → evaluator，含 AMBIGUOUS_NOTE_EPISODE、UNPAIRED_ST_START、無標記記錄、跨段事件，並斷言排除記錄的 token 不出現在輸出（`:1374-1375`）。**符合 R11-6D。**
+- 缺口（見 M-11）：orchestrator 的成功路徑測試（`:782-878`）只有 30 筆全部 INCLUDE、0 筆排除；「含 CONTRACT_EXCLUDED 的記錄走完整個 orchestrator」沒有測。
+- 備註：INCLUDE 但沒有任何第 0 訊號標記的記錄（稽核有 9 筆）會得到全零標籤，這是真實的「全正常」，不是補零；它只進單類段計數。
+
+### Q4 EDB scorer 接線：未實作（列為缺口，不影響本次 FIX 的主因）
+
+倉庫中沒有任何程式產生以下收據或執行以下動作：
+1. **EDB 版串流計分器**：PREREG §3 與 §7 第 2 點要求以「分段輸入雜湊」取代 S4 artifact 的核對。現有 `stage7/agents/S7_P1/encode_s7_stream.py` 仍呼叫 `validate_s4_artifact_cohort`（`:392-395, 427-442`）；`stage7/agents/` 的其他目錄沒有 EDB 計分程式（以 grep `edb` 驗證，僅命中 `S7_P1` 的 b0 parity 報告）。
+2. **兩個獨立程序的位元重現檢查**（PREREG §7 第 2 點，2–3 段合成或非 EDB ECG 樣段）：沒有實作。
+3. **分數收據 `S7_EDB_SCORE_RECEIPT_V1` 的產生者**：evaluator 與 orchestrator 只消費它；沒有生成器。
+4. **最終凍結收據 `S7_EDB_FINAL_FREEZE_RECEIPT_V1`、DEV 資格收據 `S7_EDB_PREUNSEAL_ELIGIBILITY_V1`、保管邊界收據 `S7_EDB_CUSTODY_BOUNDARY_V1`** 的產生者：同樣只有消費端。
+5. **B0 與 DEV pilot 一致的 SHA 核對**：`final_freeze.scorer.b0_compatibility_status` 只是自述字串（`orchestrator:615-625`），沒有連到 `S7_P1/b0_parity.json` 的產物。
+6. 窗長：PREREG §3 M-1 要求由建模端在分數凍結時以 `find_length_rank` 計算；orchestrator 只檢查範圍（`:272-274`），產生者不存在。
+
+**M-10【中】** 上列是依賴最終組合與 scorer 的預期缺口，要等組合凍結之後才能審。第二輪 `READY_TO_SCORE` 需要檢視：EDB 計分器程式、這四種收據的產生者與其測試、位元重現檢查結果。
+
+### Q5 保管邊界
+
+- **exporter 從不開 `.atr`**：就程式碼而言成立。`s7_edb_signal_exporter.py` 只讀 `.hea`（`_header_dat_files :65-105`，檢查每個訊號檔都是本地 `.dat`），訊號走 `wfdb.rdrecord(channels=[0], physical=True)`（`:135-140`）；沒有 `rdann`、沒有 `.atr` 字串；匯出收據禁止目錄含 `.atr` 或 `.hea`（`write_export_receipt :219-220`）；收據必須涵蓋完整 89×45，並與實際目錄逐檔核對（`:188-218`）。
+- **M-6【中】** 證據只有靜態字串檢查：`test…:361-368` 只斷言原始碼不含 `"rdann("`。這擋不住別名、動態呼叫或 wfdb 內部讀檔。建議在 kuo 上以**執行期證據**補強並寫入匯出收據：（a）把 `.atr` 設為不可讀（或複製一份不含 `.atr` 的目錄）後跑完整匯出；或（b）以 `strace -f -e trace=openat`／`fs_usage` 記錄實際開啟的檔案清單並雜湊；清單中不得有 `.atr`。
+- **M-5【中】「建模端沒有標註目錄的讀取權限」沒有實測工具。** orchestrator 只檢查收據欄位的格式（`:571-614`：`status == "VERIFIED"`、布林欄位、`performed_at_utc` 格式、兩個 64 位十六進位字串），不核對任何實測結果；測試的 fixture 以 `"4"*64`、`"5"*64` 當作 command 與 ACL 的雜湊（`test…:87-102`）。倉庫中沒有執行「以建模端身分嘗試讀取標註目錄並被拒」的程式。建議：寫一個保管端的小工具，以建模端身分（或同一帳號的受限環境）嘗試 `open`／`listdir`，記錄 errno、帳號、ACL 與命令本身的雜湊並寫入收據；若同帳號，如實揭露並附補償控制的核對（PREREG §6 第 5 點）。
+
+### Q6 converter 的 A3 更新是否沒有改變標籤規則？
+
+**是，已逐位元組核對。**
+- A1 凍結版 `6f11505d…`（`git show 6da9b33:./…` 取出重算相符）與目前 `4b85c4df…` 做 diff：
+  - `convert_record` 與 `segment_mask`（含 `load_frozen_codebook`）兩者之間的程式段**逐字相同**（`diff` 無輸出）。
+  - 其餘變更全是新增：匯入（`hashlib`、`json`、`os`、`re`、`tempfile`、`dataclass`、`numpy`、`EDBRecordError`）、常數與類別、`_sha256_file`、`_write_npy`、`build_label_bundle`。
+- `build_label_bundle` 只呼叫 `convert_record`（`:159`）→ 共用核心 `parse_record`／`point_labels_by_signal`；取 `masks[0]`（第 0 訊號，`:197`）；類別對應與稽核入口一致：先看全域類別（`:166`），歧義優先於未配對（`:178-185`；稽核入口的對應見 `run_s7_edb_audit.py:75-87`）。
+- core、codebook、稽核入口的 SHA 與 A1 版相同（見 §0）。
+- 所以「稽核 PASS（11/89）仍然有效」的論證成立。
+- **M-4【中】相關但不是標籤規則**：稽核時實際把 `.atr` 讀成 `Annotation` 物件的程式沒有被綁定。`run_s7_edb_audit.py:1-3` 明說它不開檔，由呼叫端提供迭代器；收據鏈的 `custody_wrapper_sha256` 與稽核入口 SHA **是同一個值**（`e905ecef…`），而收據鏈所指的 wrapper 路徑也是同一個檔名。換言之，稽核當時的載入程式（`wfdb.rdann` 欄位對應、`aux_note`／`chan` 取法）沒有被鎖定；解封時用的 `_load_custody_annotations`（`orchestrator:805-875`）是**新寫的**，只用 mock 測過。若兩者在 `chan`、`aux_note`（含 `None` 與 NUL 填充）或 `symbol` 的處理上不同，同一份 `.atr` 可能得到不同的 disposition，而 orchestrator 不會察覺。
+  - 建議：在標籤產生之後、算指標之前，以**稽核摘要**做三道 tripwire：`contract_excluded_records == 11`（8 歧義＋3 未配對）、`effective_subject_groups_with_signal0_intervals == 62`、各排除類別的記錄數與 `s7_edb_audit_summary_v1.json` 相同（該摘要的 SHA 已綁在鏈中 `successful_audit.audit_summary_sha256`）。不符就停止、不進指標。
+
+### Q7 輸出表、單位門檻、MDD
+
+- **輸出表（A2 第 7 點）**：`evaluate_score_receipt :928-991` 與 `write_group_output_table :1301-1343` 已含：逐群差值、有效 n、群內記錄數與段數（含共同成功段數）、正例率、邊界切開的事件數、排除計數（依類別）、AP（`:778-807`）、lab VUS-PR（sw = 100，`:803-807`）、候選預算召回 1%／5%（`:257-270, 778-824`）、失敗段記 0 與記最壞情形（`:866-889`）、窗長中位數與落到 125 的比例（`:965-972`）、sw = 100／250 敏感度（`:826-862`）。
+- **單位門檻**：以最後實際納入分析的群數 `effective_groups = len(group_rows)`（`:753`，只含至少有一個記錄具共同成功可定義段的群），< 30 → `INSUFFICIENT_UNITS`、30–39 → `EXPLORATORY_` 前綴（`_decision :377-394`）。不是稽核的 62。成功路徑測試在 n = 30 得到 `EXPLORATORY_TRANSFER_SUPPORTED`（`test…:839-840`）。**符合。** 缺少 n < 30 與 n = 40 邊界的測試（M-11）。
+- **CI 與判定**：10,000 次群重抽、seed 202712100710、百分位 95%（`:891-905`）；端點為 0 視為未大於 0（`:388, 390`）。**符合。**
+- **MDD（A2 第 8 點）**：`calculate_mdd :1346-1376` 與 `calculate_s7_edb_mdd.py`：樣本 SD（`ddof=1`）、(1.96 + 0.84)·σ/√n、σ ∈ {.05, .10, .15, .20} 網格、「方差不可移轉」的限制文字。n = 62 時我手算 .017779、.035560、.053340、.071119，與 R11-6G 的表一致。**公式與網格符合。** 缺口見 M-8。
+
+---
+
+## 3. 【中】項
+
+### M-1【中】DEV 判定與其他前置收據是自述 JSON，沒有綁定到已 push 的證據
+`s7_edb_unseal_orchestrator.py:490-502, 644-667, 733-738`
+
+- `first_complete_dev_run.classification`、`run_ordinal`、`runner_sha256` 只做格式檢查；沒有任何檢查把它連到 DEV 的實際結果檔，也沒有檢查 runner 已含 S7-A4 第 2(d) 點的 NaN 修正（PREREG §1(a)）。
+- 已 push 的分數收據綁定了 `frozen_combination_commit_sha`、`final_freeze_receipt_sha256`、依賴與名冊（`:733-745`），但**沒有**綁定 eligibility、readiness、授權、sanitized 鏈、MDD 的 SHA。這些檔案在解封當天可以被換掉而 GitHub 上的紀錄看不出來。
+- `readiness.reviewer_model` 是任何人都能寫的字串（`:647`）；時序（READY_TO_SCORE 必須早於分數凍結）也無法由收據證明。
+- 建議：分數收據（會被 push）加入 `eligibility_receipt_sha256`、`dev_result_artifact_sha256`（DEV 結果檔也要 commit）、`readiness_receipt_sha256`、`authorization_sha256`、`sanitized_chain_sha256`、`mdd_receipt_sha256`；readiness 收據綁定本審查文件的 git blob SHA，驗證器檢查該文件最後一行。
+
+### M-2【中】`run_unseal` 與 `evaluate_from_custody` 的程式層繞過
+見 §Q1。
+
+### M-3【中】一次性 ledger 與 PREREG §6 第 8 點（D-6）衝突，且沒有重算入口
+`s7_edb_unseal_orchestrator.py:790-802, 1139-1150, 1286-1298`；`s7_edb_custody_evaluator.py:994-1032`
+
+- 任何例外（包括載入階段在**第一次開啟 `.atr` 之前**就發生的，例如金鑰檔、`wfdb` 匯入、RECORDS 清單的問題）都寫入 `label_access_started: True`（`:1294`），而 ledger 一旦存在就永遠被拒（`:791-792`）。D-6 明說：標籤打開之前的失敗可以機械式修正並記錄；標籤打開之後只能「對同一批凍結分數重算」。
+- 目前沒有任何入口可以「重算」：orchestrator 被 ledger 擋住，`evaluate_from_custody` 是不受控的裸函式（M-2b）。
+- 首次對真實資料跑 `_load_custody_annotations` 失敗的機率不低（M-4），一次失敗就把唯一的機會用掉，只能手動刪 ledger，這反而破壞一次性。
+- 評估階段才會發現的檢查（例如訊號收據多出名冊以外的項目：`_receipt_file_map :99-140` 對 `export_directory_files` 直接 `return entries`，跳過完整格網檢查，評估器在 `:486-487` 才檢查）也會用掉 ledger。
+- 建議：
+  - ledger 事件區分 `label_access_started`：只有在第一次 `rdann` 被呼叫時才設為 true；
+  - 之前的失敗允許追加 `RETRY_AFTER_PRELABEL_FAILURE`（記錄例外類型與當時程式 SHA）；
+  - 之後的失敗只允許走受 ledger 控管的 `recompute_from_persisted_labels` 入口：重新驗證收據、使用已持久化的標籤與分數、不重新讀標註、寫入 ledger；
+  - 預檢補上訊號收據的完整格網檢查（`set(signal_map) == roster × 45`）。
+
+### M-4【中】標註載入程式與稽核時的載入程式沒有被綁定、也沒有 tripwire
+見 §Q6。
+
+### M-5【中】權限實測工具不存在
+見 §Q5。
+
+### M-6【中】exporter 的「不開 `.atr`」只有靜態證據
+見 §Q5。
+
+### M-7【中】評估結果不可跨程序重現（雜湊種子）
+`s7_edb_custody_evaluator.py:203, 246, 684, 703-705, 782, 893-896`
+
+- `_label_dispositions` 回傳的 `included` 是 `set[str]`（`:203, 214, 246`）；`pair_summary` 以 `for token in included_tokens`（`:684`）迭代，依序建立 `per_record`、`grouped`、`group_rows`，最後以 `primary_pair["groups"].values()` 組成 bootstrap 的 `group_differences`（`:893-896`）。字串的雜湊值隨 `PYTHONHASHSEED` 變，所以每個程序中群的順序不同；bootstrap 以固定 seed 產生相同的索引矩陣，套在不同順序的陣列上會得到**不同的 CI 端點**（點估計只有浮點加總順序的差）。`definable_keys` 也是 set（`:654-658`），影響 AP 與 lab VUS-PR 的加總順序。
+- 這違反 D-6 的「修正前後的結果都保留、對同一批凍結分數重算」所需的可比性，也使 PREREG §6 第 6–8 點的重現性無法驗證。
+- 本項由程式閱讀推論；我沒有實跑 evaluator。確認「集合迭代順序隨 `PYTHONHASHSEED` 改變」是 Python 的已知行為，我用兩個種子跑過一個等價的小例子，順序確實不同。
+- 建議：所有聚合前 `sorted(...)`（記錄、群、`definable_keys`）；加測試：在兩個不同 `PYTHONHASHSEED` 的子程序中跑同一個合成輸入，比較整份輸出 JSON 的 SHA-256。
+
+### M-8【中】MDD 在任何 EDB 分數之前寫入，但 orchestrator 不強制
+`calculate_s7_edb_mdd.py:21-40`；`orchestrator:466-769`；`PREREG §4, §6 第 6 點、A2 第 8 點`
+
+- PREREG §6 第 6 點要求最小可偵測差列入分數收據；orchestrator 的 `validate_prelabel_contract` 沒有任何檢查 MDD 收據是否存在或是否綁在已 push 的分數收據（`grep -n mdd` 只命中 `calculate_mdd` 函式本身）。
+- 輸入的 `S7_EDB_DEV_GROUP_DIFFERENCES_V1` 沒有產生者；n 是命令列手填的整數（`--effective-edb-groups`），沒有與稽核摘要的 62 綁定；輸出沒有雜湊綁定 DEV 結果檔（有 `dev_artifact_sha256`，但沒有任何人檢查）。
+- 建議：把 `mdd_receipt_sha256` 納入分數收據（M-1），orchestrator 驗證其存在、`dev_artifact_sha256` 與已 commit 的 DEV 結果檔一致、`effective_edb_groups` 等於稽核摘要的 62。
+
+### M-10【中】計分端接線缺口
+見 §Q4（預期缺口）。
+
+### M-11【中】orchestrator 測試太薄
+`test_s7_edb_preparation.py:458-889`
+
+orchestrator 只有 5 個測試（NaN 閘門、不完整的收據鏈、2% 失敗、成功路徑、MDD）。沒有覆蓋：
+- DEV 判定 `NO_GAIN`／`run_ordinal != 1`／`is_b0 == true`／組合與臂不一致；
+- 授權欄位被改、readiness 缺席或綁定舊 SHA、依賴被改、程式角色 SHA 不符、權限收據不完整；
+- 第二次執行被既有 ledger 拒絕；
+- 解封後輸入被改（標籤檔、收據、依賴）；
+- 含 CONTRACT_EXCLUDED 的記錄走完整個 orchestrator；
+- 單位門檻 n < 30、n = 30–39、n ≥ 40 的判定；
+- 2% 邊界（80／81 段）；
+- 真實鏈的載入（S-2）與 `verify_github_pushed_receipt`（S-1）。
+
+---
+
+## 4. 【輕】項
+
+- **L-1** 預檢對非有限值零容忍（`orchestrator:308-322`），比 PREREG §6 第 6 點嚴格；將來的計分器必須把失敗寫成 `failed_arms`。文件中寫明；補 80／81 段邊界測試。
+- **L-2** `verify_github_pushed_receipt` 的原始檔抓取沒有帶 token（`:416-418`），私有倉庫會失敗；repo 名稱含 `.` 的正則（`:372-375`）會誤判。建議改用 `GET /repos/{r}/contents/{path}?ref={commit}`（Accept raw）。
+- **L-3** PREREG §5 的輸出有三項沒有出現在摘要（`evaluator:928-991`）：依導程的描述性分層（名冊沒有導程欄位）、被排除記錄的異常點與事件比例（排除記錄沒有標籤，本質上無法產生）、成本與牆鐘時間。請以具名修正案宣告不產出，不要沉默略過。
+- **L-4** `failed_worst_case` 固定為 −1.0（`evaluator:867`）；這是最悲觀的上界，沒有在 PREREG 定義。寫入輸出的 `semantics` 欄位。
+- **L-5** `custody_root` 可由命令列改變（`orchestrator:1018-1034`），ledger 的 canonical 路徑隨之改變；建議把期望的 custody 路徑寫死或綁入授權檔。
+- **L-6** 兩份凍結收據過時：測試通過數寫 41；`computation_failure_categories` 只列 5 類，而評估器有 6 類（多 `score_computation_failure`）；evaluator 收據仍寫 `sanitized_receipt_chain_status: INCOMPLETE_…` 與 `readiness_review_status: PENDING…`。修完 S-2 後重寫。
+- **L-7** 最終凍結收據只透過分數收據間接受 GitHub 驗證，沒有單獨驗證「已 push 且早於分數收據」（PREREG §6 第 4、6 點的時序）。
+- **L-8** 沒有記錄解封前閘門失敗的次數與原因（D-6 要求「可以機械式修正並記錄」）；建議以不含標籤資訊的附加日誌記錄例外類型與當時程式 SHA。
+
+---
+
+## 5. R11 §10 清單的對應
+
+| R11 §10 項 | 狀態 |
+|---|---|
+| 完成 custody record disposition 接線 | **完成**（converter → evaluator 有端到端測試；orchestrator 路徑少 CONTRACT_EXCLUDED 測試，M-11） |
+| 補 labels 之前的 2% 分數預檢 | **完成**（順序、檢查項與測試都正確；L-1 為備註） |
+| 完成 Stage 7 專用正式入口 | **未完成**：S-1、S-2 使它在正式環境不可能放行；M-1、M-2、M-3 |
+| 固定 5% 閘門的分母與聯集規則 | **完成**，並有反例測試 |
+| 補 sanitized header／audit 收據鏈 | 收據鏈已 commit，**但 orchestrator 不接受它**（S-2）；載入程式未綁定（M-4） |
+| 完成 EDB scorer 接線、權限與 exporter 收據 | scorer：**未實作**（M-10）；權限實測工具：**不存在**（M-5）；exporter：工具完成，缺執行期證據（M-6） |
+| 預先固定所有輸出表與單位門檻 | **大致完成**；L-3 的三項需具名宣告 |
+| 在任何 EDB 分數前寫 MDD 與 σ 敏感度 | 公式與網格**完成**；未被強制（M-8） |
+| 同步資訊狀態與審查程序 | 曝光日誌已追加 A0-D1 交叉引用（`EDB_EXPOSURE_LOG_V1.md` 最末列）；本審查即具體一致性審查 |
+
+## 6. 修正順序建議（FIX 之後的增量審查範圍）
+
+**第一輪（評分前必修；修完才有意義做計分端審查）**
+1. S-1：推送證明改為收據之外；補 `verify_github_pushed_receipt` 的假 opener 測試。
+2. S-2：驗證器對齊真實鏈；測試改載入真實鏈；凍結收據重寫。
+3. M-1、M-8：把 eligibility、DEV 結果檔、readiness、授權、鏈、MDD 的 SHA 綁進會被 push 的分數收據。
+4. M-2、M-3：公開入口不可注入；重寫 ledger 事件語義與重算入口；訊號收據格網預檢。
+5. M-4：三道 tripwire（11／62／類別計數）。
+6. M-7：聚合排序與跨 `PYTHONHASHSEED` 測試。
+7. M-5、M-6：權限實測工具與 `.atr` 執行期證據的程式（可以先寫，執行在計分前）。
+8. M-11：補上述缺漏的測試。
+
+**第二輪（組合凍結之後）**：M-10 的計分器接線、四種收據的產生者、位元重現檢查，以及最終的 `READY_TO_SCORE`。orchestrator 的 SHA 會因修正而改變，readiness 收據綁定 SHA，所以第一輪修完需要對**變更過的檔案**做增量審查（預期是 orchestrator、evaluator、converter 不變、測試檔、新增的權限與證明工具）。
+
+FIX_BEFORE_SCORE
