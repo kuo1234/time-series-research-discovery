@@ -612,6 +612,56 @@ class S7SyntheticTests(unittest.TestCase):
             s7_encoder.release_shared_gpu_slot(lock, run_id="not-owner")
             self.assertTrue(lock.is_dir())
 
+    def test_gpu_fraction_gate_uses_fallback_and_refuses_over_090(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work) / "S4_LEDGER"
+            root.mkdir()
+            central = root / "stage4_ledger.jsonl"
+            central.write_text("")
+            fake_smi = SimpleNamespace(stdout="101\n202\n")
+            with mock.patch.object(
+                s7_encoder.subprocess, "run", return_value=fake_smi
+            ):
+                report = s7_encoder.gpu_process_fraction_report(
+                    central, requested_fraction=0.25
+                )
+            self.assertEqual(report["existing_fraction_sum"], 0.16)
+            self.assertTrue(report["allowed"])
+            self.assertEqual(
+                report["fractions_by_pid"]["101"],
+                {"fraction": 0.08, "source": "fallback"},
+            )
+
+            owner_lock = root / "gpu_slot4.lock"
+            owner_lock.mkdir()
+            (owner_lock / "owner.json").write_text(json.dumps({
+                "agent": "S6_W3",
+                "host": s7_encoder.socket.gethostname(),
+                "pid": 101,
+                "memory_fraction": 0.70,
+            }))
+            with (
+                mock.patch.object(
+                    s7_encoder.subprocess, "run", return_value=fake_smi
+                ),
+                mock.patch.object(
+                    s7_encoder, "_pid_is_running", return_value=True
+                ),
+            ):
+                with self.assertRaisesRegex(
+                    RuntimeError, "GPU memory-fraction sum gate"
+                ):
+                    s7_encoder.acquire_shared_gpu_slot(
+                        central,
+                        0,
+                        agent="S7_TEST",
+                        run_id="over-budget",
+                        max_runtime_seconds=3300,
+                        memory_fraction=0.25,
+                    )
+            self.assertFalse((root / "gpu_slot0.lock").exists())
+            self.assertTrue(owner_lock.exists())
+
     def test_central_ledger_must_be_existing_canonical_path(self):
         with tempfile.TemporaryDirectory() as work:
             root = Path(work)
@@ -1389,7 +1439,16 @@ class S7SyntheticTests(unittest.TestCase):
     def test_parity_progress_rejects_stale_and_invalid_undefined_rows(self):
         import check_s7_b0_parity as parity
 
-        token_meta = {"token_sha256": "a" * 64, "image_sha256": "b" * 64}
+        token_meta = {
+            "token_sha256": "a" * 64,
+            "image_sha256": "b" * 64,
+            "visual_checkpointing": {
+                "schema": "s7-visual-query-chunk-v2",
+                "query_chunk_views": 48,
+                "query_batch": 48,
+                "query_chunk_alignment_multiple": 1,
+            },
+        }
         input_hashes = {"s7_p1": "c" * 64}
         base = {
             "record_type": "per_series",
@@ -1403,6 +1462,10 @@ class S7SyntheticTests(unittest.TestCase):
             "token_sha256": "a" * 64,
             "image_sha256": "b" * 64,
             "input_sha256": input_hashes,
+            "query_chunk_views": 48,
+            "s4_query_batch": 48,
+            "query_chunk_alignment_multiple": 1,
+            "query_chunk_aligned": True,
         }
         self.assertTrue(
             parity.valid_progress_row(
@@ -1436,6 +1499,83 @@ class S7SyntheticTests(unittest.TestCase):
                 undefined, "parity-row", token_meta, input_hashes, 1e-6
             )
         )
+
+    def test_pilot_stream_summary_records_and_checks_query_chunk_alignment(self):
+        pilot_ids = {f"pilot-{index}" for index in range(5)}
+        input_hashes = {"manifest": "f" * 64}
+        score_meta = {
+            sid: {
+                "token_sha256": f"{index + 1:x}" * 64,
+                "image_sha256": f"{index + 6:x}" * 64,
+                "visual_checkpointing": {
+                    "schema": "s7-visual-query-chunk-v2",
+                    "query_chunk_views": 48,
+                    "query_batch": 48,
+                    "query_chunk_alignment_multiple": 1,
+                },
+            }
+            for index, sid in enumerate(sorted(pilot_ids))
+        }
+        rows = [
+            {
+                "id": sid,
+                "status": "ok",
+                "metric_status": "ok",
+                "both_undefined": False,
+                "absolute_difference": 0.0,
+                "official_S4_BENCH_PCW_x30_VUS-PR": 0.5,
+                "recomputed_S7_B0_VUS-PR": 0.5,
+                "token_sha256": score_meta[sid]["token_sha256"],
+                "image_sha256": score_meta[sid]["image_sha256"],
+                "query_chunk_views": 48,
+                "s4_query_batch": 48,
+                "query_chunk_alignment_multiple": 1,
+                "query_chunk_aligned": True,
+            }
+            for sid in sorted(pilot_ids)
+        ]
+        alignment = {
+            sid: {
+                "query_chunk_views": 48,
+                "s4_query_batch": 48,
+                "alignment_multiple": 1,
+                "aligned": True,
+            }
+            for sid in sorted(pilot_ids)
+        }
+        summary = {
+            "status": "pilot",
+            "pilot_only": True,
+            "n_compared_ids": 5,
+            "n_pending_ids": 0,
+            "failed_ids": [],
+            "pilot_ids": sorted(pilot_ids),
+            "input_sha256": input_hashes,
+            "per_series_B0_only": rows,
+            "query_chunk_alignment_by_id": alignment,
+        }
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / "pilot-parity.json"
+            path.write_text(json.dumps(summary))
+            self.assertEqual(
+                stream_encoder.validate_pilot_stream_summary(
+                    path,
+                    pilot_ids=pilot_ids,
+                    expected_input_sha256=input_hashes,
+                    score_meta_by_id=score_meta,
+                )["status"],
+                "pilot",
+            )
+            stale = copy.deepcopy(summary)
+            stale["per_series_B0_only"][0]["query_chunk_views"] = 32
+            path.write_text(json.dumps(stale))
+            with self.assertRaisesRegex(RuntimeError, "stale or failed"):
+                stream_encoder.validate_pilot_stream_summary(
+                    path,
+                    pilot_ids=pilot_ids,
+                    expected_input_sha256=input_hashes,
+                    score_meta_by_id=score_meta,
+                )
 
     def test_parity_failure_marker_is_keyed_to_exact_inputs(self):
         import check_s7_b0_parity as parity
@@ -1598,6 +1738,80 @@ class S7SyntheticTests(unittest.TestCase):
             )
         self.assertEqual([len(call) for call in calls], [30, 10])
         self.assertTrue(all(len(call) % 6 == 0 for call in calls[:-1]))
+
+    def test_query_batch_48_default_and_quota_chunk_bound(self):
+        estimate = stream_scores.visual_query_chunk_memory_estimate(
+            total_gpu_bytes=80 << 30,
+            memory_fraction=0.25,
+            n_views=9000,
+            n_references=1500,
+            query_batch=48,
+            ref_batch=128,
+        )
+        self.assertGreaterEqual(estimate["max_query_chunk_views"], 48)
+        self.assertEqual(estimate["max_query_chunk_views"] % 48, 0)
+        self.assertLessEqual(
+            estimate["max_query_chunk_views"],
+            ((9000 + 47) // 48) * 48,
+        )
+        self.assertEqual(estimate["memory_fraction"], 0.25)
+        with self.assertRaisesRegex(ValueError, "integer multiple"):
+            stream_scores.score_variant_grid_chunks(
+                np.zeros((48, 225, 2), dtype=np.float32),
+                np.arange(48, dtype=np.int64),
+                np.arange(48, dtype=np.int64),
+                variant_specs={"B0": {"scheme": "B0"}},
+                raw_x30_window_scores=np.zeros(48, dtype=np.float32),
+                store=stream_scores.VisualScoreChunkStore(
+                    Path(tempfile.gettempdir()) / "unused-s7-test",
+                    input_sha256="a" * 64,
+                    program_sha256="b" * 64,
+                    chunk_views=32,
+                ),
+                scale="test",
+                query_batch=48,
+                ref_batch=8,
+                device="cpu",
+                query_chunk_views=32,
+            )
+
+    def test_checkpoint_chunk_packs_all_visual_arms_in_one_archive(self):
+        n_views = 4
+        features = np.arange(
+            n_views * 225 * 3, dtype=np.float32
+        ).reshape(n_views, 225, 3)
+        starts = np.arange(n_views, dtype=np.int64) * 60
+        references = np.arange(n_views, dtype=np.int64)
+        specs = stream_scores.preregistered_reference_variants()
+        with tempfile.TemporaryDirectory() as work:
+            store = stream_scores.VisualScoreChunkStore(
+                Path(work),
+                input_sha256="e" * 64,
+                program_sha256="f" * 64,
+                chunk_views=4,
+            )
+            stream_scores.score_variant_grid_chunks(
+                features,
+                starts,
+                references,
+                variant_specs=specs,
+                raw_x30_window_scores=np.zeros(n_views, dtype=np.float32),
+                store=store,
+                scale="pcw_k1",
+                query_batch=4,
+                ref_batch=2,
+                device="cpu",
+                query_chunk_views=4,
+            )
+            chunks = list(Path(work).rglob("*.npz"))
+            self.assertEqual(len(chunks), 1)
+            self.assertEqual(list(Path(work).rglob("*.json")), [])
+            self.assertEqual(list(Path(work).rglob("*.npy")), [])
+            arrays, metadata = store.read_chunk("pcw_k1", 0, 4)
+            self.assertEqual(set(arrays), set(specs))
+            self.assertEqual(set(metadata["arms"]), set(specs))
+            self.assertTrue(metadata["chunk_sha256"])
+            self.assertEqual(list(Path(work).rglob("*.tmp*")), [])
 
     def test_visual_query_checkpoints_resume_twice_bitwise_at_90k(self):
         n_views = 1 + (90_000 - 240) // 60
@@ -1764,25 +1978,26 @@ class S7SyntheticTests(unittest.TestCase):
                 s7, "score_patch_grid_variant_specs", side_effect=record_calls
             ):
                 first = run()
-                saved, _metadata = first._paths("pcw_k1", "B0", 0, 32)
-                with saved.open("r+b") as stream:
-                    stream.seek(-1, os.SEEK_END)
-                    byte = stream.read(1)
-                    stream.seek(-1, os.SEEK_END)
-                    stream.write(bytes([byte[0] ^ 0xFF]))
+                saved = first._paths("pcw_k1", 0, 32)
+                saved.write_bytes(saved.read_bytes()[:-64])
                 calls.clear()
                 repaired = run()
             self.assertEqual(calls, [(0, 32)])
             self.assertTrue(any(
-                row["arm"] == "B0" and row["query_start"] == 0
+                row["scale"] == "pcw_k1" and row["query_start"] == 0
                 for row in repaired.rejections
             ))
             rebuilt, metadata = repaired.read("pcw_k1", "B0", 0, 32)
             self.assertIsNotNone(rebuilt)
-            self.assertEqual(metadata["input_sha256"], input_sha)
-            self.assertEqual(metadata["program_sha256"], program_sha)
-            self.assertEqual(metadata["query_start"], 0)
-            self.assertEqual(metadata["query_stop"], 32)
+            self.assertEqual(metadata["array_sha256"], stream_scores.sha256_array(rebuilt))
+            rebuilt_arrays, chunk_metadata = repaired.read_chunk(
+                "pcw_k1", 0, 32
+            )
+            self.assertEqual(rebuilt_arrays["B0"].shape, (32, 4))
+            self.assertEqual(chunk_metadata["input_sha256"], input_sha)
+            self.assertEqual(chunk_metadata["program_sha256"], program_sha)
+            self.assertEqual(chunk_metadata["query_start"], 0)
+            self.assertEqual(chunk_metadata["query_stop"], 32)
 
     def test_streamed_point_score_store_real_token_shape_and_no_tokens_or_metrics(self):
         rng = np.random.default_rng(20271210)
@@ -1791,10 +2006,14 @@ class S7SyntheticTests(unittest.TestCase):
         tokens = rng.normal(size=(n_views, 225, 896)).astype(np.float32)
         starts = np.arange(n_views, dtype=np.int64) * 60
 
-        def fake_grid_variants(features, _starts, _refs, *, variant_specs, **_kw):
+        def fake_grid_variants(features, _starts, _refs, *, variant_specs, **kw):
+            start = int(kw.get("query_start", 0))
+            stop = int(kw.get("query_stop", n_views))
             return {
                 name: np.full(
-                    (n_views, features.shape[1]), index / 20.0, dtype=np.float32
+                    (stop - start, features.shape[1]),
+                    index / 20.0,
+                    dtype=np.float32,
                 )
                 for index, name in enumerate(variant_specs)
             }
@@ -1855,7 +2074,20 @@ class S7SyntheticTests(unittest.TestCase):
             self.assertIn("pcw_k1_seconds", metadata["timing_seconds"])
             self.assertEqual(
                 metadata["visual_checkpointing"]["n_chunk_records"],
-                1 + 48,
+                6 * (1 + 4),
+            )
+            self.assertEqual(
+                metadata["visual_checkpointing"]["n_arm_chunk_records"],
+                6 * (1 + 48),
+            )
+            self.assertEqual(
+                metadata["visual_checkpointing"]["query_batch"], 4
+            )
+            self.assertEqual(
+                metadata["visual_checkpointing"][
+                    "query_chunk_alignment_multiple"
+                ],
+                1,
             )
             self.assertEqual(b0.dtype, np.float32)
             self.assertEqual(b0.shape, (series_length,))
@@ -2018,7 +2250,11 @@ class S7SyntheticTests(unittest.TestCase):
                 },
                 "timing_seconds": {},
                 "visual_checkpointing": {
-                    "schema": "s7-visual-query-chunk-v1",
+                    "schema": "s7-visual-query-chunk-v2",
+                    "query_batch": 4,
+                    "query_chunk_views": 4,
+                    "query_chunk_alignment_multiple": 1,
+                    "query_chunk_aligned": True,
                     "manifest_file": "visual_checkpoint_manifest.json",
                     "manifest_sha256": None,
                 },

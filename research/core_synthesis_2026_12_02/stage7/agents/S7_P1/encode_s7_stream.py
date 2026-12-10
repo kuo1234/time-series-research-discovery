@@ -34,6 +34,7 @@ from s7_streaming_scores import (
     score_store_dir,
     ScoreCheckpointPause,
     sha256_array,
+    visual_query_chunk_memory_estimate,
     stream_working_set_upper_bound,
     source_tree_sha256,
     tmpfs_work_dir,
@@ -129,8 +130,19 @@ def _visual_layer_complete(
             )
             or not isinstance(timing_seconds, dict)
             or not isinstance(checkpointing, dict)
-            or checkpointing.get("schema") != "s7-visual-query-chunk-v1"
+            or checkpointing.get("schema") != "s7-visual-query-chunk-v2"
             or not checkpointing.get("manifest_file")
+            or int(checkpointing.get("query_batch", 0)) < 1
+            or int(checkpointing.get("query_chunk_views", 0))
+            < int(checkpointing.get("query_batch", 0))
+            or int(checkpointing.get("query_chunk_views", 0))
+            % int(checkpointing.get("query_batch", 1))
+            or checkpointing.get("query_chunk_aligned") is not True
+            or int(checkpointing.get(
+                "query_chunk_alignment_multiple", 0
+            ))
+            != int(checkpointing.get("query_chunk_views", 0))
+            // int(checkpointing.get("query_batch", 1))
         ):
             return False, meta
         checkpoint_manifest_path = (
@@ -639,12 +651,22 @@ def validate_pilot_stream_summary(
     by_id = {str(row.get("id")): row for row in rows}
     if len(by_id) != len(rows) or set(by_id) != expected_ids:
         raise RuntimeError("pilot summary IDs do not match the fixed pilot")
+    expected_alignment = {}
     for sid, row in by_id.items():
         meta = score_meta_by_id.get(sid)
+        checkpointing = (
+            meta.get("visual_checkpointing", {})
+            if isinstance(meta, dict) else {}
+        )
         try:
             difference = float(row["absolute_difference"])
             official = float(row["official_S4_BENCH_PCW_x30_VUS-PR"])
             recomputed = float(row["recomputed_S7_B0_VUS-PR"])
+            query_chunk_views = int(checkpointing["query_chunk_views"])
+            query_batch = int(checkpointing["query_batch"])
+            alignment_multiple = int(
+                checkpointing["query_chunk_alignment_multiple"]
+            )
         except (KeyError, TypeError, ValueError) as exc:
             raise RuntimeError(f"{sid}: malformed pilot B0 result") from exc
         undefined = bool(row.get("both_undefined"))
@@ -670,9 +692,26 @@ def validate_pilot_stream_summary(
             or row.get("metric_status") != expected_status
             or row.get("token_sha256") != meta.get("token_sha256")
             or row.get("image_sha256") != meta.get("image_sha256")
+            or checkpointing.get("schema") != "s7-visual-query-chunk-v2"
+            or row.get("query_chunk_views") != query_chunk_views
+            or row.get("s4_query_batch") != query_batch
+            or row.get("query_chunk_alignment_multiple") != alignment_multiple
+            or row.get("query_chunk_aligned") is not True
+            or query_batch < 1
+            or query_chunk_views < query_batch
+            or query_chunk_views % query_batch != 0
+            or alignment_multiple != query_chunk_views // query_batch
             or not valid_values
         ):
             raise RuntimeError(f"{sid}: pilot B0 parity result is stale or failed")
+        expected_alignment[sid] = {
+            "query_chunk_views": query_chunk_views,
+            "s4_query_batch": query_batch,
+            "alignment_multiple": alignment_multiple,
+            "aligned": True,
+        }
+    if summary.get("query_chunk_alignment_by_id") != expected_alignment:
+        raise RuntimeError("pilot parity query-chunk alignment summary is stale")
     return summary
 
 
@@ -862,9 +901,12 @@ def encode_stream_one(
                 ),
                 device="cuda",
                 provenance=provenance,
-                query_chunk_views=int(args.score_query_chunk_views),
+                query_chunk_views=int(row["_s7_query_chunk_views"]),
                 pause_requested=pause_requested,
                 timing_callback=timing_callback,
+                query_chunk_memory_estimate=row[
+                    "_s7_query_chunk_memory_estimate"
+                ],
             )
         except ScoreCheckpointPause as exc:
             raise common.SlotDeadlineExceeded(str(exc)) from exc
@@ -985,8 +1027,11 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--score-query-chunk-views",
         type=int,
-        default=32,
-        help="atomic visual-score checkpoint chunk size (multiple of query_batch)",
+        default=None,
+        help=(
+            "atomic visual-score checkpoint chunk size; must be an S4 "
+            "query_batch multiple and fit the 0.25 GPU quota (default: one batch)"
+        ),
     )
     return parser
 
@@ -1003,8 +1048,11 @@ def main(argv: list[str] | None = None) -> int:
         )
     if not args.experts_only and not 60 <= args.max_runtime_seconds <= 3300:
         raise ValueError("--max-runtime-seconds must be in [60,3300]")
-    if not 4 <= args.score_query_chunk_views <= 32:
-        raise ValueError("--score-query-chunk-views must be in [4,32]")
+    if (
+        args.score_query_chunk_views is not None
+        and args.score_query_chunk_views < 1
+    ):
+        raise ValueError("--score-query-chunk-views must be positive")
     if not args.experts_only and not 30 <= args.batch_reserve_seconds <= 300:
         raise ValueError("--batch-reserve-seconds must be in [30,300]")
     common.assert_kuo_host()
@@ -1064,6 +1112,7 @@ def main(argv: list[str] | None = None) -> int:
         agent="S7_P1_STREAM",
         run_id=run_id,
         max_runtime_seconds=args.max_runtime_seconds,
+        memory_fraction=common.MEMORY_FRACTION,
     )
     deadline = run_started + args.max_runtime_seconds
     STOP_REQUESTED.clear()
@@ -1301,17 +1350,51 @@ def main(argv: list[str] | None = None) -> int:
         ) = common.load_encoder(args)
         if loaded_weight_sha != weight_sha:
             raise RuntimeError("weights changed between preflight and model load")
+        total_gpu_bytes = int(
+            torch.cuda.get_device_properties(0).total_memory
+        )
         for row in assigned:
             sid = str(row["id"])
             scoring_query_batch = int(
                 row["_s4_artifact_provenance"]["scoring_blocks"]["query_batch"]
             )
-            if args.score_query_chunk_views % scoring_query_batch:
+            query_chunk_views = (
+                scoring_query_batch
+                if args.score_query_chunk_views is None
+                else int(args.score_query_chunk_views)
+            )
+            if (
+                query_chunk_views < scoring_query_batch
+                or query_chunk_views % scoring_query_batch
+            ):
                 raise ValueError(
                     f"{sid}: score query chunk "
-                    f"{args.score_query_chunk_views} is not divisible by "
-                    f"the S4 query batch {scoring_query_batch}"
+                    f"{query_chunk_views} must be an integer multiple of "
+                    f"the S4 query_batch {scoring_query_batch}"
                 )
+            n_views = max(
+                0, (int(row["series_length"]) - 240) // 60 + 1
+            )
+            memory_estimate = visual_query_chunk_memory_estimate(
+                total_gpu_bytes=total_gpu_bytes,
+                memory_fraction=common.MEMORY_FRACTION,
+                n_views=n_views,
+                n_references=len(s7.reference_ids(n_views)),
+                query_batch=scoring_query_batch,
+                ref_batch=int(
+                    row["_s4_artifact_provenance"]["scoring_blocks"][
+                        "reference_batch"
+                    ]
+                ),
+            )
+            if query_chunk_views > int(memory_estimate["max_query_chunk_views"]):
+                raise ValueError(
+                    f"{sid}: score query chunk {query_chunk_views} exceeds "
+                    "the 0.25 GPU-quota memory estimate "
+                    f"({memory_estimate['max_query_chunk_views']} views max)"
+                )
+            row["_s7_query_chunk_views"] = query_chunk_views
+            row["_s7_query_chunk_memory_estimate"] = memory_estimate
             def encode_visual_series():
                 nonlocal gate
                 n_views = max(0, (int(row["series_length"]) - 240) // 60 + 1)
@@ -1377,8 +1460,22 @@ def main(argv: list[str] | None = None) -> int:
                     "n_forward": 0,
                     "gpu_seconds": 0.0,
                     "score_query_chunk_views": int(
-                        args.score_query_chunk_views
+                        row["_s7_query_chunk_views"]
                     ),
+                    "s4_query_batch": int(
+                        row["_s4_artifact_provenance"]["scoring_blocks"][
+                            "query_batch"
+                        ]
+                    ),
+                    "query_chunk_alignment_multiple": int(
+                        row["_s7_query_chunk_views"]
+                        // row["_s4_artifact_provenance"]["scoring_blocks"][
+                            "query_batch"
+                        ]
+                    ),
+                    "query_chunk_memory_estimate": row[
+                        "_s7_query_chunk_memory_estimate"
+                    ],
                     "code_sha256s": module_hashes,
                     "input_sha256": provenance_by_id[sid],
                     "s4_artifact_sha256":
@@ -1392,6 +1489,9 @@ def main(argv: list[str] | None = None) -> int:
                 attempt_views = 0
                 attempt_gpu_seconds = 0.0
                 attempt_timing_events = []
+                series_timing_path = (
+                    score_store_dir(args.score_dir, sid) / "visual_timing.jsonl"
+                )
 
                 def pause_requested():
                     if STOP_REQUESTED.is_set():
@@ -1415,14 +1515,19 @@ def main(argv: list[str] | None = None) -> int:
                         "code_sha256s": module_hashes,
                         "input_sha256": provenance_by_id[sid],
                         "score_query_chunk_views": int(
-                            args.score_query_chunk_views
+                            row["_s7_query_chunk_views"]
                         ),
                         **dict(event),
                         "recorded_utc": common.utc_now(),
                     }
                     attempt_timing_events.append(timing_event)
-                    common.append_jsonl(args.ledger, timing_event)
-                    common.append_jsonl(args.central_ledger, timing_event)
+                    series_timing_path.parent.mkdir(
+                        parents=True, exist_ok=True
+                    )
+                    with series_timing_path.open("a") as timing_stream:
+                        timing_stream.write(
+                            json.dumps(timing_event, sort_keys=True) + "\n"
+                        )
 
                 def record_forward(
                     n_forward, gpu_seconds, view_start, view_stop,
@@ -1450,7 +1555,6 @@ def main(argv: list[str] | None = None) -> int:
                         "recorded_utc": common.utc_now(),
                     }
                     common.append_jsonl(args.ledger, batch_row)
-                    common.append_jsonl(args.central_ledger, batch_row)
 
                 try:
                     result = encode_stream_one(

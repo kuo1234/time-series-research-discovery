@@ -10,6 +10,7 @@ import shutil
 import tempfile
 import time
 from typing import Callable, Mapping
+import zipfile
 
 import numpy as np
 
@@ -75,23 +76,14 @@ def _file_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def _fsync_directory(path: Path) -> None:
-    flags = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0)
-    descriptor = os.open(Path(path), flags)
-    try:
-        os.fsync(descriptor)
-    finally:
-        os.close(descriptor)
-
-
 class ScoreCheckpointPause(RuntimeError):
     """A requested stop reached a committed visual query-chunk boundary."""
 
 
 class VisualScoreChunkStore:
-    """Atomic, provenance-checked patch-grid chunks for resumable scoring."""
+    """Atomic, provenance-checked chunks containing all arms for one range."""
 
-    SCHEMA = "s7-visual-query-chunk-v1"
+    SCHEMA = "s7-visual-query-chunk-v2"
 
     def __init__(
         self,
@@ -107,130 +99,210 @@ class VisualScoreChunkStore:
         self.chunk_views = int(chunk_views)
         if self.chunk_views < 1:
             raise ValueError("checkpoint chunk_views must be positive")
-        self.rows: dict[tuple[str, str, int, int], dict] = {}
+        self.rows: dict[tuple[str, int, int], dict] = {}
         self.rejections: list[dict] = []
 
-    def _paths(
-        self, scale: str, arm: str, query_start: int, query_stop: int
-    ) -> tuple[Path, Path]:
-        directory = self.root / str(scale) / str(arm)
+    def _paths(self, scale: str, query_start: int, query_stop: int) -> Path:
+        directory = self.root / str(scale)
         stem = f"q{int(query_start):08d}-{int(query_stop):08d}"
-        return directory / f"{stem}.npy", directory / f"{stem}.json"
+        return directory / f"{stem}.npz"
 
-    def read(
-        self, scale: str, arm: str, query_start: int, query_stop: int
-    ) -> tuple[np.ndarray | None, dict | None]:
-        key = (str(scale), str(arm), int(query_start), int(query_stop))
-        data_path, metadata_path = self._paths(*key)
-        if not data_path.exists() and not metadata_path.exists():
+    def read_chunk(
+        self, scale: str, query_start: int, query_stop: int
+    ) -> tuple[dict[str, np.ndarray] | None, dict | None]:
+        key = (str(scale), int(query_start), int(query_stop))
+        data_path = self._paths(*key)
+        if not data_path.exists():
             return None, None
         try:
-            metadata = json.loads(metadata_path.read_text())
-            expected = {
-                "schema": self.SCHEMA,
-                "scale": key[0],
-                "arm": key[1],
-                "input_sha256": self.input_sha256,
-                "program_sha256": self.program_sha256,
-                "query_start": key[2],
-                "query_stop": key[3],
-            }
-            if any(metadata.get(name) != value for name, value in expected.items()):
-                raise ValueError("checkpoint provenance or query range mismatch")
-            values = np.load(data_path, allow_pickle=False)
-            valid = (
-                values.dtype == np.float32
-                and metadata.get("dtype") == "float32"
-                and values.ndim == 2
-                and values.shape[0] == key[3] - key[2]
-                and values.shape[1] > 0
-                and metadata.get("shape") == list(map(int, values.shape))
-                and np.isfinite(values).all()
-                and _file_sha256(data_path) == metadata.get("file_sha256")
-                and sha256_array(values) == metadata.get("array_sha256")
-            )
-            if not valid:
-                raise ValueError("checkpoint chunk content hash/shape mismatch")
+            with data_path.open("rb") as file_stream:
+                with np.load(file_stream, allow_pickle=False) as archive:
+                    if "__metadata__" not in archive.files:
+                        raise ValueError("checkpoint metadata is missing")
+                    metadata = json.loads(
+                        np.asarray(
+                            archive["__metadata__"], dtype=np.uint8
+                        ).tobytes()
+                    )
+                    expected = {
+                        "schema": self.SCHEMA,
+                        "scale": key[0],
+                        "input_sha256": self.input_sha256,
+                        "program_sha256": self.program_sha256,
+                        "query_start": key[1],
+                        "query_stop": key[2],
+                    }
+                    if any(
+                        metadata.get(name) != value
+                        for name, value in expected.items()
+                    ):
+                        raise ValueError(
+                            "checkpoint provenance or query range mismatch"
+                        )
+                    arm_metadata = metadata.get("arms")
+                    if not isinstance(arm_metadata, dict) or not arm_metadata:
+                        raise ValueError("checkpoint arm metadata is missing")
+                    expected_chunk_sha = _canonical_sha256({
+                        **expected,
+                        "arms": {
+                            arm: entry.get("array_sha256")
+                            for arm, entry in sorted(arm_metadata.items())
+                        },
+                    })
+                    if metadata.get("chunk_sha256") != expected_chunk_sha:
+                        raise ValueError("checkpoint chunk hash mismatch")
+                    if (
+                        set(archive.files)
+                        != set(arm_metadata) | {"__metadata__"}
+                    ):
+                        raise ValueError(
+                            "checkpoint arm list differs from archive"
+                        )
+                    arrays = {}
+                    for arm, entry in arm_metadata.items():
+                        values = np.asarray(archive[arm])
+                        valid = (
+                            values.dtype == np.float32
+                            and values.ndim == 2
+                            and values.shape[0] == key[2] - key[1]
+                            and values.shape[1] > 0
+                            and entry.get("dtype") == "float32"
+                            and entry.get("shape")
+                            == list(map(int, values.shape))
+                            and np.isfinite(values).all()
+                            and sha256_array(values)
+                            == entry.get("array_sha256")
+                        )
+                        if not valid:
+                            raise ValueError(
+                                f"checkpoint arm {arm} content "
+                                "hash/shape mismatch"
+                            )
+                        arrays[str(arm)] = np.asarray(
+                            values, dtype=np.float32
+                        )
+            metadata["file"] = data_path.name
         except (
-            OSError, ValueError, TypeError, EOFError, OverflowError,
-            json.JSONDecodeError,
+            OSError, ValueError, TypeError, AttributeError, EOFError,
+            OverflowError, KeyError, zipfile.BadZipFile, json.JSONDecodeError,
         ) as exc:
             self.rejections.append({
                 "scale": key[0],
-                "arm": key[1],
-                "query_start": key[2],
-                "query_stop": key[3],
+                "query_start": key[1],
+                "query_stop": key[2],
                 "reason": str(exc),
             })
             return None, None
         self.rows[key] = metadata
-        return np.asarray(values, dtype=np.float32), metadata
+        return arrays, metadata
 
-    def write(
+    def read(
+        self, scale: str, arm: str, query_start: int, query_stop: int
+    ) -> tuple[np.ndarray | None, dict | None]:
+        arrays, metadata = self.read_chunk(scale, query_start, query_stop)
+        if arrays is None or metadata is None:
+            return None, None
+        values = arrays.get(str(arm))
+        if values is None:
+            self.rejections.append({
+                "scale": str(scale),
+                "query_start": int(query_start),
+                "query_stop": int(query_stop),
+                "reason": f"checkpoint arm {arm} is missing",
+            })
+            return None, None
+        return values, metadata["arms"][str(arm)]
+
+    def write_chunk(
         self,
         scale: str,
-        arm: str,
         query_start: int,
         query_stop: int,
-        values: np.ndarray,
+        arrays: Mapping[str, np.ndarray],
         *,
+        arm_timings: Mapping[str, Mapping[str, object]] | None = None,
         timing: Mapping[str, object] | None = None,
     ) -> dict:
-        key = (str(scale), str(arm), int(query_start), int(query_stop))
-        array = np.ascontiguousarray(values, dtype=np.float32)
-        if (
-            array.ndim != 2
-            or array.shape[0] != key[3] - key[2]
-            or not array.shape[1]
-            or not np.isfinite(array).all()
-        ):
-            raise ValueError(f"{key}: invalid query checkpoint array")
-        data_path, metadata_path = self._paths(*key)
-        data_path.parent.mkdir(parents=True, exist_ok=True)
-        staged_data = data_path.with_name(
-            f".{data_path.stem}.{os.getpid()}.tmp.npy"
-        )
-        staged_metadata = metadata_path.with_name(
-            f".{metadata_path.name}.{os.getpid()}.tmp"
-        )
-        try:
-            with staged_data.open("wb") as stream:
-                np.save(stream, array, allow_pickle=False)
-                stream.flush()
-                os.fsync(stream.fileno())
-            metadata = {
-                "schema": self.SCHEMA,
-                "scale": key[0],
-                "arm": key[1],
-                "query_start": key[2],
-                "query_stop": key[3],
-                "input_sha256": self.input_sha256,
-                "program_sha256": self.program_sha256,
+        key = (str(scale), int(query_start), int(query_stop))
+        if not arrays:
+            raise ValueError(f"{key}: query checkpoint has no arm arrays")
+        packed_arrays = {}
+        arm_metadata = {}
+        expected_rows = key[2] - key[1]
+        for arm, values in arrays.items():
+            name = str(arm)
+            array = np.ascontiguousarray(values, dtype=np.float32)
+            if (
+                array.ndim != 2
+                or array.shape[0] != expected_rows
+                or not array.shape[1]
+                or not np.isfinite(array).all()
+            ):
+                raise ValueError(f"{key}/{name}: invalid query checkpoint array")
+            packed_arrays[name] = array
+            arm_metadata[name] = {
                 "dtype": "float32",
                 "shape": list(map(int, array.shape)),
                 "array_sha256": sha256_array(array),
-                "file_sha256": _file_sha256(staged_data),
-                "timing": dict(timing or {}),
+                "timing": dict((arm_timings or {}).get(name, {})),
             }
-            os.replace(staged_data, data_path)
-            staged_metadata.write_text(
-                json.dumps(metadata, sort_keys=True, indent=2) + "\n"
-            )
-            with staged_metadata.open("rb") as stream:
+        data_path = self._paths(*key)
+        data_path.parent.mkdir(parents=True, exist_ok=True)
+        staged_data = data_path.with_name(
+            f".{data_path.stem}.{os.getpid()}.tmp.npz"
+        )
+        metadata = {
+            "schema": self.SCHEMA,
+            "scale": key[0],
+            "query_start": key[1],
+            "query_stop": key[2],
+            "input_sha256": self.input_sha256,
+            "program_sha256": self.program_sha256,
+            "arms": arm_metadata,
+            "timing": dict(timing or {}),
+        }
+        metadata["chunk_sha256"] = _canonical_sha256({
+            "schema": metadata["schema"],
+            "scale": metadata["scale"],
+            "input_sha256": metadata["input_sha256"],
+            "program_sha256": metadata["program_sha256"],
+            "query_start": metadata["query_start"],
+            "query_stop": metadata["query_stop"],
+            "arms": {
+                arm: entry["array_sha256"]
+                for arm, entry in sorted(arm_metadata.items())
+            },
+        })
+        try:
+            with staged_data.open("wb") as stream:
+                encoded_metadata = json.dumps(
+                    metadata, sort_keys=True, separators=(",", ":")
+                ).encode("utf-8")
+                np.savez(
+                    stream,
+                    __metadata__=np.frombuffer(
+                        encoded_metadata, dtype=np.uint8
+                    ),
+                    **packed_arrays,
+                )
+                stream.flush()
                 os.fsync(stream.fileno())
-            os.replace(staged_metadata, metadata_path)
-            _fsync_directory(data_path.parent)
+            os.replace(staged_data, data_path)
         finally:
             staged_data.unlink(missing_ok=True)
-            staged_metadata.unlink(missing_ok=True)
+        metadata["file"] = data_path.name
         self.rows[key] = metadata
         return metadata
 
     def manifest_rows(self) -> list[dict]:
-        return [
-            dict(self.rows[key])
-            for key in sorted(self.rows)
-        ]
+        rows = []
+        for key in sorted(self.rows):
+            row = dict(self.rows[key])
+            if not row.get("file_sha256"):
+                data_path = self._paths(*key)
+                row["file_sha256"] = _file_sha256(data_path)
+            rows.append(row)
+        return rows
 
 
 def checkpoint_storage_upper_bound(n_views: int) -> int:
@@ -245,6 +317,93 @@ def checkpoint_storage_upper_bound(n_views: int) -> int:
         * grid_count
     )
     return int(raw_bytes * 1.15) + (16 << 20)
+
+
+def visual_query_chunk_memory_estimate(
+    *,
+    total_gpu_bytes: int,
+    memory_fraction: float,
+    n_views: int,
+    n_references: int,
+    query_batch: int,
+    ref_batch: int,
+    n_patches: int = 225,
+    embedding_dim: int = 896,
+    n_variants: int | None = None,
+) -> dict:
+    """Conservative GPU-quota bound for one aligned query checkpoint chunk."""
+    query_batch = int(query_batch)
+    if query_batch < 1 or int(total_gpu_bytes) < 1:
+        raise ValueError("GPU capacity and S4 query_batch must be positive")
+    fraction = float(memory_fraction)
+    if not 0.0 < fraction <= 1.0:
+        raise ValueError("memory_fraction must be in (0,1]")
+    variants = (
+        len(preregistered_reference_variants())
+        if n_variants is None else int(n_variants)
+    )
+    quota_bytes = int(int(total_gpu_bytes) * fraction)
+    reference_bank_bytes = (
+        max(0, int(n_references))
+        * int(n_patches)
+        * int(embedding_dim)
+        * np.dtype(np.float32).itemsize
+    )
+    distance_workspace_bytes = (
+        query_batch
+        * int(n_patches)
+        * max(1, int(ref_batch))
+        * np.dtype(np.float32).itemsize
+        * 3
+    )
+    # Reserve room for the ViT/model and allocator fragmentation, then budget
+    # two copies of all named-arm outputs per query view as a conservative
+    # upper bound on transient scoring and persistence buffers.
+    model_and_allocator_reserve = 2 << 30
+    fixed_bytes = (
+        model_and_allocator_reserve
+        + reference_bank_bytes
+        + distance_workspace_bytes
+    )
+    per_view_bytes = (
+        max(1, variants)
+        * int(n_patches)
+        * np.dtype(np.float32).itemsize
+        * 2
+    )
+    available_for_chunk = quota_bytes - fixed_bytes
+    memory_maximum = (
+        (available_for_chunk // per_view_bytes // query_batch) * query_batch
+        if available_for_chunk >= 0 else 0
+    )
+    if memory_maximum < query_batch:
+        raise RuntimeError(
+            "S7 visual scoring cannot fit one S4 query_batch within the "
+            f"{fraction:.2f} GPU quota (quota={quota_bytes}, fixed="
+            f"{fixed_bytes}, one_batch={query_batch * per_view_bytes})"
+        )
+    sequence_maximum = max(
+        query_batch,
+        (
+            (max(0, int(n_views)) + query_batch - 1) // query_batch
+        ) * query_batch,
+    )
+    maximum = min(memory_maximum, sequence_maximum)
+    return {
+        "memory_fraction": fraction,
+        "total_gpu_bytes": int(total_gpu_bytes),
+        "quota_bytes": quota_bytes,
+        "fixed_estimate_bytes": int(fixed_bytes),
+        "reference_bank_estimate_bytes": int(reference_bank_bytes),
+        "distance_workspace_estimate_bytes": int(distance_workspace_bytes),
+        "output_estimate_bytes_per_query_view": int(per_view_bytes),
+        "memory_limited_max_query_chunk_views": int(memory_maximum),
+        "sequence_limited_max_query_chunk_views": int(sequence_maximum),
+        "max_query_chunk_views": int(maximum),
+        "query_batch": query_batch,
+        "alignment_multiple": int(maximum // query_batch),
+        "n_views": int(n_views),
+    }
 
 
 def _normalized_reference_bank(features: np.ndarray, refs: np.ndarray, device: str):
@@ -285,12 +444,13 @@ def score_variant_grid_chunks(
     if (
         values.ndim != 3
         or len(values) != len(starts)
+        or int(query_batch) < 1
         or chunk_views < query_batch
-        or chunk_views > 32
         or chunk_views % query_batch
     ):
         raise ValueError(
-            "query checkpoint chunks must be a query_batch multiple in [query_batch,32]"
+            "query checkpoint chunks must be a positive integer multiple "
+            "of query_batch"
         )
     ranges = [
         (start, min(len(values), start + chunk_views))
@@ -298,15 +458,13 @@ def score_variant_grid_chunks(
     ]
     pending: list[tuple[int, int, list[str]]] = []
     for query_start, query_stop in ranges:
-        missing = []
-        for arm in specs:
-            saved, _metadata = store.read(
-                scale, arm, query_start, query_stop
-            )
-            if saved is None or saved.shape[1] != values.shape[1]:
-                missing.append(arm)
-        if missing:
-            pending.append((query_start, query_stop, missing))
+        saved, _metadata = store.read_chunk(scale, query_start, query_stop)
+        if (
+            saved is None
+            or set(saved) != set(specs)
+            or any(array.shape[1] != values.shape[1] for array in saved.values())
+        ):
+            pending.append((query_start, query_stop, list(specs)))
     if not pending:
         return
 
@@ -332,7 +490,7 @@ def score_variant_grid_chunks(
     raw_scores = np.asarray(raw_x30_window_scores, dtype=np.float64).reshape(-1)
     if len(raw_scores) != len(values):
         raise ValueError("raw-x30 window scores must match the view count")
-    for pending_index, (query_start, query_stop, missing) in enumerate(pending):
+    for pending_index, (query_start, query_stop, _missing) in enumerate(pending):
         reason = pause_requested() if pause_requested is not None else None
         if reason:
             raise ScoreCheckpointPause(str(reason))
@@ -343,7 +501,7 @@ def score_variant_grid_chunks(
             refs,
             variant_specs=specs,
             raw_x30_window_scores=raw_scores,
-            query_batch=int(query_batch),
+            query_batch=query_batch,
             ref_batch=int(ref_batch),
             device=device,
             query_start=query_start,
@@ -377,35 +535,32 @@ def score_variant_grid_chunks(
             }
             if chunk_callback is not None:
                 chunk_callback(event_row)
-        # The shared distance pass recomputes all variants for this range, so
-        # persist timing and refreshed hashes for every arm in that chunk.
+        packed = {}
         for arm in specs:
             grid = np.asarray(computed[arm], dtype=np.float32)
             if grid.shape != (query_stop - query_start, values.shape[1]):
                 raise ValueError(f"{arm}: scorer returned invalid query chunk shape")
-            store.write(
-                scale,
-                arm,
-                query_start,
-                query_stop,
-                grid,
-                timing={
-                    **arm_timing[arm],
-                    "knn_wall_seconds": float(sum(
-                        float(event.get("wall_seconds", 0.0))
-                        for event in timing_events
-                    )),
-                    "shared_gpu_seconds": float(sum(
-                        float(event.get("shared_gpu_seconds", 0.0))
-                        for event in timing_events
-                    )),
-                    "reference_bank_seconds": float(
-                        reference_bank_seconds
-                        if pending_index == 0 and arm == missing[0]
-                        else 0.0
-                    ),
-                },
-            )
+            packed[arm] = grid
+        store.write_chunk(
+            scale,
+            query_start,
+            query_stop,
+            packed,
+            arm_timings=arm_timing,
+            timing={
+                "knn_wall_seconds": float(sum(
+                    float(event.get("wall_seconds", 0.0))
+                    for event in timing_events
+                )),
+                "shared_gpu_seconds": float(sum(
+                    float(event.get("shared_gpu_seconds", 0.0))
+                    for event in timing_events
+                )),
+                "reference_bank_seconds": float(
+                    reference_bank_seconds if pending_index == 0 else 0.0
+                ),
+            },
+        )
         del computed
         if chunk_callback is not None:
             chunk_callback({
@@ -413,12 +568,44 @@ def score_variant_grid_chunks(
                 "scale": str(scale),
                 "query_start": query_start,
                 "query_stop": query_stop,
-                "n_arms_written": len(specs),
+                "n_arms_written": len(packed),
                 "n_rejected_chunks": len(store.rejections),
             })
         reason = pause_requested() if pause_requested is not None else None
         if reason:
             raise ScoreCheckpointPause(str(reason))
+
+
+def load_checkpointed_grids(
+    store: VisualScoreChunkStore,
+    *,
+    scale: str,
+    arms: list[str] | tuple[str, ...],
+    n_views: int,
+    query_chunk_views: int,
+    n_patches: int,
+) -> dict[str, np.ndarray]:
+    grids = {
+        str(arm): np.empty((int(n_views), int(n_patches)), dtype=np.float32)
+        for arm in arms
+    }
+    for query_start in range(0, int(n_views), int(query_chunk_views)):
+        query_stop = min(int(n_views), query_start + int(query_chunk_views))
+        chunk, _metadata = store.read_chunk(scale, query_start, query_stop)
+        if chunk is None or not set(grids).issubset(chunk):
+            raise ValueError(
+                f"missing or invalid visual checkpoint {scale}/"
+                f"{query_start}:{query_stop}"
+            )
+        for arm, grid in grids.items():
+            values = chunk[arm]
+            if values.shape != (query_stop - query_start, int(n_patches)):
+                raise ValueError(
+                    f"invalid visual checkpoint shape {scale}/{arm}/"
+                    f"{query_start}:{query_stop}"
+                )
+            grid[query_start:query_stop] = values
+    return grids
 
 
 def load_checkpointed_grid(
@@ -430,21 +617,14 @@ def load_checkpointed_grid(
     query_chunk_views: int,
     n_patches: int,
 ) -> np.ndarray:
-    grid = np.empty((int(n_views), int(n_patches)), dtype=np.float32)
-    for query_start in range(0, int(n_views), int(query_chunk_views)):
-        query_stop = min(int(n_views), query_start + int(query_chunk_views))
-        chunk, _metadata = store.read(
-            scale, arm, query_start, query_stop
-        )
-        if chunk is None or chunk.shape != (
-            query_stop - query_start, int(n_patches)
-        ):
-            raise ValueError(
-                f"missing or invalid visual checkpoint {scale}/{arm}/"
-                f"{query_start}:{query_stop}"
-            )
-        grid[query_start:query_stop] = chunk
-    return grid
+    return load_checkpointed_grids(
+        store,
+        scale=scale,
+        arms=[arm],
+        n_views=n_views,
+        query_chunk_views=query_chunk_views,
+        n_patches=n_patches,
+    )[str(arm)]
 
 
 def score_store_dir(score_dir: Path, series_id: str) -> Path:
@@ -597,9 +777,10 @@ def score_preregistered_points(
     ref_batch: int,
     device: str = "cuda",
     provenance: Mapping[str, object] | None = None,
-    query_chunk_views: int = 32,
+    query_chunk_views: int | None = None,
     pause_requested: Callable[[], str | bool | None] | None = None,
     timing_callback: Callable[[dict], None] | None = None,
+    query_chunk_memory_estimate: Mapping[str, object] | None = None,
 ) -> dict:
     """Score visual arms with atomic query-chunk checkpoints and exact stitching."""
     values = np.asarray(tokens)
@@ -616,12 +797,57 @@ def score_preregistered_points(
         raise ValueError("a verified rendered-image SHA-256 is required")
     if int(series_length) < 1:
         raise ValueError("series_length must be positive")
+    query_batch = int(query_batch)
+    query_chunk_views = (
+        query_batch if query_chunk_views is None else int(query_chunk_views)
+    )
+    if (
+        query_batch < 1
+        or query_chunk_views < query_batch
+        or query_chunk_views % query_batch
+    ):
+        raise ValueError(
+            "query_chunk_views must be an integer multiple of S4 query_batch"
+        )
     starts_expected = np.arange(0, int(series_length) - 240 + 1, 60)
     if not np.array_equal(starts, starts_expected):
         raise ValueError("view starts differ from the S4 240/60 render contract")
 
     token_digest = token_sha256(values)
     refs = s7.reference_ids(len(starts))
+    if device == "cuda":
+        import torch
+
+        fraction = float(
+            (provenance or {}).get("memory_fraction", 0.25)
+        )
+        calculated_estimate = visual_query_chunk_memory_estimate(
+            total_gpu_bytes=int(torch.cuda.get_device_properties(0).total_memory),
+            memory_fraction=fraction,
+            n_views=len(starts),
+            n_references=len(refs),
+            query_batch=query_batch,
+            ref_batch=int(ref_batch),
+            n_patches=int(values.shape[1]),
+            embedding_dim=int(values.shape[2]),
+        )
+        if query_chunk_views > calculated_estimate["max_query_chunk_views"]:
+            raise ValueError(
+                f"{series_id}: query chunk {query_chunk_views} exceeds "
+                "the estimated GPU memory limit "
+                f"{calculated_estimate['max_query_chunk_views']}"
+            )
+        if query_chunk_memory_estimate is not None and (
+            int(query_chunk_memory_estimate.get("query_batch", -1))
+            != query_batch
+            or int(query_chunk_memory_estimate.get(
+                "max_query_chunk_views", -1
+            )) != calculated_estimate["max_query_chunk_views"]
+        ):
+            raise ValueError(
+                "supplied query-chunk memory estimate is stale or misaligned"
+            )
+        query_chunk_memory_estimate = calculated_estimate
     variants = preregistered_reference_variants()
     output_dir = score_store_dir(score_dir, series_id)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -638,10 +864,10 @@ def score_preregistered_points(
         "starts_sha256": sha256_array(starts),
         "reference_ids_sha256": sha256_array(refs),
         "series_length": int(series_length),
-        "query_batch": int(query_batch),
+        "query_batch": query_batch,
         "reference_batch": int(ref_batch),
         "device": str(device),
-        "query_chunk_views": int(query_chunk_views),
+        "query_chunk_views": query_chunk_views,
         "variant_specifications": variants,
         "t7_pool_sensitivity": list(T7_POOL_SENSITIVITY),
         "provenance": dict(provenance or {}),
@@ -680,7 +906,7 @@ def score_preregistered_points(
             checkpoint_root,
             input_sha256=input_sha,
             program_sha256=source_program_sha,
-            chunk_views=int(query_chunk_views),
+            chunk_views=query_chunk_views,
         )
         stores[str(scale)] = store
         checkpoint_sources[str(scale)] = input_sha
@@ -701,16 +927,19 @@ def score_preregistered_points(
         query_batch=int(query_batch),
         ref_batch=int(ref_batch),
         device=device,
-        query_chunk_views=int(query_chunk_views),
+        query_chunk_views=query_chunk_views,
         pause_requested=pause_requested,
         chunk_callback=emit_timing,
     )
     raw_window_scores = np.empty(len(starts), dtype=np.float32)
     raw_digest = hashlib.sha256()
-    for query_start in range(0, len(starts), int(query_chunk_views)):
-        query_stop = min(len(starts), query_start + int(query_chunk_views))
-        raw_chunk, _entry = raw_store.read(
-            "__raw_x30__", "__raw_x30__", query_start, query_stop
+    for query_start in range(0, len(starts), query_chunk_views):
+        query_stop = min(len(starts), query_start + query_chunk_views)
+        raw_chunks, _entry = raw_store.read_chunk(
+            "__raw_x30__", query_start, query_stop
+        )
+        raw_chunk = (
+            None if raw_chunks is None else raw_chunks.get("__raw_x30__")
         )
         if raw_chunk is None:
             raise ValueError(
@@ -737,21 +966,22 @@ def score_preregistered_points(
             query_batch=int(query_batch),
             ref_batch=int(ref_batch),
             device=device,
-            query_chunk_views=int(query_chunk_views),
+            query_chunk_views=query_chunk_views,
             pause_requested=pause_requested,
             chunk_callback=emit_timing,
         )
         points = {}
+        grids = load_checkpointed_grids(
+            store,
+            scale=label,
+            arms=list(variants),
+            n_views=len(starts),
+            query_chunk_views=query_chunk_views,
+            n_patches=int(features.shape[1]),
+        )
         for variant_name in variants:
             check_pause(f"before stitching {label}/{variant_name}")
-            grid = load_checkpointed_grid(
-                store,
-                scale=label,
-                arm=variant_name,
-                n_views=len(starts),
-                query_chunk_views=int(query_chunk_views),
-                n_patches=int(features.shape[1]),
-            )
+            grid = grids.pop(variant_name)
             grid_digest = sha256_array(grid)
             grid_hashes[f"{variant_name}@{label}"] = grid_digest
             interpolation_started = time.perf_counter()
@@ -865,7 +1095,7 @@ def score_preregistered_points(
         for row in stores[scale].manifest_rows()
     ]
     checkpoint_manifest = {
-        "schema": "s7-visual-query-checkpoint-manifest-v1",
+        "schema": "s7-visual-query-checkpoint-manifest-v2",
         "id": str(series_id),
         "program_sha256": source_program_sha,
         "input_sha256_by_scale": checkpoint_sources,
@@ -898,22 +1128,27 @@ def score_preregistered_points(
         )
         if scale == "__raw_x30__":
             raw_gpu = sum(
-                float(row.get("timing", {}).get("gpu_seconds", 0.0))
+                float(
+                    row.get("arms", {})
+                    .get("__raw_x30__", {})
+                    .get("timing", {})
+                    .get("gpu_seconds", 0.0)
+                )
                 for row in scale_rows
             )
             phase_timings["raw_x30_helper_gpu_seconds"] = raw_gpu
             continue
         for row in scale_rows:
-            arm = str(row["arm"])
-            output_arm = (
-                arm if scale == "pcw_k1"
-                else f"{arm}__T7_k{scale.rsplit('k', 1)[-1]}"
-            )
-            timing = row.get("timing", {})
-            per_arm_gpu_seconds[output_arm] = float(
-                per_arm_gpu_seconds.get(output_arm, 0.0)
-                + float(timing.get("gpu_seconds", 0.0))
-            )
+            for arm, arm_row in row.get("arms", {}).items():
+                output_arm = (
+                    arm if scale == "pcw_k1"
+                    else f"{arm}__T7_k{scale.rsplit('k', 1)[-1]}"
+                )
+                timing = arm_row.get("timing", {})
+                per_arm_gpu_seconds[output_arm] = float(
+                    per_arm_gpu_seconds.get(output_arm, 0.0)
+                    + float(timing.get("gpu_seconds", 0.0))
+                )
             chunk_key = (
                 str(scale),
                 int(row["query_start"]),
@@ -923,7 +1158,9 @@ def score_preregistered_points(
                 seen_chunk_timing.add(chunk_key)
                 knn_wall_seconds_by_scale[scale] = float(
                     knn_wall_seconds_by_scale.get(scale, 0.0)
-                    + float(timing.get("knn_wall_seconds", 0.0))
+                    + float(row.get("timing", {}).get(
+                        "knn_wall_seconds", 0.0
+                    ))
                 )
     phase_timings["knn_wall_seconds_by_scale"] = knn_wall_seconds_by_scale
     phase_timings["knn_reference_bank_seconds_by_scale"] = (
@@ -950,13 +1187,24 @@ def score_preregistered_points(
         "raw_x30_grid_sha256": raw_grid_digest,
         "grid_sha256_by_variant_and_scale": grid_hashes,
         "visual_checkpointing": {
-            "schema": "s7-visual-query-chunk-v1",
+            "schema": VisualScoreChunkStore.SCHEMA,
             "query_chunk_views": int(query_chunk_views),
+            "query_batch": query_batch,
+            "query_chunk_alignment_multiple": int(
+                query_chunk_views // query_batch
+            ),
+            "query_chunk_aligned": (
+                query_chunk_views % query_batch == 0
+            ),
+            "memory_estimate": dict(query_chunk_memory_estimate or {}),
             "program_sha256": source_program_sha,
             "input_sha256_by_scale": checkpoint_sources,
             "manifest_file": checkpoint_manifest_path.name,
             "manifest_sha256": checkpoint_manifest_sha,
             "n_chunk_records": len(checkpoint_rows),
+            "n_arm_chunk_records": sum(
+                len(row.get("arms", {})) for row in checkpoint_rows
+            ),
             "n_rejected_chunks_recomputed": len(
                 checkpoint_manifest["rejected_chunks_recomputed"]
             ),

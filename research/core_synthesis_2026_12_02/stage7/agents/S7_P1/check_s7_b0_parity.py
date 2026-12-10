@@ -140,6 +140,15 @@ def valid_progress_row(
     input_sha256: dict,
     tolerance: float,
 ) -> bool:
+    checkpointing = score_meta.get("visual_checkpointing", {})
+    try:
+        query_chunk_views = int(checkpointing["query_chunk_views"])
+        query_batch = int(checkpointing["query_batch"])
+        alignment_multiple = int(
+            checkpointing["query_chunk_alignment_multiple"]
+        )
+    except (KeyError, TypeError, ValueError):
+        return False
     status = str(item.get("metric_status", ""))
     valid_metric_status = (
         status == "ok" and not item.get("both_undefined")
@@ -169,6 +178,13 @@ def valid_progress_row(
         and item.get("input_sha256") == input_sha256
         and item.get("token_sha256") == score_meta.get("token_sha256")
         and item.get("image_sha256") == score_meta.get("image_sha256")
+        and item.get("query_chunk_views") == query_chunk_views
+        and item.get("s4_query_batch") == query_batch
+        and item.get("query_chunk_alignment_multiple") == alignment_multiple
+        and item.get("query_chunk_aligned") is True
+        and query_batch > 0
+        and query_chunk_views >= query_batch
+        and query_chunk_views % query_batch == 0
         and valid_metric_status
         and (
             both_values_undefined
@@ -375,6 +391,9 @@ def _check_locked(
         )
         if score_meta.get("provenance") != expected_provenance:
             raise ValueError(f"{sid}: streamed score provenance is stale")
+        checkpointing = score_meta.get("visual_checkpointing", {})
+        query_batch = int(scoring_blocks["query_batch"])
+        query_chunk_views = int(checkpointing.get("query_chunk_views", 0))
         if (
             score_meta.get("raw_series_sha256")
             != str(metric_manifest.loc[sid, "sha256"])
@@ -388,8 +407,19 @@ def _check_locked(
             or score_meta.get("s4_scoring_blocks") != scoring_blocks
             or score_meta.get("memory_fraction")
             != s7_encoder.MEMORY_FRACTION
+            or checkpointing.get("schema") != "s7-visual-query-chunk-v2"
+            or int(checkpointing.get("query_batch", -1)) != query_batch
+            or query_chunk_views < query_batch
+            or query_chunk_views % query_batch != 0
+            or checkpointing.get("query_chunk_aligned") is not True
+            or int(checkpointing.get(
+                "query_chunk_alignment_multiple", -1
+            )) != query_chunk_views // query_batch
         ):
-            raise ValueError(f"{sid}: streamed score/S4 provenance mismatch")
+            raise ValueError(
+                f"{sid}: streamed score/S4 provenance or query-chunk "
+                "alignment mismatch"
+            )
         current_score_meta[sid] = score_meta
         shared_provenance.add((
             score_meta.get("provenance", {}).get("encode_s7_stream_sha256"),
@@ -569,6 +599,18 @@ def _check_locked(
                 "s4_arm_profile": meta["s4_arm_profile"],
                 "s4_bench_code_sha256": meta["s4_bench_code_sha256"],
                 "score_wall_seconds": elapsed,
+                "query_chunk_views": int(
+                    meta["visual_checkpointing"]["query_chunk_views"]
+                ),
+                "s4_query_batch": int(
+                    meta["visual_checkpointing"]["query_batch"]
+                ),
+                "query_chunk_alignment_multiple": int(
+                    meta["visual_checkpointing"][
+                        "query_chunk_alignment_multiple"
+                    ]
+                ),
+                "query_chunk_aligned": True,
                 "disk_gate": disk_gate,
                 "recorded_utc": utc_now(),
             }
@@ -714,6 +756,17 @@ def _check_locked(
         "total_wall_seconds": float(time.perf_counter() - started),
         "device": torch.cuda.get_device_name(0),
         "memory_fraction": s7_encoder.MEMORY_FRACTION,
+        "query_chunk_alignment_by_id": {
+            str(row["id"]): {
+                "query_chunk_views": int(row["query_chunk_views"]),
+                "s4_query_batch": int(row["s4_query_batch"]),
+                "alignment_multiple": int(
+                    row["query_chunk_alignment_multiple"]
+                ),
+                "aligned": bool(row["query_chunk_aligned"]),
+            }
+            for row in rows
+        },
         "runtime_gate": runtime_gate,
         "host": "kuo",
         "slot": slot,
@@ -785,6 +838,7 @@ def check(
         agent="S7_P1_B0_PARITY",
         run_id=run_id,
         max_runtime_seconds=max_runtime_seconds,
+        memory_fraction=s7_encoder.MEMORY_FRACTION,
     )
     slot_started = time.monotonic()
     deadline = slot_started + max_runtime_seconds

@@ -880,6 +880,84 @@ def _is_s7_slot_owner(owner: dict, source: str) -> bool:
     )
 
 
+def gpu_process_fraction_report(
+    central_ledger: Path,
+    *,
+    requested_fraction: float,
+    fallback_fraction: float = 0.08,
+) -> dict:
+    """Estimate active per-process fractions; unknown owners count as 0.08."""
+    root = Path(central_ledger).parent
+    try:
+        result = subprocess.run(
+            [
+                "nvidia-smi",
+                "--query-compute-apps=pid",
+                "--format=csv,noheader",
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise RuntimeError(
+            f"cannot read GPU process list for memory-fraction gate: {exc}"
+        ) from exc
+    gpu_pids = set()
+    for line in result.stdout.splitlines():
+        try:
+            gpu_pids.add(int(line.strip().split(",", 1)[0]))
+        except (TypeError, ValueError):
+            continue
+
+    owners_by_pid = {}
+    for lock_dir in root.glob("gpu_slot[0-5].lock"):
+        owner, _source = _read_slot_owner(lock_dir)
+        try:
+            pid = int(owner["pid"])
+        except (TypeError, ValueError, KeyError):
+            continue
+        if (
+            owner.get("host") != socket.gethostname()
+            or not _pid_is_running(pid)
+        ):
+            continue
+        owners_by_pid[pid] = owner
+
+    active_pids = sorted(gpu_pids | set(owners_by_pid))
+    fractions = {}
+    for pid in active_pids:
+        raw_fraction = owners_by_pid.get(pid, {}).get(
+            "memory_fraction",
+            owners_by_pid.get(pid, {}).get("gpu_memory_fraction"),
+        )
+        try:
+            fraction = float(raw_fraction)
+            if not 0.0 < fraction <= 1.0:
+                raise ValueError
+            source = "slot-owner"
+        except (TypeError, ValueError):
+            fraction = float(fallback_fraction)
+            source = "fallback"
+        fractions[str(pid)] = {
+            "fraction": fraction,
+            "source": source,
+        }
+    existing_total = sum(item["fraction"] for item in fractions.values())
+    requested = float(requested_fraction)
+    return {
+        "gpu_pids": sorted(gpu_pids),
+        "active_pids": active_pids,
+        "fractions_by_pid": fractions,
+        "existing_fraction_sum": existing_total,
+        "requested_fraction": requested,
+        "projected_fraction_sum": existing_total + requested,
+        "maximum_fraction_sum": 0.9,
+        "allowed": existing_total + requested <= 0.9,
+    }
+
+
 def acquire_shared_gpu_slot(
     central_ledger: Path,
     slot: int,
@@ -887,78 +965,105 @@ def acquire_shared_gpu_slot(
     agent: str,
     run_id: str,
     max_runtime_seconds: int,
+    memory_fraction: float | None = None,
 ) -> Path:
     """Acquire the canonical S4_LEDGER gpu_slotN.lock with stale-PID handling."""
     root = Path(central_ledger).parent
     root.mkdir(parents=True, exist_ok=True)
-    lock_dir = root / f"gpu_slot{int(slot)}.lock"
-    for _attempt in range(2):
+    guard = None
+    if memory_fraction is not None:
+        guard_path = root / ".gpu_memory_fraction_guard"
+        guard = guard_path.open("a+")
+        fcntl.flock(guard.fileno(), fcntl.LOCK_EX)
         try:
-            lock_dir.mkdir()
-        except FileExistsError:
-            owner, owner_source = _read_slot_owner(lock_dir)
-            description = _slot_owner_description(owner, owner_source)
-            if not _is_s7_slot_owner(owner, owner_source):
-                raise RuntimeError(
-                    f"GPU slot {slot} is occupied by {description}; "
-                    f"left lock untouched: {lock_dir}"
-                )
-            try:
-                owner_host = str(owner["host"])
-                owner_pid = int(owner["pid"])
-            except (ValueError, TypeError, KeyError) as exc:
-                raise RuntimeError(
-                    f"GPU slot {slot} is occupied by unreadable S7 owner "
-                    f"metadata ({description}); left lock untouched: {lock_dir}"
-                ) from exc
-            if owner_host != socket.gethostname():
-                raise RuntimeError(
-                    f"GPU slot {slot} is occupied by {description}; "
-                    f"left lock untouched: {lock_dir}"
-                )
-            if _pid_is_running(owner_pid):
-                raise RuntimeError(
-                    f"GPU slot {slot} is occupied by {description}; "
-                    f"left lock untouched: {lock_dir}"
-                )
-            stale = lock_dir.with_name(
-                f".{lock_dir.name}.stale.{time.time_ns()}.{owner_pid}"
+            report = gpu_process_fraction_report(
+                central_ledger,
+                requested_fraction=memory_fraction,
             )
-            try:
-                lock_dir.rename(stale)
-            except FileNotFoundError:
-                continue
-            try:
-                owner_path = _slot_owner_path(stale)
-                if owner_path.exists():
-                    owner_path.unlink()
-                stale.rmdir()
-            except OSError as exc:
+            if not report["allowed"]:
                 raise RuntimeError(
-                    f"could not safely remove stale GPU slot lock {stale}"
-                ) from exc
-            continue
-        owner = {
-            "agent": str(agent),
-            "host": socket.gethostname(),
-            "pid": os.getpid(),
-            "slot": int(slot),
-            "run_id": str(run_id),
-            "started_utc": utc_now(),
-            "max_runtime_seconds": int(max_runtime_seconds),
-            "scratch_reserve_bytes": 0,
-            "scratch_device": None,
-        }
-        temp_owner = lock_dir / f"owner.{os.getpid()}.tmp"
-        try:
-            temp_owner.write_text(json.dumps(owner, sort_keys=True) + "\n")
-            os.replace(temp_owner, _slot_owner_path(lock_dir))
+                    "GPU memory-fraction sum gate blocked launch: "
+                    + json.dumps(report, sort_keys=True)
+                )
         except Exception:
-            temp_owner.unlink(missing_ok=True)
-            lock_dir.rmdir()
+            fcntl.flock(guard.fileno(), fcntl.LOCK_UN)
+            guard.close()
             raise
-        return lock_dir
-    raise RuntimeError(f"could not acquire GPU slot {slot}")
+    try:
+        lock_dir = root / f"gpu_slot{int(slot)}.lock"
+        for _attempt in range(2):
+            try:
+                lock_dir.mkdir()
+            except FileExistsError:
+                owner, owner_source = _read_slot_owner(lock_dir)
+                description = _slot_owner_description(owner, owner_source)
+                if not _is_s7_slot_owner(owner, owner_source):
+                    raise RuntimeError(
+                        f"GPU slot {slot} is occupied by {description}; "
+                        f"left lock untouched: {lock_dir}"
+                    )
+                try:
+                    owner_host = str(owner["host"])
+                    owner_pid = int(owner["pid"])
+                except (ValueError, TypeError, KeyError) as exc:
+                    raise RuntimeError(
+                        f"GPU slot {slot} is occupied by unreadable S7 owner "
+                        f"metadata ({description}); left lock untouched: {lock_dir}"
+                    ) from exc
+                if owner_host != socket.gethostname():
+                    raise RuntimeError(
+                        f"GPU slot {slot} is occupied by {description}; "
+                        f"left lock untouched: {lock_dir}"
+                    )
+                if _pid_is_running(owner_pid):
+                    raise RuntimeError(
+                        f"GPU slot {slot} is occupied by {description}; "
+                        f"left lock untouched: {lock_dir}"
+                    )
+                stale = lock_dir.with_name(
+                    f".{lock_dir.name}.stale.{time.time_ns()}.{owner_pid}"
+                )
+                try:
+                    lock_dir.rename(stale)
+                except FileNotFoundError:
+                    continue
+                try:
+                    owner_path = _slot_owner_path(stale)
+                    if owner_path.exists():
+                        owner_path.unlink()
+                    stale.rmdir()
+                except OSError as exc:
+                    raise RuntimeError(
+                        f"could not safely remove stale GPU slot lock {stale}"
+                    ) from exc
+                continue
+            owner = {
+                "agent": str(agent),
+                "host": socket.gethostname(),
+                "pid": os.getpid(),
+                "slot": int(slot),
+                "run_id": str(run_id),
+                "started_utc": utc_now(),
+                "max_runtime_seconds": int(max_runtime_seconds),
+                "scratch_reserve_bytes": 0,
+                "scratch_device": None,
+            }
+            if memory_fraction is not None:
+                owner["memory_fraction"] = float(memory_fraction)
+            temp_owner = lock_dir / f"owner.{os.getpid()}.tmp"
+            try:
+                temp_owner.write_text(json.dumps(owner, sort_keys=True) + "\n")
+                os.replace(temp_owner, _slot_owner_path(lock_dir))
+            except Exception:
+                temp_owner.unlink(missing_ok=True)
+                lock_dir.rmdir()
+                raise
+            return lock_dir
+        raise RuntimeError(f"could not acquire GPU slot {slot}")
+    finally:
+        if guard is not None:
+            fcntl.flock(guard.fileno(), fcntl.LOCK_UN)
+            guard.close()
 
 
 def update_slot_reservation(

@@ -478,38 +478,64 @@ Existing unrelated Stage 5 changes were left intact.
 
 ### S7 query-checkpoint hardening (2026-12-10; implementation/test only)
 
-- Visual kNN scoring now commits each query chunk (default 32 queries) for the
-  raw-x30 helper and every named arm/PCW scale. Each chunk has an atomic `.npy`
-  plus sidecar containing the chunk hash, token/scale input fingerprint,
-  source-tree program SHA-256, arm/scale, and `[query_start, query_stop)`.
-  Resume validates these fields and both content hashes; absent, stale, or
-  corrupted chunks are rejected and recomputed. The final point scores are
-  still reconstructed in original query order and passed through the unchanged
-  S4 interpolation/stitch/alignment path. The committed run writes a compact
-  checkpoint manifest and removes transient grid chunks only after final
-  metadata is atomically installed.
+- Following Sonnet's `FIX_BEFORE_ENCODE` review of `8c8c290`, the default
+  query chunk is now one ID-specific S4 `query_batch`; larger requests must be
+  positive integer multiples and pass a conservative GPU-quota estimate.
+  For the real artifact setting `query_batch=48`, the default is 48. The
+  estimate reserves 2 GiB for model/allocator overhead plus the normalized
+  reference bank, distance workspace, and per-query outputs under the 0.25
+  process fraction; the actual cap is the smaller of the memory-derived bound
+  and this ID's view count rounded up to a whole query batch. The chunk size,
+  query batch, alignment multiple and
+  estimate are stored in score metadata. Pilot B0 parity checks the per-ID
+  alignment and records it both on each result row and in
+  `query_chunk_alignment_by_id`.
+- Each query range now commits all arms for that scale in one atomic `.npz`
+  archive with embedded metadata, a combined chunk SHA-256, per-arm array
+  hashes, fingerprints and timings. It uses one file `fsync` and one rename;
+  missing, stale, corrupt or hash-mismatched archives are rejected and
+  recomputed. Resume reconstructs arrays in the original order before the
+  unchanged S4 interpolation/stitch/alignment path. The final manifest records
+  archive and arm hashes; transient archives are removed only after final
+  metadata is installed.
 - SIGINT/SIGTERM and the 3,300-second slot alarm set a stop request rather than
   interrupting an active scoring call. Encode batches and visual score chunks
   finish and commit before the worker pauses/releases its locks. The encode
   entry point now caps `--max-runtime-seconds` at 3,300.
-- Per-series metadata and ledger events now record render/encode, each PCW
-  fit, kNN/query-chunk and per-visual-arm timing, interpolation, and T7 fusion.
-  Shared kNN distance/baseline CUDA time is apportioned evenly across named
-  variants; per-arm timing identifies this synchronized attribution method.
-- Verification: local synthetic suite **56 passed, 5 CUDA-dependent skipped**
-  (PyTorch absent), plus `py_compile` and `git diff --check`. On the isolated
-  `kuo` CUDA-capable tree, the final source **56/56 passed with no skips** in
-  213.952 s. The
-  90,000-point synthetic sequence resumed after two seeded random stops and
-  matched the uninterrupted result bit-for-bit through official stitching;
-  corrupted checkpoint content was rejected and recomputed. The remote
-  resource monitor sampled 105 times (minimum available RAM 107.94 GiB): vLLM
-  remained absent, GPU process count stayed at the existing Stage 6 W3 process,
-  and canonical slot 1 was free after testing. Log:
-  `/home/p76141495/core2612/S7_P1_READINESS_20261210.t5r60v/S7_checkpoint_cuda_tests_round3_20261210.log`.
-- No pilot/production encode, H continuation, parity, candidate metric, or
-  selection was run. Slot 0 and the evaluation lock were not changed. No
-  commit or push was made.
+- Per-series render/encode, PCW, kNN, interpolation, T7 and per-arm timings are
+  retained. Chunk details go to the series-local `visual_timing.jsonl` and
+  checkpoint archive/manifest; the shared central ledger receives only
+  per-series/slot summaries, not per-chunk or per-forward timing rows. GPU
+  slot owners now record their requested memory fraction. Before either S7
+  encoder or parity acquires a slot, the guard sums active GPU-process
+  fractions (unknown/unreadable processes count as 0.08) and refuses launch if
+  adding this process's 0.25 would exceed 0.9.
+- **M1 verification:** local `py_compile` and suite: **63 passed, 8 CUDA-only
+  skipped**. On `kuo`, the final synthetic suite passed **60/60 with no skips**.
+  The three dedicated CUDA tests passed **3/3** using the real GPU,
+  `[view,225,896]` synthetic tokens, `query_batch=48` and
+  S4 `reference_batch=512`, actual CUDA PCW fitting and official stitching.
+  After a chunk-boundary stop and resume, all 48 saved
+  point-score arrays including `B0.npy` matched the uninterrupted outputs
+  byte-for-byte; `n_rejected_chunks_recomputed=0`. Separate CUDA checks rejected
+  old chunks after program SHA, input and quota-fingerprint changes, and
+  confirmed a stop leaves no temporary/partial archive and releases only its
+  own slot lock. Final resource monitors observed no vLLM, RAM minima of
+  114.64 GiB / 114.59 GiB, no pre-existing or unrelated GPU application
+  before/after testing, and no canonical slot 1 use. Logs:
+  `/home/p76141495/core2612/S7_P1_READINESS_20261210.t5r60v/S7_checkpoint_synthetic_cuda_final2_20261210.log`
+  and
+  `/home/p76141495/core2612/S7_P1_READINESS_20261210.t5r60v/S7_checkpoint_cuda_final2_20261210.log`.
+- **Light items:** L2 is addressed by the parity alignment check/summary.
+  L1 is not fully addressed: continuation still re-renders/re-encodes and
+  re-fits PCW; the synthetic CUDA test reuses identical tokens and therefore
+  does not prove a fresh ViT encode is bitwise reproducible. Fingerprint
+  mismatch fails safely by rejecting old chunks, but could prevent progress.
+  L3 (`classify_primary_result` NaN handling) remains deferred to the locked
+  S7-A4 evaluation work and was not touched.
+- No pilot/production encode, H continuation, B0 parity run, candidate metric,
+  or selection was run. The evaluation lock and preregistration were not
+  changed. These corrections are uncommitted and not pushed.
 
 ### S7-A4 follow-up queue (protocol commit `678115a`; not implemented here)
 
