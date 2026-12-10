@@ -31,7 +31,12 @@ E1_DIR = Path(__file__).resolve().parent
 if str(E1_DIR) not in sys.path:
     sys.path.insert(0, str(E1_DIR))
 
-from e1_variants import N_PATCH, additive_attn_mask, encode_variants  # noqa: E402
+from e1_variants import (  # noqa: E402
+    N_PATCH,
+    additive_attn_mask,
+    assert_batch_size,
+    encode_variants,
+)
 
 RANDOM_VIT_SEED = 20261213
 
@@ -42,6 +47,7 @@ def fixed_batches(
     """Yield ``(chunk, chunk_blocked, real_count)`` with every chunk of ``batch_size`` rows."""
     if isinstance(batch_size, bool) or int(batch_size) != batch_size or batch_size < 1:
         raise ValueError("batch_size must be a positive integer")
+    assert_batch_size(batch_size, "fixed_batches")
     imgs = np.ascontiguousarray(np.asarray(images))
     if blocked is not None and blocked.shape != (len(imgs), N_PATCH + 1, N_PATCH + 1):
         raise ValueError("blocked must have shape [N,226,226]")

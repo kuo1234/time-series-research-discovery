@@ -22,6 +22,10 @@ local detectors        64 pts [88,152)              support [96,144) (C_local ==
 seam-jump positions    |w[96]-w[95]|, |w[144]-w[143]|  |w[80]-w[79]|, |w[160]-w[159]|
 =====================  ===========================  ===============================
 
+S6-A8 item 1 (amendment after the pre-run count): the PRIMARY subset is "period contract
++ W0 pixel check + render condition" (13 of 40 groups); seam quality (jump <= 2 x q95) is
+a covariate and its pass subset (7 groups) the pre-registered sensitivity analysis.
+
 Unchanged: context starts (630, 630+round(P/2)), query window start 1500, mask
 arm (keep [60,180), replace the rest by the view mean), seam-quality threshold
 (2 x q95 |first difference| of the clean segment), render-clipping condition
@@ -431,6 +435,7 @@ def audit_group(
         "seam_quality_pass": None,
         "render_quality_pass": None,
         "primary": False,
+        "seam_sensitivity": False,
         "material": None,
         "images": None,
     }
@@ -453,7 +458,10 @@ def audit_group(
             "seam_quality_pass": bool(quality["pass"]),
             "render_clipping_fractions": clipping,
             "render_quality_pass": bool(render_pass),
-            "primary": bool(pixels["pass"] and quality["pass"] and render_pass),
+            # S6-A8 item 1: primary = period contract + pixel check + render condition;
+            # seam quality is a covariate, its pass subset is the pre-registered sensitivity.
+            "primary": bool(pixels["pass"] and render_pass),
+            "seam_sensitivity": bool(pixels["pass"] and render_pass and quality["pass"]),
             "seam_jumps": seam_jump_amounts(material),
             "material": material,
             "images": images,

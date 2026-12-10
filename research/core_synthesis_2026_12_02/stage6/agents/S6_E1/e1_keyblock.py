@@ -1,19 +1,27 @@
-"""Key-block diagnostic (S6-A6 item 3 + S6-A7 item 1), one procedure for every backbone.
+"""Key-block diagnostic (S6-A6 item 3, S6-A7 item 1, S6-A8 items 2-4), one procedure
+for every backbone (CLIP, random ViT seed 20261213, DINOv1).
 
-For each backbone (CLIP, random ViT seed 20261213, DINOv1) and each key-block
-condition (KB_S2_ALL = Stage 2 KB_ALL, KB_S2_CLSOPEN, KB_TARGET):
+Per backbone, pipeline contract (PCW fitted on the backbone's own clean 22 windows;
+anchors on [105,135); eps_M over all groups, S6-A2), for every W1a target:
 
-1. pipeline contract: PCW fitted on the backbone's own clean 22-window tokens; A-arm
-   anchors, IQR and eps_M over all groups of that backbone (S6-A2);
-2. W1a queries Q0/Q1 of both targets are re-encoded with ALL layers blocked from the
-   spike footprint tokens (keys), and again with the matched mirrored control columns;
-   references and the PCW state stay the unblocked ones;
-3. A/B/C/D/DF arms are re-scored with the blocked queries -> Delta_Q, Delta_R, I, DF-R1
-   under {none, spike keys blocked, matched control blocked};
-4. descriptive contrasts spike-none, control-none, spike-control and reduction fractions.
+* footprint F = pixel columns changed between the Q0 and Q1 renderings (oracle).
+* conditions (all 12 layers):
+    ``KB_TARGET``  primary: only queries in the scored columns 6-8 are blocked from F
+                   (indirect, multi-hop paths stay open);
+    ``KB_S2_ALL``  sanity check only: every non-F query is blocked from F, so the scored
+                   columns cannot depend on F and Delta_Q is 0 by construction.
+* keys: F itself ("spike") and K = 8 random column sets of the same size, disjoint from F
+  and from the scored columns, seed 20261216 ("control sets"; S6-A8 item 2).
+* two versions (S6-A8 item 4), identical encoding, different scoring inputs:
+    ``query_only``  masked queries, unmasked references (Q/R independence design);
+    ``symmetric``   every image of the target (queries and references) is encoded under
+                    the same mask (descriptive Delta_R check).
+  PCW state is the unblocked clean-reference state in both versions.
+* readings: Delta_Q, Delta_R, I, DF-R1 under none / spike / control sets, the
+  specific reduction (spike reduction - mean control reduction) with the K per-set
+  reductions, their min/max and bootstrap CIs.
 
-Oracle diagnostic (footprints come from the pixel difference between Q0 and Q1);
-not a deployable method.
+Oracle mechanism diagnostic, not a deployable method.
 """
 from __future__ import annotations
 
@@ -27,15 +35,28 @@ from typing import Callable, Mapping, Sequence
 import numpy as np
 
 from e1_analysis import (
-    key_block_comparison,
+    KB_ESTIMANDS,
+    W1A_ESTIMANDS,
+    key_block_version_report,
     summarize_rows,
     w1a_estimand_rows,
-    W1A_ESTIMANDS,
 )
 from e1_scoring import clean_reference_keys, group_anchors, score_w1a_group
-from e1_variants import KB_CONDITIONS, key_block_condition_masks, raster_diff_columns
+from e1_variants import (
+    KB_CONDITIONS,
+    KB_CONTROL_SEED,
+    KB_CONTROL_SETS,
+    TARGET_COLUMNS,
+    mask_for_key_columns,
+    raster_diff_columns,
+    random_control_column_sets,
+)
 from s6_analysis import fit_method_scale_floor
-from s6_scoring import apply_pcw_state, compare_pcw_states, fit_pcw_state, state_sha256
+from s6_scoring import compare_pcw_states, fit_pcw_state, state_sha256
+
+DEFAULT_CONDITIONS = ("KB_TARGET", "KB_S2_ALL")
+SANITY_CONDITIONS = ("KB_S2_ALL",)  # spike keys only, no control sets
+ZERO_TOLERANCE = 1e-6  # raw-score scale (anchor IQRs are ~0.04-0.06)
 
 
 def _log_ledger(ledger: Path | None, backbone: str, purpose: str, images: np.ndarray, seconds: float):
@@ -72,7 +93,7 @@ def _timed_encode(backbone, images, *, batch_size, blocked, purpose, ledger, dev
     return tokens
 
 
-def _encode_distinct(named: Mapping[str, np.ndarray], backbone, **kwargs) -> dict[str, np.ndarray]:
+def _distinct(named: Mapping[str, np.ndarray]) -> tuple[list[str], np.ndarray, dict[str, int]]:
     digests, unique = {}, {}
     for key, image in named.items():
         image = np.asarray(image)
@@ -80,9 +101,34 @@ def _encode_distinct(named: Mapping[str, np.ndarray], backbone, **kwargs) -> dic
         digests[key] = digest
         unique.setdefault(digest, image)
     order = list(unique)
-    tokens = _timed_encode(backbone, np.stack([unique[d] for d in order]), blocked=None, **kwargs)
     index = {d: i for i, d in enumerate(order)}
-    return {key: tokens[index[digests[key]]] for key in named}
+    return order, np.stack([unique[d] for d in order]), {k: index[d] for k, d in digests.items()}
+
+
+def _encode_distinct(named, backbone, *, blocked_columns=None, condition=None, **kwargs) -> dict:
+    """Encode the distinct images of ``named``; with ``blocked_columns`` every image gets
+    the same key-block mask for ``condition``."""
+    _order, images, lookup = _distinct(named)
+    blocked = None
+    if blocked_columns is not None:
+        blocked = mask_for_key_columns([blocked_columns] * len(images), condition)
+    tokens = _timed_encode(backbone, images, blocked=blocked, **kwargs).reshape(len(images), 225, -1)
+    return {key: tokens[lookup[key]] for key in named}
+
+
+def _footprints(named: Mapping, arm_keys: Mapping) -> dict[str, np.ndarray]:
+    """Pixel columns changed between the Q0 and Q1 renderings, per target."""
+    out = {}
+    for target in ("normal", "weak"):
+        q0 = named[arm_keys[target]["A"]["query"]]
+        q1 = named[arm_keys[target]["C"]["query"]]
+        columns = raster_diff_columns(q0, q1)
+        if not len(columns):
+            raise ValueError(f"{target}: empty spike footprint")
+        if set(int(c) for c in columns) & set(TARGET_COLUMNS):
+            raise ValueError(f"{target}: spike footprint {columns.tolist()} overlaps scored columns")
+        out[target] = columns
+    return out
 
 
 def run_key_block_study(
@@ -93,16 +139,22 @@ def run_key_block_study(
     readout: Callable,
     device: str,
     batch_size: int = 8,
-    conditions: Sequence[str] = tuple(KB_CONDITIONS),
+    conditions: Sequence[str] = DEFAULT_CONDITIONS,
+    n_control_sets: int = KB_CONTROL_SETS,
+    control_seed: int = KB_CONTROL_SEED,
     ledger: Path | None = None,
     replicates: int = 10_000,
     expected_groups: int | None = 40,
     log: Callable[[str], None] = lambda message: None,
 ) -> dict:
-    """Run the full key-block study for one backbone.  ``images_by_group[group_id]`` is
+    """Full key-block study for one backbone.  ``images_by_group[group_id]`` is
     ``(named_images, arm_keys, info, eligible)`` from ``e1_scoring.prepare_group_images``."""
+    for condition in conditions:
+        if condition not in KB_CONDITIONS:
+            raise ValueError(f"unknown key-block condition {condition!r}")
     common = {"batch_size": batch_size, "ledger": ledger, "device": device}
-    # ---------------------------------------------------------------- pass 1
+
+    # ------------------------------------------------------------ pass 1: anchors / eps_M
     anchors, states = {}, {}
     for group in groups:
         named, arm_keys, _info, _eligible = images_by_group[group.group_id]
@@ -113,8 +165,7 @@ def run_key_block_study(
             blocked=None,
             purpose=f"E1 key-block clean anchors {group.group_id}",
             **common,
-        )
-        tokens = tokens.reshape(len(ref_keys), 225, -1)
+        ).reshape(len(ref_keys), 225, -1)
         state = fit_pcw_state(tokens)
         states[group.group_id] = (state, state_sha256(state))
         anchors[group.group_id] = group_anchors(tokens, state, readout, device=device)
@@ -123,29 +174,30 @@ def run_key_block_study(
     )
     log(f"[{backbone.name}] anchors done")
 
-    # ---------------------------------------------------------------- pass 2
-    none_records = []
-    kb_records = {(c, f): [] for c in conditions for f in ("spike", "control")}
-    invalid = {}
+    # ------------------------------------------------------------ pass 2
+    none_records: list = []
+    versions = ("query_only", "symmetric")
+    # (condition, version) -> {"spike": records, "controls": [records per set]}
+    store = {
+        (c, v): {"spike": [], "controls": [[] for _ in range(n_control_sets)]}
+        for c in conditions
+        for v in versions
+    }
+    sanity = {c: [] for c in conditions if c in SANITY_CONDITIONS}
+    invalid: dict[str, str] = {}
+    footprints_log: dict[str, dict] = {}
     for group in groups:
         named, arm_keys, info, _eligible = images_by_group[group.group_id]
         w1a_named = {k: v for k, v in named.items() if k.startswith("w1a/")}
-        token_map = {
-            k: v.reshape(225, -1)
-            for k, v in _encode_distinct(
-                w1a_named,
-                backbone,
-                purpose=f"E1 key-block W1a images {group.group_id}",
-                **common,
-            ).items()
-        }
+        token_map = _encode_distinct(
+            w1a_named, backbone, purpose=f"E1 key-block W1a images {group.group_id}", **common
+        )
         state, _hash = states[group.group_id]
         ref_keys = clean_reference_keys(arm_keys)
         refit = fit_pcw_state(np.stack([token_map[k] for k in ref_keys]))
         if not compare_pcw_states(state, refit)["pass"]:
             raise AssertionError(f"{backbone.name}/{group.group_id}: PCW state drift")
-        records, _ = score_w1a_group(
-            token_map=token_map,
+        score_args = dict(
             arm_keys=arm_keys,
             state=state,
             calibration=calibration,
@@ -155,84 +207,135 @@ def run_key_block_study(
             readout=readout,
             device=device,
         )
+        records, _ = score_w1a_group(token_map=token_map, **score_args)
         none_records.extend(records)
         if not conditions:
             continue
-        order = [(t, lvl) for t in ("normal", "weak") for lvl in (0, 1)]
-        query_key = {
-            (t, lvl): arm_keys[t][arm]["query"]
-            for t in ("normal", "weak")
-            for lvl, arm in ((0, "A"), (1, "C"))
-        }
         try:
-            columns = {
-                t: raster_diff_columns(named[query_key[(t, 0)]], named[query_key[(t, 1)]])
+            footprint = _footprints(named, arm_keys)
+            control_sets = {
+                t: random_control_column_sets(
+                    footprint[t], group_id=group.group_id, n_sets=n_control_sets, seed=control_seed
+                )
                 for t in ("normal", "weak")
-            }
-            for t, cols in columns.items():
-                if not len(cols):
-                    raise ValueError(f"{t}: empty spike footprint")
-            per_image = [columns[t] for (t, _lvl) in order]
-            masks = {
-                (cond, flag): key_block_condition_masks(
-                    per_image, cond, control=(flag == "control")
-                )[0]
-                for cond in conditions
-                for flag in ("spike", "control")
             }
         except ValueError as error:
             invalid[group.group_id] = str(error)
             continue
-        query_images = np.stack([named[query_key[item]] for item in order])
-        for (cond, flag), blocked in masks.items():
-            tokens = _timed_encode(
-                backbone,
-                query_images,
-                blocked=blocked,
-                purpose=f"E1 key-block {cond}/{flag} {group.group_id}",
-                **common,
-            ).reshape(len(order), 225, -1)
-            override = {item: tokens[i] for i, item in enumerate(order)}
-            records, _ = score_w1a_group(
-                token_map=token_map,
-                arm_keys=arm_keys,
-                state=state,
-                calibration=calibration,
-                group_id=group.group_id,
-                clean=group.clean,
-                w1a_q1_clipping=info["w1a_q1_clipping"],
-                readout=readout,
-                device=device,
-                query_override=override,
-            )
-            kb_records[(cond, flag)].extend(records)
+        footprints_log[group.group_id] = {
+            t: {
+                "spike_columns": footprint[t].tolist(),
+                "control_sets": [c.tolist() for c in control_sets[t]],
+            }
+            for t in footprint
+        }
+        for condition in conditions:
+            labels = [("spike", None)]
+            if condition not in SANITY_CONDITIONS:
+                labels += [("control", k) for k in range(n_control_sets)]
+            for label, k in labels:
+                masked_maps, query_override = {}, {}
+                for target in ("normal", "weak"):
+                    columns = footprint[target] if k is None else control_sets[target][k]
+                    target_named = {
+                        key: v for key, v in w1a_named.items() if key.startswith(f"w1a/{target}/")
+                    }
+                    tag = "spike" if k is None else f"control{k}"
+                    masked_maps[target] = _encode_distinct(
+                        target_named,
+                        backbone,
+                        blocked_columns=columns,
+                        condition=condition,
+                        purpose=f"E1 key-block {condition}/{tag} {target} {group.group_id}",
+                        **common,
+                    )
+                    for level, arm in ((0, "A"), (1, "C")):
+                        query_override[(target, level)] = masked_maps[target][
+                            arm_keys[target][arm]["query"]
+                        ]
+                symmetric_map = {**masked_maps["normal"], **masked_maps["weak"]}
+                recs_q, _ = score_w1a_group(
+                    token_map=token_map, query_override=query_override, **score_args
+                )
+                recs_s, _ = score_w1a_group(token_map=symmetric_map, **score_args)
+                for version, recs in (("query_only", recs_q), ("symmetric", recs_s)):
+                    bucket = store[(condition, version)]
+                    (bucket["spike"] if k is None else bucket["controls"][k]).extend(recs)
+                if condition in SANITY_CONDITIONS and k is None:
+                    sanity[condition].append(
+                        {
+                            "group_id": group.group_id,
+                            **{
+                                target: _sanity_row(
+                                    masked_maps[target], arm_keys[target], recs_q, target
+                                )
+                                for target in ("normal", "weak")
+                            },
+                        }
+                    )
         log(f"[{backbone.name}] key-block scored {group.group_id}")
 
-    # ---------------------------------------------------------------- analysis
+    # ------------------------------------------------------------ analysis
     none_rows = w1a_estimand_rows(none_records)
-    results = {}
-    for cond in conditions:
-        spike_rows = w1a_estimand_rows(kb_records[(cond, "spike")])
-        control_rows = w1a_estimand_rows(kb_records[(cond, "control")])
-        valid = sorted(set(spike_rows) & set(control_rows))
-        pick = lambda rows: {g: rows[g] for g in valid if g in rows}  # noqa: E731
-        results[cond] = {
-            "scope_cls_mode": list(KB_CONDITIONS[cond]),
-            "n_valid_groups": len(valid),
-            "comparison": (
-                key_block_comparison(
-                    pick(none_rows),
-                    pick(spike_rows),
-                    pick(control_rows),
-                    calibration,
-                    replicates=replicates,
-                )
-                if valid
-                else None
+    results: dict = {}
+    for condition in conditions:
+        entry: dict = {"scope_cls_mode": list(KB_CONDITIONS[condition]), "versions": {}}
+        for version in versions:
+            bucket = store[(condition, version)]
+            spike_rows = w1a_estimand_rows(bucket["spike"])
+            control_rows = (
+                []
+                if condition in SANITY_CONDITIONS
+                else [w1a_estimand_rows(rec) for rec in bucket["controls"]]
+            )
+            valid = sorted(set(spike_rows).intersection(*(set(c) for c in control_rows)))
+            pick = lambda rows: {g: rows[g] for g in valid if g in rows}  # noqa: E731
+            entry["versions"][version] = {
+                "n_valid_groups": len(valid),
+                "report": (
+                    key_block_version_report(
+                        pick(none_rows),
+                        pick(spike_rows),
+                        [pick(c) for c in control_rows],
+                        calibration,
+                        replicates=replicates,
+                    )
+                    if valid
+                    else None
+                ),
+            }
+        results[condition] = entry
+    sanity_report = {}
+    for condition, rows in sanity.items():
+        token_max = max((r[t]["max_token_difference_scored_columns"] for r in rows for t in ("normal", "weak")), default=None)
+        dq_max = max((r[t]["abs_delta_q_raw"] for r in rows for t in ("normal", "weak")), default=None)
+        sanity_report[condition] = {
+            "n_groups": len(rows),
+            "max_token_difference_scored_columns_q1_vs_q0": token_max,
+            "max_abs_delta_q_raw": dq_max,
+            "tolerance_raw": ZERO_TOLERANCE,
+            "scored_columns_delta_q_is_zero": (
+                None if dq_max is None else bool(dq_max <= ZERO_TOLERANCE)
             ),
+            "scored_column_tokens_bitwise_equal": (
+                None if token_max is None else bool(token_max == 0.0)
+            ),
+            "groups": rows,
         }
     return {
         "backbone": backbone.name,
+        "contract": {
+            "control_sets": n_control_sets,
+            "control_seed": control_seed,
+            "conditions": list(conditions),
+            "sanity_only_conditions": [c for c in conditions if c in SANITY_CONDITIONS],
+            "layers": "all 12",
+            "versions": {
+                "query_only": "masked queries, unblocked references",
+                "symmetric": "queries and references all encoded under the same mask",
+            },
+            "pcw_state": "unblocked clean-reference state in both versions",
+        },
         "calibration": {
             "epsilon_m": calibration["epsilon_m"],
             "low_iqr_group_count": calibration["low_iqr_group_count"],
@@ -242,9 +345,28 @@ def run_key_block_study(
             none_rows, W1A_ESTIMANDS, calibration, calibration, replicates=replicates
         ),
         "invalid_groups": invalid,
+        "footprints": footprints_log,
+        "sanity_checks": sanity_report,
         "conditions": results,
-        "_records": {"none": none_records, "kb": kb_records, "calibration": calibration, "states": states},
+        "_records": {
+            "none": none_records,
+            "store": store,
+            "calibration": calibration,
+            "states": states,
+        },
     }
 
 
-__all__ = ["run_key_block_study"]
+def _sanity_row(masked_tokens: Mapping, target_arm_keys: Mapping, query_only_records, target: str) -> dict:
+    """Q1 vs Q0 under the same all-outside mask: tokens in the scored columns and raw Delta_Q."""
+    q0 = masked_tokens[target_arm_keys["A"]["query"]].reshape(15, 15, -1)
+    q1 = masked_tokens[target_arm_keys["C"]["query"]].reshape(15, 15, -1)
+    columns = list(TARGET_COLUMNS)
+    token_diff = float(np.abs(q1[:, columns] - q0[:, columns]).max())
+    record = next(r for r in query_only_records if r["target"] == target)
+    # records are for one group (both targets) only when called per group
+    dq = abs(record["scores"]["C"] - record["scores"]["A"])
+    return {"max_token_difference_scored_columns": token_diff, "abs_delta_q_raw": float(dq)}
+
+
+__all__ = ["DEFAULT_CONDITIONS", "SANITY_CONDITIONS", "run_key_block_study"]

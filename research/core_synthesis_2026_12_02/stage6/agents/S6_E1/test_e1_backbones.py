@@ -30,6 +30,8 @@ from e1_variants import (  # noqa: E402
     KB_CONDITIONS,
     additive_attn_mask,
     key_block_condition_masks,
+    mask_for_key_columns,
+    random_control_column_sets,
     raster_diff_columns,
 )
 import e1_backbones  # noqa: E402
@@ -98,7 +100,11 @@ class _KeyBlockMixin:
 
     def _shifts(self, queries, condition, control):
         cols = self._columns(queries)
-        blocked, _ = key_block_condition_masks(cols, condition, control=control)
+        if control:
+            ctrl = random_control_column_sets(cols[0], group_id="BBTEST")[0]
+            blocked = mask_for_key_columns([ctrl] * 4, condition)
+        else:
+            blocked, _ = key_block_condition_masks(cols, condition, control=False)
         tokens = self.encode(queries, blocked).reshape(4, 15, 15, -1)
         key_cols = {int(c) for c in cols[0]}
         outside = [c for c in range(15) if c not in key_cols]
@@ -113,7 +119,7 @@ class _KeyBlockMixin:
         LOG[f"{self.backbone.name}_free_target_shift"] = halo
         self.assertGreater(halo, 1e-4 * max(1.0, scale))
         spike_outside, spike_target = self._shifts(self.queries, "KB_S2_ALL", False)
-        control_outside, control_target = self._shifts(self.queries, "KB_S2_ALL", True)
+        control_outside, control_target = self._shifts(self.queries, "KB_S2_ALL", True)  # random set 0
         LOG[f"{self.backbone.name}_KB_S2_ALL_spike_outside_shift"] = spike_outside
         LOG[f"{self.backbone.name}_KB_S2_ALL_control_target_shift"] = control_target
         LOG[f"{self.backbone.name}_KB_S2_ALL_spike_target_shift"] = spike_target
@@ -133,9 +139,10 @@ class _KeyBlockMixin:
         cols = self._columns(self.queries)
         for condition in KB_CONDITIONS:
             spike, _ = key_block_condition_masks(cols, condition, control=False)
-            control, _ = key_block_condition_masks(cols, condition, control=True)
-            self.assertEqual(spike.sum(axis=(1, 2)).tolist(), control.sum(axis=(1, 2)).tolist())
             self.assertGreater(int(spike.sum()), 0)
+            for ctrl in random_control_column_sets(cols[0], group_id="BBTEST"):
+                control = mask_for_key_columns([ctrl] * 4, condition)
+                self.assertEqual(spike.sum(axis=(1, 2)).tolist(), control.sum(axis=(1, 2)).tolist())
 
     def test_mask_reaches_every_layer(self):
         raise NotImplementedError
@@ -302,13 +309,14 @@ class DinoV1KeyBlockTests(_KeyBlockMixin, unittest.TestCase):
 class KeyBlockStudyEndToEndTests(unittest.TestCase):
     """``run_key_block_study`` on 3 synthetic groups for the S6-A7 backbones."""
 
-    def test_study_runs_for_random_vit_and_dino_and_zeroes_dq_under_kb_all(self):
+    def test_study_runs_for_random_vit_and_dino(self):
         import gc
         import tempfile
 
         import lab
         import torch
         from e1_keyblock import run_key_block_study
+        from e1_variants import lock_batch_size, release_batch_size_lock
         from run_e1 import GroupInput
 
         lab.enc()
@@ -319,46 +327,55 @@ class KeyBlockStudyEndToEndTests(unittest.TestCase):
         ]
         images = {}
         for group in groups:
-            audit = audit_group(group.clean, draw)
             images[group.group_id] = (*prepare_group_images(group.clean, group.group_index, draw, None), False)
         ledger = Path(tempfile.mkdtemp(prefix="e1_kb_")) / "ledger.jsonl"
-        for backbone in (RandomViTBackbone(RANDOM_VIT_SEED, DEVICE), DinoV1Backbone(DEVICE)):
-            study = run_key_block_study(
-                groups,
-                images,
-                backbone,
-                readout=lab.readout,
-                device=DEVICE,
-                ledger=ledger,
-                replicates=100,
-                expected_groups=3,
-            )
-            report = {k: v for k, v in study.items() if k != "_records"}
-            json.dumps(report, allow_nan=False)
-            self.assertEqual(study["invalid_groups"], {})
-            for condition in KB_CONDITIONS:
-                comparison = study["conditions"][condition]["comparison"]
-                self.assertEqual(comparison["spike-control"]["n_groups"], 3)
-                red = comparison["reduction_fractions"]
-                LOG[f"{backbone.name}_{condition}_normal_dq_reduction_spike"] = red["normal_dq"]["spike"]["reduction_fraction"]
-                LOG[f"{backbone.name}_{condition}_normal_dq_reduction_control"] = red["normal_dq"]["control"]["reduction_fraction"]
-            red_all = study["conditions"]["KB_S2_ALL"]["comparison"]["reduction_fractions"]["normal_dq"]
-            # Stage 2 KB_ALL leaves the scored columns independent of the key positions: dQ == 0
-            self.assertLess(abs(red_all["spike"]["mean_blocked"]), 1e-6)
-            self.assertGreater(red_all["spike"]["mean_none"], 0.0)
-            self.assertGreater(abs(red_all["control"]["mean_blocked"]), 1e-6)
-            rows = [json.loads(l) for l in ledger.read_text().splitlines() if l.strip()]
-            LOG[f"{backbone.name}_study_ledger_images_3_groups"] = int(
-                sum(r["n_forward"] for r in rows if r["model"] == backbone.name)
-            )
-            LOG[f"{backbone.name}_study_ledger_gpu_seconds_3_groups"] = float(
-                sum(r["gpu_seconds"] for r in rows if r["model"] == backbone.name)
-            )
-            if hasattr(backbone, "model"):
-                backbone.model.cpu()
-            del backbone
-            gc.collect()
-            torch.cuda.empty_cache()
+        lock_batch_size(8)
+        try:
+            for backbone in (RandomViTBackbone(RANDOM_VIT_SEED, DEVICE), DinoV1Backbone(DEVICE)):
+                study = run_key_block_study(
+                    groups, images, backbone, readout=lab.readout, device=DEVICE,
+                    ledger=ledger, replicates=100, expected_groups=3,
+                )
+                report = {k: v for k, v in study.items() if k != "_records"}
+                json.dumps(report, allow_nan=False)
+                self.assertEqual(study["invalid_groups"], {})
+                name = backbone.name
+                # S6-A8 item 3: KB_S2_ALL is a sanity check, scored-column dQ is 0
+                sanity = study["sanity_checks"]["KB_S2_ALL"]
+                self.assertTrue(sanity["scored_columns_delta_q_is_zero"], name)
+                self.assertTrue(sanity["scored_column_tokens_bitwise_equal"], name)
+                LOG[f"{name}_KB_S2_ALL_max_abs_delta_q_raw"] = sanity["max_abs_delta_q_raw"]
+                # S6-A8 item 2: KB_TARGET specific reduction with K=8 controls, both versions
+                for version in ("query_only", "symmetric"):
+                    rep = study["conditions"]["KB_TARGET"]["versions"][version]["report"]
+                    for estimand in ("normal_dq", "weak_dq", "normal_dr", "weak_dr"):
+                        red = rep["specific_reduction"][estimand]
+                        self.assertEqual(len(red["control_set_reductions"]), 8)
+                        LOG[f"{name}_KB_TARGET_{version}_{estimand}_reduction_spike"] = red["reduction_spike"]["point"]
+                        LOG[f"{name}_KB_TARGET_{version}_{estimand}_specific"] = red["specific_reduction"]["point"]
+                        LOG[f"{name}_KB_TARGET_{version}_{estimand}_control_min_max"] = [
+                            red["control_set_distribution"]["min"], red["control_set_distribution"]["max"]]
+                # footprints / controls recorded, matched in size and disjoint
+                for gid, entry in study["footprints"].items():
+                    for target, fp in entry.items():
+                        self.assertEqual(len(fp["control_sets"]), 8)
+                        for c in fp["control_sets"]:
+                            self.assertEqual(len(c), len(fp["spike_columns"]))
+                            self.assertFalse(set(c) & (set(fp["spike_columns"]) | {6, 7, 8}))
+                # query-only and symmetric share unblocked 'none' scores and the symmetric
+                # version re-encodes references under the mask (so dR can differ)
+                rows = [json.loads(l) for l in ledger.read_text().splitlines() if l.strip()]
+                LOG[f"{name}_study_ledger_images_3_groups"] = int(
+                    sum(r["n_forward"] for r in rows if r["model"] == name))
+                LOG[f"{name}_study_ledger_gpu_seconds_3_groups"] = float(
+                    sum(r["gpu_seconds"] for r in rows if r["model"] == name))
+                if hasattr(backbone, "model"):
+                    backbone.model.cpu()
+                del backbone
+                gc.collect()
+                torch.cuda.empty_cache()
+        finally:
+            release_batch_size_lock()
 
 
 if __name__ == "__main__":

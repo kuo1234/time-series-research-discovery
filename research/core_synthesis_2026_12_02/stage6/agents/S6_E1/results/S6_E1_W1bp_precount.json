@@ -3,12 +3,14 @@
     "MULTI": {
       "all_applicable": 4,
       "groups": 24,
-      "primary": 2
+      "primary": 4,
+      "seam_sensitivity": 2
     },
     "UCR": {
       "all_applicable": 9,
       "groups": 16,
-      "primary": 5
+      "primary": 9,
+      "seam_sensitivity": 5
     }
   },
   "groups": [
@@ -34,6 +36,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": false
     },
     {
@@ -62,11 +65,12 @@
       "period": 191,
       "period_applicable": true,
       "pixel_check_pass": true,
-      "primary": false,
+      "primary": true,
       "reasons": [],
       "render_quality_pass": true,
       "seam_columns_differ_any": true,
       "seam_quality_pass": false,
+      "seam_sensitivity": false,
       "strict_local_maximum": true
     },
     {
@@ -91,6 +95,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": true
     },
     {
@@ -115,6 +120,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": false
     },
     {
@@ -139,6 +145,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": false
     },
     {
@@ -164,6 +171,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": false
     },
     {
@@ -197,6 +205,7 @@
       "render_quality_pass": true,
       "seam_columns_differ_any": true,
       "seam_quality_pass": true,
+      "seam_sensitivity": true,
       "strict_local_maximum": true
     },
     {
@@ -230,6 +239,7 @@
       "render_quality_pass": true,
       "seam_columns_differ_any": true,
       "seam_quality_pass": true,
+      "seam_sensitivity": true,
       "strict_local_maximum": true
     },
     {
@@ -258,11 +268,12 @@
       "period": 142,
       "period_applicable": true,
       "pixel_check_pass": true,
-      "primary": false,
+      "primary": true,
       "reasons": [],
       "render_quality_pass": true,
       "seam_columns_differ_any": true,
       "seam_quality_pass": false,
+      "seam_sensitivity": false,
       "strict_local_maximum": true
     },
     {
@@ -287,6 +298,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": false
     },
     {
@@ -311,6 +323,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": false
     },
     {
@@ -335,6 +348,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": false
     },
     {
@@ -359,6 +373,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": false
     },
     {
@@ -383,6 +398,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": false
     },
     {
@@ -407,6 +423,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": false
     },
     {
@@ -431,6 +448,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": false
     },
     {
@@ -455,6 +473,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": false
     },
     {
@@ -479,6 +498,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": false
     },
     {
@@ -503,6 +523,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": false
     },
     {
@@ -526,6 +547,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": true
     },
     {
@@ -550,6 +572,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": false
     },
     {
@@ -574,6 +597,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": false
     },
     {
@@ -598,6 +622,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": false
     },
     {
@@ -622,6 +647,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": false
     },
     {
@@ -646,6 +672,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": true
     },
     {
@@ -674,11 +701,12 @@
       "period": 154,
       "period_applicable": true,
       "pixel_check_pass": true,
-      "primary": false,
+      "primary": true,
       "reasons": [],
       "render_quality_pass": true,
       "seam_columns_differ_any": true,
       "seam_quality_pass": false,
+      "seam_sensitivity": false,
       "strict_local_maximum": true
     },
     {
@@ -702,6 +730,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": true
     },
     {
@@ -735,6 +764,7 @@
       "render_quality_pass": true,
       "seam_columns_differ_any": true,
       "seam_quality_pass": true,
+      "seam_sensitivity": true,
       "strict_local_maximum": true
     },
     {
@@ -758,6 +788,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": true
     },
     {
@@ -786,11 +817,12 @@
       "period": 178,
       "period_applicable": true,
       "pixel_check_pass": true,
-      "primary": false,
+      "primary": true,
       "reasons": [],
       "render_quality_pass": true,
       "seam_columns_differ_any": true,
       "seam_quality_pass": false,
+      "seam_sensitivity": false,
       "strict_local_maximum": true
     },
     {
@@ -824,6 +856,7 @@
       "render_quality_pass": true,
       "seam_columns_differ_any": true,
       "seam_quality_pass": true,
+      "seam_sensitivity": true,
       "strict_local_maximum": true
     },
     {
@@ -857,6 +890,7 @@
       "render_quality_pass": true,
       "seam_columns_differ_any": true,
       "seam_quality_pass": true,
+      "seam_sensitivity": true,
       "strict_local_maximum": true
     },
     {
@@ -880,6 +914,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": true
     },
     {
@@ -908,11 +943,12 @@
       "period": 152,
       "period_applicable": true,
       "pixel_check_pass": true,
-      "primary": false,
+      "primary": true,
       "reasons": [],
       "render_quality_pass": true,
       "seam_columns_differ_any": true,
       "seam_quality_pass": false,
+      "seam_sensitivity": false,
       "strict_local_maximum": true
     },
     {
@@ -946,6 +982,7 @@
       "render_quality_pass": true,
       "seam_columns_differ_any": true,
       "seam_quality_pass": true,
+      "seam_sensitivity": true,
       "strict_local_maximum": true
     },
     {
@@ -969,6 +1006,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": true
     },
     {
@@ -1002,6 +1040,7 @@
       "render_quality_pass": true,
       "seam_columns_differ_any": true,
       "seam_quality_pass": true,
+      "seam_sensitivity": true,
       "strict_local_maximum": true
     },
     {
@@ -1025,6 +1064,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": true
     },
     {
@@ -1053,11 +1093,12 @@
       "period": 173,
       "period_applicable": true,
       "pixel_check_pass": true,
-      "primary": false,
+      "primary": true,
       "reasons": [],
       "render_quality_pass": true,
       "seam_columns_differ_any": true,
       "seam_quality_pass": false,
+      "seam_sensitivity": false,
       "strict_local_maximum": true
     },
     {
@@ -1082,6 +1123,7 @@
       ],
       "render_quality_pass": null,
       "seam_quality_pass": null,
+      "seam_sensitivity": false,
       "strict_local_maximum": true
     }
   ],
@@ -1089,7 +1131,8 @@
   "status": "PRECOUNT_NO_MODEL_NO_SCORES",
   "totals": {
     "W1bp_all_applicable (period contract AND pixel check)": 13,
-    "W1bp_primary (+ seam quality AND render condition)": 7,
+    "W1bp_primary S6-A8 (period + pixel + render condition)": 13,
+    "W1bp_seam_sensitivity S6-A8 (primary AND seam quality)": 7,
     "acf_below_0.5": 7,
     "groups": 40,
     "half_period_acf_positive": 24,

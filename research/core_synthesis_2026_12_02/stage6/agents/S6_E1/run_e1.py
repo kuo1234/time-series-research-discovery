@@ -1,22 +1,25 @@
 #!/usr/bin/env python3
-"""Stage 6 E1 runner: W1a + W1b' under five last-layer variants (S6-A6 item 3).
+"""Stage 6 E1 runner: W1a + W1b' under last-layer variants a-f (+ e_proj) and the
+key-block diagnostic on three backbones (S6-A6, S6-A7, S6-A8).
 
 *** NOT TO BE RUN FOR SCORING until the main model authorizes it. ***
 The implementing session only runs ``execute`` on synthetic series in tests.
 
-Design (all choices not fixed by S6-A6 are listed in S6_E1_REPORT.md section 6):
+Design (choices not fixed by the plan are listed in S6_E1_REPORT.md section 6):
 * pass 1 (clean-only): encode the 22 clean reference windows of every group once per
-  variant; fit pipeline-contract PCW (own tokens) and attribution-contract PCW
-  (standard-CLIP tokens); score the 11 common anchors; freeze eps_M per
-  (variant, contract) over all groups before any intervention score is computed.
-* pass 2: encode every distinct image of the group once with all variants from one
-  shared 11-block pass; score W1a (both targets, all arms) and W1b' (eligible groups)
-  for every (variant, contract); record nearest-reference identity / distance /
-  switch frequency.
-* key-block diagnostic (variant a only): the Q0/Q1 query images are re-encoded with
-  Stage-2 key-block masks in all 12 layers for each KB condition, once with the spike
-  footprint as keys and once with the matched mirrored control columns.
-* analysis: descriptive only (no routing, no thresholds).
+  variant (one shared 11-block pass); fit pipeline-contract PCW (own tokens) and
+  attribution-contract PCW (standard-CLIP tokens); read the 11 common anchors out on
+  [105,135) (W1a) and on [104,136) (W1b', S6-A8 item 6); freeze eps_M per (variant,
+  contract, zone) over all groups before any intervention score is computed.
+* pass 2: encode every distinct image of the group once with all variants; score W1a
+  (both targets, all arms) and W1b' (period contract + pixel check groups); primary
+  subset = render condition (13 groups), seam quality = covariate, seam-quality subset
+  (7) = pre-registered sensitivity with a same-sign check feeding the W2-Q routing.
+* key-block diagnostic (CLIP, random ViT 20261213, DINOv1): KB_TARGET primary, KB_S2_ALL
+  sanity only; spike keys vs K = 8 random matched column sets (seed 20261216);
+  query-only and symmetric (references masked too) versions.
+* one batch size (8) for everything, enforced by a lock.
+* analysis: descriptive only except the S6-A8 route (no thresholds on E1 itself).
 """
 from __future__ import annotations
 
@@ -37,27 +40,31 @@ from e1_env import get_draw  # fixes sys.path for S6_W0 / S6_E1
 from e1_analysis import (  # noqa: E402
     W1A_ESTIMANDS,
     W1BP_ESTIMANDS,
+    W1BP_SUBSETS,
     analyze_variant,
     paired_variant_contrasts,
     w1a_estimand_rows,
     w1bp_estimand_rows,
 )
 from e1_backbones import ClipBackbone, DinoV1Backbone, RandomViTBackbone, RANDOM_VIT_SEED  # noqa: E402
-from e1_keyblock import run_key_block_study  # noqa: E402
+from e1_keyblock import DEFAULT_CONDITIONS, run_key_block_study  # noqa: E402
 from e1_probes import audit_group  # noqa: E402
 from e1_scoring import (  # noqa: E402
     clean_reference_keys,
     contract_state,
-    group_anchors,
+    group_anchors_two_zones,
     prepare_group_images,
     score_w1a_group,
     score_w1bp_group,
 )
 from e1_variants import (  # noqa: E402
+    CANONICAL_BATCH_SIZE,
     KB_CONDITIONS,
     SENSITIVITY_VARIANTS,
     SPEC_VARIANTS,
     encode_variants,
+    lock_batch_size,
+    release_batch_size_lock,
 )
 from s6_analysis import fit_method_scale_floor  # noqa: E402
 from s6_scoring import apply_pcw_state, compare_pcw_states, fit_pcw_state, state_sha256  # noqa: E402
@@ -160,14 +167,61 @@ def execute(
     draw: Callable,
     device: str,
     variants: Sequence[str] = DEFAULT_VARIANTS,
-    batch_size: int = 8,
-    kb_conditions: Sequence[str] = tuple(KB_CONDITIONS),
+    batch_size: int = CANONICAL_BATCH_SIZE,
+    kb_conditions: Sequence[str] = DEFAULT_CONDITIONS,
     kb_backbones: Sequence | None = None,
     ledger: Path | None = None,
     replicates: int = 10_000,
     expected_groups: int | None = 40,
     log: Callable[[str], None] = lambda message: None,
     return_internal: bool = False,
+    allow_noncanonical_batch_size: bool = False,
+) -> dict:
+    """Run E1.  S6-A8 item 6: the whole comparison (all variants, contracts, key-block
+    backbones and conditions) uses one batch size, enforced by a lock that every
+    encode call checks; the formal run requires the canonical size 8."""
+    if int(batch_size) != CANONICAL_BATCH_SIZE and not allow_noncanonical_batch_size:
+        raise ValueError(
+            f"E1 formal runs use batch_size={CANONICAL_BATCH_SIZE} (S6-A8 item 6)"
+        )
+    lock_batch_size(batch_size)
+    try:
+        return _execute(
+            groups,
+            visual=visual,
+            readout=readout,
+            draw=draw,
+            device=device,
+            variants=variants,
+            batch_size=batch_size,
+            kb_conditions=kb_conditions,
+            kb_backbones=kb_backbones,
+            ledger=ledger,
+            replicates=replicates,
+            expected_groups=expected_groups,
+            log=log,
+            return_internal=return_internal,
+        )
+    finally:
+        release_batch_size_lock()
+
+
+def _execute(
+    groups,
+    *,
+    visual,
+    readout,
+    draw,
+    device,
+    variants,
+    batch_size,
+    kb_conditions,
+    kb_backbones,
+    ledger,
+    replicates,
+    expected_groups,
+    log,
+    return_internal,
 ) -> dict:
     variants = tuple(variants)
     if "a" not in variants:
@@ -189,6 +243,7 @@ def execute(
 
     # ----------------------------------------------------------------- pass 1: anchors / eps_M
     anchor_records = {(v, c): {} for v in variants for c in contracts_for(v)}
+    anchor_records_bp = {(v, c): {} for v in variants for c in contracts_for(v)}
     saved_states = {}
     for group in groups:
         named, arm_keys, _info, _eligible = images_by_group[group.group_id]
@@ -201,9 +256,11 @@ def execute(
         for variant in variants:
             for contract in contracts_for(variant):
                 state = contract_state(contract, clean_tokens[variant], clean_tokens["a"])
-                anchor_records[(variant, contract)][group.group_id] = group_anchors(
+                zones = group_anchors_two_zones(
                     clean_tokens[variant], state, readout, device=device
                 )
+                anchor_records[(variant, contract)][group.group_id] = zones["w1a"]
+                anchor_records_bp[(variant, contract)][group.group_id] = zones["w1bp"]
                 saved_states[(variant, contract, group.group_id)] = (
                     state,
                     state_sha256(state),
@@ -213,6 +270,13 @@ def execute(
             records, method=f"{key[0]}|{key[1]}", expected_groups=expected_groups
         )
         for key, records in anchor_records.items()
+    }
+    # S6-A8 item 6: W1b' anchors are read out on its own scoring range [104,136)
+    calibrations_bp = {
+        key: fit_method_scale_floor(
+            records, method=f"{key[0]}|{key[1]}|w1bp", expected_groups=expected_groups
+        )
+        for key, records in anchor_records_bp.items()
     }
     # variant a: the two contracts coincide by construction
     for group in groups:
@@ -266,7 +330,7 @@ def execute(
                             masked_keys=info["w1bp_masked_keys"],
                             clean_tokens=clean_tokens,
                             state=state,
-                            calibration=calibration,
+                            calibration=calibrations_bp[(variant, contract)],
                             group_id=group.group_id,
                             audit=audits[group.group_id],
                             clean=group.clean,
@@ -291,7 +355,10 @@ def execute(
             w1a_records=records,
             w1bp_records=w1bp[(variant, contract)],
             calibration=calibrations[(variant, contract)],
+            calibration_w1bp=calibrations_bp[(variant, contract)],
             std_calibration=std,
+            std_calibration_w1bp=calibrations_bp[("a", contract)],
+            preregistered_route=bool(variant == "a" and contract == "pipeline"),
             replicates=replicates,
         )
     paired = {}
@@ -305,15 +372,18 @@ def execute(
                 a_rows, calibs, std, W1A_ESTIMANDS, replicates=replicates
             ),
         }
-        for subset, primary_only in (("primary", True), ("all_applicable", False)):
+        calibs_bp = {v: calibrations_bp[(v, contract)] for v in present}
+        std_bp = calibrations_bp[("a", contract)]
+        for subset in W1BP_SUBSETS:
             b_rows = {
-                v: w1bp_estimand_rows(w1bp[(v, contract)], primary_only=primary_only)
+                v: w1bp_estimand_rows(w1bp[(v, contract)], subset=subset)
                 for v in present
                 if w1bp[(v, contract)]
             }
+            b_rows = {v: rows for v, rows in b_rows.items() if rows}
             paired[contract][f"w1bp_{subset}"] = (
                 paired_variant_contrasts(
-                    b_rows, calibs, std, W1BP_ESTIMANDS, replicates=replicates
+                    b_rows, calibs_bp, std_bp, W1BP_ESTIMANDS, replicates=replicates
                 )
                 if b_rows
                 else None
@@ -322,7 +392,11 @@ def execute(
     if kb_backbones is None:
         kb_backbones = [ClipBackbone(visual, device)]
     key_block = {}
-    for backbone in kb_backbones:
+    for entry in kb_backbones:
+        # an entry may be a backbone or a zero-argument factory; factories are built one
+        # at a time and released afterwards (three CLIP-sized models do not fit in the
+        # 0.08 CUDA fraction together)
+        backbone = entry() if callable(entry) else entry
         key_block[backbone.name] = run_key_block_study(
             groups,
             images_by_group,
@@ -336,6 +410,16 @@ def execute(
             expected_groups=expected_groups,
             log=log,
         )
+        if callable(entry):
+            import gc
+
+            import torch
+
+            if hasattr(backbone, "model"):
+                backbone.model.cpu()
+            del backbone
+            gc.collect()
+            torch.cuda.empty_cache()
     identity_summary = {
         f"{variant}|{contract}": {g: v for g, v in per_group.items()}
         for (variant, contract), per_group in identity_w1a.items()
@@ -343,6 +427,16 @@ def execute(
     result = {
         "status": "E1_DESCRIPTIVE_RESULT",
         "variants": list(variants),
+        "batch_size": int(batch_size),
+        "calibration_w1bp": {
+            f"{v}|{c}": {
+                "epsilon_m": cal["epsilon_m"],
+                "low_iqr_group_count": cal["low_iqr_group_count"],
+                "group_count": cal["group_count"],
+                "anchor_zone": [104, 136],
+            }
+            for (v, c), cal in calibrations_bp.items()
+        },
         "calibration": {
             f"{v}|{c}": {
                 "epsilon_m": cal["epsilon_m"],
@@ -370,6 +464,7 @@ def execute(
             "w1a_records": w1a,
             "w1bp_records": w1bp,
             "key_block_studies": key_block,
+            "calibrations_w1bp": calibrations_bp,
             "images": images_by_group,
             "audits": audits,
         }
@@ -388,7 +483,7 @@ def _main() -> None:  # pragma: no cover - requires kuo, GPU slot, frozen materi
     parser.add_argument("--materials", type=Path, required=True)
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument("--batch-size", type=int, default=CANONICAL_BATCH_SIZE)
     parser.add_argument("--variants", default=",".join(DEFAULT_VARIANTS))
     parser.add_argument(
         "--authorized-by",
@@ -430,8 +525,8 @@ def _main() -> None:  # pragma: no cover - requires kuo, GPU slot, frozen materi
             batch_size=args.batch_size,
             kb_backbones=[
                 ClipBackbone(encoder.visual, "cuda"),
-                RandomViTBackbone(RANDOM_VIT_SEED, "cuda"),
-                DinoV1Backbone("cuda"),
+                lambda: RandomViTBackbone(RANDOM_VIT_SEED, "cuda"),
+                lambda: DinoV1Backbone("cuda"),
             ],
             ledger=ledger,
             log=lambda message: print(message, flush=True),

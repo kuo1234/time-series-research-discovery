@@ -30,9 +30,21 @@ from e1_probes import (  # noqa: E402
     seam_jump_amounts,
     seam_quality_prime,
 )
+from e1_analysis import (  # noqa: E402
+    analyze_w1bp,
+    in_subset,
+    route_w1bp,
+    specific_reduction,
+    w1bp_estimand_rows,
+)
 from e1_variants import (  # noqa: E402
     KB_CONDITIONS,
+    assert_batch_size,
     build_blocked,
+    lock_batch_size,
+    mask_for_key_columns,
+    random_control_column_sets,
+    release_batch_size_lock,
     key_block_condition_masks,
     mirror_control_columns,
     raster_diff_columns,
@@ -341,6 +353,239 @@ class KeyBlockMaskTests(unittest.TestCase):
     def test_target_only_rejects_key_set_overlapping_scored_columns(self):
         with self.assertRaises(ValueError):
             build_blocked([tokens_of_columns([7])], scope="target_only", cls_mode="none")
+
+
+class RandomControlSetTests(unittest.TestCase):
+    def test_eight_distinct_matched_disjoint_reproducible_sets(self):
+        for spike in ([3], [2, 3], [2, 3, 4], [0, 1]):
+            sets = random_control_column_sets(spike, group_id="Gabc")
+            self.assertEqual(len(sets), 8)
+            self.assertEqual(len({tuple(c) for c in sets}), 8)
+            for c in sets:
+                self.assertEqual(len(c), len(spike))
+                self.assertFalse(set(c.tolist()) & set(spike))
+                self.assertFalse(set(c.tolist()) & {6, 7, 8})
+                self.assertTrue(((c >= 0) & (c < 15)).all())
+            again = random_control_column_sets(spike, group_id="Gabc")
+            self.assertTrue(all(np.array_equal(x, y) for x, y in zip(sets, again)))
+            other_group = random_control_column_sets(spike, group_id="Gxyz")
+            self.assertFalse(all(np.array_equal(x, y) for x, y in zip(sets, other_group)))
+            other_seed = random_control_column_sets(spike, group_id="Gabc", seed=1)
+            self.assertFalse(all(np.array_equal(x, y) for x, y in zip(sets, other_seed)))
+
+    def test_default_seed_is_20261216_and_changes_the_stream(self):
+        from e1_variants import KB_CONTROL_SEED
+
+        self.assertEqual(KB_CONTROL_SEED, 20261216)
+
+    def test_token_and_blocked_pair_counts_match_the_spike(self):
+        spike = [3, 4]
+        for condition in KB_CONDITIONS:
+            reference = mask_for_key_columns([spike], condition)
+            for c in random_control_column_sets(spike, group_id="G1"):
+                mask = mask_for_key_columns([c], condition)
+                self.assertEqual(int(mask.sum()), int(reference.sum()), condition)
+                self.assertEqual(len(tokens_of_columns(c)), len(tokens_of_columns(spike)))
+
+    def test_target_scope_blocks_only_scored_queries(self):
+        for c in random_control_column_sets([3], group_id="G1"):
+            mask = mask_for_key_columns([c], "KB_TARGET")[0]
+            queries = np.flatnonzero(mask.any(axis=1))
+            queries = queries[queries > 0] - 1
+            self.assertTrue(set((queries % 15).tolist()) <= {6, 7, 8})
+
+    def test_impossible_requests_raise(self):
+        with self.assertRaises(ValueError):
+            random_control_column_sets([], group_id="G")
+        with self.assertRaises(ValueError):  # pool of 15-3-6=6 columns, choose 6 -> 1 set < 8
+            random_control_column_sets([0, 1, 2, 3, 4, 5], group_id="G")
+
+
+class BatchLockTests(unittest.TestCase):
+    def tearDown(self):
+        release_batch_size_lock()
+
+    def test_mixed_batch_sizes_raise_only_under_lock(self):
+        assert_batch_size(4)  # no lock: allowed
+        lock_batch_size(8)
+        assert_batch_size(8)
+        with self.assertRaises(RuntimeError):
+            assert_batch_size(4, "x")
+        release_batch_size_lock()
+        assert_batch_size(4)
+
+    def test_fixed_batches_respects_the_lock_and_pads_to_full_batches(self):
+        from e1_backbones import fixed_batches
+
+        images = np.zeros((11, 240, 240), dtype=np.uint8)
+        lock_batch_size(8)
+        sizes = [(len(c), real) for c, _m, real in fixed_batches(images, None, 8)]
+        self.assertEqual(sizes, [(8, 8), (8, 3)])
+        with self.assertRaises(RuntimeError):
+            list(fixed_batches(images, None, 4))
+
+    def test_execute_rejects_noncanonical_batch_size(self):
+        from run_e1 import execute
+
+        with self.assertRaises(ValueError):
+            execute([], visual=None, readout=None, draw=None, device="cpu", batch_size=4)
+
+
+def _w1bp_record(group, c_value, *, seam, render=0.1, mask_value=0.0):
+    """Synthetic W1b' record: raw cells whose balanced contrast equals ``c_value``."""
+    cells = {"u0_c0": 0.0, "u0_c1": c_value, "u1_c0": c_value, "u1_c1": 0.0}
+    masked = {"u0_c0": 0.0, "u0_c1": mask_value, "u1_c0": mask_value, "u1_c1": 0.0}
+    local = {
+        f"{prefix}_{feat}": dict(cells)
+        for prefix in ("local48", "seam_left", "seam_right")
+        for feat in ("raw_patch_knn", "amplitude")
+    }
+    for key in list(local):
+        if key.startswith("local48"):
+            local[key] = {"u0_c0": 1.0, "u0_c1": 1.0, "u1_c0": 2.0, "u1_c1": 2.0}
+    return {
+        "group_id": group,
+        "period": 80,
+        "quality_pass": seam,
+        "render_clipping_fractions": {k: render for k in cells},
+        "masked_render_clipping_fractions": {k: render for k in cells},
+        "z_cells": dict(cells),
+        "z_masked_cells": dict(masked),
+        "raw_cells": dict(cells),
+        "raw_masked_cells": dict(masked),
+        "mad_cells": dict(cells),
+        "mad_masked_cells": dict(masked),
+        "local_cells": local,
+        "seam_jumps": {k: {"total_jump": 1.0} for k in cells},
+        "nearest_reference_offsets": {},
+        "quality": {},
+    }
+
+
+class W1bpSubsetAndRoutingTests(unittest.TestCase):
+    def records(self, n_seam=7, n_total=13, seam_value=1.0, other_value=1.0, render_fail=0):
+        out = []
+        for i in range(n_total):
+            seam = i < n_seam
+            out.append(
+                _w1bp_record(
+                    f"G{i:02d}",
+                    seam_value if seam else other_value,
+                    seam=seam,
+                    render=0.9 if i >= n_total - render_fail else 0.1,
+                    mask_value=0.25 if seam else 0.1,
+                )
+            )
+        return out
+
+    def test_subset_definitions_follow_s6_a8(self):
+        recs = self.records(render_fail=2)
+        self.assertEqual(len(w1bp_estimand_rows(recs, subset="primary")), 11)  # render only
+        self.assertEqual(len(w1bp_estimand_rows(recs, subset="all_applicable")), 13)
+        self.assertEqual(len(w1bp_estimand_rows(recs, subset="seam_sensitivity")), 7)
+        self.assertTrue(in_subset(recs[0], "seam_sensitivity"))
+        self.assertFalse(in_subset(recs[12], "primary"))
+
+    def test_primary_is_13_and_seam_is_a_covariate(self):
+        result = analyze_w1bp(self.records(), replicates=200)
+        self.assertEqual(result["primary"]["n_groups"], 13)
+        self.assertEqual(result["all_applicable"]["n_groups"], 13)
+        self.assertEqual(result["seam_sensitivity"]["primary"]["n_groups"], 7)
+        self.assertEqual(result["seam_quality_pass_groups"], 7)
+        flags = [row["seam_quality_pass"] for row in result["primary"]["groups"]]
+        self.assertEqual(sum(flags), 7)
+
+    def test_sign_check_agrees_and_disagrees(self):
+        agree = analyze_w1bp(self.records(seam_value=1.0, other_value=1.0), replicates=200)
+        self.assertTrue(agree["seam_sign_check"]["all_same_sign"])
+        # primary mean = (7*(-1) + 6*(+3))/13 > 0 but the seam subset is negative
+        disagree = analyze_w1bp(self.records(seam_value=-1.0, other_value=3.0), replicates=200)
+        self.assertGreater(disagree["seam_sign_check"]["estimates"]["c_ctx"]["estimate_primary"], 0)
+        self.assertLess(disagree["seam_sign_check"]["estimates"]["c_ctx"]["estimate_seam_subset"], 0)
+        self.assertFalse(disagree["seam_sign_check"]["all_same_sign"])
+
+    def test_sign_check_not_estimable_without_seam_subset(self):
+        result = analyze_w1bp(self.records(n_seam=0), replicates=200)
+        self.assertIsNone(result["seam_sensitivity"])
+        self.assertFalse(result["seam_sign_check"]["all_same_sign"])
+
+    def _w1a_stub(self):
+        def summary(est, lo, hi, p):
+            return {"estimate": est, "ci": [lo, hi], "p_one_sided": p, "direction": "greater", "n_groups": 40}
+
+        weak_df = summary(1.0, 0.5, 1.5, 0.001)
+        return {
+            "targets": {
+                "normal": {"delta_q": summary(1.0, 0.5, 1.5, 0.001)},
+                "weak": {
+                    "delta_r": {**summary(-1.0, -1.5, -0.5, 0.001), "direction": "less"},
+                    "df_minus_r1": weak_df,
+                },
+            }
+        }
+
+    def test_full_w2q_requires_sign_agreement(self):
+        w1a = self._w1a_stub()
+        strong = lambda seam_value, other_value: analyze_w1bp(  # noqa: E731
+            [
+                _w1bp_record(f"G{i:02d}", seam_value if i < 7 else other_value, seam=i < 7, mask_value=0.0)
+                for i in range(13)
+            ],
+            replicates=2000,
+        )
+        # strongly positive everywhere -> original rule FULL_W2_Q and signs agree
+        good = route_w1bp(w1a, strong(1.0, 1.0))
+        # (every group has the same C_ctx' => bootstrap CI collapses to one point)
+        self.assertEqual(good["routing"]["Q"]["decision_original_rule"], "FULL_W2_Q")
+        self.assertEqual(good["routing"]["Q"]["decision"], "FULL_W2_Q")
+        self.assertTrue(good["routing"]["Q"]["s6_a8_seam_sign_check_passed"])
+        # seam subset negative but primary strongly positive -> downgraded
+        bad_records = [
+            _w1bp_record(f"G{i:02d}", -0.2 if i < 7 else 3.0, seam=i < 7, mask_value=0.0)
+            for i in range(13)
+        ]
+        bad = route_w1bp(w1a, analyze_w1bp(bad_records, replicates=2000))
+        if bad["routing"]["Q"]["decision_original_rule"] == "FULL_W2_Q":
+            self.assertEqual(
+                bad["routing"]["Q"]["decision"],
+                "NARROW_ANTI_HALO_W2_Q_SEAM_SENSITIVITY_SIGN_DISAGREES",
+            )
+        self.assertFalse(bad["routing"]["Q"]["s6_a8_seam_sign_check_passed"])
+
+    def test_route_not_estimable_without_primary_groups(self):
+        out = route_w1bp(self._w1a_stub(), {"primary": {"n_groups": 0}})
+        self.assertEqual(out["status"], "W1BP_NOT_ESTIMABLE")
+
+
+class SpecificReductionTests(unittest.TestCase):
+    def rows(self, scale, groups=12, key="normal_dq"):
+        return {f"G{i}": {key: scale * (1.0 + 0.1 * i)} for i in range(groups)}
+
+    def test_hand_values(self):
+        none = self.rows(1.0)
+        spike = self.rows(0.1)  # 90% reduction
+        controls = [self.rows(0.9), self.rows(0.7), self.rows(0.5), self.rows(1.1)] * 2
+        out = specific_reduction(none, spike, controls, estimands=("normal_dq",), replicates=500)
+        e = out["normal_dq"]
+        self.assertAlmostEqual(e["reduction_spike"]["point"], 0.9, places=12)
+        reductions = [0.1, 0.3, 0.5, -0.1] * 2
+        self.assertEqual(len(e["control_set_reductions"]), 8)
+        for got, want in zip(e["control_set_reductions"], reductions):
+            self.assertAlmostEqual(got, want, places=12)
+        self.assertAlmostEqual(e["reduction_control_mean"]["point"], np.mean(reductions), places=12)
+        self.assertAlmostEqual(e["specific_reduction"]["point"], 0.9 - np.mean(reductions), places=12)
+        self.assertAlmostEqual(e["control_set_distribution"]["min"], -0.1, places=12)
+        self.assertAlmostEqual(e["control_set_distribution"]["max"], 0.5, places=12)
+        lo, hi = e["specific_reduction"]["ci"]
+        self.assertLessEqual(lo, e["specific_reduction"]["point"] + 1e-9)
+        self.assertGreaterEqual(hi, e["specific_reduction"]["point"] - 1e-9)
+
+    def test_zero_baseline_has_no_ratio(self):
+        none = {f"G{i}": {"normal_dr": 0.0} for i in range(5)}
+        other = {f"G{i}": {"normal_dr": 0.1} for i in range(5)}
+        out = specific_reduction(none, other, [other] * 2, estimands=("normal_dr",), replicates=100)
+        self.assertIsNone(out["normal_dr"]["reduction_spike"]["point"])
+        self.assertIsNone(out["normal_dr"]["control_set_reductions"])
 
 
 if __name__ == "__main__":

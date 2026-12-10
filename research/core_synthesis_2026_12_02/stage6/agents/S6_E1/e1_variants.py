@@ -12,8 +12,8 @@ b      a + FFN(LN2(a))     (block-input residual removed,      q-k
 c      x + a               (FFN branch removed, residual kept) q-k
 d      a                   (= current S6_W0 CLEAR-k3)          q-k
 e      a_qq                (faithful ClearCLIP, see below)     softmax(q q^T / sqrt d)
-f      x1' + FFN(LN2(x1')), x1' = x + a_qq   (NOT in S6-A6;    q-q
-       optional affinity-only reference, never in the default list)
+f      x1' + FFN(LN2(x1')), x1' = x + a_qq   (S6-A8 item 5:     q-q
+       residual and FFN kept, only the affinity changes)
 e_proj e followed by the visual ``proj`` (640-d)  (sensitivity) q-q
 =====  =====================================================  ======================
 
@@ -32,6 +32,8 @@ variant (the ViT4TS contract), so (e) omits ``proj`` and ``e_proj`` adds it.
 """
 from __future__ import annotations
 
+import hashlib
+import math
 import sys
 from pathlib import Path
 from typing import Iterable, Mapping, Sequence
@@ -56,9 +58,35 @@ VARIANTS: dict[str, tuple[bool, bool, str]] = {
     "e": (False, False, "qq"),
     "f": (True, True, "qq"),
 }
-SPEC_VARIANTS = ("a", "b", "c", "d", "e")
-SENSITIVITY_VARIANTS = ("e_proj",)
+# S6-A6 (a)-(e) plus S6-A8 item 5: (f) = keep residual and FFN, only q-k -> q-q.
+SPEC_VARIANTS = ("a", "b", "c", "d", "e", "f")
+SENSITIVITY_VARIANTS = ("e_proj",)  # pipeline-contract sensitivity only (S6-A8 item 5)
 ALL_OUTPUT_VARIANTS = SPEC_VARIANTS + SENSITIVITY_VARIANTS
+
+
+# =========================================================================== batch-size lock
+CANONICAL_BATCH_SIZE = 8  # S6-A8 item 6 (== W1's ``encoder.bs = 8``)
+_BATCH_LOCK: dict = {"size": None}
+
+
+def lock_batch_size(size: int) -> None:
+    """From now on every E1 encode call must use exactly this batch size."""
+    _BATCH_LOCK["size"] = int(size)
+
+
+def release_batch_size_lock() -> None:
+    _BATCH_LOCK["size"] = None
+
+
+def assert_batch_size(size: int, where: str = "") -> None:
+    """S6-A8 item 6: one comparison must not mix batch sizes (CUDA kernels change the
+    last digits with the batch size, see probe_batch_numerics.py)."""
+    locked = _BATCH_LOCK["size"]
+    if locked is not None and int(size) != locked:
+        raise RuntimeError(
+            f"batch size {int(size)} differs from the locked comparison batch size "
+            f"{locked}{' (' + where + ')' if where else ''}"
+        )
 
 
 # =========================================================================== key-block masks (numpy only)
@@ -100,6 +128,44 @@ def mirror_control_columns(
     if len(mirrored) != len(spike):
         raise AssertionError("control must have as many columns as the spike")
     return np.asarray(mirrored, dtype=np.int64)
+
+
+KB_CONTROL_SEED = 20261216  # S6-A8 item 2
+KB_CONTROL_SETS = 8
+
+
+def random_control_column_sets(
+    spike_columns: Iterable[int],
+    *,
+    group_id: str,
+    n_sets: int = KB_CONTROL_SETS,
+    seed: int = KB_CONTROL_SEED,
+    target_columns: Sequence[int] = TARGET_COLUMNS,
+) -> list[np.ndarray]:
+    """K matched random control column sets (S6-A8 item 2).
+
+    Each set has exactly as many columns as the spike footprint and is disjoint from
+    the spike columns and the scored columns (6-8).  Sets are distinct, drawn by a
+    generator seeded from (seed, group_id, spike columns), so the draw is reproducible
+    and identical for any two targets sharing a footprint.  Raises ValueError when the
+    pool cannot supply ``n_sets`` distinct sets (caller counts the group as invalid).
+    """
+    spike = sorted(set(int(c) for c in spike_columns))
+    if not spike:
+        raise ValueError("empty spike footprint")
+    pool = [c for c in range(N_COLS) if c not in spike and c not in set(target_columns)]
+    if len(pool) < len(spike) or math.comb(len(pool), len(spike)) < n_sets:
+        raise ValueError(
+            f"cannot form {n_sets} distinct control sets of {len(spike)} columns from {pool}"
+        )
+    digest = hashlib.sha256(f"{group_id}|{spike}".encode()).digest()
+    rng = np.random.default_rng([int(seed), int.from_bytes(digest[:8], "big")])
+    sets: list[tuple[int, ...]] = []
+    while len(sets) < n_sets:
+        chosen = tuple(sorted(int(c) for c in rng.choice(pool, size=len(spike), replace=False)))
+        if chosen not in sets:
+            sets.append(chosen)
+    return [np.asarray(c, dtype=np.int64) for c in sets]
 
 
 # name -> (scope, cls_mode); cls modes are Stage 2's ``Intervention.cls_mode`` values
@@ -155,6 +221,18 @@ def build_blocked(
     diagonal = np.arange(n_tokens)
     blocked[:, diagonal, diagonal] = False
     return blocked
+
+
+def mask_for_key_columns(
+    key_columns_per_image: Sequence[Iterable[int]], condition: str
+) -> np.ndarray:
+    """bool [B,226,226] for one condition with the given key *columns* per image."""
+    scope, cls_mode = KB_CONDITIONS[condition]
+    return build_blocked(
+        [tokens_of_columns(columns) for columns in key_columns_per_image],
+        scope=scope,
+        cls_mode=cls_mode,
+    )
 
 
 def key_block_condition_masks(
@@ -308,6 +386,7 @@ def encode_variants(
         raise ValueError("E1 expects a non-empty [N,240,240] grayscale uint8 batch")
     if isinstance(batch_size, bool) or int(batch_size) != batch_size or batch_size < 1:
         raise ValueError("batch_size must be a positive integer")
+    assert_batch_size(batch_size, "encode_variants")
     if blocked is not None and blocked.shape != (len(imgs), N_PATCH + 1, N_PATCH + 1):
         raise ValueError("blocked must have shape [N,226,226]")
     wanted = list(variants)
@@ -362,6 +441,14 @@ __all__ = [
     "SPEC_VARIANTS",
     "TARGET_COLUMNS",
     "VARIANTS",
+    "CANONICAL_BATCH_SIZE",
+    "KB_CONTROL_SEED",
+    "KB_CONTROL_SETS",
+    "assert_batch_size",
+    "lock_batch_size",
+    "mask_for_key_columns",
+    "random_control_column_sets",
+    "release_batch_size_lock",
     "additive_attn_mask",
     "attention_output",
     "build_blocked",

@@ -52,6 +52,7 @@ def run(materials: Path, data_dir: Path) -> dict:
             "seam_quality_pass": audit["seam_quality_pass"],
             "render_quality_pass": audit["render_quality_pass"],
             "primary": audit["primary"],
+            "seam_sensitivity": audit["seam_sensitivity"],
         }
         if audit["period_applicable"]:
             donors = audit["pixel_check"]["donors"]
@@ -97,7 +98,10 @@ def run(materials: Path, data_dir: Path) -> dict:
         "W1bp_all_applicable (period contract AND pixel check)": count(
             lambda r: r["period_applicable"] and r["pixel_check_pass"]
         ),
-        "W1bp_primary (+ seam quality AND render condition)": count(lambda r: r["primary"]),
+        "W1bp_primary S6-A8 (period + pixel + render condition)": count(lambda r: r["primary"]),
+        "W1bp_seam_sensitivity S6-A8 (primary AND seam quality)": count(
+            lambda r: r["seam_sensitivity"]
+        ),
     }
     by_class = {}
     for material_class in ("UCR", "MULTI"):
@@ -108,6 +112,7 @@ def run(materials: Path, data_dir: Path) -> dict:
                 1 for r in subset if r["period_applicable"] and r["pixel_check_pass"]
             ),
             "primary": sum(1 for r in subset if r["primary"]),
+            "seam_sensitivity": sum(1 for r in subset if r["seam_sensitivity"]),
         }
     return {
         "status": "PRECOUNT_NO_MODEL_NO_SCORES",

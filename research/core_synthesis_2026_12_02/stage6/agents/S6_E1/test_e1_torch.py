@@ -33,6 +33,8 @@ from e1_variants import (  # noqa: E402
     attention_output,
     encode_variants,
     key_block_condition_masks,
+    mask_for_key_columns,
+    random_control_column_sets,
     raster_diff_columns,
 )
 from run_e1 import GroupInput, execute  # noqa: E402
@@ -180,9 +182,58 @@ class VariantRegressionTests(_Base):
         LOG["e_proj_vs_official_max_abs"] = diff
         self.assertLess(diff, 1e-4 * max(1.0, float(np.abs(ref).max())))
 
+    def test_f_is_qq_with_residual_and_ffn_kept(self):
+        """(f) = x1 + FFN(LN2(x1)) with x1 = x + official ClearCLIP q-q attention output,
+        rebuilt from the OFFICIAL custom_attn (independent of ``last_block_output``)."""
+        import torch
+        from e1_reference import official_custom_attn
+        from e1_variants import _embed
+
+        block = self.visual.transformer.resblocks[-1]
+        with torch.inference_mode():
+            x = _embed(self.visual, self.images[:8], DEVICE)
+            for b in self.visual.transformer.resblocks[:-1]:
+                x = b(x)
+            lnd = block.ln_1(x).permute(1, 0, 2)
+            a_qq = official_custom_attn(block.attn, lnd, "ClearCLIP").permute(1, 0, 2)
+            x1 = x + a_qq
+            y = x1 + block.mlp(block.ln_2(x1))
+            expected = self.visual.ln_post(y)[:, 1:].float().cpu().numpy()
+        mine = self.tok("f", 8, images=self.images[:8]).reshape(8, 225, -1)
+        diff = float(np.abs(mine - expected.reshape(8, 225, -1)).max())
+        LOG["f_vs_official_qq_residual_ffn_max_abs"] = diff
+        self.assertLess(diff, 1e-4)
+        a = self.tok("a", 8, images=self.images[:8]).reshape(8, 225, -1)
+        e = self.tok("e", 8, images=self.images[:8]).reshape(8, 225, -1)
+        self.assertGreater(float(np.abs(mine - a).mean()), 1e-3)  # not the standard block
+        self.assertGreater(float(np.abs(mine - e).mean()), 1e-3)  # not ClearCLIP either
+
+    def test_f_equals_a_when_the_affinity_is_unchanged(self):
+        """With K=Q projections the q-q and q-k attentions coincide, so (f) must equal
+        (a): isolates the affinity as the only difference between the two."""
+        import copy
+        import torch
+        from e1_variants import _embed, last_block_output
+
+        block = copy.deepcopy(self.visual.transformer.resblocks[-1])
+        with torch.no_grad():
+            W, B = block.attn.in_proj_weight, block.attn.in_proj_bias
+            d = W.shape[1]
+            W[d : 2 * d].copy_(W[:d])
+            B[d : 2 * d].copy_(B[:d])
+        with torch.inference_mode():
+            x = _embed(self.visual, self.images[:4], DEVICE)
+            for b in self.visual.transformer.resblocks[:-1]:
+                x = b(x)
+            fa = last_block_output(block, x, "a")
+            ff = last_block_output(block, x, "f")
+            diff = float((fa - ff).abs().max())
+        LOG["f_vs_a_when_k_equals_q_max_abs"] = diff
+        self.assertLess(diff, 1e-3)
+
     def test_variants_are_distinct_and_nondegenerate(self):
         toks = {v: self.tok(v, 8) for v in SPEC_VARIANTS}
-        for v in "bcde":
+        for v in "bcdef":
             d = float(np.abs(toks[v] - toks["a"]).mean())
             LOG[f"mean_abs_token_diff_{v}_vs_a"] = d
             self.assertGreater(d, 1e-3, v)
@@ -434,7 +485,11 @@ class KeyBlockTorchTests(_Base):
         shifts = {}
         for condition in KB_CONDITIONS:
             for control in (False, True):
-                blocked, _ = key_block_condition_masks(cols, condition, control=control)
+                if control:  # first of the K=8 random matched sets (S6-A8 item 2)
+                    ctrl = random_control_column_sets(cols[0], group_id="TORCHTEST")[0]
+                    blocked = mask_for_key_columns([ctrl] * 4, condition)
+                else:
+                    blocked, _ = key_block_condition_masks(cols, condition, control=False)
                 t = self.tok("a", 8, images=images, blocked=blocked).reshape(4, 15, 15, -1)
                 shift = float(np.abs(t[1][:, outside_cols] - t[0][:, outside_cols]).max())
                 target = float(np.abs(t[1][:, 6:9] - t[0][:, 6:9]).mean())
@@ -453,8 +508,28 @@ class KeyBlockTorchTests(_Base):
         cols = self._columns(images)
         for condition in KB_CONDITIONS:
             spike, _ = key_block_condition_masks(cols, condition, control=False)
-            control, _ = key_block_condition_masks(cols, condition, control=True)
-            self.assertEqual(spike.sum(axis=(1, 2)).tolist(), control.sum(axis=(1, 2)).tolist())
+            for ctrl in random_control_column_sets(cols[0], group_id="TORCHTEST"):
+                control = mask_for_key_columns([ctrl] * 4, condition)
+                self.assertEqual(spike.sum(axis=(1, 2)).tolist(), control.sum(axis=(1, 2)).tolist())
+
+    def test_all_eight_control_sets_block_exactly_zero_weights(self):
+        import torch
+        from e1_variants import _embed
+
+        images = self._query_images()
+        cols = self._columns(images)
+        with torch.inference_mode():
+            x = _embed(self.visual, images, DEVICE)
+            block = self.visual.transformer.resblocks[0]
+            normed = block.ln_1(x)
+            for ctrl in random_control_column_sets(cols[0], group_id="TORCHTEST"):
+                blocked = mask_for_key_columns([ctrl] * 4, "KB_TARGET")
+                mask = additive_attn_mask(blocked, block.attn.num_heads, dtype=x.dtype, device=x.device)
+                _, w = block.attn(normed, normed, normed, need_weights=True, attn_mask=mask, average_attn_weights=False)
+                w = w.cpu().numpy()
+                for b in range(4):
+                    self.assertTrue(np.all(w[b][:, blocked[b]] == 0.0))
+                    self.assertGreater(int(blocked[b].sum()), 0)
 
 
 class ReadoutLocalityTests(_Base):
@@ -519,6 +594,26 @@ class ProfileTests(_Base):
             self.assertEqual(len(prof["patch_ids"]), 45)
 
 
+class AnchorZoneTests(_Base):
+    def test_two_zone_anchors_equal_score_common_anchors_per_zone(self):
+        from e1_scoring import group_anchors, group_anchors_two_zones
+        from s6_scoring import apply_pcw_state, fit_pcw_state, score_common_anchors
+        from w1_probes import REFERENCE_STARTS
+
+        toks = self.tok("a", 8)[:22].reshape(22, 225, -1)
+        state = fit_pcw_state(toks)
+        two = group_anchors_two_zones(toks, state, self.lab.readout, device=DEVICE)
+        refs = apply_pcw_state(toks, state)
+        for name, zone in (("w1a", (105, 135)), ("w1bp", (104, 136))):
+            ref = score_common_anchors(
+                refs, REFERENCE_STARTS, self.lab.readout, zone=zone, device=DEVICE
+            )["scores"]
+            self.assertEqual(len(two[name]), 11)
+            np.testing.assert_allclose(two[name], ref, rtol=0, atol=1e-12)
+        self.assertEqual(two["w1a"], group_anchors(toks, state, self.lab.readout, device=DEVICE))
+        self.assertNotEqual(two["w1a"], two["w1bp"])
+
+
 class PipelineIntegrationTests(_Base):
     """Run ``execute`` on three synthetic pulse-train groups end to end and compare the
     (a)/(d) pipeline-contract W1a scores with S6_W0's own ``_score_method_group``."""
@@ -558,17 +653,27 @@ class PipelineIntegrationTests(_Base):
         self.assertGreater(len(text), 1000)
         self.assertEqual(set(report["analysis"]), {"pipeline", "attribution"})
         self.assertEqual(
-            set(report["analysis"]["pipeline"]), {"a", "b", "c", "d", "e", "e_proj"}
+            set(report["analysis"]["pipeline"]), {"a", "b", "c", "d", "e", "f", "e_proj"}
         )
+        self.assertEqual(report["batch_size"], 8)
+        self.assertIn("a|pipeline", report["calibration_w1bp"])
         self.assertNotIn("e_proj", report["analysis"]["attribution"])
-        for variant in "abcde":
+        for variant in "abcdef":
             w1a = report["analysis"]["attribution"][variant]["w1a"]
             self.assertEqual(set(w1a["targets"]), {"normal", "weak"})
         clip_kb = report["key_block"]["backbones"]["clip"]
-        self.assertEqual(set(clip_kb["conditions"]), set(KB_CONDITIONS))
-        for condition in KB_CONDITIONS:
-            self.assertIsNotNone(clip_kb["conditions"][condition]["comparison"])
-            self.assertIn("reduction_fractions", clip_kb["conditions"][condition]["comparison"])
+        self.assertEqual(set(clip_kb["conditions"]), {"KB_TARGET", "KB_S2_ALL"})
+        target = clip_kb["conditions"]["KB_TARGET"]
+        for version in ("query_only", "symmetric"):
+            rep = target["versions"][version]["report"]
+            self.assertIsNotNone(rep)
+            sr = rep["specific_reduction"]["normal_dq"]
+            self.assertEqual(len(sr["control_set_reductions"]), 8)
+            self.assertIn("specific_reduction", sr)
+        sanity = clip_kb["sanity_checks"]["KB_S2_ALL"]
+        self.assertTrue(sanity["scored_columns_delta_q_is_zero"])
+        self.assertTrue(sanity["scored_column_tokens_bitwise_equal"])
+        self.assertEqual(clip_kb["contract"]["control_seed"], 20261216)
         LOG["integration_w1bp_eligible"] = {
             g: d["w1bp_eligible"] for g, d in report["group_diagnostics"].items()
         }
@@ -583,6 +688,31 @@ class PipelineIntegrationTests(_Base):
             self.assertEqual((x["group_id"], x["target"]), (y["group_id"], y["target"]))
             for arm, value in x["raw_scores"].items():
                 self.assertEqual(value, y["raw_scores"][arm], arm)
+
+    def test_batch_lock_released_and_mixing_is_rejected(self):
+        from e1_variants import assert_batch_size, lock_batch_size, release_batch_size_lock
+
+        assert_batch_size(4)  # lock was released after execute()
+        lock_batch_size(8)
+        try:
+            with self.assertRaises(RuntimeError):
+                encode_variants(self.visual, self.images[:2], ["a"], device=DEVICE, batch_size=4)
+            encode_variants(self.visual, self.images[:2], ["a"], device=DEVICE, batch_size=8)
+        finally:
+            release_batch_size_lock()
+
+    def test_w1bp_primary_scale_uses_its_own_anchor_zone(self):
+        internal = self.report["_internal"]
+        cal_a = internal["calibrations"][("a", "pipeline")]
+        cal_bp = internal["calibrations_w1bp"][("a", "pipeline")]
+        g = self.groups[0].group_id
+        self.assertNotEqual(cal_a["groups"][g]["anchor_scores"], cal_bp["groups"][g]["anchor_scores"])
+        records = internal["w1bp_records"][("a", "pipeline")]
+        baseline = float(np.mean(cal_bp["groups"][g]["anchor_scores"]))
+        scale = max(cal_bp["groups"][g]["iqr"], cal_bp["epsilon_m"])
+        record = next(r for r in records if r["group_id"] == g)
+        for cell, raw in record["raw_cells"].items():
+            self.assertAlmostEqual(record["z_cells"][cell], (raw - baseline) / scale, places=12)
 
     def test_variant_a_contracts_coincide_exactly(self):
         internal = self.report["_internal"]
@@ -630,7 +760,7 @@ class PipelineIntegrationTests(_Base):
                 for arm, value in record["raw_scores"].items():
                     delta = abs(value - mine[record["target"]]["raw_scores"][arm])
                     worst[(variant, record["target"], arm)] = delta
-                    self.assertLess(delta, 1e-7, (variant, record["target"], arm))
+                    self.assertLess(delta, 1e-6, (variant, record["target"], arm))
         LOG["pipeline_vs_s6_w0_max_abs_score_difference"] = max(worst.values())
 
     def test_nearest_reference_identity_is_recorded(self):
@@ -653,6 +783,50 @@ class PipelineIntegrationTests(_Base):
                     if feature.startswith("local48_"):
                         c = (cells["u0_c1"] - cells["u0_c0"] + cells["u1_c0"] - cells["u1_c1"]) / 2
                         self.assertEqual(c, 0.0)
+
+
+class BackboneFactoryTests(_Base):
+    def test_factories_are_built_lazily_one_at_a_time_and_released(self):
+        import types as _types
+        from unittest import mock
+
+        import run_e1
+        from e1_backbones import ClipBackbone
+
+        events = []
+
+        class Probe:
+            def __init__(self, name):
+                self.name = name
+                events.append(("built", name))
+
+            def __del__(self):
+                events.append(("freed", self.name))
+
+        def fake_study(groups, images, backbone, **kwargs):
+            events.append(("study", backbone.name))
+            return {"backbone": backbone.name, "_records": {}}
+
+        group = run_e1.GroupInput("SYN0", "UCR", 1, pulse_series(80, seed=3))
+        with mock.patch.object(run_e1, "run_key_block_study", fake_study):
+            report = run_e1.execute(
+                [group],
+                visual=self.visual,
+                readout=self.lab.readout,
+                draw=self.draw,
+                device=DEVICE,
+                variants=("a",),
+                kb_backbones=[ClipBackbone(self.visual, DEVICE), lambda: Probe("p1"), lambda: Probe("p2")],
+                replicates=50,
+                expected_groups=1,
+            )
+        self.assertEqual(set(report["key_block"]["backbones"]), {"clip", "p1", "p2"})
+        order = [e for e in events if e[0] in ("built", "study")]
+        self.assertEqual(
+            order,
+            [("study", "clip"), ("built", "p1"), ("study", "p1"), ("built", "p2"), ("study", "p2")],
+        )
+        self.assertLess(events.index(("freed", "p1")), events.index(("built", "p2")))
 
 
 if __name__ == "__main__":

@@ -27,12 +27,14 @@ E1_DIR = Path(__file__).resolve().parent
 if str(E1_DIR) not in sys.path:
     sys.path.insert(0, str(E1_DIR))
 
-from s6_analysis import W1A_TARGET_ZONE  # noqa: E402
+from s6_analysis import W1_COMMON_ANCHOR_SLOTS, W1A_TARGET_ZONE  # noqa: E402
 from s6_scoring import (  # noqa: E402
     apply_pcw_state,
     compare_pcw_states,
     fit_pcw_state,
     fixed_state_assertion,
+    k3_patch_grid,
+    readout_point_scores,
     score_common_anchors,
     score_probe,
     state_sha256,
@@ -154,6 +156,31 @@ def group_anchors(clean_tokens: np.ndarray, state, readout, *, device: str) -> l
     )
 
 
+def group_anchors_two_zones(
+    clean_tokens: np.ndarray, state, readout, *, device: str
+) -> dict[str, list[float]]:
+    """The 11 common A-arm anchors read out on both zones from one k3 grid per slot.
+
+    ``w1a``: [105,135) (W1a calibration, S6-A2); ``w1bp``: [104,136) (S6-A8 item 6:
+    W1b' anchors use the W1b' scoring range).  Equal to ``score_common_anchors`` run
+    once per zone (tested).
+    """
+    refs = apply_pcw_state(clean_tokens, state)
+    starts = np.asarray(REFERENCE_STARTS, dtype=np.int64)
+    zones = {"w1a": W1A_TARGET_ZONE, "w1bp": W1BP_ZONE}
+    out: dict[str, list[float]] = {name: [] for name in zones}
+    for slot in W1_COMMON_ANCHOR_SLOTS:
+        allowed = np.abs(starts - starts[slot]) >= 240
+        allowed[slot] = False
+        grid = k3_patch_grid(
+            refs[slot], refs, allowed_references=allowed[None, :], device=device
+        )[0]
+        points = readout_point_scores(grid, readout)
+        for name, (begin, end) in zones.items():
+            out[name].append(float(points[begin:end].mean()))
+    return out
+
+
 # --------------------------------------------------------------------------- nearest-reference identity
 def reference_profile(
     query_tokens: np.ndarray,
@@ -258,15 +285,25 @@ def score_w1a_group(
     state_hash = state_sha256(state)
     anchor = calibration["groups"][str(group_id)]
     records, identity = [], {}
+    cache: dict = {}
+
+    def pcw(array: np.ndarray) -> np.ndarray:
+        """PCW transform of one [225,D] token map, memoized by memory identity (arms
+        share the same reference images; each array is transformed alone)."""
+        array = np.asarray(array)
+        key = (array.__array_interface__["data"][0], array.shape, array.strides)
+        if key not in cache:
+            cache[key] = (array, apply_pcw_state(array[None, ...], state)[0])
+        return cache[key][1]
+
     for target in ("normal", "weak"):
         arm_scores, arm_states, profiles = {}, {}, {}
         for arm_name, keys in arm_keys[target].items():
             q_raw = token_map[keys["query"]]
             if query_override is not None and (target, ARM_Q_LEVEL[arm_name]) in query_override:
                 q_raw = query_override[(target, ARM_Q_LEVEL[arm_name])]
-            refs_raw = np.stack([token_map[key] for key in keys["references"]])
-            q_pcw = apply_pcw_state(np.asarray(q_raw)[None, ...], state)[0]
-            refs_pcw = apply_pcw_state(refs_raw, state)
+            q_pcw = pcw(q_raw)
+            refs_pcw = np.stack([pcw(token_map[key]) for key in keys["references"]])
             result = score_probe(
                 q_pcw,
                 refs_pcw,
@@ -284,10 +321,8 @@ def score_w1a_group(
             if query_override is not None and (target, 0) in query_override
             else token_map[anchor_keys["query"]]
         )
-        a_q_pcw = apply_pcw_state(np.asarray(a_query)[None, ...], state)[0]
-        a_refs_pcw = apply_pcw_state(
-            np.stack([token_map[key] for key in anchor_keys["references"]]), state
-        )
+        a_q_pcw = pcw(a_query)
+        a_refs_pcw = np.stack([pcw(token_map[key]) for key in anchor_keys["references"]])
         x30 = score_probe(a_q_pcw, a_refs_pcw, readout, statistic="x30", device=device)
         arm_scores["A_X30"] = scored_value(x30, f"{group_id}/{target}/A_X30")
         arm_states["A_X30"] = state
@@ -408,6 +443,7 @@ __all__ = [
     "clean_reference_keys",
     "contract_state",
     "group_anchors",
+    "group_anchors_two_zones",
     "prepare_group_images",
     "profile_summary",
     "reference_profile",
