@@ -3,14 +3,17 @@
 from __future__ import annotations
 
 import argparse
+import fcntl
 import hashlib
 import importlib
 import json
 import os
 from pathlib import Path
+import signal
 import shutil
 import sys
 import tempfile
+import threading
 import time
 import traceback
 
@@ -20,15 +23,35 @@ import pandas as pd
 import encode_s7_tokens as common
 import s7_p1 as s7
 from s7_streaming_scores import (
+    T7_POOL_SENSITIVITY,
+    VISUAL_POINT_SCORE_COUNT,
     load_score_store,
     append_expert_point_scores,
+    checkpoint_storage_upper_bound,
     point_score_storage_upper_bound,
+    preregistered_reference_variants,
     score_preregistered_points,
     score_store_dir,
+    ScoreCheckpointPause,
+    sha256_array,
     stream_working_set_upper_bound,
     source_tree_sha256,
     tmpfs_work_dir,
     tmpfs_working_set_upper_bound,
+)
+
+
+CPU_THREAD_LIMIT = 8
+STOP_REQUESTED = threading.Event()
+STOP_REASON = {"value": None}
+CPU_THREAD_ENV_VARS = (
+    "NUMBA_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "VECLIB_MAXIMUM_THREADS",
+    "BLIS_NUM_THREADS",
 )
 
 
@@ -57,28 +80,206 @@ def _score_store_matches(
     ), meta
 
 
-def _visual_score_store_matches(
+def _visual_layer_complete(
     score_dir: Path,
     series_id: str,
     *,
     image_sha256: str,
     provenance: dict,
 ) -> tuple[bool, dict | None]:
-    """Recognize a complete visual-only store for no-reencode H1/H2 resume."""
+    """Verify visual scores/provenance while ignoring all H-layer state."""
+    directory = score_store_dir(score_dir, series_id)
     try:
-        meta, _b0 = load_score_store(
-            score_dir,
-            series_id,
-            expected_image_sha256=image_sha256,
-            verify_all_scores=True,
+        meta = json.loads((directory / "meta.json").read_text())
+        if (
+            meta.get("schema") != "s7-streamed-point-scores-v1"
+            or meta.get("status") != "complete"
+            or meta.get("id") != str(series_id)
+            or meta.get("official_metrics_computed") is not False
+            or meta.get("point_score_dtype") != "float32"
+            or meta.get("image_sha256") != image_sha256
+            or meta.get("provenance") != provenance
+        ):
+            return False, meta
+        if any(
+            key in meta
+            for key in ("metrics", "metric_status", "VUS-PR", "AUC-PR")
+        ):
+            return False, meta
+        score_manifest = meta.get("point_scores")
+        visual_names = set(preregistered_reference_variants())
+        visual_names.update(
+            f"{name}__T7_k{k}"
+            for name in preregistered_reference_variants()
+            for k in T7_POOL_SENSITIVITY
         )
-    except (OSError, ValueError, KeyError, json.JSONDecodeError):
+        arm_timings = meta.get("per_visual_arm_gpu_seconds")
+        checkpointing = meta.get("visual_checkpointing")
+        timing_seconds = meta.get("timing_seconds")
+        if (
+            len(visual_names) != VISUAL_POINT_SCORE_COUNT
+            or not isinstance(score_manifest, dict)
+            or not visual_names.issubset(score_manifest)
+            or not isinstance(arm_timings, dict)
+            or set(arm_timings) != visual_names
+            or any(
+                not np.isfinite(float(arm_timings[name]))
+                or float(arm_timings[name]) < 0.0
+                for name in visual_names
+            )
+            or not isinstance(timing_seconds, dict)
+            or not isinstance(checkpointing, dict)
+            or checkpointing.get("schema") != "s7-visual-query-chunk-v1"
+            or not checkpointing.get("manifest_file")
+        ):
+            return False, meta
+        checkpoint_manifest_path = (
+            directory / str(checkpointing["manifest_file"])
+        )
+        if (
+            not checkpoint_manifest_path.is_file()
+            or common.file_sha256(checkpoint_manifest_path)
+            != checkpointing.get("manifest_sha256")
+        ):
+            return False, meta
+        series_length = int(meta["series_length"])
+        for arm in visual_names:
+            entry = score_manifest[arm]
+            if not isinstance(entry, dict):
+                return False, meta
+            score_path = directory / str(entry.get("file", ""))
+            if not score_path.is_file():
+                return False, meta
+            score = np.load(score_path, mmap_mode="r", allow_pickle=False)
+            valid = (
+                score.dtype == np.float32
+                and score.shape == (series_length,)
+                and sha256_array(score) == entry.get("point_score_sha256")
+            )
+            del score
+            if not valid:
+                return False, meta
+    except (
+        OSError, ValueError, KeyError, TypeError, AttributeError, EOFError,
+        OverflowError, json.JSONDecodeError,
+    ):
         return False, None
-    return (
-        meta.get("expert_scores_present") is False
-        and meta.get("provenance") == provenance,
-        meta,
+    return True, meta
+
+
+def _encode_visual_if_incomplete(
+    score_dir: Path,
+    series_id: str,
+    *,
+    image_sha256: str,
+    provenance: dict,
+    encode_callback,
+) -> tuple[bool, dict | None, object | None]:
+    """Run the GPU-loop callback only when the visual layer is incomplete."""
+    complete, meta = _visual_layer_complete(
+        score_dir,
+        series_id,
+        image_sha256=image_sha256,
+        provenance=provenance,
     )
+    if complete:
+        return True, meta, None
+    return False, meta, encode_callback()
+
+
+def _acquire_shard_lock(
+    score_dir: Path, *, shard_key: str, run_id: str
+):
+    """Take a process-released flock so one worker owns a shard at a time."""
+    lock_root = Path(score_dir) / ".s7_shard_locks"
+    lock_root.mkdir(parents=True, exist_ok=True)
+    lock_path = lock_root / f"{shard_key}.lock"
+    handle = lock_path.open("a+", encoding="utf-8")
+    try:
+        fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError as exc:
+        handle.seek(0)
+        owner_text = handle.read().strip() or "owner metadata unavailable"
+        handle.close()
+        raise RuntimeError(
+            f"S7 work shard {shard_key} is already locked "
+            f"({owner_text}); left lock file untouched: {lock_path}"
+        ) from exc
+    handle.seek(0)
+    handle.truncate()
+    handle.write(json.dumps({
+        "pid": os.getpid(),
+        "host": common.socket.gethostname(),
+        "run_id": run_id,
+        "shard": shard_key,
+    }, sort_keys=True) + "\n")
+    handle.flush()
+    os.fsync(handle.fileno())
+    return handle
+
+
+def _release_shard_lock(handle) -> None:
+    if handle is None:
+        return
+    try:
+        fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+    finally:
+        handle.close()
+
+
+def _apply_cpu_thread_limits() -> dict:
+    """Cap Numba and native CPU pools before H1/H2 executes."""
+    configured = {}
+    for name in CPU_THREAD_ENV_VARS:
+        try:
+            requested = int(os.environ.get(name, CPU_THREAD_LIMIT))
+        except (TypeError, ValueError):
+            requested = CPU_THREAD_LIMIT
+        if requested <= 0:
+            requested = CPU_THREAD_LIMIT
+        configured[name] = min(requested, CPU_THREAD_LIMIT)
+        os.environ[name] = str(configured[name])
+    try:
+        from threadpoolctl import threadpool_limits
+    except ImportError as exc:
+        raise RuntimeError(
+            "H continuation requires threadpoolctl to cap loaded CPU pools"
+        ) from exc
+    # Keep the controller alive for this one-shot continuation process.
+    _apply_cpu_thread_limits.controller = threadpool_limits(
+        limits=CPU_THREAD_LIMIT
+    )
+    try:
+        import numba
+    except ImportError as exc:
+        raise RuntimeError(
+            "H continuation requires numba to verify the CPU thread cap"
+        ) from exc
+    numba_threads = int(numba.get_num_threads())
+    if numba_threads > CPU_THREAD_LIMIT:
+        numba.set_num_threads(CPU_THREAD_LIMIT)
+        numba_threads = int(numba.get_num_threads())
+    if not 1 <= numba_threads <= CPU_THREAD_LIMIT:
+        raise RuntimeError(
+            f"Numba thread count {numba_threads} is outside the authorized cap"
+        )
+    return {
+        "limit": CPU_THREAD_LIMIT,
+        "environment": configured,
+        "numba_threads": numba_threads,
+        "threadpoolctl": True,
+    }
+
+
+def _require_expert_memory(series_id: str) -> int:
+    available_gib = common.free_available_gib()
+    if available_gib < common.MIN_AVAILABLE_GIB:
+        raise RuntimeError(
+            f"{series_id}: H continuation RAM gate failed "
+            f"(free -g available={available_gib} GiB, "
+            f"required={common.MIN_AVAILABLE_GIB} GiB)"
+        )
+    return available_gib
 
 
 def _append_expert_scores(
@@ -133,6 +334,7 @@ def _probe_hydra(hydra_repo: Path) -> dict:
 def _run_expert_continuation(args) -> dict:
     """Append H1/H2 point scores without acquiring or initializing a GPU slot."""
     host = common.assert_kuo_host()
+    cpu_thread_limits = _apply_cpu_thread_limits()
     sys.path.insert(0, str(args.harness_dir))
     import s4_vit4ts as s4_runtime
 
@@ -165,6 +367,7 @@ def _run_expert_continuation(args) -> dict:
         shard=args.shard,
         pilot_ids=pilot_ids if args.pilot_only else None,
     )
+    shard_key = "pilot" if args.pilot_only else f"shard-{args.shard}"
 
     weights_path = args.weights.expanduser().resolve(strict=True)
     weight_sha = common.file_sha256(weights_path)
@@ -265,10 +468,6 @@ def _run_expert_continuation(args) -> dict:
                     "CPU host or source fingerprint"
                 )
 
-    work_root = Path(tempfile.mkdtemp(prefix=f"s7lab-{os.getpid()}-", dir="/dev/shm"))
-    from run_s7_phase1 import _load_period_acf
-
-    period_acf_fn = _load_period_acf(args.lab_path, work_root)
     started = time.monotonic()
     run_id = (
         f"{common.datetime.now(common.timezone.utc).strftime('%Y%m%dT%H%M%S')}"
@@ -276,7 +475,17 @@ def _run_expert_continuation(args) -> dict:
     )
     completed = 0
     skipped = 0
+    shard_lock = _acquire_shard_lock(
+        args.score_dir, shard_key=shard_key, run_id=run_id
+    )
+    work_root = None
     try:
+        work_root = Path(tempfile.mkdtemp(
+            prefix=f"s7lab-{os.getpid()}-", dir="/dev/shm"
+        ))
+        from run_s7_phase1 import _load_period_acf
+
+        period_acf_fn = _load_period_acf(args.lab_path, work_root)
         for row in assigned:
             sid = str(row["id"])
             image_sha = s4_preflight["image_sha256_by_id"][sid]
@@ -299,6 +508,32 @@ def _run_expert_continuation(args) -> dict:
                     raise RuntimeError(f"{sid}: H score provenance mismatch")
                 skipped += 1
                 continue
+            available_gib = _require_expert_memory(sid)
+            series_started = time.monotonic()
+            common.append_jsonl(args.ledger, {
+                "agent": "S7_P1_H_CPU",
+                "record_type": "expert_continuation_series",
+                "run_id": run_id,
+                "id": sid,
+                "shard": args.shard,
+                "execution_host": host,
+                "status": "started",
+                "free_g_available_gib": available_gib,
+                "cpu_thread_limits": cpu_thread_limits,
+                "recorded_utc": common.utc_now(),
+            })
+            common.append_jsonl(args.central_ledger, {
+                "agent": "S7_P1_H_CPU",
+                "record_type": "expert_continuation_series",
+                "run_id": run_id,
+                "id": sid,
+                "shard": args.shard,
+                "execution_host": host,
+                "status": "started",
+                "free_g_available_gib": available_gib,
+                "cpu_thread_limits": cpu_thread_limits,
+                "recorded_utc": common.utc_now(),
+            })
             record = s4_runtime.load_series(
                 common.s4_vit4ts_record_path(args.data_dir, sid),
                 include_all=False,
@@ -323,6 +558,7 @@ def _run_expert_continuation(args) -> dict:
                 expert_provenance=expert_provenance,
                 hydra_status=hydra_status,
             )
+            series_seconds = time.monotonic() - series_started
             completed += 1
             row_out = {
                 "agent": "S7_P1_H_CPU",
@@ -335,12 +571,17 @@ def _run_expert_continuation(args) -> dict:
                 "status": "ok",
                 "hydra_available": hydra_status["available"],
                 "n_point_score_arms": h_meta["n_point_score_arms"],
+                "free_g_available_gib": available_gib,
+                "cpu_thread_limits": cpu_thread_limits,
+                "series_wall_seconds": series_seconds,
                 "completed_utc": common.utc_now(),
             }
             common.append_jsonl(args.ledger, row_out)
             common.append_jsonl(args.central_ledger, row_out)
     finally:
-        shutil.rmtree(work_root, ignore_errors=True)
+        if work_root is not None:
+            shutil.rmtree(work_root, ignore_errors=True)
+        _release_shard_lock(shard_lock)
 
     summary = {
         "agent": "S7_P1_H_CPU",
@@ -449,6 +690,8 @@ def encode_stream_one(
     provenance: dict,
     budget_deadline: float,
     forward_batch_callback=None,
+    pause_requested=None,
+    timing_callback=None,
 ) -> dict:
     """Encode one sequence once, score all visual variants, and drop tokens."""
     sid = str(row["id"])
@@ -492,6 +735,7 @@ def encode_stream_one(
     ) as workspace_name:
         workspace = Path(workspace_name)
         render_dir = workspace / "render"
+        render_started = time.perf_counter()
         z, images = s4_vit4ts.render_views(
             x, preprocess, draw_image, 0.1, render_dir
         )
@@ -504,10 +748,17 @@ def encode_stream_one(
                 f"{sid}: rendered image SHA-256 mismatch against S4_BENCH "
                 f"(expected={expected_image_sha}, observed={image_sha})"
             )
+        render_wall_seconds = time.perf_counter() - render_started
 
         tokens = np.empty((n_views, 225, 896), dtype=np.float32)
         encode_gpu_seconds = 0.0
+        encode_started = time.perf_counter()
         for view_start in range(0, n_views, args.batch_size):
+            stop_reason = pause_requested() if pause_requested is not None else None
+            if stop_reason:
+                raise common.SlotDeadlineExceeded(
+                    f"{sid}: stop requested before next encode batch: {stop_reason}"
+                )
             if time.monotonic() + args.batch_reserve_seconds >= budget_deadline:
                 raise common.SlotDeadlineExceeded(
                     f"{sid}: insufficient slot time to finish this sequence"
@@ -563,6 +814,12 @@ def encode_stream_one(
             ):
                 raise ValueError(f"{sid}: S4 encoder returned an invalid P token shape")
             del pixels, batch, _layer, _middle, patch, _extra, _lmask, _mmask, encoded
+            stop_reason = pause_requested() if pause_requested is not None else None
+            if stop_reason:
+                raise common.SlotDeadlineExceeded(
+                    f"{sid}: stop requested after completed encode batch: {stop_reason}"
+                )
+        encode_wall_seconds = time.perf_counter() - encode_started
 
         torch.cuda.synchronize()
         if isinstance(images, np.memmap):
@@ -580,27 +837,42 @@ def encode_stream_one(
         )
         if diagnostic_enabled:
             common.require_saved_s4_token12_equivalence(token_diagnostic)
-        if time.monotonic() + args.batch_reserve_seconds >= budget_deadline:
+        stop_reason = pause_requested() if pause_requested is not None else None
+        if stop_reason or time.monotonic() + args.batch_reserve_seconds >= budget_deadline:
             raise common.SlotDeadlineExceeded(
-                f"{sid}: insufficient slot time before preregistered scoring"
+                f"{sid}: stopping before preregistered scoring"
+                + (f": {stop_reason}" if stop_reason else "")
             )
 
-        score_meta = score_preregistered_points(
-            tokens,
-            starts,
-            series_id=sid,
-            series_length=len(x),
-            image_sha256=image_sha,
-            score_dir=args.score_dir,
-            scratch_dir=workspace / "pcw",
-            harness_dir=args.harness_dir,
-            query_batch=int(artifact_provenance["scoring_blocks"]["query_batch"]),
-            ref_batch=int(
-                artifact_provenance["scoring_blocks"]["reference_batch"]
-            ),
-            device="cuda",
-            provenance=provenance,
-        )
+        try:
+            score_meta = score_preregistered_points(
+                tokens,
+                starts,
+                series_id=sid,
+                series_length=len(x),
+                image_sha256=image_sha,
+                score_dir=args.score_dir,
+                scratch_dir=workspace / "pcw",
+                harness_dir=args.harness_dir,
+                query_batch=int(
+                    artifact_provenance["scoring_blocks"]["query_batch"]
+                ),
+                ref_batch=int(
+                    artifact_provenance["scoring_blocks"]["reference_batch"]
+                ),
+                device="cuda",
+                provenance=provenance,
+                query_chunk_views=int(args.score_query_chunk_views),
+                pause_requested=pause_requested,
+                timing_callback=timing_callback,
+            )
+        except ScoreCheckpointPause as exc:
+            raise common.SlotDeadlineExceeded(str(exc)) from exc
+        score_meta.setdefault("timing_seconds", {}).update({
+            "render_seconds": float(render_wall_seconds),
+            "encode_wall_seconds": float(encode_wall_seconds),
+            "encode_gpu_seconds": float(encode_gpu_seconds),
+        })
         score_meta.update({
             "raw_series_sha256": raw_sha,
             "s4_artifact_manifest_sha256":
@@ -638,6 +910,13 @@ def encode_stream_one(
         "n_views": int(n_views),
         "n_forward": int(n_views),
         "encode_gpu_seconds": float(encode_gpu_seconds),
+        "timing_seconds": dict(score_meta.get("timing_seconds", {})),
+        "per_visual_arm_gpu_seconds": dict(
+            score_meta.get("per_visual_arm_gpu_seconds", {})
+        ),
+        "visual_checkpointing": dict(
+            score_meta.get("visual_checkpointing", {})
+        ),
         "token_sha256": token_sha,
         "image_sha256": image_sha,
         "n_point_score_arms": int(score_meta["n_point_score_arms"]),
@@ -703,6 +982,12 @@ def _build_parser() -> argparse.ArgumentParser:
         type=int,
         default=common.DEFAULT_BATCH_RESERVE_SECONDS,
     )
+    parser.add_argument(
+        "--score-query-chunk-views",
+        type=int,
+        default=32,
+        help="atomic visual-score checkpoint chunk size (multiple of query_batch)",
+    )
     return parser
 
 
@@ -716,8 +1001,10 @@ def main(argv: list[str] | None = None) -> int:
         raise ValueError(
             f"--batch-size must match S4_BENCH ({common.DEFAULT_BATCH_SIZE})"
         )
-    if not args.experts_only and not 60 <= args.max_runtime_seconds <= 3540:
-        raise ValueError("--max-runtime-seconds must be in [60,3540]")
+    if not args.experts_only and not 60 <= args.max_runtime_seconds <= 3300:
+        raise ValueError("--max-runtime-seconds must be in [60,3300]")
+    if not 4 <= args.score_query_chunk_views <= 32:
+        raise ValueError("--score-query-chunk-views must be in [4,32]")
     if not args.experts_only and not 30 <= args.batch_reserve_seconds <= 300:
         raise ValueError("--batch-reserve-seconds must be in [30,300]")
     common.assert_kuo_host()
@@ -779,13 +1066,39 @@ def main(argv: list[str] | None = None) -> int:
         max_runtime_seconds=args.max_runtime_seconds,
     )
     deadline = run_started + args.max_runtime_seconds
-    restore_deadline = common.arm_slot_deadline(deadline)
+    STOP_REQUESTED.clear()
+    STOP_REASON["value"] = None
+    previous_signal_handlers = {}
+
+    def request_stop(signum, _frame):
+        names = {
+            signal.SIGINT: "SIGINT",
+            signal.SIGTERM: "SIGTERM",
+        }
+        STOP_REASON["value"] = names.get(signum, f"signal-{signum}")
+        STOP_REQUESTED.set()
+
+    for signum in (signal.SIGINT, signal.SIGTERM):
+        previous_signal_handlers[signum] = signal.getsignal(signum)
+        signal.signal(signum, request_stop)
+    restore_deadline = common.arm_slot_deadline(
+        deadline,
+        on_expire=lambda: (
+            STOP_REASON.__setitem__("value", "slot-deadline"),
+            STOP_REQUESTED.set(),
+        ),
+    )
     done = []
     assigned = []
+    shard_lock = None
     slot_forwards = 0
     slot_gpu_seconds = 0.0
     status = "paused"
     try:
+        shard_key = "pilot" if args.pilot_only else f"shard-{shard}"
+        shard_lock = _acquire_shard_lock(
+            args.score_dir, shard_key=shard_key, run_id=run_id
+        )
         sys.path.insert(0, str(args.harness_dir))
         import s4_vit4ts as s4_runtime
 
@@ -930,7 +1243,7 @@ def main(argv: list[str] | None = None) -> int:
 
         unencoded = [
             row for row in work_selected
-            if not _visual_score_store_matches(
+            if not _visual_layer_complete(
                 args.score_dir,
                 str(row["id"]),
                 image_sha256=s4_preflight["image_sha256_by_id"][str(row["id"])],
@@ -945,6 +1258,15 @@ def main(argv: list[str] | None = None) -> int:
         required_score_bytes = sum(
             point_score_storage_upper_bound(int(row["series_length"]))
             for row in unencoded
+        )
+        maximum_checkpoint_bytes = max(
+            (
+                checkpoint_storage_upper_bound(
+                    max(0, (int(row["series_length"]) - 240) // 60 + 1)
+                )
+                for row in assigned_unencoded
+            ),
+            default=0,
         )
         maximum_tmpfs_bytes = max(
             (
@@ -965,7 +1287,9 @@ def main(argv: list[str] | None = None) -> int:
                 run_id=run_id,
                 cache_dir=args.score_dir,
                 scratch_dir=tmpfs_root,
-                required_cache_bytes=required_score_bytes,
+                required_cache_bytes=(
+                    required_score_bytes + maximum_checkpoint_bytes
+                ),
                 scratch_reserve_bytes=maximum_tmpfs_bytes,
             )
         except RuntimeError as exc:
@@ -979,169 +1303,240 @@ def main(argv: list[str] | None = None) -> int:
             raise RuntimeError("weights changed between preflight and model load")
         for row in assigned:
             sid = str(row["id"])
-            already_done, existing_meta = _visual_score_store_matches(
-                args.score_dir,
-                sid,
-                image_sha256=s4_preflight["image_sha256_by_id"][sid],
-                provenance=provenance_by_id[sid],
+            scoring_query_batch = int(
+                row["_s4_artifact_provenance"]["scoring_blocks"]["query_batch"]
             )
-            if already_done:
-                continue
-            n_views = max(0, (int(row["series_length"]) - 240) // 60 + 1)
-            required_ram = 20 * (1 << 30)
-            required_ram += stream_working_set_upper_bound(n_views)
-            available_ram = common.free_available_bytes()
-            if (
-                common.free_available_gib() < common.MIN_AVAILABLE_GIB
-                or available_ram < required_ram
-            ):
-                raise RuntimeError(
-                    f"{sid}: in-memory streaming RAM gate failed "
-                    f"(available={available_ram}, required={required_ram})"
+            if args.score_query_chunk_views % scoring_query_batch:
+                raise ValueError(
+                    f"{sid}: score query chunk "
+                    f"{args.score_query_chunk_views} is not divisible by "
+                    f"the S4 query batch {scoring_query_batch}"
                 )
-            gate = common.assert_runtime_gate(
-                current_pid=os.getpid(), s4_vit4ts=s4_runtime
-            )
-            remaining_ids = [
-                candidate for candidate in work_selected
-                if not _visual_score_store_matches(
-                    args.score_dir,
-                    str(candidate["id"]),
-                    image_sha256=s4_preflight["image_sha256_by_id"][
-                        str(candidate["id"])
-                    ],
-                    provenance=provenance_by_id[str(candidate["id"])],
-                )[0]
-            ]
-            remaining_score_bytes = sum(
-                point_score_storage_upper_bound(int(candidate["series_length"]))
-                for candidate in remaining_ids
-            )
-            series_tmpfs_bytes = tmpfs_working_set_upper_bound(n_views)
-            disk_gate = common.reserve_disk_space(
-                central_ledger=args.central_ledger,
-                lock_dir=lock_dir,
-                run_id=run_id,
-                cache_dir=args.score_dir,
-                scratch_dir=tmpfs_root,
-                required_cache_bytes=remaining_score_bytes,
-                scratch_reserve_bytes=series_tmpfs_bytes,
-            )
-            ledger_row = {
-                "agent": "S7_P1_STREAM",
-                "record_type": "per_series",
-                "run_id": run_id,
-                "id": sid,
-                "slot": args.slot,
-                "shard": shard,
-                "host": common.socket.gethostname(),
-                "status": "started",
-                "purpose": "S7-A3 one encode; visual scores only; no token cache",
-                "runtime_gate": gate,
-                "disk_gate": disk_gate,
-                "ram_available_bytes": available_ram,
-                "ram_required_bytes": required_ram,
-                "n_forward": 0,
-                "gpu_seconds": 0.0,
-                "code_sha256s": module_hashes,
-                "input_sha256": provenance_by_id[sid],
-                "s4_artifact_sha256":
-                    row["_s4_artifact_provenance"]["artifact_sha256"],
-                "s4_arm_profile": row["_s4_artifact_provenance"]["arm_profile"],
-                "recorded_utc": common.utc_now(),
-            }
-            common.append_jsonl(args.ledger, ledger_row)
-            common.append_jsonl(args.central_ledger, ledger_row)
-            attempt_views = 0
-            attempt_gpu_seconds = 0.0
-
-            def record_forward(
-                n_forward, gpu_seconds, view_start, view_stop, batch_status,
-            ):
-                nonlocal attempt_views, attempt_gpu_seconds
-                attempt_views += int(n_forward)
-                attempt_gpu_seconds += float(gpu_seconds)
-                batch_row = {
+            def encode_visual_series():
+                nonlocal gate
+                n_views = max(0, (int(row["series_length"]) - 240) // 60 + 1)
+                required_ram = 20 * (1 << 30)
+                required_ram += stream_working_set_upper_bound(n_views)
+                available_ram = common.free_available_bytes()
+                if (
+                    common.free_available_gib() < common.MIN_AVAILABLE_GIB
+                    or available_ram < required_ram
+                ):
+                    raise RuntimeError(
+                        f"{sid}: in-memory streaming RAM gate failed "
+                        f"(available={available_ram}, required={required_ram})"
+                    )
+                gate = common.assert_runtime_gate(
+                    current_pid=os.getpid(), s4_vit4ts=s4_runtime
+                )
+                remaining_ids = [
+                    candidate for candidate in work_selected
+                    if not _visual_layer_complete(
+                        args.score_dir,
+                        str(candidate["id"]),
+                        image_sha256=s4_preflight["image_sha256_by_id"][
+                            str(candidate["id"])
+                        ],
+                        provenance=provenance_by_id[str(candidate["id"])],
+                    )[0]
+                ]
+                remaining_score_bytes = sum(
+                    point_score_storage_upper_bound(
+                        int(candidate["series_length"])
+                    )
+                    for candidate in remaining_ids
+                )
+                series_tmpfs_bytes = tmpfs_working_set_upper_bound(n_views)
+                disk_gate = common.reserve_disk_space(
+                    central_ledger=args.central_ledger,
+                    lock_dir=lock_dir,
+                    run_id=run_id,
+                    cache_dir=args.score_dir,
+                    scratch_dir=tmpfs_root,
+                    required_cache_bytes=(
+                        remaining_score_bytes
+                        + checkpoint_storage_upper_bound(n_views)
+                    ),
+                    scratch_reserve_bytes=series_tmpfs_bytes,
+                )
+                ledger_row = {
                     "agent": "S7_P1_STREAM",
-                    "record_type": "forward_batch",
+                    "record_type": "per_series",
                     "run_id": run_id,
                     "id": sid,
                     "slot": args.slot,
-                    "pid": os.getpid(),
+                    "shard": shard,
                     "host": common.socket.gethostname(),
-                    "n_forward": int(n_forward),
-                    "gpu_seconds": float(gpu_seconds),
-                    "device": torch.cuda.get_device_name(0),
+                    "status": "started",
+                    "purpose":
+                        "S7-A3 one encode; resumable visual query chunks; no token cache",
+                    "runtime_gate": gate,
+                    "disk_gate": disk_gate,
+                    "ram_available_bytes": available_ram,
+                    "ram_required_bytes": required_ram,
+                    "n_forward": 0,
+                    "gpu_seconds": 0.0,
+                    "score_query_chunk_views": int(
+                        args.score_query_chunk_views
+                    ),
                     "code_sha256s": module_hashes,
-                    "inputs_sha256": provenance_by_id[sid],
-                    "view_start": int(view_start),
-                    "view_stop": int(view_stop),
-                    "status": batch_status,
+                    "input_sha256": provenance_by_id[sid],
+                    "s4_artifact_sha256":
+                        row["_s4_artifact_provenance"]["artifact_sha256"],
+                    "s4_arm_profile":
+                        row["_s4_artifact_provenance"]["arm_profile"],
                     "recorded_utc": common.utc_now(),
                 }
-                common.append_jsonl(args.ledger, batch_row)
-                common.append_jsonl(args.central_ledger, batch_row)
+                common.append_jsonl(args.ledger, ledger_row)
+                common.append_jsonl(args.central_ledger, ledger_row)
+                attempt_views = 0
+                attempt_gpu_seconds = 0.0
+                attempt_timing_events = []
 
-            try:
-                result = encode_stream_one(
-                    row,
-                    args,
-                    torch=torch,
-                    s4_vit4ts=s4_runtime,
-                    model=model,
-                    preprocess=preprocess,
-                    draw_image=draw_image,
-                    upstream_commit=upstream_commit,
-                    weight_sha=weight_sha,
+                def pause_requested():
+                    if STOP_REQUESTED.is_set():
+                        return STOP_REASON.get("value") or "stop requested"
+                    if (
+                        time.monotonic() + args.batch_reserve_seconds
+                        >= deadline
+                    ):
+                        return "slot deadline reserve reached"
+                    return None
+
+                def record_timing(event):
+                    timing_event = {
+                        "agent": "S7_P1_STREAM",
+                        "record_type": "visual_timing",
+                        "run_id": run_id,
+                        "id": sid,
+                        "slot": args.slot,
+                        "pid": os.getpid(),
+                        "host": common.socket.gethostname(),
+                        "code_sha256s": module_hashes,
+                        "input_sha256": provenance_by_id[sid],
+                        "score_query_chunk_views": int(
+                            args.score_query_chunk_views
+                        ),
+                        **dict(event),
+                        "recorded_utc": common.utc_now(),
+                    }
+                    attempt_timing_events.append(timing_event)
+                    common.append_jsonl(args.ledger, timing_event)
+                    common.append_jsonl(args.central_ledger, timing_event)
+
+                def record_forward(
+                    n_forward, gpu_seconds, view_start, view_stop,
+                    batch_status,
+                ):
+                    nonlocal attempt_views, attempt_gpu_seconds
+                    attempt_views += int(n_forward)
+                    attempt_gpu_seconds += float(gpu_seconds)
+                    batch_row = {
+                        "agent": "S7_P1_STREAM",
+                        "record_type": "forward_batch",
+                        "run_id": run_id,
+                        "id": sid,
+                        "slot": args.slot,
+                        "pid": os.getpid(),
+                        "host": common.socket.gethostname(),
+                        "n_forward": int(n_forward),
+                        "gpu_seconds": float(gpu_seconds),
+                        "device": torch.cuda.get_device_name(0),
+                        "code_sha256s": module_hashes,
+                        "inputs_sha256": provenance_by_id[sid],
+                        "view_start": int(view_start),
+                        "view_stop": int(view_stop),
+                        "status": batch_status,
+                        "recorded_utc": common.utc_now(),
+                    }
+                    common.append_jsonl(args.ledger, batch_row)
+                    common.append_jsonl(args.central_ledger, batch_row)
+
+                try:
+                    result = encode_stream_one(
+                        row,
+                        args,
+                        torch=torch,
+                        s4_vit4ts=s4_runtime,
+                        model=model,
+                        preprocess=preprocess,
+                        draw_image=draw_image,
+                        upstream_commit=upstream_commit,
+                        weight_sha=weight_sha,
+                        provenance=provenance_by_id[sid],
+                        budget_deadline=deadline,
+                        forward_batch_callback=record_forward,
+                        pause_requested=pause_requested,
+                        timing_callback=record_timing,
+                    )
+                except common.SlotDeadlineExceeded as exc:
+                    ledger_row.update({
+                        "status": "paused_slot_deadline",
+                        "n_forward": attempt_views,
+                        "gpu_seconds": attempt_gpu_seconds,
+                        "timing_event_count": len(attempt_timing_events),
+                        "timing_events_recorded": True,
+                        "error": repr(exc),
+                        "completed_utc": common.utc_now(),
+                    })
+                    common.append_jsonl(args.ledger, ledger_row)
+                    common.append_jsonl(args.central_ledger, ledger_row)
+                    raise
+                except Exception as exc:
+                    ledger_row.update({
+                        "status": "failed",
+                        "n_forward": attempt_views,
+                        "gpu_seconds": attempt_gpu_seconds,
+                        "timing_event_count": len(attempt_timing_events),
+                        "error": repr(exc),
+                        "traceback": traceback.format_exc(),
+                        "completed_utc": common.utc_now(),
+                    })
+                    common.append_jsonl(args.ledger, ledger_row)
+                    common.append_jsonl(args.central_ledger, ledger_row)
+                    raise
+                ledger_row.update({
+                    "status": "ok",
+                    "n_forward": result["n_forward"],
+                    "n_forward_this_attempt": attempt_views,
+                    "gpu_seconds": attempt_gpu_seconds,
+                    "encode_gpu_seconds": result["encode_gpu_seconds"],
+                    "timing_seconds": result.get("timing_seconds", {}),
+                    "per_visual_arm_gpu_seconds":
+                        result.get("per_visual_arm_gpu_seconds", {}),
+                    "visual_checkpointing":
+                        result.get("visual_checkpointing", {}),
+                    "timing_event_count": len(attempt_timing_events),
+                    "token_sha256": result["token_sha256"],
+                    "image_sha256": result["image_sha256"],
+                    "n_point_score_arms": result["n_point_score_arms"],
+                    "score_manifest": result["score_manifest"],
+                    "saved_s4_token12_diagnostic":
+                        result["s4_saved_token12_diagnostic"],
+                    "completed_utc": common.utc_now(),
+                })
+                common.append_jsonl(args.ledger, ledger_row)
+                common.append_jsonl(args.central_ledger, ledger_row)
+                return result, attempt_views, attempt_gpu_seconds
+
+            already_done, _existing_meta, encoded = (
+                _encode_visual_if_incomplete(
+                    args.score_dir,
+                    sid,
+                    image_sha256=s4_preflight["image_sha256_by_id"][sid],
                     provenance=provenance_by_id[sid],
-                    budget_deadline=deadline,
-                    forward_batch_callback=record_forward,
+                    encode_callback=encode_visual_series,
                 )
-            except common.SlotDeadlineExceeded as exc:
-                ledger_row.update({
-                    "status": "paused_slot_deadline",
-                    "n_forward": attempt_views,
-                    "gpu_seconds": attempt_gpu_seconds,
-                    "error": repr(exc),
-                    "completed_utc": common.utc_now(),
-                })
-                common.append_jsonl(args.ledger, ledger_row)
-                common.append_jsonl(args.central_ledger, ledger_row)
-                raise
-            except Exception as exc:
-                ledger_row.update({
-                    "status": "failed",
-                    "n_forward": attempt_views,
-                    "gpu_seconds": attempt_gpu_seconds,
-                    "error": repr(exc),
-                    "traceback": traceback.format_exc(),
-                    "completed_utc": common.utc_now(),
-                })
-                common.append_jsonl(args.ledger, ledger_row)
-                common.append_jsonl(args.central_ledger, ledger_row)
-                raise
-            ledger_row.update({
-                "status": "ok",
-                "n_forward": result["n_forward"],
-                "n_forward_this_attempt": attempt_views,
-                "gpu_seconds": attempt_gpu_seconds,
-                "encode_gpu_seconds": result["encode_gpu_seconds"],
-                "token_sha256": result["token_sha256"],
-                "image_sha256": result["image_sha256"],
-                "n_point_score_arms": result["n_point_score_arms"],
-                "score_manifest": result["score_manifest"],
-                "saved_s4_token12_diagnostic":
-                    result["s4_saved_token12_diagnostic"],
-                "completed_utc": common.utc_now(),
-            })
-            common.append_jsonl(args.ledger, ledger_row)
-            common.append_jsonl(args.central_ledger, ledger_row)
+            )
+            if already_done:
+                continue
+            result, attempt_views, attempt_gpu_seconds = encoded
             done.append(result)
             slot_forwards += attempt_views
             slot_gpu_seconds += attempt_gpu_seconds
 
         assigned_complete = all(
-            _visual_score_store_matches(
+            _visual_layer_complete(
                 args.score_dir,
                 str(row["id"]),
                 image_sha256=s4_preflight["image_sha256_by_id"][str(row["id"])],
@@ -1210,16 +1605,23 @@ def main(argv: list[str] | None = None) -> int:
             common.append_jsonl(args.central_ledger, summary)
         finally:
             try:
-                common.update_slot_reservation(
-                    lock_dir,
-                    run_id=run_id,
-                    scratch_reserve_bytes=0,
-                    scratch_device=int(os.stat("/dev/shm").st_dev),
-                )
-            except (OSError, RuntimeError, ValueError, KeyError):
-                pass
-            common.release_shared_gpu_slot(lock_dir, run_id=run_id)
-            restore_deadline()
+                try:
+                    common.update_slot_reservation(
+                        lock_dir,
+                        run_id=run_id,
+                        scratch_reserve_bytes=0,
+                        scratch_device=int(os.stat("/dev/shm").st_dev),
+                    )
+                except (OSError, RuntimeError, ValueError, KeyError):
+                    pass
+                common.release_shared_gpu_slot(lock_dir, run_id=run_id)
+            finally:
+                try:
+                    restore_deadline()
+                finally:
+                    for signum, handler in previous_signal_handlers.items():
+                        signal.signal(signum, handler)
+                    _release_shard_lock(shard_lock)
     print(json.dumps(summary, sort_keys=True), flush=True)
     return 0 if status in {"paused", "complete", "pilot_complete"} else 1
 

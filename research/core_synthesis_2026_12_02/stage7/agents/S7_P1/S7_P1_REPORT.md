@@ -28,13 +28,14 @@ Verification:
   after the run. Log:
   `/home/p76141495/core2612/S7_P1_READINESS_20261210.t5r60v/S7_A3_kuo_full_cuda_test_final.log`.
 
-No cohort sequence encoding, B0 endpoint parity, pilot, full-pool run, candidate
-metric computation, selection, or evaluation was started. The earlier S7-A2
-token-cache disk shortfall is historical and its estimate no longer applies
-to point-score-only storage; production storage/resource gates have not been
-rechecked by running the encoder. S7-A3 now awaits Sonnet's read-only
-differential review. `PREREG_S7.md` was not modified. No commit or push was
-made for this follow-up; the S7-A3 baseline is commit `35a9615`.
+At this initial S7-A3 verification checkpoint, no cohort encoding, B0 endpoint
+parity, pilot, full-pool run, or candidate metric computation, selection, or
+evaluation had started. The earlier S7-A2 token-cache disk shortfall is
+historical and its estimate no longer applies to point-score-only storage;
+production storage/resource gates are being exercised in the authorized
+five-ID pilot recorded below. `PREREG_S7.md` was not modified. The A/B/C
+feasibility follow-up was committed as `8ad4e51` (based on S7-A3 commit
+`35a9615`) and not pushed.
 
 ### S7-A3 feasibility and audit follow-up (2026-12-10)
 
@@ -79,10 +80,102 @@ made for this follow-up; the S7-A3 baseline is commit `35a9615`.
   `/home/p76141495/core2612/S7_P1_READINESS_20261210.t5r60v/S7_A3_followup_full_cuda_test_20261210.log`
   and
   `/home/p76141495/core2612/S7_P1_READINESS_20261210.t5r60v/S7_A3_synthetic_full_stream_benchmark_20261210.log`.
-- No cohort encode, B0 parity, pilot, full-pool run, or candidate metric,
-  selection, or evaluation was run. `PREREG_S7.md` remains unchanged. This
-  follow-up is uncommitted and was not pushed; hand off for Sonnet's
-  A/B/C differential review before any pilot authorization.
+- At this A/B/C checkpoint, no cohort encode, B0 parity, pilot, full-pool run,
+  or candidate metric, selection, or evaluation had been run.
+  `PREREG_S7.md` remains unchanged. The
+  A/B/C implementation baseline is commit `8ad4e51` (not pushed); Sonnet's
+  subsequent read-only differential review identified G1, which is addressed
+  in the current follow-up below.
+
+### G1 corrective follow-up (2026-12-10)
+
+- `_visual_layer_complete` validates the stored visual score manifest and all
+  48 visual-arm arrays/hashes, input provenance, and image SHA without
+  consulting `expert_scores_present` or validating H arrays. The GPU path's
+  storage estimate, per-ID skip, remaining-work estimate, and completion check
+  all use it. Regression coverage re-enters the same completion gate after H
+  append and verifies encode is skipped while every `.npy` file and `meta.json`
+  remain byte-identical; visual-only and mismatched-provenance cases are also
+  covered.
+- H continuation checks `free -g` available RAM before each unfinished series
+  and requires at least 20 GiB. `NUMBA_NUM_THREADS`, OpenMP/BLAS/NumExpr and
+  related thread environment limits are capped at 8; `threadpoolctl` enforces
+  the limit on already-loaded native pools, and the active Numba thread count
+  is checked and recorded. Per-series start/completion ledger entries include
+  available RAM and thread limits; completion rows also record per-series wall
+  time.
+- A nonblocking `flock` per pilot/full shard is shared by GPU encoding and
+  `--experts-only`, preventing two processes from processing the same shard.
+  Lock files are retained; process exit releases the advisory lock without
+  stale-file deletion. H continuation acquires this lock before creating
+  `/dev/shm` work directories, so lock contention leaves no orphan scratch.
+- Sonnet's first G1 pass returned `FIX_BEFORE_ENCODE`: the retry test needed to
+  exercise the production GPU-loop decision, negative visual-store cases
+  needed coverage, and shard contention could leave a temporary directory.
+  Those findings were addressed; Sonnet's second read-only G1 review returned
+  `READY_TO_ENCODE` for the fixed five-ID pilot only.
+- Local verification: **54 passed, 5 CUDA-dependent skipped**; `py_compile`
+  and `git diff --check` passed.
+- Owner-authorized resource-setting update: Stage 7 now requests per-process
+  GPU memory fraction **0.25**; the S4 artifact/runtime metadata validator
+  remains pinned to its recorded **0.08** S4 setting. The encoder's arrays,
+  dtype, batches, model, and scoring paths are unchanged. Because the Stage 7
+  source hashes and score provenance now reflect 0.25, the prior 1,073-point
+  cache is not mixed into the new pilot; all five IDs will be regenerated
+  consistently. The parity summary fingerprints the updated source files, and
+  score provenance records `memory_fraction: 0.25`; allocation fraction does
+  not affect numerical results.
+- Post-update verification: local **54 passed, 5 CUDA-dependent skipped**;
+  `py_compile` and `git diff --check` passed. The isolated `kuo` CUDA suite
+  passed **54/54 in 89.269 s**, exit code 0, with CUDA/S4 comparison tests
+  running. Resource gate: 112 GiB available; no vLLM; existing Stage 6 W3
+  process at 0.08 plus the test process at 0.08 (projected aggregate 0.16);
+  slot 1 was free and slot 0 was left untouched. Log:
+  `/home/p76141495/core2612/S7_P1_READINESS_20261210.t5r60v/S7_G1_fraction025_full_cuda_test_20261210.log`.
+- `kuo` full CUDA suite: **54/54 passed in 201.096 s**; CUDA/S4 comparisons
+  ran, exit code 0. Resource gate: 95 GiB available RAM, one other GPU
+  process, no vLLM. Test used canonical slot 1 and released it; slot 0's
+  Stage 6 owner was left untouched. `threadpoolctl` version was 3.6.0.
+  Log:
+  `/home/p76141495/core2612/S7_P1_READINESS_20261210.t5r60v/S7_G1_full_cuda_test_round2_20261210.log`
+  (ends `OK`, `exit_code=0`).
+- **Sonnet gate and pilot state:** the second read-only G1 review returned
+  `READY_TO_ENCODE`, limited to the fixed five-ID pilot. The initial 0.08
+  attempt completed the T=1,073 visual sequence, then OOMed on the 900,000-point
+  ID. Owner authorized Stage 7's per-process GPU memory fraction to increase
+  to 0.25, subject to no vLLM, at most six GPU processes, at least 20 GiB host
+  memory available, and aggregate fractions no greater than 0.9. The S7
+  setting is separated from the unchanged 0.08 fraction recorded by existing
+  S4 artifacts; this is allocator capacity only and does not change the
+  scoring/numerical path. S7 score provenance records 0.25, and the parity
+  input fingerprint reflects the updated source hashes. The prior 1,073-point
+  output was not reused because its provenance was for 0.08; the 0.25 rerun
+  regenerated it in 1.992 s.
+- **0.25 rerun result / stop:** all 14,997 views of the 900,000-point ID were
+  encoded, but visual scoring had not completed when the supervisor recorded
+  **1,650.012 s** and sent SIGINT. The active scoring call did not promptly
+  return from SIGINT, so the encoder was subsequently terminated with SIGTERM
+  (PID 3882949); it produced no completed-series row. Thus the sequence
+  exceeded the 1,650 s budget without a successful end-to-end completion time.
+  The supervised run stopped; there was no OOM at fraction 0.25. Before any
+  future run of this long shard, add in-sequence checkpoints and run that
+  shard alone first. This is a stop/report boundary: no H continuation, B0
+  parity, fp16 diagnostic, full-pool encode, or candidate-arm metric was run.
+- Rerun resource gates remained within authorization: vLLM absent; two GPU
+  processes (Stage 6 W3 at 0.08 and S7 at 0.25; aggregate 0.33); available host
+  RAM stayed above 20 GiB (54 GiB minimum observed); slot 0 was untouched.
+  After termination, the stale slot-1 owner/PID/run ID was verified and
+  reclaimed using the canonical safe stale-lock path; no pilot process remains.
+- Initial failed-attempt output root:
+  `/home/p76141495/core2612/S7/out/S7_A3_G1_PILOT_20261210/`. The
+  owner-authorized 0.25 rerun uses fresh output root
+  `/home/p76141495/core2612/S7/out/S7_A3_G1_PILOT025_20261210/` to avoid
+  stale 0.08 provenance. Logs and ledger are retained there:
+  `pilot_supervisor.log`, `pilot_visual_encode.log`, and `pilot_ledger.jsonl`.
+  The updated local and isolated CUDA suites passed before the rerun. The
+  initial SSH waiter timed out, but the remote supervisor stayed attached to
+  the encode and enforced the threshold; no duplicate run was started. This
+  follow-up is uncommitted and not pushed; no commit or push was made.
 
 The authorized cohort remains **589 lineage-eligible IDs**; the 11 excluded
 IDs are neither encoded nor included in endpoint parity. The official S4
@@ -361,17 +454,88 @@ metric call count.
 Historically, cache coverage was not proven ID-by-ID: 169 of 600 S4_BENCH
 score artifacts contain `token12`; S4_MAIN has 531 globally image-hash-keyed
 layer-12 cache files, whose exact overlap was not audited. Those caches are not
-used as Stage 7 inputs. S7-A1 now requires a fresh Stage 7-owned float32 encode
+used as Stage 7 inputs. S7-A1 requires a fresh Stage 7-owned float32 encode
 for each eligible ID and a diagnostic against each eligible saved S4_BENCH
-`token12`. No cache fill or encode has started.
+`token12`; the currently authorized work is limited to the fixed five-ID pilot.
 
 ## Stop boundary
 
 No nested selection, outer-fold candidate evaluation, final selection, Eva
 candidate evaluation, EDB transfer, or Stage 6 mechanism evaluation was run.
-The first Claude Sonnet read-only review returned NOT READY_TO_RUN. A focused
-post-fix encode/parity review is currently pending. No work past the requested
-encoding and B0 parity checks was authorized at that point. This is the
-historical pre-S7-A3 stop boundary; the later baseline is commit `35a9615`,
-and the current uncommitted follow-up status is recorded above.
+The 8ad4e51 A/B/C review identified G1; the focused read-only G1 review of the
+current fix returned `READY_TO_ENCODE` for the five-ID pilot only. One pilot
+ID completed at 0.08; the next 900,000-point attempt OOMed under that cap.
+Owner then authorized a 0.25 Stage 7 memory fraction, and the fixed five-ID
+rerun stopped at the supervised 1,650-second cutoff while visual scoring of
+the longest ID was still incomplete; its successful end-to-end runtime is
+unknown. Per the fail-stop rule, H continuation and pilot B0 parity (including
+the selected fp16 diagnostic) were not run. A future attempt requires
+in-sequence checkpoints and the longest shard run alone first. No full-pool
+encode or candidate metric is authorized. This follow-up is uncommitted and
+not pushed. The previous A/B/C baseline is commit `8ad4e51`, based on
+`35a9615`; see the current gates above.
 Existing unrelated Stage 5 changes were left intact.
+
+### S7 query-checkpoint hardening (2026-12-10; implementation/test only)
+
+- Visual kNN scoring now commits each query chunk (default 32 queries) for the
+  raw-x30 helper and every named arm/PCW scale. Each chunk has an atomic `.npy`
+  plus sidecar containing the chunk hash, token/scale input fingerprint,
+  source-tree program SHA-256, arm/scale, and `[query_start, query_stop)`.
+  Resume validates these fields and both content hashes; absent, stale, or
+  corrupted chunks are rejected and recomputed. The final point scores are
+  still reconstructed in original query order and passed through the unchanged
+  S4 interpolation/stitch/alignment path. The committed run writes a compact
+  checkpoint manifest and removes transient grid chunks only after final
+  metadata is atomically installed.
+- SIGINT/SIGTERM and the 3,300-second slot alarm set a stop request rather than
+  interrupting an active scoring call. Encode batches and visual score chunks
+  finish and commit before the worker pauses/releases its locks. The encode
+  entry point now caps `--max-runtime-seconds` at 3,300.
+- Per-series metadata and ledger events now record render/encode, each PCW
+  fit, kNN/query-chunk and per-visual-arm timing, interpolation, and T7 fusion.
+  Shared kNN distance/baseline CUDA time is apportioned evenly across named
+  variants; per-arm timing identifies this synchronized attribution method.
+- Verification: local synthetic suite **56 passed, 5 CUDA-dependent skipped**
+  (PyTorch absent), plus `py_compile` and `git diff --check`. On the isolated
+  `kuo` CUDA-capable tree, the final source **56/56 passed with no skips** in
+  213.952 s. The
+  90,000-point synthetic sequence resumed after two seeded random stops and
+  matched the uninterrupted result bit-for-bit through official stitching;
+  corrupted checkpoint content was rejected and recomputed. The remote
+  resource monitor sampled 105 times (minimum available RAM 107.94 GiB): vLLM
+  remained absent, GPU process count stayed at the existing Stage 6 W3 process,
+  and canonical slot 1 was free after testing. Log:
+  `/home/p76141495/core2612/S7_P1_READINESS_20261210.t5r60v/S7_checkpoint_cuda_tests_round3_20261210.log`.
+- No pilot/production encode, H continuation, parity, candidate metric, or
+  selection was run. Slot 0 and the evaluation lock were not changed. No
+  commit or push was made.
+
+### S7-A4 follow-up queue (protocol commit `678115a`; not implemented here)
+
+1. Change the official Eva output to the lineage-eligible Eva 343 and freeze a
+   single common valid-ID population across every compared method; report
+   missing/excluded counts. Keep Eva 350 only as historical context.
+2. Before any evaluation unlock, complete the runner wiring and synthetic
+   end-to-end tests for outer-label invariance, H1 gate-off no-op, the §2
+   primary whitelist (not the 338 stored arms), and fail-closed NaN/empty
+   results. Keep the evaluation lock in place and obtain Sonnet's read-only
+   runner review before computing any candidate-arm metric.
+3. Update H1 admission so correlation uses only gate-open series and requires
+   at least eight active source groups; retain oracle gap and delta guards on
+   all training series, with gate-off deltas exactly zero.
+4. Add the descriptive five-R-level × T7-on/off interaction table
+   `J(R,T)=M(R,T)-M(R,0)-M(0,T)+M(0,0)` for the full cohort and each stratum;
+   do not feed it into selection.
+5. Add a separate EDB preflight for the shared frozen codebook/parser, Stage 7
+   external preregistration, current non-identification roster, and per-file
+   freeze receipts. This gate must not block DEV work.
+6. Apply the A4 wording: R1b means fixed different temporal blocks (not
+   statistical independence or one-count-per-event); label outer-fold
+   bootstrap intervals as conditional exploratory intervals and report the
+   five-fold selection frequency. Keep the R1b mechanism probe out of Phase 1;
+   its two-block W1 support necessarily falls back to B0.
+
+`PREREG_S7.md` was read at commit `678115a` and was not modified. The five-ID
+pilot remains stopped under the earlier 1,650-second fail-stop; any rerun still
+requires Sonnet approval of these checkpoint changes first.

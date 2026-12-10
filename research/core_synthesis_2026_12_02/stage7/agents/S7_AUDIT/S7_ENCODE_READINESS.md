@@ -348,3 +348,71 @@ READY_TO_ENCODE
 5. 修完後我只需對 A、B、C 的差異做檢查，通過就照 S7-A2 §3 先跑 pilot。
 
 FIX_BEFORE_ENCODE
+
+---
+
+## A／B／C 差異檢查（2026-12-10；commit `8ad4e51`，對 `35a9615` 的差異）
+
+範圍：我上一輪列的 A、B、C 與輕度 D–F 的修正。唯讀；未讀 P5／Stage 6 結果、未 ssh、未重跑測試（kuo 51/51、含 CUDA 與對照 S4，採用報告與主模型所述）。差異涉及 `s7_p1.py`、`encode_s7_stream.py`、`encode_s7_tokens.py`、`check_s7_b0_parity.py`、`s7_streaming_scores.py`、`run_s7_phase1.py`、測試與報告。
+
+### 摘要
+
+| 等級 | 項數 | 內容 |
+|---|---|---|
+| **中度（擋住）** | 1 | G1　GPU 編碼迴圈把「H 層已完成」的序列當成「未完成」，會重新 encode 並覆寫掉 H 層 |
+| 條件 | 1 | G2　最長序列的 26 分鐘推估只對「單一程序、無其他 GPU 工作」成立；完整模式需要實測門檻（不擋 pilot） |
+| 輕度 | 3 | G3 H 層續跑程序沒有 RAM／執行緒守衛；G4 同一分片可被兩個程序同時處理；G5 其他 |
+
+**結論：FIX_BEFORE_ENCODE**。G1 的修正只有幾行，但它必須在 pilot 之前修：pilot 摘要的輸入指紋含 `encode_s7_stream.py` 等程式的 SHA，pilot 之後再改程式會使 pilot 閘失效，整個 pilot 要重做。
+
+### 1. A　R1b 向量化與計時　→ **正確；計時推估合理但有條件（G2）**
+
+- **逐位等價**：`s7_p1.py:366-385` 現在先取合法欄位、依區塊號做穩定排序、對每個連續群組用 `np.minimum.reduceat(distances[:, ordered_columns], group_starts, axis=1)`，再處理非有限值。`min` 沒有算術，順序不影響結果；群組以區塊號遞增排列，與 `present = np.unique(...)` 的順序一致，輸出形狀與型別（float32）不變。測試 `test_vectorized_block_min_is_bitwise_equal_to_reference_loop`（`test_s7_p1_synthetic.py` 新增）以逐位比較舊迴圈，涵蓋寬度 480／960／1920、三組（查詢、gap）組合，且含 `inf` 欄；我認為涵蓋足夠。
+- **計時是否涵蓋所有臂**：報告稱 1,501 視窗（T=90,240；1,500 個參考）在 `spark-3994` 上，渲染 6.5 s、encode 14.1 s、「全部 48 個視覺點分數臂」130.8 s，總計（含載入模型）155.2 s。48 個視覺臂＝12 個 R 設定×（不加 T7、T7 的 k=1/3/5）（`s7_streaming_scores.py:44-47`），也就是 §7 的敏感度與 T7 組合都在內，且包含 raw-x30 輔助通過與 4 次 PCW 擬合。H1／H2 不在內（已拆出，見 B）；fp16 診斷只對 UCR 且 T≤30,000，不影響最長序列。
+- **推估方法**：每視窗成本在參考數固定為 1,500 時近似與序列長度無關（距離是查詢×1,500 個參考），渲染、encode、PCW 擬合、計分都與視窗數成正比，所以線性外插合理：14,997 視窗→約 1,551 s（25.9 分），與 3,300 s 有約 1.75 倍餘裕。可能偏低的地方：(1) 900,000 點時 1,500 個參考間隔約 600 點，R1b 的區塊數（約 1,500／937／469）比 90,240 點時（約 188／94／47）多，後處理的 x30／k3 欄數也較多，但向量化後這部分每查詢成本只是小幅增加；(2) 基準是隨機合成輸入、單一程序、**沒有其他 GPU 程序**。
+- **G2（條件，不擋 pilot）**：完整模式規劃用最多 6 個 S7 GPU 程序同時跑，另外還有他人的工作；GB10 的 GPU 是分時共用，距離計算與 encode 的 GPU 部分在並行時可能被拉長數倍，餘裕 1.75 倍就不夠。因為已沒有序列內檢查點，一旦超時，該序列整條重來而且下次仍可能超時。請把下列規則寫進執行程序：(a) pilot 的 ledger 會記錄最長序列的實測總時間；若實測 > 1,650 秒（slot 的一半），完整模式前必須先加序列內檢查點（例如以 `(尺度, 查詢區間)` 為單位保存暫存格，像 parity 的格檢查點）；(b) 即使通過，也應讓最長序列所在分片最先、且在其餘 S7 GPU 程序尚未啟動時單獨執行。
+
+### 2. B　H 層拆分　→ **不影響 B0 parity、不計算候選指標；但 G1**
+
+| 子項 | 判定 | 證據 |
+|---|---|---|
+| H 層不持有 GPU slot | 符合 | `encode_s7_stream.py` 新增 `--experts-only`（`_run_expert_continuation`）：不傳 `--slot`（傳了就拒絕）、不取鎖、不載入 encoder；仍執行 `assert_kuo_host()` 與 `validate_central_ledger`，並重新驗證 S4 artifact manifest 與每個序列的視覺分數 provenance，不符就停。GPU 編碼不再呼叫 `_append_expert_scores`、也不再載入 `lab`；`encode_stream_one` 在丟棄 token 後即結束 |
+| H 層不影響 B0 parity | 符合 | `append_expert_point_scores` 只新增 `H1.npy`、`H2.npy` 與融合陣列，並以暫存檔＋`os.replace` 重寫 `meta.json`；它不碰 `B0.npy`，也不改 `provenance`、`token_sha256`、`image_sha256`、B0 的點分數雜湊。parity 讀的是這些欄位（`valid_progress_row` 只比對 token／影像 SHA；`expected_provenance` 比對 `provenance`），而且 parity 已移除 `require_expert_scores=True`（`check_s7_b0_parity.py` 兩處 `load_score_store`），只需視覺分數完整。`meta.json` 的替換是原子的，parity 不會讀到半寫入的檔案 |
+| 不計算候選指標 | 符合 | 續跑程序只呼叫 `h1_matrix_profile_score`、`official_hydra_score`（只用 `x`）與分數層融合；序列以 `load_series(include_all=False)` 載入（無標籤）；沒有任何指標入口。D 項見下 |
+| 完整模式仍要求 H 完成 | 符合 | `_score_store_matches`（`:35-58`）要求 `require_expert_scores=True`，並且 `expert_provenance["host"]` 等於目前主機；完整模式的 pilot 檢查（`:913` 附近）使用它，所以 pilot 的 H 層必須已完成（且在同一主機）才可解鎖 |
+| H2 可用性一致 | 符合（F） | `_probe_hydra` 每次續跑只判定一次（匯入失敗即整個續跑視為不可用，並寫入 `expert_provenance["hydra_available"]`）；既有 H 分數若來自不同主機、不同原始碼樹或不同可用性會被拒絕（`RuntimeError`），不會混用 |
+
+### G1（中度，擋住）GPU 編碼迴圈會重新 encode 並覆寫 H 層已完成的序列
+
+- 事實：GPU 路徑用 `_visual_score_store_matches` 判斷「這條序列的視覺臂已完成」（`encode_s7_stream.py:982` 的 `already_done`，以及 `:933`、`:1007`、`:1144`）。這個函式要求 `meta.get("expert_scores_present") is False`（`:60-79`）——它本來的意思是「視覺完成且 H 尚未做」，供舊的「續做 H」路徑使用。拆分之後，這個條件變成「**H 層尚未完成**」才算視覺臂完成。
+- 後果：序列的 H 層一旦完成（`expert_scores_present is True`），`already_done` 為 `False`：
+  1. 完整模式的第一個動作就會碰到：pilot 的五條序列（含 900,000 點那條）都有 H 層（完整模式要求如此），而它們屬於某些分片；那些分片的 GPU 程序會把它們**重新 encode 並覆寫**（`score_preregistered_points` 重寫 `meta.json` 並把 `expert_scores_present` 設為 `False`，H 的 `.npy` 變成孤兒）。這會浪費約 26 分鐘 GPU，並使其他分片的完整模式因為「pilot 的 H 層不完整」而被自己的閘門擋下。
+  2. 任何分片被暫停後再啟動（slot 到期等），若中間跑過 H 續跑，已完成 H 的序列會被整條重做。
+  3. 分片結束時的 `assigned_complete` 也用同一個函式，會永遠回報 `paused`。
+  4. `:933` 的 `unencoded` 會高估磁碟需求（無害）。
+- 測試為何沒抓到：新增的測試只測 `_score_store_matches`（H 完成）與 `_append_expert_scores`，沒有「H 完成後再跑 GPU 迴圈」的情境。
+- 建議（**實作修正**）：新增 `_visual_layer_complete(...)`，載入分數儲存後只檢查視覺臂完整、`provenance` 相符、影像 SHA 相符，**不論 `expert_scores_present` 為何**；GPU 迴圈的 `already_done`、`unencoded`、`remaining_ids`、`assigned_complete` 都改用它；「H 尚未完成」的判斷只保留在 H 續跑程序。加測試：(a) H 完成的儲存會被 GPU 迴圈跳過且檔案內容（含 H 陣列與 meta）不變；(b) 視覺完成但 H 未完成的儲存也被跳過（GPU 不再重做）；(c) provenance 不符的才會重做。
+
+### 3. C　slot 鎖與分片　→ **絕不修改他人的鎖：符合**
+
+- 唯讀解析：`encode_s7_tokens.py` 新增 `_read_slot_owner`（先讀 `owner.json`、再讀 `owner`）與 `_parse_slot_owner_text`（JSON 或 `key=value`），訊息中顯示 agent／PID／host／來源。測試 `test_shared_slot_foreign_owner_formats_are_read_only_and_identified` 涵蓋 Stage 6 的 JSON `owner`、Stage 5 的 `key=value` `owner`、以及他人的 `owner.json`，並斷言目錄與檔案位元組不變、沒有任何 `.stale.*` 目錄。
+- 清除遺留的條件現在很窄：只有 `_is_s7_slot_owner` 為真才會進入（來源必須是 `owner.json`、agent 為 `S7_P1_STREAM` 或 `S7_P1_B0_PARITY`、有 `run_id` 與 `slot`），且主機相同、PID 已不存在，才會 `rename`＋刪除自己的遺留鎖；其他任何情況（他人的 agent、`owner` 檔、不同主機、PID 存活、JSON 損壞）一律丟出 `RuntimeError` 並保持原狀。PID 被重用時會被當作存活而拒絕（保守）。
+- 釋放：`release_shared_gpu_slot` 在找不到 `owner.json` 時不再 `rmdir`（`:977` 附近），PID 或 `run_id` 不符則直接返回。測試 `test_release_without_own_owner_marker_leaves_lock_untouched`。我確認沒有任何路徑會對非 S7 自己的鎖做 `rename`／`unlink`／`rmdir`；磁碟預留掃描只讀 `owner.json`。
+- 分片與 slot 解耦：`records_for_slot(..., shard=...)`（`:781-803`），`--shard` 預設等於 `--slot`，parity 也接受 `--shard`；pilot 的五個 ID 一律交給所選 slot。測試涵蓋 `shard=0` 在 slot 5。
+
+### 4. D–F　→ **符合（附 G3–G5）**
+
+- **D**　`official_metric_fn` 現在要求 `expected_b0_score_sha256`（`s7_p1.py:2279-2310`）：先檢查 `arm=="B0"`，再把輸入轉成 float32 連續陣列、計算 SHA-256，必須等於該 ID 儲存的 B0 雜湊，否則 `PermissionError`；parity 的期望雜湊取自分數儲存 meta（而 `load_score_store` 已驗證 `B0.npy` 與該雜湊一致）。這把守衛從「自報標籤」改成「綁定內容」，測試加入錯誤分數被拒。
+- **E**　`distance_chunk = max(query_batch, (32 // query_batch) * query_batch)`（`s7_p1.py:1029`）；`query_batch=48` 時為 48，`6` 時為 30，皆為整倍數；測試 `test_variant_query_chunk_is_aligned_for_nonstandard_query_batch`。
+- **F**　`run_s7_phase1.py` 只剩 `_load_period_acf`、`_check_parity` 等輔助函式與一個 `run()`（直接 `raise PermissionError`），不可到達的舊候選流程已移除（–431 行）；`encode_s7_stream.py` 仍從這裡匯入 `_load_period_acf`（只讀 `lab` 的週期函式）。HYDRA 可用性見 B。
+- **G3（輕度）H 層續跑程序沒有資源守衛**：它不跑 GPU，但 STUMPY（numba，預設用滿所有核心）與 HYDRA 在 900,000 點的序列上可能佔用大量 CPU／RAM，而 kuo 是共用主機。建議加入 `free -g` ≥ 20 GiB 檢查（每條序列前）、限制 `NUMBA_NUM_THREADS`（Stage 6 用 8），並在 ledger 記錄單序列耗時。
+- **G4（輕度）同一分片可被兩個程序同時處理**：`--shard` 與 `--slot` 解耦後，沒有分片鎖；兩個程序處理同一分片時，寫入以原子替換進行，不會產生壞檔，但會重複計算且可能交錯寫入同一序列的陣列。建議以操作程序避免，或加一個簡單的分片鎖檔。
+- **G5（輕度）**：`S7_P1_REPORT.md` 仍寫「follow-up is uncommitted」但已有 commit `8ad4e51`；H 層的 `expert_provenance` 只比對主機名稱與輸入指紋，沒有記錄環境套件版本，建議一併記入。
+
+### 5. 修復後的最小步驟
+
+1. **實作修正（G1）**：`_visual_layer_complete`＋三個測試（見上），並在 kuo 上重跑完整測試。
+2. 把 G2 的實測門檻（最長序列 > 1,650 s 就先加檢查點；並讓它單獨先跑）寫入執行程序；G3、G4 建議一併處理。
+3. 修完後我只需對 G1 的差異做檢查；通過後照 S7-A2 §3 先跑 pilot（GPU 編碼五條→`--experts-only` 補 H→B0 parity 五條→以摘要解鎖完整模式）。
+
+FIX_BEFORE_ENCODE

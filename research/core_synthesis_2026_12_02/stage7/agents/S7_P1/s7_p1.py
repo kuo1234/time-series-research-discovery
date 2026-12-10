@@ -10,6 +10,7 @@ import hashlib
 import json
 import math
 import sys
+import time
 from collections import OrderedDict
 from dataclasses import dataclass
 from pathlib import Path
@@ -951,6 +952,10 @@ def score_patch_grid_variant_specs(
     query_batch: int = 4,
     ref_batch: int = 32,
     device: str = "cpu",
+    query_start: int = 0,
+    query_stop: int | None = None,
+    normalized_reference_bank=None,
+    timing_callback=None,
 ) -> dict[str, np.ndarray]:
     """Score named preregistered parameter variants from one distance pass.
 
@@ -964,6 +969,10 @@ def score_patch_grid_variant_specs(
     refs = np.asarray(ref_ids, dtype=np.int64)
     if x.ndim != 3 or len(x) != len(starts):
         raise ValueError("features and starts must have matching [view,patch,dim]")
+    query_start = int(query_start)
+    query_stop = len(x) if query_stop is None else int(query_stop)
+    if not 0 <= query_start < query_stop <= len(x):
+        raise ValueError("query range must be a nonempty subset of the view range")
     if not variant_specs:
         raise ValueError("at least one named variant is required")
     if query_batch < 1 or ref_batch < 1:
@@ -1007,28 +1016,48 @@ def score_patch_grid_variant_specs(
         )
 
     result = {
-        name: np.empty((len(x), x.shape[1]), dtype=np.float32)
+        name: np.empty((query_stop - query_start, x.shape[1]), dtype=np.float32)
         for name in specs
     }
     if device == "cuda":
         import torch
 
-        reference_bank = torch.as_tensor(
-            np.ascontiguousarray(x[refs]), dtype=torch.float32, device="cuda"
-        )
-        reference_bank = reference_bank / reference_bank.norm(
-            dim=-1, keepdim=True
-        ).clamp_min(1e-12)
+        if normalized_reference_bank is None:
+            reference_bank = torch.as_tensor(
+                np.ascontiguousarray(x[refs]), dtype=torch.float32, device="cuda"
+            )
+            reference_bank = reference_bank / reference_bank.norm(
+                dim=-1, keepdim=True
+            ).clamp_min(1e-12)
+        else:
+            reference_bank = normalized_reference_bank
+            if (
+                not torch.is_tensor(reference_bank)
+                or reference_bank.device.type != "cuda"
+                or tuple(reference_bank.shape)
+                != (len(refs), x.shape[1], x.shape[2])
+            ):
+                raise ValueError("normalized reference bank must be aligned CUDA data")
     elif device == "cpu":
-        reference_bank = normalize_features(x[refs])
+        reference_bank = (
+            normalize_features(x[refs])
+            if normalized_reference_bank is None
+            else np.asarray(normalized_reference_bank, dtype=np.float32)
+        )
+        if reference_bank.shape != (len(refs), x.shape[1], x.shape[2]):
+            raise ValueError("normalized reference bank has an invalid shape")
     else:
         raise ValueError("device must be 'cpu' or 'cuda'")
 
     # Small query chunks bound host-side [Q,P,R] distances while keeping one
     # normalized reference bank resident for the entire sensitivity sweep.
     distance_chunk = max(query_batch, (32 // query_batch) * query_batch)
-    for q0 in range(0, len(x), distance_chunk):
-        query_ids = np.arange(q0, min(len(x), q0 + distance_chunk), dtype=np.int64)
+    for q0 in range(query_start, query_stop, distance_chunk):
+        query_ids = np.arange(
+            q0, min(query_stop, q0 + distance_chunk), dtype=np.int64
+        )
+        wall_started = time.perf_counter()
+        shared_started = time.perf_counter()
         distances = patch_distance_matrix(
             x,
             refs,
@@ -1044,13 +1073,19 @@ def score_patch_grid_variant_specs(
         base_scores = x30_patch_reduce_many(
             distances, base_masks, fraction=0.30, device=device
         )
+        if device == "cuda":
+            torch.cuda.synchronize()
+        shared_seconds = time.perf_counter() - shared_started
+        arm_seconds = {name: 0.0 for name in specs}
         for local_q, query_id in enumerate(query_ids):
             width_cache: dict[int, np.ndarray] = {}
             for name, spec in specs.items():
+                arm_started = time.perf_counter()
                 scheme = str(spec["scheme"])
                 baseline = base_scores[local_q]
                 if scheme == "B0":
-                    result[name][query_id] = baseline
+                    result[name][query_id - query_start] = baseline
+                    arm_seconds[name] += time.perf_counter() - arm_started
                     continue
                 if scheme == "R1a":
                     allowed = legal_reference_mask(
@@ -1062,9 +1097,10 @@ def score_patch_grid_variant_specs(
                     candidate = x30_patch_reduce_one(
                         distances[local_q], allowed, fraction=0.30, device=device
                     )
-                    result[name][query_id] = apply_fallback(
+                    result[name][query_id - query_start] = apply_fallback(
                         candidate, baseline, eligible_count=int(allowed.sum())
                     )
+                    arm_seconds[name] += time.perf_counter() - arm_started
                     continue
                 if scheme == "R2":
                     q = float(spec.get(
@@ -1078,9 +1114,10 @@ def score_patch_grid_variant_specs(
                         fraction=0.30,
                         device=device,
                     )
-                    result[name][query_id] = apply_fallback(
+                    result[name][query_id - query_start] = apply_fallback(
                         candidate, baseline, eligible_count=int(allowed.sum())
                     )
+                    arm_seconds[name] += time.perf_counter() - arm_started
                     continue
 
                 width = int(spec.get("r1b_block_width", R1B_BLOCK_WIDTH))
@@ -1104,11 +1141,31 @@ def score_patch_grid_variant_specs(
                     if scheme == "R1b-x30"
                     else kth_patch_reduce(block_distances, 3)
                 )
-                result[name][query_id] = apply_fallback(
+                result[name][query_id - query_start] = apply_fallback(
                     candidate,
                     baseline,
                     eligible_count=block_distances.shape[1],
                 )
+                arm_seconds[name] += time.perf_counter() - arm_started
+        if timing_callback is not None:
+            timing_callback({
+                "stage": "knn",
+                "query_start": int(q0),
+                "query_stop": int(query_ids[-1]) + 1,
+                "wall_seconds": float(time.perf_counter() - wall_started),
+                "shared_gpu_seconds": float(shared_seconds),
+                "per_variant_gpu_seconds": {
+                    name: float(
+                        seconds + shared_seconds / len(specs)
+                    )
+                    for name, seconds in arm_seconds.items()
+                },
+                "device": str(device),
+                "gpu_timing_method": (
+                    "synchronized_cuda_wall_shared_cost_evenly_attributed"
+                    if device == "cuda" else "cpu_wall_proxy"
+                ),
+            })
     return result
 
 

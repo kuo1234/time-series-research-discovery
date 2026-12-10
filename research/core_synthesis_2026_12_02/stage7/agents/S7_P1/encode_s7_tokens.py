@@ -26,7 +26,12 @@ from token_cache_format import CHUNK_FLOATS, CODEC
 
 
 TOKEN_SOURCE = "S4_BENCH.s4_vit4ts.encode_image.layer12.P"
-MEMORY_FRACTION = 0.08
+# Owner-authorized Stage 7 GPU budget. This caps allocations only; it does not
+# alter model, scoring, or numerical settings.
+MEMORY_FRACTION = 0.25
+# Existing S4 artifacts and the shared S4 runtime gate were produced under the
+# original S4 process budget. Keep validating that provenance independently.
+S4_ARTIFACT_MEMORY_FRACTION = 0.08
 MAX_GPU_PROCESSES = 6
 MIN_AVAILABLE_GIB = 20
 DEFAULT_SLOT_SECONDS = 3300
@@ -59,12 +64,14 @@ class SlotDeadlineExceeded(TimeoutError):
     """Raised by the slot watchdog before the shared one-hour limit."""
 
 
-def arm_slot_deadline(deadline: float):
+def arm_slot_deadline(deadline: float, *, on_expire=None):
     previous_handler = signal.getsignal(signal.SIGALRM)
     previous_timer = signal.getitimer(signal.ITIMER_REAL)
 
     def expire(_signum, _frame):
-        raise SlotDeadlineExceeded("shared GPU slot runtime budget expired")
+        if on_expire is None:
+            raise SlotDeadlineExceeded("shared GPU slot runtime budget expired")
+        on_expire()
 
     signal.signal(signal.SIGALRM, expire)
     remaining = max(0.01, float(deadline) - time.monotonic())
@@ -171,7 +178,8 @@ def assert_runtime_gate(
             )
         if (
             int(policy.get("max_total_gpu_processes") or 0) != MAX_GPU_PROCESSES
-            or float(policy.get("memory_fraction", -1.0)) != MEMORY_FRACTION
+            or float(policy.get("memory_fraction", -1.0))
+            != S4_ARTIFACT_MEMORY_FRACTION
             or int(policy.get("min_available_gib", -1)) != MIN_AVAILABLE_GIB
         ):
             raise RuntimeError(
@@ -181,6 +189,7 @@ def assert_runtime_gate(
         "host_available_gib": available,
         "other_gpu_processes": len(pids),
         "max_gpu_processes": MAX_GPU_PROCESSES,
+        "s7_memory_fraction": MEMORY_FRACTION,
         "s4_runtime_policy": policy,
     }
 
@@ -420,8 +429,10 @@ def validate_s4_artifact_metadata(
         or int(runtime_policy.get("min_available_gib", -1)) != MIN_AVAILABLE_GIB
         or int(runtime_policy.get("max_total_gpu_processes", -1))
         != MAX_GPU_PROCESSES
-        or float(runtime_policy.get("memory_fraction", -1.0)) != MEMORY_FRACTION
-        or float(meta.get("memory_fraction", -1.0)) != MEMORY_FRACTION
+        or float(runtime_policy.get("memory_fraction", -1.0))
+        != S4_ARTIFACT_MEMORY_FRACTION
+        or float(meta.get("memory_fraction", -1.0))
+        != S4_ARTIFACT_MEMORY_FRACTION
         or render.get("view_starts") != view_starts
         or render.get("reference_ids") != reference_ids.tolist()
     ):

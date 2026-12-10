@@ -256,7 +256,7 @@ def _check_locked(
     import s4_vit4ts
 
     runtime_gate = assert_runtime_gate(s4_vit4ts=s4_vit4ts)
-    torch.cuda.set_per_process_memory_fraction(0.08)
+    torch.cuda.set_per_process_memory_fraction(s7_encoder.MEMORY_FRACTION)
     records, excluded = s7.build_cohort_metadata(manifest, groups, lineage)
     records = sorted(records, key=lambda row: str(row["id"]))
     if len(records) != 589 or len(excluded) != 11:
@@ -365,7 +365,7 @@ def _check_locked(
             "weights_sha256": weight_sha,
             "package_versions": package_versions,
             "s4_scoring_blocks": scoring_blocks,
-            "memory_fraction": 0.08,
+            "memory_fraction": s7_encoder.MEMORY_FRACTION,
         }
         score_meta, _b0 = load_score_store(
             s7_cache_dir,
@@ -386,7 +386,8 @@ def _check_locked(
             != str(manifest_row["arm_profile"])
             or score_meta.get("s4_bench_code_sha256") != code_sha
             or score_meta.get("s4_scoring_blocks") != scoring_blocks
-            or score_meta.get("memory_fraction") != 0.08
+            or score_meta.get("memory_fraction")
+            != s7_encoder.MEMORY_FRACTION
         ):
             raise ValueError(f"{sid}: streamed score/S4 provenance mismatch")
         current_score_meta[sid] = score_meta
@@ -712,7 +713,7 @@ def _check_locked(
         )),
         "total_wall_seconds": float(time.perf_counter() - started),
         "device": torch.cuda.get_device_name(0),
-        "memory_fraction": 0.08,
+        "memory_fraction": s7_encoder.MEMORY_FRACTION,
         "runtime_gate": runtime_gate,
         "host": "kuo",
         "slot": slot,

@@ -5,6 +5,7 @@ from __future__ import annotations
 import unittest
 import tempfile
 import importlib.util
+import os
 import sys
 import json
 import copy
@@ -479,6 +480,77 @@ class S7SyntheticTests(unittest.TestCase):
             s7_encoder.release_shared_gpu_slot(lock, run_id="test-run")
             self.assertFalse(lock.exists())
 
+    def test_expert_continuation_shard_lock_excludes_concurrent_worker(self):
+        with tempfile.TemporaryDirectory() as work:
+            score_dir = Path(work) / "scores"
+            first = stream_encoder._acquire_shard_lock(
+                score_dir, shard_key="shard-3", run_id="first"
+            )
+            try:
+                with self.assertRaisesRegex(
+                    RuntimeError, "work shard shard-3 is already locked"
+                ):
+                    stream_encoder._acquire_shard_lock(
+                        score_dir, shard_key="shard-3", run_id="second"
+                    )
+            finally:
+                stream_encoder._release_shard_lock(first)
+
+            next_worker = stream_encoder._acquire_shard_lock(
+                score_dir, shard_key="shard-3", run_id="after-release"
+            )
+            stream_encoder._release_shard_lock(next_worker)
+
+    def test_expert_continuation_memory_and_thread_gates(self):
+        with mock.patch.object(
+            stream_encoder.common, "free_available_gib", return_value=19
+        ):
+            with self.assertRaisesRegex(
+                RuntimeError, "free -g available=19 GiB"
+            ):
+                stream_encoder._require_expert_memory("synthetic-long")
+        with mock.patch.object(
+            stream_encoder.common, "free_available_gib", return_value=20
+        ):
+            self.assertEqual(
+                stream_encoder._require_expert_memory("synthetic-long"), 20
+            )
+
+        threadpool_limits = mock.Mock(return_value=object())
+        fake_threadpoolctl = SimpleNamespace(
+            threadpool_limits=threadpool_limits
+        )
+        env = {name: "32" for name in stream_encoder.CPU_THREAD_ENV_VARS}
+        numba_get_threads = mock.Mock(side_effect=(16, 8))
+        numba_set_threads = mock.Mock()
+        fake_numba = SimpleNamespace(
+            get_num_threads=numba_get_threads,
+            set_num_threads=numba_set_threads,
+        )
+        with (
+            mock.patch.dict("os.environ", env, clear=False),
+            mock.patch.dict(
+                sys.modules,
+                {
+                    "threadpoolctl": fake_threadpoolctl,
+                    "numba": fake_numba,
+                },
+            ),
+        ):
+            limits = stream_encoder._apply_cpu_thread_limits()
+            self.assertEqual(limits["limit"], 8)
+            self.assertEqual(limits["numba_threads"], 8)
+            self.assertEqual(os.environ["NUMBA_NUM_THREADS"], "8")
+            self.assertTrue(
+                all(
+                    int(os.environ[name]) <= 8
+                    for name in stream_encoder.CPU_THREAD_ENV_VARS
+                )
+            )
+        threadpool_limits.assert_called_once_with(limits=8)
+        numba_get_threads.assert_has_calls([mock.call(), mock.call()])
+        numba_set_threads.assert_called_once_with(8)
+
     def test_shared_slot_foreign_owner_formats_are_read_only_and_identified(self):
         foreign_owners = (
             (
@@ -739,6 +811,8 @@ class S7SyntheticTests(unittest.TestCase):
                     )
 
     def test_deterministic_pilot_includes_long_and_fp16_diagnostic_ids(self):
+        self.assertEqual(s7_encoder.MEMORY_FRACTION, 0.25)
+        self.assertEqual(s7_encoder.S4_ARTIFACT_MEMORY_FRACTION, 0.08)
         records = [
             {"id": f"TSB-{i:03}", "dataset": "TSB-AD-U"}
             for i in range(10)
@@ -1525,6 +1599,191 @@ class S7SyntheticTests(unittest.TestCase):
         self.assertEqual([len(call) for call in calls], [30, 10])
         self.assertTrue(all(len(call) % 6 == 0 for call in calls[:-1]))
 
+    def test_visual_query_checkpoints_resume_twice_bitwise_at_90k(self):
+        n_views = 1 + (90_000 - 240) // 60
+        self.assertEqual(n_views, 1497)
+        rng = np.random.default_rng(20261210)
+        features = rng.normal(size=(n_views, 4, 4)).astype(np.float32)
+        starts = np.arange(n_views, dtype=np.int64) * 60
+        refs = np.arange(0, n_views, 64, dtype=np.int64)
+        raw_scores = rng.normal(size=n_views).astype(np.float32)
+        specs = stream_scores.preregistered_reference_variants()
+        chunk_views = 32
+        boundaries = np.arange(
+            chunk_views * 3,
+            n_views - chunk_views,
+            chunk_views,
+        )
+        stop_points = sorted(
+            int(value)
+            for value in rng.choice(boundaries, size=2, replace=False)
+        )
+        input_sha = stream_scores._canonical_sha256({
+            "synthetic_tokens": stream_scores.sha256_array(features),
+            "starts": stream_scores.sha256_array(starts),
+            "raw_scores": stream_scores.sha256_array(raw_scores),
+            "series_length": 90_000,
+        })
+        program_sha = "a" * 64
+
+        def run(root, stop_at=None):
+            store = stream_scores.VisualScoreChunkStore(
+                root,
+                input_sha256=input_sha,
+                program_sha256=program_sha,
+                chunk_views=chunk_views,
+            )
+            last_committed = {"stop": None}
+
+            def pause_requested():
+                if stop_at is not None and last_committed["stop"] == stop_at:
+                    return "synthetic interruption"
+                return None
+
+            def on_chunk(event):
+                if event["stage"] == "checkpoint_committed":
+                    last_committed["stop"] = int(event["query_stop"])
+
+            stream_scores.score_variant_grid_chunks(
+                features,
+                starts,
+                refs,
+                variant_specs=specs,
+                raw_x30_window_scores=raw_scores,
+                store=store,
+                scale="pcw_k1",
+                query_batch=4,
+                ref_batch=8,
+                device="cpu",
+                query_chunk_views=chunk_views,
+                pause_requested=pause_requested,
+                chunk_callback=on_chunk,
+            )
+            return store
+
+        with tempfile.TemporaryDirectory() as work:
+            resume_root = Path(work) / "resume"
+            uninterrupted_root = Path(work) / "uninterrupted"
+            for stop_at in stop_points:
+                with self.assertRaises(stream_scores.ScoreCheckpointPause):
+                    run(resume_root, stop_at=stop_at)
+            resumed = run(resume_root)
+            uninterrupted = run(uninterrupted_root)
+            representative = "R1b-x30"
+            resumed_grid = stream_scores.load_checkpointed_grid(
+                resumed,
+                scale="pcw_k1",
+                arm=representative,
+                n_views=n_views,
+                query_chunk_views=chunk_views,
+                n_patches=4,
+            )
+            complete_grid = stream_scores.load_checkpointed_grid(
+                uninterrupted,
+                scale="pcw_k1",
+                arm=representative,
+                n_views=n_views,
+                query_chunk_views=chunk_views,
+                n_patches=4,
+            )
+            np.testing.assert_array_equal(resumed_grid, complete_grid)
+            if importlib.util.find_spec("torch") is not None:
+                harness = (
+                    Path(__file__).resolve().parents[3]
+                    / "stage4"
+                    / "harness"
+                )
+                resumed_points = s7.patch_grids_to_official_points(
+                    resumed_grid,
+                    starts,
+                    90_000,
+                    harness,
+                    device="cpu",
+                )
+                complete_points = s7.patch_grids_to_official_points(
+                    complete_grid,
+                    starts,
+                    90_000,
+                    harness,
+                    device="cpu",
+                )
+            else:
+                # The local lightweight environment omits PyTorch; this still
+                # compares the final deterministic per-query reduction.
+                resumed_points = resumed_grid.mean(axis=1, dtype=np.float32)
+                complete_points = complete_grid.mean(axis=1, dtype=np.float32)
+            np.testing.assert_array_equal(resumed_points, complete_points)
+            self.assertEqual(
+                resumed_points.tobytes(),
+                complete_points.tobytes(),
+            )
+
+    def test_corrupt_visual_query_chunk_is_rejected_and_recomputed(self):
+        n_views = 64
+        rng = np.random.default_rng(711)
+        features = rng.normal(size=(n_views, 4, 3)).astype(np.float32)
+        starts = np.arange(n_views, dtype=np.int64) * 60
+        refs = np.arange(n_views, dtype=np.int64)
+        raw_scores = rng.normal(size=n_views).astype(np.float32)
+        specs = {"B0": {"scheme": "B0"}}
+        input_sha = "b" * 64
+        program_sha = "c" * 64
+        calls = []
+        original = s7.score_patch_grid_variant_specs
+
+        def record_calls(*args, **kwargs):
+            calls.append((kwargs["query_start"], kwargs["query_stop"]))
+            return original(*args, **kwargs)
+
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work) / "chunks"
+
+            def run():
+                store = stream_scores.VisualScoreChunkStore(
+                    root,
+                    input_sha256=input_sha,
+                    program_sha256=program_sha,
+                    chunk_views=32,
+                )
+                stream_scores.score_variant_grid_chunks(
+                    features,
+                    starts,
+                    refs,
+                    variant_specs=specs,
+                    raw_x30_window_scores=raw_scores,
+                    store=store,
+                    scale="pcw_k1",
+                    query_batch=4,
+                    ref_batch=8,
+                    device="cpu",
+                    query_chunk_views=32,
+                )
+                return store
+
+            with mock.patch.object(
+                s7, "score_patch_grid_variant_specs", side_effect=record_calls
+            ):
+                first = run()
+                saved, _metadata = first._paths("pcw_k1", "B0", 0, 32)
+                with saved.open("r+b") as stream:
+                    stream.seek(-1, os.SEEK_END)
+                    byte = stream.read(1)
+                    stream.seek(-1, os.SEEK_END)
+                    stream.write(bytes([byte[0] ^ 0xFF]))
+                calls.clear()
+                repaired = run()
+            self.assertEqual(calls, [(0, 32)])
+            self.assertTrue(any(
+                row["arm"] == "B0" and row["query_start"] == 0
+                for row in repaired.rejections
+            ))
+            rebuilt, metadata = repaired.read("pcw_k1", "B0", 0, 32)
+            self.assertIsNotNone(rebuilt)
+            self.assertEqual(metadata["input_sha256"], input_sha)
+            self.assertEqual(metadata["program_sha256"], program_sha)
+            self.assertEqual(metadata["query_start"], 0)
+            self.assertEqual(metadata["query_stop"], 32)
+
     def test_streamed_point_score_store_real_token_shape_and_no_tokens_or_metrics(self):
         rng = np.random.default_rng(20271210)
         n_views = 24
@@ -1532,10 +1791,10 @@ class S7SyntheticTests(unittest.TestCase):
         tokens = rng.normal(size=(n_views, 225, 896)).astype(np.float32)
         starts = np.arange(n_views, dtype=np.int64) * 60
 
-        def fake_grid_variants(_features, _starts, _refs, *, variant_specs, **_kw):
+        def fake_grid_variants(features, _starts, _refs, *, variant_specs, **_kw):
             return {
                 name: np.full(
-                    (n_views, 225), index / 20.0, dtype=np.float32
+                    (n_views, features.shape[1]), index / 20.0, dtype=np.float32
                 )
                 for index, name in enumerate(variant_specs)
             }
@@ -1585,19 +1844,30 @@ class S7SyntheticTests(unittest.TestCase):
                 expected_image_sha256="a" * 64,
                 expected_token_sha256=stream_scores.token_sha256(tokens),
             )
-            self.assertEqual(metadata["n_point_score_arms"], 48)
-            self.assertEqual(len(metadata["grid_sha256_by_variant_and_scale"]), 48)
-            self.assertEqual(b0.dtype, np.float32)
-            self.assertEqual(b0.shape, (series_length,))
-            self.assertEqual(loaded_meta["official_metrics_computed"], False)
-            self.assertNotIn("metrics", loaded_meta)
             score_directory = stream_scores.score_store_dir(
                 root / "scores", "real-shape-stream-test"
             )
+            self.assertEqual(metadata["n_point_score_arms"], 48)
+            self.assertEqual(len(metadata["grid_sha256_by_variant_and_scale"]), 48)
+            self.assertEqual(
+                len(metadata["per_visual_arm_gpu_seconds"]), 48
+            )
+            self.assertIn("pcw_k1_seconds", metadata["timing_seconds"])
+            self.assertEqual(
+                metadata["visual_checkpointing"]["n_chunk_records"],
+                1 + 48,
+            )
+            self.assertEqual(b0.dtype, np.float32)
+            self.assertEqual(b0.shape, (series_length,))
+            self.assertEqual(loaded_meta["official_metrics_computed"], False)
+            self.assertTrue(
+                (score_directory / "visual_checkpoint_manifest.json").is_file()
+            )
+            self.assertNotIn("metrics", loaded_meta)
             files = list(score_directory.iterdir())
             self.assertEqual(sum(path.suffix == ".npy" for path in files), 48)
             self.assertEqual(sum(path.name == "meta.json" for path in files), 1)
-            matched_visual, visual_meta = stream_encoder._visual_score_store_matches(
+            matched_visual, visual_meta = stream_encoder._visual_layer_complete(
                 root / "scores",
                 "real-shape-stream-test",
                 image_sha256="a" * 64,
@@ -1607,6 +1877,13 @@ class S7SyntheticTests(unittest.TestCase):
             self.assertEqual(
                 visual_meta["expert_scores_present"], False
             )
+            mismatch, _mismatch_meta = stream_encoder._visual_layer_complete(
+                root / "scores",
+                "real-shape-stream-test",
+                image_sha256="a" * 64,
+                provenance={"fixture": "different-input"},
+            )
+            self.assertFalse(mismatch)
             expert_points = np.linspace(
                 1, 0, series_length, dtype=np.float32
             )
@@ -1637,10 +1914,45 @@ class S7SyntheticTests(unittest.TestCase):
                 )
             h1.assert_called_once()
             h2.assert_called_once()
-            stream_scores.load_score_store(
-                root / "scores",
-                "real-shape-stream-test",
+            completed_meta, _completed_b0 = stream_scores.load_score_store(
+                root / "scores", "real-shape-stream-test",
                 require_expert_scores=True,
+            )
+            before_retry = {
+                path.name: path.read_bytes()
+                for path in sorted(score_directory.iterdir())
+                if path.suffix == ".npy" or path.name == "meta.json"
+            }
+            with mock.patch.object(
+                stream_encoder,
+                "encode_stream_one",
+                side_effect=AssertionError(
+                    "GPU resume must skip an H-complete visual store"
+                ),
+            ) as encode_stream_one:
+                already_done, retry_meta, retry_result = (
+                    stream_encoder._encode_visual_if_incomplete(
+                        root / "scores",
+                        "real-shape-stream-test",
+                        image_sha256="a" * 64,
+                        provenance={"fixture": "real-token-shape"},
+                        encode_callback=lambda: stream_encoder.encode_stream_one(
+                            None, None
+                        ),
+                    )
+                )
+                encode_stream_one.assert_not_called()
+            self.assertTrue(already_done)
+            self.assertTrue(retry_meta["expert_scores_present"])
+            self.assertIsNone(retry_result)
+            after_retry = {
+                path.name: path.read_bytes()
+                for path in sorted(score_directory.iterdir())
+                if path.suffix == ".npy" or path.name == "meta.json"
+            }
+            self.assertEqual(before_retry, after_retry)
+            self.assertEqual(
+                completed_meta["expert_scores_present"], True
             )
             with mock.patch.object(
                 stream_encoder.common,
@@ -1667,6 +1979,100 @@ class S7SyntheticTests(unittest.TestCase):
                 stream_scores.point_score_storage_upper_bound(series_length),
                 338 * series_length * 4,
             )
+
+    def test_visual_layer_complete_ignores_h_and_rejects_invalid_visual_store(self):
+        series_id = "visual-layer-gate-synthetic"
+        image_sha = "b" * 64
+        provenance = {"fixture": "visual-layer-gate"}
+        series_length = 8
+        visual_names = set(stream_scores.preregistered_reference_variants())
+        visual_names.update(
+            f"{name}__T7_k{k}"
+            for name in stream_scores.preregistered_reference_variants()
+            for k in stream_scores.T7_POOL_SENSITIVITY
+        )
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            directory = stream_scores.score_store_dir(root, series_id)
+            directory.mkdir(parents=True)
+            point_scores = {}
+            for index, arm in enumerate(sorted(visual_names)):
+                values = np.full(series_length, index, dtype=np.float32)
+                point_scores[arm] = stream_scores._write_point_score(
+                    directory / f"{arm}.npy",
+                    values,
+                    n_points=series_length,
+                )
+            metadata = {
+                "schema": "s7-streamed-point-scores-v1",
+                "status": "complete",
+                "id": series_id,
+                "series_length": series_length,
+                "point_score_dtype": "float32",
+                "official_metrics_computed": False,
+                "image_sha256": image_sha,
+                "provenance": provenance,
+                "point_scores": point_scores,
+                "per_visual_arm_gpu_seconds": {
+                    name: 0.0 for name in visual_names
+                },
+                "timing_seconds": {},
+                "visual_checkpointing": {
+                    "schema": "s7-visual-query-chunk-v1",
+                    "manifest_file": "visual_checkpoint_manifest.json",
+                    "manifest_sha256": None,
+                },
+                # Visual completeness must not depend on H metadata/artifacts.
+                "expert_scores_present": True,
+                "available_experts": ["malformed-on-purpose"],
+            }
+            checkpoint_manifest = directory / "visual_checkpoint_manifest.json"
+            checkpoint_manifest.write_text("{}\n")
+            metadata["visual_checkpointing"]["manifest_sha256"] = (
+                __import__("hashlib").sha256(
+                    checkpoint_manifest.read_bytes()
+                ).hexdigest()
+            )
+            meta_path = directory / "meta.json"
+
+            def check(*, metadata_override=None, image=image_sha, source=provenance):
+                meta_path.write_text(json.dumps(
+                    metadata if metadata_override is None else metadata_override
+                ))
+                return stream_encoder._visual_layer_complete(
+                    root,
+                    series_id,
+                    image_sha256=image,
+                    provenance=source,
+                )
+
+            complete, _meta = check()
+            self.assertTrue(complete)
+            self.assertFalse(check(image="c" * 64)[0])
+            self.assertFalse(check(source={"fixture": "stale"})[0])
+
+            missing_arm = copy.deepcopy(metadata)
+            missing_arm["point_scores"].pop("B0")
+            self.assertFalse(check(metadata_override=missing_arm)[0])
+
+            b0_path = directory / point_scores["B0"]["file"]
+            original_b0 = b0_path.read_bytes()
+            try:
+                corrupt_variants = (
+                    np.full(series_length, -1, dtype=np.float32),
+                    np.zeros(series_length, dtype=np.float64),
+                    np.zeros(series_length + 1, dtype=np.float32),
+                )
+                for corrupt in corrupt_variants:
+                    with b0_path.open("wb") as stream:
+                        np.save(stream, corrupt, allow_pickle=False)
+                    self.assertFalse(check()[0])
+            finally:
+                b0_path.write_bytes(original_b0)
+
+            with_metrics = copy.deepcopy(metadata)
+            with_metrics["metrics"] = {"forbidden": 1}
+            self.assertFalse(check(metadata_override=with_metrics)[0])
 
     def test_official_metric_guard_allows_only_b0_parity(self):
         s7.assert_official_metric_allowed("b0_parity", "B0")

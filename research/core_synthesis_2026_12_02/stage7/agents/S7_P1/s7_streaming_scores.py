@@ -6,8 +6,10 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import tempfile
-from typing import Mapping
+import time
+from typing import Callable, Mapping
 
 import numpy as np
 
@@ -58,6 +60,393 @@ def score_store_key(series_id: str) -> str:
     return hashlib.sha256(str(series_id).encode("utf-8")).hexdigest()[:24]
 
 
+def _canonical_sha256(value: object) -> str:
+    payload = json.dumps(
+        value, sort_keys=True, separators=(",", ":"), default=str
+    ).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def _file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _fsync_directory(path: Path) -> None:
+    flags = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0)
+    descriptor = os.open(Path(path), flags)
+    try:
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+
+
+class ScoreCheckpointPause(RuntimeError):
+    """A requested stop reached a committed visual query-chunk boundary."""
+
+
+class VisualScoreChunkStore:
+    """Atomic, provenance-checked patch-grid chunks for resumable scoring."""
+
+    SCHEMA = "s7-visual-query-chunk-v1"
+
+    def __init__(
+        self,
+        root: Path,
+        *,
+        input_sha256: str,
+        program_sha256: str,
+        chunk_views: int,
+    ):
+        self.root = Path(root)
+        self.input_sha256 = str(input_sha256)
+        self.program_sha256 = str(program_sha256)
+        self.chunk_views = int(chunk_views)
+        if self.chunk_views < 1:
+            raise ValueError("checkpoint chunk_views must be positive")
+        self.rows: dict[tuple[str, str, int, int], dict] = {}
+        self.rejections: list[dict] = []
+
+    def _paths(
+        self, scale: str, arm: str, query_start: int, query_stop: int
+    ) -> tuple[Path, Path]:
+        directory = self.root / str(scale) / str(arm)
+        stem = f"q{int(query_start):08d}-{int(query_stop):08d}"
+        return directory / f"{stem}.npy", directory / f"{stem}.json"
+
+    def read(
+        self, scale: str, arm: str, query_start: int, query_stop: int
+    ) -> tuple[np.ndarray | None, dict | None]:
+        key = (str(scale), str(arm), int(query_start), int(query_stop))
+        data_path, metadata_path = self._paths(*key)
+        if not data_path.exists() and not metadata_path.exists():
+            return None, None
+        try:
+            metadata = json.loads(metadata_path.read_text())
+            expected = {
+                "schema": self.SCHEMA,
+                "scale": key[0],
+                "arm": key[1],
+                "input_sha256": self.input_sha256,
+                "program_sha256": self.program_sha256,
+                "query_start": key[2],
+                "query_stop": key[3],
+            }
+            if any(metadata.get(name) != value for name, value in expected.items()):
+                raise ValueError("checkpoint provenance or query range mismatch")
+            values = np.load(data_path, allow_pickle=False)
+            valid = (
+                values.dtype == np.float32
+                and metadata.get("dtype") == "float32"
+                and values.ndim == 2
+                and values.shape[0] == key[3] - key[2]
+                and values.shape[1] > 0
+                and metadata.get("shape") == list(map(int, values.shape))
+                and np.isfinite(values).all()
+                and _file_sha256(data_path) == metadata.get("file_sha256")
+                and sha256_array(values) == metadata.get("array_sha256")
+            )
+            if not valid:
+                raise ValueError("checkpoint chunk content hash/shape mismatch")
+        except (
+            OSError, ValueError, TypeError, EOFError, OverflowError,
+            json.JSONDecodeError,
+        ) as exc:
+            self.rejections.append({
+                "scale": key[0],
+                "arm": key[1],
+                "query_start": key[2],
+                "query_stop": key[3],
+                "reason": str(exc),
+            })
+            return None, None
+        self.rows[key] = metadata
+        return np.asarray(values, dtype=np.float32), metadata
+
+    def write(
+        self,
+        scale: str,
+        arm: str,
+        query_start: int,
+        query_stop: int,
+        values: np.ndarray,
+        *,
+        timing: Mapping[str, object] | None = None,
+    ) -> dict:
+        key = (str(scale), str(arm), int(query_start), int(query_stop))
+        array = np.ascontiguousarray(values, dtype=np.float32)
+        if (
+            array.ndim != 2
+            or array.shape[0] != key[3] - key[2]
+            or not array.shape[1]
+            or not np.isfinite(array).all()
+        ):
+            raise ValueError(f"{key}: invalid query checkpoint array")
+        data_path, metadata_path = self._paths(*key)
+        data_path.parent.mkdir(parents=True, exist_ok=True)
+        staged_data = data_path.with_name(
+            f".{data_path.stem}.{os.getpid()}.tmp.npy"
+        )
+        staged_metadata = metadata_path.with_name(
+            f".{metadata_path.name}.{os.getpid()}.tmp"
+        )
+        try:
+            with staged_data.open("wb") as stream:
+                np.save(stream, array, allow_pickle=False)
+                stream.flush()
+                os.fsync(stream.fileno())
+            metadata = {
+                "schema": self.SCHEMA,
+                "scale": key[0],
+                "arm": key[1],
+                "query_start": key[2],
+                "query_stop": key[3],
+                "input_sha256": self.input_sha256,
+                "program_sha256": self.program_sha256,
+                "dtype": "float32",
+                "shape": list(map(int, array.shape)),
+                "array_sha256": sha256_array(array),
+                "file_sha256": _file_sha256(staged_data),
+                "timing": dict(timing or {}),
+            }
+            os.replace(staged_data, data_path)
+            staged_metadata.write_text(
+                json.dumps(metadata, sort_keys=True, indent=2) + "\n"
+            )
+            with staged_metadata.open("rb") as stream:
+                os.fsync(stream.fileno())
+            os.replace(staged_metadata, metadata_path)
+            _fsync_directory(data_path.parent)
+        finally:
+            staged_data.unlink(missing_ok=True)
+            staged_metadata.unlink(missing_ok=True)
+        self.rows[key] = metadata
+        return metadata
+
+    def manifest_rows(self) -> list[dict]:
+        return [
+            dict(self.rows[key])
+            for key in sorted(self.rows)
+        ]
+
+
+def checkpoint_storage_upper_bound(n_views: int) -> int:
+    """Disk reserve for raw B0 and all 48 visual-arm patch-grid checkpoints."""
+    grid_count = 1 + len(preregistered_reference_variants()) * (
+        1 + len(T7_POOL_SENSITIVITY)
+    )
+    raw_bytes = (
+        max(0, int(n_views))
+        * 225
+        * np.dtype(np.float32).itemsize
+        * grid_count
+    )
+    return int(raw_bytes * 1.15) + (16 << 20)
+
+
+def _normalized_reference_bank(features: np.ndarray, refs: np.ndarray, device: str):
+    if device == "cuda":
+        import torch
+
+        bank = torch.as_tensor(
+            np.ascontiguousarray(features[refs]), dtype=torch.float32, device="cuda"
+        )
+        return bank / bank.norm(dim=-1, keepdim=True).clamp_min(1e-12)
+    if device == "cpu":
+        return s7.normalize_features(features[refs])
+    raise ValueError("device must be 'cpu' or 'cuda'")
+
+
+def score_variant_grid_chunks(
+    features: np.ndarray,
+    starts: np.ndarray,
+    ref_ids: np.ndarray,
+    *,
+    variant_specs: Mapping[str, Mapping[str, object]],
+    raw_x30_window_scores: np.ndarray,
+    store: VisualScoreChunkStore,
+    scale: str,
+    query_batch: int,
+    ref_batch: int,
+    device: str,
+    query_chunk_views: int,
+    pause_requested: Callable[[], str | bool | None] | None = None,
+    chunk_callback: Callable[[dict], None] | None = None,
+) -> None:
+    """Compute and atomically persist missing/corrupt named-arm query chunks."""
+    values = np.asarray(features, dtype=np.float32)
+    starts = np.asarray(starts, dtype=np.int64)
+    refs = np.asarray(ref_ids, dtype=np.int64)
+    specs = {str(name): dict(spec) for name, spec in variant_specs.items()}
+    chunk_views = int(query_chunk_views)
+    if (
+        values.ndim != 3
+        or len(values) != len(starts)
+        or chunk_views < query_batch
+        or chunk_views > 32
+        or chunk_views % query_batch
+    ):
+        raise ValueError(
+            "query checkpoint chunks must be a query_batch multiple in [query_batch,32]"
+        )
+    ranges = [
+        (start, min(len(values), start + chunk_views))
+        for start in range(0, len(values), chunk_views)
+    ]
+    pending: list[tuple[int, int, list[str]]] = []
+    for query_start, query_stop in ranges:
+        missing = []
+        for arm in specs:
+            saved, _metadata = store.read(
+                scale, arm, query_start, query_stop
+            )
+            if saved is None or saved.shape[1] != values.shape[1]:
+                missing.append(arm)
+        if missing:
+            pending.append((query_start, query_stop, missing))
+    if not pending:
+        return
+
+    reason = pause_requested() if pause_requested is not None else None
+    if reason:
+        raise ScoreCheckpointPause(str(reason))
+    if device == "cuda":
+        import torch
+
+        torch.cuda.synchronize()
+    reference_bank_started = time.perf_counter()
+    reference_bank = _normalized_reference_bank(values, refs, device)
+    if device == "cuda":
+        torch.cuda.synchronize()
+    reference_bank_seconds = time.perf_counter() - reference_bank_started
+    if chunk_callback is not None:
+        chunk_callback({
+            "stage": "knn_reference_bank",
+            "scale": str(scale),
+            "seconds": float(reference_bank_seconds),
+            "device": str(device),
+        })
+    raw_scores = np.asarray(raw_x30_window_scores, dtype=np.float64).reshape(-1)
+    if len(raw_scores) != len(values):
+        raise ValueError("raw-x30 window scores must match the view count")
+    for pending_index, (query_start, query_stop, missing) in enumerate(pending):
+        reason = pause_requested() if pause_requested is not None else None
+        if reason:
+            raise ScoreCheckpointPause(str(reason))
+        timing_events = []
+        computed = s7.score_patch_grid_variant_specs(
+            values,
+            starts,
+            refs,
+            variant_specs=specs,
+            raw_x30_window_scores=raw_scores,
+            query_batch=int(query_batch),
+            ref_batch=int(ref_batch),
+            device=device,
+            query_start=query_start,
+            query_stop=query_stop,
+            normalized_reference_bank=reference_bank,
+            timing_callback=timing_events.append,
+        )
+        arm_timing = {name: {} for name in specs}
+        for event in timing_events:
+            per_variant = event.get("per_variant_gpu_seconds", {})
+            for name in specs:
+                arm_timing[name]["gpu_seconds"] = float(
+                    arm_timing[name].get("gpu_seconds", 0.0)
+                    + float(per_variant.get(name, 0.0))
+                )
+            event_row = {
+                "stage": "knn",
+                "scale": str(scale),
+                "query_start": query_start,
+                "query_stop": query_stop,
+                "wall_seconds": float(event.get("wall_seconds", 0.0)),
+                "shared_gpu_seconds": float(
+                    event.get("shared_gpu_seconds", 0.0)
+                ),
+                "device": str(device),
+                "gpu_timing_method": event.get("gpu_timing_method"),
+                "per_variant_gpu_seconds": {
+                    str(name): float(value)
+                    for name, value in per_variant.items()
+                },
+            }
+            if chunk_callback is not None:
+                chunk_callback(event_row)
+        # The shared distance pass recomputes all variants for this range, so
+        # persist timing and refreshed hashes for every arm in that chunk.
+        for arm in specs:
+            grid = np.asarray(computed[arm], dtype=np.float32)
+            if grid.shape != (query_stop - query_start, values.shape[1]):
+                raise ValueError(f"{arm}: scorer returned invalid query chunk shape")
+            store.write(
+                scale,
+                arm,
+                query_start,
+                query_stop,
+                grid,
+                timing={
+                    **arm_timing[arm],
+                    "knn_wall_seconds": float(sum(
+                        float(event.get("wall_seconds", 0.0))
+                        for event in timing_events
+                    )),
+                    "shared_gpu_seconds": float(sum(
+                        float(event.get("shared_gpu_seconds", 0.0))
+                        for event in timing_events
+                    )),
+                    "reference_bank_seconds": float(
+                        reference_bank_seconds
+                        if pending_index == 0 and arm == missing[0]
+                        else 0.0
+                    ),
+                },
+            )
+        del computed
+        if chunk_callback is not None:
+            chunk_callback({
+                "stage": "checkpoint_committed",
+                "scale": str(scale),
+                "query_start": query_start,
+                "query_stop": query_stop,
+                "n_arms_written": len(specs),
+                "n_rejected_chunks": len(store.rejections),
+            })
+        reason = pause_requested() if pause_requested is not None else None
+        if reason:
+            raise ScoreCheckpointPause(str(reason))
+
+
+def load_checkpointed_grid(
+    store: VisualScoreChunkStore,
+    *,
+    scale: str,
+    arm: str,
+    n_views: int,
+    query_chunk_views: int,
+    n_patches: int,
+) -> np.ndarray:
+    grid = np.empty((int(n_views), int(n_patches)), dtype=np.float32)
+    for query_start in range(0, int(n_views), int(query_chunk_views)):
+        query_stop = min(int(n_views), query_start + int(query_chunk_views))
+        chunk, _metadata = store.read(
+            scale, arm, query_start, query_stop
+        )
+        if chunk is None or chunk.shape != (
+            query_stop - query_start, int(n_patches)
+        ):
+            raise ValueError(
+                f"missing or invalid visual checkpoint {scale}/{arm}/"
+                f"{query_start}:{query_stop}"
+            )
+        grid[query_start:query_stop] = chunk
+    return grid
+
+
 def score_store_dir(score_dir: Path, series_id: str) -> Path:
     return Path(score_dir) / score_store_key(series_id)
 
@@ -67,8 +456,16 @@ def point_score_path(score_dir: Path, series_id: str, arm: str) -> Path:
 
 
 def sha256_array(values: np.ndarray) -> str:
-    array = np.ascontiguousarray(values)
-    return hashlib.sha256(array.view(np.uint8)).hexdigest()
+    source = np.asarray(values)
+    digest = hashlib.sha256()
+    if source.ndim == 0:
+        digest.update(np.ascontiguousarray(source).view(np.uint8))
+    else:
+        for start in range(0, len(source), 64):
+            digest.update(
+                np.ascontiguousarray(source[start:start + 64]).view(np.uint8)
+            )
+    return digest.hexdigest()
 
 
 def source_tree_sha256(root: Path) -> str:
@@ -200,8 +597,11 @@ def score_preregistered_points(
     ref_batch: int,
     device: str = "cuda",
     provenance: Mapping[str, object] | None = None,
+    query_chunk_views: int = 32,
+    pause_requested: Callable[[], str | bool | None] | None = None,
+    timing_callback: Callable[[dict], None] | None = None,
 ) -> dict:
-    """Score all visual arms in memory; persist only point vectors and hashes."""
+    """Score visual arms with atomic query-chunk checkpoints and exact stitching."""
     values = np.asarray(tokens)
     starts = np.asarray(starts, dtype=np.int64)
     if (
@@ -225,40 +625,136 @@ def score_preregistered_points(
     variants = preregistered_reference_variants()
     output_dir = score_store_dir(score_dir, series_id)
     output_dir.mkdir(parents=True, exist_ok=True)
+    checkpoint_root = output_dir / "visual_checkpoints"
     scores: dict[str, dict] = {}
     grid_hashes: dict[str, str] = {}
     visual_points: dict[str, np.ndarray] = {}
+    stores: dict[str, VisualScoreChunkStore] = {}
+    source_program_sha = source_tree_sha256(Path(__file__).resolve().parent)
+    common_input = {
+        "series_id": str(series_id),
+        "token_sha256": token_digest,
+        "image_sha256": str(image_sha256),
+        "starts_sha256": sha256_array(starts),
+        "reference_ids_sha256": sha256_array(refs),
+        "series_length": int(series_length),
+        "query_batch": int(query_batch),
+        "reference_batch": int(ref_batch),
+        "device": str(device),
+        "query_chunk_views": int(query_chunk_views),
+        "variant_specifications": variants,
+        "t7_pool_sensitivity": list(T7_POOL_SENSITIVITY),
+        "provenance": dict(provenance or {}),
+    }
+    phase_timings: dict[str, float] = {}
+    reference_bank_timings: dict[str, float] = {}
+    interpolation_timings: dict[str, float] = {}
+    checkpoint_sources: dict[str, str] = {}
+    scoring_started = time.perf_counter()
 
-    # R2's reference cleaning uses the raw-token x30 window scores. This is a
-    # helper grid only; it is hashed and discarded just like every arm grid.
-    raw_grid = s7.score_patch_grid(
-        s7.normalize_features(values),
+    def emit_timing(event: dict) -> None:
+        if event.get("stage") == "knn_reference_bank":
+            scale = str(event.get("scale", "unknown"))
+            reference_bank_timings[scale] = float(
+                reference_bank_timings.get(scale, 0.0)
+                + float(event.get("seconds", 0.0))
+            )
+        if timing_callback is not None:
+            timing_callback(dict(event))
+
+    def check_pause(boundary: str) -> None:
+        reason = pause_requested() if pause_requested is not None else None
+        if reason:
+            raise ScoreCheckpointPause(f"{series_id}: {boundary}: {reason}")
+
+    def make_store(
+        scale: str, features: np.ndarray, *, raw_digest: str | None = None
+    ) -> VisualScoreChunkStore:
+        input_sha = _canonical_sha256({
+            **common_input,
+            "scale": str(scale),
+            "feature_sha256": sha256_array(features),
+            "raw_x30_grid_sha256": raw_digest,
+        })
+        store = VisualScoreChunkStore(
+            checkpoint_root,
+            input_sha256=input_sha,
+            program_sha256=source_program_sha,
+            chunk_views=int(query_chunk_views),
+        )
+        stores[str(scale)] = store
+        checkpoint_sources[str(scale)] = input_sha
+        return store
+
+    # R2's reference cleaning uses raw-token x30 window scores. Checkpoint the
+    # helper grid too, so a stop never loses completed queries.
+    raw_features = s7.normalize_features(values)
+    raw_store = make_store("__raw_x30__", raw_features)
+    score_variant_grid_chunks(
+        raw_features,
         starts,
         refs,
-        scheme="B0",
-        query_batch=query_batch,
-        ref_batch=ref_batch,
+        variant_specs={"__raw_x30__": {"scheme": "B0"}},
+        raw_x30_window_scores=np.zeros(len(starts), dtype=np.float32),
+        store=raw_store,
+        scale="__raw_x30__",
+        query_batch=int(query_batch),
+        ref_batch=int(ref_batch),
         device=device,
+        query_chunk_views=int(query_chunk_views),
+        pause_requested=pause_requested,
+        chunk_callback=emit_timing,
     )
-    raw_window_scores = raw_grid.mean(axis=1, dtype=np.float32)
-    raw_grid_digest = sha256_array(raw_grid)
-    del raw_grid
+    raw_window_scores = np.empty(len(starts), dtype=np.float32)
+    raw_digest = hashlib.sha256()
+    for query_start in range(0, len(starts), int(query_chunk_views)):
+        query_stop = min(len(starts), query_start + int(query_chunk_views))
+        raw_chunk, _entry = raw_store.read(
+            "__raw_x30__", "__raw_x30__", query_start, query_stop
+        )
+        if raw_chunk is None:
+            raise ValueError(
+                f"{series_id}: raw x30 checkpoint disappeared after scoring"
+            )
+        raw_window_scores[query_start:query_stop] = raw_chunk.mean(
+            axis=1, dtype=np.float32
+        )
+        raw_digest.update(np.ascontiguousarray(raw_chunk).view(np.uint8))
+    raw_grid_digest = raw_digest.hexdigest()
+    del raw_features
 
     def score_scale(features: np.ndarray, label: str) -> dict[str, np.ndarray]:
-        grids = s7.score_patch_grid_variant_specs(
+        check_pause(f"before scoring {label}")
+        store = make_store(label, features, raw_digest=raw_grid_digest)
+        score_variant_grid_chunks(
             features,
             starts,
             refs,
             variant_specs=variants,
             raw_x30_window_scores=raw_window_scores,
-            query_batch=query_batch,
-            ref_batch=ref_batch,
+            store=store,
+            scale=label,
+            query_batch=int(query_batch),
+            ref_batch=int(ref_batch),
             device=device,
+            query_chunk_views=int(query_chunk_views),
+            pause_requested=pause_requested,
+            chunk_callback=emit_timing,
         )
         points = {}
-        for variant_name, grid in grids.items():
+        for variant_name in variants:
+            check_pause(f"before stitching {label}/{variant_name}")
+            grid = load_checkpointed_grid(
+                store,
+                scale=label,
+                arm=variant_name,
+                n_views=len(starts),
+                query_chunk_views=int(query_chunk_views),
+                n_patches=int(features.shape[1]),
+            )
             grid_digest = sha256_array(grid)
             grid_hashes[f"{variant_name}@{label}"] = grid_digest
+            interpolation_started = time.perf_counter()
             point = s7.patch_grids_to_official_points(
                 grid,
                 starts,
@@ -266,6 +762,15 @@ def score_preregistered_points(
                 Path(harness_dir),
                 device=device,
             )
+            elapsed = time.perf_counter() - interpolation_started
+            interpolation_key = f"{variant_name}@{label}"
+            interpolation_timings[interpolation_key] = float(elapsed)
+            emit_timing({
+                "stage": "interpolation",
+                "scale": label,
+                "arm": variant_name,
+                "seconds": float(elapsed),
+            })
             point = np.ascontiguousarray(point, dtype=np.float32)
             if point.shape != (int(series_length),) or not np.isfinite(point).all():
                 raise ValueError(
@@ -273,17 +778,25 @@ def score_preregistered_points(
                 )
             points[variant_name] = point
             del grid
-        del grids
+            check_pause(f"after stitching {label}/{variant_name}")
         return points
 
     # Base scale: save each preregistered R setting once, then reuse those
     # point vectors for the harmonic T7 combinations.
+    pcw_started = time.perf_counter()
     base_features = _fit_official_scale(
         values,
         pool_k=None,
         harness_dir=Path(harness_dir),
         scratch_dir=Path(scratch_dir),
     )
+    phase_timings["pcw_k1_seconds"] = time.perf_counter() - pcw_started
+    emit_timing({
+        "stage": "pcw",
+        "scale": "pcw_k1",
+        "seconds": phase_timings["pcw_k1_seconds"],
+    })
+    check_pause("after PCW k1")
     base_points = score_scale(base_features, "pcw_k1")
     for variant_name, point in base_points.items():
         visual_points[variant_name] = point
@@ -301,13 +814,26 @@ def score_preregistered_points(
         del base_features
 
     for pool_k in T7_POOL_SENSITIVITY:
+        check_pause(f"before PCW pool k{pool_k}")
+        pcw_started = time.perf_counter()
         pooled_features = _fit_official_scale(
             values,
             pool_k=pool_k,
             harness_dir=Path(harness_dir),
             scratch_dir=Path(scratch_dir),
         )
-        pooled_points = score_scale(pooled_features, f"pcw_pool_k{pool_k}")
+        scale_label = f"pcw_pool_k{pool_k}"
+        phase_timings[f"{scale_label}_seconds"] = (
+            time.perf_counter() - pcw_started
+        )
+        emit_timing({
+            "stage": "pcw",
+            "scale": scale_label,
+            "seconds": phase_timings[f"{scale_label}_seconds"],
+        })
+        check_pause(f"after PCW pool k{pool_k}")
+        pooled_points = score_scale(pooled_features, scale_label)
+        fusion_started = time.perf_counter()
         for variant_name, pooled_point in pooled_points.items():
             arm = f"{variant_name}__T7_k{pool_k}"
             fused = s7.harmonic_mean_scores(base_points[variant_name], pooled_point)
@@ -317,6 +843,13 @@ def score_preregistered_points(
                 fused,
                 n_points=int(series_length),
             )
+        fusion_seconds = time.perf_counter() - fusion_started
+        phase_timings[f"harmonic_fusion_pool_k{pool_k}_seconds"] = fusion_seconds
+        emit_timing({
+            "stage": "harmonic_fusion",
+            "scale": scale_label,
+            "seconds": float(fusion_seconds),
+        })
         if isinstance(pooled_features, np.memmap):
             pooled_features.flush()
             pooled_path = Path(pooled_features.filename)
@@ -325,6 +858,83 @@ def score_preregistered_points(
         else:
             del pooled_features
         del pooled_points
+
+    checkpoint_rows = [
+        row
+        for scale in sorted(stores)
+        for row in stores[scale].manifest_rows()
+    ]
+    checkpoint_manifest = {
+        "schema": "s7-visual-query-checkpoint-manifest-v1",
+        "id": str(series_id),
+        "program_sha256": source_program_sha,
+        "input_sha256_by_scale": checkpoint_sources,
+        "chunks": checkpoint_rows,
+        "rejected_chunks_recomputed": [
+            reason
+            for scale in sorted(stores)
+            for reason in stores[scale].rejections
+        ],
+    }
+    checkpoint_manifest_path = output_dir / "visual_checkpoint_manifest.json"
+    staged_manifest = output_dir / f".visual_checkpoint_manifest.{os.getpid()}.tmp"
+    staged_manifest.write_text(
+        json.dumps(checkpoint_manifest, sort_keys=True, indent=2) + "\n"
+    )
+    with staged_manifest.open("rb") as stream:
+        os.fsync(stream.fileno())
+    os.replace(staged_manifest, checkpoint_manifest_path)
+    checkpoint_manifest_sha = _file_sha256(checkpoint_manifest_path)
+
+    per_arm_gpu_seconds: dict[str, float] = {}
+    knn_wall_seconds_by_scale: dict[str, float] = {}
+    reference_bank_timings = {}
+    seen_chunk_timing: set[tuple[str, int, int]] = set()
+    for scale, store in stores.items():
+        scale_rows = store.manifest_rows()
+        reference_bank_timings[scale] = sum(
+            float(row.get("timing", {}).get("reference_bank_seconds", 0.0))
+            for row in scale_rows
+        )
+        if scale == "__raw_x30__":
+            raw_gpu = sum(
+                float(row.get("timing", {}).get("gpu_seconds", 0.0))
+                for row in scale_rows
+            )
+            phase_timings["raw_x30_helper_gpu_seconds"] = raw_gpu
+            continue
+        for row in scale_rows:
+            arm = str(row["arm"])
+            output_arm = (
+                arm if scale == "pcw_k1"
+                else f"{arm}__T7_k{scale.rsplit('k', 1)[-1]}"
+            )
+            timing = row.get("timing", {})
+            per_arm_gpu_seconds[output_arm] = float(
+                per_arm_gpu_seconds.get(output_arm, 0.0)
+                + float(timing.get("gpu_seconds", 0.0))
+            )
+            chunk_key = (
+                str(scale),
+                int(row["query_start"]),
+                int(row["query_stop"]),
+            )
+            if chunk_key not in seen_chunk_timing:
+                seen_chunk_timing.add(chunk_key)
+                knn_wall_seconds_by_scale[scale] = float(
+                    knn_wall_seconds_by_scale.get(scale, 0.0)
+                    + float(timing.get("knn_wall_seconds", 0.0))
+                )
+    phase_timings["knn_wall_seconds_by_scale"] = knn_wall_seconds_by_scale
+    phase_timings["knn_reference_bank_seconds_by_scale"] = (
+        reference_bank_timings
+    )
+    phase_timings["interpolation_seconds_by_arm_and_scale"] = (
+        interpolation_timings
+    )
+    phase_timings["visual_scoring_wall_seconds_this_attempt"] = (
+        time.perf_counter() - scoring_started
+    )
 
     metadata = {
         "schema": "s7-streamed-point-scores-v1",
@@ -339,6 +949,19 @@ def score_preregistered_points(
         "reference_ids_sha256": sha256_array(refs),
         "raw_x30_grid_sha256": raw_grid_digest,
         "grid_sha256_by_variant_and_scale": grid_hashes,
+        "visual_checkpointing": {
+            "schema": "s7-visual-query-chunk-v1",
+            "query_chunk_views": int(query_chunk_views),
+            "program_sha256": source_program_sha,
+            "input_sha256_by_scale": checkpoint_sources,
+            "manifest_file": checkpoint_manifest_path.name,
+            "manifest_sha256": checkpoint_manifest_sha,
+            "n_chunk_records": len(checkpoint_rows),
+            "n_rejected_chunks_recomputed": len(
+                checkpoint_manifest["rejected_chunks_recomputed"]
+            ),
+            "chunk_files_removed_after_complete": True,
+        },
         "point_scores": scores,
         "n_point_score_arms": len(scores),
         "variant_specifications": variants,
@@ -348,12 +971,19 @@ def score_preregistered_points(
         "official_metrics_computed": False,
         "expert_scores_present": False,
         "expert_gate_info": {},
+        "timing_seconds": phase_timings,
+        "per_visual_arm_gpu_seconds": per_arm_gpu_seconds,
+        "gpu_timing_method": (
+            "synchronized_cuda_wall_shared_knn_cost_evenly_attributed"
+            if device == "cuda" else "cpu_wall_proxy_not_gpu_time"
+        ),
         "provenance": dict(provenance or {}),
     }
     meta_path = output_dir / "meta.json"
     staged_meta = output_dir / f"meta.{os.getpid()}.tmp"
     staged_meta.write_text(json.dumps(metadata, sort_keys=True, indent=2) + "\n")
     os.replace(staged_meta, meta_path)
+    shutil.rmtree(checkpoint_root, ignore_errors=True)
     del base_points, raw_window_scores
     return metadata
 
