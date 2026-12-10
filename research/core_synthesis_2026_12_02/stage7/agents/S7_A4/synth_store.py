@@ -93,11 +93,65 @@ def _visual_names() -> list[str]:
     return sorted(names)
 
 
+def raw_sha(sid: str) -> str:
+    return hashlib.sha256(f"raw|{sid}".encode()).hexdigest()
+
+
+def write_stub_inputs(root: Path, records) -> dict:
+    """Deterministic stand-ins for the files a parity fingerprint covers.
+
+    Contents never depend on ``root`` so the same bytes hash the same everywhere.
+    Returns keyword arguments for ``s7_a4_eval.current_parity_inputs``.
+    """
+    import pandas as pd
+
+    root = Path(root)
+    for name in ("harness", "hydra"):
+        (root / name).mkdir(parents=True, exist_ok=True)
+    rows = [
+        {"id": r["id"], "dataset": r["dataset"], "eva_member": False,
+         "source_file": f"{r['id']}.csv", "sha256": raw_sha(r["id"])}
+        for r in records
+    ] + [
+        {"id": f"eva350-{i}", "dataset": "TSB-AD-U", "eva_member": True,
+         "source_file": f"eva{i}.csv", "sha256": raw_sha(f"eva350-{i}")}
+        for i in range(350)
+    ]
+    pd.DataFrame(rows).to_csv(root / "manifest.csv", index=False)
+    pd.DataFrame({
+        "series_id": [f"eva{i}.csv" for i in range(350)], "dataset": "TSB-AD-U",
+        "group_id": [f"eg{i // 2}" for i in range(350)],
+    }).to_csv(root / "groups.csv", index=False)
+    (root / "lineage.csv").write_text("group\n")
+    (root / "s4_artifact_manifest.json").write_text('{"stub": "s4 artifact manifest"}\n')
+    (root / "lab.py").write_text("# stub lab period source\n")
+    (root / "hydra" / "HYDRA_loader.py").write_text("# stub hydra\n")
+    (root / "harness" / "s4_vit4ts.py").write_text("# stub s4_vit4ts\n")
+    (root / "harness" / "s4_nuisance.py").write_text("# stub s4_nuisance\n")
+    (root / "harness" / "s4_metrics.py").write_text("# stub s4_metrics (parity input)\n")
+    (root / "official.csv").write_text("id,method,VUS-PR\n")
+    return dict(
+        manifest=root / "manifest.csv", groups=root / "groups.csv",
+        lineage=root / "lineage.csv", official_table=root / "official.csv",
+        harness_dir=root / "harness", metrics_dir=root / "harness",
+        s4_artifact_manifest=root / "s4_artifact_manifest.json",
+        lab_path=root / "lab.py", hydra_repo=root / "hydra",
+    )
+
+
+def provenance_from_inputs(current_inputs) -> dict:
+    return {
+        key: current_inputs[parity_key]
+        for key, parity_key in ev.PROVENANCE_TO_PARITY_INPUT.items()
+    }
+
+
 def build_store(
     root: Path,
     records,
     labels,
     *,
+    provenance: dict | None = None,
     with_h2: bool = True,
     h1_open_groups: set[str] | None = None,
     h1_strength: float = 8.0,
@@ -113,6 +167,7 @@ def build_store(
                     if h1_open_groups is not None else True
                 ),
                 h1_strength=h1_strength, h2_strength=h2_strength,
+                provenance=provenance,
             )
 
 
@@ -122,7 +177,8 @@ def _score(sid: str, arm: str, strength: float, y: np.ndarray, noise: float) -> 
     return (0.7 * common + noise * own + strength * y).astype(np.float32)
 
 
-def _build_one(root, row, y, *, with_h2, h1_open, h1_strength, h2_strength):
+def _build_one(root, row, y, *, with_h2, h1_open, h1_strength, h2_strength,
+               provenance=None):
     sid = row["id"]
     directory = stream.score_store_dir(root, sid)
     directory.mkdir(parents=True, exist_ok=True)
@@ -140,7 +196,12 @@ def _build_one(root, row, y, *, with_h2, h1_open, h1_strength, h2_strength):
         "image_sha256": hashlib.sha256(f"img{sid}".encode()).hexdigest(),
         "token_sha256": hashlib.sha256(f"tok{sid}".encode()).hexdigest(),
         "point_scores": point_scores, "expert_scores_present": False,
-        "expert_gate_info": {}, "provenance": {"fixture": "s7-a4-synthetic"},
+        "expert_gate_info": {},
+        "raw_series_sha256": raw_sha(sid),
+        "provenance": {
+            **(provenance or {"fixture": "s7-a4-synthetic"}),
+            "raw_series_sha256": raw_sha(sid),
+        },
     }
     (directory / "meta.json").write_text(json.dumps(meta, sort_keys=True))
     h1 = _score(sid, "H1", h1_strength, y, H_NOISE) if h1_open else None

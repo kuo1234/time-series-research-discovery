@@ -94,6 +94,13 @@ def _main(argv: list[str] | None, holder: dict) -> int:
     parser.add_argument("--lineage", type=Path, required=True)
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--harness-dir", type=Path, required=True)
+    parser.add_argument("--metrics-dir", type=Path, required=True)
+    parser.add_argument("--s4-artifact-manifest", type=Path, required=True)
+    parser.add_argument("--lab-path", type=Path, required=True)
+    parser.add_argument("--hydra-repo", type=Path, required=True)
+    parser.add_argument("--alias-analyze", type=Path, default=aliases.DEFAULTS["analyze"])
+    parser.add_argument("--alias-report", type=Path, default=aliases.DEFAULTS["report"])
+    parser.add_argument("--alias-harness", type=Path, default=aliases.DEFAULTS["harness"])
     parser.add_argument("--official-per-series", type=Path, required=True)
     parser.add_argument("--parity-json", type=Path, required=True)
     parser.add_argument("--score-dir", type=Path, required=True)
@@ -142,7 +149,20 @@ def _main(argv: list[str] | None, holder: dict) -> int:
         args.score_dir, records, enforce_cap=(args.mode == "b0-only")
     )
     parity = json.loads(args.parity_json.read_text())
-    ev.check_parity_against_store(parity, records, store)
+    current_inputs = ev.current_parity_inputs(
+        manifest=args.manifest, groups=args.groups, lineage=args.lineage,
+        official_table=args.official_per_series, harness_dir=args.harness_dir,
+        metrics_dir=args.metrics_dir, s4_artifact_manifest=args.s4_artifact_manifest,
+        lab_path=args.lab_path, hydra_repo=args.hydra_repo,
+    )
+    ev.check_parity_against_store(parity, records, store, current_inputs=current_inputs)
+    manifest_frame = pd.read_csv(args.manifest, dtype={"id": str}).set_index("id")
+    ev.verify_store_provenance(
+        store, current_inputs,
+        {str(r["id"]): str(manifest_frame.loc[str(r["id"]), "sha256"]) for r in records},
+    )
+    ledger.record("parity_and_store_provenance_verified", n_ids=len(records),
+                  input_sha256=current_inputs)
     bindings = {
         "s7_p1_tree_sha256": tree_sha256(P1_DIR),
         "s7_a4_tree_sha256": tree_sha256(HERE),
@@ -155,10 +175,10 @@ def _main(argv: list[str] | None, holder: dict) -> int:
         return 0
 
     records_by_id = {str(r["id"]): r for r in records}
-    raw = ev.make_official_evaluator(
-        args.data_dir, records_by_id, args.harness_dir
+    gate = ev.make_gated_official_metric(
+        lock, args.data_dir, records_by_id, args.harness_dir,
+        expected_b0_sha256=store.expected_b0_sha256,
     )
-    gate = GatedMetric(raw, lock, expected_b0_sha256=store.expected_b0_sha256)
 
     if args.mode == "b0-only":
         s4 = load_s4_per_series(args.official_per_series, set(records_by_id))
@@ -173,7 +193,10 @@ def _main(argv: list[str] | None, holder: dict) -> int:
         print(json.dumps({k: v for k, v in report.items() if k != "rows"}))
         return 0
 
-    alias_record = aliases.verify_record(args.alias_check_record, args.official_per_series)
+    alias_record = aliases.verify_record(
+        args.alias_check_record, args.official_per_series,
+        analyze=args.alias_analyze, report=args.alias_report, harness=args.alias_harness,
+    )
     ledger.record(
         "s4_alias_check_verified", record=str(args.alias_check_record),
         record_sha256=file_sha256(args.alias_check_record),

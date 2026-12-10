@@ -141,17 +141,39 @@ def build_record(
     }
 
 
-def verify_record(record_path: Path, s4_table: Path) -> dict:
-    """Used by the Phase 1 entry: record must be passed and bound to this S4 table."""
+def verify_record(
+    record_path: Path, s4_table: Path, *, analyze: Path, report: Path,
+    harness: Path | None = None,
+) -> dict:
+    """Used by the Phase 1 entry.
+
+    The record must have passed, and *every* input it was derived from must still
+    hash the same: the S4 table, ``analyze_dev_core.py``, the S4 report and the
+    harness.  The checks are then re-run on the current files (names only).
+    """
     record = json.loads(Path(record_path).read_text(encoding="utf-8"))
     if record.get("schema") != SCHEMA or record.get("status") != "passed":
         raise PermissionError("S4 alias check record is missing or did not pass")
-    if record.get("inputs", {}).get("s4_table_sha256") != sha256_file(s4_table):
-        raise PermissionError("S4 alias check record is stale: S4 table SHA-256 differs")
+    inputs = record.get("inputs", {})
+    current = {
+        "s4_table_sha256": sha256_file(s4_table),
+        "analyze_dev_core_sha256": sha256_file(analyze),
+        "s4_report_sha256": sha256_file(report),
+        "s4_vit4ts_sha256": sha256_file(harness) if harness else None,
+    }
+    for key, value in current.items():
+        if inputs.get(key) != value:
+            raise PermissionError(
+                f"S4 alias check record is stale: {key} differs from the file used now"
+            )
     if record.get("alias_map") != dict(ev.LEGACY_EVA_METHODS):
         raise PermissionError("S4 alias check record does not cover the current alias map")
     if record.get("score_key_claims") != dict(ev.LEGACY_SCORE_KEY_CLAIMS):
         raise PermissionError("S4 alias check record does not cover the current score keys")
+    rerun = run_checks(s4_table, analyze, report, harness)
+    if rerun["status"] != "passed":
+        failed = [c["check"] for c in rerun["checks"] if not c["passed"]]
+        raise PermissionError(f"S4 alias checks fail on the current files: {failed}")
     return record
 
 

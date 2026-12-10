@@ -134,6 +134,8 @@ class EvaluationLock:
         self.ledger = ledger if ledger is not None else Ledger(None)
         self._unlock: UnlockRecord | None = None
         self.denied = 0
+        self._b0_digests: dict[str, str] | None = None
+        self._live_tokens: dict[str, tuple[str, str, str, str]] = {}
 
     @property
     def unlocked(self) -> bool:
@@ -230,6 +232,41 @@ class EvaluationLock:
         if arm != LOCKED_ARM or scope != LOCKED_SCOPE:
             self._deny(arm, scope, what, "evaluation is locked to B0 parity")
 
+    def bind_b0_digests(self, digests: Mapping[str, str]) -> None:
+        """Write-once registry of the stored B0 point-score SHA-256 per series."""
+        frozen = {str(k): str(v) for k, v in digests.items()}
+        if self._b0_digests is not None and self._b0_digests != frozen:
+            raise ValueError("B0 digest registry is write-once and already bound")
+        self._b0_digests = frozen
+
+    def issue_token(self, sid: str, arm: str, scope: str, digest: str) -> "AuthToken":
+        """Authorize one metric computation and mint a single-use token for it.
+
+        While locked only the stored B0 vector of a series (arm ``B0``, scope
+        ``b0_parity``, digest equal to the registered one) can obtain a token.
+        """
+        self.authorize(arm=arm, scope=scope)
+        expected = None if self._b0_digests is None else self._b0_digests.get(str(sid))
+        if not self.unlocked and expected is None:
+            self._deny(arm, scope, "official_metric",
+                       f"{sid}: no registered B0 digest authorizes this input")
+        if arm == LOCKED_ARM and expected is not None and digest != expected:
+            self._deny(arm, scope, "official_metric",
+                       f"{sid}: B0 metric input does not match the stored B0 SHA-256")
+        nonce = hashlib.sha256(os.urandom(32)).hexdigest()
+        self._live_tokens[nonce] = (str(sid), str(arm), str(scope), str(digest))
+        return AuthToken(self, nonce, str(sid), str(arm), str(scope), str(digest))
+
+    def consume_token(self, token: object, sid: str, digest: str) -> tuple[str, str]:
+        """Used by the raw evaluator: valid only once, only for the issued input."""
+        if not isinstance(token, AuthToken) or token._lock is not self:
+            self._deny("?", "?", "official_metric", "missing or foreign authorization token")
+        entry = self._live_tokens.pop(token._nonce, None)
+        if entry is None or entry != (str(sid), token.arm, token.scope, str(digest)):
+            self._deny(token.arm, token.scope, "official_metric",
+                       "authorization token is spent, forged, or issued for another input")
+        return token.arm, token.scope
+
     def _deny(self, arm: str, scope: str, what: str, reason: str) -> None:
         self.denied += 1
         self.ledger.record(
@@ -243,17 +280,29 @@ class EvaluationLock:
         )
 
 
+class AuthToken:
+    """Single-use proof that ``EvaluationLock.issue_token`` authorized one computation."""
+
+    __slots__ = ("_lock", "_nonce", "sid", "arm", "scope", "digest")
+
+    def __init__(self, lock, nonce, sid, arm, scope, digest):
+        self._lock, self._nonce = lock, nonce
+        self.sid, self.arm, self.scope, self.digest = sid, arm, scope, digest
+
+
 class GatedMetric:
     """Official-metric callable that cannot be reached around the lock.
 
-    ``raw_evaluator(sid, float32_score) -> dict`` is the unguarded metric.  While
-    locked, only ``arm == "B0"``/``scope == "b0_parity"`` is accepted and the
-    score must hash to the stored B0 vector for that series.
+    ``raw_evaluator(sid, float32_score[, token=]) -> dict`` is the unguarded metric.
+    While locked, only ``arm == "B0"``/``scope == "b0_parity"`` is accepted and the
+    score must hash to the registered B0 vector for that series.  A raw evaluator
+    that sets ``requires_auth_token`` (the real official one) additionally refuses
+    to compute without the single-use token minted by ``EvaluationLock.issue_token``.
     """
 
     def __init__(
         self,
-        raw_evaluator: Callable[[str, np.ndarray], Mapping[str, object]],
+        raw_evaluator: Callable[..., Mapping[str, object]],
         lock: EvaluationLock,
         *,
         expected_b0_sha256: Mapping[str, str],
@@ -261,29 +310,23 @@ class GatedMetric:
         self._raw = raw_evaluator
         self.lock = lock
         self.expected_b0_sha256 = dict(expected_b0_sha256)
+        lock.bind_b0_digests(self.expected_b0_sha256)
         self.calls = 0
 
     def __call__(
         self, sid: str, score: np.ndarray, *, arm: str,
         scope: str = "phase1_selection",
     ) -> dict:
-        self.lock.authorize(arm=arm, scope=scope)
         values = np.ascontiguousarray(np.asarray(score, dtype=np.float32))
         digest = score_sha256(values)
-        if not self.lock.unlocked or arm == LOCKED_ARM:
-            expected = self.expected_b0_sha256.get(str(sid))
-            if arm == LOCKED_ARM and expected is not None and digest != expected:
-                self.lock._deny(
-                    arm, scope, "official_metric",
-                    f"{sid}: B0 metric input does not match the stored B0 SHA-256",
-                )
-            if not self.lock.unlocked and expected is None:
-                self.lock._deny(
-                    arm, scope, "official_metric",
-                    f"{sid}: no stored B0 digest authorizes this input",
-                )
+        # Authorization (and the B0-digest binding) happens before anything is computed.
+        token = self.lock.issue_token(str(sid), arm, scope, digest)
         self.calls += 1
-        result = dict(self._raw(str(sid), values))
+        if getattr(self._raw, "requires_auth_token", False):
+            result = dict(self._raw(str(sid), values, token=token))
+        else:
+            self.lock.consume_token(token, str(sid), digest)  # keep the ledger/state honest
+            result = dict(self._raw(str(sid), values))
         self.lock.ledger.record(
             "official_metric", sid=str(sid), arm=str(arm), scope=str(scope),
             score_sha256=digest,

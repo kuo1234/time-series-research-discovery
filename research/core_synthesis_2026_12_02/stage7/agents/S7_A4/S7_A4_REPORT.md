@@ -11,7 +11,7 @@
 | `run_s7_a4_eval.py` | CLI 入口（取代舊 `run_s7_phase1.py` 的評估路徑）：`--mode b0-only`（預設）、`--mode phase1`（需解鎖檔）、`--print-fingerprints` |
 | `check_s4_aliases.py` | **S7-A5 新增**：開跑前 S4 方法別名核對腳本（只讀 id／method 欄、`METHOD_KEYS` 字面量、報告文字；輸出綁 S4 表 SHA 的核對紀錄） |
 | `synth_store.py` | 合成 point-score store 建構器：用 `S7_P1` 真實寫入函式（`_write_point_score`、`append_expert_point_scores`），所以磁碟格式與真實 store 相同（48 個視覺臂＋H1/H2＋288 融合臂＝338；無 H2 時 193） |
-| `test_s7_a4_synthetic.py` | 72 個合成測試（CPU、全隨機資料；S7-A5 改版後 59→72） |
+| `test_s7_a4_synthetic.py` | 88 個合成測試（CPU、全隨機資料；59→72→88，最後一次為 luna 審查修正） |
 | `S7_A4_AMENDMENT_DRAFT.md` | 規格不清之處的修正案草稿（未改 `PREREG_S7.md`） |
 
 ## 2. 測試結果
@@ -19,7 +19,7 @@
 ```
 cd stage7/agents/S7_A4
 PYTHONDONTWRITEBYTECODE=1 python3 -B -W error::ResourceWarning -m unittest test_s7_a4_synthetic
-Ran 72 tests in 71s — OK（S7-A5 改版後；改版前為 59 個）
+Ran 88 tests in 98s — OK（luna 審查修正後；S7-A5 改版後為 72 個，最初 59 個）
 ```
 環境：Python 3.14.6、numpy 2.5.3、scipy 1.18.1、pandas 3.1.1（本機；沒有 stumpy，也不需要）。
 
@@ -32,7 +32,7 @@ Ran 72 tests in 71s — OK（S7-A5 改版後；改版前為 59 個）
 | (c) 白名單 vs 敏感度 | `PrimaryWhitelistTests`（7 個） | 338＝32 主要＋306 敏感度；選擇空間恰為 7 個元件；`sens_*`、`T7_k1/k5`、`w30/w70` 融合臂請求一律 `SelectionSpaceError`；選擇期間 spy `_read_arm`，只讀到主要臂；store 內放了強度 12 的「陷阱」敏感度臂，若可選必勝，結果仍是 R1a+T7+H1 |
 | (d) NaN／空集合 fail-closed | `FailClosedTests`（11 個）等 | `classify_primary_result_strict` 對 NaN／缺分層／倒置 CI／None 全部報錯；空 cohort、空訓練分割、缺分層、空 OOF、NaN delta 都在判定前報錯；任一臂 NaN／官方錯誤／AP 非有限 → 該序列從所有臂排除並計數，超過 2% 在選擇前停止（測試證明 `nested_outer_evaluate_a4` 未被呼叫） |
 
-另有：H1 准入政策 7 個、Eva 母體 5 個、交互作用 3 個、鎖與解鎖檔 9 個、parity 檔、`make_official_evaluator` 狀態對應、CLI 端到端（stub harness：`--print-fingerprints` → b0-only → 錯綁定解鎖檔被拒 → 正確解鎖檔 → 全部輸出與 ledger）。
+另有：H1 准入政策 7 個、Eva 母體 5 個、交互作用 3 個、鎖與解鎖檔 9 個、parity 檔、官方評估器轉接（`make_gated_official_metric`）狀態對應、CLI 端到端（stub harness：`--print-fingerprints` → b0-only → 錯綁定解鎖檔被拒 → 正確解鎖檔 → 全部輸出與 ledger）。
 
 **突變檢查**（不改檔，monkeypatch 後跑相關測試，五個都被抓到）：選擇偷用外折序列→(a)失敗；`expert_active` 恆為 True（把 B0 複本當專家）→(b)4/6 失敗；`classify` 換回舊版→(d)失敗；白名單混入 sensitivity→(c)失敗；Eva 表改為各臂自行略過缺值→反例測試失敗。
 
@@ -42,7 +42,7 @@ Ran 72 tests in 71s — OK（S7-A5 改版後；改版前為 59 個）
 |---|---|---|
 | 入口 | `run_s7_phase1.run()` 直接丟 `PermissionError`；`main()` 引用未匯入的 `default_s4_artifact_manifest_path`（NameError）；parity 檢查綁 token cache 的 `meta.json` | `run_s7_a4_eval.py`；三種模式；完全以 point-score store 為輸入 |
 | 資料來源 | token cache／`score_cache/<key>/<tag>.npy`（tag 為 `B0__T70/1`，與 store 的 `__T7_k3` 命名不同，**舊 loader 讀不到新 store**）；`load_score_store` 只回傳 B0 | `PointScoreStore`：逐序列驗證 schema／hash／長度／H 可用性／閘門一致性；主要臂有限性掃描；儲存融合臂與重算融合逐位元比對 |
-| 評估鎖 | 只有 `assert_official_metric_allowed`（B0＋`b0_parity`）；`official_metric_fn` 結構上不能評候選臂，解鎖後沒有可用路徑 | `EvaluationLock`＋`GatedMetric`：鎖定時只允許 B0、scope `b0_parity`、且輸入 SHA 必須等於 store 的 B0；解鎖需綁定檔（見 §4）；候選指標的原始評估器（`make_official_evaluator`，複製自 `official_metric_fn` 本體）只能經 `GatedMetric` 到達；每次呼叫寫 ledger |
+| 評估鎖 | 只有 `assert_official_metric_allowed`（B0＋`b0_parity`）；`official_metric_fn` 結構上不能評候選臂，解鎖後沒有可用路徑 | `EvaluationLock`＋`GatedMetric`：鎖定時只允許 B0、scope `b0_parity`、且輸入 SHA 必須等於 store 的 B0；解鎖需綁定檔（見 §4）；原始評估器（私有 `_make_official_evaluator`，本體複製自 `official_metric_fn`）不再公開，且需持有鎖簽發的單次 token（見 §8）；每次呼叫寫 ledger |
 | 共同失敗 mask | `fail_closed_common_cohort` 存在但**只在測試中被呼叫**；選擇路徑的 `_metric_vus` 遇失敗直接丟例外，不排除 | 先對 32 個主要臂×全部序列做指標預檢，再 `common_failure_mask`（VUS 與 AP、store 層失敗皆計；>2% 停止），**之後**才選擇 |
 | 候選空間 | `score_fn(sid, 任意字串, bool)` 無白名單 | 所有取分入口都經 `visual_arm_key`／`_check_expert` 白名單；敏感度只能走 `sensitivity_score`（拒絕主要臂） |
 | H1 閘門關閉 | 以 `None` 表示，但儲存的 H1 檔是 B0 複本，任何「讀檔當專家」的 loader 會誤融合 | `expert()` 依 `expert_availability` 回 None，絕不讀回 `H1.npy`；預檢對該序列別名到當前組合 |
@@ -62,7 +62,7 @@ Ran 72 tests in 71s — OK（S7-A5 改版後；改版前為 59 個）
 - 解鎖只接受**解鎖檔**（`--unlock-file`）。內容：`schema=s7-a4-eval-unlock-v1`、`scope=phase1_candidate_metrics`、`authorized_by ∈ {Owner, main_model}`（實作者或審查者字樣一律拒絕）、`authorization_note`、`issued_at`、可選 `expires_at_unix`，以及 `bound` 內五個必須與本次執行完全相同的 SHA：`s7_p1_tree_sha256`、`s7_a4_tree_sha256`、`store_fingerprint_sha256`、`parity_json_sha256`、`cohort_ids_sha256`。
 - 解鎖檔不得放在 `S7_P1` 或 `S7_A4` 內（否則建立它就會改變它綁定的指紋）。程式永不自行產生解鎖檔。
 - `--print-fingerprints` 輸出上述五個值（不計算任何指標），主模型據此簽發。解鎖驗證通過後寫入 ledger（`evaluation_unlock_verified`，含解鎖檔 SHA、授權者、綁定值）；之後每次官方指標呼叫另有一筆 `official_metric`（sid、arm、scope、分數 SHA、狀態）；拒絕則寫 `evaluation_denied`。
-- 限制（誠實揭露）：這是流程護欄，不是密碼學保證——任何能執行 Python 的人仍可直接呼叫模組內的 `make_official_evaluator`。因此仍需審查者確認沒有別的呼叫路徑，且 Ledger 是本地 JSONL，需由主模型併入中央 ledger。
+- 限制（誠實揭露）：這是流程護欄，不是密碼學保證——**（已於 §8 收緊，見該節的剩餘限制）**。且 Ledger 是本地 JSONL，需由主模型併入中央 ledger。
 
 ## 5. 發現的 `S7_P1` 既有問題（僅記錄，未改）
 
@@ -72,7 +72,7 @@ Ran 72 tests in 71s — OK（S7-A5 改版後；改版前為 59 個）
 4. `s7_p1.py:1726-1766` `accept_greedy_candidate`：若排在前面的候選 Δ 為 NaN，`max(key=delta)` 因 NaN 比較恆假而永遠選中它，結果「合格的次候選被擋住、該槽留空」（已重現：R1a 全 NaN、R2 Δ=.05 → selected=None）。
 5. `s7_p1.py:1680-1723` `admission_diagnostics`：gate-off 序列相關記 1.0 並進全體中位數（R10 S7-4）；退化序列同樣記 1.0（我保留此慣例）。
 6. `s7_p1.py:2277` `fail_closed_common_cohort` 只檢查 VUS（不檢查 AUC-PR），且全程式庫只有測試呼叫它；`nested_select` 的 `_metric_vus` 遇失敗直接丟例外，與 S7-A1 §5「共同排除並計數」不一致。
-7. `s7_p1.py:2335` `official_metric_fn` 結構上無法評估候選臂（每次呼叫都重新 assert B0＋`b0_parity`），解鎖後沒有任何受支援的評估路徑；我複製了其本體（`make_official_evaluator`）並全部經 `GatedMetric`。建議審查時逐行比對兩者。
+7. `s7_p1.py:2335` `official_metric_fn` 結構上無法評估候選臂（每次呼叫都重新 assert B0＋`b0_parity`），解鎖後沒有任何受支援的評估路徑；我複製了其本體（現為私有 `_make_official_evaluator`）並全部經 `GatedMetric`。建議審查時逐行比對兩者。
 8. `run_s7_phase1.py:279` `default_s4_artifact_manifest_path` 未匯入（NameError，只是目前被 `run()` 的 PermissionError 遮住）；`:109` `_check_parity` 與 `:47-80` 的 `_score_tag`／`_load_score` 仍綁 token cache 與 `B0__T70/1` 命名，與 S7-A3 的 store（`R1a__T7_k3`）不相容；`:172-200` 的 `_existing_eva_baselines` 別名對應（例如 `AP_x30_ovl_PONLY`）我沒有機會對真實 S4 表驗證。
 9. `s7_streaming_scores.load_score_store` 預設 `verify_all_scores=True`，每條序列 338 個檔全部重新雜湊；全量 589 條會很慢（本機合成 60 條就要 ~26 s）。我在 loader 保留此預設，測試用 `False`（另有一個測試用 `True` 驗證竄改偵測）。
 10. `nested_outer_evaluate` 的 `single_component_oof` 把 H 單一元件融合在 B0 上，與選擇中「融合在當前組合」語義不同——這是預登記允許的描述性對比，但報告時要寫清楚。
@@ -116,3 +116,20 @@ Ran 72 tests in 71s — OK（S7-A5 改版後；改版前為 59 個）
 
 ### 與先前版本的行為差異摘要
 1. 2% 分母：以原池 589 為準。2. 新增零事件預先移除（含 Eva 表、歷史 350 表、ledger）。3. R×T7 seed。4. Phase 1 需要別名核對紀錄。5. 舊 runner 的 `AP_*` 二元別名改為精確方法名並讀取 `VUS-PR_status`。
+
+## 8. luna 交叉審查（`FIX_BEFORE_UNLOCK`）的修正（2026-12-10）
+
+`S7_P1` 仍未動（27 個檔案 SHA／mtime／清單再次核對相同）。88 個測試通過；另對新測試做 3 組突變檢查（token 檢查移除→繞過測試失敗；parity 的 B0 SHA 比對移除→2/2 失敗；敏感度融合只驗主要臂→2/3 失敗），皆被抓到。
+
+| luna 項目 | 修正 | 測試 |
+|---|---|---|
+| **§6.1 嚴重**：原始評估器可繞過解鎖檔 | `make_official_evaluator` 移除；原始評估器改為私有 `_make_official_evaluator(lock, …)`，**執行時必須出示 `EvaluationLock.issue_token` 簽發的單次 token**（綁定該 sid、arm、scope、分數 SHA；用過即失效、不可跨鎖、不可套用到別的輸入）。唯一公開建構子是 `make_gated_official_metric`，回傳 `GatedMetric`。鎖定時 `issue_token` 只對「已註冊的 B0 分數 SHA＋`b0_parity`」放行；B0 SHA 註冊表改為**鎖層級、一次寫入**（原本是 `GatedMetric` 自帶，攻擊者可自訂）。拒絕發生在 harness 被呼叫之前 | `EvaluatorBypassTests`（4 個）：模組公開名稱掃描（`ev`／`lk`／`runner` 無任何 raw／official evaluator 名稱）；鎖定時候選臂拒絕且 harness 呼叫次數為 0；直接伸手拿 `gate._raw` 也無法計算（無 token、偽造 token、他鎖 token、不同輸入、重複使用、事後改註冊表）；解鎖後候選只能經 gate 且逐筆寫 ledger |
+| **§6.2 嚴重**：parity 與 store 綁定不足 | `check_parity_against_store(…, current_inputs=…)`（必填）新增：逐 ID `b0_point_score_sha256` 對 store 的 `meta.point_scores.B0.point_score_sha256`；`official_S4_BENCH_PCW_x30_VUS-PR`／`recomputed_S7_B0_VUS-PR`／`absolute_difference` 三者一致（`diff == |official − recomputed|`，與 S7_P1 的 `valid_progress_row` 同一判準；未定義列須兩值非有限且差 0）；頂層與逐列 `input_sha256` 必須等於**現在**輸入重算的指紋（用 S7_P1 自己的 `parity_input_sha256`，唯讀匯入，不重寫以免漂移）；頂層 `max_absolute_difference` 必須等於各列最大差。新增 `verify_store_provenance`：每個 store 的 `provenance`（manifest／groups／lineage／S4 artifact manifest／lab／HYDRA／s4_vit4ts／S7_P1 三個模組／encoder 共 11 項）必須等於現在檔案的雜湊，且 `raw_series_sha256`（頂層與 provenance 內）必須等於執行時 manifest 的 `sha256` 欄。CLI 新增必填參數 `--metrics-dir --s4-artifact-manifest --lab-path --hydra-repo`（與 `check_s7_b0_parity.py` 相同），指紋全部由實際檔案重算；成功後寫 ledger `parity_and_store_provenance_verified` | `ParityArtefactTests`：17 種錯誤 fixture 各自被拒（含 B0 SHA 不符／缺、三值不一致、值缺或非有限、頂層 max 不符、頂層與逐列 input 過期）；「parity 後 lab 檔被改」與「S7_P1 指紋被改」被拒；「token／image 未變但 store 的 B0 已改」只有 B0 SHA 綁定能發現（有測）；指紋與 S7_P1 函式逐值相等；`StoreProvenanceTests`：11 個檔案鍵逐一換值、raw SHA 錯／缺、無 provenance 皆被拒 |
+| **§7 中**：別名紀錄驗證不完整 | `verify_record(…, analyze=, report=, harness=)`：重算並比對紀錄內 S4 表、`analyze_dev_core.py`、S4 報告、harness 四個 SHA，之後**在現有檔案上重跑全部檢查**（只讀名稱）；CLI 新增 `--alias-analyze/--alias-report/--alias-harness`（預設為 `stage4/` 實際位置） | `AliasCheckTests`：三個輸入各自在紀錄產生後被改→被拒（訊息含鍵名）、改回即通過；有／無 harness 的不一致被拒；偽造「雜湊相符但檢查不過」的紀錄被拒 |
+| **§2 輕**：敏感度融合只驗雜湊 | 採建議，全部重算：`_verify_fusion` 對 **48 個視覺臂 × 專家 × 權重 {30,50,70}**（含 H1 閘門關閉時＝視覺臂本身）逐位元比對；排名只算一次（48＋2 次 `rank_percentile`，其餘為廉價組合），公式與 `s7.fuse_rank_scores` 及 S7_P1 寫入端相同 | `SensitivityFusionTests`：以「雜湊一致、內容錯誤」的方式竄改 5 個敏感度臂（含閘門關閉者）皆被拒；338＝48＋2＋288 覆蓋核對 |
+
+### 剩餘限制（誠實揭露）
+- 評估鎖仍是**程序內的流程護欄**：Python 無法阻止有意者以 `gate._raw`、`lock._live_tokens`、直接修改 `lock._unlock` 或另寫評估程式等方式規避（上列測試證明的是「經由公開 API 與模組名稱」及「持有 raw callable」兩條路徑都擋得住）。真正的把關仍是：解鎖檔由主模型簽發、解鎖檔綁定程式樹 SHA（改程式即失效）、ledger 逐筆紀錄與審查。
+- 敏感度融合全面重算使載入時間增加（每條序列多 50 次排名與 288 次融合比對）；載入成本在真實資料上未量測。`verify_all_scores=True` 的檔案雜湊仍是主要成本（§5 第 9 點）。
+- `verify_store_provenance` 只比對 store provenance 中能由 CLI 輸入重算的 11 項；provenance 內的 S4 artifact 逐 ID 雜湊、package versions、scoring blocks 等沒有重算（需 S4 vit 目錄，`check_s7_b0_parity.py` 已在其產出當下驗證過）。
+- 這些修正仍未在真實 589／343 資料上跑過；需 luna 差異複審後，由主模型在 kuo 上以 `--print-fingerprints` 的輸出簽發解鎖檔。

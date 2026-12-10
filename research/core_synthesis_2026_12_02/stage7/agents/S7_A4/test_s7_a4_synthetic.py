@@ -50,15 +50,19 @@ class World:
         self.closed_ids = [
             r["id"] for r in self.records if r["group_id"] not in self.open_groups
         ]
+        self.stub_paths = ss.write_stub_inputs(root / "inputs", self.records)
+        self.current_inputs = ev.current_parity_inputs(**self.stub_paths)
+        self.provenance = ss.provenance_from_inputs(self.current_inputs)
+        self.raw_sha = {r["id"]: ss.raw_sha(r["id"]) for r in self.records}
         self.dir_h2 = root / "store_h2"
         ss.build_store(
             self.dir_h2, self.records, self.labels, with_h2=True,
-            h1_open_groups=self.open_groups,
+            h1_open_groups=self.open_groups, provenance=self.provenance,
         )
         self.dir_noh2 = root / "store_noh2"
         ss.build_store(
             self.dir_noh2, self.records, self.labels, with_h2=False,
-            h1_open_groups=self.open_groups,
+            h1_open_groups=self.open_groups, provenance=self.provenance,
         )
         self.root = root
         self.store = ev.PointScoreStore(self.dir_h2, self.records, verify_all_scores=False)
@@ -1050,10 +1054,13 @@ class LockTests(WorldTestCase):
         wrong = self.w.store.visual(sid, "R1a", False)
         with self.assertRaisesRegex(lk.EvaluationLockError, "B0"):
             h.gate(sid, wrong, arm="B0", scope="b0_parity")
-        with self.assertRaises(lk.EvaluationLockError):
-            lk.GatedMetric(h.metric, h.lock, expected_b0_sha256={})(
+        fresh = lk.EvaluationLock(lk.Ledger(None))
+        with self.assertRaises(lk.EvaluationLockError):  # nothing registered for this ID
+            lk.GatedMetric(h.metric, fresh, expected_b0_sha256={})(
                 sid, self.w.store.b0(sid), arm="B0", scope="b0_parity"
             )
+        with self.assertRaises(ValueError):  # the registry is write-once
+            lk.GatedMetric(h.metric, h.lock, expected_b0_sha256={})
         self.assertEqual(h.metric.calls, 0)
 
     def test_phase1_entry_refuses_while_locked_and_computes_nothing(self):
@@ -1183,6 +1190,7 @@ class LockTests(WorldTestCase):
     def test_cli_refuses_phase1_without_an_unlock_file(self):
         argv = ["--mode", "phase1"]
         for name in ("manifest", "groups", "lineage", "data-dir", "harness-dir",
+                     "metrics-dir", "s4-artifact-manifest", "lab-path", "hydra-repo",
                      "official-per-series", "parity-json", "score-dir", "output-dir"):
             argv += [f"--{name}", str(self.tmp / name)]
         with self.assertRaisesRegex(PermissionError, "unlock"):
@@ -1222,41 +1230,222 @@ class LockTests(WorldTestCase):
         self.assertEqual(len(mech["fixed_budget_event_recall_group_macro"]), 5)
 
 
-class ParityArtefactTests(WorldTestCase):
-    def _parity(self):
-        rows = []
-        for r in self.w.records:
-            meta = self.w.store.meta[r["id"]]
-            rows.append({
-                "id": r["id"], "status": "ok", "metric_status": "ok",
-                "both_undefined": False, "absolute_difference": 1e-9,
-                "token_sha256": meta["token_sha256"], "image_sha256": meta["image_sha256"],
-            })
-        return {
-            "status": "passed", "n_compared_ids": len(rows), "n_over_tolerance": 0,
-            "n_pending_ids": 0, "tolerance": 1e-6, "max_absolute_difference": 1e-9,
-            "per_series_B0_only": rows,
-        }
+def make_parity(w, current_inputs=None, *, store=None):
+    """A parity JSON in the exact shape ``check_s7_b0_parity.py`` writes."""
+    store = store or w.store
+    inputs = dict(w.current_inputs if current_inputs is None else current_inputs)
+    rows = []
+    for index, r in enumerate(w.records):
+        meta = store.meta[r["id"]]
+        official = 0.4 + 0.001 * index
+        recomputed = official + 1e-9
+        rows.append({
+            "record_type": "per_series", "id": r["id"], "status": "ok",
+            "official_S4_BENCH_PCW_x30_VUS-PR": official,
+            "recomputed_S7_B0_VUS-PR": recomputed,
+            "absolute_difference": abs(official - recomputed),
+            "both_undefined": False, "metric_status": "ok", "metric_arm": "B0",
+            "token_sha256": meta["token_sha256"], "image_sha256": meta["image_sha256"],
+            "b0_point_score_sha256": meta["point_scores"]["B0"]["point_score_sha256"],
+            "input_sha256": inputs,
+        })
+    return {
+        "status": "passed", "n_compared_ids": len(rows), "n_over_tolerance": 0,
+        "n_pending_ids": 0, "tolerance": 1e-6,
+        "max_absolute_difference": max(r["absolute_difference"] for r in rows),
+        "input_sha256": inputs, "per_series_B0_only": rows,
+    }
 
-    def test_valid_parity_passes_and_stale_or_partial_parity_is_rejected(self):
-        ok = self._parity()
-        self.assertEqual(
-            ev.check_parity_against_store(ok, self.w.records, self.w.store)["n_ids"],
-            len(self.w.records),
+
+ParityFixture = type("ParityFixture", (), {"make": staticmethod(make_parity)})
+
+
+class ParityArtefactTests(WorldTestCase):
+    def check(self, parity, **kw):
+        return ev.check_parity_against_store(
+            parity, kw.pop("records", self.w.records), kw.pop("store", self.w.store),
+            current_inputs=kw.pop("current_inputs", self.w.current_inputs),
         )
-        stale = copy.deepcopy(ok)
-        stale["per_series_B0_only"][0]["token_sha256"] = "0" * 64
-        partial = copy.deepcopy(ok)
-        partial["per_series_B0_only"].pop()
-        over = copy.deepcopy(ok)
-        over["per_series_B0_only"][2]["absolute_difference"] = 2e-6
-        failed = copy.deepcopy(ok)
-        failed["status"] = "failed"
-        undefined = copy.deepcopy(ok)
-        undefined["per_series_B0_only"][1].update(both_undefined=True, metric_status="ok")
-        for bad in (stale, partial, over, failed, undefined):
-            with self.assertRaises(ev.FailClosedError):
-                ev.check_parity_against_store(bad, self.w.records, self.w.store)
+
+    def test_valid_parity_passes(self):
+        out = self.check(make_parity(self.w))
+        self.assertEqual(out["n_ids"], len(self.w.records))
+
+    def test_wrong_fixtures_are_each_rejected(self):
+        ok = make_parity(self.w)
+        rows = lambda d: d["per_series_B0_only"]  # noqa: E731
+
+        def mutate(fn):
+            bad = copy.deepcopy(ok)
+            fn(bad)
+            return bad
+
+        cases = {
+            "stale token": lambda d: rows(d)[0].update(token_sha256="0" * 64),
+            "stale image": lambda d: rows(d)[0].update(image_sha256="0" * 64),
+            "partial": lambda d: rows(d).pop(),
+            "over tolerance": lambda d: rows(d)[2].update(absolute_difference=2e-6),
+            "status failed": lambda d: d.update(status="failed"),
+            "undefined with finite values": lambda d: rows(d)[1].update(
+                both_undefined=True, metric_status="undefined_no_positive_events"),
+            "undefined with ok status": lambda d: rows(d)[1].update(both_undefined=True),
+            # 6.2 (a): per-ID B0 point-score digest
+            "b0 point-score sha differs": lambda d: rows(d)[3].update(
+                b0_point_score_sha256="1" * 64),
+            "b0 point-score sha missing": lambda d: rows(d)[3].pop("b0_point_score_sha256"),
+            # 6.2 (b): official / recomputed / difference must agree
+            "difference != |official-recomputed|": lambda d: rows(d)[4].update(
+                absolute_difference=2e-9),
+            "recomputed value changed": lambda d: rows(d)[4].update(
+                **{"recomputed_S7_B0_VUS-PR": 0.9}),
+            "official value missing": lambda d: rows(d)[4].pop(
+                "official_S4_BENCH_PCW_x30_VUS-PR"),
+            "values not finite": lambda d: rows(d)[5].update(
+                **{"recomputed_S7_B0_VUS-PR": float("nan")}),
+            "top-level max disagrees": lambda d: d.update(max_absolute_difference=5e-7),
+            # 6.2 (c): input fingerprint
+            "top-level input_sha256 stale": lambda d: d["input_sha256"].update(
+                s4_vit4ts="2" * 64),
+            "row input_sha256 stale": lambda d: rows(d)[6]["input_sha256"].update(
+                dev_manifest="3" * 64),
+            "input_sha256 missing": lambda d: d.pop("input_sha256"),
+        }
+        for name, fn in cases.items():
+            with self.assertRaises(ev.FailClosedError, msg=name):
+                self.check(mutate(fn))
+
+    def test_current_inputs_that_changed_since_parity_are_rejected(self):
+        parity = make_parity(self.w)
+        changed = dict(self.w.current_inputs, s7_p1="4" * 64)
+        with self.assertRaisesRegex(ev.FailClosedError, "stale"):
+            self.check(parity, current_inputs=changed)
+        stub = Path(self.w.stub_paths["lab_path"])
+        original = stub.read_text()
+        try:
+            stub.write_text(original + "# edited after parity\n")
+            fresh = ev.current_parity_inputs(**self.w.stub_paths)
+        finally:
+            stub.write_text(original)
+        self.assertNotEqual(fresh["lab_period_source"], self.w.current_inputs["lab_period_source"])
+        with self.assertRaisesRegex(ev.FailClosedError, "stale"):
+            self.check(parity, current_inputs=fresh)
+
+    def test_parity_inputs_come_from_s7_p1s_own_fingerprint_function(self):
+        import encode_s7_tokens as s7_encoder
+
+        paths = self.w.stub_paths
+        direct = s7_encoder.parity_input_sha256(
+            manifest=paths["manifest"], s4_artifact_manifest=paths["s4_artifact_manifest"],
+            groups=paths["groups"], lineage=paths["lineage"],
+            official_table=paths["official_table"], harness_dir=paths["harness_dir"],
+            metrics_dir=paths["metrics_dir"], lab_path=paths["lab_path"],
+            hydra_repo=paths["hydra_repo"],
+        )
+        self.assertEqual(direct, self.w.current_inputs)
+
+    def test_b0_in_the_store_changed_after_parity_is_detected(self):
+        copy_dir = self.tmp / "b0_changed"
+        shutil.copytree(self.w.dir_h2, copy_dir)
+        sid = self.w.records[5]["id"]
+        directory = stream.score_store_dir(copy_dir, sid)
+        parity = make_parity(self.w)
+        values = np.load(directory / "B0.npy").copy()
+        values[7] += 0.5
+        np.save(directory / "B0.npy", values)
+        meta = json.loads((directory / "meta.json").read_text())
+        meta["point_scores"]["B0"]["point_score_sha256"] = stream.sha256_array(values)
+        (directory / "meta.json").write_text(json.dumps(meta, sort_keys=True))
+        store = ev.PointScoreStore(copy_dir, self.w.records, verify_all_scores=False,
+                                   verify_fusion=False)
+        # token/image hashes are unchanged, so only the B0 digest binding can notice
+        with self.assertRaisesRegex(ev.FailClosedError, "b0_point_score_sha256"):
+            self.check(parity, store=store)
+
+
+class StoreProvenanceTests(WorldTestCase):
+    def verify(self, store=None, inputs=None, raw=None):
+        return ev.verify_store_provenance(
+            store or self.w.store,
+            self.w.current_inputs if inputs is None else inputs,
+            self.w.raw_sha if raw is None else raw,
+        )
+
+    def test_matching_store_passes(self):
+        out = self.verify()
+        self.assertEqual(out["n_series_checked"], len(self.w.records))
+
+    def test_runtime_file_changes_and_wrong_manifest_are_rejected(self):
+        for parity_key in ev.PROVENANCE_TO_PARITY_INPUT.values():
+            with self.assertRaisesRegex(ev.StoreIntegrityError, "provenance", msg=parity_key):
+                self.verify(inputs=dict(self.w.current_inputs, **{parity_key: "5" * 64}))
+        with self.assertRaisesRegex(ev.StoreIntegrityError, "raw_series_sha256"):
+            self.verify(raw=dict(self.w.raw_sha, **{self.w.records[0]["id"]: "6" * 64}))
+        short = dict(self.w.raw_sha)
+        short.pop(self.w.records[1]["id"])
+        with self.assertRaisesRegex(ev.StoreIntegrityError, "no runtime manifest"):
+            self.verify(raw=short)
+        with self.assertRaises(ev.StoreIntegrityError):
+            self.verify(inputs={k: v for k, v in self.w.current_inputs.items() if k != "s7_p1"})
+
+    def test_store_with_stale_raw_hash_or_no_provenance_is_rejected(self):
+        for mode in ("top_level_raw", "provenance_raw", "no_provenance"):
+            copy_dir = self.tmp / mode
+            shutil.copytree(self.w.dir_h2, copy_dir)
+            sid = self.w.records[2]["id"]
+            path = stream.score_store_dir(copy_dir, sid) / "meta.json"
+            meta = json.loads(path.read_text())
+            if mode == "top_level_raw":
+                meta["raw_series_sha256"] = "7" * 64
+            elif mode == "provenance_raw":
+                meta["provenance"]["raw_series_sha256"] = "7" * 64
+            else:
+                meta.pop("provenance")
+            path.write_text(json.dumps(meta, sort_keys=True))
+            store = ev.PointScoreStore(copy_dir, self.w.records, verify_all_scores=False,
+                                       verify_fusion=False)
+            with self.assertRaises(ev.StoreIntegrityError, msg=mode):
+                self.verify(store=store)
+
+
+class SensitivityFusionTests(WorldTestCase):
+    def test_all_48_visual_arms_x_weights_are_recomputed(self):
+        names = ev.all_visual_arm_names()
+        self.assertEqual(len(names), 48)
+        self.assertEqual(self.w.store.catalog.n_total, 48 + 2 + 48 * 2 * 3)
+
+    def _tamper(self, arm, sid_pick):
+        copy_dir = self.tmp / ("tamper_" + arm)
+        shutil.copytree(self.w.dir_h2, copy_dir)
+        sid = sid_pick
+        directory = stream.score_store_dir(copy_dir, sid)
+        meta = json.loads((directory / "meta.json").read_text())
+        values = np.load(directory / f"{arm}.npy").copy()
+        values[3] += 0.125  # hash-consistent but semantically wrong
+        meta["point_scores"][arm] = stream._write_point_score(
+            directory / f"{arm}.npy", values, n_points=ss.LENGTH)
+        (directory / "meta.json").write_text(json.dumps(meta, sort_keys=True))
+        subset = [r for r in self.w.records if r["id"] == sid]
+        return copy_dir, subset
+
+    def test_semantically_wrong_sensitivity_fusion_with_a_consistent_hash_is_rejected(self):
+        open_sid = next(r["id"] for r in self.w.records if self.w.store.h1_gate_open[r["id"]])
+        closed_sid = self.w.closed_ids[0]
+        for arm, sid in (
+            ("B0__H1_fusion_w30", open_sid), ("R2__T7_k3__H2_fusion_w70", open_sid),
+            ("sens_R2_q05__T7_k5__H1_fusion_w70", open_sid),
+            ("sens_R1a_gap960__H2_fusion_w30", closed_sid),
+            ("sens_R2_q20__H1_fusion_w30", closed_sid),  # closed gate: must equal visual
+        ):
+            copy_dir, subset = self._tamper(arm, sid)
+            with self.assertRaisesRegex(ev.StoreIntegrityError, "disagrees", msg=arm):
+                ev.PointScoreStore(copy_dir, subset, verify_all_scores=True)
+
+    def test_untampered_copy_still_loads(self):
+        sid = self.w.records[0]["id"]
+        ev.PointScoreStore(
+            self.w.dir_h2, [r for r in self.w.records if r["id"] == sid],
+            verify_all_scores=True,
+        )
 
 
 class SimpleNamespaceModule:
@@ -1264,8 +1453,16 @@ class SimpleNamespaceModule:
         self.__dict__.update(kwargs)
 
 
+def unlocked_lock(tmp: Path, digests=None) -> lk.EvaluationLock:
+    """A lock opened through the real unlock-file path (arbitrary matching bindings)."""
+    lock = lk.EvaluationLock(lk.Ledger(None))
+    bindings = {k: "a" * 64 for k in lk.REQUIRED_BINDINGS}
+    lock.unlock_from_file(write_unlock(tmp, bindings), required_bindings=bindings)
+    return lock
+
+
 class OfficialEvaluatorAdapterTests(unittest.TestCase):
-    """``make_official_evaluator`` maps harness rows to the fail-closed status contract."""
+    """The gated official adapter maps harness rows to the fail-closed status contract."""
 
     @staticmethod
     def _fake(rows_for):
@@ -1278,10 +1475,14 @@ class OfficialEvaluatorAdapterTests(unittest.TestCase):
 
     def _evaluate(self, rows_for):
         records = {"s": {"dataset": "TSB-AD-U", "family": "f", "train_end": 1}}
-        fn = ev.make_official_evaluator(
-            Path("."), records, Path("."), s4_metrics=self._fake(rows_for)
-        )
-        return fn("s", np.zeros(4, dtype=np.float32))
+        with tempfile.TemporaryDirectory() as tmp:
+            lock = unlocked_lock(Path(tmp))
+            gate = ev.make_gated_official_metric(
+                lock, Path("."), records, Path("."), expected_b0_sha256={},
+                s4_metrics=self._fake(rows_for),
+            )
+            return gate("s", np.zeros(4, dtype=np.float32), arm="R1a",
+                        scope="phase1_selection")
 
     @staticmethod
     def _row(metric, value, scope="whole_series", method="S7_A4"):
@@ -1389,12 +1590,12 @@ class CliIntegrationTests(WorldTestCase):
         self._contextlib, self._io = contextlib, io
         w = self.w
         t = self.tmp
-        (t / "harness").mkdir()
-        (t / "harness" / "s4_metrics.py").write_text(_STUB_HARNESS.format(here=str(HERE)))
+        self.stub_paths = ss.write_stub_inputs(t / "inputs", w.records)
+        (t / "inputs" / "harness" / "s4_metrics.py").write_text(
+            _STUB_HARNESS.format(here=str(HERE)))
         (t / "data").mkdir()
         for sid, y in w.labels.items():
             np.savez(t / "data" / f"{sid}.npz", label=y, x=np.arange(len(y), dtype=float))
-        (t / "parity.json").write_text(json.dumps(ParityFixture.make(w)))
         rows = []
         methods = {"PCW_x30": None, **self.LEGACY}
         for sid in w.store.valid_ids:
@@ -1412,16 +1613,11 @@ class CliIntegrationTests(WorldTestCase):
             for method, value in methods.items():
                 rows.append({"id": sid, "method": method,
                              "VUS-PR": 0.3 if value is None else value})
-        pd.DataFrame(rows).to_csv(t / "official.csv", index=False)
-        pd.DataFrame({
-            "id": eva350, "dataset": "TSB-AD-U", "eva_member": True,
-            "source_file": [f"eva{i}.csv" for i in range(350)],
-        }).to_csv(t / "manifest.csv", index=False)
-        pd.DataFrame({
-            "series_id": [f"eva{i}.csv" for i in range(350)], "dataset": "TSB-AD-U",
-            "group_id": [f"eg{i // 2}" for i in range(350)],
-        }).to_csv(t / "groups.csv", index=False)
-        (t / "lineage.csv").write_text("group\n")
+        pd.DataFrame(rows).to_csv(self.stub_paths["official_table"], index=False)
+        self.current_inputs = ev.current_parity_inputs(**self.stub_paths)
+        (t / "parity.json").write_text(json.dumps(make_parity(w, self.current_inputs)))
+        (t / "alias_harness.py").write_text(
+            "KEYS = ['AP_x30_ovl_PONLY', 'AP_k3_ovl_PCW_PONLY', 'AP_x30_ovl_PCW_PONLY']")
         (t / "analyze_dev_core.py").write_text(ANALYZE_STUB)
         (t / "S4_REPORT.md").write_text(
             "methods: " + " ".join(["RAW_x30", "PCW_x30", "PCW_k3", "MatrixProfile",
@@ -1429,7 +1625,8 @@ class CliIntegrationTests(WorldTestCase):
         )
         self.alias_record = t / "alias_check.json"
         self.alias_record.write_text(json.dumps(aliases.build_record(
-            t / "official.csv", t / "analyze_dev_core.py", t / "S4_REPORT.md"
+            self.stub_paths["official_table"], t / "analyze_dev_core.py",
+            t / "S4_REPORT.md", t / "alias_harness.py",
         )))
         patches = [
             mock.patch.object(
@@ -1446,11 +1643,17 @@ class CliIntegrationTests(WorldTestCase):
 
     def argv(self, *extra, mode="b0-only"):
         t = self.tmp
+        p = self.stub_paths
         return [
-            "--manifest", str(t / "manifest.csv"), "--groups", str(t / "groups.csv"),
-            "--lineage", str(t / "lineage.csv"), "--data-dir", str(t / "data"),
-            "--harness-dir", str(t / "harness"),
-            "--official-per-series", str(t / "official.csv"),
+            "--manifest", str(p["manifest"]), "--groups", str(p["groups"]),
+            "--lineage", str(p["lineage"]), "--data-dir", str(t / "data"),
+            "--harness-dir", str(p["harness_dir"]), "--metrics-dir", str(p["metrics_dir"]),
+            "--s4-artifact-manifest", str(p["s4_artifact_manifest"]),
+            "--lab-path", str(p["lab_path"]), "--hydra-repo", str(p["hydra_repo"]),
+            "--alias-analyze", str(t / "analyze_dev_core.py"),
+            "--alias-report", str(t / "S4_REPORT.md"),
+            "--alias-harness", str(t / "alias_harness.py"),
+            "--official-per-series", str(p["official_table"]),
             "--parity-json", str(t / "parity.json"),
             "--score-dir", str(self.w.dir_h2), "--output-dir", str(self.out),
             "--mode", mode, *extra,
@@ -1538,13 +1741,13 @@ class CliIntegrationTests(WorldTestCase):
 
     def test_loader_helpers(self):
         ids = {r["id"] for r in self.w.records}
-        s4 = runner.load_s4_per_series(self.tmp / "official.csv", ids)
+        s4 = runner.load_s4_per_series(self.stub_paths["official_table"], ids)
         self.assertEqual(set(s4), {"B0_PCW_x30", *self.LEGACY})
         self.assertEqual(len(s4["B0_PCW_x30"]), len(ids))
-        eva_ids, groups = runner.full_eva350(self.tmp / "manifest.csv", self.tmp / "groups.csv")
+        eva_ids, groups = runner.full_eva350(self.stub_paths["manifest"], self.stub_paths["groups"])
         self.assertEqual((len(eva_ids), len(set(groups.values()))), (350, 175))
         with self.assertRaises(ValueError):
-            runner.load_s4_per_series(self.tmp / "manifest.csv", ids)
+            runner.load_s4_per_series(self.stub_paths["manifest"], ids)
 
 
 class ZeroEventTests(WorldTestCase):
@@ -1733,6 +1936,12 @@ class AliasCheckTests(unittest.TestCase):
         args.update(overrides)
         return aliases.build_record(**args)
 
+    def verify(self, path):
+        return aliases.verify_record(
+            path, self.t / "table.csv", analyze=self.t / "analyze.py",
+            report=self.t / "report.md", harness=self.t / "harness.py",
+        )
+
     def test_passes_and_binds_to_the_table_hash(self):
         rec = self.record()
         self.assertEqual(rec["status"], "passed")
@@ -1740,15 +1949,46 @@ class AliasCheckTests(unittest.TestCase):
         self.assertEqual(rec["columns_read_from_s4_table"], ["id", "method", "(header)"])
         path = self.t / "rec.json"
         path.write_text(json.dumps(rec))
-        aliases.verify_record(path, self.t / "table.csv")
+        self.verify(path)
         with (self.t / "table.csv").open("a") as stream:
             stream.write("s9,PCW_x30,0.1,defined\n")
         with self.assertRaisesRegex(PermissionError, "stale"):
-            aliases.verify_record(path, self.t / "table.csv")
+            self.verify(path)
         rec["status"] = "failed"
         path.write_text(json.dumps(rec))
         with self.assertRaises(PermissionError):
-            aliases.verify_record(path, self.t / "table.csv")
+            self.verify(path)
+
+    def test_record_is_stale_if_any_other_input_changes_after_it_was_written(self):
+        path = self.t / "rec.json"
+        path.write_text(json.dumps(self.record()))
+        self.verify(path)
+        for name, key in (("analyze.py", "analyze_dev_core_sha256"),
+                          ("report.md", "s4_report_sha256"),
+                          ("harness.py", "s4_vit4ts_sha256")):
+            target = self.t / name
+            original = target.read_text()
+            target.write_text(original + "\n# edited after the record was written\n")
+            try:
+                with self.assertRaisesRegex(PermissionError, key):
+                    self.verify(path)
+            finally:
+                target.write_text(original)
+            self.verify(path)
+        # a record made without the harness cannot be verified with one (and vice versa)
+        path.write_text(json.dumps(self.record(harness=None)))
+        with self.assertRaisesRegex(PermissionError, "s4_vit4ts_sha256"):
+            self.verify(path)
+
+    def test_checks_are_rerun_on_the_current_files(self):
+        path = self.t / "rec.json"
+        rec = self.record()
+        # forge a record whose hashes match files that actually fail the checks
+        (self.t / "report.md").write_text("nothing documented")
+        rec["inputs"]["s4_report_sha256"] = aliases.sha256_file(self.t / "report.md")
+        path.write_text(json.dumps(rec))
+        with self.assertRaisesRegex(PermissionError, "fail on the current files"):
+            self.verify(path)
 
     def _failed(self, rec):
         self.assertEqual(rec["status"], "failed")
@@ -1827,6 +2067,100 @@ class AliasCheckTests(unittest.TestCase):
         self.assertEqual(out["B0_PCW_x30"]["a"], {"VUS-PR": 0.4, "metric_status": "ok"})
         self.assertEqual(out["B0_PCW_x30"]["b"]["metric_status"], "undefined_no_positive_events")
         self.assertNotIn("RAW_x30", out)  # a score-key spelling is not a method name
+
+
+class EvaluatorBypassTests(WorldTestCase):
+    """S7-A4 review 6.1: no public name yields an ungated candidate-scoring callable."""
+
+    def _locked_gate(self, calls):
+        lock = lk.EvaluationLock(lk.Ledger(None))
+        stub = SimpleNamespaceModule(
+            load_record=lambda d, sid: calls.append("load") or {
+                "label": np.array([0, 1, 0, 1]), "x": np.arange(4.0)},
+            evaluate_one=lambda *a: calls.append("evaluate") or [],
+        )
+        records = {self.w.records[0]["id"]: {"dataset": "x", "family": "f", "train_end": 1}}
+        sid = self.w.records[0]["id"]
+        gate = ev.make_gated_official_metric(
+            lock, Path("."), records, Path("."),
+            expected_b0_sha256={sid: lk.score_sha256(self.w.store.b0(sid))},
+            s4_metrics=stub,
+        )
+        return lock, gate, sid
+
+    def test_no_public_name_exposes_a_raw_evaluator(self):
+        self.assertFalse(hasattr(ev, "make_official_evaluator"))
+        for module in (ev, lk, runner):
+            for name in dir(module):
+                if name.startswith("_"):
+                    continue
+                self.assertNotRegex(name, r"(?i)raw_?evaluator|official_?evaluator", msg=name)
+        # the only public constructor returns a gate, never a bare callable
+        self.assertIn("make_gated_official_metric", dir(ev))
+        _lock, gate, _sid = self._locked_gate([])
+        self.assertIsInstance(gate, lk.GatedMetric)
+
+    def test_locked_gate_refuses_candidates_before_any_harness_call(self):
+        calls: list[str] = []
+        lock, gate, sid = self._locked_gate(calls)
+        for arm, ref, t7 in (("R1a", "R1a", False), ("B0__T7_k3", None, True)):
+            with self.assertRaises(lk.EvaluationLockError):
+                gate(sid, self.w.store.visual(sid, ref, t7), arm=arm, scope="b0_parity")
+        with self.assertRaises(lk.EvaluationLockError):
+            gate(sid, self.w.store.b0(sid), arm="B0", scope="phase1_selection")
+        self.assertEqual(calls, [])
+        gate(sid, self.w.store.b0(sid), arm="B0", scope="b0_parity")  # the one allowed call
+        self.assertEqual(calls, ["load", "evaluate"])
+
+    def test_private_raw_evaluator_is_useless_without_a_live_token(self):
+        calls: list[str] = []
+        lock, gate, sid = self._locked_gate(calls)
+        raw = gate._raw  # an attacker who reaches into the object
+        score = self.w.store.visual(sid, "R1a", False)
+        digest = lk.score_sha256(score)
+        with self.assertRaises(lk.EvaluationLockError):
+            raw(sid, score)  # no token
+        with self.assertRaises(lk.EvaluationLockError):
+            raw(sid, score, token=object())  # forged
+        with self.assertRaises(lk.EvaluationLockError):  # lock refuses to mint one
+            lock.issue_token(sid, "R1a", "phase1_selection", digest)
+        other_lock = unlocked_lock(self.tmp)
+        foreign = other_lock.issue_token(sid, "R1a", "phase1_selection", digest)
+        with self.assertRaises(lk.EvaluationLockError):  # token from a different lock
+            raw(sid, score, token=foreign)
+        # a legitimate B0 token cannot be reused, nor applied to another score
+        b0 = self.w.store.b0(sid)
+        token = lock.issue_token(sid, "B0", "b0_parity", lk.score_sha256(b0))
+        with self.assertRaises(lk.EvaluationLockError):
+            raw(sid, score, token=token)  # different input than issued for
+        token = lock.issue_token(sid, "B0", "b0_parity", lk.score_sha256(b0))
+        raw(sid, b0, token=token)
+        with self.assertRaises(lk.EvaluationLockError):
+            raw(sid, b0, token=token)  # single use
+        self.assertEqual(calls.count("evaluate"), 1)
+        # an attacker-chosen digest registry cannot be installed after the fact
+        with self.assertRaises(ValueError):
+            lock.bind_b0_digests({sid: digest})
+        with self.assertRaises(lk.EvaluationLockError):
+            lock.issue_token(sid, "B0", "b0_parity", digest)
+
+    def test_unlocking_enables_candidates_only_through_the_gate(self):
+        calls: list[str] = []
+        lock = unlocked_lock(self.tmp)
+        stub = SimpleNamespaceModule(
+            load_record=lambda d, sid: calls.append("load") or {
+                "label": np.array([0, 1, 0, 1]), "x": np.arange(4.0)},
+            evaluate_one=lambda *a: calls.append("evaluate") or [],
+        )
+        sid = self.w.records[0]["id"]
+        gate = ev.make_gated_official_metric(
+            lock, Path("."), {sid: {"dataset": "x", "family": "f", "train_end": 1}}, Path("."),
+            expected_b0_sha256={sid: lk.score_sha256(self.w.store.b0(sid))}, s4_metrics=stub,
+        )
+        gate(sid, self.w.store.visual(sid, "R1a", False), arm="R1a", scope="phase1_selection")
+        self.assertEqual(calls, ["load", "evaluate"])
+        events = [e for e in lock.ledger.events if e["event"] == "official_metric"]
+        self.assertEqual([e["arm"] for e in events], ["R1a"])
 
 
 if __name__ == "__main__":

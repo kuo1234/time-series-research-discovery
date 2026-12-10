@@ -155,6 +155,12 @@ def fused_arm_key(visual_key: str, expert: str, pct: int = PRIMARY_FUSION_PCT) -
     return f"{visual_key}__{expert}_fusion_w{int(pct):02d}"
 
 
+def all_visual_arm_names() -> set[str]:
+    """The 48 stored visual arms (12 reference variants x {pcw_k1, T7 k1/k3/k5})."""
+    base = set(stream.preregistered_reference_variants())
+    return base | {f"{n}__T7_k{k}" for n in base for k in stream.T7_POOL_SENSITIVITY}
+
+
 PRIMARY_VISUAL_ARMS = tuple(
     visual_arm_key(reference, use_t7)
     for reference in (None, *PRIMARY_R)
@@ -376,29 +382,42 @@ class PointScoreStore:
             self._verify_fusion(sid, arrays, availability, hydra)
 
     def _verify_fusion(self, sid, arrays, availability, hydra) -> None:
-        """Stored H arms must agree with the S7-A4 semantics (no re-fusing B0)."""
+        """Every stored H arm (primary w50 *and* sensitivity w30/w70, all 48 visual
+        arms) must equal the recomputed sequence-wise rank fusion, or the current
+        visual score itself when the H1 gate is closed (no re-fusing of B0)."""
         experts = ("H1", "H2") if hydra else ("H1",)
+        visual_names = sorted(all_visual_arm_names())
+        rank_cache: dict[str, np.ndarray] = {}
+
+        def array(name: str) -> np.ndarray:
+            return arrays[name] if name in arrays else self._read_arm(sid, name)
+
+        def rank(name: str) -> np.ndarray:
+            if name not in rank_cache:
+                rank_cache[name] = s7.rank_percentile(array(name))
+            return rank_cache[name]
+
         for expert in experts:
             gated_off = expert == "H1" and availability["H1"] == "gated_off"
-            for visual in PRIMARY_VISUAL_ARMS:
-                stored = arrays[fused_arm_key(visual, expert)]
-                if gated_off:
-                    expected = arrays[visual]
-                else:
-                    expected = np.asarray(
-                        s7.fuse_rank_scores(
-                            arrays[visual], arrays[expert], PRIMARY_FUSION_WEIGHT
-                        ), dtype=np.float32,
-                    )
-                if not np.array_equal(stored, expected):
-                    raise StoreIntegrityError(
-                        f"{sid}: stored {fused_arm_key(visual, expert)} disagrees with "
-                        "recomputed rank fusion / gate-off no-op"
-                    )
-            if gated_off and not np.array_equal(arrays["H1"], arrays["B0"]):
+            if gated_off and not np.array_equal(array("H1"), array("B0")):
                 raise StoreIntegrityError(
                     f"{sid}: gated-off H1 file is expected to hold the B0 copy"
                 )
+            for visual in visual_names:
+                for weight in stream.EXPERT_FUSION_WEIGHTS:
+                    key = f"{visual}__{expert}_fusion_w{int(round(weight * 100)):02d}"
+                    if gated_off:
+                        expected = array(visual)
+                    else:
+                        expected = (
+                            (1.0 - weight) * rank(visual) + weight * rank(expert)
+                        ).astype(np.float32)
+                    if not np.array_equal(array(key), expected):
+                        raise StoreIntegrityError(
+                            f"{sid}: stored {key} disagrees with recomputed rank "
+                            "fusion / gate-off no-op"
+                        )
+            rank_cache.pop(expert, None)
 
     # ---- primary accessors (the only things selection/OOF code may call) ---
     def series_length(self, sid: str) -> int:
@@ -484,19 +503,29 @@ def eva_ids_of(records: Sequence[Mapping]) -> tuple[str, ...]:
 # Official metric callable (copy of S7_P1.official_metric_fn's body, unguarded;
 # every call must go through GatedMetric)
 # --------------------------------------------------------------------------
-def make_official_evaluator(
+def _make_official_evaluator(
+    lock: EvaluationLock,
     data_dir: Path,
     records_by_id: Mapping[str, Mapping],
     harness_dir: Path,
     *,
     method_name: str = "S7_A4",
     s4_metrics=None,
-) -> Callable[[str, np.ndarray], dict]:
+) -> Callable[..., dict]:
+    """Private: the raw official-metric adapter.  Body mirrors ``S7_P1.official_metric_fn``.
+
+    It refuses to compute unless the caller presents the single-use token that
+    ``lock.issue_token`` minted for exactly this (series, score) input, so a
+    reference to it is useless without an authorized lock.  Use
+    ``make_gated_official_metric`` instead of calling this directly.
+    """
     if s4_metrics is None:
         sys.path.insert(0, str(Path(harness_dir).resolve()))
         import s4_metrics  # type: ignore
 
-    def evaluate(sid: str, score_f32: np.ndarray) -> dict:
+    def evaluate(sid: str, score_f32: np.ndarray, *, token=None) -> dict:
+        values = np.ascontiguousarray(np.asarray(score_f32, dtype=np.float32))
+        lock.consume_token(token, str(sid), score_sha256(values))
         row = records_by_id[str(sid)]
         record = s4_metrics.load_record(Path(data_dir), str(sid))
         output = s4_metrics.evaluate_one(
@@ -506,7 +535,7 @@ def make_official_evaluator(
             ),
             np.asarray(record["label"], dtype=np.uint8),
             np.asarray(record["x"], dtype=np.float64),
-            {method_name: np.asarray(score_f32, dtype=np.float64)},
+            {method_name: np.asarray(values, dtype=np.float64)},
         )
         result: dict[str, object] = {}
         errors, status = [], []
@@ -530,7 +559,26 @@ def make_official_evaluator(
             result["metric_status"] = "ok"
         return result
 
+    evaluate.requires_auth_token = True  # type: ignore[attr-defined]
     return evaluate
+
+
+def make_gated_official_metric(
+    lock: EvaluationLock,
+    data_dir: Path,
+    records_by_id: Mapping[str, Mapping],
+    harness_dir: Path,
+    *,
+    expected_b0_sha256: Mapping[str, str],
+    method_name: str = "S7_A4",
+    s4_metrics=None,
+) -> GatedMetric:
+    """The only public constructor of an official-metric callable (always gated)."""
+    raw = _make_official_evaluator(
+        lock, data_dir, records_by_id, harness_dir,
+        method_name=method_name, s4_metrics=s4_metrics,
+    )
+    return GatedMetric(raw, lock, expected_b0_sha256=expected_b0_sha256)
 
 
 # --------------------------------------------------------------------------
@@ -1399,10 +1447,88 @@ def descriptive_mechanism(
 # --------------------------------------------------------------------------
 # B0 endpoint-parity artefact check (store-based; replaces the token-cache check)
 # --------------------------------------------------------------------------
+PROVENANCE_TO_PARITY_INPUT = {
+    # store ``provenance`` key -> key in the parity JSON's ``input_sha256``
+    "manifest_sha256": "dev_manifest",
+    "groups_sha256": "groups_manifest",
+    "lineage_sha256": "lineage_exclusion",
+    "s4_artifact_manifest_sha256": "s4_artifact_manifest",
+    "lab_period_source_sha256": "lab_period_source",
+    "hydra_source_sha256": "hydra_source_tree",
+    "s4_vit4ts_sha256": "s4_vit4ts",
+    "s7_p1_sha256": "s7_p1",
+    "s7_encode_helpers_sha256": "s7_encode_helpers",
+    "s7_streaming_scores_sha256": "s7_streaming_scores",
+    "encode_s7_stream_sha256": "s7_stream_encoder",
+}
+
+
+def current_parity_inputs(
+    *, manifest: Path, groups: Path, lineage: Path, official_table: Path,
+    harness_dir: Path, metrics_dir: Path, s4_artifact_manifest: Path,
+    lab_path: Path, hydra_repo: Path,
+) -> dict[str, str]:
+    """Recompute the parity checker's input fingerprint from the files used *now*.
+
+    Uses S7_P1's own ``parity_input_sha256`` (read-only import) so the two can
+    never drift apart.
+    """
+    import encode_s7_tokens as s7_encoder  # S7_P1 module, imported read-only
+
+    return s7_encoder.parity_input_sha256(
+        manifest=Path(manifest), s4_artifact_manifest=Path(s4_artifact_manifest),
+        groups=Path(groups), lineage=Path(lineage), official_table=Path(official_table),
+        harness_dir=Path(harness_dir), metrics_dir=Path(metrics_dir),
+        lab_path=Path(lab_path), hydra_repo=Path(hydra_repo),
+    )
+
+
+def verify_store_provenance(
+    store: PointScoreStore,
+    current_inputs: Mapping[str, str],
+    raw_series_sha256_by_id: Mapping[str, str],
+) -> dict:
+    """Bind the store to the files/manifest used at run time (S7-A4 review 6.2)."""
+    checked = 0
+    for sid in store.valid_ids:
+        meta = store.meta[sid]
+        provenance = meta.get("provenance")
+        if not isinstance(provenance, dict):
+            raise StoreIntegrityError(f"{sid}: store lacks a provenance record")
+        for key, parity_key in PROVENANCE_TO_PARITY_INPUT.items():
+            if parity_key not in current_inputs:
+                raise StoreIntegrityError(f"current inputs lack {parity_key!r}")
+            if provenance.get(key) != current_inputs[parity_key]:
+                raise StoreIntegrityError(
+                    f"{sid}: store provenance {key} differs from the file used now "
+                    f"({parity_key})"
+                )
+        expected_raw = raw_series_sha256_by_id.get(sid)
+        if expected_raw is None:
+            raise StoreIntegrityError(f"{sid}: no runtime manifest raw-series SHA-256")
+        if (
+            meta.get("raw_series_sha256") != expected_raw
+            or provenance.get("raw_series_sha256") != expected_raw
+        ):
+            raise StoreIntegrityError(
+                f"{sid}: store raw_series_sha256 differs from the runtime manifest"
+            )
+        checked += 1
+    return {"n_series_checked": checked, "checked_keys": sorted(PROVENANCE_TO_PARITY_INPUT)}
+
+
+def _exact_float(value, what: str, sid: str) -> float:
+    try:
+        return float(value)
+    except (TypeError, ValueError) as exc:
+        raise FailClosedError(f"{sid}: parity {what} is not numeric") from exc
+
+
 def check_parity_against_store(
     parity: Mapping, records: Sequence[Mapping], store: PointScoreStore,
+    *, current_inputs: Mapping[str, str],
 ) -> dict:
-    """Validate the Stage 7 B0 parity JSON against this cohort and this store."""
+    """Validate the Stage 7 B0 parity JSON against this cohort, store and inputs."""
     if parity.get("status") != "passed":
         raise FailClosedError("S7 B0 endpoint parity has not passed")
     ids = {str(r["id"]) for r in records}
@@ -1412,30 +1538,51 @@ def check_parity_against_store(
         )
     if int(parity.get("n_over_tolerance", -1)) != 0 or int(parity.get("n_pending_ids", -1)) != 0:
         raise FailClosedError("parity has over-tolerance or pending IDs")
-    if float(parity.get("tolerance", float("inf"))) > B0_PARITY_TOLERANCE:
+    tolerance = _exact_float(parity.get("tolerance", float("inf")), "tolerance", "*")
+    if tolerance > B0_PARITY_TOLERANCE:
         raise FailClosedError("parity tolerance exceeds 1e-6")
-    max_diff = float(parity.get("max_absolute_difference", float("inf")))
+    max_diff = _exact_float(
+        parity.get("max_absolute_difference", float("inf")), "max difference", "*"
+    )
     if not math.isfinite(max_diff) or max_diff > B0_PARITY_TOLERANCE:
         raise FailClosedError("parity max difference exceeds 1e-6")
+    if parity.get("input_sha256") != dict(current_inputs):
+        raise FailClosedError(
+            "parity input_sha256 differs from the inputs used now (stale parity)"
+        )
     rows = parity.get("per_series_B0_only")
     if not isinstance(rows, list):
         raise FailClosedError("parity lacks per-series rows")
     by_id = {str(row.get("id")): row for row in rows}
     if len(by_id) != len(rows) or set(by_id) != ids:
         raise FailClosedError("parity per-series IDs do not match the cohort")
+    defined_diffs = []
     for sid, row in by_id.items():
         if row.get("status") != "ok":
             raise FailClosedError(f"{sid}: parity row not ok")
+        official = _exact_float(row.get("official_S4_BENCH_PCW_x30_VUS-PR"), "official value", sid)
+        recomputed = _exact_float(row.get("recomputed_S7_B0_VUS-PR"), "recomputed value", sid)
+        diff = _exact_float(row.get("absolute_difference"), "absolute_difference", sid)
+        if row.get("input_sha256") != dict(current_inputs):
+            raise FailClosedError(f"{sid}: parity row input_sha256 is stale")
         undefined = bool(row.get("both_undefined"))
         if undefined:
             if str(row.get("metric_status", "")) != "undefined_no_positive_events":
                 raise FailClosedError(f"{sid}: invalid undefined parity row")
+            if math.isfinite(official) or math.isfinite(recomputed) or diff != 0.0:
+                raise FailClosedError(f"{sid}: undefined parity row has finite values")
         else:
             if str(row.get("metric_status", "")) != "ok":
                 raise FailClosedError(f"{sid}: non-ok parity metric status")
-            diff = float(row.get("absolute_difference", float("nan")))
-            if not math.isfinite(diff) or diff > B0_PARITY_TOLERANCE:
+            if not (math.isfinite(official) and math.isfinite(recomputed) and math.isfinite(diff)):
+                raise FailClosedError(f"{sid}: parity values are not finite")
+            if diff != abs(official - recomputed):
+                raise FailClosedError(
+                    f"{sid}: parity absolute_difference is not |official - recomputed|"
+                )
+            if diff > B0_PARITY_TOLERANCE:
                 raise FailClosedError(f"{sid}: parity difference exceeds 1e-6")
+            defined_diffs.append(diff)
         if sid in store.meta:
             meta = store.meta[sid]
             if (
@@ -1443,6 +1590,13 @@ def check_parity_against_store(
                 or row.get("image_sha256") != meta.get("image_sha256")
             ):
                 raise FailClosedError(f"{sid}: parity row is stale relative to the store")
+            stored_b0 = meta["point_scores"]["B0"]["point_score_sha256"]
+            if row.get("b0_point_score_sha256") != stored_b0:
+                raise FailClosedError(
+                    f"{sid}: parity b0_point_score_sha256 differs from the store's B0"
+                )
+    if defined_diffs and max(defined_diffs) != max_diff:
+        raise FailClosedError("parity max_absolute_difference disagrees with its rows")
     return {"n_ids": len(ids), "max_absolute_difference": max_diff}
 
 
