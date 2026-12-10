@@ -58,6 +58,23 @@ ADMISSION_CORRELATION = 0.5
 EXPECTED_EVA_POPULATION = 343
 EXPECTED_ELIGIBLE = 589
 B0_PARITY_TOLERANCE = 1e-6
+INTERACTION_SEED = 202712100703  # S7-A5 item 3: separate from the outer seed 202712100701
+LEGACY_EVA_METHODS = {
+    # Eva-table row name -> method name in the S4_BENCH per-series table
+    "B0_PCW_x30": "PCW_x30",
+    "RAW_x30": "RAW_x30",
+    "PCW_k3": "PCW_k3",
+    "MatrixProfile": "MatrixProfile",
+    "Sub_PCA": "Sub_PCA",
+    "discord_multiscale": "discord_multiscale",
+    "NUM_knn1_m4": "NUM_knn1_m4",
+}
+# S4 score keys (in analyze_dev_core.METHOD_KEYS) that the S7 documents refer to
+LEGACY_SCORE_KEY_CLAIMS = {
+    "RAW_x30": "score_AP_x30_ovl_PONLY",
+    "PCW_k3": "score_AP_k3_ovl_PCW_PONLY",
+    "PCW_x30": "score_AP_x30_ovl_PCW_PONLY",
+}
 
 R_SENSITIVITY_ARMS = {
     "R1a": ("sens_R1a_gap960",),
@@ -72,6 +89,13 @@ CI_LABEL = "conditional_exploratory_interval"
 CI_NOTE = (
     "外折 bootstrap CI 是『固定折與固定選擇下的條件性探索區間』：只重抽來源組，"
     "不重新執行選擇器；結論限於已曝光 DEV 上的巢狀估計。另報五折選擇頻率。"
+)
+H_NOT_ADMITTED_NOTE = (
+    "H 未被准入只代表『此准入政策下未被准入』（含 active_insufficient），"
+    "不是『該專家沒有互補性』。"
+)
+ZERO_EVENT_NOTE = (
+    "零事件序列（標籤無正例）在任何臂的指標之前依標籤移除並單獨揭露，不計入 2% 上限。"
 )
 R1B_NOTE = (
     "R1b 是『固定的不同時間區塊』上的 block-min；區塊依起點切成固定寬度，"
@@ -245,6 +269,7 @@ class PointScoreStore:
         verify_all_scores: bool = True,
         verify_fusion: bool = True,
         max_failure_fraction: float = s7.FAIL_CLOSED_MAX_FRACTION,
+        enforce_cap: bool = True,
     ):
         self.score_dir = Path(score_dir)
         self.records = [dict(row) for row in records]
@@ -266,7 +291,7 @@ class PointScoreStore:
             )
         self.valid_ids = tuple(sid for sid in ids if sid in self.meta)
         fraction = len(self.failures) / len(ids)
-        if fraction > max_failure_fraction:
+        if enforce_cap and fraction > max_failure_fraction:
             raise FailClosedError(
                 f"store failures {len(self.failures)}/{len(ids)} ({fraction:.4%}) exceed "
                 f"{max_failure_fraction:.2%}; stop and report to the main model"
@@ -612,11 +637,14 @@ def common_failure_mask(
     *,
     max_fraction: float = s7.FAIL_CLOSED_MAX_FRACTION,
     applicable: Mapping[str, set[str]] | None = None,
+    pool_size: int | None = None,
 ) -> tuple[list[Mapping], list[dict]]:
     """A series failing in *any* arm is removed from *all* arms and counted.
 
     ``applicable[arm]`` restricts an arm to the series where it is defined (the
-    expert-only arm of a closed H1 gate has no metric by design).
+    expert-only arm of a closed H1 gate has no metric by design).  ``pool_size`` is
+    the denominator of the 2 % cap (S7-A5: the 589-ID pool, not the cohort left
+    after the label-based zero-event removal).
     """
     ids = [str(row["id"]) for row in records]
     if not ids:
@@ -652,10 +680,11 @@ def common_failure_mask(
                 if not math.isfinite(value):
                     failures[sid].append({"arm": arm, "reason": f"non_finite_{key}"})
     excluded = [{"id": sid, "reasons": failures[sid]} for sid in ids if failures[sid]]
-    fraction = len(excluded) / len(ids)
+    denominator = int(pool_size) if pool_size is not None else len(ids)
+    fraction = len(excluded) / denominator
     if fraction > max_fraction:
         raise FailClosedError(
-            f"common failure mask excludes {len(excluded)}/{len(ids)} ({fraction:.4%}) "
+            f"common failure mask excludes {len(excluded)}/{denominator} ({fraction:.4%}) "
             f"> {max_fraction:.2%}; stop and report to the main model"
         )
     drop = {row["id"] for row in excluded}
@@ -983,9 +1012,10 @@ def single_component_rows(
 
 def _bootstrap_summary(
     deltas: Mapping[str, float], groups: Mapping[str, str],
+    *, seed: int = s7.BOOTSTRAP_OUTER_SEED,
 ) -> dict:
     estimate, low, high, _ = s7.paired_group_bootstrap(
-        deltas, groups, replicates=s7.BOOTSTRAP_OUTER, seed=s7.BOOTSTRAP_OUTER_SEED,
+        deltas, groups, replicates=s7.BOOTSTRAP_OUTER, seed=int(seed),
     )
     for name, value in (("estimate", estimate), ("ci95_low", low), ("ci95_high", high)):
         _finite(value, name)
@@ -1084,7 +1114,7 @@ def interaction_table(records: Sequence[Mapping], metrics: MetricTable) -> list[
             if reference is None:
                 ci = {"ci95_low": 0.0, "ci95_high": 0.0}
             else:
-                boot = _bootstrap_summary(per_series, groups)
+                boot = _bootstrap_summary(per_series, groups, seed=INTERACTION_SEED)
                 ci = {"ci95_low": boot["ci95_low"], "ci95_high": boot["ci95_high"]}
             rows.append({
                 "scope": scope,
@@ -1096,6 +1126,7 @@ def interaction_table(records: Sequence[Mapping], metrics: MetricTable) -> list[
                 "n_series": len(ids), "n_groups": len(set(groups.values())),
                 "descriptive_only": True,
                 "ci_label": CI_LABEL,
+                "bootstrap_seed": INTERACTION_SEED,
             })
     return rows
 
@@ -1115,8 +1146,14 @@ def build_common_eva_table(
     max_exclusion_fraction: float = s7.FAIL_CLOSED_MAX_FRACTION,
     comparable_to_eva343: bool = True,
     preexcluded_ids: Iterable[str] = (),
+    zero_event_ids: Iterable[str] = (),
 ) -> dict:
     """Fix the population first; drop any series missing/NaN in *any* arm from all arms.
+
+    ``zero_event_ids`` (S7-A5): label-based zero-event series already removed from
+    ``population_ids`` before any metric; they are disclosed here, count toward
+    the fixed table size (``expected_population`` and the cap denominator, e.g.
+    343) but never toward the exclusion cap.
 
     ``preexcluded_ids`` are series already removed (and counted against the 2 %
     cap on the 589-ID pool) by the global common failure mask.  They stay in the
@@ -1126,9 +1163,13 @@ def build_common_eva_table(
     population = tuple(str(sid) for sid in population_ids)
     if len(population) != len(set(population)):
         raise FailClosedError("duplicate IDs in the table population")
-    if expected_population is not None and len(population) != int(expected_population):
+    zero_event = tuple(str(sid) for sid in zero_event_ids)
+    if set(zero_event) & set(population):
+        raise FailClosedError("zero-event IDs must be removed from the population")
+    full_size = len(population) + len(zero_event)
+    if expected_population is not None and full_size != int(expected_population):
         raise FailClosedError(
-            f"table population has {len(population)} IDs, expected {expected_population}"
+            f"table population has {full_size} IDs, expected {expected_population}"
         )
     if not population:
         raise FailClosedError("empty table population")
@@ -1159,10 +1200,10 @@ def build_common_eva_table(
                 reasons[sid].append({"method": method, "reason": "non_finite_VUS-PR"})
     excluded = [{"id": sid, "reasons": reasons[sid]} for sid in population if reasons[sid]]
     additional = [e for e in excluded if e["id"] not in pre]
-    fraction = len(additional) / len(population)
+    fraction = len(additional) / full_size
     if fraction > max_exclusion_fraction:
         raise FailClosedError(
-            f"{population_label}: common exclusion {len(additional)}/{len(population)} "
+            f"{population_label}: common exclusion {len(additional)}/{full_size} "
             f"({fraction:.4%}) > {max_exclusion_fraction:.2%}; stop and report"
         )
     common = tuple(sid for sid in population if not reasons[sid])
@@ -1203,6 +1244,9 @@ def build_common_eva_table(
         "population_label": population_label,
         "comparable_to_eva343": bool(comparable_to_eva343),
         "n_population": len(population),
+        "n_population_before_zero_event_removal": full_size,
+        "zero_event_removed_ids": list(zero_event),
+        "n_zero_event_removed": len(zero_event),
         "n_common_valid": len(common),
         "common_ids": list(common),
         "excluded": excluded,
@@ -1402,6 +1446,20 @@ def check_parity_against_store(
     return {"n_ids": len(ids), "max_absolute_difference": max_diff}
 
 
+def zero_event_ids(
+    ids: Iterable[str], label_fn: Callable[[str], np.ndarray],
+) -> list[str]:
+    """IDs whose label has no positive point (arm-independent; read before any metric)."""
+    out = []
+    for sid in map(str, ids):
+        labels = np.asarray(label_fn(sid))
+        if labels.ndim != 1 or labels.size == 0:
+            raise FailClosedError(f"{sid}: invalid label vector")
+        if not np.asarray(labels, dtype=bool).any():
+            out.append(sid)
+    return out
+
+
 # --------------------------------------------------------------------------
 # B0-only (locked) report and the Phase 1 orchestration
 # --------------------------------------------------------------------------
@@ -1444,15 +1502,34 @@ def run_phase1(
     include_sensitivity: bool = True,
     include_mechanism: bool = True,
 ) -> dict:
-    """Store -> mask -> 5-fold selection -> OOF -> final -> Eva-343 table."""
+    """Store -> zero-event removal -> mask -> 5-fold selection -> OOF -> final -> Eva table."""
     # The very first action: refuse everything while the lock is closed.
     lock.authorize(arm="phase1", scope="phase1_selection", what="Phase 1 selection")
+    if label_fn is None:
+        raise FailClosedError("label_fn is required for the label-based zero-event removal")
     ledger = lock.ledger
-    records = [dict(r) for r in records]
-    eva_population = eva_ids_of(records)
-    group_by_id_all = {str(r["id"]): str(r["group_id"]) for r in records}
+    pool = [dict(r) for r in records]
+    group_by_id_all = {str(r["id"]): str(r["group_id"]) for r in pool}
+    eva_full = eva_ids_of(pool)
 
-    table = compute_primary_metrics(store, store.valid_ids, gate)
+    # S7-A5 item 1: zero-event series are removed by label, before any arm's metric,
+    # disclosed separately and NOT counted toward the 2 % cap.
+    zero_ids = zero_event_ids((str(r["id"]) for r in pool), label_fn)
+    zero_set = set(zero_ids)
+    records = [r for r in pool if str(r["id"]) not in zero_set]
+    if not records:
+        raise FailClosedError("every series is a zero-event series")
+    zero_eva = [sid for sid in eva_full if sid in zero_set]
+    eva_population = tuple(sid for sid in eva_full if sid not in zero_set)
+    ledger.record(
+        "zero_event_removal", n_pool=len(pool), n_zero_event=len(zero_ids),
+        zero_event_ids=zero_ids, n_zero_event_eva=len(zero_eva),
+        counted_toward_cap=False,
+    )
+
+    table = compute_primary_metrics(
+        store, [sid for sid in store.valid_ids if sid not in zero_set], gate
+    )
     arms = table.by_arm(store.valid_ids)
     applicable = {
         f"expert:{expert}": {
@@ -1462,9 +1539,10 @@ def run_phase1(
     }
     retained, excluded = common_failure_mask(
         records, store.failures, arms, applicable=applicable,
+        pool_size=len(pool),
     )
     ledger.record(
-        "common_failure_mask", n_pool=len(records), n_retained=len(retained),
+        "common_failure_mask", n_pool=len(pool), n_retained=len(retained),
         n_excluded=len(excluded), excluded=[
             {"id": e["id"], "reasons": e["reasons"][:3]} for e in excluded
         ],
@@ -1530,17 +1608,26 @@ def run_phase1(
         rows_by_method, population_ids=eva_population, group_by_id=group_by_id_all,
         methods=methods, expected_population=expected_eva_population,
         preexcluded_ids=[s for s in eva_population if s not in retained_ids],
+        zero_event_ids=zero_eva,
     )
     eva["s4_b0_crosscheck_max_abs_diff"] = s4_crosscheck
     eva["omitted_legacy_methods"] = omitted
 
     result = {
         "schema": "s7-a4-phase1-result-v1",
-        "wording": {"R1b": R1B_NOTE, "outer_ci": CI_NOTE},
+        "wording": {
+            "R1b": R1B_NOTE, "outer_ci": CI_NOTE, "H_not_admitted": H_NOT_ADMITTED_NOTE,
+            "zero_event": ZERO_EVENT_NOTE,
+        },
         "cohort": {
-            "n_pool": len(records), "n_retained": len(retained),
+            "n_pool": len(pool),
+            "n_zero_event_removed": len(zero_ids),
+            "zero_event_removed_ids": zero_ids,
+            "n_after_zero_event_removal": len(records),
+            "n_retained": len(retained),
             "n_excluded": len(excluded), "excluded": excluded,
             "n_eva_population": len(eva_population),
+            "n_eva_zero_event_removed": len(zero_eva),
         },
         "hydra_available": store.hydra_available,
         "arm_catalog": {
@@ -1571,7 +1658,7 @@ def run_phase1(
     }
     if include_sensitivity:
         result["sensitivity"] = sensitivity_report(retained, ctx, final, gate)
-    if include_mechanism and label_fn is not None:
+    if include_mechanism:
         result["mechanism"] = descriptive_mechanism(
             outer["oof"], store, label_fn, lock
         )

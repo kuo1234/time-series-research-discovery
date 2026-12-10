@@ -9,8 +9,9 @@
 | `s7_a4_lock.py` | 評估鎖：`EvaluationLock`（預設關閉）、解鎖檔驗證、`GatedMetric`（唯一能呼叫官方指標的包裝）、append-only `Ledger`、`tree_sha256` |
 | `s7_a4_eval.py` | 核心：store loader、主要候選白名單、指標預檢、共同失敗 mask、R→T→H 巢狀選擇、OOF、全池 final、H1 新准入、R×T7 交互作用表、Eva 343 表、敏感度、描述性機制指標、parity 檢查、輸出 |
 | `run_s7_a4_eval.py` | CLI 入口（取代舊 `run_s7_phase1.py` 的評估路徑）：`--mode b0-only`（預設）、`--mode phase1`（需解鎖檔）、`--print-fingerprints` |
+| `check_s4_aliases.py` | **S7-A5 新增**：開跑前 S4 方法別名核對腳本（只讀 id／method 欄、`METHOD_KEYS` 字面量、報告文字；輸出綁 S4 表 SHA 的核對紀錄） |
 | `synth_store.py` | 合成 point-score store 建構器：用 `S7_P1` 真實寫入函式（`_write_point_score`、`append_expert_point_scores`），所以磁碟格式與真實 store 相同（48 個視覺臂＋H1/H2＋288 融合臂＝338；無 H2 時 193） |
-| `test_s7_a4_synthetic.py` | 59 個合成測試（CPU、全隨機資料） |
+| `test_s7_a4_synthetic.py` | 72 個合成測試（CPU、全隨機資料；S7-A5 改版後 59→72） |
 | `S7_A4_AMENDMENT_DRAFT.md` | 規格不清之處的修正案草稿（未改 `PREREG_S7.md`） |
 
 ## 2. 測試結果
@@ -18,7 +19,7 @@
 ```
 cd stage7/agents/S7_A4
 PYTHONDONTWRITEBYTECODE=1 python3 -B -W error::ResourceWarning -m unittest test_s7_a4_synthetic
-Ran 59 tests in 75s — OK
+Ran 72 tests in 71s — OK（S7-A5 改版後；改版前為 59 個）
 ```
 環境：Python 3.14.6、numpy 2.5.3、scipy 1.18.1、pandas 3.1.1（本機；沒有 stumpy，也不需要）。
 
@@ -82,3 +83,36 @@ Ran 59 tests in 75s — OK
 - **算量**：預檢要對 589 條各算約 32 次官方 VUS-PR（H1 閘門關閉的序列少 11 次）；敏感度再約 +28 次/序列；目前**序列、單執行緒**，沒有平行化。若官方 VUS 在長序列上要數秒，總時數可能是數小時。
 - `undefined_no_positive_events`（零事件序列）在候選臂同樣得到非 ok 狀態 → 被視為失敗並共同排除，計入 2%。若 589 中零事件序列多於約 11 條，整個執行會在選擇前停止。請先檢查 parity JSON 的 `both_undefined` 數量。
 - 合成實驗中 H2 因設計為弱專家而未被准入，H2 被選入時的路徑只有單元層級（融合與 alias）覆蓋，沒有「選到 H2」的端到端案例。
+
+## 7. 與修正案 S7-A5 的逐項對照（2026-12-10 改版）
+
+`S7_P1` 仍未動（改版後再次核對：27 個檔案 SHA-256／mtime／清單與開工前相同）。
+
+| S7-A5 | 要求 | 程式現況 | 結果 |
+|---|---|---|---|
+| 正式入口 | 以 `S7_A4/run_s7_a4_eval.py` 為準，舊路徑停用 | 如是；未動舊路徑 | 一致 |
+| 1 共同有效集合 | 32 個主要臂聯集失敗、選擇前固定、敏感度臂不參與 | `compute_primary_metrics`＋`common_failure_mask` | 一致 |
+| 1 失敗定義 | VUS-PR／AUC-PR 非有限或狀態非 ok | 同 | 一致 |
+| 1 2% 上限 | 全域分母 589；Eva 表只計額外排除、分母 343、不重複計 | 全域 `pool_size=len(pool)`（**改版修正**：原本用移除後的 cohort 當分母）；Eva 表分母改為「移除零事件前的完整大小」（`n_population_before_zero_event_removal`） | **已修正**，有測試（`test_cap_denominator_is_the_pool...`、`test_eva_table_zero_event_accounting`） |
+| 1 完整性錯誤 | 立即停止不遮罩 | `StoreIntegrityError`／原 `ValueError` | 一致 |
+| 1 外折測試集為空 | 停止 | `FailClosedError` | 一致 |
+| 1 **零事件序列** | 在任何臂的指標之前依標籤預先移除、單獨揭露、不計 2% | **新增** `zero_event_ids`＋`run_phase1` 開頭移除：`label_fn` 現為必要（缺少就停止）；ledger 事件 `zero_event_removal` 先於所有 `official_metric`；結果 `cohort.n_zero_event_removed`／`zero_event_removed_ids`／`n_eva_zero_event_removed`；Eva 表 `zero_event_removed_ids`；舊 Eva 350 歷史表同樣移除並揭露；store 載入的 2% 檢查在 phase1 改由 mask 負責（`enforce_cap=False`），避免零事件序列的 store 失敗被提前計入 | **已修正**，有測試（`ZeroEventTests`） |
+| 2 H 准入（active 組、逐次 8 組、H2 全 active、退化相關 1.0、gate-off gap/Δ 為 0、措辭） | 見前版 §3；**新增** `wording.H_not_admitted`（「此准入政策下未被准入」）；每折 `admission` 逐折報告 | 一致 |
+| 3 R×T7 | 共同有效母體、樣本內組等權、組級 bootstrap 10,000 次、**seed 202712100703**、條件性區間標示、含 R=none、空分層停止 | `INTERACTION_SEED=202712100703`（**改版修正**：原本借用外折 seed 202712100701），每列帶 `bootstrap_seed`；其餘不變 | **已修正**，有測試（`test_interaction_bootstrap_uses_its_own_seed`，同時確認外折摘要仍用 …701） |
+| 4 外折報告 | 成分＋整組合頻率（final 不計）、分層 CI 描述性、單一元件用不經選擇母體、AP 組等權 Δ | 如前版 | 一致 |
+| 5 敏感度 | `single`＋`on_final_combination`，不重新選擇 | 如前版 | 一致 |
+| 6 Eva 表 | B0 為管線值、與 S4 差 >1e-6 停止；基準缺席則省略並列出；最終為 B0 照常輸出 | 如前版；**新增**測試 `test_final_combination_b0_still_produces_the_table_and_notes` | 一致 |
+| 6 **方法別名核對** | 開跑前以 S4 表實際欄位與報告逐一核對並記錄 | **新增** `check_s4_aliases.py`；Phase 1 CLI 需要 `--alias-check-record`，且紀錄必須 `status=passed`、綁定目前 `--official-per-series` 的 SHA-256、別名表與目前程式相同，否則在解鎖前就拒絕（ledger 記 `s4_alias_check_verified`） | **已新增**，有測試（`AliasCheckTests`、CLI） |
+| 7 解鎖 | 解鎖檔綁五個 SHA；簽發前提為 GPT luna 審查＋B0 parity 通過 | 五個 SHA 不變；B0 parity JSON 於所有模式皆檢查（`check_parity_against_store`）；審查前提屬主模型判斷 | 一致 |
+| 8 其他 | 母體常數寫死、不符就停止 | 589／343／11 | 一致 |
+
+### 別名核對的實際發現（本機有 S4 檔，已實跑；只讀 id／method 欄與方法定義文字，未讀任何指標值）
+- `S4_BENCH_DEV_per_series_metrics.csv` 是**寬表**：欄位 `id, …, method, VUS-PR_status, VUS-PR, AUC-PR, …`；`method` 的實際取值為 `FIXED_LMP, FIXED_PONLY, RAW_k3, RAW_x30, PCW_k3, PCW_x30, MatrixProfile, Sub_PCA, discord_multiscale, NUM_knn1_m4`（600 個 id × 10，每組恰一列，id 集合與 `dev_series_v1.csv` 的 UCR+Eva 600 個完全相同）。
+- `AP_x30_ovl_PONLY`／`AP_k3_ovl_PCW_PONLY` **不是表中的方法名，而是 S4 的內部分數鍵**：`analyze_dev_core.METHOD_KEYS` 把方法 `RAW_x30`→`score_AP_x30_ovl_PONLY`、`PCW_k3`→`score_AP_k3_ovl_PCW_PONLY`、`PCW_x30`→`score_AP_x30_ovl_PCW_PONLY`（`s4_vit4ts.py` 定義這些鍵）。所以舊 runner 的二元別名 `("RAW_x30","AP_x30_ovl_PONLY")` 的第二個名字永遠不會在表中命中；對應關係本身（RAW_x30＝PONLY 讀出、不含 PCW）正確。新程式只用精確的方法名（`ev.LEGACY_EVA_METHODS`），分數鍵關係寫成 `LEGACY_SCORE_KEY_CLAIMS` 由腳本核對。34 項檢查全部 PASS。
+- 載入器改為讀 `VUS-PR_status`（`defined`→ok；其他如 `undefined_no_positive_events` 原樣帶入），讓未定義列以狀態而非 NaN 被辨識。
+- 該表狀態欄顯示有 30 列 `undefined_no_positive_events`（＝3 條全零標籤序列 ×10 個方法；報告也寫 3 條 UCR）。這是 S4 基準的狀態，不是候選指標；因此預期零事件移除約 3 條（皆 UCR），遠低於先前擔心的 11 條，且依 S7-A5 不計 2%。
+- **紀錄需在 kuo 上針對實際使用的 S4 表重新產生**（紀錄綁表 SHA）：
+  `python3 check_s4_aliases.py --s4-table <S4表> --analyze <analyze_dev_core.py> --report <S4_BENCH_REPORT.md> --harness <s4_vit4ts.py> --manifest <dev manifest> --output <record.json>`；缺任一輸入時以退出碼 2 結束並提示在 kuo 執行。
+
+### 與先前版本的行為差異摘要
+1. 2% 分母：以原池 589 為準。2. 新增零事件預先移除（含 Eva 表、歷史 350 表、ledger）。3. R×T7 seed。4. Phase 1 需要別名核對紀錄。5. 舊 runner 的 `AP_*` 二元別名改為精確方法名並讀取 `VUS-PR_status`。

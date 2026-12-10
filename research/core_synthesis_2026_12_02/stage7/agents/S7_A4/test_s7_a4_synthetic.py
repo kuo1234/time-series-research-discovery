@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import s7_a4_eval as ev  # noqa: E402
 import s7_a4_lock as lk  # noqa: E402
+import check_s4_aliases as aliases  # noqa: E402
 import run_s7_a4_eval as runner  # noqa: E402
 import synth_store as ss  # noqa: E402
 from s7_a4_eval import s7, stream  # noqa: E402
@@ -1337,6 +1338,22 @@ def evaluate_one(row, label, raw_x, scores):
 '''
 
 
+ANALYZE_STUB = '''
+METHOD_KEYS = {
+    "FIXED_LMP": ("vit", "score_FIXED"),
+    "FIXED_PONLY": ("vit", "score_FIXED_PONLY"),
+    "RAW_k3": ("vit", "score_AP_k3_ovl_PONLY"),
+    "RAW_x30": ("vit", "score_AP_x30_ovl_PONLY"),
+    "PCW_k3": ("vit", "score_AP_k3_ovl_PCW_PONLY"),
+    "PCW_x30": ("vit", "score_AP_x30_ovl_PCW_PONLY"),
+    "MatrixProfile": ("baseline", "score_MatrixProfile"),
+    "Sub_PCA": ("baseline", "score_Sub_PCA"),
+    "discord_multiscale": ("baseline", "score_discord_multiscale"),
+    "NUM_knn1_m4": ("baseline", "score_NUM_knn1_m4"),
+}
+'''
+
+
 class ParityFixture:
     @staticmethod
     def make(w):
@@ -1386,6 +1403,11 @@ class CliIntegrationTests(WorldTestCase):
                      if value is None else value)
                 rows.append({"id": sid, "method": method, "VUS-PR": v})
         eva350 = [f"eva350-{i}" for i in range(350)]
+        for i, sid in enumerate(eva350):
+            y = np.zeros(ss.LENGTH, dtype=np.uint8)
+            if i >= 2:  # eva350-0 and -1 are zero-event series
+                y[50:70] = 1
+            np.savez(t / "data" / f"{sid}.npz", label=y, x=np.arange(ss.LENGTH, dtype=float))
         for sid in eva350:
             for method, value in methods.items():
                 rows.append({"id": sid, "method": method,
@@ -1400,6 +1422,15 @@ class CliIntegrationTests(WorldTestCase):
             "group_id": [f"eg{i // 2}" for i in range(350)],
         }).to_csv(t / "groups.csv", index=False)
         (t / "lineage.csv").write_text("group\n")
+        (t / "analyze_dev_core.py").write_text(ANALYZE_STUB)
+        (t / "S4_REPORT.md").write_text(
+            "methods: " + " ".join(["RAW_x30", "PCW_x30", "PCW_k3", "MatrixProfile",
+                                    "Sub_PCA", "discord_multiscale", "NUM_knn1_m4"])
+        )
+        self.alias_record = t / "alias_check.json"
+        self.alias_record.write_text(json.dumps(aliases.build_record(
+            t / "official.csv", t / "analyze_dev_core.py", t / "S4_REPORT.md"
+        )))
         patches = [
             mock.patch.object(
                 runner.s7, "build_cohort_metadata",
@@ -1461,11 +1492,15 @@ class CliIntegrationTests(WorldTestCase):
             self.tmp, {**bindings, "store_fingerprint_sha256": "1" * 64}
         )
         with self.assertRaises(lk.UnlockFileError):
-            self.call("--unlock-file", str(stale), mode="phase1")
+            self.call("--unlock-file", str(stale), "--alias-check-record",
+                      str(self.alias_record), mode="phase1")
         self.assertFalse((self.out / "s7_a4_result.json").exists())
         self.assertFalse([e for e in self.ledger_events() if e["event"] == "official_metric"])
         unlock = write_unlock(self.tmp, bindings, authorized_by="Owner")
-        self.call("--unlock-file", str(unlock), mode="phase1")
+        with self.assertRaisesRegex(PermissionError, "alias"):
+            self.call("--unlock-file", str(unlock), mode="phase1")  # no alias record
+        self.call("--unlock-file", str(unlock), "--alias-check-record",
+                  str(self.alias_record), mode="phase1")
         data = json.loads((self.out / "s7_a4_result.json").read_text())
         self.assertEqual(data["final"]["combination"], "R1a+T7+H1")
         self.assertEqual(data["outer"]["summary"]["decision"], "COMBINATION_EFFECTIVE")
@@ -1477,13 +1512,17 @@ class CliIntegrationTests(WorldTestCase):
         self.assertEqual(eva["omitted_legacy_methods"], [])
         hist = data["eva350_historical_reference"]
         self.assertFalse(hist["comparable_to_eva343"])
-        self.assertEqual(hist["n_population"], 350)
+        self.assertEqual(hist["n_population"], 348)
+        self.assertEqual(hist["n_population_before_zero_event_removal"], 350)
+        self.assertEqual(hist["zero_event_removed_ids"], ["eva350-0", "eva350-1"])
+        self.assertEqual(data["cohort"]["n_zero_event_removed"], 0)
         self.assertEqual(hist["paired_vs_reference"], [])
         for name in ("oof", "interaction", "eva343", "single_components"):
             self.assertTrue((self.out / f"s7_a4_{name}.csv").is_file())
         events = self.ledger_events()
         kinds = [e["event"] for e in events]
-        for needed in ("run_start", "evaluation_unlock_verified", "common_failure_mask",
+        for needed in ("run_start", "s4_alias_check_verified", "zero_event_removal",
+                       "evaluation_unlock_verified", "common_failure_mask",
                        "selection_done", "run_end"):
             self.assertIn(needed, kinds)
         run_start = events[kinds.index("run_start")]
@@ -1506,6 +1545,288 @@ class CliIntegrationTests(WorldTestCase):
         self.assertEqual((len(eva_ids), len(set(groups.values()))), (350, 175))
         with self.assertRaises(ValueError):
             runner.load_s4_per_series(self.tmp / "manifest.csv", ids)
+
+
+class ZeroEventTests(WorldTestCase):
+    """S7-A5 item 1: label-based, arm-independent, before any metric, outside the 2 % cap."""
+
+    def _labels_with_zero_events(self):
+        labels = {k: v.copy() for k, v in self.w.labels.items()}
+        tsb = [r["id"] for r in self.w.records if r["dataset"] == "TSB-AD-U"]
+        ucr = [r["id"] for r in self.w.records if r["dataset"] != "TSB-AD-U"]
+        zero = [tsb[0], ucr[0], ucr[1]]  # 3 / 60 = 5 % > 2 %
+        for sid in zero:
+            labels[sid][:] = 0
+        return labels, zero, tsb[0]
+
+    def test_zero_event_series_removed_before_any_metric_and_not_counted_in_cap(self):
+        labels, zero, eva_zero = self._labels_with_zero_events()
+        h = self.harness(labels=labels)
+        result = h.run(self.w.store, self.w.records, expected_eva_population=40,
+                       include_sensitivity=False, include_mechanism=False)
+        cohort = result["cohort"]
+        self.assertEqual(cohort["n_pool"], 60)
+        self.assertEqual(cohort["n_zero_event_removed"], 3)
+        self.assertEqual(set(cohort["zero_event_removed_ids"]), set(zero))
+        self.assertEqual(cohort["n_excluded"], 0)  # cap not consumed
+        self.assertEqual(cohort["n_retained"], 57)
+        self.assertEqual(cohort["n_eva_zero_event_removed"], 1)
+        kinds = [e["event"] for e in h.ledger.events]
+        self.assertLess(kinds.index("zero_event_removal"), kinds.index("official_metric"))
+        scored = {e["sid"] for e in h.ledger.events if e["event"] == "official_metric"}
+        self.assertFalse(scored & set(zero), "no arm's metric may be computed for them")
+        self.assertFalse({r["id"] for r in result["outer"]["oof"]} & set(zero))
+        eva = result["eva343_table"]
+        self.assertEqual(eva["n_population"], 39)
+        self.assertEqual(eva["n_population_before_zero_event_removal"], 40)
+        self.assertEqual(eva["zero_event_removed_ids"], [eva_zero])
+        self.assertEqual(eva["n_excluded_table_level"], 0)
+        self.assertTrue(np.isnan(ss.average_precision(self.w.store.b0(zero[0]), labels[zero[0]])))
+
+    def test_zero_event_plus_one_real_failure_passes_but_two_exceed_the_pool_cap(self):
+        labels, zero, _ = self._labels_with_zero_events()
+        target = self.w.records[30]["id"]
+        r2 = self.w.store.visual(target, "R2", False)
+
+        def one(sid, score, _c):
+            if sid == target and np.array_equal(score, r2):
+                return {"metric_status": "official_error", "official_error": "x"}
+
+        res = self.harness(labels=labels, override=one).run(
+            self.w.store, self.w.records, include_sensitivity=False, include_mechanism=False
+        )
+        self.assertEqual([e["id"] for e in res["cohort"]["excluded"]], [target])
+        other = self.w.records[31]["id"]
+        r2b = self.w.store.visual(other, "R2", False)
+
+        def two(sid, score, _c):
+            if (sid, ) == (target, ) and np.array_equal(score, r2):
+                return {"metric_status": "official_error", "official_error": "x"}
+            if sid == other and np.array_equal(score, r2b):
+                return {"metric_status": "official_error", "official_error": "x"}
+
+        with self.assertRaisesRegex(ev.FailClosedError, "2/60"):
+            self.harness(labels=labels, override=two).run(
+                self.w.store, self.w.records, include_sensitivity=False,
+                include_mechanism=False,
+            )
+
+    def test_cap_denominator_is_the_pool_not_the_post_removal_cohort(self):
+        records = [{"id": f"s{i}", "group_id": f"g{i}", "stratum": "UCR"} for i in range(50)]
+        ok = {"metric_status": "ok", "VUS-PR": 0.5, "AUC-PR": 0.5}
+        arms = {"A": {f"s{i}": dict(ok) for i in range(50)}}
+        arms["A"]["s1"]["metric_status"] = "official_error"
+        arms["A"]["s2"]["metric_status"] = "official_error"
+        with self.assertRaises(ev.FailClosedError):  # 2/50 = 4 %
+            ev.common_failure_mask(records, {}, arms)
+        kept, excluded = ev.common_failure_mask(records, {}, arms, pool_size=100)  # 2 %
+        self.assertEqual((len(kept), len(excluded)), (48, 2))
+
+    def test_run_phase1_requires_labels_for_the_removal(self):
+        h = self.harness()
+        with self.assertRaisesRegex(ev.FailClosedError, "label_fn"):
+            ev.run_phase1(self.w.records, self.w.store, h.gate, h.lock, label_fn=None)
+        self.assertEqual(h.metric.calls, 0)
+        self.assertEqual(ev.zero_event_ids(["a", "b"], lambda s: np.array([0, 0] if s == "a" else [0, 1])), ["a"])
+        with self.assertRaises(ev.FailClosedError):
+            ev.zero_event_ids(["a"], lambda s: np.array([]))
+
+    def test_eva_table_zero_event_accounting(self):
+        ids = [f"e{i}" for i in range(100)]
+        zero = [f"z{i}" for i in range(10)]
+        groups = {sid: f"g{i}" for i, sid in enumerate(ids)}
+        rows = {
+            "B0_PCW_x30": {sid: {"VUS-PR": 0.5} for sid in ids},
+            "Final_X": {sid: {"VUS-PR": 0.6} for sid in ids},
+        }
+        rows["Final_X"]["e1"] = {"VUS-PR": float("nan")}
+        rows["Final_X"]["e2"] = {"VUS-PR": float("nan")}
+        kw = dict(population_ids=ids, group_by_id=groups, methods=["B0_PCW_x30", "Final_X"],
+                  expected_population=110, zero_event_ids=zero)
+        table = ev.build_common_eva_table(rows, max_exclusion_fraction=0.019, **kw)
+        self.assertEqual((table["n_population"], table["n_zero_event_removed"]), (100, 10))
+        self.assertEqual(table["n_excluded_table_level"], 2)  # 2/110 < 1.9 %: denominator is 110
+        with self.assertRaises(ev.FailClosedError):
+            ev.build_common_eva_table(rows, max_exclusion_fraction=0.017, **kw)
+        with self.assertRaisesRegex(ev.FailClosedError, "expected 343"):
+            ev.build_common_eva_table(rows, **{**kw, "expected_population": 343})
+        with self.assertRaises(ev.FailClosedError):
+            ev.build_common_eva_table(rows, **{**kw, "zero_event_ids": ["e0"]})
+
+
+class SeedAndTableTests(WorldTestCase):
+    def test_interaction_bootstrap_uses_its_own_seed(self):
+        self.assertEqual(ev.INTERACTION_SEED, 202712100703)
+        self.assertNotEqual(ev.INTERACTION_SEED, s7.BOOTSTRAP_OUTER_SEED)
+        h = self.harness()
+        table = ev.compute_primary_metrics(
+            self.w.store, [r["id"] for r in self.w.records], h.gate
+        )
+        rows = ev.interaction_table(self.w.records, table)
+        row = next(r for r in rows if r["scope"] == "ALL" and r["R"] == "R1a")
+        self.assertEqual(row["bootstrap_seed"], 202712100703)
+        groups = {r["id"]: r["group_id"] for r in self.w.records}
+        per_series = {
+            sid: table.vus(sid, "R1a__T7_k3") - table.vus(sid, "R1a")
+            - table.vus(sid, "B0__T7_k3") + table.vus(sid, "B0") for sid in groups
+        }
+        _e, lo, hi, _ = s7.paired_group_bootstrap(
+            per_series, groups, replicates=10_000, seed=202712100703)
+        self.assertAlmostEqual(row["ci95_low"], lo, places=12)
+        self.assertAlmostEqual(row["ci95_high"], hi, places=12)
+        _e, lo2, hi2, _ = s7.paired_group_bootstrap(
+            per_series, groups, replicates=10_000, seed=202712100701)
+        self.assertNotAlmostEqual(row["ci95_low"], lo2, places=9)
+        # outer-fold summary still uses the outer seed
+        summary = ev.summarize_oof_a4([
+            {"id": f"s{i}", "group_id": f"g{i}", "stratum": ev.STRATA[i % 3],
+             "delta_VUS-PR": 0.01 * (i % 5), "combo_AP": 0.5, "B0_AP": 0.4}
+            for i in range(30)
+        ])
+        deltas = {f"s{i}": 0.01 * (i % 5) for i in range(30)}
+        _e, lo3, _hi, _ = s7.paired_group_bootstrap(
+            deltas, {f"s{i}": f"g{i}" for i in range(30)}, replicates=10_000,
+            seed=202712100701)
+        self.assertAlmostEqual(summary["ci95_low"], lo3, places=12)
+
+    def test_final_combination_b0_still_produces_the_table_and_notes(self):
+        h = self.harness()
+        b0_final = {
+            "selected": {"R": None, "T": None, "H": None}, "current_ref": None,
+            "use_t7": False, "final_arm_key": "B0", "combination": "B0",
+            "train_ids": [], "train_vus": {}, "selection_audit": [],
+            "evaluated_components": [],
+        }
+        with mock.patch.object(ev, "select_final_a4", return_value=b0_final):
+            result = h.run(self.w.store, self.w.records, expected_eva_population=40,
+                           include_sensitivity=False, include_mechanism=False)
+        eva = result["eva343_table"]
+        by = {r["method"]: r for r in eva["rows"]}
+        self.assertAlmostEqual(
+            by["B0_PCW_x30"]["series_mean_VUS-PR"], by["Final_B0"]["series_mean_VUS-PR"])
+        delta = next(p for p in eva["paired_vs_reference"] if p["method"] == "Final_B0")
+        self.assertAlmostEqual(delta["series_mean_delta"], 0.0)
+        self.assertIn("准入政策", result["wording"]["H_not_admitted"])
+        self.assertIn("2%", result["wording"]["zero_event"])
+
+
+class AliasCheckTests(unittest.TestCase):
+    def setUp(self):
+        import pandas as pd
+
+        self._tmp = tempfile.TemporaryDirectory(prefix="s7a4-alias-")
+        self.t = Path(self._tmp.name)
+        self.addCleanup(self._tmp.cleanup)
+        methods = ["FIXED_LMP", "FIXED_PONLY", "RAW_k3", "RAW_x30", "PCW_k3", "PCW_x30",
+                   "MatrixProfile", "Sub_PCA", "discord_multiscale", "NUM_knn1_m4"]
+        rows = [{"id": f"s{i}", "method": m, "VUS-PR": 0.1, "VUS-PR_status": "defined"}
+                for i in range(5) for m in methods]
+        pd.DataFrame(rows).to_csv(self.t / "table.csv", index=False)
+        (self.t / "analyze.py").write_text(ANALYZE_STUB)
+        (self.t / "report.md").write_text(" ".join(methods))
+        (self.t / "harness.py").write_text(
+            "KEYS = ['AP_x30_ovl_PONLY', 'AP_k3_ovl_PCW_PONLY', 'AP_x30_ovl_PCW_PONLY']")
+
+    def record(self, **overrides):
+        args = dict(s4_table=self.t / "table.csv", analyze=self.t / "analyze.py",
+                    report=self.t / "report.md", harness=self.t / "harness.py")
+        args.update(overrides)
+        return aliases.build_record(**args)
+
+    def test_passes_and_binds_to_the_table_hash(self):
+        rec = self.record()
+        self.assertEqual(rec["status"], "passed")
+        self.assertFalse(rec["read_metric_values"])
+        self.assertEqual(rec["columns_read_from_s4_table"], ["id", "method", "(header)"])
+        path = self.t / "rec.json"
+        path.write_text(json.dumps(rec))
+        aliases.verify_record(path, self.t / "table.csv")
+        with (self.t / "table.csv").open("a") as stream:
+            stream.write("s9,PCW_x30,0.1,defined\n")
+        with self.assertRaisesRegex(PermissionError, "stale"):
+            aliases.verify_record(path, self.t / "table.csv")
+        rec["status"] = "failed"
+        path.write_text(json.dumps(rec))
+        with self.assertRaises(PermissionError):
+            aliases.verify_record(path, self.t / "table.csv")
+
+    def _failed(self, rec):
+        self.assertEqual(rec["status"], "failed")
+        return [c["check"] for c in rec["checks"] if not c["passed"]]
+
+    def test_detects_old_score_key_style_names_missing_methods_and_wrong_keys(self):
+        import pandas as pd
+
+        frame = pd.read_csv(self.t / "table.csv")
+        # the old runner's second alias names were score keys, not table methods
+        renamed = frame.assign(method=frame["method"].replace({"RAW_x30": "AP_x30_ovl_PONLY"}))
+        renamed.to_csv(self.t / "table.csv", index=False)
+        failed = self._failed(self.record())
+        self.assertIn("table_method_exists[RAW_x30->RAW_x30]", failed)
+        self.assertIn("score_key_is_not_a_table_method[AP_x30_ovl_PONLY]", failed)
+        frame.to_csv(self.t / "table.csv", index=False)
+        (self.t / "analyze.py").write_text(
+            ANALYZE_STUB.replace("score_AP_k3_ovl_PCW_PONLY", "score_AP_k3_ovl_PONLY"))
+        self.assertIn("score_key[PCW_k3]==score_AP_k3_ovl_PCW_PONLY",
+                      self._failed(self.record()))
+        (self.t / "analyze.py").write_text(ANALYZE_STUB.replace('"RAW_x30": ("vit", "score_AP_x30_ovl_PONLY"),\n', ""))
+        self.assertIn("analysis_defines_method[RAW_x30]", self._failed(self.record()))
+        (self.t / "analyze.py").write_text(ANALYZE_STUB)
+        (self.t / "report.md").write_text("only PCW_x30")
+        self.assertIn("report_documents_method[RAW_x30]", self._failed(self.record()))
+        (self.t / "report.md").write_text("RAW_x30 PCW_x30 PCW_k3 MatrixProfile Sub_PCA discord_multiscale NUM_knn1_m4")
+        (self.t / "harness.py").write_text("KEYS = []")
+        self.assertIn("harness_defines_score_key[AP_x30_ovl_PONLY]", self._failed(self.record()))
+
+    def test_detects_duplicate_rows_incomplete_methods_and_manifest_mismatch(self):
+        import pandas as pd
+
+        frame = pd.read_csv(self.t / "table.csv")
+        pd.concat([frame, frame.iloc[:1]]).to_csv(self.t / "table.csv", index=False)
+        self.assertIn("one_row_per_id_method", self._failed(self.record()))
+        frame[~((frame["id"] == "s4") & (frame["method"] == "Sub_PCA"))].to_csv(
+            self.t / "table.csv", index=False)
+        self.assertIn("every_method_covers_every_id", self._failed(self.record()))
+        frame.to_csv(self.t / "table.csv", index=False)
+        self.assertIn("table_ids_equal_dev_core_manifest_ids",
+                      self._failed(self.record(manifest_ids={"s0", "s1"})))
+        self.assertEqual(self.record(manifest_ids={f"s{i}" for i in range(5)})["status"], "passed")
+
+    def test_cli_script_exit_codes_and_missing_inputs(self):
+        argv = ["--s4-table", str(self.t / "table.csv"), "--analyze", str(self.t / "analyze.py"),
+                "--report", str(self.t / "report.md"), "--harness", str(self.t / "harness.py"),
+                "--output", str(self.t / "out" / "rec.json")]
+        self.assertEqual(aliases.main(argv), 0)
+        self.assertEqual(json.loads((self.t / "out" / "rec.json").read_text())["status"], "passed")
+        (self.t / "report.md").write_text("nothing")
+        self.assertEqual(aliases.main(argv), 1)
+        (self.t / "report.md").unlink()
+        self.assertEqual(aliases.main(argv), 2)  # input missing: run on kuo
+
+    def test_actual_s4_files_if_present_are_checked_by_names_only(self):
+        missing = [k for k, p in aliases.DEFAULTS.items() if not p.is_file()]
+        if missing:
+            self.skipTest(f"S4 inputs not on this machine ({missing}); run on kuo")
+        rec = aliases.build_record(
+            aliases.DEFAULTS["s4_table"], aliases.DEFAULTS["analyze"],
+            aliases.DEFAULTS["report"], aliases.DEFAULTS["harness"],
+        )
+        self.assertEqual(rec["status"], "passed", [c for c in rec["checks"] if not c["passed"]])
+        self.assertFalse(rec["read_metric_values"])
+
+    def test_loader_carries_s4_undefined_status(self):
+        import pandas as pd
+
+        pd.DataFrame([
+            {"id": "a", "method": "PCW_x30", "VUS-PR": 0.4, "VUS-PR_status": "defined"},
+            {"id": "b", "method": "PCW_x30", "VUS-PR": float("nan"),
+             "VUS-PR_status": "undefined_no_positive_events"},
+            {"id": "a", "method": "AP_x30_ovl_PONLY", "VUS-PR": 0.9, "VUS-PR_status": "defined"},
+        ]).to_csv(self.t / "s4.csv", index=False)
+        out = runner.load_s4_per_series(self.t / "s4.csv", {"a", "b"})
+        self.assertEqual(out["B0_PCW_x30"]["a"], {"VUS-PR": 0.4, "metric_status": "ok"})
+        self.assertEqual(out["B0_PCW_x30"]["b"]["metric_status"], "undefined_no_positive_events")
+        self.assertNotIn("RAW_x30", out)  # a score-key spelling is not a method name
 
 
 if __name__ == "__main__":

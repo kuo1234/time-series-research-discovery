@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
+import check_s4_aliases as aliases  # noqa: E402
 import s7_a4_eval as ev  # noqa: E402
 from s7_a4_eval import s7  # noqa: E402
 from s7_a4_lock import (  # noqa: E402
@@ -34,15 +35,7 @@ from s7_a4_lock import (  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 P1_DIR = HERE.parent / "S7_P1"
-LEGACY_ALIASES = {
-    "B0_PCW_x30": ("PCW_x30", "B0_PCW_x30"),
-    "RAW_x30": ("RAW_x30", "AP_x30_ovl_PONLY"),
-    "PCW_k3": ("PCW_k3", "AP_k3_ovl_PCW_PONLY"),
-    "MatrixProfile": ("MatrixProfile",),
-    "Sub_PCA": ("Sub_PCA",),
-    "discord_multiscale": ("discord_multiscale",),
-    "NUM_knn1_m4": ("NUM_knn1_m4",),
-}
+LEGACY_ALIASES = {k: (v,) for k, v in ev.LEGACY_EVA_METHODS.items()}
 
 
 def load_s4_per_series(path: Path, ids: set[str]) -> dict[str, dict[str, dict]]:
@@ -53,9 +46,13 @@ def load_s4_per_series(path: Path, ids: set[str]) -> dict[str, dict[str, dict]]:
     out: dict[str, dict[str, dict]] = {}
     for method, names in LEGACY_ALIASES.items():
         chosen = frame[frame["method"].astype(str).isin(names) & frame["id"].isin(ids)]
-        rows = {
-            str(r["id"]): {"VUS-PR": float(r["VUS-PR"])} for _, r in chosen.iterrows()
-        }
+        rows = {}
+        for _, r in chosen.iterrows():
+            row = {"VUS-PR": float(r["VUS-PR"])}
+            if "VUS-PR_status" in chosen.columns:  # S4: defined / undefined_no_positive_events
+                status = str(r["VUS-PR_status"])
+                row["metric_status"] = "ok" if status == "defined" else status
+            rows[str(r["id"])] = row
         if rows:
             out[method] = rows
     return out
@@ -103,6 +100,10 @@ def _main(argv: list[str] | None, holder: dict) -> int:
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--mode", choices=("b0-only", "phase1"), default="b0-only")
     parser.add_argument("--unlock-file", type=Path)
+    parser.add_argument(
+        "--alias-check-record", type=Path,
+        help="JSON written by check_s4_aliases.py (required for --mode phase1)",
+    )
     parser.add_argument("--print-fingerprints", action="store_true")
     parser.add_argument("--no-sensitivity", action="store_true")
     parser.add_argument("--no-mechanism", action="store_true")
@@ -112,6 +113,14 @@ def _main(argv: list[str] | None, holder: dict) -> int:
         raise PermissionError(
             "phase1 requires --unlock-file from the Owner or main model; "
             "candidate metrics stay locked"
+        )
+
+    if (
+        args.mode == "phase1" and not args.print_fingerprints
+        and args.alias_check_record is None
+    ):
+        raise PermissionError(
+            "phase1 requires --alias-check-record from check_s4_aliases.py (S7-A5 item 6)"
         )
 
     ledger = Ledger(args.output_dir / "s7_a4_ledger.jsonl")
@@ -127,7 +136,11 @@ def _main(argv: list[str] | None, holder: dict) -> int:
     )
     if len(records) != ev.EXPECTED_ELIGIBLE or len(excluded_ids) != 11:
         raise ValueError("S7-A4 requires 589 eligible and 11 excluded IDs")
-    store = ev.PointScoreStore(args.score_dir, records)
+    # Phase 1 applies the 2 % cap in the common failure mask (after the label-based
+    # zero-event removal); b0-only has no mask, so the store enforces it at load.
+    store = ev.PointScoreStore(
+        args.score_dir, records, enforce_cap=(args.mode == "b0-only")
+    )
     parity = json.loads(args.parity_json.read_text())
     ev.check_parity_against_store(parity, records, store)
     bindings = {
@@ -160,6 +173,12 @@ def _main(argv: list[str] | None, holder: dict) -> int:
         print(json.dumps({k: v for k, v in report.items() if k != "rows"}))
         return 0
 
+    alias_record = aliases.verify_record(args.alias_check_record, args.official_per_series)
+    ledger.record(
+        "s4_alias_check_verified", record=str(args.alias_check_record),
+        record_sha256=file_sha256(args.alias_check_record),
+        inputs=alias_record["inputs"],
+    )
     lock.unlock_from_file(
         args.unlock_file, required_bindings=bindings,
         forbidden_roots=(P1_DIR, HERE),
@@ -181,12 +200,14 @@ def _main(argv: list[str] | None, holder: dict) -> int:
         records, store, gate, lock,
         eva_baselines=s4_b0_only_eligible,
         expected_eva_population=ev.EXPECTED_EVA_POPULATION,
-        label_fn=None if args.no_mechanism else label_fn,
+        label_fn=label_fn,
         include_sensitivity=not args.no_sensitivity,
         include_mechanism=not args.no_mechanism,
     )
     # Historical Eva-350 reference (same common-valid logic; not comparable to 343).
-    eva350_ids, eva350_groups = full_eva350(args.manifest, args.groups)
+    eva350_all, eva350_groups = full_eva350(args.manifest, args.groups)
+    eva350_zero = ev.zero_event_ids(eva350_all, label_fn)
+    eva350_ids = [sid for sid in eva350_all if sid not in set(eva350_zero)]
     all_s4 = load_s4_per_series(args.official_per_series, set(eva350_ids))
     legacy_methods = [m for m in s7.OFFICIAL_EVA_METHODS if m in all_s4]
     if legacy_methods:
@@ -195,6 +216,7 @@ def _main(argv: list[str] | None, holder: dict) -> int:
             methods=legacy_methods, reference_method=legacy_methods[0],
             population_label="Eva350_historical_reference",
             expected_population=350, comparable_to_eva343=False,
+            zero_event_ids=eva350_zero,
         )
     paths = ev.write_result(result, args.output_dir)
     ledger.record(
