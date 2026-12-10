@@ -1,0 +1,86 @@
+# S7-A4 / S7-A5 唯讀交叉審查
+
+審查日期：2026-12-10。目標為 `S7_A4` 最新提交 `b91ef20`（前一版 `04bf2b5`）及 `PREREG_S7.md` 的 S7-A4／S7-A5。**未修改 `S7_P1/` 或 `S7_A4/`，未執行候選指標，未 commit／push。** 本機執行 `PYTHONDONTWRITEBYTECODE=1 python3 -B -W error::ResourceWarning -m unittest test_s7_a4_synthetic`：72 tests passed；以本機 Stage 4 表執行 `check_s4_aliases.py`：34 項核對全數 passed。
+
+## 結論摘要
+
+- 指標轉接本體與 `S7_P1.official_metric_fn` 的資料載入、`evaluate_one` 呼叫及狀態映射等價；候選臂的 B0 限制由新 `GatedMetric` 有意接手。
+- store 檔名、tag、hash 驗證及 gate-off H1 no-op 的主要路徑符合格式與語義。
+- R→T→H 選擇、數值門檻、折號與 bootstrap seed、共同有效集合、零事件預先移除及 H 准入政策均符合 S7-A4/A5。
+- 四項 R10 接線測試均有非 happy-path 測試，整套合成測試通過；但測試是合成／stub，沒有以完整真實資料執行 Phase 1。
+- **尚不建議解鎖**：parity/store 的新鮮度與逐 ID B0 綁定核驗不足；另有公開的原始 evaluator 可不經解鎖檔直接計算候選指標。
+
+## 1. `make_official_evaluator` 與 `official_metric_fn`
+
+**【輕】本體等價；刻意差異是由外層 gate 解除 B0-only 限制。**
+
+- `S7_P1/s7_p1.py:2354-2384` 與 `S7_A4/s7_a4_eval.py:495-510` 都載入同一 `s4_metrics`，以 `load_record(data_dir, sid)` 取得 label／`x`，分別轉為 `uint8`／`float64`，用同一個 `SimpleNamespace(id,dataset,family,train_end)` 呼叫 `evaluate_one(..., {method_name: score_float64})`。新預設 method 名為 `S7_A4` 而非舊預設 `S7_candidate`，是識別名稱差異。
+- `official_error`、`official_vus_pr_status`、whole-series 的 VUS-PR/AUC-PR 篩選及 `metric_status` 狀態分支逐項相同：`S7_P1/s7_p1.py:2385-2409`；`S7_A4/s7_a4_eval.py:511-530`。兩者都只用 VUS-PR 決定 evaluator 的 `ok`；缺失／非有限 AUC-PR 在之後由共同失敗 mask 擋下，與舊路徑行為一致。
+- 舊路徑在 evaluator closure 中驗 `arm=="B0"` 與 B0 SHA：`S7_P1/s7_p1.py:2351-2371`。新路徑把 float32 連續化與 B0 SHA 驗證移至 `GatedMetric`：`S7_A4/s7_a4_lock.py:266-285`；鎖定時只允許 `B0/b0_parity`，解鎖後才允許候選 scope。這是 A4 的刻意解除限制，不是 evaluator 本體差異。
+- 狀態 adapter 的測試覆蓋官方錯誤、undefined、缺 VUS 列、NaN、錯 scope：`S7_A4/test_s7_a4_synthetic.py:1267-1310`。但這是 fake harness，沒有對同一真實輸入逐次呼叫新舊 evaluator 做整合式相等測試。
+
+## 2. Store loader、命名、hash 與 H1/H2 融合
+
+**【輕】主要讀取路徑符合；敏感度融合只驗檔案完整性，未重算公式。**
+
+- `PointScoreStore._read_arm` 依 metadata 的 `point_scores[arm]["file"]` 載入 float32 一維向量：`S7_A4/s7_a4_eval.py:318-325`。上游 `load_score_store` 要求 `s7-streamed-point-scores-v1`、完整 arm 集、對應檔案存在，預設逐臂驗 dtype／長度／`point_score_sha256`：`S7_P1/s7_streaming_scores.py:1239-1337`。tag 使用 `B0__T7_k3` 等命名，與本次 loader 一致；`B0__T70/1` 是已停用舊 runner 的格式。
+- loader 將 338 臂拆為 32 個主要臂與 306 個敏感度臂（無 H2 時 193＝21＋172）：`S7_A4/s7_a4_eval.py:158-220`。主要臂包括 B0/R/T7、H1/H2 及 `_fusion_w50`；H2 全域可用性不一致會以 `StoreIntegrityError` 停止：`:301-307`。
+- gate-off 的 H1 在 writer 中把 `H1.npy` 寫成 B0 複本，metadata 標 `gated_off`：`S7_P1/s7_streaming_scores.py:1383-1415`。A4 loader 確認 `H1.npy == B0.npy`、主要 `_fusion_w50` 臂等於當前視覺臂，且 `expert()` 對 gate-off 回傳 `None`、不讀 H1 檔作專家；`fused()` 因此是當前組合的 no-op：`S7_A4/s7_a4_eval.py:378-445`。測試有負控制，證明把 B0 複本誤當專家會改變結果：`test_s7_a4_synthetic.py:269-316`。
+- H2 可用時，主要融合由 `s7.fuse_rank_scores(..., 0.5)` 重算並逐位元比對：`S7_A4/s7_a4_eval.py:378-401`。敏感度 `_fusion_w30/w70` 陣列有 hash/shape 驗證，但 `_verify_fusion` 只重算主要權重 50；這些敏感度臂若內容與 metadata hash 一致但融合語義錯誤，loader 不會自行發現。建議在解除鎖前補對敏感度 H fusion 的語義驗證或明確記錄此信任邊界。
+
+## 3. 巢狀選擇與數值規則
+
+**【輕】符合 S7-A4/A5。**
+
+- 固定順序 R→T→H、每槽使用當前組合比較候選：`S7_A4/s7_a4_eval.py:820-900`。候選 whitelist 是 R1a/R1b-x30/R1b-k3/R2、T7、H1/H2：`:47-55,801-808`。
+- 內層每候選由 `S7_P1.accept_greedy_candidate` 計算 1,000 次組級 bootstrap，seed=`202712100702+fold`，並套用 Δ≥.01、CI 下界>0、三層各≥−.02：`S7_P1/s7_p1.py:1726-1766`；A4 在決策前先拒絕非有限差值：`S7_A4/s7_a4_eval.py:865-879`。全池 final 使用 fold 0／seed 202712100702：`:915-918`。
+- 外折以 `make_outer_folds` 的來源組 hash 分折；選擇只用訓練組，held-out 組產生 OOF：`S7_A4/s7_a4_eval.py:925-985`；折公式及 bootstrap 常數為 `S7_P1/s7_p1.py:30-37,1769-1772`，與 prereg `PREREG_S7.md:24-27` 相同。
+- 外折判定先嚴格拒絕 NaN／缺層／倒置 CI，再套用預登記的 +.02、下界>0、各層≥−.03：`S7_A4/s7_a4_eval.py:711-722`，轉呼叫舊分類器的有限值輸入；符合 `PREREG_S7.md:68-74`。
+- 交互作用表使用 5 個 R 水準（含 none）×T7、全體與三層；採組等權，10,000 次組級 bootstrap seed 202712100703：`S7_A4/s7_a4_eval.py:1080-1131`，符合 A5 `PREREG_S7.md:194-197`。
+
+## 4. 共同有效集合、零事件、2% 與 H 准入
+
+**【輕】符合已採納的 S7-A5。**
+
+- Phase 1 先由 label 預移除零事件序列、記 ledger，再開始任何主要臂官方指標：`S7_A4/s7_a4_eval.py:1505-1531`。它們另行揭露、不進 2% 分子；共同失敗以 589 原始 pool 為分母：`:633-694,1540-1548`。`run_s7_a4_eval.py:141-145` 的 store/hash/parity 檢查在此之前，但不計算 arm metric。
+- 共同 mask 用全部主要臂的失敗聯集，狀態非 ok、VUS-PR/AUC-PR 缺失或非有限皆排除；H1 gate-off 的 expert-only 臂由 `applicable` 排除在該臂定義域外：`S7_A4/s7_a4_eval.py:586-630,633-694,1533-1543`。敏感度臂不在 mask 或選擇空間。
+- Eva 表在固定的 Eva 343 母體上共同排除，global mask 已排除者不重複計入；額外 table exclusions 以含零事件前總數的 343 為分母：`S7_A4/s7_a4_eval.py:1137-1262,1607-1614`。
+- H1 的 Pearson 中位數只用 gate-open 序列；oracle gap 對全部訓練序列計算，gate-off gap 為 0；active source group 至少 8 組，且 H2 全部 active。實作與措辭在 `S7_A4/s7_a4_eval.py:728-774,847-862`，符合 `PREREG_S7.md:154-156,187-193`。
+
+## 5. R10 四項接線測試及測試限制
+
+**【輕】四項均非僅 happy path；仍缺真實資料整合測試。**
+
+1. 外折標籤不變性：改第 4 折 held-out 標籤，該折 selection audit 位元級不變、其 OOF metric 改變，並以其他折作正控制：`test_s7_a4_synthetic.py:473-512`。
+2. H1 gate-off no-op：驗證儲存的 H1 是 B0 複本、naive re-fuse 會變、正式路徑不變，且不呼叫 `expert:H1`：`:269-316`。
+3. 白名單：檢查 338/32/306 分割、拒絕 sensitivity/未知臂，並 spy 主要選擇只讀 primary 臂、放入會贏的 sensitivity trap：`:153-238`。
+4. NaN/空集合 fail-closed：分類器 NaN、空 strata、空 cohort、單臂 metric 失敗、超過 2% 且在 nested selector 前停止等：`:619-797`。
+
+全套 72 tests 已在本機通過；另有五項 monkeypatch mutation 測試結果記載於 `S7_A4/S7_A4_REPORT.md:35-37`。限制是資料與 harness 均為合成/stub，沒有以完整 589/343 真實 cohort 執行 Phase 1；真實 S4 別名核對只讀名稱欄位，沒有讀取或驗證指標值。
+
+## 6. 解鎖與候選指標路徑
+
+**【嚴重】CLI 正常路徑 fail-closed，但存在兩個解鎖前缺口，故目前不可解鎖。**
+
+### 6.1 原始 evaluator 可繞過 unlock file
+
+`run_s7_a4_eval.py` 的正式 `phase1` CLI 要求 unlock file 與 alias record，並在 `GatedMetric` 建立後才進 Phase 1：`run_s7_a4_eval.py:112-124,157-185`；`run_phase1` 也先 `lock.authorize`：`S7_A4/s7_a4_eval.py:1505-1509`。但 `make_official_evaluator()` 本身是公開、無 gate 的 callable，直接呼叫 `evaluate(sid, score)` 就會載入標籤並呼叫官方 `evaluate_one`：`S7_A4/s7_a4_eval.py:487-533`。因此存在「沒有解鎖檔而計算候選指標」的模組 API 路徑（報告也在 `S7_A4/S7_A4_REPORT.md:65` 揭露此限制）。若 A5 要求程式層任何路徑都 fail-closed，這是阻擋項；至少應將 raw callable 收入不可直接取得的受控介面，或在函式本身要求已授權 gate。此審查未修改程式。
+
+### 6.2 parity JSON 未充分綁定目前 B0 store
+
+`check_parity_against_store()` 檢查 passed、589 ID、row status、差值欄位不超容差，以及 token/image SHA：`S7_A4/s7_a4_eval.py:1402-1446`；但**沒有**核對每列 `b0_point_score_sha256` 與目前 `meta.point_scores.B0.point_score_sha256`，也不核對 `official_S4_BENCH_PCW_x30_VUS-PR`、`recomputed_S7_B0_VUS-PR` 的差是否等於 `absolute_difference`，或 parity `input_sha256` 是否匹配目前輸入。測試 fixture 本身沒有上述值仍可通過：`S7_A4/test_s7_a4_synthetic.py:1225-1239`。目前 store loader 也只把 `series_length` 與 cohort row 對上，未把 store `raw_series_sha256`/provenance 綁回執行時 manifest：`S7_A4/s7_a4_eval.py:327-377`；CLI 解鎖 bindings 僅含 store metadata fingerprint、parity JSON SHA、cohort IDs 等：`run_s7_a4_eval.py:144-151`。
+
+因此有 stale/不一致 parity 與 store 仍被接受的可能，尤其同 token/image 但 B0 分數或原始資料指紋已改時。解鎖前應至少逐 ID 核對 B0 點分數 hash、reported official/recomputed/difference 三者一致、Parity input fingerprint，以及 store provenance 對目前 manifest；並新增錯誤 fixture 測試。parity JSON SHA 只固定檔案內容，不替代上述語義核驗。
+
+## 7. `check_s4_aliases.py` 別名判定
+
+**【中】本次實際別名結論正確；核對紀錄的 stale-input 驗證不完整。**
+
+- 本機實跑 34 項全數通過。S4 表的 `method` 欄確有 `RAW_x30`、`PCW_k3` 等方法名；舊 runner 的二元別名第二個名稱 `AP_x30_ovl_PONLY`／`AP_k3_ovl_PCW_PONLY` 是 `METHOD_KEYS` 的內部分數鍵，不是表的 method 名。腳本把 score key 去掉 `score_` 後確認不在 method 欄，並核對 `METHOD_KEYS` 與 RAW/PCW 差異：`check_s4_aliases.py:93-112`；舊別名來源為 `S7_P1/run_s7_phase1.py:179-187`。故「第二個名字不會命中」的主張正確。
+- 腳本也檢查表格唯一 `(id,method)`、每方法覆蓋所有 IDs、方法存在於 S4 報告與 `METHOD_KEYS`。但 `verify_record()` 驗證時只重算 S4 table SHA，並比較 alias map/score-key claims；不重算/比對 record 內 `analyze_dev_core`、S4 report、harness 的 SHA，也不重新執行 checks：`check_s4_aliases.py:121-154`。這些輸入在產生紀錄後若變更，舊 record 仍可被 phase1 接受。建議 verify 時一併核對輸入 SHA，或由 CLI 將當前檔案路徑傳入重驗。
+
+## 最終判定
+
+由於 §6 的直接 evaluator bypass 與 parity/store 綁定不足，在完成修正與測試前不應簽發 unlock file。沒有修改任何 S7_P1/S7_A4 程式檔案。
+
+FIX_BEFORE_UNLOCK
