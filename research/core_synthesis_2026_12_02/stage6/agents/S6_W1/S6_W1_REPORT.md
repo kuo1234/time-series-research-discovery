@@ -3,7 +3,7 @@
 **Status:** COMPLETED — W1, W1c, W3-mini, and cross-backbone descriptive probes
 **Date:** 2026-12-10  
 **Authorized by:** Owner, following Sonnet `READY_TO_RUN` audit 3  
-**Plan:** Frozen S6-A4; no analysis rules changed.
+**Plan:** Original W1 scoring followed frozen S6-A4; this addendum is the post-hoc S6-A7.2 analysis only.
 
 ## Authorized pre-score fixes and test result
 
@@ -350,6 +350,50 @@ Full output:
 `~/core2612/S6/agents/S6_W1/results/S6_W1_cross_backbone_descriptive.json`),
 SHA-256
 `998ae277ed2e462d8c9e3aac352f7284e2671ff86aea0fe558f92ec4a1249a26`.
+
+### Post-hoc exploratory group-bootstrap CIs (S6-A7.2)
+
+This analysis is **post hoc and exploratory**. It uses only the existing
+group-level JSON; no feature extraction or scoring was rerun. CIs are
+percentile 95% intervals from 10,000 paired source-group bootstrap samples
+(seed `202712100611`, CPU). The random-ViT ensemble averages the two
+seed-specific effects within each group before resampling. The input JSON
+contains the raw A/B/C arm scores, so raw-distance effects are computed as
+`C − A` for ΔQ and `B − A` for ΔR, without scale-floor division.
+
+| Representation | Normal ΔQ [95% CI] | Normal ΔR [95% CI] | Weak ΔQ [95% CI] | Weak ΔR [95% CI] |
+|---|---:|---:|---:|---:|
+| CLIP | +1.358 [1.039, 1.728] | −0.732 [−1.102, −0.411] | +0.300 [0.190, 0.418] | −3.770 [−4.837, −2.832] |
+| DINOv1 | +1.232 [0.813, 1.711] | −0.328 [−0.495, −0.166] | +0.230 [0.150, 0.319] | −3.467 [−5.352, −2.089] |
+| Random ViT seed 20261213 | +1.245 [0.492, 2.094] | −0.006 [−0.354, 0.315] | +0.573 [0.124, 1.068] | −0.932 [−1.711, −0.303] |
+| Random ViT seed 20261214 | +1.047 [0.343, 1.833] | −0.090 [−0.446, 0.232] | +0.918 [0.333, 1.537] | −0.764 [−1.314, −0.288] |
+| Random ViT, within-group seed mean | +1.146 [0.473, 1.918] | −0.048 [−0.373, 0.247] | +0.745 [0.268, 1.257] | −0.848 [−1.488, −0.314] |
+| Raw | 0.000 [0.000, 0.000] | −0.253 [−0.380, −0.147] | 0.000 [0.000, 0.000] | −0.445 [−0.670, −0.254] |
+
+Paired differences below are **first representation minus CLIP**; because
+representations use different scale floors, normalized differences are
+direction references only.
+
+| Contrast | Target | ΔQ difference [95% CI] | ΔR difference [95% CI] |
+|---|---|---:|---:|
+| Random ViT, within-group seed mean − CLIP | Normal | −0.212 [−0.866, 0.554] | +0.684 [+0.261, +1.124] |
+| Random ViT, within-group seed mean − CLIP | Weak | +0.445 [−0.075, 0.992] | +2.922 [+1.887, +4.031] |
+| DINOv1 − CLIP | Normal | −0.127 [−0.374, 0.123] | +0.404 [+0.129, +0.736] |
+| DINOv1 − CLIP | Weak | −0.070 [−0.201, 0.065] | +0.302 [−1.118, +1.444] |
+
+Raw-distance paired differences (no scale-floor division) are:
+
+| Contrast | Target | Raw ΔQ difference [95% CI] | Raw ΔR difference [95% CI] |
+|---|---|---:|---:|
+| Random ViT, within-group seed mean − CLIP | Normal | −0.00286 [−0.00857, 0.00327] | +0.00389 [+0.00006, +0.00773] |
+| Random ViT, within-group seed mean − CLIP | Weak | +0.00425 [−0.00019, 0.00893] | +0.02106 [+0.01364, +0.02858] |
+| DINOv1 − CLIP | Normal | +0.00019 [−0.00288, 0.00305] | +0.00124 [−0.00083, 0.00325] |
+| DINOv1 − CLIP | Weak | +0.00039 [−0.00076, 0.00160] | −0.00098 [−0.00836, 0.00577] |
+
+The JSON contains normalized and raw-distance CIs for every representation
+(including both random seeds and their within-group mean), plus the paired
+differences. These intervals are exploratory and do not alter the earlier
+descriptive interpretation or any routing.
 
 ## Validity limitations
 
