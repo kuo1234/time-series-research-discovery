@@ -11,7 +11,7 @@
 | `run_s7_a4_eval.py` | CLI 入口（取代舊 `run_s7_phase1.py` 的評估路徑）：`--mode b0-only`（預設）、`--mode phase1`（需解鎖檔）、`--print-fingerprints` |
 | `check_s4_aliases.py` | **S7-A5 新增**：開跑前 S4 方法別名核對腳本（只讀 id／method 欄、`METHOD_KEYS` 字面量、報告文字；輸出綁 S4 表 SHA 的核對紀錄） |
 | `synth_store.py` | 合成 point-score store 建構器：用 `S7_P1` 真實寫入函式（`_write_point_score`、`append_expert_point_scores`），所以磁碟格式與真實 store 相同（48 個視覺臂＋H1/H2＋288 融合臂＝338；無 H2 時 193） |
-| `test_s7_a4_synthetic.py` | 97 個合成測試（CPU、全隨機資料；59→72→88→97） |
+| `test_s7_a4_synthetic.py` | 118 個合成測試（CPU、全隨機資料；59→72→88→97→118） |
 | `S7_A4_AMENDMENT_DRAFT.md` | 規格不清之處的修正案草稿（未改 `PREREG_S7.md`） |
 
 ## 2. 測試結果
@@ -148,3 +148,27 @@ Ran 97 tests in 132s — OK（第二輪修正後；第一輪後 88 個、S7-A5 �
 - 補強：每個 store 的 `visual_checkpointing.program_sha256` 本來就記錄了產生當下的 **S7_P1 整個程式樹 SHA**（`source_tree_sha256`）；`verify_store_provenance` 現在要求它等於目前樹 SHA（`expected_program_sha256` 必填），缺欄位也拒絕。parity JSON 逐列綁定 store 的 B0 SHA／token／image，因此舊 store 被拒即連帶使舊 parity 失效。解鎖檔本來就綁 `s7_p1_tree_sha256`。
 - 測試（`S7P1TreeChangeTests`，**複製 S7_P1 到暫存目錄後修改副本**，不碰原目錄）：改 5 個被指紋涵蓋的檔案中任一個→舊 parity 被拒（逐檔）；改不在指紋內的 `token_cache_format.py`→舊 store 被拒；store 缺程式樹 SHA 被拒；樹變更後舊解鎖檔被拒；樹 SHA 只隨 `*.py` 變動（`__pycache__`、非 py 檔不影響）。
 - 提醒：luna 修正 `S7_P1` 後，**所有既有 store 都必須重新產生**（其記錄的樹 SHA 已過期），parity 也要重跑；這是設計上的結果，非 bug。
+
+## 10. 外部審查 R11 的修正（R11-5C／5D／5A／5E，2026-12-11）
+
+凍結樹 `S7_P1` 的樹 SHA 核對為 `08e35c1d6c1edc08a2e7b2e7e76ab1cf5b8834d9cea9da7bc0a07b703192592a`（與要求相同）。**我沒有改動 `S7_P1/`**；本輪開工時它與我先前的基準快照不同，是 luna 的修正落地所致（`s7_p1.py`、`encode_s7_tokens.py`、`check_s7_b0_parity.py`、測試檔），不是我寫的。118 個測試通過（約 185 秒；原 97 個）。
+
+| R11 項目 | 修正 | 測試 |
+|---|---|---|
+| **5C 嚴重**：被指紋的 metric 模組 ≠ 實際執行的模組 | 新模組 `s7_a4_data.py`。`load_s4_metrics_module(--metrics-dir)` 讀取該檔位元組、核對等於指紋中的 `s4_metrics` SHA，**再用同一份位元組 `exec`**（不用 `import`，不依賴 `sys.path`），並驗 `__file__` 與內容 SHA。evaluator、zero-event 與 mechanism 的 label loader、Eva-350 歷史表**共用這一個模組物件**。`make_gated_official_metric` 不再接受 `harness_dir`／`data_dir`，只收已驗證的 module 與 record loader。`--harness-dir` 下若有另一份**內容不同**的 `s4_metrics.py` 直接停止（「refuse to guess」）。解鎖 bindings 新增 `s4_metrics_module_sha256` 與 `parity_inputs_sha256`（整份 parity 指紋字典的 SHA） | 改動**真正執行**的 evaluator 檔：舊 parity 被拒（指紋過期）；即使重跑 parity 並重新凍結收據，舊解鎖檔仍被拒（四個綁定值皆變）；放一份會 `raise` 的 decoy `s4_metrics.py` 在 `sys.path` 最前面也不被執行；`--harness-dir` 指向不同的 `s4_metrics.py` 被拒且無任何指標 |
+| **5D 嚴重**：x／label 位元組未綁定 | 新腳本 `freeze_s7_data_receipt.py`（在 `S7_P1` 之外、**parity 通過之後**才可執行，否則拒絕）：對 589 個 cohort ID **加上** Eva-350 歷史表會讀到的 ID，記錄 NPZ 檔 SHA、`x`（float64）與 `label`（uint8）canonical 陣列 SHA、長度、dtype，並把 manifest 的 raw-series CSV SHA 放在**獨立欄位** `manifest_source_csv_sha256_claim`（不當作陣列／NPZ 摘要，驗證也不使用）。收據綁定 manifest SHA、parity JSON SHA、cohort ID 集合、s4_metrics 模組 SHA。Phase 1 在**任何候選計算之前**（含 `--print-fingerprints` 若提供收據）以 `verify_receipt` 逐 ID 重驗；之後所有讀取（evaluator、zero-event、機制）經 `VerifiedRecordLoader`，**每次載入都再比對**收據。解鎖 bindings 新增 `data_manifest_sha256` 與 `data_receipt_sha256`（共 9 個）。Phase 1 沒有 `--data-receipt` 一律拒絕 | 只改同名 NPZ 的 label（其他指紋輸入不變，`current_parity_inputs` 確實不變）→ 在任何指標前被拒；改 `x` 值／`x` dtype／只在 Eva-350 歷史表讀取的序列亦被拒；驗證後才被改動的 NPZ 在下一次載入被拒；收據對 manifest／parity／cohort／模組／ID 覆蓋／ID 集合指紋／schema 的 9 種不一致各被拒；收據被改動後舊解鎖檔被拒；`--print-fingerprints` 缺收據時回報 `missing_bindings`；凍結腳本在 parity 未通過時拒絕 |
+| **5A 中**：x30 容量／分母不一致診斷（描述性） | 新模組 `s7_a4_x30_diag.py`，只用序列長度與參考數（無 token、分數、標籤、指標）。對 12 個參考變體（涵蓋 T7 的各尺度共用同一參考結構）計算「query view 中，產生分數的 x30 縮減滿足 `ceil(float32(n_valid)·float32(.3)) > min(n_cols, ceil(.3·n_cols))`」的比例；每個 query view 的 225 個 patch 共用同一計數，故等同 patch 比例。以序列平均、來源組宏平均、合併比例、有任何 mismatch 的序列數報告，寫入 `result["x30_capacity_diagnostic"]`、`s7_a4_x30_capacity_per_variant.csv`。B0、R1a、R1b 為精確值；**R2 依賴「其 raw-x30 清洗移除了哪些視窗」（需要 token），所以只能給下界／上界**（`lower`／`upper`），`exact` 欄標明。R1b-k3 沒有 x30 分母，恆為 0。**不執行 repaired-x30** | 判斷式對 S7_P1 的 `x30_patch_reduce` 重現 R11 表（49→無、50→有、1500→有）；B0／R1a／R1b-x30（兩種區塊寬）／R1b-k3 的旗標與真實 `score_reference_scheme` 在 45–120 views 的輸出**逐 query 完全一致**（且有實際 mismatch 被觸發）；R2 的區間與真實 `score_patch_grid_variants` 的 R2 輸出相容；原始碼不含標籤／指標讀取；Phase 1 輸出含診斷 |
+| **5E 中**：parity 失敗不得併入 2% mask | 確認現況：`check_parity_against_store` 要求 589／589、無 pending、無超容差、逐列 ok，在 `run_phase1` 之前即於 CLI 執行；共同 mask 的程式碼完全不涉 parity。唯一容許的例外是**兩邊皆未定義**（`undefined_no_positive_events`，數值非有限且差 0）的零事件列，與 2% 無關 | 單一失敗列／超容差列／pending／超容差計數／缺 ID 各自在 60 條序列的 fixture 中導致停止（不論 2% 比例是否足夠）且無任何指標；「兩邊皆未定義」可通過、同時有失敗列則拒絕；原始碼順序與 mask 不含 `parity` 的結構檢查。建議 `STAGE7_LOG.md:8` 的文句改為「parity 必須 589／589；2% 僅適用於候選指標的共同 mask」 |
+
+突變檢查（新測試）：移除 `verify_entry`→4 失敗；收據只驗不完整（`full_check=False`）→1；移除單一 metrics 來源檢查→2；從 `REQUIRED_BINDINGS` 去掉模組 SHA→1；不比對 parity 輸入指紋→1 錯誤，皆被抓到。
+
+### 對解鎖流程的影響（需主模型注意）
+1. 解鎖檔 `bound` 由 5 個增為 **9 個**：`s7_p1_tree_sha256`、`s7_a4_tree_sha256`、`store_fingerprint_sha256`、`parity_json_sha256`、`cohort_ids_sha256`、`s4_metrics_module_sha256`、`parity_inputs_sha256`、`data_manifest_sha256`、`data_receipt_sha256`。`--print-fingerprints` 會印出全部（需先有收據）。
+2. 新增前置步驟：parity 通過後執行 `freeze_s7_data_receipt.py --manifest … --groups … --lineage … --data-dir … --metrics-dir … --parity-json … --output <receipt>`，再把 `--data-receipt <receipt>` 給入口。`S7_A4` 程式樹因本輪修改而改變，舊解鎖檔自動失效。
+3. 入口新增 `--data-receipt`；`--metrics-dir` 現在是 evaluator 實際載入的唯一來源（`--harness-dir` 仍用於指紋與 alias 檢查）。
+
+### 剩餘限制
+- 以 `exec` 載入同一份位元組可阻止「路徑／同名檔／sys.path」造成的來源不一致，但無法保證 `s4_metrics` 所 import 的第三方套件（TSB_AD、sklearn 等）版本不變；套件版本不在本輪綁定內（`check_s7_b0_parity` 的 `package_versions` 僅屬 parity 當下）。
+- 收據對 589＋Eva-350 的 NPZ 全部做兩次完整載入與雜湊（凍結一次、Phase 1 前驗證一次、之後每次讀取再比對一次），真實資料上的耗時未量測。
+- 5A 的 R2 只有區間；若需要 R2 的精確比例，要在 token 還在時另存參考清洗結果，不在本輪範圍。
+- 仍未在真實 589／343 資料上執行。

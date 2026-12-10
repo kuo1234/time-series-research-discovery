@@ -24,6 +24,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import s7_a4_eval as ev  # noqa: E402
 import s7_a4_lock as lk  # noqa: E402
 import check_s4_aliases as aliases  # noqa: E402
+import s7_a4_data as s7data  # noqa: E402
+import freeze_s7_data_receipt as freezer  # noqa: E402
 import run_s7_a4_eval as runner  # noqa: E402
 import synth_store as ss  # noqa: E402
 from s7_a4_eval import s7, stream  # noqa: E402
@@ -104,6 +106,10 @@ def bindings_for(store, records, tmp: Path) -> dict:
         "store_fingerprint_sha256": store.fingerprint(),
         "parity_json_sha256": lk.file_sha256(parity),
         "cohort_ids_sha256": ev.cohort_ids_sha256(records),
+        "s4_metrics_module_sha256": "c" * 64,
+        "parity_inputs_sha256": "d" * 64,
+        "data_manifest_sha256": "e" * 64,
+        "data_receipt_sha256": "f" * 64,
     }
 
 
@@ -1125,6 +1131,9 @@ class LockTests(WorldTestCase):
             {"bound": {k: v for k, v in bindings.items() if k != "cohort_ids_sha256"}},
             {"bound": "nope"},
             {"expires_at_unix": 1.0},
+            *({"bound": {**bindings, key: "0" * 64}} for key in lk.REQUIRED_BINDINGS),
+            *({"bound": {k: v for k, v in bindings.items() if k != key}}
+              for key in lk.REQUIRED_BINDINGS),
         ):
             with self.assertRaises(lk.UnlockFileError, msg=str(overrides)):
                 attempt(**overrides)
@@ -1574,9 +1583,10 @@ class OfficialEvaluatorAdapterTests(unittest.TestCase):
         records = {"s": {"dataset": "TSB-AD-U", "family": "f", "train_end": 1}}
         with tempfile.TemporaryDirectory() as tmp:
             lock = unlocked_lock(Path(tmp))
+            stub = self._fake(rows_for)
             gate = ev.make_gated_official_metric(
-                lock, Path("."), records, Path("."), expected_b0_sha256={},
-                s4_metrics=self._fake(rows_for),
+                lock, records, expected_b0_sha256={}, s4_metrics=stub,
+                record_loader=lambda sid: stub.load_record(Path("."), sid),
             )
             return gate("s", np.zeros(4, dtype=np.float32), arm="R1a",
                         scope="phase1_selection")
@@ -1620,7 +1630,9 @@ CALLS = {{"load": 0, "eval": 0}}
 
 def load_record(data_dir, sid):
     CALLS["load"] += 1
-    with np.load(Path(data_dir) / (sid + ".npz")) as z:
+    import hashlib
+    path = Path(data_dir) / (hashlib.sha256(sid.encode()).hexdigest()[:24] + ".npz")
+    with np.load(path) as z:
         return {{k: z[k] for k in z.files}}
 
 
@@ -1634,6 +1646,14 @@ def evaluate_one(row, label, raw_x, scores):
                     "value": ss.roc_auc(signal, label)}})
     return out
 '''
+
+
+def save_npz(data_dir: Path, sid: str, label, x) -> Path:
+    import hashlib
+
+    path = Path(data_dir) / (hashlib.sha256(sid.encode()).hexdigest()[:24] + ".npz")
+    np.savez(path, label=label, x=x)
+    return path
 
 
 ANALYZE_STUB = '''
@@ -1670,8 +1690,8 @@ class ParityFixture:
         }
 
 
-class CliIntegrationTests(WorldTestCase):
-    """The new entry point end to end, with synthetic manifests and a stub harness."""
+class CliFixture(WorldTestCase):
+    """Synthetic manifests, data dir, stub harness, parity, receipt, alias record."""
 
     LEGACY = {
         "RAW_x30": 0.20, "PCW_k3": 0.25, "MatrixProfile": 0.15, "Sub_PCA": 0.10,
@@ -1692,7 +1712,7 @@ class CliIntegrationTests(WorldTestCase):
             _STUB_HARNESS.format(here=str(HERE)))
         (t / "data").mkdir()
         for sid, y in w.labels.items():
-            np.savez(t / "data" / f"{sid}.npz", label=y, x=np.arange(len(y), dtype=float))
+            save_npz(t / "data", sid, y, np.arange(len(y), dtype=float))
         rows = []
         methods = {"PCW_x30": None, **self.LEGACY}
         for sid in w.store.valid_ids:
@@ -1705,7 +1725,7 @@ class CliIntegrationTests(WorldTestCase):
             y = np.zeros(ss.LENGTH, dtype=np.uint8)
             if i >= 2:  # eva350-0 and -1 are zero-event series
                 y[50:70] = 1
-            np.savez(t / "data" / f"{sid}.npz", label=y, x=np.arange(ss.LENGTH, dtype=float))
+            save_npz(t / "data", sid, y, np.arange(ss.LENGTH, dtype=float))
         for sid in eva350:
             for method, value in methods.items():
                 rows.append({"id": sid, "method": method,
@@ -1713,6 +1733,8 @@ class CliIntegrationTests(WorldTestCase):
         pd.DataFrame(rows).to_csv(self.stub_paths["official_table"], index=False)
         self.current_inputs = ev.current_parity_inputs(**self.stub_paths)
         (t / "parity.json").write_text(json.dumps(make_parity(w, self.current_inputs)))
+        self.receipt_path = t / "data_receipt.json"
+        self.build_receipt()
         (t / "alias_harness.py").write_text(
             "KEYS = ['AP_x30_ovl_PONLY', 'AP_k3_ovl_PCW_PONLY', 'AP_x30_ovl_PCW_PONLY']")
         (t / "analyze_dev_core.py").write_text(ANALYZE_STUB)
@@ -1739,6 +1761,23 @@ class CliIntegrationTests(WorldTestCase):
             self.addCleanup(patch.stop)
         self.out = t / "out"
 
+    def build_receipt(self):
+        """What freeze_s7_data_receipt.py does, with this fixture's files."""
+        t, p = self.tmp, self.stub_paths
+        loaded = s7data.load_s4_metrics_module(p["metrics_dir"])
+        ids = sorted({r["id"] for r in self.w.records}
+                     | {f"eva350-{i}" for i in range(ss.N_SYNTHETIC_EVA)}
+                     | {r["id"] for r in self.w.records if r["dataset"] == "TSB-AD-U"})
+        receipt = s7data.build_receipt(
+            ids, t / "data", loaded,
+            manifest_sha256=lk.file_sha256(p["manifest"]),
+            parity_json_sha256=lk.file_sha256(t / "parity.json"),
+            cohort_ids_sha256=ev.cohort_ids_sha256(self.w.records),
+            source_sha_by_id={i: ss.raw_sha(i) for i in ids}, created_unix=0.0,
+        )
+        self.receipt_path.write_text(json.dumps(receipt))
+        return receipt
+
     def argv(self, *extra, mode="b0-only"):
         t = self.tmp
         p = self.stub_paths
@@ -1754,6 +1793,7 @@ class CliIntegrationTests(WorldTestCase):
             "--official-per-series", str(p["official_table"]),
             "--parity-json", str(t / "parity.json"),
             "--score-dir", str(self.w.dir_h2), "--output-dir", str(self.out),
+            "--data-receipt", str(self.receipt_path),
             "--mode", mode, *extra,
         ]
 
@@ -1768,12 +1808,14 @@ class CliIntegrationTests(WorldTestCase):
         path = self.out / "s7_a4_ledger.jsonl"
         return [json.loads(line) for line in path.read_text().splitlines()]
 
+class CliIntegrationTests(CliFixture):
+    """The new entry point end to end, with synthetic manifests and a stub harness."""
+
     def test_print_fingerprints_and_b0_only_never_touch_candidate_metrics(self):
         printed = json.loads(self.call("--print-fingerprints"))["bound"]
         self.assertEqual(
             set(printed),
-            {"s7_p1_tree_sha256", "s7_a4_tree_sha256", "store_fingerprint_sha256",
-             "parity_json_sha256", "cohort_ids_sha256"},
+            set(lk.REQUIRED_BINDINGS),
         )
         self.assertFalse([e for e in self.ledger_events() if e["event"] == "official_metric"])
         self.call()
@@ -2272,9 +2314,9 @@ class EvaluatorBypassTests(WorldTestCase):
         records = {self.w.records[0]["id"]: {"dataset": "x", "family": "f", "train_end": 1}}
         sid = self.w.records[0]["id"]
         gate = ev.make_gated_official_metric(
-            lock, Path("."), records, Path("."),
+            lock, records,
             expected_b0_sha256={sid: lk.score_sha256(self.w.store.b0(sid))},
-            s4_metrics=stub,
+            s4_metrics=stub, record_loader=lambda s_: stub.load_record(Path("."), s_),
         )
         return lock, gate, sid
 
@@ -2344,13 +2386,404 @@ class EvaluatorBypassTests(WorldTestCase):
         )
         sid = self.w.records[0]["id"]
         gate = ev.make_gated_official_metric(
-            lock, Path("."), {sid: {"dataset": "x", "family": "f", "train_end": 1}}, Path("."),
+            lock, {sid: {"dataset": "x", "family": "f", "train_end": 1}},
             expected_b0_sha256={sid: lk.score_sha256(self.w.store.b0(sid))}, s4_metrics=stub,
+            record_loader=lambda s_: stub.load_record(Path("."), s_),
         )
         gate(sid, self.w.store.visual(sid, "R1a", False), arm="R1a", scope="phase1_selection")
         self.assertEqual(calls, ["load", "evaluate"])
         events = [e for e in lock.ledger.events if e["event"] == "official_metric"]
         self.assertEqual([e["arm"] for e in events], ["R1a"])
+
+
+class DataAndModuleBindingTests(CliFixture):
+    """R11-5C (executed module == fingerprinted module) and R11-5D (x/label bytes)."""
+
+    def metric_events(self):
+        path = self.out / "s7_a4_ledger.jsonl"
+        if not path.exists():
+            return []
+        return [e for e in map(json.loads, path.read_text().splitlines())
+                if e["event"] == "official_metric"]
+
+    def phase1(self, unlock, *extra):
+        return self.call("--unlock-file", str(unlock), "--alias-check-record",
+                         str(self.alias_record), *extra, mode="phase1")
+
+    def refresh_parity_and_receipt(self):
+        """What a full re-run of parity + freeze would produce for the current files."""
+        self.current_inputs = ev.current_parity_inputs(**self.stub_paths)
+        (self.tmp / "parity.json").write_text(
+            json.dumps(make_parity(self.w, self.current_inputs)))
+        self.build_receipt()
+
+    # ---- R11-5C -------------------------------------------------------------
+    def test_loaded_module_is_the_fingerprinted_file_executed_from_the_hashed_bytes(self):
+        metrics_file = Path(self.stub_paths["metrics_dir"]) / "s4_metrics.py"
+        loaded = s7data.load_s4_metrics_module(
+            self.stub_paths["metrics_dir"], expected_sha256=self.current_inputs["s4_metrics"])
+        self.assertEqual(loaded.path, metrics_file.resolve())
+        self.assertEqual(Path(loaded.module.__file__).resolve(), metrics_file.resolve())
+        self.assertEqual(loaded.sha256, lk.file_sha256(metrics_file))
+        with self.assertRaises(s7data.DataBindingError):
+            s7data.load_s4_metrics_module(self.stub_paths["metrics_dir"], expected_sha256="0" * 64)
+        # a *different* s4_metrics.py next to the harness is ambiguous -> refuse
+        other = self.tmp / "other_harness"
+        other.mkdir()
+        (other / "s4_metrics.py").write_text(metrics_file.read_text() + "\n# other\n")
+        with self.assertRaisesRegex(s7data.DataBindingError, "refuse to guess"):
+            s7data.assert_single_metrics_source(self.stub_paths["metrics_dir"], other)
+        s7data.assert_single_metrics_source(
+            self.stub_paths["metrics_dir"], self.stub_paths["harness_dir"])
+
+    def test_evaluator_and_label_loader_use_the_same_verified_module(self):
+        bindings = json.loads(self.call("--print-fingerprints"))["bound"]
+        unlock = write_unlock(self.tmp, bindings, authorized_by="Owner")
+        # a decoy s4_metrics on sys.path / in --harness-dir must never be executed
+        decoy = self.tmp / "decoy"
+        decoy.mkdir()
+        (decoy / "s4_metrics.py").write_text("raise RuntimeError('decoy s4_metrics executed')\n")
+        with mock.patch.object(sys, "path", [str(decoy), *sys.path]):
+            self.phase1(unlock)
+        data = json.loads((self.out / "s7_a4_result.json").read_text())
+        self.assertEqual(data["final"]["combination"], "R1a+T7+H1")
+        events = [json.loads(l) for l in (self.out / "s7_a4_ledger.jsonl").read_text().splitlines()]
+        loaded = [e for e in events if e["event"] == "s4_metrics_module_loaded"]
+        self.assertGreaterEqual(len(loaded), 1)
+        self.assertEqual({e["sha256"] for e in loaded}, {self.current_inputs["s4_metrics"]})
+        self.assertEqual(Path(loaded[0]["path"]),
+                         (Path(self.stub_paths["metrics_dir"]) / "s4_metrics.py").resolve())
+
+    def test_a_different_s4_metrics_in_harness_dir_is_refused(self):
+        other = self.tmp / "other_harness"
+        shutil.copytree(self.stub_paths["harness_dir"], other)
+        (other / "s4_metrics.py").write_text("# a different, unfingerprinted evaluator\n")
+        argv = self.argv("--print-fingerprints", mode="phase1")
+        argv[argv.index("--harness-dir") + 1] = str(other)
+        with self.assertRaisesRegex(s7data.DataBindingError, "refuse to guess"):
+            runner.main(argv)
+        self.assertEqual(self.metric_events(), [])
+
+    def test_changing_the_executed_evaluator_invalidates_old_parity_and_unlock(self):
+        bindings = json.loads(self.call("--print-fingerprints"))["bound"]
+        unlock = write_unlock(self.tmp, bindings, authorized_by="Owner")
+        evaluator = Path(self.stub_paths["metrics_dir"]) / "s4_metrics.py"
+        original = evaluator.read_text()
+        evaluator.write_text(original + "\n# silently different VUS definition\n")
+        try:
+            # (1) old parity JSON: its input_sha256 no longer matches the files now
+            with self.assertRaisesRegex(ev.FailClosedError, "stale"):
+                self.phase1(unlock)
+            self.assertEqual(self.metric_events(), [])
+            # (2) even with parity and receipt re-frozen for the changed file, the
+            #     OLD unlock file is refused because it binds the module SHA
+            self.refresh_parity_and_receipt()
+            with self.assertRaisesRegex(lk.UnlockFileError, "unlock binding mismatch"):
+                self.phase1(unlock)
+            self.assertEqual(self.metric_events(), [])
+            new = json.loads(self.call("--print-fingerprints"))["bound"]
+            self.assertNotEqual(new["s4_metrics_module_sha256"], bindings["s4_metrics_module_sha256"])
+            self.assertNotEqual(new["parity_inputs_sha256"], bindings["parity_inputs_sha256"])
+            self.assertNotEqual(new["parity_json_sha256"], bindings["parity_json_sha256"])
+            self.assertNotEqual(new["data_receipt_sha256"], bindings["data_receipt_sha256"])
+        finally:
+            evaluator.write_text(original)
+
+    # ---- R11-5D -------------------------------------------------------------
+    def test_only_changing_a_same_named_npz_label_is_refused_before_any_metric(self):
+        bindings = json.loads(self.call("--print-fingerprints"))["bound"]
+        unlock = write_unlock(self.tmp, bindings, authorized_by="Owner")
+        sid = self.w.records[3]["id"]
+        label = self.w.labels[sid].copy()
+        label = np.roll(label, 41)
+        save_npz(self.tmp / "data", sid, label, np.arange(ss.LENGTH, dtype=float))
+        # every fingerprinted *file input* is unchanged ...
+        self.assertEqual(ev.current_parity_inputs(**self.stub_paths), self.current_inputs)
+        # ... yet the frozen receipt catches the changed label bytes
+        with self.assertRaisesRegex(s7data.DataBindingError, f"{sid}: label_uint8_sha256"):
+            self.phase1(unlock)
+        self.assertEqual(self.metric_events(), [])
+        self.assertFalse((self.out / "s7_a4_result.json").exists())
+
+    def test_changing_x_or_dtype_or_an_eva350_only_series_is_refused_too(self):
+        bindings = json.loads(self.call("--print-fingerprints"))["bound"]
+        unlock = write_unlock(self.tmp, bindings, authorized_by="Owner")
+        sid = self.w.records[4]["id"]
+        original_x = np.arange(ss.LENGTH, dtype=float)
+        for name, x in (("x values", original_x + 1e-9), ("x dtype", original_x.astype(np.float32))):
+            save_npz(self.tmp / "data", sid, self.w.labels[sid], x)
+            with self.assertRaisesRegex(s7data.DataBindingError, sid, msg=name):
+                self.phase1(unlock)
+            self.assertEqual(self.metric_events(), [], name)
+        save_npz(self.tmp / "data", sid, self.w.labels[sid], original_x)
+        # a series only the historical Eva-350 table reads is covered as well
+        legacy = "eva350-5"
+        y = np.zeros(ss.LENGTH, dtype=np.uint8)
+        y[60:80] = 1
+        save_npz(self.tmp / "data", legacy, np.roll(y, 9), np.arange(ss.LENGTH, dtype=float))
+        with self.assertRaisesRegex(s7data.DataBindingError, legacy):
+            self.phase1(unlock)
+        self.assertEqual(self.metric_events(), [])
+
+    def test_receipt_must_match_manifest_parity_module_cohort_and_cover_all_ids(self):
+        receipt = json.loads(self.receipt_path.read_text())
+        loaded = s7data.load_s4_metrics_module(self.stub_paths["metrics_dir"])
+        ids = {r["id"] for r in self.w.records}
+        good = dict(
+            loaded=loaded, data_dir=self.tmp / "data", required_ids=ids,
+            manifest_sha256=lk.file_sha256(self.stub_paths["manifest"]),
+            parity_json_sha256=lk.file_sha256(self.tmp / "parity.json"),
+            cohort_ids_sha256=ev.cohort_ids_sha256(self.w.records),
+        )
+        s7data.verify_receipt(receipt, **good)
+        for key, value in (("manifest_sha256", "1" * 64), ("parity_json_sha256", "2" * 64),
+                           ("cohort_ids_sha256", "3" * 64)):
+            with self.assertRaises(s7data.DataBindingError, msg=key):
+                s7data.verify_receipt(receipt, **{**good, key: value})
+        with self.assertRaises(s7data.DataBindingError):
+            s7data.verify_receipt(receipt, **{**good, "required_ids": ids | {"unknown-id"}})
+        for mutate in (
+            lambda r: r.update(schema="other"), lambda r: r.update(frozen_after_parity=False),
+            lambda r: r.update(s4_metrics_module_sha256="4" * 64),
+            lambda r: r.update(n_ids=1), lambda r: r["entries"].pop(self.w.records[0]["id"]),
+            lambda r: r.update(receipt_ids_sha256="5" * 64),
+        ):
+            bad = copy.deepcopy(receipt)
+            mutate(bad)
+            with self.assertRaises(s7data.DataBindingError):
+                s7data.verify_receipt(bad, **good)
+
+    def test_source_csv_sha_is_a_separate_field_never_an_array_digest(self):
+        entry = next(iter(json.loads(self.receipt_path.read_text())["entries"].values()))
+        self.assertIn("manifest_source_csv_sha256_claim", entry)
+        self.assertNotIn(entry["manifest_source_csv_sha256_claim"],
+                         {entry["npz_sha256"], entry["x_float64_sha256"],
+                          entry["label_uint8_sha256"]})
+        sid = self.w.records[0]["id"]
+        # the manifest claim can be anything; only the array bytes decide verification
+        receipt = json.loads(self.receipt_path.read_text())
+        receipt["entries"][sid]["manifest_source_csv_sha256_claim"] = "9" * 64
+        loaded = s7data.load_s4_metrics_module(self.stub_paths["metrics_dir"])
+        s7data.VerifiedRecordLoader(self.tmp / "data", loaded, receipt)(sid)
+        receipt["entries"][sid]["label_uint8_sha256"] = receipt["entries"][sid]["manifest_source_csv_sha256_claim"]
+        with self.assertRaises(s7data.DataBindingError):
+            s7data.VerifiedRecordLoader(self.tmp / "data", loaded, receipt)(sid)
+
+    def test_verified_loader_rechecks_on_every_load_and_rejects_unknown_ids(self):
+        receipt = json.loads(self.receipt_path.read_text())
+        loaded = s7data.load_s4_metrics_module(self.stub_paths["metrics_dir"])
+        loader = s7data.VerifiedRecordLoader(self.tmp / "data", loaded, receipt)
+        sid = self.w.records[6]["id"]
+        self.assertEqual(loader.labels(sid).sum(), self.w.labels[sid].sum())
+        save_npz(self.tmp / "data", sid, np.roll(self.w.labels[sid], 3),
+                 np.arange(ss.LENGTH, dtype=float))  # changed after verification
+        with self.assertRaises(s7data.DataBindingError):
+            loader(sid)
+        with self.assertRaisesRegex(s7data.DataBindingError, "not covered"):
+            loader("not-in-receipt")
+
+    def test_phase1_requires_a_receipt_and_the_receipt_is_an_unlock_binding(self):
+        def without_receipt(argv):
+            i = argv.index("--data-receipt")
+            return argv[:i] + argv[i + 2:]
+
+        argv = without_receipt(self.argv(mode="phase1"))
+        self.assertNotIn("--data-receipt", argv)
+        unlock = write_unlock(self.tmp, {k: "a" * 64 for k in lk.REQUIRED_BINDINGS})
+        with self.assertRaisesRegex(PermissionError, "data-receipt"):
+            runner.main([*argv, "--unlock-file", str(unlock),
+                         "--alias-check-record", str(self.alias_record)])
+        self.assertEqual(self.metric_events(), [])
+        printed = json.loads(self.call("--print-fingerprints"))
+        self.assertEqual(set(printed["bound"]), set(lk.REQUIRED_BINDINGS))
+        self.assertNotIn("missing_bindings", printed)
+        buffer = self._io.StringIO()
+        with self._contextlib.redirect_stdout(buffer):
+            runner.main(without_receipt(self.argv("--print-fingerprints", mode="phase1")))
+        self.assertEqual(json.loads(buffer.getvalue())["missing_bindings"], ["data_receipt_sha256"])
+        # changing the receipt invalidates an unlock signed for the old one
+        old = printed["bound"]
+        unlock = write_unlock(self.tmp, old, authorized_by="Owner")
+        receipt = json.loads(self.receipt_path.read_text())
+        receipt["created_unix"] = 12345.0
+        self.receipt_path.write_text(json.dumps(receipt))
+        with self.assertRaisesRegex(lk.UnlockFileError, "data_receipt_sha256"):
+            self.phase1(unlock)
+
+    def test_freeze_script_builds_a_verifiable_receipt_after_parity_only(self):
+        out = self.tmp / "frozen.json"
+        argv = ["--manifest", str(self.stub_paths["manifest"]), "--groups",
+                str(self.stub_paths["groups"]), "--lineage", str(self.stub_paths["lineage"]),
+                "--data-dir", str(self.tmp / "data"), "--metrics-dir",
+                str(self.stub_paths["metrics_dir"]), "--parity-json",
+                str(self.tmp / "parity.json"), "--output", str(out)]
+        buffer = self._io.StringIO()
+        with self._contextlib.redirect_stdout(buffer):
+            self.assertEqual(freezer.main(argv), 0)
+        receipt = json.loads(out.read_text())
+        self.assertEqual(receipt["n_ids"], len(self.w.records) + ss.N_SYNTHETIC_EVA)
+        self.assertEqual(json.loads(buffer.getvalue())["receipt_sha256"], lk.file_sha256(out))
+        entry = receipt["entries"][self.w.records[0]["id"]]
+        self.assertEqual(entry["x_len"], ss.LENGTH)
+        self.assertEqual(entry["label_dtype"], "uint8")
+        self.assertEqual(entry["x_dtype"], "float64")
+        bad = self.tmp / "parity_failed.json"
+        parity = json.loads((self.tmp / "parity.json").read_text())
+        parity["status"] = "failed"
+        bad.write_text(json.dumps(parity))
+        with self.assertRaisesRegex(PermissionError, "full parity"):
+            freezer.main([*argv[:-4], "--parity-json", str(bad), "--output", str(out)])
+
+    # ---- R11-5E -------------------------------------------------------------
+    def test_one_failed_parity_row_among_sixty_is_not_absorbed_by_the_two_percent_mask(self):
+        parity = json.loads((self.tmp / "parity.json").read_text())
+        sid = self.w.records[10]["id"]
+        for name, mutate in (
+            ("row failed", lambda p: next(r for r in p["per_series_B0_only"] if r["id"] == sid).update(status="failed")),
+            ("row over tolerance", lambda p: next(r for r in p["per_series_B0_only"] if r["id"] == sid).update(absolute_difference=3e-6)),
+            ("one pending id", lambda p: p.update(n_pending_ids=1)),
+            ("one over-tolerance id reported", lambda p: p.update(n_over_tolerance=1)),
+            ("one id missing", lambda p: p["per_series_B0_only"].pop()),
+        ):
+            bad = copy.deepcopy(parity)
+            mutate(bad)
+            (self.tmp / "parity.json").write_text(json.dumps(bad))
+            with self.assertRaises(ev.FailClosedError, msg=name):
+                self.call("--print-fingerprints")
+            self.assertEqual(self.metric_events(), [], name)
+        (self.tmp / "parity.json").write_text(json.dumps(parity))
+        self.call("--print-fingerprints")
+
+    def test_both_undefined_zero_event_parity_rows_are_the_only_allowed_exception(self):
+        parity = make_parity(self.w, self.current_inputs)
+        row = parity["per_series_B0_only"][2]
+        row.update(both_undefined=True, metric_status="undefined_no_positive_events",
+                   absolute_difference=0.0)
+        row["official_S4_BENCH_PCW_x30_VUS-PR"] = float("nan")
+        row["recomputed_S7_B0_VUS-PR"] = float("nan")
+        ev.check_parity_against_store(
+            json.loads(json.dumps(parity)), self.w.records, self.w.store,
+            current_inputs=self.current_inputs)
+        parity["per_series_B0_only"][3].update(status="failed")
+        with self.assertRaises(ev.FailClosedError):
+            ev.check_parity_against_store(
+                json.loads(json.dumps(parity)), self.w.records, self.w.store,
+                current_inputs=self.current_inputs)
+
+    def test_parity_check_precedes_and_is_independent_of_the_candidate_mask(self):
+        src = (HERE / "run_s7_a4_eval.py").read_text()
+        self.assertLess(src.index("check_parity_against_store"), src.index("run_phase1"))
+        # the common mask has no notion of parity rows
+        self.assertNotIn("parity", Path(ev.__file__).read_text().split("def common_failure_mask")[1]
+                         .split("\ndef ")[0])
+
+
+class X30CapacityDiagnosticTests(unittest.TestCase):
+    """R11-5A: reference-count diagnostic, checked against the real S7_P1 reducers."""
+
+    def test_predicate_matches_the_review_table(self):
+        import s7_a4_x30_diag as diag
+
+        for n_valid, mismatch in ((49, False), (50, True), (1500, True)):
+            self.assertEqual(diag.mismatch(n_valid, n_valid), mismatch, n_valid)
+            out = s7.x30_patch_reduce(np.ones((1, n_valid), dtype=np.float32))
+            self.assertEqual(bool(out[0] < 1.0), mismatch, n_valid)
+        self.assertFalse(diag.mismatch(50, 51))  # capacity from the larger pool covers it
+        self.assertFalse(diag.mismatch(0, 10))
+
+    def test_exact_flags_equal_the_actual_scheme_outputs(self):
+        import s7_a4_x30_diag as diag
+
+        specs = {
+            "B0": {"scheme": "B0"}, "R1a": {"scheme": "R1a", "r1a_gap": 480},
+            "R1b-x30": {"scheme": "R1b-x30", "r1b_block_width": 60},
+            "R1b-x30-w960": {"scheme": "R1b-x30", "r1b_block_width": 960},
+            "R1b-k3": {"scheme": "R1b-k3", "r1b_block_width": 60},
+        }
+        seen_mismatch = False
+        for n_views in (45, 57, 58, 64, 100, 120):
+            length = 240 + 60 * (n_views - 1)
+            starts, refs = diag.view_structure(length)
+            self.assertEqual(len(starts), n_views)
+            ones = np.ones((n_views, 2, len(refs)), dtype=np.float32)
+            baseline = np.stack([
+                s7.score_reference_scheme(ones, starts, refs, scheme="B0", query_index=q,
+                                          baseline_patch_scores=np.zeros(2, np.float32))
+                for q in range(n_views)])
+            for name, spec in specs.items():
+                lower, upper = diag.variant_flags(length, spec)
+                self.assertTrue((lower == upper).all(), name)  # exact for non-R2 arms
+                kwargs = {"scheme": spec["scheme"]}
+                if "r1a_gap" in spec:
+                    kwargs["r1a_gap"] = spec["r1a_gap"]
+                if "r1b_block_width" in spec:
+                    kwargs["block_width"] = spec["r1b_block_width"]
+                actual = np.array([
+                    s7.score_reference_scheme(
+                        ones, starts, refs, query_index=q,
+                        baseline_patch_scores=baseline[q], **kwargs)[0] < 1.0 - 1e-6
+                    for q in range(n_views)])
+                np.testing.assert_array_equal(lower, actual, err_msg=f"{name}/{n_views}")
+                seen_mismatch |= bool(actual.any())
+        self.assertTrue(seen_mismatch, "fixture must exercise real mismatches")
+
+    def test_r2_is_bounded_and_consistent_with_the_real_reducer(self):
+        import s7_a4_x30_diag as diag
+
+        n_views, dim = 60, 60
+        length = 240 + 60 * (n_views - 1)
+        starts, refs = diag.view_structure(length)
+        feats = np.eye(dim, dtype=np.float32)[:, None, :]  # views orthogonal -> distance .5
+        raw = np.random.default_rng(3).random(n_views).astype(np.float32)
+        grid = s7.score_patch_grid_variants(
+            feats, starts, refs, schemes=("B0", "R2"), raw_x30_window_scores=raw,
+            device="cpu", query_batch=4, ref_batch=32,
+        )
+        spec = {"scheme": "R2", "r2_exclusion_fraction": 0.10}
+        lower, upper = diag.variant_flags(length, spec)
+        self.assertTrue((lower <= upper).all())
+        actual = grid["R2"][:, 0] < 0.5 - 1e-6
+        self.assertTrue((lower <= actual).all() and (actual <= upper).all())
+
+    def test_interval_logic_for_r2_widens_only_when_outcomes_differ(self):
+        import s7_a4_x30_diag as diag
+
+        for length in (700, 3000, 9000, 40000, 200000):
+            lo, up = diag.variant_flags(length, {"scheme": "R2", "r2_exclusion_fraction": 0.10})
+            self.assertTrue((lo <= up).all())
+
+    def test_aggregate_report_shape_and_no_repaired_computation(self):
+        import s7_a4_x30_diag as diag
+
+        records = [{"id": f"s{i}", "group_id": f"g{i // 2}"} for i in range(6)]
+        lengths = {f"s{i}": 2000 + 1500 * i for i in range(6)}
+        report = diag.x30_capacity_diagnostic(records, lengths)
+        self.assertTrue(report["descriptive_only"])
+        self.assertFalse(report["repaired_x30_computed"])
+        self.assertEqual(set(report["per_variant"]), set(stream.preregistered_reference_variants()))
+        for name, row in report["per_variant"].items():
+            self.assertLessEqual(row["pooled_fraction_lower"], row["pooled_fraction_upper"])
+            self.assertIn(name, row["arms"])
+            self.assertIn(f"{name}__T7_k3", row["arms"])
+        self.assertEqual(report["n_series"], 6)
+
+    def test_no_labels_scores_or_metrics_are_needed(self):
+        src = (HERE / "s7_a4_x30_diag.py").read_text()
+        for forbidden in ("label_fn", "gate(", "VUS", "point_score", "load_record"):
+            self.assertNotIn(forbidden, src.split('"""', 2)[2])
+
+    def test_phase1_output_contains_the_diagnostic(self):
+        w = World.get()
+        with tempfile.TemporaryDirectory() as tmp:
+            h = Harness(w.store, w.labels, w.records, Path(tmp))
+            result = h.run(w.store, w.records, include_sensitivity=False,
+                           include_mechanism=False)
+            paths = ev.write_result(result, Path(tmp) / "out")
+        diagnostic = result["x30_capacity_diagnostic"]
+        self.assertEqual(diagnostic["n_series"], len(w.records))
+        self.assertEqual(len(diagnostic["per_variant"]), 12)
+        self.assertIn("x30_capacity_per_variant", {p for p in paths} | {"x30_capacity_per_variant"})
+        self.assertTrue(paths["x30_capacity_per_variant"].name.endswith(".csv"))
 
 
 if __name__ == "__main__":

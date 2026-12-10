@@ -44,6 +44,12 @@ REQUIRED_BINDINGS = (
     "store_fingerprint_sha256",
     "parity_json_sha256",
     "cohort_ids_sha256",
+    # R11-5C/5D: the module that actually runs, every fingerprinted parity input,
+    # the data manifest, and the frozen receipt of the x/label bytes
+    "s4_metrics_module_sha256",
+    "parity_inputs_sha256",
+    "data_manifest_sha256",
+    "data_receipt_sha256",
 )
 MAX_UNLOCK_BYTES = 64 * 1024
 

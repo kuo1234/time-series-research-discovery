@@ -27,6 +27,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 import check_s4_aliases as aliases  # noqa: E402
+import s7_a4_data as data  # noqa: E402
 import s7_a4_eval as ev  # noqa: E402
 from s7_a4_eval import s7  # noqa: E402
 from s7_a4_lock import (  # noqa: E402
@@ -111,6 +112,10 @@ def _main(argv: list[str] | None, holder: dict) -> int:
         "--alias-check-record", type=Path,
         help="JSON written by check_s4_aliases.py (required for --mode phase1)",
     )
+    parser.add_argument(
+        "--data-receipt", type=Path,
+        help="JSON from freeze_s7_data_receipt.py (required for --mode phase1)",
+    )
     parser.add_argument("--print-fingerprints", action="store_true")
     parser.add_argument("--no-sensitivity", action="store_true")
     parser.add_argument("--no-mechanism", action="store_true")
@@ -128,6 +133,11 @@ def _main(argv: list[str] | None, holder: dict) -> int:
     ):
         raise PermissionError(
             "phase1 requires --alias-check-record from check_s4_aliases.py (S7-A5 item 6)"
+        )
+
+    if args.mode == "phase1" and not args.print_fingerprints and args.data_receipt is None:
+        raise PermissionError(
+            "phase1 requires --data-receipt from freeze_s7_data_receipt.py (R11-5D)"
         )
 
     ledger = Ledger(args.output_dir / "s7_a4_ledger.jsonl")
@@ -164,21 +174,57 @@ def _main(argv: list[str] | None, holder: dict) -> int:
     )
     ledger.record("parity_and_store_provenance_verified", n_ids=len(records),
                   input_sha256=current_inputs)
+
+    # R11-5C: the s4_metrics that runs *is* the fingerprinted file, executed from the
+    # very bytes that were hashed; evaluator and label loader share this one module.
+    data.assert_single_metrics_source(args.metrics_dir, args.harness_dir)
+    loaded = data.load_s4_metrics_module(
+        args.metrics_dir, expected_sha256=current_inputs["s4_metrics"]
+    )
+    ledger.record("s4_metrics_module_loaded", path=str(loaded.path), sha256=loaded.sha256)
+
+    # R11-5D: x/label bytes frozen after parity, re-verified before any candidate work.
+    eva350_all, eva350_groups = full_eva350(args.manifest, args.groups)
+    receipt_required_ids = {str(r["id"]) for r in records} | set(eva350_all)
+    manifest_sha = file_sha256(args.manifest)
+    record_loader = lambda sid: loaded.module.load_record(Path(args.data_dir), sid)  # noqa: E731
+    receipt_sha = None
+    if args.data_receipt is not None:
+        receipt = json.loads(args.data_receipt.read_text())
+        data.verify_receipt(
+            receipt, loaded=loaded, data_dir=args.data_dir,
+            required_ids=receipt_required_ids, manifest_sha256=manifest_sha,
+            parity_json_sha256=file_sha256(args.parity_json),
+            cohort_ids_sha256=ev.cohort_ids_sha256(records),
+        )
+        receipt_sha = file_sha256(args.data_receipt)
+        record_loader = data.VerifiedRecordLoader(args.data_dir, loaded, receipt)
+        ledger.record("data_receipt_verified", receipt=str(args.data_receipt),
+                      receipt_sha256=receipt_sha, n_ids=receipt["n_ids"])
+
     bindings = {
         "s7_p1_tree_sha256": tree_sha256(P1_DIR),
         "s7_a4_tree_sha256": tree_sha256(HERE),
         "store_fingerprint_sha256": store.fingerprint(),
         "parity_json_sha256": file_sha256(args.parity_json),
         "cohort_ids_sha256": ev.cohort_ids_sha256(records),
+        "s4_metrics_module_sha256": loaded.sha256,
+        "parity_inputs_sha256": ev._canonical_sha(current_inputs),
+        "data_manifest_sha256": manifest_sha,
     }
+    if receipt_sha is not None:
+        bindings["data_receipt_sha256"] = receipt_sha
     if args.print_fingerprints:
-        print(json.dumps({"bound": bindings}, indent=2, sort_keys=True))
+        out = {"bound": bindings}
+        if receipt_sha is None:
+            out["missing_bindings"] = ["data_receipt_sha256"]
+        print(json.dumps(out, indent=2, sort_keys=True))
         return 0
 
     records_by_id = {str(r["id"]): r for r in records}
     gate = ev.make_gated_official_metric(
-        lock, args.data_dir, records_by_id, args.harness_dir,
-        expected_b0_sha256=store.expected_b0_sha256,
+        lock, records_by_id, expected_b0_sha256=store.expected_b0_sha256,
+        s4_metrics=loaded.module, record_loader=record_loader,
     )
 
     if args.mode == "b0-only":
@@ -216,11 +262,8 @@ def _main(argv: list[str] | None, holder: dict) -> int:
     }
 
     def label_fn(sid: str) -> np.ndarray:
-        sys.path.insert(0, str(args.harness_dir.resolve()))
-        import s4_metrics
-        return np.asarray(
-            s4_metrics.load_record(Path(args.data_dir), sid)["label"], dtype=np.uint8
-        )
+        # same verified module and receipt-checked loader as the evaluator
+        return np.asarray(record_loader(sid)["label"], dtype=np.uint8)
 
     result = ev.run_phase1(
         records, store, gate, lock,
@@ -231,7 +274,6 @@ def _main(argv: list[str] | None, holder: dict) -> int:
         include_mechanism=not args.no_mechanism,
     )
     # Historical Eva-350 reference (same common-valid logic; not comparable to 343).
-    eva350_all, eva350_groups = full_eva350(args.manifest, args.groups)
     eva350_zero = ev.zero_event_ids(eva350_all, label_fn)
     eva350_ids = [sid for sid in eva350_all if sid not in set(eva350_zero)]
     all_s4 = load_s4_per_series(args.official_per_series, set(eva350_ids))

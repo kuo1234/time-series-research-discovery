@@ -505,29 +505,27 @@ def eva_ids_of(records: Sequence[Mapping]) -> tuple[str, ...]:
 # --------------------------------------------------------------------------
 def _make_official_evaluator(
     lock: EvaluationLock,
-    data_dir: Path,
     records_by_id: Mapping[str, Mapping],
-    harness_dir: Path,
     *,
+    s4_metrics,
+    record_loader: Callable[[str], Mapping],
     method_name: str = "S7_A4",
-    s4_metrics=None,
 ) -> Callable[..., dict]:
     """Private: the raw official-metric adapter.  Body mirrors ``S7_P1.official_metric_fn``.
 
-    It refuses to compute unless the caller presents the single-use token that
-    ``lock.issue_token`` minted for exactly this (series, score) input, so a
-    reference to it is useless without an authorized lock.  Use
-    ``make_gated_official_metric`` instead of calling this directly.
+    ``s4_metrics`` must be the module object returned by
+    ``s7_a4_data.load_s4_metrics_module`` (the single, fingerprinted source) and
+    ``record_loader`` the receipt-verifying loader; neither is looked up by name or
+    path here.  It refuses to compute unless the caller presents the single-use
+    token that ``lock.issue_token`` minted for exactly this (series, score) input,
+    so a reference to it is useless without an authorized lock.
     """
-    if s4_metrics is None:
-        sys.path.insert(0, str(Path(harness_dir).resolve()))
-        import s4_metrics  # type: ignore
 
     def evaluate(sid: str, score_f32: np.ndarray, *, token=None) -> dict:
         values = np.ascontiguousarray(np.asarray(score_f32, dtype=np.float32))
         lock.consume_token(token, str(sid), score_sha256(values))
         row = records_by_id[str(sid)]
-        record = s4_metrics.load_record(Path(data_dir), str(sid))
+        record = record_loader(str(sid))
         output = s4_metrics.evaluate_one(
             SimpleNamespace(
                 id=str(sid), dataset=str(row["dataset"]),
@@ -565,18 +563,21 @@ def _make_official_evaluator(
 
 def make_gated_official_metric(
     lock: EvaluationLock,
-    data_dir: Path,
     records_by_id: Mapping[str, Mapping],
-    harness_dir: Path,
     *,
     expected_b0_sha256: Mapping[str, str],
+    s4_metrics,
+    record_loader: Callable[[str], Mapping],
     method_name: str = "S7_A4",
-    s4_metrics=None,
 ) -> GatedMetric:
-    """The only public constructor of an official-metric callable (always gated)."""
+    """The only public constructor of an official-metric callable (always gated).
+
+    There is deliberately no ``harness_dir``/``data_dir`` here: the module and the
+    record loader must be the already-verified objects from ``s7_a4_data``.
+    """
     raw = _make_official_evaluator(
-        lock, data_dir, records_by_id, harness_dir,
-        method_name=method_name, s4_metrics=s4_metrics,
+        lock, records_by_id, s4_metrics=s4_metrics, record_loader=record_loader,
+        method_name=method_name,
     )
     return GatedMetric(raw, lock, expected_b0_sha256=expected_b0_sha256)
 
@@ -1716,6 +1717,11 @@ def run_phase1(
         ],
     )
     ctx = EvalContext(store=store, metrics=table, hydra_available=store.hydra_available)
+    import s7_a4_x30_diag  # descriptive, reference counts only (R11-5A)
+
+    x30_diag = s7_a4_x30_diag.x30_capacity_diagnostic(
+        retained, {str(r["id"]): store.series_length(str(r["id"])) for r in retained}
+    )
 
     outer = nested_outer_evaluate_a4(retained, ctx)
     summary = summarize_oof_a4(outer["oof"])
@@ -1823,6 +1829,7 @@ def run_phase1(
         },
         "interaction_R_x_T7": interaction,
         "eva343_table": eva,
+        "x30_capacity_diagnostic": x30_diag,
     }
     if include_sensitivity:
         result["sensitivity"] = sensitivity_report(retained, ctx, final, gate)
@@ -1869,6 +1876,11 @@ def write_result(result: Mapping, output_dir: Path) -> dict[str, Path]:
         "interaction": result["interaction_R_x_T7"],
         "eva343": result["eva343_table"]["rows"],
         "single_components": result["single_component_rows"],
+        "x30_capacity_per_variant": [
+            {"variant": name, **{k: v for k, v in row.items() if k != "arms"},
+             "arms": " ".join(row["arms"])}
+            for name, row in result["x30_capacity_diagnostic"]["per_variant"].items()
+        ],
     }
     for name, rows in tables.items():
         paths[name] = output_dir / f"s7_a4_{name}.csv"
