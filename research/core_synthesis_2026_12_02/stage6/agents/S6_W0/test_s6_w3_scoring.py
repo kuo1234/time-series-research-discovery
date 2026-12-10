@@ -4,12 +4,14 @@ import unittest
 import tempfile
 import json
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 
 from run_s6_w3 import (
     _encode_to_memmap,
     _initialize_host_manifest,
+    _load_w3_encoder_resume_rows,
     _validate_lab_memory_profile,
     render_view_batch,
 )
@@ -95,6 +97,27 @@ class S6W3ScoringSyntheticTests(unittest.TestCase):
                 json.loads(ledger.read_text().splitlines()[0])["host"],
                 "kuo",
             )
+            resume_records = _load_w3_encoder_resume_rows(
+                ledger, host="kuo"
+            )[("synthetic", "clip")]
+            resumed = _encode_to_memmap(
+                group_id="synthetic",
+                method="clip",
+                normalized=normalized,
+                starts=np.asarray([0, 60, 120, 180, 240]),
+                output=Path(directory),
+                batch_size=2,
+                draw=draw,
+                resample=lambda values: values,
+                encode=lambda _batch: self.fail(
+                    "completed feature bank should resume without encoding"
+                ),
+                ledger=ledger,
+                host="kuo",
+                resume_records=resume_records,
+            )
+            self.assertTrue(np.all(resumed == 1))
+            self.assertEqual(len(ledger.read_text().splitlines()), 3)
 
     def test_lab_memory_profile_checks_live_headroom_not_fixed_caps(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -191,6 +214,45 @@ class S6W3ScoringSyntheticTests(unittest.TestCase):
         self.assertEqual(left["zero_reference_windows"], 4)
         self.assertTrue(left["left_only"])
         self.assertTrue(denoised["denoise"])
+
+    def test_denoise_drops_empty_references_skips_invalid_queries_and_reports(self):
+        length = 1740
+        starts = np.arange(0, 1501, 60, dtype=np.int64)
+        rng = np.random.default_rng(719)
+        tokens = rng.normal(size=(len(starts), 225, 8)).astype(np.float32)
+        retained_starts = {600, 840, 900}
+
+        def keep_only_three_reference_windows(references, *, device):
+            keep = np.zeros(references.shape[:2], dtype=bool)
+            for index, start in enumerate(starts):
+                if int(start) in retained_starts:
+                    keep[index] = True
+            return keep, np.zeros(keep.shape, dtype=np.float32)
+
+        with patch(
+            "w1_probes.denoise_reference_patch_mask",
+            side_effect=keep_only_three_reference_windows,
+        ):
+            result = score_native_visual_reference(
+                tokens,
+                starts,
+                length=length,
+                readout=mean_readout,
+                denoise=True,
+            )
+
+        diagnostic = result["denoise_reference_filter"]
+        self.assertEqual(diagnostic["fully_removed_reference_count"], 23)
+        self.assertEqual(diagnostic["retained_reference_count"], 3)
+        self.assertEqual(diagnostic["affected_query_window_count"], len(starts))
+        self.assertEqual(diagnostic["invalid_query_window_count"], 2)
+        self.assertEqual(
+            diagnostic["invalid_query_window_starts"], [720, 780]
+        )
+        self.assertGreater(diagnostic["reduced_k_query_window_count"], 0)
+        self.assertEqual(result["reference_counts"][12:14].tolist(), [0, 0])
+        self.assertTrue(np.all(result["coverage_counts"] > 0))
+        self.assertTrue(np.isfinite(result["point_scores"]).all())
 
     def test_raw_native_features_and_reference_pool_are_fixed(self):
         series, starts, labels, _tokens = synthetic_series()

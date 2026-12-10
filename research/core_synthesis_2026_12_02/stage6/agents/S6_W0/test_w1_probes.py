@@ -27,6 +27,7 @@ from w1_probes import (
     denoise_reference_patch_mask,
     left_reference_indices,
     local_detector_features,
+    filter_empty_denoise_references,
     render_w1b_images,
     seam_quality,
     w1b_renderer_clip_fractions,
@@ -199,6 +200,32 @@ class W1ProbeSyntheticTests(unittest.TestCase):
         self.assertEqual(int((~keep).sum()), int(np.ceil(0.1 * refs.shape[0] * refs.shape[1])))
         grid = denoise_k3_grid(query, refs, keep, k=3)
         self.assertEqual(grid.shape, (2, 9))
+        self.assertTrue(np.isfinite(grid).all())
+
+    def test_denoise_fully_removes_one_reference_window(self):
+        refs = np.zeros((2, 4, 2), dtype=np.float32)
+        refs[0, :, 0] = 1.0
+        refs[1, :, 1] = 1.0
+        keep, outlier = denoise_reference_patch_mask(
+            refs, drop_fraction=0.5, knn_k=1
+        )
+        self.assertEqual(outlier.shape, (2, 4))
+        self.assertFalse(keep[0].any())
+        self.assertTrue(keep[1].all())
+
+        filtered_refs, filtered_keep, filtered_starts, stats = (
+            filter_empty_denoise_references(
+                refs, keep, np.asarray([0, 240], dtype=np.int64)
+            )
+        )
+        self.assertEqual(filtered_refs.shape, (1, 4, 2))
+        self.assertTrue(filtered_keep.all())
+        np.testing.assert_array_equal(filtered_starts, [240])
+        self.assertEqual(stats["fully_removed_reference_count"], 1)
+        self.assertEqual(stats["fully_removed_reference_starts"], [0])
+
+        grid = denoise_k3_grid(refs[:1], refs, keep, k=3)
+        self.assertEqual(grid.shape, (1, 4))
         self.assertTrue(np.isfinite(grid).all())
 
     def test_material_helpers_are_label_oracle_and_seed_stable(self):

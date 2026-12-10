@@ -71,6 +71,38 @@ class S6CudaNumpyParityTests(unittest.TestCase):
                             device=device,
                         )
 
+    def test_k3_and_x30_filter_fully_removed_reference_rows(self):
+        rng = np.random.default_rng(20261225)
+        query = rng.normal(size=(2, 225, 896)).astype(np.float32)
+        references = rng.normal(size=(4, 225, 896)).astype(np.float32)
+        keep = np.ones((4, 225), dtype=bool)
+        keep[1] = False
+        allowed = np.asarray(
+            [[True, True, False, True], [False, True, True, True]],
+            dtype=bool,
+        )
+        retained = keep.any(axis=1)
+        for scorer in (k3_patch_grid, x30_patch_grid):
+            with self.subTest(scorer=scorer.__name__):
+                expected = scorer(
+                    query,
+                    references[retained],
+                    allowed_references=allowed[:, retained],
+                    keep_mask=keep[retained],
+                    device="cpu",
+                )
+                for device in ("cpu", "cuda"):
+                    actual = scorer(
+                        query,
+                        references,
+                        allowed_references=allowed,
+                        keep_mask=keep,
+                        device=device,
+                    )
+                    self.assertTrue(
+                        np.allclose(expected, actual, atol=1e-6, rtol=1e-6)
+                    )
+
     def test_denoise_mask_and_w1c_scores_match_numpy_on_real_grid(self):
         rng = np.random.default_rng(20261224)
         clean = rng.normal(size=(3, 225, 768)).astype(np.float32)

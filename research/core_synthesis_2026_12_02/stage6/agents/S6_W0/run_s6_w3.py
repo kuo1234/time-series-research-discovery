@@ -14,7 +14,7 @@ import sys
 import time
 import resource
 from pathlib import Path
-from typing import Callable
+from typing import Callable, Mapping, Sequence
 
 import numpy as np
 import pandas as pd
@@ -42,6 +42,11 @@ W3_VISUAL_METHODS = (
     "random_vit_seed20261214",
 )
 W3_METHODS = (*W3_VISUAL_METHODS, "raw")
+# Existing Kuo feature banks were encoded by this exact pre-A5 runner.
+# Accept this hash only when validating already-written same-host feature data.
+W3_PRE_A5_RUNNER_SHA256 = (
+    "12af254fc0705733dc7b9ef391f4202f38767ff7af8a271c757aeb6a88c86e70"
+)
 
 
 def _sha256_file(path: Path) -> str:
@@ -80,6 +85,39 @@ def render_view_batch(
     return np.stack(images)
 
 
+def _load_w3_encoder_resume_rows(
+    ledger: Path, *, host: str
+) -> dict[tuple[str, str], list[dict]]:
+    """Index successful W3 encoder ledger rows for safe same-host resumption."""
+    indexed: dict[tuple[str, str], list[dict]] = {}
+    if not ledger.exists():
+        return indexed
+    prefix = "W3 whole-sequence encoding "
+    with ledger.open() as stream:
+        for line_number, line in enumerate(stream, start=1):
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if (
+                row.get("agent") != "S6_W3"
+                or row.get("host") != host
+                or row.get("status") != "ok"
+            ):
+                continue
+            purpose = str(row.get("purpose", ""))
+            if not purpose.startswith(prefix):
+                continue
+            group_method = purpose[len(prefix) :]
+            group_id, separator, method = group_method.rpartition("/")
+            if not separator or not group_id or not method:
+                raise RuntimeError(
+                    f"malformed S6_W3 encoder ledger purpose at line {line_number}"
+                )
+            indexed.setdefault((group_id, method), []).append(row)
+    return indexed
+
+
 def _encode_to_memmap(
     *,
     group_id: str,
@@ -93,6 +131,7 @@ def _encode_to_memmap(
     encode: Callable[[np.ndarray], np.ndarray],
     ledger: Path,
     host: str,
+    resume_records: Sequence[Mapping] = (),
 ) -> np.ndarray:
     safe_group = re.sub(r"[^A-Za-z0-9_.-]+", "_", group_id)
     feature_dir = output / "features" / safe_group
@@ -100,7 +139,65 @@ def _encode_to_memmap(
     destination = feature_dir / f"{method}.npy"
     mapped = None
     image_count = len(starts)
-    for begin in range(0, image_count, batch_size):
+    resume_records = list(resume_records)
+    resume_count = 0
+    if destination.exists():
+        if not resume_records:
+            raise RuntimeError(
+                f"existing W3 feature bank lacks matching S6_W3 ledger rows: "
+                f"{destination}"
+            )
+        accepted_hashes = {
+            W3_PRE_A5_RUNNER_SHA256,
+            hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        }
+        for record in resume_records:
+            if record.get("code_sha256") not in accepted_hashes:
+                raise RuntimeError(
+                    f"{group_id}/{method}: unrecognized feature-bank runner hash"
+                )
+            count = int(record.get("n_forward", 0))
+            expected_count = min(batch_size, image_count - resume_count)
+            if count < 1 or count != expected_count:
+                raise RuntimeError(
+                    f"{group_id}/{method}: ledger rows are not a contiguous "
+                    "prefix of the frozen W3 views"
+                )
+            images = render_view_batch(
+                normalized,
+                starts[resume_count : resume_count + count],
+                draw=draw,
+                resample=resample,
+            )
+            if _sha(images, "|u1")[:16] != record.get("inputs_sha256"):
+                raise RuntimeError(
+                    f"{group_id}/{method}: existing feature-bank input hash "
+                    "does not match the frozen renderer inputs"
+                )
+            resume_count += count
+        mapped = np.load(destination, mmap_mode="r+", allow_pickle=False)
+        if (
+            mapped.ndim != 3
+            or mapped.shape[:2] != (image_count, 225)
+            or mapped.shape[-1] < 1
+            or mapped.dtype != np.float16
+        ):
+            raise RuntimeError(
+                f"{group_id}/{method}: existing feature-bank shape/dtype is invalid"
+            )
+        checked_count = image_count if resume_count == image_count else resume_count
+        for begin in range(0, checked_count, 16):
+            if not np.isfinite(mapped[begin : min(begin + 16, checked_count)]).all():
+                raise RuntimeError(
+                    f"{group_id}/{method}: existing feature prefix is nonfinite"
+                )
+    elif resume_records:
+        raise RuntimeError(
+            f"{group_id}/{method}: encoder ledger exists but its feature bank "
+            "is missing; refusing to silently replace prior work"
+        )
+
+    for begin in range(resume_count, image_count, batch_size):
         end = min(image_count, begin + batch_size)
         images = render_view_batch(
             normalized,
@@ -157,7 +254,7 @@ def _encode_to_memmap(
                 + "\n"
             )
     if mapped is None:
-        raise AssertionError("W3 encoder did not process any windows")
+        raise AssertionError("W3 encoder did not load or process any windows")
     mapped.flush()
     del mapped
     return np.load(destination, mmap_mode="r", allow_pickle=False)
@@ -579,6 +676,7 @@ def run(args) -> dict:
         else Path.home() / "core2612" / "S4_LEDGER" / "stage4_ledger.jsonl"
     )
     ledger = Path(os.environ.get("S4LAB_LEDGER", str(default_ledger)))
+    resume_rows = _load_w3_encoder_resume_rows(ledger, host=host)
     args.output.mkdir(parents=True, exist_ok=True)
     results = []
     excluded = []
@@ -633,13 +731,33 @@ def run(args) -> dict:
                     encode=encoder_set[method],
                     ledger=ledger,
                     host=host,
+                    resume_records=resume_rows.get(
+                        (str(row.group_id), method), ()
+                    ),
                 )
             safe_group = re.sub(r"[^A-Za-z0-9_.-]+", "_", str(row.group_id))
             raw_tokens = raw_window_features(values, starts).astype(np.float32)
             raw_path = args.output / "features" / safe_group / "raw.npy"
             raw_path.parent.mkdir(parents=True, exist_ok=True)
-            np.save(raw_path, raw_tokens, allow_pickle=False)
-            token_banks["raw"] = np.load(raw_path, mmap_mode="r", allow_pickle=False)
+            if raw_path.exists():
+                saved_raw_tokens = np.load(
+                    raw_path, mmap_mode="r", allow_pickle=False
+                )
+                if (
+                    saved_raw_tokens.shape != raw_tokens.shape
+                    or saved_raw_tokens.dtype != raw_tokens.dtype
+                    or not np.array_equal(saved_raw_tokens, raw_tokens)
+                ):
+                    raise RuntimeError(
+                        f"{row.group_id}: existing raw feature bank differs from "
+                        "the frozen W3 raw-token contract"
+                    )
+                token_banks["raw"] = saved_raw_tokens
+            else:
+                np.save(raw_path, raw_tokens, allow_pickle=False)
+                token_banks["raw"] = np.load(
+                    raw_path, mmap_mode="r", allow_pickle=False
+                )
             result = score_w3_feature_banks(
                 group_id=str(row.group_id),
                 series=values,
@@ -689,6 +807,31 @@ def run(args) -> dict:
     if host == "lab":
         lab_resources["after_scoring"] = _lab_resource_snapshot()
     scored = [result for result in results if result["status"] == "SCORED"]
+    denoise_reference_removal = []
+    for group in results:
+        if group["status"] == "EXCLUDED":
+            denoise_reference_removal.append(
+                {
+                    "group_id": group["group_id"],
+                    "backbone": "clip",
+                    "status": "NOT_SCORED_LABEL_INELIGIBLE",
+                    "fully_removed_reference_count": None,
+                    "affected_query_window_proportion": None,
+                    "invalid_query_window_proportion": None,
+                }
+            )
+            continue
+        denoise = (
+            group.get("scoring_diagnostics", {})
+            .get("zero_shot_common_pipeline", {})
+            .get("denoise", {})
+            .get("denoise_reference_filter")
+        )
+        if denoise is None:
+            raise RuntimeError(
+                f"{group['group_id']}: missing W3 DENOISE reference-removal diagnostics"
+            )
+        denoise_reference_removal.append({"group_id": group["group_id"], **denoise})
     output = {
         "status": "SCORED" if scored else "NO_ELIGIBLE_GROUPS",
         "contract": {
@@ -750,6 +893,7 @@ def run(args) -> dict:
             for group in excluded
         ],
         "groups": results,
+        "denoise_reference_removal": denoise_reference_removal,
         "hydra_status_counts": {
             status: sum(
                 group.get("hydra", {}).get("status") == status

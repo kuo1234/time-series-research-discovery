@@ -12,6 +12,7 @@ import numpy as np
 
 from s6_analysis import W1_COMMON_ANCHOR_SLOTS, W1A_TARGET_ZONE, W1B_TARGET_ZONE
 from w0_checks import pcw_fixed_state_check
+from w1_probes import filter_empty_denoise_references
 
 PCW_STATE_ATOL = 1e-6
 
@@ -163,8 +164,17 @@ def k3_patch_grid(
         if keep_mask is None
         else np.asarray(keep_mask, dtype=bool)
     )
-    if keep.shape != (ref_count, patch_count) or not keep.any(axis=1).all():
-        raise ValueError("each reference must retain at least one patch")
+    if keep.shape != (ref_count, patch_count):
+        raise ValueError("DENOISE keep mask must match reference geometry")
+    if keep_mask is not None:
+        retained = keep.any(axis=1)
+        references, keep, _, _ = filter_empty_denoise_references(
+            references, keep
+        )
+        allowed = allowed[:, retained]
+        ref_count = len(references)
+        if ref_count == 0:
+            raise ValueError("DENOISE removed every reference window")
     if device != "cpu":
         return _torch_patch_grid(
             query,
@@ -228,8 +238,17 @@ def x30_patch_grid(
         if keep_mask is None
         else np.asarray(keep_mask, dtype=bool)
     )
-    if keep.shape != (ref_count, patch_count) or not keep.any(axis=1).all():
-        raise ValueError("each reference must retain at least one patch")
+    if keep.shape != (ref_count, patch_count):
+        raise ValueError("DENOISE keep mask must match reference geometry")
+    if keep_mask is not None:
+        retained = keep.any(axis=1)
+        references, keep, _, _ = filter_empty_denoise_references(
+            references, keep
+        )
+        allowed = allowed[:, retained]
+        ref_count = len(references)
+        if ref_count == 0:
+            raise ValueError("DENOISE removed every reference window")
     if device != "cpu":
         return _torch_patch_grid(
             query,
@@ -348,6 +367,38 @@ def score_probe(
     statistic: str = "k3",
     device: str = "cpu",
 ) -> dict:
+    query = np.asarray(query_tokens, dtype=np.float32)
+    references = np.asarray(reference_tokens, dtype=np.float32)
+    allowed = (
+        np.ones((1, len(references)), dtype=bool)
+        if allowed_references is None
+        else np.asarray(allowed_references, dtype=bool)
+    )
+    if allowed.shape == (len(references),):
+        allowed = allowed[None, :]
+    if allowed.shape != (1, len(references),):
+        raise ValueError("allowed_references must match the reference bank")
+    removed_reference_count = 0
+    if keep_mask is not None:
+        keep = np.asarray(keep_mask, dtype=bool)
+        if keep.shape != references.shape[:2]:
+            raise ValueError("DENOISE keep mask must match reference geometry")
+        retained = keep.any(axis=1)
+        removed_reference_count = int((~retained).sum())
+        references = references[retained]
+        keep_mask = keep[retained]
+        allowed = allowed[:, retained]
+    legal_reference_count = int(allowed.sum())
+    if legal_reference_count == 0:
+        return {
+            "score": None,
+            "point_scores": None,
+            "patch_grid": None,
+            "legal_reference_count": 0,
+            "fully_removed_reference_count": removed_reference_count,
+            "k_reduced": False,
+            "status": "INVALID_QUERY_NO_LEGAL_REFERENCES",
+        }
     if statistic == "k3":
         scorer = k3_patch_grid
     elif statistic == "x30":
@@ -355,9 +406,9 @@ def score_probe(
     else:
         raise ValueError("statistic must be k3 or x30")
     grid = scorer(
-        query_tokens,
-        reference_tokens,
-        allowed_references=allowed_references,
+        query,
+        references,
+        allowed_references=allowed,
         keep_mask=keep_mask,
         device=device,
     )[0]
@@ -366,6 +417,10 @@ def score_probe(
         "score": _zone_mean(points, zone),
         "point_scores": points,
         "patch_grid": grid,
+        "legal_reference_count": legal_reference_count,
+        "fully_removed_reference_count": removed_reference_count,
+        "k_reduced": bool(statistic == "k3" and legal_reference_count < 3),
+        "status": "SCORED",
     }
 
 
@@ -383,6 +438,13 @@ def score_common_anchors(
     starts = np.asarray(reference_starts, dtype=np.int64)
     if refs.ndim != 3 or len(refs) != len(starts):
         raise ValueError("anchor references and starts must match")
+    if keep_mask is None:
+        retained = np.ones(len(refs), dtype=bool)
+    else:
+        keep_mask = np.asarray(keep_mask, dtype=bool)
+        if keep_mask.shape != refs.shape[:2]:
+            raise ValueError("DENOISE keep mask must match reference geometry")
+        retained = keep_mask.any(axis=1)
     if np.any(np.asarray(W1_COMMON_ANCHOR_SLOTS) >= len(refs)):
         raise ValueError("common-anchor slots exceed the clean reference bank")
     scores = []
@@ -406,7 +468,7 @@ def score_common_anchors(
             {
                 "slot": int(slot),
                 "start": int(starts[slot]),
-                "legal_reference_count": int(allowed.sum()),
+                "legal_reference_count": int((allowed & retained).sum()),
                 "score": value,
             }
         )

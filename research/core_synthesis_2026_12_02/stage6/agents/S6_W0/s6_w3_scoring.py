@@ -20,7 +20,7 @@ from s6_scoring import (
     x30_patch_grid,
 )
 from s6_evaluation import evaluate_w3_group
-from w1_probes import WINDOW
+from w1_probes import WINDOW, filter_empty_denoise_references
 
 W3_REFERENCE_LIMIT = 400
 W3_REFERENCE_POOL_RULE = "all if <=400 else rounded evenly spaced indices"
@@ -122,8 +122,23 @@ def score_native_visual_reference(
     references = apply_pcw_state(reference_tokens, state)
     ref_starts = start_array[pool_indices]
     keep = None
+    denoise_filter = None
     if denoise:
         keep, _ = denoise_reference_patch_mask(references, device=device)
+        retained_before_filter = keep.any(axis=1)
+        removed_reference_starts = ref_starts[~retained_before_filter].copy()
+        references, keep, ref_starts, denoise_filter = (
+            filter_empty_denoise_references(references, keep, ref_starts)
+        )
+        denoise_filter.update(
+            {
+                "backbone": "clip",
+                "reference_pool_limit": int(reference_limit),
+                "fully_removed_reference_starts": removed_reference_starts.astype(
+                    int
+                ).tolist(),
+            }
+        )
     window_scores = np.zeros((len(values), WINDOW), dtype=np.float64)
     reference_counts = np.zeros(len(values), dtype=np.int64)
     batch_windows = 8
@@ -157,8 +172,55 @@ def score_native_visual_reference(
             window_scores[begin + int(local_index)] = readout_point_scores(
                 grid, readout
             )
-    stitched, coverage = stitch_window_points(window_scores, start_array, length)
-    return {
+    invalid_queries = reference_counts == 0
+    if denoise:
+        scored_queries = ~invalid_queries
+        if not scored_queries.any():
+            raise ValueError(
+                "DENOISE invalidated every query window; W3 sequence has no stitchable views"
+            )
+        stitched, coverage = stitch_window_points(
+            window_scores[scored_queries],
+            start_array[scored_queries],
+            length,
+        )
+        if denoise_filter is None:
+            raise AssertionError("DENOISE reference-filter diagnostics are missing")
+        removed_starts = set(denoise_filter["fully_removed_reference_starts"])
+        affected_queries = np.asarray(
+            [
+                any(
+                    abs(int(query_start) - int(reference_start)) >= WINDOW
+                    for reference_start in removed_starts
+                )
+                for query_start in start_array
+            ],
+            dtype=bool,
+        )
+        reduced_k_queries = (reference_counts > 0) & (reference_counts < 3)
+        denoise_filter.update(
+            {
+                "query_window_count": int(len(start_array)),
+                "affected_query_window_count": int(affected_queries.sum()),
+                "affected_query_window_proportion": float(
+                    affected_queries.mean()
+                ),
+                "invalid_query_window_count": int(invalid_queries.sum()),
+                "invalid_query_window_proportion": float(invalid_queries.mean()),
+                "invalid_query_window_starts": start_array[
+                    invalid_queries
+                ].astype(int).tolist(),
+                "reduced_k_query_window_count": int(reduced_k_queries.sum()),
+                "reduced_k_query_window_starts": start_array[
+                    reduced_k_queries
+                ].astype(int).tolist(),
+            }
+        )
+    else:
+        # The frozen LEFT sensitivity retains its pre-existing zero-score
+        # behavior for windows without a legal left reference.
+        stitched, coverage = stitch_window_points(window_scores, start_array, length)
+    result = {
         "point_scores": stitched,
         "coverage_counts": coverage,
         "reference_counts": reference_counts,
@@ -171,6 +233,9 @@ def score_native_visual_reference(
         "left_only": bool(left_only),
         "denoise": bool(denoise),
     }
+    if denoise:
+        result["denoise_reference_filter"] = denoise_filter
+    return result
 
 
 def raw_window_features(series: Sequence[float], starts: Sequence[int]) -> np.ndarray:
@@ -471,6 +536,9 @@ def score_w3_feature_banks(
                     "left_only": result["left_only"],
                     "statistic": "PCW-k3",
                     "denoise": result["denoise"],
+                    "denoise_reference_filter": result.get(
+                        "denoise_reference_filter"
+                    ),
                 }
         if isinstance(tokens, np.memmap):
             mapped_file = tokens._mmap

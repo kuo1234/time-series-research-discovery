@@ -578,9 +578,45 @@ def denoise_reference_patch_mask(
     keep_flat = np.ones(len(flat), dtype=bool)
     keep_flat[order[:drop_count]] = False
     keep = keep_flat.reshape(n_ref, n_patch)
-    if not keep.any(axis=1).all():
-        raise AssertionError("DENOISE removed every patch from a reference window")
     return keep, kth.reshape(n_ref, n_patch)
+
+
+def filter_empty_denoise_references(
+    reference_tokens: np.ndarray,
+    keep_mask: np.ndarray,
+    reference_starts: Sequence[int] | None = None,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray | None, dict]:
+    """Remove reference windows whose DENOISE mask retains no patches."""
+    references = np.asarray(reference_tokens)
+    keep = np.asarray(keep_mask, dtype=bool)
+    if references.ndim != 3 or keep.shape != references.shape[:2]:
+        raise ValueError("DENOISE references and keep mask must have matching [R,P]")
+    starts = (
+        None
+        if reference_starts is None
+        else np.asarray(reference_starts, dtype=np.int64)
+    )
+    if starts is not None and starts.shape != (len(references),):
+        raise ValueError("DENOISE reference starts must match the reference bank")
+    retained = keep.any(axis=1)
+    removed_indices = np.flatnonzero(~retained)
+    diagnostics = {
+        "input_reference_count": int(len(references)),
+        "fully_removed_reference_count": int(len(removed_indices)),
+        "retained_reference_count": int(retained.sum()),
+        "fully_removed_reference_indices": removed_indices.astype(int).tolist(),
+        "fully_removed_reference_starts": (
+            starts[~retained].astype(int).tolist() if starts is not None else None
+        ),
+    }
+    if not len(removed_indices):
+        return references, keep, starts, diagnostics
+    return (
+        references[retained],
+        keep[retained],
+        starts[retained] if starts is not None else None,
+        diagnostics,
+    )
 
 
 def denoise_k3_grid(
@@ -606,7 +642,17 @@ def denoise_k3_grid(
         raise ValueError("invalid DENOISE keep mask or nonfinite token")
     if query_batch < 1:
         raise ValueError("query_batch must be positive")
+    retained = keep.any(axis=1)
+    r = r[retained]
+    keep = keep[retained]
+    if allowed_references is not None:
+        allowed_references = np.asarray(allowed_references, dtype=bool)
+        if allowed_references.shape != (len(q), len(retained)):
+            raise ValueError("allowed_references must have shape [N_query,N_ref]")
+        allowed_references = allowed_references[:, retained]
     m = len(r)
+    if m == 0:
+        raise ValueError("DENOISE removed every reference window")
     if allowed_references is None:
         allowed = np.ones((len(q), m), dtype=bool)
     else:
@@ -652,6 +698,7 @@ __all__ = [
     "left_reference_indices",
     "denoise_k3_grid",
     "denoise_reference_patch_mask",
+    "filter_empty_denoise_references",
     "outside_window_sham",
     "render_w1b_images",
     "w1b_renderer_clip_fractions",

@@ -1,6 +1,6 @@
 # Stage 6 W1 Execution Report
 
-**Status:** BLOCKED_DURING_W3_SCORING
+**Status:** COMPLETED — W1, W1c, W3-mini, and cross-backbone descriptive probes
 **Date:** 2026-12-10  
 **Authorized by:** Owner, following Sonnet `READY_TO_RUN` audit 3  
 **Plan:** Frozen S6-A4; no analysis rules changed.
@@ -215,26 +215,181 @@ baseline score:
 
 Full descriptive output: `results/S6_W1c_scores_analysis.json`.
 
-## W3-mini stop: DENOISE sensitivity error on Kuo
+## W3-mini initial interruption (resolved)
 
-W3-mini was launched on Kuo after W1c completion. It exited before writing
-`S6_W3_scores_analysis.json`. The traceback occurred while building the CLIP
-DENOISE-k3 sensitivity in the common pipeline:
-`denoise_reference_patch_mask` raised
+The first Kuo W3-mini attempt stopped before writing its analysis output. While
+building the CLIP DENOISE-k3 sensitivity, the old mask path raised
 `AssertionError: DENOISE removed every patch from a reference window`.
-Therefore the frozen W3 contracts, their three primary paired comparisons,
-and W3 sensitivity summaries are **not available**; no partial feature-bank
-data is treated as a scored result.
+The interrupted run was not treated as scored data.
 
-The remote host manifest remains `IN_PROGRESS`; partial feature files and the
-log are retained at `~/core2612/S6/agents/S6_W3/results/` and
-`~/core2612/S6/agents/S6_W0/logs/w3_20261210T001714Z.log`. This is a result-path
-error, so execution stopped without retrying or changing DENOISE behavior.
-Under the same stop rule, the subsequent cross-backbone probe was **not
-launched**.
+Under the confirmed S6-A5 rule, fully removed reference windows are filtered
+from the reference bank; k is reduced when fewer than three legal references
+remain, and queries with no legal references are not stitched. The runner was
+repaired and resumed on Kuo after verifying and retaining the existing
+feature banks; it completed without replacing those banks. W1 was not
+recomputed: its already-completed DENOISE paths had no full-window-removal
+exception.
+
+The complete remote S6 suite passed **58/58** after the A5 changes. The
+additional real-shape CUDA parity test for k3/x30 with a fully removed
+reference row passed **1/1**. Logs:
+`~/core2612/S6/agents/S6_W0/logs/S6_A5_tests_20261210T013324Z.log` and
+`~/core2612/S6/agents/S6_W0/logs/S6_A5_filter_cuda_test_20261210T051504Z.log`.
+
+## W3-mini completion and paired comparisons
+
+W3-mini completed on Kuo: **30/30 eligible groups**, zero exclusions, and
+official HYDRA called successfully for **30/30** groups. The two frozen
+contracts are the native-reference pipeline and the zero-shot common pipeline.
+Each table reports paired **CLIP minus comparator** differences, 95% source-
+group bootstrap CIs (10,000 replicates), and the analysis' two-sided bootstrap
+p-value. Random-ViT seeds were averaged within group before evaluation.
+
+### Native-reference pipeline
+
+| Comparator | Average precision [95% CI] (p) | Candidate recall @1% [95% CI] (p) | VUS-PR [95% CI] (p) |
+|---|---:|---:|---:|
+| DINOv1 | −0.0101 [−0.0645, 0.0468] (0.72693) | −0.0148 [−0.0671, 0.0282] (0.56574) | +0.0468 [+0.0062, 0.0951] (0.02120) |
+| Random ViT | +0.3458 [+0.2372, 0.4480] (0.00020) | +0.2750 [+0.1767, 0.3825] (0.00020) | +0.4259 [+0.2985, 0.5488] (0.00020) |
+| Raw | +0.2646 [+0.1438, 0.3832] (0.00020) | +0.2779 [+0.1541, 0.4094] (0.00020) | +0.3973 [+0.2472, 0.5412] (0.00020) |
+
+### Zero-shot common pipeline
+
+| Comparator | Average precision [95% CI] (p) | Candidate recall @1% [95% CI] (p) | VUS-PR [95% CI] (p) |
+|---|---:|---:|---:|
+| DINOv1 | −0.0248 [−0.0813, 0.0271] (0.37756) | +0.0165 [−0.0373, 0.0694] (0.53835) | +0.0560 [+0.0191, 0.0966] (0.00100) |
+| Random ViT | +0.2497 [+0.1604, 0.3488] (0.00020) | +0.2896 [+0.1812, 0.4083] (0.00020) | +0.3202 [+0.2263, 0.4128] (0.00020) |
+| Raw | +0.2739 [+0.1873, 0.3726] (0.00020) | +0.3309 [+0.1913, 0.4723] (0.00020) | +0.3877 [+0.2898, 0.4846] (0.00020) |
+
+The DINOv1 differences in average precision and candidate recall include zero
+in both contracts; CLIP's VUS-PR difference is positive in both. The CLIP
+contrasts against random ViT and raw are positive across all three metrics in
+both contracts. These are paired descriptive comparisons, not a new routing
+decision.
+
+Full output:
+`results/S6_W3_scores_analysis.json` (Kuo:
+`~/core2612/S6/agents/S6_W3/results/S6_W3_scores_analysis.json`), SHA-256
+`604a1d4b8c4090a99d0b4135e10ce6be844f52d624cf33dd8a8a24840f3dc83b`.
+
+### A5 DENOISE full-window-removal diagnostics
+
+Across the 30 CLIP DENOISE sequences, **5 reference windows** were fully
+removed, all in `534_SMAP_id_4_Sensor_tr_1968_1st_4370.csv`. The five reference
+starts were 4200, 4260, 4320, 4380, and 7634. All 129 query windows in that
+sequence had their reference set affected (100%), but none had zero legal
+references or was omitted from stitching; 124 reference windows remained.
+Across all sequences, 129/25,435 query windows were affected (0.507%).
+
+| Sequence | group_id | Fully removed references | Affected queries | Invalid queries |
+|---|---|---:|---:|---:|
+| `159_Stock_id_11_Finance_tr_500_1st_5.csv` | `G1b686b0d3779` | 0 | 0/331 (0.0%) | 0/331 (0.0%) |
+| `254_SVDB_id_18_Medical_tr_30824_1st_30924.csv` | `G1bdb5544b79c` | 0 | 0/3837 (0.0%) | 0/3837 (0.0%) |
+| `452_UCR_id_150_Facility_tr_10000_1st_35774.csv` | `G215da1143adc` | 0 | 0/664 (0.0%) | 0/664 (0.0%) |
+| `160_Stock_id_12_Finance_tr_500_1st_14.csv` | `G2e6e8cf0e339` | 0 | 0/331 (0.0%) | 0/331 (0.0%) |
+| `066_WSD_id_38_WebService_tr_3320_1st_3420.csv` | `G339b5218c886` | 0 | 0/303 (0.0%) | 0/303 (0.0%) |
+| `853_OPPORTUNITY_id_12_HumanActivity_tr_808_1st_908.csv` | `G3df053de79c1` | 0 | 0/148 (0.0%) | 0/148 (0.0%) |
+| `038_WSD_id_10_WebService_tr_4042_1st_4142.csv` | `G444f4417ac1f` | 0 | 0/299 (0.0%) | 0/299 (0.0%) |
+| `207_SMD_id_30_Facility_tr_7174_1st_21230.csv` | `G4af5ebc7f9f0` | 0 | 0/476 (0.0%) | 0/476 (0.0%) |
+| `548_SMAP_id_18_Sensor_tr_2094_1st_5600.csv` | `G4b0746d36287` | 0 | 0/137 (0.0%) | 0/137 (0.0%) |
+| `288_TODS_id_2_Synthetic_tr_500_1st_65.csv` | `G4fc32cf888f3` | 0 | 0/81 (0.0%) | 0/81 (0.0%) |
+| `120_WSD_id_92_WebService_tr_2329_1st_2429.csv` | `G5161d34d3ae2` | 0 | 0/288 (0.0%) | 0/288 (0.0%) |
+| `534_SMAP_id_4_Sensor_tr_1968_1st_4370.csv` | `G520d60c9514c` | 5 | 129/129 (100.0%) | 0/129 (0.0%) |
+| `100_WSD_id_72_WebService_tr_4559_1st_10254.csv` | `G5f1dea2cb6f6` | 0 | 0/301 (0.0%) | 0/301 (0.0%) |
+| `258_TAO_id_2_Environment_tr_500_1st_4.csv` | `G81014a545eeb` | 0 | 0/164 (0.0%) | 0/164 (0.0%) |
+| `013_NAB_id_13_Traffic_tr_623_1st_2084.csv` | `G81835d533def` | 0 | 0/39 (0.0%) | 0/39 (0.0%) |
+| `141_MSL_id_2_Sensor_tr_500_1st_550.csv` | `G8fe124588bb3` | 0 | 0/35 (0.0%) | 0/35 (0.0%) |
+| `077_WSD_id_49_WebService_tr_3310_1st_3716.csv` | `Ga886744d630e` | 0 | 0/218 (0.0%) | 0/218 (0.0%) |
+| `163_Stock_id_15_Finance_tr_500_1st_3.csv` | `Gab3b02b1c4f5` | 0 | 0/164 (0.0%) | 0/164 (0.0%) |
+| `175_MITDB_id_6_Medical_tr_27274_1st_27374.csv` | `Gac67e7f3359f` | 0 | 0/10831 (0.0%) | 0/10831 (0.0%) |
+| `054_WSD_id_26_WebService_tr_2409_1st_2509.csv` | `Gb126df0cc52c` | 0 | 0/304 (0.0%) | 0/304 (0.0%) |
+| `165_Stock_id_17_Finance_tr_500_1st_7.csv` | `Gb984b5c61a3b` | 0 | 0/331 (0.0%) | 0/331 (0.0%) |
+| `111_WSD_id_83_WebService_tr_3934_1st_7531.csv` | `Gb9e77759ad15` | 0 | 0/260 (0.0%) | 0/260 (0.0%) |
+| `091_WSD_id_63_WebService_tr_500_1st_363.csv` | `Gc352ae3fb343` | 0 | 0/301 (0.0%) | 0/301 (0.0%) |
+| `256_SVDB_id_20_Medical_tr_6264_1st_6364.csv` | `Gc751e17b75c9` | 0 | 0/3837 (0.0%) | 0/3837 (0.0%) |
+| `190_SMD_id_13_Facility_tr_7119_1st_15849.csv` | `Gcb4dcb86b304` | 0 | 0/472 (0.0%) | 0/472 (0.0%) |
+| `046_WSD_id_18_WebService_tr_2357_1st_2457.csv` | `Gcca0e0cd0cb2` | 0 | 0/301 (0.0%) | 0/301 (0.0%) |
+| `006_NAB_id_6_Traffic_tr_2579_1st_5839.csv` | `Gcee34c491f5f` | 0 | 0/169 (0.0%) | 0/169 (0.0%) |
+| `041_WSD_id_13_WebService_tr_4296_1st_5196.csv` | `Gdb1e41224183` | 0 | 0/284 (0.0%) | 0/284 (0.0%) |
+| `135_WSD_id_107_WebService_tr_3779_1st_3879.csv` | `Ge684ef9f3117` | 0 | 0/256 (0.0%) | 0/256 (0.0%) |
+| `275_IOPS_id_16_WebService_tr_1482_1st_1582.csv` | `Gf3567334509b` | 0 | 0/144 (0.0%) | 0/144 (0.0%) |
+
+The removed-window exception occurred only in the CLIP DENOISE arm. The other
+backbone arms do not apply DENOISE. W1's completed DENOISE results predate this
+repair and had no fully removed reference windows.
+
+## Cross-backbone W1 Q/R probe
+
+The descriptive Kuo probe evaluated CLIP, DINOv1, two independently seeded
+random ViT controls, and raw-patch features over the same 40 groups. Each
+representation/seed used its own clean-anchor scale floor. Values below are
+plain group means (no bootstrap, inferential test, or routing).
+
+| Representation | Normal ΔQ | Normal ΔR | Weak ΔQ | Weak ΔR |
+|---|---:|---:|---:|---:|
+| CLIP | +1.358 | −0.732 | +0.300 | −3.770 |
+| DINOv1 | +1.232 | −0.328 | +0.230 | −3.467 |
+| Random ViT seed 20261213 | +1.245 | −0.006 | +0.573 | −0.932 |
+| Random ViT seed 20261214 | +1.047 | −0.090 | +0.918 | −0.764 |
+| Raw-patch features | 0.000 | −0.253 | 0.000 | −0.445 |
+
+For the W1b primary subset (23 groups), the descriptive context contrast
+`C_ctx − C_ctx_mask` was +0.679 for CLIP, +0.303 for DINOv1, −0.210 and
++0.118 for the two random ViTs, and 0.000 for raw-patch features. Across the
+visual representations, positive ΔQ is not unique to pretrained CLIP: it is
+also present for DINOv1 and both random ViTs, while the raw representation is
+zero. This is consistent with a visual-token/ViT representation dependence,
+not evidence of a CLIP-specific or semantic-pretraining-specific effect.
+Negative ΔR is largest for CLIP and DINOv1, smaller for random ViTs, and also
+present for raw features. Because these are independently scaled descriptive
+means without uncertainty estimates, they do not establish visual-Transformer
+specificity or a causal mechanism.
+
+Full output:
+`results/S6_W1_cross_backbone_descriptive.json` (Kuo:
+`~/core2612/S6/agents/S6_W1/results/S6_W1_cross_backbone_descriptive.json`),
+SHA-256
+`998ae277ed2e462d8c9e3aac352f7284e2671ff86aea0fe558f92ec4a1249a26`.
+
+## Validity limitations
+
+- **Readout support and the protected W1b column.** The P-only readout's
+  column interpolation has neighboring/center/neighbors support weights
+  `.1875 / .625 / .1875`. The W1b source interval `[112,128)` (the nominal
+  central/crossfade column) is a literal copy of the same donor for paired
+  context cells, but the readout mixes its adjacent columns. Therefore byte-
+  identical source samples in that column do not make W1b a score-level,
+  single-column isolation test.
+- **A local raw-patch comparator is already positive.** The raw-patch kNN
+  local comparison was `C_local = +1.10 [0.52, 1.77]`, AUC `0.67`, with
+  positive values in 20/23 primary groups. This is an important local-geometry
+  baseline and limits a context-only interpretation.
+- **The W1b primary mean hides period heterogeneity.** Within the same 23
+  primary groups, 13 have `P = 30` and 10 have another period. The table gives
+  unbootstrapped subgroup means for `C_ctx` and `C_ctx − C_ctx_mask`; these
+  are descriptive splits, not additional inferential tests.
+
+  | Arm | P=30, n=13: C_ctx / contrast | Other periods, n=10: C_ctx / contrast |
+  |---|---:|---:|
+  | PCW-k3 | −0.112 / −0.053 | +2.062 / +1.629 |
+  | Denoise-k3 | −0.072 / +0.037 | +1.744 / +1.340 |
+  | ClearCLIP-style ablation | +0.074 / +0.097 | +0.113 / +0.075 |
+
+- **CLEAR terminology.** The legacy `CLEAR` / `CLEAR-k3` label should be read
+  as **ClearCLIP 式部分末層刪除消融（移除末層 residual 與 FFN，未改
+  attention affinity）** (*ClearCLIP-style partial final-layer deletion
+  ablation*). The old label remains in the original result tables and JSON
+  keys so their values and routing are unchanged.
+- **W1c event coverage and replay semantics.** Only 42 events across 11 groups
+  truly had both kinds of covering views for the same event; the larger
+  view-level counts in the W1c table are not counts of independent paired
+  events. Operation II replaces the time-nearest references, not the
+  embedding-most-similar references. HYDRA's zero replay deltas are technical
+  behavior of this fixed probe/replay path, not evidence of no anomaly or
+  context effect.
 
 ## Not performed
 
-- Completion of W3-mini or its primary/sensitivity analysis.
-- Cross-backbone Q/R probe and visual-Transformer-specificity comparison.
+- W1b′ and E1 implementation or execution (assigned to the separate S6_E1
+  workstream).
 - Any P5-result access, commit, or push.

@@ -12,7 +12,11 @@ from s6_scoring import (
     readout_point_scores,
     state_sha256,
 )
-from w1_probes import WINDOW, denoise_reference_patch_mask
+from w1_probes import (
+    WINDOW,
+    denoise_reference_patch_mask,
+    filter_empty_denoise_references,
+)
 
 REFERENCE_COUNT = 22
 REPLAY_COUNT = 5
@@ -123,10 +127,23 @@ def score_w1c_view(
     query_pcw = apply_pcw_state(query, state)
     refs_pcw = apply_pcw_state(references, state)
     keep = None
+    denoise_filter = None
     if method == "denoise":
         keep, _scores = denoise_reference_patch_mask(
             refs_pcw, device=device
         )
+        refs_pcw, keep, ref_starts, denoise_filter = (
+            filter_empty_denoise_references(refs_pcw, keep, ref_starts)
+        )
+        if not len(refs_pcw):
+            return {
+                "status": "NOT_APPLICABLE",
+                "reason": "no_denoise_references_after_filter",
+                "method": method,
+                "query_start": query_start,
+                "reference_count": 0,
+                "denoise_reference_filter": denoise_filter,
+            }
     grid = k3_patch_grid(
         query_pcw[0], refs_pcw, keep_mask=keep, device=device
     )[0]
@@ -139,12 +156,14 @@ def score_w1c_view(
         "event_point_offset": point_offset,
         "score": float(points[point_offset]),
         "reference_count": len(ref_starts),
+        "k_reduced": bool(method == "denoise" and len(ref_starts) < 3),
         "reference_starts": ref_starts,
         "replacement_count": (
             REPLAY_COUNT if replacement_starts is not None else 0
         ),
         "pcw_state_sha256": state_sha256(state),
         "denoise_kept_patch_count": int(keep.sum()) if keep is not None else None,
+        "denoise_reference_filter": denoise_filter,
     }
 
 
