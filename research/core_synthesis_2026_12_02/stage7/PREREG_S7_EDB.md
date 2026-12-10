@@ -224,3 +224,59 @@
 | C-4 一次解封、codebook 一次修正 | §0、§6 |
 | S-1～S-3 措辭 | §4 主張範圍 |
 | 檢查 1–6 | §7 |
+
+## 修正案 S7-EDB-A1：codebook 的唯一一次修正、A0-D1 裁決（2026-12-10；尚未對 EDB 執行任何新規則的稽核）
+**1. 凍結的檔案**（本 commit 之後，每個 SHA 只能稽核一次）
+
+| 檔案（`agents/S7_EDB/`） | SHA-256 |
+|---|---|
+| `edb_s7_codebook_v1.json`（schema V3） | `b71fa0b9c7a58bc3147dddb004bb8aa01640ad845fcd3199226bd7157303d4bb` |
+| `edb_annotation_core.py`（共用解析核心） | `3fcc4f27f53ea4a5945ddbf62aa20002893590b2b49282bc5968dd8f2675d0b6` |
+| `edb_s7_label_converter.py` | `6f11505d658bf0d534e19d533cd3d160481384665acdcb32d42b24335da79c85` |
+| `run_s7_edb_audit.py`（唯一的稽核入口） | `e905ecef6856f45cc25c89e2fb5b51b482db319dd7a7f7b5518c1bb467b4e2f6` |
+| `test_edb_annotation_core.py`（25 項） | `3244f1955315a5569e9f041e9abef5b348a97aa7c3b44866b7b58b0dbd4b6eb5` |
+
+**2. commit 前的修訂史**（依 §6 第 1 點，commit 之前只允許格式層級的診斷；以下各版都**沒有**對 EDB 執行稽核）
+- V2（`e808abb2…`）：把 T 當成單點。Sonnet 只依 WFDB 通用文件、epicmp、LTSTDB 與掃描樣式做格式層級審查（`agents/S7_AUDIT/S7_EDB_CODEBOOK_REVIEW.md`），結論 REVISE_BEFORE_COMMIT。
+- V3（`d395043f…`）：依審查全面修改。
+- 最終版（上表）：主模型再做四項只減少「不影響標籤的排除」的調整：
+  - T_INFO 不抽取導程號；
+  - ST 極值的端點改為閉區間；
+  - NOTE 影子比對前修剪外側空白；
+  - n = 1 的彙總計數。
+
+**3. 標籤語義**（取代 E1-G 的 codebook 表；E1-G 的目標定義「ST 與 T 區間取 OR」不變）
+- 正類 = 第 0 訊號上已配對的 ST 區間 ∪ T 區間，都是半開區間 [起點, 終點)。
+  - ST 以導程號 n 為計數鍵；
+  - T 以（n, 第一個正負號）為計數鍵；雙重正負號只是強度修飾。
+- n = 1 的標記只作描述性計數，不標註第 0 訊號，也不造成排除。
+- NOTE 中形似起訖的標記：若同一取樣點有內容相同的 `s`／`T` 註釋，視為影子忽略；否則整筆排除（`AMBIGUOUS_NOTE_EPISODE`）。
+- 不可解析的 T 形態：n = 1 的只作描述，其餘整筆排除；不退回單點。
+- 整體 `LABEL_CONTRACT_BLOCKED` 的條件：
+  - 出現新樣式，或 `s`／`T` 出現在非 0 通道；
+  - 或排除合計 > 20%；
+  - 或有效群 < 30。
+- **事前揭露的風險**：不可解析的 T 形態與非影子 NOTE 都採整筆排除，可能使排除率超過 20% 而判 BLOCKED。這是 fail-closed 的代價，不放寬。
+
+**4. §6 第 1 點的計數**：「aux 導程號與 `chan` 不一致的記錄比例」實作為「含有任何 n = 1 的 ST／T 標記的記錄數」。理由是所有掃描樣式的 `chan` 都是 0；規則本身不比較 `chan`（WPG §3.4：chan 的語義未指定）。
+
+**5. A0-D1 裁決：接受，並揭露。**
+- **事實**：codebook 起草者（保管代理）在起草 V2 之前，讀過 EDB 的 `annotations.shtml`、`edb.txt` 與資料集頁。確切時間已無法還原，已記入 `stage5/agents/S5_DATA/EDB_EXPOSURE_LOG_V1.md`。
+- **性質**：這是 EDB 專屬的註釋碼語義與 metadata 的**文件曝光**，不是波形、註釋記錄、分數或績效的曝光。
+- **接受的理由**：
+  - 最終 codebook 的每條規則都標有依據；
+  - 沒有非 EDB 文件可以確立的解讀，標為 `DOC_EXPOSURE_POSSIBLY_INFORMED`：T 的雙重正負號、T_INFO、NOTE 的雙負號影子；
+  - 這些解讀也由**沒有接觸 EDB 文件**的格式層級審查者獨立提出（審查 §4.1、§4.2）；
+  - 原本最可疑的不對稱設計「T 是單點」已被移除。
+- **後果**：`TRANSFER_` 等級不變。報告必須註明「標籤契約的草擬者曾閱讀 EDB 說明文件」。
+
+**6. 保管代理越權修改的還原**：保管代理在本輪修改了 Stage 5 的 `unseal_edb_p5_after_score_freeze.py` 與 `wfdb_st_episode_labels.py`，違反 §0「不修改 P5 的解封程式」。主模型已還原這兩個檔案，未 commit 任何修改。Stage 7 不依賴它們，S7_EDB 的 25 項測試在還原後仍然通過。
+
+**7. 授權**：本修正 commit 並 push 之後，保管人可以用 `run_s7_edb_audit.py`，對上表的 codebook SHA 執行**唯一一次**稽核，並記入 ledger。只回報彙總：
+- 各類排除數與總排除比例；
+- 有效群數；
+- 是否出現新樣式；
+- 沒有任何目標標記的記錄數；
+- 含 n = 1 標記的記錄數；
+- NOTE 影子的兩個記錄計數；
+- PASS 或 BLOCKED。

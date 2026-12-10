@@ -1,0 +1,304 @@
+{
+  "schema_version": "EDB_S7_ST_T_CODEBOOK_V3",
+  "status": "SHA_PRECOMMIT_AUDIT_ONCE_OUTCOME_IN_RECEIPT",
+  "status_semantics": "RULES_LOCKED_BY_PRECOMMITTED_SHA; ONE_AUDIT_PER_SHA; PASS_OR_BLOCKED_RECORDED_IN_AUDIT_RECEIPT",
+  "codebook_id": "WFDB-GENERIC-ST-T-ANNOTATIONS-V3",
+  "frozen_at": "2026-12-10",
+  "exposure_deviation": {
+    "id": "A0-D1",
+    "status": "PENDING_PRINCIPAL_MODEL_ADJUDICATION",
+    "disclosure": "The codebook drafter previously read EDB annotations.shtml, edb.txt, and the EDB dataset page before the initial V2 rules. This prior documentation exposure is disclosed; none of those documents is a rule basis in this version."
+  },
+  "source_basis": [
+    {
+      "title": "WFDB Programmer's Guide, section 4: Annotation Codes",
+      "url": "https://physionet.org/physiotools/wpg/wpg_36.htm",
+      "use": "Standard symbols s=STCH, T=TCH, +=RHYTHM, \"=NOTE; aux field describes ST/T changes and comments."
+    },
+    {
+      "title": "WFDB Programmer's Guide, section 3.4: Annotation Structures",
+      "url": "https://physionet.org/physiotools/wpg/wpg_30.htm",
+      "use": "The annotation chan field is intended to indicate an attached signal, but its semantics are unspecified and need not equal a signal index."
+    },
+    {
+      "title": "WFDB Applications Guide, EPICMP: ischemic ST episodes",
+      "url": "https://physionet.org/physiotools/wag/epicmp-1.htm",
+      "use": "Generic STCH episode onset, end, optional extremum, signal index, direction, and counter semantics."
+    },
+    {
+      "title": "Long Term ST Database 1.0.0",
+      "url": "https://physionet.org/content/ltstdb/1.0.0/",
+      "use": "Non-EDB precedent: ST episodes are independently annotated by signal; protocol definitions are not imported as EDB thresholds."
+    },
+    {
+      "title": "Long Term ST Database 1.0.0, 00README",
+      "url": "https://physionet.org/content/ltstdb/1.0.0/00README",
+      "use": "Non-EDB signal/lead indexing convention."
+    },
+    {
+      "title": "S7_EDB_CODEBOOK_REVIEW.md §§4.1-4.2",
+      "source": "research/core_synthesis_2026_12_02/stage7/agents/S7_AUDIT/S7_EDB_CODEBOOK_REVIEW.md",
+      "use": "Independent format-level interpretation of scanned ST/T signatures, T_INFO, and double-sign T boundaries by a reviewer with no EDB-document exposure."
+    }
+  ],
+  "attribution_and_use": {
+    "source_dataset": "European ST-T Database",
+    "license": "ODC-By-1.0",
+    "research_use_only": true,
+    "publication_scope": "AGGREGATE_METRICS_ONLY",
+    "required_citations": [
+      "Taddei A, Distante G, Emdin M, Pisani P, Moody GB, Zeelenberg C, Marchesi C. The European ST-T Database: standard for evaluating systems for the analysis of ST-T changes in ambulatory electrocardiography. European Heart Journal 13:1164-1172 (1992).",
+      "Goldberger AL, Amaral LAN, Glass L, Hausdorff JM, Ivanov PCh, Mark RG, Mietus JE, Moody GB, Peng C-K, Stanley HE. PhysioBank, PhysioToolkit, and PhysioNet: Components of a New Research Resource for Complex Physiologic Signals. Circulation 101(23):e215-e220 (2000)."
+    ]
+  },
+  "vocabulary": {
+    "scan_sha256": "47c79d245f2227fb4c4a33b92bc1b6d9c6ec3cc68b24af10513880aedd1654a2",
+    "signature_definition": "symbol × privacy-normalized aux style × WFDB annotation channel",
+    "classification_input": "ORIGINAL_AUX_STRING_AFTER_NUL_TRUNCATION",
+    "style_comparison_input": "PRIOR_NORMALIZED_SCAN_SIGNATURE",
+    "allowed_signatures": [
+      {"symbol": "\"", "aux_style": "<PUNCT> ST +", "channel": 0, "class": "NOTE_SHADOW_BOUNDARY", "basis": ["SCAN_STYLE", "WPG_NOTE_COMMENT"]},
+      {"symbol": "\"", "aux_style": "<PUNCT> ST -", "channel": 0, "class": "NOTE_SHADOW_BOUNDARY", "basis": ["SCAN_STYLE", "WPG_NOTE_COMMENT"]},
+      {"symbol": "\"", "aux_style": "<PUNCT> T +", "channel": 0, "class": "NOTE_SHADOW_BOUNDARY", "basis": ["SCAN_STYLE", "WPG_NOTE_COMMENT"]},
+      {"symbol": "\"", "aux_style": "<PUNCT> T -", "channel": 0, "class": "NOTE_SHADOW_BOUNDARY", "basis": ["SCAN_STYLE", "WPG_NOTE_COMMENT"]},
+      {"symbol": "\"", "aux_style": "<PUNCT> T - -", "channel": 0, "class": "NOTE_SHADOW_BOUNDARY", "basis": ["SCAN_STYLE", "WPG_NOTE_COMMENT", "DOC_EXPOSURE_POSSIBLY_INFORMED"]},
+      {"symbol": "\"", "aux_style": "<WORD>", "channel": 0, "class": "NOTE_COMMENT", "basis": ["SCAN_STYLE", "WPG_NOTE_COMMENT"]},
+      {"symbol": "\"", "aux_style": "<WORD> <NUM>", "channel": 0, "class": "NOTE_COMMENT", "basis": ["SCAN_STYLE", "WPG_NOTE_COMMENT"]},
+      {"symbol": "\"", "aux_style": "ST + <PUNCT>", "channel": 0, "class": "NOTE_SHADOW_BOUNDARY", "basis": ["SCAN_STYLE", "WPG_NOTE_COMMENT"]},
+      {"symbol": "\"", "aux_style": "ST - <PUNCT>", "channel": 0, "class": "NOTE_SHADOW_BOUNDARY", "basis": ["SCAN_STYLE", "WPG_NOTE_COMMENT"]},
+      {"symbol": "\"", "aux_style": "T + <PUNCT>", "channel": 0, "class": "NOTE_SHADOW_BOUNDARY", "basis": ["SCAN_STYLE", "WPG_NOTE_COMMENT"]},
+      {"symbol": "\"", "aux_style": "T - - <PUNCT>", "channel": 0, "class": "NOTE_SHADOW_BOUNDARY", "basis": ["SCAN_STYLE", "WPG_NOTE_COMMENT", "DOC_EXPOSURE_POSSIBLY_INFORMED"]},
+      {"symbol": "\"", "aux_style": "T - <PUNCT>", "channel": 0, "class": "NOTE_SHADOW_BOUNDARY", "basis": ["SCAN_STYLE", "WPG_NOTE_COMMENT"]},
+      {"symbol": "+", "aux_style": "<PUNCT> <WORD>", "channel": 0, "class": "RHYTHM_NON_TARGET", "basis": ["SCAN_STYLE", "WPG_RHYTHM"]},
+      {"symbol": "+", "aux_style": "<PUNCT> T", "channel": 0, "class": "RHYTHM_NON_TARGET", "basis": ["SCAN_STYLE", "WPG_RHYTHM"]},
+      {"symbol": "T", "aux_style": "<PUNCT> T +", "channel": 0, "class": "T_START", "basis": ["SCAN_STYLE", "WPG_WFON_WFOFF_CONVENTION", "PREREG_E1G_INTERVAL_TARGET", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"]},
+      {"symbol": "T", "aux_style": "<PUNCT> T + +", "channel": 0, "class": "T_START", "basis": ["SCAN_STYLE", "DOC_EXPOSURE_POSSIBLY_INFORMED", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"]},
+      {"symbol": "T", "aux_style": "<PUNCT> T + <PUNCT>", "channel": 0, "class": "T_UNPARSEABLE_BOUNDARY", "basis": ["SCAN_STYLE", "FAIL_CLOSED_POLICY", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"]},
+      {"symbol": "T", "aux_style": "<PUNCT> T -", "channel": 0, "class": "T_START", "basis": ["SCAN_STYLE", "WPG_WFON_WFOFF_CONVENTION", "PREREG_E1G_INTERVAL_TARGET", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"]},
+      {"symbol": "T", "aux_style": "<PUNCT> T - -", "channel": 0, "class": "T_START", "basis": ["SCAN_STYLE", "DOC_EXPOSURE_POSSIBLY_INFORMED", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"]},
+      {"symbol": "T", "aux_style": "<PUNCT> T - <PUNCT>", "channel": 0, "class": "T_UNPARSEABLE_BOUNDARY", "basis": ["SCAN_STYLE", "FAIL_CLOSED_POLICY", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"]},
+      {"symbol": "T", "aux_style": "<PUNCT> T - <WORD>", "channel": 0, "class": "T_UNPARSEABLE_BOUNDARY", "basis": ["SCAN_STYLE", "FAIL_CLOSED_POLICY", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"]},
+      {"symbol": "T", "aux_style": "<WORD> <NUM>", "channel": 0, "class": "T_INFO", "basis": ["SCAN_STYLE", "FAIL_CLOSED_POLICY", "DOC_EXPOSURE_POSSIBLY_INFORMED", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"]},
+      {"symbol": "T", "aux_style": "T + + <PUNCT>", "channel": 0, "class": "T_END", "basis": ["SCAN_STYLE", "DOC_EXPOSURE_POSSIBLY_INFORMED", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"]},
+      {"symbol": "T", "aux_style": "T + <PUNCT>", "channel": 0, "class": "T_END", "basis": ["SCAN_STYLE", "WPG_WFON_WFOFF_CONVENTION", "PREREG_E1G_INTERVAL_TARGET", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"]},
+      {"symbol": "T", "aux_style": "T + <PUNCT> <PUNCT>", "channel": 0, "class": "T_UNPARSEABLE_BOUNDARY", "basis": ["SCAN_STYLE", "FAIL_CLOSED_POLICY", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"]},
+      {"symbol": "T", "aux_style": "T - - <PUNCT>", "channel": 0, "class": "T_END", "basis": ["SCAN_STYLE", "DOC_EXPOSURE_POSSIBLY_INFORMED", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"]},
+      {"symbol": "T", "aux_style": "T - <PUNCT>", "channel": 0, "class": "T_END", "basis": ["SCAN_STYLE", "WPG_WFON_WFOFF_CONVENTION", "PREREG_E1G_INTERVAL_TARGET", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"]},
+      {"symbol": "T", "aux_style": "T - <PUNCT> <PUNCT>", "channel": 0, "class": "T_UNPARSEABLE_BOUNDARY", "basis": ["SCAN_STYLE", "FAIL_CLOSED_POLICY", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"]},
+      {"symbol": "T", "aux_style": "T - <PUNCT> <WORD>", "channel": 0, "class": "T_UNPARSEABLE_BOUNDARY", "basis": ["SCAN_STYLE", "FAIL_CLOSED_POLICY", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"]},
+      {"symbol": "s", "aux_style": "<PUNCT> ST +", "channel": 0, "class": "ST_START", "basis": ["SCAN_STYLE", "EPICMP_STCH"]},
+      {"symbol": "s", "aux_style": "<PUNCT> ST -", "channel": 0, "class": "ST_START", "basis": ["SCAN_STYLE", "EPICMP_STCH"]},
+      {"symbol": "s", "aux_style": "<WORD> <NUM>", "channel": 0, "class": "ST_EXTREMUM", "basis": ["SCAN_STYLE", "EPICMP_STCH", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"]},
+      {"symbol": "s", "aux_style": "ST + <PUNCT>", "channel": 0, "class": "ST_END", "basis": ["SCAN_STYLE", "EPICMP_STCH"]},
+      {"symbol": "s", "aux_style": "ST - <PUNCT>", "channel": 0, "class": "ST_END", "basis": ["SCAN_STYLE", "EPICMP_STCH"]}
+    ],
+    "class_behavior": {
+      "NOTE_COMMENT": "IGNORE",
+      "NOTE_SHADOW_BOUNDARY": "MATCH_SAME_SAMPLE_RAW_AUX_SHADOW_OR_EXCLUDE",
+      "RHYTHM_NON_TARGET": "IGNORE",
+      "ST_START": "PAIR_ST_COUNTER",
+      "ST_END": "PAIR_ST_COUNTER",
+      "ST_EXTREMUM": "VALIDATE_IN_CLOSED_SIGNAL_ZERO_ST_INTERVAL",
+      "T_START": "PAIR_T_COUNTER",
+      "T_END": "PAIR_T_COUNTER",
+      "T_INFO": "IGNORE_IF_REGEX_MATCHES; OTHERWISE_AMBIGUOUS_AUX",
+      "T_UNPARSEABLE_BOUNDARY": "SIGNAL_1_DESCRIPTIVE_ONLY_OTHERWISE_AMBIGUOUS_AUX_NO_POINT_FALLBACK"
+    },
+    "class_behavior_basis": ["SCAN_STYLE", "RULE_BASIS_BY_SIGNATURE", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"],
+    "basis": ["SCAN_STYLE"]
+  },
+  "scope": {
+    "supported_scanned_annotation_channel": 0,
+    "annotation_channel_semantics": "WFDB_CHAN_IS_INTENDED_TO_INDICATE_ATTACHED_SIGNAL_BUT_SEMANTICS_ARE_UNSPECIFIED; DO_NOT_TREAT_AS_AUX_SIGNAL_INDEX",
+    "aux_signal_number_semantics": "ST_AND_T_RAW_AUX_N_IS_ZERO_BASED_SIGNAL_INDEX_0_OR_1",
+    "explicit_aux_signal_must_equal_chan": false,
+    "omitted_aux_signal_number": "AMBIGUOUS_AUX; WFDB_EPICMP_STCH_GRAMMAR_REQUIRES_N_0_OR_1",
+    "label_signal_index": 0,
+    "signal_one_policy": "DESCRIPTIVE_ONLY; NEVER_AFFECT_SIGNAL_ZERO_MASK_OR_RECORD_DISPOSITION_FOR_PAIRING",
+    "st_symbol": "s",
+    "t_symbol": "T",
+    "comment_symbol": "\"",
+    "rhythm_symbol": "+",
+    "symbol_matching": "CASE_SENSITIVE",
+    "supported_st_signal_numbers": [0, 1],
+    "supported_t_signal_numbers": [0, 1],
+    "omitted_st_signal_number": "AMBIGUOUS_AUX",
+    "omitted_t_signal_number": "AMBIGUOUS_AUX",
+    "chan_zero_signature_scope": "ALL_SCANNED_SIGNATURES_HAVE_CHAN_ZERO; NONZERO_S_OR_T_IS_AMBIGUOUS_CHANNEL; NONZERO_NOTE_OR_RHYTHM_IS_NEW_STYLE",
+    "chan_disagreement_record_diagnostic": "COUNT_RECORDS_WITH_ANY_SIGNAL_1_ST_OR_T_MARKER_AS_PROXY_BECAUSE_ALL_SCANNED_CHAN_VALUES_ARE_ZERO; DO_NOT_COMPARE_CHAN",
+    "basis": ["SCAN_STYLE", "WPG_CHAN_UNSPECIFIED", "EPICMP_SIGNAL_N"]
+  },
+  "rules": {
+    "aux_nul": {
+      "behavior": "TRUNCATE_AT_FIRST_NUL_BEFORE_SIGNATURE_COMPARISON_RAW_PARSING_AND_NOTE_SHADOW_COMPARISON",
+      "basis": ["WPG_AUX_LENGTH_PREFIX", "SCAN_STYLE_CONSISTENCY"]
+    },
+    "aux_whitespace": {
+      "behavior": "TRIM_OUTER_ASCII_WHITESPACE_FOR_SIGNATURE_GRAMMAR_AND_NOTE_SHADOW_EQUALITY; INTERNAL_WHITESPACE_REMAINS_SIGNIFICANT",
+      "basis": ["SCAN_STYLE_NORMALIZER", "FAIL_CLOSED_POLICY"]
+    },
+    "st_start_aux": {
+      "regex": "^\\(ST(?P<signal>[01])(?P<direction>[+-])$",
+      "signal_regex": "^\\(ST(?P<signal>[0-9]+)",
+      "class": "ST_START",
+      "basis": ["EPICMP_STCH", "SCAN_STYLE"]
+    },
+    "st_end_aux": {
+      "regex": "^ST(?P<signal>[01])(?P<direction>[+-])\\)$",
+      "signal_regex": "^ST(?P<signal>[0-9]+)",
+      "class": "ST_END",
+      "basis": ["EPICMP_STCH", "SCAN_STYLE"]
+    },
+    "st_extremum_aux": {
+      "regex": "^AST(?P<signal>[01])(?P<direction>[+-])(?P<magnitude_uv>[0-9]+)$",
+      "signal_regex": "^AST(?P<signal>[0-9]+)",
+      "class": "ST_EXTREMUM",
+      "basis": ["EPICMP_STCH", "SCAN_STYLE", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"]
+    },
+    "t_start_aux": {
+      "regex": "^\\(T(?P<signal>[01])(?P<sign>\\+\\+|--|[+-])$",
+      "class": "T_START",
+      "basis": ["SCAN_STYLE", "WPG_WFON_WFOFF_CONVENTION", "PREREG_E1G_INTERVAL_TARGET", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"]
+    },
+    "t_end_aux": {
+      "regex": "^T(?P<signal>[01])(?P<sign>\\+\\+|--|[+-])\\)$",
+      "class": "T_END",
+      "basis": ["SCAN_STYLE", "WPG_WFON_WFOFF_CONVENTION", "PREREG_E1G_INTERVAL_TARGET", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"]
+    },
+    "t_info_aux": {
+      "regex": "^[A-Za-z]{1,4}[01]?[+-]?[0-9]+$",
+      "behavior": "REGEX_MATCH_IGNORE_WITHOUT_SIGNAL_EXTRACTION",
+      "normalization_behavior": "ANY_RAW_AUX_MATCHING_T_INFO_REGEX_MAPS_TO_SCANNED_WORD_NUM_STYLE_WITHOUT_EXTRACTING_SIGNAL_N",
+      "basis": ["SCAN_STYLE", "FAIL_CLOSED_POLICY", "DOC_EXPOSURE_POSSIBLY_INFORMED", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"]
+    },
+    "t_double_sign": {
+      "behavior": "ONLY_++_AND_--;_DIRECTION_IS_FIRST_SIGN; SIGNS_MUST_MATCH; SECOND_SIGN_IS_INTENSITY_MODIFIER; START_END_PAIR_KEY_USES_FIRST_SIGN",
+      "basis": ["SCAN_STYLE", "DOC_EXPOSURE_POSSIBLY_INFORMED", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"]
+    },
+    "t_unparseable_boundary": {
+      "signal_regex": "^\\s*\\(?T(?P<signal>[0-9]+)",
+      "behavior": "SIGNAL_1_DESCRIPTIVE_ONLY; SIGNAL_0_OR_MISSING_OR_GE_2_AMBIGUOUS_AUX; NEVER_FALL_BACK_TO_POINT_LABEL",
+      "basis": ["SCAN_STYLE", "FAIL_CLOSED_POLICY", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"]
+    },
+    "note_shadow": {
+      "behavior": "SAME_SAMPLE_AND_EQUAL_NUL_TRUNCATED_ASCII_OUTER_TRIMMED_RAW_AUX_MATCH_WITH_S_OR_T_IS_SHADOW; OTHERWISE_AMBIGUOUS_NOTE_EPISODE",
+      "summary_counts": ["NOTE_SHADOW_ALL_RECORDS", "NOTE_SHADOW_NONSHADOW_RECORDS"],
+      "basis": ["WPG_NOTE_COMMENT", "SCAN_STYLE", "FAIL_CLOSED_POLICY"]
+    },
+    "n_one": {
+      "behavior": "COUNT_DESCRIPTIVELY_ONLY; PAIRING_OR_EXTREMUM_ERRORS_FOR_SIGNAL_1_DO_NOT_EXCLUDE; SIGNAL_1_DOES_NOT_LABEL_SIGNAL_0",
+      "aggregate_record_diagnostic": "COUNT_RECORDS_WITH_ANY_SIGNAL_1_ST_OR_T_MARKER; AGGREGATE_ONLY; PROXY_FOR_AUX_N_VS_CHAN_DISAGREEMENT_BECAUSE_SCANNED_CHAN_IS_ZERO; DO_NOT_COMPARE_CHAN_OR_CHANGE_ROUTING",
+      "basis": ["EPICMP_S0_FILTER", "SCAN_STYLE"]
+    },
+    "st_pair_key": {
+      "key": ["signal"],
+      "direction_role": "DIAGNOSTIC_ONLY",
+      "basis": ["EPICMP_S_COUNTER"]
+    },
+    "t_pair_key": {
+      "key": ["signal", "first_sign"],
+      "basis": ["SCAN_STYLE"]
+    },
+    "extremum_boundary": {
+      "behavior": "CLOSED_INTERVAL_START_LE_SAMPLE_LE_END; START_AND_END_SAMPLES_ARE_ALLOWED",
+      "basis": ["EPICMP_STCH", "FAIL_CLOSED_POLICY", "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2"]
+    },
+    "record_gate": {
+      "behavior": "EXCLUDED_QUALIFIED_RECORD_FRACTION_AT_MOST_0.20_AND_EFFECTIVE_GROUPS_AT_LEAST_30_AND_NO_NEW_STYLE",
+      "basis": ["PREREG_S7_EDB_SECTION_6_1"]
+    },
+    "no_target_diagnostic": {
+      "behavior": "COUNT_RECORDS_WITH_ZERO_SIGNAL_ZERO_ST_OR_T_MARKERS; AGGREGATE_ONLY",
+      "basis": ["PREREG_S7_EDB_SECTION_6_1", "SCAN_STYLE"]
+    }
+  },
+  "semantics": {
+    "episode_identity": {
+      "ST": ["signal_number"],
+      "T": ["signal_number", "first_sign"]
+    },
+    "direction": "ST_SIGN_IS_DIAGNOSTIC_ONLY; T_FIRST_SIGN_IS_PAIR_KEY; DOUBLE_SIGN_IS_ALLOWED_ONLY_WHEN_IDENTICAL",
+    "episode_start": "MATCHED_ST_OR_T_START_ANNOTATION_SAMPLE",
+    "episode_end": "MATCHED_ST_OR_T_END_ANNOTATION_SAMPLE_EXCLUSIVE",
+    "positive_interval": "[start_sample,end_sample)",
+    "abnormal_interval": "UNION_OF_SIGNAL_ZERO_ST_AND_T_INTERVALS",
+    "st_extremum": "METADATA_ONLY; MUST_LIE_INSIDE_CLOSED_MATCHED_SIGNAL_ZERO_ST_INTERVAL_INCLUDING_START_AND_END_SAMPLES; DOES_NOT_CHANGE_LABEL",
+    "t_info": "NO_BOUNDARY_AND_NO_LABEL",
+    "signal_one": "DESCRIPTIVE_COUNTER_ONLY; NOT_EMITTED_IN_SIGNAL_ZERO_MASK",
+    "explicit_aux_signal_chan_disagreement": "NO_EQUALITY_TEST; WFDB_CHAN_AND_AUX_N_HAVE_DISTINCT_SEMANTICS",
+    "overlap": "UNION_OF_POSITIVE_INTERVALS",
+    "same_key_nested_or_overlapping_st_and_t": "COUNTER_BASED; POSITIVE_WHILE_COUNTER_GT_ZERO",
+    "segment_boundary": "SLICE_FULL_RECORD_MASK_WITHOUT_EXTENSION",
+    "basis": ["EPICMP_STCH", "PREREG_S7_EDB_SECTION_2", "SCAN_STYLE"]
+  },
+  "pairing": {
+    "st_counter_key": ["signal_number"],
+    "t_counter_key": ["signal_number", "first_sign"],
+    "start_delta": 1,
+    "end_delta": -1,
+    "signal_zero_counter_below_zero": "UNPAIRED_ST_END_OR_UNPAIRED_T_END",
+    "signal_zero_counter_above_zero_at_record_end": "UNPAIRED_ST_START_OR_UNPAIRED_T_START",
+    "signal_one_pair_errors": "DESCRIPTIVE_ONLY; DO_NOT_EXCLUDE",
+    "extremum_outside_closed_interval": "EXTREMUM_OUTSIDE_EPISODE",
+    "end_at_or_before_start": "AMBIGUOUS_STRUCTURE",
+    "error_precedence": "GLOBAL_BLOCK_NEW_STYLE_OR_AMBIGUOUS_CHANNEL; OTHERWISE_AMBIGUOUS_EXCLUSION_BEFORE_UNPAIRED_EXCLUSION",
+    "basis": ["PREREG_S7_EDB_SECTION_6_1", "FAIL_CLOSED_POLICY"]
+  },
+  "ambiguous_policy": {
+    "unlisted_signature": "NEW_STYLE; OVERALL_LABEL_CONTRACT_BLOCKED",
+    "s_or_t_symbol_on_nonzero_channel": "AMBIGUOUS_CHANNEL; OVERALL_LABEL_CONTRACT_BLOCKED",
+    "listed_st_or_t_signature_with_unrecognized_raw_aux": "AMBIGUOUS_AUX; RECORD_AMBIGUOUS_EXCLUSION",
+    "nonshadow_note_boundary": "AMBIGUOUS_NOTE_EPISODE; RECORD_AMBIGUOUS_EXCLUSION",
+    "signal_zero_unpaired_st_or_t": "UNPAIRED_*; RECORD_UNPAIRED_EXCLUSION",
+    "signal_one_pair_or_extremum_error": "DESCRIPTIVE_ONLY; NO_RECORD_EXCLUSION",
+    "malformed_marker_or_out_of_range_sample": "AMBIGUOUS_STRUCTURE; RECORD_AMBIGUOUS_EXCLUSION",
+    "partial_label_release": false,
+    "basis": ["SCAN_STYLE", "EPICMP_S0_FILTER", "FAIL_CLOSED_POLICY"]
+  },
+  "error_gate": {
+    "overall_block_categories": ["NEW_STYLE", "AMBIGUOUS_CHANNEL"],
+    "ambiguous_exclusion_categories": ["AMBIGUOUS_AUX", "AMBIGUOUS_NOTE_EPISODE", "AMBIGUOUS_STRUCTURE", "EXTREMUM_OUTSIDE_EPISODE"],
+    "unpaired_exclusion_categories": ["UNPAIRED_ST_START", "UNPAIRED_ST_END", "UNPAIRED_T_START", "UNPAIRED_T_END"],
+    "basis": ["PREREG_S7_EDB_SECTION_6_1", "SCAN_STYLE"]
+  },
+  "rule_basis_legend": {
+    "WPG_NOTE_COMMENT": "WFDB Programmer's Guide §4, annotation-code semantics",
+    "WPG_RHYTHM": "WFDB Programmer's Guide §4, annotation-code semantics",
+    "WPG_WFON_WFOFF_CONVENTION": "WFDB Programmer's Guide §4, waveform onset/offset symbols and RHYTHM aux convention; pattern analogy only",
+    "WPG_AUX_LENGTH_PREFIX": "WFDB Programmer's Guide §4, aux is length-prefixed ASCII",
+    "EPICMP_STCH": "WFDB Applications Guide epicmp(1), STCH grammar and affected signal n",
+    "EPICMP_ST_COUNTER": "WFDB Applications Guide epicmp(1), -S counter ignores direction and -S0 filters to signal 0",
+    "EPICMP_S_COUNTER": "WFDB Applications Guide epicmp(1), -S counter ignores ST direction",
+    "EPICMP_S0_FILTER": "WFDB Applications Guide epicmp(1), -S0 ignores other signal STCH annotations",
+    "EPICMP_SIGNAL_N": "WFDB Applications Guide epicmp(1), STCH aux n denotes affected signal and is 0 or 1",
+    "FORMAT_REVIEW_S7_EDB_CODEBOOK_REVIEW_4_1_4_2": "Independent format-level review by a reviewer with no EDB-document exposure; S7_EDB_CODEBOOK_REVIEW.md §§4.1-4.2",
+    "WPG_CHAN_UNSPECIFIED": "WFDB Programmer's Guide §3.4, chan semantics are unspecified and need not equal a signal index",
+    "SCAN_STYLE": "Pre-existing privacy-normalized 34-signature vocabulary scan only",
+    "SCAN_STYLE_CONSISTENCY": "Consistent with the frozen signature scanner's structural normalization",
+    "SCAN_STYLE_NORMALIZER": "Prior scanner normalization behavior; whitespace policy is explicitly fixed here",
+    "RULE_BASIS_BY_SIGNATURE": "Each allowed-signature row carries its own documented basis; class behavior applies only to those rows",
+    "PREREG_E1G_INTERVAL_TARGET": "Pre-registered ST/T episode-union target semantics",
+    "PREREG_S7_EDB_SECTION_2": "Pre-registered Stage 7 EDB signal, sample, and segmentation scope",
+    "PREREG_S7_EDB_SECTION_6_1": "Pre-registered fail-closed gate and aggregate diagnostics",
+    "FAIL_CLOSED_POLICY": "No semantic inference beyond the frozen scan; unresolved forms are excluded",
+    "DOC_EXPOSURE_POSSIBLY_INFORMED": "No non-EDB source establishes this interpretation; disclosed for A0-D1 adjudication"
+  },
+  "record_gate": {
+    "max_excluded_qualified_record_fraction": 0.2,
+    "minimum_effective_subject_groups": 30,
+    "block_if_new_normalized_style": true,
+    "exceeding_any_threshold": "LABEL_CONTRACT_BLOCKED",
+    "never_relax_exclusions_to_recover_sample_size": true,
+    "basis": ["PREREG_S7_EDB_SECTION_6_1"]
+  },
+  "t_unparseable_risk": {
+    "notice": "All six scanned T_UNPARSEABLE_BOUNDARY styles are non-boundary shapes. If raw aux identifies signal 1, count descriptively and do not exclude; if it identifies signal 0, lacks n, or has n >= 2, exclude the record as ambiguous and never fall back to point labels. If the aggregate exclusion gate is exceeded, terminate as LABEL_CONTRACT_BLOCKED. Do not relax this rule.",
+    "basis": ["SCAN_STYLE", "FAIL_CLOSED_POLICY", "PREREG_S7_EDB_SECTION_6_1"]
+  },
+  "segmentation": {
+    "label_full_record_before_slicing": true,
+    "segment_length_samples": 40000,
+    "cross_segment_episode": "SLICE_EXISTING_FULL_RECORD_MASK_WITHOUT_EXTENSION",
+    "basis": ["PREREG_S7_EDB_SECTION_2"]
+  }
+}
