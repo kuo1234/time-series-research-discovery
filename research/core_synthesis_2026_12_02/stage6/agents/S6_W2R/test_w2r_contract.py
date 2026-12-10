@@ -1,0 +1,725 @@
+from __future__ import annotations
+
+import importlib.util
+import os
+from pathlib import Path
+
+import numpy as np
+import pytest
+import torch
+import torch.nn.functional as F
+
+from w2r_analysis import (
+    calculate_pref_z,
+    decide_w2r,
+    evaluate_r1,
+    evaluate_r2,
+    evaluate_r3,
+    evaluate_r4,
+    group_bootstrap,
+    nms_event_recall,
+)
+from w2r_data import (
+    W2RBatchSource,
+    W2RSequenceFeatures,
+    assemble_e_features,
+    build_selection_interventions,
+    cyclic_sequence_donors,
+    reference_pool_indices,
+    stitch_window_probabilities,
+    window_column_targets,
+)
+from w2r_inference import average_seed_probabilities
+from w2r_model import ARM_NAMES, E_DIM, W2RModel, count_parameters, create_w2r_model
+from w2r_n1 import aggregate_n1_by_group, n1_replay_event
+from w2r_preflight import (
+    PREF_COPY_SLOTS,
+    PREF_REFERENCE_STARTS,
+    count_n1_sequence,
+    estimate_w2r_cost,
+    pref_selection_counts,
+    pref_geometry_bounds,
+    summarize_n1_counts,
+    validate_pref_fold_membership,
+)
+from w2r_selection import (
+    PAIR_PARITY_ATOL,
+    PairSelection,
+    build_pref_shuffle_interventions,
+    cross_sequence_source_indices,
+    descriptive_label_agreement,
+    gather_selected_reference_tokens,
+    knn_grid_selection_parity,
+    natural_shuffle_permutation,
+    pack_selection_cache,
+    pref_shuffle_sources,
+    select_reference_pairs,
+    shuffle_marginal_diagnostics,
+    shuffle_selection_blocks,
+    transfer_selection_block,
+    unpack_selection_cache,
+)
+from w2r_training import (
+    W2RFoldStandardizer,
+    column_targets,
+    group_equal_positive_weight,
+    group_epoch_batches,
+    sample_group_epoch,
+)
+
+HERE = Path(__file__).resolve().parent
+TEST_DEVICE = os.environ.get("S6_W2R_TEST_DEVICE", "cpu")
+if TEST_DEVICE == "cuda" and not torch.cuda.is_available():
+    pytest.skip("S6_W2R_TEST_DEVICE=cuda but CUDA is unavailable", allow_module_level=True)
+
+
+def _normalized_fixture(seed: int = 13):
+    rng = np.random.default_rng(seed)
+    q = rng.normal(size=(2, 225, 896)).astype(np.float32)
+    refs = rng.normal(size=(4, 225, 896)).astype(np.float32)
+    return q, refs
+
+
+def _fixture_knn_grid(zq, zr, excl, *, k=1, mode="cross"):
+    assert mode == "cross"
+    device = "cuda" if torch.cuda.is_available() and TEST_DEVICE == "cuda" else "cpu"
+    q = F.normalize(torch.as_tensor(zq, dtype=torch.float32, device=device), dim=-1)
+    r = F.normalize(torch.as_tensor(zr, dtype=torch.float32, device=device), dim=-1)
+    sims = (q.reshape(-1, 896) @ r.reshape(-1, 896).T).view(
+        len(q), 225, len(r), 225
+    )
+    distances = 0.5 * (1.0 - sims.amax(dim=-1))
+    excluded = torch.as_tensor(excl, dtype=torch.bool, device=device)
+    distances.masked_fill_(excluded[:, None, :], float("inf"))
+    ranks = torch.topk(
+        distances, min(k, len(r)), dim=-1, largest=False
+    ).values[..., -1]
+    return ranks.cpu().numpy()
+
+
+def _pair_inputs(device: str, batch: int = 1):
+    generator = torch.Generator(device="cpu").manual_seed(55)
+    q = torch.randn(batch, 225, 896, generator=generator).to(device)
+    refs = torch.randn(batch, 225, 8, 896, generator=generator).to(device)
+    d = torch.rand(batch, 225, 8, generator=generator).to(device)
+    dt = torch.randn(batch, 225, 8, generator=generator).to(device) * 600
+    mask = torch.ones(batch, 225, 8, dtype=torch.bool, device=device)
+    mask[:, :, 6:] = False
+    refs[:, :, 6:] = 0
+    d[:, :, 6:] = 0
+    dt[:, :, 6:] = 0
+    return q, refs, d, dt, mask
+
+
+def _pref_z_fixture():
+    groups = [f"g{i:02d}" for i in range(16)]
+    condition_scores = {}
+    anchors = {}
+    for arm_i, arm in enumerate(ARM_NAMES):
+        condition_scores[arm] = {}
+        anchors[arm] = {}
+        for condition in ("A", "B1", "C5", "D5", "F5", "DF5", "F8", "E5", "A0"):
+            condition_scores[arm][condition] = {
+                group: 0.40 + 0.002 * gi + 0.003 * arm_i
+                for gi, group in enumerate(groups)
+            }
+        for gi, group in enumerate(groups):
+            anchors[arm][group] = (
+                0.3 + gi * 0.001 + np.linspace(-0.03, 0.03, 11)
+            ).tolist()
+    return condition_scores, anchors
+
+
+def _pref_z_effect_fixture():
+    groups = [f"g{i:02d}" for i in range(16)]
+    data = {}
+    for arm, mask_effect, normal_repeat in (
+        ("A", 0.0, 0.0),
+        ("B", 0.0, 0.0),
+        ("C", -1.0, 0.1),
+        ("C-shuffle", 0.1, 0.0),
+        ("C-xshuffle", 0.0, 0.0),
+        ("C-scalar", 0.0, 0.0),
+    ):
+        data[arm] = {condition: {} for condition in ("A", "B1", "C5", "D5", "F5", "DF5", "F8", "E5", "A0")}
+        for group in groups:
+            data[arm]["A"][group] = 0.0
+            data[arm]["F5"][group] = -mask_effect
+            data[arm]["E5"][group] = normal_repeat
+            data[arm]["A0"][group] = 0.0
+            for condition in ("B1", "C5", "D5", "DF5", "F8"):
+                data[arm][condition][group] = 0.0
+    return data
+
+
+def test_selection_parity_and_strict_temporal_deduplication():
+    q, refs = _normalized_fixture()
+    exclusion = np.array([[False, False, True, False], [True, False, False, False]])
+    result = knn_grid_selection_parity(
+        q, refs, exclusion, _fixture_knn_grid, device=TEST_DEVICE
+    )
+    assert result["status"] == "PASS_KNN_GRID_PARITY"
+    assert result["max_abs_difference"] <= PAIR_PARITY_ATOL
+
+    one = np.zeros((1, 225, 896), dtype=np.float32)
+    tied_refs = np.zeros((3, 225, 896), dtype=np.float32)
+    selected = select_reference_pairs(
+        one,
+        tied_refs,
+        [240, 300, 480],
+        [0],
+        device=TEST_DEVICE,
+    )
+    assert selected.reference_indices[0, 0, :2].tolist() == [0, 2]
+    assert selected.mask[0, 0].sum() == 2
+    assert selected.mask[0, 0, 2:].sum() == 0
+    assert selected.patch_indices[0, 0, :2].tolist() == [0, 0]
+
+    empty = select_reference_pairs(
+        one, tied_refs, [0, 60, 120], [0], device=TEST_DEVICE
+    )
+    assert not empty.mask.any()
+
+
+def test_cached_indices_gather_and_cpu_cuda_selection_match():
+    q, refs = _normalized_fixture(seed=24)
+    starts = np.array([240, 480, 720, 960], dtype=np.int64)
+    qstarts = np.array([0, 60], dtype=np.int64)
+    cpu = select_reference_pairs(q, refs, starts, qstarts, device="cpu")
+    gathered = gather_selected_reference_tokens(cpu, refs)
+    assert gathered.shape == (2, 225, 8, 896)
+    packed = pack_selection_cache(cpu)
+    assert set(packed) == {"reference_index", "argmax_patch_index", "distance"}
+    restored = unpack_selection_cache(packed, starts, qstarts)
+    assert np.array_equal(restored.mask, cpu.mask)
+    assert np.array_equal(restored.reference_indices, cpu.reference_indices)
+    assert np.array_equal(restored.patch_indices, cpu.patch_indices)
+    assert np.allclose(restored.delta_t, cpu.delta_t)
+    corrupt = {key: value.copy() for key, value in packed.items()}
+    corrupt["argmax_patch_index"][~cpu.mask] = np.uint8(0)
+    with pytest.raises(ValueError):
+        unpack_selection_cache(corrupt, starts, qstarts)
+
+    if TEST_DEVICE == "cuda" and torch.cuda.is_available():
+        gpu = select_reference_pairs(q, refs, starts, qstarts, device="cuda")
+        assert np.allclose(gpu.distances, cpu.distances, atol=PAIR_PARITY_ATOL, rtol=0)
+        assert np.array_equal(gpu.reference_indices, cpu.reference_indices)
+        assert np.array_equal(gpu.patch_indices, cpu.patch_indices)
+
+
+def test_natural_and_pref_shuffle_contracts_and_diagnostics():
+    permutation, receipt = natural_shuffle_permutation([True] * 20, 9)
+    assert receipt["status"] == "WITHIN_SEQUENCE_DERANGEMENT"
+    assert np.all(permutation != np.arange(20))
+    assert np.all(np.abs(permutation - np.arange(20)) >= 4)
+    small, small_receipt = natural_shuffle_permutation([True] * 7, 9)
+    assert np.array_equal(small, np.arange(7))
+    assert small_receipt["status"] == "CROSS_SEQUENCE_FALLBACK"
+    assert cross_sequence_source_indices(7, 11).tolist() == [0, 1, 3, 4, 6, 7, 9]
+    assert descriptive_label_agreement([1, 0, 2], [0, 0, 1]) == pytest.approx(1.0)
+
+    q, refs = _normalized_fixture(seed=25)
+    selection = select_reference_pairs(
+        q, refs, [240, 480, 720, 960], [0, 60], device=TEST_DEVICE
+    )
+    shuffled, report = shuffle_selection_blocks(
+        selection, [1, 0], [0, 60]
+    )
+    assert report["valid_entries_after"] <= report["valid_entries_before"]
+    assert np.all(
+        np.abs(
+            shuffled.reference_starts[shuffled.mask]
+            - np.repeat(np.array([0, 60])[:, None, None], 225, axis=1).repeat(8, axis=2)[shuffled.mask]
+        ) >= 240
+    )
+    diagnostics = shuffle_marginal_diagnostics(selection, shuffled, q, refs)
+    assert diagnostics["post_overlap_masking"] is True
+    assert set(diagnostics["marginals"]) == {
+        "distance",
+        "delta_t_points",
+        "mask",
+        "cos_q_r",
+    }
+
+    transferred, transfer_report = transfer_selection_block(
+        selection, 0, 600
+    )
+    assert transfer_report["masked_entries"] >= 0
+    assert transferred.n_queries == 1
+    sources = pref_shuffle_sources([0, 2, 3, 4, 6, 15, 16, 18, 19, 20, 21])
+    assert len(sources["query_sources"]) == 11
+    assert sources["anchor_sources"][21] == 0
+    common_slots = np.array([0, 2, 3, 4, 6, 15, 16, 18, 19, 20, 21])
+    empty_selection = PairSelection(
+        np.full((len(common_slots), 225, 8), -1, dtype=np.int32),
+        np.full((len(common_slots), 225, 8), -1, dtype=np.int64),
+        np.full((len(common_slots), 225, 8), -1, dtype=np.int16),
+        np.zeros((len(common_slots), 225, 8), dtype=np.float32),
+        np.zeros((len(common_slots), 225, 8), dtype=np.float32),
+        np.zeros((len(common_slots), 225, 8), dtype=bool),
+    )
+    pref_interventions = build_pref_shuffle_interventions(
+        empty_selection, common_slots * 60
+    )
+    assert len(pref_interventions["query_selection_by_anchor"]) == 11
+    assert len(pref_interventions["anchor_selection_by_anchor"]) == 11
+    assert pref_interventions["source_receipt"]["anchor_sources"][0] == 2
+
+
+def test_optional_real_knn_grid_parity_on_configured_host(
+    monkeypatch, tmp_path
+):
+    lab_path = os.environ.get("S6_W2R_KNN_GRID_PATH")
+    if not lab_path:
+        pytest.skip("S6_W2R_KNN_GRID_PATH is not configured")
+    path = Path(lab_path)
+    assert path.is_file()
+    monkeypatch.setenv("S4LAB_SP", str(tmp_path / "s4lab_sp"))
+    monkeypatch.setenv("S4LAB_DEVICE", "cpu")
+    spec = importlib.util.spec_from_file_location("w2r_lab_parity", path)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.DEVICE = TEST_DEVICE
+    q, refs = _normalized_fixture(seed=31)
+    excluded = np.array([[False, True, False, False], [True, False, False, False]])
+    result = knn_grid_selection_parity(
+        q, refs, excluded, module.knn_grid, device=TEST_DEVICE
+    )
+    assert result["status"] == "PASS_KNN_GRID_PARITY"
+
+
+def test_uniform_model_capacity_pathway_and_query_only_invariance():
+    models = [create_w2r_model(arm).eval() for arm in ARM_NAMES]
+    counts = {count_parameters(model) for model in models}
+    assert len(counts) == 1
+    device = TEST_DEVICE
+    q, _, _, _, _ = _pair_inputs(device)
+    e1 = torch.randn(1, 15, E_DIM, device=device)
+    e2 = torch.randn_like(e1)
+    p1 = torch.randn(1, 15, 128, device=device)
+    p2 = torch.randn_like(p1)
+    a = create_w2r_model("A").to(device).eval()
+    with torch.no_grad():
+        output1 = a(q, e1, p1)
+        output2 = a(q, e2, p2)
+        output_with_nan_aux = a(
+            q,
+            torch.full_like(e1, float("nan")),
+            torch.full_like(p1, float("nan")),
+        )
+        output_without_aux = a(q)
+    assert torch.equal(output1, output2)
+    assert torch.equal(output1, output_with_nan_aux)
+    assert torch.equal(output1, output_without_aux)
+    assert output1.shape == (1, 240)
+
+    model = create_w2r_model("B").to(device).eval()
+    captured = {}
+    h1 = model.rr_projection.register_forward_pre_hook(
+        lambda _module, args: captured.setdefault("e", args[0].detach().clone())
+    )
+    h2 = model.pair_projection.register_forward_pre_hook(
+        lambda _module, args: captured.setdefault("p", args[0].detach().clone())
+    )
+    with torch.no_grad():
+        model(q, e1, p1)
+        b_output = model(
+            q,
+            e1,
+            torch.full_like(p1, float("nan")),
+        )
+    h1.remove()
+    h2.remove()
+    assert torch.equal(captured["e"], e1)
+    assert torch.count_nonzero(captured["p"]) == 0
+    assert torch.isfinite(b_output).all()
+    with pytest.raises(ValueError):
+        model(q, pair_columns=p1)
+    with pytest.raises(ValueError):
+        create_w2r_model("C").to(device)(q, e1)
+
+
+def test_all_arm_paths_and_scalar_pair_content_ablation():
+    device = TEST_DEVICE
+    q, refs, d, dt, mask = _pair_inputs(device)
+    refs_changed = torch.randn_like(refs)
+    refs_changed[~mask] = 0
+    scalar = create_w2r_model("C-scalar").to(device).eval()
+    with torch.no_grad():
+        scalar_one, _ = scalar.encode_pair(q, refs, d, dt, mask)
+        scalar_two, _ = scalar.encode_pair(q, refs_changed, d, dt, mask)
+    assert torch.equal(scalar_one, scalar_two)
+
+    e = torch.zeros(1, 15, E_DIM, device=device)
+    p = torch.zeros(1, 15, 128, device=device)
+    for arm in ARM_NAMES:
+        model = create_w2r_model(arm).to(device).eval()
+        with torch.no_grad():
+            output = model(q, e, p)
+        assert output.shape == (1, 240)
+        assert torch.isfinite(output).all()
+
+
+def test_real_shape_pair_encoder_forward_and_gradient_health():
+    q, refs, d, dt, mask = _pair_inputs(TEST_DEVICE)
+    model = create_w2r_model("C").to(TEST_DEVICE).train()
+    e = torch.randn(1, 15, E_DIM, device=TEST_DEVICE)
+    pair, weights = model.encode_pair(q, refs, d, dt, mask)
+    logits = model(q, e, pair)
+    loss = logits.square().mean()
+    loss.backward()
+    assert logits.shape == (1, 240)
+    assert pair.shape == (1, 15, 128)
+    assert weights.shape == (1, 225, 8)
+    assert torch.isfinite(logits).all() and torch.isfinite(pair).all()
+    gradients = [
+        parameter.grad
+        for parameter in model.parameters()
+        if parameter.grad is not None
+    ]
+    assert gradients and all(torch.isfinite(grad).all() for grad in gradients)
+    assert all(torch.linalg.vector_norm(grad) > 0 for grad in gradients)
+
+
+def test_pref_geometry_and_real_fold_inventory():
+    bounds = pref_geometry_bounds()
+    assert bounds["conditions"]["C5"]["copy_positions_retained_max_geometry"] == 5
+    assert bounds["conditions"]["F5"]["copy_positions_retained_max_geometry"] == 2
+    assert bounds["conditions"]["F5"]["copy_slot_count"] == len(PREF_COPY_SLOTS["F5"])
+    assert bounds["conditions"]["F5"]["pair_block_valid_count_min_geometry"] == 4
+    p5 = HERE.parents[2] / "stage5" / "agents" / "S5_P5" / "results_final" / "artifacts"
+    import pandas as pd
+
+    pref = pd.read_csv(p5 / "p_ref_group_shape_arm_scores_scales.csv")
+    pref = pref[
+        pref.method.eq("APP")
+        & pref.arm.eq("A")
+        & pref["shape"].eq("spike")
+        & pref.copy_mode.eq("perturbed")
+    ]
+    pool = pd.read_csv(p5 / "sequence_group_fold.csv")
+    receipt = validate_pref_fold_membership(pref, pool)
+    assert receipt["status"] == "PASS_PREF_FOLD_MEMBERSHIP"
+    assert receipt["group_count"] == 16
+    assert all(row["training_fold_excludes_group"] for row in receipt["groups"])
+    cost = estimate_w2r_cost(pool, total_windows=100_000)
+    assert cost["model_fits"] == 90
+    assert cost["optimizer_steps_total"] == 274_320
+
+
+def test_exact_pref_selection_count_requires_all_condition_selections():
+    q = np.zeros((1, 225, 896), dtype=np.float32)
+    refs = np.repeat(q[:1], len(PREF_REFERENCE_STARTS), axis=0)
+    selections = {
+        condition: select_reference_pairs(
+            q[:1],
+            refs,
+            PREF_REFERENCE_STARTS,
+            [1500],
+            device=TEST_DEVICE,
+        )
+        for condition in PREF_COPY_SLOTS
+    }
+    counts = pref_selection_counts(selections)
+    assert counts["F5"]["mean_copy_positions_per_patch_block"] == pytest.approx(2.0)
+    assert counts["F5"]["mean_masked_slots_per_patch_block"] == pytest.approx(2.0)
+    assert counts["C5"]["max_copy_positions"] <= 5
+    aggregated = select_reference_pairs(
+        np.repeat(q, 2, axis=0),
+        refs,
+        PREF_REFERENCE_STARTS,
+        [1500, 1500],
+        device=TEST_DEVICE,
+    )
+    aggregated_counts = pref_selection_counts(
+        {condition: aggregated for condition in PREF_COPY_SLOTS}
+    )
+    assert aggregated_counts["F5"]["query_count"] == 2
+    with pytest.raises(ValueError):
+        pref_selection_counts({"A": selections["A"]})
+    empty = PairSelection(
+        np.full((1, 225, 8), -1, dtype=np.int32),
+        np.full((1, 225, 8), -1, dtype=np.int64),
+        np.full((1, 225, 8), -1, dtype=np.int16),
+        np.zeros((1, 225, 8), dtype=np.float32),
+        np.zeros((1, 225, 8), dtype=np.float32),
+        np.zeros((1, 225, 8), dtype=bool),
+    )
+    empty_count = pref_selection_counts(
+        {"A": empty},
+        condition_copy_slots={"A": ()},
+        allow_empty_patch=True,
+        allow_empty_query=True,
+    )
+    assert empty_count["A"]["mean_masked_slots_per_patch_block"] == 8.0
+
+
+def test_n1_label_only_applicability_and_replay_fail_closed():
+    length = 5_000
+    labels = np.zeros(length, dtype=np.uint8)
+    labels[600:700] = 1
+    labels[2_000:2_100] = 1
+    starts = np.arange(0, length - 240 + 1, 60, dtype=np.int64)
+    count = count_n1_sequence(
+        labels,
+        starts,
+        sequence="s",
+        group="g",
+        stratum="MULTI",
+        fold=1,
+    )
+    summary = summarize_n1_counts([count])
+    assert summary["applicable_event_count"] == len(count.applicable_events)
+    assert summary["applicable_group_count"] <= 1
+
+    long_event_labels = np.zeros(6_000, dtype=np.uint8)
+    long_event_labels[1_000:2_500] = 1
+    long_event_labels[4_000:4_300] = 1
+    long_starts = np.arange(0, 6_000 - 240 + 1, 60, dtype=np.int64)
+    long_count = count_n1_sequence(
+        long_event_labels,
+        long_starts,
+        sequence="long",
+        group="long-g",
+        stratum="MULTI",
+        fold=1,
+    )
+    first_event = long_count.applicable_events[0]
+    query_starts = long_starts[
+        (long_starts < 2_500) & (long_starts + 240 > 1_000)
+    ]
+    legal_union = np.any(
+        np.abs(long_starts[:, None] - query_starts[None, :]) >= 240, axis=1
+    )
+    overlaps_other_event = (
+        (long_starts < 4_300) & (long_starts + 240 > 4_000)
+    )
+    assert first_event["eligible_event_reference_count"] == int(
+        np.count_nonzero(legal_union & overlaps_other_event)
+    )
+    assert first_event["eligible_event_reference_count"] < int(
+        np.count_nonzero(legal_union & (long_starts < 2_500) & (long_starts + 240 > 1_000))
+    )
+
+    q, refs = _normalized_fixture(seed=71)
+    selection = select_reference_pairs(q[:1], refs, [240, 480, 720, 960], [0])
+    labels2 = np.zeros(1_500, dtype=np.uint8)
+    labels2[300:360] = 1
+    labels2[900:920] = 1
+    full = np.zeros(1_500, dtype=np.float32)
+
+    def score(removed):
+        output = full.copy()
+        output[900:920] = (
+            0.8 if set(np.asarray(removed).tolist()) == {2, 3, 4, 5} else 0.4
+        )
+        return output
+
+    replay = n1_replay_event(
+        labels=labels2,
+        event_span=(900, 920),
+        reference_starts=np.arange(22, dtype=np.int64) * 60,
+        query_starts=np.arange(0, 1261, 60),
+        event_reference_indices=[2, 3, 4, 5],
+        random_reference_pool_indices=[0, 1, 6, 7, 8, 19, 20, 21],
+        sequence_index=3,
+        event_index=1,
+        score_with_removed_references=score,
+        full_scores=full,
+        covering_selection=selection,
+    )
+    assert replay["pcw_state_reestimated"] is False
+    assert replay["N1"] == pytest.approx(0.4)
+    agg = aggregate_n1_by_group([{"group": "g1", "N1": replay["N1"]}])
+    assert agg["status"] == "COUNTS_ONLY_LT_8_GROUPS"
+    with pytest.raises(ValueError):
+        count_n1_sequence([0, 1, 2], [0], sequence="bad", group="g", stratum="UCR", fold=1)
+
+
+def test_z_scales_r1_to_r4_decisions_and_nan_rejection():
+    scores, anchors = _pref_z_fixture()
+    calibrated = calculate_pref_z(scores, anchors)
+    assert calibrated["anchor_count"] == 11
+    assert calibrated["seed_average_before_s"] is True
+    assert calibrated["epsilon_m_by_arm"]["C"] > 0
+    assert set(calibrated["primary"]) == set(ARM_NAMES)
+
+    groups = [f"g{i:03d}" for i in range(381)]
+    values = {group: 0.5 for group in groups}
+    shuffle = {group: 0.4 for group in groups}
+    per_seed_c = {seed: values for seed in (20261208, 20261209, 20261210)}
+    per_seed_shuffle = {seed: shuffle for seed in per_seed_c}
+    r1 = evaluate_r1(values, shuffle, per_seed_c, per_seed_shuffle)
+    assert r1["passed"]
+    with pytest.raises(ValueError):
+        evaluate_r1(
+            {key: values[key] for key in list(values)[:-1]},
+            {key: shuffle[key] for key in list(shuffle)[:-1]},
+            per_seed_c,
+            per_seed_shuffle,
+        )
+
+    z = _pref_z_effect_fixture()
+    zfixed = _pref_z_effect_fixture()
+    per_seed_z = {seed: z for seed in (20261208, 20261209, 20261210)}
+    r2 = evaluate_r2(z, zfixed, per_seed_primary_z=per_seed_z)
+    assert r2["passed"]
+    r3 = evaluate_r3(values, values, z, zfixed)
+    assert r3["passed"]
+    r4 = evaluate_r4(z, zfixed)
+    assert r4["passed"]
+    assert decide_w2r(r1, r2, r3, r4)["outcome"] == "W2R_CONTENT_SUPPORTED"
+
+    with pytest.raises(ValueError):
+        group_bootstrap({})
+    with pytest.raises(ValueError):
+        group_bootstrap({"g": float("nan")})
+    with pytest.raises(ValueError):
+        decide_w2r({"passed": None}, r2, r3, r4)
+
+
+def test_fold_scaler_sampling_targets_and_fixed_budget_secondary():
+    rng = np.random.default_rng(2)
+    first = rng.normal(size=(3, 15, 42)).astype(np.float32)
+    second = rng.normal(loc=3, size=(2, 15, 42)).astype(np.float32)
+    scaler = W2RFoldStandardizer().fit(
+        [first, second],
+        [np.array([True, True, False]), np.array([True, True])],
+        ["g1", "g2"],
+    )
+    transformed = scaler.transform(first, np.array([True, True, False]))
+    assert np.isfinite(transformed).all()
+    assert scaler.state_dict()["weighting"] == "equal total mass per training source group"
+    groups = {"g1": [("s1", i) for i in range(3)], "g2": [("s2", i) for i in range(5)]}
+    samples, weights = sample_group_epoch(groups, np.random.default_rng(5))
+    assert len(samples) == 512
+    assert weights.sum() == pytest.approx(1.0)
+    assert np.allclose(column_targets(np.ones((2, 240), dtype=np.float32)), 1.0)
+    batches = group_epoch_batches(
+        groups,
+        np.random.default_rng(5),
+        lambda batch, weight: {"samples": batch, "weights": weight},
+    )
+    assert len(batches) == 2
+    assert [len(row["weights"]) for row in batches] == [256, 256]
+
+    labels = np.zeros(1_000, dtype=np.uint8)
+    labels[500:540] = 1
+    scores = np.linspace(0, 1, len(labels), dtype=np.float64)
+    starts = np.arange(0, 761, 60)
+    recall = nms_event_recall(scores, labels, starts)
+    assert recall["events"] == 1
+    assert recall["candidate_budget"] == max(1, int(np.ceil(0.01 * len(starts))))
+
+
+def test_data_feature_shapes_column_targets_stitching_and_seed_average():
+    rr = np.zeros((2, 15, 40), dtype=np.float32)
+    k3 = np.ones((2, 225), dtype=np.float32)
+    x30 = np.full((2, 225), 2.0, dtype=np.float32)
+    e = assemble_e_features(rr, k3, x30)
+    assert e.shape == (2, 15, 42)
+    assert np.all(e[..., -2] == 1) and np.all(e[..., -1] == 2)
+    assert reference_pool_indices(401).shape == (400,)
+    assert np.array_equal(
+        window_column_targets(np.ones(480, dtype=np.uint8), [0, 240]),
+        np.ones((2, 15), dtype=np.float32),
+    )
+    windows = np.stack(
+        (
+            np.full(240, 0.2, dtype=np.float32),
+            np.full(240, 0.8, dtype=np.float32),
+        )
+    )
+    stitched = stitch_window_probabilities(windows, [0, 120], 360)
+    assert stitched[0] == pytest.approx(0.2)
+    assert stitched[120] == pytest.approx(0.5)
+    assert stitched[359] == pytest.approx(0.8)
+    seed_scores = [
+        {"point_probabilities": np.full(5, value, dtype=np.float32)}
+        for value in (0.2, 0.4, 0.6)
+    ]
+    averaged = average_seed_probabilities(seed_scores)
+    assert averaged["point_probabilities"].mean() == pytest.approx(0.4)
+    assert averaged["average_before_metric"] is True
+
+
+def test_fold_batch_source_supports_correct_natural_and_cross_sequence_pairs():
+    starts = np.array([0, 60], dtype=np.int32)
+    ref_starts = np.array([240, 480, 720, 960], dtype=np.int32)
+    features = {}
+    for name in ("s1", "s2"):
+        query = np.zeros((2, 225, 896), dtype=np.float32)
+        reference = np.zeros((4, 225, 896), dtype=np.float32)
+        selection = select_reference_pairs(
+            query, reference, ref_starts, starts, device="cpu"
+        )
+        features[name] = W2RSequenceFeatures(
+            sequence=name,
+            starts=starts,
+            query_tokens=query,
+            reference_tokens=reference,
+            reference_starts=ref_starts,
+            selection=selection,
+            e_features=np.zeros((2, 15, 42), dtype=np.float32),
+            valid_windows=np.ones(2, dtype=bool),
+            pcw_state=(
+                np.zeros((1, 225, 896), dtype=np.float32),
+                np.zeros(896, dtype=np.float32),
+                np.eye(896, dtype=np.float32),
+            ),
+        )
+    donors = cyclic_sequence_donors(list(features))
+    assert donors == {"s1": "s2", "s2": "s1"}
+    with pytest.raises(ValueError):
+        build_selection_interventions(
+            features, "C-shuffle", donor_by_sequence=donors
+        )
+    natural, banks, receipts = build_selection_interventions(
+        features,
+        "C-shuffle",
+        sequence_indices={"s1": 0, "s2": 1},
+        donor_by_sequence=donors,
+    )
+    assert receipts["s1"]["status"] == "CROSS_SEQUENCE_FALLBACK"
+    assert receipts["s1"]["fallback_to"] == "C-xshuffle"
+    assert banks["s1"] is features["s2"].reference_tokens
+    assert natural["s1"].n_queries == 2
+
+    source_kwargs = {
+        "feature_by_sequence": features,
+        "labels_by_sequence": {
+            "s1": np.zeros(480, dtype=np.uint8),
+            "s2": np.zeros(480, dtype=np.uint8),
+        },
+        "group_by_sequence": {"s1": "g1", "s2": "g2"},
+        "arm": "C-xshuffle",
+        "donor_by_sequence": donors,
+    }
+    with pytest.raises(ValueError):
+        W2RBatchSource(**source_kwargs)
+    source_scaler = W2RFoldStandardizer().fit(
+        [features["s1"].e_features, features["s2"].e_features],
+        [features["s1"].valid_windows, features["s2"].valid_windows],
+        ["g1", "g2"],
+    )
+    source = W2RBatchSource(
+        **source_kwargs,
+        standardizer=source_scaler,
+    )
+    batch = source._build_batch(
+        [("s1", 0), ("s2", 1)], np.array([0.5, 0.5], dtype=np.float32)
+    )
+    assert batch["query_tokens"].shape == (2, 225, 896)
+    assert batch["reference_tokens"].shape == (2, 225, 8, 896)
+    assert batch["targets"].shape == (2, 15)
+    epoch_factory = source.batches_for_seed(20261208)
+    assert len(epoch_factory(0)) == 2
+
+    pos_weight = group_equal_positive_weight(
+        {"s1": [1, 0], "s2": [0, 0], "s3": [1, 1]},
+        {"s1": "g1", "s2": "g1", "s3": "g2"},
+    )
+    # Mean sequence prevalence is .25 for g1 and 1 for g2.
+    assert pos_weight == pytest.approx(0.6)
+
