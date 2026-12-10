@@ -275,12 +275,19 @@ def score_w1a_group(
     device: str,
     query_override: Mapping[tuple[str, int], np.ndarray] | None = None,
     with_identity: bool = False,
+    pretransformed: bool = False,
+    arm_hook: Callable | None = None,
 ) -> tuple[list[dict], dict]:
     """Score every W1a arm for both targets (S6_W0 ``_score_method_group`` semantics).
 
     ``query_override[(target, q_level)]`` replaces the PCW-untransformed query tokens
     of all arms with that Q level (key-block diagnostic; references and the PCW
     state stay the unblocked standard ones).  DELETE uses x30, every other arm k3.
+
+    S6-A12 additions (defaults leave every earlier number unchanged): ``pretransformed`` means
+    ``token_map`` / ``query_override`` already hold the cell's transformed tokens (``state`` is
+    then only recorded); ``arm_hook(target, arm, q_pcw, refs_pcw, result)`` is called for every
+    non-DELETE arm with the transformed inputs and the ``score_probe`` result.
     """
     state_hash = state_sha256(state)
     anchor = calibration["groups"][str(group_id)]
@@ -291,6 +298,8 @@ def score_w1a_group(
         """PCW transform of one [225,D] token map, memoized by memory identity (arms
         share the same reference images; each array is transformed alone)."""
         array = np.asarray(array)
+        if pretransformed:
+            return np.asarray(array, dtype=np.float32)
         key = (array.__array_interface__["data"][0], array.shape, array.strides)
         if key not in cache:
             cache[key] = (array, apply_pcw_state(array[None, ...], state)[0])
@@ -313,6 +322,8 @@ def score_w1a_group(
             )
             arm_scores[arm_name] = scored_value(result, f"{group_id}/{target}/{arm_name}")
             arm_states[arm_name] = state
+            if arm_hook is not None and arm_name != "DELETE":
+                arm_hook(target, arm_name, q_pcw, refs_pcw, result)
             if with_identity and arm_name != "DELETE":
                 profiles[arm_name] = reference_profile(q_pcw, refs_pcw, device=device)
         anchor_keys = arm_keys[target]["A"]
@@ -382,19 +393,28 @@ def score_w1bp_group(
     readout: Callable,
     device: str,
     with_identity: bool = False,
+    pretransformed: bool = False,
 ) -> dict:
     """W1b' record (S6_W0 W1b record schema; zone [104,136); same z baseline/scale)."""
     anchor = calibration["groups"][str(group_id)]
     baseline = float(np.mean(anchor["anchor_scores"]))
     iqr_scale = max(float(anchor["iqr"]), float(calibration["epsilon_m"]))
     mad_scale = max(float(anchor["mad_scaled"]), float(calibration["epsilon_m"]))
-    refs = apply_pcw_state(clean_tokens, state)
+    refs = (
+        np.asarray(clean_tokens, dtype=np.float32)
+        if pretransformed
+        else apply_pcw_state(clean_tokens, state)
+    )
     cells = {"z": {}, "mad": {}, "raw": {}}
     masked = {"z": {}, "mad": {}, "raw": {}}
     profiles = {}
     for store, keys in ((cells, cell_keys), (masked, masked_keys)):
         for cell, key in keys.items():
-            query = apply_pcw_state(np.asarray(token_map[key])[None, ...], state)[0]
+            query = (
+                np.asarray(token_map[key], dtype=np.float32)
+                if pretransformed
+                else apply_pcw_state(np.asarray(token_map[key])[None, ...], state)[0]
+            )
             result = score_probe(query, refs, readout, zone=W1BP_ZONE, device=device)
             value = scored_value(result, f"{group_id}/w1bp/{cell}")
             store["raw"][cell] = value

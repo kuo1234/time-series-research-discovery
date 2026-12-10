@@ -477,7 +477,7 @@ def _main() -> None:  # pragma: no cover - requires kuo, GPU slot, frozen materi
 
     from prepare_materials import sha256_file
     from run_s6_w1 import _load_clean
-    from s6_runtime import kuo_gpu_slot_guard
+    from e1_slots import slot_guard as kuo_gpu_slot_guard
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--materials", type=Path, required=True)

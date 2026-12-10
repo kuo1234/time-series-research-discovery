@@ -50,7 +50,7 @@ LOG: dict = {}
 
 def setUpModule():
     if os.environ.get("E1_TEST_KUO_GUARD") == "1":
-        from s6_runtime import kuo_gpu_slot_guard
+        from e1_slots import slot_guard as kuo_gpu_slot_guard
 
         _STACK.enter_context(kuo_gpu_slot_guard(agent="S6_E1", purpose="E1 backbone key-block tests"))
 

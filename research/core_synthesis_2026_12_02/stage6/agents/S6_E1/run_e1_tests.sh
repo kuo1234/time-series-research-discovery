@@ -17,7 +17,7 @@ case "$host" in
     CACHE="$ROOT/S4_MAIN/lab_remote/cache"
     export E1_TEST_KUO_GUARD=1
     avail="$(free -g | awk '/^Mem:/ {print $7}')"
-    if [[ "${avail:-0}" -lt 20 ]]; then echo "available RAM ${avail} GiB < 20" >&2; exit 3; fi
+    if [[ "${avail:-0}" -lt 6 ]]; then echo "available RAM ${avail} GiB < 6 (OOM floor, Owner rule 2026-12-10)" >&2; exit 3; fi
     ;;
   lab)
     BASE="$HOME/HDD/s6_e1_test"
@@ -36,11 +36,12 @@ export S4LAB_SP="$SP" S4LAB_DEVICE=cuda S4LAB_WEIGHTS="$WEIGHTS" S4LAB_CACHE="$C
 export PYTHONPATH="$AGENTS/S6_W0:$AGENTS/S6_E1:$CODE${PYTHONPATH:+:$PYTHONPATH}"
 export E1_TEST_LOG="$AGENTS/S6_E1/logs/e1_test_log_${host}.json"
 export E1_TEST_LOG_BACKBONES="$AGENTS/S6_E1/logs/e1_test_log_backbones_${host}.json"
+export E1_TEST_LOG_A12="$AGENTS/S6_E1/logs/e1_test_log_a12_${host}.json"
 cd "$AGENTS/S6_E1"
 echo "host=$host python=$("$PY" -c 'import sys,torch,numpy,open_clip;print(sys.version.split()[0],torch.__version__,numpy.__version__,open_clip.__version__)')"
 if [[ "${1:-}" == "--py" ]]; then  # run an arbitrary diagnostic script in the same environment
   shift
   exec "$PY" "$@"
 fi
-if [[ $# -eq 0 ]]; then set -- test_e1_numpy test_e1_torch test_e1_backbones; fi
+if [[ $# -eq 0 ]]; then set -- test_e1_numpy test_e1_torch test_e1_backbones test_e1_a12_numpy test_e1_a12_torch; fi
 "$PY" -m unittest "$@" -v
