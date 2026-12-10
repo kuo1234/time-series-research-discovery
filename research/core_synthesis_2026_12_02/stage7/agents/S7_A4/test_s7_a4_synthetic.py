@@ -1,0 +1,1512 @@
+#!/usr/bin/env python3
+"""CPU-only synthetic tests for the S7-A4 evaluation entry.
+
+Run:  PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_s7_a4_synthetic
+(from this directory).  Every score/label is random synthetic data written in
+the real point-score store layout; no real candidate metric is read.
+"""
+from __future__ import annotations
+
+import copy
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import numpy as np
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import s7_a4_eval as ev  # noqa: E402
+import s7_a4_lock as lk  # noqa: E402
+import run_s7_a4_eval as runner  # noqa: E402
+import synth_store as ss  # noqa: E402
+from s7_a4_eval import s7, stream  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+P1_DIR = HERE.parent / "S7_P1"
+
+
+# --------------------------------------------------------------------------
+# Shared worlds (built once; stores are read-only except in copies)
+# --------------------------------------------------------------------------
+class World:
+    _instance = None
+
+    def __init__(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="s7a4-test-")
+        root = Path(self.tmp.name)
+        self.records = ss.make_records()
+        self.labels = ss.make_labels(self.records)
+        # groups whose index % 4 == 0 have a closed H1 gate
+        self.open_groups = {
+            r["group_id"] for r in self.records if int(r["group_id"][3:]) % 4 != 0
+        }
+        self.closed_ids = [
+            r["id"] for r in self.records if r["group_id"] not in self.open_groups
+        ]
+        self.dir_h2 = root / "store_h2"
+        ss.build_store(
+            self.dir_h2, self.records, self.labels, with_h2=True,
+            h1_open_groups=self.open_groups,
+        )
+        self.dir_noh2 = root / "store_noh2"
+        ss.build_store(
+            self.dir_noh2, self.records, self.labels, with_h2=False,
+            h1_open_groups=self.open_groups,
+        )
+        self.root = root
+        self.store = ev.PointScoreStore(self.dir_h2, self.records, verify_all_scores=False)
+        self.store_noh2 = ev.PointScoreStore(
+            self.dir_noh2, self.records, verify_all_scores=False
+        )
+
+    @classmethod
+    def get(cls) -> "World":
+        if cls._instance is None:
+            cls._instance = World()
+        return cls._instance
+
+
+def tearDownModule():
+    if World._instance is not None:
+        World._instance.tmp.cleanup()
+        World._instance = None
+
+
+def write_unlock(tmp: Path, bindings: dict, **overrides) -> Path:
+    payload = {
+        "schema": lk.UNLOCK_SCHEMA, "scope": lk.UNLOCK_SCOPE,
+        "authorized_by": "main_model", "authorization_note": "unit-test unlock",
+        "issued_at": "2026-12-10T00:00:00Z", "bound": dict(bindings),
+    }
+    payload.update(overrides)
+    path = Path(tmp) / "unlock.json"
+    path.write_text(json.dumps(payload))
+    return path
+
+
+def bindings_for(store, records, tmp: Path) -> dict:
+    parity = Path(tmp) / "parity.json"
+    parity.write_text("{}")
+    return {
+        "s7_p1_tree_sha256": lk.tree_sha256(P1_DIR),
+        "s7_a4_tree_sha256": lk.tree_sha256(HERE),
+        "store_fingerprint_sha256": store.fingerprint(),
+        "parity_json_sha256": lk.file_sha256(parity),
+        "cohort_ids_sha256": ev.cohort_ids_sha256(records),
+    }
+
+
+class Harness:
+    """Lock + gate + synthetic metric, optionally unlocked through the real file path."""
+
+    def __init__(self, store, labels, records, tmp, *, unlocked=True, override=None):
+        self.ledger = lk.Ledger(None)
+        self.lock = lk.EvaluationLock(self.ledger)
+        self.metric = ss.SyntheticMetric(labels, override=override)
+        self.gate = lk.GatedMetric(
+            self.metric, self.lock, expected_b0_sha256=store.expected_b0_sha256
+        )
+        self.labels = labels
+        if unlocked:
+            bindings = bindings_for(store, records, tmp)
+            self.lock.unlock_from_file(
+                write_unlock(tmp, bindings), required_bindings=bindings,
+                forbidden_roots=(P1_DIR, HERE),
+            )
+
+    def run(self, store, records, **kwargs):
+        kwargs.setdefault("expected_eva_population", None)
+        kwargs.setdefault("label_fn", lambda sid: self.labels[sid])
+        return ev.run_phase1(records, store, self.gate, self.lock, **kwargs)
+
+
+class WorldTestCase(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.w = World.get()
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory(prefix="s7a4-case-")
+        self.tmp = Path(self._tmp.name)
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def harness(self, **kwargs) -> Harness:
+        store = kwargs.pop("store", self.w.store)
+        return Harness(
+            store, kwargs.pop("labels", self.w.labels), self.w.records, self.tmp,
+            **kwargs,
+        )
+
+
+# --------------------------------------------------------------------------
+# (c) whitelist vs sensitivity; 338 stored arms are not a search space
+# --------------------------------------------------------------------------
+class PrimaryWhitelistTests(WorldTestCase):
+    def test_catalog_338_arms_split_into_32_primary_and_306_sensitivity(self):
+        catalog = self.w.store.catalog
+        self.assertEqual(catalog.n_total, 338)
+        self.assertEqual(len(catalog.primary), 32)
+        self.assertEqual(len(catalog.primary_visual), 10)
+        self.assertEqual(len(catalog.primary_expert), 2)
+        self.assertEqual(len(catalog.primary_fusion), 20)
+        self.assertEqual(len(catalog.sensitivity), 306)
+        self.assertFalse(set(catalog.primary) & set(catalog.sensitivity))
+        self.assertTrue(self.w.store.hydra_available)
+
+    def test_whitelist_is_exactly_the_seven_preregistered_components(self):
+        self.assertEqual(
+            set(ev.PRIMARY_COMPONENTS),
+            {"R1a", "R1b-x30", "R1b-k3", "R2", "T7", "H1", "H2"},
+        )
+        space = set()
+        for slot in ("R", "T", "H"):
+            space |= set(ev.ordered_candidates(slot, True))
+        self.assertEqual(space, set(ev.PRIMARY_COMPONENTS))
+        self.assertNotIn("H2", ev.ordered_candidates("H", False))
+        with self.assertRaises(ev.SelectionSpaceError):
+            ev.ordered_candidates("X", True)
+
+    def test_sensitivity_and_unknown_arms_cannot_be_requested_for_selection(self):
+        sid = self.w.records[0]["id"]
+        for name in ("sens_R2_q05", "sens_R1a_gap960", "R1a__T7_k5", "B0__T7_k1"):
+            with self.assertRaises(ev.SelectionSpaceError):
+                ev.visual_arm_key(name, False)
+            with self.assertRaises(ev.SelectionSpaceError):
+                self.w.store.visual(sid, name, False)
+        with self.assertRaises(ev.SelectionSpaceError):
+            self.w.store.sensitivity_score(sid, "R1a")  # a primary arm
+        with self.assertRaises(ev.SelectionSpaceError):
+            self.w.store.expert(sid, "H3")
+        for arm in (
+            "R1a__T7_k3__H1_fusion_w30", "R1a__H1_fusion_w70", "B0__T7_k1",
+            "sens_R2_q20__T7_k3", "sens_R2_q20__H1_fusion_w50",
+        ):
+            self.assertEqual(ev.classify_stored_arm(arm), "sensitivity", arm)
+        for arm in ("B0", "R1b-k3__T7_k3", "H1", "R2__T7_k3__H2_fusion_w50"):
+            self.assertNotEqual(ev.classify_stored_arm(arm), "sensitivity", arm)
+
+    def test_selection_reads_only_primary_arms_and_ignores_dominant_sensitivity_traps(self):
+        store = self.w.store
+        read: list[str] = []
+        original = store._read_arm
+
+        def spy(sid, arm):
+            read.append(arm)
+            return original(sid, arm)
+
+        h = self.harness()
+        with mock.patch.object(store, "_read_arm", side_effect=spy), mock.patch.object(
+            store, "sensitivity_score",
+            side_effect=AssertionError("selection touched a sensitivity arm"),
+        ):
+            result = h.run(
+                store, self.w.records, include_sensitivity=False,
+                include_mechanism=False,
+            )
+        self.assertTrue(read)
+        self.assertLessEqual(set(read), set(store.catalog.primary))
+        # The trap arms (strength 12) would win every slot if they were selectable.
+        self.assertEqual(result["final"]["combination"], "R1a+T7+H1")
+        for fold in result["outer"]["fold_audit"] + [result["final"]]:
+            audits = fold["selection_audit"]
+            for decision in audits:
+                names = {row["candidate"] for row in decision["evaluated"]}
+                self.assertLessEqual(names, set(ev.PRIMARY_COMPONENTS))
+                self.assertFalse(any("sens" in n or "k5" in n for n in names))
+        self.assertEqual(
+            result["arm_catalog"]["selection_space"], list(ev.PRIMARY_COMPONENTS)
+        )
+        self.assertEqual(result["arm_catalog"]["n_sensitivity_arms"], 306)
+
+    def test_primary_metric_preflight_scores_only_primary_arms(self):
+        h = self.harness()
+        sid = self.w.records[1]["id"]
+        ev.compute_primary_metrics(self.w.store, [sid], h.gate)
+        arms = {
+            e["arm"] for e in h.ledger.events if e["event"] == "official_metric"
+        }
+        self.assertLessEqual(arms, set(ev.primary_metric_arms(True)))
+        self.assertFalse(any("sens" in a for a in arms))
+
+    def test_store_without_h2_has_193_arms_and_no_h2_candidate(self):
+        store = self.w.store_noh2
+        self.assertFalse(store.hydra_available)
+        self.assertEqual(store.catalog.n_total, 193)
+        self.assertEqual(len(store.catalog.primary), 21)
+        self.assertEqual(len(store.catalog.sensitivity), 172)
+        with self.assertRaises(ev.SelectionSpaceError):
+            store.fused(self.w.records[0]["id"], None, False, "H2")
+        h = self.harness(store=store)
+        result = h.run(store, self.w.records, include_sensitivity=False,
+                       include_mechanism=False)
+        self.assertNotIn("H2", result["arm_catalog"]["selection_space"])
+        methods = {r["method"] for r in result["eva343_table"]["rows"]}
+        self.assertNotIn("HYDRA", methods)
+
+    def test_h2_availability_must_be_global(self):
+        target = self.w.records[0]["id"]
+        mixed = self.tmp / "mixed"
+        shutil.copytree(self.w.dir_h2, mixed)
+        directory = stream.score_store_dir(mixed, target)
+        shutil.rmtree(directory)
+        shutil.copytree(stream.score_store_dir(self.w.dir_noh2, target), directory)
+        with self.assertRaises(ev.StoreIntegrityError):
+            ev.PointScoreStore(mixed, self.w.records, verify_all_scores=False)
+
+
+# --------------------------------------------------------------------------
+# (b) H1 gate-off no-op
+# --------------------------------------------------------------------------
+class H1GateOffTests(WorldTestCase):
+    def test_closed_gate_is_a_noop_and_stored_b0_copy_is_not_refused(self):
+        store = self.w.store
+        sid = self.w.closed_ids[0]
+        self.assertFalse(store.h1_gate_open[sid])
+        self.assertIsNone(store.expert(sid, "H1"))
+        directory = stream.score_store_dir(self.w.dir_h2, sid)
+        stored_h1 = np.load(directory / "H1.npy")
+        # What a naive loader would read back as the "expert" is exactly B0 ...
+        self.assertTrue(np.array_equal(stored_h1, store.b0(sid)))
+        current = store.visual(sid, "R1a", True)
+        naive = np.asarray(
+            s7.fuse_rank_scores(current, stored_h1, 0.5), dtype=np.float32
+        )
+        self.assertFalse(np.array_equal(naive, current))  # negative control
+        # ... but the S7-A4 path leaves the current combination untouched.
+        fused = store.fused(sid, "R1a", True, "H1")
+        self.assertTrue(np.array_equal(fused, current))
+        self.assertTrue(np.array_equal(
+            fused,
+            np.load(directory / f"{ev.fused_arm_key('R1a__T7_k3', 'H1')}.npy"),
+        ))
+        combination = store.combination_score(
+            sid, {"R": "R1a", "T": "T7", "H": "H1"}
+        )
+        self.assertTrue(np.array_equal(combination, current))
+
+    def test_open_gate_matches_recomputed_rank_fusion(self):
+        store = self.w.store
+        sid = next(r["id"] for r in self.w.records if store.h1_gate_open[r["id"]])
+        expert = store.expert(sid, "H1")
+        self.assertIsNotNone(expert)
+        expected = np.asarray(
+            s7.fuse_rank_scores(store.visual(sid, "R2", False), expert, 0.5),
+            dtype=np.float32,
+        )
+        self.assertTrue(np.array_equal(store.fused(sid, "R2", False, "H1"), expected))
+
+    def test_preflight_aliases_closed_gate_and_never_scores_expert_h1(self):
+        h = self.harness()
+        sid = self.w.closed_ids[0]
+        table = ev.compute_primary_metrics(self.w.store, [sid], h.gate)
+        arms = [e["arm"] for e in h.ledger.events if e["event"] == "official_metric"]
+        self.assertNotIn("expert:H1", arms)
+        self.assertFalse([a for a in arms if "H1_fusion" in a])
+        for key in ev.PRIMARY_VISUAL_ARMS:
+            self.assertIs(table.row(sid, ev.fused_arm_key(key, "H1")), table.row(sid, key))
+        self.assertIn("expert:H2", arms)  # H2 has no gate
+
+    def test_closed_gate_series_are_excluded_from_correlation_but_not_from_gap(self):
+        h = self.harness()
+        retained = self.w.records
+        table = ev.compute_primary_metrics(self.w.store, [r["id"] for r in retained], h.gate)
+        ctx = ev.EvalContext(self.w.store, table, True)
+        choice = ev.nested_select_a4(retained, ctx, fold=0)
+        h_decision = choice["selection_audit"][2]
+        diag = h_decision["admission"]["H1"]
+        n_open = sum(self.w.store.h1_gate_open[r["id"]] for r in retained)
+        self.assertEqual(diag["n_series"], len(retained))
+        self.assertEqual(diag["n_active_series"], n_open)
+        self.assertLess(diag["n_active_series"], diag["n_series"])
+        self.assertEqual(diag["reason"], "admitted")
+        self.assertLess(diag["median_active_pearson"], 0.5)
+        # gap is diluted by the zero-gap closed-gate series (macro over all groups)
+        self.assertGreaterEqual(diag["group_macro_oracle_gap"], 0.03)
+
+    def test_oof_rows_for_closed_gate_series_equal_the_current_combination(self):
+        h = self.harness()
+        result = h.run(self.w.store, self.w.records, include_sensitivity=False,
+                       include_mechanism=False)
+        closed = set(self.w.closed_ids)
+        rows = [r for r in result["outer"]["oof"] if r["id"] in closed]
+        self.assertTrue(rows)
+        table = ev.compute_primary_metrics(
+            self.w.store, [rows[0]["id"]], h.gate
+        )
+        for row in rows:
+            self.assertEqual(row["selected_H"], "H1")
+            self.assertFalse(row["h_active"])
+        sid = rows[0]["id"]
+        self.assertAlmostEqual(
+            rows[0]["combo_VUS-PR"], table.vus(sid, "R1a__T7_k3"), places=12
+        )
+
+    def test_loader_rejects_a_store_that_refused_b0_as_an_expert(self):
+        copy_dir = self.tmp / "naive"
+        shutil.copytree(self.w.dir_h2, copy_dir)
+        sid = self.w.closed_ids[0]
+        subset = [r for r in self.w.records if r["id"] == sid]
+        directory = stream.score_store_dir(copy_dir, sid)
+        meta = json.loads((directory / "meta.json").read_text())
+        arm = ev.fused_arm_key("R1a__T7_k3", "H1")
+        naive = np.asarray(
+            s7.fuse_rank_scores(
+                np.load(directory / "R1a__T7_k3.npy"),
+                np.load(directory / "B0.npy"), 0.5,
+            ), dtype=np.float32,
+        )
+        meta["point_scores"][arm] = stream._write_point_score(
+            directory / f"{arm}.npy", naive, n_points=ss.LENGTH
+        )
+        (directory / "meta.json").write_text(json.dumps(meta, sort_keys=True))
+        with self.assertRaisesRegex(ev.StoreIntegrityError, "no-op"):
+            ev.PointScoreStore(copy_dir, subset, verify_all_scores=True)
+
+
+# --------------------------------------------------------------------------
+# H1 admission policy (S7-A4 section 3)
+# --------------------------------------------------------------------------
+class AdmissionPolicyTests(unittest.TestCase):
+    @staticmethod
+    def _case(n_groups=20, n_active=8, active_gap=0.10, active_corr=-0.2,
+              per_group=1, extra_closed=0):
+        groups, gap, corr = {}, {}, {}
+        for g in range(n_groups):
+            for k in range(per_group):
+                sid = f"g{g}-{k}"
+                groups[sid] = f"g{g}"
+                if g < n_active:
+                    gap[sid] = active_gap
+                    corr[sid] = active_corr
+                else:
+                    gap[sid] = 0.0
+        return gap, corr, groups
+
+    def test_review_counterexample_is_admitted_with_enough_active_groups(self):
+        gap, corr, groups = self._case(n_groups=20, n_active=8)
+        diag = ev.admission_diagnostics_a4(gap, corr, groups)
+        self.assertTrue(diag["admitted"], diag)
+        self.assertEqual(diag["reason"], "admitted")
+        self.assertEqual(diag["n_active_groups"], 8)
+        self.assertAlmostEqual(diag["group_macro_oracle_gap"], 0.04)
+        # The original S7_P1 rule rejects exactly this configuration: gate-off series
+        # carry correlation 1.0 and dominate the median.
+        visual = {s: np.arange(10.0) for s in gap}
+        expert = {
+            s: (-np.arange(10.0) if s in corr else visual[s]) for s in gap
+        }
+        old = s7.admission_diagnostics(
+            {s: 0.5 for s in gap},
+            {s: 0.5 + gap[s] for s in gap}, visual, expert, groups,
+        )
+        self.assertFalse(old["admitted"])
+        self.assertAlmostEqual(old["median_series_pearson"], 1.0)
+
+    def test_active_group_count_boundary_seven_vs_eight(self):
+        gap7, corr7, groups7 = self._case(n_groups=20, n_active=7, active_gap=0.12)
+        seven = ev.admission_diagnostics_a4(gap7, corr7, groups7)
+        self.assertEqual(seven["reason"], "active_insufficient")
+        self.assertFalse(seven["admitted"])
+        self.assertGreaterEqual(seven["group_macro_oracle_gap"], 0.03)
+        self.assertLess(seven["median_active_pearson"], 0.5)
+        gap8, corr8, groups8 = self._case(n_groups=20, n_active=8, active_gap=0.12)
+        self.assertTrue(ev.admission_diagnostics_a4(gap8, corr8, groups8)["admitted"])
+
+    def test_active_threshold_counts_source_groups_not_series(self):
+        gap, corr, groups = self._case(
+            n_groups=20, n_active=7, active_gap=0.12, per_group=6
+        )
+        diag = ev.admission_diagnostics_a4(gap, corr, groups)
+        self.assertEqual(diag["n_active_series"], 42)
+        self.assertEqual(diag["n_active_groups"], 7)
+        self.assertEqual(diag["reason"], "active_insufficient")
+
+    def test_gap_and_delta_stay_on_all_training_series(self):
+        gap, corr, groups = self._case(n_groups=40, n_active=8, active_gap=0.05)
+        diag = ev.admission_diagnostics_a4(gap, corr, groups)
+        self.assertAlmostEqual(diag["group_macro_oracle_gap"], 0.01)
+        self.assertEqual(diag["reason"], "gap_below_threshold")
+
+    def test_correlation_median_must_be_strictly_below_threshold(self):
+        gap, corr, groups = self._case(n_groups=20, n_active=8, active_corr=0.5)
+        self.assertEqual(
+            ev.admission_diagnostics_a4(gap, corr, groups)["reason"],
+            "correlation_not_below_threshold",
+        )
+        gap, corr, groups = self._case(n_groups=20, n_active=8, active_corr=0.49)
+        self.assertTrue(ev.admission_diagnostics_a4(gap, corr, groups)["admitted"])
+
+    def test_fail_closed_inputs(self):
+        gap, corr, groups = self._case()
+        with self.assertRaises(ev.FailClosedError):
+            ev.admission_diagnostics_a4({}, {}, {})
+        bad = dict(gap)
+        bad["g0-0"] = float("nan")
+        with self.assertRaises(ev.FailClosedError):
+            ev.admission_diagnostics_a4(bad, corr, groups)
+        with self.assertRaises(ev.FailClosedError):
+            ev.admission_diagnostics_a4(gap, {"ghost": 0.0}, groups)
+        none_active = ev.admission_diagnostics_a4(gap, {}, groups)
+        self.assertEqual(none_active["reason"], "active_insufficient")
+        self.assertTrue(np.isnan(none_active["median_active_pearson"]))
+
+    def test_degenerate_active_series_counts_as_correlation_one(self):
+        self.assertEqual(ev.pearson_or_one(np.zeros(10), np.arange(10.0)), 1.0)
+        self.assertAlmostEqual(ev.pearson_or_one(np.arange(10.0), np.arange(10.0)), 1.0)
+        self.assertAlmostEqual(ev.pearson_or_one(np.arange(10.0), -np.arange(10.0)), -1.0)
+        with self.assertRaises(ValueError):
+            ev.pearson_or_one(np.zeros(3), np.zeros(4))
+
+
+# --------------------------------------------------------------------------
+# (a) outer-fold label isolation; end-to-end wiring
+# --------------------------------------------------------------------------
+class OuterFoldIsolationTests(WorldTestCase):
+    def _run(self, labels):
+        h = self.harness(labels=labels)
+        return h.run(self.w.store, self.w.records, include_sensitivity=False,
+                     include_mechanism=False)
+
+    @staticmethod
+    def _audit_json(fold_entry) -> str:
+        return json.dumps(ev.json_safe(fold_entry["selection_audit"]), sort_keys=True)
+
+    def test_changing_a_test_folds_labels_changes_scores_not_that_folds_selection(self):
+        base = self._run(self.w.labels)
+        fold = 4
+        fold_ids = [r["id"] for r in base["outer"]["oof"] if r["fold"] == fold]
+        self.assertGreaterEqual(len(fold_ids), 6)
+        changed = {k: v.copy() for k, v in self.w.labels.items()}
+        for sid in fold_ids:
+            changed[sid] = np.roll(self.w.labels[sid], 113)
+        other = self._run(changed)
+        a, b = base["outer"]["fold_audit"][fold - 1], other["outer"]["fold_audit"][fold - 1]
+        self.assertEqual(a["selected"], b["selected"])
+        self.assertEqual(a["combination"], b["combination"])
+        self.assertEqual(self._audit_json(a), self._audit_json(b))  # bitwise-identical audit
+        rows_a = {r["id"]: r for r in base["outer"]["oof"]}
+        rows_b = {r["id"]: r for r in other["outer"]["oof"]}
+        for sid in fold_ids:
+            self.assertEqual(rows_a[sid]["selected_R"], rows_b[sid]["selected_R"])
+            self.assertEqual(rows_a[sid]["selected_H"], rows_b[sid]["selected_H"])
+            self.assertNotEqual(rows_a[sid]["combo_VUS-PR"], rows_b[sid]["combo_VUS-PR"])
+            self.assertNotEqual(rows_a[sid]["B0_VUS-PR"], rows_b[sid]["B0_VUS-PR"])
+        for sid, row in rows_a.items():
+            if sid not in fold_ids:
+                self.assertEqual(row["B0_VUS-PR"], rows_b[sid]["B0_VUS-PR"])
+        # Positive control: other folds *do* train on the changed series.
+        differs = [
+            f for f in range(1, 6) if f != fold and self._audit_json(
+                base["outer"]["fold_audit"][f - 1]
+            ) != self._audit_json(other["outer"]["fold_audit"][f - 1])
+        ]
+        self.assertTrue(differs, "control: other folds should react to the changed labels")
+
+    def test_each_series_is_evaluated_once_by_a_model_that_did_not_train_on_it(self):
+        result = self._run(self.w.labels)
+        oof = result["outer"]["oof"]
+        self.assertEqual(len(oof), len(self.w.records))
+        self.assertEqual(len({r["id"] for r in oof}), len(self.w.records))
+        for fold_entry in result["outer"]["fold_audit"]:
+            test = {r["id"] for r in oof if r["fold"] == fold_entry["fold"]}
+            self.assertEqual(len(test), fold_entry["n_test_ids"])
+            self.assertEqual(
+                fold_entry["n_train_ids"] + fold_entry["n_test_ids"], len(self.w.records)
+            )
+            # inner bootstrap seed = 202712100702 + fold
+            for decision in fold_entry["selection_audit"]:
+                self.assertEqual(decision["bootstrap_seed"], 202712100702 + fold_entry["fold"])
+        groups_by_fold = {}
+        for r in oof:
+            groups_by_fold.setdefault(r["group_id"], set()).add(r["fold"])
+        self.assertTrue(all(len(v) == 1 for v in groups_by_fold.values()))
+
+    def test_final_selection_uses_fold_zero_seed_and_full_pool(self):
+        result = self._run(self.w.labels)
+        final = result["final"]
+        self.assertEqual(final["bootstrap_seed"], 202712100702)
+        for decision in final["selection_audit"]:
+            self.assertEqual(decision["fold"], 0)
+            self.assertEqual(decision["bootstrap_seed"], 202712100702)
+        self.assertEqual(final["combination"], "R1a+T7+H1")
+
+    def test_end_to_end_flow_outputs_summary_frequencies_and_eva_table(self):
+        h = self.harness()
+        result = h.run(self.w.store, self.w.records)
+        outer = result["outer"]
+        self.assertEqual(outer["summary"]["decision"], "COMBINATION_EFFECTIVE")
+        self.assertEqual(outer["summary"]["ci_label"], "conditional_exploratory_interval")
+        self.assertEqual(outer["component_selection_counts"]["R1a"], 5)
+        self.assertEqual(outer["component_selection_counts"]["T7"], 5)
+        self.assertEqual(outer["component_selection_counts"]["H1"], 5)
+        self.assertEqual(outer["component_selection_counts"]["H2"], 0)
+        self.assertEqual(outer["combination_selection_counts"], {"R1a+T7+H1": 5})
+        self.assertEqual(outer["n_folds"], 5)
+        self.assertEqual(set(outer["summary"]["strata_delta_VUS-PR"]), set(ev.STRATA))
+        eva = result["eva343_table"]
+        n_eva = len([r for r in self.w.records if r["dataset"] == "TSB-AD-U"])
+        self.assertEqual(eva["n_population"], n_eva)
+        self.assertEqual(eva["n_common_valid"], n_eva)
+        methods = {r["method"] for r in eva["rows"]}
+        self.assertEqual(methods, {"B0_PCW_x30", "HYDRA", "Final_R1a+T7+H1"})
+        self.assertTrue({row["n_common_valid"] for row in eva["rows"]} == {n_eva})
+        self.assertIn("single_components", result)
+        self.assertEqual(
+            set(result["single_components"]),
+            {"R1a", "R1b-x30", "R1b-k3", "R2", "T7", "H1", "H2"},
+        )
+        self.assertEqual(len(result["interaction_R_x_T7"]), 4 * 5)
+        self.assertTrue(result["sensitivity"])
+        self.assertIn("halo_primary", result["mechanism"])
+        # official-metric calls are all ledgered
+        metric_events = [e for e in h.ledger.events if e["event"] == "official_metric"]
+        self.assertEqual(len(metric_events), h.gate.calls)
+        self.assertEqual(
+            sum(1 for e in h.ledger.events if e["event"] == "evaluation_unlock_verified"), 1
+        )
+
+    def test_eva_table_matches_independent_group_macro_of_pipeline_metrics(self):
+        h = self.harness()
+        result = h.run(self.w.store, self.w.records, include_sensitivity=False,
+                       include_mechanism=False)
+        eva_ids = [r["id"] for r in self.w.records if r["dataset"] == "TSB-AD-U"]
+        groups = {r["id"]: r["group_id"] for r in self.w.records}
+        score = {
+            sid: ss.average_precision(
+                self.w.store.combination_score(
+                    sid, {"R": "R1a", "T": "T7", "H": "H1"}
+                ), self.w.labels[sid],
+            ) for sid in eva_ids
+        }
+        row = next(r for r in result["eva343_table"]["rows"]
+                   if r["method"] == "Final_R1a+T7+H1")
+        self.assertAlmostEqual(
+            row["source_group_macro_VUS-PR"], s7.group_macro_mean(score, groups), places=10
+        )
+        self.assertAlmostEqual(
+            row["series_mean_VUS-PR"], float(np.mean(list(score.values()))), places=10
+        )
+
+    def test_wording_and_serialized_outputs(self):
+        h = self.harness()
+        result = h.run(self.w.store, self.w.records)
+        paths = ev.write_result(result, self.tmp / "out")
+        text = "".join(Path(p).read_text() for p in paths.values())
+        self.assertIn("conditional_exploratory_interval", text)
+        self.assertIn("固定的不同時間區塊", text)
+        self.assertIn("條件性探索區間", text)
+        for forbidden in ("獨立", "independent", "只算一次", "only once"):
+            self.assertNotIn(forbidden, text)
+        data = json.loads(paths["json"].read_text())
+        self.assertEqual(data["outer"]["n_folds"], 5)
+        self.assertIn("component_selection_counts", data["outer"])
+        self.assertTrue(all(row["descriptive_only"] for row in data["interaction_R_x_T7"]))
+        self.assertIn("Eva 350", data["eva343_table"]["disclosure"])
+
+
+# --------------------------------------------------------------------------
+# (d) fail-closed: NaN / empty before any decision; common mask
+# --------------------------------------------------------------------------
+class FailClosedTests(WorldTestCase):
+    def test_classify_primary_result_strict_raises_on_nan_and_empty_input(self):
+        ok = {"UCR": 0.0, "TSB-MULTI": 0.0, "TSB-SINGLE": 0.0}
+        nan = float("nan")
+        for args in (
+            (nan, nan, nan, {}),
+            (nan, 0.01, 0.05, ok),
+            (0.03, nan, 0.05, ok),
+            (0.03, 0.01, nan, ok),
+            (0.03, 0.01, 0.05, {}),
+            (0.03, 0.01, 0.05, {"UCR": 0.0, "TSB-MULTI": 0.0}),
+            (0.03, 0.01, 0.05, {**ok, "UCR": nan}),
+            (0.03, 0.01, 0.05, None),
+            (0.03, 0.05, 0.01, ok),  # inverted CI
+            (None, 0.01, 0.05, ok),
+        ):
+            with self.assertRaises(ev.FailClosedError, msg=str(args)):
+                ev.classify_primary_result_strict(*args)
+
+    def test_strict_classification_agrees_with_the_preregistered_rule(self):
+        cases = [
+            ((0.025, 0.001, 0.05, {"UCR": -0.01, "TSB-MULTI": 0.0, "TSB-SINGLE": 0.01}),
+             "COMBINATION_EFFECTIVE"),
+            ((0.015, 0.001, 0.03, {"UCR": 0.0, "TSB-MULTI": 0.0, "TSB-SINGLE": 0.0}),
+             "POSITIVE_SMALL"),
+            ((0.03, 0.01, 0.05, {"UCR": -0.04, "TSB-MULTI": 0.0, "TSB-SINGLE": 0.0}),
+             "POSITIVE_SMALL"),
+            ((-0.01, -0.02, 0.01, {"UCR": 0.0, "TSB-MULTI": 0.0, "TSB-SINGLE": 0.0}),
+             "NO_ZERO_SHOT_GAIN"),
+            ((-0.03, -0.05, -0.01, {"UCR": 0.0, "TSB-MULTI": 0.0, "TSB-SINGLE": 0.0}),
+             "HARMFUL"),
+        ]
+        for args, expected in cases:
+            self.assertEqual(ev.classify_primary_result_strict(*args), expected)
+            self.assertEqual(s7.classify_primary_result(*args), expected)
+
+    def test_empty_sets_fail_before_any_decision(self):
+        with self.assertRaises(ev.FailClosedError):
+            ev.summarize_oof_a4([])
+        with self.assertRaises(ev.FailClosedError):
+            ev.common_failure_mask([], {}, {})
+        with self.assertRaises(ev.FailClosedError):
+            ev.nested_select_a4([], ev.EvalContext(self.w.store, ev.MetricTable(), True), fold=1)
+        only_ucr = [r for r in self.w.records if r["stratum"] == "UCR"]
+        with self.assertRaisesRegex(ev.FailClosedError, "strata"):
+            ev.nested_select_a4(only_ucr, ev.EvalContext(self.w.store, ev.MetricTable(), True), fold=1)
+        with self.assertRaises(ev.FailClosedError):
+            ev.interaction_table([], ev.MetricTable())
+        with self.assertRaises(ev.FailClosedError):
+            ev.build_common_eva_table(
+                {}, population_ids=[], group_by_id={}, methods=["B0_PCW_x30"],
+                expected_population=None,
+            )
+        with self.assertRaises(ev.FailClosedError):
+            ev.MetricTable().vus("x", "B0")
+        nan_table = ev.MetricTable()
+        nan_table.put("x", "B0", {"metric_status": "ok", "VUS-PR": float("nan")})
+        with self.assertRaises(ev.FailClosedError):
+            nan_table.vus("x", "B0")
+        bad = [{"id": "a", "group_id": "g", "stratum": "UCR", "delta_VUS-PR": float("nan"),
+                "combo_AP": 0.1, "B0_AP": 0.1}]
+        with self.assertRaises(ev.FailClosedError):
+            ev.summarize_oof_a4(bad)
+
+    def test_metric_nan_in_one_arm_excludes_the_series_from_every_arm(self):
+        target = next(r["id"] for r in self.w.records if r["dataset"] == "TSB-AD-U")
+        r2 = self.w.store.visual(target, "R2", False)
+
+        def override(sid, score, _call):
+            if sid == target and np.array_equal(score, r2):
+                return {"metric_status": "ok", "VUS-PR": float("nan"), "AUC-PR": 0.5}
+            return None
+
+        h = self.harness(override=override)
+        result = h.run(self.w.store, self.w.records, include_sensitivity=False,
+                       include_mechanism=False)
+        self.assertEqual(result["cohort"]["n_excluded"], 1)
+        self.assertEqual(result["cohort"]["excluded"][0]["id"], target)
+        self.assertEqual(result["cohort"]["excluded"][0]["reasons"][0]["arm"], "R2")
+        self.assertEqual(result["cohort"]["n_retained"], len(self.w.records) - 1)
+        for row in result["outer"]["oof"]:
+            self.assertNotEqual(row["id"], target)
+        for row in result["single_component_rows"]:
+            self.assertNotEqual(row["id"], target)
+        eva = result["eva343_table"]
+        self.assertNotIn(target, eva["common_ids"])
+        self.assertEqual([e["id"] for e in eva["excluded"]], [target])
+        self.assertEqual(eva["n_excluded_global_mask"], 1)
+        self.assertEqual(eva["n_excluded_table_level"], 0)
+        self.assertEqual({r["n_common_valid"] for r in eva["rows"]}, {eva["n_population"] - 1})
+        excl = [e for e in h.ledger.events if e["event"] == "common_failure_mask"]
+        self.assertEqual(excl[0]["n_excluded"], 1)
+        # B0 of the excluded series is not averaged into the B0 row either
+        others = [
+            ss.average_precision(self.w.store.b0(sid), self.w.labels[sid])
+            for sid in (r["id"] for r in self.w.records if r["dataset"] == "TSB-AD-U")
+            if sid != target
+        ]
+        b0_row = next(r for r in eva["rows"] if r["method"] == "B0_PCW_x30")
+        self.assertAlmostEqual(b0_row["series_mean_VUS-PR"], float(np.mean(others)), places=10)
+
+    def _single_failure(self, sid, arm_scores, replacement):
+        def override(s, score, _call):
+            if s == sid and any(np.array_equal(score, a) for a in arm_scores):
+                return replacement
+            return None
+
+        h = self.harness(override=override)
+        return h, h.run(self.w.store, self.w.records, include_sensitivity=False,
+                        include_mechanism=False)
+
+    def test_metric_status_failure_and_nonfinite_ap_are_masked_too(self):
+        a, b = self.w.records[3]["id"], self.w.records[20]["id"]
+        _h, res_a = self._single_failure(
+            a, [self.w.store.visual(a, "R1a", True)],
+            {"metric_status": "official_error", "official_error": "boom"},
+        )
+        self.assertEqual([e["id"] for e in res_a["cohort"]["excluded"]], [a])
+        self.assertEqual(res_a["cohort"]["excluded"][0]["reasons"][0]["reason"], "official_error")
+        _h, res_b = self._single_failure(
+            b, [self.w.store.visual(b, "R1b-k3", False)],
+            {"metric_status": "ok", "VUS-PR": 0.3, "AUC-PR": float("nan")},
+        )
+        self.assertEqual([e["id"] for e in res_b["cohort"]["excluded"]], [b])
+        self.assertEqual(
+            res_b["cohort"]["excluded"][0]["reasons"][0]["reason"], "non_finite_AUC-PR"
+        )
+
+        def both(sid, score, _call):
+            if sid == a and np.array_equal(score, self.w.store.visual(a, "R1a", True)):
+                return {"metric_status": "official_error", "official_error": "boom"}
+            if sid == b and np.array_equal(score, self.w.store.visual(b, "R1b-k3", False)):
+                return {"metric_status": "ok", "VUS-PR": 0.3, "AUC-PR": float("nan")}
+            return None
+
+        h = self.harness(override=both)
+        # 2 / 60 = 3.3 % exceeds the 2 % cap: stop and report, never silently drop.
+        with self.assertRaisesRegex(ev.FailClosedError, "2.00%"):
+            h.run(self.w.store, self.w.records)
+
+    def test_more_than_two_percent_stops_before_selection(self):
+        targets = {self.w.records[2]["id"], self.w.records[9]["id"]}
+
+        def override(sid, score, _call):
+            if sid in targets:
+                return {"metric_status": "official_error", "official_error": "x"}
+            return None
+
+        h = self.harness(override=override)
+        with mock.patch.object(
+            ev, "nested_outer_evaluate_a4",
+            side_effect=AssertionError("selection ran after a fail-closed stop"),
+        ):
+            with self.assertRaises(ev.FailClosedError):
+                h.run(self.w.store, self.w.records)
+
+    def test_common_failure_mask_matches_the_s7_p1_reference_implementation(self):
+        records = [{"id": f"s{i}", "group_id": f"g{i}", "stratum": "UCR"} for i in range(100)]
+        arms = {
+            "A": {f"s{i}": {"metric_status": "ok", "VUS-PR": 0.5, "AUC-PR": 0.5} for i in range(100)},
+            "B": {f"s{i}": {"metric_status": "ok", "VUS-PR": 0.5, "AUC-PR": 0.5} for i in range(100)},
+        }
+        arms["B"]["s5"]["VUS-PR"] = float("nan")
+        arms["A"]["s9"]["metric_status"] = "official_error"
+        del arms["B"]["s11"]
+        mine, mine_excl = ev.common_failure_mask(records, {}, arms, max_fraction=0.05)
+        ref, ref_excl = s7.fail_closed_common_cohort(records, arms, max_fraction=0.05)
+        self.assertEqual([r["id"] for r in mine], [r["id"] for r in ref])
+        self.assertEqual([e["id"] for e in mine_excl], [e["id"] for e in ref_excl])
+
+    def test_store_level_failures_are_masked_counted_and_capped(self):
+        copy_dir = self.tmp / "nan_store"
+        shutil.copytree(self.w.dir_h2, copy_dir)
+        sid = self.w.records[11]["id"]
+        directory = stream.score_store_dir(copy_dir, sid)
+        arm = "R2__T7_k3"
+        values = np.load(directory / f"{arm}.npy").copy()
+        values[5] = np.nan
+        np.save(directory / f"{arm}.npy", values)
+        meta = json.loads((directory / "meta.json").read_text())
+        meta["point_scores"][arm]["point_score_sha256"] = stream.sha256_array(values)
+        (directory / "meta.json").write_text(json.dumps(meta, sort_keys=True))
+        store = ev.PointScoreStore(copy_dir, self.w.records, verify_all_scores=False)
+        self.assertIn(sid, store.failures)
+        self.assertEqual(store.failures[sid][0]["reason"], "non_finite_point_score")
+        self.assertNotIn(sid, store.valid_ids)
+        h = self.harness(store=store)
+        result = h.run(store, self.w.records, include_sensitivity=False, include_mechanism=False)
+        self.assertEqual(result["cohort"]["excluded"][0]["id"], sid)
+        self.assertEqual(result["cohort"]["n_retained"], len(self.w.records) - 1)
+        # a second failure (missing store) pushes past the 2 % cap -> stop
+        other = self.w.records[30]["id"]
+        shutil.rmtree(stream.score_store_dir(copy_dir, other))
+        with self.assertRaisesRegex(ev.FailClosedError, "store failures"):
+            ev.PointScoreStore(copy_dir, self.w.records, verify_all_scores=False)
+
+    def test_store_hash_and_fusion_tampering_are_integrity_errors_not_masks(self):
+        copy_dir = self.tmp / "tamper"
+        shutil.copytree(self.w.dir_h2, copy_dir)
+        sid = next(r["id"] for r in self.w.records if self.w.store.h1_gate_open[r["id"]])
+        subset = [r for r in self.w.records if r["id"] == sid]
+        directory = stream.score_store_dir(copy_dir, sid)
+        original = np.load(directory / "R1a.npy").copy()
+        stale = original.copy()
+        stale[0] += 1.0
+        np.save(directory / "R1a.npy", stale)  # sha in meta now stale
+        with self.assertRaises(ValueError):
+            ev.PointScoreStore(copy_dir, subset, verify_all_scores=True)
+        np.save(directory / "R1a.npy", original)
+        ev.PointScoreStore(copy_dir, subset, verify_all_scores=True)  # restored: fine
+        meta = json.loads((directory / "meta.json").read_text())
+        arm = ev.fused_arm_key("B0", "H1")
+        tampered = np.load(directory / f"{arm}.npy").copy()
+        tampered[3] += 0.25
+        meta["point_scores"][arm] = stream._write_point_score(
+            directory / f"{arm}.npy", tampered, n_points=ss.LENGTH
+        )
+        (directory / "meta.json").write_text(json.dumps(meta, sort_keys=True))
+        with self.assertRaises(ev.StoreIntegrityError):
+            ev.PointScoreStore(copy_dir, subset, verify_all_scores=True)
+
+    def test_length_mismatch_against_manifest_is_an_integrity_error(self):
+        records = copy.deepcopy(self.w.records)
+        records[0]["T"] = ss.LENGTH + 1
+        with self.assertRaises(ev.StoreIntegrityError):
+            ev.PointScoreStore(self.w.dir_h2, records, verify_all_scores=False)
+
+    def test_duplicate_or_empty_cohort_is_rejected(self):
+        with self.assertRaises(ev.FailClosedError):
+            ev.PointScoreStore(self.w.dir_h2, [], verify_all_scores=False)
+        with self.assertRaises(ev.FailClosedError):
+            ev.PointScoreStore(
+                self.w.dir_h2, [self.w.records[0], self.w.records[0]],
+                verify_all_scores=False,
+            )
+
+
+# --------------------------------------------------------------------------
+# Eva-343 common population (S7-A4 section 1)
+# --------------------------------------------------------------------------
+class EvaPopulationTests(unittest.TestCase):
+    def test_review_counterexample_no_longer_inflates_the_gain(self):
+        rows = {
+            "B0_PCW_x30": {"a": {"VUS-PR": 0.6}, "b": {"VUS-PR": 0.2}},
+            "Final_X": {"a": {"VUS-PR": 0.6}},
+        }
+        groups = {"a": "ga", "b": "gb"}
+        table = ev.build_common_eva_table(
+            rows, population_ids=["a", "b"], group_by_id=groups,
+            methods=["B0_PCW_x30", "Final_X"], expected_population=2,
+            max_exclusion_fraction=0.6,
+        )
+        by = {r["method"]: r for r in table["rows"]}
+        self.assertAlmostEqual(by["B0_PCW_x30"]["series_mean_VUS-PR"], 0.6)
+        self.assertAlmostEqual(by["Final_X"]["series_mean_VUS-PR"], 0.6)
+        self.assertEqual(by["B0_PCW_x30"]["n_common_valid"], 1)
+        self.assertEqual(by["Final_X"]["n_common_valid"], 1)
+        self.assertEqual(table["n_population"], 2)
+        self.assertEqual([e["id"] for e in table["excluded"]], ["b"])
+        self.assertAlmostEqual(table["paired_vs_reference"][0]["series_mean_delta"], 0.0)
+
+    def test_population_is_fixed_before_values_and_size_is_enforced(self):
+        ids = [f"e{i}" for i in range(343)]
+        groups = {sid: f"g{i // 3}" for i, sid in enumerate(ids)}
+        rows = {
+            "B0_PCW_x30": {sid: {"VUS-PR": 0.5} for sid in ids},
+            "Final_X": {sid: {"VUS-PR": 0.6} for sid in ids},
+        }
+        table = ev.build_common_eva_table(
+            rows, population_ids=ids, group_by_id=groups,
+            methods=["B0_PCW_x30", "Final_X"],
+        )
+        self.assertEqual(table["n_common_valid"], 343)
+        self.assertAlmostEqual(table["paired_vs_reference"][0]["series_mean_delta"], 0.1)
+        with self.assertRaisesRegex(ev.FailClosedError, "expected 343"):
+            ev.build_common_eva_table(
+                rows, population_ids=ids[:350] + ["extra1", "extra2"],
+                group_by_id={**groups, "extra1": "gx", "extra2": "gx"},
+                methods=["B0_PCW_x30", "Final_X"],
+            )
+        with self.assertRaises(ev.FailClosedError):
+            ev.build_common_eva_table(
+                rows, population_ids=ids + ["e0"], group_by_id=groups,
+                methods=["B0_PCW_x30", "Final_X"], expected_population=None,
+            )
+
+    def test_nan_status_and_missing_group_fail_closed(self):
+        ids = [f"e{i}" for i in range(100)]
+        groups = {sid: f"g{i}" for i, sid in enumerate(ids)}
+        rows = {
+            "B0_PCW_x30": {sid: {"VUS-PR": 0.5} for sid in ids},
+            "Final_X": {sid: {"VUS-PR": 0.6} for sid in ids},
+            "Legacy": {sid: {"VUS-PR": 0.4} for sid in ids},
+        }
+        rows["Legacy"]["e3"] = {"VUS-PR": float("nan")}
+        rows["Final_X"]["e4"] = {"VUS-PR": 0.6, "metric_status": "official_error"}
+        del rows["B0_PCW_x30"]["e5"]
+        table = ev.build_common_eva_table(
+            rows, population_ids=ids, group_by_id=groups,
+            methods=["B0_PCW_x30", "Final_X", "Legacy"], expected_population=100,
+            max_exclusion_fraction=0.05,
+        )
+        self.assertEqual({e["id"] for e in table["excluded"]}, {"e3", "e4", "e5"})
+        self.assertEqual(table["n_common_valid"], 97)
+        self.assertEqual({r["n_common_valid"] for r in table["rows"]}, {97})
+        with self.assertRaisesRegex(ev.FailClosedError, "common exclusion"):
+            ev.build_common_eva_table(
+                rows, population_ids=ids, group_by_id=groups,
+                methods=["B0_PCW_x30", "Final_X", "Legacy"], expected_population=100,
+                max_exclusion_fraction=0.02,
+            )
+        with self.assertRaises(ev.FailClosedError):
+            ev.build_common_eva_table(
+                rows, population_ids=ids, group_by_id={}, methods=["B0_PCW_x30"],
+                expected_population=100, max_exclusion_fraction=0.05,
+                reference_method="B0_PCW_x30",
+            )
+
+    def test_historical_eva350_table_is_labelled_not_comparable(self):
+        ids = [f"e{i}" for i in range(350)]
+        groups = {sid: f"g{i}" for i, sid in enumerate(ids)}
+        rows = {"B0_PCW_x30": {sid: {"VUS-PR": 0.5} for sid in ids},
+                "PCW_k3": {sid: {"VUS-PR": 0.55} for sid in ids}}
+        table = ev.build_common_eva_table(
+            rows, population_ids=ids, group_by_id=groups,
+            methods=["B0_PCW_x30", "PCW_k3"], expected_population=350,
+            population_label="Eva350_historical_reference", comparable_to_eva343=False,
+        )
+        self.assertFalse(table["comparable_to_eva343"])
+        self.assertEqual(table["paired_vs_reference"], [])
+        self.assertIn("Eva 350", table["historical_note"])
+        self.assertEqual(table["n_population"], 350)
+
+    def test_eva_population_comes_from_lineage_eligible_records_only(self):
+        records = ss.make_records()
+        eva = ev.eva_ids_of(records)
+        self.assertEqual(len(eva), 40)  # 20 TSB groups x 2 synthetic series
+        self.assertTrue(all(r["dataset"] == "TSB-AD-U" for r in records if r["id"] in eva))
+
+
+# --------------------------------------------------------------------------
+# R x T7 interaction (descriptive)
+# --------------------------------------------------------------------------
+class InteractionTests(unittest.TestCase):
+    def test_j_matches_hand_computed_values_overall_and_by_stratum(self):
+        records = []
+        for g in range(6):
+            stratum = ("UCR", "TSB-MULTI", "TSB-SINGLE")[g // 2]
+            records.append({"id": f"s{g}", "group_id": f"g{g}", "stratum": stratum})
+        table = ev.MetricTable()
+        effect_r = {None: 0.0, "R1a": 0.10, "R1b-x30": -0.02, "R1b-k3": 0.03, "R2": 0.05}
+        effect_t = 0.04
+        for g, row in enumerate(records):
+            base = 0.30 + 0.01 * g
+            for ref, er in effect_r.items():
+                for use_t in (False, True):
+                    value = base + er + (effect_t if use_t else 0.0)
+                    if ref == "R1a" and use_t:
+                        value += 0.07  # injected interaction
+                    if ref == "R2" and use_t:
+                        value -= 0.02
+                    table.put(row["id"], ev.visual_arm_key(ref, use_t),
+                              {"metric_status": "ok", "VUS-PR": value, "AUC-PR": value})
+        rows = ev.interaction_table(records, table)
+        self.assertEqual(len(rows), 4 * 5)
+        self.assertEqual({r["scope"] for r in rows}, {"ALL", *ev.STRATA})
+        for row in rows:
+            expected = {"R1a": 0.07, "R2": -0.02}.get(row["R"], 0.0)
+            self.assertAlmostEqual(row["J"], expected, places=12, msg=str(row))
+            self.assertTrue(row["descriptive_only"])
+        none_rows = [r for r in rows if r["R"] == "none"]
+        self.assertEqual(len(none_rows), 4)
+        self.assertTrue(all(r["J"] == 0.0 for r in none_rows))
+        r1a = next(r for r in rows if r["scope"] == "ALL" and r["R"] == "R1a")
+        self.assertAlmostEqual(r1a["T7_effect_given_R"], 0.04 + 0.07)
+        self.assertGreater(r1a["ci95_low"], 0.0)
+
+    def test_empty_stratum_fails_closed(self):
+        records = [{"id": "a", "group_id": "g", "stratum": "UCR"}]
+        table = ev.MetricTable()
+        for ref in (None, *ev.PRIMARY_R):
+            for t in (False, True):
+                table.put("a", ev.visual_arm_key(ref, t),
+                          {"metric_status": "ok", "VUS-PR": 0.5, "AUC-PR": 0.5})
+        with self.assertRaisesRegex(ev.FailClosedError, "scope TSB-MULTI"):
+            ev.interaction_table(records, table)
+
+    def test_pipeline_interaction_is_independent_of_selection(self):
+        w = World.get()
+        with tempfile.TemporaryDirectory() as tmp:
+            h = Harness(w.store, w.labels, w.records, Path(tmp))
+            result = h.run(w.store, w.records, include_sensitivity=False,
+                           include_mechanism=False)
+        self.assertEqual(
+            {(r["scope"], r["R"]) for r in result["interaction_R_x_T7"]},
+            {(s, r) for s in ("ALL", *ev.STRATA)
+             for r in ("none", "R1a", "R1b-x30", "R1b-k3", "R2")},
+        )
+
+
+# --------------------------------------------------------------------------
+# Evaluation lock, unlock file, ledger
+# --------------------------------------------------------------------------
+class LockTests(WorldTestCase):
+    def test_locked_mode_allows_only_b0_and_refuses_all_candidates_without_computing(self):
+        h = self.harness(unlocked=False)
+        sid = self.w.records[0]["id"]
+        self.assertFalse(h.lock.unlocked)
+        ok = h.gate(sid, self.w.store.b0(sid), arm="B0", scope="b0_parity")
+        self.assertEqual(ok["metric_status"], "ok")
+        calls = h.metric.calls
+        for arm, reference, t7 in (
+            ("R1a", "R1a", False), ("B0__T7_k3", None, True),
+            ("R1b-x30", "R1b-x30", False), ("R2__T7_k3", "R2", True),
+        ):
+            with self.assertRaises(lk.EvaluationLockError):
+                h.gate(sid, self.w.store.visual(sid, reference, t7), arm=arm,
+                       scope="b0_parity")
+        with self.assertRaises(lk.EvaluationLockError):
+            h.gate(sid, self.w.store.b0(sid), arm="B0", scope="phase1_selection")
+        with self.assertRaises(lk.EvaluationLockError):
+            h.gate(sid, self.w.store.expert(sid, "H2"), arm="expert:H2",
+                   scope="phase1_selection")
+        self.assertIsInstance(lk.EvaluationLockError("x"), PermissionError)
+        self.assertEqual(h.metric.calls, calls, "refused calls must not compute anything")
+        self.assertEqual(h.lock.denied, 6)
+        self.assertTrue([e for e in h.ledger.events if e["event"] == "evaluation_denied"])
+
+    def test_locked_b0_must_hash_to_the_stored_b0_vector(self):
+        h = self.harness(unlocked=False)
+        sid = self.w.records[0]["id"]
+        wrong = self.w.store.visual(sid, "R1a", False)
+        with self.assertRaisesRegex(lk.EvaluationLockError, "B0"):
+            h.gate(sid, wrong, arm="B0", scope="b0_parity")
+        with self.assertRaises(lk.EvaluationLockError):
+            lk.GatedMetric(h.metric, h.lock, expected_b0_sha256={})(
+                sid, self.w.store.b0(sid), arm="B0", scope="b0_parity"
+            )
+        self.assertEqual(h.metric.calls, 0)
+
+    def test_phase1_entry_refuses_while_locked_and_computes_nothing(self):
+        h = self.harness(unlocked=False)
+        with self.assertRaises(PermissionError):
+            h.run(self.w.store, self.w.records)
+        self.assertEqual(h.metric.calls, 0)
+        for fn in (
+            lambda: ev.compute_primary_metrics(
+                self.w.store, [self.w.records[0]["id"]], h.gate
+            ),
+            lambda: ev.descriptive_mechanism(
+                [], self.w.store, lambda s: self.w.labels[s], h.lock
+            ),
+        ):
+            with self.assertRaises(PermissionError):
+                fn()
+        self.assertEqual(h.metric.calls, 0)
+
+    def test_b0_only_run_is_the_only_locked_evaluation(self):
+        h = self.harness(unlocked=False)
+        s4 = {
+            sid: ss.average_precision(self.w.store.b0(sid), self.w.labels[sid])
+            for sid in self.w.store.valid_ids
+        }
+        report = ev.run_b0_only(self.w.records, self.w.store, h.gate, s4_b0_vus=s4)
+        self.assertEqual(report["n_series"], len(self.w.records))
+        self.assertEqual(report["n_over_tolerance"], 0)
+        arms = {e["arm"] for e in h.ledger.events if e["event"] == "official_metric"}
+        self.assertEqual(arms, {"B0"})
+        shifted = {sid: v + 1e-3 for sid, v in s4.items()}
+        bad = ev.run_b0_only(self.w.records, self.w.store, h.gate, s4_b0_vus=shifted)
+        self.assertEqual(bad["n_over_tolerance"], len(self.w.records))
+
+    def test_unlock_file_accepted_only_with_exact_bindings_and_authorizer(self):
+        store, records = self.w.store, self.w.records
+        bindings = bindings_for(store, records, self.tmp)
+        forbidden = (P1_DIR, HERE)
+
+        def attempt(**overrides):
+            lock = lk.EvaluationLock(lk.Ledger(None))
+            path = write_unlock(self.tmp, bindings, **overrides)
+            lock.unlock_from_file(path, required_bindings=bindings, forbidden_roots=forbidden)
+            return lock
+
+        lock = attempt()
+        self.assertTrue(lock.unlocked)
+        self.assertEqual(lock.unlock_record.authorized_by, "main_model")
+        self.assertEqual(attempt(authorized_by="Owner").unlock_record.authorized_by, "Owner")
+        for overrides in (
+            {"authorized_by": "implementer"},
+            {"authorized_by": "reviewer"},
+            {"schema": "other"},
+            {"scope": "everything"},
+            {"authorization_note": " "},
+            {"issued_at": ""},
+            {"bound": {**bindings, "store_fingerprint_sha256": "0" * 64}},
+            {"bound": {**bindings, "s7_p1_tree_sha256": "0" * 64}},
+            {"bound": {**bindings, "s7_a4_tree_sha256": "0" * 64}},
+            {"bound": {**bindings, "parity_json_sha256": "0" * 64}},
+            {"bound": {**bindings, "cohort_ids_sha256": "0" * 64}},
+            {"bound": {k: v for k, v in bindings.items() if k != "cohort_ids_sha256"}},
+            {"bound": "nope"},
+            {"expires_at_unix": 1.0},
+        ):
+            with self.assertRaises(lk.UnlockFileError, msg=str(overrides)):
+                attempt(**overrides)
+        # missing / malformed / inside a code directory
+        lock = lk.EvaluationLock(lk.Ledger(None))
+        with self.assertRaises(lk.UnlockFileError):
+            lock.unlock_from_file(self.tmp / "absent.json", required_bindings=bindings)
+        bad = self.tmp / "bad.json"
+        bad.write_text("{not json")
+        with self.assertRaises(lk.UnlockFileError):
+            lock.unlock_from_file(bad, required_bindings=bindings)
+        bad.write_text("[]")
+        with self.assertRaises(lk.UnlockFileError):
+            lock.unlock_from_file(bad, required_bindings=bindings)
+        inside = HERE / "_tmp_unlock_must_not_exist.json"
+        try:
+            inside.write_text(json.dumps({"schema": lk.UNLOCK_SCHEMA}))
+            with self.assertRaisesRegex(lk.UnlockFileError, "outside"):
+                lock.unlock_from_file(inside, required_bindings=bindings,
+                                      forbidden_roots=forbidden)
+        finally:
+            inside.unlink(missing_ok=True)
+        self.assertFalse(lock.unlocked)
+
+    def test_unlock_is_recorded_in_the_ledger_and_after_unlock_candidates_are_allowed(self):
+        path = self.tmp / "ledger.jsonl"
+        ledger = lk.Ledger(path)
+        lock = lk.EvaluationLock(ledger)
+        bindings = bindings_for(self.w.store, self.w.records, self.tmp)
+        record = lock.unlock_from_file(
+            write_unlock(self.tmp, bindings, authorized_by="Owner"),
+            required_bindings=bindings, forbidden_roots=(P1_DIR, HERE),
+        )
+        gate = lk.GatedMetric(
+            ss.SyntheticMetric(self.w.labels), lock,
+            expected_b0_sha256=self.w.store.expected_b0_sha256,
+        )
+        sid = self.w.records[0]["id"]
+        gate(sid, self.w.store.visual(sid, "R1a", False), arm="R1a",
+             scope="phase1_selection")
+        with self.assertRaises(lk.EvaluationLockError):
+            gate(sid, self.w.store.visual(sid, "R1a", False), arm="R1a", scope="bogus")
+        with self.assertRaises(lk.EvaluationLockError):  # B0 arm still bound to stored hash
+            gate(sid, self.w.store.visual(sid, "R1a", False), arm="B0",
+                 scope="phase1_selection")
+        ledger.close()
+        events = [json.loads(line) for line in path.read_text().splitlines()]
+        kinds = [e["event"] for e in events]
+        self.assertIn("evaluation_unlock_verified", kinds)
+        unlock_event = events[kinds.index("evaluation_unlock_verified")]
+        self.assertEqual(unlock_event["authorized_by"], "Owner")
+        self.assertEqual(unlock_event["unlock_file_sha256"], record.sha256)
+        self.assertEqual(unlock_event["bound"], bindings)
+        self.assertTrue(any(
+            e["event"] == "official_metric" and e["arm"] == "R1a" and e["unlocked"]
+            for e in events
+        ))
+
+    def test_tree_fingerprint_matches_the_s7_p1_function_and_ignores_pyc(self):
+        self.assertEqual(lk.tree_sha256(P1_DIR), stream.source_tree_sha256(P1_DIR))
+        self.assertNotEqual(lk.tree_sha256(P1_DIR), lk.tree_sha256(HERE))
+
+    def test_cli_refuses_phase1_without_an_unlock_file(self):
+        argv = ["--mode", "phase1"]
+        for name in ("manifest", "groups", "lineage", "data-dir", "harness-dir",
+                     "official-per-series", "parity-json", "score-dir", "output-dir"):
+            argv += [f"--{name}", str(self.tmp / name)]
+        with self.assertRaisesRegex(PermissionError, "unlock"):
+            runner.main(argv)
+        self.assertFalse((self.tmp / "output-dir").exists())
+
+    def test_sensitivity_and_mechanism_are_lock_gated_and_do_not_change_selection(self):
+        h = self.harness()
+        plain = h.run(self.w.store, self.w.records, include_sensitivity=False,
+                      include_mechanism=False)
+        h2 = self.harness()
+        full = h2.run(self.w.store, self.w.records)
+        self.assertEqual(plain["final"]["selected"], full["final"]["selected"])
+        self.assertEqual(plain["outer"]["summary"], full["outer"]["summary"])
+        sens = full["sensitivity"]
+        arms = {entry["arm"] for entry in sens}
+        self.assertTrue(arms <= set(self.w.store.catalog.sensitivity))
+        self.assertTrue(all(entry["descriptive_only"] for entry in sens))
+        self.assertEqual({e["kind"] for e in sens}, {"single", "on_final_combination"})
+        settings = {entry["setting"] for entry in sens}
+        self.assertTrue({"R:sens_R1a_gap960", "T7:k1", "T7:k5", "H1:w30", "H1:w70",
+                         "H2:w30", "R:sens_R2_q05"} <= settings)
+        scopes = {e["scope"] for e in h2.ledger.events if e["event"] == "official_metric"}
+        self.assertIn("phase1_sensitivity", scopes)
+        locked = self.harness(unlocked=False)
+        ctx = ev.EvalContext(self.w.store, ev.MetricTable(), True)
+        with self.assertRaises(lk.EvaluationLockError):
+            ev.sensitivity_report(
+                self.w.records, ctx,
+                {"selected": {"R": None, "T": None, "H": None}, "final_arm_key": "B0"},
+                locked.gate,
+            )
+        # mechanism descriptives: structure only (synthetic series are too short for halo)
+        mech = full["mechanism"]
+        self.assertTrue(mech["descriptive_only"])
+        self.assertEqual(mech["halo_primary"]["n_defined_B0"], 0)
+        self.assertEqual(len(mech["fixed_budget_event_recall_group_macro"]), 5)
+
+
+class ParityArtefactTests(WorldTestCase):
+    def _parity(self):
+        rows = []
+        for r in self.w.records:
+            meta = self.w.store.meta[r["id"]]
+            rows.append({
+                "id": r["id"], "status": "ok", "metric_status": "ok",
+                "both_undefined": False, "absolute_difference": 1e-9,
+                "token_sha256": meta["token_sha256"], "image_sha256": meta["image_sha256"],
+            })
+        return {
+            "status": "passed", "n_compared_ids": len(rows), "n_over_tolerance": 0,
+            "n_pending_ids": 0, "tolerance": 1e-6, "max_absolute_difference": 1e-9,
+            "per_series_B0_only": rows,
+        }
+
+    def test_valid_parity_passes_and_stale_or_partial_parity_is_rejected(self):
+        ok = self._parity()
+        self.assertEqual(
+            ev.check_parity_against_store(ok, self.w.records, self.w.store)["n_ids"],
+            len(self.w.records),
+        )
+        stale = copy.deepcopy(ok)
+        stale["per_series_B0_only"][0]["token_sha256"] = "0" * 64
+        partial = copy.deepcopy(ok)
+        partial["per_series_B0_only"].pop()
+        over = copy.deepcopy(ok)
+        over["per_series_B0_only"][2]["absolute_difference"] = 2e-6
+        failed = copy.deepcopy(ok)
+        failed["status"] = "failed"
+        undefined = copy.deepcopy(ok)
+        undefined["per_series_B0_only"][1].update(both_undefined=True, metric_status="ok")
+        for bad in (stale, partial, over, failed, undefined):
+            with self.assertRaises(ev.FailClosedError):
+                ev.check_parity_against_store(bad, self.w.records, self.w.store)
+
+
+class SimpleNamespaceModule:
+    def __init__(self, **kwargs):
+        self.__dict__.update(kwargs)
+
+
+class OfficialEvaluatorAdapterTests(unittest.TestCase):
+    """``make_official_evaluator`` maps harness rows to the fail-closed status contract."""
+
+    @staticmethod
+    def _fake(rows_for):
+        return SimpleNamespaceModule(
+            load_record=lambda data_dir, sid: {
+                "label": np.array([0, 1, 0, 1]), "x": np.arange(4.0)
+            },
+            evaluate_one=lambda row, label, raw_x, scores: rows_for(scores),
+        )
+
+    def _evaluate(self, rows_for):
+        records = {"s": {"dataset": "TSB-AD-U", "family": "f", "train_end": 1}}
+        fn = ev.make_official_evaluator(
+            Path("."), records, Path("."), s4_metrics=self._fake(rows_for)
+        )
+        return fn("s", np.zeros(4, dtype=np.float32))
+
+    @staticmethod
+    def _row(metric, value, scope="whole_series", method="S7_A4"):
+        return {"method": method, "scope": scope, "metric": metric, "value": value}
+
+    def test_status_mapping(self):
+        ok = self._evaluate(lambda s: [self._row("VUS-PR", 0.4), self._row("AUC-PR", 0.5)])
+        self.assertEqual((ok["metric_status"], ok["VUS-PR"], ok["AUC-PR"]), ("ok", 0.4, 0.5))
+        err = self._evaluate(lambda s: [self._row("official_error", "ValueError('x')"),
+                                         self._row("VUS-PR", float("nan"))])
+        self.assertEqual(err["metric_status"], "official_error")
+        undefined = self._evaluate(lambda s: [
+            self._row("official_vus_pr_status", "undefined_no_positive_events"),
+            self._row("VUS-PR", float("nan")), self._row("AUC-PR", 0.1)])
+        self.assertEqual(undefined["metric_status"], "undefined_no_positive_events")
+        missing = self._evaluate(lambda s: [])  # harness skipped the method silently
+        self.assertEqual(missing["metric_status"], "missing_VUS-PR_row")
+        nan = self._evaluate(lambda s: [self._row("VUS-PR", float("nan"))])
+        self.assertEqual(nan["metric_status"], "non_finite_VUS-PR")
+        other_scope = self._evaluate(lambda s: [self._row("VUS-PR", 0.9, scope="test_only")])
+        self.assertEqual(other_scope["metric_status"], "missing_VUS-PR_row")
+        for bad in (err, undefined, missing, nan):  # all are failures for the common mask
+            table = ev.MetricTable()
+            table.put("s", "B0", bad)
+            with self.assertRaises(ev.FailClosedError):
+                table.vus("s", "B0")
+
+
+_STUB_HARNESS = '''
+import sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, {here!r})
+import synth_store as ss
+
+CALLS = {{"load": 0, "eval": 0}}
+
+
+def load_record(data_dir, sid):
+    CALLS["load"] += 1
+    with np.load(Path(data_dir) / (sid + ".npz")) as z:
+        return {{k: z[k] for k in z.files}}
+
+
+def evaluate_one(row, label, raw_x, scores):
+    CALLS["eval"] += 1
+    out = []
+    for method, signal in scores.items():
+        out.append({{"method": method, "scope": "whole_series", "metric": "VUS-PR",
+                    "value": ss.average_precision(signal, label)}})
+        out.append({{"method": method, "scope": "whole_series", "metric": "AUC-PR",
+                    "value": ss.roc_auc(signal, label)}})
+    return out
+'''
+
+
+class ParityFixture:
+    @staticmethod
+    def make(w):
+        rows = []
+        for r in w.records:
+            meta = w.store.meta[r["id"]]
+            rows.append({
+                "id": r["id"], "status": "ok", "metric_status": "ok",
+                "both_undefined": False, "absolute_difference": 1e-9,
+                "token_sha256": meta["token_sha256"], "image_sha256": meta["image_sha256"],
+            })
+        return {
+            "status": "passed", "n_compared_ids": len(rows), "n_over_tolerance": 0,
+            "n_pending_ids": 0, "tolerance": 1e-6, "max_absolute_difference": 1e-9,
+            "per_series_B0_only": rows,
+        }
+
+
+class CliIntegrationTests(WorldTestCase):
+    """The new entry point end to end, with synthetic manifests and a stub harness."""
+
+    LEGACY = {
+        "RAW_x30": 0.20, "PCW_k3": 0.25, "MatrixProfile": 0.15, "Sub_PCA": 0.10,
+        "discord_multiscale": 0.12, "NUM_knn1_m4": 0.11,
+    }
+
+    def setUp(self):
+        super().setUp()
+        import contextlib
+        import io
+        import pandas as pd
+
+        self._contextlib, self._io = contextlib, io
+        w = self.w
+        t = self.tmp
+        (t / "harness").mkdir()
+        (t / "harness" / "s4_metrics.py").write_text(_STUB_HARNESS.format(here=str(HERE)))
+        (t / "data").mkdir()
+        for sid, y in w.labels.items():
+            np.savez(t / "data" / f"{sid}.npz", label=y, x=np.arange(len(y), dtype=float))
+        (t / "parity.json").write_text(json.dumps(ParityFixture.make(w)))
+        rows = []
+        methods = {"PCW_x30": None, **self.LEGACY}
+        for sid in w.store.valid_ids:
+            for method, value in methods.items():
+                v = (ss.average_precision(w.store.b0(sid), w.labels[sid])
+                     if value is None else value)
+                rows.append({"id": sid, "method": method, "VUS-PR": v})
+        eva350 = [f"eva350-{i}" for i in range(350)]
+        for sid in eva350:
+            for method, value in methods.items():
+                rows.append({"id": sid, "method": method,
+                             "VUS-PR": 0.3 if value is None else value})
+        pd.DataFrame(rows).to_csv(t / "official.csv", index=False)
+        pd.DataFrame({
+            "id": eva350, "dataset": "TSB-AD-U", "eva_member": True,
+            "source_file": [f"eva{i}.csv" for i in range(350)],
+        }).to_csv(t / "manifest.csv", index=False)
+        pd.DataFrame({
+            "series_id": [f"eva{i}.csv" for i in range(350)], "dataset": "TSB-AD-U",
+            "group_id": [f"eg{i // 2}" for i in range(350)],
+        }).to_csv(t / "groups.csv", index=False)
+        (t / "lineage.csv").write_text("group\n")
+        patches = [
+            mock.patch.object(
+                runner.s7, "build_cohort_metadata",
+                return_value=(w.records, {f"excluded-{i}" for i in range(11)}),
+            ),
+            mock.patch.object(ev, "EXPECTED_ELIGIBLE", len(w.records)),
+            mock.patch.object(ev, "EXPECTED_EVA_POPULATION", 40),
+        ]
+        for patch in patches:
+            patch.start()
+            self.addCleanup(patch.stop)
+        self.out = t / "out"
+
+    def argv(self, *extra, mode="b0-only"):
+        t = self.tmp
+        return [
+            "--manifest", str(t / "manifest.csv"), "--groups", str(t / "groups.csv"),
+            "--lineage", str(t / "lineage.csv"), "--data-dir", str(t / "data"),
+            "--harness-dir", str(t / "harness"),
+            "--official-per-series", str(t / "official.csv"),
+            "--parity-json", str(t / "parity.json"),
+            "--score-dir", str(self.w.dir_h2), "--output-dir", str(self.out),
+            "--mode", mode, *extra,
+        ]
+
+    def call(self, *a, **k):
+        buffer = self._io.StringIO()
+        with self._contextlib.redirect_stdout(buffer):
+            code = runner.main(self.argv(*a, **k))
+        self.assertEqual(code, 0)
+        return buffer.getvalue()
+
+    def ledger_events(self):
+        path = self.out / "s7_a4_ledger.jsonl"
+        return [json.loads(line) for line in path.read_text().splitlines()]
+
+    def test_print_fingerprints_and_b0_only_never_touch_candidate_metrics(self):
+        printed = json.loads(self.call("--print-fingerprints"))["bound"]
+        self.assertEqual(
+            set(printed),
+            {"s7_p1_tree_sha256", "s7_a4_tree_sha256", "store_fingerprint_sha256",
+             "parity_json_sha256", "cohort_ids_sha256"},
+        )
+        self.assertFalse([e for e in self.ledger_events() if e["event"] == "official_metric"])
+        self.call()
+        report = json.loads((self.out / "s7_a4_b0_only.json").read_text())
+        self.assertEqual(report["n_series"], len(self.w.records))
+        self.assertEqual(report["n_over_tolerance"], 0)
+        metrics = [e for e in self.ledger_events() if e["event"] == "official_metric"]
+        self.assertEqual({e["arm"] for e in metrics}, {"B0"})
+        self.assertEqual({e["scope"] for e in metrics}, {"b0_parity"})
+        self.assertFalse((self.out / "s7_a4_result.json").exists())
+
+    def test_phase1_needs_a_bound_unlock_file_then_writes_all_outputs(self):
+        with self.assertRaises(PermissionError):
+            self.call(mode="phase1")
+        bindings = json.loads(self.call("--print-fingerprints"))["bound"]
+        stale = write_unlock(
+            self.tmp, {**bindings, "store_fingerprint_sha256": "1" * 64}
+        )
+        with self.assertRaises(lk.UnlockFileError):
+            self.call("--unlock-file", str(stale), mode="phase1")
+        self.assertFalse((self.out / "s7_a4_result.json").exists())
+        self.assertFalse([e for e in self.ledger_events() if e["event"] == "official_metric"])
+        unlock = write_unlock(self.tmp, bindings, authorized_by="Owner")
+        self.call("--unlock-file", str(unlock), mode="phase1")
+        data = json.loads((self.out / "s7_a4_result.json").read_text())
+        self.assertEqual(data["final"]["combination"], "R1a+T7+H1")
+        self.assertEqual(data["outer"]["summary"]["decision"], "COMBINATION_EFFECTIVE")
+        eva = data["eva343_table"]
+        self.assertEqual(eva["s4_b0_crosscheck_max_abs_diff"], 0.0)
+        methods = [r["method"] for r in eva["rows"]]
+        self.assertEqual(methods[0], "B0_PCW_x30")
+        self.assertTrue({*self.LEGACY, "HYDRA", "Final_R1a+T7+H1"} <= set(methods))
+        self.assertEqual(eva["omitted_legacy_methods"], [])
+        hist = data["eva350_historical_reference"]
+        self.assertFalse(hist["comparable_to_eva343"])
+        self.assertEqual(hist["n_population"], 350)
+        self.assertEqual(hist["paired_vs_reference"], [])
+        for name in ("oof", "interaction", "eva343", "single_components"):
+            self.assertTrue((self.out / f"s7_a4_{name}.csv").is_file())
+        events = self.ledger_events()
+        kinds = [e["event"] for e in events]
+        for needed in ("run_start", "evaluation_unlock_verified", "common_failure_mask",
+                       "selection_done", "run_end"):
+            self.assertIn(needed, kinds)
+        run_start = events[kinds.index("run_start")]
+        self.assertEqual(run_start["s7_p1_tree_sha256"], lk.tree_sha256(P1_DIR))
+        scopes = {e["scope"] for e in events if e["event"] == "official_metric"}
+        self.assertTrue({"phase1_selection", "phase1_sensitivity"} <= scopes)
+        verified = events[kinds.index("evaluation_unlock_verified")]
+        self.assertEqual(verified["authorized_by"], "Owner")
+        self.assertLess(
+            kinds.index("evaluation_unlock_verified"),
+            max(i for i, k in enumerate(kinds) if k == "official_metric"),
+        )
+
+    def test_loader_helpers(self):
+        ids = {r["id"] for r in self.w.records}
+        s4 = runner.load_s4_per_series(self.tmp / "official.csv", ids)
+        self.assertEqual(set(s4), {"B0_PCW_x30", *self.LEGACY})
+        self.assertEqual(len(s4["B0_PCW_x30"]), len(ids))
+        eva_ids, groups = runner.full_eva350(self.tmp / "manifest.csv", self.tmp / "groups.csv")
+        self.assertEqual((len(eva_ids), len(set(groups.values()))), (350, 175))
+        with self.assertRaises(ValueError):
+            runner.load_s4_per_series(self.tmp / "manifest.csv", ids)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

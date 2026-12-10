@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""S7-A4 evaluation entry (replaces the inert ``S7_P1/run_s7_phase1.py`` path).
+
+Modes
+-----
+``--mode b0-only`` (default)  Loads and verifies the point-score store, then computes
+    *only* B0 official metrics (parity scope).  Never needs an unlock file.
+``--mode phase1``            Candidate metrics, selection, OOF, final, Eva-343 table.
+    Refused unless ``--unlock-file`` points to a run-bound unlock file written by
+    the Owner or the main model (see ``s7_a4_lock.EvaluationLock``).
+``--print-fingerprints``     Print the values an unlock file must bind to; computes
+    no metric.
+
+Nothing here reads candidate metrics from any existing artefact.  CPU only.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+
+import s7_a4_eval as ev  # noqa: E402
+from s7_a4_eval import s7  # noqa: E402
+from s7_a4_lock import (  # noqa: E402
+    EvaluationLock, GatedMetric, Ledger, file_sha256, tree_sha256,
+)
+
+HERE = Path(__file__).resolve().parent
+P1_DIR = HERE.parent / "S7_P1"
+LEGACY_ALIASES = {
+    "B0_PCW_x30": ("PCW_x30", "B0_PCW_x30"),
+    "RAW_x30": ("RAW_x30", "AP_x30_ovl_PONLY"),
+    "PCW_k3": ("PCW_k3", "AP_k3_ovl_PCW_PONLY"),
+    "MatrixProfile": ("MatrixProfile",),
+    "Sub_PCA": ("Sub_PCA",),
+    "discord_multiscale": ("discord_multiscale",),
+    "NUM_knn1_m4": ("NUM_knn1_m4",),
+}
+
+
+def load_s4_per_series(path: Path, ids: set[str]) -> dict[str, dict[str, dict]]:
+    """S4_BENCH official per-series rows for the legacy Eva baselines (read-only)."""
+    frame = pd.read_csv(path, dtype={"id": str})
+    if not {"id", "method", "VUS-PR"} <= set(frame.columns):
+        raise ValueError("S4 per-series table lacks id/method/VUS-PR")
+    out: dict[str, dict[str, dict]] = {}
+    for method, names in LEGACY_ALIASES.items():
+        chosen = frame[frame["method"].astype(str).isin(names) & frame["id"].isin(ids)]
+        rows = {
+            str(r["id"]): {"VUS-PR": float(r["VUS-PR"])} for _, r in chosen.iterrows()
+        }
+        if rows:
+            out[method] = rows
+    return out
+
+
+def full_eva350(manifest: Path, groups: Path) -> tuple[list[str], dict[str, str]]:
+    """Historical Eva-350 IDs and groups (includes the 7 lineage-excluded IDs)."""
+    dev = pd.read_csv(manifest, dtype={"id": str})
+    eva = dev[dev["dataset"].eq("TSB-AD-U") & dev["eva_member"].astype(bool)].copy()
+    eva["source_file"] = eva["source_file"].map(lambda v: Path(str(v)).name)
+    frame = pd.read_csv(groups, usecols=["series_id", "dataset", "group_id"])
+    frame["series_id"] = frame["series_id"].map(lambda v: Path(str(v)).name)
+    lookup = {
+        (str(r.dataset), str(r.series_id)): str(r.group_id)
+        for r in frame.itertuples(index=False)
+    }
+    group_by_id = {
+        str(r.id): lookup.get((str(r.dataset), str(r.source_file)), "")
+        for r in eva.itertuples(index=False)
+    }
+    if len(group_by_id) != 350 or any(not g for g in group_by_id.values()):
+        raise ValueError("expected 350 Eva IDs with complete source-group mappings")
+    return sorted(group_by_id), group_by_id
+
+
+def main(argv: list[str] | None = None) -> int:
+    holder: dict = {}
+    try:
+        return _main(argv, holder)
+    finally:
+        if holder.get("ledger") is not None:
+            holder["ledger"].close()
+
+
+def _main(argv: list[str] | None, holder: dict) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--groups", type=Path, required=True)
+    parser.add_argument("--lineage", type=Path, required=True)
+    parser.add_argument("--data-dir", type=Path, required=True)
+    parser.add_argument("--harness-dir", type=Path, required=True)
+    parser.add_argument("--official-per-series", type=Path, required=True)
+    parser.add_argument("--parity-json", type=Path, required=True)
+    parser.add_argument("--score-dir", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--mode", choices=("b0-only", "phase1"), default="b0-only")
+    parser.add_argument("--unlock-file", type=Path)
+    parser.add_argument("--print-fingerprints", action="store_true")
+    parser.add_argument("--no-sensitivity", action="store_true")
+    parser.add_argument("--no-mechanism", action="store_true")
+    args = parser.parse_args(argv)
+
+    if args.mode == "phase1" and not args.print_fingerprints and args.unlock_file is None:
+        raise PermissionError(
+            "phase1 requires --unlock-file from the Owner or main model; "
+            "candidate metrics stay locked"
+        )
+
+    ledger = Ledger(args.output_dir / "s7_a4_ledger.jsonl")
+    holder["ledger"] = ledger
+    lock = EvaluationLock(ledger)
+    ledger.record(
+        "run_start", mode=args.mode, argv=sys.argv[1:],
+        s7_p1_tree_sha256=tree_sha256(P1_DIR), s7_a4_tree_sha256=tree_sha256(HERE),
+        lock_state="closed",
+    )
+    records, excluded_ids = s7.build_cohort_metadata(
+        args.manifest, args.groups, args.lineage
+    )
+    if len(records) != ev.EXPECTED_ELIGIBLE or len(excluded_ids) != 11:
+        raise ValueError("S7-A4 requires 589 eligible and 11 excluded IDs")
+    store = ev.PointScoreStore(args.score_dir, records)
+    parity = json.loads(args.parity_json.read_text())
+    ev.check_parity_against_store(parity, records, store)
+    bindings = {
+        "s7_p1_tree_sha256": tree_sha256(P1_DIR),
+        "s7_a4_tree_sha256": tree_sha256(HERE),
+        "store_fingerprint_sha256": store.fingerprint(),
+        "parity_json_sha256": file_sha256(args.parity_json),
+        "cohort_ids_sha256": ev.cohort_ids_sha256(records),
+    }
+    if args.print_fingerprints:
+        print(json.dumps({"bound": bindings}, indent=2, sort_keys=True))
+        return 0
+
+    records_by_id = {str(r["id"]): r for r in records}
+    raw = ev.make_official_evaluator(
+        args.data_dir, records_by_id, args.harness_dir
+    )
+    gate = GatedMetric(raw, lock, expected_b0_sha256=store.expected_b0_sha256)
+
+    if args.mode == "b0-only":
+        s4 = load_s4_per_series(args.official_per_series, set(records_by_id))
+        s4_b0 = {sid: row["VUS-PR"] for sid, row in s4.get("B0_PCW_x30", {}).items()}
+        report = ev.run_b0_only(records, store, gate, s4_b0_vus=s4_b0)
+        args.output_dir.mkdir(parents=True, exist_ok=True)
+        (args.output_dir / "s7_a4_b0_only.json").write_text(
+            json.dumps(ev.json_safe(report), indent=2, sort_keys=True) + "\n"
+        )
+        ledger.record("run_end", mode="b0-only", n_series=report["n_series"],
+                      n_over_tolerance=report["n_over_tolerance"])
+        print(json.dumps({k: v for k, v in report.items() if k != "rows"}))
+        return 0
+
+    lock.unlock_from_file(
+        args.unlock_file, required_bindings=bindings,
+        forbidden_roots=(P1_DIR, HERE),
+    )
+    s4 = load_s4_per_series(args.official_per_series, set(records_by_id))
+    s4_b0_only_eligible = {
+        m: {sid: row for sid, row in rows.items() if sid in records_by_id}
+        for m, rows in s4.items()
+    }
+
+    def label_fn(sid: str) -> np.ndarray:
+        sys.path.insert(0, str(args.harness_dir.resolve()))
+        import s4_metrics
+        return np.asarray(
+            s4_metrics.load_record(Path(args.data_dir), sid)["label"], dtype=np.uint8
+        )
+
+    result = ev.run_phase1(
+        records, store, gate, lock,
+        eva_baselines=s4_b0_only_eligible,
+        expected_eva_population=ev.EXPECTED_EVA_POPULATION,
+        label_fn=None if args.no_mechanism else label_fn,
+        include_sensitivity=not args.no_sensitivity,
+        include_mechanism=not args.no_mechanism,
+    )
+    # Historical Eva-350 reference (same common-valid logic; not comparable to 343).
+    eva350_ids, eva350_groups = full_eva350(args.manifest, args.groups)
+    all_s4 = load_s4_per_series(args.official_per_series, set(eva350_ids))
+    legacy_methods = [m for m in s7.OFFICIAL_EVA_METHODS if m in all_s4]
+    if legacy_methods:
+        result["eva350_historical_reference"] = ev.build_common_eva_table(
+            all_s4, population_ids=eva350_ids, group_by_id=eva350_groups,
+            methods=legacy_methods, reference_method=legacy_methods[0],
+            population_label="Eva350_historical_reference",
+            expected_population=350, comparable_to_eva343=False,
+        )
+    paths = ev.write_result(result, args.output_dir)
+    ledger.record(
+        "run_end", mode="phase1", combination=result["final"]["combination"],
+        decision=result["outer"]["summary"]["decision"],
+        outputs={k: str(v) for k, v in paths.items()},
+        metric_calls=gate.calls,
+    )
+    print(json.dumps({
+        "final": result["final"]["combination"],
+        "decision": result["outer"]["summary"]["decision"],
+        "n_common_eva": result["eva343_table"]["n_common_valid"],
+    }))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

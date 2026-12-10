@@ -1,0 +1,1621 @@
+#!/usr/bin/env python3
+"""S7-A4 evaluation entry: point-score store -> common mask -> nested selection.
+
+Replaces the superseded ``S7_P1/run_s7_phase1.py`` evaluation path (which is
+inert and still wired to the token cache).  ``S7_P1`` is imported read-only and
+is never modified.  Everything that computes a candidate-arm metric is routed
+through ``s7_a4_lock.GatedMetric`` so it stays refused until the Owner or main
+model supplies a run-bound unlock file.
+
+Pipeline (PREREG S7-A4):
+  store loader -> primary-arm metric preflight -> common failure mask ->
+  5-fold nested R->T->H selection -> OOF -> full-pool final (fold 0) ->
+  Eva-343 common-population table (+ descriptive R x T7 interaction table).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import re
+import sys
+from collections import OrderedDict
+from dataclasses import dataclass
+from pathlib import Path
+from types import SimpleNamespace
+from typing import Callable, Iterable, Mapping, Sequence
+
+import numpy as np
+
+sys.dont_write_bytecode = True
+
+_HERE = Path(__file__).resolve().parent
+_P1_DIR = _HERE.parent / "S7_P1"
+for _path in (_P1_DIR, _HERE):
+    if str(_path) not in sys.path:
+        sys.path.insert(0, str(_path))
+
+import s7_p1 as s7  # noqa: E402  (read-only import of the S7_P1 primitives)
+import s7_streaming_scores as stream  # noqa: E402
+from s7_a4_lock import (  # noqa: E402
+    EvaluationLock, GatedMetric, Ledger, file_sha256, score_sha256, tree_sha256,
+)
+
+# --------------------------------------------------------------------------
+# Constants: the preregistered selection space and wording
+# --------------------------------------------------------------------------
+STRATA = ("UCR", "TSB-MULTI", "TSB-SINGLE")
+PRIMARY_R = tuple(s7.R_CANDIDATES)  # R1a, R1b-x30, R1b-k3, R2
+PRIMARY_T = ("T7",)
+PRIMARY_H = tuple(s7.H_CANDIDATES)  # H1, H2
+PRIMARY_COMPONENTS = (*PRIMARY_R, *PRIMARY_T, *PRIMARY_H)
+T7_SUFFIX = f"__T7_k{s7.T7_POOL_K}"
+PRIMARY_FUSION_WEIGHT = 0.5
+PRIMARY_FUSION_PCT = 50
+MIN_ACTIVE_GROUPS = 8
+ADMISSION_GAP = 0.03
+ADMISSION_CORRELATION = 0.5
+EXPECTED_EVA_POPULATION = 343
+EXPECTED_ELIGIBLE = 589
+B0_PARITY_TOLERANCE = 1e-6
+
+R_SENSITIVITY_ARMS = {
+    "R1a": ("sens_R1a_gap960",),
+    "R1b-x30": ("sens_R1b-x30_w480", "sens_R1b-x30_w1920"),
+    "R1b-k3": ("sens_R1b-k3_w480", "sens_R1b-k3_w1920"),
+    "R2": ("sens_R2_q05", "sens_R2_q20"),
+}
+T7_SENSITIVITY_K = (1, 5)
+H_SENSITIVITY_PCT = (30, 70)
+
+CI_LABEL = "conditional_exploratory_interval"
+CI_NOTE = (
+    "外折 bootstrap CI 是『固定折與固定選擇下的條件性探索區間』：只重抽來源組，"
+    "不重新執行選擇器；結論限於已曝光 DEV 上的巢狀估計。另報五折選擇頻率。"
+)
+R1B_NOTE = (
+    "R1b 是『固定的不同時間區塊』上的 block-min；區塊依起點切成固定寬度，"
+    "跨多個區塊的長事件仍可在每個區塊各提供近鄰。"
+)
+EVA_DISCLOSURE = (
+    "TSB-AD official Eva 350 appeared in the study's development history; "
+    "this table is the lineage-eligible Eva 343 common valid population."
+)
+
+
+class FailClosedError(RuntimeError):
+    """A NaN/empty/invalid input reached a decision point."""
+
+
+class SelectionSpaceError(ValueError):
+    """A non-whitelisted arm/component was requested by selection or OOF code."""
+
+
+class StoreIntegrityError(ValueError):
+    """The point-score store violates its contract (not a maskable failure)."""
+
+
+def _validate_constants() -> None:
+    base = stream.preregistered_reference_variants()
+    if set(PRIMARY_R) - set(base):
+        raise AssertionError("primary R arms must exist in the stored variant set")
+    if PRIMARY_R != ("R1a", "R1b-x30", "R1b-k3", "R2"):
+        raise AssertionError("primary R whitelist changed")
+    if PRIMARY_H != ("H1", "H2"):
+        raise AssertionError("primary H whitelist changed")
+    if s7.T7_POOL_K != 3 or tuple(stream.T7_POOL_SENSITIVITY) != (1, 3, 5):
+        raise AssertionError("T7 primary/sensitivity k set changed")
+    for variants in R_SENSITIVITY_ARMS.values():
+        for name in variants:
+            if name not in base:
+                raise AssertionError(f"unknown sensitivity arm {name}")
+
+
+_validate_constants()
+
+
+# --------------------------------------------------------------------------
+# Arm naming and the primary/sensitivity separation (S7-A4 §2(c))
+# --------------------------------------------------------------------------
+def visual_arm_key(reference: str | None, use_t7: bool) -> str:
+    """Stored visual arm for a primary (R, T7) setting; anything else is refused."""
+    name = "B0" if reference is None else str(reference)
+    if name != "B0" and name not in PRIMARY_R:
+        raise SelectionSpaceError(
+            f"{reference!r} is not a primary R candidate {PRIMARY_R}"
+        )
+    return name + (T7_SUFFIX if use_t7 else "")
+
+
+def fused_arm_key(visual_key: str, expert: str, pct: int = PRIMARY_FUSION_PCT) -> str:
+    return f"{visual_key}__{expert}_fusion_w{int(pct):02d}"
+
+
+PRIMARY_VISUAL_ARMS = tuple(
+    visual_arm_key(reference, use_t7)
+    for reference in (None, *PRIMARY_R)
+    for use_t7 in (False, True)
+)
+_FUSION_RE = re.compile(r"^(?P<visual>.+)__(?P<expert>H[12])_fusion_w(?P<pct>\d\d)$")
+
+
+def classify_stored_arm(name: str, hydra_available: bool = True) -> str:
+    """primary_visual | primary_expert | primary_fusion | sensitivity."""
+    if name in PRIMARY_VISUAL_ARMS:
+        return "primary_visual"
+    if name in PRIMARY_H:
+        return "primary_expert" if name != "H2" or hydra_available else "sensitivity"
+    match = _FUSION_RE.match(name)
+    if (
+        match
+        and match["visual"] in PRIMARY_VISUAL_ARMS
+        and int(match["pct"]) == PRIMARY_FUSION_PCT
+        and (match["expert"] != "H2" or hydra_available)
+    ):
+        return "primary_fusion"
+    return "sensitivity"
+
+
+@dataclass(frozen=True)
+class ArmCatalog:
+    primary_visual: tuple[str, ...]
+    primary_expert: tuple[str, ...]
+    primary_fusion: tuple[str, ...]
+    sensitivity: tuple[str, ...]
+
+    @property
+    def n_total(self) -> int:
+        return (
+            len(self.primary_visual) + len(self.primary_expert)
+            + len(self.primary_fusion) + len(self.sensitivity)
+        )
+
+    @property
+    def primary(self) -> tuple[str, ...]:
+        return (*self.primary_visual, *self.primary_expert, *self.primary_fusion)
+
+    @staticmethod
+    def from_arm_names(names: Iterable[str], hydra_available: bool) -> "ArmCatalog":
+        groups: dict[str, list[str]] = {
+            "primary_visual": [], "primary_expert": [],
+            "primary_fusion": [], "sensitivity": [],
+        }
+        for name in sorted(set(names)):
+            groups[classify_stored_arm(name, hydra_available)].append(name)
+        catalog = ArmCatalog(**{k: tuple(v) for k, v in groups.items()})
+        experts = ("H1", "H2") if hydra_available else ("H1",)
+        expected_primary = (
+            set(PRIMARY_VISUAL_ARMS) | set(experts)
+            | {fused_arm_key(v, e) for v in PRIMARY_VISUAL_ARMS for e in experts}
+        )
+        if set(catalog.primary) != expected_primary:
+            raise StoreIntegrityError(
+                "stored arm set lacks primary arms: "
+                f"{sorted(expected_primary - set(catalog.primary))}"
+            )
+        return catalog
+
+    def assert_selection_arm(self, name: str) -> None:
+        if name not in self.primary:
+            raise SelectionSpaceError(
+                f"arm {name!r} is a sensitivity/unknown arm and cannot enter selection"
+            )
+
+
+def combination_name(selected: Mapping[str, str | None]) -> str:
+    parts = [selected.get(slot) for slot in ("R", "T", "H")]
+    parts = [part for part in parts if part]
+    return "+".join(parts) if parts else "B0"
+
+
+# --------------------------------------------------------------------------
+# Point-score store loader (verifies, never computes a metric)
+# --------------------------------------------------------------------------
+def _canonical_sha(value: object) -> str:
+    payload = json.dumps(value, sort_keys=True, separators=(",", ":"), default=str)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def pearson_or_one(visual: np.ndarray, expert: np.ndarray) -> float:
+    """Series Pearson; degenerate/NaN counts as 1.0 (not evidence of complementarity)."""
+    v = np.asarray(visual, dtype=np.float64).reshape(-1)
+    e = np.asarray(expert, dtype=np.float64).reshape(-1)
+    if v.shape != e.shape:
+        raise ValueError("visual/expert point score length mismatch")
+    if len(v) >= 2 and np.std(v) > 0 and np.std(e) > 0:
+        corr = float(np.corrcoef(v, e)[0, 1])
+        return corr if np.isfinite(corr) else 1.0
+    return 1.0
+
+
+class PointScoreStore:
+    """Validated view of the S7 streamed point-score store (338 or 193 arms/ID).
+
+    Loader failures that are series-level (missing store, non-finite primary
+    scores) are *recorded* in ``failures`` and later fed to the common mask;
+    contract violations (hash/schema/shape/H-availability inconsistencies)
+    raise ``StoreIntegrityError``.
+    """
+
+    def __init__(
+        self,
+        score_dir: Path,
+        records: Sequence[Mapping],
+        *,
+        verify_all_scores: bool = True,
+        verify_fusion: bool = True,
+        max_failure_fraction: float = s7.FAIL_CLOSED_MAX_FRACTION,
+    ):
+        self.score_dir = Path(score_dir)
+        self.records = [dict(row) for row in records]
+        ids = [str(row["id"]) for row in self.records]
+        if not ids:
+            raise FailClosedError("empty cohort")
+        if len(ids) != len(set(ids)):
+            raise FailClosedError("duplicate cohort IDs")
+        self.all_ids = tuple(ids)
+        self.failures: dict[str, list[dict]] = {}
+        self.meta: dict[str, dict] = {}
+        self.h1_gate_open: dict[str, bool] = {}
+        self._hydra: set[bool] = set()
+        self._arm_names: set[str] | None = None
+        for row in self.records:
+            self._open_one(
+                row, verify_all_scores=verify_all_scores,
+                verify_fusion=verify_fusion,
+            )
+        self.valid_ids = tuple(sid for sid in ids if sid in self.meta)
+        fraction = len(self.failures) / len(ids)
+        if fraction > max_failure_fraction:
+            raise FailClosedError(
+                f"store failures {len(self.failures)}/{len(ids)} ({fraction:.4%}) exceed "
+                f"{max_failure_fraction:.2%}; stop and report to the main model"
+            )
+        if not self.valid_ids:
+            raise FailClosedError("no valid series in the point-score store")
+        if len(self._hydra) != 1:
+            raise StoreIntegrityError(
+                "H2 availability differs between series; it must be global"
+            )
+        self.hydra_available = next(iter(self._hydra))
+        self.catalog = ArmCatalog.from_arm_names(
+            self._arm_names or (), self.hydra_available
+        )
+        self.expected_b0_sha256 = {
+            sid: str(self.meta[sid]["point_scores"]["B0"]["point_score_sha256"])
+            for sid in self.valid_ids
+        }
+
+    # ---- opening -------------------------------------------------------
+    def _directory(self, sid: str) -> Path:
+        return stream.score_store_dir(self.score_dir, sid)
+
+    def _read_arm(self, sid: str, arm: str) -> np.ndarray:
+        entry = self.meta[sid]["point_scores"][arm]
+        values = np.load(
+            self._directory(sid) / str(entry["file"]), allow_pickle=False
+        )
+        if values.dtype != np.float32 or values.ndim != 1:
+            raise StoreIntegrityError(f"{sid}/{arm}: not a float32 vector")
+        return values
+
+    def _open_one(self, row: Mapping, *, verify_all_scores: bool, verify_fusion: bool):
+        sid = str(row["id"])
+        try:
+            meta, _b0 = stream.load_score_store(
+                self.score_dir, sid, verify_all_scores=verify_all_scores,
+                require_expert_scores=True,
+            )
+        except FileNotFoundError as exc:
+            self.failures[sid] = [{"arm": "*store*", "reason": "missing_store",
+                                   "detail": str(exc)}]
+            return
+        expected_length = row.get("T", row.get("series_length"))
+        if expected_length is not None and int(meta["series_length"]) != int(expected_length):
+            raise StoreIntegrityError(
+                f"{sid}: store length {meta['series_length']} != manifest {expected_length}"
+            )
+        availability = meta.get("expert_availability")
+        if (
+            not isinstance(availability, dict)
+            or availability.get("H1") not in ("gated_off", "available")
+            or availability.get("H2") not in ("available", "unavailable")
+        ):
+            raise StoreIntegrityError(f"{sid}: invalid expert_availability {availability!r}")
+        h1_open = availability["H1"] == "available"
+        info = (meta.get("expert_gate_info") or {}).get("H1", {})
+        if "gate_open" in info and bool(info["gate_open"]) != h1_open:
+            raise StoreIntegrityError(f"{sid}: H1 gate_open contradicts expert_availability")
+        hydra = availability["H2"] == "available"
+        arm_names = set(meta["point_scores"])
+        if self._arm_names is not None and self._arm_names != arm_names:
+            raise StoreIntegrityError(f"{sid}: arm set differs from the rest of the store")
+        catalog = ArmCatalog.from_arm_names(arm_names, hydra)
+
+        # Registered before the finiteness scan so that ``_read_arm`` can resolve
+        # entries; removed again if the series is masked.
+        self.meta[sid] = meta
+        arrays = {arm: self._read_arm(sid, arm) for arm in catalog.primary}
+        bad = sorted(arm for arm, v in arrays.items() if not np.isfinite(v).all())
+        if bad:
+            # Series-level failure: excluded from every arm by the common mask.
+            self.failures[sid] = [
+                {"arm": arm, "reason": "non_finite_point_score"} for arm in bad
+            ]
+            del self.meta[sid]
+            return
+        self._arm_names = arm_names
+        self.h1_gate_open[sid] = h1_open
+        self._hydra.add(hydra)
+        if verify_fusion:
+            self._verify_fusion(sid, arrays, availability, hydra)
+
+    def _verify_fusion(self, sid, arrays, availability, hydra) -> None:
+        """Stored H arms must agree with the S7-A4 semantics (no re-fusing B0)."""
+        experts = ("H1", "H2") if hydra else ("H1",)
+        for expert in experts:
+            gated_off = expert == "H1" and availability["H1"] == "gated_off"
+            for visual in PRIMARY_VISUAL_ARMS:
+                stored = arrays[fused_arm_key(visual, expert)]
+                if gated_off:
+                    expected = arrays[visual]
+                else:
+                    expected = np.asarray(
+                        s7.fuse_rank_scores(
+                            arrays[visual], arrays[expert], PRIMARY_FUSION_WEIGHT
+                        ), dtype=np.float32,
+                    )
+                if not np.array_equal(stored, expected):
+                    raise StoreIntegrityError(
+                        f"{sid}: stored {fused_arm_key(visual, expert)} disagrees with "
+                        "recomputed rank fusion / gate-off no-op"
+                    )
+            if gated_off and not np.array_equal(arrays["H1"], arrays["B0"]):
+                raise StoreIntegrityError(
+                    f"{sid}: gated-off H1 file is expected to hold the B0 copy"
+                )
+
+    # ---- primary accessors (the only things selection/OOF code may call) ---
+    def series_length(self, sid: str) -> int:
+        return int(self.meta[str(sid)]["series_length"])
+
+    def visual(self, sid: str, reference: str | None, use_t7: bool) -> np.ndarray:
+        return self._read_arm(str(sid), visual_arm_key(reference, use_t7))
+
+    def b0(self, sid: str) -> np.ndarray:
+        return self._read_arm(str(sid), "B0")
+
+    def expert_active(self, sid: str, expert: str) -> bool:
+        self._check_expert(expert)
+        return True if expert == "H2" else bool(self.h1_gate_open[str(sid)])
+
+    def _check_expert(self, expert: str) -> None:
+        if expert not in PRIMARY_H:
+            raise SelectionSpaceError(f"{expert!r} is not a primary H candidate")
+        if expert == "H2" and not self.hydra_available:
+            raise SelectionSpaceError("H2 is unavailable in this store")
+
+    def expert(self, sid: str, expert: str) -> np.ndarray | None:
+        """Real expert scores, or None when the gate is closed.
+
+        A closed H1 gate must *not* be read back from the stored ``H1.npy``: for
+        gated-off series that file is only a copy of B0 and would otherwise be
+        fused as if it were a real expert.
+        """
+        if not self.expert_active(sid, expert):
+            return None
+        return self._read_arm(str(sid), expert)
+
+    def fused(
+        self, sid: str, reference: str | None, use_t7: bool, expert: str,
+    ) -> np.ndarray:
+        """Current combination fused with ``expert``; closed gate == no-op."""
+        current = self.visual(sid, reference, use_t7)
+        values = self.expert(sid, expert)
+        if values is None:
+            return np.array(current, dtype=np.float32, copy=True)
+        return np.asarray(
+            s7.fuse_rank_scores(current, values, PRIMARY_FUSION_WEIGHT),
+            dtype=np.float32,
+        )
+
+    def combination_score(self, sid: str, selected: Mapping[str, str | None]) -> np.ndarray:
+        reference = selected.get("R")
+        use_t7 = selected.get("T") == "T7"
+        if selected.get("H"):
+            return self.fused(sid, reference, use_t7, str(selected["H"]))
+        return self.visual(sid, reference, use_t7)
+
+    def sensitivity_score(self, sid: str, arm: str) -> np.ndarray:
+        """Section-7 sensitivity arms only; refused for primary arms."""
+        if classify_stored_arm(arm, self.hydra_available) != "sensitivity":
+            raise SelectionSpaceError(f"{arm!r} is not a sensitivity arm")
+        if arm not in self.catalog.sensitivity:
+            raise SelectionSpaceError(f"{arm!r} is not stored")
+        return self._read_arm(str(sid), arm)
+
+    # ---- fingerprints -------------------------------------------------------
+    def fingerprint(self) -> str:
+        rows = []
+        for sid in self.all_ids:
+            path = self._directory(sid) / "meta.json"
+            rows.append([sid, file_sha256(path) if path.is_file() else "MISSING"])
+        return _canonical_sha(rows)
+
+
+def cohort_ids_sha256(records: Sequence[Mapping]) -> str:
+    return hashlib.sha256(
+        "\n".join(sorted(str(row["id"]) for row in records)).encode("utf-8")
+    ).hexdigest()
+
+
+def eva_ids_of(records: Sequence[Mapping]) -> tuple[str, ...]:
+    return tuple(sorted(
+        str(row["id"]) for row in records if str(row["dataset"]) == "TSB-AD-U"
+    ))
+
+
+# --------------------------------------------------------------------------
+# Official metric callable (copy of S7_P1.official_metric_fn's body, unguarded;
+# every call must go through GatedMetric)
+# --------------------------------------------------------------------------
+def make_official_evaluator(
+    data_dir: Path,
+    records_by_id: Mapping[str, Mapping],
+    harness_dir: Path,
+    *,
+    method_name: str = "S7_A4",
+    s4_metrics=None,
+) -> Callable[[str, np.ndarray], dict]:
+    if s4_metrics is None:
+        sys.path.insert(0, str(Path(harness_dir).resolve()))
+        import s4_metrics  # type: ignore
+
+    def evaluate(sid: str, score_f32: np.ndarray) -> dict:
+        row = records_by_id[str(sid)]
+        record = s4_metrics.load_record(Path(data_dir), str(sid))
+        output = s4_metrics.evaluate_one(
+            SimpleNamespace(
+                id=str(sid), dataset=str(row["dataset"]),
+                family=str(row["family"]), train_end=int(row["train_end"]),
+            ),
+            np.asarray(record["label"], dtype=np.uint8),
+            np.asarray(record["x"], dtype=np.float64),
+            {method_name: np.asarray(score_f32, dtype=np.float64)},
+        )
+        result: dict[str, object] = {}
+        errors, status = [], []
+        for item in output:
+            if item["method"] != method_name or item["scope"] != "whole_series":
+                continue
+            if item["metric"] == "official_error":
+                errors.append(str(item["value"]))
+            elif item["metric"] == "official_vus_pr_status":
+                status.append(str(item["value"]))
+            elif item["metric"] in {"VUS-PR", "AUC-PR"}:
+                result[str(item["metric"])] = float(item["value"])
+        if errors:
+            result["metric_status"] = "official_error"
+            result["official_error"] = " | ".join(errors)
+        elif "VUS-PR" not in result:
+            result["metric_status"] = status[0] if status else "missing_VUS-PR_row"
+        elif not np.isfinite(float(result["VUS-PR"])):
+            result["metric_status"] = status[0] if status else "non_finite_VUS-PR"
+        else:
+            result["metric_status"] = "ok"
+        return result
+
+    return evaluate
+
+
+# --------------------------------------------------------------------------
+# Metric table, preflight, common failure mask (S7-A4 §1, S7-A1 §5)
+# --------------------------------------------------------------------------
+def result_value(result: Mapping, sid: str, arm: str, key: str) -> float:
+    """Fail-closed read of one metric from an official-metric result."""
+    status = str(result.get("metric_status", "ok"))
+    if status != "ok":
+        raise FailClosedError(f"{sid}/{arm}: metric status {status}")
+    try:
+        value = float(result[key])
+    except (KeyError, TypeError, ValueError) as exc:
+        raise FailClosedError(f"{sid}/{arm}: missing {key}") from exc
+    if not math.isfinite(value):
+        raise FailClosedError(f"{sid}/{arm}: non-finite {key}")
+    return value
+
+
+class MetricTable:
+    """Per-(series, arm) official-metric results; reads are fail-closed."""
+
+    def __init__(self):
+        self._rows: dict[tuple[str, str], dict] = {}
+
+    def put(self, sid: str, arm: str, result: Mapping) -> None:
+        self._rows[(str(sid), str(arm))] = dict(result)
+
+    def alias(self, sid: str, arm: str, source_arm: str) -> None:
+        self._rows[(str(sid), str(arm))] = self._rows[(str(sid), str(source_arm))]
+
+    def row(self, sid: str, arm: str) -> dict:
+        try:
+            return self._rows[(str(sid), str(arm))]
+        except KeyError as exc:
+            raise FailClosedError(f"{sid}: no metric for arm {arm}") from exc
+
+    def vus(self, sid: str, arm: str) -> float:
+        return result_value(self.row(sid, arm), sid, arm, "VUS-PR")
+
+    def ap(self, sid: str, arm: str) -> float:
+        return result_value(self.row(sid, arm), sid, arm, "AUC-PR")
+
+    def by_arm(self, ids: Iterable[str]) -> dict[str, dict[str, dict]]:
+        out: dict[str, dict[str, dict]] = {}
+        wanted = set(map(str, ids))
+        for (sid, arm), result in self._rows.items():
+            if sid in wanted:
+                out.setdefault(arm, {})[sid] = result
+        return out
+
+
+def primary_metric_arms(hydra_available: bool) -> tuple[str, ...]:
+    experts = ("H1", "H2") if hydra_available else ("H1",)
+    return (
+        *PRIMARY_VISUAL_ARMS,
+        *(fused_arm_key(v, e) for e in experts for v in PRIMARY_VISUAL_ARMS),
+        *(f"expert:{e}" for e in experts),
+    )
+
+
+def compute_primary_metrics(
+    store: PointScoreStore, ids: Iterable[str], gate: GatedMetric,
+    *, scope: str = "phase1_selection",
+) -> MetricTable:
+    """Metrics for every primary arm (10 visual + fused + expert-only arms).
+
+    Gated-off H1 series are *aliased* to the current combination (closed gate
+    == no-op); their stored ``H1.npy`` is never scored as an expert.
+    """
+    table = MetricTable()
+    experts = ("H1", "H2") if store.hydra_available else ("H1",)
+    settings = [
+        (reference, use_t7, visual_arm_key(reference, use_t7))
+        for reference in (None, *PRIMARY_R) for use_t7 in (False, True)
+    ]
+    for sid in map(str, ids):
+        for reference, use_t7, key in settings:
+            table.put(sid, key, gate(
+                sid, store.visual(sid, reference, use_t7), arm=key, scope=scope
+            ))
+        for expert in experts:
+            values = store.expert(sid, expert)
+            if values is not None:
+                table.put(sid, f"expert:{expert}", gate(
+                    sid, values, arm=f"expert:{expert}", scope=scope
+                ))
+            for reference, use_t7, key in settings:
+                fused = fused_arm_key(key, expert)
+                if values is None:
+                    table.alias(sid, fused, key)  # closed gate == no-op
+                    continue
+                table.put(sid, fused, gate(
+                    sid, store.fused(sid, reference, use_t7, expert),
+                    arm=fused, scope=scope,
+                ))
+    return table
+
+
+def common_failure_mask(
+    records: Sequence[Mapping],
+    store_failures: Mapping[str, Sequence[Mapping]],
+    metrics_by_arm: Mapping[str, Mapping[str, Mapping]],
+    *,
+    max_fraction: float = s7.FAIL_CLOSED_MAX_FRACTION,
+    applicable: Mapping[str, set[str]] | None = None,
+) -> tuple[list[Mapping], list[dict]]:
+    """A series failing in *any* arm is removed from *all* arms and counted.
+
+    ``applicable[arm]`` restricts an arm to the series where it is defined (the
+    expert-only arm of a closed H1 gate has no metric by design).
+    """
+    ids = [str(row["id"]) for row in records]
+    if not ids:
+        raise FailClosedError("empty cohort before the common failure mask")
+    if len(ids) != len(set(ids)):
+        raise FailClosedError("duplicate IDs before the common failure mask")
+    failures: dict[str, list[dict]] = {sid: [] for sid in ids}
+    for sid, reasons in store_failures.items():
+        if sid in failures:
+            failures[sid].extend(dict(item) for item in reasons)
+    for arm in sorted(metrics_by_arm):
+        arm_rows = metrics_by_arm[arm]
+        scope = None if applicable is None else applicable.get(arm)
+        for sid in ids:
+            if sid in store_failures or (scope is not None and sid not in scope):
+                continue
+            result = arm_rows.get(sid)
+            if result is None:
+                failures[sid].append({"arm": arm, "reason": "missing_metric_result"})
+                continue
+            status = str(result.get("metric_status", "ok"))
+            if status != "ok":
+                failures[sid].append({
+                    "arm": arm, "reason": status,
+                    "detail": str(result.get("official_error", "")),
+                })
+                continue
+            for key in ("VUS-PR", "AUC-PR"):
+                try:
+                    value = float(result[key])
+                except (KeyError, TypeError, ValueError):
+                    value = float("nan")
+                if not math.isfinite(value):
+                    failures[sid].append({"arm": arm, "reason": f"non_finite_{key}"})
+    excluded = [{"id": sid, "reasons": failures[sid]} for sid in ids if failures[sid]]
+    fraction = len(excluded) / len(ids)
+    if fraction > max_fraction:
+        raise FailClosedError(
+            f"common failure mask excludes {len(excluded)}/{len(ids)} ({fraction:.4%}) "
+            f"> {max_fraction:.2%}; stop and report to the main model"
+        )
+    drop = {row["id"] for row in excluded}
+    retained = [row for row in records if str(row["id"]) not in drop]
+    if not retained:
+        raise FailClosedError("common failure mask left an empty cohort")
+    return retained, excluded
+
+
+# --------------------------------------------------------------------------
+# Fail-closed classification (S7-A4 §2(d)); S7_P1.classify_primary_result is
+# left untouched (it returns POSITIVE_SMALL for NaN input)
+# --------------------------------------------------------------------------
+def _finite(value, name: str) -> float:
+    try:
+        x = float(value)
+    except (TypeError, ValueError) as exc:
+        raise FailClosedError(f"{name} is not numeric: {value!r}") from exc
+    if not math.isfinite(x):
+        raise FailClosedError(f"{name} is not finite")
+    return x
+
+
+def classify_primary_result_strict(
+    delta: float, ci_low: float, ci_high: float, strata_deltas: Mapping[str, float],
+) -> str:
+    delta = _finite(delta, "delta")
+    ci_low = _finite(ci_low, "ci_low")
+    ci_high = _finite(ci_high, "ci_high")
+    if ci_low > ci_high:
+        raise FailClosedError("ci_low > ci_high")
+    if not isinstance(strata_deltas, Mapping):
+        raise FailClosedError("strata_deltas must be a mapping")
+    checked = {name: _finite(strata_deltas.get(name), f"stratum {name}") for name in STRATA}
+    return s7.classify_primary_result(delta, ci_low, ci_high, checked)
+
+
+# --------------------------------------------------------------------------
+# H admission policy (S7-A4 §3)
+# --------------------------------------------------------------------------
+def admission_diagnostics_a4(
+    gap_by_id: Mapping[str, float],
+    active_correlation_by_id: Mapping[str, float],
+    groups_by_id: Mapping[str, str],
+    *,
+    min_active_groups: int = MIN_ACTIVE_GROUPS,
+    gap_threshold: float = ADMISSION_GAP,
+    corr_threshold: float = ADMISSION_CORRELATION,
+) -> dict:
+    """Oracle gap on *all* training series; Pearson median on gate-open series.
+
+    Gate-closed series contribute a gap of exactly 0 (their expert equals the
+    current combination) and are excluded from the correlation median.  The
+    training fold needs at least ``min_active_groups`` source groups holding a
+    gate-open series, otherwise H is recorded as ``active_insufficient``.
+    """
+    gaps = {sid: _finite(v, f"gap[{sid}]") for sid, v in gap_by_id.items()}
+    if not gaps:
+        raise FailClosedError("admission requires at least one training series")
+    active = {
+        sid: _finite(v, f"pearson[{sid}]") for sid, v in active_correlation_by_id.items()
+    }
+    if not set(active) <= set(gaps):
+        raise FailClosedError("active series are not a subset of the training series")
+    gap_macro = s7.group_macro_mean(gaps, groups_by_id)
+    n_active_groups = len({str(groups_by_id[sid]) for sid in active})
+    median = float(np.median(list(active.values()))) if active else float("nan")
+    if n_active_groups < int(min_active_groups):
+        reason = "active_insufficient"
+    elif not gap_macro >= gap_threshold:
+        reason = "gap_below_threshold"
+    elif not median < corr_threshold:
+        reason = "correlation_not_below_threshold"
+    else:
+        reason = "admitted"
+    return {
+        "n_series": len(gaps),
+        "n_active_series": len(active),
+        "n_active_groups": int(n_active_groups),
+        "min_active_groups": int(min_active_groups),
+        "group_macro_oracle_gap": float(gap_macro),
+        "median_active_pearson": median,
+        "gap_threshold": float(gap_threshold),
+        "correlation_threshold": float(corr_threshold),
+        "reason": reason,
+        "admitted": reason == "admitted",
+    }
+
+
+# --------------------------------------------------------------------------
+# Nested R -> T -> H selection on precomputed metrics
+# --------------------------------------------------------------------------
+@dataclass
+class EvalContext:
+    store: PointScoreStore
+    metrics: MetricTable
+    hydra_available: bool
+    _pearson_cache: dict | None = None
+
+    def pearson(self, sid: str, vkey: str, reference, use_t7, expert: str) -> float:
+        if self._pearson_cache is None:
+            self._pearson_cache = {}
+        key = (str(sid), vkey, expert)
+        if key not in self._pearson_cache:
+            values = self.store.expert(sid, expert)
+            if values is None:
+                raise FailClosedError(f"{sid}: correlation requested for a closed gate")
+            self._pearson_cache[key] = pearson_or_one(
+                self.store.visual(sid, reference, use_t7), values
+            )
+        return self._pearson_cache[key]
+
+
+def ordered_candidates(slot: str, hydra_available: bool) -> tuple[str, ...]:
+    if slot == "R":
+        return PRIMARY_R
+    if slot == "T":
+        return PRIMARY_T
+    if slot == "H":
+        return tuple(c for c in PRIMARY_H if c != "H2" or hydra_available)
+    raise SelectionSpaceError(f"unknown slot {slot!r}")
+
+
+def _require_training_cohort(records: Sequence[Mapping]) -> None:
+    if not records:
+        raise FailClosedError("empty training partition")
+    present = {str(row["stratum"]) for row in records}
+    missing = [name for name in STRATA if name not in present]
+    if missing:
+        raise FailClosedError(f"training partition lacks strata {missing}")
+
+
+def nested_select_a4(
+    train_records: Sequence[Mapping], ctx: EvalContext, *, fold: int,
+) -> dict:
+    """One outer-training partition of the fixed R -> T -> H greedy procedure."""
+    _require_training_cohort(train_records)
+    ids = [str(row["id"]) for row in train_records]
+    groups = {str(row["id"]): str(row["group_id"]) for row in train_records}
+    strata = {str(row["id"]): str(row["stratum"]) for row in train_records}
+    metrics = ctx.metrics
+    current_ref: str | None = None
+    use_t7 = False
+    current_key = visual_arm_key(None, False)
+    current_vus = {sid: metrics.vus(sid, current_key) for sid in ids}
+    selected: dict[str, str | None] = {"R": None, "T": None, "H": None}
+    audit: list[dict] = []
+    evaluated_names: list[str] = []
+
+    for slot in ("R", "T", "H"):
+        candidates = ordered_candidates(slot, ctx.hydra_available)
+        candidate_vus: dict[str, dict[str, float]] = {}
+        admission: dict[str, dict] = {}
+        for candidate in candidates:
+            if slot == "R":
+                key = visual_arm_key(candidate, False)
+            elif slot == "T":
+                key = visual_arm_key(current_ref, True)
+            else:
+                gap: dict[str, float] = {}
+                correlation: dict[str, float] = {}
+                for sid in ids:
+                    if not ctx.store.expert_active(sid, candidate):
+                        gap[sid] = 0.0  # closed gate: expert == current combination
+                        continue
+                    expert_vus = metrics.vus(sid, f"expert:{candidate}")
+                    gap[sid] = max(current_vus[sid], expert_vus) - current_vus[sid]
+                    correlation[sid] = ctx.pearson(
+                        sid, current_key, current_ref, use_t7, candidate
+                    )
+                diagnostics = admission_diagnostics_a4(gap, correlation, groups)
+                admission[candidate] = diagnostics
+                if not diagnostics["admitted"]:
+                    continue
+                key = fused_arm_key(current_key, candidate)
+            evaluated_names.append(candidate)
+            candidate_vus[candidate] = {sid: metrics.vus(sid, key) for sid in ids}
+        deltas = {
+            candidate: {
+                sid: values[sid] - current_vus[sid] for sid in ids
+            }
+            for candidate, values in candidate_vus.items()
+        }
+        for candidate, values in deltas.items():
+            for sid, value in values.items():
+                _finite(value, f"delta[{candidate}][{sid}]")
+        if deltas:
+            decision = s7.accept_greedy_candidate(
+                deltas, groups, strata, fold=fold,
+                candidates_in_order=tuple(c for c in candidates if c in deltas),
+            )
+        else:
+            decision = {
+                "fold": int(fold),
+                "bootstrap_seed": s7.BOOTSTRAP_INNER_SEED + int(fold),
+                "evaluated": [], "selected": None, "selected_delta": None,
+            }
+        decision["slot"] = slot
+        decision["admission"] = admission
+        audit.append(decision)
+        picked = decision["selected"]
+        selected[slot] = picked
+        if picked is None:
+            continue
+        if slot == "R":
+            current_ref = picked
+        elif slot == "T":
+            use_t7 = True
+        current_vus = candidate_vus[picked]
+        current_key = (
+            visual_arm_key(current_ref, use_t7) if slot != "H"
+            else fused_arm_key(current_key, picked)
+        )
+    return {
+        "fold": int(fold),
+        "selected": selected,
+        "current_ref": current_ref,
+        "use_t7": use_t7,
+        "final_arm_key": current_key,
+        "combination": combination_name(selected),
+        "train_ids": ids,
+        "train_vus": current_vus,
+        "selection_audit": audit,
+        "evaluated_components": evaluated_names,
+    }
+
+
+def select_final_a4(records: Sequence[Mapping], ctx: EvalContext) -> dict:
+    """Full-pool selection with the S7-A1 §4 fold number 0."""
+    return nested_select_a4(records, ctx, fold=s7.FINAL_SELECTION_FOLD)
+
+
+def _selected_arm_key(selected: Mapping[str, str | None]) -> str:
+    key = visual_arm_key(selected.get("R"), selected.get("T") == "T7")
+    return fused_arm_key(key, str(selected["H"])) if selected.get("H") else key
+
+
+def nested_outer_evaluate_a4(
+    records: Sequence[Mapping], ctx: EvalContext,
+) -> dict:
+    """Evaluate the whole selection flow on held-out source-group folds."""
+    folds = s7.make_outer_folds(records)
+    by_id = {str(row["id"]): row for row in records}
+    metrics = ctx.metrics
+    oof: list[dict] = []
+    fold_audit: list[dict] = []
+    component_counts = {name: 0 for name in PRIMARY_COMPONENTS}
+    combination_counts: dict[str, int] = {}
+    for fold in range(1, s7.OUTER_FOLDS + 1):
+        test_ids = sorted(folds[fold])
+        if not test_ids:
+            raise FailClosedError(f"outer fold {fold} has no test series")
+        test_set = set(test_ids)
+        train = [row for row in records if str(row["id"]) not in test_set]
+        choice = nested_select_a4(train, ctx, fold=fold)
+        for name in choice["selected"].values():
+            if name is not None:
+                component_counts[name] += 1
+        combination_counts[choice["combination"]] = (
+            combination_counts.get(choice["combination"], 0) + 1
+        )
+        fold_audit.append({
+            "fold": fold, "n_train_ids": len(train), "n_test_ids": len(test_ids),
+            "selected": choice["selected"], "combination": choice["combination"],
+            "selection_audit": choice["selection_audit"],
+        })
+        arm_key = choice["final_arm_key"]
+        h_name = choice["selected"]["H"]
+        for sid in test_ids:
+            row = by_id[sid]
+            base_vus = metrics.vus(sid, "B0")
+            combo_vus = metrics.vus(sid, arm_key)
+            oof.append({
+                "id": sid,
+                "group_id": str(row["group_id"]),
+                "fold": fold,
+                "stratum": str(row["stratum"]),
+                "selected_R": choice["selected"]["R"],
+                "selected_T": choice["selected"]["T"],
+                "selected_H": h_name,
+                "h_active": (
+                    ctx.store.expert_active(sid, h_name) if h_name else False
+                ),
+                "B0_VUS-PR": base_vus,
+                "combo_VUS-PR": combo_vus,
+                "delta_VUS-PR": combo_vus - base_vus,
+                "B0_AP": metrics.ap(sid, "B0"),
+                "combo_AP": metrics.ap(sid, arm_key),
+            })
+    if len(oof) != len(records) or len({r["id"] for r in oof}) != len(records):
+        raise AssertionError("outer fold assignment did not evaluate each ID once")
+    return {
+        "oof": oof,
+        "fold_audit": fold_audit,
+        "component_selection_counts": component_counts,
+        "combination_selection_counts": combination_counts,
+        "n_folds": s7.OUTER_FOLDS,
+    }
+
+
+def single_component_rows(
+    records: Sequence[Mapping], ctx: EvalContext,
+) -> list[dict]:
+    """Descriptive per-component difference vs B0 (no selection involved)."""
+    rows = []
+    specs: list[tuple[str, str]] = [(r, visual_arm_key(r, False)) for r in PRIMARY_R]
+    specs.append(("T7", visual_arm_key(None, True)))
+    for expert in ("H1", "H2"):
+        if expert == "H2" and not ctx.hydra_available:
+            continue
+        specs.append((expert, fused_arm_key("B0", expert)))
+    for row in records:
+        sid = str(row["id"])
+        base = ctx.metrics.vus(sid, "B0")
+        for component, arm in specs:
+            value = ctx.metrics.vus(sid, arm)
+            rows.append({
+                "id": sid, "group_id": str(row["group_id"]),
+                "stratum": str(row["stratum"]), "component": component,
+                "B0_VUS-PR": base, "component_VUS-PR": value,
+                "delta_VUS-PR": value - base,
+            })
+    return rows
+
+
+def _bootstrap_summary(
+    deltas: Mapping[str, float], groups: Mapping[str, str],
+) -> dict:
+    estimate, low, high, _ = s7.paired_group_bootstrap(
+        deltas, groups, replicates=s7.BOOTSTRAP_OUTER, seed=s7.BOOTSTRAP_OUTER_SEED,
+    )
+    for name, value in (("estimate", estimate), ("ci95_low", low), ("ci95_high", high)):
+        _finite(value, name)
+    return {
+        "delta": float(estimate), "ci95_low": float(low), "ci95_high": float(high),
+        "n_series": len(deltas), "n_groups": len({groups[s] for s in deltas}),
+    }
+
+
+def summarize_oof_a4(oof_rows: Sequence[Mapping]) -> dict:
+    if not oof_rows:
+        raise FailClosedError("empty OOF set")
+    deltas = {str(r["id"]): _finite(r["delta_VUS-PR"], "delta") for r in oof_rows}
+    groups = {str(r["id"]): str(r["group_id"]) for r in oof_rows}
+    strata = {str(r["id"]): str(r["stratum"]) for r in oof_rows}
+    overall = _bootstrap_summary(deltas, groups)
+    stratum_estimates = {}
+    stratum_cis = {}
+    for name in STRATA:
+        subset = {sid: v for sid, v in deltas.items() if strata[sid] == name}
+        if not subset:
+            raise FailClosedError(f"OOF set has no series in stratum {name}")
+        stratum_cis[name] = _bootstrap_summary(subset, groups)
+        stratum_estimates[name] = stratum_cis[name]["delta"]
+    ap_deltas = {
+        str(r["id"]): _finite(r["combo_AP"], "AP") - _finite(r["B0_AP"], "AP")
+        for r in oof_rows
+    }
+    return {
+        "n_series": len(oof_rows),
+        "n_groups": overall["n_groups"],
+        "delta_VUS-PR": overall["delta"],
+        "ci95_low": overall["ci95_low"],
+        "ci95_high": overall["ci95_high"],
+        "ci_label": CI_LABEL,
+        "ci_note": CI_NOTE,
+        "strata_delta_VUS-PR": stratum_estimates,
+        "strata_conditional_ci": stratum_cis,
+        "group_macro_delta_AP": s7.group_macro_mean(ap_deltas, groups),
+        "decision": classify_primary_result_strict(
+            overall["delta"], overall["ci95_low"], overall["ci95_high"],
+            stratum_estimates,
+        ),
+    }
+
+
+def summarize_single_components(rows: Sequence[Mapping]) -> dict:
+    out = {}
+    for component in sorted({r["component"] for r in rows}):
+        subset = [r for r in rows if r["component"] == component]
+        deltas = {str(r["id"]): float(r["delta_VUS-PR"]) for r in subset}
+        groups = {str(r["id"]): str(r["group_id"]) for r in subset}
+        summary = _bootstrap_summary(deltas, groups)
+        summary["ci_label"] = CI_LABEL
+        out[component] = summary
+    return out
+
+
+# --------------------------------------------------------------------------
+# Descriptive R x T7 interaction (S7-A4 §4); never enters selection
+# --------------------------------------------------------------------------
+def interaction_table(records: Sequence[Mapping], metrics: MetricTable) -> list[dict]:
+    """J(R,T)=M(R,T)-M(R,0)-M(0,T)+M(0,0), M = source-group macro VUS-PR."""
+    if not records:
+        raise FailClosedError("empty cohort for the interaction table")
+    levels = (None, *PRIMARY_R)
+    rows: list[dict] = []
+    scopes = [("ALL", list(records))] + [
+        (name, [r for r in records if str(r["stratum"]) == name]) for name in STRATA
+    ]
+    for scope, subset in scopes:
+        if not subset:
+            raise FailClosedError(f"interaction scope {scope} is empty")
+        groups = {str(r["id"]): str(r["group_id"]) for r in subset}
+        ids = list(groups)
+
+        def macro(reference, use_t7) -> float:
+            key = visual_arm_key(reference, use_t7)
+            return s7.group_macro_mean({s: metrics.vus(s, key) for s in ids}, groups)
+
+        base = macro(None, False)
+        m_t = macro(None, True)
+        for reference in levels:
+            m_r = macro(reference, False)
+            m_rt = macro(reference, True)
+            j = m_rt - m_r - m_t + base
+            per_series = {
+                s: (
+                    metrics.vus(s, visual_arm_key(reference, True))
+                    - metrics.vus(s, visual_arm_key(reference, False))
+                    - metrics.vus(s, visual_arm_key(None, True))
+                    + metrics.vus(s, "B0")
+                )
+                for s in ids
+            }
+            if reference is None:
+                ci = {"ci95_low": 0.0, "ci95_high": 0.0}
+            else:
+                boot = _bootstrap_summary(per_series, groups)
+                ci = {"ci95_low": boot["ci95_low"], "ci95_high": boot["ci95_high"]}
+            rows.append({
+                "scope": scope,
+                "R": reference or "none",
+                "M(R,0)": m_r, "M(R,T7)": m_rt,
+                "M(0,T7)": m_t, "M(0,0)": base,
+                "T7_effect_given_R": m_rt - m_r,
+                "J": j, **ci,
+                "n_series": len(ids), "n_groups": len(set(groups.values())),
+                "descriptive_only": True,
+                "ci_label": CI_LABEL,
+            })
+    return rows
+
+
+# --------------------------------------------------------------------------
+# Common-population Eva table (S7-A4 §1)
+# --------------------------------------------------------------------------
+def build_common_eva_table(
+    rows_by_method: Mapping[str, Mapping[str, Mapping]],
+    *,
+    population_ids: Iterable[str],
+    group_by_id: Mapping[str, str],
+    methods: Sequence[str],
+    reference_method: str = "B0_PCW_x30",
+    population_label: str = "Eva343_lineage_eligible_common_valid",
+    expected_population: int | None = EXPECTED_EVA_POPULATION,
+    max_exclusion_fraction: float = s7.FAIL_CLOSED_MAX_FRACTION,
+    comparable_to_eva343: bool = True,
+    preexcluded_ids: Iterable[str] = (),
+) -> dict:
+    """Fix the population first; drop any series missing/NaN in *any* arm from all arms.
+
+    ``preexcluded_ids`` are series already removed (and counted against the 2 %
+    cap on the 589-ID pool) by the global common failure mask.  They stay in the
+    fixed population, are reported as excluded, and do not count again toward the
+    table-level cap, which applies to the *additional* table-level exclusions.
+    """
+    population = tuple(str(sid) for sid in population_ids)
+    if len(population) != len(set(population)):
+        raise FailClosedError("duplicate IDs in the table population")
+    if expected_population is not None and len(population) != int(expected_population):
+        raise FailClosedError(
+            f"table population has {len(population)} IDs, expected {expected_population}"
+        )
+    if not population:
+        raise FailClosedError("empty table population")
+    methods = tuple(methods)
+    if reference_method not in methods:
+        raise FailClosedError("reference method must be one of the compared methods")
+    reasons: dict[str, list[dict]] = {sid: [] for sid in population}
+    pre = {str(s) for s in preexcluded_ids} & set(population)
+    for sid in pre:
+        reasons[sid].append({"method": "*all*", "reason": "global_common_failure_mask"})
+    for method in methods:
+        values = rows_by_method.get(method, {})
+        for sid in population:
+            if sid in pre:
+                continue
+            row = values.get(sid)
+            if row is None:
+                reasons[sid].append({"method": method, "reason": "missing"})
+                continue
+            if str(row.get("metric_status", "ok")) != "ok":
+                reasons[sid].append({"method": method, "reason": str(row["metric_status"])})
+                continue
+            try:
+                value = float(row["VUS-PR"])
+            except (KeyError, TypeError, ValueError):
+                value = float("nan")
+            if not math.isfinite(value):
+                reasons[sid].append({"method": method, "reason": "non_finite_VUS-PR"})
+    excluded = [{"id": sid, "reasons": reasons[sid]} for sid in population if reasons[sid]]
+    additional = [e for e in excluded if e["id"] not in pre]
+    fraction = len(additional) / len(population)
+    if fraction > max_exclusion_fraction:
+        raise FailClosedError(
+            f"{population_label}: common exclusion {len(additional)}/{len(population)} "
+            f"({fraction:.4%}) > {max_exclusion_fraction:.2%}; stop and report"
+        )
+    common = tuple(sid for sid in population if not reasons[sid])
+    if not common:
+        raise FailClosedError(f"{population_label}: no common valid series")
+    for sid in common:
+        if sid not in group_by_id:
+            raise FailClosedError(f"{sid}: missing source group")
+    out_rows = []
+    per_method: dict[str, dict[str, float]] = {}
+    for method in methods:
+        values = {sid: float(rows_by_method[method][sid]["VUS-PR"]) for sid in common}
+        per_method[method] = values
+        out_rows.append({
+            "method": method,
+            "population": population_label,
+            "n_population": len(population),
+            "n_common_valid": len(common),
+            "n_excluded_common": len(excluded),
+            "series_mean_VUS-PR": float(np.mean(list(values.values()))),
+            "source_group_macro_VUS-PR": s7.group_macro_mean(values, group_by_id),
+            "n_source_groups": len({group_by_id[sid] for sid in common}),
+        })
+    paired = []
+    if comparable_to_eva343:
+        base = per_method[reference_method]
+        for method in methods:
+            if method == reference_method:
+                continue
+            delta = {sid: per_method[method][sid] - base[sid] for sid in common}
+            paired.append({
+                "method": method, "reference": reference_method,
+                "series_mean_delta": float(np.mean(list(delta.values()))),
+                "source_group_macro_delta": s7.group_macro_mean(delta, group_by_id),
+                "n_common_valid": len(common),
+            })
+    return {
+        "population_label": population_label,
+        "comparable_to_eva343": bool(comparable_to_eva343),
+        "n_population": len(population),
+        "n_common_valid": len(common),
+        "common_ids": list(common),
+        "excluded": excluded,
+        "n_excluded_global_mask": len(pre),
+        "n_excluded_table_level": len(additional),
+        "rows": out_rows,
+        "paired_vs_reference": paired,
+        "disclosure": EVA_DISCLOSURE,
+        "historical_note": (
+            None if comparable_to_eva343 else
+            "歷史參照（Eva 350）：不得與 Eva 343 表直接相減或排名。"
+        ),
+    }
+
+
+# --------------------------------------------------------------------------
+# Sensitivity (Section 7): reported only, never part of selection
+# --------------------------------------------------------------------------
+def sensitivity_report(
+    records: Sequence[Mapping], ctx: EvalContext, final: Mapping,
+    gate: GatedMetric,
+) -> list[dict]:
+    store, metrics = ctx.store, ctx.metrics
+    ids = [str(r["id"]) for r in records]
+    groups = {str(r["id"]): str(r["group_id"]) for r in records}
+    strata = {str(r["id"]): str(r["stratum"]) for r in records}
+    selected = final["selected"]
+    final_key = final["final_arm_key"]
+    ref, has_t7, h = selected["R"], selected["T"] == "T7", selected["H"]
+    cache: dict[tuple[str, str], dict] = {}
+
+    def metric(sid: str, arm: str) -> dict:
+        if (sid, arm) not in cache:
+            cache[(sid, arm)] = gate(
+                sid, store.sensitivity_score(sid, arm), arm=arm,
+                scope="phase1_sensitivity",
+            )
+        return cache[(sid, arm)]
+
+    def vus(sid: str, arm: str) -> float:
+        return result_value(metric(sid, arm), sid, arm, "VUS-PR")
+
+    def summarize(arm: str, baseline: Callable[[str], float]) -> dict:
+        deltas = {sid: vus(sid, arm) - baseline(sid) for sid in ids}
+        out = _bootstrap_summary(deltas, groups)
+        out["strata_delta"] = {
+            name: s7.stratum_macro_mean(deltas, groups, strata, name) for name in STRATA
+        }
+        out["ci_label"] = CI_LABEL
+        return out
+
+    entries: list[dict] = []
+
+    def add(setting, kind, arm, counterpart_key):
+        entry = {
+            "setting": setting, "kind": kind, "arm": arm,
+            "vs_B0": summarize(arm, lambda s: metrics.vus(s, "B0")),
+            "vs_primary_counterpart": summarize(
+                arm, lambda s: metrics.vus(s, counterpart_key)
+            ),
+            "counterpart_arm": counterpart_key,
+            "descriptive_only": True,
+        }
+        entries.append(entry)
+
+    for reference, variants in R_SENSITIVITY_ARMS.items():
+        for variant in variants:
+            add(f"R:{variant}", "single", variant, visual_arm_key(reference, False))
+            if ref == reference:
+                arm = variant + (T7_SUFFIX if has_t7 else "")
+                if h:
+                    arm = fused_arm_key(arm, h)
+                add(f"R:{variant}", "on_final_combination", arm, final_key)
+    for k in T7_SENSITIVITY_K:
+        add(f"T7:k{k}", "single", f"B0__T7_k{k}", visual_arm_key(None, True))
+        if has_t7:
+            arm = f"{ref or 'B0'}__T7_k{k}"
+            if h:
+                arm = fused_arm_key(arm, h)
+            add(f"T7:k{k}", "on_final_combination", arm, final_key)
+    for expert in ("H1", "H2"):
+        if expert == "H2" and not ctx.hydra_available:
+            continue
+        for pct in H_SENSITIVITY_PCT:
+            add(
+                f"{expert}:w{pct}", "single", fused_arm_key("B0", expert, pct),
+                fused_arm_key("B0", expert),
+            )
+            if h == expert:
+                add(
+                    f"{expert}:w{pct}", "on_final_combination",
+                    fused_arm_key(visual_arm_key(ref, has_t7), expert, pct), final_key,
+                )
+    return entries
+
+
+# --------------------------------------------------------------------------
+# Descriptive mechanism metrics (halo profile, fixed-budget recall)
+# --------------------------------------------------------------------------
+def descriptive_mechanism(
+    oof_rows: Sequence[Mapping], store: PointScoreStore,
+    label_fn: Callable[[str], np.ndarray], lock: EvaluationLock,
+) -> dict:
+    """Stage-6 halo / candidate-budget recall for B0 and the OOF combination."""
+    lock.authorize(arm="combo", scope="phase1_mechanism", what="label-dependent mechanism metric")
+    halo = {"B0": {}, "combo": {}}
+    recall: dict[str, dict[str, dict[str, float]]] = {"B0": {}, "combo": {}}
+    groups = {}
+    for row in oof_rows:
+        sid = str(row["id"])
+        groups[sid] = str(row["group_id"])
+        labels = np.asarray(label_fn(sid), dtype=np.uint8)
+        selected = {"R": row["selected_R"], "T": row["selected_T"], "H": row["selected_H"]}
+        for name, score in (
+            ("B0", store.b0(sid)), ("combo", store.combination_score(sid, selected)),
+        ):
+            profile = s7.halo_distance_profile(score, labels)
+            if profile["status"] == "defined":
+                halo[name][sid] = float(profile["primary_halo"])
+            budget = s7.fixed_candidate_budget_recall(score, labels)
+            recall[name][sid] = {
+                f"event_recall@{item['p']}": float(item["event_recall"]) for item in budget
+            }
+
+    def macro(values: Mapping[str, float]) -> float:
+        return s7.group_macro_mean(values, groups) if values else float("nan")
+
+    both = sorted(set(halo["B0"]) & set(halo["combo"]))
+    halo_delta = {sid: halo["combo"][sid] - halo["B0"][sid] for sid in both}
+    recall_out = {}
+    keys = sorted({k for per in recall["B0"].values() for k in per})
+    for key in keys:
+        entry = {}
+        for name in ("B0", "combo"):
+            vals = {s: per[key] for s, per in recall[name].items() if math.isfinite(per.get(key, float("nan")))}
+            entry[name] = macro(vals)
+        recall_out[key] = entry
+    return {
+        "descriptive_only": True,
+        "halo_primary": {
+            "B0": macro(halo["B0"]), "combo": macro(halo["combo"]),
+            "paired_delta_defined_in_both": macro(halo_delta),
+            "n_defined_B0": len(halo["B0"]), "n_defined_combo": len(halo["combo"]),
+            "n_paired": len(both),
+        },
+        "fixed_budget_event_recall_group_macro": recall_out,
+    }
+
+
+# --------------------------------------------------------------------------
+# B0 endpoint-parity artefact check (store-based; replaces the token-cache check)
+# --------------------------------------------------------------------------
+def check_parity_against_store(
+    parity: Mapping, records: Sequence[Mapping], store: PointScoreStore,
+) -> dict:
+    """Validate the Stage 7 B0 parity JSON against this cohort and this store."""
+    if parity.get("status") != "passed":
+        raise FailClosedError("S7 B0 endpoint parity has not passed")
+    ids = {str(r["id"]) for r in records}
+    if int(parity.get("n_compared_ids", -1)) != len(ids):
+        raise FailClosedError(
+            f"parity cohort size {parity.get('n_compared_ids')} != {len(ids)}"
+        )
+    if int(parity.get("n_over_tolerance", -1)) != 0 or int(parity.get("n_pending_ids", -1)) != 0:
+        raise FailClosedError("parity has over-tolerance or pending IDs")
+    if float(parity.get("tolerance", float("inf"))) > B0_PARITY_TOLERANCE:
+        raise FailClosedError("parity tolerance exceeds 1e-6")
+    max_diff = float(parity.get("max_absolute_difference", float("inf")))
+    if not math.isfinite(max_diff) or max_diff > B0_PARITY_TOLERANCE:
+        raise FailClosedError("parity max difference exceeds 1e-6")
+    rows = parity.get("per_series_B0_only")
+    if not isinstance(rows, list):
+        raise FailClosedError("parity lacks per-series rows")
+    by_id = {str(row.get("id")): row for row in rows}
+    if len(by_id) != len(rows) or set(by_id) != ids:
+        raise FailClosedError("parity per-series IDs do not match the cohort")
+    for sid, row in by_id.items():
+        if row.get("status") != "ok":
+            raise FailClosedError(f"{sid}: parity row not ok")
+        undefined = bool(row.get("both_undefined"))
+        if undefined:
+            if str(row.get("metric_status", "")) != "undefined_no_positive_events":
+                raise FailClosedError(f"{sid}: invalid undefined parity row")
+        else:
+            if str(row.get("metric_status", "")) != "ok":
+                raise FailClosedError(f"{sid}: non-ok parity metric status")
+            diff = float(row.get("absolute_difference", float("nan")))
+            if not math.isfinite(diff) or diff > B0_PARITY_TOLERANCE:
+                raise FailClosedError(f"{sid}: parity difference exceeds 1e-6")
+        if sid in store.meta:
+            meta = store.meta[sid]
+            if (
+                row.get("token_sha256") != meta.get("token_sha256")
+                or row.get("image_sha256") != meta.get("image_sha256")
+            ):
+                raise FailClosedError(f"{sid}: parity row is stale relative to the store")
+    return {"n_ids": len(ids), "max_absolute_difference": max_diff}
+
+
+# --------------------------------------------------------------------------
+# B0-only (locked) report and the Phase 1 orchestration
+# --------------------------------------------------------------------------
+def run_b0_only(
+    records: Sequence[Mapping], store: PointScoreStore, gate: GatedMetric,
+    *, s4_b0_vus: Mapping[str, float] | None = None,
+    tolerance: float = B0_PARITY_TOLERANCE,
+) -> dict:
+    """The only evaluation allowed while locked: B0 official metrics (parity)."""
+    rows = []
+    for sid in store.valid_ids:
+        result = gate(sid, store.b0(sid), arm="B0", scope="b0_parity")
+        row = {"id": sid, "metric_status": str(result.get("metric_status", "ok")),
+               "VUS-PR": result.get("VUS-PR")}
+        if s4_b0_vus is not None and sid in s4_b0_vus:
+            ours, theirs = result.get("VUS-PR"), s4_b0_vus[sid]
+            if ours is not None and math.isfinite(float(ours)) and math.isfinite(float(theirs)):
+                row["abs_diff_vs_s4"] = abs(float(ours) - float(theirs))
+        rows.append(row)
+    over = [r["id"] for r in rows if r.get("abs_diff_vs_s4", 0.0) > tolerance]
+    return {
+        "mode": "b0_only_locked",
+        "n_series": len(rows),
+        "n_over_tolerance": len(over),
+        "over_tolerance_ids": over,
+        "tolerance": tolerance,
+        "rows": rows,
+    }
+
+
+def run_phase1(
+    records: Sequence[Mapping],
+    store: PointScoreStore,
+    gate: GatedMetric,
+    lock: EvaluationLock,
+    *,
+    eva_baselines: Mapping[str, Mapping[str, Mapping]] | None = None,
+    label_fn: Callable[[str], np.ndarray] | None = None,
+    expected_eva_population: int | None = EXPECTED_EVA_POPULATION,
+    include_sensitivity: bool = True,
+    include_mechanism: bool = True,
+) -> dict:
+    """Store -> mask -> 5-fold selection -> OOF -> final -> Eva-343 table."""
+    # The very first action: refuse everything while the lock is closed.
+    lock.authorize(arm="phase1", scope="phase1_selection", what="Phase 1 selection")
+    ledger = lock.ledger
+    records = [dict(r) for r in records]
+    eva_population = eva_ids_of(records)
+    group_by_id_all = {str(r["id"]): str(r["group_id"]) for r in records}
+
+    table = compute_primary_metrics(store, store.valid_ids, gate)
+    arms = table.by_arm(store.valid_ids)
+    applicable = {
+        f"expert:{expert}": {
+            sid for sid in store.valid_ids if store.expert_active(sid, expert)
+        }
+        for expert in (("H1", "H2") if store.hydra_available else ("H1",))
+    }
+    retained, excluded = common_failure_mask(
+        records, store.failures, arms, applicable=applicable,
+    )
+    ledger.record(
+        "common_failure_mask", n_pool=len(records), n_retained=len(retained),
+        n_excluded=len(excluded), excluded=[
+            {"id": e["id"], "reasons": e["reasons"][:3]} for e in excluded
+        ],
+    )
+    ctx = EvalContext(store=store, metrics=table, hydra_available=store.hydra_available)
+
+    outer = nested_outer_evaluate_a4(retained, ctx)
+    summary = summarize_oof_a4(outer["oof"])
+    final = select_final_a4(retained, ctx)
+    singles = single_component_rows(retained, ctx)
+    interaction = interaction_table(retained, table)
+    ledger.record(
+        "selection_done", combination=final["combination"],
+        fold_combinations=outer["combination_selection_counts"],
+        decision=summary["decision"],
+    )
+
+    # Eva-343 common-population table.
+    final_key = final["final_arm_key"]
+    final_method = f"Final_{final['combination']}"
+    retained_ids = {str(r["id"]) for r in retained}
+    rows_by_method: dict[str, dict[str, dict]] = {
+        "B0_PCW_x30": {}, final_method: {},
+    }
+    methods = ["B0_PCW_x30"]
+    s4_crosscheck = None
+    omitted = [
+        m for m in s7.OFFICIAL_EVA_METHODS[1:]
+        if m != "HYDRA" and m not in (eva_baselines or {})
+    ]
+    for method in s7.OFFICIAL_EVA_METHODS[1:]:
+        if method != "HYDRA" and method in (eva_baselines or {}):
+            methods.append(method)
+            rows_by_method[method] = {
+                sid: eva_baselines[method][sid] for sid in eva_population
+                if sid in eva_baselines[method]
+            }
+    if store.hydra_available:
+        methods.append("HYDRA")
+        rows_by_method["HYDRA"] = {}
+    methods.append(final_method)
+    for sid in eva_population:
+        if sid not in retained_ids:
+            continue
+        rows_by_method["B0_PCW_x30"][sid] = table.row(sid, "B0")
+        rows_by_method[final_method][sid] = table.row(sid, final_key)
+        if store.hydra_available:
+            rows_by_method["HYDRA"][sid] = table.row(sid, "expert:H2")
+    s4_b0 = (eva_baselines or {}).get("B0_PCW_x30")
+    if s4_b0:
+        diffs = [
+            abs(float(s4_b0[sid]["VUS-PR"]) - table.vus(sid, "B0"))
+            for sid in eva_population
+            if sid in retained_ids and sid in s4_b0
+            and math.isfinite(float(s4_b0[sid]["VUS-PR"]))
+        ]
+        s4_crosscheck = max(diffs) if diffs else None
+        if s4_crosscheck is not None and s4_crosscheck > B0_PARITY_TOLERANCE:
+            raise FailClosedError(
+                f"pipeline B0 differs from the S4_BENCH PCW_x30 table by {s4_crosscheck}"
+            )
+    eva = build_common_eva_table(
+        rows_by_method, population_ids=eva_population, group_by_id=group_by_id_all,
+        methods=methods, expected_population=expected_eva_population,
+        preexcluded_ids=[s for s in eva_population if s not in retained_ids],
+    )
+    eva["s4_b0_crosscheck_max_abs_diff"] = s4_crosscheck
+    eva["omitted_legacy_methods"] = omitted
+
+    result = {
+        "schema": "s7-a4-phase1-result-v1",
+        "wording": {"R1b": R1B_NOTE, "outer_ci": CI_NOTE},
+        "cohort": {
+            "n_pool": len(records), "n_retained": len(retained),
+            "n_excluded": len(excluded), "excluded": excluded,
+            "n_eva_population": len(eva_population),
+        },
+        "hydra_available": store.hydra_available,
+        "arm_catalog": {
+            "n_stored_arms": store.catalog.n_total,
+            "n_primary_arms": len(store.catalog.primary),
+            "n_sensitivity_arms": len(store.catalog.sensitivity),
+            "selection_space": list(PRIMARY_COMPONENTS if store.hydra_available
+                                    else tuple(c for c in PRIMARY_COMPONENTS if c != "H2")),
+        },
+        "outer": {
+            "summary": summary,
+            "component_selection_counts": outer["component_selection_counts"],
+            "combination_selection_counts": outer["combination_selection_counts"],
+            "n_folds": outer["n_folds"],
+            "fold_audit": outer["fold_audit"],
+            "oof": outer["oof"],
+        },
+        "single_components": summarize_single_components(singles),
+        "single_component_rows": singles,
+        "final": {
+            "selected": final["selected"], "combination": final["combination"],
+            "bootstrap_seed": s7.BOOTSTRAP_INNER_SEED + s7.FINAL_SELECTION_FOLD,
+            "selection_audit": final["selection_audit"],
+            "final_arm_key": final_key,
+        },
+        "interaction_R_x_T7": interaction,
+        "eva343_table": eva,
+    }
+    if include_sensitivity:
+        result["sensitivity"] = sensitivity_report(retained, ctx, final, gate)
+    if include_mechanism and label_fn is not None:
+        result["mechanism"] = descriptive_mechanism(
+            outer["oof"], store, label_fn, lock
+        )
+    return result
+
+
+# --------------------------------------------------------------------------
+# Serialization helpers
+# --------------------------------------------------------------------------
+def json_safe(value):
+    if isinstance(value, dict):
+        return {str(k): json_safe(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [json_safe(v) for v in value]
+    if isinstance(value, (np.floating, float)):
+        x = float(value)
+        return x if math.isfinite(x) else None
+    if isinstance(value, np.integer):
+        return int(value)
+    if isinstance(value, np.bool_):
+        return bool(value)
+    return value
+
+
+def write_result(result: Mapping, output_dir: Path) -> dict[str, Path]:
+    import pandas as pd
+
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    paths = {"json": output_dir / "s7_a4_result.json"}
+    paths["json"].write_text(
+        json.dumps(
+            json_safe(result), indent=2, sort_keys=True, allow_nan=False,
+            ensure_ascii=False,
+        ) + "\n",
+        encoding="utf-8",
+    )
+    tables = {
+        "oof": result["outer"]["oof"],
+        "interaction": result["interaction_R_x_T7"],
+        "eva343": result["eva343_table"]["rows"],
+        "single_components": result["single_component_rows"],
+    }
+    for name, rows in tables.items():
+        paths[name] = output_dir / f"s7_a4_{name}.csv"
+        pd.DataFrame(rows).to_csv(paths[name], index=False)
+    return paths
