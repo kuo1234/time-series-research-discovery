@@ -106,3 +106,7 @@
 - **P5 開發增益的寫法（R10 P5-2）**：「三種子 EGR-RR 集成相對 PCW_x30 的 VUS-PR 增益是 .0996（已曝光開發池的來源組外測）；但相對同監督基準與打亂 RR 對照的增量未達預定條件，相對 EGR-old 在已曝光的 INCART 上退化，所以依預登記停止。」
   - 不把 +.100 全部歸因於 RR，也不把 STOP 寫成「監督讀出無用」。
   - UCR 分層的探索性正向訊號（RR−shuffle +.073、RR−old +.080）保留為描述。
+- **R10 P5-7 補件（`15a64a1`）**：
+  - P5 實際執行的程式碼（`agents/S5_P5/code_executed/`，45 個檔案附 SHA-256）與逐序列小型工件（`results_final/artifacts/`，122 個檔案附 SHA-256，約 8.7 MiB）已 commit；說明在 `ARTIFACTS_README.md`。
+  - 驗證：複製的原始碼與遠端原件逐檔相符；P-REF 示範對比重算差為 0。
+  - 已知限制：fold1 一份 EGR-old 舊版收據記載的程式 hash（`bc8bc36d…`），在可取得的來源中找不到相符版本，已揭露。
