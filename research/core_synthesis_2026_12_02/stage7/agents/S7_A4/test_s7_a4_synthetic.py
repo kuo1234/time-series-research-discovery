@@ -1363,11 +1363,12 @@ class ParityArtefactTests(WorldTestCase):
 
 
 class StoreProvenanceTests(WorldTestCase):
-    def verify(self, store=None, inputs=None, raw=None):
+    def verify(self, store=None, inputs=None, raw=None, program=None):
         return ev.verify_store_provenance(
             store or self.w.store,
             self.w.current_inputs if inputs is None else inputs,
             self.w.raw_sha if raw is None else raw,
+            expected_program_sha256=program or ss.program_sha256(),
         )
 
     def test_matching_store_passes(self):
@@ -1405,6 +1406,102 @@ class StoreProvenanceTests(WorldTestCase):
                                        verify_fusion=False)
             with self.assertRaises(ev.StoreIntegrityError, msg=mode):
                 self.verify(store=store)
+
+
+class S7P1TreeChangeTests(WorldTestCase):
+    """If S7_P1 changes (e.g. the B0-bias fix), every older parity JSON, store and
+    unlock file is refused.  S7_P1 itself is copied and the *copy* is modified."""
+
+    def setUp(self):
+        super().setUp()
+        self.p1_copy = self.tmp / "S7_P1_copy"
+        shutil.copytree(P1_DIR, self.p1_copy, ignore=shutil.ignore_patterns(
+            "__pycache__", "*.csv", "*.json", "fixtures"))
+
+    def _load_encoder(self, directory):
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            f"enc_copy_{abs(hash(str(directory)))}", directory / "encode_s7_tokens.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def _fingerprint(self, module):
+        p = self.w.stub_paths
+        return module.parity_input_sha256(
+            manifest=p["manifest"], s4_artifact_manifest=p["s4_artifact_manifest"],
+            groups=p["groups"], lineage=p["lineage"], official_table=p["official_table"],
+            harness_dir=p["harness_dir"], metrics_dir=p["metrics_dir"],
+            lab_path=p["lab_path"], hydra_repo=p["hydra_repo"],
+        )
+
+    def _edit(self, name):
+        target = self.p1_copy / name
+        target.write_text(target.read_text() + "\n# luna's B0-bias fix\n")
+
+    def test_old_parity_json_is_refused_when_a_fingerprinted_p1_file_changes(self):
+        parity = make_parity(self.w)
+        unchanged = self._fingerprint(self._load_encoder(self.p1_copy))
+        self.assertEqual(unchanged, self.w.current_inputs)  # copy == real before editing
+        for name, key in (("s7_p1.py", "s7_p1"), ("s7_streaming_scores.py", "s7_streaming_scores"),
+                          ("encode_s7_stream.py", "s7_stream_encoder"),
+                          ("encode_s7_tokens.py", "s7_encode_helpers"),
+                          ("check_s7_b0_parity.py", "s7_parity_checker")):
+            original = (self.p1_copy / name).read_text()
+            self._edit(name)
+            changed = self._fingerprint(self._load_encoder(self.p1_copy))
+            (self.p1_copy / name).write_text(original)
+            self.assertNotEqual(changed[key], self.w.current_inputs[key], name)
+            with self.assertRaisesRegex(ev.FailClosedError, "stale", msg=name):
+                ev.check_parity_against_store(
+                    parity, self.w.records, self.w.store, current_inputs=changed)
+
+    def test_old_store_is_refused_when_any_p1_file_changes(self):
+        current = lk.tree_sha256(P1_DIR)
+        self.assertEqual(current, ss.program_sha256())
+        ev.verify_store_provenance(  # unchanged tree: accepted
+            self.w.store, self.w.current_inputs, self.w.raw_sha, expected_program_sha256=current)
+        # even a file that is *not* in the parity fingerprint changes the tree SHA
+        self._edit("token_cache_format.py")
+        changed_tree = lk.tree_sha256(self.p1_copy)
+        self.assertNotEqual(changed_tree, current)
+        with self.assertRaisesRegex(ev.StoreIntegrityError, "stale store"):
+            ev.verify_store_provenance(
+                self.w.store, self.w.current_inputs, self.w.raw_sha,
+                expected_program_sha256=changed_tree)
+        # stores lacking the recorded tree SHA are refused as well
+        copy_dir = self.tmp / "no_program_sha"
+        shutil.copytree(self.w.dir_h2, copy_dir)
+        sid = self.w.records[0]["id"]
+        path = stream.score_store_dir(copy_dir, sid) / "meta.json"
+        meta = json.loads(path.read_text())
+        meta.pop("visual_checkpointing")
+        path.write_text(json.dumps(meta, sort_keys=True))
+        store = ev.PointScoreStore(copy_dir, self.w.records, verify_all_scores=False,
+                                   verify_fusion=False)
+        with self.assertRaisesRegex(ev.StoreIntegrityError, "stale store"):
+            ev.verify_store_provenance(store, self.w.current_inputs, self.w.raw_sha,
+                                       expected_program_sha256=current)
+
+    def test_old_unlock_file_is_refused_after_a_p1_change(self):
+        old = bindings_for(self.w.store, self.w.records, self.tmp)
+        self._edit("s7_p1.py")
+        new = dict(old, s7_p1_tree_sha256=lk.tree_sha256(self.p1_copy))
+        self.assertNotEqual(new["s7_p1_tree_sha256"], old["s7_p1_tree_sha256"])
+        lock = lk.EvaluationLock(lk.Ledger(None))
+        with self.assertRaisesRegex(lk.UnlockFileError, "s7_p1_tree_sha256"):
+            lock.unlock_from_file(write_unlock(self.tmp, old), required_bindings=new)
+        self.assertFalse(lock.unlocked)
+
+    def test_tree_fingerprint_follows_any_py_file_but_not_pycache(self):
+        before = lk.tree_sha256(self.p1_copy)
+        (self.p1_copy / "__pycache__").mkdir(exist_ok=True)
+        (self.p1_copy / "__pycache__" / "x.cpython-314.pyc").write_bytes(b"junk")
+        (self.p1_copy / "notes.md").write_text("not python")
+        self.assertEqual(lk.tree_sha256(self.p1_copy), before)
+        self._edit("run_s7_phase1.py")
+        self.assertNotEqual(lk.tree_sha256(self.p1_copy), before)
 
 
 class SensitivityFusionTests(WorldTestCase):
@@ -1603,7 +1700,7 @@ class CliIntegrationTests(WorldTestCase):
                 v = (ss.average_precision(w.store.b0(sid), w.labels[sid])
                      if value is None else value)
                 rows.append({"id": sid, "method": method, "VUS-PR": v})
-        eva350 = [f"eva350-{i}" for i in range(350)]
+        eva350 = [f"eva350-{i}" for i in range(ss.N_SYNTHETIC_EVA)]
         for i, sid in enumerate(eva350):
             y = np.zeros(ss.LENGTH, dtype=np.uint8)
             if i >= 2:  # eva350-0 and -1 are zero-event series
@@ -1627,6 +1724,7 @@ class CliIntegrationTests(WorldTestCase):
         self.alias_record.write_text(json.dumps(aliases.build_record(
             self.stub_paths["official_table"], t / "analyze_dev_core.py",
             t / "S4_REPORT.md", t / "alias_harness.py",
+            manifest_ids=aliases.dev_core_ids(self.stub_paths["manifest"]),
         )))
         patches = [
             mock.patch.object(
@@ -1738,6 +1836,20 @@ class CliIntegrationTests(WorldTestCase):
             kinds.index("evaluation_unlock_verified"),
             max(i for i, k in enumerate(kinds) if k == "official_metric"),
         )
+
+    def test_alias_record_for_another_manifest_id_set_is_rejected_before_any_metric(self):
+        bindings = json.loads(self.call("--print-fingerprints"))["bound"]
+        unlock = write_unlock(self.tmp, bindings, authorized_by="Owner")
+        record = json.loads(self.alias_record.read_text())
+        self.assertEqual(record["manifest_id_set"]["n"], 20 + 350)
+        other = self.tmp / "alias_other.json"
+        record["manifest_id_set"]["sha256"] = aliases.id_set_sha256({"someone", "else"})
+        other.write_text(json.dumps(record))
+        with self.assertRaisesRegex(PermissionError, "ID set"):
+            self.call("--unlock-file", str(unlock), "--alias-check-record", str(other),
+                      mode="phase1")
+        self.assertFalse([e for e in self.ledger_events() if e["event"] == "official_metric"])
+        self.assertFalse((self.out / "s7_a4_result.json").exists())
 
     def test_loader_helpers(self):
         ids = {r["id"] for r in self.w.records}
@@ -1930,17 +2042,91 @@ class AliasCheckTests(unittest.TestCase):
         (self.t / "harness.py").write_text(
             "KEYS = ['AP_x30_ovl_PONLY', 'AP_k3_ovl_PCW_PONLY', 'AP_x30_ovl_PCW_PONLY']")
 
+    IDS = {f"s{i}" for i in range(5)}
+
     def record(self, **overrides):
         args = dict(s4_table=self.t / "table.csv", analyze=self.t / "analyze.py",
-                    report=self.t / "report.md", harness=self.t / "harness.py")
+                    report=self.t / "report.md", harness=self.t / "harness.py",
+                    manifest_ids=self.IDS)
         args.update(overrides)
         return aliases.build_record(**args)
 
-    def verify(self, path):
+    def verify(self, path, manifest_ids=None, cohort_ids=None):
         return aliases.verify_record(
             path, self.t / "table.csv", analyze=self.t / "analyze.py",
             report=self.t / "report.md", harness=self.t / "harness.py",
+            manifest_ids=self.IDS if manifest_ids is None else manifest_ids,
+            cohort_ids=cohort_ids,
         )
+
+    def test_record_must_match_the_current_dev_manifest_id_set(self):
+        path = self.t / "rec.json"
+        rec = self.record()
+        self.assertEqual(rec["manifest_id_set"]["n"], 5)
+        path.write_text(json.dumps(rec))
+        self.verify(path)
+        self.verify(path, manifest_ids=reversed(sorted(self.IDS)))  # order-independent
+        wrong_sets = {
+            "one id swapped (same size)": (self.IDS - {"s0"}) | {"s9"},
+            "id removed": self.IDS - {"s0"},
+            "id added": self.IDS | {"s9"},
+            "disjoint": {f"x{i}" for i in range(5)},
+        }
+        for name, ids in wrong_sets.items():
+            with self.assertRaisesRegex(PermissionError, "ID set", msg=name):
+                self.verify(path, manifest_ids=ids)
+        with self.assertRaises(PermissionError):
+            self.verify(path, manifest_ids=set())
+        # cohort IDs must lie inside the manifest set
+        self.verify(path, cohort_ids={"s1", "s2"})
+        with self.assertRaisesRegex(PermissionError, "outside"):
+            self.verify(path, cohort_ids={"s1", "zzz"})
+
+    def test_record_without_a_manifest_id_set_is_refused(self):
+        path = self.t / "rec.json"
+        rec = self.record(manifest_ids=None)
+        self.assertIsNone(rec["manifest_id_set"])
+        path.write_text(json.dumps(rec))
+        with self.assertRaisesRegex(PermissionError, "DEV manifest ID set"):
+            self.verify(path)
+        rec = self.record()
+        rec.pop("manifest_id_set")
+        path.write_text(json.dumps(rec))
+        with self.assertRaises(PermissionError):
+            self.verify(path)
+        rec = self.record()
+        rec["manifest_id_set"]["sha256"] = ""
+        path.write_text(json.dumps(rec))
+        with self.assertRaises(PermissionError):
+            self.verify(path)
+
+    def test_forged_id_hash_does_not_hide_a_table_that_no_longer_matches(self):
+        import pandas as pd
+
+        frame = pd.read_csv(self.t / "table.csv")
+        frame.loc[frame["id"] == "s4", "id"] = "s7"  # table now covers other IDs
+        frame.to_csv(self.t / "table.csv", index=False)
+        rec = self.record(manifest_ids=self.IDS)  # claims the manifest set, checks fail
+        self.assertEqual(rec["status"], "failed")
+        # a record forged to "passed" is still caught by the re-run against the table
+        rec["status"] = "passed"
+        rec["inputs"]["s4_table_sha256"] = aliases.sha256_file(self.t / "table.csv")
+        path = self.t / "rec.json"
+        path.write_text(json.dumps(rec))
+        with self.assertRaisesRegex(PermissionError, "table_ids_equal_dev_core_manifest_ids"):
+            self.verify(path)
+
+    def test_dev_core_ids_filter_and_hash(self):
+        import pandas as pd
+
+        pd.DataFrame({
+            "id": ["u1", "u2", "e1", "e2", "n1"],
+            "dataset": ["UCR-Archive-2021", "UCR-Archive-2021", "TSB-AD-U", "TSB-AD-U", "TSB-AD-U"],
+            "eva_member": [False, False, True, True, False],
+        }).to_csv(self.t / "m.csv", index=False)
+        self.assertEqual(aliases.dev_core_ids(self.t / "m.csv"), {"u1", "u2", "e1", "e2"})
+        self.assertEqual(aliases.id_set_sha256(["a", "b"]), aliases.id_set_sha256(["b", "a", "a"]))
+        self.assertNotEqual(aliases.id_set_sha256(["a", "b"]), aliases.id_set_sha256(["a", "c"]))
 
     def test_passes_and_binds_to_the_table_hash(self):
         rec = self.record()
@@ -2036,6 +2222,10 @@ class AliasCheckTests(unittest.TestCase):
         argv = ["--s4-table", str(self.t / "table.csv"), "--analyze", str(self.t / "analyze.py"),
                 "--report", str(self.t / "report.md"), "--harness", str(self.t / "harness.py"),
                 "--output", str(self.t / "out" / "rec.json")]
+        import pandas as pd
+        pd.DataFrame({"id": sorted(self.IDS), "dataset": "UCR-Archive-2021",
+                      "eva_member": False}).to_csv(self.t / "m.csv", index=False)
+        argv += ["--manifest", str(self.t / "m.csv")]
         self.assertEqual(aliases.main(argv), 0)
         self.assertEqual(json.loads((self.t / "out" / "rec.json").read_text())["status"], "passed")
         (self.t / "report.md").write_text("nothing")

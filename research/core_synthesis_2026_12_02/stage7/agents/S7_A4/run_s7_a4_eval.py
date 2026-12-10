@@ -160,6 +160,7 @@ def _main(argv: list[str] | None, holder: dict) -> int:
     ev.verify_store_provenance(
         store, current_inputs,
         {str(r["id"]): str(manifest_frame.loc[str(r["id"]), "sha256"]) for r in records},
+        expected_program_sha256=tree_sha256(P1_DIR),
     )
     ledger.record("parity_and_store_provenance_verified", n_ids=len(records),
                   input_sha256=current_inputs)
@@ -196,6 +197,8 @@ def _main(argv: list[str] | None, holder: dict) -> int:
     alias_record = aliases.verify_record(
         args.alias_check_record, args.official_per_series,
         analyze=args.alias_analyze, report=args.alias_report, harness=args.alias_harness,
+        manifest_ids=aliases.dev_core_ids(args.manifest),
+        cohort_ids={str(r["id"]) for r in records},
     )
     ledger.record(
         "s4_alias_check_verified", record=str(args.alias_check_record),

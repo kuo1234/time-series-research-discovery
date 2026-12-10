@@ -1487,11 +1487,25 @@ def verify_store_provenance(
     store: PointScoreStore,
     current_inputs: Mapping[str, str],
     raw_series_sha256_by_id: Mapping[str, str],
+    *,
+    expected_program_sha256: str,
 ) -> dict:
-    """Bind the store to the files/manifest used at run time (S7-A4 review 6.2)."""
+    """Bind the store to the files/manifest used at run time (S7-A4 review 6.2).
+
+    ``expected_program_sha256`` is the *current* S7_P1 source-tree SHA-256.  Every
+    store records the tree SHA it was produced under
+    (``visual_checkpointing.program_sha256``); if S7_P1 changed after that, the
+    store is stale and rejected, whichever S7_P1 file changed.
+    """
     checked = 0
     for sid in store.valid_ids:
         meta = store.meta[sid]
+        produced_under = (meta.get("visual_checkpointing") or {}).get("program_sha256")
+        if produced_under != expected_program_sha256:
+            raise StoreIntegrityError(
+                f"{sid}: store was produced under S7_P1 tree {produced_under!r}, "
+                f"current tree is {expected_program_sha256!r} (stale store)"
+            )
         provenance = meta.get("provenance")
         if not isinstance(provenance, dict):
             raise StoreIntegrityError(f"{sid}: store lacks a provenance record")

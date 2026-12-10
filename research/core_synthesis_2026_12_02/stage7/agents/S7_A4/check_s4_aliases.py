@@ -48,6 +48,21 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def id_set_sha256(ids) -> str:
+    """Order-independent fingerprint of an ID set."""
+    unique = sorted({str(i) for i in ids})
+    return hashlib.sha256("\n".join(unique).encode("utf-8")).hexdigest()
+
+
+def dev_core_ids(manifest: Path) -> set[str]:
+    """The 600 DEV-core IDs (UCR-250 + official Eva-350) of a DEV manifest."""
+    dev = pd.read_csv(manifest, dtype={"id": str})
+    keep = dev["dataset"].eq("UCR-Archive-2021") | (
+        dev["dataset"].eq("TSB-AD-U") & dev["eva_member"].astype(bool)
+    )
+    return set(dev.loc[keep, "id"].astype(str))
+
+
 def parse_method_keys(path: Path) -> dict[str, tuple[str, str]]:
     tree = ast.parse(Path(path).read_text(encoding="utf-8"))
     for node in ast.walk(tree):
@@ -131,6 +146,10 @@ def build_record(
     }
     return {
         "schema": SCHEMA,
+        "manifest_id_set": (
+            None if manifest_ids is None else
+            {"n": len(set(manifest_ids)), "sha256": id_set_sha256(manifest_ids)}
+        ),
         "created_unix": time.time(),
         "read_metric_values": False,
         "columns_read_from_s4_table": ["id", "method", "(header)"],
@@ -143,13 +162,16 @@ def build_record(
 
 def verify_record(
     record_path: Path, s4_table: Path, *, analyze: Path, report: Path,
-    harness: Path | None = None,
+    harness: Path | None = None, manifest_ids, cohort_ids=None,
 ) -> dict:
     """Used by the Phase 1 entry.
 
     The record must have passed, and *every* input it was derived from must still
     hash the same: the S4 table, ``analyze_dev_core.py``, the S4 report and the
-    harness.  The checks are then re-run on the current files (names only).
+    harness.  It must also have been made against the *same DEV manifest ID set* as
+    the one in use now (``manifest_ids``, required), and the S4 table must still
+    cover exactly that set.  The checks are then re-run on the current files
+    (names only).  ``cohort_ids`` (the 589 eligible IDs) must be a subset of it.
     """
     record = json.loads(Path(record_path).read_text(encoding="utf-8"))
     if record.get("schema") != SCHEMA or record.get("status") != "passed":
@@ -170,7 +192,22 @@ def verify_record(
         raise PermissionError("S4 alias check record does not cover the current alias map")
     if record.get("score_key_claims") != dict(ev.LEGACY_SCORE_KEY_CLAIMS):
         raise PermissionError("S4 alias check record does not cover the current score keys")
-    rerun = run_checks(s4_table, analyze, report, harness)
+    current_ids = {str(i) for i in manifest_ids}
+    if not current_ids:
+        raise PermissionError("no current DEV manifest IDs were supplied")
+    recorded = record.get("manifest_id_set")
+    if not isinstance(recorded, dict) or not recorded.get("sha256"):
+        raise PermissionError(
+            "S4 alias check record was not made against a DEV manifest ID set"
+        )
+    if recorded.get("sha256") != id_set_sha256(current_ids) or recorded.get("n") != len(current_ids):
+        raise PermissionError(
+            "S4 alias check record is stale: its DEV manifest ID set differs from the "
+            "current manifest/cohort"
+        )
+    if cohort_ids is not None and not {str(i) for i in cohort_ids} <= current_ids:
+        raise PermissionError("the current cohort has IDs outside the DEV manifest ID set")
+    rerun = run_checks(s4_table, analyze, report, harness, current_ids)
     if rerun["status"] != "passed":
         failed = [c["check"] for c in rerun["checks"] if not c["passed"]]
         raise PermissionError(f"S4 alias checks fail on the current files: {failed}")
@@ -191,13 +228,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"missing input {name}: {path} (run this on kuo where S4 lives)",
                   file=sys.stderr)
             return 2
-    manifest_ids = None
-    if args.manifest is not None:
-        dev = pd.read_csv(args.manifest, dtype={"id": str})
-        keep = dev["dataset"].eq("UCR-Archive-2021") | (
-            dev["dataset"].eq("TSB-AD-U") & dev["eva_member"].astype(bool)
-        )
-        manifest_ids = set(dev.loc[keep, "id"].astype(str))
+    manifest_ids = dev_core_ids(args.manifest) if args.manifest is not None else None
     record = build_record(
         args.s4_table, args.analyze, args.report, args.harness, manifest_ids
     )

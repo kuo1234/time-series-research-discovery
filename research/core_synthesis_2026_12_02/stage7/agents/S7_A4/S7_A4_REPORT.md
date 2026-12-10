@@ -11,7 +11,7 @@
 | `run_s7_a4_eval.py` | CLI 入口（取代舊 `run_s7_phase1.py` 的評估路徑）：`--mode b0-only`（預設）、`--mode phase1`（需解鎖檔）、`--print-fingerprints` |
 | `check_s4_aliases.py` | **S7-A5 新增**：開跑前 S4 方法別名核對腳本（只讀 id／method 欄、`METHOD_KEYS` 字面量、報告文字；輸出綁 S4 表 SHA 的核對紀錄） |
 | `synth_store.py` | 合成 point-score store 建構器：用 `S7_P1` 真實寫入函式（`_write_point_score`、`append_expert_point_scores`），所以磁碟格式與真實 store 相同（48 個視覺臂＋H1/H2＋288 融合臂＝338；無 H2 時 193） |
-| `test_s7_a4_synthetic.py` | 88 個合成測試（CPU、全隨機資料；59→72→88，最後一次為 luna 審查修正） |
+| `test_s7_a4_synthetic.py` | 97 個合成測試（CPU、全隨機資料；59→72→88→97） |
 | `S7_A4_AMENDMENT_DRAFT.md` | 規格不清之處的修正案草稿（未改 `PREREG_S7.md`） |
 
 ## 2. 測試結果
@@ -19,7 +19,7 @@
 ```
 cd stage7/agents/S7_A4
 PYTHONDONTWRITEBYTECODE=1 python3 -B -W error::ResourceWarning -m unittest test_s7_a4_synthetic
-Ran 88 tests in 98s — OK（luna 審查修正後；S7-A5 改版後為 72 個，最初 59 個）
+Ran 97 tests in 132s — OK（第二輪修正後；第一輪後 88 個、S7-A5 後 72 個、最初 59 個）
 ```
 環境：Python 3.14.6、numpy 2.5.3、scipy 1.18.1、pandas 3.1.1（本機；沒有 stumpy，也不需要）。
 
@@ -133,3 +133,18 @@ Ran 88 tests in 98s — OK（luna 審查修正後；S7-A5 改版後為 72 個，
 - 敏感度融合全面重算使載入時間增加（每條序列多 50 次排名與 288 次融合比對）；載入成本在真實資料上未量測。`verify_all_scores=True` 的檔案雜湊仍是主要成本（§5 第 9 點）。
 - `verify_store_provenance` 只比對 store provenance 中能由 CLI 輸入重算的 11 項；provenance 內的 S4 artifact 逐 ID 雜湊、package versions、scoring blocks 等沒有重算（需 S4 vit 目錄，`check_s7_b0_parity.py` 已在其產出當下驗證過）。
 - 這些修正仍未在真實 589／343 資料上跑過；需 luna 差異複審後，由主模型在 kuo 上以 `--print-fingerprints` 的輸出簽發解鎖檔。
+
+## 9. luna 第二輪（§7 殘餘項）與 S7_P1 程式樹變更的覆蓋（2026-12-10）
+
+`S7_P1` 仍未動（核對相同）。97 個測試通過。
+
+**§7 別名紀錄與 DEV manifest ID 集合**
+- 紀錄新增 `manifest_id_set = {n, sha256}`（600 個 DEV-core ID 的排序後雜湊；`dev_core_ids()` 取 UCR-Archive-2021＋TSB-AD-U 的 Eva 成員）。
+- `verify_record(…, manifest_ids=<必填>, cohort_ids=<選填>)`：沒有 ID 集合的紀錄一律拒絕；紀錄的 ID 集合雜湊與數量必須等於**目前 manifest** 的；cohort（589）必須是它的子集；之後以目前 manifest 的 ID 集合重跑檢查，因此 S4 表的 ID 若與 manifest 不同也被拒（即使紀錄被偽造成 passed、雜湊被改成吻合，仍會被重跑抓到）。CLI 由 `--manifest` 計算，在解鎖前、任何指標之前拒絕。
+- 測試：換掉 1 個 ID（同數量）／少一個／多一個／完全不同／空集合各自被拒；紀錄缺欄位、為 null、雜湊空白被拒；cohort 含集合外 ID 被拒；順序無關；偽造紀錄＋已變動的表被重跑抓到；CLI 端到端以另一組 ID 集合的紀錄被拒且 ledger 沒有任何 `official_metric`。為此把測試用 stub manifest 改成自洽（40 筆合成 TSB 為 Eva 成員＋310 筆合成 Eva＝350；S4 表 ID＝manifest 的 dev-core ID）。
+
+**`S7_P1` 程式樹 SHA 改變後，舊的 parity／store／解鎖檔一律拒絕**
+- 審視後發現原本只覆蓋到一部分：parity 指紋只含 S7_P1 的 5 個檔案（`s7_p1`、`encode_s7_tokens`、`check_s7_b0_parity`、`encode_s7_stream`、`s7_streaming_scores`）；改到其他檔案（例如 `token_cache_format.py`）時，舊 parity 不會被拒。
+- 補強：每個 store 的 `visual_checkpointing.program_sha256` 本來就記錄了產生當下的 **S7_P1 整個程式樹 SHA**（`source_tree_sha256`）；`verify_store_provenance` 現在要求它等於目前樹 SHA（`expected_program_sha256` 必填），缺欄位也拒絕。parity JSON 逐列綁定 store 的 B0 SHA／token／image，因此舊 store 被拒即連帶使舊 parity 失效。解鎖檔本來就綁 `s7_p1_tree_sha256`。
+- 測試（`S7P1TreeChangeTests`，**複製 S7_P1 到暫存目錄後修改副本**，不碰原目錄）：改 5 個被指紋涵蓋的檔案中任一個→舊 parity 被拒（逐檔）；改不在指紋內的 `token_cache_format.py`→舊 store 被拒；store 缺程式樹 SHA 被拒；樹變更後舊解鎖檔被拒；樹 SHA 只隨 `*.py` 變動（`__pycache__`、非 py 檔不影響）。
+- 提醒：luna 修正 `S7_P1` 後，**所有既有 store 都必須重新產生**（其記錄的樹 SHA 已過期），parity 也要重跑；這是設計上的結果，非 bug。

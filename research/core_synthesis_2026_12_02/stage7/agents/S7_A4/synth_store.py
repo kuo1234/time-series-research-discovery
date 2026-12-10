@@ -26,6 +26,7 @@ import s7_a4_eval as ev  # noqa: E402
 from s7_a4_eval import s7, stream  # noqa: E402
 
 LENGTH = 300
+N_SYNTHETIC_EVA = 310  # + the 40 synthetic TSB records = the 350 Eva members
 BASE_STRENGTH = {
     "B0": 0.6, "R1a": 1.1, "R1b-x30": 0.55, "R1b-k3": 0.7, "R2": 0.8,
 }
@@ -93,6 +94,18 @@ def _visual_names() -> list[str]:
     return sorted(names)
 
 
+_PROGRAM_SHA: list[str] = []
+
+
+def program_sha256() -> str:
+    """Tree SHA of the real (read-only) S7_P1 directory, as the encoder would record."""
+    if not _PROGRAM_SHA:
+        from s7_a4_lock import tree_sha256
+
+        _PROGRAM_SHA.append(tree_sha256(ev._P1_DIR))
+    return _PROGRAM_SHA[0]
+
+
 def raw_sha(sid: str) -> str:
     return hashlib.sha256(f"raw|{sid}".encode()).hexdigest()
 
@@ -109,18 +122,22 @@ def write_stub_inputs(root: Path, records) -> dict:
     for name in ("harness", "hydra"):
         (root / name).mkdir(parents=True, exist_ok=True)
     rows = [
-        {"id": r["id"], "dataset": r["dataset"], "eva_member": False,
+        {"id": r["id"], "dataset": r["dataset"],
+         "eva_member": r["dataset"] == "TSB-AD-U",
          "source_file": f"{r['id']}.csv", "sha256": raw_sha(r["id"])}
         for r in records
     ] + [
         {"id": f"eva350-{i}", "dataset": "TSB-AD-U", "eva_member": True,
          "source_file": f"eva{i}.csv", "sha256": raw_sha(f"eva350-{i}")}
-        for i in range(350)
+        for i in range(N_SYNTHETIC_EVA)
     ]
     pd.DataFrame(rows).to_csv(root / "manifest.csv", index=False)
+    tsb = [r for r in records if r["dataset"] == "TSB-AD-U"]
     pd.DataFrame({
-        "series_id": [f"eva{i}.csv" for i in range(350)], "dataset": "TSB-AD-U",
-        "group_id": [f"eg{i // 2}" for i in range(350)],
+        "series_id": [f"{r['id']}.csv" for r in tsb] + [f"eva{i}.csv" for i in range(N_SYNTHETIC_EVA)],
+        "dataset": "TSB-AD-U",
+        "group_id": [r["group_id"] for r in tsb]
+        + [f"eg{i // 2}" for i in range(N_SYNTHETIC_EVA)],
     }).to_csv(root / "groups.csv", index=False)
     (root / "lineage.csv").write_text("group\n")
     (root / "s4_artifact_manifest.json").write_text('{"stub": "s4 artifact manifest"}\n')
@@ -197,6 +214,7 @@ def _build_one(root, row, y, *, with_h2, h1_open, h1_strength, h2_strength,
         "token_sha256": hashlib.sha256(f"tok{sid}".encode()).hexdigest(),
         "point_scores": point_scores, "expert_scores_present": False,
         "expert_gate_info": {},
+        "visual_checkpointing": {"program_sha256": program_sha256()},
         "raw_series_sha256": raw_sha(sid),
         "provenance": {
             **(provenance or {"fixture": "s7-a4-synthetic"}),
