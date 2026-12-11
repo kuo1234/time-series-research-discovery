@@ -41,6 +41,19 @@ def starts_of(length: int, window: int = WINDOW, stride: int = STRIDE) -> np.nda
     return np.asarray(starts, dtype=np.int64)
 
 
+def unique_material_pool_row(pool, *, group: str, series: str):
+    """Resolve a W1 material by its frozen group+series identity."""
+    matches = pool.loc[
+        pool.group.astype(str).eq(str(group))
+        & pool.series.astype(str).eq(str(series))
+    ]
+    if len(matches) != 1:
+        raise ValueError(
+            f"{group}/{series}: W1 material does not map to exactly one frozen P5 row"
+        )
+    return matches.iloc[0]
+
+
 def p5_reference_valid_mask(starts: Sequence[int], *, limit: int = REFERENCE_LIMIT) -> np.ndarray:
     """Exact P5 c=0 mask: a query needs at least one sampled non-overlap reference."""
     start_array = np.asarray(starts, dtype=np.int64)

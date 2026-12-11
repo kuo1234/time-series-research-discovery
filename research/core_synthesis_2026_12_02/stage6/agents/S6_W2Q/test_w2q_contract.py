@@ -31,6 +31,7 @@ from w2q_data import (  # noqa: E402
     point_to_column_targets,
     p5_reference_valid_mask,
     sample_group_epoch,
+    unique_material_pool_row,
 )
 from w2q_store import (  # noqa: E402
     column_mean_tokens,
@@ -182,6 +183,22 @@ else:
 
 
 class W2QDataTests(unittest.TestCase):
+    def test_material_pool_resolution_uses_series_when_group_has_multiple_rows(self):
+        pool = pd.DataFrame(
+            {
+                "group": ["G-shared", "G-shared"],
+                "series": ["series-a", "series-b"],
+                "fold": [1, 2],
+            }
+        )
+        selected = unique_material_pool_row(
+            pool, group="G-shared", series="series-b"
+        )
+        self.assertEqual(selected["series"], "series-b")
+        self.assertEqual(int(selected["fold"]), 2)
+        with self.assertRaisesRegex(ValueError, "does not map to exactly one"):
+            unique_material_pool_row(pool, group="G-shared", series="missing")
+
     @staticmethod
     def _draw(values):
         line = np.clip(np.asarray(values) * 255.0, 0, 255).astype(np.uint8)

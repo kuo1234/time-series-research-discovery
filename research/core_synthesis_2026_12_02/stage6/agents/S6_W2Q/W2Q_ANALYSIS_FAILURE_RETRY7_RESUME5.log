@@ -1,0 +1,203 @@
+[analysis-progress] validating frozen inputs and score provenance
+[analysis-progress] provenance passed oof=6132 probes=480; starting natural OOF metrics
+[analysis-progress] natural_oof start sequences=511 workers=32 blas_threads_per_worker=1
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Exception in initializer:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 242, in _process_worker
+    initializer(*initargs)
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 802, in _init_natural_oof_worker
+    import threadpoolctl
+ModuleNotFoundError: No module named 'threadpoolctl'
+Traceback (most recent call last):
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 1949, in <module>
+    main()
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 1918, in main
+    result = run_analysis(
+             ^^^^^^^^^^^^^
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 1785, in run_analysis
+    natural = _natural_oof(
+              ^^^^^^^^^^^^^
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 1024, in _natural_oof
+    results_by_index[index] = future.result()
+                              ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.

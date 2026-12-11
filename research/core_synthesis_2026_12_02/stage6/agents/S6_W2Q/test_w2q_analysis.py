@@ -12,8 +12,10 @@ sys.path.insert(0, str(HERE.parent / "S6_E1"))
 
 from e1_analysis import analyze_w1bp
 from run_w2q_analysis import (
+    REQUIRED_CONTRASTS,
     _candidate_group_values,
     _benign_pair_group_sensitivity,
+    _seed_family_summary,
     _average_precision_score,
     halo_profile,
     w1a_weak_probe_labels,
@@ -21,6 +23,42 @@ from run_w2q_analysis import (
 
 
 class W2QAnalysisTests(unittest.TestCase):
+    def test_required_model_contrasts_are_reported_separately(self):
+        self.assertEqual(
+            REQUIRED_CONTRASTS,
+            (("Q1", "Q0"), ("Q2", "Q1"), ("Q2", "Q3")),
+        )
+
+    def test_seed_family_summary_keeps_group_pairing_and_weak_ap_scope_explicit(self):
+        rows = []
+        for arm_index, arm in enumerate(("Q0", "Q1", "Q2", "Q3")):
+            for group, offset in (("g1", 0.0), ("g2", 0.2)):
+                rows.append(
+                    {
+                        "seed": 20261208,
+                        "arm": arm,
+                        "group": group,
+                        "stratum": "MULTI",
+                        "vus_pr": arm_index / 10 + offset,
+                        "point_ap": arm_index / 20 + offset,
+                        "primary_halo": arm_index / 100 + offset,
+                        "event_recall_1pct": arm_index / 5 + offset,
+                        "long_event_coverage_1pct": arm_index / 4 + offset,
+                    }
+                )
+        result = _seed_family_summary(rows, family_key="stratum")
+        family = result["20261208"]["MULTI"]
+        self.assertAlmostEqual(
+            family["paired_contrasts"]["Q1-Q0"]["vus_pr"]["estimate"], 0.1
+        )
+        self.assertEqual(
+            family["paired_contrasts"]["Q2-Q1"]["primary_halo"]["n_groups"], 2
+        )
+        self.assertEqual(
+            family["weak_event_ap"]["status"],
+            "NOT_SEPARATELY_IDENTIFIABLE_FROM_FROZEN_BINARY_LABELS",
+        )
+
     def test_average_precision_matches_threshold_tie_and_empty_positive_contracts(self):
         self.assertAlmostEqual(
             _average_precision_score(

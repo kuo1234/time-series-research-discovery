@@ -16,6 +16,11 @@ DATA="$ROOT/data/TSB-AD-U"
 PYTHON="$HOME/HDD/envs/s6-e1/bin/python"
 
 source "$HOME/HDD/envs/s6-e1/bin/activate"
+# A full fold memory-maps labels, starts, and token arrays for each train
+# sequence. Keep the process below the normal lab limit while allowing enough
+# descriptors for the frozen 511-sequence pool.
+ulimit -Sn 4096
+echo "W2Q_NOFILE_SOFT=$(ulimit -Sn)"
 export PATH="/usr/lib/wsl/lib:$PATH"
 export S4LAB_SP="/mnt/wsl/HDD/p76141495/s6_e1_test/sp"
 export S4LAB_WEIGHTS="/mnt/wsl/HDD/p76141495/s6_e1_test/weights/vit_b_16_plus_240-laion400m_e31-8fb26589.pt"
@@ -92,6 +97,19 @@ run_guarded() {
         -- "$@" >"$log" 2>&1
 }
 
+run_guarded_or_reuse() {
+    local name=$1
+    local receipt=$2
+    local contract=$3
+    shift 3
+    if [[ -f "$receipt" ]]; then
+        echo "reusing existing $name receipt: $receipt"
+    else
+        run_guarded "$name" "$@"
+    fi
+    validate_json "$receipt" "$contract"
+}
+
 if [[ ! -f "$TOKEN_RECEIPT" ]]; then
     while kill -0 "$TOKEN_BUILD_PARENT_PID" 2>/dev/null; do
         sleep 20
@@ -121,7 +139,8 @@ else
 fi
 validate_json "$ASSETS_RECEIPT" assets
 
-run_guarded train_smoke \
+run_guarded_or_reuse train_smoke \
+    "$ROOT/training/smoke/training_grid_receipt.json" smoke_grid \
     "$PYTHON" "$W2Q/run_w2q_train_grid.py" \
     --mode smoke \
     --pool-manifest "$POOL" \
@@ -130,9 +149,8 @@ run_guarded train_smoke \
     --assets-receipt "$ASSETS_RECEIPT" \
     --output-root "$ROOT/training" \
     --wait-for-gpu-slot
-validate_json "$ROOT/training/smoke/training_grid_receipt.json" smoke_grid
-
-run_guarded inference_smoke \
+run_guarded_or_reuse inference_smoke \
+    "$ROOT/inference_smoke/inference_receipt.json" smoke_inference \
     "$PYTHON" "$W2Q/run_w2q_inference.py" \
     --mode smoke \
     --pool-manifest "$POOL" \
@@ -142,9 +160,11 @@ run_guarded inference_smoke \
     --training-root "$ROOT/training" \
     --output-root "$ROOT/inference_smoke" \
     --wait-for-gpu-slot
-validate_json "$ROOT/inference_smoke/inference_receipt.json" smoke_inference
-
-run_guarded analysis_smoke \
+run_guarded_or_reuse analysis_smoke \
+    "$ROOT/results/w2q_analysis_smoke.json" smoke_analysis \
+    env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 OMP_THREAD_LIMIT=1 \
+        MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
+        VECLIB_MAXIMUM_THREADS=1 \
     "$PYTHON" "$W2Q/run_w2q_analysis.py" \
     --mode smoke \
     --pool-manifest "$POOL" \
@@ -152,10 +172,10 @@ run_guarded analysis_smoke \
     --inference-root "$ROOT/inference_smoke" \
     --assets-receipt "$ASSETS_RECEIPT" \
     --lab "$LAB" \
+    --workers 1 \
     --output "$ROOT/results/w2q_analysis_smoke.json"
-validate_json "$ROOT/results/w2q_analysis_smoke.json" smoke_analysis
-
-run_guarded train_full \
+run_guarded_or_reuse train_full \
+    "$ROOT/training/full/training_grid_receipt.json" full_grid \
     "$PYTHON" "$W2Q/run_w2q_train_grid.py" \
     --mode full \
     --pool-manifest "$POOL" \
@@ -164,9 +184,8 @@ run_guarded train_full \
     --assets-receipt "$ASSETS_RECEIPT" \
     --output-root "$ROOT/training" \
     --wait-for-gpu-slot
-validate_json "$ROOT/training/full/training_grid_receipt.json" full_grid
-
-run_guarded inference_full \
+run_guarded_or_reuse inference_full \
+    "$ROOT/inference_full/inference_receipt.json" full_inference \
     "$PYTHON" "$W2Q/run_w2q_inference.py" \
     --mode full \
     --pool-manifest "$POOL" \
@@ -176,9 +195,12 @@ run_guarded inference_full \
     --training-root "$ROOT/training" \
     --output-root "$ROOT/inference_full" \
     --wait-for-gpu-slot
-validate_json "$ROOT/inference_full/inference_receipt.json" full_inference
-
-run_guarded analysis_full \
+run_guarded_or_reuse analysis_full \
+    "$ROOT/results/w2q_analysis_full.json" full_analysis \
+    env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 OMP_THREAD_LIMIT=1 \
+        MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
+        VECLIB_MAXIMUM_THREADS=1 \
+        PYTHONPATH="$ROOT/runtime_deps/sklearn_1_7_2/site-packages${PYTHONPATH:+:$PYTHONPATH}" \
     "$PYTHON" "$W2Q/run_w2q_analysis.py" \
     --mode full \
     --pool-manifest "$POOL" \
@@ -186,7 +208,6 @@ run_guarded analysis_full \
     --inference-root "$ROOT/inference_full" \
     --assets-receipt "$ASSETS_RECEIPT" \
     --lab "$LAB" \
+    --workers "${W2Q_ANALYSIS_WORKERS:-32}" \
     --output "$ROOT/results/w2q_analysis_full.json"
-validate_json "$ROOT/results/w2q_analysis_full.json" full_analysis
-
 echo "PASS_W2Q_PIPELINE_STAGES_COMPLETE"

@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from w2q_data import p5_reference_valid_mask
+from w2q_data import p5_reference_valid_mask, unique_material_pool_row
 from w2q_model import ARMS, create_w2q_model
 from w2q_store import (
     EXPECTED_LINEAGE_SHA256,
@@ -378,15 +378,13 @@ def run_inference(
     assets_by_fold: dict[int, list[dict]] = {}
     for record in assets_meta["assets"]:
         group = str(record["group"])
-        candidates = pool.loc[pool.group.astype(str).eq(group)]
-        if len(candidates) != 1:
-            raise ValueError(f"{group}: W1 material group does not map to one frozen P5 row")
-        pool_row = candidates.iloc[0]
+        pool_row = unique_material_pool_row(
+            pool, group=group, series=str(record["series"])
+        )
         if (
-            str(record["series"]) != str(pool_row.series)
-            or int(record["fold"]) != int(pool_row.fold)
+            int(record["fold"]) != int(pool_row.fold)
         ):
-            raise ValueError(f"{group}: W1 material source/fold differs from P5")
+            raise ValueError(f"{group}/{record['series']}: W1 material fold differs from P5")
         assets_by_fold.setdefault(int(record["fold"]), []).append(record)
 
     for fold in folds:

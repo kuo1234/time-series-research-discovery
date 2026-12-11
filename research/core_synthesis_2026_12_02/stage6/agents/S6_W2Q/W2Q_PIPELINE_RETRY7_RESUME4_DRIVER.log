@@ -1,0 +1,3 @@
+W2Q_NOFILE_SOFT=4096
+PASS token_store: /mnt/wsl/HDD/p76141495/s6_w2q_20261210/token_store/store_receipt.json
+PASS source_copy: /mnt/wsl/HDD/p76141495/s6_w2q_20261210/inputs/input_copy_hash_verification.json

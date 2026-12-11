@@ -17,12 +17,33 @@ DEFAULT_RSS_LIMIT_MIB = 11_000
 def _rss_mib(pid: int) -> float | None:
     try:
         status = Path(f"/proc/{pid}/status").read_text()
-    except FileNotFoundError:
+    except OSError:
         return None
     for line in status.splitlines():
         if line.startswith("VmRSS:"):
             return float(line.split()[1]) / 1024.0
     return None
+
+
+def _process_group_rss_mib(pgid: int) -> float | None:
+    total = 0.0
+    found = False
+    for entry in Path("/proc").iterdir():
+        if not entry.name.isdigit():
+            continue
+        try:
+            stat = (entry / "stat").read_text()
+            fields = stat.rsplit(")", 1)[1].split()
+            process_group = int(fields[2])
+        except (OSError, IndexError, ValueError):
+            continue
+        if process_group != pgid:
+            continue
+        rss = _rss_mib(int(entry.name))
+        if rss is not None:
+            total += rss
+            found = True
+    return total if found else None
 
 
 def run_guarded(
@@ -43,7 +64,7 @@ def run_guarded(
     try:
         with rss_log.open("x") as stream:
             while process.poll() is None:
-                current = _rss_mib(process.pid)
+                current = _process_group_rss_mib(process.pid)
                 if current is not None:
                     peak = max(peak, current)
                     row = {
@@ -52,6 +73,7 @@ def run_guarded(
                         "rss_mib": current,
                         "peak_rss_mib": peak,
                         "limit_mib": int(limit_mib),
+                        "rss_scope": "guarded_process_group_including_workers",
                     }
                     stream.write(json.dumps(row, sort_keys=True) + "\n")
                     stream.flush()

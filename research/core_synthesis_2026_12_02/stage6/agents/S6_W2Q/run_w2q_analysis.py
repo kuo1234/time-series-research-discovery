@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor, as_completed
 import importlib.util
 import json
+import multiprocessing as mp
+import os
 import sys
 import time
 from pathlib import Path
@@ -33,6 +36,7 @@ from w2q_data import p5_reference_valid_mask
 from w2q_store import EXPECTED_LINEAGE_SHA256, sha256_file, verify_frozen_pool
 
 ARMS = ("Q0", "Q1", "Q2", "Q3")
+REQUIRED_CONTRASTS = (("Q1", "Q0"), ("Q2", "Q1"), ("Q2", "Q3"))
 SEEDS = (20261208, 20261209, 20261210)
 BENIGN_FALLBACK_GROUP = "Ga0a2572901d0"
 
@@ -49,6 +53,9 @@ HALO_BINS = (
     (">960", 961, None),
 )
 WEAK_TARGET_ZONE = (105, 135)
+
+_NATURAL_WORKER_LAB = None
+_NATURAL_THREADPOOL_LIMITER = None
 
 
 def _average_precision_score(labels: np.ndarray, scores: np.ndarray) -> float:
@@ -173,6 +180,88 @@ def _contrast(left: dict[str, float], right: dict[str, float], *, seed: int) -> 
         {group: left[group] - right[group] for group in sorted(left)},
         seed=seed,
     )
+
+
+def _seed_family_summary(rows: list[dict], *, family_key: str) -> dict:
+    """Descriptive seed-wise OOF summaries, averaged within source group."""
+    metric_names = (
+        "vus_pr",
+        "point_ap",
+        "primary_halo",
+        "event_recall_1pct",
+        "long_event_coverage_1pct",
+    )
+    output = {}
+    for seed in SEEDS:
+        seed_rows = [row for row in rows if int(row["seed"]) == seed]
+        families = sorted({str(row[family_key]) for row in seed_rows})
+        output[str(seed)] = {}
+        for family in families:
+            family_rows = [
+                row for row in seed_rows if str(row[family_key]) == family
+            ]
+            arm_values = {}
+            for arm in ARMS:
+                selected = [row for row in family_rows if row["arm"] == arm]
+                metrics = {}
+                for metric in metric_names:
+                    group_values = _group_mean(
+                        [
+                            {
+                                "group": row["group"],
+                                "value": row.get(metric),
+                            }
+                            for row in selected
+                        ],
+                        value_key="value",
+                    )
+                    metrics[metric] = {
+                        "n_groups": len(group_values),
+                        "n_sequences": len(selected),
+                        "estimate": (
+                            float(np.mean(list(group_values.values())))
+                            if group_values
+                            else None
+                        ),
+                        "group_values": group_values,
+                    }
+                arm_values[arm] = metrics
+            contrasts = {}
+            for left, right in REQUIRED_CONTRASTS:
+                contrasts[f"{left}-{right}"] = {}
+                for metric in metric_names:
+                    left_values = arm_values[left][metric]["group_values"]
+                    right_values = arm_values[right][metric]["group_values"]
+                    common = sorted(set(left_values) & set(right_values))
+                    if not common:
+                        contrasts[f"{left}-{right}"][metric] = {
+                            "status": "NO_COMMON_GROUPS",
+                            "n_groups": 0,
+                        }
+                        continue
+                    paired = {
+                        group: left_values[group] - right_values[group]
+                        for group in common
+                    }
+                    contrasts[f"{left}-{right}"][metric] = {
+                        "n_groups": len(common),
+                        "estimate": float(np.mean(list(paired.values()))),
+                        "group_values": paired,
+                    }
+            output[str(seed)][family] = {
+                "family_key": family_key,
+                "arms": arm_values,
+                "paired_contrasts": contrasts,
+                "weak_event_ap": {
+                    "status": "NOT_SEPARATELY_IDENTIFIABLE_FROM_FROZEN_BINARY_LABELS",
+                    "note": (
+                        "The frozen natural P5 labels are binary and contain no "
+                        "weak-event subtype mask; report the separately labeled "
+                        "synthetic W1a weak-probe AP, not as a natural weak-event AP."
+                    ),
+                },
+            }
+    return output
 
 
 def _exclude_group_from_estimate(
@@ -617,7 +706,7 @@ def _validate_smoke_scores(
         if (
             int(row.get("fold", -1)) != fold
             or str(row.get("group")) != str(pool_row.group)
-            or int(row.get("sequence_length", -1)) != int(pool_row.T)
+            or int(row.get("sequence_length", -1)) != int(pool_row["T"])
             or row.get("checkpoint_sha256")
             != task_by_arm[key[2]].get("checkpoint_sha256")
             or row.get("training_receipt_sha256")
@@ -632,8 +721,8 @@ def _validate_smoke_scores(
             != task_by_arm[key[2]].get("receipt_sha256")
             or not np.array_equal(arrays["starts"].astype(np.int64), starts)
             or not np.array_equal(arrays["valid_windows"].astype(bool), valid)
-            or arrays["point_probabilities"].shape != (int(pool_row.T),)
-            or arrays["covered_points"].shape != (int(pool_row.T),)
+            or arrays["point_probabilities"].shape != (int(pool_row["T"]),)
+            or arrays["covered_points"].shape != (int(pool_row["T"]),)
             or not np.array_equal(
                 arrays["covered_points"].astype(bool),
                 np.isfinite(arrays["point_probabilities"]),
@@ -708,110 +797,250 @@ def _validate_smoke_scores(
     }
 
 
+def _init_natural_oof_worker(lab_path: Path, threads: int) -> None:
+    global _NATURAL_WORKER_LAB, _NATURAL_THREADPOOL_LIMITER
+    import threadpoolctl
+
+    _NATURAL_THREADPOOL_LIMITER = threadpoolctl.threadpool_limits(limits=threads)
+    _NATURAL_WORKER_LAB = _load_module(
+        Path(lab_path).resolve(), "s6_w2q_parallel_metric_lab"
+    )
+
+
+def _natural_oof_one_sequence(task: dict) -> dict:
+    lab = _NATURAL_WORKER_LAB
+    if lab is None:
+        raise RuntimeError("natural OOF worker was not initialized")
+    row = task["row"]
+    inference_root = Path(task["inference_root"])
+    receipts = task["receipts"]
+    series = str(row["series"])
+    group = str(row["group"])
+    fold = int(row["fold"])
+    length = int(row["T"])
+    labels = np.asarray(
+        np.load(str(row["label_path"]), mmap_mode="r", allow_pickle=False),
+        dtype=np.uint8,
+    )
+    starts = np.asarray(
+        np.load(str(row["starts_path"]), mmap_mode="r", allow_pickle=False),
+        dtype=np.int64,
+    )
+    if labels.shape != (length,) or not np.isin(labels, (0, 1)).all():
+        raise ValueError(f"{series}: OOF labels differ from frozen P5 metadata")
+    valid = p5_reference_valid_mask(starts)
+    per_arm_seeds = {}
+    coverage_masks = []
+    for arm in ARMS:
+        for seed in SEEDS:
+            score, covered = _read_oof(
+                inference_root,
+                series=series,
+                group=group,
+                fold=fold,
+                starts=starts,
+                valid=valid,
+                length=length,
+                seed=seed,
+                arm=arm,
+                receipt_rows=receipts,
+            )
+            per_arm_seeds.setdefault(arm, {})[seed] = score
+            coverage_masks.append(covered)
+    if any(not np.array_equal(coverage_masks[0], mask) for mask in coverage_masks[1:]):
+        raise ValueError(f"{series}: OOF point coverage differs across arms/seeds")
+    common_coverage = coverage_masks[0]
+    if not common_coverage.all():
+        return {
+            "series": series,
+            "coverage_exclusion": {
+                "series": series,
+                "group": group,
+                "covered_points": int(common_coverage.sum()),
+                "sequence_length": length,
+            },
+        }
+    if labels.sum() <= 0 or labels.sum() >= len(labels):
+        return {"series": series, "coverage_exclusion": None}
+
+    seed_sequence_rows = []
+    for seed in SEEDS:
+        for arm in ARMS:
+            seed_score = per_arm_seeds[arm][seed]
+            if not np.isfinite(seed_score).all():
+                raise FloatingPointError(
+                    f"{series}/{arm}/{seed}: nonfinite natural OOF scores"
+                )
+            seed_halo = halo_profile(seed_score, labels)
+            seed_candidate = fixed_candidate_budget(
+                seed_score,
+                labels,
+                window=WINDOW,
+                stride=STRIDE,
+                fractions=(1,),
+                primary_fraction=1.0,
+                nms_distance=120,
+            )
+            candidate_1pct = seed_candidate["fractions"]["1%"]
+            seed_sequence_rows.append(
+                {
+                    "series": series,
+                    "group": group,
+                    "fold": fold,
+                    "seed": int(seed),
+                    "arm": arm,
+                    "stratum": str(row.get("stratum", "UNKNOWN")),
+                    "source_stem": str(row.get("source_stem", "UNKNOWN")),
+                    "vus_pr": float(lab.vus_pr(seed_score, labels, sw=100)),
+                    "point_ap": _average_precision_score(labels, seed_score),
+                    "primary_halo": seed_halo.get("halo"),
+                    "event_recall_1pct": (
+                        float(candidate_1pct["event_recall"])
+                        if candidate_1pct.get("event_recall") is not None
+                        else None
+                    ),
+                    "long_event_coverage_1pct": (
+                        float(
+                            candidate_1pct["event_recall_by_length_tertile"]["long"]
+                        )
+                        if candidate_1pct["event_recall_by_length_tertile"]["long"]
+                        is not None
+                        else None
+                    ),
+                }
+            )
+    ensemble = {
+        arm: np.mean(
+            np.stack([per_arm_seeds[arm][seed] for seed in SEEDS]), axis=0
+        ).astype(np.float32)
+        for arm in ARMS
+    }
+    metrics = {}
+    for arm, score in ensemble.items():
+        if not np.isfinite(score).all():
+            raise FloatingPointError(f"{series}/{arm}: nonfinite ensemble point scores")
+        metrics[arm] = {
+            "vus_pr": float(lab.vus_pr(score, labels, sw=100)),
+            "point_ap": _average_precision_score(labels, score),
+        }
+        if not np.isfinite([metrics[arm]["vus_pr"], metrics[arm]["point_ap"]]).all():
+            raise FloatingPointError(f"{series}/{arm}: nonfinite natural metrics")
+    halo = {arm: halo_profile(score, labels) for arm, score in ensemble.items()}
+    candidate = {
+        arm: fixed_candidate_budget(
+            score,
+            labels,
+            window=WINDOW,
+            stride=STRIDE,
+            fractions=(0.5, 1, 2, 5, 10),
+            primary_fraction=1.0,
+            nms_distance=120,
+        )
+        for arm, score in ensemble.items()
+    }
+    return {
+        "series": series,
+        "seed_sequence_rows": seed_sequence_rows,
+        "sequence_row": {
+            "series": series,
+            "group": group,
+            "fold": fold,
+            "stratum": str(row.get("stratum", "UNKNOWN")),
+            "source_stem": str(row.get("source_stem", "UNKNOWN")),
+            "positive_points": int(labels.sum()),
+            "metrics": metrics,
+            "halo": halo,
+            "candidate": candidate,
+        },
+        "coverage_exclusion": None,
+    }
+
+
 def _natural_oof(
     *,
     pool: pd.DataFrame,
     inference_root: Path,
     receipt_rows: dict,
     lab,
+    lab_path: Path,
+    workers: int = 1,
 ) -> dict:
-    sequence_rows = []
-    coverage_exclusions = []
-    for row in pool.sort_values("series", kind="stable").itertuples(index=False):
-        series, group, fold, length = (
-            str(row.series),
-            str(row.group),
-            int(row.fold),
-            int(row.T),
-        )
-        labels = np.asarray(
-            np.load(str(row.label_path), mmap_mode="r", allow_pickle=False),
-            dtype=np.uint8,
-        )
-        starts = np.asarray(
-            np.load(str(row.starts_path), mmap_mode="r", allow_pickle=False),
-            dtype=np.int64,
-        )
-        if labels.shape != (length,) or not np.isin(labels, (0, 1)).all():
-            raise ValueError(f"{series}: OOF labels differ from frozen P5 metadata")
-        valid = p5_reference_valid_mask(starts)
-        per_arm_seeds = {}
-        coverage_masks = []
-        for arm in ARMS:
-            for seed in SEEDS:
-                score, covered = _read_oof(
-                    inference_root,
-                    series=series,
-                    group=group,
-                    fold=fold,
-                    starts=starts,
-                    valid=valid,
-                    length=length,
-                    seed=seed,
-                    arm=arm,
-                    receipt_rows=receipt_rows["oof"],
-                )
-                per_arm_seeds.setdefault(arm, {})[seed] = score
-                coverage_masks.append(covered)
-        if any(not np.array_equal(coverage_masks[0], mask) for mask in coverage_masks[1:]):
-            raise ValueError(f"{series}: OOF point coverage differs across arms/seeds")
-        common_coverage = coverage_masks[0]
-        if not common_coverage.all():
-            coverage_exclusions.append(
-                {
-                    "series": series,
-                    "group": group,
-                    "covered_points": int(common_coverage.sum()),
-                    "sequence_length": length,
-                }
-            )
-            continue
-        if labels.sum() <= 0 or labels.sum() >= len(labels):
-            continue
-        ensemble = {
-            arm: np.mean(
-                np.stack([per_arm_seeds[arm][seed] for seed in SEEDS]), axis=0
-            ).astype(np.float32)
+    if workers < 1:
+        raise ValueError("natural OOF worker count must be positive")
+    rows = pool.sort_values("series", kind="stable").to_dict("records")
+    tasks = []
+    for row in rows:
+        series = str(row["series"])
+        task_receipts = {
+            (series, seed, arm): receipt_rows["oof"][(series, seed, arm)]
             for arm in ARMS
+            for seed in SEEDS
         }
-        metrics = {}
-        for arm, score in ensemble.items():
-            if not np.isfinite(score).all():
-                raise FloatingPointError(f"{series}/{arm}: nonfinite ensemble point scores")
-            metrics[arm] = {
-                "vus_pr": float(lab.vus_pr(score, labels, sw=100)),
-                "point_ap": _average_precision_score(labels, score),
-            }
-            if not np.isfinite(
-                [metrics[arm]["vus_pr"], metrics[arm]["point_ap"]]
-            ).all():
-                raise FloatingPointError(f"{series}/{arm}: nonfinite natural metrics")
-        halo = {
-            arm: halo_profile(score, labels) for arm, score in ensemble.items()
-        }
-        candidate = {
-            arm: fixed_candidate_budget(
-                score,
-                labels,
-                window=WINDOW,
-                stride=STRIDE,
-                fractions=(0.5, 1, 2, 5, 10),
-                primary_fraction=1.0,
-                nms_distance=120,
-            )
-            for arm, score in ensemble.items()
-        }
-        sequence_rows.append(
+        tasks.append(
             {
-                "series": series,
-                "group": group,
-                "fold": fold,
-                "positive_points": int(labels.sum()),
-                "metrics": metrics,
-                "halo": halo,
-                "candidate": candidate,
+                "row": row,
+                "inference_root": str(inference_root),
+                "receipts": task_receipts,
             }
         )
+    results_by_index = [None] * len(tasks)
+    started = time.monotonic()
+    print(
+        f"[analysis-progress] natural_oof start sequences={len(tasks)} "
+        f"workers={workers} blas_threads_per_worker=1",
+        flush=True,
+    )
+    if workers == 1:
+        global _NATURAL_WORKER_LAB, _NATURAL_THREADPOOL_LIMITER
+        import threadpoolctl
+
+        _NATURAL_THREADPOOL_LIMITER = threadpoolctl.threadpool_limits(limits=1)
+        _NATURAL_WORKER_LAB = lab
+        for completed_count, task in enumerate(tasks, 1):
+            results_by_index[completed_count - 1] = _natural_oof_one_sequence(task)
+            if completed_count % 10 == 0 or completed_count == len(tasks):
+                elapsed = time.monotonic() - started
+                rate = completed_count / max(elapsed, 1e-9)
+                eta = (len(tasks) - completed_count) / max(rate, 1e-9)
+                print(
+                    f"[analysis-progress] natural_oof complete={completed_count}/"
+                    f"{len(tasks)} elapsed_s={elapsed:.1f} eta_s={eta:.1f}",
+                    flush=True,
+                )
+    else:
+        context = mp.get_context("spawn")
+        with ProcessPoolExecutor(
+            max_workers=workers,
+            mp_context=context,
+            initializer=_init_natural_oof_worker,
+            initargs=(lab_path, 1),
+        ) as executor:
+            future_to_index = {
+                executor.submit(_natural_oof_one_sequence, task): index
+                for index, task in enumerate(tasks)
+            }
+            for completed_count, future in enumerate(as_completed(future_to_index), 1):
+                index = future_to_index[future]
+                results_by_index[index] = future.result()
+                if completed_count % 10 == 0 or completed_count == len(tasks):
+                    elapsed = time.monotonic() - started
+                    rate = completed_count / max(elapsed, 1e-9)
+                    eta = (len(tasks) - completed_count) / max(rate, 1e-9)
+                    print(
+                        f"[analysis-progress] natural_oof complete={completed_count}/"
+                        f"{len(tasks)} elapsed_s={elapsed:.1f} eta_s={eta:.1f}",
+                        flush=True,
+                    )
+
+    sequence_rows = []
+    seed_sequence_rows = []
+    coverage_exclusions = []
+    for result in results_by_index:
+        if result["coverage_exclusion"] is not None:
+            coverage_exclusions.append(result["coverage_exclusion"])
+        if "sequence_row" in result:
+            sequence_rows.append(result["sequence_row"])
+            seed_sequence_rows.extend(result["seed_sequence_rows"])
     if not sequence_rows:
         raise ValueError("no common-valid labelled OOF sequences remain")
 
@@ -891,7 +1120,7 @@ def _natural_oof(
         ]["long"]
 
     contrasts = {}
-    for left, right in (("Q2", "Q1"), ("Q2", "Q3")):
+    for left, right in REQUIRED_CONTRASTS:
         contrasts[f"{left}-{right}"] = {}
         for metric in ("vus_pr", "point_ap", "primary_halo"):
             lmap = (
@@ -972,6 +1201,12 @@ def _natural_oof(
         },
         "paired_contrasts": contrasts,
         "sequence_rows": sequence_rows,
+        "seed_source_stratum_summaries": _seed_family_summary(
+            seed_sequence_rows, family_key="stratum"
+        ),
+        "seed_source_stem_summaries": _seed_family_summary(
+            seed_sequence_rows, family_key="source_stem"
+        ),
     }
 
 
@@ -1185,7 +1420,7 @@ def _w1_probe_analysis(
                 },
             }
         output["W1a"][seed_label]["paired_contrasts"] = {}
-        for left, right in (("Q2", "Q1"), ("Q2", "Q3")):
+        for left, right in REQUIRED_CONTRASTS:
             output["W1a"][seed_label]["paired_contrasts"][f"{left}-{right}"] = {}
             by_group_left = {
                 row["group"]: row for row in arm_group_records[left]
@@ -1195,6 +1430,7 @@ def _w1_probe_analysis(
             }
             for metric in (
                 "normal_delta_q_z",
+                "normal_delta_q_raw",
                 "weak_delta_q_z",
                 "weak_A_ap",
                 "weak_C_ap",
@@ -1402,7 +1638,7 @@ def _w1_probe_analysis(
                 },
             }
         output["W1b_prime"][seed_label]["paired_contrasts"] = {}
-        for left, right in (("Q2", "Q1"), ("Q2", "Q3")):
+        for left, right in REQUIRED_CONTRASTS:
             if set(arm_records[left]) != set(arm_records[right]):
                 raise ValueError("W1b' primary group coverage differs across arms")
             output["W1b_prime"][seed_label]["paired_contrasts"][f"{left}-{right}"] = {}
@@ -1441,7 +1677,11 @@ def run_analysis(
     lab_path: Path,
     vendor: Path | None,
     output_path: Path,
+    workers: int = 1,
 ) -> dict:
+    if workers < 1:
+        raise ValueError("analysis worker count must be positive")
+    print("[analysis-progress] validating frozen inputs and score provenance", flush=True)
     pool = pd.read_csv(pool_manifest, dtype={"series": str, "group": str})
     frozen = pd.read_csv(frozen_fold_map, dtype={"series": str, "group": str})
     pool_audit = verify_frozen_pool(pool, frozen)
@@ -1534,6 +1774,11 @@ def run_analysis(
         or set(indexed_receipts["probes"]) != expected_probes
     ):
         raise ValueError("W2-Q full OOF/probe score inventory differs from frozen inputs")
+    print(
+        f"[analysis-progress] provenance passed oof={len(expected_oof)} "
+        f"probes={len(expected_probes)}; starting natural OOF metrics",
+        flush=True,
+    )
     lab = _load_module(lab_path.resolve(), "s6_w2q_analysis_metric_lab")
     if vendor is not None and str(vendor.resolve()) not in sys.path:
         sys.path.insert(0, str(vendor.resolve()))
@@ -1542,12 +1787,20 @@ def run_analysis(
         inference_root=inference_root,
         receipt_rows=indexed_receipts,
         lab=lab,
+        lab_path=lab_path,
+        workers=workers,
+    )
+    print(
+        f"[analysis-progress] natural OOF complete sequences={natural['sequence_count']} "
+        f"groups={natural['group_count']}; starting W1 probes",
+        flush=True,
     )
     probes = _w1_probe_analysis(
         inference_root=inference_root,
         probe_receipt_rows=indexed_receipts["probes"],
         assets_receipt=assets_receipt,
     )
+    print("[analysis-progress] W1 probes complete; computing paired estimates and guards", flush=True)
     halo_q2_q1 = natural["paired_contrasts"]["Q2-Q1"]["primary_halo"]
     halo_q2_q3 = natural["paired_contrasts"]["Q2-Q3"]["primary_halo"]
     long_q2_q1 = natural["paired_contrasts"]["Q2-Q1"]["long_event_coverage_1pct"]
@@ -1628,6 +1881,22 @@ def run_analysis(
             ),
         },
         "analysis_runner_sha256": sha256_file(Path(__file__)),
+        "analysis_runtime": {
+            "natural_oof_workers": int(workers),
+            "blas_threads_per_worker": 1,
+            "thread_environment": {
+                key: os.environ.get(key)
+                for key in (
+                    "OPENBLAS_NUM_THREADS",
+                    "OMP_NUM_THREADS",
+                    "OMP_THREAD_LIMIT",
+                    "MKL_NUM_THREADS",
+                    "BLIS_NUM_THREADS",
+                    "NUMEXPR_NUM_THREADS",
+                    "VECLIB_MAXIMUM_THREADS",
+                )
+            },
+        },
         "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
     _write_analysis_result(output_path, result)
@@ -1644,6 +1913,7 @@ def main() -> None:
     parser.add_argument("--lab", type=Path, required=True)
     parser.add_argument("--vendor", type=Path)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
     result = run_analysis(
         mode=args.mode,
@@ -1654,6 +1924,7 @@ def main() -> None:
         lab_path=args.lab,
         vendor=args.vendor,
         output_path=args.output,
+        workers=args.workers,
     )
     if args.mode == "smoke":
         summary = {
