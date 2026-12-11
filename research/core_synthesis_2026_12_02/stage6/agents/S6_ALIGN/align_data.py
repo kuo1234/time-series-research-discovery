@@ -71,29 +71,39 @@ class AlignmentBatchSource(W2RBatchSource):
         alignment_cache_entries: int = 100_000,
         standardizer=None,
         max_rss_gib: float | None = None,
+        token_bank: np.ndarray | None = None,
+        token_window_offsets: Mapping[str, int] | None = None,
     ):
         if arm not in ALIGNMENT_ARMS:
             raise ValueError(f"unknown S6_ALIGN arm: {arm}")
         alignment_config.validate()
-        if set(raw_signal_by_sequence) != set(feature_by_sequence):
+        match_mode = ARM_MATCH_MODE[arm]
+        needs_raw_signal = match_mode in ("aligned", "misaligned")
+        if needs_raw_signal and set(raw_signal_by_sequence) != set(feature_by_sequence):
             raise ValueError("raw-signal and W2-R feature sequence sets must match")
-        # Use W2-R's exact C selection/intervention, scaler, group sampling,
+        if not needs_raw_signal and raw_signal_by_sequence and (
+            set(raw_signal_by_sequence) != set(feature_by_sequence)
+        ):
+            raise ValueError("provided raw-signal and feature sequence sets differ")
+        # Use W2-R's exact selection/intervention, scaler, group sampling,
         # target reduction, and pair-bank mapping. The matching arm is applied
         # only after this common source has frozen its selections.
         super().__init__(
             feature_by_sequence,
             labels_by_sequence,
             group_by_sequence,
-            "C",
+            "B" if arm == "B" else "C",
             standardizer=standardizer,
             max_rss_gib=max_rss_gib,
+            token_bank=token_bank,
+            token_window_offsets=token_window_offsets,
         )
         self.arm = arm
-        self.match_mode = ARM_MATCH_MODE[arm]
+        self.match_mode = match_mode
         self.alignment_config = alignment_config
         self.raw_signal_by_sequence = {
-            str(name): _checked_signal(value, str(name))
-            for name, value in raw_signal_by_sequence.items()
+            str(name): _checked_signal(raw_signal_by_sequence[name], str(name))
+            for name in raw_signal_by_sequence
         }
         self.alignment_caches = {
             str(name): AlignmentCache(alignment_cache_entries)
@@ -102,13 +112,50 @@ class AlignmentBatchSource(W2RBatchSource):
         self.alignment_totals: Counter = Counter()
 
     def _build_batch(self, samples, weights) -> dict:
-        batch = super()._build_batch(samples, weights)
-        if self.match_mode == "global_argmax":
+        if self.match_mode in ("aligned", "misaligned"):
+            # The alignment view replaces W2-R's argmax candidate tensor. Build
+            # the identical targets/query/e batch directly so that the base
+            # source does not first read and materialize a throwaway C-full bank.
+            selection_rows = [
+                slice_pair_selection(
+                    self.selection_by_sequence[sequence], [int(window_index)]
+                )
+                for sequence, window_index in samples
+            ]
+            batch = {
+                "query_tokens": np.stack(
+                    [
+                        self.features[sequence].query_tokens[int(window_index)]
+                        for sequence, window_index in samples
+                    ]
+                ).astype(np.float32, copy=False),
+                "e_features": np.stack(
+                    [
+                        self.e_features[sequence][int(window_index)]
+                        for sequence, window_index in samples
+                    ]
+                ).astype(np.float32, copy=False),
+                "targets": np.stack(
+                    [
+                        self.targets[sequence][int(window_index)]
+                        for sequence, window_index in samples
+                    ]
+                ).astype(np.float32, copy=False),
+                "weights": np.asarray(weights, dtype=np.float32),
+                "distances": np.concatenate(
+                    [row.distances for row in selection_rows], axis=0
+                ),
+                "delta_t_points": np.concatenate(
+                    [row.delta_t for row in selection_rows], axis=0
+                ),
+                "mask": np.concatenate(
+                    [row.mask for row in selection_rows], axis=0
+                ),
+            }
+        else:
+            batch = super()._build_batch(samples, weights)
+        if self.match_mode not in ("aligned", "misaligned"):
             return batch
-
-        # Drop W2-R's one-token-per-pair gather before constructing the band
-        # version, keeping peak batch memory close to the original C arm.
-        batch.pop("reference_tokens", None)
         batch_size = len(samples)
         pair_tokens = np.zeros(
             (batch_size, 225, 8, 896), dtype=np.float32
@@ -146,6 +193,8 @@ class AlignmentBatchSource(W2RBatchSource):
                         "fallback_entries",
                         "unique_selected_pairs",
                         "fallback_unique_pairs",
+                        "fallback_no_control_candidate_entries",
+                        "selected_patch_same_as_global_entries",
                         "alignment_cache_hits",
                         "alignment_cache_misses",
                     )
@@ -169,9 +218,20 @@ class AlignmentBatchSource(W2RBatchSource):
             "bandwidth": self.alignment_config.bandwidth,
             "temperature": self.alignment_config.temperature,
             "confidence_threshold": self.alignment_config.confidence_threshold,
+            "control_seed": self.alignment_config.control_seed,
             **{key: int(value) for key, value in self.alignment_totals.items()},
             "fallback_fraction": (
                 float(self.alignment_totals["fallback_entries"] / valid)
+                if valid
+                else 0.0
+            ),
+            "selected_patch_same_as_global_fraction": (
+                float(
+                    self.alignment_totals[
+                        "selected_patch_same_as_global_entries"
+                    ]
+                    / valid
+                )
                 if valid
                 else 0.0
             ),

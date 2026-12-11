@@ -1,26 +1,21 @@
-"""Shared, dependency-light names for the S6_ALIGN arms."""
+"""Shared, dependency-light names for the preregistered S6_ALIGN arms."""
 
-ALIGNMENT_ARMS = (
-    "C-global",
-    "C-aligned",
-    "C-misaligned",
-    "C-aligned-scalar",
-    "C-time-distance",
-)
+ALIGNMENT_ARMS = ("B", "C-full", "C-align", "C-misalign")
 
 ARM_MATCH_MODE = {
-    "C-global": "global_argmax",
-    "C-aligned": "aligned",
-    "C-misaligned": "misaligned",
-    "C-aligned-scalar": "aligned",
-    "C-time-distance": "global_argmax",
+    "B": "none",
+    "C-full": "global_argmax",
+    "C-align": "aligned",
+    "C-misalign": "misaligned",
 }
+
+# All arms retain the W2-R architecture and parameter inventory. B omits the
+# pair-set input exactly as W2-R B does; all C arms use full pair features.
 ARM_FEATURE_MODE = {
-    "C-global": "full",
-    "C-aligned": "full",
-    "C-misaligned": "full",
-    "C-aligned-scalar": "scalar",
-    "C-time-distance": "time_distance",
+    "B": "summary",
+    "C-full": "full",
+    "C-align": "full",
+    "C-misalign": "full",
 }
 
 __all__ = ["ALIGNMENT_ARMS", "ARM_FEATURE_MODE", "ARM_MATCH_MODE"]

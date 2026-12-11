@@ -16,13 +16,19 @@ for path in (HERE, W2R_DIR):
 
 from alignment import (  # noqa: E402
     AlignmentConfig,
+    MISALIGN_CONTROL_SEED,
+    _control_center,
     build_pair_view,
     build_pair_views,
     estimate_alignment,
 )
 from align_cost import estimate_arm_cost  # noqa: E402
 from align_inference import predict_alignment_windows  # noqa: E402
-from align_contract import ARM_FEATURE_MODE, ARM_MATCH_MODE  # noqa: E402
+from align_contract import (  # noqa: E402
+    ALIGNMENT_ARMS,
+    ARM_FEATURE_MODE,
+    ARM_MATCH_MODE,
+)
 from raw_signal import load_raw_signal_column  # noqa: E402
 from w2r_selection import K_REFERENCES, PATCH_COUNT, TOKEN_DIM, PairSelection  # noqa: E402
 
@@ -187,6 +193,32 @@ def test_low_confidence_falls_back_exactly_to_global_argmax():
     )
 
 
+def test_misalign_without_legal_control_center_falls_back_to_c_full(monkeypatch):
+    import alignment as alignment_module
+
+    q, refs, selection, starts, signal = _fixture(seed=28)
+    monkeypatch.setattr(alignment_module, "_control_center", lambda *args: None)
+    global_view, _, _ = build_pair_view(
+        q, refs, selection, starts, signal, mode="global_argmax"
+    )
+    control_view, _, diagnostics = build_pair_view(
+        q,
+        refs,
+        selection,
+        starts,
+        signal,
+        mode="misaligned",
+        config=AlignmentConfig(confidence_threshold=0.0),
+    )
+    valid = int(selection.mask.sum())
+    assert diagnostics["fallback_no_control_candidate_entries"] == valid
+    assert diagnostics["fallback_entries"] == valid
+    assert diagnostics["selected_patch_same_as_global_entries"] == valid
+    assert control_view.fallback_fraction == 1.0
+    assert np.array_equal(control_view.reference_tokens, global_view.reference_tokens)
+    assert np.array_equal(control_view.distances, global_view.distances)
+
+
 def test_pair_features_are_label_independent_and_loader_reads_only_data(tmp_path):
     q, refs, selection, starts, signal = _fixture(seed=19)
     labels = np.zeros(len(signal), dtype=np.uint8)
@@ -254,7 +286,7 @@ def test_alignment_model_arms_keep_w2r_parameter_budget_and_same_dimensions():
     assert len({count_parameters(model) for model in models}) == 1
 
     w2r_model = create_w2r_model("C").eval()
-    model = create_alignment_model("C-aligned").eval()
+    model = create_alignment_model("C-align").eval()
     model.load_state_dict(w2r_model.state_dict(), strict=True)
     query = torch.randn(1, 225, 896)
     references = torch.randn(1, 225, 8, 896)
@@ -280,10 +312,20 @@ def test_alignment_model_arms_keep_w2r_parameter_budget_and_same_dimensions():
 
 
 def test_bandwidth_is_limited_to_preregisterable_candidates():
-    assert ARM_MATCH_MODE["C-time-distance"] == "global_argmax"
-    assert ARM_FEATURE_MODE["C-time-distance"] == "time_distance"
-    assert ARM_MATCH_MODE["C-aligned-scalar"] == "aligned"
-    assert ARM_FEATURE_MODE["C-aligned-scalar"] == "scalar"
+    assert ALIGNMENT_ARMS == ("B", "C-full", "C-align", "C-misalign")
+    assert ARM_MATCH_MODE == {
+        "B": "none",
+        "C-full": "global_argmax",
+        "C-align": "aligned",
+        "C-misalign": "misaligned",
+    }
+    assert ARM_FEATURE_MODE["B"] == "summary"
+    assert all(ARM_FEATURE_MODE[arm] == "full" for arm in ALIGNMENT_ARMS[1:])
+    assert MISALIGN_CONTROL_SEED == 20261221
+    center = _control_center(7, 1500, 600, MISALIGN_CONTROL_SEED, 1, 42, 3)
+    assert center is not None
+    assert abs(center - 7) > 1
+    assert center == _control_center(7, 1500, 600, MISALIGN_CONTROL_SEED, 1, 42, 3)
     for bandwidth in (0, 1, 2):
         cost = estimate_arm_cost(bandwidth)
         assert cost["candidate_positions_per_pair"] == 2 * bandwidth + 1
@@ -291,4 +333,32 @@ def test_bandwidth_is_limited_to_preregisterable_candidates():
     for bandwidth in (-1, 3, True):
         with pytest.raises(ValueError):
             AlignmentConfig(bandwidth=bandwidth).validate()
+    with pytest.raises(ValueError, match="fixed by PREREG_ALIGN"):
+        AlignmentConfig(control_seed=20261216).validate()
+
+
+def test_four_registered_arms_keep_w2r_parameter_budget_and_forward_contract():
+    torch = pytest.importorskip("torch")
+    from align_model import count_parameters, create_alignment_model
+    from w2r_model import create_w2r_model
+
+    expected = count_parameters(create_w2r_model("C"))
+    models = [create_alignment_model(arm) for arm in ALIGNMENT_ARMS]
+    assert {count_parameters(model) for model in models} == {expected}
+
+    query = torch.randn(2, 225, 896)
+    e_features = torch.randn(2, 15, 42)
+    pair_columns = torch.randn(2, 15, 128)
+    for arm in ("B", "C-full"):
+        baseline_arm = "B" if arm == "B" else "C"
+        aligned_model = create_alignment_model(arm).eval()
+        w2r_model = create_w2r_model(baseline_arm).eval()
+        aligned_model.load_state_dict(w2r_model.state_dict(), strict=True)
+        used_pairs = (
+            torch.zeros_like(pair_columns) if arm == "B" else pair_columns
+        )
+        with torch.no_grad():
+            actual = aligned_model(query, e_features, used_pairs)
+            expected_logits = w2r_model(query, e_features, used_pairs)
+        torch.testing.assert_close(actual, expected_logits, rtol=1e-6, atol=1e-6)
 

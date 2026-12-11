@@ -1,7 +1,8 @@
-"""W2-R-capacity models for the time/phase matching pilot.
+"""W2-R-capacity models for the preregistered time/phase matching pilot.
 
 The column head and pair-set encoder dimensions mirror ``S6_W2R/w2r_model.py``.
-Only the per-reference representation differs across the five pilot arms.
+The four registered arms differ only in whether and how the common C selection
+is encoded; the parameter inventory is identical.
 """
 from __future__ import annotations
 
@@ -128,7 +129,7 @@ class AlignmentPairSetEncoder(nn.Module):
 
 
 class AlignmentModel(nn.Module):
-    """APP-derived W2-R head with one of the five registered matching controls."""
+    """APP-derived W2-R head for one preregistered S6_ALIGN arm."""
 
     def __init__(self, arm: str):
         super().__init__()
@@ -136,7 +137,9 @@ class AlignmentModel(nn.Module):
             raise ValueError(f"unknown S6_ALIGN arm: {arm}")
         self.arm = arm
         self.match_mode = ARM_MATCH_MODE[arm]
-        self.feature_mode = ARM_FEATURE_MODE[arm]
+        self.feature_mode = (
+            "full" if ARM_FEATURE_MODE[arm] == "summary" else ARM_FEATURE_MODE[arm]
+        )
         self.norm = nn.LayerNorm(TOKEN_DIM)
         self.proj = nn.Linear(TOKEN_DIM, 128)
         self.rr_projection = nn.Linear(E_DIM, 128)

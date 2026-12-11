@@ -30,6 +30,7 @@ GRID_SIDE = 15
 POINTS_PER_COLUMN = 16
 MAX_LAG_COLUMNS = 7
 ALLOWED_BANDWIDTHS = (0, 1, 2)
+MISALIGN_CONTROL_SEED = 20261221
 
 
 @dataclass(frozen=True)
@@ -40,7 +41,7 @@ class AlignmentConfig:
     temperature: float = 0.05
     confidence_threshold: float = 0.05
     max_lag_columns: int = MAX_LAG_COLUMNS
-    control_seed: int = 20261216
+    control_seed: int = MISALIGN_CONTROL_SEED
 
     def validate(self) -> None:
         if (
@@ -65,6 +66,14 @@ class AlignmentConfig:
             or not 1 <= int(self.max_lag_columns) <= MAX_LAG_COLUMNS
         ):
             raise ValueError(f"max_lag_columns must be in [1,{MAX_LAG_COLUMNS}]")
+        if (
+            isinstance(self.control_seed, bool)
+            or not isinstance(self.control_seed, (int, np.integer))
+            or int(self.control_seed) != MISALIGN_CONTROL_SEED
+        ):
+            raise ValueError(
+                f"control_seed is fixed by PREREG_ALIGN to {MISALIGN_CONTROL_SEED}"
+            )
 
 
 @dataclass(frozen=True)
@@ -146,6 +155,16 @@ def _as_channels(values: np.ndarray, name: str) -> np.ndarray:
     return array
 
 
+def _as_signal_bank(values: np.ndarray) -> np.ndarray:
+    """Check raw-series geometry without rescanning the full series per batch."""
+    array = np.asarray(values, dtype=np.float32)
+    if array.ndim == 1:
+        array = array[:, None]
+    if array.ndim != 2 or array.shape[0] < WINDOW or array.shape[1] < 1:
+        raise ValueError("raw_signal must have shape [time,channels] with >=240 points")
+    return array
+
+
 def estimate_alignment(
     query_waveform: np.ndarray,
     reference_waveform: np.ndarray,
@@ -220,7 +239,7 @@ def _validate_inputs(
     query = np.asarray(query_tokens, dtype=np.float32)
     references = np.asanyarray(reference_tokens)
     qstarts = np.asarray(query_starts, dtype=np.int64)
-    signal = _as_channels(raw_signal, "raw_signal")
+    signal = _as_signal_bank(raw_signal)
     selection.validate(allow_empty_patch=True, allow_empty_query=True)
     if query.shape != (selection.n_queries, PATCH_COUNT, TOKEN_DIM):
         raise ValueError("query_tokens must match [Q,225,896] selection rows")
@@ -259,22 +278,29 @@ def _control_center(
     reference_start: int,
     seed: int,
     bandwidth: int,
-) -> int:
-    """Pick another legal band center with a stable signal-independent hash."""
+    query_patch: int,
+    reference_rank: int,
+) -> int | None:
+    """Pick a center outside the estimated center's ±1-column neighborhood."""
     lower = int(bandwidth)
     upper = GRID_SIDE - 1 - int(bandwidth)
     candidates = [
         center
         for center in range(lower, upper + 1)
-        if center != int(aligned_center)
+        if abs(center - int(aligned_center)) > 1
     ]
     if not candidates:
-        return int(aligned_center)
+        return None
     value = (
         (int(query_start) * 0x9E3779B1)
         ^ (int(reference_start) * 0x85EBCA77)
         ^ int(seed)
+        ^ (int(query_patch) * 0xC2B2AE3D)
+        ^ (int(reference_rank) * 0x27D4EB2F)
     ) & 0xFFFFFFFF
+    value ^= value >> 16
+    value = (value * 0x7FEB352D) & 0xFFFFFFFF
+    value ^= value >> 15
     return int(candidates[value % len(candidates)])
 
 
@@ -321,6 +347,8 @@ def _soft_match_one_query(
                 "fallback_entries": 0,
                 "unique_selected_pairs": 0,
                 "fallback_unique_pairs": 0,
+                "fallback_no_control_candidate_entries": 0,
+                "selected_patch_same_as_global_entries": int(mask.sum()),
                 "alignment_cache_hits": 0,
                 "alignment_cache_misses": 0,
             },
@@ -361,10 +389,48 @@ def _soft_match_one_query(
         estimates.append(estimate)
 
     fallback = mask & (confidence < config.confidence_threshold)
-    active = mask & ~fallback
-    # Fallback entries are exactly the original W2-R full-grid argmax.
-    # Gather only fallbacks; the aligned path should not materialize a second
-    # copy of every selected W2-R token when confidence is high.
+    selected_patch_same = int(fallback.sum())
+    no_control_candidate = np.zeros_like(mask)
+    rows, ranks = np.nonzero(mask & ~fallback)
+    if len(rows):
+        lower_center = int(config.bandwidth)
+        upper_center = GRID_SIDE - 1 - int(config.bandwidth)
+        estimated_center = np.clip(
+            col[rows] + center_shift[rows, ranks],
+            lower_center,
+            upper_center,
+        )
+        if mode == "misaligned":
+            control_centers = [
+                _control_center(
+                    int(current_center),
+                    int(query_start),
+                    int(ref_starts[p, k]),
+                    config.control_seed,
+                    config.bandwidth,
+                    int(p),
+                    int(k),
+                )
+                for current_center, p, k in zip(estimated_center, rows, ranks)
+            ]
+            legal_control = np.asarray(
+                [center is not None for center in control_centers], dtype=bool
+            )
+            if not legal_control.all():
+                no_control_candidate[rows[~legal_control], ranks[~legal_control]] = True
+                fallback |= no_control_candidate
+                selected_patch_same += int(no_control_candidate.sum())
+            rows = rows[legal_control]
+            ranks = ranks[legal_control]
+            center = np.asarray(
+                [value for value in control_centers if value is not None],
+                dtype=np.int16,
+            )
+        else:
+            center = estimated_center
+
+    # Low-confidence pairs and misalign pairs without a legal center use the
+    # exact frozen W2-R full-grid argmax.
     fallback_rows, fallback_ranks = np.nonzero(fallback)
     if len(fallback_rows):
         fallback_ref_ids = mapping[ref_ids[fallback_rows, fallback_ranks]]
@@ -375,29 +441,8 @@ def _soft_match_one_query(
             reference_bank[fallback_ref_ids, fallback_patch_ids],
             dtype=np.float32,
         )
-    rows, ranks = np.nonzero(active)
+
     if len(rows):
-        lower_center = int(config.bandwidth)
-        upper_center = GRID_SIDE - 1 - int(config.bandwidth)
-        center = np.clip(
-            col[rows] + center_shift[rows, ranks],
-            lower_center,
-            upper_center,
-        )
-        if mode == "misaligned":
-            center = np.asarray(
-                [
-                    _control_center(
-                        int(current_center),
-                        int(query_start),
-                        int(ref_starts[p, k]),
-                        config.control_seed,
-                        config.bandwidth,
-                    )
-                    for current_center, p, k in zip(center, rows, ranks)
-                ],
-                dtype=np.int16,
-            )
         candidate_offsets = np.arange(
             -config.bandwidth, config.bandwidth + 1, dtype=np.int16
         )
@@ -417,6 +462,13 @@ def _soft_match_one_query(
             query[0, rows],
             candidates,
             optimize=True,
+        )
+        best_candidate = np.argmax(similarities, axis=1)
+        best_patch_ids = candidate_patch_ids[
+            np.arange(len(rows)), best_candidate
+        ]
+        selected_patch_same += int(
+            np.sum(best_patch_ids == selection.patch_indices[0, rows, ranks])
         )
         logits = similarities / np.float32(config.temperature)
         logits -= logits.max(axis=1, keepdims=True)
@@ -447,11 +499,17 @@ def _soft_match_one_query(
             "fallback_entries": int(fallback.sum()),
             "unique_selected_pairs": int(len(unique_refs)),
             "fallback_unique_pairs": int(
-                sum(
-                    estimate.confidence < config.confidence_threshold
-                    for estimate in estimates_by_ref.values()
+                len(
+                    {
+                        int(ref_ids[p, k])
+                        for p, k in zip(fallback_rows, fallback_ranks)
+                    }
                 )
             ),
+            "fallback_no_control_candidate_entries": int(
+                no_control_candidate.sum()
+            ),
+            "selected_patch_same_as_global_entries": selected_patch_same,
             "alignment_cache_hits": (
                 alignment_cache.hits - cache_hit_before if alignment_cache else 0
             ),
@@ -506,6 +564,8 @@ def build_pair_view(
             "fallback_entries": 0,
             "unique_selected_pairs": 0,
             "fallback_unique_pairs": 0,
+            "fallback_no_control_candidate_entries": 0,
+            "selected_patch_same_as_global_entries": int(selection.mask.sum()),
             "alignment_cache_hits": 0,
             "alignment_cache_misses": 0,
         }
@@ -525,6 +585,8 @@ def build_pair_view(
             "fallback_entries": 0,
             "unique_selected_pairs": 0,
             "fallback_unique_pairs": 0,
+            "fallback_no_control_candidate_entries": 0,
+            "selected_patch_same_as_global_entries": 0,
             "alignment_cache_hits": 0,
             "alignment_cache_misses": 0,
         }

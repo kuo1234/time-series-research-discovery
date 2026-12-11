@@ -59,3 +59,12 @@
 1. lab 上的 token store 與 kuo 的 W2-R fp16 store 逐位元相同（複製後核對 SHA）。
 2. `S6_ALIGN` 的測試在 lab 上全部通過，包括四臂參數量相同。
 3. 煙霧測試（1 折、1 epoch、少量序列）通過就直接執行（Owner 指示加快）。
+
+## 修正案 ALIGN-A1：主機改為 kuo，並重用 W2-R 的 B 與 C-full（2026-12-11；早於任何 ALIGN fit 與任何 W2-R C 系列指標）
+- **原因**：ALIGN 每一步都要從 fp16 store（約 43.6 GiB）隨機讀取參考 patch。lab 與 lab2 的 RAM 都只有約 30 GB，放不下這個 store；lab 的 `~/HDD` 又是傳統硬碟。依 W2-R 的經驗，在這兩台上會被 I/O 卡住。kuo 有 121 GB RAM，store 也已經在上面。
+- **改為**：
+  - 整個 ALIGN 比較在 **kuo** 上完成。
+  - **B 與 C-full 直接重用 W2-R 在 kuo 上凍結的 fit 與外折分數**。資料、分折、種子、配方、store、選窗、K、去重與 mask 都與 ALIGN 相同，C-full 就是 W2-R 的 C 臂。
+  - 只新訓練 **C-align 與 C-misalign**：5 折 × 3 種子 × 2 臂，共 30 個 fit。
+- **排程**：W2-R 的主要 30 個 fit 完成後才開始，最多 2 個並行，使用 slot6–9，不影響 Stage 7 的全池 encode。
+- **揭露**：W2-R 的 C 臂結果會先於 ALIGN 的結果公開。ALIGN 的臂、參數（b = 1、τ = .05、信心門檻 = .05）與判準（AL1–AL4）都已在 v1 凍結，不會依 W2-R 的結果調整。
