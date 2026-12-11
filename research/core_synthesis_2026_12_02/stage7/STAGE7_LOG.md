@@ -50,3 +50,14 @@
 - vLLM 近期不啟動：取消 RAM 閘門，只保留防 OOM 的底線（可用 ≥ 6 GiB 才啟動新程序，< 4 GiB 時暫停）；GPU 比例總和 ≤ 0.95。
 - GPU 程序上限從 6 放寬到 **10**。slot0–5 優先給 Stage 7 Phase 1 的全池 encode（凍結的 `S7_P1/` 可能只接受 0–5）；W2-R、E1 補充分析與 Phase 2 改用新的 slot6–9。
 - W2-R 持有的過期 slot1 鎖（PID 507365 已不存在）由 W2-R 自行釋放。
+
+## 2026-12-11 R12 的處理與 Owner 決定
+- **Owner：「不接受變成理論型的論文」**。論文是方法論文：ViT4TS++ 的自然任務效能（DEV 巢狀＋EDB 外部轉移）是主結果。
+- **依 R12 的修正案**（全部早於任何 Phase 1 候選指標與 Phase 2 數字）：
+  - **S7-A6**：第 10 個綁定是依賴與環境收據；全池 B0 parity 必須 589/589；Eva 343 共同有效集合；只做一次正式執行，外部控制器的 SHA 要記入。
+  - **S7-P2-A3**：勘誤 RR 的措辭；判定採 harm-first，NaN 一律 fail-closed；端到端的巢狀標籤置換測試；必報 P2 − B0、P2 − APP、P2 − gate-only。
+  - **S7-EDB-A6**：EDB 受測系統的選擇表。
+    - P2 路徑需同時滿足：`READOUT_EFFECTIVE`、P2 − B0 達 `COMBINATION_EFFECTIVE`、UCR 守衛、INCART 守衛。
+    - P2 路徑不成立，就看原本的 P1 資格；兩者都不成立則 BLOCKED。
+    - 另含 R12 §7 的保管、路徑、MDD 與時序補充。
+- **新增 Phase 3（創新讀出）**：同一個 589 巢狀框架，以 P2 為對照。設計中，預登記會在任何 Phase 1 候選指標之前寫定，同時把 P3 路徑併入 EDB 選擇表。
