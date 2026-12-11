@@ -215,3 +215,16 @@ R1a 的排除帶 ∈ {2W, 4W}；R1b 的區塊寬度 ∈ {480, 960, 1920}；R2 �
 - **本節舊 token-cache 前提已由 S7-A1 取代**：589 個 eligible IDs 均須重新 encode 成 Stage 7 自有 float32 cache；不可混用 S4_BENCH fp16 或 S4_MAIN token。
 - 每個臂約一次全池 kNN；MP 與 HYDRA 在 CPU 上執行。
 - 遵守 `stage7/STAGE7_BRIEF.md` 的運算規則。
+
+## 修正案 S7-A6：解鎖前的端到端閉合（2026-12-11；依 R12 §6.5–§6.6；早於任何候選元件的指標）
+1. **第 10 個綁定：依賴與環境收據**。
+   - 內容：Python、NumPy、SciPy、scikit-learn、Torch 與 TSB-AD 的版本；評估實際 import 的官方 VUS 實作與 window finder 原始檔的 SHA；`s4_metrics` 的遞移 import 清單，以及每個非標準庫模組 `__file__` 的 SHA。
+   - 正式入口逐一核對，不符就不解鎖。
+   - 用合成 fixture 走過實際的評估入口，結果須與凍結的期望值一致。
+2. **全池 B0 parity 必須 589/589 通過**，用最新的凍結樹，不套用 2% 豁免。依原契約兩邊同為未定義的情況算合法。任何 pending 或超出容差都阻擋解鎖。舊的 5 條 pilot 不能替代。
+3. **母體**：
+   - 成對差值用 Eva 343 與所有比較臂的共同有效集合；Eva 350 只作歷史參照（S7-A4 重申）。
+   - 候選的 2% 共同失敗 mask、零事件未定義與 H1 資格分別檢查，確認候選的有效集合不因結果而改變。
+   - 巢狀選擇的 tie-break、內外折輸入與全池最終組合的規則都已凍結。
+4. **單次正式執行**：只做一次完整的正式執行，並產生不可變的 fingerprint。`S7_P1/` 之外的排程器、supervisor 與 wrapper 都要在執行紀錄中列出 SHA 與實際執行時間；資源暫停與續跑也要記入。凍結樹的 SHA 不變，不代表外部的續跑邏輯沒有變。
+5. 收據不得混用不同 retry 產出的 partial 與 final。

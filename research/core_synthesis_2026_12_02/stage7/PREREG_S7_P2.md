@@ -73,3 +73,18 @@
 - kuo 的 GPU 已由 Phase 1 全池 encode 占滿，Phase 2 的 encoder 也曾因此觸發 Phase 1 的資源停止。所以外觀專家的欄平均 token **改在 lab2 上編碼**。encoder、渲染與權重與 S4_BENCH 相同。
 - **條件**：開始之前，在 3 個 ID 上比對 lab2 與 kuo（S4_BENCH encoder）的 layer-12 欄平均 token，相對 L2 誤差 ≤ 1e−3（先前跨主機的實測約 6e−5）。不通過就停止。
 - Phase 1 的專家分數全部來自 kuo，Phase 2 的訓練與評估也在 kuo。只有外觀專家的輸入 token 來自 lab2，在此揭露。
+
+## 修正案 S7-P2-A3：判定優先序、巢狀輸入驗證、必報對比與 EDB 資格（2026-12-11；依 R12 §1.2、§6.7–§6.9；早於任何 Phase 1 候選指標與任何 Phase 2 數字）
+1. **勘誤（§0 第 11 行）**：「P5 證明它沒有增量」改為「**P5 未建立預登記的 RR 增量**」。
+2. **判定的優先序**：
+   - 依序判定：`READOUT_HARMFUL`（全體 CI 上界 < 0，或 UCR 的 CI 上界 < −.05）→ EFFECTIVE → POSITIVE_SMALL → NO_GAIN。
+   - NaN、Inf、缺少某一層、空組或 CI 端點非有限，都在判定前報錯（fail-closed），不得落入任何判定。
+   - 這些都要有經過正式入口的負例測試。
+3. **巢狀輸入**：
+   - 外折 k 的訓練與測試，都只使用「排除折 k 後選出的那一個 Phase 1 組合」，不能使用其他外折各自選出的最佳組合。
+   - 端到端測試，從 Phase 1 的選擇一路到 Phase 2：置換外折 k 的標籤後，該折的選擇、scaler、訓練輸入、checkpoint 與預測都不變，只有指標改變。
+4. **必報**：P2 − B0、P2 − APP、P2 − gate-only，都附 CI。這些是描述性的，不會變成主要判準。
+   - 兩個專家槽相同時（Phase 1 組合就是 B0），閘門權重報告的是同一專家的合併權重。
+   - UCR 守衛是雙重守衛，不是正式的非劣性檢定。INCART 是已曝光的資料，不是新的外部驗證。
+5. **token 收據**：每個 ID 都要綁定輸入、PNG bytes、解碼後的影像、renderer、encoder 權重、fp16 欄 token、視窗順序與 Phase 1 的 starts。589 個 ID 的總收據完整之後，才允許開始訓練。
+6. **與 EDB 的關係**：§6 由 `PREREG_S7_EDB.md` 的 S7-EDB-A6 取代。
