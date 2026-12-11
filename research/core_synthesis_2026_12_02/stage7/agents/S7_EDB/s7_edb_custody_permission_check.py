@@ -21,6 +21,7 @@ from typing import Any
 
 
 SCHEMA = "S7_EDB_CUSTODY_BOUNDARY_V1"
+CANARY_RELATIVE_PATH = "private/s7_edb_canary_v1.bin"
 
 
 def _sha256(data: bytes) -> str:
@@ -51,15 +52,21 @@ def _acl_bytes(directory: Path, info: os.stat_result) -> bytes:
 
 def run_check(
     annotation_directory: Path,
+    custody_root: Path,
     canary_path: Path,
     output_path: Path,
 ) -> dict[str, Any]:
     directory = annotation_directory.resolve()
+    custody = custody_root.expanduser().resolve()
     canary = canary_path.resolve()
     try:
-        canary.relative_to(directory)
+        canary_relative = canary.relative_to(custody).as_posix()
     except ValueError as exc:
-        raise ValueError("canary file must be inside the custody directory") from exc
+        raise ValueError("canary file must be inside the custody root") from exc
+    if canary_relative != CANARY_RELATIVE_PATH:
+        raise ValueError("canary file does not match the fixed custody canary")
+    if not directory.is_relative_to(custody):
+        raise ValueError("annotation directory is outside the custody root")
     if not canary.is_file() or canary.suffix.lower() == ".atr":
         raise ValueError("canary must be an existing non-annotation file")
     info = directory.stat()
@@ -122,7 +129,9 @@ def run_check(
         "canary_read_errno": canary_errno,
         "canary_bytes_read": canary_bytes_read,
         "canary_sha256": canary_digest,
+        "canary_relative_path": CANARY_RELATIVE_PATH,
         "canary_path_sha256": _sha256(str(canary).encode("utf-8")),
+        "custody_root_path_sha256": _sha256(str(custody).encode("utf-8")),
         "performed_at_utc": datetime.now(timezone.utc)
         .isoformat(timespec="seconds")
         .replace("+00:00", "Z"),
@@ -158,10 +167,16 @@ def run_check(
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--annotation-directory", type=Path, required=True)
+    parser.add_argument("--custody-root", type=Path, required=True)
     parser.add_argument("--canary-file", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    receipt = run_check(args.annotation_directory, args.canary_file, args.output)
+    receipt = run_check(
+        args.annotation_directory,
+        args.custody_root,
+        args.canary_file,
+        args.output,
+    )
     print(
         json.dumps(
             {

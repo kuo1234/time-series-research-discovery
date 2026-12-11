@@ -11,6 +11,8 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any, Mapping
 
+import s7_edb_system_selector as selector
+
 
 SCHEMA = "S7_EDB_DEV_GROUP_DIFFERENCES_V1"
 PHASE1_SCHEMA = "s7-a4-phase1-result-v1"
@@ -80,6 +82,164 @@ def derive_group_differences(
         "group_count": len(differences),
         "record_count": len(seen_record_ids),
         "aggregation": "mean outer-OOF (combo_VUS-PR - B0_VUS-PR) per source group",
+        "group_differences": differences,
+    }
+
+
+def derive_selected_system_group_differences(
+    phase1_result: Mapping[str, Any],
+    *,
+    phase1_result_sha256: str,
+    phase2_result: Mapping[str, Any],
+    phase2_result_sha256: str,
+    selection: Mapping[str, Any],
+    selection_sha256: str,
+    derivation_tool_sha256: str,
+) -> dict[str, Any]:
+    """Re-derive the selected system's paired DEV OOF difference from row data."""
+    for name, digest in (
+        ("Phase 1 result", phase1_result_sha256),
+        ("Phase 2 result", phase2_result_sha256),
+        ("selection receipt", selection_sha256),
+        ("derivation tool", derivation_tool_sha256),
+    ):
+        if (
+            not isinstance(digest, str)
+            or len(digest) != 64
+            or any(char not in "0123456789abcdef" for char in digest)
+        ):
+            raise ValueError(f"{name} SHA-256 is malformed")
+    if (
+        selection.get("schema_version") != selector.SCHEMA
+        or selection.get("status") != "SELECTED"
+        or selection.get("phase1_result_sha256") != phase1_result_sha256
+        or selection.get("phase2_result_sha256") != phase2_result_sha256
+    ):
+        raise ValueError("selection receipt is unsupported or not bound to result bytes")
+
+    phase1_oof = phase1_result.get("outer", {}).get("oof")
+    p2_per_id = phase2_result.get("per_id_metrics")
+    if (
+        phase1_result.get("schema") != PHASE1_SCHEMA
+        or phase2_result.get("schema") != selector.PHASE2_SCHEMA
+        or not isinstance(phase1_oof, list)
+        or not phase1_oof
+        or not isinstance(p2_per_id, Mapping)
+    ):
+        raise ValueError("selected-system OOF inputs are missing or unsupported")
+
+    system_id = selection.get("system_id")
+    use_p2 = system_id == "PHASE1_PLUS_P2_READOUT"
+    if system_id not in {"PHASE1_FINAL", "PHASE1_PLUS_P2_READOUT"}:
+        raise ValueError("selection receipt does not identify a scoreable system")
+    if not use_p2 and system_id != "PHASE1_FINAL":
+        raise ValueError("unsupported selected system")
+
+    group_values: dict[str, list[float]] = defaultdict(list)
+    seen: set[str] = set()
+    for row in phase1_oof:
+        if not isinstance(row, Mapping):
+            raise ValueError("Phase 1 outer OOF contains a malformed row")
+        record_id = row.get("id")
+        group_id = row.get("group_id")
+        base = row.get("B0_VUS-PR")
+        if (
+            not isinstance(record_id, str)
+            or not record_id
+            or record_id in seen
+            or not isinstance(group_id, str)
+            or not group_id
+            or not isinstance(base, (int, float))
+            or isinstance(base, bool)
+            or not math.isfinite(float(base))
+        ):
+            raise ValueError("Phase 1 outer OOF row has invalid identity or B0 metric")
+        if use_p2:
+            try:
+                value = p2_per_id["P2"][record_id]["VUS-PR"]
+                p1_value = p2_per_id["P1"][record_id]["VUS-PR"]
+                p2_base = p2_per_id["B0"][record_id]["VUS-PR"]
+            except (KeyError, TypeError) as exc:
+                raise ValueError(f"Phase 2 metrics are incomplete for {record_id}") from exc
+            if not all(
+                isinstance(item, (int, float))
+                and not isinstance(item, bool)
+                and math.isfinite(float(item))
+                for item in (value, p1_value, p2_base)
+            ):
+                raise ValueError(f"Phase 2 metrics are non-finite for {record_id}")
+            phase1_combo = row.get("combo_VUS-PR")
+            if (
+                not isinstance(phase1_combo, (int, float))
+                or isinstance(phase1_combo, bool)
+                or not math.isclose(
+                    float(p1_value),
+                    float(phase1_combo),
+                    rel_tol=1e-12,
+                    abs_tol=1e-12,
+                )
+                or not math.isclose(
+                    float(p2_base),
+                    float(base),
+                    rel_tol=1e-12,
+                    abs_tol=1e-12,
+                )
+            ):
+                raise ValueError(
+                    f"Phase 2 P1/B0 rows do not match the same Phase 1 OOF for {record_id}"
+                )
+            delta = float(value) - float(p2_base)
+        else:
+            value = row.get("combo_VUS-PR")
+            delta_raw = row.get("delta_VUS-PR")
+            if (
+                not isinstance(value, (int, float))
+                or isinstance(value, bool)
+                or not math.isfinite(float(value))
+                or not isinstance(delta_raw, (int, float))
+                or isinstance(delta_raw, bool)
+                or not math.isfinite(float(delta_raw))
+                or not math.isclose(
+                    float(delta_raw),
+                    float(value) - float(base),
+                    rel_tol=1e-12,
+                    abs_tol=1e-12,
+                )
+            ):
+                raise ValueError(f"Phase 1 combination/B0 rows are invalid for {record_id}")
+            delta = float(value) - float(base)
+        if not math.isfinite(delta):
+            raise ValueError(f"selected system DEV delta is non-finite for {record_id}")
+        seen.add(record_id)
+        group_values[group_id].append(delta)
+
+    expected_ids = set(seen)
+    if use_p2 and any(
+        not isinstance(p2_per_id.get(method), Mapping)
+        or set(p2_per_id[method]) != expected_ids
+        for method in ("P2", "P1", "B0")
+    ):
+        raise ValueError("Phase 2 P2/P1/B0 per-ID cohort differs from Phase 1 OOF")
+    differences = [
+        math.fsum(group_values[group_id]) / len(group_values[group_id])
+        for group_id in sorted(group_values)
+    ]
+    if len(differences) < 2 or not all(math.isfinite(value) for value in differences):
+        raise ValueError("selected system DEV group differences are incomplete or non-finite")
+    return {
+        "schema_version": SCHEMA,
+        "source_phase1_schema": PHASE1_SCHEMA,
+        "phase1_result_sha256": phase1_result_sha256,
+        "phase2_result_sha256": phase2_result_sha256,
+        "selection_receipt_sha256": selection_sha256,
+        "selected_system": system_id,
+        "selected_contrast_arm": selection.get("contrast_arm"),
+        "derivation_tool_sha256": derivation_tool_sha256,
+        "group_count": len(differences),
+        "record_count": len(seen),
+        "aggregation": (
+            "mean outer-OOF (selected_system_VUS-PR - B0_VUS-PR) per source group"
+        ),
         "group_differences": differences,
     }
 

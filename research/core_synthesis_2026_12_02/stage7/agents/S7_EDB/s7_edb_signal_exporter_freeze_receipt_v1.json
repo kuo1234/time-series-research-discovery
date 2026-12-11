@@ -38,16 +38,29 @@
       "test_methods_passed": 25
     },
     "test_s7_edb_preparation.py": {
-      "sha256": "fae130905380ad50af359658715f7c795d79912cbea996b92311e5a2e6e97663",
-      "test_methods_passed": 38
+      "sha256": "0e735a2c867e91d7fbb835b9c5fc9e1e37c2ea4b2b9381218b7c16e6f9e9e671",
+      "test_methods_passed": 41
+    },
+    "test_s7_edb_system_selector.py": {
+      "sha256": "cf7e50433b0351b288decc09b47332a49aa610be16df0fe5b5009ecb025e67cc",
+      "test_methods_passed": 6
+    },
+    "test_s7_edb_score_entrypoint.py": {
+      "sha256": "ca03f1276202591d3115e5dabbe9552d36dee6d3202bba05f0468cfe3ad3bef8",
+      "test_methods_passed": 3
     }
   },
-  "synthetic_tests_passed": 63,
-  "test_file_sha256": "fae130905380ad50af359658715f7c795d79912cbea996b92311e5a2e6e97663",
+  "synthetic_tests_passed": 75,
+  "synthetic_subtests_passed": 98,
+  "test_file_sha256": "0e735a2c867e91d7fbb835b9c5fc9e1e37c2ea4b2b9381218b7c16e6f9e9e671",
   "tool": "s7_edb_signal_exporter.py",
   "tool_sha256": "8293eedda7d53639d31ad5f08c00575a9e66355c816d3577df206b7852856b71",
-  "custody_permission_check_tool_sha256": "14415de7cab85ff64d2cb11e37b5d55d38d1cccabfe79d484db92deccbe6e80b",
-  "custody_model_access_guard_sha256": "359b77d3db4d65c041c197bb189b8b9d4ce719da155917c7e2cb5b9a9f726ba7",
+  "custody_permission_check_tool_sha256": "9d908f9643c568ca344f0d8895ea2010c47adb8aa55291421a634a807d081463",
+  "custody_model_access_guard_sha256": "736cf18b42fb18936ddcd9a4c2cbf8ed8b77108934630b3e040013da38907d9d",
+  "orchestrator_sha256": "bac0482c9c7e52274d8fc26353ac14c1b28f4ed07daf1f735894e1282420d20e",
+  "s7_edb_score_entrypoint_sha256": "23c1777ab947973f1dd7233f77b1e6d285e6e8c29b23520bb5159883744ac459",
+  "s7_edb_system_selector_sha256": "03c82492a57900b23501874276fa69b00abd1a7ea6d092c6aece142fc55b8317",
+  "test_suite_status": "75_TESTS_AND_98_SUBTESTS_PASS_SYNTHETIC_ONLY",
   "internal_incremental_review_status": "PASS_TESTS_AND_STATIC_SCOPE_REVIEW",
   "external_read_only_review_status": "PENDING",
   "verification_updated_date": "2026-12-11",

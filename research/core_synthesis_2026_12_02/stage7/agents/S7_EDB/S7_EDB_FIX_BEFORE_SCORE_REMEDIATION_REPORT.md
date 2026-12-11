@@ -2,32 +2,35 @@
 
 日期：2026-12-11  
 依據：`stage7/agents/S7_AUDIT/S7_EDB_READY_TO_SCORE_REVIEW.md`  
-狀態：**程式修正與合成驗證完成；尚未解除鎖定或進入正式評分。**
+狀態：**程式與合成驗證完成；正式評分／解封仍阻擋。**
 
-## 修正摘要
+## 本輪完成
 
-- **推送驗證（S-1、L-2）**：GitHub commit SHA、路徑及分數收據 SHA 改由獨立推送證明提供，不再寫在分數收據內。驗證器檢查 commit、預設分支祖先關係、時間、收據位元組，以及 Phase 1、DEV 資格、READY_TO_SCORE、授權、sanitized chain 與 MDD 檔案的遠端位元組。補上假 opener 測試，涵蓋成功、位元組不符、非祖先與 HTTP 失敗。
-- **前置綁定與鏈驗證（S-2、M-1、M-8）**：機器核對 Phase 1 結果中的 DEV 判定與最終組合、MDD 收據的 Phase 1 SHA 與 62 群分母，以及分數收據對所有指定前置收據的 SHA。sanitized chain 驗證改用真實欄位，並以已提交的鏈、名冊及群配對摘要測試正例；負例使用刻意不完整的合成鏈。
-- **受控入口及 D-6 ledger（M-2、M-3、L-5、L-8）**：正式 `run_unseal` 不接受可替換 loader、GitHub verifier、metrics、名冊規模或 custody 根目錄的參數；裸 evaluator 入口已移除。ledger 區分標註存取前失敗與標註存取後失敗：前者可記錄同一凍結輸入的重試；後者只能由受 ledger 管控的已持久化標籤重算入口處理。CLI 以互斥旗標區分首次解封與重算，custody 路徑固定。
-- **稽核 tripwire（M-4）**：標籤產生後、計算指標前核對 11 筆契約排除、62 個含 signal-0 區間的群，以及各排除類別計數與凍結稽核摘要一致。
-- **權限及 exporter 執行期證據（M-5、M-6）**：新增保管目錄權限探測工具；同一身分的限制如實揭露，不視為已拒絕存取。Exporter 加入 Python 執行期開檔稽核、拒絕 `.atr` 開啟，並將來源檔 SHA／大小證據寫入匯出收據。驗證要求每筆名冊均有 `.hea` 與 `.dat` 開啟證據。
-- **跨程序穩定性與成功路徑（M-7、M-11）**：聚合時固定排序；以兩種 `PYTHONHASHSEED` 子程序比較完整合成輸出雜湊。Orchestrator 合成成功路徑覆蓋 89 筆、11 筆排除及 62 群，另測試 ledger 重試／消耗、tripwire、真實鏈與 GitHub 驗證。
-- 兩份凍結收據已更新工具與測試 SHA、測試數及狀態；標註／評分未執行的狀態仍維持未執行。
+- **單一系統選擇與 MDD**：選擇器依登錄門檻優先判斷 P2 readout，再判斷 P1 資格，否則 `BLOCKED`；缺少或格式錯誤的 Phase 1／Phase 2 輸入 fail-closed。DEV 群差由所選系統 OOF 列重導出，MDD 綁定 Phase 1、Phase 2、selection 與差值收據。
+- **Scorer 固定入口**：新增單一 Python scorer entrypoint。先安裝 process-local open hook，再驗證 final-freeze、契約、依賴雜湊、signal／名冊及選擇收據，最後才載入 scorer 和權重。輸出驗證 89×45 完整格、finite score、arm/window 合約、逐項 SHA 與相對路徑稽核 token；子程序建立仍拒絕。完整 freeze SHA 由入口執行時讀取，避免 scorer contract 與 final-freeze 互相包含而產生循環雜湊。
+- **P2 最終系統契約**：P2 scorer contract 必須綁定完整序列上下文、固定三個 seed、ensemble、Phase 1／Phase 2／selection SHA、EDB 窗格、scorer module、固定入口與模型 bundle；inference contract 逐一綁定 seed 權重與上下文 artifact。scorer contract 以 final-freeze descriptor 凍結，不列入自身 dependency inventory。
+- **正式前置核對**：Orchestrator 重算選擇與 DEV 差值，核對 scorer contract／score receipt／dependency inventory 及 GitHub 遠端位元組；P2 路徑要求完整 P2 freeze artifact。固定 canary、canonical custody root 與權限 probe 均保留 fail-closed。
+- **Evaluator defect 重算**：要求 immutable frozen evaluator、由 frozen source 重建的精確 `git diff`、Sonnet 唯讀核准與獨立 push attestation；GitHub 必須證明 amendment commit 在 default branch，並逐位元核對 evaluator 與 diff。重算實際載入經核准的 evaluator 檔案。
+- **合成重放**：兩個獨立 Python 程序以不同 `PYTHONHASHSEED` 重跑 89×45×2 合成 score grid，逐檔 SHA 相同；固定入口另測 hook 先於 scorer import、finite/window/arm 邊界及收據寫入。
 
 ## 驗證結果
 
-- `python3 -B -m unittest -v test_edb_annotation_core.py test_s7_edb_preparation.py`：**52/52 通過**（核心 25、準備測試 27）。
-- `python3 -B -m py_compile`：orchestrator、evaluator、exporter、權限探測工具及兩份測試檔通過。
-- `git diff --check -- research/core_synthesis_2026_12_02/stage7/agents/S7_EDB`：通過。
-- 本次主要檔案 SHA-256：
-  - orchestrator：`63e2ababcc6905430f79254da2ff3e762316954331c7ba550e2a6eeb5a1695b1`
-  - evaluator：`6922776f7a9415b5e4683f25d5a3b08fc5a4559afa98e950c219ad9c9f15169c`
-  - exporter：`8293eedda7d53639d31ad5f08c00575a9e66355c816d3577df206b7852856b71`
-  - 測試檔：`0dd158edc620ab5666f3f8744eb29dae94510e6d471f7ac6c7f965dcd9341300`
+- `python3 -m pytest research/core_synthesis_2026_12_02/stage7/agents/S7_EDB -q`：**75 tests、98 subtests 通過**。
+- `python3 -m py_compile research/core_synthesis_2026_12_02/stage7/agents/S7_EDB/*.py`：通過。
+- `git diff --check`：通過。
+- 再核對凍結基線 SHA，均未變：
+  - Annotation core：`3fcc4f27f53ea4a5945ddbf62aa20002893590b2b49282bc5968dd8f2675d0b6`
+  - Codebook：`b71fa0b9c7a58bc3147dddb004bb8aa01640ad845fcd3199226bd7157303d4bb`
+  - Audit entry：`e905ecef6856f45cc25c89e2fb5b51b482db319dd7a7f7b5518c1bb467b4e2f6`
+  - Converter：`4b85c4df2625fac47cd222fcaa10bdf5083dff3f742ef37647f708780990827f`
+- 本輪主要工具 SHA-256：
+  - Orchestrator：`bac0482c9c7e52274d8fc26353ac14c1b28f4ed07daf1f735894e1282420d20e`
+  - Model-access guard：`736cf18b42fb18936ddcd9a4c2cbf8ed8b77108934630b3e040013da38907d9d`
+  - Scorer entrypoint：`23c1777ab947973f1dd7233f77b1e6d285e6e8c29b23520bb5159883744ac459`
+  - System selector：`03c82492a57900b23501874276fa69b00abd1a7ea6d092c6aece142fc55b8317`
 
-## 未執行事項與後續門檻
+## 未執行與剩餘 gate
 
-- 未匯出真實訊號、未讀取標註或排除記錄 ID、未產生正式分數、未解封、未重跑稽核、未 commit／push。
-- 權限探測只以合成目錄測試；真實 custody 權限仍待保管端執行並提供收據。Exporter 的 runtime 證據也只做合成測試，未執行正式匯出。
-- 最終組合產生後的 EDB scorer 接線與跨程序位元重現仍屬後續工作（M-10）。Phase 1 正式結果與對應 MDD 收據尚未提供；兩份凍結收據均標示待增量外部 Sonnet 唯讀審查。**本報告不構成 `READY_TO_SCORE` 或解封授權。**
-- 未修改 Stage 5、annotation core、codebook、稽核入口或 converter。
+- 未讀取標註或 exclusion ID、未匯出真實訊號、未產生真實 EDB 分數、未解封或重算真實標籤；未 commit／push。
+- 尚無可驗證的正式 Phase 1／Phase 2 結果與實際完整 P2 artifact bundle。即使選擇器或 synthetic contract 測試通過，也不能代替這些輸入；正式 gate 仍不得視為 `READY_TO_SCORE`。
+- 尚待保管端提供真實 custody 權限／canary 收據，並待獨立外部唯讀審查。此報告不構成評分或解封授權。
