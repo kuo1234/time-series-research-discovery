@@ -1,4 +1,6 @@
-# Results: Controlled Evidence-Path Effects
+# Analysis chapter: Controlled Evidence-Path Effects (motivation and mechanism analysis)
+
+> **Position in the paper (method paper, ViT4TS++; see `00_OUTLINE.md`).** This chapter is the *motivation and analysis* part. The primary result of the paper is natural-task performance (DEV nested estimates and EDB transfer; `results_method_placeholders.md`). The mechanism findings below explain *why* the method is built the way it is and *where* it can fail; they are not the paper's headline claim. Event-by-event information states are in `../../INFO_STATE_LEDGER.md`; this whole chain is an adaptive exploration, and no confidence interval in the paper is a jointly confirmatory test.
 
 ## Summary
 
@@ -38,13 +40,40 @@ In W3's native-reference pipeline contract, the CLIP-minus-DINOv1 difference in 
 
 The Stage 5 learned-readout branch did not yield a selected model: despite an exposed development-pool EGR-RR versus PCW-x30 VUS-PR difference of \(+.0996\), the preregistered incremental comparisons did not pass and the decision was STOP. This does not show that supervised readouts are generally ineffective; it does mean that this result cannot be used as evidence of a validated practical repair for masking.[^r9]
 
+## Geometry decomposition and seam-by-remote control (S6-A12, descriptive)
+
+Decomposing the weak-target \(\Delta_R\) (raw scale) over the source of the mean and the covariance used in PCW shows that the strong masking under the pipeline contract requires the variant's own mean *and* its own covariance together: a(a,a) \(=-.0279240365\); b(a,a) \(=-.0022139140\); b(a,own) \(=-.0000908221\); b(own,a) \(=-.0239939454\); b(own,own) \(=-.0660123370\). The representation effect at fixed standard geometry is \(+.0257101225\), the mean-by-covariance second difference is \(-.0441414835\), and the pipeline total is \(-.0380883005\). The ratio of the geometry effect to the pipeline total (about 1.675) is an algebraic ratio between opposing terms, not a share of causal responsibility. The pre-specified reading that the reversal would follow the covariance source did not hold; we keep that failed hypothesis in the record.[^r10]
+
+Nearest-reference tracking separates *window identity* from *shape footprint*. For variant b under its own PCW, 97.8% of nearest windows were copy-slot windows (readout-weighted 97.7%), but only 18.8% (17.7%) of nearest patches fell inside the copy's shape footprint; for d, 99.2% (99.1%) versus 19.5% (17.6%); for the standard variant a, 68.8% (75.8%) versus 29.3% (42.6%). Dissimilar anomalies also attracted roughly 73–80% of nearest windows. These numbers describe which reference windows win, not that the anomalous shape is matched as normal.[^r10]
+
+For \(C_{\text{ctx}}'\), holding the near context and seams fixed and changing only the remote waveform still produced a same-direction raw effect (+.0229817763 when the near context was compatible); changing only the fill value gave +.0013562881 under the same condition. The near/seam effect was about as large (+.0243018396), and the remote-by-near interaction was negative (−.0171676365). The wave-minus-fill difference of the *marginal* remote main effects was +.0137126009; this is a marginal quantity averaged over both near conditions, not a conditional effect difference. The remote splice also introduced new boundary jumps (median jump ratio about .93 versus about .55 for fill).[^r10]
+
+## Natural-task transfer of the mechanism-targeted modifications (negative results)
+
+**GEO (zero-shot, P5 pipeline, 511 series / 381 groups, official VUS-PR).** Relative to the standard x30 readout (G0 \(=.6062\)), the fixed 0.5 rank fusion G3 changed VUS-PR by \(-.010483\) (submitted 95% CI \([-.0220,+.0008]\)) and the single residual-free path G1 by \(-.046068\) (\([-.0616,-.0308]\)); G1 was worse in UCR (\(-.150594\)) and better in NONUCR (\(+.048869\)). G1 beat G0 in 134 groups and lost in 243 (4 ties); the often-quoted 32.7% is the per-series win rate, a different statistic. The preregistered table had no row for this outcome; the post-hoc label `GEO_NO_GAIN_SINGLE_HARMFUL` is a naming convenience assigned after the results, not a preregistered verdict. Under the k3 readout the same modifications were positive (G1 \(+.031858\), G3 \(+.020269\)), but they remain below the standard x30 baseline (G1 k3 versus G0 x30 \(-.034200\)). G3's point AP was \(+.012679\) while its fixed 1% candidate recall was about \(-.0162\) (UCR \(-.1964\)), so conclusions depend on the task endpoint. G0 here is the P5 lab-readout plus official evaluator, not the S4_BENCH pipeline.[^r11]
+
+**W2-Q (supervised head with selective context objectives).** On natural series, the preregistered primary halo comparisons were not met (Q2−Q1 \(-.126288\), CI \([-1.626560,+1.378463]\); Q2−Q3 \(+.815940\), CI \([-.906678,+2.480756]\)); three of the six guards held, and the Q2−Q1 halo contrast changes sign when one group is left out. Wording for the secondary point-AP result (R12 §4.6, recommended): 在預先指定的自然 halo 終點上，W2-Q 未建立相對普通 head 或 benign 對照的改善；相較普通 head 的次要逐點 AP 增量為 +.0085（95% CI [.0027,.0147]），但相較 benign 對照未建立 AP 增量，VUS-PR 亦未確立差異。(In English: on the preregistered natural halo endpoint, W2-Q did not establish improvement over the ordinary head or the benign control; the secondary pointwise AP gain over the ordinary head was +.0085 [.0027,.0147], but no AP gain over the benign control was established and VUS-PR differences were not established.) The long-event metric is the *candidate hit rate in the long-event stratum* at a 1% budget, not within-event point coverage. On the artificial probe, Q2 reduced normal-target \(\Delta_Q\) relative to both Q1 and Q3 (z \(-3.597920\) and \(-3.461283\)) at the cost of weak-target probe AP (\(-.047622\) and \(-.056999\)).[^r12]
+
+**Stage 5 learned readout.** The EGR-RR gain over PCW-x30 in the exposed development pool (+.0996) cannot be attributed to the RR features: RR−shuffle was \(+.0044\) \([-.003,.011]\), and P5 did not establish the preregistered RR increment.[^r9]
+
+Taken together, interventions that succeed on controlled probes did not establish their preregistered primary benefit on natural-series tasks. These probe-to-task gaps are not three independent replications of one correction, and they do not show that the mechanisms are absent.
+
+## Strongest supported statements (R12 §5.7)
+
+The following three sentences are the strongest wordings the evidence supports; they deliberately avoid "purely local", "the unique cause" and "natural attention path share".
+
+- **E1.** 在所測人工介入與凍結表示中，末層 residual 移除對弱目標遮蔽的方向取決於位置置中與 covariance 的聯合來源；固定標準幾何得到的低 ΔR 伴隨表示幾何集中，不能被視為已建立的自然任務修復。 *(Working English: in the tested artificial interventions and frozen representations, the direction of the effect of removing the last-block residual on weak-target masking depends on the joint source of the positional mean and the covariance; the low \(\Delta_R\) obtained under fixed standard geometry accompanies a concentrated representation geometry and cannot be taken as an established natural-task repair.)*
+- **W1b′.** 在計分欄像素及原近端波形／接縫固定時，改變遠端波形與其接合仍造成同向分數差；近端／接縫效應相當，且存在非加性交互，因此支持非局部拼接敏感性，不單獨識別遠端週期規則的有用性。 *(Working English: with the scored-column pixels and the original near waveform/seams fixed, changing the remote waveform and its junction still produces a same-direction score difference; the near/seam effect is comparable and there is a non-additive interaction, so the result supports non-local splice sensitivity and does not by itself identify the usefulness of remote periodic rules.)*
+- **Key-block.** 在所測 CLIP 和 DINOv1 checkpoint，特定計分 query 到尖峰 key 的刪邊比所測等欄數控制造成較大的 ΔQ 下降；兩個隨機初始化未確立相應特異下降，且 DINO 的控制效果依位置改變。這是指定介入的總效應。 *(Working English: in the tested CLIP and DINOv1 checkpoints, deleting the edges from the scored queries to the spike keys lowered \(\Delta_Q\) more than the tested equal-column controls; the two random initializations did not establish a corresponding specific reduction, and DINO's control effect changes with position. This is the total effect of the specified intervention.)*
+
+Summary sentence for the abstract and results (R12 §8.3, tense adjusted because HEADROOM has no results yet): The interventions revealed substantial representation–geometry interactions, but the resulting modifications did not establish their preregistered primary benefits on the natural-series tasks. These failures do not imply that the underlying mechanisms are absent. A small secondary AP improvement and readout-dependent heterogeneity remain informative. *Label-informed intervention diagnostics (HEADROOM; planned, no results yet) will quantify the recoverability of errors under specified operations, rather than universal upper bounds on mechanism-specific losses.*
+
 ## Results not yet available
 
-- **W2-R:** [PLACEHOLDER — insert only after a stable, audited report and result JSON are available.]
-- **W2-Q:** [PLACEHOLDER — insert only after a stable, audited report and result JSON are available.]
-- **Stage 7 candidate evaluation:** [PLACEHOLDER — candidate ranking and locked metrics are not available at this draft cutoff.]
-- **GEO:** [PLACEHOLDER — no stable result is available at this draft cutoff.]
-- **EDB transfer:** [PLACEHOLDER — no model-performance result or authorized unseal result is available at this draft cutoff.]
+- **HEADROOM (label-informed intervention headroom):** [PLACEHOLDER — in progress, no result. Do not state any band or direction.]
+- **W2-R:** [PLACEHOLDER — in progress; no result.]
+- **ALIGN:** [PLACEHOLDER — registered, not yet run; no result.]
+- **Stage 7 Phase 1 / Phase 2 / Phase 3 and EDB transfer:** see `results_method_placeholders.md`.
 
 ## References
 
@@ -58,3 +87,6 @@ The Stage 5 learned-readout branch did not yield a selected model: despite an ex
 [^r7]: `stage6/STAGE6_LOG.md:130-134`; `stage5/reviews/S5_REVIEW_R11.md:145-180`; corrected JSON: `stage6/agents/S6_E1/results/S6_E1_keyblock_target_fixed.json`, `backbones.{clip,dino_v1,random_vit_seed20261213}.conditions.KB_TARGET.versions.query_only.report.specific_reduction.{normal_dq,weak_dq}`. CLIP \(\Delta R\) limitation: `specific_reduction.weak_dr`.
 [^r8]: `stage6/STAGE6_LOG.md:14-30`; `stage5/reviews/S5_REVIEW_R11.md:182-192`; JSON: `stage6/agents/S6_W3/results/S6_W3_scores_analysis.json`, `paired_primary_comparisons.native_reference_pipeline.{dino,random_vit}.{average_precision,candidate_recall_1pct,vus_pr}`. Intervals are group-bootstrap 95% CIs.
 [^r9]: `stage5/STAGE5_LOG.md:66-83,101-108`; `stage5/agents/S5_P5/results_final/p5_development_report.md`, `G1.EGR-RR.overall.difference` and `RR_selection_DA`; JSON decision: `stage5/agents/S5_P5/results_final/p5_dev_decision.json`, `decision`.
+[^r10]: `stage5/reviews/S5_REVIEW_R12.md:261-338`; `stage6/STAGE6_LOG.md:139-154`; JSON: `stage6/agents/S6_E1/results/S6_E1_a12_decomp_tracking_seamx.json`, `cell_results.<cell>.w1a.weak_dr.raw.estimate`, `decomposition.w1a`, `cell_results.*.tracking`, `cell_results["a|full-mean:a-cov:a"].seam_x_remote_per_group`, `seam_x_remote`.
+[^r11]: `stage5/reviews/S5_REVIEW_R12.md:169-213`; `stage6/STAGE6_LOG.md:156-173,220-226`; `stage6/agents/S6_GEO/results/GEO_per_series.csv`; `stage6/PREREG_GEO.md:66-81`.
+[^r12]: `stage5/reviews/S5_REVIEW_R12.md:215-257`; JSON: `stage6/agents/S6_W2Q/W2Q_ANALYSIS_RESULT_RETRY7_RESUME7.json`, `natural_oof.paired_contrasts`, `preregistered_guards`, `w1_probe_analysis.W1a.ensemble.paired_contrasts`; `stage6/STAGE6_LOG.md:184-205,227-231`.

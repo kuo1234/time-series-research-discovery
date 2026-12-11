@@ -2,7 +2,7 @@
 
 ## Scope and terminology
 
-This draft studies how temporal evidence can enter a frozen ViT4TS-style anomaly score through (i) context within a query window and (ii) the self-reference bank used to score that query. The experiments below are controlled attribution probes, not a proposed deployment method. We distinguish a *pipeline effect*—the total change in the scored output after an intervention—from a claim about a natural, additive share of the model's internal computation.
+This draft studies how temporal evidence can enter a frozen ViT4TS-style anomaly score through (i) context within a query window and (ii) the self-reference bank used to score that query. The experiments below are controlled attribution probes that motivate and analyze the method; the proposed method (ViT4TS++) is described in `methods_vit4ts_pp.md`. We distinguish a *pipeline effect*—the total change in the scored output after an intervention—from a claim about a natural, additive share of the model's internal computation.
 
 Unless noted otherwise, “group” refers to the source-group unit used for sampling and uncertainty estimation. It is not proof of patient-, device-, or signal-lineage independence. Results from already inspected development collections are exploratory rather than independent external confirmation.[^m1]
 

@@ -1,5 +1,7 @@
 # Limitations and Required Follow-up
 
+> Method paper (ViT4TS++). The whole chain is an adaptive exploration; no confidence interval in the paper is a jointly confirmatory test (`../../INFO_STATE_LEDGER.md`). Planned items below are written as plans, not results.
+
 ## Scope of evidence
 
 The strongest mechanism evidence comes from controlled interventions on clean backgrounds, not naturally occurring event causes or deployment outcomes. W1a and P-REF use manually injected events and reference copies. P-REF renders reference slots independently; W1a's spike and target/copy construction are designed probes. These experiments establish score responses under their intervention contracts, not prevalence, patient-level risk, or a universal account of temporal anomalies.[^l1]
@@ -34,19 +36,25 @@ The P5 learned-readout route stopped under its preregistered decision rule. The 
 
 ## Adaptive exploration and process disclosures
 
-This work is an adaptive sequence of W1, E1, W3, E2, and planned W2 investigations. Preregistering a rule before a given round limits that round's discretion but does not make the sequence as a whole independent confirmation. W1b′ and E1 scoring began before cross-review was complete. W2-R began after a smoke test without the preregistered pre-run review; this was a documented deviation. The W1b′ 7-to-13 primary-subset change followed a feasibility count but preceded effect scoring and should still be described as a feasibility-adjusted exploratory choice. P5's later implementation corrections and their timing are documented in the Stage 5 log; “all corrections preceded every evaluation artifact” is not an accurate summary.[^l6]
+This work is an adaptive sequence of W1, E1, W3, E2, W2, GEO, HEADROOM and Stage 7 investigations. Preregistering a rule before a given round limits that round's discretion but does not make the sequence as a whole independent confirmation. W1b′ and E1 scoring began before cross-review was complete. W2-R began after a smoke test without the preregistered pre-run review; this was a documented deviation. The W1b′ 7-to-13 primary-subset change followed a feasibility count but preceded effect scoring and should still be described as a feasibility-adjusted exploratory choice. P5's later implementation corrections and their timing are documented in the Stage 5 log; “all corrections preceded every evaluation artifact” is not an accurate summary.[^l6]
 
 These procedural facts do not by themselves invalidate the results, but they constrain confirmatory language. The paper should distinguish preregistered within-round decisions, post-hoc analyses, implementation fixes, and cross-round adaptation.
 
-## Open result sections
+## Results that exist but are negative, and results still open
 
-The following sections must remain placeholders until stable, auditable reports and result fields are available:
+GEO and W2-Q now have results and are reported in `results_mechanism_draft.md` (negative: their preregistered primary criteria were not met; see `paper/CLAIMS_LEDGER.md` M01–M05). Limits that must accompany them: GEO's label `GEO_NO_GAIN_SINGLE_HARMFUL` was assigned after the results (GEO-R1) and G0 is the P5 pipeline, not S4_BENCH; the 32.7% figure is a per-series win rate (by group, G1 beat G0 in 134 of 381); W2-Q's long-event metric is the candidate hit rate in the long-event stratum, Q1−Q0 changes input dimension and parameters together (+45.2%), and the secondary AP gain is not a method pass. The wave-minus-fill value (.0137) in A12 is a marginal main effect, not a conditional effect difference; window identity (copy slot) is not footprint (patch inside the copy shape).
 
-- **W2-R:** [PLACEHOLDER — no result included.]
-- **W2-Q:** [PLACEHOLDER — no result included.]
-- **Stage 7:** [PLACEHOLDER — candidate evaluation and locked metrics pending.]
-- **GEO:** [PLACEHOLDER — no stable result included.]
-- **EDB:** [PLACEHOLDER — no model-performance/unseal result included; prior format-audit exposure must be disclosed if later reported.]
+The following remain placeholders until stable, auditable reports exist:
+
+- **HEADROOM (label-informed intervention headroom):** [PLACEHOLDER — in progress, no result.]
+- **W2-R:** [PLACEHOLDER — C/C-shuffle fits in progress; C-xshuffle and C-scalar deferred, so a content-supported verdict could not be read as vector-content necessity.]
+- **ALIGN:** [PLACEHOLDER — registered, not run.]
+- **Stage 7 Phase 1 / 2 / 3:** [PLACEHOLDER — see `results_method_placeholders.md`.]
+- **EDB:** [PLACEHOLDER — no model-performance/unseal result; prior format-audit exposure, same-identity custody and unclosed lineage must be disclosed if later reported.]
+
+## Information state and process incidents
+
+The event-level record (freeze time, execution start, first intermediate output, who could read it, UNKNOWN where unverifiable) is `../../INFO_STATE_LEDGER.md`. Incidents to disclose: W2-R sequence-index fix applied before its impact audit; S6-A10 item 6 written into the plan file by the implementer; the EDB label-converter SHA change (6f11505d → 4b85c4df) under custody; the Phase 2 encoder stopping the Phase 1 encode; cancelled review gates (Owner speed-up); the E1 A12 GPU-cap mismatch.
 
 ## Three weakest claims and priority experiments
 
