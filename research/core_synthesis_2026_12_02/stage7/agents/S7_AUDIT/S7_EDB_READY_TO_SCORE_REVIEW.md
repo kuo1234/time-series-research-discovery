@@ -249,3 +249,164 @@ orchestrator 只有 5 個測試（NaN 閘門、不完整的收據鏈、2% 失敗
 **第二輪（組合凍結之後）**：M-10 的計分器接線、四種收據的產生者、位元重現檢查，以及最終的 `READY_TO_SCORE`。orchestrator 的 SHA 會因修正而改變，readiness 收據綁定 SHA，所以第一輪修完需要對**變更過的檔案**做增量審查（預期是 orchestrator、evaluator、converter 不變、測試檔、新增的權限與證明工具）。
 
 FIX_BEFORE_SCORE
+
+
+---
+
+## 增量審查（719025f）
+
+審查日期：2026-12-11。範圍：上面 `FIX_BEFORE_SCORE` 的 S-1、S-2、M-1～M-8、M-11 與保管邊界，以及 commit `719025f` 的修正有沒有引入新問題。計分端接線（EDB 版計分器、跨程序位元重現，M-10）依指示不審。以下路徑以 `research/core_synthesis_2026_12_02/stage7/agents/S7_EDB/` 為根。
+
+### 0. 做過的事與限制
+
+- **只讀**。沒有執行 exporter、orchestrator、權限探測；沒有開 EDB 標註或訊號；沒有 ssh；沒有改其他檔案；沒有 commit／push。
+- 讀過：`git diff ac0b6d8 719025f` 涉及的 evaluator、exporter、新增的權限探測工具；orchestrator 全文（2,426 行）；測試檔的新增與改寫部分；修正報告；兩份凍結收據。
+- 機械核對
+  - converter `4b85c4df`、core `3fcc4f27`、codebook `b71fa0b9`、稽核入口 `e905ecef` 與 `ac0b6d8` **逐一相同**，標籤規則與稽核 PASS 不受修正影響。
+  - 兩份凍結收據中的 evaluator、orchestrator、exporter、權限探測、MDD CLI、兩個測試檔的 SHA，與目前檔案**全部相符**；收據仍標示 `unseal_capability_present: false`、真實匯出與真實權限探測都未執行。
+  - 在本機以 `python3 -B -m unittest test_edb_annotation_core test_s7_edb_preparation` 實跑：**52/52 通過**（核心 25＋準備 27）。上一輪的 1 項失敗已不存在。
+  - 對照 `agents/S7_A4/s7_a4_eval.py:1791-1830`：orchestrator 檢查的 Phase 1 結果欄位（`schema`、`outer.summary.decision`、`final.combination`）與實際輸出一致。
+
+### 1. 逐項判定
+
+| 項目 | 判定 | 摘要 |
+|---|---|---|
+| S-1 推送驗證自我指涉 | **已解決** | 見 §2.1 |
+| S-2 真實收據鏈被拒、測試失敗 | **已解決** | 見 §2.2 |
+| M-1 前置收據自述、未綁定 | **大致解決**（殘留【輕】） | 見 §2.3 |
+| M-2 公開入口可注入、裸 evaluator | **已解決**（殘留【輕】） | 見 §2.4 |
+| M-3 ledger 與 D-6 衝突、無重算入口 | **部分解決** | 見 §2.5、N-4、N-5 |
+| M-4 載入程式未綁定、無 tripwire | **大致解決**（殘留限制） | 見 §2.6 |
+| M-5 權限實測工具 | **部分解決** | 見 §2.7、N-2 |
+| M-6 exporter 只有靜態證據 | **已解決**（程式面；證據待實際匯出產生） | 見 §2.8 |
+| M-7 雜湊種子造成的不可重現 | **已解決**（測試靈敏度弱，N-7） | 見 §2.9 |
+| M-8 MDD 不被強制 | **部分解決，並引入新的不相容** | 見 §2.10、N-1 |
+| M-11 orchestrator 測試太薄 | **部分解決** | 見 §2.11、N-3 |
+| 保管邊界（exporter 不開 `.atr`、建模端權限） | exporter 已解決；權限部分解決 | 見 §2.7、§2.8 |
+
+### 2. 逐項說明
+
+#### 2.1 S-1【已解決】
+- 推送證明改為獨立檔 `S7_EDB_SCORE_PUSH_ATTESTATION_V1`（`s7_edb_unseal_orchestrator.py:413-457`），分數收據含 `github_commit_sha`／`github_path` 會被拒（`:1018-1019`），不動點已消除。
+- `verify_github_pushed_receipt`（`:460-579`）檢查：commit 存在、commit 時間、預設分支祖先（`compare` 狀態 `ahead`／`identical`，`:536-538`）、以 `contents?ref=<commit>` 取回的位元組等於本機收據，並對 Phase 1 結果、DEV 資格、readiness、授權、sanitized 鏈、MDD 收據逐一比對遠端位元組（`:1024-1044`）。留一個差異也會拒絕。
+- 測試 `test…:601-751` 以**真實 git repo**＋假 opener 跑完整驗證，涵蓋成功、位元組不符、非祖先、HTTP 失敗，並包含含 `.` 的 repo 名稱（L-2 也解決，改用 contents API）。
+- 殘留見 N-6（`attested_at_utc` 為自述，時序檢查實質上只擋「晚於現在」）。
+
+#### 2.2 S-2【已解決】
+- `_validate_sanitized_chain`（`:609-700`）改讀 `audit_tools.custody_wrapper_sha256`，並多做三件事：核對 `audit_summary_sha256` 與目前稽核摘要位元組一致（`:679-685`）、`status == PASS`、`successful_audit_ledger_entry_count == 1`；鏈的位元組必須等於解析後內容（`:695-700`）。
+- 測試 `test…:753-777` 載入**已 commit 的真實鏈與名冊**（重算群配對摘要）並通過；負例改為自造的 `status: INCOMPLETE`（`:1156-1178`），不再依賴會隨 repo 演進的檔案。我實跑確認 52/52。
+
+#### 2.3 M-1【大致解決】
+- 已做到：分數收據必須含 `eligibility_receipt_sha256`、`dev_result_artifact_sha256`、`readiness_receipt_sha256`、`authorization_sha256`、`sanitized_chain_sha256`、`mdd_receipt_sha256`（`:1005-1017`），且 `dev_result_artifact_path` 對得上（`:1020-1023`）；這些檔案都以遠端位元組驗證；DEV 判定與最終組合改為對照 Phase 1 結果檔（`:758-778`），不再只信 eligibility 自述。
+- 殘留【輕】：`first_complete_dev_run.run_ordinal`、`runner_sha256`、`reviewer_model` 仍是自述字串（`:747-757, 944`）；沒有檢查 runner 是否為含 S7-A4 第 2(d) 點 NaN 修正（`classify_primary_result_strict`）的版本，也沒有把 readiness 綁到本審查文件。可接受，建議在 readiness 收據的 `reviewed_sha256` 之外加一個 `review_document_git_blob_sha`，並在 eligibility 收據記錄 runner 的 git commit。
+
+#### 2.4 M-2【已解決】
+- 公開 `run_unseal`（`:1827-1880`）不再接受 loader、verifier、metrics、名冊規模、custody 根目錄或 repo；固定常數；測試 `test…:1120-1127` 以簽名檢查守住。`evaluate_from_custody` 已刪除；evaluator 的入口改名 `_evaluate_score_receipt`，CLI 仍被禁用。CLI 以互斥旗標區分首次解封與重算（`:2365-2375`）。
+- 殘留【輕】：`_run_unseal_impl`、`_run_unseal_for_tests`、`_recompute_from_persisted_labels_impl`、`converter.build_label_bundle` 仍可匯入，只靠底線慣例。同帳號下程式碼無法強制（M-2c 仍是保管程序問題，見 N-2）。
+
+#### 2.5 M-3【部分解決】
+- 已做到：ledger 事件分為 `UNSEAL_ATTEMPT_RESERVED`／`LABEL_ACCESS_STARTED`／`UNSEAL_ATTEMPT_FAILED`／`RETRY_AFTER_PRELABEL_FAILURE`／`UNSEAL_COMPLETED`／`RECOMPUTE_*`（`:1089-1157, 1624-1639, 1797-1819`）。`LABEL_ACCESS_STARTED` 在**第一次 `rdann` 之前**寫入（`:1205-1206`，每筆記錄前呼叫），所以載入金鑰、匯入 wfdb 等失敗不會用掉唯一一次機會；重試必須是同一份凍結輸入（`:1130-1138`）；有 `flock`＋`fsync`，目錄與檔案權限檢查。標籤打開之後只能走受控重算（`:1883-2217`）：輸入雜湊必須等於 ledger 記錄、標籤收據雜湊必須等於 ledger、重算前後的摘要都記錄。測試 `test…:1180-1253` 涵蓋重試與標籤後消耗。
+- 未完全解決，見 N-4（重算路徑受雜湊綁定，不能承載實作缺陷修正）、N-5（訊號收據格網預檢未補）、N-8（預約前失敗不記錄）。
+
+#### 2.6 M-4【大致解決】
+- `_validate_audit_tripwire`（`:1269-1332`）在標籤產生之後、算指標之前，檢查被排除記錄數＝11、含第 0 訊號區間的群數＝62，以及各排除類別的記錄數、歧義／未配對的主因記錄數都與凍結稽核摘要一致（`:1663-1666`；重算路徑也執行，`:2104-2107`）。測試 `test…:779-824` 用實際摘要檢查，含負例（群數 61）。
+- 殘留限制：載入程式 `_load_custody_annotations` 仍沒有被稽核當時的程式綁定，tripwire 只能抓到**會改變排除結果**的差異；若載入差異只影響 INCLUDE 記錄的區間內容（例如 `aux` 修剪），不會被發現。另外 tripwire 失敗時標籤收據尚未寫入（`:1663` 在 `:1676` 之前），ledger 的 `label_receipt_sha256` 為 `None`，等於唯一一次被用掉且無法重算——這是 fail-closed 的合理結果，建議在修正案中寫明。
+
+#### 2.7 M-5 與保管邊界（權限）【部分解決】
+- 新增 `s7_edb_custody_permission_check.py`：以執行者身分嘗試開啟並列出標註目錄，記錄 errno、uid、ACL 摘要與工具 SHA，不寫入檔名。收據的狀態有 `VERIFIED`／`SAME_IDENTITY_LIMITATION`／`ACCESS_NOT_DENIED`（`:76-82`）；不把同身分當作已拒絕，這點正確。orchestrator 要求權限收據已凍結在依賴清單與最終凍結收據中（`:844-911`）。
+- 缺口見 N-2：探測只涵蓋「開目錄與列目錄」（`:62-66`）；真實流程多半是同一身分，此時只能靠手動設定 `same_identity_compensating_controls_verified: true`，而工具永遠輸出 `False`（`:99`）。測試 fixture 本身就用 `SAME_IDENTITY_LIMITATION`＋手填 `True`（`test…:108-116, 190`）。
+
+#### 2.8 M-6【已解決（程式面）】
+- exporter 以 `sys.addaudithook` 在匯出期間記錄所有 `.hea`／`.dat` 的開啟，遇到任何 `.atr` 開啟直接拋 `PermissionError` 並計數（`s7_edb_signal_exporter.py:42-124`）；收據含 `runtime_open_evidence`（逐檔 SHA-256、位元組數、`annotation_open_attempt_count == 0`），且要求**每筆名冊記錄都有 `.hea` 與 `.dat` 的證據**（`:295-336`）；orchestrator 預檢同樣要求（`orchestrator:180-224`）。
+- 限制：這是 Python 行程內的證據，不是作業系統層級的阻擋（子行程、ctypes 不受涵蓋）；且尚未在真實資料上執行。這符合我當時建議的「執行期證據」，匯出時產生的收據才是證據本體。
+
+#### 2.9 M-7【已解決】
+- evaluator 所有聚合改為排序：記錄、群、`definable_keys`、AP、候選召回、sw 敏感度、失敗敏感度、bootstrap 的群差值向量（diff 的 `-482/+481`、`-531/+530`、`-651/+651`、`-681/+680`、`-704/+703`、`-791/+808`、`-840/+861`、`-882/+910`、`-891/+920` 各 hunk）。我逐一檢查 diff 後沒有發現遺漏的 `set`／`dict.values()` 迭代影響數值。
+- 測試弱點見 N-7。
+
+#### 2.10 M-8【部分解決，並引入新的不相容】
+- orchestrator 現在要求 MDD 收據 `schema == S7_EDB_MDD_V1`、`effective_edb_groups == 62`、`dev_artifact_sha256 ==` Phase 1 結果的 SHA，且 MDD 收據 SHA 綁在分數收據並以遠端位元組驗證（`:974-980`）。
+- 但**提供的 MDD 工具產不出能通過這道檢查的收據**，見 N-1。
+
+#### 2.11 M-11【部分解決】
+- 新增測試涵蓋：GitHub 驗證（4 種情形）、真實鏈、tripwire、重試與消耗、固定簽名、成功路徑改為 89 筆／11 筆排除／62 群並接續重算、雜湊種子。52/52 通過。
+- 缺口見 N-3：多數 orchestrator 前置閘門沒有負例測試。
+
+---
+
+## 3. 新發現與殘留問題
+
+### N-1【中】MDD 工具與 orchestrator 互相矛盾，正式路徑無法產生合格的 MDD 收據
+`calculate_s7_edb_mdd.py:21-43`（本次未修改）；`s7_edb_unseal_orchestrator.py:974-980`；`agents/S7_A4/s7_a4_eval.py:1791`
+
+- orchestrator 要求 `mdd_receipt.dev_artifact_sha256 == phase1_result_sha256`，而 Phase 1 結果的 `schema` 是 `s7-a4-phase1-result-v1`。
+- MDD CLI 要求輸入檔 `schema == S7_EDB_DEV_GROUP_DIFFERENCES_V1`、含 `group_differences` 欄位（`:33-38`），並把「輸入檔」的 SHA 寫入 `dev_artifact_sha256`（`:41-43`）。
+- 兩者不可能同時成立：把 Phase 1 結果直接餵給 CLI 會被拒；先導出一個群差值檔再餵 CLI，則 `dev_artifact_sha256` 是導出檔的 SHA，不等於 Phase 1 結果的 SHA，orchestrator 會拒絕。倉庫裡也沒有從 Phase 1 結果導出 `S7_EDB_DEV_GROUP_DIFFERENCES_V1` 的工具。測試 fixture 是手寫的 MDD 收據（`test…:141`），所以沒有發現。
+- 修法：新增（或擴充 CLI）「由 Phase 1 結果的 `outer.oof` 導出逐群差值」的步驟，MDD 收據同時記錄 `phase1_result_sha256` 與 `derived_group_differences_sha256`，orchestrator 檢查前者；`effective_edb_groups` 也由稽核摘要讀取，不要手填。這項不依賴最終組合與計分器，現在就可以修並測。
+
+### N-2【中】權限邊界在「同一身分」的情形下沒有實質檢查；探測範圍也偏窄
+`s7_edb_custody_permission_check.py:62-82, 99`；`orchestrator:844-911`
+
+- **同身分路徑只靠手填欄位。** PREREG §6 第 5 點與修正報告都承認可能同帳號／同代理。此時 orchestrator 接受的條件是兩份收據的 `same_identity_compensating_controls_verified` 都為 `True`；探測工具永遠輸出 `False`，所以 `True` 必須手改（改的是被雜湊凍結的檔案，但內容沒有任何機器可核對的定義）。同時 `boundary.status` 在此情形仍必須寫 `"VERIFIED"`（`:878`），標示會誤導。
+- **探測只測開目錄與列目錄。** 目錄若只有「執行」權限（無讀取），開啟會失敗而被判 `VERIFIED`，但已知檔名（EDB 的記錄名稱是公開的）仍可直接開啟。建議在受保護目錄放一個**非標註**的 canary 檔，探測以建模身分嘗試 `open(canary)` 與 `stat`，再加上對目錄本身的 `access()`。
+- 建議：以具名修正案明列「補償控制」的可檢查項目（例如：只有 orchestrator 路徑能到標註、ledger 與雜湊綁定、exporter 執行期證據），收據用 `*_ATTESTED` 命名；同身分時主張範圍寫成「已揭露、未強制」，不使用 `VERIFIED`。這是政策決定，主模型接受並寫明即可，不需要改工具以外的行為。
+
+### N-3【中】orchestrator 的前置閘門缺少負例測試
+`test_s7_edb_preparation.py:600-1430`
+
+目前的負例只有：NaN、2% 失敗、不完整收據鏈、GitHub 4 種情形、標籤後消耗、簽名檢查。沒有測：
+- DEV 判定為 `NO_GAIN`／`run_ordinal != 1`／`is_b0 == true`／Phase 1 判定或最終組合與 eligibility 不一致；
+- 授權欄位被改；readiness 缺席或綁定舊雜湊；依賴或程式角色 SHA 被改；
+- 權限收據不完整（含同身分但補償控制為 `False`）；
+- MDD 收據不綁 Phase 1 或群數不是 62；
+- 分數收據缺少任一綁定雜湊、仍含 `github_commit_sha`；
+- 第二次執行被既有 ledger 拒絕、重算在輸入被改後被拒絕；
+- 單位門檻 n < 30、30–39（`EXPLORATORY_`）、≥ 40 的判定（只有 `test…:1764` 一個 INSUFFICIENT）；
+- 2% 邊界（80／81 段）。
+這些閘門是這個工具存在的理由；每一道至少要有一個會失敗的測試，否則改壞了也沒人知道。
+
+### N-4【中】受控重算受雜湊綁定，無法承載「確認的實作缺陷修正」
+`orchestrator:2037-2077, 1883-2217`；PREREG §6 第 8 點
+
+- 重算前會重新執行完整前置檢查，其中包含「evaluator 與其他程式的 SHA 必須等於最終凍結收據中的角色雜湊」（`:831-843`），而最終凍結收據的雜湊已被分數收據綁定並 push。所以只要 evaluator 為了修缺陷而改一個位元組，重算就會被拒。
+- 結果：受控重算只能處理**暫時性失敗**（例如記憶體、I/O），對同一份程式重跑會得到相同輸出；D-6 允許的「修正確認的實作缺陷並對同一批凍結分數重算」沒有可用路徑。
+- 另外：重算次數沒有上限、不要求記錄原因（`:2134-2150`）；已經 `UNSEAL_COMPLETED` 之後仍可無限重算。因為程式與輸入都被鎖定，重算輸出相同，風險不高，但紀錄上看不出為什麼重算。
+- 建議：在修正案中寫明這條路徑的適用範圍（僅暫時性失敗）；缺陷修正需要具名修正案、新的 evaluator SHA、新的 readiness 與（若必要）新的最終凍結；重算 CLI 加必填的 `--reason`，寫進 ledger；重算前後的摘要都保留（現在已保留）。
+
+### N-5【輕】訊號收據的完整格網檢查仍未補
+`orchestrator:225-230`（`_receipt_file_map` 對 `export_directory_files` 直接回傳，不驗格網）；`evaluator:487-488`
+
+上一輪建議在預檢補 `set(signal_map) == roster × 45`；現在仍沒有。缺漏的鍵在計分迴圈會 `KeyError`（標籤之前，仍 fail-closed）；**多出**名冊以外記錄的鍵則要到 evaluator 的 `_validate_keyset` 才會 `ValueError`，那時 ledger 已預約、標籤已讀。匯出工具本身會擋（`write_export_receipt` 要求完整 89×45），所以機率低，但預檢應自己驗。
+
+### N-6【輕】幾處自述欄位
+- `attested_at_utc` 由證明檔自述（`:456`），`commit_time > attested_at` 的檢查（`:530`）實質只擋「晚於現在」。
+- `reviewer_model`、`run_ordinal`、`runner_sha256`（見 M-1 殘留）。
+- `boundary.status == "VERIFIED"` 在同身分情形的語義（見 N-2）。
+- 建議把 push 時間改用 GitHub 回傳的 commit 時間與 ledger 預約時間比較（commit 時間必須早於預約時間）。
+
+### N-7【輕】雜湊種子測試的靈敏度弱
+`test_s7_edb_preparation.py:1439-1578`
+
+測試中的假指標對所有記錄回傳固定的 0.4／0.6，所以群差值全部相同，bootstrap 與群平均對輸入順序不敏感；這個測試設計要抓的排序缺陷，在這個資料上不會顯現（AP 因標籤位置略有不同，只可能在浮點末位出現差異）。本項由程式閱讀推論，我沒有用舊版 evaluator 對照實跑。建議讓假指標隨記錄位置產生不同的差值（例如依 `row` 或標籤雜湊產生確定性的偽隨機數），再比較兩個 `PYTHONHASHSEED` 的整份輸出雜湊。
+
+### N-8【輕】ledger 的邊角
+- 預約 ledger 之前的失敗不記錄（`:1443-1570` 的 `PrelabelGateError`），L-8 只做了一半；沒有「閘門被擋幾次、為什麼」的紀錄。
+- 若行程在預約後、寫入 `UNSEAL_ATTEMPT_FAILED` 前被強制終止（例如 SIGKILL），ledger 只有 `RESERVED` 事件，之後 `reserve_one_time_ledger` 因找不到 `failed` 事件而永遠拒絕（`:1124-1138`）。fail-closed，但需要人工處理，建議寫進操作手冊。
+
+### N-9【輕】兩份凍結收據的狀態
+兩份收據都已更新到 52 項測試與新的 SHA（我核對全部相符），且仍標示 `PENDING_INCREMENTAL_EXTERNAL_SONNET_READ_ONLY_REVIEW`。這份增量審查完成後需要更新該欄位；而 N-1～N-5 的修正會再次改變 orchestrator、測試、（可能的）MDD 工具的 SHA，收據需再重寫一次。
+
+---
+
+## 4. 結論與下一步
+
+- **已解決**：S-1、S-2、M-2、M-6（程式面）、M-7；**大致解決**：M-1、M-4；**部分解決**：M-3、M-5、M-8、M-11。converter／core／codebook／稽核入口沒有被動到，稽核 PASS 不受影響。
+- 判定為 `FIX_BEFORE_SCORE` 的原因只有一個真正的功能性缺陷（**N-1**：正式路徑產不出合格的 MDD 收據，不手改收據就無法解封），加上守門測試不足（N-3）。N-2、N-4 是需要主模型決定並寫入修正案的政策項，不一定要改程式；N-5～N-9 是小修。
+- **建議的最小修正集**（修完即可再做一次小範圍增量審查）
+  1. N-1：MDD 導出與收據的綁定（工具＋測試，與計分器無關）。
+  2. N-3：為每一道前置閘門補一個負例（含單位門檻邊界、2% 邊界、第二次執行被拒、重算輸入被改）。
+  3. N-2、N-4：以具名修正案寫明同身分的補償控制與重算的適用範圍；探測工具加 canary 檔（可選，但建議）。
+  4. N-5：預檢補訊號收據格網檢查；N-7：讓雜湊種子測試有鑑別力；N-6、N-8 視情形處理。
+- 修完之後，計分端接線（M-10）才是下一階段的審查對象；`READY_TO_SCORE` 需要等計分器與四種收據的產生者完成後才能判定。
+
+FIX_BEFORE_SCORE
