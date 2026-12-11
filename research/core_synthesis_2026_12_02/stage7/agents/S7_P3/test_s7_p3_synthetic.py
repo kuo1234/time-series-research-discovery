@@ -15,7 +15,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 P2_DIR = HERE.parent / "S7_P2"
-for directory in (P2_DIR, HERE):
+EDB_DIR = HERE.parent / "S7_EDB"
+for directory in (P2_DIR, EDB_DIR, HERE):
     if str(directory) not in sys.path:
         sys.path.insert(0, str(directory))
 
@@ -23,6 +24,7 @@ import p3_eval
 import p3_model
 import p3_pipeline
 import p3_runner
+import s7_edb_system_selector as edb_selector
 import test_s7_p2_synthetic as p2_synthetic
 
 
@@ -51,6 +53,80 @@ def _pair_inputs(labels_by_id, groups_by_id=None):
         records.append({"id": sid, "group_id": groups_by_id[sid]})
         samples.extend((sid, index) for index in range(len(starts)))
     return inputs, targets, records, samples
+
+
+class _SyntheticMetricHarness:
+    @staticmethod
+    def evaluate_one(_row, labels, _raw_x, signals):
+        positive = np.asarray(labels, dtype=bool)
+        output = []
+        for method, scores in signals.items():
+            values = np.asarray(scores, dtype=np.float64)
+            output.extend((
+                {
+                    "scope": "whole_series",
+                    "metric": "VUS-PR",
+                    "method": method,
+                    "value": float(values[positive].mean()),
+                },
+                {
+                    "scope": "whole_series",
+                    "metric": "AUC-PR",
+                    "method": method,
+                    "value": float(values[~positive].mean()),
+                },
+            ))
+        return output
+
+
+def _synthetic_oof_evaluation():
+    records = p2_synthetic.synthetic_records()
+    labels, raw_x, scores = {}, {}, {
+        name: {} for name in ("P1", "B0", "P2", "P3-RANK", "P3-PATH")
+    }
+    gates = {}
+    for index, row in enumerate(records):
+        sid = str(row["id"])
+        label = np.zeros(360, dtype=np.uint8)
+        label[80 + index:110 + index] = 1
+        labels[sid] = label
+        raw_x[sid] = np.linspace(0, 1, len(label), dtype=np.float32)
+        base = np.linspace(0.1, 0.9, len(label), dtype=np.float32)
+        for method_index, method in enumerate(scores):
+            score = base.copy()
+            score[label > 0] += method_index * 0.01
+            scores[method][sid] = score
+        gates[sid] = np.asarray([0.1, 0.2, 0.3, 0.4, 0.9], dtype=np.float32)
+
+    result = p3_eval.evaluate_oof(
+        scores_by_method=scores,
+        labels_by_id=labels,
+        raw_x_by_id=raw_x,
+        records=records,
+        s4_metrics=_SyntheticMetricHarness,
+        fold_by_id={
+            sid: fold
+            for fold, fold_ids in p2_synthetic.s7.make_outer_folds(
+                records
+            ).items()
+            for sid in fold_ids
+        },
+        gates_by_arm={"P3-PATH": gates},
+        seed_scores_by_arm={
+            arm: {
+                seed: {
+                    sid: values.copy()
+                    for sid, values in scores[arm].items()
+                }
+                for seed in (20261208, 20261209, 20261210)
+            }
+            for arm in ("P3-RANK", "P3-PATH")
+        },
+        pair_statistics_by_arm={
+            "P3-RANK": [{"effective_pairs": 3, "G_pair": 2}]
+        },
+    )
+    return records, labels, raw_x, scores, gates, result
 
 
 class RankPairContracts(unittest.TestCase):
@@ -236,76 +312,8 @@ class EvaluationContracts(unittest.TestCase):
             )
 
     def test_full_oof_evaluation_emits_centered_holm_and_secondary_metrics(self):
-        class SyntheticHarness:
-            @staticmethod
-            def evaluate_one(_row, labels, _raw_x, signals):
-                positive = np.asarray(labels, dtype=bool)
-                output = []
-                for method, scores in signals.items():
-                    values = np.asarray(scores, dtype=np.float64)
-                    vus = float(values[positive].mean())
-                    ap = float(values[~positive].mean())
-                    output.extend((
-                        {
-                            "scope": "whole_series",
-                            "metric": "VUS-PR",
-                            "method": method,
-                            "value": vus,
-                        },
-                        {
-                            "scope": "whole_series",
-                            "metric": "AUC-PR",
-                            "method": method,
-                            "value": ap,
-                        },
-                    ))
-                return output
-
-        records = p2_synthetic.synthetic_records()
-        labels, raw_x, scores = {}, {}, {
-            name: {} for name in ("P1", "B0", "P2", "P3-RANK", "P3-PATH")
-        }
-        gates = {}
-        for index, row in enumerate(records):
-            sid = str(row["id"])
-            label = np.zeros(360, dtype=np.uint8)
-            label[80 + index:110 + index] = 1
-            labels[sid] = label
-            raw_x[sid] = np.linspace(0, 1, len(label), dtype=np.float32)
-            base = np.linspace(0.1, 0.9, len(label), dtype=np.float32)
-            for method_index, method in enumerate(scores):
-                score = base.copy()
-                score[label > 0] += method_index * 0.01
-                scores[method][sid] = score
-            gates[sid] = np.asarray([0.1, 0.2, 0.3, 0.4, 0.9], dtype=np.float32)
-
-        result = p3_eval.evaluate_oof(
-            scores_by_method=scores,
-            labels_by_id=labels,
-            raw_x_by_id=raw_x,
-            records=records,
-            s4_metrics=SyntheticHarness,
-            fold_by_id={
-                sid: fold
-                for fold, fold_ids in p2_synthetic.s7.make_outer_folds(
-                    records
-                ).items()
-                for sid in fold_ids
-            },
-            gates_by_arm={"P3-PATH": gates},
-            seed_scores_by_arm={
-                arm: {
-                    seed: {
-                        sid: values.copy()
-                        for sid, values in scores[arm].items()
-                    }
-                    for seed in (20261208, 20261209, 20261210)
-                }
-                for arm in ("P3-RANK", "P3-PATH")
-            },
-            pair_statistics_by_arm={
-                "P3-RANK": [{"effective_pairs": 3, "G_pair": 2}]
-            },
+        records, labels, _raw_x, _scores, gates, result = (
+            _synthetic_oof_evaluation()
         )
         self.assertEqual(
             result["holm_family"]["arms_in_fixed_order"],
@@ -358,6 +366,70 @@ class EvaluationContracts(unittest.TestCase):
             p3_eval._summarize_gate_weights(
                 {"P3-PATH": broken_gates}, records
             )
+
+    def test_p3_json_outputs_are_readable_by_edb_phase3_reader(self):
+        records, _labels, _raw_x, scores, _gates, p3_result = (
+            _synthetic_oof_evaluation()
+        )
+
+        def synthetic_db_bootstrap(frame, left, right, scope):
+            grouped = frame.groupby("unit", sort=True)[[left, right]].mean()
+            difference = float((grouped[left] - grouped[right]).mean())
+            return {
+                "scope": scope,
+                "left": left,
+                "right": right,
+                "n_units": int(len(grouped)),
+                "difference": difference,
+                "ci_low_2_5": difference - 0.01,
+                "ci_high_97_5": difference + 0.01,
+            }
+
+        p3_incart = p3_eval.summarize_incart_p5_db_transfer(
+            score_by_method=scores,
+            vus_by_method={
+                method: {
+                    sid: float(metric["VUS-PR"])
+                    for sid, metric in p3_result["per_id_metrics"][method].items()
+                }
+                for method in ("P2", "P3-RANK", "P3-PATH")
+            },
+            patient_by_id={
+                str(row["id"]): f"patient-{index // 2}"
+                for index, row in enumerate(records)
+            },
+            p5_db_bootstrap=synthetic_db_bootstrap,
+        )
+        # Exercise the JSON artifact boundary, then pass both P3 outputs
+        # unchanged to the EDB's dedicated P3 reader.
+        p3_result = json.loads(json.dumps(p3_result, allow_nan=False))
+        p3_incart = json.loads(json.dumps(p3_incart, allow_nan=False))
+        per_id = p3_result["per_id_metrics"]
+        phase1 = {
+            "outer": {
+                "oof": [
+                    {
+                        "id": str(row["id"]),
+                        "B0_VUS-PR": per_id["B0"][str(row["id"])]["VUS-PR"],
+                        "combo_VUS-PR": per_id["P1"][str(row["id"])]["VUS-PR"],
+                    }
+                    for row in records
+                ]
+            }
+        }
+        phase2 = {
+            "per_id_metrics": {
+                "P2": per_id["P2"],
+            }
+        }
+        selected_arm, checks = edb_selector._validate_phase3(
+            p3_result, p3_incart, phase1, phase2
+        )
+        self.assertIsNone(selected_arm)
+        self.assertEqual(set(checks), {"P3-RANK", "P3-PATH"})
+        for arm in ("P3-RANK", "P3-PATH"):
+            self.assertIn("p3_decision", checks[arm])
+            self.assertIn("incart_point_estimate", checks[arm])
 
     def test_edb_route_uses_fixed_rank_then_path_order(self):
         overall = self._summary(0.03, 0.01, 0.05)

@@ -94,3 +94,13 @@ present or consumed in this implementation session.
   implemented counter and batch benchmark on the authorized kuo environment.
 - Formal training, official P3 metrics, INCART score evaluation, and EDB scoring
   remain **NOT RUN**.
+
+## S7-EDB P3 artifact compatibility
+
+- A local synthetic integration test serializes the `evaluate_oof()` and
+  `summarize_incart_p5_db_transfer()` outputs as JSON, then passes both objects
+  unchanged into `S7_EDB.s7_edb_system_selector._validate_phase3()`. The reader
+  accepts both P3 arms and their per-ID/INCART evidence; no interface mismatch
+  was found. `S7_EDB/` was not modified.
+- Latest local P3 synthetic run: **17 passed, 2 skipped**. The two skips remain
+  PyTorch-dependent tests; no real labels or scores were used.
