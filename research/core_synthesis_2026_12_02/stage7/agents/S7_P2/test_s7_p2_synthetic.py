@@ -18,6 +18,7 @@ if str(HERE) not in sys.path:
 import encode_s7_p2_tokens as encoder  # noqa: E402
 import p2_data as data  # noqa: E402
 import p2_eval as ev  # noqa: E402
+import s7_p2_render_cache as render_cache  # noqa: E402
 
 try:
     import torch
@@ -349,6 +350,15 @@ class TokenAndRankContracts(unittest.TestCase):
                     requested_fraction=0.05,
                     starting=True,
                 )
+            with mock.patch.object(
+                encoder, "assert_a2_lab2_host", return_value="uscc-lab"
+            ):
+                a2_gate = encoder.check_runtime_resources(
+                    central_ledger=Path("/unused/stage4_ledger.jsonl"),
+                    requested_fraction=0.05,
+                    starting=True,
+                    a2_lab2_authorized=True,
+                )
             proof = {
                 "source": "receipt",
                 "status": "complete",
@@ -364,6 +374,9 @@ class TokenAndRankContracts(unittest.TestCase):
             )
         self.assertTrue(gate["schedule_ready"])
         self.assertEqual(gate["phase1_completion_proof"], proof)
+        self.assertTrue(a2_gate["schedule_ready"])
+        self.assertTrue(a2_gate["a2_lab2_authorized"])
+        self.assertIsNone(a2_gate["phase1_completion_proof"])
         with mock.patch.object(encoder, "free_available_gib", return_value=75), \
              mock.patch.object(
                  encoder,
@@ -415,6 +428,171 @@ class TokenAndRankContracts(unittest.TestCase):
             self.assertTrue(encoder.is_valid_phase1_completion_proof(proof))
             self.assertEqual(proof["source"], "workflow_log")
             self.assertEqual(proof["n_completed_shards"], 6)
+
+    def test_a2_host_gate_is_restricted_to_lab2(self):
+        self.assertEqual(
+            encoder.assert_a2_lab2_host("USCC-Lab"),
+            "uscc-lab",
+        )
+        with self.assertRaisesRegex(RuntimeError, "authorized only"):
+            encoder.assert_a2_lab2_host("spark-3994")
+
+    def test_a2_full_pool_requires_a_passing_three_id_parity_receipt(self):
+        ids = ["eligible-1", "eligible-2", "eligible-3"]
+        receipt = {
+            "schema": encoder.A2_PARITY_RECEIPT_SCHEMA,
+            "status": "pass",
+            "host": "USCC-Lab",
+            "s4_artifact_manifest_sha256":
+                encoder.common.S4_ARTIFACT_MANIFEST_SHA256,
+            "n_ids": 3,
+            "tolerance_relative_l2": 1e-3,
+            "comparisons": [
+                {
+                    "id": sid,
+                    "relative_l2_error": 2e-4,
+                    "tolerance": 1e-3,
+                    "pass": True,
+                }
+                for sid in ids
+            ],
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "parity.json"
+            path.write_text(__import__("json").dumps(receipt), encoding="utf-8")
+            with mock.patch.object(
+                encoder, "assert_a2_lab2_host", return_value="uscc-lab"
+            ):
+                result = encoder.validate_a2_parity_receipt(
+                    path, expected_ids=ids + ["eligible-4"]
+                )
+                self.assertEqual(result["ids"], ids)
+                self.assertEqual(len(result["sha256"]), 64)
+                receipt["comparisons"][0]["pass"] = False
+                path.write_text(
+                    __import__("json").dumps(receipt), encoding="utf-8"
+                )
+                with self.assertRaisesRegex(ValueError, "failed"):
+                    encoder.validate_a2_parity_receipt(
+                        path, expected_ids=ids + ["eligible-4"]
+                    )
+
+    def test_source_hashes_are_loaded_from_manifest_sha_columns(self):
+        sid = "series-1"
+        raw_sha = "a" * 64
+        normalized_sha = "b" * 64
+        with tempfile.TemporaryDirectory() as temp:
+            manifest = Path(temp) / "manifest.csv"
+            manifest.write_text(
+                "id,sha256,z_sha256,source_file\n"
+                f"{sid},{raw_sha},{normalized_sha},series-1.csv\n",
+                encoding="utf-8",
+            )
+            hashes = encoder.load_manifest_series_hashes(
+                manifest, expected_ids=[sid]
+            )
+        row = {
+            "_source_series_sha256": hashes[sid]["sha256"],
+            "_source_z_sha256": hashes[sid]["z_sha256"],
+        }
+        record = {
+            "sha256": np.asarray(raw_sha),
+            "z_sha256": np.asarray(normalized_sha),
+        }
+        self.assertEqual(
+            encoder.validate_input_series_hashes(record, row, series_id=sid),
+            (raw_sha, normalized_sha),
+        )
+        self.assertEqual(hashes[sid]["source_file"], "series-1.csv")
+        with self.assertRaisesRegex(ValueError, "raw-series SHA"):
+            encoder.validate_input_series_hashes(
+                dict(record, sha256=np.asarray("c" * 64)),
+                row,
+                series_id=sid,
+            )
+
+    def test_arm64_png_render_cache_roundtrips_with_bound_provenance(self):
+        sid = "series-cache"
+        raw_sha = "a" * 64
+        normalized_sha = "b" * 64
+        code_sha = "c" * 64
+        rgb = np.full((2, 240, 240, 3), 255, dtype=np.uint8)
+        rgb[:, 30:33, 20:220] = 0
+        rgb[1, 70:74, 40:150] = 127
+        images = np.moveaxis(
+            rgb.astype(np.float32) / np.float32(255.0), -1, 1
+        )
+        image_sha = render_cache.array_sha256(images)
+        provenance = {
+            "render_method": "pinned_harness_render_views",
+            "renderer_program_sha256": "d" * 64,
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            cache_dir = Path(temp) / "cache"
+            with (
+                mock.patch.object(
+                    render_cache.socket, "gethostname",
+                    return_value=render_cache.CACHE_HOST,
+                ),
+                mock.patch.object(
+                    render_cache.platform, "machine",
+                    return_value=render_cache.CACHE_ARCH,
+                ),
+            ):
+                metadata = render_cache.write_render_cache(
+                    cache_dir,
+                    sid,
+                    images,
+                    expected_image_sha256=image_sha,
+                    raw_series_sha256=raw_sha,
+                    normalized_series_sha256=normalized_sha,
+                    s4_artifact_code_sha256=code_sha,
+                    upstream_commit=render_cache.S4_UPSTREAM_COMMIT,
+                    provenance=provenance,
+                )
+            loaded = render_cache.load_render_cache(
+                cache_dir,
+                sid,
+                expected_image_sha256=image_sha,
+                raw_series_sha256=raw_sha,
+                normalized_series_sha256=normalized_sha,
+                s4_artifact_code_sha256=code_sha,
+                upstream_commit=render_cache.S4_UPSTREAM_COMMIT,
+                n_views=2,
+                scratch_dir=Path(temp) / "scratch",
+            )
+            self.assertIsNotNone(loaded)
+            restored, restored_metadata = loaded
+            np.testing.assert_array_equal(restored, images)
+            self.assertEqual(
+                restored_metadata["cache_file_sha256"],
+                metadata["cache_file_sha256"],
+            )
+            with self.assertRaisesRegex(ValueError, "raw_series_sha256"):
+                render_cache.load_render_cache(
+                    cache_dir,
+                    sid,
+                    expected_image_sha256=image_sha,
+                    raw_series_sha256="e" * 64,
+                    normalized_series_sha256=normalized_sha,
+                    s4_artifact_code_sha256=code_sha,
+                    upstream_commit=render_cache.S4_UPSTREAM_COMMIT,
+                    n_views=2,
+                    scratch_dir=Path(temp) / "scratch-bad",
+                )
+
+    def test_s4_cached_tokens_are_reduced_to_the_same_column_geometry(self):
+        import verify_s7_p2_lab2_parity as parity
+
+        tokens = np.arange(2 * 225 * 896, dtype=np.float32).reshape(
+            2, 15, 15, 896
+        )
+        expected = encoder.column_average_layer12(
+            tokens.reshape(2, 225, 896)
+        )
+        actual = parity._column_mean_from_s4(tokens)
+        np.testing.assert_array_equal(actual, expected)
+        self.assertEqual(actual.shape, (2, 15, 896))
 
     def test_phase1_receipt_must_attest_all_589_ids(self):
         ids = [f"id-{index:03d}" for index in range(589)]

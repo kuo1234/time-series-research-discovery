@@ -8,10 +8,12 @@ views and rendered images are temporary and discarded after each ID.
 from __future__ import annotations
 
 import argparse
+import csv
 import fcntl
 import hashlib
 import json
 import os
+import platform
 import re
 import shutil
 import socket
@@ -35,6 +37,7 @@ if str(P1_DIR) not in sys.path:
 import encode_s7_tokens as common  # noqa: E402
 import s7_p1 as s7  # noqa: E402
 from p2_data import TOKEN_SCHEMA, array_sha256, id_file_stem  # noqa: E402
+import s7_p2_render_cache as render_cache  # noqa: E402
 
 WINDOW = 240
 STRIDE = 60
@@ -46,6 +49,9 @@ GPU_FRACTION_LIMIT = 0.95
 START_MIN_RAM_GIB = 6
 PAUSE_RAM_GIB = 4
 SLOT_CHOICES = (6, 7, 8, 9)
+LAB2_HOST_SHORTNAME = "uscc-lab"
+S4_METADATA_RECEIPT_SCHEMA = "s4-bench-s7p2-metadata-receipt-v1"
+A2_PARITY_RECEIPT_SCHEMA = "s7-p2-a2-lab2-parity-receipt-v1"
 PHASE1_WORKFLOW_DIR = (
     Path.home() / "core2612/S7/out/S7_A3_G1_PILOT025_20261210"
 )
@@ -62,6 +68,87 @@ def file_sha256(path: Path) -> str:
         for block in iter(lambda: stream.read(1 << 20), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def load_manifest_series_hashes(
+    manifest_path: Path,
+    *,
+    expected_ids: list[str],
+) -> dict[str, dict[str, str]]:
+    """Read the per-series hashes bound by the S7 input manifest."""
+    expected = set(map(str, expected_ids))
+    found: dict[str, dict[str, str]] = {}
+    with Path(manifest_path).expanduser().open(
+        "r", encoding="utf-8-sig", newline=""
+    ) as stream:
+        reader = csv.DictReader(stream)
+        required = {"id", "sha256", "z_sha256", "source_file"}
+        if not required.issubset(set(reader.fieldnames or ())):
+            raise ValueError(
+                f"S7 input manifest lacks required columns {sorted(required)}"
+            )
+        for row in reader:
+            sid = str(row.get("id", ""))
+            if sid not in expected:
+                continue
+            if sid in found:
+                raise ValueError(f"S7 input manifest has duplicate ID {sid}")
+            values = {
+                "sha256": str(row.get("sha256", "")).lower(),
+                "z_sha256": str(row.get("z_sha256", "")).lower(),
+                "source_file": str(row.get("source_file", "")),
+            }
+            if any(
+                not re.fullmatch(r"[0-9a-f]{64}", values[key])
+                for key in ("sha256", "z_sha256")
+            ):
+                raise ValueError(f"{sid}: S7 input manifest has an invalid series SHA")
+            if not values["source_file"]:
+                raise ValueError(f"{sid}: S7 input manifest has an empty source_file")
+            found[sid] = values
+    missing = sorted(expected.difference(found))
+    if missing:
+        raise ValueError(
+            f"S7 input manifest is missing hashes for {len(missing)} eligible IDs"
+        )
+    return found
+
+
+def validate_input_series_hashes(
+    record: Mapping,
+    row: Mapping,
+    *,
+    series_id: str,
+) -> tuple[str, str]:
+    """Bind both raw and normalized data arrays to the source S7 manifest."""
+    observed_raw = str(record["sha256"].item()).lower()
+    observed_z = str(record["z_sha256"].item()).lower()
+    expected_raw = str(row.get("_source_series_sha256", "")).lower()
+    expected_z = str(row.get("_source_z_sha256", "")).lower()
+    if observed_raw != expected_raw:
+        raise ValueError(f"{series_id}: raw-series SHA differs from the S7 manifest")
+    if observed_z != expected_z:
+        raise ValueError(
+            f"{series_id}: normalized-series SHA differs from the S7 manifest"
+        )
+    return observed_raw, observed_z
+
+
+def assert_a2_lab2_host(hostname: str | None = None) -> str:
+    """Restrict the A2 pre-Phase-1 path to the explicitly authorized lab2 host."""
+    observed = (hostname or socket.gethostname()).split(".", 1)[0].lower()
+    if observed != LAB2_HOST_SHORTNAME:
+        raise RuntimeError(
+            f"S7-P2-A2 lab2 encode is authorized only on "
+            f"{LAB2_HOST_SHORTNAME!r}, not {observed!r}"
+        )
+    return observed
+
+
+def assert_encode_host(args) -> str:
+    if bool(getattr(args, "a2_lab2", False)):
+        return assert_a2_lab2_host()
+    return common.assert_kuo_host()
 
 
 def atomic_json(path: Path, value: dict) -> str:
@@ -361,6 +448,18 @@ def is_valid_phase1_completion_proof(proof: Mapping | None) -> bool:
     return False
 
 
+def is_encode_schedule_authorized(
+    phase1_completion_proof: Mapping | None,
+    *,
+    a2_lab2_authorized: bool = False,
+) -> bool:
+    """A2 authorizes only lab2 token encoding; it does not attest Phase-1 done."""
+    if a2_lab2_authorized:
+        assert_a2_lab2_host()
+        return True
+    return is_valid_phase1_completion_proof(phase1_completion_proof)
+
+
 def phase1_receipt_claims_full_pool(path: Path | None) -> bool:
     """Cheap fail-fast check, before the encoder appears in GPU process scans."""
     if path is None:
@@ -385,6 +484,132 @@ def phase1_receipt_claims_full_pool(path: Path | None) -> bool:
         return False
 
 
+def load_s4_metadata_receipt(
+    path: Path,
+    *,
+    expected_ids: list[str],
+    artifact_rows_by_id: Mapping[str, Mapping],
+    expected_commit: str,
+    expected_weight_sha256: str,
+) -> tuple[dict[str, dict], dict]:
+    """Validate compact metadata exported read-only from the pinned S4 artifacts."""
+    path = Path(path).expanduser().resolve(strict=True)
+    value = json.loads(path.read_text(encoding="utf-8"))
+    if (
+        value.get("schema") != S4_METADATA_RECEIPT_SCHEMA
+        or value.get("s4_artifact_manifest_sha256")
+        != common.S4_ARTIFACT_MANIFEST_SHA256
+        or int(value.get("n_ids", -1)) != len(expected_ids)
+        or value.get("status") != "complete"
+        or str(value.get("source_host", "")).split(".", 1)[0].lower()
+            != "spark-3994"
+    ):
+        raise ValueError("invalid or incomplete S4_BENCH metadata receipt")
+    entries = value.get("entries")
+    if not isinstance(entries, list):
+        raise ValueError("S4_BENCH metadata receipt has no entries")
+    by_id = {}
+    for entry in entries:
+        sid = str(entry.get("id", ""))
+        if not sid or sid in by_id or sid not in set(expected_ids):
+            raise ValueError(f"unexpected or duplicate S4 metadata ID {sid!r}")
+        artifact_row = artifact_rows_by_id.get(sid)
+        if (
+            not isinstance(artifact_row, Mapping)
+            or entry.get("artifact_manifest_row") != dict(artifact_row)
+            or str(entry.get("artifact_sha256", "")).lower()
+                != str(artifact_row.get("output_sha256", "")).lower()
+        ):
+            raise ValueError(f"{sid}: S4 metadata receipt is not bound to manifest")
+        image_sha = str(entry.get("image_sha256", "")).lower()
+        code_sha = str(entry.get("s4_artifact_code_sha256", "")).lower()
+        if (
+            len(image_sha) != 64
+            or any(char not in "0123456789abcdef" for char in image_sha)
+            or len(code_sha) != 64
+            or any(char not in "0123456789abcdef" for char in code_sha)
+            or not str(entry.get("artifact_path", ""))
+            or not str(entry.get("upstream_commit", "")).startswith(
+                expected_commit[:7]
+            )
+            or str(entry.get("weights_sha256", "")).lower()
+                != expected_weight_sha256.lower()
+        ):
+            raise ValueError(f"{sid}: invalid S4 metadata provenance")
+        by_id[sid] = dict(entry)
+    if set(by_id) != set(map(str, expected_ids)):
+        raise ValueError(
+            "S4 metadata receipt does not cover exactly the eligible 589 IDs"
+        )
+    return by_id, {
+        "path": str(path),
+        "sha256": file_sha256(path),
+        "source_host": value.get("source_host"),
+        "schema": value["schema"],
+    }
+
+
+def validate_a2_parity_receipt(
+    path: Path,
+    *,
+    expected_ids: list[str],
+    max_relative_l2: float = 1e-3,
+) -> dict:
+    """Require a passing three-ID parity receipt before A2 full-pool encoding."""
+    path = Path(path).expanduser().resolve(strict=True)
+    value = json.loads(path.read_text(encoding="utf-8"))
+    assert_a2_lab2_host()
+    comparisons = value.get("comparisons")
+    eligible = set(map(str, expected_ids))
+    if (
+        value.get("schema") != A2_PARITY_RECEIPT_SCHEMA
+        or value.get("status") != "pass"
+        or str(value.get("host", "")).split(".", 1)[0].lower()
+            != LAB2_HOST_SHORTNAME
+        or value.get("s4_artifact_manifest_sha256")
+            != common.S4_ARTIFACT_MANIFEST_SHA256
+        or not isinstance(comparisons, list)
+        or len(comparisons) != 3
+        or int(value.get("n_ids", -1)) != 3
+    ):
+        raise ValueError("A2 requires a valid lab2 three-ID parity PASS receipt")
+    try:
+        receipt_tolerance = float(value["tolerance_relative_l2"])
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ValueError("A2 parity receipt has no valid relative-L2 tolerance") from exc
+    if (
+        not 0.0 < receipt_tolerance <= max_relative_l2
+        or not 0.0 < max_relative_l2 <= 1e-3
+    ):
+        raise ValueError("A2 parity tolerance must be no greater than 1e-3")
+    compared_ids = []
+    for comparison in comparisons:
+        if not isinstance(comparison, Mapping):
+            raise ValueError("A2 parity comparisons must be JSON objects")
+        sid = str(comparison.get("id", ""))
+        try:
+            error = float(comparison["relative_l2_error"])
+            row_tolerance = float(comparison.get("tolerance", receipt_tolerance))
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ValueError(f"{sid}: invalid A2 parity comparison") from exc
+        if (
+            sid not in eligible
+            or not np.isfinite(error)
+            or not 0.0 <= error <= row_tolerance <= max_relative_l2
+            or comparison.get("pass") is not True
+        ):
+            raise ValueError(f"{sid}: A2 parity comparison failed its tolerance")
+        compared_ids.append(sid)
+    if len(set(compared_ids)) != 3:
+        raise ValueError("A2 parity receipt must attest three distinct eligible IDs")
+    return {
+        "path": str(path),
+        "sha256": file_sha256(path),
+        "ids": sorted(compared_ids),
+        "tolerance_relative_l2": receipt_tolerance,
+    }
+
+
 def acquire_p2_slot(
     central_ledger: Path,
     slot: int,
@@ -393,6 +618,7 @@ def acquire_p2_slot(
     memory_fraction: float,
     max_runtime_seconds: int,
     phase1_completion_proof: Mapping | None,
+    a2_lab2_authorized: bool = False,
 ) -> Path:
     """Atomically mkdir one of slots 6-9 and write this process's owner record."""
     if int(slot) not in SLOT_CHOICES:
@@ -403,9 +629,13 @@ def acquire_p2_slot(
     with guard_path.open("a+") as guard:
         fcntl.flock(guard.fileno(), fcntl.LOCK_EX)
         try:
-            if not is_valid_phase1_completion_proof(phase1_completion_proof):
+            if not is_encode_schedule_authorized(
+                phase1_completion_proof,
+                a2_lab2_authorized=a2_lab2_authorized,
+            ):
                 raise RuntimeError(
-                    "S7-P2 encode requires verified full-pool Phase-1 completion"
+                    "S7-P2 encode requires verified Phase-1 completion or "
+                    "the explicitly authorized S7-P2-A2 lab2 path"
                 )
             report = active_fraction_report(
                 central_ledger,
@@ -537,6 +767,7 @@ def check_runtime_resources(
     requested_fraction: float,
     starting: bool,
     phase1_completion_proof: Mapping | None = None,
+    a2_lab2_authorized: bool = False,
 ) -> dict:
     available = free_available_gib()
     floor = START_MIN_RAM_GIB if starting else PAUSE_RAM_GIB
@@ -550,11 +781,14 @@ def check_runtime_resources(
         requested_fraction=requested_fraction,
         current_pid=os.getpid(),
     )
-    schedule_ready = is_valid_phase1_completion_proof(phase1_completion_proof)
+    schedule_ready = is_encode_schedule_authorized(
+        phase1_completion_proof,
+        a2_lab2_authorized=a2_lab2_authorized,
+    )
     if starting and not schedule_ready:
         raise RuntimeError(
             "S7-P2 encode schedule is closed: waiting for verified full-pool "
-            "Phase-1 completion receipt or successful workflow encode marker"
+            "Phase-1 completion receipt/workflow marker or authorized A2 lab2 path"
         )
     if not fractions["allowed"]:
         raise RuntimeError(
@@ -566,6 +800,7 @@ def check_runtime_resources(
         "gpu_gate": fractions,
         "phase1_completion_proof": dict(phase1_completion_proof)
             if phase1_completion_proof is not None else None,
+        "a2_lab2_authorized": bool(a2_lab2_authorized),
         "schedule_ready": schedule_ready,
     }
 
@@ -578,12 +813,13 @@ def _load_frozen_encoder(args):
     sys.path.insert(0, str(Path(args.harness_dir).resolve()))
     import s4_vit4ts
 
-    common.assert_kuo_host()
+    assert_encode_host(args)
     gate = check_runtime_resources(
         central_ledger=args.central_ledger,
         requested_fraction=args.memory_fraction,
         starting=True,
         phase1_completion_proof=getattr(args, "_phase1_completion_proof", None),
+        a2_lab2_authorized=bool(getattr(args, "_a2_lab2_authorized", False)),
     )
     runtime_snapshot = s4_vit4ts.runtime_policy_snapshot(current_pid=os.getpid())
     if runtime_snapshot.get("vllm_present"):
@@ -684,13 +920,26 @@ def encode_one(
     run_id: str,
 ) -> dict:
     sid = str(row["id"])
-    image_sha256, artifact_path, s4_code_sha, artifact_commit, artifact_weight, meta = (
-        common.expected_image_sha256(
+    metadata_entry = row.get("_s4_metadata_entry")
+    if metadata_entry is not None:
+        image_sha256 = str(metadata_entry["image_sha256"])
+        artifact_path = str(metadata_entry["artifact_path"])
+        artifact_sha256 = str(metadata_entry["artifact_sha256"])
+        s4_code_sha = str(metadata_entry["s4_artifact_code_sha256"])
+        artifact_commit = str(metadata_entry["upstream_commit"])
+        artifact_weight = str(metadata_entry["weights_sha256"])
+    else:
+        (
+            image_sha256, artifact_path, s4_code_sha, artifact_commit,
+            artifact_weight, _meta,
+        ) = common.expected_image_sha256(
             args.s4_vit_dir,
             sid,
             manifest_row=artifact_manifest_row,
         )
-    )
+        artifact_sha256 = (
+            file_sha256(Path(artifact_path)) if artifact_path else ""
+        )
     if (
         artifact_commit[:7] != args.expected_commit[:7]
         or artifact_weight != weight_sha256
@@ -723,33 +972,77 @@ def encode_one(
         include_all=False,
         metadata={
             "source_dataset": str(row["dataset"]),
-            "source_file": str(row["source_file"]),
+            "source_file": str(row["_source_file"]),
         },
     )
     if str(record["id"].item()) != sid:
         raise ValueError(f"{sid}: loaded raw-series ID mismatch")
-    raw_sha = str(record["sha256"].item())
-    if raw_sha != str(row.get("manifest_sha256", "")):
-        raise ValueError(f"{sid}: raw-series SHA differs from the S7 manifest")
+    raw_sha, normalized_sha = validate_input_series_hashes(
+        record, row, series_id=sid
+    )
     x = np.asarray(record["x"], dtype=np.float64)
     n_views = max(0, (len(x) - WINDOW) // STRIDE + 1)
     if n_views < 1:
         raise ValueError(f"{sid}: no 240-point S4_BENCH render windows")
     scratch = Path(args.output_dir) / ".scratch"
     scratch.mkdir(parents=True, exist_ok=True)
+    image_render_provenance = {
+        "mode": "lab2_local_renderer",
+        "host": socket.gethostname(),
+        "architecture": platform.machine().lower(),
+        "renderer_sha256": file_sha256(args.harness_dir / "s4_vit4ts.py"),
+        "cache_file_sha256": None,
+        "cache_receipt_sha256": None,
+    }
     with tempfile.TemporaryDirectory(prefix=f"{id_file_stem(sid)}.", dir=scratch) as work:
-        render_dir = Path(work) / "render"
-        z, images = s4_vit4ts.render_views(
-            x, preprocess, draw_image, 0.1, render_dir
-        )
-        starts = np.arange(0, len(z) - WINDOW + 1, STRIDE, dtype=np.int64)
+        work_path = Path(work)
+        cached_render = None
+        if args.s4_render_cache_dir is not None:
+            cached_render = render_cache.load_render_cache(
+                args.s4_render_cache_dir,
+                sid,
+                expected_image_sha256=image_sha256,
+                raw_series_sha256=raw_sha,
+                normalized_series_sha256=normalized_sha,
+                s4_artifact_code_sha256=s4_code_sha,
+                upstream_commit=artifact_commit,
+                n_views=n_views,
+                scratch_dir=work_path / "cached_images",
+            )
+        if cached_render is None:
+            z, images = s4_vit4ts.render_views(
+                x, preprocess, draw_image, 0.1, work_path / "render"
+            )
+            if len(z) != len(x):
+                raise ValueError(f"{sid}: S4 preprocessing changed series length")
+            image_render_provenance["mode"] = "lab2_local_renderer"
+        else:
+            images, cache_metadata = cached_render
+            image_render_provenance = {
+                "mode": "pinned_arm64_render_cache",
+                "host": cache_metadata["render_host"],
+                "architecture": cache_metadata["render_arch"],
+                "render_method": cache_metadata["provenance"]["render_method"],
+                "renderer_program_sha256": (
+                    cache_metadata["provenance"]["renderer_program_sha256"]
+                ),
+                "cache_file_sha256": cache_metadata["cache_file_sha256"],
+                "cache_receipt_sha256": file_sha256(
+                    render_cache.render_cache_paths(
+                        args.s4_render_cache_dir, sid
+                    )[1]
+                ),
+                "cache_format": cache_metadata["cache_format"],
+            }
+        starts = np.arange(0, len(x) - WINDOW + 1, STRIDE, dtype=np.int64)
         if len(starts) != n_views or len(images) != n_views:
             raise ValueError(f"{sid}: S4_BENCH renderer output is misaligned")
         observed_image_sha = s4_vit4ts.array_sha256(images)
         if observed_image_sha != image_sha256:
             raise RuntimeError(
                 f"{sid}: image SHA mismatch with S4_BENCH artifact "
-                f"({observed_image_sha} != {image_sha256})"
+                f"({observed_image_sha} != {image_sha256}); preserve the gate "
+                "and provide a validated ARM64 render cache from spark-3994"
             )
         tokens = np.empty((n_views, N_COLS, D_TOKEN), dtype=np.float32)
         forward_batches = []
@@ -853,14 +1146,25 @@ def encode_one(
         "view_starts": starts.tolist(),
         "image_sha256": image_sha256,
         "raw_series_sha256": raw_sha,
+        "normalized_series_sha256": normalized_sha,
         "manifest_sha256": manifest_sha256,
         "s4_artifact_file": str(artifact_path),
-        "s4_artifact_file_sha256": file_sha256(Path(artifact_path)),
+        "s4_artifact_file_sha256": artifact_sha256,
         "s4_artifact_code_sha256": s4_code_sha,
         "upstream_commit": upstream_commit,
+        "encoder_version": f"ViT-B-16-plus-240@{upstream_commit}",
         "weights_sha256": weight_sha256,
         "renderer_sha256": file_sha256(args.harness_dir / "s4_vit4ts.py"),
+        "image_render_provenance": image_render_provenance,
         "encoder_program_sha256": file_sha256(Path(__file__)),
+        "s4_metadata_receipt_sha256": getattr(
+            args, "_s4_metadata_receipt_sha256", None
+        ),
+        "encode_schedule_authorization": (
+            "S7-P2-A2 lab2 pre-Phase-1 token encoding"
+            if bool(getattr(args, "_a2_lab2_authorized", False))
+            else "verified full-pool Phase-1 completion"
+        ),
         "host": socket.gethostname(),
         "pid": os.getpid(),
         "slot": int(args.slot),
@@ -925,6 +1229,37 @@ def _parse_args(argv=None):
     parser.add_argument("--s4-vit-dir", type=Path, required=True)
     parser.add_argument("--s4-artifact-manifest", type=Path, required=True)
     parser.add_argument(
+        "--s4-metadata-receipt",
+        type=Path,
+        help=(
+            "compact S4_BENCH image/provenance metadata exported read-only "
+            "from the pinned artifacts; avoids copying full S4 artifact files"
+        ),
+    )
+    parser.add_argument(
+        "--s4-render-cache-dir",
+        type=Path,
+        help=(
+            "optional validated lossless PNG cache rendered on the original "
+            "ARM64 S4 host; used only when available for a selected ID"
+        ),
+    )
+    parser.add_argument(
+        "--a2-lab2",
+        action="store_true",
+        help=(
+            "authorize pre-Phase-1 token encoding only on the S7-P2-A2 lab2 host"
+        ),
+    )
+    parser.add_argument(
+        "--a2-parity-receipt",
+        type=Path,
+        help=(
+            "passing three-ID lab2 parity receipt; required for full-pool "
+            "S7-P2-A2 encoding (omit only for an exact three-ID parity run)"
+        ),
+    )
+    parser.add_argument(
         "--central-ledger",
         type=Path,
         default=Path.home() / "core2612/S4_LEDGER/stage4_ledger.jsonl",
@@ -963,25 +1298,51 @@ def main(argv=None) -> int:
         raise ValueError("--memory-cap-fraction must be in (0,0.95]")
     if args.batch_size < 1:
         raise ValueError("--batch-size must be positive")
-    if (
-        args.phase1_complete_receipt is None
-        and find_phase1_complete_workflow_log(
-            PHASE1_WORKFLOW_DIR,
-            expected_ids=["eligible"] * 589,
-        ) is None
-    ):
-        raise RuntimeError(
-            "S7-P2 encode is disabled until the newest Phase-1 workflow log "
-            "attests successful full-pool encode completion"
-        )
-    if (
-        args.phase1_complete_receipt is not None
-        and not phase1_receipt_claims_full_pool(args.phase1_complete_receipt)
-    ):
-        raise RuntimeError(
-            "S7-P2 encode requires a receipt claiming complete status for all 589 IDs"
-        )
-    common.assert_kuo_host()
+    assert_encode_host(args)
+    if args.a2_lab2:
+        if args.phase1_complete_receipt is not None:
+            raise ValueError(
+                "--a2-lab2 cannot be combined with a Phase-1 completion receipt"
+            )
+        if args.s4_metadata_receipt is None:
+            raise ValueError(
+                "--a2-lab2 requires a compact S4_BENCH metadata receipt"
+            )
+        if args.a2_parity_receipt is None:
+            if (
+                args.ids is None
+                or len(args.ids) != 3
+                or len(set(map(str, args.ids))) != 3
+            ):
+                raise ValueError(
+                    "--a2-lab2 requires --a2-parity-receipt except for an "
+                    "exact three-ID parity run"
+                )
+        if args.s4_render_cache_dir is not None and not args.s4_render_cache_dir.is_dir():
+            raise ValueError("--s4-render-cache-dir must be an existing directory")
+    else:
+        if args.s4_render_cache_dir is not None:
+            raise ValueError("--s4-render-cache-dir is available only with --a2-lab2")
+        if args.a2_parity_receipt is not None:
+            raise ValueError("--a2-parity-receipt requires --a2-lab2")
+        if (
+            args.phase1_complete_receipt is None
+            and find_phase1_complete_workflow_log(
+                PHASE1_WORKFLOW_DIR,
+                expected_ids=["eligible"] * 589,
+            ) is None
+        ):
+            raise RuntimeError(
+                "S7-P2 encode is disabled until the newest Phase-1 workflow log "
+                "attests successful full-pool encode completion"
+            )
+        if (
+            args.phase1_complete_receipt is not None
+            and not phase1_receipt_claims_full_pool(args.phase1_complete_receipt)
+        ):
+            raise RuntimeError(
+                "S7-P2 encode requires a receipt claiming complete status for all 589 IDs"
+            )
     records, excluded = s7.build_cohort_metadata(
         args.manifest, args.groups, args.lineage
     )
@@ -989,20 +1350,41 @@ def main(argv=None) -> int:
         raise RuntimeError("S7-P2 token encode requires the 589-ID eligible cohort")
     eligible_records = list(records)
     expected_ids = [str(row["id"]) for row in eligible_records]
-    phase1_complete = validate_phase1_complete_receipt(
-        args.phase1_complete_receipt,
-        expected_ids=expected_ids,
-    )
-    if phase1_complete is None:
-        phase1_complete = find_phase1_complete_workflow_log(
-            PHASE1_WORKFLOW_DIR,
+    a2_parity_info = None
+    if args.a2_parity_receipt is not None:
+        a2_parity_info = validate_a2_parity_receipt(
+            args.a2_parity_receipt,
             expected_ids=expected_ids,
         )
-    if not is_valid_phase1_completion_proof(phase1_complete):
-        raise RuntimeError(
-            "S7-P2 encode is disabled until verified full-pool Phase-1 "
-            "completion is recorded"
+    args._a2_parity_receipt_sha256 = (
+        a2_parity_info["sha256"] if a2_parity_info else None
+    )
+    source_hashes = load_manifest_series_hashes(
+        args.manifest,
+        expected_ids=expected_ids,
+    )
+    for row in eligible_records:
+        source_hash = source_hashes[str(row["id"])]
+        row["_source_series_sha256"] = source_hash["sha256"]
+        row["_source_z_sha256"] = source_hash["z_sha256"]
+        row["_source_file"] = source_hash["source_file"]
+    if args.a2_lab2:
+        phase1_complete = None
+    else:
+        phase1_complete = validate_phase1_complete_receipt(
+            args.phase1_complete_receipt,
+            expected_ids=expected_ids,
         )
+        if phase1_complete is None:
+            phase1_complete = find_phase1_complete_workflow_log(
+                PHASE1_WORKFLOW_DIR,
+                expected_ids=expected_ids,
+            )
+        if not is_valid_phase1_completion_proof(phase1_complete):
+            raise RuntimeError(
+                "S7-P2 encode is disabled until verified full-pool Phase-1 "
+                "completion is recorded"
+            )
     if args.ids:
         requested = set(map(str, args.ids))
         record_ids = {str(row["id"]) for row in records}
@@ -1016,53 +1398,81 @@ def main(argv=None) -> int:
         expected_series_count=600,
     )
     rows_by_id = s4_manifest["rows_by_id"]
+    weight_sha256 = file_sha256(args.weights)
+    metadata_entries = None
+    metadata_receipt_info = None
+    if args.s4_metadata_receipt is not None:
+        metadata_entries, metadata_receipt_info = load_s4_metadata_receipt(
+            args.s4_metadata_receipt,
+            expected_ids=expected_ids,
+            artifact_rows_by_id=rows_by_id,
+            expected_commit=args.expected_commit,
+            expected_weight_sha256=weight_sha256,
+        )
+    if args.a2_lab2 and metadata_entries is None:
+        raise RuntimeError("S7-P2-A2 requires complete S4_BENCH metadata")
+    args._s4_metadata_receipt_sha256 = (
+        metadata_receipt_info["sha256"] if metadata_receipt_info else None
+    )
+    args._a2_lab2_authorized = bool(args.a2_lab2)
     for row in records:
         sid = str(row["id"])
         if sid not in rows_by_id:
             raise RuntimeError(f"{sid}: absent from frozen S4_BENCH artifact manifest")
         row["_s4_artifact_manifest_row"] = rows_by_id[sid]
-        actual_artifact_sha = file_sha256(
-            common.s4_artifact_path(
-                args.s4_vit_dir, row["_s4_artifact_manifest_row"]
+        if metadata_entries is not None:
+            row["_s4_metadata_entry"] = metadata_entries[sid]
+        else:
+            actual_artifact_sha = file_sha256(
+                common.s4_artifact_path(
+                    args.s4_vit_dir, row["_s4_artifact_manifest_row"]
+                )
             )
-        )
-        if actual_artifact_sha != str(
-            row["_s4_artifact_manifest_row"].get("output_sha256", "")
-        ).lower():
-            raise RuntimeError(f"{sid}: S4_BENCH artifact SHA differs from manifest")
+            if actual_artifact_sha != str(
+                row["_s4_artifact_manifest_row"].get("output_sha256", "")
+            ).lower():
+                raise RuntimeError(f"{sid}: S4_BENCH artifact SHA differs from manifest")
     pending = []
     for row in records:
         sid = str(row["id"])
-        image_sha, *_ = common.expected_image_sha256(
-            args.s4_vit_dir,
-            sid,
-            manifest_row=row["_s4_artifact_manifest_row"],
-        )
+        if metadata_entries is not None:
+            image_sha = metadata_entries[sid]["image_sha256"]
+        else:
+            image_sha, *_ = common.expected_image_sha256(
+                args.s4_vit_dir,
+                sid,
+                manifest_row=row["_s4_artifact_manifest_row"],
+            )
         if not validate_existing_token(
             args.output_dir,
             sid,
             image_sha256=image_sha,
             manifest_sha256=manifest_sha,
-            weight_sha256=common.file_sha256(args.weights),
+            weight_sha256=weight_sha256,
         ):
             pending.append(row)
     if not pending:
         print(json.dumps({
-            "status": "PASS_ALREADY_COMPLETE",
+        "status": "PASS_ALREADY_COMPLETE",
             "n_ids": len(records),
             "token_receipt_sha256": write_aggregate_receipt(
-                args.output_dir, records, manifest_sha
+                args.output_dir,
+                records,
+                manifest_sha,
+                a2_parity_receipt_sha256=args._a2_parity_receipt_sha256,
             ),
         }, sort_keys=True))
         return 0
 
     run_id = f"s7p2-token-{uuid.uuid4().hex}"
     args._phase1_completion_proof = phase1_complete
+    args._a2_lab2_authorized = bool(args.a2_lab2)
     check_runtime_resources(
         central_ledger=args.central_ledger,
         requested_fraction=args.memory_fraction,
         starting=True,
         phase1_completion_proof=phase1_complete,
+        a2_lab2_authorized=bool(args.a2_lab2),
     )
     lock_path = acquire_p2_slot(
         args.central_ledger,
@@ -1071,6 +1481,7 @@ def main(argv=None) -> int:
         memory_fraction=args.memory_fraction,
         max_runtime_seconds=args.max_runtime_seconds,
         phase1_completion_proof=phase1_complete,
+        a2_lab2_authorized=bool(args.a2_lab2),
     )
     started = time.monotonic()
     deadline = started + args.max_runtime_seconds
@@ -1086,6 +1497,13 @@ def main(argv=None) -> int:
             "memory_cap_fraction": float(args.memory_fraction),
             "memory_fraction_source": "startup_cap_pending_first_forward",
             "phase1_completion_proof": phase1_complete,
+            "encode_schedule_authorization": (
+                "S7-P2-A2 lab2 pre-Phase-1 token encoding"
+                if args.a2_lab2
+                else "verified full-pool Phase-1 completion"
+            ),
+            "s4_metadata_receipt_sha256": args._s4_metadata_receipt_sha256,
+            "a2_parity_receipt_sha256": args._a2_parity_receipt_sha256,
             "requested_ids_sha256": data_id_hash([row["id"] for row in records]),
             "encoder_program_sha256": file_sha256(Path(__file__)),
         })
@@ -1116,9 +1534,19 @@ def main(argv=None) -> int:
                 raise RuntimeError(
                     f"available RAM fell below {PAUSE_RAM_GIB} GiB; paused after {row['id']}"
                 )
-            write_aggregate_receipt(args.output_dir, records, manifest_sha)
+            write_aggregate_receipt(
+                args.output_dir,
+                records,
+                manifest_sha,
+                a2_parity_receipt_sha256=args._a2_parity_receipt_sha256,
+            )
             print(f"S7-P2 encode {index}/{len(pending)}: {row['id']}", flush=True)
-        receipt_sha = write_aggregate_receipt(args.output_dir, records, manifest_sha)
+        receipt_sha = write_aggregate_receipt(
+            args.output_dir,
+            records,
+            manifest_sha,
+            a2_parity_receipt_sha256=args._a2_parity_receipt_sha256,
+        )
         observed_fraction = max(
             (float(row.get("memory_fraction", 0.0)) for row in run_rows),
             default=0.0,
@@ -1160,6 +1588,8 @@ def write_aggregate_receipt(
     output_dir: Path,
     records: list[dict],
     manifest_sha256: str,
+    *,
+    a2_parity_receipt_sha256: str | None = None,
 ) -> str:
     entries = []
     complete = True
@@ -1171,19 +1601,41 @@ def write_aggregate_receipt(
         except (OSError, json.JSONDecodeError):
             complete = False
             continue
-        if not token_path.is_file():
+        if (
+            not token_path.is_file()
+            or metadata.get("id") != sid
+            or metadata.get("status") != "complete"
+            or not metadata.get("token_sha256")
+            or not metadata.get("token_file_sha256")
+        ):
             complete = False
             continue
         entries.append({
             "id": sid,
             "token_file": token_path.name,
-            "token_file_sha256": file_sha256(token_path),
+            "token_file_sha256": metadata["token_file_sha256"],
             "token_sha256": metadata["token_sha256"],
             "image_sha256": metadata["image_sha256"],
             "series_length": metadata["series_length"],
             "token_shape": metadata["token_shape"],
             "token_dtype": metadata["token_dtype"],
+            "host": metadata["host"],
+            "encoder_version": metadata["encoder_version"],
+            "upstream_commit": metadata["upstream_commit"],
+            "weights_sha256": metadata["weights_sha256"],
+            "renderer_sha256": metadata["renderer_sha256"],
+            "image_render_provenance": metadata.get(
+                "image_render_provenance", {}
+            ),
+            "encoder_program_sha256": metadata["encoder_program_sha256"],
+            "s4_artifact_file_sha256": metadata["s4_artifact_file_sha256"],
         })
+    hosts = sorted({str(entry["host"]) for entry in entries})
+    encoder_versions = sorted(
+        {str(entry["encoder_version"]) for entry in entries}
+    )
+    upstream_commits = sorted({str(entry["upstream_commit"]) for entry in entries})
+    weight_hashes = sorted({str(entry["weights_sha256"]) for entry in entries})
     result = {
         "schema": "s7-p2-column-token-aggregate-receipt-v1",
         "status": "complete" if complete and len(entries) == len(records) else "partial",
@@ -1192,6 +1644,23 @@ def write_aggregate_receipt(
         "ids_sha256": data_id_hash([str(row["id"]) for row in records]),
         "manifest_sha256": manifest_sha256,
         "token_source": "S4_BENCH.layer12.P.column_mean",
+        "encode_schedule_authorization": (
+            "S7-P2-A2 lab2 pre-Phase-1 token encoding"
+            if a2_parity_receipt_sha256
+            else "S7-P2-A2 three-ID parity bootstrap"
+        ),
+        "a2_parity_receipt_sha256": a2_parity_receipt_sha256,
+        "host": hosts[0] if len(hosts) == 1 else hosts,
+        "encoder_version": (
+            encoder_versions[0] if len(encoder_versions) == 1 else encoder_versions
+        ),
+        "upstream_commit": (
+            upstream_commits[0]
+            if len(upstream_commits) == 1 else upstream_commits
+        ),
+        "weights_sha256": (
+            weight_hashes[0] if len(weight_hashes) == 1 else weight_hashes
+        ),
         "entries": entries,
         "created_utc": utc_now(),
     }
