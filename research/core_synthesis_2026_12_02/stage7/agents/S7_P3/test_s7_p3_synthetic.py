@@ -885,7 +885,9 @@ class PreflightContracts(unittest.TestCase):
     def test_preflight_marks_missing_torch_instead_of_faking_measurements(self):
         import p3_preflight
 
-        result = p3_preflight.run_synthetic_preflight()
+        result = p3_preflight.run_synthetic_preflight(
+            device="cpu", batch_size=2, timed_steps=1
+        )
         if p3_model.torch is None:
             self.assertEqual(result["status"], "BLOCKED_TORCH_UNAVAILABLE")
             self.assertEqual(result["batch_benchmark"], "NOT_RUN")

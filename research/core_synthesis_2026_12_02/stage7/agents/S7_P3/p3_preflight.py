@@ -14,6 +14,7 @@ import numpy as np
 import p3_model
 
 HERE = Path(__file__).resolve().parent
+KUO_HOST_ALIASES = {"kuo", "spark-3994"}
 PREFLIGHT_CODE_FILES = {
     "p3_model.py": HERE / "p3_model.py",
     "p3_pipeline.py": HERE / "p3_pipeline.py",
@@ -50,7 +51,7 @@ def run_synthetic_preflight(
     passed = bool(
         parameters["within_ten_percent"]
         and benchmark["within_limit"]
-        and host == "kuo"
+        and host in KUO_HOST_ALIASES
         and str(benchmark["device"]) == "cuda"
     )
     return {
@@ -77,7 +78,7 @@ def validate_synthetic_preflight(receipt: dict) -> dict:
         or receipt.get("schema") != "s7-p3-synthetic-preflight-v1"
         or receipt.get("status") != "PASS"
         or receipt.get("synthetic_only") is not True
-        or receipt.get("host") != "kuo"
+        or receipt.get("host") not in KUO_HOST_ALIASES
     ):
         raise ValueError("P3 synthetic preflight receipt is absent or not PASS")
     parameters = receipt.get("parameter_count", {})

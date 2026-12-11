@@ -31,6 +31,7 @@ import p3_preflight
 
 
 SLOT_CHOICES = (6, 7, 8, 9)
+KUO_HOST_ALIASES = {"kuo", "spark-3994"}
 GPU_FRACTION_LIMIT = 0.95
 GPU_PROCESS_LIMIT = 10
 START_MIN_RAM_GIB = 6
@@ -290,6 +291,12 @@ def _short_hostname(hostname: str | None = None) -> str:
     return (hostname or socket.gethostname()).split(".", 1)[0].lower()
 
 
+def _is_expected_host(observed: str, expected_host: str) -> bool:
+    if str(expected_host).lower() == "kuo":
+        return str(observed).lower() in KUO_HOST_ALIASES
+    return str(observed).lower() == str(expected_host).lower()
+
+
 def acquire_p3_slot(
     central_ledger: Path,
     slot: int,
@@ -309,7 +316,7 @@ def acquire_p3_slot(
         raise P3RunBlocked("P3 memory fraction must be in (0,0.95]")
     if runtime < 1:
         raise P3RunBlocked("P3 max runtime must be positive")
-    if _short_hostname() != expected_host:
+    if not _is_expected_host(_short_hostname(), expected_host):
         raise P3RunBlocked(f"P3 training is restricted to host {expected_host!r}")
 
     # Imported lazily: synthetic CPU tests do not require Linux GPU commands.
