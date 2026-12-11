@@ -11,7 +11,7 @@
 | `run_s7_a4_eval.py` | CLI 入口（取代舊 `run_s7_phase1.py` 的評估路徑）：`--mode b0-only`（預設）、`--mode phase1`（需解鎖檔）、`--print-fingerprints` |
 | `check_s4_aliases.py` | **S7-A5 新增**：開跑前 S4 方法別名核對腳本（只讀 id／method 欄、`METHOD_KEYS` 字面量、報告文字；輸出綁 S4 表 SHA 的核對紀錄） |
 | `synth_store.py` | 合成 point-score store 建構器：用 `S7_P1` 真實寫入函式（`_write_point_score`、`append_expert_point_scores`），所以磁碟格式與真實 store 相同（48 個視覺臂＋H1/H2＋288 融合臂＝338；無 H2 時 193） |
-| `test_s7_a4_synthetic.py` | 118 個合成測試（CPU、全隨機資料；59→72→88→97→118） |
+| `test_s7_a4_synthetic.py` | 162 個合成測試（CPU、全隨機資料；59→72→88→97→118→162） |
 | `S7_A4_AMENDMENT_DRAFT.md` | 規格不清之處的修正案草稿（未改 `PREREG_S7.md`） |
 
 ## 2. 測試結果
@@ -172,3 +172,46 @@ Ran 97 tests in 132s — OK（第二輪修正後；第一輪後 88 個、S7-A5 �
 - 收據對 589＋Eva-350 的 NPZ 全部做兩次完整載入與雜湊（凍結一次、Phase 1 前驗證一次、之後每次讀取再比對一次），真實資料上的耗時未量測。
 - 5A 的 R2 只有區間；若需要 R2 的精確比例，要在 token 還在時另存參考清洗結果，不在本輪範圍。
 - 仍未在真實 589／343 資料上執行。
+
+## 11. 修正案 S7-A6（依 R12 §6.5–§6.6）的實作（2026-12-11）
+
+凍結樹 `S7_P1` 的樹 SHA 核對仍為 `08e35c1d6c1edc08a2e7b2e7e76ab1cf5b8834d9cea9da7bc0a07b703192592a`，**未動**；沒有執行解鎖、沒有計算任何候選指標、沒有執行遠端、沒有 commit／push。162 個合成測試全部通過（約 7 分鐘；上一版 118 個）。
+
+### 11.1 第 10 個綁定：依賴與環境收據（S7-A6 第 1 點）
+- 新檔：`s7_a4_env.py`（收據建立／驗證）、`s7_a4_env_probe.py`（子程序探針）、`s7_a4_fixture.py`（封閉形式的合成序列）、`freeze_s7_env_receipt.py`（產生收據的工具，要在 kuo 上以正式直譯器執行）。
+- 收據內容：Python（版本、實作、machine、system）；NumPy／SciPy／scikit-learn／Torch／pandas／TSB-AD 版本（以 `importlib.metadata` 查，不 import torch）；官方符號 `TSB_AD.evaluation.metrics:get_metrics`、`basic_metrics:basic_metricor`、`basic_metrics:generate_curve`、`TSB_AD.utils.slidingWindows:find_length_rank` **實際定義它們的原始檔** SHA（`inspect.getsourcefile`）；`s4_metrics` 的**遞移 import 清單**——在乾淨子程序（`python -E -P`，不吃 `PYTHON*` 環境變數、不把腳本目錄放進 `sys.path`）中以「被雜湊的那份位元組」執行 `s4_metrics`，再對 3 條合成序列呼叫真的 `evaluate_one`（讓它的惰性 import 發生），之後列出所有非標準庫模組與其 `__file__` SHA（標準庫與 S7_A4 自己的檔案除外，後者由 S7_A4 樹 SHA 綁定）。
+- 合成 fixture：3 條封閉形式序列（good／inverted／zero-event），經**實際的評估入口**（`make_gated_official_metric`，B0 parity scope）評估，凍結期望值（狀態、VUS-PR、AUC-PR；容差 1e-12）。zero-event 列期望為 `undefined_no_positive_events`。
+- 正式入口在解鎖前 `verify_env_receipt`：版本、官方檔、遞移模組（缺一個、多一個、檔案變）、fixture 結果任一不符即拒絕（`EnvReceiptError`，在解鎖與任何指標之前）。收據 SHA 是 `REQUIRED_BINDINGS` 的第 10 個：`env_receipt_sha256`；`--print-fingerprints` 缺收據時列在 `missing_bindings`。Phase 1 沒有 `--env-receipt` 一律拒絕。
+- 測試（`EnvReceiptTests`，16 個）：改套件版本（numpy、scipy、Python）、改官方 VUS 檔、改 window finder、收據多一個已不存在的模組（「少一個」）、收據少一個模組（等同新增 import）、探針回報額外 import、fixture 值或狀態不同、換了 `s4_metrics`、缺必要套件時拒絕凍結、fixture 走的是 gated 入口（候選臂仍被拒）、CLI 缺收據、依賴被改動時在任何指標與解鎖之前被拒、凍結腳本產出可驗證的收據。另外既有的 `test_changing_the_executed_evaluator…` 現在要求收據也同步重建。
+- 剩餘限制：探針與正式入口是同一個直譯器與同一個 site-packages，但不鎖 `PATH`／環境變數；共享函式庫（`.so`）以 `__file__` 雜湊，不含 BLAS 執行緒數或 CPU 型號；fixture 容差 1e-12，跨機器不保證（收據應在 kuo 上產生並只在 kuo 驗證）。
+
+### 11.2 執行紀錄與單次正式執行（第 4 點）
+- 新檔：`s7_a4_run.py`、`build_s7_run_record.py`。
+- **執行紀錄**（`build_run_record`，CLI 為 `build_s7_run_record.py`）：每個排程器／supervisor／wrapper／watcher（必須在 `S7_P1/` 之外，否則拒絕）列出 SHA-256、大小、mtime，以及主模型或操作者宣告的**實際執行窗口**（kind、起訖、exit status、暫停原因、`resumes_run_ids`）。從 encode／H／parity 帳本的 `slot_summary` 導出**資源暫停與續跑**：每個暫停必須有後續宣告的續跑執行；每個 slot／shard 最後狀態必須是 complete，否則報「未解決的暫停」；**帳本任何一列的時間若不在任何宣告的執行窗口內（±120 s）即拒絕**（表示有未登記的控制程式在跑）；每個 cohort ID 在 encode／parity 階段的最後狀態必須是 `ok`（CLI 強制要求 `--require-ids-stage`）。
+- 正式入口 `verify_run_record`：舊樹 SHA、控制程式檔案目前的 SHA 與紀錄不符（「樹 SHA 不變不代表外部續跑邏輯沒變」）、自身檢查未全過都拒絕；紀錄 SHA 寫入正式執行指紋。
+- **單次正式執行**：`--formal-run-dir`（必須在 `S7_P1`／`S7_A4` 之外）。解鎖驗證通過後、第一個候選指標之前，以 `O_EXCL` 建立 `formal_run_fingerprint.json`（run id、10 個 bindings、各收據 SHA（parity、alias、data、env、run record）、解鎖檔 SHA 與授權者、Python 版本），內含自身的規範化 SHA-256，檔案模式 0444。完成後以 `O_EXCL` 寫 `formal_run_completion.json`（結果 JSON SHA、指標呼叫數）；中途失敗寫 `formal_run_aborted.json`。**只要目錄內已有任何一個，之後任何正式執行都拒絕**——中止的執行也算用掉那一次，重跑需主模型的新修正案與新目錄。驗證失敗（發生在 `begin_formal_run` 之前）不消耗那一次。
+- 測試（`RunRecordTests` 5、`FormalRunTests` 7）：紀錄內容；11 種負例（缺執行窗口、未列出的控制程式、帳本時間不在窗口內、暫停無續跑、時間倒置、無時區、缺 exit status、找不到檔、S7_P1 內的檔、缺 ID 帳本、未知 kind）；未解決暫停與失敗 ID；樹 SHA／控制程式被改／自身檢查未過；CLI 在控制程式被改時拒絕且不建立 registry；建構 CLI；正式執行完整流程（指紋含 10 個 bindings、檔案 0444 且不可寫、順序：env／run record 驗證 → 解鎖 → `formal_run_started` → 第一個候選指標）；第二次正式執行被拒（即使換新輸出目錄）且原指紋位元組不變；中止的執行消耗唯一一次；解鎖前的驗證失敗不消耗；registry 不得在程式樹內；b0-only 不需要 registry。
+- 剩餘限制：實際執行窗口由操作者宣告（`executions.json`），工具能做的是和帳本時間交叉核對並拒絕任何不一致，無法獨立證明某個宣告窗口真的對應某個 PID；指紋「不可變」是 0444＋`O_EXCL`＋審查，不是檔案系統層的 immutable flag。
+
+### 11.3 S7-A6 第 2、3、5 點在程式中的對應檢查
+| S7-A6 | 檢查 | 位置 | 測試 |
+|---|---|---|---|
+| 2 parity 589/589，最新凍結樹，無 2% 豁免，兩邊皆未定義合法，pending／超容差阻擋，pilot 不能代替 | `check_parity_against_store(..., expected_n=589)`（正式入口帶入）：status 必須 `passed`、不得 `pilot_only`、`n_compared_ids==589`、無 `n_metric_errors`／`failed_ids`、`n_defined+n_undefined_both==589`、逐列 ok／三值一致／B0 SHA／輸入指紋對現在重算；樹 SHA 經 store 的 program SHA 與 parity 指紋把關 | `s7_a4_eval.py`、`run_s7_a4_eval.py` | `SingleFormalParityAndPopulationTests`（單一失敗列在 60 條中也停止、無 2% 容許、pilot 被拒）、R11-5E 測試、`S7P1TreeChangeTests` |
+| 3 Eva 343 共同有效集合；Eva 350 僅歷史 | **新增**：在任何指標之前檢查母體恰有 343 個 Eva ID（`run_phase1`）；表的共同有效集合與歷史表標示不變 | `run_phase1` | `test_eva_population_is_fixed_to_343_before_any_metric`（呼叫次數 0）、既有 Eva 表測試 |
+| 3 候選 2% mask、零事件、H1 資格分別檢查且不因結果而變 | **新增**結果欄位 `validity_audit`（pool、零事件、store 失敗、被 mask 的指標失敗、保留集合 SHA、保留序列中 H1 閘門開啟數；說明由標籤／store／狀態決定而非指標值），以及**不變量檢查**：外折 OOF、單一元件表、最終選擇的訓練集、R×T7 範圍的 ID 集合都必須等於選擇前固定的保留集合，保留集合指紋在選擇後不得改變，否則 `FailClosedError` | `run_phase1` | `test_validity_set_does_not_depend_on…`、`test_changed_metric_values_with_unchanged_statuses_keep_the_same_retained_set`、`test_validity_invariant_is_enforced`（丟掉一列 OOF 即停止） |
+| 3 tie-break、內外折輸入、全池最終組合規則已凍結 | **新增** `selection_rules()`（槽順序、候選順序、平手＝預登記順序中第一個、接受門檻 .01／CI>0／各層 ≥−.02、每折最多 3 元件、內外 bootstrap 次數與 seed、折鹽、內層只用外折訓練集、最終用全部保留序列且折號 0、H 准入常數）；其 SHA 寫入每個結果（`selection_rules_sha256`） | `s7_a4_run.py` | `test_frozen_selection_contract`（逐字比對期望字典，任何常數改動即失敗）、門檻邊界行為（.0099／.0101、−.0199／−.0201、CI 下界 0）、端到端平手取第一個 |
+| 5 不得混用不同 retry 的 partial 與 final | `verify_store_single_retry`（非 b0-only 時執行）：所有 store 的共享 provenance 欄位（編碼器、S7_P1 模組、lab、HYDRA、manifest、S4 manifest、upstream commit、weights、套件版本、memory fraction…）在全池只能有一個值；專家 provenance 的 `*_sha256` 欄位同樣；每個 store 目錄不得有 `visual_checkpoints/`、`*.tmp*` 等殘留；`visual_checkpoint_manifest.json` 的 SHA 必須等於 meta 記錄並與 meta 的程式樹 SHA 一致；程式樹 SHA 等於現在的凍結樹。另外 parity 帳本的最後狀態（見 11.2）要求每個 ID 以 ok 結束 | `s7_a4_run.py` | `SingleRetryStoreTests`（殘留、另一個 retry 的編碼器 SHA、另一棵樹、manifest 被改／缺／無參照） |
+
+### 11.4 EDB 收據是否綁定 S7_A4 檔案 SHA（只檢查，未修改 `S7_EDB/`）
+結論：**目前沒有任何 EDB 收據綁定 S7_A4 檔案的 SHA**。`s7_edb_*_receipt_v1.json`、`s7_edb_sanitized_receipt_chain_v1.json`、`s7_edb_model_metadata_roster_receipt_v1.json`、`s7_edb_signal_exporter_freeze_receipt_v1.json`、`s7_edb_custody_evaluator_freeze_receipt_v1.json` 全文都不含 `S7_A4`／`s7_a4`。EDB 與 S7_A4 的耦合點如下，主模型請轉知保管人（這些都是**尚未產生**的未來收據或程式引用，現在不需更新，但 S7_A4 一旦再改就會影響它們）：
+1. **程式引用的結果格式**（不含 SHA）：`s7_edb_unseal_orchestrator.py:~787`、`derive_s7_edb_dev_group_differences.py:16`、`test_s7_edb_preparation.py:148,723` 讀取 `schema == "s7-a4-phase1-result-v1"`、`outer.summary.decision`、`outer.oof[*]`（`id`、`group_id`、`B0_VUS-PR`、`combo_VUS-PR`、`delta_VUS-PR`）與 `final.combination`。本輪**保留 schema 字串與這些欄位不變**，只新增 `selection_rules`、`selection_rules_sha256`、`validity_audit`（`EdbCompatibilityTests` 驗證）。
+2. **未來的 DEV 資格收據** `first_complete_dev_run.runner_sha256`（orchestrator `:~852`）：應填 `run_s7_a4_eval.py` 的 SHA（或 S7_A4 樹 SHA）——本輪修改了 `run_s7_a4_eval.py`，因此**必須在正式執行後才填，且填入正式執行當下的值**。建議同時帶入本輪新增的 `formal_run_fingerprint.json` SHA 與 `formal_run_completion.json` SHA。
+3. **未來的最終組合凍結 `dependencies` 清單**（orchestrator `required_roles` 含 `s4_metrics`、`b0_reference`、`streaming_scorer`、`renderer` 等）：若保管人把 S7_A4 檔案列入該清單，須使用最終版本。本輪新增／修改的 S7_A4 檔案：`s7_a4_env.py`、`s7_a4_env_probe.py`、`s7_a4_fixture.py`、`s7_a4_run.py`、`freeze_s7_env_receipt.py`、`build_s7_run_record.py`、`s7_a4_lock.py`、`s7_a4_eval.py`、`run_s7_a4_eval.py`、`s7_a4_data.py`、`synth_store.py`、`test_s7_a4_synthetic.py`。
+4. `S7_P2/p2_data.py` 在匯入時把 `S7_A4/` 加進 `sys.path` 並 `import s7_a4_eval as a4`（不綁 SHA）；`s7_a4_eval` 新增了對 `s7_a4_run` 的延遲匯入，位置相同故不需調整。
+5. 凍結清單中 `s4_metrics` 角色的雜湊是單一檔案；本輪新增的**環境收據**另外綁定其遞移依賴，EDB 轉移評分若要沿用同一個 `s4_metrics`，建議在 EDB 凍結收據中引用 `env_receipt_sha256`（同一環境）。
+
+### 11.5 解鎖前待辦（主模型）
+1. 在 kuo 上：`freeze_s7_env_receipt.py --metrics-dir <同 --metrics-dir>`（使用正式直譯器）→ 收據 SHA。
+2. 以 `build_s7_run_record.py` 產生執行紀錄（需準備 `executions.json`：retry10 系列與 supervisor／watcher 的實際起訖、暫停原因與 `resumes_run_ids`；帳本含 encode、H CPU、parity）。
+3. `run_s7_a4_eval.py --print-fingerprints`（帶 `--data-receipt --env-receipt --run-record`）取得 10 個綁定，簽發解鎖檔；準備空的 `--formal-run-dir`。
+4. 單次執行；任何中止都需新修正案。

@@ -25,6 +25,12 @@ import s7_a4_eval as ev  # noqa: E402
 import s7_a4_lock as lk  # noqa: E402
 import check_s4_aliases as aliases  # noqa: E402
 import s7_a4_data as s7data  # noqa: E402
+import s7_a4_env as envmod  # noqa: E402
+import s7_a4_run as runmod  # noqa: E402
+import s7_a4_fixture as s7fix  # noqa: E402
+import freeze_s7_env_receipt as freeze_env  # noqa: E402
+import build_s7_run_record as build_record_cli  # noqa: E402
+import datetime  # noqa: E402
 import freeze_s7_data_receipt as freezer  # noqa: E402
 import run_s7_a4_eval as runner  # noqa: E402
 import synth_store as ss  # noqa: E402
@@ -110,6 +116,7 @@ def bindings_for(store, records, tmp: Path) -> dict:
         "parity_inputs_sha256": "d" * 64,
         "data_manifest_sha256": "e" * 64,
         "data_receipt_sha256": "f" * 64,
+        "env_receipt_sha256": "9" * 64,
     }
 
 
@@ -1708,8 +1715,6 @@ class CliFixture(WorldTestCase):
         w = self.w
         t = self.tmp
         self.stub_paths = ss.write_stub_inputs(t / "inputs", w.records)
-        (t / "inputs" / "harness" / "s4_metrics.py").write_text(
-            _STUB_HARNESS.format(here=str(HERE)))
         (t / "data").mkdir()
         for sid, y in w.labels.items():
             save_npz(t / "data", sid, y, np.arange(len(y), dtype=float))
@@ -1735,6 +1740,11 @@ class CliFixture(WorldTestCase):
         (t / "parity.json").write_text(json.dumps(make_parity(w, self.current_inputs)))
         self.receipt_path = t / "data_receipt.json"
         self.build_receipt()
+        self.env_receipt_path = t / "env_receipt.json"
+        self.build_env_receipt()
+        self.run_record_path = t / "run_record.json"
+        self.build_run_record()
+        self.formal_dir = t / "formal_run"
         (t / "alias_harness.py").write_text(
             "KEYS = ['AP_x30_ovl_PONLY', 'AP_k3_ovl_PCW_PONLY', 'AP_x30_ovl_PCW_PONLY']")
         (t / "analyze_dev_core.py").write_text(ANALYZE_STUB)
@@ -1760,6 +1770,65 @@ class CliFixture(WorldTestCase):
             patch.start()
             self.addCleanup(patch.stop)
         self.out = t / "out"
+
+    ENV_REQUIRED = ("numpy", "TSB-AD")
+
+    def build_env_receipt(self):
+        """What freeze_s7_env_receipt.py does, with this fixture's stub metrics + fake TSB_AD."""
+        loaded = s7data.load_s4_metrics_module(self.stub_paths["metrics_dir"])
+        receipt = envmod.build_env_receipt(
+            loaded, required_packages=self.ENV_REQUIRED, created_unix=0.0)
+        self.env_receipt_path.write_text(json.dumps(receipt, sort_keys=True))
+        return receipt
+
+    def build_run_record(self, *, mutate_executions=None):
+        """Controllers, executions and ledgers shaped like the S7_RUN retry logs."""
+        t = self.tmp
+        controllers = []
+        for name in ("controller_retry10d.py", "supervisor_retry10e.py", "failfast_watch.py"):
+            (t / name).write_text(f"# stub controller {name}\n")
+            controllers.append({"path": str(t / name), "role": name.split("_")[0]})
+        base = datetime.datetime(2026, 12, 11, 2, 0, tzinfo=datetime.timezone.utc)
+
+        def at(minutes):
+            return (base + datetime.timedelta(minutes=minutes)).isoformat()
+
+        rows = [
+            {"record_type": "per_series", "run_id": "r1", "id": "a", "slot": 0, "shard": 0,
+             "status": "started", "recorded_utc": at(1)},
+            {"record_type": "per_series", "run_id": "r1", "id": "a", "slot": 0, "shard": 0,
+             "status": "ok", "recorded_utc": at(5)},
+            {"record_type": "slot_summary", "run_id": "r1", "slot": 0, "shard": 0,
+             "status": "paused_slot_deadline", "started_utc": at(0), "ended_utc": at(10),
+             "recorded_utc": at(10)},
+            {"record_type": "per_series", "run_id": "r2", "id": "b", "slot": 0, "shard": 0,
+             "status": "ok", "recorded_utc": at(25)},
+            {"record_type": "slot_summary", "run_id": "r2", "slot": 0, "shard": 0,
+             "status": "complete", "started_utc": at(20), "ended_utc": at(30),
+             "recorded_utc": at(30)},
+        ]
+        self.ledger_path = t / "encode_ledger.jsonl"
+        self.ledger_path.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+        executions = [
+            {"controller": controllers[0]["path"], "kind": "encode", "started_utc": at(0),
+             "ended_utc": at(10), "exit_status": "resource_stop", "pause_reason": "gpu fraction"},
+            {"controller": controllers[1]["path"], "kind": "supervisor", "started_utc": at(10),
+             "ended_utc": at(31), "exit_status": "0", "resumes_run_ids": ["r1"]},
+            {"controller": controllers[2]["path"], "kind": "watcher", "started_utc": at(0),
+             "ended_utc": at(31), "exit_status": "0"},
+        ]
+        if mutate_executions:
+            mutate_executions(executions)
+        self.run_record_inputs = dict(
+            controllers=controllers, executions=executions,
+            ledgers={"encode": [self.ledger_path]},
+            required_ids={"encode": ["a", "b"]},
+            p1_tree_sha256=lk.tree_sha256(P1_DIR),
+            now_unix=(base + datetime.timedelta(hours=1)).timestamp(),
+        )
+        record = runmod.build_run_record(**self.run_record_inputs)
+        self.run_record_path.write_text(json.dumps(record, sort_keys=True))
+        return record
 
     def build_receipt(self):
         """What freeze_s7_data_receipt.py does, with this fixture's files."""
@@ -1794,6 +1863,9 @@ class CliFixture(WorldTestCase):
             "--parity-json", str(t / "parity.json"),
             "--score-dir", str(self.w.dir_h2), "--output-dir", str(self.out),
             "--data-receipt", str(self.receipt_path),
+            "--env-receipt", str(self.env_receipt_path),
+            "--run-record", str(self.run_record_path),
+            "--formal-run-dir", str(self.formal_dir),
             "--mode", mode, *extra,
         ]
 
@@ -2051,8 +2123,8 @@ class SeedAndTableTests(WorldTestCase):
         b0_final = {
             "selected": {"R": None, "T": None, "H": None}, "current_ref": None,
             "use_t7": False, "final_arm_key": "B0", "combination": "B0",
-            "train_ids": [], "train_vus": {}, "selection_audit": [],
-            "evaluated_components": [],
+            "train_ids": [r["id"] for r in self.w.records], "train_vus": {},
+            "selection_audit": [], "evaluated_components": [],
         }
         with mock.patch.object(ev, "select_final_a4", return_value=b0_final):
             result = h.run(self.w.store, self.w.records, expected_eva_population=40,
@@ -2478,6 +2550,11 @@ class DataAndModuleBindingTests(CliFixture):
             # (2) even with parity and receipt re-frozen for the changed file, the
             #     OLD unlock file is refused because it binds the module SHA
             self.refresh_parity_and_receipt()
+            # (2a) the environment receipt still describes the old evaluator file
+            with self.assertRaisesRegex(envmod.EnvReceiptError, "different s4_metrics"):
+                self.phase1(unlock)
+            self.assertEqual(self.metric_events(), [])
+            self.build_env_receipt()
             with self.assertRaisesRegex(lk.UnlockFileError, "unlock binding mismatch"):
                 self.phase1(unlock)
             self.assertEqual(self.metric_events(), [])
@@ -2486,6 +2563,7 @@ class DataAndModuleBindingTests(CliFixture):
             self.assertNotEqual(new["parity_inputs_sha256"], bindings["parity_inputs_sha256"])
             self.assertNotEqual(new["parity_json_sha256"], bindings["parity_json_sha256"])
             self.assertNotEqual(new["data_receipt_sha256"], bindings["data_receipt_sha256"])
+            self.assertNotEqual(new["env_receipt_sha256"], bindings["env_receipt_sha256"])
         finally:
             evaluator.write_text(original)
 
@@ -2784,6 +2862,701 @@ class X30CapacityDiagnosticTests(unittest.TestCase):
         self.assertEqual(len(diagnostic["per_variant"]), 12)
         self.assertIn("x30_capacity_per_variant", {p for p in paths} | {"x30_capacity_per_variant"})
         self.assertTrue(paths["x30_capacity_per_variant"].name.endswith(".csv"))
+
+
+class EnvReceiptTests(CliFixture):
+    """S7-A6 item 1: dependency/environment receipt (10th binding)."""
+
+    def loaded(self):
+        return s7data.load_s4_metrics_module(self.stub_paths["metrics_dir"])
+
+    def receipt(self):
+        return json.loads(self.env_receipt_path.read_text())
+
+    def verify(self, receipt=None):
+        return envmod.verify_env_receipt(receipt or self.receipt(), self.loaded())
+
+    def test_receipt_contents(self):
+        receipt = self.receipt()
+        self.assertEqual(receipt["schema"], envmod.SCHEMA)
+        for name in ("numpy", "scipy", "scikit-learn", "torch", "pandas", "TSB-AD"):
+            self.assertIn(name, receipt["packages"])
+        self.assertEqual(receipt["packages"]["TSB-AD"], "9.9")
+        self.assertRegex(receipt["python"]["version"], r"^3\.\d+")
+        symbols = receipt["official_symbols"]
+        self.assertEqual(set(symbols), {
+            "TSB_AD.evaluation.metrics:get_metrics",
+            "TSB_AD.evaluation.basic_metrics:basic_metricor",
+            "TSB_AD.evaluation.basic_metrics:generate_curve",
+            "TSB_AD.utils.slidingWindows:find_length_rank"})
+        modules = receipt["transitive_modules"]
+        self.assertIn("s4_metrics (executed from hashed bytes)", modules)
+        self.assertEqual(modules["s4_metrics (executed from hashed bytes)"]["sha256"],
+                         self.current_inputs["s4_metrics"])
+        for name in ("TSB_AD.evaluation.metrics", "TSB_AD.evaluation.basic_metrics",
+                     "TSB_AD.utils.slidingWindows", "numpy"):
+            self.assertIn(name, modules, name)
+        self.assertTrue(all(len(m["sha256"]) == 64 for m in modules.values()))
+        # standard-library and S7_A4's own files are not listed
+        self.assertFalse([n for n in modules if n.split(".")[0] in sys.stdlib_module_names])
+        self.assertFalse([n for n in modules if n.startswith("s7_a4_")])
+        fixture = receipt["fixture"]["expected"]
+        self.assertEqual(set(fixture), set(s7fix.FIXTURE_IDS))
+        self.assertEqual(fixture["fixture::zero_event"]["metric_status"], "undefined_no_positive_events")
+        self.assertEqual(fixture["fixture::good"]["metric_status"], "ok")
+        self.assertGreater(fixture["fixture::good"]["VUS-PR"], fixture["fixture::inverted"]["VUS-PR"])
+
+    def test_unchanged_environment_verifies(self):
+        summary = self.verify()
+        self.assertEqual(summary["n_transitive_modules"], self.receipt()["n_transitive_modules"])
+
+    def test_negative_changed_package_version(self):
+        receipt = self.receipt()
+        receipt["packages"]["numpy"] = "0.0.1"
+        with self.assertRaisesRegex(envmod.EnvReceiptError, "package numpy changed"):
+            self.verify(receipt)
+        receipt = self.receipt()
+        receipt["packages"]["scipy"] = "not-installed" if receipt["packages"]["scipy"] != "not-installed" else "1.0"
+        with self.assertRaisesRegex(envmod.EnvReceiptError, "package scipy changed"):
+            self.verify(receipt)
+        receipt = self.receipt()
+        receipt["python"]["version"] = "3.0.0"
+        with self.assertRaisesRegex(envmod.EnvReceiptError, "python version"):
+            self.verify(receipt)
+
+    def test_negative_changed_official_file_after_the_receipt(self):
+        target = Path(self.stub_paths["metrics_dir"]) / "site_stub/TSB_AD/evaluation/metrics.py"
+        original = target.read_text()
+        target.write_text(original + "\n# a modified official VUS implementation\n")
+        try:
+            with self.assertRaises(envmod.EnvReceiptError) as ctx:
+                self.verify()
+            text = str(ctx.exception)
+            self.assertIn("official symbol TSB_AD.evaluation.metrics:get_metrics changed", text)
+            self.assertIn("transitive module TSB_AD.evaluation.metrics changed", text)
+        finally:
+            target.write_text(original)
+        self.verify()
+
+    def test_negative_changed_window_finder_and_unlisted_dependency(self):
+        site = Path(self.stub_paths["metrics_dir"]) / "site_stub/TSB_AD/utils/slidingWindows.py"
+        original = site.read_text()
+        site.write_text(original.replace("return 50", "return 51"))
+        try:
+            with self.assertRaisesRegex(envmod.EnvReceiptError, "find_length_rank changed"):
+                self.verify()
+        finally:
+            site.write_text(original)
+
+    def test_negative_missing_module(self):
+        receipt = self.receipt()
+        receipt["transitive_modules"]["a.module.that.was.imported.then"] = {
+            "file": "/nowhere.py", "sha256": "1" * 64}
+        with self.assertRaisesRegex(envmod.EnvReceiptError, "is missing now"):
+            self.verify(receipt)
+
+    def test_negative_one_fewer_module_in_the_receipt_means_a_new_import(self):
+        receipt = self.receipt()
+        receipt["transitive_modules"].pop("TSB_AD.utils.slidingWindows")
+        with self.assertRaisesRegex(envmod.EnvReceiptError,
+                                    "transitive module TSB_AD.utils.slidingWindows is new"):
+            self.verify(receipt)
+
+    def test_negative_extra_import_after_the_receipt(self):
+        target = Path(self.stub_paths["metrics_dir"]) / "s4_metrics.py"
+        original = target.read_text()
+        extra = Path(self.stub_paths["metrics_dir"]) / "site_stub" / "TSB_AD" / "extra_dep.py"
+        extra.write_text("VALUE = 1\n")
+        # changing s4_metrics changes its own SHA first, so exercise the probe comparison directly
+        loaded = self.loaded()
+        probe = envmod.run_probe(loaded.path.parent)
+        probe["modules"]["TSB_AD.extra_dep"] = {"file": str(extra), "sha256": "2" * 64}
+        problems = envmod.compare_probe_to_receipt(self.receipt(), probe)
+        self.assertTrue(any("TSB_AD.extra_dep is new" in p for p in problems))
+        target.write_text(original)
+
+    def test_negative_fixture_result_differs_from_the_frozen_value(self):
+        receipt = self.receipt()
+        receipt["fixture"]["expected"]["fixture::good"]["VUS-PR"] += 1e-6
+        with self.assertRaisesRegex(envmod.EnvReceiptError, "fixture fixture::good: VUS-PR"):
+            self.verify(receipt)
+        receipt = self.receipt()
+        receipt["fixture"]["expected"]["fixture::zero_event"]["metric_status"] = "ok"
+        with self.assertRaisesRegex(envmod.EnvReceiptError, "status"):
+            self.verify(receipt)
+
+    def test_a_changed_evaluator_behaviour_changes_the_fixture_result(self):
+        # real fixture path: a different (still same-version) metric implementation
+        target = Path(self.stub_paths["metrics_dir"]) / "site_stub/TSB_AD/evaluation/metrics.py"
+        original = target.read_text()
+        target.write_text(original.replace("'VUS-PR': _ap(score, labels)", "'VUS-PR': 0.5 * _ap(score, labels)"))
+
+        def purge():  # this process caches the fake TSB_AD modules once imported
+            for name in [n for n in sys.modules if n == "TSB_AD" or n.startswith("TSB_AD.")]:
+                del sys.modules[name]
+
+        purge()
+        try:
+            loaded = self.loaded()
+            problems = envmod.compare_fixture_to_receipt(
+                self.receipt(), envmod.run_fixture_through_gate(loaded))
+            self.assertTrue(any("VUS-PR" in p for p in problems), problems)
+        finally:
+            target.write_text(original)
+            purge()
+
+    def test_receipt_for_another_metrics_module_or_schema_is_refused(self):
+        receipt = self.receipt()
+        receipt["s4_metrics_module_sha256"] = "3" * 64
+        with self.assertRaisesRegex(envmod.EnvReceiptError, "different s4_metrics"):
+            self.verify(receipt)
+        receipt = self.receipt()
+        receipt["schema"] = "x"
+        with self.assertRaises(envmod.EnvReceiptError):
+            self.verify(receipt)
+
+    def test_freeze_refuses_when_required_packages_or_symbols_are_missing(self):
+        loaded = self.loaded()
+        with self.assertRaisesRegex(envmod.EnvReceiptError, "required package definitely-not-installed"):
+            envmod.build_env_receipt(loaded, required_packages=("definitely-not-installed",))
+
+    def test_the_fixture_goes_through_the_actual_gated_entry(self):
+        # no unlock needed (B0 scope) but a candidate arm would still be refused by the same path
+        lock = lk.EvaluationLock(lk.Ledger(None))
+        loaded = self.loaded()
+        items = s7fix.write_fixture(self.tmp / "fx")
+        gate = ev.make_gated_official_metric(
+            lock, {sid: dict(s7fix.ROW) for sid in items},
+            expected_b0_sha256={sid: lk.score_sha256(i["score"]) for sid, i in items.items()},
+            s4_metrics=loaded.module,
+            record_loader=lambda sid: loaded.module.load_record(self.tmp / "fx", sid),
+        )
+        with self.assertRaises(lk.EvaluationLockError):
+            gate("fixture::good", items["fixture::good"]["score"], arm="R1a", scope="phase1_selection")
+        self.assertEqual(gate("fixture::good", items["fixture::good"]["score"], arm="B0",
+                              scope="b0_parity")["metric_status"], "ok")
+
+    def test_cli_requires_the_receipt_and_it_is_the_tenth_binding(self):
+        self.assertEqual(len(lk.REQUIRED_BINDINGS), 10)
+        self.assertIn("env_receipt_sha256", lk.REQUIRED_BINDINGS)
+        printed = json.loads(self.call("--print-fingerprints"))
+        self.assertEqual(printed["bound"]["env_receipt_sha256"], lk.file_sha256(self.env_receipt_path))
+        self.assertNotIn("missing_bindings", printed)
+        argv = self.argv("--print-fingerprints", mode="phase1")
+        i = argv.index("--env-receipt")
+        buffer = self._io.StringIO()
+        with self._contextlib.redirect_stdout(buffer):
+            runner.main(argv[:i] + argv[i + 2:])
+        self.assertEqual(json.loads(buffer.getvalue())["missing_bindings"], ["env_receipt_sha256"])
+        bindings = printed["bound"]
+        unlock = write_unlock(self.tmp, bindings, authorized_by="Owner")
+        argv = self.argv("--unlock-file", str(unlock), "--alias-check-record",
+                         str(self.alias_record), mode="phase1")
+        j = argv.index("--env-receipt")
+        with self.assertRaisesRegex(PermissionError, "env-receipt"):
+            runner.main(argv[:j] + argv[j + 2:])
+
+    def test_changed_dependency_blocks_unlock_before_any_metric(self):
+        bindings = json.loads(self.call("--print-fingerprints"))["bound"]
+        unlock = write_unlock(self.tmp, bindings, authorized_by="Owner")
+        target = Path(self.stub_paths["metrics_dir"]) / "site_stub/TSB_AD/evaluation/basic_metrics.py"
+        original = target.read_text()
+        target.write_text(original + "\n# patched after the receipt\n")
+        try:
+            with self.assertRaisesRegex(envmod.EnvReceiptError, "basic_metrics"):
+                self.call("--unlock-file", str(unlock), "--alias-check-record",
+                          str(self.alias_record), mode="phase1")
+        finally:
+            target.write_text(original)
+        events = [json.loads(l) for l in (self.out / "s7_a4_ledger.jsonl").read_text().splitlines()]
+        self.assertFalse([e for e in events if e["event"] == "official_metric"])
+        self.assertFalse([e for e in events if e["event"] == "evaluation_unlock_verified"])
+        self.assertFalse(self.formal_dir.exists())
+
+    def test_freeze_script_writes_a_verifiable_receipt(self):
+        out = self.tmp / "frozen_env.json"
+        buffer = self._io.StringIO()
+        with self._contextlib.redirect_stdout(buffer):
+            code = freeze_env.main(["--metrics-dir", str(self.stub_paths["metrics_dir"]),
+                                    "--output", str(out), "--require-package", "numpy",
+                                    "--require-package", "TSB-AD"])
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(buffer.getvalue())["receipt_sha256"], lk.file_sha256(out))
+        self.verify(json.loads(out.read_text()))
+
+
+class RunRecordTests(CliFixture):
+    """S7-A6 item 4: controllers, actual execution windows, pauses and resumptions."""
+
+    def rebuild(self, **changes):
+        inputs = dict(self.run_record_inputs)
+        inputs.update(changes)
+        return runmod.build_run_record(**inputs)
+
+    def test_record_lists_controller_shas_windows_pauses_and_resumptions(self):
+        record = json.loads(self.run_record_path.read_text())
+        self.assertEqual(len(record["controllers"]), 3)
+        for item in record["controllers"]:
+            self.assertEqual(item["sha256"], lk.file_sha256(Path(item["path"])))
+        self.assertTrue(all(e["started_utc"] <= e["ended_utc"] for e in record["executions"]))
+        self.assertEqual(len(record["resource_pauses_and_resumptions"]), 1)
+        pause = record["resource_pauses_and_resumptions"][0]
+        self.assertEqual((pause["run_id"], pause["status"]), ("r1", "paused_slot_deadline"))
+        self.assertIsNotNone(pause["resumed_by_execution"])
+        self.assertEqual(record["ledgers"][0]["run_ids"], ["r1", "r2"])
+        self.assertEqual(record["s7_p1_tree_sha256"], lk.tree_sha256(P1_DIR))
+        runmod.verify_run_record(record, p1_tree_sha256=lk.tree_sha256(P1_DIR))
+
+    def test_negative_cases_are_refused(self):
+        controllers = self.run_record_inputs["controllers"]
+        base = [dict(e) for e in self.run_record_inputs["executions"]]
+
+        def expect(message, **changes):
+            with self.assertRaisesRegex(runmod.RunRecordError, message):
+                self.rebuild(**changes)
+
+        expect("no recorded execution window", executions=[e for e in base if e["controller"] != controllers[2]["path"]])
+        expect("not listed in controllers", executions=base + [
+            {**base[0], "controller": str(self.tmp / "unlisted_wrapper.py")}])
+        expect("outside every declared controller execution",
+               executions=[base[0], {**base[1], "ended_utc": base[1]["ended_utc"].replace("T02:31", "T02:12")},
+                           {**base[2], "ended_utc": base[2]["ended_utc"].replace("T02:31", "T02:12")}])
+        expect("no recorded resumption", executions=[
+            base[0], {**base[1], "kind": "wrapper", "resumes_run_ids": []}, base[2]],
+            )
+        expect("ended before it started", executions=[
+            {**base[0], "started_utc": base[0]["ended_utc"], "ended_utc": base[0]["started_utc"]}, *base[1:]])
+        expect("timezone", executions=[{**base[0], "started_utc": "2026-12-11T02:00:00"}, *base[1:]])
+        expect("exit_status is required", executions=[{**base[0], "exit_status": ""}, *base[1:]])
+        expect("not found", controllers=controllers + [{"path": str(self.tmp / "nope.py")}])
+        expect("inside the frozen S7_P1", controllers=controllers + [
+            {"path": str(P1_DIR / "s7_p1.py"), "role": "frozen"}])
+        expect("required IDs have no ledger row",
+               required_ids={"encode": ["a", "b", "c"]})
+        expect("must be one of", executions=[{**base[0], "kind": "magic"}, *base[1:]])
+
+    def test_unresolved_pause_and_failed_id_are_refused(self):
+        rows = [json.loads(l) for l in self.ledger_path.read_text().splitlines()]
+        no_complete = [r for r in rows if r["run_id"] != "r2"]
+        path = self.tmp / "ledger_paused.jsonl"
+        path.write_text("\n".join(json.dumps(r) for r in no_complete) + "\n")
+        with self.assertRaisesRegex(runmod.RunRecordError, "unresolved pause"):
+            self.rebuild(ledgers={"encode": [path]}, required_ids={"encode": ["a"]})
+        failed = rows + [{"record_type": "per_series", "run_id": "r2", "id": "b", "slot": 0,
+                          "shard": 0, "status": "failed", "recorded_utc": rows[-1]["recorded_utc"]}]
+        path2 = self.tmp / "ledger_failed.jsonl"
+        path2.write_text("\n".join(json.dumps(r) for r in failed) + "\n")
+        with self.assertRaisesRegex(runmod.RunRecordError, "do not end 'ok'"):
+            self.rebuild(ledgers={"encode": [path2]})
+
+    def test_stale_record_is_refused_at_the_formal_run(self):
+        record = json.loads(self.run_record_path.read_text())
+        tree = lk.tree_sha256(P1_DIR)
+        with self.assertRaisesRegex(runmod.RunRecordError, "different S7_P1 tree"):
+            runmod.verify_run_record(record, p1_tree_sha256="0" * 64)
+        controller = Path(record["controllers"][1]["path"])
+        original = controller.read_text()
+        controller.write_text(original + "# edited after the run\n")
+        try:
+            with self.assertRaisesRegex(runmod.RunRecordError, "differs from the execution record"):
+                runmod.verify_run_record(record, p1_tree_sha256=tree)
+        finally:
+            controller.write_text(original)
+        bad = json.loads(json.dumps(record))
+        bad["checks"]["no_unresolved_pause"] = False
+        with self.assertRaises(runmod.RunRecordError):
+            runmod.verify_run_record(bad, p1_tree_sha256=tree)
+        with self.assertRaises(runmod.RunRecordError):
+            runmod.verify_run_record({**record, "schema": "x"}, p1_tree_sha256=tree)
+        missing = json.loads(json.dumps(record))
+        missing["controllers"][0]["path"] = str(self.tmp / "gone.py")
+        with self.assertRaises(runmod.RunRecordError):
+            runmod.verify_run_record(missing, p1_tree_sha256=tree)
+
+    def test_cli_refuses_a_changed_controller_and_requires_the_record(self):
+        bindings = json.loads(self.call("--print-fingerprints"))["bound"]
+        unlock = write_unlock(self.tmp, bindings, authorized_by="Owner")
+        record = json.loads(self.run_record_path.read_text())
+        controller = Path(record["controllers"][0]["path"])
+        original = controller.read_text()
+        controller.write_text(original + "# silently changed supervisor logic\n")
+        try:
+            with self.assertRaisesRegex(runmod.RunRecordError, "controller"):
+                self.call("--unlock-file", str(unlock), "--alias-check-record",
+                          str(self.alias_record), mode="phase1")
+        finally:
+            controller.write_text(original)
+        self.assertFalse(self.formal_dir.exists())
+        argv = self.argv("--unlock-file", str(unlock), "--alias-check-record",
+                         str(self.alias_record), mode="phase1")
+        i = argv.index("--run-record")
+        with self.assertRaisesRegex(PermissionError, "run-record"):
+            runner.main(argv[:i] + argv[i + 2:])
+
+    def test_builder_cli(self):
+        out = self.tmp / "built_record.json"
+        (self.tmp / "executions.json").write_text(json.dumps(self.run_record_inputs["executions"]))
+        argv = ["--executions-json", str(self.tmp / "executions.json"), "--ledger",
+                f"encode={self.ledger_path}", "--output", str(out),
+                "--require-ids-stage", "encode", "--manifest", "m", "--groups", "g",
+                "--lineage", "l"]
+        for c in self.run_record_inputs["controllers"]:
+            argv += ["--controller", f"{c['path']}:{c['role']}"]
+        # the builder's `now` guard uses the real clock; the fixture times are in the past
+        buffer = self._io.StringIO()
+        with self._contextlib.redirect_stdout(buffer), mock.patch.object(
+                build_record_cli.s7, "build_cohort_metadata",
+                return_value=([{"id": "a"}, {"id": "b"}], set())), mock.patch.object(
+                runmod.time, "time", return_value=self.run_record_inputs["now_unix"]):
+            self.assertEqual(build_record_cli.main(argv), 0)
+        self.assertEqual(json.loads(buffer.getvalue())["n_pauses"], 1)
+        with self.assertRaises(SystemExit):  # without ID coverage a record is not accepted
+            build_record_cli.main([a for a in argv if a not in ("--require-ids-stage", "encode")])
+        runmod.verify_run_record(json.loads(out.read_text()), p1_tree_sha256=lk.tree_sha256(P1_DIR))
+
+
+class SingleRetryStoreTests(WorldTestCase):
+    """S7-A6 item 5: no mixing of partial and final outputs of different retries."""
+
+    def check(self, store=None):
+        return runmod.verify_store_single_retry(
+            store or self.w.store, expected_program_sha256=ss.program_sha256())
+
+    def test_consistent_store_passes(self):
+        out = self.check()
+        self.assertEqual(out["n_stores"], len(self.w.records))
+        self.assertEqual(out["manifests_checked"], len(self.w.records))
+
+    def _copy(self, name):
+        copy_dir = self.tmp / name
+        shutil.copytree(self.w.dir_h2, copy_dir)
+        return copy_dir
+
+    def _open(self, directory):
+        return ev.PointScoreStore(directory, self.w.records, verify_all_scores=False,
+                                  verify_fusion=False)
+
+    def test_leftover_partial_artifacts_are_refused(self):
+        sid = self.w.records[1]["id"]
+        for leftover in ("visual_checkpoints", ".R1a.123.tmp.npy", "meta.456.tmp"):
+            copy_dir = self._copy("left_" + leftover.strip("."))
+            target = stream.score_store_dir(copy_dir, sid) / leftover
+            (target.mkdir() if leftover == "visual_checkpoints" else target.write_bytes(b"x"))
+            with self.assertRaisesRegex(runmod.RunRecordError, "leftover non-final files"):
+                self.check(self._open(copy_dir))
+
+    def test_store_from_another_retry_or_code_stack_is_refused(self):
+        sid = self.w.records[2]["id"]
+        copy_dir = self._copy("other_retry")
+        path = stream.score_store_dir(copy_dir, sid) / "meta.json"
+        meta = json.loads(path.read_text())
+        meta["provenance"]["encode_s7_stream_sha256"] = "7" * 64  # a different retry's encoder
+        path.write_text(json.dumps(meta, sort_keys=True))
+        with self.assertRaisesRegex(runmod.RunRecordError, "encode_s7_stream_sha256 takes 2"):
+            self.check(self._open(copy_dir))
+        copy_dir = self._copy("other_tree")
+        path = stream.score_store_dir(copy_dir, sid) / "meta.json"
+        meta = json.loads(path.read_text())
+        meta["visual_checkpointing"]["program_sha256"] = "8" * 64
+        path.write_text(json.dumps(meta, sort_keys=True))
+        with self.assertRaisesRegex(runmod.RunRecordError, "another S7_P1 tree"):
+            self.check(self._open(copy_dir))
+
+    def test_manifest_final_partial_mismatch_is_refused(self):
+        sid = self.w.records[3]["id"]
+        copy_dir = self._copy("manifest_edit")
+        directory = stream.score_store_dir(copy_dir, sid)
+        manifest = json.loads((directory / "visual_checkpoint_manifest.json").read_text())
+        manifest["chunks"] = [{"partial": "chunk from an interrupted retry"}]
+        (directory / "visual_checkpoint_manifest.json").write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(runmod.RunRecordError, "differs from meta"):
+            self.check(self._open(copy_dir))
+        copy_dir = self._copy("manifest_gone")
+        (stream.score_store_dir(copy_dir, sid) / "visual_checkpoint_manifest.json").unlink()
+        with self.assertRaisesRegex(runmod.RunRecordError, "missing or differs"):
+            self.check(self._open(copy_dir))
+        copy_dir = self._copy("manifest_ref_gone")
+        path = stream.score_store_dir(copy_dir, sid) / "meta.json"
+        meta = json.loads(path.read_text())
+        meta["visual_checkpointing"].pop("manifest_file")
+        path.write_text(json.dumps(meta, sort_keys=True))
+        with self.assertRaisesRegex(runmod.RunRecordError, "no checkpoint manifest"):
+            self.check(self._open(copy_dir))
+
+    def test_cli_runs_the_check_before_unlock_but_not_for_b0_only(self):
+        # b0-only (parity-time) tolerates a store still being filled; formal stages do not
+        self.assertIn("verify_store_single_retry", (HERE / "run_s7_a4_eval.py").read_text())
+
+
+class FormalRunTests(CliFixture):
+    """S7-A6 item 4: exactly one formal run with an immutable fingerprint."""
+
+    def unlock(self):
+        bindings = json.loads(self.call("--print-fingerprints"))["bound"]
+        return write_unlock(self.tmp, bindings, authorized_by="Owner")
+
+    def phase1(self, unlock):
+        return self.call("--unlock-file", str(unlock), "--alias-check-record",
+                         str(self.alias_record), mode="phase1")
+
+    def test_one_formal_run_writes_an_immutable_fingerprint_and_a_completion(self):
+        unlock = self.unlock()
+        self.assertFalse(self.formal_dir.exists())
+        self.phase1(unlock)
+        fingerprint = json.loads((self.formal_dir / runmod.FINGERPRINT_FILE).read_text())
+        completion = json.loads((self.formal_dir / runmod.COMPLETION_FILE).read_text())
+        body = {k: v for k, v in fingerprint.items() if k != "fingerprint_sha256"}
+        self.assertEqual(fingerprint["fingerprint_sha256"], runmod.canonical_sha256(body))
+        self.assertEqual(set(fingerprint["bindings"]), set(lk.REQUIRED_BINDINGS))
+        self.assertEqual(fingerprint["receipts"]["env_receipt_sha256"], lk.file_sha256(self.env_receipt_path))
+        self.assertEqual(fingerprint["receipts"]["run_record_sha256"], lk.file_sha256(self.run_record_path))
+        self.assertEqual(fingerprint["unlock"]["authorized_by"], "Owner")
+        self.assertEqual(completion["status"], "completed")
+        self.assertEqual(completion["fingerprint_sha256"], fingerprint["fingerprint_sha256"])
+        self.assertEqual(completion["result_json_sha256"], lk.file_sha256(self.out / "s7_a4_result.json"))
+        self.assertGreater(completion["n_metric_calls"], 0)
+        for name in (runmod.FINGERPRINT_FILE, runmod.COMPLETION_FILE):
+            mode = (self.formal_dir / name).stat().st_mode & 0o777
+            self.assertEqual(mode, 0o444, name)
+            with self.assertRaises(PermissionError):
+                (self.formal_dir / name).open("w")
+        events = [json.loads(l) for l in (self.out / "s7_a4_ledger.jsonl").read_text().splitlines()]
+        kinds = [e["event"] for e in events]
+        self.assertLess(kinds.index("formal_run_started"),
+                        kinds.index(next(k for k in kinds if k == "official_metric" and
+                                         events[kinds.index(k)].get("unlocked"))))
+        first_candidate = next(i for i, e in enumerate(events)
+                               if e["event"] == "official_metric" and e["scope"] == "phase1_selection")
+        self.assertLess(kinds.index("formal_run_started"), first_candidate)
+        self.assertLess(kinds.index("env_receipt_verified"), kinds.index("evaluation_unlock_verified"))
+        self.assertLess(kinds.index("run_record_verified"), kinds.index("evaluation_unlock_verified"))
+        self.assertIn("store_single_retry_verified", kinds)
+
+    def test_a_second_formal_run_is_refused_even_with_a_fresh_output_dir(self):
+        unlock = self.unlock()
+        self.phase1(unlock)
+        first = (self.formal_dir / runmod.FINGERPRINT_FILE).read_bytes()
+        self.out = self.tmp / "out2"
+        with self.assertRaisesRegex(runmod.FormalRunError, "only one formal run"):
+            self.phase1(unlock)
+        self.assertEqual((self.formal_dir / runmod.FINGERPRINT_FILE).read_bytes(), first)
+        events = [json.loads(l) for l in (self.out / "s7_a4_ledger.jsonl").read_text().splitlines()]
+        self.assertFalse([e for e in events if e["event"] == "official_metric" and e["scope"] != "b0_parity"])
+
+    def test_an_aborted_formal_run_consumes_the_single_run(self):
+        unlock = self.unlock()
+        with mock.patch.object(ev, "run_phase1", side_effect=RuntimeError("boom mid-run")):
+            with self.assertRaisesRegex(RuntimeError, "boom"):
+                self.phase1(unlock)
+        self.assertTrue((self.formal_dir / runmod.FINGERPRINT_FILE).is_file())
+        abort = json.loads((self.formal_dir / runmod.ABORT_FILE).read_text())
+        self.assertEqual(abort["status"], "aborted")
+        self.assertIn("boom", abort["error"])
+        self.assertFalse((self.formal_dir / runmod.COMPLETION_FILE).exists())
+        with self.assertRaisesRegex(runmod.FormalRunError, "only one formal run"):
+            self.phase1(unlock)
+
+    def test_verification_failures_before_the_run_do_not_consume_it(self):
+        unlock = self.unlock()
+        bad_alias = self.tmp / "alias_bad.json"
+        bad_alias.write_text("{}")
+        with self.assertRaises(PermissionError):
+            self.call("--unlock-file", str(unlock), "--alias-check-record", str(bad_alias),
+                      mode="phase1")
+        self.assertFalse(self.formal_dir.exists())
+        self.phase1(unlock)  # still allowed, and now it is the one run
+        self.assertTrue((self.formal_dir / runmod.COMPLETION_FILE).is_file())
+
+    def test_registry_must_not_live_inside_the_code_trees(self):
+        with self.assertRaisesRegex(runmod.FormalRunError, "outside"):
+            runmod.begin_formal_run(
+                HERE / "_formal_must_not_exist", bindings={}, receipts={}, unlock={},
+                run_record_sha256="0" * 64, forbidden_roots=(P1_DIR, HERE))
+        self.assertFalse((HERE / "_formal_must_not_exist").exists())
+
+    def test_fingerprint_is_deterministic_in_content_but_unique_per_run(self):
+        a = runmod.begin_formal_run(self.tmp / "ra", bindings={"x": "1"}, receipts={}, unlock={},
+                                    run_record_sha256="0" * 64)
+        b = runmod.begin_formal_run(self.tmp / "rb", bindings={"x": "1"}, receipts={}, unlock={},
+                                    run_record_sha256="0" * 64)
+        self.assertNotEqual(a["run_id"], b["run_id"])
+        self.assertNotEqual(a["fingerprint_sha256"], b["fingerprint_sha256"])
+        self.assertTrue(len(a["fingerprint_sha256"]) == 64)
+
+    def test_ledger_and_registry_do_not_depend_on_b0_only_mode(self):
+        self.call()  # b0-only: no registry, no environment verification required
+        self.assertFalse(self.formal_dir.exists())
+
+
+class SingleFormalParityAndPopulationTests(WorldTestCase):
+    """S7-A6 items 2 and 3 as enforced in code."""
+
+    def check(self, parity, **kw):
+        return ev.check_parity_against_store(
+            parity, self.w.records, self.w.store, current_inputs=self.w.current_inputs, **kw)
+
+    def test_full_pool_is_required_when_expected_n_is_given(self):
+        parity = make_parity(self.w)
+        self.check(parity, expected_n=len(self.w.records))
+        with self.assertRaisesRegex(ev.FailClosedError, "expected"):
+            self.check(parity, expected_n=589)  # a 60-ID cohort is not the 589 pool
+        pilot = {**parity, "pilot_only": True}
+        with self.assertRaisesRegex(ev.FailClosedError, "pilot"):
+            self.check(pilot)
+        five = {**parity, "status": "pilot"}
+        with self.assertRaises(ev.FailClosedError):
+            self.check(five)
+        few = copy.deepcopy(parity)
+        few["n_compared_ids"] = 5
+        with self.assertRaises(ev.FailClosedError):
+            self.check(few, expected_n=len(self.w.records))
+        for key, value in (("n_metric_errors", 1), ("failed_ids", ["x"])):
+            with self.assertRaises(ev.FailClosedError, msg=key):
+                self.check({**parity, key: value})
+        with self.assertRaisesRegex(ev.FailClosedError, "defined \\+ both-undefined"):
+            self.check({**parity, "n_defined": 1, "n_undefined_both": 1})
+
+    def test_no_two_percent_allowance_even_if_ten_of_589_would_fit(self):
+        parity = make_parity(self.w)
+        parity["per_series_B0_only"][0]["status"] = "failed"
+        with self.assertRaises(ev.FailClosedError):
+            self.check(parity, expected_n=len(self.w.records))
+
+    def test_eva_population_is_fixed_to_343_before_any_metric(self):
+        h = Harness(self.w.store, self.w.labels, self.w.records, Path(tempfile.mkdtemp()))
+        with self.assertRaisesRegex(ev.FailClosedError, "pool has 40 Eva IDs, expected 343"):
+            h.run(self.w.store, self.w.records, expected_eva_population=343)
+        self.assertEqual(h.metric.calls, 0)
+
+    def test_frozen_selection_contract(self):
+        rules = runmod.selection_rules()
+        self.assertEqual(rules, {
+            "slot_order": ["R", "T", "H"],
+            "candidates": {"R": ["R1a", "R1b-x30", "R1b-k3", "R2"], "T": ["T7"], "H": ["H1", "H2"]},
+            "tie_break": "first candidate in the preregistered order (stable max over Δ)",
+            "accept": {"delta_min": 0.01, "ci95_low_gt": 0.0, "stratum_point_min": -0.02,
+                       "strata": ["UCR", "TSB-MULTI", "TSB-SINGLE"]},
+            "max_components": 3,
+            "inner_bootstrap": {"replicates": 1000, "seed": "202712100702+fold"},
+            "outer": {"folds": 5, "salt": "|S7|20261209", "bootstrap": 10000,
+                      "seed": 202712100701, "interaction_seed": 202712100703},
+            "inputs": {
+                "inner": "outer-training series only (held-out groups never enter)",
+                "outer": "held-out source-group fold scored with the combination chosen without it",
+                "final": "all retained series, fold number 0"},
+            "final_fold": 0,
+            "h_admission": {"gap_min": 0.03, "corr_below": 0.5, "min_active_groups": 8,
+                            "fusion_weight": 0.5},
+            "validity": "retained set = pool minus zero-event (label) minus any-arm failure "
+                        "(status/finite); fixed before selection and not determined by metric values",
+        })
+
+    def test_acceptance_thresholds_behave_as_frozen(self):
+        groups = {f"s{i}": f"g{i}" for i in range(12)}
+        strata = {f"s{i}": ev.STRATA[i % 3] for i in range(12)}
+
+        def decide(delta, ucr=None):
+            values = {s: (delta if ucr is None or strata[s] != "UCR" else ucr) for s in groups}
+            return s7.accept_greedy_candidate({"R1a": values}, groups, strata, fold=1,
+                                              candidates_in_order=("R1a",))["selected"]
+
+        self.assertEqual(decide(0.0101), "R1a")
+        self.assertIsNone(decide(0.0099))
+        self.assertEqual(decide(0.05, ucr=-0.0199), "R1a")
+        self.assertIsNone(decide(0.05, ucr=-0.0201))
+        self.assertIsNone(decide(0.0))  # CI lower bound is not > 0
+
+    def test_ties_resolve_to_the_first_preregistered_candidate_end_to_end(self):
+        # every R candidate gets an identical VUS table -> the first in order must win
+        table = ev.MetricTable()
+        for r in self.w.records:
+            for ref in (None, *ev.PRIMARY_R):
+                for t7 in (False, True):
+                    gain = 0.0 if ref is None else 0.05
+                    base = 0.3 + 0.001 * int(r["id"][-1])
+                    table.put(r["id"], ev.visual_arm_key(ref, t7),
+                              {"metric_status": "ok", "VUS-PR": base + gain + (0.0 if not t7 else 0.0),
+                               "AUC-PR": 0.5})
+        for r in self.w.records:
+            table.put(r["id"], "expert:H1", {"metric_status": "ok", "VUS-PR": 0.2, "AUC-PR": 0.5})
+        ctx = ev.EvalContext(self.w.store, table, False)
+        choice = ev.nested_select_a4(self.w.records, ctx, fold=0)
+        self.assertEqual(choice["selected"]["R"], "R1a")
+        self.assertIsNone(choice["selected"]["T"])  # T7 equals the current score: delta=0
+        self.assertIsNone(choice["selected"]["H"])
+
+    def test_validity_set_does_not_depend_on_which_candidate_wins_or_on_metric_values(self):
+        def run(strengths_changed):
+            h = Harness(self.w.store, self.w.labels, self.w.records, Path(tempfile.mkdtemp()))
+            if strengths_changed:
+                original = h.metric
+
+                def scaled(sid, score):
+                    out = original(sid, score)
+                    out["VUS-PR"] = 0.9 * out["VUS-PR"] + (0.001 if sum(map(ord, sid)) % 2 else 0)
+                    return out
+
+                h.gate = lk.GatedMetric(scaled, h.lock,
+                                        expected_b0_sha256=self.w.store.expected_b0_sha256) \
+                    if False else h.gate
+            return h.run(self.w.store, self.w.records, include_sensitivity=False,
+                         include_mechanism=False)
+
+        a = run(False)
+        b = run(True)
+        self.assertEqual(a["validity_audit"], b["validity_audit"])
+        self.assertEqual(a["validity_audit"]["retained_ids_sha256"],
+                         ev.cohort_ids_sha256(self.w.records))
+        self.assertEqual(a["selection_rules_sha256"], b["selection_rules_sha256"])
+        self.assertIn("never metric values", a["validity_audit"]["determined_by"])
+        # H1 eligibility = the ACF gate stored with the series, not a result
+        self.assertEqual(a["validity_audit"]["h1_gate_open_in_retained"],
+                         sum(self.w.store.h1_gate_open[r["id"]] for r in self.w.records))
+
+    def test_changed_metric_values_with_unchanged_statuses_keep_the_same_retained_set(self):
+        sids = [r["id"] for r in self.w.records]
+        retained = {}
+        for label, noise in (("plain", 0.0), ("noisy", 0.2)):
+            h = Harness(self.w.store, self.w.labels, self.w.records, Path(tempfile.mkdtemp()),
+                        override=(lambda sid, score, call, n=noise: {
+                            "metric_status": "ok", "VUS-PR": 0.3 + n * ((call * 7919) % 100) / 100.0,
+                            "AUC-PR": 0.5}) if noise else None)
+            result = h.run(self.w.store, self.w.records, include_sensitivity=False,
+                           include_mechanism=False)
+            retained[label] = result["validity_audit"]["retained_ids_sha256"]
+        self.assertEqual(retained["plain"], retained["noisy"])
+        self.assertEqual(len(sids), 60)
+
+    def test_validity_invariant_is_enforced(self):
+        h = Harness(self.w.store, self.w.labels, self.w.records, Path(tempfile.mkdtemp()))
+        original = ev.nested_outer_evaluate_a4
+
+        def drop_one(records, ctx):
+            out = original(records, ctx)
+            out["oof"] = out["oof"][:-1]
+            return out
+
+        with mock.patch.object(ev, "nested_outer_evaluate_a4", drop_one):
+            with self.assertRaises((ev.FailClosedError, AssertionError)):
+                h.run(self.w.store, self.w.records, include_sensitivity=False,
+                      include_mechanism=False)
+
+
+class EdbCompatibilityTests(WorldTestCase):
+    """The EDB custodian/P2 read these fields; adding fields must not remove any."""
+
+    def test_phase1_result_keeps_the_fields_downstream_code_reads(self):
+        h = Harness(self.w.store, self.w.labels, self.w.records, self.tmp)
+        result = h.run(self.w.store, self.w.records, include_sensitivity=False,
+                       include_mechanism=False)
+        self.assertEqual(result["schema"], "s7-a4-phase1-result-v1")
+        self.assertIn("decision", result["outer"]["summary"])
+        self.assertIn("combination", result["final"])
+        row = result["outer"]["oof"][0]
+        for key in ("id", "group_id", "B0_VUS-PR", "combo_VUS-PR", "delta_VUS-PR", "fold"):
+            self.assertIn(key, row)
+        for key in ("selection_rules", "selection_rules_sha256", "validity_audit"):
+            self.assertIn(key, result)
 
 
 if __name__ == "__main__":

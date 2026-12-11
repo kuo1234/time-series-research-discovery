@@ -28,6 +28,8 @@ import pandas as pd  # noqa: E402
 
 import check_s4_aliases as aliases  # noqa: E402
 import s7_a4_data as data  # noqa: E402
+import s7_a4_env as envmod  # noqa: E402
+import s7_a4_run as runmod  # noqa: E402
 import s7_a4_eval as ev  # noqa: E402
 from s7_a4_eval import s7  # noqa: E402
 from s7_a4_lock import (  # noqa: E402
@@ -83,6 +85,15 @@ def main(argv: list[str] | None = None) -> int:
     holder: dict = {}
     try:
         return _main(argv, holder)
+    except BaseException as exc:
+        if holder.get("formal") and not holder.get("formal_done"):
+            directory, fingerprint, gate = holder["formal"]
+            # the single formal run is consumed even when it aborts; it is never silently re-run
+            runmod.complete_formal_run(
+                directory, fingerprint, result_sha256="", n_metric_calls=gate.calls,
+                status="aborted", error=repr(exc))
+            holder["formal_done"] = True
+        raise
     finally:
         if holder.get("ledger") is not None:
             holder["ledger"].close()
@@ -116,6 +127,18 @@ def _main(argv: list[str] | None, holder: dict) -> int:
         "--data-receipt", type=Path,
         help="JSON from freeze_s7_data_receipt.py (required for --mode phase1)",
     )
+    parser.add_argument(
+        "--env-receipt", type=Path,
+        help="JSON from freeze_s7_env_receipt.py: 10th binding (required for phase1)",
+    )
+    parser.add_argument(
+        "--run-record", type=Path,
+        help="JSON from build_s7_run_record.py: controllers, executions, pauses (phase1)",
+    )
+    parser.add_argument(
+        "--formal-run-dir", type=Path,
+        help="empty directory outside S7_P1/S7_A4 that records the single formal run (phase1)",
+    )
     parser.add_argument("--print-fingerprints", action="store_true")
     parser.add_argument("--no-sensitivity", action="store_true")
     parser.add_argument("--no-mechanism", action="store_true")
@@ -139,6 +162,12 @@ def _main(argv: list[str] | None, holder: dict) -> int:
         raise PermissionError(
             "phase1 requires --data-receipt from freeze_s7_data_receipt.py (R11-5D)"
         )
+
+    if args.mode == "phase1" and not args.print_fingerprints:
+        for flag, value in (("--env-receipt", args.env_receipt), ("--run-record", args.run_record),
+                            ("--formal-run-dir", args.formal_run_dir)):
+            if value is None:
+                raise PermissionError(f"phase1 requires {flag} (S7-A6)")
 
     ledger = Ledger(args.output_dir / "s7_a4_ledger.jsonl")
     holder["ledger"] = ledger
@@ -165,7 +194,10 @@ def _main(argv: list[str] | None, holder: dict) -> int:
         metrics_dir=args.metrics_dir, s4_artifact_manifest=args.s4_artifact_manifest,
         lab_path=args.lab_path, hydra_repo=args.hydra_repo,
     )
-    ev.check_parity_against_store(parity, records, store, current_inputs=current_inputs)
+    ev.check_parity_against_store(
+        parity, records, store, current_inputs=current_inputs,
+        expected_n=ev.EXPECTED_ELIGIBLE if args.mode == "phase1" or args.print_fingerprints else None,
+    )
     manifest_frame = pd.read_csv(args.manifest, dtype={"id": str}).set_index("id")
     ev.verify_store_provenance(
         store, current_inputs,
@@ -174,6 +206,11 @@ def _main(argv: list[str] | None, holder: dict) -> int:
     )
     ledger.record("parity_and_store_provenance_verified", n_ids=len(records),
                   input_sha256=current_inputs)
+    if args.mode != "b0-only":
+        # S7-A6 item 5: no mixing of partial and final outputs of different retries
+        retry = runmod.verify_store_single_retry(
+            store, expected_program_sha256=tree_sha256(P1_DIR))
+        ledger.record("store_single_retry_verified", **retry)
 
     # R11-5C: the s4_metrics that runs *is* the fingerprinted file, executed from the
     # very bytes that were hashed; evaluator and label loader share this one module.
@@ -202,6 +239,23 @@ def _main(argv: list[str] | None, holder: dict) -> int:
         ledger.record("data_receipt_verified", receipt=str(args.data_receipt),
                       receipt_sha256=receipt_sha, n_ids=receipt["n_ids"])
 
+    # S7-A6 item 1: dependency/environment receipt = the 10th binding
+    env_receipt_sha = None
+    if args.env_receipt is not None:
+        env_receipt = json.loads(args.env_receipt.read_text())
+        env_summary = envmod.verify_env_receipt(env_receipt, loaded)
+        env_receipt_sha = file_sha256(args.env_receipt)
+        ledger.record("env_receipt_verified", receipt_sha256=env_receipt_sha, **env_summary)
+    # S7-A6 item 4: controller/supervisor/wrapper SHAs and actual execution windows
+    run_record_sha = None
+    if args.run_record is not None:
+        run_record = json.loads(args.run_record.read_text())
+        run_summary = runmod.verify_run_record(
+            run_record, p1_tree_sha256=tree_sha256(P1_DIR),
+            controller_root=args.run_record.parent)
+        run_record_sha = file_sha256(args.run_record)
+        ledger.record("run_record_verified", run_record_sha256=run_record_sha, **run_summary)
+
     bindings = {
         "s7_p1_tree_sha256": tree_sha256(P1_DIR),
         "s7_a4_tree_sha256": tree_sha256(HERE),
@@ -214,10 +268,16 @@ def _main(argv: list[str] | None, holder: dict) -> int:
     }
     if receipt_sha is not None:
         bindings["data_receipt_sha256"] = receipt_sha
+    if env_receipt_sha is not None:
+        bindings["env_receipt_sha256"] = env_receipt_sha
     if args.print_fingerprints:
         out = {"bound": bindings}
-        if receipt_sha is None:
-            out["missing_bindings"] = ["data_receipt_sha256"]
+        missing = [name for name, value in (("data_receipt_sha256", receipt_sha),
+                                            ("env_receipt_sha256", env_receipt_sha)) if value is None]
+        if missing:
+            out["missing_bindings"] = missing
+        if run_record_sha is not None:
+            out["run_record_sha256"] = run_record_sha
         print(json.dumps(out, indent=2, sort_keys=True))
         return 0
 
@@ -251,10 +311,25 @@ def _main(argv: list[str] | None, holder: dict) -> int:
         record_sha256=file_sha256(args.alias_check_record),
         inputs=alias_record["inputs"],
     )
-    lock.unlock_from_file(
+    unlock_record = lock.unlock_from_file(
         args.unlock_file, required_bindings=bindings,
         forbidden_roots=(P1_DIR, HERE),
     )
+    # S7-A6 item 4: the single formal run, fingerprinted immutably before any candidate metric
+    formal = runmod.begin_formal_run(
+        args.formal_run_dir, bindings=bindings,
+        receipts={
+            "parity_json_sha256": file_sha256(args.parity_json),
+            "alias_check_record_sha256": file_sha256(args.alias_check_record),
+            "data_receipt_sha256": receipt_sha, "env_receipt_sha256": env_receipt_sha,
+            "run_record_sha256": run_record_sha,
+        },
+        unlock={"file_sha256": unlock_record.sha256, "authorized_by": unlock_record.authorized_by,
+                "issued_at": unlock_record.issued_at},
+        run_record_sha256=run_record_sha, forbidden_roots=(P1_DIR, HERE),
+    )
+    ledger.record("formal_run_started", **formal)
+    holder["formal"] = (args.formal_run_dir, formal, gate)
     s4 = load_s4_per_series(args.official_per_series, set(records_by_id))
     s4_b0_only_eligible = {
         m: {sid: row for sid, row in rows.items() if sid in records_by_id}
@@ -287,6 +362,12 @@ def _main(argv: list[str] | None, holder: dict) -> int:
             zero_event_ids=eva350_zero,
         )
     paths = ev.write_result(result, args.output_dir)
+    completion_sha = runmod.complete_formal_run(
+        args.formal_run_dir, formal, result_sha256=file_sha256(paths["json"]),
+        n_metric_calls=gate.calls)
+    holder["formal_done"] = True
+    ledger.record("formal_run_completed", completion_file_sha256=completion_sha,
+                  result_json_sha256=file_sha256(paths["json"]))
     ledger.record(
         "run_end", mode="phase1", combination=result["final"]["combination"],
         decision=result["outer"]["summary"]["decision"],

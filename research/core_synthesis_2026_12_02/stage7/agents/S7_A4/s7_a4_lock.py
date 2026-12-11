@@ -50,6 +50,8 @@ REQUIRED_BINDINGS = (
     "parity_inputs_sha256",
     "data_manifest_sha256",
     "data_receipt_sha256",
+    # S7-A6 item 1: the dependency/environment receipt is the 10th binding
+    "env_receipt_sha256",
 )
 MAX_UNLOCK_BYTES = 64 * 1024
 

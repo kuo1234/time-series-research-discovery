@@ -145,7 +145,7 @@ def write_stub_inputs(root: Path, records) -> dict:
     (root / "hydra" / "HYDRA_loader.py").write_text("# stub hydra\n")
     (root / "harness" / "s4_vit4ts.py").write_text("# stub s4_vit4ts\n")
     (root / "harness" / "s4_nuisance.py").write_text("# stub s4_nuisance\n")
-    (root / "harness" / "s4_metrics.py").write_text("# stub s4_metrics (parity input)\n")
+    write_stub_metrics(root / "harness")
     (root / "official.csv").write_text("id,method,VUS-PR\n")
     return dict(
         manifest=root / "manifest.csv", groups=root / "groups.csv",
@@ -154,6 +154,83 @@ def write_stub_inputs(root: Path, records) -> dict:
         s4_artifact_manifest=root / "s4_artifact_manifest.json",
         lab_path=root / "lab.py", hydra_repo=root / "hydra",
     )
+
+
+STUB_METRICS = '''\
+import hashlib
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+
+
+def load_record(data_dir, sid):
+    path = Path(data_dir) / (hashlib.sha256(sid.encode()).hexdigest()[:24] + ".npz")
+    with np.load(path) as z:
+        return {k: z[k] for k in z.files}
+
+
+def evaluate_one(row, label, raw_x, scores):
+    sys.path.insert(0, str(HERE / "site_stub"))  # emulate the lazy TSB_AD imports
+    from TSB_AD.evaluation.metrics import get_metrics
+    from TSB_AD.evaluation.basic_metrics import basic_metricor, generate_curve  # noqa: F401
+    from TSB_AD.utils.slidingWindows import find_length_rank
+    window = find_length_rank(np.asarray(raw_x).reshape(-1, 1), rank=1)
+    out = []
+    for method, signal in scores.items():
+        signal = np.asarray(signal, dtype=np.float64).reshape(-1)
+        if not np.isfinite(signal).all():
+            continue
+        if not np.any(label):
+            out.append({"method": method, "scope": "whole_series", "metric": "official_vus_pr_status",
+                        "value": "undefined_no_positive_events"})
+            official = {"VUS-PR": float("nan"), "AUC-PR": float(get_metrics(signal, label, window)["AUC-PR"])}
+        else:
+            official = get_metrics(signal, label, window)
+        for metric, value in official.items():
+            out.append({"method": method, "scope": "whole_series", "metric": metric, "value": value})
+    return out
+'''
+
+STUB_TSB_AD = {
+    "TSB_AD/__init__.py": "",
+    "TSB_AD/evaluation/__init__.py": "",
+    "TSB_AD/utils/__init__.py": "",
+    "TSB_AD/utils/slidingWindows.py": (
+        "def find_length_rank(data, rank=1):\n    return 50\n"),
+    "TSB_AD/evaluation/basic_metrics.py": (
+        "class basic_metricor:\n    pass\n\n\ndef generate_curve(*a, **k):\n    return None\n"),
+    "TSB_AD/evaluation/metrics.py": (
+        "import numpy as np\n\n\n"
+        "def _ap(score, y):\n"
+        "    order = np.argsort(-np.asarray(score, dtype=np.float64), kind='stable')\n"
+        "    hits = np.asarray(y, dtype=bool)[order]\n"
+        "    if not hits.any():\n        return float('nan')\n"
+        "    ranks = np.arange(1, len(hits) + 1)\n"
+        "    return float(np.mean(np.cumsum(hits)[hits] / ranks[hits]))\n\n\n"
+        "def _auc(score, y):\n"
+        "    y = np.asarray(y, dtype=bool)\n"
+        "    order = np.argsort(np.asarray(score, dtype=np.float64), kind='stable')\n"
+        "    ranks = np.empty(len(y)); ranks[order] = np.arange(1, len(y) + 1)\n"
+        "    n_pos, n_neg = int(y.sum()), int((~y).sum())\n"
+        "    if n_pos == 0 or n_neg == 0:\n        return float('nan')\n"
+        "    return float((ranks[y].sum() - n_pos * (n_pos + 1) / 2) / (n_pos * n_neg))\n\n\n"
+        "def get_metrics(score, labels, window=50):\n"
+        "    return {'VUS-PR': _ap(score, labels), 'AUC-PR': _auc(score, labels)}\n"),
+    "TSB_AD-9.9.dist-info/METADATA": "Metadata-Version: 2.1\nName: TSB-AD\nVersion: 9.9\n",
+}
+
+
+def write_stub_metrics(harness_dir: Path) -> None:
+    """A tiny ``s4_metrics.py`` that lazily imports a fake ``TSB_AD`` package, like the real one."""
+    harness_dir = Path(harness_dir)
+    (harness_dir / "s4_metrics.py").write_text(STUB_METRICS)
+    for name, text in STUB_TSB_AD.items():
+        path = harness_dir / "site_stub" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
 
 
 def provenance_from_inputs(current_inputs) -> dict:
@@ -214,13 +291,22 @@ def _build_one(root, row, y, *, with_h2, h1_open, h1_strength, h2_strength,
         "token_sha256": hashlib.sha256(f"tok{sid}".encode()).hexdigest(),
         "point_scores": point_scores, "expert_scores_present": False,
         "expert_gate_info": {},
-        "visual_checkpointing": {"program_sha256": program_sha256()},
+        "visual_checkpointing": {"program_sha256": program_sha256()},  # + manifest below
         "raw_series_sha256": raw_sha(sid),
         "provenance": {
             **(provenance or {"fixture": "s7-a4-synthetic"}),
             "raw_series_sha256": raw_sha(sid),
         },
     }
+    manifest = {"schema": "s7-visual-query-checkpoint-manifest-v2", "id": sid,
+                "program_sha256": program_sha256(), "chunks": [],
+                "rejected_chunks_recomputed": []}
+    manifest_path = directory / "visual_checkpoint_manifest.json"
+    manifest_path.write_text(json.dumps(manifest, sort_keys=True, indent=2) + "\n")
+    meta["visual_checkpointing"].update(
+        manifest_file=manifest_path.name,
+        manifest_sha256=hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
+    )
     (directory / "meta.json").write_text(json.dumps(meta, sort_keys=True))
     h1 = _score(sid, "H1", h1_strength, y, H_NOISE) if h1_open else None
     h2 = _score(sid, "H2", h2_strength, y, H_NOISE) if with_h2 else None

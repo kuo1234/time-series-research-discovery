@@ -1541,12 +1541,33 @@ def _exact_float(value, what: str, sid: str) -> float:
 
 def check_parity_against_store(
     parity: Mapping, records: Sequence[Mapping], store: PointScoreStore,
-    *, current_inputs: Mapping[str, str],
+    *, current_inputs: Mapping[str, str], expected_n: int | None = None,
 ) -> dict:
-    """Validate the Stage 7 B0 parity JSON against this cohort, store and inputs."""
+    """Validate the Stage 7 B0 parity JSON against this cohort, store and inputs.
+
+    ``expected_n`` (the formal entry passes ``EXPECTED_ELIGIBLE`` = 589) makes the
+    full-pool requirement explicit: every one of the 589 rows must have passed, with
+    no pending row, no pilot-only run and no 2 % allowance (S7-A6 item 2).
+    """
     if parity.get("status") != "passed":
         raise FailClosedError("S7 B0 endpoint parity has not passed")
+    if parity.get("pilot_only"):
+        raise FailClosedError("a pilot-only parity run cannot stand in for the full pool")
     ids = {str(r["id"]) for r in records}
+    if expected_n is not None and len(ids) != int(expected_n):
+        raise FailClosedError(f"cohort has {len(ids)} IDs, expected {expected_n}")
+    if expected_n is not None and int(parity.get("n_compared_ids", -1)) != int(expected_n):
+        raise FailClosedError(
+            f"parity compared {parity.get('n_compared_ids')} IDs; {expected_n}/{expected_n} required"
+        )
+    if "n_metric_errors" in parity and int(parity["n_metric_errors"]) != 0:
+        raise FailClosedError("parity reports metric errors")
+    if parity.get("failed_ids"):
+        raise FailClosedError(f"parity reports failed IDs: {list(parity['failed_ids'])[:5]}")
+    if "n_defined" in parity and "n_undefined_both" in parity and (
+        int(parity["n_defined"]) + int(parity["n_undefined_both"]) != len(ids)
+    ):
+        raise FailClosedError("parity defined + both-undefined counts do not cover the cohort")
     if int(parity.get("n_compared_ids", -1)) != len(ids):
         raise FailClosedError(
             f"parity cohort size {parity.get('n_compared_ids')} != {len(ids)}"
@@ -1680,6 +1701,12 @@ def run_phase1(
     pool = [dict(r) for r in records]
     group_by_id_all = {str(r["id"]): str(r["group_id"]) for r in pool}
     eva_full = eva_ids_of(pool)
+    if expected_eva_population is not None and len(eva_full) != int(expected_eva_population):
+        # S7-A6 item 3: the Eva population is fixed before any candidate metric
+        raise FailClosedError(
+            f"pool has {len(eva_full)} Eva IDs, expected {expected_eva_population} "
+            "(Eva 350 is only a historical reference)"
+        )
 
     # S7-A5 item 1: zero-event series are removed by label, before any arm's metric,
     # disclosed separately and NOT counted toward the 2 % cap.
@@ -1716,6 +1743,18 @@ def run_phase1(
             {"id": e["id"], "reasons": e["reasons"][:3]} for e in excluded
         ],
     )
+    retained_fingerprint = cohort_ids_sha256(retained)
+    validity_before = {
+        "n_pool": len(pool), "n_zero_event_removed": len(zero_ids),
+        "n_store_failures": len(store.failures),
+        "n_metric_failures_masked": len(excluded) - sum(
+            1 for e in excluded if e["id"] in store.failures),
+        "retained_ids_sha256": retained_fingerprint,
+        "h1_gate_open_in_retained": int(sum(
+            1 for r in retained if store.h1_gate_open.get(str(r["id"]), False))),
+        "determined_by": "labels (zero-event), store integrity, metric status/finiteness; "
+                         "never metric values",
+    }
     ctx = EvalContext(store=store, metrics=table, hydra_available=store.hydra_available)
     import s7_a4_x30_diag  # descriptive, reference counts only (R11-5A)
 
@@ -1787,8 +1826,28 @@ def run_phase1(
     eva["s4_b0_crosscheck_max_abs_diff"] = s4_crosscheck
     eva["omitted_legacy_methods"] = omitted
 
+    # The validity set must be exactly the one fixed before selection: every downstream
+    # table covers the same retained IDs and nothing about the choice changed it.
+    retained_set = {str(r["id"]) for r in retained}
+    covered = {
+        "outer_oof": {str(r["id"]) for r in outer["oof"]},
+        "single_components": {str(r["id"]) for r in singles},
+        "final_training_set": set(final["train_ids"]),
+        "interaction_all": {str(r["id"]) for r in retained},
+    }
+    for name, ids_covered in covered.items():
+        if ids_covered != retained_set:
+            raise FailClosedError(f"validity set changed after it was fixed: {name}")
+    if cohort_ids_sha256(retained) != retained_fingerprint:
+        raise FailClosedError("retained-set fingerprint changed during selection")
+    import s7_a4_run  # frozen selection contract fingerprint
+
+    rules = s7_a4_run.selection_rules()
     result = {
         "schema": "s7-a4-phase1-result-v1",
+        "selection_rules": rules,
+        "selection_rules_sha256": _canonical_sha(rules),
+        "validity_audit": validity_before,
         "wording": {
             "R1b": R1B_NOTE, "outer_ci": CI_NOTE, "H_not_admitted": H_NOT_ADMITTED_NOTE,
             "zero_event": ZERO_EVENT_NOTE,
