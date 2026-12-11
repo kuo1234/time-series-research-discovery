@@ -942,6 +942,14 @@ def _validate_prelabel_contract(
     phase2_result_path: Path,
     phase2_result_bytes: bytes,
     phase2_result_sha256: str,
+    phase3_result: Mapping[str, Any],
+    phase3_result_path: Path,
+    phase3_result_bytes: bytes,
+    phase3_result_sha256: str,
+    phase3_incart_transfer: Mapping[str, Any],
+    phase3_incart_transfer_path: Path,
+    phase3_incart_transfer_bytes: bytes,
+    phase3_incart_transfer_sha256: str,
     system_selection: Mapping[str, Any],
     system_selection_path: Path,
     system_selection_bytes: bytes,
@@ -1013,6 +1021,12 @@ def _validate_prelabel_contract(
         raise PrelabelGateError("Phase 1 result bytes differ from their frozen SHA-256")
     if sha256_bytes(phase2_result_bytes) != phase2_result_sha256:
         raise PrelabelGateError("Phase 2 result bytes differ from their frozen SHA-256")
+    if (
+        sha256_bytes(phase3_result_bytes) != phase3_result_sha256
+        or sha256_bytes(phase3_incart_transfer_bytes)
+        != phase3_incart_transfer_sha256
+    ):
+        raise PrelabelGateError("Phase 3 result bytes differ from their frozen SHA-256")
     if sha256_bytes(system_selection_bytes) != system_selection_sha256:
         raise PrelabelGateError("system-selection bytes differ from their frozen SHA-256")
     try:
@@ -1021,11 +1035,15 @@ def _validate_prelabel_contract(
             phase1_result_sha256=phase1_result_sha256,
             phase2_result=phase2_result,
             phase2_result_sha256=phase2_result_sha256,
+            phase3_result=phase3_result,
+            phase3_result_sha256=phase3_result_sha256,
+            phase3_incart_transfer=phase3_incart_transfer,
+            phase3_incart_transfer_sha256=phase3_incart_transfer_sha256,
             first_complete_dev_run=first,
         )
     except system_selector.SystemSelectionError as exc:
         raise PrelabelGateError(
-            f"Phase 1/Phase 2 selection inputs are invalid: {exc}"
+            f"Phase 1/2/3 selection inputs are invalid: {exc}"
         ) from exc
     if dict(system_selection) != expected_selection:
         raise PrelabelGateError(
@@ -1056,7 +1074,34 @@ def _validate_prelabel_contract(
     if not isinstance(p1_binding, Mapping):
         raise PrelabelGateError("Phase 1 final-combination binding is missing")
     p2_final_contract = None
-    if expected_selection["route"] == "phase1_eligible":
+    p3_final_contract = None
+    if expected_selection["route"] == "phase1_plus_phase3_readout":
+        if p1_binding.get("combination") != phase1_combination:
+            raise PrelabelGateError("P3 route does not bind the Phase 1 expert combination")
+        final = eligibility.get("selected_system")
+        selected_p3_arm = expected_selection.get("selected_p3_arm")
+        expected_final_arm = f"{selected_p3_arm}_FINAL"
+        if (
+            not isinstance(final, Mapping)
+            or final.get("system_id") != "PHASE1_PLUS_P3_READOUT"
+            or final.get("phase1_combination") != phase1_combination
+            or final.get("p3_arm") != selected_p3_arm
+            or final.get("arm_name") != expected_final_arm
+            or final.get("is_b0") is not False
+        ):
+            raise PrelabelGateError("P3 route lacks its selected-system eligibility binding")
+        p3_final_contract = _validate_p3_final_freeze(
+            final_freeze=final_freeze,
+            repository=repository,
+            expected_phase1_combination=phase1_combination,
+            selected_p3_arm=selected_p3_arm,
+            phase1_result_sha256=phase1_result_sha256,
+            phase2_result_sha256=phase2_result_sha256,
+            phase3_result_sha256=phase3_result_sha256,
+            phase3_incart_transfer_sha256=phase3_incart_transfer_sha256,
+            system_selection_sha256=system_selection_sha256,
+        )
+    elif expected_selection["route"] == "phase1_eligible":
         final = p1_binding
         if (
             final.get("is_b0") is not False
@@ -1153,13 +1198,14 @@ def _validate_prelabel_contract(
         repository=repository,
         allowed_changed_dependency=allowed_evaluator_dependency,
     )
-    if p2_final_contract is not None:
-        for role, descriptor in p2_final_contract["artifacts"].items():
+    selected_final_contract = p3_final_contract or p2_final_contract
+    if selected_final_contract is not None:
+        for role, descriptor in selected_final_contract["artifacts"].items():
             if role == "scorer_contract":
                 continue
             if dependency_hashes.get(descriptor["path"]) != descriptor["sha256"]:
                 raise PrelabelGateError(
-                    f"P2 final-system artifact is absent from frozen dependency inventory: {role}"
+                    f"selected-system artifact is absent from frozen dependency inventory: {role}"
                 )
     required_roles = {
         "streaming_scorer",
@@ -1380,6 +1426,10 @@ def _validate_prelabel_contract(
                 phase1_result_sha256=phase1_result_sha256,
                 phase2_result=phase2_result,
                 phase2_result_sha256=phase2_result_sha256,
+                phase3_result=phase3_result,
+                phase3_result_sha256=phase3_result_sha256,
+                phase3_incart_transfer=phase3_incart_transfer,
+                phase3_incart_transfer_sha256=phase3_incart_transfer_sha256,
                 selection=expected_selection,
                 selection_sha256=system_selection_sha256,
                 derivation_tool_sha256=sha256_file(
@@ -1421,6 +1471,9 @@ def _validate_prelabel_contract(
         != sha256_bytes(audit_summary_bytes)
         or mdd_receipt.get("phase1_result_sha256") != phase1_result_sha256
         or mdd_receipt.get("phase2_result_sha256") != phase2_result_sha256
+        or mdd_receipt.get("phase3_result_sha256") != phase3_result_sha256
+        or mdd_receipt.get("phase3_incart_transfer_sha256")
+        != phase3_incart_transfer_sha256
         or mdd_receipt.get("selection_receipt_sha256") != system_selection_sha256
         or mdd_receipt.get("selected_system") != expected_selection.get("system_id")
         or mdd_receipt.get("derived_group_differences_sha256")
@@ -1439,7 +1492,7 @@ def _validate_prelabel_contract(
         or sha256_bytes(mdd_receipt_bytes) != mdd_receipt_sha256
     ):
         raise PrelabelGateError(
-            "MDD receipt does not bind Phase 1, derived DEV differences, and 62 EDB groups"
+            "MDD receipt does not bind Phase 1/2/3 selection, derived DEV differences, and 62 EDB groups"
         )
 
     contrast = final
@@ -1450,9 +1503,10 @@ def _validate_prelabel_contract(
         or score_receipt.get("system_selection_sha256") != system_selection_sha256
     ):
         raise PrelabelGateError("score receipt is not bound to the selected EDB system")
+    selected_final_contract = p3_final_contract or p2_final_contract
     scorer_contract_descriptor = (
-        p2_final_contract["artifacts"]["scorer_contract"]
-        if p2_final_contract is not None
+        selected_final_contract["artifacts"]["scorer_contract"]
+        if selected_final_contract is not None
         else final_freeze.get("scorer_contract")
     )
     if (
@@ -1502,14 +1556,34 @@ def _validate_prelabel_contract(
         raise PrelabelGateError(
             "score receipt differs from the frozen selected-system scorer contract"
         )
-    if p2_final_contract is not None:
-        model_bundle_sha = p2_final_contract["artifacts"][
+    if p2_final_contract is not None or p3_final_contract is not None:
+        model_bundle_sha = selected_final_contract["artifacts"][
             "three_seed_ensemble_bundle"
         ]["sha256"]
         if (
             score_receipt.get("model_bundle_sha256") != model_bundle_sha
         ):
-            raise PrelabelGateError("score receipt differs from the frozen P2 scorer contract")
+            raise PrelabelGateError(
+                "score receipt differs from the frozen selected-system ensemble contract"
+            )
+    if p3_final_contract is not None:
+        selected_arm = f"{p3_final_contract['selected_p3_arm']}_FINAL"
+        if (
+            scorer_contract.get("selected_p3_arm")
+            != p3_final_contract["selected_p3_arm"]
+            or scorer_contract.get("allowed_arms") != ["B0", selected_arm]
+            or scorer_contract.get("primary_contrast")
+            != {"reference_arm": "B0", "contrast_arm": selected_arm}
+            or score_receipt.get("allowed_arms") != ["B0", selected_arm]
+            or score_receipt.get("primary_contrast")
+            != {"reference_arm": "B0", "contrast_arm": selected_arm}
+            or score_receipt.get("phase3_result_sha256") != phase3_result_sha256
+            or score_receipt.get("phase3_incart_transfer_sha256")
+            != phase3_incart_transfer_sha256
+        ):
+            raise PrelabelGateError(
+                "score receipt/scorer contract do not bind the selected P3 arm"
+            )
     if score_receipt.get("dependency_hashes") != dependency_hashes:
         raise PrelabelGateError("score receipt dependency hashes differ from final freeze")
     if score_receipt.get("final_freeze_receipt_sha256") != final_freeze_sha256:
@@ -1598,6 +1672,8 @@ def _validate_prelabel_contract(
         "eligibility_receipt_sha256": eligibility_sha256,
         "dev_result_artifact_sha256": phase1_result_sha256,
         "phase2_result_sha256": phase2_result_sha256,
+        "phase3_result_sha256": phase3_result_sha256,
+        "phase3_incart_transfer_sha256": phase3_incart_transfer_sha256,
         "system_selection_receipt_sha256": system_selection_sha256,
         "dev_group_differences_sha256": dev_group_differences_sha256,
         "readiness_receipt_sha256": readiness_sha256,
@@ -1619,17 +1695,23 @@ def _validate_prelabel_contract(
     if (
         score_receipt.get("phase2_result_artifact_path")
         != phase2_result_path.resolve().relative_to(repository.resolve()).as_posix()
+        or score_receipt.get("phase3_result_artifact_path")
+        != phase3_result_path.resolve().relative_to(repository.resolve()).as_posix()
+        or score_receipt.get("phase3_incart_transfer_artifact_path")
+        != phase3_incart_transfer_path.resolve().relative_to(repository.resolve()).as_posix()
         or score_receipt.get("system_selection_receipt_path")
         != system_selection_path.resolve().relative_to(repository.resolve()).as_posix()
     ):
         raise PrelabelGateError(
-            "score receipt Phase 2/selection paths differ from frozen artifacts"
+            "score receipt Phase 2/3/selection paths differ from frozen artifacts"
         )
     additional_files = {}
     for path, data in (
         (eligibility_path, eligibility_bytes),
         (phase1_result_path, phase1_result_bytes),
         (phase2_result_path, phase2_result_bytes),
+        (phase3_result_path, phase3_result_bytes),
+        (phase3_incart_transfer_path, phase3_incart_transfer_bytes),
         (system_selection_path, system_selection_bytes),
         (dev_group_differences_path, dev_group_differences_bytes),
         (readiness_path, readiness_bytes),
@@ -2084,6 +2166,206 @@ def _validate_p2_final_freeze(
     return contract
 
 
+def _validate_p3_final_freeze(
+    *,
+    final_freeze: Mapping[str, Any],
+    repository: Path,
+    expected_phase1_combination: str,
+    selected_p3_arm: str,
+    phase1_result_sha256: str,
+    phase2_result_sha256: str,
+    phase3_result_sha256: str,
+    phase3_incart_transfer_sha256: str,
+    system_selection_sha256: str,
+) -> Mapping[str, Any]:
+    """Require the A7 full-pool, three-seed P3 EDB inference bundle."""
+    if selected_p3_arm not in {"P3-RANK", "P3-PATH"}:
+        raise PrelabelGateError("P3 selection has an unknown registered arm")
+    contract = final_freeze.get("p3_edb_contract")
+    if (
+        not isinstance(contract, Mapping)
+        or contract.get("schema_version") != "S7_EDB_P3_FINAL_SYSTEM_FREEZE_V1"
+        or contract.get("status") != "FROZEN"
+        or contract.get("system_id") != "PHASE1_PLUS_P3_READOUT"
+        or contract.get("selected_p3_arm") != selected_p3_arm
+        or contract.get("phase1_combination") != expected_phase1_combination
+        or contract.get("phase1_result_sha256") != phase1_result_sha256
+        or contract.get("phase2_result_sha256") != phase2_result_sha256
+        or contract.get("phase3_result_sha256") != phase3_result_sha256
+        or contract.get("phase3_incart_transfer_sha256")
+        != phase3_incart_transfer_sha256
+        or contract.get("system_selection_sha256") != system_selection_sha256
+        or contract.get("sequence_context_scope") != "FULL_SEQUENCE"
+        or contract.get("edb_segment_count") != SEGMENT_COUNT
+        or contract.get("edb_segment_length_samples") != SEGMENT_LENGTH
+        or contract.get("seed_ids") != ["20261208", "20261209", "20261210"]
+        or contract.get("seed_ensemble") != "mean_probability_of_three_frozen_seeds"
+    ):
+        raise PrelabelGateError(
+            "P3 final-system freeze contract is incomplete or mismatched"
+        )
+    if final_freeze.get("p2_edb_contract") is not None:
+        raise PrelabelGateError("P3 final freeze must not also declare the P2 route")
+    frozen_final = final_freeze.get("final_combination")
+    if not isinstance(frozen_final, Mapping):
+        raise PrelabelGateError("P3 final freeze has no frozen model commit")
+    artifacts = contract.get("artifacts")
+    required_artifacts = {
+        "full_pool_training_data",
+        "b0_expert",
+        "phase1_expert",
+        "seed_20261208_weights",
+        "seed_20261209_weights",
+        "seed_20261210_weights",
+        "three_seed_ensemble_bundle",
+        "full_sequence_context",
+        "edb_inference_contract",
+        "scorer_contract",
+    }
+    if not isinstance(artifacts, Mapping) or set(artifacts) != required_artifacts:
+        raise PrelabelGateError("P3 final-system freeze lacks required artifact roles")
+    seen_paths: set[str] = set()
+    for role, descriptor in artifacts.items():
+        if (
+            not isinstance(descriptor, Mapping)
+            or set(descriptor) != {"path", "sha256"}
+            or not isinstance(descriptor.get("path"), str)
+            or Path(descriptor["path"]).is_absolute()
+            or "\\" in descriptor["path"]
+            or ".." in Path(descriptor["path"]).parts
+            or not SHA256_RE.fullmatch(str(descriptor.get("sha256", "")))
+            or descriptor["path"] in seen_paths
+        ):
+            raise PrelabelGateError(
+                f"P3 final-system artifact descriptor is invalid: {role}"
+            )
+        seen_paths.add(descriptor["path"])
+        artifact_path = (repository / descriptor["path"]).resolve()
+        if (
+            not artifact_path.is_relative_to(repository.resolve())
+            or not artifact_path.is_file()
+            or sha256_file(artifact_path) != descriptor["sha256"]
+        ):
+            raise PrelabelGateError(f"P3 final-system artifact hash differs: {role}")
+
+    dependency_inventory = final_freeze.get("dependencies")
+    if not isinstance(dependency_inventory, list):
+        raise PrelabelGateError("P3 final freeze has no dependency inventory")
+    dependency_hashes = {
+        row["path"]: row["sha256"]
+        for row in dependency_inventory
+        if isinstance(row, Mapping)
+        and isinstance(row.get("path"), str)
+        and isinstance(row.get("sha256"), str)
+    }
+    for role, descriptor in artifacts.items():
+        if role == "scorer_contract":
+            if descriptor["path"] in dependency_hashes:
+                raise PrelabelGateError(
+                    "P3 scorer contract must be frozen by descriptor, not self-listed"
+                )
+        elif dependency_hashes.get(descriptor["path"]) != descriptor["sha256"]:
+            raise PrelabelGateError(
+                f"P3 final-system dependency inventory omits artifact role: {role}"
+            )
+
+    seed_ids = ["20261208", "20261209", "20261210"]
+    seed_hashes = {
+        seed_id: artifacts[f"seed_{seed_id}_weights"]["sha256"]
+        for seed_id in seed_ids
+    }
+    inference = _read_json(repository / artifacts["edb_inference_contract"]["path"])
+    expected_inference = {
+        "schema_version": "S7_EDB_P3_EDB_INFERENCE_CONTRACT_V1",
+        "status": "FROZEN",
+        "system_id": "PHASE1_PLUS_P3_READOUT",
+        "selected_p3_arm": selected_p3_arm,
+        "phase1_combination": expected_phase1_combination,
+        "phase1_result_sha256": phase1_result_sha256,
+        "phase2_result_sha256": phase2_result_sha256,
+        "phase3_result_sha256": phase3_result_sha256,
+        "phase3_incart_transfer_sha256": phase3_incart_transfer_sha256,
+        "system_selection_sha256": system_selection_sha256,
+        "sequence_context_scope": "FULL_SEQUENCE",
+        "edb_segment_count": SEGMENT_COUNT,
+        "edb_segment_length_samples": SEGMENT_LENGTH,
+        "seed_ids": seed_ids,
+        "seed_ensemble": "mean_probability_of_three_frozen_seeds",
+        "seed_weight_sha256_by_id": seed_hashes,
+        "ensemble_bundle_sha256": artifacts["three_seed_ensemble_bundle"]["sha256"],
+        "full_sequence_context_sha256": artifacts["full_sequence_context"]["sha256"],
+    }
+    if inference != expected_inference:
+        raise PrelabelGateError(
+            "P3 EDB inference contract differs from its three-seed/context bundle"
+        )
+
+    scorer_contract = _read_json(repository / artifacts["scorer_contract"]["path"])
+    selected_arm = f"{selected_p3_arm}_FINAL"
+    expected_scorer_fields = {
+        "schema_version": "S7_EDB_FROZEN_SCORER_CONTRACT_V1",
+        "status": "FROZEN",
+        "record_count": EXPECTED_RECORDS,
+        "segments_per_record": SEGMENT_COUNT,
+        "segment_length_samples": SEGMENT_LENGTH,
+        "system_id": "PHASE1_PLUS_P3_READOUT",
+        "frozen_system_commit_sha": frozen_final.get("commit_sha"),
+        "selected_p3_arm": selected_p3_arm,
+        "system_selection_sha256": system_selection_sha256,
+        "phase1_combination": expected_phase1_combination,
+        "phase1_result_sha256": phase1_result_sha256,
+        "phase2_result_sha256": phase2_result_sha256,
+        "phase3_result_sha256": phase3_result_sha256,
+        "phase3_incart_transfer_sha256": phase3_incart_transfer_sha256,
+        "sequence_context_scope": "FULL_SEQUENCE",
+        "seed_ids": seed_ids,
+        "seed_ensemble": "mean_probability_of_three_frozen_seeds",
+        "model_bundle_sha256": artifacts["three_seed_ensemble_bundle"]["sha256"],
+        "full_sequence_context_sha256": artifacts["full_sequence_context"]["sha256"],
+        "edb_inference_contract_sha256": artifacts["edb_inference_contract"]["sha256"],
+        "allowed_arms": ["B0", selected_arm],
+        "primary_contrast": {
+            "reference_arm": "B0",
+            "contrast_arm": selected_arm,
+        },
+    }
+    if any(
+        scorer_contract.get(key) != value
+        for key, value in expected_scorer_fields.items()
+    ):
+        raise PrelabelGateError(
+            "P3 scorer contract does not bind the selected full-sequence ensemble"
+        )
+    scorer_module_path = scorer_contract.get("scorer_module_path")
+    scorer_bindings = scorer_contract.get("score_receipt_bindings")
+    scorer_contract_dir = Path(artifacts["scorer_contract"]["path"]).parent
+    try:
+        expected_bundle_path = Path(
+            artifacts["three_seed_ensemble_bundle"]["path"]
+        ).relative_to(scorer_contract_dir).as_posix()
+        expected_module_dependency_path = (
+            scorer_contract_dir / scorer_module_path
+        ).as_posix()
+    except (TypeError, ValueError) as exc:
+        raise PrelabelGateError(
+            "P3 scorer module/bundle must be relative to the scorer-contract directory"
+        ) from exc
+    if (
+        scorer_contract.get("model_bundle_path") != expected_bundle_path
+        or scorer_contract.get("score_entrypoint_sha256")
+        != sha256_file(HERE / "s7_edb_score_entrypoint.py")
+        or not isinstance(scorer_module_path, str)
+        or dependency_hashes.get(expected_module_dependency_path)
+        != scorer_contract.get("scorer_module_sha256")
+        or not isinstance(scorer_bindings, Mapping)
+        or scorer_bindings.get("dependency_hashes") != dependency_hashes
+    ):
+        raise PrelabelGateError(
+            "P3 scorer contract entrypoint/module/dependency hashes are not frozen"
+        )
+    return contract
+
+
 def _validate_evaluator_amendment_bundle(
     *,
     amendment_id: str,
@@ -2351,6 +2633,8 @@ def _run_unseal_core_impl(
     sanitized_chain_path: Path,
     phase1_result_path: Path,
     phase2_result_path: Path,
+    phase3_result_path: Path,
+    phase3_incart_transfer_path: Path,
     system_selection_path: Path,
     dev_group_differences_path: Path,
     mdd_receipt_path: Path,
@@ -2409,6 +2693,8 @@ def _run_unseal_core_impl(
         "sanitized_chain": sanitized_chain_path,
         "phase1_result": phase1_result_path,
         "phase2_result": phase2_result_path,
+        "phase3_result": phase3_result_path,
+        "phase3_incart_transfer": phase3_incart_transfer_path,
         "system_selection": system_selection_path,
         "dev_group_differences": dev_group_differences_path,
         "mdd_receipt": mdd_receipt_path,
@@ -2453,6 +2739,10 @@ def _run_unseal_core_impl(
     phase1_result = _read_json(phase1_result_path)
     phase2_result_bytes = frozen_receipt_bytes["phase2_result"]
     phase2_result = _read_json(phase2_result_path)
+    phase3_result_bytes = frozen_receipt_bytes["phase3_result"]
+    phase3_result = _read_json(phase3_result_path)
+    phase3_incart_transfer_bytes = frozen_receipt_bytes["phase3_incart_transfer"]
+    phase3_incart_transfer = _read_json(phase3_incart_transfer_path)
     system_selection_bytes = frozen_receipt_bytes["system_selection"]
     system_selection = _read_json(system_selection_path)
     dev_group_differences_bytes = frozen_receipt_bytes["dev_group_differences"]
@@ -2465,6 +2755,8 @@ def _run_unseal_core_impl(
         "eligibility",
         "phase1_result",
         "phase2_result",
+        "phase3_result",
+        "phase3_incart_transfer",
         "system_selection",
         "dev_group_differences",
         "readiness",
@@ -2495,6 +2787,14 @@ def _run_unseal_core_impl(
         phase2_result_path=phase2_result_path,
         phase2_result_bytes=phase2_result_bytes,
         phase2_result_sha256=sha256_bytes(phase2_result_bytes),
+        phase3_result=phase3_result,
+        phase3_result_path=phase3_result_path,
+        phase3_result_bytes=phase3_result_bytes,
+        phase3_result_sha256=sha256_bytes(phase3_result_bytes),
+        phase3_incart_transfer=phase3_incart_transfer,
+        phase3_incart_transfer_path=phase3_incart_transfer_path,
+        phase3_incart_transfer_bytes=phase3_incart_transfer_bytes,
+        phase3_incart_transfer_sha256=sha256_bytes(phase3_incart_transfer_bytes),
         system_selection=system_selection,
         system_selection_path=system_selection_path,
         system_selection_bytes=system_selection_bytes,
@@ -2822,6 +3122,11 @@ def _run_unseal_impl(**kwargs: Any) -> dict[str, Any]:
                         "readiness": kwargs.get("readiness_path"),
                         "sanitized_chain": kwargs.get("sanitized_chain_path"),
                         "phase1_result": kwargs.get("phase1_result_path"),
+                        "phase2_result": kwargs.get("phase2_result_path"),
+                        "phase3_result": kwargs.get("phase3_result_path"),
+                        "phase3_incart_transfer": kwargs.get(
+                            "phase3_incart_transfer_path"
+                        ),
                         "dev_group_differences": kwargs.get(
                             "dev_group_differences_path"
                         ),
@@ -2881,6 +3186,8 @@ def run_unseal(
     sanitized_chain_path: Path,
     phase1_result_path: Path,
     phase2_result_path: Path,
+    phase3_result_path: Path,
+    phase3_incart_transfer_path: Path,
     system_selection_path: Path,
     dev_group_differences_path: Path,
     mdd_receipt_path: Path,
@@ -2906,6 +3213,8 @@ def run_unseal(
         sanitized_chain_path=sanitized_chain_path,
         phase1_result_path=phase1_result_path,
         phase2_result_path=phase2_result_path,
+        phase3_result_path=phase3_result_path,
+        phase3_incart_transfer_path=phase3_incart_transfer_path,
         system_selection_path=system_selection_path,
         dev_group_differences_path=dev_group_differences_path,
         mdd_receipt_path=mdd_receipt_path,
@@ -2943,6 +3252,8 @@ def _recompute_from_persisted_labels_core_impl(
     sanitized_chain_path: Path,
     phase1_result_path: Path,
     phase2_result_path: Path,
+    phase3_result_path: Path,
+    phase3_incart_transfer_path: Path,
     system_selection_path: Path,
     dev_group_differences_path: Path,
     mdd_receipt_path: Path,
@@ -3098,6 +3409,8 @@ def _recompute_from_persisted_labels_core_impl(
         "sanitized_chain": sanitized_chain_path,
         "phase1_result": phase1_result_path,
         "phase2_result": phase2_result_path,
+        "phase3_result": phase3_result_path,
+        "phase3_incart_transfer": phase3_incart_transfer_path,
         "system_selection": system_selection_path,
         "dev_group_differences": dev_group_differences_path,
         "mdd_receipt": mdd_receipt_path,
@@ -3149,6 +3462,10 @@ def _recompute_from_persisted_labels_core_impl(
     phase1_result = _read_json(phase1_result_path)
     phase2_bytes = phase2_result_path.read_bytes()
     phase2_result = _read_json(phase2_result_path)
+    phase3_bytes = phase3_result_path.read_bytes()
+    phase3_result = _read_json(phase3_result_path)
+    phase3_incart_bytes = phase3_incart_transfer_path.read_bytes()
+    phase3_incart_transfer = _read_json(phase3_incart_transfer_path)
     system_selection_bytes = system_selection_path.read_bytes()
     system_selection = _read_json(system_selection_path)
     dev_group_differences_bytes = dev_group_differences_path.read_bytes()
@@ -3283,6 +3600,14 @@ def _recompute_from_persisted_labels_core_impl(
         phase2_result_path=phase2_result_path,
         phase2_result_bytes=phase2_bytes,
         phase2_result_sha256=sha256_bytes(phase2_bytes),
+        phase3_result=phase3_result,
+        phase3_result_path=phase3_result_path,
+        phase3_result_bytes=phase3_bytes,
+        phase3_result_sha256=sha256_bytes(phase3_bytes),
+        phase3_incart_transfer=phase3_incart_transfer,
+        phase3_incart_transfer_path=phase3_incart_transfer_path,
+        phase3_incart_transfer_bytes=phase3_incart_bytes,
+        phase3_incart_transfer_sha256=sha256_bytes(phase3_incart_bytes),
         system_selection=system_selection,
         system_selection_path=system_selection_path,
         system_selection_bytes=system_selection_bytes,
@@ -3642,6 +3967,8 @@ def recompute_from_persisted_labels(
     sanitized_chain_path: Path,
     phase1_result_path: Path,
     phase2_result_path: Path,
+    phase3_result_path: Path,
+    phase3_incart_transfer_path: Path,
     system_selection_path: Path,
     dev_group_differences_path: Path,
     mdd_receipt_path: Path,
@@ -3671,6 +3998,8 @@ def recompute_from_persisted_labels(
         sanitized_chain_path=sanitized_chain_path,
         phase1_result_path=phase1_result_path,
         phase2_result_path=phase2_result_path,
+        phase3_result_path=phase3_result_path,
+        phase3_incart_transfer_path=phase3_incart_transfer_path,
         system_selection_path=system_selection_path,
         dev_group_differences_path=dev_group_differences_path,
         mdd_receipt_path=mdd_receipt_path,
@@ -3791,6 +4120,8 @@ def main() -> int:
     parser.add_argument("--sanitized-chain", type=Path, required=True)
     parser.add_argument("--phase1-result", type=Path, required=True)
     parser.add_argument("--phase2-result", type=Path, required=True)
+    parser.add_argument("--phase3-result", type=Path, required=True)
+    parser.add_argument("--phase3-incart-transfer", type=Path, required=True)
     parser.add_argument("--system-selection", type=Path, required=True)
     parser.add_argument("--dev-group-differences", type=Path, required=True)
     parser.add_argument("--mdd-receipt", type=Path, required=True)
@@ -3850,6 +4181,8 @@ def main() -> int:
         "sanitized_chain_path": args.sanitized_chain,
         "phase1_result_path": args.phase1_result,
         "phase2_result_path": args.phase2_result,
+        "phase3_result_path": args.phase3_result,
+        "phase3_incart_transfer_path": args.phase3_incart_transfer,
         "system_selection_path": args.system_selection,
         "dev_group_differences_path": args.dev_group_differences,
         "mdd_receipt_path": args.mdd_receipt,

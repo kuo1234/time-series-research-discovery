@@ -92,6 +92,10 @@ def derive_selected_system_group_differences(
     phase1_result_sha256: str,
     phase2_result: Mapping[str, Any],
     phase2_result_sha256: str,
+    phase3_result: Mapping[str, Any],
+    phase3_result_sha256: str,
+    phase3_incart_transfer: Mapping[str, Any],
+    phase3_incart_transfer_sha256: str,
     selection: Mapping[str, Any],
     selection_sha256: str,
     derivation_tool_sha256: str,
@@ -100,6 +104,8 @@ def derive_selected_system_group_differences(
     for name, digest in (
         ("Phase 1 result", phase1_result_sha256),
         ("Phase 2 result", phase2_result_sha256),
+        ("Phase 3 result", phase3_result_sha256),
+        ("Phase 3 INCART transfer result", phase3_incart_transfer_sha256),
         ("selection receipt", selection_sha256),
         ("derivation tool", derivation_tool_sha256),
     ):
@@ -114,26 +120,43 @@ def derive_selected_system_group_differences(
         or selection.get("status") != "SELECTED"
         or selection.get("phase1_result_sha256") != phase1_result_sha256
         or selection.get("phase2_result_sha256") != phase2_result_sha256
+        or selection.get("phase3_result_sha256") != phase3_result_sha256
+        or selection.get("phase3_incart_transfer_sha256")
+        != phase3_incart_transfer_sha256
     ):
         raise ValueError("selection receipt is unsupported or not bound to result bytes")
 
     phase1_oof = phase1_result.get("outer", {}).get("oof")
     p2_per_id = phase2_result.get("per_id_metrics")
+    p3_per_id = phase3_result.get("per_id_metrics")
     if (
         phase1_result.get("schema") != PHASE1_SCHEMA
         or phase2_result.get("schema") != selector.PHASE2_SCHEMA
+        or phase3_result.get("schema") != selector.PHASE3_SCHEMA
         or not isinstance(phase1_oof, list)
         or not phase1_oof
         or not isinstance(p2_per_id, Mapping)
+        or not isinstance(p3_per_id, Mapping)
     ):
         raise ValueError("selected-system OOF inputs are missing or unsupported")
 
     system_id = selection.get("system_id")
     use_p2 = system_id == "PHASE1_PLUS_P2_READOUT"
-    if system_id not in {"PHASE1_FINAL", "PHASE1_PLUS_P2_READOUT"}:
+    use_p3 = system_id == "PHASE1_PLUS_P3_READOUT"
+    if system_id not in {
+        "PHASE1_FINAL",
+        "PHASE1_PLUS_P2_READOUT",
+        "PHASE1_PLUS_P3_READOUT",
+    }:
         raise ValueError("selection receipt does not identify a scoreable system")
-    if not use_p2 and system_id != "PHASE1_FINAL":
-        raise ValueError("unsupported selected system")
+    if use_p3:
+        if (
+            selection.get("route") != "phase1_plus_phase3_readout"
+            or selection.get("selected_p3_arm") not in selector.P3_ARMS
+            or selection.get("contrast_arm")
+            != f"{selection.get('selected_p3_arm')}_FINAL"
+        ):
+            raise ValueError("P3 selection receipt does not identify its fixed arm")
 
     group_values: dict[str, list[float]] = defaultdict(list)
     seen: set[str] = set()
@@ -154,7 +177,58 @@ def derive_selected_system_group_differences(
             or not math.isfinite(float(base))
         ):
             raise ValueError("Phase 1 outer OOF row has invalid identity or B0 metric")
-        if use_p2:
+        if use_p3:
+            p3_arm = selection["selected_p3_arm"]
+            try:
+                value = p3_per_id[p3_arm][record_id]["VUS-PR"]
+                p3_base = p3_per_id["B0"][record_id]["VUS-PR"]
+                p3_phase1 = p3_per_id["P1"][record_id]["VUS-PR"]
+                p3_p2 = p3_per_id["P2"][record_id]["VUS-PR"]
+                p2_base = p2_per_id["B0"][record_id]["VUS-PR"]
+                p2_phase1 = p2_per_id["P1"][record_id]["VUS-PR"]
+            except (KeyError, TypeError) as exc:
+                raise ValueError(f"Phase 3 metrics are incomplete for {record_id}") from exc
+            if not all(
+                isinstance(item, (int, float))
+                and not isinstance(item, bool)
+                and math.isfinite(float(item))
+                for item in (value, p3_base, p3_phase1, p3_p2, p2_base, p2_phase1)
+            ):
+                raise ValueError(f"Phase 3 metrics are non-finite for {record_id}")
+            phase1_combo = row.get("combo_VUS-PR")
+            if (
+                not isinstance(phase1_combo, (int, float))
+                or isinstance(phase1_combo, bool)
+                or not math.isclose(
+                    float(p3_phase1),
+                    float(phase1_combo),
+                    rel_tol=1e-12,
+                    abs_tol=1e-12,
+                )
+                or not math.isclose(
+                    float(p3_base),
+                    float(base),
+                    rel_tol=1e-12,
+                    abs_tol=1e-12,
+                )
+                or not math.isclose(
+                    float(p2_base),
+                    float(base),
+                    rel_tol=1e-12,
+                    abs_tol=1e-12,
+                )
+                or not math.isclose(
+                    float(p2_phase1),
+                    float(phase1_combo),
+                    rel_tol=1e-12,
+                    abs_tol=1e-12,
+                )
+            ):
+                raise ValueError(
+                    f"Phase 3 P1/B0 rows do not match the Phase 1 OOF for {record_id}"
+                )
+            delta = float(value) - float(p3_base)
+        elif use_p2:
             try:
                 value = p2_per_id["P2"][record_id]["VUS-PR"]
                 p1_value = p2_per_id["P1"][record_id]["VUS-PR"]
@@ -220,6 +294,12 @@ def derive_selected_system_group_differences(
         for method in ("P2", "P1", "B0")
     ):
         raise ValueError("Phase 2 P2/P1/B0 per-ID cohort differs from Phase 1 OOF")
+    if use_p3 and any(
+        not isinstance(p3_per_id.get(method), Mapping)
+        or set(p3_per_id[method]) != expected_ids
+        for method in ("P3-RANK", "P3-PATH", "P2", "P1", "B0")
+    ):
+        raise ValueError("Phase 3 per-ID cohort differs from Phase 1 OOF")
     differences = [
         math.fsum(group_values[group_id]) / len(group_values[group_id])
         for group_id in sorted(group_values)
@@ -231,6 +311,8 @@ def derive_selected_system_group_differences(
         "source_phase1_schema": PHASE1_SCHEMA,
         "phase1_result_sha256": phase1_result_sha256,
         "phase2_result_sha256": phase2_result_sha256,
+        "phase3_result_sha256": phase3_result_sha256,
+        "phase3_incart_transfer_sha256": phase3_incart_transfer_sha256,
         "selection_receipt_sha256": selection_sha256,
         "selected_system": system_id,
         "selected_contrast_arm": selection.get("contrast_arm"),
@@ -238,7 +320,9 @@ def derive_selected_system_group_differences(
         "group_count": len(differences),
         "record_count": len(seen),
         "aggregation": (
-            "mean outer-OOF (selected_system_VUS-PR - B0_VUS-PR) per source group"
+            "mean outer-OOF (selected P3 arm VUS-PR - B0 VUS-PR) per source group"
+            if use_p3
+            else "mean outer-OOF (selected_system_VUS-PR - B0_VUS-PR) per source group"
         ),
         "group_differences": differences,
     }

@@ -94,6 +94,100 @@ def _write_json(path: Path, value: dict) -> None:
     path.write_text(json.dumps(value, sort_keys=True), encoding="utf-8")
 
 
+def _p3_fixture(phase1_result: dict) -> tuple[dict, dict]:
+    """Minimal machine-readable P3 evaluation and INCART contract fixture."""
+    arms = ("P3-RANK", "P3-PATH")
+    raw_p = {"P3-RANK": 0.2, "P3-PATH": 0.3}
+    ordered = sorted(arms, key=lambda arm: raw_p[arm])
+    holm, running = {}, 0.0
+    for rank, arm in enumerate(ordered):
+        running = max(running, min(1.0, (len(ordered) - rank) * raw_p[arm]))
+        holm[arm] = {
+            "raw_p": raw_p[arm],
+            "holm_adjusted_p": running,
+            "holm_reject_alpha_0_05": running <= 0.05,
+            "holm_rank": rank + 1,
+            "holm_family_size": 2,
+        }
+    oof = phase1_result["outer"]["oof"]
+
+    def summary(delta, low, high):
+        return {
+            "delta": delta,
+            "ci95_low": low,
+            "ci95_high": high,
+            "n_series": len(oof),
+            "n_groups": len({row["group_id"] for row in oof}),
+        }
+
+    primary, secondary = {}, {}
+    per_id = {method: {} for method in ("P1", "B0", "P2", *arms)}
+    for row in oof:
+        sid, base = row["id"], row["B0_VUS-PR"]
+        per_id["B0"][sid] = {"VUS-PR": base}
+        per_id["P1"][sid] = {"VUS-PR": row["combo_VUS-PR"]}
+        per_id["P2"][sid] = {"VUS-PR": base + 0.01}
+        per_id["P3-RANK"][sid] = {"VUS-PR": base + 0.02}
+        per_id["P3-PATH"][sid] = {"VUS-PR": base + 0.03}
+    for arm in arms:
+        primary[arm] = {
+            "left": arm,
+            "metric": "VUS-PR",
+            "overall": summary(0.01, -0.01, 0.03),
+            "strata": {
+                "UCR": summary(-0.01, -0.03, 0.01),
+                "TSB-MULTI": summary(0.0, -0.01, 0.01),
+                "TSB-SINGLE": summary(0.0, -0.01, 0.01),
+            },
+            "raw_p_centered_group_bootstrap": raw_p[arm],
+            "holm": holm[arm],
+            "decision": "P3_NO_GAIN",
+        }
+        secondary[arm] = {
+            "minus_B0": {
+                "left": arm,
+                "metric": "VUS-PR",
+                "overall": summary(0.03, 0.01, 0.05),
+                "strata": {
+                    "UCR": summary(-0.01, -0.03, 0.01),
+                    "TSB-MULTI": summary(0.01, 0.0, 0.02),
+                    "TSB-SINGLE": summary(0.0, -0.01, 0.01),
+                },
+            }
+        }
+    evaluation = {
+        "schema": "s7-p3-oof-evaluation-v1",
+        "cohort_n": len(oof),
+        "primary_arm_minus_P2": primary,
+        "holm_family": {
+            "arms_in_fixed_order": list(arms),
+            "alpha": 0.05,
+            "adjusted_p_values": holm,
+        },
+        "secondary": secondary,
+        "per_id_metrics": per_id,
+    }
+    incart = {
+        arm: {
+            "schema": "s7-p3-incart-transfer-v1",
+            "contrast": f"{arm} - P2",
+            "unit": "patient",
+            "p5_db_bootstrap": {
+                "scope": "INCART",
+                "left": arm,
+                "right": "P2",
+                "n_units": 3,
+                "difference": 0.0,
+                "ci_low_2_5": -0.01,
+                "ci_high_97_5": 0.01,
+            },
+            "custody_owner": "frozen S5-P5 D-B evaluator",
+        }
+        for arm in arms
+    }
+    return evaluation, incart
+
+
 def _orchestrator_prerequisites(root: Path) -> dict[str, Path | dict]:
     repository = root / "repo"
     repository.mkdir(parents=True)
@@ -245,11 +339,22 @@ def _orchestrator_prerequisites(root: Path) -> dict[str, Path | dict]:
     phase2_result_path = repository / "phase2-result.json"
     _write_json(phase2_result_path, phase2_result)
     phase2_bytes = phase2_result_path.read_bytes()
+    phase3_result, phase3_incart = _p3_fixture(phase1_result)
+    phase3_result_path = repository / "phase3-result.json"
+    phase3_incart_path = repository / "phase3-incart-transfer.json"
+    _write_json(phase3_result_path, phase3_result)
+    _write_json(phase3_incart_path, phase3_incart)
+    phase3_bytes = phase3_result_path.read_bytes()
+    phase3_incart_bytes = phase3_incart_path.read_bytes()
     selection = system_selector.select_from_bytes(
         phase1_result=phase1_result,
         phase1_bytes=phase1_bytes,
         phase2_result=phase2_result,
         phase2_bytes=phase2_bytes,
+        phase3_result=phase3_result,
+        phase3_bytes=phase3_bytes,
+        phase3_incart_transfer=phase3_incart,
+        phase3_incart_transfer_bytes=phase3_incart_bytes,
         first_complete_dev_run={
             "complete": True,
             "run_ordinal": 1,
@@ -269,6 +374,12 @@ def _orchestrator_prerequisites(root: Path) -> dict[str, Path | dict]:
         phase1_result_sha256=hashlib.sha256(phase1_bytes).hexdigest(),
         phase2_result=phase2_result,
         phase2_result_sha256=hashlib.sha256(phase2_bytes).hexdigest(),
+        phase3_result=phase3_result,
+        phase3_result_sha256=hashlib.sha256(phase3_bytes).hexdigest(),
+        phase3_incart_transfer=phase3_incart,
+        phase3_incart_transfer_sha256=hashlib.sha256(
+            phase3_incart_bytes
+        ).hexdigest(),
         selection=selection,
         selection_sha256=selection_sha256,
         derivation_tool_sha256=_sha(Path(dev_group_tool.__file__)),
@@ -284,6 +395,8 @@ def _orchestrator_prerequisites(root: Path) -> dict[str, Path | dict]:
         output_path=mdd_receipt_path,
         phase2_result_path=phase2_result_path,
         selection_path=system_selection_path,
+        phase3_result_path=phase3_result_path,
+        phase3_incart_transfer_path=phase3_incart_path,
     )
     eligibility = {
         "schema_version": orchestrator.ELIGIBILITY_SCHEMA,
@@ -423,6 +536,8 @@ def _orchestrator_prerequisites(root: Path) -> dict[str, Path | dict]:
     paths["authorization.json"] = auth_path
     paths["phase1-result.json"] = phase1_result_path
     paths["phase2-result.json"] = phase2_result_path
+    paths["phase3-result.json"] = phase3_result_path
+    paths["phase3-incart-transfer.json"] = phase3_incart_path
     paths["system-selection.json"] = system_selection_path
     paths["dev-group-differences.json"] = dev_group_differences_path
     paths["mdd-receipt.json"] = mdd_receipt_path
@@ -1077,6 +1192,217 @@ class UnsealOrchestratorTests(unittest.TestCase):
                     expected_phase1_combination=phase1_combination,
                     phase1_result_sha256=phase1_sha,
                     phase2_result_sha256=phase2_sha,
+                    system_selection_sha256=selection_sha,
+                )
+
+    def test_p3_final_freeze_requires_full_pool_three_seeds_and_45_segment_contract(self):
+        with tempfile.TemporaryDirectory() as directory:
+            repository = Path(directory)
+            phase1_sha, phase2_sha = "1" * 64, "2" * 64
+            phase3_sha, incart_sha, selection_sha = "3" * 64, "4" * 64, "5" * 64
+            phase1_combination = "COMB"
+            selected_arm = "P3-RANK"
+            seed_ids = ["20261208", "20261209", "20261210"]
+            artifacts, dependencies = {}, {}
+
+            def add_artifact(role, relative, payload):
+                path = repository / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(payload)
+                descriptor = {"path": relative, "sha256": _sha(path)}
+                artifacts[role] = descriptor
+                if role != "scorer_contract":
+                    dependencies[relative] = descriptor["sha256"]
+
+            add_artifact("full_pool_training_data", "p3/train.bin", b"train")
+            add_artifact("b0_expert", "p3/b0.bin", b"b0")
+            add_artifact("phase1_expert", "p3/phase1.bin", b"p1")
+            for seed_id in seed_ids:
+                add_artifact(
+                    f"seed_{seed_id}_weights",
+                    f"p3/seed-{seed_id}.bin",
+                    seed_id.encode(),
+                )
+            add_artifact("three_seed_ensemble_bundle", "p3/ensemble.bin", b"ensemble")
+            add_artifact(
+                "full_sequence_context", "p3/context.bin", b"full-context"
+            )
+            module_path = repository / "p3/scorer.py"
+            module_path.parent.mkdir(parents=True, exist_ok=True)
+            module_path.write_text("# synthetic P3 adapter\n", encoding="utf-8")
+            dependencies["p3/scorer.py"] = _sha(module_path)
+            entrypoint_sha = _sha(
+                Path(orchestrator.__file__).with_name("s7_edb_score_entrypoint.py")
+            )
+            dependencies["p3/score-entrypoint.py"] = entrypoint_sha
+            inference = {
+                "schema_version": "S7_EDB_P3_EDB_INFERENCE_CONTRACT_V1",
+                "status": "FROZEN",
+                "system_id": "PHASE1_PLUS_P3_READOUT",
+                "selected_p3_arm": selected_arm,
+                "phase1_combination": phase1_combination,
+                "phase1_result_sha256": phase1_sha,
+                "phase2_result_sha256": phase2_sha,
+                "phase3_result_sha256": phase3_sha,
+                "phase3_incart_transfer_sha256": incart_sha,
+                "system_selection_sha256": selection_sha,
+                "sequence_context_scope": "FULL_SEQUENCE",
+                "edb_segment_count": 45,
+                "edb_segment_length_samples": 40_000,
+                "seed_ids": seed_ids,
+                "seed_ensemble": "mean_probability_of_three_frozen_seeds",
+                "seed_weight_sha256_by_id": {
+                    seed_id: artifacts[f"seed_{seed_id}_weights"]["sha256"]
+                    for seed_id in seed_ids
+                },
+                "ensemble_bundle_sha256": artifacts[
+                    "three_seed_ensemble_bundle"
+                ]["sha256"],
+                "full_sequence_context_sha256": artifacts[
+                    "full_sequence_context"
+                ]["sha256"],
+            }
+            inference_path = repository / "p3/inference-contract.json"
+            _write_json(inference_path, inference)
+            artifacts["edb_inference_contract"] = {
+                "path": "p3/inference-contract.json",
+                "sha256": _sha(inference_path),
+            }
+            dependencies["p3/inference-contract.json"] = _sha(inference_path)
+            selected_final_arm = f"{selected_arm}_FINAL"
+            scorer_contract = {
+                "schema_version": "S7_EDB_FROZEN_SCORER_CONTRACT_V1",
+                "status": "FROZEN",
+                "record_count": 89,
+                "segments_per_record": 45,
+                "segment_length_samples": 40_000,
+                "system_id": "PHASE1_PLUS_P3_READOUT",
+                "frozen_system_commit_sha": "a" * 40,
+                "selected_p3_arm": selected_arm,
+                "system_selection_sha256": selection_sha,
+                "phase1_combination": phase1_combination,
+                "phase1_result_sha256": phase1_sha,
+                "phase2_result_sha256": phase2_sha,
+                "phase3_result_sha256": phase3_sha,
+                "phase3_incart_transfer_sha256": incart_sha,
+                "sequence_context_scope": "FULL_SEQUENCE",
+                "seed_ids": seed_ids,
+                "seed_ensemble": "mean_probability_of_three_frozen_seeds",
+                "model_bundle_path": "ensemble.bin",
+                "model_bundle_sha256": artifacts["three_seed_ensemble_bundle"]["sha256"],
+                "full_sequence_context_sha256": artifacts["full_sequence_context"][
+                    "sha256"
+                ],
+                "edb_inference_contract_sha256": artifacts[
+                    "edb_inference_contract"
+                ]["sha256"],
+                "score_entrypoint_sha256": entrypoint_sha,
+                "scorer_module_path": "scorer.py",
+                "scorer_module_sha256": _sha(module_path),
+                "allowed_arms": ["B0", selected_final_arm],
+                "primary_contrast": {
+                    "reference_arm": "B0",
+                    "contrast_arm": selected_final_arm,
+                },
+                "score_receipt_bindings": {
+                    "dependency_hashes": dict(dependencies)
+                },
+            }
+            scorer_contract_path = repository / "p3/scorer-contract.json"
+            _write_json(scorer_contract_path, scorer_contract)
+            artifacts["scorer_contract"] = {
+                "path": "p3/scorer-contract.json",
+                "sha256": _sha(scorer_contract_path),
+            }
+            final_freeze = {
+                "schema_version": orchestrator.FINAL_FREEZE_SCHEMA,
+                "status": "FROZEN",
+                "final_combination": {
+                    "commit_sha": "a" * 40,
+                    "arm_name": selected_final_arm,
+                },
+                "dependencies": [
+                    {"path": path, "sha256": digest}
+                    for path, digest in sorted(dependencies.items())
+                ],
+                "p3_edb_contract": {
+                    "schema_version": "S7_EDB_P3_FINAL_SYSTEM_FREEZE_V1",
+                    "status": "FROZEN",
+                    "system_id": "PHASE1_PLUS_P3_READOUT",
+                    "selected_p3_arm": selected_arm,
+                    "phase1_combination": phase1_combination,
+                    "phase1_result_sha256": phase1_sha,
+                    "phase2_result_sha256": phase2_sha,
+                    "phase3_result_sha256": phase3_sha,
+                    "phase3_incart_transfer_sha256": incart_sha,
+                    "system_selection_sha256": selection_sha,
+                    "sequence_context_scope": "FULL_SEQUENCE",
+                    "edb_segment_count": 45,
+                    "edb_segment_length_samples": 40_000,
+                    "seed_ids": seed_ids,
+                    "seed_ensemble": "mean_probability_of_three_frozen_seeds",
+                    "artifacts": artifacts,
+                },
+            }
+            validated = orchestrator._validate_p3_final_freeze(
+                final_freeze=final_freeze,
+                repository=repository,
+                expected_phase1_combination=phase1_combination,
+                selected_p3_arm=selected_arm,
+                phase1_result_sha256=phase1_sha,
+                phase2_result_sha256=phase2_sha,
+                phase3_result_sha256=phase3_sha,
+                phase3_incart_transfer_sha256=incart_sha,
+                system_selection_sha256=selection_sha,
+            )
+            self.assertEqual(validated["selected_p3_arm"], selected_arm)
+
+            p3_contract = final_freeze["p3_edb_contract"]
+            for key, bad_value in (
+                ("selected_p3_arm", "P3-PATH"),
+                ("phase3_result_sha256", "f" * 64),
+                ("sequence_context_scope", "WINDOW_ONLY"),
+                ("edb_segment_count", 44),
+                ("seed_ids", seed_ids[:2]),
+                ("seed_ensemble", "single_seed"),
+            ):
+                original = p3_contract[key]
+                p3_contract[key] = bad_value
+                with self.subTest(freeze_field=key):
+                    with self.assertRaisesRegex(
+                        orchestrator.PrelabelGateError,
+                        "P3 final-system freeze contract is incomplete or mismatched",
+                    ):
+                        orchestrator._validate_p3_final_freeze(
+                            final_freeze=final_freeze,
+                            repository=repository,
+                            expected_phase1_combination=phase1_combination,
+                            selected_p3_arm=selected_arm,
+                            phase1_result_sha256=phase1_sha,
+                            phase2_result_sha256=phase2_sha,
+                            phase3_result_sha256=phase3_sha,
+                            phase3_incart_transfer_sha256=incart_sha,
+                            system_selection_sha256=selection_sha,
+                        )
+                p3_contract[key] = original
+
+            _write_json(
+                inference_path,
+                {**inference, "sequence_context_scope": "WINDOW_ONLY"},
+            )
+            with self.assertRaisesRegex(
+                orchestrator.PrelabelGateError,
+                "P3 final-system artifact hash differs: edb_inference_contract",
+            ):
+                orchestrator._validate_p3_final_freeze(
+                    final_freeze=final_freeze,
+                    repository=repository,
+                    expected_phase1_combination=phase1_combination,
+                    selected_p3_arm=selected_arm,
+                    phase1_result_sha256=phase1_sha,
+                    phase2_result_sha256=phase2_sha,
+                    phase3_result_sha256=phase3_sha,
+                    phase3_incart_transfer_sha256=incart_sha,
                     system_selection_sha256=selection_sha,
                 )
 
@@ -1748,10 +2074,16 @@ class UnsealOrchestratorTests(unittest.TestCase):
             "model_roster_receipt_sha256": _sha(roster_receipt_path),
             "dev_result_artifact_path": "phase1-result.json",
             "phase2_result_artifact_path": "phase2-result.json",
+            "phase3_result_artifact_path": "phase3-result.json",
+            "phase3_incart_transfer_artifact_path": "phase3-incart-transfer.json",
             "system_selection_receipt_path": "system-selection.json",
             "eligibility_receipt_sha256": _sha(prereqs["eligibility.json"]),
             "dev_result_artifact_sha256": _sha(prereqs["phase1-result.json"]),
             "phase2_result_sha256": _sha(prereqs["phase2-result.json"]),
+            "phase3_result_sha256": _sha(prereqs["phase3-result.json"]),
+            "phase3_incart_transfer_sha256": _sha(
+                prereqs["phase3-incart-transfer.json"]
+            ),
             "system_selection_receipt_sha256": _sha(
                 prereqs["system-selection.json"]
             ),
@@ -1867,6 +2199,8 @@ class UnsealOrchestratorTests(unittest.TestCase):
             "sanitized_chain_path": prereqs["sanitized.json"],
             "phase1_result_path": prereqs["phase1-result.json"],
             "phase2_result_path": prereqs["phase2-result.json"],
+            "phase3_result_path": prereqs["phase3-result.json"],
+            "phase3_incart_transfer_path": prereqs["phase3-incart-transfer.json"],
             "system_selection_path": prereqs["system-selection.json"],
             "dev_group_differences_path": prereqs["dev-group-differences.json"],
             "mdd_receipt_path": prereqs["mdd-receipt.json"],
@@ -2345,6 +2679,10 @@ class UnsealOrchestratorTests(unittest.TestCase):
                 sanitized_chain_path=prereqs["sanitized.json"],
                 phase1_result_path=prereqs["phase1-result.json"],
                 phase2_result_path=prereqs["phase2-result.json"],
+                phase3_result_path=prereqs["phase3-result.json"],
+                phase3_incart_transfer_path=prereqs[
+                    "phase3-incart-transfer.json"
+                ],
                 system_selection_path=prereqs["system-selection.json"],
                 dev_group_differences_path=prereqs["dev-group-differences.json"],
                 mdd_receipt_path=prereqs["mdd-receipt.json"],
@@ -2643,6 +2981,10 @@ class UnsealOrchestratorTests(unittest.TestCase):
                 "sanitized_chain_path": prereqs["sanitized.json"],
                 "phase1_result_path": prereqs["phase1-result.json"],
                 "phase2_result_path": prereqs["phase2-result.json"],
+                "phase3_result_path": prereqs["phase3-result.json"],
+                "phase3_incart_transfer_path": prereqs[
+                    "phase3-incart-transfer.json"
+                ],
                 "system_selection_path": prereqs["system-selection.json"],
                 "dev_group_differences_path": prereqs["dev-group-differences.json"],
                 "mdd_receipt_path": prereqs["mdd-receipt.json"],

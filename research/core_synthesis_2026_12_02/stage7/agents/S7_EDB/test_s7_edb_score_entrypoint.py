@@ -34,6 +34,164 @@ class SyntheticScoringAdapter:
 
 
 class ScoreEntrypointTests(unittest.TestCase):
+    def test_p3_scorer_contract_binds_full_sequence_three_seed_inference(self):
+        with tempfile.TemporaryDirectory() as directory:
+            repository = Path(directory)
+            artifacts, dependencies = {}, {}
+            seeds = ["20261208", "20261209", "20261210"]
+
+            def add_artifact(role, relative, payload):
+                path = repository / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(payload)
+                descriptor = {"path": relative, "sha256": _sha(path)}
+                artifacts[role] = descriptor
+                if role != "scorer_contract":
+                    dependencies[relative] = descriptor["sha256"]
+
+            add_artifact("full_pool_training_data", "p3/train.bin", b"train")
+            add_artifact("b0_expert", "p3/b0.bin", b"b0")
+            add_artifact("phase1_expert", "p3/p1.bin", b"p1")
+            for seed in seeds:
+                add_artifact(f"seed_{seed}_weights", f"p3/{seed}.bin", seed.encode())
+            add_artifact("three_seed_ensemble_bundle", "p3/ensemble.bin", b"ensemble")
+            add_artifact("full_sequence_context", "p3/context.bin", b"context")
+            selected_arm = "P3-PATH"
+            shared = {
+                "system_id": "PHASE1_PLUS_P3_READOUT",
+                "selected_p3_arm": selected_arm,
+                "phase1_combination": "COMB",
+                "phase1_result_sha256": "1" * 64,
+                "phase2_result_sha256": "2" * 64,
+                "phase3_result_sha256": "3" * 64,
+                "phase3_incart_transfer_sha256": "4" * 64,
+                "system_selection_sha256": "5" * 64,
+                "sequence_context_scope": "FULL_SEQUENCE",
+                "seed_ids": seeds,
+                "seed_ensemble": "mean_probability_of_three_frozen_seeds",
+            }
+            inference = {
+                "schema_version": "S7_EDB_P3_EDB_INFERENCE_CONTRACT_V1",
+                "status": "FROZEN",
+                **shared,
+                "edb_segment_count": entrypoint.SEGMENT_COUNT,
+                "edb_segment_length_samples": entrypoint.SEGMENT_LENGTH,
+                "seed_weight_sha256_by_id": {
+                    seed: artifacts[f"seed_{seed}_weights"]["sha256"]
+                    for seed in seeds
+                },
+                "ensemble_bundle_sha256": artifacts[
+                    "three_seed_ensemble_bundle"
+                ]["sha256"],
+                "full_sequence_context_sha256": artifacts[
+                    "full_sequence_context"
+                ]["sha256"],
+            }
+            inference_path = repository / "p3/inference.json"
+            inference_path.parent.mkdir(parents=True, exist_ok=True)
+            inference_path.write_text(json.dumps(inference), encoding="utf-8")
+            artifacts["edb_inference_contract"] = {
+                "path": "p3/inference.json",
+                "sha256": _sha(inference_path),
+            }
+            dependencies["p3/inference.json"] = _sha(inference_path)
+            module_path = repository / "p3/adapter.py"
+            module_path.write_text("# adapter\n", encoding="utf-8")
+            dependencies["p3/adapter.py"] = _sha(module_path)
+            contract = {
+                **shared,
+                "model_bundle_path": "ensemble.bin",
+                "model_bundle_sha256": artifacts["three_seed_ensemble_bundle"]["sha256"],
+                "full_sequence_context_sha256": artifacts["full_sequence_context"][
+                    "sha256"
+                ],
+                "edb_inference_contract_sha256": artifacts[
+                    "edb_inference_contract"
+                ]["sha256"],
+                "score_entrypoint_sha256": _sha(Path(entrypoint.__file__)),
+                "scorer_module_path": "adapter.py",
+                "scorer_module_sha256": _sha(module_path),
+                "allowed_arms": ["B0", f"{selected_arm}_FINAL"],
+                "primary_contrast": {
+                    "reference_arm": "B0",
+                    "contrast_arm": f"{selected_arm}_FINAL",
+                },
+                "score_receipt_bindings": {
+                    "dependency_hashes": dict(dependencies)
+                },
+            }
+            contract_path = repository / "p3/scorer-contract.json"
+            contract_path.write_text(json.dumps(contract), encoding="utf-8")
+            artifacts["scorer_contract"] = {
+                "path": "p3/scorer-contract.json",
+                "sha256": _sha(contract_path),
+            }
+            final_freeze = {
+                "p3_edb_contract": {
+                    "schema_version": "S7_EDB_P3_FINAL_SYSTEM_FREEZE_V1",
+                    "status": "FROZEN",
+                    **shared,
+                    "edb_segment_count": entrypoint.SEGMENT_COUNT,
+                    "edb_segment_length_samples": entrypoint.SEGMENT_LENGTH,
+                    "artifacts": artifacts,
+                }
+            }
+            entrypoint._validate_p3_score_contract(
+                contract=contract,
+                final_freeze=final_freeze,
+                repository=repository,
+                dependency_hashes=dependencies,
+            )
+            for key, bad_value, message in (
+                (
+                    "selected_p3_arm",
+                    "P3-RANK",
+                    "P3 scorer contract does not bind the full-sequence",
+                ),
+                (
+                    "phase3_result_sha256",
+                    "f" * 64,
+                    "P3 scorer contract does not bind the full-sequence",
+                ),
+                (
+                    "model_bundle_path",
+                    "../ensemble.bin",
+                    "P3 scorer contract does not bind its selected ensemble",
+                ),
+                (
+                    "allowed_arms",
+                    ["B0", "P3-RANK_FINAL"],
+                    "P3 scorer contract does not bind its selected ensemble",
+                ),
+            ):
+                original = contract[key]
+                contract[key] = bad_value
+                with self.subTest(contract_field=key):
+                    with self.assertRaisesRegex(
+                        entrypoint.ScoreEntrypointError, message
+                    ):
+                        entrypoint._validate_p3_score_contract(
+                            contract=contract,
+                            final_freeze=final_freeze,
+                            repository=repository,
+                            dependency_hashes=dependencies,
+                        )
+                contract[key] = original
+            inference_path.write_text(
+                json.dumps({**inference, "sequence_context_scope": "WINDOW_ONLY"}),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(
+                entrypoint.ScoreEntrypointError,
+                "P3 artifact hash differs: edb_inference_contract",
+            ):
+                entrypoint._validate_p3_score_contract(
+                    contract=contract,
+                    final_freeze=final_freeze,
+                    repository=repository,
+                    dependency_hashes=dependencies,
+                )
+
     def test_grid_rejects_nonfinite_scores_wrong_window_and_missing_cell(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -188,6 +346,10 @@ class ScoreEntrypointTests(unittest.TestCase):
                 "dev_result_artifact_path": "phase1.json",
                 "phase2_result_sha256": "5" * 64,
                 "phase2_result_artifact_path": "phase2.json",
+                "phase3_result_sha256": "b" * 64,
+                "phase3_result_artifact_path": "phase3.json",
+                "phase3_incart_transfer_sha256": "c" * 64,
+                "phase3_incart_transfer_artifact_path": "phase3-incart.json",
                 "system_selection_receipt_sha256": selection_sha,
                 "system_selection_receipt_path": "selection.json",
                 "dev_group_differences_sha256": "6" * 64,
@@ -201,6 +363,10 @@ class ScoreEntrypointTests(unittest.TestCase):
             phase1_path.write_text('{"schema":"synthetic"}\n', encoding="utf-8")
             phase2_path = root / "phase2.json"
             phase2_path.write_text('{"schema":"synthetic"}\n', encoding="utf-8")
+            phase3_path = root / "phase3.json"
+            phase3_path.write_text('{"schema":"synthetic"}\n', encoding="utf-8")
+            incart_path = root / "phase3-incart.json"
+            incart_path.write_text('{"schema":"synthetic"}\n', encoding="utf-8")
             selection_path = root / "selection.json"
             selection = {
                 "system_id": "PHASE1_FINAL",
@@ -241,6 +407,8 @@ class ScoreEntrypointTests(unittest.TestCase):
             }
             bindings["dev_result_artifact_sha256"] = _sha(phase1_path)
             bindings["phase2_result_sha256"] = _sha(phase2_path)
+            bindings["phase3_result_sha256"] = _sha(phase3_path)
+            bindings["phase3_incart_transfer_sha256"] = _sha(incart_path)
             bindings["system_selection_receipt_sha256"] = _sha(selection_path)
             contract_path.write_text(
                 json.dumps(contract, sort_keys=True), encoding="utf-8"

@@ -305,6 +305,7 @@ def _validate_p2_score_contract(
         or p2_freeze.get("schema_version") != "S7_EDB_P2_FINAL_SYSTEM_FREEZE_V1"
         or p2_freeze.get("status") != "FROZEN"
         or p2_freeze.get("system_id") != "PHASE1_PLUS_P2_READOUT"
+        or final_freeze.get("p3_edb_contract") is not None
     ):
         raise ScoreEntrypointError("P2 selection lacks its final-system freeze contract")
     expected_shared_fields = {
@@ -439,6 +440,180 @@ def _validate_p2_score_contract(
         )
 
 
+def _validate_p3_score_contract(
+    *,
+    contract: Mapping[str, Any],
+    final_freeze: Mapping[str, Any],
+    repository: Path,
+    dependency_hashes: Mapping[str, str],
+) -> None:
+    """Bind the selected P3 full-sequence, three-seed ensemble before load."""
+    freeze = final_freeze.get("p3_edb_contract")
+    if (
+        not isinstance(freeze, Mapping)
+        or freeze.get("schema_version") != "S7_EDB_P3_FINAL_SYSTEM_FREEZE_V1"
+        or freeze.get("status") != "FROZEN"
+        or freeze.get("system_id") != "PHASE1_PLUS_P3_READOUT"
+        or final_freeze.get("p2_edb_contract") is not None
+    ):
+        raise ScoreEntrypointError("P3 selection lacks its final-system freeze contract")
+    selected_arm = freeze.get("selected_p3_arm")
+    if selected_arm not in {"P3-RANK", "P3-PATH"}:
+        raise ScoreEntrypointError("P3 freeze identifies an unknown selected arm")
+    expected_shared = {
+        "system_id": "PHASE1_PLUS_P3_READOUT",
+        "selected_p3_arm": selected_arm,
+        "phase1_combination": freeze.get("phase1_combination"),
+        "phase1_result_sha256": freeze.get("phase1_result_sha256"),
+        "phase2_result_sha256": freeze.get("phase2_result_sha256"),
+        "phase3_result_sha256": freeze.get("phase3_result_sha256"),
+        "phase3_incart_transfer_sha256": freeze.get(
+            "phase3_incart_transfer_sha256"
+        ),
+        "system_selection_sha256": freeze.get("system_selection_sha256"),
+        "sequence_context_scope": "FULL_SEQUENCE",
+        "seed_ids": ["20261208", "20261209", "20261210"],
+        "seed_ensemble": "mean_probability_of_three_frozen_seeds",
+    }
+    if (
+        freeze.get("sequence_context_scope") != "FULL_SEQUENCE"
+        or freeze.get("edb_segment_count") != SEGMENT_COUNT
+        or freeze.get("edb_segment_length_samples") != SEGMENT_LENGTH
+        or any(
+            not isinstance(freeze.get(key), str) or not freeze.get(key)
+            for key in ("phase1_combination",)
+        )
+        or any(
+            not SHA256_RE.fullmatch(str(freeze.get(key, "")))
+            for key in (
+                "phase1_result_sha256",
+                "phase2_result_sha256",
+                "phase3_result_sha256",
+                "phase3_incart_transfer_sha256",
+                "system_selection_sha256",
+            )
+        )
+        or freeze.get("seed_ids") != expected_shared["seed_ids"]
+        or freeze.get("seed_ensemble") != expected_shared["seed_ensemble"]
+        or any(contract.get(key) != value for key, value in expected_shared.items())
+    ):
+        raise ScoreEntrypointError(
+            "P3 scorer contract does not bind the full-sequence three-seed ensemble"
+        )
+    artifacts = freeze.get("artifacts")
+    required_roles = {
+        "full_pool_training_data",
+        "b0_expert",
+        "phase1_expert",
+        "seed_20261208_weights",
+        "seed_20261209_weights",
+        "seed_20261210_weights",
+        "three_seed_ensemble_bundle",
+        "full_sequence_context",
+        "edb_inference_contract",
+        "scorer_contract",
+    }
+    if not isinstance(artifacts, Mapping) or set(artifacts) != required_roles:
+        raise ScoreEntrypointError("P3 freeze artifact-role inventory is incomplete")
+    verified = {}
+    seen_paths = set()
+    for role, descriptor in artifacts.items():
+        if (
+            not isinstance(descriptor, Mapping)
+            or set(descriptor) != {"path", "sha256"}
+            or not isinstance(descriptor.get("path"), str)
+            or Path(descriptor["path"]).is_absolute()
+            or "\\" in descriptor["path"]
+            or ".." in Path(descriptor["path"]).parts
+            or descriptor["path"] in seen_paths
+            or not SHA256_RE.fullmatch(str(descriptor.get("sha256", "")))
+        ):
+            raise ScoreEntrypointError(f"P3 artifact descriptor is invalid: {role}")
+        seen_paths.add(descriptor["path"])
+        artifact_path = _safe_relative(repository, descriptor["path"], f"P3 {role}")
+        if not artifact_path.is_file() or _sha256_file(artifact_path) != descriptor["sha256"]:
+            raise ScoreEntrypointError(f"P3 artifact hash differs: {role}")
+        verified[role] = dict(descriptor)
+        if role != "scorer_contract" and dependency_hashes.get(
+            descriptor["path"]
+        ) != descriptor["sha256"]:
+            raise ScoreEntrypointError(
+                f"P3 frozen artifact is absent from dependency inventory: {role}"
+            )
+    seed_ids = ("20261208", "20261209", "20261210")
+    inference = _load_object(
+        _safe_relative(
+            repository,
+            verified["edb_inference_contract"]["path"],
+            "P3 EDB inference contract",
+        ),
+        "P3 EDB inference contract",
+    )
+    expected_inference = {
+        "schema_version": "S7_EDB_P3_EDB_INFERENCE_CONTRACT_V1",
+        "status": "FROZEN",
+        **expected_shared,
+        "edb_segment_count": SEGMENT_COUNT,
+        "edb_segment_length_samples": SEGMENT_LENGTH,
+        "seed_weight_sha256_by_id": {
+            seed_id: verified[f"seed_{seed_id}_weights"]["sha256"]
+            for seed_id in seed_ids
+        },
+        "ensemble_bundle_sha256": verified["three_seed_ensemble_bundle"]["sha256"],
+        "full_sequence_context_sha256": verified["full_sequence_context"]["sha256"],
+    }
+    if inference != expected_inference:
+        raise ScoreEntrypointError(
+            "P3 inference contract differs from the frozen seed/context artifacts"
+        )
+    final_arm = f"{selected_arm}_FINAL"
+    bundle = verified["three_seed_ensemble_bundle"]
+    scorer_contract_path = Path(verified["scorer_contract"]["path"])
+    scorer_contract_dir = scorer_contract_path.parent
+    try:
+        expected_bundle_path = Path(bundle["path"]).relative_to(
+            scorer_contract_dir
+        ).as_posix()
+    except ValueError as exc:
+        raise ScoreEntrypointError(
+            "P3 ensemble bundle must be under the scorer-contract directory"
+        ) from exc
+    if (
+        contract.get("model_bundle_path") != expected_bundle_path
+        or contract.get("model_bundle_sha256") != bundle["sha256"]
+        or contract.get("full_sequence_context_sha256")
+        != verified["full_sequence_context"]["sha256"]
+        or contract.get("edb_inference_contract_sha256")
+        != verified["edb_inference_contract"]["sha256"]
+        or contract.get("score_entrypoint_sha256")
+        != _sha256_file(Path(__file__).resolve())
+        or contract.get("allowed_arms") != ["B0", final_arm]
+        or contract.get("primary_contrast")
+        != {"reference_arm": "B0", "contrast_arm": final_arm}
+    ):
+        raise ScoreEntrypointError(
+            "P3 scorer contract does not bind its selected ensemble/entrypoint"
+        )
+    module_relative = contract.get("scorer_module_path")
+    scorer_bindings = contract.get("score_receipt_bindings")
+    try:
+        module_dependency_path = (
+            scorer_contract_dir / module_relative
+        ).as_posix()
+    except TypeError as exc:
+        raise ScoreEntrypointError("P3 scorer module path is malformed") from exc
+    if (
+        not isinstance(module_relative, str)
+        or dependency_hashes.get(module_dependency_path)
+        != contract.get("scorer_module_sha256")
+        or not isinstance(scorer_bindings, Mapping)
+        or scorer_bindings.get("dependency_hashes") != dict(dependency_hashes)
+    ):
+        raise ScoreEntrypointError(
+            "P3 scorer module or dependency inventory is not frozen"
+        )
+
+
 def run_score_process(
     *,
     repository_root: Path,
@@ -533,6 +708,10 @@ def run_score_process(
             "dev_result_artifact_path",
             "phase2_result_sha256",
             "phase2_result_artifact_path",
+            "phase3_result_sha256",
+            "phase3_result_artifact_path",
+            "phase3_incart_transfer_sha256",
+            "phase3_incart_transfer_artifact_path",
             "system_selection_receipt_sha256",
             "system_selection_receipt_path",
             "dev_group_differences_sha256",
@@ -550,6 +729,8 @@ def run_score_process(
                     "dependency_hashes",
                     "dev_result_artifact_path",
                     "phase2_result_artifact_path",
+                    "phase3_result_artifact_path",
+                    "phase3_incart_transfer_artifact_path",
                     "system_selection_receipt_path",
                 }
             )
@@ -607,14 +788,20 @@ def run_score_process(
                 "final freeze does not bind this fixed scorer entrypoint"
             )
         p2_freeze = final_freeze.get("p2_edb_contract")
-        p2_artifacts = (
-            p2_freeze.get("artifacts")
+        p3_freeze = final_freeze.get("p3_edb_contract")
+        selected_freeze = (
+            p2_freeze
             if isinstance(p2_freeze, Mapping)
+            else p3_freeze if isinstance(p3_freeze, Mapping) else None
+        )
+        selected_artifacts = (
+            selected_freeze.get("artifacts")
+            if isinstance(selected_freeze, Mapping)
             else None
         )
         contract_descriptor = (
-            p2_artifacts.get("scorer_contract")
-            if isinstance(p2_artifacts, Mapping)
+            selected_artifacts.get("scorer_contract")
+            if isinstance(selected_artifacts, Mapping)
             else final_freeze.get("scorer_contract")
         )
         contract_relative = contract_file.relative_to(repository).as_posix()
@@ -631,6 +818,8 @@ def run_score_process(
         for key in (
             "dev_result_artifact_path",
             "phase2_result_artifact_path",
+            "phase3_result_artifact_path",
+            "phase3_incart_transfer_artifact_path",
             "system_selection_receipt_path",
         ):
             path_value = bindings.get(key)
@@ -644,6 +833,11 @@ def run_score_process(
         for path_key, sha_key in (
             ("dev_result_artifact_path", "dev_result_artifact_sha256"),
             ("phase2_result_artifact_path", "phase2_result_sha256"),
+            ("phase3_result_artifact_path", "phase3_result_sha256"),
+            (
+                "phase3_incart_transfer_artifact_path",
+                "phase3_incart_transfer_sha256",
+            ),
             ("system_selection_receipt_path", "system_selection_receipt_sha256"),
         ):
             bound_path = _safe_relative(repository, bindings[path_key], path_key)
@@ -713,9 +907,25 @@ def run_score_process(
                 repository=repository,
                 dependency_hashes=frozen_dependency_hashes,
             )
+        elif contract.get("system_id") == "PHASE1_PLUS_P3_READOUT":
+            if (
+                contract.get("selected_p3_arm") != selection.get("selected_p3_arm")
+                or final_combination.get("arm_name")
+                != f"{selection.get('selected_p3_arm')}_FINAL"
+            ):
+                raise ScoreEntrypointError(
+                    "P3 scorer contract differs from the selected P3 arm"
+                )
+            _validate_p3_score_contract(
+                contract=contract,
+                final_freeze=final_freeze,
+                repository=repository,
+                dependency_hashes=frozen_dependency_hashes,
+            )
         elif (
             contract.get("system_id") != "PHASE1_FINAL"
             or final_freeze.get("p2_edb_contract") is not None
+            or final_freeze.get("p3_edb_contract") is not None
         ):
             raise ScoreEntrypointError(
                 "scorer contract system ID differs from the final-freeze route"

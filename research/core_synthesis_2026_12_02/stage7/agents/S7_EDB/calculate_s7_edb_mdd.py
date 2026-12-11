@@ -21,6 +21,8 @@ def create_mdd_receipt(
     output_path: Path,
     phase2_result_path: Path | None = None,
     selection_path: Path | None = None,
+    phase3_result_path: Path | None = None,
+    phase3_incart_transfer_path: Path | None = None,
 ) -> dict[str, Any]:
     phase1_bytes = phase1_result_path.read_bytes()
     derived_bytes = dev_group_differences_path.read_bytes()
@@ -43,7 +45,13 @@ def create_mdd_receipt(
     ).hexdigest()
     if (phase2_result_path is None) != (selection_path is None):
         raise ValueError("Phase 2 result and system-selection receipt must be supplied together")
+    if (phase3_result_path is None) != (phase3_incart_transfer_path is None):
+        raise ValueError(
+            "Phase 3 evaluation and INCART transfer results must be supplied together"
+        )
     if phase2_result_path is None:
+        if phase3_result_path is not None:
+            raise ValueError("Phase 3 selection inputs require Phase 2 and selection inputs")
         expected_derived = dev_groups.derive_group_differences(
             phase1_result,
             phase1_result_sha256=phase1_sha256,
@@ -52,22 +60,41 @@ def create_mdd_receipt(
         phase2_sha256 = None
         selection_sha256 = None
     else:
+        if phase3_result_path is None:
+            raise ValueError(
+                "A7 selected-system MDD requires Phase 3 evaluation and INCART result inputs"
+            )
         phase2_bytes = phase2_result_path.read_bytes()
         selection_bytes = selection_path.read_bytes()
+        phase3_bytes = phase3_result_path.read_bytes()
+        phase3_incart_bytes = phase3_incart_transfer_path.read_bytes()
         try:
             phase2_result = json.loads(phase2_bytes)
             selection = json.loads(selection_bytes)
+            phase3_result = json.loads(phase3_bytes)
+            phase3_incart = json.loads(phase3_incart_bytes)
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-            raise ValueError("invalid Phase 2/system-selection JSON") from exc
-        if not isinstance(phase2_result, dict) or not isinstance(selection, dict):
+            raise ValueError("invalid Phase 2/3/system-selection JSON") from exc
+        if (
+            not isinstance(phase2_result, dict)
+            or not isinstance(selection, dict)
+            or not isinstance(phase3_result, dict)
+            or not isinstance(phase3_incart, dict)
+        ):
             raise ValueError("Phase 2 result and system-selection receipt must be objects")
         phase2_sha256 = hashlib.sha256(phase2_bytes).hexdigest()
+        phase3_sha256 = hashlib.sha256(phase3_bytes).hexdigest()
+        phase3_incart_sha256 = hashlib.sha256(phase3_incart_bytes).hexdigest()
         selection_sha256 = hashlib.sha256(selection_bytes).hexdigest()
         expected_derived = dev_groups.derive_selected_system_group_differences(
             phase1_result,
             phase1_result_sha256=phase1_sha256,
             phase2_result=phase2_result,
             phase2_result_sha256=phase2_sha256,
+            phase3_result=phase3_result,
+            phase3_result_sha256=phase3_sha256,
+            phase3_incart_transfer=phase3_incart,
+            phase3_incart_transfer_sha256=phase3_incart_sha256,
             selection=selection,
             selection_sha256=selection_sha256,
             derivation_tool_sha256=derivation_tool_sha256,
@@ -113,6 +140,8 @@ def create_mdd_receipt(
     )
     if phase2_sha256 is not None:
         result["phase2_result_sha256"] = phase2_sha256
+        result["phase3_result_sha256"] = phase3_sha256
+        result["phase3_incart_transfer_sha256"] = phase3_incart_sha256
         result["selection_receipt_sha256"] = selection_sha256
         result["selected_system"] = derived["selected_system"]
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -130,6 +159,8 @@ def main() -> int:
     parser.add_argument("--dev-group-differences", type=Path, required=True)
     parser.add_argument("--phase1-result", type=Path, required=True)
     parser.add_argument("--phase2-result", type=Path)
+    parser.add_argument("--phase3-result", type=Path)
+    parser.add_argument("--phase3-incart-transfer", type=Path)
     parser.add_argument("--system-selection", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -141,6 +172,8 @@ def main() -> int:
             output_path=args.output,
             phase2_result_path=args.phase2_result,
             selection_path=args.system_selection,
+            phase3_result_path=args.phase3_result,
+            phase3_incart_transfer_path=args.phase3_incart_transfer,
         )
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
