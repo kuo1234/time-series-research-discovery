@@ -168,6 +168,16 @@ def synthetic_token_inputs(records):
 
 
 class TokenAndRankContracts(unittest.TestCase):
+    def test_render_cache_accepts_verified_s4_alias_status_only(self):
+        self.assertIsNone(
+            render_cache.require_renderable_manifest_status("alias-id", "ok")
+        )
+        self.assertIsNone(
+            render_cache.require_renderable_manifest_status("alias-id", "aliased")
+        )
+        with self.assertRaisesRegex(ValueError, "not renderable"):
+            render_cache.require_renderable_manifest_status("bad-id", "failed")
+
     def test_a2_requires_a_validated_arm64_render_cache(self):
         cached = (np.zeros((1, 3, 240, 240), dtype=np.float32), {"id": "series"})
         self.assertIs(
@@ -367,6 +377,7 @@ class TokenAndRankContracts(unittest.TestCase):
                 normalized_series_sha256=normalized_sha,
                 manifest_sha256="e" * 64,
                 weight_sha256=weight_sha,
+                s4_artifact_file_sha256="6" * 64,
                 starts=starts,
                 png_bytes_sha256=png_bytes_sha,
                 n_png_frames=len(starts),
@@ -394,6 +405,84 @@ class TokenAndRankContracts(unittest.TestCase):
             self.assertEqual(
                 aggregate["entries"][0]["phase1_starts_sha256"],
                 data.starts_sha256(starts),
+            )
+
+    def test_changed_image_legacy_token_is_preserved_and_marked_superseded(self):
+        sid = "legacy-image-changed"
+        tokens = np.ones((3, 15, 896), dtype=np.float16)
+        starts = np.asarray([0, 60, 120], dtype=np.int64)
+        raw_sha, normalized_sha, manifest_sha, weight_sha = (
+            "a" * 64, "b" * 64, "e" * 64, "d" * 64
+        )
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            token_path = root / f"{data.id_file_stem(sid)}.npy"
+            meta_path = root / f"{data.id_file_stem(sid)}.json"
+            with token_path.open("wb") as stream:
+                np.save(stream, tokens, allow_pickle=False)
+            legacy = {
+                "schema": "s7-p2-column-token-v1",
+                "id": sid,
+                "status": "complete",
+                "token_source": "S4_BENCH.layer12.P.column_mean",
+                "token_dtype": "float16",
+                "token_shape": list(tokens.shape),
+                "token_sha256": data.array_sha256(tokens),
+                "token_file_sha256": encoder.file_sha256(token_path),
+                "series_length": 360,
+                "view_starts": starts.tolist(),
+                "image_sha256": "c" * 64,
+                "raw_series_sha256": raw_sha,
+                "normalized_series_sha256": normalized_sha,
+                "manifest_sha256": manifest_sha,
+                "weights_sha256": weight_sha,
+                "encoder_version": (
+                    f"ViT-B-16-plus-240@{render_cache.S4_UPSTREAM_COMMIT}"
+                ),
+                "upstream_commit": render_cache.S4_UPSTREAM_COMMIT,
+                "s4_artifact_file_sha256": "6" * 64,
+            }
+            meta_path.write_text(json.dumps(legacy))
+            candidate = encoder.validate_legacy_token_for_supersession(
+                root,
+                sid,
+                image_sha256="7" * 64,
+                raw_series_sha256=raw_sha,
+                normalized_series_sha256=normalized_sha,
+                manifest_sha256=manifest_sha,
+                weight_sha256=weight_sha,
+                s4_artifact_file_sha256="6" * 64,
+                upstream_commit=render_cache.S4_UPSTREAM_COMMIT,
+                starts=starts,
+                expected_shape=tokens.shape,
+            )
+            self.assertIsNotNone(candidate)
+            replacement_sha = "8" * 64
+            receipt_path = encoder.archive_superseded_legacy_token(
+                root,
+                sid,
+                candidate,
+                replacement_token_sha256=replacement_sha,
+                replacement_image_sha256="7" * 64,
+            )
+            archived = json.loads(receipt_path.read_text())
+            self.assertEqual(archived["status"], "superseded_pending")
+            np.testing.assert_array_equal(
+                np.load(receipt_path.with_suffix(".npy"), allow_pickle=False),
+                tokens,
+            )
+            np.testing.assert_array_equal(
+                np.load(token_path, allow_pickle=False), tokens
+            )
+            encoder.mark_superseded_legacy_token(
+                receipt_path,
+                replacement_token_sha256=replacement_sha,
+                replacement_image_sha256="7" * 64,
+            )
+            archived = json.loads(receipt_path.read_text())
+            self.assertEqual(archived["status"], "superseded")
+            self.assertEqual(
+                archived["superseded_by_token_sha256"], replacement_sha
             )
 
     def test_column_average_matches_row_mean_contract(self):

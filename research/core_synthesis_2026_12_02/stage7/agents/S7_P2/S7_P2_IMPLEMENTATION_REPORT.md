@@ -90,11 +90,16 @@ P5's `grid_max` contract. This transformation has an exact synthetic test.
   complete for exactly 589 IDs; synthetic-only tests use the explicit
   synthetic-context bypass on small fixtures (never the formal 589-ID cohort)
   and never use real labels.
-- Previously complete v1 fp16 token arrays can be receipt-upgraded without a
-  new encoder forward only after their exact inputs, weights, token bytes, and
-  pinned ARM64 render cache are revalidated. The existing 73 v1 IDs therefore
-  still need pinned ARM64 cache coverage before the new 589-ID receipt gate can
-  pass; the current 516-ID cache batch does not include them.
+ - Previously complete v1 fp16 token arrays can be receipt-upgraded without a
+   new encoder forward only after their exact inputs, weights, token bytes, and
+   S4 artifact SHA and pinned ARM64 render cache are revalidated. If the decoded
+   image SHA differs, the old v1 array is preserved under `superseded_v1/` with
+   a superseded receipt before the replacement is installed. The ARM64 renderer
+   accepts S4 manifest statuses `ok` and `aliased`; both still require the
+   per-ID artifact, input hashes, and rendered-image SHA to validate. Final
+   audit confirmed all 73 existing v1 IDs have the same decoded ARM64 image SHA
+   and were receipt-upgraded without changing token bytes; none required
+   supersession.
 - The nested permutation test runs a synthetic Phase-1 outer selector and the
   Phase-2 pipeline twice, permuting only fold k's labels. It verifies fold k's
   selected combination is applied to every train/test ID, and that its scaler,
@@ -140,53 +145,67 @@ route is qualified, freeze and receipt the following before opening EDB scores:
 
 ## Execution status
 
-- The earlier standard-path P2 encoder attempt (PID `1789685`) is **stopped**;
-  it encoded zero IDs and ran zero forward batches. It briefly acquired slot 7,
-  then exited on the Phase-1 schedule check and released its lock. Slot 7's
-  Phase-1 ownership was left untouched.
-- S7-P2-A2 parity passed on lab2 for three IDs, with relative-L2 errors
-  `0.0002229132`, `0.0002206090`, and `0.0002223410` (limit `1e-3`). The
-  589-ID raw/normalized SHA preflight passed. No Phase-2 training or label
-  unsealing was run.
-- Cross-architecture image-SHA mismatches are handled by rendering only the
-  affected ID on the pinned ARM64 host, transferring its validated cache, then
-  resuming on lab2. The encoder has not relaxed or skipped the pinned image-SHA
-  check. At the latest status check, 73 of
-  589 eligible IDs had complete token receipts; the aggregate receipt remained
-  `partial`. IDs 172 and 173 are complete with shape `[10830, 15, 896]` and
-  encoder `ViT-B-16-plus-240@0be0fc57112debc488b646202884547465d4a0fa`.
-  ID 174 is excluded from the eligible cohort. Resume 8 stopped as designed at
-  ID 179 because the x86_64 image SHA
-  `0c71b4ce79bf70692f2518c67fcb233fe4e02b574d2d26299b9cc6fdce5ab0f9` differed
-  from pinned ARM64 SHA
-  `30fbc1a043694772e1ebb33ee6350ed43b2f3d3d1bca7ffc5a360da1555f9037`.
-  An ARM64 cache was rendered on `spark-3994`; archive SHA-256
-  `6a3933b5c9b1773c33c2d7359a901045c338fa5615061a9092fd24805a6e9f20` matched
-  after transfer. Resume 9 then stopped as designed at ID 183, where the
-  x86_64 image SHA
-  `91ac25244e5d098cfa9a9debb1af2a394f886a45818ce9d6e2206e6438364e1d` differed
-  from pinned ARM64 SHA
-  `35ad2f05d91f6c9b4f531cdf8e20d31d4a33f37de9ff7ab01764b2ff6363ec60`.
-  The verified complete-receipt count is now 73/589 with no missing token
-  files; the old aggregate remains partial and is not an A3 v2 receipt.
-  The A3 training gate will require a pinned ARM64 cache for those 73 IDs as
-  well, so their existing fp16 tokens can be receipt-upgraded; the active
-  516-ID cache batch does not include that separate migration batch. In response to the revised execution
-  plan, the remaining 516 eligible IDs are being rendered from the pinned S4
-  artifacts on `spark-3994` before any further lab2 encoding. The 24-ID SMD
-  cache batch already completed successfully; the 8-process CPU-only pool
-  render and SHA-verify the full 516-ID remainder (including those 24) from a
-  receipt-derived ID list. Its first launch failed before rendering because the
-  worker could not import the helper from its separate directory; the failed
-  receipt/log are preserved and the runner now takes an explicit `--renderer-dir`.
-  Retry 1 (PID `2643645`) was active with eight workers at the last remote
-  process check. This A3 implementation did not inspect, signal, or interrupt
-  remote render/encode jobs; the last check found no active encoder.
-  lab2 encoding will resume only after all 516
-  cache pairs have been transferred and archive SHA-verified; the encoder
-  requires ARM64 caches and cannot fall back to local rendering. Final counts
-  and receipt hashes will be recorded after the full-pool run completes.
-- The current synthetic suite has 30 tests: 28 passed and 2 PyTorch-dependent
-  tests were skipped because PyTorch is unavailable in the local macOS
-  environment; six fail-closed input cases are covered as subtests.
+- The earlier standard-path P2 encoder attempt (PID `1789685`) stopped before
+  encoding or running a forward batch because it lacked Phase-1 completion
+  authorization. S7-P2-A2 remains the separate, explicit lab2 pre-Phase-1
+  authorization; it does not permit training or label access.
+- The three-ID A2 parity check passed on lab2 with relative-L2 errors
+  `0.0002229132`, `0.0002206090`, and `0.0002223410` (limit `1e-3`), and the
+  589-ID raw/normalized input-hash preflight passed. The frozen eligible cohort
+  was independently rederived as 589 IDs with 11 exclusions.
+- On `spark-3994`, the 480 missing ARM64 caches were rendered using eight
+  CPU-only workers, with CUDA hidden and one OMP/BLAS thread per worker. The
+  pool receipt is `52f6fe846ff86345c82adca40b649771758ab9c7d430ba6919ed53dd2dd5baba`
+  (480/480, no missing IDs, worker failures, or duplicates). Together with the
+  existing cache pairs, all 589 IDs were transferred in the 3,490,150,400-byte
+  archive whose SHA-256 is
+  `520554967d169aecd735c1caeda44f8fc5b44c7e1e3149b6b67a6443436e6976`.
+- lab2 verified the archive SHA and decoded every cache through the pinned
+  loader. Validation completed for 589/589 IDs, including 69 S4 `aliased` rows;
+  there were no cache, provenance, or image-SHA mismatches. The cache
+  validation receipt SHA-256 is
+  `9e28db2a5469986977ddc43519dfd535ed34d99cfac45b4098fd44a15936bc56`.
+  All 73 legacy v1 image SHAs match their decoded ARM64 cache images; all 73
+  were subsequently receipt-upgraded, with no legacy token requiring
+  supersession.
+- Initial full-cohort launch attempts stopped at launcher preflight checks (an
+  incorrect S4 harness path, then Bash's reserved `GROUPS` variable); neither
+  started an encoder or used the GPU. The deployed pinned harness was located
+  under the lab2 staged research tree and its `s4_vit4ts.py` SHA matches the
+  pinned source. Both issues are corrected; the rerun passed the 589-cache,
+  metadata, and parity preflights and entered the encoder's slot-6/resource
+  gate (PID `2072846`). It completed 448/589 IDs (73 receipt upgrades and 375
+  forward-encoded IDs), then exited at
+  `UCR2021::108_UCR_Anomaly_NOISEresperation2_30000_168250_168250` before the
+  next batch because the 3,300-second slot deadline entered the 75-second
+  batch-reserve window. The process ended and released slot 6; the aggregate
+  checkpoint is partial at 448/589. A checkpoint resume correctly skipped
+  completed IDs and reacquired slot 6, but the already-deployed launcher still
+  had its old 3,300-second setting; PID `2234007` advanced to 555/589 and then
+  hit the same reserve timeout at
+  `UCR2021::217_UCR_Anomaly_STAFFIIIDatabase_38211_150720_151370`. The launcher
+  was then deployed with the runtime override and started PID `2297348` under
+  `nohup`, with log redirection and a 21,600-second slot reservation. It resumes
+  from the 555/589 receipt checkpoint; the slot owner and process arguments
+  both confirmed the extended reservation. It completed the remaining 34 IDs;
+  the aggregate is now complete at 589/589 with SHA-256
+  `b835ea26b06fa90771f877dbb78a7a1886e1f713d599b1068e28b88cdabdfafa`.
+- The final token audit passed for 589/589 IDs: 516 were forward-encoded and
+  73 legacy tokens were receipt-upgraded with unchanged bytes; all 73 legacy
+  image SHAs matched, with zero superseded tokens. Total forward batches were
+  522,757. The final audit receipt SHA-256 is
+  `5ea376f2a07fa58b5613dd20b780bbf4fba741d69ee8fc8e74a3beba2f2f9a09`.
+  The token/receipt/ledger transfer archive is 16,442,408,960 bytes with
+  SHA-256 `5c90e0382cef8eecbf27870a65d868af3cbc78ec9863ea7d1a2ddf7f10400df5`.
+  Direct lab2-to-kuo SSH to `192.168.65.11` failed in BatchMode with
+  `Permission denied (publickey,password)`, so the unattended finalizer stopped
+  after the completed audit and recorded transfer as blocked pending owner
+  approval for local relay. An earlier local-relay attempt was interrupted
+  before completion; its destination `.part` file is unverified and must not be
+  used as a token package.
+- No real labels were read, no Phase-2 training was run, and
+  `PREREG_S7_P2.md` remains unchanged. The current synthetic suite has 34 tests:
+  32 passed and 2 PyTorch-dependent tests were skipped because PyTorch is
+  unavailable in the local macOS environment; six fail-closed input cases are
+  covered as subtests.
 

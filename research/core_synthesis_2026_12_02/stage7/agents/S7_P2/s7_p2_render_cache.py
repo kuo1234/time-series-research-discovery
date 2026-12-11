@@ -379,6 +379,14 @@ def _load_s4_metadata(artifact_path: Path, series_id: str) -> dict:
     return metadata
 
 
+def require_renderable_manifest_status(series_id: str, status: str) -> None:
+    """Accept successful artifacts, including de-duplicated S4 alias rows."""
+    if str(status) not in {"ok", "aliased"}:
+        raise ValueError(
+            f"{series_id}: S4 manifest status is not renderable ({status!r})"
+        )
+
+
 def _render_upstream_reference(
     x: np.ndarray,
     preprocess,
@@ -580,8 +588,7 @@ def main(argv=None) -> int:
 
     for sid in map(str, args.ids):
         manifest_row = rows_by_id[sid]
-        if manifest_row.get("status") != "ok":
-            raise ValueError(f"{sid}: S4 manifest status is not ok")
+        require_renderable_manifest_status(sid, manifest_row.get("status"))
         artifact_path = Path(str(manifest_row["path"]))
         artifact_file_sha = str(manifest_row.get("output_sha256", ""))
         if not artifact_path.is_file() or sha256_file(artifact_path) != artifact_file_sha:
@@ -652,6 +659,8 @@ def main(argv=None) -> int:
             "s4_artifact_file_sha256": artifact_file_sha,
             "s4_artifact_code_sha256": artifact_code_sha,
             "s4_artifact_manifest_sha256": manifest_sha,
+            "s4_manifest_status": manifest_row["status"],
+            "s4_source_id": manifest_row.get("source_id"),
         }
         try:
             metadata = write_render_cache(

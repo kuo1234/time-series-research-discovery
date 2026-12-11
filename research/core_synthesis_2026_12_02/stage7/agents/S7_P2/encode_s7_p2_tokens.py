@@ -945,6 +945,7 @@ def upgrade_existing_token_receipt(
     normalized_series_sha256: str,
     manifest_sha256: str,
     weight_sha256: str,
+    s4_artifact_file_sha256: str,
     starts: np.ndarray,
     png_bytes_sha256: str,
     n_png_frames: int,
@@ -981,7 +982,8 @@ def upgrade_existing_token_receipt(
             != render_cache.S4_UPSTREAM_COMMIT
         or metadata.get("encoder_version")
             != f"ViT-B-16-plus-240@{metadata.get('upstream_commit')}"
-        or len(str(metadata.get("s4_artifact_file_sha256", ""))) != 64
+        or metadata.get("s4_artifact_file_sha256")
+            != s4_artifact_file_sha256
         or metadata.get("view_starts") != starts.tolist()
         or not np.array_equal(
             starts,
@@ -1037,6 +1039,166 @@ def upgrade_existing_token_receipt(
     })
     atomic_json(meta_path, upgraded)
     return upgraded
+
+
+def validate_legacy_token_for_supersession(
+    output_dir: Path,
+    series_id: str,
+    *,
+    image_sha256: str,
+    raw_series_sha256: str,
+    normalized_series_sha256: str,
+    manifest_sha256: str,
+    weight_sha256: str,
+    s4_artifact_file_sha256: str,
+    upstream_commit: str,
+    starts: np.ndarray,
+    expected_shape: tuple[int, ...],
+) -> dict | None:
+    """Validate a legacy token before allowing a changed-image re-encode."""
+    token_path, meta_path = _token_paths(output_dir, series_id)
+    if not token_path.exists() and not meta_path.exists():
+        return None
+    if not token_path.is_file() or not meta_path.is_file():
+        raise RuntimeError(
+            f"{series_id}: refusing to replace an incomplete existing token pair"
+        )
+    try:
+        metadata = json.loads(meta_path.read_text(encoding="utf-8"))
+        tokens = np.load(token_path, mmap_mode="r", allow_pickle=False)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        raise RuntimeError(
+            f"{series_id}: refusing to replace an unreadable existing token"
+        ) from exc
+    starts = np.asarray(starts, dtype=np.int64)
+    old_image_sha256 = str(metadata.get("image_sha256", "")).lower()
+    if (
+        metadata.get("schema") != LEGACY_TOKEN_SCHEMA
+        or metadata.get("status") != "complete"
+        or metadata.get("id") != str(series_id)
+        or metadata.get("token_source") != "S4_BENCH.layer12.P.column_mean"
+        or tokens.dtype != np.float16
+        or tokens.shape != expected_shape
+        or list(tokens.shape) != metadata.get("token_shape")
+        or metadata.get("token_dtype") != "float16"
+        or array_sha256(tokens) != metadata.get("token_sha256")
+        or file_sha256(token_path) != metadata.get("token_file_sha256")
+        or metadata.get("raw_series_sha256") != raw_series_sha256
+        or metadata.get("normalized_series_sha256") != normalized_series_sha256
+        or metadata.get("manifest_sha256") != manifest_sha256
+        or metadata.get("weights_sha256") != weight_sha256
+        or str(metadata.get("upstream_commit", ""))[:7]
+            != str(upstream_commit)[:7]
+        or metadata.get("encoder_version")
+            != f"ViT-B-16-plus-240@{metadata.get('upstream_commit')}"
+        or metadata.get("s4_artifact_file_sha256")
+            != s4_artifact_file_sha256
+        or metadata.get("view_starts") != starts.tolist()
+        or int(metadata.get("series_length", -1)) < WINDOW
+        or not np.array_equal(
+            starts,
+            np.arange(
+                0,
+                max(0, int(metadata.get("series_length", 0)) - WINDOW + 1),
+                STRIDE,
+                dtype=np.int64,
+            ),
+        )
+        or not re.fullmatch(r"[0-9a-f]{64}", old_image_sha256)
+    ):
+        raise RuntimeError(
+            f"{series_id}: existing legacy token cannot be safely superseded"
+        )
+    if old_image_sha256 == image_sha256:
+        raise RuntimeError(
+            f"{series_id}: matching-image legacy token failed receipt upgrade; "
+            "refusing to re-encode or overwrite it"
+        )
+    return {
+        "token_path": token_path,
+        "metadata_path": meta_path,
+        "metadata": metadata,
+        "token_file_sha256": file_sha256(token_path),
+    }
+
+
+def archive_superseded_legacy_token(
+    output_dir: Path,
+    series_id: str,
+    candidate: Mapping,
+    *,
+    replacement_token_sha256: str,
+    replacement_image_sha256: str,
+) -> Path:
+    """Preserve a verified v1 token before replacing it with changed-image tokens."""
+    archived_dir = Path(output_dir) / "superseded_v1"
+    archived_dir.mkdir(parents=True, exist_ok=True)
+    old_sha = str(candidate["metadata"]["token_sha256"])
+    stem = f"{id_file_stem(series_id)}.{old_sha}"
+    archived_token = archived_dir / f"{stem}.npy"
+    archived_meta = archived_dir / f"{stem}.json"
+    source_token = Path(candidate["token_path"])
+    if file_sha256(source_token) != candidate["token_file_sha256"]:
+        raise RuntimeError(
+            f"{series_id}: legacy token changed after supersession validation"
+        )
+    if archived_token.exists():
+        if file_sha256(archived_token) != candidate["token_file_sha256"]:
+            raise RuntimeError(
+                f"{series_id}: conflicting superseded token archive already exists"
+            )
+    else:
+        staged = archived_token.with_name(
+            f".{archived_token.name}.{os.getpid()}.tmp"
+        )
+        shutil.copyfile(source_token, staged)
+        os.replace(staged, archived_token)
+    if archived_meta.exists():
+        archived = json.loads(archived_meta.read_text(encoding="utf-8"))
+        if (
+            archived.get("token_sha256") != old_sha
+            or archived.get("superseded_by_token_sha256")
+                != replacement_token_sha256
+        ):
+            raise RuntimeError(
+                f"{series_id}: conflicting superseded receipt already exists"
+            )
+    else:
+        archived = dict(candidate["metadata"])
+    archived.update({
+        "status": "superseded_pending",
+        "superseded_token_file": archived_token.name,
+        "superseded_from": str(source_token),
+        "superseded_by_token_sha256": replacement_token_sha256,
+        "superseded_by_image_sha256": replacement_image_sha256,
+        "superseded_utc": utc_now(),
+    })
+    atomic_json(archived_meta, archived)
+    return archived_meta
+
+
+def mark_superseded_legacy_token(
+    receipt_path: Path,
+    *,
+    replacement_token_sha256: str,
+    replacement_image_sha256: str,
+) -> None:
+    """Finalize the archive marker after the replacement receipt is durable."""
+    receipt_path = Path(receipt_path)
+    metadata = json.loads(receipt_path.read_text(encoding="utf-8"))
+    if (
+        metadata.get("status") not in {"superseded_pending", "superseded"}
+        or metadata.get("superseded_by_token_sha256")
+            != replacement_token_sha256
+        or metadata.get("superseded_by_image_sha256")
+            != replacement_image_sha256
+    ):
+        raise RuntimeError(
+            f"conflicting superseded token receipt: {receipt_path}"
+        )
+    metadata["status"] = "superseded"
+    metadata["superseded_utc"] = utc_now()
+    atomic_json(receipt_path, metadata)
 
 
 def encode_one(
@@ -1220,6 +1382,7 @@ def encode_one(
             normalized_series_sha256=normalized_sha,
             manifest_sha256=manifest_sha256,
             weight_sha256=weight_sha256,
+            s4_artifact_file_sha256=artifact_sha256,
             starts=starts,
             png_bytes_sha256=png_bytes_sha256,
             n_png_frames=len(png_hashes),
@@ -1251,6 +1414,19 @@ def encode_one(
                     upgraded.get("memory_fraction", 0.0)
                 ),
             }
+        superseded_legacy = validate_legacy_token_for_supersession(
+            args.output_dir,
+            sid,
+            image_sha256=image_sha256,
+            raw_series_sha256=raw_sha,
+            normalized_series_sha256=normalized_sha,
+            manifest_sha256=manifest_sha256,
+            weight_sha256=weight_sha256,
+            s4_artifact_file_sha256=artifact_sha256,
+            upstream_commit=upstream_commit,
+            starts=starts,
+            expected_shape=(n_views, N_COLS, D_TOKEN),
+        )
         tokens = np.empty((n_views, N_COLS, D_TOKEN), dtype=np.float32)
         forward_batches = []
         observed_memory_fraction = 0.0
@@ -1338,6 +1514,15 @@ def encode_one(
         np.save(stream, stored, allow_pickle=False)
         stream.flush()
         os.fsync(stream.fileno())
+    superseded_receipt_path = None
+    if superseded_legacy is not None:
+        superseded_receipt_path = archive_superseded_legacy_token(
+            args.output_dir,
+            sid,
+            superseded_legacy,
+            replacement_token_sha256=token_sha,
+            replacement_image_sha256=image_sha256,
+        )
     staged_token.replace(token_path)
     metadata = {
         "schema": TOKEN_SCHEMA,
@@ -1423,6 +1608,12 @@ def encode_one(
         "max_cuda_reserved_or_nvidia_smi_process_peak_fraction"
     )
     atomic_json(meta_path, metadata)
+    if superseded_receipt_path is not None:
+        mark_superseded_legacy_token(
+            superseded_receipt_path,
+            replacement_token_sha256=token_sha,
+            replacement_image_sha256=image_sha256,
+        )
     return {
         "id": sid,
         "status": "encoded",

@@ -94,3 +94,9 @@ R12 §8.2 的治理原則（本帳本遵循）：
 - **斷網**：約 15:10–16:30 +08。Owner 事先通知；主模型暫停了 3 個定時檢查，並請 4 位代理停止修改。遠端程序照常執行。
 - **Stage 8 代理**：15:02:48 讀到 HEADROOM 評估的一行進度輸出，含一條序列的 `n_events=2`。這是由標籤導出的事件數，但不含任何 HEADROOM 臂的指標。發生在 G1 packet manifest 產生之前；manifest 的選取規則不讀標籤。
 - **主模型**：16:32 檢查狀態時，讀到 HEADROOM preflight 的輸出：逐序列的 H0／G0 x30 VUS-PR，以及 `status: PASS`。這些都是 GEO 已公開的 G0 數值，**不含** H-R、H-Q、H-RQ 或 sham 的任何結果。
+
+## 追記（2026-12-11 17:26 +08）：Stage 8 G0 全池分析
+- G1 manifest 已於 16:56:44 +08 commit。Stage 8 代理在 17:17:44–17:17:58 +08 做過初次全池 G0；檢查 renderer 後確認全圖訊號繪圖區寬為 958 px（非 PNG 總寬 1024 px），遂於 17:25:29–17:25:45 +08 以正確寬度重跑並以該次結果為準。兩次皆先 score-only 固定候選，再讀標籤做事後台帳。
+- 最終執行讀取 511 個 HEADROOM score NPZ 的 H0/H-R/H-Q/H-RQ x30、k3 陣列、`starts` 與 `metadata_json.query_reference_support`，以及 511 個 P5 labels；沒有讀 HEADROOM metrics JSON，也沒有讀 EDB／Stage 7 輸出或呼叫 VLM。
+- 最終 G0：H0 x30 共 1,313 候選、361 unmatched FP；組等權 FP 比例 0.0965、D=48 oracle 換算 19.226，停止判定 `STOP_NO_FP_ROOM`（第一條 `<0.20` 觸發，第二條 `<6` 未觸發）。全圖 <2 px 事件為 30,661/31,274（98.04%）。詳細結果在 `stage8/agents/S8_VLM/G0_REPORT.md`。
+- 此次為預登記 G0 所需的標籤知情診斷；結果不得用來修改已凍結的 manifest 或進入 G1。主模型在這筆追記前尚未收到這些 G0 數字。
