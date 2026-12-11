@@ -3,7 +3,9 @@
 
 Run ``source-manifest`` on ``kuo`` against the single approved source tree,
 copy only the enumerated files, then run ``verify-staged`` on the lab host.
-Neither mode writes under the source or staged feature-store roots.
+When using the approved W2-R store in place, ``verify-source-store`` records
+read-only SHA-256 evidence without staging another copy. No mode writes under
+the source or feature-store roots.
 """
 from __future__ import annotations
 
@@ -130,6 +132,72 @@ def create_source_manifest(
     return receipt
 
 
+def verify_source_in_place(
+    *, source_root: Path, source_store: Path, output: Path
+) -> dict:
+    """Verify the approved Kuo store directly without copying or modifying it."""
+    source_root = source_root.expanduser().resolve(strict=True)
+    source_store = source_store.expanduser().resolve(strict=True)
+    output_resolved = output.expanduser().resolve()
+    approved_root = (Path.home() / "HDD" / APPROVED_SOURCE_BASENAME).resolve(
+        strict=True
+    )
+    if (
+        source_root != approved_root
+        or not source_store.is_relative_to(source_root)
+        or source_store == source_root
+        or output_resolved.is_relative_to(source_root)
+    ):
+        raise ValueError(
+            "in-place verification is restricted to the approved read-only "
+            "Kuo W2-R tree and an external receipt path"
+        )
+    relative_files, index = _store_file_inventory(source_store)
+    if index.get("token_dtype") != "float16":
+        raise ValueError("approved in-place S6_ALIGN store must be fp16")
+
+    verified_rows = []
+    for relative in relative_files:
+        path = (source_store / relative).resolve(strict=True)
+        if not path.is_relative_to(source_store) or not path.is_file():
+            raise ValueError(f"approved W2-R source file is unsafe: {relative}")
+        before = path.stat()
+        digest = _sha256(path)
+        after = path.stat()
+        if (
+            before.st_size != after.st_size
+            or before.st_mtime_ns != after.st_mtime_ns
+        ):
+            raise RuntimeError(
+                f"{relative}: approved W2-R source changed during read-only verification"
+            )
+        verified_rows.append(
+            {
+                "relative_path": relative,
+                "source_sha256": digest,
+                "staged_sha256": digest,
+                "bytes": int(after.st_size),
+                "staged_mtime_ns": int(after.st_mtime_ns),
+            }
+        )
+    receipt = {
+        "status": "PASS_S6_ALIGN_SOURCE_COPY_SHA256",
+        "verification_mode": "approved_source_in_place_read_only",
+        "source": APPROVED_SOURCE,
+        "source_read_only": True,
+        "source_store_relative": source_store.relative_to(source_root).as_posix(),
+        "staged_root": str(source_store),
+        "source_index_sha256": _sha256(source_store / "index.json"),
+        "source_token_dtype": index.get("token_dtype"),
+        "files": verified_rows,
+        "file_count": len(verified_rows),
+        "verified_unix": time.time(),
+        "verifier_host": socket.gethostname(),
+    }
+    _write_new_json(output_resolved, receipt)
+    return receipt
+
+
 def verify_staged_copy(
     *, manifest_path: Path, staged_store: Path, output: Path
 ) -> dict:
@@ -210,6 +278,7 @@ def verify_staged_copy(
         )
     receipt = {
         "status": "PASS_S6_ALIGN_SOURCE_COPY_SHA256",
+        "verification_mode": "verified_staged_copy",
         "source": APPROVED_SOURCE,
         "source_read_only": True,
         "staged_root": str(staged_store),
@@ -230,6 +299,10 @@ def main() -> None:
     source.add_argument("--source-root", type=Path, required=True)
     source.add_argument("--source-store", type=Path, required=True)
     source.add_argument("--output", type=Path, required=True)
+    direct = subparsers.add_parser("verify-source-store")
+    direct.add_argument("--source-root", type=Path, required=True)
+    direct.add_argument("--source-store", type=Path, required=True)
+    direct.add_argument("--output", type=Path, required=True)
     staged = subparsers.add_parser("verify-staged")
     staged.add_argument("--manifest", type=Path, required=True)
     staged.add_argument("--staged-store", type=Path, required=True)
@@ -246,6 +319,21 @@ def main() -> None:
                 f"{Path.home() / 'HDD' / APPROVED_SOURCE_BASENAME}"
             )
         result = create_source_manifest(
+            source_root=args.source_root,
+            source_store=args.source_store,
+            output=args.output,
+        )
+    elif args.command == "verify-source-store":
+        approved_root = (Path.home() / "HDD" / APPROVED_SOURCE_BASENAME).resolve(
+            strict=True
+        )
+        requested_root = args.source_root.expanduser().resolve(strict=True)
+        if requested_root != approved_root:
+            raise ValueError(
+                "verify-source-store is restricted to "
+                f"{Path.home() / 'HDD' / APPROVED_SOURCE_BASENAME}"
+            )
+        result = verify_source_in_place(
             source_root=args.source_root,
             source_store=args.source_store,
             output=args.output,

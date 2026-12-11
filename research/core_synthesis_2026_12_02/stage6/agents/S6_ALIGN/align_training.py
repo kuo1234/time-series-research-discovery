@@ -36,8 +36,136 @@ from w2r_resources import pause_if_critical, pause_if_gpu_budget_exceeded
 
 try:
     from .align_model import ALIGNMENT_ARMS, create_alignment_model  # noqa: E402
+    from .alignment import AlignmentConfig  # noqa: E402
 except ImportError:  # direct script/test invocation from this directory
     from align_model import ALIGNMENT_ARMS, create_alignment_model  # noqa: E402
+    from alignment import AlignmentConfig  # noqa: E402
+
+
+ALIGNMENT_CONFIG = AlignmentConfig()
+
+
+def _move_alignment_microbatch(
+    raw: Mapping,
+    begin: int,
+    end: int,
+    device: torch.device,
+) -> dict[str, torch.Tensor]:
+    """GPU-gather deduplicated band candidates into matched pair tensors."""
+    required = (
+        "query_tokens",
+        "e_features",
+        "targets",
+        "weights",
+        "reference_candidate_tokens",
+        "reference_candidate_indices",
+        "reference_candidate_mask",
+        "distances",
+        "delta_t_points",
+        "mask",
+        "fallback_mask",
+    )
+    missing = set(required) - set(raw)
+    if missing:
+        raise ValueError(
+            f"ALIGN candidate batch is missing fields: {sorted(missing)}"
+        )
+
+    query = _to_device_tensor(raw["query_tokens"][begin:end], device).float()
+    result = {
+        key: _to_device_tensor(raw[key][begin:end], device).float()
+        for key in ("e_features", "targets", "weights", "distances", "delta_t_points")
+    }
+    mask = _to_device_tensor(raw["mask"][begin:end], device).bool()
+    fallback = _to_device_tensor(raw["fallback_mask"][begin:end], device).bool()
+    candidate_mask_np = np.asarray(
+        raw["reference_candidate_mask"][begin:end], dtype=bool
+    )
+    candidate_indices_np = np.asarray(
+        raw["reference_candidate_indices"][begin:end], dtype=np.int64
+    )
+    if candidate_indices_np.shape != candidate_mask_np.shape:
+        raise ValueError("ALIGN candidate indices and candidate mask disagree")
+    if candidate_mask_np.shape[:-1] != tuple(mask.shape):
+        raise ValueError("ALIGN candidate dimensions differ from pair mask")
+    if np.any(candidate_mask_np & ~np.asarray(raw["mask"][begin:end], dtype=bool)[..., None]):
+        raise ValueError("invalid pair slots cannot contain alignment candidates")
+    if not np.array_equal(
+        candidate_mask_np.any(axis=-1),
+        np.asarray(raw["mask"][begin:end], dtype=bool),
+    ):
+        raise ValueError("each valid pair needs exactly one or more candidates")
+    if torch.any(fallback & ~mask):
+        raise ValueError("ALIGN fallback mask contains invalid pair slots")
+
+    pool = np.asarray(raw["reference_candidate_tokens"])
+    if pool.ndim != 2 or pool.shape[1] != query.shape[-1]:
+        raise ValueError("ALIGN candidate token pool has an invalid shape")
+    selected_ids = candidate_indices_np[candidate_mask_np]
+    if len(selected_ids):
+        if np.any(selected_ids < 0) or np.any(selected_ids >= len(pool)):
+            raise IndexError("ALIGN candidate index is outside its deduplicated pool")
+        unique_ids, inverse = np.unique(selected_ids, return_inverse=True)
+        selected_candidates = np.ascontiguousarray(pool[unique_ids])
+        remapped = np.zeros(candidate_indices_np.shape, dtype=np.int64)
+        remapped[candidate_mask_np] = inverse
+    else:
+        selected_candidates = np.zeros((1, query.shape[-1]), dtype=pool.dtype)
+        remapped = np.zeros(candidate_indices_np.shape, dtype=np.int64)
+
+    candidate_tensor = _to_device_tensor(selected_candidates, device).float()
+    candidate_indices = _to_device_tensor(remapped, device).long()
+    candidate_mask = _to_device_tensor(candidate_mask_np, device).bool()
+    candidate_count = candidate_mask.shape[-1]
+    similarities = []
+    for candidate_index in range(candidate_count):
+        indices = candidate_indices[..., candidate_index].reshape(-1)
+        candidate = candidate_tensor.index_select(0, indices).view(
+            *candidate_indices.shape[:-1], query.shape[-1]
+        )
+        similarities.append(
+            torch.einsum("bpd,bpkd->bpk", query, candidate)
+        )
+    similarity = torch.stack(similarities, dim=-1)
+    safe_candidate_mask = candidate_mask.clone()
+    has_candidate = candidate_mask.any(dim=-1, keepdim=True)
+    safe_candidate_mask[..., 0] |= ~has_candidate.squeeze(-1)
+    temperature = float(raw.get("_alignment_temperature", ALIGNMENT_CONFIG.temperature))
+    if not np.isfinite(temperature) or temperature <= 0:
+        raise ValueError("ALIGN matching temperature must be positive and finite")
+    logits = similarity / temperature
+    weights = torch.softmax(
+        logits.masked_fill(~safe_candidate_mask, float("-inf")), dim=-1
+    )
+    weights = torch.where(candidate_mask, weights, torch.zeros_like(weights))
+    weights = weights / weights.sum(dim=-1, keepdim=True).clamp_min(1e-12)
+
+    reference_tokens = query.new_zeros((*mask.shape, query.shape[-1]))
+    for candidate_index in range(candidate_count):
+        indices = candidate_indices[..., candidate_index].reshape(-1)
+        candidate = candidate_tensor.index_select(0, indices).view(
+            *candidate_indices.shape[:-1], query.shape[-1]
+        )
+        reference_tokens.add_(
+            candidate * weights[..., candidate_index, None]
+        )
+    reference_tokens = reference_tokens.masked_fill(~mask.unsqueeze(-1), 0.0)
+    expected_similarity = (similarity * weights).sum(dim=-1)
+    band_entries = mask & ~fallback
+    distances = torch.where(
+        band_entries,
+        (0.5 * (1.0 - expected_similarity)).clamp(0.0, 1.0),
+        result["distances"],
+    )
+    result.update(
+        {
+            "query_tokens": query,
+            "reference_tokens": reference_tokens,
+            "distances": distances,
+            "mask": mask,
+        }
+    )
+    return result
 
 
 def _fit_alignment_pass(
@@ -62,6 +190,9 @@ def _fit_alignment_pass(
     fit_started = time.perf_counter()
     materialization_total = 0.0
     optimizer_total = 0.0
+    pair_token_read_total = 0.0
+    pair_selected_rows_total = 0
+    pair_unique_rows_total = 0
     last_gate_check = fit_started
 
     for epoch in range(epochs):
@@ -98,13 +229,16 @@ def _fit_alignment_pass(
                 else time.perf_counter() - step_started
             )
             materialization_total += float(materialization_seconds)
-            for key in (
-                "_pair_token_read_seconds",
-                "_pair_selected_row_count",
-                "_pair_unique_file_row_count",
-                "_pair_io_mode",
-            ):
-                raw.pop(key, None)
+            pair_token_read_total += float(
+                raw.pop("_pair_token_read_seconds", 0.0)
+            )
+            pair_selected_rows_total += int(
+                raw.pop("_pair_selected_row_count", 0)
+            )
+            pair_unique_rows_total += int(
+                raw.pop("_pair_unique_file_row_count", 0)
+            )
+            pair_io_mode = raw.pop("_pair_io_mode", None)
             sample_count = len(raw["weights"])
             if sample_count > batch_size:
                 raise ValueError("ALIGN optimizer batch exceeds its registered size")
@@ -113,7 +247,29 @@ def _fit_alignment_pass(
             batch_loss = 0.0
             for begin in range(0, sample_count, MICROBATCH_SIZE):
                 end = min(sample_count, begin + MICROBATCH_SIZE)
-                if "reference_tokens" in raw:
+                if "reference_candidate_mask" in raw:
+                    batch = _move_alignment_microbatch(
+                        raw, begin, end, device
+                    )
+                    for key in (
+                        "query_tokens",
+                        "e_features",
+                        "targets",
+                        "weights",
+                        "reference_tokens",
+                        "distances",
+                        "delta_t_points",
+                    ):
+                        batch[key] = batch[key].float()
+                    if not all(
+                        torch.isfinite(value).all()
+                        for key, value in batch.items()
+                        if key != "mask"
+                    ):
+                        raise FloatingPointError(
+                            "ALIGN GPU-gather microbatch contains nonfinite values"
+                        )
+                elif "reference_tokens" in raw:
                     fields = (
                         "query_tokens",
                         "e_features",
@@ -272,6 +428,20 @@ def _fit_alignment_pass(
                 "fit_pass_seconds": float(time.perf_counter() - fit_started),
                 "batch_materialization_seconds": float(materialization_total),
                 "optimizer_step_seconds": float(optimizer_total),
+                "pair_token_read_seconds": float(pair_token_read_total),
+                "pair_selected_candidate_rows": int(pair_selected_rows_total),
+                "pair_unique_token_rows": int(pair_unique_rows_total),
+                "pair_candidate_row_dedup_ratio": (
+                    float(pair_selected_rows_total / pair_unique_rows_total)
+                    if pair_unique_rows_total
+                    else 0.0
+                ),
+                "pair_io_mode": (
+                    pair_io_mode
+                    if pair_io_mode is not None
+                    else "alignment-sorted-deduplicated-memmap"
+                ),
+                "pair_candidate_gpu_gather": True,
             }
         )
     return losses

@@ -18,6 +18,7 @@ from alignment import (  # noqa: E402
     AlignmentConfig,
     MISALIGN_CONTROL_SEED,
     _control_center,
+    build_pair_gather_plan,
     build_pair_view,
     build_pair_views,
     estimate_alignment,
@@ -217,6 +218,74 @@ def test_misalign_without_legal_control_center_falls_back_to_c_full(monkeypatch)
     assert control_view.fallback_fraction == 1.0
     assert np.array_equal(control_view.reference_tokens, global_view.reference_tokens)
     assert np.array_equal(control_view.distances, global_view.distances)
+
+
+@pytest.mark.parametrize("mode", ["aligned", "misaligned"])
+def test_sorted_gather_plan_reconstructs_the_frozen_pair_view(mode):
+    q, refs, selection, starts, signal = _fixture(seed=32)
+    mapping = np.arange(K_REFERENCES, dtype=np.int64)[::-1].copy()
+    global_bank = refs[::-1].copy()
+    config = AlignmentConfig(
+        bandwidth=1,
+        temperature=0.05,
+        confidence_threshold=0.0,
+    )
+    expected, _estimates, diagnostics = build_pair_view(
+        q,
+        global_bank,
+        selection,
+        starts,
+        signal,
+        mode=mode,
+        reference_window_indices=mapping,
+        config=config,
+    )
+    plan = build_pair_gather_plan(
+        q,
+        selection,
+        int(starts[0]),
+        signal,
+        reference_window_indices=mapping,
+        mode=mode,
+        config=config,
+    )
+    candidates = global_bank[
+        plan.reference_window_rows, plan.candidate_patch_ids
+    ].astype(np.float32)
+    similarities = np.einsum(
+        "pd,pkcd->pkc", q[0], candidates, optimize=True
+    )
+    logits = similarities / np.float32(config.temperature)
+    logits = np.where(plan.candidate_mask, logits, -np.inf)
+    empty = ~plan.candidate_mask.any(axis=-1)
+    logits[empty, 0] = 0.0
+    logits -= np.max(logits, axis=-1, keepdims=True)
+    weights = np.exp(logits).astype(np.float32)
+    weights /= np.maximum(weights.sum(axis=-1, keepdims=True), 1e-30)
+    materialized = np.einsum(
+        "pkc,pkcd->pkd", weights, candidates, optimize=True
+    )
+    distances = selection.distances.astype(np.float32, copy=True)
+    band_pairs = selection.mask[0] & ~plan.fallback_mask
+    expected_similarity = np.sum(similarities * weights, axis=-1)
+    distances[0, band_pairs] = np.clip(
+        0.5 * (1.0 - expected_similarity[band_pairs]), 0.0, 1.0
+    )
+    fallback_rows, fallback_ranks = np.nonzero(plan.fallback_mask)
+    materialized[fallback_rows, fallback_ranks] = global_bank[
+        mapping[selection.reference_indices[0, fallback_rows, fallback_ranks]],
+        selection.patch_indices[0, fallback_rows, fallback_ranks],
+    ]
+    materialized[~selection.mask[0]] = 0.0
+
+    assert np.array_equal(plan.fallback_mask, expected.fallback_mask[0])
+    assert np.array_equal(plan.candidate_mask.any(axis=-1), selection.mask[0])
+    assert np.allclose(
+        materialized, expected.reference_tokens[0], rtol=1e-6, atol=1e-6
+    )
+    assert np.allclose(distances, expected.distances, rtol=1e-6, atol=1e-6)
+    assert plan.diagnostics["valid_entries"] == diagnostics["valid_entries"]
+    assert plan.diagnostics["fallback_entries"] == diagnostics["fallback_entries"]
 
 
 def test_pair_features_are_label_independent_and_loader_reads_only_data(tmp_path):

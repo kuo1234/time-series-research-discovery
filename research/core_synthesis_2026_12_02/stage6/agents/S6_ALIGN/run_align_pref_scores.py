@@ -20,7 +20,11 @@ for path in (HERE, W2R_DIR):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
 
-from align_contract import ALIGNMENT_ARMS
+from align_contract import (
+    ALIGNMENT_ARMS,
+    NEW_ALIGNMENT_ARMS,
+    W2R_REUSED_ARM_MAP,
+)
 from align_inference import predict_alignment_windows
 from align_model import create_alignment_model
 from alignment import AlignmentCache, AlignmentConfig
@@ -97,36 +101,46 @@ def _load_scaler(state: dict) -> W2RFoldStandardizer:
     return scaler
 
 
-def _load_fold_models(training_root: Path, fold: int, device: str):
+def _load_fold_models(
+    training_root: Path,
+    w2r_training_root: Path,
+    fold: int,
+    device: str,
+):
     models = {}
     scalers = {}
     for arm in ALIGNMENT_ARMS:
+        source_arm = W2R_REUSED_ARM_MAP.get(arm)
+        source_root = (
+            w2r_training_root if source_arm is not None else training_root
+        )
+        checkpoint_arm = source_arm if source_arm is not None else arm
         for seed in SEEDS:
             checkpoint = (
-                training_root
+                source_root
                 / "models"
                 / f"fold_{fold}"
-                / arm
+                / checkpoint_arm
                 / f"seed_{seed}.pt"
             )
             receipt_path = checkpoint.with_suffix(".receipt.json")
             if not checkpoint.is_file() or not receipt_path.is_file():
-                raise FileNotFoundError(f"missing S6_ALIGN fit: {checkpoint}")
+                raise FileNotFoundError(f"missing frozen fit for {arm}: {checkpoint}")
             receipt = json.loads(receipt_path.read_text())
             if (
                 receipt.get("status") != "PASS_TRAINED"
-                or receipt.get("arm") != arm
+                or receipt.get("arm") != checkpoint_arm
                 or int(receipt.get("fold", -1)) != fold
                 or int(receipt.get("seed", -1)) != seed
             ):
-                raise ValueError(f"ALIGN checkpoint receipt failed: {receipt_path}")
+                raise ValueError(f"fit receipt failed for {arm}: {receipt_path}")
             payload = torch.load(checkpoint, map_location="cpu", weights_only=True)
             if (
-                payload.get("arm") != arm
+                payload.get("arm") != checkpoint_arm
                 or int(payload.get("fold", -1)) != fold
                 or int(payload.get("seed", -1)) != seed
             ):
-                raise ValueError(f"ALIGN checkpoint identity mismatch: {checkpoint}")
+                raise ValueError(f"fit identity mismatch for {arm}: {checkpoint}")
             model = create_alignment_model(arm)
             model.load_state_dict(payload["state_dict"], strict=True)
             models[(arm, seed)] = model.to(device).eval()
@@ -237,6 +251,7 @@ def score_pref(
     data_dir: Path,
     cache_dir: Path,
     training_root: Path,
+    w2r_training_root: Path,
     output: Path,
     central_ledger: Path,
     device: str = "cuda",
@@ -244,6 +259,13 @@ def score_pref(
 ) -> dict:
     if output.exists():
         raise FileExistsError(f"refusing to overwrite P-REF score receipt {output}")
+    approved_w2r_training = (
+        Path.home() / "HDD" / "S6_W2R_RUN_20261210" / "training"
+    ).resolve()
+    if w2r_training_root.resolve() != approved_w2r_training:
+        raise ValueError(
+            "P-REF may read W2-R fits only from the approved Kuo training root"
+        )
     if device != "cuda" or not torch.cuda.is_available():
         raise RuntimeError("formal S6_ALIGN P-REF scoring requires CUDA")
     pause_if_critical()
@@ -314,7 +336,9 @@ def score_pref(
 
     fold_set = {int(row.fold) for row in primary.itertuples(index=False)}
     models_by_fold = {
-        fold: _load_fold_models(training_root, fold, device)
+        fold: _load_fold_models(
+            training_root, w2r_training_root, fold, device
+        )
         for fold in sorted(fold_set)
     }
     query_by_seed = {
@@ -598,6 +622,12 @@ def score_pref(
         "preregistration": "PREREG_ALIGN.md v1; P-REF scoring follows PREREG_W2.md §6",
         "training_started": False,
         "scored_arms": list(ALIGNMENT_ARMS),
+        "newly_trained_arms": list(NEW_ALIGNMENT_ARMS),
+        "reused_w2r_arms": W2R_REUSED_ARM_MAP,
+        "model_roots": {
+            "new_alignment_fits": str(training_root.resolve()),
+            "reused_w2r_fits": str(w2r_training_root.resolve()),
+        },
         "encoder_invocations": 0,
         "labels_used_only_for_registered_purity_check": True,
         "natural_metrics_or_scores_read": False,
@@ -648,6 +678,7 @@ def main() -> None:
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--cache-dir", type=Path, required=True)
     parser.add_argument("--training-root", type=Path, required=True)
+    parser.add_argument("--w2r-training-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--central-ledger", type=Path, required=True)
     parser.add_argument("--memory-fraction", type=float, default=MEMORY_FRACTION)
@@ -680,6 +711,7 @@ def main() -> None:
             data_dir=args.data_dir,
             cache_dir=args.cache_dir,
             training_root=args.training_root,
+            w2r_training_root=args.w2r_training_root,
             output=args.output,
             central_ledger=args.central_ledger,
             memory_fraction=args.memory_fraction,

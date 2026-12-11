@@ -23,7 +23,7 @@ for path in (HERE, W2R_DIR):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
 
-from align_contract import ALIGNMENT_ARMS
+from align_contract import ALIGNMENT_ARMS, NEW_ALIGNMENT_ARMS, W2R_REUSED_ARM_MAP
 from align_data import AlignmentBatchSource, load_raw_signal_column
 from align_inference import predict_alignment_windows
 from align_model import count_parameters, create_alignment_model
@@ -52,7 +52,7 @@ from run_w2r_train import _manifest_index, _sequence_key, _verify_store
 
 MAX_RSS_GIB = None
 MIN_AVAILABLE_GIB = 6
-DEFAULT_MEMORY_FRACTION = 0.20
+DEFAULT_MEMORY_FRACTION = 0.05
 ALIGNMENT_CONFIG = AlignmentConfig()
 
 
@@ -145,6 +145,94 @@ def _prediction_path(
         / f"seed_{seed}"
         / f"{_sequence_key(sequence)}.npz"
     )
+
+
+def _w2r_prediction_path(
+    root: Path, fold: int, arm: str, seed: int, sequence: str
+) -> Path:
+    return (
+        root
+        / "oof"
+        / f"fold_{fold}"
+        / arm
+        / f"seed_{seed}"
+        / f"{_sequence_key(sequence)}.npz"
+    )
+
+
+def _verify_reused_w2r_fit(
+    training_root: Path,
+    *,
+    source_arm: str,
+    seed: int,
+    fold: int,
+    standardizer_state: dict,
+) -> dict:
+    checkpoint = _fit_path(training_root, fold, source_arm, seed)
+    receipt_path = checkpoint.with_suffix(".receipt.json")
+    if not checkpoint.is_file() or not receipt_path.is_file():
+        raise FileNotFoundError(f"missing frozen W2-R fit: {checkpoint}")
+    try:
+        receipt = json.loads(receipt_path.read_text())
+        payload = torch.load(checkpoint, map_location="cpu", weights_only=True)
+        if (
+            receipt.get("status") != "PASS_TRAINED"
+            or receipt.get("arm") != source_arm
+            or int(receipt.get("seed", -1)) != seed
+            or int(receipt.get("fold", -1)) != fold
+            or payload.get("arm") != source_arm
+            or int(payload.get("seed", -1)) != seed
+            or int(payload.get("fold", -1)) != fold
+            or payload.get("standardizer") != standardizer_state
+            or not isinstance(payload.get("state_dict"), dict)
+            or not payload["state_dict"]
+        ):
+            raise ValueError(f"W2-R frozen fit identity/scaler failed: {checkpoint}")
+        return {
+            "arm": source_arm,
+            "seed": seed,
+            "fold": fold,
+            "status": receipt["status"],
+            "checkpoint": str(checkpoint.resolve()),
+            "receipt": str(receipt_path.resolve()),
+        }
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError) as exc:
+        raise ValueError(f"cannot verify frozen W2-R fit {checkpoint}: {exc}") from exc
+
+
+def _verify_reused_w2r_prediction(
+    path: Path,
+    *,
+    sequence: str,
+    fold: int,
+    seed: int,
+    starts: np.ndarray,
+    valid_windows: np.ndarray,
+    sequence_length: int,
+) -> None:
+    if not path.is_file():
+        raise FileNotFoundError(f"missing frozen W2-R OOF prediction: {path}")
+    try:
+        with np.load(path, allow_pickle=False) as saved:
+            scores = np.asarray(saved["point_probabilities"])
+            if (
+                str(saved["sequence"].item()) != sequence
+                or int(saved["fold"].item()) != fold
+                or int(saved["seed"].item()) != seed
+                or not np.array_equal(
+                    saved["starts"], np.asarray(starts, dtype=np.int32)
+                )
+                or not np.array_equal(
+                    saved["valid_windows"],
+                    np.asarray(valid_windows, dtype=np.uint8),
+                )
+                or scores.shape != (sequence_length,)
+                or not np.isfinite(scores).all()
+                or np.any((scores < 0) | (scores > 1))
+            ):
+                raise ValueError(f"W2-R OOF identity/geometry failed: {path}")
+    except (OSError, KeyError, ValueError) as exc:
+        raise ValueError(f"cannot verify frozen W2-R OOF {path}: {exc}") from exc
 
 
 def _receipt_matches(
@@ -412,6 +500,7 @@ def _run_fold_reserved(
     feature_store: Path,
     data_dir: Path,
     output_root: Path,
+    w2r_training_root: Path,
     device: str,
     memory_fraction: float,
     central_ledger: Path,
@@ -505,10 +594,38 @@ def _run_fold_reserved(
             f"S6_ALIGN arm parameter counts diverge from W2-R: {counts}"
         )
 
+    reused_fit_receipts = []
+    reused_oof_count = 0
+    for _align_arm, source_arm in W2R_REUSED_ARM_MAP.items():
+        for seed in SEEDS:
+            reused_fit_receipts.append(
+                _verify_reused_w2r_fit(
+                    w2r_training_root,
+                    source_arm=source_arm,
+                    seed=seed,
+                    fold=fold,
+                    standardizer_state=standardizer_state,
+                )
+            )
+            for name in heldout_names:
+                feature = heldout_features[name]
+                _verify_reused_w2r_prediction(
+                    _w2r_prediction_path(
+                        w2r_training_root, fold, source_arm, seed, name
+                    ),
+                    sequence=name,
+                    fold=fold,
+                    seed=seed,
+                    starts=feature.starts,
+                    valid_windows=feature.valid_windows,
+                    sequence_length=int(metadata[name]["T"]),
+                )
+                reused_oof_count += 1
+
     started = time.perf_counter()
     fit_receipts = []
     prediction_count = 0
-    for arm in ALIGNMENT_ARMS:
+    for arm in NEW_ALIGNMENT_ARMS:
         arm_raw = (
             {name: raw_by_sequence[name] for name in train_names}
             if arm in ("C-align", "C-misalign")
@@ -726,7 +843,7 @@ def _run_fold_reserved(
                 {
                     "status": "RUNNING",
                     "fold": fold,
-                    "executed_arms": list(ALIGNMENT_ARMS),
+                    "executed_arms": list(NEW_ALIGNMENT_ARMS),
                     "completed_fits": fit_receipts,
                     "new_oof_predictions_written": prediction_count,
                     "updated_unix": time.time(),
@@ -742,10 +859,14 @@ def _run_fold_reserved(
         "train_sequence_count": len(train_names),
         "train_group_count": len(set(train_groups.values())),
         "heldout_sequence_count": len(heldout_names),
-        "arm_count": len(ALIGNMENT_ARMS),
+        "arm_count": len(NEW_ALIGNMENT_ARMS),
         "seed_count": len(SEEDS),
-        "fit_count": len(ALIGNMENT_ARMS) * len(SEEDS),
-        "executed_arms": list(ALIGNMENT_ARMS),
+        "fit_count": len(NEW_ALIGNMENT_ARMS) * len(SEEDS),
+        "executed_arms": list(NEW_ALIGNMENT_ARMS),
+        "reused_w2r_arms": W2R_REUSED_ARM_MAP,
+        "reused_w2r_fit_count": len(reused_fit_receipts),
+        "reused_w2r_oof_prediction_count": reused_oof_count,
+        "reused_w2r_fits": reused_fit_receipts,
         "seeds": list(SEEDS),
         "optimizer_steps_per_fit": steps_per_epoch * EPOCHS,
         "parameter_count_by_arm": counts,
@@ -775,6 +896,7 @@ def run_fold(
     feature_store: Path,
     data_dir: Path,
     output_root: Path,
+    w2r_training_root: Path,
     device: str,
     memory_fraction: float,
     central_ledger: Path,
@@ -784,19 +906,33 @@ def run_fold(
         raise RuntimeError("natural-data S6_ALIGN runs are CUDA-only")
     resolved_output = output_root.resolve()
     resolved_store = feature_store.resolve()
+    resolved_w2r_training = w2r_training_root.resolve()
+    approved_w2r_training = (
+        Path.home() / "HDD" / "S6_W2R_RUN_20261210" / "training"
+    ).resolve()
+    if resolved_w2r_training != approved_w2r_training:
+        raise ValueError(
+            "ALIGN may read W2-R fits only from the approved Kuo training root"
+        )
+    resolved_w2r_source = resolved_w2r_training.parent
     if (
         "S6_W2R" in resolved_output.parts
         or resolved_output == resolved_store
         or resolved_output.is_relative_to(resolved_store)
         or resolved_store.is_relative_to(resolved_output)
+        or resolved_output == resolved_w2r_training
+        or resolved_output.is_relative_to(resolved_w2r_training)
+        or resolved_w2r_training.is_relative_to(resolved_output)
+        or resolved_output.is_relative_to(resolved_w2r_source)
+        or resolved_w2r_source.is_relative_to(resolved_output)
     ):
         raise ValueError(
-            "ALIGN outputs must use a separate S6_ALIGN directory and must not "
-            "overlap the shared W2-R feature store"
+            "ALIGN outputs must be separate from the W2-R store and training root"
         )
     preflight = json.loads(preflight_receipt.read_text())
     preflight_inputs = preflight.get("inputs", {})
     copy_receipt_path = Path(str(preflight_inputs.get("copy_receipt", "")))
+    w2r_supervisor_path = resolved_w2r_training.parent / "train_supervisor.json"
     if (
         preflight.get("status") != "PASS_S6_ALIGN_PILOT_PREFLIGHT"
         or preflight.get("training_started") is not False
@@ -804,6 +940,13 @@ def run_fold(
         or preflight_inputs.get("pool_manifest_sha256")
         != hashlib.sha256(pool_manifest.read_bytes()).hexdigest()
         or preflight_inputs.get("feature_store") != str(resolved_store)
+        or preflight_inputs.get("w2r_training_root")
+        != str(resolved_w2r_training)
+        or not w2r_supervisor_path.is_file()
+        or preflight_inputs.get("w2r_supervisor")
+        != str(w2r_supervisor_path)
+        or preflight_inputs.get("w2r_supervisor_sha256")
+        != hashlib.sha256(w2r_supervisor_path.read_bytes()).hexdigest()
         or preflight.get("token_store", {}).get("index_sha256")
         != hashlib.sha256((resolved_store / "index.json").read_bytes()).hexdigest()
         or preflight_inputs.get("data_dir") != str(data_dir.resolve())
@@ -831,6 +974,7 @@ def run_fold(
             feature_store=feature_store,
             data_dir=data_dir,
             output_root=output_root,
+            w2r_training_root=w2r_training_root,
             device=device,
             memory_fraction=float(memory_fraction),
             central_ledger=central_ledger,
@@ -854,6 +998,7 @@ def main() -> None:
     parser.add_argument("--feature-store", type=Path, required=True)
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--output-root", type=Path, required=True)
+    parser.add_argument("--w2r-training-root", type=Path, required=True)
     parser.add_argument("--central-ledger", type=Path, required=True)
     parser.add_argument("--preflight-receipt", type=Path, required=True)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
@@ -867,6 +1012,7 @@ def main() -> None:
         feature_store=args.feature_store,
         data_dir=args.data_dir,
         output_root=args.output_root,
+        w2r_training_root=args.w2r_training_root,
         device=args.device,
         memory_fraction=args.memory_fraction,
         central_ledger=args.central_ledger,

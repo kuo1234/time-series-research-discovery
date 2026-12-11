@@ -20,7 +20,7 @@ for path in (HERE, W2R_DIR):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
 
-from align_contract import ALIGNMENT_ARMS
+from align_contract import ALIGNMENT_ARMS, NEW_ALIGNMENT_ARMS, W2R_REUSED_ARM_MAP
 from align_analysis_utils import PREF_CONDITIONS, calculate_pref_z
 from run_w2r_train import _manifest_index, _sequence_key, _verify_store
 from w2r_analysis import nms_event_recall
@@ -86,12 +86,26 @@ def _prediction_path(
     )
 
 
+def _prediction_source(
+    align_training_root: Path,
+    w2r_training_root: Path,
+    arm: str,
+) -> tuple[Path, str | None]:
+    source_arm = W2R_REUSED_ARM_MAP.get(arm)
+    if source_arm is not None:
+        return w2r_training_root, source_arm
+    if arm not in NEW_ALIGNMENT_ARMS:
+        raise ValueError(f"unknown S6_ALIGN prediction arm: {arm}")
+    return align_training_root, None
+
+
 def _read_prediction(
     path: Path,
     *,
     sequence: str,
     fold: int,
     arm: str,
+    source_arm: str | None,
     seed: int,
     starts: np.ndarray,
     valid: np.ndarray,
@@ -100,10 +114,16 @@ def _read_prediction(
     if not path.is_file():
         raise FileNotFoundError(f"missing S6_ALIGN OOF file: {path}")
     with np.load(path, allow_pickle=False) as saved:
+        saved_arm = str(saved["arm"].item()) if "arm" in saved else None
+        expected_saved_arm = source_arm if source_arm is not None else arm
         if (
             str(saved["sequence"].item()) != sequence
             or int(saved["fold"].item()) != fold
-            or str(saved["arm"].item()) != arm
+            or (
+                saved_arm is not None
+                and saved_arm != expected_saved_arm
+            )
+            or (source_arm is None and saved_arm != arm)
             or int(saved["seed"].item()) != seed
             or not np.array_equal(saved["starts"], np.asarray(starts, np.int32))
             or not np.array_equal(saved["valid_windows"], np.asarray(valid, np.uint8))
@@ -281,6 +301,7 @@ def run_analysis(
     pool_manifest: Path,
     feature_store: Path,
     training_root: Path,
+    w2r_training_root: Path,
     pref_scores: Path,
     metric_lab_path: Path,
     vendor: Path | None,
@@ -288,6 +309,13 @@ def run_analysis(
 ) -> dict:
     if output.exists():
         raise FileExistsError(f"refusing to overwrite S6_ALIGN analysis {output}")
+    approved_w2r_training = (
+        Path.home() / "HDD" / "S6_W2R_RUN_20261210" / "training"
+    ).resolve()
+    if w2r_training_root.resolve() != approved_w2r_training:
+        raise ValueError(
+            "ALIGN analysis may read W2-R OOF only from the approved Kuo root"
+        )
     started = time.perf_counter()
     pool, metadata = _manifest_index(pool_manifest)
     required = {"series", "group", "stratum", "fold", "label_path", "T"}
@@ -311,13 +339,21 @@ def run_analysis(
         if (
             receipt.get("status") != "PASS_FOLD_TRAINING_AND_OOF"
             or int(receipt.get("fold", -1)) != fold
-            or receipt.get("executed_arms") != list(ALIGNMENT_ARMS)
+            or receipt.get("executed_arms") != list(NEW_ALIGNMENT_ARMS)
             or set(map(int, receipt.get("seeds", []))) != set(SEEDS)
-            or int(receipt.get("fit_count", -1)) != len(ALIGNMENT_ARMS) * len(SEEDS)
+            or int(receipt.get("fit_count", -1))
+            != len(NEW_ALIGNMENT_ARMS) * len(SEEDS)
+            or receipt.get("reused_w2r_arms") != W2R_REUSED_ARM_MAP
+            or int(receipt.get("reused_w2r_fit_count", -1))
+            != len(W2R_REUSED_ARM_MAP) * len(SEEDS)
+            or int(receipt.get("reused_w2r_oof_prediction_count", -1))
+            != len(W2R_REUSED_ARM_MAP)
+            * len(SEEDS)
+            * int((pool.fold.astype(int) == fold).sum())
         ):
             raise ValueError(f"fold {fold}: completed fit receipt failed validation")
         expected_fits = {
-            (arm, seed) for arm in ALIGNMENT_ARMS for seed in SEEDS
+            (arm, seed) for arm in NEW_ALIGNMENT_ARMS for seed in SEEDS
         }
         observed_fits = {
             (str(row.get("arm")), int(row.get("seed", -1)))
@@ -325,6 +361,17 @@ def run_analysis(
         }
         if observed_fits != expected_fits:
             raise ValueError(f"fold {fold}: fit receipt inventory is incomplete")
+        expected_reused = {
+            (source_arm, seed)
+            for source_arm in W2R_REUSED_ARM_MAP.values()
+            for seed in SEEDS
+        }
+        observed_reused = {
+            (str(row.get("arm")), int(row.get("seed", -1)))
+            for row in receipt.get("reused_w2r_fits", [])
+        }
+        if observed_reused != expected_reused:
+            raise ValueError(f"fold {fold}: W2-R reused fit inventory is incomplete")
         training_receipts[str(fold)] = receipt
 
     per_sequence_rows = []
@@ -359,12 +406,22 @@ def run_analysis(
         for arm in ALIGNMENT_ARMS:
             by_arm[arm] = {}
             for seed in SEEDS:
-                path = _prediction_path(training_root, fold, arm, seed, name)
+                prediction_root, source_arm = _prediction_source(
+                    training_root, w2r_training_root, arm
+                )
+                path = _prediction_path(
+                    prediction_root,
+                    fold,
+                    source_arm if source_arm is not None else arm,
+                    seed,
+                    name,
+                )
                 scores, diagnostics = _read_prediction(
                     path,
                     sequence=name,
                     fold=fold,
                     arm=arm,
+                    source_arm=source_arm,
                     seed=seed,
                     starts=feature.starts,
                     valid=feature.valid_windows,
@@ -560,7 +617,7 @@ def run_analysis(
             }
             for fold, receipt in training_receipts.items()
         },
-        "fit_wall_seconds_by_arm": {
+        "new_fit_wall_seconds_by_arm": {
             arm: float(
                 sum(
                     float(fit["fit_wall_seconds"])
@@ -569,9 +626,9 @@ def run_analysis(
                     if fit["arm"] == arm
                 )
             )
-            for arm in ALIGNMENT_ARMS
+            for arm in NEW_ALIGNMENT_ARMS
         },
-        "fit_count_by_arm": {
+        "new_fit_count_by_arm": {
             arm: int(
                 sum(
                     fit["arm"] == arm
@@ -579,7 +636,10 @@ def run_analysis(
                     for fit in receipt["fits"]
                 )
             )
-            for arm in ALIGNMENT_ARMS
+            for arm in NEW_ALIGNMENT_ARMS
+        },
+        "reused_w2r_fit_count_by_align_arm": {
+            arm: int(len(SEEDS) * 5) for arm in W2R_REUSED_ARM_MAP
         },
         "parameter_count_by_arm": training_receipts["1"][
             "parameter_count_by_arm"
@@ -743,6 +803,12 @@ def run_analysis(
     summary = {
         "status": "PASS_S6_ALIGN_ANALYSIS",
         "preregistration": "PREREG_ALIGN.md v1",
+        "execution_provenance": {
+            "new_fit_root": str(training_root.resolve()),
+            "reused_w2r_fit_and_oof_root": str(w2r_training_root.resolve()),
+            "newly_trained_arms": list(NEW_ALIGNMENT_ARMS),
+            "reused_w2r_arms": W2R_REUSED_ARM_MAP,
+        },
         "outcome": outcome,
         "AL1": {
             "passed": bool(al1),
@@ -840,6 +906,7 @@ def main() -> None:
     parser.add_argument("--pool-manifest", type=Path, required=True)
     parser.add_argument("--feature-store", type=Path, required=True)
     parser.add_argument("--training-root", type=Path, required=True)
+    parser.add_argument("--w2r-training-root", type=Path, required=True)
     parser.add_argument("--pref-scores", type=Path, required=True)
     parser.add_argument("--metric-lab", type=Path, required=True)
     parser.add_argument("--vendor", type=Path)
@@ -849,6 +916,7 @@ def main() -> None:
         pool_manifest=args.pool_manifest,
         feature_store=args.feature_store,
         training_root=args.training_root,
+        w2r_training_root=args.w2r_training_root,
         pref_scores=args.pref_scores,
         metric_lab_path=args.metric_lab,
         vendor=args.vendor,

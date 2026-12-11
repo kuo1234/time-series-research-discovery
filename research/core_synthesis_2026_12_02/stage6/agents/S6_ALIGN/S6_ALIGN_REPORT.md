@@ -2,69 +2,67 @@
 
 ## Scope and status
 
-This implementation follows `stage6/PREREG_ALIGN.md` v1: the four arms are
-`B`, `C-full`, `C-align`, and `C-misalign`. The preregistration and
-`S6_W2R` source directory were not edited. No natural-data fit, OOF prediction,
-P-REF score, or research metric has been produced.
+This follows `stage6/PREREG_ALIGN.md` v1 as amended by ALIGN-A1
+(`7e71a29`). The comparison still has four arms: `B`, `C-full`, `C-align`,
+and `C-misalign`. ALIGN-A1 reuses W2-R `B` and `C` fits/OOF as `B` and
+`C-full`; only `C-align` and `C-misalign` are newly trained (5 folds × 3 seeds
+× 2 arms = 30 fits). No natural-data fit, OOF prediction, P-REF score, or
+research metric has been produced.
 
-The code and synthetic path are verified. A formal pilot is **not ready to
-start** until the approved fp16-store and P5 raw-signal/label staging locations
-are available and the copied source files have been SHA-256 verified. The
-preflight intentionally rejects a non-fp16 token store.
+Formal ALIGN remains **blocked** until W2-R primary `C` and `C-shuffle` have
+all five fold receipts and 30 fit receipts per arm. The latest Kuo supervisor
+receipt observed is still `W2R_TRAINING_SLOTS_LAUNCHING`, with active workers
+on folds 1–2 and no completion receipts; the sequence-index impact audit
+reports `PASS_NO_COMPLETED_FIT_AFFECTED`.
 
 ## Implemented contract
 
-- All arms use the frozen W2-R selection, K=8, deduplication, masks, fold
-  standardizer, group sampling, targets, optimizer and parameter inventory.
-  `B` uses the W2-R summary path; the other arms use full pair features.
-- `C-align` estimates a coarse shift from raw `Data` only, then soft-matches
-  within the same row and ±1 column (`τ=.05`). `C-misalign` uses the same band
-  width and fixed seed `20261221`, excluding centers within ±1 column of the
-  estimate. Low confidence and a missing legal control center fall back to the
-  exact C-full pair; receipts count both fallback and same-patch selection.
-- Alignment code receives no labels or event/copy metadata. `raw_signal.py`
-  reads only the CSV `Data` column.
-- Training and P-REF inference preserve metric-free OOF outputs. Training logs
-  epoch, step, materialization/step timing, and fit wall time.
-- `run_align_pilot.sh` runs preflight first, then launches up to four fold
-  workers by default. The fold workers reserve GPU capacity through the shared
-  W2-R resource ledger, require the matching preflight receipt, and write to a
-  separate output root.
-- `verify_align_copy.py` creates a source-side manifest for only the fp16
-  token store, compact selection arrays, fold indexes, and PCW-state files
-  required by the unchanged W2-R store loader under the approved Kuo source.
-  Its staged-side mode hashes every copy, rejects extra files, and creates the
-  receipt required by preflight and the fold runner.
-- `run_align_pref_scores.py` uses the frozen P-REF cache only; the analysis
-  applies the preregistered group bootstrap, AL1–AL4, source-stratum guards,
-  AP, 1% event recall, event-length terciles, fallback/match diagnostics, and
-  fit timing summaries.
+- Training uses the common frozen W2-R `C` selection, fold scaler, targets,
+  group sampling, optimizer, masks, and parameter budget. The ALIGN batch
+  source plans candidates without token reads, deduplicates global file rows,
+  gathers the fp16 memmap in sorted offset order, then performs candidate
+  gathering/matching on the GPU per microbatch.
+- `C-align` uses raw `Data` only for bounded shift estimates and same-row,
+  ±1-column soft matching (`τ=.05`). `C-misalign` uses the same band width and
+  fixed seed `20261221`; confidence failure and illegal controls fall back to
+  the exact selected C-full patch. Labels/event metadata are never passed to
+  alignment.
+- Fold workers validate the frozen W2-R B/C checkpoint identities, fold
+  standardizers, and held-out OOF geometry before writing ALIGN outputs.
+  Analysis and P-REF scoring read W2-R B/C directly rather than copying or
+  retraining those arms.
+- The pilot launcher is capped at two folds, reserves slots 6–9 through the
+  shared ledger, and uses a 0.05 GPU memory fraction. Preflight fails closed
+  unless the W2-R primary supervisor and fold/fit receipts are complete.
+- The real-data smoke mode is isolated: one fold, one training-only sequence,
+  one epoch, 0.05 GPU fraction, and no metrics or OOF output. It refuses to run
+  while W2-R or Stage 7 owns GPU processes. The approved W2-R fp16 store can be
+  SHA-verified in place with a receipt written outside the protected source
+  tree; no duplicate store copy is required.
 
 ## Verification performed
 
-- Local `compileall`: passed.
-- Local S6_ALIGN pytest: **12 passed, 2 skipped**; the skips require Torch, which
-  is not installed in the local Python environment.
-- On `lab2`, S6_ALIGN pytest: **14 passed, no skips**. Pytest and pandas were
-  installed only in a unique temporary verification directory because the
-  selected base interpreter did not include them; no shared environment was
-  changed.
-- On `lab2`, synthetic four-arm, one-epoch integration smoke: passed in about
-  2.05 seconds. Each arm completed one optimizer step and eight-window inference;
-  all arms had **603,521 parameters**. This was synthetic-only and computed no
-  metrics.
+- Local `compileall` and shell syntax checks: passed.
+- Local S6_ALIGN tests: **15 passed, 2 skipped** because local Python lacks
+  PyTorch.
+- Kuo isolated deployment at
+  `~/core2612/S6_ALIGN_A1_VERIFY_20261211`: **17 passed**.
+- Kuo synthetic four-arm one-step integration smoke: passed; each arm completed
+  one optimizer step and eight-window inference, all with **603,521 parameters**.
+  The C-align/C-misalign smoke additionally matched the deduplicated candidate
+  gather against the frozen pair-view output. This was synthetic-only.
+- No files under the W2-R store/training root or the Stage 7 staging tree were
+  modified. No commit or push was made.
 
-## Remaining gate
+## Current blocker and next gate
 
-`lab2` has CUDA but the required `~/HDD` token store and P5 inputs are not
-staged there. Confirm the approved destination for the read-only source
-`kuo:~/HDD/S6_W2R_RUN_20261210/` and for P5 raw `Data` plus point labels. On
-`kuo`, create a source SHA manifest with `verify_align_copy.py source-manifest`;
-after copying only its listed files, verify them on the lab host with
-`verify_align_copy.py verify-staged`. The resulting receipt is mandatory for
-preflight and `run_align_pilot.sh`. Stop without fitting if the staged
-token-store/index, fold membership, raw-signal geometry, labels, or parameter
-checks fail.
+At the latest Kuo check, GPU utilization was **95%** and the W2-R supervisor
+still had active folds 1–2 with no completed fold receipts. The real-data GPU
+smoke was therefore not started. Recheck protected GPU load and slot
+availability before running it.
 
-No formal fits, OOF predictions, P-REF scores, AL decisions, or result claims
-exist yet.
+After the smoke passes, wait for W2-R primary completion; then rerun the
+ALIGN preflight against the approved read-only Kuo store/copy receipt and P5
+raw `Data`/training labels. Only after that preflight passes may the launcher
+start the 30 new ALIGN fits. AL1–AL4 remain uncomputed; report all outcomes
+without changing the preregistered criteria.

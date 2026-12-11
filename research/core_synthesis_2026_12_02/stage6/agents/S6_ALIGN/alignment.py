@@ -141,6 +141,18 @@ class PairFeatureViews:
     diagnostics: dict
 
 
+@dataclass(frozen=True)
+class AlignmentGatherPlan:
+    """Reference-row plan that can be deduplicated before disk-backed reads."""
+
+    reference_window_rows: np.ndarray  # [225,8,C], sequence-local window rows
+    candidate_patch_ids: np.ndarray  # [225,8,C], same-row patch candidates
+    candidate_mask: np.ndarray  # [225,8,C]
+    fallback_mask: np.ndarray  # [225,8]
+    estimates: tuple[AlignmentEstimate, ...]
+    diagnostics: dict
+
+
 def _as_channels(values: np.ndarray, name: str) -> np.ndarray:
     array = np.asarray(values, dtype=np.float32)
     if array.ndim == 1:
@@ -302,6 +314,180 @@ def _control_center(
     value = (value * 0x7FEB352D) & 0xFFFFFFFF
     value ^= value >> 15
     return int(candidates[value % len(candidates)])
+
+
+def build_pair_gather_plan(
+    query_tokens: np.ndarray,
+    selection: PairSelection,
+    query_start: int,
+    raw_signal: np.ndarray,
+    *,
+    reference_window_indices: Sequence[int] | None,
+    mode: str,
+    config: AlignmentConfig = AlignmentConfig(),
+    alignment_cache: AlignmentCache | None = None,
+) -> AlignmentGatherPlan:
+    """Plan band/fallback references without reading token rows.
+
+    The returned window/patch indices are suitable for the W2-R sorted,
+    deduplicated memmap gather path. No reference token is indexed here.
+    """
+    if mode not in ("aligned", "misaligned"):
+        raise ValueError("gather plans support aligned or misaligned matching")
+    config.validate()
+    query = np.asarray(query_tokens, dtype=np.float32)
+    starts = np.asarray([query_start], dtype=np.int64)
+    signal = _as_signal_bank(raw_signal)
+    selection.validate(allow_empty_patch=True, allow_empty_query=True)
+    if query.shape != (1, PATCH_COUNT, TOKEN_DIM):
+        raise ValueError("gather planning accepts one [225,896] query window")
+    if not np.isfinite(query).all():
+        raise ValueError("query token bank contains nonfinite values")
+    if starts[0] < 0 or starts[0] + WINDOW > len(signal):
+        raise ValueError("query window extends beyond raw waveform")
+    if reference_window_indices is None:
+        mapped_count = (
+            int(selection.reference_indices[selection.mask].max()) + 1
+            if selection.mask.any()
+            else 1
+        )
+        mapping = np.arange(max(mapped_count, 1), dtype=np.int64)
+    else:
+        mapping = np.asarray(reference_window_indices, dtype=np.int64)
+    if (
+        mapping.ndim != 1
+        or not len(mapping)
+        or np.any(mapping < 0)
+        or np.any(selection.reference_indices[selection.mask] >= len(mapping))
+    ):
+        raise ValueError("reference_window_indices is malformed or out of range")
+    if np.any(selection.reference_starts[selection.mask] + WINDOW > len(signal)):
+        raise ValueError("selected reference window extends beyond raw waveform")
+
+    mask = selection.mask[0].copy()
+    ref_ids = selection.reference_indices[0].astype(np.int64, copy=False)
+    ref_starts = selection.reference_starts[0].astype(np.int64, copy=False)
+    unique_refs = np.unique(ref_ids[mask])
+    estimates_by_ref: dict[int, AlignmentEstimate] = {}
+    query_wave = signal[int(query_start) : int(query_start) + WINDOW]
+    cache_hit_before = alignment_cache.hits if alignment_cache else 0
+    cache_miss_before = alignment_cache.misses if alignment_cache else 0
+    for ref_id in unique_refs:
+        locations = np.argwhere(mask & (ref_ids == ref_id))
+        ref_start = int(ref_starts[tuple(locations[0])])
+        key = (int(query_start), ref_start)
+        estimate = alignment_cache.get(key) if alignment_cache else None
+        if estimate is None:
+            estimate = estimate_alignment(
+                query_wave,
+                signal[ref_start : ref_start + WINDOW],
+                max_lag_columns=config.max_lag_columns,
+            )
+            if alignment_cache:
+                alignment_cache.put(key, estimate)
+        estimates_by_ref[int(ref_id)] = estimate
+
+    row = np.arange(PATCH_COUNT, dtype=np.int64) // GRID_SIDE
+    col = np.arange(PATCH_COUNT, dtype=np.int64) % GRID_SIDE
+    center_shift = np.zeros((PATCH_COUNT, K_REFERENCES), dtype=np.int16)
+    confidence = np.zeros((PATCH_COUNT, K_REFERENCES), dtype=np.float32)
+    for ref_id, estimate in estimates_by_ref.items():
+        pair_mask = mask & (ref_ids == ref_id)
+        center_shift[pair_mask] = np.int16(estimate.shift_columns)
+        confidence[pair_mask] = np.float32(estimate.confidence)
+
+    fallback = mask & (confidence < config.confidence_threshold)
+    no_control_candidate = np.zeros_like(mask)
+    rows, ranks = np.nonzero(mask & ~fallback)
+    if len(rows):
+        lower_center = int(config.bandwidth)
+        upper_center = GRID_SIDE - 1 - int(config.bandwidth)
+        estimated_center = np.clip(
+            col[rows] + center_shift[rows, ranks],
+            lower_center,
+            upper_center,
+        )
+        if mode == "misaligned":
+            control_centers = [
+                _control_center(
+                    int(current_center),
+                    int(query_start),
+                    int(ref_starts[p, k]),
+                    config.control_seed,
+                    config.bandwidth,
+                    int(p),
+                    int(k),
+                )
+                for current_center, p, k in zip(estimated_center, rows, ranks)
+            ]
+            legal_control = np.asarray(
+                [center is not None for center in control_centers], dtype=bool
+            )
+            if not legal_control.all():
+                no_control_candidate[rows[~legal_control], ranks[~legal_control]] = True
+                fallback |= no_control_candidate
+            rows = rows[legal_control]
+            ranks = ranks[legal_control]
+            centers = np.asarray(
+                [value for value in control_centers if value is not None],
+                dtype=np.int16,
+            )
+        else:
+            centers = estimated_center
+    else:
+        centers = np.zeros(0, dtype=np.int16)
+
+    candidate_count = 2 * int(config.bandwidth) + 1
+    window_rows = np.zeros(
+        (PATCH_COUNT, K_REFERENCES, candidate_count), dtype=np.int64
+    )
+    patch_ids = np.zeros_like(window_rows)
+    candidate_mask = np.zeros_like(window_rows, dtype=bool)
+    fallback_rows, fallback_ranks = np.nonzero(fallback)
+    if len(fallback_rows):
+        window_rows[fallback_rows, fallback_ranks, 0] = mapping[
+            ref_ids[fallback_rows, fallback_ranks]
+        ]
+        patch_ids[fallback_rows, fallback_ranks, 0] = selection.patch_indices[0][
+            fallback_rows, fallback_ranks
+        ]
+        candidate_mask[fallback_rows, fallback_ranks, 0] = True
+
+    if len(rows):
+        band_offsets = np.arange(
+            -config.bandwidth, config.bandwidth + 1, dtype=np.int64
+        )
+        candidate_cols = centers[:, None] + band_offsets[None, :]
+        candidate_rows = row[rows, None]
+        candidate_patches = candidate_rows * GRID_SIDE + candidate_cols
+        window_rows[rows, ranks] = mapping[ref_ids[rows, ranks], None]
+        patch_ids[rows, ranks] = candidate_patches
+        candidate_mask[rows, ranks] = True
+
+    return AlignmentGatherPlan(
+        reference_window_rows=window_rows,
+        candidate_patch_ids=patch_ids,
+        candidate_mask=candidate_mask,
+        fallback_mask=fallback,
+        estimates=tuple(estimates_by_ref.values()),
+        diagnostics={
+            "valid_entries": int(mask.sum()),
+            "fallback_entries": int(fallback.sum()),
+            "unique_selected_pairs": int(len(unique_refs)),
+            "fallback_unique_pairs": int(
+                len({int(ref_ids[p, k]) for p, k in zip(fallback_rows, fallback_ranks)})
+            ),
+            "fallback_no_control_candidate_entries": int(
+                no_control_candidate.sum()
+            ),
+            "alignment_cache_hits": (
+                alignment_cache.hits - cache_hit_before if alignment_cache else 0
+            ),
+            "alignment_cache_misses": (
+                alignment_cache.misses - cache_miss_before if alignment_cache else 0
+            ),
+        },
+    )
 
 
 def _soft_match_one_query(

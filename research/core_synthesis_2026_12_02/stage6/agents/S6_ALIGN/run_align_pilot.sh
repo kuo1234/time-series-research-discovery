@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ $# -lt 6 || $# -gt 7 ]]; then
-    echo "Usage: $0 POOL_MANIFEST FEATURE_STORE DATA_DIR OUTPUT_ROOT CENTRAL_LEDGER COPY_SHA_RECEIPT [PARALLEL_FOLDS]" >&2
+if [[ $# -lt 7 || $# -gt 8 ]]; then
+    echo "Usage: $0 POOL_MANIFEST FEATURE_STORE DATA_DIR OUTPUT_ROOT CENTRAL_LEDGER COPY_SHA_RECEIPT W2R_TRAINING_ROOT [PARALLEL_FOLDS]" >&2
     exit 2
 fi
 
@@ -14,14 +14,15 @@ DATA_DIR="$3"
 OUTPUT_ROOT="$4"
 CENTRAL_LEDGER="$5"
 COPY_RECEIPT="$6"
-PARALLEL_FOLDS="${7:-4}"
+W2R_TRAINING_ROOT="$7"
+PARALLEL_FOLDS="${8:-2}"
 
-if ! [[ "$PARALLEL_FOLDS" =~ ^[1-5]$ ]]; then
-    echo "PARALLEL_FOLDS must be an integer from 1 to 5" >&2
+if ! [[ "$PARALLEL_FOLDS" =~ ^[1-2]$ ]]; then
+    echo "PARALLEL_FOLDS must be 1 or 2" >&2
     exit 2
 fi
-if [[ ! -f "$POOL_MANIFEST" || ! -d "$FEATURE_STORE" || ! -d "$DATA_DIR" || ! -f "$COPY_RECEIPT" ]]; then
-    echo "Pool manifest, fp16 feature store, and data directory must exist" >&2
+if [[ ! -f "$POOL_MANIFEST" || ! -d "$FEATURE_STORE" || ! -d "$DATA_DIR" || ! -f "$COPY_RECEIPT" || ! -d "$W2R_TRAINING_ROOT" ]]; then
+    echo "Pool manifest, fp16 feature store, data directory, copy receipt, and W2-R training root must exist" >&2
     exit 2
 fi
 if [[ ! -f "$CENTRAL_LEDGER" ]]; then
@@ -29,16 +30,24 @@ if [[ ! -f "$CENTRAL_LEDGER" ]]; then
     exit 2
 fi
 
-"$PYTHON" - "$OUTPUT_ROOT" "$FEATURE_STORE" <<'PY'
+"$PYTHON" - "$OUTPUT_ROOT" "$FEATURE_STORE" "$W2R_TRAINING_ROOT" <<'PY'
 import sys
 from pathlib import Path
 
-output, store = (Path(value).resolve() for value in sys.argv[1:])
+output, store, w2r_training = (
+    Path(value).resolve() for value in sys.argv[1:]
+)
+w2r_source = w2r_training.parent
 if (
     "S6_W2R" in output.parts
     or output == store
     or output.is_relative_to(store)
     or store.is_relative_to(output)
+    or output == w2r_training
+    or output.is_relative_to(w2r_training)
+    or w2r_training.is_relative_to(output)
+    or output.is_relative_to(w2r_source)
+    or w2r_source.is_relative_to(output)
 ):
     raise SystemExit(
         "OUTPUT_ROOT must be a separate S6_ALIGN directory and must not "
@@ -55,19 +64,20 @@ if [[ ! -f "$PREFLIGHT" ]]; then
     "$PYTHON" "$HERE/run_align_preflight.py" \
         --pool-manifest "$POOL_MANIFEST" \
         --feature-store "$FEATURE_STORE" \
+        --w2r-training-root "$W2R_TRAINING_ROOT" \
         --data-dir "$DATA_DIR" \
         --copy-receipt "$COPY_RECEIPT" \
         --output "$PREFLIGHT" \
         >"$RUN_LOG_DIR/preflight.log" 2>&1
 fi
 
-"$PYTHON" - "$PREFLIGHT" "$POOL_MANIFEST" "$FEATURE_STORE" "$DATA_DIR" "$COPY_RECEIPT" <<'PY'
+"$PYTHON" - "$PREFLIGHT" "$POOL_MANIFEST" "$FEATURE_STORE" "$DATA_DIR" "$COPY_RECEIPT" "$W2R_TRAINING_ROOT" <<'PY'
 import hashlib
 import json
 import sys
 from pathlib import Path
 
-receipt_path, pool_path, store_path, data_path, copy_path = map(Path, sys.argv[1:])
+receipt_path, pool_path, store_path, data_path, copy_path, w2r_root = map(Path, sys.argv[1:])
 receipt = json.loads(receipt_path.read_text())
 inputs = receipt.get("inputs", {})
 digest = hashlib.sha256(pool_path.read_bytes()).hexdigest()
@@ -76,6 +86,7 @@ if (
     or inputs.get("pool_manifest") != str(pool_path.resolve())
     or inputs.get("pool_manifest_sha256") != digest
     or inputs.get("feature_store") != str(store_path.resolve())
+    or inputs.get("w2r_training_root") != str(w2r_root.resolve())
     or inputs.get("data_dir") != str(data_path.resolve())
     or inputs.get("copy_receipt") != str(copy_path.resolve())
     or inputs.get("copy_receipt_sha256")
@@ -85,7 +96,7 @@ if (
     raise SystemExit("S6_ALIGN preflight receipt is stale or does not match inputs")
 PY
 
-echo "Preflight passed. Starting five outer folds; max concurrent folds=$PARALLEL_FOLDS."
+echo "Preflight passed. Starting the two new alignment arms across five folds; max concurrent folds=$PARALLEL_FOLDS."
 next_fold=1
 while [[ "$next_fold" -le 5 ]]; do
     batch_pids=()
@@ -99,10 +110,11 @@ while [[ "$next_fold" -le 5 ]]; do
             --feature-store "$FEATURE_STORE" \
             --data-dir "$DATA_DIR" \
             --output-root "$OUTPUT_ROOT" \
+            --w2r-training-root "$W2R_TRAINING_ROOT" \
             --central-ledger "$CENTRAL_LEDGER" \
             --preflight-receipt "$PREFLIGHT" \
             --device cuda \
-            --memory-fraction 0.20 \
+            --memory-fraction 0.05 \
             >"$log_path" 2>&1 &
         batch_pids+=("$!")
         batch_folds+=("$fold")

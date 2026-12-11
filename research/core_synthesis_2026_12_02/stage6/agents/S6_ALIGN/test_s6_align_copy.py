@@ -6,7 +6,11 @@ from pathlib import Path
 
 import pytest
 
-from verify_align_copy import create_source_manifest, verify_staged_copy
+from verify_align_copy import (
+    create_source_manifest,
+    verify_source_in_place,
+    verify_staged_copy,
+)
 
 
 def _write_fake_store(root: Path) -> None:
@@ -130,4 +134,45 @@ def test_source_manifest_refuses_a_different_source_tree(tmp_path):
             source_root=wrong_root,
             source_store=source_store,
             output=tmp_path / "source_manifest.json",
+        )
+
+
+def test_in_place_source_verification_is_read_only_and_scoped(tmp_path, monkeypatch):
+    home = tmp_path / "home"
+    source_root = home / "HDD" / "S6_W2R_RUN_20261210"
+    source_store = source_root / "fp16_store"
+    _write_fake_store(source_store)
+    monkeypatch.setattr(Path, "home", classmethod(lambda _cls: home))
+    source_before = {
+        path.relative_to(source_store).as_posix(): (
+            path.read_bytes(),
+            path.stat().st_mtime_ns,
+        )
+        for path in source_store.rglob("*")
+        if path.is_file()
+    }
+
+    receipt = verify_source_in_place(
+        source_root=source_root,
+        source_store=source_store,
+        output=tmp_path / "align" / "source_receipt.json",
+    )
+
+    assert receipt["verification_mode"] == "approved_source_in_place_read_only"
+    assert receipt["staged_root"] == str(source_store.resolve())
+    assert receipt["source_read_only"] is True
+    assert {
+        path.relative_to(source_store).as_posix(): (
+            path.read_bytes(),
+            path.stat().st_mtime_ns,
+        )
+        for path in source_store.rglob("*")
+        if path.is_file()
+    } == source_before
+
+    with pytest.raises(ValueError, match="external receipt path"):
+        verify_source_in_place(
+            source_root=source_root,
+            source_store=source_store,
+            output=source_root / "source_receipt.json",
         )

@@ -19,7 +19,7 @@ for path in (HERE, W2R_DIR):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
 
-from align_contract import ALIGNMENT_ARMS
+from align_contract import ALIGNMENT_ARMS, W2R_REUSED_ARM_MAP
 from align_data import load_raw_signal_column
 from align_model import count_parameters, create_alignment_model
 from alignment import AlignmentConfig
@@ -28,6 +28,9 @@ from run_w2r_train import _manifest_index, _verify_store
 from w2r_data import DiskBackedW2RStore
 from w2r_model import create_w2r_model
 from w2r_training import SEEDS, BATCH_SIZE, EPOCHS, MICROBATCH_SIZE
+
+W2R_PRIMARY_ARMS = ("C", "C-shuffle")
+W2R_REQUIRED_FIT_ARMS = ("B", "C", "C-shuffle")
 
 
 def _sha256_file(path: Path) -> str:
@@ -41,13 +44,34 @@ def _sha256_file(path: Path) -> str:
 def _verify_source_copy_receipt(path: Path, feature_store: Path, store) -> dict:
     receipt = json.loads(path.read_text())
     resolved_store = feature_store.resolve()
+    verification_mode = receipt.get(
+        "verification_mode", "verified_staged_copy"
+    )
     if (
         receipt.get("status") != "PASS_S6_ALIGN_SOURCE_COPY_SHA256"
         or receipt.get("source") != "kuo:~/HDD/S6_W2R_RUN_20261210"
         or receipt.get("source_read_only") is not True
         or receipt.get("staged_root") != str(resolved_store)
+        or verification_mode
+        not in ("verified_staged_copy", "approved_source_in_place_read_only")
     ):
         raise ValueError("W2-R source-copy SHA receipt failed closed validation")
+    if verification_mode == "approved_source_in_place_read_only":
+        approved_root = (
+            Path.home() / "HDD" / "S6_W2R_RUN_20261210"
+        ).resolve(strict=True)
+        expected_store = (
+            approved_root / str(receipt.get("source_store_relative", ""))
+        ).resolve(strict=True)
+        if (
+            not expected_store.is_relative_to(approved_root)
+            or expected_store != resolved_store
+            or receipt.get("source_token_dtype") != "float16"
+        ):
+            raise ValueError(
+                "in-place source verification does not identify the approved "
+                "read-only feature store"
+            )
     token_file = str(
         store.index.get("token_file", "pcw_tokens.float16")
     )
@@ -112,10 +136,120 @@ def _verify_source_copy_receipt(path: Path, feature_store: Path, store) -> dict:
     return receipt
 
 
+def _verify_w2r_completion(training_root: Path) -> dict:
+    """Fail closed until W2-R's primary C/C-shuffle grid is complete."""
+    root = training_root.resolve()
+    approved_root = (
+        Path.home() / "HDD" / "S6_W2R_RUN_20261210" / "training"
+    ).resolve()
+    if root != approved_root:
+        raise ValueError(
+            "ALIGN may read W2-R fits only from the approved Kuo training root: "
+            f"{approved_root}"
+        )
+    supervisor_path = root.parent / "train_supervisor.json"
+    if not supervisor_path.is_file():
+        raise FileNotFoundError(
+            f"missing W2-R primary supervisor receipt: {supervisor_path}"
+        )
+    supervisor = json.loads(supervisor_path.read_text())
+    expected_folds = {"1", "2", "3", "4", "5"}
+    if (
+        supervisor.get("status") != "PASS_ALL_FIVE_FOLD_SHARDS"
+        or set(map(str, supervisor.get("folds", []))) != expected_folds
+        or set(map(str, supervisor.get("completed", {}))) != expected_folds
+        or supervisor.get("pending_folds")
+        or supervisor.get("active")
+    ):
+        raise ValueError(
+            "ALIGN training is blocked until the W2-R primary supervisor "
+            "passes all five folds with no active/pending shards"
+        )
+
+    for fold in range(1, 6):
+        completion = supervisor["completed"][str(fold)]
+        fold_receipt_path = root / f"fold_{fold}" / "fold_receipt.json"
+        if (
+            int(completion.get("return_code", -1)) != 0
+            or not fold_receipt_path.is_file()
+        ):
+            raise ValueError(f"W2-R fold {fold} has no successful final receipt")
+        fold_receipt = json.loads(fold_receipt_path.read_text())
+        expected_fits = {
+            (arm, seed) for arm in W2R_PRIMARY_ARMS for seed in SEEDS
+        }
+        observed_fits = {
+            (str(row.get("arm")), int(row.get("seed", -1)))
+            for row in fold_receipt.get("fits", [])
+        }
+        if (
+            fold_receipt.get("status") != "PASS_FOLD_TRAINING_AND_OOF"
+            or int(fold_receipt.get("fold", -1)) != fold
+            or fold_receipt.get("run_phase") != "primary"
+            or fold_receipt.get("executed_arms") != list(W2R_PRIMARY_ARMS)
+            or int(fold_receipt.get("fit_count", -1)) != len(expected_fits)
+            or observed_fits != expected_fits
+            or str(fold_receipt.get("token_storage_dtype")) != "float16"
+        ):
+            raise ValueError(f"W2-R primary fold {fold} receipt failed validation")
+
+        for arm in W2R_REQUIRED_FIT_ARMS:
+            for seed in SEEDS:
+                checkpoint = (
+                    root
+                    / "models"
+                    / f"fold_{fold}"
+                    / arm
+                    / f"seed_{seed}.pt"
+                )
+                receipt_path = checkpoint.with_suffix(".receipt.json")
+                if not checkpoint.is_file() or not receipt_path.is_file():
+                    raise FileNotFoundError(
+                        f"missing required frozen fit: {checkpoint}"
+                    )
+                fit_receipt = json.loads(receipt_path.read_text())
+                if (
+                    fit_receipt.get("status") != "PASS_TRAINED"
+                    or fit_receipt.get("arm") != arm
+                    or int(fit_receipt.get("seed", -1)) != seed
+                    or int(fit_receipt.get("fold", -1)) != fold
+                ):
+                    raise ValueError(f"invalid W2-R fit receipt: {receipt_path}")
+
+    for fold in range(1, 6):
+        for align_arm, source_arm in W2R_REUSED_ARM_MAP.items():
+            for seed in SEEDS:
+                receipt_path = (
+                    root
+                    / "models"
+                    / f"fold_{fold}"
+                    / source_arm
+                    / f"seed_{seed}.receipt.json"
+                )
+                receipt = json.loads(receipt_path.read_text())
+                if (
+                    receipt.get("arm") != source_arm
+                    or receipt.get("status") != "PASS_TRAINED"
+                ):
+                    raise ValueError(
+                        f"{align_arm} reuse receipt failed: {receipt_path}"
+                    )
+
+    return {
+        "status": supervisor["status"],
+        "supervisor": str(supervisor_path),
+        "supervisor_sha256": _sha256_file(supervisor_path),
+        "required_primary_arms": list(W2R_PRIMARY_ARMS),
+        "verified_fit_arms": list(W2R_REQUIRED_FIT_ARMS),
+        "fits_per_required_arm": 15,
+    }
+
+
 def run_preflight(
     *,
     pool_manifest: Path,
     feature_store: Path,
+    w2r_training_root: Path,
     data_dir: Path,
     copy_receipt: Path,
 ) -> dict:
@@ -134,6 +268,7 @@ def run_preflight(
     copy_receipt_data = _verify_source_copy_receipt(
         copy_receipt, feature_store, store
     )
+    w2r_gate = _verify_w2r_completion(w2r_training_root)
 
     manifest_by_name = {
         str(row.series): row._asdict() for row in pool.itertuples(index=False)
@@ -252,6 +387,9 @@ def run_preflight(
             "pool_manifest": str(pool_manifest.resolve()),
             "pool_manifest_sha256": _sha256_file(pool_manifest),
             "feature_store": str(feature_store.resolve()),
+            "w2r_training_root": str(w2r_training_root.resolve()),
+            "w2r_supervisor": w2r_gate["supervisor"],
+            "w2r_supervisor_sha256": w2r_gate["supervisor_sha256"],
             "data_dir": str(data_dir.resolve()),
             "copy_receipt": str(copy_receipt.resolve()),
             "copy_receipt_sha256": _sha256_file(copy_receipt),
@@ -260,9 +398,12 @@ def run_preflight(
         "natural_scores_or_metrics_read": False,
         "heldout_labels_read": False,
         "arms": list(ALIGNMENT_ARMS),
+        "newly_trained_arms": ["C-align", "C-misalign"],
+        "reused_w2r_arms": W2R_REUSED_ARM_MAP,
         "seeds": list(SEEDS),
         "folds": [1, 2, 3, 4, 5],
-        "planned_fit_count": len(ALIGNMENT_ARMS) * len(SEEDS) * 5,
+        "planned_fit_count": 2 * len(SEEDS) * 5,
+        "w2r_completion_gate": w2r_gate,
         "training_recipe": {
             "epochs": EPOCHS,
             "effective_batch_size": BATCH_SIZE,
@@ -308,6 +449,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--pool-manifest", type=Path, required=True)
     parser.add_argument("--feature-store", type=Path, required=True)
+    parser.add_argument("--w2r-training-root", type=Path, required=True)
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--copy-receipt", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -317,6 +459,7 @@ def main() -> None:
     receipt = run_preflight(
         pool_manifest=args.pool_manifest,
         feature_store=args.feature_store,
+        w2r_training_root=args.w2r_training_root,
         data_dir=args.data_dir,
         copy_receipt=args.copy_receipt,
     )

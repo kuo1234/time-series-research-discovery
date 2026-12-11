@@ -1,6 +1,8 @@
 """Shared, dependency-light names for the preregistered S6_ALIGN arms."""
 
 ALIGNMENT_ARMS = ("B", "C-full", "C-align", "C-misalign")
+NEW_ALIGNMENT_ARMS = ("C-align", "C-misalign")
+W2R_REUSED_ARM_MAP = {"B": "B", "C-full": "C"}
 
 ARM_MATCH_MODE = {
     "B": "none",
@@ -18,4 +20,10 @@ ARM_FEATURE_MODE = {
     "C-misalign": "full",
 }
 
-__all__ = ["ALIGNMENT_ARMS", "ARM_FEATURE_MODE", "ARM_MATCH_MODE"]
+__all__ = [
+    "ALIGNMENT_ARMS",
+    "ARM_FEATURE_MODE",
+    "ARM_MATCH_MODE",
+    "NEW_ALIGNMENT_ARMS",
+    "W2R_REUSED_ARM_MAP",
+]

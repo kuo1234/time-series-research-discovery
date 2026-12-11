@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import sys
+import time
 from collections import Counter
 from pathlib import Path
 from typing import Mapping, Sequence
@@ -13,18 +14,22 @@ W2R_DIR = HERE.parent / "S6_W2R"
 if str(W2R_DIR) not in sys.path:
     sys.path.insert(0, str(W2R_DIR))
 
-from w2r_data import W2RBatchSource  # noqa: E402
-from w2r_selection import slice_pair_selection  # noqa: E402
+from w2r_data import W2RBatchSource, assert_rss_limit  # noqa: E402
+from w2r_selection import PATCH_COUNT, TOKEN_DIM, slice_pair_selection  # noqa: E402
 
 try:
     from .alignment import (  # noqa: E402
         AlignmentCache,
         AlignmentConfig,
-        build_pair_view,
+        build_pair_gather_plan,
     )
     from .align_contract import ALIGNMENT_ARMS, ARM_MATCH_MODE  # noqa: E402
 except ImportError:  # direct script/test invocation from this directory
-    from alignment import AlignmentCache, AlignmentConfig, build_pair_view  # noqa: E402
+    from alignment import (  # noqa: E402
+        AlignmentCache,
+        AlignmentConfig,
+        build_pair_gather_plan,
+    )
     from align_contract import ALIGNMENT_ARMS, ARM_MATCH_MODE  # noqa: E402
 
 
@@ -112,6 +117,7 @@ class AlignmentBatchSource(W2RBatchSource):
         self.alignment_totals: Counter = Counter()
 
     def _build_batch(self, samples, weights) -> dict:
+        assert_rss_limit(self.max_rss_gib)
         if self.match_mode in ("aligned", "misaligned"):
             # The alignment view replaces W2-R's argmax candidate tensor. Build
             # the identical targets/query/e batch directly so that the base
@@ -157,57 +163,151 @@ class AlignmentBatchSource(W2RBatchSource):
         if self.match_mode not in ("aligned", "misaligned"):
             return batch
         batch_size = len(samples)
-        pair_tokens = np.zeros(
-            (batch_size, 225, 8, 896), dtype=np.float32
+        pair_distances = np.asarray(batch["distances"], dtype=np.float32).copy()
+        pair_masks = np.asarray(batch["mask"], dtype=bool)
+        fallback_masks = np.zeros_like(pair_masks)
+        candidate_count = 2 * int(self.alignment_config.bandwidth) + 1
+        candidate_file_rows = np.zeros(
+            (batch_size, PATCH_COUNT, 8, candidate_count), dtype=np.int64
         )
-        pair_distances = np.zeros((batch_size, 225, 8), dtype=np.float32)
-        pair_masks = np.zeros((batch_size, 225, 8), dtype=bool)
-
+        candidate_masks = np.zeros_like(candidate_file_rows, dtype=bool)
+        candidate_indices = np.zeros(candidate_file_rows.shape, dtype=np.int32)
+        plan_diagnostics: Counter = Counter()
+        local_candidate_chunks = []
+        local_candidate_count = 0
         for batch_index, (sequence, window_index) in enumerate(samples):
             feature = self.features[sequence]
             index = int(window_index)
             row_selection = slice_pair_selection(
                 self.selection_by_sequence[sequence], [index]
             )
-            view, _, diagnostics = build_pair_view(
+            plan = build_pair_gather_plan(
                 batch["query_tokens"][batch_index : batch_index + 1],
-                self.reference_bank_by_sequence[sequence],
                 row_selection,
-                [int(feature.starts[index])],
+                int(feature.starts[index]),
                 self.raw_signal_by_sequence[sequence],
-                mode=self.match_mode,
                 reference_window_indices=(
                     self.reference_window_indices_by_sequence[sequence]
                 ),
+                mode=self.match_mode,
                 config=self.alignment_config,
                 alignment_cache=self.alignment_caches[sequence],
             )
-            pair_tokens[batch_index] = view.reference_tokens[0]
-            pair_distances[batch_index] = view.distances[0]
-            pair_masks[batch_index] = view.mask[0]
-            self.alignment_totals.update(
-                {
-                    key: int(diagnostics[key])
-                    for key in (
-                        "valid_entries",
-                        "fallback_entries",
-                        "unique_selected_pairs",
-                        "fallback_unique_pairs",
-                        "fallback_no_control_candidate_entries",
-                        "selected_patch_same_as_global_entries",
-                        "alignment_cache_hits",
-                        "alignment_cache_misses",
-                    )
-                }
+            bank_sequence = str(
+                self.intervention_receipts.get(sequence, {}).get(
+                    "donor_sequence", sequence
+                )
+            )
+            active = plan.candidate_mask
+            candidate_masks[batch_index] = active
+            fallback_masks[batch_index] = plan.fallback_mask
+            if self.token_bank is not None:
+                sequence_offset = int(self.token_window_offsets[bank_sequence])
+                candidate_file_rows[batch_index] = (
+                    sequence_offset * PATCH_COUNT
+                    + plan.reference_window_rows * PATCH_COUNT
+                    + plan.candidate_patch_ids
+                )
+            elif active.any():
+                local_bank = self.reference_bank_by_sequence[sequence]
+                local_windows = plan.reference_window_rows[active]
+                local_patches = plan.candidate_patch_ids[active]
+                local_candidate_chunks.append(
+                    np.asarray(local_bank[local_windows, local_patches])
+                )
+                active_count = int(active.sum())
+                candidate_indices[batch_index][active] = np.arange(
+                    local_candidate_count,
+                    local_candidate_count + active_count,
+                    dtype=np.int32,
+                )
+                local_candidate_count += active_count
+            plan_diagnostics.update(plan.diagnostics)
+            plan_diagnostics["selected_patch_same_as_global_entries"] += int(
+                plan.diagnostics["fallback_entries"]
             )
 
         if not np.array_equal(pair_masks, batch["mask"]):
             raise AssertionError("alignment changed the W2-R reference-validity mask")
-        batch["reference_tokens"] = pair_tokens
+        if np.any(candidate_masks & ~pair_masks[..., None]):
+            raise AssertionError("invalid W2-R pairs received alignment candidates")
+
+        flattened_active_rows = candidate_file_rows[candidate_masks]
+        if self.token_bank is not None and len(flattened_active_rows):
+            if (
+                np.any(flattened_active_rows < 0)
+                or np.any(
+                    flattened_active_rows
+                    >= self.token_bank.shape[0] * PATCH_COUNT
+                )
+            ):
+                raise IndexError("alignment candidate row is outside the token store")
+            unique_file_rows, inverse = np.unique(
+                flattened_active_rows, return_inverse=True
+            )
+            token_read_started = time.perf_counter()
+            candidate_tokens = np.ascontiguousarray(
+                self.token_bank.reshape(-1, TOKEN_DIM)[unique_file_rows]
+            )
+            token_read_seconds = time.perf_counter() - token_read_started
+            candidate_indices[candidate_masks] = inverse.astype(
+                np.int32, copy=False
+            )
+        elif self.token_bank is None and local_candidate_chunks:
+            unique_file_rows = np.zeros(0, dtype=np.int64)
+            candidate_tokens = np.ascontiguousarray(
+                np.concatenate(local_candidate_chunks, axis=0)
+            )
+            token_read_seconds = 0.0
+        else:
+            unique_file_rows = np.zeros(0, dtype=np.int64)
+            candidate_tokens = np.zeros(
+                (1, TOKEN_DIM),
+                dtype=(self.token_bank.dtype if self.token_bank is not None else np.float16),
+            )
+            token_read_seconds = 0.0
+
+        batch["reference_candidate_tokens"] = candidate_tokens
+        batch["reference_candidate_indices"] = candidate_indices
+        batch["reference_candidate_mask"] = candidate_masks
+        batch["fallback_mask"] = fallback_masks
+        batch["_alignment_temperature"] = float(
+            self.alignment_config.temperature
+        )
         batch["distances"] = pair_distances
         batch["mask"] = pair_masks
+        batch["_pair_token_read_seconds"] = float(token_read_seconds)
+        batch["_pair_selected_row_count"] = int(candidate_masks.sum())
+        batch["_pair_unique_file_row_count"] = int(
+            len(unique_file_rows)
+            if self.token_bank is not None
+            else len(candidate_tokens)
+        )
+        batch["_pair_io_mode"] = (
+            "alignment-sorted-deduplicated-memmap"
+            if self.token_bank is not None
+            else "alignment-local-bank-gather"
+        )
+        self.alignment_totals.update(
+            {
+                key: int(plan_diagnostics[key])
+                for key in (
+                    "valid_entries",
+                    "fallback_entries",
+                    "unique_selected_pairs",
+                    "fallback_unique_pairs",
+                    "fallback_no_control_candidate_entries",
+                    "selected_patch_same_as_global_entries",
+                    "alignment_cache_hits",
+                    "alignment_cache_misses",
+                )
+            }
+        )
         # Δt comes from the original selected reference windows and is not
         # recomputed from the alignment shift.
+        if self.max_rss_gib is not None:
+            self._release_token_map_residency()
+        assert_rss_limit(self.max_rss_gib)
         return batch
 
     def alignment_receipt(self) -> dict:
