@@ -10,3 +10,9 @@
   - 若 G1 在 EDB 解封之前就有正面結果，主模型會在解封前決定是否寫 S7-EDB-A8；否則照 A7 執行。
 - **新意界線**：「事件對難正常排序」已由 S7 的 P3-RANK 涵蓋。本分支的新意只放在「有限預算下的證據選擇」與「事件錯刪風險 R_del 的控制」；Vista、TRACE、TimeRLM、RAAS 等是直接先例。
 - **既有材料**：主 repo `experiments/vlm4ts_g0/`（早期 G0 判定 `G0_PROTOCOL_INVALID`，沒有跑任何 VLM 推論；另有 P0 的雙階段設計與文獻評估）。
+
+## 2026-12-11 Owner 決定：服務方式與啟動時機
+- kuo 上的 VLM 服務**可以使用 vLLM**。這只是為 Stage 8 開的例外，「vLLM 保持關閉」對其他用途仍然有效。
+- 服務要設記憶體上限，並納入 kuo 的資源守衛：可用 RAM ≥ 6 GiB、GPU 比例總和 ≤ 0.95。
+- **啟動時機**：等 Stage 7 Phase 1 的全池 encode 結束之後。在那之前完成 G0、預登記與 packet 產生器。
+- 內網端口：只綁定內網介面，使用 API key，限制來源 IP 為 lab 與 lab2。
