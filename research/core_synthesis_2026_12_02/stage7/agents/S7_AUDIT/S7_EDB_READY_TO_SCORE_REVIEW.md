@@ -410,3 +410,142 @@ FIX_BEFORE_SCORE
 - 修完之後，計分端接線（M-10）才是下一階段的審查對象；`READY_TO_SCORE` 需要等計分器與四種收據的產生者完成後才能判定。
 
 FIX_BEFORE_SCORE
+
+
+---
+
+## 增量審查 2
+
+審查日期：2026-12-11。範圍：保管人對 N-1、N-3、N-5～N-9 的修正與修正案 S7-EDB-A4 的實作（最新 commit `d05f264`）。計分端接線（M-10）依指示不審。以下路徑以 `research/core_synthesis_2026_12_02/stage7/agents/S7_EDB/` 為根。
+
+### 0. 做過的事與限制
+
+- **只讀**。沒有執行 exporter、orchestrator 入口、權限探測或 guard；沒有開 EDB 標註或訊號；沒有 ssh；沒有改其他檔案；沒有 commit／push。
+- 讀過：`derive_s7_edb_dev_group_differences.py`、`calculate_s7_edb_mdd.py`、`s7_edb_model_access_guard.py` 全文；`git diff 719025f HEAD` 的 orchestrator 與權限探測；PREREG A4；新增與改寫的測試。
+- 機械核對
+  - converter、core、codebook、稽核入口、evaluator、exporter 的 SHA 與 `719025f` **逐一相同**；稽核 PASS 與標籤規則不受影響。evaluator 沒有改動，所以 N-7 只在測試面處理。
+  - 兩份凍結收據中的 orchestrator、evaluator、MDD CLI、導出工具、guard、權限探測、測試檔、PREREG 的 SHA 與目前檔案**全部相符**，測試數寫 63。
+  - 在本機以 `python3 -B -m unittest test_edb_annotation_core test_s7_edb_preparation` 實跑：**63/63 通過**。
+  - 對照 `agents/S7_A4/s7_a4_eval.py:1011-1022`：導出工具讀取的 `outer.oof` 欄位（`id`、`group_id`、`B0_VUS-PR`、`combo_VUS-PR`、`delta_VUS-PR`）與 Phase 1 實際輸出一致。
+
+### 1. 逐項判定
+
+| 項目 | 判定 |
+|---|---|
+| N-1 MDD 與 orchestrator 不相容 | **已解決**（殘留【輕】R2-1） |
+| N-3 前置閘門負例 | **已解決**（殘留【輕】R2-6） |
+| N-2 同身分邊界（A4 §1） | **大致解決**（殘留 R2-3、R2-4） |
+| N-4 受控重算（A4 §2） | **部分解決**（R2-2【中】、R2-5） |
+| N-5 訊號收據格網預檢 | **已解決** |
+| N-6 自述時序 | **已解決**（留下接受的自述欄位） |
+| N-7 雜湊種子測試靈敏度 | **已解決** |
+| N-8 ledger 邊角 | **已解決**（R2-7 為小事） |
+| N-9 凍結收據狀態 | **已解決** |
+
+### 2. 逐項說明
+
+#### 2.1 N-1【已解決】
+- **導出**：`derive_group_differences`（`derive_s7_edb_dev_group_differences.py:19-84`）只讀 Phase 1 結果的 `outer.oof`，要求 `id` 不重複、`group_id`、三個指標有限、`delta == combo − B0`（容差 1e-12）、至少 2 個來源群；每群取記錄差的 `fsum` 平均、依群 ID 排序輸出，群 ID 與記錄 ID 不輸出（測試 `test…:756-758` 驗證）。輸出含 Phase 1 結果 SHA 與導出工具 SHA。
+- **MDD 收據**（`calculate_s7_edb_mdd.py:16-93`）：CLI 會**重新導出**並與輸入檔逐項比對，不符就拒絕且不寫收據（`:42-50`）；再核對稽核摘要 `PASS` 且 `effective_subject_groups == 62`，n 由稽核摘要讀取，不再手填。收據含 `phase1_result_sha256`、`derived_group_differences_sha256`、`derivation_tool_sha256`、`mdd_tool_sha256`、`audit_summary_sha256`。
+- **orchestrator 一致性**（`s7_edb_unseal_orchestrator.py:1048-1106`）：導出檔的 schema、工具 SHA、Phase 1 SHA、`group_count`、檔案 SHA；MDD 收據的上述各欄位；並以導出向量**重算** `sigma_dev`、`mdd_from_sigma_dev`、`sensitivity_grid` 與收據逐項比對。導出檔 SHA 綁入分數收據，並以遠端位元組驗證（`:1196-1210` 附近的 `additional_files`）。
+- **竄改測試**：`test…:716-773` 竄改導出向量，CLI 拒絕且不產生收據。orchestrator 的 MDD 竄改負例見 R2-6。
+- 殘留【輕】R2-1：orchestrator 本身**不重新導出**，見下。
+
+#### 2.2 N-3【已解決】
+- `test_prelabel_gate_negative_matrix_fails_closed_and_is_logged`（`test…:1429-1565`）以 13 個情境走 `_run_unseal_for_tests` → `_run_unseal_impl` → `_validate_prelabel_contract` 的**同一條正式路徑**（只有 GitHub verifier 與標註 loader 被換成假的），每個情境都斷言：丟出指定的 `PrelabelGateError`、loader **沒有被呼叫**、ledger 第一行是 `PRELABEL_GATE_FAILED` 且 `label_access_started` 為 `False`。情境涵蓋：DEV `NO_GAIN`、`run_ordinal` 不為 1、B0 為最終組合、Phase 1 最終組合不符、授權欄位被改、readiness 角色雜湊被改、依賴檔被改、依賴角色雜湊被改、MDD 的 Phase 1 綁定與群數被改、分數收據缺 MDD 綁定、缺保管根目錄綁定、分數收據含自指的 GitHub 欄位。
+- 另有：canary 讀取失敗不被接受（`:1567-1620`）、2% 邊界 80 通過／81 擋下（`:2162`）、單位門檻 29／30／39／40 的判定（`:2278-2303`）、第二次解封被 ledger 拒絕（`:1968-1978`）、重算輸入被改後被拒絕（`:2070-2084`）、未來的 commit 時間被拒絕（`:953-967`）。
+
+#### 2.3 N-2／A4 §1【大致解決】
+- **狀態與三項控制在 orchestrator 的機器核對**
+  - 權限收據：`SAME_IDENTITY_DISCLOSED` 只有在 `same_account_or_agent` 為真、`same_identity_disclosed` 為真，且 **canary 讀取成功**（`canary_read_succeeded`、`canary_bytes_read > 0`、`canary_sha256` 為 64 位十六進位）時被接受（`:938-958`）。不同身分只接受 `VERIFIED`，並要求目錄與 canary 都被拒絕（errno 為 `EACCES`／`EPERM`）。邊界收據的 `status` 必須等於權限收據的 `status`；不再接受手填的補償控制欄位（探測工具輸出 `None`）。測試 `:1567-1620` 把 canary 失敗改掉後被擋下。
+  - audit hook：分數收據必須含 `custody_access_guard_sha256`（等於最終凍結的依賴角色）、`protected_custody_root_sha256`（等於實際保管根目錄的雜湊）、`custody_open_denied_attempt_count == 0`（`:1130-1148`）。
+  - 開檔紀錄：`runtime_open_file_paths` 必須是非空、絕對路徑、已排序且不重複的清單；逐一解析後不得落在保管根目錄下；整份分數收據的序列化文字也不得出現保管根目錄字串（`:1149-1160`）。
+  - 這三項各自獨立檢查、任一失敗就丟 `PrelabelGateError`，**缺一不可**。guard 角色也加進必需的依賴角色與 readiness 的 `reviewed_sha256`（`:871`、約 `:1035`）。這些檢查對不同身分的情形同樣生效（較嚴格，沒有問題）。
+- **probe**（`s7_edb_custody_permission_check.py`）：新增 `--canary-file`，必須在保管目錄內、存在、非 `.atr`、非空；實際 `open(...,"rb").read()`，記錄 errno、位元組數與內容雜湊，不寫路徑與檔名。同身分（以 uid 與目錄擁有者比對）一律記為 `SAME_IDENTITY_DISCLOSED`。
+- **可用性與限制**：見 R2-3（探測未綁定真實目錄）與 R2-4（guard 供計分器使用的注意事項）。
+
+#### 2.4 guard 模組能否被之後的計分器正確使用
+`s7_edb_model_access_guard.py:20-97` 的介面是 `start_audit(custody_root)` → 模型程式讀輸入與計分 → `stop_audit(audit)` → `audit.evidence()`。`evidence()` 回傳的鍵（`custody_access_guard_sha256`、`protected_custody_root_sha256`、`custody_open_denied_attempt_count`、`runtime_open_file_paths`；多一個 `mechanism`）與 orchestrator 檢查的欄位名稱**完全對得上**，`runtime_open_file_paths` 是排序且去重的絕對路徑字串，滿足 orchestrator 的格式條件；hook 全程序永久安裝、只有 `open` 事件，不遞迴（解析路徑只用 `stat` 類呼叫）。**可以直接用**，但計分器審查時必須確認下列條件（R2-4）：
+1. `start_audit` 要在載入**任何**模型輸入、權重與訊號之前呼叫，`stop_audit` 要在最後一次讀檔之後；並把 `evidence()` 的鍵攤平到分數收據頂層，不要巢狀。
+2. 只涵蓋**本程序**的 Python 層級 `open`。`multiprocessing`／DataLoader 的 `spawn` 子程序沒有 hook；`fork` 子程序的開檔紀錄只留在子程序的副本，不會回到父程序的證據。計分器若用多程序，需各自安裝並合併證據，否則限制為單程序。
+3. 原生程式庫直接讀檔（例如 safetensors 這類 Rust／C 實作、`mmap` 傳 fd）不產生 Python 的 `open` 事件，guard 看不到；`os.scandir`／`os.listdir`／`os.stat` 也沒有被擋（只擋 `open`）。這是已揭露的限制，修正案已寫明「不是作業系統層級的隔離」。
+4. `signal_root` 與 `score_root` 必須在保管根目錄**之外**，否則計分器自己讀訊號就被 guard 擋下，或迫使收據出現保管路徑；orchestrator 目前沒有明確檢查這點（只檢查輸出路徑不與它們重疊）。
+5. 收據裡的 `runtime_open_file_paths` 是本機絕對路徑（含使用者家目錄、模型檔位置），分數收據會被 push 到 GitHub。請決定是否可公開，或改為只記相對於 repo／模型根目錄的路徑；若改，要與 orchestrator 的「絕對路徑」檢查一起改。
+
+#### 2.5 N-4／A4 §2【部分解決】
+- **兩種原因與必填說明**（`_recompute_from_persisted_labels_core_impl`）：`reason` 只接受 `TRANSIENT_FAILURE`／`EVALUATOR_DEFECT`；`reason_detail` 必填且 ≤ 1000 字；暫時性失敗不得帶修正案；缺陷修正必須帶修正案名稱與 diff 檔（`:2209-2226`）。原因、說明、修正案、diff SHA、舊／新 evaluator SHA 都寫入 `RECOMPUTE_STARTED`／`COMPLETED`／`FAILED` 事件與輸出摘要。
+- **暫時性失敗**：必須是**尚未完成**的解封（`completed` 為空）、`UNSEAL_ATTEMPT_FAILED` 的 `exception_type` 屬於 `OSError`／`TimeoutError`／`ConnectionError`／`URLError`，且 evaluator SHA 與凍結值相同（`:2366-2382`）。
+- **缺陷修正**：只允許 evaluator 依賴改變。`_verify_dependency_hashes` 只對「凍結 evaluator 角色那一個依賴路徑」放行新 SHA（`:592-628`），`changed_roles` 必須恰好等於 `{custody_evaluator: 新 SHA}`（`:897-908`），readiness 的 `evaluator` 欄位以凍結角色值比對；orchestrator、converter、codebook、core、guard 等任何一個改變都擋下。同時機械核對：全部凍結輸入雜湊與 ledger 相同、標籤收據雜湊與 ledger 相同、排除 tripwire（11／62／類別）仍成立、分數收據與逐段窗長指派的雜湊（`:2475-2538`）。修正前後結果都保留（`previous_summary_sha256`、輸出為新檔）。測試 `:1979-2150` 走完整條路。
+- **2 次上限**：以 ledger 中 `RECOMPUTE_STARTED` 的數量計（失敗的重算也算一次）；第三次寫入 `RECOMPUTE_BLOCKED`（狀態字串 `TRANSFER_BLOCKED_COMPUTE`）並拒絕（`:2227-2250`）。被驗證擋下、未實際計算的請求記為 `RECOMPUTE_REJECTED`，不計入上限。測試 `:2086-2124`（以注入一個 `RECOMPUTE_STARTED` 事件模擬第二次）。
+- 殘留見 R2-2、R2-5。
+
+#### 2.6 N-5～N-9
+- **N-5【已解決】**：`_validate_signal_receipt` 加入 `set(entries) == roster × segments`（`:228-237`），測試 `test_signal_preflight_rejects_out_of_roster_segment_key`（`test…:583`）。
+- **N-6【已解決】**：ledger 預約時要求 GitHub 回傳的 **commit 時間**早於預約時間，並把 commit SHA 與兩個時間寫入預約事件（`:1252-1330`）；自述的 `attested_at_utc` 不再是唯一時序依據。測試 `test…:953-967`。`reviewer_model`、`run_ordinal`、`runner_sha256` 仍是自述字串，維持【輕】（我上一輪已接受）。
+- **N-7【已解決】**：測試的假指標改成隨記錄不同的基準與差值（`test…:2404-2411`），群差值不再全相同，bootstrap 與群平均對順序有鑑別力；以兩個 `PYTHONHASHSEED` 的子程序比較整份輸出雜湊。
+- **N-8【已解決】**：預約前的閘門失敗現在寫入 `PRELABEL_GATE_FAILED`（含各輸入雜湊與 orchestrator SHA；`_run_unseal_impl`，`:2014-2080`），之後可用 `RETRY_AFTER_PRELABEL_GATE_FAILURE` 重新預約；只留下預約事件的中斷維持 fail-closed 並寫入 A4 §3（測試 `test…:969-995`）。
+- **N-9【已解決】**：兩份凍結收據的所有工具、guard、導出工具、權限探測與測試 SHA、測試數 63、PREREG SHA 都與目前檔案相符（我逐一重算）；`readiness_review_status` 標為內部增量審查完成、外部審查待辦，這次審查完成後需更新。
+
+---
+
+## 3. 殘留與建議
+
+### R2-1【輕】orchestrator 不重新導出 DEV 群差值
+`s7_edb_unseal_orchestrator.py:1048-1105`
+
+orchestrator 驗證導出檔與 MDD 收據彼此一致、綁定 Phase 1 的 SHA，但**沒有**對 Phase 1 結果呼叫 `derive_group_differences` 比對向量；若有人同時改導出向量、MDD 收據與分數收據的綁定並 push，orchestrator 不會發現（CLI 會）。影響限於解讀用的 MDD，不影響判定，所以只列【輕】。建議在 `_validate_prelabel_contract` 加一行：以 `phase1_result` 重新導出並要求等於導出檔，並補一個以 orchestrator 為入口的竄改負例（現在竄改測試只在 CLI 層）。
+
+### R2-2【中】`EVALUATOR_DEFECT` 路徑沒有機械核對「這個 diff 就是這個缺陷修正」，新 evaluator 也沒有被審查
+`orchestrator:2364-2393, 897-908, 1017-1036`；`test…:1986-2062`
+
+- `evaluator_defect_new_sha256` 取自**目前磁碟上的 evaluator**（自我指涉），只要與凍結值不同就算「已修正」。
+- diff 檔只檢查「存在於 repo 內」，並記錄 SHA；沒有檢查它與新舊 SHA 的關係（測試用的 diff 是一行說明文字）、沒有要求已 commit／push，`amendment_id` 是任意字串，不必出現在 PREREG。
+- readiness 的 `evaluator` 欄位在這條路徑使用**凍結值**，也就是 `READY_TO_SCORE` 審查沒有涵蓋新的 evaluator。evaluator 控制判定規則（5% 閘門、CI、單位門檻），缺陷修正與規則改動在機器上無法區分；目前只靠「輸入都沒變」的核對，沒有 evaluator 輸出的差異檢查。
+- 建議（任選其嚴格程度，並在修正案寫明）
+  1. 要求修正案與 diff 已 commit 並以 GitHub verifier 驗證（沿用推送證明），且 `amendment_id` 必須是 PREREG（雜湊綁定）中存在的標題；
+  2. 用凍結 evaluator 的 git blob（由最終凍結的 commit 取得）套用該 diff，結果的 SHA 必須等於新 evaluator SHA；
+  3. 要求一份綁定新 evaluator SHA 的增量審查收據（可以是這種審查文件），或在摘要中並列「凍結版 evaluator 的輸出」與「新版輸出」的差異清單；
+  4. 若主模型決定接受現狀，請在修正案寫明「缺陷修正路徑的 diff 與新 evaluator 未被機械核對與審查，由修正案文字與保留前後結果負責」。
+- 這項不影響計分，但影響解封後的完整性，所以判為【中】。因為修改 orchestrator 會改變它的 SHA，建議與計分端審查一起處理。
+
+### R2-3【輕】權限探測沒有綁定到真實保管目錄
+`orchestrator:938-985`；`s7_edb_custody_permission_check.py`
+
+收據的 `annotation_directory_path_sha256`、`canary_path_sha256` 只檢查格式，沒有與實際保管根目錄比對。對任意目錄跑一次探測也會產生合格收據。orchestrator 已經在算 `protected_custody_root_sha256`（分數收據用），建議同樣要求 `annotation_directory_path_sha256 == sha256(custody_root/records)`、`canary_path_sha256` 在該目錄之下（探測工具已知真實路徑，可把雜湊改成「相對保管根目錄」的形式）。canary 檔內容的雜湊也建議在修正案中預先寫下（`canary_sha256` 目前沒有預期值）。
+
+### R2-4【中】guard 供計分器使用的條件
+見 §2.4。這些是計分端審查時要核對的清單，不是目前程式的缺陷；其中第 4 項（`signal_root`／`score_root` 必須在保管根目錄之外）建議由 orchestrator 加一條預檢，第 5 項需要主模型決定。
+
+### R2-5【輕】暫時性失敗的適用範圍較窄
+`orchestrator:2366-2382`
+
+- 暫時性重算只在「解封**尚未完成**」且最後一次失敗事件是暫時性例外時成立。若解封完成後某次重算（缺陷修正）自己發生 I/O 失敗（`RECOMPUTE_FAILED`），之後無法再以 `TRANSIENT_FAILURE` 重試，因為判斷依據是原始解封的終止事件，而不是最近一次重算的失敗。
+- 暫時性類別只以例外類別名稱判斷（`OSError` 等），`PermissionError`、`FileNotFoundError` 等子類別名稱不在清單中。
+- 建議：以「最近一次 `UNSEAL_ATTEMPT_FAILED` 或 `RECOMPUTE_FAILED`」為依據，並以 `isinstance` 判斷，或由 ledger 記錄例外的基底類別。2 次上限仍然適用，所以風險不大。
+
+### R2-6【輕】N-3 矩陣仍缺幾個情境
+`test…:1429-1565`
+
+- guard 證據的各項子條件：guard SHA 不符、`custody_open_denied_attempt_count > 0`、`runtime_open_file_paths` 含保管根目錄下的路徑或未排序、收據文字含保管根目錄字串。現在只測了「缺 `protected_custody_root_sha256`」。
+- orchestrator 入口的竄改導出向量（R2-1）。
+- `SAME_IDENTITY_DISCLOSED` 但 `same_account_or_agent == False`，與 `VERIFIED` 但 `same_account_or_agent == True` 的拒絕。
+- 預約後、標籤打開之前的失敗再重試，連續兩次後的事件順序（已測）；`RECOMPUTE_FAILED` 的記錄（未測）。
+
+### R2-7【輕】`PRELABEL_GATE_FAILED` 的寫入範圍
+`orchestrator:2014-2082`
+
+- 包裝層對任何由呼叫端傳入的 `ledger_path` 都會記錄（包含被「非標準路徑」檢查擋下的情形），並 `mkdir` 父目錄。正式 CLI 固定了路徑，影響很小；建議只在路徑等於標準路徑時寫入。
+- 閘門失敗之後，可以用**不同**的分數收據重新預約（`RETRY_AFTER_PRELABEL_GATE_FAILURE` 不比對輸入雜湊）。這發生在標籤之前，且失敗事件已記錄各輸入雜湊，所以可稽核；PREREG §6 第 8 點允許「標籤打開之前的失敗可以機械式修正並記錄」，我接受。請在操作手冊寫明：分數演算法不得因此更動。
+
+### R2-8【輕】狀態欄位
+`readiness_review_status` 目前是「內部增量審查完成、外部審查待辦」；這份增量審查完成後請更新。若依 R2-2、R2-4 修改 orchestrator，它的 SHA 會變，兩份凍結收據與 readiness 綁定都需要重寫。
+
+---
+
+## 4. 結論
+
+- N-1、N-3、N-5～N-9 已處理；A4 的三項補償控制在 orchestrator 中**缺一不可**，guard 的輸出格式與 orchestrator 的檢查一致、可以被計分器直接使用；受控重算的兩種原因、必填說明與 2 次上限都已實作並測試。converter、core、codebook、稽核入口、evaluator、exporter 沒有被動到，稽核 PASS 與標籤規則不受影響。63/63 通過。
+- 沒有發現會阻擋計分的功能性缺陷。【中】項 R2-2（缺陷修正路徑的核對與審查）與 R2-4（guard 的使用條件）屬於解封前應決定並寫明的事項，**不阻擋**計分端接線的實作；建議在計分端審查時一併處理，若主模型選擇接受現狀，需以修正案明文記錄。
+- `READY_TO_SCORE` 本身要等計分器與四種收據的產生者完成後才能判定（M-10）；除計分端之外，工具已就緒。
+
+READY_TO_SCORE_PENDING_SCORER
