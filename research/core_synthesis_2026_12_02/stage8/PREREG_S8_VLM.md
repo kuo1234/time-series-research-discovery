@@ -225,3 +225,16 @@ B2/V1 的 numeric evidence 僅提供同一算法的事前定義摘要：candidat
    - 先在 kuo 上用合成圖做一次 smoke，確認圖片輸入與 `response_format` 的 JSON schema 約束都正常運作，才開始 G1′。smoke 失敗就停下回報，不得換模型或 revision。
    - 提案 §4 對 A6000 的估計（0.50）只適用於 lab／lab2，不適用於 kuo。
 5. **時機**：Stage 7 Phase 1 的全池 encode 完成之後（Owner 決定），呼叫上限 216。
+
+## 修正案 S8-A3：G1′ 改在 lab2 本機執行（2026-12-11 約 20:50；Owner 約 23:00 會斷網，希望 G1′ 在半夜前開跑；早於任何 G1′ 呼叫）
+- **原因**：kuo 要等 Stage 7 encode 完成（預估約 02:00）才能啟動服務。lab2 上的 Phase 2 encoder 完成後，A6000 就空出來了。
+- **改為**：服務與客戶端都在 **lab2** 上，vLLM **只綁定 `127.0.0.1`**，不開任何內網端口（所以不需要防火牆，也不需要 TLS）。
+  - `--gpu-memory-utilization` 從 **0.50** 開始（依 `G1P_FREEZE_PROPOSAL.md` §4 對 A6000 的估計）；載入失敗時只准往上調，最高 0.80，每次調整都記錄。
+  - 其餘不變：模型與 revision、vLLM 版本、`max-model-len` 32768、解析度、prompt、schema、fallback、呼叫上限 216、所有判準。
+  - G1′ 的所有臂都在同一台主機、同一個服務上執行，不混用主機。
+- **啟動條件**（由伺服器上的腳本自動判定，失敗就停，不重試）：
+  - (a) 我們自己的 Phase 2 encoder 已經結束；
+  - (b) 可用 RAM ≥ 6 GiB，而且 GPU 上沒有其他使用者的大型程序，也就是加上服務之後的總用量 ≤ 0.95；
+  - (c) 用合成圖做一次 smoke，確認圖片輸入與 JSON schema 約束都正常。
+  任一條件不成立就停下並記錄，不改變任何設定。
+- G1′ 的分析照 §8 與 S8-A1 第 5 點，由腳本在呼叫結束後自動執行；主模型與 Owner 回來後再審閱。
