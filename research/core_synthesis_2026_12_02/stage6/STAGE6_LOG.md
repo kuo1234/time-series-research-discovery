@@ -204,12 +204,17 @@
   - 多層輸入（Q1 − Q0）讓自然 halo **變差**。
 - **再一次確認了「探針改善不轉成自然效用」**，與 GEO 一致。
 
-## 2026-12-11 HEADROOM 執行進度（`agents/S6_HEADROOM/`；PREREG_HEADROOM v1）
+## 2026-12-11 HEADROOM 執行進度（`agents/S6_HEADROOM/`；HEADROOM-A1）
 - 實作與合成測試放在新目錄 `stage6/agents/S6_HEADROOM/`；未修改任何 `PREREG_*`、`S6_GEO` 或 `lab.py`。
 - 第一輪合成測試抓到 H-R 在混合切片 `d[i, :, retained]` 上的 NumPy 軸重排；依停止規則未啟動計分。修為 `d[i][:, retained]` 並加上 `[patch, retained_reference]` 形狀斷言；已知距離回歸例驗證移除後 x30=2、k3=4。4/4 合成測試本機與 lab2 均通過。
 - smoke 的 3 條序列 H0 x30/k3 點分數逐點等於 GEO G0，x30 VUS-PR 逐條精確相等。這三條是既有 S6_GEO smoke 序列，非獨立樣本。
 - 即時程序檢查曾看到另一代理的 `encode_s7_p2_tokens.py`（PID 2022666）；未中斷它。後續檢查確認其已自然結束，GPU 無計算程序後才啟動 H0-only parity pass。
-- **目前階段**：lab2 H0-only 全量 parity 計算正在跑，輸出 `~/geo_pilot/headroom_h0parity`；最近檢查為 100/511，0 traceback，RSS 約 3.35 GiB。尚未做完整 VUS parity 或任何統計分析。只有 511 條 H0/GEO G0 VUS-PR 精確相同後，才開始 H-R/H-Q/H-RQ 全量。
+- A1 於 commit `a00ed6d`（2026-12-11 13:12:26 +08:00）新增回退澄清、支援量、兩個 sham 與事件級橋接。核對既有 H-RQ 實作已以 H-R 作基底；A1 前 smoke 僅存 H0，沒有 H-RQ(H0-fallback) 或四臂全量輸出。具體資訊狀態見 `agents/S6_HEADROOM/INFO_STATE_LEDGER.md`。
+- A1 實作已增 H-R/H-Q sham、逐臂支援 receipt、共用 W2-Q `fixed_candidate_budget` 事件橋接及重疊 fixture；本機 11/11 測試通過，包含 make_headroom_scores 的 H-RQ fallback 呼叫路徑及支援彙總。初版候選橋接 fixture 的背景梯度壓過事件，已改成孤立事件 fixture；一次 helper refactor 的合成 NameError 於任何 A1 計分前修正。lab2 A1 測試與 smoke 尚待執行。
+- H0-only 全量於 13:42:42 完成 511/511；官方評估於 13:52 完成 511/511（0 traceback）。不帶 `--only` 的完整 preflight 於 13:54 PASS：511/511 的 x30、k3 點分數逐點相同，x30 VUS-PR 逐條精確相同；保留在 `~/geo_pilot/headroom_h0parity/headroom_preflight.json`。
+- 同步 A1 程式前，將 lab2 舊 runner/test 原檔快照保留在 `~/geo_pilot/headroom_h0parity/source_snapshot_pre_a1/`。首次 lab2 pytest collection 因研究 checkout 缺少共用 W2-Q selector `stage6/agents/S6_W0/s6_analysis.py` 而失敗；保留錯誤 log，補同步該共用模組後，lab2 `py_compile` 與 11/11 測試通過。失敗發生在計分前，無 P5 分數或資料選取錯誤。
+- 獨立 A1 smoke 3/3 計分及官方評估完成；H0/GEO G0 的 x30、k3 點分數和 x30 VUS-PR 全精確相同，preflight PASS。舊 H0 smoke/parity 輸出未覆寫。
+- **目前階段**：H0/GEO G0 全量 parity 與獨立 A1 smoke gate 均通過；A1 四主臂與兩 sham 的 511 序列全量計分已於約 13:59 在獨立目錄 `~/geo_pilot/headroom_a1_full/` 啟動。完成後才接官方評估、事件橋接與報告。
 
 ## 2026-12-11 R12 的處理與 Owner 決定（`stage5/reviews/S5_REVIEW_R12.md`，審查 commit `7ec6d34`）
 - **R12 總判決**：建議收斂成「機制診斷＋轉移限制」的論文，只在自然錯誤與可修補空間都獲支持時，才有條件地轉向。

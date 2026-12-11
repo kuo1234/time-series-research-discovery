@@ -52,7 +52,13 @@ from w2r_model import (
     create_w2r_model,
 )
 from w2r_n1 import aggregate_n1_by_group, n1_replay_event
-from run_w2r_analysis import _analyze_pref, _read_pcw_x30_score
+from run_w2r_analysis import (
+    _analyze_pref,
+    _audit_store_provenance,
+    _common_group_set_receipt,
+    _read_pcw_x30_score,
+    _summarize_pref_effective_support,
+)
 import w2r_resources
 from w2r_preflight import (
     PREF_COPY_SLOTS,
@@ -657,6 +663,13 @@ def test_exact_pref_selection_count_requires_all_condition_selections():
     counts = pref_selection_counts(selections)
     assert counts["F5"]["mean_copy_positions_per_patch_block"] == pytest.approx(2.0)
     assert counts["F5"]["mean_masked_slots_per_patch_block"] == pytest.approx(2.0)
+    assert counts["F5"]["k_references"] == 8
+    assert counts["F5"]["available_copy_slot_count"] == 5
+    assert counts["F5"]["deduplicated_selected_copy_slot_count"] == 2
+    assert counts["F5"]["deduplicated_copy_slot_support_fraction"] == pytest.approx(0.4)
+    assert counts["F5"]["mean_deduplicated_copy_slots_per_query"] == pytest.approx(2.0)
+    assert counts["A"]["deduplicated_selected_copy_slot_count"] == 0
+    assert counts["A"]["deduplicated_copy_slot_support_fraction"] is None
     assert counts["C5"]["max_copy_positions"] <= 5
     aggregated = select_reference_pairs(
         np.repeat(q, 2, axis=0),
@@ -686,6 +699,189 @@ def test_exact_pref_selection_count_requires_all_condition_selections():
         allow_empty_query=True,
     )
     assert empty_count["A"]["mean_masked_slots_per_patch_block"] == 8.0
+
+
+def test_common_group_receipt_fails_closed_on_arm_specific_valid_sets():
+    receipt = _common_group_set_receipt(
+        {"C": {"g1": 0.1, "g2": 0.2}, "B": {"g1": 0.3, "g2": 0.4}},
+        name="test",
+        expected_count=2,
+    )
+    assert receipt["status"] == "PASS_COMMON_VALID_GROUP_SET"
+    assert receipt["n_groups"] == 2
+    with pytest.raises(ValueError, match="common valid group set"):
+        _common_group_set_receipt(
+            {"C": {"g1": 0.1}, "B": {"g1": 0.2, "g2": 0.3}},
+            name="test",
+        )
+
+
+def test_pref_effective_support_requires_deduplicated_k8_counts(tmp_path):
+    def count_row():
+        return {
+            "k_references": 8,
+            "available_copy_slot_count": 2,
+            "deduplicated_selected_copy_slot_count": 1,
+            "deduplicated_selected_copy_slots": [480],
+            "deduplicated_copy_slot_support_fraction": 0.5,
+            "mean_deduplicated_copy_slots_per_query": 1.0,
+        }
+
+    counts = {
+        "status": "PASS_PREF_SELECTION_COUNTS_CACHE_ONLY",
+        "encoder_invocations": 0,
+        "label_or_metric_reads": False,
+        "perturbed_copy_mode": {"F5": count_row()},
+        "exact_copy_mode_supplement": {"F5": count_row()},
+        "p_ref_c_shuffle": {
+            "query_selection_counts": {"F5": count_row()},
+            "a_condition_cyclic_anchor_selection_counts": {"A": count_row()},
+            "post_masking_diagnostics_by_group": {"g1": {}},
+            "a_condition_anchor_diagnostics_by_group": {"g1": {}},
+        },
+    }
+    path = tmp_path / "selection_counts.json"
+    path.write_text(json.dumps(counts))
+    receipt = _summarize_pref_effective_support(path)
+    assert receipt["deduplicated_K8_copy_support"]["perturbed_copy_mode"]["F5"][
+        "deduplicated_selected_copy_slot_count"
+    ] == 1
+
+    del counts["perturbed_copy_mode"]["F5"]["k_references"]
+    path.write_text(json.dumps(counts))
+    with pytest.raises(ValueError, match="deduplicated K=8 copy support"):
+        _summarize_pref_effective_support(path)
+
+
+def test_store_hash_closure_binds_both_dtypes_and_conversion_receipt(tmp_path):
+    import hashlib
+    import json
+    from types import SimpleNamespace
+
+    run_root = tmp_path / "run"
+    store_root = run_root / "feature_store"
+    store_root.mkdir(parents=True)
+    source_token = store_root / "pcw_tokens.float32"
+    active_token = store_root / "pcw_tokens.float16"
+    with source_token.open("wb") as stream:
+        stream.truncate(225 * 896 * 4)
+    with active_token.open("wb") as stream:
+        stream.truncate(225 * 896 * 2)
+    sequence_names = [f"seq-{index:03d}" for index in range(511)]
+    per_sequence_hashes = {
+        name: hashlib.sha256(f"f16-{name}".encode()).hexdigest()
+        for name in sequence_names
+    }
+    source_per_sequence_hashes = {
+        name: hashlib.sha256(f"f32-{name}".encode()).hexdigest()
+        for name in sequence_names
+    }
+    raw_hashes = {
+        name: hashlib.sha256(f"raw-{name}".encode()).hexdigest()
+        for name in sequence_names
+    }
+    sequence_rows = [
+        {
+            "sequence": name,
+            "group": f"group-{index}",
+            "fold": index % 5 + 1,
+            "windows": 1,
+            "token_sha256": raw_hashes[name],
+        }
+        for index, name in enumerate(sequence_names)
+    ]
+    sequence_index_rows = {
+        name: {
+            "group": f"group-{index}",
+            "fold": index % 5 + 1,
+            "window_count": 1,
+        }
+        for index, name in enumerate(sequence_names)
+    }
+    source_index_path = store_root / "index.float32.json"
+    source_receipt_path = run_root / "feature_store_receipt.float32.json"
+    source_index = {
+        "status": "PASS_FLOAT32_MEMMAP_STORE",
+        "format": "S6_W2R_PCW_TOKEN_MEMMAP_V1",
+        "token_dtype": "float32",
+        "sequence_count": 511,
+        "total_windows": 1,
+        "sequences": sequence_index_rows,
+    }
+    source_receipt = {
+        "status": source_index["status"],
+        "root": str(store_root.resolve()),
+        "sequence_count": 511,
+        "total_windows": 1,
+        "token_hash_receipts": raw_hashes,
+        "sequence_receipts": sequence_rows,
+    }
+    source_index_path.write_text(json.dumps(source_index))
+    source_receipt_path.write_text(json.dumps(source_receipt))
+    source_index_sha = hashlib.sha256(source_index_path.read_bytes()).hexdigest()
+    source_receipt_sha = hashlib.sha256(source_receipt_path.read_bytes()).hexdigest()
+    index = {
+        "status": "PASS_FLOAT16_MEMMAP_STORE",
+        "format": "S6_W2R_PCW_TOKEN_MEMMAP_F16_V1",
+        "token_dtype": "float16",
+        "token_file": active_token.name,
+        "source_float32_token_file": source_token.name,
+        "source_float32_index_sha256": source_index_sha,
+        "source_float32_receipt_sha256": source_receipt_sha,
+        "sequence_count": 511,
+        "total_windows": 1,
+        "sequences": sequence_index_rows,
+        "stored_pcw_token_hash_receipts_float32": source_per_sequence_hashes,
+        "stored_pcw_token_hash_receipts_float16": per_sequence_hashes,
+    }
+    receipt = {
+        "status": index["status"],
+        "token_dtype": "float16",
+        "root": str(store_root.resolve()),
+        "sequence_count": 511,
+        "total_windows": 1,
+        "source_float32_index_sha256": source_index_sha,
+        "source_float32_receipt_sha256": source_receipt_sha,
+        "token_file": active_token.name,
+        "source_float32_token_file": source_token.name,
+        "stored_pcw_token_hash_receipts_float32": source_per_sequence_hashes,
+        "stored_pcw_token_hash_receipts_float16": per_sequence_hashes,
+        "token_hash_receipts": raw_hashes,
+        "sequence_receipts": sequence_rows,
+    }
+    (store_root / "index.json").write_text(json.dumps(index))
+    (run_root / "feature_store_receipt.json").write_text(json.dumps(receipt))
+    conversion = {
+        "status": "PASS_FLOAT16_TOKEN_STORE_CONVERSION",
+        "active_status": index["status"],
+        "converted_token_dtype": "float16",
+        "converted_token_file": str(active_token),
+        "source_token_file": str(source_token),
+        "sequence_count": 511,
+        "total_windows": 1,
+        "converted_token_file_bytes": active_token.stat().st_size,
+        "source_token_file_bytes": source_token.stat().st_size,
+        "converted_token_file_sha256": hashlib.sha256(b"prior f16 hash").hexdigest(),
+        "source_float32_token_sha256": hashlib.sha256(b"prior f32 hash").hexdigest(),
+        "index_sha256_before": source_index_sha,
+        "receipt_sha256_before": source_receipt_sha,
+    }
+    (run_root / "feature_store_fp16_conversion.json").write_text(
+        json.dumps(conversion)
+    )
+
+    result = _audit_store_provenance(SimpleNamespace(root=store_root))
+    assert result["status"] == "PASS_W2R_STORE_HASH_CLOSURE"
+    assert result["fit_store_binding_by_dtype"]["float32"]["token_dtype"] == "float32"
+    assert result["fit_store_binding_by_dtype"]["float16"]["token_dtype"] == "float16"
+    assert result["full_token_files_rehashed_during_analysis"] is False
+
+    conversion["index_sha256_before"] = "0" * 64
+    (run_root / "feature_store_fp16_conversion.json").write_text(
+        json.dumps(conversion)
+    )
+    with pytest.raises(ValueError, match="hash chain"):
+        _audit_store_provenance(SimpleNamespace(root=store_root))
 
 
 def test_n1_label_only_applicability_and_replay_fail_closed():

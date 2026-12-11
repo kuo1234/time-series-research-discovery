@@ -6,7 +6,6 @@ import argparse
 import hashlib
 import importlib.util
 import json
-import hashlib
 import resource
 import sys
 import time
@@ -30,11 +29,19 @@ from w2r_analysis import (
     group_bootstrap,
     nms_event_recall,
 )
-from w2r_data import DiskBackedW2RStore, assert_rss_limit, current_rss_bytes
+from w2r_data import (
+    DiskBackedW2RStore,
+    assert_rss_limit,
+    build_selection_interventions,
+    current_rss_bytes,
+    cyclic_sequence_donors,
+)
 from w2r_inference import average_seed_probabilities
 from w2r_model import CORE_ANALYSIS_ARMS, PRIMARY_TRAINING_ARMS
 from w2r_preflight import event_intervals, load_label_array
 from w2r_selection import (
+    NATURAL_SHUFFLE_SEED,
+    cross_sequence_shuffle_selection,
     natural_shuffle_permutation,
     natural_shuffle_selection,
     shuffle_marginal_diagnostics,
@@ -89,6 +96,355 @@ def _canonical_sha256(payload: dict) -> str:
     ).hexdigest()
 
 
+def _array_sha256(values: np.ndarray) -> str:
+    array = np.ascontiguousarray(values)
+    digest = hashlib.sha256()
+    digest.update(array.dtype.str.encode("ascii"))
+    digest.update(json.dumps(array.shape, separators=(",", ":")).encode("ascii"))
+    digest.update(array.view(np.uint8))
+    return digest.hexdigest()
+
+
+def _selection_sha256(selection) -> str:
+    digest = hashlib.sha256()
+    for name in (
+        "reference_indices",
+        "reference_starts",
+        "patch_indices",
+        "distances",
+        "delta_t",
+        "mask",
+    ):
+        values = np.ascontiguousarray(getattr(selection, name))
+        digest.update(name.encode("ascii"))
+        digest.update(values.dtype.str.encode("ascii"))
+        digest.update(json.dumps(values.shape, separators=(",", ":")).encode("ascii"))
+        digest.update(values.view(np.uint8))
+    return digest.hexdigest()
+
+
+def _audit_store_provenance(
+    store: DiskBackedW2RStore, pool: pd.DataFrame | None = None
+) -> dict:
+    index_path = store.root / "index.json"
+    receipt_path = store.root.parent / "feature_store_receipt.json"
+    if not index_path.is_file() or not receipt_path.is_file():
+        raise FileNotFoundError("W2-R active feature-store index/receipt is missing")
+    index = json.loads(index_path.read_text())
+    receipt = json.loads(receipt_path.read_text())
+    if (
+        index.get("status") != "PASS_FLOAT16_MEMMAP_STORE"
+        or index.get("format") != "S6_W2R_PCW_TOKEN_MEMMAP_F16_V1"
+        or index.get("token_dtype") != "float16"
+        or receipt.get("status") != index.get("status")
+        or receipt.get("token_dtype") != "float16"
+        or receipt.get("root") != str(store.root.resolve())
+    ):
+        raise ValueError("W2-R active store is not the validated float16 variant")
+
+    conversion_path = store.root.parent / "feature_store_fp16_conversion.json"
+    if not conversion_path.is_file():
+        raise FileNotFoundError("W2-R float16 conversion receipt is missing")
+    conversion = json.loads(conversion_path.read_text())
+    active_token_path = store.root / str(index.get("token_file", ""))
+    source_token_path = store.root / str(index.get("source_float32_token_file", ""))
+    source_index_path = store.root / "index.float32.json"
+    source_receipt_path = store.root.parent / "feature_store_receipt.float32.json"
+    if any(
+        not path.is_file()
+        for path in (
+            active_token_path,
+            source_token_path,
+            source_index_path,
+            source_receipt_path,
+        )
+    ):
+        raise FileNotFoundError("W2-R float32/float16 store provenance chain is incomplete")
+
+    active_index_sha256 = _sha256_file(index_path)
+    active_receipt_sha256 = _sha256_file(receipt_path)
+    conversion_sha256 = _sha256_file(conversion_path)
+    source_index_sha256 = _sha256_file(source_index_path)
+    source_receipt_sha256 = _sha256_file(source_receipt_path)
+    source_index = json.loads(source_index_path.read_text())
+    source_receipt = json.loads(source_receipt_path.read_text())
+    active_token_sha256 = str(conversion.get("converted_token_file_sha256", ""))
+    source_token_sha256 = str(conversion.get("source_float32_token_sha256", ""))
+    if (
+        source_index.get("status") != "PASS_FLOAT32_MEMMAP_STORE"
+        or source_index.get("format") != "S6_W2R_PCW_TOKEN_MEMMAP_V1"
+        or source_index.get("token_dtype") != "float32"
+        or source_index.get("token_file", source_token_path.name)
+        != source_token_path.name
+        or source_receipt.get("status") != source_index.get("status")
+        or source_receipt.get("token_dtype", "float32") != "float32"
+        or source_receipt.get("root") != str(store.root.resolve())
+        or source_receipt.get("token_file", source_token_path.name)
+        != source_token_path.name
+        or int(source_index.get("sequence_count", -1)) != 511
+        or int(source_index.get("total_windows", -1))
+        != int(index.get("total_windows", -2))
+        or int(source_receipt.get("sequence_count", -1)) != 511
+        or int(source_receipt.get("total_windows", -1))
+        != int(source_index.get("total_windows", -2))
+        or int(index.get("sequence_count", -1)) != 511
+        or index.get("token_file") != receipt.get("token_file")
+        or index.get("source_float32_token_file")
+        != source_token_path.name
+        or receipt.get("source_float32_token_file")
+        != source_token_path.name
+        or index.get("sequences") != source_index.get("sequences")
+        or receipt.get("token_hash_receipts")
+        != source_receipt.get("token_hash_receipts")
+        or receipt.get("sequence_receipts")
+        != source_receipt.get("sequence_receipts")
+    ):
+        raise ValueError("W2-R active store metadata differs from its float32 source")
+    if (
+        len(active_token_sha256) != 64
+        or any(char not in "0123456789abcdef" for char in active_token_sha256)
+        or len(source_token_sha256) != 64
+        or any(char not in "0123456789abcdef" for char in source_token_sha256)
+        or conversion.get("status") != "PASS_FLOAT16_TOKEN_STORE_CONVERSION"
+        or conversion.get("active_status") != index.get("status")
+        or conversion.get("converted_token_dtype") != "float16"
+        or conversion.get("converted_token_file") != str(active_token_path)
+        or conversion.get("source_token_file") != str(source_token_path)
+        or int(conversion.get("sequence_count", -1)) != 511
+        or int(conversion.get("total_windows", -1)) != int(index["total_windows"])
+        or int(conversion.get("converted_token_file_bytes", -1))
+        != active_token_path.stat().st_size
+        or int(conversion.get("source_token_file_bytes", -1))
+        != source_token_path.stat().st_size
+        or conversion.get("converted_token_file_sha256") != active_token_sha256
+        or conversion.get("source_float32_token_sha256") != source_token_sha256
+        or conversion.get("index_sha256_before") != source_index_sha256
+        or conversion.get("receipt_sha256_before") != source_receipt_sha256
+        or index.get("source_float32_index_sha256") != source_index_sha256
+        or index.get("source_float32_receipt_sha256") != source_receipt_sha256
+        or receipt.get("source_float32_index_sha256") != source_index_sha256
+        or receipt.get("source_float32_receipt_sha256") != source_receipt_sha256
+        or int(receipt.get("total_windows", -1)) != int(index["total_windows"])
+        or int(receipt.get("sequence_count", -1)) != 511
+    ):
+        raise ValueError("W2-R float32/float16 store hash chain failed closure")
+
+    f32_hashes = index.get("stored_pcw_token_hash_receipts_float32", {})
+    receipt_f32_hashes = receipt.get("stored_pcw_token_hash_receipts_float32", {})
+    f16_hashes = index.get("stored_pcw_token_hash_receipts_float16", {})
+    receipt_f16_hashes = receipt.get("stored_pcw_token_hash_receipts_float16", {})
+    indexed_sequences = index.get("sequences", {})
+    sequence_receipt_rows = receipt.get("sequence_receipts", [])
+    sequence_receipts = {
+        str(row.get("sequence")): row
+        for row in sequence_receipt_rows
+    }
+    raw_token_hashes = receipt.get("token_hash_receipts", {})
+    def valid_sha256(value: object) -> bool:
+        return (
+            isinstance(value, str)
+            and len(value) == 64
+            and all(char in "0123456789abcdef" for char in value)
+        )
+    if (
+        len(f32_hashes) != 511
+        or set(f32_hashes) != set(indexed_sequences)
+        or f32_hashes != receipt_f32_hashes
+        or len(f16_hashes) != 511
+        or set(f16_hashes) != set(indexed_sequences)
+        or f16_hashes != receipt_f16_hashes
+        or len(indexed_sequences) != 511
+        or int(index.get("sequence_count", -1)) != 511
+        or len(sequence_receipt_rows) != 511
+        or set(sequence_receipts) != set(indexed_sequences)
+        or set(raw_token_hashes) != set(indexed_sequences)
+        or any(not valid_sha256(value) for value in f32_hashes.values())
+        or any(not valid_sha256(value) for value in f16_hashes.values())
+        or any(not valid_sha256(value) for value in raw_token_hashes.values())
+    ):
+        raise ValueError("W2-R store per-sequence provenance inventory is incomplete")
+    for name, index_row in indexed_sequences.items():
+        sequence_receipt = sequence_receipts[name]
+        if str(sequence_receipt.get("token_sha256")) != str(raw_token_hashes[name]):
+            raise ValueError(f"{name}: raw-token receipt differs from store sequence receipt")
+    if pool is not None:
+        pool_by_sequence = {
+            str(row.series): row for row in pool.itertuples(index=False)
+        }
+        if set(pool_by_sequence) != set(indexed_sequences):
+            raise ValueError("W2-R store sequence inventory differs from frozen P5")
+        for name, pool_row in pool_by_sequence.items():
+            index_row = indexed_sequences[name]
+            sequence_receipt = sequence_receipts[name]
+            if (
+                str(index_row.get("group")) != str(pool_row.group)
+                or int(index_row.get("fold", -1)) != int(pool_row.fold)
+                or int(index_row.get("window_count", -1)) != int(pool_row.n_windows)
+                or str(sequence_receipt.get("group")) != str(pool_row.group)
+                or int(sequence_receipt.get("fold", -1)) != int(pool_row.fold)
+                or int(sequence_receipt.get("windows", -1)) != int(pool_row.n_windows)
+            ):
+                raise ValueError(f"{name}: store sequence provenance differs from P5")
+    if (
+        active_token_path.stat().st_size
+        != int(index["total_windows"]) * 225 * 896 * np.dtype(np.float16).itemsize
+        or source_token_path.stat().st_size
+        != int(index["total_windows"]) * 225 * 896 * np.dtype(np.float32).itemsize
+    ):
+        raise ValueError("W2-R token file byte lengths differ from the store contract")
+
+    float32_binding = {
+        "token_dtype": "float32",
+        "store_index_sha256": source_index_sha256,
+        "store_receipt_sha256": source_receipt_sha256,
+        "token_file": str(source_token_path.resolve()),
+        "token_file_sha256": source_token_sha256,
+    }
+    float16_binding = {
+        "token_dtype": "float16",
+        "store_index_sha256": active_index_sha256,
+        "store_receipt_sha256": active_receipt_sha256,
+        "token_file": str(active_token_path.resolve()),
+        "token_file_sha256": active_token_sha256,
+        "conversion_receipt_sha256": conversion_sha256,
+    }
+    return {
+        "status": "PASS_W2R_STORE_HASH_CLOSURE",
+        "active_token_dtype": "float16",
+        "active_index": {
+            "path": str(index_path.resolve()),
+            "sha256": active_index_sha256,
+        },
+        "active_receipt": {
+            "path": str(receipt_path.resolve()),
+            "sha256": active_receipt_sha256,
+        },
+        "conversion_receipt": {
+            "path": str(conversion_path.resolve()),
+            "sha256": conversion_sha256,
+        },
+        "float32_source_index_sha256": source_index_sha256,
+        "float32_source_receipt_sha256": source_receipt_sha256,
+        "float32_token_file_sha256": source_token_sha256,
+        "float16_token_file_sha256": active_token_sha256,
+        "float16_per_sequence_token_hash_count": len(f16_hashes),
+        "token_file_sha256_source": (
+            "independent streaming hashes recorded by the successful conversion"
+        ),
+        "full_token_files_rehashed_during_analysis": False,
+        "full_file_hash_verification_note": (
+            "Use the conversion receipt's independent full-file SHA-256 and exact "
+            "byte lengths. Avoid rescanning 123 GB of token files while Stage 7 "
+            "encode shards may share the storage device."
+        ),
+        "fit_store_binding_by_dtype": {
+            "float32": float32_binding,
+            "float16": float16_binding,
+        },
+        "fit_time_hash_binding_note": (
+            "Historical fit receipts record token storage dtype but not store "
+            "file hashes; the exact float32-to-float16 conversion chain, preserved "
+            "float32 backup hashes, and per-fit dtype receipts close the store "
+            "identity without representing a fit-time hash field that was absent."
+        ),
+    }
+
+
+def _audit_partition_selections(
+    *,
+    fold: int,
+    partition: str,
+    feature_by_sequence: dict,
+    sequence_indices: dict[str, int],
+    base_hashes_by_sequence: dict[str, set[str]],
+    permutation_hashes_by_sequence: dict[str, set[str]],
+    within_shuffle_hashes_by_sequence: dict[str, set[str]],
+) -> dict:
+    names = sorted(feature_by_sequence)
+    if not names or not set(names).issubset(sequence_indices):
+        raise ValueError(f"fold {fold}/{partition}: sequence-index map is incomplete")
+    selections, _banks, receipts = build_selection_interventions(
+        feature_by_sequence,
+        "C-shuffle",
+        sequence_indices=sequence_indices,
+    )
+    donors = cyclic_sequence_donors(names)
+    rows = {}
+    for name in names:
+        feature = feature_by_sequence[name]
+        sequence_index = int(sequence_indices[name])
+        base_hash = _selection_sha256(feature.selection)
+        permutation, permutation_receipt = natural_shuffle_permutation(
+            feature.valid_windows, sequence_index
+        )
+        expected_seed = NATURAL_SHUFFLE_SEED + sequence_index
+        if int(permutation_receipt["seed"]) != expected_seed:
+            raise ValueError(f"{name}: natural-shuffle seed is not the frozen global index")
+        permutation_hash = _array_sha256(permutation)
+        intervention_receipt = receipts[name]
+        if intervention_receipt.get("seed", expected_seed) != expected_seed:
+            raise ValueError(f"{name}: C-shuffle receipt changed the global sequence seed")
+        shuffled_hash = _selection_sha256(selections[name])
+        base_hashes_by_sequence.setdefault(name, set()).add(base_hash)
+        permutation_hashes_by_sequence.setdefault(name, set()).add(permutation_hash)
+        if intervention_receipt.get("status") == "WITHIN_SEQUENCE_DERANGEMENT":
+            within_shuffle_hashes_by_sequence.setdefault(name, set()).add(shuffled_hash)
+        rows[name] = {
+            "sequence_index": sequence_index,
+            "natural_shuffle_seed": expected_seed,
+            "natural_shuffle_status": permutation_receipt["status"],
+            "natural_shuffle_permutation_sha256": permutation_hash,
+            "base_selection_sha256": base_hash,
+            "c_shuffle_selection_sha256": shuffled_hash,
+            "c_shuffle_status": intervention_receipt["status"],
+            "donor_sequence": intervention_receipt.get("donor_sequence"),
+        }
+
+    sample_names = sorted({names[0], names[len(names) // 2], names[-1]})
+    repeated = []
+    for name in sample_names:
+        feature = feature_by_sequence[name]
+        row = rows[name]
+        if row["c_shuffle_status"] == "WITHIN_SEQUENCE_DERANGEMENT":
+            recomputed, _receipt = natural_shuffle_selection(
+                feature.selection,
+                feature.starts,
+                feature.valid_windows,
+                row["sequence_index"],
+            )
+            if recomputed is None:
+                raise AssertionError("within-sequence fingerprint sample unexpectedly fell back")
+        else:
+            donor = donors[name]
+            recomputed, _mapping = cross_sequence_shuffle_selection(
+                feature_by_sequence[donor].selection,
+                len(feature.starts),
+            )
+        recomputed_hash = _selection_sha256(recomputed)
+        if recomputed_hash != row["c_shuffle_selection_sha256"]:
+            raise ValueError(
+                f"fold {fold}/{partition}/{name}: repeated C-shuffle fingerprint differs"
+            )
+        repeated.append(
+            {
+                "sequence": name,
+                "sequence_index": row["sequence_index"],
+                "seed": row["natural_shuffle_seed"],
+                "selection_sha256": row["c_shuffle_selection_sha256"],
+                "recomputed_selection_sha256": recomputed_hash,
+                "matches": True,
+            }
+        )
+    return {
+        "fold": fold,
+        "partition": partition,
+        "sequence_count": len(names),
+        "partition_selection_sha256": _canonical_sha256(rows),
+        "sequences": rows,
+        "determinism_spot_checks": repeated,
+    }
+
+
 def _audit_oof_provenance(
     *,
     pool: pd.DataFrame,
@@ -111,10 +467,36 @@ def _audit_oof_provenance(
         str(row.series): row
         for row in pool.itertuples(index=False)
     }
+    if len(pool_by_sequence) != len(pool):
+        raise ValueError("P5 pool contains duplicate sequence names")
     sequence_group = {
         str(row.series): str(row.group)
         for row in pool.itertuples(index=False)
     }
+    sequence_indices = {
+        str(row.series): int(row.sequence_index)
+        for row in pool.itertuples(index=False)
+    }
+    if (
+        set(sequence_indices) != set(pool_by_sequence)
+        or any(value < 0 for value in sequence_indices.values())
+        or len(set(sequence_indices.values())) != len(sequence_indices)
+    ):
+        raise ValueError("P5 global sequence indices must be complete and unique")
+    store_provenance = _audit_store_provenance(store, pool)
+    run_manifest_path = training_root / "W2R_RUN.json"
+    if not run_manifest_path.is_file():
+        raise FileNotFoundError("W2-R frozen run manifest is missing")
+    run_manifest = json.loads(run_manifest_path.read_text())
+    if (
+        run_manifest.get("protocol") != "W2-R_PREREG_v3_639d44b"
+        or run_manifest.get("feature_store") != str(store.root.resolve())
+        or run_manifest.get("folds") != [1, 2, 3, 4, 5]
+        or run_manifest.get("training_arms") != list(PRIMARY_TRAINING_ARMS)
+        or run_manifest.get("execution_scope_amendment") != "W2-A1"
+        or run_manifest.get("deferred_arms") != list(DEFERRED_ARMS)
+    ):
+        raise ValueError("W2-R run manifest differs from the frozen W2-A1 scope")
     group_fold = {}
     for row in pool.itertuples(index=False):
         group = str(row.group)
@@ -125,6 +507,12 @@ def _audit_oof_provenance(
 
     audit_folds = []
     prediction_bindings = []
+    selection_partitions = []
+    base_hashes_by_sequence: dict[str, set[str]] = {}
+    permutation_hashes_by_sequence: dict[str, set[str]] = {}
+    within_shuffle_hashes_by_sequence: dict[str, set[str]] = {}
+    selection_contexts_by_sequence: dict[str, list[dict]] = {}
+    expected_oof_names: dict[tuple[int, str, int], set[str]] = {}
     for fold in range(1, 6):
         fold_path = store.root / "folds" / f"fold_{fold}.json"
         fold_index = json.loads(fold_path.read_text())
@@ -143,16 +531,85 @@ def _audit_oof_provenance(
             or set(heldout_names) != expected_heldout
         ):
             raise ValueError(f"fold {fold}: training/heldout membership differs from P5")
+        fold_receipt_path = training_root / f"fold_{fold}" / "fold_receipt.json"
+        if not fold_receipt_path.is_file():
+            raise FileNotFoundError(f"missing completed fold receipt: {fold_receipt_path}")
+        fold_receipt = json.loads(fold_receipt_path.read_text())
+        expected_fold_fits = {
+            (arm, int(seed))
+            for arm in PRIMARY_TRAINING_ARMS
+            for seed in SEEDS
+        }
+        recorded_fold_fits = [
+            (str(row.get("arm")), int(row.get("seed", -1)))
+            for row in fold_receipt.get("fits", [])
+        ]
+        if (
+            fold_receipt.get("status") != "PASS_FOLD_TRAINING_AND_OOF"
+            or int(fold_receipt.get("fold", -1)) != fold
+            or fold_receipt.get("run_phase") != "primary"
+            or fold_receipt.get("executed_arms") != list(PRIMARY_TRAINING_ARMS)
+            or fold_receipt.get("deferred_arms") != list(DEFERRED_ARMS)
+            or fold_receipt.get("token_storage_dtype")
+            != str(store.index["token_dtype"])
+            or int(fold_receipt.get("train_sequence_count", -1))
+            != len(training_names)
+            or int(fold_receipt.get("heldout_sequence_count", -1))
+            != len(heldout_names)
+            or int(fold_receipt.get("fit_count", -1)) != len(expected_fold_fits)
+            or int(fold_receipt.get("arm_count", -1)) != len(PRIMARY_TRAINING_ARMS)
+            or int(fold_receipt.get("seed_count", -1)) != len(SEEDS)
+            or len(recorded_fold_fits) != len(expected_fold_fits)
+            or set(recorded_fold_fits) != expected_fold_fits
+        ):
+            raise ValueError(f"{fold_receipt_path}: primary fit inventory is not exact")
         training_groups = {sequence_group[name] for name in training_names}
         heldout_groups = {sequence_group[name] for name in heldout_names}
         if training_groups & heldout_groups:
             raise ValueError(f"fold {fold}: a held-out source group enters training")
+        if (
+            int(fold_receipt.get("train_group_count", -1)) != len(training_groups)
+            or int(fold_receipt.get("train_sequence_count", -1))
+            != len(training_names)
+        ):
+            raise ValueError(f"{fold_receipt_path}: training group/sequence counts differ")
 
         training_features = store.load_fold(
             fold, "training", load_pcw_state=False
         )
+        heldout_features = store.load_fold(
+            fold, "heldout", load_pcw_state=False
+        )
         if set(training_features) != set(training_names):
             raise ValueError(f"fold {fold}: scaler feature set differs from training set")
+        if set(heldout_features) != set(heldout_names):
+            raise ValueError(f"fold {fold}: heldout feature set differs from P5")
+        for partition, features in (
+            ("training", training_features),
+            ("heldout", heldout_features),
+        ):
+            selection_partition = _audit_partition_selections(
+                fold=fold,
+                partition=partition,
+                feature_by_sequence=features,
+                sequence_indices=sequence_indices,
+                base_hashes_by_sequence=base_hashes_by_sequence,
+                permutation_hashes_by_sequence=permutation_hashes_by_sequence,
+                within_shuffle_hashes_by_sequence=within_shuffle_hashes_by_sequence,
+            )
+            selection_partitions.append(selection_partition)
+            for name, row in selection_partition["sequences"].items():
+                selection_contexts_by_sequence.setdefault(name, []).append(
+                    {
+                        "fold": fold,
+                        "partition": partition,
+                        "c_shuffle_status": row["c_shuffle_status"],
+                        "c_shuffle_selection_sha256": row[
+                            "c_shuffle_selection_sha256"
+                        ],
+                        "donor_sequence": row["donor_sequence"],
+                    }
+                )
         training_groups_by_sequence = store.group_map(training_names)
         expected_scaler = W2RFoldStandardizer().fit(
             [training_features[name].e_features for name in training_names],
@@ -186,6 +643,7 @@ def _audit_oof_provenance(
             sampling_digests[seed] = sampling_digest.hexdigest()
 
         fit_rows = []
+        individual_receipts = {}
         for arm in CORE_ANALYSIS_ARMS:
             for seed in SEEDS:
                 expected_storage_dtype = (
@@ -230,6 +688,24 @@ def _audit_oof_provenance(
                     raise ValueError(
                         f"{receipt_path}: training recipe/provenance differs from frozen contract"
                     )
+                individual_receipts[(arm, seed)] = receipt
+                fold_fit = next(
+                    row
+                    for row in fold_receipt["fits"]
+                    if str(row.get("arm")) == arm
+                    and int(row.get("seed", -1)) == seed
+                ) if arm in PRIMARY_TRAINING_ARMS else None
+                if fold_fit is not None:
+                    embedded_receipt = dict(fold_fit.get("training_receipt", {}))
+                    embedded_receipt.pop("resumed_from_checkpoint", None)
+                    if (
+                        Path(str(fold_fit.get("checkpoint", ""))).resolve()
+                        != checkpoint.resolve()
+                        or embedded_receipt != receipt
+                    ):
+                        raise ValueError(
+                            f"{fold_receipt_path}: embedded fit receipt differs from {receipt_path}"
+                        )
                 checkpoint_payload = torch.load(
                     checkpoint, map_location="cpu", weights_only=True
                 )
@@ -272,6 +748,9 @@ def _audit_oof_provenance(
                         "training_receipt": str(receipt_path),
                         "training_receipt_sha256": _sha256_file(receipt_path),
                         "stored_token_dtype": expected_storage_dtype,
+                        "fit_store_binding": store_provenance[
+                            "fit_store_binding_by_dtype"
+                        ][expected_storage_dtype],
                         "token_dtype_receipt_field_present": (
                             "token_storage_dtype" in receipt
                         ),
@@ -287,6 +766,8 @@ def _audit_oof_provenance(
                     }
                 )
                 prediction_hashes = {}
+                key = (fold, arm, seed)
+                expected_oof_names.setdefault(key, set())
                 for name in heldout_names:
                     prediction_path = (
                         training_root
@@ -300,6 +781,7 @@ def _audit_oof_provenance(
                         raise FileNotFoundError(
                             f"missing OOF prediction bound to fold {fold}: {prediction_path}"
                         )
+                    expected_oof_names[key].add(prediction_path.name)
                     record = store.records[name]
                     begin = int(record["window_offset"])
                     end = begin + int(record["window_count"])
@@ -347,10 +829,14 @@ def _audit_oof_provenance(
                         "prediction_sha256_by_sequence": prediction_hashes,
                     }
                 )
-        del training_features
+        if len(individual_receipts) != len(CORE_ANALYSIS_ARMS) * len(SEEDS):
+            raise ValueError(f"fold {fold}: per-fit receipt inventory is incomplete")
+        del training_features, heldout_features
         audit_folds.append(
             {
                 "fold": fold,
+                "fold_index_sha256": _sha256_file(fold_path),
+                "fold_receipt_sha256": _sha256_file(fold_receipt_path),
                 "training_sequence_count": len(training_names),
                 "training_group_count": len(training_groups),
                 "heldout_sequence_count": len(heldout_names),
@@ -362,13 +848,120 @@ def _audit_oof_provenance(
             }
         )
 
+    for key, expected_names in expected_oof_names.items():
+        fold, arm, seed = key
+        prediction_dir = (
+            training_root
+            / "oof"
+            / f"fold_{fold}"
+            / arm
+            / f"seed_{seed}"
+        )
+        actual_names = {path.name for path in prediction_dir.glob("*.npz")}
+        if actual_names != expected_names:
+            raise ValueError(
+                f"{prediction_dir}: OOF file inventory differs from the held-out set "
+                f"(missing={len(expected_names - actual_names)}, "
+                f"unexpected={len(actual_names - expected_names)})"
+            )
+    expected_prediction_directories = {
+        (fold, arm, seed)
+        for fold in range(1, 6)
+        for arm in CORE_ANALYSIS_ARMS
+        for seed in SEEDS
+    }
+    if (
+        set(expected_oof_names) != expected_prediction_directories
+        or len(prediction_bindings) != len(expected_prediction_directories)
+        or sum(len(names) for names in expected_oof_names.values()) != 511 * 4 * 3
+    ):
+        raise ValueError("W2-R OOF inventory is not complete for all arms/seeds/folds")
+    if (
+        set(base_hashes_by_sequence) != set(pool_by_sequence)
+        or set(permutation_hashes_by_sequence) != set(pool_by_sequence)
+        or set(selection_contexts_by_sequence) != set(pool_by_sequence)
+        or any(len(values) != 1 for values in base_hashes_by_sequence.values())
+        or any(len(values) != 1 for values in permutation_hashes_by_sequence.values())
+        or any(len(values) != 5 for values in selection_contexts_by_sequence.values())
+        or any(
+            len(values) != 1
+            for name, values in within_shuffle_hashes_by_sequence.items()
+            if values
+        )
+    ):
+        raise ValueError(
+            "cross-fold selection fingerprints or global-index determinism failed"
+        )
+    index_map_sha256 = _canonical_sha256(
+        {name: sequence_indices[name] for name in sorted(sequence_indices)}
+    )
+    impact_audit_path = training_root / "sequence_index_bug_impact_audit.json"
+    impact_audit = None
+    if impact_audit_path.is_file():
+        impact = json.loads(impact_audit_path.read_text())
+        if impact.get("status") != "PASS_NO_COMPLETED_FIT_AFFECTED":
+            raise ValueError("prior sequence-index impact audit did not pass")
+        impact_audit = {
+            "path": str(impact_audit_path.resolve()),
+            "sha256": _sha256_file(impact_audit_path),
+            "status": impact["status"],
+            "sampled_pair_checks": impact.get("sampled_pair_checks"),
+            "sampled_shuffle_mapping_checks": impact.get(
+                "sampled_shuffle_mapping_checks"
+            ),
+            "scope_note": (
+                "Prior impact audit sampled fold 1 only; the new five-fold "
+                "fingerprint audit above independently checks all partitions."
+            ),
+        }
+
     return {
         "status": "PASS_W2R_OOF_PROVENANCE_AUDIT",
+        "feature_store_hash_closure": store_provenance,
+        "run_manifest": {
+            "path": str(run_manifest_path.resolve()),
+            "sha256": _sha256_file(run_manifest_path),
+            "protocol": run_manifest["protocol"],
+            "training_arms": run_manifest["training_arms"],
+            "deferred_arms": run_manifest["deferred_arms"],
+        },
         "lineage_exclusion": {
             "preflight_status": lineage["status"],
             "excluded_group_count": lineage.get("lineage_excluded_group_count"),
             "excluded_groups_in_training_pool": [],
             "manifest_sha256": lineage["lineage_exclusions_sha256"],
+        },
+        "sequence_index_and_selection_fingerprints": {
+            "status": "PASS_CROSS_FOLD_SELECTION_FINGERPRINTS",
+            "sequence_count": len(sequence_indices),
+            "unique_global_sequence_indices": len(set(sequence_indices.values())),
+            "global_sequence_index_map_sha256": index_map_sha256,
+            "natural_shuffle_seed_formula": (
+                f"{NATURAL_SHUFFLE_SEED} + frozen global P5 sequence_index"
+            ),
+            "base_selection_sha256_by_sequence": {
+                name: next(iter(values))
+                for name, values in sorted(base_hashes_by_sequence.items())
+            },
+            "natural_shuffle_permutation_sha256_by_sequence": {
+                name: next(iter(values))
+                for name, values in sorted(permutation_hashes_by_sequence.items())
+            },
+            "within_sequence_c_shuffle_sha256_by_sequence": {
+                name: next(iter(values))
+                for name, values in sorted(within_shuffle_hashes_by_sequence.items())
+            },
+            "c_shuffle_contexts_by_sequence": {
+                name: rows
+                for name, rows in sorted(selection_contexts_by_sequence.items())
+            },
+            "fold_partition_fingerprints": selection_partitions,
+            "prior_sequence_index_impact_audit": impact_audit,
+            "source_fix_commit": "e142a3d",
+            "source_fix_contract": (
+                "Use global P5 sequence_index values unchanged, selecting only "
+                "the current fold partition's keys before construction."
+            ),
         },
         "outer_fold_membership": audit_folds,
         "oof_prediction_checkpoint_bindings": prediction_bindings,
@@ -427,6 +1020,33 @@ def _group_means(values: dict[str, list[float]]) -> dict[str, float]:
         str(group): float(np.mean(group_values))
         for group, group_values in sorted(values.items())
         if group_values
+    }
+
+
+def _common_group_set_receipt(
+    group_maps: dict[str, dict[str, float]],
+    *,
+    name: str,
+    expected_count: int | None = None,
+) -> dict:
+    if not group_maps:
+        raise ValueError(f"{name}: no group maps to compare")
+    group_sets = {
+        tuple(sorted(str(group) for group in values))
+        for values in group_maps.values()
+    }
+    if len(group_sets) != 1:
+        raise ValueError(f"{name}: comparisons do not share a common valid group set")
+    groups = next(iter(group_sets))
+    if expected_count is not None and len(groups) != expected_count:
+        raise ValueError(
+            f"{name}: expected {expected_count} common groups, got {len(groups)}"
+        )
+    return {
+        "status": "PASS_COMMON_VALID_GROUP_SET",
+        "n_groups": len(groups),
+        "group_set_sha256": _canonical_sha256({"groups": list(groups)}),
+        "arms_or_conditions": list(group_maps),
     }
 
 
@@ -768,15 +1388,63 @@ def _summarize_pref_effective_support(selection_counts_path: Path) -> dict:
     ):
         raise ValueError("P-REF effective-support preflight receipt failed validation")
     perturb = counts.get("perturbed_copy_mode", {})
+    exact = counts.get("exact_copy_mode_supplement", {})
     c_shuffle = counts.get("p_ref_c_shuffle", {})
-    if not perturb or not c_shuffle:
+    shuffle_counts = c_shuffle.get("query_selection_counts", {})
+    if not perturb or not exact or not shuffle_counts:
         raise ValueError("P-REF effective-support inventory is incomplete")
+
+    def require_deduplicated_k8(rows: dict, label: str) -> dict:
+        if not rows:
+            raise ValueError(f"{label}: K=8 selection-count inventory is empty")
+        required = {
+            "k_references",
+            "available_copy_slot_count",
+            "deduplicated_selected_copy_slot_count",
+            "deduplicated_selected_copy_slots",
+            "deduplicated_copy_slot_support_fraction",
+            "mean_deduplicated_copy_slots_per_query",
+        }
+        for condition, row in rows.items():
+            if (
+                not required.issubset(row)
+                or int(row["k_references"]) != 8
+                or int(row["deduplicated_selected_copy_slot_count"])
+                != len(row["deduplicated_selected_copy_slots"])
+                or int(row["deduplicated_selected_copy_slot_count"])
+                > int(row["available_copy_slot_count"])
+            ):
+                raise ValueError(
+                    f"{label}/{condition}: deduplicated K=8 copy support is incomplete"
+                )
+        return {
+            condition: {
+                key: row[key]
+                for key in sorted(required)
+            }
+            for condition, row in rows.items()
+        }
+
     return {
         "scope": "16 frozen primary UCR groups; geometry/selection support, not scores",
         "perturbed_copy_mode": perturb,
-        "c_shuffle_query_selection_counts": c_shuffle.get(
-            "query_selection_counts", {}
-        ),
+        "exact_copy_mode_supplement": exact,
+        "deduplicated_K8_copy_support": {
+            "perturbed_copy_mode": require_deduplicated_k8(
+                perturb, "perturbed_copy_mode"
+            ),
+            "exact_copy_mode_supplement": require_deduplicated_k8(
+                exact, "exact_copy_mode_supplement"
+            ),
+            "c_shuffle_query_selection_counts": require_deduplicated_k8(
+                shuffle_counts, "c_shuffle_query_selection_counts"
+            ),
+            "a_condition_cyclic_anchor_selection_counts": require_deduplicated_k8(
+                c_shuffle.get("a_condition_cyclic_anchor_selection_counts", {}),
+                "a_condition_cyclic_anchor_selection_counts",
+            ),
+        },
+        "c_shuffle_query_selection_counts": shuffle_counts,
         "c_shuffle_group_count": len(
             c_shuffle.get("post_masking_diagnostics_by_group", {})
         ),
@@ -1064,6 +1732,18 @@ def run_analysis(
         or not precision.get("reselected_pair_score_delta")
     ):
         raise ValueError("float16/float32 score-and-selection diagnostic is incomplete")
+    store_hashes = provenance["feature_store_hash_closure"]
+    if (
+        precision.get("conversion_receipt_sha256")
+        != store_hashes["conversion_receipt"]["sha256"]
+        or precision.get("float32_token_file_sha256_from_conversion_receipt")
+        != store_hashes["float32_token_file_sha256"]
+        or precision.get("float16_token_file_sha256_from_conversion_receipt")
+        != store_hashes["float16_token_file_sha256"]
+    ):
+        raise ValueError(
+            "float16/float32 diagnostic is not bound to the audited store conversion"
+        )
     pref_support = _summarize_pref_effective_support(pref_selection_counts)
     lab = _load_metric_lab(lab_path, vendor)
     pref_receipt = json.loads(pref_scores.read_text())
@@ -1277,6 +1957,82 @@ def run_analysis(
     }
     pcw_x30_vus = _group_means(pcw_x30_vus_rows)
     pcw_x30_ap = _group_means(pcw_x30_ap_rows)
+    common_valid_group_sets = {
+        "natural_vus_pr_ensemble": _common_group_set_receipt(
+            vus_ensemble,
+            name="natural VUS-PR ensemble",
+            expected_count=381,
+        ),
+        "natural_average_precision_ensemble": _common_group_set_receipt(
+            ap_ensemble,
+            name="natural AP ensemble",
+        ),
+        "pcw_x30_vus_pr": _common_group_set_receipt(
+            {**vus_ensemble, "PCW_x30": pcw_x30_vus},
+            name="PCW_x30 VUS-PR contrasts",
+            expected_count=381,
+        ),
+        "pcw_x30_average_precision": _common_group_set_receipt(
+            {**ap_ensemble, "PCW_x30": pcw_x30_ap},
+            name="PCW_x30 AP contrasts",
+        ),
+        "per_seed_vus_pr": {
+            str(seed): _common_group_set_receipt(
+                vus_by_seed[seed],
+                name=f"natural VUS-PR seed {seed}",
+                expected_count=381,
+            )
+            for seed in SEEDS
+        },
+        "per_seed_average_precision": {
+            str(seed): _common_group_set_receipt(
+                ap_by_seed[seed],
+                name=f"natural AP seed {seed}",
+            )
+            for seed in SEEDS
+        },
+        "natural_vus_pr_by_stratum": {
+            stratum: _common_group_set_receipt(
+                {
+                    arm: _group_means(vus_stratum_rows[stratum][arm])
+                    for arm in CORE_ANALYSIS_ARMS
+                },
+                name=f"natural VUS-PR stratum {stratum}",
+            )
+            for stratum in ("UCR", "MULTI", "NONUCR")
+        },
+        "nms_event_recall_by_budget": {
+            str(fraction): _common_group_set_receipt(
+                {
+                    **{
+                        arm: _group_means(nms_group_rows[fraction][arm])
+                        for arm in CORE_ANALYSIS_ARMS
+                    },
+                    "PCW_x30": _group_means(
+                        pcw_x30_nms_group_rows[fraction]
+                    ),
+                },
+                name=f"NMS event recall budget {fraction}",
+            )
+            for fraction in NMS_BUDGETS
+        },
+        "p_ref_raw_scores_by_condition": {
+            condition: _common_group_set_receipt(
+                {
+                    arm: {
+                        str(group): float(value)
+                        for group, value in pref_receipt[
+                            "ensemble_condition_scores"
+                        ][arm][condition].items()
+                    }
+                    for arm in PREF_ARMS
+                },
+                name=f"P-REF condition {condition}",
+                expected_count=16,
+            )
+            for condition in PREF_CONDITIONS
+        },
+    }
     r1 = evaluate_r1(
         vus_ensemble["C"],
         vus_ensemble["C-shuffle"],
@@ -1685,6 +2441,7 @@ def run_analysis(
         "P5_R1_reference": P5_REFERENCE_R1,
         "natural_group_mean_vus_pr": vus_ensemble,
         "natural_group_mean_ap": ap_ensemble,
+        "common_valid_group_sets": common_valid_group_sets,
         "natural_per_seed_group_mean_vus_pr": vus_by_seed,
         "natural_secondary_vus_contrasts": natural_contrasts,
         "natural_per_seed_vus_contrasts": natural_per_seed_contrasts,
@@ -1713,6 +2470,10 @@ def run_analysis(
         "p_ref_exact_copy_minus_perturbed": exact_copy_summary,
         "p_ref_exact_copy_scores": exact_scores,
         "p_ref_primary_z": pref["ensemble_z"],
+        "p_ref_arm_specific_anchor_iqr_by_group": pref["ensemble_z"][
+            "anchor_iqr_by_arm_group"
+        ],
+        "p_ref_arm_specific_epsilon_m": pref["ensemble_z"]["epsilon_m_by_arm"],
         "p_ref_seed_z": pref["per_seed_z"],
         "p_ref_seed_fixed_B_denominator_z": pref[
             "per_seed_fixed_B_denominator_z"

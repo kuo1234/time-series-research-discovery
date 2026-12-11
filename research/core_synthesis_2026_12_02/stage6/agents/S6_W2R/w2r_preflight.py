@@ -8,7 +8,7 @@ from typing import Callable, Sequence
 import numpy as np
 import pandas as pd
 
-from w2r_selection import WINDOW
+from w2r_selection import K_REFERENCES, WINDOW
 
 PREF_COPY_SLOTS = {
     "A": (),
@@ -489,11 +489,39 @@ def pref_selection_counts(
         selected_copy = mask & np.isin(starts, np.asarray(sorted(copied_starts), dtype=np.int64))
         per_patch = selected_copy.sum(axis=-1)
         masked = (~mask).sum(axis=-1)
+        deduplicated_starts_by_query = [
+            sorted(
+                int(value)
+                for value in np.unique(starts[query_index][selected_copy[query_index]])
+            )
+            for query_index in range(selection.n_queries)
+        ]
+        selected_copy_starts = sorted(
+            int(value) for value in np.unique(starts[selected_copy])
+        )
+        deduplicated_counts = [
+            len(values) for values in deduplicated_starts_by_query
+        ]
         rows[condition] = {
             "mean_copy_positions_per_patch_block": float(per_patch.mean()),
             "mean_masked_slots_per_patch_block": float(masked.mean()),
             "min_copy_positions": int(per_patch.min()),
             "max_copy_positions": int(per_patch.max()),
+            "k_references": int(K_REFERENCES),
+            "available_copy_slot_count": int(len(copied_starts)),
+            "deduplicated_selected_copy_slot_count": len(selected_copy_starts),
+            "deduplicated_selected_copy_slots": selected_copy_starts,
+            "deduplicated_copy_slot_support_fraction": (
+                float(len(selected_copy_starts) / len(copied_starts))
+                if copied_starts
+                else None
+            ),
+            "mean_deduplicated_copy_slots_per_query": float(
+                np.mean(deduplicated_counts)
+            ),
+            "min_deduplicated_copy_slots_per_query": int(min(deduplicated_counts)),
+            "max_deduplicated_copy_slots_per_query": int(max(deduplicated_counts)),
+            "deduplicated_copy_slots_by_query": deduplicated_starts_by_query,
             "query_count": int(mask.shape[0]),
             "patch_count": int(mask.shape[1]),
         }
