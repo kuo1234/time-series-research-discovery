@@ -928,9 +928,16 @@ def build_selection_interventions(
         raise ValueError(
             "C-shuffle requires frozen P5 sequence indices for preregistered seeds"
         )
-    indices = sequence_indices or {name: index for index, name in enumerate(names)}
-    if set(indices) != set(names):
-        raise ValueError("natural shuffle sequence indices do not match fold sequences")
+    if sequence_indices is None:
+        indices = {name: index for index, name in enumerate(names)}
+    else:
+        if not set(names).issubset(sequence_indices):
+            raise ValueError(
+                "natural shuffle sequence indices are missing fold sequences"
+            )
+        # The frozen P5 index is global; restrict it to this fold before the
+        # per-fold shuffle checks. Extra keys belong to other folds.
+        indices = {name: int(sequence_indices[name]) for name in names}
     if arm == "C-shuffle" and (
         any(int(value) < 0 for value in indices.values())
         or len({int(value) for value in indices.values()}) != len(names)

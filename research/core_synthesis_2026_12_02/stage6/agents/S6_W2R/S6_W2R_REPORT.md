@@ -7,11 +7,11 @@ The validated 511-sequence store is active on Kuo. The original float32 token
 bank and provenance receipts remain preserved. Under W2-A1, only C and
 C-shuffle are being trained (5 folds × 3 seeds each); C-xshuffle and C-scalar
 are deferred and must be reported as **not executed**. The 30 completed A/B
-fits and all 3,066 A/B OOF predictions were retained. The optimized restart is
-active under coordinator PID `1710095`, supervisor PID `1805953`, and fold
-workers `1805983` / `1805990` (folds 1 / 2); the effective W2-R concurrency cap
-is two. At the latest check these workers were training C, seed `20261208`,
-without a completed C receipt yet. No outcome analysis is complete.
+fits and all 3,066 A/B OOF predictions were retained. The corrected restart is
+active under coordinator PID `2180691`, with fold workers `2180767` / `2180774`
+(folds 1 / 2); the effective W2-R concurrency cap is two. At the
+**08:50 +08:00** check these workers were training C-shuffle, seed `20261208`,
+at optimizer steps 738/3,120 and 731/3,020. No outcome analysis is complete.
 No commit or push was performed.
 
 **Protocol disclosure:** model training proceeded without waiting for the
@@ -147,12 +147,58 @@ Full per-sequence counts and cost details are in `w2r_preflight_counts.json`.
 - The earlier legacy workers were stopped only after the real-data batch
   benchmark showed a clear speedup. The replacement uses global batch-level
   token-row deduplication and 16-window microbatches with 16-way gradient
-  accumulation; the effective optimizer batch remains 256. On the latest
-  observation, optimized C/seed `20261208` had reached optimizer steps 737/3120
-  (fold 1) and 756/3020 (fold 2), with recent materialization around 0.35–0.50 s.
+  accumulation; the effective optimizer batch remains 256. At the earlier
+  **03:25 +08:00** observation, optimized C/seed `20261208` had reached
+  optimizer steps 1,877/3,120 (fold 1) and 1,921/3,020 (fold 2). Recent median
+  optimizer-step times were 1.345 s and 1.400 s; materialization medians were
+  0.344 s and 0.366 s.
   The interrupted legacy C fits had no complete receipts; the lost in-memory
   steps are recorded in
   `training/io_optimization_restart_20261211.json`.
+- **Failure audit:** earlier legacy training recorded a CUDA OOM in fold 1;
+  the supervisor consequently returned a nonzero status and the pipeline
+  retried while preserving outputs. This is classified as a resource/runtime
+  failure, not a scoring or analysis failure. The incomplete legacy C fits
+  without receipts were restarted from step 0 under the optimized two-worker
+  setup; current logs show successful optimizer steps with microbatch 16 and
+  effective batch 256. No scoring or analysis has started, so there is no
+  analysis error to adjudicate.
+- **Sequence-index incident and impact audit (2026-12-11):** the first
+  post-C attempt to construct the fold-local C-shuffle training source raised
+  `ValueError: natural shuffle sequence indices do not match fold sequences`.
+  The fold runner correctly supplied the frozen **global 511-sequence P5
+  `sequence_index` map**, while `build_selection_interventions` incorrectly
+  required its keys to equal the current fold partition. The exception occurred
+  during C-shuffle source construction, before any C-shuffle selection,
+  optimizer fit, or C-shuffle OOF write. The fix keeps the original global
+  index values and filters only keys from other folds; it does not reassign
+  folds, alter the within-fold donor derangement, or change the registered
+  seed `NATURAL_SHUFFLE_SEED + sequence_index`. The regression test passed.
+  A CPU audit on three real fold-1 training sequences found the C-path selected
+  pairs and gathered pair-token tensors bit-identical to the stored selections;
+  global-map and fold-only-map C-shuffle selections and receipts were also
+  bit-identical, with seeds 20261216, 20261217, and 20261219. Receipt inventory
+  confirmed **15 A + 15 B + 6 C fits**, zero completed C-shuffle fits, and zero
+  C-shuffle OOF files at restart. Thus no completed fit was affected and the
+  active C-shuffle schedule does not need to stop. Full audit and checkpoint /
+  receipt hashes: `training/sequence_index_bug_impact_audit.json`; recovery
+  record: `training/recovery_events.jsonl`.
+- Stage 7 retry10c's full-pool encode is still stopped/incomplete; it was not
+  modified. Deferred C-xshuffle/C-scalar remain unscheduled until Stage 7
+  full-pool encode completes.
+- At that observation, available RAM was **93 GiB** and W2-R remained at two
+  workers. Kuo load average was about **20.4**, so the `<16` scale-up condition
+  was not met. Stage 7 had resumed two retry10c shards at 03:22; its measurable
+  30-minute rate window is being observed before any scale-up decision. Shared
+  GPU fraction was
+  **0.85/0.95** (two W2-R workers at 0.05 each, E1 at 0.25, and two Stage 7
+  shards at 0.25 each).
+- A guarded cleanup watcher (PID `1831996`) is waiting for the passing
+  float16/float32 diagnostic. It will remove only
+  `feature_store/pcw_tokens.float32`, after validating the diagnostic,
+  conversion and file hashes, and confirming no process still maps that file.
+  It preserves the float16 store, receipt/index backups and failed-attempt
+  sidecar.
 - The replacement resource helper/supervisor now uses the canonical
   `S4_LEDGER` slot locks, `free -g` available **≥6 GiB before launches**, pauses
   running work only below **4 GiB** (resuming at 6 GiB), removes the single-

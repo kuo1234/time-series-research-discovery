@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from w2r_analysis import DEFERRED_ARMS
 from w2r_model import ARM_NAMES, PRIMARY_TRAINING_ARMS
 from w2r_training import SEEDS
 from w2r_resources import (
@@ -78,10 +79,16 @@ def _parse_fold_worker_command(
     return fold
 
 
-def _fold_receipt_passes(receipt: dict | None, fold: int, token_dtype: str) -> bool:
+def _fold_receipt_passes(
+    receipt: dict | None,
+    fold: int,
+    token_dtype: str,
+    training_arms: tuple[str, ...] = PRIMARY_TRAINING_ARMS,
+    phase: str = "primary",
+) -> bool:
     expected_fits = {
         (arm, int(seed))
-        for arm in PRIMARY_TRAINING_ARMS
+        for arm in training_arms
         for seed in SEEDS
     }
     actual_fits = (
@@ -97,6 +104,7 @@ def _fold_receipt_passes(receipt: dict | None, fold: int, token_dtype: str) -> b
         receipt
         and receipt.get("status") == "PASS_FOLD_TRAINING_AND_OOF"
         and int(receipt.get("fold", -1)) == int(fold)
+        and receipt.get("run_phase", "primary") == phase
         and int(receipt.get("fit_count", -1)) == len(expected_fits)
         and receipt.get("token_storage_dtype") == token_dtype
         and len(receipt.get("fits", [])) == len(expected_fits)
@@ -143,7 +151,7 @@ def _run_manifest_compatible_for_resume(existing: dict, requested: dict) -> bool
         and old_scope in (None, new_scope)
         and new_scope == "W2-A1"
         and old_deferred in (None, new_deferred)
-        and new_deferred == ["C-xshuffle", "C-scalar"]
+        and new_deferred in (["C-xshuffle", "C-scalar"], [])
         and math.isfinite(old_fraction)
         and math.isfinite(new_fraction)
         and 0.0 < old_fraction <= MAX_W2R_SLOT_FRACTION
@@ -278,6 +286,8 @@ def supervise(
     state_path: Path,
     central_ledger: Path,
     folds: tuple[int, ...],
+    training_arms: tuple[str, ...] = PRIMARY_TRAINING_ARMS,
+    phase: str = "primary",
     memory_fraction: float,
     max_concurrent_folds: int | None = None,
     resume: bool = False,
@@ -292,6 +302,17 @@ def supervise(
         MIN_W2R_SLOT_FRACTION <= memory_fraction <= MAX_W2R_SLOT_FRACTION
     ):
         raise ValueError("W2-R minimum slot fraction must be in [0.05,0.25]")
+    expected_arms_by_phase = {
+        "primary": tuple(PRIMARY_TRAINING_ARMS),
+        "deferred": tuple(DEFERRED_ARMS),
+    }
+    if phase not in expected_arms_by_phase:
+        raise ValueError("W2-A1 phase must be primary or deferred")
+    if tuple(training_arms) != expected_arms_by_phase[phase]:
+        raise ValueError(
+            f"W2-A1 {phase} phase must contain exactly "
+            f"{expected_arms_by_phase[phase]}"
+        )
     if max_concurrent_folds is not None and max_concurrent_folds < 1:
         raise ValueError("max_concurrent_folds must be positive when supplied")
     if not feature_store.is_dir():
@@ -313,9 +334,11 @@ def supervise(
         },
         "folds": list(folds),
         "memory_fraction": float(memory_fraction),
-        "training_arms": list(PRIMARY_TRAINING_ARMS),
+        "training_arms": list(training_arms),
         "execution_scope_amendment": "W2-A1",
-        "deferred_arms": ["C-xshuffle", "C-scalar"],
+        "deferred_arms": (
+            list(DEFERRED_ARMS) if phase == "primary" else []
+        ),
     }
     if run_manifest_path.exists():
         existing = json.loads(run_manifest_path.read_text())
@@ -402,7 +425,11 @@ def supervise(
                 continue
             receipt = _read_fold_receipt(output_root, fold)
             if _fold_receipt_passes(
-                receipt, fold, str(validated_store["index"]["token_dtype"])
+                receipt,
+                fold,
+                str(validated_store["index"]["token_dtype"]),
+                training_arms,
+                phase,
             ):
                 completed[fold] = {
                     "pid": None,
@@ -516,6 +543,10 @@ def supervise(
             "cuda",
             "--memory-fraction",
             f"{assigned_fraction:.6f}",
+            "--phase",
+            phase,
+            "--arms",
+            *training_arms,
         ]
         env = os.environ.copy()
         env["OMP_NUM_THREADS"] = "1"
@@ -616,6 +647,8 @@ def supervise(
                         receipt,
                         fold,
                         str(validated_store["index"]["token_dtype"]),
+                        training_arms,
+                        phase,
                     )
                     else 1
                 )
@@ -724,6 +757,15 @@ def main() -> None:
     parser.add_argument("--log-root", type=Path, required=True)
     parser.add_argument("--state", type=Path, required=True)
     parser.add_argument("--folds", type=int, nargs="+", default=[1, 2, 3, 4, 5])
+    parser.add_argument(
+        "--phase", choices=("primary", "deferred"), default="primary"
+    )
+    parser.add_argument(
+        "--arms",
+        nargs="+",
+        choices=ARM_NAMES,
+        default=list(PRIMARY_TRAINING_ARMS),
+    )
     parser.add_argument("--memory-fraction", type=float, default=0.08)
     parser.add_argument("--max-concurrent-folds", type=int)
     parser.add_argument("--resume", action="store_true")
@@ -748,6 +790,8 @@ def main() -> None:
         state_path=args.state,
         central_ledger=args.central_ledger,
         folds=tuple(args.folds),
+        training_arms=tuple(args.arms),
+        phase=args.phase,
         memory_fraction=args.memory_fraction,
         max_concurrent_folds=args.max_concurrent_folds,
         resume=args.resume,

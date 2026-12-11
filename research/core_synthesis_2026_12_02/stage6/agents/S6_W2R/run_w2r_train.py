@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run one frozen outer-fold W2-R shard (C and C-shuffle × three seeds)."""
+"""Run one frozen outer-fold W2-R shard for a selected W2-A1 fit phase."""
 from __future__ import annotations
 
 import argparse
@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from w2r_analysis import NATURAL_GROUP_COUNT
+from w2r_analysis import DEFERRED_ARMS, NATURAL_GROUP_COUNT
 from w2r_data import (
     DiskBackedW2RStore,
     W2RBatchSource,
@@ -25,7 +25,7 @@ from w2r_data import (
     current_rss_bytes,
 )
 from w2r_inference import predict_sequence
-from w2r_model import PRIMARY_TRAINING_ARMS
+from w2r_model import ARM_NAMES, PRIMARY_TRAINING_ARMS
 from w2r_preflight import load_label_array
 from w2r_training import (
     BATCH_SIZE,
@@ -280,6 +280,8 @@ def _run_fold_reserved(
     device_name: str,
     memory_fraction: float,
     batch_size: int = BATCH_SIZE,
+    training_arms: tuple[str, ...] = PRIMARY_TRAINING_ARMS,
+    phase: str = "primary",
 ) -> dict:
     if fold not in (1, 2, 3, 4, 5):
         raise ValueError("fold must be one of the frozen five folds")
@@ -291,6 +293,18 @@ def _run_fold_reserved(
         raise RuntimeError("formal W2-R training is permitted only on Kuo CUDA")
     if not (0 < memory_fraction <= 0.25):
         raise ValueError("W2-R slot fraction must be in (0,0.25]")
+    if not training_arms or len(set(training_arms)) != len(training_arms):
+        raise ValueError("W2-R training arm inventory must be nonempty and unique")
+    if any(arm not in ARM_NAMES for arm in training_arms):
+        raise ValueError("W2-R training arm inventory contains an unknown arm")
+    expected_arms = {
+        "primary": tuple(PRIMARY_TRAINING_ARMS),
+        "deferred": tuple(DEFERRED_ARMS),
+    }
+    if phase not in expected_arms or tuple(training_arms) != expected_arms[phase]:
+        raise ValueError(
+            f"W2-A1 {phase} phase must train exactly {expected_arms.get(phase)}"
+        )
     pids_before = _gpu_pids()
     if len(pids_before) > MAX_GPU_PROCESSES:
         raise RuntimeError(f"GPU process cap blocks this fold: active PIDs={pids_before}")
@@ -362,7 +376,7 @@ def _run_fold_reserved(
         name: int(store.records[name]["window_offset"])
         for name in set(train_names) | set(heldout_names)
     }
-    for arm in PRIMARY_TRAINING_ARMS:
+    for arm in training_arms:
         source = W2RBatchSource(
             train_features,
             train_labels,
@@ -608,11 +622,14 @@ def _run_fold_reserved(
         "train_sequence_count": len(train_names),
         "train_group_count": len(set(train_groups.values())),
         "heldout_sequence_count": len(heldout_names),
-        "arm_count": len(PRIMARY_TRAINING_ARMS),
+        "arm_count": len(training_arms),
         "seed_count": len(SEEDS),
-        "fit_count": len(PRIMARY_TRAINING_ARMS) * len(SEEDS),
-        "executed_arms": list(PRIMARY_TRAINING_ARMS),
-        "deferred_arms": ["C-xshuffle", "C-scalar"],
+        "fit_count": len(training_arms) * len(SEEDS),
+        "run_phase": phase,
+        "executed_arms": list(training_arms),
+        "deferred_arms": (
+            list(DEFERRED_ARMS) if phase == "primary" else []
+        ),
         "optimizer_steps_per_fit": int(len(set(train_groups.values())) * EPOCHS),
         "token_storage_dtype": str(store.index["token_dtype"]),
         "reference_gather": "global-batch-deduplicated-file-offset-sorted",
@@ -643,6 +660,8 @@ def run_fold(
     device_name: str,
     memory_fraction: float,
     batch_size: int = BATCH_SIZE,
+    training_arms: tuple[str, ...] = PRIMARY_TRAINING_ARMS,
+    phase: str = "primary",
 ) -> dict:
     if device_name != "cuda":
         raise RuntimeError("formal W2-R training is permitted only on Kuo CUDA")
@@ -668,6 +687,8 @@ def run_fold(
             device_name=device_name,
             memory_fraction=float(memory_fraction),
             batch_size=batch_size,
+            training_arms=training_arms,
+            phase=phase,
         )
         result["gpu_slot_reservation"] = {
             "slot": reservation["reservation_slot"],
@@ -692,6 +713,15 @@ def main() -> None:
     parser.add_argument("--output-root", type=Path, required=True)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
     parser.add_argument("--memory-fraction", type=float, default=SLOT_MEMORY_FRACTION)
+    parser.add_argument(
+        "--phase", choices=("primary", "deferred"), default="primary"
+    )
+    parser.add_argument(
+        "--arms",
+        nargs="+",
+        choices=ARM_NAMES,
+        default=list(PRIMARY_TRAINING_ARMS),
+    )
     args = parser.parse_args()
     result = run_fold(
         fold=args.fold,
@@ -700,6 +730,8 @@ def main() -> None:
         output_root=args.output_root,
         device_name=args.device,
         memory_fraction=args.memory_fraction,
+        training_arms=tuple(args.arms),
+        phase=args.phase,
     )
     print(json.dumps(result, indent=2, sort_keys=True))
 

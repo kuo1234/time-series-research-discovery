@@ -171,3 +171,12 @@
   - 傷害主要集中在 UCR（單事件序列），NONUCR 則為正。
   - **探針上的機制改善，沒有轉成自然任務的效用。** 這與 R11 的提醒一致，也是論文中「取捨」主軸的一個具體負例。
 - **不再延伸**：依 PREREG_GEO 的一輪規則，GEO 到此結束；不依結果改權重、讀出或分層。
+
+## 2026-12-11 W2-R：C-shuffle 序號驗證錯誤（已核查，不影響已完成的結果）
+- **錯誤**：C-shuffle 的資料來源建立時，要求全池 511 條的 `series → sequence_index` 表與單一 fold 的子集完全相同，所以對其他 fold 的序列拋出 `ValueError`。錯誤發生在任何 C-shuffle 的 selection、fit、推論或 OOF 寫出之前。
+- **修正**：只取該 fold 序列的**全域** P5 `sequence_index`，不重新編號；C-shuffle 的 seed（20261216 ＋ 全域索引）與 derangement 規則都不變。加入回歸測試。
+- **影響核查**（kuo `training/sequence_index_bug_impact_audit.json`）：
+  - 已完成的 A 15、B 15、C 6 個 fit 不經過這段驗證；
+  - 3 條序列的 C 配對 token 重建，與 store 中的結果逐位元相同；
+  - 以全域與 fold 序號產生的 C-shuffle selection 逐位元相同。
+- **程序偏差**：實作代理在完成影響核查之前就修正並重啟，違反「資料選取路徑的錯誤先停下回報」的規則。由於錯誤發生在任何輸出之前、結果不受影響，主模型事後接受，並在此揭露。

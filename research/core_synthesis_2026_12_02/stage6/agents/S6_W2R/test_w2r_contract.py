@@ -11,6 +11,7 @@ import torch
 import torch.nn.functional as F
 
 from w2r_analysis import (
+    DEFERRED_ARMS,
     PREF_ARMS,
     PREF_CONDITIONS,
     calculate_pref_z,
@@ -23,6 +24,7 @@ from w2r_analysis import (
     nms_event_recall,
 )
 from launch_w2r_train_slots import (
+    MAX_W2R_CONCURRENT_FOLDS,
     MIN_W2R_SLOT_FRACTION,
     _fold_receipt_passes,
     _parse_fold_worker_command,
@@ -158,6 +160,32 @@ def test_supervisor_can_identify_matching_live_workers_and_complete_fold_receipt
     }
     assert _fold_receipt_passes(receipt, 3, "float16")
     assert not _fold_receipt_passes(receipt, 3, "float32")
+
+    deferred_receipt = {
+        **receipt,
+        "run_phase": "deferred",
+        "fit_count": len(DEFERRED_ARMS) * len(SEEDS),
+        "fits": [
+            {
+                "arm": arm,
+                "seed": seed,
+                "training_receipt": {"status": "PASS_TRAINED"},
+            }
+            for arm in DEFERRED_ARMS
+            for seed in SEEDS
+        ],
+    }
+    assert _fold_receipt_passes(
+        deferred_receipt,
+        3,
+        "float16",
+        training_arms=DEFERRED_ARMS,
+        phase="deferred",
+    )
+    assert not _fold_receipt_passes(
+        deferred_receipt, 3, "float16", training_arms=PRIMARY_TRAINING_ARMS
+    )
+    assert 2 <= MAX_W2R_CONCURRENT_FOLDS <= 3
 
 
 def test_scheduler_fraction_can_change_on_resume_without_changing_fit_contract():
@@ -883,7 +911,9 @@ def test_fold_batch_source_supports_correct_natural_and_cross_sequence_pairs():
     natural, banks, receipts = build_selection_interventions(
         features,
         "C-shuffle",
-        sequence_indices={"s1": 0, "s2": 1},
+        # Training uses the frozen global P5 index, so other-fold entries
+        # must be ignored when building this fold's intervention.
+        sequence_indices={"s1": 0, "s2": 1, "other-fold-sequence": 510},
         donor_by_sequence=donors,
     )
     assert receipts["s1"]["status"] == "CROSS_SEQUENCE_FALLBACK"
