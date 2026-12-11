@@ -68,3 +68,8 @@
 - 某折的 Phase 1 組合若就是 B0，兩個專家槽仍保留，內容相同；架構不隨折改變。
 - 統計量只用分數本身，不用標籤，並在每條序列內計算。
 - 其餘照 §2。
+
+## 修正案 S7-P2-A2：外觀專家 token 的編碼主機（2026-12-11；尚無任何 Phase 2 數字）
+- kuo 的 GPU 已由 Phase 1 全池 encode 占滿，Phase 2 的 encoder 也曾因此觸發 Phase 1 的資源停止。所以外觀專家的欄平均 token **改在 lab2 上編碼**。encoder、渲染與權重與 S4_BENCH 相同。
+- **條件**：開始之前，在 3 個 ID 上比對 lab2 與 kuo（S4_BENCH encoder）的 layer-12 欄平均 token，相對 L2 誤差 ≤ 1e−3（先前跨主機的實測約 6e−5）。不通過就停止。
+- Phase 1 的專家分數全部來自 kuo，Phase 2 的訓練與評估也在 kuo。只有外觀專家的輸入 token 來自 lab2，在此揭露。
