@@ -190,7 +190,8 @@ def estimate_alignment(
     the query column.  Lags are sampled at 16 raw points (one ViT patch column).
     Confidence is positive peak strength times the gap to the strongest
     non-neighbouring peak (outside ±1 column), reducing sensitivity to broad
-    peaks and avoiding confident anti-correlation.
+    peaks and avoiding confident anti-correlation. Exact equal maxima use the
+    numerically smallest signed lag (the most-negative lag on the ascending grid).
     """
     if isinstance(max_lag_columns, bool) or not 1 <= int(max_lag_columns) <= 7:
         raise ValueError("max_lag_columns must be an integer in [1,7]")
@@ -226,7 +227,9 @@ def estimate_alignment(
         )
 
     values = np.asarray(correlations, dtype=np.float64)
-    best_index = int(np.argmax(values))
+    # Exact correlation ties choose the numerically smallest signed lag (the
+    # leftmost/most-negative lag in the ascending lag grid).
+    best_index = int(np.flatnonzero(values == np.max(values))[0])
     peak = float(values[best_index])
     separated = np.abs(lag_columns - lag_columns[best_index]) > 1
     runner_up = float(np.max(values[separated])) if separated.any() else peak
@@ -314,6 +317,101 @@ def _control_center(
     value = (value * 0x7FEB352D) & 0xFFFFFFFF
     value ^= value >> 15
     return int(candidates[value % len(candidates)])
+
+
+def _alignment_diagnostic_summary(
+    mask: np.ndarray,
+    col: np.ndarray,
+    center_shift: np.ndarray,
+    confidence: np.ndarray,
+    reference_starts: np.ndarray,
+    query_start: int,
+    config: AlignmentConfig,
+) -> dict:
+    """Summarize lag, clipping, and the realized aligned/control band overlap."""
+    mask = np.asarray(mask, dtype=bool)
+    shifts = np.asarray(center_shift, dtype=np.int64)
+    confidence = np.asarray(confidence, dtype=np.float32)
+    starts = np.asarray(reference_starts, dtype=np.int64)
+    if shifts.shape != mask.shape or confidence.shape != mask.shape or starts.shape != mask.shape:
+        raise ValueError("alignment diagnostics require pair-shaped arrays")
+
+    valid_lag = mask & (confidence >= config.confidence_threshold)
+    all_lags = {
+        str(lag): int(np.count_nonzero(mask & (shifts == lag)))
+        for lag in range(-int(config.max_lag_columns), int(config.max_lag_columns) + 1)
+    }
+    valid_lags = {
+        str(lag): int(np.count_nonzero(valid_lag & (shifts == lag)))
+        for lag in range(-int(config.max_lag_columns), int(config.max_lag_columns) + 1)
+    }
+    lower = int(config.bandwidth)
+    upper = GRID_SIDE - 1 - int(config.bandwidth)
+    raw_centers = col[:, None] + shifts
+    clipped_centers = np.clip(raw_centers, lower, upper)
+    clipped = valid_lag & (raw_centers != clipped_centers)
+
+    comparable = 0
+    overlap_entries = 0
+    intersection_total = 0
+    union_total = 0
+    jaccard_total = 0.0
+    no_control = 0
+    rows, ranks = np.nonzero(valid_lag)
+    width = 2 * int(config.bandwidth) + 1
+    for patch_row, reference_rank in zip(rows, ranks):
+        aligned_center = int(clipped_centers[patch_row, reference_rank])
+        misaligned_center = _control_center(
+            aligned_center,
+            int(query_start),
+            int(starts[patch_row, reference_rank]),
+            int(config.control_seed),
+            int(config.bandwidth),
+            int(patch_row),
+            int(reference_rank),
+        )
+        if misaligned_center is None:
+            no_control += 1
+            continue
+        separation = abs(aligned_center - int(misaligned_center))
+        intersection = max(0, width - separation)
+        union = 2 * width - intersection
+        comparable += 1
+        intersection_total += intersection
+        union_total += union
+        jaccard_total += intersection / union
+        if intersection:
+            overlap_entries += 1
+
+    valid_count = int(valid_lag.sum())
+    return {
+        "alignment_estimated_entries": int(mask.sum()),
+        "alignment_valid_lag_entries": valid_count,
+        "alignment_all_lag_column_counts": all_lags,
+        "alignment_valid_lag_column_counts": valid_lags,
+        "alignment_clipped_entries": int(clipped.sum()),
+        "alignment_clipping_fraction": (
+            float(clipped.sum() / valid_count) if valid_count else 0.0
+        ),
+        "alignment_band_overlap_comparable_entries": comparable,
+        "alignment_band_overlap_entries": overlap_entries,
+        "alignment_band_overlap_intersection_candidates": intersection_total,
+        "alignment_band_overlap_union_candidates": union_total,
+        "alignment_band_overlap_no_control_entries": no_control,
+        "alignment_candidate_band_overlap_fraction": (
+            float(overlap_entries / comparable) if comparable else 0.0
+        ),
+        "alignment_candidate_band_mean_jaccard": (
+            float(jaccard_total / comparable) if comparable else 0.0
+        ),
+        "alignment_candidate_band_jaccard_sum": float(jaccard_total),
+        "alignment_candidate_band_pooled_jaccard": (
+            float(intersection_total / union_total) if union_total else 0.0
+        ),
+        "alignment_candidate_band_intersection_fraction": (
+            float(intersection_total / (width * comparable)) if comparable else 0.0
+        ),
+    }
 
 
 def build_pair_gather_plan(
@@ -464,6 +562,15 @@ def build_pair_gather_plan(
         patch_ids[rows, ranks] = candidate_patches
         candidate_mask[rows, ranks] = True
 
+    alignment_diagnostics = _alignment_diagnostic_summary(
+        mask,
+        col,
+        center_shift,
+        confidence,
+        ref_starts,
+        int(query_start),
+        config,
+    )
     return AlignmentGatherPlan(
         reference_window_rows=window_rows,
         candidate_patch_ids=patch_ids,
@@ -471,6 +578,7 @@ def build_pair_gather_plan(
         fallback_mask=fallback,
         estimates=tuple(estimates_by_ref.values()),
         diagnostics={
+            **alignment_diagnostics,
             "valid_entries": int(mask.sum()),
             "fallback_entries": int(fallback.sum()),
             "unique_selected_pairs": int(len(unique_refs)),
@@ -574,6 +682,15 @@ def _soft_match_one_query(
         confidence[pair_mask] = np.float32(estimate.confidence)
         estimates.append(estimate)
 
+    alignment_diagnostics = _alignment_diagnostic_summary(
+        mask,
+        np.arange(PATCH_COUNT, dtype=np.int64) % GRID_SIDE,
+        center_shift,
+        confidence,
+        ref_starts,
+        int(query_start),
+        config,
+    )
     fallback = mask & (confidence < config.confidence_threshold)
     selected_patch_same = int(fallback.sum())
     no_control_candidate = np.zeros_like(mask)
@@ -702,6 +819,7 @@ def _soft_match_one_query(
             "alignment_cache_misses": (
                 alignment_cache.misses - cache_miss_before if alignment_cache else 0
             ),
+            **alignment_diagnostics,
         },
     )
 
@@ -754,6 +872,17 @@ def build_pair_view(
             "selected_patch_same_as_global_entries": int(selection.mask.sum()),
             "alignment_cache_hits": 0,
             "alignment_cache_misses": 0,
+            "alignment_estimated_entries": 0,
+            "alignment_valid_lag_entries": 0,
+            "alignment_clipped_entries": 0,
+            "alignment_band_overlap_comparable_entries": 0,
+            "alignment_band_overlap_entries": 0,
+            "alignment_band_overlap_intersection_candidates": 0,
+            "alignment_band_overlap_union_candidates": 0,
+            "alignment_band_overlap_no_control_entries": 0,
+            "alignment_all_lag_column_counts": {},
+            "alignment_valid_lag_column_counts": {},
+            "alignment_candidate_band_jaccard_sum": 0.0,
         }
         estimates_rows: tuple[tuple[AlignmentEstimate, ...], ...] = tuple(
             () for _ in range(selection.n_queries)
@@ -775,6 +904,17 @@ def build_pair_view(
             "selected_patch_same_as_global_entries": 0,
             "alignment_cache_hits": 0,
             "alignment_cache_misses": 0,
+            "alignment_estimated_entries": 0,
+            "alignment_valid_lag_entries": 0,
+            "alignment_clipped_entries": 0,
+            "alignment_band_overlap_comparable_entries": 0,
+            "alignment_band_overlap_entries": 0,
+            "alignment_band_overlap_intersection_candidates": 0,
+            "alignment_band_overlap_union_candidates": 0,
+            "alignment_band_overlap_no_control_entries": 0,
+            "alignment_all_lag_column_counts": {},
+            "alignment_valid_lag_column_counts": {},
+            "alignment_candidate_band_jaccard_sum": 0.0,
         }
         cache = alignment_cache or AlignmentCache()
         # One query at a time bounds temporary memory for realistic batches.
@@ -802,7 +942,16 @@ def build_pair_view(
             distances[qi] = matched[1][0]
             fallback_mask[qi] = matched[4][0]
             for key in totals:
-                totals[key] += int(matched[5][key])
+                if key in (
+                    "alignment_all_lag_column_counts",
+                    "alignment_valid_lag_column_counts",
+                ):
+                    for lag, count in matched[5][key].items():
+                        totals[key][lag] = totals[key].get(lag, 0) + int(count)
+                elif key == "alignment_candidate_band_jaccard_sum":
+                    totals[key] += float(matched[5][key])
+                else:
+                    totals[key] += int(matched[5][key])
             estimates_rows_list.append(matched[3])
         estimates_rows = tuple(estimates_rows_list)
         view = PairFeatureView(
@@ -835,6 +984,39 @@ def build_pair_view(
         "confidence_is_label_free": True,
         "reference_count_and_mask_multiplier": 1.0,
         "matching_mode": mode,
+        "alignment_clipping_fraction": (
+            totals["alignment_clipped_entries"]
+            / totals["alignment_valid_lag_entries"]
+            if totals["alignment_valid_lag_entries"]
+            else 0.0
+        ),
+        "alignment_candidate_band_overlap_fraction": (
+            totals["alignment_band_overlap_entries"]
+            / totals["alignment_band_overlap_comparable_entries"]
+            if totals["alignment_band_overlap_comparable_entries"]
+            else 0.0
+        ),
+        "alignment_candidate_band_mean_jaccard": (
+            totals["alignment_candidate_band_jaccard_sum"]
+            / totals["alignment_band_overlap_comparable_entries"]
+            if totals["alignment_band_overlap_comparable_entries"]
+            else 0.0
+        ),
+        "alignment_candidate_band_pooled_jaccard": (
+            totals["alignment_band_overlap_intersection_candidates"]
+            / totals["alignment_band_overlap_union_candidates"]
+            if totals["alignment_band_overlap_union_candidates"]
+            else 0.0
+        ),
+        "alignment_candidate_band_intersection_fraction": (
+            totals["alignment_band_overlap_intersection_candidates"]
+            / (
+                (2 * int(config.bandwidth) + 1)
+                * totals["alignment_band_overlap_comparable_entries"]
+            )
+            if totals["alignment_band_overlap_comparable_entries"]
+            else 0.0
+        ),
     }
     return view, estimates_rows, diagnostics
 

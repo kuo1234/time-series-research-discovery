@@ -115,6 +115,11 @@ class AlignmentBatchSource(W2RBatchSource):
             for name in feature_by_sequence
         }
         self.alignment_totals: Counter = Counter()
+        self.alignment_lag_counts = {
+            "alignment_all_lag_column_counts": Counter(),
+            "alignment_valid_lag_column_counts": Counter(),
+        }
+        self.alignment_candidate_jaccard_sum = 0.0
 
     def _build_batch(self, samples, weights) -> dict:
         assert_rss_limit(self.max_rss_gib)
@@ -222,8 +227,14 @@ class AlignmentBatchSource(W2RBatchSource):
                     dtype=np.int32,
                 )
                 local_candidate_count += active_count
-            plan_diagnostics.update(plan.diagnostics)
-            plan_diagnostics["selected_patch_same_as_global_entries"] += int(
+            for key, value in plan.diagnostics.items():
+                if key in self.alignment_lag_counts:
+                    self.alignment_lag_counts[key].update(value)
+                elif key == "alignment_candidate_band_jaccard_sum":
+                    self.alignment_candidate_jaccard_sum += float(value)
+                elif isinstance(value, (int, np.integer, bool, np.bool_)):
+                    plan_diagnostics[key] += int(value)
+            plan_diagnostics["fallback_exact_c_full_patch_entries"] += int(
                 plan.diagnostics["fallback_entries"]
             )
 
@@ -295,12 +306,20 @@ class AlignmentBatchSource(W2RBatchSource):
                     "valid_entries",
                     "fallback_entries",
                     "unique_selected_pairs",
-                    "fallback_unique_pairs",
-                    "fallback_no_control_candidate_entries",
-                    "selected_patch_same_as_global_entries",
-                    "alignment_cache_hits",
-                    "alignment_cache_misses",
-                )
+                "fallback_unique_pairs",
+                "fallback_no_control_candidate_entries",
+                "fallback_exact_c_full_patch_entries",
+                "alignment_cache_hits",
+                "alignment_cache_misses",
+                "alignment_estimated_entries",
+                "alignment_valid_lag_entries",
+                "alignment_clipped_entries",
+                "alignment_band_overlap_comparable_entries",
+                "alignment_band_overlap_entries",
+                "alignment_band_overlap_intersection_candidates",
+                "alignment_band_overlap_union_candidates",
+                "alignment_band_overlap_no_control_entries",
+            )
             }
         )
         # Δt comes from the original selected reference windows and is not
@@ -325,15 +344,59 @@ class AlignmentBatchSource(W2RBatchSource):
                 if valid
                 else 0.0
             ),
-            "selected_patch_same_as_global_fraction": (
-                float(
-                    self.alignment_totals[
-                        "selected_patch_same_as_global_entries"
-                    ]
-                    / valid
+            "valid_lag_column_counts": {
+                key: int(value)
+                for key, value in sorted(
+                    self.alignment_lag_counts[
+                        "alignment_valid_lag_column_counts"
+                    ].items(),
+                    key=lambda item: int(item[0]),
                 )
-                if valid
+            },
+            "all_estimated_lag_column_counts": {
+                key: int(value)
+                for key, value in sorted(
+                    self.alignment_lag_counts[
+                        "alignment_all_lag_column_counts"
+                    ].items(),
+                    key=lambda item: int(item[0]),
+                )
+            },
+            "boundary_clipping_fraction": (
+                float(
+                    self.alignment_totals["alignment_clipped_entries"]
+                    / self.alignment_totals["alignment_valid_lag_entries"]
+                )
+                if self.alignment_totals["alignment_valid_lag_entries"]
                 else 0.0
+            ),
+            "candidate_band_overlap_fraction": (
+                float(
+                    self.alignment_totals["alignment_band_overlap_entries"]
+                    / self.alignment_totals[
+                        "alignment_band_overlap_comparable_entries"
+                    ]
+                )
+                if self.alignment_totals[
+                    "alignment_band_overlap_comparable_entries"
+                ]
+                else 0.0
+            ),
+            "candidate_band_mean_jaccard": (
+                float(
+                    self.alignment_candidate_jaccard_sum
+                    / self.alignment_totals[
+                        "alignment_band_overlap_comparable_entries"
+                    ]
+                )
+                if self.alignment_totals[
+                    "alignment_band_overlap_comparable_entries"
+                ]
+                else 0.0
+            ),
+            "c_full_same_top_patch_fraction": None,
+            "c_full_same_top_patch_note": (
+                "not computed in token-free gather planning; reported from OOF inference"
             ),
         }
 

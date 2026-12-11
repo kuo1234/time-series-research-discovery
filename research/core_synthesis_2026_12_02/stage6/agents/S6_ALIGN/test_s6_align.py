@@ -31,7 +31,13 @@ from align_contract import (  # noqa: E402
     ARM_MATCH_MODE,
 )
 from raw_signal import load_raw_signal_column  # noqa: E402
-from w2r_selection import K_REFERENCES, PATCH_COUNT, TOKEN_DIM, PairSelection  # noqa: E402
+from w2r_selection import (  # noqa: E402
+    K_REFERENCES,
+    PATCH_COUNT,
+    TOKEN_DIM,
+    PairSelection,
+    gather_selected_reference_tokens,
+)
 
 
 def _unit_tokens(rng: np.random.Generator, n: int) -> np.ndarray:
@@ -95,6 +101,16 @@ def test_raw_cross_correlation_recovers_known_three_column_shift():
     assert estimate.confidence > 0.5
 
 
+def test_exact_peak_ties_choose_the_most_negative_lag():
+    zero_wave = np.zeros((240, 1), dtype=np.float32)
+    first = estimate_alignment(zero_wave, zero_wave, max_lag_columns=7)
+    second = estimate_alignment(zero_wave.copy(), zero_wave.copy(), max_lag_columns=7)
+    assert first.shift_columns == -7
+    assert first.lag_points == -112
+    assert first == second
+    assert first.confidence == 0.0
+
+
 def test_three_matching_views_preserve_real_w2r_mask_and_reference_counts():
     q, refs, selection, starts, signal = _fixture()
     views = build_pair_views(
@@ -125,6 +141,19 @@ def test_three_matching_views_preserve_real_w2r_mask_and_reference_counts():
     assert views.diagnostics["candidate_width_fixed"] is True
     assert views.diagnostics["valid_entries"] == int(selection.mask.sum())
     assert views.diagnostics["reference_count_and_mask_multiplier"] == 1.0
+    assert (
+        views.diagnostics["alignment_band_overlap_comparable_entries"]
+        == int(selection.mask.sum())
+    )
+    assert (
+        0
+        <= views.diagnostics["alignment_band_overlap_entries"]
+        <= views.diagnostics["alignment_band_overlap_comparable_entries"]
+    )
+    assert (
+        sum(views.diagnostics["alignment_valid_lag_column_counts"].values())
+        == views.diagnostics["alignment_valid_lag_entries"]
+    )
     assert views.misaligned.fallback_fraction == views.aligned.fallback_fraction
     assert not np.array_equal(
         views.aligned.reference_tokens, views.misaligned.reference_tokens
@@ -185,9 +214,12 @@ def test_low_confidence_falls_back_exactly_to_global_argmax():
     assert views.diagnostics["fallback_entries"] == int(selection.mask.sum())
     assert views.diagnostics["fallback_fraction"] == 1.0
     assert np.array_equal(views.aligned.fallback_mask, selection.mask)
+    assert np.array_equal(views.misaligned.fallback_mask, selection.mask)
+    frozen_c_full = gather_selected_reference_tokens(selection, refs)
     assert np.array_equal(
-        views.aligned.reference_tokens, views.global_argmax.reference_tokens
+        views.aligned.reference_tokens, frozen_c_full
     )
+    assert np.array_equal(views.misaligned.reference_tokens, frozen_c_full)
     assert np.array_equal(views.aligned.distances, views.global_argmax.distances)
     assert np.array_equal(
         views.misaligned.reference_tokens, views.global_argmax.reference_tokens
@@ -288,12 +320,8 @@ def test_sorted_gather_plan_reconstructs_the_frozen_pair_view(mode):
     assert plan.diagnostics["fallback_entries"] == diagnostics["fallback_entries"]
 
 
-def test_pair_features_are_label_independent_and_loader_reads_only_data(tmp_path):
+def test_pair_api_and_raw_loader_are_label_free(tmp_path):
     q, refs, selection, starts, signal = _fixture(seed=19)
-    labels = np.zeros(len(signal), dtype=np.uint8)
-    label_variant = np.random.default_rng(20).integers(
-        0, 2, size=len(signal), dtype=np.uint8
-    )
     signature = inspect.signature(build_pair_views)
     for label_free_signature in (
         signature,
@@ -322,19 +350,6 @@ def test_pair_features_are_label_independent_and_loader_reads_only_data(tmp_path
         isinstance(node, ast.Attribute) and node.attr.lower() in forbidden_names
         for node in ast.walk(syntax)
     )
-    config = AlignmentConfig(confidence_threshold=0.0)
-    original = build_pair_views(q, refs, selection, starts, signal, config=config)
-    changed = build_pair_views(q, refs, selection, starts, signal, config=config)
-    assert not np.array_equal(labels, label_variant)
-    for first, second in (
-        (original.global_argmax, changed.global_argmax),
-        (original.aligned, changed.aligned),
-        (original.misaligned, changed.misaligned),
-    ):
-        assert np.array_equal(first.reference_tokens, second.reference_tokens)
-        assert np.array_equal(first.distances, second.distances)
-        assert np.array_equal(first.mask, second.mask)
-
     data_dir = tmp_path / "data"
     data_dir.mkdir()
     (data_dir / "series_a.csv").write_text(
@@ -342,6 +357,116 @@ def test_pair_features_are_label_independent_and_loader_reads_only_data(tmp_path
     )
     loaded_signal = load_raw_signal_column(data_dir, "series_a")
     assert np.array_equal(loaded_signal, np.asarray([0.25, -0.5, 1.0], np.float32))
+
+
+def test_label_permutation_does_not_change_frozen_selection_or_alignment_candidates():
+    pytest.importorskip("torch")
+    from align_data import AlignmentBatchSource
+    from w2r_data import W2RSequenceFeatures
+    from w2r_training import W2RFoldStandardizer
+
+    q, refs, selection, starts, signal = _fixture(seed=191)
+    feature = W2RSequenceFeatures(
+        sequence="series_a",
+        starts=starts.astype(np.int32),
+        query_tokens=q,
+        reference_tokens=refs,
+        reference_starts=selection.reference_starts[0, 0].copy(),
+        selection=selection,
+        e_features=np.zeros((1, 15, 42), dtype=np.float32),
+        valid_windows=np.ones(1, dtype=bool),
+        pcw_state=(),
+        reference_window_indices=np.arange(K_REFERENCES, dtype=np.int64),
+    )
+    feature.validate()
+    group_map = {"series_a": "group_a"}
+    labels = np.zeros(len(signal), dtype=np.uint8)
+    permuted_labels = np.random.default_rng(20).integers(
+        0, 2, size=len(signal), dtype=np.uint8
+    )
+    scaler = W2RFoldStandardizer().fit(
+        [feature.e_features], [feature.valid_windows], ["group_a"]
+    )
+    sources = [
+        AlignmentBatchSource(
+            {"series_a": feature},
+            {"series_a": current_labels},
+            group_map,
+            {"series_a": signal},
+            "C-align",
+            alignment_config=AlignmentConfig(confidence_threshold=0.0),
+            standardizer=scaler,
+            max_rss_gib=None,
+        )
+        for current_labels in (labels, permuted_labels)
+    ]
+    assert not np.array_equal(labels, permuted_labels)
+    batch_a, batch_b = (
+        source._build_batch([("series_a", 0)], np.ones(1, dtype=np.float32))
+        for source in sources
+    )
+    for name in (
+        "reference_indices",
+        "reference_starts",
+        "patch_indices",
+        "distances",
+        "delta_t",
+        "mask",
+    ):
+        assert np.array_equal(
+            getattr(sources[0].selection_by_sequence["series_a"], name),
+            getattr(sources[1].selection_by_sequence["series_a"], name),
+        )
+    for name in (
+        "reference_candidate_indices",
+        "reference_candidate_mask",
+        "fallback_mask",
+        "reference_candidate_tokens",
+        "distances",
+        "delta_t_points",
+        "mask",
+    ):
+        assert np.array_equal(batch_a[name], batch_b[name])
+
+
+def test_lag_estimation_receives_only_original_raw_signal_windows(monkeypatch):
+    import alignment as alignment_module
+
+    q, refs, selection, starts, signal = _fixture(seed=192)
+    labels = np.random.default_rng(21).integers(
+        0, 2, size=len(signal), dtype=np.uint8
+    )
+    observed = []
+    original_estimator = alignment_module.estimate_alignment
+
+    def spy(query_waveform, reference_waveform, **kwargs):
+        observed.append((query_waveform.copy(), reference_waveform.copy(), kwargs))
+        return original_estimator(query_waveform, reference_waveform, **kwargs)
+
+    monkeypatch.setattr(alignment_module, "estimate_alignment", spy)
+    build_pair_view(
+        q,
+        refs,
+        selection,
+        starts,
+        signal,
+        mode="aligned",
+        config=AlignmentConfig(confidence_threshold=0.0),
+    )
+    assert len(observed) == K_REFERENCES
+    expected_query = signal[int(starts[0]) : int(starts[0]) + 240]
+    expected_references = {
+        int(start): signal[int(start) : int(start) + 240]
+        for start in selection.reference_starts[0, 0]
+    }
+    for query_waveform, reference_waveform, kwargs in observed:
+        assert np.array_equal(query_waveform, expected_query)
+        assert any(
+            np.array_equal(reference_waveform, expected)
+            for expected in expected_references.values()
+        )
+        assert set(kwargs) == {"max_lag_columns"}
+    assert labels.ndim == 1 and len(labels) == len(signal)
 
 
 def test_alignment_model_arms_keep_w2r_parameter_budget_and_same_dimensions():

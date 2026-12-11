@@ -25,6 +25,7 @@ from align_contract import (
     NEW_ALIGNMENT_ARMS,
     W2R_REUSED_ARM_MAP,
 )
+from align_binding import verify_w2r_reuse_binding
 from align_inference import predict_alignment_windows
 from align_model import create_alignment_model
 from alignment import AlignmentCache, AlignmentConfig
@@ -252,6 +253,7 @@ def score_pref(
     cache_dir: Path,
     training_root: Path,
     w2r_training_root: Path,
+    preflight_receipt: Path,
     output: Path,
     central_ledger: Path,
     device: str = "cuda",
@@ -266,6 +268,21 @@ def score_pref(
         raise ValueError(
             "P-REF may read W2-R fits only from the approved Kuo training root"
         )
+    preflight = json.loads(preflight_receipt.read_text())
+    binding = preflight.get("w2r_reuse_binding")
+    if (
+        preflight.get("status") != "PASS_S6_ALIGN_PILOT_PREFLIGHT"
+        or not isinstance(binding, dict)
+        or preflight.get("w2r_reuse_binding_sha256")
+        != binding.get("binding_sha256")
+        or Path(binding.get("w2r_training_root", "")).resolve()
+        != w2r_training_root.resolve()
+        or preflight_receipt.resolve().parent != training_root.resolve()
+        or preflight.get("inputs", {}).get("pool_manifest")
+        != str(pool_manifest.resolve())
+    ):
+        raise ValueError("P-REF inputs differ from the frozen A2 reuse binding")
+    binding_verification = verify_w2r_reuse_binding(binding)
     if device != "cuda" or not torch.cuda.is_available():
         raise RuntimeError("formal S6_ALIGN P-REF scoring requires CUDA")
     pause_if_critical()
@@ -624,6 +641,8 @@ def score_pref(
         "scored_arms": list(ALIGNMENT_ARMS),
         "newly_trained_arms": list(NEW_ALIGNMENT_ARMS),
         "reused_w2r_arms": W2R_REUSED_ARM_MAP,
+        "w2r_reuse_binding_sha256": binding["binding_sha256"],
+        "w2r_reuse_binding_verification": binding_verification,
         "model_roots": {
             "new_alignment_fits": str(training_root.resolve()),
             "reused_w2r_fits": str(w2r_training_root.resolve()),
@@ -657,6 +676,7 @@ def score_pref(
             "deduplication, query and anchor windows"
         ),
     }
+    verify_w2r_reuse_binding(binding)
     _atomic_json(output, result)
     return result
 
@@ -679,6 +699,7 @@ def main() -> None:
     parser.add_argument("--cache-dir", type=Path, required=True)
     parser.add_argument("--training-root", type=Path, required=True)
     parser.add_argument("--w2r-training-root", type=Path, required=True)
+    parser.add_argument("--preflight-receipt", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--central-ledger", type=Path, required=True)
     parser.add_argument("--memory-fraction", type=float, default=MEMORY_FRACTION)
@@ -712,6 +733,7 @@ def main() -> None:
             cache_dir=args.cache_dir,
             training_root=args.training_root,
             w2r_training_root=args.w2r_training_root,
+            preflight_receipt=args.preflight_receipt,
             output=args.output,
             central_ledger=args.central_ledger,
             memory_fraction=args.memory_fraction,

@@ -2,67 +2,71 @@
 
 ## Scope and status
 
-This follows `stage6/PREREG_ALIGN.md` v1 as amended by ALIGN-A1
-(`7e71a29`). The comparison still has four arms: `B`, `C-full`, `C-align`,
-and `C-misalign`. ALIGN-A1 reuses W2-R `B` and `C` fits/OOF as `B` and
-`C-full`; only `C-align` and `C-misalign` are newly trained (5 folds × 3 seeds
-× 2 arms = 30 fits). No natural-data fit, OOF prediction, P-REF score, or
-research metric has been produced.
+This follows `stage6/PREREG_ALIGN.md` v1 as amended by ALIGN-A1/A2
+(`7e71a29`, `adf53f5`). The four arms and AL1–AL4 are unchanged. ALIGN-A1
+reuses W2-R `B` and `C` as `B` and `C-full`; only `C-align` and `C-misalign`
+are newly trained: **15 fits per arm, 30 total** (5 folds × 3 seeds × 2 arms).
+No natural-data fit, OOF prediction, P-REF score, or research metric has been
+produced.
 
-Formal ALIGN remains **blocked** until W2-R primary `C` and `C-shuffle` have
-all five fold receipts and 30 fit receipts per arm. The latest Kuo supervisor
-receipt observed is still `W2R_TRAINING_SLOTS_LAUNCHING`, with active workers
-on folds 1–2 and no completion receipts; the sequence-index impact audit
-reports `PASS_NO_COMPLETED_FIT_AFFECTED`.
+The W2-R primary completion gate expects **15 `C` and 15 `C-shuffle` fits,
+30 primary fits total**. It separately verifies 15 `B` fits for reuse. Each
+fold must have both primary-arm fit receipts; the preflight also checks all
+reused checkpoints and their fold scalers. The latest state recorded before
+this A2 work was incomplete; formal ALIGN remains blocked until the gate passes.
 
-## Implemented contract
+## A2 implementation
 
-- Training uses the common frozen W2-R `C` selection, fold scaler, targets,
-  group sampling, optimizer, masks, and parameter budget. The ALIGN batch
-  source plans candidates without token reads, deduplicates global file rows,
-  gathers the fp16 memmap in sorted offset order, then performs candidate
-  gathering/matching on the GPU per microbatch.
-- `C-align` uses raw `Data` only for bounded shift estimates and same-row,
-  ±1-column soft matching (`τ=.05`). `C-misalign` uses the same band width and
-  fixed seed `20261221`; confidence failure and illegal controls fall back to
-  the exact selected C-full patch. Labels/event metadata are never passed to
-  alignment.
-- Fold workers validate the frozen W2-R B/C checkpoint identities, fold
-  standardizers, and held-out OOF geometry before writing ALIGN outputs.
-  Analysis and P-REF scoring read W2-R B/C directly rather than copying or
-  retraining those arms.
-- The pilot launcher is capped at two folds, reserves slots 6–9 through the
-  shared ledger, and uses a 0.05 GPU memory fraction. Preflight fails closed
-  unless the W2-R primary supervisor and fold/fit receipts are complete.
-- The real-data smoke mode is isolated: one fold, one training-only sequence,
-  one epoch, 0.05 GPU fraction, and no metrics or OOF output. It refuses to run
-  while W2-R or Stage 7 owns GPU processes. The approved W2-R fp16 store can be
-  SHA-verified in place with a receipt written outside the protected source
-  tree; no duplicate store copy is required.
+- **Reuse binding:** the preflight now records one composite SHA-256 binding for
+  all 30 reused W2-R `B`/`C` checkpoints, fit receipts and held-out OOF files;
+  the five fold receipts and supervisor; per-fold scaler state; seeds and arm
+  map; the pool manifest; and the verified fp16 store receipt, token file,
+  selection arrays, masks and fold indexes. It also binds the registered
+  `lab.vus_pr` implementation, its metric-vendor Python sources, and the
+  S6_ALIGN analysis evaluator. Fold training, P-REF scoring and analysis
+  validate that same binding; any changed W2-R/evaluator artifact fails closed
+  and requires a new whole-set preflight/rebinding.
+- **Diagnostics:** OOF receipts and analysis now report, overall and by
+  `UCR`/`MULTI`/`NONUCR`, the confidence-valid lag histogram, fallback rate,
+  clipping rate, realized C-align/C-misalign candidate-band overlap (including
+  overlap fraction and Jaccard), and the rate at which C-align's top-cosine
+  band candidate equals the frozen C-full patch. Seed-level summaries are also
+  emitted. Pooled counts use one selected query-patch/reference pair per seed;
+  a lag is valid at the frozen confidence threshold.
+- **Tests and fixed rules:** confidence failure sends both alignment arms to
+  the same frozen C-full patch. Equal correlation maxima deterministically
+  choose the numerically smallest signed lag (the most-negative lag on the
+  ascending lag grid). The lag estimator accepts only raw waveform windows;
+  label permutation is tested against the frozen selection and candidate
+  gather, while labels remain available only to the target builder.
 
-## Verification performed
+## Interpretation limits (ALIGN-A2)
 
-- Local `compileall` and shell syntax checks: passed.
-- Local S6_ALIGN tests: **15 passed, 2 skipped** because local Python lacks
-  PyTorch.
-- Kuo isolated deployment at
-  `~/core2612/S6_ALIGN_A1_VERIFY_20261211`: **17 passed**.
-- Kuo synthetic four-arm one-step integration smoke: passed; each arm completed
-  one optimizer step and eight-window inference, all with **603,521 parameters**.
-  The C-align/C-misalign smoke additionally matched the deduplicated candidate
-  gather against the frozen pair-view output. This was synthetic-only.
-- No files under the W2-R store/training root or the Stage 7 staging tree were
-  modified. No commit or push was made.
+- **AL1 is not a single-factor alignment effect:** C-align versus C-full changes
+  the search-range restriction, row constraint, and hard-versus-soft
+  aggregation. AL2, using the same finite-band/soft pooling, tests whether the
+  estimated center helps relative to the misaligned center.
+- C-misalign is **not a strict no-signal negative control**: with bandwidth
+  one, centers two columns apart share one candidate column.
+- AL3 is a **point-estimate guard only**; passing it does not establish a
+  positive increment over B.
+- Even if every criterion passes, the maximum claim is: “Under this frozen
+  pairing and supervision contract, estimated temporal alignment is more
+  useful than the misaligned control.” No novelty claim over RegAD or InCTRL.
 
-## Current blocker and next gate
+## Verification and gate
 
-At the latest Kuo check, GPU utilization was **95%** and the W2-R supervisor
-still had active folds 1–2 with no completed fold receipts. The real-data GPU
-smoke was therefore not started. Recheck protected GPU load and slot
-availability before running it.
+- Local S6_ALIGN tests: **24 passed, 3 skipped**; skips require PyTorch, which
+  is absent in the local Python environment. `compileall`, pilot shell syntax,
+  and `git diff --check` passed.
+- The A2 CPU-only binding tests cover 15-per-arm/30-total counts and fail-closed
+  detection of checkpoint, OOF, and evaluator changes. The full label-source
+  permutation test requires the Kuo PyTorch environment and has not yet been
+  rerun there for A2.
+- No GPU was used for this A2 work. No formal ALIGN fit, real-data smoke, P-REF
+  score, or AL1–AL4 result has been produced. No commit or push was made.
 
-After the smoke passes, wait for W2-R primary completion; then rerun the
-ALIGN preflight against the approved read-only Kuo store/copy receipt and P5
-raw `Data`/training labels. Only after that preflight passes may the launcher
-start the 30 new ALIGN fits. AL1–AL4 remain uncomputed; report all outcomes
-without changing the preregistered criteria.
+Before starting formal fits, wait for W2-R completion, regenerate the approved
+read-only store receipt if needed, and run a new complete preflight with the
+registered evaluator paths. The pilot then expects 30 new ALIGN fits total;
+analysis must retain the A2 binding and diagnostic outputs.

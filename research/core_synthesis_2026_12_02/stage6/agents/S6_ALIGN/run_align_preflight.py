@@ -19,19 +19,37 @@ for path in (HERE, W2R_DIR):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
 
-from align_contract import ALIGNMENT_ARMS, W2R_REUSED_ARM_MAP
+from align_contract import (
+    ALIGNMENT_ARMS,
+    NEW_ALIGNMENT_ARMS,
+    W2R_PRIMARY_ARMS,
+    W2R_REQUIRED_FIT_ARMS,
+    W2R_REUSED_ARM_MAP,
+)
+from align_binding import (
+    build_w2r_reuse_binding,
+    fit_receipt_count,
+    sha256_json,
+)
 from align_data import load_raw_signal_column
 from align_model import count_parameters, create_alignment_model
 from alignment import AlignmentConfig
-from run_align_fold import _validate_pool
+from run_align_fold import (
+    _validate_pool,
+    _verify_reused_w2r_fit,
+    _verify_reused_w2r_prediction,
+    _w2r_prediction_path,
+)
 from run_w2r_train import _manifest_index, _verify_store
 from w2r_data import DiskBackedW2RStore
 from w2r_model import create_w2r_model
-from w2r_training import SEEDS, BATCH_SIZE, EPOCHS, MICROBATCH_SIZE
-
-W2R_PRIMARY_ARMS = ("C", "C-shuffle")
-W2R_REQUIRED_FIT_ARMS = ("B", "C", "C-shuffle")
-
+from w2r_training import (
+    SEEDS,
+    BATCH_SIZE,
+    EPOCHS,
+    MICROBATCH_SIZE,
+    W2RFoldStandardizer,
+)
 
 def _sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
@@ -166,6 +184,8 @@ def _verify_w2r_completion(training_root: Path) -> dict:
             "passes all five folds with no active/pending shards"
         )
 
+    verified_fit_counts = {arm: 0 for arm in W2R_REQUIRED_FIT_ARMS}
+    fold_receipt_hashes = {}
     for fold in range(1, 6):
         completion = supervisor["completed"][str(fold)]
         fold_receipt_path = root / f"fold_{fold}" / "fold_receipt.json"
@@ -175,6 +195,7 @@ def _verify_w2r_completion(training_root: Path) -> dict:
         ):
             raise ValueError(f"W2-R fold {fold} has no successful final receipt")
         fold_receipt = json.loads(fold_receipt_path.read_text())
+        fold_receipt_hashes[str(fold)] = _sha256_file(fold_receipt_path)
         expected_fits = {
             (arm, seed) for arm in W2R_PRIMARY_ARMS for seed in SEEDS
         }
@@ -215,6 +236,17 @@ def _verify_w2r_completion(training_root: Path) -> dict:
                     or int(fit_receipt.get("fold", -1)) != fold
                 ):
                     raise ValueError(f"invalid W2-R fit receipt: {receipt_path}")
+                verified_fit_counts[arm] += 1
+
+    expected_fits_per_arm = fit_receipt_count(range(1, 6), SEEDS)
+    if any(
+        count != expected_fits_per_arm
+        for count in verified_fit_counts.values()
+    ):
+        raise ValueError(
+            f"W2-R reuse grid has wrong per-arm receipt counts: "
+            f"{verified_fit_counts}"
+        )
 
     for fold in range(1, 6):
         for align_arm, source_arm in W2R_REUSED_ARM_MAP.items():
@@ -241,7 +273,15 @@ def _verify_w2r_completion(training_root: Path) -> dict:
         "supervisor_sha256": _sha256_file(supervisor_path),
         "required_primary_arms": list(W2R_PRIMARY_ARMS),
         "verified_fit_arms": list(W2R_REQUIRED_FIT_ARMS),
-        "fits_per_required_arm": 15,
+        "fits_per_required_arm": expected_fits_per_arm,
+        "verified_fit_count_by_arm": verified_fit_counts,
+        "primary_fit_count_by_arm": {
+            arm: verified_fit_counts[arm] for arm in W2R_PRIMARY_ARMS
+        },
+        "primary_total_fit_count": sum(
+            verified_fit_counts[arm] for arm in W2R_PRIMARY_ARMS
+        ),
+        "fold_receipt_sha256_by_fold": fold_receipt_hashes,
     }
 
 
@@ -252,6 +292,8 @@ def run_preflight(
     w2r_training_root: Path,
     data_dir: Path,
     copy_receipt: Path,
+    metric_lab_path: Path,
+    metric_vendor_path: Path,
 ) -> dict:
     started = time.perf_counter()
     config = AlignmentConfig()
@@ -274,7 +316,11 @@ def run_preflight(
         str(row.series): row._asdict() for row in pool.itertuples(index=False)
     }
     split_receipts = {}
+    heldout_by_fold = {}
     seen_heldout: list[str] = []
+    standardizer_state_sha256_by_fold = {}
+    verified_reused_fits = {}
+    verified_reused_oof = {}
     for fold in (1, 2, 3, 4, 5):
         index_path = feature_store / "folds" / f"fold_{fold}.json"
         fold_index = json.loads(index_path.read_text())
@@ -314,7 +360,43 @@ def run_preflight(
                 or str(store.records[name]["group"]) != str(row["group"])
             ):
                 raise ValueError(f"{name}: token-store geometry differs from manifest")
+        train_groups = store.group_map(train_names)
+        fold_standardizer = W2RFoldStandardizer().fit(
+            [train_features[name].e_features for name in train_names],
+            [train_features[name].valid_windows for name in train_names],
+            [train_groups[name] for name in train_names],
+        )
+        standardizer_state = fold_standardizer.state_dict()
+        standardizer_state_sha256_by_fold[fold] = sha256_json(
+            standardizer_state
+        )
+        for _align_arm, source_arm in W2R_REUSED_ARM_MAP.items():
+            for seed in SEEDS:
+                fit_identity = _verify_reused_w2r_fit(
+                    w2r_training_root,
+                    source_arm=source_arm,
+                    seed=seed,
+                    fold=fold,
+                    standardizer_state=standardizer_state,
+                )
+                verified_reused_fits[(source_arm, seed, fold)] = fit_identity
+                for name in heldout_names:
+                    prediction_identity = _verify_reused_w2r_prediction(
+                        _w2r_prediction_path(
+                            w2r_training_root, fold, source_arm, seed, name
+                        ),
+                        sequence=name,
+                        fold=fold,
+                        seed=seed,
+                        starts=heldout_features[name].starts,
+                        valid_windows=heldout_features[name].valid_windows,
+                        sequence_length=int(metadata[name]["T"]),
+                    )
+                    verified_reused_oof[(source_arm, seed, fold, name)] = (
+                        prediction_identity
+                    )
         seen_heldout.extend(heldout_names)
+        heldout_by_fold[fold] = heldout_names
         split_receipts[str(fold)] = {
             "training_sequences": len(train_names),
             "training_groups": len(train_groups),
@@ -326,6 +408,53 @@ def run_preflight(
 
     if len(seen_heldout) != 511 or set(seen_heldout) != set(manifest_by_name):
         raise ValueError("outer folds do not hold out each frozen sequence exactly once")
+
+    w2r_reuse_binding = build_w2r_reuse_binding(
+        training_root=w2r_training_root,
+        feature_store=feature_store,
+        copy_receipt_path=copy_receipt,
+        pool_manifest=pool_manifest,
+        metric_lab_path=metric_lab_path,
+        metric_vendor_path=metric_vendor_path,
+        align_evaluator_root=HERE,
+        folds=(1, 2, 3, 4, 5),
+        seeds=SEEDS,
+        reused_arm_map=W2R_REUSED_ARM_MAP,
+        heldout_by_fold=heldout_by_fold,
+        standardizer_state_sha256_by_fold=standardizer_state_sha256_by_fold,
+    )
+    if (
+        w2r_reuse_binding["w2r_supervisor_sha256"]
+        != w2r_gate["supervisor_sha256"]
+        or {
+            str(row["fold"]): row["sha256"]
+            for row in w2r_reuse_binding["w2r_fold_receipts"]
+        }
+        != w2r_gate["fold_receipt_sha256_by_fold"]
+    ):
+        raise RuntimeError("W2-R supervisor/fold receipts changed during preflight")
+    for row in w2r_reuse_binding["reused_fits"]:
+        validated = verified_reused_fits[
+            (row["source_arm"], int(row["seed"]), int(row["fold"]))
+        ]
+        if (
+            row["checkpoint_sha256"] != validated["checkpoint_sha256"]
+            or row["fit_receipt_sha256"] != validated["receipt_sha256"]
+            or row["scaler_state_sha256"]
+            != validated["standardizer_state_sha256"]
+        ):
+            raise RuntimeError("W2-R fit/scaler changed during preflight binding")
+    for row in w2r_reuse_binding["reused_oof_predictions"]:
+        validated = verified_reused_oof[
+            (
+                row["source_arm"],
+                int(row["seed"]),
+                int(row["fold"]),
+                row["sequence"],
+            )
+        ]
+        if row["sha256"] != validated["sha256"]:
+            raise RuntimeError("W2-R OOF changed during preflight binding")
 
     raw_checks = []
     for index, name in enumerate(sorted(manifest_by_name), start=1):
@@ -382,7 +511,7 @@ def run_preflight(
         )
     return {
         "status": "PASS_S6_ALIGN_PILOT_PREFLIGHT",
-        "preregistration": "PREREG_ALIGN.md v1",
+        "preregistration": "PREREG_ALIGN.md v1 + ALIGN-A1/A2",
         "inputs": {
             "pool_manifest": str(pool_manifest.resolve()),
             "pool_manifest_sha256": _sha256_file(pool_manifest),
@@ -393,6 +522,8 @@ def run_preflight(
             "data_dir": str(data_dir.resolve()),
             "copy_receipt": str(copy_receipt.resolve()),
             "copy_receipt_sha256": _sha256_file(copy_receipt),
+            "metric_lab": str(metric_lab_path.resolve()),
+            "metric_vendor": str(metric_vendor_path.resolve()),
         },
         "training_started": False,
         "natural_scores_or_metrics_read": False,
@@ -402,8 +533,15 @@ def run_preflight(
         "reused_w2r_arms": W2R_REUSED_ARM_MAP,
         "seeds": list(SEEDS),
         "folds": [1, 2, 3, 4, 5],
-        "planned_fit_count": 2 * len(SEEDS) * 5,
+        "planned_fit_count": fit_receipt_count(range(1, 6), SEEDS)
+        * len(NEW_ALIGNMENT_ARMS),
+        "planned_fit_count_by_new_arm": {
+            arm: fit_receipt_count(range(1, 6), SEEDS)
+            for arm in NEW_ALIGNMENT_ARMS
+        },
         "w2r_completion_gate": w2r_gate,
+        "w2r_reuse_binding": w2r_reuse_binding,
+        "w2r_reuse_binding_sha256": w2r_reuse_binding["binding_sha256"],
         "training_recipe": {
             "epochs": EPOCHS,
             "effective_batch_size": BATCH_SIZE,
@@ -452,6 +590,8 @@ def main() -> None:
     parser.add_argument("--w2r-training-root", type=Path, required=True)
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--copy-receipt", type=Path, required=True)
+    parser.add_argument("--metric-lab", type=Path, required=True)
+    parser.add_argument("--metric-vendor", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
@@ -462,6 +602,8 @@ def main() -> None:
         w2r_training_root=args.w2r_training_root,
         data_dir=args.data_dir,
         copy_receipt=args.copy_receipt,
+        metric_lab_path=args.metric_lab,
+        metric_vendor_path=args.metric_vendor,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     temporary = args.output.with_suffix(args.output.suffix + ".tmp")

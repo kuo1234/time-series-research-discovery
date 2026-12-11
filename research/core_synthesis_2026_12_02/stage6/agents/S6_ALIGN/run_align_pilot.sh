@@ -16,13 +16,15 @@ CENTRAL_LEDGER="$5"
 COPY_RECEIPT="$6"
 W2R_TRAINING_ROOT="$7"
 PARALLEL_FOLDS="${8:-2}"
+METRIC_LAB="${S6_ALIGN_METRIC_LAB:-$HOME/core2612/S4_MAIN/lab_remote/code/lab.py}"
+METRIC_VENDOR="${S6_ALIGN_METRIC_VENDOR:-$HOME/core2612/S4_MAIN/lab_remote/sp/assets/remote/i96_code_v5/vendor_i94}"
 
 if ! [[ "$PARALLEL_FOLDS" =~ ^[1-2]$ ]]; then
     echo "PARALLEL_FOLDS must be 1 or 2" >&2
     exit 2
 fi
-if [[ ! -f "$POOL_MANIFEST" || ! -d "$FEATURE_STORE" || ! -d "$DATA_DIR" || ! -f "$COPY_RECEIPT" || ! -d "$W2R_TRAINING_ROOT" ]]; then
-    echo "Pool manifest, fp16 feature store, data directory, copy receipt, and W2-R training root must exist" >&2
+if [[ ! -f "$POOL_MANIFEST" || ! -d "$FEATURE_STORE" || ! -d "$DATA_DIR" || ! -f "$COPY_RECEIPT" || ! -d "$W2R_TRAINING_ROOT" || ! -f "$METRIC_LAB" || ! -d "$METRIC_VENDOR" ]]; then
+    echo "Pool manifest, fp16 feature store, data directory, source receipt, W2-R training root, and registered metric evaluator/vendor must exist" >&2
     exit 2
 fi
 if [[ ! -f "$CENTRAL_LEDGER" ]]; then
@@ -67,17 +69,19 @@ if [[ ! -f "$PREFLIGHT" ]]; then
         --w2r-training-root "$W2R_TRAINING_ROOT" \
         --data-dir "$DATA_DIR" \
         --copy-receipt "$COPY_RECEIPT" \
+        --metric-lab "$METRIC_LAB" \
+        --metric-vendor "$METRIC_VENDOR" \
         --output "$PREFLIGHT" \
         >"$RUN_LOG_DIR/preflight.log" 2>&1
 fi
 
-"$PYTHON" - "$PREFLIGHT" "$POOL_MANIFEST" "$FEATURE_STORE" "$DATA_DIR" "$COPY_RECEIPT" "$W2R_TRAINING_ROOT" <<'PY'
+"$PYTHON" - "$PREFLIGHT" "$POOL_MANIFEST" "$FEATURE_STORE" "$DATA_DIR" "$COPY_RECEIPT" "$W2R_TRAINING_ROOT" "$METRIC_LAB" "$METRIC_VENDOR" <<'PY'
 import hashlib
 import json
 import sys
 from pathlib import Path
 
-receipt_path, pool_path, store_path, data_path, copy_path, w2r_root = map(Path, sys.argv[1:])
+receipt_path, pool_path, store_path, data_path, copy_path, w2r_root, metric_lab, metric_vendor = map(Path, sys.argv[1:])
 receipt = json.loads(receipt_path.read_text())
 inputs = receipt.get("inputs", {})
 digest = hashlib.sha256(pool_path.read_bytes()).hexdigest()
@@ -89,6 +93,8 @@ if (
     or inputs.get("w2r_training_root") != str(w2r_root.resolve())
     or inputs.get("data_dir") != str(data_path.resolve())
     or inputs.get("copy_receipt") != str(copy_path.resolve())
+    or inputs.get("metric_lab") != str(metric_lab.resolve())
+    or inputs.get("metric_vendor") != str(metric_vendor.resolve())
     or inputs.get("copy_receipt_sha256")
     != hashlib.sha256(copy_path.read_bytes()).hexdigest()
     or receipt.get("training_started") is not False

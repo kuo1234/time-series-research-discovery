@@ -3,6 +3,8 @@
 ALIGNMENT_ARMS = ("B", "C-full", "C-align", "C-misalign")
 NEW_ALIGNMENT_ARMS = ("C-align", "C-misalign")
 W2R_REUSED_ARM_MAP = {"B": "B", "C-full": "C"}
+W2R_PRIMARY_ARMS = ("C", "C-shuffle")
+W2R_REQUIRED_FIT_ARMS = ("B", "C", "C-shuffle")
 
 ARM_MATCH_MODE = {
     "B": "none",
@@ -25,5 +27,7 @@ __all__ = [
     "ARM_FEATURE_MODE",
     "ARM_MATCH_MODE",
     "NEW_ALIGNMENT_ARMS",
+    "W2R_PRIMARY_ARMS",
+    "W2R_REQUIRED_FIT_ARMS",
     "W2R_REUSED_ARM_MAP",
 ]

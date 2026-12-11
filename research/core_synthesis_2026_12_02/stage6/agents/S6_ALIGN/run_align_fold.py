@@ -24,6 +24,7 @@ for path in (HERE, W2R_DIR):
         sys.path.insert(0, str(path))
 
 from align_contract import ALIGNMENT_ARMS, NEW_ALIGNMENT_ARMS, W2R_REUSED_ARM_MAP
+from align_binding import sha256_file, verify_w2r_reuse_binding
 from align_data import AlignmentBatchSource, load_raw_signal_column
 from align_inference import predict_alignment_windows
 from align_model import count_parameters, create_alignment_model
@@ -194,7 +195,17 @@ def _verify_reused_w2r_fit(
             "fold": fold,
             "status": receipt["status"],
             "checkpoint": str(checkpoint.resolve()),
+            "checkpoint_sha256": sha256_file(checkpoint),
             "receipt": str(receipt_path.resolve()),
+            "receipt_sha256": sha256_file(receipt_path),
+            "standardizer_state_sha256": hashlib.sha256(
+                json.dumps(
+                    standardizer_state,
+                    sort_keys=True,
+                    separators=(",", ":"),
+                    allow_nan=False,
+                ).encode("utf-8")
+            ).hexdigest(),
         }
     except (OSError, RuntimeError, ValueError, KeyError, TypeError) as exc:
         raise ValueError(f"cannot verify frozen W2-R fit {checkpoint}: {exc}") from exc
@@ -209,7 +220,7 @@ def _verify_reused_w2r_prediction(
     starts: np.ndarray,
     valid_windows: np.ndarray,
     sequence_length: int,
-) -> None:
+) -> dict:
     if not path.is_file():
         raise FileNotFoundError(f"missing frozen W2-R OOF prediction: {path}")
     try:
@@ -231,6 +242,13 @@ def _verify_reused_w2r_prediction(
                 or np.any((scores < 0) | (scores > 1))
             ):
                 raise ValueError(f"W2-R OOF identity/geometry failed: {path}")
+        return {
+            "path": str(path.resolve()),
+            "sha256": sha256_file(path),
+            "sequence": sequence,
+            "fold": fold,
+            "seed": seed,
+        }
     except (OSError, KeyError, ValueError) as exc:
         raise ValueError(f"cannot verify frozen W2-R OOF {path}: {exc}") from exc
 
@@ -385,6 +403,57 @@ def _write_prediction(
         "alignment_fallback_fraction": np.asarray(
             inference_receipt["alignment_fallback_fraction"], dtype=np.float32
         ),
+        "alignment_estimated_entries": np.asarray(
+            inference_receipt["alignment_estimated_entries"], dtype=np.int64
+        ),
+        "alignment_valid_lag_entries": np.asarray(
+            inference_receipt["alignment_valid_lag_entries"], dtype=np.int64
+        ),
+        "alignment_clipped_entries": np.asarray(
+            inference_receipt["alignment_clipped_entries"], dtype=np.int64
+        ),
+        "alignment_clipping_fraction": np.asarray(
+            inference_receipt["alignment_clipping_fraction"], dtype=np.float32
+        ),
+        "alignment_band_overlap_comparable_entries": np.asarray(
+            inference_receipt["alignment_band_overlap_comparable_entries"],
+            dtype=np.int64,
+        ),
+        "alignment_band_overlap_entries": np.asarray(
+            inference_receipt["alignment_band_overlap_entries"], dtype=np.int64
+        ),
+        "alignment_band_overlap_intersection_candidates": np.asarray(
+            inference_receipt[
+                "alignment_band_overlap_intersection_candidates"
+            ],
+            dtype=np.int64,
+        ),
+        "alignment_band_overlap_union_candidates": np.asarray(
+            inference_receipt["alignment_band_overlap_union_candidates"],
+            dtype=np.int64,
+        ),
+        "alignment_band_overlap_no_control_entries": np.asarray(
+            inference_receipt["alignment_band_overlap_no_control_entries"],
+            dtype=np.int64,
+        ),
+        "alignment_candidate_band_overlap_fraction": np.asarray(
+            inference_receipt["alignment_candidate_band_overlap_fraction"],
+            dtype=np.float32,
+        ),
+        "alignment_candidate_band_mean_jaccard": np.asarray(
+            inference_receipt["alignment_candidate_band_mean_jaccard"],
+            dtype=np.float32,
+        ),
+        "alignment_candidate_band_pooled_jaccard": np.asarray(
+            inference_receipt["alignment_candidate_band_pooled_jaccard"],
+            dtype=np.float32,
+        ),
+        "alignment_candidate_band_intersection_fraction": np.asarray(
+            inference_receipt[
+                "alignment_candidate_band_intersection_fraction"
+            ],
+            dtype=np.float32,
+        ),
         "selected_patch_same_as_global_entries": np.asarray(
             inference_receipt["selected_patch_same_as_global_entries"],
             dtype=np.int64,
@@ -396,6 +465,18 @@ def _write_prediction(
         "alignment_shift_column_counts_json": np.asarray(
             json.dumps(
                 inference_receipt["alignment_shift_column_counts"],
+                sort_keys=True,
+            )
+        ),
+        "alignment_all_lag_column_counts_json": np.asarray(
+            json.dumps(
+                inference_receipt["alignment_all_lag_column_counts"],
+                sort_keys=True,
+            )
+        ),
+        "alignment_valid_lag_column_counts_json": np.asarray(
+            json.dumps(
+                inference_receipt["alignment_valid_lag_column_counts"],
                 sort_keys=True,
             )
         ),
@@ -595,6 +676,7 @@ def _run_fold_reserved(
         )
 
     reused_fit_receipts = []
+    reused_oof_receipts = []
     reused_oof_count = 0
     for _align_arm, source_arm in W2R_REUSED_ARM_MAP.items():
         for seed in SEEDS:
@@ -609,7 +691,7 @@ def _run_fold_reserved(
             )
             for name in heldout_names:
                 feature = heldout_features[name]
-                _verify_reused_w2r_prediction(
+                prediction_receipt = _verify_reused_w2r_prediction(
                     _w2r_prediction_path(
                         w2r_training_root, fold, source_arm, seed, name
                     ),
@@ -619,6 +701,13 @@ def _run_fold_reserved(
                     starts=feature.starts,
                     valid_windows=feature.valid_windows,
                     sequence_length=int(metadata[name]["T"]),
+                )
+                reused_oof_receipts.append(
+                    {
+                        "align_arm": _align_arm,
+                        "source_arm": source_arm,
+                        **prediction_receipt,
+                    }
                 )
                 reused_oof_count += 1
 
@@ -867,6 +956,7 @@ def _run_fold_reserved(
         "reused_w2r_fit_count": len(reused_fit_receipts),
         "reused_w2r_oof_prediction_count": reused_oof_count,
         "reused_w2r_fits": reused_fit_receipts,
+        "reused_w2r_oof_predictions": reused_oof_receipts,
         "seeds": list(SEEDS),
         "optimizer_steps_per_fit": steps_per_epoch * EPOCHS,
         "parameter_count_by_arm": counts,
@@ -956,6 +1046,18 @@ def run_fold(
         or not _copy_receipt_still_matches(copy_receipt_path, resolved_store)
     ):
         raise ValueError("S6_ALIGN requires a current, matching pilot preflight receipt")
+    reuse_binding = preflight.get("w2r_reuse_binding")
+    if (
+        not isinstance(reuse_binding, dict)
+        or preflight.get("w2r_reuse_binding_sha256")
+        != reuse_binding.get("binding_sha256")
+        or preflight_inputs.get("metric_lab")
+        != reuse_binding.get("evaluator", {}).get("lab_path")
+        or preflight_inputs.get("metric_vendor")
+        != reuse_binding.get("evaluator", {}).get("vendor_root")
+    ):
+        raise ValueError("S6_ALIGN preflight lacks its immutable W2-R reuse binding")
+    binding_verification = verify_w2r_reuse_binding(reuse_binding)
     if not central_ledger.is_file():
         raise FileNotFoundError(
             f"shared GPU ledger is required for safe scheduling: {central_ledger}"
@@ -979,6 +1081,8 @@ def run_fold(
             memory_fraction=float(memory_fraction),
             central_ledger=central_ledger,
         )
+        result["w2r_reuse_binding_sha256"] = reuse_binding["binding_sha256"]
+        result["w2r_reuse_binding_verification"] = binding_verification
         result["gpu_slot_reservation"] = {
             "slot": reservation["reservation_slot"],
             "fraction": reservation["reservation_fraction"],

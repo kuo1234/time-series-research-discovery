@@ -70,11 +70,6 @@ def predict_alignment_windows(
     probabilities = np.empty((selection.n_queries, 240), dtype=np.float32)
     attention_rows = []
     cache = alignment_cache or AlignmentCache()
-    fallback_entries = 0
-    valid_entries = 0
-    same_patch_entries = 0
-    no_control_candidate_entries = 0
-    shift_counts: dict[str, int] = {}
     pair_records = []
 
     with torch.no_grad():
@@ -83,7 +78,6 @@ def predict_alignment_windows(
             if model.arm == "B":
                 refs = None
                 distances = None
-                fallback_mask = np.zeros_like(row.mask)
                 pair_columns = torch.zeros(
                     (1, 15, 128), dtype=torch.float32, device=target
                 )
@@ -93,7 +87,6 @@ def predict_alignment_windows(
                     row, reference_tokens, reference_window_indices
                 )
                 distances = row.distances
-                fallback_mask = np.zeros_like(row.mask)
             else:
                 view, estimates, diagnostics = build_pair_view(
                     query[qi : qi + 1],
@@ -108,7 +101,6 @@ def predict_alignment_windows(
                 )
                 refs = view.reference_tokens
                 distances = view.distances
-                fallback_mask = view.fallback_mask
                 flat_estimates = [
                     estimate
                     for estimate_row in estimates
@@ -127,9 +119,6 @@ def predict_alignment_windows(
                         ],
                     }
                 )
-                for estimate in flat_estimates:
-                    key = str(int(estimate.shift_columns))
-                    shift_counts[key] = shift_counts.get(key, 0) + 1
             q_tensor = torch.as_tensor(query[qi : qi + 1], device=target)
             e_tensor = torch.as_tensor(e_values[qi : qi + 1], device=target)
             if model.arm != "B":
@@ -159,33 +148,99 @@ def predict_alignment_windows(
             probabilities[qi] = probability
             if attention is not None:
                 attention_rows.append(attention[0].cpu().numpy())
-            if model.match_mode in ("aligned", "misaligned"):
-                fallback_entries += int(fallback_mask.sum())
-                valid_entries += int(row.mask.sum())
-                same_patch_entries += int(
-                    pair_records[-1]["selected_patch_same_as_global_entries"]
-                )
-                no_control_candidate_entries += int(
-                    pair_records[-1][
-                        "fallback_no_control_candidate_entries"
-                    ]
-                )
-
+    count_keys = (
+        "alignment_estimated_entries",
+        "alignment_valid_lag_entries",
+        "alignment_clipped_entries",
+        "alignment_band_overlap_comparable_entries",
+        "alignment_band_overlap_entries",
+        "alignment_band_overlap_intersection_candidates",
+        "alignment_band_overlap_union_candidates",
+        "alignment_band_overlap_no_control_entries",
+        "selected_patch_same_as_global_entries",
+    )
+    diagnostics = {
+        key: sum(int(row.get(key, 0)) for row in pair_records)
+        for key in count_keys
+    }
+    diagnostics.update(
+        {
+            "alignment_fallback_entries": sum(
+                int(row.get("fallback_entries", 0)) for row in pair_records
+            ),
+            "alignment_valid_entries": sum(
+                int(row.get("valid_entries", 0)) for row in pair_records
+            ),
+            "alignment_no_control_candidate_entries": sum(
+                int(row.get("fallback_no_control_candidate_entries", 0))
+                for row in pair_records
+            ),
+        }
+    )
+    all_lags: dict[str, int] = {}
+    valid_lags: dict[str, int] = {}
+    for row in pair_records:
+        for key, target in (
+            ("alignment_all_lag_column_counts", all_lags),
+            ("alignment_valid_lag_column_counts", valid_lags),
+        ):
+            for lag, count in row.get(key, {}).items():
+                target[lag] = target.get(lag, 0) + int(count)
+    valid_count = diagnostics["alignment_valid_entries"]
+    comparable = diagnostics["alignment_band_overlap_comparable_entries"]
+    width = 2 * int(config.bandwidth) + 1
+    diagnostics.update(
+        {
+            "alignment_all_lag_column_counts": all_lags,
+            "alignment_valid_lag_column_counts": valid_lags,
+            "alignment_fallback_fraction": (
+                diagnostics["alignment_fallback_entries"] / valid_count
+                if valid_count
+                else 0.0
+            ),
+            "alignment_clipping_fraction": (
+                diagnostics["alignment_clipped_entries"]
+                / diagnostics["alignment_valid_lag_entries"]
+                if diagnostics["alignment_valid_lag_entries"]
+                else 0.0
+            ),
+            "alignment_candidate_band_overlap_fraction": (
+                diagnostics["alignment_band_overlap_entries"] / comparable
+                if comparable
+                else 0.0
+            ),
+            "alignment_candidate_band_pooled_jaccard": (
+                diagnostics["alignment_band_overlap_intersection_candidates"]
+                / diagnostics["alignment_band_overlap_union_candidates"]
+                if diagnostics["alignment_band_overlap_union_candidates"]
+                else 0.0
+            ),
+            "alignment_candidate_band_intersection_fraction": (
+                diagnostics["alignment_band_overlap_intersection_candidates"]
+                / (width * comparable)
+                if comparable
+                else 0.0
+            ),
+            "selected_patch_same_as_global_fraction": (
+                diagnostics["selected_patch_same_as_global_entries"] / valid_count
+                if valid_count
+                else 0.0
+            ),
+        }
+    )
+    jaccard_sum = sum(
+        float(row.get("alignment_candidate_band_jaccard_sum", 0.0))
+        for row in pair_records
+    )
+    diagnostics["alignment_candidate_band_mean_jaccard"] = (
+        jaccard_sum / comparable if comparable else 0.0
+    )
     return {
         "arm": model.arm,
         "window_probabilities": probabilities,
         "pair_attention": np.stack(attention_rows) if attention_rows else None,
-        "alignment_fallback_entries": fallback_entries,
-        "alignment_valid_entries": valid_entries,
-        "alignment_no_control_candidate_entries": no_control_candidate_entries,
-        "selected_patch_same_as_global_entries": same_patch_entries,
-        "selected_patch_same_as_global_fraction": (
-            same_patch_entries / valid_entries if valid_entries else 0.0
-        ),
-        "alignment_shift_column_counts": shift_counts,
-        "alignment_fallback_fraction": (
-            fallback_entries / valid_entries if valid_entries else 0.0
-        ),
+        **diagnostics,
+        "alignment_shift_column_counts": valid_lags,
         "alignment_batch_receipts": pair_records,
         "metric_or_label_reads": 0,
     }

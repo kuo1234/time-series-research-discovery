@@ -21,6 +21,7 @@ for path in (HERE, W2R_DIR):
         sys.path.insert(0, str(path))
 
 from align_contract import ALIGNMENT_ARMS, NEW_ALIGNMENT_ARMS, W2R_REUSED_ARM_MAP
+from align_binding import verify_w2r_reuse_binding
 from align_analysis_utils import PREF_CONDITIONS, calculate_pref_z
 from run_w2r_train import _manifest_index, _sequence_key, _verify_store
 from w2r_analysis import nms_event_recall
@@ -137,20 +138,72 @@ def _read_prediction(
         ):
             raise ValueError(f"{path}: OOF scores must cover every point")
         diagnostics = {}
-        for key in (
+        count_keys = (
             "alignment_fallback_entries",
             "alignment_valid_entries",
             "alignment_no_control_candidate_entries",
             "selected_patch_same_as_global_entries",
+            "alignment_estimated_entries",
+            "alignment_valid_lag_entries",
+            "alignment_clipped_entries",
+            "alignment_band_overlap_comparable_entries",
+            "alignment_band_overlap_entries",
+            "alignment_band_overlap_intersection_candidates",
+            "alignment_band_overlap_union_candidates",
+            "alignment_band_overlap_no_control_entries",
+        )
+        fraction_keys = (
             "selected_patch_same_as_global_fraction",
             "alignment_fallback_fraction",
-        ):
+            "alignment_clipping_fraction",
+            "alignment_candidate_band_overlap_fraction",
+            "alignment_candidate_band_mean_jaccard",
+            "alignment_candidate_band_pooled_jaccard",
+            "alignment_candidate_band_intersection_fraction",
+        )
+        for key in count_keys:
+            if key in saved:
+                diagnostics[key] = int(saved[key].item())
+        for key in fraction_keys:
             if key in saved:
                 diagnostics[key] = float(saved[key].item())
-        shift_key = "alignment_shift_column_counts_json"
-        diagnostics["alignment_shift_column_counts"] = (
-            json.loads(str(saved[shift_key].item())) if shift_key in saved else {}
-        )
+        for json_key, output_key in (
+            ("alignment_shift_column_counts_json", "alignment_shift_column_counts"),
+            (
+                "alignment_all_lag_column_counts_json",
+                "alignment_all_lag_column_counts",
+            ),
+            (
+                "alignment_valid_lag_column_counts_json",
+                "alignment_valid_lag_column_counts",
+            ),
+        ):
+            diagnostics[output_key] = (
+                json.loads(str(saved[json_key].item())) if json_key in saved else {}
+            )
+
+        if source_arm is None and arm in NEW_ALIGNMENT_ARMS:
+            required = set(count_keys) | set(fraction_keys)
+            if required - diagnostics.keys():
+                raise ValueError(
+                    f"{path}: current ALIGN OOF lacks A2 diagnostic fields: "
+                    f"{sorted(required - diagnostics.keys())}"
+                )
+            if (
+                sum(diagnostics["alignment_all_lag_column_counts"].values())
+                != diagnostics["alignment_estimated_entries"]
+                or sum(diagnostics["alignment_valid_lag_column_counts"].values())
+                != diagnostics["alignment_valid_lag_entries"]
+                or diagnostics["alignment_valid_lag_entries"]
+                > diagnostics["alignment_estimated_entries"]
+                or diagnostics["alignment_fallback_entries"]
+                > diagnostics["alignment_valid_entries"]
+                or diagnostics["alignment_clipped_entries"]
+                > diagnostics["alignment_valid_lag_entries"]
+                or diagnostics["alignment_band_overlap_entries"]
+                > diagnostics["alignment_band_overlap_comparable_entries"]
+            ):
+                raise ValueError(f"{path}: A2 alignment diagnostics are inconsistent")
     return scores, diagnostics
 
 
@@ -216,7 +269,9 @@ def _group_means(rows: list[dict], value_key: str) -> dict[str, float]:
     }
 
 
-def _analyze_pref(receipt_path: Path) -> dict:
+def _analyze_pref(
+    receipt_path: Path, *, expected_binding_sha256: str | None = None
+) -> dict:
     receipt = json.loads(receipt_path.read_text())
     if (
         receipt.get("status") != "PASS_ALIGN_PREF_CACHE_ONLY_SCORES"
@@ -225,6 +280,11 @@ def _analyze_pref(receipt_path: Path) -> dict:
         or receipt.get("labels_used_only_for_registered_purity_check") is not True
     ):
         raise ValueError("S6_ALIGN P-REF score receipt failed closed validation")
+    if (
+        expected_binding_sha256 is not None
+        and receipt.get("w2r_reuse_binding_sha256") != expected_binding_sha256
+    ):
+        raise ValueError("P-REF scores were produced from a different W2-R binding")
     scores_by_seed_raw = receipt["query_scores_shape_averaged_per_seed"]
     anchors_by_seed_raw = receipt["common_anchor_scores_per_seed"]
     if set(map(int, scores_by_seed_raw)) != set(SEEDS):
@@ -302,6 +362,7 @@ def run_analysis(
     feature_store: Path,
     training_root: Path,
     w2r_training_root: Path,
+    preflight_receipt: Path,
     pref_scores: Path,
     metric_lab_path: Path,
     vendor: Path | None,
@@ -316,6 +377,34 @@ def run_analysis(
         raise ValueError(
             "ALIGN analysis may read W2-R OOF only from the approved Kuo root"
         )
+    preflight = json.loads(preflight_receipt.read_text())
+    binding = preflight.get("w2r_reuse_binding")
+    if (
+        preflight.get("status") != "PASS_S6_ALIGN_PILOT_PREFLIGHT"
+        or not isinstance(binding, dict)
+        or preflight.get("w2r_reuse_binding_sha256")
+        != binding.get("binding_sha256")
+        or Path(binding.get("w2r_training_root", "")).resolve()
+        != w2r_training_root.resolve()
+        or Path(binding.get("store", {}).get("root", "")).resolve()
+        != feature_store.resolve()
+        or Path(binding.get("evaluator", {}).get("lab_path", "")).resolve()
+        != metric_lab_path.resolve()
+        or vendor is None
+        or Path(binding.get("evaluator", {}).get("vendor_root", "")).resolve()
+        != vendor.resolve()
+        or preflight.get("inputs", {}).get("pool_manifest")
+        != str(pool_manifest.resolve())
+        or preflight.get("inputs", {}).get("w2r_training_root")
+        != str(w2r_training_root.resolve())
+        or preflight_receipt.resolve().parent != training_root.resolve()
+        or preflight.get("inputs", {}).get("metric_lab")
+        != str(metric_lab_path.resolve())
+        or preflight.get("inputs", {}).get("metric_vendor")
+        != str(vendor.resolve())
+    ):
+        raise ValueError("S6_ALIGN analysis inputs differ from the A2 reuse binding")
+    binding_verification = verify_w2r_reuse_binding(binding)
     started = time.perf_counter()
     pool, metadata = _manifest_index(pool_manifest)
     required = {"series", "group", "stratum", "fold", "label_path", "T"}
@@ -328,7 +417,9 @@ def run_analysis(
     if str(store.index.get("token_dtype")) != "float16":
         raise ValueError("S6_ALIGN analysis requires the staged fp16 token store")
     lab = _metric_lab(metric_lab_path, vendor)
-    pref = _analyze_pref(pref_scores)
+    pref = _analyze_pref(
+        pref_scores, expected_binding_sha256=binding["binding_sha256"]
+    )
 
     training_receipts = {}
     for fold in range(1, 6):
@@ -352,6 +443,8 @@ def run_analysis(
             * int((pool.fold.astype(int) == fold).sum())
         ):
             raise ValueError(f"fold {fold}: completed fit receipt failed validation")
+        if receipt.get("w2r_reuse_binding_sha256") != binding["binding_sha256"]:
+            raise ValueError(f"fold {fold}: W2-R binding fingerprint differs")
         expected_fits = {
             (arm, seed) for arm in NEW_ALIGNMENT_ARMS for seed in SEEDS
         }
@@ -372,6 +465,48 @@ def run_analysis(
         }
         if observed_reused != expected_reused:
             raise ValueError(f"fold {fold}: W2-R reused fit inventory is incomplete")
+        expected_binding_fits = {
+            (
+                row["source_arm"],
+                int(row["seed"]),
+                row["checkpoint_sha256"],
+                row["fit_receipt_sha256"],
+            )
+            for row in binding["reused_fits"]
+            if int(row["fold"]) == fold
+        }
+        observed_binding_fits = {
+            (
+                row.get("arm"),
+                int(row.get("seed", -1)),
+                row.get("checkpoint_sha256"),
+                row.get("receipt_sha256"),
+            )
+            for row in receipt.get("reused_w2r_fits", [])
+        }
+        if observed_binding_fits != expected_binding_fits:
+            raise ValueError(f"fold {fold}: reused W2-R fit SHA binding differs")
+        expected_binding_oof = {
+            (
+                row["source_arm"],
+                int(row["seed"]),
+                row["sequence"],
+                row["sha256"],
+            )
+            for row in binding["reused_oof_predictions"]
+            if int(row["fold"]) == fold
+        }
+        observed_binding_oof = {
+            (
+                row.get("source_arm"),
+                int(row.get("seed", -1)),
+                row.get("sequence"),
+                row.get("sha256"),
+            )
+            for row in receipt.get("reused_w2r_oof_predictions", [])
+        }
+        if observed_binding_oof != expected_binding_oof:
+            raise ValueError(f"fold {fold}: reused W2-R OOF SHA binding differs")
         training_receipts[str(fold)] = receipt
 
     per_sequence_rows = []
@@ -688,66 +823,138 @@ def run_analysis(
                     ),
                 }
 
-    fallback_summary = {}
-    fallback_by_stratum = {}
+    diagnostic_count_keys = (
+        "alignment_estimated_entries",
+        "alignment_valid_lag_entries",
+        "alignment_clipped_entries",
+        "alignment_band_overlap_comparable_entries",
+        "alignment_band_overlap_entries",
+        "alignment_band_overlap_intersection_candidates",
+        "alignment_band_overlap_union_candidates",
+        "alignment_band_overlap_no_control_entries",
+        "alignment_valid_entries",
+        "alignment_fallback_entries",
+        "alignment_no_control_candidate_entries",
+        "selected_patch_same_as_global_entries",
+    )
+
+    def summarize_alignment_diagnostics(rows: list[dict], arm: str) -> dict:
+        if not rows:
+            return {"status": "not_applicable"}
+        counts = {
+            key: sum(int(row.get(key, 0)) for row in rows)
+            for key in diagnostic_count_keys
+        }
+        all_lags: dict[str, int] = {}
+        valid_lags: dict[str, int] = {}
+        for row in rows:
+            for key, target in (
+                ("alignment_all_lag_column_counts", all_lags),
+                ("alignment_valid_lag_column_counts", valid_lags),
+            ):
+                for lag, count in row.get(key, {}).items():
+                    target[lag] = target.get(lag, 0) + int(count)
+        valid = counts["alignment_valid_entries"]
+        valid_lag = counts["alignment_valid_lag_entries"]
+        comparable = counts["alignment_band_overlap_comparable_entries"]
+        intersection = counts["alignment_band_overlap_intersection_candidates"]
+        union = counts["alignment_band_overlap_union_candidates"]
+        width = 3  # Frozen b=1, hence three candidates in each band.
+        return {
+            "status": "PASS_A2_OOF_DIAGNOSTICS",
+            **counts,
+            "all_estimated_lag_column_counts": all_lags,
+            "valid_lag_column_counts": valid_lags,
+            "valid_lag_points_counts": {
+                str(int(lag) * 16): count
+                for lag, count in sorted(
+                    valid_lags.items(), key=lambda item: int(item[0])
+                )
+            },
+            "valid_lag_definition": (
+                "per selected query-patch/reference pair and model seed with raw-signal "
+                "correlation confidence >= frozen 0.05 threshold"
+            ),
+            "diagnostic_entry_unit": (
+                "one selected query-patch/reference pair for one model seed; "
+                "overall and stratum counts pool all three seeds"
+            ),
+            "fallback_fraction": (
+                counts["alignment_fallback_entries"] / valid
+                if valid
+                else 0.0
+            ),
+            "boundary_clipping_fraction": (
+                counts["alignment_clipped_entries"] / valid_lag
+                if valid_lag
+                else 0.0
+            ),
+            "candidate_band_overlap_fraction": (
+                counts["alignment_band_overlap_entries"] / comparable
+                if comparable
+                else 0.0
+            ),
+            "candidate_band_intersection_fraction": (
+                intersection / (width * comparable) if comparable else 0.0
+            ),
+            "candidate_band_mean_jaccard": (
+                float(
+                    sum(
+                        float(row.get("alignment_candidate_band_mean_jaccard", 0.0))
+                        * int(row.get("alignment_band_overlap_comparable_entries", 0))
+                        for row in rows
+                    )
+                    / comparable
+                )
+                if comparable
+                else 0.0
+            ),
+            "candidate_band_pooled_jaccard": (
+                intersection / union if union else 0.0
+            ),
+            "same_top_patch_fraction": (
+                counts["selected_patch_same_as_global_entries"] / valid
+                if valid
+                else 0.0
+            ),
+            "overlap_definition": (
+                "fraction of comparable pair entries whose estimated C-align "
+                "band and deterministic C-misalign band share >=1 patch column; "
+                "also report pooled and mean Jaccard"
+            ),
+            "same_top_patch_comparison": (
+                "C-full vs C-align"
+                if arm == "C-align"
+                else "C-full vs C-misalign"
+            ),
+            "same_patch_definition": (
+                "top-cosine candidate within this arm's soft band equals the "
+                "frozen C-full argmax patch; exact C-full fallback counts as same"
+            ),
+        }
+
+    alignment_diagnostics = {}
+    alignment_diagnostics_by_stratum = {}
+    alignment_diagnostics_by_seed = {}
     for arm in ALIGNMENT_ARMS:
         records = [
-            row for row in diagnostic_rows
-            if row["arm"] == arm and row.get("alignment_valid_entries", 0) > 0
+            row
+            for row in diagnostic_rows
+            if row["arm"] == arm and row.get("alignment_estimated_entries", 0) > 0
         ]
-        valid = sum(int(row.get("alignment_valid_entries", 0)) for row in records)
-        fallback = sum(int(row.get("alignment_fallback_entries", 0)) for row in records)
-        no_candidate = sum(
-            int(row.get("alignment_no_control_candidate_entries", 0))
-            for row in records
-        )
-        same = sum(
-            int(row.get("selected_patch_same_as_global_entries", 0))
-            for row in records
-        )
-        shifts: dict[str, int] = {}
-        for row in records:
-            for shift, count in row.get("alignment_shift_column_counts", {}).items():
-                shifts[shift] = shifts.get(shift, 0) + int(count)
-        fallback_summary[arm] = {
-            "valid_entries": int(valid),
-            "fallback_entries": int(fallback),
-            "fallback_fraction": float(fallback / valid) if valid else 0.0,
-            "no_legal_misalign_candidate_entries": int(no_candidate),
-            "selected_patch_same_as_global_fraction": (
-                float(same / valid) if valid else None
-            ),
-            "estimated_shift_column_counts": shifts,
+        alignment_diagnostics[arm] = summarize_alignment_diagnostics(records, arm)
+        alignment_diagnostics_by_stratum[arm] = {
+            stratum: summarize_alignment_diagnostics(
+                [row for row in records if row["stratum"] == stratum], arm
+            )
+            for stratum in STRATA
         }
-        fallback_by_stratum[arm] = {}
-        for stratum in STRATA:
-            rows = [
-                row
-                for row in records
-                if row["stratum"] == stratum
-            ]
-            stratum_valid = sum(
-                int(row.get("alignment_valid_entries", 0)) for row in rows
+        alignment_diagnostics_by_seed[arm] = {
+            str(seed): summarize_alignment_diagnostics(
+                [row for row in records if int(row["seed"]) == seed], arm
             )
-            stratum_fallback = sum(
-                int(row.get("alignment_fallback_entries", 0)) for row in rows
-            )
-            stratum_no_candidate = sum(
-                int(row.get("alignment_no_control_candidate_entries", 0))
-                for row in rows
-            )
-            fallback_by_stratum[arm][stratum] = {
-                "valid_entries": int(stratum_valid),
-                "fallback_entries": int(stratum_fallback),
-                "fallback_fraction": (
-                    float(stratum_fallback / stratum_valid)
-                    if stratum_valid
-                    else 0.0
-                ),
-                "no_legal_misalign_candidate_entries": int(
-                    stratum_no_candidate
-                ),
-            }
+            for seed in SEEDS
+        }
 
     al1 = (
         natural_contrasts["C-align_minus_C-full"]["ci_low_2_5"] > 0
@@ -802,18 +1009,45 @@ def run_analysis(
 
     summary = {
         "status": "PASS_S6_ALIGN_ANALYSIS",
-        "preregistration": "PREREG_ALIGN.md v1",
+        "preregistration": "PREREG_ALIGN.md v1 + ALIGN-A1/A2",
         "execution_provenance": {
             "new_fit_root": str(training_root.resolve()),
             "reused_w2r_fit_and_oof_root": str(w2r_training_root.resolve()),
             "newly_trained_arms": list(NEW_ALIGNMENT_ARMS),
             "reused_w2r_arms": W2R_REUSED_ARM_MAP,
+            "w2r_reuse_binding_sha256": binding["binding_sha256"],
+            "w2r_reuse_binding_verification": binding_verification,
+            "evaluator_sha256": binding["evaluator"]["lab_sha256"],
+        },
+        "claim_scope": {
+            "AL1": (
+                "not a single-factor alignment effect: C-align changes search "
+                "range, row constraint, and hard-versus-soft aggregation "
+                "relative to C-full"
+            ),
+            "AL2": (
+                "same finite-band/soft-pooling comparison tests whether the "
+                "estimated center is useful relative to the misaligned center"
+            ),
+            "AL3": (
+                "point-estimate guard only; does not establish positive "
+                "increment over B"
+            ),
+            "C_misalign": (
+                "not a strict no-signal negative control; centers two columns "
+                "apart can share one candidate column when bandwidth is one"
+            ),
+            "maximum_permitted_claim": (
+                "under this frozen pairing and supervision contract, estimated "
+                "temporal alignment is more useful than the misaligned control"
+            ),
         },
         "outcome": outcome,
         "AL1": {
             "passed": bool(al1),
             "contrast": ci_full,
             "per_seed_C_align_minus_C_full": seed_align_full,
+            "single_factor_alignment_effect": False,
         },
         "AL2": {
             "passed": bool(al2),
@@ -823,6 +1057,7 @@ def run_analysis(
             "passed": bool(al3),
             "contrast": natural_contrasts["C-align_minus_B"],
             "point_estimate_only": True,
+            "guard_only_not_positive_increment_evidence": True,
         },
         "AL4": {
             "passed": bool(al4),
@@ -857,8 +1092,9 @@ def run_analysis(
             "length_cutoffs": [float(lower_cut), float(upper_cut)],
             "by_seed_and_arm": event_bins,
         },
-        "alignment_diagnostics": fallback_summary,
-        "alignment_diagnostics_by_stratum": fallback_by_stratum,
+        "alignment_diagnostics": alignment_diagnostics,
+        "alignment_diagnostics_by_stratum": alignment_diagnostics_by_stratum,
+        "alignment_diagnostics_by_seed": alignment_diagnostics_by_seed,
         "training_cost_and_wall_clock": training_cost,
         "P_REF": pref,
         "bootstrap": {
@@ -874,6 +1110,7 @@ def run_analysis(
     if outcome == "ALIGN_POSITIVE_PARTIAL":
         summary["failed_checks"] = failed
 
+    verify_w2r_reuse_binding(binding)
     output.parent.mkdir(parents=True, exist_ok=True)
     artifacts = output.parent / "artifacts"
     artifacts.mkdir(parents=True, exist_ok=True)
@@ -907,9 +1144,10 @@ def main() -> None:
     parser.add_argument("--feature-store", type=Path, required=True)
     parser.add_argument("--training-root", type=Path, required=True)
     parser.add_argument("--w2r-training-root", type=Path, required=True)
+    parser.add_argument("--preflight-receipt", type=Path, required=True)
     parser.add_argument("--pref-scores", type=Path, required=True)
     parser.add_argument("--metric-lab", type=Path, required=True)
-    parser.add_argument("--vendor", type=Path)
+    parser.add_argument("--vendor", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     result = run_analysis(
@@ -917,6 +1155,7 @@ def main() -> None:
         feature_store=args.feature_store,
         training_root=args.training_root,
         w2r_training_root=args.w2r_training_root,
+        preflight_receipt=args.preflight_receipt,
         pref_scores=args.pref_scores,
         metric_lab_path=args.metric_lab,
         vendor=args.vendor,
