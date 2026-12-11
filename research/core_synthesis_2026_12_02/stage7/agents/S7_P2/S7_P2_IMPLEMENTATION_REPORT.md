@@ -7,9 +7,9 @@ Date: 2026-12-11
 - `encode_s7_p2_tokens.py`: frozen S4_BENCH renderer/encoder path; writes only
   layer-12 P-token column means `[n_windows, 15, 896]` (fp16 default), per-ID
   receipts, an aggregate receipt, and forward-batch rows to the central ledger.
-  It is limited to slots 6–9 and refuses to start before either two active
-  S7_P1_STREAM shards or a verified 589-ID completion receipt. A 0.05 CUDA
-  allocator cap remains as a per-process safety ceiling; after the first
+  It is limited to slots 6–9 and requires a verified 589-ID Phase-1 completion
+  receipt or the latest workflow log's successful full-pool encode marker. A
+  0.05 CUDA allocator cap remains as a per-process safety ceiling; after the first
   forward batch, the owner record and ledger declaration are calibrated to the
   larger of the PyTorch reserved-memory fraction and the `nvidia-smi` process
   footprint. The 10-process/0.95-fraction and 6-GiB RAM gates remain enforced.
@@ -51,17 +51,20 @@ P5's `grid_max` contract. This transformation has an exact synthetic test.
 
 ## Execution status
 
-- Token encoding was launched on `kuo` after the live scheduling gate opened:
-  three active `S7_P1_STREAM` shards, six existing GPU processes, 42 GiB
-  available RAM, and declared fractions `0.90 + 0.05 = 0.95`. It uses free
-  slot 7, a 0.05 allocator safety cap, and a 3,300-second run limit. The first
-  status check showed startup preflight still running under PID `1789685`;
-  outputs are directed to
-  `~/core2612/S7/out/S7_P2_A1_tokens_20261211/`.
+- The premature P2 encoder attempt (PID `1789685`) is **stopped**. It encoded
+  zero IDs and ran zero forward batches. The central ledger shows it briefly
+  acquired slot 7, then exited on the second schedule check and released its
+  lock. P1's `full_pool_workflow_retry10b_20261211.log` records that the extra
+  process triggered `S7 GPU process count > 3`; that workflow stopped with
+  zero completed shards. Slot 7 is now owned by `S6_W2R` and was left
+  untouched. Retry10c also stopped with zero completed shards; retry10d was
+  active at the last check. The new
+  gate accepts only a verified 589-ID completion receipt or the newest
+  workflow log's successful six-shard encode marker. No P2 restart is running.
 - No real Phase-2 training, real-data candidate metric, or INCART unsealing was
   run. The local suite has 19 tests (17 passed; 2 PyTorch-dependent tests
-  skipped on macOS). All 19 passed on `kuo` in a temporary CPU-only mirror with
-  `CUDA_VISIBLE_DEVICES=""`, covering all three model arms, nested isolation,
-  final-model context receipts, and end-to-end OOF evaluation. That temporary
-  source mirror is retained for the active token-encode process.
+  skipped on macOS). The earlier 19-test remote CPU-only suite passed before
+  the schedule correction. Updated schedule-gate tests pass locally; they were
+  not rerun on `kuo` while Phase 1 is active, to avoid creating another process
+  that its monitor could count.
 

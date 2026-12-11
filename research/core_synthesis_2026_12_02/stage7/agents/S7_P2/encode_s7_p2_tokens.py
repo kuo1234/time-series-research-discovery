@@ -46,6 +46,10 @@ GPU_FRACTION_LIMIT = 0.95
 START_MIN_RAM_GIB = 6
 PAUSE_RAM_GIB = 4
 SLOT_CHOICES = (6, 7, 8, 9)
+PHASE1_WORKFLOW_DIR = (
+    Path.home() / "core2612/S7/out/S7_A3_G1_PILOT025_20261210"
+)
+PHASE1_SHARD_IDS = tuple(range(6))
 
 
 def utc_now() -> str:
@@ -218,39 +222,6 @@ def active_fraction_report(
     }
 
 
-def active_s7_p1_shards(central_ledger: Path) -> list[dict]:
-    """Read, but never alter, active Stage-7 P1 shard lock owners."""
-    root = Path(central_ledger).expanduser().resolve().parent
-    rows = []
-    gpu_running = gpu_pids()
-    accepted_agents = {"S7_P1_STREAM"}
-    for lock_path in root.glob("gpu_slot*.lock"):
-        match = re.fullmatch(r"gpu_slot([0-9]+)\.lock", lock_path.name)
-        if not match or int(match.group(1)) not in range(10):
-            continue
-        owner = _read_owner(lock_path)
-        if owner.get("agent") not in accepted_agents:
-            continue
-        try:
-            pid = int(owner["pid"])
-            slot = int(owner["slot"])
-        except (KeyError, TypeError, ValueError):
-            continue
-        if (
-            owner.get("host") == socket.gethostname()
-            and slot == int(match.group(1))
-            and _pid_running(pid)
-            and pid in gpu_running
-        ):
-            rows.append({
-                "pid": pid,
-                "slot": slot,
-                "agent": owner["agent"],
-                "run_id": owner.get("run_id"),
-            })
-    return sorted(rows, key=lambda row: row["slot"])
-
-
 def validate_phase1_complete_receipt(
     path: Path | None,
     *,
@@ -280,12 +251,138 @@ def validate_phase1_complete_receipt(
             "Phase-1 completion receipt must attest a complete 589-ID eligible cohort"
         )
     return {
+        "source": "receipt",
         "path": str(Path(path).resolve()),
         "sha256": file_sha256(Path(path)),
-        "status": status,
+        "status": "complete",
+        "receipt_status": status,
         "n_completed_ids": int(completed),
         "ids_sha256": expected_hash,
     }
+
+
+def validate_phase1_complete_workflow_log(
+    path: Path,
+    *,
+    expected_ids: list[str],
+) -> dict:
+    """Accept only the workflow's terminal marker for all six completed shards."""
+    path = Path(path).expanduser().resolve(strict=True)
+    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    start_indices = [
+        index for index, line in enumerate(lines)
+        if line.startswith("===== START encode ")
+    ]
+    if not start_indices:
+        raise ValueError("Phase-1 workflow log has no encode-stage start marker")
+    stage_lines = lines[start_indices[-1]:]
+    end_markers = [
+        index for index, line in enumerate(stage_lines)
+        if line.startswith("===== END encode ")
+    ]
+    expected_end = "===== END encode exit_code=0 result_status=complete ====="
+    if not end_markers or stage_lines[end_markers[-1]].strip() != expected_end:
+        raise ValueError("Phase-1 workflow log lacks a successful encode end marker")
+    final_markers = [
+        line[len("controller_final="):]
+        for line in stage_lines[:end_markers[-1]]
+        if line.startswith("controller_final=")
+    ]
+    if not final_markers:
+        raise ValueError("Phase-1 workflow log lacks controller_final details")
+    try:
+        final = json.loads(final_markers[-1])
+    except json.JSONDecodeError as exc:
+        raise ValueError("Phase-1 controller_final marker is malformed") from exc
+    completed_shards = final.get("completed_shards")
+    if (
+        final.get("status") != "complete"
+        or int(final.get("n_eligible_ids", -1)) != len(expected_ids)
+        or int(final.get("n_completed_shards", -1)) != len(PHASE1_SHARD_IDS)
+        or set(completed_shards or ()) != set(PHASE1_SHARD_IDS)
+        or final.get("pending_shards")
+        or final.get("failures")
+    ):
+        raise ValueError(
+            "Phase-1 workflow log does not attest all eligible IDs and six shards"
+        )
+    return {
+        "source": "workflow_log",
+        "path": str(path),
+        "sha256": file_sha256(path),
+        "status": "complete",
+        "n_completed_ids": int(final["n_eligible_ids"]),
+        "n_completed_shards": int(final["n_completed_shards"]),
+        "completed_shards": sorted(map(int, completed_shards)),
+        "completion_marker": expected_end,
+    }
+
+
+def find_phase1_complete_workflow_log(
+    workflow_dir: Path,
+    *,
+    expected_ids: list[str],
+) -> dict | None:
+    """Use only the newest workflow log, preventing stale success from reopening."""
+    paths = sorted(
+        (
+            path for path in Path(workflow_dir).expanduser().glob(
+                "full_pool_workflow*.log"
+            )
+            if not path.name.endswith("_launcher.log")
+        ),
+        key=lambda path: path.stat().st_mtime,
+        reverse=True,
+    )
+    if not paths:
+        return None
+    try:
+        return validate_phase1_complete_workflow_log(
+            paths[0], expected_ids=expected_ids
+        )
+    except (OSError, ValueError, json.JSONDecodeError):
+        return None
+
+
+def is_valid_phase1_completion_proof(proof: Mapping | None) -> bool:
+    if not isinstance(proof, Mapping) or proof.get("status") != "complete":
+        return False
+    if int(proof.get("n_completed_ids", -1)) != 589:
+        return False
+    if proof.get("source") == "receipt":
+        return bool(proof.get("sha256") and proof.get("ids_sha256"))
+    if proof.get("source") == "workflow_log":
+        return (
+            int(proof.get("n_completed_shards", -1)) == len(PHASE1_SHARD_IDS)
+            and set(proof.get("completed_shards", ())) == set(PHASE1_SHARD_IDS)
+            and proof.get("completion_marker")
+                == "===== END encode exit_code=0 result_status=complete ====="
+        )
+    return False
+
+
+def phase1_receipt_claims_full_pool(path: Path | None) -> bool:
+    """Cheap fail-fast check, before the encoder appears in GPU process scans."""
+    if path is None:
+        return False
+    try:
+        value = json.loads(Path(path).expanduser().read_text(encoding="utf-8"))
+        status = str(value.get("status", "")).lower()
+        completed = value.get(
+            "n_completed_ids",
+            value.get("n_complete", value.get("n_ids")),
+        )
+        return (
+            status in {
+                "complete",
+                "pass_encoded",
+                "pass_stream_complete",
+                "pass_stream_encoded",
+            }
+            and int(completed or -1) == 589
+        )
+    except (OSError, ValueError, TypeError, json.JSONDecodeError):
+        return False
 
 
 def acquire_p2_slot(
@@ -295,7 +392,7 @@ def acquire_p2_slot(
     run_id: str,
     memory_fraction: float,
     max_runtime_seconds: int,
-    phase1_complete: bool,
+    phase1_completion_proof: Mapping | None,
 ) -> Path:
     """Atomically mkdir one of slots 6-9 and write this process's owner record."""
     if int(slot) not in SLOT_CHOICES:
@@ -306,15 +403,9 @@ def acquire_p2_slot(
     with guard_path.open("a+") as guard:
         fcntl.flock(guard.fileno(), fcntl.LOCK_EX)
         try:
-            active_shards = active_s7_p1_shards(central_ledger)
-            schedule_ready = (
-                len({row["pid"] for row in active_shards}) >= 2
-                or bool(phase1_complete)
-            )
-            if not schedule_ready:
+            if not is_valid_phase1_completion_proof(phase1_completion_proof):
                 raise RuntimeError(
-                    "S7-P2 encode waits for >=2 active S7_P1 shards or a "
-                    "complete Phase-1 encode receipt"
+                    "S7-P2 encode requires verified full-pool Phase-1 completion"
                 )
             report = active_fraction_report(
                 central_ledger,
@@ -445,8 +536,7 @@ def check_runtime_resources(
     central_ledger: Path,
     requested_fraction: float,
     starting: bool,
-    s7_p1_shards: list[dict] | None = None,
-    phase1_complete: dict | None = None,
+    phase1_completion_proof: Mapping | None = None,
 ) -> dict:
     available = free_available_gib()
     floor = START_MIN_RAM_GIB if starting else PAUSE_RAM_GIB
@@ -460,14 +550,11 @@ def check_runtime_resources(
         requested_fraction=requested_fraction,
         current_pid=os.getpid(),
     )
-    shard_rows = s7_p1_shards or []
-    schedule_ready = len({row["pid"] for row in shard_rows}) >= 2 or (
-        phase1_complete is not None
-    )
+    schedule_ready = is_valid_phase1_completion_proof(phase1_completion_proof)
     if starting and not schedule_ready:
         raise RuntimeError(
-            "S7-P2 encode schedule is closed: waiting for >=2 active S7_P1 "
-            "shards or a complete Phase-1 encode receipt"
+            "S7-P2 encode schedule is closed: waiting for verified full-pool "
+            "Phase-1 completion receipt or successful workflow encode marker"
         )
     if not fractions["allowed"]:
         raise RuntimeError(
@@ -477,8 +564,8 @@ def check_runtime_resources(
     return {
         "available_ram_gib": available,
         "gpu_gate": fractions,
-        "active_s7_p1_shards": shard_rows,
-        "phase1_complete_receipt": phase1_complete,
+        "phase1_completion_proof": dict(phase1_completion_proof)
+            if phase1_completion_proof is not None else None,
         "schedule_ready": schedule_ready,
     }
 
@@ -496,8 +583,7 @@ def _load_frozen_encoder(args):
         central_ledger=args.central_ledger,
         requested_fraction=args.memory_fraction,
         starting=True,
-        s7_p1_shards=active_s7_p1_shards(args.central_ledger),
-        phase1_complete=getattr(args, "_phase1_complete", None),
+        phase1_completion_proof=getattr(args, "_phase1_completion_proof", None),
     )
     runtime_snapshot = s4_vit4ts.runtime_policy_snapshot(current_pid=os.getpid())
     if runtime_snapshot.get("vllm_present"):
@@ -862,7 +948,10 @@ def _parse_args(argv=None):
     parser.add_argument(
         "--phase1-complete-receipt",
         type=Path,
-        help="verified full 589-ID Phase-1 encode receipt (alternative to 2 live shards)",
+        help=(
+            "verified full 589-ID Phase-1 completion receipt; otherwise the "
+            "latest Phase-1 workflow log must carry the full-pool encode marker"
+        ),
     )
     parser.add_argument("--max-runtime-seconds", type=int, default=3300)
     return parser.parse_args(argv)
@@ -874,6 +963,24 @@ def main(argv=None) -> int:
         raise ValueError("--memory-cap-fraction must be in (0,0.95]")
     if args.batch_size < 1:
         raise ValueError("--batch-size must be positive")
+    if (
+        args.phase1_complete_receipt is None
+        and find_phase1_complete_workflow_log(
+            PHASE1_WORKFLOW_DIR,
+            expected_ids=["eligible"] * 589,
+        ) is None
+    ):
+        raise RuntimeError(
+            "S7-P2 encode is disabled until the newest Phase-1 workflow log "
+            "attests successful full-pool encode completion"
+        )
+    if (
+        args.phase1_complete_receipt is not None
+        and not phase1_receipt_claims_full_pool(args.phase1_complete_receipt)
+    ):
+        raise RuntimeError(
+            "S7-P2 encode requires a receipt claiming complete status for all 589 IDs"
+        )
     common.assert_kuo_host()
     records, excluded = s7.build_cohort_metadata(
         args.manifest, args.groups, args.lineage
@@ -881,6 +988,21 @@ def main(argv=None) -> int:
     if len(records) != 589 or len(excluded) != 11:
         raise RuntimeError("S7-P2 token encode requires the 589-ID eligible cohort")
     eligible_records = list(records)
+    expected_ids = [str(row["id"]) for row in eligible_records]
+    phase1_complete = validate_phase1_complete_receipt(
+        args.phase1_complete_receipt,
+        expected_ids=expected_ids,
+    )
+    if phase1_complete is None:
+        phase1_complete = find_phase1_complete_workflow_log(
+            PHASE1_WORKFLOW_DIR,
+            expected_ids=expected_ids,
+        )
+    if not is_valid_phase1_completion_proof(phase1_complete):
+        raise RuntimeError(
+            "S7-P2 encode is disabled until verified full-pool Phase-1 "
+            "completion is recorded"
+        )
     if args.ids:
         requested = set(map(str, args.ids))
         record_ids = {str(row["id"]) for row in records}
@@ -935,19 +1057,12 @@ def main(argv=None) -> int:
         return 0
 
     run_id = f"s7p2-token-{uuid.uuid4().hex}"
-    phase1_complete = validate_phase1_complete_receipt(
-        args.phase1_complete_receipt,
-        expected_ids=[str(row["id"]) for row in eligible_records],
-    )
-    shard_rows = active_s7_p1_shards(args.central_ledger)
-    args._s7_p1_shards = shard_rows
-    args._phase1_complete = phase1_complete
+    args._phase1_completion_proof = phase1_complete
     check_runtime_resources(
         central_ledger=args.central_ledger,
         requested_fraction=args.memory_fraction,
         starting=True,
-        s7_p1_shards=shard_rows,
-        phase1_complete=phase1_complete,
+        phase1_completion_proof=phase1_complete,
     )
     lock_path = acquire_p2_slot(
         args.central_ledger,
@@ -955,7 +1070,7 @@ def main(argv=None) -> int:
         run_id=run_id,
         memory_fraction=args.memory_fraction,
         max_runtime_seconds=args.max_runtime_seconds,
-        phase1_complete=phase1_complete is not None,
+        phase1_completion_proof=phase1_complete,
     )
     started = time.monotonic()
     deadline = started + args.max_runtime_seconds
@@ -970,6 +1085,7 @@ def main(argv=None) -> int:
             "memory_fraction": float(args.memory_fraction),
             "memory_cap_fraction": float(args.memory_fraction),
             "memory_fraction_source": "startup_cap_pending_first_forward",
+            "phase1_completion_proof": phase1_complete,
             "requested_ids_sha256": data_id_hash([row["id"] for row in records]),
             "encoder_program_sha256": file_sha256(Path(__file__)),
         })

@@ -240,14 +240,17 @@ class TokenAndRankContracts(unittest.TestCase):
             root = Path(temp)
             ledger = root / "stage4_ledger.jsonl"
             ledger.write_text("")
+            proof = {
+                "source": "receipt",
+                "status": "complete",
+                "n_completed_ids": 589,
+                "sha256": "receipt-sha",
+                "ids_sha256": "ids-sha",
+            }
             with mock.patch.object(
                 encoder,
                 "active_fraction_report",
                 return_value={"allowed": True},
-            ), mock.patch.object(
-                encoder,
-                "active_s7_p1_shards",
-                return_value=[],
             ):
                 lock = encoder.acquire_p2_slot(
                     ledger,
@@ -255,7 +258,7 @@ class TokenAndRankContracts(unittest.TestCase):
                     run_id="synthetic-run",
                     memory_fraction=0.1,
                     max_runtime_seconds=60,
-                    phase1_complete=True,
+                    phase1_completion_proof=proof,
                 )
             self.assertTrue((lock / "owner.json").is_file())
             measured = encoder.update_p2_slot_observed_fraction(
@@ -282,7 +285,7 @@ class TokenAndRankContracts(unittest.TestCase):
                     run_id="not-allowed",
                     memory_fraction=0.1,
                     max_runtime_seconds=60,
-                    phase1_complete=True,
+                    phase1_completion_proof=proof,
                 )
             foreign = root / "gpu_slot7.lock"
             foreign.mkdir()
@@ -332,7 +335,7 @@ class TokenAndRankContracts(unittest.TestCase):
         self.assertTrue(exact["allowed"])
         self.assertFalse(over["allowed"])
 
-    def test_encode_schedule_requires_two_p1_shards_or_completion_receipt(self):
+    def test_encode_schedule_requires_full_phase1_completion_proof(self):
         self.assertEqual(encoder.DEFAULT_MEMORY_CAP_FRACTION, 0.05)
         with mock.patch.object(encoder, "free_available_gib", return_value=75), \
              mock.patch.object(
@@ -346,16 +349,21 @@ class TokenAndRankContracts(unittest.TestCase):
                     requested_fraction=0.05,
                     starting=True,
                 )
+            proof = {
+                "source": "receipt",
+                "status": "complete",
+                "n_completed_ids": 589,
+                "sha256": "receipt-sha",
+                "ids_sha256": "ids-sha",
+            }
             gate = encoder.check_runtime_resources(
                 central_ledger=Path("/unused/stage4_ledger.jsonl"),
                 requested_fraction=0.05,
                 starting=True,
-                s7_p1_shards=[
-                    {"pid": 1001, "slot": 0},
-                    {"pid": 1002, "slot": 1},
-                ],
+                phase1_completion_proof=proof,
             )
         self.assertTrue(gate["schedule_ready"])
+        self.assertEqual(gate["phase1_completion_proof"], proof)
         with mock.patch.object(encoder, "free_available_gib", return_value=75), \
              mock.patch.object(
                  encoder,
@@ -369,32 +377,44 @@ class TokenAndRankContracts(unittest.TestCase):
                     starting=False,
                 )
 
-    def test_active_shards_require_live_p1_stream_slot_owners(self):
+    def test_workflow_log_requires_all_shards_and_successful_terminal_marker(self):
+        ids = [f"id-{index:03d}" for index in range(589)]
+        controller_final = {
+            "status": "complete",
+            "n_eligible_ids": 589,
+            "n_completed_shards": 6,
+            "completed_shards": [0, 1, 2, 3, 4, 5],
+            "pending_shards": [],
+            "failures": [],
+        }
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            ledger = root / "stage4_ledger.jsonl"
-            ledger.write_text("")
-            for slot, agent in (
-                (0, "S7_P1_STREAM"),
-                (1, "S7_P1_STREAM"),
-                (2, "S7_P1_B0_PARITY"),
-            ):
-                lock = root / f"gpu_slot{slot}.lock"
-                lock.mkdir()
-                (lock / "owner.json").write_text(
-                    __import__("json").dumps({
-                        "agent": agent,
-                        "host": encoder.socket.gethostname(),
-                        "pid": __import__("os").getpid(),
-                        "slot": slot,
-                        "run_id": f"slot-{slot}",
-                    })
-                )
-            with mock.patch.object(
-                encoder, "gpu_pids", return_value={__import__("os").getpid()}
-            ):
-                shards = encoder.active_s7_p1_shards(ledger)
-        self.assertEqual([row["slot"] for row in shards], [0, 1])
+            older = root / "full_pool_workflow_old.log"
+            latest = root / "full_pool_workflow_latest.log"
+            success = (
+                "===== START encode 2026-12-11T00:00:00Z =====\n"
+                f"controller_final={__import__('json').dumps(controller_final)}\n"
+                "===== END encode exit_code=0 result_status=complete =====\n"
+            )
+            older.write_text(success)
+            stopped = dict(controller_final, status="stopped", n_completed_shards=2,
+                           completed_shards=[0, 1], pending_shards=[2, 3, 4, 5])
+            latest.write_text(
+                "===== START encode 2026-12-11T01:00:00Z =====\n"
+                f"controller_final={__import__('json').dumps(stopped)}\n"
+                "===== END encode exit_code=40 result_status=stopped =====\n"
+            )
+            self.assertIsNone(
+                encoder.find_phase1_complete_workflow_log(root, expected_ids=ids)
+            )
+
+            latest.write_text(success)
+            proof = encoder.find_phase1_complete_workflow_log(
+                root, expected_ids=ids
+            )
+            self.assertTrue(encoder.is_valid_phase1_completion_proof(proof))
+            self.assertEqual(proof["source"], "workflow_log")
+            self.assertEqual(proof["n_completed_shards"], 6)
 
     def test_phase1_receipt_must_attest_all_589_ids(self):
         ids = [f"id-{index:03d}" for index in range(589)]
