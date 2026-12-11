@@ -214,3 +214,14 @@ B2/V1 的 numeric evidence 僅提供同一算法的事前定義摘要：candidat
   - **R_del′**：B0 命中的事件被 V1 丟掉的比例，點估計 ≤ **5%**。
   - 其餘解讀規則照 §7–§9，包括群聚區間寬時判為 `INCONCLUSIVE`。
 - **token**：聯集的候選數比第一層多，所以 V1 的局部圖會變多。token 的處理方式（例如提高 `max-model-len`，或限制局部圖的數量與解析度），要在 G1′ 凍結時、任何呼叫之前寫定；呼叫上限 216 不變，不得刪除候選。
+
+## 修正案 S8-A2：G1′ 的執行細節凍結（2026-12-11；依 `agents/S8_VLM/G1P_FREEZE_PROPOSAL.md`；早於任何 G1′ 呼叫）
+1. **輸入**：manifest v2（SHA `1dcb6650…`），64 個 packet、832 個聯集候選，每個 packet 最多 34 個候選，k 最大為 7。
+2. **token**：`max-model-len` 32768。全局圖 1024×512；V1 每個候選一張 **512×256** 的局部圖，所有 packet 相同。processor 實測的最大請求是 9,211 token（含 192 的輸出保留），64/64 都放得下，沒有刪除候選，也沒有切分 packet。processor 收據為 `G1P_PROCESSOR_PROFILE.json`。
+3. **prompt 與 schema**：照提案 §3 的固定 system prompt；回應以 packet 專屬的 JSON schema 約束為恰好 k 個、不重複、已知的 ID。parser 另外獨立檢查。任何解析失敗、數量不對、有未知 ID、逾時或 API 錯誤，**整包** fallback 為 B0，不重試。實作與測試在 `g1prime_contract.py`。
+   - 揭露：prompt 寫明「證據不足時回傳 B0 的 ID」，這是保守的預設，可能讓 VLM 偏向維持 B0；這是事先選定的設計，不依結果調整。
+4. **主機與記憶體**：
+   - 服務只在 **kuo** 上執行，`--gpu-memory-utilization 0.30`，統一記憶體約 36 GB，足以放下 BF16 權重約 18 GB 與 32768 長度的狀態約 1.1 GB。
+   - 先在 kuo 上用合成圖做一次 smoke，確認圖片輸入與 `response_format` 的 JSON schema 約束都正常運作，才開始 G1′。smoke 失敗就停下回報，不得換模型或 revision。
+   - 提案 §4 對 A6000 的估計（0.50）只適用於 lab／lab2，不適用於 kuo。
+5. **時機**：Stage 7 Phase 1 的全池 encode 完成之後（Owner 決定），呼叫上限 216。
