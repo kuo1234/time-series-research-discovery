@@ -22,7 +22,8 @@ import s7_p1 as s7  # noqa: E402
 import s7_a4_eval as a4  # noqa: E402
 
 
-TOKEN_SCHEMA = "s7-p2-column-token-v1"
+TOKEN_SCHEMA = "s7-p2-column-token-v2"
+TOKEN_AGGREGATE_SCHEMA = "s7-p2-column-token-aggregate-receipt-v2"
 CONTEXT_SCHEMA = "s7-p2-grid-context-receipt-v1"
 CONTEXT_A1_COMMIT_SHA = "beffae02c5667df870f8b6ab31ae396b203b29a1"
 CONTEXT_DEFINITION = (
@@ -53,6 +54,14 @@ def sha256_bytes(value: bytes) -> str:
     return hashlib.sha256(value).hexdigest()
 
 
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
 def array_sha256(value: np.ndarray) -> str:
     data = np.ascontiguousarray(value)
     return sha256_bytes(data.view(np.uint8).tobytes())
@@ -64,6 +73,175 @@ def id_list_sha256(ids: Sequence[str]) -> str:
 
 def id_file_stem(series_id: str) -> str:
     return hashlib.sha256(str(series_id).encode("utf-8")).hexdigest()[:24]
+
+
+def starts_sha256(starts: np.ndarray) -> str:
+    return array_sha256(np.asarray(starts, dtype=np.int64))
+
+
+def window_order_sha256(starts: np.ndarray) -> str:
+    value = {
+        "order": "ascending_view_index_then_phase1_start",
+        "phase1_starts": np.asarray(starts, dtype=np.int64).tolist(),
+    }
+    payload = json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
+    return sha256_bytes(payload)
+
+
+def validate_complete_token_aggregate_receipt(
+    receipt_path: Path,
+    *,
+    expected_ids: Sequence[str],
+    token_inputs_by_id: Mapping[str, Mapping],
+    expected_count: int = 589,
+) -> dict:
+    """Fail closed unless the content-bound aggregate covers every P2 token."""
+    path = Path(receipt_path).expanduser().resolve(strict=True)
+    try:
+        payload = path.read_bytes()
+        receipt = json.loads(payload)
+    except (OSError, json.JSONDecodeError) as exc:
+        raise P2InputError("cannot read complete P2 token aggregate receipt") from exc
+    ids = set(map(str, expected_ids))
+    if (
+        len(ids) != expected_count
+        or set(map(str, token_inputs_by_id)) != ids
+        or receipt.get("schema") != TOKEN_AGGREGATE_SCHEMA
+        or receipt.get("status") != "complete"
+        or int(receipt.get("n_requested", -1)) != expected_count
+        or int(receipt.get("n_complete", -1)) != expected_count
+        or receipt.get("ids_sha256") != id_list_sha256(sorted(ids))
+        or len(str(receipt.get("manifest_sha256", ""))) != 64
+    ):
+        raise P2InputError(
+            "P2 training requires a complete 589-ID token aggregate receipt"
+        )
+    entries = receipt.get("entries")
+    if not isinstance(entries, list) or len(entries) != expected_count:
+        raise P2InputError("P2 token aggregate receipt has an incomplete ID list")
+    by_id = {str(row.get("id")): row for row in entries if isinstance(row, Mapping)}
+    if len(by_id) != expected_count or set(by_id) != ids:
+        raise P2InputError("P2 token aggregate receipt IDs are missing/duplicated")
+
+    required_sha_fields = (
+        "token_file_sha256",
+        "token_metadata_file_sha256",
+        "token_sha256",
+        "raw_series_sha256",
+        "normalized_series_sha256",
+        "png_bytes_sha256",
+        "decoded_image_sha256",
+        "renderer_sha256",
+        "renderer_program_sha256",
+        "weights_sha256",
+        "phase1_starts_sha256",
+        "window_order_sha256",
+    )
+    observed_weights = set()
+    observed_encoders = set()
+    observed_renderers = set()
+    observed_renderer_files = set()
+    for sid in sorted(ids):
+        entry = by_id[sid]
+        token_item = token_inputs_by_id[sid]
+        metadata = token_item.get("metadata")
+        if not isinstance(metadata, Mapping):
+            raise P2InputError(f"{sid}: token input lacks its per-ID provenance")
+        for field in required_sha_fields:
+            value = str(entry.get(field, "")).lower()
+            if len(value) != 64 or any(ch not in "0123456789abcdef" for ch in value):
+                raise P2InputError(f"{sid}: token aggregate lacks valid {field}")
+        starts = np.asarray(token_item.get("starts"), dtype=np.int64)
+        token = np.asarray(token_item.get("tokens"))
+        phase1_starts = metadata.get("phase1_starts")
+        render_provenance = entry.get("image_render_provenance")
+        length = int(token_item.get("length", -1))
+        expected_starts = np.arange(0, max(0, length - WINDOW + 1), STRIDE)
+        if (
+            token.dtype != np.float16
+            or entry.get("token_dtype") != "float16"
+            or entry.get("token_shape") != list(token.shape)
+            or entry.get("token_sha256") != array_sha256(token)
+            or token_item.get("token_sha256") != entry.get("token_sha256")
+            or entry.get("token_file_sha256") != metadata.get("token_file_sha256")
+            or entry.get("token_metadata_file_sha256")
+                != token_item.get("metadata_file_sha256")
+            or len(starts) != len(token)
+            or length <= 0
+            or not np.array_equal(starts, expected_starts)
+            or not isinstance(phase1_starts, Mapping)
+            or phase1_starts.get("view_starts") != starts.tolist()
+            or phase1_starts.get("sha256") != starts_sha256(starts)
+            or entry.get("phase1_starts") != {
+                "source": phase1_starts.get("source"),
+                "view_starts": starts.tolist(),
+                "sha256": starts_sha256(starts),
+            }
+            or entry.get("phase1_starts_sha256") != starts_sha256(starts)
+            or entry.get("view_starts") != starts.tolist()
+            or entry.get("window_order")
+                != "ascending_view_index_then_phase1_start"
+            or entry.get("window_order_sha256") != window_order_sha256(starts)
+            or entry.get("decoded_image_sha256") != metadata.get(
+                "decoded_image_sha256"
+            )
+            or entry.get("png_bytes_sha256") != metadata.get("png_bytes_sha256")
+            or int(entry.get("n_png_frames", -1)) != len(starts)
+            or int(metadata.get("n_png_frames", -1)) != len(starts)
+            or entry.get("decoded_image_sha256") != entry.get("image_sha256")
+            or entry.get("renderer_sha256") != metadata.get("renderer_sha256")
+            or entry.get("renderer_program_sha256")
+                != metadata.get("renderer_program_sha256")
+            or entry.get("weights_sha256") != metadata.get("weights_sha256")
+            or entry.get("raw_series_sha256")
+                != metadata.get("raw_series_sha256")
+            or entry.get("normalized_series_sha256")
+                != metadata.get("normalized_series_sha256")
+            or metadata.get("manifest_sha256") != receipt.get("manifest_sha256")
+            or entry.get("series_length") != length
+            or not isinstance(render_provenance, Mapping)
+            or render_provenance.get("mode") != "pinned_arm64_render_cache"
+            or str(render_provenance.get("host", "")).split(".", 1)[0]
+                != "spark-3994"
+            or str(render_provenance.get("architecture", "")).lower()
+                not in {"aarch64", "arm64"}
+            or render_provenance.get("renderer_program_sha256")
+                != entry.get("renderer_program_sha256")
+        ):
+            raise P2InputError(
+                f"{sid}: token aggregate does not bind fp16 tokens, renderer, "
+                "input, PNG/decode, window order, weights, and Phase-1 starts"
+            )
+        for field in ("cache_file_sha256", "cache_receipt_sha256"):
+            value = str(render_provenance.get(field, "")).lower()
+            if len(value) != 64 or any(ch not in "0123456789abcdef" for ch in value):
+                raise P2InputError(f"{sid}: token receipt lacks valid {field}")
+        observed_weights.add(entry["weights_sha256"])
+        observed_encoders.add(entry.get("encoder_version"))
+        observed_renderers.add(entry["renderer_program_sha256"])
+        observed_renderer_files.add(entry["renderer_sha256"])
+    if (
+        len(observed_weights) != 1
+        or len(observed_encoders) != 1
+        or len(observed_renderers) != 1
+        or receipt.get("weights_sha256") != next(iter(observed_weights))
+        or receipt.get("encoder_version") != next(iter(observed_encoders))
+        or receipt.get("renderer_program_sha256")
+            != next(iter(observed_renderers))
+        or len(observed_renderer_files) != 1
+        or receipt.get("renderer_sha256") != next(iter(observed_renderer_files))
+    ):
+        raise P2InputError(
+            "P2 token pool mixes encoder weights, versions, or renderer programs"
+        )
+    return {
+        "path": str(path),
+        "sha256": sha256_bytes(payload),
+        "schema": receipt["schema"],
+        "status": receipt["status"],
+        "n_complete": expected_count,
+        "ids_sha256": receipt["ids_sha256"],
+    }
 
 
 @dataclass
@@ -502,19 +680,65 @@ def load_column_token(token_dir: Path, series_id: str) -> dict:
     if (
         tokens.ndim != 3
         or tokens.shape[1:] != (N_COLS, D_TOKEN)
-        or tokens.dtype not in (np.float16, np.float32)
+        or tokens.dtype != np.float16
         or list(tokens.shape) != metadata.get("token_shape")
         or array_sha256(tokens) != metadata.get("token_sha256")
+        or metadata.get("token_dtype") != "float16"
+        or file_sha256(token_path) != metadata.get("token_file_sha256")
     ):
         raise P2InputError(f"{series_id}: token array fails its receipt")
     starts = np.asarray(metadata.get("view_starts"), dtype=np.int64)
     if len(starts) != len(tokens):
         raise P2InputError(f"{series_id}: token starts do not cover token windows")
+    phase1_starts = metadata.get("phase1_starts")
+    if (
+        not isinstance(phase1_starts, Mapping)
+        or phase1_starts.get("view_starts") != starts.tolist()
+        or phase1_starts.get("sha256") != starts_sha256(starts)
+        or metadata.get("phase1_starts_sha256") != starts_sha256(starts)
+        or metadata.get("window_order")
+            != "ascending_view_index_then_phase1_start"
+        or metadata.get("window_order_sha256") != window_order_sha256(starts)
+        or int(metadata.get("n_png_frames", -1)) != len(starts)
+        or metadata.get("decoded_image_sha256") != metadata.get("image_sha256")
+    ):
+        raise P2InputError(
+            f"{series_id}: token receipt lacks complete image/window provenance"
+        )
+    for field in (
+        "raw_series_sha256",
+        "normalized_series_sha256",
+        "png_bytes_sha256",
+        "decoded_image_sha256",
+        "renderer_sha256",
+        "renderer_program_sha256",
+        "weights_sha256",
+        "token_file_sha256",
+    ):
+        value = str(metadata.get(field, "")).lower()
+        if len(value) != 64 or any(ch not in "0123456789abcdef" for ch in value):
+            raise P2InputError(f"{series_id}: token receipt lacks valid {field}")
+    provenance = metadata.get("image_render_provenance")
+    if (
+        not isinstance(provenance, Mapping)
+        or provenance.get("mode") != "pinned_arm64_render_cache"
+        or str(provenance.get("host", "")).split(".", 1)[0] != "spark-3994"
+        or str(provenance.get("architecture", "")).lower()
+            not in {"aarch64", "arm64"}
+        or provenance.get("renderer_program_sha256")
+            != metadata.get("renderer_program_sha256")
+    ):
+        raise P2InputError(f"{series_id}: token receipt lacks pinned ARM64 renderer")
+    for field in ("cache_file_sha256", "cache_receipt_sha256"):
+        value = str(provenance.get(field, "")).lower()
+        if len(value) != 64 or any(ch not in "0123456789abcdef" for ch in value):
+            raise P2InputError(f"{series_id}: token receipt lacks valid {field}")
     return {
         "tokens": tokens,
         "starts": starts,
         "length": int(metadata["series_length"]),
         "token_sha256": str(metadata["token_sha256"]),
+        "metadata_file_sha256": file_sha256(meta_path),
         "metadata": metadata,
     }
 
@@ -541,6 +765,9 @@ __all__ = [
     "point_scores_to_column_rank_logits",
     "phase1_outer_selection",
     "require_context_stats_receipt",
+    "starts_sha256",
+    "validate_complete_token_aggregate_receipt",
+    "window_order_sha256",
     "validate_context_stats",
     "validate_phase1_oof",
 ]

@@ -207,6 +207,7 @@ def run_nested_training(
     token_inputs_by_id: Mapping[str, Mapping],
     labels_by_id: Mapping[str, np.ndarray],
     phase1_result_sha256: str | None = None,
+    token_aggregate_receipt: Path | None = None,
     recipe=None,
     seeds: Sequence[int] = SEEDS,
     modes: Sequence[str] = MODES,
@@ -225,6 +226,21 @@ def run_nested_training(
         )
     if len(ids) != len(set(ids)) or not ids:
         raise ValueError("nested Phase-2 cohort must have unique IDs")
+    if allow_synthetic_context and len(ids) == 589:
+        raise ValueError(
+            "synthetic-context bypass is forbidden for the formal 589-ID cohort"
+        )
+    token_receipt = None
+    if not allow_synthetic_context:
+        if token_aggregate_receipt is None:
+            raise ValueError(
+                "real Phase-2 training requires the complete 589-ID token receipt"
+            )
+        token_receipt = data.validate_complete_token_aggregate_receipt(
+            token_aggregate_receipt,
+            expected_ids=ids,
+            token_inputs_by_id=token_inputs_by_id,
+        )
     missing = set(ids) - set(labels_by_id)
     if missing:
         raise ValueError(f"label loader misses {len(missing)} Phase-2 cohort IDs")
@@ -238,6 +254,7 @@ def run_nested_training(
     all_gates = {name: {} for name in modes if name != "APP"}
     baseline_scores = {"P1": {}, "B0": {}}
     expert_names_by_id = {}
+    identical_expert_slots_by_id = {}
     fold_receipts = []
     training_rows = []
     fold_assignments = {}
@@ -288,6 +305,16 @@ def run_nested_training(
             baseline_scores["P1"][sid] = p1_scores[sid]
             baseline_scores["B0"][sid] = b0_scores[sid]
             expert_names_by_id[sid] = list(fold_inputs[sid].expert_names)
+            identical_expert_slots_by_id[sid] = bool(
+                np.array_equal(
+                    fold_inputs[sid].expert_logits[..., 0],
+                    fold_inputs[sid].expert_logits[..., 1],
+                )
+                and np.array_equal(
+                    fold_inputs[sid].sequence_stats[:3],
+                    fold_inputs[sid].sequence_stats[3:],
+                )
+            )
         baseline_path = output_dir / "baseline_scores" / f"fold_{fold}.npz"
         baseline_sha = _save_score(
             baseline_path,
@@ -314,6 +341,12 @@ def run_nested_training(
                 "R": oof_rows[sorted(test_ids)[0]]["selected_R"],
                 "T": oof_rows[sorted(test_ids)[0]]["selected_T"],
                 "H": oof_rows[sorted(test_ids)[0]]["selected_H"],
+            },
+            "phase1_selection_applied_to_train_and_test": {
+                "selection": data.phase1_outer_selection(
+                    phase1_result, fold, oof_rows, records
+                ),
+                "input_ids_sha256": data.id_list_sha256(ids),
             },
             "fixed_expert_names": {
                 sid: list(fold_inputs[sid].expert_names) for sid in sorted(test_ids)
@@ -362,6 +395,7 @@ def run_nested_training(
         "cohort_ids_sha256": data.id_list_sha256(ids),
         "phase1_result_schema": phase1_result.get("schema"),
         "phase1_result_sha256": phase1_result_sha256,
+        "token_aggregate_receipt": token_receipt,
         "context_receipt": dict(context_receipt),
         "folds": fold_receipts,
         "training": training_rows,
@@ -369,6 +403,7 @@ def run_nested_training(
         "gate_files": gate_files,
         "baseline_score_files": {},
         "expert_names_by_id": expert_names_by_id,
+        "identical_expert_slots_by_id": identical_expert_slots_by_id,
         "recipe": recipe.receipt() if recipe is not None else {
             "synthetic_injected_trainer": True,
         },
@@ -399,6 +434,7 @@ def run_nested_training(
         "gates_by_mode": all_gates,
         "baseline_scores": baseline_scores,
         "expert_names_by_id": expert_names_by_id,
+        "identical_expert_slots_by_id": identical_expert_slots_by_id,
     }
 
 
@@ -410,6 +446,7 @@ def train_final_models(
     token_inputs_by_id: Mapping[str, Mapping],
     labels_by_id: Mapping[str, np.ndarray],
     phase1_result_sha256: str | None = None,
+    token_aggregate_receipt: Path | None = None,
     recipe=None,
     seeds: Sequence[int] = SEEDS,
     modes: Sequence[str] = MODES,
@@ -422,9 +459,24 @@ def train_final_models(
     ids = [str(row["id"]) for row in records]
     if recipe is None:
         recipe = _default_recipe()
+    if allow_synthetic_context and len(ids) == 589:
+        raise ValueError(
+            "synthetic-context bypass is forbidden for the formal 589-ID cohort"
+        )
     if not allow_synthetic_context and not phase1_result_sha256:
         raise ValueError(
             "real final training must be bound to the frozen Phase-1 result SHA-256"
+        )
+    token_receipt = None
+    if not allow_synthetic_context:
+        if token_aggregate_receipt is None:
+            raise ValueError(
+                "real final training requires the complete 589-ID token receipt"
+            )
+        token_receipt = data.validate_complete_token_aggregate_receipt(
+            token_aggregate_receipt,
+            expected_ids=ids,
+            token_inputs_by_id=token_inputs_by_id,
         )
     inputs, _p1_scores, _b0_scores = data.build_final_inputs(
         records,
@@ -467,6 +519,7 @@ def train_final_models(
         ),
         "cohort_ids_sha256": data.id_list_sha256(ids),
         "phase1_result_sha256": phase1_result_sha256,
+        "token_aggregate_receipt": token_receipt,
         "phase1_final_selection": phase1_result["final"]["selected"],
         "fixed_expert_names": {
             sid: list(inputs[sid].expert_names) for sid in sorted(inputs)

@@ -304,6 +304,7 @@ def load_render_cache(
     expected_names = [_image_entry_name(i) for i in range(n_views)]
     from PIL import Image
 
+    png_sha256_by_view = []
     try:
         with zipfile.ZipFile(archive_path, mode="r") as archive:
             names = archive.namelist()
@@ -313,10 +314,11 @@ def load_render_cache(
                     "or unexpected"
                 )
             for index, name in enumerate(expected_names):
-                with archive.open(name, mode="r") as payload:
-                    with Image.open(payload) as image:
-                        image.load()
-                        rgb = np.asarray(image.convert("RGB"), dtype=np.uint8)
+                payload = archive.read(name)
+                png_sha256_by_view.append(hashlib.sha256(payload).hexdigest())
+                with Image.open(io.BytesIO(payload)) as image:
+                    image.load()
+                    rgb = np.asarray(image.convert("RGB"), dtype=np.uint8)
                 if rgb.shape != (240, 240, 3):
                     raise ValueError(
                         f"{series_id}: cache frame {index} has shape {rgb.shape}"
@@ -335,6 +337,11 @@ def load_render_cache(
             f"{series_id}: decoded render-cache image SHA mismatch "
             f"({observed_image_sha256} != {expected_image_sha256})"
         )
+    metadata["png_bytes_sha256_by_view"] = png_sha256_by_view
+    metadata["png_bytes_sha256"] = hashlib.sha256(
+        "".join(png_sha256_by_view).encode("ascii")
+    ).hexdigest()
+    metadata["decoded_image_sha256"] = observed_image_sha256
     return images, metadata
 
 

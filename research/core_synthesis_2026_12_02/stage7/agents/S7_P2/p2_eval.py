@@ -136,21 +136,52 @@ def classify_p2_effect(
     strata: Mapping[str, Mapping],
 ) -> str:
     """Apply PREREG_S7_P2 §4 decision thresholds in fail-closed order."""
-    estimate = float(delta["delta"])
-    low = float(delta["ci95_low"])
-    high = float(delta["ci95_high"])
-    ucr = strata["UCR"]
-    if high < 0.0 or float(ucr["ci95_high"]) < -0.05:
+    required = set(STRATA)
+    if not isinstance(strata, Mapping) or set(strata) != required:
+        raise P2EvaluationError(
+            f"P2 decision requires exactly these strata: {sorted(required)}"
+        )
+
+    def validate_summary(name: str, summary: Mapping) -> tuple[float, float, float]:
+        if not isinstance(summary, Mapping):
+            raise P2EvaluationError(f"{name}: decision summary is missing")
+        try:
+            estimate = float(summary["delta"])
+            low = float(summary["ci95_low"])
+            high = float(summary["ci95_high"])
+            n_series = int(summary["n_series"])
+            n_groups = int(summary["n_groups"])
+        except (KeyError, TypeError, ValueError, OverflowError) as exc:
+            raise P2EvaluationError(
+                f"{name}: decision summary lacks finite estimates, CI, or counts"
+            ) from exc
+        if (
+            not np.isfinite((estimate, low, high)).all()
+            or low > high
+            or n_series <= 0
+            or n_groups <= 0
+        ):
+            raise P2EvaluationError(
+                f"{name}: empty/non-finite decision summary or invalid CI"
+            )
+        return estimate, low, high
+
+    estimate, low, high = validate_summary("overall", delta)
+    validated_strata = {
+        name: validate_summary(name, strata[name]) for name in STRATA
+    }
+    ucr_estimate, ucr_low, ucr_high = validated_strata["UCR"]
+    if high < 0.0 or ucr_high < -0.05:
         return "READOUT_HARMFUL"
     other_strata_ok = all(
-        float(strata[name]["delta"]) >= -0.03
+        validated_strata[name][0] >= -0.03
         for name in ("TSB-MULTI", "TSB-SINGLE")
     )
     effective = (
         estimate >= 0.02
         and low > 0.0
-        and float(ucr["delta"]) >= -0.02
-        and float(ucr["ci95_low"]) > -0.05
+        and ucr_estimate >= -0.02
+        and ucr_low > -0.05
         and other_strata_ok
     )
     if effective:
@@ -240,6 +271,7 @@ def summarize_oof(
     seed_scores_by_mode: Mapping[
         str, Mapping[int, Mapping[str, np.ndarray]]
     ] | None = None,
+    identical_expert_slots_by_id: Mapping[str, bool] | None = None,
 ) -> dict:
     """Score P2/P1/B0 plus APP/gate-only and emit the registered decision."""
     if not {"P2", "APP", "gate-only", "P1", "B0"}.issubset(scores_by_method):
@@ -263,6 +295,12 @@ def summarize_oof(
         p2_p1["overall"], p2_p1["strata"]
     )
     descriptive = {}
+    required_p2_contrasts = {"P2_minus_B0": p2_b0}
+    for mode in ("APP", "gate-only"):
+        required_p2_contrasts[f"P2_minus_{mode}"] = summarize_contrast(
+            left_method="P2", right_method=mode, metric="VUS-PR",
+            metrics_by_method=metrics, records=records,
+        )
     for mode in ("APP", "gate-only"):
         descriptive[mode] = {
             "against_P1": summarize_contrast(
@@ -284,8 +322,18 @@ def summarize_oof(
             metrics_by_method=metrics, records=records,
         ),
     }
+    if gates_by_mode:
+        expected_ids = {str(row["id"]) for row in records}
+        if (
+            identical_expert_slots_by_id is None
+            or set(map(str, identical_expert_slots_by_id)) != expected_ids
+        ):
+            raise P2EvaluationError(
+                "gate reports require an identical-expert-slot flag for every ID"
+            )
     gate_report = summarize_gate_weights(
-        gates_by_mode or {}, records, expert_names_by_id or {}
+        gates_by_mode or {}, records, expert_names_by_id or {},
+        identical_expert_slots_by_id=identical_expert_slots_by_id or {},
     )
     seed_report = summarize_seed_scores(
         seed_scores_by_mode or {},
@@ -302,6 +350,7 @@ def summarize_oof(
         "cohort_n": len(records),
         "primary_P2_minus_P1": p2_p1,
         "secondary_P2_minus_B0": p2_b0,
+        "required_P2_contrasts": required_p2_contrasts,
         "descriptive": descriptive,
         "method_performance": summarize_method_performance(metrics, records),
         "gate_weights": gate_report,
@@ -365,6 +414,8 @@ def summarize_gate_weights(
     gates_by_mode: Mapping[str, Mapping[str, np.ndarray]],
     records: Sequence[Mapping],
     expert_names_by_id: Mapping[str, Sequence[str]],
+    *,
+    identical_expert_slots_by_id: Mapping[str, bool] | None = None,
 ) -> dict:
     records_by_id = {str(row["id"]): row for row in records}
     output = {}
@@ -381,6 +432,26 @@ def summarize_gate_weights(
                 raise P2EvaluationError(f"{sid}/{mode}: gate names/weights mismatch")
             if not np.isclose(values.sum(), 1.0, atol=1e-6):
                 raise P2EvaluationError(f"{sid}/{mode}: gate weights do not sum to one")
+            identical = bool(
+                (identical_expert_slots_by_id or {}).get(sid, False)
+            )
+            if identical:
+                if len(expert_names_by_id.get(sid, ())) != 2:
+                    raise P2EvaluationError(
+                        f"{sid}/{mode}: identical-slot flag requires two fixed experts"
+                    )
+                merged_name = "P1+B0 (merged identical experts)"
+                merged = float(values[0] + values[1])
+                if mode == "P2":
+                    values = np.asarray([merged, *values[2:]], dtype=np.float64)
+                    names = [merged_name, *names[2:]]
+                else:
+                    if len(values) != 2:
+                        raise P2EvaluationError(
+                            f"{sid}/{mode}: gate-only identical slots have invalid width"
+                        )
+                    values = np.asarray([merged], dtype=np.float64)
+                    names = [merged_name]
             for name, value in zip(names, values):
                 layers[(name, str(records_by_id[sid]["stratum"]))].append((sid, float(value)))
         mode_rows = {}
@@ -562,6 +633,7 @@ def write_evaluation_result(result: Mapping, output_dir: Path) -> dict:
 
 __all__ = [
     "P2EvaluationError",
+    "classify_p2_effect",
     "descriptive_candidate_budget",
     "official_metrics_by_id",
     "summarize_contrast",

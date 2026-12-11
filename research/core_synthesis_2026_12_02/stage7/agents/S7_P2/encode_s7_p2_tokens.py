@@ -36,7 +36,14 @@ if str(P1_DIR) not in sys.path:
 
 import encode_s7_tokens as common  # noqa: E402
 import s7_p1 as s7  # noqa: E402
-from p2_data import TOKEN_SCHEMA, array_sha256, id_file_stem  # noqa: E402
+from p2_data import (  # noqa: E402
+    TOKEN_AGGREGATE_SCHEMA,
+    TOKEN_SCHEMA,
+    array_sha256,
+    id_file_stem,
+    starts_sha256,
+    window_order_sha256,
+)
 import s7_p2_render_cache as render_cache  # noqa: E402
 
 WINDOW = 240
@@ -52,6 +59,7 @@ SLOT_CHOICES = (6, 7, 8, 9)
 LAB2_HOST_SHORTNAME = "uscc-lab"
 S4_METADATA_RECEIPT_SCHEMA = "s4-bench-s7p2-metadata-receipt-v1"
 A2_PARITY_RECEIPT_SCHEMA = "s7-p2-a2-lab2-parity-receipt-v1"
+LEGACY_TOKEN_SCHEMA = "s7-p2-column-token-v1"
 PHASE1_WORKFLOW_DIR = (
     Path.home() / "core2612/S7/out/S7_A3_G1_PILOT025_20261210"
 )
@@ -132,6 +140,16 @@ def validate_input_series_hashes(
             f"{series_id}: normalized-series SHA differs from the S7 manifest"
         )
     return observed_raw, observed_z
+
+
+def require_a2_arm64_render_cache(cached_render, *, series_id: str):
+    """Disallow x86_64 rendering fallback for S7-P2-A2 cache-only runs."""
+    if cached_render is None:
+        raise FileNotFoundError(
+            f"{series_id}: required validated ARM64 render cache is missing; "
+            "local rendering is disabled for S7-P2-A2"
+        )
+    return cached_render
 
 
 def assert_a2_lab2_host(hostname: str | None = None) -> str:
@@ -887,11 +905,14 @@ def validate_existing_token(
         tokens = np.load(token_path, mmap_mode="r", allow_pickle=False)
     except (OSError, ValueError, json.JSONDecodeError):
         return False
+    starts = np.asarray(metadata.get("view_starts", []), dtype=np.int64)
+    phase1_starts = metadata.get("phase1_starts")
+    png_sha256 = str(metadata.get("png_bytes_sha256", ""))
     return bool(
         metadata.get("schema") == TOKEN_SCHEMA
         and metadata.get("id") == str(series_id)
         and metadata.get("token_dtype") == str(tokens.dtype)
-        and tokens.dtype in (np.float16, np.float32)
+        and tokens.dtype == np.float16
         and tokens.shape == tuple(metadata.get("token_shape", ()))
         and tokens.shape[1:] == (N_COLS, D_TOKEN)
         and array_sha256(tokens) == metadata.get("token_sha256")
@@ -899,8 +920,123 @@ def validate_existing_token(
         and metadata.get("image_sha256") == image_sha256
         and metadata.get("manifest_sha256") == manifest_sha256
         and metadata.get("weights_sha256") == weight_sha256
-        and len(metadata.get("view_starts", [])) == len(tokens)
+        and len(starts) == len(tokens)
+        and isinstance(phase1_starts, dict)
+        and phase1_starts.get("view_starts") == starts.tolist()
+        and phase1_starts.get("sha256") == starts_sha256(starts)
+        and metadata.get("phase1_starts_sha256") == starts_sha256(starts)
+        and metadata.get("window_order")
+            == "ascending_view_index_then_phase1_start"
+        and metadata.get("window_order_sha256") == window_order_sha256(starts)
+        and re.fullmatch(r"[0-9a-f]{64}", png_sha256)
+        and int(metadata.get("n_png_frames", -1)) == len(tokens)
+        and metadata.get("decoded_image_sha256") == image_sha256
+        and isinstance(metadata.get("renderer_program_sha256"), str)
+        and len(metadata["renderer_program_sha256"]) == 64
     )
+
+
+def upgrade_existing_token_receipt(
+    output_dir: Path,
+    series_id: str,
+    *,
+    image_sha256: str,
+    raw_series_sha256: str,
+    normalized_series_sha256: str,
+    manifest_sha256: str,
+    weight_sha256: str,
+    starts: np.ndarray,
+    png_bytes_sha256: str,
+    n_png_frames: int,
+    renderer_sha256: str,
+    renderer_program_sha256: str,
+    image_render_provenance: Mapping,
+) -> dict | None:
+    """Rebind an intact legacy fp16 token to the A3 receipt using validated PNGs."""
+    token_path, meta_path = _token_paths(output_dir, series_id)
+    try:
+        metadata = json.loads(meta_path.read_text(encoding="utf-8"))
+        tokens = np.load(token_path, mmap_mode="r", allow_pickle=False)
+    except (OSError, ValueError, json.JSONDecodeError):
+        return None
+    starts = np.asarray(starts, dtype=np.int64)
+    if (
+        metadata.get("schema") != LEGACY_TOKEN_SCHEMA
+        or metadata.get("status") != "complete"
+        or metadata.get("id") != str(series_id)
+        or metadata.get("token_source") != "S4_BENCH.layer12.P.column_mean"
+        or tokens.dtype != np.float16
+        or tokens.ndim != 3
+        or tokens.shape != (len(starts), N_COLS, D_TOKEN)
+        or list(tokens.shape) != metadata.get("token_shape")
+        or metadata.get("token_dtype") != "float16"
+        or array_sha256(tokens) != metadata.get("token_sha256")
+        or file_sha256(token_path) != metadata.get("token_file_sha256")
+        or metadata.get("image_sha256") != image_sha256
+        or metadata.get("raw_series_sha256") != raw_series_sha256
+        or metadata.get("normalized_series_sha256") != normalized_series_sha256
+        or metadata.get("manifest_sha256") != manifest_sha256
+        or metadata.get("weights_sha256") != weight_sha256
+        or str(metadata.get("upstream_commit", ""))[:7]
+            != render_cache.S4_UPSTREAM_COMMIT
+        or metadata.get("encoder_version")
+            != f"ViT-B-16-plus-240@{metadata.get('upstream_commit')}"
+        or len(str(metadata.get("s4_artifact_file_sha256", ""))) != 64
+        or metadata.get("view_starts") != starts.tolist()
+        or not np.array_equal(
+            starts,
+            np.arange(
+                0,
+                max(0, int(metadata.get("series_length", 0)) - WINDOW + 1),
+                STRIDE,
+                dtype=np.int64,
+            ),
+        )
+        or len(png_bytes_sha256) != 64
+        or n_png_frames != len(starts)
+    ):
+        return None
+    if (
+        image_render_provenance.get("mode") != "pinned_arm64_render_cache"
+        or str(image_render_provenance.get("host", "")).split(".", 1)[0]
+            != render_cache.CACHE_HOST
+        or str(image_render_provenance.get("architecture", "")).lower()
+            not in {"aarch64", "arm64"}
+        or image_render_provenance.get("renderer_program_sha256")
+            != renderer_program_sha256
+        or image_render_provenance.get("png_bytes_sha256") != png_bytes_sha256
+        or int(image_render_provenance.get("n_png_frames", -1)) != n_png_frames
+        or any(
+            not re.fullmatch(
+                r"[0-9a-f]{64}",
+                str(image_render_provenance.get(field, "")).lower(),
+            )
+            for field in ("cache_file_sha256", "cache_receipt_sha256")
+        )
+    ):
+        return None
+    upgraded = dict(metadata)
+    upgraded.update({
+        "schema": TOKEN_SCHEMA,
+        "phase1_starts": {
+            "source": "frozen S7-P1 240/60 all-window geometry",
+            "view_starts": starts.tolist(),
+            "sha256": starts_sha256(starts),
+        },
+        "phase1_starts_sha256": starts_sha256(starts),
+        "window_order": "ascending_view_index_then_phase1_start",
+        "window_order_sha256": window_order_sha256(starts),
+        "png_bytes_sha256": png_bytes_sha256,
+        "n_png_frames": int(n_png_frames),
+        "decoded_image_sha256": image_sha256,
+        "renderer_sha256": renderer_sha256,
+        "renderer_program_sha256": renderer_program_sha256,
+        "image_render_provenance": dict(image_render_provenance),
+        "a3_receipt_upgrade": "validated existing fp16 token plus pinned ARM64 PNG cache",
+        "token_file_sha256": file_sha256(token_path),
+    })
+    atomic_json(meta_path, upgraded)
+    return upgraded
 
 
 def encode_one(
@@ -991,6 +1127,9 @@ def encode_one(
         "host": socket.gethostname(),
         "architecture": platform.machine().lower(),
         "renderer_sha256": file_sha256(args.harness_dir / "s4_vit4ts.py"),
+        "renderer_program_sha256": file_sha256(
+            args.harness_dir / "s4_vit4ts.py"
+        ),
         "cache_file_sha256": None,
         "cache_receipt_sha256": None,
     }
@@ -1009,6 +1148,10 @@ def encode_one(
                 n_views=n_views,
                 scratch_dir=work_path / "cached_images",
             )
+        if args.a2_lab2:
+            cached_render = require_a2_arm64_render_cache(
+                cached_render, series_id=sid
+            )
         if cached_render is None:
             z, images = s4_vit4ts.render_views(
                 x, preprocess, draw_image, 0.1, work_path / "render"
@@ -1025,6 +1168,9 @@ def encode_one(
                 "render_method": cache_metadata["provenance"]["render_method"],
                 "renderer_program_sha256": (
                     cache_metadata["provenance"]["renderer_program_sha256"]
+                ),
+                "renderer_sha256": file_sha256(
+                    args.harness_dir / "s4_vit4ts.py"
                 ),
                 "cache_file_sha256": cache_metadata["cache_file_sha256"],
                 "cache_receipt_sha256": file_sha256(
@@ -1044,6 +1190,67 @@ def encode_one(
                 f"({observed_image_sha} != {image_sha256}); preserve the gate "
                 "and provide a validated ARM64 render cache from spark-3994"
             )
+        if cached_render is not None:
+            png_hashes = cache_metadata.get("png_bytes_sha256_by_view", [])
+        else:
+            png_hashes = [
+                hashlib.sha256(render_cache._png_for_image(image)).hexdigest()
+                for image in images
+            ]
+        if len(png_hashes) != len(starts) or any(
+            not re.fullmatch(r"[0-9a-f]{64}", str(value))
+            for value in png_hashes
+        ):
+            raise ValueError(f"{sid}: PNG-byte hashes do not cover render windows")
+        png_bytes_sha256 = hashlib.sha256(
+            "".join(png_hashes).encode("ascii")
+        ).hexdigest()
+        renderer_program_sha256 = str(
+            image_render_provenance.get("renderer_program_sha256", "")
+        ).lower()
+        if not re.fullmatch(r"[0-9a-f]{64}", renderer_program_sha256):
+            raise ValueError(f"{sid}: invalid renderer program SHA-256")
+        image_render_provenance["png_bytes_sha256"] = png_bytes_sha256
+        image_render_provenance["n_png_frames"] = len(png_hashes)
+        upgraded = upgrade_existing_token_receipt(
+            args.output_dir,
+            sid,
+            image_sha256=image_sha256,
+            raw_series_sha256=raw_sha,
+            normalized_series_sha256=normalized_sha,
+            manifest_sha256=manifest_sha256,
+            weight_sha256=weight_sha256,
+            starts=starts,
+            png_bytes_sha256=png_bytes_sha256,
+            n_png_frames=len(png_hashes),
+            renderer_sha256=file_sha256(args.harness_dir / "s4_vit4ts.py"),
+            renderer_program_sha256=renderer_program_sha256,
+            image_render_provenance=image_render_provenance,
+        )
+        if upgraded is not None:
+            common.append_jsonl(args.central_ledger, {
+                "event": "s7_p2_token_receipt_upgrade",
+                "run_id": run_id,
+                "id": sid,
+                "token_sha256": upgraded["token_sha256"],
+                "token_file_sha256": upgraded["token_file_sha256"],
+                "png_bytes_sha256": upgraded["png_bytes_sha256"],
+                "decoded_image_sha256": upgraded["decoded_image_sha256"],
+                "phase1_starts_sha256": upgraded["phase1_starts_sha256"],
+                "renderer_program_sha256": renderer_program_sha256,
+                "weights_sha256": weight_sha256,
+            })
+            return {
+                "id": sid,
+                "status": "receipt_upgraded",
+                "token_sha256": upgraded["token_sha256"],
+                "gpu_peak_reserved_fraction": float(
+                    upgraded.get("gpu_peak_reserved_fraction", 0.0)
+                ),
+                "memory_fraction": float(
+                    upgraded.get("memory_fraction", 0.0)
+                ),
+            }
         tokens = np.empty((n_views, N_COLS, D_TOKEN), dtype=np.float32)
         forward_batches = []
         observed_memory_fraction = 0.0
@@ -1144,6 +1351,17 @@ def encode_one(
         "token_file_sha256": file_sha256(token_path),
         "series_length": int(len(x)),
         "view_starts": starts.tolist(),
+        "phase1_starts": {
+            "source": "frozen S7-P1 240/60 all-window geometry",
+            "view_starts": starts.tolist(),
+            "sha256": starts_sha256(starts),
+        },
+        "phase1_starts_sha256": starts_sha256(starts),
+        "window_order": "ascending_view_index_then_phase1_start",
+        "window_order_sha256": window_order_sha256(starts),
+        "png_bytes_sha256": png_bytes_sha256,
+        "n_png_frames": len(png_hashes),
+        "decoded_image_sha256": observed_image_sha,
         "image_sha256": image_sha256,
         "raw_series_sha256": raw_sha,
         "normalized_series_sha256": normalized_sha,
@@ -1155,6 +1373,7 @@ def encode_one(
         "encoder_version": f"ViT-B-16-plus-240@{upstream_commit}",
         "weights_sha256": weight_sha256,
         "renderer_sha256": file_sha256(args.harness_dir / "s4_vit4ts.py"),
+        "renderer_program_sha256": renderer_program_sha256,
         "image_render_provenance": image_render_provenance,
         "encoder_program_sha256": file_sha256(Path(__file__)),
         "s4_metadata_receipt_sha256": getattr(
@@ -1240,8 +1459,8 @@ def _parse_args(argv=None):
         "--s4-render-cache-dir",
         type=Path,
         help=(
-            "optional validated lossless PNG cache rendered on the original "
-            "ARM64 S4 host; used only when available for a selected ID"
+            "validated lossless PNG caches rendered on the original ARM64 S4 "
+            "host; required for S7-P2-A2 lab2 encoding"
         ),
     )
     parser.add_argument(
@@ -1278,7 +1497,7 @@ def _parse_args(argv=None):
     )
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--batch-reserve-seconds", type=int, default=75)
-    parser.add_argument("--token-dtype", choices=("fp16", "fp32"), default="fp16")
+    parser.add_argument("--token-dtype", choices=("fp16",), default="fp16")
     parser.add_argument("--ids", nargs="*")
     parser.add_argument(
         "--phase1-complete-receipt",
@@ -1318,7 +1537,12 @@ def main(argv=None) -> int:
                     "--a2-lab2 requires --a2-parity-receipt except for an "
                     "exact three-ID parity run"
                 )
-        if args.s4_render_cache_dir is not None and not args.s4_render_cache_dir.is_dir():
+        if args.s4_render_cache_dir is None:
+            raise ValueError(
+                "--a2-lab2 requires --s4-render-cache-dir; local rendering "
+                "fallback is disabled"
+            )
+        if not args.s4_render_cache_dir.is_dir():
             raise ValueError("--s4-render-cache-dir must be an existing directory")
     else:
         if args.s4_render_cache_dir is not None:
@@ -1601,12 +1825,27 @@ def write_aggregate_receipt(
         except (OSError, json.JSONDecodeError):
             complete = False
             continue
+        required_a3_metadata = (
+            "decoded_image_sha256",
+            "raw_series_sha256",
+            "normalized_series_sha256",
+            "png_bytes_sha256",
+            "n_png_frames",
+            "phase1_starts",
+            "phase1_starts_sha256",
+            "window_order",
+            "window_order_sha256",
+            "renderer_program_sha256",
+            "image_render_provenance",
+        )
         if (
             not token_path.is_file()
+            or metadata.get("schema") != TOKEN_SCHEMA
             or metadata.get("id") != sid
             or metadata.get("status") != "complete"
             or not metadata.get("token_sha256")
             or not metadata.get("token_file_sha256")
+            or any(metadata.get(field) in (None, "", {}) for field in required_a3_metadata)
         ):
             complete = False
             continue
@@ -1614,16 +1853,28 @@ def write_aggregate_receipt(
             "id": sid,
             "token_file": token_path.name,
             "token_file_sha256": metadata["token_file_sha256"],
+            "token_metadata_file_sha256": file_sha256(meta_path),
             "token_sha256": metadata["token_sha256"],
             "image_sha256": metadata["image_sha256"],
+            "decoded_image_sha256": metadata["decoded_image_sha256"],
+            "raw_series_sha256": metadata["raw_series_sha256"],
+            "normalized_series_sha256": metadata["normalized_series_sha256"],
+            "png_bytes_sha256": metadata["png_bytes_sha256"],
+            "n_png_frames": metadata["n_png_frames"],
             "series_length": metadata["series_length"],
             "token_shape": metadata["token_shape"],
             "token_dtype": metadata["token_dtype"],
+            "view_starts": metadata["view_starts"],
+            "phase1_starts": metadata["phase1_starts"],
+            "phase1_starts_sha256": metadata["phase1_starts_sha256"],
+            "window_order": metadata["window_order"],
+            "window_order_sha256": metadata["window_order_sha256"],
             "host": metadata["host"],
             "encoder_version": metadata["encoder_version"],
             "upstream_commit": metadata["upstream_commit"],
             "weights_sha256": metadata["weights_sha256"],
             "renderer_sha256": metadata["renderer_sha256"],
+            "renderer_program_sha256": metadata["renderer_program_sha256"],
             "image_render_provenance": metadata.get(
                 "image_render_provenance", {}
             ),
@@ -1636,8 +1887,14 @@ def write_aggregate_receipt(
     )
     upstream_commits = sorted({str(entry["upstream_commit"]) for entry in entries})
     weight_hashes = sorted({str(entry["weights_sha256"]) for entry in entries})
+    renderer_program_hashes = sorted(
+        {str(entry["renderer_program_sha256"]) for entry in entries}
+    )
+    renderer_hashes = sorted(
+        {str(entry["renderer_sha256"]) for entry in entries}
+    )
     result = {
-        "schema": "s7-p2-column-token-aggregate-receipt-v1",
+        "schema": TOKEN_AGGREGATE_SCHEMA,
         "status": "complete" if complete and len(entries) == len(records) else "partial",
         "n_requested": len(records),
         "n_complete": len(entries),
@@ -1660,6 +1917,16 @@ def write_aggregate_receipt(
         ),
         "weights_sha256": (
             weight_hashes[0] if len(weight_hashes) == 1 else weight_hashes
+        ),
+        "renderer_program_sha256": (
+            renderer_program_hashes[0]
+            if len(renderer_program_hashes) == 1
+            else renderer_program_hashes
+        ),
+        "renderer_sha256": (
+            renderer_hashes[0]
+            if len(renderer_hashes) == 1
+            else renderer_hashes
         ),
         "entries": entries,
         "created_utc": utc_now(),
