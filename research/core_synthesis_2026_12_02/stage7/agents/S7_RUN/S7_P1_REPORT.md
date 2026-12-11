@@ -116,3 +116,26 @@
   remain gated on full encode success. Retry10c measured throughput gives a
   provisional ETA of about `31 h`. No candidate metrics, unlock file, commit,
   or push.
+
+### Resource-pause handover hardening — 2026-12-11 01:40 UTC
+
+- Updated only external controller/workflow files outside frozen `S7_P1/`.
+  Retry10e encode now pauses active workers at their checkpoints on resource
+  violations, waits 120 seconds between gate checks, and resumes queued shards;
+  worker/tool failures without scoring-failed IDs are retried. The GPU
+  three-shard ceiling counts only `S7_P1_STREAM`; every GPU process, including
+  other S7 agents such as `S7_P2`, remains in the declared-fraction sum.
+- Retry10e H CPU and B0 parity resource-gate waits/retries use 120-second
+  intervals; parity resource interruptions resume with fresh attempt outputs.
+  The existing fail-fast watcher continues to stop on per-ID scoring failures.
+- Retry10d's Python process had already loaded its original controller before
+  the edit. Its workflow/controller and three workers (`2195945–2195947`) were
+  left untouched. External handover supervisor PID `2255855` now watches the
+  run; only if retry10d exits with a logged resource stop and no failed IDs,
+  it launches the patched retry10e checkpoint-resume workflow and fail-fast
+  watcher. It does not restart on scoring or frozen-tree integrity failures.
+- Retry10e controller/workflow compile preflight passed; current frozen-tree
+  SHA is unchanged at
+  `08e35c1d6c1edc08a2e7b2e7e76ab1cf5b8834d9cea9da7bc0a07b703192592a`.
+  At verification, retry10d remained active with 3 workers, `134/589`
+  complete encodes, no failed IDs, and 43 GiB available RAM. No commit/push.

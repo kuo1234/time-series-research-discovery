@@ -112,3 +112,41 @@ FIX_BEFORE_UNLOCK
 §6.1、§6.2 與敏感度融合修正通過複審；§7 的當前 manifest ID 集合重驗缺口仍在。修正並補測前，不應簽發 unlock file。本輪未解鎖。
 
 FIX_BEFORE_UNLOCK
+
+## 第三輪（R11 修正）
+
+審查日期：2026-12-11。目標為 S7_A4 最新提交 `fb97f87`，依 R11 §5 複核 5C、5D、5A 與九項 unlock bindings。唯讀比對程式及測試；未執行任何指標，未改 `S7_P1/` 或 `S7_A4/`，未中斷全池 encode，未 commit／push。
+
+### R11-5C：exec 的 metric 路徑
+
+**結論：在現有 `s4_metrics.py` 與相同 Python／第三方套件環境下，數值路徑等價。**
+
+`load_s4_metrics_module()` 先雜湊 `--metrics-dir/s4_metrics.py` 位元組，再以相同位元組 `compile`／`exec`，而 parity 輸入指紋也取自這個路徑。S7_P1 parity 由 `--harness-dir` 正常 import；CLI 會拒絕兩個目錄內內容不同的同名檔。即使兩路徑不同但內容相同，現行 `s4_metrics.py` 沒有相對 import，也沒有以 `__name__`、`__package__` 或 `__spec__` 決定 metric 行為；唯一的 `__name__` 分支是 CLI 的 `__main__` guard。`__file__` 被設為已驗證來源路徑，僅在 CLI 主程式記錄 code SHA 時使用，不參與 `evaluate_one()` 計算。模組全域是常數及函式；evaluator 與 label loader 共用同一個 exec 模組物件，沒有發現會使 exec／正常 import 改變數值的全域狀態差異。A4 與 P1 的 method 名稱不同，但 `evaluate_one()` 對名稱只作輸出標記，不影響分數。
+
+仍須遵守報告 §10 的邊界：第三方套件版本不是這次新增的 binding；這不構成 exec 與 import 的差異，但 parity 與後續執行必須使用核准的同一環境。
+
+### R11-5D：receipt 陣列是否就是 evaluator 輸入、以及耗時
+
+**結論：是，canonical array bytes 與 evaluator 送入 `evaluate_one()` 的值逐位元相同。**
+
+receipt 與 evaluator 都呼叫同一已驗證 `s4_metrics.load_record()`。receipt 對 `record["x"]` 轉成 C-contiguous `float64` 後雜湊、對 `record["label"]` 轉成 C-contiguous `uint8` 後雜湊；evaluator 正是以 `np.asarray(..., dtype=np.float64/uint8)` 傳入這兩種 dtype。shape、原始 dtype、長度也一併綁定。Phase 1 在任何候選計算前完整驗 receipt，之後 `VerifiedRecordLoader` 每次載入再驗 canonical array digest。NPZ 檔 SHA 在凍結與前置完整驗證時另核對；它沒有取代 array digest。
+
+只讀 stat 遠端實際資料：589 個 eligible ID 加上 Eva-350 歷史表額外 7 個 ID，共 **596 個 NPZ、85.19 MiB，無缺檔**（目錄共 1,120 個 NPZ）。凍結器逐檔載入陣列並另讀取 NPZ 計算 SHA；依此資料量，估計約 **1–3 分鐘**，保守預留 5 分鐘。這是容量推估，沒有實際執行凍結器或量測；Phase 1 前置完整驗證還會再做一輪。
+
+### R11-5A：x30 mismatch 診斷
+
+**結論：主計算與 S7_P1 reducer 的容量／分母判斷及 fallback 一致；R2 僅提供上下界合理。**
+
+診斷直接使用凍結的 `s7.x30_topk_capacity()`，並以同一 float32 `ceil(n_valid * .3)` 判斷容量不足；B0、R1a 的合法參考數、R1b 的合法 block 數及少於 3 個單位時回退 B0 的規則，均對應 `score_reference_scheme()`／`score_patch_grid_variant_specs()`。R2 清洗所刪除的是依 token raw-x30 排序的未知子集，故依合法／非法 reference 數給下界與上界；生產路徑的 raw features／scores 有有限值檢查，符合其固定刪除數假設。現有測試有將非 R2 flags 逐 query 對 reducer 比較，以及驗 R2 區間包住實際合成 reducer 結果；尚無 589 條的實際診斷輸出。
+
+一處需精確解讀：`R1b-k3` 沒有自身的 x30 reduction，但若 legal blocks 少於 3，S7_P1 會回退到 B0；診斷也會在該分支繼承 `b0_bad`。因此「R1b-k3 一律為 0」只能描述沒有 fallback 時，不是普遍保證。程式有計入 fallback，並未發現 reducer 不一致；全池診斷完成時應照實報告其值，不應預先寫死為零。
+
+### 九項 unlock bindings 與全池產物
+
+**結論：新增 bindings 不會自行使目前 store 或 parity 失效；舊的五項 unlock 檔則會按預期失效。**
+
+Phase 1 重新計算並要求九項值：P1／A4 tree、store fingerprint、parity JSON、cohort IDs、實際執行的 metric module、目前 parity-input 字典、data manifest、parity 後產生的 data receipt。當 store／parity 確實對應凍結的 P1 tree 與目前輸入，且全池 parity 通過後以同一 manifest、metrics source 產生 receipt，這些值會綁定既有產物，而非重寫或改判它們。新 A4 tree 與 receipt 會要求主模型簽發新的九項 unlock；不可沿用舊解鎖檔。
+
+因此本次程式複審無須先修 S7_A4；仍須等全池 B0 parity 589/589 通過、凍結並驗證 receipt，再由主模型簽發綁定九項的解鎖檔。未計算候選臂指標。
+
+READY_FOR_UNLOCK_AFTER_PARITY

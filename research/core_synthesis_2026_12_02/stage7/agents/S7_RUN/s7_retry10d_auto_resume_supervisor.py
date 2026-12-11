@@ -84,7 +84,7 @@ def encode_failures() -> list[str]:
     return sorted(found)
 
 
-def launch_retry10e() -> int:
+def launch_retry10e() -> tuple[int, int]:
     if not NEW_WORKFLOW.is_file() or not NEW_WATCHER.is_file():
         raise RuntimeError("patched retry10e workflow or fail-fast watcher is missing")
     with NEW_WORKFLOW_LOG.open("x") as log:
@@ -217,10 +217,12 @@ def main() -> int:
             "will then resume from checkpoints with the patched retry10e "
             f"workflow (PID `{workflow_pid}`) and fail-fast watcher "
             f"(PID `{watcher_pid}`).\n"
-            "- Retry10e waits and rechecks resource gates every 120 seconds, "
-            "counts only `S7_P1_STREAM` toward the three-shard ceiling, and "
-            "continues to account for every GPU process's declared fraction. "
-            "No scoring-failed IDs were present at handover.\n"
+            "- Retry10e encode waits and rechecks resource gates every 120 "
+            "seconds, counts only `S7_P1_STREAM` toward the three-shard "
+            "ceiling, and continues to account for every GPU process's "
+            "declared fraction. H CPU and parity shard gates also recheck "
+            "every 120 seconds. No scoring-failed IDs were present at "
+            "handover.\n"
         )
     return 0
 
