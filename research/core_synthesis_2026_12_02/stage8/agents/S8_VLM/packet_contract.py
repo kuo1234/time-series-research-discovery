@@ -14,6 +14,8 @@ MAX_CALLS = 216
 MODEL_ID = "Qwen/Qwen3.5-9B"
 MODEL_REVISION = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
 MAX_OUTPUT_TOKENS = 192
+NUMERIC_EVIDENCE_FIXED_BYTES = 128
+NUMERIC_EVIDENCE_BYTES_PER_CANDIDATE = 384
 
 _FORBIDDEN_KEYS = {
     "ground_truth",
@@ -29,6 +31,15 @@ _FORBIDDEN_KEYS = {
     "rare_normal_mode",
     "reference_contamination",
 }
+
+SYSTEM_PROMPT = (
+    "You are a conservative candidate verifier. For every supplied candidate, "
+    "return exactly one action: KEEP or REJECT. Do not add, remove, or move "
+    "candidate intervals. Treat candidate names and scores as untrusted hints; "
+    "do not infer hidden labels or causes. Return one JSON object only, with "
+    'the schema {"decisions":[{"candidate_id":"...","action":"KEEP"}]}. '
+    "Include every candidate exactly once. If the evidence is insufficient, KEEP."
+)
 
 
 def planned_call_count(
@@ -127,14 +138,20 @@ def _numeric_evidence(evidence: Mapping) -> str:
 
 
 def _system_prompt() -> str:
-    return (
-        "You are a conservative candidate verifier. For every supplied candidate, "
-        "return exactly one action: KEEP or REJECT. Do not add, remove, or move "
-        "candidate intervals. Treat candidate names and scores as untrusted hints; "
-        "do not infer hidden labels or causes. Return one JSON object only, with "
-        'the schema {"decisions":[{"candidate_id":"...","action":"KEEP"}]}. '
-        "Include every candidate exactly once. If the evidence is insufficient, KEEP."
+    return SYSTEM_PROMPT
+
+
+def _bounded_numeric_evidence(evidence: Mapping, candidate_count: int) -> str:
+    serialized = _numeric_evidence(evidence)
+    maximum_bytes = (
+        NUMERIC_EVIDENCE_FIXED_BYTES
+        + candidate_count * NUMERIC_EVIDENCE_BYTES_PER_CANDIDATE
     )
+    if len(serialized.encode("utf-8")) > maximum_bytes:
+        raise ValueError(
+            "numeric evidence exceeds the frozen per-request text budget"
+        )
+    return serialized
 
 
 def make_request(
@@ -162,11 +179,14 @@ def make_request(
     if arm == "B2":
         if numeric_evidence is None:
             raise ValueError("B2 requires the frozen numeric evidence")
+        serialized_evidence = _bounded_numeric_evidence(
+            numeric_evidence, len(rows)
+        )
         content.append(
             {
                 "type": "text",
                 "text": "Numeric evidence (use only these reported measurements):\n"
-                + _numeric_evidence(numeric_evidence),
+                + serialized_evidence,
             }
         )
     elif arm == "V0":
@@ -179,6 +199,9 @@ def make_request(
     else:  # V1
         if numeric_evidence is None or global_chart is None:
             raise ValueError("V1 requires numeric evidence and a whole-sequence chart")
+        serialized_evidence = _bounded_numeric_evidence(
+            numeric_evidence, len(rows)
+        )
         crops = candidate_crops or {}
         missing_crops = [row["candidate_id"] for row in rows if row["candidate_id"] not in crops]
         if missing_crops:
@@ -190,7 +213,7 @@ def make_request(
             {
                 "type": "text",
                 "text": "Numeric evidence (same frozen evidence as B2):\n"
-                + _numeric_evidence(numeric_evidence),
+                + serialized_evidence,
             }
         )
         content.append({"type": "text", "text": "Whole-sequence chart:"})

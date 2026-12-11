@@ -10,6 +10,8 @@ import pytest
 from packet_contract import (
     MAX_CALLS,
     MODEL_ARMS,
+    NUMERIC_EVIDENCE_BYTES_PER_CANDIDATE,
+    NUMERIC_EVIDENCE_FIXED_BYTES,
     assert_call_budget,
     make_request,
     parse_keep_reject,
@@ -100,6 +102,23 @@ def test_model_packet_requires_unique_candidates_and_all_v1_crops() -> None:
         )
     with pytest.raises(ValueError, match="not called"):
         make_request("B2", [], numeric_evidence={})
+
+
+def test_numeric_evidence_has_the_frozen_byte_budget() -> None:
+    candidate = [{"candidate_id": "C1", "start": 0, "end": 240}]
+    make_request("B2", candidate, numeric_evidence={"x": "a" * 300})
+    with pytest.raises(ValueError, match="text budget"):
+        make_request(
+            "B2",
+            candidate,
+            numeric_evidence={
+                "x": "a"
+                * (
+                    NUMERIC_EVIDENCE_FIXED_BYTES
+                    + NUMERIC_EVIDENCE_BYTES_PER_CANDIDATE
+                )
+            },
+        )
 
 
 def test_verdict_parser_requires_exact_complete_keep_reject_set_and_falls_back_keep() -> None:
