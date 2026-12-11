@@ -225,9 +225,16 @@ def _validate_signal_receipt(
     entries = _receipt_file_map(
         receipt,
         key="export_directory_files",
-        record_tokens=record_tokens,
+        record_tokens=record_token_set,
         segment_count=segment_count,
     )
+    expected_keys = {
+        (token, segment)
+        for token in record_token_set
+        for segment in range(segment_count)
+    }
+    if set(entries) != expected_keys:
+        raise PrelabelGateError("signal manifest does not cover the exact roster segment grid")
     listed: set[str] = set()
     for (token, segment), descriptor in entries.items():
         path_name = descriptor.get("path")
@@ -572,6 +579,9 @@ def verify_github_pushed_receipt(
     return {
         "repository": owner_repo,
         "commit_sha": commit,
+        "commit_time_utc": commit_time.isoformat(timespec="seconds").replace(
+            "+00:00", "Z"
+        ),
         "default_branch": branch,
         "receipt_path": receipt_path,
         "receipt_sha256": sha256_bytes(github_bytes),
@@ -583,6 +593,7 @@ def _verify_dependency_hashes(
     dependencies: object,
     *,
     repository: Path,
+    allowed_changed_dependency: tuple[Path, str] | None = None,
 ) -> dict[str, str]:
     if not isinstance(dependencies, list) or not dependencies:
         raise PrelabelGateError("final freeze has no dependency inventory")
@@ -598,11 +609,22 @@ def _verify_dependency_hashes(
         if not path.is_relative_to(repository.resolve()) or not path.is_file():
             raise PrelabelGateError("frozen dependency is absent or outside repository")
         actual = sha256_file(path)
+        freeze_binding = actual
         if actual != expected:
-            raise PrelabelGateError(f"frozen dependency changed: {relative}")
+            allowed = False
+            if allowed_changed_dependency is not None:
+                allowed_path, allowed_sha256 = allowed_changed_dependency
+                allowed = (
+                    path.resolve() == allowed_path.resolve()
+                    and actual == allowed_sha256
+                )
+            if not allowed:
+                raise PrelabelGateError(f"frozen dependency changed: {relative}")
+            freeze_binding = expected
         if relative in verified:
             raise PrelabelGateError("duplicate frozen dependency path")
-        verified[relative] = actual
+        # The returned inventory remains the original freeze binding.
+        verified[relative] = freeze_binding
     return verified
 
 
@@ -711,6 +733,10 @@ def _validate_prelabel_contract(
     phase1_result_path: Path,
     phase1_result_bytes: bytes,
     phase1_result_sha256: str,
+    dev_group_differences: Mapping[str, Any],
+    dev_group_differences_path: Path,
+    dev_group_differences_bytes: bytes,
+    dev_group_differences_sha256: str,
     mdd_receipt: Mapping[str, Any],
     mdd_receipt_path: Path,
     mdd_receipt_bytes: bytes,
@@ -724,6 +750,8 @@ def _validate_prelabel_contract(
     eligibility_sha256: str,
     readiness_sha256: str,
     sanitized_chain_sha256: str,
+    custody_root: Path,
+    evaluator_defect_new_sha256: str | None,
     push_attestation: Mapping[str, Any],
     repository: Path,
     orchestrator_path: Path,
@@ -801,11 +829,34 @@ def _validate_prelabel_contract(
         or frozen_final.get("commit_sha") != final.get("commit_sha")
     ):
         raise PrelabelGateError("frozen final combination differs from the DEV receipt")
-    dependency_hashes = _verify_dependency_hashes(
-        final_freeze.get("dependencies"),
-        repository=repository,
-    )
     dependency_roles = final_freeze.get("dependency_roles")
+    dependency_inventory = final_freeze.get("dependencies")
+    allowed_evaluator_dependency = None
+    if evaluator_defect_new_sha256 is not None:
+        frozen_evaluator_sha256 = (
+            dependency_roles.get("custody_evaluator")
+            if isinstance(dependency_roles, dict)
+            else None
+        )
+        matching_evaluator_dependencies = [
+            item
+            for item in dependency_inventory
+            if isinstance(item, dict)
+            and item.get("sha256") == frozen_evaluator_sha256
+        ] if isinstance(dependency_inventory, list) else []
+        if len(matching_evaluator_dependencies) != 1:
+            raise PrelabelGateError(
+                "evaluator-defect exception cannot identify one frozen evaluator dependency"
+            )
+        allowed_evaluator_dependency = (
+            repository / matching_evaluator_dependencies[0]["path"],
+            evaluator_defect_new_sha256,
+        )
+    dependency_hashes = _verify_dependency_hashes(
+        dependency_inventory,
+        repository=repository,
+        allowed_changed_dependency=allowed_evaluator_dependency,
+    )
     required_roles = {
         "streaming_scorer",
         "renderer",
@@ -817,6 +868,7 @@ def _validate_prelabel_contract(
         "s4_metrics",
         "signal_exporter",
         "custody_permission_test",
+        "custody_access_guard",
     }
     if (
         not isinstance(dependency_roles, dict)
@@ -837,9 +889,20 @@ def _validate_prelabel_contract(
         "custody_permission_test": sha256_file(
             HERE / "s7_edb_custody_permission_check.py"
         ),
+        "custody_access_guard": sha256_file(
+            HERE / "s7_edb_model_access_guard.py"
+        ),
         "s4_metrics": sha256_file(harness_dir / "s4_metrics.py"),
     }
-    if any(dependency_roles[role] != digest for role, digest in current_role_hashes.items()):
+    changed_roles = {
+        role: digest
+        for role, digest in current_role_hashes.items()
+        if dependency_roles[role] != digest
+    }
+    if changed_roles and (
+        evaluator_defect_new_sha256 is None
+        or changed_roles != {"custody_evaluator": evaluator_defect_new_sha256}
+    ):
         raise PrelabelGateError("frozen dependency differs from the code actually executed")
     boundary = final_freeze.get("custody_boundary")
     permission_receipt_path = (
@@ -863,25 +926,36 @@ def _validate_prelabel_contract(
         raise PrelabelGateError("permission-test receipt hash is not frozen")
     permission_receipt = _read_json(permission_receipt_file)
     same_account = boundary.get("same_account_or_agent")
-    denied = permission_receipt.get("annotation_directory_read_denied_to_model")
-    permission_result_verified = (
-        permission_receipt.get("status") == "VERIFIED" and denied is True
-    ) or (
-        permission_receipt.get("status") == "SAME_IDENTITY_LIMITATION"
+    permission_status = permission_receipt.get("status")
+    canary_digest = permission_receipt.get("canary_sha256")
+    canary_read_ok = (
+        permission_receipt.get("canary_read_succeeded") is True
+        and isinstance(permission_receipt.get("canary_bytes_read"), int)
+        and permission_receipt["canary_bytes_read"] > 0
+        and isinstance(canary_digest, str)
+        and SHA256_RE.fullmatch(canary_digest)
+    )
+    permission_result_accepted = (
+        permission_status == "SAME_IDENTITY_DISCLOSED"
         and same_account is True
-        and permission_receipt.get("same_identity_compensating_controls_verified")
-        is True
-        and boundary.get("same_identity_compensating_controls_verified") is True
+        and permission_receipt.get("same_identity_disclosed") is True
+        and canary_read_ok
+    ) or (
+        permission_status == "VERIFIED"
+        and same_account is False
+        and permission_receipt.get("annotation_directory_read_denied_to_model") is True
+        and permission_receipt.get("canary_read_succeeded") is False
+        and permission_receipt.get("canary_read_errno") in {"EACCES", "EPERM"}
     )
     if (
-        not isinstance(boundary, dict)
-        or boundary.get("schema_version") != "S7_EDB_CUSTODY_BOUNDARY_V1"
-        or boundary.get("status") != "VERIFIED"
-        or boundary.get("annotation_directory_read_denied_to_model") is not denied
+        boundary.get("schema_version") != "S7_EDB_CUSTODY_BOUNDARY_V1"
+        or boundary.get("status") != permission_status
+        or boundary.get("annotation_directory_read_denied_to_model")
+        is not permission_receipt.get("annotation_directory_read_denied_to_model")
         or boundary.get("permission_test_sha256")
         != dependency_roles["custody_permission_test"]
         or permission_receipt.get("schema_version") != "S7_EDB_CUSTODY_BOUNDARY_V1"
-        or not permission_result_verified
+        or not permission_result_accepted
         or not isinstance(permission_receipt.get("performed_at_utc"), str)
         or not re.fullmatch(
             r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z",
@@ -893,22 +967,17 @@ def _validate_prelabel_contract(
         or not SHA256_RE.fullmatch(
             str(permission_receipt.get("annotation_directory_acl_sha256", ""))
         )
+        or not SHA256_RE.fullmatch(
+            str(permission_receipt.get("canary_path_sha256", ""))
+        )
         or permission_receipt.get("permission_test_tool_sha256")
         != dependency_roles["custody_permission_test"]
-        or not isinstance(boundary.get("same_account_or_agent"), bool)
+        or not isinstance(same_account, bool)
         or boundary.get("same_identity_disclosed") is not True
-        or permission_receipt.get("same_account_or_agent")
-        != boundary.get("same_account_or_agent")
-        or permission_receipt.get("same_identity_disclosed")
-        is not boundary.get("same_identity_disclosed")
-        or permission_receipt.get("same_identity_compensating_controls_verified")
-        is not boundary.get("same_identity_compensating_controls_verified")
-        or (
-            boundary.get("same_account_or_agent") is True
-            and boundary.get("same_identity_compensating_controls_verified") is not True
-        )
+        or permission_receipt.get("same_account_or_agent") != same_account
+        or permission_receipt.get("same_identity_disclosed") is not True
     ):
-        raise PrelabelGateError("custody annotation-directory permission test is incomplete")
+        raise PrelabelGateError("custody annotation-directory/canary probe is incomplete")
     if (
         final_freeze.get("scorer", {}).get("b0_compatibility_status") != "VERIFIED"
         or final_freeze.get("scorer", {}).get("renderer_frozen") is not True
@@ -948,7 +1017,11 @@ def _validate_prelabel_contract(
     reviewed = readiness.get("reviewed_sha256")
     expected_reviewed = {
         "orchestrator": sha256_file(orchestrator_path),
-        "evaluator": sha256_file(evaluator_path),
+        "evaluator": (
+            dependency_roles["custody_evaluator"]
+            if evaluator_defect_new_sha256 is not None
+            else sha256_file(evaluator_path)
+        ),
         "converter": sha256_file(converter_path),
         "authorization": sha256_file(authorization_path),
         "signal_exporter": dependency_roles["signal_exporter"],
@@ -959,6 +1032,7 @@ def _validate_prelabel_contract(
         "annotation_core": dependency_roles["annotation_core"],
         "s4_metrics": dependency_roles["s4_metrics"],
         "custody_permission_test": dependency_roles["custody_permission_test"],
+        "custody_access_guard": dependency_roles["custody_access_guard"],
     }
     if reviewed != expected_reviewed:
         raise PrelabelGateError("READY_TO_SCORE review does not bind current tool hashes")
@@ -971,13 +1045,64 @@ def _validate_prelabel_contract(
         group_pair_digest_sha256=group_pair_digest_sha256,
     )
 
+    group_differences = dev_group_differences.get("group_differences")
+    audit_summary_path = HERE / "s7_edb_audit_summary_v1.json"
+    audit_summary_bytes = audit_summary_path.read_bytes()
+    audit_summary = _read_json(audit_summary_path)
     if (
-        mdd_receipt.get("schema_version") != "S7_EDB_MDD_V1"
-        or mdd_receipt.get("effective_edb_groups") != EXPECTED_AUDIT_EFFECTIVE_GROUPS
-        or mdd_receipt.get("dev_artifact_sha256") != phase1_result_sha256
+        not isinstance(group_differences, list)
+        or len(group_differences) < 2
+        or not all(
+            isinstance(value, (int, float))
+            and not isinstance(value, bool)
+            and math.isfinite(float(value))
+            for value in group_differences
+        )
+    ):
+        raise PrelabelGateError("DEV group-differences artifact is malformed")
+    expected_mdd = calculate_mdd(
+        dev_group_differences=group_differences,
+        effective_edb_groups=audit_summary.get("effective_subject_groups", 0),
+    )
+    if (
+        dev_group_differences.get("schema_version")
+        != "S7_EDB_DEV_GROUP_DIFFERENCES_V1"
+        or dev_group_differences.get("derivation_tool_sha256")
+        != sha256_file(HERE / "derive_s7_edb_dev_group_differences.py")
+        or dev_group_differences.get("phase1_result_sha256")
+        != phase1_result_sha256
+        or not isinstance(group_differences, list)
+        or not group_differences
+        or dev_group_differences.get("group_count") != len(group_differences)
+        or sha256_bytes(dev_group_differences_bytes) != dev_group_differences_sha256
+        or mdd_receipt.get("schema_version") != "S7_EDB_MDD_V1"
+        or mdd_receipt.get("effective_edb_groups")
+        != audit_summary.get("effective_subject_groups")
+        or audit_summary.get("schema_version") != "S7_EDB_AUDIT_SUMMARY_V1"
+        or audit_summary.get("audit_status") != "PASS"
+        or audit_summary.get("effective_subject_groups")
+        != EXPECTED_AUDIT_EFFECTIVE_GROUPS
+        or mdd_receipt.get("audit_summary_sha256")
+        != sha256_bytes(audit_summary_bytes)
+        or mdd_receipt.get("phase1_result_sha256") != phase1_result_sha256
+        or mdd_receipt.get("derived_group_differences_sha256")
+        != dev_group_differences_sha256
+        or mdd_receipt.get("derivation_tool_sha256")
+        != dev_group_differences.get("derivation_tool_sha256")
+        or mdd_receipt.get("mdd_tool_sha256")
+        != sha256_file(HERE / "calculate_s7_edb_mdd.py")
+        or mdd_receipt.get("derived_dev_group_count")
+        != dev_group_differences.get("group_count")
+        or mdd_receipt.get("sigma_dev") != expected_mdd["sigma_dev"]
+        or mdd_receipt.get("mdd_from_sigma_dev")
+        != expected_mdd["mdd_from_sigma_dev"]
+        or mdd_receipt.get("sensitivity_grid")
+        != expected_mdd["sensitivity_grid"]
         or sha256_bytes(mdd_receipt_bytes) != mdd_receipt_sha256
     ):
-        raise PrelabelGateError("MDD receipt does not bind the Phase 1 artifact and 62 EDB groups")
+        raise PrelabelGateError(
+            "MDD receipt does not bind Phase 1, derived DEV differences, and 62 EDB groups"
+        )
 
     contrast = eligibility["final_combination"]
     if score_receipt.get("frozen_combination_commit_sha") != contrast.get("commit_sha"):
@@ -1002,9 +1127,40 @@ def _validate_prelabel_contract(
         != model_roster_receipt_sha256
     ):
         raise PrelabelGateError("signal export is not bound to frozen exporter and roster")
+    runtime_open_paths = score_receipt.get("runtime_open_file_paths")
+    protected_root = custody_root.expanduser().resolve()
+    if (
+        score_receipt.get("custody_access_guard_sha256")
+        != dependency_roles["custody_access_guard"]
+        or score_receipt.get("protected_custody_root_sha256")
+        != sha256_bytes(str(protected_root).encode("utf-8"))
+        or score_receipt.get("custody_open_denied_attempt_count") != 0
+        or not isinstance(runtime_open_paths, list)
+        or not runtime_open_paths
+        or any(
+            not isinstance(path, str)
+            or not Path(path).is_absolute()
+            for path in runtime_open_paths
+        )
+        or runtime_open_paths != sorted(set(runtime_open_paths))
+    ):
+        raise PrelabelGateError(
+            "score receipt lacks the frozen custody audit-hook/open-file evidence"
+        )
+    for raw_path in runtime_open_paths:
+        resolved_path = Path(raw_path).expanduser().resolve()
+        try:
+            resolved_path.relative_to(protected_root)
+        except ValueError:
+            continue
+        raise PrelabelGateError("score receipt logs an open under the custody root")
+    serialized_receipt = json.dumps(score_receipt, sort_keys=True)
+    if str(protected_root) in serialized_receipt:
+        raise PrelabelGateError("score receipt contains a custody-root path")
     bound_receipt_hashes = {
         "eligibility_receipt_sha256": eligibility_sha256,
         "dev_result_artifact_sha256": phase1_result_sha256,
+        "dev_group_differences_sha256": dev_group_differences_sha256,
         "readiness_receipt_sha256": readiness_sha256,
         "authorization_sha256": sha256_file(authorization_path),
         "sanitized_chain_sha256": sanitized_chain_sha256,
@@ -1025,6 +1181,7 @@ def _validate_prelabel_contract(
     for path, data in (
         (eligibility_path, eligibility_bytes),
         (phase1_result_path, phase1_result_bytes),
+        (dev_group_differences_path, dev_group_differences_bytes),
         (readiness_path, readiness_bytes),
         (authorization_path, authorization_path.read_bytes()),
         (sanitized_chain_path, sanitized_chain_bytes),
@@ -1092,6 +1249,8 @@ def reserve_one_time_ledger(
     run_id: str,
     score_receipt_sha256: str,
     frozen_input_hashes: Mapping[str, str],
+    github_commit_sha: str,
+    github_commit_time_utc: str,
 ) -> str:
     """Reserve once, allowing retries only after recorded pre-label failures."""
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -1116,27 +1275,44 @@ def reserve_one_time_ledger(
             raise PrelabelGateError("one-time ledger is malformed") from exc
         if any(not isinstance(event, dict) for event in events):
             raise PrelabelGateError("one-time ledger contains a malformed event")
+        commit_time = _parse_utc(github_commit_time_utc, "GitHub score-receipt commit time")
+        reservation_time = datetime.now(timezone.utc)
+        if (
+            not GIT_SHA_RE.fullmatch(str(github_commit_sha))
+            or commit_time > reservation_time
+        ):
+            raise PrelabelGateError(
+                "score receipt commit must predate the one-time ledger reservation"
+            )
         if any(
             event.get("event") in {"LABEL_ACCESS_STARTED", "UNSEAL_COMPLETED"}
             for event in events
         ):
             raise PrelabelGateError("label access already started; unseal is not repeatable")
         if events:
-            failed = [
-                event
+            prelabel_only = all(
+                event.get("event") == "PRELABEL_GATE_FAILED"
+                and event.get("label_access_started") is False
                 for event in events
-                if event.get("event") == "UNSEAL_ATTEMPT_FAILED"
-            ]
-            if (
-                not failed
-                or failed[-1].get("label_access_started") is not False
-                or failed[-1].get("score_receipt_sha256") != score_receipt_sha256
-                or failed[-1].get("frozen_input_hashes") != dict(frozen_input_hashes)
-            ):
-                raise PrelabelGateError(
-                    "ledger does not permit a retry after a pre-label failure"
-                )
-            event_name = "RETRY_AFTER_PRELABEL_FAILURE"
+            )
+            if prelabel_only:
+                event_name = "RETRY_AFTER_PRELABEL_GATE_FAILURE"
+            else:
+                failed = [
+                    event
+                    for event in events
+                    if event.get("event") == "UNSEAL_ATTEMPT_FAILED"
+                ]
+                if (
+                    not failed
+                    or failed[-1].get("label_access_started") is not False
+                    or failed[-1].get("score_receipt_sha256") != score_receipt_sha256
+                    or failed[-1].get("frozen_input_hashes") != dict(frozen_input_hashes)
+                ):
+                    raise PrelabelGateError(
+                        "ledger does not permit a retry after a pre-label failure"
+                    )
+                event_name = "RETRY_AFTER_PRELABEL_FAILURE"
         else:
             event_name = "UNSEAL_ATTEMPT_RESERVED"
         reservation = {
@@ -1146,6 +1322,9 @@ def reserve_one_time_ledger(
             "label_access_started": False,
             "score_receipt_sha256": score_receipt_sha256,
             "frozen_input_hashes": dict(sorted(frozen_input_hashes.items())),
+            "github_commit_sha": github_commit_sha,
+            "github_commit_time_utc": github_commit_time_utc,
+            "ledger_reserved_at_utc": reservation_time.isoformat(timespec="seconds"),
         }
         os.lseek(descriptor, 0, os.SEEK_END)
         payload = (json.dumps(reservation, sort_keys=True, separators=(",", ":")) + "\n").encode()
@@ -1407,7 +1586,7 @@ def _input_fingerprint(paths: Sequence[Path], roots: Sequence[Path]) -> dict[str
     return {"files": files, "trees": trees}
 
 
-def _run_unseal_impl(
+def _run_unseal_core_impl(
     *,
     eligibility_path: Path,
     final_freeze_path: Path,
@@ -1415,6 +1594,7 @@ def _run_unseal_impl(
     readiness_path: Path,
     sanitized_chain_path: Path,
     phase1_result_path: Path,
+    dev_group_differences_path: Path,
     mdd_receipt_path: Path,
     score_push_attestation_path: Path,
     score_receipt_path: Path,
@@ -1465,6 +1645,7 @@ def _run_unseal_impl(
         "readiness": readiness_path,
         "sanitized_chain": sanitized_chain_path,
         "phase1_result": phase1_result_path,
+        "dev_group_differences": dev_group_differences_path,
         "mdd_receipt": mdd_receipt_path,
         "score_push_attestation": score_push_attestation_path,
         "score_receipt": score_receipt_path,
@@ -1505,6 +1686,8 @@ def _run_unseal_impl(
     sanitized_chain = _read_json(sanitized_chain_path)
     phase1_result_bytes = frozen_receipt_bytes["phase1_result"]
     phase1_result = _read_json(phase1_result_path)
+    dev_group_differences_bytes = frozen_receipt_bytes["dev_group_differences"]
+    dev_group_differences = _read_json(dev_group_differences_path)
     mdd_receipt_bytes = frozen_receipt_bytes["mdd_receipt"]
     mdd_receipt = _read_json(mdd_receipt_path)
     push_attestation = _read_json(score_push_attestation_path)
@@ -1512,6 +1695,7 @@ def _run_unseal_impl(
     for name in (
         "eligibility",
         "phase1_result",
+        "dev_group_differences",
         "readiness",
         "authorization",
         "sanitized_chain",
@@ -1536,6 +1720,10 @@ def _run_unseal_impl(
         phase1_result_path=phase1_result_path,
         phase1_result_bytes=phase1_result_bytes,
         phase1_result_sha256=sha256_bytes(phase1_result_bytes),
+        dev_group_differences=dev_group_differences,
+        dev_group_differences_path=dev_group_differences_path,
+        dev_group_differences_bytes=dev_group_differences_bytes,
+        dev_group_differences_sha256=sha256_bytes(dev_group_differences_bytes),
         mdd_receipt=mdd_receipt,
         mdd_receipt_path=mdd_receipt_path,
         mdd_receipt_bytes=mdd_receipt_bytes,
@@ -1549,6 +1737,8 @@ def _run_unseal_impl(
         eligibility_sha256=sha256_bytes(frozen_receipt_bytes["eligibility"]),
         readiness_sha256=sha256_bytes(frozen_receipt_bytes["readiness"]),
         sanitized_chain_sha256=sha256_bytes(frozen_receipt_bytes["sanitized_chain"]),
+        custody_root=custody_root,
+        evaluator_defect_new_sha256=None,
         push_attestation=push_attestation,
         repository=repository,
         orchestrator_path=Path(__file__).resolve(),
@@ -1617,6 +1807,8 @@ def _run_unseal_impl(
         run_id=run_id,
         score_receipt_sha256=score_receipt["_local_sha256"],
         frozen_input_hashes=frozen_input_hashes,
+        github_commit_sha=prereq["github"]["commit_sha"],
+        github_commit_time_utc=prereq["github"]["commit_time_utc"],
     )
     started = datetime.now(timezone.utc).isoformat(timespec="seconds")
     label_access_started = False
@@ -1819,6 +2011,80 @@ def _run_unseal_impl(
         raise
 
 
+def _run_unseal_impl(**kwargs: Any) -> dict[str, Any]:
+    """Record failures before ledger reservation without touching annotation data."""
+    try:
+        return _run_unseal_core_impl(**kwargs)
+    except BaseException as exc:
+        ledger_path = kwargs.get("ledger_path")
+        if isinstance(ledger_path, Path):
+            try:
+                events = _read_ledger_events(ledger_path)
+                has_reservation = any(
+                    event.get("event")
+                    in {
+                        "UNSEAL_ATTEMPT_RESERVED",
+                        "RETRY_AFTER_PRELABEL_FAILURE",
+                        "RETRY_AFTER_PRELABEL_GATE_FAILURE",
+                    }
+                    for event in events
+                )
+                has_label_access = any(
+                    event.get("event") == "LABEL_ACCESS_STARTED" for event in events
+                )
+                if not has_reservation and not has_label_access:
+                    paths = {
+                        "eligibility": kwargs.get("eligibility_path"),
+                        "final_freeze": kwargs.get("final_freeze_path"),
+                        "authorization": kwargs.get("authorization_path"),
+                        "readiness": kwargs.get("readiness_path"),
+                        "sanitized_chain": kwargs.get("sanitized_chain_path"),
+                        "phase1_result": kwargs.get("phase1_result_path"),
+                        "dev_group_differences": kwargs.get(
+                            "dev_group_differences_path"
+                        ),
+                        "mdd_receipt": kwargs.get("mdd_receipt_path"),
+                        "score_receipt": kwargs.get("score_receipt_path"),
+                        "signal_receipt": kwargs.get("signal_receipt_path"),
+                        "roster": kwargs.get("roster_path"),
+                        "roster_receipt": kwargs.get("roster_receipt_path"),
+                    }
+                    available_hashes = {
+                        name: sha256_file(path)
+                        for name, path in paths.items()
+                        if isinstance(path, Path) and path.is_file()
+                    }
+                    _append_ledger(
+                        ledger_path,
+                        {
+                            "event": "PRELABEL_GATE_FAILED",
+                            "run_id": sha256_bytes(
+                                json.dumps(
+                                    {
+                                        "hashes": available_hashes,
+                                        "time": datetime.now(timezone.utc).isoformat(),
+                                    },
+                                    sort_keys=True,
+                                ).encode("utf-8")
+                            )[:24],
+                            "failed_at_utc": datetime.now(timezone.utc).isoformat(
+                                timespec="seconds"
+                            ),
+                            "failure_stage": "PRELABEL_GATES",
+                            "exception_type": type(exc).__name__,
+                            "orchestrator_sha256": sha256_file(Path(__file__).resolve()),
+                            "available_input_hashes": available_hashes,
+                            "label_access_started": False,
+                        },
+                        create=True,
+                    )
+            except BaseException:
+                # Keep the original gate error. A permission or filesystem
+                # failure while recording it must not turn into a bypass.
+                pass
+        raise
+
+
 def _run_unseal_for_tests(**kwargs: Any) -> dict[str, Any]:
     """Injection-capable harness for synthetic tests only; not used by the CLI."""
     return _run_unseal_impl(**kwargs)
@@ -1832,6 +2098,7 @@ def run_unseal(
     readiness_path: Path,
     sanitized_chain_path: Path,
     phase1_result_path: Path,
+    dev_group_differences_path: Path,
     mdd_receipt_path: Path,
     score_push_attestation_path: Path,
     score_receipt_path: Path,
@@ -1854,6 +2121,7 @@ def run_unseal(
         readiness_path=readiness_path,
         sanitized_chain_path=sanitized_chain_path,
         phase1_result_path=phase1_result_path,
+        dev_group_differences_path=dev_group_differences_path,
         mdd_receipt_path=mdd_receipt_path,
         score_push_attestation_path=score_push_attestation_path,
         score_receipt_path=score_receipt_path,
@@ -1880,7 +2148,7 @@ def run_unseal(
     )
 
 
-def _recompute_from_persisted_labels_impl(
+def _recompute_from_persisted_labels_core_impl(
     *,
     eligibility_path: Path,
     final_freeze_path: Path,
@@ -1888,6 +2156,7 @@ def _recompute_from_persisted_labels_impl(
     readiness_path: Path,
     sanitized_chain_path: Path,
     phase1_result_path: Path,
+    dev_group_differences_path: Path,
     mdd_receipt_path: Path,
     score_push_attestation_path: Path,
     score_receipt_path: Path,
@@ -1897,6 +2166,10 @@ def _recompute_from_persisted_labels_impl(
     score_root: Path,
     signal_root: Path,
     output_path: Path,
+    reason: str,
+    reason_detail: str,
+    amendment_id: str | None = None,
+    amendment_diff_path: Path | None = None,
     group_table_path: Path | None = None,
     repository: Path,
     harness_dir: Path,
@@ -1933,7 +2206,46 @@ def _recompute_from_persisted_labels_impl(
     output_directory.mkdir(parents=True, exist_ok=True, mode=0o700)
     os.chmod(output_directory, 0o700)
 
+    if reason not in {"TRANSIENT_FAILURE", "EVALUATOR_DEFECT"}:
+        raise PrelabelGateError("recomputation reason must be TRANSIENT_FAILURE or EVALUATOR_DEFECT")
+    if not isinstance(reason_detail, str) or not reason_detail.strip() or len(reason_detail) > 1000:
+        raise PrelabelGateError("recomputation requires a concise non-empty reason detail")
+    if reason == "TRANSIENT_FAILURE" and (
+        amendment_id is not None or amendment_diff_path is not None
+    ):
+        raise PrelabelGateError("transient recomputation cannot include an evaluator amendment")
+    if reason == "EVALUATOR_DEFECT" and (
+        not isinstance(amendment_id, str)
+        or not amendment_id.strip()
+        or len(amendment_id) > 128
+        or amendment_diff_path is None
+    ):
+        raise PrelabelGateError(
+            "evaluator-defect recomputation requires a named amendment and diff file"
+        )
+
     events = _read_ledger_events(ledger_path)
+    prior_recompute_count = sum(
+        event.get("event") == "RECOMPUTE_STARTED" for event in events
+    )
+    if prior_recompute_count >= 2:
+        _append_ledger(
+            ledger_path,
+            {
+                "event": "RECOMPUTE_BLOCKED",
+                "reason": reason,
+                "reason_detail": reason_detail.strip(),
+                "blocked_at_utc": datetime.now(timezone.utc).isoformat(
+                    timespec="seconds"
+                ),
+                "recompute_attempt_count": prior_recompute_count,
+                "status": "TRANSFER_BLOCKED_COMPUTE",
+            },
+            create=False,
+        )
+        raise PrelabelGateError(
+            "TRANSFER_BLOCKED_COMPUTE: the maximum of two recomputations was reached"
+        )
     access_events = [
         event for event in events if event.get("event") == "LABEL_ACCESS_STARTED"
     ]
@@ -1984,6 +2296,7 @@ def _recompute_from_persisted_labels_impl(
         "readiness": readiness_path,
         "sanitized_chain": sanitized_chain_path,
         "phase1_result": phase1_result_path,
+        "dev_group_differences": dev_group_differences_path,
         "mdd_receipt": mdd_receipt_path,
         "score_push_attestation": score_push_attestation_path,
         "score_receipt": score_receipt_path,
@@ -2031,9 +2344,53 @@ def _recompute_from_persisted_labels_impl(
     sanitized_chain = _read_json(sanitized_chain_path)
     phase1_bytes = phase1_result_path.read_bytes()
     phase1_result = _read_json(phase1_result_path)
+    dev_group_differences_bytes = dev_group_differences_path.read_bytes()
+    dev_group_differences = _read_json(dev_group_differences_path)
     mdd_bytes = mdd_receipt_path.read_bytes()
     mdd_receipt = _read_json(mdd_receipt_path)
     push_attestation = _read_json(score_push_attestation_path)
+    freeze_roles = final_freeze.get("dependency_roles")
+    frozen_evaluator_sha256 = (
+        freeze_roles.get("custody_evaluator")
+        if isinstance(freeze_roles, dict)
+        else None
+    )
+    current_evaluator_sha256 = sha256_file(Path(evaluator.__file__).resolve())
+    if (
+        not isinstance(frozen_evaluator_sha256, str)
+        or not SHA256_RE.fullmatch(frozen_evaluator_sha256)
+    ):
+        raise PrelabelGateError("final freeze lacks the evaluator SHA required for recomputation")
+    evaluator_defect_new_sha256 = None
+    amendment_diff_sha256 = None
+    if reason == "TRANSIENT_FAILURE":
+        transient_failure_types = {
+            "OSError",
+            "TimeoutError",
+            "ConnectionError",
+            "URLError",
+        }
+        if (
+            completed
+            or terminal.get("exception_type") not in transient_failure_types
+            or current_evaluator_sha256 != frozen_evaluator_sha256
+        ):
+            raise PrelabelGateError(
+                "TRANSIENT_FAILURE requires a recorded transient post-label failure "
+                "and the frozen evaluator SHA"
+            )
+    else:
+        amendment_diff_path = amendment_diff_path.resolve()
+        if (
+            current_evaluator_sha256 == frozen_evaluator_sha256
+            or not amendment_diff_path.is_file()
+            or not amendment_diff_path.is_relative_to(repository)
+        ):
+            raise PrelabelGateError(
+                "EVALUATOR_DEFECT requires a changed evaluator and an in-repository diff"
+            )
+        amendment_diff_sha256 = sha256_file(amendment_diff_path)
+        evaluator_defect_new_sha256 = current_evaluator_sha256
     prereq = _validate_prelabel_contract(
         eligibility=eligibility,
         final_freeze=final_freeze,
@@ -2044,6 +2401,10 @@ def _recompute_from_persisted_labels_impl(
         phase1_result_path=phase1_result_path,
         phase1_result_bytes=phase1_bytes,
         phase1_result_sha256=sha256_bytes(phase1_bytes),
+        dev_group_differences=dev_group_differences,
+        dev_group_differences_path=dev_group_differences_path,
+        dev_group_differences_bytes=dev_group_differences_bytes,
+        dev_group_differences_sha256=sha256_bytes(dev_group_differences_bytes),
         mdd_receipt=mdd_receipt,
         mdd_receipt_path=mdd_receipt_path,
         mdd_receipt_bytes=mdd_bytes,
@@ -2057,6 +2418,12 @@ def _recompute_from_persisted_labels_impl(
         eligibility_sha256=current_hashes["eligibility"],
         readiness_sha256=current_hashes["readiness"],
         sanitized_chain_sha256=current_hashes["sanitized_chain"],
+        custody_root=custody_root,
+        evaluator_defect_new_sha256=(
+            sha256_file(Path(evaluator.__file__).resolve())
+            if reason == "EVALUATOR_DEFECT"
+            else None
+        ),
         push_attestation=push_attestation,
         repository=repository,
         orchestrator_path=Path(__file__).resolve(),
@@ -2105,6 +2472,70 @@ def _recompute_from_persisted_labels_impl(
         label_receipt,
         audit_summary=_read_json(HERE / "s7_edb_audit_summary_v1.json"),
     )
+    score_window_assignment = sorted(
+        (
+            row["record_token"],
+            row["segment_index"],
+            row["window_length"],
+        )
+        for row in score_receipt["segments"]
+    )
+    label_dispositions = label_receipt["record_dispositions"]
+    frozen_control_confirmation = {
+        "frozen_score_receipt_sha256": current_hashes["score_receipt"],
+        "score_window_assignment_sha256": sha256_bytes(
+            json.dumps(
+                score_window_assignment,
+                separators=(",", ":"),
+            ).encode("utf-8")
+        ),
+        "persisted_label_receipt_sha256": sha256_file(label_receipt_path),
+        "label_dispositions_sha256": sha256_bytes(
+            json.dumps(
+                label_dispositions,
+                sort_keys=True,
+                separators=(",", ":"),
+            ).encode("utf-8")
+        ),
+        "exclusion_tripwire_sha256": sha256_bytes(
+            json.dumps(
+                audit_tripwire,
+                sort_keys=True,
+                separators=(",", ":"),
+            ).encode("utf-8")
+        ),
+        "frozen_converter_sha256": final_freeze["dependency_roles"]["converter"],
+        "score_receipt_unchanged": current_hashes["score_receipt"]
+        == frozen_hashes["score_receipt"],
+        "label_receipt_unchanged": sha256_file(label_receipt_path)
+        == terminal["label_receipt_sha256"],
+        "exclusion_contract_unchanged": audit_tripwire[
+            "contract_excluded_records"
+        ]
+        == EXPECTED_AUDIT_EXCLUDED_RECORDS
+        and audit_tripwire["effective_subject_groups_with_signal0_intervals"]
+        == EXPECTED_AUDIT_EFFECTIVE_GROUPS,
+    }
+    if not all(
+        frozen_control_confirmation[key]
+        for key in (
+            "score_receipt_unchanged",
+            "label_receipt_unchanged",
+            "exclusion_contract_unchanged",
+        )
+    ):
+        raise PrelabelGateError(
+            "frozen scorer, windows, labels, or exclusion contract changed"
+        )
+    recompute_metadata = {
+        "reason": reason,
+        "reason_detail": reason_detail.strip(),
+        "amendment_id": amendment_id,
+        "amendment_diff_sha256": amendment_diff_sha256,
+        "frozen_evaluator_sha256": frozen_evaluator_sha256,
+        "new_evaluator_sha256": current_evaluator_sha256,
+        "frozen_control_confirmation": frozen_control_confirmation,
+    }
     previous_recomputations = [
         event
         for event in events
@@ -2140,6 +2571,7 @@ def _recompute_from_persisted_labels_impl(
             "event": "RECOMPUTE_STARTED",
             "run_id": run_id,
             "recompute_index": recompute_index,
+            **recompute_metadata,
             "started_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "score_receipt_sha256": current_hashes["score_receipt"],
             "label_receipt_sha256": terminal["label_receipt_sha256"],
@@ -2168,6 +2600,9 @@ def _recompute_from_persisted_labels_impl(
                 "audit_tripwire": audit_tripwire,
                 "github_score_receipt": prereq["github"],
                 "recompute_index": recompute_index,
+                **recompute_metadata,
+                "recompute_reason": reason,
+                "recompute_reason_detail": reason_detail.strip(),
                 "source_unseal_run_id": run_id,
                 "previous_summary_sha256": previous_summary_sha256,
                 "previous_evaluation_status": previous_evaluation_status,
@@ -2186,6 +2621,7 @@ def _recompute_from_persisted_labels_impl(
                 "event": "RECOMPUTE_COMPLETED",
                 "run_id": run_id,
                 "recompute_index": recompute_index,
+                **recompute_metadata,
                 "completed_at_utc": datetime.now(timezone.utc).isoformat(
                     timespec="seconds"
                 ),
@@ -2205,6 +2641,7 @@ def _recompute_from_persisted_labels_impl(
                 "event": "RECOMPUTE_FAILED",
                 "run_id": run_id,
                 "recompute_index": recompute_index,
+                **recompute_metadata,
                 "failed_at_utc": datetime.now(timezone.utc).isoformat(
                     timespec="seconds"
                 ),
@@ -2217,6 +2654,70 @@ def _recompute_from_persisted_labels_impl(
         raise
 
 
+def _recompute_from_persisted_labels_impl(**kwargs: Any) -> dict[str, Any]:
+    """Record rejected recomputation requests without changing frozen inputs."""
+    custody_root = Path(
+        kwargs.get("custody_root")
+        or (Path.home() / "core2612" / "S5_DATA" / "edb_custody")
+    ).resolve()
+    ledger_path = custody_root / "private" / "s7_edb_unseal_ledger.jsonl"
+    before_events = _read_ledger_events(ledger_path)
+    before_started = sum(
+        event.get("event") == "RECOMPUTE_STARTED" for event in before_events
+    )
+    try:
+        return _recompute_from_persisted_labels_core_impl(**kwargs)
+    except BaseException as exc:
+        try:
+            after_events = _read_ledger_events(ledger_path)
+            after_started = sum(
+                event.get("event") == "RECOMPUTE_STARTED" for event in after_events
+            )
+            already_blocked = bool(after_events) and after_events[-1].get("event") == (
+                "RECOMPUTE_BLOCKED"
+            )
+            if (
+                ledger_path.is_file()
+                and after_started == before_started
+                and not already_blocked
+            ):
+                diff_path = kwargs.get("amendment_diff_path")
+                diff_sha = (
+                    sha256_file(diff_path)
+                    if isinstance(diff_path, Path) and diff_path.is_file()
+                    else None
+                )
+                access_events = [
+                    event
+                    for event in after_events
+                    if event.get("event") == "LABEL_ACCESS_STARTED"
+                ]
+                _append_ledger(
+                    ledger_path,
+                    {
+                        "event": "RECOMPUTE_REJECTED",
+                        "run_id": access_events[-1].get("run_id")
+                        if access_events
+                        else None,
+                        "rejected_at_utc": datetime.now(timezone.utc).isoformat(
+                            timespec="seconds"
+                        ),
+                        "reason": kwargs.get("reason"),
+                        "reason_detail": str(kwargs.get("reason_detail", ""))[:1000],
+                        "amendment_id": kwargs.get("amendment_id"),
+                        "amendment_diff_sha256": diff_sha,
+                        "new_evaluator_sha256": sha256_file(
+                            Path(evaluator.__file__).resolve()
+                        ),
+                        "exception_type": type(exc).__name__,
+                    },
+                    create=False,
+                )
+        except BaseException:
+            pass
+        raise
+
+
 def recompute_from_persisted_labels(
     *,
     eligibility_path: Path,
@@ -2225,6 +2726,7 @@ def recompute_from_persisted_labels(
     readiness_path: Path,
     sanitized_chain_path: Path,
     phase1_result_path: Path,
+    dev_group_differences_path: Path,
     mdd_receipt_path: Path,
     score_push_attestation_path: Path,
     score_receipt_path: Path,
@@ -2234,6 +2736,10 @@ def recompute_from_persisted_labels(
     score_root: Path,
     signal_root: Path,
     output_path: Path,
+    reason: str,
+    reason_detail: str,
+    amendment_id: str | None = None,
+    amendment_diff_path: Path | None = None,
     group_table_path: Path | None = None,
 ) -> dict[str, Any]:
     """Controlled D-6 recompute path; uses fixed custody root and official metrics."""
@@ -2244,6 +2750,7 @@ def recompute_from_persisted_labels(
         readiness_path=readiness_path,
         sanitized_chain_path=sanitized_chain_path,
         phase1_result_path=phase1_result_path,
+        dev_group_differences_path=dev_group_differences_path,
         mdd_receipt_path=mdd_receipt_path,
         score_push_attestation_path=score_push_attestation_path,
         score_receipt_path=score_receipt_path,
@@ -2253,6 +2760,10 @@ def recompute_from_persisted_labels(
         score_root=score_root,
         signal_root=signal_root,
         output_path=output_path,
+        reason=reason,
+        reason_detail=reason_detail,
+        amendment_id=amendment_id,
+        amendment_diff_path=amendment_diff_path,
         group_table_path=group_table_path,
         repository=_git_root(HERE),
         harness_dir=HERE.parents[2] / "stage4" / "harness",
@@ -2352,6 +2863,7 @@ def main() -> int:
     parser.add_argument("--readiness", type=Path, required=True)
     parser.add_argument("--sanitized-chain", type=Path, required=True)
     parser.add_argument("--phase1-result", type=Path, required=True)
+    parser.add_argument("--dev-group-differences", type=Path, required=True)
     parser.add_argument("--mdd-receipt", type=Path, required=True)
     parser.add_argument("--score-push-attestation", type=Path, required=True)
     parser.add_argument("--score-receipt", type=Path, required=True)
@@ -2362,6 +2874,18 @@ def main() -> int:
     parser.add_argument("--signal-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--group-table", type=Path)
+    parser.add_argument(
+        "--reason",
+        choices=("TRANSIENT_FAILURE", "EVALUATOR_DEFECT"),
+        help="required for controlled recomputation",
+    )
+    parser.add_argument("--reason-detail", help="required explanation for recomputation")
+    parser.add_argument("--amendment-id", help="named evaluator-defect amendment")
+    parser.add_argument(
+        "--amendment-diff",
+        type=Path,
+        help="diff file for the named evaluator-defect amendment",
+    )
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument(
         "--execute-unseal",
@@ -2381,6 +2905,7 @@ def main() -> int:
         "readiness_path": args.readiness,
         "sanitized_chain_path": args.sanitized_chain,
         "phase1_result_path": args.phase1_result,
+        "dev_group_differences_path": args.dev_group_differences,
         "mdd_receipt_path": args.mdd_receipt,
         "score_push_attestation_path": args.score_push_attestation,
         "score_receipt_path": args.score_receipt,
@@ -2404,9 +2929,17 @@ def main() -> int:
             or args.output.with_name("s7_edb_group_differences.csv"),
         )
     else:
+        if not args.reason or not args.reason_detail:
+            parser.error(
+                "--reason and --reason-detail are required for persisted-label recomputation"
+            )
         result = recompute_from_persisted_labels(
             **common,
             output_path=args.output,
+            reason=args.reason,
+            reason_detail=args.reason_detail,
+            amendment_id=args.amendment_id,
+            amendment_diff_path=args.amendment_diff,
             group_table_path=args.group_table,
         )
     print(

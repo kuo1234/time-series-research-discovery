@@ -28,26 +28,29 @@
   "real_signal_export_executed": false,
   "receipt_arm_allowlist_enforced": true,
   "schema_version": "S7_EDB_CUSTODY_EVALUATOR_FREEZE_RECEIPT_V1",
-  "stage7_preregistration_sha256": "1ac9dec55b9a942aee0710e4990ab644ab67b2f143bc57266bd410a2019c09c4",
+  "stage7_preregistration_sha256": "bfd23f0032612bc852a08e889283ee6b2641af953b96f2eaed6ea29942d2b987",
   "synthetic_test_files": {
     "test_edb_annotation_core.py": {
       "sha256": "3244f1955315a5569e9f041e9abef5b348a97aa7c3b44866b7b58b0dbd4b6eb5",
       "test_methods_passed": 25
     },
     "test_s7_edb_preparation.py": {
-      "sha256": "0dd158edc620ab5666f3f8744eb29dae94510e6d471f7ac6c7f965dcd9341300",
-      "test_methods_passed": 27
+      "sha256": "fae130905380ad50af359658715f7c795d79912cbea996b92311e5a2e6e97663",
+      "test_methods_passed": 38
     }
   },
-  "synthetic_tests_passed": 52,
-  "test_file_sha256": "0dd158edc620ab5666f3f8744eb29dae94510e6d471f7ac6c7f965dcd9341300",
+  "synthetic_tests_passed": 63,
+  "test_file_sha256": "fae130905380ad50af359658715f7c795d79912cbea996b92311e5a2e6e97663",
   "tool": "s7_edb_custody_evaluator.py",
   "tool_sha256": "6922776f7a9415b5e4683f25d5a3b08fc5a4559afa98e950c219ad9c9f15169c",
-  "orchestrator_sha256": "63e2ababcc6905430f79254da2ff3e762316954331c7ba550e2a6eeb5a1695b1",
-  "mdd_tool_sha256": "c1cc775da75b98e4453477c7d97704c5065ae3825ec811f9913a785873b425d4",
-  "readiness_review_status": "PENDING_INCREMENTAL_EXTERNAL_SONNET_READ_ONLY_REVIEW",
+  "orchestrator_sha256": "63619989579d6655d400733057735a35806e6e3b1bb206473603f23c520b1437",
+  "mdd_tool_sha256": "c64767950c84ea6759819a7c336e86388be1623d828e244f7f5b6c6116e79321",
+  "dev_group_differences_tool_sha256": "adedc485c2fb45933ebc2cd4a56eeb4c4fbf03d4309b369c9f7f2fb2b36ce6ba",
+  "custody_model_access_guard_sha256": "359b77d3db4d65c041c197bb189b8b9d4ce719da155917c7e2cb5b9a9f726ba7",
+  "readiness_review_status": "INTERNAL_INCREMENTAL_REVIEW_COMPLETE_EXTERNAL_REVIEW_PENDING",
   "sanitized_receipt_chain_status": "COMPLETE_HASH_AND_ROSTER_BINDING_VERIFIED",
-  "custody_permission_check_tool_sha256": "e2450d24bc3dc06a3eace42d3c37e5dbca7664c94546b3912a9e3fbd5e058113",
+  "custody_permission_check_tool_sha256": "14415de7cab85ff64d2cb11e37b5d55d38d1cccabfe79d484db92deccbe6e80b",
+  "verification_updated_date": "2026-12-11",
   "custody_permission_probe_real_custody_executed": false,
   "unseal_capability_present": false,
   "unseal_performed": false

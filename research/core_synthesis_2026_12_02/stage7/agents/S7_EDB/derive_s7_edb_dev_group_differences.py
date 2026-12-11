@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Derive Stage 7 DEV outer-OOF group deltas for the preregistered MDD."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import os
+from collections import defaultdict
+from pathlib import Path
+from typing import Any, Mapping
+
+
+SCHEMA = "S7_EDB_DEV_GROUP_DIFFERENCES_V1"
+PHASE1_SCHEMA = "s7-a4-phase1-result-v1"
+
+
+def derive_group_differences(
+    phase1_result: Mapping[str, Any],
+    *,
+    phase1_result_sha256: str,
+    derivation_tool_sha256: str,
+) -> dict[str, Any]:
+    if phase1_result.get("schema") != PHASE1_SCHEMA:
+        raise ValueError("unsupported Stage 7 Phase 1 result schema")
+    if (
+        not isinstance(phase1_result_sha256, str)
+        or len(phase1_result_sha256) != 64
+        or any(char not in "0123456789abcdef" for char in phase1_result_sha256)
+    ):
+        raise ValueError("Phase 1 result SHA-256 is malformed")
+    outer = phase1_result.get("outer")
+    oof = outer.get("oof") if isinstance(outer, dict) else None
+    if not isinstance(oof, list) or not oof:
+        raise ValueError("Phase 1 result has no outer OOF rows")
+
+    group_values: dict[str, list[float]] = defaultdict(list)
+    seen_record_ids: set[str] = set()
+    for row in oof:
+        if not isinstance(row, dict):
+            raise ValueError("Phase 1 outer OOF contains a malformed row")
+        record_id = row.get("id")
+        group_id = row.get("group_id")
+        base = row.get("B0_VUS-PR")
+        combo = row.get("combo_VUS-PR")
+        delta = row.get("delta_VUS-PR")
+        if (
+            not isinstance(record_id, str)
+            or not record_id
+            or record_id in seen_record_ids
+            or not isinstance(group_id, str)
+            or not group_id
+            or any(not isinstance(value, (int, float)) or isinstance(value, bool)
+                   for value in (base, combo, delta))
+            or not all(math.isfinite(float(value)) for value in (base, combo, delta))
+        ):
+            raise ValueError("Phase 1 outer OOF row has invalid identity or metric values")
+        if not math.isclose(
+            float(delta), float(combo) - float(base), rel_tol=1e-12, abs_tol=1e-12
+        ):
+            raise ValueError("Phase 1 OOF delta is inconsistent with combo minus B0")
+        seen_record_ids.add(record_id)
+        group_values[group_id].append(float(delta))
+    if len(group_values) < 2:
+        raise ValueError("Phase 1 outer OOF must contain at least two source groups")
+
+    # Group IDs determine stable ordering but are intentionally not exported.
+    differences = [
+        math.fsum(group_values[group_id]) / len(group_values[group_id])
+        for group_id in sorted(group_values)
+    ]
+    if not all(math.isfinite(value) for value in differences):
+        raise ValueError("derived DEV group differences are non-finite")
+    return {
+        "schema_version": SCHEMA,
+        "source_phase1_schema": PHASE1_SCHEMA,
+        "phase1_result_sha256": phase1_result_sha256,
+        "derivation_tool_sha256": derivation_tool_sha256,
+        "group_count": len(differences),
+        "record_count": len(seen_record_ids),
+        "aggregation": "mean outer-OOF (combo_VUS-PR - B0_VUS-PR) per source group",
+        "group_differences": differences,
+    }
+
+
+def derive_from_file(phase1_result_path: Path, output_path: Path) -> dict[str, Any]:
+    phase1_bytes = phase1_result_path.read_bytes()
+    try:
+        phase1_result = json.loads(phase1_bytes)
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ValueError("invalid Phase 1 result JSON") from exc
+    if not isinstance(phase1_result, dict):
+        raise ValueError("Phase 1 result JSON root must be an object")
+    result = derive_group_differences(
+        phase1_result,
+        phase1_result_sha256=hashlib.sha256(phase1_bytes).hexdigest(),
+        derivation_tool_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    )
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("x", encoding="utf-8") as stream:
+        json.dump(result, stream, indent=2, sort_keys=True, allow_nan=False)
+        stream.write("\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.chmod(output_path, 0o600)
+    return result
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--phase1-result", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    try:
+        result = derive_from_file(args.phase1_result, args.output)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
+    print(
+        json.dumps(
+            {
+                "schema_version": result["schema_version"],
+                "group_count": result["group_count"],
+                "phase1_result_sha256": result["phase1_result_sha256"],
+            },
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -23,7 +23,10 @@ import build_s7_edb_roster as roster_builder
 import edb_annotation_core as core
 import edb_s7_label_converter as converter
 import run_s7_edb_audit as audit
+import calculate_s7_edb_mdd as mdd_cli
+import derive_s7_edb_dev_group_differences as dev_group_tool
 import s7_edb_custody_evaluator as evaluator
+import s7_edb_model_access_guard as access_guard
 import s7_edb_custody_permission_check as permission_check
 import s7_edb_signal_exporter as exporter
 import s7_edb_unseal_orchestrator as orchestrator
@@ -39,6 +42,14 @@ def _sha(path: Path) -> str:
         for block in iter(lambda: stream.read(1 << 20), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def _fake_github_result(**_kwargs) -> dict[str, str]:
+    return {
+        "commit_sha": "b" * 40,
+        "commit_time_utc": "2026-12-10T00:00:00Z",
+        "receipt_sha256": "1" * 64,
+    }
 
 
 def _save_npy(path: Path, values: np.ndarray) -> str:
@@ -91,6 +102,7 @@ def _orchestrator_prerequisites(root: Path) -> dict[str, Path | dict]:
         ),
         "signal_exporter": Path(exporter.__file__),
         "custody_permission_test": Path(permission_check.__file__),
+        "custody_access_guard": Path(access_guard.__file__),
     }
     for role, source in source_paths.items():
         target = repository / "deps" / f"{role}.artifact"
@@ -105,15 +117,20 @@ def _orchestrator_prerequisites(root: Path) -> dict[str, Path | dict]:
     dependency_hashes = dependency_paths
     permission_receipt = {
         "schema_version": "S7_EDB_CUSTODY_BOUNDARY_V1",
-        "status": "SAME_IDENTITY_LIMITATION",
+        "status": "SAME_IDENTITY_DISCLOSED",
         "annotation_directory_read_denied_to_model": False,
+        "canary_read_succeeded": True,
+        "canary_read_errno": None,
+        "canary_bytes_read": 32,
+        "canary_sha256": "7" * 64,
+        "canary_path_sha256": "8" * 64,
         "performed_at_utc": "2026-12-10T00:00:00Z",
         "permission_test_command_sha256": "4" * 64,
         "permission_test_tool_sha256": dependency_roles["custody_permission_test"],
         "annotation_directory_acl_sha256": "5" * 64,
         "same_account_or_agent": True,
         "same_identity_disclosed": True,
-        "same_identity_compensating_controls_verified": True,
+        "same_identity_compensating_controls_verified": None,
         "directory_open_succeeded": True,
         "directory_list_succeeded": True,
         "directory_open_errno": None,
@@ -132,16 +149,29 @@ def _orchestrator_prerequisites(root: Path) -> dict[str, Path | dict]:
         "outer": {"summary": {"decision": "POSITIVE_SMALL"}},
         "final": {"combination": "COMB", "selected": {"combination": "COMB"}},
     }
+    phase1_result["outer"]["oof"] = [
+        {
+            "id": f"synthetic-dev-record-{index}",
+            "group_id": f"synthetic-dev-group-{index // 2}",
+            "B0_VUS-PR": 0.3 + index / 100,
+            "combo_VUS-PR": 0.4 + index / 80,
+            "delta_VUS-PR": (0.4 + index / 80) - (0.3 + index / 100),
+        }
+        for index in range(6)
+    ]
     phase1_result_path = repository / "phase1-result.json"
     _write_json(phase1_result_path, phase1_result)
-    phase1_result_sha256 = _sha(phase1_result_path)
-    mdd_receipt = {
-        "schema_version": "S7_EDB_MDD_V1",
-        "effective_edb_groups": 62,
-        "dev_artifact_sha256": phase1_result_sha256,
-    }
+    dev_group_differences_path = repository / "dev-group-differences.json"
+    dev_group_tool.derive_from_file(phase1_result_path, dev_group_differences_path)
     mdd_receipt_path = repository / "mdd-receipt.json"
-    _write_json(mdd_receipt_path, mdd_receipt)
+    mdd_cli.create_mdd_receipt(
+        dev_group_differences_path=dev_group_differences_path,
+        phase1_result_path=phase1_result_path,
+        audit_summary_path=Path(orchestrator.__file__).with_name(
+            "s7_edb_audit_summary_v1.json"
+        ),
+        output_path=mdd_receipt_path,
+    )
     eligibility = {
         "schema_version": orchestrator.ELIGIBILITY_SCHEMA,
         "first_complete_dev_run": {
@@ -180,14 +210,14 @@ def _orchestrator_prerequisites(root: Path) -> dict[str, Path | dict]:
         },
         "custody_boundary": {
             "schema_version": "S7_EDB_CUSTODY_BOUNDARY_V1",
-            "status": "VERIFIED",
+            "status": "SAME_IDENTITY_DISCLOSED",
             "annotation_directory_read_denied_to_model": False,
             "permission_test_sha256": dependency_roles["custody_permission_test"],
             "permission_receipt_path": permission_receipt_rel,
             "permission_receipt_sha256": permission_receipt_sha256,
             "same_account_or_agent": True,
             "same_identity_disclosed": True,
-            "same_identity_compensating_controls_verified": True,
+            "same_identity_compensating_controls_verified": None,
         },
     }
     final_freeze["dependencies"] = [
@@ -241,6 +271,7 @@ def _orchestrator_prerequisites(root: Path) -> dict[str, Path | dict]:
             "annotation_core": dependency_roles["annotation_core"],
             "s4_metrics": dependency_roles["s4_metrics"],
             "custody_permission_test": dependency_roles["custody_permission_test"],
+            "custody_access_guard": dependency_roles["custody_access_guard"],
         },
     }
     readiness_path = repository / "readiness.json"
@@ -248,6 +279,7 @@ def _orchestrator_prerequisites(root: Path) -> dict[str, Path | dict]:
     paths["readiness.json"] = readiness_path
     paths["authorization.json"] = auth_path
     paths["phase1-result.json"] = phase1_result_path
+    paths["dev-group-differences.json"] = dev_group_differences_path
     paths["mdd-receipt.json"] = mdd_receipt_path
     paths["repository"] = repository
     paths["dependency_hashes"] = dependency_hashes
@@ -548,25 +580,108 @@ class ExporterPreparationTests(unittest.TestCase):
                     expected_records=1,
                 )
 
+    def test_signal_preflight_rejects_out_of_roster_segment_key(self):
+        token = _token(19)
+        extra_token = _token(20)
+        receipt = {
+            "schema_version": evaluator.SIGNAL_RECEIPT_SCHEMA,
+            "status": "COMPLETE",
+            "signal_index": 0,
+            "sampling_hz": 250,
+            "record_length_samples": 40,
+            "segment_length_samples": 40,
+            "segments_per_record": 1,
+            "record_count": 1,
+            "segment_file_count": 1,
+            "runtime_open_evidence": {
+                "capture_status": "RUNTIME_OPEN_AUDIT_COMPLETE",
+                "mechanism": "python.audit.open",
+                "annotation_open_attempt_count": 0,
+                "opened_source_files": [
+                    {
+                        "record_token": token,
+                        "extension": ".hea",
+                        "sha256": "a" * 64,
+                        "bytes": 128,
+                    },
+                    {
+                        "record_token": token,
+                        "extension": ".dat",
+                        "sha256": "b" * 64,
+                        "bytes": 4096,
+                    },
+                ],
+                "opened_source_file_count": 2,
+            },
+            "export_directory_files": [
+                {
+                    "record_token": extra_token,
+                    "segment_index": 0,
+                    "path": "unexpected/segment-00.npy",
+                    "sha256": "c" * 64,
+                }
+            ],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaisesRegex(
+                orchestrator.PrelabelGateError, "exact roster segment grid"
+            ):
+                orchestrator._validate_signal_receipt(
+                    receipt,
+                    signal_root=Path(directory),
+                    record_tokens=[token],
+                    expected_records=1,
+                    segment_count=1,
+                    segment_length=40,
+                )
+
+    def test_model_access_guard_denies_any_open_under_custody_root(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "custody"
+            root.mkdir()
+            outside = Path(directory) / "model-input.bin"
+            outside.write_bytes(b"synthetic model input")
+            audit_capture = access_guard.start_audit(root)
+            try:
+                with outside.open("rb") as stream:
+                    self.assertEqual(stream.read(), b"synthetic model input")
+                with self.assertRaises(access_guard.CustodyOpenDenied):
+                    (root / "canary").open("rb")
+            finally:
+                access_guard.stop_audit(audit_capture)
+            evidence = audit_capture.evidence()
+            self.assertEqual(evidence["custody_open_denied_attempt_count"], 1)
+            self.assertEqual(evidence["runtime_open_file_paths"], [str(outside.resolve())])
+            self.assertNotIn(str(root.resolve()), json.dumps(evidence))
+            self.assertEqual(
+                evidence["custody_access_guard_sha256"],
+                _sha(Path(access_guard.__file__)),
+            )
+            self.assertEqual(
+                evidence["protected_custody_root_sha256"],
+                hashlib.sha256(str(root.resolve()).encode()).hexdigest(),
+            )
+
     def test_custody_permission_probe_discloses_same_identity_limit(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             annotations = root / "annotations"
             annotations.mkdir()
             (annotations / "synthetic-record.atr").write_bytes(b"synthetic")
+            canary = annotations / ".s7-edb-custody-canary"
+            canary.write_bytes(b"S7 EDB custody canary v1\n")
             receipt_path = root / "permission.json"
-            receipt = permission_check.run_check(annotations, receipt_path)
-            self.assertEqual(
-                receipt["status"],
-                "SAME_IDENTITY_LIMITATION"
-                if receipt["same_account_or_agent"]
-                else "ACCESS_NOT_DENIED",
-            )
+            receipt = permission_check.run_check(annotations, canary, receipt_path)
+            self.assertEqual(receipt["status"], "SAME_IDENTITY_DISCLOSED")
             self.assertTrue(receipt["same_identity_disclosed"])
-            self.assertFalse(receipt["same_identity_compensating_controls_verified"])
+            self.assertTrue(receipt["canary_read_succeeded"])
+            self.assertEqual(receipt["canary_bytes_read"], len(canary.read_bytes()))
+            self.assertEqual(receipt["canary_sha256"], _sha(canary))
+            self.assertIsNone(receipt["same_identity_compensating_controls_verified"])
             rendered = receipt_path.read_text(encoding="utf-8")
             self.assertNotIn("synthetic-record", rendered)
             self.assertNotIn(".atr", rendered)
+            self.assertNotIn(str(canary), rendered)
 
 
 def _synthetic_audit_annotations(index: int):
@@ -598,6 +713,65 @@ def _synthetic_audit_annotations(index: int):
 
 
 class UnsealOrchestratorTests(unittest.TestCase):
+    def test_phase1_to_dev_differences_to_mdd_receipt_binds_both_source_shas(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            phase1_path = root / "phase1.json"
+            _write_json(
+                phase1_path,
+                {
+                    "schema": "s7-a4-phase1-result-v1",
+                    "outer": {
+                        "oof": [
+                            {
+                                "id": f"synthetic-{index}",
+                                "group_id": f"group-{index // 2}",
+                                "B0_VUS-PR": 0.2 + index / 100,
+                                "combo_VUS-PR": 0.5 + index / 50,
+                                "delta_VUS-PR": (0.5 + index / 50)
+                                - (0.2 + index / 100),
+                            }
+                            for index in range(6)
+                        ]
+                    },
+                },
+            )
+            derived_path = root / "dev-group-differences.json"
+            derived = dev_group_tool.derive_from_file(phase1_path, derived_path)
+            mdd_path = root / "mdd-receipt.json"
+            mdd = mdd_cli.create_mdd_receipt(
+                dev_group_differences_path=derived_path,
+                phase1_result_path=phase1_path,
+                audit_summary_path=Path(orchestrator.__file__).with_name(
+                    "s7_edb_audit_summary_v1.json"
+                ),
+                output_path=mdd_path,
+            )
+            self.assertEqual(derived["group_count"], 3)
+            self.assertEqual(mdd["phase1_result_sha256"], _sha(phase1_path))
+            self.assertEqual(
+                mdd["derived_group_differences_sha256"], _sha(derived_path)
+            )
+            self.assertEqual(mdd["effective_edb_groups"], 62)
+            rendered = derived_path.read_text(encoding="utf-8")
+            self.assertNotIn("synthetic-", rendered)
+            self.assertNotIn("group-", rendered)
+            tampered = json.loads(rendered)
+            tampered["group_differences"][0] += 0.01
+            _write_json(derived_path, tampered)
+            with self.assertRaisesRegex(
+                ValueError, "does not match Phase 1 outer OOF"
+            ):
+                mdd_cli.create_mdd_receipt(
+                    dev_group_differences_path=derived_path,
+                    phase1_result_path=phase1_path,
+                    audit_summary_path=Path(orchestrator.__file__).with_name(
+                        "s7_edb_audit_summary_v1.json"
+                    ),
+                    output_path=root / "tampered-mdd.json",
+                )
+            self.assertFalse((root / "tampered-mdd.json").exists())
+
     def test_github_push_verifier_checks_external_proof_bytes_ancestry_and_http(self):
         class Response:
             def __init__(self, payload):
@@ -775,6 +949,50 @@ class UnsealOrchestratorTests(unittest.TestCase):
             "e905ecef6856f45cc25c89e2fb5b51b482db319dd7a7f7b5518c1bb467b4e2f6",
         )
         self.assertNotIn("wrapper_sha256", chain["successful_audit"])
+
+    def test_ledger_reservation_rejects_a_future_github_commit_time(self):
+        with tempfile.TemporaryDirectory() as directory:
+            ledger = Path(directory) / "private" / "ledger.jsonl"
+            with self.assertRaisesRegex(
+                orchestrator.PrelabelGateError, "must predate"
+            ):
+                orchestrator.reserve_one_time_ledger(
+                    ledger,
+                    run_id="synthetic-future-commit",
+                    score_receipt_sha256="a" * 64,
+                    frozen_input_hashes={"score": "b" * 64},
+                    github_commit_sha="c" * 40,
+                    github_commit_time_utc="2999-01-01T00:00:00Z",
+                )
+            self.assertEqual(ledger.read_text(encoding="utf-8"), "")
+
+    def test_stranded_reservation_without_label_access_stays_fail_closed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            ledger = Path(directory) / "private" / "ledger.jsonl"
+            reservation = {
+                "run_id": "synthetic-stranded-reservation",
+                "score_receipt_sha256": "a" * 64,
+                "frozen_input_hashes": {"score": "b" * 64},
+                "github_commit_sha": "c" * 40,
+                "github_commit_time_utc": "2026-12-10T00:00:00Z",
+            }
+            orchestrator.reserve_one_time_ledger(ledger, **reservation)
+            with self.assertRaisesRegex(
+                orchestrator.PrelabelGateError,
+                "ledger does not permit a retry after a pre-label failure",
+            ):
+                orchestrator.reserve_one_time_ledger(
+                    ledger,
+                    **{**reservation, "run_id": "synthetic-retry"},
+                )
+            events = [
+                json.loads(line)
+                for line in ledger.read_text(encoding="utf-8").splitlines()
+            ]
+            self.assertEqual(
+                [event["event"] for event in events],
+                ["UNSEAL_ATTEMPT_RESERVED"],
+            )
 
     def test_audit_tripwire_matches_11_exclusions_62_groups_and_categories(self):
         summary = json.loads(
@@ -1035,10 +1253,31 @@ class UnsealOrchestratorTests(unittest.TestCase):
             "dev_result_artifact_path": "phase1-result.json",
             "eligibility_receipt_sha256": _sha(prereqs["eligibility.json"]),
             "dev_result_artifact_sha256": _sha(prereqs["phase1-result.json"]),
+            "dev_group_differences_sha256": _sha(
+                prereqs["dev-group-differences.json"]
+            ),
             "readiness_receipt_sha256": _sha(prereqs["readiness.json"]),
             "authorization_sha256": _sha(prereqs["authorization.json"]),
             "sanitized_chain_sha256": _sha(prereqs["sanitized.json"]),
             "mdd_receipt_sha256": _sha(prereqs["mdd-receipt.json"]),
+            "custody_access_guard_sha256": prereqs["dependency_roles"][
+                "custody_access_guard"
+            ],
+            "protected_custody_root_sha256": hashlib.sha256(
+                str((repository.parent / "custody").resolve()).encode()
+            ).hexdigest(),
+            "custody_open_denied_attempt_count": 0,
+            "runtime_open_file_paths": sorted(
+                {
+                    str((score_root / score_descriptor["path"]).resolve())
+                    for entry in score_entries
+                    for score_descriptor in entry["scores"].values()
+                }
+                | {
+                    str((signal_root / entry["path"]).resolve())
+                    for entry in signal_entries
+                }
+            ),
             "segments": score_entries,
         }
         score_receipt_path = repository / "score-receipt.json"
@@ -1091,6 +1330,7 @@ class UnsealOrchestratorTests(unittest.TestCase):
             "readiness_path": prereqs["readiness.json"],
             "sanitized_chain_path": prereqs["sanitized.json"],
             "phase1_result_path": prereqs["phase1-result.json"],
+            "dev_group_differences_path": prereqs["dev-group-differences.json"],
             "mdd_receipt_path": prereqs["mdd-receipt.json"],
             "score_push_attestation_path": prereqs["score_push_attestation_path"],
             "score_receipt_path": prereqs["score_receipt_path"],
@@ -1139,7 +1379,7 @@ class UnsealOrchestratorTests(unittest.TestCase):
 
             def github_verifier(**kwargs):
                 github_calls.append(kwargs)
-                return {"commit_sha": "b" * 40, "receipt_sha256": "1" * 64}
+                return _fake_github_result(**kwargs)
 
             with self.assertRaisesRegex(
                 orchestrator.PrelabelGateError, "non-finite"
@@ -1149,7 +1389,12 @@ class UnsealOrchestratorTests(unittest.TestCase):
                 )
             self.assertEqual(len(github_calls), 1)
             self.assertEqual(label_calls, [])
-            self.assertFalse(prereqs["ledger_path"].exists())
+            failure_event = json.loads(
+                prereqs["ledger_path"].read_text(encoding="utf-8").splitlines()[0]
+            )
+            self.assertEqual(failure_event["event"], "PRELABEL_GATE_FAILED")
+            self.assertEqual(failure_event["exception_type"], "PrelabelGateError")
+            self.assertFalse(failure_event["label_access_started"])
             self.assertFalse(prereqs["label_root"].exists())
             self.assertFalse(prereqs["label_receipt_output_path"].exists())
 
@@ -1175,7 +1420,204 @@ class UnsealOrchestratorTests(unittest.TestCase):
                 )
             self.assertEqual(label_calls, [])
             self.assertEqual(github_calls, [])
-            self.assertFalse(prereqs["ledger_path"].exists())
+            failure_event = json.loads(
+                prereqs["ledger_path"].read_text(encoding="utf-8").splitlines()[0]
+            )
+            self.assertEqual(failure_event["event"], "PRELABEL_GATE_FAILED")
+            self.assertFalse(failure_event["label_access_started"])
+
+    def test_prelabel_gate_negative_matrix_fails_closed_and_is_logged(self):
+        scenarios = (
+            (
+                "DEV NO_GAIN",
+                "eligibility",
+                lambda value: value["first_complete_dev_run"].update(
+                    classification="NO_GAIN"
+                ),
+                "first complete DEV decision",
+            ),
+            (
+                "DEV run ordinal",
+                "eligibility",
+                lambda value: value["first_complete_dev_run"].update(run_ordinal=2),
+                "first complete DEV decision",
+            ),
+            (
+                "B0 final combination",
+                "eligibility",
+                lambda value: value["final_combination"].update(is_b0=True),
+                "final combination is B0",
+            ),
+            (
+                "Phase 1 final combination mismatch",
+                "phase1-result",
+                lambda value: value["final"].update(combination="OTHER"),
+                "final combination differs",
+            ),
+            (
+                "authorization mutation",
+                "authorization",
+                lambda value: value.update(no_redistribution=False),
+                "authorization V2 is invalid",
+            ),
+            (
+                "readiness role hash mutation",
+                "readiness",
+                lambda value: value["reviewed_sha256"].update(codebook="0" * 64),
+                "READY_TO_SCORE review",
+            ),
+            (
+                "dependency mutation",
+                "dependency",
+                None,
+                "frozen dependency changed",
+            ),
+            (
+                "dependency role hash mutation",
+                "final-freeze",
+                lambda value: value["dependency_roles"].update(
+                    custody_access_guard="0" * 64
+                ),
+                "lacks complete scorer/renderer/dependency bindings",
+            ),
+            (
+                "MDD Phase 1 binding mutation",
+                "mdd",
+                lambda value: value.update(phase1_result_sha256="f" * 64),
+                "MDD receipt does not bind",
+            ),
+            (
+                "MDD effective-group count mutation",
+                "mdd",
+                lambda value: value.update(effective_edb_groups=61),
+                "MDD receipt does not bind",
+            ),
+            (
+                "score receipt missing MDD binding",
+                "score-binding",
+                lambda value: value.pop("mdd_receipt_sha256"),
+                "score receipt does not bind mdd_receipt_sha256",
+            ),
+            (
+                "score receipt missing custody-root binding",
+                "score-binding",
+                lambda value: value.pop("protected_custody_root_sha256"),
+                "lacks the frozen custody audit-hook/open-file evidence",
+            ),
+            (
+                "score receipt self-referential GitHub fields",
+                "github-fields",
+                lambda value: value.update(github_commit_sha="b" * 40),
+                "GitHub commit/path must remain outside",
+            ),
+        )
+        for name, target, mutate, message in scenarios:
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as directory:
+                prereqs = self._write_preflight_bundle(
+                    Path(directory), segment_count=45, segment_length=40
+                )
+                if target == "dependency":
+                    (prereqs["repository"] / "deps" / "streaming_scorer.artifact").write_text(
+                        "mutated frozen scorer\n", encoding="utf-8"
+                    )
+                else:
+                    path = {
+                        "eligibility": prereqs["eligibility.json"],
+                        "final-freeze": prereqs["final-freeze.json"],
+                        "phase1-result": prereqs["phase1-result.json"],
+                        "authorization": prereqs["authorization.json"],
+                        "readiness": prereqs["readiness.json"],
+                        "mdd": prereqs["mdd-receipt.json"],
+                    }.get(target)
+                    if target == "score-binding" or target == "github-fields":
+                        path = prereqs["score_receipt_path"]
+                    value = json.loads(path.read_text(encoding="utf-8"))
+                    mutate(value)
+                    _write_json(path, value)
+                    if target in {"score-binding", "github-fields"}:
+                        attestation = json.loads(
+                            prereqs["score_push_attestation_path"].read_text(
+                                encoding="utf-8"
+                            )
+                        )
+                        attestation["score_receipt_sha256"] = _sha(path)
+                        _write_json(prereqs["score_push_attestation_path"], attestation)
+
+                label_calls = []
+                with patch.object(evaluator, "SEGMENT_LENGTH", 40):
+                    with self.assertRaisesRegex(
+                        orchestrator.PrelabelGateError, message
+                    ):
+                        orchestrator._run_unseal_for_tests(
+                            **self._run_kwargs(
+                                prereqs,
+                                lambda groups, **kwargs: label_calls.append(groups) or [],
+                                lambda **kwargs: {
+                                    **_fake_github_result(**kwargs),
+                                },
+                            )
+                        )
+                self.assertEqual(label_calls, [])
+                failure = json.loads(
+                    prereqs["ledger_path"].read_text(encoding="utf-8").splitlines()[0]
+                )
+                self.assertEqual(failure["event"], "PRELABEL_GATE_FAILED")
+                self.assertFalse(failure["label_access_started"])
+
+    def test_same_identity_canary_failure_is_not_accepted_as_disclosed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            prereqs = self._write_preflight_bundle(
+                Path(directory), segment_count=45, segment_length=40
+            )
+            final_freeze_path = prereqs["final-freeze.json"]
+            final_freeze = json.loads(final_freeze_path.read_text(encoding="utf-8"))
+            permission_path = (
+                prereqs["repository"]
+                / final_freeze["custody_boundary"]["permission_receipt_path"]
+            )
+            permission = json.loads(permission_path.read_text(encoding="utf-8"))
+            permission["canary_read_succeeded"] = False
+            permission["canary_bytes_read"] = 0
+            permission["canary_sha256"] = None
+            _write_json(permission_path, permission)
+            permission_sha = _sha(permission_path)
+            final_freeze["custody_boundary"]["permission_receipt_sha256"] = permission_sha
+            for row in final_freeze["dependencies"]:
+                if row["path"] == permission_path.relative_to(
+                    prereqs["repository"]
+                ).as_posix():
+                    row["sha256"] = permission_sha
+            _write_json(final_freeze_path, final_freeze)
+            dependency_rel = permission_path.relative_to(
+                prereqs["repository"]
+            ).as_posix()
+            prereqs["dependency_hashes"][dependency_rel] = permission_sha
+            score_receipt = json.loads(
+                prereqs["score_receipt_path"].read_text(encoding="utf-8")
+            )
+            score_receipt["final_freeze_receipt_sha256"] = _sha(final_freeze_path)
+            score_receipt["dependency_hashes"] = prereqs["dependency_hashes"]
+            _write_json(prereqs["score_receipt_path"], score_receipt)
+            attestation = json.loads(
+                prereqs["score_push_attestation_path"].read_text(encoding="utf-8")
+            )
+            attestation["score_receipt_sha256"] = _sha(prereqs["score_receipt_path"])
+            _write_json(prereqs["score_push_attestation_path"], attestation)
+            label_calls = []
+            with patch.object(evaluator, "SEGMENT_LENGTH", 40):
+                with self.assertRaisesRegex(
+                    orchestrator.PrelabelGateError, "canary probe is incomplete"
+                ):
+                    orchestrator._run_unseal_for_tests(
+                        **self._run_kwargs(
+                            prereqs,
+                            lambda groups, **kwargs: label_calls.append(groups) or [],
+                            lambda **kwargs: {
+                                **_fake_github_result(**kwargs),
+                            },
+                        )
+                    )
+            self.assertEqual(label_calls, [])
 
     def test_prelabel_failure_is_logged_and_allows_same_bundle_retry(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -1184,10 +1626,7 @@ class UnsealOrchestratorTests(unittest.TestCase):
             def fail_before_open(groups, *, on_annotation_access):
                 raise RuntimeError("synthetic key/configuration preflight failure")
 
-            fake_github = lambda **kwargs: {
-                "commit_sha": "b" * 40,
-                "receipt_sha256": "1" * 64,
-            }
+            fake_github = _fake_github_result
             for _ in range(2):
                 with self.assertRaisesRegex(RuntimeError, "preflight failure"):
                     orchestrator._run_unseal_for_tests(
@@ -1215,6 +1654,53 @@ class UnsealOrchestratorTests(unittest.TestCase):
             )
             self.assertFalse(prereqs["label_receipt_output_path"].exists())
 
+    def test_pre_reservation_gate_failure_is_logged_and_corrected_bundle_can_reserve(self):
+        with tempfile.TemporaryDirectory() as directory:
+            prereqs = self._write_preflight_bundle(Path(directory))
+            original_chain = prereqs["sanitized.json"].read_bytes()
+            broken_chain = json.loads(original_chain)
+            broken_chain["status"] = "INCOMPLETE"
+            _write_json(prereqs["sanitized.json"], broken_chain)
+            fake_github = _fake_github_result
+            with self.assertRaisesRegex(
+                orchestrator.PrelabelGateError, "sanitized custody receipt chain"
+            ):
+                orchestrator._run_unseal_for_tests(
+                    **self._run_kwargs(
+                        prereqs,
+                        lambda groups, **kwargs: [],
+                        fake_github,
+                    )
+                )
+            first_event = json.loads(
+                prereqs["ledger_path"].read_text(encoding="utf-8").splitlines()[0]
+            )
+            self.assertEqual(first_event["event"], "PRELABEL_GATE_FAILED")
+            prereqs["sanitized.json"].write_bytes(original_chain)
+
+            def transient_loader(groups, *, on_annotation_access):
+                raise RuntimeError("synthetic pre-annotation environment failure")
+
+            with self.assertRaisesRegex(RuntimeError, "environment failure"):
+                orchestrator._run_unseal_for_tests(
+                    **self._run_kwargs(prereqs, transient_loader, fake_github)
+                )
+            events = [
+                json.loads(line)
+                for line in prereqs["ledger_path"]
+                .read_text(encoding="utf-8")
+                .splitlines()
+            ]
+            self.assertEqual(
+                [event["event"] for event in events],
+                [
+                    "PRELABEL_GATE_FAILED",
+                    "RETRY_AFTER_PRELABEL_GATE_FAILURE",
+                    "UNSEAL_ATTEMPT_FAILED",
+                ],
+            )
+            self.assertFalse(events[-1]["label_access_started"])
+
     def test_postlabel_failure_consumes_unseal_and_requires_recompute_route(self):
         with tempfile.TemporaryDirectory() as directory:
             prereqs = self._write_preflight_bundle(Path(directory))
@@ -1225,10 +1711,7 @@ class UnsealOrchestratorTests(unittest.TestCase):
                 calls.append("annotation-access-started")
                 raise RuntimeError("synthetic post-label failure")
 
-            fake_github = lambda **kwargs: {
-                "commit_sha": "b" * 40,
-                "receipt_sha256": "1" * 64,
-            }
+            fake_github = _fake_github_result
             with self.assertRaisesRegex(RuntimeError, "post-label failure"):
                 orchestrator._run_unseal_for_tests(
                     **self._run_kwargs(prereqs, fail_after_open, fake_github)
@@ -1252,6 +1735,125 @@ class UnsealOrchestratorTests(unittest.TestCase):
                 )
             self.assertEqual(calls, ["annotation-access-started"])
 
+    def test_transient_postlabel_io_failure_recomputes_from_persisted_labels(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(
+            evaluator, "SEGMENT_LENGTH", 40
+        ):
+            root = Path(directory)
+            prereqs = self._write_preflight_bundle(
+                root,
+                record_count=89,
+                segment_count=45,
+                segment_length=40,
+            )
+
+            def annotation_loader(groups, *, on_annotation_access):
+                on_annotation_access()
+                return [
+                    converter.LabelRecordInput(
+                        token,
+                        group,
+                        _synthetic_audit_annotations(index),
+                        1_800,
+                    )
+                    for index, (token, group) in enumerate(groups.items())
+                ]
+
+            def synthetic_metric(row, label, raw_signal, scores):
+                return [
+                    {
+                        "method": arm,
+                        "metric": "VUS-PR",
+                        "value": 0.4 if arm == "B0" else 0.6,
+                        "scope": "whole_series",
+                    }
+                    for arm in scores
+                ]
+
+            with patch.object(
+                evaluator,
+                "_evaluate_score_receipt",
+                side_effect=OSError("synthetic transient metric I/O failure"),
+            ):
+                with self.assertRaisesRegex(OSError, "transient metric I/O"):
+                    orchestrator._run_unseal_for_tests(
+                        **self._run_kwargs(
+                            prereqs, annotation_loader, _fake_github_result
+                        ),
+                        evaluate_one=synthetic_metric,
+                    )
+
+            self.assertTrue(prereqs["label_receipt_output_path"].is_file())
+            failed_event = next(
+                json.loads(line)
+                for line in prereqs["ledger_path"]
+                .read_text(encoding="utf-8")
+                .splitlines()
+                if json.loads(line)["event"] == "UNSEAL_ATTEMPT_FAILED"
+            )
+            self.assertTrue(failed_event["label_access_started"])
+            self.assertEqual(failed_event["exception_type"], "OSError")
+
+            recompute_dir = (
+                prereqs["custody_root"]
+                / "stage7_s7_unsealed"
+                / "recomputations"
+            )
+            result = orchestrator._recompute_from_persisted_labels_impl(
+                eligibility_path=prereqs["eligibility.json"],
+                final_freeze_path=prereqs["final-freeze.json"],
+                authorization_path=prereqs["authorization.json"],
+                readiness_path=prereqs["readiness.json"],
+                sanitized_chain_path=prereqs["sanitized.json"],
+                phase1_result_path=prereqs["phase1-result.json"],
+                dev_group_differences_path=prereqs["dev-group-differences.json"],
+                mdd_receipt_path=prereqs["mdd-receipt.json"],
+                score_push_attestation_path=prereqs["score_push_attestation_path"],
+                score_receipt_path=prereqs["score_receipt_path"],
+                signal_receipt_path=prereqs["signal_receipt_path"],
+                roster_path=prereqs["roster_path"],
+                roster_receipt_path=prereqs["roster_receipt_path"],
+                score_root=prereqs["score_root"],
+                signal_root=prereqs["signal_root"],
+                output_path=recompute_dir / "summary-transient-recompute.json",
+                group_table_path=recompute_dir / "groups-transient-recompute.csv",
+                repository=prereqs["repository"],
+                harness_dir=Path(__file__).resolve().parents[3]
+                / "stage4"
+                / "harness",
+                custody_root=prereqs["custody_root"],
+                github_verifier=_fake_github_result,
+                evaluate_one=synthetic_metric,
+                expected_records=89,
+                expected_groups=78,
+                segment_count=45,
+                segment_length=40,
+                reason="TRANSIENT_FAILURE",
+                reason_detail="Temporary I/O failure while computing the frozen evaluation.",
+            )
+            self.assertEqual(
+                result["orchestrator_status"], "RECOMPUTED_FROM_PERSISTED_LABELS"
+            )
+            self.assertEqual(result["recompute_reason"], "TRANSIENT_FAILURE")
+            self.assertEqual(result["previous_attempt_failure_type"], "OSError")
+            self.assertEqual(result["effective_subject_groups"], 62)
+            events = [
+                json.loads(line)
+                for line in prereqs["ledger_path"]
+                .read_text(encoding="utf-8")
+                .splitlines()
+            ]
+            self.assertEqual(
+                [event["event"] for event in events],
+                [
+                    "UNSEAL_ATTEMPT_RESERVED",
+                    "LABEL_ACCESS_STARTED",
+                    "UNSEAL_ATTEMPT_FAILED",
+                    "RECOMPUTE_STARTED",
+                    "RECOMPUTE_COMPLETED",
+                ],
+            )
+
     def test_score_computation_failures_over_two_percent_fail_before_labels(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -1267,13 +1869,15 @@ class UnsealOrchestratorTests(unittest.TestCase):
                         prereqs,
                         lambda groups: label_calls.append(groups) or [],
                         lambda **kwargs: {
-                            "commit_sha": "b" * 40,
-                            "receipt_sha256": "1" * 64,
+                            **_fake_github_result(**kwargs),
                         },
                     )
                 )
             self.assertEqual(label_calls, [])
-            self.assertFalse(prereqs["ledger_path"].exists())
+            prelabel_failure = json.loads(
+                prereqs["ledger_path"].read_text(encoding="utf-8").splitlines()[0]
+            )
+            self.assertEqual(prelabel_failure["event"], "PRELABEL_GATE_FAILED")
 
     def test_synthetic_orchestrator_success_reserves_once_and_emits_aggregate_outputs(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(
@@ -1320,10 +1924,7 @@ class UnsealOrchestratorTests(unittest.TestCase):
                     for arm in scores
                 ]
 
-            fake_github = lambda **kwargs: {
-                "commit_sha": "b" * 40,
-                "receipt_sha256": "1" * 64,
-            }
+            fake_github = _fake_github_result
             result = orchestrator._run_unseal_for_tests(
                 **self._run_kwargs(prereqs, annotation_loader, fake_github),
                 evaluate_one=synthetic_metric,
@@ -1357,6 +1958,24 @@ class UnsealOrchestratorTests(unittest.TestCase):
                 }.issubset(table_rows[0])
             )
             self.assertEqual({row["effective_n"] for row in table_rows}, {"62"})
+            completed_event = next(
+                json.loads(line)
+                for line in prereqs["ledger_path"]
+                .read_text(encoding="utf-8")
+                .splitlines()
+                if json.loads(line)["event"] == "UNSEAL_COMPLETED"
+            )
+            with self.assertRaisesRegex(
+                orchestrator.PrelabelGateError, "label access already started"
+            ):
+                orchestrator.reserve_one_time_ledger(
+                    prereqs["ledger_path"],
+                    run_id="synthetic-second-unseal",
+                    score_receipt_sha256=_sha(prereqs["score_receipt_path"]),
+                    frozen_input_hashes=completed_event["frozen_input_hashes"],
+                    github_commit_sha="b" * 40,
+                    github_commit_time_utc="2026-12-10T00:00:00Z",
+                )
             recompute_dir = (
                 prereqs["custody_root"]
                 / "stage7_s7_unsealed"
@@ -1364,40 +1983,127 @@ class UnsealOrchestratorTests(unittest.TestCase):
             )
             recompute_output = recompute_dir / "summary-recompute-001.json"
             recompute_table = recompute_dir / "groups-recompute-001.csv"
-            recomputed = orchestrator._recompute_from_persisted_labels_impl(
-                eligibility_path=prereqs["eligibility.json"],
-                final_freeze_path=prereqs["final-freeze.json"],
-                authorization_path=prereqs["authorization.json"],
-                readiness_path=prereqs["readiness.json"],
-                sanitized_chain_path=prereqs["sanitized.json"],
-                phase1_result_path=prereqs["phase1-result.json"],
-                mdd_receipt_path=prereqs["mdd-receipt.json"],
-                score_push_attestation_path=prereqs["score_push_attestation_path"],
-                score_receipt_path=prereqs["score_receipt_path"],
-                signal_receipt_path=prereqs["signal_receipt_path"],
-                roster_path=prereqs["roster_path"],
-                roster_receipt_path=prereqs["roster_receipt_path"],
-                score_root=prereqs["score_root"],
-                signal_root=prereqs["signal_root"],
-                output_path=recompute_output,
-                group_table_path=recompute_table,
-                repository=prereqs["repository"],
-                harness_dir=Path(__file__).resolve().parents[3] / "stage4" / "harness",
-                custody_root=prereqs["custody_root"],
-                github_verifier=fake_github,
-                evaluate_one=synthetic_metric,
-                expected_records=89,
-                expected_groups=78,
-                segment_count=45,
-                segment_length=40,
+            changed_evaluator_path = prereqs["repository"] / "amended-evaluator.py"
+            changed_evaluator_path.write_bytes(
+                Path(evaluator.__file__).read_bytes()
+                + b"\n# synthetic named evaluator amendment\n"
             )
+            frozen_evaluator_artifact = (
+                prereqs["repository"] / "deps" / "custody_evaluator.artifact"
+            )
+            frozen_evaluator_artifact.write_bytes(changed_evaluator_path.read_bytes())
+            amendment_diff_path = prereqs["repository"] / "S7-EDB-A4-RECOMPUTE-TEST.diff"
+            amendment_diff_path.write_text(
+                "synthetic evaluator-only amendment; no scorer/window/label changes\n",
+                encoding="utf-8",
+            )
+            recompute_kwargs = {
+                "eligibility_path": prereqs["eligibility.json"],
+                "final_freeze_path": prereqs["final-freeze.json"],
+                "authorization_path": prereqs["authorization.json"],
+                "readiness_path": prereqs["readiness.json"],
+                "sanitized_chain_path": prereqs["sanitized.json"],
+                "phase1_result_path": prereqs["phase1-result.json"],
+                "dev_group_differences_path": prereqs["dev-group-differences.json"],
+                "mdd_receipt_path": prereqs["mdd-receipt.json"],
+                "score_push_attestation_path": prereqs["score_push_attestation_path"],
+                "score_receipt_path": prereqs["score_receipt_path"],
+                "signal_receipt_path": prereqs["signal_receipt_path"],
+                "roster_path": prereqs["roster_path"],
+                "roster_receipt_path": prereqs["roster_receipt_path"],
+                "score_root": prereqs["score_root"],
+                "signal_root": prereqs["signal_root"],
+                "output_path": recompute_output,
+                "group_table_path": recompute_table,
+                "repository": prereqs["repository"],
+                "harness_dir": Path(__file__).resolve().parents[3] / "stage4" / "harness",
+                "custody_root": prereqs["custody_root"],
+                "github_verifier": fake_github,
+                "evaluate_one": synthetic_metric,
+                "expected_records": 89,
+                "expected_groups": 78,
+                "segment_count": 45,
+                "segment_length": 40,
+                "reason": "EVALUATOR_DEFECT",
+                "reason_detail": "Synthetic test of the named evaluator-only amendment path.",
+                "amendment_id": "S7-EDB-A4-RECOMPUTE-TEST",
+                "amendment_diff_path": amendment_diff_path,
+            }
+            with self.assertRaisesRegex(
+                orchestrator.PrelabelGateError,
+                "TRANSIENT_FAILURE requires a recorded transient post-label failure",
+            ):
+                orchestrator._recompute_from_persisted_labels_impl(
+                    **{
+                        **recompute_kwargs,
+                        "output_path": recompute_dir
+                        / "summary-recompute-invalid-transient.json",
+                        "group_table_path": recompute_dir
+                        / "groups-recompute-invalid-transient.csv",
+                        "reason": "TRANSIENT_FAILURE",
+                        "reason_detail": "The preceding run completed successfully.",
+                        "amendment_id": None,
+                        "amendment_diff_path": None,
+                    }
+                )
+            with patch.object(evaluator, "__file__", str(changed_evaluator_path)):
+                recomputed = orchestrator._recompute_from_persisted_labels_impl(
+                    **recompute_kwargs
+                )
             self.assertEqual(
                 recomputed["orchestrator_status"],
                 "RECOMPUTED_FROM_PERSISTED_LABELS",
             )
             self.assertEqual(recomputed["previous_summary_sha256"], _sha(prereqs["output_path"]))
             self.assertEqual(recomputed["effective_subject_groups"], 62)
+            self.assertEqual(recomputed["recompute_reason"], "EVALUATOR_DEFECT")
+            self.assertEqual(
+                recomputed["amendment_diff_sha256"], _sha(amendment_diff_path)
+            )
+            self.assertTrue(
+                recomputed["frozen_control_confirmation"]["score_receipt_unchanged"]
+            )
+            self.assertTrue(
+                recomputed["frozen_control_confirmation"]["label_receipt_unchanged"]
+            )
             self.assertTrue(recompute_table.is_file())
+            sanitized_bytes = prereqs["sanitized.json"].read_bytes()
+            prereqs["sanitized.json"].write_bytes(sanitized_bytes + b"\n")
+            with patch.object(evaluator, "__file__", str(changed_evaluator_path)):
+                with self.assertRaisesRegex(
+                    orchestrator.PrelabelGateError,
+                    "recomputation inputs differ from the ledger-frozen bundle",
+                ):
+                    orchestrator._recompute_from_persisted_labels_impl(
+                        **{
+                            **recompute_kwargs,
+                            "output_path": recompute_dir / "summary-recompute-mutated.json",
+                            "group_table_path": recompute_dir
+                            / "groups-recompute-mutated.csv",
+                        }
+                    )
+            prereqs["sanitized.json"].write_bytes(sanitized_bytes)
+            orchestrator._append_ledger(
+                prereqs["ledger_path"],
+                {
+                    "event": "RECOMPUTE_STARTED",
+                    "run_id": "synthetic-limit-reservation",
+                },
+                create=False,
+            )
+            blocked_output = recompute_dir / "summary-recompute-003.json"
+            with patch.object(evaluator, "__file__", str(changed_evaluator_path)):
+                with self.assertRaisesRegex(
+                    orchestrator.PrelabelGateError, "TRANSFER_BLOCKED_COMPUTE"
+                ):
+                    orchestrator._recompute_from_persisted_labels_impl(
+                        **{
+                            **recompute_kwargs,
+                            "output_path": blocked_output,
+                            "group_table_path": recompute_dir
+                            / "groups-recompute-003.csv",
+                        }
+                    )
             ledger_events = [
                 json.loads(line)
                 for line in prereqs["ledger_path"].read_text(encoding="utf-8").splitlines()
@@ -1408,9 +2114,34 @@ class UnsealOrchestratorTests(unittest.TestCase):
                     "UNSEAL_ATTEMPT_RESERVED",
                     "LABEL_ACCESS_STARTED",
                     "UNSEAL_COMPLETED",
+                    "RECOMPUTE_REJECTED",
                     "RECOMPUTE_STARTED",
                     "RECOMPUTE_COMPLETED",
+                    "RECOMPUTE_REJECTED",
+                    "RECOMPUTE_STARTED",
+                    "RECOMPUTE_BLOCKED",
                 ],
+            )
+            reservation = ledger_events[0]
+            self.assertEqual(reservation["github_commit_sha"], "b" * 40)
+            self.assertEqual(
+                reservation["github_commit_time_utc"], "2026-12-10T00:00:00Z"
+            )
+            self.assertGreaterEqual(
+                datetime.fromisoformat(
+                    reservation["ledger_reserved_at_utc"].replace("Z", "+00:00")
+                ),
+                datetime.fromisoformat("2026-12-10T00:00:00+00:00"),
+            )
+            recompute_started = next(
+                event for event in ledger_events if event["event"] == "RECOMPUTE_STARTED"
+                and event.get("reason") == "EVALUATOR_DEFECT"
+            )
+            self.assertEqual(
+                recompute_started["new_evaluator_sha256"], _sha(changed_evaluator_path)
+            )
+            self.assertEqual(
+                recompute_started["amendment_diff_sha256"], _sha(amendment_diff_path)
             )
             self.assertEqual(
                 prereqs["label_receipt_output_path"].stat().st_mode & 0o777,
@@ -1428,12 +2159,146 @@ class UnsealOrchestratorTests(unittest.TestCase):
         self.assertEqual(set(result["sensitivity_grid"]), {"0.05", "0.10", "0.15", "0.20"})
         self.assertIn("may not transfer", result["limitation"])
 
+    def test_two_percent_score_failure_boundary_is_80_pass_81_block(self):
+        tokens = [_token(9000 + index) for index in range(89)]
+        signal_map = {}
+        score_entries_80 = []
+        all_score_paths = set()
+        for record_index, token in enumerate(tokens):
+            for segment in range(45):
+                key = (token, segment)
+                signal_sha = hashlib.sha256(
+                    f"signal-{record_index}-{segment}".encode()
+                ).hexdigest()
+                signal_map[key] = {"sha256": signal_sha}
+                failed = record_index * 45 + segment < 80
+                scores = {}
+                for arm in ("B0", "COMB"):
+                    if arm == "COMB" and failed:
+                        continue
+                    relative = f"{record_index:03d}/{segment:02d}-{arm}.npy"
+                    all_score_paths.add(relative)
+                    scores[arm] = {
+                        "path": relative,
+                        "sha256": "a" * 64 if arm == "B0" else "b" * 64,
+                    }
+                entry = {
+                    "record_token": token,
+                    "segment_index": segment,
+                    "window_length": 1,
+                    "source_segment_sha256": signal_sha,
+                    "scores": scores,
+                }
+                if failed:
+                    entry["failed_arms"] = ["COMB"]
+                score_entries_80.append(entry)
+
+        score_receipt = {
+            "schema_version": evaluator.SCORE_RECEIPT_SCHEMA,
+            "status": "FROZEN",
+            "signal_index": 0,
+            "allowed_arms": ["B0", "COMB"],
+            "primary_contrast": {"reference_arm": "B0", "contrast_arm": "COMB"},
+            "segments": score_entries_80,
+        }
+        signal_receipt = {"schema_version": evaluator.SIGNAL_RECEIPT_SCHEMA}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            score_root = root / "scores"
+            signal_root = root / "signals"
+            score_root.mkdir()
+            signal_root.mkdir()
+            with (
+                patch.object(
+                    orchestrator,
+                    "_validate_signal_receipt",
+                    return_value=signal_map,
+                ),
+                patch.object(
+                    orchestrator,
+                    "_actual_file_inventory",
+                    return_value=all_score_paths,
+                ),
+                patch.object(
+                    evaluator,
+                    "_read_npy",
+                    return_value=np.zeros(1, dtype=np.float32),
+                ),
+            ):
+                passed = orchestrator.validate_score_preflight(
+                    score_receipt=score_receipt,
+                    signal_receipt=signal_receipt,
+                    roster_groups={token: _token(10000 + index % 78)
+                                   for index, token in enumerate(tokens)},
+                    score_root=score_root,
+                    signal_root=signal_root,
+                    final_arm="COMB",
+                    leave_one_out_arms=[],
+                    expected_records=89,
+                    segment_count=45,
+                    segment_length=1,
+                )
+                self.assertEqual(passed["failed_arm_segments_by_arm"]["COMB"], 80)
+                self.assertLessEqual(
+                    passed["failed_arm_segment_fraction_by_arm"]["COMB"], 0.02
+                )
+                score_receipt["segments"][80]["failed_arms"] = ["COMB"]
+                all_score_paths.remove("001/35-COMB.npy")
+                score_receipt["segments"][80]["scores"] = {
+                    "B0": {
+                        "path": "001/35-B0.npy",
+                        "sha256": "a" * 64,
+                    }
+                }
+                with self.assertRaisesRegex(
+                    orchestrator.PrelabelGateError, "exceeds 2%"
+                ):
+                    orchestrator.validate_score_preflight(
+                        score_receipt=score_receipt,
+                        signal_receipt=signal_receipt,
+                        roster_groups={token: _token(10000 + index % 78)
+                                       for index, token in enumerate(tokens)},
+                        score_root=score_root,
+                        signal_root=signal_root,
+                        final_arm="COMB",
+                        leave_one_out_arms=[],
+                        expected_records=89,
+                        segment_count=45,
+                        segment_length=1,
+                    )
+
 
 class SyntheticCustodyEvaluationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.codebook = core.load_codebook(
             Path(converter.__file__).with_name("edb_s7_codebook_v1.json")
+        )
+
+    def test_effective_group_decision_boundaries_29_30_39_40(self):
+        self.assertEqual(
+            evaluator._decision(
+                effective_groups=29, contrast=0.10, ci=(0.05, 0.15)
+            ),
+            "INSUFFICIENT_UNITS",
+        )
+        self.assertEqual(
+            evaluator._decision(
+                effective_groups=30, contrast=0.10, ci=(0.05, 0.15)
+            ),
+            "EXPLORATORY_TRANSFER_SUPPORTED",
+        )
+        self.assertEqual(
+            evaluator._decision(
+                effective_groups=39, contrast=0.10, ci=(0.05, 0.15)
+            ),
+            "EXPLORATORY_TRANSFER_SUPPORTED",
+        )
+        self.assertEqual(
+            evaluator._decision(
+                effective_groups=40, contrast=0.10, ci=(0.05, 0.15)
+            ),
+            "TRANSFER_SUPPORTED",
         )
 
     def test_complete_evaluation_json_is_stable_across_python_hash_seeds(self):
@@ -1536,8 +2401,12 @@ import s7_edb_custody_evaluator as evaluator
 bundle = json.loads(Path(sys.argv[1]).read_text())
 groups = {row["token"]: row["group"] for row in bundle["groups"]}
 def metric(row, label, signal, scores):
+    marker = int(round(float(scores["B0"][0]) * 1000))
+    base = 0.2 + (marker % 7) * 0.02
+    delta = -0.03 if marker % 3 == 0 else 0.02 + (marker % 5) * 0.015
     return [
-        {"method": arm, "metric": "VUS-PR", "value": 0.4 if arm == "B0" else 0.6,
+        {"method": arm, "metric": "VUS-PR",
+         "value": base if arm == "B0" else base + delta,
          "scope": "whole_series"}
         for arm in scores
     ]

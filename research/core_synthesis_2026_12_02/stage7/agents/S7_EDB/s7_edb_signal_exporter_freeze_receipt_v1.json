@@ -31,20 +31,25 @@
       ".dat"
     ]
   },
-  "stage7_preregistration_sha256": "1ac9dec55b9a942aee0710e4990ab644ab67b2f143bc57266bd410a2019c09c4",
+  "stage7_preregistration_sha256": "bfd23f0032612bc852a08e889283ee6b2641af953b96f2eaed6ea29942d2b987",
   "synthetic_test_files": {
     "test_edb_annotation_core.py": {
       "sha256": "3244f1955315a5569e9f041e9abef5b348a97aa7c3b44866b7b58b0dbd4b6eb5",
       "test_methods_passed": 25
     },
     "test_s7_edb_preparation.py": {
-      "sha256": "0dd158edc620ab5666f3f8744eb29dae94510e6d471f7ac6c7f965dcd9341300",
-      "test_methods_passed": 27
+      "sha256": "fae130905380ad50af359658715f7c795d79912cbea996b92311e5a2e6e97663",
+      "test_methods_passed": 38
     }
   },
-  "synthetic_tests_passed": 52,
-  "test_file_sha256": "0dd158edc620ab5666f3f8744eb29dae94510e6d471f7ac6c7f965dcd9341300",
+  "synthetic_tests_passed": 63,
+  "test_file_sha256": "fae130905380ad50af359658715f7c795d79912cbea996b92311e5a2e6e97663",
   "tool": "s7_edb_signal_exporter.py",
   "tool_sha256": "8293eedda7d53639d31ad5f08c00575a9e66355c816d3577df206b7852856b71",
+  "custody_permission_check_tool_sha256": "14415de7cab85ff64d2cb11e37b5d55d38d1cccabfe79d484db92deccbe6e80b",
+  "custody_model_access_guard_sha256": "359b77d3db4d65c041c197bb189b8b9d4ce719da155917c7e2cb5b9a9f726ba7",
+  "internal_incremental_review_status": "PASS_TESTS_AND_STATIC_SCOPE_REVIEW",
+  "external_read_only_review_status": "PENDING",
+  "verification_updated_date": "2026-12-11",
   "unseal_performed": false
 }
