@@ -87,14 +87,14 @@ def _read_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _group_recall_by_arm(packet_rows, hit_vectors):
+def _group_recall_by_arm(packet_rows, hit_vectors, *, arms=ALL_ARMS):
     by_group_arm = defaultdict(lambda: defaultdict(list))
     for packet in packet_rows:
         packet_id = packet["packet_id"]
         event_count = int(packet["event_count"])
         if event_count == 0:
             continue
-        for arm in ALL_ARMS:
+        for arm in arms:
             hits = hit_vectors[(packet_id, arm)]
             by_group_arm[str(packet["group_id"])][arm].append(
                 sum(hits) / event_count
@@ -124,10 +124,10 @@ def _effect(group_rows, arm_a: str, arm_b: str):
     }
 
 
-def _recall_turnover(packet_rows, hit_vectors):
+def _recall_turnover(packet_rows, hit_vectors, *, arms=ALL_ARMS):
     """Decompose recall differences on the same event and group denominators."""
     report = {}
-    for arm in ALL_ARMS:
+    for arm in arms:
         groups = defaultdict(list)
         affected_groups = set()
         pooled_events = pooled_added = pooled_lost = baseline_hits = 0
