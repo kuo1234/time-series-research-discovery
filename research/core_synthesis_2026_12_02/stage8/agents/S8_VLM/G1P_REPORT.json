@@ -1,0 +1,153 @@
+{
+  "schema": "S8_VLM_G1_PRIME_EXECUTION_REPORT_V1",
+  "status": "ABORTED_BEFORE_FIRST_MODEL_REQUEST",
+  "classification": "TECHNICAL_ABORT_NOT_A_G1_PRIME_RESULT",
+  "created_at_local": "2026-12-12T10:41:03+08:00",
+  "decision": {
+    "analysis_status": "NOT_RUN",
+    "interpretation": "No model outputs exist. Do not interpret this as INCONCLUSIVE, a null effect, or evidence for/against any arm.",
+    "retry_performed": false,
+    "retry_authorized": false
+  },
+  "preregistration": {
+    "path": "stage8/PREREG_S8_VLM.md",
+    "sha256_used_for_this_attempt": "21f7e46e6ecaaf4b280fef99949682679fd9cd9aaac944ba24c8115df5a0c827",
+    "modified": false,
+    "g0p_report_embedded_prereg_sha256": "9c21bf2222f63b91c558e9a319cb8e669eb66ea6ed4562150c6154f41604a68e",
+    "historical_hash_note": "G0-prime's report records the preregistration version current when G0-prime ran; S8-A2/A3/A4 were appended later. This attempt followed the current S8-A4 text.",
+    "go_gate": "G0_PRIME_GATE_PASSES",
+    "g0p_report_sha256": "1178249099062aada7af53b0f0a5e3f063b88d2fdc437269913ff2cba768f9c5"
+  },
+  "frozen_inputs": {
+    "manifest_path": "stage8/agents/S8_VLM/PACKET_MANIFEST_S8_VLM_v2.json",
+    "manifest_sha256": "1dcb6650344f2a027629f75638899b4e2e54373620c10e8c3b8e5b070aebad94",
+    "qwen4_processor_profile": "/home/p76141495/geo_pilot/s8_vlm_processor_profile_20261211/output/QWEN4_G1P_PROCESSOR_PROFILE.json",
+    "qwen4_processor_profile_sha256": "c9152ca8447916a0a50c81e3e7343391fa74a99de6c111b61abdf2a739a17257",
+    "profile_decision": "READY_FOR_FREEZE_REVIEW",
+    "model_id": "Qwen/Qwen4-35B-A3B-FP8",
+    "model_revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+    "profiled_maximum_context_tokens": 9222,
+    "max_model_len": 32768,
+    "local_image_resolution_px": [
+      512,
+      256
+    ],
+    "rendered_image_hash_checks": {
+      "global_charts_checked": 64,
+      "local_crops_checked": 832,
+      "all_match_manifest": true
+    },
+    "request_plan": {
+      "path": "/home/p76141495/vlm4ts_stage8/g1prime_a4_20261212/client/request_plan.json",
+      "sha256": "9c0849aedb4ac212377e392e3090459032e6a2400eae23ea99947bf02ef6bf0a",
+      "status": "PREPARED_ONLY_NOT_SENT",
+      "unique_packets": 64,
+      "repeat_count": 8,
+      "repeat_packet_ids": [
+        "S8P-06743a866e3b3b0d",
+        "S8P-540f4661ee929e2c",
+        "S8P-103e73a6e388573c",
+        "S8P-3e00f15ed3806a0f",
+        "S8P-063c4eea4a98e4b1",
+        "S8P-9eae808938f2689d",
+        "S8P-de77dba7a4d6bab7",
+        "S8P-a398a485472a17bf"
+      ],
+      "planned_model_requests": 216,
+      "planned_arms": [
+        "B2",
+        "V0",
+        "V1"
+      ]
+    }
+  },
+  "model_requests": {
+    "g1prime_requests_sent": 0,
+    "preflight_synthetic_inference_requests_sent_from_lab2": 0,
+    "total_chat_completion_requests_sent_in_this_attempt": 0,
+    "b0_or_b1_prime_model_requests": 0,
+    "request_response_hash_rows": 0,
+    "call_log_created": false,
+    "preflight_receipt_created": false,
+    "run_started_marker_created": false,
+    "fallback_count": 0,
+    "retries": 0,
+    "note": "The Kuo supervisor polled local /health while loading. The lab2 client stopped on the failed service receipt before sending /health, /v1/models, wrong-key, synthetic-image, or G1-prime API requests."
+  },
+  "service_attempt": {
+    "host": "spark-3994 (SSH alias kuo)",
+    "bound_address": "192.168.65.11:8000",
+    "host_firewall": "none, as specified by S8-A4; disclosed limitation",
+    "image": "vllm/vllm-openai:qwen4",
+    "image_digest": "sha256:b20a53a612d55298b1c4fe27af64c9e41216928120adce6166129fbd0cfb56a2",
+    "vllm_version": "0.1.dev26393+gf247de72b",
+    "container_start_to_local_tls_health_seconds": 246.23,
+    "startup_limits": {
+      "max_model_len": 32768,
+      "max_num_seqs": 1,
+      "gpu_memory_utilization": 0.6,
+      "tensor_parallel_size": 1,
+      "thinking_mode": "disabled with enable_thinking=false",
+      "uvicorn_access_log": "disabled",
+      "fastapi_docs": "disabled"
+    },
+    "resource_guard": {
+      "prestart_mem_available_gib": 115.829,
+      "prestart_combined_gpu_ratio_estimate": 0.604743,
+      "postload_mem_available_gib": 41.47,
+      "postload_combined_gpu_ratio_estimate": 0.604743,
+      "gpu_ratio_limit": 0.95,
+      "minimum_mem_available_gib": 6.0,
+      "postload_container_memory_bytes": 54266911784,
+      "postload_service_gpu_process_memory_mib": 40455,
+      "postload_other_gpu_process_memory_mib": 591,
+      "memory_total_method": "GB10 unified-memory estimate: non-service compute-app MiB divided by host MemTotal, added to the requested vLLM fraction; nvidia-smi memory.total reports N/A"
+    },
+    "failure": {
+      "type": "NameError",
+      "message": "NameError: name 'docker_memory' is not defined",
+      "cause": "The supervisor's live-monitor loop still referenced the old docker_memory helper after it had been replaced by container_stats. This was an automation defect; the model itself reached local TLS /health readiness.",
+      "container_cleanup": "completed; owned container stopped and removed",
+      "port_8000_closed": true,
+      "mem_available_after_stop_gib": 116.361,
+      "memory_reclaimed_relative_to_prestart": true,
+      "generated_api_key_removed": true,
+      "generated_tls_private_key_removed": true
+    },
+    "service_receipt": {
+      "path": "/home/p76141495/vlm4ts_stage8/g1prime_a4_20261212/service_receipt.json",
+      "sha256": "053868fbb153913b0d2c7d97d9211359814a0820d073bfd26de34d942bb60821",
+      "status": "FAILED_STOPPED"
+    },
+    "service_status": {
+      "path": "/home/p76141495/vlm4ts_stage8/g1prime_a4_20261212/service_status.json",
+      "sha256": "327b566d0032e58d42f261ed9e933dfe593d9cdaa23d192a3b1c25cf7d38d038"
+    },
+    "supervisor_log_sha256": "ffe7780df692403d2bc451f4784e075d42054fcdb65c4928c420ff1a74a76229",
+    "resource_samples_jsonl_sha256": "a0d3797b638f146d95c113a27c93e0abaa93c21205ee08af6e515e45587537d2",
+    "vllm_server_log_sha256": "2e7592f2c2300d55c2d9de69607e1b036b7abd09c1c4bfdc66abffe4c036c353"
+  },
+  "credentials": {
+    "api_key_created_as_user_owned_mode_0600": true,
+    "api_key_value_or_hash_recorded": false,
+    "api_key_removed_from_kuo_and_lab2_after_stop": true,
+    "tls_certificate_self_signed": true,
+    "tls_certificate_san": "IP:192.168.65.11",
+    "tls_certificate_sha256": "b3eca8b5641ec6523a0095403814f9392d0f595a80fdafee9d1eb37417930300",
+    "tls_private_key_removed_after_stop": true,
+    "key_material_written_to_logs_or_repository": false
+  },
+  "statistical_analysis": {
+    "status": "NOT_RUN_NO_MODEL_OUTPUTS",
+    "bootstrap_replicates": null,
+    "bootstrap_seed": 20261213,
+    "recall_and_fp_metrics": null,
+    "r_del_prime": null,
+    "confidence_intervals": null
+  },
+  "repository": {
+    "source_repo_head_at_attempt": "ccc33e9d71a29ac56df3b2430fa99b6745728c19",
+    "preregistration_modified": false,
+    "commit_or_push_performed": false
+  }
+}

@@ -359,6 +359,38 @@ def test_pair_api_and_raw_loader_are_label_free(tmp_path):
     assert np.array_equal(loaded_signal, np.asarray([0.25, -0.5, 1.0], np.float32))
 
 
+def test_raw_signal_loader_applies_registered_first_40k_crop(tmp_path):
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    values = np.arange(40_005, dtype=np.int32)
+    np.savetxt(
+        data_dir / "series_crop.csv",
+        values,
+        delimiter=",",
+        header="Data",
+        comments="",
+        fmt="%d",
+    )
+
+    cropped = load_raw_signal_column(
+        data_dir,
+        "series_crop",
+        expected_length=40_000,
+        crop=True,
+    )
+    assert cropped.shape == (40_000,)
+    assert cropped[0] == 0
+    assert cropped[-1] == 39_999
+
+    with pytest.raises(ValueError, match="uncropped manifest length"):
+        load_raw_signal_column(
+            data_dir,
+            "series_crop",
+            expected_length=40_000,
+            crop=False,
+        )
+
+
 def test_label_permutation_does_not_change_frozen_selection_or_alignment_candidates():
     pytest.importorskip("torch")
     from align_data import AlignmentBatchSource

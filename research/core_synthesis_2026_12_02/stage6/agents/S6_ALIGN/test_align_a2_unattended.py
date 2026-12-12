@@ -1,0 +1,250 @@
+from __future__ import annotations
+
+import json
+import os
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+import run_align_a2_unattended as runner  # noqa: E402
+
+
+def _write_json(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+
+def test_s7_gate_waits_when_only_old_failed_closeout_status_exists(tmp_path):
+    _write_json(
+        tmp_path / "s7_unattended_closeout.status.json",
+        {
+            "status": "FAILED",
+            "failed_step": "encode_589_and_checkpoint_integrity",
+        },
+    )
+
+    result = runner._stage7_reencode_completion(tmp_path)
+
+    assert result["complete"] is False
+    assert result["candidate_found"] is False
+    assert "no dedicated" in result["reason"]
+    assert "FAILED" in result["reason"]
+
+
+def test_s7_gate_requires_successful_reencode_of_four_ids(tmp_path):
+    status_path = tmp_path / "s7_reencode_4_ids.status.json"
+    _write_json(
+        status_path,
+        {
+            "status": "PASS",
+            "completed_ids": ["id-a", "id-b", "id-c", "id-d"],
+        },
+    )
+
+    result = runner._stage7_reencode_completion(tmp_path)
+
+    assert result["complete"] is True
+    assert result["status_file"] == str(status_path)
+
+
+def test_s7_gate_fails_closed_on_failed_reencode_status(tmp_path):
+    _write_json(
+        tmp_path / "s7_reencode_4_ids.status.json",
+        {
+            "status": "FAILED",
+            "completed_ids": ["id-a", "id-b", "id-c", "id-d"],
+        },
+    )
+
+    result = runner._stage7_reencode_completion(tmp_path)
+
+    assert result["complete"] is False
+    assert result["reason"] == "S7 repair status is not successful"
+
+
+def test_s7_gate_accepts_an_observed_encode_process_exit_without_status_update(
+    tmp_path, monkeypatch
+):
+    status_path = tmp_path / "s7_repair_4_ids.status.json"
+    _write_json(
+        status_path,
+        {
+            "status": "FAILED",
+            "target_ids": ["id-a", "id-b", "id-c", "id-d"],
+        },
+    )
+
+    class FakeState:
+        value = {}
+
+        def save(self, *_args, **_kwargs):
+            return None
+
+    monkeypatch.setattr(runner, "STATE", FakeState())
+    monkeypatch.setattr(runner, "STAGE7_OUT", tmp_path)
+    monkeypatch.setattr(
+        runner,
+        "_process_rows",
+        lambda: [
+            (
+                987654,
+                "/usr/bin/python3 /home/kuo/core2612/S7/out/"
+                "S7_A3_G1_PILOT025_20261210/reencode_four_ids.py",
+            )
+        ],
+    )
+    assert runner._stage7_busy()
+
+    monkeypatch.setattr(runner, "_process_rows", lambda: [])
+    assert runner._stage7_busy() == []
+
+
+def test_s7_gate_does_not_accept_encode_exit_after_new_failed_status(
+    tmp_path, monkeypatch
+):
+    status_path = tmp_path / "s7_repair_4_ids.status.json"
+    _write_json(
+        status_path,
+        {
+            "status": "RUNNING",
+            "target_ids": ["id-a", "id-b", "id-c", "id-d"],
+        },
+    )
+
+    class FakeState:
+        value = {}
+
+        def save(self, *_args, **_kwargs):
+            return None
+
+    monkeypatch.setattr(runner, "STATE", FakeState())
+    monkeypatch.setattr(runner, "STAGE7_OUT", tmp_path)
+    monkeypatch.setattr(
+        runner,
+        "_process_rows",
+        lambda: [
+            (
+                987654,
+                "/usr/bin/python3 /home/kuo/core2612/S7/out/"
+                "S7_A3_G1_PILOT025_20261210/reencode_four_ids.py",
+            )
+        ],
+    )
+    assert runner._stage7_busy()
+
+    _write_json(
+        status_path,
+        {
+            "status": "FAILED",
+            "target_ids": ["id-a", "id-b", "id-c", "id-d"],
+        },
+    )
+    os.utime(
+        status_path,
+        ns=(status_path.stat().st_atime_ns, status_path.stat().st_mtime_ns + 1_000_000_000),
+    )
+    monkeypatch.setattr(runner, "_process_rows", lambda: [])
+
+    blockers = runner._stage7_busy()
+    assert blockers
+    assert blockers[-1]["source"] == "stage7_reencode_gate"
+
+
+def test_stage8_allows_complete_only_with_service_closed_true(tmp_path):
+    status_file = tmp_path / "g1prime_waiter_status.json"
+    _write_json(
+        status_file,
+        {
+            "status": "COMPLETE",
+            "service_closed": True,
+        },
+    )
+
+    result = runner._stage8_g1prime_completion(status_file)
+
+    assert result["complete"] is True
+    assert result["status"] == "COMPLETE"
+
+
+def test_stage8_allows_failed_closed_only_with_service_closed_true(tmp_path):
+    status_file = tmp_path / "g1prime_waiter_status.json"
+    _write_json(
+        status_file,
+        {
+            "status": "FAILED_CLOSED",
+            "service_closed": True,
+        },
+    )
+
+    result = runner._stage8_g1prime_completion(status_file)
+
+    assert result["complete"] is True
+
+
+def test_stage8_waits_for_disallowed_statuses_and_unverified_closure(tmp_path):
+    status_file = tmp_path / "g1prime_waiter_status.json"
+    for status in (
+        "FAILED_CLOSURE_UNVERIFIED",
+        "RUNNING",
+        "waiting_for_s7",
+        "FAILED_STOPPED",
+        "COMPLETE",
+        "FAILED_CLOSED",
+        "UNKNOWN",
+    ):
+        _write_json(
+            status_file,
+            {"status": status, "service_closed": False},
+        )
+        result = runner._stage8_g1prime_completion(status_file)
+        assert result["complete"] is False, status
+
+
+def test_stage8_missing_or_malformed_designated_status_fails_closed(tmp_path):
+    status_file = tmp_path / "g1prime_waiter_status.json"
+    result = runner._stage8_g1prime_completion(status_file)
+    assert result["complete"] is False
+    assert result["status"] == "MISSING"
+
+    status_file.write_text("{not json", encoding="utf-8")
+    result = runner._stage8_g1prime_completion(status_file)
+    assert result["complete"] is False
+    assert result["status"] == "MALFORMED"
+
+
+def test_stage8_gate_ignores_old_failed_stopped_status_file(tmp_path, monkeypatch):
+    _write_json(
+        tmp_path / "g1prime_a4_20261212" / "service_status.json",
+        {"status": "FAILED_STOPPED", "service_closed": True},
+    )
+    designated = (
+        tmp_path
+        / "g1prime_a4_20261212_r2"
+        / "g1prime_waiter_status.json"
+    )
+    _write_json(
+        designated,
+        {"status": "waiting_for_s7", "service_closed": False},
+    )
+    monkeypatch.setattr(runner, "STAGE8_G1PRIME_STATUS", designated)
+
+    blockers = runner._stage8_g1prime_busy()
+
+    assert blockers
+    assert blockers[0]["status_file"] == str(designated)
+    assert blockers[0]["status"] == "waiting_for_s7"
+
+
+def test_stage8_gate_uses_only_configured_waiter_status(tmp_path, monkeypatch):
+    designated = tmp_path / "g1prime_waiter_status.json"
+    _write_json(designated, {"status": "FAILED_CLOSED", "service_closed": True})
+    _write_json(
+        tmp_path / "old" / "service_status.json",
+        {"status": "FAILED_STOPPED", "service_closed": False},
+    )
+    monkeypatch.setattr(runner, "STAGE8_G1PRIME_STATUS", designated)
+
+    assert runner._stage8_g1prime_busy() == []

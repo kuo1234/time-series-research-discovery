@@ -219,7 +219,7 @@ record_event RUNNING "scoring P-REF with the frozen checkpoints"
 wait_for_launch_ram
 run_with_retry p_ref "$RUN/pref_scores.log" \
   "$PY" "$CODE/run_w2r_pref_scores.py" \
-  --p5-code "$P5" \
+  --p5-code "$P5/code_s1fix" \
   --training-root "$TRAIN" \
   --output "$TRAIN/pref_scores.json" \
   --lab-data "$HOME/core2612/S4_MAIN/lab_remote/sp/data/tsbadu/TSB-AD-U" \

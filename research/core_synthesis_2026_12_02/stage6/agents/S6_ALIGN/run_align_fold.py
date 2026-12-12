@@ -657,7 +657,12 @@ def _run_fold_reserved(
     # labels; the loader explicitly selects the CSV Data column only.
     raw_names = sorted(set(train_names) | set(heldout_names))
     raw_by_sequence = {
-        name: load_raw_signal_column(data_dir, name)
+        name: load_raw_signal_column(
+            data_dir,
+            name,
+            expected_length=int(metadata[name]["T"]),
+            crop=bool(metadata[name]["crop"]),
+        )
         for name in raw_names
     }
     token_offsets = {

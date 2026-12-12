@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import ast
+import copy
 import importlib.util
 import json
 import os
@@ -59,6 +61,7 @@ from run_w2r_analysis import (
     _read_pcw_x30_score,
     _summarize_pref_effective_support,
 )
+import run_w2r_pref_scores as pref_score_runner
 import w2r_resources
 from w2r_preflight import (
     PREF_COPY_SLOTS,
@@ -103,6 +106,177 @@ HERE = Path(__file__).resolve().parent
 TEST_DEVICE = os.environ.get("S6_W2R_TEST_DEVICE", "cpu")
 if TEST_DEVICE == "cuda" and not torch.cuda.is_available():
     pytest.skip("S6_W2R_TEST_DEVICE=cuda but CUDA is unavailable", allow_module_level=True)
+
+
+def _pref_exact_guard_ast():
+    source = Path(pref_score_runner.__file__).read_text()
+    module = ast.parse(source)
+    score_pref = next(
+        node
+        for node in module.body
+        if isinstance(node, ast.FunctionDef) and node.name == "score_pref"
+    )
+    guards = [
+        node
+        for node in ast.walk(score_pref)
+        if isinstance(node, ast.If)
+        and isinstance(node.test, ast.Compare)
+        and isinstance(node.test.left, ast.Name)
+        and node.test.left.id == "condition_name"
+        and len(node.test.ops) == 1
+        and isinstance(node.test.ops[0], ast.In)
+        and len(node.test.comparators) == 1
+        and isinstance(node.test.comparators[0], ast.Name)
+        and node.test.comparators[0].id == "PREF_EXACT_CONDITIONS"
+    ]
+    assert len(guards) == 1
+    return guards[0]
+
+
+def _pref_exact_guard_runtime():
+    guard = _pref_exact_guard_ast()
+    code = compile(
+        ast.fix_missing_locations(
+            ast.Module(body=[copy.deepcopy(guard)], type_ignores=[])
+        ),
+        str(pref_score_runner.__file__),
+        "exec",
+    )
+    slots = pref_score_runner.PREF_COMMON_ANCHOR_SLOTS
+    arms = pref_score_runner.CORE_ANALYSIS_ARMS
+    seeds = pref_score_runner.SEEDS
+    exact_feature = {
+        "anchor_tokens": np.zeros((len(slots), 4), dtype=np.float32),
+        "references": np.zeros((len(slots), 240, 4), dtype=np.float32),
+        "reference_starts": np.arange(len(slots), dtype=np.int64) * 240,
+        "anchor_starts": np.arange(len(slots), dtype=np.int64) * 240,
+        "query": np.zeros((1, 4), dtype=np.float32),
+        "query_e": np.zeros((1, 3), dtype=np.float32),
+        "query_selection": object(),
+    }
+    score_calls = []
+    feature_calls = []
+
+    def fake_score(*_args):
+        score_calls.append(True)
+        return np.zeros((1, 240), dtype=np.float32)
+
+    namespace = {
+        "condition_name": None,
+        "shape": "spike",
+        "rendered": {("spike", "C5", "exact"): object()},
+        "p5_probe": object(),
+        "encoded": {},
+        "pcw_state": object(),
+        "models": {(arm, seed): object() for arm in arms for seed in seeds},
+        "scalers": {(arm, seed): object() for arm in arms for seed in seeds},
+        "exact_query_by_seed": {
+            seed: {
+                arm: {
+                    condition: {}
+                    for condition in pref_score_runner.PREF_EXACT_CONDITIONS
+                }
+                for arm in arms
+            }
+            for seed in seeds
+        },
+        "group": "synthetic-probe-group",
+        "CORE_ANALYSIS_ARMS": arms,
+        "SEEDS": seeds,
+        "PREF_EXACT_CONDITIONS": pref_score_runner.PREF_EXACT_CONDITIONS,
+        "PREF_COMMON_ANCHOR_SLOTS": slots,
+        "ZONE": pref_score_runner.ZONE,
+        "_condition_feature_bundle": (
+            lambda *_args: (feature_calls.append(True), exact_feature)[1]
+        ),
+        "select_reference_pairs": lambda *_args, **_kwargs: object(),
+        "build_pref_shuffle_interventions": lambda _selection, _starts: {
+            "query_selection_by_anchor": {slot: object() for slot in slots}
+        },
+        "_concat": lambda rows: rows,
+        "_score": fake_score,
+        "np": np,
+    }
+    return code, namespace, score_calls, feature_calls
+
+
+def test_pref_exact_arm_loop_is_nested_under_exact_condition_guard():
+    guard = _pref_exact_guard_ast()
+    exact_arm_loops = [
+        node
+        for node in ast.walk(guard)
+        if isinstance(node, ast.For)
+        and isinstance(node.target, ast.Name)
+        and node.target.id == "arm"
+        and isinstance(node.iter, ast.Name)
+        and node.iter.id == "CORE_ANALYSIS_ARMS"
+    ]
+    assert len(exact_arm_loops) == 1
+    assert exact_arm_loops[0] in guard.body
+
+
+def test_pref_nonexact_condition_after_exact_does_not_reuse_exact_feature():
+    code, namespace, score_calls, feature_calls = _pref_exact_guard_runtime()
+
+    namespace["condition_name"] = "A"
+    exec(code, namespace)
+    assert score_calls == []
+    assert feature_calls == []
+    assert "exact_feature" not in namespace
+
+    namespace["condition_name"] = "C5"
+    exec(code, namespace)
+    expected_calls = len(pref_score_runner.CORE_ANALYSIS_ARMS) * len(
+        pref_score_runner.SEEDS
+    )
+    assert len(score_calls) == expected_calls
+    assert len(feature_calls) == 1
+    previous_feature = namespace["exact_feature"]
+
+    namespace["condition_name"] = "A"
+    exec(code, namespace)
+    assert len(score_calls) == expected_calls
+    assert len(feature_calls) == 1
+    assert namespace["exact_feature"] is previous_feature
+
+
+def test_pref_exact_query_scores_only_use_registered_exact_condition_keys():
+    module = ast.parse(Path(pref_score_runner.__file__).read_text())
+    score_pref = next(
+        node
+        for node in module.body
+        if isinstance(node, ast.FunctionDef) and node.name == "score_pref"
+    )
+    initializer = next(
+        node.value
+        for node in ast.walk(score_pref)
+        if isinstance(node, ast.AnnAssign)
+        and isinstance(node.target, ast.Name)
+        and node.target.id == "exact_query_by_seed"
+    )
+    assert any(
+        isinstance(generator.target, ast.Name)
+        and generator.target.id == "condition"
+        and isinstance(generator.iter, ast.Name)
+        and generator.iter.id == "PREF_EXACT_CONDITIONS"
+        for generator in ast.walk(initializer)
+        if isinstance(generator, ast.comprehension)
+    )
+
+    code, namespace, _score_calls, _feature_calls = _pref_exact_guard_runtime()
+    namespace["condition_name"] = "C5"
+    exec(code, namespace)
+
+    for seed in pref_score_runner.SEEDS:
+        for arm in pref_score_runner.CORE_ANALYSIS_ARMS:
+            by_condition = namespace["exact_query_by_seed"][seed][arm]
+            assert set(by_condition) == set(pref_score_runner.PREF_EXACT_CONDITIONS)
+            assert set(by_condition["C5"]) == {"synthetic-probe-group"}
+            assert all(
+                not by_condition[condition]
+                for condition in pref_score_runner.PREF_EXACT_CONDITIONS
+                if condition != "C5"
+            )
 
 
 def test_supervisor_can_identify_matching_live_workers_and_complete_fold_receipts(
@@ -735,7 +909,7 @@ def test_pref_effective_support_requires_deduplicated_k8_counts(tmp_path):
         "exact_copy_mode_supplement": {"F5": count_row()},
         "p_ref_c_shuffle": {
             "query_selection_counts": {"F5": count_row()},
-            "a_condition_cyclic_anchor_selection_counts": {"A": count_row()},
+            "a_condition_cyclic_anchor_selection_counts": count_row(),
             "post_masking_diagnostics_by_group": {"g1": {}},
             "a_condition_anchor_diagnostics_by_group": {"g1": {}},
         },

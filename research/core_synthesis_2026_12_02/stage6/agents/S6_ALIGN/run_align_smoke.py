@@ -20,7 +20,7 @@ for path in (HERE, W2R_DIR):
         sys.path.insert(0, str(path))
 
 from align_contract import ALIGNMENT_ARMS, NEW_ALIGNMENT_ARMS
-from align_data import AlignmentBatchSource
+from align_data import AlignmentBatchSource, load_raw_signal_column
 from align_inference import predict_alignment_windows
 from align_model import count_parameters, create_alignment_model
 from align_training import _fit_alignment_pass, _move_alignment_microbatch
@@ -355,7 +355,13 @@ def run_natural_data_smoke(
         [groups[name] for name in selected_names],
     )
     raw_by_sequence = {
-        name: load_raw_signal_column(data_dir, name) for name in selected_names
+        name: load_raw_signal_column(
+            data_dir,
+            name,
+            expected_length=int(metadata[name]["T"]),
+            crop=bool(metadata[name]["crop"]),
+        )
+        for name in selected_names
     }
     for name in selected_names:
         if len(raw_by_sequence[name]) != int(metadata[name]["T"]):

@@ -95,6 +95,13 @@ STAGE7_MARKERS = (
     "S7_P1_STREAM",
     "S7_P2_A3_tokens_kuo_20261211",
 )
+STAGE7_OUT = HOME / "core2612" / "S7" / "out" / "S7_A3_G1_PILOT025_20261210"
+STAGE8_ROOT = HOME / "vlm4ts_stage8"
+STAGE8_G1PRIME_STATUS = (
+    STAGE8_ROOT
+    / "g1prime_a4_20261212_r2"
+    / "g1prime_waiter_status.json"
+)
 
 
 def now() -> str:
@@ -112,20 +119,66 @@ def _json_write_atomic(path: Path, value: dict) -> None:
 
 
 class RunState:
-    def __init__(self):
-        if STATE_PATH.exists():
-            raise FileExistsError(f"refusing to overwrite existing state: {STATE_PATH}")
-        self.value = {
-            "schema": "S6_ALIGN_A2_UNATTENDED_STATE_V1",
-            "host": socket.gethostname(),
-            "pid": os.getpid(),
-            "created_at": now(),
-            "status": "RUNNING",
-            "steps": {},
-            "events": [],
-        }
+    def __init__(self, *, resume_from_step: int | None = None):
+        if resume_from_step is not None:
+            if not STATE_PATH.is_file():
+                raise FileNotFoundError(f"resume state is missing: {STATE_PATH}")
+            self.value = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+            if (
+                self.value.get("schema") != "S6_ALIGN_A2_UNATTENDED_STATE_V1"
+                or self.value.get("status") not in ("FAILED", "RUNNING")
+            ):
+                raise ValueError("only the existing interrupted/failed A2 run can be resumed")
+            if self.value.get("status") == "RUNNING":
+                interrupted = self.value.get("steps", {}).get(
+                    str(resume_from_step)
+                )
+                if not isinstance(interrupted, dict) or interrupted.get(
+                    "status"
+                ) != "RUNNING":
+                    raise ValueError(
+                        "running-state resume requires the requested step to be active"
+                    )
+                interrupted["status"] = "INTERRUPTED"
+                interrupted["ended_at"] = now()
+                interrupted["result"] = {
+                    "reason": (
+                        "orchestrator was safely restarted while waiting at the "
+                        "higher-priority GPU gate"
+                    )
+                }
+            self.value.setdefault("resume_attempts", []).append(
+                {
+                    "at": now(),
+                    "from_step": str(resume_from_step),
+                    "pid": os.getpid(),
+                }
+            )
+            self.value["status"] = "RUNNING"
+            self.value["pid"] = os.getpid()
+        else:
+            if STATE_PATH.exists():
+                raise FileExistsError(f"refusing to overwrite existing state: {STATE_PATH}")
+            self.value = {
+                "schema": "S6_ALIGN_A2_UNATTENDED_STATE_V1",
+                "host": socket.gethostname(),
+                "pid": os.getpid(),
+                "created_at": now(),
+                "status": "RUNNING",
+                "steps": {},
+                "events": [],
+            }
         self.current_step: str | None = None
-        self.save("orchestrator_started", {"pid": os.getpid()})
+        self.save(
+            "orchestrator_resumed"
+            if resume_from_step is not None
+            else "orchestrator_started",
+            (
+                {"pid": os.getpid(), "from_step": str(resume_from_step)}
+                if resume_from_step is not None
+                else {"pid": os.getpid()}
+            ),
+        )
 
     def save(self, event: str, detail: dict | None = None) -> None:
         self.value["updated_at"] = now()
@@ -136,6 +189,11 @@ class RunState:
 
     def start_step(self, key: str, name: str) -> None:
         self.current_step = key
+        previous = self.value["steps"].get(key)
+        if previous is not None:
+            self.value.setdefault("step_history", {}).setdefault(key, []).append(
+                previous
+            )
         self.value["steps"][key] = {
             "name": name,
             "status": "RUNNING",
@@ -214,9 +272,282 @@ def _stage7_busy() -> list[dict]:
     for pid, command in _process_rows():
         if pid == os.getpid():
             continue
-        if any(marker in command for marker in STAGE7_MARKERS):
+        if _is_python_command(command) and any(
+            marker in command for marker in STAGE7_MARKERS
+        ):
             busy.append({"source": "process", "pid": pid, "command": command[:300]})
+
+    reencode_processes = [
+        {"pid": pid, "command": command[:300]}
+        for pid, command in _process_rows()
+        if pid != os.getpid()
+        and _is_python_command(command)
+        and "encode" in command.lower()
+        and any(marker in command for marker in STAGE7_MARKERS)
+    ]
+    completion = _stage7_reencode_completion(STAGE7_OUT)
+    tracking = (
+        STATE.value.setdefault("stage7_reencode_gate", {})
+        if STATE is not None
+        else {}
+    )
+    observed_pids = set(map(int, tracking.get("observed_encode_pids", [])))
+    current_pids = {int(row["pid"]) for row in reencode_processes}
+    if reencode_processes:
+        new_pids = sorted(current_pids - observed_pids)
+        if new_pids and STATE is not None:
+            tracking["observed_encode_pids"] = sorted(observed_pids | current_pids)
+            tracking["last_observed_active_at"] = now()
+            tracking["status_file_at_last_start"] = completion.get("status_file")
+            tracking["status_mtime_ns_at_last_start"] = completion.get(
+                "status_mtime_ns"
+            )
+            STATE.save(
+                "stage7_reencode_active",
+                {
+                    "active_processes": reencode_processes,
+                    "status_file": completion.get("status_file"),
+                    "status_mtime_ns": completion.get("status_mtime_ns"),
+                },
+            )
+    status_unchanged_since_encode_start = bool(
+        completion.get("candidate_found")
+        and completion.get("status_file")
+        == tracking.get("status_file_at_last_start")
+        and completion.get("status_mtime_ns")
+        == tracking.get("status_mtime_ns_at_last_start")
+    )
+    if (
+        not reencode_processes
+        and observed_pids
+        and (completion.get("candidate_found") is False or status_unchanged_since_encode_start)
+    ):
+        if not tracking.get("encode_process_ended_at"):
+            tracking["encode_process_ended_at"] = now()
+            tracking["ended_process_pids"] = sorted(observed_pids)
+            if STATE is not None:
+                STATE.save(
+                    "stage7_reencode_process_ended",
+                    {
+                        "ended_process_pids": sorted(observed_pids),
+                        "status_file": completion.get("latest_status_file"),
+                    },
+                )
+
+    process_ended = bool(
+        not reencode_processes
+        and observed_pids
+        and (
+            completion.get("candidate_found") is False
+            or status_unchanged_since_encode_start
+        )
+    )
+    if not completion.get("complete") and not reencode_processes and not process_ended:
+        busy.append(
+            {
+                "source": "stage7_reencode_gate",
+                "reason": completion.get(
+                    "reason",
+                    "awaiting an authoritative four-ID re-encode completion signal",
+                ),
+                "status_file": completion.get("status_file"),
+                "status": completion.get("status"),
+                "active_encode_processes": reencode_processes,
+            }
+        )
+    elif not completion.get("complete") and reencode_processes:
+        busy.append(
+            {
+                "source": "stage7_reencode_gate",
+                "reason": "S7 re-encode process is still active",
+                "active_encode_processes": reencode_processes,
+            }
+        )
     return busy
+
+
+def _stage7_reencode_completion(status_dir: Path) -> dict:
+    """Require a dedicated four-ID repair receipt or a previously observed encode exit."""
+    status_paths = sorted(
+        status_dir.glob("*status*.json"),
+        key=lambda path: path.stat().st_mtime_ns,
+    ) if status_dir.is_dir() else []
+    candidates = []
+    latest_status = None
+    for path in status_paths:
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            if any(token in path.name.lower() for token in ("repair", "reencode", "re-encode")):
+                candidates.append((path, None, f"malformed status: {exc}"))
+            continue
+        status = str(payload.get("status", "")).strip().upper()
+        latest_status = {
+            "latest_status_file": str(path),
+            "latest_status": status or "MISSING_STATUS_FIELD",
+            "latest_failed_step": payload.get("failed_step"),
+        }
+        serialized = json.dumps(payload, sort_keys=True, default=str).lower()
+        name = path.name.lower()
+        is_repair_status = any(
+            token in name or token in serialized
+            for token in ("repair", "reencode", "re-encode", "re_encode")
+        )
+        if is_repair_status:
+            candidates.append((path, payload, None))
+
+    if not candidates:
+        reason = "no dedicated S7 four-ID repair/re-encode status file is present"
+        if latest_status:
+            reason += (
+                f"; latest S7 status is {latest_status['latest_status']} at "
+                f"{latest_status['latest_status_file']}"
+            )
+            if latest_status.get("latest_failed_step"):
+                reason += f" (failed_step={latest_status['latest_failed_step']})"
+        return {
+            "candidate_found": False,
+            "complete": False,
+            "reason": reason,
+            **(latest_status or {}),
+        }
+
+    path, payload, parse_error = candidates[-1]
+    if payload is None:
+        return {
+            "candidate_found": True,
+            "complete": False,
+            "status_file": str(path),
+            "status": "MALFORMED",
+            "status_mtime_ns": path.stat().st_mtime_ns,
+            "reason": parse_error,
+        }
+
+    status = str(payload.get("status", "")).strip().upper()
+    successful_status = (
+        status in {"PASS", "PASSED", "COMPLETE", "COMPLETED", "SUCCESS", "SUCCEEDED", "DONE"}
+        or status.startswith(("PASS_", "COMPLETE_", "COMPLETED_", "SUCCESS_", "SUCCEEDED_"))
+    )
+    serialized = json.dumps(payload, sort_keys=True, default=str).lower()
+    normalized_name = path.name.lower().replace("-", "_")
+    has_four_marker = (
+        "four" in normalized_name
+        or "4_id" in normalized_name
+        or "4id" in normalized_name
+        or "four" in status.lower()
+        or "4_id" in status.lower()
+        or "4id" in status.lower()
+    )
+    id_lists = []
+
+    def collect_id_lists(value):
+        if isinstance(value, dict):
+            for key, child in value.items():
+                lowered = str(key).lower()
+                if (
+                    ("id" in lowered or "series" in lowered)
+                    and isinstance(child, (list, tuple, set))
+                    and len(child) == 4
+                ):
+                    id_lists.append(tuple(sorted(map(str, child))))
+                collect_id_lists(child)
+        elif isinstance(value, list):
+            for child in value:
+                collect_id_lists(child)
+
+    collect_id_lists(payload)
+    has_four_id_evidence = has_four_marker or bool(id_lists)
+    if len(id_lists) >= 2 and any(
+        id_lists[0] != other for other in id_lists[1:]
+    ):
+        has_four_id_evidence = False
+    complete = successful_status and has_four_id_evidence
+    return {
+        "candidate_found": True,
+        "complete": complete,
+        "status_file": str(path),
+        "status": status or "MISSING_STATUS_FIELD",
+        "status_mtime_ns": path.stat().st_mtime_ns,
+        "reason": (
+            "S7 four-ID re-encode is explicitly complete"
+            if complete
+            else (
+                "S7 repair status is not successful"
+                if not successful_status
+                else "S7 repair status does not prove completion of exactly four IDs"
+            )
+        ),
+    }
+
+
+def _stage8_g1prime_completion(status_file: Path) -> dict:
+    """Read only the designated G1' waiter receipt and fail closed."""
+    if not status_file.is_file():
+        return {
+            "complete": False,
+            "status_file": str(status_file),
+            "status": "MISSING",
+            "reason": "designated Stage 8 G1' waiter status file does not exist",
+        }
+    try:
+        payload = json.loads(status_file.read_text(encoding="utf-8"))
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        return {
+            "complete": False,
+            "status_file": str(status_file),
+            "status": "MALFORMED",
+            "reason": f"designated Stage 8 G1' waiter status is unreadable: {exc}",
+        }
+    if not isinstance(payload, dict):
+        return {
+            "complete": False,
+            "status_file": str(status_file),
+            "status": "MALFORMED",
+            "reason": "designated Stage 8 G1' waiter status must contain a JSON object",
+        }
+    status = payload.get("status")
+    service_closed = payload.get("service_closed")
+    complete = status in {"COMPLETE", "FAILED_CLOSED"} and service_closed is True
+    if complete:
+        reason = (
+            f"Stage 8 G1' waiter status is {status} and service_closed=true"
+        )
+    elif status in {"COMPLETE", "FAILED_CLOSED"}:
+        reason = (
+            f"Stage 8 G1' waiter status is {status}, but service_closed is not true"
+        )
+    else:
+        reason = (
+            f"Stage 8 G1' waiter status {status!r} is not an allowed terminal "
+            "state (COMPLETE or FAILED_CLOSED)"
+        )
+    return {
+        "complete": complete,
+        "status_file": str(status_file),
+        "status": status if isinstance(status, str) else "MISSING_STATUS_FIELD",
+        "service_closed": service_closed,
+        "reason": reason,
+    }
+
+
+def _stage8_g1prime_busy() -> list[dict]:
+    completion = _stage8_g1prime_completion(STAGE8_G1PRIME_STATUS)
+    if completion.get("complete"):
+        return []
+    return [
+        {
+            "source": "stage8_g1prime_gate",
+            "reason": completion.get("reason"),
+            "status_file": completion.get("status_file"),
+            "status": completion.get("status"),
+            "service_closed": completion.get("service_closed"),
+        }
+    ]
+
+
+def _gpu_priority_busy() -> list[dict]:
+    """S7 re-encode, then Stage 8 G1', must both finish before ALIGN GPU work."""
+    return _stage7_busy() + _stage8_g1prime_busy()
 
 
 def _active_w2r_training() -> list[dict]:
@@ -230,6 +561,11 @@ def _active_w2r_training() -> list[dict]:
         ):
             active.append({"pid": pid, "command": command[:300]})
     return active
+
+
+def _is_python_command(command: str) -> bool:
+    executable = command.strip().split(maxsplit=1)[0] if command.strip() else ""
+    return Path(executable).name.startswith(("python", "pypy"))
 
 
 def _available_memory_bytes() -> int:
@@ -334,7 +670,208 @@ def _required_paths() -> dict[str, Path]:
     }
 
 
-def _validate_setup(*, dry_run: bool) -> dict:
+def _validate_resume_step(resume_from_step: int) -> dict:
+    """Revalidate durable evidence before resuming the exact failed pipeline step."""
+    if resume_from_step not in (3, 4):
+        raise ValueError("only failed step 3 or step 4 can be resumed")
+    if not STATE_PATH.is_file():
+        raise FileNotFoundError(f"resume state is missing: {STATE_PATH}")
+    state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+    steps = state.get("steps", {})
+    expected_keys = {str(step) for step in range(1, resume_from_step + 1)}
+    state_status = state.get("status")
+    step_status = steps.get(str(resume_from_step), {}).get("status")
+    safe_waiting_resume = (
+        state_status == "RUNNING"
+        and resume_from_step == 4
+        and step_status == "RUNNING"
+        and steps[str(resume_from_step)]
+        .get("latest_progress", {})
+        .get("gate")
+        == "gpu_ram_slots"
+        and bool(
+            steps[str(resume_from_step)]
+            .get("latest_progress", {})
+            .get("active_higher_priority_work")
+        )
+    )
+    if (
+        state.get("schema") != "S6_ALIGN_A2_UNATTENDED_STATE_V1"
+        or state_status not in ("FAILED", "RUNNING")
+        or set(steps) != expected_keys
+        or any(
+            steps[str(step)].get("status") != "PASS"
+            for step in range(1, resume_from_step)
+        )
+        or not (
+            (state_status == "FAILED" and step_status == "FAIL")
+            or safe_waiting_resume
+        )
+    ):
+        raise ValueError(
+            f"resume is allowed only at failed step {resume_from_step}, or at "
+            "step 4 while durably waiting on higher-priority GPU work"
+        )
+    if state_status == "FAILED":
+        failure = str(
+            steps[str(resume_from_step)].get("result", {}).get("error", "")
+        )
+        expected_log = f"step_{resume_from_step:02d}_"
+        if expected_log not in failure:
+            raise ValueError(
+                f"failed step {resume_from_step} is not its recorded pipeline failure"
+            )
+
+    active_orchestrators = [
+        {"pid": pid, "command": command[:300]}
+        for pid, command in _process_rows()
+        if pid != os.getpid()
+        and _is_python_command(command)
+        and "run_align_a2_unattended.py" in command
+        and "S6_ALIGN_A2_RUN_20261211" in command
+    ]
+    if active_orchestrators:
+        raise RuntimeError(
+            f"cannot resume while an ALIGN orchestrator is active: "
+            f"{active_orchestrators[:3]}"
+        )
+    active_workers = [
+        {"pid": pid, "command": command[:300]}
+        for pid, command in _process_rows()
+        if pid != os.getpid()
+        and any(
+            marker in command
+            for marker in (
+                "run_align_smoke.py",
+                "run_align_fold.py",
+                "run_align_pilot.sh",
+                "align_training.py",
+            )
+        )
+    ]
+    if active_workers:
+        raise RuntimeError(
+            "cannot resume while an ALIGN smoke/fit worker is active: "
+            f"{active_workers[:3]}"
+        )
+    old_pid = int(state.get("pid", -1))
+    if old_pid > 0 and _pid_alive(old_pid):
+        old_command = _cmdline(old_pid)
+        if (
+            _is_python_command(old_command)
+            and "run_align_a2_unattended.py" in old_command
+            and "S6_ALIGN_A2_RUN_20261211" in old_command
+        ):
+            raise RuntimeError(
+                f"cannot resume while previous orchestrator PID {old_pid} is alive"
+            )
+
+    step1 = steps["1"].get("result", {})
+    expected_counts = {arm: 15 for arm in ARMS}
+    current_counts = _valid_fit_counts()
+    supervisor_ok, supervisor = _w2r_supervisor_complete()
+    active_w2r = _active_w2r_training()
+    if (
+        step1.get("fit_receipts_by_arm") != expected_counts
+        or step1.get("primary_fit_receipt_total") != 30
+        or step1.get("w2r_files_modified") is not False
+        or current_counts != expected_counts
+        or not supervisor_ok
+        or active_w2r
+    ):
+        raise RuntimeError(
+            "step-1 W2-R evidence no longer matches its PASS receipt: "
+            f"recorded={step1.get('fit_receipts_by_arm')}, "
+            f"current={current_counts}, supervisor={supervisor}, "
+            f"active={active_w2r}"
+        )
+
+    step2 = steps["2"].get("result", {})
+    receipt = _expect_receipt(
+        STORE_SHA_RECEIPT, "PASS_S6_ALIGN_SOURCE_COPY_SHA256"
+    )
+    if (
+        step2.get("receipt") != str(STORE_SHA_RECEIPT)
+        or step2.get("file_count") != receipt.get("file_count")
+        or step2.get("source_read_only") is not True
+        or receipt.get("source_read_only") is not True
+        or receipt.get("staged_root") != str(FEATURE_STORE.resolve())
+        or receipt.get("verification_mode")
+        not in ("verified_staged_copy", "approved_source_in_place_read_only")
+    ):
+        raise RuntimeError("step-2 read-only store SHA evidence failed revalidation")
+
+    if resume_from_step == 3:
+        if TRAINING_ROOT.exists() and any(TRAINING_ROOT.iterdir()):
+            raise RuntimeError(
+                "step-3 resume is blocked because ALIGN training output already exists"
+            )
+        forbidden_outputs = (
+            PREFLIGHT_RECEIPT,
+            SMOKE_RECEIPT,
+            PREF_SCORES,
+            ANALYSIS_JSON,
+            ANALYSIS_REPORT,
+        )
+    else:
+        preflight = _expect_receipt(
+            PREFLIGHT_RECEIPT, "PASS_S6_ALIGN_PILOT_PREFLIGHT"
+        )
+        step3 = steps["3"].get("result", {})
+        binding = preflight.get("w2r_reuse_binding")
+        if (
+            step3.get("receipt") != str(PREFLIGHT_RECEIPT)
+            or step3.get("w2r_reuse_binding_sha256")
+            != preflight.get("w2r_reuse_binding_sha256")
+            or not isinstance(binding, dict)
+            or binding.get("binding_sha256")
+            != preflight.get("w2r_reuse_binding_sha256")
+        ):
+            raise RuntimeError(
+                "step-4 resume is blocked because the durable preflight binding "
+                "does not match step-3 PASS evidence"
+            )
+        from align_binding import verify_w2r_reuse_binding
+
+        verify_w2r_reuse_binding(binding)
+        fold_dirs = [
+            path
+            for path in TRAINING_ROOT.glob("fold_*")
+            if path.is_dir() and any(path.iterdir())
+        ]
+        if fold_dirs:
+            raise RuntimeError(
+                f"step-4 resume is blocked because training outputs exist: {fold_dirs}"
+            )
+        forbidden_outputs = (
+            SMOKE_RECEIPT,
+            PREF_SCORES,
+            ANALYSIS_JSON,
+            ANALYSIS_REPORT,
+        )
+    present = [str(path) for path in forbidden_outputs if path.exists()]
+    if present:
+        raise RuntimeError(
+            f"step-{resume_from_step} resume refuses pre-existing downstream "
+            f"outputs: {present}"
+        )
+    if not _w2r_supervisor_complete()[0] or _active_w2r_training():
+        raise RuntimeError("W2-R changed or resumed during step-3 resume validation")
+    return {
+        "resume_from_step": resume_from_step,
+        "revalidated_steps": [str(step) for step in range(1, resume_from_step)],
+        "fit_receipts_by_arm": current_counts,
+        "store_sha_file_count": receipt.get("file_count"),
+        "training_output_absent": not any(
+            path.is_dir() and any(path.iterdir())
+            for path in TRAINING_ROOT.glob("fold_*")
+        ),
+        "active_orchestrators": [],
+        "active_w2r_training": [],
+    }
+
+
+def _validate_setup(*, dry_run: bool, resume_from_step: int | None = None) -> dict:
     if not CODE_DIR.is_dir() or not W2R_CODE.is_dir():
         raise FileNotFoundError("isolated S6_ALIGN-A2 code or read-only W2-R code is missing")
     missing = {
@@ -354,12 +891,16 @@ def _validate_setup(*, dry_run: bool) -> dict:
         or APPROVED_W2R_ROOT.resolve().is_relative_to(RUN_ROOT.resolve())
     ):
         raise ValueError("S6_ALIGN output must not overlap the W2-R run root")
-    if TRAINING_ROOT.exists():
-        raise FileExistsError(f"refusing to reuse existing ALIGN training root: {TRAINING_ROOT}")
-    if RUN_ROOT.exists() and any(RUN_ROOT.iterdir()):
-        raise FileExistsError(f"refusing to reuse non-empty ALIGN run root: {RUN_ROOT}")
-    if not dry_run and STATE_PATH.exists():
-        raise FileExistsError(f"refusing to overwrite existing state: {STATE_PATH}")
+    resume_validation = None
+    if resume_from_step in (3, 4):
+        resume_validation = _validate_resume_step(resume_from_step)
+    else:
+        if TRAINING_ROOT.exists():
+            raise FileExistsError(f"refusing to reuse existing ALIGN training root: {TRAINING_ROOT}")
+        if RUN_ROOT.exists() and any(RUN_ROOT.iterdir()):
+            raise FileExistsError(f"refusing to reuse non-empty ALIGN run root: {RUN_ROOT}")
+        if STATE_PATH.exists():
+            raise FileExistsError(f"refusing to overwrite existing state: {STATE_PATH}")
     resources = _w2r_resources()
     if not hasattr(resources, "gpu_resource_snapshot"):
         raise RuntimeError("W2-R shared GPU resource guard is unavailable")
@@ -372,6 +913,7 @@ def _validate_setup(*, dry_run: bool) -> dict:
         "planned_fit_count_by_arm": {"C-align": 15, "C-misalign": 15},
         "parallel_folds": 2,
         "gpu_slots": list(GPU_SLOTS),
+        "resume_validation": resume_validation,
         "current_w2r_fit_receipts": _valid_fit_counts(),
         "resource_slots": list(resources.W2R_GPU_SLOTS),
         "required_paths": {name: str(path) for name, path in _required_paths().items()},
@@ -449,7 +991,7 @@ def _wait_for_gpu_guard(
     last_log = 0.0
     while True:
         ram_bytes = _available_memory_bytes()
-        stage7 = _stage7_busy() if require_stage7_idle else []
+        higher_priority = _gpu_priority_busy() if require_stage7_idle else []
         snapshot = resources.gpu_resource_snapshot(CENTRAL_LEDGER)
         occupied_slots = [
             slot
@@ -461,7 +1003,7 @@ def _wait_for_gpu_guard(
         free_slots = len(GPU_SLOTS) - len(occupied_slots)
         allowed = (
             ram_bytes >= minimum_ram_bytes
-            and not stage7
+            and not higher_priority
             and projected <= MAX_GPU_FRACTION + 1e-9
             and process_count <= MAX_GPU_PROCESSES
             and free_slots >= concurrent
@@ -478,6 +1020,7 @@ def _wait_for_gpu_guard(
                 "requested_fraction_each": fraction,
                 "concurrent_launches": concurrent,
                 "minimum_available_ram_gib": min_ram_gib,
+                "higher_priority_work_clear": True,
             }
         if time.monotonic() - last_log >= PROGRESS_SECONDS:
             detail = {
@@ -491,7 +1034,7 @@ def _wait_for_gpu_guard(
                 "active_gpu_pids": snapshot["active_pids"],
                 "free_align_slots": sorted(set(GPU_SLOTS) - set(occupied_slots)),
                 "required_concurrent_slots": concurrent,
-                "active_stage7": stage7[:20],
+                "active_higher_priority_work": higher_priority[:20],
             }
             if STATE is not None:
                 STATE.progress(detail)
@@ -960,6 +1503,8 @@ def _step7_analyze() -> dict:
             METRIC_LAB,
             "--vendor",
             METRIC_VENDOR,
+            "--central-ledger",
+            CENTRAL_LEDGER,
             "--output",
             ANALYSIS_JSON,
         ],
@@ -987,30 +1532,31 @@ def _step8_report() -> dict:
     return {"report": str(ANALYSIS_REPORT), "analysis_json": str(ANALYSIS_JSON)}
 
 
-def _execute_pipeline() -> None:
+def _execute_pipeline(*, resume_from_step: int | None = None) -> None:
     global STATE
     RUN_ROOT.mkdir(parents=True, exist_ok=True)
     LOG_ROOT.mkdir(parents=True, exist_ok=True)
     PROVENANCE_ROOT.mkdir(parents=True, exist_ok=True)
-    if TRAINING_ROOT.exists():
-        raise FileExistsError(f"refusing to reuse existing ALIGN training root: {TRAINING_ROOT}")
-    STATE = RunState()
+    STATE = RunState(resume_from_step=resume_from_step)
     try:
-        STATE.start_step("1", "Wait for all 30 W2-R C/C-shuffle fit receipts")
-        detail = _step1_wait_for_w2r()
-        STATE.end_step("PASS", detail)
+        if resume_from_step is None:
+            STATE.start_step("1", "Wait for all 30 W2-R C/C-shuffle fit receipts")
+            detail = _step1_wait_for_w2r()
+            STATE.end_step("PASS", detail)
 
-        STATE.start_step("2", "Create read-only SHA receipt for the W2-R fp16 store")
-        detail = _step2_store_sha()
-        STATE.end_step("PASS", detail)
+            STATE.start_step("2", "Create read-only SHA receipt for the W2-R fp16 store")
+            detail = _step2_store_sha()
+            STATE.end_step("PASS", detail)
 
-        STATE.start_step("3", "Run full ALIGN-A2 preflight and create reuse binding")
-        detail = _step3_preflight()
-        STATE.end_step("PASS", detail)
+        if resume_from_step is None or resume_from_step <= 3:
+            STATE.start_step("3", "Run full ALIGN-A2 preflight and create reuse binding")
+            detail = _step3_preflight()
+            STATE.end_step("PASS", detail)
 
-        STATE.start_step("4", "Run 0.05-fraction formal-data smoke test")
-        detail = _step4_real_data_smoke()
-        STATE.end_step("PASS", detail)
+        if resume_from_step is None or resume_from_step <= 4:
+            STATE.start_step("4", "Run 0.05-fraction formal-data smoke test")
+            detail = _step4_real_data_smoke()
+            STATE.end_step("PASS", detail)
 
         STATE.start_step("5", "Train 30 C-align/C-misalign fits; at most two folds")
         detail = _step5_train()
@@ -1056,15 +1602,27 @@ def main() -> int:
         action="store_true",
         help="validate paths, scheduler slot policy, and planned commands without writing",
     )
+    parser.add_argument(
+        "--resume-from-step",
+        type=int,
+        choices=(3, 4),
+        help=(
+            "resume the existing failed A2 run at step 3 or 4 only, after "
+            "independently revalidating its durable PASS evidence"
+        ),
+    )
     args = parser.parse_args()
     try:
-        plan = _validate_setup(dry_run=args.dry_run)
+        plan = _validate_setup(
+            dry_run=args.dry_run,
+            resume_from_step=args.resume_from_step,
+        )
         if args.dry_run:
             print(json.dumps({"status": "PASS_DRY_RUN", **plan}, indent=2, sort_keys=True))
             return 0
         if _available_memory_bytes() < MIN_AVAILABLE_BYTES:
             raise MemoryError("cannot launch orchestrator below the 6-GiB RAM floor")
-        _execute_pipeline()
+        _execute_pipeline(resume_from_step=args.resume_from_step)
         return 0
     except BaseException as exc:
         print(f"FAIL: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)

@@ -508,7 +508,7 @@ def score_pref(
                             for slot in PREF_COMMON_ANCHOR_SLOTS
                         ]
                     )
-                for arm in CORE_ANALYSIS_ARMS:
+                    for arm in CORE_ANALYSIS_ARMS:
                         for seed in SEEDS:
                             model = models[(arm, seed)]
                             scaler = scalers[(arm, seed)]

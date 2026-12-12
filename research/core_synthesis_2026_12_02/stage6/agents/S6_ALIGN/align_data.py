@@ -33,13 +33,24 @@ except ImportError:  # direct script/test invocation from this directory
     from align_contract import ALIGNMENT_ARMS, ARM_MATCH_MODE  # noqa: E402
 
 
-def load_raw_signal_column(data_dir: str | Path, sequence: str) -> np.ndarray:
+def load_raw_signal_column(
+    data_dir: str | Path,
+    sequence: str,
+    *,
+    expected_length: int | None = None,
+    crop: bool = False,
+) -> np.ndarray:
     """Compatibility re-export; implementation lives in torch-free raw_signal.py."""
     try:
         from .raw_signal import load_raw_signal_column as _load
     except ImportError:
         from raw_signal import load_raw_signal_column as _load
-    return _load(data_dir, sequence)
+    return _load(
+        data_dir,
+        sequence,
+        expected_length=expected_length,
+        crop=crop,
+    )
 
 
 def _checked_signal(value: np.ndarray, name: str) -> np.ndarray:

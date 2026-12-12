@@ -31,6 +31,12 @@ from align_binding import (
     fit_receipt_count,
     sha256_json,
 )
+from align_w2r_receipts import (
+    fit_recipe_settings,
+    sha256_file_stable,
+    validate_deferred_ordering,
+    validate_fit_receipt_identity,
+)
 from align_data import load_raw_signal_column
 from align_model import count_parameters, create_alignment_model
 from alignment import AlignmentConfig
@@ -47,9 +53,29 @@ from w2r_training import (
     SEEDS,
     BATCH_SIZE,
     EPOCHS,
+    LEARNING_RATE,
     MICROBATCH_SIZE,
+    WEIGHT_DECAY,
     W2RFoldStandardizer,
 )
+
+
+W2R_RUN_PROTOCOL = "W2-R_PREREG_v3_639d44b"
+W2R_RECIPE_BASE = {
+    "epochs": EPOCHS,
+    "batch_size": BATCH_SIZE,
+    "optimizer": "AdamW",
+    "learning_rate": LEARNING_RATE,
+    "weight_decay": WEIGHT_DECAY,
+}
+W2R_RECIPE_PRIMARY = {
+    **W2R_RECIPE_BASE,
+    "effective_batch_size": BATCH_SIZE,
+    "microbatch_size": MICROBATCH_SIZE,
+    "gradient_accumulation_microbatches": BATCH_SIZE // MICROBATCH_SIZE,
+    "token_storage_dtype": "float16",
+}
+
 
 def _sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
@@ -154,9 +180,22 @@ def _verify_source_copy_receipt(path: Path, feature_store: Path, store) -> dict:
     return receipt
 
 
-def _verify_w2r_completion(training_root: Path) -> dict:
-    """Fail closed until W2-R's primary C/C-shuffle grid is complete."""
-    root = training_root.resolve()
+def _verify_w2r_completion(
+    training_root: Path,
+    *,
+    feature_store: Path,
+    pool_manifest: Path,
+    copy_receipt_path: Path,
+    expected_parameter_count: int,
+) -> dict:
+    """Verify the real W2-R receipt schema and immutable reuse artifacts.
+
+    W2-R does not serialize ``run_phase`` or explicit checkpoint/OOF SHA fields
+    in its fold/fit receipts. Phase identity comes from ``W2R_RUN.json`` plus
+    each fold's actual ``executed_arms``/``deferred_arms`` and nested fit rows.
+    File SHA-256 and receipt times are independently computed and bound below.
+    """
+    root = training_root.expanduser().resolve(strict=True)
     approved_root = (
         Path.home() / "HDD" / "S6_W2R_RUN_20261210" / "training"
     ).resolve()
@@ -165,6 +204,83 @@ def _verify_w2r_completion(training_root: Path) -> dict:
             "ALIGN may read W2-R fits only from the approved Kuo training root: "
             f"{approved_root}"
         )
+
+    store_root = feature_store.expanduser().resolve(strict=True)
+    pool_path = pool_manifest.expanduser().resolve(strict=True)
+    copy_path = copy_receipt_path.expanduser().resolve(strict=True)
+    if store_root != (approved_root.parent / "feature_store").resolve(strict=True):
+        raise ValueError("W2-R feature store is not the approved read-only source")
+
+    run_manifest_path = root / "W2R_RUN.json"
+    run_manifest = json.loads(run_manifest_path.read_text(encoding="utf-8"))
+    run_manifest_sha = sha256_file_stable(run_manifest_path)
+    store_receipt_path = store_root.parent / "feature_store_receipt.json"
+    store_receipt = json.loads(store_receipt_path.read_text(encoding="utf-8"))
+    store_receipt_sha = sha256_file_stable(store_receipt_path)
+    store_index_path = store_root / "index.json"
+    store_index = json.loads(store_index_path.read_text(encoding="utf-8"))
+    copy_receipt = json.loads(copy_path.read_text(encoding="utf-8"))
+    copy_receipt_sha = sha256_file_stable(copy_path)
+    copy_rows = {
+        str(row.get("relative_path")): row
+        for row in copy_receipt.get("files", [])
+        if isinstance(row, dict)
+    }
+    index_sha = _sha256_file(store_index_path)
+    index_copy_row = copy_rows.get("index.json")
+    expected_primary_arms = list(W2R_PRIMARY_ARMS)
+    from w2r_analysis import DEFERRED_ARMS
+
+    expected_deferred_arms = list(DEFERRED_ARMS)
+    validated_store = run_manifest.get("validated_feature_store")
+    if (
+        run_manifest.get("protocol") != W2R_RUN_PROTOCOL
+        or run_manifest.get("pool_manifest") != str(pool_path)
+        or run_manifest.get("feature_store") != str(store_root)
+        or run_manifest.get("folds") != [1, 2, 3, 4, 5]
+        or run_manifest.get("training_arms") != expected_primary_arms
+        or run_manifest.get("deferred_arms") != expected_deferred_arms
+        or float(run_manifest.get("memory_fraction", -1)) != 0.05
+        or run_manifest.get("execution_scope_amendment") != "W2-A1"
+        or not isinstance(validated_store, dict)
+        or validated_store.get("receipt_path") != str(store_receipt_path.resolve())
+        or int(validated_store.get("sequence_count", -1)) != 511
+        or int(validated_store.get("group_count", -1)) != 381
+        or int(validated_store.get("total_windows", -1))
+        != int(store_index.get("total_windows", -2))
+    ):
+        raise ValueError("W2-R execution manifest does not match the frozen primary contract")
+    if (
+        store_index.get("token_dtype") != "float16"
+        or store_receipt.get("status") != "PASS_FLOAT16_MEMMAP_STORE"
+        or store_receipt.get("root") != str(store_root)
+        or store_receipt.get("token_dtype") != "float16"
+        or int(store_receipt.get("sequence_count", -1)) != 511
+        or int(store_receipt.get("total_windows", -1))
+        != int(store_index.get("total_windows", -2))
+        or copy_receipt.get("status") != "PASS_S6_ALIGN_SOURCE_COPY_SHA256"
+        or copy_receipt.get("source_read_only") is not True
+        or copy_receipt.get("staged_root") != str(store_root)
+        or not isinstance(index_copy_row, dict)
+        or index_copy_row.get("source_sha256") != index_sha
+        or index_copy_row.get("staged_sha256") != index_sha
+    ):
+        raise ValueError("W2-R store receipt/index SHA identity is inconsistent")
+    store_file_sha256 = {
+        relative: str(row.get("staged_sha256"))
+        for relative, row in sorted(copy_rows.items())
+    }
+    store_identity = {
+        "root": str(store_root),
+        "token_dtype": "float16",
+        "index_sha256": index_sha,
+        "feature_store_receipt_path": store_receipt_sha["path"],
+        "feature_store_receipt_sha256": store_receipt_sha["sha256"],
+        "source_copy_receipt_sha256": copy_receipt_sha["sha256"],
+        "source_copy_file_count": len(copy_rows),
+        "source_copy_file_sha256_map": store_file_sha256,
+    }
+
     supervisor_path = root.parent / "train_supervisor.json"
     if not supervisor_path.is_file():
         raise FileNotFoundError(
@@ -186,6 +302,11 @@ def _verify_w2r_completion(training_root: Path) -> dict:
 
     verified_fit_counts = {arm: 0 for arm in W2R_REQUIRED_FIT_ARMS}
     fold_receipt_hashes = {}
+    fit_recipe_sha256_by_arm: dict[str, str] = {}
+    fit_recipe_fields_by_arm: dict[str, list[str]] = {}
+    verified_fit_artifacts = []
+    primary_oof_artifacts = []
+    primary_receipt_mtime_ns: dict[str, int] = {}
     for fold in range(1, 6):
         completion = supervisor["completed"][str(fold)]
         fold_receipt_path = root / f"fold_{fold}" / "fold_receipt.json"
@@ -196,23 +317,67 @@ def _verify_w2r_completion(training_root: Path) -> dict:
             raise ValueError(f"W2-R fold {fold} has no successful final receipt")
         fold_receipt = json.loads(fold_receipt_path.read_text())
         fold_receipt_hashes[str(fold)] = _sha256_file(fold_receipt_path)
+        primary_receipt_mtime_ns[str(fold_receipt_path.resolve())] = int(
+            fold_receipt_path.stat().st_mtime_ns
+        )
+
+        def _validate_fold_summary(summary: dict, role: str) -> set[tuple[str, int]]:
+            try:
+                rows = summary["fits"]
+                observed = {
+                    (str(row["arm"]), int(row["seed"]))
+                    for row in rows
+                    if isinstance(row, dict)
+                }
+                row_count = len(rows)
+                summary_fold = int(summary["fold"])
+                fit_count = int(summary["fit_count"])
+            except (KeyError, TypeError, ValueError) as exc:
+                raise ValueError(f"{role}: missing W2-R fold receipt fields") from exc
+            expected = {
+                (arm, int(seed))
+                for arm in expected_primary_arms
+                for seed in SEEDS
+            }
+            if (
+                summary.get("status") != "PASS_FOLD_TRAINING_AND_OOF"
+                or summary_fold != fold
+                or summary.get("executed_arms") != expected_primary_arms
+                or summary.get("deferred_arms") != expected_deferred_arms
+                or str(summary.get("token_storage_dtype")) != "float16"
+                or row_count != len(expected)
+                or fit_count != len(expected)
+                or observed != expected
+            ):
+                raise ValueError(
+                    f"{role}: W2-R fold identity/primary arm roster failed validation"
+                )
+            return observed
+
+        fold_fit_ids = _validate_fold_summary(
+            fold_receipt, f"W2-R fold {fold} receipt"
+        )
+        supervisor_fold_receipt = completion.get("receipt")
+        if not isinstance(supervisor_fold_receipt, dict):
+            raise ValueError(
+                f"W2-R supervisor fold {fold} lacks its embedded fold receipt"
+            )
+        if _validate_fold_summary(
+            supervisor_fold_receipt, f"W2-R supervisor fold {fold}"
+        ) != fold_fit_ids:
+            raise ValueError(
+                f"W2-R supervisor and fold {fold} fit identities differ"
+            )
+
+        primary_rows = {
+            (str(row["arm"]), int(row["seed"])): row
+            for row in fold_receipt["fits"]
+        }
         expected_fits = {
             (arm, seed) for arm in W2R_PRIMARY_ARMS for seed in SEEDS
         }
-        observed_fits = {
-            (str(row.get("arm")), int(row.get("seed", -1)))
-            for row in fold_receipt.get("fits", [])
-        }
-        if (
-            fold_receipt.get("status") != "PASS_FOLD_TRAINING_AND_OOF"
-            or int(fold_receipt.get("fold", -1)) != fold
-            or fold_receipt.get("run_phase") != "primary"
-            or fold_receipt.get("executed_arms") != list(W2R_PRIMARY_ARMS)
-            or int(fold_receipt.get("fit_count", -1)) != len(expected_fits)
-            or observed_fits != expected_fits
-            or str(fold_receipt.get("token_storage_dtype")) != "float16"
-        ):
-            raise ValueError(f"W2-R primary fold {fold} receipt failed validation")
+        if fold_fit_ids != expected_fits:
+            raise ValueError(f"W2-R primary fold {fold} fit roster is incomplete")
 
         for arm in W2R_REQUIRED_FIT_ARMS:
             for seed in SEEDS:
@@ -229,14 +394,149 @@ def _verify_w2r_completion(training_root: Path) -> dict:
                         f"missing required frozen fit: {checkpoint}"
                     )
                 fit_receipt = json.loads(receipt_path.read_text())
-                if (
-                    fit_receipt.get("status") != "PASS_TRAINED"
-                    or fit_receipt.get("arm") != arm
-                    or int(fit_receipt.get("seed", -1)) != seed
-                    or int(fit_receipt.get("fold", -1)) != fold
+                recipe_expected = (
+                    W2R_RECIPE_PRIMARY
+                    if arm in W2R_PRIMARY_ARMS
+                    else W2R_RECIPE_BASE
+                )
+                recipe = fit_recipe_settings(
+                    fit_receipt,
+                    arm=arm,
+                    expected_fold=fold,
+                    expected_seed=seed,
+                    expected_recipe=recipe_expected,
+                    expected_parameter_count=expected_parameter_count,
+                )
+                if arm in W2R_PRIMARY_ARMS and (
+                    recipe["execution_settings"]["cuda_memory_fraction"]
+                    != float(run_manifest["memory_fraction"])
                 ):
-                    raise ValueError(f"invalid W2-R fit receipt: {receipt_path}")
+                    raise ValueError(
+                        f"W2-R primary {arm} fold {fold} seed {seed}: "
+                        "fit resource fraction differs from W2R_RUN.json"
+                    )
+                previous_recipe = fit_recipe_sha256_by_arm.setdefault(
+                    arm, recipe["settings_sha256"]
+                )
+                if previous_recipe != recipe["settings_sha256"]:
+                    raise ValueError(
+                        f"W2-R {arm} recipe/settings hash changes across folds/seeds"
+                    )
+                fit_recipe_fields_by_arm.setdefault(
+                    arm, recipe["settings_fields"]
+                )
+                if fit_recipe_fields_by_arm[arm] != recipe["settings_fields"]:
+                    raise ValueError(
+                        f"W2-R {arm} receipt schema changes across folds/seeds"
+                    )
+                fit_identity = {
+                    "arm": arm,
+                    "fold": fold,
+                    "seed": seed,
+                    "recipe_settings_sha256": recipe["settings_sha256"],
+                    "execution_settings": recipe["execution_settings"],
+                    "fit_source": (
+                        "fold_receipt_and_individual_receipt"
+                        if arm in W2R_PRIMARY_ARMS
+                        else "individual_fit_receipt"
+                    ),
+                }
+                validate_fit_receipt_identity(
+                    fit_receipt,
+                    expected_arm=arm,
+                    expected_fold=fold,
+                    expected_seed=seed,
+                    role=str(receipt_path),
+                )
+                if arm in W2R_PRIMARY_ARMS:
+                    fold_fit = primary_rows[(arm, seed)]
+                    nested_receipt = fold_fit.get("training_receipt")
+                    nested_recipe = fit_recipe_settings(
+                        nested_receipt,
+                        arm=arm,
+                        expected_fold=fold,
+                        expected_seed=seed,
+                        expected_recipe=recipe_expected,
+                        expected_parameter_count=expected_parameter_count,
+                    )
+                    if (
+                        str(fold_fit.get("checkpoint", ""))
+                        != str(checkpoint.resolve())
+                        or nested_recipe["settings_sha256"]
+                        != recipe["settings_sha256"]
+                        or nested_recipe["execution_settings"]
+                        != recipe["execution_settings"]
+                    ):
+                        raise ValueError(
+                            f"W2-R primary {arm} fold {fold} seed {seed}: "
+                            "fold row/checkpoint/recipe differs from fit receipt"
+                        )
+                checkpoint_identity = sha256_file_stable(checkpoint)
+                receipt_identity = sha256_file_stable(receipt_path)
+                fit_identity.update(
+                    {
+                        "checkpoint": checkpoint_identity["path"],
+                        "checkpoint_sha256": checkpoint_identity["sha256"],
+                        "fit_receipt": receipt_identity["path"],
+                        "fit_receipt_sha256": receipt_identity["sha256"],
+                        "fit_receipt_mtime_ns": receipt_identity["mtime_ns"],
+                    }
+                )
+                verified_fit_artifacts.append(fit_identity)
+                primary_receipt_mtime_ns[receipt_identity["path"]] = receipt_identity[
+                    "mtime_ns"
+                ]
                 verified_fit_counts[arm] += 1
+
+        # W2-R's real fold receipts enumerate C/C-shuffle, while the older
+        # B fit is represented by its individual fit receipt. Bind the exact
+        # C/C-shuffle OOF inventory by its frozen fold/seed/sequence paths.
+        fold_index_path = store_root / "folds" / f"fold_{fold}.json"
+        fold_index = json.loads(fold_index_path.read_text(encoding="utf-8"))
+        heldout_sequences = tuple(
+            sorted(map(str, fold_index.get("heldout_sequences", [])))
+        )
+        if (
+            not heldout_sequences
+            or len(set(heldout_sequences)) != len(heldout_sequences)
+        ):
+            raise ValueError(f"W2-R fold {fold}: malformed held-out OOF roster")
+        for arm in W2R_PRIMARY_ARMS:
+            for seed in SEEDS:
+                oof_dir = root / "oof" / f"fold_{fold}" / arm / f"seed_{seed}"
+                expected_names = {
+                    f"{hashlib.sha256(name.encode('utf-8')).hexdigest()[:24]}.npz"
+                    for name in heldout_sequences
+                }
+                if len(expected_names) != len(heldout_sequences):
+                    raise ValueError(
+                        f"W2-R fold {fold} {arm} seed {seed}: "
+                        "held-out sequence-key collision"
+                    )
+                observed_names = (
+                    {path.name for path in oof_dir.glob("*.npz")}
+                    if oof_dir.is_dir()
+                    else set()
+                )
+                if observed_names != expected_names:
+                    raise ValueError(
+                        f"W2-R fold {fold} {arm} seed {seed}: "
+                        "OOF filename inventory differs from held-out roster"
+                    )
+                for sequence in heldout_sequences:
+                    prediction = _w2r_prediction_path(
+                        root, fold, arm, seed, sequence
+                    )
+                    prediction_identity = sha256_file_stable(prediction)
+                    primary_oof_artifacts.append(
+                        {
+                            "arm": arm,
+                            "fold": fold,
+                            "seed": seed,
+                            "sequence": sequence,
+                            **prediction_identity,
+                        }
+                    )
 
     expected_fits_per_arm = fit_receipt_count(range(1, 6), SEEDS)
     if any(
@@ -248,30 +548,36 @@ def _verify_w2r_completion(training_root: Path) -> dict:
             f"{verified_fit_counts}"
         )
 
-    for fold in range(1, 6):
-        for align_arm, source_arm in W2R_REUSED_ARM_MAP.items():
-            for seed in SEEDS:
-                receipt_path = (
-                    root
-                    / "models"
-                    / f"fold_{fold}"
-                    / source_arm
-                    / f"seed_{seed}.receipt.json"
-                )
-                receipt = json.loads(receipt_path.read_text())
-                if (
-                    receipt.get("arm") != source_arm
-                    or receipt.get("status") != "PASS_TRAINED"
-                ):
-                    raise ValueError(
-                        f"{align_arm} reuse receipt failed: {receipt_path}"
-                    )
+    deferred_order = validate_deferred_ordering(
+        training_root=root,
+        deferred_arms=expected_deferred_arms,
+        primary_receipt_mtime_ns=primary_receipt_mtime_ns,
+    )
+    store_identity["execution_manifest_path"] = run_manifest_sha["path"]
+    store_identity["execution_manifest_sha256"] = run_manifest_sha["sha256"]
+    store_identity["store_sha256"] = sha256_json(
+        {
+            key: value
+            for key, value in store_identity.items()
+            if key != "store_sha256"
+        }
+    )
 
     return {
         "status": supervisor["status"],
         "supervisor": str(supervisor_path),
         "supervisor_sha256": _sha256_file(supervisor_path),
-        "required_primary_arms": list(W2R_PRIMARY_ARMS),
+        "w2r_run_manifest": run_manifest_sha,
+        "w2r_run_protocol": run_manifest["protocol"],
+        "primary_executed_arms": expected_primary_arms,
+        "deferred_arms": expected_deferred_arms,
+        "receipt_timestamp_source": "filesystem st_mtime_ns; no JSON timestamp key exists",
+        "deferred_phase_ordering": deferred_order,
+        "store_identity": store_identity,
+        "fit_recipe_sha256_by_arm": fit_recipe_sha256_by_arm,
+        "fit_recipe_fields_by_arm": fit_recipe_fields_by_arm,
+        "verified_fit_artifacts": verified_fit_artifacts,
+        "primary_oof_artifacts": primary_oof_artifacts,
         "verified_fit_arms": list(W2R_REQUIRED_FIT_ARMS),
         "fits_per_required_arm": expected_fits_per_arm,
         "verified_fit_count_by_arm": verified_fit_counts,
@@ -310,7 +616,14 @@ def run_preflight(
     copy_receipt_data = _verify_source_copy_receipt(
         copy_receipt, feature_store, store
     )
-    w2r_gate = _verify_w2r_completion(w2r_training_root)
+    expected_parameter_count = count_parameters(create_w2r_model("C"))
+    w2r_gate = _verify_w2r_completion(
+        w2r_training_root,
+        feature_store=feature_store,
+        pool_manifest=pool_manifest,
+        copy_receipt_path=copy_receipt,
+        expected_parameter_count=expected_parameter_count,
+    )
 
     manifest_by_name = {
         str(row.series): row._asdict() for row in pool.itertuples(index=False)
@@ -423,6 +736,114 @@ def run_preflight(
         heldout_by_fold=heldout_by_fold,
         standardizer_state_sha256_by_fold=standardizer_state_sha256_by_fold,
     )
+    # The A2 reuse binding already contains every B/C checkpoint, receipt and
+    # OOF SHA. Add the actual W2-R manifest/store receipt and C-shuffle controls
+    # so the source roster and primary negative-control artifacts remain pinned
+    # throughout smoke, training, scoring, and analysis.
+    additional_binding_artifacts = [
+        {
+            "role": "w2r_run_manifest",
+            "path": w2r_gate["w2r_run_manifest"]["path"],
+            "sha256": w2r_gate["w2r_run_manifest"]["sha256"],
+        },
+        {
+            "role": "w2r_feature_store_receipt",
+            "path": w2r_gate["store_identity"]["feature_store_receipt_path"],
+            "sha256": w2r_gate["store_identity"][
+                "feature_store_receipt_sha256"
+            ],
+        },
+    ]
+    for fit in w2r_gate["verified_fit_artifacts"]:
+        if fit["arm"] != "C-shuffle":
+            continue
+        additional_binding_artifacts.extend(
+            (
+                {
+                    "role": "w2r_primary_checkpoint",
+                    "path": fit["checkpoint"],
+                    "sha256": fit["checkpoint_sha256"],
+                    "fold": fit["fold"],
+                    "arm": fit["arm"],
+                    "seed": fit["seed"],
+                },
+                {
+                    "role": "w2r_primary_fit_receipt",
+                    "path": fit["fit_receipt"],
+                    "sha256": fit["fit_receipt_sha256"],
+                    "fold": fit["fold"],
+                    "arm": fit["arm"],
+                    "seed": fit["seed"],
+                },
+            )
+        )
+    additional_binding_artifacts.extend(
+        {
+            "role": "w2r_primary_oof",
+            "path": prediction["path"],
+            "sha256": prediction["sha256"],
+            "fold": prediction["fold"],
+            "arm": prediction["arm"],
+            "seed": prediction["seed"],
+            "sequence": prediction["sequence"],
+        }
+        for prediction in w2r_gate["primary_oof_artifacts"]
+        if prediction["arm"] == "C-shuffle"
+    )
+    known_binding_paths = {
+        str(row["path"]): row["sha256"]
+        for row in w2r_reuse_binding["artifacts"]
+    }
+    for row in additional_binding_artifacts:
+        identity = sha256_file_stable(Path(row["path"]))
+        if identity["sha256"] != row["sha256"]:
+            raise RuntimeError(
+                f"W2-R artifact changed before binding: {row['path']}"
+            )
+        existing_sha = known_binding_paths.get(identity["path"])
+        if existing_sha is not None:
+            if existing_sha != identity["sha256"]:
+                raise RuntimeError(
+                    f"W2-R artifact has conflicting binding hashes: {identity['path']}"
+                )
+            continue
+        row["path"] = identity["path"]
+        w2r_reuse_binding["artifacts"].append(row)
+        known_binding_paths[identity["path"]] = identity["sha256"]
+    w2r_reuse_binding["artifacts"].sort(
+        key=lambda row: (
+            row["role"],
+            int(row.get("fold", 0)),
+            str(row.get("arm", row.get("align_arm", ""))),
+            int(row.get("seed", 0)),
+            str(row.get("sequence", "")),
+            row["path"],
+        )
+    )
+    w2r_reuse_binding["binding_sha256"] = sha256_json(
+        {
+            key: value
+            for key, value in w2r_reuse_binding.items()
+            if key != "binding_sha256"
+        }
+    )
+    binding_fit_by_identity = {
+        (row["source_arm"], int(row["fold"]), int(row["seed"])): row
+        for row in w2r_reuse_binding["reused_fits"]
+    }
+    for fit in w2r_gate["verified_fit_artifacts"]:
+        if fit["arm"] not in W2R_REUSED_ARM_MAP.values():
+            continue
+        bound = binding_fit_by_identity[
+            (fit["arm"], int(fit["fold"]), int(fit["seed"]))
+        ]
+        if (
+            bound["checkpoint_sha256"] != fit["checkpoint_sha256"]
+            or bound["fit_receipt_sha256"] != fit["fit_receipt_sha256"]
+        ):
+            raise RuntimeError(
+                "W2-R gate and reuse binding disagree on a B/C checkpoint or receipt SHA"
+            )
     if (
         w2r_reuse_binding["w2r_supervisor_sha256"]
         != w2r_gate["supervisor_sha256"]
@@ -459,7 +880,12 @@ def run_preflight(
     raw_checks = []
     for index, name in enumerate(sorted(manifest_by_name), start=1):
         row = manifest_by_name[name]
-        signal = load_raw_signal_column(data_dir, name)
+        signal = load_raw_signal_column(
+            data_dir,
+            name,
+            expected_length=int(row["T"]),
+            crop=bool(row["crop"]),
+        )
         feature_row = store.records[name]
         starts = np.asarray(store.maps["starts"][
             int(feature_row["window_offset"]):
@@ -496,7 +922,7 @@ def run_preflight(
         arm: count_parameters(create_alignment_model(arm))
         for arm in ALIGNMENT_ARMS
     }
-    w2r_count = count_parameters(create_w2r_model("C"))
+    w2r_count = expected_parameter_count
     if len(set(counts.values())) != 1 or next(iter(counts.values())) != w2r_count:
         raise ValueError(f"four-arm parameter contract failed: {counts}")
     missing_labels = sorted(

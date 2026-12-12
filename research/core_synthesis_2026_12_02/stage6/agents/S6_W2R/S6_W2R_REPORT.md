@@ -1,18 +1,41 @@
 # S6 W2-R run and analysis report
 
-**Status: `W2_A1_C_AND_C_SHUFFLE_RUNNING — ANALYSIS_PENDING`.**
+**Status: `W2_A1_FITS_COMPLETE — A2_PRIMARY_ANALYSIS_RUNNING`.**
 
 Frozen contract: `stage6/PREREG_W2.md` v3, preregistration commit `639d44b`.
-The validated 511-sequence store is active on Kuo. The original float32 token
-bank and provenance receipts remain preserved. Under W2-A1, only C and
-C-shuffle are being trained (5 folds × 3 seeds each); C-xshuffle and C-scalar
-are deferred and must be reported as **not executed**. The 30 completed A/B
-fits and all 3,066 A/B OOF predictions were retained. The corrected restart is
-active under coordinator PID `2180691`, with fold workers `2180767` / `2180774`
-(folds 1 / 2); the effective W2-R concurrency cap is two. At the
-**08:50 +08:00** check these workers were training C-shuffle, seed `20261208`,
-at optimizer steps 738/3,120 and 731/3,020. No outcome analysis is complete.
-No commit or push was performed.
+As of **2026-12-12 +08:00**, the validated 511-sequence store, all 60
+W2-A1-authorized A/B/C/C-shuffle fits, and all 6,132 OOF files pass inventory
+checks. The fp16/float32 diagnostic and P-REF selection-count preflight pass.
+After an initial environment-only import failure was corrected, P-REF stopped
+with `UnboundLocalError` at `run_w2r_pref_scores.py:528`: the exact-score arm
+loop was outside its exact-condition guard. Some query scores were computed in
+memory, but the failed attempt wrote **no score file or receipt**. The owner
+authorized the one-line indentation fix; three focused regression tests passed,
+and the source scan found no similar unguarded conditional-use pattern. The
+Kuo staged full suite had one unrelated supervisor-test/API mismatch (28
+passed, 1 skipped when that test is deselected). The stale slot-9 lock was
+verified as a dead same-host W2-R owner, backed up, and cleared. The
+P-REF→N1→primary-analysis ran under a single-attempt `nohup` coordinator.
+P-REF and N1 wrote receipts; only their metadata has been checked. The primary
+analysis stopped before loading either receipt or labels: its R11 support
+audit requires deduplicated K=8 fields absent from the older cache-only
+selection-count receipt. The process had already checked OOF identity,
+coverage, and finiteness, but computed no outcome metrics and wrote no
+`analysis.json`. A cache-only, no-encoder regeneration validated all 28
+deduplicated K=8 support rows and confirmed that selection geometry and
+non-diagnostic legacy fields are unchanged. The only receipt differences are
+640 shuffle-marginal floating-point values (maximum absolute delta
+2.98×10⁻⁸). The R11 adapter was corrected for the preflight's direct
+single-row A-anchor schema; its targeted contract suite passed (28 passed,
+1 skipped, 1 unrelated supervisor-API test deselected). An analysis-only
+retry is active under PID 4066931; the launch gate passed at 118 GiB available
+RAM and 0/0.95 shared GPU fraction. It will not rerun scoring or fits.
+W1a halo ΔQ, INCART D-B, and LEFT-k3 remain pending; C-xshuffle and C-scalar
+remain deferred under W2-A1. No commit or push was performed.
+
+The **08:50 +08:00** training-progress checkpoint and the detailed run notes
+below are historical; they do not indicate that workers or a coordinator are
+still active.
 
 **Protocol disclosure:** model training proceeded without waiting for the
 preregistered Claude Sonnet `READY_TO_RUN` review gate, following the owner's
@@ -84,7 +107,8 @@ The A-condition cyclic anchor transfer averages **0.0000 copied positions /
 comparisons for distance, Δt, mask, and cos(q,r)—for both query transfers and
 A-condition anchor transfers—and exact-copy supplements are in
 `w2r_pref_selection_counts.json`. The score-based
-`PREF_SHUFFLE_UNRELIABLE` flag cannot be evaluated before model scores exist.
+`PREF_SHUFFLE_UNRELIABLE` flag requires a complete P-REF score receipt and
+cannot be evaluated from the interrupted partial in-memory scoring attempt.
 
 ## Cost and storage estimate
 
@@ -127,7 +151,7 @@ A-condition anchor transfers—and exact-copy supplements are in
 
 Full per-sequence counts and cost details are in `w2r_preflight_counts.json`.
 
-## Validation, active run, and remaining work
+## Historical validation and run log
 
 - Synthetic end-to-end training/inference smoke, CUDA/CPU selection parity,
   and actual P5 `knn_grid` parity passed; maximum observed distance delta was
@@ -161,8 +185,8 @@ Full per-sequence counts and cost details are in `w2r_preflight_counts.json`.
   failure, not a scoring or analysis failure. The incomplete legacy C fits
   without receipts were restarted from step 0 under the optimized two-worker
   setup; current logs show successful optimizer steps with microbatch 16 and
-  effective batch 256. No scoring or analysis has started, so there is no
-  analysis error to adjudicate.
+  effective batch 256. At that historical training-recovery point, scoring
+  and analysis had not started.
 - **Sequence-index incident and impact audit (2026-12-11):** the first
   post-C attempt to construct the fold-local C-shuffle training source raised
   `ValueError: natural shuffle sequence indices do not match fold sequences`.
@@ -183,9 +207,10 @@ Full per-sequence counts and cost details are in `w2r_preflight_counts.json`.
   active C-shuffle schedule does not need to stop. Full audit and checkpoint /
   receipt hashes: `training/sequence_index_bug_impact_audit.json`; recovery
   record: `training/recovery_events.jsonl`.
-- Stage 7 retry10c's full-pool encode is still stopped/incomplete; it was not
-  modified. Deferred C-xshuffle/C-scalar remain unscheduled until Stage 7
-  full-pool encode completes.
+- At this historical checkpoint, Stage 7 retry10c's full-pool encode was
+  stopped/incomplete and deferred C-xshuffle/C-scalar remained unscheduled.
+  Stage 7's full-pool encode subsequently completed on 2026-12-12; this does
+  not change W2-A1's deferred-arm scope.
 - At that observation, available RAM was **93 GiB** and W2-R remained at two
   workers. Kuo load average was about **20.4**, so the `<16` scale-up condition
   was not met. Stage 7 had resumed two retry10c shards at 03:22; its measurable

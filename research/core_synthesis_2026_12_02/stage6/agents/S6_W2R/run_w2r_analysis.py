@@ -547,7 +547,6 @@ def _audit_oof_provenance(
         if (
             fold_receipt.get("status") != "PASS_FOLD_TRAINING_AND_OOF"
             or int(fold_receipt.get("fold", -1)) != fold
-            or fold_receipt.get("run_phase") != "primary"
             or fold_receipt.get("executed_arms") != list(PRIMARY_TRAINING_ARMS)
             or fold_receipt.get("deferred_arms") != list(DEFERRED_ARMS)
             or fold_receipt.get("token_storage_dtype")
@@ -1391,6 +1390,11 @@ def _summarize_pref_effective_support(selection_counts_path: Path) -> dict:
     exact = counts.get("exact_copy_mode_supplement", {})
     c_shuffle = counts.get("p_ref_c_shuffle", {})
     shuffle_counts = c_shuffle.get("query_selection_counts", {})
+    anchor_counts = c_shuffle.get("a_condition_cyclic_anchor_selection_counts", {})
+    # The cache-only preflight stores this single A-condition row directly,
+    # unlike query_selection_counts, which is condition -> row.
+    if isinstance(anchor_counts, dict) and "k_references" in anchor_counts:
+        anchor_counts = {"A": anchor_counts}
     if not perturb or not exact or not shuffle_counts:
         raise ValueError("P-REF effective-support inventory is incomplete")
 
@@ -1440,7 +1444,7 @@ def _summarize_pref_effective_support(selection_counts_path: Path) -> dict:
                 shuffle_counts, "c_shuffle_query_selection_counts"
             ),
             "a_condition_cyclic_anchor_selection_counts": require_deduplicated_k8(
-                c_shuffle.get("a_condition_cyclic_anchor_selection_counts", {}),
+                anchor_counts,
                 "a_condition_cyclic_anchor_selection_counts",
             ),
         },

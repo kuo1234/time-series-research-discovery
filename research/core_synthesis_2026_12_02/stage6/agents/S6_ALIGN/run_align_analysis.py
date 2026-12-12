@@ -27,12 +27,25 @@ from run_w2r_train import _manifest_index, _sequence_key, _verify_store
 from w2r_analysis import nms_event_recall
 from w2r_data import DiskBackedW2RStore
 from w2r_preflight import load_label_array
+from w2r_resources import pause_if_critical, pause_if_gpu_budget_exceeded
 from w2r_training import SEEDS
 
 BOOTSTRAPS = 10_000
 BOOTSTRAP_SEED = 202712111001
 STRATA = ("UCR", "MULTI", "NONUCR")
 WINDOW = 240
+
+
+def _analysis_resource_guard(central_ledger: Path) -> dict:
+    """Pause analysis until the shared W2-R GPU and memory limits are safe."""
+    snapshot = pause_if_gpu_budget_exceeded(central_ledger)
+    available_gib = pause_if_critical()
+    return {
+        "active_gpu_pids": list(snapshot["active_pids"]),
+        "gpu_fraction_sum": float(snapshot["total_fraction"]),
+        "maximum_gpu_fraction_sum": float(snapshot["maximum_fraction"]),
+        "available_memory_gib_after_guard": int(available_gib),
+    }
 
 
 def _group_bootstrap(
@@ -367,9 +380,12 @@ def run_analysis(
     metric_lab_path: Path,
     vendor: Path | None,
     output: Path,
+    central_ledger: Path,
 ) -> dict:
     if output.exists():
         raise FileExistsError(f"refusing to overwrite S6_ALIGN analysis {output}")
+    if not central_ledger.is_file():
+        raise FileNotFoundError(f"shared GPU ledger is missing: {central_ledger}")
     approved_w2r_training = (
         Path.home() / "HDD" / "S6_W2R_RUN_20261210" / "training"
     ).resolve()
@@ -405,6 +421,12 @@ def run_analysis(
     ):
         raise ValueError("S6_ALIGN analysis inputs differ from the A2 reuse binding")
     binding_verification = verify_w2r_reuse_binding(binding)
+    resource_guard_checks = [
+        {
+            "sequence_index": 0,
+            **_analysis_resource_guard(central_ledger),
+        }
+    ]
     started = time.perf_counter()
     pool, metadata = _manifest_index(pool_manifest)
     required = {"series", "group", "stratum", "fold", "label_path", "T"}
@@ -528,6 +550,13 @@ def run_analysis(
     total = len(pool)
 
     for sequence_index, row in enumerate(pool.itertuples(index=False), start=1):
+        if (sequence_index - 1) % 10 == 0 and sequence_index > 1:
+            resource_guard_checks.append(
+                {
+                    "sequence_index": sequence_index,
+                    **_analysis_resource_guard(central_ledger),
+                }
+            )
         name = str(row.series)
         group = str(row.group)
         stratum = str(row.stratum)
@@ -1007,6 +1036,12 @@ def run_analysis(
         outcome = "ALIGN_NO_GAIN"
         failed = []
 
+    resource_guard_checks.append(
+        {
+            "sequence_index": total,
+            **_analysis_resource_guard(central_ledger),
+        }
+    )
     summary = {
         "status": "PASS_S6_ALIGN_ANALYSIS",
         "preregistration": "PREREG_ALIGN.md v1 + ALIGN-A1/A2",
@@ -1018,6 +1053,16 @@ def run_analysis(
             "w2r_reuse_binding_sha256": binding["binding_sha256"],
             "w2r_reuse_binding_verification": binding_verification,
             "evaluator_sha256": binding["evaluator"]["lab_sha256"],
+        },
+        "shared_resource_guard": {
+            "implementation": (
+                "S6_W2R.w2r_resources.pause_if_gpu_budget_exceeded + "
+                "pause_if_critical"
+            ),
+            "maximum_checked_gpu_fraction_sum": max(
+                check["gpu_fraction_sum"] for check in resource_guard_checks
+            ),
+            "checks": resource_guard_checks,
         },
         "claim_scope": {
             "AL1": (
@@ -1148,6 +1193,7 @@ def main() -> None:
     parser.add_argument("--pref-scores", type=Path, required=True)
     parser.add_argument("--metric-lab", type=Path, required=True)
     parser.add_argument("--vendor", type=Path, required=True)
+    parser.add_argument("--central-ledger", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     result = run_analysis(
@@ -1160,6 +1206,7 @@ def main() -> None:
         metric_lab_path=args.metric_lab,
         vendor=args.vendor,
         output=args.output,
+        central_ledger=args.central_ledger,
     )
     print(json.dumps(result, indent=2, sort_keys=True))
 
