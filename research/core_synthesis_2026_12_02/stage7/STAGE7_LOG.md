@@ -86,3 +86,10 @@
 - 全池 B0 parity 的檔案（2026-12-12 15:08，重新 encode 之後）：589/589 passed，SHA `d12c046e…`。
 - 主模型以 `main_model` 身分簽發解鎖檔 `agents/S7_RUN/unlock/phase1_unlock.json`（SHA `fce6244f…`），綁定 10 個值；執行紀錄為揭露用，有 21 個警告。
 - 正式執行已在 kuo 上以 `nohup` 啟動（PID 1069322），輸出寫入 `a4_unlock_prep_4a71501/formal-output/`；只執行這一次。
+
+## 2026-12-12 晚間：無人值守的主線串接（Owner 斷網期間）
+- **Phase 1 正式執行**：kuo PID 1069322（21:40 時已執行約 5 小時）。
+- **P2 串接**：PID 1437419／1437420，狀態檔 `~/core2612/S7_P2_RUN_20261212/STATUS.json`；目前 `WAIT_PHASE1`，合成資料的端到端空跑通過。
+- **P3 串接**：PID 1436994，狀態檔 `~/core2612/S7_P3_RUN_20261212/STATUS.json`；目前 `P3_WAITING_P2`。CUDA 耗時基準通過：RANK 1.035 倍、PATH 1.090 倍，上限 1.5 倍。
+- 其他在 kuo 上的程序：ALIGN PID 1421746（等 P2／P3 放行）、W2-R 分析 PID 1414877（只用 CPU）、方向 A 的 A7 等待器 PID 1422045。
+- 每一步失敗就停下並寫入狀態檔，不重試。
