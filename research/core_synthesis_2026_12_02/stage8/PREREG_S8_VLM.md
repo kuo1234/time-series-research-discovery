@@ -238,3 +238,18 @@ B2/V1 的 numeric evidence 僅提供同一算法的事前定義摘要：candidat
   - (c) 用合成圖做一次 smoke，確認圖片輸入與 JSON schema 約束都正常。
   任一條件不成立就停下並記錄，不改變任何設定。
 - G1′ 的分析照 §8 與 S8-A1 第 5 點，由腳本在呼叫結束後自動執行；主模型與 Owner 回來後再審閱。
+
+## 修正案 S8-A4：G1′ 改用 Qwen4-35B-A3B-FP8，服務在 kuo、主程式在 lab2（2026-12-12；Owner 決定；**早於任何 G1′ 呼叫**；S8-A3 作廢，從未實施，0 次呼叫）
+1. **模型**：`Qwen/Qwen4-35B-A3B-FP8`，revision **`4d35041fcd017a5608bd83bb65388757919d029c`**，使用 Owner 在 kuo 上既有的 snapshot（只讀）。架構是 `Qwen4MoeForConditionalGeneration`（35B 總參數、每 token 啟用約 3B、FP8），可以看圖。取代 S8-A2 的 Qwen3.5-9B。
+2. **執行環境**：kuo 上 Owner 既有、支援 Qwen4 的 vLLM 映像。映像的 digest、vLLM 版本與啟動參數，都在第一次呼叫前記入收據。
+3. **已完成的 smoke**（2026-12-12 09:40，只用合成資料）：
+   - 圖片輸入可以處理；exact-k 的 JSON schema 有效；
+   - 載入到 API 就緒 190 秒；生成 31 token／秒；
+   - 記憶體峰值：容器 52.5 GiB、GPU 40.1 GiB；關閉後完全歸還。
+4. **token**：用 Qwen4 的 processor 重算（lab2，只用 CPU），64 個 packet 都放得下，最大請求 9,222 token；`max-model-len` 32768；全局圖 1024×512，局部圖 512×256，不變。
+5. **架構**（Owner 指定）：
+   - 服務在 **kuo**，綁定內網 `192.168.65.11` 的固定端口，使用 API key（存在使用者自己 mode 0600 的檔案，不進 repo、不進 log）與自簽 TLS；
+   - 主程式在 **lab2**，透過內網呼叫；
+   - 沒有主機防火牆，這項限制在報告中揭露。
+6. **不變的部分**：prompt、schema 與 parser（`g1prime_contract.py`）、temperature 0、top-p 1、seed 20261211、`max_tokens` 192、整包退回 B0 的 fallback、不重試、呼叫上限 216、所有臂、所有判準（S8-A1 第 5 點）。若這個模型的 chat template 有「思考模式」，就固定關閉，並記錄設定。
+7. **資源**：與 kuo 上的 ALIGN、W2-R 分析、S7 的重新 encode 共用資源守衛（可用 RAM ≥ 6 GiB、GPU 比例總和 ≤ 0.95）。服務只在 G1′ 呼叫期間開著，結束後立刻關閉。
