@@ -228,3 +228,13 @@ R1a 的排除帶 ∈ {2W, 4W}；R1b 的區塊寬度 ∈ {480, 960, 1920}；R2 �
    - 巢狀選擇的 tie-break、內外折輸入與全池最終組合的規則都已凍結。
 4. **單次正式執行**：只做一次完整的正式執行，並產生不可變的 fingerprint。`S7_P1/` 之外的排程器、supervisor 與 wrapper 都要在執行紀錄中列出 SHA 與實際執行時間；資源暫停與續跑也要記入。凍結樹的 SHA 不變，不代表外部的續跑邏輯沒有變。
 5. 收據不得混用不同 retry 產出的 partial 與 final。
+
+## 修正案 S7-A7：放寬兩項來源稽核檢查（2026-12-12；Owner 指示「不影響結果就不要再管 SHA，趕快往後推」；早於任何候選指標）
+- **背景**：解鎖前，兩項 S7-A6 新增的來源稽核檢查誤擋：
+  1. `build_s7_run_record.py`：把換 slot 後才完成的 encode shard 判成「沒有續跑」，把 parity 的 `passed` 摘要判成「未完成」，並要求每個 parity 暫停摘要都有 run ID。
+  2. `verify_store_single_retry`：把每筆資料各自的 `raw_series_sha256` 當成全池共用的欄位，並把 `visual_timing.jsonl` 判為未完成的殘留檔。
+- **已核實不影響結果**：全池 B0 parity 嚴格通過 589/589（最大絕對差 1.11e−16）；資料收據與環境收據都已凍結；589/589 筆的 `raw_series_sha256` 都與各自 store 的來源 SHA 相符；589 個 store 唯一多出的檔案就是 `visual_timing.jsonl`。
+- **改為**：
+  - (a) 執行紀錄降為**揭露用**，不再作為解鎖的前置條件：由 `executions.json` 與帳本照實產生，判定不通過的項目列為警告，不阻擋。
+  - (b) `verify_store_single_retry` 把 `raw_series_sha256` 改為逐筆比對各自的來源 SHA，並把 `visual_timing.jsonl` 列入允許的檔案。
+- **仍然維持**：10 個綁定（含 S7_A4 程式樹的 SHA，修改後重新計算）、parity 589/589、資料收據與環境收據、單次正式執行的 fingerprint、判準與選擇規則都不變。
