@@ -118,6 +118,13 @@ def collect(path):
                     max_gpu_fraction=max(s["shared_gpu_ratio"] for s in samples),
                     shutdown=receipt["shutdown"])
     result.update(support=support, calls=rows, service=services, validation_packets=fresh,
+                  winner_matches_b0={
+                      phase: sum(
+                          set(calls[p["packet_id"], best, False]["selected_candidate_ids"]) ==
+                          {c["candidate_id"] for c in p["candidates"] if c["tier"] == "T1"}
+                          for p in sample
+                      ) for phase, sample in (("exploration", explore), ("validation", fresh))
+                  },
                   selection_rule="Maximum exploration group-equal recall gain, then lower group-equal R_del, then prompt ID",
                   fallbacks=sum(r["status"] != "OK" for r in rows),
                   mean_pairwise_jaccard=mean(v["mean_jaccard"] for v in agreement.values()),
@@ -160,6 +167,9 @@ def markdown(result):
                          f"{d['group_equal_rate']:.2%} | {p['lost_hits']} / {s['b0_hits']} | {d['affected_groups']} |")
     contrast = result["validation"][best]["vs_b1"]
     lines.extend(["", f"驗證 {best} − B1′：組等權 {interval(contrast)}；pooled {contrast['pooled_difference']:+.4f}。",
+                  "", f"{best} 的 ID 集合與 B0 完全相同：探索 {result['winner_matches_b0']['exploration']}/64 包、"
+                  f"驗證 {result['winner_matches_b0']['validation']}/64 包。探索集觀察到零錯刪不代表母體風險為零。"
+                  "驗證的兩個組等權差值區間都包含 0，沒有明確證據優於兩個對照。",
                   "", "## 同圖換提示與重複一致性", "",
                   f"固定 8 包各重複一次，選取集合完全相同 {result['repeat_exact']}/40。"
                   f"不同 prompt 的 10 對 × 64 包中，完全相同 {result['identical_pairs']}/640，"
@@ -172,6 +182,8 @@ def markdown(result):
                   f"探索 320 + 重複 40 + 驗證 64 = {len(result['calls'])} 次，fallback {result['fallbacks']} 次。"
                   f"kuo 服務監控最低可用 RAM {service['min_ram_gib']:.2f} GiB，最高 GPU 合計比例 "
                   f"{service['max_gpu_fraction']:.3f}。服務已停止，8000 埠已關閉。"
+                  "服務 GPU 程序已退出；共享主機可用 RAM 從啟動前 118.43 GiB 到關閉後 102.66 GiB，"
+                  "未回到基準值的 2 GiB 以內，無法從主機總量確認記憶體全數歸還。"
                   "沿用內網 TLS 與 API key，未設主機防火牆。逐包選擇、P4 評分與分層候選見 `G1PP_REPORT.json`。",
                   "", "## 實際 system prompts"])
     for name, text in result["prompts"].items():
