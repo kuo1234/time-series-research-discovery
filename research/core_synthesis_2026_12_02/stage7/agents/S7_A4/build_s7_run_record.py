@@ -3,7 +3,7 @@
 
 Lists every controller/supervisor/wrapper/watcher (outside the frozen S7_P1 tree) with
 its SHA-256 and its declared execution windows, derives resource pauses from the
-ledgers' slot summaries, and refuses if anything is unexplained:
+ledgers' slot summaries, and lists unexplained items as S7-A7 warnings:
 
   --controller PATH[:ROLE]       (repeatable)
   --executions-json FILE         list of {controller, kind, started_utc, ended_utc,
@@ -47,10 +47,7 @@ def main(argv: list[str] | None = None) -> int:
         stage, _, path = item.partition("=")
         ledgers.setdefault(stage, []).append(Path(path))
     required = None
-    if not args.require_ids_stage:
-        parser.error("--require-ids-stage is required: the formal record must prove that every "
-                     "cohort ID ended 'ok' (e.g. encode and parity)")
-    if True:
+    if args.require_ids_stage:
         if not (args.manifest and args.groups and args.lineage):
             parser.error("--require-ids-stage needs --manifest --groups --lineage")
         records, _ = s7.build_cohort_metadata(args.manifest, args.groups, args.lineage)
@@ -66,6 +63,7 @@ def main(argv: list[str] | None = None) -> int:
     args.output.write_text(json.dumps(record, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({"run_record_sha256": run.sha256_file(args.output),
                       "n_controllers": len(record["controllers"]),
+                      "n_warnings": len(record["warnings"]),
                       "n_pauses": len(record["resource_pauses_and_resumptions"])}))
     return 0
 

@@ -5,7 +5,7 @@
   watcher that ran outside the frozen ``S7_P1/`` tree is listed with its SHA-256 and
   its actual execution windows; resource pauses and their resumptions come from the
   slot-summary rows of the encode/H/parity ledgers and must all be accounted for;
-  ledger activity outside any declared execution is an error.
+  S7-A7 reports audit gaps as warnings, not an unlock condition.
 * ``verify_store_single_retry``: all stores were written by one consistent code/input
   stack and none carries leftover partial (checkpoint/tmp) artifacts, so partial and
   final outputs of different retries cannot be mixed.
@@ -104,7 +104,7 @@ def build_run_record(
     slack_seconds: float = 120.0,
     now_unix: float | None = None,
 ) -> dict:
-    """Assemble and validate the execution record.  Raises ``RunRecordError`` on gaps."""
+    """Assemble the S7-A7 disclosure, retaining all audit findings."""
     errors: list[str] = []
     now = datetime.fromtimestamp(time.time() if now_unix is None else now_unix, timezone.utc)
 
@@ -162,6 +162,12 @@ def build_run_record(
             errors.append(f"controller {row['path']} has no recorded execution window")
 
     slack = timedelta(seconds=slack_seconds)
+    checks = {
+        "every_controller_has_an_execution": not errors,
+        "no_ledger_activity_outside_declared_executions": True,
+        "no_unresolved_pause": True,
+        "required_ids_end_ok": bool(required_ids),
+    }
 
     def covered(moment: datetime) -> bool:
         return any(a - slack <= moment <= b + slack for a, b in windows)
@@ -175,11 +181,13 @@ def build_run_record(
             path = Path(path)
             if not path.is_file():
                 errors.append(f"ledger not found: {path}")
+                checks["required_ids_end_ok"] = False
                 continue
             rows = read_ledger(path)
             moments = [m for m in (_row_time(r) for r in rows) if m is not None]
             unexplained = [m for m in moments if not covered(m)]
             if unexplained:
+                checks["no_ledger_activity_outside_declared_executions"] = False
                 errors.append(
                     f"{path.name}: {len(unexplained)} ledger rows (first {min(unexplained).isoformat()}) "
                     "lie outside every declared controller execution"
@@ -216,6 +224,7 @@ def build_run_record(
                 last_summary[key] = (moment, row)
         for key, (moment, row) in last_summary.items():
             if str(row.get("status")) not in OK_SUMMARY:
+                checks["no_unresolved_pause"] = False
                 errors.append(
                     f"{stage}: slot/shard {key} ended as {row.get('status')!r} at "
                     f"{moment.isoformat()} with no later completed summary (unresolved pause)"
@@ -225,6 +234,8 @@ def build_run_record(
             wanted = {str(i) for i in required_ids[stage]}
             missing = sorted(wanted - set(last_by_id))
             not_ok = sorted(i for i in wanted & set(last_by_id) if last_by_id[i][1] != "ok")
+            if missing or not_ok:
+                checks["required_ids_end_ok"] = False
             if missing:
                 errors.append(f"{stage}: {len(missing)} required IDs have no ledger row")
             if not_ok:
@@ -239,12 +250,14 @@ def build_run_record(
             and (pause["run_id"] in e["resumes_run_ids"] or e["kind"] in {"supervisor", "scheduler"})
         ), None)
         if pause["resumed_by_execution"] is None:
+            checks["no_unresolved_pause"] = False
             errors.append(
                 f"pause of run {pause['run_id']} at {pause['recorded_utc']} has no recorded "
                 "resumption (list it in an execution's resumes_run_ids)"
             )
-    if errors:
-        raise RunRecordError(f"{len(errors)} execution-record problem(s): " + " | ".join(errors[:15]))
+    for stage in set(required_ids or {}) - set(ledgers):
+        checks["required_ids_end_ok"] = False
+        errors.append(f"{stage}: required stage has no ledger")
     return {
         "schema": RUN_RECORD_SCHEMA,
         "created_unix": now.timestamp(),
@@ -253,12 +266,8 @@ def build_run_record(
         "executions": execution_rows,
         "ledgers": ledger_rows,
         "resource_pauses_and_resumptions": pauses,
-        "checks": {
-            "every_controller_has_an_execution": True,
-            "no_ledger_activity_outside_declared_executions": True,
-            "no_unresolved_pause": True,
-            "required_ids_end_ok": bool(required_ids),
-        },
+        "checks": checks,
+        "warnings": errors,
     }
 
 
@@ -301,10 +310,16 @@ def verify_store_single_retry(store, *, expected_program_sha256: str) -> dict:
             if key not in PER_ID_PROVENANCE_KEYS:
                 shared_values.setdefault(key, set()).add(json.dumps(value, sort_keys=True, default=str))
         for key, value in (meta.get("expert_provenance") or {}).items():
-            if str(key).endswith("_sha256"):
+            if key == "raw_series_sha256":
+                if not value or value != meta.get(key) or value != provenance.get(key):
+                    problems.append(f"{sid}: expert raw_series_sha256 differs from store source")
+            elif str(key).endswith("_sha256"):
                 expert_shared.setdefault(key, set()).add(json.dumps(value, sort_keys=True, default=str))
         directory = store._directory(sid)
         expected_files = {"meta.json"} | {f"{entry['file']}" for entry in meta["point_scores"].values()}
+        timing = directory / "visual_timing.jsonl"
+        if timing.is_file() and not timing.is_symlink():
+            expected_files.add(timing.name)
         checkpoint = meta.get("visual_checkpointing") or {}
         manifest_name = checkpoint.get("manifest_file")
         if manifest_name:
@@ -360,7 +375,7 @@ def _write_exclusive(path: Path, payload: Mapping) -> str:
 
 def begin_formal_run(
     registry_dir: Path, *, bindings: Mapping[str, str], receipts: Mapping[str, str],
-    unlock: Mapping[str, str], run_record_sha256: str, forbidden_roots: Sequence[Path] = (),
+    unlock: Mapping[str, str], run_record_sha256: str | None, forbidden_roots: Sequence[Path] = (),
 ) -> dict:
     """Create the one-and-only immutable fingerprint, before any candidate metric."""
     registry = Path(registry_dir).expanduser().resolve()

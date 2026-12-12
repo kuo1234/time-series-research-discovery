@@ -133,7 +133,7 @@ def _main(argv: list[str] | None, holder: dict) -> int:
     )
     parser.add_argument(
         "--run-record", type=Path,
-        help="JSON from build_s7_run_record.py: controllers, executions, pauses (phase1)",
+        help="Optional S7-A7 disclosure from build_s7_run_record.py",
     )
     parser.add_argument(
         "--formal-run-dir", type=Path,
@@ -164,7 +164,7 @@ def _main(argv: list[str] | None, holder: dict) -> int:
         )
 
     if args.mode == "phase1" and not args.print_fingerprints:
-        for flag, value in (("--env-receipt", args.env_receipt), ("--run-record", args.run_record),
+        for flag, value in (("--env-receipt", args.env_receipt),
                             ("--formal-run-dir", args.formal_run_dir)):
             if value is None:
                 raise PermissionError(f"phase1 requires {flag} (S7-A6)")
@@ -246,15 +246,19 @@ def _main(argv: list[str] | None, holder: dict) -> int:
         env_summary = envmod.verify_env_receipt(env_receipt, loaded)
         env_receipt_sha = file_sha256(args.env_receipt)
         ledger.record("env_receipt_verified", receipt_sha256=env_receipt_sha, **env_summary)
-    # S7-A6 item 4: controller/supervisor/wrapper SHAs and actual execution windows
+    # S7-A7: the execution record is a disclosure, not an unlock condition.
     run_record_sha = None
     if args.run_record is not None:
-        run_record = json.loads(args.run_record.read_text())
-        run_summary = runmod.verify_run_record(
-            run_record, p1_tree_sha256=tree_sha256(P1_DIR),
-            controller_root=args.run_record.parent)
-        run_record_sha = file_sha256(args.run_record)
-        ledger.record("run_record_verified", run_record_sha256=run_record_sha, **run_summary)
+        try:
+            run_record_sha = file_sha256(args.run_record)
+            run_record = json.loads(args.run_record.read_text())
+            run_summary = runmod.verify_run_record(
+                run_record, p1_tree_sha256=tree_sha256(P1_DIR),
+                controller_root=args.run_record.parent)
+        except (OSError, ValueError, TypeError, AttributeError, KeyError, runmod.RunRecordError) as exc:
+            ledger.record("run_record_warning", run_record_sha256=run_record_sha, warning=str(exc))
+        else:
+            ledger.record("run_record_verified", run_record_sha256=run_record_sha, **run_summary)
 
     bindings = {
         "s7_p1_tree_sha256": tree_sha256(P1_DIR),

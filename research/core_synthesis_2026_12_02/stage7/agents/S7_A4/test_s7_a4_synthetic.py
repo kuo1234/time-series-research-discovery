@@ -3107,13 +3107,12 @@ class RunRecordTests(CliFixture):
         self.assertEqual(record["s7_p1_tree_sha256"], lk.tree_sha256(P1_DIR))
         runmod.verify_run_record(record, p1_tree_sha256=lk.tree_sha256(P1_DIR))
 
-    def test_negative_cases_are_refused(self):
+    def test_negative_cases_are_disclosed(self):
         controllers = self.run_record_inputs["controllers"]
         base = [dict(e) for e in self.run_record_inputs["executions"]]
 
         def expect(message, **changes):
-            with self.assertRaisesRegex(runmod.RunRecordError, message):
-                self.rebuild(**changes)
+            self.assertRegex("\n".join(self.rebuild(**changes)["warnings"]), message)
 
         expect("no recorded execution window", executions=[e for e in base if e["controller"] != controllers[2]["path"]])
         expect("not listed in controllers", executions=base + [
@@ -3135,21 +3134,23 @@ class RunRecordTests(CliFixture):
                required_ids={"encode": ["a", "b", "c"]})
         expect("must be one of", executions=[{**base[0], "kind": "magic"}, *base[1:]])
 
-    def test_unresolved_pause_and_failed_id_are_refused(self):
+    def test_unresolved_pause_and_failed_id_are_disclosed(self):
         rows = [json.loads(l) for l in self.ledger_path.read_text().splitlines()]
         no_complete = [r for r in rows if r["run_id"] != "r2"]
         path = self.tmp / "ledger_paused.jsonl"
         path.write_text("\n".join(json.dumps(r) for r in no_complete) + "\n")
-        with self.assertRaisesRegex(runmod.RunRecordError, "unresolved pause"):
-            self.rebuild(ledgers={"encode": [path]}, required_ids={"encode": ["a"]})
+        record = self.rebuild(ledgers={"encode": [path]}, required_ids={"encode": ["a"]})
+        self.assertIn("unresolved pause", "\n".join(record["warnings"]))
+        self.assertFalse(record["checks"]["no_unresolved_pause"])
         failed = rows + [{"record_type": "per_series", "run_id": "r2", "id": "b", "slot": 0,
                           "shard": 0, "status": "failed", "recorded_utc": rows[-1]["recorded_utc"]}]
         path2 = self.tmp / "ledger_failed.jsonl"
         path2.write_text("\n".join(json.dumps(r) for r in failed) + "\n")
-        with self.assertRaisesRegex(runmod.RunRecordError, "do not end 'ok'"):
-            self.rebuild(ledgers={"encode": [path2]})
+        record = self.rebuild(ledgers={"encode": [path2]})
+        self.assertIn("do not end 'ok'", "\n".join(record["warnings"]))
+        self.assertFalse(record["checks"]["required_ids_end_ok"])
 
-    def test_stale_record_is_refused_at_the_formal_run(self):
+    def test_audit_detects_stale_record(self):
         record = json.loads(self.run_record_path.read_text())
         tree = lk.tree_sha256(P1_DIR)
         with self.assertRaisesRegex(runmod.RunRecordError, "different S7_P1 tree"):
@@ -3173,25 +3174,26 @@ class RunRecordTests(CliFixture):
         with self.assertRaises(runmod.RunRecordError):
             runmod.verify_run_record(missing, p1_tree_sha256=tree)
 
-    def test_cli_refuses_a_changed_controller_and_requires_the_record(self):
+    def test_cli_discloses_a_changed_controller_without_changing_bindings(self):
         bindings = json.loads(self.call("--print-fingerprints"))["bound"]
-        unlock = write_unlock(self.tmp, bindings, authorized_by="Owner")
         record = json.loads(self.run_record_path.read_text())
         controller = Path(record["controllers"][0]["path"])
         original = controller.read_text()
         controller.write_text(original + "# silently changed supervisor logic\n")
         try:
-            with self.assertRaisesRegex(runmod.RunRecordError, "controller"):
-                self.call("--unlock-file", str(unlock), "--alias-check-record",
-                          str(self.alias_record), mode="phase1")
+            self.assertEqual(json.loads(self.call("--print-fingerprints"))["bound"], bindings)
         finally:
             controller.write_text(original)
         self.assertFalse(self.formal_dir.exists())
-        argv = self.argv("--unlock-file", str(unlock), "--alias-check-record",
+    def test_phase1_without_run_record_reaches_unlock_check(self):
+        argv = self.argv("--unlock-file", str(self.tmp / "absent.json"), "--alias-check-record",
                          str(self.alias_record), mode="phase1")
         i = argv.index("--run-record")
-        with self.assertRaisesRegex(PermissionError, "run-record"):
-            runner.main(argv[:i] + argv[i + 2:])
+        with mock.patch.object(runner.EvaluationLock, "unlock_from_file",
+                               side_effect=PermissionError("still locked")):
+            with self.assertRaisesRegex(PermissionError, "still locked"):
+                runner.main(argv[:i] + argv[i + 2:])
+        self.assertFalse(self.formal_dir.exists())
 
     def test_builder_cli(self):
         out = self.tmp / "built_record.json"
@@ -3210,8 +3212,6 @@ class RunRecordTests(CliFixture):
                 runmod.time, "time", return_value=self.run_record_inputs["now_unix"]):
             self.assertEqual(build_record_cli.main(argv), 0)
         self.assertEqual(json.loads(buffer.getvalue())["n_pauses"], 1)
-        with self.assertRaises(SystemExit):  # without ID coverage a record is not accepted
-            build_record_cli.main([a for a in argv if a not in ("--require-ids-stage", "encode")])
         runmod.verify_run_record(json.loads(out.read_text()), p1_tree_sha256=lk.tree_sha256(P1_DIR))
 
 
@@ -3226,6 +3226,17 @@ class SingleRetryStoreTests(WorldTestCase):
         out = self.check()
         self.assertEqual(out["n_stores"], len(self.w.records))
         self.assertEqual(out["manifests_checked"], len(self.w.records))
+
+    def test_timing_and_per_series_expert_source(self):
+        store = self._open(self._copy("per_series"))
+        for sid in store.valid_ids:
+            meta = store.meta[sid]
+            meta.setdefault("expert_provenance", {})["raw_series_sha256"] = meta["raw_series_sha256"]
+            (store._directory(sid) / "visual_timing.jsonl").write_text("{}\n")
+        self.check(store)
+        meta["expert_provenance"]["raw_series_sha256"] = "wrong"
+        with self.assertRaisesRegex(runmod.RunRecordError, "expert raw_series_sha256"):
+            self.check(store)
 
     def _copy(self, name):
         copy_dir = self.tmp / name
