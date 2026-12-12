@@ -1,0 +1,3 @@
+arm,contrast,metric,mean_diff,holm_rank,bootstrap_one_sided_p,step_alpha,one_sided_ci_lower,one_sided_ci_upper,holm_pass,stepdown_stopped,n_pos,n_neg
+D_INTERP,D_INTERP-D_VIEWEX,WS weak_local_ap,-0.0054431622055908235,1,0.9056,0.025,-0.013562874030978833,0.0018723600504196118,False,False,3,3
+D_KB,D_KB-D_VIEWEX,WS weak_local_ap,-0.058387161102627504,2,1.0,0.05,-0.09529247178649237,-0.026685892310317132,False,True,1,5

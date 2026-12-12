@@ -1,0 +1,28 @@
+{
+  "D_SHAM_INTERP_exact_unique_forwards_if_executed": 676,
+  "D_SHAM_KB_exact_unique_forwards_if_executed": 676,
+  "D_main_outcomes_accessed_during_manifest_build": false,
+  "D_sham_forward_cap": 1400,
+  "allocation_rule": "Each triggered arm consumes 676 forwards independently; both can run within the 1,400 phase cap (1,352 total), with 48 forwards of headroom",
+  "both_arms_exact_unique_forwards_if_both_are_required": 1352,
+  "combined_phase_forward_cap": 1400,
+  "n_conditions_with_primary_raster_views": 114,
+  "n_held_conditions": 144,
+  "n_not_applicable_conditions": 30,
+  "official_pairable_conditions": 114,
+  "official_raster_nonempty_view_rows_per_arm": 676,
+  "official_source_manifest": "sham_manifest.json",
+  "official_source_manifest_sha256": "21f3c4b1ebd8af79391fa175fea512e9e5e68fe4bd1887e626cd25968933aca0",
+  "outputs": {
+    "d_sham_masks.npz": "7da89c0880dec2335f6732233e05201a98fe58df00a1567f1d3f7bc4b936de7b",
+    "d_sham_placements.jsonl": "d7012684eb2f291529d3591911b94759b1790d243d9d11d00585ac633501cb78",
+    "d_sham_views.csv": "e6e3f28516dfa61a7b7f371b37de03fa1488e262d876e193a991e369d0700cf5"
+  },
+  "per_arm_forward_cap": 700,
+  "placement_rule": "use only the independently frozen S2B chosen_shift and chosen_mask_sha256; re-render with the same original Own.fit and require exact selected-view, pixel-column, patch-column, and key-token parity",
+  "raster_nonempty_view_rows": 676,
+  "raster_paired_candidate_conditions": 114,
+  "raster_unpaired_conditions": 30,
+  "status": "CONDITIONAL_PER_ARM_TRIGGER_ONLY",
+  "trigger_rule": "root approval binds the frozen decide output, both successful main-arm result SHAs, and every and only PENDING_CONDITIONAL_SHAM arm; each approved pending arm triggers its matching sham"
+}

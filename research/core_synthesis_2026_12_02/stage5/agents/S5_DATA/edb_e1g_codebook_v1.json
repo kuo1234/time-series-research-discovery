@@ -1,0 +1,39 @@
+{
+  "schema_version": "EDB_E1G_RAW_AUX_CODEBOOK_V1",
+  "status": "PENDING",
+  "amendment_commit": "cb2fa39",
+  "source_vocabulary_scan_sha256": "47c79d245f2227fb4c4a33b92bc1b6d9c6ec3cc68b24af10513880aedd1654a2",
+  "scope": {
+    "symbols": ["\"", "s", "T"],
+    "channel": 0,
+    "classification_input": "ORIGINAL_AUX_STRING",
+    "style_comparison_input": "PRIOR_NORMALIZED_SCAN_SIGNATURE"
+  },
+  "rules": {
+    "start": "^\\((ST|T)0?([+-]{1,2})$",
+    "end": "^(ST|T)0?([+-]{1,2})\\)$",
+    "info": "^[A-Za-z]+[ ]?[+-]?[0-9]+.*$",
+    "other_lead_start": "^\\((?P<type>ST|T)(?P<lead>[0-9]+)(?P<direction>[+-]{1,2})$",
+    "other_lead_end": "^(?P<type>ST|T)(?P<lead>[0-9]+)(?P<direction>[+-]{1,2})\\)$",
+    "ambiguous_contains": "ST",
+    "ambiguous_prefix": "^(?:\\(T|T[+-])"
+  },
+  "pairing": {
+    "counter_key": ["type", "direction"],
+    "start_delta": 1,
+    "end_delta": -1,
+    "direction": "FIRST_SIGN",
+    "unpaired_conditions": ["COUNTER_BELOW_ZERO", "COUNTER_ABOVE_ZERO_AT_RECORD_END"],
+    "ambiguous_precedence": "RECORD_EXCLUSION_REASON_TAKES_PRECEDENCE"
+  },
+  "ignored": {
+    "rhythm_symbol": "+",
+    "symbols_outside_scope": true,
+    "classes": ["INFO", "OTHER_LEAD"]
+  },
+  "fail_closed": {
+    "max_excluded_qualified_record_fraction": 0.2,
+    "minimum_effective_subject_groups": 30,
+    "block_on_new_normalized_style": true
+  }
+}

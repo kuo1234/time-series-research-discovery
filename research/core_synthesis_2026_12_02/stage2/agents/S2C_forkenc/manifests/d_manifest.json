@@ -1,0 +1,135 @@
+{
+  "block": "D",
+  "builder_script_sha256": "3a67e37865bfa2c991e883315e01007d02515f34eb1e0cbc97095dea3ccd0084",
+  "counts": {
+    "D_main_forward_cap": 1400,
+    "D_sham_status": "CONDITIONAL_PER_ARM_TRIGGER_ONLY",
+    "full_fold_by_all_144_condition_raster_nonempty_views": 4099,
+    "full_fold_grid_unique_D_INTERP_forwards": 926,
+    "full_fold_grid_unique_D_KB_forwards": 857,
+    "full_fold_grid_unique_forwards_both_arms": 1783,
+    "outer_lobo_held_condition_raster_view_rows": 676,
+    "outer_lobo_score_required_raster_view_rows": 676,
+    "outer_lobo_training_normal_raster_view_rows": 0,
+    "outer_lobo_unique_D_INTERP_forwards": 676,
+    "outer_lobo_unique_D_KB_forwards": 676,
+    "outer_lobo_unique_forwards_both_arms": 1352,
+    "training_normal_nonempty_view_rows": 0
+  },
+  "folds": [
+    "AR2_202612010001",
+    "AR2_202612010002",
+    "SEAS_202612010001",
+    "SEAS_202612010002",
+    "RWS_202612010001",
+    "RWS_202612010002"
+  ],
+  "format_version": 1,
+  "mask_array_shape": [
+    6,
+    144,
+    1440
+  ],
+  "mask_rule": "S2B v2 DET_TRIM_NUM = make_candidate('DET_TRIM','NUM','GATE') using normal_calibrations(items)[held_base]; one held-fold gate is applied to all 144 conditions",
+  "n_masks": 864,
+  "outer_lobo_forward_eligibility": "all 24 held-base conditions per fold plus other-five N0/N1 for tau; no other training-base condition enters that fold's score/tau; nonempty training-normal masks are counted if present",
+  "outputs": {
+    "d_fold_conditions.jsonl": "0f6bb91e6427f23a4b0c331b2dbbf1399b00036f40459ed6e6b7ad5738c18d72",
+    "d_fold_masks.npz": "d42c4830794ad37bdc739f11f96b4e7baa2bf4707f880852f4cbb1cc815741ea",
+    "d_fold_views.csv": "aa2e657c76e93754d3068c4fe173e2ac6e4f36ec61278233aaa4b0ae416566c5",
+    "d_sham_masks.npz": "7da89c0880dec2335f6732233e05201a98fe58df00a1567f1d3f7bc4b936de7b",
+    "d_sham_placements.jsonl": "d7012684eb2f291529d3591911b94759b1790d243d9d11d00585ac633501cb78",
+    "d_sham_summary.json": "fc1d080f500f0a2a1b156741edea539ea75358cb4cc0b6428fbd96bcdcc89d8e",
+    "d_sham_views.csv": "e6e3f28516dfa61a7b7f371b37de03fa1488e262d876e193a991e369d0700cf5"
+  },
+  "per_fold_outer_lobo_counts": {
+    "AR2_202612010001": {
+      "held_eval_masks": 24,
+      "score_required_raster_view_rows": 102,
+      "total_unique_forwards": 204,
+      "unique_D_INTERP_forwards": 102,
+      "unique_D_KB_forwards": 102
+    },
+    "AR2_202612010002": {
+      "held_eval_masks": 24,
+      "score_required_raster_view_rows": 99,
+      "total_unique_forwards": 198,
+      "unique_D_INTERP_forwards": 99,
+      "unique_D_KB_forwards": 99
+    },
+    "RWS_202612010001": {
+      "held_eval_masks": 24,
+      "score_required_raster_view_rows": 124,
+      "total_unique_forwards": 248,
+      "unique_D_INTERP_forwards": 124,
+      "unique_D_KB_forwards": 124
+    },
+    "RWS_202612010002": {
+      "held_eval_masks": 24,
+      "score_required_raster_view_rows": 134,
+      "total_unique_forwards": 268,
+      "unique_D_INTERP_forwards": 134,
+      "unique_D_KB_forwards": 134
+    },
+    "SEAS_202612010001": {
+      "held_eval_masks": 24,
+      "score_required_raster_view_rows": 102,
+      "total_unique_forwards": 204,
+      "unique_D_INTERP_forwards": 102,
+      "unique_D_KB_forwards": 102
+    },
+    "SEAS_202612010002": {
+      "held_eval_masks": 24,
+      "score_required_raster_view_rows": 115,
+      "total_unique_forwards": 230,
+      "unique_D_INTERP_forwards": 115,
+      "unique_D_KB_forwards": 115
+    }
+  },
+  "repair_recipe": {
+    "D_KB": "exact same selected view IDs and raster patch columns as D_INTERP; key_tokens are all 15 patch rows for each changed patch column",
+    "encode_eligibility": "same-view original versus repaired renderer pixel diff must be nonempty",
+    "fixed_fit": "Own.fit of original condition c",
+    "mode": "linear_interp",
+    "spill_px_sample_margin": 1
+  },
+  "sham": {
+    "D_SHAM_INTERP_exact_unique_forwards_if_executed": 676,
+    "D_SHAM_KB_exact_unique_forwards_if_executed": 676,
+    "D_main_outcomes_accessed_during_manifest_build": false,
+    "D_sham_forward_cap": 1400,
+    "allocation_rule": "Each triggered arm consumes 676 forwards independently; both can run within the 1,400 phase cap (1,352 total), with 48 forwards of headroom",
+    "both_arms_exact_unique_forwards_if_both_are_required": 1352,
+    "combined_phase_forward_cap": 1400,
+    "n_conditions_with_primary_raster_views": 114,
+    "n_held_conditions": 144,
+    "n_not_applicable_conditions": 30,
+    "official_pairable_conditions": 114,
+    "official_raster_nonempty_view_rows_per_arm": 676,
+    "official_source_manifest": "sham_manifest.json",
+    "official_source_manifest_sha256": "21f3c4b1ebd8af79391fa175fea512e9e5e68fe4bd1887e626cd25968933aca0",
+    "outputs": {
+      "d_sham_masks.npz": "7da89c0880dec2335f6732233e05201a98fe58df00a1567f1d3f7bc4b936de7b",
+      "d_sham_placements.jsonl": "d7012684eb2f291529d3591911b94759b1790d243d9d11d00585ac633501cb78",
+      "d_sham_views.csv": "e6e3f28516dfa61a7b7f371b37de03fa1488e262d876e193a991e369d0700cf5"
+    },
+    "per_arm_forward_cap": 700,
+    "placement_rule": "use only the independently frozen S2B chosen_shift and chosen_mask_sha256; re-render with the same original Own.fit and require exact selected-view, pixel-column, patch-column, and key-token parity",
+    "raster_nonempty_view_rows": 676,
+    "raster_paired_candidate_conditions": 114,
+    "raster_unpaired_conditions": 30,
+    "status": "CONDITIONAL_PER_ARM_TRIGGER_ONLY",
+    "trigger_rule": "root approval binds the frozen decide output, both successful main-arm result SHAs, and every and only PENDING_CONDITIONAL_SHAM arm; each approved pending arm triggers its matching sham"
+  },
+  "source_artifacts": {
+    "d_fold_masks_npz_sha256": "d42c4830794ad37bdc739f11f96b4e7baa2bf4707f880852f4cbb1cc815741ea",
+    "d_fold_masks_source_sha256": "7498906d4c72a538119fbc3425a306999d5e57aff371a37edf9bea79a05c0588",
+    "i1_ledger_sha256": "f2d4965c7e5a7263608a15f9fe99bb1994acc5367b4f7ac3697190b49af5c67e",
+    "p1_cache_manifest_sha256": "a0e82d49d77facd161212d991522d4cb5f83fa4b324900f8d46aec9fe46dfa18",
+    "p1_plan_sha256": "c959140284074d4b8a66df7c666c85b3c16a44f5c6889b1bda1249017f0136f0",
+    "s2b_v2_harness_sha256": "3e4ee846f4c5f7aa91ed322b135c4642d784e18d1b431986d86cfd4ed1a5eec0",
+    "s2b_v2_manifest_sha256": "560bb2b4e8a28c5abbf1c805aab6e2e6d07ed52dcd2a5942caa63fb800f53612",
+    "verified_raw_inputs_sha256": "de0319a6dbc1b8f1093b7eaddac0372fd7175dc358a191702baf56dd525c8fdf"
+  },
+  "status": "CPU_manifest_only_no_encode"
+}

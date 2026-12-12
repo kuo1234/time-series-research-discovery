@@ -1,0 +1,16 @@
+{
+  "revision": "0b152cfddc3fbf884ba24d8c2f5c9cfd86290e92",
+  "numpy_version": "2.3.5",
+  "pandas_version": "2.2.3",
+  "level_of_reproduction": "Reaggregation of committed per-series metrics; no raw inference or sealed-label access",
+  "n_boot": 10000,
+  "recomputed_contrasts": 236,
+  "max_abs_difference": 2.220446049250313e-16,
+  "outputs_sha256": {
+    "D1_recomputed.csv": "c9f671d7958ec4baa8f7e7393624d34173f4655699a14968a07e6ccd9269b3b7",
+    "devb_sensitivity_descriptive.json": "a91db4f512fc516f0d9fddfbc63c0f258ba759fff2a4f3ae6814c8cf48fb9ad6",
+    "input_sha256.json": "bd8ec20c418f503a2f0dadc9d0d42a03a343837b27807e79096f5c5b973e4090",
+    "published_vs_recomputed.csv": "581c73744d593dc86e9503fa92468a4c186b9597ad53988b179001d9cfcac38a",
+    "recomputed_contrasts.csv": "5c22e883cc4a30ecb97be48151debd0175f22bdc396f65b24e7b93dca5aa4e1c"
+  }
+}

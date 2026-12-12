@@ -1,0 +1,25 @@
+{
+  "dataset": "conf2",
+  "model": "openai/gpt-6-luna",
+  "variant": "not exposed in runtime metadata",
+  "encode_forwards": 0,
+  "gpu_seconds": 0,
+  "bootstrap_n": 10000,
+  "bootstrap_seed": 202712050000,
+  "python": "3.14.6",
+  "packages": {
+    "numpy": "2.5.3",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  },
+  "script_sha256": "379c5c7c64ba69e58351c0e2f811373a2336f50ad0ea6c5b678c75b049c38d6e",
+  "input_sha256": {
+    "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/cache/conf2.npz": "12fb19db87a2b3c8fd6a55403ef9127246d4c711213e73f22fe3f90ad6e2bade"
+  },
+  "output_sha256": {
+    "conf2_conditions.csv": "d4f7d29609f30be7944edc60c06623c86711f3a54b116658c24320ced20152e3",
+    "conf2_thresholds.csv": "1f4d8f7b805b886f05d28e516b0331027a23fcd0854b224e55a593b67776a8e0",
+    "conf2_summary.csv": "bead921cbd58f77089eda58466e3ef1b9baf4405d8d67541b759d0548e2b9cd0"
+  }
+}

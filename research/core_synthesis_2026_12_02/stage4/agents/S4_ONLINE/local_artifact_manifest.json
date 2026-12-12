@@ -1,0 +1,6 @@
+{
+  "created_utc": "2026-12-07T05:01:43Z",
+  "scope": "Compatibility pointer; artifact_manifest.json is the canonical complete inventory.",
+  "canonical_manifest": "artifact_manifest.json",
+  "canonical_manifest_sha256": "e2eec0235d3c315d5eb31dea7cd84e677cb2b52d854489f98e357a9c35f6288b"
+}

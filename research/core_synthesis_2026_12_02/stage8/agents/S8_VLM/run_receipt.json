@@ -1,0 +1,32 @@
+{
+  "api_key_value_recorded": false,
+  "arms": [
+    "B2",
+    "V0",
+    "V1"
+  ],
+  "calls_jsonl_sha256": "39b88eaa9ca8c3d5067b9b47fd8635afb2efd29098e3b4def56446820bc1af98",
+  "completed_at_utc": "2026-12-12T07:19:58.139368+00:00",
+  "completed_model_requests": 216,
+  "fallback_or_invalid_responses": 0,
+  "manifest_sha256": "1dcb6650344f2a027629f75638899b4e2e54373620c10e8c3b8e5b070aebad94",
+  "note": "B0 and B1-prime are local baselines and received no model requests.",
+  "planned_model_requests": 216,
+  "preflight_receipt_sha256": "3efad830de5f717f6358ee5ae19804088ac31b31820d63ad801059eb1c799225",
+  "profile_sha256": "c9152ca8447916a0a50c81e3e7343391fa74a99de6c111b61abdf2a739a17257",
+  "repeat_packet_ids": [
+    "S8P-06743a866e3b3b0d",
+    "S8P-540f4661ee929e2c",
+    "S8P-103e73a6e388573c",
+    "S8P-3e00f15ed3806a0f",
+    "S8P-063c4eea4a98e4b1",
+    "S8P-9eae808938f2689d",
+    "S8P-de77dba7a4d6bab7",
+    "S8P-a398a485472a17bf"
+  ],
+  "request_plan_sha256": "9c0849aedb4ac212377e392e3090459032e6a2400eae23ea99947bf02ef6bf0a",
+  "retries": 0,
+  "schema": "s8-a4-g1prime-run-receipt-v1",
+  "service_receipt_sha256": "8255e051f57251c2d85eb08ad8fdd95ec4bbc2b48ce8e9b25553004b64b1fa2e",
+  "status": "COMPLETE"
+}

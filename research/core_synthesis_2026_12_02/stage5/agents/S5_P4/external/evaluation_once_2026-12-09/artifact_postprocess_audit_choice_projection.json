@@ -1,0 +1,15 @@
+{
+  "cause": "The successful evaluator wrote an empty R4 choice projection because its cohort filter was compared to the dataset field; choices remain present in the per-record results.",
+  "evaluator_rerun": false,
+  "external_labels_reopened": false,
+  "initial_empty_csv_preserved_as": "r4_choices_initial_empty.csv",
+  "initial_empty_csv_sha256": "dac4e4b3ccb90d1980de3ec6981e8d420c10dad8e42c3221d7821d5c738ae61b",
+  "metrics_recomputed": false,
+  "operation": "Projected 34 INCART-S freeze-time choices from the completed per_record_metrics.csv; no labels reopened and no metric recomputation.",
+  "repaired_csv": "r4_choices.csv",
+  "repaired_csv_sha256": "41d09bd8851f39067eafd3c1c780e5192cdbe5059478137589c86f4db1854eb7",
+  "repaired_rows": 34,
+  "source_path": "per_record_metrics.csv",
+  "source_sha256": "7414452f36f1275f2233aa2ade474eb31cb79430d5b975e98fbdb49a1ef0bee0",
+  "status": "PASS_DERIVED_R4_CHOICE_TABLE_REPAIRED"
+}

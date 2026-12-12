@@ -1,0 +1,10 @@
+[DEV6] evaluating 144 cached conditions
+[CONF2] evaluating 243 cached conditions
+{
+  "outputs": 20,
+  "legal_rows": 544,
+  "matched_curve_rows": 1560,
+  "mask_rows": 135,
+  "scale_rows": 270,
+  "manifest": "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/agents/S3_DIAG/run_manifest.json"
+}

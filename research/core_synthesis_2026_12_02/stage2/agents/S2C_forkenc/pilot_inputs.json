@@ -1,0 +1,29 @@
+{
+  "p1_key": "AR2_202612010001|S|SHIFT128_a3|SAME",
+  "i1_key": "AR2_202612010001|WS|SPIKE4_a0.4|SHIFT128_a3|NEAR",
+  "i1_span": [
+    420,
+    548
+  ],
+  "overlapping_views": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "key_patch_counts": [
+    60,
+    120,
+    135,
+    135,
+    75,
+    15
+  ],
+  "planned_n_forward": 182,
+  "prior_ledger_n_forward": 0,
+  "code_sha256": "94a2d801b62a95672b2934f309cb6c7ad5b6958adf2d24be0eb089647a654b15",
+  "numpy": "1.26.4",
+  "torch": "2.13.0+cu130"
+}

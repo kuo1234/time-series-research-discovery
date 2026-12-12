@@ -1,0 +1,34 @@
+{
+  "host_peak_rss_gib": 1.1736564636230469,
+  "hydra_ann_backend_auto_resolution": "sklearn (hnswlib unavailable)",
+  "numba_threads": 8,
+  "official_hydra_repository": "/home/p76141495/HYDRA_S6_official",
+  "official_hydra_revision": "5f76abee37833eed0365c2da69f1afc2d22ef0ab",
+  "purpose": "synthetic timing only; no study series, labels, or effect metrics",
+  "sequence_length": 650000,
+  "status": "PASS_S6_W3_TIMING_PREFLIGHT",
+  "stumpy_import": "PASS",
+  "stumpy_version": "Please install this project with setup.py",
+  "synthetic_label_sha256_u8": "fe65dcac0db4b086876592f24a66b3d57b54dad12f8949ae113633b8085b34d0",
+  "synthetic_seed": 20261210,
+  "synthetic_series_sha256_le_f64": "c6b6104b7b6ae1374b2495630234b8a627abf8fe0744e11711321237d337e5ee",
+  "timings": {
+    "hydra": {
+      "constructor": "official defaults except required win_size",
+      "finite_point_scores": true,
+      "seconds": 900.646907615941,
+      "window_size": 30
+    },
+    "matrix_profile": {
+      "finite_point_scores": true,
+      "seconds": 136.80789512302727,
+      "window_size": 64
+    },
+    "vus_pr": {
+      "finite_synthetic_metric": true,
+      "seconds": 11.097378317732364,
+      "sw": 100
+    }
+  },
+  "vus_pr_sw": 100
+}

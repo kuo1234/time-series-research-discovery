@@ -1,0 +1,32 @@
+[analysis-progress] validating frozen inputs and score provenance
+[analysis-progress] provenance passed oof=6132 probes=480; starting natural OOF metrics
+[analysis-progress] natural_oof start sequences=511 workers=32 blas_threads_per_worker=1
+[analysis-progress] natural_oof complete=10/511 elapsed_s=42.3 eta_s=2117.4
+[analysis-progress] natural_oof complete=20/511 elapsed_s=64.4 eta_s=1582.2
+[analysis-progress] natural_oof complete=30/511 elapsed_s=95.7 eta_s=1534.7
+[analysis-progress] natural_oof complete=40/511 elapsed_s=124.2 eta_s=1462.2
+[analysis-progress] natural_oof complete=50/511 elapsed_s=148.8 eta_s=1371.8
+[analysis-progress] natural_oof complete=60/511 elapsed_s=174.3 eta_s=1310.0
+[analysis-progress] natural_oof complete=70/511 elapsed_s=198.8 eta_s=1252.7
+[analysis-progress] natural_oof complete=80/511 elapsed_s=249.2 eta_s=1342.5
+[analysis-progress] natural_oof complete=90/511 elapsed_s=277.0 eta_s=1295.6
+[analysis-progress] natural_oof complete=100/511 elapsed_s=341.4 eta_s=1403.2
+[analysis-progress] natural_oof complete=110/511 elapsed_s=399.8 eta_s=1457.6
+[analysis-progress] natural_oof complete=120/511 elapsed_s=494.2 eta_s=1610.3
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+Traceback (most recent call last):
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_rss_guard.py", line 128, in <module>
+    main()
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_rss_guard.py", line 118, in main
+    run_guarded(
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_rss_guard.py", line 67, in run_guarded
+    current = _process_group_rss_mib(process.pid)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_rss_guard.py", line 35, in _process_group_rss_mib
+    stat = (entry / "stat").read_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1030, in read_text
+    return f.read()
+           ^^^^^^^^
+ProcessLookupError: [Errno 3] No such process

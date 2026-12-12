@@ -1,0 +1,73 @@
+{
+  "D_full_fold_grid_if_every_condition_were_forwarded": {
+    "cap": 1400,
+    "interpretation": "diagnostic only; standard outer-LOBO scores require held-base conditions plus five-base N0/N1 tau rows, not all 144 rows under each fold; do not execute this over-cap grid",
+    "over_cap_by": 383,
+    "unique_forwards": 1783
+  },
+  "D_main": {
+    "manifest_sha256": "449f743f0a511b88c2afbbadede4904a06cafaae0de7cb81482c062718643972",
+    "phase_cap": 1400,
+    "phase_total_full_fold_grid_unique_forwards": 1783,
+    "phase_total_outer_lobo_unique_forwards": 1352
+  },
+  "D_sham": {
+    "exact_unique_forwards_per_arm": 676,
+    "manifest_sha256": "21f3c4b1ebd8af79391fa175fea512e9e5e68fe4bd1887e626cd25968933aca0",
+    "pairable_conditions": 114,
+    "per_arm_cap": 700,
+    "phase_cap": 1400,
+    "trigger_required_before_reservation": true
+  },
+  "M": {
+    "INTERP_forward_count": 183,
+    "INTERP_scheduled_forwards": 183,
+    "forward_counts_sha256": "5332604b5cd346c05aed3523cd3310c7c054a38e89b937cdd1a66749aa1cf2c9",
+    "known_arms_exact_unique_forwards": 1956,
+    "known_arms_raw_input_rows": 1956,
+    "manifest_sha256": "aef49b33dba756039a014fc201f7209f44346c648dddc72579e2011ed9087a55",
+    "phase_cap": 2450,
+    "smoke_manifest_sha256": "30dc1451c9ec0a96f7c7b67d61eacbb1b894c981536933ab8df1a92811f2a150",
+    "status": "manifested",
+    "total_scheduled_exact_unique_forwards": 2139
+  },
+  "builder_script_sha256": "3a67e37865bfa2c991e883315e01007d02515f34eb1e0cbc97095dea3ccd0084",
+  "cross_block": {
+    "D_main_manifested_exact_forwards": 1352,
+    "D_sham_cap": 1400,
+    "D_sham_manifest_sha256": "21f3c4b1ebd8af79391fa175fea512e9e5e68fe4bd1887e626cd25968933aca0",
+    "D_sham_pairable_conditions": 114,
+    "D_sham_pairable_views_per_arm": 676,
+    "D_sham_per_arm_cap": 700,
+    "D_sham_planned_now": 0,
+    "D_sham_status": "CONDITIONAL_PER_ARM_TRIGGER_ONLY",
+    "M_INTERP_candidate_exact_forwards": 183,
+    "M_INTERP_removed_by_7_6": false,
+    "M_draft_formula_before_interpolation": 2414,
+    "M_manifested_exact_forwards_including_INTERP": 2139,
+    "all_stage2_cap": 9520,
+    "all_stage2_used_upper_bound_including_history": 5127,
+    "confirmation_reserved": 2520,
+    "exploration_cap": 7000,
+    "exploration_remaining_at_manifested_upper_bound": 1873,
+    "exploration_used_upper_bound_including_history": 5127,
+    "gpu_device_hours_cap": 4.0,
+    "historical_exploration_forwards": 182,
+    "pilot_expected_forward_upper_bound": 4945,
+    "planned_exploration_remaining_using_exact_manifested_upper_bound": 1873,
+    "planned_new_forwards_using_exact_smoke_M_D_main_and_max_D_sham": 4945,
+    "planned_total_with_history_using_exact_smoke_M_D_main_and_max_D_sham": 5127,
+    "s2b_d_manifest_sha256": "5be3405eadee9eedbc8baa65279aad6959eba1efb17fab3b3b18f094697066fd",
+    "smoke_cap": 60,
+    "smoke_manifest_sha256": "30dc1451c9ec0a96f7c7b67d61eacbb1b894c981536933ab8df1a92811f2a150",
+    "smoke_note": "exact case and four checks are frozen in \u00a78.3 and m_smoke_manifest.json",
+    "smoke_planned_exact_forwards": 54
+  },
+  "format_version": 1,
+  "smoke": {
+    "manifest_sha256": "30dc1451c9ec0a96f7c7b67d61eacbb1b894c981536933ab8df1a92811f2a150",
+    "phase_cap": 60,
+    "planned_exact_forwards": 54
+  },
+  "status": "CPU_only_no_reservations_no_encode"
+}

@@ -1,0 +1,5 @@
+contrast,method,control,metric,mean_diff,ci95_lo,ci95_hi,n_pos,n_neg,n_base,note
+W_only_BASE_LMP_minus_OR_FULL_LMP_m8_WS,BASE_LMP,OR_FULL_LMP_OEWK_m8_refc,weak_recall_1pct,0.08333333333333333,-0.09722222222222221,0.3611111111111111,1,2,6,Base-matched descriptive contrast across different condition sets; not a condition-level causal estimate.
+W_only_BASE_P_minus_OR_FULL_LMP_m8_WS,BASE_P,OR_FULL_LMP_OEWK_m8_refc,weak_recall_1pct,0.16666666666666666,-0.055555555555555546,0.4444444444444445,2,1,6,Base-matched descriptive contrast across different condition sets; not a condition-level causal estimate.
+W_only_TILE_P_minus_OR_FULL_LMP_m8_WS,TILE_P,OR_FULL_LMP_OEWK_m8_refc,weak_recall_1pct,0.5833333333333334,0.2916666666666667,0.8472222222222222,5,0,6,Base-matched descriptive contrast across different condition sets; not a condition-level causal estimate.
+W_only_NUM_knn1_m4_minus_OR_FULL_LMP_m8_WS,NUM_knn1_m4,OR_FULL_LMP_OEWK_m8_refc,weak_recall_1pct,0.5833333333333334,0.2916666666666667,0.8472222222222222,5,0,6,Base-matched descriptive contrast across different condition sets; not a condition-level causal estimate.

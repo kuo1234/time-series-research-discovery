@@ -1,0 +1,11 @@
+{
+  "device": "cpu",
+  "n_cached_float16_grids": 289,
+  "n_dev_a_series": 289,
+  "n_global_source_groups": 222,
+  "n_p2_m5_oof_metrics": 289,
+  "n_p2_m5_point_arrays": 289,
+  "new_encode_forwards": 0,
+  "scope": "DEV-A inputs only; label-free input schema checks; no DEV-B access",
+  "status": "PASS"
+}

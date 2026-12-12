@@ -1,0 +1,9 @@
+{"series": "253_SVDB_id_17_Medical_tr_17803_1st_17903", "variant": "none", "status": "ok", "RAW_PPR|VUS_PR": null}
+{"series": "253_SVDB_id_17_Medical_tr_17803_1st_17903", "variant": "single", "status": "ok", "RAW_PPR|VUS_PR": 1.0}
+{"series": "253_SVDB_id_17_Medical_tr_17803_1st_17903", "variant": "repeat5", "status": "ok", "RAW_PPR|VUS_PR": 1.0}
+{"series": "237_SVDB_id_1_Medical_tr_11587_1st_11687", "variant": "none", "status": "ok", "RAW_PPR|VUS_PR": null}
+{"series": "237_SVDB_id_1_Medical_tr_11587_1st_11687", "variant": "single", "status": "ok", "RAW_PPR|VUS_PR": 1.0}
+{"series": "237_SVDB_id_1_Medical_tr_11587_1st_11687", "variant": "repeat5", "status": "ok", "RAW_PPR|VUS_PR": 0.053434494796260994}
+{"series": "172_MITDB_id_3_Medical_tr_27274_1st_27374", "variant": "none", "status": "ok", "RAW_PPR|VUS_PR": null}
+{"series": "172_MITDB_id_3_Medical_tr_27274_1st_27374", "variant": "single", "status": "ok", "RAW_PPR|VUS_PR": 1.0}
+{"series": "172_MITDB_id_3_Medical_tr_27274_1st_27374", "variant": "repeat5", "status": "ok", "RAW_PPR|VUS_PR": 1.0}

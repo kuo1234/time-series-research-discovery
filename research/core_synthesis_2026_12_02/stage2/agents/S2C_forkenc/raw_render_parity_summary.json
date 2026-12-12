@@ -1,0 +1,32 @@
+{
+  "runtime": {
+    "python": "3.12.3",
+    "numpy": "1.26.4"
+  },
+  "numpy": "1.26.4",
+  "s2c_source_sha256": {
+    "parity_replay.py": "a81b0a42320958cd3676e00c7a864b6f19fb4516d3815490aca47c221962c52d",
+    "gpu_pilot.py": "b7688299fc1ed6682975f69443c559ef4d7ddafc7c888eab522046da7ecb1aee",
+    "s2_fork_encoder.py": "25b676c8f2d4f11e9bc6006a8979863301b8d3e9f60899bcd3e0228109001190",
+    "ledger_protocol.py": "7685aa013c0645791a47f7c661691d21fb6aace6bd64950d8a9b646b139e8f59"
+  },
+  "i96_code": "/home/p76141495/i96_r1/code_v5",
+  "i96_core_sha256": "b67be82f986a0be68e44fd6aa0e4dc6e2f08b5c1a47c740708ef701d0df9f1f8",
+  "pipeline_sha256": "ac1d3472c357f0cb6c59ed53e91f2f8d293aae316b3c3b6d1305569ad8c1128c",
+  "fixture_sha256": "32634634817d82765d116e4f81166e45af7ba2ae529dddb886f2a25ab0484300",
+  "artifact_sha256": {
+    "expected_raw_inputs.csv": "de0319a6dbc1b8f1093b7eaddac0372fd7175dc358a191702baf56dd525c8fdf",
+    "p1_plan.json": "c959140284074d4b8a66df7c666c85b3c16a44f5c6889b1bda1249017f0136f0",
+    "p1_cache_manifest.json": "a0e82d49d77facd161212d991522d4cb5f83fa4b324900f8d46aec9fe46dfa18",
+    "i1_ledger.jsonl": "f2d4965c7e5a7263608a15f9fe99bb1994acc5367b4f7ac3697190b49af5c67e",
+    "raw_render_parity_by_case.csv": "7a779b23fe0df1aa4b00e86f2f3d3b17affef10708abb8c88aa4d30dfa9e1283"
+  },
+  "n_dev_conditions": 144,
+  "raw_h1_exact": 144,
+  "raw_plan_exact": 144,
+  "global_render_exact": 144,
+  "tile_render_exact": 144,
+  "n_i1_ctilde": 108,
+  "i1_render_exact": 108,
+  "all_pass": true
+}

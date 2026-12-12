@@ -1,0 +1,36 @@
+{
+  "status": "PASS_W2Q_HIGH_EVENT_VUS_THREAD_BENCHMARK",
+  "scope": "diagnostic timing only; not a W2-Q result and did not modify the active analysis",
+  "host": "lab",
+  "python": "3.12.3",
+  "scikit_learn": "1.7.2",
+  "numpy": "1.26.4",
+  "metric": "stage4/agents/S4_MAIN/lab.py::vus_pr(sw=100), vendored TSB-AD v1.5",
+  "series": "152_Stock_id_4_Finance_tr_500_1st_2",
+  "group": "Gd43edc3af4ea",
+  "fold": 3,
+  "length": 20000,
+  "positive_points": 2809,
+  "event_count": 2453,
+  "label_sha256": "5ded18de5d09602ec736a3a5f8659d975de8dc420a4485933b749b1f3e679b02",
+  "q0_seed_score_artifact_sha256": {
+    "20261208": "457e697e1070bd3a44265a4dc8a91bf13dc588d7b019c397b92c0c4f5118b790",
+    "20261209": "322005d7fe542fd661a0d9482f1ace3c31212ba0ca976e49b3209af03dfad9b4",
+    "20261210": "6af2007e43feb01861317fb36229d355c94001c18ad096959aac44dada500142"
+  },
+  "score_input": "float32 mean of the three Q0 point_probabilities",
+  "vus_pr": 0.9624755196339722,
+  "measurements": [
+    {
+      "threadpoolctl_limit": 1,
+      "wall_seconds": 147.28666562808212,
+      "process_cpu_seconds": 148.027864
+    },
+    {
+      "threadpoolctl_limit": 32,
+      "wall_seconds": 213.47134321404155,
+      "process_cpu_seconds": 3533.197679
+    }
+  ],
+  "interpretation": "At 32 BLAS threads this single metric used about 16.6 CPU cores and consumed 23.9 times the CPU time of the one-thread run, while producing the same VUS-PR. Timing was collected while the original +10-nice analysis was active on the shared lab host."
+}

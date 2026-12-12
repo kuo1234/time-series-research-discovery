@@ -1,0 +1,50 @@
+{
+  "status": "PASS_W2R_BATCH_IO_BENCHMARK",
+  "date": "2026-12-11",
+  "store_token_dtype": "float16",
+  "fold": 2,
+  "arm": "C",
+  "benchmark_scope": "W2RBatchSource._build_batch on real fold-2 training samples; excludes GPU forward/backward",
+  "optimizer_batch_windows": 256,
+  "batch_count": 3,
+  "legacy_batch_seconds": [
+    1.5599120780825615,
+    1.4337688907980919,
+    1.6475425800308585
+  ],
+  "optimized_batch_seconds": [
+    0.8838946609757841,
+    0.8703588433563709,
+    0.8350475309416652
+  ],
+  "optimized_token_read_seconds": [
+    0.46983498102054,
+    0.48428089916706085,
+    0.4768240717239678
+  ],
+  "selected_vs_unique_file_rows": [
+    [359348, 310199],
+    [352908, 305124],
+    [364259, 317623]
+  ],
+  "legacy_median_seconds": 1.5599120780825615,
+  "optimized_median_seconds": 0.8703588433563709,
+  "speedup": 1.792263145241406,
+  "median_batch_time_reduction_fraction": 0.4419879526418911,
+  "training_log_validation": {
+    "metric": "batch_materialization_seconds median; last 30 legacy optimizer steps vs first 30 optimized steps for C/seed 20261208",
+    "fold_1": {
+      "legacy_median_seconds": 1.9952730892691761,
+      "optimized_median_seconds": 0.42102551320567727,
+      "speedup": 4.739078812771271
+    },
+    "fold_2": {
+      "legacy_median_seconds": 0.8227636008523405,
+      "optimized_median_seconds": 0.4212930304929614,
+      "speedup": 1.952948521103262
+    }
+  },
+  "method": "deduplicate all selected rows across the batch, sort by global token-file row, read once from the mmap, then gather on device",
+  "training_recipe_changed": false,
+  "effective_batch_size": 256
+}

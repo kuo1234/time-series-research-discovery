@@ -1,0 +1,45 @@
+oof fold=5 model=M6 epoch=1/10 steps=177 weighted_loss=0.9755839
+oof fold=5 model=M6 epoch=2/10 steps=354 weighted_loss=0.5514917
+oof fold=5 model=M6 epoch=3/10 steps=531 weighted_loss=0.4999823
+oof fold=5 model=M6 epoch=4/10 steps=708 weighted_loss=0.4829898
+oof fold=5 model=M6 epoch=5/10 steps=885 weighted_loss=0.4485571
+oof fold=5 model=M6 epoch=6/10 steps=1062 weighted_loss=0.4058941
+oof fold=5 model=M6 epoch=7/10 steps=1239 weighted_loss=0.4101187
+oof fold=5 model=M6 epoch=8/10 steps=1416 weighted_loss=0.4129022
+oof fold=5 model=M6 epoch=9/10 steps=1593 weighted_loss=0.3830974
+oof fold=5 model=M6 epoch=10/10 steps=1770 weighted_loss=0.3720863
+{
+  "training": {
+    "fold": 5,
+    "model": "M6",
+    "purpose": "oof",
+    "epochs": 10,
+    "steps": 1770,
+    "steps_per_epoch": 177,
+    "training_gpu_seconds": 33.284285149071366,
+    "trainable_params": 566225,
+    "sampling_units": 177,
+    "sampling_unit_type_counts": {
+      "single": 25,
+      "multi": 152
+    },
+    "data_draws": 453120,
+    "positive_weight": 41.837848334738915,
+    "epoch_weighted_losses": [
+      0.9755838969669773,
+      0.5514917030172833,
+      0.4999823423765473,
+      0.482989824255981,
+      0.448557125478141,
+      0.4058940851755735,
+      0.4101187252560578,
+      0.41290224145698007,
+      0.38309740001535686,
+      0.3720863156736234
+    ],
+    "checkpoint_sha256": "24511e57e4c5fb01b993d9b6792bd5a4d04e0903a822843206cf39f535041d74",
+    "prediction_gpu_seconds": 0.2963564991950989,
+    "gpu_seconds_total": 33.580641648266464
+  },
+  "oof_series": 50
+}

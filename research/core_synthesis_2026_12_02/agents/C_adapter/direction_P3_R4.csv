@@ -1,0 +1,16 @@
+model,metric,value
+P3_R4,delta_cov_top1_frac,0.761803150177002
+P3_R4,delta_cov_top5_frac,0.9854058027267456
+P3_R4,delta_cov_top10_frac,0.9977043271064758
+P3_R4,delta_cov_top32_frac,0.9998190999031067
+P3_R4,delta_cov_top64_frac,0.9999751448631287
+P3_R4,delta_cov_top128_frac,0.9999986886978149
+P3_R4,delta_cov_top256_frac,0.9999986886978149
+P3_R4,delta_cov_rank90,3.0
+P3_R4,normal_pc_top1_energy_frac,0.2771414820067661
+P3_R4,normal_pc_top5_energy_frac,0.36999417700993165
+P3_R4,normal_pc_top10_energy_frac,0.47778417332040396
+P3_R4,normal_pc_top32_energy_frac,0.6206521709463759
+P3_R4,normal_pc_top64_energy_frac,0.68321917375961
+P3_R4,normal_pc_top128_energy_frac,0.7654328012067795
+P3_R4,normal_pc_top256_energy_frac,0.8446280752612414

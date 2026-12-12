@@ -1,0 +1,88 @@
+{
+  "encode_n_forward": 182,
+  "ledger_n_forward": 182,
+  "cap": 200,
+  "p1_parity_pass": true,
+  "all_allowed_exact_path": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "n": 4725,
+    "min_cos": 0.9999999403953552,
+    "mean_cos": 1.0,
+    "median_cos": 1.0,
+    "numerically_matches": true
+  },
+  "parity_rows": [
+    {
+      "check": "p1_no_intervention",
+      "n_forward": 21,
+      "seconds": 0.3077814318239689,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "n": 4725,
+      "min_cos": 0.9999999403953552,
+      "mean_cos": 1.0,
+      "median_cos": 1.0
+    },
+    {
+      "check": "all_allowed_vs_no_mask",
+      "n_forward": 21,
+      "seconds": 0.17956948606297374,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "n": 4725,
+      "min_cos": 0.9999999403953552,
+      "mean_cos": 1.0,
+      "median_cos": 1.0
+    },
+    {
+      "check": "gold_key_block_outside_vs_i1_tilde",
+      "n_forward": 6,
+      "seconds": 0.04281345382332802,
+      "n_outside_tokens": 810,
+      "fork_vs_tilde": {
+        "n": 810,
+        "min_cos": -0.13635291159152985,
+        "mean_cos": 0.901008129119873,
+        "median_cos": 0.9269852638244629
+      },
+      "original_c_vs_tilde": {
+        "n": 810,
+        "min_cos": 0.10846733301877975,
+        "mean_cos": 0.8547868728637695,
+        "median_cos": 0.8755215406417847
+      }
+    },
+    {
+      "check": "linear_interp_repair_vs_i1_tilde",
+      "n_forward": 6,
+      "seconds": 0.03105476312339306,
+      "all_tokens": {
+        "n": 1350,
+        "min_cos": 0.32690003514289856,
+        "mean_cos": 0.9128876328468323,
+        "median_cos": 0.9543519020080566
+      },
+      "outside_footprint_tokens": {
+        "n": 810,
+        "min_cos": 0.605495274066925,
+        "mean_cos": 0.9486662149429321,
+        "median_cos": 0.971516489982605
+      }
+    }
+  ],
+  "throughput": {
+    "batch_size": 64,
+    "no_mask_seconds": 0.32401664601638913,
+    "no_mask_img_s": 197.52071625592595,
+    "masked_seconds": 0.43779376009479165,
+    "masked_img_s": 146.18755641044916,
+    "estimated_7000_forward_gpu_hours_no_mask": 0.009844255738345156,
+    "estimated_7000_forward_gpu_hours_masked": 0.013301025697324399
+  },
+  "versions": {
+    "torch": "2.13.0+cu130",
+    "open_clip": "3.2.0",
+    "device": "cuda"
+  }
+}

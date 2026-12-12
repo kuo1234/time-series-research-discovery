@@ -1,0 +1,14 @@
+{
+  "schema_version": "EDB_OWNER_AUTHORIZATION_V1",
+  "authorization_status": "PENDING_OWNER_CONFIRMATION",
+  "source": "",
+  "authorization_version": "",
+  "research_purpose": "",
+  "release_scope": "AGGREGATE_METRICS_AND_GROUP_LEVEL_DIFFERENCES",
+  "owner_name": "",
+  "owner_confirmed_at_utc": "",
+  "owner_attestation": "",
+  "citation": "",
+  "no_redistribution": true,
+  "p5_development_gate": "PENDING"
+}

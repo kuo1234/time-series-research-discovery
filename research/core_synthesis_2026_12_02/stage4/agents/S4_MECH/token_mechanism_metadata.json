@@ -1,0 +1,22 @@
+{
+  "seed": 202712060602,
+  "n_records": 24,
+  "proto_count": 12,
+  "dev_a_ucr_linked_count": 12,
+  "cached_token_mps_knn_seconds": 116.07103263190947,
+  "patch_scoring_wall_seconds": 185.4947533607483,
+  "script_sha256": "cf370559eef8645d519c4a7cae7d58ff0b1fbe6ecf6ab445ba60b1e75971278d",
+  "cache_misses": [],
+  "encode_forwards": 0,
+  "methods": [
+    "X12",
+    "W12",
+    "PW12",
+    "NWP12"
+  ],
+  "nuisance_fit": "same-content j=1,2,3 interpolated pairs; deterministic RNG seed 0; 200k cap; lambda=.1",
+  "covariance_component_note": "SigmaN after position removal and residual-content trace are operational proxies, not an orthogonal causal variance decomposition",
+  "patch_label_rule": "positive if the 16-point temporal span of a P patch column intersects any DEV annotation",
+  "query_sample_cap": 128,
+  "reference_sample_cap": 400
+}

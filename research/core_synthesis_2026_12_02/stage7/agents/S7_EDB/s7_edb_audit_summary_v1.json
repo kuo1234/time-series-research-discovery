@@ -1,0 +1,29 @@
+{
+  "ambiguous_excluded_records": 8,
+  "ambiguous_exclusion_category_record_counts": {
+    "AMBIGUOUS_AUX": 0,
+    "AMBIGUOUS_NOTE_EPISODE": 6,
+    "AMBIGUOUS_STRUCTURE": 0,
+    "EXTREMUM_OUTSIDE_EPISODE": 2
+  },
+  "audit_status": "PASS",
+  "aux_n_vs_chan_disagreement_record_count_proxy": 72,
+  "effective_subject_groups": 62,
+  "exclusion_subcategory_counts_are_record_presence_and_may_overlap": true,
+  "new_style_observed": false,
+  "no_signal_zero_target_marker_records": 9,
+  "nonzero_channel_s_or_t_observed": false,
+  "note_shadow_all_records": 0,
+  "note_shadow_nonshadow_records": 6,
+  "qualified_metadata_records": 89,
+  "schema_version": "S7_EDB_AUDIT_SUMMARY_V1",
+  "total_excluded_records": 11,
+  "total_exclusion_fraction": 0.12359551,
+  "unpaired_excluded_records": 3,
+  "unpaired_exclusion_category_record_counts": {
+    "UNPAIRED_ST_END": 0,
+    "UNPAIRED_ST_START": 2,
+    "UNPAIRED_T_END": 0,
+    "UNPAIRED_T_START": 5
+  }
+}

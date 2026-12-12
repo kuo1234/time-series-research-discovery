@@ -1,0 +1,8 @@
+{
+  "code_sha256": "9d99edfb7ae5c71c364b717c3bfa52bdd9a3c50cae71307faf6af3776ceb6147",
+  "common_series_sha256": "6dcc1366ecd8bdd03a393af56ad089415bad44f72e9f4fbf375b3ef0d010b0a3",
+  "created_utc": "2026-12-09T20:02:22Z",
+  "d_a_evaluation_sha256": "e60c5cc1d250ea7ba88e1c623d653e67d2d6b018d88c1e7c0564f044d0489076",
+  "lineage_manifest_sha256": "50bbd140ba2d78fdf6f34a89aa5343cdaefd14ef71ea477c3cde5d2321973142",
+  "status": "P_REAL_RUN_IN_PROGRESS"
+}

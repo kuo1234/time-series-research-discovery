@@ -1,0 +1,3285 @@
+{
+  "fixture_version": "fixture_v3/1.0",
+  "seed_namespace": "S3:CONF3:v1",
+  "T": 1440,
+  "n_views_per_case": 21,
+  "view_starts": [
+    0,
+    60,
+    120,
+    180,
+    240,
+    300,
+    360,
+    420,
+    480,
+    540,
+    600,
+    660,
+    720,
+    780,
+    840,
+    900,
+    960,
+    1020,
+    1080,
+    1140,
+    1200
+  ],
+  "renderer_path": "/home/p76141495/i96_r1/code_v5/vendor_i94/i94_pipeline.py",
+  "renderer_sha256": "ac1d3472c357f0cb6c59ed53e91f2f8d293aae316b3c3b6d1305569ad8c1128c",
+  "normalizer": "i94_pipeline.Own",
+  "render_fn": "i94_pipeline.draw",
+  "cases_npz_sha256": "6780a98dcea53b087f816698fb8cc8c9cfc15b56e7855955336491775eeadc97",
+  "n_cases": 58,
+  "n_views": 1218,
+  "bases": [
+    {
+      "name": "UCR_214_UCR_Anomaly_STAFFIIIDatabase_34211_125720_126370",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "214_UCR_Anomaly_STAFFIIIDatabase_34211_125720_126370.txt",
+      "channel": null,
+      "N0_source_range": [
+        16779,
+        26853
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 34211,
+      "UCR_source_crop_range": [
+        124369,
+        134443
+      ],
+      "original_anomaly_range": [
+        125720,
+        126370
+      ],
+      "original_anomaly_length": 650,
+      "downsampled_anomaly_length": 93,
+      "downsample_factor": 7,
+      "R_b": 2182.010616956579,
+      "acf": {
+        "period": 864,
+        "acf_at_period": 0.620585644369574,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.2606373549272764
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_232_UCR_Anomaly_mit14134longtermecg_8763_57530_57790",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "232_UCR_Anomaly_mit14134longtermecg_8763_57530_57790.txt",
+      "channel": null,
+      "N0_source_range": [
+        3611,
+        5051
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 8763,
+      "UCR_source_crop_range": [
+        56796,
+        58236
+      ],
+      "original_anomaly_range": [
+        57530,
+        57790
+      ],
+      "original_anomaly_length": 260,
+      "downsampled_anomaly_length": 260,
+      "downsample_factor": 1,
+      "R_b": 4.839824913055756,
+      "acf": {
+        "period": 238,
+        "acf_at_period": 0.1432155954185676,
+        "rule": "fallback_max_acf_lag24_240",
+        "acf_peak_24_240": 0.1432155954185676
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_111_UCR_Anomaly_3sddb40_35000_46600_46900",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "111_UCR_Anomaly_3sddb40_35000_46600_46900.txt",
+      "channel": null,
+      "N0_source_range": [
+        1096,
+        2536
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 35000,
+      "UCR_source_crop_range": [
+        45936,
+        47376
+      ],
+      "original_anomaly_range": [
+        46600,
+        46900
+      ],
+      "original_anomaly_length": 300,
+      "downsampled_anomaly_length": 300,
+      "downsample_factor": 1,
+      "R_b": 830.3903656812383,
+      "acf": {
+        "period": 209,
+        "acf_at_period": 0.5816152542745794,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.5816152542745794
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_093_UCR_Anomaly_NOISE1sddb40_35000_52000_52620",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "093_UCR_Anomaly_NOISE1sddb40_35000_52000_52620.txt",
+      "channel": null,
+      "N0_source_range": [
+        10663,
+        12103
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 35000,
+      "UCR_source_crop_range": [
+        51652,
+        53092
+      ],
+      "original_anomaly_range": [
+        52000,
+        52620
+      ],
+      "original_anomaly_length": 620,
+      "downsampled_anomaly_length": 620,
+      "downsample_factor": 1,
+      "R_b": 899.1990447719074,
+      "acf": {
+        "period": 209,
+        "acf_at_period": 0.5770564974575623,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.5770564974575623
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_144_UCR_Anomaly_InternalBleeding9_4200_6599_6681",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "144_UCR_Anomaly_InternalBleeding9_4200_6599_6681.txt",
+      "channel": null,
+      "N0_source_range": [
+        871,
+        2311
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 4200,
+      "UCR_source_crop_range": [
+        5891,
+        7331
+      ],
+      "original_anomaly_range": [
+        6599,
+        6681
+      ],
+      "original_anomaly_length": 82,
+      "downsampled_anomaly_length": 82,
+      "downsample_factor": 1,
+      "R_b": 37.84806597382624,
+      "acf": {
+        "period": 175,
+        "acf_at_period": 0.9445982349332606,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.9445982349332606
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_171_UCR_Anomaly_gaitHunt2_18500_31200_31850",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "171_UCR_Anomaly_gaitHunt2_18500_31200_31850.txt",
+      "channel": null,
+      "N0_source_range": [
+        2394,
+        6712
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 18500,
+      "UCR_source_crop_range": [
+        30726,
+        35044
+      ],
+      "original_anomaly_range": [
+        31200,
+        31850
+      ],
+      "original_anomaly_length": 650,
+      "downsampled_anomaly_length": 217,
+      "downsample_factor": 3,
+      "R_b": 2212.5812521307153,
+      "acf": {
+        "period": 331,
+        "acf_at_period": 0.8806562699639223,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.7896815951902721
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_203_UCR_Anomaly_CHARISfive_10500_10995_11028",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "203_UCR_Anomaly_CHARISfive_10500_10995_11028.txt",
+      "channel": null,
+      "N0_source_range": [
+        1132,
+        2572
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 10500,
+      "UCR_source_crop_range": [
+        10735,
+        12175
+      ],
+      "original_anomaly_range": [
+        10995,
+        11028
+      ],
+      "original_anomaly_length": 33,
+      "downsampled_anomaly_length": 33,
+      "downsample_factor": 1,
+      "R_b": 6860.327344275623,
+      "acf": {
+        "period": 33,
+        "acf_at_period": 0.4323614626833689,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.4323614626833689
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_087_UCR_Anomaly_DISTORTEDsel840mECG1_17000_51370_51740",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "087_UCR_Anomaly_DISTORTEDsel840mECG1_17000_51370_51740.txt",
+      "channel": null,
+      "N0_source_range": [
+        4071,
+        5511
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 17000,
+      "UCR_source_crop_range": [
+        51125,
+        52565
+      ],
+      "original_anomaly_range": [
+        51370,
+        51740
+      ],
+      "original_anomaly_length": 370,
+      "downsampled_anomaly_length": 370,
+      "downsample_factor": 1,
+      "R_b": 270.0618441027908,
+      "acf": {
+        "period": 172,
+        "acf_at_period": 0.40050237488572443,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.40050237488572443
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_133_UCR_Anomaly_InternalBleeding14_2800_5607_5634",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "133_UCR_Anomaly_InternalBleeding14_2800_5607_5634.txt",
+      "channel": null,
+      "N0_source_range": [
+        666,
+        2106
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 2800,
+      "UCR_source_crop_range": [
+        5159,
+        6599
+      ],
+      "original_anomaly_range": [
+        5607,
+        5634
+      ],
+      "original_anomaly_length": 27,
+      "downsampled_anomaly_length": 27,
+      "downsample_factor": 1,
+      "R_b": 39.7644604497637,
+      "acf": {
+        "period": 154,
+        "acf_at_period": 0.9191075773902705,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.9191075773902705
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_181_UCR_Anomaly_park3m_60000_72150_72495",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "181_UCR_Anomaly_park3m_60000_72150_72495.txt",
+      "channel": null,
+      "N0_source_range": [
+        40458,
+        44776
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 60000,
+      "UCR_source_crop_range": [
+        71331,
+        75649
+      ],
+      "original_anomaly_range": [
+        72150,
+        72495
+      ],
+      "original_anomaly_length": 345,
+      "downsampled_anomaly_length": 115,
+      "downsample_factor": 3,
+      "R_b": 2361.25979358706,
+      "acf": {
+        "period": 356,
+        "acf_at_period": 0.827195281493098,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.8272169477942397
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_223_UCR_Anomaly_mit14046longtermecg_74123_131200_131700",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "223_UCR_Anomaly_mit14046longtermecg_74123_131200_131700.txt",
+      "channel": null,
+      "N0_source_range": [
+        5789,
+        7229
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 74123,
+      "UCR_source_crop_range": [
+        131054,
+        132494
+      ],
+      "original_anomaly_range": [
+        131200,
+        131700
+      ],
+      "original_anomaly_length": 500,
+      "downsampled_anomaly_length": 500,
+      "downsample_factor": 1,
+      "R_b": 2.4503970416230447,
+      "acf": {
+        "period": 99,
+        "acf_at_period": 0.2238725902015908,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.2238725902015908
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_110_UCR_Anomaly_2sddb40_35000_56600_56900",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "110_UCR_Anomaly_2sddb40_35000_56600_56900.txt",
+      "channel": null,
+      "N0_source_range": [
+        26333,
+        27773
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 35000,
+      "UCR_source_crop_range": [
+        56138,
+        57578
+      ],
+      "original_anomaly_range": [
+        56600,
+        56900
+      ],
+      "original_anomaly_length": 300,
+      "downsampled_anomaly_length": 300,
+      "downsample_factor": 1,
+      "R_b": 850.3282778602565,
+      "acf": {
+        "period": 209,
+        "acf_at_period": 0.5816152542745794,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.5816152542745794
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_026_UCR_Anomaly_DISTORTEDInternalBleeding15_1700_5684_5854",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "026_UCR_Anomaly_DISTORTEDInternalBleeding15_1700_5684_5854.txt",
+      "channel": null,
+      "N0_source_range": [
+        144,
+        1584
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 1700,
+      "UCR_source_crop_range": [
+        4828,
+        6268
+      ],
+      "original_anomaly_range": [
+        5684,
+        5854
+      ],
+      "original_anomaly_length": 170,
+      "downsampled_anomaly_length": 170,
+      "downsample_factor": 1,
+      "R_b": 37.859733050906904,
+      "acf": {
+        "period": 173,
+        "acf_at_period": 0.8579175829639064,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.8579175829639064
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_088_UCR_Anomaly_DISTORTEDsel840mECG2_20000_49370_49740",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "088_UCR_Anomaly_DISTORTEDsel840mECG2_20000_49370_49740.txt",
+      "channel": null,
+      "N0_source_range": [
+        11809,
+        13249
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 20000,
+      "UCR_source_crop_range": [
+        48543,
+        49983
+      ],
+      "original_anomaly_range": [
+        49370,
+        49740
+      ],
+      "original_anomaly_length": 370,
+      "downsampled_anomaly_length": 370,
+      "downsample_factor": 1,
+      "R_b": 189.86953786558854,
+      "acf": {
+        "period": 173,
+        "acf_at_period": 0.42225819055404273,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.42225819055404273
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_163_UCR_Anomaly_apneaecg2_10000_20950_21100",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "163_UCR_Anomaly_apneaecg2_10000_20950_21100.txt",
+      "channel": null,
+      "N0_source_range": [
+        7259,
+        8699
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 10000,
+      "UCR_source_crop_range": [
+        20680,
+        22120
+      ],
+      "original_anomaly_range": [
+        20950,
+        21100
+      ],
+      "original_anomaly_length": 150,
+      "downsampled_anomaly_length": 150,
+      "downsample_factor": 1,
+      "R_b": 874.1727350145009,
+      "acf": {
+        "period": 40,
+        "acf_at_period": 0.039642859323361264,
+        "rule": "fallback_max_acf_lag24_240",
+        "acf_peak_24_240": 0.039642859323361264
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_234_UCR_Anomaly_mit14157longtermecg_18913_24600_24601",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "234_UCR_Anomaly_mit14157longtermecg_18913_24600_24601.txt",
+      "channel": null,
+      "N0_source_range": [
+        12621,
+        14061
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 18913,
+      "UCR_source_crop_range": [
+        23395,
+        24835
+      ],
+      "original_anomaly_range": [
+        24600,
+        24601
+      ],
+      "original_anomaly_length": 1,
+      "downsampled_anomaly_length": 1,
+      "downsample_factor": 1,
+      "R_b": 4.228133388455074,
+      "acf": {
+        "period": 115,
+        "acf_at_period": 0.5399973062880922,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.5399973062880922
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_147_UCR_Anomaly_Lab2Cmac011215EPG3_5000_16390_16420",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "147_UCR_Anomaly_Lab2Cmac011215EPG3_5000_16390_16420.txt",
+      "channel": null,
+      "N0_source_range": [
+        3491,
+        4931
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 5000,
+      "UCR_source_crop_range": [
+        16148,
+        17588
+      ],
+      "original_anomaly_range": [
+        16390,
+        16420
+      ],
+      "original_anomaly_length": 30,
+      "downsampled_anomaly_length": 30,
+      "downsample_factor": 1,
+      "R_b": 0.12058964689714138,
+      "acf": {
+        "period": 34,
+        "acf_at_period": 0.6135964571431506,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.6135964571431506
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_119_UCR_Anomaly_ECG1_10000_11800_12100",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "119_UCR_Anomaly_ECG1_10000_11800_12100.txt",
+      "channel": null,
+      "N0_source_range": [
+        2208,
+        3648
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 10000,
+      "UCR_source_crop_range": [
+        11412,
+        12852
+      ],
+      "original_anomaly_range": [
+        11800,
+        12100
+      ],
+      "original_anomaly_length": 300,
+      "downsampled_anomaly_length": 300,
+      "downsample_factor": 1,
+      "R_b": 97.2461493933173,
+      "acf": {
+        "period": 92,
+        "acf_at_period": 0.6489937303204963,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.6489937303204963
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_205_UCR_Anomaly_CHARISfive_9812_28995_29085",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "205_UCR_Anomaly_CHARISfive_9812_28995_29085.txt",
+      "channel": null,
+      "N0_source_range": [
+        3149,
+        4589
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 9812,
+      "UCR_source_crop_range": [
+        28444,
+        29884
+      ],
+      "original_anomaly_range": [
+        28995,
+        29085
+      ],
+      "original_anomaly_length": 90,
+      "downsampled_anomaly_length": 90,
+      "downsample_factor": 1,
+      "R_b": 493.1817209124281,
+      "acf": {
+        "period": 33,
+        "acf_at_period": 0.942259485744569,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.942259485744569
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_069_UCR_Anomaly_DISTORTEDinsectEPG5_3200_8500_8501",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "069_UCR_Anomaly_DISTORTEDinsectEPG5_3200_8500_8501.txt",
+      "channel": null,
+      "N0_source_range": [
+        1087,
+        2527
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 3200,
+      "UCR_source_crop_range": [
+        7819,
+        9259
+      ],
+      "original_anomaly_range": [
+        8500,
+        8501
+      ],
+      "original_anomaly_length": 1,
+      "downsampled_anomaly_length": 1,
+      "downsample_factor": 1,
+      "R_b": 0.6048354230008923,
+      "acf": {
+        "period": 26,
+        "acf_at_period": 0.9559893504784355,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.9559893504784355
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_186_UCR_Anomaly_resperation1_100000_110260_110412",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "186_UCR_Anomaly_resperation1_100000_110260_110412.txt",
+      "channel": null,
+      "N0_source_range": [
+        67684,
+        73441
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 100000,
+      "UCR_source_crop_range": [
+        105772,
+        111529
+      ],
+      "original_anomaly_range": [
+        110260,
+        110412
+      ],
+      "original_anomaly_length": 152,
+      "downsampled_anomaly_length": 38,
+      "downsample_factor": 4,
+      "R_b": 2999.9522586262788,
+      "acf": {
+        "period": 470,
+        "acf_at_period": 0.9512833964753258,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.9156055346098505
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_244_UCR_Anomaly_tilt12754table_100013_104630_104890",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "244_UCR_Anomaly_tilt12754table_100013_104630_104890.txt",
+      "channel": null,
+      "N0_source_range": [
+        70826,
+        72266
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 100013,
+      "UCR_source_crop_range": [
+        103779,
+        105219
+      ],
+      "original_anomaly_range": [
+        104630,
+        104890
+      ],
+      "original_anomaly_length": 260,
+      "downsampled_anomaly_length": 260,
+      "downsample_factor": 1,
+      "R_b": 4213.09761654616,
+      "acf": {
+        "period": 166,
+        "acf_at_period": 0.6936075261190873,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.6936075261190873
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_231_UCR_Anomaly_mit14134longtermecg_8763_47530_47790",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "231_UCR_Anomaly_mit14134longtermecg_8763_47530_47790.txt",
+      "channel": null,
+      "N0_source_range": [
+        1425,
+        2865
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 8763,
+      "UCR_source_crop_range": [
+        47131,
+        48571
+      ],
+      "original_anomaly_range": [
+        47530,
+        47790
+      ],
+      "original_anomaly_length": 260,
+      "downsampled_anomaly_length": 260,
+      "downsample_factor": 1,
+      "R_b": 4.964969715620153,
+      "acf": {
+        "period": 238,
+        "acf_at_period": 0.1432155954185676,
+        "rule": "fallback_max_acf_lag24_240",
+        "acf_peak_24_240": 0.1432155954185676
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_114_UCR_Anomaly_CIMIS44AirTemperature2_4000_5703_5727",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "114_UCR_Anomaly_CIMIS44AirTemperature2_4000_5703_5727.txt",
+      "channel": null,
+      "N0_source_range": [
+        1488,
+        2928
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 4000,
+      "UCR_source_crop_range": [
+        4752,
+        6192
+      ],
+      "original_anomaly_range": [
+        5703,
+        5727
+      ],
+      "original_anomaly_length": 24,
+      "downsampled_anomaly_length": 24,
+      "downsample_factor": 1,
+      "R_b": 25.444896658129203,
+      "acf": {
+        "period": 24,
+        "acf_at_period": 0.8272836104813684,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.8272836104813684
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_016_UCR_Anomaly_DISTORTEDECG4_5000_16900_17100",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "016_UCR_Anomaly_DISTORTEDECG4_5000_16900_17100.txt",
+      "channel": null,
+      "N0_source_range": [
+        2406,
+        3846
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 5000,
+      "UCR_source_crop_range": [
+        15950,
+        17390
+      ],
+      "original_anomaly_range": [
+        16900,
+        17100
+      ],
+      "original_anomaly_length": 200,
+      "downsampled_anomaly_length": 200,
+      "downsample_factor": 1,
+      "R_b": 200.95094994122945,
+      "acf": {
+        "period": 167,
+        "acf_at_period": 0.8611468427622812,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.8611468427622812
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_180_UCR_Anomaly_ltstdbs30791ES_20000_52600_52800",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "180_UCR_Anomaly_ltstdbs30791ES_20000_52600_52800.txt",
+      "channel": null,
+      "N0_source_range": [
+        8981,
+        10421
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 20000,
+      "UCR_source_crop_range": [
+        51795,
+        53235
+      ],
+      "original_anomaly_range": [
+        52600,
+        52800
+      ],
+      "original_anomaly_length": 200,
+      "downsampled_anomaly_length": 200,
+      "downsample_factor": 1,
+      "R_b": 363.01289745751234,
+      "acf": {
+        "period": 233,
+        "acf_at_period": 0.5376615757058356,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.5376615757058356
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_236_UCR_Anomaly_mit14157longtermecg_19313_46350_46390",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "236_UCR_Anomaly_mit14157longtermecg_19313_46350_46390.txt",
+      "channel": null,
+      "N0_source_range": [
+        1618,
+        3058
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 19313,
+      "UCR_source_crop_range": [
+        45916,
+        47356
+      ],
+      "original_anomaly_range": [
+        46350,
+        46390
+      ],
+      "original_anomaly_length": 40,
+      "downsampled_anomaly_length": 40,
+      "downsample_factor": 1,
+      "R_b": 3.5941413849226356,
+      "acf": {
+        "period": 115,
+        "acf_at_period": 0.7519468318139826,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.7519468318139826
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_024_UCR_Anomaly_DISTORTEDInternalBleeding10_3200_4526_4556",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "024_UCR_Anomaly_DISTORTEDInternalBleeding10_3200_4526_4556.txt",
+      "channel": null,
+      "N0_source_range": [
+        386,
+        1826
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 3200,
+      "UCR_source_crop_range": [
+        4051,
+        5491
+      ],
+      "original_anomaly_range": [
+        4526,
+        4556
+      ],
+      "original_anomaly_length": 30,
+      "downsampled_anomaly_length": 30,
+      "downsample_factor": 1,
+      "R_b": 40.13218448187652,
+      "acf": {
+        "period": 154,
+        "acf_at_period": 0.9020661024181357,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.9020661024181357
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    },
+    {
+      "name": "UCR_215_UCR_Anomaly_STAFFIIIDatabase_36276_106720_107370",
+      "seed": 202712060101,
+      "source": "UCR Time Series Anomaly Archive 2021",
+      "source_file": "215_UCR_Anomaly_STAFFIIIDatabase_36276_106720_107370.txt",
+      "channel": null,
+      "N0_source_range": [
+        3277,
+        4717
+      ],
+      "N1_source_range": null,
+      "train_cut_raw": 36276,
+      "UCR_source_crop_range": [
+        106485,
+        107925
+      ],
+      "original_anomaly_range": [
+        106720,
+        107370
+      ],
+      "original_anomaly_length": 650,
+      "downsampled_anomaly_length": 650,
+      "downsample_factor": 1,
+      "R_b": 2409.3749071272546,
+      "acf": {
+        "period": 64,
+        "acf_at_period": 0.19091596004683803,
+        "rule": "first_local_max_acf_ge_0.15_lag24_to_max",
+        "acf_peak_24_240": 0.4384328354623857
+      },
+      "selection": "Sort archive filenames, exclude CONF3_SEMI UCR filenames, then seeded permutation (202712060101); label-free eligibility uses filename train cut >=1440, finite train prefix, ACF factor, and downsampled train length >=1440. Annotation is parsed only after the sample is fixed, solely for test-window crop."
+    }
+  ],
+  "visibility": {
+    "events_checked": 29,
+    "events_visible": 29,
+    "all_visible": true
+  },
+  "cases": [
+    {
+      "base": "UCR_214_UCR_Anomaly_STAFFIIIDatabase_34211_125720_126370",
+      "condition": "N0",
+      "raw_sha256": "1bc84c694b65f88184e11f8b7e1be869ad29a3c1dcdc2d1eece31a1e9bb9fcd0",
+      "view_pixel_sha256": [
+        "e32d361dd77bc9751f30c1f4d30a6fdf7e7c94586ab972da585a929fa15bd746",
+        "da800697f2e2b1cb098db55b64bccfd8350d9d769fe46ac3e7666aceeb15bd65",
+        "668fa423aeefe53ee991ed145b97dd573b0b2c2c759b37e351be08e4734659de",
+        "ff6022482f3344ce7e350a2022a0b7e199975fac75d7c1fcd683d4d73bb315ff",
+        "fd2d215ac5ddea05f1d2da6ff58bec5937bbb351fd6b78e5039dc55d40282db9",
+        "e48d65d97e4837423bb6ce52c0fe4b4c536dccb3a68655c9dc903388ffef4e54",
+        "a7b58d1911329aa24f1f57b3fba83fe575f96e7827158f0150dca7c62859717c",
+        "63870ca4648966cd0813badc7510633c366aca802d534b24a6d92e91d726b21b",
+        "41d646016872441943b56118e7e13483237b0b70f2fd570cc964a72599e3c947",
+        "1f74eeb4c0a71b8af00eec9abd4873297e511c92764535b13e4dcff12b786572",
+        "0aa78f4d4fbd9ade7d033e6a4583b8d43d4ae81a91b56def7525ef0543ad7c37",
+        "341ee3e7b821c2699b34da02ca75c0227c0d380276913e3f55713b4ed8fe28ad",
+        "2ccc86333a966915b7a57397b5c5b492b835c14788c0b73252929b2ce0e59164",
+        "99e4e7839e854ab54ff4dd6b4a9f4ed488db9ccd17a4f0704b3b7694cd65b2b6",
+        "97a6764441203fc1d15e8040e27e0887122b8e15bd73d5d9584245eb23c91953",
+        "b802d6b89830986e5894eb2639fe5aafc9cd9d756334190b865c666d9e140cbf",
+        "96a25d04f8f9af437e9bfd0ff9153708102904032ab8a5fff7cf0566f1a2408a",
+        "c0bec36cc73bd4b1e4ce147d6b55293750fbef053bbdf0c46641f558ef2330ef",
+        "e3fd68aadfba68e84a2aa87963f5b02c6cb29c35e15e32cffacabb5bd11b839d",
+        "bc87534f9a3888a4aa9b86321e8eec7cda6a6459e95478985608f03342fc6464",
+        "014f535a128ceb023644f10b8644a13740820e41e01316030a6b9745b2d4709e"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_214_UCR_Anomaly_STAFFIIIDatabase_34211_125720_126370",
+      "condition": "UCR",
+      "raw_sha256": "2fe133d7b9f12b301415d22201b7be649d39cb9ca6081b814ff02431eb2d9e18",
+      "view_pixel_sha256": [
+        "7cf25aa2b66b560bd4aebf09091999d1e13acdad767352afae1478397107386a",
+        "08c9990dd1419c85c575262a31ad0e8ba96dc4043ad4692aeb5df9ad42f13435",
+        "f76bf9b217f37a8aafa2b0fc16475cb9e25827c0bf5bf8f32d92b5e7cc07a668",
+        "24dac987666245347f580ea8b25f66692b23a48cd78c8115d9c54ac789fd0593",
+        "d3ee75c9b7731f708672ac92fa21e3e5b801c3d0557b28639c7da5ddef1b2506",
+        "406352fcd4436c03d217cb27d46e84138260be01fc3b9903b221c9917af53f68",
+        "1a808d784fc12dc0dc48569968b8cbe92e63e212091b30a71d5a113f754e8fa3",
+        "0aaa1994f2a66574f45e452ffc031589f319ad7a31a9fbfb5b94c75395142926",
+        "ba28311f9b65246704a458101b78be11b5bba7f4e6de25d79958b812018d0d64",
+        "a57f99e12d2592e487bfcee3f91d09c8d4d2b9a508c74b86cef631242aff22c8",
+        "c3a6a7dbe9cecf90ec4fb789aa4b37a788faf6cb6b6a158aa200be1b1088b4ae",
+        "aa0840902783a63055b336444b9268675b755aae9f01af4e0340fb65a4393795",
+        "0a707874d784c5e77fae5a19795f1d50f801ed2a2f4387ccc4a4c5864fbb29ab",
+        "b7ceee12b18609edf8a4343c4a775839e6a5953c8fcb3a26a9936552cb8831ee",
+        "74587547f37a8e314d058261e08c2de4a09584febd0d046d02cffe0ec178c9f0",
+        "561135723d57bbcbd1d148c85a3642b5acac19698f83d4665483b6ded8b28664",
+        "c435ed7c9a7f4accb670fbeb3f96d3f884181eda3c873c9a4276f3c870b5c770",
+        "fca167b68c8f3dbdf439f8077a1a348da0137c6f911741b8879efbfe36684b66",
+        "e765520392c57f088c65527bd436a3fa73aad6169ab9660eafd943613b8adeed",
+        "0636a392e08d228b4897bcbfd89fd23a6c34cb21dcb4f3990defbf43d243fe9a",
+        "fe1d8acde9bdba4384ff02f1b24c3e20a04aee7071ce873884b499560f6e4a20"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_214_UCR_Anomaly_STAFFIIIDatabase_34211_125720_126370",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            193,
+            286
+          ],
+          "visible_views": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_232_UCR_Anomaly_mit14134longtermecg_8763_57530_57790",
+      "condition": "N0",
+      "raw_sha256": "bc9020a9fb2d62745909576ef1188aa17372b5dd3a8a30e2a6fcd4291c05090d",
+      "view_pixel_sha256": [
+        "8aa38d2bea05336762b437e1184f10452dd62bae8cd09af23956139100e7d171",
+        "388c71ce87dd382a74016efe0fbf270e5e9d29766f0b8ab6039ba33d8cb35b82",
+        "2c208ac9af33e4c5dbd952ac76cd484b5d8e6c0210b79c1942d55263b9c53ab5",
+        "f9582ed8ce03df8cafaad5427fa129cc61ac7067510156f34dbd007d290d4d4d",
+        "a5fe58a648b8294aa79b561c429cbbc07d24d948f0a15200121b586e1f5edb35",
+        "2bf35a3e61635c4abb4883e85245d2d006f261d638c53320aa2ea98ccda602db",
+        "6fc0bd34314267dba77396bd50d5b6ba656bf19214e3f26f75452f76314f1920",
+        "229da9de7558267cb76a1479782c47717197959fdf1aa262d4a67394a31ee79a",
+        "e50cb78c4c7bce565c750f208fee1dc072e8ed0cff77e98ccf0b1cd448f4a00d",
+        "53c3881228c327ae19d4edae7557e81d0606d2948511e2c592a0717046e747da",
+        "1d6c50ea64c2bedcafae5a398c94e7348e43187317a03b7c3d35b6c6c37d1806",
+        "148f8c48a3bb33d233ce85228b05cfaf6f5539d012da4940f726559aa588454c",
+        "869111730f337efc6ebbbcb53ba69ddb6913bf9f033d6d031c2cf61086876748",
+        "b463ad908cb877fb98e0181316a906769b9e618ba0f2850bbfa78ed876b578fd",
+        "b86c947ab506c979b5037491d023c8bcf1c01621b641999abd113e403ce2be6c",
+        "ac4c815b992ec43758c4d3cbdf337485ad650c70b9c4f569b8b16dd64e5943d2",
+        "81e0b26629adf78fdac979768894494944e0fd8d7d8c607f7dcd4cb7c06c3a38",
+        "b78372945d8a7e600bd21ce323a41243f1d4877a855398882e93aad42739cffb",
+        "6e5347d7b2dc9a52955cdf6fc556adeeba088649f2404706eec868a8d51e9dfe",
+        "9048af5c32bb69c95af8e02ab5b6d6a760d11d4a66a2e7697cde3a5bb9d2c3b0",
+        "bfd74bb24a7bbe8d661ab12b827aafa13ea5ed0b24f27a44d0cf1cbf3102e293"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_232_UCR_Anomaly_mit14134longtermecg_8763_57530_57790",
+      "condition": "UCR",
+      "raw_sha256": "9ea73ff59668afce931b43a895d19af673c22e9c8b63ed5b9ea5f160cf41830c",
+      "view_pixel_sha256": [
+        "670a744e66a90117a14bd4baa26f91e78c82e7297c27b8651f5ece19b670662b",
+        "4189b380b56ad2fe10d1e3e02d428a0614e2c803786728efa3c22a63e0537cab",
+        "b0ed12cb991ab0c0a55f0370d285d393e45c0627d543c4cb124ad5965b5682a4",
+        "bf6bd6933d44d2b9367a238ca5b4afb3eb5b5e337411a463d8a2922019a1331d",
+        "1d5e89096517c2370f1949f9ff05f2f7cd19205f6a8146774f901aceb1019809",
+        "6c33451f5fc4930905b07da4f4c7b1c1df1e3046a93497e5894728313a214ac6",
+        "8a08844e9b03cc1d0bb7bd995a9de06d7b5152cc376b86e8ac670a7ffeb4b8b0",
+        "3749aba0128b2a6a2aed5842015c9392b083036051f6f769886a40bb711eb25e",
+        "696569f43c41fe7b70600a6d23be551bca3c2fe5ffa001d6ea88a4c63e86087b",
+        "c654d34b41c9fa0bafee158dfb67903d81d2a29a6fdbf56dfe85ab9556c00ac0",
+        "f0a6663c1e6a7fe99aac13666f92d0ae696d26bf0e1b39e3e06d442c37f7f3f8",
+        "7e15a595de338fda89f7aeec80d201922ffa3cf3e579c876224b9ec4944ff79b",
+        "2c7a3b862a59d5bdd366fcd7e50373e456b89f70e7201a72b3242f61d30921bb",
+        "6a14a275d32457836f4b0ac54edcd0a5e941a52c70d2d4fa92dd70e55fbd1fe0",
+        "15ee2ced103e6a5228ade76135fc2ca98b618e7d36c44bfdba1105ca0c1e8522",
+        "c422c3dd506e8051e18d0765da0e5a17cdbc5f827684f298f462adb25abcbe06",
+        "5b2fe9c87c0bbe4f50512e92230752897209ca391237cf5a45818482840b9e96",
+        "88e98fb9e7da6355d0fcea9b93328a96903e38766971b856e6c0962ed7ebca43",
+        "8249e94861068b253affd37ff01483b51635982e081ae5e810282d4cb52ccd61",
+        "8c4050740a5bc61b1253c688c9fa25d47f569722760951b72b254dad0a7ef5e4",
+        "77d33d6d86d023d549b2b8b7d287d0b47bc209b77b1afc9bfd5e5072bb5c45f5"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_232_UCR_Anomaly_mit14134longtermecg_8763_57530_57790",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            734,
+            994
+          ],
+          "visible_views": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_111_UCR_Anomaly_3sddb40_35000_46600_46900",
+      "condition": "N0",
+      "raw_sha256": "a67443dc7b2aad006aab33e631b7bd4a91d733211a91af42d303327953008929",
+      "view_pixel_sha256": [
+        "7196c5c17b0322a78eabc07581f1fe06aa01330235c6d368db178f8c0add87c7",
+        "87ea9d3edbc0c49e19b2047f9eaa984b0b157487ce59b9578f161e2f96559f25",
+        "fc7230d2a21c5fdac9fd5c0f386804226691923147e61aeccdb799e079344401",
+        "90cd431a710f9efa5aa811f7c7161b9612d2b7e81d8fdfefa7ae889fe27c42db",
+        "5425dd18248013eb391383a11ea87c75121676db0190094c506712e7612d498d",
+        "cb4d6aeb1d4cd14a850329aee25eb9330db8c34cab035854a02cab813fd8b629",
+        "36fdba8ffa3f3452e95c8c8d6b59bc9894c5e505f544bb48ce0dae3eacd86654",
+        "71ea79d83b4ff5cae19a882bef2161572c01d036a68df7cb1d94dcf18cecfc81",
+        "64bc2af8eb4158a1bd3aa2c475bfca52ff21d0dbadb47d1b0abb9b973a52bfe1",
+        "750381a71d7a62670bc7a55cea19377d68e051029cc37ab1c1d0c7f0d9d5c130",
+        "7d3790b9c54574afca686a37315aab774b66720beaf4eb9941bb38f86d20c9e7",
+        "08e635e05f71a8d0c0f4849994f95bff87f7af451015c9abd73d89bfb101171c",
+        "d151039364d956b17972fb27c170b72b3c32cb05e21bbcc6fee9eccd6f43d0fc",
+        "a0531c2c3b044886af81557fefe9259aedeb10c8db038f14f9c86e23ee9abb9d",
+        "b7129a97331bb73e6d97b20879f3df308f8e0c179c88f5d99c68c5eb35c0f9a2",
+        "81caf7a458744b7fd22a8a42f57a4f8b5b8380e34e9e50838c1e45a0bfc1ec26",
+        "5e0e5e2d1a9213d4fd321aba4533af2c2ce4b91a4f1f12379e25ad651553a92a",
+        "90c9226c4efb2d3604d7d98b670337b2a7e3cbfd249a6cf44d57cc7b344e3ac0",
+        "0f4b89d95b54f3ee6153f3da277ba3343e599370323b5f3fdd428b53cc76ae96",
+        "83e4df53c1eabc4cb0c3e0c35019eae6dcb06980f7f9df018046305eeaf2955f",
+        "5dafced5c1a00f49edabf72b795aa5139c4dd152e080d102cecacfae62382841"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_111_UCR_Anomaly_3sddb40_35000_46600_46900",
+      "condition": "UCR",
+      "raw_sha256": "7d62ad3d5cc17ae42bec07c159d977adc510b88051415380b23d6ba599a4332a",
+      "view_pixel_sha256": [
+        "6aab5ab753440b62b65caa10777f7c092b8bec4adddc152f92d537754aed0166",
+        "8ca4d0c57e8baa11213f89f5e4c8e7d29db1fc7d1566c1a9a29396b2df7aa2fd",
+        "f5a4c0d55700d564208c7583ebc19220fc3edd452db12b3120982103f72bea2c",
+        "a9b8b57c6fd8017fad29b2e03955ee57c85206b55caafb85fbb826d4b7667ec1",
+        "e591fc8604ddf547f3690c47e8f09f7f0193b3ba62d1a87fcd7a95ca8faf533a",
+        "5c6899a2f373fd28a19a3d93666296afe940a054303e2386b4ee9aa3fd5add15",
+        "fb6bbed1646e451d10dd13d1f99f08a27f640572708a87769241c8748751c4a4",
+        "bc76deb271ded76a85a983e5b017ebe9319757399624b74f62eed86e9f0a48e3",
+        "ee277c275d6341c7cfd25e2981d524d40e919530271c3e1db1d0fd084d82ceb8",
+        "a226a0a9a7bc21b4ba838f3f253ef2a370002d2d6d9ab83d6041f87015e8639f",
+        "7d3c9a390cd29537c48a53f86f38b8460ae0f343980445dd011ff084768b35e8",
+        "d6ce1787fbe38df5bb28ebb6e7d87b38332618b048edaf4746343ebf3640b470",
+        "705c0a54e4c891db55520cc687e50d615bd38163d1de7ef0a1f2df401038ef38",
+        "34386f623b4cdfda9773a3d164838bb203ba2d8472393cb2c07bfdee2f72a5d4",
+        "6c00ba4acfc268854179f7beaa2ce2360353ee66fdce7f688f20ec03824072d2",
+        "e91caceeed76bd45c1882a31fad54f3ad281326be064eb76b71551bd3414ee09",
+        "49197d94af3350743a49f182900f27ccb4940f291fc3cd3f4be1f31efa1c94a3",
+        "7b80d8cc779e23be1c883bd4d14a655854bcdbeafc2e45e930405fe73b716443",
+        "abbec1e03e3159e1836caa680bae0daa36e027cb6c46110dff49dc0d22a3b855",
+        "cd912183fb08f34e6c1d6f18351a5b52f28c4f55eded02467c15104a46039c16",
+        "2f85bde7d5592148ec73ad08a06e773788bf001347d085b44a834995f14a4a04"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_111_UCR_Anomaly_3sddb40_35000_46600_46900",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            664,
+            964
+          ],
+          "visible_views": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_093_UCR_Anomaly_NOISE1sddb40_35000_52000_52620",
+      "condition": "N0",
+      "raw_sha256": "701caa68637cf2cbed27a23d87bff1a5ceebf4ad5fe538e0906d6c6bd73c0716",
+      "view_pixel_sha256": [
+        "9f488d19b79ab58e844c47f989e035022fd4355a8156e388f48b5b173a7d63d2",
+        "17bca657d90ff911c1dff231df7967bf92d05da9c177444420ae396d109c96a4",
+        "330fc8f0a16f14bfc366e1c1aaca7afee1f76d94ae0e8d3a658abe28cce2dcfa",
+        "47adad9e103c0d36c44a8490923ab4c6e828ef9f516987c1c58a5a2632ac43df",
+        "75daf87efe6b2547eeaead47ec6b7dc795ac372735b6ec243cfaf3adf8232ceb",
+        "356d6438b1cd1d9627fe58246365e82329a2dc56045c7af395e172f04e6039e1",
+        "10aaba951c1f70b47006e2488d81bfe35033c552b1b45821956c524c5ef0ca2d",
+        "4540a2d1f6f90a0b0cbc4ee96190de1ec4b1739463f1ef3ea0ac798610105fad",
+        "0af9fb15258f02ed0f0c676d472121b00774eabd8e781f6fdf55714801bdfcd5",
+        "70e8928cf1b1cc76b60659a3b1850f392cdfb7e0b8247f8dca6790c595e4cea7",
+        "0bfc14e33c8c243502ef9140b0da58cb0cf1489375ec5f55308ef100e95e9a05",
+        "d275adc2c9ab7b8d3e6ce8a4ba951a52dd79f1be4635697209361f289ae8aa71",
+        "8a80d9b8214bf8faa1587cf9c65b1eba7eb2f9bbb13b3998e2e48a190ee88dbb",
+        "7f37037b4ea4639865075d46af40893e520d4cd404ec43a8bb7f718b3b6f1752",
+        "f5c29c855860968dbe3216a7a2a380740de65283f09c4486a069c2e5b820e034",
+        "c4e5561ebc331e25b18807e646e033bdb5d97c628b59750027878081b0cfcfb8",
+        "eee32ff0eaea2b08b5e9983551ccd4d13659898ab0dc43be8899b819d87caa66",
+        "5b09229b8d72863e2e49aed72ffd4f55cac03933fd54961e6a75f29ee5d23c5d",
+        "d2b9a30e1a6a858756f9549b54ab06868e62104449e1e99bc3972f8bf37df0e1",
+        "7099e7d5aac820015c9ad0f394c07e2b8c065e0ce19e17833bae4896e54e417c",
+        "4387c3114547ed976b413ccd6ee2c4aea0d196905c69d6d9f0b173345e93c1ab"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_093_UCR_Anomaly_NOISE1sddb40_35000_52000_52620",
+      "condition": "UCR",
+      "raw_sha256": "b96aca253e08821acd94eb422d95484c20293c12df0b433a383ae0441cb290ad",
+      "view_pixel_sha256": [
+        "f350902892b8cc97b17f0af273910b8c113655be43ca3132d41f0e0a90d5a414",
+        "380390bce708a751cc2111b96271c8c0c58065305bb54da1a96480e036cce7e1",
+        "3b476dfa11194730126abeffc5bc3d9863dc8bc7faaefa34d7eb18ac72070dca",
+        "4d0f219741e16923b389f1a17243393ec8eaf5b3c701fea40cf652800299fafb",
+        "40470167459199d4bd402fdc872a87e9f3459fa4a27998d1f849e001ba798c60",
+        "0b6c2964f12f7f0b12dfd1f8c4db6f1da9a06deed4712140ee1ba8cc414e93e7",
+        "c7120d1555cd66ff2c30bab3a13bff69c9d956d2bb3286afaa098075dda752d1",
+        "f4ff789d816a3fe80693123a5f98ae1e371446945396c349b46e980404a0c7cd",
+        "43cf0e12990abdc9c1124a3a4f883661c695ee0b4692b84d528c866efe2380f1",
+        "3aae5163726febab59d87ab069e0a368f0ec04e4882ad14590d0669fa8e58680",
+        "33e7440d9fd71bb0a990cd91d2a284e6fa70e3c5e729d34c0fb9d61df790cd6a",
+        "1652b3f18dd4893349cc217bc468b3abf2d7ef7e310d17ac9cb74f50d593faa0",
+        "3165e5e9ad55b11f9355c1bd049bc0ad5bb760eb069aabfcf94413313c9f5f30",
+        "5445af3d5fb6b0df9fa7edd0d00e049de2b87ff28fcca174daa58d37736198e7",
+        "a104610281c54a4c0e3a40e614e928e0c791a8768adcbbd597ac8b2649b18dcf",
+        "b1862c405a5d9ff76558ee466bb3de9784b178b1add974b9273333db2c2de863",
+        "ac718a4db97ff861dd666a71a5b92a1787bfae9c75229c0bb7c0c2055db4e298",
+        "9cfdb33796c74521f4ef3e42b585f9ef0fb6e5a3f533ed9e23042d8c41aa76c9",
+        "a3e3a3a23294bbc9ab39cd7d8e0df0ed353006d92c93c5f43b548456d235d14e",
+        "8bd2177df90c15a063385f6718e6bd37824e54b27c342c5e8403ba5d8a498e5c",
+        "bed6d5009f7c44ea5d19ef959baff83261826268be91513b7d9bb2de0d0fa82b"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_093_UCR_Anomaly_NOISE1sddb40_35000_52000_52620",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            348,
+            968
+          ],
+          "visible_views": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_144_UCR_Anomaly_InternalBleeding9_4200_6599_6681",
+      "condition": "N0",
+      "raw_sha256": "fe6419b876b8f8d2942b7d3e8ecc1269cc07fc591353e18c9c774a0911cc3b81",
+      "view_pixel_sha256": [
+        "6d6cbdb91ce4579c9abaeb64afd7add5b8a43db33e2048b422393d5ba6ebe558",
+        "bbc25bccfa5537e0b602e1ac38787544d8f3d8d8f56e4cf3f7d431e9097151ab",
+        "2c5b9e8b1f216a26cc23e591eb3d5a2f150f5aff74caa7bf9fe1f6866b1fa0d2",
+        "d55835415d22173e736fc986d44c89be12342b67a54cfe421732dac0e870e2f7",
+        "2d25751fb0214025f1d7ada8925bbe48fc4c2d54502850ca3c21764a1cf2fc71",
+        "4549232ee691f2a138a916909ac1de15ba540005ef14831db5e08e6c71509049",
+        "c9e7d7df5c20069639fee391a6dde524147a8ba1a922dbe7e8025e71e89d0f89",
+        "42a90aa655964d62e2acb35497830aad1cb0ac08a5745644e7031523f8a5dcaf",
+        "35f5fe45fd72faafef784a33fcedde4a9d253283409f2c484a4edd09026a4d73",
+        "804714410517e060a26eb4c86f70c0940e57d6ca7fa1882d1ee698bc4d6389d9",
+        "82c18387cf3a13a4e920ec4259d94c609d8327297d17aaaa7fa5b38da91c7cc6",
+        "5d4f288c0af6db28b3b32b6d5772ea696b22c49718143c375eef7ebdeb0c21a7",
+        "714db918a071a30850cddc134351a13a9b89758c73cd1ef4aa6007759a6628a4",
+        "9fd17ee94670490725332bea0ff33d25ff80272246b09ad178b2aecc035d5b02",
+        "ed85b1c7d3f36afed8b7244682e9c3d3b08d5d356bf68b53a3c19e46f5a2fc9b",
+        "dbbd9bb07773993e6e1657295dbf8e6dc11dd2b2cf065db1d8b330742fb4e8be",
+        "b52dfd75094fbe61c94c86d02fd97d5877bf561a764d22cc16c22d0747784486",
+        "aa1f97b95fc2da75a55559c9b242931bea219fffdd3b6ec19c897ef6b3e292d4",
+        "80756d3639c48c03a1f98983739b357be37ca4cf4893a72844526723fd49a696",
+        "eff40bcd31517de03b9bb5134426f12ae8caeb6c74adf7844b7501a835c6cdc1",
+        "f3b9cb9252dbb0faf08c4715ee989e827c86872f7eb914e65702fe8073bc623f"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_144_UCR_Anomaly_InternalBleeding9_4200_6599_6681",
+      "condition": "UCR",
+      "raw_sha256": "fc6f0576c327966993075b61e7b3ed802406eb32eb41705ea34157cdf4102dfc",
+      "view_pixel_sha256": [
+        "9a5201e38041caec43cf6be68059852c2e9aabda1bc0c1212c8966b9b0d630fc",
+        "d9ade543ecefeb4dba37a85f5457ac022b342920901ec180a676afb443ff89a3",
+        "673f2a0ba53efc803f90d7622e63f4358562c36fb2f17a32473665b06f151d97",
+        "25a68b5719bb47230acd033bf7d7ade4926f9d4d114107094beb9399999e62cd",
+        "9e4d5b3f9a5bb8eb73a10545421bf80363be501a14d0ec542b1f4817c66b2389",
+        "8cefa9dc613b530894b4a71e1c3a46403e0911d92cb789b39a4a11f31ffc9048",
+        "36ff13bfedc5753f3bef5b1770a488bdf00db986951f3f0af0ccfe8c529b74e3",
+        "2ef6f1a53d59ab6fc7c91bcedd393a02f4ecb19e86e5f56c117c8c3280959909",
+        "dde48c4cd2c852092f7aa844dcb54c60dfa30a1d7d32e555fb84e9f9eea10479",
+        "8be7ac29d15067e9282eae0110d59925926ccf8323f0be4a4a2188fdef54a9c6",
+        "57966a069f4b81d3d99ad9b45161985455f1b98efba916780c1a33cc45b5b10f",
+        "66f485e1c8cc7c3cd4652039ebf13004cbb76f749ae074c2989ce625907ebb25",
+        "fe478b7150108d445687350e13e984f6899d4b927dcbf86af551e536d18a90dd",
+        "e5c30fb419bea827d34459eaeb72d771bc7945778f7f3998fc16a84c09f792ae",
+        "ce05492167ee588c4a5053829bad73312283e3fdbd12c4723633d93e69fcd0bc",
+        "1251ed51371e440bf19944a6c4534f0299b836b5c08e0bdb687f519c1eb5665e",
+        "48c1e72a355d9ced77d51a975a51d06f1cedba2d01fd5c1890d59bf931357e20",
+        "62134d386770193363cf07d6e9ae69b70ef904a5a41c238ac90a0a6d5391a68a",
+        "112e7d811b499b09f05bae5f377a69fa6fc8c43de768f414e015c829be057144",
+        "f69748835634d8ea1a0cf5455b6f55eacbd1949a3ad99a5baa617395354a4078",
+        "fadb14478e6958953731d0580832f355e871a6c8357ceab2246f408b8e7078b5"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_144_UCR_Anomaly_InternalBleeding9_4200_6599_6681",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            708,
+            790
+          ],
+          "visible_views": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_171_UCR_Anomaly_gaitHunt2_18500_31200_31850",
+      "condition": "N0",
+      "raw_sha256": "0b3805a511ea3ad8503d036bc984f4b368d766979890a5b6af3f8951cc7ccbcf",
+      "view_pixel_sha256": [
+        "c98c8ff31c5d727f73bca8379ad5c95dcd6adfcb2541f399ee8f06142eb79cb9",
+        "fbd5b692281223ef021a65218065f035f22a732b82e6227031b5719a2531add5",
+        "4e813929a851815997f85bd1e321ec96165b5fd1bd2b9a68cb63686c23770460",
+        "848a9c958866a3d0d73ecae66a46fe5b9b2f9e134838c0d6440237637535b872",
+        "732379c1502a2c2404035583dba795cd305e7cc3ffa3f5ab8f7f240356239107",
+        "5919a89b59701ee0caa3bb31f2e582f72b3a62cc896739495180f94d2a5d02ad",
+        "01a4a68e42c8ffd52b62a578b80169e636d5b0196fdaee9904a2e17343c4797f",
+        "fda5e4bbea8f29fcfe008a01796bf944705f3f35a647203f5d139b2e79e3aaac",
+        "7a1bf992974d8a47a8a837200b3bf355525225bc2e53cac8faf981c02cac5162",
+        "0b0deace7387ba03dccb41ecd4726bf460dbfde51fe9e324372a77edff5b82ff",
+        "f90e7b2957f3eeb9702a1398c6ce38819d623e37a46bc56ab3e50ad5cfb7787e",
+        "a42746ab8ee762b2438f2d9ce7e4df077e8fc01c8f1c702664f5027a9c0b7dc7",
+        "e3b6802e87d38b29a6fe43fdad7d277061745d4e1658b57eccb568224cc5d990",
+        "4e6f8f9f133075e485c88242ecbdd031f491745758e50473e04cf404cadb3ad0",
+        "97b2cc8e9e9d10ea708c6777692d39a39ee209106397d1af67f9c2623f087b83",
+        "d978558f8ae2cac48cd33cb5e98a3a3c43e3794303cb0c9ecb3739bf7248c996",
+        "59cc7f83aec44207a56c5e84f67710998d4d093db17913a3975799f0931f2068",
+        "70b224d49cfbb85ccf132cdf88ca5d12b3e92bf0710df2d7508b1a1e0dd8a50e",
+        "257c24f0d3a090c353ab3b2ee9dbfd503b97e0bc60c3e5f926819c44eaf97960",
+        "65071a1b2c6d347b57b4ac5cc53dac6e03e85ea7a864d79ef8ab44112a07259d",
+        "076bbf2adc36500a307ac7c15bc4a8e1de66ebe5d7d0ee616d2b0cda2489f347"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_171_UCR_Anomaly_gaitHunt2_18500_31200_31850",
+      "condition": "UCR",
+      "raw_sha256": "13f129ca18b14766639ac4fc2eef9f20077587344996302f1468457d416f7c5e",
+      "view_pixel_sha256": [
+        "133d24eed891e1f6647384c5cf2c1d58f61e52267491450c9c0eecc4f8b81aad",
+        "f2a08ae0b2c3534b18dcfd461ae2bace6e8b85ce989d3c60dcb58250d5050db6",
+        "b03b5187bec893aca34dabaa84b322763dcb65a46e40f8ceb818f0d9f738ee53",
+        "4e076821490737e446d70be547adfbfe309d1f57545e9c3333cab0a5dc973b1b",
+        "5390f11eb49470b4b03290928b5fea7fa9a6b4e31eddece723386a4a2f18c58a",
+        "2fe426a8bf51cc4f8bb3697ef35cc1933af688e5f3879f6f98c1906e97970cd2",
+        "25db8c94c4668fa1a25f1027b47805c3ed7b73eb82facea31dc4c33c47e16901",
+        "116051505b8634106d4269d9c41405edb0b3af5549ce77a6dfbf05398fe9b8ea",
+        "19cb9a6aa3f24d58a89f46d4d40949b34aba1f2c217bf3295f66dd609dd2860e",
+        "93f5668ec693d8efd7cb67b99b446dd6695d7a2822cdeaa12bc498525805bbfa",
+        "46b3c083ac0a3445fb12f9abc9fec8aff4967dd4ef6d34b4f9f707705d9ac27a",
+        "d0c6f763018d2d418aef693fa0bb1680c1ca6da3acb8221b8b3bc13b47733e0b",
+        "e9eb3987fc09ce734bad1bc382e9d8e1843f6382b1aee4bb9d35fc463f714acd",
+        "5d700966edbbf91120bac23b03f2568dc0aff741318574c1aa8ec2176f15791c",
+        "95a5b78648d74f84a401e9d73743e349318bc2451040ca2e059d9b7612456ce7",
+        "fae2c78272983c5cb90ac7a5a22aabdf75d08c1b30f7840f6e9031e45274e3b5",
+        "538820899868d9d5416783e053b44873c21aa6f5c29e326c3c01643312986787",
+        "4c71d39dfd989472dbff42e9b880f21c427f7c9c9e23d2f022b122df6d18ef75",
+        "54130c03ef7bbc5224700877beee181c0750bbece2ea21b8c7a072ba8b10c4ae",
+        "77441a6930e36e3a1ed1aba526905e552edb6f549699c117db117ad34e8cb9b3",
+        "6fa9e152d8768fa187694564d6e5561eb9104c8925ac33b4c6592ff7a305a508"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_171_UCR_Anomaly_gaitHunt2_18500_31200_31850",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            158,
+            375
+          ],
+          "visible_views": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_203_UCR_Anomaly_CHARISfive_10500_10995_11028",
+      "condition": "N0",
+      "raw_sha256": "373fc0705a221f53449b93b78bc3007e41e1645f43f349e052450c6f137e6b0f",
+      "view_pixel_sha256": [
+        "c44e8fba6721f31378d82e6d496b9e5d73837cfb45dcbfea3cc843400e46b8f8",
+        "39a47718c27147ca1fd8a7b59c7d794b902cb252be1d606351d988157169d712",
+        "2acb699f1fdabb553ec1a267b6395f5dc2c61fecdf6a3b0844f5f864186307c4",
+        "8c4e2eb0611cc7dc1a58bd138ea0656a2cb5f89352acbe3faea8f706cd120407",
+        "9a56681616b7abfd7083b1683252e912f42aa89206e842dade5c4bc5ab6baeb1",
+        "438feb7af5ad1e89eebe14f7a0d1362cdda9e7b79f128340fea0e95729ab3e11",
+        "7471b0ee37bf4ef30c6ad1920c5dd8437d6fbbbe2b817ebd1bd36e22c384e06b",
+        "676341f3812e3d7d7d162717ef636d8a83f5648e57b3dcd65ec653ea58d03fbc",
+        "86d7538a015ec84f762a03ab4e7c533de618a2fa507ea0c195588812449284bc",
+        "a7635b1685daa2e8e15c72cfb53c4a2c0c085aaf715bb2c834b49274d2c52bdf",
+        "1a060afdf5517728a5970b647a7111f2df59fb323ec48e3dfa1568eb83d25fb9",
+        "63c53e6a42842de571b0c08fcdda9b88d637bd4656b23a418e99383fa829923d",
+        "78baeff350e7fe14c0b77cba82bb02991f7a7e7c5bacb485d37f08de17390551",
+        "561df499548aa8e61b7322ddddb11c2dfdec9625bdb75375c3f138f6ca268aca",
+        "0db4b89abfd8a0338c3900b416ebcd96a37badff39a424a3602d21c7c7646acc",
+        "2d0d457f430284774f4524a0c861b9dc84b8da3e0d9daf54e8896d43fb576f5c",
+        "b7d9d32b799303cdde5d0e1a508e7acbe613d4935d8829deb7ea66f1a826a85c",
+        "6f54c476b2cbf93efa2cccd0fe6358432d3ad696a715d213bac9dc3d9ca4371e",
+        "65fff34af7bd2c9b9c993fd1c7ed85a009e20846229cef0ab93509cb2b1f6f5c",
+        "e35c74bf777572ea36aeb6b2f7cd803c640255eb0405d7de49605f70184a5869",
+        "012bccaf69cc4fee624b29d3f4418d067f3d8c544e61508e390bd1328bd660a8"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_203_UCR_Anomaly_CHARISfive_10500_10995_11028",
+      "condition": "UCR",
+      "raw_sha256": "1e4fa284defc4be21530455982ec18dc978fdb96a36746e06e24bbba630e54db",
+      "view_pixel_sha256": [
+        "4350a6351288c9cec51c61add15ed4ff0e008f19033deb0b1c4fb03575c8d878",
+        "707460916371b9551d277ce5c0f7035a893c146f57f54e78753cc5df5895134b",
+        "a53e03c3aed5a236be345c8effeecf20661ae2d7fe4750e175f17b73fbbf0793",
+        "21516a703c4cecd0f9d1466a3ff4d1d503305acb31d80d9fb92b8fed49d32ced",
+        "44c47d592c11019db8d11135e81bb0d3b4486a3fe5bd890b7666491d07b436f2",
+        "12de144a5959d9fda2faf50ece343b359842cbca42216aae6f71f228def476b2",
+        "1c499e77374a8b3b55b922ad95584128f116cbf6dc4de1bb49ee1cefe9b52373",
+        "c19c9a5fb91d8c68641b7b64b4c537d6f38e1dad9b1e26dd7c13805f7652663e",
+        "428db9691163f12083e2f032b5393c48aba86b20691015ff6ad32154f1258479",
+        "6050f6039d3daae137763d3df3aeccf98f5018490d945b9128008ce660ab6648",
+        "85775287e294c27c6551308440e3d4bc6cb0be22b00479f8de9085cb532c09fc",
+        "50e4cb13a30da1a805e34163c651316eddf11345e0c050ebb7779e52cb5447dd",
+        "c2195bd660e11f1cc48bca8a367f40ec1ea0893d6ca453e3c1c0ac6b15eb5294",
+        "4b8e86e6bcafdae3c8045e97680ee1a21dd765d8d5c6c88fd99ff374268165db",
+        "61795984820a250787ab3a272386ab4ec36ab9e41c8d187e5c84d98acbea338b",
+        "d6da2de83a89f808bff7197a7adaaf3eb5e4e8c21f7ac0093822925df68175b2",
+        "c93fa9e4b4f7db0081ef5d0f65f38feb66111fd826ba4cbb237b81c5f2900ce1",
+        "2113bcce047e527215e08d8e8e24d0b378f1d568a7574c6273850c832ed34939",
+        "24665f675ca7d019daab235c1d85d17adc33af5f7d3ddd972e7e5f21767b60cc",
+        "1aaf13bf0e94b7b56e13d1753ee672edb96dbb1828e62f1827fbb6e76ba1708c",
+        "bc11a6ae7d71abd75833f7bd11af5afc52b298df659ea9c880695e3b8df82eec"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_203_UCR_Anomaly_CHARISfive_10500_10995_11028",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            260,
+            293
+          ],
+          "visible_views": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_087_UCR_Anomaly_DISTORTEDsel840mECG1_17000_51370_51740",
+      "condition": "N0",
+      "raw_sha256": "b76968c6f5e01d47f62c5c7b6f420414b4bf475eab70c9a3089a36d7f33cec8d",
+      "view_pixel_sha256": [
+        "e75c8eab14e54ea816fe7b260477a9c4802ab600d424b6336103d2bf5529c925",
+        "2289b1d9b3ad097fba10d55258aa9307a6890eecb0352fad7646f8b45223f396",
+        "35d9255745cf192e4e4ac03518ce8dd4657c8942bb13a7e56459bda8d3251eb4",
+        "62b04bbade3bf8fb5805baebf52a6dff0718df32de28e4b6de27873791df72c4",
+        "0a2a5d5de1fecc3860b199942432b0c3706c4700958d6355bd998766f4e6c380",
+        "f09796d1c5abe53a0305e23a64d5c8c781b91630c500e90de2ca4efa9f514826",
+        "ccbafb82fc3b4ab102ea4f50d1150bfd9a9dc45b6e154ad16fcc2f1e28544fff",
+        "5bf4c100e13701c4799feffb1b081ddb6507b49fe8c6cca3832ecf082f33fdd7",
+        "c30d2338bd0be6162fdd7126b2b2781fd43e8ebb955deeeee499d8d75e476321",
+        "415ac5e4e4b04795d73e64da8353717752175f9007d1c93722c41276d9f76115",
+        "b62a15cba928041ae2c891c4d629e1b1159689733616f78d5ee8f475dd134c6b",
+        "1e2ea3f29ddfe5c9d5ac753ee1038d809e01e2cd13e94b4cce448209b82c5788",
+        "38a41464c0c7a0273921decfd665013339c2db85048506951b6e8bb6460f98db",
+        "08cd59254b29690e3d0f962528cb45d5a5d1bb8630f48a0c8b373028549c666e",
+        "5403342d48a1cfc70d8ca6062e0097414506619be6ab9c72945b99fa465a6266",
+        "9b505df7c2a2a65f96473b248755890cdebd4ed005222dfb2642e2615d9ce3cb",
+        "31b1e074c8c34a84cd0f67f2ff977f964d5315e21fbecfb6fbce0e20fa496a85",
+        "2aa8830a1b0391b86d9e7609925e26963ede656e85c6dc59c204e4e01494814f",
+        "c00cb35f67d6716428c1308fd20eed2ff9a2e57bc46c39051dc3f30f214ca386",
+        "f6eb39b58ca4dd5fe8dea5d1828334de746e8198eb7e014b33296add92e97f97",
+        "987af9a12c7be98a2c6454e1162996b7a7382784bc608d36ec150c9fc23782b0"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_087_UCR_Anomaly_DISTORTEDsel840mECG1_17000_51370_51740",
+      "condition": "UCR",
+      "raw_sha256": "5dfea263c6a324f88682e1dc74ecccb13ec5d559619ef883257f93fcc1e80387",
+      "view_pixel_sha256": [
+        "33ca26521ddac8876575f33cb2c4a97e0b7268ff0af4c8154bc44201c2743d62",
+        "7fe64c4296b3409814a475bd5dc93bb351692c8382ee8f8d1fda6bba9f4aff90",
+        "ca289b7982ea18970dadc56966ab937cd9aab4f93522b9692423006d5d36e5d1",
+        "0d03540e892610597599592a0bbb4ea036bf8dfda5bcde3af8267634f8b6e78f",
+        "751a1e61f0a24406e4056d42d838c65beca7a745c7a88e7fbf742037521c1735",
+        "750cbb686729d68bd8afb3aa87d1816ba95df7dac4a6e0e516e4a671fdc0215c",
+        "887ef596d8ce566da0612a338acd5f506066317805f318ac249a709e0f38cd0b",
+        "bf72a81ac1bf72f35b1147232b76f8a413d6c2b08b2c7f45e51c00aef834e3f2",
+        "211e5ff7d72c9834d6edfc0276de5352f5ee176d0b8e15b2e0bcc37ffe0d55a4",
+        "1a115edde63a1709107a9db148414253176630fc17a73dad392b033e64fd9ec6",
+        "10ba92199c7d133df9c84b68446de02062559f578cd31f7d1b6b60449841f9c2",
+        "d69123659a47025fb5e3116fb3d0bf874772d5a91e99b63dd747358684daeed6",
+        "d6d02480f33792ba2671ffd7683be7c699aa9496f4d6852976fb3722a55aab57",
+        "973c9a4b10a83a17347578212de2c9f69230df11c81e4bd705b403c3bc565205",
+        "98e36a757af17c260d6f113f6d3efedaf9ea78215d3b4a1bb3a3e4cf14b8c9c3",
+        "b88be98bd1da82dfee6adb1b3fda37f3895b48f60c96d055d516d1730af77635",
+        "757b38e5e9f5d6e2e98fb2a143a1b7ef124df9ed698a74831260332fb9617b88",
+        "40108476f4d58549eee2a5a68dbc9bb2f9bb1a66c662dfef29733e753709910e",
+        "423b303619d4ed9c686dc8234de043b7eccdfd81dfd5f8a4673b9b41d187a68f",
+        "870b788910acabcd68744db0e9df95044d68d47425367cd4a6cb98933f41aaaa",
+        "4488679971fe65aa15ba5659f2a1632fa1e8573149aa7e6c0ac952ae8c3a3c6c"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_087_UCR_Anomaly_DISTORTEDsel840mECG1_17000_51370_51740",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            245,
+            615
+          ],
+          "visible_views": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_133_UCR_Anomaly_InternalBleeding14_2800_5607_5634",
+      "condition": "N0",
+      "raw_sha256": "24f76447854e663c35a07a3d00140b32524e356bff898f6cb08b6982ff1943d9",
+      "view_pixel_sha256": [
+        "31976f18014548c98d2b0978e8d0bbcdf2ba2db876821451be3c57535db29ecf",
+        "1309220128f09229dcb9381cbe5f3d6e801bc6047c2cdebd3fc34cede2696a32",
+        "dad86e7a51e570a988337f8f1a0418be0a89b24ea7c523b9afa39eb487119355",
+        "d3ec2f42d35da772d419988accb87cd86422c37295ebe4d9672a3df5305e20b1",
+        "80f6df61ad398ad08079ff257c193a8aa7d037d7bf5e9fde88a27a5d3849e54e",
+        "311aca37173657fc8ac1320e1bada8b829a1faadb07f7b6067d3a3d586111d9f",
+        "a86f02b884367618efdf310dc2368429d9cb5f1c30d0d18eb0a396c81f4dd975",
+        "b48fa37baffa790285ff80c6e03e580564e0eece601e8716b31b6dcf3e121628",
+        "bb4326c51346dfae8b3d766a1d724db2b2ebdb1968595be314b334f63d963e19",
+        "f5fa26467ae037b8925baa7c2ab407b02792e0cb805ee3bbc321f3f50d25d898",
+        "26a122a45258cca73c121cc6cee249318f0534e27e69fd3a252eaa111d50442f",
+        "a701d97c04693fa03f155f54eca8b61073862b4c9eefc38c4dc19ecbc1dcf37d",
+        "a808ab1b0c73592aad6ad50af1814942bf0218948c3ce70bd39c0007d9c5d27a",
+        "dbc309b6a982b73f065ce89aaa509071437d4aceb03337bd987ff6d8628fc4bb",
+        "a7a72b6a65876e60a874392bc5be67a862085894fefbe39772d09feeeed8b2af",
+        "0bcb7ad03d9cd06707ae0a2bdf55f1e91a850784030927683dbe225d129a01c0",
+        "ce504d0fc905ad5a794a7bfc3bb8c365ae2ff347c8ab87754836c2bfae50b0dc",
+        "e8c3e1c190b4687f5de1dddb63093b295be3e3a66760c767e07d5398ba0b04b7",
+        "0235b1e7d5209193d849de4ab15fabc1f66ae5bee7b3f526310f7ac582545bbb",
+        "a02129d8d4f70adb45a45eb646efe0d3d5f27f06a4501246151e7e864290b862",
+        "2374c3d5d726a3d20d80b38fefeeef1b112ac896e7a16a1ba03c63f80a6e39c4"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_133_UCR_Anomaly_InternalBleeding14_2800_5607_5634",
+      "condition": "UCR",
+      "raw_sha256": "f660bd2689dc7a941e8977b356fa92585660ea5c813f4f3f204d9059c966111a",
+      "view_pixel_sha256": [
+        "8dc6f23f215a65bfade25d9baf20de62fea4fb50cad37a96bd45bf3d9d317e3e",
+        "b76e8d6afecfdedde81e5e64df7d93b1ff247c7905962bdfedadcb9346e71106",
+        "b24547a538d76c75d0017e304f3ce53dcac63f231058c21913188b9b52db09bb",
+        "a20a58fab365b3b7daa0cbe701afca4fe70cbba85a0acc2052aaf2494127ce41",
+        "a058005778f90223dd75c1a59949183e674fcce49daf6c7a83296abc1f96a38f",
+        "abdd3f8542cd5024601f9bc5602868bccfd63967168a540b7636eba7f6f2ee6e",
+        "3d755cc7de0fee835a949e1762ad0d7c8a41ca47106dc5f0272f0ba42f5bfd2b",
+        "f67800c20da7cdeff77e7136bc3d5448a2dcb476e0595e2e58bd67a4c9ecadd3",
+        "ccdcdc9097e2d29e05dd380b75f1332602d9defa156391b903cfbfa989f4ef17",
+        "903a6397a07b625dd6faced3751c4c6afc28a51133a14ca9a2ccff6f0b3ca8e0",
+        "5fa4878cec27fa8b3ee702b7b68e81b7a37571aa2eee2ac77ca21c2dac6fd529",
+        "2738ee63c5a035bf70475308953a21f1f8af92ffd52fd93697ad8a7130559b44",
+        "89939818898d8b24c74acf6adc8ebb0d6305637c812eced461e53e3afa86417f",
+        "50eaf484e6ec4ebca42404ba5caf06755aec2fc403049670db3c3997d68ee307",
+        "2dd2ec93a19b1789d68503b9c5389e67f36b4539c6a2af1c8931e343b9eef8c3",
+        "f7e415046bd049f4823f2bb0eeed26e124cabdfb6e5ecdb4731b412247bb1659",
+        "c49c00f023a8ed8ccda037a40ff62271c80ab5e2eb70b9f3a7a61cc45e439147",
+        "e667a5497a52681d3c9f0b5cc1f23800311adbaadadfdc064922a04ecf3d1b3a",
+        "7b547eae465f5dcb3802633e7a87bca5625d983ada9b572217fdd11ed7a2e6f0",
+        "3cf06827b858de2e5d548b197dea2da55fc568d03d197b15d5427fe7956f7efe",
+        "f50a52e00be2f9c15236b7360d45888397cda6c170b3894f4716c24dcd80eb55"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_133_UCR_Anomaly_InternalBleeding14_2800_5607_5634",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            448,
+            475
+          ],
+          "visible_views": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_181_UCR_Anomaly_park3m_60000_72150_72495",
+      "condition": "N0",
+      "raw_sha256": "fb5b7469c1f51ff3990504e9370212f5d66a6460cd35c3c8d9a0aedc75b47b48",
+      "view_pixel_sha256": [
+        "950396d174a3a5f35b11b5a4154343e46e8a4d5fda9795c0ed26db1d0166212d",
+        "bfa9da82700a903b47844a17fe74f3021dad3593cc8fe405be37109645424370",
+        "bcd32bf4593125cfcadb5ac677bc6ca5efbcd56dfe2bffb0f7d0b94af1f28a3e",
+        "c823d3dd276eac51d0d41782bb08807ef2231f0a8665e6274a60ae1e91f24eb5",
+        "d1f1e37081ce24da8044f73c560a3fb82f7b14ee04f7b209e480cb55cf83b7be",
+        "0bf12758c3a19daf90cc482cb15e8c33418899a8cfa55cdb720e7c0755fbecb5",
+        "da202e0c72aa4f30d103d2d27a3519cd7cd9ef880164fde887e844a42562a692",
+        "3b2db075763637405248b81382a54baebcce2eab996ec06843a33cbfcff84add",
+        "363115f5041d778a7bfd55d8ba993ec484ea1338173489edc5226f64c2adcaf4",
+        "2772b7733dabf5b59ea3c17d915de0c0a51cada7f15d96414ef4982e6a780cc4",
+        "417f8000eb28e58e7facae21d90f72daa872ee95b4c7138a1a329b98196dc48c",
+        "726084dc37f90eaf61628a32dccc5c608da96e1d14b7680eac24510de80732d1",
+        "1aae668cd6b688264b758c077f64ffc0a388c58d599e0a0a650f6b3a5052406d",
+        "bc1fb2d3004ae128fa1cf4ae3bf068a11875ffd1d26c6af5a8e5739fd76dc868",
+        "9147ecdb0f3897cdcbc2e2c2be14549ba51bb5de4bc2a8d3a77eb3e86b4e2a04",
+        "db01ec18de0b570c1bccd8a877a51c0da5ebe552f8c91656d757bd43aacbae24",
+        "9c5944500922edadc40884a7682e0fb61d1ad0f399a5f5809256380cbbaa97cd",
+        "a5aba1155289455b32516c49ef2c0af4ac146afbc8f835ba41c1e9f7a72e2f0b",
+        "66c4d1b9b311beae78be2cacd562863893d6e58f547366048c499d94a88f1a67",
+        "fb294ce5f3faf2619f436324c215803394dde3e22f1eb2e30fbf340f12fe31ad",
+        "a82cda8665a0b35858a111bb7a0000d1665ba06b7adb11f6312de89630ec916b"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_181_UCR_Anomaly_park3m_60000_72150_72495",
+      "condition": "UCR",
+      "raw_sha256": "50f416ba4bfa0f382bed6cd81cda84dacae97dc5e87bb069f6a4e5e1b8235849",
+      "view_pixel_sha256": [
+        "ea73e047b7dbb3ae673783d1a327092ee03b7d1d079b0483e9688e185e14980b",
+        "7e482f1f5af6a187e2e3acde9aa2f6d37662f4ed22d47a7aa0aa4b9b85412387",
+        "5ab927c2af3e1271a2062c400408b72f7e311c86fe27272c851657a8889b3936",
+        "f09e9e2fe5f2e7ddc59fa09662f9bf38c8fa35d3835989670d2d220eed298f94",
+        "3ae0143935e24f055c43323f949bea6982af6796e45558a7a4e4aa1238f3d046",
+        "13195049826e180c186848eb13d3523afd7cc4825a9a62d46794ac9608a00137",
+        "7f82cb5dc34e35b1c6df5355442a6043225593e36af092c8a786baf5ec6218f3",
+        "8d8c44a745f58d8885a4fe684708a235a5029b3ebaf448e0f8058d762803e9b9",
+        "9e75b2ba552a923b063aaab3d2b0a96091dae83630f0ab9f2befa3ba969bd02e",
+        "8bf78b9cdb00eef2b1ba2a502dee9d27b1d0ca2825d0ba4b429a5318fc5631d6",
+        "ebf1ec75f8a17d237995d289dde3884aa45e3e0f427a6380037e75dc6d6c1036",
+        "07ccd661a501f525e1adeb9565f3d8fdb7f7ac1cd2a1ca1437011cd72d79fce9",
+        "87c010d1666c10a557aefcd42e0c19849c46998ac400197483bfd8136260ab97",
+        "8baa317db61ec4458b8de598cdc05854f4a47afa41542eda26995eca644af721",
+        "1a054577ca0ac0ffd12b5335d9c78207d3eaf66a577990648f9e32c167f0d118",
+        "bad94646c757e0dd439f18014c93aa4a5d60b4df309c594991a01dd81b64effc",
+        "965c0c6e6e33d37b7f164458471b14eb2cd37f95e70cb55fc5a2c441049bf985",
+        "53b969ab54b2ed40df05e5c86524aff94ffc635eb49f5dcca871ae4968ebbc94",
+        "06d132930b35d9e29c1fea90b61b90e39b5ce72206cc95e2ab828a3961c85bc2",
+        "147bf2ed924282df6369c7bab0ac3942fe687fa07d71e8a4a866343d8a6b9b92",
+        "b02e82503958ace851e59ba963db581e93de0e98297acb2b01e597896f482c01"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_181_UCR_Anomaly_park3m_60000_72150_72495",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            273,
+            388
+          ],
+          "visible_views": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_223_UCR_Anomaly_mit14046longtermecg_74123_131200_131700",
+      "condition": "N0",
+      "raw_sha256": "5209fdea381cd34df432312fe52ae46892dfd484841313b34ccdce07d6b55620",
+      "view_pixel_sha256": [
+        "e070912f5133bf69704c7f302c6bd40333bd943848c058196af6a0abde9d4e38",
+        "b43879042a50eb3bb6900a0e916b4ac8b4c6418fca0e12d1c7ef1f1122ed46ae",
+        "4b6b58ea7c8a13af051a34a321fb272c4204f2775b0116354cd605d7b3079200",
+        "1f3a42f102a0aadf07ba3ad96fcdf8a6fa0fe8cc6df3bc6e04865a716a18ff82",
+        "67bf1560c0a4ef7bb88716b67ff51a9b512f2b245e1c57e8e90d8ac9e6102da0",
+        "6f0a98348a47314a314bba08d77ea2ef61193dd840bfbc5d72bc1c8cc5547e1e",
+        "b45991bb556d51140f60e7dee715ff62030d89733fc1f857341198fe5ce3ddae",
+        "d73f5bef1e814c3d36a0b7c0f8cfe87389446b7f88fa145b04acb1218b505722",
+        "4aeecadcbc52a190e8108a78ed587e7a35731105c13278e9cfeb7c417e94ef7e",
+        "7f0ffa84ced90214d4e01bcf90e990d48a04bc09429fec352043bb0f894595cf",
+        "c9a55d9e553b5739ff11417d92cf62a889f35779d24f8a4742abbc5589dc9b93",
+        "5d50cf63f6b4a69be3dccbef6e739832b1df66c2220a5d87aa3d9c78ee20edca",
+        "b5637aa2bfe0edde4deca213e89fac3a04712493d3554872483e1277d9fc3682",
+        "bef044fa1d3162eea1698afe469769666630f9a3471e10afea5ee383714a87f0",
+        "2f03f9888efe2ba37a6544bef58d0eb054aa449f31e5d04346e5977bb31bf38e",
+        "a82493c5f738ba3fb367b997ad994e2c72b70bc8606e48fff0dbd0f11c04e5d1",
+        "5e8579951fc5734bc2f176831c5a6d4e7d8b25503e678fbebdb3b7ba71a2532c",
+        "2482827b0e9606d450dbdc18cc441aadfbf32dd4aea6a74a4e47c6ceb5c074dd",
+        "9be35a80d46b238c37328d80611915cb8c576ae88e88309fc0403060762b9205",
+        "452e3d6b3061a8d81388cfee9bff0afa4b6c985971e5ea23700e2a83af89d41a",
+        "566b35d26cab6f3a91bb144bcf952c5f69696e7a147514de369532a3f8b87afa"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_223_UCR_Anomaly_mit14046longtermecg_74123_131200_131700",
+      "condition": "UCR",
+      "raw_sha256": "5396eab284c83b45ed76b4c0cc90acdad78c3b696e94dea3694a24d51abbc241",
+      "view_pixel_sha256": [
+        "0420aa261fd7796bb08b57983718b8fa91ff1479e49134b1e738cc3e1fb74dd6",
+        "642acd6ab202e3c7c7c0abeb1b5bd0392d25f36a1d5a86d4951c2673302dd708",
+        "8c2d94a55ae7ad8aeb0db0b06fe90b1f4c794216cf63505c60700cf2c4c87c09",
+        "37022a7b798baec80c798c44aeebed732140603eadb4a8a0b921a8f776073030",
+        "86e167b41ccee035b62dc53a3adf6c2deeb75aba0c8c334e7689fc53cc26eaae",
+        "689f469b5d5abafff5380f1e130b4a198b74cdf9c9e89b5dbf6107b9572728de",
+        "b93e6be3fd68e18c3d6d4f79e378874a0784927e97a871d71be079c482b5cdd8",
+        "676127b8437430018ac9d3db958dfc231914f25c8636a54853a25a3d81c5f705",
+        "134d401c5e1f586127dcde68fa3a0c2d910c89567578bc2ecfac6d8df7c4c396",
+        "ccc8273eeed99205003b7af1f95c04b85962307d35f8ba353581eddb7c35bdde",
+        "458cd36f540ec8e2b151179a76e2cdfcd2573748f690ebba8edd6bdeed3d616a",
+        "5a37f6898ccefcc10fb86f3169b5d818d8c80e4bac543351ce21a6b8d1533a96",
+        "1e6d13e48330a594204c543f8067f61132ac57a74f755ec7aa32e4b82e44c1d7",
+        "f5cb7c607edd39e2cca9975674fdff3f22febdaeeb7f85f0f11305651bcb138d",
+        "f77aa046c3052e374c1c664a73e5c9db37a5e3a0540498fed15b3f75cb04aca1",
+        "a56ab9618ea95eb3c3846d300eeb2123aebde691e2ba788346ac07536d7f4800",
+        "9a14d94f600056789ce19149117120533b4481df8a824ed73d2c802c0fdf37d5",
+        "4f728462893f3b2e40b5f9925b788291ca2b9dc9fcdd06c0f210e4adcd7b4e5a",
+        "22dcddf1287457ef59a9903e5f7e311184fc0738e32dadc14c4714d88137239a",
+        "1429f37d96127f56f7dab21a63293a5c998d82f2599d8abf3b162fade533229b",
+        "8fe97f40f5b71274b4f55c551dfdb9c52e754504b0a4f0e0e0e20d4f328a18dc"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_223_UCR_Anomaly_mit14046longtermecg_74123_131200_131700",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            146,
+            646
+          ],
+          "visible_views": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_110_UCR_Anomaly_2sddb40_35000_56600_56900",
+      "condition": "N0",
+      "raw_sha256": "5a48f9a72561b75d6bccd37c7410c6bfb298fbf86dca0938ece7ea24ceab5d5b",
+      "view_pixel_sha256": [
+        "76f061f1982391b7c75059fa3fc700159d985e24ba6e63eabc460577a7149bd3",
+        "5590d5244dbf14b0ac48b61d2f35cd6b71412f008c1e2055c3c3648612a7a09e",
+        "00f0baba7faf56ebc5747e52aeb6375f3191c120dec4bedb847e99038001c4c3",
+        "5c494e4ff7d3a993844f27fce14761ef3a0bd7744fdc8d2592b15117f5a5857e",
+        "69943988e64674d115f14010f01c3b101b8e4dfedc703be90b88aba9c7196eb4",
+        "e2d2d9a2d7507c0324d69b55689097c5259a901956cbcda55adb687017f437cc",
+        "433e3508214c6efb94a409e0e4b92331d681ebb88e894a4a04b09713cf4ba7d3",
+        "d54400b038ac48f91c4ff995451274cdd13bcae80b063b9c6147e0c851120ef7",
+        "25cf21718786321764ddbd80961b466d83134b18e3a29cc9628c77fe32b9f709",
+        "417c2542cfa6e99b5a29aba0dc982a0ea2e368dc9c6c615908c0895bc1fd5eb6",
+        "5c997e96e1504ed16f2f6f865d478ddb4e37970f2b14aabdce5aa7233eb29392",
+        "7e7210f41d04e1de6dcd71cb1365f82895cddfe2c0c1330faff3f4344b8b1e81",
+        "eada342ea9e87cd6f5a5787a08da1f9217acaf83d67fb9c1f829bedd4edfa34b",
+        "075d9f53205169cc77f9f5538b8337783a1e851e6f6b3299bb2f965a404fd15a",
+        "cb9a2ac3a67f8ae7f4a3316a3e536730d6cd2a8f563cf15541f3da3c4333565d",
+        "015f4f9a06b267302627f78ea715ab5f577dad0251ebd1ca964ac8eee790f736",
+        "9d066f6519f6dd530d7944471c15105118a8a0c24cf3bd97834f08ab93857144",
+        "547bf227834db3809a744aa61a4dc935641af1618aeea422918427942d7dcc8a",
+        "297979b8771ed4cba3730c8db2f771822bbdbcf7932714441e0397995bce5420",
+        "6bd759cf94154fc02873f01b4d04bb3d5e62f79e6b5cfa36088a316a022c047f",
+        "a6ad9ea4b4d8c8821cefd2c6968e1bd82d270e6c9632178ed18517291af65d16"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_110_UCR_Anomaly_2sddb40_35000_56600_56900",
+      "condition": "UCR",
+      "raw_sha256": "9866419c696a59821275f53a26bc8bb8b62d1ab70da774c61e0ac342a2a17101",
+      "view_pixel_sha256": [
+        "7b84c3dc86c4cf909e70de678d00cb8b06005d74df497375c0e0ddd44be920d4",
+        "d8539c067ab8c3088c34dce684c18ec2341d926bd247024b3a64aa78438910b4",
+        "4e2b2dccfdbf6d79295b1d4d63aa2e3c63bb5a1b51519b519bb74d2ba5b1a1db",
+        "0b7d6935f333b4566faf07f735cdf12d6c9314b459ad9bf0ca1610e768975288",
+        "05b54e2b211ec0f6117f85c3493597901a4b9252e204a1e5042bc9a0576d2fd9",
+        "985f03f3eec37ba1d40cf2e1cc69eb558693ccf07f2ba931120787970160b2e4",
+        "4e04e8ece7ee8815c5c1bed165e3f311f601c51ca5f1e1ce5654d9659b809c64",
+        "1e8f0526b9f54558e88b4d0429126311fb154807e6be6a1a4c0bc0fdadea8462",
+        "ed74bea44f0fcdfeaab4d99636e8c6d7cda5322e2a8a6c506290ca6a9a193a4f",
+        "01ba4954d63ff12d3f569af683bd2c23cdb0e6fb9ab11e53c3cea91f3c645cc4",
+        "1ab32ebfd7d69325d2980b1d345c8574ae7e952a4ebc6ef4459b8ac27b56c042",
+        "5c0430a8c9bf31b91041a3870c1b04ad73907f386e08b8e682a69449741283d5",
+        "ca101284e19aec2f8353f6ae3e7574596f59394e85ea1e7b60fa213661533b1a",
+        "89a50e4ab44dac6f90df99571dde89bddca626327b036ecd14385b2d14c85fc5",
+        "ee18554568b3b0b8bceacb1b9aeb2a085796e634718a9b442fc48fa5eb8e4cf3",
+        "a1180755001706da134951c312e7d51fdba9ef666cb08148d2274cac65a4c563",
+        "6b2df2398ab3cecfd65c850787d0ce89cebefc52daee77fd1414dbd50a9a697c",
+        "b674d2ad6bb4a1ffd96ca22298aaea1350b02c969e032f2e899a94bbfbf65d0d",
+        "1d70e4e4af7083e74601b408ca47155edbac49ce6f58bb3bbb5976e9c0162196",
+        "07539c331a3fa95e9f66cdd85d5ee6ba8482091caa4b5e30001c0e3175f075d9",
+        "06e4892ae63f10998a1d9b89fa25e3a0601691e95e2a8282be85cb21e1d9c58d"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_110_UCR_Anomaly_2sddb40_35000_56600_56900",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            462,
+            762
+          ],
+          "visible_views": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_026_UCR_Anomaly_DISTORTEDInternalBleeding15_1700_5684_5854",
+      "condition": "N0",
+      "raw_sha256": "09475b84a527b7da8daf4635d966a134601317dc39aa32e525e9f8476c474264",
+      "view_pixel_sha256": [
+        "1ac47d6fc30b9e324d857d785211bc7c42a769a078b5eba1de98d3dd4537776f",
+        "073b5ff7105ff3a8ef93b53a0c17c60dbd80ec8830c2b1a5bdb39d60c4b786ad",
+        "b70b40f1923313307c9ff5774cde8570606117dd0a3a758a3f775353e5de4e99",
+        "573bb8c1db37c6d2c77fcdaee137c08ed218220b17e47d62972ba1ed1a0632cc",
+        "46bf3525342b27644c614faea1ea5b026f1cbd5f583b111c99c2f6c4d255bda4",
+        "9c19ceee4195852d0ebee9eaa4c867fec5779ccebfa2603ea4db629f504fbc25",
+        "77dc2c7cbe55fa176fe6ef0c14a620b3bade94f568dfc0bfaeeeaa558ce6ab09",
+        "4b7b36cedbf72968f0226339902ef259f3e526999dbb5e35914f8587430b59b3",
+        "43f197c5cc696acae5bbc5b3c14236851056a4184ac79446a6cc6b0068478612",
+        "1b3a2a70da8405665d4759eb41d6a1168bc8f46b68fa697b5a7ad5caebd511f1",
+        "099b3c00d07df4ce5af0a43a543f7f20d3a9b8b93161a6407dcdbda058792082",
+        "4773434619254e23b5af4fb822234578118dc4ce657812508d42925f57a3ca73",
+        "939e547ec0f7785ec648cf29c286515dfd6968914bf3e688b7539915107f2179",
+        "01e557085bf0d489d05f350fe70aff54cba49b04a6f7df5aab4a832911740261",
+        "40e85ed37019c1e391918ef48037f42ebf2bcb6d9139acf1b35f54731f35c273",
+        "8104d5ce9a4c2d1826ac5d15b1359e3ca9f78323c6c1e3a6aa3fcd1922d14506",
+        "6043436fcd9542da0a13730d89a43ec36b32219fb2e5ce5c73e91b689895c608",
+        "33249387d678f663a60a39a202e7f1bcb55088373f9b4f095677f4a452d574a8",
+        "d7279b882db4f998a49e2345e1fc7aa84d90b86fc209965e3b2d9eb2ddb3ec62",
+        "e796507b035281f9fbaf064e4c38902343614cb9843e2f981e593e8e675c8477",
+        "f87ab4e984b9ff74c99821841739143038e3e18193bd8b1a3ac89bbd7e866d08"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_026_UCR_Anomaly_DISTORTEDInternalBleeding15_1700_5684_5854",
+      "condition": "UCR",
+      "raw_sha256": "810c98c948ca69f8c58fa9fb7b46c6b33f74637eea301bf58943d74f527aa491",
+      "view_pixel_sha256": [
+        "6d942c4c89ab9d0958db836d3e71af02889d8411ecf99b9f8ffe102b1fcbf40a",
+        "415a71c7b1ec6137ac7a4671d96dd3ba0fba59dd0398eafe774898a4be4dda4a",
+        "71f6f8f95379045ad724e7a62d1044dee9e0e9e779005df5c0b6cd9b2257924a",
+        "25550be94a699d21b8631ba7759082dee68984abeacef030a8e885fc8061b53b",
+        "d95ce76bcc93832a0aff6900e71a3a231aaeb419d615344e6969fb090c09ec18",
+        "26485fd776f29253c9fa84fb0bee032d7fce255cb2366f86cf76de5c4c25e00e",
+        "cee3e7439d58e2e22862e2220be86823ba4c395a2eab9d71819a5ecb549f1991",
+        "20caf1600f581559e6c314718a06ddf100da263271b26a5e90bba0cc1d1f268c",
+        "8505c303832f171d16260c2e06f6a60860580286699dd62342a753ecf1087d88",
+        "8021e23f9cef55097d8de76d471f1647b22e377807b6c5051328fbeea9d63836",
+        "dd89724a2effa80ca1561e224eaf408a19e676e31a9ddde7b6601fc09ecfc730",
+        "ebb46188f0a22a043159e2a8063b957403253264626184aa4615f9abbb806116",
+        "e0ee877080ef86cc318c8b4e24af40ee74a0164c9745d9e7926e7882207dc0bf",
+        "03bc31f9b25fce599cfac9c4ed7b2ec9341332a1baad6e9cba5f8b3c95e18f91",
+        "94680dff1f1749e81e3d81c447068aaff68b061b1bb6309688c5d16119ccf4e1",
+        "7c42ae51a39188972ae77b2606a3910c58b674f27b46c41b15336d624a5f249e",
+        "a20fe93883a30e93cecfe00ec4d9dca6641e35913e8725b594a8b677a5560be1",
+        "5a974c2264f1256b3e05a6e57fa7d8f7b77d3f0823e917cf7140de279f6527e0",
+        "e1a35b47d248f24cdaf0d13d9806a019121d137538faf2e42a44e7132f52380f",
+        "b8f0faadf314652da4ed2acb62229bee02b546350595d53d540c7333185685aa",
+        "175aa180bfc5aff6d6411f24ecfeaa6fd9d747a0512ff9d8b4a7ca683a86c8bb"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_026_UCR_Anomaly_DISTORTEDInternalBleeding15_1700_5684_5854",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            856,
+            1026
+          ],
+          "visible_views": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_088_UCR_Anomaly_DISTORTEDsel840mECG2_20000_49370_49740",
+      "condition": "N0",
+      "raw_sha256": "d3034850d11a0440c8289f6f90b085710d008182f5d033cd6e6018d9f65a2701",
+      "view_pixel_sha256": [
+        "dbb0491f9f5b98117f5b0143a5e5cc311f3705a9da77b991a9bb5ad4245908dd",
+        "48b36a753789e1a98782cfd4dd803a2f682c907227f4f701cc029e6a31841144",
+        "165e79e262424953f60bbb0b008ca23b001a631456814da1c287a0d278236851",
+        "48be674cc8d41fc459df18f27360c4b469f8e3230e9e672a1c9af2b3902c0769",
+        "dab01b465e61709c1eab73ebf5e8144448f3b49ee6d2fc5119bbb61fdd90067e",
+        "5dd936751ad5583283775332b7708477d333ae029aac30457f99ae4aa726b915",
+        "66e30e6eb9be916a5053fedabd2a2d7727fbab88cb51d34b5a312efbe7a0284e",
+        "04289aea2d6f26e1293dbfcb4940e8d4b623bf242dd2664c9a1ebadbdd111460",
+        "c17009077098194ab8e3c66856d76f0110a4adcc0552717d349c1c561d187de4",
+        "918878a5d7784dd0ee7b5a64f3e084d798fe7f9ab3f5f606acf866b145f7a3db",
+        "baa0f0f3b7f41c607e8997cc8e3c1e603c36f8728937dd9468a616111b42a47a",
+        "b48a3612184cba4a306b6d9245871fb93824000cb2d26d603774d6d52dadb5c2",
+        "e76d91af1ebf703131b54b2090f62018f0cbd33163349fd1714b08485af740c9",
+        "0420f3c9b6ff52116544663fa056d9c017e9bd89f6bfc74b05ed9920d5966940",
+        "c5e383839d00456a8a3236d7deff6e253ab949be0a853576d163258bdcfab13a",
+        "d6258d9430c3965497b015bf9bb6b433617f5a4dd76900f4ff3d8f3c5facf235",
+        "4a623ce3d40e64d58f3090908bfdfb1f14a226164dc2ca52dbad135288afa95a",
+        "589b6636733aaa3f9430fdf62c79e812198245c646cabdfb912d9b5878d76f52",
+        "40452a47a0eaea720d7f400c438965e5fba6a2301ea4b109c6db1c394de8c006",
+        "ba08041a656cb8975b73afa3570f87c33eefc2b2e3bdcf98f69b52f9fdce890f",
+        "7d2caef31181bb9e09b39685986665774496dcfcfa0fbba9737a5ac35e64537f"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_088_UCR_Anomaly_DISTORTEDsel840mECG2_20000_49370_49740",
+      "condition": "UCR",
+      "raw_sha256": "17ca7d4f4b8dedc79a3662a0d83784ecc2c7d8cad07768aa0e7e63d4a5168299",
+      "view_pixel_sha256": [
+        "dab636a8123bc8f5df7a95bdb094fdd4ec938c8453505af0fc2c62b8bc3f7c91",
+        "ab496599995f11990ab4b569704e69671882aaa73b085ff6066dd143a2e8cb75",
+        "182b2b5ff6b6e0aec1b6eecaab7dacd76bfc9a637c7f297c8d52480d86986400",
+        "3c9c6a5659f18f9fbcc40859018cee24c40af1ab46e1aaba9ab8162be31e05e9",
+        "4643605239afb66ed13ac6381c4953c3257cba3a24b2d0c66856533c0a50d36e",
+        "c403d173c70c44ad8b172e635f53b4685f100061aa607b9cd9db463e500f74be",
+        "45490fb9c4dd8c528b1336c108fec2010f661c974df27ab5245e60d3d5d65692",
+        "5ebb30387bec35f7d075b0104a2393b17488dabcbd0e858d94b4b74d2c65f8d9",
+        "2e72dbda88c1448f3d845a4cebebbbcb7ee0e4a6058e51636e6ca664630f8705",
+        "d31e831f52a4536a2fc23de81ff5c11e5ed203add3990525701129fb56b43001",
+        "90b16b779bd929f5a93fd0ed9765aecffc62b1eee3cee6a533445f4a3d541f55",
+        "fb7106339de547e0f0fc050d5c22520572c7cc8f3f442135fdb5539dd9aa7030",
+        "f8e1648fd2b7fe1ae59b5a34ed2e667101de809969830f319470a51ce89084ab",
+        "d3cac7f0e5bc91b718155179574b4d22353234c3c714500da9811cf0a27e5e3d",
+        "d109bb170dce135208e49d176bb1a540b5c9ad336c3f88429dd8c1a90e086cc4",
+        "554dac7a0288a1fb04020b90fb8cd73b7c3ac17cdb61ddd6698bbbd1d29e5746",
+        "3d2cfa6cc83ecee9465604879a39460ef9546f33b12bfc232af035e8e67f54c6",
+        "5115e080313375469a35897e51b8ea32fb9d3aa4bf521382d9dbc11e385db524",
+        "ff92750982220e4365e14303542daa975798431a21219bad239b0fc74170e753",
+        "782a7a87b8357e62b3071dbd78a9b06aaac60d6f534537a2c099508c413d6b9d",
+        "83016eb41bd47bffacbc48a94efa09a19640a86ec3faf2ddb6f6fa4cf69981ee"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_088_UCR_Anomaly_DISTORTEDsel840mECG2_20000_49370_49740",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            827,
+            1197
+          ],
+          "visible_views": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_163_UCR_Anomaly_apneaecg2_10000_20950_21100",
+      "condition": "N0",
+      "raw_sha256": "f8a617094a4068ce04158a5262ef58d8ad9dd882425ad1e892bbef57def68a4a",
+      "view_pixel_sha256": [
+        "c39129926a8d0feddd5f038696de86ed8950c798fa1349950a9a0b5a2908849c",
+        "f1b895784cf0acc84a452aecefd6cb9054176e809c4c8abf8f851a660ac27cb3",
+        "ff98b5ef8e1af230a7ae0beee73939f21a63abbf35218248511740563bc8c8d8",
+        "e536568dc068199f38056c19a317776395b2a59d39650836cbed3ea2b4530393",
+        "edb9128e8bb7a53374d9dceda8cf68764abffa1b7de76b7eec0f7f5b99c1bd52",
+        "07c64fd611abcc568dc8d226bae02fea27d293cbf6629ed777d28ce118fda2ee",
+        "55b5a4c05f95b73e197b86aa5f53e933af02a49d07358ecdd008ea3a493307e8",
+        "b41eff7eefd080170d673cdaaf866685e387909c622c469ccb45af21c7acdc59",
+        "28316ae5dfb726114c8f80f3a8cb416462dedc26c0148321306ad96df0ae2aba",
+        "8450cbb6c9cda96fb71ea794efe39ee9368fae94888a5565fa04e64edae5033d",
+        "b295080b59ea784e6a9af5cf5ee98685c8773bdd90e97fddb652d44fffe9274e",
+        "a4390ec1be4f8b0b1174ff5b9667c921dd1ad0623f49926dcb9affdfd32b45f8",
+        "20eed27e84a4b3c2f5392f66f365434ec24b9d198dabcd2c78a99b6f8604e45d",
+        "664bc381b583ff866b8c55553efca33c1ac1f2120c88b71194823f769384bec2",
+        "a6e8c27b4b378bf0ffbe257913e0aeb2b7bb6745010263a8280140865ecb0a81",
+        "1efdb834a2eac121ef0bf8f9264778c2d6869be856302ce7c9adb66b9a2a095f",
+        "310c41de65813a43f47188a4aae9ca6f1ce68dbc836b1a1cff9f1553aefab943",
+        "62ff05c257f5dce412293358fcb07582c9695a10bc3a6c465a60185bafabf832",
+        "66d15727a6b4781b720ca0b9fb37d9a718cd2c3b41f32c619611d41403da8d2d",
+        "98f9deffed7c8991f6e2c658f04347aecae7d9bc37ddfe4712379d05d343bed1",
+        "f76b103a007a6de35e2606693582ca68b87efda1b9f0a569c9033a6577762934"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_163_UCR_Anomaly_apneaecg2_10000_20950_21100",
+      "condition": "UCR",
+      "raw_sha256": "53066d1444287888814a4dbac54cd381d32d49ecc03fc3383b81cb98ef7a4351",
+      "view_pixel_sha256": [
+        "12f6e8d07d9f33cbf5b3f5d0dfa3f36f5416d9f905a51ba5d88715d791f71e92",
+        "840ffa4d7edb304011ecbc59abda8fe788ba71b359c6af80268ab3d62464128f",
+        "ec726215b6235e733448c6ed0cbf5536f2269d394fbeb2cc6c02b9bebcb7c11d",
+        "5c52f6044c35a844e13e7651980ba8a44a8e253738a1dd69b890522fabaa2ee0",
+        "ae5c9355588644732f608d9892e2aa123d5794e97e66af3e2ed25ea540731aa8",
+        "ffa85933d5103be0b1008fa016f4a5bf88d7173ed39a2fe092a21153407268ad",
+        "9fbbd70dd5754da79d8c32dfa1f9feb3a3d8c930e82095349bb4b6c60169b92a",
+        "37e91efcbc55a69ccd34dcc72d194f209ddbad264dc64fcfab732fe60bbaeed4",
+        "81a666fa676c3fb80900459d140a3b784efec417ea47434527218c99601bb6bb",
+        "3d9fc027951a761a434959d5a1f9291e2863684ed537346e73b51780d152879c",
+        "4efdd2f431c8fa8d206317c46df1a4d64c75bbc0e31bb311f6c411cad2d1ae70",
+        "620e4748d3e781ff33153e1504887f5e83a28f14daee8327710504f576631eb7",
+        "eafabb667fc2fe43f0b606d9c587928d5e4eef75d7913e4a0360b994411f013e",
+        "e0de24b4c7d54d4b7dca61499d855695a8f762910a35dca78856792a7c818347",
+        "fd027a6554efabb62367e5d61431fd1bd76fb211f68a7b9d6f81088972b4e695",
+        "23cd53c121c5089f1220af2ab537e25a4d0a2e29ea3eef21e9fdfa7ed9cecf12",
+        "64d0fbc2da3906d584a61c13ff84f9ae63139e4f95b80739e7e23402f2108238",
+        "cb29054f9d680d75adda43761b7a4810a45fc1bd4ba30c23293bb945e3594de4",
+        "f38f13425fee0759a6c2d2ab8d32cbce14563a0ae78d0a365276298288903690",
+        "ac02b553685cc03f1f21acd2b5ec9b6e5bf712263076c0a904e2c2f924342acc",
+        "1616433d97357481d2a96f8eaa17b6390f965213a108f0317caa4f8027d00070"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_163_UCR_Anomaly_apneaecg2_10000_20950_21100",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            270,
+            420
+          ],
+          "visible_views": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_234_UCR_Anomaly_mit14157longtermecg_18913_24600_24601",
+      "condition": "N0",
+      "raw_sha256": "51ea7e6c053e082e4dd256f7abb2cf651ee0bcbae7ada5a5da994afb0d01be62",
+      "view_pixel_sha256": [
+        "e9d2ed07fdbc53a82ec169824c9e4e2d37fbd018819d18d14e0a7d044a7a4cc4",
+        "82510eb1f54988d61266353066c87eeb679f73330bae89691ab1c8bb4ded979d",
+        "315a517698698072bb2b923674abba71954d4294a2a8b5248a74cc3947dc2b7b",
+        "9dde692367752aaf24d094793fb8c9e3cc3809d5c65b5f9dc7024ab2d578a545",
+        "cb1f7d575a1f484bde5328c88580b69dee9d2c731f494c4b3843024d4c6ee145",
+        "b9ae33c83dff328816542ced3152618577f6b39cbc11bd3b071b94f375e0cc5f",
+        "321b315e233917aeaba15588c23bc7061b9f1e9cd053bc40779d8ffb5089c7eb",
+        "75e6587e57f481529434a948e058b1c6c7da31de963dc5028583327005668da4",
+        "7894d97906703df3b33ff8dfc7243596d40e233221caab68f4ba2bdd1ae623aa",
+        "9aca7fd60f69ed264e3f8b488699ccb761670c21e0512692836cb2344ba33f4f",
+        "2dae518765dbf9d93d23b8d6aec199c328d0658ae40b029be78f3aa7a7e70b2b",
+        "5cfc04178b2a7892efaab85b0db8072495ec337cc931a59a62a0332521df4d75",
+        "ac477efe71fccb81b32ede28baed043d6b5f5b9ffb0cc4151573641297cdf7dd",
+        "c75ff0500a78d463179f5d5816cb5d7e98717112ec09b01ddfdf2b0b817b3b3b",
+        "bdeb927eb07b87f8b5d9409ba1cee50b25c6b04c8ebfd375558af6dc9f08922a",
+        "2291754ef68aa992ea876073841f835378ebdd977659fbea47376b07c58d25d7",
+        "5f0a9efd0ee69fcdf8eca9ee94450cf888e4ca08f6599704bb146c765d7edb7a",
+        "3f964e47b9b9656c933de18bfa8741b5c5c2580cb1e193a5de9285f40c7b0362",
+        "a1080c95d21a817c94645767e1776898c296bd84da5035d9db75e16c1bf89890",
+        "fe3cc713f3624d0c476b382177c947b419519b0b81e25b32bdd38e3ae010ccb3",
+        "8d81d1b6fafceab60be0fa893aa25c1fcc6637e17003f021a33ce08987426380"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_234_UCR_Anomaly_mit14157longtermecg_18913_24600_24601",
+      "condition": "UCR",
+      "raw_sha256": "6852b13e24609b15db4fe6be95fda69958c38c8c2ac31c4557e2bc02859ffae9",
+      "view_pixel_sha256": [
+        "eabc388b90ee3fddf5abd453b390d309214af497134f2c346c72a33bb674daf7",
+        "e96f91c6af20f91c7d5933fbd7f97316c0fa0c7ba069fafb94cf26352d750b67",
+        "1c5a2ab0f524bccb397c3ab55712a28616ceea80eba8c25f204f85e8270ce66b",
+        "c061015d326287ea58436f7882c072ef6e1a8ec71a517983612a25dc72c00684",
+        "d248c78d4abef0d1588040c564ada800693db7418d7c41913903522ef37fdcc3",
+        "44b1618d66addbb5fd7f451404de3bcf422ea6dda92989b41f4b4b4f684ad472",
+        "43c5ef9c4edecd231ba0bd38bb7558773e0cd0919bd0c42eac4a20133ef94773",
+        "43927e12cbafb7d5e8d4d9d1c52f46d108482c79bc5743b18e3388ab2770eece",
+        "cf343c115c952fb114cc1a80a8b07e93c9a1e6a49059217b1fd203c780ab3f53",
+        "cae56643c563fb767229a7ecec837ba5c403caa3eae99595dc5118b7fddfa877",
+        "3146486b861c8b749f53181606cf8714931fc6b0a2b67cedb0b04e3194e6eda7",
+        "151d0229d217357e4d5fa9f25829f63f23907d5eb67116123b471c908c6952e1",
+        "150a7d72913e084e80c08ce0adb78b43463b009110e353ee516c8ff481597c17",
+        "251142ba1e921d6eeebd7ac90c862b20696db49770885a882d9e8899fc2db0c4",
+        "a162ab28c9ece0716c0b6588ec58a768d0294be98fdfb9c1f7db0244e1a4d50c",
+        "f8fcf6219fefcba025c923905c2e5a869a6a40a85fd8a80b749fa896b30e6da1",
+        "d9ece8d3989f0a2fcca115029fc07c56eef773f64dda22cc3e73d369e187666f",
+        "14d0fd345f8ddf8d9f009a6b10f03fe55d6990f7d4b43d4bd4a23b9209274d1c",
+        "8666ac26d45d5b55537c9b25dbb571c79b4f36361ca44f7724c6f5d2d3cf0148",
+        "c24b028d111e8dfb94caa07167d642d4b099ca04a010c230caf28b558d6c4fce",
+        "05f87e3b91c8db133f932999340e7702f0140f91ee84d71d9e043f3fd7cb5d8e"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_234_UCR_Anomaly_mit14157longtermecg_18913_24600_24601",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            1205,
+            1206
+          ],
+          "visible_views": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_147_UCR_Anomaly_Lab2Cmac011215EPG3_5000_16390_16420",
+      "condition": "N0",
+      "raw_sha256": "af915849c0a2869ee21bcc60a214adaf4c105adf85e4649a0afcee6ebbc0d43f",
+      "view_pixel_sha256": [
+        "0f9aec3a679f7afd23c8193de9f2d9e8a0fb28e05134b303c8fdafec5d063276",
+        "818c9837169e15cb155ffb4a7b5a18e7d23756d11df66e496b36f2a7f2c4b8b8",
+        "d9d10a34665dd0ad230e0f3034eb0ca62d94bd5d42d38a65ace33e228065e1ef",
+        "39ccc5d92af380fb57ed2e2e733880591519a914849a95bbaa8a64737fe532f5",
+        "e833a71c5d67e500aa3d6fe0e79fea72ce054c6d4d2b3f1d519c4470850c8f37",
+        "843c03a59036e90646ae91367b62c659d0e23af11e94e3436558a06737c31e80",
+        "67663202a83668b7536b31f42503b153eae8072d9ebb54b9cb5be27f531fc069",
+        "9c858a38c63a9fd259957f1725e0a2ade8a4d3f3dd32490380164707d56ede46",
+        "fe6f18c9cf00529719d2d394df63a79e676ef407613fa4961fcb99e90834615b",
+        "10dc27eac8b4ee34950e28c39866302e348015c3db2e381b726a1fbf802277fe",
+        "67ca49639e6f61af4692fba22bbdb944f87671d34cbddb4aa14fd811e08c9dfb",
+        "b2be78c99b3b545873175581c2866d46c01c9bfc4b097e573bb2afed540fbadb",
+        "309c4d13ad96bcce4f50f2d313c02b93756be9cc753743a8222825b1ff78108d",
+        "1d33cd56c167d350cfbddcacb11e561a00c33399434586fab1d5c9a05a878165",
+        "5a5be0ede8c2675c21978a6834e57199f1d1090abb8c04bcb39cb1a5327d3416",
+        "fde5a3b066b3ef654e5b10d1508bfe9b921925296ae13e6745ab35c0b5b2e943",
+        "b88d95c143fd5f49ebaa9048cb8c7936fdd000351d4fd04529232d39cd939e9e",
+        "a5a3010454a3e72f659c6b9cc2881250f579b4714a23d842bc95ba1968b4bfe2",
+        "027f50662ad88c31fef8c8776e99bd04344f3cae7b4788585cf8a746df80228c",
+        "01adcf6840804340ceaee2e5a5159e9faa0661fab0f8b6f140a6cb89af806f17",
+        "412d01528a3dca1a9f8dc0756b97a36e12ab1833971fb8d5bb5f6211a8493a89"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_147_UCR_Anomaly_Lab2Cmac011215EPG3_5000_16390_16420",
+      "condition": "UCR",
+      "raw_sha256": "abc75105d65e749dd6b2a0ea7080b2439efeb4ef43158f5804fba5ff9268ff1c",
+      "view_pixel_sha256": [
+        "9b75c459d7cb24bb45b40e84ea81656ff51977ee900e829ed430948ab2bf4a79",
+        "1626c0dd07d6ae5053bbb462965f65d5e5786b50c551cca9923c5f1df2a511e6",
+        "04bfd0379fadc4a4a4d4a081fd0015ca9e302c59a93f07e9d822bd1d6af2e5ff",
+        "6a7b5c97d70d6ca177695866332de70c82bee7e8e8e98d2e63f1e4fdd78f329b",
+        "28ba78d9c56d31c70731e4a46c6546fe97dd9fa945e28a783fa0bb7553f83cc0",
+        "7ecb1a91441056116978f7cef58b2f7ad64a0e59c20b740f88a1131a9abf3487",
+        "033f20ed5969664c0f159848d4b4cb671bd56c8744ec5780eea5099443357747",
+        "94ffe04b3db7e3a3a3c2569eecbb2e70f5391067be7d8f49789908548a61ef67",
+        "5618d0f25a03d622870d7bfab4cd526de9822393a2175b93fa51bc84b8e177be",
+        "16a08bf512684ded5f3146b4c502ba90494fead54d74a3e1f61322e9b042e635",
+        "d0f01533c811ed29b075575d6d736402914461586cd94d66548063cb592ed9f8",
+        "509167d8dcc2945f5d0b16f6959e8a348425304bb318ca8e4a329be53e680e74",
+        "fac22fd7f935742dd67f240f2839df45b1e0703e44d0d40b045aeecf1f809d22",
+        "30c367ad9aad0d4243a859eb80f3cf1740e09894f292b25d48dfd64fd27d8d06",
+        "68bc6df8a2bb199087270070f8d383683f103b4a45bdfe829663a6cb7aab65fd",
+        "37272f3d00e1c52c87bce2b48be4e043b02890a8463f3d11f0c3a130183c2544",
+        "520d035fb7d77c6003c2ffef9ea76acd9a1ee83478d0a84218bbc88961c7a0d3",
+        "d61c753f915acf02da16653f1a0c8cd69372139d2b9868f4a1c1539b36453f3e",
+        "9f165815c5ced10cd76e1ae729b38ccd898571f756af54268fce3681f539acaa",
+        "5d9bfb767ae1f4fe10eeb7ea8b1e72de556cfc1f8068cc2d0c99377533c435bd",
+        "4740c1bbf048ab749b239a18829fa8c87a4608ed5ded25709fa2936b1cf9edf9"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_147_UCR_Anomaly_Lab2Cmac011215EPG3_5000_16390_16420",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            242,
+            272
+          ],
+          "visible_views": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_119_UCR_Anomaly_ECG1_10000_11800_12100",
+      "condition": "N0",
+      "raw_sha256": "268de623d7d6919b1238da9e42696493d63ff6307ac256ca3344f0c9e85f3dd8",
+      "view_pixel_sha256": [
+        "2af0912e505b1e6690ef8957ff1914ba71c027c5880051a326e87b9076b9a1af",
+        "a40f4ea6ad8c1e1533dcb14ca21716f7636f54727d30a736ce4e01f133878996",
+        "a7b1b2b7f7a32193d0732e4e7aff607b8ec941aefd2bebd2d01c8144ba723947",
+        "f925cb41ae0d0e3a8fef9dcb8c4d72746c8eac6359d8afddfd6eab4b121a2cb1",
+        "23c9968fd5e6023254ce9f78a7a146f3f833b7688727e124147fb523972f3dfc",
+        "5867ce9668b4717b9fdb89ef364dc2db85411430b6bb3b1d5e927ab7a281ef67",
+        "a47a13e62464d44bcc0e2023b24fd1c084ba36d77c740708421b394d7c7237e8",
+        "3beabc71f3af3fdaf2bfcbc4d6d561b5ccac59fa2dfa247963360983d5813e11",
+        "fce20a94a5f36dc064694a23ee9ab74bd6090c8d544814a066e4e9145b483411",
+        "2ea5d785b720d769370a74694a029015032869ad58ad2f2c8d24aa276bcf8dc7",
+        "fef7ed9e47701222d43d11152ff24e0fff52c12ae35b15f819bcf185a6cdf8f5",
+        "403cbf7cc24dba658529ba914855fa389dd0f706e42435987502648baee57db3",
+        "95d5d443f4ac914e530ed66fec6d99b081cf62072eda1c9da3aecc6e5cbe3203",
+        "f8449ceba4f3fe3b6f67ab850f5f8485c2f1ddb64bfd989314e6913485931676",
+        "d9deec0025ebe81f2dfdcfd2252a4922efe68186a837d05573b5d21daef0bfc7",
+        "5cb2dd2e1109fddcdc39c536b99ad6ceccc2d11fc365ed6fd90f877f6dff5fd2",
+        "632491f66914169ebab5b20e1ca4e87da51f331e2416e17f8cd398c6c5234ef9",
+        "de3881feacbac2c477294853591a71d6a973a4e214fc8d12b3d83bc38893f5fe",
+        "135af653b3bb3fa0190708e8a7a2dd95b3d692660605e2f493539e599fa52157",
+        "542df17fd40291abff80bc7f0ba8810f55576b4e11f60cf0c5166bd5fe86d628",
+        "520a56e9563a730443d80733588c59eb8e663682462895a6e53cdce2f75b7df0"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_119_UCR_Anomaly_ECG1_10000_11800_12100",
+      "condition": "UCR",
+      "raw_sha256": "b475566bbdbea2bf66be5a1d7adc4833a1e8c1dc90ef0d6e5983aa348007558c",
+      "view_pixel_sha256": [
+        "62a9b0e2d9ea643a23d3b8385b980715142dca8ce0e755fc1fabaa2afeeb4f7d",
+        "1ccc9dd5ec501272143d6f636ea2d2a38cb55ed8853660370c8d1caa53ac248a",
+        "0bbb14b73e601d126dac2fdce28b86791bc886ce04269d6330bf30040e4d779f",
+        "f398b54fe2008c1b6f6784210bb06b7e6e997f6fa899e982bdc91c2b5c78b30b",
+        "7cc5b0b69939544a058d0fe7a2a58fd8a2dffcd6d5b392a6fc7cac3577bbe8fc",
+        "6a37c641913b795b87915da4d3c915583c0ae0cd0c947029fbe547ea91f187be",
+        "0bcac1d6dbbcd2b3a98bb20dd1179784d73ebc438a612d4562b657c70ca8280a",
+        "730cda6e2c11f253b40d7a8943a76ef32d74a751fc06897dc7cc27a6bad00ec1",
+        "df6238176beff7f0e4dc2462e68add2bb063f15e62483e510148648d2c7d7c00",
+        "efd02957be10611db309eed1600a47b55e964005ade422f34f6e3105cbdc7d85",
+        "ceb370c8fabdde9bfb8d01f1f6f3c6b181b7c1511ec723803e55c699115eefd5",
+        "f2ac4895c7734b7b10baf168d0cb9ad1df53dba9e2357f7eb5d4e1b429140047",
+        "39f379d85279a8abc0d3328eb4ff7c4eeddd6ac386f857a696b1639d4b35ccf9",
+        "55f1499ddac69f72ef70ee2dca876a06d21609c285767af789ea6398575c926d",
+        "fa47badc159ca9316ed0e9d43b3812054ef09624438da39c0a196827b4dc28cb",
+        "f1ea15c355e3ca8410a19e9e4f0ecebba714fe84863aba469f3234f0d2af11ab",
+        "8e2dc4bd64ca1e519c28060c68f05c072f1cf69d95c3321763dad6b785f7177a",
+        "6fcae3eb78609820b3c94bea728d286d12bed4271302a1ebe1da3f66b570a996",
+        "084bf004e1e802bcb1469bdee996ce26abc8142d29df70b11a9d0cb1f12afb04",
+        "ecd913694f47f6c05f7039d6b723e6bf68134f71115e6e51c49541389bbc68a2",
+        "3bb80b1b7dfc833109fe1e2e7211ac4daeb055065a9cdaf95ac760e4b39a820e"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_119_UCR_Anomaly_ECG1_10000_11800_12100",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            388,
+            688
+          ],
+          "visible_views": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_205_UCR_Anomaly_CHARISfive_9812_28995_29085",
+      "condition": "N0",
+      "raw_sha256": "3ac3fdf56a1189cd1dab071a3540dcc2d970188fb141cbf679c3160b39776b8e",
+      "view_pixel_sha256": [
+        "1f6d14f6446fad457b7089d0c6aa070aee90ca8bf84071d903e754a54c12311a",
+        "9dadf4e9685a97cb70a6c94d6dfb5b263be7026ccc9b6e62887e283915cd40e6",
+        "8d5befe3868e0a84d48a939b55354cc07ec8dd5ce8723d4d2ef4c1707e92a66d",
+        "4143b2018866a8894671a3aa5411ad28072e5b877924a67e853fbccf7e14d0de",
+        "3a867a725e6578e4687f863295ebbc38d317898a8f42802881154dc47fae468f",
+        "27f378655b0468f12e1d5627f8b83ba7509b296caa4f33cbad24993ce31372b2",
+        "47047ceb6475fa475ae1315bea53e33f9fb90560bb9681f6dec58f211fa8fd4d",
+        "61f65092d227bfcdee637d80309ba2eeb1bc4a967c699c790e6c9f1e66d8f208",
+        "b008f2dd9d715226590084f2dc3034e9bb089f6b2b9d60208e98292ac5810b3c",
+        "0aa2bb03549e7980c6fa261fbbf243574abfd4d8709e22db416fafec1ec5d752",
+        "d9b6bb70c3925bedc291d8ed0f90abb225ca63bccac0f066022633161875dde0",
+        "47d45712a156617e70e58d3c6ff3d86c44057e3e9d0ee0984d9e65f004b51274",
+        "583390bafb160836d915cf3007e7c2f6c845d9d6bd1916273e055085076ca6a4",
+        "aba62b04c253092c626efb71f5306b787e299fe2a73fb740b2c139a2c506ed7e",
+        "fc22b65204bae03e23cc91832605e0bf3fb6e8abe8fff9476cfacb440e08c5be",
+        "731ff42466ea2f5e4a135155c40456d48601851f7f28b5e990d9fcfead0bbfec",
+        "0635e91e1cc919f468d16b5ec10394ccd0cd813b9361828653c9421ea90ba508",
+        "c9815d83cf14b73ec9d627d23682cfcca9f8a5a68a11ef28b552dab914b8a84a",
+        "88e89c705f1d658d2e8275d2cf597d1914d54554620a2129a5709b0a20e52611",
+        "d0bb670acff9873819ca16885d1ea5c508d590fe8b93f0edf7115c6eabdb208a",
+        "ad86fcf8d9529f9e625db525a08368f6b32ca9972d1d2cfd6eb04a087d1cc544"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_205_UCR_Anomaly_CHARISfive_9812_28995_29085",
+      "condition": "UCR",
+      "raw_sha256": "590c0304c8222d81c6df296765a3c452f3a795ea1d470331896fdcc99d06b1d6",
+      "view_pixel_sha256": [
+        "69bef3310f69c6934252c9c06ed5b835cb18dc2182c776715a75b61540ea6cf3",
+        "4fdb688a2d199c7e53769460334df01bcf14c90be5225c1bbba8a6d48221814b",
+        "ccd1813911def57e653dba50e2c6031956411808299d987fa4f466cf9e0a8690",
+        "1bf42339dbef1db9bd3220bcb336edba549c287458b0684b28168e28ded5abe6",
+        "5e3f4aee1237d8154b96dba61705caf7614aba8ff4ccddf95542dc931d77100d",
+        "ee07136f836cd7f09ea12087249348b3bf1101ccde4cc4108f90b3f30ee20d80",
+        "95566eead5abf83350d9c0d450e07e45ceb1dcd2ae75c18b633863bc4748f290",
+        "d3f84ab62fe93520c6a30655f92d62ec9470f675d8ab812f9357f925d31f3b5c",
+        "1f62d3c8e8fb9b4062413206e1114eb063ed83145b37d12d5d9a93932f9273e9",
+        "7c9376d3cc53c48437ce13f64966f18a15dafce1c66b927b3358613806f8b2c7",
+        "0f12bbe4509076354e4f01fc298b16312aadf3f545e854530115c5f4faa79ec5",
+        "8e05c217e46c5c5dc5f1159fc3760b17cc06c7563c6d103991e8608129ecf817",
+        "aec9c072c8c119d44d74009c895bb351d3a5b56bbe37ad7ac2005b700244c41a",
+        "059d2d8102e5f601fb241087de0f4c7818ed72eb44b0763b6a0e2998988a38bd",
+        "a4627cdf9d7be680b6e479062c9489837d3050cb361b77324a7c2731c4a812f3",
+        "7932ede3e070f1cb6056488cb990a016628300c4daf48a038244c590deeec4f7",
+        "c388bac08a1ed924199186f2d37db3185543ee513c2d666a1492a664a6583b54",
+        "5aa02ae5ec5d792325957a2102a53defe572c3858e24738a03891d78905a42ca",
+        "acf60a50155e79e90ede4ecd5b964aedfc294fc5a7964e2b766f226221d4fe77",
+        "7e481f3f46755664a798f62220365a77a5ad88b2017bc322f236a821510c34b9",
+        "4ede86ccc9a87d88629eb9ed2f06c5c65f3982eb80dfbd6253c6e69cf1de884c"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_205_UCR_Anomaly_CHARISfive_9812_28995_29085",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            551,
+            641
+          ],
+          "visible_views": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_069_UCR_Anomaly_DISTORTEDinsectEPG5_3200_8500_8501",
+      "condition": "N0",
+      "raw_sha256": "2125c452102bf55b0307e4ba8625a967dd4ae7765fa46910cc4e2ced46a20b0a",
+      "view_pixel_sha256": [
+        "0925e27142bdd37cbdccf617cb7bde5a86fe1f82860bb49ce0416d49e779a0d6",
+        "2db5f6e0b621eaa9ea5f8f5df71bb89e1a40745c8de52bffb38017055d8c83e2",
+        "0f22e3135a02c064849819c94774ed1a1c9d942839477cf3d841a1bd558fde07",
+        "d1530cc0dcf2d727e98d9e6c5cfeb7b6b0d88c7a0f3f54628314ec07ca24b10d",
+        "b69899a931f834f0462233d9bf2d1e409687ce2636c1016439fa8eda0cf3937b",
+        "a899b607f6bdaffd7852fd054c327f23498809856df904aab8bb169bfb732713",
+        "b261a932c8fe67f536dc9a214ea9bb0a510160f5a1262499255c4c9d8e0c480a",
+        "4e623ea483a0a8bc36b6e801feee4da0f9473c1bba8387fa96f818d2fcb22c07",
+        "220e47ed85aeb3454cc6b61a1f80a1396c7aae3f8d1f25bd6786e55a24f3ae6b",
+        "ce0c60ef57abb7ef991f9dbd6769c174370c7123b2f979de07a187ee70f4528f",
+        "c4d4e9bd1052711a334d6bbccc8291382b8e9cfb76af4be36af05b8ea6c54a11",
+        "c0194ba6480c83f11cd8fd667f9ae2a6efd23ee44192b3747b63f0d4133909de",
+        "c18cd826cabd89dee3b7de7f537de899017bd4b44caf4cb88a2ce604c1b0e4d4",
+        "df9cb08661727ed4a6f8b754acf3449c6393f3723e26afac655515c6ad571564",
+        "97a4607cefe5269966c9b56a784b6dd87ac39edbc26c93c6e73d3bfbbd712e56",
+        "7ec7c3889eeef63eb1da6068f4d10ff964127c655d138a4178af2fdd5dc71508",
+        "6eda7bcf969a28efdf35508bc6281cba29da58afaa573e3bdc5b5f1c40d24f2a",
+        "295eb0738d69e1a81488b44dba68afa3aebb002f104ce1ec99e67822cc5494a1",
+        "e4997c5d84a2c55a8894bb5af7fbb353466404227cff6a3f1c1e2070e16c2a11",
+        "43afc47c0150d2ea7a9f18d4e15e0994bbcbd300d8b12cde4bb80d9a5e42296c",
+        "d2250ae0738849e1a059f92a4ee36cca165de8b0b0dcf74d72448b9a47d8feae"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_069_UCR_Anomaly_DISTORTEDinsectEPG5_3200_8500_8501",
+      "condition": "UCR",
+      "raw_sha256": "4b8c1478764367a89ac3a05b21e58895a9f7d387ccf8a10aeb07099a43c3c2ca",
+      "view_pixel_sha256": [
+        "e9a833bd814c9dd4bf3120d9bd2cd1dde470032837ae58bd06a23abeed024158",
+        "673266ea1f296b0eb90dc0c7f8334ea9a345b55301ea326a6f49fc9266695530",
+        "d389d8214d6e7d5949e0d3e16d1b924ae6ef7d81cf9d6cd6767ba58e1ba8811a",
+        "420ad3531fcb3e2d69314ad4fa51271b18ac354e2ebb290569381812492ae709",
+        "8876633e39c3033e6026a6cb4a5d3513a7698db737036243786f3b7d9e22dd77",
+        "038b26985ba06d4f7e11c27bb307c10e0a57b25555e79725193b706f7915ea50",
+        "6607eed212eb8805a6512898e8ca0053e5a712f1ce3df828ccb959783ec1b819",
+        "fba534017a94a90a5f481e0a5491713f77a564c6c653d97f5e4b8029e043a84c",
+        "915812233a5bf1d95ca0a47bd8849872a9262dc8ca5eab2c55b8d00d237ea012",
+        "1eed527c45de86b29f81ba8af31ae811c473b752b0db959c629c8b1f927ceeb0",
+        "6d84192c96dea8399734ed1fc6f88b55a425122a6cda73f984f10d32876682b0",
+        "dfee648e5493f49d20878c032a74845f8ce17eba2d9b944da05e2b7b36740697",
+        "24a1780ced7f5d0e46d27356a34208e99a4b6a68e00544a3b677dd2b436c1bad",
+        "493883f981ad6b144c9755f52fe676ae7b378fe34c8c7c075d2c8876a23bd453",
+        "243feedbcc826f31e7d1bf215ad98ae251e4fd0384daca0646c104c5856b22be",
+        "edb5d8fa969dad4cf2e5ea9f293a77cca12a2d4050e83ec97ac22053d78b08c2",
+        "dcc3702bb3f86d7d7f0b2644f11a348ce124b71830dcb4636db30a19445784a7",
+        "e5184ef722f00bd2bd29a73a12cd5ac2581c5c922dfd16aa754612a58dda5d0c",
+        "d16cde72d62c3a708be07029300f589b0b03a40c2a08413644dcfbdc7b22e5bf",
+        "a7a9eff6a9a428005d4aacd5bc979c1138b344d157c090a615ff7249a4614ec6",
+        "6daa8e71081ddd9a05ddbd5400eb78417c442c32844076f3043b9e32275909a0"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_069_UCR_Anomaly_DISTORTEDinsectEPG5_3200_8500_8501",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            681,
+            682
+          ],
+          "visible_views": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_186_UCR_Anomaly_resperation1_100000_110260_110412",
+      "condition": "N0",
+      "raw_sha256": "3eff5ece413827faeb2081f6349bc993e9c7307a520bb2ec0e848a4a8ab28a12",
+      "view_pixel_sha256": [
+        "05d4523291f4d498a7bedae9dfa1e2ba6bc6747369c250cf3aad94500dafe4b4",
+        "d5aadb9a8039294d4c78dce02a8dacc3e552bddb6d8cb85dfb6ce5842edad430",
+        "7168c1298ef5c0c1ea24e9f6c0b1e6862dde5671558b6d7b6927b80300d97fd2",
+        "e8450d4d65db11394c678bdb53e012659a2f857b8f27b82f02421517485a9e03",
+        "72c8921026f500c6af3e19466df11f1246edc1122076f0d0bae39e190739c1b2",
+        "9bfb4d54ab27791af8d387c1b8ca639cc3b6777a48ad0c88223ad7528669f1c5",
+        "e495683c8de574c289715a54f736b757771379bf60639ba5140736f75031a8e3",
+        "7f5dd0f5b2a670c9de13a70011bffe9bf10b4b6180ae4290e92b477ea75231ce",
+        "233846915c730bffc43ae4cd62d02c514cce521a467e33438a759cede4d92979",
+        "8ae4653bb68b4a7c59e99b24a133ab9b9231e70ac0e824f3331fcd4699b06ac6",
+        "7dfe7795e1a7bc8199737e25f0d490e68de1828ce0c58336487e52f8dca59163",
+        "bdc2d95294b7f5607465435bf3e507a436d65eea8183c03f145c9dc7782e5c46",
+        "0aac72b79616beee2d44f4e00cb8fb1957f40f4a606257b129afbe9a9d86ccc2",
+        "7f53b3b8a952c0afb61e9b22ce5f4e7c5188921ad0f5d7aea5ad25bb633d4203",
+        "9ce9d92324f1344130431c2e77517613ad5e3eeea0d096ab26b51fddedf872e5",
+        "8623bf129114a7302b2d1e789b2d87778b0693b6052d1f86e4cd36f3e622ab66",
+        "ce7712b07d0b476c06a3964e00f607d07a49edc3bc2bfe10d71c603351f80580",
+        "ad40fb952385b8707582309847fdfdfe3319a2647b4fa8a0cd9ed259b2925f4f",
+        "dde7e873340f6d0bd83b6467191a1e18b44141338be81ce72d3fe012c97fe4ff",
+        "c4105b88e703d7c7db75a11eb91bf4c283b7c6e0e61ffd4025caed3f02bfc55b",
+        "884f852018b71051599a9a3778303b58f0a47d9890e7f3aa07cfbb9e1f255dc1"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_186_UCR_Anomaly_resperation1_100000_110260_110412",
+      "condition": "UCR",
+      "raw_sha256": "b0a302b7e443e62dc1f2d93fd026fee8574092d453a7eb0fa6be9ec14f166b5c",
+      "view_pixel_sha256": [
+        "df4bf72450f2dd6eca89fb473757f0bcb855d3c39786e2c48f00fce2e05ebb1f",
+        "d338358b7595ce12ad7f01107e3dc80b9a1226a34f336b09caefe95b43346b73",
+        "a1a45d1488bbd965009a2210349bb97be694bf069300abec31b5a21891aa2e71",
+        "109adb343f308967755567ee38bbc70105777dbbdcc0dc014f32f64d892d6c45",
+        "5513dcc72d76ce8972543cb787d6e76908f63742e7be01528d8b3535e70f5bd9",
+        "ed410eff3bf9bb20c1b8e941bbbd4a28891c26d8853d44f76cc738e3e197261f",
+        "0f22a428d5c2cd147e86196b93aa4f113fbe725b8bfdbf98970c2531f4ad8241",
+        "48527696fb23072ab0d6cfd3485454676027781a2b36d8ffa2c80327be95a470",
+        "858352b935165e0091ea8b67278e10c0cb79fa912625ddddbe73e1afdb353a57",
+        "4a48f1f761d21efeeb4466e2a315d03565e2e810e75957b80b5ca648c0a80a92",
+        "71a2555340f8f86e497cd6f7d062bfbc18920da456dea48916658658adc0a682",
+        "3ef065b9c2e19a2e7648540cd235b14ed1f5f322438b1530d251bc4a1a336768",
+        "ebbbe644b371a1999ff4b039fcc3f2e4fc8ad8007326a24a546cef49e9e4604b",
+        "1e43f17a058ebca54f3fa5723287bdfc5a7c4864b133900766081a8a28413b56",
+        "a3d7ee7ae2683cddb921f44cc34f79b38b8ae7f6924909ccabc2aa0eaffe947d",
+        "fd5450a1f828e3d509e317184791aff037483a761ab2fa1bc0a739f3b50d8c60",
+        "7ea6d8d3e02de90725157f06e67659b0c36bcc2c797f899a33bdab41cf400f4e",
+        "c1945e325e2299eed70dac1d65377d65aeae435587e1275fe2873279f9482b66",
+        "6d0f0846672eb6064afa8750d8ea5d8f723f6131e7a1bf95cab3b7dc2c7a6d35",
+        "0d7f0b44e8f4cb6b763f6df35caf80121589521361a1cd368578f71d2e069ce5",
+        "47045465311650ce725cc2047e698a838c0d1823619964286ccd39f50ea9e5df"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_186_UCR_Anomaly_resperation1_100000_110260_110412",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            1122,
+            1160
+          ],
+          "visible_views": [
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_244_UCR_Anomaly_tilt12754table_100013_104630_104890",
+      "condition": "N0",
+      "raw_sha256": "4f15317941dae36bb0b9fb1b9e5e44226b5265a67a3df19fda2b3eb7c1f7f5b4",
+      "view_pixel_sha256": [
+        "caa03825b9fd439350d6a608e7d910d330fe1bed3f95d3eb910ae60a788f966d",
+        "0a39f56cc5ab088573b94da13923ddf97152deb5f9fd4ea3d6e6bdf98cf2bc6c",
+        "1cd2a47a81f0b15f5edc1716ed000b41ebc3cf51b13563f4eea21807ac7a5779",
+        "06a1f8e8e63b3906e000a7be8c8b6d1949a97b0dc2996e8982b22c52489a181a",
+        "2cc4c2415bd174350ffe6e7674839414cdbdefe47d4641aed75e4a80441e73b5",
+        "56a811cd84ba964aa2edf821e84081a7e8874dd2a979666f72e6faa233812258",
+        "ea4157a5052a97efc2a66e24ed48a30ca4ff582da7fee55f5f03ef60d9d832b2",
+        "243ceca99489d6247452ffc00b4b31962f76fc5fd2f383f6effc69c9067a78d5",
+        "85b92066c48b93471ef5965ec61f5e4aba7c14a35a1d2fc3e3e56efe20652e1c",
+        "89a95bf420cf54605119a71a43fcad0abbe10eef88d814f8f8cd9fe6fa343fa8",
+        "059118eefe2f930b343f6276af4805a03462407dff2d4c8a0b93ec1d9126a3e2",
+        "0beb833cd8a5049bec95dac73cf1033d5373ed280d3197e75217ce6cb4a9c2c4",
+        "272d9cdf7bbff0f43998d44013381fe4722b3d54183f179c7c038b85f2ad6c38",
+        "f8ea15b08d68289824bcf77033b23a2a6a54203f7b578a6084552bfebebac575",
+        "c258b53c741db0b03dc072e111f8e322aa7975eef7b5196b972cf6b80b2f9294",
+        "a67bf75fc37c02eaa7108632668ee3c7a5a2b5723656ccc7afc8b5613e0394ee",
+        "e33c5c67a95f9ebc2f5b5bec65b10680bb71957751ec714f82a3a5f4f5dcc34a",
+        "c0299b6008a7a214af9bbe5709145b17629de1de1562445977a159eb08bf1e03",
+        "81f9a9ffa9828e3820f19b51a2c605bb3f86dd4105dde15bc4eadcc84453648f",
+        "b69d7c8939918d05edf5ea3ca5793e95738b3aa753dbd6bee98692070ec5d969",
+        "adb625875d72558613e74260557d5fc8492b967c339a203047bb4f47024cf78e"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_244_UCR_Anomaly_tilt12754table_100013_104630_104890",
+      "condition": "UCR",
+      "raw_sha256": "d982a7ee018c5161229f73540a7a01d648b88b8122ebb480a3e94f59c60ece5e",
+      "view_pixel_sha256": [
+        "5e769581e5385b43f0e7189255fb083251542cce4b8001f1abe20e86fd4f4bbe",
+        "ccb0d36cf198bbad19de2384824851f40ad3662194d0ca764e48144db9ef7098",
+        "3e4ae7fd84169e11f65821e6735b02ab703ef5771bfb165b23408a309a3f5b67",
+        "5a8e4b7892e369b8c73ba07299e7abde8bb4e7bd7b856631407956521bc5a1e1",
+        "2e6e91ae6b7f30ec1ee9d1f733e63d84ff8b575da34588e0612044cfde3bbe2f",
+        "e9cd8ecc910fd62afd84d4312cd268335440e33c7714c72344143abe8a15d07c",
+        "4689188bf18cd6c58d12d0b45a03e7d448e3a0278d9705ae5511eac7ac734f4c",
+        "0164604bd0e9f727619b189745bc70c1f2f927f3e44004420fc8259016217d76",
+        "284ee54b65a09e25d32d6a8bc6dcdb43998469894a864fab02d8fadc8b6d85c2",
+        "220dd4c86ab24dddf3dac503d91eaf5bc05c3ccf8bf43e726a3092a335ced9b0",
+        "b0db1d0fd2ecd30cd1e3598e445f85d2e4d0712e7c1ee4dd8a83d581895af8c7",
+        "043e943096a074e5d11be489e5d8c6c0ab2c01d4df9e8fd7231bde990db8c6d0",
+        "8158341aca3a7f3173adec9584832b03d81340883d4116d10d4837ffe33434d9",
+        "e94a5b513a582900fc7951d490f578901f9bb346a2dbcb1ae4e03053dc1ca69c",
+        "8d9a2603415f2d5b861558a7538cf24151a8f03b49d3650a1445d37d150bdcbe",
+        "89f53a4f8da903d07190541324e85ee52b7a25b6243a9af0831f75f12a95d016",
+        "3edc22a39e846b7ad2037479e5e2a2c94a9074aa3de232e7a129360dbd875ac7",
+        "07398d2768f47a7d594947d2f83d206d182c627c3487ce5b5809f8eecb99ff78",
+        "5bd3e32dbc5bc7ffe1f1668bfd2a38da1acb712943ad0a90d63fac6e4a98ddfd",
+        "e9d2a08424e21aa6e6d66835e4fb5261c51d25257520901e415327925b7b3b84",
+        "702dd5bc976bea3878f63da58f266f710547eb73fab83034afd581a91464d99d"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_244_UCR_Anomaly_tilt12754table_100013_104630_104890",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            851,
+            1111
+          ],
+          "visible_views": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_231_UCR_Anomaly_mit14134longtermecg_8763_47530_47790",
+      "condition": "N0",
+      "raw_sha256": "c112b19a776bdd5d0708b813b8d7694251486cb87490b2aecccd3ed4a800ca84",
+      "view_pixel_sha256": [
+        "8d72a7ab40caa4c7736a78969b07a5dcf896c6ef1f095a9109f22ef376ff6ca5",
+        "d40c6ebdf684a57ddf7f4db6b36b7a4d49c986b989d0ca4c12620ed79187a748",
+        "1e54dd43561c7ceb949fad7f4a0837b92ab74fef5f2bfa58a11e45f2869391ff",
+        "da23e606d2854552a7103db6d0da9a71848a6dd69408c6b8b21b783ebba94db0",
+        "7fefdc8e8148a353cffa1beb957d6c1f1b5b5c18209bc4834244529f29408bf4",
+        "b965b8d0680cce482bbec7cbdc4b2158650366064f1e5406b54ebbab80ae8a4f",
+        "6b38c2b255773be8490b1d17858ade99741b56c46efa846728ad8983a3f51d2c",
+        "069efda8eb3238c1e80a3b38f76c8eaea0e3a254299a67130eaa49041c9d9e18",
+        "2788462223cda90687ebdc91824370177a9d7d298161b950e0721725dcd8fb63",
+        "6ae4b6d039b2fed9b540e468fbe3be4ae678278c9a0f013265ddf122d708f828",
+        "1b1857950639c6949a6ef1b584efe3e52c5c83583784f481f5ff1b828f3f87b3",
+        "0c0d4919524ba8247021ead065fc1ac8d00828c26771d9e06ea6fbfb77fe73cf",
+        "714991b18723a9a4f5a802cf334687fade90655357079ce9b9012db3c66a2e4c",
+        "98f0338da7d165becaaac8dfb673968a07394cc8a4ebf2dbe08a6bcacd17a028",
+        "5e656a2bdd3af8ff13cf1a1d8f65c1dcffb98e3045e2236cfe57dd9dfc1eda90",
+        "410d3291c187ee8b49dfc14b3172c414120a060582b5e33539fd1b513d400c5f",
+        "24b915142ac3a7d56116102630415e3fb63dae007d439e8b209488f617da14ef",
+        "a80a29fa7f75f9791e47c7d43b9f5e1953881e2f08fa1a2992b6fdf37f868323",
+        "e4c25649bbd453d18814d953f2403462a3f5475c0d411465ed79b4fff79246bc",
+        "bc07a7b205d83e4228b1c5c95958b6b79850b922b9e2dbcb036a7c9d1c5311d2",
+        "1351b7c8b864d4562774402c97bf88db70969dfaccfb0942832f8711c561455e"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_231_UCR_Anomaly_mit14134longtermecg_8763_47530_47790",
+      "condition": "UCR",
+      "raw_sha256": "1543dc8e6c468f45d8563d61784a89ab7c7b53f56e79572cb60b8948a5bf02f0",
+      "view_pixel_sha256": [
+        "73d74d0b87db0c53f1dae9ec071d151b544b9b59b4108778395a29676886b0b6",
+        "934e802dea293b8b8efbc8bf878a72e241a190b5bae37f832275b4d708f06722",
+        "b19b25a07e9d1462f8c9fdd33f1e70f265a94578c149592d2801618e4eb4a0a5",
+        "60aef2734e9015d194ef944b79338a1e4f3f7abc07c06daf9736a44b3acad2fa",
+        "a218c6180f4dd1a9d5ee220a771a2e4566f0d9d0b4cd666798d7e797ff7c1a10",
+        "d19b533935b80a68cafd397401925edc30f057fb2b5f0e4db43a658455f37fea",
+        "f6f69cc249fa507211a3c4dba820e888adcb72ddb71c3a9a996172dfdfa17383",
+        "6a09313ec7527a9cc5bb47a7cdcc895b18e43c35b1d9dbd9f3655c64bae44bab",
+        "b2d30dd7e769acdd2d4b2c90ba3a86ec8cd102f85cb7d7d987bf19154f514641",
+        "59b393e6e5f54a3001617abc1d89bae1016cb8f6bd8f1dd7ab75822e1d19376a",
+        "52b7f04027c17eec5d8c21dfd2050dcdaff72aa9c2ae7791234f6576cb498705",
+        "77ef2315f0eb91006e2072b9c8c452783d0b0dc68d4514c82afb5143a0e7a354",
+        "ddfce5017a99ad8f3eabd0c73dc79c92f8e006ddc8d41d55efe8cd3d80550d47",
+        "64a4ba5bd1c57b3a0158a15ec84f12dc63b98504ab4ae1454ad6fc965f0c5a5e",
+        "72e7ecaf7f052259e3386c9960454b032c9c6faecc6d7a398cf3f38e2b6b49be",
+        "e81e7306a02bce835222f40ddc5f463f0b8c5126ee8ba1fe78cd2481a8b05e28",
+        "3d47547419d8a43a31dcce39acea5f092cf1af68163493c556725445b9ae47ac",
+        "a54ac9bd5a5661763657b5a2035d6dadd2680219b51d23169dcd4b01df2d32ca",
+        "86fd90edd340bc05855813597f48da27652a5b8cff1944016d9ade4796328d12",
+        "20713436fb8e485f9c085eaf2025ae7e18383c9a0d0c541834c790ce4d858773",
+        "8933e5473ec1a70311237fde1b647caf3ac797fe6db7674dff952ef0b8f77d7e"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_231_UCR_Anomaly_mit14134longtermecg_8763_47530_47790",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            399,
+            659
+          ],
+          "visible_views": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_114_UCR_Anomaly_CIMIS44AirTemperature2_4000_5703_5727",
+      "condition": "N0",
+      "raw_sha256": "fff7aa4dd1b6f11cbeeea71c84181e5f650984f92f5f4fef55aa4cc718c6ab78",
+      "view_pixel_sha256": [
+        "4fc447a750144cb17ac1c091d02d971e3919ebdd6edc817ef0cb88797d6b753e",
+        "ef6f070913dc42ea4cdb7b9640b6506ce780aa46e3c109b0689cbc26885c0fe6",
+        "f5dba4bc5cd41f56b9236a0cb1e758b26dae279a337a118a8487f09197fe2516",
+        "01f3fe00b357f38ae65caf5baddbf26a600ebc641239853b24d733b7ebafa947",
+        "206bc65ab3e877d7c236cc2553e366f940bfc521e53f59ca441764f3c9cbc799",
+        "b5785571f37d01abc352457e1549de234989572c37c81a715d827af17a2911fe",
+        "67f93006fd2b20183d88fe02241cb12289b83b80941eb1ce1e1d3e73f5cba0c3",
+        "a6c43e1bf8ec98e899d335a764bb352930c20b61c118788b2f2526b34d4b245d",
+        "f4c5f641094725657827027b68e2480f9b5967a5c6a48e000433ea9c0cc145af",
+        "03cf50f8c59b86dba1ea6fa70f5123dbc119f3127fd183ee43c12028d6030c62",
+        "15c50839eb2dad46f4590c45b0cbbfeb28a8c9bc43796550bd58c289dbcad5c9",
+        "1650b617dfbf6b0096e3fcf8932e437f52dab68ef85871dffe693fe9f5623b7b",
+        "9abe1463068bd5f024911d1ee2b1e42635a0c555fd2835a4a83f2a5b5295f062",
+        "8b5d018f56b7d0dc711cc14bc35d0000d5cbff776b951a636b50abd3d15d98cf",
+        "bc6a1351787a171c67c990ca51ce4439a716d8ed8465dbcffd6744d7da653640",
+        "abcd3d3b2f17dab203c4a471d6c010c98a8ecf2947994985d1a6a65e33460c6b",
+        "20ede8b72ef81b6219026d999d6e39ca3861706f2211c070ac98c9e09aa36e64",
+        "cd0e3579848793857f25b23475be9d0a549ab5b72c62b94190c7f346d67a7a2f",
+        "d0f2ecf69e04823777a0fef469af95218415ce36bcf6fe48292df382820fca64",
+        "19d3e7f789cb5dffbfb05ecb57f0b9e4b51a7ee48ec300e90522471856246d26",
+        "40eecbeea53732ef370b6095cf0fd24591df41e76c24dd8446fe37533a967963"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_114_UCR_Anomaly_CIMIS44AirTemperature2_4000_5703_5727",
+      "condition": "UCR",
+      "raw_sha256": "d533969fb529a751270bd731a8c5b3895d40b07b1db1aea829904797be274be3",
+      "view_pixel_sha256": [
+        "d1a331b724278bc2369b199b68e6a306dd5c108211e829c6bea45efd0373cb10",
+        "51a3bf18bc6750fb2f678e425fc0fe99d35bddf47a5294704e4117a6d05840f7",
+        "3fe67b18118107f082f21cc9cd228a1e8858eaf9c43751db01b31383d6c1c07b",
+        "48331a91fd3e66e92c114657bcd344ce08b978fb651c457719c57b818506a751",
+        "937325bbe45a8b29fb567d49da1ed8a1cb39ee668622ca834e8d1d86b5e8afde",
+        "8f7e6599bbfcaedca5e343ce75b761cdea94d170a919aabe2f8b773af3645f33",
+        "2104fe28589fe02c4b967625d7a7dadc976b61fc0219112fad364aa8840e36c7",
+        "3c54c30bdbe47ebe68923f15ef34cb971d138f966c12c740f3a3a76dc0d587d7",
+        "6c710d23cb5de265d0b69b3a37ac2f112fd4e574a8edb4283fc12c82b7affcfb",
+        "2126c9aef8b131c3133b1712d409e77e4d6a966468c4b2851997516614e2dd95",
+        "8595b27aa29933c60d32853c66a9311f631212e94b0188405a3e173c04b03a56",
+        "91cf78f4174dfb3a748efd0ef964f2cc259e65a8e0b617e8f2bcd95c5b701045",
+        "343a5dc819bebfe473d13c389aded303530e8bb38dbe236b0852d2e747ad9c94",
+        "1c32133665d9f4646c1b92dc2f77c53183de0230b380433f54859a6d88524743",
+        "2bb6fe875d8f0cf269e3870d5c6c84c26a71b724a134be559d8d499a5faa2dc4",
+        "afaf117d5b55f72647396b8a4a5fde92d21668d57e2bb593d030511f0a1c640b",
+        "ef2acf090543019d7e4fd3b488cb378eb15bac4e024b5da5c565389b3f1cf4f2",
+        "052c7f0ccbde2998862f90a4b59169b9b6963910e02a4cefe1f77a0b0223c9ab",
+        "c57996acd29ba83a66a6e4766765f5943621effe4018e32a89962d04d72922bd",
+        "5cb5904083cfe9acc6aa85ab31c55bcd2bddbbfb645ec89678bb1208a1d2e30a",
+        "f3fae17e8287ab7d80270d7abc601c7f53899cad240aa8bacfd6e5c293599759"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_114_UCR_Anomaly_CIMIS44AirTemperature2_4000_5703_5727",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            951,
+            975
+          ],
+          "visible_views": [
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_016_UCR_Anomaly_DISTORTEDECG4_5000_16900_17100",
+      "condition": "N0",
+      "raw_sha256": "7eae13987483a3ac6743f39841f42157b1709ffd2ad842832721e5be6bc079dd",
+      "view_pixel_sha256": [
+        "3bbe8c27135d4d6862376c43f891d746d9b593cbe68954b11005880303a590b4",
+        "febf1dac13063a8fe2900699a3cb4ac5c901bc55e5e57d21c9574275f33502b0",
+        "29501239463e17f48dd226a57b673af8bc7bac89f62b1edcbddc4a9980937589",
+        "02f4950b6b9a54ce487868acd2e1e9eb374510d6b825ef554d88d87adbf101a4",
+        "c1f8cab26545e32c782064d93e3a4fddb975dde95bf4133f49cd5a660376528c",
+        "6f1fedac0baf013620f82f7bbf8021c61e5380b9bb8d8a8d28e3a1372787bba3",
+        "da54c5259c24e0911e3cb5896f38be83cabb03ee24cf5d04fb9d18e4a85dbe60",
+        "bc43d5d9d1d1e82cdfcff1ae28b2430044bdfc1c72e67722ee1b13fe0550c91a",
+        "1b3dc042840d1ffab724c45892352182260a1f7c0853eb5981a560e2e3347015",
+        "311ef6d804395d4c9d79329bedd50f6268bf475dd633d297498dbcef375eca11",
+        "d93c30d2b964ff0a3ea93d6f10c3140500f97eba06e28f29d5dd15dac82150df",
+        "c5599da0380acdb28749a80853e0e65ee3f9006e96d34da376947cd42cae5690",
+        "549bec5ead06b6620fd7ed867a137052d290e36b6983c452950b4a74b2b987dd",
+        "e417203f38157a22231cbb415a9abbf3bc3f202be37b5e47d350a9277baec529",
+        "d33a7ff94686ec7783f48c252a0c14e71704e9d55778206392982907f537cbb7",
+        "702823aa3fa9e296a15392419aef0ea8329b0b6743adc5b365537008b8d12b3a",
+        "76c10183ae441fb168e16a5de89ea4bd0aaeadae48fc91cc758f45022bb195de",
+        "f664476152a30e65f9c01c8486a09692e96b7235b5b367c3283c110782948e40",
+        "03469f1f9361446a2e1e53bb67fc65f414b46d9329acd45af957df73b0a44654",
+        "68c8a4d3d5943bcba82813e9c3eeae5828a29d81c7c7af96375d6b24f704b52f",
+        "228b0d7a26bd5a9b094f06709a8ca860d933f0eca8898571830f3229bc18f71e"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_016_UCR_Anomaly_DISTORTEDECG4_5000_16900_17100",
+      "condition": "UCR",
+      "raw_sha256": "e03ad49b4f17c1bb2bdb36a6edfc6dc242093afe26f9decfec5f1844e74f892e",
+      "view_pixel_sha256": [
+        "4c9cd72cc55c655304f2cb0c91a64277925c1c6921e485968b29f753ab62db7e",
+        "600391bc9c6de2584804939f02510be4473f31150b7edb91d9ea7463e2073b20",
+        "62ae7cc11d47ff9463ef0f5c4e9090bf98a9dda7799578c9ac1687a931d7d62a",
+        "c8488f4e3b47053d4ea973092544ca8212c4e26b3cc84e21644317b08cb5bbe3",
+        "7a259715495dfafe526d5084cff5bfda293685d8823d1cd6303b613225ac8e04",
+        "c4aed580cc1648cabc4d4ac23c2830a8c3c220fa07f54450760d98cd4f188484",
+        "32f76bfcade9aa3d3894c5d2f66ed7f11f8749c7ce0122184f8492a8b8ec0596",
+        "282a21da90af54bcd88ada78e413edc560bece5b83f042768c2351ea8e2accab",
+        "d6733d7e7d3401abb2b7412d71ad915c5206facb85b962e1fc8e5ba19e05e2e9",
+        "febea54c5ae2d2f801c224a09adda13407e3ea651c971083220d6b2c8bdc0934",
+        "f010672af7baf04d8a31907905e26658c87c6fb7f6f97dcd8155fa4badaaa838",
+        "f2081f81130bde85a1bebca74079042433a4a56b1f75c4d3e76afbe531003feb",
+        "f3f3a1541922156abcc1ea641bca449895322370169b02a1451c0fe907d732cc",
+        "5300e5520b58ee93c2ef634cbaa21aa68f6c6aecbf072445670a75589a116ada",
+        "2d4dc8268341da6a64f42559e3422e815c3cd89dcf6fdf84d4967954e74671b6",
+        "91211735b186059e953529db0ad1f9d02e8169ecc349a32910cffca450431c14",
+        "fd1afab89bb9e352e824045235e288a357615e0d2dc450ed3fed185863592d57",
+        "19b076eda567e99efa88e8f0b8fe3875b6cdad3b0d197bc9994b127484e722f6",
+        "78fbcd107f99611cb3a3363d1e5a1531157b189e35791158a48156af41f1e9ca",
+        "9a07f070309033f563ba432700619badfd25b9b998169a5e40a20fb020b5ff20",
+        "edfa8e691a0da994fbdd99c90619856f61f9fd8ebaddc49d3e9403199872153b"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_016_UCR_Anomaly_DISTORTEDECG4_5000_16900_17100",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            950,
+            1150
+          ],
+          "visible_views": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_180_UCR_Anomaly_ltstdbs30791ES_20000_52600_52800",
+      "condition": "N0",
+      "raw_sha256": "e58c47fc88f659c635f2c6de9a76ca3ce36118cd03e531174b9f35ea09e421b3",
+      "view_pixel_sha256": [
+        "7dfc45ea712bd502c874393a45bde6cf7d1612e8d60ed7db74c089aded68ece2",
+        "97846a1764df0a9546f44e3e3566a528758841565dcb5f71af9c5767acd746a3",
+        "79cf080da3a9cea7269c586617712375162ccd40a1f65b5e96d9b94e5d66139b",
+        "d98eb2a0840f58e4904d1563ad0da49061b005782add446b66fbff0b4f5c6fef",
+        "f948257e881c65a8c5afb224aae591fce8416a0d04012396812ce3867e3597f4",
+        "ead9a06fbc4004465776bbc7ac0e7abb511fd8f9b386d0fdef043c7675ee8718",
+        "ff118e925d5a722e6b5d594ff7be0f8e3998a0139c8b8b28181cdf207a283ed2",
+        "ebfce5336128f853197ee01bc08d715289c8a46f78a420baaf7be3da2f45609b",
+        "4c3a7e0badf3e399a4110bda0ec7855021f02c49cf6345b4a451a996c63a904d",
+        "dbd570e6b23d29281c565b38665cc4f5c40b0a8cf42dae744df7dea4383f41aa",
+        "d3f2ef72f85b213d513521d6bcc176405ffd0701699bcd34a205d70c1e173f11",
+        "79e6142f15016432c5c9cca5839f613319cd8b83a113bb0808530d068d08a7f8",
+        "9e95851cc04540d0b37ffc3578ee6a1ae3f7e004a075fce288d978877e337945",
+        "df9a7a2c29728a58ebdfe2f654479d8a926b567bf04720691535019dbeff3731",
+        "a47097f303c8eeb0fa786c388023f68c31a0d305ba1b9f7b8d330d6e52df655e",
+        "8e5ebfa54f85d5353fe14f0be9696e8cf0ad7865a9edcc4c3f48f4e07e46a587",
+        "25f0cf730b55d667d6c8708a1d8aca71f872f14068e4baf25273a388cc4f1c0d",
+        "ef7930016d36410733646991db919493392f35535e4db8321614bb467f891cc1",
+        "e83ff5036f252edb2fbabc5c088040b6bdec58a6523a3e6399ee5ff3a7fd4edb",
+        "9536f00de803231aff082dbdd37629c04ae378154c8d5f1d718d2eafa88611ab",
+        "605747d4e3f4a5ee620e26b25925b2b55026ea407b6364bcf9d2a8cc2b94db89"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_180_UCR_Anomaly_ltstdbs30791ES_20000_52600_52800",
+      "condition": "UCR",
+      "raw_sha256": "403c3375b377ea84c7c7a7ed3d70d8358c7a2cd697fbe461c1088f10ffcddd5d",
+      "view_pixel_sha256": [
+        "9973204f357163969b3ef8a2310fbf2b81a6832fa9a8507561286cf5d9df7e91",
+        "283af03b93c854fd5d6b57d632902aa7f01a74dfd59c47d220b295b3992f63c3",
+        "762441f8bf49615a5152e73d97ad6bcdc5fac8f8a6ad1e3732d94131a82447e5",
+        "0c787ff5f38331f37d83e5b7eb385b17527304d7ce24b053a4ae59fd10076cbf",
+        "4e04d3a36c20077976f88248b08f1e461f4fa77aa6590f59eb09021d3e642c72",
+        "5f076bfe61d7dd58f0c913ea68bdc3a8626645f7ea42fd9b1fc1475316565da4",
+        "2d05a792226914e21e65ea158f285d679968aad515ba08b8a16c8a596c143487",
+        "79a7f56e7fb2cf218309e165dd798f774dbe8a6e96d6d65b54bd7529a63dafa1",
+        "1f27c3eba5859bfc93364d0847f8f112ab16ed3a8bdeb1149e6a9d631305673c",
+        "b0cf2570682a2b212dacb8bd9aa5a50803c983c4e291716081e9d7a6aab4e7c8",
+        "3db0f551db0564e221f4932f21418c8f25c872dff606dd4453b7dff60267523d",
+        "68e8814d681a8e6bd7177521e5ea1d00e752a2c4a292fbcf46eeb31da408040d",
+        "e5a7ef2696ac37d3fefbe205b42f326e020eb6411ee91b09f44c15d27aec8384",
+        "9f445667b8491567dc816ad88241ef53ae7a4b3814aa2fdf3a97aac7950d6279",
+        "7bde9f062152771ab8b2f083ff52fe103c878a75561574fb1680ab14b81121ca",
+        "51adf14997e9bd0c00ea677ba16be8c5de1d548369f5db0d42aabba485d3d077",
+        "df55cb904d411197be5e5cf01cc369f42819b6fb57e0a517f207fc2826d766ef",
+        "9293878c9e56756cb92043f04a7e7d39c5130d346f3381429d02fdff9869aa4b",
+        "0fbc607f25883b2a23dd0ccf51944f68e80db264edb0855fef2260c7630c3851",
+        "b3d3d84d990f82c7aa1da092467a7b37c1a7d66f189beec53a80aadac4e2fb05",
+        "d39407b3775b212d5f0cd19df4eb1606225a1d194419f07ee44fdff59ed6ef17"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_180_UCR_Anomaly_ltstdbs30791ES_20000_52600_52800",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            805,
+            1005
+          ],
+          "visible_views": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_236_UCR_Anomaly_mit14157longtermecg_19313_46350_46390",
+      "condition": "N0",
+      "raw_sha256": "fcbbc5be1b30a7e8c97231dbaa6247c36206890d98bea358b831e62517a7bc8c",
+      "view_pixel_sha256": [
+        "24f7e38b7a5fd1b4460e8c92d891836da6af369db21582c6912509a9d4d49182",
+        "d7599657752afecd73cd3f716703c8d0e7b2c3e502b38bac1300bc5800fdb36d",
+        "11373e2ae1e9e5064cb8712378334870ca83d4e101060f3d49321cc67126f24d",
+        "da67f3fe719cebcc0ae22bdd7beb1dd460ceb2e4fe4823838c8ce103581cafd7",
+        "6e3d053892723a8134cac6cb25deb5612d9b7b85a3092bf7228542d59739df05",
+        "b4d8d7e6775e8ee41bba77d7337459b3d77665d4710caf84b6cb239a3ec54caa",
+        "dbd55d0d034a2d6bd841bafce54aded329edc5b883b29c22fdc8d97dca754642",
+        "3c5d9eaeeefa7a92b44286aed6434d5abac6106ba7f73944d79bb717aa7df845",
+        "89f0015772092c9d2d72c512daf6d4e60a155aeb0bc21f9b7cd522d4aaea75a6",
+        "3922db9bf9ea25e36c45c85815f8a4371031e43b1e0299306377974d57f42baa",
+        "2076fa3707b1de91d64ed5b1740b97307b4c24e169f80302664193a66f58a86d",
+        "e27857f042d069e3bf5f2b321e933065c466bd2e60992749c2780daac451cf6c",
+        "270740bf56edfa18a98edab6541ea1980f81c6bc7b34b1d3ca1bf209ac4481c5",
+        "cf157c61e20956354888afc93738aa2551c01c615efcd2fbb07c0bd681dfc3f8",
+        "2e7c7a2650a6a15461b8e9ae57ff46a75ce9dfbaacd4edc8234cfb501d2bd341",
+        "5a6ad3f84fd7dd6a7acc141a47817cfbc196ca1bd0c192d4e1604defe9638752",
+        "aedac6989bee4c08f845f131add94539131cc8a29dc9e2e8922c105fe7a4e0a6",
+        "c5cba4f6d418663b2c4f11e5d81b4d0534afa1f32a5cbc6273cf878d57f989ec",
+        "56b2b30d324b3ca04c0c9dd6ba61dd3846e26296f688baf290454ce2b606bdb1",
+        "eb07010eeb72654b60ac20a3bc98ea0c05933d48d9be9ad8b2eb523389881b81",
+        "14471fbfb027222e94feed07bcd29b3a19d5e7bedfe74d902babfc765279b3eb"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_236_UCR_Anomaly_mit14157longtermecg_19313_46350_46390",
+      "condition": "UCR",
+      "raw_sha256": "2b28b34341be31b8c9f0199df4cc59a48fa5207f09574432d1d6a2d56213cc2d",
+      "view_pixel_sha256": [
+        "256611ea034e1bfa2ed57393a54603b93379031f83c322274115feff3819974d",
+        "10e1554003795450c1932ac89742159c3a820c532134bad9bf47e90d44d45939",
+        "2aa4117f1c81cbaa718bbc5318a8e1b133e665801ba9ce914535feb18562c5a5",
+        "2d941e9f049e92d77f776fce56873ebe6702d9ea553a319715b7fa9b0aaf1391",
+        "b03972dbe16be6254ecec17a5d281d083541963d3be9bc329b594bfc830f7ba5",
+        "6d04b5dc45f6967dad34353886493f166514e2edb356003adda4c008515f5954",
+        "8fbb2031b4760805b3f0c0d43ca7bf0745ccb1743bbb5202df592f8207f6e456",
+        "96189ca1a79d08d01566854db628b64675cdffb664dc6bdd7df12c99d9f72798",
+        "e7a8b89846833fb34b0f51c757fb3de0e3bc29fa7ff22d44aab9fcaebd84da6a",
+        "15335d47b7b711623356c77a1714c6633c9a80b658300b03947ca9a095a6a230",
+        "6d86139d1e00ce209238faa64545b709c7cf6565d1aa1f75d61c25d96355cd03",
+        "6c7ada9b22893ceb810f5a27da842bb332df5f830e68152ae0d893bcd301b89d",
+        "68d87ec5d0ef996bcb151e7d294646c88d4d1874ebf9fa7ef303409e40efeab0",
+        "98e12f8cfef1b43d3857df6edf049a08b21494f417c7985eb5064d93d4c66a17",
+        "7d1ab7605bf1ad7d590dc1302e9a316fca4dedfe3484b0d83a6b6e30df8389ee",
+        "0043f71da93982ea7d4fb709ab7d060c4b0ca4b879467c0d0201588059277f19",
+        "5f02818d4b3a824cef1648cbd8646c11f70a7f72f881b6c867325a1a6b9d258f",
+        "e3f58c808c7b7677cbd65b54aac60228c9e6367d11f289c41fd1f415fe39cf8f",
+        "a663961277a3ba6ffb2186483945fd0ce5074ecd7b83cbbd75404f36bf8f831a",
+        "69319a910a745a61ef0e378d798585ffbfae9fe0b3e27230dab8a5eab9da9977",
+        "cca62e3c7ebd20139c4d34770453500f35874ab285d47bf12e4eb60012de835e"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_236_UCR_Anomaly_mit14157longtermecg_19313_46350_46390",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            434,
+            474
+          ],
+          "visible_views": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_024_UCR_Anomaly_DISTORTEDInternalBleeding10_3200_4526_4556",
+      "condition": "N0",
+      "raw_sha256": "c2aeab66ab688198c754cbfd8a0727143f549ab288a1b6c0beb5b397272a50f0",
+      "view_pixel_sha256": [
+        "8813a28964c09e0b10e10f20553e873b97449fd147420fed6b50077304c8c177",
+        "b148c54b546df58dc337ed0257ee685f32c3dd7609e6e6c0d9004b6776685f03",
+        "f7bc13a3e401186e4003fd1120d5986c0fa2d346aaffd8ce3bbc675c6458590a",
+        "cf81b0e18c209cc48faa0ec502f6b2d886753cfb2e3170c6305f76534ecfe54e",
+        "18a15e39f40d9c9dcfdd14a56e6059465bd7a4be53e3d33c67c37afd8848fa0a",
+        "a2c8ac1c8ca8dd26694945d8ea8762729cb1a1950ac62f7b02e1ab90d2285b79",
+        "a8c2b410aeea55074e6ecf31307b4a099b3927972147333bfe4bdebbac3d0a1f",
+        "399fa776c09955e0e9f2b1155bb6385831ed83ccc1c76dedbb1ef267de128869",
+        "8a510636d5bf1694e6b18a43d39138e8bc935f5e32a90a638047b11989b93889",
+        "889da769591285c476edccf98820179d591830c66f5d7eeafdea0a67e77cf389",
+        "ee5a7e94fda2ccd235185e77ddb5a3834282e455ca8a0554b956a9471c2788e6",
+        "0fa819b948791f3a0a039b16e488bd7610b1e2aba06b825e460177a6d7faede9",
+        "9d2e03db8273b013acc2fb52bd817739af82788aeda6917890eefcf0f3fd37b1",
+        "cdac2c9d49ae05dd2657706453aeb607a746d35eee54a158cdb401685f55d90a",
+        "7d8905dbe7b387f524553c59c1daa43584a950603e3038b793112059a980faed",
+        "e284ebc8d00a9f117d3034900d2cffcb0444bff793a8e7d2147dc83d3db47ac7",
+        "0c414bde0e70aca7f3ad1e0eb5f6eb9013aff304ac2a0dab711de71ab29ab310",
+        "7926becaddae06a701e7046685e24fbebbd7b2aff037630d753bbf568b0bb8e4",
+        "7b888602c2cf55cc34e71657b579755c021bad82c54abf2eec0fd49e88cba8c4",
+        "f280905e8987367a93c5f8b0772512162eb2c8302b6c9ec92b742c417d6a2883",
+        "929bedabe12ada8539cbb18563c882763ac1ed1a486ac997553cf572398e9116"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_024_UCR_Anomaly_DISTORTEDInternalBleeding10_3200_4526_4556",
+      "condition": "UCR",
+      "raw_sha256": "dd42f874f1f05c01c0c4c5f4ed7b076dd2913665aee20b7b85555632f76f7fd6",
+      "view_pixel_sha256": [
+        "db05ec7f8dfa370c1570e409bbc9d3d5154822cc3a4adb8986c237a24c4d0622",
+        "f079ce74fe0ceab342d305594231bd07bb06ba70e804c4380a7d1a318cae7abe",
+        "f2e42bc26b3499d01340811e29e5c00e5cc91f5a1468103502cb6e97c6814888",
+        "fe4984631ee8a944b376aaa6d131936f269edab865edbe8632a7fb53665c72c7",
+        "8cec2198bc90c6560126319782bd0de8987a4983e7e4913aa4ff1b4f8d3f1c00",
+        "d7535b11b124fa79609c38cd586126b99a8b81a55297897eca51a4cd47f65f54",
+        "7a08d5de683a34012d0459525b5f64e3382dd50b29d63a09d4ad29c9523d33fc",
+        "d179f59f3306fb3a85069b188e46cb28fdd4bd8f46cf21f8b8a2b4bf017d5157",
+        "4c64766ee8fa18d34535dcf8a782f0a53160dbb79a7a003acbc8ac499e1b7efe",
+        "55ece367e066cd96335cefef811c8b5e02d13e2c5c7c88dfdb57d895574fe94a",
+        "f38cb1ca4c11b2988a0f602f9181b900ade0b695d736b2811991943e3449b558",
+        "c6061c810f8b07e71533c2ebb2de71101485a090ab2ccb5110cae36af7bc8a7b",
+        "86ad9f92ad50206150ea111e4263a909e183421ba9bd0dc8eae267bd67ca6e94",
+        "6f34ea502e07c120ca0a6e9164f674fcf5334b44321043d3810232d5e0fb2366",
+        "94d3cd108133ac6858013dab00234ec886977a99177999c74a8ce695e09c0c76",
+        "78fe4a29bb1d6eef8871c3e2d1ab56dad49fc39092d0cd5198085d4586724865",
+        "5be10a7b89509ba25aff2104da06df6917fd09eff10c0c9cc319cb87b22bd59d",
+        "ed51da5965861fcf446c4358552ab8cd2b04d19257c7e3b42b493236383a8ef0",
+        "33efe48d661849c882d56776bfdaac889012006e9bad8fec79680bac2df55690",
+        "08708edddb931cfe6449657e4f825375db8eb1794ab5dd3bfff83dd74479b5e3",
+        "ac16eaeabc20b49ee6eae4c2e78645aee06860e6f2f41be8b8ed8e740744023b"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_024_UCR_Anomaly_DISTORTEDInternalBleeding10_3200_4526_4556",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            475,
+            505
+          ],
+          "visible_views": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "base": "UCR_215_UCR_Anomaly_STAFFIIIDatabase_36276_106720_107370",
+      "condition": "N0",
+      "raw_sha256": "3458a6b4568c33ab98873d7197780ef91d63b6288c2db1852dc91b869f81ba29",
+      "view_pixel_sha256": [
+        "6508b9cde885bf8218d09c151cd56497777035460954d0c29d1df6f9939e62f3",
+        "71bedf75cd4a62761e90cc0fe72303c58191913716f43736745d731b7c3b277c",
+        "176409c3c3e7a9cd120189246de5d8cad0180ba273b0151822e804c1ed546dac",
+        "8a288f38cd40227a45210f064dc1eddd78a6bebc51d9fc6b35b75b7ce073ecba",
+        "8a3dfd14d8c41c544897262dd3f3acdce1d0fcfec0f2752975f508cf8bd074f2",
+        "9444c55e35ec8c64b75cb11317edaf1f7f2634d360a03bf722d127f399fb785e",
+        "bafb434adb89fda12e441b4da6aefeac3e5d3c1f3d2adceb0e18da0c5b528dc0",
+        "3167904288b0dec4f5b7a3cb3fde5a7b9348794ceb6e4e5055ee0ac794bdccd1",
+        "38a815853a332152c5a250172db53333ce9a9ac9f52aafe9d7b8c7c16da08b0e",
+        "5004778f69f0721864ceb3205645dcc07610bbacaaceb3c35e0d99eb16e006c7",
+        "5408991fd116c068416ed6c8d28ecb1dc706cbfa18e85f1317574c7dac43da0e",
+        "619de02a7d4d85842b14abe3b7c35f5adb0ab61848e4289269aeff72c61cd325",
+        "5c21884a922483cb173b843eea07937ae732ae6aacd8a8749d22a731fad8763c",
+        "ea143298bd597c7d0227aaee34451434faa4f699d44602126771c6446e057093",
+        "c819479ef1d0132d693a7cdda1e0042c6ea675d666dd20eaed5abcef002022bd",
+        "2023f045da400d4c504d94dd60e41ccc16d7bf637e18c23699d1ed532986e1f0",
+        "951e340572dce360ede917476c22588ea8b124798daa639724d62a17adb5ac6e",
+        "0eba81ddd08d46bda45093d688f89fafbd78d6e122a83405333341fdc9ee8776",
+        "e137096f7223a0dce27557aad28fb9c66ef4c34deb1af22858bafaec36edb8e3",
+        "07e24c1a2ec952f83a9d3fa132355ba58ba369491c9050a1a756021b166df93a",
+        "d07c0876129b8d9aaf766393d3fff4a83844542ab6341473ab04ab606609f7c9"
+      ],
+      "events_visibility": []
+    },
+    {
+      "base": "UCR_215_UCR_Anomaly_STAFFIIIDatabase_36276_106720_107370",
+      "condition": "UCR",
+      "raw_sha256": "2a1de2dbda2921299acba03e82d9c5c57e198c861e5f5e382007981a461413ba",
+      "view_pixel_sha256": [
+        "97ab95f06e9a4d3bb359c1955f43f11e56db3b7f11daeee2209af8f7a6d1627a",
+        "6526fe31a67eb59333826a0f272a66225c9e112f3d866bac361ba07873b18af0",
+        "815b5584fa9d9691e0060167047bc6bdd2ea360fa4098b5cf4f916f3140a7505",
+        "7e396e61922789e9998893837b9aa6c5a75e7946c23a5d52719ff3b91f003970",
+        "61ed9b5c52524b5b24d9fd60fdedcd8eb89f2c841969612f2e1cfc1efbf9d256",
+        "523bb1d7ce1f05d475f504883d716fca8f607d7993828d1bce47b2629adf22ca",
+        "c85b890e02c9e42f85123c2eec5b4d84676fc5718d04c5ec9c57db4eb6ee642e",
+        "2dc01b4a84f20a7baa0690d95c34954de60bac5e71e89ba099c3500887d655a4",
+        "e32c8f00c31f061223b2e3a47d1c72f4dc64bdd1b597704fdde44fa609a1b0b1",
+        "d1a14adef276bcea895268f28a8e7c75a0acdacbc838b1cdf15e9328a70fd68e",
+        "b1065435522067aa425bc921e108ad91b6946e7886e3a3b1efc1174026c72b0d",
+        "439364e68ec34ce64d627673b0fee03672b0263178d8c632d34177800b0581c4",
+        "055c3472b55e3492c5f711824fe743b17c6d608b53ff460681f4410c53e8a4d9",
+        "d65808628688865828841827df4d2a7dd3492da5e35b433d46ac69ebbceaef6a",
+        "97de7d35b05a330b53475d2d63847511195959e558d7ebe174329847e18246f3",
+        "5e66bf5f3e87c99a6f9b7cc653d50d4a8eb98a5f4369572c86fcc2e1192b050c",
+        "79c94dfc55b0379b74ea276fa9cce474cdcf52037ca7fd9abff428fc272e8ee1",
+        "b66a78e80da53cc0be4c2377783b7aaafdc53840b69fcf9d6f0991700d956196",
+        "e2a5a86d2a9004388104b709b05f611aed027c2c0c6607a86f487452e1593357",
+        "e283651f96375c656755fbd0bab0b2209cf97531d4bc6380e4d32caa68293c15",
+        "029563fad99420670269d353a9c79de42101b78297740c80ee7e524849461d18"
+      ],
+      "events_visibility": [
+        {
+          "base": "UCR_215_UCR_Anomaly_STAFFIIIDatabase_36276_106720_107370",
+          "condition": "UCR",
+          "event_id": "ucr0",
+          "span": [
+            235,
+            885
+          ],
+          "visible_views": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "dataset": "CONF3_UCR",
+  "source_urls": {
+    "ucr_official": "https://www.cs.ucr.edu/~eamonn/time_series_data_2018/UCR_TimeSeriesAnomalyDatasets2021.zip",
+    "ucr_figshare_record": "https://figshare.com/articles/dataset/UCR_Time_Series_Anomaly_Detection_datasets_2021_/26410744"
+  },
+  "source_license": "CC BY 4.0 on the associated Figshare record; archive contains no embedded LICENSE/README.",
+  "source_archive": {
+    "filename": "UCR_TimeSeriesAnomalyDatasets2021.zip",
+    "sha256": "ac4b991c701e620ae9cc5ebd57ae45593a36cc9c0b6ed5e3c4b7e466cf4783d4",
+    "inner_archive_filename": "UCR_TimeSeriesAnomalyDatasets2021.zip",
+    "inner_archive_sha256": "5922fa2179f0578963225247762af339a282770ff71932b80293fb482089aac2",
+    "inner_archive_bytes": 92026813
+  },
+  "semi_excluded_filenames": [
+    "005_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature1_4000_5391_5392.txt",
+    "116_UCR_Anomaly_CIMIS44AirTemperature4_4000_5549_5597.txt",
+    "138_UCR_Anomaly_InternalBleeding19_3000_4187_4197.txt",
+    "218_UCR_Anomaly_STAFFIIIDatabase_41117_210720_211370.txt"
+  ],
+  "sample_seed": 202712060101,
+  "sampled_label_free_candidate_count": 32,
+  "included_base_count": 29,
+  "annotation_crop_skips": [
+    {
+      "filename": "081_UCR_Anomaly_DISTORTEDresperation3_45000_158250_158251.txt",
+      "reason": "anomaly vanished under decimation"
+    },
+    {
+      "filename": "190_UCR_Anomaly_resperation4_70000_128430_128431.txt",
+      "reason": "anomaly vanished under decimation"
+    },
+    {
+      "filename": "221_UCR_Anomaly_STAFFIIIDatabase_45616_163632_164852.txt",
+      "reason": "no 1440-point crop with 120-point margins"
+    }
+  ],
+  "selection_rules": [
+    "Before reading anomaly start/end fields, sort the 250 archive filenames, exclude all UCR filenames used for CONF3_SEMI, and seed-permute with S3:CONF3:v1 / seed 202712060101.",
+    "Label-free eligibility: parse only train cut-point; require train cut >=1440, finite train prefix, and ACF-derived integer decimation leaving at least 1440 train points.",
+    "ACF uses only the training prefix: first local ACF maximum >=0.15 at lag>=24, otherwise the maximum ACF in lags 24..240; if period>240, factor=round(period/120), else factor=1.",
+    "After the candidate sample is fixed, parse filename anomaly bounds only to crop the annotated event; do not replace infeasible sampled candidates.",
+    "N0 is one fixed-seed random T=1440 slice from downsampled train. UCR crop is fixed-seed random, entirely within the test portion, includes the full downsampled anomaly and has >=120 points on each side.",
+    "Skip only malformed/empty annotations, vanished events after decimation, insufficient test margins, non-finite selected windows, or degenerate N0; these are geometric/data-integrity rules, not detector-based selection."
+  ],
+  "views_encode_budget": 1218
+}

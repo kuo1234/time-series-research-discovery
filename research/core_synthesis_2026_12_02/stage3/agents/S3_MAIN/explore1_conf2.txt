@@ -1,0 +1,135 @@
+== WS
+                        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+                      BASE_LMP          0.361             0.361                 0.986                           0.946           0.048              0.154   0.525
+                        BASE_P          0.471             0.241                 0.886                           0.620           0.020              0.135   0.551
+                   NUM_knn1_m4          0.546             0.130                 0.543                           0.012           0.007              1.125   0.480
+                     ZFUSE_NUM          0.544             0.472                 0.733                           0.323           0.013              0.739   0.621
+STITCHED_PRESERVE_DET_TRIM_NUM          0.544             0.472                 0.751                           0.368           0.013              0.739   0.625
+  PRESERVE_VIEWEX_DET_TRIM_NUM          0.646             0.491                 0.708                           0.342           0.007              0.939   0.603
+                         VAL_Z          0.276             0.352                 0.994                           1.000           0.014              6.424   0.517
+                       NUM_m16          0.718             0.139                 0.620                           0.000           0.012              0.129   0.429
+                       NUM_m64          0.218             0.380                 1.000                           1.000           0.084              0.077   0.417
+                 UNION_LMP_NUM          0.368             0.315                 0.954                           0.828           0.035              0.572   0.537
+               MEANCAL_LMP_NUM          0.528             0.250                 0.802                           0.386           0.012              0.476   0.584
+             UNION_LMP_NUM_VAL          0.327             0.361                 1.000                           1.000           0.033              3.022   0.571
+                 UNION_NUM_VAL          0.344             0.361                 0.997                           0.994           0.011              4.128   0.624
+== S
+                        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+                      BASE_LMP            NaN               NaN                 0.987                           0.946           0.045              0.167     NaN
+                        BASE_P            NaN               NaN                 0.889                           0.631           0.019              0.129     NaN
+                   NUM_knn1_m4            NaN               NaN                 0.544                           0.012           0.008              1.273     NaN
+                     ZFUSE_NUM            NaN               NaN                 0.755                           0.364           0.015              0.926     NaN
+STITCHED_PRESERVE_DET_TRIM_NUM            NaN               NaN                 0.771                           0.403           0.015              0.926     NaN
+  PRESERVE_VIEWEX_DET_TRIM_NUM            NaN               NaN                 0.714                           0.355           0.009              1.273     NaN
+                         VAL_Z            NaN               NaN                 0.994                           1.000           0.015              6.803     NaN
+                       NUM_m16            NaN               NaN                 0.620                           0.000           0.013              0.167     NaN
+                       NUM_m64            NaN               NaN                 1.000                           1.000           0.086              0.077     NaN
+                 UNION_LMP_NUM            NaN               NaN                 0.955                           0.830           0.033              0.720     NaN
+               MEANCAL_LMP_NUM            NaN               NaN                 0.802                           0.387           0.012              0.514     NaN
+             UNION_LMP_NUM_VAL            NaN               NaN                 1.000                           1.000           0.032              3.241     NaN
+                 UNION_NUM_VAL            NaN               NaN                 0.997                           0.995           0.012              4.565     NaN
+== W
+                        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+                      BASE_LMP          0.686             0.333                   NaN                             NaN           0.008              0.309     NaN
+                        BASE_P          0.647             0.167                   NaN                             NaN           0.006              0.309     NaN
+                   NUM_knn1_m4          0.555             0.222                   NaN                             NaN           0.011              1.698     NaN
+                     ZFUSE_NUM          0.669             0.556                   NaN                             NaN           0.008              0.965     NaN
+STITCHED_PRESERVE_DET_TRIM_NUM          0.669             0.556                   NaN                             NaN           0.008              0.965     NaN
+  PRESERVE_VIEWEX_DET_TRIM_NUM          0.669             0.611                   NaN                             NaN           0.008              0.965     NaN
+                         VAL_Z          0.343             0.556                   NaN                             NaN           0.011              6.829     NaN
+                       NUM_m16          0.695             0.222                   NaN                             NaN           0.006              0.270     NaN
+                       NUM_m64          0.341             0.111                   NaN                             NaN           0.021              0.154     NaN
+                 UNION_LMP_NUM          0.728             0.389                   NaN                             NaN           0.008              0.926     NaN
+               MEANCAL_LMP_NUM          0.726             0.333                   NaN                             NaN           0.010              1.235     NaN
+             UNION_LMP_NUM_VAL          0.575             0.500                   NaN                             NaN           0.008              2.816     NaN
+                 UNION_NUM_VAL          0.450             0.556                   NaN                             NaN           0.011              4.321     NaN
+== BEN_LVL
+                        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+                      BASE_LMP            NaN               NaN                   NaN                             NaN           0.046              1.543     NaN
+                        BASE_P            NaN               NaN                   NaN                             NaN           0.020              1.235     NaN
+                   NUM_knn1_m4            NaN               NaN                   NaN                             NaN           0.003              0.540     NaN
+                     ZFUSE_NUM            NaN               NaN                   NaN                             NaN           0.011              1.389     NaN
+STITCHED_PRESERVE_DET_TRIM_NUM            NaN               NaN                   NaN                             NaN           0.011              1.389     NaN
+  PRESERVE_VIEWEX_DET_TRIM_NUM            NaN               NaN                   NaN                             NaN           0.011              1.389     NaN
+                         VAL_Z            NaN               NaN                   NaN                             NaN           0.001              0.540     NaN
+                       NUM_m16            NaN               NaN                   NaN                             NaN           0.000              0.000     NaN
+                       NUM_m64            NaN               NaN                   NaN                             NaN           0.000              0.000     NaN
+                 UNION_LMP_NUM            NaN               NaN                   NaN                             NaN           0.022              0.926     NaN
+               MEANCAL_LMP_NUM            NaN               NaN                   NaN                             NaN           0.007              1.157     NaN
+             UNION_LMP_NUM_VAL            NaN               NaN                   NaN                             NaN           0.014              0.772     NaN
+                 UNION_NUM_VAL            NaN               NaN                   NaN                             NaN           0.001              0.309     NaN
+== BEN_AMP
+                        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+                      BASE_LMP            NaN               NaN                   NaN                             NaN           0.014              0.849     NaN
+                        BASE_P            NaN               NaN                   NaN                             NaN           0.005              0.386     NaN
+                   NUM_knn1_m4            NaN               NaN                   NaN                             NaN           0.016              2.083     NaN
+                     ZFUSE_NUM            NaN               NaN                   NaN                             NaN           0.007              1.003     NaN
+STITCHED_PRESERVE_DET_TRIM_NUM            NaN               NaN                   NaN                             NaN           0.007              1.003     NaN
+  PRESERVE_VIEWEX_DET_TRIM_NUM            NaN               NaN                   NaN                             NaN           0.007              1.080     NaN
+                         VAL_Z            NaN               NaN                   NaN                             NaN           0.018              8.873     NaN
+                       NUM_m16            NaN               NaN                   NaN                             NaN           0.022              0.694     NaN
+                       NUM_m64            NaN               NaN                   NaN                             NaN           0.042              0.309     NaN
+                 UNION_LMP_NUM            NaN               NaN                   NaN                             NaN           0.009              1.157     NaN
+               MEANCAL_LMP_NUM            NaN               NaN                   NaN                             NaN           0.017              1.775     NaN
+             UNION_LMP_NUM_VAL            NaN               NaN                   NaN                             NaN           0.011              5.015     NaN
+                 UNION_NUM_VAL            NaN               NaN                   NaN                             NaN           0.016              6.481     NaN
+== N1
+                        method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+                      BASE_LMP            NaN               NaN                   NaN                             NaN           0.017              0.694     NaN
+                        BASE_P            NaN               NaN                   NaN                             NaN           0.016              0.926     NaN
+                   NUM_knn1_m4            NaN               NaN                   NaN                             NaN           0.011              1.775     NaN
+                     ZFUSE_NUM            NaN               NaN                   NaN                             NaN           0.012              1.543     NaN
+STITCHED_PRESERVE_DET_TRIM_NUM            NaN               NaN                   NaN                             NaN           0.012              1.543     NaN
+  PRESERVE_VIEWEX_DET_TRIM_NUM            NaN               NaN                   NaN                             NaN           0.012              1.775     NaN
+                         VAL_Z            NaN               NaN                   NaN                             NaN           0.010              6.019     NaN
+                       NUM_m16            NaN               NaN                   NaN                             NaN           0.014              0.540     NaN
+                       NUM_m64            NaN               NaN                   NaN                             NaN           0.006              0.077     NaN
+                 UNION_LMP_NUM            NaN               NaN                   NaN                             NaN           0.013              1.003     NaN
+               MEANCAL_LMP_NUM            NaN               NaN                   NaN                             NaN           0.014              1.389     NaN
+             UNION_LMP_NUM_VAL            NaN               NaN                   NaN                             NaN           0.013              2.701     NaN
+                 UNION_NUM_VAL            NaN               NaN                   NaN                             NaN           0.010              3.704     NaN
+== SCOPE|BUMP16_a0.5
+                        method  weak_local_ap  weak_recall_1pct  far_point_1pct  fa_ep_per_1k_1pct
+                      BASE_LMP          0.683             0.222           0.007              0.386
+                        BASE_P          0.696             0.111           0.006              0.309
+                   NUM_knn1_m4          0.416             0.333           0.010              1.620
+                     ZFUSE_NUM          0.527             0.667           0.008              1.080
+STITCHED_PRESERVE_DET_TRIM_NUM          0.527             0.667           0.008              1.080
+  PRESERVE_VIEWEX_DET_TRIM_NUM          0.527             0.667           0.008              1.080
+                         VAL_Z          0.208             0.556           0.011              7.099
+                       NUM_m16          0.702             0.000           0.007              0.309
+                       NUM_m64          0.261             0.111           0.021              0.154
+                 UNION_LMP_NUM          0.576             0.333           0.008              0.849
+               MEANCAL_LMP_NUM          0.606             0.444           0.009              1.312
+             UNION_LMP_NUM_VAL          0.350             0.556           0.009              2.855
+                 UNION_NUM_VAL          0.242             0.556           0.010              4.321
+== SCOPE|VAR64_a0.06
+                        method  weak_local_ap  weak_recall_1pct  far_point_1pct  fa_ep_per_1k_1pct
+                      BASE_LMP          0.243             0.000           0.007              0.386
+                        BASE_P          0.264             0.000           0.006              0.386
+                   NUM_knn1_m4          0.366             0.111           0.011              1.698
+                     ZFUSE_NUM          0.335             0.444           0.008              1.003
+STITCHED_PRESERVE_DET_TRIM_NUM          0.335             0.444           0.008              1.003
+  PRESERVE_VIEWEX_DET_TRIM_NUM          0.335             0.444           0.009              1.235
+                         VAL_Z          0.145             0.444           0.011              6.636
+                       NUM_m16          0.312             0.000           0.009              0.386
+                       NUM_m64          0.357             0.000           0.019              0.154
+                 UNION_LMP_NUM          0.305             0.111           0.009              0.926
+               MEANCAL_LMP_NUM          0.297             0.111           0.010              1.312
+             UNION_LMP_NUM_VAL          0.196             0.333           0.009              2.778
+                 UNION_NUM_VAL          0.179             0.333           0.011              4.244
+== SCOPE|FREQ96_a0.1
+                        method  weak_local_ap  weak_recall_1pct  far_point_1pct  fa_ep_per_1k_1pct
+                      BASE_LMP          0.239             0.000           0.007              0.309
+                        BASE_P          0.236             0.000           0.006              0.309
+                   NUM_knn1_m4          0.229             0.111           0.011              1.698
+                     ZFUSE_NUM          0.231             0.111           0.009              1.003
+STITCHED_PRESERVE_DET_TRIM_NUM          0.231             0.111           0.009              1.003
+  PRESERVE_VIEWEX_DET_TRIM_NUM          0.231             0.111           0.009              1.003
+                         VAL_Z          0.190             0.556           0.011              6.481
+                       NUM_m16          0.325             0.000           0.007              0.309
+                       NUM_m64          0.409             0.000           0.019              0.154
+                 UNION_LMP_NUM          0.246             0.111           0.008              0.926
+               MEANCAL_LMP_NUM          0.233             0.111           0.010              1.312
+             UNION_LMP_NUM_VAL          0.221             0.444           0.009              2.623
+                 UNION_NUM_VAL          0.202             0.444           0.011              4.244

@@ -1,0 +1,35 @@
+source_database,source_record_id,derived_database,derived_record_id,relation,subject_group_resolved,other_lineage_status
+EDB,e0104,QTDB,sele0104,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0106,QTDB,sele0106,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0107,QTDB,sele0107,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0110,QTDB,sele0110,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0111,QTDB,sele0111,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0112,QTDB,sele0112,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0114,QTDB,sele0114,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0116,QTDB,sele0116,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0121,QTDB,sele0121,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0122,QTDB,sele0122,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0124,QTDB,sele0124,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0126,QTDB,sele0126,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0129,QTDB,sele0129,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0133,QTDB,sele0133,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0136,QTDB,sele0136,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0166,QTDB,sele0166,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0170,QTDB,sele0170,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0203,QTDB,sele0203,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0210,QTDB,sele0210,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0211,QTDB,sele0211,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0303,QTDB,sele0303,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0405,QTDB,sele0405,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0406,QTDB,sele0406,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0409,QTDB,sele0409,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0411,QTDB,sele0411,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0509,QTDB,sele0509,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0603,QTDB,sele0603,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0604,QTDB,sele0604,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0606,QTDB,sele0606,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0607,QTDB,sele0607,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0609,QTDB,sele0609,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0612,QTDB,sele0612,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0704,QTDB,sele0704,QTDB excerpt sourced from this EDB record,not_assigned,LTSTDB/UCR/TSB crosswalk unresolved
+EDB,e0113,LTSTDB,s20021,LTSTDB documentation explicitly identifies shared source recording,not_assigned,other nine EDB-derived LTSTDB links unresolved

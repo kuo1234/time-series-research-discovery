@@ -1,0 +1,37 @@
+{
+  "contrast_label_normalization": {
+    "evaluator_rerun": false,
+    "initial_contrasts_csv_sha256": "910834caf74f100ad954aa4105048fddf55bf0ccafa120a5236a2a0bf2ced85d",
+    "initial_decision_sha256": "01b7827436ef108038db71e173a17b17e8a46daea142741bf644a16c6ecd9d1b",
+    "labels_reopened": false,
+    "metrics_recomputed": false,
+    "preserved_initial_files": [
+      "decision_initial_contrast_labels.json",
+      "contrasts_initial_labels.csv"
+    ],
+    "reason": "Display projection had replaced hyphens inside the registered method name EGR-v2; labels were normalized to preserve method names.",
+    "registered_contrast_rows_normalized": 15
+  },
+  "final_artifacts": {
+    "contrasts_csv_sha256": "00c718e9e6ea0cc5a6486a89afd0f2241ed0a38cab454976538b56f15b1dddfb",
+    "decision_json_sha256": "5406d4bf7616e85bd456a204df3a22e7f076305e0915ea92b18d75a626ac220d",
+    "r4_choices_csv_sha256": "41d09bd8851f39067eafd3c1c780e5192cdbe5059478137589c86f4db1854eb7",
+    "r4_choices_initial_empty_csv_sha256": "dac4e4b3ccb90d1980de3ec6981e8d420c10dad8e42c3221d7821d5c738ae61b"
+  },
+  "r4_choice_projection": {
+    "cause": "The successful evaluator wrote an empty R4 choice projection because its cohort filter was compared to the dataset field; choices remain present in the per-record results.",
+    "evaluator_rerun": false,
+    "external_labels_reopened": false,
+    "initial_empty_csv_preserved_as": "r4_choices_initial_empty.csv",
+    "initial_empty_csv_sha256": "dac4e4b3ccb90d1980de3ec6981e8d420c10dad8e42c3221d7821d5c738ae61b",
+    "metrics_recomputed": false,
+    "operation": "Projected 34 INCART-S freeze-time choices from the completed per_record_metrics.csv; no labels reopened and no metric recomputation.",
+    "repaired_csv": "r4_choices.csv",
+    "repaired_csv_sha256": "41d09bd8851f39067eafd3c1c780e5192cdbe5059478137589c86f4db1854eb7",
+    "repaired_rows": 34,
+    "source_path": "per_record_metrics.csv",
+    "source_sha256": "7414452f36f1275f2233aa2ade474eb31cb79430d5b975e98fbdb49a1ef0bee0",
+    "status": "PASS_DERIVED_R4_CHOICE_TABLE_REPAIRED"
+  },
+  "status": "PASS_POST_EVALUATION_OUTPUT_PROJECTIONS_REPAIRED"
+}

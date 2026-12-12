@@ -1,0 +1,41 @@
+{
+  "attempt": 2,
+  "attempt_1_audit_sha256": "bc1ca4709821dc152c33ce677774cf295c2f79b56993f063f29e03846fc5fe9e",
+  "commit_or_push_performed": false,
+  "completed_at_utc_observed": "2026-12-08T18:17:10.776938Z",
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "NUMBA_CACHE_DIR": "/home/p76141495/core2612/S4_MAIN/lab_remote/cache",
+    "S4LAB_CACHE": "/home/p76141495/core2612/S4_MAIN/lab_remote/cache",
+    "S4LAB_DEVICE": "cpu",
+    "S4LAB_LEDGER": "/home/p76141495/core2612/S4_LEDGER/stage4_ledger.jsonl",
+    "S4LAB_SP": "/home/p76141495/core2612/S4_MAIN/lab_remote/sp",
+    "S4LAB_WEIGHTS": "/nonexistent/forbid_encode.pt",
+    "TMPDIR": "/home/p76141495/core2612/S4_MAIN/lab_remote/cache"
+  },
+  "evaluator_reruns_after_attempt_2": 0,
+  "exit_code": 0,
+  "external_labels_read_after_receipt_and_ledger_validation": true,
+  "incart_s_defined_records": 34,
+  "incart_s_patients": 15,
+  "ledger_sha256": "1ce734a978ce1311a45f4a174b708db91301351d978d003bb31b1c4f9c5b569f",
+  "mcm_preparation_exclusion_counts": {
+    "ineligible_nonfinite": 3,
+    "ineligible_short": 1,
+    "no_valid_reference": 1
+  },
+  "metrics_artifact_sha256": {
+    "contrasts.csv": "00c718e9e6ea0cc5a6486a89afd0f2241ed0a38cab454976538b56f15b1dddfb",
+    "decision.json": "5406d4bf7616e85bd456a204df3a22e7f076305e0915ea92b18d75a626ac220d",
+    "incart_s_per_patient.csv": "a46bd7c0f675e8a7162833d2ab1e28e27aeb4b9d14b67e38f14ccada276be5f2",
+    "method_means.csv": "db211a801b16f5041a3181bd75ad989969910749a7bdeae452aec5e93a3a555e",
+    "per_record_metrics.csv": "7414452f36f1275f2233aa2ade474eb31cb79430d5b975e98fbdb49a1ef0bee0",
+    "r4_choices.csv": "41d09bd8851f39067eafd3c1c780e5192cdbe5059478137589c86f4db1854eb7"
+  },
+  "postprocess_audit_sha256": "1a20c983b5f91c6e0537df8b52982c035cd8eac5891aa2474c5b369dc152a2ea",
+  "primary_classification": "HARMFUL",
+  "receipt_bound_evaluator_sha256": "6bc980fd34cdefaba8dfabb8c266f78c02d618c91829212ea8b2de2c613b6549",
+  "receipt_sha256": "787111a6757b121d515dba2a12bef8b4cdf8c07b963b8f3d18a08ce796885215",
+  "started_at_utc_observed": "2026-12-08T17:45:06.441698Z",
+  "status": "PASS_EXTERNAL_EVALUATION"
+}

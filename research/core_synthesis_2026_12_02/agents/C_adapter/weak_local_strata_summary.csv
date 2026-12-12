@@ -1,0 +1,8 @@
+stratifier,stratum,metric,estimate,lo,hi,n_base,positive_bases,note
+pair_type,SHIFT32/SPIKE4/shared,ap_weak_local_C1_minus_BASE,-0.0577684462047433,-0.10744141361132098,-0.01394770302199857,12,3,"seed-averaged, base bootstrap"
+pair_type,SPIKE4/SHIFT128/shared,ap_weak_local_C1_minus_BASE,-0.006491581102083255,-0.09757087514921985,0.08955320246291934,12,5,"seed-averaged, base bootstrap"
+pair_type,SPIKE4/SPIKE4/unshared,ap_weak_local_C1_minus_BASE,-0.0006528466087289609,-0.001958539826186883,0.0,12,0,"seed-averaged, base bootstrap"
+shared,0,ap_weak_local_C1_minus_BASE,-0.0006528466087289609,-0.001958539826186883,0.0,12,0,"seed-averaged, base bootstrap"
+shared,1,ap_weak_local_C1_minus_BASE,-0.032130013653413274,-0.09701788443337964,0.030027789564121426,12,6,"seed-averaged, base bootstrap"
+distance_band,far>=240,ap_weak_local_C1_minus_BASE,-0.0006528466087289609,-0.001958539826186883,0.0,12,0,"seed-averaged, base bootstrap"
+distance_band,near<240,ap_weak_local_C1_minus_BASE,-0.032130013653413274,-0.0973662861037948,0.028998425981581255,12,6,"seed-averaged, base bootstrap"

@@ -1,0 +1,10 @@
+{
+  "a12_execute_wall_s_3_groups": 468.9358289060183,
+  "a12_ledger_gpu_s_3_groups": 7.49029,
+  "a12_ledger_images_3_groups": 249,
+  "main_execute_wall_s_3_groups": 166.1931597450748,
+  "max_regression_diff": 0.0,
+  "pretransformed_vs_normal_max_abs_raw_score": 0.0,
+  "random_vit_seed20261214_visual_state_sha256": "3d693ef84d316b9e19ef9a696c4b07f97599d9420bd405008295a467d3b05972",
+  "readout_weight_sum_w1a_zone_example": 1.0
+}

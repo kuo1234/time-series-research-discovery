@@ -1,0 +1,417 @@
+{
+  "boundary_jump_ok": 7,
+  "constructible": 13,
+  "groups": [
+    {
+      "group_id": "G65821ebb9503",
+      "material_class": "MULTI",
+      "w1bp_eligible": false
+    },
+    {
+      "boundary_jump_ok": true,
+      "constructible": true,
+      "group_id": "Gd9d259444c60",
+      "material_class": "MULTI",
+      "max_render_clip": 0.0,
+      "period": 191,
+      "pixel_check_columns_6_8": {
+        "fill_u0_n0": true,
+        "fill_u0_n1": true,
+        "fill_u1_n0": true,
+        "fill_u1_n1": true,
+        "wave_u0_n0": true,
+        "wave_u0_n1": true,
+        "wave_u1_n0": true,
+        "wave_u1_n1": true
+      },
+      "reasons": [],
+      "seam_quality_pass": false,
+      "w1bp_eligible": true
+    },
+    {
+      "group_id": "G0e8a5d4c11aa",
+      "material_class": "MULTI",
+      "w1bp_eligible": false
+    },
+    {
+      "group_id": "G2f419d8fc4e8",
+      "material_class": "MULTI",
+      "w1bp_eligible": false
+    },
+    {
+      "group_id": "G8ef2cd520484",
+      "material_class": "MULTI",
+      "w1bp_eligible": false
+    },
+    {
+      "group_id": "Gb4314a1e6ff0",
+      "material_class": "MULTI",
+      "w1bp_eligible": false
+    },
+    {
+      "boundary_jump_ok": true,
+      "constructible": true,
+      "group_id": "G2afd34637bf1",
+      "material_class": "MULTI",
+      "max_render_clip": 0.0,
+      "period": 111,
+      "pixel_check_columns_6_8": {
+        "fill_u0_n0": true,
+        "fill_u0_n1": true,
+        "fill_u1_n0": true,
+        "fill_u1_n1": true,
+        "wave_u0_n0": true,
+        "wave_u0_n1": true,
+        "wave_u1_n0": true,
+        "wave_u1_n1": true
+      },
+      "reasons": [],
+      "seam_quality_pass": true,
+      "w1bp_eligible": true
+    },
+    {
+      "boundary_jump_ok": true,
+      "constructible": true,
+      "group_id": "G4d51767a5f65",
+      "material_class": "MULTI",
+      "max_render_clip": 0.0125,
+      "period": 111,
+      "pixel_check_columns_6_8": {
+        "fill_u0_n0": true,
+        "fill_u0_n1": true,
+        "fill_u1_n0": true,
+        "fill_u1_n1": true,
+        "wave_u0_n0": true,
+        "wave_u0_n1": true,
+        "wave_u1_n0": true,
+        "wave_u1_n1": true
+      },
+      "reasons": [],
+      "seam_quality_pass": true,
+      "w1bp_eligible": true
+    },
+    {
+      "boundary_jump_ok": true,
+      "constructible": true,
+      "group_id": "G82ab7c7d3f24",
+      "material_class": "MULTI",
+      "max_render_clip": 0.0,
+      "period": 142,
+      "pixel_check_columns_6_8": {
+        "fill_u0_n0": true,
+        "fill_u0_n1": true,
+        "fill_u1_n0": true,
+        "fill_u1_n1": true,
+        "wave_u0_n0": true,
+        "wave_u0_n1": true,
+        "wave_u1_n0": true,
+        "wave_u1_n1": true
+      },
+      "reasons": [],
+      "seam_quality_pass": false,
+      "w1bp_eligible": true
+    },
+    {
+      "group_id": "G0ad8208ef686",
+      "material_class": "MULTI",
+      "w1bp_eligible": false
+    },
+    {
+      "group_id": "G20120ef01bc9",
+      "material_class": "MULTI",
+      "w1bp_eligible": false
+    },
+    {
+      "group_id": "G29edd7fde60d",
+      "material_class": "MULTI",
+      "w1bp_eligible": false
+    },
+    {
+      "group_id": "G2f4a411fa095",
+      "material_class": "MULTI",
+      "w1bp_eligible": false
+    },
+    {
+      "group_id": "G31f44a97a641",
+      "material_class": "MULTI",
+      "w1bp_eligible": false
+    },
+    {
+      "group_id": "G33ae712d6d1c",
+      "material_class": "MULTI",
+      "w1bp_eligible": false
+    },
+    {
+      "group_id": "G3cc650798f69",
+      "material_class": "MULTI",
+      "w1bp_eligible": false
+    },
+    {
+      "group_id": "G4c6947ef8dc1",
+      "material_class": "MULTI",
+      "w1bp_eligible": false
+    },
+    {
+      "group_id": "G86998fab5073",
+      "material_class": "MULTI",
+      "w1bp_eligible": false
+    },
+    {
+      "group_id": "Ga8d3d54560c1",
+      "material_class": "MULTI",
+      "w1bp_eligible": false
+    },
+    {
+      "group_id": "Gb886e998c810",
+      "material_class": "MULTI",
+      "w1bp_eligible": false
+    },
+    {
+      "group_id": "Ge1a65c1485be",
+      "material_class": "MULTI",
+      "w1bp_eligible": false
+    },
+    {
+      "group_id": "Ge495e6bbd877",
+      "material_class": "MULTI",
+      "w1bp_eligible": false
+    },
+    {
+      "group_id": "Gf21c1d0b14c7",
+      "material_class": "MULTI",
+      "w1bp_eligible": false
+    },
+    {
+      "group_id": "Gf8ca34eefe7f",
+      "material_class": "MULTI",
+      "w1bp_eligible": false
+    },
+    {
+      "group_id": "G013b81115915",
+      "material_class": "UCR",
+      "w1bp_eligible": false
+    },
+    {
+      "boundary_jump_ok": false,
+      "constructible": true,
+      "group_id": "G091f20f74874",
+      "material_class": "UCR",
+      "max_render_clip": 0.016666666666666666,
+      "period": 154,
+      "pixel_check_columns_6_8": {
+        "fill_u0_n0": true,
+        "fill_u0_n1": true,
+        "fill_u1_n0": true,
+        "fill_u1_n1": true,
+        "wave_u0_n0": true,
+        "wave_u0_n1": true,
+        "wave_u1_n0": true,
+        "wave_u1_n1": true
+      },
+      "reasons": [],
+      "seam_quality_pass": false,
+      "w1bp_eligible": true
+    },
+    {
+      "group_id": "G0ea9f9ad0898",
+      "material_class": "UCR",
+      "w1bp_eligible": false
+    },
+    {
+      "boundary_jump_ok": false,
+      "constructible": true,
+      "group_id": "G1f17f34b7156",
+      "material_class": "UCR",
+      "max_render_clip": 0.0,
+      "period": 167,
+      "pixel_check_columns_6_8": {
+        "fill_u0_n0": true,
+        "fill_u0_n1": true,
+        "fill_u1_n0": true,
+        "fill_u1_n1": true,
+        "wave_u0_n0": true,
+        "wave_u0_n1": true,
+        "wave_u1_n0": true,
+        "wave_u1_n1": true
+      },
+      "reasons": [],
+      "seam_quality_pass": true,
+      "w1bp_eligible": true
+    },
+    {
+      "group_id": "G2572f9eeae15",
+      "material_class": "UCR",
+      "w1bp_eligible": false
+    },
+    {
+      "boundary_jump_ok": false,
+      "constructible": true,
+      "group_id": "G3053d608d51f",
+      "material_class": "UCR",
+      "max_render_clip": 0.09166666666666666,
+      "period": 178,
+      "pixel_check_columns_6_8": {
+        "fill_u0_n0": true,
+        "fill_u0_n1": true,
+        "fill_u1_n0": true,
+        "fill_u1_n1": true,
+        "wave_u0_n0": true,
+        "wave_u0_n1": true,
+        "wave_u1_n0": true,
+        "wave_u1_n1": true
+      },
+      "reasons": [],
+      "seam_quality_pass": false,
+      "w1bp_eligible": true
+    },
+    {
+      "boundary_jump_ok": true,
+      "constructible": true,
+      "group_id": "G4eb3d4f75aff",
+      "material_class": "UCR",
+      "max_render_clip": 0.0,
+      "period": 35,
+      "pixel_check_columns_6_8": {
+        "fill_u0_n0": true,
+        "fill_u0_n1": true,
+        "fill_u1_n0": true,
+        "fill_u1_n1": true,
+        "wave_u0_n0": true,
+        "wave_u0_n1": true,
+        "wave_u1_n0": true,
+        "wave_u1_n1": true
+      },
+      "reasons": [],
+      "seam_quality_pass": true,
+      "w1bp_eligible": true
+    },
+    {
+      "boundary_jump_ok": false,
+      "constructible": true,
+      "group_id": "G5edd64436a51",
+      "material_class": "UCR",
+      "max_render_clip": 0.0,
+      "period": 80,
+      "pixel_check_columns_6_8": {
+        "fill_u0_n0": true,
+        "fill_u0_n1": true,
+        "fill_u1_n0": true,
+        "fill_u1_n1": true,
+        "wave_u0_n0": true,
+        "wave_u0_n1": true,
+        "wave_u1_n0": true,
+        "wave_u1_n1": true
+      },
+      "reasons": [],
+      "seam_quality_pass": true,
+      "w1bp_eligible": true
+    },
+    {
+      "group_id": "Ga0a2572901d0",
+      "material_class": "UCR",
+      "w1bp_eligible": false
+    },
+    {
+      "boundary_jump_ok": false,
+      "constructible": true,
+      "group_id": "Ga813784cb13e",
+      "material_class": "UCR",
+      "max_render_clip": 0.0,
+      "period": 152,
+      "pixel_check_columns_6_8": {
+        "fill_u0_n0": true,
+        "fill_u0_n1": true,
+        "fill_u1_n0": true,
+        "fill_u1_n1": true,
+        "wave_u0_n0": true,
+        "wave_u0_n1": true,
+        "wave_u1_n0": true,
+        "wave_u1_n1": true
+      },
+      "reasons": [],
+      "seam_quality_pass": false,
+      "w1bp_eligible": true
+    },
+    {
+      "boundary_jump_ok": true,
+      "constructible": true,
+      "group_id": "Gb22da4236934",
+      "material_class": "UCR",
+      "max_render_clip": 0.0,
+      "period": 168,
+      "pixel_check_columns_6_8": {
+        "fill_u0_n0": true,
+        "fill_u0_n1": true,
+        "fill_u1_n0": true,
+        "fill_u1_n1": true,
+        "wave_u0_n0": true,
+        "wave_u0_n1": true,
+        "wave_u1_n0": true,
+        "wave_u1_n1": true
+      },
+      "reasons": [],
+      "seam_quality_pass": true,
+      "w1bp_eligible": true
+    },
+    {
+      "group_id": "Gdc93562901b5",
+      "material_class": "UCR",
+      "w1bp_eligible": false
+    },
+    {
+      "boundary_jump_ok": true,
+      "constructible": true,
+      "group_id": "Gdfbacc53f195",
+      "material_class": "UCR",
+      "max_render_clip": 0.15,
+      "period": 37,
+      "pixel_check_columns_6_8": {
+        "fill_u0_n0": true,
+        "fill_u0_n1": true,
+        "fill_u1_n0": true,
+        "fill_u1_n1": true,
+        "wave_u0_n0": true,
+        "wave_u0_n1": true,
+        "wave_u1_n0": true,
+        "wave_u1_n1": true
+      },
+      "reasons": [],
+      "seam_quality_pass": true,
+      "w1bp_eligible": true
+    },
+    {
+      "group_id": "Gec27595de794",
+      "material_class": "UCR",
+      "w1bp_eligible": false
+    },
+    {
+      "boundary_jump_ok": false,
+      "constructible": true,
+      "group_id": "Gf205d6c3831f",
+      "material_class": "UCR",
+      "max_render_clip": 0.0,
+      "period": 173,
+      "pixel_check_columns_6_8": {
+        "fill_u0_n0": true,
+        "fill_u0_n1": true,
+        "fill_u1_n0": true,
+        "fill_u1_n1": true,
+        "wave_u0_n0": true,
+        "wave_u0_n1": true,
+        "wave_u1_n0": true,
+        "wave_u1_n1": true
+      },
+      "reasons": [],
+      "seam_quality_pass": false,
+      "w1bp_eligible": true
+    },
+    {
+      "group_id": "Gf7752f880542",
+      "material_class": "UCR",
+      "w1bp_eligible": false
+    }
+  ],
+  "status": "PRECOUNT_NO_MODEL_NO_SCORES",
+  "unconstructible": {},
+  "w1bp_eligible": 13
+}

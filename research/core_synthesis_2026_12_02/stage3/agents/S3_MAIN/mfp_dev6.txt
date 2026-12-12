@@ -1,0 +1,60 @@
+== WS matched ep/1k=0.25
+                                weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct
+method                                                                                                                                                  
+BASE_LMP                                0.624             0.889                 1.000                           1.000           0.118              0.280
+ZFUSE_NUM                               0.888             1.000                 0.698                           0.325           0.006              0.203
+STITCHED_PRESERVE_DET_TRIM_NUM          0.891             1.000                 0.725                           0.342           0.007              0.203
+PRESERVE_VIEWEX_DET_TRIM_NUM            0.936             1.000                 0.728                           0.375           0.004              0.222
+SHARP_ONLY_NL                           0.850             1.000                 1.000                           1.000           0.005              0.212
+ZFUSE3                                  0.900             1.000                 0.877                           0.680           0.004              0.203
+OAEF_GT_omni                            0.915             1.000                 1.000                           1.000           0.011              0.203
+OAEF_GT_dense                           0.927             0.986                 1.000                           1.000           0.014              0.222
+OAEF_ST_omni                            0.909             1.000                 1.000                           1.000           0.011              0.222
+== WS matched ep/1k=0.5
+                                weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct
+method                                                                                                                                                  
+BASE_LMP                                0.624             0.958                 1.000                           1.000           0.169              0.530
+ZFUSE_NUM                               0.888             1.000                 0.732                           0.384           0.011              0.434
+STITCHED_PRESERVE_DET_TRIM_NUM          0.891             1.000                 0.781                           0.491           0.013              0.434
+PRESERVE_VIEWEX_DET_TRIM_NUM            0.936             1.000                 0.760                           0.447           0.007              0.453
+SHARP_ONLY_NL                           0.850             1.000                 1.000                           1.000           0.009              0.415
+ZFUSE3                                  0.900             1.000                 0.958                           0.881           0.010              0.415
+OAEF_GT_omni                            0.915             1.000                 1.000                           1.000           0.021              0.415
+OAEF_GT_dense                           0.927             1.000                 1.000                           1.000           0.021              0.473
+OAEF_ST_omni                            0.909             1.000                 1.000                           1.000           0.018              0.415
+== WS matched pointFAR=0.005
+                                weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct
+method                                                                                                                                                  
+BASE_LMP                                0.624             0.167                 0.667                           0.139           0.006              0.000
+ZFUSE_NUM                               0.888             1.000                 0.680                           0.294           0.005              0.318
+STITCHED_PRESERVE_DET_TRIM_NUM          0.891             1.000                 0.721                           0.334           0.005              0.231
+PRESERVE_VIEWEX_DET_TRIM_NUM            0.936             1.000                 0.741                           0.405           0.006              0.395
+SHARP_ONLY_NL                           0.850             1.000                 1.000                           1.000           0.005              0.473
+ZFUSE3                                  0.900             1.000                 0.935                           0.832           0.005              0.376
+OAEF_GT_omni                            0.915             1.000                 1.000                           1.000           0.005              0.183
+OAEF_GT_dense                           0.927             0.972                 1.000                           1.000           0.005              0.231
+OAEF_ST_omni                            0.909             1.000                 1.000                           1.000           0.005              0.096
+== WS matched pointFAR=0.01
+                                weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct
+method                                                                                                                                                  
+BASE_LMP                                0.624             0.264                 0.752                           0.252           0.011              0.000
+ZFUSE_NUM                               0.888             1.000                 0.743                           0.414           0.010              0.569
+STITCHED_PRESERVE_DET_TRIM_NUM          0.891             1.000                 0.813                           0.553           0.011              0.492
+PRESERVE_VIEWEX_DET_TRIM_NUM            0.936             1.000                 0.805                           0.536           0.011              0.820
+SHARP_ONLY_NL                           0.850             1.000                 1.000                           1.000           0.009              0.820
+ZFUSE3                                  0.900             1.000                 0.992                           0.976           0.010              0.588
+OAEF_GT_omni                            0.915             1.000                 1.000                           1.000           0.010              0.395
+OAEF_GT_dense                           0.927             1.000                 1.000                           1.000           0.011              0.318
+OAEF_ST_omni                            0.909             1.000                 1.000                           1.000           0.010              0.444
+== WS matched pointFAR=0.02
+                                weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct
+method                                                                                                                                                  
+BASE_LMP                                0.624             0.417                 0.872                           0.533           0.022              0.000
+ZFUSE_NUM                               0.888             1.000                 0.803                           0.516           0.019              0.945
+STITCHED_PRESERVE_DET_TRIM_NUM          0.891             1.000                 0.870                           0.680           0.020              0.829
+PRESERVE_VIEWEX_DET_TRIM_NUM            0.936             1.000                 0.877                           0.701           0.022              1.485
+SHARP_ONLY_NL                           0.850             1.000                 1.000                           1.000           0.019              1.495
+ZFUSE3                                  0.900             1.000                 1.000                           1.000           0.019              1.013
+OAEF_GT_omni                            0.915             1.000                 1.000                           1.000           0.020              0.772
+OAEF_GT_dense                           0.927             1.000                 1.000                           1.000           0.021              0.675
+OAEF_ST_omni                            0.909             1.000                 1.000                           1.000           0.020              1.128

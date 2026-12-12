@@ -1,0 +1,13 @@
+name,group,split,stratum,family,reason
+hmac-sha256:501f14342fec81eff55b19bc76de6bbccf8149ede00db9a8823067af19aa1ed5,G43a8b4336783,DEV-A,MULTI,LTDB,E1-A: exclude entire source group; source lineage includes LTDB-derived DEV series.
+hmac-sha256:8fbcea456ca1d97e236d57f24d992d244053afdec7668354e038869aaee26595,G8b5b4c4fe3cf,DEV-A,MULTI,LTDB,E1-A: exclude entire source group; source lineage includes LTDB-derived DEV series.
+hmac-sha256:368eef4ec994895b9d19f8c610dba86c350a9eb4951b920ca13c0c889f84ac2e,G7c6c30ab4eba,DEV-A,MULTI,LTDB,E1-A: exclude entire source group; source lineage includes LTDB-derived DEV series.
+hmac-sha256:14ca4e5f21688767f983ed5127d896b2689b44dd094cdba682805d8ad49a166f,Gdf4b20b33259,DEV-A,MULTI,LTDB,E1-A: exclude entire source group; source lineage includes LTDB-derived DEV series.
+hmac-sha256:f1085c9063bdfdf40d55ce05c06633904052afa1cb4799e1115ef0d705026de3,G38fac9e80e46,DEV-A,UCR,QTDB-derived,E1-A: exclude entire source group; source lineage includes QTDB-derived-derived DEV series.
+hmac-sha256:84f65f66cd304bfec4c9ea722e317ba00304d3b255c16bead744ecd052dc1f68,G38fac9e80e46,DEV-A,UCR,QTDB-derived,E1-A: exclude entire source group; source lineage includes QTDB-derived-derived DEV series.
+hmac-sha256:36fb771cd4874e332f29902beb140e497d1018dc9efc4f9f1f21d69e4b11516e,Ge902cbe74224,DEV-B,MULTI,LTDB,E1-A: exclude entire source group; source lineage includes LTDB-derived DEV series.
+hmac-sha256:3c0e7f0973db7503428c9f7d7b3df3667eef28d0d96f2cd839dd52b16a2a8637,G6543f952cf52,DEV-B,MULTI,LTDB,E1-A: exclude entire source group; source lineage includes LTDB-derived DEV series.
+hmac-sha256:6d242b072bacd39e3418ac708426cbb5e0e09589be68b7f1468db77eb286e2b8,Geb542edad01f,DEV-B,MULTI,LTDB,E1-A: exclude entire source group; source lineage includes LTDB-derived DEV series.
+hmac-sha256:1924c69ef8baa2b268f22bf8a829af279ec04d0e197984f8cf853636c46b2efd,G627df73d3671,DEV-B,MULTI,LTDB,E1-A: exclude entire source group; source lineage includes LTDB-derived DEV series.
+hmac-sha256:7fd41c5e7914a73692dd3f932f9efdb07d5b055935d41d2b98950716d36b55d5,Gd7295f2daeec,DEV-B,UCR,QTDB-derived,E1-A: exclude entire source group; source lineage includes QTDB-derived-derived DEV series.
+hmac-sha256:1e92242a088459489a6758c327f5f0d0baf1867cab4eb9dad870882856caad58,Gd7295f2daeec,DEV-B,UCR,QTDB-derived,E1-A: exclude entire source group; source lineage includes QTDB-derived-derived DEV series.

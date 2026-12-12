@@ -1,0 +1,177 @@
+{
+  "experiment": "causal AR forecast innovations and BIC mean-change state score",
+  "model": "openai/gpt-6-luna",
+  "variant": "xhigh",
+  "no_new_encode": true,
+  "no_vit_forward": true,
+  "no_training": true,
+  "confirm_accessed": false,
+  "exploratory": true,
+  "bases": [
+    "AR2_202612010001",
+    "AR2_202612010002",
+    "SEAS_202612010001",
+    "SEAS_202612010002",
+    "RWS_202612010001",
+    "RWS_202612010002"
+  ],
+  "conditions_per_base": {
+    "AR2_202612010001": 24,
+    "AR2_202612010002": 24,
+    "SEAS_202612010001": 24,
+    "SEAS_202612010002": 24,
+    "RWS_202612010001": 24,
+    "RWS_202612010002": 24
+  },
+  "methods": [
+    "BASE_LMP",
+    "ZFUSE",
+    "ZFUSE_NUM",
+    "TILE_P",
+    "NUM_knn1_m4",
+    "JOINT_P",
+    "AR_INNOV_FIXED",
+    "AR_INNOV_ADAPT",
+    "CP_STATE"
+  ],
+  "controls": [
+    "BASE_LMP",
+    "ZFUSE",
+    "ZFUSE_NUM",
+    "TILE_P",
+    "NUM_knn1_m4",
+    "JOINT_P"
+  ],
+  "calibration": "Every arm's full score pipeline calibrated independently at LOBO 1%; pooled N0/N1 scores from other five bases only. Separate 0.1% diagnostic gates use the same other-five N0/N1 rule.",
+  "metric_unit": "conditions equally averaged within base; paired bootstrap over base",
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 2026120307,
+    "ci": "percentile 95%"
+  },
+  "runtime": {
+    "python": "3.14.6",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1"
+  },
+  "innovation": {
+    "order": 8,
+    "fit_window": 256,
+    "refit_every": 16,
+    "scale_window": 128,
+    "causal": true
+  },
+  "change_point": {
+    "min_segment": 16,
+    "penalty_factor": 2.0,
+    "recursion": "binary segmentation on raw-level mean SSE gain",
+    "score": "constant segment score from nearest adjacent segment mean contrast / initial robust level scale"
+  },
+  "raw_parity_note": "Raw is locally regenerated and known not bit-identical to archived renderer inputs; all numeric results are exploratory. Existing visual score cache is used unchanged.",
+  "input_hashes": [
+    {
+      "path": "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage2/agents/S2E_state/replay_state.py",
+      "sha256": "eed0d9c963b33de5b6cd21c107d1577565ac3f09a7e233a6a74c71c46f929eb6",
+      "bytes": 22473
+    },
+    {
+      "path": "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage2/agents/S2E_state/test_replay_state.py",
+      "sha256": "9e925e293dd169204cba095e3b7d31f0d6f3cdb492ce09fd025fd215319a3340",
+      "bytes": 1327
+    },
+    {
+      "path": "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/agents/H3_headroom/analyze_headroom.py",
+      "sha256": "66249d43fe0a13861661c3325bb1dac515f21824dffbacb7b87ee3e0a992cb61",
+      "bytes": 44190
+    },
+    {
+      "path": "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/agents/H3_headroom/analyze_local_boundary.py",
+      "sha256": "e691588236a9679c871d0fe845983c6beffb52d43fc1f1578547c94616a26975",
+      "bytes": 33280
+    },
+    {
+      "path": "/Users/kuo/Desktop/code/tsrd-core/research/i96_r1_temporal_refinement_2026_11_27/code/vendor_i94/i94_eval.py",
+      "sha256": "62690409166f13cf8001a5cc0c5126bffd46c65dca23357d9837f6d6f311f11d",
+      "bytes": 21022
+    },
+    {
+      "path": "/Users/kuo/Desktop/code/tsrd-core/research/i96_r1_temporal_refinement_2026_11_27/code/vendor_i94/p2x_numeric.py",
+      "sha256": "f647c77e775793c16fc346993c48f739162219f87c02e343224b6351daaa9f9a",
+      "bytes": 4459
+    },
+    {
+      "path": "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/agents/H3_headroom/input_meta/AR2_202612010001.json",
+      "sha256": "3f038ff8bcc0a6d9f3e540b3247a04fef5fd07824f26b9c107a2909f5fa143b7",
+      "bytes": 18043
+    },
+    {
+      "path": "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/agents/H3_headroom/input_meta/AR2_202612010002.json",
+      "sha256": "a719bc99607a131701859906f5b44243f144f94173c3c02401b3dd86f69cf8f6",
+      "bytes": 18055
+    },
+    {
+      "path": "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/agents/H3_headroom/input_meta/RWS_202612010001.json",
+      "sha256": "067fc98ff46fc70250e909813a997b99ae6c517b7e0e5108a1d594680fbe7d88",
+      "bytes": 18040
+    },
+    {
+      "path": "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/agents/H3_headroom/input_meta/RWS_202612010002.json",
+      "sha256": "b7e87ab55d4706c48211752155f9cf05b272b8af17ecc49e7cdc51067a8e594b",
+      "bytes": 18016
+    },
+    {
+      "path": "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/agents/H3_headroom/input_meta/SEAS_202612010001.json",
+      "sha256": "4d7325f206cc3185d27e389c225eec5295a6dd424ef924105cf4bdd8dc65d4b6",
+      "bytes": 18081
+    },
+    {
+      "path": "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/agents/H3_headroom/input_meta/SEAS_202612010002.json",
+      "sha256": "908bdc74d94b6841f0d76e17ca4ee54187de71e808d4836cf5e0e94922fefb2d",
+      "bytes": 18075
+    },
+    {
+      "path": "/Users/kuo/Desktop/code/tsrd-i102/research/i102_temporal_evidence_attribution_2026_12_01/results/factorial/AR2_202612010001.npz",
+      "sha256": "0c98a3538c83f2da40a04027669cd0a4e98545f767b3f4af1a043abbc65baf49",
+      "bytes": 6662684
+    },
+    {
+      "path": "/Users/kuo/Desktop/code/tsrd-i102/research/i102_temporal_evidence_attribution_2026_12_01/results/factorial/AR2_202612010002.npz",
+      "sha256": "f60f6cc51d032eb7b163173157b39179520270b6386f3a53ae122c480625de1c",
+      "bytes": 6667993
+    },
+    {
+      "path": "/Users/kuo/Desktop/code/tsrd-i102/research/i102_temporal_evidence_attribution_2026_12_01/results/factorial/SEAS_202612010001.npz",
+      "sha256": "2bf6e94bb83414cfbcb31e4437bb7d9770744eb554228be80095ecff328ce3f5",
+      "bytes": 6637480
+    },
+    {
+      "path": "/Users/kuo/Desktop/code/tsrd-i102/research/i102_temporal_evidence_attribution_2026_12_01/results/factorial/SEAS_202612010002.npz",
+      "sha256": "9109b4289240a96e8a0ded87ecf75259dcfe510e2a6aa55ced5535b00de0dbec",
+      "bytes": 6633828
+    },
+    {
+      "path": "/Users/kuo/Desktop/code/tsrd-i102/research/i102_temporal_evidence_attribution_2026_12_01/results/factorial/RWS_202612010001.npz",
+      "sha256": "10094a7a2174afd8ac7d3812a08d89aa71b64564eb70f10b49775e1a54cd5072",
+      "bytes": 6654383
+    },
+    {
+      "path": "/Users/kuo/Desktop/code/tsrd-i102/research/i102_temporal_evidence_attribution_2026_12_01/results/factorial/RWS_202612010002.npz",
+      "sha256": "4ba17e53585d4fc9eec7b8b5a4d87bbb5a10aee1aece3e16937514d5c147fd4e",
+      "bytes": 6715596
+    }
+  ],
+  "output_hashes": {
+    "condition_metrics.csv": "aeef4907b972940ceb3b5f5975aed831f3fe8c49a689899e979ce50c4cd34657",
+    "metric_summary.csv": "81933d9def710aa69b23d7c06ee5f05e88dec5052bdd3c58d5fa5d6fd5abbb3b",
+    "paired_deltas.csv": "58225b2bc8ee54062d3707f0c145805e9441f51cc313bab79d5390f3e24e74f8",
+    "thresholds.csv": "b70ba3daffda6973842ebc0cfe57ae83c523b7f4c4586f615e2cb0e4f370763e",
+    "trigger_diagnostics.csv": "82a1899c5216c8d946b02adcbbd206dc734b29e258abced7f6cb5c4171a09bb0",
+    "trigger_summary.csv": "aaf6d7e0bf69f623fd546e85bc0cdcf3e0fa61214b8b8d9f43f0f1aba504b7aa",
+    "trigger_by_condition.csv": "549af68a55903aedc766a3777722b24e9b73979f6bc6d53264a51119377a3635",
+    "regenerated_raw_hashes.csv": "0da78a13128d47da9f17b396d92656cc2de5333c009569cd212e3cc1d5282f2e",
+    "score_hashes.csv": "e08f5fade18d9591bbd5358227d7ef0beaa0c08a410fc78607924d7de0a888d7",
+    "S2E_STATE_REPORT.md": "5e2d7b089d9ff5778fbe85f9f1dc2d5ef4d490bc980b7962e7709856f0456659"
+  }
+}

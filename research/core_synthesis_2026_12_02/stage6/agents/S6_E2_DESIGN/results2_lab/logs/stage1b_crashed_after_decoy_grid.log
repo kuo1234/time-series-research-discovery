@@ -1,0 +1,87 @@
+15:50:55 host USCC gpu 10847 MiB, 46068 MiB, 99 %
+15:50:55 d0=0.14855
+15:52:53 [c/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+-0.007
+15:57:18    alpha_adj iter 3: 1.427  log(A/N)[x30,k3]=+0.000
+15:58:13    alpha_adj iter 4: 1.431  log(A/N)[x30,k3]=-0.000
+15:59:16    alpha_adj iter 5: 1.430  log(A/N)[x30,k3]=+0.000
+15:59:17 == decoy_f0.75_raw alpha_adj=1.430  gpu: 10517 MiB, 46068 MiB, 74 %
+16:04:25    [decoy_f0.75_raw] stage eval: 600 pools in 278s
+16:04:47    raw {"oracle": "0.700/0.676", "oracle_al": "0.839/0.811", "oracle_shuffled": "0.510/0.509"}
+16:04:47    frozen {"oracle": "0.639/0.657", "oracle_al": "0.815/0.815", "oracle_shuffled": "0.508/0.502"}
+16:05:24    alpha_adj iter 0: 1.000  log(A/N)[x30,k3]=+0.025
+16:05:58    alpha_adj iter 1: 1.084  log(A/N)[x30,k3]=+0.018
+16:06:33    alpha_adj iter 2: 1.290  log(A/N)[x30,k3]=+0.004
+16:07:09    alpha_adj iter 3: 1.343  log(A/N)[x30,k3]=-0.002
+16:07:46    alpha_adj iter 4: 1.322  log(A/N)[x30,k3]=+0.001
+16:08:21    alpha_adj iter 5: 1.326  log(A/N)[x30,k3]=-0.000
+16:08:21 == decoy_f0.5_raw alpha_adj=1.326  gpu: 7718 MiB, 46068 MiB, 43 %
+16:12:05    [decoy_f0.5_raw] stage eval: 600 pools in 197s
+16:12:27    raw {"oracle": "0.624/0.630", "oracle_al": "0.734/0.712", "oracle_shuffled": "0.502/0.511"}
+16:12:27    frozen {"oracle": "0.596/0.610", "oracle_al": "0.725/0.706", "oracle_shuffled": "0.503/0.508"}
+16:13:02    alpha_adj iter 0: 1.000  log(A/N)[x30,k3]=+0.066
+16:13:38    alpha_adj iter 1: 1.221  log(A/N)[x30,k3]=+0.023
+16:14:15    alpha_adj iter 2: 1.339  log(A/N)[x30,k3]=+0.001
+16:14:51    alpha_adj iter 3: 1.343  log(A/N)[x30,k3]=-0.000
+16:15:42    alpha_adj iter 4: 1.343  log(A/N)[x30,k3]=+0.000
+16:16:19    alpha_adj iter 5: 1.343  log(A/N)[x30,k3]=-0.000
+16:16:19 == decoy_f1.0_raw alpha_adj=1.343  gpu: 7718 MiB, 46068 MiB, 76 %
+16:20:11    [decoy_f1.0_raw] stage eval: 600 pools in 205s
+16:20:28    raw {"oracle": "0.754/0.721", "oracle_al": "0.907/0.864", "oracle_shuffled": "0.523/0.526"}
+16:20:28    frozen {"oracle": "0.672/0.694", "oracle_al": "0.879/0.869", "oracle_shuffled": "0.515/0.512"}
+16:21:03    alpha_adj iter 0: 1.000  log(A/N)[x30,k3]=+0.103
+16:21:38    alpha_adj iter 1: 1.342  log(A/N)[x30,k3]=+0.068
+16:22:13    alpha_adj iter 2: 2.003  log(A/N)[x30,k3]=-0.008
+16:22:50    alpha_adj iter 3: 1.933  log(A/N)[x30,k3]=+0.002
+16:23:28    alpha_adj iter 4: 1.949  log(A/N)[x30,k3]=+0.000
+16:24:04    alpha_adj iter 5: 1.952  log(A/N)[x30,k3]=-0.000
+16:24:04 == decoy_f0.75_null alpha_adj=1.952  gpu: 7721 MiB, 46068 MiB, 71 %
+16:27:56    [decoy_f0.75_null] stage eval: 600 pools in 205s
+16:28:15    raw {"oracle": "0.758/0.738", "oracle_al": "0.846/0.785", "oracle_shuffled": "0.532/0.547"}
+16:28:15    frozen {"oracle": "0.693/0.732", "oracle_al": "0.858/0.807", "oracle_shuffled": "0.529/0.536"}
+16:29:35    alpha_adj iter 0: 1.000  log(A/N)[x30,k3]=+0.058
+16:31:58    alpha_adj iter 1: 1.194  log(A/N)[x30,k3]=+0.043
+16:32:44    alpha_adj iter 2: 1.749  log(A/N)[x30,k3]=+0.003
+16:33:22    alpha_adj iter 3: 1.791  log(A/N)[x30,k3]=+0.001
+16:34:03    alpha_adj iter 4: 1.811  log(A/N)[x30,k3]=+0.000
+16:34:47    alpha_adj iter 5: 1.820  log(A/N)[x30,k3]=-0.000
+16:34:47 == decoy_f0.5_null alpha_adj=1.820  gpu: 8695 MiB, 46068 MiB, 42 %
+16:39:01    [decoy_f0.5_null] stage eval: 600 pools in 220s
+16:39:34    raw {"oracle": "0.713/0.680", "oracle_al": "0.784/0.720", "oracle_shuffled": "0.533/0.516"}
+16:39:34    frozen {"oracle": "0.668/0.677", "oracle_al": "0.809/0.738", "oracle_shuffled": "0.517/0.519"}
+16:40:18    alpha_adj iter 0: 1.000  log(A/N)[x30,k3]=+0.151
+16:40:57    alpha_adj iter 1: 1.504  log(A/N)[x30,k3]=+0.072
+16:41:38    alpha_adj iter 2: 1.966  log(A/N)[x30,k3]=-0.006
+16:42:16    alpha_adj iter 3: 1.930  log(A/N)[x30,k3]=-0.001
+16:42:58    alpha_adj iter 4: 1.924  log(A/N)[x30,k3]=+0.000
+16:43:39    alpha_adj iter 5: 1.925  log(A/N)[x30,k3]=+0.000
+16:43:39 == decoy_f1.0_null alpha_adj=1.925  gpu: 11282 MiB, 46068 MiB, 71 %
+16:54:34    [decoy_f1.0_null] stage eval: 600 pools in 625s
+16:55:00    raw {"oracle": "0.793/0.805", "oracle_al": "0.903/0.848", "oracle_shuffled": "0.555/0.589"}
+16:55:00    frozen {"oracle": "0.702/0.776", "oracle_al": "0.906/0.854", "oracle_shuffled": "0.530/0.555"}
+Traceback (most recent call last):
+  File "/mnt/wsl/HDD/p76141495/e2_hb/code/hb2_run.py", line 345, in <module>
+    hb2_clip.main(mode)
+  File "/mnt/wsl/HDD/p76141495/e2_hb/code/hb2_clip.py", line 197, in main
+    stage1(be)
+  File "/mnt/wsl/HDD/p76141495/e2_hb/code/hb2_clip.py", line 164, in stage1
+    a, hist = R.calibrate_alpha(be, cfg0, cal, log)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/wsl/HDD/p76141495/e2_hb/code/hb2_run.py", line 211, in calibrate_alpha
+    pools = process_part(backend, cfg, cal, "alpha", N_ALPHA, ("raw",), None, get_ex())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/wsl/HDD/p76141495/e2_hb/code/hb2_run.py", line 177, in process_part
+    T = backend.embed(res["imgs"])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/wsl/HDD/p76141495/e2_hb/code/hb2_run.py", line 59, in embed
+    torch.cuda.synchronize()
+  File "/home/p76141495/HDD/envs/e2-hb/lib/python3.12/site-packages/torch/cuda/__init__.py", line 1162, in synchronize
+    return torch._C._cuda_synchronize()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: unspecified launch failure
+Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+

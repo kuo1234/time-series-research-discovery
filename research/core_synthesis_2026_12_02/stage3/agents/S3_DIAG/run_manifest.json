@@ -1,0 +1,130 @@
+{
+  "agent": "S3_DIAG",
+  "execution_model_reported": "openai/gpt-6-luna variant xhigh (user-designated execution model; runtime model identity not independently queryable)",
+  "date": "2026-12-05",
+  "analysis": "post-hoc failure diagnosis on exposed DEV6 and CONF2 caches; no encoding or training",
+  "n_forward": 0,
+  "datasets": {
+    "DEV6": {
+      "n_items": 144,
+      "n_bases": 6,
+      "items_sha256": "a99cfe8bcd0fb9a4d84f0baa1e81534e5a1f9688cf1a134fb82f4d8c4ca1ef5b"
+    },
+    "CONF2": {
+      "n_items": 243,
+      "n_bases": 9,
+      "items_sha256": "da2107e7f90e1165c84c14d61d13136d060b525c223ca03afb85a69adb881171"
+    }
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 202712050003
+  },
+  "sham_seed": 202712050004,
+  "matched_fp_targets": {
+    "event_exterior_point_far": [
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.04,
+      0.06
+    ],
+    "false_episodes_per_1k": [
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      3.0
+    ]
+  },
+  "inputs_sha256": {
+    "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/harness/s3_eval.py": "f941828d9b23d8892874e35d81b102df34b32024c35d093c3c57dbb5c126b4ed",
+    "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage2/agents/S2B_routing/s2_harness.py": "3e4ee846f4c5f7aa91ed322b135c4642d784e18d1b431986d86cfd4ed1a5eec0",
+    "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage2/agents/S2B_routing/followup2/run_part_a.py": "acaf3258dc146c3aefe8abf07f275f2cb77f3e1628770eec24f0ef0d0d51694a",
+    "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage2/agents/S2B_routing/pilot_d/score_block_d.py": "f52e54c68555aa1741c843ed2b8f0609bd2096fcddcf2401fd673e56f932d0ca",
+    "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/agents/H3_headroom/analyze_headroom.py": "66249d43fe0a13861661c3325bb1dac515f21824dffbacb7b87ee3e0a992cb61",
+    "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/cache/conf2.npz": "12fb19db87a2b3c8fd6a55403ef9127246d4c711213e73f22fe3f90ad6e2bade",
+    "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/agents/H3_headroom/input_meta/AR2_202612010001.json": "3f038ff8bcc0a6d9f3e540b3247a04fef5fd07824f26b9c107a2909f5fa143b7",
+    "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/agents/H3_headroom/input_meta/AR2_202612010002.json": "a719bc99607a131701859906f5b44243f144f94173c3c02401b3dd86f69cf8f6",
+    "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/agents/H3_headroom/input_meta/RWS_202612010001.json": "067fc98ff46fc70250e909813a997b99ae6c517b7e0e5108a1d594680fbe7d88",
+    "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/agents/H3_headroom/input_meta/RWS_202612010002.json": "b7e87ab55d4706c48211752155f9cf05b272b8af17ecc49e7cdc51067a8e594b",
+    "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/agents/H3_headroom/input_meta/SEAS_202612010001.json": "4d7325f206cc3185d27e389c225eec5295a6dd424ef924105cf4bdd8dc65d4b6",
+    "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/agents/H3_headroom/input_meta/SEAS_202612010002.json": "908bdc74d94b6841f0d76e17ca4ee54187de71e808d4836cf5e0e94922fefb2d",
+    "/Users/kuo/Desktop/code/tsrd-i102/research/i102_temporal_evidence_attribution_2026_12_01/results/factorial/AR2_202612010001.npz": "0c98a3538c83f2da40a04027669cd0a4e98545f767b3f4af1a043abbc65baf49",
+    "/Users/kuo/Desktop/code/tsrd-i102/research/i102_temporal_evidence_attribution_2026_12_01/results/factorial/AR2_202612010002.npz": "f60f6cc51d032eb7b163173157b39179520270b6386f3a53ae122c480625de1c",
+    "/Users/kuo/Desktop/code/tsrd-i102/research/i102_temporal_evidence_attribution_2026_12_01/results/factorial/RWS_202612010001.npz": "10094a7a2174afd8ac7d3812a08d89aa71b64564eb70f10b49775e1a54cd5072",
+    "/Users/kuo/Desktop/code/tsrd-i102/research/i102_temporal_evidence_attribution_2026_12_01/results/factorial/RWS_202612010002.npz": "4ba17e53585d4fc9eec7b8b5a4d87bbb5a10aee1aece3e16937514d5c147fd4e",
+    "/Users/kuo/Desktop/code/tsrd-i102/research/i102_temporal_evidence_attribution_2026_12_01/results/factorial/SEAS_202612010001.npz": "2bf6e94bb83414cfbcb31e4437bb7d9770744eb554228be80095ecff328ce3f5",
+    "/Users/kuo/Desktop/code/tsrd-i102/research/i102_temporal_evidence_attribution_2026_12_01/results/factorial/SEAS_202612010002.npz": "9109b4289240a96e8a0ded87ecf75259dcfe510e2a6aa55ced5535b00de0dbec",
+    "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage2/STAGE2_REPORT.md": "c04f4f368a267a0658536fd91df50ce2d977942f6e47fb733b85aa47ee333f9f",
+    "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage2/confirm_results/CONFIRM_RESULTS.md": "8f8b8c62610b20d41232a3b3ba9a91762bbf60c57b9c4a70884777d9ad4cc314",
+    "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/harness/test_parity_dev6.py": "7dc9d9541bccbbdb1c664702cd23f702ca0692c90ee3c5a609fc03580c60f16d",
+    "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage3/harness/test_parity_conf2.py": "83d09e15a45768fe76a8a19595272aed40d41ff7ff6b06d92de4f2236c8c9500"
+  },
+  "software": {
+    "python": "3.14.6",
+    "numpy": "2.5.3",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.1"
+  },
+  "outputs_sha256": {
+    "S3_DIAG_REPORT.md": "0baeb87c9f7ef2964992b1af5e0d2f9baf9398b892a73da93d46631468024477",
+    "conf2_score_parity.csv": "d9e57417001fc37fd3058516e6d406838c017ce4753eaef6b882a1f37e481bf5",
+    "conf2_short_viewex_decomposition_conditions.csv": "c08af19e99907cb767a2a300aa53b3b703558a767af5d0d02ccc9f0abe6f8ba6",
+    "conf2_short_viewex_score_components.csv": "1ad00a80be05de2291e939edec8b6f31c379377288a531373b6ba1c5f9213010",
+    "dev6_score_parity.csv": "2fa6799ffc678deaf35bacd05d90f166506df997c6ffc845dbbc3ce116319ecb",
+    "dev6_short_viewex_decomposition_conditions.csv": "e4c5b4251f3391fb0686ddf1d5bdea687d64c19d207c69cf9d355b08ec431e18",
+    "dev6_short_viewex_score_components.csv": "01d19b7c094ae7ce2c5dc7a42cc011bbe58b37436db4ae99f5cbb6d46850c775",
+    "factorial_and_paired_contrasts.csv": "282e2b6773cfff0336a9815ab8755f68935171d3fd2f757026e3c5e783416d6e",
+    "finalize_diagnostics.py": "14a04542f96e869c9f488dc02c91c50116e04a94e4e4679c23f1b065d8bc8f38",
+    "grid_view_structure.py": "716a5f02a1edd0cb6a3affdd8c0e0d23153e6c30448feb5d7930e4bd2d05db65",
+    "legal_outer_lobo_per_base.csv": "e5360931878730fd503099833c0035d3c5f547c41ab59d155badd95de16acf5a",
+    "legal_outer_lobo_summary.csv": "f83c1f93573b38be92c2af189d1e86cb098af2d79a550deb734c4a181201e6fc",
+    "long_mask_oracle_diagnostics.csv": "94587ae4e4bc0e22a0a920a95758659cc99dd1f52f598d294469e62677842935",
+    "matched_fp_curves.csv": "d169f9e6564b8fe7c706223b6c2cc3b6850376673fa7a457d42004ee6fabc46d",
+    "per_series_mad_ratios.csv": "09ffc535dc3630fef495793f4d09a2ccc5afedf988c26ecb2b42a74b391ff9b8",
+    "per_view_structure_summary.csv": "6dc42b60f197febce2c8c45a7604c4ca93c44aec06da3ac53a5eab52b20dfd4c",
+    "process_family_summary.csv": "c4931121c0f64fe64f6068714b2968ef689552aa8db754e55f86fe971913ec18",
+    "run_s3_diag.py": "e6dc749fbe287ee4bc14c5b315563466e12b74d3184e2b3cc80c61723d3a4fef",
+    "conf2_grid_view_column_summary.csv": "410f406521ccde6fb88ac6b26325cd836f6180598afe2595da3225a7a252706b",
+    "conf2_grid_view_columns.csv": "4a16e43014456888efd42abc4e351ae050eb59fabb16d130a3d866b67f824d68",
+    "conf2_grid_view_paired_columns.csv": "816f0a5c642a68609a594eae006a51b861a7d8f7a9e88b09635c48b04d0bb0d5",
+    "factor_effects_all_bases.py": "33b2abb98f5c2219ba1ad6e3dbce04760abc90a0ad3c9ff59db5c1ec3cd6f4b7",
+    "factorial_main_effects.csv": "0417f419c7740a103109ddd801c0bcab7ddd0f8ac9ae86d3e432f356b26e9927",
+    "factorial_main_effects_all_bases.csv": "da14b153e14cb377c47e47669912df3944be8799d593f281792b5344b3f45bef",
+    "legal_outer_lobo_bootstrap_summary.csv": "29d34681c7f8b3d8098cb174d01d25a8cc79afd5dc91aeb842ba84f9be484b64",
+    "legal_outer_lobo_paired.csv": "1f35183e32427266dc68f211fcafd6c00f37a2087ae6251f2f7486ea47620953",
+    "long_factor_shapley.csv": "22f554058009610831f983f0137b06d13d46b6b6e7aa847ee2de9df7ac61ae9f",
+    "long_factor_shapley_all_bases.csv": "d30d29880f6df9d1fc6f35210fc7f8f8a6ca27a7cd7da9f196b4a792043be1a2",
+    "long_factor_shapley_per_base.csv": "16768dca5bc2b3a2b5b81445212b64f056f84dfeae38fa2ff0180f7a037dcdc6",
+    "long_mask_oracle_summary.csv": "b36368bbf966e8c516c3ce607ac3a5539ff4d10354807ffde642f3ec076b4205",
+    "matched_fp_paired.csv": "1e1c54ea2a329eb165c3026105fbb987de9aa832ffbcb45017eb6e5c70fde679",
+    "matched_fp_per_base.csv": "78e9e737873596087272297101f2f12ad6ccd95129fafb05de1145a9721630e4",
+    "matched_fp_per_base_conditions.csv": "685068c281e331470b595dd06c9bff2c4d043c8cf0a5ab4f9ca2684fba99cd1a",
+    "per_series_mad_ratio_summary.csv": "3c6c3d95049510c7036c88d5c1cad2b9e20a1f7efdf948747f1823b7bde072ce",
+    "recompute_long_mask.py": "9de75f103c3f90126928c09613eea68c5431b913b25581b6be3b805284eee327",
+    "short_viewex_paired_decomposition.csv": "dbe282b4dd133de1d031a77d5b204a030d67a016ea6b50149a8bf045c7a35183"
+  },
+  "factorial_marginal_effects": "Within-base balanced marginal contrasts across the 2x3x2x2 grid.",
+  "execution_provenance": {
+    "executed_run_s3_diag_sha256_reconstructed": "d50ef5b8ae4d56854482bacfae15814993c1917745beabfcb7cb7cbf0bbfa0e1",
+    "current_run_s3_diag_sha256": "e6dc749fbe287ee4bc14c5b315563466e12b74d3184e2b3cc80c61723d3a4fef",
+    "posthoc_family_label_fix": "The run began before the family-prefix parser was corrected; CSV family labels were normalized from base IDs during finalization. Score computations and numeric metrics were unaffected.",
+    "long_mask_oracle_diagnostics": "Recomputed after the primary run using recompute_long_mask.py; NUM fallback is first aligned to the original LMP robust location/scale, matching the Stage 2 D_VIEWEX contract.",
+    "long_mask_recompute_script_sha256": "9de75f103c3f90126928c09613eea68c5431b913b25581b6be3b805284eee327"
+  },
+  "matched_fp_statistics": {
+    "unit": "base",
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 202712050003,
+    "contrasts": "paired, method minus reference; label-aware diagnostic only",
+    "paired_operating_points": {
+      "event_exterior_point_far": 0.01,
+      "false_episodes_per_1k": 1.0
+    }
+  }
+}

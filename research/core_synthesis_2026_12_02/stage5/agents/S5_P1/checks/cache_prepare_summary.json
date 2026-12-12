@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "series": 289,
+  "windows": 62637,
+  "token_source": "remote cache hit after render; S4LAB_WEIGHTS=/nonexistent/no_encode_allowed.pt",
+  "new_encode_forwards": 0
+}

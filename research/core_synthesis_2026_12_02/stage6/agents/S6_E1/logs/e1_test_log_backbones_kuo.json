@@ -1,0 +1,120 @@
+{
+  "dino_v1_KB_S2_ALL_control_target_shift": 0.22450512647628784,
+  "dino_v1_KB_S2_ALL_max_abs_delta_q_raw": 0.0,
+  "dino_v1_KB_S2_ALL_spike_outside_shift": 0.0,
+  "dino_v1_KB_S2_ALL_spike_target_shift": 0.0,
+  "dino_v1_KB_TARGET_free_halo": 0.19155870378017426,
+  "dino_v1_KB_TARGET_query_only_normal_dq_control_min_max": [
+    0.10355822156547956,
+    0.40353407785300355
+  ],
+  "dino_v1_KB_TARGET_query_only_normal_dq_reduction_spike": 0.382555611966488,
+  "dino_v1_KB_TARGET_query_only_normal_dq_specific": 0.17144342419620331,
+  "dino_v1_KB_TARGET_query_only_normal_dr_control_min_max": [
+    -0.10424805405488247,
+    0.41832984166600573
+  ],
+  "dino_v1_KB_TARGET_query_only_normal_dr_reduction_spike": 0.11144897629891459,
+  "dino_v1_KB_TARGET_query_only_normal_dr_specific": 0.006551395824048303,
+  "dino_v1_KB_TARGET_query_only_weak_dq_control_min_max": [
+    -1.0056520147062118,
+    4.264183561521027
+  ],
+  "dino_v1_KB_TARGET_query_only_weak_dq_reduction_spike": 1.4249908908583435,
+  "dino_v1_KB_TARGET_query_only_weak_dq_specific": -0.6746971839673408,
+  "dino_v1_KB_TARGET_query_only_weak_dr_control_min_max": [
+    0.004419314695292664,
+    0.082503323479167
+  ],
+  "dino_v1_KB_TARGET_query_only_weak_dr_reduction_spike": 0.032472650282396986,
+  "dino_v1_KB_TARGET_query_only_weak_dr_specific": -0.019806404339060557,
+  "dino_v1_KB_TARGET_spike_target_shift": 0.14199762046337128,
+  "dino_v1_KB_TARGET_symmetric_normal_dq_control_min_max": [
+    -0.20526761425724271,
+    0.37592010657579034
+  ],
+  "dino_v1_KB_TARGET_symmetric_normal_dq_reduction_spike": 0.14037941965273693,
+  "dino_v1_KB_TARGET_symmetric_normal_dq_specific": 0.05343686315056359,
+  "dino_v1_KB_TARGET_symmetric_normal_dr_control_min_max": [
+    -0.5541805889585594,
+    0.23767649864163043
+  ],
+  "dino_v1_KB_TARGET_symmetric_normal_dr_reduction_spike": 0.15955292017285927,
+  "dino_v1_KB_TARGET_symmetric_normal_dr_specific": 0.10820061931596296,
+  "dino_v1_KB_TARGET_symmetric_weak_dq_control_min_max": [
+    -3.2443020901958155,
+    7.192251726023765
+  ],
+  "dino_v1_KB_TARGET_symmetric_weak_dq_reduction_spike": 6.099808588366552,
+  "dino_v1_KB_TARGET_symmetric_weak_dq_specific": 3.2329934411463475,
+  "dino_v1_KB_TARGET_symmetric_weak_dr_control_min_max": [
+    -0.03608514386793926,
+    0.08331896305711262
+  ],
+  "dino_v1_KB_TARGET_symmetric_weak_dr_reduction_spike": 0.018549667186321117,
+  "dino_v1_KB_TARGET_symmetric_weak_dr_specific": -0.013921224912172611,
+  "dino_v1_free_target_shift": 0.19155870378017426,
+  "dino_v1_study_ledger_gpu_seconds_3_groups": 16.841432,
+  "dino_v1_study_ledger_images_3_groups": 2079,
+  "dino_v1_vs_probe_max_abs": 0.0,
+  "dino_zero_mask_vs_library_max_abs": 0.0,
+  "random_vit_seed20261213_KB_S2_ALL_control_target_shift": 0.015024466440081596,
+  "random_vit_seed20261213_KB_S2_ALL_max_abs_delta_q_raw": 0.0,
+  "random_vit_seed20261213_KB_S2_ALL_spike_outside_shift": 0.0,
+  "random_vit_seed20261213_KB_S2_ALL_spike_target_shift": 0.0,
+  "random_vit_seed20261213_KB_TARGET_free_halo": 0.014001787640154362,
+  "random_vit_seed20261213_KB_TARGET_query_only_normal_dq_control_min_max": [
+    -0.015651259749639213,
+    0.09217064458368218
+  ],
+  "random_vit_seed20261213_KB_TARGET_query_only_normal_dq_reduction_spike": 0.40957155497546205,
+  "random_vit_seed20261213_KB_TARGET_query_only_normal_dq_specific": 0.37356513842873074,
+  "random_vit_seed20261213_KB_TARGET_query_only_normal_dr_control_min_max": [
+    0.11861339439874696,
+    0.6669112505378092
+  ],
+  "random_vit_seed20261213_KB_TARGET_query_only_normal_dr_reduction_spike": 0.6103464152408474,
+  "random_vit_seed20261213_KB_TARGET_query_only_normal_dr_specific": 0.23868518392181043,
+  "random_vit_seed20261213_KB_TARGET_query_only_weak_dq_control_min_max": [
+    -0.023036047602408294,
+    0.12798139961808164
+  ],
+  "random_vit_seed20261213_KB_TARGET_query_only_weak_dq_reduction_spike": 0.40356857790120704,
+  "random_vit_seed20261213_KB_TARGET_query_only_weak_dq_specific": 0.3633684791909164,
+  "random_vit_seed20261213_KB_TARGET_query_only_weak_dr_control_min_max": [
+    -0.2813693125040755,
+    0.4809094270890537
+  ],
+  "random_vit_seed20261213_KB_TARGET_query_only_weak_dr_reduction_spike": 0.247993363348335,
+  "random_vit_seed20261213_KB_TARGET_query_only_weak_dr_specific": 0.07465904809841478,
+  "random_vit_seed20261213_KB_TARGET_spike_target_shift": 0.006900915410369635,
+  "random_vit_seed20261213_KB_TARGET_symmetric_normal_dq_control_min_max": [
+    -0.1299670047757373,
+    0.17767839987709744
+  ],
+  "random_vit_seed20261213_KB_TARGET_symmetric_normal_dq_reduction_spike": 0.3835486167454195,
+  "random_vit_seed20261213_KB_TARGET_symmetric_normal_dq_specific": 0.3588253599378551,
+  "random_vit_seed20261213_KB_TARGET_symmetric_normal_dr_control_min_max": [
+    -0.10655028530547361,
+    0.5259019996284058
+  ],
+  "random_vit_seed20261213_KB_TARGET_symmetric_normal_dr_reduction_spike": 0.3759422500359185,
+  "random_vit_seed20261213_KB_TARGET_symmetric_normal_dr_specific": 0.0885924420609372,
+  "random_vit_seed20261213_KB_TARGET_symmetric_weak_dq_control_min_max": [
+    -0.1589862312932655,
+    0.2860470502200744
+  ],
+  "random_vit_seed20261213_KB_TARGET_symmetric_weak_dq_reduction_spike": 0.3388100503264695,
+  "random_vit_seed20261213_KB_TARGET_symmetric_weak_dq_specific": 0.27960667150053964,
+  "random_vit_seed20261213_KB_TARGET_symmetric_weak_dr_control_min_max": [
+    -0.1752086674764679,
+    0.6627543055700762
+  ],
+  "random_vit_seed20261213_KB_TARGET_symmetric_weak_dr_reduction_spike": 0.08319369627823892,
+  "random_vit_seed20261213_KB_TARGET_symmetric_weak_dr_specific": -0.26171763309698204,
+  "random_vit_seed20261213_free_target_shift": 0.014001787640154362,
+  "random_vit_seed20261213_study_ledger_gpu_seconds_3_groups": 39.748978,
+  "random_vit_seed20261213_study_ledger_images_3_groups": 2079,
+  "random_vit_seed20261213_visual_state_sha256": "10fb41d984b15d79b04128980acfae2d0cc97499d79f30f9b9dede45c2e0c360",
+  "random_vit_vs_probe_max_abs": 0.0
+}

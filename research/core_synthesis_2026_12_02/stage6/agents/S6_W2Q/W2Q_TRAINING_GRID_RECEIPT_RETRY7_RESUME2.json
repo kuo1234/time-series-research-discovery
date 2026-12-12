@@ -1,0 +1,630 @@
+{
+  "arms": [
+    "Q0",
+    "Q1",
+    "Q2",
+    "Q3"
+  ],
+  "asset_receipt_sha256": "dba19cd2bcd2ebf1359390da9e8bd5fbdeca921538e6399deafc5389f6846a1f",
+  "epochs": 10,
+  "finished_utc": "2026-12-10T22:16:16Z",
+  "folds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "lineage_sha256": "50bbd140ba2d78fdf6f34a89aa5343cdaefd14ef71ea477c3cde5d2321973142",
+  "mode": "full",
+  "seeds": [
+    20261208,
+    20261209,
+    20261210
+  ],
+  "status": "PASS_W2Q_TRAINING_GRID",
+  "task_count": 60,
+  "tasks": [
+    {
+      "arm": "Q0",
+      "checkpoint_sha256": "f6cade40ec68a1a44ce2fa972fb8c768e4cb7111df23333e1bd6359056bb5e10",
+      "fold": 1,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold1/seed20261208/Q0.receipt.json",
+      "receipt_sha256": "f000e5bf551c160021a64f3d7e8ad25510c6eca0680d976e6b2130a273635d9b",
+      "seed": 20261208,
+      "status": "PASS_TRAINED",
+      "steps": 3120
+    },
+    {
+      "arm": "Q1",
+      "checkpoint_sha256": "0a3590f1718de5a910ada01103d59242b993778c2524360a9f35fd9c03ac03fd",
+      "fold": 1,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold1/seed20261208/Q1.receipt.json",
+      "receipt_sha256": "bffcbe217c5ad6a9c9cabbf17c1a640a8186e32c28934f1dfd00887c0dabc4a1",
+      "seed": 20261208,
+      "status": "PASS_TRAINED",
+      "steps": 3120
+    },
+    {
+      "arm": "Q2",
+      "checkpoint_sha256": "efa614526d37a98a421458c29b620c8645a2b0aeb2374cc664f50f2fa95359da",
+      "fold": 1,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold1/seed20261208/Q2.receipt.json",
+      "receipt_sha256": "ed6b3cb60005f76777833ffaafe72cdcbcce487815cd105934a3d2676363f65f",
+      "seed": 20261208,
+      "status": "PASS_TRAINED",
+      "steps": 3120
+    },
+    {
+      "arm": "Q3",
+      "checkpoint_sha256": "e5b913d98f46459f4f321324ecc957ec0713eecf7f2a8a49aeca14603956ebea",
+      "fold": 1,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold1/seed20261208/Q3.receipt.json",
+      "receipt_sha256": "81cf6e35d919c520f49f09650f4917a665f89b873b676c8a6fa772e32d9b405c",
+      "seed": 20261208,
+      "status": "PASS_TRAINED",
+      "steps": 3120
+    },
+    {
+      "arm": "Q0",
+      "checkpoint_sha256": "f50d86f5c10a5f96c1f4279a7be91ca0c25287209d258a843564a95af43dbb87",
+      "fold": 1,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold1/seed20261209/Q0.receipt.json",
+      "receipt_sha256": "0b74a01fe11aaf0a2f1d2c9cb86e2d4ff354e0220dac6c35ba94da222e5779c9",
+      "seed": 20261209,
+      "status": "PASS_TRAINED",
+      "steps": 3120
+    },
+    {
+      "arm": "Q1",
+      "checkpoint_sha256": "38f324c9fafa5f3b35c65bf902d21050bda77bac0384d1ce84c5dbc820fd56e5",
+      "fold": 1,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold1/seed20261209/Q1.receipt.json",
+      "receipt_sha256": "2ad70f67d8859666f0298583196ba1687e5ab7b280ddebfbdcc96fc0d2173fc7",
+      "seed": 20261209,
+      "status": "PASS_TRAINED",
+      "steps": 3120
+    },
+    {
+      "arm": "Q2",
+      "checkpoint_sha256": "457eabb5edd9ed4aafdad4fb41d27aa76829cd05de53f0d31376deb8c100687e",
+      "fold": 1,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold1/seed20261209/Q2.receipt.json",
+      "receipt_sha256": "1be8c3f17439ce3b72defd86adf2a6cd84f3e6964c04ba70251aeb029253f5ba",
+      "seed": 20261209,
+      "status": "PASS_TRAINED",
+      "steps": 3120
+    },
+    {
+      "arm": "Q3",
+      "checkpoint_sha256": "5043807a541f5ecaef3391221efac36ba2072ee682bacf042b7d1a42946258ae",
+      "fold": 1,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold1/seed20261209/Q3.receipt.json",
+      "receipt_sha256": "81affb17ecb22622de82b4a72eaff83d8900f07115b9a63417cfb1d9c1702e5d",
+      "seed": 20261209,
+      "status": "PASS_TRAINED",
+      "steps": 3120
+    },
+    {
+      "arm": "Q0",
+      "checkpoint_sha256": "e4c93eb1968607edf8ca7ce4da0201dca7a79cc32ef5492986cd31693c5882e7",
+      "fold": 1,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold1/seed20261210/Q0.receipt.json",
+      "receipt_sha256": "0324a621aeff10a48ec1fff56b23e7bf3eb2857b4ebeae2a112e5114187a2471",
+      "seed": 20261210,
+      "status": "PASS_TRAINED",
+      "steps": 3120
+    },
+    {
+      "arm": "Q1",
+      "checkpoint_sha256": "8de5eff3f0464c2ee61c14d13e3e5997a1ec788f4e7d8575eb80165d7f674e95",
+      "fold": 1,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold1/seed20261210/Q1.receipt.json",
+      "receipt_sha256": "ddfbf3f27e6ba045a16e72cc741f973bcf4b43b031ec33ac2ae69ef468e832bf",
+      "seed": 20261210,
+      "status": "PASS_TRAINED",
+      "steps": 3120
+    },
+    {
+      "arm": "Q2",
+      "checkpoint_sha256": "49b291bde8c88d929e9dfaf9fbf369996a119f6eb24c0bf4ca46a12b176dfe45",
+      "fold": 1,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold1/seed20261210/Q2.receipt.json",
+      "receipt_sha256": "4fb5be3998fe7bcf72d2fa7c172ade8f91016354bce00ab17cb993bafd1c04a1",
+      "seed": 20261210,
+      "status": "PASS_TRAINED",
+      "steps": 3120
+    },
+    {
+      "arm": "Q3",
+      "checkpoint_sha256": "c9f374cda6cb370eb0dcfe1b1968e4a5b756c8c3df43e22aa6a77aba975d2329",
+      "fold": 1,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold1/seed20261210/Q3.receipt.json",
+      "receipt_sha256": "16c703129ec7f6b827d8fa3dd7e76d430f45c356f0b2c30fcc3856c8cf8f7056",
+      "seed": 20261210,
+      "status": "PASS_TRAINED",
+      "steps": 3120
+    },
+    {
+      "arm": "Q0",
+      "checkpoint_sha256": "f05b8a95dd8a967bebae556b0d1980b8e824da0ef097534bb9f5324b82960994",
+      "fold": 2,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold2/seed20261208/Q0.receipt.json",
+      "receipt_sha256": "591a4cd8395c4b00f6bde53f8c8a767ed07d39a1343a94efcddbdc04432d223b",
+      "seed": 20261208,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q1",
+      "checkpoint_sha256": "145ec8684b92b05d582b6098bdc7b99ad12788e8d9bcb009d178e9a547e27e19",
+      "fold": 2,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold2/seed20261208/Q1.receipt.json",
+      "receipt_sha256": "b6639e41cfa175b5fbe23b59e544ef9ef565eca7aba3e21c1acd8d589111b6a4",
+      "seed": 20261208,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q2",
+      "checkpoint_sha256": "ff0d91570299304618fe88721ad6a0db75bb81782d8ce64cc54dd801059e8f5b",
+      "fold": 2,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold2/seed20261208/Q2.receipt.json",
+      "receipt_sha256": "3e6f30c5b48e16ab348373a85a05f30f57853c265dfcd92c1847fbf31a1c3cab",
+      "seed": 20261208,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q3",
+      "checkpoint_sha256": "33d85b17ef1e469a441457598fafd0153d4a7ecb97ab16bd99c233e91089e4c6",
+      "fold": 2,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold2/seed20261208/Q3.receipt.json",
+      "receipt_sha256": "9e80a6a0b12063186cddaf1bcd3e36b68c520c4792bd4f8f7737faab9fecafaf",
+      "seed": 20261208,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q0",
+      "checkpoint_sha256": "71fa50cdad72d658a0a4de3388d7dc72160b7bbe64185fb4af7da7139358c3cf",
+      "fold": 2,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold2/seed20261209/Q0.receipt.json",
+      "receipt_sha256": "4fb7e7cdb4ca39c8cc6f326a54861ad767e2d7adccdde0679304956651a71d4d",
+      "seed": 20261209,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q1",
+      "checkpoint_sha256": "6d060ae960fd4dc1a34e9c345241c727fcbdd18723ba0213131f7b99b8a75758",
+      "fold": 2,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold2/seed20261209/Q1.receipt.json",
+      "receipt_sha256": "2b926be174b109b31933ecbadee8d2ec02cc96122340169e372d724cdd5eddcb",
+      "seed": 20261209,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q2",
+      "checkpoint_sha256": "036f48eb90f4a0124dc1640a00f7c6856d9fdf2f12b80e412e07801908f9e750",
+      "fold": 2,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold2/seed20261209/Q2.receipt.json",
+      "receipt_sha256": "510da972365b7e28502bbad851e2491efb54d478bc49957249348287af140253",
+      "seed": 20261209,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q3",
+      "checkpoint_sha256": "92d4064a3d7f7b781db49cbb5fe1ce514915d8229427c0093d9397dff204ebc3",
+      "fold": 2,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold2/seed20261209/Q3.receipt.json",
+      "receipt_sha256": "91d9cb07c91ad0fe247c69c7bcc255d43da9dc0351246ac441473550b0808b1c",
+      "seed": 20261209,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q0",
+      "checkpoint_sha256": "dfab67301df2466d47f74f6a7e943485d0dce05e1691f1dceb83e489285b521b",
+      "fold": 2,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold2/seed20261210/Q0.receipt.json",
+      "receipt_sha256": "589b6e9230884f02f5b249459bee0c7743a69d7c486ee7ededf702a7da3e92e6",
+      "seed": 20261210,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q1",
+      "checkpoint_sha256": "28a04e6cfcbfb9a89b23f48c49ca83df0808fe762a2e662a123c408dd820a952",
+      "fold": 2,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold2/seed20261210/Q1.receipt.json",
+      "receipt_sha256": "443942dd5a333a325c043f366339115bf071d2595aa0ae65468d6e57b13702e9",
+      "seed": 20261210,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q2",
+      "checkpoint_sha256": "fc5d23648a759df8e4ab37171c864d2528ed64b21820ca6ab0c18d8a70f56e1c",
+      "fold": 2,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold2/seed20261210/Q2.receipt.json",
+      "receipt_sha256": "20e796997930aca456a85fa3be23bd18828b98bfff7fcb3367b3e00ebc84538d",
+      "seed": 20261210,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q3",
+      "checkpoint_sha256": "8aaa15c68b56e0e05e21052cd4949688abbca152905da76ba649c417b3cc51e8",
+      "fold": 2,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold2/seed20261210/Q3.receipt.json",
+      "receipt_sha256": "3199de8fc43db0f2a772bbbc54f469de2bc85c859c8f1c7352b52f1a7670c65b",
+      "seed": 20261210,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q0",
+      "checkpoint_sha256": "22196493811bec2026f3db128ae87b58a812be25b1b483b284a4e5a62c9fe5f9",
+      "fold": 3,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold3/seed20261208/Q0.receipt.json",
+      "receipt_sha256": "c4af323fac7006044c041c9f9cc958ccb246b0a4360713a055602926f1a928cd",
+      "seed": 20261208,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q1",
+      "checkpoint_sha256": "650979c14414f244fff26230bba6189f574dd7c0c0bbee608ea096e6c815dfbb",
+      "fold": 3,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold3/seed20261208/Q1.receipt.json",
+      "receipt_sha256": "24df8aa37647db6dc7ba48ee80f935eee58e55ac1d1bcec6a2b1073d39308aac",
+      "seed": 20261208,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q2",
+      "checkpoint_sha256": "df8cacc3537c7173325f4bb25bf2f8bf6d29c681132d8e9a5e9bfa8fe102c6d0",
+      "fold": 3,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold3/seed20261208/Q2.receipt.json",
+      "receipt_sha256": "725766fbd10aeee5bcd364e4e5b17d45d77a8c05484de098ee79575d6dc3e369",
+      "seed": 20261208,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q3",
+      "checkpoint_sha256": "c66dfa90340f111fb48b88b9c5b80e895827d3744dcc193c0b8b8617c1048f83",
+      "fold": 3,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold3/seed20261208/Q3.receipt.json",
+      "receipt_sha256": "95d812e22510e87add5577ba3aa552a95fb8985154148428d7eceae31ceb5891",
+      "seed": 20261208,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q0",
+      "checkpoint_sha256": "18129d77a7a3f0973368dfd3c78ca8d3dee535ebf928f7f4bb304dcd6fc72c55",
+      "fold": 3,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold3/seed20261209/Q0.receipt.json",
+      "receipt_sha256": "680118260432af4d9e51e2e8e7d5cd76913167fcaca31e22792e7b3a66306c75",
+      "seed": 20261209,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q1",
+      "checkpoint_sha256": "ec581bb4c147dc36e9bed8ccf9cb39f0244ff822e8894665e70c3cc7a0eb60b9",
+      "fold": 3,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold3/seed20261209/Q1.receipt.json",
+      "receipt_sha256": "0c11aaf6613b999eb652cfbe7a457e6ca1b723cca954aa5b1b278e55865b142e",
+      "seed": 20261209,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q2",
+      "checkpoint_sha256": "f5b8998bad72a4f83e038b565d355e316887fc4e63751ebc0b3386dc9141d444",
+      "fold": 3,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold3/seed20261209/Q2.receipt.json",
+      "receipt_sha256": "ebf16d1e07edc7be50e7e5fc906f23a6266e4e7161a307c2be4d82914b70c954",
+      "seed": 20261209,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q3",
+      "checkpoint_sha256": "b48cc72a20b07b2aedd8ec42f1620dd917dc1b5b5f8957d2fd2c30fbf9bde272",
+      "fold": 3,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold3/seed20261209/Q3.receipt.json",
+      "receipt_sha256": "b760934d425ee7156a76cd5501b425415e27fec4cf1c7bcd739a603fced8cbbe",
+      "seed": 20261209,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q0",
+      "checkpoint_sha256": "6afb7b435f2b64c78b2b639359696770dbea892f978fc47686443a1f868da9aa",
+      "fold": 3,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold3/seed20261210/Q0.receipt.json",
+      "receipt_sha256": "e3cf10c7aa0ca09eccec6ef652bf0d32008cf62aea87a86526459274311f49ed",
+      "seed": 20261210,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q1",
+      "checkpoint_sha256": "1d89c39cbed635039b5cd5d53f95f11d6107e44163733cea90dfb3e6b0296dda",
+      "fold": 3,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold3/seed20261210/Q1.receipt.json",
+      "receipt_sha256": "41445e06aae817279db3eedd134946727e4caf525ef1d3462cc7dd65a9ea2175",
+      "seed": 20261210,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q2",
+      "checkpoint_sha256": "ed045fe9e8ffa1b10a8d47034b34bf74d416b212943626d0aed351774ed05d59",
+      "fold": 3,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold3/seed20261210/Q2.receipt.json",
+      "receipt_sha256": "aa84430bbdd8642a0a740ffe29a8bc13f52dcb56e30f7c73c44a4f740f90d71b",
+      "seed": 20261210,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q3",
+      "checkpoint_sha256": "4d787e2e0b31043eee110437894f364757f2026cde72a38e6f274c95286c04a6",
+      "fold": 3,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold3/seed20261210/Q3.receipt.json",
+      "receipt_sha256": "2e305106ccf55c748b05b89d6384ed98b2284f6cf487b4c56111fd78add27117",
+      "seed": 20261210,
+      "status": "PASS_TRAINED",
+      "steps": 3020
+    },
+    {
+      "arm": "Q0",
+      "checkpoint_sha256": "6e39107a5a6e81c843d1c748ed3184dd37f96e5d3ff63904736d4fafce5ee89b",
+      "fold": 4,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold4/seed20261208/Q0.receipt.json",
+      "receipt_sha256": "970a41e76eac980ab33f7e18c2144732d3b303ceb6bc16598b744976aa35985e",
+      "seed": 20261208,
+      "status": "PASS_TRAINED",
+      "steps": 3080
+    },
+    {
+      "arm": "Q1",
+      "checkpoint_sha256": "27512946d9b544dd3eff278e69f0f0dd2ee15bd32a7309169bbedb3f240f9840",
+      "fold": 4,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold4/seed20261208/Q1.receipt.json",
+      "receipt_sha256": "062c281b5481095b97163025ff280c2495ba7b7e624ecdb51b16617e5f16cf65",
+      "seed": 20261208,
+      "status": "PASS_TRAINED",
+      "steps": 3080
+    },
+    {
+      "arm": "Q2",
+      "checkpoint_sha256": "e14fe1afc6ec2ec133c393593459c7eff125e96206beb8ac2ec26211d161e975",
+      "fold": 4,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold4/seed20261208/Q2.receipt.json",
+      "receipt_sha256": "ff39eaa91bcb4e46640f972b035b0d7a0d271f125cb9d2b5555a1e49e52a0c8b",
+      "seed": 20261208,
+      "status": "PASS_TRAINED",
+      "steps": 3080
+    },
+    {
+      "arm": "Q3",
+      "checkpoint_sha256": "89206668d98699f303e97b0c034711314b155b88307d5d27b3e5c11cb8575fcb",
+      "fold": 4,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold4/seed20261208/Q3.receipt.json",
+      "receipt_sha256": "99ca9800c56c89b6c217986191d15425933cf7486df7cc90d25d56684dc92408",
+      "seed": 20261208,
+      "status": "PASS_TRAINED",
+      "steps": 3080
+    },
+    {
+      "arm": "Q0",
+      "checkpoint_sha256": "89072c3767fc4fbb82af4413c30baede66c2127b46a195b55ab92f080d972ddc",
+      "fold": 4,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold4/seed20261209/Q0.receipt.json",
+      "receipt_sha256": "21411c304c4b2589923eee18a659f8e994e6059b49dfdedabef7f083dbbe7bbb",
+      "seed": 20261209,
+      "status": "PASS_TRAINED",
+      "steps": 3080
+    },
+    {
+      "arm": "Q1",
+      "checkpoint_sha256": "04d6730e305d279b626be691012dd3cd09d509515cd1d93f214ca5dfec001c9a",
+      "fold": 4,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold4/seed20261209/Q1.receipt.json",
+      "receipt_sha256": "25a0e1cda3c341b87c4558945e77c9afeeaf20cba9a81d58c633ac9e98f5f842",
+      "seed": 20261209,
+      "status": "PASS_TRAINED",
+      "steps": 3080
+    },
+    {
+      "arm": "Q2",
+      "checkpoint_sha256": "b09780004df21c8cb92c5f1dd6e34ef8efcc0290f81517fccb515abfb2fb4a2d",
+      "fold": 4,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold4/seed20261209/Q2.receipt.json",
+      "receipt_sha256": "628c6eeb6319c8805f0f48814f5b309aea31f9a7639f0f4d9d1f13a924740314",
+      "seed": 20261209,
+      "status": "PASS_TRAINED",
+      "steps": 3080
+    },
+    {
+      "arm": "Q3",
+      "checkpoint_sha256": "df3f7bbe11a96092c9c79caf1083651f6eaa1c8b453d175d4ab474a5fddc229d",
+      "fold": 4,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold4/seed20261209/Q3.receipt.json",
+      "receipt_sha256": "9094c8e26c7c42dec6947b7bf8b92f5cc16b2dd3f0376e0edee0a43e6d319bef",
+      "seed": 20261209,
+      "status": "PASS_TRAINED",
+      "steps": 3080
+    },
+    {
+      "arm": "Q0",
+      "checkpoint_sha256": "94a089508dec3a1792bf52e33348502d6551e9330323c7decf74d303b6803ff5",
+      "fold": 4,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold4/seed20261210/Q0.receipt.json",
+      "receipt_sha256": "477dc9e039d3e926d3e60ffd20847dd1ca228d655fce6c8a0833df2b0db29414",
+      "seed": 20261210,
+      "status": "PASS_TRAINED",
+      "steps": 3080
+    },
+    {
+      "arm": "Q1",
+      "checkpoint_sha256": "9d654035e19bb4673ef125e7707720b4b1b2c815f6bff38610afc4a5bd49d3b9",
+      "fold": 4,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold4/seed20261210/Q1.receipt.json",
+      "receipt_sha256": "f7238f454095722d2413d2c82ad492938df418cdeeb9a3e2f5bfc4e5f362615d",
+      "seed": 20261210,
+      "status": "PASS_TRAINED",
+      "steps": 3080
+    },
+    {
+      "arm": "Q2",
+      "checkpoint_sha256": "02d0d34399c514f4e507e33792f642d10be2341f8a8023a32460b4b349340b47",
+      "fold": 4,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold4/seed20261210/Q2.receipt.json",
+      "receipt_sha256": "255e65f930e84e75511447fc834f757223d9b5f1d270561dbee2710b5b3f3e71",
+      "seed": 20261210,
+      "status": "PASS_TRAINED",
+      "steps": 3080
+    },
+    {
+      "arm": "Q3",
+      "checkpoint_sha256": "baf564aaf340b5b9641d53f739e64c6b134bde9ecefd5cb69191b1a74a992b12",
+      "fold": 4,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold4/seed20261210/Q3.receipt.json",
+      "receipt_sha256": "49e8d94a47925ac52a19c3e566e10318d6ae635b21a24602e210f7e19843d91a",
+      "seed": 20261210,
+      "status": "PASS_TRAINED",
+      "steps": 3080
+    },
+    {
+      "arm": "Q0",
+      "checkpoint_sha256": "36b48d65a450f22362f440594e4adc11b3b18b48c686950df8801519972044dc",
+      "fold": 5,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold5/seed20261208/Q0.receipt.json",
+      "receipt_sha256": "db1d844ab8bcfd6fe37e621bfebc77452a23251101d13338579aacdd2c36555e",
+      "seed": 20261208,
+      "status": "PASS_TRAINED",
+      "steps": 3000
+    },
+    {
+      "arm": "Q1",
+      "checkpoint_sha256": "35c1a26dd9cd4f984c8eee5ca14e76d438addb6fdb579d265bb43af0af000761",
+      "fold": 5,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold5/seed20261208/Q1.receipt.json",
+      "receipt_sha256": "12530b7e08e4b9695dde46ac38bbcb46a8f6ff246f131a904fc00b508d48146e",
+      "seed": 20261208,
+      "status": "PASS_TRAINED",
+      "steps": 3000
+    },
+    {
+      "arm": "Q2",
+      "checkpoint_sha256": "96d2237d1eb685a6c3021d7c60c5ca836815337f6813f96a47d5ab012757a147",
+      "fold": 5,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold5/seed20261208/Q2.receipt.json",
+      "receipt_sha256": "afba33bea7e2387207ba07b126ba9a3a61f9e890634e96f9a8b3e495e9a79c72",
+      "seed": 20261208,
+      "status": "PASS_TRAINED",
+      "steps": 3000
+    },
+    {
+      "arm": "Q3",
+      "checkpoint_sha256": "a916fe740fef6b2337cf06c068e74ec28f9a2f25ea77b0865b3845c7f4660f99",
+      "fold": 5,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold5/seed20261208/Q3.receipt.json",
+      "receipt_sha256": "d19b78acb046a424832b70d1e66476b4db33cc7686981bb56be079de21c9e7af",
+      "seed": 20261208,
+      "status": "PASS_TRAINED",
+      "steps": 3000
+    },
+    {
+      "arm": "Q0",
+      "checkpoint_sha256": "297c32dacd2a67486d00edb92fc8e79f8bd8d00dc4b75bd99e212a875d6eaa4f",
+      "fold": 5,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold5/seed20261209/Q0.receipt.json",
+      "receipt_sha256": "807fcdf581fd41a94a29b119694b217f66e2300c1ec5c1446dabfd7e23b03fed",
+      "seed": 20261209,
+      "status": "PASS_TRAINED",
+      "steps": 3000
+    },
+    {
+      "arm": "Q1",
+      "checkpoint_sha256": "3d035fd7b3398561fbc744ae4635df6cdd662b982fcd416090431e34dd476e4e",
+      "fold": 5,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold5/seed20261209/Q1.receipt.json",
+      "receipt_sha256": "d4f0fa00a74d0b2963a986989abb7b81978876e9dbd2462a4525d09cf7b5a162",
+      "seed": 20261209,
+      "status": "PASS_TRAINED",
+      "steps": 3000
+    },
+    {
+      "arm": "Q2",
+      "checkpoint_sha256": "fd9942972545e6d4ed0a139c85295c23e89d74d103c44120870462e608c88f1b",
+      "fold": 5,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold5/seed20261209/Q2.receipt.json",
+      "receipt_sha256": "0b32e5a0a1c5e23c308ceaa47c6c5a3b2de86cbf06c038d8f8b497212b0bb346",
+      "seed": 20261209,
+      "status": "PASS_TRAINED",
+      "steps": 3000
+    },
+    {
+      "arm": "Q3",
+      "checkpoint_sha256": "860e00369d15e70ab9d92df7174ec264ed95572feeae0579f6739084d44e9201",
+      "fold": 5,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold5/seed20261209/Q3.receipt.json",
+      "receipt_sha256": "501608f88226debff7d3aae9e721c90f4c3a49c4137ef00654f8ee0985dc6ac5",
+      "seed": 20261209,
+      "status": "PASS_TRAINED",
+      "steps": 3000
+    },
+    {
+      "arm": "Q0",
+      "checkpoint_sha256": "1a357bd68416470f144caa516b9cbe83480b2ce2a06448929308ea198b58eb8a",
+      "fold": 5,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold5/seed20261210/Q0.receipt.json",
+      "receipt_sha256": "42148c227ebbdfefca9c4b9835712c9c721577958f509470bb81a580897968c1",
+      "seed": 20261210,
+      "status": "PASS_TRAINED",
+      "steps": 3000
+    },
+    {
+      "arm": "Q1",
+      "checkpoint_sha256": "fa2bded8f9fc1ca253ef8289a79eaba56d53a2cebfa3960b3895a72fe17a0816",
+      "fold": 5,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold5/seed20261210/Q1.receipt.json",
+      "receipt_sha256": "a4f339cb1fa3d6c0dc88d38bb51d624270b4bd59a44ae76a4d6a7acdb3f7fdfd",
+      "seed": 20261210,
+      "status": "PASS_TRAINED",
+      "steps": 3000
+    },
+    {
+      "arm": "Q2",
+      "checkpoint_sha256": "8b6aee82b90a21b709728d6927f3b7fead08a8562b8ff6e6e87ef6f4fcd2f565",
+      "fold": 5,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold5/seed20261210/Q2.receipt.json",
+      "receipt_sha256": "207dd65b7560911e98175659521aabe1c5db07afd2c0382833617d6715109237",
+      "seed": 20261210,
+      "status": "PASS_TRAINED",
+      "steps": 3000
+    },
+    {
+      "arm": "Q3",
+      "checkpoint_sha256": "d3752621cd0916db63bf099d7fafe159eb020ea0f6b7bbe293a2b595464cab11",
+      "fold": 5,
+      "receipt": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/fold5/seed20261210/Q3.receipt.json",
+      "receipt_sha256": "a7d0c439fa53cc8f862508f14c4cce6e5685967ffcd72eac65f48d7cbbed57bf",
+      "seed": 20261210,
+      "status": "PASS_TRAINED",
+      "steps": 3000
+    }
+  ],
+  "token_store_receipt_sha256": "2da9dc76d8b39aac94ceb322d43970194fe89e39ebf15f51295c56769b7e7f2b"
+}

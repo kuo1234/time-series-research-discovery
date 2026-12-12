@@ -1,0 +1,16 @@
+model,metric,value
+P1_NONE,delta_cov_top1_frac,0.9528738260269165
+P1_NONE,delta_cov_top5_frac,0.9971700310707092
+P1_NONE,delta_cov_top10_frac,0.9996005296707153
+P1_NONE,delta_cov_top32_frac,0.9999577403068542
+P1_NONE,delta_cov_top64_frac,0.9999958872795105
+P1_NONE,delta_cov_top128_frac,0.9999985098838806
+P1_NONE,delta_cov_top256_frac,0.9999985098838806
+P1_NONE,delta_cov_rank90,1.0
+P1_NONE,normal_pc_top1_energy_frac,0.006692549151226796
+P1_NONE,normal_pc_top5_energy_frac,0.39243615700790674
+P1_NONE,normal_pc_top10_energy_frac,0.43677457001015346
+P1_NONE,normal_pc_top32_energy_frac,0.5410643561523136
+P1_NONE,normal_pc_top64_energy_frac,0.5902052511014755
+P1_NONE,normal_pc_top128_energy_frac,0.6611549460472838
+P1_NONE,normal_pc_top256_energy_frac,0.7614750749531927

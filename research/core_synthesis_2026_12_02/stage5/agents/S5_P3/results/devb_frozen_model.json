@@ -1,0 +1,41 @@
+{
+  "checkpoint_path": "/home/p76141495/core2612/S5_P3/checkpoints/M5_DEV-A_all.pt",
+  "checkpoint_sha256": "1529ad924a310eef54ee2b2e88319fba87009ce5aac784f147157c4e887ab902",
+  "dev_a_decision_sha256": "62e47831a5550828c63a46bf5250063ca960ad751a31efa4c574b27f21370629",
+  "dev_b_labels_read": false,
+  "p2_training_code_sha256": "93bcc1402adafd072b75a11deb2e2f567d0dae6518e00d14b11495bd9def8103",
+  "pre_dev_b_code_correction": "Crop DEV-B labels to 40000 points for E21 crop=true series and verify label length against label-free sequence metadata; discovered in static review before D1-D4 results and applied before any DEV-B label access.",
+  "router_path": "/home/p76141495/core2612/S5_P3/results/router_final_dev_a.json",
+  "router_sha256": "66f7df78a36d7e4bac643b55a8bbacaf78d707ed0df8739e79cd57c6d2334168",
+  "scoring_code_path": "/home/p76141495/core2612/S5_P3/code/s5_p3.py",
+  "scoring_code_sha256": "3e0b80cbd7705bd711a84c54cebd50b6d9ce89d5401a3297af0be9f4776590e3",
+  "status": "M5_AND_ROUTER_FROZEN_BEFORE_DEV_B_LABEL_ACCESS",
+  "training_summary": {
+    "data_draws": 568320,
+    "epoch_weighted_losses": [
+      0.7701860173596992,
+      0.5949187513675775,
+      0.5267452174747312,
+      0.483710670659134,
+      0.4701816520175418,
+      0.4708312536413605,
+      0.4506021868269723,
+      0.4259330980681084,
+      0.4036003254555367,
+      0.41626334740771903
+    ],
+    "epochs": 10,
+    "fold": null,
+    "model": "M5",
+    "positive_weight": 36.118251700110825,
+    "purpose": "S5_P3_devb_full_fit_M5",
+    "sampling_unit_type_counts": {
+      "global_group": 222
+    },
+    "sampling_units": 222,
+    "steps": 2220,
+    "steps_per_epoch": 222,
+    "trainable_params": 531238,
+    "training_gpu_seconds": 69.19941602507606
+  }
+}

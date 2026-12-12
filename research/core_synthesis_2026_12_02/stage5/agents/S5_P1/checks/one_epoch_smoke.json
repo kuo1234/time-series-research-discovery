@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "fold": 1,
+  "model": "M4",
+  "epochs": 1,
+  "steps": 178,
+  "pos_weight": 36.469887978637004,
+  "initial_fixed_training_batch_loss": 1.5381312370300293,
+  "final_same_batch_loss": 0.6120441555976868,
+  "loss_decreased": true,
+  "all_step_losses_finite": true,
+  "trainable_params": 566225,
+  "training_groups": 178,
+  "per_group_draws": 256,
+  "gpu_seconds": 15.729361143894494
+}

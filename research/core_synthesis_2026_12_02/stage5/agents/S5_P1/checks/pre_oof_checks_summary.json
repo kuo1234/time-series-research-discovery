@@ -1,0 +1,113 @@
+{
+  "status": "PASS",
+  "geometry_and_soft_targets": {
+    "status": "PASS",
+    "n_series": 289,
+    "n_windows_total": 62637,
+    "all_tail_windows_T_minus_240": true,
+    "mapping": "column j maps to original points s+16j through s+16j+15, inclusive",
+    "soft_target": "mean of the 16 point labels in each column",
+    "boundary_fixture": "PASS; covers first point, column boundaries, and final tail-window point"
+  },
+  "3a_float32_pipeline": {
+    "status": "PASS",
+    "selection_rule": "e20_list sorted by name, zero-based rows 0,29,...,261",
+    "selected_series": [
+      "001_NAB_id_1_Facility_tr_1007_1st_2014",
+      "094_WSD_id_66_WebService_tr_3309_1st_3914",
+      "153_Stock_id_5_Finance_tr_500_1st_1",
+      "236_SED_id_3_Medical_tr_3740_1st_3840",
+      "310_UCR_id_8_HumanActivity_tr_2631_1st_8285",
+      "397_UCR_id_95_Medical_tr_1830_1st_4675",
+      "513_UCR_id_211_Medical_tr_9967_1st_26929",
+      "611_YAHOO_id_61_Synthetic_tr_500_1st_623",
+      "690_YAHOO_id_140_WebService_tr_500_1st_696",
+      "757_YAHOO_id_207_WebService_tr_500_1st_33"
+    ],
+    "n_series": 10,
+    "n_comparisons": 80,
+    "arms": [
+      "RAW_k3",
+      "RAW_x30",
+      "PCW_k3",
+      "PCW_x30"
+    ],
+    "metrics": [
+      "VUS_PR",
+      "AUC_PR"
+    ],
+    "max_absolute_difference": 4.4508061609604965e-06,
+    "n_over_tolerance": 0,
+    "tolerance": 0.0001,
+    "token_dtype_for_rerun": "float32 (from cached layer-12 token)",
+    "new_encode_forwards": 0,
+    "workers": 3
+  },
+  "3b_float16_grid_delta_distribution": {
+    "status": "REPORTED_NO_THRESHOLD",
+    "n_series": 289,
+    "n_series_arm_comparisons": 1156,
+    "metric": "VUS_PR",
+    "threshold_applied": false,
+    "arms": [
+      {
+        "arm": "RAW_k3",
+        "n_series": 289,
+        "mean_signed_difference": -2.6700532049936163e-07,
+        "median_signed_difference": 0.0,
+        "q25_signed_difference": 0.0,
+        "q75_signed_difference": 0.0,
+        "n_positive_difference": 63,
+        "n_negative_difference": 66,
+        "median_absolute_difference": 0.0,
+        "q95_absolute_difference": 0.0002183952394295693,
+        "max_absolute_difference": 0.001694217269484266,
+        "n_within_1e-6_descriptive_only": 175
+      },
+      {
+        "arm": "RAW_x30",
+        "n_series": 289,
+        "mean_signed_difference": 7.720383878498038e-06,
+        "median_signed_difference": 0.0,
+        "q25_signed_difference": -7.447572239992206e-08,
+        "q75_signed_difference": 0.0,
+        "n_positive_difference": 62,
+        "n_negative_difference": 74,
+        "median_absolute_difference": 0.0,
+        "q95_absolute_difference": 0.00017388224760624856,
+        "max_absolute_difference": 0.002648683816790842,
+        "n_within_1e-6_descriptive_only": 174
+      },
+      {
+        "arm": "PCW_k3",
+        "n_series": 289,
+        "mean_signed_difference": -6.812464740493181e-06,
+        "median_signed_difference": 0.0,
+        "q25_signed_difference": -2.8437937358294363e-05,
+        "q75_signed_difference": 4.033771500377981e-06,
+        "n_positive_difference": 78,
+        "n_negative_difference": 102,
+        "median_absolute_difference": 1.3556634596012529e-05,
+        "q95_absolute_difference": 0.0014114303238617048,
+        "max_absolute_difference": 0.023444762024988186,
+        "n_within_1e-6_descriptive_only": 114
+      },
+      {
+        "arm": "PCW_x30",
+        "n_series": 289,
+        "mean_signed_difference": 3.9074746532623024e-05,
+        "median_signed_difference": 0.0,
+        "q25_signed_difference": -9.033438727934495e-06,
+        "q75_signed_difference": 5.189814025280404e-05,
+        "n_positive_difference": 96,
+        "n_negative_difference": 82,
+        "median_absolute_difference": 2.6428113704568545e-05,
+        "q95_absolute_difference": 0.001822228044323343,
+        "max_absolute_difference": 0.007427505114594085,
+        "n_within_1e-6_descriptive_only": 115
+      }
+    ],
+    "overall_median_absolute_difference": 1.008161779114669e-06,
+    "overall_maximum_absolute_difference": 0.023444762024988186
+  }
+}

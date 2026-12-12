@@ -1,0 +1,67 @@
+{
+  "utc": "2026-12-07T13:01:55Z",
+  "pilot_path": "/home/p76141495/core2612/S4_TRANS/out/pilot_cpu3/series_metrics.csv",
+  "n_pilot_rows": 3,
+  "status_counts": {
+    "ok": 3
+  },
+  "pilot_complete_valid": true,
+  "primary_multi_group_deltas": {
+    "G34b0beae4190": -0.2095278457328436
+  },
+  "primary_multi_point_estimate": -0.2095278457328436,
+  "n_multi_groups": 1,
+  "toy_repeat5_deltas": [
+    {
+      "source": "253_SVDB_id_17_Medical_tr_17803_1st_17903",
+      "delta_TS_RAW_K20_minus_PCW_K3": 0.2983852868346205
+    },
+    {
+      "source": "237_SVDB_id_1_Medical_tr_11587_1st_11687",
+      "delta_TS_RAW_K20_minus_PCW_K3": 0.8614346976261382
+    },
+    {
+      "source": "172_MITDB_id_3_Medical_tr_27274_1st_27374",
+      "delta_TS_RAW_K20_minus_PCW_K3": 0.18207356444106282
+    }
+  ],
+  "toy_sources_with_delta_at_least_0_10": 3,
+  "toy_gate_pass": true,
+  "e20_parity": {
+    "n_compared": 3,
+    "VUS_PR": {
+      "max_abs_difference": 1.1102230246251565e-16,
+      "mean_abs_difference": 3.700743415417188e-17,
+      "n_exact_atol_1e-12": 3
+    },
+    "AUC_PR": {
+      "max_abs_difference": 2.775869750448745e-06,
+      "mean_abs_difference": 9.252899168162484e-07,
+      "n_exact_atol_1e-12": 2
+    }
+  },
+  "n_forward": 0,
+  "resource_config": {
+    "main_torch_threads": 1,
+    "metric_workers": 2,
+    "metric_worker_torch_threads": 1,
+    "max_configured_cpu_threads": 3,
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1"
+  },
+  "resource_cap_ok": true,
+  "resource_gate_pass": false,
+  "decision": "STOP_BEFORE_FULL_DEV_A",
+  "sha256": {
+    "pilot_metrics": "60ed429225928e16ea71e2f400e920064b424c04301a70e78cfbea3ae46b8e57",
+    "pilot_summary": "9f65da59dc76bf6de39f478240ad394f0f8f239c7f899382e8d73fd7ef70bc33",
+    "pilot_manifest": "817efda980094f9a8a43a8541c6fc2910c6bb41724149d8fbeb1469342009db9",
+    "toy_csv": "a97e21a82eac1d894a79ac9345a6b1917cc52d9cfc4d540d4c55886b1b544df6",
+    "e20_baseline": "5473f6b1510827114b116f5d45b139ed86d92237a624684461dc3a2950b7abde",
+    "preregistration": "3e75e0a94f4bccc97d840f02076e665be1b7e12dca0cd57ddedfa31cc901826e",
+    "preregistration_at_gate_evaluation": "3e75e0a94f4bccc97d840f02076e665be1b7e12dca0cd57ddedfa31cc901826e",
+    "final_preregistration_after_provenance_annotation": "3ba386710ea2a837648e248269384f5aa65ecdd698defe702563ce982f809bc4"
+  }
+}

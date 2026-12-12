@@ -1,0 +1,14 @@
+{
+  "created_utc": "2026-12-07T04:45:23Z",
+  "scope": "points with index >= train_end; existing frozen full-series score arrays",
+  "metrics": [
+    "AUC_PR",
+    "top1_hit_pm100"
+  ],
+  "note": "post-hoc sensitivity; online scores may cover points with a 240-point query window crossing train_end; range-VUS is intentionally not recomputed because it is costly and this is supplementary; no new encoding or GPU execution",
+  "n_real_series": 79,
+  "n_metric_rows": 790,
+  "normal_prefix_series": 57,
+  "sha256": "c16803cfd1728c6ea97474db08e67913095be005314119d7826ef1a0a5674aa2",
+  "wall_seconds": 1.384
+}

@@ -1,0 +1,53 @@
+{
+  "seed": 202712070101,
+  "toy_seed_start": 202712070201,
+  "n_multi_event": 59,
+  "n_multi_groups": 59,
+  "multi_family_quota": {
+    "Daphnet": 1,
+    "IOPS": 2,
+    "LTDB": 4,
+    "MITDB": 2,
+    "MULTI-IOPS+WSD": 1,
+    "NAB": 3,
+    "NEK": 1,
+    "Power": 1,
+    "SED": 1,
+    "SMD": 5,
+    "SVDB": 8,
+    "Stock": 8,
+    "TAO": 1,
+    "TODS": 4,
+    "UCR-linked-source": 1,
+    "WSD": 8,
+    "YAHOO": 8
+  },
+  "n_ucr_records": 20,
+  "n_ucr_groups": 13,
+  "ucr_group_counts": {
+    "G520d60c9514c": 2,
+    "G4eb3d4f75aff": 2,
+    "Gdc93562901b5": 2,
+    "Gb22da4236934": 2,
+    "Gf7752f880542": 2,
+    "G1f17f34b7156": 1,
+    "Gf205d6c3831f": 2,
+    "G5edd64436a51": 1,
+    "G091f20f74874": 1,
+    "G3053d608d51f": 1,
+    "G38fac9e80e46": 1,
+    "Ga0a2572901d0": 2,
+    "G2572f9eeae15": 1
+  },
+  "n_toy_sources": 3,
+  "estimated_primary_forwards": 26890,
+  "estimated_toy_forwards": 984,
+  "forward_cap": 150000,
+  "drift_rule": "label-free; after encoding, L2-normalize every layer-12 token, average all tokens separately over first and second halves of ordered windows, then mark drift iff cosine distance between the two centroids is >0.05",
+  "bootstrap": {
+    "unit": "group",
+    "replicates": 10000,
+    "seed": 202712070102,
+    "interval": "percentile 95%"
+  }
+}

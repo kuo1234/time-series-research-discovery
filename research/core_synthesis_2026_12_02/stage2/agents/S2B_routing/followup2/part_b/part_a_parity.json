@@ -1,0 +1,14 @@
+{
+  "part_a_methods_checked": {
+    "VIEWEX_0_SCALESAFE_0_PRESERVE_1": "STITCHED_PRESERVE_DET_TRIM_NUM",
+    "VIEWEX_0_SCALESAFE_1_PRESERVE_0": "SCALE_SAFE_ONLY",
+    "VIEWEX_0_SCALESAFE_1_PRESERVE_1": "SCALE_SAFE_PRESERVE_DET_TRIM_NUM",
+    "ZFUSE_NUM": "ZFUSE_NUM"
+  },
+  "summary_comparison_rows": 700,
+  "max_abs_metric_mean_difference": 5.445935009618097e-07,
+  "metric_summary_hash": "7540034aeca883b61e67b2214a5fa86e4cb4d745c7755f3ff90ac7425c4c7c83",
+  "part_a_primary_score_hash_rows": 144,
+  "part_a_primary_score_hash_exact_matches": 0,
+  "interpretation": "Part A used local NumPy 2.5.3; Part B is required to use remote NumPy 1.26.4. Raw hashes match for all 144 available reference conditions. Byte-level candidate score hashes are not asserted cross-runtime; aggregate metric means are compared explicitly."
+}
