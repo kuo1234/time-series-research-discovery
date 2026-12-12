@@ -80,3 +80,9 @@
 - **傳輸方式**（Owner 同意）：在 kuo 上產生專用金鑰 `~/.ssh/id_ed25519_kuo_to_lab2`，加進 lab2 的 `authorized_keys`（原檔已備份），由 kuo 以 rsync 直接從 lab2 拉取，約 110 MB/s。原本經本機中轉的方式只有約 2.7 MB/s，已經停止。
 - 在 kuo 上核對：封包大小 16,442,408,960 bytes、archive SHA `5c90e038…`、aggregate 與 audit 兩份收據都是 589/589，全部吻合。解開在 `~/core2612/S7_P2_A3_tokens_kuo_20261211/`。兩個中斷留下的舊 `.part` 已刪除，大小記錄在 `direct_pull_cleanup_20261212.json`。
 - Phase 2 的訓練仍要等 Phase 1 解鎖並跑完巢狀選擇。
+
+## 2026-12-12 Phase 1 解鎖並啟動唯一一次的正式巢狀執行
+- S7-A7 套用後，S7_A4 程式樹 SHA 為 `0b056812…`（commit `cec844d`），部署到 kuo 後 17/17 檔案逐檔一致。
+- 全池 B0 parity 的檔案（2026-12-12 15:08，重新 encode 之後）：589/589 passed，SHA `d12c046e…`。
+- 主模型以 `main_model` 身分簽發解鎖檔 `agents/S7_RUN/unlock/phase1_unlock.json`（SHA `fce6244f…`），綁定 10 個值；執行紀錄為揭露用，有 21 個警告。
+- 正式執行已在 kuo 上以 `nohup` 啟動（PID 1069322），輸出寫入 `a4_unlock_prep_4a71501/formal-output/`；只執行這一次。
