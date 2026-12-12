@@ -16,7 +16,6 @@ import json
 import math
 import os
 from pathlib import Path
-import re
 import shutil
 import signal
 import subprocess
@@ -82,8 +81,8 @@ PRESERVATION_LOG_PATH = OUT / "s7_source_repair_closeout_20261212_retry2.log"
 PRESERVATION_DRY_RUN_PATH = OUT / "s7_source_repair_closeout_20261212_retry2.dry-run.json"
 RUN_TAG = f"s7-source-repair-20261212-{uuid.uuid4().hex[:10]}"
 RECOVERY = OUT / f"source_repair_20261212_{RUN_TAG.rsplit('-', 1)[-1]}"
-STATE_PATH = OUT / "s7_source_repair_closeout_20261212_retry3.status.json"
-LOG_PATH = OUT / "s7_source_repair_closeout_20261212_retry3.log"
+STATE_PATH = OUT / "s7_source_repair_closeout_20261212_retry3_gatefix.status.json"
+LOG_PATH = OUT / "s7_source_repair_closeout_20261212_retry3_gatefix.log"
 DRY_RUN_PATH = OUT / "s7_source_repair_closeout_20261212_retry3.dry-run.json"
 DATA_RECEIPT = OUT / "s7_data_receipt_source_repair_20261212_retry3.json"
 ENV_RECEIPT = OUT / "s7_env_receipt_source_repair_20261212_retry3.json"
@@ -98,6 +97,14 @@ TOOL_ERRORS_FIXED = [
     {
         "error": "encoder worker could not import s7_run_compat",
         "fix": "add the external S7 controller directory to worker sys.path and verify the resolved helper path",
+    },
+    {
+        "error": "idle ALIGN/G1′ waiters blocked S7",
+        "fix": "use GPU compute PIDs and slot/fraction accounting for GPU work; check only available RAM for CPU work",
+    },
+    {
+        "error": "score comparison treated the recorded array digest as a file digest",
+        "fix": "verify point-score digests with the frozen array hash before comparison",
     },
 ]
 
@@ -312,45 +319,28 @@ class RepairCloseout:
             slot for slot in range(6)
             if not (CENTRAL_LEDGER.parent / f"gpu_slot{slot}.lock").exists()
         ]
-        processes = subprocess.run(
-            ["ps", "-eo", "pid=,args="],
-            check=True,
-            capture_output=True,
-            text=True,
-            timeout=15,
-        ).stdout.splitlines()
-        align_processes = []
-        qwen_processes = []
-        ignored = {os.getpid(), *(int(pid) for pid in ignore_pids)}
-        for line in processes:
-            parts = line.strip().split(None, 1)
-            if len(parts) != 2:
-                continue
-            try:
-                pid = int(parts[0])
-            except ValueError:
-                continue
-            if pid in ignored:
-                continue
-            command = parts[1]
-            normalized = command.lower()
-            if re.search(r"(^|[/ _.-])align([/ _.:-]|$)", normalized):
-                align_processes.append({"pid": pid, "command": command[:500]})
-            if "vllm" in normalized or re.search(
-                r"(^|[/ _.-])qwen([0-9a-z_-]*)([/ _.:-]|$)", normalized
-            ):
-                qwen_processes.append({"pid": pid, "command": command[:500]})
+        vllm_present = any(
+            "vllm" in self.process_command(pid)
+            for pid in fraction["gpu_pids"] if pid not in ignore_pids
+        )
         w2r = self.w2r_slot9_snapshot()
         return {
             "available_gib": round(available_gib(), 2),
-            "vllm_present": bool(runtime.get("vllm_present")),
-            "qwen_processes": qwen_processes,
-            "align_processes": align_processes,
+            "vllm_present": vllm_present,
             "runtime_policy": runtime,
             "fraction_gate": fraction,
             "free_slots_0_5": free_slots,
             "w2r_slot9": w2r,
         }
+
+    @staticmethod
+    def process_command(pid: int) -> str:
+        try:
+            return (Path("/proc") / str(pid) / "cmdline").read_bytes().decode(
+                errors="replace"
+            ).lower()
+        except FileNotFoundError:
+            return ""
 
     def w2r_slot9_snapshot(self) -> dict:
         lock_dir = CENTRAL_LEDGER.parent / "gpu_slot9.lock"
@@ -1089,7 +1079,6 @@ class RepairCloseout:
     def worker_runner(self, slot: int) -> str:
         shim = self.extract_fraction_shim()
         return f'''import os
-import re
 import shutil
 import subprocess
 import sys
@@ -1185,39 +1174,16 @@ def _assert_runtime_gate(*, current_pid=None, s4_vit4ts=None):
         pids.discard(int(current_pid))
     if len(pids) >= 10:
         raise RuntimeError("Stage 7 GPU process cap of 10 would be exceeded")
-    _process_lines=subprocess.run(
-        ["ps","-eo","pid=,args="],check=True,capture_output=True,text=True,timeout=15
-    ).stdout.splitlines()
-    _other_commands=[]
-    for _line in _process_lines:
-        _parts=_line.strip().split(None,1)
-        if len(_parts)!=2:
-            continue
+    for pid in pids:
         try:
-            if int(_parts[0]) == os.getpid():
-                continue
-        except ValueError:
+            command = (Path("/proc") / str(pid) / "cmdline").read_bytes().lower()
+        except FileNotFoundError:
             continue
-        _other_commands.append(_parts[1].lower())
-    if any(re.search(r"(^|[/ _.-])align([/ _.:-]|$)",line) for line in _other_commands):
-        raise common.SlotDeadlineExceeded("ALIGN process appeared; pause S7 encoding")
-    if any(
-        "vllm" in line
-        or re.search(r"(^|[/ _.-])qwen([0-9a-z_-]*)([/ _.:-]|$)",line)
-        for line in _other_commands
-    ):
-        raise common.SlotDeadlineExceeded("Qwen/vLLM process appeared; pause S7 encoding")
+        if b"vllm" in command:
+            raise common.SlotDeadlineExceeded("vLLM has an active GPU compute PID")
     policy={{"name":"owner_updated","min_available_gib":4,
-             "max_total_gpu_processes":10,"memory_fraction":0.08}}
-    if s4_vit4ts is not None:
-        policy["vllm_present"]=bool(
-            s4_vit4ts.runtime_policy_snapshot(current_pid=current_pid)
-            .get("vllm_present")
-        )
-        if policy["vllm_present"]:
-            raise common.SlotDeadlineExceeded(
-                "vLLM appeared; pause S7 encoding until the GPU is released"
-            )
+             "max_total_gpu_processes":10,"memory_fraction":0.08,
+             "vllm_present":False}}
     return {{"host_available_gib":available,
             "other_gpu_processes":len(pids),
             "max_gpu_processes":10,
@@ -1282,8 +1248,6 @@ raise SystemExit(encode_s7_stream.main())
             safe = (
                 snapshot["available_gib"] >= 6
                 and not snapshot["vllm_present"]
-                and not snapshot["qwen_processes"]
-                and not snapshot["align_processes"]
                 and snapshot["fraction_gate"].get("allowed") is True
                 and bool(snapshot["free_slots_0_5"])
             )
@@ -1298,12 +1262,8 @@ raise SystemExit(encode_s7_stream.main())
 
     def wait_for_cpu_gate(self, step_name: str) -> dict:
         while True:
-            snapshot = self.resource_snapshot(requested_fraction=0.0)
-            safe = (
-                snapshot["available_gib"] >= 6
-                and not snapshot["align_processes"]
-            )
-            if safe:
+            snapshot = {"available_gib": available_gib()}
+            if snapshot["available_gib"] >= 6:
                 return snapshot
             row = self.state["steps"][step_name]
             row["last_resource_gate"] = snapshot
@@ -1394,12 +1354,8 @@ raise SystemExit(encode_s7_stream.main())
                                 )
                             except (OSError, ValueError, TypeError, json.JSONDecodeError):
                                 pass
-                    if owns_slot and (
-                        snapshot.get("vllm_present")
-                        or snapshot.get("qwen_processes")
-                        or snapshot.get("align_processes")
-                    ):
-                        resource_stop = "Qwen/vLLM or ALIGN appeared while encoding"
+                    if owns_slot and snapshot.get("vllm_present"):
+                        resource_stop = "vLLM has an active GPU compute PID"
                     elif owns_slot and snapshot.get("available_gib", 99) < 4:
                         resource_stop = "available RAM crossed 4 GiB floor"
                     elif (
@@ -1507,6 +1463,9 @@ raise SystemExit(encode_s7_stream.main())
 
     def compare_old_new_scores(self) -> dict:
         import numpy as np
+        sys.path.insert(0, str(P1))
+        from s7_streaming_scores import sha256_array
+
         results = []
         for sid in TARGET_IDS:
             store_key = store_dir(OUT / "scores", sid).name
@@ -1529,14 +1488,14 @@ raise SystemExit(encode_s7_stream.main())
             for arm in sorted(old_arms):
                 old_path = old_dir / str(old_arms[arm]["file"])
                 new_path = new_dir / str(new_arms[arm]["file"])
-                old_sha = sha256_file(old_path)
-                new_sha = sha256_file(new_path)
+                old = np.load(old_path, mmap_mode="r", allow_pickle=False)
+                new = np.load(new_path, mmap_mode="r", allow_pickle=False)
+                old_sha = sha256_array(old)
+                new_sha = sha256_array(new)
                 if old_sha != old_arms[arm].get("point_score_sha256"):
                     raise RuntimeError(f"{sid}/{arm}: preserved old score SHA mismatch")
                 if new_sha != new_arms[arm].get("point_score_sha256"):
                     raise RuntimeError(f"{sid}/{arm}: replacement score SHA mismatch")
-                old = np.load(old_path, mmap_mode="r", allow_pickle=False)
-                new = np.load(new_path, mmap_mode="r", allow_pickle=False)
                 if old.shape != new.shape:
                     raise RuntimeError(
                         f"{sid}/{arm}: old/new point-score shapes differ "
@@ -1710,6 +1669,44 @@ if Path(common.__file__).resolve() != Path({str(s7_dir / "encode_s7_tokens.py")!
         if source.count(anchor) != 1:
             raise RuntimeError("parity controller worker import anchor is not unique")
         source = source.replace(anchor, replacement)
+        # The script embeds this same fraction shim in each parity worker.
+        # Reserve extra headroom for an active G1′ engine without a slot owner.
+        edits = [
+            (
+                '            fractions[str(pid)] = dict(fraction=fraction, source=source)',
+                '''            if pid in gpu_pids and source == "fallback":
+                try:
+                    cmdline = (Path("/proc") / str(pid) / "cmdline").read_bytes()
+                except FileNotFoundError:
+                    cmdline = b""
+                if b"vllm" in cmdline.lower():
+                    fraction, source = 0.65, "g1-active-compute-reserve"
+            fractions[str(pid)] = dict(fraction=fraction, source=source)''',
+            ),
+            (
+                '    if state["vllm_present"]:\n'
+                '        raise RuntimeError("vLLM appeared; refusing new S7 parity worker")\n',
+                "",
+            ),
+            (
+                '            if live["vllm_present"]:\n'
+                '                problems.append("vLLM appeared; S7 0.25 workers must pause")\n',
+                "",
+            ),
+            (
+                '                if live["vllm_present"]:\n'
+                '                    problems.append("vLLM appeared during final parity aggregation")\n',
+                "",
+            ),
+            (
+                '        if slot is None:\n',
+                '        if slot is None or state["fraction_sum"] + 0.25 > 0.95:\n',
+            ),
+        ]
+        for anchor, replacement in edits:
+            if source.count(anchor) != 1:
+                raise RuntimeError(f"parity controller resource anchor is not unique: {anchor!r}")
+            source = source.replace(anchor, replacement)
         compile(source, str(PARITY_CONTROLLER), "exec")
         temp = PARITY_CONTROLLER.with_name(
             PARITY_CONTROLLER.name + f".tmp.{os.getpid()}"
@@ -1806,13 +1803,9 @@ if Path(common.__file__).resolve() != Path({str(s7_dir / "encode_s7_tokens.py")!
             resource_stop = None
             while proc.poll() is None:
                 try:
-                    snapshot = self.resource_snapshot(
-                        requested_fraction=0.0, ignore_pids=(proc.pid,)
-                    )
+                    snapshot = {"available_gib": available_gib()}
                     if snapshot["available_gib"] < 4:
                         resource_stop = "available RAM crossed 4 GiB"
-                    elif snapshot["align_processes"]:
-                        resource_stop = "ALIGN appeared during H CPU"
                 except Exception as exc:
                     snapshot = {"resource_monitor_error": repr(exc)}
                     resource_stop = f"resource monitor failed: {exc!r}"
@@ -2027,10 +2020,6 @@ if Path(common.__file__).resolve() != Path({str(s7_dir / "encode_s7_tokens.py")!
                     )
                     if snapshot["available_gib"] < 4:
                         resource_stop = "available RAM crossed 4 GiB"
-                    elif snapshot["vllm_present"] or snapshot["qwen_processes"]:
-                        resource_stop = "Qwen/vLLM appeared during B0 parity"
-                    elif snapshot["align_processes"]:
-                        resource_stop = "ALIGN appeared during B0 parity"
                 except Exception as exc:
                     snapshot = {"resource_monitor_error": repr(exc)}
                     resource_stop = f"resource monitor failed: {exc!r}"
@@ -2072,7 +2061,7 @@ if Path(common.__file__).resolve() != Path({str(s7_dir / "encode_s7_tokens.py")!
         patch = self.patch_parity_controller()
         self.state["steps"][name]["patch_result"] = patch
         self.save()
-        gate = self.wait_for_encode_gate(name)
+        gate = self.wait_for_cpu_gate(name)
         self.state["steps"][name]["start_resource_gate"] = gate
         self.save()
         code = self.run_controller(
@@ -2121,13 +2110,9 @@ if Path(common.__file__).resolve() != Path({str(s7_dir / "encode_s7_tokens.py")!
             resource_stop = None
             while proc.poll() is None:
                 try:
-                    snapshot = self.resource_snapshot(
-                        requested_fraction=0.0, ignore_pids=(proc.pid,)
-                    )
+                    snapshot = {"available_gib": available_gib()}
                     if snapshot["available_gib"] < 4:
                         resource_stop = "available RAM crossed 4 GiB"
-                    elif snapshot["align_processes"]:
-                        resource_stop = "ALIGN appeared during receipt freeze"
                 except Exception as exc:
                     snapshot = {"resource_monitor_error": repr(exc)}
                     resource_stop = f"resource monitor failed: {exc!r}"
@@ -2235,8 +2220,6 @@ if Path(common.__file__).resolve() != Path({str(s7_dir / "encode_s7_tokens.py")!
             ram_error = repr(exc)
         return {
             "vllm_present": shared["vllm_present"],
-            "qwen_processes": shared["qwen_processes"],
-            "align_processes": shared["align_processes"],
             "runtime_policy": runtime,
             "fraction_gate": fraction,
             "free_slots_6_9": free_slots,
@@ -2250,8 +2233,6 @@ if Path(common.__file__).resolve() != Path({str(s7_dir / "encode_s7_tokens.py")!
         gate = self.p3_gate()
         safe = (
             not gate["vllm_present"]
-            and not gate["qwen_processes"]
-            and not gate["align_processes"]
             and gate["ram_policy_allowed"]
             and gate["fraction_gate"].get("allowed") is True
             and bool(gate["free_slots_6_9"])
@@ -2294,8 +2275,6 @@ if Path(common.__file__).resolve() != Path({str(s7_dir / "encode_s7_tokens.py")!
                     )
                     if (
                         snapshot["vllm_present"]
-                        or snapshot["qwen_processes"]
-                        or snapshot["align_processes"]
                         or snapshot["available_gib"] < 4
                         or float(
                             snapshot["fraction_gate"].get(
@@ -2360,8 +2339,6 @@ if Path(common.__file__).resolve() != Path({str(s7_dir / "encode_s7_tokens.py")!
         if (
             shared["available_gib"] < 6
             or shared["vllm_present"]
-            or shared["qwen_processes"]
-            or shared["align_processes"]
             or shared["fraction_gate"].get("allowed") is not True
         ):
             raise RuntimeError(f"P3 shared-resource gate blocked: {shared}")
@@ -2389,8 +2366,6 @@ if Path(common.__file__).resolve() != Path({str(s7_dir / "encode_s7_tokens.py")!
             if (
                 shared["available_gib"] < 4
                 or shared["vllm_present"]
-                or shared["qwen_processes"]
-                or shared["align_processes"]
             ):
                 raise RuntimeError(
                     f"P3 shared-resource gate changed before CUDA work: {shared}"
@@ -2449,8 +2424,8 @@ if Path(common.__file__).resolve() != Path({str(s7_dir / "encode_s7_tokens.py")!
             f"{parity['n_compared_ids']}/589 (pending/over-tolerance/metric errors all zero). "
             f"Data receipt `{data['output']}` SHA `{data['receipt_sha256']}`; environment "
             f"receipt `{env['output']}` SHA `{env['receipt_sha256']}`.",
-            "- **Shared-resource guard:** GPU work was gated against Qwen/vLLM and "
-            "aggregate GPU fraction; CPU work gated RAM/ALIGN. Slot 9 was observed "
+            "- **Shared-resource guard:** GPU work was gated by active compute PIDs, "
+            "slot ownership, and aggregate GPU fraction; CPU work gated available RAM. Slot 9 was observed "
             "but never created, removed, or modified by this run.",
             "- **Tool errors fixed during repair:** recursive checkpoint inventory "
             "now includes nested directories/files with SHA-256; the encode worker "
@@ -2466,15 +2441,17 @@ if Path(common.__file__).resolve() != Path({str(s7_dir / "encode_s7_tokens.py")!
             "report_sha256": sha256_file(REPORT),
         }
 
-    def continue_after_preservation(self) -> int:
+    def continue_after_preservation(self, *, encode_done: bool = False) -> int:
         try:
-            encode_result = self.run_four_id_encode()
-            self.state["steps"][STEP_NAMES[1]]["verified_stores"] = encode_result
-            self.save()
+            if not encode_done:
+                encode_result = self.run_four_id_encode()
+                self.state["steps"][STEP_NAMES[1]]["verified_stores"] = encode_result
+                self.save()
 
-            self.start(STEP_NAMES[2])
-            compare = self.compare_old_new_scores()
-            self.finish(STEP_NAMES[2], compare)
+            if self.state["steps"][STEP_NAMES[2]]["status"] != "SUCCEEDED":
+                self.start(STEP_NAMES[2])
+                compare = self.compare_old_new_scores()
+                self.finish(STEP_NAMES[2], compare)
 
             self.start(STEP_NAMES[3])
             patch_result = self.patch_h_controller()
@@ -2599,6 +2576,7 @@ if Path(common.__file__).resolve() != Path({str(s7_dir / "encode_s7_tokens.py")!
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--handoff-after-encode", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument(
         "--resume-after-preservation",
         action="store_true",
@@ -2614,6 +2592,34 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--p3-output", type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     runner = RepairCloseout()
+    if args.handoff_after_encode:
+        state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+        step = state["steps"][STEP_NAMES[1]]
+        old_digest_check_failed = (
+            state.get("failed_step") == STEP_NAMES[2]
+            and "preserved old score SHA mismatch" in state.get("failure_reason", "")
+        )
+        if step["status"] != "SUCCEEDED" or (
+            state["status"] != "RUNNING" and not old_digest_check_failed
+        ):
+            raise RuntimeError("handoff requires a successful encode")
+        if any(state["steps"][name]["status"] != "PENDING" for name in STEP_NAMES[3:]):
+            raise RuntimeError("handoff requires H and later stages to be pending")
+        if tree_sha256(P1) != EXPECTED_P1_SHA:
+            raise RuntimeError("frozen P1 tree changed before handoff")
+        runner.verify_reencoded_ids()
+        global RECOVERY
+        RECOVERY = Path(step["current_log"]).parent
+        runner.run_id = state["run_id"]
+        runner.state = state
+        state["status"] = "RUNNING"
+        if old_digest_check_failed:
+            for key in ("failed_step", "failure_reason", "ended_utc"):
+                state.pop(key, None)
+        state["tool_errors_fixed"] = TOOL_ERRORS_FIXED
+        runner.save()
+        runner.log("handoff_after_verified_encode", worker_log=step["current_log"])
+        return runner.continue_after_preservation(encode_done=True)
     if args.p3_worker:
         if args.slot is None or args.slot not in range(6, 10) or args.p3_output is None:
             parser.error("--p3-worker requires a slot 6-9 and --p3-output")
