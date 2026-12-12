@@ -17,6 +17,14 @@ BOOTSTRAP_REPLICATES = 10_000
 BOOTSTRAP_SEED = 20261213
 MODEL_ARMS = ("B2", "V0", "V1")
 ALL_ARMS = ("B0", "B1_prime", *MODEL_ARMS)
+STRATA = ("UCR", "MULTI", "NONUCR")
+A5_INTERPRETATION = (
+    "V1 − B2 是「加入圖像證據的整套效果」，不是等資訊條件下的純視覺優勢。",
+    "V1 − V0 同時增加了局部圖與數值證據。",
+    "通過只代表探索性的可行性，不代表方法優勢或論文新意。",
+)
+A5_ORACLE_SCOPE = "固定候選聯集、固定 k、唯一事件召回下標籤知情的最佳化，不是普遍的上限。"
+A5_ZERO_DELETION = "觀察到 0 次錯刪，不代表母體風險為 0。"
 EXPECTED_MANIFEST_SHA256 = (
     "1dcb6650344f2a027629f75638899b4e2e54373620c10e8c3b8e5b070aebad94"
 )
@@ -116,6 +124,68 @@ def _effect(group_rows, arm_a: str, arm_b: str):
     }
 
 
+def _recall_turnover(packet_rows, hit_vectors):
+    """Decompose recall differences on the same event and group denominators."""
+    report = {}
+    for arm in ALL_ARMS:
+        groups = defaultdict(list)
+        affected_groups = set()
+        pooled_events = pooled_added = pooled_lost = baseline_hits = 0
+        for packet in packet_rows:
+            packet_id = packet["packet_id"]
+            baseline = hit_vectors[(packet_id, "B0")]
+            selected = hit_vectors[(packet_id, arm)]
+            added = sum(not before and after for before, after in zip(baseline, selected))
+            lost = sum(before and not after for before, after in zip(baseline, selected))
+            group = packet["group_id"]
+            events = len(baseline)
+            groups[group].append((events, added, lost))
+            if lost:
+                affected_groups.add(group)
+            pooled_events += events
+            pooled_added += added
+            pooled_lost += lost
+            baseline_hits += sum(baseline)
+
+        def group_equal(column, *, rate):
+            means = []
+            for rows in groups.values():
+                values = (
+                    [row[column] / row[0] for row in rows if row[0]]
+                    if rate else [row[column] for row in rows]
+                )
+                if values:
+                    means.append(statistics.mean(values))
+            return statistics.mean(means) if means else None
+
+        added_rate = group_equal(1, rate=True)
+        lost_rate = group_equal(2, rate=True)
+        report[arm] = {
+            "group_equal": {
+                "added_hits_mean_per_packet": group_equal(1, rate=False),
+                "lost_hits_mean_per_packet": group_equal(2, rate=False),
+                "added_hit_rate": added_rate,
+                "lost_hit_rate": lost_rate,
+                "net_recall_change": added_rate - lost_rate if added_rate is not None else None,
+            },
+            "pooled": {
+                "events": pooled_events,
+                "added_hits": pooled_added,
+                "lost_hits": pooled_lost,
+                "net_hits": pooled_added - pooled_lost,
+                "net_recall_change": (
+                    (pooled_added - pooled_lost) / pooled_events if pooled_events else None
+                ),
+            },
+            "r_del_prime_counts": {
+                "numerator": pooled_lost,
+                "denominator": baseline_hits,
+                "affected_groups": len(affected_groups),
+            },
+        }
+    return {"packets": len(packet_rows), "groups": len(groups), "arms": report}
+
+
 def _r_del_by_group(packet_rows, hit_vectors):
     by_group = defaultdict(lambda: [0, 0])
     raw_deleted = raw_baseline_hits = 0
@@ -149,6 +219,8 @@ def _r_del_by_group(packet_rows, hit_vectors):
         ),
         "group_equal_rate": point,
         "groups_with_baseline_hit_events": len(group_rates),
+        "affected_groups": sum(deleted > 0 for deleted, _ in by_group.values()),
+        "zero_deletion_note": A5_ZERO_DELETION if raw_baseline_hits and not raw_deleted else None,
         "groups_with_all_baseline_hits_deleted": sorted(
             group for group, (deleted, baseline) in by_group.items()
             if baseline and deleted == baseline
@@ -310,10 +382,15 @@ def analyze(
             raise RuntimeError(f"{packet_id}: G0-prime B1-prime event hits disagree")
 
     split_reports = {}
+    recall_turnover = {}
     for split in ("D", "C"):
         selected_packets = [
             packet for packet in packets.values() if packet["split"] == split
         ]
+        recall_turnover[split] = {"ALL": _recall_turnover(selected_packets, hit_vectors)}
+        for stratum in STRATA:
+            members = [packet for packet in selected_packets if packet["stratum"] == stratum]
+            recall_turnover[split][stratum] = _recall_turnover(members, hit_vectors)
         groups = _group_recall_by_arm(selected_packets, hit_vectors)
         group_packets = defaultdict(list)
         for packet in selected_packets:
@@ -471,6 +548,7 @@ def analyze(
         for row in calls
         if row.get("total_tokens") is not None
     ]
+    oracle = g0p["summary"]["oracle_rerank"]
     report = {
         "schema": "S8_VLM_G1_PRIME_ANALYSIS_V1",
         "status": analysis_status,
@@ -499,6 +577,15 @@ def analyze(
             "repeat_packets": len(plan["repeat_packet_ids"]),
         },
         "metrics": split_reports,
+        "s8_a5_descriptive": {
+            "recall_turnover_vs_B0": recall_turnover,
+            "interpretation": A5_INTERPRETATION,
+            "g0_prime_oracle": {
+                "group_equal_recall_increment": oracle["group_equal_recall_increment"],
+                "pooled_recall_increment": oracle["raw_recall_increment"],
+                "interpretation": A5_ORACLE_SCOPE,
+            },
+        },
         "per_packet": packet_metrics,
         "technical": {
             "D_primary_model_calls": len(d_calls),
@@ -565,7 +652,8 @@ def analyze(
             "",
             f"- `R_del′` group-equal: {r_del['group_equal_rate']!r}; "
             f"raw {r_del['raw_deleted_baseline_hit_events']}/"
-            f"{r_del['raw_baseline_hit_events']}; status `{r_del['status']}`.",
+            f"{r_del['raw_baseline_hit_events']} B0-hit true events; "
+            f"{r_del['affected_groups']} affected groups; status `{r_del['status']}`.",
             f"- `R_del′` 95% group-bootstrap CI: "
             f"[{r_del_ci['lower_95']:.4f}, {r_del_ci['upper_95']:.4f}]."
             if r_del_ci else "- `R_del′` 95% group-bootstrap CI: `NOT_ESTIMABLE`.",
@@ -573,9 +661,44 @@ def analyze(
                 f"`{key}`={value}" for key, value in criteria.items()
             ),
             "",
-            f"Machine-readable details: `{output_json_path.name}`.",
         ]
     )
+    if r_del["zero_deletion_note"]:
+        markdown.append(r_del["zero_deletion_note"])
+    markdown.extend([
+        "", "## S8-A5 描述性結果：相對 B0",
+        "",
+        "組等權命中數是組內每包平均後對組等權平均；召回差以所有真事件為分母，"
+        "先算每包比率再對組等權平均。Pooled 為事件加總。C 為描述性結果。",
+        "",
+        "| Split | Stratum | Arm | 組等權新增／丟失（每包） | 組等權淨召回差 | Pooled 新增／丟失 | Pooled 淨召回差 | 丟失／B0 命中 | 受影響組數 |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|",
+    ])
+
+    def format_value(value, spec):
+        return format(value, spec) if value is not None else "—"
+
+    for split, strata in recall_turnover.items():
+        for stratum, scope in strata.items():
+            for arm, values in scope["arms"].items():
+                equal, pooled, deletion = (values[key] for key in ("group_equal", "pooled", "r_del_prime_counts"))
+                markdown.append(
+                    f"| {split} | {stratum} | {arm} | "
+                    f"{format_value(equal['added_hits_mean_per_packet'], '.3f')} / "
+                    f"{format_value(equal['lost_hits_mean_per_packet'], '.3f')} | "
+                    f"{format_value(equal['net_recall_change'], '+.4f')} | "
+                    f"{pooled['added_hits']} / {pooled['lost_hits']} | "
+                    f"{format_value(pooled['net_recall_change'], '+.4f')} | "
+                    f"{deletion['numerator']} / {deletion['denominator']} | {deletion['affected_groups']} |"
+                )
+    markdown.extend([
+        "",
+        *(f"- {statement}" for statement in A5_INTERPRETATION),
+        f"- G0′ oracle 增量：組等權 {oracle['group_equal_recall_increment']:+.4f}；"
+        f"pooled {oracle['raw_recall_increment']:+.4f}。{A5_ORACLE_SCOPE}",
+        "",
+        f"Machine-readable details: `{output_json_path.name}`.",
+    ])
     output_md_path.write_text("\n".join(markdown) + "\n", encoding="utf-8")
     return report
 

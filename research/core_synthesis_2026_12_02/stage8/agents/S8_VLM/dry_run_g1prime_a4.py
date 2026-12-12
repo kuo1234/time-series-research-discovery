@@ -106,11 +106,25 @@ def main():
             output_json_path=base / "MOCK.json", output_md_path=base / "MOCK.md",
         )
         assert json.loads((base / "MOCK.json").read_text())["inputs"]["completed_model_requests"] == 216
-        assert (base / "MOCK.md").read_text().startswith("# G1′ statistical analysis")
+        markdown = (base / "MOCK.md").read_text()
+        assert markdown.startswith("# G1′ statistical analysis")
         assert report["support"]["unique_packets"] == 64
         assert report["technical"]["all_call_fallback_count"] == 1
+        a5 = report["s8_a5_descriptive"]
+        for split in ("D", "C"):
+            strata = a5["recall_turnover_vs_B0"][split]
+            assert set(strata) == {"ALL", *analysis.STRATA}
+            for scope in strata.values():
+                assert set(scope["arms"]) == set(analysis.ALL_ARMS)
+                for row in scope["arms"].values():
+                    assert row["pooled"]["net_hits"] == row["pooled"]["added_hits"] - row["pooled"]["lost_hits"]
+                    assert row["r_del_prime_counts"]["numerator"] == row["pooled"]["lost_hits"]
+        assert report["metrics"]["D"]["r_del_prime"]["zero_deletion_note"] in markdown
+        assert all(statement in markdown for statement in analysis.A5_INTERPRETATION)
+        assert "+0.0874" in markdown and "+0.0238" in markdown
         print(json.dumps({"status": "MOCK_PASSED", "packets": 64, "g1prime_mock_calls": 216,
-                          "mock_smoke": 1, "verified_fallbacks": 1, "real_model_calls": 0}))
+                          "mock_smoke": 1, "verified_fallbacks": 1, "real_model_calls": 0,
+                          "s8_a5_verified": True}))
 
 
 if __name__ == "__main__":
