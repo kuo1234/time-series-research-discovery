@@ -199,10 +199,21 @@ route is qualified, freeze and receipt the following before opening EDB scores:
   SHA-256 `5c90e0382cef8eecbf27870a65d868af3cbc78ec9863ea7d1a2ddf7f10400df5`.
   Direct lab2-to-kuo SSH to `192.168.65.11` failed in BatchMode with
   `Permission denied (publickey,password)`, so the unattended finalizer stopped
-  after the completed audit and recorded transfer as blocked pending owner
-  approval for local relay. An earlier local-relay attempt was interrupted
-  before completion; its destination `.part` file is unverified and must not be
-  used as a token package.
+  after the completed audit. The first local-Mac stream was stopped before
+  completion and was not restarted. After the owner authorized Kuo-initiated
+  direct rsync using the dedicated `id_ed25519_kuo_to_lab2` key, the transfer
+  completed to `.direct.part` (done marker timestamp `2026-12-12T09:46:25+08:00`).
+  Kuo verified the 16,442,408,960-byte archive SHA
+  `5c90e0382cef8eecbf27870a65d868af3cbc78ec9863ea7d1a2ddf7f10400df5`, the
+  transfer receipt, and the embedded aggregate/audit receipt SHAs and 589/589
+  counts before renaming and extraction to
+  `~/core2612/S7_P2_A3_tokens_kuo_20261211/`. Post-extraction checks confirmed
+  589 token arrays and matching receipt SHAs. The stale
+  `S7_P2_A3_tokens_589_lab2_transfer_20261211.tar.part` (16,442,408,960 logical
+  bytes; 17,137,664 allocated) and
+  `S7_P2_A3_tokens_589_lab2_transfer_20261211.tar.new.part` (280,035,328 bytes)
+  were deleted after verification; sizes and cleanup are recorded in
+  `direct_pull_cleanup_20261212.json` in the destination directory.
 - No real labels were read, no Phase-2 training was run, and
   `PREREG_S7_P2.md` remains unchanged. The current synthetic suite has 34 tests:
   32 passed and 2 PyTorch-dependent tests were skipped because PyTorch is
