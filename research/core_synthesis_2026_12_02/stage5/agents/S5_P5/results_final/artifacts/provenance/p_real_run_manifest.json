@@ -1,0 +1,30 @@
+{
+  "aggregation_recovery_plan_sha256": "bb3cdde62c002dd2776a5e505b26297eafe0795614f2b9c87d5025239c517be4",
+  "code_sha256": "49cdda89cc48aac8c2d121a74e6b00ed4c8ce031970ed80f5747cbbcca74e107",
+  "common_series_sha256": "6dcc1366ecd8bdd03a393af56ad089415bad44f72e9f4fbf375b3ef0d010b0a3",
+  "created_utc": "2026-12-09T20:02:22Z",
+  "d_a_evaluation_sha256": "e60c5cc1d250ea7ba88e1c623d653e67d2d6b018d88c1e7c0564f044d0489076",
+  "finished_utc": "2026-12-09T21:28:39Z",
+  "lineage_manifest_sha256": "50bbd140ba2d78fdf6f34a89aa5343cdaefd14ef71ea477c3cde5d2321973142",
+  "output_artifacts": {
+    "p_real_anomalous_query_patches.csv": {
+      "path": "/home/p76141495/core2612/S5_P5/results/probes/p_real/p_real_anomalous_query_patches.csv",
+      "sha256": "ed806b3d38e5f4af161fedf96e30de4aeb1dec0914c7e64645410feef1c5a54c"
+    },
+    "p_real_group_proxy_summary.csv": {
+      "path": "/home/p76141495/core2612/S5_P5/results/probes/p_real/p_real_group_proxy_summary.csv",
+      "sha256": "c376c13797a27305dc05fafd64d464eddcbbc26620e4ae1b2c11f58ad6f09cdb"
+    },
+    "p_real_sequence_audit.csv": {
+      "path": "/home/p76141495/core2612/S5_P5/results/probes/p_real/p_real_sequence_audit.csv",
+      "sha256": "6c760e88c913e88e3f97df93d3dd9a723cc9f964b048abb9072e02a4db549ca0"
+    }
+  },
+  "patch_observation_count": 1514040,
+  "series_chunk_code_sha256": "9d99edfb7ae5c71c364b717c3bfa52bdd9a3c50cae71307faf6af3776ceb6147",
+  "series_chunk_count": 511,
+  "series_chunk_inventory_sha256": "09286e714a72d1629c7859ec6e73345056a019d522c602d1eb2bb8a6e488ed6d",
+  "status": "PASS_P_REAL_RUN_COMPLETED",
+  "summary_path": "/home/p76141495/core2612/S5_P5/results/p_real_evaluation.json",
+  "summary_sha256": "4807b376ba4a77d7e4855c4bbcd3c048c8c378609e6568598a50c72c10916ae2"
+}

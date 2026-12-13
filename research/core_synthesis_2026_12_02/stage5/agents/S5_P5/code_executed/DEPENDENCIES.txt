@@ -1,0 +1,21 @@
+Captured execution environment for the remote S5-P5 run (kuo, 2026-12-10)
+
+Python: 3.12.3
+Platform: Linux-7.0.0-1019-nvidia-aarch64-with-glibc2.39
+CUDA runtime reported by PyTorch: 13.0
+
+Python packages:
+  numpy==1.26.4
+  pandas==2.3.3
+  scipy==1.16.3
+  scikit-learn==1.7.2
+  torch==2.13.0
+
+Additional runtime requirements are the Python standard library, Bash,
+GNU coreutils (including sha256sum), GNU tar, and the system CUDA driver.
+The captured launchers also expect the original remote directory layout,
+the S4 lab cache/weights and ledger, and the S5-P5 input/checkpoint stores.
+Those data/cache/weight files are intentionally not included here.
+
+This is an environment version record, not a lockfile or a claim that the
+listed packages alone make the experiment runnable on another host.

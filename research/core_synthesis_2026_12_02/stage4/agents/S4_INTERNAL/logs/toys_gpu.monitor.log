@@ -1,0 +1,3 @@
+2026-12-08T03:56:11Z pid=794190 finished; exit_marker=1
+2026-12-08T03:57:31Z pid=801420 state=Ss       00:07 bash
+2026-12-08T03:58:31Z pid=801420 finished; exit_marker=0

@@ -1,0 +1,11 @@
+{
+  "created_utc": "2026-12-09T19:26:56Z",
+  "finished_utc": "2026-12-09T20:02:18Z",
+  "group_artifact_count": 17,
+  "lineage_manifest_sha256": "50bbd140ba2d78fdf6f34a89aa5343cdaefd14ef71ea477c3cde5d2321973142",
+  "probe_code_sha256": "b60414257760948bc6f1ff898ca60a5d321ec3e9f32e8efe61b825b8b924807d",
+  "run_id": "p_ref_e1h_s1fix_retry2",
+  "status": "PASS_PREF_RUN_COMPLETED",
+  "summary_path": "/home/p76141495/core2612/S5_P5/results/p_ref_a_evaluation.json",
+  "summary_sha256": "1570d67a4eb57dd4350f3e6afe2a60fdf38a696be2d41825874cf47ca74daf1e"
+}

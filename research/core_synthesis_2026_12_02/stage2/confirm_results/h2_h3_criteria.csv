@@ -1,0 +1,8 @@
+hypothesis,group,method,control,metric,passed,required,observed
+H2,WS,PRESERVE_VIEWEX_DET_TRIM_NUM,STITCHED_PRESERVE_DET_TRIM_NUM,weak_local_ap,True,paired 95% CI lower > 0,mean_diff=0.101805; ci95_lo=0.0523088; ci95_hi=0.156236; n_base=9; n_pos=9; n_neg=0
+H2,WS,PRESERVE_VIEWEX_DET_TRIM_NUM,STITCHED_PRESERVE_DET_TRIM_NUM,far_point_1pct,True,paired 95% CI upper <= +0.01,mean_diff=-0.0062082; ci95_lo=-0.00898944; ci95_hi=-0.0033395; n_base=9; n_pos=1; n_neg=8
+H2,WS,PRESERVE_VIEWEX_DET_TRIM_NUM,STITCHED_PRESERVE_DET_TRIM_NUM,fa_ep_per_1k_1pct,False,paired 95% CI upper <= +0.25,mean_diff=0.199331; ci95_lo=0.0450103; ci95_hi=0.353652; n_base=9; n_pos=6; n_neg=2
+H2,S,PRESERVE_VIEWEX_DET_TRIM_NUM,STITCHED_PRESERVE_DET_TRIM_NUM,strong_coverage_1pct,False,paired 95% CI lower >= -0.05,mean_diff=-0.057147; ci95_lo=-0.0931749; ci95_hi=-0.0234375; n_base=9; n_pos=1; n_neg=7
+H3,WS,STITCHED_PRESERVE_DET_TRIM_NUM,BASE_LMP,weak_local_ap,True,paired 95% CI lower > 0,mean_diff=0.182638; ci95_lo=0.0677703; ci95_hi=0.29008; n_base=9; n_pos=7; n_neg=2
+H3,WS,STITCHED_PRESERVE_DET_TRIM_NUM,BASE_LMP,vus_pr,True,paired 95% CI lower > 0,mean_diff=0.100273; ci95_lo=0.0339949; ci95_hi=0.169485; n_base=9; n_pos=8; n_neg=1
+H3,WS,STITCHED_PRESERVE_DET_TRIM_NUM,BASE_LMP,far_point_1pct,True,paired 95% CI upper < 0,mean_diff=-0.0346761; ci95_lo=-0.049404; ci95_hi=-0.0227778; n_base=9; n_pos=0; n_neg=9

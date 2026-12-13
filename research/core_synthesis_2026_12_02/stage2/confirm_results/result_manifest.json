@@ -1,0 +1,37 @@
+{
+  "source_json": "CONFIRM_RESULTS.json",
+  "source_sha256": "3118abb081e8f92bfbf702e56e8a93674d4fc574ed32c29f741f21021e192ef4",
+  "status": "CONF2_EXECUTED",
+  "hypotheses": {
+    "H1": {
+      "call": "Not reproduced",
+      "passed": 20,
+      "total": 22
+    },
+    "H2": {
+      "call": "Not supported",
+      "passed": 2,
+      "total": 4
+    },
+    "H3": {
+      "call": "Supported",
+      "passed": 3,
+      "total": 3
+    }
+  },
+  "n_bases": 9,
+  "n_conditions": 243,
+  "encode_forwards": 5103,
+  "ledger_batches": 243,
+  "canonical_confirm": {
+    "cap": 5739,
+    "remaining": 636,
+    "reserved": 0,
+    "used": 5103,
+    "used_or_reserved": 5103
+  },
+  "canonical_total_forwards": 8884,
+  "canonical_gpu_device_hours_used_or_reserved": 0.452176262657546,
+  "freeze_manifest_sha256": "a3bfd39cc26fea6b618308de736bcc18be92e3b0e60b8b92d00aa9f802d11a6b",
+  "render_gate_sha256": "fb6bca21f92d402a99c793fce2b1b4e99b88cc7ea6be25fe9284964f27ae516b"
+}

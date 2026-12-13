@@ -1,0 +1,120 @@
+{
+  "arms": [
+    {
+      "arm": "EGR-old",
+      "artifact_phase": "oof",
+      "checkpoint": "/home/p76141495/core2612/S5_P5/checkpoints/development/oof/fold1/EGR_old/seed20261210.pt",
+      "checkpoint_sha256": "894e19ea18819b83e170641088aec91c25da87ecdd54c45e6cee73f47e11caaf",
+      "fit_action": "REUSED_EXISTING",
+      "score_rows": 98,
+      "score_sha256": "f7b669a955c6123a763137ac8bd2160c6f0a0bbb1d9debb4d934913a6d274eaf",
+      "status": "PASS_TRAINED",
+      "training_receipt": "/home/p76141495/core2612/S5_P5/results/models/oof/fold1/EGR_old/seed20261210.json"
+    },
+    {
+      "arm": "RR-gate-only",
+      "artifact_phase": "oof_s1fix",
+      "checkpoint": "/home/p76141495/core2612/S5_P5/checkpoints/development/oof_s1fix/fold1/RR_gate_only/seed20261210.pt",
+      "checkpoint_sha256": "8656a5fd854cadaf853a3af90a1ab03a0ae69bcf1ca9fcc20a4002bb6c72a874",
+      "fit_action": "TRAINED_NEW",
+      "score_rows": 98,
+      "score_sha256": "2da6894112f2629a2dd3d9f3f4b7ca028eb24afd3cbd709b9b0c99c35d5c897e",
+      "status": "PASS_TRAINED",
+      "training_receipt": "/home/p76141495/core2612/S5_P5/results/models/oof_s1fix/fold1/RR_gate_only/seed20261210.json"
+    },
+    {
+      "arm": "RR-shuffle",
+      "artifact_phase": "oof_s1fix",
+      "checkpoint": "/home/p76141495/core2612/S5_P5/checkpoints/development/oof_s1fix/fold1/RR_shuffle/seed20261210.pt",
+      "checkpoint_sha256": "1653d85b840b3dfca6c6e5393550e7052ae602b238215bcf1f391adcba54a616",
+      "fit_action": "TRAINED_NEW",
+      "score_rows": 98,
+      "score_sha256": "f738d6e78ea07617b9244efa902aee32cf7a1136b677a605256696b3406bbb35",
+      "status": "PASS_TRAINED",
+      "training_receipt": "/home/p76141495/core2612/S5_P5/results/models/oof_s1fix/fold1/RR_shuffle/seed20261210.json"
+    },
+    {
+      "arm": "EGR-RR",
+      "artifact_phase": "oof_s1fix",
+      "checkpoint": "/home/p76141495/core2612/S5_P5/checkpoints/development/oof_s1fix/fold1/EGR_RR/seed20261210.pt",
+      "checkpoint_sha256": "db1907a9ee89465515d01232322ceab9fe7130b56e37b11bd26d408415618e82",
+      "fit_action": "TRAINED_NEW",
+      "score_rows": 98,
+      "score_sha256": "e0177c1b5124b8ca9a47a6759dbe03c19cbf329fcce6a79a9ae3f8e7403efd34",
+      "status": "PASS_TRAINED",
+      "training_receipt": "/home/p76141495/core2612/S5_P5/results/models/oof_s1fix/fold1/EGR_RR/seed20261210.json"
+    },
+    {
+      "arm": "APP",
+      "artifact_phase": "oof",
+      "checkpoint": "/home/p76141495/core2612/S5_P5/checkpoints/development/oof/fold1/APP/seed20261210.pt",
+      "checkpoint_sha256": "0a9940099597955bb0735eff0311a7cece2fe5e025be40df2c42040f0079402a",
+      "fit_action": "REUSED_EXISTING",
+      "score_rows": 98,
+      "score_sha256": "c8788aa2ddd4d08853cbdcf50ab3244bc0ad6df91f4f87a8b45bc250fd0ed55f",
+      "status": "PASS_TRAINED",
+      "training_receipt": "/home/p76141495/core2612/S5_P5/results/models/oof/fold1/APP/seed20261210.json"
+    }
+  ],
+  "expert_transform": "P2 old column-rank logits for every learned arm",
+  "finished_utc": "2026-12-09T10:58:50Z",
+  "fold": 1,
+  "lineage_manifest_sha256": "50bbd140ba2d78fdf6f34a89aa5343cdaefd14ef71ea477c3cde5d2321973142",
+  "pool_audit": {
+    "e21_sha256": "ec3acb127cc1356d0c3b803a7586ac37b26f5ba213a70cfd2f1dc6344b046ff0",
+    "folds": {
+      "1": {
+        "groups": 69,
+        "series": 98
+      },
+      "2": {
+        "groups": 79,
+        "series": 117
+      },
+      "3": {
+        "groups": 79,
+        "series": 100
+      },
+      "4": {
+        "groups": 73,
+        "series": 100
+      },
+      "5": {
+        "groups": 81,
+        "series": 96
+      }
+    },
+    "input_series": 523,
+    "labels_read": false,
+    "lineage_exclusion": {
+      "excluded_rows": 12,
+      "input_rows": 523,
+      "manifest_path": "/home/p76141495/core2612/S5_P5/inputs/p5_training_lineage_exclusion_v1.csv",
+      "manifest_sha256": "50bbd140ba2d78fdf6f34a89aa5343cdaefd14ef71ea477c3cde5d2321973142",
+      "match_strategy": "group",
+      "matched_key_columns": {
+        "group": [
+          "group_id"
+        ]
+      },
+      "remaining_rows": 511
+    },
+    "lineage_sha256": "50bbd140ba2d78fdf6f34a89aa5343cdaefd14ef71ea477c3cde5d2321973142",
+    "n_groups": 381,
+    "n_series": 511,
+    "remaining_groups": 381,
+    "remaining_series": 511,
+    "scores_or_metrics_read": false,
+    "signals_read": false,
+    "source_index_sha256": "5dc2932f4cc4b6d443d9bb9632d3e3d483861dc0f11c96fff02830b0c17fa20f",
+    "status": "PASS_METADATA_POOL_LINEAGE_FILTERED"
+  },
+  "s1_expert_input_fix": true,
+  "scope": "OOF held-out P4 fold 1",
+  "seed": 20261210,
+  "status": "PASS_TRAIN_TASK",
+  "train_groups": 312,
+  "train_series": 413,
+  "validation_groups": 69,
+  "validation_series": 98
+}

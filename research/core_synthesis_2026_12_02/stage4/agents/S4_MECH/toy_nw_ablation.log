@@ -1,0 +1,21 @@
+1/20 seed=202712060301 regime=phase_low_amp_low forwards=21 enc_s=0.6
+2/20 seed=202712060301 regime=phase_high_amp_low forwards=42 enc_s=0.9
+3/20 seed=202712060301 regime=phase_low_amp_high forwards=63 enc_s=1.3
+4/20 seed=202712060301 regime=phase_high_amp_high forwards=84 enc_s=1.7
+5/20 seed=202712060302 regime=phase_low_amp_low forwards=105 enc_s=2.0
+6/20 seed=202712060302 regime=phase_high_amp_low forwards=126 enc_s=2.4
+7/20 seed=202712060302 regime=phase_low_amp_high forwards=147 enc_s=2.8
+8/20 seed=202712060302 regime=phase_high_amp_high forwards=168 enc_s=3.1
+9/20 seed=202712060303 regime=phase_low_amp_low forwards=189 enc_s=3.5
+10/20 seed=202712060303 regime=phase_high_amp_low forwards=210 enc_s=3.9
+11/20 seed=202712060303 regime=phase_low_amp_high forwards=231 enc_s=4.2
+12/20 seed=202712060303 regime=phase_high_amp_high forwards=252 enc_s=4.6
+13/20 seed=202712060304 regime=phase_low_amp_low forwards=273 enc_s=5.0
+14/20 seed=202712060304 regime=phase_high_amp_low forwards=294 enc_s=5.3
+15/20 seed=202712060304 regime=phase_low_amp_high forwards=315 enc_s=5.7
+16/20 seed=202712060304 regime=phase_high_amp_high forwards=336 enc_s=6.0
+17/20 seed=202712060305 regime=phase_low_amp_low forwards=357 enc_s=6.4
+18/20 seed=202712060305 regime=phase_high_amp_low forwards=378 enc_s=6.8
+19/20 seed=202712060305 regime=phase_low_amp_high forwards=399 enc_s=7.1
+20/20 seed=202712060305 regime=phase_high_amp_high forwards=420 enc_s=7.5
+ledger={'agent': 'S4_MECH', 'utc': '2026-12-06T10:22:27.646632+00:00', 'purpose': 'S4:TOY:MECH targeted single-spike NW/NWP ablation, layer12 CLIP', 'n_forward': 420, 'gpu_seconds': 9.302, 'device': 'mps', 'code_sha256': 'bae95b01fa213c5c776a181c8411b0bd4bb669615fce8982d5bc58effa7d8300', 'inputs_sha256': 'ae24e23fc86c65621ab992036a21b69f07ed9611d6440976d8e5df29aa431036', 'status': 'ok'}

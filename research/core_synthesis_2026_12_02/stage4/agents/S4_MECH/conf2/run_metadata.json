@@ -1,0 +1,49 @@
+{
+  "n_records": 243,
+  "n_bases": 9,
+  "methods": [
+    "BASE",
+    "W",
+    "PW",
+    "NWP",
+    "NWP_lam0.01",
+    "NWP_lam0.5"
+  ],
+  "nuisance_shrinkage_primary": 0.1,
+  "sensitivity_lambdas": [
+    0.1,
+    0.01,
+    0.5
+  ],
+  "seed": 202712060601,
+  "start_points": [
+    0,
+    60,
+    120,
+    180,
+    240,
+    300,
+    360,
+    420,
+    480,
+    540,
+    600,
+    660,
+    720,
+    780,
+    840,
+    900,
+    960,
+    1020,
+    1080,
+    1140,
+    1200
+  ],
+  "window": 240,
+  "stride": 60,
+  "token_definition": "tok12 float32, immutable S3_MAIN CONF2 cache",
+  "script_sha256": "d782b38346a7c797642b83f3fb36faf14f47e5c8f359e8856b6e76344e3b7431",
+  "inputs_sha256": "6b8192ea069e99dc9a870e2f0e46730c662dda0c3857ca048182fcade628d080",
+  "metric_contract": "outer leave-one-base-out; tau at 1% point FAR pooled over other bases N0/N1",
+  "runtime_utc": "2026-12-06T09:50:45Z"
+}

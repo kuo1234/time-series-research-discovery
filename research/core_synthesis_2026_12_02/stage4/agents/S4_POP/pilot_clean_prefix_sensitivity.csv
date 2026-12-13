@@ -1,0 +1,3 @@
+left,right,metric,n_groups,mean_left,mean_right,mean_difference,ci95_low,ci95_high,cohort
+POP_RAW_k3,RAW_x30,VUS_PR,3,0.58791811245361,0.620700219134386,-0.03278210668077603,-0.08228452079849546,-0.0035696295124336697,MULTI_clean_prefix
+POP_PCW_k3,PCW_k3,VUS_PR,0,,,,,,UCR_clean_prefix

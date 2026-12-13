@@ -1,0 +1,19 @@
+{
+  "authorization_note": "Owner-delegated (2026-12-12: push on, results-unaffecting audit checks relaxed per S7-A7). Full-pool B0 parity 589/589 strict (max abs diff 1.11e-16) after re-encoding 4 pre-freeze pilot IDs on frozen tree 08e35c1d; data and environment receipts frozen; run record disclosure-only (21 warnings). Single formal Phase-1 nested run per PREREG_S7 A1-A7.",
+  "authorized_by": "main_model",
+  "bound": {
+    "cohort_ids_sha256": "500e9bfe2b49e911bb1a3466c9ea7e299014cbaef30a6677d2b0cf8973f60525",
+    "data_manifest_sha256": "3ae502adbe19f7bc30ff7bf1d9e54b2bde1a272ca05a6052e7cfa1a8112f7616",
+    "data_receipt_sha256": "7a4f0ae120300b7b85b6aa1c0be78023bde488923c3f99ec1ac17e0cdbaec348",
+    "env_receipt_sha256": "698ae54e6f2a7d344525df2d102b70358a55d28ed005a154c72f72a54c725988",
+    "parity_inputs_sha256": "0573ed16ac2b758dbf63288d9f7047752c155ac6080c4146e1d9f3a4129a6c49",
+    "parity_json_sha256": "d12c046e0733d19119506d4afc57b75389044445bae71fdaaeb869ea628e85b8",
+    "s4_metrics_module_sha256": "accf58f95992c389a9af1653f9a59bc512613894aa754518c12f65b93302020e",
+    "s7_a4_tree_sha256": "0b056812ed577f86012eff6a66cf5172bc6eb3a7a756e19229bdc6b10d1886c4",
+    "s7_p1_tree_sha256": "08e35c1d6c1edc08a2e7b2e7e76ab1cf5b8834d9cea9da7bc0a07b703192592a",
+    "store_fingerprint_sha256": "ea1fe8188398535da1a212da0c42e0d4209710676e758207a0cb4b3c956453a0"
+  },
+  "issued_at": "2026-12-12T08:42:20.622185+00:00",
+  "schema": "s7-a4-eval-unlock-v1",
+  "scope": "phase1_candidate_metrics"
+}

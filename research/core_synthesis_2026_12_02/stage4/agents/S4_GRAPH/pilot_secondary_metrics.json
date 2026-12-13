@@ -1,0 +1,8 @@
+{
+  "status": "secondary_only_no_change_to_preregistered_decision",
+  "bootstrap_seed": 202712070402,
+  "n_bootstrap": 10000,
+  "valid_joined": 40,
+  "sampled_rows": 40,
+  "baseline_group_mismatch_or_missing": 0
+}

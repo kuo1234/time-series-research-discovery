@@ -1,0 +1,7 @@
+score,ucr_series,top1_hits,top1_hit_rate,baseline_top1_available
+RAW_PPR|top1,10,6,0.6,False
+RAW_COMP|top1,10,7,0.7,False
+RAW_BOTTLENECK|top1,10,5,0.5,False
+PCW_PPR|top1,10,8,0.8,False
+PCW_COMP|top1,10,7,0.7,False
+PCW_BOTTLENECK|top1,10,6,0.6,False

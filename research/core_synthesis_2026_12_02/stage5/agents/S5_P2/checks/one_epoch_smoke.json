@@ -1,0 +1,23 @@
+{
+  "all_step_losses_finite": true,
+  "class_sample_weights": {
+    "multi": 0.5,
+    "single": 0.5
+  },
+  "epochs": 1,
+  "final_same_batch_weighted_loss": 0.839118480682373,
+  "fold": 1,
+  "initial_fixed_weighted_batch_loss": 1.0193790197372437,
+  "loss_decreased": true,
+  "model": "M5b",
+  "pair_counts": {
+    "multi": 153,
+    "single": 26
+  },
+  "positive_weight": 35.202594079915094,
+  "sample_cap_per_pair": 256,
+  "status": "PASS",
+  "steps": 179,
+  "trainable_params": 531238,
+  "training_gpu_seconds": 6.162878600880504
+}

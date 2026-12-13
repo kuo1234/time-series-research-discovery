@@ -1,0 +1,69 @@
+{
+  "EDB_accessed": false,
+  "EDB_preparation_performed": false,
+  "MP4b": "\u4f9d E1-H \u672a\u57f7\u884c",
+  "amendment": "E1-H",
+  "artifacts": {
+    "d_a_evaluation.json": {
+      "path": "/home/p76141495/core2612/S5_P5/results/d_a_evaluation.json",
+      "sha256": "e60c5cc1d250ea7ba88e1c623d653e67d2d6b018d88c1e7c0564f044d0489076",
+      "status": "PASS_DA_DEVELOPMENT_EVALUATION"
+    },
+    "d_b_evaluation.json": {
+      "path": "/home/p76141495/core2612/S5_P5/results/d_b_evaluation.json",
+      "sha256": "bb10b016f754c379754ef444ae59ed12c86e0a45bee885bce3bad8324bbc9936",
+      "status": "PASS_DB_DEVELOPMENT_EVALUATION"
+    },
+    "invalidations/s1_legacy_oof_invalidation.json": {
+      "path": "/home/p76141495/core2612/S5_P5/results/invalidations/s1_legacy_oof_invalidation.json",
+      "sha256": "b76da31f899ad83b7d1d7b247873ed05326ef74f9735c73b1ac5295fd7bbbc7c",
+      "status": "INVALID_S1_EXPERT_INPUT"
+    },
+    "nonlearning_features_summary.json": {
+      "path": "/home/p76141495/core2612/S5_P5/results/nonlearning_features_summary.json",
+      "sha256": "0e6169317c0c5057dffdb67f64a29a63ea781f95dfb079e4058847284d903490",
+      "status": "PASS_NONLEARNING_FEATURES"
+    },
+    "nonlearning_fixed_summary.json": {
+      "path": "/home/p76141495/core2612/S5_P5/results/nonlearning_fixed_summary.json",
+      "sha256": "941f31cf8f86c6eaf35bd2e62cd571a843a82f673de3ee3e990bcd6be4813415",
+      "status": "PASS_DA_FIXED_SCORES"
+    },
+    "p5_dev_decision.json": {
+      "path": "/home/p76141495/core2612/S5_P5/results/p5_dev_decision.json",
+      "sha256": "490e237c6702ed37596961d48c0b6d2179195880dd877d7f81f13de97dbfbe6a",
+      "status": "PASS_P5_DEVELOPMENT_DECISION"
+    },
+    "p_real_evaluation.json": {
+      "path": "/home/p76141495/core2612/S5_P5/results/p_real_evaluation.json",
+      "sha256": "4807b376ba4a77d7e4855c4bbcd3c048c8c378609e6568598a50c72c10916ae2",
+      "status": "PASS_P_REAL_ANALYSIS"
+    },
+    "p_ref_a_evaluation.json": {
+      "path": "/home/p76141495/core2612/S5_P5/results/p_ref_a_evaluation.json",
+      "sha256": "1570d67a4eb57dd4350f3e6afe2a60fdf38a696be2d41825874cf47ca74daf1e",
+      "status": "PASS_P_REF_A_REAL"
+    },
+    "rr_features_summary.json": {
+      "path": "/home/p76141495/core2612/S5_P5/results/rr_features_summary.json",
+      "sha256": "a1d86b9eced558eaee438baae0a1f0afe7160cfae5049b74b42bba203ad08b23",
+      "status": "PASS_DA_RR_FEATURES"
+    },
+    "run_manifest:p_real_evaluation.json": {
+      "path": "/home/p76141495/core2612/S5_P5/results/probes/p_real/run_manifest.json",
+      "sha256": "3dc4e1be0220b4b92f26a8cab087ee846011a80dec971fee2f6b217d8edfae8f",
+      "status": "PASS_P_REAL_RUN_COMPLETED"
+    },
+    "run_manifest:p_ref_a_evaluation.json": {
+      "path": "/home/p76141495/core2612/S5_P5/results/probes/p_ref_runs/p_ref_e1h_s1fix_retry2/run_manifest.json",
+      "sha256": "ff99183e952ef84a9495a3a8a3d457c6dcddcd9842ba0978e60dcca48497a2a5",
+      "status": "PASS_PREF_RUN_COMPLETED"
+    }
+  },
+  "decision": "STOP",
+  "dev_only_full_pool_training_performed": true,
+  "final_selected_candidate_training_performed": false,
+  "lineage_manifest_sha256": "50bbd140ba2d78fdf6f34a89aa5343cdaefd14ef71ea477c3cde5d2321973142",
+  "selected_candidate": null,
+  "status": "PASS_P5_DEVELOPMENT_COMPLETE"
+}

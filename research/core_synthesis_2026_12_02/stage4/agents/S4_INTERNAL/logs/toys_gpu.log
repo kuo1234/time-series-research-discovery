@@ -1,0 +1,11 @@
+CUDA: NVIDIA GB10
+toy forwards expected=1476; existing=9541; lock=/home/p76141495/core2612/S4_LEDGER/gpu_slot4.lock
+{"source": "253_SVDB_id_17_Medical_tr_17803_1st_17903", "variant": "none", "n_forward": 164, "trajectory_VUS_PR": null}
+{"source": "253_SVDB_id_17_Medical_tr_17803_1st_17903", "variant": "single", "n_forward": 164, "trajectory_VUS_PR": 0.9179012345679023}
+{"source": "253_SVDB_id_17_Medical_tr_17803_1st_17903", "variant": "repeat5", "n_forward": 164, "trajectory_VUS_PR": 0.9981501718283059}
+{"source": "237_SVDB_id_1_Medical_tr_11587_1st_11687", "variant": "none", "n_forward": 164, "trajectory_VUS_PR": null}
+{"source": "237_SVDB_id_1_Medical_tr_11587_1st_11687", "variant": "single", "n_forward": 164, "trajectory_VUS_PR": 0.29039847974527594}
+{"source": "237_SVDB_id_1_Medical_tr_11587_1st_11687", "variant": "repeat5", "n_forward": 164, "trajectory_VUS_PR": 0.4626185166225466}
+{"source": "172_MITDB_id_3_Medical_tr_27274_1st_27374", "variant": "none", "n_forward": 164, "trajectory_VUS_PR": null}
+{"source": "172_MITDB_id_3_Medical_tr_27274_1st_27374", "variant": "single", "n_forward": 164, "trajectory_VUS_PR": 0.9511194209230637}
+{"source": "172_MITDB_id_3_Medical_tr_27274_1st_27374", "variant": "repeat5", "n_forward": 164, "trajectory_VUS_PR": 0.9984829094316983}

@@ -1,0 +1,357 @@
+{
+  "analysis": "S2B follow-up 2, Part B, stitched-only, zero-encode",
+  "prereg_sha256": "aa22d3ae4a1e3333562ee7444b1dfe242af66a72dd845ce0ea654f9f37176eec",
+  "part_a_manifest_sha256": "09e97aedc41e81274c7e2e59677920cbaf580c3add04fe2290a9a0ce4f9c7555",
+  "n_stageA_bases": 30,
+  "conditions_per_base": 53,
+  "n_replication_bases": 24,
+  "replication_bases": [
+    "AR2_202612010003",
+    "AR2_202612010004",
+    "AR2_202612010005",
+    "AR2_202612010006",
+    "AR2_202612010007",
+    "AR2_202612010008",
+    "AR2_202612010009",
+    "AR2_202612010010",
+    "RWS_202612010003",
+    "RWS_202612010004",
+    "RWS_202612010005",
+    "RWS_202612010006",
+    "RWS_202612010007",
+    "RWS_202612010008",
+    "RWS_202612010009",
+    "RWS_202612010010",
+    "SEAS_202612010003",
+    "SEAS_202612010004",
+    "SEAS_202612010005",
+    "SEAS_202612010006",
+    "SEAS_202612010007",
+    "SEAS_202612010008",
+    "SEAS_202612010009",
+    "SEAS_202612010010"
+  ],
+  "n_exposed_reference_bases": 6,
+  "exposed_reference_bases": [
+    "AR2_202612010001",
+    "AR2_202612010002",
+    "RWS_202612010001",
+    "RWS_202612010002",
+    "SEAS_202612010001",
+    "SEAS_202612010002"
+  ],
+  "condition_rows": 1590,
+  "candidate_methods": [
+    "STITCHED_PRESERVE_DET_TRIM_NUM",
+    "SCALE_SAFE_ONLY",
+    "SCALE_SAFE_PRESERVE_DET_TRIM_NUM"
+  ],
+  "control_methods": [
+    "BASE_LMP",
+    "ZFUSE",
+    "ZFUSE_NUM",
+    "TILE_P",
+    "NUM_knn1_m4",
+    "JOINT_P"
+  ],
+  "numpy": "1.26.4",
+  "pandas": "3.0.3",
+  "scipy": "1.17.1",
+  "python": "3.12.3",
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 202612021003,
+  "outer_fold_protocol": "For each held base, calibrate DET_TRIM gates on other bases' N0/N1 only; freeze the same gate across calibration normals and all held conditions; calibrate method-specific 1% tau only from the other bases' N0/N1 candidate outputs.",
+  "gate_far": 0.001,
+  "evaluation_far": 0.01,
+  "no_encode": true,
+  "no_vit_forward": true,
+  "no_training": true,
+  "confirm_accessed": false,
+  "stageA_run_summary_sha256": "6eda67810271eb070ac4b9e391d7390a1b02544ee8ad0aa3fc6f7723df379896",
+  "stageA_score_archive_hashes_match_run_summary": true,
+  "stageA_source_hashes_match_run_summary": true,
+  "generated_labels_match_stageA_meta": true,
+  "raw_reference_rows": 144,
+  "raw_reference_matches": 144,
+  "raw_reference_description": "Independent exact hashes exist for 144 conditions on the six previously exposed bases. Stage A meta/run_summary contain no raw hash field for the 24 replication bases; their raw hashes are recorded from the registered NumPy 1.26.4 DEV fixture generator.",
+  "stageA_meta_raw_hash_fields_found": [],
+  "stageA_run_summary_base_entries": {
+    "AR2_202612010001": {
+      "sha256": "9fec5807aae820e2130331574bcf2d58545bd37413aaabd5184209f0ed23845d",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 169.3
+    },
+    "AR2_202612010002": {
+      "sha256": "e9f6a6688a3fb15775c824bbc9ff89f6007544177a057ff998219e5006f46d80",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 248.0
+    },
+    "AR2_202612010003": {
+      "sha256": "adaa06a2f0097bcb4916bb23b5f9dfe1f04b67761698acf2a4af050997f81232",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 287.8
+    },
+    "AR2_202612010004": {
+      "sha256": "526cc3aea94d2c5b5c68a89c27dd3ad845802d60c4a37fa6b664616e55b3069c",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 333.3
+    },
+    "AR2_202612010005": {
+      "sha256": "8b854b60d57b22bb765f5260b89151f5bb771b799aded0391f4fbbfcb4f65f3f",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 328.3
+    },
+    "AR2_202612010006": {
+      "sha256": "77abb942c7ce85b0d0cb506190e998063c262382081a843b7e85488aaeeaa3e3",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 312.4
+    },
+    "AR2_202612010007": {
+      "sha256": "2418dbee3f279e9a270fe9efdc78b170bf94b98a7b2e3abc0a23f8f1d58271f5",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 309.4
+    },
+    "AR2_202612010008": {
+      "sha256": "5c4a3206afd3a52f6a70fd7b70ebe50eef15445b2cb43389d780d4956825ab09",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 310.8
+    },
+    "AR2_202612010009": {
+      "sha256": "f21fb41566f56c5c01ccf4fb6e6a0fdc39c708afab2a3eae7f160065ebaa38bc",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 354.8
+    },
+    "AR2_202612010010": {
+      "sha256": "915eb9ef529113f2ac39ae8813d30913d3a6d481377917f738ee80a77c6ffb8f",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 257.9
+    },
+    "RWS_202612010001": {
+      "sha256": "1ef8bc310755592724a647f745f95f73b78ec4505c865372e8243651e5318440",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 188.6
+    },
+    "RWS_202612010002": {
+      "sha256": "501a81717e557a97bc2ae1eea596b165278917543ce931503a7d668edc788eff",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 248.0
+    },
+    "RWS_202612010003": {
+      "sha256": "fb890661d9bbe61691a848827a00f90b4d0ac4c38f63fab7509e8348852499f7",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 331.8
+    },
+    "RWS_202612010004": {
+      "sha256": "ecbb68e890e1aef77d16970af762cc5390926b760188e885b7779faecf79746e",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 333.7
+    },
+    "RWS_202612010005": {
+      "sha256": "1391755ca6cd8c6a9d1a656764dec8df0301820f1bd0b60722248241a24c036b",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 311.5
+    },
+    "RWS_202612010006": {
+      "sha256": "d0cc07a7b949c4606c6baddc06575533087dd0f6f7ee082e2dc20b8985d39977",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 307.9
+    },
+    "RWS_202612010007": {
+      "sha256": "4924f43fb81ec89c877c123d2673c9b22844b3236c35a8ae626d28766afd75d6",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 312.0
+    },
+    "RWS_202612010008": {
+      "sha256": "bb699ddeca50b5a39633f3ff1f1cf3ecac655451b101d5d7320e3c9b249e1bd6",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 309.2
+    },
+    "RWS_202612010009": {
+      "sha256": "61f1cb8590cb6d32b539a29507959502f85143e05bdf87ba86cda726110c64da",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 280.3
+    },
+    "RWS_202612010010": {
+      "sha256": "75011eb0db1c0dc9705c731a3b13c3e537b1ddb9bd727a714a95685ce8e9c25a",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 299.1
+    },
+    "SEAS_202612010001": {
+      "sha256": "786a2863aa9430eed0baef3c6c624dd95f0f12ce36f2793447adf85f676b95fd",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 166.9
+    },
+    "SEAS_202612010002": {
+      "sha256": "5ef9732c42909aa9aff1e167e0c3b0ace17aeff867a16e349da720eaf57fe053",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 274.1
+    },
+    "SEAS_202612010003": {
+      "sha256": "8bbd91725f1d8add02c69f6a78a4b2eb4efc86e214bd662623ef82740b50294f",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 334.2
+    },
+    "SEAS_202612010004": {
+      "sha256": "00553ce16a48179983752f6af3155416287491170aa23f2c93b8385d4c88c86b",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 331.9
+    },
+    "SEAS_202612010005": {
+      "sha256": "ce68ec6b3256eb75a01b511af2debb7e9461533a6668d95a55d0aef91c9e86c4",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 305.3
+    },
+    "SEAS_202612010006": {
+      "sha256": "1dc3c99af46cbc736ebdd2f79779002cf48e89ba572558e3e85edc3520363169",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 307.0
+    },
+    "SEAS_202612010007": {
+      "sha256": "295e253e05c3193e71c93306b21b0cc303ff0e2bb971b53954595020f546fb6a",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 306.5
+    },
+    "SEAS_202612010008": {
+      "sha256": "810d27a16a4188bdbff96a231219c4f6ca44b2743059758368e6ac20fc6077bb",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 322.2
+    },
+    "SEAS_202612010009": {
+      "sha256": "28870ab3b0e83bf6557f68820faf3f2b4c1747524690f00ad454ff40457519b4",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 432.4
+    },
+    "SEAS_202612010010": {
+      "sha256": "599fe192f5cfb00b3cfd5228a613c08244dfe7829450b07ef24d434c2d21cd8b",
+      "n_cond": 53,
+      "images": 10971,
+      "seconds": 255.9
+    }
+  },
+  "stageA_score_archive_hashes": {
+    "AR2_202612010001": "9fec5807aae820e2130331574bcf2d58545bd37413aaabd5184209f0ed23845d",
+    "SEAS_202612010001": "786a2863aa9430eed0baef3c6c624dd95f0f12ce36f2793447adf85f676b95fd",
+    "RWS_202612010001": "1ef8bc310755592724a647f745f95f73b78ec4505c865372e8243651e5318440",
+    "AR2_202612010002": "e9f6a6688a3fb15775c824bbc9ff89f6007544177a057ff998219e5006f46d80",
+    "SEAS_202612010002": "5ef9732c42909aa9aff1e167e0c3b0ace17aeff867a16e349da720eaf57fe053",
+    "RWS_202612010002": "501a81717e557a97bc2ae1eea596b165278917543ce931503a7d668edc788eff",
+    "AR2_202612010003": "adaa06a2f0097bcb4916bb23b5f9dfe1f04b67761698acf2a4af050997f81232",
+    "SEAS_202612010003": "8bbd91725f1d8add02c69f6a78a4b2eb4efc86e214bd662623ef82740b50294f",
+    "RWS_202612010003": "fb890661d9bbe61691a848827a00f90b4d0ac4c38f63fab7509e8348852499f7",
+    "AR2_202612010004": "526cc3aea94d2c5b5c68a89c27dd3ad845802d60c4a37fa6b664616e55b3069c",
+    "SEAS_202612010004": "00553ce16a48179983752f6af3155416287491170aa23f2c93b8385d4c88c86b",
+    "RWS_202612010004": "ecbb68e890e1aef77d16970af762cc5390926b760188e885b7779faecf79746e",
+    "AR2_202612010005": "8b854b60d57b22bb765f5260b89151f5bb771b799aded0391f4fbbfcb4f65f3f",
+    "SEAS_202612010005": "ce68ec6b3256eb75a01b511af2debb7e9461533a6668d95a55d0aef91c9e86c4",
+    "RWS_202612010005": "1391755ca6cd8c6a9d1a656764dec8df0301820f1bd0b60722248241a24c036b",
+    "AR2_202612010006": "77abb942c7ce85b0d0cb506190e998063c262382081a843b7e85488aaeeaa3e3",
+    "SEAS_202612010006": "1dc3c99af46cbc736ebdd2f79779002cf48e89ba572558e3e85edc3520363169",
+    "RWS_202612010006": "d0cc07a7b949c4606c6baddc06575533087dd0f6f7ee082e2dc20b8985d39977",
+    "AR2_202612010007": "2418dbee3f279e9a270fe9efdc78b170bf94b98a7b2e3abc0a23f8f1d58271f5",
+    "SEAS_202612010007": "295e253e05c3193e71c93306b21b0cc303ff0e2bb971b53954595020f546fb6a",
+    "RWS_202612010007": "4924f43fb81ec89c877c123d2673c9b22844b3236c35a8ae626d28766afd75d6",
+    "AR2_202612010008": "5c4a3206afd3a52f6a70fd7b70ebe50eef15445b2cb43389d780d4956825ab09",
+    "SEAS_202612010008": "810d27a16a4188bdbff96a231219c4f6ca44b2743059758368e6ac20fc6077bb",
+    "RWS_202612010008": "bb699ddeca50b5a39633f3ff1f1cf3ecac655451b101d5d7320e3c9b249e1bd6",
+    "AR2_202612010009": "f21fb41566f56c5c01ccf4fb6e6a0fdc39c708afab2a3eae7f160065ebaa38bc",
+    "SEAS_202612010009": "28870ab3b0e83bf6557f68820faf3f2b4c1747524690f00ad454ff40457519b4",
+    "RWS_202612010009": "61f1cb8590cb6d32b539a29507959502f85143e05bdf87ba86cda726110c64da",
+    "AR2_202612010010": "915eb9ef529113f2ac39ae8813d30913d3a6d481377917f738ee80a77c6ffb8f",
+    "SEAS_202612010010": "599fe192f5cfb00b3cfd5228a613c08244dfe7829450b07ef24d434c2d21cd8b",
+    "RWS_202612010010": "75011eb0db1c0dc9705c731a3b13c3e537b1ddb9bd727a714a95685ce8e9c25a"
+  },
+  "stageA_metadata_hashes": {
+    "AR2_202612010001": "c4427ab5967e839bccc9ced361f5af863c12e15158d9972937bebcbf947d8c06",
+    "SEAS_202612010001": "32a816be4561a94e0de57998581059062842d7041228acdf9aa5281a227dcf57",
+    "RWS_202612010001": "3da5bf3655861e240dddaccf75f7be7feb3c2d4e9e6bdbb16726bb91c66dd794",
+    "AR2_202612010002": "2d4a3650b372bb2fabbbaaf7ff73af3d026d7eed0afd1fc208d22249e75f6a44",
+    "SEAS_202612010002": "ee4a3984a172c2d1e96e4586219728e3710d59cab2c08ed54e5e08b2aae36daa",
+    "RWS_202612010002": "1590c545bd0ffd6f59aa42126dfd806f1be4297b19a16f6730255e48f8af8d11",
+    "AR2_202612010003": "d33bee237c79f7c21d71c2e314dbb19328d8125f6adad3450240e14fd0fac024",
+    "SEAS_202612010003": "6cad124ad2dae488e1b0a416c6a3fc48d7705c00d632d1739c0af72155e35b9e",
+    "RWS_202612010003": "69fb3384ec0b687e1a357b0c3698eb3e5e1092044e64a606d78d72426d14748c",
+    "AR2_202612010004": "69eb98f5e1a2de55d7d485a74b8e26035791444fc734cbd6d29491daf79261ab",
+    "SEAS_202612010004": "9f5250a282c485cada622822f82233da5e28529900b1832bccd7f72ec915ae62",
+    "RWS_202612010004": "8eabe68a16452659c7262da06a575e88a029d6e982ee53f746dd29216b9950f8",
+    "AR2_202612010005": "422b570a5d5bc44685654e22e7fe34231284daadfa8eb917284f72703463bb1a",
+    "SEAS_202612010005": "699edac6ccedbf7373ee82b0cd9fac5686b2a15f345d13c219fa171e10e77a6c",
+    "RWS_202612010005": "681f066a75d5eafe84607444fb5f420ac25b001a2efd9f3e547a386efdcfd351",
+    "AR2_202612010006": "65869fcf79be2de84b8f7855ddef003308f65af2d91619448dd1dfe917e5bdd8",
+    "SEAS_202612010006": "5df4f10c5c4d651b19f1e33d3ed46366b4794e6f86012c07ea7a9b33d9c8ee0c",
+    "RWS_202612010006": "8cba5cf6968b0b6792e9024fa26877c91f87384861b874c0bac42d0a2401d9cc",
+    "AR2_202612010007": "140c9fad62832710ae98213b2e65ff96c99bfcbe40a9e8284402fabf9612a494",
+    "SEAS_202612010007": "8e8c685a0888e0c6b94ced10b63a99d87bfe6f7a5fbb8922c80e744c55427ae1",
+    "RWS_202612010007": "39aeb69fdda5289901823981885abe5d6ec3d38631d3486b8e6c249e8e07143f",
+    "AR2_202612010008": "98c33945f86f916b5cf7206b0051a3cc26e11681c535e6fd4075ab1ad4726e85",
+    "SEAS_202612010008": "1c43fdaba3ba7c4ec9f861a0465cbb848a91d54f1ec489dc64749b3b8d4c44a9",
+    "RWS_202612010008": "fae9babd87791dedcd4063a61fe2117af1d722f43634905497aac6ad443bd030",
+    "AR2_202612010009": "d450c90d7e259cf24c456a71fbb5af0482ec867814d5d16ef0f1573d32a4e66a",
+    "SEAS_202612010009": "32e84c0b87494f722d8e3aca0894e21845fe173baaaf3bf09f39ea235951e831",
+    "RWS_202612010009": "1f574abcd7d1f0eea4b9cbec12436a4e6c914e6315d911f979d6739f12b00cda",
+    "AR2_202612010010": "455bc6e79afef5a337cff32c39e1e4ba82e14c371a5f4f653b182bdc29a6b8f0",
+    "SEAS_202612010010": "a24c9687a69a19f1d3cc9b41669c5b64853e1f9615eaff24bfdaad272e233968",
+    "RWS_202612010010": "fb17e403d96fc291bf8895f2edba4fe08d7cedca662733506094bae57caf6467"
+  },
+  "source_hashes": {
+    "i96_r1/stageA/run_summary.json": "6eda67810271eb070ac4b9e391d7390a1b02544ee8ad0aa3fc6f7723df379896",
+    "i96_r1/code/stageA_run.py": "a441e7e6e2aa69abd16037d49e36799f8892c830223a2e0b9a08cccf30df3c8c",
+    "i96_r1/code/i96_core.py": "99bc3aa3369cd1a511c9956a63046ca2c64a6c72975541877da9f8322d0a9fd8",
+    "i96_r1/code/vendor_i94/i94_fixture.py": "32634634817d82765d116e4f81166e45af7ba2ae529dddb886f2a25ab0484300",
+    "i96_r1/code/vendor_i94/i94_eval.py": "62690409166f13cf8001a5cc0c5126bffd46c65dca23357d9837f6d6f311f11d",
+    "i96_r1/code_v5/vendor_i94/p2x_numeric.py": "f647c77e775793c16fc346993c48f739162219f87c02e343224b6351daaa9f9a",
+    "core2612/S2_S2B_routing/run_replication24.py": "5932d3c0a4e149e9b452cee838deabd17308ebffc1e563ecbf990db9bc060c25",
+    "core2612/S2_S2B_routing/PREREG_REPLICATION24.md": "aa22d3ae4a1e3333562ee7444b1dfe242af66a72dd845ce0ea654f9f37176eec",
+    "core2612/S2_S2B_routing/PREREG_REPLICATION24.sha256": "a58cf3a2cbd34358eef870f89627ae8b7e10f234293b934ab2504b9fcc3f6d67"
+  },
+  "raw_num_cache_sha256": "c84a0d42ff42591ef6f0b9e5d4a4fe09b6233f4131626ff20367ed6f6574ed4c",
+  "raw_num_cache_bytes": 26560095,
+  "row_counts": {
+    "condition_metrics": 231120,
+    "metric_summary": 4698,
+    "paired_deltas": 9396,
+    "thresholds": 270,
+    "score_hashes": 14310,
+    "raw_hashes": 1590,
+    "num_hashes": 1590
+  },
+  "output_hashes": {
+    "raw_hashes.csv": "89610e5ec1d6883db05aaa49558191629151664e52b4bd7b18dc419bac201037",
+    "num_hashes.csv": "b9be565fde8eec7be01c17436605ec27026391334afa8cb9cf19c13c3e56208d",
+    "condition_metrics.csv": "03c34f946ef099c2e629ca6e49a9fa70ca35f4a5286dc596af8db2cafc160518",
+    "metric_summary.csv": "cd54e9ebe1be7371e5f8c4922d96a6d58bb83c0af55a9e4228026dcfc83725aa",
+    "paired_deltas.csv": "1d9c9926bde98926b1376800be671dac9df579dc3ff0bf5ec90f4271fb41ee72",
+    "thresholds.csv": "6ad92eac0a9f04bfdd4752dd61cf06979ddceedcb157ee188735874c8c64ad3c",
+    "score_hashes.csv": "5c29f9a2aeed58cf381ae2e89b4c7aa48e0f466ee0a83b8fa9f1b5885ed9466f",
+    "mask_diagnostics.csv": "6cb2cac010ddfe9c1597d016c53f27a51eca493b1ed221cb6e89e7e34307e480",
+    "raw_num_cache.npz": "c84a0d42ff42591ef6f0b9e5d4a4fe09b6233f4131626ff20367ed6f6574ed4c"
+  }
+}

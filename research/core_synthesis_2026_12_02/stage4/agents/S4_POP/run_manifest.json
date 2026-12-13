@@ -1,0 +1,29 @@
+{
+  "agent": "S4_POP",
+  "status": "scores_written_label_free",
+  "utc_started": "2026-12-07T12:02:57Z",
+  "wall_seconds": 14941.701,
+  "n_targets": 40,
+  "n_ok": 40,
+  "n_forward_agent": 5707,
+  "device": "cpu",
+  "python": "3.12.3",
+  "numpy": "1.26.4",
+  "pandas": "2.3.3",
+  "scipy": "1.16.3",
+  "torch": "2.13.0+cu130",
+  "r_max": 400,
+  "window": 240,
+  "stride": 60,
+  "pcw_lambda": 0.1,
+  "pcw_stats_source": "external_reference_bank_only; self query tokens for fallback",
+  "input_sha256": {
+    "/home/p76141495/core2612/S4_POP/pilot_manifest.csv": "8bd84c06712ee0c9887523de2d9c332a6b530e36bb91390f0648c364b0604ccf",
+    "/home/p76141495/core2612/S4_POP/dev_split_v1.csv": "c01e17421b4c6918577c10fe20db4872e409c1f2fb2ad55283af8f96d8a15573",
+    "/home/p76141495/core2612/S4_POP/e20_list.csv": "7089885e41384d712b02d80facc3b2cee09428646aecab6f57a38a2eb2c0f029",
+    "/home/p76141495/core2612/S4_POP/pop_runner.py": "e94132824e88107fcc328243b0ba67a97638fd25f5b2503b9f4644ba6b17fb19",
+    "/home/p76141495/core2612/S4_POP/lab.py": "76a700681da4ebee5cc6680b68d211a84179a691315ba6a84fc440bf10dc8d4b"
+  },
+  "labels_read": false,
+  "metric_outputs_read": false
+}

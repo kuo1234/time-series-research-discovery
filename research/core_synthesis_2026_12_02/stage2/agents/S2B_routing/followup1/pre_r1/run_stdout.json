@@ -1,0 +1,23 @@
+{
+  "conditions": 144,
+  "new_arms": 12,
+  "max_metric_rows": 79794,
+  "prereg_sha256": "d4e3ed9cc7b0334cd5be10b57a015ef4c0c03851aa754db580f713430b5f3a96",
+  "output_files": [
+    "condition_metrics.csv",
+    "metric_summary.csv",
+    "paired_deltas.csv",
+    "oracle_2x2_conditions.csv",
+    "oracle_2x2_factor_decomposition.csv",
+    "oracle_2x2_metric_summary.csv",
+    "mad_ratio_conditions.csv",
+    "mad_ratio_summary.csv",
+    "mask_diagnostics.csv",
+    "mask_recall.csv",
+    "matched_fp_conditions.csv",
+    "matched_fp_summary.csv",
+    "matched_fp_targets.csv",
+    "oracle_same_mask_headroom.csv",
+    "score_hashes.csv"
+  ]
+}

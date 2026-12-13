@@ -1,0 +1,6 @@
+{
+ "d0": 0.14855,
+ "rule": "d0 = 4 x median same-P different-noise min-patch distance (null=True calibration)",
+ "noise_floor_median": 0.03713834285736084,
+ "gpu": "10847 MiB, 46068 MiB, 30 %"
+}

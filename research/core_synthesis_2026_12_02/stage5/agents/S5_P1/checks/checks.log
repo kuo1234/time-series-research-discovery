@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/p76141495/core2612/S5_P1/code/s5_p1.py", line 901, in <module>
+    if subset is None:
+^^
+  File "/home/p76141495/core2612/S5_P1/code/s5_p1.py", line 882, in main
+    ("M3-M1", "M3", "M1"),
+    ^^^^^^^^^^^^^^^^
+  File "/home/p76141495/core2612/S5_P1/code/s5_p1.py", line 868, in check_all
+    "ci_low_2_5": float(primary.ci_low_2_5),
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/p76141495/core2612/S5_P1/code/s5_p1.py", line 219, in baseline_parity
+    raise RuntimeError(f"E21-A1 VUS parity failed; max absolute difference={max_abs:.12g}")
+RuntimeError: E21-A1 VUS parity failed; max absolute difference=0.023444762025

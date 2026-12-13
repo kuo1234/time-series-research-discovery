@@ -1,0 +1,20 @@
+{
+  "seed": 202712070401,
+  "target_by_stratum": {
+    "MULTI": 27,
+    "UCR": 10,
+    "NONUCR": 3
+  },
+  "n": 40,
+  "n_groups": 40,
+  "input": "/home/p76141495/core2612/S4_MAIN/lab_remote/code/e20_list.csv",
+  "input_sha256": "7089885e41384d712b02d80facc3b2cee09428646aecab6f57a38a2eb2c0f029",
+  "sample_sha256": "be6b7581a97e36360fc6ab14f3edc2d6f5d5a4c0a1e06b1c88fc9e8a552fece2",
+  "stratum_counts": {
+    "MULTI": 27,
+    "UCR": 10,
+    "NONUCR": 3
+  },
+  "group_unique": true,
+  "labels_read": false
+}

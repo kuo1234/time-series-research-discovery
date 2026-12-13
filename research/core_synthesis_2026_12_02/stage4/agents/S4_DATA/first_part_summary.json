@@ -1,0 +1,1467 @@
+{
+  "groups": {
+    "UCR2021": {
+      "series": 250,
+      "groups": 49,
+      "families": {
+        "UCR": 250
+      }
+    },
+    "TSB-AD-U": {
+      "series": 870,
+      "groups": 641,
+      "families": {
+        "CATSv2": 1,
+        "Daphnet": 1,
+        "Exathlon": 32,
+        "IOPS": 17,
+        "LTDB": 9,
+        "MGAB": 9,
+        "MITDB": 8,
+        "MSL": 9,
+        "NAB": 28,
+        "NEK": 9,
+        "OPPORTUNITY": 29,
+        "Power": 1,
+        "SED": 3,
+        "SMAP": 19,
+        "SMD": 38,
+        "SVDB": 20,
+        "SWaT": 1,
+        "Stock": 20,
+        "TAO": 3,
+        "TODS": 15,
+        "UCR": 228,
+        "WSD": 111,
+        "YAHOO": 259
+      }
+    }
+  },
+  "grouping_method": {
+    "label_free": true,
+    "UCR_values_only": true,
+    "TSB_values_only_Data_column": true,
+    "window_points": 256,
+    "window_stride": 16,
+    "znorm_hash": "BLAKE2b-128 of local z-normalized 256-point values rounded to 0.01",
+    "verification": "at least four distinct matching windows at one relative offset; each normalized RMSE <= 0.015; aligned span >= 304 points",
+    "prefix_threshold_points": 512,
+    "common_hash_bucket_cap_series": 50,
+    "seed": null
+  },
+  "group_count_by_family": {
+    "CATSv2": {
+      "groups": 1,
+      "DEV-A": 1,
+      "DEV-B": 0
+    },
+    "Daphnet": {
+      "groups": 1,
+      "DEV-A": 1,
+      "DEV-B": 0
+    },
+    "Exathlon": {
+      "groups": 17,
+      "DEV-A": 10,
+      "DEV-B": 7
+    },
+    "IOPS": {
+      "groups": 11,
+      "DEV-A": 6,
+      "DEV-B": 5
+    },
+    "LTDB": {
+      "groups": 8,
+      "DEV-A": 4,
+      "DEV-B": 4
+    },
+    "MGAB": {
+      "groups": 9,
+      "DEV-A": 5,
+      "DEV-B": 4
+    },
+    "MITDB": {
+      "groups": 8,
+      "DEV-A": 4,
+      "DEV-B": 4
+    },
+    "MSL": {
+      "groups": 7,
+      "DEV-A": 4,
+      "DEV-B": 3
+    },
+    "MULTI-IOPS+WSD": {
+      "groups": 5,
+      "DEV-A": 3,
+      "DEV-B": 2
+    },
+    "NAB": {
+      "groups": 28,
+      "DEV-A": 16,
+      "DEV-B": 12
+    },
+    "NEK": {
+      "groups": 8,
+      "DEV-A": 4,
+      "DEV-B": 4
+    },
+    "OPPORTUNITY": {
+      "groups": 28,
+      "DEV-A": 16,
+      "DEV-B": 12
+    },
+    "Power": {
+      "groups": 1,
+      "DEV-A": 1,
+      "DEV-B": 0
+    },
+    "SED": {
+      "groups": 1,
+      "DEV-A": 1,
+      "DEV-B": 0
+    },
+    "SMAP": {
+      "groups": 16,
+      "DEV-A": 9,
+      "DEV-B": 7
+    },
+    "SMD": {
+      "groups": 33,
+      "DEV-A": 19,
+      "DEV-B": 14
+    },
+    "SVDB": {
+      "groups": 20,
+      "DEV-A": 12,
+      "DEV-B": 8
+    },
+    "Stock": {
+      "groups": 20,
+      "DEV-A": 12,
+      "DEV-B": 8
+    },
+    "TAO": {
+      "groups": 3,
+      "DEV-A": 1,
+      "DEV-B": 2
+    },
+    "TODS": {
+      "groups": 8,
+      "DEV-A": 4,
+      "DEV-B": 4
+    },
+    "UCR-linked-source": {
+      "groups": 49,
+      "DEV-A": 29,
+      "DEV-B": 20
+    },
+    "WSD": {
+      "groups": 106,
+      "DEV-A": 63,
+      "DEV-B": 43
+    },
+    "YAHOO": {
+      "groups": 257,
+      "DEV-A": 154,
+      "DEV-B": 103
+    }
+  },
+  "group_split_totals": {
+    "DEV-A": 379,
+    "DEV-B": 266
+  },
+  "series_split_by_dataset": {
+    "TSB-AD-U": {
+      "DEV-A": 488,
+      "DEV-B": 382
+    },
+    "UCR2021": {
+      "DEV-B": 129,
+      "DEV-A": 121
+    }
+  },
+  "cross_dataset_groups": 45,
+  "cross_UCR_TSB_matched_UCR_series": 238,
+  "cross_UCR_TSB_matched_TSB_series": 238,
+  "cross_UCR_TSB_group_examples": [
+    [
+      [
+        "TSB-AD-U",
+        "308_UCR_id_6_Facility_tr_20000_1st_56600.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "312_UCR_id_10_Facility_tr_19948_1st_52000.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "357_UCR_id_55_Facility_tr_12500_1st_46600.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "399_UCR_id_97_Facility_tr_19948_1st_52000.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "413_UCR_id_111_Facility_tr_12500_1st_46600.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "458_UCR_id_156_Facility_tr_20000_1st_56600.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "529_UCR_id_227_Facility_tr_19948_1st_52000.csv"
+      ],
+      [
+        "UCR2021",
+        "001_UCR_Anomaly_DISTORTED1sddb40_35000_52000_52620.txt"
+      ],
+      [
+        "UCR2021",
+        "002_UCR_Anomaly_DISTORTED2sddb40_35000_56600_56900.txt"
+      ],
+      [
+        "UCR2021",
+        "003_UCR_Anomaly_DISTORTED3sddb40_35000_46600_46900.txt"
+      ],
+      [
+        "UCR2021",
+        "093_UCR_Anomaly_NOISE1sddb40_35000_52000_52620.txt"
+      ],
+      [
+        "UCR2021",
+        "109_UCR_Anomaly_1sddb40_35000_52000_52620.txt"
+      ],
+      [
+        "UCR2021",
+        "110_UCR_Anomaly_2sddb40_35000_56600_56900.txt"
+      ],
+      [
+        "UCR2021",
+        "111_UCR_Anomaly_3sddb40_35000_46600_46900.txt"
+      ]
+    ],
+    [
+      [
+        "TSB-AD-U",
+        "339_UCR_id_37_Sensor_tr_2750_1st_5400.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "369_UCR_id_67_Sensor_tr_2750_1st_5400.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "417_UCR_id_115_Sensor_tr_2750_1st_5400.csv"
+      ],
+      [
+        "UCR2021",
+        "004_UCR_Anomaly_DISTORTEDBIDMC1_2500_5400_5600.txt"
+      ],
+      [
+        "UCR2021",
+        "094_UCR_Anomaly_NOISEBIDMC1_2500_5400_5600.txt"
+      ],
+      [
+        "UCR2021",
+        "112_UCR_Anomaly_BIDMC1_2500_5400_5600.txt"
+      ]
+    ],
+    [
+      [
+        "TSB-AD-U",
+        "385_UCR_id_83_Environment_tr_2046_1st_6006.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "386_UCR_id_84_Environment_tr_2046_1st_5703.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "387_UCR_id_85_Environment_tr_2046_1st_5549.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "393_UCR_id_91_Environment_tr_2046_1st_4852.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "400_UCR_id_98_Environment_tr_2046_1st_5391.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "411_UCR_id_109_Environment_tr_2046_1st_4852.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "463_UCR_id_161_Environment_tr_2046_1st_6006.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "474_UCR_id_172_Environment_tr_2046_1st_6520.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "495_UCR_id_193_Environment_tr_2046_1st_6520.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "496_UCR_id_194_Environment_tr_2046_1st_5391.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "499_UCR_id_197_Environment_tr_2046_1st_5703.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "504_UCR_id_202_Environment_tr_2046_1st_5549.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "506_UCR_id_204_Environment_tr_2046_1st_5549.csv"
+      ],
+      [
+        "UCR2021",
+        "005_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature1_4000_5391_5392.txt"
+      ],
+      [
+        "UCR2021",
+        "006_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature2_4000_5703_5727.txt"
+      ],
+      [
+        "UCR2021",
+        "007_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature3_4000_6520_6544.txt"
+      ],
+      [
+        "UCR2021",
+        "008_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature4_4000_5549_5597.txt"
+      ],
+      [
+        "UCR2021",
+        "009_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature5_4000_4852_4900.txt"
+      ],
+      [
+        "UCR2021",
+        "010_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature6_4000_6006_6054.txt"
+      ],
+      [
+        "UCR2021",
+        "095_UCR_Anomaly_NOISECIMIS44AirTemperature4_4000_5549_5597.txt"
+      ],
+      [
+        "UCR2021",
+        "113_UCR_Anomaly_CIMIS44AirTemperature1_4000_5391_5392.txt"
+      ],
+      [
+        "UCR2021",
+        "114_UCR_Anomaly_CIMIS44AirTemperature2_4000_5703_5727.txt"
+      ],
+      [
+        "UCR2021",
+        "115_UCR_Anomaly_CIMIS44AirTemperature3_4000_6520_6544.txt"
+      ],
+      [
+        "UCR2021",
+        "116_UCR_Anomaly_CIMIS44AirTemperature4_4000_5549_5597.txt"
+      ],
+      [
+        "UCR2021",
+        "117_UCR_Anomaly_CIMIS44AirTemperature5_4000_4852_4900.txt"
+      ],
+      [
+        "UCR2021",
+        "118_UCR_Anomaly_CIMIS44AirTemperature6_4000_6006_6054.txt"
+      ]
+    ],
+    [
+      [
+        "TSB-AD-U",
+        "382_UCR_id_80_Medical_tr_7500_1st_11800.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "482_UCR_id_180_Medical_tr_7500_1st_16000.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "488_UCR_id_186_Medical_tr_7500_1st_16000.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "511_UCR_id_209_Medical_tr_7500_1st_11800.csv"
+      ],
+      [
+        "UCR2021",
+        "011_UCR_Anomaly_DISTORTEDECG1_10000_11800_12100.txt"
+      ],
+      [
+        "UCR2021",
+        "012_UCR_Anomaly_DISTORTEDECG2_15000_16000_16100.txt"
+      ],
+      [
+        "UCR2021",
+        "119_UCR_Anomaly_ECG1_10000_11800_12100.txt"
+      ],
+      [
+        "UCR2021",
+        "120_UCR_Anomaly_ECG2_15000_16000_16100.txt"
+      ]
+    ],
+    [
+      [
+        "TSB-AD-U",
+        "323_UCR_id_21_HumanActivity_tr_48812_1st_128430.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "337_UCR_id_35_HumanActivity_tr_50000_1st_110260.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "341_UCR_id_39_HumanActivity_tr_48812_1st_128430.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "342_UCR_id_40_Medical_tr_7500_1st_17000.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "352_UCR_id_50_HumanActivity_tr_48750_1st_110800.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "355_UCR_id_53_HumanActivity_tr_48750_1st_143411.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "356_UCR_id_54_Medical_tr_7500_1st_16000.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "363_UCR_id_61_Medical_tr_7500_1st_16000.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "372_UCR_id_70_Medical_tr_7500_1st_17000.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "390_UCR_id_88_Medical_tr_7500_1st_17000.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "392_UCR_id_90_HumanActivity_tr_48750_1st_130700.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "407_UCR_id_105_Medical_tr_7500_1st_16900.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "412_UCR_id_110_Medical_tr_7500_1st_16900.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "414_UCR_id_112_HumanActivity_tr_48750_1st_143411.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "421_UCR_id_119_HumanActivity_tr_48750_1st_130700.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "425_UCR_id_123_Medical_tr_16700_1st_16800.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "439_UCR_id_137_HumanActivity_tr_48750_1st_110800.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "440_UCR_id_138_Medical_tr_16700_1st_16800.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "446_UCR_id_144_Medical_tr_7500_1st_17000.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "450_UCR_id_148_Medical_tr_7500_1st_16900.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "459_UCR_id_157_HumanActivity_tr_50000_1st_110260.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "477_UCR_id_175_Medical_tr_7500_1st_17000.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "528_UCR_id_226_Medical_tr_7500_1st_17000.csv"
+      ],
+      [
+        "UCR2021",
+        "013_UCR_Anomaly_DISTORTEDECG3_15000_16000_16100.txt"
+      ],
+      [
+        "UCR2021",
+        "014_UCR_Anomaly_DISTORTEDECG3_8000_17000_17100.txt"
+      ],
+      [
+        "UCR2021",
+        "015_UCR_Anomaly_DISTORTEDECG4_5000_16800_17100.txt"
+      ],
+      [
+        "UCR2021",
+        "016_UCR_Anomaly_DISTORTEDECG4_5000_16900_17100.txt"
+      ],
+      [
+        "UCR2021",
+        "017_UCR_Anomaly_DISTORTEDECG4_5000_17000_17100.txt"
+      ],
+      [
+        "UCR2021",
+        "018_UCR_Anomaly_DISTORTEDECG4_8000_17000_17100.txt"
+      ],
+      [
+        "UCR2021",
+        "076_UCR_Anomaly_DISTORTEDresperation10_48000_130700_131880.txt"
+      ],
+      [
+        "UCR2021",
+        "077_UCR_Anomaly_DISTORTEDresperation11_58000_110800_110801.txt"
+      ],
+      [
+        "UCR2021",
+        "078_UCR_Anomaly_DISTORTEDresperation1_100000_110260_110412.txt"
+      ],
+      [
+        "UCR2021",
+        "079_UCR_Anomaly_DISTORTEDresperation2_30000_168250_168250.txt"
+      ],
+      [
+        "UCR2021",
+        "080_UCR_Anomaly_DISTORTEDresperation2_30000_168250_168251.txt"
+      ],
+      [
+        "UCR2021",
+        "081_UCR_Anomaly_DISTORTEDresperation3_45000_158250_158251.txt"
+      ],
+      [
+        "UCR2021",
+        "082_UCR_Anomaly_DISTORTEDresperation4_70000_128430_128431.txt"
+      ],
+      [
+        "UCR2021",
+        "083_UCR_Anomaly_DISTORTEDresperation9_38000_143411_143511.txt"
+      ],
+      [
+        "UCR2021",
+        "096_UCR_Anomaly_NOISEECG4_5000_16900_17100.txt"
+      ],
+      [
+        "UCR2021",
+        "108_UCR_Anomaly_NOISEresperation2_30000_168250_168250.txt"
+      ],
+      [
+        "UCR2021",
+        "121_UCR_Anomaly_ECG3_15000_16000_16100.txt"
+      ],
+      [
+        "UCR2021",
+        "122_UCR_Anomaly_ECG3_8000_17000_17100.txt"
+      ],
+      [
+        "UCR2021",
+        "123_UCR_Anomaly_ECG4_5000_16800_17100.txt"
+      ],
+      [
+        "UCR2021",
+        "124_UCR_Anomaly_ECG4_5000_16900_17100.txt"
+      ],
+      [
+        "UCR2021",
+        "125_UCR_Anomaly_ECG4_5000_17000_17100.txt"
+      ],
+      [
+        "UCR2021",
+        "126_UCR_Anomaly_ECG4_8000_17000_17100.txt"
+      ],
+      [
+        "UCR2021",
+        "184_UCR_Anomaly_resperation10_48000_130700_131880.txt"
+      ],
+      [
+        "UCR2021",
+        "185_UCR_Anomaly_resperation11_58000_110800_110801.txt"
+      ],
+      [
+        "UCR2021",
+        "186_UCR_Anomaly_resperation1_100000_110260_110412.txt"
+      ],
+      [
+        "UCR2021",
+        "187_UCR_Anomaly_resperation2_30000_168250_168250.txt"
+      ],
+      [
+        "UCR2021",
+        "188_UCR_Anomaly_resperation2_30000_168250_168251.txt"
+      ],
+      [
+        "UCR2021",
+        "189_UCR_Anomaly_resperation3_45000_158250_158251.txt"
+      ],
+      [
+        "UCR2021",
+        "190_UCR_Anomaly_resperation4_70000_128430_128431.txt"
+      ],
+      [
+        "UCR2021",
+        "191_UCR_Anomaly_resperation9_38000_143411_143511.txt"
+      ]
+    ],
+    [
+      [
+        "TSB-AD-U",
+        "305_UCR_id_3_Medical_tr_3000_1st_5948.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "309_UCR_id_7_Medical_tr_3000_1st_5948.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "325_UCR_id_23_Medical_tr_3000_1st_6168.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "361_UCR_id_59_Medical_tr_3000_1st_7175.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "415_UCR_id_113_Medical_tr_3000_1st_8612.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "419_UCR_id_117_Facility_tr_3000_1st_6168.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "451_UCR_id_149_Medical_tr_3000_1st_7175.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "475_UCR_id_173_Medical_tr_3000_1st_8612.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "521_UCR_id_219_Facility_tr_3000_1st_6527.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "523_UCR_id_221_Facility_tr_3000_1st_6527.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "527_UCR_id_225_Medical_tr_3000_1st_5948.csv"
+      ],
+      [
+        "UCR2021",
+        "019_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z1_5000_6168_6212.txt"
+      ],
+      [
+        "UCR2021",
+        "020_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z2_5000_7175_7388.txt"
+      ],
+      [
+        "UCR2021",
+        "021_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z3_5000_5948_5993.txt"
+      ],
+      [
+        "UCR2021",
+        "022_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z4_4000_6527_6645.txt"
+      ],
+      [
+        "UCR2021",
+        "023_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z5_5000_8612_8716.txt"
+      ],
+      [
+        "UCR2021",
+        "097_UCR_Anomaly_NOISEGP711MarkerLFM5z3_5000_5948_5993.txt"
+      ],
+      [
+        "UCR2021",
+        "127_UCR_Anomaly_GP711MarkerLFM5z1_5000_6168_6212.txt"
+      ],
+      [
+        "UCR2021",
+        "128_UCR_Anomaly_GP711MarkerLFM5z2_5000_7175_7388.txt"
+      ],
+      [
+        "UCR2021",
+        "129_UCR_Anomaly_GP711MarkerLFM5z3_5000_5948_5993.txt"
+      ],
+      [
+        "UCR2021",
+        "130_UCR_Anomaly_GP711MarkerLFM5z4_4000_6527_6645.txt"
+      ],
+      [
+        "UCR2021",
+        "131_UCR_Anomaly_GP711MarkerLFM5z5_5000_8612_8716.txt"
+      ]
+    ],
+    [
+      [
+        "TSB-AD-U",
+        "335_UCR_id_33_Medical_tr_1875_1st_4526.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "396_UCR_id_94_Medical_tr_1875_1st_5607.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "436_UCR_id_134_Medical_tr_1875_1st_4526.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "486_UCR_id_184_Medical_tr_1875_1st_5607.csv"
+      ],
+      [
+        "UCR2021",
+        "024_UCR_Anomaly_DISTORTEDInternalBleeding10_3200_4526_4556.txt"
+      ],
+      [
+        "UCR2021",
+        "025_UCR_Anomaly_DISTORTEDInternalBleeding14_2800_5607_5634.txt"
+      ],
+      [
+        "UCR2021",
+        "132_UCR_Anomaly_InternalBleeding10_3200_4526_4556.txt"
+      ],
+      [
+        "UCR2021",
+        "133_UCR_Anomaly_InternalBleeding14_2800_5607_5634.txt"
+      ]
+    ],
+    [
+      [
+        "TSB-AD-U",
+        "371_UCR_id_69_Medical_tr_1853_1st_6200.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "462_UCR_id_160_Medical_tr_1853_1st_6200.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "466_UCR_id_164_Medical_tr_1900_1st_5684.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "481_UCR_id_179_Medical_tr_1900_1st_5684.csv"
+      ],
+      [
+        "UCR2021",
+        "026_UCR_Anomaly_DISTORTEDInternalBleeding15_1700_5684_5854.txt"
+      ],
+      [
+        "UCR2021",
+        "033_UCR_Anomaly_DISTORTEDInternalBleeding5_4000_6200_6370.txt"
+      ],
+      [
+        "UCR2021",
+        "134_UCR_Anomaly_InternalBleeding15_1700_5684_5854.txt"
+      ],
+      [
+        "UCR2021",
+        "141_UCR_Anomaly_InternalBleeding5_4000_6200_6370.txt"
+      ]
+    ],
+    [
+      [
+        "TSB-AD-U",
+        "321_UCR_id_19_Medical_tr_1875_1st_4485.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "326_UCR_id_24_Medical_tr_1875_1st_4187.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "353_UCR_id_51_Medical_tr_1875_1st_3198.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "383_UCR_id_81_Medical_tr_1875_1st_3198.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "391_UCR_id_89_Medical_tr_1875_1st_5759.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "403_UCR_id_101_Medical_tr_1875_1st_4187.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "410_UCR_id_108_Medical_tr_1875_1st_4187.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "442_UCR_id_140_Medical_tr_1875_1st_4187.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "469_UCR_id_167_Medical_tr_1875_1st_4187.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "484_UCR_id_182_Medical_tr_1875_1st_5759.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "489_UCR_id_187_Medical_tr_1875_1st_4485.csv"
+      ],
+      [
+        "UCR2021",
+        "027_UCR_Anomaly_DISTORTEDInternalBleeding16_1200_4187_4199.txt"
+      ],
+      [
+        "UCR2021",
+        "028_UCR_Anomaly_DISTORTEDInternalBleeding17_1600_3198_3309.txt"
+      ],
+      [
+        "UCR2021",
+        "029_UCR_Anomaly_DISTORTEDInternalBleeding18_2300_4485_4587.txt"
+      ],
+      [
+        "UCR2021",
+        "030_UCR_Anomaly_DISTORTEDInternalBleeding19_3000_4187_4197.txt"
+      ],
+      [
+        "UCR2021",
+        "031_UCR_Anomaly_DISTORTEDInternalBleeding20_2700_5759_5919.txt"
+      ],
+      [
+        "UCR2021",
+        "098_UCR_Anomaly_NOISEInternalBleeding16_1200_4187_4199.txt"
+      ],
+      [
+        "UCR2021",
+        "135_UCR_Anomaly_InternalBleeding16_1200_4187_4199.txt"
+      ],
+      [
+        "UCR2021",
+        "136_UCR_Anomaly_InternalBleeding17_1600_3198_3309.txt"
+      ],
+      [
+        "UCR2021",
+        "137_UCR_Anomaly_InternalBleeding18_2300_4485_4587.txt"
+      ],
+      [
+        "UCR2021",
+        "138_UCR_Anomaly_InternalBleeding19_3000_4187_4197.txt"
+      ],
+      [
+        "UCR2021",
+        "139_UCR_Anomaly_InternalBleeding20_2700_5759_5919.txt"
+      ]
+    ],
+    [
+      [
+        "TSB-AD-U",
+        "380_UCR_id_78_Medical_tr_1830_1st_4675.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "397_UCR_id_95_Medical_tr_1830_1st_4675.csv"
+      ],
+      [
+        "UCR2021",
+        "032_UCR_Anomaly_DISTORTEDInternalBleeding4_1000_4675_5033.txt"
+      ],
+      [
+        "UCR2021",
+        "140_UCR_Anomaly_InternalBleeding4_1000_4675_5033.txt"
+      ]
+    ],
+    [
+      [
+        "TSB-AD-U",
+        "328_UCR_id_26_Medical_tr_1913_1st_3474.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "359_UCR_id_57_Medical_tr_1913_1st_3474.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "398_UCR_id_96_Medical_tr_1913_1st_3474.csv"
+      ],
+      [
+        "UCR2021",
+        "034_UCR_Anomaly_DISTORTEDInternalBleeding6_1500_3474_3629.txt"
+      ],
+      [
+        "UCR2021",
+        "099_UCR_Anomaly_NOISEInternalBleeding6_1500_3474_3629.txt"
+      ],
+      [
+        "UCR2021",
+        "142_UCR_Anomaly_InternalBleeding6_1500_3474_3629.txt"
+      ]
+    ],
+    [
+      [
+        "TSB-AD-U",
+        "324_UCR_id_22_Medical_tr_1875_1st_5865.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "524_UCR_id_222_Medical_tr_1875_1st_5865.csv"
+      ],
+      [
+        "UCR2021",
+        "035_UCR_Anomaly_DISTORTEDInternalBleeding8_2500_5865_5974.txt"
+      ],
+      [
+        "UCR2021",
+        "143_UCR_Anomaly_InternalBleeding8_2500_5865_5974.txt"
+      ]
+    ],
+    [
+      [
+        "TSB-AD-U",
+        "377_UCR_id_75_Medical_tr_1875_1st_6599.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "509_UCR_id_207_Medical_tr_1875_1st_6599.csv"
+      ],
+      [
+        "UCR2021",
+        "036_UCR_Anomaly_DISTORTEDInternalBleeding9_4200_6599_6681.txt"
+      ],
+      [
+        "UCR2021",
+        "144_UCR_Anomaly_InternalBleeding9_4200_6599_6681.txt"
+      ]
+    ],
+    [
+      [
+        "TSB-AD-U",
+        "329_UCR_id_27_Medical_tr_7500_1st_17210.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "346_UCR_id_44_Medical_tr_7456_1st_17390.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "376_UCR_id_74_Medical_tr_7500_1st_17210.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "395_UCR_id_93_Medical_tr_7516_1st_17390.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "428_UCR_id_126_Medical_tr_7487_1st_27862.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "443_UCR_id_141_Medical_tr_7456_1st_17390.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "460_UCR_id_158_Medical_tr_7487_1st_27862.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "464_UCR_id_162_Medical_tr_7487_1st_16390.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "478_UCR_id_176_Medical_tr_7500_1st_17210.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "485_UCR_id_183_Medical_tr_7516_1st_17390.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "502_UCR_id_200_Medical_tr_7487_1st_16390.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "519_UCR_id_217_Medical_tr_7516_1st_17390.csv"
+      ],
+      [
+        "UCR2021",
+        "037_UCR_Anomaly_DISTORTEDLab2Cmac011215EPG1_5000_17210_17260.txt"
+      ],
+      [
+        "UCR2021",
+        "038_UCR_Anomaly_DISTORTEDLab2Cmac011215EPG2_5000_27862_27932.txt"
+      ],
+      [
+        "UCR2021",
+        "039_UCR_Anomaly_DISTORTEDLab2Cmac011215EPG3_5000_16390_16420.txt"
+      ],
+      [
+        "UCR2021",
+        "040_UCR_Anomaly_DISTORTEDLab2Cmac011215EPG4_6000_17390_17520.txt"
+      ],
+      [
+        "UCR2021",
+        "041_UCR_Anomaly_DISTORTEDLab2Cmac011215EPG5_7000_17390_17520.txt"
+      ],
+      [
+        "UCR2021",
+        "100_UCR_Anomaly_NOISELab2Cmac011215EPG1_5000_17210_17260.txt"
+      ],
+      [
+        "UCR2021",
+        "101_UCR_Anomaly_NOISELab2Cmac011215EPG4_6000_17390_17520.txt"
+      ],
+      [
+        "UCR2021",
+        "145_UCR_Anomaly_Lab2Cmac011215EPG1_5000_17210_17260.txt"
+      ],
+      [
+        "UCR2021",
+        "146_UCR_Anomaly_Lab2Cmac011215EPG2_5000_27862_27932.txt"
+      ],
+      [
+        "UCR2021",
+        "147_UCR_Anomaly_Lab2Cmac011215EPG3_5000_16390_16420.txt"
+      ],
+      [
+        "UCR2021",
+        "148_UCR_Anomaly_Lab2Cmac011215EPG4_6000_17390_17520.txt"
+      ],
+      [
+        "UCR2021",
+        "149_UCR_Anomaly_Lab2Cmac011215EPG5_7000_17390_17520.txt"
+      ]
+    ],
+    [
+      [
+        "TSB-AD-U",
+        "351_UCR_id_49_Medical_tr_7464_1st_12190.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "424_UCR_id_122_Medical_tr_7464_1st_12190.csv"
+      ],
+      [
+        "UCR2021",
+        "042_UCR_Anomaly_DISTORTEDLab2Cmac011215EPG6_7000_12190_12420.txt"
+      ],
+      [
+        "UCR2021",
+        "150_UCR_Anomaly_Lab2Cmac011215EPG6_7000_12190_12420.txt"
+      ]
+    ],
+    [
+      [
+        "TSB-AD-U",
+        "319_UCR_id_17_Environment_tr_6166_1st_19280.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "445_UCR_id_143_Environment_tr_6166_1st_19280.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "467_UCR_id_165_Environment_tr_6166_1st_19280.csv"
+      ],
+      [
+        "UCR2021",
+        "043_UCR_Anomaly_DISTORTEDMesoplodonDensirostris_10000_19280_19440.txt"
+      ],
+      [
+        "UCR2021",
+        "102_UCR_Anomaly_NOISEMesoplodonDensirostris_10000_19280_19440.txt"
+      ],
+      [
+        "UCR2021",
+        "151_UCR_Anomaly_MesoplodonDensirostris_10000_19280_19440.txt"
+      ]
+    ],
+    [
+      [
+        "TSB-AD-U",
+        "307_UCR_id_5_Facility_tr_29895_1st_39240.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "322_UCR_id_20_Facility_tr_7482_1st_24005.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "330_UCR_id_28_Facility_tr_7482_1st_23405.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "349_UCR_id_47_Facility_tr_29954_1st_74900.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "350_UCR_id_48_Facility_tr_7482_1st_23405.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "354_UCR_id_52_Facility_tr_7482_1st_18485.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "389_UCR_id_87_Facility_tr_7482_1st_18485.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "448_UCR_id_146_Facility_tr_7482_1st_23357.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "500_UCR_id_198_Facility_tr_7482_1st_23357.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "501_UCR_id_199_Facility_tr_7482_1st_29480.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "517_UCR_id_215_Facility_tr_7482_1st_24005.csv"
+      ],
+      [
+        "UCR2021",
+        "044_UCR_Anomaly_DISTORTEDPowerDemand1_9000_18485_18821.txt"
+      ],
+      [
+        "UCR2021",
+        "045_UCR_Anomaly_DISTORTEDPowerDemand2_14000_23357_23717.txt"
+      ],
+      [
+        "UCR2021",
+        "046_UCR_Anomaly_DISTORTEDPowerDemand3_16000_23405_23477.txt"
+      ],
+      [
+        "UCR2021",
+        "047_UCR_Anomaly_DISTORTEDPowerDemand4_18000_24005_24077.txt"
+      ],
+      [
+        "UCR2021",
+        "152_UCR_Anomaly_PowerDemand1_9000_18485_18821.txt"
+      ],
+      [
+        "UCR2021",
+        "153_UCR_Anomaly_PowerDemand2_14000_23357_23717.txt"
+      ],
+      [
+        "UCR2021",
+        "154_UCR_Anomaly_PowerDemand3_16000_23405_23477.txt"
+      ],
+      [
+        "UCR2021",
+        "155_UCR_Anomaly_PowerDemand4_18000_24005_24077.txt"
+      ],
+      [
+        "UCR2021",
+        "210_UCR_Anomaly_Italianpowerdemand_36123_74900_74996.txt"
+      ],
+      [
+        "UCR2021",
+        "211_UCR_Anomaly_Italianpowerdemand_38113_39240_39336.txt"
+      ],
+      [
+        "UCR2021",
+        "212_UCR_Anomaly_Italianpowerdemand_8913_29480_29504.txt"
+      ]
+    ],
+    [
+      [
+        "TSB-AD-U",
+        "313_UCR_id_11_Sensor_tr_2827_1st_4711.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "316_UCR_id_14_Sensor_tr_2833_1st_5988.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "344_UCR_id_42_Sensor_tr_2851_1st_5365.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "347_UCR_id_45_Sensor_tr_2851_1st_5365.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "364_UCR_id_62_Sensor_tr_2833_1st_5988.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "373_UCR_id_71_Sensor_tr_2827_1st_5988.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "405_UCR_id_103_Sensor_tr_2827_1st_5988.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "426_UCR_id_124_Sensor_tr_2827_1st_4711.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "449_UCR_id_147_Sensor_tr_2847_1st_9330.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "493_UCR_id_191_Sensor_tr_2847_1st_9330.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "526_UCR_id_224_Sensor_tr_2827_1st_4711.csv"
+      ],
+      [
+        "UCR2021",
+        "048_UCR_Anomaly_DISTORTEDTkeepFifthMARS_3500_5988_6085.txt"
+      ],
+      [
+        "UCR2021",
+        "049_UCR_Anomaly_DISTORTEDTkeepFirstMARS_3500_5365_5380.txt"
+      ],
+      [
+        "UCR2021",
+        "050_UCR_Anomaly_DISTORTEDTkeepForthMARS_3500_5988_6085.txt"
+      ],
+      [
+        "UCR2021",
+        "051_UCR_Anomaly_DISTORTEDTkeepSecondMARS_3500_9330_9340.txt"
+      ],
+      [
+        "UCR2021",
+        "052_UCR_Anomaly_DISTORTEDTkeepThirdMARS_3500_4711_4809.txt"
+      ],
+      [
+        "UCR2021",
+        "103_UCR_Anomaly_NOISETkeepThirdMARS_3500_4711_4809.txt"
+      ],
+      [
+        "UCR2021",
+        "156_UCR_Anomaly_TkeepFifthMARS_3500_5988_6085.txt"
+      ],
+      [
+        "UCR2021",
+        "157_UCR_Anomaly_TkeepFirstMARS_3500_5365_5380.txt"
+      ],
+      [
+        "UCR2021",
+        "158_UCR_Anomaly_TkeepForthMARS_3500_5988_6085.txt"
+      ],
+      [
+        "UCR2021",
+        "159_UCR_Anomaly_TkeepSecondMARS_3500_9330_9340.txt"
+      ],
+      [
+        "UCR2021",
+        "160_UCR_Anomaly_TkeepThirdMARS_3500_4711_4809.txt"
+      ]
+    ],
+    [
+      [
+        "TSB-AD-U",
+        "334_UCR_id_32_HumanActivity_tr_1671_1st_2764.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "401_UCR_id_99_HumanActivity_tr_1671_1st_5920.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "465_UCR_id_163_HumanActivity_tr_1671_1st_5920.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "512_UCR_id_210_HumanActivity_tr_1671_1st_2764.csv"
+      ],
+      [
+        "UCR2021",
+        "053_UCR_Anomaly_DISTORTEDWalkingAceleration1_1500_2764_2995.txt"
+      ],
+      [
+        "UCR2021",
+        "054_UCR_Anomaly_DISTORTEDWalkingAceleration5_2700_5920_5979.txt"
+      ],
+      [
+        "UCR2021",
+        "161_UCR_Anomaly_WalkingAceleration1_1500_2764_2995.txt"
+      ],
+      [
+        "UCR2021",
+        "162_UCR_Anomaly_WalkingAceleration5_2700_5920_5979.txt"
+      ]
+    ],
+    [
+      [
+        "TSB-AD-U",
+        "370_UCR_id_68_Medical_tr_9625_1st_12240.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "447_UCR_id_145_Medical_tr_9625_1st_12240.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "454_UCR_id_152_Medical_tr_9625_1st_20950.csv"
+      ],
+      [
+        "TSB-AD-U",
+        "518_UCR_id_216_Medical_tr_9625_1st_20950.csv"
+      ],
+      [
+        "UCR2021",
+        "055_UCR_Anomaly_DISTORTEDapneaecg2_10000_20950_21100.txt"
+      ],
+      [
+        "UCR2021",
+        "058_UCR_Anomaly_DISTORTEDapneaecg_10000_12240_12308.txt"
+      ],
+      [
+        "UCR2021",
+        "163_UCR_Anomaly_apneaecg2_10000_20950_21100.txt"
+      ],
+      [
+        "UCR2021",
+        "166_UCR_Anomaly_apneaecg_10000_12240_12308.txt"
+      ]
+    ]
+  ],
+  "exposure_registry": {
+    "rows": 1890,
+    "datasets": {
+      "MSL": 27,
+      "NAB": 49,
+      "SKAB": 1,
+      "SMAP": 53,
+      "SMD": 784,
+      "SWaT": 1,
+      "Seagate Soft Sensing": 2,
+      "TELCO": 12,
+      "TSB-AD-U": 561,
+      "UCR2021": 33,
+      "YAHOOA1": 67,
+      "YAHOOA2": 100,
+      "YAHOOA3": 100,
+      "YAHOOA4": 100
+    },
+    "exposure_level_rows": {
+      "原始數值去重讀取": 24,
+      "原始數值讀取": 273,
+      "已渲染": 828,
+      "已渲染或評分": 358,
+      "已評分": 983,
+      "已讀標註": 1140,
+      "探索性比較": 1,
+      "曾納入排除決策": 1,
+      "曾納入方法／基線比較": 983,
+      "曾納入選模／方法比較": 257,
+      "標籤存在性預篩": 744,
+      "用於選模": 48
+    },
+    "path": "research/core_synthesis_2026_12_02/stage4/agents/S4_DATA/exposure_registry_v1.csv"
+  },
+  "input_zip_sha256": {
+    "/home/p76141495/core2612/S3_DATA/ucr_raw/UCR_TimeSeriesAnomalyDatasets2021.zip": "ac4b991c701e620ae9cc5ebd57ae45593a36cc9c0b6ed5e3c4b7e466cf4783d4",
+    "/home/p76141495/vlm4ts_phase_r/e_expand/dl/TSB-AD-U.zip": "0c47020d3423723c70773736dbd800369f2b487328becbf339450d1ae5020961"
+  },
+  "reproducibility": {
+    "split_seed_rule": "S4DEV|20261206",
+    "split_assignment": "within group_family, sort SHA256(group_id + '|' + seed_rule); first floor(60%) => DEV-A, rest => DEV-B; singleton families remain DEV-A",
+    "python": "3.14.6",
+    "numpy": "2.5.3",
+    "build_script_sha256": "2270252843b3e0c07a5e42e94efc5c5e42ace1baabaf44a848e67a0db4a6ffaa",
+    "scan_script_sha256": "13986d10755a4b46711bd4ab74cd44af6db8574e5f4c6fb38b4c7d093311bafd",
+    "historical_evidence_inputs_sha256": {
+      "research/core_synthesis_2026_12_02/stage3/agents/S3_DATA/manifest_conf3_semi.json": "0261275ccce45791a537972e6e66a73b10b9b540bb55a47ff3d4318bfa88cf2e",
+      "research/core_synthesis_2026_12_02/stage3/agents/S3_DATA/manifest_conf3_ucr.json": "b50b46e2ea7c7bbf4d4bc1331e4c8fac2107090582e6a2ea0a761987f3007af4",
+      "research/core_synthesis_2026_12_02/stage4/agents/S4_DATA/groups_raw_v1.json": "262318061aaad7a4b08e8b0adf7d71a59c29933cc1a8903920398d668c472dcf",
+      "research/ecause_2026_11_14/audits/SOURCE_ELIGIBILITY.md": "63a4f4b707f113e4cfe7e397df237633e6aeab20faae7deafdd766587c65ad50",
+      "research/i96_r1_temporal_refinement_2026_11_27/results/real/real_contrasts.csv": "096c7693d0f1d7c3e938868c1dcda8fcb1b3a574192abcb99b45c7c20f5728b1",
+      "research/i96_r1_temporal_refinement_2026_11_27/results/real/real_eval.csv.gz": "a7b595cb540a2f659383b1cfccabd8031237f48a475cc3357043348f95c77fff",
+      "research/vlm4ts_o1_temporal_scale/baseline_audit/results/paper_f1_per_series_counts.csv": "a6dd400147ad46f9e4d55113ef6f3858d6bab3f0ba090fed05a27a0918a87c9b",
+      "research/vlm4ts_o1_temporal_scale/e_align/results/e_align_per_series.csv": "8e040b2e026f80fc11054da0e8303413ad65d76c911960f1cd7e92f6d07729ef",
+      "research/vlm4ts_o1_temporal_scale/e_align/results/e_align_posthoc_zp_per_series.csv": "6459f5f7ebcf22ce35fe87f78ae681f2c741f082990334cee44d4124e1047ede",
+      "research/vlm4ts_o1_temporal_scale/e_confirm/results/ec_per_series.csv": "75963812219d6e50eb7d1550c14ab94550c8aafcc384654c83fbabf57ce33bc4",
+      "research/vlm4ts_o1_temporal_scale/e_enc/results/data_manifest.json": "482279d267dd12b55a2c9a81a1db286e4ba26079f69acfe4bb373425d9b19386",
+      "research/vlm4ts_o1_temporal_scale/e_enc/results/ee_per_series.csv": "6ede2a715ecefb589d907dcd241bb643f82914be7de28ad5806bb5127e0f28bd",
+      "research/vlm4ts_o1_temporal_scale/e_expand/results/ex_per_series.csv": "abacdfc3dece6bd9033adc87d4e6380f245b27ef1d6be7a05b15730b18f6cb58",
+      "research/vlm4ts_o1_temporal_scale/e_expand/results/posthoc_ph1/ph1_per_series.csv": "c96a83fe4eb9decf3bc8261c7e6c3206f01da31e801f144250ad3b6fce09d8e2",
+      "research/vlm4ts_o1_temporal_scale/ehyb/resultsA/ehyb_A_per_series.csv": "7e809e71802e7325c3b1c43ec68b0e352f8eca6a4e66dcb0625fb98775dadb8b",
+      "research/vlm4ts_o1_temporal_scale/elayer/resultsA/elayer_A_per_series.csv": "0ec388bebe4ca07ccab8be4ee632913709f7b45187f5de01ad6c5c6a896a5057",
+      "research/vlm4ts_o1_temporal_scale/elayer/resultsB/b0v3_audit.json": "0e000bcdc5ca4b9d7945d395fe573e97fffa8a6a41c036e169376b4c494cb229",
+      "research/vlm4ts_o1_temporal_scale/elayer/resultsB/elayer_B_per_series.csv": "2cd94c01cc8e0b08a225bb7c9fc93af04496cd9ed761a4f957f173c33cf2e2a0",
+      "research/vlm4ts_o1_temporal_scale/elayer/run/ec_per_series.csv": "75963812219d6e50eb7d1550c14ab94550c8aafcc384654c83fbabf57ce33bc4",
+      "research/vlm4ts_o1_temporal_scale/g1/results_confirm/g1_confirm_per_series.csv": "059af577279c2e177685d876905cca51f614c6f034131c73b46c0b58c6270662",
+      "research/vlm4ts_o1_temporal_scale/g1/results_nab/g1_nab_per_series.csv": "d51bb4055c313ee0e952d254d4098cd3e2f4a6895689bb54d70b027a10438ef1",
+      "research/vlm4ts_o1_temporal_scale/g1/results_pilot/g1_pilot_per_series.csv": "dda4b374637c1606617ae85dda694e7c1f0a1472558b502453affcd50f6761c7",
+      "research/vlm4ts_o1_temporal_scale/i44_stage2_paper_protocol/i44_per_series_compact.csv": "4fcc5b61741a9c171966ca110be9b4747b91ab656cf440b095917754575eafef",
+      "research/vlm4ts_o1_temporal_scale/i65_point_bottleneck/mg0_run/out/mg0_per_series.csv": "5000b172b5c03a0854a0654d69e3ba72d55a2effb93ee472a6cd709a5f33e5d3",
+      "research/vlm4ts_o1_temporal_scale/i65_point_bottleneck/mg1_eval/out/mg1_per_series_arm.csv": "241fe4c23e4c0987669cbd716df95866ceb73a97d805a0f4b38bff8a04113c7c",
+      "research/vlm4ts_o1_temporal_scale/i65_point_bottleneck/mg1_eval/out/mg1_per_series_main.csv": "1ad47b9d4fa9db7561dc662fd6330e8b243d066a290d75c5e95d8a05c9e67ac0",
+      "research/vlm4ts_o1_temporal_scale/i65_point_bottleneck/paper11_c/out/p11_per_series_arm.csv": "221dd11c944a93ba3c8f1f097d1f91c0cf413df9f35c283f77d659656e435786",
+      "research/vlm4ts_o1_temporal_scale/i65_point_bottleneck/paper11_c/ref/ex_per_series.csv": "abacdfc3dece6bd9033adc87d4e6380f245b27ef1d6be7a05b15730b18f6cb58",
+      "research/vlm4ts_o1_temporal_scale/i65_point_bottleneck/paper11_c/ref/mg1_per_series_arm.csv": "241fe4c23e4c0987669cbd716df95866ceb73a97d805a0f4b38bff8a04113c7c",
+      "research/vlm4ts_o1_temporal_scale/i65_point_bottleneck/paper11_c/ref/mm2_per_series.csv": "85ff1385c1ad23a3e643a511f2b83ca39c39374c60a69561d04725c628d55499",
+      "research/vlm4ts_o1_temporal_scale/i65_point_bottleneck/paper11_c/ref/mmd_per_series_arm.csv": "c9a438cd204240030bc30372df2b7104dec4133b5c18ed6b53b12d295a47a94d",
+      "research/vlm4ts_o1_temporal_scale/i65_point_bottleneck/ro1_gate0/out/gate0_per_series.csv": "ac01041afac3a8704e3ed75cd84f1c232e40d0fa1657faae549ac4863a2b472a",
+      "research/vlm4ts_o1_temporal_scale/mm/mm2/results/mm2_per_series.csv": "85ff1385c1ad23a3e643a511f2b83ca39c39374c60a69561d04725c628d55499",
+      "research/vlm4ts_o1_temporal_scale/mm/mmd/out/mmd_per_series_arm.csv": "c9a438cd204240030bc30372df2b7104dec4133b5c18ed6b53b12d295a47a94d",
+      "research/vlm4ts_o1_temporal_scale/mm/mmd/out/mmd_per_series_main.csv": "910351c55de0db656e2c6ec19ec4517d2b5ad80b61ad086a3b0dbf9fbb42a3a4",
+      "research/vlm4ts_o1_temporal_scale/mm/mmd/posthoc/mmd_posthoc_dilution_per_series.csv": "4c1c8ccda775964b4629fcbfaee8ea6abb137b7fa8fdb3df56bf9dbca6743a0f",
+      "research/vlm4ts_o1_temporal_scale/mm/p0_holdout_audit/TSB-AD-U-Eva.csv": "6f4e1d4ddbde195f9687f2c5a951b51faff54dda4b658d85f0c07e3e2879615a",
+      "research/vlm4ts_o1_temporal_scale/mm/p0_holdout_audit/TSB-AD-U-Tuning.csv": "7bf24d2ef834bb39ddd1c8c2b02c177339921dce694354e258ed2b77d8d5cd1c",
+      "research/vlm4ts_o1_temporal_scale/mm/p0_holdout_audit/out/p0_frozen_list.csv": "21d8e49718fa01c42a1ce79681c92a749be3a84c888061571ef006d3ae1c5467",
+      "research/vlm4ts_o1_temporal_scale/mm/p3_holdout_run/out/p3_per_series_arm.csv": "fd8d3150ec6403579d18de4659df72e2920d62600b017e50f264cfaf392fcdb0",
+      "research/vlm4ts_o1_temporal_scale/mm/rxf/out/rxf_per_series_arm.csv": "c71d3532c9e344b37a5a1e3231ba3c86f3edc5d713a5dfedfded06c1a59d0006",
+      "research/vlm4ts_o1_temporal_scale/mm/rxf/out/rxf_per_series_main.csv": "7a3485c42ffed7082a01b634720a3599a3eb9f46ee1589626468af1e1c364d64",
+      "research/vlm4ts_o1_temporal_scale/paper11_ma_p0/out/p11ma_per_series_arm.csv": "b614df04a9a033c3687bcada9a122f2891d66a12a1d4c1b094512170e4410777",
+      "research/vlm4ts_o1_temporal_scale/paper11_ma_p0/ref/ex_per_series.csv": "abacdfc3dece6bd9033adc87d4e6380f245b27ef1d6be7a05b15730b18f6cb58",
+      "research/vlm4ts_o1_temporal_scale/paper11_ma_p0/ref/mg1_per_series_arm.csv": "241fe4c23e4c0987669cbd716df95866ceb73a97d805a0f4b38bff8a04113c7c",
+      "research/vlm4ts_o1_temporal_scale/paper11_ma_p0/ref/mm2_per_series.csv": "85ff1385c1ad23a3e643a511f2b83ca39c39374c60a69561d04725c628d55499",
+      "research/vlm4ts_o1_temporal_scale/paper11_ma_p0/ref/mmd_per_series_arm.csv": "c9a438cd204240030bc30372df2b7104dec4133b5c18ed6b53b12d295a47a94d",
+      "research/vlm4ts_o1_temporal_scale/paper11_ma_p0/ref/p11c_per_series_arm.csv": "221dd11c944a93ba3c8f1f097d1f91c0cf413df9f35c283f77d659656e435786",
+      "research/vlm4ts_o1_temporal_scale/paper11_scale_p0/ref/ex_per_series.csv": "abacdfc3dece6bd9033adc87d4e6380f245b27ef1d6be7a05b15730b18f6cb58",
+      "research/vlm4ts_o1_temporal_scale/paper11_scale_p0/ref/mg1_per_series_arm.csv": "241fe4c23e4c0987669cbd716df95866ceb73a97d805a0f4b38bff8a04113c7c",
+      "research/vlm4ts_o1_temporal_scale/paper11_scale_p0/ref/mm2_per_series.csv": "85ff1385c1ad23a3e643a511f2b83ca39c39374c60a69561d04725c628d55499",
+      "research/vlm4ts_o1_temporal_scale/paper11_scale_p0/ref/mmd_per_series_arm.csv": "c9a438cd204240030bc30372df2b7104dec4133b5c18ed6b53b12d295a47a94d",
+      "research/vlm4ts_o1_temporal_scale/paper11_scale_p0/ref/p11c_per_series_arm.csv": "221dd11c944a93ba3c8f1f097d1f91c0cf413df9f35c283f77d659656e435786",
+      "research/vlm4ts_o1_temporal_scale/paper11_scale_p0/result/p11sc_per_series_arm.csv": "7553aa4cb2e14bb3b91e6042148fab713f98cda0c79a1f37a97a6a4c77a54daa",
+      "research/vlm4ts_o1_temporal_scale/ppm/integration/integration_per_series.csv": "6025efd5533d890e3103c07b38887a084ed9c4c696f47737cbdd64ad7659b683",
+      "research/vlm4ts_o1_temporal_scale/ppm/integration/phase1/phase1_per_series.csv": "29c032afb6e29c021d466dda4a8adcd5c7d42b94e41b40996191e700ac5c2e24",
+      "research/vlm4ts_o1_temporal_scale/ppm/integration/phase1/run_21055684_noTELCO/phase1_per_series.csv": "e48469656fceba06b1549248abd6d4d2943eaac13e27d8aaf493545bf36fd634",
+      "research/vlm4ts_o1_temporal_scale/ppm/results/ppm_A_per_series.csv": "411c097ee41ffca7b4d8a5b2521f9b589bca5e19d4e6ad0bd9aefbd95c82d900",
+      "research/vlm4ts_o1_temporal_scale/ppm/telco/results/telco_per_series.csv": "4c93927d01c5168f8cbe89697483fad7fbcd09906ffd6aa1f1ef73d869a24859",
+      "/Users/kuo/Desktop/code/tsrd-i100/research/i100_r6b_calibration_shift_2026_11_30/results/real_semisyn_rows.csv.gz": "04dec312b2636cd9afc14f9165362b6872f636cc3b621865de03f0fc211f2fa3",
+      "/Users/kuo/Desktop/code/tsrd-i100/research/i100_r6b_calibration_shift_2026_11_30/reviews/erratum1/results/e1_real_added_fp_rows.csv.gz": "a447b19d628bfc10783c6805c38b61bbad9d076c7bde24363e58eda33d0d57c1",
+      "/Users/kuo/Desktop/code/tsrd-i102/research/i102_temporal_evidence_attribution_2026_12_01/results/i1/i1_rows.csv.gz": "63d9a356ea21be47ef87fe3d27ffb68c2ab329d716f93dc594a812e65dc9f8b5",
+      "/Users/kuo/Desktop/code/tsrd-i102/research/i102_temporal_evidence_attribution_2026_12_01/results/phase1/rows.csv.gz": "6b7674d2b42f0693896d710c4dc3fc3db13f2dbc169f491c9a8c2253b0a4a907",
+      "/Users/kuo/Desktop/code/tsrd-i102/research/i102_temporal_evidence_attribution_2026_12_01/results/phase2/eval.csv.gz": "c5de43ca921549c7d91165fa4d61af62781ea52235c09218d67a95dae1708ba8",
+      "/Users/kuo/Desktop/code/tsrd-i98/research/i98_r2_wavelet_temporal_adapter/results/interaction_real/eval.csv.gz": "3de33d50a67fe22dd639f21d283c4aadf03cf85ee276950e06f20126d7f29b66",
+      "/Users/kuo/Desktop/code/tsrd-i98/research/i98_r2_wavelet_temporal_adapter/results/real/eval.csv.gz": "1fa0ea923a7575bccad1856e8d0c435c0fd1646715da1c1ba472bc3eef4cbbeb",
+      "/Users/kuo/Desktop/code/tsrd-i98/research/i98_r2_wavelet_temporal_adapter/results/real_prefix/eval.csv.gz": "b80accb1a1ca890fdee0637b083beeeaeb178b7dd81f965d860b4aa06663ec73",
+      "/Users/kuo/Desktop/code/tsrd-i98/research/i98_r2_wavelet_temporal_adapter/reviews/erratum1/results/replay_eval_real.csv.gz": "f01da8fd9b6be8757ebdd67798d4bd2f00b6671a91c94076b9781f6cbcd51e3d",
+      "/Users/kuo/Desktop/code/tsrd-i98/research/i98_r2_wavelet_temporal_adapter/reviews/rejudge1/results/eval_real.csv.gz": "1dcb3293bde261b97c1225db5776f8c43e0eec3ed4dd61ac6f6be821a8ef69cd"
+    },
+    "outputs_sha256": {
+      "research/core_synthesis_2026_12_02/stage4/agents/S4_DATA/groups_v1.csv": "24bc7a86fbdbeb32b117414389cd330461086b15b5dc476abbf74c877620fa29",
+      "research/core_synthesis_2026_12_02/stage4/agents/S4_DATA/dev_split_v1.csv": "c01e17421b4c6918577c10fe20db4872e409c1f2fb2ad55283af8f96d8a15573",
+      "research/core_synthesis_2026_12_02/stage4/agents/S4_DATA/exposure_registry_v1.csv": "6b84def7d9706650c00c35460e43044a7de0923779f670dfb04126deac476619",
+      "research/core_synthesis_2026_12_02/stage4/agents/S4_DATA/groups_raw_v1.json": "262318061aaad7a4b08e8b0adf7d71a59c29933cc1a8903920398d668c472dcf"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "c1_selection_sha256": "0d3462178c06dc08007f5f06c6719bc0881395db8e9d9c994b35cc1ab1787b8c",
+  "device": "cpu",
+  "e21_metadata_sha256": "ec3acb127cc1356d0c3b803a7586ac37b26f5ba213a70cfd2f1dc6344b046ff0",
+  "encoder_invocations_allowed": false,
+  "external_data_accessed": false,
+  "label_fields_or_arrays_read": false,
+  "layer12_cache_only": true,
+  "purity_checks_performed": false,
+  "selected_series": [
+    "001_NAB_id_1_Facility_tr_1007_1st_2014",
+    "096_WSD_id_68_WebService_tr_1341_1st_1441",
+    "160_Stock_id_12_Finance_tr_500_1st_14",
+    "252_SVDB_id_16_Medical_tr_12167_1st_12267",
+    "328_UCR_id_26_Medical_tr_1913_1st_3474",
+    "405_UCR_id_103_Sensor_tr_2827_1st_5988",
+    "495_UCR_id_193_Environment_tr_2046_1st_6520",
+    "591_YAHOO_id_41_WebService_tr_500_1st_139",
+    "678_YAHOO_id_128_WebService_tr_500_1st_665",
+    "748_YAHOO_id_198_WebService_tr_500_1st_170"
+  ],
+  "started_utc": "2026-12-09T04:46:08Z",
+  "status": "STARTED_LABEL_FREE_C1_PARITY"
+}

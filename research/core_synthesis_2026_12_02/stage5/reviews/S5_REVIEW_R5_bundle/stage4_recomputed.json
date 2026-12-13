@@ -1,0 +1,22 @@
+{
+  "revision": "0b152cfddc3fbf884ba24d8c2f5c9cfd86290e92",
+  "level_of_reproduction": "Reaggregation of committed per-series metrics; no raw inference or label audit",
+  "numpy_version": "2.3.5",
+  "pandas_version": "2.2.3",
+  "n_boot": 10000,
+  "e20_series": 289,
+  "e20_groups": 222,
+  "e20_recomputed_contrasts": 12,
+  "e20_max_abs_difference": 1.1102230246251565e-16,
+  "confirmation_saved_contrasts": 638,
+  "confirmation_recomputed_contrasts": 630,
+  "confirmation_expected_empty_pairs": 8,
+  "confirmation_max_abs_difference": 8.881784197001252e-16,
+  "inputs_sha256": {
+    "e20_per_series": "e68576ae3a882db5f2dc6c6de32a20480f64d329a82d36f651244b9cefd207b7",
+    "e20_contrasts": "b9101ddea0215657b2d0fc5b3d76a76bbab27cc7e9ca011676cbe2feccd62d0b",
+    "confirmation_per_series": "924f79cb2fceb09755ed920c8fbde1af64baf3167a3a9d659169746799fe8441",
+    "confirmation_contrasts": "dd06c0cd10ad91200d398b31b0ab30a420410ac631d290191565fec143fcd696"
+  },
+  "output_csv_sha256": "bd943038bc80da5ce88140c860de8333759b5003de6f28879f45a7a636f81979"
+}

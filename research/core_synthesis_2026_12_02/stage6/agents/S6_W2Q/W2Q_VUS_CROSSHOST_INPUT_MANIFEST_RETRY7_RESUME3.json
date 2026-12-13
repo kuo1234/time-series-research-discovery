@@ -1,0 +1,102 @@
+{
+  "bundle_path": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/logs/metric_version_audit_retry7_resume3/q0_ensemble_inputs.npz",
+  "bundle_sha256": "e62171b3d9cb5aeb8e11a058a40018a6c439e75b17119ac29355ef277fe33bc3",
+  "inference_receipt_sha256": "a8a84c7624749c33e2daa230a71e3131948ac9cbd96083451c7de9ebc18bd65a",
+  "pool_manifest_sha256": "7e65cbc9b7fa5670379523906d3f11859e61ac8ec77f101f4137ee0e92ca5988",
+  "seeds": [
+    20261208,
+    20261209,
+    20261210
+  ],
+  "selection_rule": "first eligible sequence for each of the first three distinct source_stem families in frozen pool-manifest order; labels have at least one positive and not all positive; all three Q0 seed OOF scores have full coverage",
+  "sequences": [
+    {
+      "ensemble_contract": "float32 arithmetic mean of the three Q0 point_probabilities, matching _natural_oof",
+      "fold": 5,
+      "group": "G8538f9ad21a7",
+      "index": 0,
+      "label_file_sha256": "232a32895a718c2ea6ce2709f7da4976de5323641cfde1b3b7230fc31040d718",
+      "length": 4031,
+      "positive_points": 343,
+      "q0_seed_npz": [
+        {
+          "path": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/inference_full/oof/fold5/seed20261208/Q0/9b3d8907dcdcaf950dc90191.npz",
+          "seed": 20261208,
+          "sha256": "e83e618dedede3107e012ca67e1a0c1da12a6084d964452f61d7782d45ece72d"
+        },
+        {
+          "path": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/inference_full/oof/fold5/seed20261209/Q0/9b3d8907dcdcaf950dc90191.npz",
+          "seed": 20261209,
+          "sha256": "edef4dcd97299a70764ea6663820ca0d719adcc96aaace33f26cb06c8d066322"
+        },
+        {
+          "path": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/inference_full/oof/fold5/seed20261210/Q0/9b3d8907dcdcaf950dc90191.npz",
+          "seed": 20261210,
+          "sha256": "2f43e5e7cfd111a89f9297752db086ae064d29303ee65c2202e7b8f4e3dc547b"
+        }
+      ],
+      "series": "001_NAB_id_1_Facility_tr_1007_1st_2014",
+      "source_stem": "NAB",
+      "stratum": "MULTI"
+    },
+    {
+      "ensemble_contract": "float32 arithmetic mean of the three Q0 point_probabilities, matching _natural_oof",
+      "fold": 5,
+      "group": "G78b59fb01f63",
+      "index": 1,
+      "label_file_sha256": "78bf087c4aafbd6c07dd70e15ce93462fe896882b66bcde3f7e1fa138532317c",
+      "length": 18084,
+      "positive_points": 88,
+      "q0_seed_npz": [
+        {
+          "path": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/inference_full/oof/fold5/seed20261208/Q0/2b3801d51736133d1bad3886.npz",
+          "seed": 20261208,
+          "sha256": "940ed78f5486c8ab8ce36bb131a683af022c45a9fcf6da5d792e2c1c0138fe2f"
+        },
+        {
+          "path": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/inference_full/oof/fold5/seed20261209/Q0/2b3801d51736133d1bad3886.npz",
+          "seed": 20261209,
+          "sha256": "59aee6606ea9a2025c793cd3f4f6e0ae474815cd727a5adda7143f94769739d1"
+        },
+        {
+          "path": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/inference_full/oof/fold5/seed20261210/Q0/2b3801d51736133d1bad3886.npz",
+          "seed": 20261210,
+          "sha256": "0c5f3069a431840ebf8f2211615b01556822c7821b89dda74bda54ec97498dd3"
+        }
+      ],
+      "series": "030_WSD_id_2_WebService_tr_4499_1st_4599",
+      "source_stem": "WSD",
+      "stratum": "MULTI"
+    },
+    {
+      "ensemble_contract": "float32 arithmetic mean of the three Q0 point_probabilities, matching _natural_oof",
+      "fold": 4,
+      "group": "G520d60c9514c",
+      "index": 2,
+      "label_file_sha256": "d8fa3dc7995089775769537a02ddbca2e53a85013c1bc7b55e92442e0cd69e6c",
+      "length": 2430,
+      "positive_points": 121,
+      "q0_seed_npz": [
+        {
+          "path": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/inference_full/oof/fold4/seed20261208/Q0/143c8b6ab9f58089cfa666f7.npz",
+          "seed": 20261208,
+          "sha256": "0e5828301216449e1c6f154ac87b50975c267dcd14ab6aa8deae977113c3f07a"
+        },
+        {
+          "path": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/inference_full/oof/fold4/seed20261209/Q0/143c8b6ab9f58089cfa666f7.npz",
+          "seed": 20261209,
+          "sha256": "3a568a03aa316d71a1210f0d05658a787a5e41275c343c6f34dea573de162709"
+        },
+        {
+          "path": "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/inference_full/oof/fold4/seed20261210/Q0/143c8b6ab9f58089cfa666f7.npz",
+          "seed": 20261210,
+          "sha256": "80adc615586eee1f946c4b934512976c93de08051b2c286d75826b179f86a098"
+        }
+      ],
+      "series": "140_MSL_id_1_Sensor_tr_530_1st_630",
+      "source_stem": "MSL",
+      "stratum": "UCR"
+    }
+  ],
+  "status": "PASS_W2Q_Q0_VUS_CROSSHOST_INPUTS"
+}

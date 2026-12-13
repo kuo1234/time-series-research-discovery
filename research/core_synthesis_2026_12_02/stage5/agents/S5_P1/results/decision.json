@@ -1,0 +1,10 @@
+{
+  "primary_contrast": "M4-PCW_x30",
+  "metric": "VUS_PR",
+  "difference": 0.0485937320449735,
+  "ci_low_2_5": 0.024048488817383196,
+  "ci_high_97_5": 0.07271856037182622,
+  "no_UCR_MULTI_NONUCR_ci_upper_below_zero": false,
+  "decision": "\u53ea\u4fdd\u7559\u6a5f\u5236\u5206\u6790\uff0c\u4e0d\u5347\u7d1a",
+  "criterion_source": "PREREG_S5_P1.md \u00a7\u8a55\u4f30"
+}

@@ -1,0 +1,78 @@
+== WS
+     method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+   BASE_LMP          0.361             0.361                 0.986                           0.946           0.048              0.154   0.525
+     BASE_P          0.471             0.241                 0.886                           0.620           0.020              0.135   0.551
+NUM_knn1_m4          0.546             0.130                 0.543                           0.012           0.007              1.125   0.480
+  ZFUSE_NUM          0.544             0.472                 0.733                           0.323           0.013              0.739   0.621
+     RZ_MAX          0.489             0.454                 0.729                           0.280           0.018              0.733   0.583
+    EN_MEAN          0.552             0.528                 0.772                           0.395           0.018              0.997   0.617
+     EN_MAX          0.497             0.491                 0.761                           0.348           0.021              1.016   0.580
+     EN_LMP          0.361             0.315                 0.937                           0.771           0.058              0.129   0.525
+     EN_NUM          0.546             0.472                 0.561                           0.043           0.007              1.132   0.480
+     RZ_LMP          0.361             0.231                 0.904                           0.667           0.041              0.064   0.525
+     RZ_NUM          0.546             0.472                 0.565                           0.058           0.007              1.022   0.480
+== S
+     method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+   BASE_LMP            NaN               NaN                 0.987                           0.946           0.045              0.167     NaN
+     BASE_P            NaN               NaN                 0.889                           0.631           0.019              0.129     NaN
+NUM_knn1_m4            NaN               NaN                 0.544                           0.012           0.008              1.273     NaN
+  ZFUSE_NUM            NaN               NaN                 0.755                           0.364           0.015              0.926     NaN
+     RZ_MAX            NaN               NaN                 0.754                           0.332           0.020              0.887     NaN
+    EN_MEAN            NaN               NaN                 0.783                           0.418           0.019              1.286     NaN
+     EN_MAX            NaN               NaN                 0.765                           0.361           0.023              1.209     NaN
+     EN_LMP            NaN               NaN                 0.946                           0.808           0.061              0.231     NaN
+     EN_NUM            NaN               NaN                 0.562                           0.044           0.009              1.337     NaN
+     RZ_LMP            NaN               NaN                 0.914                           0.696           0.046              0.154     NaN
+     RZ_NUM            NaN               NaN                 0.567                           0.063           0.008              1.247     NaN
+== W
+     method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+   BASE_LMP          0.686             0.333                   NaN                             NaN           0.008              0.309     NaN
+     BASE_P          0.647             0.167                   NaN                             NaN           0.006              0.309     NaN
+NUM_knn1_m4          0.555             0.222                   NaN                             NaN           0.011              1.698     NaN
+  ZFUSE_NUM          0.669             0.556                   NaN                             NaN           0.008              0.965     NaN
+     RZ_MAX          0.683             0.500                   NaN                             NaN           0.007              0.887     NaN
+    EN_MEAN          0.650             0.611                   NaN                             NaN           0.008              1.157     NaN
+     EN_MAX          0.648             0.556                   NaN                             NaN           0.007              1.157     NaN
+     EN_LMP          0.686             0.278                   NaN                             NaN           0.007              0.386     NaN
+     EN_NUM          0.555             0.556                   NaN                             NaN           0.008              1.196     NaN
+     RZ_LMP          0.686             0.333                   NaN                             NaN           0.004              0.231     NaN
+     RZ_NUM          0.555             0.556                   NaN                             NaN           0.009              1.196     NaN
+== BEN_LVL
+     method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+   BASE_LMP            NaN               NaN                   NaN                             NaN           0.046              1.543     NaN
+     BASE_P            NaN               NaN                   NaN                             NaN           0.020              1.235     NaN
+NUM_knn1_m4            NaN               NaN                   NaN                             NaN           0.003              0.540     NaN
+  ZFUSE_NUM            NaN               NaN                   NaN                             NaN           0.011              1.389     NaN
+     RZ_MAX            NaN               NaN                   NaN                             NaN           0.010              1.235     NaN
+    EN_MEAN            NaN               NaN                   NaN                             NaN           0.009              1.235     NaN
+     EN_MAX            NaN               NaN                   NaN                             NaN           0.008              1.157     NaN
+     EN_LMP            NaN               NaN                   NaN                             NaN           0.014              0.694     NaN
+     EN_NUM            NaN               NaN                   NaN                             NaN           0.008              1.312     NaN
+     RZ_LMP            NaN               NaN                   NaN                             NaN           0.018              0.849     NaN
+     RZ_NUM            NaN               NaN                   NaN                             NaN           0.009              1.235     NaN
+== BEN_AMP
+     method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+   BASE_LMP            NaN               NaN                   NaN                             NaN           0.014              0.849     NaN
+     BASE_P            NaN               NaN                   NaN                             NaN           0.005              0.386     NaN
+NUM_knn1_m4            NaN               NaN                   NaN                             NaN           0.016              2.083     NaN
+  ZFUSE_NUM            NaN               NaN                   NaN                             NaN           0.007              1.003     NaN
+     RZ_MAX            NaN               NaN                   NaN                             NaN           0.005              0.849     NaN
+    EN_MEAN            NaN               NaN                   NaN                             NaN           0.010              1.698     NaN
+     EN_MAX            NaN               NaN                   NaN                             NaN           0.010              1.620     NaN
+     EN_LMP            NaN               NaN                   NaN                             NaN           0.002              0.154     NaN
+     EN_NUM            NaN               NaN                   NaN                             NaN           0.011              1.775     NaN
+     RZ_LMP            NaN               NaN                   NaN                             NaN           0.002              0.077     NaN
+     RZ_NUM            NaN               NaN                   NaN                             NaN           0.007              1.157     NaN
+== N0
+     method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+   BASE_LMP            NaN               NaN                   NaN                             NaN           0.006              0.309     NaN
+     BASE_P            NaN               NaN                   NaN                             NaN           0.005              0.309     NaN
+NUM_knn1_m4            NaN               NaN                   NaN                             NaN           0.011              1.852     NaN
+  ZFUSE_NUM            NaN               NaN                   NaN                             NaN           0.009              1.157     NaN
+     RZ_MAX            NaN               NaN                   NaN                             NaN           0.008              1.157     NaN
+    EN_MEAN            NaN               NaN                   NaN                             NaN           0.009              1.389     NaN
+     EN_MAX            NaN               NaN                   NaN                             NaN           0.008              1.312     NaN
+     EN_LMP            NaN               NaN                   NaN                             NaN           0.007              0.463     NaN
+     EN_NUM            NaN               NaN                   NaN                             NaN           0.009              1.466     NaN
+     RZ_LMP            NaN               NaN                   NaN                             NaN           0.006              0.386     NaN
+     RZ_NUM            NaN               NaN                   NaN                             NaN           0.010              1.543     NaN

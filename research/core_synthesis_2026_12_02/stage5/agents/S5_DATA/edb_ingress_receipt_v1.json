@@ -1,0 +1,12 @@
+{
+  "annotation_contents_parsed": false,
+  "annotation_files_hashed_only": 90,
+  "annotation_hash_manifest_sha256": "51fa18fa8819c229e8f4b76e0f5c76c974be157b7450cadf3e4f6596a7e93524",
+  "completed_utc": "2026-12-09T04:58:07Z",
+  "header_comments_emitted": false,
+  "header_schema_manifest_sha256": "edca6aad9b2dc59d6d61ce085653e43bd4e3068f46aa22268462242f8dd5cdd3",
+  "records": 90,
+  "status": "COMPLETE",
+  "total_file_bytes": 487662449,
+  "wfdb_files": 270
+}

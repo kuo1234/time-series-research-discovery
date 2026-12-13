@@ -1,0 +1,121 @@
+{
+  "fold_counts": [
+    {
+      "held_base": "AR2_202612010001",
+      "mask_points": 7473,
+      "n_conditions": 144,
+      "nonempty_masks": 114,
+      "s2b_need_forward_view_pairs": 721,
+      "training_normal_trigger_conditions": 0
+    },
+    {
+      "held_base": "AR2_202612010002",
+      "mask_points": 7468,
+      "n_conditions": 144,
+      "nonempty_masks": 114,
+      "s2b_need_forward_view_pairs": 721,
+      "training_normal_trigger_conditions": 0
+    },
+    {
+      "held_base": "SEAS_202612010001",
+      "mask_points": 7468,
+      "n_conditions": 144,
+      "nonempty_masks": 114,
+      "s2b_need_forward_view_pairs": 721,
+      "training_normal_trigger_conditions": 0
+    },
+    {
+      "held_base": "SEAS_202612010002",
+      "mask_points": 7468,
+      "n_conditions": 144,
+      "nonempty_masks": 114,
+      "s2b_need_forward_view_pairs": 721,
+      "training_normal_trigger_conditions": 0
+    },
+    {
+      "held_base": "RWS_202612010001",
+      "mask_points": 7468,
+      "n_conditions": 144,
+      "nonempty_masks": 114,
+      "s2b_need_forward_view_pairs": 721,
+      "training_normal_trigger_conditions": 0
+    },
+    {
+      "held_base": "RWS_202612010002",
+      "mask_points": 9776,
+      "n_conditions": 144,
+      "nonempty_masks": 118,
+      "s2b_need_forward_view_pairs": 773,
+      "training_normal_trigger_conditions": 0
+    }
+  ],
+  "fold_gate_protocol": "normal_calibrations(items)[held_base]; thresholds use N0/N1 from other five bases; the same frozen gate is applied to all 144 conditions in that fold",
+  "fold_gate_values": {
+    "AR2_202612010001": {
+      "cp_hi": 2.0103851742578627,
+      "lmp_hi": 0.10509742051362991,
+      "num_hi": 0.17241621938987925,
+      "num_low": 0.0738138898621234,
+      "tile_hi": 0.1613125503063202,
+      "tile_low": 0.1368530062958598
+    },
+    "AR2_202612010002": {
+      "cp_hi": 2.0103851742578627,
+      "lmp_hi": 0.10509742051362991,
+      "num_hi": 0.20015427317243437,
+      "num_low": 0.07855672340310146,
+      "tile_hi": 0.15165405347943306,
+      "tile_low": 0.13333364794962108
+    },
+    "RWS_202612010001": {
+      "cp_hi": 2.0103851742578627,
+      "lmp_hi": 0.10509742051362991,
+      "num_hi": 0.20015427317243437,
+      "num_low": 0.0872614990201809,
+      "tile_hi": 0.1609821431338787,
+      "tile_low": 0.13461849540472032
+    },
+    "RWS_202612010002": {
+      "cp_hi": 1.2735305066275941,
+      "lmp_hi": 0.09199532307684422,
+      "num_hi": 0.20015427317243437,
+      "num_low": 0.08797970334524738,
+      "tile_hi": 0.1613125503063202,
+      "tile_low": 0.13546449635177849
+    },
+    "SEAS_202612010001": {
+      "cp_hi": 2.0103851742578627,
+      "lmp_hi": 0.10509742051362991,
+      "num_hi": 0.20015427317243437,
+      "num_low": 0.08895547493323791,
+      "tile_hi": 0.1613125503063202,
+      "tile_low": 0.13750170730054379
+    },
+    "SEAS_202612010002": {
+      "cp_hi": 2.0103851742578627,
+      "lmp_hi": 0.10509742051362991,
+      "num_hi": 0.20015427317243437,
+      "num_low": 0.08950080751106212,
+      "tile_hi": 0.1613125503063202,
+      "tile_low": 0.13740125582553445
+    }
+  },
+  "format_version": 1,
+  "gate_segment_shape": [
+    6,
+    144,
+    1440
+  ],
+  "mask_shape": [
+    6,
+    144,
+    1440
+  ],
+  "n_conditions_per_fold": 144,
+  "n_folds": 6,
+  "npz_sha256": "d42c4830794ad37bdc739f11f96b4e7baa2bf4707f880852f4cbb1cc815741ea",
+  "numpy": "2.5.3",
+  "rule": "S2B v2 s2_harness.py make_candidate(\"DET_TRIM\",\"NUM\",\"GATE\")",
+  "s2b_v2_harness_sha256": "3e4ee846f4c5f7aa91ed322b135c4642d784e18d1b431986d86cfd4ed1a5eec0",
+  "s2b_v2_manifest_sha256": "560bb2b4e8a28c5abbf1c805aab6e2e6d07ed52dcd2a5942caa63fb800f53612"
+}

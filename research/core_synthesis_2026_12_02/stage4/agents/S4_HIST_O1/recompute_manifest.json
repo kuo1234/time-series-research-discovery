@@ -1,0 +1,51 @@
+{
+  "python": "3.14.6",
+  "numpy": "2.5.3",
+  "pandas": "3.1.1",
+  "seed": 20261206,
+  "randomness": "none; deterministic paired arithmetic and summaries",
+  "runner_sha256": "b4f7b4ec18b5b3f966a1fae64bddc57056a3a2192b71fc6d5f6ae57d8db978c2",
+  "inputs": {
+    "e_expand": {
+      "path": "/Users/kuo/Desktop/code/tsrd-core/research/vlm4ts_o1_temporal_scale/e_expand/results/ex_per_series.csv",
+      "sha256": "abacdfc3dece6bd9033adc87d4e6380f245b27ef1d6be7a05b15730b18f6cb58",
+      "rows": 535
+    },
+    "e_enc": {
+      "path": "/Users/kuo/Desktop/code/tsrd-core/research/vlm4ts_o1_temporal_scale/e_enc/results/ee_per_series.csv",
+      "sha256": "6ede2a715ecefb589d907dcd241bb643f82914be7de28ad5806bb5127e0f28bd",
+      "rows": 519
+    },
+    "p3": {
+      "path": "/Users/kuo/Desktop/code/tsrd-core/research/vlm4ts_o1_temporal_scale/mm/p3_holdout_run/out/p3_per_series_arm.csv",
+      "sha256": "fd8d3150ec6403579d18de4659df72e2920d62600b017e50f264cfaf392fcdb0",
+      "rows": 1610
+    },
+    "paper11": {
+      "path": "/Users/kuo/Desktop/code/tsrd-core/research/vlm4ts_o1_temporal_scale/paper11_scale_p0/result/p11sc_per_series_arm.csv",
+      "sha256": "7553aa4cb2e14bb3b91e6042148fab713f98cda0c79a1f37a97a6a4c77a54daa",
+      "rows": 7139
+    },
+    "mm2": {
+      "path": "/Users/kuo/Desktop/code/tsrd-core/research/vlm4ts_o1_temporal_scale/mm/mm2/results/mm2_per_series.csv",
+      "sha256": "85ff1385c1ad23a3e643a511f2b83ca39c39374c60a69561d04725c628d55499",
+      "rows": 4410
+    },
+    "qb": {
+      "path": "/Users/kuo/Desktop/code/tsrd-core/research/qb_numeric_baseline_2026_11_21/result/qb_per_series_arm_DEV.csv",
+      "sha256": "40d4f2a082d7f80ce5b90d2e4b6f1508c7350dc5d9b5f5267da653fa8c4f938c",
+      "rows": 1365
+    },
+    "qbf": {
+      "path": "/Users/kuo/Desktop/code/tsrd-core/research/qbf_numeric_fusion_2026_11_22/run/metrics/qbf_per_series_arm_DEV.csv",
+      "sha256": "0c1c4adb743a7d9d0ab83507b1b20803617623619969350256c433d5b6e3ec39",
+      "rows": 1560
+    }
+  },
+  "outputs": {
+    "per_series_group_recompute.csv": "17b43c8360ae047cb08633a02bcd1a8fecc819b7fcaea3cee71326183c826ce9",
+    "per_series_extremes.csv": "9146f9c20ed4390d97f0a52eebcd3eaedf983e445de6c17e2cdff6d8d55365e4",
+    "per_series_key_checks.csv": "85755eb335514d679ee4f51e7fbb544b7c0aa368778bf4e9088a62016b05700c"
+  },
+  "scope": "Existing committed per-series result CSVs only; no model forward, raw series, or new label access. Inputs contain already-computed label-derived metrics and strata."
+}

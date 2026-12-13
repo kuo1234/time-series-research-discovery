@@ -1,0 +1,41 @@
+{
+  "basic_metrics_file": "/home/p76141495/.local/lib/python3.12/site-packages/TSB_AD/evaluation/basic_metrics.py",
+  "basic_metrics_sha256": "1fcddedf5ada1d5221f39ee568c7fddb9e7181bd7e1c19636c2cbecf40c97707",
+  "get_metrics_signature": "(score, labels, slidingWindow=100, pred=None, version='opt', thre=250)",
+  "host": "kuo",
+  "input_bundle_sha256": "e62171b3d9cb5aeb8e11a058a40018a6c439e75b17119ac29355ef277fe33bc3",
+  "metric_file": "/home/p76141495/.local/lib/python3.12/site-packages/TSB_AD/evaluation/metrics.py",
+  "metric_file_sha256": "13957d15d3ebb2b743a4bebfa3a68af31e82a58ecc568557b4081ad90e38094d",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "results": [
+    {
+      "index": 0,
+      "length": 4031,
+      "positive_points": 343,
+      "series": "001_NAB_id_1_Facility_tr_1007_1st_2014",
+      "vus_pr": 0.7564830811955714
+    },
+    {
+      "index": 1,
+      "length": 18084,
+      "positive_points": 88,
+      "series": "030_WSD_id_2_WebService_tr_4499_1st_4599",
+      "vus_pr": 0.9758654006720401
+    },
+    {
+      "index": 2,
+      "length": 2430,
+      "positive_points": 121,
+      "series": "140_MSL_id_1_Sensor_tr_530_1st_630",
+      "vus_pr": 0.9788556388719545
+    }
+  ],
+  "selection_manifest_sha256": "7cfc5c1602908b7aad4f679272915a4dd55e9f0c39e29d145fc78631c4c33188",
+  "status": "PASS_KUO_OFFICIAL_TSB_AD_VUS",
+  "versions": {
+    "TSB-AD": "1.5",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.7.2"
+  },
+  "window_size": 100
+}

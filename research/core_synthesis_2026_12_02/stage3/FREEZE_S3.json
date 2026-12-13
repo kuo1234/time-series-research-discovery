@@ -1,0 +1,34 @@
+{
+ "status": "FROZEN",
+ "utc": "2026-12-05T13:49:38Z",
+ "prereg_path": "/home/p76141495/core2612/S3_MAIN/freeze/PREREG_S3_CONF3.md",
+ "prereg_sha256": "0a0d21d4ec87451384d20ce0f635848e3527573214a4ff0ac3af972407032cfc",
+ "files_sha256": {
+  "PREREG_S3_CONF3.md": "0a0d21d4ec87451384d20ce0f635848e3527573214a4ff0ac3af972407032cfc",
+  "harness/s3_method.py": "58702ba784d37feaa3797c88ecf30a7bb9faa83f948384a805947ec23f3234aa",
+  "harness/s3_eval.py": "f941828d9b23d8892874e35d81b102df34b32024c35d093c3c57dbb5c126b4ed",
+  "harness/run_conf3_eval.py": "b8a1115970b4b6321357e85371e471f14f1a0e62dc70badc043a1d5367c14ba8",
+  "harness/s3_encode.py": "600918b05b8908f163d924d68f4a1ac7537fc3c33dd2f680f029b12d10825df6",
+  "harness/pack_cache.py": "9f2bdfbee6dfb072d5c07d560412e7fa70dc6bea707c4a5d257ab0298ca00578",
+  "../stage2/agents/S2B_routing/s2_harness.py": "3e4ee846f4c5f7aa91ed322b135c4642d784e18d1b431986d86cfd4ed1a5eec0",
+  "../stage2/agents/S2B_routing/pilot_d/score_block_d.py": "f52e54c68555aa1741c843ed2b8f0609bd2096fcddcf2401fd673e56f932d0ca",
+  "../stage2/agents/S2B_routing/followup2/run_part_a.py": "acaf3258dc146c3aefe8abf07f275f2cb77f3e1628770eec24f0ef0d0d51694a",
+  "agents/S3_DATA/manifest_conf3_semi.json": "0261275ccce45791a537972e6e66a73b10b9b540bb55a47ff3d4318bfa88cf2e",
+  "agents/S3_DATA/manifest_conf3_ucr.json": "b50b46e2ea7c7bbf4d4bc1331e4c8fac2107090582e6a2ea0a761987f3007af4"
+ },
+ "primary_method": "OAEF",
+ "secondary": [
+  "OAEF_GT",
+  "OAEF_GT_DENSE",
+  "GT_READOUT"
+ ],
+ "data": {
+  "conf3_semi_npz": "f65a7117d7c3221675cfc236ebf450fa1012208987a952cbf128fab7ead94f08",
+  "conf3_ucr_npz": "6780a98dcea53b087f816698fb8cc8c9cfc15b56e7855955336491775eeadc97"
+ },
+ "planned_encode": {
+  "conf3_semi": 3654,
+  "conf3_ucr": 1218
+ },
+ "stage3_cap": 12000
+}

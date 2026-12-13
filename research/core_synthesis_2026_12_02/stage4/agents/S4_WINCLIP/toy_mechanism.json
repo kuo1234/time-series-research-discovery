@@ -1,0 +1,19 @@
+{
+  "mechanism_expectation_met": false,
+  "n_sources": 3,
+  "n_sources_at_least_0.8_ratio": 3,
+  "per_source": {
+    "172_MITDB_id_3_Medical_tr_27274_1st_27374": {
+      "repeat5_event_above_background": false,
+      "repeat5_to_single_winclip_event_mean_ratio": 0.9836602182310212
+    },
+    "237_SVDB_id_1_Medical_tr_11587_1st_11687": {
+      "repeat5_event_above_background": false,
+      "repeat5_to_single_winclip_event_mean_ratio": 1.02772226189847
+    },
+    "253_SVDB_id_17_Medical_tr_17803_1st_17903": {
+      "repeat5_event_above_background": false,
+      "repeat5_to_single_winclip_event_mean_ratio": 0.9689588795862821
+    }
+  }
+}

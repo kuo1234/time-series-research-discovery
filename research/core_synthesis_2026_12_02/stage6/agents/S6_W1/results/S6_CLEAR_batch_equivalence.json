@@ -1,0 +1,44 @@
+{
+  "audit_script_sha256": "953242d13103a310f770718627c6c8060e98c522c013e147670d9afee5a6ba13",
+  "batch_size": 32,
+  "clearclip_source_sha256": "9b7de9da1ec563e045a9dccfb6730621e32a16b56583281ce41ec185c3e89a95",
+  "failures": [],
+  "group_ids": [
+    "G013b81115915",
+    "G3cc650798f69"
+  ],
+  "groups": [
+    {
+      "group_id": "G013b81115915",
+      "pcw_state_reproduced": true,
+      "score_max_abs_difference": 0.0,
+      "score_max_abs_difference_by_part": {
+        "w1a_normal": 0.0,
+        "w1a_weak": 0.0
+      },
+      "token_max_abs_difference": 0.0,
+      "unique_image_count": 41,
+      "w1b_applicable": false
+    },
+    {
+      "group_id": "G3cc650798f69",
+      "pcw_state_reproduced": true,
+      "score_max_abs_difference": 0.0,
+      "score_max_abs_difference_by_part": {
+        "w1a_normal": 0.0,
+        "w1a_weak": 0.0,
+        "w1b_cells_and_masked_cells": 0.0
+      },
+      "token_max_abs_difference": 0.0,
+      "unique_image_count": 47,
+      "w1b_applicable": true
+    }
+  ],
+  "material_manifest_sha256": "227132941d02606f758c1405ea9e5c3990c7caacb29447c510d859b956ad6179",
+  "purpose": "effect-blind numerical parity: old full-batch CLEAR versus memory-bounded CLEAR; reproduce completed W1 CLEAR-k3 scores",
+  "score_max_abs_tolerance": 1e-06,
+  "status": "PASS_CLEAR_BATCH_EQUIVALENCE",
+  "token_max_abs_tolerance": 1e-05,
+  "w1_runner_sha256": "a7d6af0c638e85cf6c50f97a43338411c8eb695ec639ee9b3c73adc539e24959",
+  "w1_scores_sha256": "002d3bf240fcc124fbdb97364a1040de24fcc5f71e1f7a28164840447b1b2a78"
+}

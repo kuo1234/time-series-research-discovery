@@ -1,0 +1,24 @@
+{
+  "sampled_at_utc": "2026-12-07T13:14:00Z",
+  "seed": 202712071311,
+  "quotas": {
+    "MULTI": 25,
+    "UCR": 10,
+    "NONUCR": 5
+  },
+  "manifest_path": "/home/p76141495/core2612/S4_TRANS/code/e20_list.csv",
+  "manifest_sha256": "7089885e41384d712b02d80facc3b2cee09428646aecab6f57a38a2eb2c0f029",
+  "algorithm": "stratified row permutations in MULTI,UCR,NONUCR order; scan and skip any globally used group until quota",
+  "n_rows": 40,
+  "n_unique_groups": 40,
+  "selected_by_stratum": {
+    "MULTI": 25,
+    "UCR": 10,
+    "NONUCR": 5
+  },
+  "previously_seen_names_selected": [
+    "140_MSL_id_1_Sensor_tr_530_1st_630"
+  ],
+  "pilot40_list_path": "/home/p76141495/core2612/S4_TRANS/code/pilot40_list.csv",
+  "pilot40_list_sha256": "71efebe3ea961c3786ba0c05e48eb6a5167ed68205c961cd916daf9664b2712b"
+}

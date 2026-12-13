@@ -1,0 +1,12 @@
+{
+  "real_series": 79,
+  "train_prefix_normal_series": 57,
+  "train_prefix_contaminated_series": 22,
+  "contaminated_by_cohort": {
+    "multi_event": 22,
+    "single_event_ucr": 0
+  },
+  "total_positive_train_points": 942,
+  "total_contaminated_train_windows": 98,
+  "output": "/home/p76141495/core2612/S4_ONLINE/train_prefix_audit.csv"
+}

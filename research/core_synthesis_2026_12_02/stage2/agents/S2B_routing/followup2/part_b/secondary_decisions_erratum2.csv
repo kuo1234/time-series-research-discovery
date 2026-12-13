@@ -1,0 +1,45 @@
+candidate,criterion,passed,observed,required
+SCALE_SAFE_ONLY,WS shift128_inner64_coverage_1pct,True,"(np.float64(0.39898003472222227), np.float64(0.3262803819444445), np.float64(0.4727647569444444), np.int64(24), np.int64(0))",mean >= 0.1; 95% CI lower > 0
+SCALE_SAFE_ONLY,WS strong_coverage_1pct,True,"(np.float64(0.16327582465277776), np.float64(0.13549533420138887), np.float64(0.19121771918402775), np.int64(24), np.int64(0))",mean >= 0.03; 95% CI lower > 0
+SCALE_SAFE_ONLY,WS weak_local_ap,True,"(np.float64(0.004203100263046451), np.float64(-0.0053185206127236515), np.float64(0.01504401897405141), np.int64(12), np.int64(12))",95% CI lower >= -0.02
+SCALE_SAFE_ONLY,WS vus_pr,True,"(np.float64(0.012213395685294845), np.float64(0.00162664522316535), np.float64(0.0225245393734661), np.int64(16), np.int64(8))",95% CI lower >= -0.02
+SCALE_SAFE_ONLY,WS far_point_1pct,False,"(np.float64(0.042340815242738396), np.float64(0.03218752353201987), np.float64(0.053706934707452886), np.int64(24), np.int64(0))",95% CI upper <= 0.01
+SCALE_SAFE_ONLY,WS fa_ep_per_1k_1pct,False,"(np.float64(0.3761574074074074), np.float64(0.2531828703703704), np.float64(0.4967206790123457), np.int64(22), np.int64(1))",95% CI upper <= 0.25
+SCALE_SAFE_ONLY,S strong_coverage_1pct,True,"(np.float64(0.15294053819444445), np.float64(0.12418484157986112), np.float64(0.18147922092013888), np.int64(24), np.int64(0))",95% CI lower >= -0.05
+SCALE_SAFE_ONLY,S shift128_inner64_coverage_1pct,True,"(np.float64(0.3967013888888889), np.float64(0.3209581163194445), np.float64(0.47243923611111116), np.int64(24), np.int64(0))",95% CI lower >= -0.05
+SCALE_SAFE_ONLY,N0 far_point_1pct,True,"(np.float64(0.0), np.float64(0.0), np.float64(0.0), np.int64(0), np.int64(0))","full 95% CI in [-0.005, 0.005]"
+SCALE_SAFE_ONLY,N0 fa_ep_per_1k_1pct,True,"(np.float64(0.0), np.float64(0.0), np.float64(0.0), np.int64(0), np.int64(0))","full 95% CI in [-0.25, 0.25]"
+SCALE_SAFE_ONLY,N0 candidate mean FAR,True,0.01189236111111111,candidate mean <= 0.02
+SCALE_SAFE_ONLY,N1 far_point_1pct,True,"(np.float64(0.0), np.float64(0.0), np.float64(0.0), np.int64(0), np.int64(0))","full 95% CI in [-0.005, 0.005]"
+SCALE_SAFE_ONLY,N1 fa_ep_per_1k_1pct,True,"(np.float64(0.0), np.float64(0.0), np.float64(0.0), np.int64(0), np.int64(0))","full 95% CI in [-0.25, 0.25]"
+SCALE_SAFE_ONLY,N1 candidate mean FAR,True,0.00888310185185185,candidate mean <= 0.02
+SCALE_SAFE_ONLY,BEN_LVL far_point_1pct,False,"(np.float64(0.009809027777777778), np.float64(0.00384837962962963), np.float64(0.017361111111111115), np.int64(15), np.int64(0))",95% CI upper <= 0.01
+SCALE_SAFE_ONLY,BEN_LVL fa_ep_per_1k_1pct,False,"(np.float64(0.28935185185185186), np.float64(0.08680555555555554), np.float64(0.5497685185185185), np.int64(8), np.int64(1))",95% CI upper <= 0.5
+SCALE_SAFE_ONLY,BEN_LVL candidate mean FAR,True,0.02682291666666667,candidate mean <= 0.05
+SCALE_SAFE_ONLY,BEN_LVL candidate episodes,True,2.1412037037037037,candidate mean <= 3.5 episodes/1k
+SCALE_SAFE_ONLY,BEN_AMP far_point_1pct,True,"(np.float64(0.0), np.float64(0.0), np.float64(0.0), np.int64(0), np.int64(0))",95% CI upper <= 0.01
+SCALE_SAFE_ONLY,BEN_AMP fa_ep_per_1k_1pct,True,"(np.float64(0.0), np.float64(0.0), np.float64(0.0), np.int64(0), np.int64(0))",95% CI upper <= 0.5
+SCALE_SAFE_ONLY,BEN_AMP candidate mean FAR,True,0.011429398148148149,candidate mean <= 0.05
+SCALE_SAFE_ONLY,BEN_AMP candidate episodes,True,1.0706018518518519,candidate mean <= 3.5 episodes/1k
+SCALE_SAFE_PRESERVE_DET_TRIM_NUM,WS shift128_inner64_coverage_1pct,True,"(np.float64(0.4036458333333333), np.float64(0.3304036458333333), np.float64(0.4778645833333333), np.int64(24), np.int64(0))",mean >= 0.1; 95% CI lower > 0
+SCALE_SAFE_PRESERVE_DET_TRIM_NUM,WS strong_coverage_1pct,True,"(np.float64(0.1668023003472222), np.float64(0.1388617621527778), np.float64(0.19474283854166666), np.int64(24), np.int64(0))",mean >= 0.03; 95% CI lower > 0
+SCALE_SAFE_PRESERVE_DET_TRIM_NUM,WS weak_local_ap,True,"(np.float64(0.005795749727317334), np.float64(-0.004331271872524183), np.float64(0.017306627157082886), np.int64(12), np.int64(12))",95% CI lower >= -0.02
+SCALE_SAFE_PRESERVE_DET_TRIM_NUM,WS vus_pr,True,"(np.float64(0.014518937122426584), np.float64(0.003193117458994001), np.float64(0.025594204644880502), np.int64(16), np.int64(8))",95% CI lower >= -0.02
+SCALE_SAFE_PRESERVE_DET_TRIM_NUM,WS far_point_1pct,False,"(np.float64(0.04245072060318256), np.float64(0.03233694430671141), np.float64(0.05374729233725979), np.int64(24), np.int64(0))",95% CI upper <= 0.01
+SCALE_SAFE_PRESERVE_DET_TRIM_NUM,WS fa_ep_per_1k_1pct,False,"(np.float64(0.3737461419753086), np.float64(0.2531225887345679), np.float64(0.4918981481481482), np.int64(22), np.int64(1))",95% CI upper <= 0.25
+SCALE_SAFE_PRESERVE_DET_TRIM_NUM,S strong_coverage_1pct,True,"(np.float64(0.15511067708333334), np.float64(0.1256496853298611), np.float64(0.18424479166666666), np.int64(24), np.int64(0))",95% CI lower >= -0.05
+SCALE_SAFE_PRESERVE_DET_TRIM_NUM,S shift128_inner64_coverage_1pct,True,"(np.float64(0.4006076388888889), np.float64(0.3244303385416667), np.float64(0.47677951388888884), np.int64(24), np.int64(0))",95% CI lower >= -0.05
+SCALE_SAFE_PRESERVE_DET_TRIM_NUM,N0 far_point_1pct,True,"(np.float64(0.0), np.float64(0.0), np.float64(0.0), np.int64(0), np.int64(0))","full 95% CI in [-0.005, 0.005]"
+SCALE_SAFE_PRESERVE_DET_TRIM_NUM,N0 fa_ep_per_1k_1pct,True,"(np.float64(0.0), np.float64(0.0), np.float64(0.0), np.int64(0), np.int64(0))","full 95% CI in [-0.25, 0.25]"
+SCALE_SAFE_PRESERVE_DET_TRIM_NUM,N0 candidate mean FAR,True,0.01189236111111111,candidate mean <= 0.02
+SCALE_SAFE_PRESERVE_DET_TRIM_NUM,N1 far_point_1pct,True,"(np.float64(0.0), np.float64(0.0), np.float64(0.0), np.int64(0), np.int64(0))","full 95% CI in [-0.005, 0.005]"
+SCALE_SAFE_PRESERVE_DET_TRIM_NUM,N1 fa_ep_per_1k_1pct,True,"(np.float64(0.0), np.float64(0.0), np.float64(0.0), np.int64(0), np.int64(0))","full 95% CI in [-0.25, 0.25]"
+SCALE_SAFE_PRESERVE_DET_TRIM_NUM,N1 candidate mean FAR,True,0.00888310185185185,candidate mean <= 0.02
+SCALE_SAFE_PRESERVE_DET_TRIM_NUM,BEN_LVL far_point_1pct,False,"(np.float64(0.009809027777777778), np.float64(0.00384837962962963), np.float64(0.017361111111111115), np.int64(15), np.int64(0))",95% CI upper <= 0.01
+SCALE_SAFE_PRESERVE_DET_TRIM_NUM,BEN_LVL fa_ep_per_1k_1pct,False,"(np.float64(0.28935185185185186), np.float64(0.08680555555555554), np.float64(0.5497685185185185), np.int64(8), np.int64(1))",95% CI upper <= 0.5
+SCALE_SAFE_PRESERVE_DET_TRIM_NUM,BEN_LVL candidate mean FAR,True,0.02682291666666667,candidate mean <= 0.05
+SCALE_SAFE_PRESERVE_DET_TRIM_NUM,BEN_LVL candidate episodes,True,2.1412037037037037,candidate mean <= 3.5 episodes/1k
+SCALE_SAFE_PRESERVE_DET_TRIM_NUM,BEN_AMP far_point_1pct,True,"(np.float64(0.0), np.float64(0.0), np.float64(0.0), np.int64(0), np.int64(0))",95% CI upper <= 0.01
+SCALE_SAFE_PRESERVE_DET_TRIM_NUM,BEN_AMP fa_ep_per_1k_1pct,True,"(np.float64(0.0), np.float64(0.0), np.float64(0.0), np.int64(0), np.int64(0))",95% CI upper <= 0.5
+SCALE_SAFE_PRESERVE_DET_TRIM_NUM,BEN_AMP candidate mean FAR,True,0.011429398148148149,candidate mean <= 0.05
+SCALE_SAFE_PRESERVE_DET_TRIM_NUM,BEN_AMP candidate episodes,True,1.0706018518518519,candidate mean <= 3.5 episodes/1k

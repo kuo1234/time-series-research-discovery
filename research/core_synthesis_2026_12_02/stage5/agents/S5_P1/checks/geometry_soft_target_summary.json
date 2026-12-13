@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "n_series": 289,
+  "n_windows_total": 62637,
+  "all_tail_windows_T_minus_240": true,
+  "mapping": "column j maps to original points s+16j through s+16j+15, inclusive",
+  "soft_target": "mean of the 16 point labels in each column",
+  "boundary_fixture": "PASS; covers first point, column boundaries, and final tail-window point"
+}

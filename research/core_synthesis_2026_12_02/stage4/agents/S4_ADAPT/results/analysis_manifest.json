@@ -1,0 +1,55 @@
+{
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 202712060202,
+  "bootstrap_unit": "group_id; average multiple selected series within a group before resampling",
+  "code_sha256": "d847c649a5da9b6a62592ba010e7a4d6f4ced3690de6e8615635939ccc6998e6",
+  "inputs_sha256": {
+    "manifest": "3ae502adbe19f7bc30ff7bf1d9e54b2bde1a272ca05a6052e7cfa1a8112f7616",
+    "run_manifest": "384a019380cbc9f08bdb6c94008232bd5934cc91d5ebef369ff3fc30603f2d7c",
+    "s4_metrics_harness": "506ea696cfd18b0ec888da99df9ed7206940605ea42b3baa6f6515a7b525ede5",
+    "selection": "9a7649e32d4d931c72512edf5349b184de558f6fab1ff5c9377e921f8c1cfe77"
+  },
+  "n_groups": 59,
+  "n_series": 99,
+  "notes": "DEV-A only. P-only is a readout of the same BASE/P3 patch tokens; no new forward.",
+  "output_sha256": {
+    "event_shape_diagnostics.csv": "dd2e61e9f19344d2d266d2f0eea83f8cc35d1b92df160313bccce828b38ce353",
+    "family_paired_bootstrap.csv": "b6d978e118742455353c10e872d44f5a7bb0e3ec65b8e463f928af1cdaf9d5e4",
+    "overall_paired_bootstrap.csv": "a1faf37ae85c0d9a8fb158ff61c081762436a177300ca06daae6b51d087bb031",
+    "per_series_metrics.csv": "62c531d5d9a20acc2a05e7eb8d3b52cf9b38f6c98cb035c5c73f3d223321aa5f",
+    "ucr_source_family_bootstrap.csv": "04611601e6f53d7d9a9dc48e1fc633e6697c1da6cfbf569361b2216605266905"
+  },
+  "package_versions": {
+    "TSB-AD": "1.5",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "plot_sha256": {
+    "2082f4d7e9a304dbd86f7db5.png": "a63993b7917ac4ff5cb51b8a4fe8f9995b9a2d30c76dafbff8d91aefcaefda25",
+    "3a42a57fdfdf7d920ea1002b.png": "0ae43273ed077eca707c45b9edc07292437be984f2d1460bc7340b0f0c3e7ee0",
+    "45cfb3990e329bec52abf941.png": "f92e89142b43dc481ff816b2241b9de165224d6642b1cf0a1910e1c35efc5e39",
+    "5ce0518f7ec844ef1dc4af8d.png": "4b43302a9b940c9a8071899fbbb33f3aae01f6028fe7c7350ffd10c55cc2f66e",
+    "70f7ad2eafa418fb8ea88985.png": "328c0f7c348cb0bd32306af767022c3f8697b814ae6c11679bb767089ebd505f",
+    "a1c11f594e9576209a59256a.png": "2502d6796adb70206d88d2dc1ef55e87debd3e0c3a7b209150e5bca642ae4b42",
+    "cff7a94bc8056e81a99a57ee.png": "1d4b693fd7f10686cef2fc3a4e70b055e7e67437521e3e806ba0434e685128c5",
+    "ee4d81c8aa70488e42e32669.png": "754793aed8a4b86920cb058f18ef46b69ec5654ec0c1a3c2b3202f5cf027c5df"
+  },
+  "pointwise_seed_mean": "arithmetic mean of P3 s0/s1/s2 point score vectors before computing metrics",
+  "primary_metrics": [
+    "TSB-AD official VUS-PR",
+    "TSB-AD official AUC-PR",
+    "UCR top1 +/-100"
+  ],
+  "sliding_window": "TSB-AD find_length_rank(raw_x.reshape(-1,1), rank=1)",
+  "waveform_plots": [
+    "5ce0518f7ec844ef1dc4af8d.png",
+    "3a42a57fdfdf7d920ea1002b.png",
+    "cff7a94bc8056e81a99a57ee.png",
+    "ee4d81c8aa70488e42e32669.png",
+    "45cfb3990e329bec52abf941.png",
+    "2082f4d7e9a304dbd86f7db5.png",
+    "70f7ad2eafa418fb8ea88985.png",
+    "a1c11f594e9576209a59256a.png"
+  ]
+}

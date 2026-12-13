@@ -1,0 +1,32 @@
+{
+  "batch_pairs": 512,
+  "checkpoint": "/home/p76141495/core2612/S4_LEARN/learned_linear.pt",
+  "checkpoint_sha256": "f3ff1eaf2f8679a4facce47c3199c21ea2f4d81c02f5955c9ab53640dc6a38a9",
+  "epochs_completed": 15,
+  "gpu": {
+    "available_gib": 99,
+    "cuda_free_gib": 66.591,
+    "device": "NVIDIA GB10",
+    "fraction": 0.08
+  },
+  "pairs_per_epoch": 393216,
+  "sampled_pair_pool_sha256": "a8820483c96760e51625db145a0dec7807d808e32cbedee1b8dc0300d29cabef",
+  "seed": 202712060601,
+  "train_data_sha256": "45a0ffaa390891e90f794161e0eee7a803b6885305d205d3a4c95bb40dd6a658",
+  "train_gpu_seconds": 35.18,
+  "train_sequences": 398,
+  "train_sequences_with_pairs": 398,
+  "train_token_manifest_sha256": "3d38001840e4fab5f385762b9d30b9364abbdc8557ce9b8efeba624952c24cc6",
+  "train_wall_seconds": 35.18,
+  "train_windows": 71869,
+  "versions": {
+    "Pillow": "12.0.0",
+    "matplotlib": "3.10.7",
+    "numpy": "1.26.4",
+    "open_clip_torch": "3.2.0",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.16.3",
+    "torch": "2.13.0"
+  }
+}

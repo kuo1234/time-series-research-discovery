@@ -1,0 +1,11 @@
+name,group,stratum,crop,sorted_position0
+001_NAB_id_1_Facility_tr_1007_1st_2014,G8538f9ad21a7,MULTI,False,0
+094_WSD_id_66_WebService_tr_3309_1st_3914,G612a26a519dd,MULTI,False,29
+153_Stock_id_5_Finance_tr_500_1st_1,G600c83d70825,MULTI,False,58
+236_SED_id_3_Medical_tr_3740_1st_3840,G19df16fbbaf4,MULTI,False,87
+310_UCR_id_8_HumanActivity_tr_2631_1st_8285,G013b81115915,UCR,False,116
+397_UCR_id_95_Medical_tr_1830_1st_4675,G3053d608d51f,UCR,False,145
+513_UCR_id_211_Medical_tr_9967_1st_26929,Gdfbacc53f195,UCR,False,174
+611_YAHOO_id_61_Synthetic_tr_500_1st_623,G0156fd66139d,MULTI,False,203
+690_YAHOO_id_140_WebService_tr_500_1st_696,G7ed92e96c988,MULTI,False,232
+757_YAHOO_id_207_WebService_tr_500_1st_33,G2bca722ef325,MULTI,False,261

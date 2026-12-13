@@ -1,0 +1,86 @@
+{
+  "actions": {
+    "cpu_token_score_scorer": "P-only OEWK; frozen-token inputs; CPU torch",
+    "cpu_training": "ridge + logistic, LOBO by base",
+    "gpu_seconds": 0.0,
+    "gpu_training_seconds": 0.0,
+    "new_encode": 0,
+    "new_viT_forward": 0
+  },
+  "agent": "S2F_repr",
+  "analysis_script_sha256": "deda70071825da2e99aceb7f2e84a24062b657f66b11458b6dd15853b9693270",
+  "data_scope": "exposed DEV only: 6 bases, 144 P1 token cases; 108 I1 c-tilde pairs",
+  "elapsed_cpu_wall_seconds": 129.61469435691833,
+  "input_sha256": "b4dcd4247748ec3cb4e6205a54d5e5fda0e414b076fc89942f4e63ac70d03dca",
+  "limitations": [
+    "c-tilde supervision is present only on S/WS and itself removes strong-event content.",
+    "inference uses only held-out tokens, but training targets are counterfactual c-tilde deltas that may remove desired strong-event evidence; generalization is unverified.",
+    "6-base LOBO is exposed DEV exploration; no independent confirmation."
+  ],
+  "logistic": {
+    "C": 0.1,
+    "max_iter": 250,
+    "solver": "lbfgs"
+  },
+  "metadata_sha256": {
+    "AR2_202612010001.json": "3f038ff8bcc0a6d9f3e540b3247a04fef5fd07824f26b9c107a2909f5fa143b7",
+    "AR2_202612010002.json": "a719bc99607a131701859906f5b44243f144f94173c3c02401b3dd86f69cf8f6",
+    "RWS_202612010001.json": "067fc98ff46fc70250e909813a997b99ae6c517b7e0e5108a1d594680fbe7d88",
+    "RWS_202612010002.json": "b7e87ab55d4706c48211752155f9cf05b272b8af17ecc49e7cdc51067a8e594b",
+    "SEAS_202612010001.json": "4d7325f206cc3185d27e389c225eec5295a6dd424ef924105cf4bdd8dc65d4b6",
+    "SEAS_202612010002.json": "908bdc74d94b6841f0d76e17ca4ee54187de71e808d4836cf5e0e94922fefb2d"
+  },
+  "output_sha256": {
+    "ctilde_prediction_lobo.csv": "b3466050e041a639004f466d59f1d3fc56fc53aa1251b59b48921e5bd89004a2",
+    "ctilde_prediction_summary.csv": "7db2ad4d1f5e3b5ecb4798059671e6563b7ba604778236ea3677e1efad5f685e",
+    "halo_long_probe_lobo.csv": "8173f5011ba99ce0e917c0490388b4f19ed1fbed89fc94806e92f3c1b74719f1",
+    "halo_long_probe_summary.csv": "5df35d9c1c4d70c380b6c1baf83a40838ba437c8133cb78b3cb13f0ec7c45aa5",
+    "token_score_conditions.csv": "7b2d1a7723c1d98b112d52d6c4bc16e567f02acf8edbc9e107f5bce97116a28d",
+    "token_score_paired_deltas.csv": "c5766e70dc2a11ed0fdb2154132f773cf29cb743014e7fb5960c5cadac7694aa",
+    "token_score_parity.json": "ccf25ffb286746033bd24aa89407980addee554c48811d3387094fcd316e5017",
+    "token_score_scale.csv": "163f086bb4dbedf6a1314af42a526c27090b43ae54ee5443c4be95b053b17bc2",
+    "token_score_summary.csv": "722033700814185e7569e406fff5596c6aa50672e584c50f0e095f1dd8e4e7bf",
+    "token_score_thresholds.csv": "b3dce0c0ec29af4f4c2bb7c492d92564271f8e7fd698eedc9117aa0502b326fe",
+    "unified_routing_displacement.csv": "ebd7c134fca5e2a0f8542f6f7e9302a583020a52e39aa3c7f7b514cdb88e2e94"
+  },
+  "plan_sha256": "c959140284074d4b8a66df7c666c85b3c16a44f5c6889b1bda1249017f0136f0",
+  "projection_dim_each_view": 32,
+  "ridge_alpha": "0.01 * number of training token samples after input standardization",
+  "runtime_contract": "same learned global+tile transform evaluated on all N0/N1/BEN/W/S/WS; no c-tilde presence router",
+  "score_input_sha256": {
+    "/home/p76141495/i102/out/phase2/scores.npz": "ee15295173a3f6c2a53520294a17b65d2a8fb996afa06ed9712c2af2f2e82c17",
+    "/home/p76141495/i96_r1/p1/scoring_final/scores/AR2_202612010001.npz": "34ef4ef528520615d4dece9a635612e275170ef44d5163cfd5e570bdef1adea0",
+    "/home/p76141495/i96_r1/p1/scoring_final/scores/AR2_202612010002.npz": "e0df55893e2d1dc54a4653e25f7a7c674b74bdfcec4aef78156b98e1ebb62e00",
+    "/home/p76141495/i96_r1/p1/scoring_final/scores/RWS_202612010001.npz": "f4049ef0decd9fb40abb467648dadf4ab301c3add09318ca36b63dd695432fc9",
+    "/home/p76141495/i96_r1/p1/scoring_final/scores/RWS_202612010002.npz": "5c622a365c249f2bc229bc1f5cb439355d4d145132fdae79d1b33f3b3acf508f",
+    "/home/p76141495/i96_r1/p1/scoring_final/scores/SEAS_202612010001.npz": "d157c5206761c1b225745251076245d4a181816848b6de613d263e17bf39a7f8",
+    "/home/p76141495/i96_r1/p1/scoring_final/scores/SEAS_202612010002.npz": "2613484b95dfad38426f5d743d93ecb540ec126c5346491c3867825315d10659"
+  },
+  "score_replay": {
+    "candidate": "LOBO ridge prediction of projected (c_tilde - c) token delta, lifted through the same orthonormal 32-D basis",
+    "candidates": [
+      "CORR_MEAN_P",
+      "CORR_GLOBAL_P",
+      "CORR_GLOBAL_TILE_P",
+      "FUSE_CORR_TILE_P"
+    ],
+    "controls": [
+      "BASE_P",
+      "TILE_P",
+      "ZFUSE_P",
+      "LMP",
+      "TILE",
+      "ZFUSE"
+    ],
+    "evaluation": "frozen P-only OEWK score_grid; same transform on all 144 conditions; no condition router",
+    "threshold": "each arm separately calibrated at 1% and 2% on other-five-base pooled N0/N1 points"
+  },
+  "seed": 20261203,
+  "self_test": "PASS",
+  "versions": {
+    "numpy": "1.26.4",
+    "python": "3.12.3",
+    "scikit_learn": "1.7.2",
+    "scipy": "1.16.3"
+  }
+}

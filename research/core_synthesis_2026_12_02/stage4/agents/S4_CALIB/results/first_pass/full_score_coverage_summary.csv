@@ -1,0 +1,5 @@
+stratum,n_groups,n_series,macro_group_test_point_score_coverage,macro_group_normal_test_score_coverage,macro_group_test_event_score_coverage,n_test_events,n_test_events_with_score_support
+UCR,18,75,1.0,1.0,1.0,76,76
+MULTI,75,77,1.0,1.0,1.0,428,428
+NONUCR,18,18,1.0,1.0,1.0,24,24
+ALL,111,170,1.0,1.0,1.0,528,528

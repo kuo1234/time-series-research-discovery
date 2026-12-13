@@ -1,0 +1,5 @@
+                               criterion  pass     delta        lo        hi  pos  neg
+                     H5.1 UCR VUS > BASE False -0.131190 -0.213725 -0.057407    7   20
+H5.2 UCR event recall > BASE (secondary)  True  0.379310  0.172414  0.586207   12    1
+    H5.3 UCR local AP > BASE (secondary) False -0.131692 -0.202426 -0.067291    4   20
+H5.4 UCR VUS vs SHARP_ONLY (descriptive)  True  0.215223  0.129236  0.314061   25    4

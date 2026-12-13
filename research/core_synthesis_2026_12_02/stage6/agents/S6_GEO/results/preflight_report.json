@@ -1,0 +1,94 @@
+{
+  "tolerances": {
+    "token_rel_l2_max": 0.005,
+    "token_min_cosine": 0.999,
+    "grid_patch_abs_max": 0.002,
+    "grid_spearman_min": 0.999,
+    "vus_abs_max_vs_p5_baseline": 0.02
+  },
+  "series": [
+    {
+      "series": "326_UCR_id_24_Medical_tr_1875_1st_4187",
+      "stratum": "UCR",
+      "n_windows": 123,
+      "token_max_abs_diff": 0.0078125,
+      "token_rel_l2_max": 6.201583164511248e-05,
+      "token_min_cosine": 0.9999997615814209,
+      "token_parity_pass": true,
+      "grid_x30_patch_max_abs": 0.00013151764869689941,
+      "readout_x30_spearman": 0.9999987984966415,
+      "grid_x30_pass": true,
+      "grid_k3_patch_max_abs": 0.00013658404350280762,
+      "readout_k3_spearman": 0.9999996598836133,
+      "grid_k3_pass": true,
+      "vus_mine_G0_x30": 0.9264204267790233,
+      "vus_p5_PCW_x30_kuo": 0.9264204267790233,
+      "vus_S4_BENCH_PCW_x30": 0.9264204267790233,
+      "vus_abs_diff_vs_p5": 0.0,
+      "vus_abs_diff_vs_S4_BENCH": 0.0,
+      "vus_pass_vs_p5": true
+    },
+    {
+      "series": "001_NAB_id_1_Facility_tr_1007_1st_2014",
+      "stratum": "MULTI",
+      "n_windows": 65,
+      "token_max_abs_diff": 0.0078125,
+      "token_rel_l2_max": 6.372774805640802e-05,
+      "token_min_cosine": 0.9999997615814209,
+      "token_parity_pass": true,
+      "grid_x30_patch_max_abs": 0.00043779611587524414,
+      "readout_x30_spearman": 0.9999930188840553,
+      "grid_x30_pass": true,
+      "grid_k3_patch_max_abs": 0.0005922615528106689,
+      "readout_k3_spearman": 0.9999968054134961,
+      "grid_k3_pass": true,
+      "vus_mine_G0_x30": 0.7528286986196084,
+      "vus_p5_PCW_x30_kuo": 0.7530200543354031,
+      "vus_S4_BENCH_PCW_x30": 0.6449932194897426,
+      "vus_abs_diff_vs_p5": 0.00019135571579464994,
+      "vus_abs_diff_vs_S4_BENCH": 0.1078354791298658,
+      "vus_pass_vs_p5": true
+    },
+    {
+      "series": "019_NAB_id_19_Facility_tr_1007_1st_1171",
+      "stratum": "NONUCR",
+      "n_windows": 65,
+      "token_max_abs_diff": 0.0078125,
+      "token_rel_l2_max": 6.252558523556218e-05,
+      "token_min_cosine": 0.9999997615814209,
+      "token_parity_pass": true,
+      "grid_x30_patch_max_abs": 0.0001430511474609375,
+      "readout_x30_spearman": 0.9999915556069777,
+      "grid_x30_pass": true,
+      "grid_k3_patch_max_abs": 0.00016498565673828125,
+      "readout_k3_spearman": 0.9999963017765003,
+      "grid_k3_pass": true,
+      "vus_mine_G0_x30": 0.6231612625111983,
+      "vus_p5_PCW_x30_kuo": 0.6232103131132309,
+      "vus_S4_BENCH_PCW_x30": 0.618062457129301,
+      "vus_abs_diff_vs_p5": 4.905060203264089e-05,
+      "vus_abs_diff_vs_S4_BENCH": 0.005098805381897331,
+      "vus_pass_vs_p5": true
+    }
+  ],
+  "device": "NVIDIA RTX A6000",
+  "torch": "2.13.0+cu130",
+  "b_bitwise_checks": {
+    "bs64": {
+      "runner_b_equals_e1_b_alone": true,
+      "runner_a_equals_e1_a_alone": true,
+      "e1_b_equals_manual_rederivation": true,
+      "b_vs_manual_max_abs": 0.0
+    },
+    "bs8": {
+      "runner_b_equals_e1_b_alone": true,
+      "runner_a_equals_e1_a_alone": true,
+      "e1_b_equals_manual_rederivation": true,
+      "b_vs_manual_max_abs": 0.0
+    },
+    "a_equals_lab_enc_tokens_bs64": true,
+    "a_vs_lab_enc_max_abs": 0.0,
+    "a_vs_b_max_abs_difference_sanity": 37.64181137084961
+  },
+  "overall_pass": true
+}

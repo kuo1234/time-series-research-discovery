@@ -1,0 +1,9 @@
+{
+  "max_abs": 1.1409041084098348e-07,
+  "mean_abs": 1.2101290126907616e-08,
+  "n_checks": 288,
+  "n_conditions": 144,
+  "passed": true,
+  "seconds": 6.182149410247803,
+  "tolerance": 1e-05
+}

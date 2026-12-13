@@ -1,0 +1,103 @@
+{
+  "source": "S4_BENCH/out/dev_core_parity_v1/vit4ts; two real artifact meta_json records read from kuo on 2026-12-10",
+  "samples": [
+    {
+      "id": "UCR2021::001_UCR_Anomaly_DISTORTED1sddb40_35000_52000_52620",
+      "dataset": "UCR-Archive-2021",
+      "series_length": 79740,
+      "code_sha256": "e72390dbbb38ac27dbff764d121f42fbf0d92495f0cb8a02aa8d1a03f5e90556",
+      "upstream_commit": "0be0fc5",
+      "weights_sha256": "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba",
+      "render_settings": {
+        "window": 240,
+        "stride": 60,
+        "marker_size": 0.1,
+        "memory_policy": "exact_all_refs",
+        "image_sha256": "6bad24ab035b0b5396281b2360ef35d826742770babc5ec98113ad9d56bc11f7",
+        "n_views": 1326,
+        "reference_rule": "all views when n_views <= 1500; otherwise 1500 unique indices from np.linspace(0, n_views-1, 1500, dtype=int64)"
+      },
+      "scoring_blocks": {
+        "image_batch_size": 32,
+        "query_batch": 48,
+        "reference_batch": 512
+      },
+      "scoring_matmul": "ieee_fp32",
+      "arm_profile": "dev_core",
+      "memory_fraction": 0.08,
+      "gpu_runtime_policy": {
+        "max_s4_bench_processes": 4,
+        "max_s4_gpu_processes": 6,
+        "max_total_gpu_processes": 6,
+        "memory_fraction": 0.08,
+        "min_available_gib": 20,
+        "name": "owner_updated_vllm_released",
+        "s4_bench_processes_before_start": 0,
+        "s4_gpu_processes_before_start": 0,
+        "total_gpu_processes_before_start": 0,
+        "vllm_present": false
+      },
+      "package_versions": {
+        "Pillow": "12.0.0",
+        "matplotlib": "3.10.7",
+        "numpy": "1.26.4",
+        "open_clip_torch": "3.2.0",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3",
+        "torch": "2.13.0"
+      },
+      "code_dependencies_sha256": {
+        "s4_nuisance.py": "8488847f4a265b5fa0ca4491156e96693df5b8ef308f544a9d4b6e218b10880d"
+      }
+    },
+    {
+      "id": "TSBADU::170_MITDB_id_1_Medical_tr_17675_1st_17775",
+      "dataset": "TSB-AD-U",
+      "series_length": 499980,
+      "code_sha256": "e72390dbbb38ac27dbff764d121f42fbf0d92495f0cb8a02aa8d1a03f5e90556",
+      "upstream_commit": "0be0fc5",
+      "weights_sha256": "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba",
+      "render_settings": {
+        "window": 240,
+        "stride": 60,
+        "marker_size": 0.1,
+        "memory_policy": "uniform_1500_refs",
+        "image_sha256": "ffb5e835ab6b59c068395ba43fdeae9451642ec39caa4b93b718180dd3568e3a",
+        "n_views": 8330,
+        "reference_rule": "all views when n_views <= 1500; otherwise 1500 unique indices from np.linspace(0, n_views-1, 1500, dtype=int64)"
+      },
+      "scoring_blocks": {
+        "image_batch_size": 32,
+        "query_batch": 48,
+        "reference_batch": 512
+      },
+      "scoring_matmul": "ieee_fp32",
+      "arm_profile": "dev_core",
+      "memory_fraction": 0.08,
+      "gpu_runtime_policy": {
+        "max_s4_bench_processes": 4,
+        "max_s4_gpu_processes": 6,
+        "max_total_gpu_processes": 6,
+        "memory_fraction": 0.08,
+        "min_available_gib": 20,
+        "name": "owner_updated_vllm_released",
+        "s4_bench_processes_before_start": 0,
+        "s4_gpu_processes_before_start": 0,
+        "total_gpu_processes_before_start": 0,
+        "vllm_present": false
+      },
+      "package_versions": {
+        "Pillow": "12.0.0",
+        "matplotlib": "3.10.7",
+        "numpy": "1.26.4",
+        "open_clip_torch": "3.2.0",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3",
+        "torch": "2.13.0"
+      },
+      "code_dependencies_sha256": {
+        "s4_nuisance.py": "8488847f4a265b5fa0ca4491156e96693df5b8ef308f544a9d4b6e218b10880d"
+      }
+    }
+  ]
+}

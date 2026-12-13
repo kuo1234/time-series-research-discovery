@@ -1,0 +1,10 @@
+W2Q_GPU_RESERVATION={"active_pids": [239413], "fractions_by_pid": {"239413": {"fraction": 0.25, "source": "fallback"}}, "gpu_pids": [239413], "maximum_fraction": 0.95, "reservation_fraction": 0.08, "reservation_ram_free_gib": 24, "reservation_slot": 3, "total_fraction": 0.25}
+Traceback (most recent call last):
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_build_materials.py", line 456, in <module>
+    main()
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_build_materials.py", line 438, in main
+    result = build_assets(
+             ^^^^^^^^^^^^^
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_build_materials.py", line 334, in build_assets
+    raise FileExistsError(f"refusing to overwrite W2-Q group assets: {path}")
+FileExistsError: refusing to overwrite W2-Q group assets: /mnt/wsl/HDD/p76141495/s6_w2q_20261210/intervention_assets/materials/G013b81115915.npz

@@ -1,0 +1,206 @@
+{
+  "checks": {
+    "model_arms": {
+      "device": "cpu",
+      "labels_read": false,
+      "metrics_computed": false,
+      "model_arms": {
+        "APP": {
+          "gate_shape": null,
+          "logits_shape": [
+            2,
+            240
+          ],
+          "parameter_count": {
+            "total": 515201,
+            "trainable": 515201
+          }
+        },
+        "EGR-RR": {
+          "gate_shape": [
+            2,
+            15,
+            6
+          ],
+          "logits_shape": [
+            2,
+            240
+          ],
+          "parameter_count": {
+            "total": 536808,
+            "trainable": 536808
+          }
+        },
+        "EGR-old": {
+          "gate_shape": [
+            2,
+            15,
+            5
+          ],
+          "logits_shape": [
+            2,
+            240
+          ],
+          "parameter_count": {
+            "total": 531238,
+            "trainable": 531238
+          }
+        },
+        "RR-gate-only": {
+          "gate_shape": [
+            2,
+            15,
+            5
+          ],
+          "logits_shape": [
+            2,
+            240
+          ],
+          "parameter_count": {
+            "total": 534054,
+            "trainable": 534054
+          }
+        },
+        "RR-shuffle": {
+          "gate_shape": [
+            2,
+            15,
+            6
+          ],
+          "logits_shape": [
+            2,
+            240
+          ],
+          "parameter_count": {
+            "total": 536808,
+            "trainable": 536808
+          }
+        }
+      },
+      "rr_shuffle_seed_rule": "20261211 + sequence_index",
+      "status": "PASS_SYNTHETIC_FORWARD_ONLY",
+      "training_performed": false
+    },
+    "nonlearning_arms": {
+      "fuse2_point_shape": [
+        600
+      ],
+      "labels_read": false,
+      "lbo_k3_grid_shape": [
+        6,
+        225
+      ],
+      "lbo_k3_readout_interface": "lab.readout(grid, starts, T, W=240)",
+      "metrics_computed": false,
+      "parameter_count": 0,
+      "status": "PASS_SYNTHETIC_NONLEARNING_SHAPES",
+      "td_k3_grid_shape": [
+        6,
+        225
+      ],
+      "td_k3_readout_interface": "lab.readout(grid, starts, T, W=240)"
+    },
+    "old_transform_store": {
+      "batch_shapes": [
+        [
+          1,
+          15,
+          896
+        ],
+        [
+          1,
+          15,
+          8
+        ],
+        [
+          1,
+          240,
+          4
+        ],
+        [
+          1,
+          15
+        ],
+        [
+          1,
+          12
+        ]
+      ],
+      "status": "PASS_P4_OLD_TRANSFORM_STORE_SYNTHETIC_BATCH",
+      "store_class": "OldTransformStore"
+    },
+    "p_ref": {
+      "arms": [
+        "A",
+        "B1",
+        "C5",
+        "D5",
+        "F5",
+        "F8",
+        "E5",
+        "A0"
+      ],
+      "clean_pcw_fit_windows": 26,
+      "labels_read": false,
+      "metrics_computed": false,
+      "perturbation_seed_rule": "20261212 + 100*group_index + slot",
+      "purity_checks_performed": false,
+      "query_shapes": [
+        "spike",
+        "level",
+        "frequency"
+      ],
+      "query_start": 1500,
+      "real_sequences_encoded": false,
+      "reference_slots": 22,
+      "status": "PASS_SYNTHETIC_PREF_RENDER_AND_TOKEN_SHAPES",
+      "synthetic_profile_shapes": {
+        "PCW": {
+          "k3_query": [
+            225
+          ],
+          "x30_query": [
+            225
+          ]
+        },
+        "RAW": {
+          "k3_query": [
+            225
+          ],
+          "x30_query": [
+            225
+          ]
+        }
+      },
+      "synthetic_query_shape": [
+        1,
+        225,
+        896
+      ],
+      "synthetic_reference_shape": [
+        22,
+        225,
+        896
+      ]
+    },
+    "rr_features": {
+      "feature_count": 40,
+      "features_shape": [
+        4,
+        15,
+        40
+      ],
+      "sequence_context_shape": [
+        4
+      ],
+      "status": "PASS_SYNTHETIC_RR_FEATURE_SHAPES",
+      "valid_windows": 4
+    }
+  },
+  "external_data_accessed": false,
+  "labels_read": false,
+  "metrics_computed": false,
+  "real_sequences_encoded": false,
+  "status": "PASS_ALL_SYNTHETIC_CHECKS",
+  "training_performed": false
+}

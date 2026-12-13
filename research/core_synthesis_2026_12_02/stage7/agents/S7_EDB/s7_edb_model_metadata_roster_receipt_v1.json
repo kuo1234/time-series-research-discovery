@@ -1,0 +1,45 @@
+{
+  "builder_sha256": "99ac275cd4b803627e5bd68dcbe443c86a81345990bf3a188e6ac77eb0478a1c",
+  "contains_label_contract_fields": false,
+  "contains_label_valid_record_list": false,
+  "created_at_utc": "2026-12-10T07:58:19Z",
+  "historical_development_exposure_counts": {
+    "EXPOSED": 0,
+    "UNKNOWN": 89
+  },
+  "input_export": "custodian_roster_export_v1.json",
+  "input_export_sha256": "8b01c8b8b88209d304854e6bd6325910cc91206934f4c52d4cc8202c8b569e69",
+  "metadata_qualified_records": 89,
+  "metadata_qualified_subject_groups": 78,
+  "model_roster_sha256": "32a8636a0f1113529f657b06b23050ed876b83bedc6c11f41e5796159cedf8e7",
+  "record_length_samples": 1800000,
+  "roster_schema_version": "S7_EDB_MODEL_METADATA_ROSTER_V1",
+  "sampling_hz": 250.0,
+  "schema_version": "S7_EDB_ROSTER_RECEIPT_V1",
+  "segment_length_samples": 40000,
+  "segments_per_record": 45,
+  "selection_lineage_status": "UNKNOWN",
+  "selection_pool_edb_derived_content_basis": "Known QTDB-derived members are excluded; six LTSTDB-stem UCR members and one TSB-LTDB-family member remain in the 589 pool, and their record-level EDB crosswalk is unresolved.",
+  "selection_pool_lineage_assessment": {
+    "known_qtdb_derived_members_retained": 0,
+    "selection_pool_edb_derived_content": "UNKNOWN",
+    "unresolved_ltstdbs_members_retained": 6,
+    "unresolved_tsb_ltdb_members_retained": 1
+  },
+  "selection_pool_lineage_status": "UNKNOWN",
+  "signal_index": 0,
+  "source_sha256": {
+    "custodian_export": {
+      "custody_header_schema_sha256": "1948710cdd73ca2366628724a0cb87ba7b54eeafd9e9d32b2695933324b7cf9a",
+      "custody_metadata_roster_receipt_sha256": "5d27be6fb001e035346fda2895da0680dfd68b7946ffa64b9b58c9abf1784b6f",
+      "custody_metadata_roster_sha256": "00486a36435331da23bf51433af6820fb29d15dca0600b4f89adad7b11180c27",
+      "custody_records_inventory_sha256": "777bc439274b078f2545b79d44cb85384912ec8045cd77bfc46fae0b3a332266"
+    },
+    "p5_lineage_exclusion_manifest_sha256": "50bbd140ba2d78fdf6f34a89aa5343cdaefd14ef71ea477c3cde5d2321973142",
+    "stage4_dev_manifest_sha256": "3ae502adbe19f7bc30ff7bf1d9e54b2bde1a272ca05a6052e7cfa1a8112f7616",
+    "stage4_groups_manifest_sha256": "24bc7a86fbdbeb32b117414389cd330461086b15b5dc476abbf74c877620fa29",
+    "stage5_exposure_graph_sha256": "f0dcbc8591aee813ebc990abb3f6736d220b842c23f1d8f2d008cefec43d7816",
+    "stage5_exposure_status_sha256": "c2190effee75b678fb5d62a13663d2ad9f44c082a20a07aaf5b98fba55958b7f",
+    "stage7_preregistration_sha256": "1ac9dec55b9a942aee0710e4990ab644ab67b2f143bc57266bd410a2019c09c4"
+  }
+}

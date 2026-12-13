@@ -1,0 +1,584 @@
+{
+  "agent": "S4_ROBUST",
+  "purpose": "E20 local-only series remote cache fill",
+  "started_utc": "2026-12-07T08:47:02.933876+00:00",
+  "finished_utc": "2026-12-07T09:03:29.525747+00:00",
+  "device": "cuda",
+  "slot_lock": "/home/p76141495/core2612/S4_LEDGER/gpu_slot4.lock",
+  "authorized_series": 41,
+  "existing_cache_series": 2,
+  "encoded_series": 39,
+  "encoded_names": [
+    "169_Daphnet_id_1_HumanActivity_tr_9693_1st_20732",
+    "275_IOPS_id_16_WebService_tr_1482_1st_1582",
+    "221_LTDB_id_6_Medical_tr_500_1st_26",
+    "224_LTDB_id_9_Medical_tr_4456_1st_4556",
+    "176_MITDB_id_7_Medical_tr_6232_1st_6332",
+    "003_NAB_id_3_WebService_tr_1362_1st_1462",
+    "302_Power_id_1_Facility_tr_7685_1st_7785",
+    "234_SED_id_1_Medical_tr_3740_1st_3840",
+    "181_SMD_id_4_Facility_tr_5000_1st_15144",
+    "182_SMD_id_5_Facility_tr_7174_1st_21230",
+    "203_SMD_id_26_Facility_tr_7174_1st_21230",
+    "240_SVDB_id_4_Medical_tr_18462_1st_18562",
+    "242_SVDB_id_6_Medical_tr_10726_1st_10826",
+    "251_SVDB_id_15_Medical_tr_5421_1st_5521",
+    "254_SVDB_id_18_Medical_tr_30824_1st_30924",
+    "156_Stock_id_8_Finance_tr_500_1st_24",
+    "163_Stock_id_15_Finance_tr_500_1st_3",
+    "168_Stock_id_20_Finance_tr_500_1st_1",
+    "155_Stock_id_7_Finance_tr_500_1st_18",
+    "267_IOPS_id_8_WebService_tr_1534_1st_1882",
+    "217_LTDB_id_2_Medical_tr_500_1st_266",
+    "223_LTDB_id_8_Medical_tr_4456_1st_4556",
+    "172_MITDB_id_3_Medical_tr_27274_1st_27374",
+    "110_WSD_id_82_WebService_tr_500_1st_375",
+    "006_NAB_id_6_Traffic_tr_2579_1st_5839",
+    "235_SED_id_2_Medical_tr_2499_1st_3840",
+    "236_SED_id_3_Medical_tr_3740_1st_3840",
+    "178_SMD_id_1_Facility_tr_6000_1st_10609",
+    "201_SMD_id_24_Facility_tr_7174_1st_21230",
+    "237_SVDB_id_1_Medical_tr_11587_1st_11687",
+    "241_SVDB_id_5_Medical_tr_11587_1st_11687",
+    "245_SVDB_id_9_Medical_tr_12607_1st_12707",
+    "253_SVDB_id_17_Medical_tr_17803_1st_17903",
+    "153_Stock_id_5_Finance_tr_500_1st_1",
+    "162_Stock_id_14_Finance_tr_500_1st_4",
+    "167_Stock_id_19_Finance_tr_500_1st_7",
+    "149_Stock_id_1_Finance_tr_500_1st_7",
+    "160_Stock_id_12_Finance_tr_500_1st_14",
+    "165_Stock_id_17_Finance_tr_500_1st_7"
+  ],
+  "n_forward": 17120,
+  "prior_authorized_forwards": 0,
+  "cumulative_authorized_forwards": 17120,
+  "forward_cap": 18000,
+  "cache_dir": "/home/p76141495/core2612/S4_MAIN/lab_remote/cache",
+  "whitelist_sha256": "c32b02f694e565014f388ac1324be81dd95777c143dcffe23a2bc1de46088e67",
+  "metadata_sha256": "7089885e41384d712b02d80facc3b2cee09428646aecab6f57a38a2eb2c0f029",
+  "cache_records": [
+    {
+      "series": "169_Daphnet_id_1_HumanActivity_tr_9693_1st_20732",
+      "n_forward": 644,
+      "inputs_sha256": "44df9ee4f7078628e81320e5dcbd301870ec069f067601748cad3fc192b01875",
+      "cache_file": "tok_44df9ee4f7078628e81320e5_12.npz",
+      "cache_sha256": "07b69bfb99406be6a2058a70ca89a3c401a110e28dc031874b4c724e0e4f736d"
+    },
+    {
+      "series": "275_IOPS_id_16_WebService_tr_1482_1st_1582",
+      "n_forward": 144,
+      "inputs_sha256": "213accd59bbe6eb908a72c7b663041723bedf693515447f2b4e23c295897cc3c",
+      "cache_file": "tok_213accd59bbe6eb908a72c7b_12.npz",
+      "cache_sha256": "41aba5e870501c0889c44d9668aff2e80be4944eb8a7355bb087c834bf440758"
+    },
+    {
+      "series": "221_LTDB_id_6_Medical_tr_500_1st_26",
+      "n_forward": 664,
+      "inputs_sha256": "b4be60aaa5f3ae00b2a26b02236e46524a3b491dfe4d87a6bd217c6bb65dc1d7",
+      "cache_file": "tok_b4be60aaa5f3ae00b2a26b02_12.npz",
+      "cache_sha256": "e5065870d6943c130fda8bb4b0c8b34610a7b419aab345b5301a9e7823f2450e"
+    },
+    {
+      "series": "224_LTDB_id_9_Medical_tr_4456_1st_4556",
+      "n_forward": 664,
+      "inputs_sha256": "379ea3f7c3b3a3b9ca3a10274c42f3b15fa531c3aa5e5913619997dbf92b483d",
+      "cache_file": "tok_379ea3f7c3b3a3b9ca3a1027_12.npz",
+      "cache_sha256": "a48229b20b960b1e3fbb58d790d9743e23fa0d9370ea14dc9a15cf7d54d815e6"
+    },
+    {
+      "series": "176_MITDB_id_7_Medical_tr_6232_1st_6332",
+      "n_forward": 664,
+      "inputs_sha256": "764dd882d138288e23ea4063802132938d02aa14ef4b873f9f0d8b46d19f45b4",
+      "cache_file": "tok_764dd882d138288e23ea4063_12.npz",
+      "cache_sha256": "7a57c83a8e92a62d0b4c431052f6b997c725ba6c2f7631a89bb1e3bc870d34f6"
+    },
+    {
+      "series": "003_NAB_id_3_WebService_tr_1362_1st_1462",
+      "n_forward": 262,
+      "inputs_sha256": "6eed37a695b6e29a7d75ea83df9fbd5e72f112ea62b5424da21050b68b8aa2ac",
+      "cache_file": "tok_6eed37a695b6e29a7d75ea83_12.npz",
+      "cache_sha256": "72a938fcc2dc623a632b3168ad45f4d73314c7b99b28955966e79cb10bbdbc7f"
+    },
+    {
+      "series": "302_Power_id_1_Facility_tr_7685_1st_7785",
+      "n_forward": 581,
+      "inputs_sha256": "f390036e3316a101c51db567e2c4960ac09f7e323e9fccaa1fa918c6782e1e12",
+      "cache_file": "tok_f390036e3316a101c51db567_12.npz",
+      "cache_sha256": "0f8017391941720e05d7055f607a65e916886ae6e1e987716c790e5d2f56e80a"
+    },
+    {
+      "series": "234_SED_id_1_Medical_tr_3740_1st_3840",
+      "n_forward": 331,
+      "inputs_sha256": "04708066e9553ffa7efc1ef68efbcf8e085952d6045af4caeca51a7451fe9435",
+      "cache_file": "tok_04708066e9553ffa7efc1ef6_12.npz",
+      "cache_sha256": "c705f89f98a1b8689b54e0e518626be306f0d8350ecdaf3701fa0493b692371d"
+    },
+    {
+      "series": "181_SMD_id_4_Facility_tr_5000_1st_15144",
+      "n_forward": 331,
+      "inputs_sha256": "757c873778b0edae99fb4892604fc11721c798ae3094be50b005595e219bbea8",
+      "cache_file": "tok_757c873778b0edae99fb4892_12.npz",
+      "cache_sha256": "ba210c95a690a2e43180a369f45004599c89969da23cb8a95cc56f2812317208"
+    },
+    {
+      "series": "182_SMD_id_5_Facility_tr_7174_1st_21230",
+      "n_forward": 476,
+      "inputs_sha256": "e34d8367ca6319ca82e76e4f77065ba7f3c361ba81b3060bc2d5b5b4ff2c79cb",
+      "cache_file": "tok_e34d8367ca6319ca82e76e4f_12.npz",
+      "cache_sha256": "b1e4978e1116929378ddbac75c65c505b1a4856e026e62d8fc2b809f71fe0539"
+    },
+    {
+      "series": "203_SMD_id_26_Facility_tr_7174_1st_21230",
+      "n_forward": 476,
+      "inputs_sha256": "14247b8fd7ed1763389974090ecf85fac555727e923ab764d05acf0da82a247c",
+      "cache_file": "tok_14247b8fd7ed176338997409_12.npz",
+      "cache_sha256": "177a2c7c55b957f2716896b0ed83f5bccf7cb30dd6ad13150c0be20f9d7a2a84"
+    },
+    {
+      "series": "240_SVDB_id_4_Medical_tr_18462_1st_18562",
+      "n_forward": 664,
+      "inputs_sha256": "bef1d08e364377b7153d1aa63d8d53d4f79f88dac9f81b0d12c54f7ee492c466",
+      "cache_file": "tok_bef1d08e364377b7153d1aa6_12.npz",
+      "cache_sha256": "8bfd0b5c0510623cde5326ae7efbfa8455c88cbf60510885ab2c7a35b93f74b1"
+    },
+    {
+      "series": "242_SVDB_id_6_Medical_tr_10726_1st_10826",
+      "n_forward": 664,
+      "inputs_sha256": "c152bd9d9c13ebe97f7ffed2a554b59481fb32631b36225c3a223a8649ca2917",
+      "cache_file": "tok_c152bd9d9c13ebe97f7ffed2_12.npz",
+      "cache_sha256": "0615860e9209b231a0473bb341feb4592d5fae0ce7badf80dc12195a8ee7b198"
+    },
+    {
+      "series": "251_SVDB_id_15_Medical_tr_5421_1st_5521",
+      "n_forward": 664,
+      "inputs_sha256": "4e822f8ea2f161cdd4f739bcec9c4737d22e1ec5e3946b16f84c8d55f1a172f0",
+      "cache_file": "tok_4e822f8ea2f161cdd4f739bc_12.npz",
+      "cache_sha256": "7afe2f8d0c1154c3cf6f3b9298524097033b5634971a5904133bb875738de368"
+    },
+    {
+      "series": "254_SVDB_id_18_Medical_tr_30824_1st_30924",
+      "n_forward": 664,
+      "inputs_sha256": "0d2cacefce6dfefa743511a98edcb8c15514f87ca56cf808168e039061ab3bca",
+      "cache_file": "tok_0d2cacefce6dfefa743511a9_12.npz",
+      "cache_sha256": "b9fb1ca855b4011e0ecbd59423ead76afea34a39bf68ee3ee66f729386ea1caf"
+    },
+    {
+      "series": "156_Stock_id_8_Finance_tr_500_1st_24",
+      "n_forward": 164,
+      "inputs_sha256": "0e797015e5bc3bff1deb16afb21b21adf9ca177807f394d619c946966f756d41",
+      "cache_file": "tok_0e797015e5bc3bff1deb16af_12.npz",
+      "cache_sha256": "945212e3567309cbf9ecdeb62a0d14489b2c03708758db1850f7f864c2d11d8e"
+    },
+    {
+      "series": "163_Stock_id_15_Finance_tr_500_1st_3",
+      "n_forward": 164,
+      "inputs_sha256": "875b3db74f20adc66346a7a3aa52025d3a4fc0e32db795170fc26e5e2f9f9608",
+      "cache_file": "tok_875b3db74f20adc66346a7a3_12.npz",
+      "cache_sha256": "ab90423a14dc2b2f491284067694f5894bd65f1b52a7d7f8cdac57218a04141d"
+    },
+    {
+      "series": "168_Stock_id_20_Finance_tr_500_1st_1",
+      "n_forward": 164,
+      "inputs_sha256": "04479d8d387826e09be2c2210b20b080015cfba4df021fb06bf333bd60a0bf76",
+      "cache_file": "tok_04479d8d387826e09be2c221_12.npz",
+      "cache_sha256": "bd5d3118993961cba3bf0b7c87051cf26b6ce412feb32f6020f90f2aa3cff49f"
+    },
+    {
+      "series": "155_Stock_id_7_Finance_tr_500_1st_18",
+      "n_forward": 331,
+      "inputs_sha256": "09526d80d9d5f5252894fe0566e55c535caeabe863dd3e761a2cefffe5985554",
+      "cache_file": "tok_09526d80d9d5f5252894fe05_12.npz",
+      "cache_sha256": "e5d3cac9ca517881d63a64b3a0812579c7276f58088312108d900bfd9ed74268"
+    },
+    {
+      "series": "267_IOPS_id_8_WebService_tr_1534_1st_1882",
+      "n_forward": 100,
+      "inputs_sha256": "031d9962b20d28ff9e0752b09d6e57a809ba667f9949b1fee2dbbd3af58c057e",
+      "cache_file": "tok_031d9962b20d28ff9e0752b0_12.npz",
+      "cache_sha256": "eff9231abe6089dbf9ae0cc066020356f0718444a219f79bbbb020ca66bdbd33"
+    },
+    {
+      "series": "217_LTDB_id_2_Medical_tr_500_1st_266",
+      "n_forward": 664,
+      "inputs_sha256": "549b77677e89442f14269f799c1f83ca054a05ec1cca9695b5aeb943d14140c8",
+      "cache_file": "tok_549b77677e89442f14269f79_12.npz",
+      "cache_sha256": "0921272d35827f108003a4b08f96fb1b87f9df4d1f3895214ce5ba1816976c02"
+    },
+    {
+      "series": "223_LTDB_id_8_Medical_tr_4456_1st_4556",
+      "n_forward": 664,
+      "inputs_sha256": "38269868e63bb07d906f0cb519531c45b8817db3acdde53541af704872e69705",
+      "cache_file": "tok_38269868e63bb07d906f0cb5_12.npz",
+      "cache_sha256": "9c29474b066205aac77c364b24a5e0e82742c9340b1e0869c79879d2cb5de34a"
+    },
+    {
+      "series": "172_MITDB_id_3_Medical_tr_27274_1st_27374",
+      "n_forward": 664,
+      "inputs_sha256": "917c1b0444c168a5f78ad0758c4ab239afbc47ca0d11f31680621d75a8241a88",
+      "cache_file": "tok_917c1b0444c168a5f78ad075_12.npz",
+      "cache_sha256": "f5e826282b8c9a3e47405cc2b7e42c6641b301cf0a5a59e246ccfacc344ab333"
+    },
+    {
+      "series": "110_WSD_id_82_WebService_tr_500_1st_375",
+      "n_forward": 301,
+      "inputs_sha256": "696ee4fb5ca2373b356726e7f3ae11cc230983312b5b62986465510b6adf3397",
+      "cache_file": "tok_696ee4fb5ca2373b356726e7_12.npz",
+      "cache_sha256": "7e23e3342856c5bf7699e572a3e066472e4317002905b972a144f94f2a51ab66"
+    },
+    {
+      "series": "006_NAB_id_6_Traffic_tr_2579_1st_5839",
+      "n_forward": 169,
+      "inputs_sha256": "ddf21aa36a3dd0365a4df129d49914142e7ae757047c7c4b3f07fd96ea446b57",
+      "cache_file": "tok_ddf21aa36a3dd0365a4df129_12.npz",
+      "cache_sha256": "cf4bd54944c73d0103e0752e30a65168143f50058863ad5ee2f91ee1f360d6ce"
+    },
+    {
+      "series": "235_SED_id_2_Medical_tr_2499_1st_3840",
+      "n_forward": 164,
+      "inputs_sha256": "bf5cb49542e02144596cf94d4b08fa405bf2df89eee75bfe9b20ffedb5c066d1",
+      "cache_file": "tok_bf5cb49542e02144596cf94d_12.npz",
+      "cache_sha256": "aa0314eb191da5d8bacc5b96ec082e03153098cb400c0ab27fdb9b3f58108ffe"
+    },
+    {
+      "series": "236_SED_id_3_Medical_tr_3740_1st_3840",
+      "n_forward": 664,
+      "inputs_sha256": "8c0b66e310bb855b871b7afbe23afef6801149b47cf2d8826b39813ab4feaba3",
+      "cache_file": "tok_8c0b66e310bb855b871b7afb_12.npz",
+      "cache_sha256": "015e5c5c04d62b02d6fcefc07b585fdb43c2f78a822d57a24a76ed6a1577420a"
+    },
+    {
+      "series": "178_SMD_id_1_Facility_tr_6000_1st_10609",
+      "n_forward": 397,
+      "inputs_sha256": "4f47af3a64c03ffa60189a4eea344641638574e28881ed5fea2c44c598e5c863",
+      "cache_file": "tok_4f47af3a64c03ffa60189a4e_12.npz",
+      "cache_sha256": "69429e918808b5fa7bf1a421ed025e1d1a141d4099aa1bc2dd0d9fd1f2682362"
+    },
+    {
+      "series": "201_SMD_id_24_Facility_tr_7174_1st_21230",
+      "n_forward": 476,
+      "inputs_sha256": "a1468256e94973044baf040a45e8632ae88e621dc9a2c44cd3e99cf958bd0c97",
+      "cache_file": "tok_a1468256e94973044baf040a_12.npz",
+      "cache_sha256": "7a79e45c87ef0708e8b4a074e3b93394c6046770914e8ab8c624efb1708af5f1"
+    },
+    {
+      "series": "237_SVDB_id_1_Medical_tr_11587_1st_11687",
+      "n_forward": 664,
+      "inputs_sha256": "f690c8ed8d3984b5fde3d3e9223fdf074eec9a81fa239e237c676f31ccea55ea",
+      "cache_file": "tok_f690c8ed8d3984b5fde3d3e9_12.npz",
+      "cache_sha256": "e0152accda3d2fe61e7cf2b0440c61ae4cda130b96ab458afbc0176ef07d94d0"
+    },
+    {
+      "series": "241_SVDB_id_5_Medical_tr_11587_1st_11687",
+      "n_forward": 664,
+      "inputs_sha256": "9b367f65c2a9c99b883f9f0c932f63325b16103edee68ba933f8ea3da498b22a",
+      "cache_file": "tok_9b367f65c2a9c99b883f9f0c_12.npz",
+      "cache_sha256": "88d07f2ed23cb78b9499a966745a26809fb77ed772b0f01665674168897706d4"
+    },
+    {
+      "series": "245_SVDB_id_9_Medical_tr_12607_1st_12707",
+      "n_forward": 664,
+      "inputs_sha256": "4cfd75a2850b3c99411938431a9b4f6f7d272806e87fd72d5e20104f9a8b4747",
+      "cache_file": "tok_4cfd75a2850b3c9941193843_12.npz",
+      "cache_sha256": "07ee248dfacaaa6614d2fface41ec00fe6b896986bbb6ccb517d51be55454653"
+    },
+    {
+      "series": "253_SVDB_id_17_Medical_tr_17803_1st_17903",
+      "n_forward": 664,
+      "inputs_sha256": "12def9428e237f081937a9052e90db1d79c67ead5330b8db84b4fde0bf1da02b",
+      "cache_file": "tok_12def9428e237f081937a905_12.npz",
+      "cache_sha256": "a5bc169594778373a29f7b7131f4e2bb4de477f8a66e1ac199d992db511f962b"
+    },
+    {
+      "series": "153_Stock_id_5_Finance_tr_500_1st_1",
+      "n_forward": 164,
+      "inputs_sha256": "ed00f4511cc26ac60d94a1a1e654fe690db7a64e8ed3dc17e771a0a1c96b2318",
+      "cache_file": "tok_ed00f4511cc26ac60d94a1a1_12.npz",
+      "cache_sha256": "4d72245fd54951be8814cc5cf0b1e29f0284afe9646f7df5ad6a87a05b497a52"
+    },
+    {
+      "series": "162_Stock_id_14_Finance_tr_500_1st_4",
+      "n_forward": 164,
+      "inputs_sha256": "3aeded55c8b245c86015c58103d736d1f25960f231b00609d6786afb6a6cb241",
+      "cache_file": "tok_3aeded55c8b245c86015c581_12.npz",
+      "cache_sha256": "3b2064f5bcee4ce816412f80a051d3f671f3e5fae9a8ae6e2c4a2a51ca9704af"
+    },
+    {
+      "series": "167_Stock_id_19_Finance_tr_500_1st_7",
+      "n_forward": 164,
+      "inputs_sha256": "e546e4dd3f6c6963dcea639dc70bf377c3fc5bc12a964ef5172e365d32389299",
+      "cache_file": "tok_e546e4dd3f6c6963dcea639d_12.npz",
+      "cache_sha256": "30832abafbb98f9bae30ac925f7dd5908e463913bdd3e18450bbfcf8d6d78453"
+    },
+    {
+      "series": "149_Stock_id_1_Finance_tr_500_1st_7",
+      "n_forward": 331,
+      "inputs_sha256": "e069d5c2193cbd1556ef5dd920b3553e230152cbe4d8393a0d7ab342963d9da6",
+      "cache_file": "tok_e069d5c2193cbd1556ef5dd9_12.npz",
+      "cache_sha256": "99a670fe2be4164d484193442aa47ae81890c9a78ce0c807f21afe15e96d408b"
+    },
+    {
+      "series": "160_Stock_id_12_Finance_tr_500_1st_14",
+      "n_forward": 331,
+      "inputs_sha256": "bf62f6e761a276cc9487f8777de2c9379a74537a7d783e4b47742d1447212c2a",
+      "cache_file": "tok_bf62f6e761a276cc9487f877_12.npz",
+      "cache_sha256": "f2405703e273e5297b621feedfba1f5f001c5ede8f64a0dcdbac7a28f00c1394"
+    },
+    {
+      "series": "165_Stock_id_17_Finance_tr_500_1st_7",
+      "n_forward": 331,
+      "inputs_sha256": "49f64013f65bd21ad5bd46ad7ff3dfe3ccaa30bcfc9ecf8538ed0230f67d45ee",
+      "cache_file": "tok_49f64013f65bd21ad5bd46ad_12.npz",
+      "cache_sha256": "11ad1b5415f128fb235dd3c44c98b3cfeb3e74481c90daff3116e85f4e2c303a"
+    }
+  ],
+  "verified_cache_files": [
+    {
+      "series": "169_Daphnet_id_1_HumanActivity_tr_9693_1st_20732",
+      "n_windows": 644,
+      "cache_file": "tok_44df9ee4f7078628e81320e5_12.npz",
+      "cache_sha256": "07b69bfb99406be6a2058a70ca89a3c401a110e28dc031874b4c724e0e4f736d"
+    },
+    {
+      "series": "275_IOPS_id_16_WebService_tr_1482_1st_1582",
+      "n_windows": 144,
+      "cache_file": "tok_213accd59bbe6eb908a72c7b_12.npz",
+      "cache_sha256": "41aba5e870501c0889c44d9668aff2e80be4944eb8a7355bb087c834bf440758"
+    },
+    {
+      "series": "221_LTDB_id_6_Medical_tr_500_1st_26",
+      "n_windows": 664,
+      "cache_file": "tok_b4be60aaa5f3ae00b2a26b02_12.npz",
+      "cache_sha256": "e5065870d6943c130fda8bb4b0c8b34610a7b419aab345b5301a9e7823f2450e"
+    },
+    {
+      "series": "224_LTDB_id_9_Medical_tr_4456_1st_4556",
+      "n_windows": 664,
+      "cache_file": "tok_379ea3f7c3b3a3b9ca3a1027_12.npz",
+      "cache_sha256": "a48229b20b960b1e3fbb58d790d9743e23fa0d9370ea14dc9a15cf7d54d815e6"
+    },
+    {
+      "series": "176_MITDB_id_7_Medical_tr_6232_1st_6332",
+      "n_windows": 664,
+      "cache_file": "tok_764dd882d138288e23ea4063_12.npz",
+      "cache_sha256": "7a57c83a8e92a62d0b4c431052f6b997c725ba6c2f7631a89bb1e3bc870d34f6"
+    },
+    {
+      "series": "001_NAB_id_1_Facility_tr_1007_1st_2014",
+      "n_windows": 65,
+      "cache_file": "tok_546f43ea2f2a1444981e2a45_12.npz",
+      "cache_sha256": "8ce315ab50e0b58574281254847ae2d6e2597a90fd7aa5f6929514a290e9ed73"
+    },
+    {
+      "series": "003_NAB_id_3_WebService_tr_1362_1st_1462",
+      "n_windows": 262,
+      "cache_file": "tok_6eed37a695b6e29a7d75ea83_12.npz",
+      "cache_sha256": "72a938fcc2dc623a632b3168ad45f4d73314c7b99b28955966e79cb10bbdbc7f"
+    },
+    {
+      "series": "302_Power_id_1_Facility_tr_7685_1st_7785",
+      "n_windows": 581,
+      "cache_file": "tok_f390036e3316a101c51db567_12.npz",
+      "cache_sha256": "0f8017391941720e05d7055f607a65e916886ae6e1e987716c790e5d2f56e80a"
+    },
+    {
+      "series": "234_SED_id_1_Medical_tr_3740_1st_3840",
+      "n_windows": 331,
+      "cache_file": "tok_04708066e9553ffa7efc1ef6_12.npz",
+      "cache_sha256": "c705f89f98a1b8689b54e0e518626be306f0d8350ecdaf3701fa0493b692371d"
+    },
+    {
+      "series": "181_SMD_id_4_Facility_tr_5000_1st_15144",
+      "n_windows": 331,
+      "cache_file": "tok_757c873778b0edae99fb4892_12.npz",
+      "cache_sha256": "ba210c95a690a2e43180a369f45004599c89969da23cb8a95cc56f2812317208"
+    },
+    {
+      "series": "182_SMD_id_5_Facility_tr_7174_1st_21230",
+      "n_windows": 476,
+      "cache_file": "tok_e34d8367ca6319ca82e76e4f_12.npz",
+      "cache_sha256": "b1e4978e1116929378ddbac75c65c505b1a4856e026e62d8fc2b809f71fe0539"
+    },
+    {
+      "series": "203_SMD_id_26_Facility_tr_7174_1st_21230",
+      "n_windows": 476,
+      "cache_file": "tok_14247b8fd7ed176338997409_12.npz",
+      "cache_sha256": "177a2c7c55b957f2716896b0ed83f5bccf7cb30dd6ad13150c0be20f9d7a2a84"
+    },
+    {
+      "series": "240_SVDB_id_4_Medical_tr_18462_1st_18562",
+      "n_windows": 664,
+      "cache_file": "tok_bef1d08e364377b7153d1aa6_12.npz",
+      "cache_sha256": "8bfd0b5c0510623cde5326ae7efbfa8455c88cbf60510885ab2c7a35b93f74b1"
+    },
+    {
+      "series": "242_SVDB_id_6_Medical_tr_10726_1st_10826",
+      "n_windows": 664,
+      "cache_file": "tok_c152bd9d9c13ebe97f7ffed2_12.npz",
+      "cache_sha256": "0615860e9209b231a0473bb341feb4592d5fae0ce7badf80dc12195a8ee7b198"
+    },
+    {
+      "series": "251_SVDB_id_15_Medical_tr_5421_1st_5521",
+      "n_windows": 664,
+      "cache_file": "tok_4e822f8ea2f161cdd4f739bc_12.npz",
+      "cache_sha256": "7afe2f8d0c1154c3cf6f3b9298524097033b5634971a5904133bb875738de368"
+    },
+    {
+      "series": "254_SVDB_id_18_Medical_tr_30824_1st_30924",
+      "n_windows": 664,
+      "cache_file": "tok_0d2cacefce6dfefa743511a9_12.npz",
+      "cache_sha256": "b9fb1ca855b4011e0ecbd59423ead76afea34a39bf68ee3ee66f729386ea1caf"
+    },
+    {
+      "series": "156_Stock_id_8_Finance_tr_500_1st_24",
+      "n_windows": 164,
+      "cache_file": "tok_0e797015e5bc3bff1deb16af_12.npz",
+      "cache_sha256": "945212e3567309cbf9ecdeb62a0d14489b2c03708758db1850f7f864c2d11d8e"
+    },
+    {
+      "series": "163_Stock_id_15_Finance_tr_500_1st_3",
+      "n_windows": 164,
+      "cache_file": "tok_875b3db74f20adc66346a7a3_12.npz",
+      "cache_sha256": "ab90423a14dc2b2f491284067694f5894bd65f1b52a7d7f8cdac57218a04141d"
+    },
+    {
+      "series": "168_Stock_id_20_Finance_tr_500_1st_1",
+      "n_windows": 164,
+      "cache_file": "tok_04479d8d387826e09be2c221_12.npz",
+      "cache_sha256": "bd5d3118993961cba3bf0b7c87051cf26b6ce412feb32f6020f90f2aa3cff49f"
+    },
+    {
+      "series": "155_Stock_id_7_Finance_tr_500_1st_18",
+      "n_windows": 331,
+      "cache_file": "tok_09526d80d9d5f5252894fe05_12.npz",
+      "cache_sha256": "e5d3cac9ca517881d63a64b3a0812579c7276f58088312108d900bfd9ed74268"
+    },
+    {
+      "series": "267_IOPS_id_8_WebService_tr_1534_1st_1882",
+      "n_windows": 100,
+      "cache_file": "tok_031d9962b20d28ff9e0752b0_12.npz",
+      "cache_sha256": "eff9231abe6089dbf9ae0cc066020356f0718444a219f79bbbb020ca66bdbd33"
+    },
+    {
+      "series": "217_LTDB_id_2_Medical_tr_500_1st_266",
+      "n_windows": 664,
+      "cache_file": "tok_549b77677e89442f14269f79_12.npz",
+      "cache_sha256": "0921272d35827f108003a4b08f96fb1b87f9df4d1f3895214ce5ba1816976c02"
+    },
+    {
+      "series": "223_LTDB_id_8_Medical_tr_4456_1st_4556",
+      "n_windows": 664,
+      "cache_file": "tok_38269868e63bb07d906f0cb5_12.npz",
+      "cache_sha256": "9c29474b066205aac77c364b24a5e0e82742c9340b1e0869c79879d2cb5de34a"
+    },
+    {
+      "series": "172_MITDB_id_3_Medical_tr_27274_1st_27374",
+      "n_windows": 664,
+      "cache_file": "tok_917c1b0444c168a5f78ad075_12.npz",
+      "cache_sha256": "f5e826282b8c9a3e47405cc2b7e42c6641b301cf0a5a59e246ccfacc344ab333"
+    },
+    {
+      "series": "110_WSD_id_82_WebService_tr_500_1st_375",
+      "n_windows": 301,
+      "cache_file": "tok_696ee4fb5ca2373b356726e7_12.npz",
+      "cache_sha256": "7e23e3342856c5bf7699e572a3e066472e4317002905b972a144f94f2a51ab66"
+    },
+    {
+      "series": "006_NAB_id_6_Traffic_tr_2579_1st_5839",
+      "n_windows": 169,
+      "cache_file": "tok_ddf21aa36a3dd0365a4df129_12.npz",
+      "cache_sha256": "cf4bd54944c73d0103e0752e30a65168143f50058863ad5ee2f91ee1f360d6ce"
+    },
+    {
+      "series": "282_NEK_id_6_WebService_tr_500_1st_64",
+      "n_windows": 15,
+      "cache_file": "tok_b8cd5debf9e75d2eaf28fa5f_12.npz",
+      "cache_sha256": "725641168e3910b547c16167716beab6af0d6bec581f22d08e90eba8c46bc3d3"
+    },
+    {
+      "series": "235_SED_id_2_Medical_tr_2499_1st_3840",
+      "n_windows": 164,
+      "cache_file": "tok_bf5cb49542e02144596cf94d_12.npz",
+      "cache_sha256": "aa0314eb191da5d8bacc5b96ec082e03153098cb400c0ab27fdb9b3f58108ffe"
+    },
+    {
+      "series": "236_SED_id_3_Medical_tr_3740_1st_3840",
+      "n_windows": 664,
+      "cache_file": "tok_8c0b66e310bb855b871b7afb_12.npz",
+      "cache_sha256": "015e5c5c04d62b02d6fcefc07b585fdb43c2f78a822d57a24a76ed6a1577420a"
+    },
+    {
+      "series": "178_SMD_id_1_Facility_tr_6000_1st_10609",
+      "n_windows": 397,
+      "cache_file": "tok_4f47af3a64c03ffa60189a4e_12.npz",
+      "cache_sha256": "69429e918808b5fa7bf1a421ed025e1d1a141d4099aa1bc2dd0d9fd1f2682362"
+    },
+    {
+      "series": "201_SMD_id_24_Facility_tr_7174_1st_21230",
+      "n_windows": 476,
+      "cache_file": "tok_a1468256e94973044baf040a_12.npz",
+      "cache_sha256": "7a79e45c87ef0708e8b4a074e3b93394c6046770914e8ab8c624efb1708af5f1"
+    },
+    {
+      "series": "237_SVDB_id_1_Medical_tr_11587_1st_11687",
+      "n_windows": 664,
+      "cache_file": "tok_f690c8ed8d3984b5fde3d3e9_12.npz",
+      "cache_sha256": "e0152accda3d2fe61e7cf2b0440c61ae4cda130b96ab458afbc0176ef07d94d0"
+    },
+    {
+      "series": "241_SVDB_id_5_Medical_tr_11587_1st_11687",
+      "n_windows": 664,
+      "cache_file": "tok_9b367f65c2a9c99b883f9f0c_12.npz",
+      "cache_sha256": "88d07f2ed23cb78b9499a966745a26809fb77ed772b0f01665674168897706d4"
+    },
+    {
+      "series": "245_SVDB_id_9_Medical_tr_12607_1st_12707",
+      "n_windows": 664,
+      "cache_file": "tok_4cfd75a2850b3c9941193843_12.npz",
+      "cache_sha256": "07ee248dfacaaa6614d2fface41ec00fe6b896986bbb6ccb517d51be55454653"
+    },
+    {
+      "series": "253_SVDB_id_17_Medical_tr_17803_1st_17903",
+      "n_windows": 664,
+      "cache_file": "tok_12def9428e237f081937a905_12.npz",
+      "cache_sha256": "a5bc169594778373a29f7b7131f4e2bb4de477f8a66e1ac199d992db511f962b"
+    },
+    {
+      "series": "153_Stock_id_5_Finance_tr_500_1st_1",
+      "n_windows": 164,
+      "cache_file": "tok_ed00f4511cc26ac60d94a1a1_12.npz",
+      "cache_sha256": "4d72245fd54951be8814cc5cf0b1e29f0284afe9646f7df5ad6a87a05b497a52"
+    },
+    {
+      "series": "162_Stock_id_14_Finance_tr_500_1st_4",
+      "n_windows": 164,
+      "cache_file": "tok_3aeded55c8b245c86015c581_12.npz",
+      "cache_sha256": "3b2064f5bcee4ce816412f80a051d3f671f3e5fae9a8ae6e2c4a2a51ca9704af"
+    },
+    {
+      "series": "167_Stock_id_19_Finance_tr_500_1st_7",
+      "n_windows": 164,
+      "cache_file": "tok_e546e4dd3f6c6963dcea639d_12.npz",
+      "cache_sha256": "30832abafbb98f9bae30ac925f7dd5908e463913bdd3e18450bbfcf8d6d78453"
+    },
+    {
+      "series": "149_Stock_id_1_Finance_tr_500_1st_7",
+      "n_windows": 331,
+      "cache_file": "tok_e069d5c2193cbd1556ef5dd9_12.npz",
+      "cache_sha256": "99a670fe2be4164d484193442aa47ae81890c9a78ce0c807f21afe15e96d408b"
+    },
+    {
+      "series": "160_Stock_id_12_Finance_tr_500_1st_14",
+      "n_windows": 331,
+      "cache_file": "tok_bf62f6e761a276cc9487f877_12.npz",
+      "cache_sha256": "f2405703e273e5297b621feedfba1f5f001c5ede8f64a0dcdbac7a28f00c1394"
+    },
+    {
+      "series": "165_Stock_id_17_Finance_tr_500_1st_7",
+      "n_windows": 331,
+      "cache_file": "tok_49f64013f65bd21ad5bd46ad_12.npz",
+      "cache_sha256": "11ad1b5415f128fb235dd3c44c98b3cfeb3e74481c90daff3116e85f4e2c303a"
+    }
+  ],
+  "ledger_records_verified": 39,
+  "elapsed_s": 986.592
+}

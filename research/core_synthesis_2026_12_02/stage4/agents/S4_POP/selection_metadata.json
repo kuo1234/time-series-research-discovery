@@ -1,0 +1,85 @@
+{
+  "seed": 202712070401,
+  "sampling_unit": "group_id",
+  "one_target_series_per_group": true,
+  "group_stratum_priority": [
+    "MULTI",
+    "UCR",
+    "NONUCR"
+  ],
+  "quotas": {
+    "MULTI_EXTERNAL": {
+      "quota": 25,
+      "available_groups": 181,
+      "selected_groups": [
+        "G1aff5f813da5",
+        "G20120ef01bc9",
+        "G2ab402f201a1",
+        "G339b5218c886",
+        "G352f2580a30f",
+        "G36cb743e6e34",
+        "G457278427913",
+        "G4dd3de378e54",
+        "G520d60c9514c",
+        "G5b3b629bfc5d",
+        "G6b66be069f4f",
+        "G7048ad308253",
+        "G8ea04764ebb1",
+        "G939ca52af35f",
+        "Ga4a87cf172a1",
+        "Ga886744d630e",
+        "Gb5cc999d83c1",
+        "Gb7d17cd24ba1",
+        "Gbb66b21c8a1a",
+        "Gc68ae0c64afc",
+        "Gcb99280806a9",
+        "Gcd905242106d",
+        "Ge9008a0b0cbc",
+        "Gf63343c8b89f",
+        "Gf7bbae9bf42f"
+      ]
+    },
+    "MULTI_FALLBACK": {
+      "quota": 2,
+      "available_groups": 4,
+      "selected_groups": [
+        "G19df16fbbaf4",
+        "Gdf179c0c91e1"
+      ]
+    },
+    "UCR_EXTERNAL": {
+      "quota": 10,
+      "available_groups": 17,
+      "selected_groups": [
+        "G013b81115915",
+        "G0ea9f9ad0898",
+        "G1f17f34b7156",
+        "G3053d608d51f",
+        "G4eb3d4f75aff",
+        "G5edd64436a51",
+        "Ga0a2572901d0",
+        "Gec27595de794",
+        "Gf205d6c3831f",
+        "Gf7752f880542"
+      ]
+    },
+    "NONUCR_EXTERNAL": {
+      "quota": 3,
+      "available_groups": 20,
+      "selected_groups": [
+        "G14436afadec3",
+        "G3c4ef98df24f",
+        "G3df053de79c1"
+      ]
+    }
+  },
+  "n_rows": 40,
+  "n_groups": 40,
+  "manifest_sha256": "8bd84c06712ee0c9887523de2d9c332a6b530e36bb91390f0648c364b0604ccf",
+  "label_fields_read": false,
+  "score_fields_read": false,
+  "input_sha256": {
+    "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage4/agents/S4_DATA/dev_split_v1.csv": "c01e17421b4c6918577c10fe20db4872e409c1f2fb2ad55283af8f96d8a15573",
+    "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage4/agents/S4_MAIN/e20_list.csv": "7089885e41384d712b02d80facc3b2cee09428646aecab6f57a38a2eb2c0f029"
+  }
+}

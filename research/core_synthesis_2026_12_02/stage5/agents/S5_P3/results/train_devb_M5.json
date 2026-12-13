@@ -1,0 +1,28 @@
+{
+  "data_draws": 568320,
+  "epoch_weighted_losses": [
+    0.7701860173596992,
+    0.5949187513675775,
+    0.5267452174747312,
+    0.483710670659134,
+    0.4701816520175418,
+    0.4708312536413605,
+    0.4506021868269723,
+    0.4259330980681084,
+    0.4036003254555367,
+    0.41626334740771903
+  ],
+  "epochs": 10,
+  "fold": null,
+  "model": "M5",
+  "positive_weight": 36.118251700110825,
+  "purpose": "S5_P3_devb_full_fit_M5",
+  "sampling_unit_type_counts": {
+    "global_group": 222
+  },
+  "sampling_units": 222,
+  "steps": 2220,
+  "steps_per_epoch": 222,
+  "trainable_params": 531238,
+  "training_gpu_seconds": 69.19941602507606
+}

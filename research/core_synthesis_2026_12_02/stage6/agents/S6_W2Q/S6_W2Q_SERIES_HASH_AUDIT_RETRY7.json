@@ -1,0 +1,908 @@
+{
+  "W1a_groups": 40,
+  "W1a_view_families": [
+    "clean",
+    "+6sigma nuisance",
+    "benign point donor"
+  ],
+  "W1bp_primary_groups": 13,
+  "W1bp_view_families": [
+    "baseline",
+    "Q2 four cells",
+    "Q3 benign four cells",
+    "masked four cells"
+  ],
+  "all_13_W1bp_four_cell_and_Q3_benign_checks_pass": true,
+  "all_40_series_and_source_checks_pass": true,
+  "all_pool_groups_have_one_frozen_fold": true,
+  "asset_groups": 40,
+  "frozen_S6_E1_precount_sha256": "dcdadcfcf93d2f8005f79660e6e6edb0a0caf80f886a9eb5e8779894b2ad2e54",
+  "frozen_S6_W0_material_manifest_sha256": "227132941d02606f758c1405ea9e5c3990c7caacb29447c510d859b956ad6179",
+  "precount_materials_sha256": "227132941d02606f758c1405ea9e5c3990c7caacb29447c510d859b956ad6179",
+  "retry4_assets_receipt_sha256": "dba19cd2bcd2ebf1359390da9e8bd5fbdeca921538e6399deafc5389f6846a1f",
+  "rows": [
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 3,
+      "group": "G013b81115915",
+      "hashes": {
+        "assets_npz_sha256": "3d1bb910e55b78d75c47328dc49c7e9fff1ac4d772bf905034597c8e9b46c074",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "04bd64731a18b18dadb7b9355f9bb8779181546d2eecef2ac343c5f36f4d4f05",
+        "source_data_sha256": "4dc8e92d6517132da77abb8d80f5023a4904787efde3335b5379a99b3fa8e521",
+        "source_label_sha256": "a7bef12166e091ce63d8781e01a4a1ff1586f9e03acc5caf3087e76522df3ac4"
+      },
+      "series_id": "310_UCR_id_8_HumanActivity_tr_2631_1st_8285",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": true,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": true,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 1,
+      "group": "G091f20f74874",
+      "hashes": {
+        "assets_npz_sha256": "2eaea631b1e4ce8ececff9e5fa62be565c19a2cfe8d3a2eadf4564f267922115",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "184086760f52cb663eaea2c21e48bb71654f09360c7cba1e72222b4e74fed2b3",
+        "source_data_sha256": "daeaf8f4c711b10970036a8279d33477b28c13f0cf2e28d875b3fe422e18eb98",
+        "source_label_sha256": "7507c02e8ccdbe2aaafb0e2fe18133517488c68240b3c389a68e65f478e88003"
+      },
+      "series_id": "335_UCR_id_33_Medical_tr_1875_1st_4526",
+      "w1bp_primary": true
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 4,
+      "group": "G0ad8208ef686",
+      "hashes": {
+        "assets_npz_sha256": "9da264d1b52b91591385ac47cc08ae161d0b7bae8eab685565a42fb19c2899b6",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "498d73ce6d3ad3543c6cf0d93d99bd0777ab337792c5d851d2a5eccaf7353464",
+        "source_data_sha256": "0ecfe8d104d8544126c3555f8788df86849bbbd9d884684ecdb031575b7cf0bc",
+        "source_label_sha256": "0bab7444d44d1925b0ef2c19330e05a96abf003a345eaa7079c2fe0b22fe89ad"
+      },
+      "series_id": "097_WSD_id_69_WebService_tr_4520_1st_6465",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 2,
+      "group": "G0e8a5d4c11aa",
+      "hashes": {
+        "assets_npz_sha256": "89e0cb6e822cc2292f66e593b72c3b5b54fa1c08b1b4abfbae119fdcac54df24",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "fb6448caf36ee3d4c773d409df073576d873268623091c9f5421a533a36eade5",
+        "source_data_sha256": "cac2959a4435cddd447a787fc6127db677787d13737f63784fa03008ccaeb142",
+        "source_label_sha256": "276c2b6f7c916c63917cc666e7f74ee47e17c5ead035db901c951ce4254ba746"
+      },
+      "series_id": "003_NAB_id_3_WebService_tr_1362_1st_1462",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 2,
+      "group": "G0ea9f9ad0898",
+      "hashes": {
+        "assets_npz_sha256": "5be80b69e52bf813f670d1d03ff22da54d9406d1ae7026889d011a0040dd275b",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "d5d41f94a1e71af5b9b926c6d11c77c90c5bbd9b2d6a2055714e02c89fff1916",
+        "source_data_sha256": "34a779cf7e03b13b9ba9642bc011dda062777a21ab767ef52d9646d37f4d9969",
+        "source_label_sha256": "40cd94b99050be1c69391d6187962300084c80d9784b6db389152d5a76e5a19f"
+      },
+      "series_id": "370_UCR_id_68_Medical_tr_9625_1st_12240",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": true,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": true,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 2,
+      "group": "G1f17f34b7156",
+      "hashes": {
+        "assets_npz_sha256": "b5e1e678ba3e88b5947e6555a73d4fa1ebaaa73a20268764075e4e8f4260a3df",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "993e311f6535e355c37111664cdc546a2aee2d0f27ec7a2b48460961ec5617b5",
+        "source_data_sha256": "836e6d47330ae0e512068a6ce428a6698c1c8ff50a268a320d1fab6c56b8626a",
+        "source_label_sha256": "c10a229655215ab31a7c0a5aed3b926dbf1ae1c1ca35962920f4911b5ccc254d"
+      },
+      "series_id": "324_UCR_id_22_Medical_tr_1875_1st_5865",
+      "w1bp_primary": true
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 5,
+      "group": "G20120ef01bc9",
+      "hashes": {
+        "assets_npz_sha256": "5c62595fe676267a3f6c634fbba67923a8c556eaadc16342ff3ca220d2f4c4e5",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "6284d138246e5693810a60e324c57762f7f76609be87723c8845d49ce7b359c5",
+        "source_data_sha256": "9a7832c33c19a2df6541db0aa4c517a98579397a85fb7978a265b00ce56f5025",
+        "source_label_sha256": "60eed43afb1c056f157d427b3678106c9a05e79098f23d3a5b8147a16b141fcb"
+      },
+      "series_id": "127_WSD_id_99_WebService_tr_1164_1st_1264",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 4,
+      "group": "G2572f9eeae15",
+      "hashes": {
+        "assets_npz_sha256": "5093da14cfbcb83e68532cad877be78175fb23fc77dbd562a27ae08c20cb6052",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "0ea68b2f2e9e18b154c21dac4dccbe3c898d49c42b543b009646b04fb3ee2d58",
+        "source_data_sha256": "35c78272ee830d4a5592b176406a76e10e8c7b8a23d700a0958c4717fdc99c51",
+        "source_label_sha256": "d1a39005503d189c906e7f75c3030f77179530ed6682d7d1ebbb68c684f94748"
+      },
+      "series_id": "394_UCR_id_92_Medical_tr_9967_1st_28995",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 1,
+      "group": "G29edd7fde60d",
+      "hashes": {
+        "assets_npz_sha256": "cb4137ab135ed6161af2fb0bf1d041a556b5d53e4c6a15748b734d7aaf533cda",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "d6cb4b1d2d46dadb5d77428f4c24920d5cc702f2459ffce6fc7c8ee01082f9ab",
+        "source_data_sha256": "025f68d0a256f134befe19becc6313e33ee847d64bc456a02ac7c6f4f67955fc",
+        "source_label_sha256": "a6d9746284f07d3afc42f075709c592e6ab9f4c1aa49183596d81804a290b973"
+      },
+      "series_id": "092_WSD_id_64_WebService_tr_500_1st_118",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": true,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": true,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 5,
+      "group": "G2afd34637bf1",
+      "hashes": {
+        "assets_npz_sha256": "04f06e33626407fae1667babec65bc2da3d7fab1fd816b99e3eac20d68c3a93b",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "e737a445347dd537838af497f908d543b2fcfb14a98d93bcdfb7ff7a055f71b5",
+        "source_data_sha256": "5471037f87a422af476b7870ccbf14b7184459905055b825d3a74d30e70f8afb",
+        "source_label_sha256": "fc6c25557ea85760d0dc34ecca0aea0cd2a9c086a829d1c79f504555e2a3a2f6"
+      },
+      "series_id": "248_SVDB_id_12_Medical_tr_18462_1st_18562",
+      "w1bp_primary": true
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 1,
+      "group": "G2f419d8fc4e8",
+      "hashes": {
+        "assets_npz_sha256": "fcf548afb234ea64902077b0bce664d4ea1d4b60f46122290f170bd146b8f038",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "d11dfb12b79330fb41b9bb7717ad47ec8983ffec0e7673bdd4ba2b1700ba05f7",
+        "source_data_sha256": "d173c49a33cb00cdb86ae29bfeaba1c46fb629015fb5c92b11fe28fd269e7b6d",
+        "source_label_sha256": "730d9e6d0ef9b971c2b44993b4f0021d59068ce5d82b9cd9ccdd105ae29517bf"
+      },
+      "series_id": "178_SMD_id_1_Facility_tr_6000_1st_10609",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 3,
+      "group": "G2f4a411fa095",
+      "hashes": {
+        "assets_npz_sha256": "2ba8bed7ad1a6548f9d0af5f88b857e553b7b0d4fe96ece9285420871f844939",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "c15839401263c64b66291f251b9be1ec01d8dade5814270c8c5f53f314901ad6",
+        "source_data_sha256": "1000b78b78580dd25e24d5a4030cca848a583c54a5df5b3414823fb191c36987",
+        "source_label_sha256": "7a1cac9197dd748e66d06085d9feb0056048be610e762aa4f9ef4681343a1afe"
+      },
+      "series_id": "035_WSD_id_7_WebService_tr_4555_1st_11911",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": true,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": true,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 5,
+      "group": "G3053d608d51f",
+      "hashes": {
+        "assets_npz_sha256": "2a03b0d99e8832be70049341261dd4c9bd8d21543708d0866923a51b3f664d59",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "1424c62bb8f4bf2a3b7defec440067468a20573b18ec1c5faef217862a2a15f0",
+        "source_data_sha256": "0527dea3db1282a05f9c0189721c27ff0b7e4468bc3c57c49b3d34e9f78ca73a",
+        "source_label_sha256": "8b871c2a4c00299a14d48223ba2cd2556947778805fb8b97f48e72dd6965b728"
+      },
+      "series_id": "380_UCR_id_78_Medical_tr_1830_1st_4675",
+      "w1bp_primary": true
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 1,
+      "group": "G31f44a97a641",
+      "hashes": {
+        "assets_npz_sha256": "32132a735bf275b8c15fd0de343487dee2824efd8883c872a4cc214489784e18",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "93c50b1b4217ab1da1ec4667f456cebc58fa1bd7e02229b855cb24b98addc9e8",
+        "source_data_sha256": "4a86c74b5f79ab62b629bb544dfaa68e9989aca6a6085b663f49956c8b68a5dc",
+        "source_label_sha256": "7d08fbb9df7386978ecfb3e304640997cb2437d6481a7ef8bc8132387b55696e"
+      },
+      "series_id": "106_WSD_id_78_WebService_tr_3363_1st_3463",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 3,
+      "group": "G33ae712d6d1c",
+      "hashes": {
+        "assets_npz_sha256": "117d25b02714ca98b3b46de347aa5297da445da5941ad4c9039edb629bed1906",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "915767f32f14a72d56c960af52cdd455ce651d81c6cf4c32b5e4e7dde6a2b1f5",
+        "source_data_sha256": "04c61b7c8cbd9287ea04744fd22a928f2b086653627320c098a88c66d8a6f07f",
+        "source_label_sha256": "f615966351804e664428f255a6d7e10e0563c2fb5ab3d690b40bb07985db9852"
+      },
+      "series_id": "102_WSD_id_74_WebService_tr_3306_1st_3639",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 3,
+      "group": "G3cc650798f69",
+      "hashes": {
+        "assets_npz_sha256": "c2840734ea0e9d2fdece2915c52632f5e23673c25b897c4a22ae5295f0f384a6",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "93f2487e036f90fa9a1b4cfd803b73f9b13f403e684e58768c982f8865c428af",
+        "source_data_sha256": "8d1371663e839f45cb9d772e3be727da653e7a6dff1ac56c72fe0b56d8076686",
+        "source_label_sha256": "bae393d8ec155f6022aa5b3f24eb8724cd8b2c121fcf422213e285086fee2f52"
+      },
+      "series_id": "090_WSD_id_62_WebService_tr_2281_1st_2381",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 3,
+      "group": "G4c6947ef8dc1",
+      "hashes": {
+        "assets_npz_sha256": "f0595c0ac507a244582eb5f26baa119407467dabb6a3b58eab1e0ffef0138e3a",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "2a78cd3a4075c02d80573025399cbd2a6cdeb4f31c1242b83b95136139e91ae2",
+        "source_data_sha256": "c156ea4ad2e833240a7a023ebc005e8f906dad578b103433dc01b622121858b5",
+        "source_label_sha256": "160cf22f962d10388a7af7fcd08205ddfc5517e06dc8eba739dbcda3999140d3"
+      },
+      "series_id": "123_WSD_id_95_WebService_tr_4559_1st_4901",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": true,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": true,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 4,
+      "group": "G4d51767a5f65",
+      "hashes": {
+        "assets_npz_sha256": "1f224779bc544126ab4c4627092683daf201550eaf33b3a7b4e462b141f549c2",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "eb30d1a8a20028b6bc6f7d8340d64e525dbbc696df5b887f6dc68524844adee9",
+        "source_data_sha256": "e0030fd0bafcc9aa1f85f7d1db09b4005b936c7ab6e47db88e75f019a1e7f9fd",
+        "source_label_sha256": "fc6c25557ea85760d0dc34ecca0aea0cd2a9c086a829d1c79f504555e2a3a2f6"
+      },
+      "series_id": "240_SVDB_id_4_Medical_tr_18462_1st_18562",
+      "w1bp_primary": true
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": true,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": true,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 1,
+      "group": "G4eb3d4f75aff",
+      "hashes": {
+        "assets_npz_sha256": "baf047762df7b2eb7b9cef846162750187f70ec865b540458276c285e7589c98",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "6f2d25933810028ae05aa0ffc300ecb816ebd6843fc313633f37b8dbe75ec487",
+        "source_data_sha256": "9a554b9489d89227b856ef483761de7d1a1f369d0b1d9045e76edc9d2870e006",
+        "source_label_sha256": "30adc8094d0df3ca6d05656d49f22500b57b97b0fb9b58c9e1b8c25679634ebd"
+      },
+      "series_id": "395_UCR_id_93_Medical_tr_7516_1st_17390",
+      "w1bp_primary": true
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": true,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": true,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 5,
+      "group": "G5edd64436a51",
+      "hashes": {
+        "assets_npz_sha256": "4e3481890e6c040c12cdcf9d008635ba2512a93485fe3dc9a168364e9450f1a0",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "996c64873ffbfc74c8824dedfdf63e6aa5e144a72af1f967bb0c3c0b62ee528b",
+        "source_data_sha256": "faa70029ee0caa78769c66072439c379b32f300299f086067f8b70cf1413fab9",
+        "source_label_sha256": "f5898263d07367e5a54edfdf1e398aaf16421e6a0253e47246b77e84df088a71"
+      },
+      "series_id": "339_UCR_id_37_Sensor_tr_2750_1st_5400",
+      "w1bp_primary": true
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 1,
+      "group": "G65821ebb9503",
+      "hashes": {
+        "assets_npz_sha256": "61891a8e26ef8738d7bc34252590355c5f7505b7b6362f553b0ec23a4a4f516a",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "5b6b8057be745730d88975163aaadda5a0d12fec53dd8a853b0926962a0d47a0",
+        "source_data_sha256": "5faf9b9bc7259ff54260c43b90bd3027d940acf125a5106c871e9d1b319fea35",
+        "source_label_sha256": "494e2fff2700047a6d1b1f77e34366a21940cb7e1206b46161e68c3fb7880d23"
+      },
+      "series_id": "267_IOPS_id_8_WebService_tr_1534_1st_1882",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": true,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": true,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 2,
+      "group": "G82ab7c7d3f24",
+      "hashes": {
+        "assets_npz_sha256": "83f31a23a0ba72074a181904622f73ab5ee9e7d21ef484d9b84567be5aaf1af6",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "855e1ececf2bfc36ab436d414fb641f2db14a9fd379caf8db3b611f1cba29389",
+        "source_data_sha256": "0fc02e0c78131cb30502d9bdcf2d9315486c09dbdc5c77ca97fa3cf320401a41",
+        "source_label_sha256": "d875228a5ed9b32c842d415c854fb7e28694f1b64913ac262ac8d95c074cec1e"
+      },
+      "series_id": "241_SVDB_id_5_Medical_tr_11587_1st_11687",
+      "w1bp_primary": true
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 1,
+      "group": "G86998fab5073",
+      "hashes": {
+        "assets_npz_sha256": "84c54e7f0072736d17ec702bbdbc9f2a046aaa40bfbbb7fad47ec73978e024df",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "99791ded97f5390bca9679327344e22cc726d1413a7bd3f50eef83dfffbef763",
+        "source_data_sha256": "ab61b49325e6253b3890ddb7dfa71be8180b720d7f6ca35681c314179ab3aa61",
+        "source_label_sha256": "004283c06c28f3739c832101a261f7debe405fe5194e4c6606ee73709a40c194"
+      },
+      "series_id": "105_WSD_id_77_WebService_tr_2348_1st_2448",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 4,
+      "group": "G8ef2cd520484",
+      "hashes": {
+        "assets_npz_sha256": "21a3ded77cb0b31348c920f12c625aed024d69cc4c97d1e39d5bd04d2ce60b79",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "f207e3e078cf7f62233ac112050430ee26fc1565a82257e90a3478d660a6b8ad",
+        "source_data_sha256": "ae8ad5ac275bb54e7bc9488dcc24a8a7c7f6c4fcb7a46374f2aa28dc0e665ca0",
+        "source_label_sha256": "fe8627c24d0e615e475b7a9a188d8ff74148c8c7e73120e2bb75ef9e0a798588"
+      },
+      "series_id": "201_SMD_id_24_Facility_tr_7174_1st_21230",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 3,
+      "group": "Ga0a2572901d0",
+      "hashes": {
+        "assets_npz_sha256": "bead42163e837de70f65429c420ea225da920816a78bb575366040b0d6562200",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "ce22ecfd35c713aef44df351d7ee16bab54b64c34897094a464b8465df6dc57d",
+        "source_data_sha256": "595bc2b4a570ce13a9afd29fccc1bfb16df23313741362a53ac8465e73b2cd94",
+        "source_label_sha256": "29cfb6a0e93a4e6ed82248cac5fabdeb453846d9cad2c8c80a62bace5de7089d"
+      },
+      "series_id": "319_UCR_id_17_Environment_tr_6166_1st_19280",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": true,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": true,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 2,
+      "group": "Ga813784cb13e",
+      "hashes": {
+        "assets_npz_sha256": "e4e88d00136ca35237b2b3339ff4ee1cdee197549d5d8973d4ad7498ae1c6ff3",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "da5726f201a38aeb0b9f623a45cd044a9dc984a0ef3f782d2f4259524b43d5ab",
+        "source_data_sha256": "9e3d8c79462d9e258827f26f68a1f1a61b3d87105f47648ec3f78a238b827b66",
+        "source_label_sha256": "a36e040540cdf2cddd77805dc4b38a45cc75a4c7d7cc5e13c5e861f341e0f7a2"
+      },
+      "series_id": "328_UCR_id_26_Medical_tr_1913_1st_3474",
+      "w1bp_primary": true
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 3,
+      "group": "Ga8d3d54560c1",
+      "hashes": {
+        "assets_npz_sha256": "9bf851870f8d7c24de309ca001d07fc1de1634467485b70338cc01d97794dbc9",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "fb657ef68acc081f39e503b7caaa569d03bf7e175b8db3f140f136f3fd08e283",
+        "source_data_sha256": "889853e670332a6b1e775817b3685ca505c47ec9c7b6511c83b454a1d03031c5",
+        "source_label_sha256": "7d9afc9700ed6f13b59df76fb4c2694caa0674614423b35c0b5bb8cf00cada4a"
+      },
+      "series_id": "096_WSD_id_68_WebService_tr_1341_1st_1441",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": true,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": true,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 3,
+      "group": "Gb22da4236934",
+      "hashes": {
+        "assets_npz_sha256": "f840001ce709294857e8bdcd53a4a7450eabef0b4fe649f3c1e25e029fee298c",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "f27e4755d6af23cd5587e4e412eedeb55370e73a064ac27d80c79983f6dba90a",
+        "source_data_sha256": "b2b92f143278e0f5c1912d982b66c91db83417fd6a4e9936e99d8d6994978831",
+        "source_label_sha256": "e18aad7f5024a867877e4d1185aee12b6be5f3419ab80ebad995d43d628a89e4"
+      },
+      "series_id": "322_UCR_id_20_Facility_tr_7482_1st_24005",
+      "w1bp_primary": true
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 1,
+      "group": "Gb4314a1e6ff0",
+      "hashes": {
+        "assets_npz_sha256": "a18b1b5d84b00dfdb011a37da28159b8338d8f50f1e3bb68ab6ff35a4a6d47e7",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "120fd94e7c34464dbffcdbd7ee651a596fd9046567f9847665faca58352e564d",
+        "source_data_sha256": "e51bc171be5a9794c2f27224d9286125780ae9d36581568cfc3e149c34528579",
+        "source_label_sha256": "06b2a7ecd523de1fa95aba7822b16c34c3d6388e024a31fd7c08e78c2cccc43a"
+      },
+      "series_id": "204_SMD_id_27_Facility_tr_5000_1st_15144",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 3,
+      "group": "Gb886e998c810",
+      "hashes": {
+        "assets_npz_sha256": "38f7b6eff016f79ca205c54d4b5a04696df174d399afae64f9a7989ae836a5e4",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "34743b32b50681f5a31de08b17d3f9aa861bf5f2f8148eefbd232bcb1a472367",
+        "source_data_sha256": "4a8a6125fef21fcba984b6281a156660729951a5e0570454e7f02a9292d5a6c1",
+        "source_label_sha256": "d3e93b3dc2da90200f78b862c1d93cef30be8a9fc9e8bb5fbb0c086820f247fa"
+      },
+      "series_id": "134_WSD_id_106_WebService_tr_4559_1st_7990",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": true,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": true,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 3,
+      "group": "Gd9d259444c60",
+      "hashes": {
+        "assets_npz_sha256": "17b7d627a6a375ebd97857f460fb4689e1bc1c7c3dfc77e2e8f509e1e83c6015",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "8e08a9dca9bacb747c36a87395c15d76ae7670d50a47745642937900cafbd520",
+        "source_data_sha256": "7def4b6a25ec8e33f22e209cfe8979889dd398943fae0f5a1ca87dd1be5562ec",
+        "source_label_sha256": "cca5b9782a4db633b1604059e860b90c4d2734052b69dd43b4288790639de3d9"
+      },
+      "series_id": "176_MITDB_id_7_Medical_tr_6232_1st_6332",
+      "w1bp_primary": true
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 2,
+      "group": "Gdc93562901b5",
+      "hashes": {
+        "assets_npz_sha256": "382595801f17a3100626168ecb456f92fa895ac2255438655fe0b7b3387222ec",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "531df2ec80dac70727fa39ba10b0b8e271e3e0ff99371a60de0d2010710bc5ae",
+        "source_data_sha256": "bfe25911aef9028cf90de0183b7e6367361bcf7d18d4e0d0ed1aba9aea1566c7",
+        "source_label_sha256": "73e605623f0fdd4bb84692c3982750bad5b770087bc7aa16c998339193c2cda0"
+      },
+      "series_id": "306_UCR_id_4_Medical_tr_2507_1st_8500",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": true,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": true,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 5,
+      "group": "Gdfbacc53f195",
+      "hashes": {
+        "assets_npz_sha256": "3a3ae03cd4d5c7ed7f07eae019b614654951c903d15e1871215ee13c092fb795",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "012d341a4f10dc0bbc6adef21f879238b0dd89227af12e83b9e71504fe11ae62",
+        "source_data_sha256": "30d4f9fd7f6dd8b92841145c1f70c79eaf2d40a8bc0410d5f5b2eb72a42ad892",
+        "source_label_sha256": "faaa48f35d3fb1c26be1df7dd7468fa50fa8cdd450571f14ac92dd96bc1e1785"
+      },
+      "series_id": "513_UCR_id_211_Medical_tr_9967_1st_26929",
+      "w1bp_primary": true
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 3,
+      "group": "Ge1a65c1485be",
+      "hashes": {
+        "assets_npz_sha256": "ce10cc36ffe41488a36c021b7e152c96b6238f2de4dd6b0ad1ab6183b2f7653e",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "439a032cabb35b9b350bb2544acfa8f2aa3aa57379d191c018e61b922c7a5bda",
+        "source_data_sha256": "23d97b38dce3dfe26d811550db017c3a0d2b2e876b2558f13c6dbc89ec9ebbfa",
+        "source_label_sha256": "4a62baed98bdd2f2e703d977afe37ff0d41470107229f2200bf2048f27f9ae02"
+      },
+      "series_id": "061_WSD_id_33_WebService_tr_4559_1st_9722",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 1,
+      "group": "Ge495e6bbd877",
+      "hashes": {
+        "assets_npz_sha256": "3415cd7dd7ccb3cee06f1019b4541ade3850297ef26540eb8c9289e668f2842f",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "ba2a5814708a93fbaf53cdf0b2fe1ac75f72378a022cbd2c6b78521b139d90eb",
+        "source_data_sha256": "6161594c64a6f42de48cad3ac0076809d683280c9f08dcf08da5b37208ac43c3",
+        "source_label_sha256": "578805eb66db8b639f9efd9c7c03e0da587898f5ad78bc370362ceab52072fd0"
+      },
+      "series_id": "040_WSD_id_12_WebService_tr_4559_1st_9714",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 3,
+      "group": "Gec27595de794",
+      "hashes": {
+        "assets_npz_sha256": "02f8dc38039357d90eb06ff1e029493a95fc42155c6936f6112b5ac7adca73ac",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "528921a1f11fdc4b97ce443f64b34165016402354a3273af430fd55bd857fc9f",
+        "source_data_sha256": "f49b5c8c99f89eef34120a86274a83e47f7d31b1bd006d9d7e26ea33df5bfd3a",
+        "source_label_sha256": "1f9b1c4b0196757c37344bc1432b8486431167035fe751a48b11e1f1075e5943"
+      },
+      "series_id": "378_UCR_id_76_Medical_tr_9594_1st_11111",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": true,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": true,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 2,
+      "group": "Gf205d6c3831f",
+      "hashes": {
+        "assets_npz_sha256": "c5cb60ceac3559281b95efbc937f043baf3d41a0fff38f78e691d6099aabc9b2",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "60f556f49c6673a3154c6d84d83c2f8697a191e133702e3fe2ea34122b553c3b",
+        "source_data_sha256": "f93bcc3aa43581c4f8ee730c8387acce3659e7ec0fa10356ed412d218613c8b8",
+        "source_label_sha256": "68a423e8f3f3689af415e88e13bedd9fb2393b063d42feb5f2f91436b01532de"
+      },
+      "series_id": "466_UCR_id_164_Medical_tr_1900_1st_5684",
+      "w1bp_primary": true
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 3,
+      "group": "Gf21c1d0b14c7",
+      "hashes": {
+        "assets_npz_sha256": "05842519adc12f7642b5098d59d62596ba028b27e099b7c281f8a060d24d249b",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "431e72a2dcaac3d7ad42cde8db563ab3fe475bc14920d9a7a36de65c4aed928e",
+        "source_data_sha256": "2d6456ca1303999b3713b23d459c78f6b4c43de6ca2040ef092324a078078977",
+        "source_label_sha256": "68dc460f9f889550a04d35fe6c9f815343cd680316d021f1d59d534718d85d15"
+      },
+      "series_id": "130_WSD_id_102_WebService_tr_2362_1st_2462",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 1,
+      "group": "Gf7752f880542",
+      "hashes": {
+        "assets_npz_sha256": "9b4decf3d4098a82460d7be66e04a5f564786c039e9b9f3cdfe6f1ac5608fd93",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "764fbb40cb894fd125ba1773c2eb211e932984db2829df96e663006d36ee5f56",
+        "source_data_sha256": "6d030704cab8f7a906d6cd56d8a2d3633384d913779c82a2c1e610c9e70d4f6e",
+        "source_label_sha256": "ed82320220e94e4ba3d04e123d8595b7a67173c19692c44741c4197db2b3f77f"
+      },
+      "series_id": "367_UCR_id_65_Medical_tr_9567_1st_16000",
+      "w1bp_primary": false
+    },
+    {
+      "checks": {
+        "Q3_benign_context_cells_present_and_shape_correct": false,
+        "W1a_clean_plus6sigma_benign_views_present_and_shape_correct": true,
+        "W1bp_four_cells_present_and_shape_correct": false,
+        "all_four_source_and_segment_hashes_match_frozen_manifest_and_recomputed_source": true,
+        "assets_npz_sha256_matches_retry4_receipt": true,
+        "frozen_group_fold_consistent": true,
+        "series_id_matches_frozen_S6_W0_manifest": true
+      },
+      "fold": 2,
+      "group": "Gf8ca34eefe7f",
+      "hashes": {
+        "assets_npz_sha256": "2013dd0b5e2c014893a13529a43c354e8f7f47786a9cf789ad37434e0d390761",
+        "segment_label_sha256_u8": "7922f0740fe5f5240b5a7cab0fbfd582cf95a3b2d1f0fe1e39df427a22736b85",
+        "segment_sha256_le_f64": "e94ffc108dd9385de8f1c677f209426a199a17afc88bfa7941ceefa75530f363",
+        "source_data_sha256": "ff3c665da91c431c632906072754e24800fe10f2235ef32928bd9031ae8f2797",
+        "source_label_sha256": "d7a715c79b7175b1c1295f7f448cc7a6ac0603c25c929382d76d649a67e3d992"
+      },
+      "series_id": "074_WSD_id_46_WebService_tr_990_1st_1090",
+      "w1bp_primary": false
+    }
+  ],
+  "runtime_pool_manifest_sha256": "7e65cbc9b7fa5670379523906d3f11859e61ac8ec77f101f4137ee0e92ca5988",
+  "scope": "retry4 full intervention asset receipt; read-only audit",
+  "status": "PASS_S6_W2Q_SERIES_HASH_AUDIT"
+}

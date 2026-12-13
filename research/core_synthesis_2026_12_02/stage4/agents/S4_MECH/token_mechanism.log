@@ -1,0 +1,25 @@
+1/24 PROTO-12 332_UCR_id_30_Facility_tr_13750_1st_52600 views=914 mps_sec=6.82
+2/24 PROTO-12 406_UCR_id_104_Facility_tr_20000_1st_67950 views=1331 mps_sec=6.53
+3/24 PROTO-12 517_UCR_id_215_Facility_tr_7482_1st_24005 views=496 mps_sec=8.47
+4/24 PROTO-12 391_UCR_id_89_Medical_tr_1875_1st_5759 views=122 mps_sec=2.77
+5/24 PROTO-12 371_UCR_id_69_Medical_tr_1853_1st_6200 views=121 mps_sec=4.23
+6/24 PROTO-12 426_UCR_id_124_Sensor_tr_2827_1st_4711 views=186 mps_sec=3.34
+7/24 PROTO-12 439_UCR_id_137_HumanActivity_tr_48750_1st_110800 views=3247 mps_sec=10.56
+8/24 PROTO-12 326_UCR_id_24_Medical_tr_1875_1st_4187 views=123 mps_sec=3.78
+9/24 PROTO-12 304_UCR_id_2_Medical_tr_2499_1st_7000 views=164 mps_sec=2.85
+10/24 PROTO-12 504_UCR_id_202_Environment_tr_2046_1st_5549 views=134 mps_sec=3.12
+11/24 PROTO-12 387_UCR_id_85_Environment_tr_2046_1st_5549 views=134 mps_sec=2.48
+12/24 PROTO-12 500_UCR_id_198_Facility_tr_7482_1st_23357 views=496 mps_sec=7.06
+13/24 DEV-A-UCR-linked 359_UCR_id_57_Medical_tr_1913_1st_3474 views=125 mps_sec=2.63
+14/24 DEV-A-UCR-linked 140_MSL_id_1_Sensor_tr_530_1st_630 views=38 mps_sec=0.46
+15/24 DEV-A-UCR-linked 335_UCR_id_33_Medical_tr_1875_1st_4526 views=123 mps_sec=2.41
+16/24 DEV-A-UCR-linked 303_UCR_id_1_Medical_tr_2499_1st_8000 views=164 mps_sec=3.71
+17/24 DEV-A-UCR-linked 395_UCR_id_93_Medical_tr_7516_1st_17390 views=499 mps_sec=7.24
+18/24 DEV-A-UCR-linked 454_UCR_id_152_Medical_tr_9625_1st_20950 views=639 mps_sec=6.82
+19/24 DEV-A-UCR-linked 448_UCR_id_146_Facility_tr_7482_1st_23357 views=496 mps_sec=9.09
+20/24 DEV-A-UCR-linked 378_UCR_id_76_Medical_tr_9594_1st_11111 views=637 mps_sec=8.56
+21/24 DEV-A-UCR-linked 524_UCR_id_222_Medical_tr_1875_1st_5865 views=123 mps_sec=1.94
+22/24 DEV-A-UCR-linked 380_UCR_id_78_Medical_tr_1830_1st_4675 views=120 mps_sec=2.08
+23/24 DEV-A-UCR-linked 310_UCR_id_8_HumanActivity_tr_2631_1st_8285 views=173 mps_sec=3.09
+24/24 DEV-A-UCR-linked 508_UCR_id_206_Medical_tr_9567_1st_16000 views=635 mps_sec=7.64
+{"seed": 202712060602, "n_records": 24, "proto_count": 12, "dev_a_ucr_linked_count": 12, "cached_token_mps_seconds": 117.63968920707703, "cache_misses": [], "encode_forwards": 0, "methods": ["X12", "W12", "PW12", "NWP12"], "nuisance_fit": "same-content j=1,2,3 interpolated pairs, lambda=.1", "patch_label_rule": "positive if the 16-point temporal span of a P patch column intersects any DEV annotation", "query_sample_cap": 128, "reference_sample_cap": 400}

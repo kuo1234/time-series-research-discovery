@@ -1,0 +1,3 @@
+conf2_grid_view_columns.csv moved to remote ~/core2612/S3_DIAG/conf2_grid_view_columns.csv (58,401,823 bytes)
+sha256 4a16e43014456888efd42abc4e351ae050eb59fabb16d130a3d866b67f824d68
+regenerate: python3 research/core_synthesis_2026_12_02/stage3/agents/S3_DIAG/grid_view_structure.py

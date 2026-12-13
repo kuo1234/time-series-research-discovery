@@ -1,0 +1,101 @@
+{
+  "title": "S4_MECH replay and artifact manifest",
+  "created_utc": "2026-12-06T10:35:00Z",
+  "scope": "Mechanism/development diagnostics on exposed Stage-3 CONF2, existing PROTO/DEV-A cached tokens, and controlled toy data; not an independent confirmation set.",
+  "replay_commands": {
+    "conf2_remote_cpu": "ssh kuo \"nice -n 10 env OMP_NUM_THREADS=6 MKL_NUM_THREADS=6 OPENBLAS_NUM_THREADS=6 NUMBA_NUM_THREADS=6 ~/vlm4ts_phase_r/venv/bin/python3 ~/core2612/S4_MECH/conf2_nwp.py --lambda-sensitivity\"",
+    "token_cached_local": "env OMP_NUM_THREADS=6 MKL_NUM_THREADS=6 OPENBLAS_NUM_THREADS=6 NUMBA_NUM_THREADS=6 /private/tmp/claude-501/-Users-kuo-Desktop-code-time-series-research-discovery/5fb41114-37c0-41ee-8ecd-4fa51445ddbd/scratchpad/venv/bin/python /Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage4/agents/S4_MECH/token_mechanism.py",
+    "toy_main_local": "env OMP_NUM_THREADS=6 MKL_NUM_THREADS=6 OPENBLAS_NUM_THREADS=6 NUMBA_NUM_THREADS=6 /private/tmp/claude-501/-Users-kuo-Desktop-code-time-series-research-discovery/5fb41114-37c0-41ee-8ecd-4fa51445ddbd/scratchpad/venv/bin/python /Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage4/agents/S4_MECH/toy_nwp.py",
+    "toy_spike_ablation_local": "env OMP_NUM_THREADS=6 MKL_NUM_THREADS=6 OPENBLAS_NUM_THREADS=6 NUMBA_NUM_THREADS=6 /private/tmp/claude-501/-Users-kuo-Desktop-code-time-series-research-discovery/5fb41114-37c0-41ee-8ecd-4fa51445ddbd/scratchpad/venv/bin/python /Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage4/agents/S4_MECH/toy_nw_ablation.py"
+  },
+  "environment": {
+    "local_platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "local_python": "3.14.6",
+    "local_packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pandas": "3.1.2",
+      "torch": "2.15.0",
+      "open_clip_torch": "4.2.2",
+      "scikit-learn": "1.9.1"
+    },
+    "remote_python": "3.12",
+    "remote_packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.16.3",
+      "pandas": "2.3.3",
+      "torch": "2.13.0",
+      "open_clip_torch": "3.2.0",
+      "scikit-learn": "1.7.2"
+    },
+    "encoder": "frozen ViT-B/16-plus-240, layer 12; local MPS for toy; cached tokens for mechanism diagnostics",
+    "encoder_weights_sha256": "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba"
+  },
+  "runs": {
+    "conf2": {
+      "records": 243,
+      "bases": 9,
+      "seed": 202712060601,
+      "device": "cpu",
+      "n_forward": 0,
+      "script_sha256": "d782b38346a7c797642b83f3fb36faf14f47e5c8f359e8856b6e76344e3b7431",
+      "inputs_sha256": "6b8192ea069e99dc9a870e2f0e46730c662dda0c3857ca048182fcade628d080"
+    },
+    "token_mechanism": {
+      "records": 24,
+      "cache_hits": 24,
+      "cache_misses": 0,
+      "seed": 202712060602,
+      "device": "mps kNN; CPU covariance",
+      "n_forward": 0,
+      "gpu_seconds": 116.071,
+      "script_sha256": "cf370559eef8645d519c4a7cae7d58ff0b1fbe6ecf6ab445ba60b1e75971278d",
+      "inputs_sha256": "460b0f71c635560ea04479f8089a1bae9762ebe4274e2dfa8d14f19054b8793a"
+    },
+    "toy_main": {
+      "cases": 100,
+      "seed_start": 202712060301,
+      "seed_end": 202712060305,
+      "device": "mps",
+      "n_forward": 2100,
+      "gpu_seconds_ledger": 29.95,
+      "script_sha256": "72cd5c1d6f4301fe89cbe2aa4ff09baf729ab9245733befc884a116bf753ab10",
+      "inputs_sha256": "43998a659a6d54cf6d6f11f71fb883c2060b03b1146b6620249903cda0262e07"
+    },
+    "toy_single_spike_ablation": {
+      "cases": 20,
+      "device": "mps",
+      "n_forward": 420,
+      "gpu_seconds_ledger": 9.302,
+      "script_sha256": "bae95b01fa213c5c776a181c8411b0bd4bb669615fce8982d5bc58effa7d8300",
+      "inputs_sha256": "ae24e23fc86c65621ab992036a21b69f07ed9611d6440976d8e5df29aa431036"
+    }
+  },
+  "total_encode_forwards": 2520,
+  "ledger": "Local stage4/ledger/stage4_ledger.jsonl and remote ~/core2612/S4_LEDGER/stage4_ledger.jsonl; includes 2,100 toy, 420 ablation, and 0-forward cached-token MPS timing entry.",
+  "artifact_sha256": {
+    "S4_MECH_REPORT.md": "85557cec3f38de2da4007703eee09d55efacbdc59fa55efd98283fc47ea988f4",
+    "conf2_nwp.py": "d782b38346a7c797642b83f3fb36faf14f47e5c8f359e8856b6e76344e3b7431",
+    "token_mechanism.py": "cf370559eef8645d519c4a7cae7d58ff0b1fbe6ecf6ab445ba60b1e75971278d",
+    "toy_nwp.py": "72cd5c1d6f4301fe89cbe2aa4ff09baf729ab9245733befc884a116bf753ab10",
+    "toy_nw_ablation.py": "bae95b01fa213c5c776a181c8411b0bd4bb669615fce8982d5bc58effa7d8300",
+    "conf2/summary.csv": "ae8a53097668e007d2fd3bba9df2c26bf7ec5c4b329c9ad4381fea8c0ff1cf53",
+    "conf2/metrics.csv": "e945424aa58ff84c12292197bff8724657fca48e70daa3cb36fccfa63093f75f",
+    "conf2/thresholds.csv": "7c81ecb5f5ab4826a8ce98d6c82fcf4dcbe87d92252867f07e68853a995838f5",
+    "conf2/covariance_diagnostics.csv": "c766d20bb46dc2895c5e1c7c58c767903e5815a8d5a20a5f5d924beb074af022",
+    "conf2/paired_bootstrap.csv": "db94733742a8b97ba1ca0ad03b90b63bb5b4ef2784c26df280223d29e14d2d63",
+    "conf2/run_metadata.json": "71c220afb7d6cd427006e5b44c758b09c01e02a66394d7d9431211e05845ae09",
+    "token_cache_audit.csv": "49c162d825e9e4216b89bed47c08983ea9f16d3fb776b4ba91a3a0ca8bce6ced",
+    "covariance_decomposition.csv": "582601f6da0efab0755c20b6523ade778302134d75cdf2f0dcb96091f9e0496d",
+    "nuisance_direction_diagnostics.csv": "217c6c879bb1cfede769b3bc7c1b83741c3adf633e199db5ae711deb3bbdc85d",
+    "patch_distance_contrast.csv": "a76c4bba3039b97a570516846e9d9a537874b4c0f49af550d5c44930bebda6a2",
+    "patch_distance_summary.csv": "01f61a282ffe9c51de716a00fea250595de7db68687ea72a5bb8714d3121777c",
+    "token_mechanism_metadata.json": "9dc34d37d6b9969089a54a2a8a44de67109f0aeebdc6a8afa600a4bb64c8bfd4",
+    "toy_mechanism.csv": "f3cde8c9e67081d10d5cc62ee93bed51dab2f04be21d19a164f9ad37ad29c754",
+    "toy_paired_summary.csv": "8a6d64bcba4dadff931ed5331a3406210ab4786d78273a6e131e9a95be081f58",
+    "toy_design.json": "67f03c99e514c4f943d2306673602f63a920ab06b58e92b53042c413b0f279f1",
+    "toy_nw_ablation.csv": "3082f317608c1a4efdf27160053a8a2d778db6b449f5a532c82b53cc0c626f18",
+    "toy_nw_ablation_summary.csv": "e62380ce7fa6131e475a5932b6f85608fc7baa97cb1ad78bcbc732cb553d3527",
+    "toy_nw_ablation_metadata.json": "5d73098d85272d52cc5b188931a836c2e5c956d5e01009c967706e4086b3065a"
+  }
+}

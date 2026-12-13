@@ -1,0 +1,72 @@
+{
+  "D1": {
+    "PCW_k3_expert_minus_lab_UCR_group_mean": -0.10205252546128561,
+    "interpretation": "P2 expert transform loses at least 0.05 UCR VUS-PR",
+    "interpretation_threshold": -0.05,
+    "series": 289,
+    "summary_rows": 32
+  },
+  "D2": {
+    "series": 289,
+    "summary_rows": 8
+  },
+  "D3": {
+    "feature_count": 21,
+    "oracle_gap_recovery_rows": 8,
+    "router_oof_auc_group_weighted": 0.7571996255784119,
+    "router_oof_auc_sequence_unweighted": 0.7802764486975013,
+    "selection_summary_rows": 8
+  },
+  "D4": {
+    "series": 289
+  },
+  "cpu_only": true,
+  "decision": {
+    "all_stratum_point_differences_at_least_minus_0_05": true,
+    "criterion_source": "PREREG_S5_P3.md \u00a7D3 DEV-A filter",
+    "dev_b_labels_read": false,
+    "dev_b_training_or_scoring_run": false,
+    "devb_authorized": true,
+    "primary_95pct_CI": [
+      0.0264785379253494,
+      0.06993651309905287
+    ],
+    "primary_VUS_PR_difference": 0.04793933621455556,
+    "primary_contrast": "R-PCW_x30",
+    "status": "PASS_DEV_A_SCREEN",
+    "stratum_point_differences": {
+      "MULTI": 0.055077138891319766,
+      "NONUCR": -0.034059135410652516,
+      "UCR": 0.05960537087898929
+    }
+  },
+  "group_bootstrap": {
+    "replicates": 10000,
+    "seed": 202712080301
+  },
+  "large_artifacts_remote": {
+    "by_subdirectory": {
+      "D1_lab_readout": {
+        "bytes": 77010699,
+        "files": 289
+      },
+      "D1_p2_expert": {
+        "bytes": 14772239,
+        "files": 289
+      },
+      "D3_router_R": {
+        "bytes": 9045420,
+        "files": 289
+      },
+      "D4_rank_fusion": {
+        "bytes": 8774669,
+        "files": 289
+      }
+    },
+    "root": "/home/p76141495/core2612/S5_P3/points",
+    "sha256_manifest": "/home/p76141495/core2612/S5_P3/results/large_artifacts_sha256.txt"
+  },
+  "new_encode_forwards": 0,
+  "scope": "D1-D4 DEV-A only; no DEV-B labels, training, or scoring",
+  "status": "PASS_D1_D4_DEV_A_COMPLETE"
+}

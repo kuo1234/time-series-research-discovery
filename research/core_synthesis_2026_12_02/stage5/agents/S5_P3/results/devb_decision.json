@@ -1,0 +1,23 @@
+{
+  "labels_read_after_freeze": true,
+  "new_encode_forwards": 0,
+  "primary_95pct_CI": [
+    0.05035226005683299,
+    0.11709537917778276
+  ],
+  "primary_contrast": "R-PCW_x30",
+  "primary_difference": 0.08403997793296958,
+  "proto_groups_excluded_sensitivity_reported": [
+    "G6d6389bc3b33",
+    "G79bab158ebeb",
+    "G7f61bb3c10e6",
+    "Gc47be4b1840e"
+  ],
+  "score_freeze_manifest_sha256": "f6d9b19df3fb2806ce40c54f961e857b87ddce8ad9fbfb0a4284a42f5897b4fd",
+  "status": "DEV_B_FAIL",
+  "stratum_point_differences": {
+    "MULTI": 0.10840684953709427,
+    "NONUCR": -0.05192104738155991,
+    "UCR": 0.029679112950926394
+  }
+}

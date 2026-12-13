@@ -1,0 +1,10 @@
+{
+  "replication_bases": 24,
+  "exposed_reference_bases": 6,
+  "conditions_per_base": 53,
+  "raw_hash_reference_matches": 144,
+  "raw_hash_reference_rows": 144,
+  "n_metrics": 231120,
+  "manifest": "/home/p76141495/core2612/S2_S2B_routing/manifest.json",
+  "output_sha256": "e527519702fa06cc7af77696b2e37e439d4b67014853a10adac09ce21bfbaafd"
+}

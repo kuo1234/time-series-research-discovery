@@ -1,0 +1,99 @@
+{
+ "host": "USCC",
+ "torch": "2.11.0+cu128",
+ "device": "cuda",
+ "gen_render_hashes": [
+  [
+   "096edd62cbeb",
+   "b4fd1470d781"
+  ],
+  [
+   "fa5c86e12526",
+   "26ea78b43858"
+  ],
+  [
+   "1a2a3e07f021",
+   "68f69f8b1613"
+  ],
+  [
+   "56de8c51dcdb",
+   "7966851d6239"
+  ],
+  [
+   "2915771a9862",
+   "0908caea4ca3"
+  ],
+  [
+   "bc4b960b7912",
+   "37f73815b125"
+  ],
+  [
+   "876da1a80f94",
+   "4bbbd5fceabc"
+  ],
+  [
+   "326ecff1e79d",
+   "a85fbaf4c00a"
+  ],
+  [
+   "9e0a0617168d",
+   "ea1716a47328"
+  ],
+  [
+   "eb1e110f1f9b",
+   "0b3b6d50934d"
+  ],
+  [
+   "f30cae07f482",
+   "ddd6ec10577b"
+  ],
+  [
+   "98ba9214fd12",
+   "eb72f48b1c62"
+  ],
+  [
+   "0e05d5f38ed7",
+   "440bdf48a196"
+  ],
+  [
+   "963ea0e1ebed",
+   "5bfb25be835f"
+  ],
+  [
+   "5ff8cbcd8551",
+   "0ccaf66a8884"
+  ],
+  [
+   "16721fc59872",
+   "c0376bc18428"
+  ],
+  [
+   "3b0d5b51fc0d",
+   "6169bf20afa0"
+  ],
+  [
+   "26c5a70912c3",
+   "3e95ba97b282"
+  ],
+  [
+   "22183f4024a5",
+   "baf47323b212"
+  ],
+  [
+   "fd5a974f6ace",
+   "f88cd7386696"
+  ]
+ ],
+ "matplotlib": "3.11.2",
+ "PIL": "13.0.0",
+ "numpy": "1.26.4",
+ "knn_grid_parity_max_abs_diff": {
+  "raw": 0.0,
+  "pcw": 0.0
+ },
+ "knn_grid_parity_pass_2e-3": true,
+ "exact_copy_min_distance_max": 5.960464477539063e-08,
+ "pcw_vs_e8pw_max_abs_diff": 5.53131103515625e-05,
+ "pcw_vs_e8pw_ref_scale": 16.712528228759766,
+ "pcw_parity_rel": 3.30967939706315e-06
+}

@@ -1,0 +1,12 @@
+{
+  "d3_feature_count": 21,
+  "d4_rank_fusion": "PASS",
+  "device": "cpu",
+  "new_encode_forwards": 0,
+  "p2_rank_logits_reused": true,
+  "p2_stitch_shape": [
+    240
+  ],
+  "scope": "synthetic CPU fixtures; no DEV-A labels or OOF outcome metrics",
+  "status": "PASS"
+}

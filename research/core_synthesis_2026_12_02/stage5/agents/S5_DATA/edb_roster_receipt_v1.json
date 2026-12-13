@@ -1,0 +1,41 @@
+{
+  "annotation_contents_parsed": false,
+  "annotation_files_hashed_only": 90,
+  "canonical_schema": {
+    "fs_hz": 250.0,
+    "sig_len": 1800000,
+    "signal0_schema_hmac": "EDB-HMAC-SHA256:19a74f40637fd23d97098150ad6540398d4d1ef5a23ffe6b0cf52e1471acb672"
+  },
+  "eligible_records": 0,
+  "eligible_subject_groups": 0,
+  "header_mismatch_dimensions": {
+    "sampling_rate_records": 0,
+    "signal0_schema_records": 51,
+    "signal_length_records": 0
+  },
+  "hmac_secret_exported": false,
+  "ineligibility_reasons": [
+    "GATE2_LABEL_MAPPING_UNVERIFIED",
+    "GATE5_CONTENT_RIGHTS_UNVERIFIED"
+  ],
+  "raw_record_ids_exported": false,
+  "raw_signal_descriptions_exported": false,
+  "raw_subject_ids_exported": false,
+  "records": 90,
+  "reviewer_identified_subject_groups": 0,
+  "roster_sha256": "2fcbe6c52ab7e3bc03151168be17d7fbd422817ab0235878320993faa13c1a4c",
+  "schema_class_record_counts": [
+    39,
+    18,
+    15,
+    9,
+    4,
+    4,
+    1
+  ],
+  "schema_classes": 7,
+  "schema_matching_records": 39,
+  "schema_matching_subject_groups": 39,
+  "schema_sha256": "e955af244428507301a59ca4dd1bb8ac6e721b1a746cb5111e5632d5669e4934",
+  "subject_groups": 79
+}

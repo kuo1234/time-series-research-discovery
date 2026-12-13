@@ -1,0 +1,33 @@
+{
+  "analysis": "DEV-A-only group-level descriptive associations; no causal claims",
+  "split_source": "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage4/data_manifests/dev_split_v1.csv",
+  "dev_a_series_count": 609,
+  "dev_a_group_count_split": 379,
+  "dev_a_manifest_rows_parsed": 609,
+  "e20_dev_a_series": 289,
+  "e20_dev_a_groups": 222,
+  "e19_dev_a_series": 153,
+  "e19_dev_a_groups": 93,
+  "online_dev_a_scored_series": 79,
+  "online_dev_a_groups": 71,
+  "dev_b_label_rows_parsed": 0,
+  "new_encodes": 0,
+  "gpu_used": false,
+  "bootstrap_draws": 10000,
+  "outputs": [
+    "dev_a_group_effects.csv",
+    "dev_a_stratum_effects.csv",
+    "dev_a_group_associations.csv",
+    "dev_a_e19_group_effects.csv",
+    "dev_a_e19_summary.csv",
+    "dev_a_online_group_effects.csv",
+    "dev_a_online_summary.csv"
+  ],
+  "notes": [
+    "DEV-A was filtered from the split manifest before parsing event-stat rows.",
+    "DEV-A result rows were filtered by their first-column series ID before parsing metrics.",
+    "Group-level means give every source group equal weight in associations and bootstrap summaries.",
+    "Stratum summaries are descriptive; groups spanning strata may appear in more than one stratum.",
+    "Spearman p-values are nominal and unadjusted; analyses are exploratory."
+  ]
+}

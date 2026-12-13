@@ -1,0 +1,10 @@
+{
+  "purpose": "preliminary cached-token train-prefix q99 calibration",
+  "status": "aborted_on_non_normal_train_prefix",
+  "failed_series": "TSBADU::217_LTDB_id_2_Medical_tr_500_1st_266",
+  "new_encode_forwards": 0,
+  "partial_cached_token_scoring": true,
+  "gpu_seconds": null,
+  "reason_gpu_seconds_unavailable": "The run raised on the prefix-label check before aggregate timing and ledger append; partial GPU scoring time was not retained.",
+  "final_run": "calibrate_online.py skips prefixes containing positive labels and records aggregate GPU time."
+}

@@ -1,0 +1,79 @@
+{
+  "condition_metadata_sha256": {
+    "AR2_202612010001": "3f038ff8bcc0a6d9f3e540b3247a04fef5fd07824f26b9c107a2909f5fa143b7",
+    "AR2_202612010002": "a719bc99607a131701859906f5b44243f144f94173c3c02401b3dd86f69cf8f6",
+    "RWS_202612010001": "067fc98ff46fc70250e909813a997b99ae6c517b7e0e5108a1d594680fbe7d88",
+    "RWS_202612010002": "b7e87ab55d4706c48211752155f9cf05b272b8af17ecc49e7cdc51067a8e594b",
+    "SEAS_202612010001": "4d7325f206cc3185d27e389c225eec5295a6dd424ef924105cf4bdd8dc65d4b6",
+    "SEAS_202612010002": "908bdc74d94b6841f0d76e17ca4ee54187de71e808d4836cf5e0e94922fefb2d"
+  },
+  "d_manifest_sha256": "5be3405eadee9eedbc8baa65279aad6959eba1efb17fab3b3b18f094697066fd",
+  "freeze_bundle_sha256": "eab456628cd7c2ebf0084531c0309d5306d2928b6671612d4206def0083084da",
+  "methods": [
+    "BASE_LMP",
+    "BASE_P",
+    "D_GATE",
+    "D_INTERP",
+    "D_KB",
+    "D_NONE",
+    "D_VIEWEX",
+    "JOINT_P",
+    "NUM_knn1_m4",
+    "ORACLE_GOLD",
+    "ORACLE_SAMEMASK_CT",
+    "TILE_P",
+    "ZFUSE",
+    "ZFUSE_NUM"
+  ],
+  "no_encode": true,
+  "no_training": true,
+  "output_sha256": {
+    "condition_metrics.csv": "a7e26da09c3473f85b55813bab6d7c4dbd66750e6e623a485d68f9c76e7e0d2d",
+    "mask_diagnostics.csv": "5f446f29b2d25c22e7ec8e44235078c7b8c691cb30e4156448e46fbe33fe7406",
+    "matched_fp_conditions.csv": "7a898f0acfe50399eb8d881ded276b92a8385598752f6c489c7bf1f8f44a3d89",
+    "matched_fp_summary.csv": "de12b760e595074956a38251f69b2b661a8e7d662d637a7b49efea1d5ee03a97",
+    "matched_fp_targets.csv": "70e82684b6d3a7e30d61231980d82b45b50fcd5460412356bac63eab8b77f7c1",
+    "score_hashes.csv": "45a444d491a8ba357de0c73f021a557bc7ed5ac75abb13815b990ec70d4c3cc7",
+    "thresholds.csv": "a0d0c0c2e8b0fa0d7ff5042f119544d02cf4de0a397832540c60a77ce2c2bfe3",
+    "ws_position_base_metrics.csv": "3349862831df94e3f974cc4c8c8192c76f31598cb1ea2c2f88bfff0fe51ad98d"
+  },
+  "prereg_sha256": "b5b72a3ce79a5b5d8296ae01b9c626144bc3b312eb1943f39c87f5e18c187d70",
+  "repair_result_provenance": [
+    {
+      "arm": "D_KB",
+      "phase": "D_main",
+      "result_manifest": "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage2/pilot_results/repair_cache/D_KB/result_manifest.json",
+      "result_manifest_sha256": "d238b7b0d6971e347276a5d8f6aa1a8117e1705d2e546b0520d98dd7cfaf77be",
+      "score_archive": "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage2/pilot_results/repair_cache/D_KB/repair_view_scores.npz",
+      "score_archive_sha256": "ec92934672606a614052602a468301de7c3eb9da2956c1d785edbe9d2fb00319"
+    },
+    {
+      "arm": "D_INTERP",
+      "phase": "D_main",
+      "result_manifest": "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage2/pilot_results/repair_cache/D_INTERP/result_manifest.json",
+      "result_manifest_sha256": "75c3ee3bc6c85162b4efabfc2374429306d0bc6f1bd3900ffe2d0b91b5fc8c50",
+      "score_archive": "/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage2/pilot_results/repair_cache/D_INTERP/repair_view_scores.npz",
+      "score_archive_sha256": "94ad3ab0965be9e82324b87115cd3d992d7f49bad637f97959a364eddde2d890"
+    }
+  ],
+  "rows": {
+    "condition_metrics.csv": 28332,
+    "mask_diagnostics.csv": 1584,
+    "matched_fp_conditions.csv": 19656,
+    "matched_fp_summary.csv": 280,
+    "matched_fp_targets.csv": 84,
+    "score_hashes.csv": 1944,
+    "thresholds.csv": 84,
+    "ws_position_base_metrics.csv": 5040
+  },
+  "runner_sha256": "f52e54c68555aa1741c843ed2b8f0609bd2096fcddcf2401fd673e56f932d0ca",
+  "sham_manifest_sha256": "21f3c4b1ebd8af79391fa175fea512e9e5e68fe4bd1887e626cd25968933aca0",
+  "stage_a_score_archives_sha256": {
+    "AR2_202612010001": "0c98a3538c83f2da40a04027669cd0a4e98545f767b3f4af1a043abbc65baf49",
+    "AR2_202612010002": "f60f6cc51d032eb7b163173157b39179520270b6386f3a53ae122c480625de1c",
+    "RWS_202612010001": "10094a7a2174afd8ac7d3812a08d89aa71b64564eb70f10b49775e1a54cd5072",
+    "RWS_202612010002": "4ba17e53585d4fc9eec7b8b5a4d87bbb5a10aee1aece3e16937514d5c147fd4e",
+    "SEAS_202612010001": "2bf6e94bb83414cfbcb31e4437bb7d9770744eb554228be80095ecff328ce3f5",
+    "SEAS_202612010002": "9109b4289240a96e8a0ded87ecf75259dcfe510e2a6aa55ced5535b00de0dbec"
+  }
+}

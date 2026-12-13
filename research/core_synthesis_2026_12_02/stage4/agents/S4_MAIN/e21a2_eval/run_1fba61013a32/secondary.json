@@ -1,0 +1,316 @@
+{
+ "mode": "OFFICIAL",
+ "fingerprint": {
+  "rows_sha256": "1fba61013a3281353fbccb45f054fb910760107ed754a8a54839668b98f60082",
+  "list_sha256": "ec3acb127cc1356d0c3b803a7586ac37b26f5ba213a70cfd2f1dc6344b046ff0",
+  "analyzer_sha256": "4890e140847f0a23c424a7bcc8c13893220dfd05f617ddf1a03694c25a9f1f17",
+  "split_manifest_sha256": "c01e17421b4c6918577c10fe20db4872e409c1f2fb2ad55283af8f96d8a15573",
+  "series_manifest_sha256": "3ae502adbe19f7bc30ff7bf1d9e54b2bde1a272ca05a6052e7cfa1a8112f7616"
+ },
+ "PCW_tau": {
+  "label": "ALWAYS_X30",
+  "value": null,
+  "degenerate": true,
+  "curve": {
+   "ALWAYS_X30": 0.7531770531534897,
+   "ALWAYS_K3": 0.6805540853463733,
+   "q5": 0.7491649303957835,
+   "q10": 0.7470705425450939,
+   "q15": 0.7420657207610485,
+   "q20": 0.734906687878845,
+   "q25": 0.729490704127085,
+   "q30": 0.7267421811869113,
+   "q35": 0.7203887185943678,
+   "q40": 0.7108037743673787,
+   "q45": 0.7089257491331825,
+   "q50": 0.7043771933038835,
+   "q55": 0.7050205123091701,
+   "q60": 0.7031757728443484,
+   "q65": 0.7002885868403966,
+   "q70": 0.7010106154096291,
+   "q75": 0.7009378835231348,
+   "q80": 0.7013954396082484,
+   "q85": 0.7011636312512947,
+   "q90": 0.6988039637861314,
+   "q95": 0.6911923247609197
+  }
+ },
+ "RAW_tau": {
+  "label": "q80",
+  "value": 1.0456306388529433,
+  "degenerate": false,
+  "curve": {
+   "ALWAYS_X30": 0.7458226505525283,
+   "ALWAYS_K3": 0.7275007393411268,
+   "q5": 0.7476510897237871,
+   "q10": 0.7493356620485166,
+   "q15": 0.7484584984166037,
+   "q20": 0.7510187565321279,
+   "q25": 0.7514149527804678,
+   "q30": 0.7523722932065183,
+   "q35": 0.7512459568162575,
+   "q40": 0.7515038932117094,
+   "q45": 0.7518032329653708,
+   "q50": 0.7518333657069982,
+   "q55": 0.7523129524988157,
+   "q60": 0.7520082104759844,
+   "q65": 0.7524218824472163,
+   "q70": 0.7518720583083952,
+   "q75": 0.7520750300571898,
+   "q80": 0.7526036014367291,
+   "q85": 0.748494956468841,
+   "q90": 0.7425435783273298,
+   "q95": 0.7361567434277706
+  }
+ },
+ "results_csv": "results.csv",
+ "diagnostics": {
+  "DEV-A": {
+   "reasons": {
+    "RAW": {
+     "ok": 288,
+     "too_few_ok_windows": 1
+    },
+    "PCW": {
+     "ok": 288,
+     "too_few_ok_windows": 1
+    }
+   },
+   "structural": {
+    "RAW": 3,
+    "PCW": 3
+   },
+   "valid_frac_series": {
+    "RAW": 0.986159169550173,
+    "PCW": 0.986159169550173
+   },
+   "valid_frac_group": {
+    "RAW": 0.9858429858429859,
+    "PCW": 0.9858429858429859
+   },
+   "valid_frac_by_stratum": {
+    "RAW": {
+     "MULTI": 0.9948453608247423,
+     "NONUCR": 0.9,
+     "UCR": 0.9866666666666667
+    },
+    "PCW": {
+     "MULTI": 0.9948453608247423,
+     "NONUCR": 0.9,
+     "UCR": 0.9866666666666667
+    }
+   },
+   "RR_finite": {
+    "AUROC_series": 0.4634639073663464,
+    "n_series": 288,
+    "spearman_group": -0.13332210931788882,
+    "n_groups": 222
+   },
+   "RR_operational_valid": {
+    "AUROC_series": 0.4629890375138288,
+    "n_series": 285,
+    "spearman_group": -0.12964799433317722,
+    "n_groups": 219
+   },
+   "RRk_finite": {
+    "AUROC_series": 0.4629711751662971,
+    "n_series": 288,
+    "spearman_group": -0.2494270542278984,
+    "n_groups": 222
+   },
+   "RRk_operational_valid": {
+    "AUROC_series": 0.4618827315699487,
+    "n_series": 285,
+    "spearman_group": -0.24695465399248234,
+    "n_groups": 219
+   },
+   "RRsym_finite": {
+    "AUROC_series": 0.47075634392707566,
+    "n_series": 288,
+    "spearman_group": -0.2092969945779231,
+    "n_groups": 222
+   },
+   "RRsym_operational_valid": {
+    "AUROC_series": 0.46962687317710955,
+    "n_series": 285,
+    "spearman_group": -0.20682989249031727,
+    "n_groups": 219
+   },
+   "RR_pct_finite": {
+    "AUROC_series": 0.4505789603350579,
+    "n_series": 288,
+    "spearman_group": -0.22889558420581604,
+    "n_groups": 222
+   },
+   "RR_pct_operational_valid": {
+    "AUROC_series": 0.44916021321532734,
+    "n_series": 285,
+    "spearman_group": -0.22590630490100105,
+    "n_groups": 219
+   }
+  },
+  "DEV-B": {
+   "reasons": {
+    "RAW": {
+     "ok": 233,
+     "too_few_ok_windows": 1
+    },
+    "PCW": {
+     "ok": 233,
+     "too_few_ok_windows": 1
+    }
+   },
+   "structural": {
+    "RAW": 5,
+    "PCW": 5
+   },
+   "valid_frac_series": {
+    "RAW": 0.9743589743589743,
+    "PCW": 0.9743589743589743
+   },
+   "valid_frac_group": {
+    "RAW": 0.9644970414201184,
+    "PCW": 0.9644970414201184
+   },
+   "valid_frac_by_stratum": {
+    "RAW": {
+     "MULTI": 0.9781021897810219,
+     "NONUCR": 0.8571428571428571,
+     "UCR": 1.0
+    },
+    "PCW": {
+     "MULTI": 0.9781021897810219,
+     "NONUCR": 0.8571428571428571,
+     "UCR": 1.0
+    }
+   },
+   "RR_finite": {
+    "AUROC_series": 0.5877192982456141,
+    "n_series": 233,
+    "spearman_group": -0.009579319805022248,
+    "n_groups": 168
+   },
+   "RR_operational_valid": {
+    "AUROC_series": 0.5904402709359606,
+    "n_series": 228,
+    "spearman_group": 0.0007731058905681081,
+    "n_groups": 163
+   },
+   "RRk_finite": {
+    "AUROC_series": 0.539436827362524,
+    "n_series": 233,
+    "spearman_group": -0.26976731237440593,
+    "n_groups": 168
+   },
+   "RRk_operational_valid": {
+    "AUROC_series": 0.5431034482758621,
+    "n_series": 228,
+    "spearman_group": -0.2592703432146796,
+    "n_groups": 163
+   },
+   "RRsym_finite": {
+    "AUROC_series": 0.5547692761315053,
+    "n_series": 233,
+    "spearman_group": -0.2168140473069078,
+    "n_groups": 168
+   },
+   "RRsym_operational_valid": {
+    "AUROC_series": 0.5588054187192119,
+    "n_series": 228,
+    "spearman_group": -0.20529979328423142,
+    "n_groups": 163
+   },
+   "RR_pct_finite": {
+    "AUROC_series": 0.5821907710452602,
+    "n_series": 233,
+    "spearman_group": -0.11123439592263513,
+    "n_groups": 168
+   },
+   "RR_pct_operational_valid": {
+    "AUROC_series": 0.5833974753694581,
+    "n_series": 228,
+    "spearman_group": -0.10413055421833001,
+    "n_groups": 163
+   }
+  },
+  "DEV-B_eligible_only_route_vs_PCW_x30": {
+   "groups": 163,
+   "A": 0.7279649531296952,
+   "B": 0.7279649531296952,
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n_pos": 0,
+   "n_neg": 0
+  },
+  "DEV-B_constrained_oracle_minus_PCW_x30": 0.014885445673040953,
+  "note": "diagnostics only; never decisive; k30_med in rows = ceil(.3*int(c_med)), not median of per-window k30",
+  "E20_parity_devA": {
+   "RAW_k3|VUS_PR": 1.0053469805093584e-05,
+   "RAW_k3|AUC_PR": 1.0884341391070862e-05,
+   "RAW_x30|VUS_PR": 3.0503658339786632e-06,
+   "RAW_x30|AUC_PR": 8.241708335954279e-05,
+   "PCW_k3|VUS_PR": 9.533342898160324e-05,
+   "PCW_k3|AUC_PR": 4.959337510568318e-05,
+   "PCW_x30|VUS_PR": 4.285684822935565e-05,
+   "PCW_x30|AUC_PR": 2.0144615534289922e-05,
+   "n_joined": 289
+  },
+  "toy": [
+   {
+    "source": "253_SVDB_id_17_Medical_tr_17803_1st_17903",
+    "variant": "none",
+    "PCW_RR": 0.8931305013139276,
+    "RAW_RR": 0.8488686401813079
+   },
+   {
+    "source": "253_SVDB_id_17_Medical_tr_17803_1st_17903",
+    "variant": "single",
+    "PCW_RR": 0.796022692732169,
+    "RAW_RR": 0.6957833875622482
+   },
+   {
+    "source": "253_SVDB_id_17_Medical_tr_17803_1st_17903",
+    "variant": "repeat5",
+    "PCW_RR": 0.8387211728375118,
+    "RAW_RR": 1.107350075850368
+   },
+   {
+    "source": "237_SVDB_id_1_Medical_tr_11587_1st_11687",
+    "variant": "none",
+    "PCW_RR": 0.9481923421202126,
+    "RAW_RR": 0.9699098482164622
+   },
+   {
+    "source": "237_SVDB_id_1_Medical_tr_11587_1st_11687",
+    "variant": "single",
+    "PCW_RR": 0.9241021415675787,
+    "RAW_RR": 0.8864810224845652
+   },
+   {
+    "source": "237_SVDB_id_1_Medical_tr_11587_1st_11687",
+    "variant": "repeat5",
+    "PCW_RR": 0.9610240147125056,
+    "RAW_RR": 1.1187865259045158
+   },
+   {
+    "source": "172_MITDB_id_3_Medical_tr_27274_1st_27374",
+    "variant": "none",
+    "PCW_RR": 0.9205288701257238,
+    "RAW_RR": 0.9105953938041516
+   },
+   {
+    "source": "172_MITDB_id_3_Medical_tr_27274_1st_27374",
+    "variant": "single",
+    "PCW_RR": 0.722313430731651,
+    "RAW_RR": 0.5735789745170145
+   },
+   {
+    "source": "172_MITDB_id_3_Medical_tr_27274_1st_27374",
+    "variant": "repeat5",
+    "PCW_RR": 0.85542593507581,
+    "RAW_RR": 1.0078747484854202
+   }
+  ]
+ }
+}

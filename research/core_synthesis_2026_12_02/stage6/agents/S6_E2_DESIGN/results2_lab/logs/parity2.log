@@ -1,0 +1,3 @@
+15:48:04 host USCC gpu 13696 MiB, 46068 MiB, 97 %
+15:49:48 [cal clip null=True] 104s noise_floor=0.03714
+15:50:31 parity: {"host": "USCC", "torch": "2.11.0+cu128", "device": "cuda", "matplotlib": "3.11.2", "PIL": "13.0.0", "numpy": "1.26.4", "knn_grid_parity_max_abs_diff": {"raw": 0.0, "pcw": 0.0}, "knn_grid_parity_pass_2e-3": true, "exact_copy_min_distance_max": 5.960464477539063e-08, "pcw_vs_e8pw_max_abs_diff": 5.53131103515625e-05, "pcw_vs_e8pw_ref_scale": 16.712528228759766, "pcw_parity_rel": 3.30967939706315e-06}

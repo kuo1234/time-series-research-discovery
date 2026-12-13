@@ -1,0 +1,32 @@
+{
+  "checkpoint_sha256": "9d3e84895b007cabc9ddf2c592d25c1b4e4f6b32ba3cc869376929d7635eedbd",
+  "data_draws": 460800,
+  "epoch_weighted_losses": [
+    0.8846465289592743,
+    0.6288951312502226,
+    0.6127363180120786,
+    0.5536537379026413,
+    0.5254722027315034,
+    0.4812676623463631,
+    0.45816636035839714,
+    0.4062409241994222,
+    0.4439031892352634,
+    0.43955667027168804
+  ],
+  "epochs": 10,
+  "fold": 3,
+  "gpu_seconds_total": 34.67337193246931,
+  "model": "M6",
+  "positive_weight": 38.59175968183754,
+  "prediction_gpu_seconds": 0.4943903894163668,
+  "purpose": "oof",
+  "sampling_unit_type_counts": {
+    "multi": 156,
+    "single": 24
+  },
+  "sampling_units": 180,
+  "steps": 1800,
+  "steps_per_epoch": 180,
+  "trainable_params": 566225,
+  "training_gpu_seconds": 34.17898154305294
+}

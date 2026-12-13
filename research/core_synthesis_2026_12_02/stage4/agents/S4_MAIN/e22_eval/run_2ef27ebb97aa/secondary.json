@@ -1,0 +1,52 @@
+{
+ "fingerprint": {
+  "rows_sha256": "2ef27ebb97aa4b2e6f4fef386bd49853137ee6a372654f5874f3dd4a84edb1af",
+  "list_sha256": "ec3acb127cc1356d0c3b803a7586ac37b26f5ba213a70cfd2f1dc6344b046ff0",
+  "analyzer_sha256": "0638f276b8950d5fc4185d12c89016650b969008d1d60d55a9b7fe867ccd4a01"
+ },
+ "P2_spearman_eventlen_vs_x30_minus_k3_MULTI": {
+  "DEV-A": {
+   "SELF": 0.5170317022579809,
+   "PREF": -0.5119423763360107,
+   "groups": 185
+  },
+  "DEV-B": {
+   "SELF": 0.44519204605403984,
+   "PREF": -0.38216178503789205,
+   "groups": 136
+  }
+ },
+ "sensitivity_DEV-B": {
+  "npre_ge_10": {
+   "chosen_minus_comparator": {
+    "groups": 68,
+    "A": 0.7145961602144263,
+    "B": 0.7597559337512676,
+    "diff": -0.04515977353684103,
+    "lo": -0.09054240631653628,
+    "hi": -0.0033722222647853697,
+    "n_pos": 34,
+    "n_neg": 34
+   },
+   "n": 132
+  },
+  "clean_prefix_diag": {
+   "chosen_minus_comparator": {
+    "groups": 95,
+    "A": 0.7544206400894672,
+    "B": 0.7871782893734958,
+    "diff": -0.032757649284028446,
+    "lo": -0.06903590305668836,
+    "hi": 0.00029878622926285837,
+    "n_pos": 54,
+    "n_neg": 41
+   },
+   "n": 159
+  }
+ },
+ "uncovered_points_total": 0,
+ "queries_without_ref": {
+  "SELF": 0,
+  "PREF": 0
+ }
+}

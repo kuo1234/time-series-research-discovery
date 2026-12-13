@@ -1,0 +1,1072 @@
+proxy 1/918 140_MSL_id_1_Sensor_tr_530_1st_630 rep1 n_forward=4 scores=0.006,0.006,0.013,0.013
+proxy 2/918 140_MSL_id_1_Sensor_tr_530_1st_630 rep2 n_forward=33 scores=0.734,0.731,0.681,0.647
+proxy 3/918 140_MSL_id_1_Sensor_tr_530_1st_630 rep3 n_forward=5 scores=0.263,0.263,0.228,0.224
+proxy 4/918 140_MSL_id_1_Sensor_tr_530_1st_630 rep4 n_forward=33 scores=0.647,0.649,0.635,0.611
+proxy 5/918 140_MSL_id_1_Sensor_tr_530_1st_630 rep5 n_forward=33 scores=0.704,0.696,0.699,0.648
+proxy 6/918 140_MSL_id_1_Sensor_tr_530_1st_630 rep6 n_forward=33 scores=0.503,0.503,0.502,0.501
+proxy 7/918 397_UCR_id_95_Medical_tr_1830_1st_4675 rep1 n_forward=4 scores=1.000,1.000,1.000,1.000
+proxy 8/918 397_UCR_id_95_Medical_tr_1830_1st_4675 rep2 n_forward=7 scores=0.594,0.533,0.885,0.861
+proxy 9/918 397_UCR_id_95_Medical_tr_1830_1st_4675 rep3 n_forward=5 scores=0.999,0.998,1.000,0.998
+proxy 10/918 397_UCR_id_95_Medical_tr_1830_1st_4675 rep4 n_forward=7 scores=0.110,0.091,0.156,0.142
+proxy 11/918 397_UCR_id_95_Medical_tr_1830_1st_4675 rep5 n_forward=7 scores=0.328,0.287,0.286,0.278
+proxy 12/918 397_UCR_id_95_Medical_tr_1830_1st_4675 rep6 n_forward=7 scores=0.839,0.792,0.992,0.989
+proxy 13/918 380_UCR_id_78_Medical_tr_1830_1st_4675 rep1 n_forward=4 scores=0.250,0.250,0.200,0.250
+proxy 14/918 380_UCR_id_78_Medical_tr_1830_1st_4675 rep2 n_forward=7 scores=0.652,0.585,0.967,0.963
+proxy 15/918 380_UCR_id_78_Medical_tr_1830_1st_4675 rep3 n_forward=5 scores=0.999,0.999,0.999,1.000
+proxy 16/918 380_UCR_id_78_Medical_tr_1830_1st_4675 rep4 n_forward=7 scores=0.161,0.182,0.115,0.154
+proxy 17/918 380_UCR_id_78_Medical_tr_1830_1st_4675 rep5 n_forward=7 scores=0.151,0.096,0.257,0.250
+proxy 18/918 380_UCR_id_78_Medical_tr_1830_1st_4675 rep6 n_forward=7 scores=0.802,0.746,0.996,0.997
+proxy 19/918 462_UCR_id_160_Medical_tr_1853_1st_6200 rep1 n_forward=4 scores=0.333,0.333,0.500,0.250
+proxy 20/918 462_UCR_id_160_Medical_tr_1853_1st_6200 rep2 n_forward=7 scores=0.562,0.504,0.909,0.949
+proxy 21/918 462_UCR_id_160_Medical_tr_1853_1st_6200 rep3 n_forward=5 scores=0.998,0.998,0.998,1.000
+proxy 22/918 462_UCR_id_160_Medical_tr_1853_1st_6200 rep4 n_forward=7 scores=0.179,0.208,0.094,0.177
+proxy 23/918 462_UCR_id_160_Medical_tr_1853_1st_6200 rep5 n_forward=7 scores=0.430,0.320,0.666,0.635
+proxy 24/918 462_UCR_id_160_Medical_tr_1853_1st_6200 rep6 n_forward=7 scores=0.853,0.831,0.993,0.995
+proxy 25/918 371_UCR_id_69_Medical_tr_1853_1st_6200 rep1 n_forward=4 scores=1.000,1.000,1.000,0.500
+proxy 26/918 371_UCR_id_69_Medical_tr_1853_1st_6200 rep2 n_forward=7 scores=0.731,0.656,0.918,0.936
+proxy 27/918 371_UCR_id_69_Medical_tr_1853_1st_6200 rep3 n_forward=5 scores=1.000,1.000,0.993,0.993
+proxy 28/918 371_UCR_id_69_Medical_tr_1853_1st_6200 rep4 n_forward=7 scores=0.097,0.054,0.226,0.185
+proxy 29/918 371_UCR_id_69_Medical_tr_1853_1st_6200 rep5 n_forward=7 scores=0.671,0.569,0.772,0.774
+proxy 30/918 371_UCR_id_69_Medical_tr_1853_1st_6200 rep6 n_forward=6 scores=0.995,0.987,1.000,1.000
+proxy 31/918 539_SMAP_id_9_Sensor_tr_1857_1st_4270 rep1 n_forward=4 scores=0.125,1.000,0.083,0.111
+proxy 32/918 539_SMAP_id_9_Sensor_tr_1857_1st_4270 rep2 n_forward=119 scores=0.822,0.825,0.812,0.813
+proxy 33/918 539_SMAP_id_9_Sensor_tr_1857_1st_4270 rep3 n_forward=5 scores=1.000,1.000,0.973,0.969
+proxy 34/918 539_SMAP_id_9_Sensor_tr_1857_1st_4270 rep4 n_forward=119 scores=0.882,0.871,0.898,0.905
+proxy 35/918 539_SMAP_id_9_Sensor_tr_1857_1st_4270 rep5 n_forward=119 scores=0.845,0.844,0.842,0.838
+proxy 36/918 539_SMAP_id_9_Sensor_tr_1857_1st_4270 rep6 n_forward=119 scores=0.815,0.818,0.815,0.816
+proxy 37/918 524_UCR_id_222_Medical_tr_1875_1st_5865 rep1 n_forward=4 scores=0.250,0.250,0.250,0.200
+proxy 38/918 524_UCR_id_222_Medical_tr_1875_1st_5865 rep2 n_forward=7 scores=0.566,0.458,0.930,0.942
+proxy 39/918 524_UCR_id_222_Medical_tr_1875_1st_5865 rep3 n_forward=5 scores=1.000,1.000,0.996,0.996
+proxy 40/918 524_UCR_id_222_Medical_tr_1875_1st_5865 rep4 n_forward=7 scores=0.165,0.119,0.317,0.277
+proxy 41/918 524_UCR_id_222_Medical_tr_1875_1st_5865 rep5 n_forward=7 scores=0.204,0.092,0.712,0.652
+proxy 42/918 524_UCR_id_222_Medical_tr_1875_1st_5865 rep6 n_forward=7 scores=0.982,0.973,0.989,0.992
+proxy 43/918 486_UCR_id_184_Medical_tr_1875_1st_5607 rep1 n_forward=4 scores=0.500,0.500,0.043,0.043
+proxy 44/918 486_UCR_id_184_Medical_tr_1875_1st_5607 rep2 n_forward=6 scores=0.600,0.532,0.966,0.954
+proxy 45/918 486_UCR_id_184_Medical_tr_1875_1st_5607 rep3 n_forward=5 scores=1.000,0.999,0.996,1.000
+proxy 46/918 486_UCR_id_184_Medical_tr_1875_1st_5607 rep4 n_forward=7 scores=0.208,0.153,0.332,0.262
+proxy 47/918 486_UCR_id_184_Medical_tr_1875_1st_5607 rep5 n_forward=6 scores=0.480,0.395,0.485,0.462
+proxy 48/918 486_UCR_id_184_Medical_tr_1875_1st_5607 rep6 n_forward=6 scores=0.928,0.921,0.996,0.994
+proxy 49/918 436_UCR_id_134_Medical_tr_1875_1st_4526 rep1 n_forward=4 scores=1.000,0.250,0.500,1.000
+proxy 50/918 436_UCR_id_134_Medical_tr_1875_1st_4526 rep2 n_forward=6 scores=0.592,0.520,0.821,0.836
+proxy 51/918 436_UCR_id_134_Medical_tr_1875_1st_4526 rep3 n_forward=5 scores=1.000,1.000,1.000,0.997
+proxy 52/918 436_UCR_id_134_Medical_tr_1875_1st_4526 rep4 n_forward=7 scores=0.140,0.079,0.289,0.246
+proxy 53/918 436_UCR_id_134_Medical_tr_1875_1st_4526 rep5 n_forward=7 scores=0.678,0.513,0.911,0.901
+proxy 54/918 436_UCR_id_134_Medical_tr_1875_1st_4526 rep6 n_forward=7 scores=0.991,0.983,0.987,0.987
+proxy 55/918 396_UCR_id_94_Medical_tr_1875_1st_5607 rep1 n_forward=4 scores=0.250,0.250,1.000,1.000
+proxy 56/918 396_UCR_id_94_Medical_tr_1875_1st_5607 rep2 n_forward=7 scores=0.590,0.456,0.919,0.940
+proxy 57/918 396_UCR_id_94_Medical_tr_1875_1st_5607 rep3 n_forward=5 scores=0.996,0.996,1.000,1.000
+proxy 58/918 396_UCR_id_94_Medical_tr_1875_1st_5607 rep4 n_forward=6 scores=0.125,0.089,0.208,0.189
+proxy 59/918 396_UCR_id_94_Medical_tr_1875_1st_5607 rep5 n_forward=6 scores=0.140,0.068,0.441,0.435
+proxy 60/918 396_UCR_id_94_Medical_tr_1875_1st_5607 rep6 n_forward=6 scores=0.921,0.891,0.990,0.992
+proxy 61/918 324_UCR_id_22_Medical_tr_1875_1st_5865 rep1 n_forward=4 scores=0.250,0.250,0.250,0.250
+proxy 62/918 324_UCR_id_22_Medical_tr_1875_1st_5865 rep2 n_forward=7 scores=0.553,0.538,0.819,0.840
+proxy 63/918 324_UCR_id_22_Medical_tr_1875_1st_5865 rep3 n_forward=5 scores=0.998,0.998,0.992,0.995
+proxy 64/918 324_UCR_id_22_Medical_tr_1875_1st_5865 rep4 n_forward=7 scores=0.117,0.098,0.164,0.169
+proxy 65/918 324_UCR_id_22_Medical_tr_1875_1st_5865 rep5 n_forward=7 scores=0.554,0.443,0.682,0.647
+proxy 66/918 324_UCR_id_22_Medical_tr_1875_1st_5865 rep6 n_forward=7 scores=0.981,0.958,0.989,0.988
+proxy 67/918 335_UCR_id_33_Medical_tr_1875_1st_4526 rep1 n_forward=4 scores=0.250,0.250,0.250,0.250
+proxy 68/918 335_UCR_id_33_Medical_tr_1875_1st_4526 rep2 n_forward=7 scores=0.552,0.487,0.929,0.910
+proxy 69/918 335_UCR_id_33_Medical_tr_1875_1st_4526 rep3 n_forward=5 scores=0.998,0.998,0.999,0.999
+proxy 70/918 335_UCR_id_33_Medical_tr_1875_1st_4526 rep4 n_forward=7 scores=0.247,0.167,0.369,0.312
+proxy 71/918 335_UCR_id_33_Medical_tr_1875_1st_4526 rep5 n_forward=7 scores=0.457,0.361,0.634,0.578
+proxy 72/918 335_UCR_id_33_Medical_tr_1875_1st_4526 rep6 n_forward=6 scores=0.987,0.974,1.000,0.999
+proxy 73/918 481_UCR_id_179_Medical_tr_1900_1st_5684 rep1 n_forward=4 scores=1.000,1.000,0.333,1.000
+proxy 74/918 481_UCR_id_179_Medical_tr_1900_1st_5684 rep2 n_forward=7 scores=0.583,0.518,0.911,0.926
+proxy 75/918 481_UCR_id_179_Medical_tr_1900_1st_5684 rep3 n_forward=5 scores=1.000,1.000,0.999,0.998
+proxy 76/918 481_UCR_id_179_Medical_tr_1900_1st_5684 rep4 n_forward=7 scores=0.099,0.089,0.199,0.167
+proxy 77/918 481_UCR_id_179_Medical_tr_1900_1st_5684 rep5 n_forward=7 scores=0.409,0.347,0.581,0.580
+proxy 78/918 481_UCR_id_179_Medical_tr_1900_1st_5684 rep6 n_forward=7 scores=0.837,0.809,0.992,0.997
+proxy 79/918 466_UCR_id_164_Medical_tr_1900_1st_5684 rep1 n_forward=4 scores=0.333,0.200,0.250,0.250
+proxy 80/918 466_UCR_id_164_Medical_tr_1900_1st_5684 rep2 n_forward=7 scores=0.535,0.445,0.914,0.938
+proxy 81/918 466_UCR_id_164_Medical_tr_1900_1st_5684 rep3 n_forward=5 scores=1.000,1.000,0.987,0.990
+proxy 82/918 466_UCR_id_164_Medical_tr_1900_1st_5684 rep4 n_forward=7 scores=0.044,0.038,0.052,0.041
+proxy 83/918 466_UCR_id_164_Medical_tr_1900_1st_5684 rep5 n_forward=7 scores=0.216,0.177,0.444,0.439
+proxy 84/918 466_UCR_id_164_Medical_tr_1900_1st_5684 rep6 n_forward=7 scores=0.898,0.862,0.999,0.999
+proxy 85/918 359_UCR_id_57_Medical_tr_1913_1st_3474 rep1 n_forward=4 scores=0.167,0.167,0.111,0.111
+proxy 86/918 359_UCR_id_57_Medical_tr_1913_1st_3474 rep2 n_forward=7 scores=0.208,0.145,0.784,0.828
+proxy 87/918 359_UCR_id_57_Medical_tr_1913_1st_3474 rep3 n_forward=5 scores=0.999,0.999,1.000,1.000
+proxy 88/918 359_UCR_id_57_Medical_tr_1913_1st_3474 rep4 n_forward=6 scores=0.104,0.095,0.214,0.216
+proxy 89/918 359_UCR_id_57_Medical_tr_1913_1st_3474 rep5 n_forward=7 scores=0.131,0.112,0.209,0.179
+proxy 90/918 359_UCR_id_57_Medical_tr_1913_1st_3474 rep6 n_forward=7 scores=0.949,0.891,0.994,0.996
+proxy 91/918 398_UCR_id_96_Medical_tr_1913_1st_3474 rep1 n_forward=4 scores=0.333,0.333,0.333,0.250
+proxy 92/918 398_UCR_id_96_Medical_tr_1913_1st_3474 rep2 n_forward=7 scores=0.220,0.164,0.787,0.815
+proxy 93/918 398_UCR_id_96_Medical_tr_1913_1st_3474 rep3 n_forward=5 scores=0.998,0.998,1.000,1.000
+proxy 94/918 398_UCR_id_96_Medical_tr_1913_1st_3474 rep4 n_forward=6 scores=0.032,0.026,0.058,0.062
+proxy 95/918 398_UCR_id_96_Medical_tr_1913_1st_3474 rep5 n_forward=7 scores=0.068,0.049,0.191,0.187
+proxy 96/918 398_UCR_id_96_Medical_tr_1913_1st_3474 rep6 n_forward=7 scores=0.904,0.872,0.999,0.999
+proxy 97/918 328_UCR_id_26_Medical_tr_1913_1st_3474 rep1 n_forward=4 scores=0.500,0.333,0.034,0.048
+proxy 98/918 328_UCR_id_26_Medical_tr_1913_1st_3474 rep2 n_forward=6 scores=0.266,0.196,0.952,0.951
+proxy 99/918 328_UCR_id_26_Medical_tr_1913_1st_3474 rep3 n_forward=5 scores=0.999,1.000,0.987,0.985
+proxy 100/918 328_UCR_id_26_Medical_tr_1913_1st_3474 rep4 n_forward=6 scores=0.094,0.068,0.148,0.130
+proxy 101/918 328_UCR_id_26_Medical_tr_1913_1st_3474 rep5 n_forward=7 scores=0.236,0.201,0.211,0.215
+proxy 102/918 328_UCR_id_26_Medical_tr_1913_1st_3474 rep6 n_forward=6 scores=0.858,0.843,0.949,0.957
+proxy 103/918 534_SMAP_id_4_Sensor_tr_1968_1st_4370 rep1 n_forward=4 scores=0.002,0.002,0.010,0.014
+proxy 104/918 534_SMAP_id_4_Sensor_tr_1968_1st_4370 rep2 n_forward=12 scores=0.640,0.640,0.643,0.613
+proxy 105/918 534_SMAP_id_4_Sensor_tr_1968_1st_4370 rep3 n_forward=5 scores=0.061,0.061,0.281,0.239
+proxy 106/918 534_SMAP_id_4_Sensor_tr_1968_1st_4370 rep4 n_forward=14 scores=0.640,0.640,0.641,0.613
+proxy 107/918 534_SMAP_id_4_Sensor_tr_1968_1st_4370 rep5 n_forward=12 scores=0.621,0.621,0.621,0.606
+proxy 108/918 534_SMAP_id_4_Sensor_tr_1968_1st_4370 rep6 n_forward=12 scores=0.542,0.546,0.541,0.543
+proxy 109/918 479_UCR_id_177_Medical_tr_2000_1st_7000 rep1 n_forward=4 scores=0.500,0.333,0.091,0.100
+proxy 110/918 479_UCR_id_177_Medical_tr_2000_1st_7000 rep2 n_forward=4 scores=1.000,1.000,0.992,0.996
+proxy 111/918 479_UCR_id_177_Medical_tr_2000_1st_7000 rep3 n_forward=5 scores=1.000,0.999,0.997,0.997
+proxy 112/918 479_UCR_id_177_Medical_tr_2000_1st_7000 rep4 n_forward=5 scores=0.015,0.013,0.032,0.034
+proxy 113/918 479_UCR_id_177_Medical_tr_2000_1st_7000 rep5 n_forward=5 scores=0.119,0.108,0.162,0.157
+proxy 114/918 479_UCR_id_177_Medical_tr_2000_1st_7000 rep6 n_forward=5 scores=0.999,1.000,0.999,0.999
+proxy 115/918 516_UCR_id_214_HumanActivity_tr_2108_1st_4702 rep1 n_forward=4 scores=0.002,0.000,0.005,0.001
+proxy 116/918 516_UCR_id_214_HumanActivity_tr_2108_1st_4702 rep2 n_forward=5 scores=0.110,0.027,0.217,0.108
+proxy 117/918 516_UCR_id_214_HumanActivity_tr_2108_1st_4702 rep3 n_forward=5 scores=0.997,0.977,0.998,0.994
+proxy 118/918 516_UCR_id_214_HumanActivity_tr_2108_1st_4702 rep4 n_forward=4 scores=0.016,0.030,0.002,0.004
+proxy 119/918 516_UCR_id_214_HumanActivity_tr_2108_1st_4702 rep5 n_forward=4 scores=0.053,0.011,0.046,0.011
+proxy 120/918 516_UCR_id_214_HumanActivity_tr_2108_1st_4702 rep6 n_forward=4 scores=0.462,0.980,0.089,0.209
+proxy 121/918 304_UCR_id_2_Medical_tr_2499_1st_7000 rep1 n_forward=4 scores=0.024,0.024,0.043,0.029
+proxy 122/918 304_UCR_id_2_Medical_tr_2499_1st_7000 rep2 n_forward=4 scores=0.347,0.284,0.928,0.778
+proxy 123/918 304_UCR_id_2_Medical_tr_2499_1st_7000 rep3 n_forward=5 scores=1.000,1.000,0.991,0.995
+proxy 124/918 304_UCR_id_2_Medical_tr_2499_1st_7000 rep4 n_forward=5 scores=0.009,0.008,0.023,0.019
+proxy 125/918 304_UCR_id_2_Medical_tr_2499_1st_7000 rep5 n_forward=4 scores=0.186,0.155,0.248,0.210
+proxy 126/918 304_UCR_id_2_Medical_tr_2499_1st_7000 rep6 n_forward=4 scores=0.994,0.997,0.997,0.997
+proxy 127/918 437_UCR_id_135_Medical_tr_2499_1st_8000 rep1 n_forward=4 scores=1.000,1.000,0.250,0.250
+proxy 128/918 437_UCR_id_135_Medical_tr_2499_1st_8000 rep2 n_forward=5 scores=0.859,0.847,0.968,0.975
+proxy 129/918 437_UCR_id_135_Medical_tr_2499_1st_8000 rep3 n_forward=5 scores=0.999,0.999,1.000,1.000
+proxy 130/918 437_UCR_id_135_Medical_tr_2499_1st_8000 rep4 n_forward=4 scores=0.019,0.014,0.029,0.022
+proxy 131/918 437_UCR_id_135_Medical_tr_2499_1st_8000 rep5 n_forward=4 scores=0.231,0.128,0.676,0.674
+proxy 132/918 437_UCR_id_135_Medical_tr_2499_1st_8000 rep6 n_forward=5 scores=0.999,0.999,0.997,0.999
+proxy 133/918 514_UCR_id_212_Medical_tr_2499_1st_6508 rep1 n_forward=4 scores=0.500,0.500,1.000,1.000
+proxy 134/918 514_UCR_id_212_Medical_tr_2499_1st_6508 rep2 n_forward=4 scores=0.913,0.932,0.790,0.802
+proxy 135/918 514_UCR_id_212_Medical_tr_2499_1st_6508 rep3 n_forward=5 scores=1.000,1.000,0.999,0.999
+proxy 136/918 514_UCR_id_212_Medical_tr_2499_1st_6508 rep4 n_forward=5 scores=0.011,0.009,0.034,0.026
+proxy 137/918 514_UCR_id_212_Medical_tr_2499_1st_6508 rep5 n_forward=4 scores=0.923,0.871,0.953,0.965
+proxy 138/918 514_UCR_id_212_Medical_tr_2499_1st_6508 rep6 n_forward=4 scores=0.999,0.999,1.000,1.000
+proxy 139/918 318_UCR_id_16_Medical_tr_2499_1st_7000 rep1 n_forward=4 scores=0.333,0.333,0.167,0.500
+proxy 140/918 318_UCR_id_16_Medical_tr_2499_1st_7000 rep2 n_forward=5 scores=0.861,0.817,0.652,0.707
+proxy 141/918 318_UCR_id_16_Medical_tr_2499_1st_7000 rep3 n_forward=5 scores=1.000,1.000,0.998,0.998
+proxy 142/918 318_UCR_id_16_Medical_tr_2499_1st_7000 rep4 n_forward=4 scores=0.006,0.005,0.007,0.007
+proxy 143/918 318_UCR_id_16_Medical_tr_2499_1st_7000 rep5 n_forward=4 scores=0.702,0.611,0.770,0.853
+proxy 144/918 318_UCR_id_16_Medical_tr_2499_1st_7000 rep6 n_forward=4 scores=0.996,0.999,0.972,0.972
+proxy 145/918 303_UCR_id_1_Medical_tr_2499_1st_8000 rep1 n_forward=4 scores=1.000,1.000,0.125,0.143
+proxy 146/918 303_UCR_id_1_Medical_tr_2499_1st_8000 rep2 n_forward=4 scores=0.959,0.985,0.868,0.943
+proxy 147/918 303_UCR_id_1_Medical_tr_2499_1st_8000 rep3 n_forward=5 scores=1.000,1.000,0.999,1.000
+proxy 148/918 303_UCR_id_1_Medical_tr_2499_1st_8000 rep4 n_forward=5 scores=0.008,0.008,0.008,0.009
+proxy 149/918 303_UCR_id_1_Medical_tr_2499_1st_8000 rep5 n_forward=5 scores=0.731,0.682,0.656,0.682
+proxy 150/918 303_UCR_id_1_Medical_tr_2499_1st_8000 rep6 n_forward=4 scores=0.996,0.996,0.999,1.000
+proxy 151/918 483_UCR_id_181_Medical_tr_2499_1st_6508 rep1 n_forward=4 scores=0.200,0.200,1.000,1.000
+proxy 152/918 483_UCR_id_181_Medical_tr_2499_1st_6508 rep2 n_forward=5 scores=0.964,0.926,0.923,0.965
+proxy 153/918 483_UCR_id_181_Medical_tr_2499_1st_6508 rep3 n_forward=5 scores=0.998,0.999,0.996,0.998
+proxy 154/918 483_UCR_id_181_Medical_tr_2499_1st_6508 rep4 n_forward=5 scores=0.004,0.004,0.004,0.004
+proxy 155/918 483_UCR_id_181_Medical_tr_2499_1st_6508 rep5 n_forward=5 scores=0.779,0.676,0.819,0.821
+proxy 156/918 483_UCR_id_181_Medical_tr_2499_1st_6508 rep6 n_forward=4 scores=1.000,0.999,0.976,0.980
+proxy 157/918 374_UCR_id_72_Medical_tr_2500_1st_7000 rep1 n_forward=4 scores=0.333,0.333,0.048,0.167
+proxy 158/918 374_UCR_id_72_Medical_tr_2500_1st_7000 rep2 n_forward=4 scores=0.903,0.899,0.958,0.975
+proxy 159/918 374_UCR_id_72_Medical_tr_2500_1st_7000 rep3 n_forward=5 scores=1.000,1.000,0.998,0.997
+proxy 160/918 374_UCR_id_72_Medical_tr_2500_1st_7000 rep4 n_forward=4 scores=0.008,0.008,0.012,0.010
+proxy 161/918 374_UCR_id_72_Medical_tr_2500_1st_7000 rep5 n_forward=5 scores=0.811,0.711,0.936,0.917
+proxy 162/918 374_UCR_id_72_Medical_tr_2500_1st_7000 rep6 n_forward=5 scores=0.994,0.996,0.976,0.984
+proxy 163/918 320_UCR_id_18_Medical_tr_2500_1st_7000 rep1 n_forward=4 scores=0.111,0.111,0.333,0.167
+proxy 164/918 320_UCR_id_18_Medical_tr_2500_1st_7000 rep2 n_forward=4 scores=0.883,0.848,0.986,0.986
+proxy 165/918 320_UCR_id_18_Medical_tr_2500_1st_7000 rep3 n_forward=5 scores=0.996,0.998,0.992,0.996
+proxy 166/918 320_UCR_id_18_Medical_tr_2500_1st_7000 rep4 n_forward=5 scores=0.003,0.003,0.004,0.004
+proxy 167/918 320_UCR_id_18_Medical_tr_2500_1st_7000 rep5 n_forward=5 scores=0.881,0.808,0.912,0.934
+proxy 168/918 320_UCR_id_18_Medical_tr_2500_1st_7000 rep6 n_forward=5 scores=0.997,0.999,0.551,0.866
+proxy 169/918 366_UCR_id_64_Medical_tr_2507_1st_8500 rep1 n_forward=4 scores=0.020,0.020,0.018,0.019
+proxy 170/918 366_UCR_id_64_Medical_tr_2507_1st_8500 rep2 n_forward=5 scores=0.212,0.211,0.244,0.268
+proxy 171/918 366_UCR_id_64_Medical_tr_2507_1st_8500 rep3 n_forward=5 scores=0.574,0.520,0.974,0.973
+proxy 172/918 366_UCR_id_64_Medical_tr_2507_1st_8500 rep4 n_forward=5 scores=0.010,0.009,0.017,0.015
+proxy 173/918 366_UCR_id_64_Medical_tr_2507_1st_8500 rep5 n_forward=4 scores=0.161,0.153,0.182,0.179
+proxy 174/918 366_UCR_id_64_Medical_tr_2507_1st_8500 rep6 n_forward=4 scores=0.826,0.786,0.999,0.961
+proxy 175/918 306_UCR_id_4_Medical_tr_2507_1st_8500 rep1 n_forward=4 scores=0.023,0.023,0.020,0.022
+proxy 176/918 306_UCR_id_4_Medical_tr_2507_1st_8500 rep2 n_forward=5 scores=0.222,0.213,0.186,0.217
+proxy 177/918 306_UCR_id_4_Medical_tr_2507_1st_8500 rep3 n_forward=5 scores=0.988,0.987,0.999,0.999
+proxy 178/918 306_UCR_id_4_Medical_tr_2507_1st_8500 rep4 n_forward=5 scores=0.005,0.004,0.014,0.010
+proxy 179/918 306_UCR_id_4_Medical_tr_2507_1st_8500 rep5 n_forward=4 scores=0.150,0.114,0.194,0.198
+proxy 180/918 306_UCR_id_4_Medical_tr_2507_1st_8500 rep6 n_forward=4 scores=0.966,0.961,0.966,0.986
+proxy 181/918 473_UCR_id_171_HumanActivity_tr_2617_1st_7290 rep1 n_forward=4 scores=0.021,0.019,0.007,0.020
+proxy 182/918 473_UCR_id_171_HumanActivity_tr_2617_1st_7290 rep2 n_forward=4 scores=0.240,0.058,0.787,0.340
+proxy 183/918 473_UCR_id_171_HumanActivity_tr_2617_1st_7290 rep3 n_forward=5 scores=0.973,0.829,0.994,0.986
+proxy 184/918 473_UCR_id_171_HumanActivity_tr_2617_1st_7290 rep4 n_forward=4 scores=0.003,0.002,0.005,0.005
+proxy 185/918 473_UCR_id_171_HumanActivity_tr_2617_1st_7290 rep5 n_forward=5 scores=0.018,0.005,0.052,0.010
+proxy 186/918 473_UCR_id_171_HumanActivity_tr_2617_1st_7290 rep6 n_forward=4 scores=0.341,0.582,0.135,0.079
+proxy 187/918 310_UCR_id_8_HumanActivity_tr_2631_1st_8285 rep1 n_forward=4 scores=0.004,0.001,0.013,0.003
+proxy 188/918 310_UCR_id_8_HumanActivity_tr_2631_1st_8285 rep2 n_forward=5 scores=0.650,0.522,0.946,0.268
+proxy 189/918 310_UCR_id_8_HumanActivity_tr_2631_1st_8285 rep3 n_forward=5 scores=0.887,0.596,1.000,0.996
+proxy 190/918 310_UCR_id_8_HumanActivity_tr_2631_1st_8285 rep4 n_forward=5 scores=0.009,0.005,0.010,0.009
+proxy 191/918 310_UCR_id_8_HumanActivity_tr_2631_1st_8285 rep5 n_forward=5 scores=0.004,0.002,0.008,0.005
+proxy 192/918 310_UCR_id_8_HumanActivity_tr_2631_1st_8285 rep6 n_forward=5 scores=0.638,0.669,0.041,0.055
+proxy 193/918 417_UCR_id_115_Sensor_tr_2750_1st_5400 rep1 n_forward=4 scores=0.167,0.167,0.500,0.167
+proxy 194/918 417_UCR_id_115_Sensor_tr_2750_1st_5400 rep2 n_forward=6 scores=0.811,0.768,0.833,0.769
+proxy 195/918 417_UCR_id_115_Sensor_tr_2750_1st_5400 rep3 n_forward=5 scores=0.999,0.999,1.000,1.000
+proxy 196/918 417_UCR_id_115_Sensor_tr_2750_1st_5400 rep4 n_forward=6 scores=0.007,0.008,0.013,0.010
+proxy 197/918 417_UCR_id_115_Sensor_tr_2750_1st_5400 rep5 n_forward=5 scores=0.090,0.066,0.097,0.129
+proxy 198/918 417_UCR_id_115_Sensor_tr_2750_1st_5400 rep6 n_forward=5 scores=0.893,0.882,0.978,0.976
+proxy 199/918 339_UCR_id_37_Sensor_tr_2750_1st_5400 rep1 n_forward=4 scores=0.250,0.071,1.000,0.036
+proxy 200/918 339_UCR_id_37_Sensor_tr_2750_1st_5400 rep2 n_forward=5 scores=0.818,0.780,0.667,0.609
+proxy 201/918 339_UCR_id_37_Sensor_tr_2750_1st_5400 rep3 n_forward=5 scores=0.998,0.998,0.999,1.000
+proxy 202/918 339_UCR_id_37_Sensor_tr_2750_1st_5400 rep4 n_forward=5 scores=0.029,0.026,0.057,0.045
+proxy 203/918 339_UCR_id_37_Sensor_tr_2750_1st_5400 rep5 n_forward=5 scores=0.620,0.582,0.660,0.679
+proxy 204/918 339_UCR_id_37_Sensor_tr_2750_1st_5400 rep6 n_forward=5 scores=0.922,0.901,0.972,0.981
+proxy 205/918 369_UCR_id_67_Sensor_tr_2750_1st_5400 rep1 n_forward=4 scores=0.333,0.333,0.250,0.333
+proxy 206/918 369_UCR_id_67_Sensor_tr_2750_1st_5400 rep2 n_forward=5 scores=0.801,0.776,0.910,0.847
+proxy 207/918 369_UCR_id_67_Sensor_tr_2750_1st_5400 rep3 n_forward=5 scores=0.994,0.994,0.999,0.999
+proxy 208/918 369_UCR_id_67_Sensor_tr_2750_1st_5400 rep4 n_forward=5 scores=0.020,0.024,0.018,0.026
+proxy 209/918 369_UCR_id_67_Sensor_tr_2750_1st_5400 rep5 n_forward=6 scores=0.064,0.040,0.128,0.136
+proxy 210/918 369_UCR_id_67_Sensor_tr_2750_1st_5400 rep6 n_forward=6 scores=0.794,0.610,0.892,0.887
+proxy 211/918 844_OPPORTUNITY_id_3_HumanActivity_tr_500_1st_566 rep1 n_forward=4 scores=0.004,0.005,0.001,0.001
+proxy 212/918 844_OPPORTUNITY_id_3_HumanActivity_tr_500_1st_566 rep2 n_forward=77 scores=0.247,0.237,0.239,0.241
+proxy 213/918 844_OPPORTUNITY_id_3_HumanActivity_tr_500_1st_566 rep3 n_forward=5 scores=0.480,0.098,0.492,0.076
+proxy 214/918 844_OPPORTUNITY_id_3_HumanActivity_tr_500_1st_566 rep4 n_forward=77 scores=0.236,0.245,0.240,0.249
+proxy 215/918 844_OPPORTUNITY_id_3_HumanActivity_tr_500_1st_566 rep5 n_forward=77 scores=0.196,0.187,0.195,0.183
+proxy 216/918 844_OPPORTUNITY_id_3_HumanActivity_tr_500_1st_566 rep6 n_forward=77 scores=0.157,0.157,0.157,0.157
+proxy 217/918 188_SMD_id_11_Facility_tr_500_1st_392 rep1 n_forward=4 scores=0.000,0.000,0.000,0.000
+proxy 218/918 188_SMD_id_11_Facility_tr_500_1st_392 rep2 n_forward=5 scores=0.049,0.064,0.034,0.049
+proxy 219/918 188_SMD_id_11_Facility_tr_500_1st_392 rep3 n_forward=5 scores=0.216,0.067,0.157,0.100
+proxy 220/918 188_SMD_id_11_Facility_tr_500_1st_392 rep4 n_forward=5 scores=0.006,0.005,0.009,0.005
+proxy 221/918 188_SMD_id_11_Facility_tr_500_1st_392 rep5 n_forward=6 scores=0.007,0.006,0.013,0.008
+proxy 222/918 188_SMD_id_11_Facility_tr_500_1st_392 rep6 n_forward=5 scores=0.006,0.005,0.009,0.007
+proxy 223/918 180_SMD_id_3_Facility_tr_5925_1st_17580 rep1 n_forward=4 scores=0.001,0.002,0.001,0.001
+proxy 224/918 180_SMD_id_3_Facility_tr_5925_1st_17580 rep2 n_forward=78 scores=0.249,0.350,0.229,0.382
+proxy 225/918 180_SMD_id_3_Facility_tr_5925_1st_17580 rep3 n_forward=5 scores=0.127,0.137,0.138,0.138
+proxy 226/918 180_SMD_id_3_Facility_tr_5925_1st_17580 rep4 n_forward=78 scores=0.126,0.126,0.112,0.115
+proxy 227/918 180_SMD_id_3_Facility_tr_5925_1st_17580 rep5 n_forward=73 scores=0.112,0.115,0.109,0.117
+proxy 228/918 180_SMD_id_3_Facility_tr_5925_1st_17580 rep6 n_forward=74 scores=0.101,0.118,0.101,0.104
+proxy 229/918 194_SMD_id_17_Facility_tr_5925_1st_17580 rep1 n_forward=4 scores=0.000,0.000,0.000,0.001
+proxy 230/918 194_SMD_id_17_Facility_tr_5925_1st_17580 rep2 n_forward=28 scores=0.125,0.128,0.195,0.233
+proxy 231/918 194_SMD_id_17_Facility_tr_5925_1st_17580 rep3 n_forward=5 scores=0.112,0.043,0.119,0.119
+proxy 232/918 194_SMD_id_17_Facility_tr_5925_1st_17580 rep4 n_forward=28 scores=0.075,0.068,0.159,0.173
+proxy 233/918 194_SMD_id_17_Facility_tr_5925_1st_17580 rep5 n_forward=28 scores=0.056,0.068,0.057,0.166
+proxy 234/918 194_SMD_id_17_Facility_tr_5925_1st_17580 rep6 n_forward=27 scores=0.032,0.036,0.031,0.036
+proxy 235/918 467_UCR_id_165_Environment_tr_6166_1st_19280 rep1 n_forward=4 scores=0.333,0.333,0.167,0.250
+proxy 236/918 467_UCR_id_165_Environment_tr_6166_1st_19280 rep2 n_forward=39 scores=0.115,0.428,0.105,0.340
+proxy 237/918 467_UCR_id_165_Environment_tr_6166_1st_19280 rep3 n_forward=5 scores=0.998,0.999,0.989,0.988
+proxy 238/918 467_UCR_id_165_Environment_tr_6166_1st_19280 rep4 n_forward=39 scores=0.252,0.242,0.239,0.314
+proxy 239/918 467_UCR_id_165_Environment_tr_6166_1st_19280 rep5 n_forward=39 scores=0.104,0.101,0.061,0.129
+proxy 240/918 467_UCR_id_165_Environment_tr_6166_1st_19280 rep6 n_forward=39 scores=0.070,0.987,0.059,0.077
+proxy 241/918 445_UCR_id_143_Environment_tr_6166_1st_19280 rep1 n_forward=4 scores=0.040,0.033,0.023,0.022
+proxy 242/918 445_UCR_id_143_Environment_tr_6166_1st_19280 rep2 n_forward=39 scores=0.498,0.432,0.250,0.476
+proxy 243/918 445_UCR_id_143_Environment_tr_6166_1st_19280 rep3 n_forward=5 scores=0.999,1.000,0.999,1.000
+proxy 244/918 445_UCR_id_143_Environment_tr_6166_1st_19280 rep4 n_forward=39 scores=0.174,0.122,0.240,0.187
+proxy 245/918 445_UCR_id_143_Environment_tr_6166_1st_19280 rep5 n_forward=39 scores=0.185,0.124,0.102,0.264
+proxy 246/918 445_UCR_id_143_Environment_tr_6166_1st_19280 rep6 n_forward=39 scores=0.070,0.896,0.052,0.066
+proxy 247/918 319_UCR_id_17_Environment_tr_6166_1st_19280 rep1 n_forward=4 scores=0.001,0.000,0.002,0.000
+proxy 248/918 319_UCR_id_17_Environment_tr_6166_1st_19280 rep2 n_forward=39 scores=0.216,0.129,0.159,0.179
+proxy 249/918 319_UCR_id_17_Environment_tr_6166_1st_19280 rep3 n_forward=5 scores=0.999,1.000,1.000,1.000
+proxy 250/918 319_UCR_id_17_Environment_tr_6166_1st_19280 rep4 n_forward=40 scores=0.204,0.129,0.156,0.194
+proxy 251/918 319_UCR_id_17_Environment_tr_6166_1st_19280 rep5 n_forward=39 scores=0.066,0.841,0.050,0.248
+proxy 252/918 319_UCR_id_17_Environment_tr_6166_1st_19280 rep6 n_forward=39 scores=0.050,0.263,0.048,0.053
+proxy 253/918 443_UCR_id_141_Medical_tr_7456_1st_17390 rep1 n_forward=4 scores=0.000,0.000,0.003,0.001
+proxy 254/918 443_UCR_id_141_Medical_tr_7456_1st_17390 rep2 n_forward=4 scores=0.873,0.782,0.229,0.242
+proxy 255/918 443_UCR_id_141_Medical_tr_7456_1st_17390 rep3 n_forward=5 scores=0.992,0.964,0.984,0.991
+proxy 256/918 443_UCR_id_141_Medical_tr_7456_1st_17390 rep4 n_forward=4 scores=0.001,0.001,0.001,0.001
+proxy 257/918 443_UCR_id_141_Medical_tr_7456_1st_17390 rep5 n_forward=4 scores=0.001,0.001,0.003,0.003
+proxy 258/918 443_UCR_id_141_Medical_tr_7456_1st_17390 rep6 n_forward=5 scores=0.986,0.983,0.938,0.955
+proxy 259/918 346_UCR_id_44_Medical_tr_7456_1st_17390 rep1 n_forward=4 scores=0.000,0.000,0.005,0.000
+proxy 260/918 346_UCR_id_44_Medical_tr_7456_1st_17390 rep2 n_forward=4 scores=0.775,0.512,0.231,0.223
+proxy 261/918 346_UCR_id_44_Medical_tr_7456_1st_17390 rep3 n_forward=5 scores=0.971,0.971,0.992,0.991
+proxy 262/918 346_UCR_id_44_Medical_tr_7456_1st_17390 rep4 n_forward=5 scores=0.001,0.001,0.002,0.002
+proxy 263/918 346_UCR_id_44_Medical_tr_7456_1st_17390 rep5 n_forward=4 scores=0.019,0.014,0.085,0.133
+proxy 264/918 346_UCR_id_44_Medical_tr_7456_1st_17390 rep6 n_forward=5 scores=1.000,1.000,0.993,0.995
+proxy 265/918 350_UCR_id_48_Facility_tr_7482_1st_23405 rep1 n_forward=4 scores=0.167,0.143,0.500,0.250
+proxy 266/918 350_UCR_id_48_Facility_tr_7482_1st_23405 rep2 n_forward=6 scores=0.324,0.164,0.524,0.710
+proxy 267/918 350_UCR_id_48_Facility_tr_7482_1st_23405 rep3 n_forward=5 scores=1.000,1.000,0.998,1.000
+proxy 268/918 350_UCR_id_48_Facility_tr_7482_1st_23405 rep4 n_forward=6 scores=0.007,0.005,0.117,0.035
+proxy 269/918 350_UCR_id_48_Facility_tr_7482_1st_23405 rep5 n_forward=7 scores=0.009,0.006,0.045,0.029
+proxy 270/918 350_UCR_id_48_Facility_tr_7482_1st_23405 rep6 n_forward=7 scores=0.998,0.982,1.000,1.000
+proxy 271/918 517_UCR_id_215_Facility_tr_7482_1st_24005 rep1 n_forward=4 scores=0.016,0.020,0.008,0.004
+proxy 272/918 517_UCR_id_215_Facility_tr_7482_1st_24005 rep2 n_forward=6 scores=0.781,0.711,0.827,0.955
+proxy 273/918 517_UCR_id_215_Facility_tr_7482_1st_24005 rep3 n_forward=5 scores=0.999,0.994,1.000,1.000
+proxy 274/918 517_UCR_id_215_Facility_tr_7482_1st_24005 rep4 n_forward=7 scores=0.007,0.005,0.070,0.027
+proxy 275/918 517_UCR_id_215_Facility_tr_7482_1st_24005 rep5 n_forward=7 scores=0.045,0.011,0.328,0.064
+proxy 276/918 517_UCR_id_215_Facility_tr_7482_1st_24005 rep6 n_forward=7 scores=0.968,0.915,0.987,0.995
+proxy 277/918 330_UCR_id_28_Facility_tr_7482_1st_23405 rep1 n_forward=4 scores=0.022,0.333,0.077,0.250
+proxy 278/918 330_UCR_id_28_Facility_tr_7482_1st_23405 rep2 n_forward=7 scores=0.509,0.236,0.508,0.738
+proxy 279/918 330_UCR_id_28_Facility_tr_7482_1st_23405 rep3 n_forward=5 scores=0.994,0.997,0.990,0.995
+proxy 280/918 330_UCR_id_28_Facility_tr_7482_1st_23405 rep4 n_forward=7 scores=0.021,0.007,0.156,0.021
+proxy 281/918 330_UCR_id_28_Facility_tr_7482_1st_23405 rep5 n_forward=7 scores=0.008,0.005,0.043,0.027
+proxy 282/918 330_UCR_id_28_Facility_tr_7482_1st_23405 rep6 n_forward=6 scores=0.987,0.974,0.999,1.000
+proxy 283/918 448_UCR_id_146_Facility_tr_7482_1st_23357 rep1 n_forward=4 scores=0.043,0.200,0.005,0.004
+proxy 284/918 448_UCR_id_146_Facility_tr_7482_1st_23357 rep2 n_forward=7 scores=0.187,0.199,0.336,0.624
+proxy 285/918 448_UCR_id_146_Facility_tr_7482_1st_23357 rep3 n_forward=5 scores=1.000,1.000,0.994,0.995
+proxy 286/918 448_UCR_id_146_Facility_tr_7482_1st_23357 rep4 n_forward=6 scores=0.018,0.009,0.085,0.024
+proxy 287/918 448_UCR_id_146_Facility_tr_7482_1st_23357 rep5 n_forward=7 scores=0.077,0.025,0.169,0.070
+proxy 288/918 448_UCR_id_146_Facility_tr_7482_1st_23357 rep6 n_forward=7 scores=0.824,0.845,0.966,0.989
+proxy 289/918 501_UCR_id_199_Facility_tr_7482_1st_29480 rep1 n_forward=4 scores=0.053,0.067,0.016,1.000
+proxy 290/918 501_UCR_id_199_Facility_tr_7482_1st_29480 rep2 n_forward=7 scores=0.824,0.651,0.965,0.888
+proxy 291/918 501_UCR_id_199_Facility_tr_7482_1st_29480 rep3 n_forward=5 scores=0.999,0.999,1.000,0.998
+proxy 292/918 501_UCR_id_199_Facility_tr_7482_1st_29480 rep4 n_forward=7 scores=0.006,0.004,0.085,0.018
+proxy 293/918 501_UCR_id_199_Facility_tr_7482_1st_29480 rep5 n_forward=7 scores=0.031,0.089,0.007,0.311
+proxy 294/918 501_UCR_id_199_Facility_tr_7482_1st_29480 rep6 n_forward=7 scores=0.995,0.958,0.995,0.997
+proxy 295/918 500_UCR_id_198_Facility_tr_7482_1st_23357 rep1 n_forward=4 scores=0.001,0.005,0.002,0.003
+proxy 296/918 500_UCR_id_198_Facility_tr_7482_1st_23357 rep2 n_forward=7 scores=0.187,0.221,0.162,0.184
+proxy 297/918 500_UCR_id_198_Facility_tr_7482_1st_23357 rep3 n_forward=5 scores=0.987,0.986,0.986,0.986
+proxy 298/918 500_UCR_id_198_Facility_tr_7482_1st_23357 rep4 n_forward=7 scores=0.430,0.360,0.438,0.460
+proxy 299/918 500_UCR_id_198_Facility_tr_7482_1st_23357 rep5 n_forward=7 scores=0.011,0.006,0.054,0.030
+proxy 300/918 500_UCR_id_198_Facility_tr_7482_1st_23357 rep6 n_forward=7 scores=0.267,0.330,0.266,0.460
+proxy 301/918 389_UCR_id_87_Facility_tr_7482_1st_18485 rep1 n_forward=4 scores=0.004,0.007,0.002,0.002
+proxy 302/918 389_UCR_id_87_Facility_tr_7482_1st_18485 rep2 n_forward=6 scores=0.787,0.670,0.235,0.268
+proxy 303/918 389_UCR_id_87_Facility_tr_7482_1st_18485 rep3 n_forward=5 scores=0.998,0.999,0.996,0.995
+proxy 304/918 389_UCR_id_87_Facility_tr_7482_1st_18485 rep4 n_forward=7 scores=0.007,0.005,0.051,0.025
+proxy 305/918 389_UCR_id_87_Facility_tr_7482_1st_18485 rep5 n_forward=7 scores=0.016,0.008,0.085,0.039
+proxy 306/918 389_UCR_id_87_Facility_tr_7482_1st_18485 rep6 n_forward=7 scores=0.977,0.986,0.710,0.902
+proxy 307/918 354_UCR_id_52_Facility_tr_7482_1st_18485 rep1 n_forward=4 scores=0.002,1.000,0.003,0.003
+proxy 308/918 354_UCR_id_52_Facility_tr_7482_1st_18485 rep2 n_forward=7 scores=0.241,0.246,0.175,0.227
+proxy 309/918 354_UCR_id_52_Facility_tr_7482_1st_18485 rep3 n_forward=5 scores=0.994,0.992,0.999,0.997
+proxy 310/918 354_UCR_id_52_Facility_tr_7482_1st_18485 rep4 n_forward=7 scores=0.009,0.005,0.123,0.038
+proxy 311/918 354_UCR_id_52_Facility_tr_7482_1st_18485 rep5 n_forward=7 scores=0.010,0.006,0.054,0.023
+proxy 312/918 354_UCR_id_52_Facility_tr_7482_1st_18485 rep6 n_forward=7 scores=0.436,0.571,0.224,0.466
+proxy 313/918 322_UCR_id_20_Facility_tr_7482_1st_24005 rep1 n_forward=4 scores=1.000,1.000,1.000,0.333
+proxy 314/918 322_UCR_id_20_Facility_tr_7482_1st_24005 rep2 n_forward=6 scores=0.525,0.335,0.458,0.871
+proxy 315/918 322_UCR_id_20_Facility_tr_7482_1st_24005 rep3 n_forward=5 scores=0.999,0.999,1.000,1.000
+proxy 316/918 322_UCR_id_20_Facility_tr_7482_1st_24005 rep4 n_forward=7 scores=0.006,0.005,0.039,0.014
+proxy 317/918 322_UCR_id_20_Facility_tr_7482_1st_24005 rep5 n_forward=7 scores=0.010,0.005,0.145,0.037
+proxy 318/918 322_UCR_id_20_Facility_tr_7482_1st_24005 rep6 n_forward=7 scores=0.993,0.985,0.993,0.995
+proxy 319/918 502_UCR_id_200_Medical_tr_7487_1st_16390 rep1 n_forward=4 scores=0.001,0.000,0.005,0.002
+proxy 320/918 502_UCR_id_200_Medical_tr_7487_1st_16390 rep2 n_forward=5 scores=0.166,0.155,0.233,0.204
+proxy 321/918 502_UCR_id_200_Medical_tr_7487_1st_16390 rep3 n_forward=5 scores=0.995,0.991,0.604,0.949
+proxy 322/918 502_UCR_id_200_Medical_tr_7487_1st_16390 rep4 n_forward=4 scores=0.002,0.001,0.002,0.002
+proxy 323/918 502_UCR_id_200_Medical_tr_7487_1st_16390 rep5 n_forward=5 scores=0.002,0.001,0.003,0.001
+proxy 324/918 502_UCR_id_200_Medical_tr_7487_1st_16390 rep6 n_forward=4 scores=0.877,0.853,0.527,0.645
+proxy 325/918 460_UCR_id_158_Medical_tr_7487_1st_27862 rep1 n_forward=4 scores=0.002,0.001,0.200,0.009
+proxy 326/918 460_UCR_id_158_Medical_tr_7487_1st_27862 rep2 n_forward=5 scores=0.840,0.600,0.742,0.828
+proxy 327/918 460_UCR_id_158_Medical_tr_7487_1st_27862 rep3 n_forward=5 scores=0.999,1.000,0.992,0.999
+proxy 328/918 460_UCR_id_158_Medical_tr_7487_1st_27862 rep4 n_forward=5 scores=0.002,0.003,0.001,0.001
+proxy 329/918 460_UCR_id_158_Medical_tr_7487_1st_27862 rep5 n_forward=5 scores=0.009,0.005,0.031,0.028
+proxy 330/918 460_UCR_id_158_Medical_tr_7487_1st_27862 rep6 n_forward=5 scores=0.987,0.981,0.998,0.993
+proxy 331/918 464_UCR_id_162_Medical_tr_7487_1st_16390 rep1 n_forward=4 scores=0.026,0.022,0.017,0.019
+proxy 332/918 464_UCR_id_162_Medical_tr_7487_1st_16390 rep2 n_forward=5 scores=0.053,0.017,0.210,0.191
+proxy 333/918 464_UCR_id_162_Medical_tr_7487_1st_16390 rep3 n_forward=5 scores=0.988,0.966,0.300,0.972
+proxy 334/918 464_UCR_id_162_Medical_tr_7487_1st_16390 rep4 n_forward=4 scores=0.002,0.003,0.002,0.002
+proxy 335/918 464_UCR_id_162_Medical_tr_7487_1st_16390 rep5 n_forward=5 scores=0.003,0.003,0.001,0.001
+proxy 336/918 464_UCR_id_162_Medical_tr_7487_1st_16390 rep6 n_forward=5 scores=0.916,0.904,0.404,0.416
+proxy 337/918 428_UCR_id_126_Medical_tr_7487_1st_27862 rep1 n_forward=4 scores=0.000,0.000,0.167,0.004
+proxy 338/918 428_UCR_id_126_Medical_tr_7487_1st_27862 rep2 n_forward=4 scores=0.493,0.073,1.000,1.000
+proxy 339/918 428_UCR_id_126_Medical_tr_7487_1st_27862 rep3 n_forward=5 scores=0.999,0.998,0.992,0.995
+proxy 340/918 428_UCR_id_126_Medical_tr_7487_1st_27862 rep4 n_forward=4 scores=0.010,0.005,0.380,0.486
+proxy 341/918 428_UCR_id_126_Medical_tr_7487_1st_27862 rep5 n_forward=5 scores=0.002,0.002,0.002,0.003
+proxy 342/918 428_UCR_id_126_Medical_tr_7487_1st_27862 rep6 n_forward=4 scores=0.997,0.997,0.991,0.991
+proxy 343/918 333_UCR_id_31_Facility_tr_7500_1st_13400 rep1 n_forward=4 scores=0.200,0.200,0.500,0.333
+proxy 344/918 333_UCR_id_31_Facility_tr_7500_1st_13400 rep2 n_forward=7 scores=0.696,0.575,0.711,0.635
+proxy 345/918 333_UCR_id_31_Facility_tr_7500_1st_13400 rep3 n_forward=5 scores=0.997,0.998,0.993,0.995
+proxy 346/918 333_UCR_id_31_Facility_tr_7500_1st_13400 rep4 n_forward=7 scores=0.179,0.070,0.217,0.200
+proxy 347/918 333_UCR_id_31_Facility_tr_7500_1st_13400 rep5 n_forward=7 scores=0.513,0.300,0.622,0.708
+proxy 348/918 333_UCR_id_31_Facility_tr_7500_1st_13400 rep6 n_forward=7 scores=0.999,0.996,1.000,1.000
+proxy 349/918 441_UCR_id_139_Facility_tr_7500_1st_13400 rep1 n_forward=4 scores=1.000,1.000,1.000,1.000
+proxy 350/918 441_UCR_id_139_Facility_tr_7500_1st_13400 rep2 n_forward=7 scores=0.282,0.169,0.445,0.362
+proxy 351/918 441_UCR_id_139_Facility_tr_7500_1st_13400 rep3 n_forward=5 scores=0.999,0.999,1.000,1.000
+proxy 352/918 441_UCR_id_139_Facility_tr_7500_1st_13400 rep4 n_forward=7 scores=0.016,0.011,0.027,0.020
+proxy 353/918 441_UCR_id_139_Facility_tr_7500_1st_13400 rep5 n_forward=7 scores=0.231,0.072,0.731,0.701
+proxy 354/918 441_UCR_id_139_Facility_tr_7500_1st_13400 rep6 n_forward=7 scores=0.971,0.977,0.973,0.991
+proxy 355/918 478_UCR_id_176_Medical_tr_7500_1st_17210 rep1 n_forward=4 scores=0.001,0.000,0.005,0.003
+proxy 356/918 478_UCR_id_176_Medical_tr_7500_1st_17210 rep2 n_forward=4 scores=0.247,0.251,0.160,0.154
+proxy 357/918 478_UCR_id_176_Medical_tr_7500_1st_17210 rep3 n_forward=5 scores=0.559,0.594,0.938,0.923
+proxy 358/918 478_UCR_id_176_Medical_tr_7500_1st_17210 rep4 n_forward=4 scores=0.004,0.003,0.003,0.003
+proxy 359/918 478_UCR_id_176_Medical_tr_7500_1st_17210 rep5 n_forward=4 scores=0.005,0.002,0.026,0.016
+proxy 360/918 478_UCR_id_176_Medical_tr_7500_1st_17210 rep6 n_forward=4 scores=0.333,0.322,0.286,0.284
+proxy 361/918 329_UCR_id_27_Medical_tr_7500_1st_17210 rep1 n_forward=4 scores=0.005,0.003,0.005,0.004
+proxy 362/918 329_UCR_id_27_Medical_tr_7500_1st_17210 rep2 n_forward=5 scores=0.030,0.014,0.153,0.106
+proxy 363/918 329_UCR_id_27_Medical_tr_7500_1st_17210 rep3 n_forward=5 scores=0.533,0.517,0.965,0.792
+proxy 364/918 329_UCR_id_27_Medical_tr_7500_1st_17210 rep4 n_forward=4 scores=0.002,0.001,0.002,0.001
+proxy 365/918 329_UCR_id_27_Medical_tr_7500_1st_17210 rep5 n_forward=5 scores=0.001,0.001,0.003,0.002
+proxy 366/918 329_UCR_id_27_Medical_tr_7500_1st_17210 rep6 n_forward=4 scores=0.372,0.354,0.633,0.371
+proxy 367/918 376_UCR_id_74_Medical_tr_7500_1st_17210 rep1 n_forward=4 scores=0.001,0.000,0.004,0.002
+proxy 368/918 376_UCR_id_74_Medical_tr_7500_1st_17210 rep2 n_forward=5 scores=0.202,0.192,0.180,0.170
+proxy 369/918 376_UCR_id_74_Medical_tr_7500_1st_17210 rep3 n_forward=5 scores=0.488,0.488,0.793,0.788
+proxy 370/918 376_UCR_id_74_Medical_tr_7500_1st_17210 rep4 n_forward=4 scores=0.002,0.001,0.002,0.001
+proxy 371/918 376_UCR_id_74_Medical_tr_7500_1st_17210 rep5 n_forward=4 scores=0.001,0.001,0.008,0.003
+proxy 372/918 376_UCR_id_74_Medical_tr_7500_1st_17210 rep6 n_forward=5 scores=0.297,0.282,0.247,0.243
+proxy 373/918 485_UCR_id_183_Medical_tr_7516_1st_17390 rep1 n_forward=4 scores=0.000,0.000,0.000,0.000
+proxy 374/918 485_UCR_id_183_Medical_tr_7516_1st_17390 rep2 n_forward=5 scores=0.046,0.048,0.089,0.064
+proxy 375/918 485_UCR_id_183_Medical_tr_7516_1st_17390 rep3 n_forward=5 scores=0.963,0.919,0.988,0.997
+proxy 376/918 485_UCR_id_183_Medical_tr_7516_1st_17390 rep4 n_forward=4 scores=0.002,0.002,0.001,0.001
+proxy 377/918 485_UCR_id_183_Medical_tr_7516_1st_17390 rep5 n_forward=4 scores=0.001,0.001,0.003,0.002
+proxy 378/918 485_UCR_id_183_Medical_tr_7516_1st_17390 rep6 n_forward=4 scores=0.999,0.999,0.998,0.998
+proxy 379/918 395_UCR_id_93_Medical_tr_7516_1st_17390 rep1 n_forward=4 scores=0.002,0.001,0.003,0.001
+proxy 380/918 395_UCR_id_93_Medical_tr_7516_1st_17390 rep2 n_forward=4 scores=0.338,0.269,0.298,0.074
+proxy 381/918 395_UCR_id_93_Medical_tr_7516_1st_17390 rep3 n_forward=5 scores=0.995,0.990,0.991,0.982
+proxy 382/918 395_UCR_id_93_Medical_tr_7516_1st_17390 rep4 n_forward=4 scores=0.002,0.001,0.019,0.010
+proxy 383/918 395_UCR_id_93_Medical_tr_7516_1st_17390 rep5 n_forward=4 scores=0.002,0.002,0.004,0.002
+proxy 384/918 395_UCR_id_93_Medical_tr_7516_1st_17390 rep6 n_forward=4 scores=0.998,0.998,0.980,0.964
+proxy 385/918 519_UCR_id_217_Medical_tr_7516_1st_17390 rep1 n_forward=4 scores=0.000,0.000,0.000,0.000
+proxy 386/918 519_UCR_id_217_Medical_tr_7516_1st_17390 rep2 n_forward=4 scores=0.477,0.337,0.499,0.129
+proxy 387/918 519_UCR_id_217_Medical_tr_7516_1st_17390 rep3 n_forward=5 scores=0.984,0.968,1.000,1.000
+proxy 388/918 519_UCR_id_217_Medical_tr_7516_1st_17390 rep4 n_forward=5 scores=0.001,0.001,0.001,0.001
+proxy 389/918 519_UCR_id_217_Medical_tr_7516_1st_17390 rep5 n_forward=4 scores=0.001,0.001,0.003,0.002
+proxy 390/918 519_UCR_id_217_Medical_tr_7516_1st_17390 rep6 n_forward=4 scores=0.998,0.998,1.000,0.999
+proxy 391/918 367_UCR_id_65_Medical_tr_9567_1st_16000 rep1 n_forward=4 scores=0.000,0.000,0.001,0.000
+proxy 392/918 367_UCR_id_65_Medical_tr_9567_1st_16000 rep2 n_forward=19 scores=0.026,0.021,0.072,0.034
+proxy 393/918 367_UCR_id_65_Medical_tr_9567_1st_16000 rep3 n_forward=5 scores=0.957,0.586,0.963,0.967
+proxy 394/918 367_UCR_id_65_Medical_tr_9567_1st_16000 rep4 n_forward=20 scores=0.075,0.051,0.207,0.121
+proxy 395/918 367_UCR_id_65_Medical_tr_9567_1st_16000 rep5 n_forward=19 scores=0.214,0.071,0.396,0.784
+proxy 396/918 367_UCR_id_65_Medical_tr_9567_1st_16000 rep6 n_forward=20 scores=0.146,0.986,0.042,1.000
+proxy 397/918 520_UCR_id_218_Medical_tr_9567_1st_16000 rep1 n_forward=4 scores=0.200,0.001,0.500,0.200
+proxy 398/918 520_UCR_id_218_Medical_tr_9567_1st_16000 rep2 n_forward=19 scores=0.086,0.040,0.222,0.122
+proxy 399/918 520_UCR_id_218_Medical_tr_9567_1st_16000 rep3 n_forward=5 scores=1.000,0.994,1.000,1.000
+proxy 400/918 520_UCR_id_218_Medical_tr_9567_1st_16000 rep4 n_forward=19 scores=0.146,0.091,0.316,0.136
+proxy 401/918 520_UCR_id_218_Medical_tr_9567_1st_16000 rep5 n_forward=20 scores=0.214,0.050,0.807,0.649
+proxy 402/918 520_UCR_id_218_Medical_tr_9567_1st_16000 rep6 n_forward=19 scores=0.138,0.988,0.062,0.998
+proxy 403/918 508_UCR_id_206_Medical_tr_9567_1st_16000 rep1 n_forward=4 scores=0.031,0.001,0.500,0.019
+proxy 404/918 508_UCR_id_206_Medical_tr_9567_1st_16000 rep2 n_forward=19 scores=0.069,0.038,0.178,0.121
+proxy 405/918 508_UCR_id_206_Medical_tr_9567_1st_16000 rep3 n_forward=5 scores=0.999,0.993,1.000,1.000
+proxy 406/918 508_UCR_id_206_Medical_tr_9567_1st_16000 rep4 n_forward=19 scores=0.112,0.056,0.212,0.128
+proxy 407/918 508_UCR_id_206_Medical_tr_9567_1st_16000 rep5 n_forward=19 scores=0.206,0.054,0.494,0.525
+proxy 408/918 508_UCR_id_206_Medical_tr_9567_1st_16000 rep6 n_forward=19 scores=0.240,0.982,0.089,0.999
+proxy 409/918 408_UCR_id_106_Medical_tr_9594_1st_11111 rep1 n_forward=4 scores=0.001,0.000,0.002,0.000
+proxy 410/918 408_UCR_id_106_Medical_tr_9594_1st_11111 rep2 n_forward=19 scores=0.065,0.039,0.105,0.076
+proxy 411/918 408_UCR_id_106_Medical_tr_9594_1st_11111 rep3 n_forward=5 scores=0.995,0.998,0.280,0.965
+proxy 412/918 408_UCR_id_106_Medical_tr_9594_1st_11111 rep4 n_forward=19 scores=0.052,0.031,0.212,0.064
+proxy 413/918 408_UCR_id_106_Medical_tr_9594_1st_11111 rep5 n_forward=20 scores=0.137,0.049,0.344,0.375
+proxy 414/918 408_UCR_id_106_Medical_tr_9594_1st_11111 rep6 n_forward=19 scores=0.245,0.999,0.061,0.987
+proxy 415/918 378_UCR_id_76_Medical_tr_9594_1st_11111 rep1 n_forward=4 scores=0.005,0.000,0.008,0.008
+proxy 416/918 378_UCR_id_76_Medical_tr_9594_1st_11111 rep2 n_forward=20 scores=0.068,0.037,0.180,0.088
+proxy 417/918 378_UCR_id_76_Medical_tr_9594_1st_11111 rep3 n_forward=5 scores=0.377,0.873,0.185,0.580
+proxy 418/918 378_UCR_id_76_Medical_tr_9594_1st_11111 rep4 n_forward=19 scores=0.140,0.060,0.425,0.145
+proxy 419/918 378_UCR_id_76_Medical_tr_9594_1st_11111 rep5 n_forward=19 scores=0.112,0.046,0.275,0.255
+proxy 420/918 378_UCR_id_76_Medical_tr_9594_1st_11111 rep6 n_forward=20 scores=0.124,0.964,0.019,0.962
+proxy 421/918 518_UCR_id_216_Medical_tr_9625_1st_20950 rep1 n_forward=4 scores=0.013,0.001,0.014,0.005
+proxy 422/918 518_UCR_id_216_Medical_tr_9625_1st_20950 rep2 n_forward=20 scores=0.061,0.038,0.167,0.074
+proxy 423/918 518_UCR_id_216_Medical_tr_9625_1st_20950 rep3 n_forward=5 scores=0.996,0.983,0.987,0.990
+proxy 424/918 518_UCR_id_216_Medical_tr_9625_1st_20950 rep4 n_forward=19 scores=0.133,0.066,0.320,0.144
+proxy 425/918 518_UCR_id_216_Medical_tr_9625_1st_20950 rep5 n_forward=19 scores=0.142,0.045,0.502,0.293
+proxy 426/918 518_UCR_id_216_Medical_tr_9625_1st_20950 rep6 n_forward=20 scores=0.077,0.982,0.019,0.999
+proxy 427/918 454_UCR_id_152_Medical_tr_9625_1st_20950 rep1 n_forward=4 scores=0.001,0.000,0.001,0.000
+proxy 428/918 454_UCR_id_152_Medical_tr_9625_1st_20950 rep2 n_forward=19 scores=0.083,0.045,0.219,0.151
+proxy 429/918 454_UCR_id_152_Medical_tr_9625_1st_20950 rep3 n_forward=5 scores=1.000,0.923,0.998,0.996
+proxy 430/918 454_UCR_id_152_Medical_tr_9625_1st_20950 rep4 n_forward=20 scores=0.096,0.045,0.195,0.112
+proxy 431/918 454_UCR_id_152_Medical_tr_9625_1st_20950 rep5 n_forward=20 scores=0.116,0.045,0.321,0.401
+proxy 432/918 454_UCR_id_152_Medical_tr_9625_1st_20950 rep6 n_forward=19 scores=0.183,0.998,0.074,1.000
+proxy 433/918 447_UCR_id_145_Medical_tr_9625_1st_12240 rep1 n_forward=4 scores=0.002,0.000,0.011,0.003
+proxy 434/918 447_UCR_id_145_Medical_tr_9625_1st_12240 rep2 n_forward=19 scores=0.087,0.040,0.384,0.118
+proxy 435/918 447_UCR_id_145_Medical_tr_9625_1st_12240 rep3 n_forward=5 scores=0.995,0.909,0.985,0.990
+proxy 436/918 447_UCR_id_145_Medical_tr_9625_1st_12240 rep4 n_forward=19 scores=0.068,0.030,0.519,0.121
+proxy 437/918 447_UCR_id_145_Medical_tr_9625_1st_12240 rep5 n_forward=19 scores=0.120,0.037,0.648,0.355
+proxy 438/918 447_UCR_id_145_Medical_tr_9625_1st_12240 rep6 n_forward=19 scores=0.108,0.991,0.064,0.999
+proxy 439/918 370_UCR_id_68_Medical_tr_9625_1st_12240 rep1 n_forward=4 scores=0.167,0.001,0.059,0.125
+proxy 440/918 370_UCR_id_68_Medical_tr_9625_1st_12240 rep2 n_forward=20 scores=0.058,0.035,0.135,0.068
+proxy 441/918 370_UCR_id_68_Medical_tr_9625_1st_12240 rep3 n_forward=5 scores=0.987,0.938,0.987,0.987
+proxy 442/918 370_UCR_id_68_Medical_tr_9625_1st_12240 rep4 n_forward=20 scores=0.106,0.051,0.414,0.173
+proxy 443/918 370_UCR_id_68_Medical_tr_9625_1st_12240 rep5 n_forward=19 scores=0.338,0.062,0.706,0.696
+proxy 444/918 370_UCR_id_68_Medical_tr_9625_1st_12240 rep6 n_forward=20 scores=0.090,0.996,0.018,0.997
+proxy 445/918 394_UCR_id_92_Medical_tr_9967_1st_28995 rep1 n_forward=4 scores=0.500,0.500,0.333,0.333
+proxy 446/918 394_UCR_id_92_Medical_tr_9967_1st_28995 rep2 n_forward=130 scores=0.737,0.752,0.400,0.769
+proxy 447/918 394_UCR_id_92_Medical_tr_9967_1st_28995 rep3 n_forward=5 scores=0.999,1.000,0.999,1.000
+proxy 448/918 394_UCR_id_92_Medical_tr_9967_1st_28995 rep4 n_forward=131 scores=0.147,0.154,0.143,0.150
+proxy 449/918 394_UCR_id_92_Medical_tr_9967_1st_28995 rep5 n_forward=131 scores=0.186,0.384,0.111,0.318
+proxy 450/918 394_UCR_id_92_Medical_tr_9967_1st_28995 rep6 n_forward=130 scores=0.117,0.125,0.110,0.109
+proxy 451/918 513_UCR_id_211_Medical_tr_9967_1st_26929 rep1 n_forward=4 scores=1.000,1.000,0.500,0.200
+proxy 452/918 513_UCR_id_211_Medical_tr_9967_1st_26929 rep2 n_forward=4 scores=0.749,0.772,0.865,0.796
+proxy 453/918 513_UCR_id_211_Medical_tr_9967_1st_26929 rep3 n_forward=5 scores=0.998,0.999,0.999,0.998
+proxy 454/918 513_UCR_id_211_Medical_tr_9967_1st_26929 rep4 n_forward=5 scores=0.003,0.002,0.014,0.006
+proxy 455/918 513_UCR_id_211_Medical_tr_9967_1st_26929 rep5 n_forward=5 scores=0.024,0.014,0.284,0.023
+proxy 456/918 513_UCR_id_211_Medical_tr_9967_1st_26929 rep6 n_forward=5 scores=0.993,0.994,0.995,0.997
+proxy 457/918 169_Daphnet_id_1_HumanActivity_tr_9693_1st_20732 rep1 n_forward=4 scores=0.000,0.000,0.003,0.001
+proxy 458/918 169_Daphnet_id_1_HumanActivity_tr_9693_1st_20732 rep2 n_forward=92 scores=0.109,0.107,0.101,0.103
+proxy 459/918 169_Daphnet_id_1_HumanActivity_tr_9693_1st_20732 rep3 n_forward=5 scores=0.817,0.429,0.832,0.371
+proxy 460/918 169_Daphnet_id_1_HumanActivity_tr_9693_1st_20732 rep4 n_forward=92 scores=0.085,0.087,0.092,0.088
+proxy 461/918 169_Daphnet_id_1_HumanActivity_tr_9693_1st_20732 rep5 n_forward=93 scores=0.148,0.175,0.131,0.166
+proxy 462/918 169_Daphnet_id_1_HumanActivity_tr_9693_1st_20732 rep6 n_forward=92 scores=0.073,0.075,0.073,0.072
+proxy 463/918 275_IOPS_id_16_WebService_tr_1482_1st_1582 rep1 n_forward=4 scores=0.333,0.250,0.333,1.000
+proxy 464/918 275_IOPS_id_16_WebService_tr_1482_1st_1582 rep2 n_forward=9 scores=0.637,0.551,0.942,0.908
+proxy 465/918 275_IOPS_id_16_WebService_tr_1482_1st_1582 rep3 n_forward=5 scores=0.994,0.996,0.999,0.999
+proxy 466/918 275_IOPS_id_16_WebService_tr_1482_1st_1582 rep4 n_forward=8 scores=0.298,0.194,0.389,0.367
+proxy 467/918 275_IOPS_id_16_WebService_tr_1482_1st_1582 rep5 n_forward=9 scores=0.213,0.090,0.610,0.613
+proxy 468/918 275_IOPS_id_16_WebService_tr_1482_1st_1582 rep6 n_forward=9 scores=0.870,0.839,0.999,0.998
+proxy 469/918 267_IOPS_id_8_WebService_tr_1534_1st_1882 rep1 n_forward=4 scores=0.200,0.250,0.083,0.143
+proxy 470/918 267_IOPS_id_8_WebService_tr_1534_1st_1882 rep2 n_forward=9 scores=0.406,0.316,0.913,0.902
+proxy 471/918 267_IOPS_id_8_WebService_tr_1534_1st_1882 rep3 n_forward=5 scores=0.999,1.000,0.993,0.985
+proxy 472/918 267_IOPS_id_8_WebService_tr_1534_1st_1882 rep4 n_forward=9 scores=0.057,0.045,0.086,0.071
+proxy 473/918 267_IOPS_id_8_WebService_tr_1534_1st_1882 rep5 n_forward=9 scores=0.162,0.123,0.237,0.214
+proxy 474/918 267_IOPS_id_8_WebService_tr_1534_1st_1882 rep6 n_forward=9 scores=0.768,0.791,0.986,0.993
+proxy 475/918 145_MSL_id_6_Sensor_tr_530_1st_630 rep1 n_forward=4 scores=0.030,0.023,0.034,0.031
+proxy 476/918 145_MSL_id_6_Sensor_tr_530_1st_630 rep2 n_forward=28 scores=0.421,0.421,0.395,0.393
+proxy 477/918 145_MSL_id_6_Sensor_tr_530_1st_630 rep3 n_forward=5 scores=0.996,0.996,0.995,0.999
+proxy 478/918 145_MSL_id_6_Sensor_tr_530_1st_630 rep4 n_forward=28 scores=0.634,0.619,0.624,0.624
+proxy 479/918 145_MSL_id_6_Sensor_tr_530_1st_630 rep5 n_forward=28 scores=0.580,0.588,0.557,0.559
+proxy 480/918 145_MSL_id_6_Sensor_tr_530_1st_630 rep6 n_forward=28 scores=0.390,0.389,0.389,0.389
+proxy 481/918 142_MSL_id_3_Sensor_tr_1525_1st_4575 rep1 n_forward=4 scores=0.021,0.012,0.029,0.024
+proxy 482/918 142_MSL_id_3_Sensor_tr_1525_1st_4575 rep2 n_forward=97 scores=0.784,0.785,0.785,0.785
+proxy 483/918 142_MSL_id_3_Sensor_tr_1525_1st_4575 rep3 n_forward=5 scores=0.992,0.719,0.589,0.466
+proxy 484/918 142_MSL_id_3_Sensor_tr_1525_1st_4575 rep4 n_forward=97 scores=0.833,0.834,0.846,0.847
+proxy 485/918 142_MSL_id_3_Sensor_tr_1525_1st_4575 rep5 n_forward=97 scores=0.821,0.837,0.826,0.832
+proxy 486/918 142_MSL_id_3_Sensor_tr_1525_1st_4575 rep6 n_forward=97 scores=0.787,0.789,0.787,0.787
+proxy 487/918 141_MSL_id_2_Sensor_tr_500_1st_550 rep1 n_forward=4 scores=0.015,0.014,0.008,0.013
+proxy 488/918 141_MSL_id_2_Sensor_tr_500_1st_550 rep2 n_forward=9 scores=0.250,0.232,0.236,0.259
+proxy 489/918 141_MSL_id_2_Sensor_tr_500_1st_550 rep3 n_forward=5 scores=1.000,1.000,0.985,0.974
+proxy 490/918 141_MSL_id_2_Sensor_tr_500_1st_550 rep4 n_forward=8 scores=0.079,0.081,0.076,0.076
+proxy 491/918 141_MSL_id_2_Sensor_tr_500_1st_550 rep5 n_forward=8 scores=0.120,0.121,0.135,0.139
+proxy 492/918 141_MSL_id_2_Sensor_tr_500_1st_550 rep6 n_forward=8 scores=0.239,0.208,0.708,0.760
+proxy 493/918 111_WSD_id_83_WebService_tr_3934_1st_7531 rep1 n_forward=4 scores=0.024,0.029,0.009,0.012
+proxy 494/918 111_WSD_id_83_WebService_tr_3934_1st_7531 rep2 n_forward=28 scores=0.246,0.220,0.573,0.506
+proxy 495/918 111_WSD_id_83_WebService_tr_3934_1st_7531 rep3 n_forward=5 scores=0.933,0.926,0.980,0.935
+proxy 496/918 111_WSD_id_83_WebService_tr_3934_1st_7531 rep4 n_forward=28 scores=0.187,0.168,0.215,0.248
+proxy 497/918 111_WSD_id_83_WebService_tr_3934_1st_7531 rep5 n_forward=28 scores=0.076,0.076,0.082,0.132
+proxy 498/918 111_WSD_id_83_WebService_tr_3934_1st_7531 rep6 n_forward=28 scores=0.055,0.875,0.050,0.063
+proxy 499/918 052_WSD_id_24_WebService_tr_4559_1st_9102 rep1 n_forward=4 scores=0.015,0.020,0.006,0.012
+proxy 500/918 052_WSD_id_24_WebService_tr_4559_1st_9102 rep2 n_forward=28 scores=0.139,0.121,0.149,0.182
+proxy 501/918 052_WSD_id_24_WebService_tr_4559_1st_9102 rep3 n_forward=5 scores=0.349,0.336,0.924,0.412
+proxy 502/918 052_WSD_id_24_WebService_tr_4559_1st_9102 rep4 n_forward=28 scores=0.231,0.181,0.190,0.248
+proxy 503/918 052_WSD_id_24_WebService_tr_4559_1st_9102 rep5 n_forward=28 scores=0.132,0.142,0.135,0.429
+proxy 504/918 052_WSD_id_24_WebService_tr_4559_1st_9102 rep6 n_forward=28 scores=0.052,0.862,0.044,0.065
+proxy 505/918 110_WSD_id_82_WebService_tr_500_1st_375 rep1 n_forward=4 scores=0.021,0.029,0.005,0.009
+proxy 506/918 110_WSD_id_82_WebService_tr_500_1st_375 rep2 n_forward=28 scores=0.263,0.194,0.156,0.189
+proxy 507/918 110_WSD_id_82_WebService_tr_500_1st_375 rep3 n_forward=5 scores=0.440,0.429,0.467,0.511
+proxy 508/918 110_WSD_id_82_WebService_tr_500_1st_375 rep4 n_forward=28 scores=0.069,0.469,0.090,0.481
+proxy 509/918 110_WSD_id_82_WebService_tr_500_1st_375 rep5 n_forward=28 scores=0.108,0.097,0.071,0.167
+proxy 510/918 110_WSD_id_82_WebService_tr_500_1st_375 rep6 n_forward=28 scores=0.042,0.154,0.041,0.043
+proxy 511/918 019_NAB_id_19_Facility_tr_1007_1st_1171 rep1 n_forward=4 scores=0.003,0.001,0.004,0.002
+proxy 512/918 019_NAB_id_19_Facility_tr_1007_1st_1171 rep2 n_forward=23 scores=0.620,0.543,0.707,0.670
+proxy 513/918 019_NAB_id_19_Facility_tr_1007_1st_1171 rep3 n_forward=5 scores=0.387,0.337,0.243,0.245
+proxy 514/918 019_NAB_id_19_Facility_tr_1007_1st_1171 rep4 n_forward=23 scores=0.417,0.391,0.372,0.351
+proxy 515/918 019_NAB_id_19_Facility_tr_1007_1st_1171 rep5 n_forward=23 scores=0.443,0.662,0.459,0.612
+proxy 516/918 019_NAB_id_19_Facility_tr_1007_1st_1171 rep6 n_forward=24 scores=0.173,0.208,0.164,0.165
+proxy 517/918 007_NAB_id_7_Traffic_tr_624_1st_2087 rep1 n_forward=4 scores=0.016,0.018,0.014,0.019
+proxy 518/918 007_NAB_id_7_Traffic_tr_624_1st_2087 rep2 n_forward=8 scores=0.396,0.383,0.465,0.522
+proxy 519/918 007_NAB_id_7_Traffic_tr_624_1st_2087 rep3 n_forward=5 scores=0.418,0.362,0.968,0.951
+proxy 520/918 007_NAB_id_7_Traffic_tr_624_1st_2087 rep4 n_forward=8 scores=0.157,0.147,0.130,0.178
+proxy 521/918 007_NAB_id_7_Traffic_tr_624_1st_2087 rep5 n_forward=8 scores=0.115,0.113,0.236,0.217
+proxy 522/918 007_NAB_id_7_Traffic_tr_624_1st_2087 rep6 n_forward=8 scores=0.429,0.391,0.750,0.661
+proxy 523/918 024_NAB_id_24_Synthetic_tr_1007_1st_2787 rep1 n_forward=4 scores=0.500,0.333,0.200,0.250
+proxy 524/918 024_NAB_id_24_Synthetic_tr_1007_1st_2787 rep2 n_forward=9 scores=0.263,0.238,0.401,0.394
+proxy 525/918 024_NAB_id_24_Synthetic_tr_1007_1st_2787 rep3 n_forward=5 scores=0.999,0.996,1.000,0.998
+proxy 526/918 024_NAB_id_24_Synthetic_tr_1007_1st_2787 rep4 n_forward=8 scores=0.068,0.065,0.081,0.086
+proxy 527/918 024_NAB_id_24_Synthetic_tr_1007_1st_2787 rep5 n_forward=9 scores=0.091,0.076,0.190,0.182
+proxy 528/918 024_NAB_id_24_Synthetic_tr_1007_1st_2787 rep6 n_forward=9 scores=0.189,0.154,0.726,0.746
+proxy 529/918 282_NEK_id_6_WebService_tr_500_1st_64 rep1 n_forward=4 scores=0.021,0.020,0.024,0.019
+proxy 530/918 282_NEK_id_6_WebService_tr_500_1st_64 rep2 n_forward=4 scores=0.098,0.091,0.097,0.097
+proxy 531/918 282_NEK_id_6_WebService_tr_500_1st_64 rep3 n_forward=5 scores=0.208,0.205,0.337,0.291
+proxy 532/918 282_NEK_id_6_WebService_tr_500_1st_64 rep4 n_forward=4 scores=0.021,0.020,0.024,0.020
+proxy 533/918 282_NEK_id_6_WebService_tr_500_1st_64 rep5 n_forward=4 scores=0.014,0.014,0.018,0.018
+proxy 534/918 282_NEK_id_6_WebService_tr_500_1st_64 rep6 n_forward=5 scores=0.041,0.042,0.028,0.025
+proxy 535/918 277_NEK_id_1_WebService_tr_500_1st_17 rep1 n_forward=4 scores=0.010,0.009,0.010,0.009
+proxy 536/918 277_NEK_id_1_WebService_tr_500_1st_17 rep2 n_forward=5 scores=0.156,0.154,0.173,0.160
+proxy 537/918 277_NEK_id_1_WebService_tr_500_1st_17 rep3 n_forward=5 scores=0.984,0.339,0.276,0.201
+proxy 538/918 277_NEK_id_1_WebService_tr_500_1st_17 rep4 n_forward=6 scores=0.045,0.045,0.058,0.067
+proxy 539/918 277_NEK_id_1_WebService_tr_500_1st_17 rep5 n_forward=5 scores=0.077,0.089,0.127,0.113
+proxy 540/918 277_NEK_id_1_WebService_tr_500_1st_17 rep6 n_forward=5 scores=0.057,0.060,0.088,0.079
+proxy 541/918 279_NEK_id_3_WebService_tr_500_1st_974 rep1 n_forward=4 scores=0.004,0.003,0.015,0.006
+proxy 542/918 279_NEK_id_3_WebService_tr_500_1st_974 rep2 n_forward=5 scores=0.140,0.122,0.267,0.255
+proxy 543/918 279_NEK_id_3_WebService_tr_500_1st_974 rep3 n_forward=5 scores=0.923,0.889,1.000,0.992
+proxy 544/918 279_NEK_id_3_WebService_tr_500_1st_974 rep4 n_forward=5 scores=0.077,0.074,0.108,0.070
+proxy 545/918 279_NEK_id_3_WebService_tr_500_1st_974 rep5 n_forward=6 scores=0.058,0.055,0.126,0.101
+proxy 546/918 279_NEK_id_3_WebService_tr_500_1st_974 rep6 n_forward=5 scores=0.057,0.054,0.331,0.083
+proxy 547/918 845_OPPORTUNITY_id_4_HumanActivity_tr_7295_1st_27516 rep1 n_forward=4 scores=0.333,0.333,0.020,0.004
+proxy 548/918 845_OPPORTUNITY_id_4_HumanActivity_tr_7295_1st_27516 rep2 n_forward=20 scores=0.068,0.073,0.051,0.129
+proxy 549/918 845_OPPORTUNITY_id_4_HumanActivity_tr_7295_1st_27516 rep3 n_forward=5 scores=0.798,0.885,0.363,0.356
+proxy 550/918 845_OPPORTUNITY_id_4_HumanActivity_tr_7295_1st_27516 rep4 n_forward=20 scores=0.076,0.138,0.024,0.087
+proxy 551/918 845_OPPORTUNITY_id_4_HumanActivity_tr_7295_1st_27516 rep5 n_forward=20 scores=0.022,0.020,0.026,0.020
+proxy 552/918 845_OPPORTUNITY_id_4_HumanActivity_tr_7295_1st_27516 rep6 n_forward=21 scores=0.023,0.986,0.020,0.934
+proxy 553/918 868_OPPORTUNITY_id_27_HumanActivity_tr_2085_1st_2185 rep1 n_forward=4 scores=0.000,0.000,0.004,0.001
+proxy 554/918 868_OPPORTUNITY_id_27_HumanActivity_tr_2085_1st_2185 rep2 n_forward=124 scores=0.367,0.316,0.379,0.306
+proxy 555/918 868_OPPORTUNITY_id_27_HumanActivity_tr_2085_1st_2185 rep3 n_forward=5 scores=0.998,0.961,0.992,1.000
+proxy 556/918 868_OPPORTUNITY_id_27_HumanActivity_tr_2085_1st_2185 rep4 n_forward=124 scores=0.286,0.312,0.265,0.241
+proxy 557/918 868_OPPORTUNITY_id_27_HumanActivity_tr_2085_1st_2185 rep5 n_forward=124 scores=0.311,0.339,0.287,0.292
+proxy 558/918 868_OPPORTUNITY_id_27_HumanActivity_tr_2085_1st_2185 rep6 n_forward=124 scores=0.186,0.186,0.186,0.190
+proxy 559/918 853_OPPORTUNITY_id_12_HumanActivity_tr_808_1st_908 rep1 n_forward=4 scores=0.333,0.250,0.012,0.125
+proxy 560/918 853_OPPORTUNITY_id_12_HumanActivity_tr_808_1st_908 rep2 n_forward=83 scores=0.486,0.407,0.451,0.423
+proxy 561/918 853_OPPORTUNITY_id_12_HumanActivity_tr_808_1st_908 rep3 n_forward=5 scores=0.999,0.999,0.991,0.999
+proxy 562/918 853_OPPORTUNITY_id_12_HumanActivity_tr_808_1st_908 rep4 n_forward=84 scores=0.463,0.386,0.425,0.375
+proxy 563/918 853_OPPORTUNITY_id_12_HumanActivity_tr_808_1st_908 rep5 n_forward=84 scores=0.405,0.353,0.405,0.351
+proxy 564/918 853_OPPORTUNITY_id_12_HumanActivity_tr_808_1st_908 rep6 n_forward=83 scores=0.332,0.331,0.331,0.333
+proxy 565/918 302_Power_id_1_Facility_tr_7685_1st_7785 rep1 n_forward=4 scores=0.167,0.027,0.200,0.200
+proxy 566/918 302_Power_id_1_Facility_tr_7685_1st_7785 rep2 n_forward=16 scores=0.710,0.624,0.922,0.932
+proxy 567/918 302_Power_id_1_Facility_tr_7685_1st_7785 rep3 n_forward=5 scores=0.980,0.957,0.984,0.988
+proxy 568/918 302_Power_id_1_Facility_tr_7685_1st_7785 rep4 n_forward=15 scores=0.027,0.028,0.031,0.025
+proxy 569/918 302_Power_id_1_Facility_tr_7685_1st_7785 rep5 n_forward=15 scores=0.137,0.129,0.079,0.245
+proxy 570/918 302_Power_id_1_Facility_tr_7685_1st_7785 rep6 n_forward=15 scores=0.915,0.986,0.619,1.000
+proxy 571/918 236_SED_id_3_Medical_tr_3740_1st_3840 rep1 n_forward=4 scores=0.000,0.000,0.000,0.000
+proxy 572/918 236_SED_id_3_Medical_tr_3740_1st_3840 rep2 n_forward=10 scores=0.046,0.030,0.074,0.046
+proxy 573/918 236_SED_id_3_Medical_tr_3740_1st_3840 rep3 n_forward=5 scores=0.990,0.993,0.994,0.994
+proxy 574/918 236_SED_id_3_Medical_tr_3740_1st_3840 rep4 n_forward=9 scores=0.076,0.039,0.145,0.059
+proxy 575/918 236_SED_id_3_Medical_tr_3740_1st_3840 rep5 n_forward=9 scores=0.379,0.084,0.957,0.432
+proxy 576/918 236_SED_id_3_Medical_tr_3740_1st_3840 rep6 n_forward=10 scores=0.834,0.411,0.932,0.902
+proxy 577/918 548_SMAP_id_18_Sensor_tr_2094_1st_5600 rep1 n_forward=4 scores=0.050,0.048,0.056,0.042
+proxy 578/918 548_SMAP_id_18_Sensor_tr_2094_1st_5600 rep2 n_forward=55 scores=0.341,0.317,0.365,0.351
+proxy 579/918 548_SMAP_id_18_Sensor_tr_2094_1st_5600 rep3 n_forward=5 scores=1.000,1.000,0.942,0.879
+proxy 580/918 548_SMAP_id_18_Sensor_tr_2094_1st_5600 rep4 n_forward=55 scores=0.315,0.290,0.343,0.282
+proxy 581/918 548_SMAP_id_18_Sensor_tr_2094_1st_5600 rep5 n_forward=55 scores=0.523,0.588,0.538,0.576
+proxy 582/918 548_SMAP_id_18_Sensor_tr_2094_1st_5600 rep6 n_forward=54 scores=0.224,0.225,0.218,0.216
+proxy 583/918 533_SMAP_id_3_Sensor_tr_2052_1st_5300 rep1 n_forward=4 scores=0.500,0.001,0.034,0.008
+proxy 584/918 533_SMAP_id_3_Sensor_tr_2052_1st_5300 rep2 n_forward=19 scores=0.192,0.219,0.109,0.182
+proxy 585/918 533_SMAP_id_3_Sensor_tr_2052_1st_5300 rep3 n_forward=5 scores=0.944,0.028,0.983,0.922
+proxy 586/918 533_SMAP_id_3_Sensor_tr_2052_1st_5300 rep4 n_forward=19 scores=0.075,0.078,0.078,0.109
+proxy 587/918 533_SMAP_id_3_Sensor_tr_2052_1st_5300 rep5 n_forward=19 scores=0.065,0.069,0.060,0.086
+proxy 588/918 533_SMAP_id_3_Sensor_tr_2052_1st_5300 rep6 n_forward=20 scores=0.058,0.136,0.058,0.062
+proxy 589/918 532_SMAP_id_2_Sensor_tr_2075_1st_5550 rep1 n_forward=4 scores=0.056,0.500,0.077,0.200
+proxy 590/918 532_SMAP_id_2_Sensor_tr_2075_1st_5550 rep2 n_forward=27 scores=0.287,0.291,0.271,0.373
+proxy 591/918 532_SMAP_id_2_Sensor_tr_2075_1st_5550 rep3 n_forward=5 scores=0.998,0.998,0.999,0.998
+proxy 592/918 532_SMAP_id_2_Sensor_tr_2075_1st_5550 rep4 n_forward=27 scores=0.560,0.492,0.468,0.558
+proxy 593/918 532_SMAP_id_2_Sensor_tr_2075_1st_5550 rep5 n_forward=27 scores=0.303,0.299,0.313,0.456
+proxy 594/918 532_SMAP_id_2_Sensor_tr_2075_1st_5550 rep6 n_forward=27 scores=0.125,0.821,0.119,0.123
+proxy 595/918 178_SMD_id_1_Facility_tr_6000_1st_10609 rep1 n_forward=4 scores=0.022,0.027,0.014,0.018
+proxy 596/918 178_SMD_id_1_Facility_tr_6000_1st_10609 rep2 n_forward=27 scores=0.128,0.069,0.219,0.490
+proxy 597/918 178_SMD_id_1_Facility_tr_6000_1st_10609 rep3 n_forward=5 scores=0.973,0.980,1.000,1.000
+proxy 598/918 178_SMD_id_1_Facility_tr_6000_1st_10609 rep4 n_forward=27 scores=0.088,0.057,0.139,0.095
+proxy 599/918 178_SMD_id_1_Facility_tr_6000_1st_10609 rep5 n_forward=27 scores=0.357,0.160,0.622,0.596
+proxy 600/918 178_SMD_id_1_Facility_tr_6000_1st_10609 rep6 n_forward=27 scores=0.043,0.418,0.071,0.107
+proxy 601/918 212_SMD_id_35_Facility_tr_5925_1st_17580 rep1 n_forward=4 scores=0.005,0.005,0.002,0.003
+proxy 602/918 212_SMD_id_35_Facility_tr_5925_1st_17580 rep2 n_forward=28 scores=0.283,0.200,0.410,0.378
+proxy 603/918 212_SMD_id_35_Facility_tr_5925_1st_17580 rep3 n_forward=5 scores=0.329,0.932,0.176,0.786
+proxy 604/918 212_SMD_id_35_Facility_tr_5925_1st_17580 rep4 n_forward=28 scores=0.068,0.061,0.094,0.074
+proxy 605/918 212_SMD_id_35_Facility_tr_5925_1st_17580 rep5 n_forward=28 scores=0.042,0.043,0.049,0.043
+proxy 606/918 212_SMD_id_35_Facility_tr_5925_1st_17580 rep6 n_forward=28 scores=0.032,0.060,0.031,0.045
+proxy 607/918 182_SMD_id_5_Facility_tr_7174_1st_21230 rep1 n_forward=4 scores=0.024,0.019,0.017,0.009
+proxy 608/918 182_SMD_id_5_Facility_tr_7174_1st_21230 rep2 n_forward=28 scores=0.123,0.105,0.126,0.602
+proxy 609/918 182_SMD_id_5_Facility_tr_7174_1st_21230 rep3 n_forward=5 scores=0.999,1.000,0.998,0.991
+proxy 610/918 182_SMD_id_5_Facility_tr_7174_1st_21230 rep4 n_forward=27 scores=0.122,0.080,0.184,0.172
+proxy 611/918 182_SMD_id_5_Facility_tr_7174_1st_21230 rep5 n_forward=27 scores=0.143,0.078,0.244,0.260
+proxy 612/918 182_SMD_id_5_Facility_tr_7174_1st_21230 rep6 n_forward=28 scores=0.032,0.718,0.026,0.161
+proxy 613/918 167_Stock_id_19_Finance_tr_500_1st_7 rep1 n_forward=4 scores=0.000,0.000,0.001,0.000
+proxy 614/918 167_Stock_id_19_Finance_tr_500_1st_7 rep2 n_forward=17 scores=0.124,0.147,0.130,0.221
+proxy 615/918 167_Stock_id_19_Finance_tr_500_1st_7 rep3 n_forward=5 scores=0.047,0.045,0.638,0.135
+proxy 616/918 167_Stock_id_19_Finance_tr_500_1st_7 rep4 n_forward=17 scores=0.086,0.077,0.114,0.085
+proxy 617/918 167_Stock_id_19_Finance_tr_500_1st_7 rep5 n_forward=17 scores=0.047,0.049,0.046,0.052
+proxy 618/918 167_Stock_id_19_Finance_tr_500_1st_7 rep6 n_forward=17 scores=0.043,0.937,0.041,0.251
+proxy 619/918 162_Stock_id_14_Finance_tr_500_1st_4 rep1 n_forward=4 scores=0.003,0.003,0.001,0.002
+proxy 620/918 162_Stock_id_14_Finance_tr_500_1st_4 rep2 n_forward=11 scores=0.265,0.236,0.683,0.670
+proxy 621/918 162_Stock_id_14_Finance_tr_500_1st_4 rep3 n_forward=5 scores=0.026,0.021,0.074,0.034
+proxy 622/918 162_Stock_id_14_Finance_tr_500_1st_4 rep4 n_forward=11 scores=0.095,0.078,0.162,0.113
+proxy 623/918 162_Stock_id_14_Finance_tr_500_1st_4 rep5 n_forward=11 scores=0.050,0.053,0.100,0.122
+proxy 624/918 162_Stock_id_14_Finance_tr_500_1st_4 rep6 n_forward=11 scores=0.981,0.984,0.924,0.979
+proxy 625/918 160_Stock_id_12_Finance_tr_500_1st_14 rep1 n_forward=4 scores=0.001,0.002,0.000,0.001
+proxy 626/918 160_Stock_id_12_Finance_tr_500_1st_14 rep2 n_forward=4 scores=0.142,0.049,0.723,0.076
+proxy 627/918 160_Stock_id_12_Finance_tr_500_1st_14 rep3 n_forward=5 scores=0.185,0.091,0.970,0.218
+proxy 628/918 160_Stock_id_12_Finance_tr_500_1st_14 rep4 n_forward=5 scores=0.008,0.010,0.006,0.020
+proxy 629/918 160_Stock_id_12_Finance_tr_500_1st_14 rep5 n_forward=5 scores=0.004,0.008,0.003,0.030
+proxy 630/918 160_Stock_id_12_Finance_tr_500_1st_14 rep6 n_forward=5 scores=0.006,0.008,0.001,0.002
+proxy 631/918 259_TAO_id_3_Environment_tr_500_1st_7 rep1 n_forward=4 scores=0.000,0.000,0.000,0.000
+proxy 632/918 259_TAO_id_3_Environment_tr_500_1st_7 rep2 n_forward=30 scores=0.126,0.112,0.195,0.143
+proxy 633/918 259_TAO_id_3_Environment_tr_500_1st_7 rep3 n_forward=5 scores=0.014,0.008,0.048,0.014
+proxy 634/918 259_TAO_id_3_Environment_tr_500_1st_7 rep4 n_forward=30 scores=0.279,0.248,0.249,0.396
+proxy 635/918 259_TAO_id_3_Environment_tr_500_1st_7 rep5 n_forward=30 scores=0.371,0.474,0.152,0.464
+proxy 636/918 259_TAO_id_3_Environment_tr_500_1st_7 rep6 n_forward=30 scores=0.083,0.148,0.083,0.082
+proxy 637/918 295_TODS_id_9_Synthetic_tr_1250_1st_2046 rep1 n_forward=4 scores=1.000,1.000,0.500,0.500
+proxy 638/918 295_TODS_id_9_Synthetic_tr_1250_1st_2046 rep2 n_forward=12 scores=0.408,0.406,0.428,0.486
+proxy 639/918 295_TODS_id_9_Synthetic_tr_1250_1st_2046 rep3 n_forward=5 scores=0.999,0.999,0.998,0.998
+proxy 640/918 295_TODS_id_9_Synthetic_tr_1250_1st_2046 rep4 n_forward=12 scores=0.099,0.091,0.106,0.098
+proxy 641/918 295_TODS_id_9_Synthetic_tr_1250_1st_2046 rep5 n_forward=12 scores=0.719,0.697,0.648,0.693
+proxy 642/918 295_TODS_id_9_Synthetic_tr_1250_1st_2046 rep6 n_forward=12 scores=0.902,0.902,0.995,0.996
+proxy 643/918 296_TODS_id_10_Synthetic_tr_500_1st_26 rep1 n_forward=4 scores=0.004,0.004,0.007,0.008
+proxy 644/918 296_TODS_id_10_Synthetic_tr_500_1st_26 rep2 n_forward=5 scores=0.040,0.029,0.656,0.609
+proxy 645/918 296_TODS_id_10_Synthetic_tr_500_1st_26 rep3 n_forward=5 scores=0.996,0.997,0.996,0.998
+proxy 646/918 296_TODS_id_10_Synthetic_tr_500_1st_26 rep4 n_forward=6 scores=0.327,0.303,0.427,0.364
+proxy 647/918 296_TODS_id_10_Synthetic_tr_500_1st_26 rep5 n_forward=6 scores=0.129,0.081,0.550,0.471
+proxy 648/918 296_TODS_id_10_Synthetic_tr_500_1st_26 rep6 n_forward=5 scores=0.847,0.812,0.984,0.954
+proxy 649/918 287_TODS_id_1_Synthetic_tr_500_1st_11 rep1 n_forward=4 scores=0.006,0.003,0.333,0.250
+proxy 650/918 287_TODS_id_1_Synthetic_tr_500_1st_11 rep2 n_forward=6 scores=0.146,0.119,0.870,0.836
+proxy 651/918 287_TODS_id_1_Synthetic_tr_500_1st_11 rep3 n_forward=5 scores=1.000,1.000,0.999,0.999
+proxy 652/918 287_TODS_id_1_Synthetic_tr_500_1st_11 rep4 n_forward=6 scores=0.321,0.092,0.530,0.467
+proxy 653/918 287_TODS_id_1_Synthetic_tr_500_1st_11 rep5 n_forward=6 scores=0.604,0.539,0.784,0.806
+proxy 654/918 287_TODS_id_1_Synthetic_tr_500_1st_11 rep6 n_forward=6 scores=0.855,0.839,0.959,0.956
+proxy 655/918 138_WSD_id_110_WebService_tr_4584_1st_6039 rep1 n_forward=4 scores=0.043,0.500,0.011,0.033
+proxy 656/918 138_WSD_id_110_WebService_tr_4584_1st_6039 rep2 n_forward=28 scores=0.329,0.245,0.276,0.681
+proxy 657/918 138_WSD_id_110_WebService_tr_4584_1st_6039 rep3 n_forward=5 scores=1.000,1.000,1.000,0.999
+proxy 658/918 138_WSD_id_110_WebService_tr_4584_1st_6039 rep4 n_forward=28 scores=0.099,0.101,0.116,0.105
+proxy 659/918 138_WSD_id_110_WebService_tr_4584_1st_6039 rep5 n_forward=28 scores=0.170,0.130,0.170,0.279
+proxy 660/918 138_WSD_id_110_WebService_tr_4584_1st_6039 rep6 n_forward=28 scores=0.053,0.942,0.047,0.084
+proxy 661/918 054_WSD_id_26_WebService_tr_2409_1st_2509 rep1 n_forward=4 scores=1.000,0.018,0.059,0.167
+proxy 662/918 054_WSD_id_26_WebService_tr_2409_1st_2509 rep2 n_forward=28 scores=0.162,0.135,0.170,0.335
+proxy 663/918 054_WSD_id_26_WebService_tr_2409_1st_2509 rep3 n_forward=5 scores=1.000,0.593,1.000,0.999
+proxy 664/918 054_WSD_id_26_WebService_tr_2409_1st_2509 rep4 n_forward=28 scores=0.281,0.190,0.376,0.289
+proxy 665/918 054_WSD_id_26_WebService_tr_2409_1st_2509 rep5 n_forward=28 scores=0.145,0.094,0.371,0.326
+proxy 666/918 054_WSD_id_26_WebService_tr_2409_1st_2509 rep6 n_forward=28 scores=0.059,0.782,0.042,0.060
+proxy 667/918 122_WSD_id_94_WebService_tr_4559_1st_8618 rep1 n_forward=4 scores=0.200,0.250,0.200,0.500
+proxy 668/918 122_WSD_id_94_WebService_tr_4559_1st_8618 rep2 n_forward=27 scores=0.329,0.274,0.463,0.520
+proxy 669/918 122_WSD_id_94_WebService_tr_4559_1st_8618 rep3 n_forward=5 scores=1.000,0.992,0.999,0.999
+proxy 670/918 122_WSD_id_94_WebService_tr_4559_1st_8618 rep4 n_forward=28 scores=0.134,0.116,0.186,0.162
+proxy 671/918 122_WSD_id_94_WebService_tr_4559_1st_8618 rep5 n_forward=28 scores=0.063,0.059,0.127,0.122
+proxy 672/918 122_WSD_id_94_WebService_tr_4559_1st_8618 rep6 n_forward=28 scores=0.057,0.905,0.047,0.073
+proxy 673/918 633_YAHOO_id_83_WebService_tr_500_1st_223 rep1 n_forward=4 scores=0.012,0.013,0.012,0.016
+proxy 674/918 633_YAHOO_id_83_WebService_tr_500_1st_223 rep2 n_forward=4 scores=0.980,0.980,0.957,0.982
+proxy 675/918 633_YAHOO_id_83_WebService_tr_500_1st_223 rep3 n_forward=5 scores=1.000,1.000,0.997,0.996
+proxy 676/918 633_YAHOO_id_83_WebService_tr_500_1st_223 rep4 n_forward=4 scores=0.031,0.027,0.048,0.051
+proxy 677/918 633_YAHOO_id_83_WebService_tr_500_1st_223 rep5 n_forward=4 scores=0.023,0.022,0.033,0.033
+proxy 678/918 633_YAHOO_id_83_WebService_tr_500_1st_223 rep6 n_forward=4 scores=0.992,0.939,0.990,0.995
+proxy 679/918 615_YAHOO_id_65_WebService_tr_500_1st_348 rep1 n_forward=4 scores=0.002,0.002,0.001,0.001
+proxy 680/918 615_YAHOO_id_65_WebService_tr_500_1st_348 rep2 n_forward=6 scores=0.135,0.133,0.078,0.075
+proxy 681/918 615_YAHOO_id_65_WebService_tr_500_1st_348 rep3 n_forward=5 scores=0.526,0.527,0.555,0.567
+proxy 682/918 615_YAHOO_id_65_WebService_tr_500_1st_348 rep4 n_forward=5 scores=0.048,0.046,0.062,0.062
+proxy 683/918 615_YAHOO_id_65_WebService_tr_500_1st_348 rep5 n_forward=5 scores=0.041,0.040,0.050,0.045
+proxy 684/918 615_YAHOO_id_65_WebService_tr_500_1st_348 rep6 n_forward=5 scores=0.139,0.132,0.235,0.118
+proxy 685/918 776_YAHOO_id_226_Synthetic_tr_500_1st_623 rep1 n_forward=4 scores=0.023,0.038,0.017,0.031
+proxy 686/918 776_YAHOO_id_226_Synthetic_tr_500_1st_623 rep2 n_forward=13 scores=0.918,0.914,0.960,0.976
+proxy 687/918 776_YAHOO_id_226_Synthetic_tr_500_1st_623 rep3 n_forward=5 scores=1.000,1.000,0.548,0.668
+proxy 688/918 776_YAHOO_id_226_Synthetic_tr_500_1st_623 rep4 n_forward=13 scores=0.713,0.710,0.764,0.759
+proxy 689/918 776_YAHOO_id_226_Synthetic_tr_500_1st_623 rep5 n_forward=13 scores=0.751,0.752,0.796,0.802
+proxy 690/918 776_YAHOO_id_226_Synthetic_tr_500_1st_623 rep6 n_forward=13 scores=0.600,0.568,0.828,0.654
+proxy 691/918 217_LTDB_id_2_Medical_tr_500_1st_266 rep1 n_forward=4 scores=1.000,1.000,1.000,1.000
+proxy 692/918 217_LTDB_id_2_Medical_tr_500_1st_266 rep2 n_forward=26 scores=0.409,0.430,0.143,0.557
+proxy 693/918 217_LTDB_id_2_Medical_tr_500_1st_266 rep3 n_forward=5 scores=1.000,0.999,1.000,1.000
+proxy 694/918 217_LTDB_id_2_Medical_tr_500_1st_266 rep4 n_forward=26 scores=0.038,0.033,0.073,0.059
+proxy 695/918 217_LTDB_id_2_Medical_tr_500_1st_266 rep5 n_forward=26 scores=0.212,0.175,0.227,0.393
+proxy 696/918 217_LTDB_id_2_Medical_tr_500_1st_266 rep6 n_forward=25 scores=0.091,1.000,0.039,0.995
+proxy 697/918 221_LTDB_id_6_Medical_tr_500_1st_26 rep1 n_forward=4 scores=0.000,0.000,0.000,0.000
+proxy 698/918 221_LTDB_id_6_Medical_tr_500_1st_26 rep2 n_forward=6 scores=0.014,0.006,0.133,0.028
+proxy 699/918 221_LTDB_id_6_Medical_tr_500_1st_26 rep3 n_forward=5 scores=0.692,0.851,0.312,0.970
+proxy 700/918 221_LTDB_id_6_Medical_tr_500_1st_26 rep4 n_forward=6 scores=0.005,0.006,0.003,0.003
+proxy 701/918 221_LTDB_id_6_Medical_tr_500_1st_26 rep5 n_forward=6 scores=0.009,0.008,0.003,0.004
+proxy 702/918 221_LTDB_id_6_Medical_tr_500_1st_26 rep6 n_forward=6 scores=0.802,0.412,0.859,0.894
+proxy 703/918 223_LTDB_id_8_Medical_tr_4456_1st_4556 rep1 n_forward=4 scores=0.050,0.048,0.013,0.009
+proxy 704/918 223_LTDB_id_8_Medical_tr_4456_1st_4556 rep2 n_forward=5 scores=0.009,0.005,0.015,0.006
+proxy 705/918 223_LTDB_id_8_Medical_tr_4456_1st_4556 rep3 n_forward=5 scores=0.981,0.960,1.000,0.999
+proxy 706/918 223_LTDB_id_8_Medical_tr_4456_1st_4556 rep4 n_forward=6 scores=0.007,0.004,0.008,0.004
+proxy 707/918 223_LTDB_id_8_Medical_tr_4456_1st_4556 rep5 n_forward=6 scores=0.078,0.049,0.081,0.083
+proxy 708/918 223_LTDB_id_8_Medical_tr_4456_1st_4556 rep6 n_forward=6 scores=0.635,0.598,0.936,0.978
+proxy 709/918 224_LTDB_id_9_Medical_tr_4456_1st_4556 rep1 n_forward=4 scores=0.003,0.000,0.026,0.003
+proxy 710/918 224_LTDB_id_9_Medical_tr_4456_1st_4556 rep2 n_forward=6 scores=0.253,0.210,0.136,0.402
+proxy 711/918 224_LTDB_id_9_Medical_tr_4456_1st_4556 rep3 n_forward=5 scores=1.000,0.988,0.990,0.996
+proxy 712/918 224_LTDB_id_9_Medical_tr_4456_1st_4556 rep4 n_forward=5 scores=0.004,0.003,0.029,0.007
+proxy 713/918 224_LTDB_id_9_Medical_tr_4456_1st_4556 rep5 n_forward=6 scores=0.005,0.004,0.029,0.008
+proxy 714/918 224_LTDB_id_9_Medical_tr_4456_1st_4556 rep6 n_forward=6 scores=0.953,0.325,0.955,0.966
+proxy 715/918 172_MITDB_id_3_Medical_tr_27274_1st_27374 rep1 n_forward=4 scores=0.333,0.333,0.008,0.025
+proxy 716/918 172_MITDB_id_3_Medical_tr_27274_1st_27374 rep2 n_forward=9 scores=0.245,0.202,0.250,0.155
+proxy 717/918 172_MITDB_id_3_Medical_tr_27274_1st_27374 rep3 n_forward=5 scores=1.000,1.000,0.991,0.995
+proxy 718/918 172_MITDB_id_3_Medical_tr_27274_1st_27374 rep4 n_forward=9 scores=0.115,0.113,0.094,0.060
+proxy 719/918 172_MITDB_id_3_Medical_tr_27274_1st_27374 rep5 n_forward=9 scores=0.079,0.028,0.187,0.189
+proxy 720/918 172_MITDB_id_3_Medical_tr_27274_1st_27374 rep6 n_forward=8 scores=0.924,0.871,0.997,0.997
+proxy 721/918 176_MITDB_id_7_Medical_tr_6232_1st_6332 rep1 n_forward=4 scores=0.002,0.001,1.000,0.001
+proxy 722/918 176_MITDB_id_7_Medical_tr_6232_1st_6332 rep2 n_forward=7 scores=0.035,0.020,0.227,0.031
+proxy 723/918 176_MITDB_id_7_Medical_tr_6232_1st_6332 rep3 n_forward=5 scores=1.000,0.769,1.000,1.000
+proxy 724/918 176_MITDB_id_7_Medical_tr_6232_1st_6332 rep4 n_forward=7 scores=0.011,0.009,0.018,0.012
+proxy 725/918 176_MITDB_id_7_Medical_tr_6232_1st_6332 rep5 n_forward=7 scores=0.019,0.012,0.049,0.025
+proxy 726/918 176_MITDB_id_7_Medical_tr_6232_1st_6332 rep6 n_forward=8 scores=0.752,0.233,0.995,0.978
+proxy 727/918 003_NAB_id_3_WebService_tr_1362_1st_1462 rep1 n_forward=4 scores=0.000,0.000,0.000,0.000
+proxy 728/918 003_NAB_id_3_WebService_tr_1362_1st_1462 rep2 n_forward=10 scores=0.026,0.026,0.016,0.023
+proxy 729/918 003_NAB_id_3_WebService_tr_1362_1st_1462 rep3 n_forward=5 scores=0.028,0.017,0.016,0.010
+proxy 730/918 003_NAB_id_3_WebService_tr_1362_1st_1462 rep4 n_forward=9 scores=0.039,0.032,0.115,0.125
+proxy 731/918 003_NAB_id_3_WebService_tr_1362_1st_1462 rep5 n_forward=10 scores=0.037,0.029,0.084,0.060
+proxy 732/918 003_NAB_id_3_WebService_tr_1362_1st_1462 rep6 n_forward=9 scores=0.019,0.015,0.077,0.117
+proxy 733/918 006_NAB_id_6_Traffic_tr_2579_1st_5839 rep1 n_forward=4 scores=0.007,0.005,0.024,0.011
+proxy 734/918 006_NAB_id_6_Traffic_tr_2579_1st_5839 rep2 n_forward=9 scores=0.936,0.919,0.972,0.975
+proxy 735/918 006_NAB_id_6_Traffic_tr_2579_1st_5839 rep3 n_forward=5 scores=0.997,0.998,0.992,0.995
+proxy 736/918 006_NAB_id_6_Traffic_tr_2579_1st_5839 rep4 n_forward=10 scores=0.072,0.049,0.200,0.142
+proxy 737/918 006_NAB_id_6_Traffic_tr_2579_1st_5839 rep5 n_forward=10 scores=0.131,0.080,0.396,0.407
+proxy 738/918 006_NAB_id_6_Traffic_tr_2579_1st_5839 rep6 n_forward=10 scores=0.997,0.998,0.991,0.999
+proxy 739/918 001_NAB_id_1_Facility_tr_1007_1st_2014 rep1 n_forward=4 scores=0.002,0.002,0.000,0.000
+proxy 740/918 001_NAB_id_1_Facility_tr_1007_1st_2014 rep2 n_forward=4 scores=0.047,0.048,0.016,0.016
+proxy 741/918 001_NAB_id_1_Facility_tr_1007_1st_2014 rep3 n_forward=5 scores=0.263,0.245,0.265,0.273
+proxy 742/918 001_NAB_id_1_Facility_tr_1007_1st_2014 rep4 n_forward=4 scores=0.001,0.001,0.001,0.001
+proxy 743/918 001_NAB_id_1_Facility_tr_1007_1st_2014 rep5 n_forward=4 scores=0.001,0.001,0.001,0.001
+proxy 744/918 001_NAB_id_1_Facility_tr_1007_1st_2014 rep6 n_forward=5 scores=0.008,0.009,0.005,0.005
+proxy 745/918 234_SED_id_1_Medical_tr_3740_1st_3840 rep1 n_forward=4 scores=0.004,0.002,0.002,0.001
+proxy 746/918 234_SED_id_1_Medical_tr_3740_1st_3840 rep2 n_forward=9 scores=0.137,0.066,0.345,0.155
+proxy 747/918 234_SED_id_1_Medical_tr_3740_1st_3840 rep3 n_forward=5 scores=0.980,0.981,0.993,0.993
+proxy 748/918 234_SED_id_1_Medical_tr_3740_1st_3840 rep4 n_forward=10 scores=0.138,0.077,0.209,0.112
+proxy 749/918 234_SED_id_1_Medical_tr_3740_1st_3840 rep5 n_forward=9 scores=0.553,0.188,0.856,0.737
+proxy 750/918 234_SED_id_1_Medical_tr_3740_1st_3840 rep6 n_forward=9 scores=0.894,0.586,0.971,0.933
+proxy 751/918 203_SMD_id_26_Facility_tr_7174_1st_21230 rep1 n_forward=4 scores=0.200,0.167,0.014,0.028
+proxy 752/918 203_SMD_id_26_Facility_tr_7174_1st_21230 rep2 n_forward=27 scores=0.610,0.515,0.654,0.678
+proxy 753/918 203_SMD_id_26_Facility_tr_7174_1st_21230 rep3 n_forward=5 scores=0.994,0.824,0.938,0.927
+proxy 754/918 203_SMD_id_26_Facility_tr_7174_1st_21230 rep4 n_forward=27 scores=0.065,0.068,0.071,0.085
+proxy 755/918 203_SMD_id_26_Facility_tr_7174_1st_21230 rep5 n_forward=27 scores=0.062,0.081,0.051,0.138
+proxy 756/918 203_SMD_id_26_Facility_tr_7174_1st_21230 rep6 n_forward=27 scores=0.035,0.671,0.030,0.406
+proxy 757/918 181_SMD_id_4_Facility_tr_5000_1st_15144 rep1 n_forward=4 scores=0.333,0.034,0.014,0.006
+proxy 758/918 181_SMD_id_4_Facility_tr_5000_1st_15144 rep2 n_forward=23 scores=0.252,0.329,0.341,0.390
+proxy 759/918 181_SMD_id_4_Facility_tr_5000_1st_15144 rep3 n_forward=5 scores=1.000,0.994,0.848,0.876
+proxy 760/918 181_SMD_id_4_Facility_tr_5000_1st_15144 rep4 n_forward=23 scores=0.055,0.051,0.057,0.059
+proxy 761/918 181_SMD_id_4_Facility_tr_5000_1st_15144 rep5 n_forward=23 scores=0.036,0.035,0.036,0.033
+proxy 762/918 181_SMD_id_4_Facility_tr_5000_1st_15144 rep6 n_forward=23 scores=0.030,0.034,0.031,0.033
+proxy 763/918 201_SMD_id_24_Facility_tr_7174_1st_21230 rep1 n_forward=4 scores=0.029,0.043,0.033,0.143
+proxy 764/918 201_SMD_id_24_Facility_tr_7174_1st_21230 rep2 n_forward=27 scores=0.109,0.077,0.161,0.515
+proxy 765/918 201_SMD_id_24_Facility_tr_7174_1st_21230 rep3 n_forward=5 scores=0.999,1.000,0.995,0.998
+proxy 766/918 201_SMD_id_24_Facility_tr_7174_1st_21230 rep4 n_forward=27 scores=0.096,0.070,0.103,0.109
+proxy 767/918 201_SMD_id_24_Facility_tr_7174_1st_21230 rep5 n_forward=28 scores=0.103,0.074,0.147,0.129
+proxy 768/918 201_SMD_id_24_Facility_tr_7174_1st_21230 rep6 n_forward=27 scores=0.034,0.650,0.033,0.202
+proxy 769/918 254_SVDB_id_18_Medical_tr_30824_1st_30924 rep1 n_forward=4 scores=0.006,0.003,1.000,0.037
+proxy 770/918 254_SVDB_id_18_Medical_tr_30824_1st_30924 rep2 n_forward=6 scores=0.029,0.022,0.020,0.020
+proxy 771/918 254_SVDB_id_18_Medical_tr_30824_1st_30924 rep3 n_forward=5 scores=0.997,0.997,0.999,0.999
+proxy 772/918 254_SVDB_id_18_Medical_tr_30824_1st_30924 rep4 n_forward=7 scores=0.004,0.004,0.004,0.004
+proxy 773/918 254_SVDB_id_18_Medical_tr_30824_1st_30924 rep5 n_forward=6 scores=0.011,0.009,0.027,0.028
+proxy 774/918 254_SVDB_id_18_Medical_tr_30824_1st_30924 rep6 n_forward=7 scores=0.942,0.802,0.999,0.989
+proxy 775/918 251_SVDB_id_15_Medical_tr_5421_1st_5521 rep1 n_forward=4 scores=0.000,0.000,0.008,0.000
+proxy 776/918 251_SVDB_id_15_Medical_tr_5421_1st_5521 rep2 n_forward=6 scores=0.024,0.018,0.289,0.020
+proxy 777/918 251_SVDB_id_15_Medical_tr_5421_1st_5521 rep3 n_forward=5 scores=0.997,0.899,0.990,0.978
+proxy 778/918 251_SVDB_id_15_Medical_tr_5421_1st_5521 rep4 n_forward=6 scores=0.004,0.003,0.026,0.008
+proxy 779/918 251_SVDB_id_15_Medical_tr_5421_1st_5521 rep5 n_forward=6 scores=0.005,0.003,0.261,0.013
+proxy 780/918 251_SVDB_id_15_Medical_tr_5421_1st_5521 rep6 n_forward=6 scores=0.904,0.064,0.837,0.891
+proxy 781/918 253_SVDB_id_17_Medical_tr_17803_1st_17903 rep1 n_forward=4 scores=0.200,0.033,0.333,0.003
+proxy 782/918 253_SVDB_id_17_Medical_tr_17803_1st_17903 rep2 n_forward=6 scores=0.049,0.022,0.212,0.024
+proxy 783/918 253_SVDB_id_17_Medical_tr_17803_1st_17903 rep3 n_forward=5 scores=0.999,0.998,0.999,0.997
+proxy 784/918 253_SVDB_id_17_Medical_tr_17803_1st_17903 rep4 n_forward=6 scores=0.014,0.008,0.038,0.015
+proxy 785/918 253_SVDB_id_17_Medical_tr_17803_1st_17903 rep5 n_forward=6 scores=0.024,0.011,0.103,0.022
+proxy 786/918 253_SVDB_id_17_Medical_tr_17803_1st_17903 rep6 n_forward=6 scores=0.845,0.094,0.917,0.686
+proxy 787/918 245_SVDB_id_9_Medical_tr_12607_1st_12707 rep1 n_forward=4 scores=0.001,0.000,0.002,0.001
+proxy 788/918 245_SVDB_id_9_Medical_tr_12607_1st_12707 rep2 n_forward=5 scores=0.023,0.018,0.054,0.016
+proxy 789/918 245_SVDB_id_9_Medical_tr_12607_1st_12707 rep3 n_forward=5 scores=0.260,0.299,0.408,0.693
+proxy 790/918 245_SVDB_id_9_Medical_tr_12607_1st_12707 rep4 n_forward=5 scores=0.002,0.002,0.003,0.002
+proxy 791/918 245_SVDB_id_9_Medical_tr_12607_1st_12707 rep5 n_forward=5 scores=0.003,0.002,0.007,0.004
+proxy 792/918 245_SVDB_id_9_Medical_tr_12607_1st_12707 rep6 n_forward=6 scores=0.128,0.067,0.313,0.130
+proxy 793/918 241_SVDB_id_5_Medical_tr_11587_1st_11687 rep1 n_forward=4 scores=0.250,0.250,0.143,0.167
+proxy 794/918 241_SVDB_id_5_Medical_tr_11587_1st_11687 rep2 n_forward=6 scores=0.145,0.197,0.129,0.164
+proxy 795/918 241_SVDB_id_5_Medical_tr_11587_1st_11687 rep3 n_forward=5 scores=0.971,0.951,0.848,0.999
+proxy 796/918 241_SVDB_id_5_Medical_tr_11587_1st_11687 rep4 n_forward=6 scores=0.006,0.003,0.007,0.004
+proxy 797/918 241_SVDB_id_5_Medical_tr_11587_1st_11687 rep5 n_forward=6 scores=0.010,0.005,0.024,0.010
+proxy 798/918 241_SVDB_id_5_Medical_tr_11587_1st_11687 rep6 n_forward=6 scores=0.994,0.528,1.000,0.995
+proxy 799/918 240_SVDB_id_4_Medical_tr_18462_1st_18562 rep1 n_forward=4 scores=0.000,0.000,0.001,0.000
+proxy 800/918 240_SVDB_id_4_Medical_tr_18462_1st_18562 rep2 n_forward=6 scores=0.049,0.018,0.300,0.025
+proxy 801/918 240_SVDB_id_4_Medical_tr_18462_1st_18562 rep3 n_forward=5 scores=0.995,0.915,0.670,0.984
+proxy 802/918 240_SVDB_id_4_Medical_tr_18462_1st_18562 rep4 n_forward=6 scores=0.002,0.002,0.002,0.002
+proxy 803/918 240_SVDB_id_4_Medical_tr_18462_1st_18562 rep5 n_forward=6 scores=0.005,0.005,0.017,0.010
+proxy 804/918 240_SVDB_id_4_Medical_tr_18462_1st_18562 rep6 n_forward=5 scores=0.872,0.060,1.000,0.965
+proxy 805/918 165_Stock_id_17_Finance_tr_500_1st_7 rep1 n_forward=4 scores=0.000,0.000,0.000,0.000
+proxy 806/918 165_Stock_id_17_Finance_tr_500_1st_7 rep2 n_forward=72 scores=0.407,0.427,0.146,0.202
+proxy 807/918 165_Stock_id_17_Finance_tr_500_1st_7 rep3 n_forward=5 scores=0.059,0.047,0.963,0.172
+proxy 808/918 165_Stock_id_17_Finance_tr_500_1st_7 rep4 n_forward=72 scores=0.220,0.287,0.145,0.235
+proxy 809/918 165_Stock_id_17_Finance_tr_500_1st_7 rep5 n_forward=72 scores=0.155,0.289,0.113,0.153
+proxy 810/918 165_Stock_id_17_Finance_tr_500_1st_7 rep6 n_forward=72 scores=0.117,0.124,0.117,0.118
+proxy 811/918 155_Stock_id_7_Finance_tr_500_1st_18 rep1 n_forward=4 scores=0.000,0.000,0.001,0.000
+proxy 812/918 155_Stock_id_7_Finance_tr_500_1st_18 rep2 n_forward=11 scores=0.251,0.175,0.542,0.210
+proxy 813/918 155_Stock_id_7_Finance_tr_500_1st_18 rep3 n_forward=5 scores=0.275,0.183,0.981,0.908
+proxy 814/918 155_Stock_id_7_Finance_tr_500_1st_18 rep4 n_forward=11 scores=0.043,0.039,0.291,0.106
+proxy 815/918 155_Stock_id_7_Finance_tr_500_1st_18 rep5 n_forward=12 scores=0.079,0.072,0.638,0.644
+proxy 816/918 155_Stock_id_7_Finance_tr_500_1st_18 rep6 n_forward=11 scores=0.787,0.886,0.606,0.934
+proxy 817/918 153_Stock_id_5_Finance_tr_500_1st_1 rep1 n_forward=4 scores=0.000,0.000,0.000,0.000
+proxy 818/918 153_Stock_id_5_Finance_tr_500_1st_1 rep2 n_forward=18 scores=0.289,0.299,0.310,0.334
+proxy 819/918 153_Stock_id_5_Finance_tr_500_1st_1 rep3 n_forward=5 scores=0.025,0.025,0.061,0.046
+proxy 820/918 153_Stock_id_5_Finance_tr_500_1st_1 rep4 n_forward=17 scores=0.133,0.122,0.118,0.111
+proxy 821/918 153_Stock_id_5_Finance_tr_500_1st_1 rep5 n_forward=18 scores=0.050,0.054,0.046,0.052
+proxy 822/918 153_Stock_id_5_Finance_tr_500_1st_1 rep6 n_forward=18 scores=0.045,0.976,0.043,0.108
+proxy 823/918 149_Stock_id_1_Finance_tr_500_1st_7 rep1 n_forward=4 scores=0.000,0.001,0.000,0.000
+proxy 824/918 149_Stock_id_1_Finance_tr_500_1st_7 rep2 n_forward=22 scores=0.382,0.346,0.270,0.390
+proxy 825/918 149_Stock_id_1_Finance_tr_500_1st_7 rep3 n_forward=5 scores=0.083,0.065,0.235,0.080
+proxy 826/918 149_Stock_id_1_Finance_tr_500_1st_7 rep4 n_forward=21 scores=0.067,0.090,0.066,0.142
+proxy 827/918 149_Stock_id_1_Finance_tr_500_1st_7 rep5 n_forward=22 scores=0.120,0.175,0.098,0.432
+proxy 828/918 149_Stock_id_1_Finance_tr_500_1st_7 rep6 n_forward=22 scores=0.029,0.971,0.029,0.174
+proxy 829/918 163_Stock_id_15_Finance_tr_500_1st_3 rep1 n_forward=4 scores=0.000,0.000,0.002,0.000
+proxy 830/918 163_Stock_id_15_Finance_tr_500_1st_3 rep2 n_forward=9 scores=0.433,0.274,0.844,0.849
+proxy 831/918 163_Stock_id_15_Finance_tr_500_1st_3 rep3 n_forward=5 scores=0.058,0.041,0.254,0.089
+proxy 832/918 163_Stock_id_15_Finance_tr_500_1st_3 rep4 n_forward=8 scores=0.066,0.053,0.268,0.095
+proxy 833/918 163_Stock_id_15_Finance_tr_500_1st_3 rep5 n_forward=8 scores=0.060,0.057,0.399,0.182
+proxy 834/918 163_Stock_id_15_Finance_tr_500_1st_3 rep6 n_forward=9 scores=0.989,0.976,0.938,0.980
+proxy 835/918 301_TODS_id_15_Synthetic_tr_500_1st_245 rep1 n_forward=4 scores=0.250,0.250,0.167,0.250
+proxy 836/918 301_TODS_id_15_Synthetic_tr_500_1st_245 rep2 n_forward=47 scores=0.511,0.535,0.444,0.475
+proxy 837/918 301_TODS_id_15_Synthetic_tr_500_1st_245 rep3 n_forward=5 scores=0.998,0.998,1.000,1.000
+proxy 838/918 301_TODS_id_15_Synthetic_tr_500_1st_245 rep4 n_forward=47 scores=0.612,0.610,0.584,0.576
+proxy 839/918 301_TODS_id_15_Synthetic_tr_500_1st_245 rep5 n_forward=48 scores=0.482,0.469,0.426,0.399
+proxy 840/918 301_TODS_id_15_Synthetic_tr_500_1st_245 rep6 n_forward=47 scores=0.339,0.345,0.347,0.334
+proxy 841/918 298_TODS_id_12_Synthetic_tr_500_1st_0 rep1 n_forward=4 scores=0.333,0.200,1.000,0.250
+proxy 842/918 298_TODS_id_12_Synthetic_tr_500_1st_0 rep2 n_forward=6 scores=0.520,0.449,0.548,0.469
+proxy 843/918 298_TODS_id_12_Synthetic_tr_500_1st_0 rep3 n_forward=5 scores=1.000,1.000,0.999,0.998
+proxy 844/918 298_TODS_id_12_Synthetic_tr_500_1st_0 rep4 n_forward=5 scores=0.070,0.054,0.110,0.076
+proxy 845/918 298_TODS_id_12_Synthetic_tr_500_1st_0 rep5 n_forward=5 scores=0.048,0.039,0.121,0.085
+proxy 846/918 298_TODS_id_12_Synthetic_tr_500_1st_0 rep6 n_forward=6 scores=0.865,0.863,0.990,0.971
+proxy 847/918 091_WSD_id_63_WebService_tr_500_1st_363 rep1 n_forward=4 scores=1.000,1.000,0.056,1.000
+proxy 848/918 091_WSD_id_63_WebService_tr_500_1st_363 rep2 n_forward=28 scores=0.562,0.481,0.549,0.806
+proxy 849/918 091_WSD_id_63_WebService_tr_500_1st_363 rep3 n_forward=5 scores=0.999,0.995,0.997,0.999
+proxy 850/918 091_WSD_id_63_WebService_tr_500_1st_363 rep4 n_forward=28 scores=0.191,0.175,0.203,0.209
+proxy 851/918 091_WSD_id_63_WebService_tr_500_1st_363 rep5 n_forward=28 scores=0.108,0.085,0.145,0.196
+proxy 852/918 091_WSD_id_63_WebService_tr_500_1st_363 rep6 n_forward=28 scores=0.057,0.806,0.054,0.099
+proxy 853/918 070_WSD_id_42_WebService_tr_2102_1st_2202 rep1 n_forward=4 scores=0.004,0.021,0.002,0.005
+proxy 854/918 070_WSD_id_42_WebService_tr_2102_1st_2202 rep2 n_forward=28 scores=0.413,0.386,0.288,0.511
+proxy 855/918 070_WSD_id_42_WebService_tr_2102_1st_2202 rep3 n_forward=5 scores=0.996,0.699,1.000,0.999
+proxy 856/918 070_WSD_id_42_WebService_tr_2102_1st_2202 rep4 n_forward=28 scores=0.309,0.301,0.266,0.271
+proxy 857/918 070_WSD_id_42_WebService_tr_2102_1st_2202 rep5 n_forward=28 scores=0.209,0.160,0.406,0.395
+proxy 858/918 070_WSD_id_42_WebService_tr_2102_1st_2202 rep6 n_forward=28 scores=0.097,0.743,0.082,0.106
+proxy 859/918 112_WSD_id_84_WebService_tr_2442_1st_2542 rep1 n_forward=4 scores=0.019,0.018,0.011,0.019
+proxy 860/918 112_WSD_id_84_WebService_tr_2442_1st_2542 rep2 n_forward=28 scores=0.404,0.252,0.492,0.470
+proxy 861/918 112_WSD_id_84_WebService_tr_2442_1st_2542 rep3 n_forward=5 scores=0.996,0.682,1.000,1.000
+proxy 862/918 112_WSD_id_84_WebService_tr_2442_1st_2542 rep4 n_forward=28 scores=0.105,0.093,0.114,0.093
+proxy 863/918 112_WSD_id_84_WebService_tr_2442_1st_2542 rep5 n_forward=28 scores=0.267,0.210,0.298,0.408
+proxy 864/918 112_WSD_id_84_WebService_tr_2442_1st_2542 rep6 n_forward=28 scores=0.068,0.813,0.052,0.077
+proxy 865/918 098_WSD_id_70_WebService_tr_3575_1st_3675 rep1 n_forward=4 scores=0.005,0.500,0.001,0.125
+proxy 866/918 098_WSD_id_70_WebService_tr_3575_1st_3675 rep2 n_forward=28 scores=0.433,0.310,0.567,0.772
+proxy 867/918 098_WSD_id_70_WebService_tr_3575_1st_3675 rep3 n_forward=5 scores=0.998,0.986,0.998,0.992
+proxy 868/918 098_WSD_id_70_WebService_tr_3575_1st_3675 rep4 n_forward=28 scores=0.093,0.087,0.099,0.104
+proxy 869/918 098_WSD_id_70_WebService_tr_3575_1st_3675 rep5 n_forward=28 scores=0.070,0.063,0.097,0.128
+proxy 870/918 098_WSD_id_70_WebService_tr_3575_1st_3675 rep6 n_forward=28 scores=0.055,0.876,0.046,0.082
+proxy 871/918 078_WSD_id_50_WebService_tr_2449_1st_2549 rep1 n_forward=4 scores=0.006,0.048,0.001,0.010
+proxy 872/918 078_WSD_id_50_WebService_tr_2449_1st_2549 rep2 n_forward=28 scores=0.534,0.497,0.537,0.665
+proxy 873/918 078_WSD_id_50_WebService_tr_2449_1st_2549 rep3 n_forward=5 scores=0.999,0.789,0.996,0.999
+proxy 874/918 078_WSD_id_50_WebService_tr_2449_1st_2549 rep4 n_forward=28 scores=0.121,0.093,0.166,0.146
+proxy 875/918 078_WSD_id_50_WebService_tr_2449_1st_2549 rep5 n_forward=28 scores=0.082,0.066,0.156,0.246
+proxy 876/918 078_WSD_id_50_WebService_tr_2449_1st_2549 rep6 n_forward=28 scores=0.059,0.749,0.051,0.101
+proxy 877/918 049_WSD_id_21_WebService_tr_4297_1st_7097 rep1 n_forward=4 scores=0.002,0.011,0.001,0.003
+proxy 878/918 049_WSD_id_21_WebService_tr_4297_1st_7097 rep2 n_forward=52 scores=0.403,0.387,0.459,0.508
+proxy 879/918 049_WSD_id_21_WebService_tr_4297_1st_7097 rep3 n_forward=5 scores=0.514,0.298,0.487,0.386
+proxy 880/918 049_WSD_id_21_WebService_tr_4297_1st_7097 rep4 n_forward=52 scores=0.236,0.257,0.126,0.200
+proxy 881/918 049_WSD_id_21_WebService_tr_4297_1st_7097 rep5 n_forward=52 scores=0.109,0.115,0.102,0.132
+proxy 882/918 049_WSD_id_21_WebService_tr_4297_1st_7097 rep6 n_forward=52 scores=0.093,0.265,0.091,0.094
+proxy 883/918 613_YAHOO_id_63_Synthetic_tr_500_1st_623 rep1 n_forward=4 scores=0.030,0.250,0.111,0.143
+proxy 884/918 613_YAHOO_id_63_Synthetic_tr_500_1st_623 rep2 n_forward=13 scores=0.901,0.895,0.910,0.889
+proxy 885/918 613_YAHOO_id_63_Synthetic_tr_500_1st_623 rep3 n_forward=5 scores=0.994,0.996,0.996,0.999
+proxy 886/918 613_YAHOO_id_63_Synthetic_tr_500_1st_623 rep4 n_forward=13 scores=0.888,0.898,0.917,0.947
+proxy 887/918 613_YAHOO_id_63_Synthetic_tr_500_1st_623 rep5 n_forward=13 scores=0.740,0.728,0.828,0.803
+proxy 888/918 613_YAHOO_id_63_Synthetic_tr_500_1st_623 rep6 n_forward=12 scores=0.476,0.392,0.753,0.632
+proxy 889/918 760_YAHOO_id_210_WebService_tr_500_1st_23 rep1 n_forward=4 scores=0.026,0.020,0.100,0.100
+proxy 890/918 760_YAHOO_id_210_WebService_tr_500_1st_23 rep2 n_forward=4 scores=0.997,0.998,0.998,0.997
+proxy 891/918 760_YAHOO_id_210_WebService_tr_500_1st_23 rep3 n_forward=5 scores=0.996,0.995,1.000,1.000
+proxy 892/918 760_YAHOO_id_210_WebService_tr_500_1st_23 rep4 n_forward=4 scores=0.015,0.014,0.038,0.033
+proxy 893/918 760_YAHOO_id_210_WebService_tr_500_1st_23 rep5 n_forward=4 scores=0.026,0.025,0.058,0.075
+proxy 894/918 760_YAHOO_id_210_WebService_tr_500_1st_23 rep6 n_forward=4 scores=0.817,0.806,0.934,0.951
+proxy 895/918 690_YAHOO_id_140_WebService_tr_500_1st_696 rep1 n_forward=4 scores=0.032,0.033,0.018,0.013
+proxy 896/918 690_YAHOO_id_140_WebService_tr_500_1st_696 rep2 n_forward=14 scores=0.953,0.966,0.929,0.852
+proxy 897/918 690_YAHOO_id_140_WebService_tr_500_1st_696 rep3 n_forward=5 scores=0.989,0.989,0.999,0.998
+proxy 898/918 690_YAHOO_id_140_WebService_tr_500_1st_696 rep4 n_forward=14 scores=0.369,0.358,0.506,0.496
+proxy 899/918 690_YAHOO_id_140_WebService_tr_500_1st_696 rep5 n_forward=14 scores=0.593,0.590,0.761,0.580
+proxy 900/918 690_YAHOO_id_140_WebService_tr_500_1st_696 rep6 n_forward=13 scores=0.947,0.963,0.997,0.515
+proxy 901/918 707_YAHOO_id_157_WebService_tr_500_1st_137 rep1 n_forward=4 scores=0.002,0.002,0.003,0.003
+proxy 902/918 707_YAHOO_id_157_WebService_tr_500_1st_137 rep2 n_forward=4 scores=0.994,0.992,0.945,0.977
+proxy 903/918 707_YAHOO_id_157_WebService_tr_500_1st_137 rep3 n_forward=5 scores=1.000,1.000,0.999,1.000
+proxy 904/918 707_YAHOO_id_157_WebService_tr_500_1st_137 rep4 n_forward=5 scores=0.039,0.038,0.047,0.074
+proxy 905/918 707_YAHOO_id_157_WebService_tr_500_1st_137 rep5 n_forward=4 scores=0.042,0.041,0.111,0.194
+proxy 906/918 707_YAHOO_id_157_WebService_tr_500_1st_137 rep6 n_forward=5 scores=0.845,0.832,0.867,0.875
+proxy 907/918 738_YAHOO_id_188_WebService_tr_500_1st_26 rep1 n_forward=4 scores=0.029,0.025,0.125,0.091
+proxy 908/918 738_YAHOO_id_188_WebService_tr_500_1st_26 rep2 n_forward=5 scores=0.845,0.849,0.990,0.986
+proxy 909/918 738_YAHOO_id_188_WebService_tr_500_1st_26 rep3 n_forward=5 scores=0.998,0.997,0.995,0.994
+proxy 910/918 738_YAHOO_id_188_WebService_tr_500_1st_26 rep4 n_forward=5 scores=0.016,0.014,0.043,0.061
+proxy 911/918 738_YAHOO_id_188_WebService_tr_500_1st_26 rep5 n_forward=5 scores=0.149,0.140,0.192,0.165
+proxy 912/918 738_YAHOO_id_188_WebService_tr_500_1st_26 rep6 n_forward=4 scores=0.926,0.925,0.997,0.995
+proxy 913/918 612_YAHOO_id_62_WebService_tr_500_1st_97 rep1 n_forward=4 scores=0.002,0.002,0.002,0.002
+proxy 914/918 612_YAHOO_id_62_WebService_tr_500_1st_97 rep2 n_forward=10 scores=0.810,0.804,0.950,0.910
+proxy 915/918 612_YAHOO_id_62_WebService_tr_500_1st_97 rep3 n_forward=5 scores=0.999,1.000,1.000,0.998
+proxy 916/918 612_YAHOO_id_62_WebService_tr_500_1st_97 rep4 n_forward=11 scores=0.237,0.236,0.458,0.477
+proxy 917/918 612_YAHOO_id_62_WebService_tr_500_1st_97 rep5 n_forward=11 scores=0.371,0.361,0.839,0.837
+proxy 918/918 612_YAHOO_id_62_WebService_tr_500_1st_97 rep6 n_forward=11 scores=0.971,0.970,0.994,0.933
+eval 1/153 140_MSL_id_1_Sensor_tr_530_1st_630 select=RAW_k3 VUS=0.9512 oracle=RAW_x30 (0.9513)
+eval 2/153 397_UCR_id_95_Medical_tr_1830_1st_4675 select=PCW_k3 VUS=0.7404 oracle=PCW_k3 (0.7404)
+eval 3/153 380_UCR_id_78_Medical_tr_1830_1st_4675 select=PCW_x30 VUS=0.6700 oracle=PCW_x30 (0.6700)
+eval 4/153 462_UCR_id_160_Medical_tr_1853_1st_6200 select=PCW_k3 VUS=0.5966 oracle=PCW_x30 (0.6311)
+eval 5/153 371_UCR_id_69_Medical_tr_1853_1st_6200 select=PCW_k3 VUS=0.9141 oracle=PCW_k3 (0.9141)
+eval 6/153 539_SMAP_id_9_Sensor_tr_1857_1st_4270 select=RAW_x30 VUS=0.8259 oracle=PCW_x30 (0.9985)
+eval 7/153 524_UCR_id_222_Medical_tr_1875_1st_5865 select=PCW_k3 VUS=0.5008 oracle=PCW_k3 (0.5008)
+eval 8/153 486_UCR_id_184_Medical_tr_1875_1st_5607 select=PCW_k3 VUS=0.9592 oracle=PCW_x30 (0.9687)
+eval 9/153 436_UCR_id_134_Medical_tr_1875_1st_4526 select=PCW_x30 VUS=0.7120 oracle=PCW_k3 (0.9534)
+eval 10/153 396_UCR_id_94_Medical_tr_1875_1st_5607 select=PCW_k3 VUS=0.9381 oracle=PCW_x30 (0.9383)
+eval 11/153 324_UCR_id_22_Medical_tr_1875_1st_5865 select=PCW_k3 VUS=0.9738 oracle=PCW_k3 (0.9738)
+eval 12/153 335_UCR_id_33_Medical_tr_1875_1st_4526 select=PCW_k3 VUS=0.9665 oracle=PCW_k3 (0.9665)
+eval 13/153 481_UCR_id_179_Medical_tr_1900_1st_5684 select=PCW_x30 VUS=0.9262 oracle=PCW_x30 (0.9262)
+eval 14/153 466_UCR_id_164_Medical_tr_1900_1st_5684 select=PCW_x30 VUS=0.8480 oracle=PCW_k3 (0.8725)
+eval 15/153 359_UCR_id_57_Medical_tr_1913_1st_3474 select=PCW_x30 VUS=0.5307 oracle=PCW_k3 (0.5411)
+eval 16/153 398_UCR_id_96_Medical_tr_1913_1st_3474 select=PCW_k3 VUS=0.6439 oracle=PCW_x30 (0.6846)
+eval 17/153 328_UCR_id_26_Medical_tr_1913_1st_3474 select=PCW_x30 VUS=0.7833 oracle=RAW_k3 (0.8053)
+eval 18/153 534_SMAP_id_4_Sensor_tr_1968_1st_4370 select=PCW_k3 VUS=0.9669 oracle=RAW_k3 (0.9793)
+eval 19/153 479_UCR_id_177_Medical_tr_2000_1st_7000 select=RAW_k3 VUS=0.9008 oracle=PCW_x30 (0.9266)
+eval 20/153 516_UCR_id_214_HumanActivity_tr_2108_1st_4702 select=RAW_x30 VUS=0.0336 oracle=PCW_k3 (0.5456)
+eval 21/153 304_UCR_id_2_Medical_tr_2499_1st_7000 select=PCW_k3 VUS=0.9541 oracle=PCW_k3 (0.9541)
+eval 22/153 437_UCR_id_135_Medical_tr_2499_1st_8000 select=RAW_k3 VUS=0.3479 oracle=PCW_k3 (0.8638)
+eval 23/153 514_UCR_id_212_Medical_tr_2499_1st_6508 select=PCW_x30 VUS=0.8928 oracle=PCW_k3 (0.9411)
+eval 24/153 318_UCR_id_16_Medical_tr_2499_1st_7000 select=PCW_x30 VUS=0.0187 oracle=PCW_x30 (0.0187)
+eval 25/153 303_UCR_id_1_Medical_tr_2499_1st_8000 select=RAW_k3 VUS=0.4871 oracle=PCW_k3 (0.9455)
+eval 26/153 483_UCR_id_181_Medical_tr_2499_1st_6508 select=PCW_x30 VUS=0.6483 oracle=PCW_k3 (0.8488)
+eval 27/153 374_UCR_id_72_Medical_tr_2500_1st_7000 select=PCW_x30 VUS=0.5402 oracle=PCW_x30 (0.5402)
+eval 28/153 320_UCR_id_18_Medical_tr_2500_1st_7000 select=PCW_x30 VUS=0.4238 oracle=PCW_k3 (0.5453)
+eval 29/153 366_UCR_id_64_Medical_tr_2507_1st_8500 select=PCW_k3 VUS=0.6340 oracle=PCW_k3 (0.6340)
+eval 30/153 306_UCR_id_4_Medical_tr_2507_1st_8500 select=PCW_x30 VUS=0.6517 oracle=PCW_x30 (0.6517)
+eval 31/153 473_UCR_id_171_HumanActivity_tr_2617_1st_7290 select=PCW_k3 VUS=0.0204 oracle=PCW_k3 (0.0204)
+eval 32/153 310_UCR_id_8_HumanActivity_tr_2631_1st_8285 select=RAW_k3 VUS=0.0410 oracle=PCW_k3 (0.2913)
+eval 33/153 417_UCR_id_115_Sensor_tr_2750_1st_5400 select=PCW_k3 VUS=0.8832 oracle=PCW_k3 (0.8832)
+eval 34/153 339_UCR_id_37_Sensor_tr_2750_1st_5400 select=PCW_k3 VUS=0.8921 oracle=PCW_x30 (0.8934)
+eval 35/153 369_UCR_id_67_Sensor_tr_2750_1st_5400 select=PCW_x30 VUS=0.9018 oracle=PCW_k3 (0.9161)
+eval 36/153 844_OPPORTUNITY_id_3_HumanActivity_tr_500_1st_566 select=PCW_k3 VUS=0.7167 oracle=PCW_x30 (0.9635)
+eval 37/153 188_SMD_id_11_Facility_tr_500_1st_392 select=RAW_k3 VUS=0.6677 oracle=RAW_k3 (0.6677)
+eval 38/153 180_SMD_id_3_Facility_tr_5925_1st_17580 select=PCW_x30 VUS=0.9656 oracle=RAW_x30 (0.9854)
+eval 39/153 194_SMD_id_17_Facility_tr_5925_1st_17580 select=PCW_x30 VUS=0.9676 oracle=PCW_x30 (0.9676)
+eval 40/153 467_UCR_id_165_Environment_tr_6166_1st_19280 select=RAW_x30 VUS=0.0675 oracle=PCW_k3 (0.9355)
+eval 41/153 445_UCR_id_143_Environment_tr_6166_1st_19280 select=RAW_x30 VUS=0.2636 oracle=PCW_k3 (0.9514)
+eval 42/153 319_UCR_id_17_Environment_tr_6166_1st_19280 select=RAW_x30 VUS=0.0259 oracle=PCW_k3 (0.9421)
+eval 43/153 443_UCR_id_141_Medical_tr_7456_1st_17390 select=RAW_k3 VUS=0.1211 oracle=PCW_x30 (0.5110)
+eval 44/153 346_UCR_id_44_Medical_tr_7456_1st_17390 select=RAW_k3 VUS=0.0746 oracle=PCW_x30 (0.5267)
+eval 45/153 350_UCR_id_48_Facility_tr_7482_1st_23405 select=PCW_k3 VUS=0.1556 oracle=PCW_k3 (0.1556)
+eval 46/153 517_UCR_id_215_Facility_tr_7482_1st_24005 select=PCW_k3 VUS=0.5300 oracle=PCW_k3 (0.5300)
+eval 47/153 330_UCR_id_28_Facility_tr_7482_1st_23405 select=PCW_x30 VUS=0.0193 oracle=PCW_k3 (0.1688)
+eval 48/153 448_UCR_id_146_Facility_tr_7482_1st_23357 select=PCW_x30 VUS=0.9160 oracle=PCW_k3 (0.9589)
+eval 49/153 501_UCR_id_199_Facility_tr_7482_1st_29480 select=PCW_x30 VUS=0.0260 oracle=PCW_k3 (0.2813)
+eval 50/153 500_UCR_id_198_Facility_tr_7482_1st_23357 select=PCW_x30 VUS=0.9802 oracle=PCW_k3 (0.9923)
+eval 51/153 389_UCR_id_87_Facility_tr_7482_1st_18485 select=RAW_k3 VUS=0.9752 oracle=PCW_k3 (0.9899)
+eval 52/153 354_UCR_id_52_Facility_tr_7482_1st_18485 select=RAW_x30 VUS=0.7983 oracle=PCW_k3 (0.9874)
+eval 53/153 322_UCR_id_20_Facility_tr_7482_1st_24005 select=PCW_k3 VUS=0.5752 oracle=PCW_k3 (0.5752)
+eval 54/153 502_UCR_id_200_Medical_tr_7487_1st_16390 select=RAW_k3 VUS=0.3883 oracle=PCW_x30 (0.4322)
+eval 55/153 460_UCR_id_158_Medical_tr_7487_1st_27862 select=PCW_k3 VUS=0.0503 oracle=PCW_k3 (0.0503)
+eval 56/153 464_UCR_id_162_Medical_tr_7487_1st_16390 select=RAW_k3 VUS=0.3883 oracle=PCW_k3 (0.4217)
+eval 57/153 428_UCR_id_126_Medical_tr_7487_1st_27862 select=PCW_k3 VUS=0.0602 oracle=PCW_k3 (0.0602)
+eval 58/153 333_UCR_id_31_Facility_tr_7500_1st_13400 select=PCW_k3 VUS=0.1426 oracle=PCW_k3 (0.1426)
+eval 59/153 441_UCR_id_139_Facility_tr_7500_1st_13400 select=PCW_k3 VUS=0.0604 oracle=PCW_x30 (0.0687)
+eval 60/153 478_UCR_id_176_Medical_tr_7500_1st_17210 select=PCW_k3 VUS=0.6970 oracle=PCW_x30 (0.7052)
+eval 61/153 329_UCR_id_27_Medical_tr_7500_1st_17210 select=PCW_k3 VUS=0.6925 oracle=PCW_x30 (0.7007)
+eval 62/153 376_UCR_id_74_Medical_tr_7500_1st_17210 select=PCW_k3 VUS=0.7125 oracle=PCW_k3 (0.7125)
+eval 63/153 485_UCR_id_183_Medical_tr_7516_1st_17390 select=PCW_k3 VUS=0.5677 oracle=PCW_x30 (0.5792)
+eval 64/153 395_UCR_id_93_Medical_tr_7516_1st_17390 select=RAW_k3 VUS=0.2913 oracle=PCW_x30 (0.5924)
+eval 65/153 519_UCR_id_217_Medical_tr_7516_1st_17390 select=PCW_k3 VUS=0.4438 oracle=PCW_x30 (0.5349)
+eval 66/153 367_UCR_id_65_Medical_tr_9567_1st_16000 select=PCW_x30 VUS=0.0314 oracle=PCW_k3 (0.3873)
+eval 67/153 520_UCR_id_218_Medical_tr_9567_1st_16000 select=PCW_x30 VUS=0.1169 oracle=PCW_k3 (0.7735)
+eval 68/153 508_UCR_id_206_Medical_tr_9567_1st_16000 select=PCW_x30 VUS=0.0723 oracle=PCW_k3 (0.5831)
+eval 69/153 408_UCR_id_106_Medical_tr_9594_1st_11111 select=PCW_x30 VUS=0.7760 oracle=PCW_k3 (0.8304)
+eval 70/153 378_UCR_id_76_Medical_tr_9594_1st_11111 select=PCW_x30 VUS=0.7678 oracle=PCW_k3 (0.8561)
+eval 71/153 518_UCR_id_216_Medical_tr_9625_1st_20950 select=PCW_x30 VUS=0.9618 oracle=PCW_k3 (0.9848)
+eval 72/153 454_UCR_id_152_Medical_tr_9625_1st_20950 select=PCW_x30 VUS=0.7572 oracle=PCW_k3 (0.9780)
+eval 73/153 447_UCR_id_145_Medical_tr_9625_1st_12240 select=PCW_k3 VUS=0.6086 oracle=PCW_k3 (0.6086)
+eval 74/153 370_UCR_id_68_Medical_tr_9625_1st_12240 select=PCW_x30 VUS=0.3121 oracle=PCW_k3 (0.5343)
+eval 75/153 394_UCR_id_92_Medical_tr_9967_1st_28995 select=RAW_x30 VUS=0.0448 oracle=PCW_k3 (0.7092)
+eval 76/153 513_UCR_id_211_Medical_tr_9967_1st_26929 select=RAW_x30 VUS=0.0201 oracle=PCW_k3 (0.1763)
+eval 77/153 169_Daphnet_id_1_HumanActivity_tr_9693_1st_20732 select=PCW_k3 VUS=0.2859 oracle=RAW_x30 (0.3708)
+eval 78/153 275_IOPS_id_16_WebService_tr_1482_1st_1582 select=PCW_x30 VUS=0.6698 oracle=PCW_x30 (0.6698)
+eval 79/153 267_IOPS_id_8_WebService_tr_1534_1st_1882 select=PCW_x30 VUS=0.5678 oracle=RAW_k3 (0.6324)
+eval 80/153 145_MSL_id_6_Sensor_tr_530_1st_630 select=RAW_k3 VUS=0.7989 oracle=RAW_k3 (0.7989)
+eval 81/153 142_MSL_id_3_Sensor_tr_1525_1st_4575 select=RAW_k3 VUS=0.9459 oracle=PCW_x30 (0.9906)
+eval 82/153 141_MSL_id_2_Sensor_tr_500_1st_550 select=PCW_x30 VUS=0.3475 oracle=PCW_x30 (0.3475)
+eval 83/153 111_WSD_id_83_WebService_tr_3934_1st_7531 select=RAW_x30 VUS=0.5921 oracle=PCW_k3 (0.6891)
+eval 84/153 052_WSD_id_24_WebService_tr_4559_1st_9102 select=RAW_x30 VUS=0.9028 oracle=RAW_x30 (0.9028)
+eval 85/153 110_WSD_id_82_WebService_tr_500_1st_375 select=PCW_x30 VUS=0.3231 oracle=RAW_k3 (0.4843)
+eval 86/153 019_NAB_id_19_Facility_tr_1007_1st_1171 select=RAW_x30 VUS=0.5257 oracle=PCW_k3 (0.7345)
+eval 87/153 007_NAB_id_7_Traffic_tr_624_1st_2087 select=PCW_k3 VUS=0.8132 oracle=PCW_k3 (0.8132)
+eval 88/153 024_NAB_id_24_Synthetic_tr_1007_1st_2787 select=PCW_x30 VUS=0.5404 oracle=PCW_x30 (0.5404)
+eval 89/153 282_NEK_id_6_WebService_tr_500_1st_64 select=PCW_k3 VUS=0.6441 oracle=PCW_x30 (0.6523)
+eval 90/153 277_NEK_id_1_WebService_tr_500_1st_17 select=RAW_k3 VUS=0.9886 oracle=RAW_x30 (0.9888)
+eval 91/153 279_NEK_id_3_WebService_tr_500_1st_974 select=PCW_k3 VUS=0.8740 oracle=RAW_x30 (0.9200)
+eval 92/153 845_OPPORTUNITY_id_4_HumanActivity_tr_7295_1st_27516 select=RAW_x30 VUS=0.3126 oracle=PCW_x30 (0.8648)
+eval 93/153 868_OPPORTUNITY_id_27_HumanActivity_tr_2085_1st_2185 select=RAW_k3 VUS=0.0710 oracle=PCW_x30 (0.5022)
+eval 94/153 853_OPPORTUNITY_id_12_HumanActivity_tr_808_1st_908 select=RAW_k3 VUS=0.1113 oracle=RAW_x30 (0.7754)
+eval 95/153 302_Power_id_1_Facility_tr_7685_1st_7785 select=PCW_x30 VUS=0.1052 oracle=RAW_x30 (0.1074)
+eval 96/153 236_SED_id_3_Medical_tr_3740_1st_3840 select=PCW_k3 VUS=0.8174 oracle=RAW_x30 (0.9327)
+eval 97/153 548_SMAP_id_18_Sensor_tr_2094_1st_5600 select=RAW_x30 VUS=0.9703 oracle=PCW_x30 (0.9782)
+eval 98/153 533_SMAP_id_3_Sensor_tr_2052_1st_5300 select=RAW_k3 VUS=1.0000 oracle=RAW_x30 (1.0000)
+eval 99/153 532_SMAP_id_2_Sensor_tr_2075_1st_5550 select=RAW_x30 VUS=0.6893 oracle=PCW_x30 (0.7601)
+eval 100/153 178_SMD_id_1_Facility_tr_6000_1st_10609 select=PCW_x30 VUS=0.6913 oracle=PCW_x30 (0.6913)
+eval 101/153 212_SMD_id_35_Facility_tr_5925_1st_17580 select=PCW_x30 VUS=0.9566 oracle=PCW_k3 (0.9774)
+eval 102/153 182_SMD_id_5_Facility_tr_7174_1st_21230 select=PCW_x30 VUS=0.9576 oracle=PCW_x30 (0.9576)
+eval 103/153 167_Stock_id_19_Finance_tr_500_1st_7 select=RAW_x30 VUS=0.7714 oracle=PCW_k3 (0.7752)
+eval 104/153 162_Stock_id_14_Finance_tr_500_1st_4 select=PCW_k3 VUS=0.9238 oracle=PCW_k3 (0.9238)
+eval 105/153 160_Stock_id_12_Finance_tr_500_1st_14 select=PCW_k3 VUS=0.8221 oracle=PCW_k3 (0.8221)
+eval 106/153 259_TAO_id_3_Environment_tr_500_1st_7 select=PCW_x30 VUS=0.8733 oracle=PCW_k3 (0.8786)
+eval 107/153 295_TODS_id_9_Synthetic_tr_1250_1st_2046 select=RAW_k3 VUS=0.9080 oracle=RAW_k3 (0.9080)
+eval 108/153 296_TODS_id_10_Synthetic_tr_500_1st_26 select=PCW_k3 VUS=0.8865 oracle=RAW_k3 (0.8992)
+eval 109/153 287_TODS_id_1_Synthetic_tr_500_1st_11 select=PCW_k3 VUS=0.9164 oracle=RAW_k3 (0.9226)
+eval 110/153 138_WSD_id_110_WebService_tr_4584_1st_6039 select=RAW_x30 VUS=0.4372 oracle=PCW_k3 (0.6767)
+eval 111/153 054_WSD_id_26_WebService_tr_2409_1st_2509 select=RAW_k3 VUS=0.6232 oracle=RAW_x30 (0.9684)
+eval 112/153 122_WSD_id_94_WebService_tr_4559_1st_8618 select=RAW_x30 VUS=0.7126 oracle=PCW_k3 (0.9116)
+eval 113/153 633_YAHOO_id_83_WebService_tr_500_1st_223 select=PCW_x30 VUS=0.9008 oracle=PCW_x30 (0.9008)
+eval 114/153 615_YAHOO_id_65_WebService_tr_500_1st_348 select=PCW_k3 VUS=0.8636 oracle=RAW_k3 (0.9781)
+eval 115/153 776_YAHOO_id_226_Synthetic_tr_500_1st_623 select=RAW_k3 VUS=0.9535 oracle=RAW_k3 (0.9535)
+eval 116/153 217_LTDB_id_2_Medical_tr_500_1st_266 select=PCW_x30 VUS=0.5593 oracle=RAW_x30 (0.6002)
+eval 117/153 221_LTDB_id_6_Medical_tr_500_1st_26 select=PCW_x30 VUS=0.3901 oracle=PCW_x30 (0.3901)
+eval 118/153 223_LTDB_id_8_Medical_tr_4456_1st_4556 select=PCW_x30 VUS=0.7249 oracle=RAW_x30 (0.7871)
+eval 119/153 224_LTDB_id_9_Medical_tr_4456_1st_4556 select=PCW_x30 VUS=0.7260 oracle=RAW_x30 (0.8636)
+eval 120/153 172_MITDB_id_3_Medical_tr_27274_1st_27374 select=RAW_k3 VUS=0.4419 oracle=PCW_x30 (0.6065)
+eval 121/153 176_MITDB_id_7_Medical_tr_6232_1st_6332 select=PCW_k3 VUS=0.8272 oracle=PCW_x30 (0.9815)
+eval 122/153 003_NAB_id_3_WebService_tr_1362_1st_1462 select=PCW_x30 VUS=0.5354 oracle=PCW_x30 (0.5354)
+eval 123/153 006_NAB_id_6_Traffic_tr_2579_1st_5839 select=PCW_k3 VUS=0.6099 oracle=PCW_x30 (0.6240)
+eval 124/153 001_NAB_id_1_Facility_tr_1007_1st_2014 select=RAW_k3 VUS=0.8131 oracle=PCW_x30 (0.8559)
+eval 125/153 234_SED_id_1_Medical_tr_3740_1st_3840 select=PCW_k3 VUS=0.7866 oracle=PCW_x30 (0.9102)
+eval 126/153 203_SMD_id_26_Facility_tr_7174_1st_21230 select=RAW_x30 VUS=0.8637 oracle=RAW_k3 (0.9336)
+eval 127/153 181_SMD_id_4_Facility_tr_5000_1st_15144 select=RAW_k3 VUS=0.5059 oracle=PCW_x30 (0.7578)
+eval 128/153 201_SMD_id_24_Facility_tr_7174_1st_21230 select=PCW_x30 VUS=0.9163 oracle=RAW_k3 (0.9284)
+eval 129/153 254_SVDB_id_18_Medical_tr_30824_1st_30924 select=PCW_k3 VUS=0.4239 oracle=PCW_x30 (0.4243)
+eval 130/153 251_SVDB_id_15_Medical_tr_5421_1st_5521 select=PCW_k3 VUS=0.4603 oracle=PCW_x30 (0.9056)
+eval 131/153 253_SVDB_id_17_Medical_tr_17803_1st_17903 select=PCW_k3 VUS=0.4926 oracle=PCW_x30 (0.9035)
+eval 132/153 245_SVDB_id_9_Medical_tr_12607_1st_12707 select=PCW_x30 VUS=0.7519 oracle=PCW_x30 (0.7519)
+eval 133/153 241_SVDB_id_5_Medical_tr_11587_1st_11687 select=RAW_k3 VUS=0.2074 oracle=RAW_x30 (0.4659)
+eval 134/153 240_SVDB_id_4_Medical_tr_18462_1st_18562 select=PCW_k3 VUS=0.4225 oracle=PCW_x30 (0.4652)
+eval 135/153 165_Stock_id_17_Finance_tr_500_1st_7 select=PCW_k3 VUS=0.9401 oracle=PCW_k3 (0.9401)
+eval 136/153 155_Stock_id_7_Finance_tr_500_1st_18 select=PCW_k3 VUS=0.7933 oracle=PCW_x30 (0.8015)
+eval 137/153 153_Stock_id_5_Finance_tr_500_1st_1 select=RAW_x30 VUS=0.7539 oracle=PCW_k3 (0.7674)
+eval 138/153 149_Stock_id_1_Finance_tr_500_1st_7 select=RAW_x30 VUS=0.7568 oracle=PCW_k3 (0.7938)
+eval 139/153 163_Stock_id_15_Finance_tr_500_1st_3 select=PCW_k3 VUS=0.9295 oracle=PCW_k3 (0.9295)
+eval 140/153 301_TODS_id_15_Synthetic_tr_500_1st_245 select=RAW_x30 VUS=0.9179 oracle=PCW_x30 (0.9430)
+eval 141/153 298_TODS_id_12_Synthetic_tr_500_1st_0 select=PCW_k3 VUS=0.8613 oracle=RAW_x30 (0.9306)
+eval 142/153 091_WSD_id_63_WebService_tr_500_1st_363 select=RAW_x30 VUS=0.9742 oracle=RAW_x30 (0.9742)
+eval 143/153 070_WSD_id_42_WebService_tr_2102_1st_2202 select=RAW_x30 VUS=0.9816 oracle=RAW_x30 (0.9816)
+eval 144/153 112_WSD_id_84_WebService_tr_2442_1st_2542 select=RAW_x30 VUS=0.9688 oracle=RAW_x30 (0.9688)
+eval 145/153 098_WSD_id_70_WebService_tr_3575_1st_3675 select=RAW_x30 VUS=0.7403 oracle=RAW_x30 (0.7403)
+eval 146/153 078_WSD_id_50_WebService_tr_2449_1st_2549 select=RAW_x30 VUS=0.9770 oracle=RAW_x30 (0.9770)
+eval 147/153 049_WSD_id_21_WebService_tr_4297_1st_7097 select=RAW_k3 VUS=0.8566 oracle=RAW_x30 (0.9136)
+eval 148/153 613_YAHOO_id_63_Synthetic_tr_500_1st_623 select=PCW_k3 VUS=0.8845 oracle=RAW_x30 (0.9588)
+eval 149/153 760_YAHOO_id_210_WebService_tr_500_1st_23 select=PCW_x30 VUS=0.7479 oracle=RAW_x30 (0.8507)
+eval 150/153 690_YAHOO_id_140_WebService_tr_500_1st_696 select=PCW_k3 VUS=0.7221 oracle=PCW_x30 (0.7502)
+eval 151/153 707_YAHOO_id_157_WebService_tr_500_1st_137 select=PCW_x30 VUS=0.7533 oracle=PCW_k3 (0.7841)
+eval 152/153 738_YAHOO_id_188_WebService_tr_500_1st_26 select=PCW_k3 VUS=0.6931 oracle=PCW_k3 (0.6931)
+eval 153/153 612_YAHOO_id_62_WebService_tr_500_1st_97 select=PCW_k3 VUS=0.8382 oracle=RAW_x30 (0.8546)
+complete: series=153 groups=93 forward=12285 report=/Users/kuo/Desktop/code/tsrd-core/research/core_synthesis_2026_12_02/stage4/agents/S4_SELECT/S4_SELECT_REPORT.md

@@ -1,0 +1,15 @@
+{"limit_mib": 11000, "peak_rss_mib": 7.67578125, "pid": 252161, "rss_mib": 7.67578125, "rss_scope": "guarded_process_group_including_workers", "utc_epoch_seconds": 1796958106.392283}
+{"limit_mib": 11000, "peak_rss_mib": 57.52734375, "pid": 252161, "rss_mib": 57.52734375, "rss_scope": "guarded_process_group_including_workers", "utc_epoch_seconds": 1796958106.6000543}
+{"limit_mib": 11000, "peak_rss_mib": 94.109375, "pid": 252161, "rss_mib": 94.109375, "rss_scope": "guarded_process_group_including_workers", "utc_epoch_seconds": 1796958106.8083003}
+{"limit_mib": 11000, "peak_rss_mib": 121.48828125, "pid": 252161, "rss_mib": 121.48828125, "rss_scope": "guarded_process_group_including_workers", "utc_epoch_seconds": 1796958107.0160317}
+{"limit_mib": 11000, "peak_rss_mib": 139.7734375, "pid": 252161, "rss_mib": 139.7734375, "rss_scope": "guarded_process_group_including_workers", "utc_epoch_seconds": 1796958107.2238197}
+{"limit_mib": 11000, "peak_rss_mib": 139.78125, "pid": 252161, "rss_mib": 139.78125, "rss_scope": "guarded_process_group_including_workers", "utc_epoch_seconds": 1796958107.4314275}
+{"limit_mib": 11000, "peak_rss_mib": 882.55078125, "pid": 252161, "rss_mib": 882.55078125, "rss_scope": "guarded_process_group_including_workers", "utc_epoch_seconds": 1796958107.6902}
+{"limit_mib": 11000, "peak_rss_mib": 1748.08984375, "pid": 252161, "rss_mib": 1748.08984375, "rss_scope": "guarded_process_group_including_workers", "utc_epoch_seconds": 1796958107.9286335}
+{"limit_mib": 11000, "peak_rss_mib": 2249.90234375, "pid": 252161, "rss_mib": 2249.90234375, "rss_scope": "guarded_process_group_including_workers", "utc_epoch_seconds": 1796958108.1822915}
+{"limit_mib": 11000, "peak_rss_mib": 2747.61328125, "pid": 252161, "rss_mib": 2747.61328125, "rss_scope": "guarded_process_group_including_workers", "utc_epoch_seconds": 1796958108.4463232}
+{"limit_mib": 11000, "peak_rss_mib": 3304.0625, "pid": 252161, "rss_mib": 3304.0625, "rss_scope": "guarded_process_group_including_workers", "utc_epoch_seconds": 1796958108.7119267}
+{"limit_mib": 11000, "peak_rss_mib": 3634.37109375, "pid": 252161, "rss_mib": 3634.37109375, "rss_scope": "guarded_process_group_including_workers", "utc_epoch_seconds": 1796958108.9821038}
+{"limit_mib": 11000, "peak_rss_mib": 3842.66015625, "pid": 252161, "rss_mib": 3842.66015625, "rss_scope": "guarded_process_group_including_workers", "utc_epoch_seconds": 1796958109.2469518}
+{"limit_mib": 11000, "peak_rss_mib": 3978.15625, "pid": 252161, "rss_mib": 3978.15625, "rss_scope": "guarded_process_group_including_workers", "utc_epoch_seconds": 1796958109.4846902}
+{"limit_mib": 11000, "peak_rss_mib": 3978.15625, "pid": 252161, "rss_mib": 148.20703125, "rss_scope": "guarded_process_group_including_workers", "utc_epoch_seconds": 1796958109.6954122}

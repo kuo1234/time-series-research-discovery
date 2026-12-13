@@ -1,0 +1,4 @@
+17:19:15 host USCC gpu 5975 MiB, 46068 MiB, 0 %
+17:19:16 d0=0.14855
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

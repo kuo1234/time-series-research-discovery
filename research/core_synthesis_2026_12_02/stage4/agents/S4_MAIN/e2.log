@@ -1,0 +1,12 @@
+{"series": "332_UCR_id_30_Facility_tr_13750_1st_52600", "X12|VUS_PR": 0.25, "X9|VUS_PR": 0.206, "X6|VUS_PR": 0.108, "W12|VUS_PR": 0.596, "W9|VUS_PR": 0.557, "PIX|VUS_PR": 0.005}
+{"series": "406_UCR_id_104_Facility_tr_20000_1st_67950", "X12|VUS_PR": 0.447, "X9|VUS_PR": 0.487, "X6|VUS_PR": 0.331, "W12|VUS_PR": 0.592, "W9|VUS_PR": 0.616, "PIX|VUS_PR": 0.004}
+{"series": "517_UCR_id_215_Facility_tr_7482_1st_24005", "X12|VUS_PR": 0.029, "X9|VUS_PR": 0.148, "X6|VUS_PR": 0.138, "W12|VUS_PR": 0.478, "W9|VUS_PR": 0.629, "PIX|VUS_PR": 0.003}
+{"series": "391_UCR_id_89_Medical_tr_1875_1st_5759", "X12|VUS_PR": 0.694, "X9|VUS_PR": 0.626, "X6|VUS_PR": 0.229, "W12|VUS_PR": 0.822, "W9|VUS_PR": 0.801, "PIX|VUS_PR": 0.027}
+{"series": "371_UCR_id_69_Medical_tr_1853_1st_6200", "X12|VUS_PR": 0.677, "X9|VUS_PR": 0.679, "X6|VUS_PR": 0.47, "W12|VUS_PR": 0.888, "W9|VUS_PR": 0.852, "PIX|VUS_PR": 0.022}
+{"series": "426_UCR_id_124_Sensor_tr_2827_1st_4711", "X12|VUS_PR": 0.167, "X9|VUS_PR": 0.197, "X6|VUS_PR": 0.122, "W12|VUS_PR": 0.644, "W9|VUS_PR": 0.642, "PIX|VUS_PR": 0.012}
+{"series": "439_UCR_id_137_HumanActivity_tr_48750_1st_110800", "X12|VUS_PR": 0.644, "X9|VUS_PR": 0.645, "X6|VUS_PR": 0.642, "W12|VUS_PR": 0.552, "W9|VUS_PR": 0.554, "PIX|VUS_PR": 0.0}
+{"series": "326_UCR_id_24_Medical_tr_1875_1st_4187", "X12|VUS_PR": 0.908, "X9|VUS_PR": 0.908, "X6|VUS_PR": 0.908, "W12|VUS_PR": 0.879, "W9|VUS_PR": 0.887, "PIX|VUS_PR": 0.006}
+{"series": "304_UCR_id_2_Medical_tr_2499_1st_7000", "X12|VUS_PR": 0.946, "X9|VUS_PR": 0.952, "X6|VUS_PR": 0.947, "W12|VUS_PR": 0.947, "W9|VUS_PR": 0.951, "PIX|VUS_PR": 0.005}
+{"series": "504_UCR_id_202_Environment_tr_2046_1st_5549", "X12|VUS_PR": 0.884, "X9|VUS_PR": 0.906, "X6|VUS_PR": 0.869, "W12|VUS_PR": 0.908, "W9|VUS_PR": 0.92, "PIX|VUS_PR": 0.006}
+{"series": "387_UCR_id_85_Environment_tr_2046_1st_5549", "X12|VUS_PR": 0.895, "X9|VUS_PR": 0.923, "X6|VUS_PR": 0.872, "W12|VUS_PR": 0.903, "W9|VUS_PR": 0.906, "PIX|VUS_PR": 0.006}
+{"series": "500_UCR_id_198_Facility_tr_7482_1st_23357", "X12|VUS_PR": 0.99, "X9|VUS_PR": 0.993, "X6|VUS_PR": 0.984, "W12|VUS_PR": 0.993, "W9|VUS_PR": 0.993, "PIX|VUS_PR": 0.038}

@@ -1,0 +1,9 @@
+{
+ "majority_rule_tuple_LR": 1.0,
+ "majority_rule_tuple_GBM": 1.0,
+ "majority_rule_copies_only_LR": 0.7867546882316877,
+ "copy_count_matched_copies_only_LR": 0.4998043321709716,
+ "copy_count_matched_tuple_LR": 1.0,
+ "copy_count_matched_tuple_GBM": 0.9984672735046305,
+ "copy_count_matched_n": 11746
+}

@@ -1,0 +1,24 @@
+{
+  "scope": "Exploratory descriptive joins only; 188 previously exposed X series. The raw-data feature file contains no label fields; VUS is an already-computed outcome from the committed per-series CSV. No p-values/CIs or model calls.",
+  "scores_sha256": "abacdfc3dece6bd9033adc87d4e6380f245b27ef1d6be7a05b15730b18f6cb58",
+  "features_sha256": "ce771111d860f245e425547fd5a5a9e11c32ed26f5c8fed6f96b41bae12dd308",
+  "python": "3.14.6",
+  "numpy": "2.5.3",
+  "pandas": "3.1.1",
+  "scipy": "1.18.1",
+  "seed": 20261206,
+  "randomness": "none; deterministic associations and group summaries",
+  "runner_sha256": "36aada2cea4ae241d60c65811a0756eb80319d366ff2466e54e8b8fa2489141e",
+  "n_joined": 188,
+  "period_alignment": {
+    "metric_window_column": "vus_win",
+    "raw_find_length_rank1_equals_vus_win": 188,
+    "n": 188,
+    "median_abs_difference": 0.0
+  },
+  "outputs": {
+    "eexpand_X_feature_associations.csv": "780f8d86a7ce1853628fe362aabef98d7ef3fea6bbae2bdc7fa180cf639bcb36",
+    "eexpand_X_feature_strata.csv": "80718db83067d934c2d0acf41665a0f91c5831bf70971e9b139cf84d03c7f50a",
+    "eexpand_X_joined_success_failure_features.csv": "72efcdc99e283285df774d62a1451058b0295310d52e6e3c3ca4c887f0494943"
+  }
+}

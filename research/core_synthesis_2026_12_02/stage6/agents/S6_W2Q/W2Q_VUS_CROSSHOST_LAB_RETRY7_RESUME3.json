@@ -1,0 +1,40 @@
+{
+  "host": "lab",
+  "input_bundle_sha256": "e62171b3d9cb5aeb8e11a058a40018a6c439e75b17119ac29355ef277fe33bc3",
+  "lab_py_sha256": "d0ae62307472f05cc9d724177d807391a5ed74295c76f1f733f6a4363e79e462",
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "results": [
+    {
+      "index": 0,
+      "length": 4031,
+      "positive_points": 343,
+      "series": "001_NAB_id_1_Facility_tr_1007_1st_2014",
+      "vus_pr": 0.7564830811955714
+    },
+    {
+      "index": 1,
+      "length": 18084,
+      "positive_points": 88,
+      "series": "030_WSD_id_2_WebService_tr_4499_1st_4599",
+      "vus_pr": 0.9758654006720401
+    },
+    {
+      "index": 2,
+      "length": 2430,
+      "positive_points": 121,
+      "series": "140_MSL_id_1_Sensor_tr_530_1st_630",
+      "vus_pr": 0.9788556388719545
+    }
+  ],
+  "scorer": "stage4/agents/S4_MAIN/lab.py::vus_pr(sw=100); min-max normalizes score then calls vendored basic_metricor.RangeAUC_volume_opt (thre=250)",
+  "selection_manifest_sha256": "7cfc5c1602908b7aad4f679272915a4dd55e9f0c39e29d145fc78631c4c33188",
+  "status": "PASS_LAB_VENDORED_VUS",
+  "vendor_file": "/mnt/wsl/HDD/p76141495/s6_e1_test/sp/assets/remote/i96_code_v5/vendor_i94/tsbad_basic_metrics_v1_5.py",
+  "vendor_file_sha256": "1fcddedf5ada1d5221f39ee568c7fddb9e7181bd7e1c19636c2cbecf40c97707",
+  "versions": {
+    "TSB-AD_distribution": "not-installed",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.7.2",
+    "vendored_TSB-AD_metric": "1.5"
+  }
+}

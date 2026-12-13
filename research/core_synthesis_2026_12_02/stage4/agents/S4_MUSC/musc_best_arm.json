@@ -1,0 +1,209 @@
+{
+  "best_transplant_arm": "PCW_LNAMD_r1_x30",
+  "selection_metric": "DEV-A group-mean VUS_PR (exploratory; same data used to select and evaluate)",
+  "group_mean_vus_pr": 0.753176374895473,
+  "all_arm_group_mean_vus_pr": {
+    "RAW_LNAMD_r1_k3": 0.7274719513893935,
+    "RAW_LNAMD_r3_k3": 0.6764970797080347,
+    "RAW_LNAMD_r5_k3": 0.6203785326178768,
+    "RAW_LNAMD_mean135_k3": 0.7146260037787907,
+    "RAW_RsCIN_k3": 0.44724232020722093,
+    "RAW_LNAMD_mean135_RsCIN_k3": 0.4792987267284319,
+    "RAW_LNAMD_r1_x30": 0.7458463043981249,
+    "RAW_LNAMD_r3_x30": 0.6845879792013292,
+    "RAW_LNAMD_r5_x30": 0.6247639187370828,
+    "RAW_LNAMD_mean135_x30": 0.7342904954998246,
+    "RAW_RsCIN_x30": 0.4575035947792849,
+    "RAW_LNAMD_mean135_RsCIN_x30": 0.4763743712074766,
+    "PCW_LNAMD_r1_k3": 0.6805557822924884,
+    "PCW_LNAMD_r3_k3": 0.520554270691982,
+    "PCW_LNAMD_r5_k3": 0.47423521403661373,
+    "PCW_LNAMD_mean135_k3": 0.5786713487821604,
+    "PCW_RsCIN_k3": 0.44168922981120495,
+    "PCW_LNAMD_mean135_RsCIN_k3": 0.4077053784893924,
+    "PCW_LNAMD_r1_x30": 0.753176374895473,
+    "PCW_LNAMD_r3_x30": 0.6496569574073486,
+    "PCW_LNAMD_r5_x30": 0.5908789940844291,
+    "PCW_LNAMD_mean135_x30": 0.7016479136244166,
+    "PCW_RsCIN_x30": 0.46361165758769024,
+    "PCW_LNAMD_mean135_RsCIN_x30": 0.48140640466161627,
+    "RAW_OEWK_k3": 0.7275007393411268,
+    "RAW_OEWK_x30": 0.7458226505525283,
+    "PCW_OEWK_k3": 0.6805540853463733,
+    "PCW_OEWK_x30": 0.7531770531534897
+  },
+  "primary_vus_pr_contrasts": {
+    "ALL": {
+      "PCW_OEWK_x30": {
+        "n_groups": 222,
+        "delta": -6.782580168260128e-07,
+        "ci_low": -2.11096691871464e-06,
+        "ci_high": 9.08500709427693e-08,
+        "groups_positive": 15,
+        "groups_negative": 17,
+        "groups_tied": 190
+      },
+      "RAW_OEWK_x30": {
+        "n_groups": 222,
+        "delta": 0.007353724342944707,
+        "ci_low": -0.012743878100801399,
+        "ci_high": 0.027733957677071017,
+        "groups_positive": 90,
+        "groups_negative": 132,
+        "groups_tied": 0
+      }
+    },
+    "UCR": {
+      "PCW_OEWK_x30": {
+        "n_groups": 18,
+        "delta": -5.855784983762232e-08,
+        "ci_low": -1.7339970867194214e-07,
+        "ci_high": 0.0,
+        "groups_positive": 0,
+        "groups_negative": 2,
+        "groups_tied": 16
+      },
+      "RAW_OEWK_x30": {
+        "n_groups": 18,
+        "delta": 0.258177787139128,
+        "ci_low": 0.1728295700479811,
+        "ci_high": 0.3502293799749872,
+        "groups_positive": 18,
+        "groups_negative": 0,
+        "groups_tied": 0
+      }
+    },
+    "MULTI": {
+      "PCW_OEWK_x30": {
+        "n_groups": 185,
+        "delta": -8.501101550015491e-07,
+        "ci_low": -2.55594437807464e-06,
+        "ci_high": 6.189071109453256e-08,
+        "groups_positive": 13,
+        "groups_negative": 15,
+        "groups_tied": 157
+      },
+      "RAW_OEWK_x30": {
+        "n_groups": 185,
+        "delta": -0.024268587186335323,
+        "ci_low": -0.0403821621106226,
+        "ci_high": -0.008052022752264429,
+        "groups_positive": 60,
+        "groups_negative": 125,
+        "groups_tied": 0
+      }
+    },
+    "NONUCR": {
+      "PCW_OEWK_x30": {
+        "n_groups": 20,
+        "delta": 3.875570118494487e-07,
+        "ci_low": 0.0,
+        "ci_high": 1.034968126889524e-06,
+        "groups_positive": 2,
+        "groups_negative": 0,
+        "groups_tied": 18
+      },
+      "RAW_OEWK_x30": {
+        "n_groups": 20,
+        "delta": 0.07508490558976164,
+        "ci_low": -0.010099728799438743,
+        "ci_high": 0.16137480276272664,
+        "groups_positive": 13,
+        "groups_negative": 7,
+        "groups_tied": 0
+      }
+    }
+  },
+  "n_series": 289,
+  "n_groups": 222,
+  "stratum_counts": {
+    "MULTI": {
+      "series": 194,
+      "groups": 185
+    },
+    "NONUCR": {
+      "series": 20,
+      "groups": 20
+    },
+    "UCR": {
+      "series": 75,
+      "groups": 18
+    }
+  },
+  "bootstrap_replicates": 10000,
+  "seed": 202712071604,
+  "e20_parity": [
+    {
+      "method": "RAW_OEWK_k3",
+      "metric": "VUS_PR",
+      "n_series": 289,
+      "max_abs_delta": 1.0053469805093584e-05,
+      "mean_abs_delta": 2.09342069557854e-07,
+      "n_abs_delta_gt_1e-3": 0,
+      "e20_dir": "/home/p76141495/core2612/S4_MAIN/lab_remote/code"
+    },
+    {
+      "method": "RAW_OEWK_k3",
+      "metric": "AUC_PR",
+      "n_series": 289,
+      "max_abs_delta": 1.0884341391070862e-05,
+      "mean_abs_delta": 2.0245564861473198e-07,
+      "n_abs_delta_gt_1e-3": 0,
+      "e20_dir": "/home/p76141495/core2612/S4_MAIN/lab_remote/code"
+    },
+    {
+      "method": "RAW_OEWK_x30",
+      "metric": "VUS_PR",
+      "n_series": 289,
+      "max_abs_delta": 3.050365833923152e-06,
+      "mean_abs_delta": 4.1983268247992975e-08,
+      "n_abs_delta_gt_1e-3": 0,
+      "e20_dir": "/home/p76141495/core2612/S4_MAIN/lab_remote/code"
+    },
+    {
+      "method": "RAW_OEWK_x30",
+      "metric": "AUC_PR",
+      "n_series": 289,
+      "max_abs_delta": 8.241708335954279e-05,
+      "mean_abs_delta": 3.9831453130567455e-07,
+      "n_abs_delta_gt_1e-3": 0,
+      "e20_dir": "/home/p76141495/core2612/S4_MAIN/lab_remote/code"
+    },
+    {
+      "method": "PCW_OEWK_k3",
+      "metric": "VUS_PR",
+      "n_series": 289,
+      "max_abs_delta": 9.533342898160324e-05,
+      "mean_abs_delta": 1.0306460603543394e-06,
+      "n_abs_delta_gt_1e-3": 0,
+      "e20_dir": "/home/p76141495/core2612/S4_MAIN/lab_remote/code"
+    },
+    {
+      "method": "PCW_OEWK_k3",
+      "metric": "AUC_PR",
+      "n_series": 289,
+      "max_abs_delta": 4.959337510568318e-05,
+      "mean_abs_delta": 3.9281585182761925e-07,
+      "n_abs_delta_gt_1e-3": 0,
+      "e20_dir": "/home/p76141495/core2612/S4_MAIN/lab_remote/code"
+    },
+    {
+      "method": "PCW_OEWK_x30",
+      "metric": "VUS_PR",
+      "n_series": 289,
+      "max_abs_delta": 4.285684822935565e-05,
+      "mean_abs_delta": 3.476452592609342e-07,
+      "n_abs_delta_gt_1e-3": 0,
+      "e20_dir": "/home/p76141495/core2612/S4_MAIN/lab_remote/code"
+    },
+    {
+      "method": "PCW_OEWK_x30",
+      "metric": "AUC_PR",
+      "n_series": 289,
+      "max_abs_delta": 2.0144615534289922e-05,
+      "mean_abs_delta": 2.5408895130500886e-07,
+      "n_abs_delta_gt_1e-3": 0,
+      "e20_dir": "/home/p76141495/core2612/S4_MAIN/lab_remote/code"
+    }
+  ]
+}

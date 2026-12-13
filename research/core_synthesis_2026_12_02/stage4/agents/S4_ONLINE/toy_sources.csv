@@ -1,0 +1,4 @@
+series,group,cohort,train_end,base_length,source_train_events,seed_namespace,seed
+253_SVDB_id_17_Medical_tr_17803_1st_17903,G0547e35c14a4,multi_event,17803,10000,0,S4:TOY:ONLINE,202712070201
+237_SVDB_id_1_Medical_tr_11587_1st_11687,Gc2908332f97a,multi_event,11587,10000,0,S4:TOY:ONLINE,202712070202
+172_MITDB_id_3_Medical_tr_27274_1st_27374,G03583cabd097,multi_event,27274,10000,0,S4:TOY:ONLINE,202712070203

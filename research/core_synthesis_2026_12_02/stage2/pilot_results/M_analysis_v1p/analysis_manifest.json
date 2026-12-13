@@ -1,0 +1,63 @@
+{
+  "DISP_spatial_specificity": {
+    "ci95_high": 1.0315431922795921,
+    "ci95_low": 0.8998202091004114,
+    "estimand": "rho_KB_ALL_minus_rho_DISP_on_137_placed_views",
+    "mean": 0.9567157074492613,
+    "n_base": 6,
+    "n_negative": 0,
+    "n_positive": 6,
+    "status": "evaluable"
+  },
+  "INTERP_interpretation": "same-original-O descriptive one-sided repair distances only; no rho, R, or paired Q",
+  "arm_token_pack_sha256": {
+    "DISP": "286591eab7e2c292b7d5d9727671d8e0d497884c0fd581e5a486c5fefd54d6d3",
+    "ID3": "c978be86d4df547843bbbce2620a26fdd1b03cd6caf209f5e10a733b958cea4c",
+    "KB_ALL": "6c26db853af266b1bcf1db35b61dea31a0dbe112bdc285a343e611c776736f03",
+    "KB_CLSOPEN": "d8b715ffa07dc83431131c8aa3a93a5cdfcf24ecadbe8a94a4403d5bf150df28",
+    "KB_EARLY": "2d3aa5e6805d5cf50430ce62bd57ec782ba3e6bdf39d303774011a4203290980",
+    "KB_LATE": "9d69707cb19772fcbcfd90bb93856a95af767778ad50314c729be3331d4cc431"
+  },
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 20261204,
+  "decision": "\u8def\u5f91\u6210\u7acb",
+  "decision_gates": {
+    "minimum_evaluable_bases": 5,
+    "non_evaluable_KB_ALL_token_bases": [],
+    "score_transmission": true,
+    "spatial_specificity": true,
+    "token_path": true
+  },
+  "final_token_pack_sha256": "d3304def635553539d806464a92f8aa84ce0abf93fe9ce443a6bee1e94ca3a4e",
+  "format_version": 1,
+  "m_forward_counts_sha256": "5332604b5cd346c05aed3523cd3310c7c054a38e89b937cdd1a66749aa1cf2c9",
+  "m_interp_view_manifest_sha256": "3d8215bb5d06d138d98b6015d3c4d4c0ecce11edc6661588bdb75019567db4f1",
+  "m_manifest_sha256": "aef49b33dba756039a014fc201f7209f44346c648dddc72579e2011ed9087a55",
+  "m_view_manifest_sha256": "02a854eb3fabe19e73ae393aa8cb99828aa15116f65aed7e4efeadd64718a6bc",
+  "minimum_evaluable_bases": 5,
+  "no_op_and_injected_direction_checks": {
+    "R_injected": 1.0,
+    "R_noop": 0.0,
+    "passed": true,
+    "rho_injected": 0.9999999999999998,
+    "rho_noop": 0.0
+  },
+  "output_sha256": {
+    "m_column_distance_rows.csv": "0ec2150260f75d91719726c16bba3eed0684fcb1104668da97947bf53b96e001",
+    "m_decision_table.csv": "8d934495a77e6897a2808ab6da30e45435b46409dcba06b1c6e44ebefe468597",
+    "m_disp_spatial_specificity.csv": "32fee08af79e1419d00ee6db965dfb294acaa5289264a3cc852a6af1411a2240",
+    "m_disp_spatial_specificity_condition_rows.csv": "8835d6a435a98dd57b6485aa279b42a0c7af9f824941b0a6a490cc1c6aaca689",
+    "m_interp_repair_error_base_rows.csv": "d771281a5563d6adb451459e61680f13bedc9e429ac4057de04db66920f00637",
+    "m_interp_repair_error_condition_rows.csv": "09f61f1cc3977e40441241cde0e06c1a848fba4c7a06c249c1ed73d7194e070d",
+    "m_score_base_rows.csv": "2b8f9f129fb8d51c50f19a5eb4c73e9c7845c72f43ae62dc850fa396329f5146",
+    "m_score_condition_rows.csv": "587f79265c44f87adcff52194d7fc5902bf16c618dd4912944e1d5656f0aff22",
+    "m_score_summary.csv": "2b077c150311cbf7ca9f2c01ef81059534292eb6b7818f484d6add8b9b23e22a",
+    "m_token_base_rows.csv": "0882c540218780be56bfbe431f6864b95b61712f27b20e4354b434278d223196",
+    "m_token_condition_rows.csv": "d987cc502d7d28609b7e07be061a4ba62a2b5494affdd1f6ea54ade6e13f6fc6",
+    "m_token_outside_k_base_rows.csv": "7c746184d42caf6902cf5b299531f03757d0103adc387d73588482ac1943b067",
+    "m_token_outside_k_condition_rows.csv": "88f9e5290319cbd9094f03d48b51f169a95d14b64d6e2b153d630db3ee48052b",
+    "m_token_summary.csv": "a3067d262459aa9b9a13543d6d2a41fddbfcd7ba07ae4ba7b9b502fd27da1c5d"
+  },
+  "status": "CPU_token_cache_analysis_no_encode",
+  "token_ratio_small_final_denominator_epsilon": 1e-12
+}

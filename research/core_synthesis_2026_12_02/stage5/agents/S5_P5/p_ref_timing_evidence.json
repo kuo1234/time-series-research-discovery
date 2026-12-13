@@ -1,0 +1,18 @@
+{
+  "status": "PASS_HISTORICAL_ARTIFACT_INVENTORY",
+  "scope": "S5-P5 result and P-REF score artifacts only; no metric values",
+  "lineage_manifest_sha256": "50bbd140ba2d78fdf6f34a89aa5343cdaefd14ef71ea477c3cde5d2321973142",
+  "checkpoints": {
+    "E1-E": {
+      "commit": "fffcaed",
+      "p_ref_scores_already_computed_at_receipt": false,
+      "evidence": "Commit message records no P5 number seen; the pre-evaluation remote inventory found no D-A, D-B, decision, P-REF, or P-REAL evaluation artifact."
+    },
+    "E1-F": {
+      "commit": "d843383",
+      "p_ref_scores_already_computed_at_receipt": false,
+      "evidence": "Commit message records no P5 number seen; the pre-evaluation remote inventory found no D-A, D-B, decision, P-REF, or P-REAL evaluation artifact."
+    }
+  },
+  "recorded_before_p5_evaluation": true
+}

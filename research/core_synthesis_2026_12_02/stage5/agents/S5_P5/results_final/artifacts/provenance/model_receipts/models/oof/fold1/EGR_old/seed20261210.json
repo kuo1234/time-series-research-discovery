@@ -1,0 +1,56 @@
+{
+  "arm": "EGR-old",
+  "batch_size": 256,
+  "c0_windows_excluded_from_training_loss": true,
+  "checkpoint": "/home/p76141495/core2612/S5_P5/checkpoints/development/oof/fold1/EGR_old/seed20261210.pt",
+  "checkpoint_sha256": "894e19ea18819b83e170641088aec91c25da87ecdd54c45e6cee73f47e11caaf",
+  "code_sha256": "0a5bcd2463908e27e52a0fece07af2c6b2e6ef4c6a74044702bfc2ea0694f67c",
+  "epoch_weighted_losses": [
+    0.7419432408642024,
+    0.6050909046316519,
+    0.5487177962204441,
+    0.4981850973563269,
+    0.4728212201735005,
+    0.45670988789061084,
+    0.4378548696404323,
+    0.42017238738480955,
+    0.40826398512581363,
+    0.3946165867964737
+  ],
+  "epochs": 10,
+  "fold": 1,
+  "gpu": {
+    "cuda_mem_get_info_free_bytes_informational": 8510312448,
+    "device": "NVIDIA GB10",
+    "host_available_gib": 117,
+    "host_available_min_gib": 20,
+    "per_process_memory_fraction": 0.08,
+    "slot_lock_dir": "/home/p76141495/core2612/S4_LEDGER/gpu_slot0.lock"
+  },
+  "learning_rate": 0.001,
+  "lineage_manifest_sha256": "50bbd140ba2d78fdf6f34a89aa5343cdaefd14ef71ea477c3cde5d2321973142",
+  "memory": {
+    "host_available_gib_after_training": 116,
+    "peak_allocated_bytes": 195841024,
+    "peak_reserved_bytes": 220200960
+  },
+  "optimizer": "AdamW",
+  "parameter_count": {
+    "total": 531238,
+    "trainable": 531238
+  },
+  "phase": "oof",
+  "positive_weight": 37.930101336868,
+  "rr_standardizer": null,
+  "sampling": "256 windows per source group per epoch; equal group loss mass",
+  "seed": 20261210,
+  "status": "PASS_TRAINED",
+  "steps": 3120,
+  "steps_per_epoch": 312,
+  "train_groups": 312,
+  "train_series": 413,
+  "training_gpu_seconds": 63.27377273282036,
+  "validation_groups": 69,
+  "validation_series": 98,
+  "weight_decay": 0.01
+}

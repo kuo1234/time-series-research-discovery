@@ -1,0 +1,18 @@
+{
+  "device": "cpu",
+  "encoder_invocations": 0,
+  "external_data_accessed": false,
+  "finished_utc": "2026-12-09T04:51:37Z",
+  "labels_read": false,
+  "max_patch_abs_difference": 0.00012218952178955078,
+  "minimum_point_score_spearman": 0.9999930656019288,
+  "n_grid_comparisons": 40,
+  "n_patch_checks": 9000,
+  "n_series": 10,
+  "parity_patch_max_sha256": "102b9ad3cc12abe8ffce88c30a3c1001c347da9af89b945f097b6edaa6e9dae9",
+  "parity_summary_sha256": "dd862c7dc43972af76c7f71643fa29978343949f6d5bfc99e886eb9d0532ebb4",
+  "patch_tolerance": 0.002,
+  "purity_checks_performed": false,
+  "spearman_threshold": 0.999,
+  "status": "PASS_C1_RR_PARITY"
+}

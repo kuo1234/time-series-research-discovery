@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 1820, in <module>
+    main()
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 1790, in main
+    result = run_analysis(
+             ^^^^^^^^^^^^^
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 1682, in run_analysis
+    natural = _natural_oof(
+              ^^^^^^^^^^^^^
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage6/agents/S6_W2Q/run_w2q_analysis.py", line 882, in _natural_oof
+    "vus_pr": float(lab.vus_pr(seed_score, labels, sw=100)),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/wsl/HDD/p76141495/s6_w2q_20261210/research/core_synthesis_2026_12_02/stage4/agents/S4_MAIN/lab.py", line 216, in vus_pr
+    import tsbad_basic_metrics_v1_5 as tb
+  File "/mnt/wsl/HDD/p76141495/s6_e1_test/sp/assets/remote/i96_code_v5/vendor_i94/tsbad_basic_metrics_v1_5.py", line 1, in <module>
+    from sklearn import metrics
+ModuleNotFoundError: No module named 'sklearn'

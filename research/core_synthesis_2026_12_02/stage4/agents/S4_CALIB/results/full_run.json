@@ -1,0 +1,79 @@
+{
+  "agent": "S4_CALIB",
+  "mode": "full_initial_plus_cache_repair",
+  "started_utc": "2026-12-07T06:52:15Z",
+  "n_manifest": 289,
+  "n_considered": 289,
+  "n_scored": 196,
+  "n_metric_rows": 6272,
+  "n_cache_misses": 0,
+  "command": [
+    "calibrate_scores.py",
+    "--mode",
+    "full",
+    "--outdir",
+    "/home/p76141495/core2612/S4_CALIB/results"
+  ],
+  "encode_forwards": 0,
+  "device": "cpu",
+  "gpu_seconds": 0.0,
+  "code_sha256": "c644a0be9ea44380e00d899c1337e0a0b53bf45cf747d7c914badf447d67c6bc",
+  "code_file_sha256": {
+    "calibrate_scores.py": "3f6ef68ac831a32cb018493a88be6fa6b5668e1718e6bab45ccfc112f89a08b3",
+    "lab.py": "647526f0725204ce7b3507fe86c47df424735e0a6d592da8ce08ea24164a78b6",
+    "e20_equal_count.py": "624fb0a35e26b47932e157d6bbd24c2bbfd74c16723e9074557132e8dbc2631c",
+    "e8_pw_design.py": "816166fab867def313746ef2b22ca12bd9bad94183122c99a0cdfeccc87a2a55",
+    "e1_scale_align.py": "158a100cc22fbf8a45b9fad8c3ac5794abed2dad4bb97a6482fc8ee8c19b361f",
+    "e3_whiten_mech.py": "ec277f60528bf68a511386e3360d2f77e6a0f0dfac308baba9629b3f36c87d8d",
+    "e4_axis_debias.py": "e0d6bb81c41b3a746a654ac9d0e147a706ce8c43e3463e655e1dc3ee3b7f46fb",
+    "i96_core.py": "b67be82f986a0be68e44fd6aa0e4dc6e2f08b5c1a47c740708ef701d0df9f1f8",
+    "i94_pipeline.py": "ac1d3472c357f0cb6c59ed53e91f2f8d293aae316b3c3b6d1305569ad8c1128c"
+  },
+  "manifest_sha256": "7089885e41384d712b02d80facc3b2cee09428646aecab6f57a38a2eb2c0f029",
+  "inputs_sha256": "343d24cdc27a8d01159f9a940d88b82c539a9bbd5b69c22e4d12cd4c79b0b7cb",
+  "versions": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "torch": "2.13.0+cu130"
+  },
+  "seed": 202712070401,
+  "alphas": [
+    0.01,
+    0.005
+  ],
+  "arms": [
+    "RAW_k3",
+    "RAW_x30",
+    "PCW_k3",
+    "PCW_x30"
+  ],
+  "calibrators": [
+    "Q_prefix",
+    "Conformal_window_p",
+    "Robust_z",
+    "POT"
+  ],
+  "elapsed_seconds": 11419.102,
+  "outputs_sha256": {
+    "full_per_series.csv": "de74f1f6a4aaf63c603596eebead83e4e301874dcb7dc1edfccfb4e6e9ab0e1d",
+    "full_eligibility_audit.csv": "6df50df0cd18b7c843f67f4dab731c18e1973750b93ae6f501f3d92eb85368cb"
+  },
+  "first_pass_run": "first_pass/full_run.json",
+  "first_pass_started_utc": "2026-12-07T06:52:15Z",
+  "first_pass_n_scored": 170,
+  "first_pass_n_cache_misses": 26,
+  "first_pass_elapsed_seconds": 10326.187,
+  "n_unresolved_cache_entries": 0,
+  "repair_run": "full_cache_repair_run.json",
+  "repair_started_utc": "2026-12-08T04:19:01Z",
+  "repair_elapsed_seconds": 1092.915,
+  "n_repair_targets": 26,
+  "repair_code_sha256": "df73cb5a3f85923678e85c1e2665d58b430ff5ef2d372ea89b26ca1dd857b1de",
+  "repair_inputs_sha256": "ba9bd087dd38c3f3248cfa58c73f7398648b1f84b3c6667cdde183f2d57f656c",
+  "first_pass_outputs_sha256": {
+    "full_per_series.csv": "161a7ab6af441e151b6450ad235e54a03fbc0c9f878a3ae2e359b5acab3be852",
+    "full_eligibility_audit.csv": "d6a39222e306d414f30bbd5ae6cf538ef38dc178f01ced715fc011f627bb9e4f"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "utc": "2026-12-07T13:51:58Z",
+  "n_rows": 40,
+  "status_counts": {
+    "ok": 40
+  },
+  "n_forward": 0,
+  "gpu_seconds": 1139.432259576328,
+  "device": "cuda",
+  "resource_config": {
+    "main_torch_threads": 1,
+    "metric_workers": 2,
+    "metric_worker_torch_threads": 1,
+    "max_configured_cpu_threads": 3,
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1"
+  },
+  "manifest_path": "/home/p76141495/core2612/S4_TRANS/code/pilot40_list.csv",
+  "manifest_sha256": "71efebe3ea961c3786ba0c05e48eb6a5167ed68205c961cd916daf9664b2712b",
+  "method_config": {
+    "window": 240,
+    "stride": 60,
+    "reference_cap": 400,
+    "k_values": [
+      5,
+      20
+    ],
+    "context_lag": 240,
+    "layer": 12,
+    "cache_only": true,
+    "similarity": "cosine_of_mean_patch_tokens",
+    "fallback": "RAW_X30_when_context_missing_or_usable_candidates_less_than_K"
+  },
+  "code_sha256": {
+    "s4_trans_run.py": "eb8932e5f08be3516f8fb1894101c955e2f9b655835f544a46c36d710f43c99d",
+    "lab.py": "0d1b052a3a11b58f1b4d97984e9411bdcfb7a47834433f3ed544f6231a8498f9",
+    "e8_pw_design.py": "816166fab867def313746ef2b22ca12bd9bad94183122c99a0cdfeccc87a2a55",
+    "e20_equal_count.py": "1d3887803a0c501627047bf88647b07074aab9a23922122f46321524d08658a7",
+    "e3_whiten_mech.py": "ec277f60528bf68a511386e3360d2f77e6a0f0dfac308baba9629b3f36c87d8d",
+    "e4_axis_debias.py": "e0d6bb81c41b3a746a654ac9d0e147a706ce8c43e3463e655e1dc3ee3b7f46fb",
+    "e1_scale_align.py": "158a100cc22fbf8a45b9fad8c3ac5794abed2dad4bb97a6482fc8ee8c19b361f",
+    "e21a_router.py": "e3b4c158dd2ef6d5094928c5ca8e2ffaf20907ba3f1c994d20d6dbb93d77e4d5"
+  },
+  "package_versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "torch": "2.13.0+cu130",
+    "scipy": "1.16.3",
+    "scikit_learn": "1.7.2"
+  }
+}

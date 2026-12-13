@@ -1,0 +1,39 @@
+{
+  "analysis": "S2B follow-up 2 Part A; 6 exposed DEV bases",
+  "n_bases": 6,
+  "n_conditions": 144,
+  "methods": [
+    "VIEWEX_0_SCALESAFE_0_PRESERVE_0",
+    "VIEWEX_0_SCALESAFE_0_PRESERVE_1",
+    "VIEWEX_0_SCALESAFE_1_PRESERVE_0",
+    "VIEWEX_0_SCALESAFE_1_PRESERVE_1",
+    "VIEWEX_1_SCALESAFE_0_PRESERVE_0",
+    "VIEWEX_1_SCALESAFE_0_PRESERVE_1",
+    "VIEWEX_1_SCALESAFE_1_PRESERVE_0",
+    "VIEWEX_1_SCALESAFE_1_PRESERVE_1",
+    "SCALE_SAFE_ONLY",
+    "ZFUSE_NUM"
+  ],
+  "outer_fold_protocol": "For each held H, calibrate one DET_TRIM gate on other-five N0/N1, apply that frozen gate to all six bases, and calibrate each method tau only on the other five bases' N0/N1.",
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 202612021003,
+  "no_encode": true,
+  "no_vit_forward": true,
+  "confirm_accessed": false,
+  "input_hashes": {
+    "s2_harness.py": "3e4ee846f4c5f7aa91ed322b135c4642d784e18d1b431986d86cfd4ed1a5eec0",
+    "run_part_a.py": "acaf3258dc146c3aefe8abf07f275f2cb77f3e1628770eec24f0ef0d0d51694a",
+    "v2_manifest": "560bb2b4e8a28c5abbf1c805aab6e2e6d07ed52dcd2a5942caa63fb800f53612"
+  },
+  "output_hashes": {
+    "condition_metrics.csv": "834dabed73d342eb274e1be39179cb35635293f42920ba8dd2baff6e7e6b9967",
+    "metric_summary.csv": "7540034aeca883b61e67b2214a5fa86e4cb4d745c7755f3ff90ac7425c4c7c83",
+    "paired_deltas.csv": "76b6172453dd30e91f1c799591a88e1dd4961923b8c6872ade801e0617b92cb8",
+    "candidate_score_hashes.csv": "71445c12f6436f186e33019d45f590275f9d64e4c3e74c3db112947a1652f621",
+    "selected_candidate_diagnostics.csv": "fd60f5ad9c50c76d8d4931e7e4de1ac511f44162a68812ed1e8cc0d6150e04d6"
+  },
+  "metric_rows": 20460,
+  "score_hash_rows": 1440,
+  "numpy": "2.5.3",
+  "pandas": "3.1.1"
+}

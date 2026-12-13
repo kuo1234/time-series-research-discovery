@@ -1,0 +1,22 @@
+{
+  "no_encode": true,
+  "no_training": true,
+  "outputs": [
+    "correlation_per_case.csv",
+    "direction_P1_NONE.csv",
+    "direction_P2_A4.csv",
+    "direction_P3_R4.csv",
+    "fp_strata_per_case_seed.csv",
+    "fp_strata_summary.csv",
+    "geometry_per_case.csv",
+    "threshold_shift_per_case_seed.csv",
+    "weak_local_per_case_seed.csv",
+    "weak_local_strata_summary.csv"
+  ],
+  "source_roots": [
+    "/home/p76141495/i98_adapter/pilot",
+    "/home/p76141495/i98_adapter/p2",
+    "/home/p76141495/i98_adapter/p3",
+    "/home/p76141495/i96_r1/teacher"
+  ]
+}

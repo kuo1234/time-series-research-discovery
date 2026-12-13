@@ -1,0 +1,64 @@
+{
+  "DISP": {
+    "c_or_repaired_c_input_rows": 137,
+    "ctilde_or_repaired_ctilde_input_rows": 137,
+    "exact_unique_forwards_by_image_bytes_plus_intervention": 274,
+    "paired_input_rows_before_exact_cache_dedupe": 274
+  },
+  "ID3": {
+    "c_or_repaired_c_input_rows": 109,
+    "ctilde_or_repaired_ctilde_input_rows": 109,
+    "exact_unique_forwards_by_image_bytes_plus_intervention": 218,
+    "paired_input_rows_before_exact_cache_dedupe": 218
+  },
+  "INTERP": {
+    "distinct_condition_view_pairs": 183,
+    "exact_unique_forwards_by_image_bytes_plus_intervention": 183,
+    "paired_input_rows_before_exact_cache_dedupe": 366,
+    "raster_nonempty_views": 183,
+    "removed_by_7_6_cap_rule": false,
+    "scheduled_forwards": 183,
+    "status": "manifested",
+    "view_manifest_rows": 756
+  },
+  "KB_ALL": {
+    "c_or_repaired_c_input_rows": 183,
+    "ctilde_or_repaired_ctilde_input_rows": 183,
+    "exact_unique_forwards_by_image_bytes_plus_intervention": 366,
+    "paired_input_rows_before_exact_cache_dedupe": 366
+  },
+  "KB_CLSOPEN": {
+    "c_or_repaired_c_input_rows": 183,
+    "ctilde_or_repaired_ctilde_input_rows": 183,
+    "exact_unique_forwards_by_image_bytes_plus_intervention": 366,
+    "paired_input_rows_before_exact_cache_dedupe": 366
+  },
+  "KB_EARLY": {
+    "c_or_repaired_c_input_rows": 183,
+    "ctilde_or_repaired_ctilde_input_rows": 183,
+    "exact_unique_forwards_by_image_bytes_plus_intervention": 366,
+    "paired_input_rows_before_exact_cache_dedupe": 366
+  },
+  "KB_LATE": {
+    "c_or_repaired_c_input_rows": 183,
+    "ctilde_or_repaired_ctilde_input_rows": 183,
+    "exact_unique_forwards_by_image_bytes_plus_intervention": 366,
+    "paired_input_rows_before_exact_cache_dedupe": 366
+  },
+  "M_scheduled_exact_unique_forwards": 2139,
+  "counts": {
+    "DISP_placed_pairs": 137,
+    "DISP_unplaced_pairs": 46,
+    "INTERP_forward_count": 183,
+    "INTERP_scheduled_forward_count": 183,
+    "INTERP_status": "manifested",
+    "M_forward_upper_cap": 2450,
+    "M_scheduled_exact_unique_forwards": 2139,
+    "SHIFT128_K_nonempty_condition_views_ID3": 109,
+    "all_S_K_nonempty_condition_views": 183,
+    "draft_budget_formula_for_six_183_pairs_plus_ID3": 2414,
+    "known_arms_exact_unique_forwards": 1956
+  },
+  "known_arms_exact_unique_forwards": 1956,
+  "known_arms_raw_input_rows": 1956
+}

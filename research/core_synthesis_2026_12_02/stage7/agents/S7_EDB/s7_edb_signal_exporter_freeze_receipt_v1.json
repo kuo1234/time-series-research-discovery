@@ -1,0 +1,68 @@
+{
+  "annotations_or_atr_opened": false,
+  "commit_or_push_performed": false,
+  "edb_scores_produced": false,
+  "export_output_receipt": "s7_edb_signal_export_receipt_v1.json (detached; complete exported file list and SHA-256 values are written at export time)",
+  "export_run_status": "NOT_EXECUTED_PENDING_MAIN_MODEL_INSTRUCTION",
+  "runtime_open_audit_status": "IMPLEMENTED_AND_SYNTHETICALLY_TESTED_NOT_EXECUTED",
+  "freeze_status": "FROZEN_NOT_RUN",
+  "frozen_annotation_core_sha256": "3fcc4f27f53ea4a5945ddbf62aa20002893590b2b49282bc5968dd8f2675d0b6",
+  "frozen_audit_entry_sha256": "e905ecef6856f45cc25c89e2fb5b51b482db319dd7a7f7b5518c1bb467b4e2f6",
+  "frozen_codebook_sha256": "b71fa0b9c7a58bc3147dddb004bb8aa01640ad845fcd3199226bd7157303d4bb",
+  "frozen_label_converter_sha256": "4b85c4df2625fac47cd222fcaa10bdf5083dff3f742ef37647f708780990827f",
+  "metadata_roster_receipt_sha256": "3a71672c2a5c0f654892f17b631b7e2d5db4b5dfb93db67cc2cb22e47ce0dceb",
+  "metadata_roster_sha256": "32a8636a0f1113529f657b06b23050ed876b83bedc6c11f41e5796159cedf8e7",
+  "official_harness_s4_metrics_sha256": "accf58f95992c389a9af1653f9a59bc512613894aa754518c12f65b93302020e",
+  "prepared_at_utc": "2026-12-10T08:09:03Z",
+  "real_signal_export_executed": false,
+  "runtime_guard": "CLI refuses unless --execute-export is explicitly supplied.",
+  "schema_version": "S7_EDB_SIGNAL_EXPORTER_FREEZE_RECEIPT_V1",
+  "scope": {
+    "annotation_files_opened": false,
+    "expected_segment_files": 4005,
+    "metadata_qualified_records": 89,
+    "record_length_samples": 1800000,
+    "sampling_hz": 250,
+    "segment_length_samples": 40000,
+    "segments_per_record": 45,
+    "signal_index": 0,
+    "source_signal_file_extensions": [
+      ".hea",
+      ".dat"
+    ]
+  },
+  "stage7_preregistration_sha256": "bfd23f0032612bc852a08e889283ee6b2641af953b96f2eaed6ea29942d2b987",
+  "synthetic_test_files": {
+    "test_edb_annotation_core.py": {
+      "sha256": "3244f1955315a5569e9f041e9abef5b348a97aa7c3b44866b7b58b0dbd4b6eb5",
+      "test_methods_passed": 25
+    },
+    "test_s7_edb_preparation.py": {
+      "sha256": "0e735a2c867e91d7fbb835b9c5fc9e1e37c2ea4b2b9381218b7c16e6f9e9e671",
+      "test_methods_passed": 41
+    },
+    "test_s7_edb_system_selector.py": {
+      "sha256": "cf7e50433b0351b288decc09b47332a49aa610be16df0fe5b5009ecb025e67cc",
+      "test_methods_passed": 6
+    },
+    "test_s7_edb_score_entrypoint.py": {
+      "sha256": "ca03f1276202591d3115e5dabbe9552d36dee6d3202bba05f0468cfe3ad3bef8",
+      "test_methods_passed": 3
+    }
+  },
+  "synthetic_tests_passed": 75,
+  "synthetic_subtests_passed": 98,
+  "test_file_sha256": "0e735a2c867e91d7fbb835b9c5fc9e1e37c2ea4b2b9381218b7c16e6f9e9e671",
+  "tool": "s7_edb_signal_exporter.py",
+  "tool_sha256": "8293eedda7d53639d31ad5f08c00575a9e66355c816d3577df206b7852856b71",
+  "custody_permission_check_tool_sha256": "9d908f9643c568ca344f0d8895ea2010c47adb8aa55291421a634a807d081463",
+  "custody_model_access_guard_sha256": "736cf18b42fb18936ddcd9a4c2cbf8ed8b77108934630b3e040013da38907d9d",
+  "orchestrator_sha256": "bac0482c9c7e52274d8fc26353ac14c1b28f4ed07daf1f735894e1282420d20e",
+  "s7_edb_score_entrypoint_sha256": "23c1777ab947973f1dd7233f77b1e6d285e6e8c29b23520bb5159883744ac459",
+  "s7_edb_system_selector_sha256": "03c82492a57900b23501874276fa69b00abd1a7ea6d092c6aece142fc55b8317",
+  "test_suite_status": "75_TESTS_AND_98_SUBTESTS_PASS_SYNTHETIC_ONLY",
+  "internal_incremental_review_status": "PASS_TESTS_AND_STATIC_SCOPE_REVIEW",
+  "external_read_only_review_status": "PENDING",
+  "verification_updated_date": "2026-12-11",
+  "unseal_performed": false
+}

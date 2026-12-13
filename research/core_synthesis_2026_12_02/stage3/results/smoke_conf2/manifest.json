@@ -1,0 +1,72 @@
+{
+ "split": "semi",
+ "methods": {
+  "BASE_LMP": "BASE_LMP",
+  "BASE_P": "BASE_P",
+  "NUM_knn1_m4": "NUM_knn1_m4",
+  "ZFUSE_NUM": "ZFUSE_NUM",
+  "PRESERVE_VIEWEX_DET_TRIM_NUM": "PRESERVE_VIEWEX_DET_TRIM_NUM",
+  "SHARP_ONLY_NL": "SHARP_ONLY_NL",
+  "ZFUSE3": "ZFUSE3",
+  "OAEF": {
+   "name": "OAEF",
+   "attribution": "stitch",
+   "sharp": [
+    "num",
+    "lvl"
+   ],
+   "explain": true,
+   "fusion": "omni",
+   "q": 0.25,
+   "pad": 8,
+   "gate_q": 0.999,
+   "views_key": "lmp_views",
+   "version": "s3_method/OAEF-1.0"
+  },
+  "OAEF_GT": {
+   "name": "OAEF_GT",
+   "attribution": "gt",
+   "sharp": [
+    "num",
+    "lvl"
+   ],
+   "explain": true,
+   "fusion": "omni",
+   "q": 0.25,
+   "pad": 8,
+   "gate_q": 0.999,
+   "views_key": "lmp_views",
+   "version": "s3_method/OAEF-1.0"
+  },
+  "OAEF_GT_DENSE": {
+   "name": "OAEF_GT_DENSE",
+   "attribution": "gt",
+   "sharp": [
+    "num",
+    "lvl"
+   ],
+   "explain": true,
+   "fusion": "dense",
+   "q": 0.25,
+   "pad": 8,
+   "gate_q": 0.999,
+   "views_key": "lmp_views",
+   "version": "s3_method/OAEF-1.0"
+  },
+  "GT_READOUT": {
+   "name": "GT_READOUT",
+   "attribution": "gt",
+   "sharp": [],
+   "explain": false,
+   "fusion": "ctx",
+   "q": 0.25,
+   "pad": 8,
+   "gate_q": 0.999,
+   "views_key": "lmp_views",
+   "version": "s3_method/OAEF-1.0"
+  }
+ },
+ "s3_method_sha256": "58702ba784d37feaa3797c88ecf30a7bb9faa83f948384a805947ec23f3234aa",
+ "s3_eval_sha256": "f941828d9b23d8892874e35d81b102df34b32024c35d093c3c57dbb5c126b4ed",
+ "cache_sha256": "12fb19db87a2b3c8fd6a55403ef9127246d4c711213e73f22fe3f90ad6e2bade"
+}

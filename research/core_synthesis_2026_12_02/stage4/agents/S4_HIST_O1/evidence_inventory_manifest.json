@@ -1,0 +1,32 @@
+{
+  "scope": "Read-only normalization of three committed historical evidence tables; no model execution, raw series, or new labels.",
+  "python": "3.14.6",
+  "pandas": "3.1.1",
+  "seed": 20261206,
+  "randomness": "none; deterministic table normalization",
+  "runner_sha256": "fe6e28fbb554edf29bfcedc5bf02086aef699b55e506678869903d654fd46bed",
+  "row_count": 103,
+  "source_counts": {
+    "O1": 54,
+    "MM_E": 26,
+    "Stage2": 23
+  },
+  "inputs": {
+    "O1": {
+      "path": "/Users/kuo/Desktop/code/tsrd-core/research/paper/appendix/evidence_rows_O1.csv",
+      "sha256": "b10868ba396a015a4700516d3d040628919153a30da653e83a1c813c8469396f"
+    },
+    "MM_E": {
+      "path": "/Users/kuo/Desktop/code/tsrd-core/research/paper/appendix/evidence_rows_MM_E.csv",
+      "sha256": "8ea3c21971286795dc1367f2325c14b0533af2149fd76a36029f9f70c17a87df"
+    },
+    "Stage2": {
+      "path": "/Users/kuo/Desktop/code/tsrd-core/research/paper/appendix/evidence_rows_Stage2.csv",
+      "sha256": "81b403590cdff7b94ed6579d88c8383c41c6d352a247110474e99a7ddea8a604"
+    }
+  },
+  "outputs": {
+    "historical_experiment_inventory.csv": "0e5476ae1110276801d4957eef9e18d67c87675b72b7b78318e66e7ac982017a",
+    "historical_experiment_inventory.md": "fe14e6e2a8100f1ce438cda9e0e15a4c5d4a7679bb30e7b0bbb302d83071b2e8"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "targets": 11,
+  "strict_candidate_windows_sum": 223139,
+  "strict_selected_refs_sum": 4400,
+  "selected_out_of_e20_forward_upper_bound": 3118,
+  "n_targets_with_at_least_3_refs": 11,
+  "label_fields_read": false,
+  "scores_read_or_written": false,
+  "input_sha256": {
+    "/home/p76141495/core2612/S4_POP/pilot_manifest.csv": "8bd84c06712ee0c9887523de2d9c332a6b530e36bb91390f0648c364b0604ccf",
+    "/home/p76141495/core2612/S4_POP/dev_split_v1.csv": "c01e17421b4c6918577c10fe20db4872e409c1f2fb2ad55283af8f96d8a15573",
+    "/home/p76141495/core2612/S4_POP/e20_list.csv": "7089885e41384d712b02d80facc3b2cee09428646aecab6f57a38a2eb2c0f029",
+    "/home/p76141495/core2612/S4_POP/strict_prefix_preflight.py": "bf7d0b2a58135a349fe3dd5b04d7e7cdb3c82dbc2098122a2b12a8c94cfea6a3"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "devb_labels_read": false,
+  "n_pair_units": {
+    "multi": 192,
+    "single": 31
+  },
+  "n_series": 289,
+  "n_unique_source_groups": 222,
+  "new_encode_forwards": 0,
+  "novelty_source": "E21-A1 float16 grids; per-arm y-max then per-series/per-column rank logit",
+  "status": "PASS",
+  "token_source": "P1 cached layer-12 y-mean features; no token encode"
+}

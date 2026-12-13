@@ -1,0 +1,21 @@
+{
+  "d1_points_root": "/home/p76141495/core2612/S5_P3/points/D1_p2_expert",
+  "d3_router_points_root": "/home/p76141495/core2612/S5_P3/points/D3_router_R",
+  "d4_fusion_points_root": "/home/p76141495/core2612/S5_P3/points/D4_rank_fusion",
+  "dev_a_per_series_large_input_sha256_csv": "checks/dev_a_large_input_sha256.csv",
+  "dev_b_labels_read": false,
+  "dev_b_training_or_scoring_run": false,
+  "lab_readout_points_root": "/home/p76141495/core2612/S5_P3/points/D1_lab_readout",
+  "lab_source_sha256": "d0ae62307472f05cc9d724177d807391a5ed74295c76f1f733f6a4363e79e462",
+  "p1_sequence_index_sha256": "1775e765940fed311f252ee5221a6c4d9550c27b8224604942f2833a5f337aed",
+  "p2_code_expected_sha256": "93bcc1402adafd072b75a11deb2e2f567d0dae6518e00d14b11495bd9def8103",
+  "p2_code_sha256": "93bcc1402adafd072b75a11deb2e2f567d0dae6518e00d14b11495bd9def8103",
+  "p2_dev_a_event_metadata_sha256": "effdaa34430ed89c22399f6b4a6f281cbedfe946eac41fb203488d103346c32c",
+  "p2_e20_list_sha256": "7089885e41384d712b02d80facc3b2cee09428646aecab6f57a38a2eb2c0f029",
+  "p2_event_length_split_sha256": "a1dd44849dceb1c10c484a20b1294de9f12750ab32bd8ea3dc89737f86a30a15",
+  "p2_fold_map_sha256": "dfcce48843bb4c310ab44983bf6c514b95482689aa17db7c7eaf39a1e132ad69",
+  "p2_m5_metrics_sha256": "7d519e4066576335639ec2bf431ba698a9a4155e11d867c119e94ba3ee6ae950",
+  "p3_code_sha256": "5dce2a801ea66afcd5b2f321227a4bee0953218a78ff2d8c771e1b6c0773a4ba",
+  "prereg_commit": "b2f10626368f15566cab2d051df2a8f81a134786",
+  "prereg_sha256": "2a27a4d356d9869756b56b00cdf21be156cf00442c99912394defeef452efa2f"
+}

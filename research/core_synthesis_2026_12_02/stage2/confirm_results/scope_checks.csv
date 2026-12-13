@@ -1,0 +1,4 @@
+scope,description,n_base,n_condition,summary_group,primary_decision_included
+BUMP16_a0.5,短時程弱 BUMP scope check；獨立報告，不併入 primary 判定。,9,9,SCOPE|BUMP16_a0.5,False
+VAR64_a0.06,局部變異弱事件 scope check；獨立報告，不併入 primary 判定。,9,9,SCOPE|VAR64_a0.06,False
+FREQ96_a0.1,局部頻率變化弱事件 scope check；獨立報告，不併入 primary 判定。,9,9,SCOPE|FREQ96_a0.1,False

@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-07T12:50:23Z",
+  "sources": 3,
+  "variants_per_source": [
+    "none",
+    "single",
+    "repeat5"
+  ],
+  "n_forward": 0,
+  "gpu_seconds": 0.0,
+  "code_sha256": {
+    "s4_trans_toy.py": "cdb15e864d7a2b8e717bf5ec5dac99697b56ce14eed3c907f400a5e9d92d5175",
+    "s4_trans_run.py": "6e785852305acfdb0625be9dde71aca89cce9dfac7ddee3739fea9a85eb2e5be",
+    "lab.py": "0d1b052a3a11b58f1b4d97984e9411bdcfb7a47834433f3ed544f6231a8498f9",
+    "e8_pw_design.py": "816166fab867def313746ef2b22ca12bd9bad94183122c99a0cdfeccc87a2a55",
+    "e20_equal_count.py": "1d3887803a0c501627047bf88647b07074aab9a23922122f46321524d08658a7",
+    "e21a_router.py": "e3b4c158dd2ef6d5094928c5ca8e2ffaf20907ba3f1c994d20d6dbb93d77e4d5"
+  },
+  "source_input_sha256": {
+    "253_SVDB_id_17_Medical_tr_17803_1st_17903": "ec91da0ce1dcf1c759ee2ca5402cc8e57f8d9a5a93a444b4f211bb802406dee7",
+    "237_SVDB_id_1_Medical_tr_11587_1st_11687": "489af4ad1f748e2bd7ac42a6f24158f27f487f012e37fe6ea9886b9d77f1e4bf",
+    "172_MITDB_id_3_Medical_tr_27274_1st_27374": "a89dde496d5e5ef40937f8f68ae515cf43be080ed6f76a8930b2bd9175cbf7fd"
+  }
+}

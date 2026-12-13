@@ -1,0 +1,193 @@
+held_base,threshold,value,calibration
+AR2_202612010001,lmp_hi,0.10509742051362991,other five DEV bases N0/N1
+AR2_202612010001,tile_hi,0.1613125503063202,other five DEV bases N0/N1
+AR2_202612010001,num_hi,0.17241621938987925,other five DEV bases N0/N1
+AR2_202612010001,cp_hi,2.0103851742578627,other five DEV bases N0/N1
+AR2_202612010001,tile_low,0.1368530062958598,other five DEV bases N0/N1
+AR2_202612010001,num_low,0.0738138898621234,other five DEV bases N0/N1
+AR2_202612010002,lmp_hi,0.10509742051362991,other five DEV bases N0/N1
+AR2_202612010002,tile_hi,0.15165405347943306,other five DEV bases N0/N1
+AR2_202612010002,num_hi,0.20015427317243437,other five DEV bases N0/N1
+AR2_202612010002,cp_hi,2.0103851742578627,other five DEV bases N0/N1
+AR2_202612010002,tile_low,0.13333364794962108,other five DEV bases N0/N1
+AR2_202612010002,num_low,0.07855672340310146,other five DEV bases N0/N1
+SEAS_202612010001,lmp_hi,0.10509742051362991,other five DEV bases N0/N1
+SEAS_202612010001,tile_hi,0.1613125503063202,other five DEV bases N0/N1
+SEAS_202612010001,num_hi,0.20015427317243437,other five DEV bases N0/N1
+SEAS_202612010001,cp_hi,2.0103851742578627,other five DEV bases N0/N1
+SEAS_202612010001,tile_low,0.13750170730054379,other five DEV bases N0/N1
+SEAS_202612010001,num_low,0.08895547493323791,other five DEV bases N0/N1
+SEAS_202612010002,lmp_hi,0.10509742051362991,other five DEV bases N0/N1
+SEAS_202612010002,tile_hi,0.1613125503063202,other five DEV bases N0/N1
+SEAS_202612010002,num_hi,0.20015427317243437,other five DEV bases N0/N1
+SEAS_202612010002,cp_hi,2.0103851742578627,other five DEV bases N0/N1
+SEAS_202612010002,tile_low,0.13740125582553445,other five DEV bases N0/N1
+SEAS_202612010002,num_low,0.08950080751106212,other five DEV bases N0/N1
+RWS_202612010001,lmp_hi,0.10509742051362991,other five DEV bases N0/N1
+RWS_202612010001,tile_hi,0.1609821431338787,other five DEV bases N0/N1
+RWS_202612010001,num_hi,0.20015427317243437,other five DEV bases N0/N1
+RWS_202612010001,cp_hi,2.0103851742578627,other five DEV bases N0/N1
+RWS_202612010001,tile_low,0.13461849540472032,other five DEV bases N0/N1
+RWS_202612010001,num_low,0.0872614990201809,other five DEV bases N0/N1
+RWS_202612010002,lmp_hi,0.09199532307684422,other five DEV bases N0/N1
+RWS_202612010002,tile_hi,0.1613125503063202,other five DEV bases N0/N1
+RWS_202612010002,num_hi,0.20015427317243437,other five DEV bases N0/N1
+RWS_202612010002,cp_hi,1.2735305066275941,other five DEV bases N0/N1
+RWS_202612010002,tile_low,0.13546449635177849,other five DEV bases N0/N1
+RWS_202612010002,num_low,0.08797970334524738,other five DEV bases N0/N1
+AR2_202612010001,eval_BASE_LMP,0.09554760903120041,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_BASE_P,0.13014434278011322,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_DECAY_DET_TRIM_NUM,3.957698199538921,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_DECAY_DET_TRIM_TILE,2.6466587889703277,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_GATE_CP_SEGMENT_NUM,3.957698199538921,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_GATE_CP_SEGMENT_PM32_NUM,3.957698199538921,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_GATE_CP_SEGMENT_PM32_TILE,2.6466587889703277,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_GATE_CP_SEGMENT_TILE,2.6466587889703277,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_GATE_DET_TRIM_NUM,3.957698199538921,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_GATE_DET_TRIM_TILE,2.6466587889703277,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_GATE_HYSTERESIS_NUM,3.957698199538921,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_GATE_HYSTERESIS_TILE,2.6466587889703277,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_JOINT_P,0.13939370214939117,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_NUM_knn1_m4,0.09645298930582058,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_ORACLE_CT_OLDCONTRACT,2.6466587889703277,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_ORACLE_CT_OLDCONTRACT_NUM,3.957698199538921,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_ORACLE_GOLD,2.6466587889703277,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_TILE_P,0.14448962733149529,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_VIEW_EXCLUDE_DET_TRIM_NUM,3.957698199538921,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_VIEW_EXCLUDE_DET_TRIM_TILE,2.6466587889703277,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_VIEW_EXCLUDE_RAW0_CP_SEGMENT_PM32_NUM,3.957698199538921,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_VIEW_EXCLUDE_RAW0_CP_SEGMENT_PM32_TILE,2.6466587889703277,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_VIEW_EXCLUDE_RAW0_DET_TRIM_NUM,3.957698199538921,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_VIEW_EXCLUDE_RAW0_DET_TRIM_TILE,2.6466587889703277,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_ZFUSE,2.6466587889703277,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010001,eval_ZFUSE_NUM,3.957698199538921,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_BASE_LMP,0.09554760903120041,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_BASE_P,0.12968368455767632,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_DECAY_DET_TRIM_NUM,3.8964133394340537,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_DECAY_DET_TRIM_TILE,2.6575831546475426,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_GATE_CP_SEGMENT_NUM,3.8964133394340537,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_GATE_CP_SEGMENT_PM32_NUM,3.8964133394340537,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_GATE_CP_SEGMENT_PM32_TILE,2.6575831546475426,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_GATE_CP_SEGMENT_TILE,2.6575831546475426,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_GATE_DET_TRIM_NUM,3.8964133394340537,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_GATE_DET_TRIM_TILE,2.6575831546475426,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_GATE_HYSTERESIS_NUM,3.8964133394340537,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_GATE_HYSTERESIS_TILE,2.6575831546475426,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_JOINT_P,0.13699515536427498,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_NUM_knn1_m4,0.10459725927032767,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_ORACLE_CT_OLDCONTRACT,2.6575831546475426,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_ORACLE_CT_OLDCONTRACT_NUM,3.8964133394340537,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_ORACLE_GOLD,2.6575831546475426,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_TILE_P,0.13983561471104622,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_VIEW_EXCLUDE_DET_TRIM_NUM,3.8964133394340537,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_VIEW_EXCLUDE_DET_TRIM_TILE,2.6575831546475426,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_VIEW_EXCLUDE_RAW0_CP_SEGMENT_PM32_NUM,3.8964133394340537,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_VIEW_EXCLUDE_RAW0_CP_SEGMENT_PM32_TILE,2.6575831546475426,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_VIEW_EXCLUDE_RAW0_DET_TRIM_NUM,3.8964133394340537,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_VIEW_EXCLUDE_RAW0_DET_TRIM_TILE,2.6575831546475426,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_ZFUSE,2.6575831546475426,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+AR2_202612010002,eval_ZFUSE_NUM,3.8964133394340537,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_BASE_LMP,0.09554760903120041,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_BASE_P,0.13014434278011322,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_DECAY_DET_TRIM_NUM,4.347659597786901,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_DECAY_DET_TRIM_TILE,2.816253240667815,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_GATE_CP_SEGMENT_NUM,4.347659597786901,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_GATE_CP_SEGMENT_PM32_NUM,4.347659597786901,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_GATE_CP_SEGMENT_PM32_TILE,2.816253240667815,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_GATE_CP_SEGMENT_TILE,2.816253240667815,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_GATE_DET_TRIM_NUM,4.347659597786901,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_GATE_DET_TRIM_TILE,2.816253240667815,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_GATE_HYSTERESIS_NUM,4.347659597786901,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_GATE_HYSTERESIS_TILE,2.816253240667815,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_JOINT_P,0.1394428350031376,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_NUM_knn1_m4,0.11733210348861296,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_ORACLE_CT_OLDCONTRACT,2.816253240667815,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_ORACLE_CT_OLDCONTRACT_NUM,4.347659597786901,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_ORACLE_GOLD,2.816253240667815,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_TILE_P,0.1447526402771473,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_VIEW_EXCLUDE_DET_TRIM_NUM,4.347659597786901,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_VIEW_EXCLUDE_DET_TRIM_TILE,2.816253240667815,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_VIEW_EXCLUDE_RAW0_CP_SEGMENT_PM32_NUM,4.347659597786901,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_VIEW_EXCLUDE_RAW0_CP_SEGMENT_PM32_TILE,2.816253240667815,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_VIEW_EXCLUDE_RAW0_DET_TRIM_NUM,4.347659597786901,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_VIEW_EXCLUDE_RAW0_DET_TRIM_TILE,2.816253240667815,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_ZFUSE,2.816253240667815,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010001,eval_ZFUSE_NUM,4.347659597786901,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_BASE_LMP,0.09554760903120041,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_BASE_P,0.1298620793968439,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_DECAY_DET_TRIM_NUM,4.347659597786901,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_DECAY_DET_TRIM_TILE,2.7733360487141896,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_GATE_CP_SEGMENT_NUM,4.347659597786901,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_GATE_CP_SEGMENT_PM32_NUM,4.347659597786901,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_GATE_CP_SEGMENT_PM32_TILE,2.7733360487141896,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_GATE_CP_SEGMENT_TILE,2.7733360487141896,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_GATE_DET_TRIM_NUM,4.347659597786901,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_GATE_DET_TRIM_TILE,2.7733360487141896,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_GATE_HYSTERESIS_NUM,4.347659597786901,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_GATE_HYSTERESIS_TILE,2.7733360487141896,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_JOINT_P,0.13908051947752634,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_NUM_knn1_m4,0.11733210348861296,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_ORACLE_CT_OLDCONTRACT,2.7733360487141896,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_ORACLE_CT_OLDCONTRACT_NUM,4.347659597786901,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_ORACLE_GOLD,2.7733360487141896,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_TILE_P,0.1447526402771473,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_VIEW_EXCLUDE_DET_TRIM_NUM,4.347659597786901,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_VIEW_EXCLUDE_DET_TRIM_TILE,2.7733360487141896,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_VIEW_EXCLUDE_RAW0_CP_SEGMENT_PM32_NUM,4.347659597786901,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_VIEW_EXCLUDE_RAW0_CP_SEGMENT_PM32_TILE,2.7733360487141896,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_VIEW_EXCLUDE_RAW0_DET_TRIM_NUM,4.347659597786901,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_VIEW_EXCLUDE_RAW0_DET_TRIM_TILE,2.7733360487141896,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_ZFUSE,2.7733360487141896,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+SEAS_202612010002,eval_ZFUSE_NUM,4.347659597786901,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_BASE_LMP,0.09554760903120041,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_BASE_P,0.1286681592464447,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_DECAY_DET_TRIM_NUM,3.8955790719990833,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_DECAY_DET_TRIM_TILE,2.6791312472147135,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_GATE_CP_SEGMENT_NUM,3.8955790719990833,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_GATE_CP_SEGMENT_PM32_NUM,3.8955790719990833,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_GATE_CP_SEGMENT_PM32_TILE,2.6791312472147135,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_GATE_CP_SEGMENT_TILE,2.6791312472147135,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_GATE_DET_TRIM_NUM,3.8955790719990833,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_GATE_DET_TRIM_TILE,2.6791312472147135,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_GATE_HYSTERESIS_NUM,3.8955790719990833,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_GATE_HYSTERESIS_TILE,2.6791312472147135,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_JOINT_P,0.13820119760930538,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_NUM_knn1_m4,0.11387967254702713,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_ORACLE_CT_OLDCONTRACT,2.6791312472147135,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_ORACLE_CT_OLDCONTRACT_NUM,3.8955790719990833,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_ORACLE_GOLD,2.6791312472147135,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_TILE_P,0.14219184592366219,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_VIEW_EXCLUDE_DET_TRIM_NUM,3.8955790719990833,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_VIEW_EXCLUDE_DET_TRIM_TILE,2.6791312472147135,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_VIEW_EXCLUDE_RAW0_CP_SEGMENT_PM32_NUM,3.8955790719990833,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_VIEW_EXCLUDE_RAW0_CP_SEGMENT_PM32_TILE,2.6791312472147135,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_VIEW_EXCLUDE_RAW0_DET_TRIM_NUM,3.8955790719990833,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_VIEW_EXCLUDE_RAW0_DET_TRIM_TILE,2.6791312472147135,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_ZFUSE,2.6791312472147135,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010001,eval_ZFUSE_NUM,3.8955790719990833,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_BASE_LMP,0.08507874794304371,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_BASE_P,0.12487735040485859,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_DECAY_DET_TRIM_NUM,4.23882320534727,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_DECAY_DET_TRIM_TILE,2.803601529039997,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_GATE_CP_SEGMENT_NUM,4.23882320534727,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_GATE_CP_SEGMENT_PM32_NUM,4.23882320534727,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_GATE_CP_SEGMENT_PM32_TILE,2.803601529039997,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_GATE_CP_SEGMENT_TILE,2.803601529039997,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_GATE_DET_TRIM_NUM,4.23882320534727,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_GATE_DET_TRIM_TILE,2.803601529039997,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_GATE_HYSTERESIS_NUM,4.23882320534727,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_GATE_HYSTERESIS_TILE,2.803601529039997,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_JOINT_P,0.13626451417803764,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_NUM_knn1_m4,0.11407373126117198,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_ORACLE_CT_OLDCONTRACT,2.803601529039997,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_ORACLE_CT_OLDCONTRACT_NUM,4.23882320534727,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_ORACLE_GOLD,2.803601529039997,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_TILE_P,0.14383214339613914,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_VIEW_EXCLUDE_DET_TRIM_NUM,4.23882320534727,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_VIEW_EXCLUDE_DET_TRIM_TILE,2.803601529039997,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_VIEW_EXCLUDE_RAW0_CP_SEGMENT_PM32_NUM,4.23882320534727,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_VIEW_EXCLUDE_RAW0_CP_SEGMENT_PM32_TILE,2.803601529039997,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_VIEW_EXCLUDE_RAW0_DET_TRIM_NUM,4.23882320534727,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_VIEW_EXCLUDE_RAW0_DET_TRIM_TILE,2.803601529039997,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_ZFUSE,2.803601529039997,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs
+RWS_202612010002,eval_ZFUSE_NUM,4.23882320534727,outer-fold: one frozen other-five gate applied to calibration normals and held-base conditions; tau from calibration-side full-arm outputs

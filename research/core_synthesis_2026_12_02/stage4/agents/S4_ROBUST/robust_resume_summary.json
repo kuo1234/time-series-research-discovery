@@ -1,0 +1,13 @@
+{
+  "agent": "S4_ROBUST",
+  "finished_utc": "2026-12-07T18:36:04.488932+00:00",
+  "cache_fill_manifest": "local_only_cache_fill_manifest.json",
+  "scored_unique": 289,
+  "expected_positive_series": 289,
+  "status": "complete",
+  "max_full_runs": 8,
+  "final_output": "robust_full.csv",
+  "e20_contrasts": "e20_equal_count_contrasts.csv",
+  "robust_contrasts": "robust_full_contrasts.csv",
+  "e20_parity": "robust_full_e20_parity.csv"
+}

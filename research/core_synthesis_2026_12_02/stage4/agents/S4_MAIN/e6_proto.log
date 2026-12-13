@@ -1,0 +1,12 @@
+{"series": "332_UCR_id_30_Facility_tr_13750_1st_52600", "nuis_trace_ratio": 0.528, "X12|VUS_PR": 0.25, "W12|VUS_PR": 0.596, "PW12|VUS_PR": 0.686, "NW12|VUS_PR": 0.541, "NWP12|VUS_PR": 0.775}
+{"series": "406_UCR_id_104_Facility_tr_20000_1st_67950", "nuis_trace_ratio": 0.575, "X12|VUS_PR": 0.447, "W12|VUS_PR": 0.592, "PW12|VUS_PR": 0.661, "NW12|VUS_PR": 0.627, "NWP12|VUS_PR": 0.843}
+{"series": "517_UCR_id_215_Facility_tr_7482_1st_24005", "nuis_trace_ratio": 0.511, "X12|VUS_PR": 0.029, "W12|VUS_PR": 0.478, "PW12|VUS_PR": 0.53, "NW12|VUS_PR": 0.555, "NWP12|VUS_PR": 0.637}
+{"series": "391_UCR_id_89_Medical_tr_1875_1st_5759", "nuis_trace_ratio": 0.553, "X12|VUS_PR": 0.694, "W12|VUS_PR": 0.822, "PW12|VUS_PR": 0.84, "NW12|VUS_PR": 0.889, "NWP12|VUS_PR": 0.968}
+{"series": "371_UCR_id_69_Medical_tr_1853_1st_6200", "nuis_trace_ratio": 0.545, "X12|VUS_PR": 0.677, "W12|VUS_PR": 0.888, "PW12|VUS_PR": 0.914, "NW12|VUS_PR": 0.903, "NWP12|VUS_PR": 0.953}
+{"series": "426_UCR_id_124_Sensor_tr_2827_1st_4711", "nuis_trace_ratio": 0.512, "X12|VUS_PR": 0.167, "W12|VUS_PR": 0.644, "PW12|VUS_PR": 0.631, "NW12|VUS_PR": 0.648, "NWP12|VUS_PR": 0.591}
+{"series": "439_UCR_id_137_HumanActivity_tr_48750_1st_110800", "nuis_trace_ratio": 0.592, "X12|VUS_PR": 0.644, "W12|VUS_PR": 0.552, "PW12|VUS_PR": 0.553, "NW12|VUS_PR": 0.553, "NWP12|VUS_PR": 0.553}
+{"series": "326_UCR_id_24_Medical_tr_1875_1st_4187", "nuis_trace_ratio": 0.577, "X12|VUS_PR": 0.908, "W12|VUS_PR": 0.879, "PW12|VUS_PR": 0.869, "NW12|VUS_PR": 0.894, "NWP12|VUS_PR": 0.887}
+{"series": "304_UCR_id_2_Medical_tr_2499_1st_7000", "nuis_trace_ratio": 0.545, "X12|VUS_PR": 0.946, "W12|VUS_PR": 0.947, "PW12|VUS_PR": 0.954, "NW12|VUS_PR": 0.939, "NWP12|VUS_PR": 0.944}
+{"series": "504_UCR_id_202_Environment_tr_2046_1st_5549", "nuis_trace_ratio": 0.486, "X12|VUS_PR": 0.884, "W12|VUS_PR": 0.908, "PW12|VUS_PR": 0.918, "NW12|VUS_PR": 0.912, "NWP12|VUS_PR": 0.899}
+{"series": "387_UCR_id_85_Environment_tr_2046_1st_5549", "nuis_trace_ratio": 0.488, "X12|VUS_PR": 0.895, "W12|VUS_PR": 0.903, "PW12|VUS_PR": 0.897, "NW12|VUS_PR": 0.907, "NWP12|VUS_PR": 0.901}
+{"series": "500_UCR_id_198_Facility_tr_7482_1st_23357", "nuis_trace_ratio": 0.51, "X12|VUS_PR": 0.99, "W12|VUS_PR": 0.993, "PW12|VUS_PR": 0.992, "NW12|VUS_PR": 0.987, "NWP12|VUS_PR": 0.969}

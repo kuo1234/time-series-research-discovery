@@ -1,0 +1,4225 @@
+{
+  "cohort": "all 600 S4_BENCH dev_core IDs (UCR Archive 250 + official Eva 350); lineage exclusions apply to later selection, not parity",
+  "failed_ids": [],
+  "input_sha256": {
+    "dev_manifest": "3ae502adbe19f7bc30ff7bf1d9e54b2bde1a272ca05a6052e7cfa1a8112f7616",
+    "groups_manifest": "24bc7a86fbdbeb32b117414389cd330461086b15b5dc476abbf74c877620fa29",
+    "lineage_exclusion": "50bbd140ba2d78fdf6f34a89aa5343cdaefd14ef71ea477c3cde5d2321973142",
+    "official_per_series_metrics": "73c2b38410ba83c43a17912c488d7466ed9b8a260192b59a2e3129b42796c833",
+    "s4_metrics": "accf58f95992c389a9af1653f9a59bc512613894aa754518c12f65b93302020e"
+  },
+  "max_absolute_difference": 1.1102230246251565e-16,
+  "mean_absolute_difference": 2.6714871493557016e-17,
+  "method": "B0 / PCW_x30 only",
+  "n_compared_ids": 600,
+  "n_defined": 597,
+  "n_dev_core_ids": 600,
+  "n_lineage_excluded_ids": 11,
+  "n_over_tolerance": 0,
+  "n_undefined_both": 3,
+  "official_metric": "s4_metrics.evaluate_one \u2192 TSB_AD.get_metrics VUS-PR whole-series",
+  "per_series_B0_only": [
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::001_NAB_id_1_Facility_tr_1007_1st_2014",
+      "official_B0_VUS-PR": 0.6449932194897426,
+      "recomputed_B0_VUS-PR": 0.6449932194897426
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::002_NAB_id_2_WebService_tr_1500_1st_4106",
+      "official_B0_VUS-PR": 0.6302988661836236,
+      "recomputed_B0_VUS-PR": 0.6302988661836236
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::005_NAB_id_5_Traffic_tr_594_1st_1645",
+      "official_B0_VUS-PR": 0.266087374832302,
+      "recomputed_B0_VUS-PR": 0.266087374832302
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::006_NAB_id_6_Traffic_tr_2579_1st_5839",
+      "official_B0_VUS-PR": 0.6462171448929236,
+      "recomputed_B0_VUS-PR": 0.6462171448929236
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::008_NAB_id_8_Synthetic_tr_1007_1st_2734",
+      "official_B0_VUS-PR": 0.8162600585687714,
+      "recomputed_B0_VUS-PR": 0.8162600585687714
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::009_NAB_id_9_Traffic_tr_500_1st_438",
+      "official_B0_VUS-PR": 0.1427558229708711,
+      "recomputed_B0_VUS-PR": 0.14275582297087117
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::010_NAB_id_10_WebService_tr_500_1st_271",
+      "official_B0_VUS-PR": 0.507233096667425,
+      "recomputed_B0_VUS-PR": 0.507233096667425
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::011_NAB_id_11_Facility_tr_1007_1st_1526",
+      "official_B0_VUS-PR": 0.9444200261486688,
+      "recomputed_B0_VUS-PR": 0.9444200261486688
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::013_NAB_id_13_Traffic_tr_623_1st_2084",
+      "official_B0_VUS-PR": 0.7432306345397259,
+      "recomputed_B0_VUS-PR": 0.7432306345397259
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::014_NAB_id_14_WebService_tr_500_1st_1045",
+      "official_B0_VUS-PR": 0.4504689892356718,
+      "recomputed_B0_VUS-PR": 0.45046898923567186
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::015_NAB_id_15_Synthetic_tr_1007_1st_2787",
+      "official_B0_VUS-PR": 0.5903962911474596,
+      "recomputed_B0_VUS-PR": 0.5903962911474596
+    },
+    {
+      "absolute_difference": 8.326672684688674e-17,
+      "both_undefined": false,
+      "id": "TSBADU::016_NAB_id_16_Environment_tr_1816_1st_3540",
+      "official_B0_VUS-PR": 0.2421823053310197,
+      "recomputed_B0_VUS-PR": 0.24218230533101978
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::017_NAB_id_17_Synthetic_tr_1007_1st_1805",
+      "official_B0_VUS-PR": 0.9969145424414654,
+      "recomputed_B0_VUS-PR": 0.9969145424414654
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::018_NAB_id_18_Facility_tr_500_1st_669",
+      "official_B0_VUS-PR": 0.1340347934264276,
+      "recomputed_B0_VUS-PR": 0.13403479342642766
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::019_NAB_id_19_Facility_tr_1007_1st_1171",
+      "official_B0_VUS-PR": 0.618062457129301,
+      "recomputed_B0_VUS-PR": 0.618062457129301
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::020_NAB_id_20_Synthetic_tr_1007_1st_2679",
+      "official_B0_VUS-PR": 0.8538767310530154,
+      "recomputed_B0_VUS-PR": 0.8538767310530154
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::022_NAB_id_22_Facility_tr_1007_1st_2980",
+      "official_B0_VUS-PR": 0.9084369403445408,
+      "recomputed_B0_VUS-PR": 0.9084369403445409
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::023_NAB_id_23_Facility_tr_4512_1st_16551",
+      "official_B0_VUS-PR": 0.7458452705934425,
+      "recomputed_B0_VUS-PR": 0.7458452705934425
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::024_NAB_id_24_Synthetic_tr_1007_1st_2787",
+      "official_B0_VUS-PR": 0.5898794708131939,
+      "recomputed_B0_VUS-PR": 0.5898794708131939
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::025_NAB_id_25_WebService_tr_3958_1st_4614",
+      "official_B0_VUS-PR": 0.3016710484590841,
+      "recomputed_B0_VUS-PR": 0.3016710484590841
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::026_NAB_id_26_Traffic_tr_624_1st_2261",
+      "official_B0_VUS-PR": 0.8259698686576855,
+      "recomputed_B0_VUS-PR": 0.8259698686576855
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::027_NAB_id_27_Facility_tr_757_1st_2582",
+      "official_B0_VUS-PR": 0.864633109216741,
+      "recomputed_B0_VUS-PR": 0.864633109216741
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::028_NAB_id_28_Facility_tr_1007_1st_3447",
+      "official_B0_VUS-PR": 0.8812204959734163,
+      "recomputed_B0_VUS-PR": 0.8812204959734163
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::032_WSD_id_4_WebService_tr_4559_1st_11822",
+      "official_B0_VUS-PR": 0.9324591969401022,
+      "recomputed_B0_VUS-PR": 0.9324591969401022
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::039_WSD_id_11_WebService_tr_1746_1st_1846",
+      "official_B0_VUS-PR": 0.8461747393585282,
+      "recomputed_B0_VUS-PR": 0.8461747393585282
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::040_WSD_id_12_WebService_tr_4559_1st_9714",
+      "official_B0_VUS-PR": 0.9196556422269834,
+      "recomputed_B0_VUS-PR": 0.9196556422269834
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::043_WSD_id_15_WebService_tr_4521_1st_6828",
+      "official_B0_VUS-PR": 0.749321533166156,
+      "recomputed_B0_VUS-PR": 0.749321533166156
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::049_WSD_id_21_WebService_tr_4297_1st_7097",
+      "official_B0_VUS-PR": 0.3727692656276749,
+      "recomputed_B0_VUS-PR": 0.3727692656276749
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::054_WSD_id_26_WebService_tr_2409_1st_2509",
+      "official_B0_VUS-PR": 0.918821489720252,
+      "recomputed_B0_VUS-PR": 0.918821489720252
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::058_WSD_id_30_WebService_tr_1136_1st_1236",
+      "official_B0_VUS-PR": 0.258413453260737,
+      "recomputed_B0_VUS-PR": 0.258413453260737
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::060_WSD_id_32_WebService_tr_4576_1st_4766",
+      "official_B0_VUS-PR": 0.7013517093336885,
+      "recomputed_B0_VUS-PR": 0.7013517093336885
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::068_WSD_id_40_WebService_tr_4549_1st_13322",
+      "official_B0_VUS-PR": 0.2545763893074925,
+      "recomputed_B0_VUS-PR": 0.25457638930749255
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::074_WSD_id_46_WebService_tr_990_1st_1090",
+      "official_B0_VUS-PR": 0.5564017989551424,
+      "recomputed_B0_VUS-PR": 0.5564017989551424
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::089_WSD_id_61_WebService_tr_1010_1st_1110",
+      "official_B0_VUS-PR": 0.8949649722180335,
+      "recomputed_B0_VUS-PR": 0.8949649722180335
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::094_WSD_id_66_WebService_tr_3309_1st_3914",
+      "official_B0_VUS-PR": 0.9533807261933028,
+      "recomputed_B0_VUS-PR": 0.9533807261933027
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::099_WSD_id_71_WebService_tr_4559_1st_14411",
+      "official_B0_VUS-PR": 0.795978022153334,
+      "recomputed_B0_VUS-PR": 0.795978022153334
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::106_WSD_id_78_WebService_tr_3363_1st_3463",
+      "official_B0_VUS-PR": 0.9910541915081074,
+      "recomputed_B0_VUS-PR": 0.9910541915081074
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::113_WSD_id_85_WebService_tr_500_1st_335",
+      "official_B0_VUS-PR": 0.8952903174189764,
+      "recomputed_B0_VUS-PR": 0.8952903174189764
+    },
+    {
+      "absolute_difference": 2.7755575615628914e-17,
+      "both_undefined": false,
+      "id": "TSBADU::117_WSD_id_89_WebService_tr_3251_1st_3351",
+      "official_B0_VUS-PR": 0.1610853838187982,
+      "recomputed_B0_VUS-PR": 0.16108538381879822
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::125_WSD_id_97_WebService_tr_2217_1st_2317",
+      "official_B0_VUS-PR": 0.7686350496385254,
+      "recomputed_B0_VUS-PR": 0.7686350496385254
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::130_WSD_id_102_WebService_tr_2362_1st_2462",
+      "official_B0_VUS-PR": 0.7556118060049575,
+      "recomputed_B0_VUS-PR": 0.7556118060049575
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::137_WSD_id_109_WebService_tr_4559_1st_14404",
+      "official_B0_VUS-PR": 0.9097035278420575,
+      "recomputed_B0_VUS-PR": 0.9097035278420577
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::139_WSD_id_111_WebService_tr_1701_1st_1801",
+      "official_B0_VUS-PR": 0.8139742804905753,
+      "recomputed_B0_VUS-PR": 0.8139742804905753
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::140_MSL_id_1_Sensor_tr_530_1st_630",
+      "official_B0_VUS-PR": 0.936378819396708,
+      "recomputed_B0_VUS-PR": 0.9363788193967081
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::141_MSL_id_2_Sensor_tr_500_1st_550",
+      "official_B0_VUS-PR": 0.4178713995655593,
+      "recomputed_B0_VUS-PR": 0.41787139956555935
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::143_MSL_id_4_Sensor_tr_980_1st_3550",
+      "official_B0_VUS-PR": 0.957646361746732,
+      "recomputed_B0_VUS-PR": 0.9576463617467321
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::144_MSL_id_5_Sensor_tr_1525_1st_4590",
+      "official_B0_VUS-PR": 0.1269013344008064,
+      "recomputed_B0_VUS-PR": 0.12690133440080645
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::145_MSL_id_6_Sensor_tr_530_1st_630",
+      "official_B0_VUS-PR": 0.7658977261365715,
+      "recomputed_B0_VUS-PR": 0.7658977261365715
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::147_MSL_id_8_Sensor_tr_590_1st_690",
+      "official_B0_VUS-PR": 0.314883731401344,
+      "recomputed_B0_VUS-PR": 0.314883731401344
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::148_MSL_id_9_Sensor_tr_883_1st_1238",
+      "official_B0_VUS-PR": 0.8211135975565791,
+      "recomputed_B0_VUS-PR": 0.8211135975565791
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::149_Stock_id_1_Finance_tr_500_1st_7",
+      "official_B0_VUS-PR": 0.8040316782920041,
+      "recomputed_B0_VUS-PR": 0.8040316782920041
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::151_Stock_id_3_Finance_tr_500_1st_62",
+      "official_B0_VUS-PR": 0.7914938342824122,
+      "recomputed_B0_VUS-PR": 0.7914938342824122
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::155_Stock_id_7_Finance_tr_500_1st_18",
+      "official_B0_VUS-PR": 0.9167446770688922,
+      "recomputed_B0_VUS-PR": 0.9167446770688922
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::156_Stock_id_8_Finance_tr_500_1st_24",
+      "official_B0_VUS-PR": 0.1329762399335409,
+      "recomputed_B0_VUS-PR": 0.13297623993354096
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::160_Stock_id_12_Finance_tr_500_1st_14",
+      "official_B0_VUS-PR": 0.6494556872004892,
+      "recomputed_B0_VUS-PR": 0.6494556872004892
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::162_Stock_id_14_Finance_tr_500_1st_4",
+      "official_B0_VUS-PR": 0.9365904886649876,
+      "recomputed_B0_VUS-PR": 0.9365904886649876
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::165_Stock_id_17_Finance_tr_500_1st_7",
+      "official_B0_VUS-PR": 0.9729943991561516,
+      "recomputed_B0_VUS-PR": 0.9729943991561517
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::166_Stock_id_18_Finance_tr_500_1st_18",
+      "official_B0_VUS-PR": 0.8752897849890802,
+      "recomputed_B0_VUS-PR": 0.8752897849890802
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::169_Daphnet_id_1_HumanActivity_tr_9693_1st_20732",
+      "official_B0_VUS-PR": 0.3259272677887478,
+      "recomputed_B0_VUS-PR": 0.32592726778874787
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::170_MITDB_id_1_Medical_tr_17675_1st_17775",
+      "official_B0_VUS-PR": 0.3366215681515234,
+      "recomputed_B0_VUS-PR": 0.3366215681515234
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::171_MITDB_id_2_Medical_tr_50000_1st_88864",
+      "official_B0_VUS-PR": 0.8841663973856221,
+      "recomputed_B0_VUS-PR": 0.8841663973856221
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::172_MITDB_id_3_Medical_tr_27274_1st_27374",
+      "official_B0_VUS-PR": 0.2681869515712685,
+      "recomputed_B0_VUS-PR": 0.2681869515712685
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::173_MITDB_id_4_Medical_tr_13620_1st_13720",
+      "official_B0_VUS-PR": 0.6628491142293704,
+      "recomputed_B0_VUS-PR": 0.6628491142293704
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::175_MITDB_id_6_Medical_tr_27274_1st_27374",
+      "official_B0_VUS-PR": 0.2373556118908016,
+      "recomputed_B0_VUS-PR": 0.23735561189080165
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::176_MITDB_id_7_Medical_tr_6232_1st_6332",
+      "official_B0_VUS-PR": 0.8194680013430691,
+      "recomputed_B0_VUS-PR": 0.8194680013430691
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::177_MITDB_id_8_Medical_tr_17675_1st_17775",
+      "official_B0_VUS-PR": 0.3901278295163026,
+      "recomputed_B0_VUS-PR": 0.3901278295163026
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::178_SMD_id_1_Facility_tr_6000_1st_10609",
+      "official_B0_VUS-PR": 0.7062868563419075,
+      "recomputed_B0_VUS-PR": 0.7062868563419075
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::179_SMD_id_2_Facility_tr_5925_1st_17580",
+      "official_B0_VUS-PR": 0.9872041676644004,
+      "recomputed_B0_VUS-PR": 0.9872041676644004
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::180_SMD_id_3_Facility_tr_5925_1st_17580",
+      "official_B0_VUS-PR": 0.9409599676338524,
+      "recomputed_B0_VUS-PR": 0.9409599676338525
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::181_SMD_id_4_Facility_tr_5000_1st_15144",
+      "official_B0_VUS-PR": 0.7664189463873028,
+      "recomputed_B0_VUS-PR": 0.7664189463873028
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::183_SMD_id_6_Facility_tr_5925_1st_17580",
+      "official_B0_VUS-PR": 0.9784389086589448,
+      "recomputed_B0_VUS-PR": 0.9784389086589449
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::184_SMD_id_7_Facility_tr_7119_1st_15849",
+      "official_B0_VUS-PR": 0.5456667377826676,
+      "recomputed_B0_VUS-PR": 0.5456667377826676
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::185_SMD_id_8_Facility_tr_5000_1st_15144",
+      "official_B0_VUS-PR": 0.7699344448480683,
+      "recomputed_B0_VUS-PR": 0.7699344448480683
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::187_SMD_id_10_Facility_tr_5000_1st_15849",
+      "official_B0_VUS-PR": 0.455738470043878,
+      "recomputed_B0_VUS-PR": 0.455738470043878
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::188_SMD_id_11_Facility_tr_500_1st_392",
+      "official_B0_VUS-PR": 0.5044626465974015,
+      "recomputed_B0_VUS-PR": 0.5044626465974015
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::189_SMD_id_12_Facility_tr_5925_1st_17580",
+      "official_B0_VUS-PR": 0.9405413567215434,
+      "recomputed_B0_VUS-PR": 0.9405413567215434
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::190_SMD_id_13_Facility_tr_7119_1st_15849",
+      "official_B0_VUS-PR": 0.6536646627982425,
+      "recomputed_B0_VUS-PR": 0.6536646627982425
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::191_SMD_id_14_Facility_tr_4596_1st_4696",
+      "official_B0_VUS-PR": 0.9417561472213632,
+      "recomputed_B0_VUS-PR": 0.9417561472213631
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::192_SMD_id_15_Facility_tr_5925_1st_17580",
+      "official_B0_VUS-PR": 0.9400571170309752,
+      "recomputed_B0_VUS-PR": 0.9400571170309752
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::194_SMD_id_17_Facility_tr_5925_1st_17580",
+      "official_B0_VUS-PR": 0.9559704968410506,
+      "recomputed_B0_VUS-PR": 0.9559704968410506
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::195_SMD_id_18_Facility_tr_5925_1st_17580",
+      "official_B0_VUS-PR": 0.9482232621808436,
+      "recomputed_B0_VUS-PR": 0.9482232621808435
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::196_SMD_id_19_Facility_tr_7174_1st_21230",
+      "official_B0_VUS-PR": 0.9357213547255966,
+      "recomputed_B0_VUS-PR": 0.9357213547255966
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::197_SMD_id_20_Facility_tr_5000_1st_15144",
+      "official_B0_VUS-PR": 0.6356951318072007,
+      "recomputed_B0_VUS-PR": 0.6356951318072007
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::198_SMD_id_21_Facility_tr_5925_1st_17580",
+      "official_B0_VUS-PR": 0.9769263976374118,
+      "recomputed_B0_VUS-PR": 0.9769263976374118
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::199_SMD_id_22_Facility_tr_5925_1st_17580",
+      "official_B0_VUS-PR": 0.944495285391966,
+      "recomputed_B0_VUS-PR": 0.944495285391966
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::201_SMD_id_24_Facility_tr_7174_1st_21230",
+      "official_B0_VUS-PR": 0.9184527272110118,
+      "recomputed_B0_VUS-PR": 0.9184527272110118
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::202_SMD_id_25_Facility_tr_6250_1st_21230",
+      "official_B0_VUS-PR": 0.7785968283734871,
+      "recomputed_B0_VUS-PR": 0.7785968283734871
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::203_SMD_id_26_Facility_tr_7174_1st_21230",
+      "official_B0_VUS-PR": 0.9227791651763264,
+      "recomputed_B0_VUS-PR": 0.9227791651763263
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::204_SMD_id_27_Facility_tr_5000_1st_15144",
+      "official_B0_VUS-PR": 0.7982898984202291,
+      "recomputed_B0_VUS-PR": 0.7982898984202291
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::205_SMD_id_28_Facility_tr_5925_1st_17580",
+      "official_B0_VUS-PR": 0.98321322966905,
+      "recomputed_B0_VUS-PR": 0.9832132296690499
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::206_SMD_id_29_Facility_tr_6250_1st_21230",
+      "official_B0_VUS-PR": 0.8952687708496493,
+      "recomputed_B0_VUS-PR": 0.8952687708496493
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::207_SMD_id_30_Facility_tr_7174_1st_21230",
+      "official_B0_VUS-PR": 0.9146081222331564,
+      "recomputed_B0_VUS-PR": 0.9146081222331565
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::208_SMD_id_31_Facility_tr_5000_1st_15144",
+      "official_B0_VUS-PR": 0.8165702443571037,
+      "recomputed_B0_VUS-PR": 0.8165702443571037
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::209_SMD_id_32_Facility_tr_5925_1st_17580",
+      "official_B0_VUS-PR": 0.9392268087296124,
+      "recomputed_B0_VUS-PR": 0.9392268087296124
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::211_SMD_id_34_Facility_tr_5925_1st_17580",
+      "official_B0_VUS-PR": 0.9427070949199826,
+      "recomputed_B0_VUS-PR": 0.9427070949199826
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::212_SMD_id_35_Facility_tr_5925_1st_17580",
+      "official_B0_VUS-PR": 0.9503052250553028,
+      "recomputed_B0_VUS-PR": 0.9503052250553029
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::213_SMD_id_36_Facility_tr_5925_1st_17580",
+      "official_B0_VUS-PR": 0.9791624674658248,
+      "recomputed_B0_VUS-PR": 0.9791624674658249
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::214_SMD_id_37_Facility_tr_5925_1st_17580",
+      "official_B0_VUS-PR": 0.9872041676644004,
+      "recomputed_B0_VUS-PR": 0.9872041676644004
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::215_SMD_id_38_Facility_tr_5925_1st_17580",
+      "official_B0_VUS-PR": 0.9414404519395636,
+      "recomputed_B0_VUS-PR": 0.9414404519395637
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::216_LTDB_id_1_Medical_tr_500_1st_266",
+      "official_B0_VUS-PR": 0.656724906754116,
+      "recomputed_B0_VUS-PR": 0.656724906754116
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::218_LTDB_id_3_Medical_tr_500_1st_266",
+      "official_B0_VUS-PR": 0.6343269854669802,
+      "recomputed_B0_VUS-PR": 0.6343269854669802
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::219_LTDB_id_4_Medical_tr_3618_1st_3718",
+      "official_B0_VUS-PR": 0.5569110748713312,
+      "recomputed_B0_VUS-PR": 0.5569110748713312
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::220_LTDB_id_5_Medical_tr_500_1st_26",
+      "official_B0_VUS-PR": 0.3648058130552639,
+      "recomputed_B0_VUS-PR": 0.3648058130552639
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::221_LTDB_id_6_Medical_tr_500_1st_26",
+      "official_B0_VUS-PR": 0.3662758997996291,
+      "recomputed_B0_VUS-PR": 0.36627589979962916
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::222_LTDB_id_7_Medical_tr_3618_1st_3718",
+      "official_B0_VUS-PR": 0.6831814822397386,
+      "recomputed_B0_VUS-PR": 0.6831814822397386
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::223_LTDB_id_8_Medical_tr_4456_1st_4556",
+      "official_B0_VUS-PR": 0.5617573042104953,
+      "recomputed_B0_VUS-PR": 0.5617573042104953
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::224_LTDB_id_9_Medical_tr_4456_1st_4556",
+      "official_B0_VUS-PR": 0.696979391127189,
+      "recomputed_B0_VUS-PR": 0.696979391127189
+    },
+    {
+      "absolute_difference": 2.42861286636753e-17,
+      "both_undefined": false,
+      "id": "TSBADU::225_MGAB_id_1_Synthetic_tr_25000_1st_38478",
+      "official_B0_VUS-PR": 0.0127424004303553,
+      "recomputed_B0_VUS-PR": 0.012742400430355324
+    },
+    {
+      "absolute_difference": 3.469446951953614e-17,
+      "both_undefined": false,
+      "id": "TSBADU::226_MGAB_id_2_Synthetic_tr_20000_1st_45134",
+      "official_B0_VUS-PR": 0.0055888735749214,
+      "recomputed_B0_VUS-PR": 0.0055888735749214345
+    },
+    {
+      "absolute_difference": 1.3877787807814457e-17,
+      "both_undefined": false,
+      "id": "TSBADU::227_MGAB_id_3_Synthetic_tr_25000_1st_44340",
+      "official_B0_VUS-PR": 0.0826935735379202,
+      "recomputed_B0_VUS-PR": 0.08269357353792021
+    },
+    {
+      "absolute_difference": 2.42861286636753e-17,
+      "both_undefined": false,
+      "id": "TSBADU::228_MGAB_id_4_Synthetic_tr_25000_1st_38948",
+      "official_B0_VUS-PR": 0.0208318062309124,
+      "recomputed_B0_VUS-PR": 0.020831806230912426
+    },
+    {
+      "absolute_difference": 7.632783294297951e-17,
+      "both_undefined": false,
+      "id": "TSBADU::229_MGAB_id_5_Synthetic_tr_25000_1st_33098",
+      "official_B0_VUS-PR": 0.0517039499096794,
+      "recomputed_B0_VUS-PR": 0.05170394990967948
+    },
+    {
+      "absolute_difference": 3.9898639947466563e-17,
+      "both_undefined": false,
+      "id": "TSBADU::231_MGAB_id_7_Synthetic_tr_25000_1st_35544",
+      "official_B0_VUS-PR": 0.0110715954648585,
+      "recomputed_B0_VUS-PR": 0.01107159546485854
+    },
+    {
+      "absolute_difference": 2.7755575615628914e-17,
+      "both_undefined": false,
+      "id": "TSBADU::232_MGAB_id_8_Synthetic_tr_25000_1st_32708",
+      "official_B0_VUS-PR": 0.0347025826386998,
+      "recomputed_B0_VUS-PR": 0.034702582638699825
+    },
+    {
+      "absolute_difference": 3.8163916471489756e-17,
+      "both_undefined": false,
+      "id": "TSBADU::233_MGAB_id_9_Synthetic_tr_25000_1st_41300",
+      "official_B0_VUS-PR": 0.0301187305762754,
+      "recomputed_B0_VUS-PR": 0.030118730576275437
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::234_SED_id_1_Medical_tr_3740_1st_3840",
+      "official_B0_VUS-PR": 0.9262890234493776,
+      "recomputed_B0_VUS-PR": 0.9262890234493776
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::236_SED_id_3_Medical_tr_3740_1st_3840",
+      "official_B0_VUS-PR": 0.934138009336098,
+      "recomputed_B0_VUS-PR": 0.9341380093360981
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::237_SVDB_id_1_Medical_tr_11587_1st_11687",
+      "official_B0_VUS-PR": 0.7329294844305053,
+      "recomputed_B0_VUS-PR": 0.7329294844305053
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::238_SVDB_id_2_Medical_tr_25000_1st_71963",
+      "official_B0_VUS-PR": 0.7541181196638379,
+      "recomputed_B0_VUS-PR": 0.7541181196638379
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::239_SVDB_id_3_Medical_tr_50000_1st_106634",
+      "official_B0_VUS-PR": 0.3391722973497095,
+      "recomputed_B0_VUS-PR": 0.3391722973497095
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::240_SVDB_id_4_Medical_tr_18462_1st_18562",
+      "official_B0_VUS-PR": 0.5612645652408419,
+      "recomputed_B0_VUS-PR": 0.5612645652408419
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::241_SVDB_id_5_Medical_tr_11587_1st_11687",
+      "official_B0_VUS-PR": 0.4601084000183178,
+      "recomputed_B0_VUS-PR": 0.4601084000183178
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::243_SVDB_id_7_Medical_tr_11393_1st_11493",
+      "official_B0_VUS-PR": 0.5345778643594089,
+      "recomputed_B0_VUS-PR": 0.5345778643594089
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::244_SVDB_id_8_Medical_tr_17803_1st_17903",
+      "official_B0_VUS-PR": 0.7926843679678336,
+      "recomputed_B0_VUS-PR": 0.7926843679678336
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::245_SVDB_id_9_Medical_tr_12607_1st_12707",
+      "official_B0_VUS-PR": 0.6221728001932022,
+      "recomputed_B0_VUS-PR": 0.6221728001932022
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::246_SVDB_id_10_Medical_tr_20100_1st_68460",
+      "official_B0_VUS-PR": 0.3539499852730243,
+      "recomputed_B0_VUS-PR": 0.3539499852730243
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::247_SVDB_id_11_Medical_tr_20100_1st_23611",
+      "official_B0_VUS-PR": 0.63399630899437,
+      "recomputed_B0_VUS-PR": 0.63399630899437
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::248_SVDB_id_12_Medical_tr_18462_1st_18562",
+      "official_B0_VUS-PR": 0.5689097989444521,
+      "recomputed_B0_VUS-PR": 0.5689097989444521
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::249_SVDB_id_13_Medical_tr_50000_1st_54982",
+      "official_B0_VUS-PR": 0.4939391914695971,
+      "recomputed_B0_VUS-PR": 0.4939391914695971
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::250_SVDB_id_14_Medical_tr_50000_1st_107354",
+      "official_B0_VUS-PR": 0.407249298321454,
+      "recomputed_B0_VUS-PR": 0.407249298321454
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::251_SVDB_id_15_Medical_tr_5421_1st_5521",
+      "official_B0_VUS-PR": 0.9099780879231784,
+      "recomputed_B0_VUS-PR": 0.9099780879231785
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::253_SVDB_id_17_Medical_tr_17803_1st_17903",
+      "official_B0_VUS-PR": 0.7253415333788654,
+      "recomputed_B0_VUS-PR": 0.7253415333788654
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::254_SVDB_id_18_Medical_tr_30824_1st_30924",
+      "official_B0_VUS-PR": 0.5548453247775565,
+      "recomputed_B0_VUS-PR": 0.5548453247775565
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::255_SVDB_id_19_Medical_tr_50000_1st_54982",
+      "official_B0_VUS-PR": 0.3200587747875936,
+      "recomputed_B0_VUS-PR": 0.32005877478759365
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::256_SVDB_id_20_Medical_tr_6264_1st_6364",
+      "official_B0_VUS-PR": 0.6824407160842951,
+      "recomputed_B0_VUS-PR": 0.6824407160842951
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::257_TAO_id_1_Environment_tr_500_1st_3",
+      "official_B0_VUS-PR": 0.924797869953654,
+      "recomputed_B0_VUS-PR": 0.924797869953654
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::258_TAO_id_2_Environment_tr_500_1st_4",
+      "official_B0_VUS-PR": 0.9541362361372532,
+      "recomputed_B0_VUS-PR": 0.9541362361372531
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::260_IOPS_id_1_WebService_tr_5000_1st_11804",
+      "official_B0_VUS-PR": 0.2651121474222908,
+      "recomputed_B0_VUS-PR": 0.26511214742229083
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::261_IOPS_id_2_WebService_tr_2178_1st_2278",
+      "official_B0_VUS-PR": 0.9274447403455438,
+      "recomputed_B0_VUS-PR": 0.9274447403455438
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::262_IOPS_id_3_WebService_tr_7028_1st_7128",
+      "official_B0_VUS-PR": 0.4889996053400928,
+      "recomputed_B0_VUS-PR": 0.4889996053400928
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::263_IOPS_id_4_WebService_tr_3482_1st_3582",
+      "official_B0_VUS-PR": 0.8343603047976689,
+      "recomputed_B0_VUS-PR": 0.8343603047976689
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::264_IOPS_id_5_WebService_tr_11665_1st_11765",
+      "official_B0_VUS-PR": 0.8852756499272468,
+      "recomputed_B0_VUS-PR": 0.8852756499272468
+    },
+    {
+      "absolute_difference": 2.7755575615628914e-17,
+      "both_undefined": false,
+      "id": "TSBADU::266_IOPS_id_7_WebService_tr_4010_1st_4110",
+      "official_B0_VUS-PR": 0.0818975741352258,
+      "recomputed_B0_VUS-PR": 0.08189757413522583
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::267_IOPS_id_8_WebService_tr_1534_1st_1882",
+      "official_B0_VUS-PR": 0.6048688611609271,
+      "recomputed_B0_VUS-PR": 0.6048688611609271
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::268_IOPS_id_9_WebService_tr_6216_1st_6316",
+      "official_B0_VUS-PR": 0.3359089683884824,
+      "recomputed_B0_VUS-PR": 0.3359089683884824
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::269_IOPS_id_10_WebService_tr_1216_1st_1728",
+      "official_B0_VUS-PR": 0.8127052134241238,
+      "recomputed_B0_VUS-PR": 0.8127052134241238
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::271_IOPS_id_12_WebService_tr_500_1st_341",
+      "official_B0_VUS-PR": 0.7447649691668438,
+      "recomputed_B0_VUS-PR": 0.7447649691668438
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::272_IOPS_id_13_WebService_tr_3442_1st_3542",
+      "official_B0_VUS-PR": 0.8541283745853572,
+      "recomputed_B0_VUS-PR": 0.8541283745853572
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::273_IOPS_id_14_WebService_tr_5569_1st_5669",
+      "official_B0_VUS-PR": 0.7270896142075061,
+      "recomputed_B0_VUS-PR": 0.7270896142075061
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::274_IOPS_id_15_WebService_tr_4591_1st_4691",
+      "official_B0_VUS-PR": 0.6950419691709141,
+      "recomputed_B0_VUS-PR": 0.6950419691709141
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::275_IOPS_id_16_WebService_tr_1482_1st_1582",
+      "official_B0_VUS-PR": 0.7237605663161327,
+      "recomputed_B0_VUS-PR": 0.7237605663161327
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::276_IOPS_id_17_WebService_tr_19197_1st_19297",
+      "official_B0_VUS-PR": 0.3934418189946586,
+      "recomputed_B0_VUS-PR": 0.3934418189946586
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::277_NEK_id_1_WebService_tr_500_1st_17",
+      "official_B0_VUS-PR": 0.9374399428505336,
+      "recomputed_B0_VUS-PR": 0.9374399428505336
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::278_NEK_id_2_WebService_tr_500_1st_64",
+      "official_B0_VUS-PR": 0.5013509058781925,
+      "recomputed_B0_VUS-PR": 0.5013509058781925
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::279_NEK_id_3_WebService_tr_500_1st_974",
+      "official_B0_VUS-PR": 0.3910901462238083,
+      "recomputed_B0_VUS-PR": 0.3910901462238083
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::281_NEK_id_5_WebService_tr_500_1st_974",
+      "official_B0_VUS-PR": 0.5381071573337305,
+      "recomputed_B0_VUS-PR": 0.5381071573337305
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::282_NEK_id_6_WebService_tr_500_1st_64",
+      "official_B0_VUS-PR": 0.32331962596956,
+      "recomputed_B0_VUS-PR": 0.32331962596956
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::283_NEK_id_7_WebService_tr_500_1st_777",
+      "official_B0_VUS-PR": 0.7789124052866301,
+      "recomputed_B0_VUS-PR": 0.7789124052866301
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::284_NEK_id_8_WebService_tr_500_1st_976",
+      "official_B0_VUS-PR": 0.9285756906596014,
+      "recomputed_B0_VUS-PR": 0.9285756906596014
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::285_NEK_id_9_WebService_tr_500_1st_780",
+      "official_B0_VUS-PR": 0.7668630604040269,
+      "recomputed_B0_VUS-PR": 0.7668630604040269
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::286_CATSv2_id_1_Sensor_tr_17792_1st_17892",
+      "official_B0_VUS-PR": 0.4081885886043713,
+      "recomputed_B0_VUS-PR": 0.4081885886043713
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::287_TODS_id_1_Synthetic_tr_500_1st_11",
+      "official_B0_VUS-PR": 0.919247578952973,
+      "recomputed_B0_VUS-PR": 0.919247578952973
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::288_TODS_id_2_Synthetic_tr_500_1st_65",
+      "official_B0_VUS-PR": 0.8910709691341181,
+      "recomputed_B0_VUS-PR": 0.8910709691341181
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::289_TODS_id_3_Synthetic_tr_500_1st_26",
+      "official_B0_VUS-PR": 0.8762756184029528,
+      "recomputed_B0_VUS-PR": 0.8762756184029528
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::290_TODS_id_4_Synthetic_tr_500_1st_26",
+      "official_B0_VUS-PR": 0.8811295143353017,
+      "recomputed_B0_VUS-PR": 0.8811295143353017
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::292_TODS_id_6_Synthetic_tr_500_1st_11",
+      "official_B0_VUS-PR": 0.909189265686948,
+      "recomputed_B0_VUS-PR": 0.9091892656869479
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::293_TODS_id_7_Synthetic_tr_500_1st_7",
+      "official_B0_VUS-PR": 0.9268952748391512,
+      "recomputed_B0_VUS-PR": 0.9268952748391511
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::294_TODS_id_8_Synthetic_tr_500_1st_200",
+      "official_B0_VUS-PR": 0.9724789199996974,
+      "recomputed_B0_VUS-PR": 0.9724789199996974
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::295_TODS_id_9_Synthetic_tr_1250_1st_2046",
+      "official_B0_VUS-PR": 0.6992638194931523,
+      "recomputed_B0_VUS-PR": 0.6992638194931523
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::296_TODS_id_10_Synthetic_tr_500_1st_26",
+      "official_B0_VUS-PR": 0.889308329657968,
+      "recomputed_B0_VUS-PR": 0.889308329657968
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::297_TODS_id_11_Synthetic_tr_500_1st_7",
+      "official_B0_VUS-PR": 0.7341891131338906,
+      "recomputed_B0_VUS-PR": 0.7341891131338906
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::298_TODS_id_12_Synthetic_tr_500_1st_0",
+      "official_B0_VUS-PR": 0.8573061436219663,
+      "recomputed_B0_VUS-PR": 0.8573061436219663
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::299_TODS_id_13_Synthetic_tr_500_1st_65",
+      "official_B0_VUS-PR": 0.8611482583881923,
+      "recomputed_B0_VUS-PR": 0.8611482583881923
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::301_TODS_id_15_Synthetic_tr_500_1st_245",
+      "official_B0_VUS-PR": 0.9428975691658656,
+      "recomputed_B0_VUS-PR": 0.9428975691658655
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::302_Power_id_1_Facility_tr_7685_1st_7785",
+      "official_B0_VUS-PR": 0.1221774023991163,
+      "recomputed_B0_VUS-PR": 0.1221774023991163
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::304_UCR_id_2_Medical_tr_2499_1st_7000",
+      "official_B0_VUS-PR": 0.938257570039305,
+      "recomputed_B0_VUS-PR": 0.938257570039305
+    },
+    {
+      "absolute_difference": 6.114900252818245e-17,
+      "both_undefined": false,
+      "id": "TSBADU::307_UCR_id_5_Facility_tr_29895_1st_39240",
+      "official_B0_VUS-PR": 0.0010650529647501,
+      "recomputed_B0_VUS-PR": 0.0010650529647501612
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::309_UCR_id_7_Medical_tr_3000_1st_5948",
+      "official_B0_VUS-PR": 0.9564194885843518,
+      "recomputed_B0_VUS-PR": 0.9564194885843518
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::310_UCR_id_8_HumanActivity_tr_2631_1st_8285",
+      "official_B0_VUS-PR": 0.1251505085163581,
+      "recomputed_B0_VUS-PR": 0.12515050851635814
+    },
+    {
+      "absolute_difference": 8.326672684688674e-17,
+      "both_undefined": false,
+      "id": "TSBADU::311_UCR_id_9_HumanActivity_tr_16000_1st_38400",
+      "official_B0_VUS-PR": 0.2396539976993285,
+      "recomputed_B0_VUS-PR": 0.23965399769932857
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::313_UCR_id_11_Sensor_tr_2827_1st_4711",
+      "official_B0_VUS-PR": 0.8117716615694246,
+      "recomputed_B0_VUS-PR": 0.8117716615694246
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::315_UCR_id_13_HumanActivity_tr_16000_1st_33070",
+      "official_B0_VUS-PR": 0.1588229499391233,
+      "recomputed_B0_VUS-PR": 0.1588229499391233
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::316_UCR_id_14_Sensor_tr_2833_1st_5988",
+      "official_B0_VUS-PR": 0.4813110808538367,
+      "recomputed_B0_VUS-PR": 0.4813110808538367
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::319_UCR_id_17_Environment_tr_6166_1st_19280",
+      "official_B0_VUS-PR": 0.7714875899463778,
+      "recomputed_B0_VUS-PR": 0.7714875899463778
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::326_UCR_id_24_Medical_tr_1875_1st_4187",
+      "official_B0_VUS-PR": 0.9264204267790233,
+      "recomputed_B0_VUS-PR": 0.9264204267790233
+    },
+    {
+      "absolute_difference": 4.9873299934333204e-17,
+      "both_undefined": false,
+      "id": "TSBADU::331_UCR_id_29_Facility_tr_50000_1st_837400",
+      "official_B0_VUS-PR": 0.0034517293713509,
+      "recomputed_B0_VUS-PR": 0.0034517293713509497
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::332_UCR_id_30_Facility_tr_13750_1st_52600",
+      "official_B0_VUS-PR": 0.3968473703571268,
+      "recomputed_B0_VUS-PR": 0.3968473703571268
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::334_UCR_id_32_HumanActivity_tr_1671_1st_2764",
+      "official_B0_VUS-PR": 0.9409719859446194,
+      "recomputed_B0_VUS-PR": 0.9409719859446194
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::339_UCR_id_37_Sensor_tr_2750_1st_5400",
+      "official_B0_VUS-PR": 0.8842076756170695,
+      "recomputed_B0_VUS-PR": 0.8842076756170695
+    },
+    {
+      "absolute_difference": 5.692061405548898e-17,
+      "both_undefined": false,
+      "id": "TSBADU::341_UCR_id_39_HumanActivity_tr_48812_1st_128430",
+      "official_B0_VUS-PR": 0.0003873748775302,
+      "recomputed_B0_VUS-PR": 0.0003873748775302569
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::344_UCR_id_42_Sensor_tr_2851_1st_5365",
+      "official_B0_VUS-PR": 0.090511238937161,
+      "recomputed_B0_VUS-PR": 0.090511238937161
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::346_UCR_id_44_Medical_tr_7456_1st_17390",
+      "official_B0_VUS-PR": 0.4767663540885171,
+      "recomputed_B0_VUS-PR": 0.47676635408851714
+    },
+    {
+      "absolute_difference": 1.1275702593849246e-17,
+      "both_undefined": false,
+      "id": "TSBADU::349_UCR_id_47_Facility_tr_29954_1st_74900",
+      "official_B0_VUS-PR": 0.0007314736408067,
+      "recomputed_B0_VUS-PR": 0.0007314736408067113
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::355_UCR_id_53_HumanActivity_tr_48750_1st_143411",
+      "official_B0_VUS-PR": 0.1744839348658916,
+      "recomputed_B0_VUS-PR": 0.17448393486589164
+    },
+    {
+      "absolute_difference": 4.336808689942018e-18,
+      "both_undefined": false,
+      "id": "TSBADU::358_UCR_id_56_Facility_tr_10500_1st_29080",
+      "official_B0_VUS-PR": 0.0047320118796516,
+      "recomputed_B0_VUS-PR": 0.0047320118796516045
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::361_UCR_id_59_Medical_tr_3000_1st_7175",
+      "official_B0_VUS-PR": 0.9913953786592704,
+      "recomputed_B0_VUS-PR": 0.9913953786592705
+    },
+    {
+      "absolute_difference": 9.367506770274758e-17,
+      "both_undefined": false,
+      "id": "TSBADU::364_UCR_id_62_Sensor_tr_2833_1st_5988",
+      "official_B0_VUS-PR": 0.0219590375854033,
+      "recomputed_B0_VUS-PR": 0.021959037585403393
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::369_UCR_id_67_Sensor_tr_2750_1st_5400",
+      "official_B0_VUS-PR": 0.8911314879609231,
+      "recomputed_B0_VUS-PR": 0.8911314879609231
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::371_UCR_id_69_Medical_tr_1853_1st_6200",
+      "official_B0_VUS-PR": 0.9063331894659988,
+      "recomputed_B0_VUS-PR": 0.9063331894659988
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::373_UCR_id_71_Sensor_tr_2827_1st_5988",
+      "official_B0_VUS-PR": 0.7804447191378878,
+      "recomputed_B0_VUS-PR": 0.7804447191378878
+    },
+    {
+      "absolute_difference": 1.3877787807814457e-17,
+      "both_undefined": false,
+      "id": "TSBADU::381_UCR_id_79_HumanActivity_tr_16000_1st_31200",
+      "official_B0_VUS-PR": 0.0683727129962127,
+      "recomputed_B0_VUS-PR": 0.06837271299621271
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::382_UCR_id_80_Medical_tr_7500_1st_11800",
+      "official_B0_VUS-PR": 0.8136345683717328,
+      "recomputed_B0_VUS-PR": 0.8136345683717328
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::385_UCR_id_83_Environment_tr_2046_1st_6006",
+      "official_B0_VUS-PR": 0.5768337736918011,
+      "recomputed_B0_VUS-PR": 0.5768337736918011
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::387_UCR_id_85_Environment_tr_2046_1st_5549",
+      "official_B0_VUS-PR": 0.8965237602323789,
+      "recomputed_B0_VUS-PR": 0.8965237602323789
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::391_UCR_id_89_Medical_tr_1875_1st_5759",
+      "official_B0_VUS-PR": 0.8000403187887386,
+      "recomputed_B0_VUS-PR": 0.8000403187887386
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::393_UCR_id_91_Environment_tr_2046_1st_4852",
+      "official_B0_VUS-PR": 0.7331732411237347,
+      "recomputed_B0_VUS-PR": 0.7331732411237347
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::396_UCR_id_94_Medical_tr_1875_1st_5607",
+      "official_B0_VUS-PR": 0.9572128366468824,
+      "recomputed_B0_VUS-PR": 0.9572128366468825
+    },
+    {
+      "absolute_difference": 2.7755575615628914e-17,
+      "both_undefined": false,
+      "id": "TSBADU::400_UCR_id_98_Environment_tr_2046_1st_5391",
+      "official_B0_VUS-PR": 0.1281859210069217,
+      "recomputed_B0_VUS-PR": 0.12818592100692172
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::401_UCR_id_99_HumanActivity_tr_1671_1st_5920",
+      "official_B0_VUS-PR": 0.3406603859690603,
+      "recomputed_B0_VUS-PR": 0.3406603859690603
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::405_UCR_id_103_Sensor_tr_2827_1st_5988",
+      "official_B0_VUS-PR": 0.977913792398142,
+      "recomputed_B0_VUS-PR": 0.977913792398142
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::406_UCR_id_104_Facility_tr_20000_1st_67950",
+      "official_B0_VUS-PR": 0.3030818898316298,
+      "recomputed_B0_VUS-PR": 0.3030818898316298
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::411_UCR_id_109_Environment_tr_2046_1st_4852",
+      "official_B0_VUS-PR": 0.7745901577796984,
+      "recomputed_B0_VUS-PR": 0.7745901577796984
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::415_UCR_id_113_Medical_tr_3000_1st_8612",
+      "official_B0_VUS-PR": 0.9622691760448324,
+      "recomputed_B0_VUS-PR": 0.9622691760448324
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::417_UCR_id_115_Sensor_tr_2750_1st_5400",
+      "official_B0_VUS-PR": 0.8612141890323793,
+      "recomputed_B0_VUS-PR": 0.8612141890323793
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::419_UCR_id_117_Facility_tr_3000_1st_6168",
+      "official_B0_VUS-PR": 0.9229886644350588,
+      "recomputed_B0_VUS-PR": 0.9229886644350589
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::420_UCR_id_118_Facility_tr_13750_1st_52600",
+      "official_B0_VUS-PR": 0.8702187845914094,
+      "recomputed_B0_VUS-PR": 0.8702187845914094
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::421_UCR_id_119_HumanActivity_tr_48750_1st_130700",
+      "official_B0_VUS-PR": 0.2324034859472008,
+      "recomputed_B0_VUS-PR": 0.2324034859472008
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::426_UCR_id_124_Sensor_tr_2827_1st_4711",
+      "official_B0_VUS-PR": 0.538234887974687,
+      "recomputed_B0_VUS-PR": 0.538234887974687
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::430_UCR_id_128_HumanActivity_tr_12500_1st_46500",
+      "official_B0_VUS-PR": 0.0343527760168917,
+      "recomputed_B0_VUS-PR": 0.03435277601689175
+    },
+    {
+      "absolute_difference": 3.469446951953614e-18,
+      "both_undefined": false,
+      "id": "TSBADU::432_UCR_id_130_Facility_tr_23000_1st_26970",
+      "official_B0_VUS-PR": 0.0162969351356149,
+      "recomputed_B0_VUS-PR": 0.016296935135614903
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::436_UCR_id_134_Medical_tr_1875_1st_4526",
+      "official_B0_VUS-PR": 0.7388803863275835,
+      "recomputed_B0_VUS-PR": 0.7388803863275835
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::437_UCR_id_135_Medical_tr_2499_1st_8000",
+      "official_B0_VUS-PR": 0.753549039267475,
+      "recomputed_B0_VUS-PR": 0.753549039267475
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::439_UCR_id_137_HumanActivity_tr_48750_1st_110800",
+      "official_B0_VUS-PR": 0.575672979522573,
+      "recomputed_B0_VUS-PR": 0.575672979522573
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::445_UCR_id_143_Environment_tr_6166_1st_19280",
+      "official_B0_VUS-PR": 0.9078356874335118,
+      "recomputed_B0_VUS-PR": 0.9078356874335118
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::449_UCR_id_147_Sensor_tr_2847_1st_9330",
+      "official_B0_VUS-PR": 0.4042557683129017,
+      "recomputed_B0_VUS-PR": 0.4042557683129017
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::452_UCR_id_150_Facility_tr_10000_1st_35774",
+      "official_B0_VUS-PR": 0.8159071489222717,
+      "recomputed_B0_VUS-PR": 0.8159071489222717
+    },
+    {
+      "absolute_difference": 2.7755575615628914e-17,
+      "both_undefined": false,
+      "id": "TSBADU::459_UCR_id_157_HumanActivity_tr_50000_1st_110260",
+      "official_B0_VUS-PR": 0.2494350579480702,
+      "recomputed_B0_VUS-PR": 0.24943505794807022
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::463_UCR_id_161_Environment_tr_2046_1st_6006",
+      "official_B0_VUS-PR": 0.4337217826077786,
+      "recomputed_B0_VUS-PR": 0.43372178260777866
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::467_UCR_id_165_Environment_tr_6166_1st_19280",
+      "official_B0_VUS-PR": 0.6852514527109052,
+      "recomputed_B0_VUS-PR": 0.6852514527109052
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::471_UCR_id_169_Facility_tr_10000_1st_35774",
+      "official_B0_VUS-PR": 0.1701957570539274,
+      "recomputed_B0_VUS-PR": 0.1701957570539274
+    },
+    {
+      "absolute_difference": 1.951563910473908e-17,
+      "both_undefined": false,
+      "id": "TSBADU::473_UCR_id_171_HumanActivity_tr_2617_1st_7290",
+      "official_B0_VUS-PR": 0.0029606841410932,
+      "recomputed_B0_VUS-PR": 0.0029606841410932195
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::474_UCR_id_172_Environment_tr_2046_1st_6520",
+      "official_B0_VUS-PR": 0.2773756665306178,
+      "recomputed_B0_VUS-PR": 0.27737566653061785
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::493_UCR_id_191_Sensor_tr_2847_1st_9330",
+      "official_B0_VUS-PR": 0.7084967450050754,
+      "recomputed_B0_VUS-PR": 0.7084967450050754
+    },
+    {
+      "absolute_difference": 1.3877787807814457e-17,
+      "both_undefined": false,
+      "id": "TSBADU::494_UCR_id_192_Facility_tr_22500_1st_72150",
+      "official_B0_VUS-PR": 0.0808588717622858,
+      "recomputed_B0_VUS-PR": 0.08085887176228582
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::495_UCR_id_193_Environment_tr_2046_1st_6520",
+      "official_B0_VUS-PR": 0.3541678361651039,
+      "recomputed_B0_VUS-PR": 0.35416783616510394
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::496_UCR_id_194_Environment_tr_2046_1st_5391",
+      "official_B0_VUS-PR": 0.0884321449878324,
+      "recomputed_B0_VUS-PR": 0.0884321449878324
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::499_UCR_id_197_Environment_tr_2046_1st_5703",
+      "official_B0_VUS-PR": 0.5493565285143543,
+      "recomputed_B0_VUS-PR": 0.5493565285143543
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::500_UCR_id_198_Facility_tr_7482_1st_23357",
+      "official_B0_VUS-PR": 0.9808215018452588,
+      "recomputed_B0_VUS-PR": 0.9808215018452587
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::504_UCR_id_202_Environment_tr_2046_1st_5549",
+      "official_B0_VUS-PR": 0.9021613194262984,
+      "recomputed_B0_VUS-PR": 0.9021613194262983
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::506_UCR_id_204_Environment_tr_2046_1st_5549",
+      "official_B0_VUS-PR": 0.8869637601677514,
+      "recomputed_B0_VUS-PR": 0.8869637601677514
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::516_UCR_id_214_HumanActivity_tr_2108_1st_4702",
+      "official_B0_VUS-PR": 0.2931923598254327,
+      "recomputed_B0_VUS-PR": 0.29319235982543274
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::517_UCR_id_215_Facility_tr_7482_1st_24005",
+      "official_B0_VUS-PR": 0.1556311451336326,
+      "recomputed_B0_VUS-PR": 0.15563114513363266
+    },
+    {
+      "absolute_difference": 4.163336342344337e-17,
+      "both_undefined": false,
+      "id": "TSBADU::525_UCR_id_223_Facility_tr_50000_1st_250720",
+      "official_B0_VUS-PR": 0.0983661075639977,
+      "recomputed_B0_VUS-PR": 0.09836610756399775
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::526_UCR_id_224_Sensor_tr_2827_1st_4711",
+      "official_B0_VUS-PR": 0.7799589534543204,
+      "recomputed_B0_VUS-PR": 0.7799589534543204
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::530_UCR_id_228_HumanActivity_tr_16250_1st_38500",
+      "official_B0_VUS-PR": 0.0569321621747462,
+      "recomputed_B0_VUS-PR": 0.056932162174746254
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::531_SMAP_id_1_Sensor_tr_1811_1st_4510",
+      "official_B0_VUS-PR": 0.9657910460301536,
+      "recomputed_B0_VUS-PR": 0.9657910460301536
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::532_SMAP_id_2_Sensor_tr_2075_1st_5550",
+      "official_B0_VUS-PR": 0.7557383231067747,
+      "recomputed_B0_VUS-PR": 0.7557383231067747
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::533_SMAP_id_3_Sensor_tr_2052_1st_5300",
+      "official_B0_VUS-PR": 0.999191194873534,
+      "recomputed_B0_VUS-PR": 0.999191194873534
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::534_SMAP_id_4_Sensor_tr_1968_1st_4370",
+      "official_B0_VUS-PR": 0.9724687273238656,
+      "recomputed_B0_VUS-PR": 0.9724687273238655
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::536_SMAP_id_6_Sensor_tr_2160_1st_5600",
+      "official_B0_VUS-PR": 0.9986906251215116,
+      "recomputed_B0_VUS-PR": 0.9986906251215116
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::537_SMAP_id_7_Sensor_tr_2077_1st_5394",
+      "official_B0_VUS-PR": 0.9905822887777906,
+      "recomputed_B0_VUS-PR": 0.9905822887777906
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::538_SMAP_id_8_Sensor_tr_2007_1st_3650",
+      "official_B0_VUS-PR": 0.980411368541252,
+      "recomputed_B0_VUS-PR": 0.980411368541252
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::539_SMAP_id_9_Sensor_tr_1857_1st_4270",
+      "official_B0_VUS-PR": 0.9987227916384458,
+      "recomputed_B0_VUS-PR": 0.9987227916384458
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::540_SMAP_id_10_Sensor_tr_2051_1st_4575",
+      "official_B0_VUS-PR": 0.9234673676142836,
+      "recomputed_B0_VUS-PR": 0.9234673676142836
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::541_SMAP_id_11_Sensor_tr_1832_1st_5300",
+      "official_B0_VUS-PR": 0.9606867186505144,
+      "recomputed_B0_VUS-PR": 0.9606867186505144
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::542_SMAP_id_12_Sensor_tr_1908_1st_4690",
+      "official_B0_VUS-PR": 1.0,
+      "recomputed_B0_VUS-PR": 1.0
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::544_SMAP_id_14_Sensor_tr_1978_1st_4450",
+      "official_B0_VUS-PR": 0.99698714058299,
+      "recomputed_B0_VUS-PR": 0.9969871405829901
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::545_SMAP_id_15_Sensor_tr_1173_1st_2750",
+      "official_B0_VUS-PR": 0.9983699678850964,
+      "recomputed_B0_VUS-PR": 0.9983699678850965
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::546_SMAP_id_16_Sensor_tr_2117_1st_4770",
+      "official_B0_VUS-PR": 0.943692625818314,
+      "recomputed_B0_VUS-PR": 0.9436926258183139
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::547_SMAP_id_17_Sensor_tr_2133_1st_5400",
+      "official_B0_VUS-PR": 0.8392942387328337,
+      "recomputed_B0_VUS-PR": 0.8392942387328337
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::548_SMAP_id_18_Sensor_tr_2094_1st_5600",
+      "official_B0_VUS-PR": 0.9818561804661288,
+      "recomputed_B0_VUS-PR": 0.9818561804661289
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::549_SMAP_id_19_Sensor_tr_1998_1st_2098",
+      "official_B0_VUS-PR": 0.8947886186068892,
+      "recomputed_B0_VUS-PR": 0.8947886186068892
+    },
+    {
+      "absolute_difference": 2.7755575615628914e-17,
+      "both_undefined": false,
+      "id": "TSBADU::550_SWaT_id_1_Sensor_tr_43700_1st_43800",
+      "official_B0_VUS-PR": 0.0768728959669074,
+      "recomputed_B0_VUS-PR": 0.07687289596690743
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::551_YAHOO_id_1_Synthetic_tr_500_1st_893",
+      "official_B0_VUS-PR": 0.8727147233935473,
+      "recomputed_B0_VUS-PR": 0.8727147233935473
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::552_YAHOO_id_2_Synthetic_tr_500_1st_893",
+      "official_B0_VUS-PR": 0.8676646439530128,
+      "recomputed_B0_VUS-PR": 0.8676646439530128
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::555_YAHOO_id_5_WebService_tr_500_1st_730",
+      "official_B0_VUS-PR": 0.4869551032617379,
+      "recomputed_B0_VUS-PR": 0.4869551032617379
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::558_YAHOO_id_8_WebService_tr_500_1st_1125",
+      "official_B0_VUS-PR": 0.6448739211714002,
+      "recomputed_B0_VUS-PR": 0.6448739211714002
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::562_YAHOO_id_12_Synthetic_tr_500_1st_893",
+      "official_B0_VUS-PR": 0.8900446867906845,
+      "recomputed_B0_VUS-PR": 0.8900446867906845
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::570_YAHOO_id_20_Synthetic_tr_500_1st_658",
+      "official_B0_VUS-PR": 0.9376425292296596,
+      "recomputed_B0_VUS-PR": 0.9376425292296597
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::571_YAHOO_id_21_Synthetic_tr_500_1st_623",
+      "official_B0_VUS-PR": 0.7354563561763514,
+      "recomputed_B0_VUS-PR": 0.7354563561763514
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::579_YAHOO_id_29_WebService_tr_500_1st_1342",
+      "official_B0_VUS-PR": 0.7899663535817834,
+      "recomputed_B0_VUS-PR": 0.7899663535817834
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::603_YAHOO_id_53_Synthetic_tr_500_1st_893",
+      "official_B0_VUS-PR": 0.9466944199800263,
+      "recomputed_B0_VUS-PR": 0.9466944199800265
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::644_YAHOO_id_94_WebService_tr_500_1st_1078",
+      "official_B0_VUS-PR": 0.9713089153631136,
+      "recomputed_B0_VUS-PR": 0.9713089153631137
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::645_YAHOO_id_95_WebService_tr_500_1st_1047",
+      "official_B0_VUS-PR": 0.742796144917734,
+      "recomputed_B0_VUS-PR": 0.742796144917734
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::649_YAHOO_id_99_WebService_tr_500_1st_1386",
+      "official_B0_VUS-PR": 0.9545801853830016,
+      "recomputed_B0_VUS-PR": 0.9545801853830016
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::657_YAHOO_id_107_WebService_tr_500_1st_1260",
+      "official_B0_VUS-PR": 0.9277388857688432,
+      "recomputed_B0_VUS-PR": 0.9277388857688433
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::658_YAHOO_id_108_Synthetic_tr_500_1st_893",
+      "official_B0_VUS-PR": 0.9499334755171336,
+      "recomputed_B0_VUS-PR": 0.9499334755171337
+    },
+    {
+      "absolute_difference": 4.9439619065339e-17,
+      "both_undefined": false,
+      "id": "TSBADU::672_YAHOO_id_122_WebService_tr_500_1st_857",
+      "official_B0_VUS-PR": 0.0047920168382965,
+      "recomputed_B0_VUS-PR": 0.00479201683829655
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::680_YAHOO_id_130_Synthetic_tr_500_1st_893",
+      "official_B0_VUS-PR": 0.884079859927705,
+      "recomputed_B0_VUS-PR": 0.884079859927705
+    },
+    {
+      "absolute_difference": 4.336808689942018e-17,
+      "both_undefined": false,
+      "id": "TSBADU::689_YAHOO_id_139_WebService_tr_500_1st_1073",
+      "official_B0_VUS-PR": 0.0085726327387985,
+      "recomputed_B0_VUS-PR": 0.008572632738798543
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::693_YAHOO_id_143_WebService_tr_500_1st_1003",
+      "official_B0_VUS-PR": 0.4154730297664104,
+      "recomputed_B0_VUS-PR": 0.4154730297664104
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::701_YAHOO_id_151_Synthetic_tr_500_1st_893",
+      "official_B0_VUS-PR": 0.9075343893169596,
+      "recomputed_B0_VUS-PR": 0.9075343893169596
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::723_YAHOO_id_173_WebService_tr_500_1st_1214",
+      "official_B0_VUS-PR": 0.9640370058500984,
+      "recomputed_B0_VUS-PR": 0.9640370058500983
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::724_YAHOO_id_174_WebService_tr_500_1st_1030",
+      "official_B0_VUS-PR": 0.4609688762806542,
+      "recomputed_B0_VUS-PR": 0.4609688762806542
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::734_YAHOO_id_184_WebService_tr_500_1st_768",
+      "official_B0_VUS-PR": 0.9571354119801256,
+      "recomputed_B0_VUS-PR": 0.9571354119801256
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::741_YAHOO_id_191_WebService_tr_500_1st_1114",
+      "official_B0_VUS-PR": 0.5116876412349671,
+      "recomputed_B0_VUS-PR": 0.5116876412349671
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::755_YAHOO_id_205_Synthetic_tr_500_1st_893",
+      "official_B0_VUS-PR": 0.9277388857688432,
+      "recomputed_B0_VUS-PR": 0.9277388857688433
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::762_YAHOO_id_212_WebService_tr_500_1st_1055",
+      "official_B0_VUS-PR": 0.4148292609388615,
+      "recomputed_B0_VUS-PR": 0.4148292609388615
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::780_YAHOO_id_230_Synthetic_tr_500_1st_893",
+      "official_B0_VUS-PR": 0.906556707922002,
+      "recomputed_B0_VUS-PR": 0.9065567079220019
+    },
+    {
+      "absolute_difference": 4.163336342344337e-17,
+      "both_undefined": false,
+      "id": "TSBADU::788_YAHOO_id_238_WebService_tr_500_1st_973",
+      "official_B0_VUS-PR": 0.0802021049942289,
+      "recomputed_B0_VUS-PR": 0.08020210499422895
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::797_YAHOO_id_247_Synthetic_tr_500_1st_893",
+      "official_B0_VUS-PR": 0.3807536285260963,
+      "recomputed_B0_VUS-PR": 0.38075362852609634
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::806_YAHOO_id_256_Synthetic_tr_500_1st_893",
+      "official_B0_VUS-PR": 0.9095363958775928,
+      "recomputed_B0_VUS-PR": 0.9095363958775928
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::807_YAHOO_id_257_WebService_tr_500_1st_1210",
+      "official_B0_VUS-PR": 0.4591678806190927,
+      "recomputed_B0_VUS-PR": 0.45916788061909275
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::810_Exathlon_id_1_Facility_tr_10766_1st_12590",
+      "official_B0_VUS-PR": 0.8206903476346219,
+      "recomputed_B0_VUS-PR": 0.8206903476346219
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::811_Exathlon_id_2_Facility_tr_10766_1st_12590",
+      "official_B0_VUS-PR": 0.8040533069696195,
+      "recomputed_B0_VUS-PR": 0.8040533069696195
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::812_Exathlon_id_3_Facility_tr_10766_1st_12590",
+      "official_B0_VUS-PR": 0.998680084279442,
+      "recomputed_B0_VUS-PR": 0.9986800842794419
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::814_Exathlon_id_5_Facility_tr_10766_1st_12590",
+      "official_B0_VUS-PR": 0.8040533069696195,
+      "recomputed_B0_VUS-PR": 0.8040533069696195
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::815_Exathlon_id_6_Facility_tr_10766_1st_12590",
+      "official_B0_VUS-PR": 0.998680084279442,
+      "recomputed_B0_VUS-PR": 0.9986800842794419
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::816_Exathlon_id_7_Facility_tr_10766_1st_12590",
+      "official_B0_VUS-PR": 0.7891799934744189,
+      "recomputed_B0_VUS-PR": 0.7891799934744189
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::817_Exathlon_id_8_Facility_tr_10766_1st_12590",
+      "official_B0_VUS-PR": 0.2825666112863064,
+      "recomputed_B0_VUS-PR": 0.2825666112863064
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::818_Exathlon_id_9_Facility_tr_11665_1st_13484",
+      "official_B0_VUS-PR": 0.9977414892721304,
+      "recomputed_B0_VUS-PR": 0.9977414892721304
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::819_Exathlon_id_10_Facility_tr_10766_1st_12590",
+      "official_B0_VUS-PR": 0.6364224855890963,
+      "recomputed_B0_VUS-PR": 0.6364224855890963
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::820_Exathlon_id_11_Facility_tr_11665_1st_13484",
+      "official_B0_VUS-PR": 0.8562228781041813,
+      "recomputed_B0_VUS-PR": 0.8562228781041813
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::821_Exathlon_id_12_Facility_tr_6985_1st_7085",
+      "official_B0_VUS-PR": 0.9591696956494614,
+      "recomputed_B0_VUS-PR": 0.9591696956494614
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::822_Exathlon_id_13_Facility_tr_10766_1st_12590",
+      "official_B0_VUS-PR": 0.2825666112863064,
+      "recomputed_B0_VUS-PR": 0.2825666112863064
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::823_Exathlon_id_14_Facility_tr_10766_1st_12590",
+      "official_B0_VUS-PR": 0.874371937648984,
+      "recomputed_B0_VUS-PR": 0.874371937648984
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::824_Exathlon_id_15_Facility_tr_10766_1st_12590",
+      "official_B0_VUS-PR": 0.9628412965259444,
+      "recomputed_B0_VUS-PR": 0.9628412965259443
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::826_Exathlon_id_17_Facility_tr_11665_1st_13484",
+      "official_B0_VUS-PR": 0.8562228781041813,
+      "recomputed_B0_VUS-PR": 0.8562228781041813
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::827_Exathlon_id_18_Facility_tr_10766_1st_12590",
+      "official_B0_VUS-PR": 0.9628412965259444,
+      "recomputed_B0_VUS-PR": 0.9628412965259443
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::828_Exathlon_id_19_Facility_tr_11663_1st_13482",
+      "official_B0_VUS-PR": 0.8238559987657159,
+      "recomputed_B0_VUS-PR": 0.8238559987657159
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::829_Exathlon_id_20_Facility_tr_10766_1st_12590",
+      "official_B0_VUS-PR": 0.7891799934744189,
+      "recomputed_B0_VUS-PR": 0.7891799934744189
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::830_Exathlon_id_21_Facility_tr_10766_1st_12590",
+      "official_B0_VUS-PR": 0.5643115283666158,
+      "recomputed_B0_VUS-PR": 0.5643115283666158
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::831_Exathlon_id_22_Facility_tr_11665_1st_13484",
+      "official_B0_VUS-PR": 0.8562228781041813,
+      "recomputed_B0_VUS-PR": 0.8562228781041813
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::832_Exathlon_id_23_Facility_tr_10766_1st_12590",
+      "official_B0_VUS-PR": 0.7891799934744189,
+      "recomputed_B0_VUS-PR": 0.7891799934744189
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::833_Exathlon_id_24_Facility_tr_10766_1st_12590",
+      "official_B0_VUS-PR": 0.998680084279442,
+      "recomputed_B0_VUS-PR": 0.9986800842794419
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::834_Exathlon_id_25_Facility_tr_11665_1st_13484",
+      "official_B0_VUS-PR": 0.8562228781041813,
+      "recomputed_B0_VUS-PR": 0.8562228781041813
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::835_Exathlon_id_26_Facility_tr_10766_1st_12590",
+      "official_B0_VUS-PR": 0.905865346276919,
+      "recomputed_B0_VUS-PR": 0.905865346276919
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::836_Exathlon_id_27_Facility_tr_10766_1st_12590",
+      "official_B0_VUS-PR": 0.998680084279442,
+      "recomputed_B0_VUS-PR": 0.9986800842794419
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::837_Exathlon_id_28_Facility_tr_8898_1st_8998",
+      "official_B0_VUS-PR": 0.8260281905565088,
+      "recomputed_B0_VUS-PR": 0.8260281905565088
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::838_Exathlon_id_29_Facility_tr_10766_1st_12590",
+      "official_B0_VUS-PR": 0.2825666112863064,
+      "recomputed_B0_VUS-PR": 0.2825666112863064
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::839_Exathlon_id_30_Facility_tr_10766_1st_12590",
+      "official_B0_VUS-PR": 0.7891799934744189,
+      "recomputed_B0_VUS-PR": 0.7891799934744189
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::840_Exathlon_id_31_Facility_tr_10766_1st_12590",
+      "official_B0_VUS-PR": 0.9628412965259444,
+      "recomputed_B0_VUS-PR": 0.9628412965259443
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::841_Exathlon_id_32_Facility_tr_11663_1st_13482",
+      "official_B0_VUS-PR": 0.9838683684641832,
+      "recomputed_B0_VUS-PR": 0.9838683684641832
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::842_OPPORTUNITY_id_1_HumanActivity_tr_7295_1st_27516",
+      "official_B0_VUS-PR": 0.6381403942621215,
+      "recomputed_B0_VUS-PR": 0.6381403942621215
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::843_OPPORTUNITY_id_2_HumanActivity_tr_808_1st_908",
+      "official_B0_VUS-PR": 0.1471279493850209,
+      "recomputed_B0_VUS-PR": 0.1471279493850209
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::844_OPPORTUNITY_id_3_HumanActivity_tr_500_1st_566",
+      "official_B0_VUS-PR": 0.9481092627983424,
+      "recomputed_B0_VUS-PR": 0.9481092627983423
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::845_OPPORTUNITY_id_4_HumanActivity_tr_7295_1st_27516",
+      "official_B0_VUS-PR": 0.8108431474941351,
+      "recomputed_B0_VUS-PR": 0.8108431474941351
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::846_OPPORTUNITY_id_5_HumanActivity_tr_2085_1st_2185",
+      "official_B0_VUS-PR": 0.9037059804196832,
+      "recomputed_B0_VUS-PR": 0.9037059804196833
+    },
+    {
+      "absolute_difference": 2.7755575615628914e-17,
+      "both_undefined": false,
+      "id": "TSBADU::847_OPPORTUNITY_id_6_HumanActivity_tr_808_1st_908",
+      "official_B0_VUS-PR": 0.1554187629026581,
+      "recomputed_B0_VUS-PR": 0.15541876290265813
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::848_OPPORTUNITY_id_7_HumanActivity_tr_1477_1st_1577",
+      "official_B0_VUS-PR": 0.6256344391481723,
+      "recomputed_B0_VUS-PR": 0.6256344391481723
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::849_OPPORTUNITY_id_8_HumanActivity_tr_1100_1st_1200",
+      "official_B0_VUS-PR": 0.9078393443753066,
+      "recomputed_B0_VUS-PR": 0.9078393443753066
+    },
+    {
+      "absolute_difference": 8.326672684688674e-17,
+      "both_undefined": false,
+      "id": "TSBADU::850_OPPORTUNITY_id_9_HumanActivity_tr_895_1st_995",
+      "official_B0_VUS-PR": 0.2081357154274511,
+      "recomputed_B0_VUS-PR": 0.20813571542745118
+    },
+    {
+      "absolute_difference": 8.326672684688674e-17,
+      "both_undefined": false,
+      "id": "TSBADU::851_OPPORTUNITY_id_10_HumanActivity_tr_6213_1st_7311",
+      "official_B0_VUS-PR": 0.1293492010046751,
+      "recomputed_B0_VUS-PR": 0.12934920100467517
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::853_OPPORTUNITY_id_12_HumanActivity_tr_808_1st_908",
+      "official_B0_VUS-PR": 0.3061412778707117,
+      "recomputed_B0_VUS-PR": 0.3061412778707117
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::854_OPPORTUNITY_id_13_HumanActivity_tr_1477_1st_1577",
+      "official_B0_VUS-PR": 0.95948040817367,
+      "recomputed_B0_VUS-PR": 0.95948040817367
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::855_OPPORTUNITY_id_14_HumanActivity_tr_808_1st_908",
+      "official_B0_VUS-PR": 0.0865902602596776,
+      "recomputed_B0_VUS-PR": 0.08659026025967766
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::856_OPPORTUNITY_id_15_HumanActivity_tr_808_1st_908",
+      "official_B0_VUS-PR": 0.4517307746505933,
+      "recomputed_B0_VUS-PR": 0.4517307746505933
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "TSBADU::857_OPPORTUNITY_id_16_HumanActivity_tr_500_1st_566",
+      "official_B0_VUS-PR": 0.9587506013348328,
+      "recomputed_B0_VUS-PR": 0.9587506013348329
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "TSBADU::858_OPPORTUNITY_id_17_HumanActivity_tr_808_1st_908",
+      "official_B0_VUS-PR": 0.2094211756965104,
+      "recomputed_B0_VUS-PR": 0.20942117569651045
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::859_OPPORTUNITY_id_18_HumanActivity_tr_895_1st_995",
+      "official_B0_VUS-PR": 0.3196288280392191,
+      "recomputed_B0_VUS-PR": 0.3196288280392191
+    },
+    {
+      "absolute_difference": 8.326672684688674e-17,
+      "both_undefined": false,
+      "id": "TSBADU::860_OPPORTUNITY_id_19_HumanActivity_tr_808_1st_908",
+      "official_B0_VUS-PR": 0.2230164485269455,
+      "recomputed_B0_VUS-PR": 0.22301644852694558
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::861_OPPORTUNITY_id_20_HumanActivity_tr_2085_1st_2185",
+      "official_B0_VUS-PR": 0.4435052635347918,
+      "recomputed_B0_VUS-PR": 0.4435052635347918
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::862_OPPORTUNITY_id_21_HumanActivity_tr_500_1st_566",
+      "official_B0_VUS-PR": 0.7665221790194198,
+      "recomputed_B0_VUS-PR": 0.7665221790194198
+    },
+    {
+      "absolute_difference": 8.326672684688674e-17,
+      "both_undefined": false,
+      "id": "TSBADU::863_OPPORTUNITY_id_22_HumanActivity_tr_808_1st_908",
+      "official_B0_VUS-PR": 0.1526368391557371,
+      "recomputed_B0_VUS-PR": 0.15263683915573717
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::865_OPPORTUNITY_id_24_HumanActivity_tr_2085_1st_2185",
+      "official_B0_VUS-PR": 0.5165546451082781,
+      "recomputed_B0_VUS-PR": 0.5165546451082781
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::866_OPPORTUNITY_id_25_HumanActivity_tr_6213_1st_7311",
+      "official_B0_VUS-PR": 0.6992319194554498,
+      "recomputed_B0_VUS-PR": 0.6992319194554498
+    },
+    {
+      "absolute_difference": 8.326672684688674e-17,
+      "both_undefined": false,
+      "id": "TSBADU::867_OPPORTUNITY_id_26_HumanActivity_tr_808_1st_908",
+      "official_B0_VUS-PR": 0.0940950883946826,
+      "recomputed_B0_VUS-PR": 0.09409508839468268
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::868_OPPORTUNITY_id_27_HumanActivity_tr_2085_1st_2185",
+      "official_B0_VUS-PR": 0.482894137845852,
+      "recomputed_B0_VUS-PR": 0.482894137845852
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::869_OPPORTUNITY_id_28_HumanActivity_tr_500_1st_566",
+      "official_B0_VUS-PR": 0.9107666970075868,
+      "recomputed_B0_VUS-PR": 0.9107666970075868
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "TSBADU::870_OPPORTUNITY_id_29_HumanActivity_tr_1477_1st_1577",
+      "official_B0_VUS-PR": 0.664215678113142,
+      "recomputed_B0_VUS-PR": 0.664215678113142
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::001_UCR_Anomaly_DISTORTED1sddb40_35000_52000_52620",
+      "official_B0_VUS-PR": 0.6860591110293327,
+      "recomputed_B0_VUS-PR": 0.6860591110293327
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::002_UCR_Anomaly_DISTORTED2sddb40_35000_56600_56900",
+      "official_B0_VUS-PR": 0.6467236584917074,
+      "recomputed_B0_VUS-PR": 0.6467236584917074
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "UCR2021::003_UCR_Anomaly_DISTORTED3sddb40_35000_46600_46900",
+      "official_B0_VUS-PR": 0.9918441274783713,
+      "recomputed_B0_VUS-PR": 0.9918441274783711
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::004_UCR_Anomaly_DISTORTEDBIDMC1_2500_5400_5600",
+      "official_B0_VUS-PR": 0.8911314879609231,
+      "recomputed_B0_VUS-PR": 0.8911314879609231
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::005_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature1_4000_5391_5392",
+      "official_B0_VUS-PR": 0.0884321449878324,
+      "recomputed_B0_VUS-PR": 0.0884321449878324
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::006_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature2_4000_5703_5727",
+      "official_B0_VUS-PR": 0.5310569686761621,
+      "recomputed_B0_VUS-PR": 0.5310569686761621
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::007_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature3_4000_6520_6544",
+      "official_B0_VUS-PR": 0.2773756665306178,
+      "recomputed_B0_VUS-PR": 0.27737566653061785
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "UCR2021::008_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature4_4000_5549_5597",
+      "official_B0_VUS-PR": 0.9021613194262984,
+      "recomputed_B0_VUS-PR": 0.9021613194262983
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::009_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature5_4000_4852_4900",
+      "official_B0_VUS-PR": 0.7745901577796984,
+      "recomputed_B0_VUS-PR": 0.7745901577796984
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::010_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature6_4000_6006_6054",
+      "official_B0_VUS-PR": 0.5768337736918011,
+      "recomputed_B0_VUS-PR": 0.5768337736918011
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::011_UCR_Anomaly_DISTORTEDECG1_10000_11800_12100",
+      "official_B0_VUS-PR": 0.8136345683717328,
+      "recomputed_B0_VUS-PR": 0.8136345683717328
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::012_UCR_Anomaly_DISTORTEDECG2_15000_16000_16100",
+      "official_B0_VUS-PR": 0.2717523873433691,
+      "recomputed_B0_VUS-PR": 0.27175238734336915
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::013_UCR_Anomaly_DISTORTEDECG3_15000_16000_16100",
+      "official_B0_VUS-PR": 0.4712082422903925,
+      "recomputed_B0_VUS-PR": 0.47120824229039254
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::014_UCR_Anomaly_DISTORTEDECG3_8000_17000_17100",
+      "official_B0_VUS-PR": 0.4326765841446189,
+      "recomputed_B0_VUS-PR": 0.43267658414461896
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::015_UCR_Anomaly_DISTORTEDECG4_5000_16800_17100",
+      "official_B0_VUS-PR": 0.2344256336532727,
+      "recomputed_B0_VUS-PR": 0.23442563365327276
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::016_UCR_Anomaly_DISTORTEDECG4_5000_16900_17100",
+      "official_B0_VUS-PR": 0.8567100199750235,
+      "recomputed_B0_VUS-PR": 0.8567100199750235
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "UCR2021::017_UCR_Anomaly_DISTORTEDECG4_5000_17000_17100",
+      "official_B0_VUS-PR": 0.9606829010965368,
+      "recomputed_B0_VUS-PR": 0.9606829010965369
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::018_UCR_Anomaly_DISTORTEDECG4_8000_17000_17100",
+      "official_B0_VUS-PR": 0.6032550766719567,
+      "recomputed_B0_VUS-PR": 0.6032550766719567
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "UCR2021::019_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z1_5000_6168_6212",
+      "official_B0_VUS-PR": 0.9229886644350588,
+      "recomputed_B0_VUS-PR": 0.9229886644350589
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "UCR2021::020_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z2_5000_7175_7388",
+      "official_B0_VUS-PR": 0.9544580730610625,
+      "recomputed_B0_VUS-PR": 0.9544580730610623
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "UCR2021::021_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z3_5000_5948_5993",
+      "official_B0_VUS-PR": 0.9641127980016804,
+      "recomputed_B0_VUS-PR": 0.9641127980016803
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::022_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z4_4000_6527_6645",
+      "official_B0_VUS-PR": 0.2496419146204733,
+      "recomputed_B0_VUS-PR": 0.24964191462047336
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::023_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z5_5000_8612_8716",
+      "official_B0_VUS-PR": 0.9622691760448324,
+      "recomputed_B0_VUS-PR": 0.9622691760448324
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::024_UCR_Anomaly_DISTORTEDInternalBleeding10_3200_4526_4556",
+      "official_B0_VUS-PR": 0.7388803863275835,
+      "recomputed_B0_VUS-PR": 0.7388803863275835
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "UCR2021::025_UCR_Anomaly_DISTORTEDInternalBleeding14_2800_5607_5634",
+      "official_B0_VUS-PR": 0.9572128366468824,
+      "recomputed_B0_VUS-PR": 0.9572128366468825
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::026_UCR_Anomaly_DISTORTEDInternalBleeding15_1700_5684_5854",
+      "official_B0_VUS-PR": 0.8974364672044105,
+      "recomputed_B0_VUS-PR": 0.8974364672044105
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::027_UCR_Anomaly_DISTORTEDInternalBleeding16_1200_4187_4199",
+      "official_B0_VUS-PR": 0.9445493000698496,
+      "recomputed_B0_VUS-PR": 0.9445493000698496
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::028_UCR_Anomaly_DISTORTEDInternalBleeding17_1600_3198_3309",
+      "official_B0_VUS-PR": 0.9990843415604947,
+      "recomputed_B0_VUS-PR": 0.9990843415604947
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "UCR2021::029_UCR_Anomaly_DISTORTEDInternalBleeding18_2300_4485_4587",
+      "official_B0_VUS-PR": 0.9981733575379992,
+      "recomputed_B0_VUS-PR": 0.9981733575379991
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::030_UCR_Anomaly_DISTORTEDInternalBleeding19_3000_4187_4197",
+      "official_B0_VUS-PR": 0.9176278790620404,
+      "recomputed_B0_VUS-PR": 0.9176278790620404
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::031_UCR_Anomaly_DISTORTEDInternalBleeding20_2700_5759_5919",
+      "official_B0_VUS-PR": 0.8000403187887386,
+      "recomputed_B0_VUS-PR": 0.8000403187887386
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::032_UCR_Anomaly_DISTORTEDInternalBleeding4_1000_4675_5033",
+      "official_B0_VUS-PR": 0.6751223759566622,
+      "recomputed_B0_VUS-PR": 0.6751223759566622
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::033_UCR_Anomaly_DISTORTEDInternalBleeding5_4000_6200_6370",
+      "official_B0_VUS-PR": 0.6618924072618919,
+      "recomputed_B0_VUS-PR": 0.6618924072618919
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::034_UCR_Anomaly_DISTORTEDInternalBleeding6_1500_3474_3629",
+      "official_B0_VUS-PR": 0.574440436754034,
+      "recomputed_B0_VUS-PR": 0.574440436754034
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::035_UCR_Anomaly_DISTORTEDInternalBleeding8_2500_5865_5974",
+      "official_B0_VUS-PR": 0.4826876499406811,
+      "recomputed_B0_VUS-PR": 0.48268764994068114
+    },
+    {
+      "absolute_difference": 6.938893903907228e-17,
+      "both_undefined": false,
+      "id": "UCR2021::036_UCR_Anomaly_DISTORTEDInternalBleeding9_4200_6599_6681",
+      "official_B0_VUS-PR": 0.0101856429680264,
+      "recomputed_B0_VUS-PR": 0.01018564296802647
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::037_UCR_Anomaly_DISTORTEDLab2Cmac011215EPG1_5000_17210_17260",
+      "official_B0_VUS-PR": 0.5350442546941505,
+      "recomputed_B0_VUS-PR": 0.5350442546941505
+    },
+    {
+      "absolute_difference": 1.734723475976807e-17,
+      "both_undefined": false,
+      "id": "UCR2021::038_UCR_Anomaly_DISTORTEDLab2Cmac011215EPG2_5000_27862_27932",
+      "official_B0_VUS-PR": 0.0194243221796098,
+      "recomputed_B0_VUS-PR": 0.019424322179609817
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::039_UCR_Anomaly_DISTORTEDLab2Cmac011215EPG3_5000_16390_16420",
+      "official_B0_VUS-PR": 0.3707374620498008,
+      "recomputed_B0_VUS-PR": 0.37073746204980085
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::040_UCR_Anomaly_DISTORTEDLab2Cmac011215EPG4_6000_17390_17520",
+      "official_B0_VUS-PR": 0.4675859729419621,
+      "recomputed_B0_VUS-PR": 0.4675859729419621
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::041_UCR_Anomaly_DISTORTEDLab2Cmac011215EPG5_7000_17390_17520",
+      "official_B0_VUS-PR": 0.4767663540885171,
+      "recomputed_B0_VUS-PR": 0.47676635408851714
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::042_UCR_Anomaly_DISTORTEDLab2Cmac011215EPG6_7000_12190_12420",
+      "official_B0_VUS-PR": 0.9917691939510502,
+      "recomputed_B0_VUS-PR": 0.9917691939510502
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::043_UCR_Anomaly_DISTORTEDMesoplodonDensirostris_10000_19280_19440",
+      "official_B0_VUS-PR": 0.9078356874335118,
+      "recomputed_B0_VUS-PR": 0.9078356874335118
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::044_UCR_Anomaly_DISTORTEDPowerDemand1_9000_18485_18821",
+      "official_B0_VUS-PR": 0.9824634517724252,
+      "recomputed_B0_VUS-PR": 0.9824634517724252
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::045_UCR_Anomaly_DISTORTEDPowerDemand2_14000_23357_23717",
+      "official_B0_VUS-PR": 0.9118943317998222,
+      "recomputed_B0_VUS-PR": 0.9118943317998222
+    },
+    {
+      "absolute_difference": 3.469446951953614e-18,
+      "both_undefined": false,
+      "id": "UCR2021::046_UCR_Anomaly_DISTORTEDPowerDemand3_16000_23405_23477",
+      "official_B0_VUS-PR": 0.0146745459629258,
+      "recomputed_B0_VUS-PR": 0.014674545962925804
+    },
+    {
+      "absolute_difference": 2.7755575615628914e-17,
+      "both_undefined": false,
+      "id": "UCR2021::047_UCR_Anomaly_DISTORTEDPowerDemand4_18000_24005_24077",
+      "official_B0_VUS-PR": 0.0735256219881611,
+      "recomputed_B0_VUS-PR": 0.07352562198816112
+    },
+    {
+      "absolute_difference": 9.367506770274758e-17,
+      "both_undefined": false,
+      "id": "UCR2021::048_UCR_Anomaly_DISTORTEDTkeepFifthMARS_3500_5988_6085",
+      "official_B0_VUS-PR": 0.0219590375854033,
+      "recomputed_B0_VUS-PR": 0.021959037585403393
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::049_UCR_Anomaly_DISTORTEDTkeepFirstMARS_3500_5365_5380",
+      "official_B0_VUS-PR": 0.090511238937161,
+      "recomputed_B0_VUS-PR": 0.090511238937161
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::050_UCR_Anomaly_DISTORTEDTkeepForthMARS_3500_5988_6085",
+      "official_B0_VUS-PR": 0.7804447191378878,
+      "recomputed_B0_VUS-PR": 0.7804447191378878
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::051_UCR_Anomaly_DISTORTEDTkeepSecondMARS_3500_9330_9340",
+      "official_B0_VUS-PR": 0.4042557683129017,
+      "recomputed_B0_VUS-PR": 0.4042557683129017
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::052_UCR_Anomaly_DISTORTEDTkeepThirdMARS_3500_4711_4809",
+      "official_B0_VUS-PR": 0.7799589534543204,
+      "recomputed_B0_VUS-PR": 0.7799589534543204
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::053_UCR_Anomaly_DISTORTEDWalkingAceleration1_1500_2764_2995",
+      "official_B0_VUS-PR": 0.904872025938485,
+      "recomputed_B0_VUS-PR": 0.904872025938485
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::054_UCR_Anomaly_DISTORTEDWalkingAceleration5_2700_5920_5979",
+      "official_B0_VUS-PR": 0.3103198794093687,
+      "recomputed_B0_VUS-PR": 0.3103198794093687
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::055_UCR_Anomaly_DISTORTEDapneaecg2_10000_20950_21100",
+      "official_B0_VUS-PR": 0.7285767261792775,
+      "recomputed_B0_VUS-PR": 0.7285767261792775
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::056_UCR_Anomaly_DISTORTEDapneaecg3_5000_11111_11211",
+      "official_B0_VUS-PR": 0.7395718714300633,
+      "recomputed_B0_VUS-PR": 0.7395718714300633
+    },
+    {
+      "absolute_difference": 1.3877787807814457e-17,
+      "both_undefined": false,
+      "id": "UCR2021::057_UCR_Anomaly_DISTORTEDapneaecg4_6000_16000_16100",
+      "official_B0_VUS-PR": 0.0696489934457618,
+      "recomputed_B0_VUS-PR": 0.06964899344576181
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::058_UCR_Anomaly_DISTORTEDapneaecg_10000_12240_12308",
+      "official_B0_VUS-PR": 0.2758855530210367,
+      "recomputed_B0_VUS-PR": 0.27588555302103673
+    },
+    {
+      "absolute_difference": 3.469446951953614e-17,
+      "both_undefined": false,
+      "id": "UCR2021::059_UCR_Anomaly_DISTORTEDgait1_20000_38500_38800",
+      "official_B0_VUS-PR": 0.0400015356724289,
+      "recomputed_B0_VUS-PR": 0.04000153567242894
+    },
+    {
+      "absolute_difference": 6.938893903907228e-17,
+      "both_undefined": false,
+      "id": "UCR2021::060_UCR_Anomaly_DISTORTEDgait2_22000_46500_46800",
+      "official_B0_VUS-PR": 0.033936878046402,
+      "recomputed_B0_VUS-PR": 0.033936878046402066
+    },
+    {
+      "absolute_difference": 7.632783294297951e-17,
+      "both_undefined": false,
+      "id": "UCR2021::061_UCR_Anomaly_DISTORTEDgait3_24500_59900_60500",
+      "official_B0_VUS-PR": 0.0209569189398235,
+      "recomputed_B0_VUS-PR": 0.020956918939823575
+    },
+    {
+      "absolute_difference": 8.326672684688674e-17,
+      "both_undefined": false,
+      "id": "UCR2021::062_UCR_Anomaly_DISTORTEDgaitHunt1_18500_33070_33180",
+      "official_B0_VUS-PR": 0.1573151302917153,
+      "recomputed_B0_VUS-PR": 0.15731513029171537
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::063_UCR_Anomaly_DISTORTEDgaitHunt2_18500_31200_31850",
+      "official_B0_VUS-PR": 0.155032373989479,
+      "recomputed_B0_VUS-PR": 0.15503237398947906
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::064_UCR_Anomaly_DISTORTEDgaitHunt3_23400_38400_39200",
+      "official_B0_VUS-PR": 0.149729431762939,
+      "recomputed_B0_VUS-PR": 0.149729431762939
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::065_UCR_Anomaly_DISTORTEDinsectEPG1_3000_7000_7030",
+      "official_B0_VUS-PR": 0.4278032664929374,
+      "recomputed_B0_VUS-PR": 0.4278032664929374
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::066_UCR_Anomaly_DISTORTEDinsectEPG2_3700_8000_8025",
+      "official_B0_VUS-PR": 0.753549039267475,
+      "recomputed_B0_VUS-PR": 0.753549039267475
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "UCR2021::067_UCR_Anomaly_DISTORTEDinsectEPG3_5200_7000_7050",
+      "official_B0_VUS-PR": 0.9417178676797712,
+      "recomputed_B0_VUS-PR": 0.9417178676797713
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::068_UCR_Anomaly_DISTORTEDinsectEPG4_1300_6508_6558",
+      "official_B0_VUS-PR": 0.6426234614914884,
+      "recomputed_B0_VUS-PR": 0.6426234614914884
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::069_UCR_Anomaly_DISTORTEDinsectEPG5_3200_8500_8501",
+      "official_B0_VUS-PR": 0.2487705341207536,
+      "recomputed_B0_VUS-PR": 0.2487705341207536
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::070_UCR_Anomaly_DISTORTEDltstdbs30791AI_17555_52600_52800",
+      "official_B0_VUS-PR": 0.463530784713637,
+      "recomputed_B0_VUS-PR": 0.463530784713637
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::071_UCR_Anomaly_DISTORTEDltstdbs30791AS_23000_52600_52800",
+      "official_B0_VUS-PR": 0.8971338912879537,
+      "recomputed_B0_VUS-PR": 0.8971338912879537
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::072_UCR_Anomaly_DISTORTEDltstdbs30791ES_20000_52600_52800",
+      "official_B0_VUS-PR": 0.4478101204950946,
+      "recomputed_B0_VUS-PR": 0.44781012049509467
+    },
+    {
+      "absolute_difference": 3.469446951953614e-17,
+      "both_undefined": false,
+      "id": "UCR2021::073_UCR_Anomaly_DISTORTEDpark3m_60000_72150_72495",
+      "official_B0_VUS-PR": 0.0142039418328567,
+      "recomputed_B0_VUS-PR": 0.014203941832856734
+    },
+    {
+      "absolute_difference": 4.163336342344337e-17,
+      "both_undefined": false,
+      "id": "UCR2021::074_UCR_Anomaly_DISTORTEDqtdbSel1005V_4000_12400_12800",
+      "official_B0_VUS-PR": 0.0292140656324966,
+      "recomputed_B0_VUS-PR": 0.029214065632496643
+    },
+    {
+      "absolute_difference": 4.163336342344337e-17,
+      "both_undefined": false,
+      "id": "UCR2021::075_UCR_Anomaly_DISTORTEDqtdbSel100MLII_4000_13400_13800",
+      "official_B0_VUS-PR": 0.0727326861651477,
+      "recomputed_B0_VUS-PR": 0.07273268616514775
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::076_UCR_Anomaly_DISTORTEDresperation10_48000_130700_131880",
+      "official_B0_VUS-PR": 0.2324034859472008,
+      "recomputed_B0_VUS-PR": 0.2324034859472008
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::077_UCR_Anomaly_DISTORTEDresperation11_58000_110800_110801",
+      "official_B0_VUS-PR": 0.575672979522573,
+      "recomputed_B0_VUS-PR": 0.575672979522573
+    },
+    {
+      "absolute_difference": 4.163336342344337e-17,
+      "both_undefined": false,
+      "id": "UCR2021::078_UCR_Anomaly_DISTORTEDresperation1_100000_110260_110412",
+      "official_B0_VUS-PR": 0.0919867331046638,
+      "recomputed_B0_VUS-PR": 0.09198673310466385
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": true,
+      "id": "UCR2021::079_UCR_Anomaly_DISTORTEDresperation2_30000_168250_168250",
+      "official_B0_VUS-PR": NaN,
+      "recomputed_B0_VUS-PR": NaN
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::080_UCR_Anomaly_DISTORTEDresperation2_30000_168250_168251",
+      "official_B0_VUS-PR": 2.329561607300307e-05,
+      "recomputed_B0_VUS-PR": 2.329561607300307e-05
+    },
+    {
+      "absolute_difference": 1.6940658945086007e-21,
+      "both_undefined": false,
+      "id": "UCR2021::081_UCR_Anomaly_DISTORTEDresperation3_45000_158250_158251",
+      "official_B0_VUS-PR": 1.3947850587141656e-05,
+      "recomputed_B0_VUS-PR": 1.3947850587141657e-05
+    },
+    {
+      "absolute_difference": 5.692061405548898e-17,
+      "both_undefined": false,
+      "id": "UCR2021::082_UCR_Anomaly_DISTORTEDresperation4_70000_128430_128431",
+      "official_B0_VUS-PR": 0.0003873748775302,
+      "recomputed_B0_VUS-PR": 0.0003873748775302569
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::083_UCR_Anomaly_DISTORTEDresperation9_38000_143411_143511",
+      "official_B0_VUS-PR": 0.1744839348658916,
+      "recomputed_B0_VUS-PR": 0.17448393486589164
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::084_UCR_Anomaly_DISTORTEDs20101mML2_12000_35774_35874",
+      "official_B0_VUS-PR": 0.775307645812213,
+      "recomputed_B0_VUS-PR": 0.775307645812213
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::085_UCR_Anomaly_DISTORTEDs20101m_10000_35774_35874",
+      "official_B0_VUS-PR": 0.190828159298154,
+      "recomputed_B0_VUS-PR": 0.190828159298154
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::086_UCR_Anomaly_DISTORTEDsddb49_20000_67950_68200",
+      "official_B0_VUS-PR": 0.1649554586170076,
+      "recomputed_B0_VUS-PR": 0.1649554586170076
+    },
+    {
+      "absolute_difference": 2.0816681711721685e-17,
+      "both_undefined": false,
+      "id": "UCR2021::087_UCR_Anomaly_DISTORTEDsel840mECG1_17000_51370_51740",
+      "official_B0_VUS-PR": 0.0529258013318157,
+      "recomputed_B0_VUS-PR": 0.05292580133181572
+    },
+    {
+      "absolute_difference": 7.632783294297951e-17,
+      "both_undefined": false,
+      "id": "UCR2021::088_UCR_Anomaly_DISTORTEDsel840mECG2_20000_49370_49740",
+      "official_B0_VUS-PR": 0.0328747077136703,
+      "recomputed_B0_VUS-PR": 0.032874707713670376
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::089_UCR_Anomaly_DISTORTEDtiltAPB1_100000_114283_114350",
+      "official_B0_VUS-PR": 0.1880474837579224,
+      "recomputed_B0_VUS-PR": 0.1880474837579224
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::090_UCR_Anomaly_DISTORTEDtiltAPB2_50000_124159_124985",
+      "official_B0_VUS-PR": 0.2333428735611591,
+      "recomputed_B0_VUS-PR": 0.2333428735611591
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::091_UCR_Anomaly_DISTORTEDtiltAPB3_40000_114000_114370",
+      "official_B0_VUS-PR": 0.4151723084597917,
+      "recomputed_B0_VUS-PR": 0.4151723084597917
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::092_UCR_Anomaly_DISTORTEDtiltAPB4_20000_67995_67996",
+      "official_B0_VUS-PR": 0.6568620782856529,
+      "recomputed_B0_VUS-PR": 0.6568620782856529
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::093_UCR_Anomaly_NOISE1sddb40_35000_52000_52620",
+      "official_B0_VUS-PR": 0.6537099956206018,
+      "recomputed_B0_VUS-PR": 0.6537099956206018
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::094_UCR_Anomaly_NOISEBIDMC1_2500_5400_5600",
+      "official_B0_VUS-PR": 0.8612141890323793,
+      "recomputed_B0_VUS-PR": 0.8612141890323793
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::095_UCR_Anomaly_NOISECIMIS44AirTemperature4_4000_5549_5597",
+      "official_B0_VUS-PR": 0.8869637601677514,
+      "recomputed_B0_VUS-PR": 0.8869637601677514
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::096_UCR_Anomaly_NOISEECG4_5000_16900_17100",
+      "official_B0_VUS-PR": 0.9486731611569622,
+      "recomputed_B0_VUS-PR": 0.9486731611569622
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::097_UCR_Anomaly_NOISEGP711MarkerLFM5z3_5000_5948_5993",
+      "official_B0_VUS-PR": 0.9859467197081384,
+      "recomputed_B0_VUS-PR": 0.9859467197081384
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::098_UCR_Anomaly_NOISEInternalBleeding16_1200_4187_4199",
+      "official_B0_VUS-PR": 0.740983058976834,
+      "recomputed_B0_VUS-PR": 0.740983058976834
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::099_UCR_Anomaly_NOISEInternalBleeding6_1500_3474_3629",
+      "official_B0_VUS-PR": 0.7469954931521026,
+      "recomputed_B0_VUS-PR": 0.7469954931521026
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::100_UCR_Anomaly_NOISELab2Cmac011215EPG1_5000_17210_17260",
+      "official_B0_VUS-PR": 0.5386123970926388,
+      "recomputed_B0_VUS-PR": 0.5386123970926388
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::101_UCR_Anomaly_NOISELab2Cmac011215EPG4_6000_17390_17520",
+      "official_B0_VUS-PR": 0.4777024923523096,
+      "recomputed_B0_VUS-PR": 0.47770249235230966
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::102_UCR_Anomaly_NOISEMesoplodonDensirostris_10000_19280_19440",
+      "official_B0_VUS-PR": 0.6852514527109052,
+      "recomputed_B0_VUS-PR": 0.6852514527109052
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::103_UCR_Anomaly_NOISETkeepThirdMARS_3500_4711_4809",
+      "official_B0_VUS-PR": 0.538234887974687,
+      "recomputed_B0_VUS-PR": 0.538234887974687
+    },
+    {
+      "absolute_difference": 1.3877787807814457e-17,
+      "both_undefined": false,
+      "id": "UCR2021::104_UCR_Anomaly_NOISEapneaecg4_6000_16000_16100",
+      "official_B0_VUS-PR": 0.0271350623221445,
+      "recomputed_B0_VUS-PR": 0.027135062322144514
+    },
+    {
+      "absolute_difference": 1.734723475976807e-18,
+      "both_undefined": false,
+      "id": "UCR2021::105_UCR_Anomaly_NOISEgait3_24500_59900_60500",
+      "official_B0_VUS-PR": 0.0123970004056466,
+      "recomputed_B0_VUS-PR": 0.012397000405646601
+    },
+    {
+      "absolute_difference": 1.3877787807814457e-17,
+      "both_undefined": false,
+      "id": "UCR2021::106_UCR_Anomaly_NOISEgaitHunt2_18500_31200_31850",
+      "official_B0_VUS-PR": 0.0683727129962127,
+      "recomputed_B0_VUS-PR": 0.06837271299621271
+    },
+    {
+      "absolute_difference": 2.7755575615628914e-17,
+      "both_undefined": false,
+      "id": "UCR2021::107_UCR_Anomaly_NOISEinsectEPG3_5200_7000_7050",
+      "official_B0_VUS-PR": 0.0185815086171808,
+      "recomputed_B0_VUS-PR": 0.018581508617180827
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": true,
+      "id": "UCR2021::108_UCR_Anomaly_NOISEresperation2_30000_168250_168250",
+      "official_B0_VUS-PR": NaN,
+      "recomputed_B0_VUS-PR": NaN
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::109_UCR_Anomaly_1sddb40_35000_52000_52620",
+      "official_B0_VUS-PR": 0.6846083594103282,
+      "recomputed_B0_VUS-PR": 0.6846083594103282
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "UCR2021::110_UCR_Anomaly_2sddb40_35000_56600_56900",
+      "official_B0_VUS-PR": 0.9015374908391324,
+      "recomputed_B0_VUS-PR": 0.9015374908391325
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::111_UCR_Anomaly_3sddb40_35000_46600_46900",
+      "official_B0_VUS-PR": 0.9913262000593314,
+      "recomputed_B0_VUS-PR": 0.9913262000593314
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::112_UCR_Anomaly_BIDMC1_2500_5400_5600",
+      "official_B0_VUS-PR": 0.8842076756170695,
+      "recomputed_B0_VUS-PR": 0.8842076756170695
+    },
+    {
+      "absolute_difference": 2.7755575615628914e-17,
+      "both_undefined": false,
+      "id": "UCR2021::113_UCR_Anomaly_CIMIS44AirTemperature1_4000_5391_5392",
+      "official_B0_VUS-PR": 0.1281859210069217,
+      "recomputed_B0_VUS-PR": 0.12818592100692172
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::114_UCR_Anomaly_CIMIS44AirTemperature2_4000_5703_5727",
+      "official_B0_VUS-PR": 0.5493565285143543,
+      "recomputed_B0_VUS-PR": 0.5493565285143543
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::115_UCR_Anomaly_CIMIS44AirTemperature3_4000_6520_6544",
+      "official_B0_VUS-PR": 0.3541678361651039,
+      "recomputed_B0_VUS-PR": 0.35416783616510394
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::116_UCR_Anomaly_CIMIS44AirTemperature4_4000_5549_5597",
+      "official_B0_VUS-PR": 0.8965237602323789,
+      "recomputed_B0_VUS-PR": 0.8965237602323789
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::117_UCR_Anomaly_CIMIS44AirTemperature5_4000_4852_4900",
+      "official_B0_VUS-PR": 0.7331732411237347,
+      "recomputed_B0_VUS-PR": 0.7331732411237347
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::118_UCR_Anomaly_CIMIS44AirTemperature6_4000_6006_6054",
+      "official_B0_VUS-PR": 0.4337217826077786,
+      "recomputed_B0_VUS-PR": 0.43372178260777866
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::119_UCR_Anomaly_ECG1_10000_11800_12100",
+      "official_B0_VUS-PR": 0.8915483384640475,
+      "recomputed_B0_VUS-PR": 0.8915483384640475
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::120_UCR_Anomaly_ECG2_15000_16000_16100",
+      "official_B0_VUS-PR": 0.6353808394394406,
+      "recomputed_B0_VUS-PR": 0.6353808394394406
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::121_UCR_Anomaly_ECG3_15000_16000_16100",
+      "official_B0_VUS-PR": 0.7586500507536882,
+      "recomputed_B0_VUS-PR": 0.7586500507536882
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::122_UCR_Anomaly_ECG3_8000_17000_17100",
+      "official_B0_VUS-PR": 0.7162930561238408,
+      "recomputed_B0_VUS-PR": 0.7162930561238408
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::123_UCR_Anomaly_ECG4_5000_16800_17100",
+      "official_B0_VUS-PR": 0.4250891162759728,
+      "recomputed_B0_VUS-PR": 0.4250891162759728
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "UCR2021::124_UCR_Anomaly_ECG4_5000_16900_17100",
+      "official_B0_VUS-PR": 0.9460368076420312,
+      "recomputed_B0_VUS-PR": 0.9460368076420311
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "UCR2021::125_UCR_Anomaly_ECG4_5000_17000_17100",
+      "official_B0_VUS-PR": 0.9606829010965368,
+      "recomputed_B0_VUS-PR": 0.9606829010965369
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::126_UCR_Anomaly_ECG4_8000_17000_17100",
+      "official_B0_VUS-PR": 0.8605946656012787,
+      "recomputed_B0_VUS-PR": 0.8605946656012787
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::127_UCR_Anomaly_GP711MarkerLFM5z1_5000_6168_6212",
+      "official_B0_VUS-PR": 0.8426926017932466,
+      "recomputed_B0_VUS-PR": 0.8426926017932466
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "UCR2021::128_UCR_Anomaly_GP711MarkerLFM5z2_5000_7175_7388",
+      "official_B0_VUS-PR": 0.9913953786592704,
+      "recomputed_B0_VUS-PR": 0.9913953786592705
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::129_UCR_Anomaly_GP711MarkerLFM5z3_5000_5948_5993",
+      "official_B0_VUS-PR": 0.9564194885843518,
+      "recomputed_B0_VUS-PR": 0.9564194885843518
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::130_UCR_Anomaly_GP711MarkerLFM5z4_4000_6527_6645",
+      "official_B0_VUS-PR": 0.9693826760481696,
+      "recomputed_B0_VUS-PR": 0.9693826760481696
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "UCR2021::131_UCR_Anomaly_GP711MarkerLFM5z5_5000_8612_8716",
+      "official_B0_VUS-PR": 0.9590978224940316,
+      "recomputed_B0_VUS-PR": 0.9590978224940317
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::132_UCR_Anomaly_InternalBleeding10_3200_4526_4556",
+      "official_B0_VUS-PR": 0.9643612510164264,
+      "recomputed_B0_VUS-PR": 0.9643612510164264
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "UCR2021::133_UCR_Anomaly_InternalBleeding14_2800_5607_5634",
+      "official_B0_VUS-PR": 0.978370560175716,
+      "recomputed_B0_VUS-PR": 0.9783705601757159
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "UCR2021::134_UCR_Anomaly_InternalBleeding15_1700_5684_5854",
+      "official_B0_VUS-PR": 0.9504623149533504,
+      "recomputed_B0_VUS-PR": 0.9504623149533505
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::135_UCR_Anomaly_InternalBleeding16_1200_4187_4199",
+      "official_B0_VUS-PR": 0.9264204267790233,
+      "recomputed_B0_VUS-PR": 0.9264204267790233
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::136_UCR_Anomaly_InternalBleeding17_1600_3198_3309",
+      "official_B0_VUS-PR": 0.9990602867023172,
+      "recomputed_B0_VUS-PR": 0.9990602867023172
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::137_UCR_Anomaly_InternalBleeding18_2300_4485_4587",
+      "official_B0_VUS-PR": 0.9982510845872644,
+      "recomputed_B0_VUS-PR": 0.9982510845872644
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "UCR2021::138_UCR_Anomaly_InternalBleeding19_3000_4187_4197",
+      "official_B0_VUS-PR": 0.9117598404767768,
+      "recomputed_B0_VUS-PR": 0.9117598404767769
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "UCR2021::139_UCR_Anomaly_InternalBleeding20_2700_5759_5919",
+      "official_B0_VUS-PR": 0.9589344671285824,
+      "recomputed_B0_VUS-PR": 0.9589344671285825
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::140_UCR_Anomaly_InternalBleeding4_1000_4675_5033",
+      "official_B0_VUS-PR": 0.7339915946074085,
+      "recomputed_B0_VUS-PR": 0.7339915946074085
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::141_UCR_Anomaly_InternalBleeding5_4000_6200_6370",
+      "official_B0_VUS-PR": 0.9063331894659988,
+      "recomputed_B0_VUS-PR": 0.9063331894659988
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::142_UCR_Anomaly_InternalBleeding6_1500_3474_3629",
+      "official_B0_VUS-PR": 0.8285094726003576,
+      "recomputed_B0_VUS-PR": 0.8285094726003576
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::143_UCR_Anomaly_InternalBleeding8_2500_5865_5974",
+      "official_B0_VUS-PR": 0.9590866688669492,
+      "recomputed_B0_VUS-PR": 0.9590866688669492
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::144_UCR_Anomaly_InternalBleeding9_4200_6599_6681",
+      "official_B0_VUS-PR": 0.7080576460533936,
+      "recomputed_B0_VUS-PR": 0.7080576460533936
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::145_UCR_Anomaly_Lab2Cmac011215EPG1_5000_17210_17260",
+      "official_B0_VUS-PR": 0.5350442546941505,
+      "recomputed_B0_VUS-PR": 0.5350442546941505
+    },
+    {
+      "absolute_difference": 8.847089727481716e-17,
+      "both_undefined": false,
+      "id": "UCR2021::146_UCR_Anomaly_Lab2Cmac011215EPG2_5000_27862_27932",
+      "official_B0_VUS-PR": 0.008671294391934,
+      "recomputed_B0_VUS-PR": 0.008671294391934089
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::147_UCR_Anomaly_Lab2Cmac011215EPG3_5000_16390_16420",
+      "official_B0_VUS-PR": 0.375344610466387,
+      "recomputed_B0_VUS-PR": 0.375344610466387
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::148_UCR_Anomaly_Lab2Cmac011215EPG4_6000_17390_17520",
+      "official_B0_VUS-PR": 0.522211012997324,
+      "recomputed_B0_VUS-PR": 0.522211012997324
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::149_UCR_Anomaly_Lab2Cmac011215EPG5_7000_17390_17520",
+      "official_B0_VUS-PR": 0.467328550204831,
+      "recomputed_B0_VUS-PR": 0.467328550204831
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::150_UCR_Anomaly_Lab2Cmac011215EPG6_7000_12190_12420",
+      "official_B0_VUS-PR": 0.9917691939510502,
+      "recomputed_B0_VUS-PR": 0.9917691939510502
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::151_UCR_Anomaly_MesoplodonDensirostris_10000_19280_19440",
+      "official_B0_VUS-PR": 0.7714875899463778,
+      "recomputed_B0_VUS-PR": 0.7714875899463778
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "UCR2021::152_UCR_Anomaly_PowerDemand1_9000_18485_18821",
+      "official_B0_VUS-PR": 0.978461113217154,
+      "recomputed_B0_VUS-PR": 0.9784611132171541
+    },
+    {
+      "absolute_difference": 1.1102230246251565e-16,
+      "both_undefined": false,
+      "id": "UCR2021::153_UCR_Anomaly_PowerDemand2_14000_23357_23717",
+      "official_B0_VUS-PR": 0.9808215018452588,
+      "recomputed_B0_VUS-PR": 0.9808215018452587
+    },
+    {
+      "absolute_difference": 5.204170427930421e-17,
+      "both_undefined": false,
+      "id": "UCR2021::154_UCR_Anomaly_PowerDemand3_16000_23405_23477",
+      "official_B0_VUS-PR": 0.0191065825803405,
+      "recomputed_B0_VUS-PR": 0.01910658258034055
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::155_UCR_Anomaly_PowerDemand4_18000_24005_24077",
+      "official_B0_VUS-PR": 0.1556311451336326,
+      "recomputed_B0_VUS-PR": 0.15563114513363266
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::156_UCR_Anomaly_TkeepFifthMARS_3500_5988_6085",
+      "official_B0_VUS-PR": 0.4813110808538367,
+      "recomputed_B0_VUS-PR": 0.4813110808538367
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::157_UCR_Anomaly_TkeepFirstMARS_3500_5365_5380",
+      "official_B0_VUS-PR": 0.7807816214542963,
+      "recomputed_B0_VUS-PR": 0.7807816214542963
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::158_UCR_Anomaly_TkeepForthMARS_3500_5988_6085",
+      "official_B0_VUS-PR": 0.977913792398142,
+      "recomputed_B0_VUS-PR": 0.977913792398142
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::159_UCR_Anomaly_TkeepSecondMARS_3500_9330_9340",
+      "official_B0_VUS-PR": 0.7084967450050754,
+      "recomputed_B0_VUS-PR": 0.7084967450050754
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::160_UCR_Anomaly_TkeepThirdMARS_3500_4711_4809",
+      "official_B0_VUS-PR": 0.8117716615694246,
+      "recomputed_B0_VUS-PR": 0.8117716615694246
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::161_UCR_Anomaly_WalkingAceleration1_1500_2764_2995",
+      "official_B0_VUS-PR": 0.9409719859446194,
+      "recomputed_B0_VUS-PR": 0.9409719859446194
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::162_UCR_Anomaly_WalkingAceleration5_2700_5920_5979",
+      "official_B0_VUS-PR": 0.3406603859690603,
+      "recomputed_B0_VUS-PR": 0.3406603859690603
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::163_UCR_Anomaly_apneaecg2_10000_20950_21100",
+      "official_B0_VUS-PR": 0.9597159648931074,
+      "recomputed_B0_VUS-PR": 0.9597159648931074
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::164_UCR_Anomaly_apneaecg3_5000_11111_11211",
+      "official_B0_VUS-PR": 0.7356893797263692,
+      "recomputed_B0_VUS-PR": 0.7356893797263692
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::165_UCR_Anomaly_apneaecg4_6000_16000_16100",
+      "official_B0_VUS-PR": 0.1108665432878745,
+      "recomputed_B0_VUS-PR": 0.11086654328787456
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::166_UCR_Anomaly_apneaecg_10000_12240_12308",
+      "official_B0_VUS-PR": 0.4852813666844313,
+      "recomputed_B0_VUS-PR": 0.4852813666844313
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::167_UCR_Anomaly_gait1_20000_38500_38800",
+      "official_B0_VUS-PR": 0.0569321621747462,
+      "recomputed_B0_VUS-PR": 0.056932162174746254
+    },
+    {
+      "absolute_difference": 2.7755575615628914e-17,
+      "both_undefined": false,
+      "id": "UCR2021::168_UCR_Anomaly_gait2_22000_46500_46800",
+      "official_B0_VUS-PR": 0.0533300075104956,
+      "recomputed_B0_VUS-PR": 0.05333000751049563
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::169_UCR_Anomaly_gait3_24500_59900_60500",
+      "official_B0_VUS-PR": 0.1795995399136935,
+      "recomputed_B0_VUS-PR": 0.1795995399136935
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::170_UCR_Anomaly_gaitHunt1_18500_33070_33180",
+      "official_B0_VUS-PR": 0.1588229499391233,
+      "recomputed_B0_VUS-PR": 0.1588229499391233
+    },
+    {
+      "absolute_difference": 8.326672684688674e-17,
+      "both_undefined": false,
+      "id": "UCR2021::171_UCR_Anomaly_gaitHunt2_18500_31200_31850",
+      "official_B0_VUS-PR": 0.2495289025963795,
+      "recomputed_B0_VUS-PR": 0.24952890259637958
+    },
+    {
+      "absolute_difference": 8.326672684688674e-17,
+      "both_undefined": false,
+      "id": "UCR2021::172_UCR_Anomaly_gaitHunt3_23400_38400_39200",
+      "official_B0_VUS-PR": 0.2396539976993285,
+      "recomputed_B0_VUS-PR": 0.23965399769932857
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::173_UCR_Anomaly_insectEPG1_3000_7000_7030",
+      "official_B0_VUS-PR": 0.5310616812165879,
+      "recomputed_B0_VUS-PR": 0.5310616812165879
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::174_UCR_Anomaly_insectEPG2_3700_8000_8025",
+      "official_B0_VUS-PR": 0.8016952518618323,
+      "recomputed_B0_VUS-PR": 0.8016952518618323
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::175_UCR_Anomaly_insectEPG3_5200_7000_7050",
+      "official_B0_VUS-PR": 0.938257570039305,
+      "recomputed_B0_VUS-PR": 0.938257570039305
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::176_UCR_Anomaly_insectEPG4_1300_6508_6558",
+      "official_B0_VUS-PR": 0.8925029365645032,
+      "recomputed_B0_VUS-PR": 0.8925029365645032
+    },
+    {
+      "absolute_difference": 2.7755575615628914e-17,
+      "both_undefined": false,
+      "id": "UCR2021::177_UCR_Anomaly_insectEPG5_3200_8500_8501",
+      "official_B0_VUS-PR": 0.2377323453685985,
+      "recomputed_B0_VUS-PR": 0.23773234536859852
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::178_UCR_Anomaly_ltstdbs30791AI_17555_52600_52800",
+      "official_B0_VUS-PR": 0.4536161684221991,
+      "recomputed_B0_VUS-PR": 0.4536161684221991
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::179_UCR_Anomaly_ltstdbs30791AS_23000_52600_52800",
+      "official_B0_VUS-PR": 0.8702187845914094,
+      "recomputed_B0_VUS-PR": 0.8702187845914094
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::180_UCR_Anomaly_ltstdbs30791ES_20000_52600_52800",
+      "official_B0_VUS-PR": 0.3968473703571268,
+      "recomputed_B0_VUS-PR": 0.3968473703571268
+    },
+    {
+      "absolute_difference": 1.3877787807814457e-17,
+      "both_undefined": false,
+      "id": "UCR2021::181_UCR_Anomaly_park3m_60000_72150_72495",
+      "official_B0_VUS-PR": 0.0808588717622858,
+      "recomputed_B0_VUS-PR": 0.08085887176228582
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::182_UCR_Anomaly_qtdbSel1005V_4000_12400_12800",
+      "official_B0_VUS-PR": 0.1063362942511796,
+      "recomputed_B0_VUS-PR": 0.10633629425117966
+    },
+    {
+      "absolute_difference": 2.7755575615628914e-17,
+      "both_undefined": false,
+      "id": "UCR2021::183_UCR_Anomaly_qtdbSel100MLII_4000_13400_13800",
+      "official_B0_VUS-PR": 0.1544039934345622,
+      "recomputed_B0_VUS-PR": 0.15440399343456224
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::184_UCR_Anomaly_resperation10_48000_130700_131880",
+      "official_B0_VUS-PR": 0.3394286278664623,
+      "recomputed_B0_VUS-PR": 0.33942862786646233
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::185_UCR_Anomaly_resperation11_58000_110800_110801",
+      "official_B0_VUS-PR": 0.5719608365549849,
+      "recomputed_B0_VUS-PR": 0.5719608365549849
+    },
+    {
+      "absolute_difference": 2.7755575615628914e-17,
+      "both_undefined": false,
+      "id": "UCR2021::186_UCR_Anomaly_resperation1_100000_110260_110412",
+      "official_B0_VUS-PR": 0.2494350579480702,
+      "recomputed_B0_VUS-PR": 0.24943505794807022
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": true,
+      "id": "UCR2021::187_UCR_Anomaly_resperation2_30000_168250_168250",
+      "official_B0_VUS-PR": NaN,
+      "recomputed_B0_VUS-PR": NaN
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::188_UCR_Anomaly_resperation2_30000_168250_168251",
+      "official_B0_VUS-PR": 7.38143053914494e-05,
+      "recomputed_B0_VUS-PR": 7.38143053914494e-05
+    },
+    {
+      "absolute_difference": 8.234515500027406e-17,
+      "both_undefined": false,
+      "id": "UCR2021::189_UCR_Anomaly_resperation3_45000_158250_158251",
+      "official_B0_VUS-PR": 0.0001379168030224,
+      "recomputed_B0_VUS-PR": 0.00013791680302248236
+    },
+    {
+      "absolute_difference": 7.025630077706069e-17,
+      "both_undefined": false,
+      "id": "UCR2021::190_UCR_Anomaly_resperation4_70000_128430_128431",
+      "official_B0_VUS-PR": 0.0003496297576463,
+      "recomputed_B0_VUS-PR": 0.00034962975764637024
+    },
+    {
+      "absolute_difference": 2.7755575615628914e-17,
+      "both_undefined": false,
+      "id": "UCR2021::191_UCR_Anomaly_resperation9_38000_143411_143511",
+      "official_B0_VUS-PR": 0.1586650993832482,
+      "recomputed_B0_VUS-PR": 0.15866509938324821
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::192_UCR_Anomaly_s20101mML2_12000_35774_35874",
+      "official_B0_VUS-PR": 0.8159071489222717,
+      "recomputed_B0_VUS-PR": 0.8159071489222717
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::193_UCR_Anomaly_s20101m_10000_35774_35874",
+      "official_B0_VUS-PR": 0.1701957570539274,
+      "recomputed_B0_VUS-PR": 0.1701957570539274
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::194_UCR_Anomaly_sddb49_20000_67950_68200",
+      "official_B0_VUS-PR": 0.3030818898316298,
+      "recomputed_B0_VUS-PR": 0.3030818898316298
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::195_UCR_Anomaly_sel840mECG1_17000_51370_51740",
+      "official_B0_VUS-PR": 0.0659573433328764,
+      "recomputed_B0_VUS-PR": 0.06595734333287645
+    },
+    {
+      "absolute_difference": 4.163336342344337e-17,
+      "both_undefined": false,
+      "id": "UCR2021::196_UCR_Anomaly_sel840mECG2_20000_49370_49740",
+      "official_B0_VUS-PR": 0.0376778695125909,
+      "recomputed_B0_VUS-PR": 0.037677869512590945
+    },
+    {
+      "absolute_difference": 8.326672684688674e-17,
+      "both_undefined": false,
+      "id": "UCR2021::197_UCR_Anomaly_tiltAPB1_100000_114283_114350",
+      "official_B0_VUS-PR": 0.1711669868383203,
+      "recomputed_B0_VUS-PR": 0.17116698683832038
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::198_UCR_Anomaly_tiltAPB2_50000_124159_124985",
+      "official_B0_VUS-PR": 0.3364731711216763,
+      "recomputed_B0_VUS-PR": 0.3364731711216763
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::199_UCR_Anomaly_tiltAPB3_40000_114000_114370",
+      "official_B0_VUS-PR": 0.5210401841181767,
+      "recomputed_B0_VUS-PR": 0.5210401841181767
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::200_UCR_Anomaly_tiltAPB4_20000_67995_67996",
+      "official_B0_VUS-PR": 0.6554430274562189,
+      "recomputed_B0_VUS-PR": 0.6554430274562189
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::201_UCR_Anomaly_CHARISfive_10000_17001_17016",
+      "official_B0_VUS-PR": 0.2122150663663539,
+      "recomputed_B0_VUS-PR": 0.21221506636635395
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::202_UCR_Anomaly_CHARISfive_10411_10998_11028",
+      "official_B0_VUS-PR": 0.2834307423322122,
+      "recomputed_B0_VUS-PR": 0.2834307423322122
+    },
+    {
+      "absolute_difference": 8.326672684688674e-17,
+      "both_undefined": false,
+      "id": "UCR2021::203_UCR_Anomaly_CHARISfive_10500_10995_11028",
+      "official_B0_VUS-PR": 0.2453668938678594,
+      "recomputed_B0_VUS-PR": 0.24536689386785948
+    },
+    {
+      "absolute_difference": 4.163336342344337e-17,
+      "both_undefined": false,
+      "id": "UCR2021::204_UCR_Anomaly_CHARISfive_12412_15000_15070",
+      "official_B0_VUS-PR": 0.0901800499046537,
+      "recomputed_B0_VUS-PR": 0.09018004990465374
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::205_UCR_Anomaly_CHARISfive_9812_28995_29085",
+      "official_B0_VUS-PR": 0.5935025143449906,
+      "recomputed_B0_VUS-PR": 0.5935025143449906
+    },
+    {
+      "absolute_difference": 4.336808689942018e-18,
+      "both_undefined": false,
+      "id": "UCR2021::206_UCR_Anomaly_CHARISten_25130_29080_29140",
+      "official_B0_VUS-PR": 0.0047320118796516,
+      "recomputed_B0_VUS-PR": 0.0047320118796516045
+    },
+    {
+      "absolute_difference": 5.204170427930421e-17,
+      "both_undefined": false,
+      "id": "UCR2021::207_UCR_Anomaly_CHARISten_3165_26929_26989",
+      "official_B0_VUS-PR": 0.0265001538349238,
+      "recomputed_B0_VUS-PR": 0.02650015383492385
+    },
+    {
+      "absolute_difference": 2.7755575615628914e-17,
+      "both_undefined": false,
+      "id": "UCR2021::208_UCR_Anomaly_CHARISten_5130_27929_27989",
+      "official_B0_VUS-PR": 0.109550359093821,
+      "recomputed_B0_VUS-PR": 0.10955035909382103
+    },
+    {
+      "absolute_difference": 3.469446951953614e-18,
+      "both_undefined": false,
+      "id": "UCR2021::209_UCR_Anomaly_Fantasia_19000_26970_27270",
+      "official_B0_VUS-PR": 0.0162969351356149,
+      "recomputed_B0_VUS-PR": 0.016296935135614903
+    },
+    {
+      "absolute_difference": 1.1275702593849246e-17,
+      "both_undefined": false,
+      "id": "UCR2021::210_UCR_Anomaly_Italianpowerdemand_36123_74900_74996",
+      "official_B0_VUS-PR": 0.0007314736408067,
+      "recomputed_B0_VUS-PR": 0.0007314736408067113
+    },
+    {
+      "absolute_difference": 6.114900252818245e-17,
+      "both_undefined": false,
+      "id": "UCR2021::211_UCR_Anomaly_Italianpowerdemand_38113_39240_39336",
+      "official_B0_VUS-PR": 0.0010650529647501,
+      "recomputed_B0_VUS-PR": 0.0010650529647501612
+    },
+    {
+      "absolute_difference": 5.204170427930421e-17,
+      "both_undefined": false,
+      "id": "UCR2021::212_UCR_Anomaly_Italianpowerdemand_8913_29480_29504",
+      "official_B0_VUS-PR": 0.0267726454670416,
+      "recomputed_B0_VUS-PR": 0.026772645467041653
+    },
+    {
+      "absolute_difference": 8.326672684688674e-17,
+      "both_undefined": false,
+      "id": "UCR2021::213_UCR_Anomaly_STAFFIIIDatabase_33211_126920_127370",
+      "official_B0_VUS-PR": 0.1768359476740829,
+      "recomputed_B0_VUS-PR": 0.17683594767408298
+    },
+    {
+      "absolute_difference": 2.7755575615628914e-17,
+      "both_undefined": false,
+      "id": "UCR2021::214_UCR_Anomaly_STAFFIIIDatabase_34211_125720_126370",
+      "official_B0_VUS-PR": 0.0523037465874132,
+      "recomputed_B0_VUS-PR": 0.05230374658741323
+    },
+    {
+      "absolute_difference": 3.469446951953614e-17,
+      "both_undefined": false,
+      "id": "UCR2021::215_UCR_Anomaly_STAFFIIIDatabase_36276_106720_107370",
+      "official_B0_VUS-PR": 0.0467436441400473,
+      "recomputed_B0_VUS-PR": 0.046743644140047336
+    },
+    {
+      "absolute_difference": 6.938893903907228e-17,
+      "both_undefined": false,
+      "id": "UCR2021::216_UCR_Anomaly_STAFFIIIDatabase_37216_160720_161370",
+      "official_B0_VUS-PR": 0.1020907811366764,
+      "recomputed_B0_VUS-PR": 0.10209078113667647
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::217_UCR_Anomaly_STAFFIIIDatabase_38211_150720_151370",
+      "official_B0_VUS-PR": 0.0496006729625314,
+      "recomputed_B0_VUS-PR": 0.0496006729625314
+    },
+    {
+      "absolute_difference": 8.326672684688674e-17,
+      "both_undefined": false,
+      "id": "UCR2021::218_UCR_Anomaly_STAFFIIIDatabase_41117_210720_211370",
+      "official_B0_VUS-PR": 0.1400461316882031,
+      "recomputed_B0_VUS-PR": 0.14004613168820318
+    },
+    {
+      "absolute_difference": 6.938893903907228e-17,
+      "both_undefined": false,
+      "id": "UCR2021::219_UCR_Anomaly_STAFFIIIDatabase_41612_64632_64852",
+      "official_B0_VUS-PR": 0.0683321820568894,
+      "recomputed_B0_VUS-PR": 0.06833218205688947
+    },
+    {
+      "absolute_difference": 4.163336342344337e-17,
+      "both_undefined": false,
+      "id": "UCR2021::220_UCR_Anomaly_STAFFIIIDatabase_43217_250720_251370",
+      "official_B0_VUS-PR": 0.0983661075639977,
+      "recomputed_B0_VUS-PR": 0.09836610756399775
+    },
+    {
+      "absolute_difference": 4.163336342344337e-17,
+      "both_undefined": false,
+      "id": "UCR2021::221_UCR_Anomaly_STAFFIIIDatabase_45616_163632_164852",
+      "official_B0_VUS-PR": 0.0895942315682718,
+      "recomputed_B0_VUS-PR": 0.08959423156827184
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::222_UCR_Anomaly_mit14046longtermecg_56123_91200_91700",
+      "official_B0_VUS-PR": 0.2539089931407119,
+      "recomputed_B0_VUS-PR": 0.25390899314071197
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::223_UCR_Anomaly_mit14046longtermecg_74123_131200_131700",
+      "official_B0_VUS-PR": 0.1187517776288916,
+      "recomputed_B0_VUS-PR": 0.11875177762889165
+    },
+    {
+      "absolute_difference": 6.591949208711867e-17,
+      "both_undefined": false,
+      "id": "UCR2021::224_UCR_Anomaly_mit14046longtermecg_76123_191200_191700",
+      "official_B0_VUS-PR": 0.014087991478613,
+      "recomputed_B0_VUS-PR": 0.014087991478613065
+    },
+    {
+      "absolute_difference": 6.765421556309548e-17,
+      "both_undefined": false,
+      "id": "UCR2021::225_UCR_Anomaly_mit14046longtermecg_81214_143000_143300",
+      "official_B0_VUS-PR": 0.0105373215338624,
+      "recomputed_B0_VUS-PR": 0.010537321533862467
+    },
+    {
+      "absolute_difference": 8.326672684688674e-17,
+      "both_undefined": false,
+      "id": "UCR2021::226_UCR_Anomaly_mit14046longtermecg_96123_123000_123300",
+      "official_B0_VUS-PR": 0.0763345156689267,
+      "recomputed_B0_VUS-PR": 0.07633451566892678
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::227_UCR_Anomaly_mit14134longtermecg_11231_29000_29100",
+      "official_B0_VUS-PR": 0.3148075877657347,
+      "recomputed_B0_VUS-PR": 0.31480758776573475
+    },
+    {
+      "absolute_difference": 3.903127820947816e-17,
+      "both_undefined": false,
+      "id": "UCR2021::228_UCR_Anomaly_mit14134longtermecg_11361_47830_47850",
+      "official_B0_VUS-PR": 0.0031720200993505,
+      "recomputed_B0_VUS-PR": 0.003172020099350539
+    },
+    {
+      "absolute_difference": 9.194034422677078e-17,
+      "both_undefined": false,
+      "id": "UCR2021::229_UCR_Anomaly_mit14134longtermecg_16363_57960_57970",
+      "official_B0_VUS-PR": 0.0102840664466184,
+      "recomputed_B0_VUS-PR": 0.010284066446618492
+    },
+    {
+      "absolute_difference": 2.3418766925686896e-17,
+      "both_undefined": false,
+      "id": "UCR2021::230_UCR_Anomaly_mit14134longtermecg_19363_19510_19610",
+      "official_B0_VUS-PR": 0.0049990374653742,
+      "recomputed_B0_VUS-PR": 0.004999037465374223
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::231_UCR_Anomaly_mit14134longtermecg_8763_47530_47790",
+      "official_B0_VUS-PR": 0.4487930818941334,
+      "recomputed_B0_VUS-PR": 0.4487930818941334
+    },
+    {
+      "absolute_difference": 2.7755575615628914e-17,
+      "both_undefined": false,
+      "id": "UCR2021::232_UCR_Anomaly_mit14134longtermecg_8763_57530_57790",
+      "official_B0_VUS-PR": 0.1907583129388335,
+      "recomputed_B0_VUS-PR": 0.19075831293883352
+    },
+    {
+      "absolute_difference": 4.85722573273506e-17,
+      "both_undefined": false,
+      "id": "UCR2021::233_UCR_Anomaly_mit14157longtermecg_18913_24500_24501",
+      "official_B0_VUS-PR": 0.0499974260067391,
+      "recomputed_B0_VUS-PR": 0.04999742600673915
+    },
+    {
+      "absolute_difference": 3.9898639947466563e-17,
+      "both_undefined": false,
+      "id": "UCR2021::234_UCR_Anomaly_mit14157longtermecg_18913_24600_24601",
+      "official_B0_VUS-PR": 0.0053051407042816,
+      "recomputed_B0_VUS-PR": 0.00530514070428164
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::235_UCR_Anomaly_mit14157longtermecg_18913_75450_75451",
+      "official_B0_VUS-PR": 0.0629300463429003,
+      "recomputed_B0_VUS-PR": 0.06293004634290035
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::236_UCR_Anomaly_mit14157longtermecg_19313_46350_46390",
+      "official_B0_VUS-PR": 0.060612501251665,
+      "recomputed_B0_VUS-PR": 0.060612501251665056
+    },
+    {
+      "absolute_difference": 0.0,
+      "both_undefined": false,
+      "id": "UCR2021::237_UCR_Anomaly_mit14157longtermecg_19313_89560_90370",
+      "official_B0_VUS-PR": 0.3954948319042155,
+      "recomputed_B0_VUS-PR": 0.3954948319042155
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::238_UCR_Anomaly_mit14157longtermecg_21311_72600_72780",
+      "official_B0_VUS-PR": 0.1506765416221077,
+      "recomputed_B0_VUS-PR": 0.15067654162210775
+    },
+    {
+      "absolute_difference": 2.7755575615628914e-17,
+      "both_undefined": false,
+      "id": "UCR2021::239_UCR_Anomaly_taichidbS0715Master_190037_593450_593514",
+      "official_B0_VUS-PR": 0.0060628068376334,
+      "recomputed_B0_VUS-PR": 0.0060628068376334275
+    },
+    {
+      "absolute_difference": 7.32920668600201e-17,
+      "both_undefined": false,
+      "id": "UCR2021::240_UCR_Anomaly_taichidbS0715Master_240030_884100_884200",
+      "official_B0_VUS-PR": 0.0012689537857091,
+      "recomputed_B0_VUS-PR": 0.0012689537857091733
+    },
+    {
+      "absolute_difference": 4.9873299934333204e-17,
+      "both_undefined": false,
+      "id": "UCR2021::241_UCR_Anomaly_taichidbS0715Master_250000_837400_839100",
+      "official_B0_VUS-PR": 0.0034517293713509,
+      "recomputed_B0_VUS-PR": 0.0034517293713509497
+    },
+    {
+      "absolute_difference": 8.673617379884035e-17,
+      "both_undefined": false,
+      "id": "UCR2021::242_UCR_Anomaly_tilt12744mtable_100000_104630_104890",
+      "official_B0_VUS-PR": 0.0203665804793655,
+      "recomputed_B0_VUS-PR": 0.020366580479365588
+    },
+    {
+      "absolute_difference": 2.6020852139652106e-17,
+      "both_undefined": false,
+      "id": "UCR2021::243_UCR_Anomaly_tilt12744mtable_100000_203355_203400",
+      "official_B0_VUS-PR": 0.0080129701909772,
+      "recomputed_B0_VUS-PR": 0.008012970190977227
+    },
+    {
+      "absolute_difference": 8.326672684688674e-17,
+      "both_undefined": false,
+      "id": "UCR2021::244_UCR_Anomaly_tilt12754table_100013_104630_104890",
+      "official_B0_VUS-PR": 0.0263435842511211,
+      "recomputed_B0_VUS-PR": 0.026343584251121183
+    },
+    {
+      "absolute_difference": 9.540979117872439e-17,
+      "both_undefined": false,
+      "id": "UCR2021::245_UCR_Anomaly_tilt12754table_100211_270800_271070",
+      "official_B0_VUS-PR": 0.0146251651880723,
+      "recomputed_B0_VUS-PR": 0.014625165188072395
+    },
+    {
+      "absolute_difference": 8.500145032286355e-17,
+      "both_undefined": false,
+      "id": "UCR2021::246_UCR_Anomaly_tilt12755mtable_100211_270800_271070",
+      "official_B0_VUS-PR": 0.0123329667910129,
+      "recomputed_B0_VUS-PR": 0.012332966791012985
+    },
+    {
+      "absolute_difference": 3.2959746043559335e-17,
+      "both_undefined": false,
+      "id": "UCR2021::247_UCR_Anomaly_tilt12755mtable_50211_121900_121980",
+      "official_B0_VUS-PR": 0.0143331413632432,
+      "recomputed_B0_VUS-PR": 0.014333141363243233
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::248_UCR_Anomaly_weallwalk_2000_4702_4707",
+      "official_B0_VUS-PR": 0.2931923598254327,
+      "recomputed_B0_VUS-PR": 0.29319235982543274
+    },
+    {
+      "absolute_difference": 5.551115123125783e-17,
+      "both_undefined": false,
+      "id": "UCR2021::249_UCR_Anomaly_weallwalk_2753_8285_8315",
+      "official_B0_VUS-PR": 0.1251505085163581,
+      "recomputed_B0_VUS-PR": 0.12515050851635814
+    },
+    {
+      "absolute_difference": 1.951563910473908e-17,
+      "both_undefined": false,
+      "id": "UCR2021::250_UCR_Anomaly_weallwalk_2951_7290_7296",
+      "official_B0_VUS-PR": 0.0029606841410932,
+      "recomputed_B0_VUS-PR": 0.0029606841410932195
+    }
+  ],
+  "status": "passed",
+  "tolerance": 1e-06
+}

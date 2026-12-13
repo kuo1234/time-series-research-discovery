@@ -1,0 +1,7 @@
+test_held_normal_perturbation_cannot_change_held_fold_gate_or_tau (research.core_synthesis_2026_12_02.stage2.agents.S2B_routing.v2.test_routing_v2.OuterFoldRegression.test_held_normal_perturbation_cannot_change_held_fold_gate_or_tau) ... ok
+test_registered_cp_search_is_inside_half_open_lmp_run (research.core_synthesis_2026_12_02.stage2.agents.S2B_routing.v2.test_routing_v2.OuterFoldRegression.test_registered_cp_search_is_inside_half_open_lmp_run) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.409s
+
+OK

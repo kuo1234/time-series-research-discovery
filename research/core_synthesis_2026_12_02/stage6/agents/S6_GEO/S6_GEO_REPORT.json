@@ -1,0 +1,2003 @@
+{
+  "report": {
+    "title": "S6_GEO_REPORT",
+    "preregistration": "stage6/PREREG_GEO.md v1 + GEO-A1",
+    "verdict": {
+      "flags": {
+        "both_ci_include_0": false,
+        "g3_minus_g0_ci_upper_lt_0": false,
+        "p1_pass": false,
+        "p2_pass": false,
+        "positive_small_arms": []
+      },
+      "verdict": "NO_LISTED_ROW"
+    },
+    "decision_note": "NO_LISTED_ROW remains: P1 CI crosses zero and P2 CI is wholly negative; GEO-A1 positive-small condition does not apply.",
+    "primary_contrasts_multiplicity_adjustment": "none",
+    "w1a_probe_reproduction": "deferred; not run",
+    "handoff": "Sonnet HANDOFF.md -> GPT Luna",
+    "commit_or_push": false
+  },
+  "run": {
+    "summary": {
+      "done": 511,
+      "skipped": 0,
+      "wall_s": 8179.454036528245,
+      "code_fingerprint": "53fdaa21fb1a36eb",
+      "device_name": "NVIDIA RTX A6000",
+      "torch": "2.13.0+cu130"
+    },
+    "n_log_rows": 511,
+    "first_series_record_utc": "2026-12-10T17:02:42Z",
+    "last_series_record_utc": "2026-12-10T19:18:58Z",
+    "host_notes_marker": "FULL RUN START 2026-12-10T17:03:18Z",
+    "gpu_encode_event_seconds_sum": 1045.4311323242187,
+    "gpu_grid_event_seconds_sum": 5575.179415039062,
+    "gpu_peak_alloc_gib": 1.8889007568359375,
+    "rss_peak_gib": 5.761787414550781,
+    "host": "lab2 / NVIDIA RTX A6000",
+    "gpu_nvidia_smi_sample_mib": 8714,
+    "other_user_gpu_nvidia_smi_sample_mib": 17898
+  },
+  "evaluation": {
+    "wall_seconds": 2945.8,
+    "workers": 6,
+    "series_metrics_written": 511,
+    "zero_event_series": 0,
+    "eventful_series": 511,
+    "nonfinite_x30_vus_by_arm": {
+      "G0": 0,
+      "G1": 0,
+      "G2": 0,
+      "G3": 0,
+      "G4": 0
+    },
+    "nonfinite_vus_with_events": 0,
+    "undefined_metric_warning_count": 3086,
+    "traceback_count": 0,
+    "analysis_timing": "analysis_wall_s=1.41 user_s=1.23 sys_s=0.25 max_rss_kib=139564",
+    "rss_per_worker_instrumented": false,
+    "oom_or_interruption_observed": false
+  },
+  "analysis": {
+    "complementarity_x30": {
+      "ALL": {
+        "groups": 381,
+        "oracle_max(G0,G1)": 0.6340447151962489,
+        "oracle_minus_G0": 0.027873390959785586,
+        "oracle_minus_G1": 0.07394152654646448,
+        "oracle_minus_G3": 0.03835612755392861,
+        "share_groups_G1_beats_G0": 0.3541602754201179,
+        "share_series_G1_beats_G0": 0.3268101761252446,
+        "spearman_G0_G1_mean_over_groups": 0.6196751343886441,
+        "spearman_G0_G1_median_series": 0.6352567629816441
+      },
+      "MULTI": {
+        "groups": 313,
+        "oracle_max(G0,G1)": 0.6164514260192956,
+        "oracle_minus_G0": 0.020953896398915484,
+        "oracle_minus_G1": 0.06960318083089025,
+        "oracle_minus_G3": 0.03291383081181984,
+        "share_groups_G1_beats_G0": 0.3354632587859425,
+        "share_series_G1_beats_G0": 0.32507739938080493,
+        "spearman_G0_G1_mean_over_groups": 0.6349225517633722,
+        "spearman_G0_G1_median_series": 0.6886925497619932
+      },
+      "NONUCR": {
+        "groups": 41,
+        "oracle_max(G0,G1)": 0.7815755496674287,
+        "oracle_minus_G0": 0.0824931031522222,
+        "oracle_minus_G1": 0.033623736255733984,
+        "oracle_minus_G3": 0.015703134738153032,
+        "share_groups_G1_beats_G0": 0.5609756097560976,
+        "share_series_G1_beats_G0": 0.5609756097560976,
+        "spearman_G0_G1_mean_over_groups": 0.5830569306764993,
+        "spearman_G0_G1_median_series": 0.6237162468093018
+      },
+      "UCR": {
+        "groups": 29,
+        "oracle_max(G0,G1)": 0.6250413906460536,
+        "oracle_minus_G0": 0.023821947456131518,
+        "oracle_minus_G1": 0.17441551442210043,
+        "oracle_minus_G3": 0.12711225990582725,
+        "share_groups_G1_beats_G0": 0.25966562173458724,
+        "share_series_G1_beats_G0": 0.2653061224489796,
+        "spearman_G0_G1_mean_over_groups": 0.5268903483711916,
+        "spearman_G0_G1_median_series": 0.4753980740855652
+      }
+    },
+    "levels": {
+      "G0_k3": {
+        "AP": {
+          "ALL": 0.31559968492536306,
+          "MULTI": 0.24267684955777793,
+          "NONUCR": 0.606900415854656,
+          "UCR": 0.7225281166741443
+        },
+        "VUS": {
+          "ALL": 0.5401136173105041,
+          "MULTI": 0.5135594283130005,
+          "NONUCR": 0.6547222584453485,
+          "UCR": 0.678280390985411
+        },
+        "coverage_long": {
+          "ALL": 0.3280332785707886,
+          "MULTI": 0.22891154096760752,
+          "NONUCR": 0.1960030284920839,
+          "UCR": 0.6894748838987292
+        },
+        "recall1pct": {
+          "ALL": 0.4246980632691829,
+          "MULTI": 0.31893007546552776,
+          "NONUCR": 0.8902439024390244,
+          "UCR": 0.9276384535005223
+        }
+      },
+      "G0_x30": {
+        "AP": {
+          "ALL": 0.374665965607856,
+          "MULTI": 0.3149988967088867,
+          "NONUCR": 0.6777826294123062,
+          "UCR": 0.620927202661961
+        },
+        "VUS": {
+          "ALL": 0.6061713242364635,
+          "MULTI": 0.5954975296203802,
+          "NONUCR": 0.6990824465152066,
+          "UCR": 0.601219443189922
+        },
+        "coverage_long": {
+          "ALL": 0.3309241310711733,
+          "MULTI": 0.2428066787155884,
+          "NONUCR": 0.2385338704219901,
+          "UCR": 0.6277618657966941
+        },
+        "recall1pct": {
+          "ALL": 0.47413787949728814,
+          "MULTI": 0.3777415724442392,
+          "NONUCR": 0.9146341463414634,
+          "UCR": 0.9103970741901776
+        }
+      },
+      "G1_k3": {
+        "AP": {
+          "ALL": 0.3750651235286248,
+          "MULTI": 0.31573600742976665,
+          "NONUCR": 0.7258679254797636,
+          "UCR": 0.5476360314627672
+        },
+        "VUS": {
+          "ALL": 0.5719714562835855,
+          "MULTI": 0.5538558499674414,
+          "NONUCR": 0.7358960284976094,
+          "UCR": 0.5474930481547702
+        },
+        "coverage_long": {
+          "ALL": 0.34419905359284064,
+          "MULTI": 0.26791580344014565,
+          "NONUCR": 0.2594057144413699,
+          "UCR": 0.601456452566705
+        },
+        "recall1pct": {
+          "ALL": 0.44424675724997154,
+          "MULTI": 0.3592376571744771,
+          "NONUCR": 0.8780487804878049,
+          "UCR": 0.7609182005733729
+        }
+      },
+      "G1_x30": {
+        "AP": {
+          "ALL": 0.36910165527705885,
+          "MULTI": 0.31555101676972763,
+          "NONUCR": 0.7478977796812585,
+          "UCR": 0.4414410093769395
+        },
+        "VUS": {
+          "ALL": 0.5601031886497844,
+          "MULTI": 0.5468482451884054,
+          "NONUCR": 0.7479518134116948,
+          "UCR": 0.45062587622395317
+        },
+        "coverage_long": {
+          "ALL": 0.3163770633911022,
+          "MULTI": 0.2740043308797808,
+          "NONUCR": 0.2590002576151654,
+          "UCR": 0.4697135108582028
+        },
+        "recall1pct": {
+          "ALL": 0.4228936004480579,
+          "MULTI": 0.34432642547098874,
+          "NONUCR": 0.8780487804878049,
+          "UCR": 0.6413203654582964
+        }
+      },
+      "G2_k3": {
+        "AP": {
+          "ALL": 0.1375196474658689,
+          "MULTI": 0.09344973293875695,
+          "NONUCR": 0.2456130895535222,
+          "UCR": 0.48236736059473323
+        },
+        "VUS": {
+          "ALL": 0.24473319977933805,
+          "MULTI": 0.20939494622270524,
+          "NONUCR": 0.313263009779418,
+          "UCR": 0.5436370590139917
+        },
+        "coverage_long": {
+          "ALL": 0.28362324976882625,
+          "MULTI": 0.1939058094062812,
+          "NONUCR": 0.16741102017433473,
+          "UCR": 0.6055829668515773
+        },
+        "recall1pct": {
+          "ALL": 0.19810101406303204,
+          "MULTI": 0.1028289834408967,
+          "NONUCR": 0.5365853658536586,
+          "UCR": 0.7756343273584653
+        }
+      },
+      "G2_x30": {
+        "AP": {
+          "ALL": 0.13688913144524825,
+          "MULTI": 0.100331430590081,
+          "NONUCR": 0.24672187199084666,
+          "UCR": 0.39826918253899324
+        },
+        "VUS": {
+          "ALL": 0.25443287177594653,
+          "MULTI": 0.23244542147844927,
+          "NONUCR": 0.288026529225554,
+          "UCR": 0.45868257553441394
+        },
+        "coverage_long": {
+          "ALL": 0.2796555055223329,
+          "MULTI": 0.20326179107112188,
+          "NONUCR": 0.17444529976337178,
+          "UCR": 0.5579397179607971
+        },
+        "recall1pct": {
+          "ALL": 0.18076527102958498,
+          "MULTI": 0.10673714233044461,
+          "NONUCR": 0.4024390243902439,
+          "UCR": 0.6974050853361198
+        }
+      },
+      "G3_k3": {
+        "AP": {
+          "ALL": 0.34446853691114426,
+          "MULTI": 0.2786809350060826,
+          "NONUCR": 0.6829171841873012,
+          "UCR": 0.6069771775534036
+        },
+        "VUS": {
+          "ALL": 0.5603825088708342,
+          "MULTI": 0.5383716056075674,
+          "NONUCR": 0.704868985153233,
+          "UCR": 0.606829857832398
+        },
+        "coverage_long": {
+          "ALL": 0.3369078922696176,
+          "MULTI": 0.24994137552171247,
+          "NONUCR": 0.22466875818705642,
+          "UCR": 0.6482764675842034
+        },
+        "recall1pct": {
+          "ALL": 0.43925521490218883,
+          "MULTI": 0.3421905882656588,
+          "NONUCR": 0.926829268292683,
+          "UCR": 0.8161120488706696
+        }
+      },
+      "G3_x30": {
+        "AP": {
+          "ALL": 0.3873449201804373,
+          "MULTI": 0.3307431208427859,
+          "NONUCR": 0.7592881538365556,
+          "UCR": 0.5021202653276332
+        },
+        "VUS": {
+          "ALL": 0.5956885876423204,
+          "MULTI": 0.5835375952074758,
+          "NONUCR": 0.7658724149292757,
+          "UCR": 0.49792913074022627
+        },
+        "coverage_long": {
+          "ALL": 0.3322907932664298,
+          "MULTI": 0.27100885545871156,
+          "NONUCR": 0.26514689379319223,
+          "UCR": 0.5395702717209574
+        },
+        "recall1pct": {
+          "ALL": 0.45793210964566816,
+          "MULTI": 0.3772743774432778,
+          "NONUCR": 0.9024390243902439,
+          "UCR": 0.7140235243683519
+        }
+      },
+      "G4_k3": {
+        "AP": {
+          "ALL": 0.196707158894162,
+          "MULTI": 0.13665668386798702,
+          "NONUCR": 0.3627650970932491,
+          "UCR": 0.6420551193128192
+        },
+        "VUS": {
+          "ALL": 0.3353218446931286,
+          "MULTI": 0.29866347179766384,
+          "NONUCR": 0.4147037392911237,
+          "UCR": 0.6399080055094288
+        },
+        "coverage_long": {
+          "ALL": 0.3149517842256398,
+          "MULTI": 0.2146940751124541,
+          "NONUCR": 0.18214732602876754,
+          "UCR": 0.6774605066004205
+        },
+        "recall1pct": {
+          "ALL": 0.2589303162154909,
+          "MULTI": 0.1574381161462681,
+          "NONUCR": 0.6219512195121951,
+          "UCR": 0.872102992792648
+        }
+      },
+      "G4_x30": {
+        "AP": {
+          "ALL": 0.20539060308947504,
+          "MULTI": 0.1554892172163661,
+          "NONUCR": 0.3841496325237671,
+          "UCR": 0.5260400146617583
+        },
+        "VUS": {
+          "ALL": 0.36427930962435157,
+          "MULTI": 0.3412621298881632,
+          "NONUCR": 0.42558344281489335,
+          "UCR": 0.5486944750134111
+        },
+        "coverage_long": {
+          "ALL": 0.3201122466480537,
+          "MULTI": 0.2319576415301243,
+          "NONUCR": 0.22182869699499533,
+          "UCR": 0.619122854704713
+        },
+        "recall1pct": {
+          "ALL": 0.263914965511948,
+          "MULTI": 0.17583282218569865,
+          "NONUCR": 0.5853658536585366,
+          "UCR": 0.7936527074458108
+        }
+      }
+    },
+    "n_groups": 381,
+    "n_series": 511,
+    "primary": {
+      "P1_G3_minus_G0": {
+        "criterion": {
+          "ci": [
+            -0.02195984682052078,
+            0.0007806922006968444
+          ],
+          "difference": -0.010482736594143017,
+          "parts": {
+            "ci_low_gt_0": false,
+            "gain_ge_.01": false,
+            "strata_ge_-.02": false
+          },
+          "pass": false,
+          "strata_points": {
+            "MULTI": -0.011959934412904357,
+            "NONUCR": 0.06678996841406916,
+            "UCR": -0.10329031244969573
+          }
+        },
+        "table": {
+          "ALL": {
+            "ci_high": 0.0007806922006968444,
+            "ci_low": -0.02195984682052078,
+            "difference": -0.010482736594143017,
+            "groups": 381,
+            "level_minus": 0.6061713242364635,
+            "level_plus": 0.5956885876423204,
+            "series_used": 511,
+            "stratum": "ALL"
+          },
+          "MULTI": {
+            "ci_high": -0.001940021725863507,
+            "ci_low": -0.02283543748779874,
+            "difference": -0.011959934412904357,
+            "groups": 313,
+            "level_minus": 0.5954975296203802,
+            "level_plus": 0.5835375952074758,
+            "series_used": 323,
+            "stratum": "MULTI"
+          },
+          "NONUCR": {
+            "ci_high": 0.10415361049889736,
+            "ci_low": 0.03202683579152793,
+            "difference": 0.06678996841406916,
+            "groups": 41,
+            "level_minus": 0.6990824465152066,
+            "level_plus": 0.7658724149292757,
+            "series_used": 41,
+            "stratum": "NONUCR"
+          },
+          "UCR": {
+            "ci_high": -0.03700298280048178,
+            "ci_low": -0.18085889861357815,
+            "difference": -0.10329031244969573,
+            "groups": 29,
+            "level_minus": 0.601219443189922,
+            "level_plus": 0.49792913074022627,
+            "series_used": 147,
+            "stratum": "UCR"
+          }
+        }
+      },
+      "P2_G1_minus_G0": {
+        "criterion": {
+          "ci": [
+            -0.06164574516430713,
+            -0.030794342637004674
+          ],
+          "difference": -0.046068135586678896,
+          "parts": {
+            "ci_low_gt_0": false,
+            "gain_ge_.01": false,
+            "strata_ge_-.02": false
+          },
+          "pass": false,
+          "strata_points": {
+            "MULTI": -0.04864928443197476,
+            "NONUCR": 0.04886936689648821,
+            "UCR": -0.15059356696596893
+          }
+        },
+        "table": {
+          "ALL": {
+            "ci_high": -0.030794342637004674,
+            "ci_low": -0.06164574516430713,
+            "difference": -0.046068135586678896,
+            "groups": 381,
+            "level_minus": 0.6061713242364635,
+            "level_plus": 0.5601031886497844,
+            "series_used": 511,
+            "stratum": "ALL"
+          },
+          "MULTI": {
+            "ci_high": -0.03410546918255948,
+            "ci_low": -0.06389533208829673,
+            "difference": -0.04864928443197476,
+            "groups": 313,
+            "level_minus": 0.5954975296203802,
+            "level_plus": 0.5468482451884054,
+            "series_used": 323,
+            "stratum": "MULTI"
+          },
+          "NONUCR": {
+            "ci_high": 0.1071469246115833,
+            "ci_low": -0.004766068802633418,
+            "difference": 0.04886936689648821,
+            "groups": 41,
+            "level_minus": 0.6990824465152066,
+            "level_plus": 0.7479518134116948,
+            "series_used": 41,
+            "stratum": "NONUCR"
+          },
+          "UCR": {
+            "ci_high": -0.0718306954771103,
+            "ci_low": -0.23623497806789692,
+            "difference": -0.15059356696596893,
+            "groups": 29,
+            "level_minus": 0.601219443189922,
+            "level_plus": 0.45062587622395317,
+            "series_used": 147,
+            "stratum": "UCR"
+          }
+        }
+      }
+    },
+    "secondary_contrasts": {
+      "AP|G1-G0|k3": {
+        "ALL": {
+          "ci_high": 0.07983550129794399,
+          "ci_low": 0.03913514892025877,
+          "difference": 0.059465438603261755,
+          "groups": 381,
+          "level_minus": 0.31559968492536306,
+          "level_plus": 0.3750651235286248,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": 0.09282408046950262,
+          "ci_low": 0.0544555406256543,
+          "difference": 0.07305915787198873,
+          "groups": 313,
+          "level_minus": 0.24267684955777793,
+          "level_plus": 0.31573600742976665,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": 0.1961170714581577,
+          "ci_low": 0.049016465288935586,
+          "difference": 0.11896750962510756,
+          "groups": 41,
+          "level_minus": 0.606900415854656,
+          "level_plus": 0.7258679254797636,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": -0.0823520788509285,
+          "ci_low": -0.27149832126760204,
+          "difference": -0.17489208521137703,
+          "groups": 29,
+          "level_minus": 0.7225281166741443,
+          "level_plus": 0.5476360314627672,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      },
+      "AP|G1-G0|x30": {
+        "ALL": {
+          "ci_high": 0.009835522518235305,
+          "ci_low": -0.02118448766945934,
+          "difference": -0.005564310330797103,
+          "groups": 381,
+          "level_minus": 0.374665965607856,
+          "level_plus": 0.36910165527705885,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": 0.013620763368679447,
+          "ci_low": -0.012252566078403162,
+          "difference": 0.0005521200608409139,
+          "groups": 313,
+          "level_minus": 0.3149988967088867,
+          "level_plus": 0.31555101676972763,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": 0.13759183114445514,
+          "ci_low": 0.008017238050097185,
+          "difference": 0.07011515026895229,
+          "groups": 41,
+          "level_minus": 0.6777826294123062,
+          "level_plus": 0.7478977796812585,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": -0.09179300977073553,
+          "ci_low": -0.2748456231052111,
+          "difference": -0.17948619328502152,
+          "groups": 29,
+          "level_minus": 0.620927202661961,
+          "level_plus": 0.4414410093769395,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      },
+      "AP|G2-G0|k3": {
+        "ALL": {
+          "ci_high": -0.15722873203399615,
+          "ci_low": -0.20000914772325115,
+          "difference": -0.17808003745949416,
+          "groups": 381,
+          "level_minus": 0.31559968492536306,
+          "level_plus": 0.1375196474658689,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": -0.13067988856473908,
+          "ci_low": -0.1687437122275761,
+          "difference": -0.149227116619021,
+          "groups": 313,
+          "level_minus": 0.24267684955777793,
+          "level_plus": 0.09344973293875695,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": -0.24801304484320552,
+          "ci_low": -0.4682051611973006,
+          "difference": -0.36128732630113386,
+          "groups": 41,
+          "level_minus": 0.606900415854656,
+          "level_plus": 0.2456130895535222,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": -0.17629430408638108,
+          "ci_low": -0.30580487903425857,
+          "difference": -0.24016075607941104,
+          "groups": 29,
+          "level_minus": 0.7225281166741443,
+          "level_plus": 0.48236736059473323,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      },
+      "AP|G2-G0|x30": {
+        "ALL": {
+          "ci_high": -0.21297844754355014,
+          "ci_low": -0.2629342017511998,
+          "difference": -0.23777683416260773,
+          "groups": 381,
+          "level_minus": 0.374665965607856,
+          "level_plus": 0.13688913144524825,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": -0.19015347817143305,
+          "ci_low": -0.2395876023048551,
+          "difference": -0.21466746611880572,
+          "groups": 313,
+          "level_minus": 0.3149988967088867,
+          "level_plus": 0.100331430590081,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": -0.3266753657365081,
+          "ci_low": -0.5305792399292325,
+          "difference": -0.4310607574214595,
+          "groups": 41,
+          "level_minus": 0.6777826294123062,
+          "level_plus": 0.24672187199084666,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": -0.11908066915094641,
+          "ci_low": -0.3254113176607389,
+          "difference": -0.22265802012296784,
+          "groups": 29,
+          "level_minus": 0.620927202661961,
+          "level_plus": 0.39826918253899324,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      },
+      "AP|G3-G0|k3": {
+        "ALL": {
+          "ci_high": 0.03923001698676933,
+          "ci_low": 0.018476762036673405,
+          "difference": 0.0288688519857812,
+          "groups": 381,
+          "level_minus": 0.31559968492536306,
+          "level_plus": 0.34446853691114426,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": 0.04441516195047952,
+          "ci_low": 0.027931377763093623,
+          "difference": 0.03600408544830463,
+          "groups": 313,
+          "level_minus": 0.24267684955777793,
+          "level_plus": 0.2786809350060826,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": 0.11612345642907651,
+          "ci_low": 0.041105608765348474,
+          "difference": 0.07601676833264527,
+          "groups": 41,
+          "level_minus": 0.606900415854656,
+          "level_plus": 0.6829171841873012,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": -0.0473749066065782,
+          "ci_low": -0.18976473591779172,
+          "difference": -0.11555093912074056,
+          "groups": 29,
+          "level_minus": 0.7225281166741443,
+          "level_plus": 0.6069771775534036,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      },
+      "AP|G3-G0|x30": {
+        "ALL": {
+          "ci_high": 0.023479494129404786,
+          "ci_low": 0.001721782160454066,
+          "difference": 0.01267895457258137,
+          "groups": 381,
+          "level_minus": 0.374665965607856,
+          "level_plus": 0.3873449201804373,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": 0.023989143977298125,
+          "ci_low": 0.007736763819276547,
+          "difference": 0.01574422413389921,
+          "groups": 313,
+          "level_minus": 0.3149988967088867,
+          "level_plus": 0.3307431208427859,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": 0.12534962642659428,
+          "ci_low": 0.04149633176448659,
+          "difference": 0.0815055244242494,
+          "groups": 41,
+          "level_minus": 0.6777826294123062,
+          "level_plus": 0.7592881538365556,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": -0.046005997855163135,
+          "ci_low": -0.20341046120572062,
+          "difference": -0.11880693733432782,
+          "groups": 29,
+          "level_minus": 0.620927202661961,
+          "level_plus": 0.5021202653276332,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      },
+      "AP|G4-G0|k3": {
+        "ALL": {
+          "ci_high": -0.10050179012539394,
+          "ci_low": -0.13827921233301682,
+          "difference": -0.11889252603120105,
+          "groups": 381,
+          "level_minus": 0.31559968492536306,
+          "level_plus": 0.196707158894162,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": -0.08887747385901414,
+          "ci_low": -0.1243742751343787,
+          "difference": -0.10602016568979092,
+          "groups": 313,
+          "level_minus": 0.24267684955777793,
+          "level_plus": 0.13665668386798702,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": -0.14522853794627327,
+          "ci_low": -0.3416247366339824,
+          "difference": -0.2441353187614069,
+          "groups": 41,
+          "level_minus": 0.606900415854656,
+          "level_plus": 0.3627650970932491,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": -0.024078317512938,
+          "ci_low": -0.13968326182736976,
+          "difference": -0.08047299736132514,
+          "groups": 29,
+          "level_minus": 0.7225281166741443,
+          "level_plus": 0.6420551193128192,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      },
+      "AP|G4-G0|x30": {
+        "ALL": {
+          "ci_high": -0.1461683033389832,
+          "ci_low": -0.19242034458056886,
+          "difference": -0.16927536251838093,
+          "groups": 381,
+          "level_minus": 0.374665965607856,
+          "level_plus": 0.20539060308947504,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": -0.13747036084269806,
+          "ci_low": -0.1829270367474332,
+          "difference": -0.15950967949252065,
+          "groups": 313,
+          "level_minus": 0.3149988967088867,
+          "level_plus": 0.1554892172163661,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": -0.19075852840864194,
+          "ci_low": -0.3966888092276963,
+          "difference": -0.29363299688853917,
+          "groups": 41,
+          "level_minus": 0.6777826294123062,
+          "level_plus": 0.3841496325237671,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": -0.009388299564267634,
+          "ci_low": -0.1798836636329969,
+          "difference": -0.09488718800020271,
+          "groups": 29,
+          "level_minus": 0.620927202661961,
+          "level_plus": 0.5260400146617583,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      },
+      "VUS|G0_k3-G0_x30|-": {
+        "ALL": {
+          "ci_high": -0.04953746922746965,
+          "ci_low": -0.08272564389320974,
+          "difference": -0.06605770692595928,
+          "groups": 381,
+          "level_minus": 0.6061713242364635,
+          "level_plus": 0.5401136173105041,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": -0.06378497975274657,
+          "ci_low": -0.10101504402076475,
+          "difference": -0.08193810130737962,
+          "groups": 313,
+          "level_minus": 0.5954975296203802,
+          "level_plus": 0.5135594283130005,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": -0.008061672167160307,
+          "ci_low": -0.08812603647204374,
+          "difference": -0.044360188069858135,
+          "groups": 41,
+          "level_minus": 0.6990824465152066,
+          "level_plus": 0.6547222584453485,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": 0.11964044450305303,
+          "ci_low": 0.041588427209682546,
+          "difference": 0.07706094779548907,
+          "groups": 29,
+          "level_minus": 0.601219443189922,
+          "level_plus": 0.678280390985411,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      },
+      "VUS|G1-G0|k3": {
+        "ALL": {
+          "ci_high": 0.051980009301468635,
+          "ci_low": 0.011889928729922531,
+          "difference": 0.03185783897308141,
+          "groups": 381,
+          "level_minus": 0.5401136173105041,
+          "level_plus": 0.5719714562835855,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": 0.061707416771647754,
+          "ci_low": 0.01986563876181518,
+          "difference": 0.040296421654440875,
+          "groups": 313,
+          "level_minus": 0.5135594283130005,
+          "level_plus": 0.5538558499674414,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": 0.14654834892309504,
+          "ci_low": 0.018611626198570114,
+          "difference": 0.08117377005226092,
+          "groups": 41,
+          "level_minus": 0.6547222584453485,
+          "level_plus": 0.7358960284976094,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": -0.056753974169396,
+          "ci_low": -0.20927058201537407,
+          "difference": -0.13078734283064095,
+          "groups": 29,
+          "level_minus": 0.678280390985411,
+          "level_plus": 0.5474930481547702,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      },
+      "VUS|G2-G0|k3": {
+        "ALL": {
+          "ci_high": -0.2702182369865334,
+          "ci_low": -0.32107018521654124,
+          "difference": -0.29538041753116606,
+          "groups": 381,
+          "level_minus": 0.5401136173105041,
+          "level_plus": 0.24473319977933805,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": -0.2785349303445006,
+          "ci_low": -0.3304853081643049,
+          "difference": -0.3041644820902953,
+          "groups": 313,
+          "level_minus": 0.5135594283130005,
+          "level_plus": 0.20939494622270524,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": -0.23010810392826345,
+          "ci_low": -0.44914594750492676,
+          "difference": -0.3414592486659304,
+          "groups": 41,
+          "level_minus": 0.6547222584453485,
+          "level_plus": 0.313263009779418,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": -0.08183105438766367,
+          "ci_low": -0.19357394787775012,
+          "difference": -0.1346433319714194,
+          "groups": 29,
+          "level_minus": 0.678280390985411,
+          "level_plus": 0.5436370590139917,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      },
+      "VUS|G2-G0|x30": {
+        "ALL": {
+          "ci_high": -0.32630036992140726,
+          "ci_low": -0.377617585030456,
+          "difference": -0.3517384524605168,
+          "groups": 381,
+          "level_minus": 0.6061713242364635,
+          "level_plus": 0.25443287177594653,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": -0.33633709931897465,
+          "ci_low": -0.39018116447470186,
+          "difference": -0.36305210814193084,
+          "groups": 313,
+          "level_minus": 0.5954975296203802,
+          "level_plus": 0.23244542147844927,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": -0.31348194744288194,
+          "ci_low": -0.5034741276108609,
+          "difference": -0.4110559172896526,
+          "groups": 41,
+          "level_minus": 0.6990824465152066,
+          "level_plus": 0.288026529225554,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": -0.05285517050245298,
+          "ci_low": -0.2289156676137994,
+          "difference": -0.1425368676555082,
+          "groups": 29,
+          "level_minus": 0.601219443189922,
+          "level_plus": 0.45868257553441394,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      },
+      "VUS|G3-G0|k3": {
+        "ALL": {
+          "ci_high": 0.03068338196828133,
+          "ci_low": 0.009691443213494058,
+          "difference": 0.020268891560330123,
+          "groups": 381,
+          "level_minus": 0.5401136173105041,
+          "level_plus": 0.5603825088708342,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": 0.036016634222518336,
+          "ci_low": 0.014209104991305035,
+          "difference": 0.024812177294566792,
+          "groups": 313,
+          "level_minus": 0.5135594283130005,
+          "level_plus": 0.5383716056075674,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": 0.07961287756604905,
+          "ci_low": 0.022081476402609764,
+          "difference": 0.05014672670788464,
+          "groups": 41,
+          "level_minus": 0.6547222584453485,
+          "level_plus": 0.704868985153233,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": -0.02093597383951969,
+          "ci_low": -0.1267327890356069,
+          "difference": -0.0714505331530132,
+          "groups": 29,
+          "level_minus": 0.678280390985411,
+          "level_plus": 0.606829857832398,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      },
+      "VUS|G3-G1|x30": {
+        "ALL": {
+          "ci_high": 0.04249950000883923,
+          "ci_low": 0.028875490363237062,
+          "difference": 0.03558539899253588,
+          "groups": 381,
+          "level_minus": 0.5601031886497844,
+          "level_plus": 0.5956885876423204,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": 0.04396861664737103,
+          "ci_low": 0.02980754748465192,
+          "difference": 0.03668935001907041,
+          "groups": 313,
+          "level_minus": 0.5468482451884054,
+          "level_plus": 0.5835375952074758,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": 0.047954965588315586,
+          "ci_low": -0.013001065259349987,
+          "difference": 0.01792060151758096,
+          "groups": 41,
+          "level_minus": 0.7479518134116948,
+          "level_plus": 0.7658724149292757,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": 0.06793384099744819,
+          "ci_low": 0.02686701944079068,
+          "difference": 0.047303254516273215,
+          "groups": 29,
+          "level_minus": 0.45062587622395317,
+          "level_plus": 0.49792913074022627,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      },
+      "VUS|G4-G0|k3": {
+        "ALL": {
+          "ci_high": -0.18228963759826464,
+          "ci_low": -0.22854604070058654,
+          "difference": -0.20479177261737547,
+          "groups": 381,
+          "level_minus": 0.5401136173105041,
+          "level_plus": 0.3353218446931286,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": -0.19167259428555727,
+          "ci_low": -0.238949295364178,
+          "difference": -0.2148959565153367,
+          "groups": 313,
+          "level_minus": 0.5135594283130005,
+          "level_plus": 0.29866347179766384,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": -0.142600812314756,
+          "ci_low": -0.3382948923131385,
+          "difference": -0.2400185191542247,
+          "groups": 41,
+          "level_minus": 0.6547222584453485,
+          "level_plus": 0.4147037392911237,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": 0.007423350050161018,
+          "ci_low": -0.088411177455393,
+          "difference": -0.03837238547598215,
+          "groups": 29,
+          "level_minus": 0.678280390985411,
+          "level_plus": 0.6399080055094288,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      },
+      "VUS|G4-G0|x30": {
+        "ALL": {
+          "ci_high": -0.21896751408368134,
+          "ci_low": -0.2658274614309326,
+          "difference": -0.2418920146121117,
+          "groups": 381,
+          "level_minus": 0.6061713242364635,
+          "level_plus": 0.36427930962435157,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": -0.23018901768031577,
+          "ci_low": -0.2787537473816942,
+          "difference": -0.2542353997322169,
+          "groups": 313,
+          "level_minus": 0.5954975296203802,
+          "level_plus": 0.3412621298881632,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": -0.1781665658079485,
+          "ci_low": -0.36755075652466757,
+          "difference": -0.2734990037003131,
+          "groups": 41,
+          "level_minus": 0.6990824465152066,
+          "level_plus": 0.42558344281489335,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": 0.008863720377882472,
+          "ci_low": -0.11635383680629593,
+          "difference": -0.05252496817651098,
+          "groups": 29,
+          "level_minus": 0.601219443189922,
+          "level_plus": 0.5486944750134111,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      },
+      "coverage_long|G1-G0|k3": {
+        "ALL": {
+          "ci_high": 0.047695919871645606,
+          "ci_low": -0.019504089091138554,
+          "difference": 0.016165775022052006,
+          "groups": 91,
+          "level_minus": 0.3280332785707886,
+          "level_plus": 0.34419905359284064,
+          "series_used": 148,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": 0.06264979372962284,
+          "ci_low": 0.01741220473092515,
+          "difference": 0.0390042624725381,
+          "groups": 50,
+          "level_minus": 0.22891154096760752,
+          "level_plus": 0.26791580344014565,
+          "series_used": 54,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": 0.1176446197124319,
+          "ci_low": 0.016453184486357783,
+          "difference": 0.06340268594928605,
+          "groups": 21,
+          "level_minus": 0.1960030284920839,
+          "level_plus": 0.2594057144413699,
+          "series_used": 21,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": 0.012171643185647936,
+          "ci_low": -0.21188579266062735,
+          "difference": -0.08801843133202414,
+          "groups": 21,
+          "level_minus": 0.6894748838987292,
+          "level_plus": 0.601456452566705,
+          "series_used": 73,
+          "stratum": "UCR"
+        }
+      },
+      "coverage_long|G1-G0|x30": {
+        "ALL": {
+          "ci_high": 0.014715168325131403,
+          "ci_low": -0.04912573718763465,
+          "difference": -0.014547067680071017,
+          "groups": 91,
+          "level_minus": 0.3309241310711733,
+          "level_plus": 0.3163770633911022,
+          "series_used": 148,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": 0.04571702695159,
+          "ci_low": 0.017713708657315266,
+          "difference": 0.0311976521641924,
+          "groups": 50,
+          "level_minus": 0.2428066787155884,
+          "level_plus": 0.2740043308797808,
+          "series_used": 54,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": 0.048886606927503136,
+          "ci_low": -0.00342607550048298,
+          "difference": 0.020466387193175315,
+          "groups": 21,
+          "level_minus": 0.2385338704219901,
+          "level_plus": 0.2590002576151654,
+          "series_used": 21,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": -0.056553176839973116,
+          "ci_low": -0.27602606432111165,
+          "difference": -0.1580483549384914,
+          "groups": 21,
+          "level_minus": 0.6277618657966941,
+          "level_plus": 0.4697135108582028,
+          "series_used": 73,
+          "stratum": "UCR"
+        }
+      },
+      "coverage_long|G2-G0|k3": {
+        "ALL": {
+          "ci_high": -0.020545306243914912,
+          "ci_low": -0.07038674016668496,
+          "difference": -0.04441002880196238,
+          "groups": 91,
+          "level_minus": 0.3280332785707886,
+          "level_plus": 0.28362324976882625,
+          "series_used": 148,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": -0.006289328048465418,
+          "ci_low": -0.07212897974170532,
+          "difference": -0.03500573156132633,
+          "groups": 50,
+          "level_minus": 0.22891154096760752,
+          "level_plus": 0.1939058094062812,
+          "series_used": 54,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": 0.02465228393642264,
+          "ci_low": -0.07527039713456098,
+          "difference": -0.02859200831774916,
+          "groups": 21,
+          "level_minus": 0.1960030284920839,
+          "level_plus": 0.16741102017433473,
+          "series_used": 21,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": -0.035122659552201604,
+          "ci_low": -0.13426402534309118,
+          "difference": -0.08389191704715186,
+          "groups": 21,
+          "level_minus": 0.6894748838987292,
+          "level_plus": 0.6055829668515773,
+          "series_used": 73,
+          "stratum": "UCR"
+        }
+      },
+      "coverage_long|G2-G0|x30": {
+        "ALL": {
+          "ci_high": -0.01748320628908434,
+          "ci_low": -0.08763095611435072,
+          "difference": -0.05126862554884038,
+          "groups": 91,
+          "level_minus": 0.3309241310711733,
+          "level_plus": 0.2796555055223329,
+          "series_used": 148,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": -0.0020262196683994236,
+          "ci_low": -0.08827742895461849,
+          "difference": -0.03954488764446652,
+          "groups": 50,
+          "level_minus": 0.2428066787155884,
+          "level_plus": 0.20326179107112188,
+          "series_used": 54,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": -0.016738810864398178,
+          "ci_low": -0.11152834318766681,
+          "difference": -0.0640885706586183,
+          "groups": 21,
+          "level_minus": 0.2385338704219901,
+          "level_plus": 0.17444529976337178,
+          "series_used": 21,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": 0.0383899251501121,
+          "ci_low": -0.16204037467425023,
+          "difference": -0.06982214783589712,
+          "groups": 21,
+          "level_minus": 0.6277618657966941,
+          "level_plus": 0.5579397179607971,
+          "series_used": 73,
+          "stratum": "UCR"
+        }
+      },
+      "coverage_long|G3-G0|k3": {
+        "ALL": {
+          "ci_high": 0.026175361138131695,
+          "ci_low": -0.01146951255271243,
+          "difference": 0.008874613698828979,
+          "groups": 91,
+          "level_minus": 0.3280332785707886,
+          "level_plus": 0.3369078922696176,
+          "series_used": 148,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": 0.03436932882096754,
+          "ci_low": 0.008673233941456752,
+          "difference": 0.021029834554104926,
+          "groups": 50,
+          "level_minus": 0.22891154096760752,
+          "level_plus": 0.24994137552171247,
+          "series_used": 54,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": 0.05767786888337642,
+          "ci_low": 0.006505618380949298,
+          "difference": 0.028665729694972598,
+          "groups": 21,
+          "level_minus": 0.1960030284920839,
+          "level_plus": 0.22466875818705642,
+          "series_used": 21,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": 0.01651886997101971,
+          "ci_low": -0.11661032536776825,
+          "difference": -0.04119841631452583,
+          "groups": 21,
+          "level_minus": 0.6894748838987292,
+          "level_plus": 0.6482764675842034,
+          "series_used": 73,
+          "stratum": "UCR"
+        }
+      },
+      "coverage_long|G3-G0|x30": {
+        "ALL": {
+          "ci_high": 0.023510642354117015,
+          "ci_low": -0.025237056746412138,
+          "difference": 0.0013666621952564558,
+          "groups": 91,
+          "level_minus": 0.3309241310711733,
+          "level_plus": 0.3322907932664298,
+          "series_used": 148,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": 0.04287076916641275,
+          "ci_low": 0.015294434124767243,
+          "difference": 0.02820217674312315,
+          "groups": 50,
+          "level_minus": 0.2428066787155884,
+          "level_plus": 0.27100885545871156,
+          "series_used": 54,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": 0.05071309513677131,
+          "ci_low": 0.006846746364984859,
+          "difference": 0.0266130233712022,
+          "groups": 21,
+          "level_minus": 0.2385338704219901,
+          "level_plus": 0.26514689379319223,
+          "series_used": 21,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": -0.012541699167887136,
+          "ci_low": -0.18219589273316214,
+          "difference": -0.08819159407573682,
+          "groups": 21,
+          "level_minus": 0.6277618657966941,
+          "level_plus": 0.5395702717209574,
+          "series_used": 73,
+          "stratum": "UCR"
+        }
+      },
+      "coverage_long|G4-G0|k3": {
+        "ALL": {
+          "ci_high": 0.002948550500708415,
+          "ci_low": -0.0311543008036447,
+          "difference": -0.013081494345148832,
+          "groups": 91,
+          "level_minus": 0.3280332785707886,
+          "level_plus": 0.3149517842256398,
+          "series_used": 148,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": 0.009098202126176692,
+          "ci_low": -0.04265772864281557,
+          "difference": -0.014217465855153408,
+          "groups": 50,
+          "level_minus": 0.22891154096760752,
+          "level_plus": 0.2146940751124541,
+          "series_used": 54,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": 0.021921101891462534,
+          "ci_low": -0.05011571844598987,
+          "difference": -0.01385570246331636,
+          "groups": 21,
+          "level_minus": 0.1960030284920839,
+          "level_plus": 0.18214732602876754,
+          "series_used": 21,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": 0.010646365136939003,
+          "ci_low": -0.0357226172547381,
+          "difference": -0.012014377298308718,
+          "groups": 21,
+          "level_minus": 0.6894748838987292,
+          "level_plus": 0.6774605066004205,
+          "series_used": 73,
+          "stratum": "UCR"
+        }
+      },
+      "coverage_long|G4-G0|x30": {
+        "ALL": {
+          "ci_high": 0.014798890184886329,
+          "ci_low": -0.0364823913757539,
+          "difference": -0.01081188442311963,
+          "groups": 91,
+          "level_minus": 0.3309241310711733,
+          "level_plus": 0.3201122466480537,
+          "series_used": 148,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": 0.01676884873191087,
+          "ci_low": -0.04342968179809939,
+          "difference": -0.010849037185464112,
+          "groups": 50,
+          "level_minus": 0.2428066787155884,
+          "level_plus": 0.2319576415301243,
+          "series_used": 54,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": 0.024331706333937525,
+          "ci_low": -0.055807624152828916,
+          "difference": -0.016705173426994735,
+          "groups": 21,
+          "level_minus": 0.2385338704219901,
+          "level_plus": 0.22182869699499533,
+          "series_used": 21,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": 0.07447944980031176,
+          "ci_low": -0.0757822342824481,
+          "difference": -0.008639011091981338,
+          "groups": 21,
+          "level_minus": 0.6277618657966941,
+          "level_plus": 0.619122854704713,
+          "series_used": 73,
+          "stratum": "UCR"
+        }
+      },
+      "recall1pct|G1-G0|k3": {
+        "ALL": {
+          "ci_high": 0.04359289362094236,
+          "ci_low": -0.004015897204483073,
+          "difference": 0.019548693980788588,
+          "groups": 381,
+          "level_minus": 0.4246980632691829,
+          "level_plus": 0.44424675724997154,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": 0.06444385206155215,
+          "ci_low": 0.016654840379668513,
+          "difference": 0.040307581708949256,
+          "groups": 313,
+          "level_minus": 0.31893007546552776,
+          "level_plus": 0.3592376571744771,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": 0.07317073170731707,
+          "ci_low": -0.08536585365853659,
+          "difference": -0.012195121951219513,
+          "groups": 41,
+          "level_minus": 0.8902439024390244,
+          "level_plus": 0.8780487804878049,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": -0.06426332288401253,
+          "ci_low": -0.28567806714358435,
+          "difference": -0.16672025292714948,
+          "groups": 29,
+          "level_minus": 0.9276384535005223,
+          "level_plus": 0.7609182005733729,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      },
+      "recall1pct|G1-G0|x30": {
+        "ALL": {
+          "ci_high": -0.031758850943546836,
+          "ci_low": -0.07091774637419082,
+          "difference": -0.05124427904923025,
+          "groups": 381,
+          "level_minus": 0.47413787949728814,
+          "level_plus": 0.4228936004480579,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": -0.015562057704155719,
+          "ci_low": -0.052156512192960844,
+          "difference": -0.0334151469732505,
+          "groups": 313,
+          "level_minus": 0.3777415724442392,
+          "level_plus": 0.34432642547098874,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": 0.012195121951219513,
+          "ci_low": -0.0975609756097561,
+          "difference": -0.036585365853658534,
+          "groups": 41,
+          "level_minus": 0.9146341463414634,
+          "level_plus": 0.8780487804878049,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": -0.14210858585858588,
+          "ci_low": -0.4091915507863783,
+          "difference": -0.2690767087318811,
+          "groups": 29,
+          "level_minus": 0.9103970741901776,
+          "level_plus": 0.6413203654582964,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      },
+      "recall1pct|G2-G0|k3": {
+        "ALL": {
+          "ci_high": -0.19869112502996167,
+          "ci_low": -0.2540106018272149,
+          "difference": -0.22659704920615084,
+          "groups": 381,
+          "level_minus": 0.4246980632691829,
+          "level_plus": 0.19810101406303204,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": -0.19178939182649615,
+          "ci_low": -0.24112281300664376,
+          "difference": -0.2161010920246311,
+          "groups": 313,
+          "level_minus": 0.31893007546552776,
+          "level_plus": 0.1028289834408967,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": -0.2073170731707317,
+          "ci_low": -0.5,
+          "difference": -0.35365853658536583,
+          "groups": 41,
+          "level_minus": 0.8902439024390244,
+          "level_plus": 0.5365853658536586,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": -0.07288401253918494,
+          "ci_low": -0.24236245076762317,
+          "difference": -0.15200412614205716,
+          "groups": 29,
+          "level_minus": 0.9276384535005223,
+          "level_plus": 0.7756343273584653,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      },
+      "recall1pct|G2-G0|x30": {
+        "ALL": {
+          "ci_high": -0.26098777140253626,
+          "ci_low": -0.3254419788021399,
+          "difference": -0.2933726084677032,
+          "groups": 381,
+          "level_minus": 0.47413787949728814,
+          "level_plus": 0.18076527102958498,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": -0.23902570473494952,
+          "ci_low": -0.30376595777787563,
+          "difference": -0.2710044301137946,
+          "groups": 313,
+          "level_minus": 0.3777415724442392,
+          "level_plus": 0.10673714233044461,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": -0.3780487804878049,
+          "ci_low": -0.6463414634146342,
+          "difference": -0.5121951219512195,
+          "groups": 41,
+          "level_minus": 0.9146341463414634,
+          "level_plus": 0.4024390243902439,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": -0.10553596307906657,
+          "ci_low": -0.33368164402647155,
+          "difference": -0.21299198885405782,
+          "groups": 29,
+          "level_minus": 0.9103970741901776,
+          "level_plus": 0.6974050853361198,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      },
+      "recall1pct|G3-G0|k3": {
+        "ALL": {
+          "ci_high": 0.03174530823876819,
+          "ci_low": -0.0021641082521912792,
+          "difference": 0.014557151633005938,
+          "groups": 381,
+          "level_minus": 0.4246980632691829,
+          "level_plus": 0.43925521490218883,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": 0.039176519687696636,
+          "ci_low": 0.007763076254341442,
+          "difference": 0.023260512800130983,
+          "groups": 313,
+          "level_minus": 0.31893007546552776,
+          "level_plus": 0.3421905882656588,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": 0.12195121951219512,
+          "ci_low": -0.036585365853658534,
+          "difference": 0.036585365853658534,
+          "groups": 41,
+          "level_minus": 0.8902439024390244,
+          "level_plus": 0.926829268292683,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": -0.034482758620689655,
+          "ci_low": -0.20429627843420944,
+          "difference": -0.1115264046298529,
+          "groups": 29,
+          "level_minus": 0.9276384535005223,
+          "level_plus": 0.8161120488706696,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      },
+      "recall1pct|G3-G0|x30": {
+        "ALL": {
+          "ci_high": 0.0007209457525013887,
+          "ci_low": -0.03315632730373464,
+          "difference": -0.016205769851619964,
+          "groups": 381,
+          "level_minus": 0.47413787949728814,
+          "level_plus": 0.45793210964566816,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": 0.015103012265237841,
+          "ci_low": -0.01573742760031103,
+          "difference": -0.0004671950009614302,
+          "groups": 313,
+          "level_minus": 0.3777415724442392,
+          "level_plus": 0.3772743774432778,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": 0.024390243902439025,
+          "ci_low": -0.06097560975609756,
+          "difference": -0.012195121951219513,
+          "groups": 41,
+          "level_minus": 0.9146341463414634,
+          "level_plus": 0.9024390243902439,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": -0.08167450365726235,
+          "ci_low": -0.3263852048334807,
+          "difference": -0.19637354982182567,
+          "groups": 29,
+          "level_minus": 0.9103970741901776,
+          "level_plus": 0.7140235243683519,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      },
+      "recall1pct|G4-G0|k3": {
+        "ALL": {
+          "ci_high": -0.1419313579791809,
+          "ci_low": -0.18967283454121905,
+          "difference": -0.16576774705369202,
+          "groups": 381,
+          "level_minus": 0.4246980632691829,
+          "level_plus": 0.2589303162154909,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": -0.1389872770272691,
+          "ci_low": -0.1848958275532059,
+          "difference": -0.16149195931925972,
+          "groups": 313,
+          "level_minus": 0.31893007546552776,
+          "level_plus": 0.1574381161462681,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": -0.14634146341463414,
+          "ci_low": -0.3902439024390244,
+          "difference": -0.2682926829268293,
+          "groups": 41,
+          "level_minus": 0.8902439024390244,
+          "level_plus": 0.6219512195121951,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": -0.01297457331940091,
+          "ci_low": -0.10731134287168768,
+          "difference": -0.0555354607078745,
+          "groups": 29,
+          "level_minus": 0.9276384535005223,
+          "level_plus": 0.872102992792648,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      },
+      "recall1pct|G4-G0|x30": {
+        "ALL": {
+          "ci_high": -0.18011583907691162,
+          "ci_low": -0.2405807706018095,
+          "difference": -0.21022291398534015,
+          "groups": 381,
+          "level_minus": 0.47413787949728814,
+          "level_plus": 0.263914965511948,
+          "series_used": 511,
+          "stratum": "ALL"
+        },
+        "MULTI": {
+          "ci_high": -0.1719883950268796,
+          "ci_low": -0.23223411698435392,
+          "difference": -0.20190875025854055,
+          "groups": 313,
+          "level_minus": 0.3777415724442392,
+          "level_plus": 0.17583282218569865,
+          "series_used": 323,
+          "stratum": "MULTI"
+        },
+        "NONUCR": {
+          "ci_high": -0.1951219512195122,
+          "ci_low": -0.4634146341463415,
+          "difference": -0.32926829268292684,
+          "groups": 41,
+          "level_minus": 0.9146341463414634,
+          "level_plus": 0.5853658536585366,
+          "series_used": 41,
+          "stratum": "NONUCR"
+        },
+        "UCR": {
+          "ci_high": -0.043162225705329176,
+          "ci_low": -0.20681684216166973,
+          "difference": -0.11674436674436674,
+          "groups": 29,
+          "level_minus": 0.9103970741901776,
+          "level_plus": 0.7936527074458108,
+          "series_used": 147,
+          "stratum": "UCR"
+        }
+      }
+    },
+    "strata_groups": {
+      "MULTI": 313,
+      "NONUCR": 41,
+      "UCR": 29
+    },
+    "strata_series": {
+      "MULTI": 323,
+      "NONUCR": 41,
+      "UCR": 147
+    },
+    "undefined_vus_x30": {
+      "G0": 0,
+      "G1": 0,
+      "G2": 0,
+      "G3": 0,
+      "G4": 0
+    },
+    "verdict": {
+      "flags": {
+        "both_ci_include_0": false,
+        "g3_minus_g0_ci_upper_lt_0": false,
+        "p1_pass": false,
+        "p2_pass": false,
+        "positive_small_arms": []
+      },
+      "verdict": "NO_LISTED_ROW"
+    }
+  },
+  "preflight": {
+    "tolerances": {
+      "token_rel_l2_max": 0.005,
+      "token_min_cosine": 0.999,
+      "grid_patch_abs_max": 0.002,
+      "grid_spearman_min": 0.999,
+      "vus_abs_max_vs_p5_baseline": 0.02
+    },
+    "series": [
+      {
+        "series": "326_UCR_id_24_Medical_tr_1875_1st_4187",
+        "stratum": "UCR",
+        "n_windows": 123,
+        "token_max_abs_diff": 0.0078125,
+        "token_rel_l2_max": 6.201583164511248e-05,
+        "token_min_cosine": 0.9999997615814209,
+        "token_parity_pass": true,
+        "grid_x30_patch_max_abs": 0.00013151764869689941,
+        "readout_x30_spearman": 0.9999987984966415,
+        "grid_x30_pass": true,
+        "grid_k3_patch_max_abs": 0.00013658404350280762,
+        "readout_k3_spearman": 0.9999996598836133,
+        "grid_k3_pass": true,
+        "vus_mine_G0_x30": 0.9264204267790233,
+        "vus_p5_PCW_x30_kuo": 0.9264204267790233,
+        "vus_S4_BENCH_PCW_x30": 0.9264204267790233,
+        "vus_abs_diff_vs_p5": 0.0,
+        "vus_abs_diff_vs_S4_BENCH": 0.0,
+        "vus_pass_vs_p5": true
+      },
+      {
+        "series": "001_NAB_id_1_Facility_tr_1007_1st_2014",
+        "stratum": "MULTI",
+        "n_windows": 65,
+        "token_max_abs_diff": 0.0078125,
+        "token_rel_l2_max": 6.372774805640802e-05,
+        "token_min_cosine": 0.9999997615814209,
+        "token_parity_pass": true,
+        "grid_x30_patch_max_abs": 0.00043779611587524414,
+        "readout_x30_spearman": 0.9999930188840553,
+        "grid_x30_pass": true,
+        "grid_k3_patch_max_abs": 0.0005922615528106689,
+        "readout_k3_spearman": 0.9999968054134961,
+        "grid_k3_pass": true,
+        "vus_mine_G0_x30": 0.7528286986196084,
+        "vus_p5_PCW_x30_kuo": 0.7530200543354031,
+        "vus_S4_BENCH_PCW_x30": 0.6449932194897426,
+        "vus_abs_diff_vs_p5": 0.00019135571579464994,
+        "vus_abs_diff_vs_S4_BENCH": 0.1078354791298658,
+        "vus_pass_vs_p5": true
+      },
+      {
+        "series": "019_NAB_id_19_Facility_tr_1007_1st_1171",
+        "stratum": "NONUCR",
+        "n_windows": 65,
+        "token_max_abs_diff": 0.0078125,
+        "token_rel_l2_max": 6.252558523556218e-05,
+        "token_min_cosine": 0.9999997615814209,
+        "token_parity_pass": true,
+        "grid_x30_patch_max_abs": 0.0001430511474609375,
+        "readout_x30_spearman": 0.9999915556069777,
+        "grid_x30_pass": true,
+        "grid_k3_patch_max_abs": 0.00016498565673828125,
+        "readout_k3_spearman": 0.9999963017765003,
+        "grid_k3_pass": true,
+        "vus_mine_G0_x30": 0.6231612625111983,
+        "vus_p5_PCW_x30_kuo": 0.6232103131132309,
+        "vus_S4_BENCH_PCW_x30": 0.618062457129301,
+        "vus_abs_diff_vs_p5": 4.905060203264089e-05,
+        "vus_abs_diff_vs_S4_BENCH": 0.005098805381897331,
+        "vus_pass_vs_p5": true
+      }
+    ],
+    "device": "NVIDIA RTX A6000",
+    "torch": "2.13.0+cu130",
+    "b_bitwise_checks": {
+      "bs64": {
+        "runner_b_equals_e1_b_alone": true,
+        "runner_a_equals_e1_a_alone": true,
+        "e1_b_equals_manual_rederivation": true,
+        "b_vs_manual_max_abs": 0.0
+      },
+      "bs8": {
+        "runner_b_equals_e1_b_alone": true,
+        "runner_a_equals_e1_a_alone": true,
+        "e1_b_equals_manual_rederivation": true,
+        "b_vs_manual_max_abs": 0.0
+      },
+      "a_equals_lab_enc_tokens_bs64": true,
+      "a_vs_lab_enc_max_abs": 0.0,
+      "a_vs_b_max_abs_difference_sanity": 37.64181137084961
+    },
+    "overall_pass": true
+  },
+  "p5_pcw_x30_parity_samples": [
+    {
+      "series": "326_UCR_id_24_Medical_tr_1875_1st_4187",
+      "stratum": "UCR",
+      "G0_x30_VUS_PR": 0.9264204267790233,
+      "P5_PCW_x30_VUS_PR": 0.9264204267790233,
+      "G0_minus_P5": 0.0,
+      "S4_BENCH_PCW_x30_VUS_PR": 0.9264204267790233,
+      "G0_minus_S4_BENCH": 0.0
+    },
+    {
+      "series": "001_NAB_id_1_Facility_tr_1007_1st_2014",
+      "stratum": "MULTI",
+      "G0_x30_VUS_PR": 0.7528286986196084,
+      "P5_PCW_x30_VUS_PR": 0.7530200543354031,
+      "G0_minus_P5": -0.00019135571579464994,
+      "S4_BENCH_PCW_x30_VUS_PR": 0.6449932194897426,
+      "G0_minus_S4_BENCH": 0.1078354791298658
+    },
+    {
+      "series": "019_NAB_id_19_Facility_tr_1007_1st_1171",
+      "stratum": "NONUCR",
+      "G0_x30_VUS_PR": 0.6231612625111983,
+      "P5_PCW_x30_VUS_PR": 0.6232103131132309,
+      "G0_minus_P5": -4.905060203264089e-05,
+      "S4_BENCH_PCW_x30_VUS_PR": 0.618062457129301,
+      "G0_minus_S4_BENCH": 0.005098805381897331
+    }
+  ],
+  "disclosures": {
+    "smoke_test_exposure": "Sonnet saw G0/G1/G3 numbers for 3 sequences that are also in the 511-series pool; see report.",
+    "hypothesis_origin": "Previously exposed DEV probe; exploratory.",
+    "s4_bench_pipeline_difference": "S4_BENCH PCW_x30 from S7/code/s4_vit4ts.py P-only readout differs from the P5 lab.readout + E21-A1 pipeline used by GEO.",
+    "w1a_probe": "Deferred and not run.",
+    "r11_caveat": "Fixed a-PCW is not an unbiased representation truth; dual branch/residual gate alone is not novelty."
+  }
+}

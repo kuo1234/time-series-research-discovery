@@ -1,0 +1,90 @@
+host=kuo python=3.12.3 2.13.0+cu130 1.26.4 3.2.0
+test_balanced_contrast_sign_convention (test_e1_numpy.BuilderTests.test_balanced_contrast_sign_convention) ... ok
+test_geometry (test_e1_numpy.BuilderTests.test_geometry) ... ok
+test_hand_computed_crossfade_and_literal_donor (test_e1_numpy.BuilderTests.test_hand_computed_crossfade_and_literal_donor) ... ok
+test_local48_detectors_have_exactly_zero_contrast (test_e1_numpy.BuilderTests.test_local48_detectors_have_exactly_zero_contrast) ... ok
+test_masked_cells_keep_donor (test_e1_numpy.BuilderTests.test_masked_cells_keep_donor) ... ok
+test_phase_relationship (test_e1_numpy.BuilderTests.test_phase_relationship) ... ok
+test_same_u_is_identical_over_84_156_across_contexts (test_e1_numpy.BuilderTests.test_same_u_is_identical_over_84_156_across_contexts) ... ok
+test_seam_quality_and_jumps_use_new_positions (test_e1_numpy.BuilderTests.test_seam_quality_and_jumps_use_new_positions) ... ok
+test_all_outside_scope_equals_stage2_build_forbidden_mask (test_e1_numpy.KeyBlockMaskTests.test_all_outside_scope_equals_stage2_build_forbidden_mask) ... ok
+test_blocked_count_matches_between_spike_and_control (test_e1_numpy.KeyBlockMaskTests.test_blocked_count_matches_between_spike_and_control) ... ok
+test_diagonal_stays_open (test_e1_numpy.KeyBlockMaskTests.test_diagonal_stays_open) ... ok
+test_mirror_control_has_same_count_and_is_disjoint (test_e1_numpy.KeyBlockMaskTests.test_mirror_control_has_same_count_and_is_disjoint) ... ok
+test_mirror_control_rejects_overlap_with_scored_columns (test_e1_numpy.KeyBlockMaskTests.test_mirror_control_rejects_overlap_with_scored_columns) ... ok
+test_target_only_rejects_key_set_overlapping_scored_columns (test_e1_numpy.KeyBlockMaskTests.test_target_only_rejects_key_set_overlapping_scored_columns) ... ok
+test_target_only_scope_blocks_exactly_target_queries (test_e1_numpy.KeyBlockMaskTests.test_target_only_scope_blocks_exactly_target_queries) ... ok
+test_tokens_of_columns (test_e1_numpy.KeyBlockMaskTests.test_tokens_of_columns) ... ok
+test_clean_sine_is_applicable_and_boundary_period_is_not (test_e1_numpy.PeriodContractTests.test_clean_sine_is_applicable_and_boundary_period_is_not) ... ok
+test_contract_equals_independent_recomputation (test_e1_numpy.PeriodContractTests.test_contract_equals_independent_recomputation) ... ok
+test_half_period_must_be_antiphase (test_e1_numpy.PeriodContractTests.test_half_period_must_be_antiphase) ... ok
+test_half_period_rounding_is_ties_up (test_e1_numpy.PeriodContractTests.test_half_period_rounding_is_ties_up) ... ok
+test_same_period_as_w1 (test_e1_numpy.PeriodContractTests.test_same_period_as_w1) ... ok
+test_original_w1b_construction_fails_the_columns_6_8_check (test_e1_numpy.RenderedPixelTests.test_original_w1b_construction_fails_the_columns_6_8_check)
+Negative control: W1b's crossfade at [96,100)/[140,144) breaks columns 6 and 8. ... ok
+test_pixel_check_detects_a_single_changed_pixel (test_e1_numpy.RenderedPixelTests.test_pixel_check_detects_a_single_changed_pixel) ... ok
+test_raster_diff_columns_of_a_spike (test_e1_numpy.RenderedPixelTests.test_raster_diff_columns_of_a_spike) ... ok
+test_w1bp_columns_6_to_8_are_bitwise_identical_rows_all (test_e1_numpy.RenderedPixelTests.test_w1bp_columns_6_to_8_are_bitwise_identical_rows_all) ... ok
+/home/p76141495/.local/lib/python3.12/site-packages/torch/jit/_script.py:1640: DeprecationWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+test_all_false_mask_equals_standard (test_e1_torch.KeyBlockTorchTests.test_all_false_mask_equals_standard) ... ok
+test_blocked_attention_weights_are_exactly_zero (test_e1_torch.KeyBlockTorchTests.test_blocked_attention_weights_are_exactly_zero) ... ok
+test_matched_blocked_pair_counts_in_torch_masks (test_e1_torch.KeyBlockTorchTests.test_matched_blocked_pair_counts_in_torch_masks) ... ok
+test_spike_keyblock_isolates_outside_tokens_but_control_does_not (test_e1_torch.KeyBlockTorchTests.test_spike_keyblock_isolates_outside_tokens_but_control_does_not) ... ok
+test_key_block_unblocked_scores_equal_variant_a_pipeline (test_e1_torch.PipelineIntegrationTests.test_key_block_unblocked_scores_equal_variant_a_pipeline)
+The key-block study's own 'none' scores are the (a)/pipeline scores. ... ok
+test_nearest_reference_identity_is_recorded (test_e1_torch.PipelineIntegrationTests.test_nearest_reference_identity_is_recorded) ... ok
+test_pipeline_matches_s6_w0_pcw_and_clear_scores (test_e1_torch.PipelineIntegrationTests.test_pipeline_matches_s6_w0_pcw_and_clear_scores)
+Feed S6_W0's own ``_score_method_group`` the same tokens (a: standard CLIP, ... ok
+test_report_is_json_serializable_and_complete (test_e1_torch.PipelineIntegrationTests.test_report_is_json_serializable_and_complete) ... ok
+test_variant_a_contracts_coincide_exactly (test_e1_torch.PipelineIntegrationTests.test_variant_a_contracts_coincide_exactly) ... ok
+test_w1bp_primary_or_applicable_records_flow_through_analysis (test_e1_torch.PipelineIntegrationTests.test_w1bp_primary_or_applicable_records_flow_through_analysis) ... ok
+test_reference_profile_k3_equals_scored_k3_grid (test_e1_torch.ProfileTests.test_reference_profile_k3_equals_scored_k3_grid) ... ok
+test_additive_mask_is_applied_to_qq_logits (test_e1_torch.QQAttentionHandExampleTests.test_additive_mask_is_applied_to_qq_logits) ... ok
+test_matches_loop_implementation (test_e1_torch.QQAttentionHandExampleTests.test_matches_loop_implementation) ... ok
+test_pure_numbers_two_tokens_one_head (test_e1_torch.QQAttentionHandExampleTests.test_pure_numbers_two_tokens_one_head)
+Fully hand-solvable: identity-like projections, 2 tokens, 1 head, d=2. ... ok
+test_qq_equals_torch_mha_when_key_projection_equals_query_projection (test_e1_torch.QQAttentionHandExampleTests.test_qq_equals_torch_mha_when_key_projection_equals_query_projection) ... ok
+test_interpolation_weights_quoted_by_r10_for_old_zone (test_e1_torch.ReadoutLocalityTests.test_interpolation_weights_quoted_by_r10_for_old_zone) ... ok
+test_w1bp_zone_depends_only_on_columns_6_to_8 (test_e1_torch.ReadoutLocalityTests.test_w1bp_zone_depends_only_on_columns_6_to_8) ... ok
+test_a_equals_standard_clip_bitwise (test_e1_torch.VariantRegressionTests.test_a_equals_standard_clip_bitwise) ... ok
+test_a_equals_w0_clear_disabled_bitwise (test_e1_torch.VariantRegressionTests.test_a_equals_w0_clear_disabled_bitwise) ... ok
+test_batch_equivalence_independent_of_n_and_batch_mates (test_e1_torch.VariantRegressionTests.test_batch_equivalence_independent_of_n_and_batch_mates)
+With fixed-size (padded) batches an image's tokens do not depend on how many ... ok
+test_batch_size_dependence_is_measured_not_assumed (test_e1_torch.VariantRegressionTests.test_batch_size_dependence_is_measured_not_assumed)
+Different *batch sizes* may use different CUDA kernels; record how far apart ... ok
+test_d_equals_current_clear_bitwise (test_e1_torch.VariantRegressionTests.test_d_equals_current_clear_bitwise)
+Regression: variant (d) == S6_W0 clearclip_visual_tokens(clear_last=True). ... ok
+test_e_matches_official_clearclip_code (test_e1_torch.VariantRegressionTests.test_e_matches_official_clearclip_code) ... ok
+test_e_proj_matches_official_with_visual_proj (test_e1_torch.VariantRegressionTests.test_e_proj_matches_official_with_visual_proj) ... ok
+test_images_are_real_shapes (test_e1_torch.VariantRegressionTests.test_images_are_real_shapes) ... ok
+test_shared_pass_equals_single_variant_calls (test_e1_torch.VariantRegressionTests.test_shared_pass_equals_single_variant_calls) ... ok
+test_variant_c_equals_block_internal_skip_branch (test_e1_torch.VariantRegressionTests.test_variant_c_equals_block_internal_skip_branch)
+x + attn must equal (standard block output) - FFN-branch output, measured with ... ok
+test_variants_are_distinct_and_nondegenerate (test_e1_torch.VariantRegressionTests.test_variants_are_distinct_and_nondegenerate) ... ok
+Using cache found in /home/p76141495/.cache/torch/hub/facebookresearch_dino_main
+test_blocked_attention_weights_are_exactly_zero_in_every_layer (test_e1_backbones.DinoV1KeyBlockTests.test_blocked_attention_weights_are_exactly_zero_in_every_layer) ... ok
+test_blocked_counts_equal_for_spike_and_control (test_e1_backbones.DinoV1KeyBlockTests.test_blocked_counts_equal_for_spike_and_control) ... ok
+test_key_block_isolates_non_key_tokens_only_for_spike_keys (test_e1_backbones.DinoV1KeyBlockTests.test_key_block_isolates_non_key_tokens_only_for_spike_keys) ... ok
+test_mask_reaches_every_layer (test_e1_backbones.DinoV1KeyBlockTests.test_mask_reaches_every_layer) ... ok
+test_masked_attention_with_zero_mask_equals_library_attention (test_e1_backbones.DinoV1KeyBlockTests.test_masked_attention_with_zero_mask_equals_library_attention) ... ok
+test_target_only_scope_reduces_target_shift (test_e1_backbones.DinoV1KeyBlockTests.test_target_only_scope_reduces_target_shift) ... ok
+test_tokens_equal_cross_backbone_probe_encoder (test_e1_backbones.DinoV1KeyBlockTests.test_tokens_equal_cross_backbone_probe_encoder) ... ok
+test_study_runs_for_random_vit_and_dino_and_zeroes_dq_under_kb_all (test_e1_backbones.KeyBlockStudyEndToEndTests.test_study_runs_for_random_vit_and_dino_and_zeroes_dq_under_kb_all) ... WARNING:root:No pretrained weights loaded for model 'ViT-B-16-plus-240'. Model initialized randomly.
+Using cache found in /home/p76141495/.cache/torch/hub/facebookresearch_dino_main
+ok
+WARNING:root:No pretrained weights loaded for model 'ViT-B-16-plus-240'. Model initialized randomly.
+test_blocked_attention_weights_are_exactly_zero_in_layer_1 (test_e1_backbones.RandomViTKeyBlockTests.test_blocked_attention_weights_are_exactly_zero_in_layer_1) ... ok
+test_blocked_counts_equal_for_spike_and_control (test_e1_backbones.RandomViTKeyBlockTests.test_blocked_counts_equal_for_spike_and_control) ... ok
+test_key_block_isolates_non_key_tokens_only_for_spike_keys (test_e1_backbones.RandomViTKeyBlockTests.test_key_block_isolates_non_key_tokens_only_for_spike_keys) ... ok
+test_mask_reaches_every_layer (test_e1_backbones.RandomViTKeyBlockTests.test_mask_reaches_every_layer) ... ok
+test_target_only_scope_reduces_target_shift (test_e1_backbones.RandomViTKeyBlockTests.test_target_only_scope_reduces_target_shift) ... ok
+test_tokens_equal_cross_backbone_probe_encoder (test_e1_backbones.RandomViTKeyBlockTests.test_tokens_equal_cross_backbone_probe_encoder) ... ok
+test_weights_depend_only_on_seed (test_e1_backbones.RandomViTKeyBlockTests.test_weights_depend_only_on_seed) ... WARNING:root:No pretrained weights loaded for model 'ViT-B-16-plus-240'. Model initialized randomly.
+WARNING:root:No pretrained weights loaded for model 'ViT-B-16-plus-240'. Model initialized randomly.
+ok
+
+----------------------------------------------------------------------
+Ran 68 tests in 193.698s
+
+OK

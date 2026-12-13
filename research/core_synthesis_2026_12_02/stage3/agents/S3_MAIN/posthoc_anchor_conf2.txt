@@ -1,0 +1,48 @@
+== WS
+    method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+  BASE_LMP          0.361             0.361                 0.986                           0.946           0.048              0.154   0.525
+GT_READOUT          0.449             0.167                 0.946                           0.808           0.027              0.186   0.527
+      OAEF          0.729             0.528                 1.000                           1.000           0.011              0.649   0.762
+ EA_GT_CTX          0.498             0.148                 0.946                           0.811           0.016              0.103   0.558
+VIT_ANCHOR          0.542             0.306                 1.000                           1.000           0.016              0.122   0.628
+ GT_ANCHOR          0.486             0.324                 1.000                           1.000           0.027              0.206   0.604
+== S
+    method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+  BASE_LMP            NaN               NaN                 0.987                           0.946           0.045              0.167     NaN
+GT_READOUT            NaN               NaN                 0.939                           0.781           0.026              0.154     NaN
+      OAEF            NaN               NaN                 1.000                           1.000           0.011              0.694     NaN
+ EA_GT_CTX            NaN               NaN                 0.939                           0.784           0.016              0.090     NaN
+VIT_ANCHOR            NaN               NaN                 1.000                           1.000           0.016              0.103     NaN
+ GT_ANCHOR            NaN               NaN                 1.000                           1.000           0.026              0.167     NaN
+== N0
+    method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+  BASE_LMP            NaN               NaN                   NaN                             NaN           0.006              0.309     NaN
+GT_READOUT            NaN               NaN                   NaN                             NaN           0.007              0.386     NaN
+      OAEF            NaN               NaN                   NaN                             NaN           0.009              1.235     NaN
+ EA_GT_CTX            NaN               NaN                   NaN                             NaN           0.007              0.386     NaN
+VIT_ANCHOR            NaN               NaN                   NaN                             NaN           0.007              0.386     NaN
+ GT_ANCHOR            NaN               NaN                   NaN                             NaN           0.007              0.386     NaN
+== BEN_LVL
+    method  weak_local_ap  weak_recall_1pct  strong_coverage_1pct  shift128_inner64_coverage_1pct  far_point_1pct  fa_ep_per_1k_1pct  vus_pr
+  BASE_LMP            NaN               NaN                   NaN                             NaN           0.046              1.543     NaN
+GT_READOUT            NaN               NaN                   NaN                             NaN           0.041              1.775     NaN
+      OAEF            NaN               NaN                   NaN                             NaN           0.030              2.083     NaN
+ EA_GT_CTX            NaN               NaN                   NaN                             NaN           0.039              1.698     NaN
+VIT_ANCHOR            NaN               NaN                   NaN                             NaN           0.040              1.852     NaN
+ GT_ANCHOR            NaN               NaN                   NaN                             NaN           0.042              1.929     NaN
+== SCOPE|FREQ96_a0.1
+    method  weak_local_ap  weak_recall_1pct  far_point_1pct  fa_ep_per_1k_1pct
+  BASE_LMP          0.239             0.000           0.007              0.309
+GT_READOUT          0.258             0.000           0.007              0.386
+      OAEF          0.240             0.000           0.010              1.312
+ EA_GT_CTX          0.255             0.000           0.007              0.386
+VIT_ANCHOR          0.255             0.000           0.007              0.386
+ GT_ANCHOR          0.258             0.000           0.007              0.386
+== SCOPE|VAR64_a0.06
+    method  weak_local_ap  weak_recall_1pct  far_point_1pct  fa_ep_per_1k_1pct
+  BASE_LMP          0.243             0.000           0.007              0.386
+GT_READOUT          0.223             0.000           0.007              0.386
+      OAEF          0.251             0.000           0.009              1.235
+ EA_GT_CTX          0.222             0.000           0.007              0.386
+VIT_ANCHOR          0.222             0.000           0.007              0.386
+ GT_ANCHOR          0.223             0.000           0.007              0.386

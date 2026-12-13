@@ -1,0 +1,17 @@
+W2Q_NOFILE_SOFT=4096
+PASS token_store: /mnt/wsl/HDD/p76141495/s6_w2q_20261210/token_store/store_receipt.json
+PASS source_copy: /mnt/wsl/HDD/p76141495/s6_w2q_20261210/inputs/input_copy_hash_verification.json
+using existing W2-Q assets receipt: /mnt/wsl/HDD/p76141495/s6_w2q_20261210/logs/intervention_assets_receipt_retry4.json
+PASS assets: /mnt/wsl/HDD/p76141495/s6_w2q_20261210/logs/intervention_assets_receipt_retry4.json
+reusing existing train_smoke receipt: /mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/smoke/training_grid_receipt.json
+PASS smoke_grid: /mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/smoke/training_grid_receipt.json
+reusing existing inference_smoke receipt: /mnt/wsl/HDD/p76141495/s6_w2q_20261210/inference_smoke/inference_receipt.json
+PASS smoke_inference: /mnt/wsl/HDD/p76141495/s6_w2q_20261210/inference_smoke/inference_receipt.json
+reusing existing analysis_smoke receipt: /mnt/wsl/HDD/p76141495/s6_w2q_20261210/results/w2q_analysis_smoke.json
+PASS smoke_analysis: /mnt/wsl/HDD/p76141495/s6_w2q_20261210/results/w2q_analysis_smoke.json
+reusing existing train_full receipt: /mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/training_grid_receipt.json
+PASS full_grid: /mnt/wsl/HDD/p76141495/s6_w2q_20261210/training/full/training_grid_receipt.json
+reusing existing inference_full receipt: /mnt/wsl/HDD/p76141495/s6_w2q_20261210/inference_full/inference_receipt.json
+PASS full_inference: /mnt/wsl/HDD/p76141495/s6_w2q_20261210/inference_full/inference_receipt.json
+PASS full_analysis: /mnt/wsl/HDD/p76141495/s6_w2q_20261210/results/w2q_analysis_full.json
+PASS_W2Q_PIPELINE_STAGES_COMPLETE

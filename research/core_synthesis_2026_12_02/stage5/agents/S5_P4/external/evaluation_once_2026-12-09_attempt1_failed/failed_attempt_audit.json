@@ -1,0 +1,16 @@
+{
+  "attempt": 1,
+  "attempt_directory_preserved": "external/evaluation_once_2026-12-09_attempt1_failed/",
+  "exception_message": "[Errno 13] Permission denied: '/private'",
+  "exception_type": "PermissionError",
+  "exit_code": 1,
+  "external_labels_opened": false,
+  "failure_time_source": "A1/logs/external_evaluation_once.log mtime (remote UTC+08:00 converted to UTC)",
+  "failure_time_utc": "2026-12-08T17:40:54.370534844Z",
+  "frozen_evaluator_sha256": "6bc980fd34cdefaba8dfabb8c266f78c02d618c91829212ea8b2de2c613b6549",
+  "ledger_sha256": "1ce734a978ce1311a45f4a174b708db91301351d978d003bb31b1c4f9c5b569f",
+  "metric_evaluations": 0,
+  "receipt_sha256": "787111a6757b121d515dba2a12bef8b4cdf8c07b963b8f3d18a08ce796885215",
+  "result_artifacts_created": [],
+  "status": "FAILED_BEFORE_LABEL_OPEN"
+}

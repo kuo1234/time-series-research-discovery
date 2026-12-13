@@ -1,0 +1,21 @@
+{
+  "agent": "S4_GRAPH",
+  "mode": "pilot",
+  "started_utc": "2026-12-07T11:36:36Z",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "numpy": "1.26.4",
+  "pandas": "2.3.3",
+  "scipy": "1.16.3",
+  "torch": "2.13.0+cu130",
+  "device": "cpu",
+  "n_forward": 0,
+  "gpu_seconds": 0.0,
+  "code_sha256": "c192ac3dd170dfc98426ce584f4a392b1f8847e7193d18900ded87f362233057",
+  "k_graph": 10,
+  "ppr_restart": 0.15,
+  "metric_workers": 2,
+  "coarse_grid": 5,
+  "pool_factor": 3,
+  "top_patch_fraction": 0.12,
+  "finished_utc": "2026-12-07T11:50:57Z"
+}

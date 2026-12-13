@@ -1,0 +1,36 @@
+{
+  "agent": "S4_CALIB",
+  "purpose": "audit unavailable test points/events; no score fitting",
+  "started_utc": "2026-12-08T04:37:14Z",
+  "command": [
+    "audit_test_coverage.py",
+    "--manifest",
+    "/home/p76141495/core2612/S4_CALIB/code/e20_list.csv",
+    "--audit",
+    "/home/p76141495/core2612/S4_CALIB/results/first_pass/full_eligibility_audit.csv",
+    "--outdir",
+    "/home/p76141495/core2612/S4_CALIB/results/first_pass"
+  ],
+  "n_input_series_scored": 170,
+  "n_output_series": 170,
+  "device": "cpu",
+  "gpu_seconds": 0.0,
+  "encode_forwards": 0,
+  "inputs_sha256": "422314723703e7004b73985649eb17e971a98c2a8de3181598d4cc76763cec86",
+  "code_file_sha256": {
+    "audit_test_coverage.py": "eec4084f8f81a6f8dcdb95f5b3d4d64835a464f386d4bdd34bbcb29f8e7b2801",
+    "lab.py": "647526f0725204ce7b3507fe86c47df424735e0a6d592da8ce08ea24164a78b6",
+    "e20_equal_count.py": "624fb0a35e26b47932e157d6bbd24c2bbfd74c16723e9074557132e8dbc2631c"
+  },
+  "outputs_sha256": {
+    "full_score_coverage_by_series.csv": "e8a496b53c8f02ddafa7b82dca5274a9164dbf109bc52f6f11a9d7a59d3a4238",
+    "full_score_coverage_by_group.csv": "9d6ab2be5706239e6bff1ad9b6afc529d5c398d583d590c100502c9a3c439134",
+    "full_score_coverage_summary.csv": "f61616aa4502b1a451bb5f0b43d7dd4635c6f40e50b290cf3852a9ac710141cc"
+  },
+  "elapsed_seconds": 0.265,
+  "versions": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3"
+  }
+}

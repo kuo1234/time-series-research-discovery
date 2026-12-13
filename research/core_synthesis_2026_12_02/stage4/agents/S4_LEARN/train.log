@@ -1,0 +1,28 @@
+{"device": {"available_gib": 98, "cuda_free_gib": 65.79, "device": "NVIDIA GB10", "fraction": 0.08}, "gpu_seconds": 0.3706498555839062, "n_forward": 1, "stage": "smoke_complete", "token_shape": [1, 225, 896], "upstream_commit": "0be0fc5"}
+{"available_gib": 99, "cuda_free_gib": 66.591, "device": "NVIDIA GB10", "fraction": 0.08, "stage": "gpu_gate"}
+{"done": 40, "forwards": 8562, "stage": "encode_train", "total": 398}
+{"done": 80, "forwards": 20148, "stage": "encode_train", "total": 398}
+{"done": 120, "forwards": 32446, "stage": "encode_train", "total": 398}
+{"done": 160, "forwards": 41190, "stage": "encode_train", "total": 398}
+{"done": 200, "forwards": 55518, "stage": "encode_train", "total": 398}
+{"done": 240, "forwards": 63557, "stage": "encode_train", "total": 398}
+{"done": 280, "forwards": 64466, "stage": "encode_train", "total": 398}
+{"done": 320, "forwards": 65386, "stage": "encode_train", "total": 398}
+{"done": 360, "forwards": 66340, "stage": "encode_train", "total": 398}
+{"done": 398, "forwards": 71869, "stage": "encode_train", "total": 398}
+{"elapsed_cuda_seconds": 2.601, "elapsed_wall_seconds": 2.601, "epoch": 1, "mean_info_nce": 2.7415902723247805, "pairs_seen": 393216, "stage": "train", "steps": 768}
+{"elapsed_cuda_seconds": 4.993, "elapsed_wall_seconds": 4.993, "epoch": 2, "mean_info_nce": 2.4585866692165532, "pairs_seen": 393216, "stage": "train", "steps": 768}
+{"elapsed_cuda_seconds": 7.369, "elapsed_wall_seconds": 7.369, "epoch": 3, "mean_info_nce": 2.4246371664727726, "pairs_seen": 393216, "stage": "train", "steps": 768}
+{"elapsed_cuda_seconds": 9.71, "elapsed_wall_seconds": 9.71, "epoch": 4, "mean_info_nce": 2.41097215625147, "pairs_seen": 393216, "stage": "train", "steps": 768}
+{"elapsed_cuda_seconds": 12.105, "elapsed_wall_seconds": 12.105, "epoch": 5, "mean_info_nce": 2.4030358378464975, "pairs_seen": 393216, "stage": "train", "steps": 768}
+{"elapsed_cuda_seconds": 14.595, "elapsed_wall_seconds": 14.595, "epoch": 6, "mean_info_nce": 2.3983737096811333, "pairs_seen": 393216, "stage": "train", "steps": 768}
+{"elapsed_cuda_seconds": 16.898, "elapsed_wall_seconds": 16.899, "epoch": 7, "mean_info_nce": 2.3941341151172915, "pairs_seen": 393216, "stage": "train", "steps": 768}
+{"elapsed_cuda_seconds": 19.171, "elapsed_wall_seconds": 19.171, "epoch": 8, "mean_info_nce": 2.3905865332732597, "pairs_seen": 393216, "stage": "train", "steps": 768}
+{"elapsed_cuda_seconds": 21.513, "elapsed_wall_seconds": 21.513, "epoch": 9, "mean_info_nce": 2.38914014150699, "pairs_seen": 393216, "stage": "train", "steps": 768}
+{"elapsed_cuda_seconds": 23.724, "elapsed_wall_seconds": 23.724, "epoch": 10, "mean_info_nce": 2.3865274225051203, "pairs_seen": 393216, "stage": "train", "steps": 768}
+{"elapsed_cuda_seconds": 26.155, "elapsed_wall_seconds": 26.155, "epoch": 11, "mean_info_nce": 2.3846850603198013, "pairs_seen": 393216, "stage": "train", "steps": 768}
+{"elapsed_cuda_seconds": 28.647, "elapsed_wall_seconds": 28.647, "epoch": 12, "mean_info_nce": 2.3828443453336754, "pairs_seen": 393216, "stage": "train", "steps": 768}
+{"elapsed_cuda_seconds": 30.859, "elapsed_wall_seconds": 30.859, "epoch": 13, "mean_info_nce": 2.38114337498943, "pairs_seen": 393216, "stage": "train", "steps": 768}
+{"elapsed_cuda_seconds": 32.963, "elapsed_wall_seconds": 32.964, "epoch": 14, "mean_info_nce": 2.3796968751897416, "pairs_seen": 393216, "stage": "train", "steps": 768}
+{"elapsed_cuda_seconds": 35.18, "elapsed_wall_seconds": 35.18, "epoch": 15, "mean_info_nce": 2.3784362139801183, "pairs_seen": 393216, "stage": "train", "steps": 768}
+{"batch_pairs": 512, "checkpoint": "/home/p76141495/core2612/S4_LEARN/learned_linear.pt", "checkpoint_sha256": "f3ff1eaf2f8679a4facce47c3199c21ea2f4d81c02f5955c9ab53640dc6a38a9", "epochs_completed": 15, "gpu": {"available_gib": 99, "cuda_free_gib": 66.591, "device": "NVIDIA GB10", "fraction": 0.08}, "pairs_per_epoch": 393216, "sampled_pair_pool_sha256": "a8820483c96760e51625db145a0dec7807d808e32cbedee1b8dc0300d29cabef", "seed": 202712060601, "stage": "complete", "train_data_sha256": "45a0ffaa390891e90f794161e0eee7a803b6885305d205d3a4c95bb40dd6a658", "train_gpu_seconds": 35.18, "train_sequences": 398, "train_sequences_with_pairs": 398, "train_token_manifest_sha256": "3d38001840e4fab5f385762b9d30b9364abbdc8557ce9b8efeba624952c24cc6", "train_wall_seconds": 35.18, "train_windows": 71869, "versions": {"Pillow": "12.0.0", "matplotlib": "3.10.7", "numpy": "1.26.4", "open_clip_torch": "3.2.0", "pandas": "2.3.3", "scikit-learn": "1.7.2", "scipy": "1.16.3", "torch": "2.13.0"}}

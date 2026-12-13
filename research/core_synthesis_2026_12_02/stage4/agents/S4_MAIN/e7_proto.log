@@ -1,0 +1,12 @@
+{"series": "332_UCR_id_30_Facility_tr_13750_1st_52600", "NWP_self|VUS_PR": 0.774, "NWP_pool|VUS_PR": 0.696, "NWP_shift|VUS_PR": 0.771, "NWP_far|VUS_PR": 0.68, "PW|VUS_PR": 0.686}
+{"series": "406_UCR_id_104_Facility_tr_20000_1st_67950", "NWP_self|VUS_PR": 0.839, "NWP_pool|VUS_PR": 0.845, "NWP_shift|VUS_PR": 0.723, "NWP_far|VUS_PR": 0.653, "PW|VUS_PR": 0.661}
+{"series": "517_UCR_id_215_Facility_tr_7482_1st_24005", "NWP_self|VUS_PR": 0.637, "NWP_pool|VUS_PR": 0.578, "NWP_shift|VUS_PR": 0.62, "NWP_far|VUS_PR": 0.519, "PW|VUS_PR": 0.53}
+{"series": "391_UCR_id_89_Medical_tr_1875_1st_5759", "NWP_self|VUS_PR": 0.975, "NWP_pool|VUS_PR": 0.853, "NWP_shift|VUS_PR": 0.87, "NWP_far|VUS_PR": 0.837, "PW|VUS_PR": 0.84}
+{"series": "371_UCR_id_69_Medical_tr_1853_1st_6200", "NWP_self|VUS_PR": 0.955, "NWP_pool|VUS_PR": 0.959, "NWP_shift|VUS_PR": 0.906, "NWP_far|VUS_PR": 0.913, "PW|VUS_PR": 0.914}
+{"series": "426_UCR_id_124_Sensor_tr_2827_1st_4711", "NWP_self|VUS_PR": 0.63, "NWP_pool|VUS_PR": 0.107, "NWP_shift|VUS_PR": 0.503, "NWP_far|VUS_PR": 0.586, "PW|VUS_PR": 0.631}
+{"series": "439_UCR_id_137_HumanActivity_tr_48750_1st_110800", "NWP_self|VUS_PR": 0.553, "NWP_pool|VUS_PR": 0.573, "NWP_shift|VUS_PR": 0.553, "NWP_far|VUS_PR": 0.553, "PW|VUS_PR": 0.553}
+{"series": "326_UCR_id_24_Medical_tr_1875_1st_4187", "NWP_self|VUS_PR": 0.879, "NWP_pool|VUS_PR": 0.9, "NWP_shift|VUS_PR": 0.887, "NWP_far|VUS_PR": 0.869, "PW|VUS_PR": 0.869}
+{"series": "304_UCR_id_2_Medical_tr_2499_1st_7000", "NWP_self|VUS_PR": 0.947, "NWP_pool|VUS_PR": 0.945, "NWP_shift|VUS_PR": 0.958, "NWP_far|VUS_PR": 0.951, "PW|VUS_PR": 0.954}
+{"series": "504_UCR_id_202_Environment_tr_2046_1st_5549", "NWP_self|VUS_PR": 0.902, "NWP_pool|VUS_PR": 0.889, "NWP_shift|VUS_PR": 0.91, "NWP_far|VUS_PR": 0.918, "PW|VUS_PR": 0.918}
+{"series": "387_UCR_id_85_Environment_tr_2046_1st_5549", "NWP_self|VUS_PR": 0.905, "NWP_pool|VUS_PR": 0.884, "NWP_shift|VUS_PR": 0.898, "NWP_far|VUS_PR": 0.897, "PW|VUS_PR": 0.897}
+{"series": "500_UCR_id_198_Facility_tr_7482_1st_23357", "NWP_self|VUS_PR": 0.966, "NWP_pool|VUS_PR": 0.982, "NWP_shift|VUS_PR": 0.977, "NWP_far|VUS_PR": 0.993, "PW|VUS_PR": 0.992}

@@ -1,0 +1,51 @@
+{
+  "namespace": "S4:TOY:MECH",
+  "seed_start": 202712060301,
+  "seed_end": 202712060305,
+  "n_seeds": 5,
+  "nuisance_regimes": {
+    "phase_low_amp_low": [
+      0.001,
+      0.04
+    ],
+    "phase_high_amp_low": [
+      0.012,
+      0.04
+    ],
+    "phase_low_amp_high": [
+      0.001,
+      0.3
+    ],
+    "phase_high_amp_high": [
+      0.012,
+      0.3
+    ]
+  },
+  "events": [
+    "clean",
+    "morphology_cycle",
+    "noise_burst",
+    "level_shift",
+    "single_spike"
+  ],
+  "T": 1440,
+  "period": 64,
+  "window": 240,
+  "stride": 60,
+  "methods": {
+    "BASE": "X12",
+    "W": "W12",
+    "PW": "PW12",
+    "NWP": "NWP12"
+  },
+  "encode_count": 2100,
+  "encode_gpu_seconds": 24.156811961962376,
+  "score_gpu_seconds": 41.69176299282117,
+  "knn_gpu_seconds": 5.793555288051721,
+  "encode_device": "mps",
+  "encoder_weights_sha256": "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba",
+  "input_images_sha256": "43998a659a6d54cf6d6f11f71fb883c2060b03b1146b6620249903cda0262e07",
+  "code_sha256": "72cd5c1d6f4301fe89cbe2aa4ff09baf729ab9245733befc884a116bf753ab10",
+  "runtime_utc": "2026-12-06T10:16:01.977114+00:00",
+  "metrics_are_label_aware_toy_diagnostics": true
+}

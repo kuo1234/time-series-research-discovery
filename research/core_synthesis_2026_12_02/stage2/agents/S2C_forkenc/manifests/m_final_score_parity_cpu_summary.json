@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "status": "passed_existing_final_token_cache_parity",
+  "encode_or_gpu_forwards": 0,
+  "n_comparisons": 288,
+  "conditions": 36,
+  "readouts": {
+    "LMP": 144,
+    "P": 144
+  },
+  "max_abs_error": 1.4395724667881638e-08,
+  "tolerance": 1e-05,
+  "no_op_checks": {
+    "condition_readout_pairs": 72,
+    "rho_max_abs": 0.0,
+    "R_max_abs": 0.0,
+    "passed": true
+  },
+  "remote_result": "~/core2612/S2_PILOT/m_parity_cpu_20261204_v3/final_score_parity.json",
+  "remote_result_sha256": "605d5f12a2c3e805be9b793d9d6fb60401933c8492d598311a51edf4a7638908",
+  "analyzer_sha256": "72819ce0878c0e02c9e7408b5db685ffcd1036fdd26da54fecc0e9dc2c2442fe",
+  "p1_cache_manifest_sha256": "a0e82d49d77facd161212d991522d4cb5f83fa4b324900f8d46aec9fe46dfa18",
+  "i1_ledger_sha256": "f2d4965c7e5a7263608a15f9fe99bb1994acc5367b4f7ac3697190b49af5c67e",
+  "verified_token_cache_files": 72,
+  "factorial_archive_files": 12
+}

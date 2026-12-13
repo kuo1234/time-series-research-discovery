@@ -1,0 +1,67 @@
+{
+  "status": "REPORTED_NO_THRESHOLD",
+  "n_series": 289,
+  "n_series_arm_comparisons": 1156,
+  "metric": "VUS_PR",
+  "threshold_applied": false,
+  "arms": [
+    {
+      "arm": "RAW_k3",
+      "n_series": 289,
+      "mean_signed_difference": -2.6700532049936163e-07,
+      "median_signed_difference": 0.0,
+      "q25_signed_difference": 0.0,
+      "q75_signed_difference": 0.0,
+      "n_positive_difference": 63,
+      "n_negative_difference": 66,
+      "median_absolute_difference": 0.0,
+      "q95_absolute_difference": 0.0002183952394295693,
+      "max_absolute_difference": 0.001694217269484266,
+      "n_within_1e-6_descriptive_only": 175
+    },
+    {
+      "arm": "RAW_x30",
+      "n_series": 289,
+      "mean_signed_difference": 7.720383878498038e-06,
+      "median_signed_difference": 0.0,
+      "q25_signed_difference": -7.447572239992206e-08,
+      "q75_signed_difference": 0.0,
+      "n_positive_difference": 62,
+      "n_negative_difference": 74,
+      "median_absolute_difference": 0.0,
+      "q95_absolute_difference": 0.00017388224760624856,
+      "max_absolute_difference": 0.002648683816790842,
+      "n_within_1e-6_descriptive_only": 174
+    },
+    {
+      "arm": "PCW_k3",
+      "n_series": 289,
+      "mean_signed_difference": -6.812464740493181e-06,
+      "median_signed_difference": 0.0,
+      "q25_signed_difference": -2.8437937358294363e-05,
+      "q75_signed_difference": 4.033771500377981e-06,
+      "n_positive_difference": 78,
+      "n_negative_difference": 102,
+      "median_absolute_difference": 1.3556634596012529e-05,
+      "q95_absolute_difference": 0.0014114303238617048,
+      "max_absolute_difference": 0.023444762024988186,
+      "n_within_1e-6_descriptive_only": 114
+    },
+    {
+      "arm": "PCW_x30",
+      "n_series": 289,
+      "mean_signed_difference": 3.9074746532623024e-05,
+      "median_signed_difference": 0.0,
+      "q25_signed_difference": -9.033438727934495e-06,
+      "q75_signed_difference": 5.189814025280404e-05,
+      "n_positive_difference": 96,
+      "n_negative_difference": 82,
+      "median_absolute_difference": 2.6428113704568545e-05,
+      "q95_absolute_difference": 0.001822228044323343,
+      "max_absolute_difference": 0.007427505114594085,
+      "n_within_1e-6_descriptive_only": 115
+    }
+  ],
+  "overall_median_absolute_difference": 1.008161779114669e-06,
+  "overall_maximum_absolute_difference": 0.023444762024988186
+}

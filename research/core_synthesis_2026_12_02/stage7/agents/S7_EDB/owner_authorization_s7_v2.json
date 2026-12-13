@@ -1,0 +1,24 @@
+{
+  "schema_version": "EDB_OWNER_AUTHORIZATION_V2_STAGE7",
+  "supersedes_for_stage7": "stage5/agents/S5_DATA/owner_authorization_v1.json (EDB_OWNER_AUTHORIZATION_V1; retained unchanged as the P5 record)",
+  "authorization_status": "CONFIRMED",
+  "source": "PhysioNet European ST-T Database v1.0.0",
+  "authorization_version": "Open Data Commons Attribution License v1.0 (ODC-By 1.0)",
+  "research_purpose": "Academic research: Stage 7 final-combination transfer test (PREREG_S7_EDB.md)",
+  "release_scope": "AGGREGATE_METRICS_AND_GROUP_LEVEL_DIFFERENCES",
+  "no_redistribution": true,
+  "citation": "Taddei et al. 1992 (Eur Heart J 13:1164-1172); Goldberger et al. 2000 (Circulation 101:e215-e220)",
+  "owner_name": "Human Owner",
+  "owner_confirmed_at_utc": "2026-12-10",
+  "owner_attestation": "Owner re-confirmed Stage 7 use in the main-model conversation on 2026-12-10 (same conditions as 2026-12-09); recorded in stage7/PREREG_S7_EDB.md section 0 (frozen at commit 45a36da)",
+  "stage7_reallocation": {
+    "status": "VALID",
+    "reallocated_before_any_stage6_w2_result": true,
+    "replaces_condition": "PREREG_S5_P5.md E1-G 'if P5 passes the development gate' -> S7-EDB-A0",
+    "prereg": "stage7/PREREG_S7_EDB.md",
+    "prereg_freeze_commit": "45a36da",
+    "codebook_amendment_commit": "6da9b33"
+  },
+  "p5_development_gate": "STOP_NOT_APPLICABLE_TO_STAGE7",
+  "p5_development_gate_note": "P5 ended with STOP. This field must never be set to PASS; Stage 7 eligibility is expressed only through stage7_reallocation."
+}

@@ -1,0 +1,19 @@
+{
+  "dev_b_groups": 266,
+  "dev_b_series": 511,
+  "registry_matched_series": 266,
+  "registry_matched_groups": 167,
+  "registry_matched_member_series_after_group_expansion": 408,
+  "hard_exposed_groups": 240,
+  "hard_exposed_member_series_after_group_expansion": 481,
+  "ambiguous_only_groups": 0,
+  "direct_residual_groups_before_family_lineage_review": 26,
+  "direct_residual_member_series": 30,
+  "raw_id_rendering_incident_groups_quarantined": 26,
+  "verified_clean_groups": 0,
+  "stage3_manifest_source_file_entries": 29,
+  "stage3_direct_dev_b_source_members": 16,
+  "stage3_direct_dev_b_groups": 11,
+  "dev_b_group_families": 19,
+  "family_keys_present_in_stage4_dev_manifest": 23
+}

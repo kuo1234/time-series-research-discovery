@@ -1,0 +1,43 @@
+host=kuo python=3.12.3 2.13.0+cu130 1.26.4 3.2.0
+test_contract_cells (test_e1_a12_numpy.CellGridTests.test_contract_cells) ... ok
+test_grid_has_the_s6_a12_cells_and_unique_names (test_e1_a12_numpy.CellGridTests.test_grid_has_the_s6_a12_cells_and_unique_names) ... ok
+test_states_cross_mean_and_covariance_sources_independently (test_e1_a12_numpy.CellGridTests.test_states_cross_mean_and_covariance_sources_independently) ... ok
+test_transform_map_equals_per_array_transform (test_e1_a12_numpy.CellGridTests.test_transform_map_equals_per_array_transform) ... ok
+test_control_set_features (test_e1_a12_numpy.ControlStrataAndAnalysisTests.test_control_set_features) ... ok
+test_decomposition_recovers_planted_effects (test_e1_a12_numpy.ControlStrataAndAnalysisTests.test_decomposition_recovers_planted_effects) ... ok
+test_lincomb (test_e1_a12_numpy.ControlStrataAndAnalysisTests.test_lincomb) ... ok
+test_stratified_report_hand_values (test_e1_a12_numpy.ControlStrataAndAnalysisTests.test_stratified_report_hand_values) ... ok
+test_stats_json_safe (test_e1_a12_numpy.GeometryTests.test_stats_json_safe) ... ok
+test_whitening_raises_effective_rank_and_scaling_is_cancelled_by_l2 (test_e1_a12_numpy.GeometryTests.test_whitening_raises_effective_rank_and_scaling_is_cancelled_by_l2) ... ok
+test_audit_pixel_check_and_constructibility (test_e1_a12_numpy.SeamRemoteTests.test_audit_pixel_check_and_constructibility) ... ok
+test_contrast_algebra_on_an_additive_model (test_e1_a12_numpy.SeamRemoteTests.test_contrast_algebra_on_an_additive_model) ... ok
+test_core_is_fixed_and_remote_comes_from_the_named_context (test_e1_a12_numpy.SeamRemoteTests.test_core_is_fixed_and_remote_comes_from_the_named_context) ... ok
+test_crossfade_hand_values (test_e1_a12_numpy.SeamRemoteTests.test_crossfade_hand_values) ... ok
+test_identical_remote_is_a_no_op (test_e1_a12_numpy.SeamRemoteTests.test_identical_remote_is_a_no_op)
+r == n would reproduce the original cell: the crossfade between equal values is the identity. ... ok
+test_original_w1bp_contrast_equals_c_ctx_formula (test_e1_a12_numpy.SeamRemoteTests.test_original_w1bp_contrast_equals_c_ctx_formula) ... ok
+test_acquires_writes_owner_and_removes_only_its_own_lock (test_e1_a12_numpy.SlotGuardTests.test_acquires_writes_owner_and_removes_only_its_own_lock) ... ok
+test_no_free_slot_raises_without_waiting_and_waits_when_asked (test_e1_a12_numpy.SlotGuardTests.test_no_free_slot_raises_without_waiting_and_waits_when_asked) ... ok
+test_ram_floor_is_6_gib_not_20 (test_e1_a12_numpy.SlotGuardTests.test_ram_floor_is_6_gib_not_20) ... ok
+test_attraction_rates_equal_and_weighted (test_e1_a12_numpy.TrackingHelperTests.test_attraction_rates_equal_and_weighted) ... ok
+test_copy_shape_masks_from_pixel_difference (test_e1_a12_numpy.TrackingHelperTests.test_copy_shape_masks_from_pixel_difference) ... ok
+/home/p76141495/.local/lib/python3.12/site-packages/torch/jit/_script.py:1640: DeprecationWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+test_batch_size_must_be_8 (test_e1_a12_torch.A12IntegrationTests.test_batch_size_must_be_8) ... ok
+test_contract_cells_reproduce_the_main_e1_run (test_e1_a12_torch.A12IntegrationTests.test_contract_cells_reproduce_the_main_e1_run) ... ok
+test_decomposition_and_geometry_fields (test_e1_a12_torch.A12IntegrationTests.test_decomposition_and_geometry_fields) ... ok
+test_json_safe_and_complete (test_e1_a12_torch.A12IntegrationTests.test_json_safe_and_complete) ... ok
+test_seam_x_remote_construction_and_outputs (test_e1_a12_torch.A12IntegrationTests.test_seam_x_remote_construction_and_outputs) ... ok
+test_tracking_arrays_saved_with_all_required_fields (test_e1_a12_torch.A12IntegrationTests.test_tracking_arrays_saved_with_all_required_fields) ... ok
+test_variant_a_cells_coincide_with_pipeline_and_attribution (test_e1_a12_torch.A12IntegrationTests.test_variant_a_cells_coincide_with_pipeline_and_attribution) ... ok
+test_run_dump_and_strata_for_clip_and_second_random_seed (test_e1_a12_torch.A12KeyBlockTests.test_run_dump_and_strata_for_clip_and_second_random_seed) ... WARNING:root:No pretrained weights loaded for model 'ViT-B-16-plus-240'. Model initialized randomly.
+ok
+test_pretransformed_equals_the_normal_path (test_e1_a12_torch.PretransformedTests.test_pretransformed_equals_the_normal_path) ... ok
+test_weights_reproduce_the_readout_zone_score_exactly (test_e1_a12_torch.ReadoutWeightTests.test_weights_reproduce_the_readout_zone_score_exactly) ... ok
+test_k3_distance_equals_the_scored_k3_grid_and_cpu_equals_gpu (test_e1_a12_torch.TrackArmTests.test_k3_distance_equals_the_scored_k3_grid_and_cpu_equals_gpu) ... ok
+test_planted_match_is_found_with_its_patch_coordinate_and_shape_flag (test_e1_a12_torch.TrackArmTests.test_planted_match_is_found_with_its_patch_coordinate_and_shape_flag) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 3504.258s
+
+OK

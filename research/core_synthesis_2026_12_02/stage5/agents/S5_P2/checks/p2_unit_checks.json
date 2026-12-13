@@ -1,0 +1,44 @@
+{
+  "c1_pair_counts": {
+    "multi": 192,
+    "single": 31
+  },
+  "egr_shapes": {
+    "gate": [
+      2,
+      15,
+      5
+    ],
+    "input": [
+      2,
+      15,
+      896
+    ],
+    "logits": [
+      2,
+      15
+    ]
+  },
+  "gate_softmax_sum": "PASS",
+  "gpu_used": false,
+  "m6_m4_architecture_shape": [
+    2,
+    15
+  ],
+  "mixed_group": "G520d60c9514c",
+  "mixed_group_pairs": [
+    "single",
+    "multi"
+  ],
+  "n_global_groups": 222,
+  "oof_metrics_read": false,
+  "rank_fixture": "PASS",
+  "rank_transform": "column-wise within-series; average ties; zero-based rank; (rank+0.5)/n; logit",
+  "scope": "DEV-A metadata and CPU synthetic model/rank/weight fixtures; no OOF metrics",
+  "status": "PASS",
+  "type_total_weights": {
+    "multi": 0.5,
+    "single": 0.4999999999999999
+  },
+  "within_type_pair_weights_equal": true
+}

@@ -1,0 +1,14 @@
+{
+  "checkpoint_sha256": "1529ad924a310eef54ee2b2e88319fba87009ce5aac784f147157c4e887ab902",
+  "labels_read": false,
+  "n_series": 234,
+  "new_encode_forwards": 0,
+  "router_sha256": "66f7df78a36d7e4bac643b55a8bbacaf78d707ed0df8739e79cd57c6d2334168",
+  "score_array_checksum_manifest": "/home/p76141495/core2612/S5_P3/results/DEV_B_SCORES_SHA256.txt",
+  "score_array_checksum_manifest_sha256": "e60e96d60e4e70bde9506afc3bde0f91ae8825425b9770d45a76dfdb8f929057",
+  "score_array_count": 936,
+  "score_gpu_seconds": 59.80012677330524,
+  "scoring_code_sha256": "3e0b80cbd7705bd711a84c54cebd50b6d9ce89d5401a3297af0be9f4776590e3",
+  "status": "DEV_B_SCORES_FROZEN_BEFORE_LABEL_ACCESS",
+  "unlabeled_score_csv_sha256": "7e6b93fd51005d2624c9f5c6a78589e8da6527bdbb2fdd494a61e5418924d98b"
+}
