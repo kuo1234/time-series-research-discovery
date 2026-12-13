@@ -1,0 +1,56 @@
+# P4-ROUTE 執行與 INCART 準備清單（2026-12-13）
+
+依 `b3786f5` 的 P4 v1、EDB-A8。這是看過 Phase 1 單元結果後提出的獨立單臂比較，
+未對跨階段的多重比較校正，不併入 P3 Holm 家族；推論限已曝光 DEV 的巢狀估計。
+
+## DEV
+
+- kuo 實測可訓練參數：P2 530,212 → P4-ROUTE 531,240，**+1,028（約 0.194%）**。
+  閘門第一層多 `12 × 64` 個權重；末層多 `4 × (64 + 1)` 個權重及偏置。
+  固定順序 B0、R1a、R1b-x30、R1b-k3、R2、B0__T7_k3、APP。沿用 P2 的欄級
+  rank logit、APP、train-only 標準化、18 維分數統計後接 ctx32、點機率重建與三種子平均。
+- Phase 1 正式 JSON 的 `outer.fold_audit`：第 3 折選 T7，其他四折及全池選 B0。
+  所以 P2 第 3 折是 `[T7,B0]`。P4 使用固定六路分數；逐折從中還原 P2 兩槽的
+  context scaler，對照實際 P2 訓練記錄的分折、訓練順序、配方、種子、正例權重及步數。
+  589 ID token 全量核對，586 ID 依共同遮罩訓練。正式核對在 P2 完成後、首次 fit 前執行。
+- kuo CPU `run_p4_unattended.py --synthetic` 通過：合成 P2 預測、正式 S4 指標程式、
+  縮小配方的 5 折 × 3 種子與全池 3 種子、權重回載。每折置換外折標籤後，比對所有種子
+  模型張量、scaler、ensemble 預測與閘門；分數、閘門與判定 NaN 均拒絕，harm-first 通過。
+  另測 P2 狀態原子替換喚醒與失敗停止。合成階段沒有 P4 正式結果。
+- `~/core2612/S7_P4_RUN_20261213/`：`nohup setsid` PID 3215650，`run.log`、
+  `STATUS.json`；以 inotify 等待 P2 正式完成，不占 GPU。使用共用 slot 6–9 之一，
+  0.05 配額、總和 ≤0.95、至多 10 程序、可用 RAM ≥6 GiB。只釋放自己持有的 slot。
+  正式輸出 `input_identity.json`、`P4-ROUTE.npz`、`gate_weights.npz`、
+  `s7_p4_oof_evaluation.json`、`final/route_<seed>.pt`（含 scaler）。
+  各序列先平均視窗與欄、再平均種子；閘門全體與各層為序列等權。
+  主要與 B0 對比、AP 使用 10,000 次組級 bootstrap，seed 202712132101。
+
+## INCART：只盤點，未搬移、未讀取標籤內容、未推論或評分
+
+**原始 D-B 來源已在 kuo（spark-3994）**。以下相對 `~/core2612/`。已由目錄、
+檔案計數與 P5 程式確認位置，尚未驗證內容。缺的是 Stage 7 可用的轉移輸入與最終模型預測，
+無須先假設要從其他主機傳檔。
+
+1. [ ] 以 `S5_P4/inputs/incart_s5_cohorts_v1.csv`、`S5_P4/external/INCART/label_free_manifest.csv`
+   和 `S4_DATA/confirm_incart_v1/metadata/{numeric_manifest.json,patient_map.csv}` 對接
+   `S4_DATA/confirm_incart_v1/numeric_npz/`（75 檔）。在獨立 Stage 7 工作目錄建唯讀來源索引，
+   比對 record、patient、通道、長度與來源一致性，沿用 D-B 的前 40,000 點。
+2. [ ] 核對 `S5_P4/external/{INCART-S,INCART-remaining}/{grids,zero_shot_scores}`、
+   `S5_P4/external/token_cache/`（含 MCM，非全為 INCART）與
+   `S5_P5/results/db_incart_scores_summary.json`。舊 P5 專家或預測不能當 Stage 7 輸入。
+   只有渲染、權重、layer-12、starts、參考池及精度相符才重用；否則在 kuo 以 S7 流程
+   產生 240/60 的 663 個視窗、15×896 欄 token、六路點分數，再依 P2 轉 logit 與脈絡。
+3. [ ] 使用各系統全池 scaler、三種子最終權重與完整序列隱狀態平均，重建並平均逐點機率。
+   75 筆全部完成後檢查長度、有限性與覆蓋；P1 全池為 B0。不可挪用 DEV OOF。
+4. [ ] 由保管端按 `S5_P5/code_s1fix/p5_db_evaluation.py` 的 `_read_custodian_labels`
+   核對 `S5_P4/A1/freeze_receipt.json`、`S5_P4/code/s5_p4_a1_evaluate_once.py`、
+   `S5_DATA/incart_s5_unseal_roster_v1.csv` 與既有釋出紀錄。INCART-S/P 使用
+   `S4_DATA/confirm_incart_v1/unsealed_s5/labels/`（50 檔），其餘用 `unsealed/labels/`
+   （25 檔）。使用已釋出的對應前綴，不另解封。舊 `evaluate_db()` 同時依賴 MCM
+   與舊模型，須接 INCART-only adapter，不直接執行原整套評估。
+5. [ ] 依 D-B 排除單類記錄，對照 `S5_P5/results/d_b_evaluation.json` 與
+   `S5_P5/results/development_evaluation/d_b_per_record_metrics.csv` 的共同範圍
+   （56 筆、27 位病人）。沿用 `lab.vus_pr(sw=100)` 與 `_unit_bootstrap`：
+   病人內平均、病人等權，10,000 次，seed 202712100504。P2−P1、P3−P2 依 A6/A7。
+6. [ ] **請主模型裁決**：A8 第 3 點要求 P4 補跑轉移，但未明定 P4 的對照臂與數值門檻。
+   未取得定義及合格結果前，P4 的 INCART 守衛不成立；DEV 完成不代表具備 EDB 資格。

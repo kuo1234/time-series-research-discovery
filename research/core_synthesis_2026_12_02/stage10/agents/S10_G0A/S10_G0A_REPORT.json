@@ -1,0 +1,31 @@
+{
+  "issue": 114,
+  "draft": "03a8f41",
+  "gate": "G0-a",
+  "status": "PREFLIGHT_PASSED",
+  "remote_output": "kuo:~/core2612/S10_G0A/",
+  "feedback": "離線回饋",
+  "prefix_encoding_authorized": true,
+  "B0_store_exact_matches": 24,
+  "shortest_cpu_B0_max_abs": 8.940697e-8,
+  "host": "kuo",
+  "root": "/home/p76141495/core2612/S9_FPS_PILOT",
+  "p2_step_at_preflight": "FIT",
+  "full_series_token_files": 24,
+  "excluded": [
+    {"id":"TSBADU::245_SVDB_id_9_Medical_tr_12607_1st_12707","T":180400,"reason":"length_gt_100000"},
+    {"id":"UCR2021::243_UCR_Anomaly_tilt12744mtable_100000_203355_203400","T":250001,"reason":"length_gt_100000"},
+    {"id":"TSBADU::170_MITDB_id_1_Medical_tr_17675_1st_17775","T":500000,"reason":"length_gt_100000"}
+  ],
+  "included_series": 21,
+  "included_groups": 21,
+  "groups_with_post_events": 17,
+  "groups_with_post_events_and_prefix_budget_ge2": 9,
+  "prefix_budget_total": 50,
+  "reused_prefix_pairs": 15,
+  "prefix_only_cache_found": false,
+  "reencoded": false,
+  "vlm_calls": 0,
+  "pid": null,
+  "decision": null
+}
