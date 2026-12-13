@@ -51,3 +51,18 @@ def test_render_content_free_shapes():
     assert labels[0] == "blank"
     # 空白圖只有座標框（與 upstream 渲染一致）；水平線圖多出線條像素
     assert (v[1:] < 1).sum(axis=(1, 2, 3)).min() > (v[0] < 1).sum()
+
+
+def test_basis_is_position_bound():
+    # 每張圖用不同的位置打亂：共享模板消失，v1 的堆疊 SVD 不會察覺，v2 會
+    cf, _ = _cf(n=12)
+    rng = np.random.default_rng(3)
+    shuffled = np.stack([img[rng.permutation(ps.POSITIONS)] for img in cf])
+    _, st_ok = ps.positional_basis(cf, s=3)
+    _, st_sh = ps.positional_basis(shuffled, s=3)
+    assert st_ok["template_to_residual_energy"] > 100 * st_sh["template_to_residual_energy"]
+
+
+def test_random_basis_orthonormal():
+    B = ps.random_basis(32, 5)
+    assert np.allclose(B.T @ B, np.eye(5), atol=1e-10)

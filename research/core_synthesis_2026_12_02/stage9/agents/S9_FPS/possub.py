@@ -73,28 +73,44 @@ def positional_template(cf_tokens: np.ndarray) -> np.ndarray:
 
 def positional_basis(cf_tokens: np.ndarray, var_target: float = VAR_TARGET,
                      s: int | None = None) -> tuple[np.ndarray, dict]:
-    """INSID3 式位置子空間：對無內容影像的位置成分做 SVD，取前 s 個右奇異向量。
+    """位置子空間：只對「跨圖共享的位置模板」做 SVD。
 
-    同時使用每張圖自己的位置偏差（不只平均），讓不同高度的線共同支撐子空間。
-    s=None 時依 var_target 選 s（事前固定規則，不看任何真實序列）。
+    v1 草稿把每張圖去均值後的 token 全部堆疊再做 SVD；那個 XᵀX 對每張圖
+    內部的 patch 位置打亂不變，估到的是 token 變異方向，不是位置成分
+    （Astra 審查 #113 第 3 點）。這裡改為：先跨圖平均出 225×D 的位置模板
+    （位置綁定），只對模板做 SVD；各線高的殘差另外報告、不進基底。
     """
     cf = np.asarray(cf_tokens, dtype=np.float64)
-    rows = cf - cf.mean(axis=1, keepdims=True)          # 每張圖去掉自己的全域平均
-    mat = rows.reshape(-1, cf.shape[-1])
-    _, sing, vt = np.linalg.svd(mat, full_matrices=False)
+    template = positional_template(cf)                    # (225, D)
+    _, sing, vt = np.linalg.svd(template, full_matrices=False)
     energy = sing ** 2
     cum = np.cumsum(energy) / energy.sum()
     if s is None:
         s = int(np.searchsorted(cum, var_target) + 1)
     basis = vt[:s].T                                      # (D, s)，正交
+    resid = cf - cf.mean(axis=1, keepdims=True) - template[None]
+    resid_rows = resid.reshape(-1, cf.shape[-1])
+    resid_total = float((resid_rows ** 2).sum())
+    resid_in_basis = float(((resid_rows @ basis) ** 2).sum())
     stats = {
         "s": s,
         "var_target": var_target,
-        "explained": float(cum[s - 1]),
-        "cum_explained_first32": cum[:32].round(4).tolist(),
+        "rule": "probe rule on shared template energy; not a positional-signal share",
+        "template_energy_removed": float(cum[s - 1]),
+        "template_cum_first32": cum[:32].round(4).tolist(),
+        "height_residual_energy_removed": resid_in_basis / resid_total if resid_total > 0 else float("nan"),
+        "template_to_residual_energy": float((template ** 2).sum() * cf.shape[0]) / resid_total
+        if resid_total > 0 else float("nan"),
         "n_images": int(cf.shape[0]),
     }
     return basis, stats
+
+
+def random_basis(dim: int, s: int, seed: int = 202712130902) -> np.ndarray:
+    """同秩隨機正交基底，排除「只是降掉 s 維」的解釋。"""
+    rng = np.random.default_rng(seed)
+    q, _ = np.linalg.qr(rng.normal(size=(dim, s)))
+    return q[:, :s]
 
 
 def project_out(tokens: np.ndarray, basis: np.ndarray, path: Path | None = None,
@@ -153,9 +169,12 @@ def contamination_diagnostics(tokens: np.ndarray, template: np.ndarray,
 
 
 ARMS = {
-    # 名稱: (前處理步驟, 說明)；全部之後接 fit_zca(shrinkage=0.1) 與 x30 讀出
+    # 名稱: (前處理步驟, 說明)；全部之後接 fit_zca(shrinkage=0.1) 與 x30 讀出。
+    # 2×2「逐位置置中 × 固定投影」＋同秩隨機投影對照（Astra 審查 #113 第 2 點）
+    "ZCA_only_x30": ("none", "不置中、不投影，只做 ZCA"),
     "B0_PCW_x30": ("center_positions", "現行 PCW：每序列每位置置中"),
-    "FP_x30": ("project_out", "固定位置子空間投影，取代每序列置中"),
-    "FT_x30": ("subtract_template", "減去固定無內容位置模板"),
-    "FPPC_x30": ("project_out+center_positions", "投影後仍做每序列置中（加成性檢查）"),
+    "FP_x30": ("project_out", "固定位置子空間投影"),
+    "FPPC_x30": ("project_out+center_positions", "投影後再每序列置中"),
+    "FPRAND_x30": ("project_out(random_basis)", "同秩隨機投影對照"),
+    "FT_x30": ("subtract_template", "減固定模板，只報告"),
 }
