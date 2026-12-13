@@ -24,8 +24,9 @@ import numpy as np
 ANSWER_TOKENS = {"A": "anomalous", "B": "normal"}
 SYSTEM_PROMPT_POINTWISE = (
     "You are checking one candidate interval of a univariate time series. "
-    "You see the whole series with the candidate marked, a close-up of the "
-    "candidate, and a close-up of the most similar earlier normal window. "
+    "You see the first part of the series with the candidate marked, a close-up "
+    "of the candidate, and a close-up of the most similar earlier, "
+    "non-overlapping window. "
     "Answer with a single letter: A if the candidate interval is anomalous, "
     "B if it is normal behaviour for this series."
 )
@@ -118,6 +119,12 @@ def crosses_cut(events: Sequence[tuple[int, int]], cut: int) -> bool:
     return any(a < cut < b for a, b in events)
 
 
+def posthoc_best_option(gains: Mapping[str, float]) -> tuple[str, float]:
+    """G0-a：每個刪除選項在後段同一告警預算下的召回增益，取事後最佳（只當上限診斷）。"""
+    cid = max(sorted(gains), key=lambda k: gains[k])
+    return cid, gains[cid]
+
+
 def select_admissions(p_normal: Mapping[str, float | None], tau: float) -> list[str]:
     """高信心正常的候選 ID（p ≥ tau）。None（fallback）一律不收。"""
     return sorted(cid for cid, p in p_normal.items() if p is not None and p >= tau)
@@ -169,6 +176,7 @@ ARMS = {
     "B0": "Stage 1（Phase 1 最終組合；若尚未完成則 PCW_x30）",
     "L1": "前段候選做 p(異常) 融合（開環），後段不變",
     "L2P": "主臂：前段候選中 p_anom 最高的 20%（flag_by_quantile）前段視窗移出 refs 與 PCW 擬合 → 全序列重算",
+    "L2P_TOP": "零 VLM 對照：移出前段 Stage 1 最高分候選（同數量）",
     "L2P_RAND": "移出同數量、隨機挑的前段候選（排除「只是少了參考」）",
     "L2P_ORACLE": "只移出真正異常的前段候選（標籤知情上界，只報告）",
     "L2N": "次臂：p_normal 最高的 20% 且通過新穎性閘門的視窗在 refs 加權複製",

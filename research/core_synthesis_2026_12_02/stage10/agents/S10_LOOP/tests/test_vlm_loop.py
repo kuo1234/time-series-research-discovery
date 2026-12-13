@@ -67,3 +67,8 @@ def test_flag_by_quantile_and_cut():
     assert vl.flag_by_quantile({"x": None}) == []
     assert vl.crosses_cut([(100, 200), (490, 510)], 500)
     assert not vl.crosses_cut([(100, 200), (500, 510)], 500)
+
+
+def test_posthoc_best_and_prompt_has_no_whole_series():
+    assert vl.posthoc_best_option({"b": .1, "a": .1, "c": -.2}) == ("a", .1)
+    assert "whole series" not in vl.SYSTEM_PROMPT_POINTWISE
