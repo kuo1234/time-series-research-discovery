@@ -104,3 +104,29 @@ present or consumed in this implementation session.
   was found. `S7_EDB/` was not modified.
 - Latest local P3 synthetic run: **17 passed, 2 skipped**. The two skips remain
   PyTorch-dependent tests; no real labels or scores were used.
+
+## 2026-12-14 update: retry, parallel evaluation, P2 fail-early (P4-A6)
+
+- Numerical retry (R13 §1.2): `p3_isolated.fit_once` retries once, with the same seed,
+  only when the child explicitly reports `FloatingPointError`. Any other error stops
+  the run. Receipts record `attempt_count` and `numerical_retry_count`.
+- Parallel official metrics (`s7_parallel_metrics.py`, installed by every controller).
+  Each worker calls the unchanged `p2_eval.official_metrics_by_id` on one record.
+  Workers are forked, single-threaded, at most 12, adaptive to load and RAM, and only
+  start with at least 6 GiB available. Longest series go first; results are collected
+  in the original order. Bootstrap, decisions and Holm are not touched. If the pool
+  breaks (for example a worker is killed), the run recomputes serially.
+- Verification on kuo with the real S4 harness:
+  - 36 synthetic series with pool-sampled lengths: all 216 values bitwise identical,
+    decisions identical. Serial 192.2 s, parallel 28.5 s (6.7×, 12 workers).
+  - 3 real series (T = 1,000 / 23,703 / 900,000; zero-shot B0/R2/T7 scores only, no
+    P2/P3/P4 outputs read): all 18 values bitwise identical.
+  - The P3, P4 and PT dry-run evaluation JSONs are byte-identical to the earlier
+    serial dry runs.
+- Fail-early (`s7_p2_crosscheck.py`, P4-A6 / audit F2): before any GPU fit, the run
+  recomputes VUS-PR from the loaded P2 OOF scores for 20 fixed IDs
+  (seed 202712140058) and compares with P2's evaluation JSON, tolerance 1e-9. On a
+  mismatch it stops with `P3_FAILED` and `failed_stage=P3_P2_CROSSCHECK`. The receipt
+  is in `STATUS.json` (`p2_crosscheck`).
+- kuo deployment `code_a2/`: PID 4077878 took over 3275319 from the same status file;
+  the old status file was kept as `STATUS.pre_par.json`. 27 tests and the dry run pass.

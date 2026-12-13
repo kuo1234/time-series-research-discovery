@@ -1,3 +1,4 @@
+import numpy as np
 import pytest
 import torch
 
@@ -23,7 +24,8 @@ def test_series_gate_gradient_and_membership():
     torch.manual_seed(104)
     model = p4.Route(p4.SERIES)
     tok = torch.randn(4, 15, 896, requires_grad=True)
-    _, gate, _ = model(tok, torch.zeros(4,15,6), torch.zeros(4,18), torch.zeros(4,128),
+    means = torch.rand(2, 128)[[0, 1, 0, 1]]
+    _, gate, _ = model(tok, torch.zeros(4,15,6), torch.zeros(4,18), means,
                        sequence_ids=["a","b","a","b"], return_gate=True)
     for i in (0, 1):
         assert torch.equal(gate[i::2], gate[i, 0].expand(2, 15, 7))
@@ -31,6 +33,56 @@ def test_series_gate_gradient_and_membership():
     gate[0,0,0].backward()
     assert model.app.proj.weight.grad.abs().sum() > 0
     assert tok.grad[2].abs().sum() > 0 and tok.grad[1::2].abs().sum() == 0
+    with pytest.raises(ValueError, match="one cached mean"):
+        model(tok, torch.zeros(4,15,6), torch.zeros(4,18), torch.rand(4, 128),
+              sequence_ids=["a","b","a","b"])
+
+
+def series_item(n=130, seed=104):
+    rng = np.random.default_rng(seed)
+    length = 240 + 60 * (n - 1)
+    starts = np.arange(0, length - 239, 60)
+    tok = dict(tokens=rng.normal(size=(n, 15, 896)).astype(np.float16), length=length,
+               starts=starts, token_sha256="synthetic")
+    return p4.series(tok, {k: rng.random(length).astype(np.float32) for k in p4.FIXED})
+
+
+def test_series_training_gate_equals_full_series_mean():
+    """P4-A6: a training batch with 1-3 windows of a series sees the full-series mean."""
+    torch.manual_seed(104)
+    model = p4.Route(p4.SERIES).eval()
+    item, cpu = series_item(), torch.device("cpu")
+    item.hidden_mean = p4.p2._model_hidden_mean(model, item.tokens, cpu)
+    _, expected = p4.sequence_prediction(model, item, item.sequence_stats, cpu)
+    for rows in ([7], [3, 99], [0, 64, 129]):
+        k = len(rows)
+        _, gate, _ = model(torch.as_tensor(item.tokens[rows], dtype=torch.float32),
+                           torch.as_tensor(item.expert_logits[rows]),
+                           torch.as_tensor(item.sequence_stats).expand(k, -1),
+                           torch.as_tensor(item.hidden_mean).expand(k, -1),
+                           sequence_ids=["s"] * k, return_gate=True)
+        torch.testing.assert_close(gate[0, 0], torch.as_tensor(expected), rtol=0, atol=1e-6)
+
+
+def test_series_window_mean_control():
+    torch.manual_seed(104)
+    model = p4.Route(p4.SERIES).eval()
+    item, cpu = series_item(n=70), torch.device("cpu")
+    item.hidden_mean = p4.p2._model_hidden_mean(model, item.tokens, cpu)
+    with torch.no_grad():
+        mean = torch.as_tensor(item.hidden_mean)
+        context = torch.cat((torch.as_tensor(item.sequence_stats), model.context_proj(mean)))
+        own = model.encode_features(torch.as_tensor(item.tokens, dtype=torch.float32)).mean(1)
+        expected = model.gate(torch.cat((own, context.expand(len(own), -1)), -1)).softmax(-1)
+        expected = expected.double().mean(0).float()
+    score, weights = p4.sequence_prediction(model, item, item.sequence_stats, cpu,
+                                            window_mean=True)
+    np.testing.assert_allclose(weights, expected.numpy(), rtol=0, atol=1e-6)
+    formal, _ = p4.sequence_prediction(model, item, item.sequence_stats, cpu)
+    assert score.shape == formal.shape and np.isfinite(score).all()
+    with pytest.raises(ValueError, match="requires SERIES"):
+        p4.sequence_prediction(p4.Route().eval(), item, item.sequence_stats, cpu,
+                               window_mean=True)
 
 
 def reference_fixture():

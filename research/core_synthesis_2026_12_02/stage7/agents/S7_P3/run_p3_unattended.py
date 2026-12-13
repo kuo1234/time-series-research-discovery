@@ -17,6 +17,8 @@ import p2_data as data
 import p2_model
 import s7_a4_data
 import s7_p1
+import s7_parallel_metrics
+import s7_p2_crosscheck
 
 CORE = Path.home() / "core2612"
 ROOT = CORE / "S7_P3_RUN_20261212"
@@ -171,6 +173,14 @@ def execute(root, dry, report):
     scores = {"P2": load_npz(path)}
     if set(scores["P2"]) != set(raw):
         raise ValueError("P2 OOF IDs differ from P3")
+    report("P3_P2_CROSSCHECK")
+    crosscheck = dict(records=config["records"], scores_by_method={"P2": scores["P2"]},
+                      labels_by_id=config["labels_by_id"], raw_x_by_id=raw, s4_metrics=metrics)
+    reference = (s7_p2_crosscheck.synthetic_reference(root / "upstream_evaluation.json",
+                                                     **crosscheck)
+                 if dry else status["evaluation"])
+    report("P3_P2_CROSSCHECK", p2_crosscheck=s7_p2_crosscheck.check(
+        **crosscheck, evaluation_path=reference))
     seeds, pairs, gates, oof = {}, {}, {}, {}
     for arm in fit.ARMS:
         report("P3_NESTED", arm=arm, p2_oof_path=str(path))
@@ -218,6 +228,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
     dry = parser.parse_args().dry_run
+    s7_parallel_metrics.install()
     root = ROOT / "dry-run" if dry else ROOT
     root.mkdir(exist_ok=True)
     state = {"pid": os.getpid(), "synthetic": dry}

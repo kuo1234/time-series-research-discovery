@@ -11,6 +11,8 @@ import torch
 
 import p4_pt as pt
 import p4_route as route
+import s7_parallel_metrics
+import s7_p2_crosscheck
 from run_p4_unattended import (ROOT, P2_STATUS, read, save, require, data, pipe,
                                load_formal, reservation, wait_p2, s7_a4_data, CODE)
 
@@ -115,6 +117,14 @@ def execute(root, dry, report):
         with np.load(source["oof_predictions_path"], allow_pickle=False) as z:
             require(set(z.files) == set(items), f"wrong {arm} cohort")
             scores[arm] = dict(z)
+    report("PT_P2_CROSSCHECK")
+    crosscheck = dict(records=rows, scores_by_method={"P2": scores["P2"], "B0": b0},
+                      labels_by_id=labels, raw_x_by_id=raw, s4_metrics=harness)
+    reference = (s7_p2_crosscheck.synthetic_reference(root / "upstream_evaluation.json",
+                                                     **crosscheck)
+                 if dry else upstream["evaluation"])
+    report("PT_P2_CROSSCHECK", p2_crosscheck=s7_p2_crosscheck.check(
+        **crosscheck, evaluation_path=reference))
     gates, controls = {}, {}
     device = torch.device("cpu" if dry else "cuda")
     with reservation(dry) as guard:
@@ -158,6 +168,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--synthetic", action="store_true")
     dry = parser.parse_args().synthetic
+    s7_parallel_metrics.install()
     root = ROOT / "PT"
     if dry:
         root /= "synthetic"

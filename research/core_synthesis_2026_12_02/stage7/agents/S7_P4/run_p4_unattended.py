@@ -17,6 +17,8 @@ import p4_route as route
 from p4_route import data, pipe, p2, s7, require
 import s7_a4_data
 import s7_streaming_scores as store
+import s7_parallel_metrics
+import s7_p2_crosscheck
 
 CODE = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(CODE / "stage6/agents/S6_W2R"))
@@ -173,9 +175,9 @@ def load_formal(status):
     return rows, items, labels, raw, b0, receipt, p2.DEFAULT_RECIPE, metrics.module, phase1
 
 
-def mean_gate_control(root, audit, items, rows, labels, raw, device, guard, harness, result):
-    """Replay each held-out fold from its own three trained ROUTE checkpoints."""
-    name = "ROUTE-mean-gate"
+def replay_control(root, audit, items, rows, labels, raw, device, guard, harness, result,
+                   arm=route.ARM, name="ROUTE-mean-gate", window_mean=False):
+    """Replay each held-out fold from its own three trained checkpoints of ``arm``."""
     scores = {}
     for split in audit:
         folder = root / f"fold_{split['fold']}"
@@ -184,16 +186,17 @@ def mean_gate_control(root, audit, items, rows, labels, raw, device, guard, harn
         for seed in pipe.SEEDS:
             guard()
             ck = torch.load(folder / f"route_{seed}.pt", map_location="cpu", weights_only=True)
-            require(ck["seed"] == seed and ck["arm"] == route.ARM and ck["scaler"] == scaler
-                    and ck["split"] == folder.name, "ROUTE replay identity mismatch")
-            model = route.Route().to(device).eval()
+            require(ck["seed"] == seed and ck["arm"] == arm and ck["scaler"] == scaler
+                    and ck["split"] == folder.name, f"{arm} replay identity mismatch")
+            model = route.Route(arm).to(device).eval()
             model.load_state_dict(ck["state_dict"])
             per_seed[seed] = {}
             for sid in split["test_ids"]:
                 guard()
                 item = items[sid]
                 item.hidden_mean = p2._model_hidden_mean(model, item.tokens, device)
-                pred, weights = route.sequence_prediction(model, item, ctx[sid], device)
+                pred, weights = route.sequence_prediction(model, item, ctx[sid], device,
+                                                          window_mean=window_mean)
                 route.validate_gate(weights)
                 per_seed[seed][sid] = pred
             pipe._save_score(folder / f"{name}_{seed}.npz", per_seed[seed])
@@ -201,9 +204,9 @@ def mean_gate_control(root, audit, items, rows, labels, raw, device, guard, harn
     pipe._save_score(root / f"{name}.npz", scores)
     metrics = route.p2_eval.official_metrics_by_id(records=rows, scores_by_method={name: scores},
         labels_by_id=labels, raw_x_by_id=raw, s4_metrics=harness)
-    metrics[route.ARM] = result["per_id_metrics"][route.ARM]
-    return dict(per_id_metrics=metrics[name], route_minus_mean_gate={
-        key: route.contrast(metrics, rows, name, key) for key in ("VUS-PR", "AUC-PR")})
+    metrics[arm] = result["per_id_metrics"][arm]
+    return dict(per_id_metrics=metrics[name], formal_minus_control={
+        key: route.contrast(metrics, rows, name, key, arm) for key in ("VUS-PR", "AUC-PR")})
 
 
 def execute(root, dry, report):
@@ -222,6 +225,14 @@ def execute(root, dry, report):
     require(set(baseline) == set(items) and all(
         v.shape == (items[s].length,) and np.isfinite(v).all() for s, v in baseline.items()),
         "invalid P2 predictions")
+    report("P4_P2_CROSSCHECK")
+    crosscheck = dict(records=rows, scores_by_method={"P2": baseline, "B0": b0},
+                      labels_by_id=labels, raw_x_by_id=raw, s4_metrics=harness)
+    reference = (s7_p2_crosscheck.synthetic_reference(root / "upstream_evaluation.json",
+                                                     **crosscheck)
+                 if dry else status["evaluation"])
+    report("P4_P2_CROSSCHECK", p2_crosscheck=s7_p2_crosscheck.check(
+        **crosscheck, evaluation_path=reference))
     audit = route.partitions(rows, items, labels, receipt, recipe)
     references = route.select_references(rows, phase1)
     save(root / "reference_choices.json", references)
@@ -256,9 +267,13 @@ def execute(root, dry, report):
         delta = result["primary_P4_minus_P2"]["overall"]["delta"]
         result["mean_gate_control"] = dict(trigger_delta=delta, threshold=.02, ran=False)
         if dry or delta >= .02:
-            control = mean_gate_control(root, audit, items, rows, labels, raw, device, guard,
-                                        CheckedMetrics, result)
+            control = replay_control(root, audit, items, rows, labels, raw, device, guard,
+                                     CheckedMetrics, result)
             result["mean_gate_control"].update(ran=True, synthetic_override=dry, **control)
+        # P4-A6 plan B (always): SERIES weight = mean of per-window softmaxes.
+        result["series_window_mean_control"] = replay_control(
+            root / route.SERIES, audit, items, rows, labels, raw, device, guard, CheckedMetrics,
+            result, arm=route.SERIES, name="SERIES-window-mean-gate", window_mean=True)
         if not dry:
             upstream = read(status["evaluation"])["per_id_metrics"]
             for method in ("P2", "B0"):
@@ -285,6 +300,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--synthetic", action="store_true")
     dry = parser.parse_args().synthetic
+    s7_parallel_metrics.install()
     root = ROOT / "synthetic" if dry else ROOT
     root.mkdir(exist_ok=True)
     with (root / "controller.pid").open("x") as f:

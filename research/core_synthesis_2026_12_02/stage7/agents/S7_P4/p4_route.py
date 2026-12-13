@@ -64,6 +64,11 @@ class Route(nn.Module):
             membership = torch.as_tensor(inverse, device=hidden.device)
             pooled = hidden.new_zeros(len(first), 128).index_add(0, membership, hidden.mean(1))
             pooled = pooled / hidden.new_tensor(np.bincount(inverse))[:, None]
+            # P4-A6 straight-through: forward value is the full-series cached mean
+            # (as at inference and in ROUTE's ctx32); gradient still flows to APP.
+            require(torch.equal(hidden_mean, hidden_mean[first][membership]),
+                    "one cached mean per series")
+            pooled = hidden_mean[first] + (pooled - pooled.detach())
             gate_input = torch.cat((pooled, context[first]), dim=-1)
             weights = self.gate(gate_input).softmax(-1)[membership, None, :].expand(-1, 15, -1)
         else:
@@ -161,15 +166,20 @@ def partitions(records, items, labels, receipt, recipe):
 
 
 @torch.no_grad()
-def sequence_prediction(model, item, ctx, device):
-    """Pool across all windows, including when a series spans multiple batches."""
+def sequence_prediction(model, item, ctx, device, *, window_mean=False):
+    """Pool across all windows, including when a series spans multiple batches.
+
+    ``window_mean`` (SERIES only, P4-A6 plan-B control): each window's gate reads
+    its own column-mean feature; the series weight is the mean of those softmaxes.
+    """
+    require(not window_mean or model.arm == SERIES, "window-mean control requires SERIES")
     mean = torch.as_tensor(item.hidden_mean, device=device)
     context = torch.cat((torch.as_tensor(ctx, device=device), model.context_proj(mean)))
-    if model.arm == SERIES:
+    if model.arm == SERIES and not window_mean:
         # fit_once freshly computed the exact full-series feature mean with
         # the final model, not the epoch-start training cache.
         weights = model.gate(torch.cat((mean, context))).softmax(-1)
-    else:
+    elif model.arm != SERIES:
         require(model.arm == ARM, "mean gate requires ROUTE")
     outputs, gates = [], []
     for i in range(0, len(item.starts), 64):
@@ -179,6 +189,10 @@ def sequence_prediction(model, item, ctx, device):
         if model.arm == SERIES:
             app = model.app(tok).reshape(-1, 15, 16).mean(-1, keepdim=True)
             experts = torch.cat((fixed, app), -1)
+            if window_mean:
+                own = model.encode_features(tok).mean(1)
+                gate = model.gate(torch.cat((own, context.expand(len(tok), -1)), -1))
+                gates.append(gate.softmax(-1)[:, None, :])
         else:
             _, gate, experts = model(tok, fixed, torch.as_tensor(ctx, device=device).expand(len(tok), -1),
                                      mean.expand(len(tok), -1), return_gate=True)
