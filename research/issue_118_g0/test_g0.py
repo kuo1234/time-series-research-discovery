@@ -43,6 +43,26 @@ class Matching(unittest.TestCase):
         self.assertEqual(d["first"]["edf"], 7)
         self.assertEqual(d["deficit"], 1)
 
+    def test_hidden_excludes_count_at_same_deadline(self):
+        d = audit([(1, 2), (2, 3)], [2], [[0], [0]])
+        self.assertEqual(d["first"]["count"], 3)
+        self.assertEqual(d["first"]["strict"], 3)
+        self.assertNotIn("hidden", d["first"])
+
+    def test_hidden_stays_excluded_if_count_later_recovers(self):
+        w = [(1, 2), (2, 3), (4, 6)]
+        t = [2, 4, 5]
+        d = audit(w, t, edge_rows(w, t))
+        self.assertEqual(d["first"]["strict"], 3)
+        self.assertNotIn("hidden", d["first"])
+
+    def test_hidden_preserves_earlier_valid_witness(self):
+        w = [(3, 5), (5, 7), (6, 8)]
+        t = [2, 5]
+        d = audit(w, t, edge_rows(w, t))
+        self.assertEqual(d["first"]["hidden"], 7)
+        self.assertEqual(d["first"]["count"], 8)
+
     def test_non_contiguous(self):
         # Greedy assigns 0 to the first request. An augmenting path moves
         # it to 2, freeing 0 for the second request.

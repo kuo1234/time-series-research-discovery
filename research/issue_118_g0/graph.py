@@ -66,15 +66,17 @@ def audit(windows, times, rows):
         shared += int(any(j in seen for j in row))
         seen.update(row)
         due = i + 1
+        # Tuple predicates are evaluated before first is updated. Include this deadline.
+        count_now = bisect_right(times, hi) < due
         for name, cond in (
             ("timeout", not row),
-            ("count", bisect_right(times, hi) < due),
+            ("count", count_now),
             ("match", match < due),
             ("edf", edf < due),
             ("edit", ordered < due),
             ("extra", match < due - empty),
             ("strict", not empty and match < due),
-            ("hidden", not empty and match < due and "count" not in first),
+            ("hidden", not empty and match < due and not count_now and "count" not in first),
             ("greedy_gap", edf < match),
             ("order_gap", ordered < match),
         ):
