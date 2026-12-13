@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import resource
 import sys
 import time
@@ -1356,9 +1357,12 @@ def _pref_seed_fixed_denominator_contrasts(pref: dict) -> dict:
 
 def _pref_seed_masking_contrasts(pref: dict) -> dict:
     result = {}
-    for denominator in ("primary", "fixed_B_denominator"):
+    for denominator, by_seed in (
+        ("primary", pref["per_seed_z"]),
+        ("fixed_B_denominator", pref["per_seed_fixed_B_denominator_z"]),
+    ):
         result[denominator] = {}
-        for seed, z in pref[f"per_seed_{denominator}_z"].items():
+        for seed, z in by_seed.items():
             contrasts = {}
             for left, right in (
                 ("C", "B"),

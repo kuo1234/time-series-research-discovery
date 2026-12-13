@@ -1,6 +1,176 @@
 # S6 W2-R run and analysis report
 
-**Status: `W2_A1_FITS_COMPLETE — A2_PRIMARY_ANALYSIS_RUNNING`.**
+**Primary analysis complete — `W2R_NOT_SUPPORTED` (2026-12-13).**
+Only R3 passed. C improved on B on the natural task, but the registered
+VUS-PR comparison with C-shuffle was inconclusive, the masking contrast
+reversed under the common denominator, and the normal-repeat guard failed.
+Under §6 this is “other”; none of the positive W2-I §2 rows applies.
+There is no established pairing-consistency benefit or repair of copy masking.
+C-xshuffle and C-scalar were **not executed** (W2-A1); vector necessity is untested.
+
+## Primary results and audit
+
+[Archived analysis](analysis.json.gz): Kuo `~/HDD/S6_W2R_RUN_20261210/training/analysis.json`,
+00:45:57 +08:00, 10,945,522 bytes uncompressed. Verified original SHA-256
+`b7b2d12407ccc00909b1cb0059e98009e10413ee01709e290b85cea16121034d`.
+`PASS_W2R_PREREGISTERED_R1_R4_ANALYSIS` means the analysis ran successfully.
+Recomputing R1–R4 from archived group and seed data reproduced the decision
+and numerical outputs within 1e-10. All intervals below are paired group
+bootstrap 95% intervals (10,000 draws, seed 202712100601) unless marked
+one-sided. Three-seed point probabilities were averaged before scoring.
+
+### Natural task (511 sequences, 381 equally weighted source groups)
+
+| Contrast | VUS-PR [95% CI] | AP [95% CI] |
+|---|---:|---:|
+| C − B | +0.007813 [0.002727, 0.012979] | +0.008452 [0.003106, 0.013933] |
+| C − C-shuffle | +0.003211 [−0.002332, 0.008479] | +0.007378 [0.001866, 0.013116] |
+| C-shuffle − B | +0.004601 [−0.000672, 0.010130] | +0.001074 [−0.004896, 0.006945] |
+| B − A | +0.034583 [0.023221, 0.046515] | +0.037188 [0.025718, 0.049274] |
+
+B − A AP was calculated from the archived group maps with the frozen bootstrap;
+the JSON's named AP contrasts contain the first three rows. A is the query-feature
+baseline conditional on shared PCW fitted across the sequence, not a reference-free pipeline.
+
+**R1 failed.** C − C-shuffle VUS-PR includes zero and seed 20261210 is
+negative. Positive secondary AP cannot replace this endpoint. P5 RR − RR-shuffle
+VUS-PR reference: +0.0044 [−0.003, 0.011]. Seed points in order 20261208/09/10:
+
+| Contrast | VUS-PR | AP |
+|---|---|---|
+| C − B | +.006411 / +.007033 / +.002260 | +.002853 / +.009799 / +.004625 |
+| C − C-shuffle | +.004350 / +.000910 / −.004190 | +.003568 / +.001163 / +.003693 |
+| C-shuffle − B | +.002061 / +.006123 / +.006450 | −.000715 / +.008636 / +.000932 |
+
+| Group means or differences | A | B | C | C-shuffle |
+|---|---:|---:|---:|---:|
+| VUS-PR | .810643 | .845226 | .853039 | .849827 |
+| AP | .423940 | .461129 | .469581 | .462202 |
+| VUS-PR, MULTI (313 groups) | .85809 | .88024 | .88606 | .88429 |
+| VUS-PR, NONUCR (41) | .76248 | .77467 | .78124 | .78025 |
+| VUS-PR, UCR (29) | .35424 | .55840 | .58702 | .57020 |
+| VUS-PR minus PCW_x30 | +.061440 | +.096023 | +.103836 | +.100625 |
+| AP minus PCW_x30 | +.049270 | +.086458 | +.094910 | +.087532 |
+
+Strata are nonadditive: one MULTI/UCR and one MULTI/NONUCR group overlap.
+At 1% budget, event recall differences were C − B +.005230 [−.009335, .019645]
+and C − C-shuffle +.001166 [−.013204, .015434]. Both event-length cutoffs
+were one point, leaving the middle bin empty. The “long” bin (>1 point,
+268 groups) gave +.010140 [−.009001, .029748] and +.002738 [−.015664, .021175],
+respectively. These are event hits, not within-event point coverage.
+
+### P-REF (16 UCR groups)
+
+Masking = A − F5 (perturbed; smaller is better); normal repeat = E5 − A0.
+These are **conditions** within each arm. Own z divides each group's raw
+difference by max(arm A-condition anchor IQR, arm ε); fixed z uses B's IQR
+and ε for all arms. ε is the 10th percentile across the 16 evaluation groups.
+The small denominators amplify raw differences. All 11-anchor group IQRs
+are in `p_ref_arm_specific_anchor_iqr_by_group`.
+
+| Quantity | A | B | C | C-shuffle |
+|---|---:|---:|---:|---:|
+| Median anchor IQR | .1291851 | .0282296 | .0129556 | .0058794 |
+| ε | .02558734 | .00023466 | .00058388 | .00014504 |
+| F5 masking, own z | 0 | 281.648 | 101.178 | 256.061 |
+| F5 masking, fixed B z | 0 | 281.648 | 271.140 | 217.859 |
+| F5 masking, raw | 0 | .199026 | .198178 | .173557 |
+| Normal repeat, own z [95% CI] | 0 | −10.941 [−27.954, −.392] | −15.536 [−32.638, −.957] | −35.243 [−92.651, −.317] |
+| Normal repeat, fixed B z [95% CI] | 0 | −10.941 [−27.954, −.392] | −22.623 [−58.223, −.075] | −2.994 [−13.451, 4.300] |
+| Normal repeat, raw | 0 | −.040438 | −.052660 | −.025742 |
+| C5 masking, own / fixed / raw | 0 | 331.342 / 331.342 / .256212 | 109.078 / 302.597 / .253245 | 363.840 / 289.737 / .249374 |
+| Exact F5, own / fixed / raw | 0 | 288.200 / 288.200 / .211036 | 115.228 / 292.559 / .219045 | 302.981 / 251.424 / .188255 |
+| Exact C5, own / fixed / raw | 0 | 345.843 / 345.843 / .263169 | 120.064 / 312.011 / .260232 | 387.033 / 302.641 / .256571 |
+
+K=8 support after deduplication: F5 averaged 1.308 copied slots per patch
+(0–2), C5 3.969 (0–5). Across patches the mean distinct starts per query
+were 4.8125/5 and 5/5 respectively; both pooled unions were 5/5. F5 does
+not test simultaneous masking by many copies in long events.
+
+| Contrast | Own z [95% CI] | Fixed B z [95% CI] | Raw [95% CI] |
+|---|---|---|---|
+| Masking C − C-shuffle | −154.883 [−372.097, 12.308] | +53.281 [−1.714, 127.952] | +.024621 [−.021249, .066320] |
+| Masking C − B | −180.470 [−404.167, 6.683] | −10.508 [−46.505, 15.734] | −.000848 [−.038153, .042696] |
+| Repeat C − C-shuffle | +19.707 [−13.196, 71.152] | −19.629 [−48.023, .056] | −.026918 [−.060276, −.004022] |
+| Repeat C − B | −4.595 [−23.506, 11.847] | −11.682 [−38.191, 3.353] | −.012222 [−.035125, .005187] |
+
+Intervals not directly emitted (including R4 two-sided limits) use the same
+bootstrap on the archived paired group differences. Seed masking differences:
+
+| Contrast | Own z (08 / 09 / 10) | Fixed B z | Raw |
+|---|---|---|---|
+| C − C-shuffle | −1659.609 / −2305.322 / +14.804 | −364.723 / +18.186 / +345.398 | −.033975 / +.018968 / +.088870 |
+| C − B | −870.419 / +185.621 / +306.421 | −581.658 / +80.535 / +55.388 | −.075993 / +.017983 / +.055467 |
+
+- **R2 failed:** the two-sided upper limit is positive, fixed B reverses
+  sign, and the third seed is positive. C-shuffle − B masking = −25.587 z
+  (absolute gap > .25), triggering `PREF_SHUFFLE_UNRELIABLE`. The extra
+  C − B gate also fails (upper limit +6.683).
+- **R3 passed as a point guard only:** C − B VUS-PR ≥ 0 and both masking
+  estimates ≤ 0. This is not noninferiority or evidence of masking repair.
+- **R4 failed:** own-z C − C-shuffle +19.707 exceeds +.25. One-sided 95%
+  upper bounds (C − C-shuffle, C − B) are +62.976, +9.444 for own z and
+  −1.329, +2.644 for fixed B. The rule uses points, not these bounds.
+
+### R11 §11 checklist and W2-A2 limits
+
+- **Pair disruption:** donor distance and Δt travel together, while q − r is
+  recomputed against the current query. This tests joint consistency. In
+  P-REF, anchor selections can themselves change with copy condition.
+  Correct → shuffled means below use equal sequence weights for natural
+  data (cosine sampled on up to eight queries), equal group weights for
+  cache-only probe diagnostics. Valid fraction = 1 − masked fraction.
+
+| Scope | Valid fraction | Distance | Δt (points) | cos(q,r) |
+|---|---|---|---|---|
+| Natural | .8325 → .7497 | .32539 → .32534 | −59.26 → −63.03 | .3490 → −.0009 |
+| F5 query | .6194 → .4821 | .38062 → .39716 | −870.61 → −61.23 | .2388 → .0217 |
+| A anchor | .4829 → .4126 | .39117 → .38947 | −60.34 → −57.43 | .2177 → −.0204 |
+
+All 511 natural permutations stayed within sequence (261 circular shifts,
+zero small-n cross-sequence fallbacks); mean label agreement 76.42%.
+Mean attention entropy C / C-shuffle: 1.845 / 1.671 (1,533 receipts each).
+The archive retains rank masses, five recall budgets, seed contrasts, nine
+P-REF conditions, five exact supplements, and 28 K=8 support rows.
+
+- **N1:** C OOF, 765 events in 202 groups, matching preflight. Event-reference
+  removal minus five matched random removals: −.002865 [−.005893, −.000022].
+  Relative to full: −.002450 vs +.000415. Mean fractions removed that were
+  in the top-K union: 99.23% vs 95.83%. Events were averaged within group
+  first. This label-based diagnostic does not establish causality or a
+  deployable intervention.
+
+| N1 subset | Events / groups | Difference [95% CI] |
+|---|---:|---:|
+| MULTI | 737 / 189 | −.003049 [−.006314, −.000056] |
+| NONUCR | 26 / 13 | −.000186 [−.003343, .002940] |
+| UCR | 2 / 1 | Counts only (<8 groups) |
+| Early | 243 / 103 | −.008742 [−.013994, −.003929] |
+| Middle | 314 / 145 | −.002397 [−.006955, .001657] |
+| Late | 208 / 109 | +.001865 [−.001602, .005353] |
+
+- **OOF:** verified 60 distinct fold/arm/seed bindings and 6,132 prediction
+  hashes against held-out membership in the receipt; no train/test group
+  overlap, none of the ten excluded groups in training. All 27 common-set
+  audits passed. Training-only scalers matched, all checkpoints were final
+  epoch 10. The `e142a3d` index fix restricts the mapping to each partition
+  while preserving global indices; 511 unique indices, ten partition
+  fingerprints and matching determinism checks. Sampling was reconstructed
+  from recipe/seeds; no in-fit sample digests were logged. Store identity
+  uses conversion and backup hashes plus fit dtype, not fit-time store hashes.
+- **Precision:** A/B used fp32 storage, C/C-shuffle fp16, all compute inputs
+  fp32. Conversion hashes match. Label-free C diagnostic (fold 1, seed
+  20261208; four sequences, 32 queries): fixed selection max |Δp| .000121,
+  RMSE .0000158; reselected .007178 and .000330. Any pair changed on
+  .264% of query patches, mask disagreement zero. This subset does not
+  establish full-pool equivalence, particularly for C − B.
+- **Scope:** `PASS_R1_R4_CODE_AUDIT_PENDING_SECONDARY_CHECKS`. W1a halo ΔQ,
+  INCART D-B and LEFT-k3 have no results. The primary decision is complete;
+  the secondary checklist is not. Analysis runtime field: 10,782 s, peak RSS
+  43.89 GiB. The 176,098 fit-seconds in the five fold receipts cover only
+  the 30 C/C-shuffle fits. No result-driven rerun is called for.
+
+## Run history
 
 Frozen contract: `stage6/PREREG_W2.md` v3, preregistration commit `639d44b`.
 As of **2026-12-12 +08:00**, the validated 511-sequence store, all 60
@@ -16,7 +186,7 @@ Kuo staged full suite had one unrelated supervisor-test/API mismatch (28
 passed, 1 skipped when that test is deselected). The stale slot-9 lock was
 verified as a dead same-host W2-R owner, backed up, and cleared. The
 P-REF→N1→primary-analysis ran under a single-attempt `nohup` coordinator.
-P-REF and N1 wrote receipts; only their metadata has been checked. The primary
+P-REF and N1 wrote receipts. The first primary
 analysis stopped before loading either receipt or labels: its R11 support
 audit requires deduplicated K=8 fields absent from the older cache-only
 selection-count receipt. The process had already checked OOF identity,
@@ -27,9 +197,15 @@ non-diagnostic legacy fields are unchanged. The only receipt differences are
 640 shuffle-marginal floating-point values (maximum absolute delta
 2.98×10⁻⁸). The R11 adapter was corrected for the preflight's direct
 single-row A-anchor schema; its targeted contract suite passed (28 passed,
-1 skipped, 1 unrelated supervisor-API test deselected). An analysis-only
-retry is active under PID 4066931; the launch gate passed at 118 GiB available
-RAM and 0/0.95 shared GPU fraction. It will not rerun scoring or fits.
+1 skipped, 1 unrelated supervisor-API test deselected). At 16:38 PID 4066931
+failed during reporting (`analysis_only_retry_20261212_111254.log`), before
+writing a result. The primary seed summary now reads `_analyze_pref`'s
+`per_seed_z` instead of `per_seed_primary_z`; imported `os` for atomic rename.
+Both denominator summaries, N1 aggregation, strict JSON and rename passed a
+smoke check. The original runner is backed up under `recovery/`. At 21:44:51
+PID 1414877 restarted analysis only via `nohup setsid` (CPU, nice 10, 118 GiB
+available); a fresh SSH session verified PPID 1, SID 1414877 and no TTY.
+See `analysis_seed_key_20261212.log` for hashes and execution output.
 W1a halo ΔQ, INCART D-B, and LEFT-k3 remain pending; C-xshuffle and C-scalar
 remain deferred under W2-A1. No commit or push was performed.
 
@@ -106,9 +282,7 @@ The A-condition cyclic anchor transfer averages **0.0000 copied positions /
 4.6995 masked slots** over 176 anchor-patch blocks. Per-group post-mask KS
 comparisons for distance, Δt, mask, and cos(q,r)—for both query transfers and
 A-condition anchor transfers—and exact-copy supplements are in
-`w2r_pref_selection_counts.json`. The score-based
-`PREF_SHUFFLE_UNRELIABLE` flag requires a complete P-REF score receipt and
-cannot be evaluated from the interrupted partial in-memory scoring attempt.
+`w2r_pref_selection_counts.json`. The completed score-based check is reported under R2.
 
 ## Cost and storage estimate
 
@@ -235,8 +409,8 @@ Full per-sequence counts and cost details are in `w2r_preflight_counts.json`.
   time. The early optimized median is about 0.72 s per optimizer step.
 - The natural analysis now includes the preregistered PCW_x30 baseline. The
   cached-grid readout smoke passed on a real 4,031-point sequence. The
-  score-dependent P-REF shuffle reliability check and conditional R2 rule
-  remain pending model scores.
+  score-dependent P-REF shuffle reliability check triggered the additional
+  C − B rule, as reported above.
 - Not yet run: W1a halo ΔQ scoring, INCART D-B scoring, and the LEFT-k3
   comparison. They will be reported as not completed if they cannot be
   finished within the current run; no substitute or inferred result will be
