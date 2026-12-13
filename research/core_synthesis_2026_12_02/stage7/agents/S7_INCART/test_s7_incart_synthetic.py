@@ -220,7 +220,7 @@ class GuardStatisticsTests(unittest.TestCase):
                                         expected_scope=None, allow_synthetic=True)
                 block = out["transfer_block"]
                 boot = block["p5_db_bootstrap"]
-                self.assertEqual(block["custody_owner"], "frozen S5-P5 D-B evaluator")
+                self.assertEqual(block["custody_owner"], "S7 INCART-only adaptation of frozen S5-P5 D-B evaluator")
                 self.assertEqual(block["unit"], "patient")
                 self.assertEqual((boot["scope"], boot["left"], boot["right"]),
                                  ("INCART", system, c.GUARD_CONTROL[system]))

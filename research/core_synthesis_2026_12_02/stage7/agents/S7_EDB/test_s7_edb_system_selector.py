@@ -78,7 +78,7 @@ def _phase2(phase1: dict, *, effective: bool = True) -> dict:
                 "ci_low_2_5": -0.03,
                 "ci_high_97_5": 0.01,
             },
-            "custody_owner": "frozen S5-P5 D-B evaluator",
+            "custody_owner": "S7 INCART-only adaptation of frozen S5-P5 D-B evaluator",
         },
         "per_id_metrics": per_id,
     }
@@ -92,6 +92,19 @@ def _p3_summary(delta=0.03, low=0.01, high=0.05, n=4):
         "n_series": n,
         "n_groups": n,
     }
+
+
+def _phase4(per_id):
+    def contrast(right):
+        return dict(left="P4-ROUTE", right=right, metric="VUS-PR",
+                    overall=_p3_summary(n=len(per_id["B0"])),
+                    strata={k: _p3_summary() for k in selector.STRATA})
+    metrics = {k: per_id[k] for k in ("P2", "B0")}
+    metrics["P4-ROUTE"] = {sid: {"VUS-PR": row["VUS-PR"] + .03}
+                           for sid, row in per_id["P2"].items()}
+    return dict(schema=selector.PHASE4_SCHEMA, arm="P4-ROUTE", cohort_n=len(per_id["B0"]),
+                per_id_metrics=metrics, secondary_P4_minus_B0=contrast("B0"),
+                primary_P4_minus_P2=dict(contrast("P2"), decision="P4_EFFECTIVE"))
 
 
 def _phase3(phase1: dict, *, effective=True, rank_delta=0.04, path_delta=0.03):
@@ -165,6 +178,7 @@ def _phase3(phase1: dict, *, effective=True, rank_delta=0.04, path_delta=0.03):
         }
     return {
         "schema": selector.PHASE3_SCHEMA,
+        "phase4_result": _phase4(per_id),
         "cohort_n": len(p1),
         "primary_arm_minus_P2": primary,
         "holm_family": {
@@ -192,7 +206,7 @@ def _phase3_incart(*, rank_delta=-0.01, path_delta=-0.01):
                 "ci_low_2_5": delta - 0.01,
                 "ci_high_97_5": delta + 0.01,
             },
-            "custody_owner": "frozen S5-P5 D-B evaluator",
+            "custody_owner": "S7 INCART-only adaptation of frozen S5-P5 D-B evaluator",
         }
         for arm, delta in (
             ("P3-RANK", rank_delta),
@@ -674,6 +688,74 @@ class SystemSelectorTests(unittest.TestCase):
         self.assertEqual(result["selected_contrast_arm"], "P3-RANK_FINAL")
         for difference in result["group_differences"]:
             self.assertAlmostEqual(difference, 0.04)
+
+
+class A8Tests(unittest.TestCase):
+    def setUp(self):
+        p1 = _phase1()
+        p3 = _phase3(p1, effective=False)
+        p4 = p3.pop("phase4_result")
+        transfer = _phase3_incart()["P3-RANK"]
+        transfer.update(schema="s7-p4-incart-transfer-v1", contrast="P4-ROUTE - P2")
+        transfer["p5_db_bootstrap"].update(left="P4-ROUTE", difference=.5 - .52)
+        self.args = dict(phase1_result=p1, phase2_result=_phase2(p1), phase3_result=p3,
+                         phase4_result=p4, phase3_incart_transfer=_phase3_incart(),
+                         phase4_incart_transfer=transfer, first_complete_dev_run=_first_complete())
+
+    def select(self):
+        args = self.args.copy()
+        for k, v in self.args.items():
+            if k.startswith("phase"):
+                args[k + "_sha256"] = _sha(v)
+        return selector.select_system(**args)
+
+    def test_priority(self):
+        self.assertEqual(self.select()["contrast_arm"], "P4-ROUTE_FINAL")
+        p3 = _phase3(self.args["phase1_result"])
+        p3.pop("phase4_result")
+        self.args["phase3_result"] = p3
+        self.assertEqual(self.select()["selected_p3_arm"], "P3-RANK")
+        self.args["phase3_incart_transfer"].pop("P3-RANK")
+        self.assertEqual(self.select()["selected_p3_arm"], "P3-PATH")
+
+    def test_missing_guard(self):
+        self.args.pop("phase4_incart_transfer")
+        self.assertEqual(self.select()["contrast_arm"], "P2_FINAL")
+        self.args["phase2_result"].pop("incart_transfer")
+        self.assertEqual(self.select()["status"], "BLOCKED")
+        self.args.pop("phase4_result")
+        with self.assertRaises(selector.SystemSelectionError):
+            self.select()
+
+    def test_alias_and_owner(self):
+        for block in (self.args["phase2_result"]["incart_transfer"],
+                      self.args["phase3_incart_transfer"]["P3-PATH"], self.args["phase4_incart_transfer"]):
+            boot = block["p5_db_bootstrap"]
+            boot.update(difference=-.01, point_estimate=.01)
+            with self.assertRaisesRegex(selector.SystemSelectionError, "disagree"):
+                self.select()
+            boot.pop("point_estimate")
+            self.assertEqual(self.select()["contrast_arm"], "P4-ROUTE_FINAL")
+        block["custody_owner"] = "frozen S5-P5 D-B evaluator"
+        with self.assertRaises(selector.SystemSelectionError):
+            self.select()
+
+    def test_dev_guards(self):
+        p4 = self.args["phase4_result"]
+        primary = p4["primary_P4_minus_P2"]
+        primary["overall"]["ci95_low"] = 0
+        with self.assertRaises(selector.SystemSelectionError):
+            self.select()
+        primary["decision"] = "P4_NO_GAIN"
+        self.assertEqual(self.select()["contrast_arm"], "P2_FINAL")
+        primary["overall"]["ci95_low"] = .01
+        primary["decision"] = "P4_EFFECTIVE"
+        secondary = p4["secondary_P4_minus_B0"]
+        secondary["strata"]["UCR"]["ci95_low"] = -.05
+        self.assertEqual(self.select()["contrast_arm"], "P2_FINAL")
+        secondary["strata"]["UCR"]["ci95_low"] = -.04
+        secondary["overall"]["delta"] = .019
+        self.assertEqual(self.select()["contrast_arm"], "P2_FINAL")
 
 
 if __name__ == "__main__":

@@ -37,7 +37,7 @@ if str(HERE) not in sys.path:
 import incart_contract as c  # noqa: E402
 
 Metric = Callable[[np.ndarray, np.ndarray], float]
-CUSTODY_OWNER = "frozen S5-P5 D-B evaluator"
+CUSTODY_OWNER = "S7 INCART-only adaptation of frozen S5-P5 D-B evaluator"
 TRANSFER_SCHEMA = {
     "P2": "s7-p2-incart-transfer-v1",
     "P3-RANK": "s7-p3-incart-transfer-v1",
@@ -195,7 +195,7 @@ def unit_bootstrap(frame: pd.DataFrame, left: str, right: str, scope: str) -> di
         "bootstrap_seed": c.BOOTSTRAP_SEED,
         "unit_differences": differences.tolist(),
     }
-    # The P2 EDB selector reads ``point_estimate``; P3 reads ``difference``.
+    # Keep the legacy alias identical to the canonical difference.
     result["point_estimate"] = result["difference"]
     return result
 
@@ -311,6 +311,7 @@ def evaluate_guard(*, system: str, freeze_root: Path, label_source: LabelSource,
         "control": control,
         "guard": {
             "status": status,
+            "difference": primary["difference"],
             "point_estimate": primary["difference"],
             "threshold": c.GUARD_THRESHOLD,
             "float_tolerance": c.GUARD_FLOAT_TOLERANCE,

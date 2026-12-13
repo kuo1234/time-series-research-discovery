@@ -178,22 +178,7 @@ def _validate_phase2(
         name: _contrast(strata[name], f"Phase 2 P2−B0 {name}") for name in STRATA
     }
 
-    incart = result.get("incart_transfer")
-    if (
-        not isinstance(incart, Mapping)
-        or incart.get("schema") != "s7-p2-incart-transfer-v1"
-        or incart.get("contrast") != "P2 - P1"
-        or incart.get("unit") != "patient"
-        or incart.get("custody_owner") != "frozen S5-P5 D-B evaluator"
-        or not isinstance(incart.get("p5_db_bootstrap"), Mapping)
-    ):
-        raise SystemSelectionError("Phase 2 INCART P2−P1 transfer guard is missing")
-    incart_point = _finite(
-        incart["p5_db_bootstrap"].get("point_estimate"),
-        "Phase 2 INCART P2−P1 point estimate",
-    )
-    _finite(incart["p5_db_bootstrap"].get("ci_low_2_5"), "Phase 2 INCART CI low")
-    _finite(incart["p5_db_bootstrap"].get("ci_high_97_5"), "Phase 2 INCART CI high")
+    incart_point, _, _ = _transfer(result.get("incart_transfer"), "P2")
 
     per_id = result.get("per_id_metrics")
     expected_methods = {"P2", "APP", "gate-only", "P1", "B0"}
@@ -215,7 +200,7 @@ def _validate_phase2(
         and all(stratum_values[name][0] >= -0.03 for name in STRATA)
         and stratum_values["UCR"][0] >= -0.02
         and stratum_values["UCR"][1] > -0.05
-        and incart_point >= -0.02
+        and _passes(incart_point)
     )
     evidence = {
         "phase2_decision": p1_decision,
@@ -226,6 +211,7 @@ def _validate_phase2(
             for name, value in stratum_values.items()
         },
         "incart_p2_minus_p1_point_estimate": incart_point,
+        "incart_status": _status(incart_point),
     }
     return effective, evidence
 
@@ -403,7 +389,7 @@ def _validate_phase3(
             elif actual != value:
                 raise SystemSelectionError(f"{arm} Holm {key} is inconsistent")
 
-    if not isinstance(incart_result, Mapping) or set(incart_result) != set(P3_ARMS):
+    if not isinstance(incart_result, Mapping) or not set(incart_result).issubset(P3_ARMS):
         raise SystemSelectionError("Phase 3 INCART transfer results are incomplete")
 
     checks: dict[str, Any] = {}
@@ -453,39 +439,7 @@ def _validate_phase3(
             for stratum in STRATA
         }
 
-        incart = incart_result[arm]
-        expected_contrast = f"{arm} - P2"
-        if (
-            not isinstance(incart, Mapping)
-            or incart.get("schema") != "s7-p3-incart-transfer-v1"
-            or incart.get("contrast") != expected_contrast
-            or incart.get("unit") != "patient"
-            or incart.get("custody_owner") != "frozen S5-P5 D-B evaluator"
-        ):
-            raise SystemSelectionError(f"{arm} INCART transfer result is invalid")
-        bootstrap = incart.get("p5_db_bootstrap")
-        if (
-            not isinstance(bootstrap, Mapping)
-            or bootstrap.get("scope") != "INCART"
-            or bootstrap.get("left") != arm
-            or bootstrap.get("right") != "P2"
-        ):
-            raise SystemSelectionError(f"{arm} INCART D-B bootstrap result is incomplete")
-        n_units = bootstrap.get("n_units")
-        if not isinstance(n_units, int) or isinstance(n_units, bool) or n_units < 1:
-            raise SystemSelectionError(f"{arm} INCART D-B unit count is invalid")
-        incart_delta = _finite(
-            bootstrap.get("difference"), f"{arm} INCART point estimate"
-        )
-        incart_low = _finite(
-            bootstrap.get("ci_low_2_5"), f"{arm} INCART CI lower endpoint"
-        )
-        incart_high = _finite(
-            bootstrap.get("ci_high_97_5"), f"{arm} INCART CI upper endpoint"
-        )
-        if incart_low > incart_high:
-            raise SystemSelectionError(f"{arm} INCART confidence interval is reversed")
-
+        incart_delta, incart_low, incart_high = _transfer(incart_result.get(arm), arm)
         conditions = {
             "P3_EFFECTIVE_with_Holm": (
                 derived_decision == "P3_EFFECTIVE" and holm_pass
@@ -501,7 +455,7 @@ def _validate_phase3(
                 b0_stratum_values["UCR"][0] >= -0.02
                 and b0_stratum_values["UCR"][1] > -0.05
             ),
-            "INCART_P3_minus_P2_guard": incart_delta >= -0.02,
+            "INCART_P3_minus_P2_guard": _passes(incart_delta),
         }
         checks[arm] = {
             **conditions,
@@ -523,6 +477,7 @@ def _validate_phase3(
                 },
             },
             "incart_point_estimate": incart_delta,
+            "incart_status": _status(incart_delta),
             "incart_ci95": [incart_low, incart_high],
             "eligible": all(conditions.values()),
         }
@@ -532,10 +487,110 @@ def _validate_phase3(
     return selected_arm, checks
 
 
-# A7's fixed route order. Within P3, the arm order is fixed independently of
-# the observed estimates.
+PHASE4_SCHEMA = "s7-p4-oof-evaluation-v1"
+P4_ARM = "P4-ROUTE"
+CUSTODY_OWNER = "S7 INCART-only adaptation of frozen S5-P5 D-B evaluator"
+GUARD_FLOAT_TOLERANCE = 1e-12
+
+
+def _passes(delta):
+    return delta is not None and delta >= -0.020 - GUARD_FLOAT_TOLERANCE
+
+
+def _status(delta):
+    if delta is None:
+        return "NOT_MET_UNAVAILABLE"
+    return "MET" if _passes(delta) else "NOT_MET"
+
+
+def _transfer(block, arm):
+    """A9: absent guard disqualifies only this route; malformed evidence stops selection."""
+    if block is None or block == "NOT_MET_UNAVAILABLE":
+        return None, None, None
+    control = "P1" if arm == "P2" else "P2"
+    if not isinstance(block, Mapping):
+        raise SystemSelectionError(f"{arm} invalid INCART input")
+    if (block.get("schema") != f"s7-{arm[:2].lower()}-incart-transfer-v1"
+            or block.get("contrast") != f"{arm} - {control}"
+            or block.get("unit") != "patient" or block.get("custody_owner") != CUSTODY_OWNER):
+        raise SystemSelectionError(f"{arm} INCART transfer result is invalid")
+    boot = block.get("p5_db_bootstrap")
+    if not isinstance(boot, Mapping):
+        raise SystemSelectionError(f"{arm} missing INCART bootstrap")
+    for key, expected in (("scope", "INCART"), ("left", arm), ("right", control)):
+        if boot.get(key, expected if arm == "P2" else None) != expected:
+            raise SystemSelectionError(f"{arm} INCART {key} mismatch")
+    n = boot.get("n_units", 1 if arm == "P2" else None)
+    if type(n) is not int or n < 1:
+        raise SystemSelectionError(f"{arm} INCART patient count invalid")
+    delta = _finite(boot.get("difference", boot.get("point_estimate")), f"{arm} INCART difference")
+    if "point_estimate" in boot and _finite(boot["point_estimate"], arm) != delta:
+        raise SystemSelectionError(f"{arm} INCART difference and point_estimate disagree")
+    low = _finite(boot.get("ci_low_2_5"), arm)
+    high = _finite(boot.get("ci_high_97_5"), arm)
+    if low > high:
+        raise SystemSelectionError(f"{arm} INCART confidence interval is reversed")
+    return delta, low, high
+
+
+def _validate_phase4(result, transfer, phase1, phase2):
+    rows = {r["id"]: r for r in phase1["outer"]["oof"]}
+    if (not isinstance(result, Mapping) or result.get("schema") != PHASE4_SCHEMA
+            or result.get("arm") != P4_ARM or result.get("cohort_n") != len(rows)):
+        raise SystemSelectionError("P4-ROUTE schema, arm or cohort mismatch")
+    metrics = result.get("per_id_metrics")
+    for method in (P4_ARM, "P2", "B0"):
+        values = metrics.get(method) if isinstance(metrics, Mapping) else None
+        if not isinstance(values, Mapping) or values.keys() != rows.keys():
+            raise SystemSelectionError(f"P4 {method} cohort mismatch")
+        for sid, item in values.items():
+            value = _finite(item.get("VUS-PR") if isinstance(item, Mapping) else None, sid)
+            if method == P4_ARM:
+                continue
+            ref = (rows[sid]["B0_VUS-PR"] if method == "B0" else
+                   phase2["per_id_metrics"]["P2"][sid]["VUS-PR"])
+            if not math.isclose(value, ref, abs_tol=1e-12, rel_tol=1e-12):
+                raise SystemSelectionError(f"P4 {method} baseline mismatch: {sid}")
+
+    def contrast(key, right):
+        row = result.get(key)
+        if (not isinstance(row, Mapping) or row.get("left") != P4_ARM
+                or row.get("right") != right or row.get("metric") != "VUS-PR"
+                or not isinstance(row.get("strata"), Mapping) or set(row["strata"]) != set(STRATA)):
+            raise SystemSelectionError(f"invalid P4 comparison: {key}")
+        overall = _p3_summary(row.get("overall"), key)
+        if row["overall"]["n_series"] != len(rows):
+            raise SystemSelectionError(f"P4 {key} count mismatch")
+        return overall, {k: _p3_summary(v, key + k) for k, v in row["strata"].items()}
+
+    (delta, low, high), strata = contrast("primary_P4_minus_P2", "P2")
+    base, by_group = contrast("secondary_P4_minus_B0", "B0")
+    ucr = strata["UCR"]
+    if high < 0 or ucr[2] < -0.05:
+        decision = "P4_HARMFUL"
+    elif (delta >= .02 and low > 0 and ucr[0] >= -.02 and ucr[1] > -.05
+          and all(strata[k][0] >= -.03 for k in ("TSB-MULTI", "TSB-SINGLE"))):
+        decision = "P4_EFFECTIVE"
+    else:
+        decision = "P4_POSITIVE_SMALL" if low > 0 else "P4_NO_GAIN"
+    if result["primary_P4_minus_P2"].get("decision") != decision:
+        raise SystemSelectionError("P4 decision inconsistent with registered thresholds")
+    point, lo, hi = _transfer(transfer, P4_ARM)
+    checks = {
+        "P4_EFFECTIVE": decision == "P4_EFFECTIVE",
+        "COMBINATION_EFFECTIVE_vs_B0": (base[0] >= .02 and base[1] > 0
+                                        and all(v[0] >= -.03 for v in by_group.values())),
+        "UCR_vs_B0_guard": by_group["UCR"][0] >= -.02 and by_group["UCR"][1] > -.05,
+        "INCART_P4_minus_P2_guard": _passes(point),
+    }
+    return {**checks, "eligible": all(checks.values()), "p4_decision": decision,
+            "incart_status": _status(point), "incart_point_estimate": point,
+            "incart_ci95": [lo, hi]}
+
+
 ROUTE_STRATEGIES = (
     "phase1_plus_phase3_readout",
+    "phase1_plus_phase4_readout",
     "phase1_plus_phase2_readout",
     "phase1_eligible",
     "blocked",
@@ -553,6 +608,10 @@ def select_system(
     phase3_incart_transfer: Mapping[str, Any],
     phase3_incart_transfer_sha256: str,
     first_complete_dev_run: Mapping[str, Any],
+    phase4_result: Mapping[str, Any] | None = None,
+    phase4_result_sha256: str | None = None,
+    phase4_incart_transfer: Mapping[str, Any] | None = None,
+    phase4_incart_transfer_sha256: str | None = None,
 ) -> dict[str, Any]:
     """Select exactly one EDB system; absent or invalid inputs raise, never fall back."""
     phase1_sha = _sha(phase1_result_sha256, "Phase 1 result SHA")
@@ -568,6 +627,25 @@ def select_system(
     p3_arm, p3_checks = _validate_phase3(
         phase3_result, phase3_incart_transfer, phase1_result, phase2_result
     )
+    # A7 callers may carry P4 inside the SHA-bound Phase 3 envelope.
+    if "phase4_result" in phase3_result:
+        if phase4_result is not None or phase4_result_sha256 is not None:
+            raise SystemSelectionError("duplicate P4 DEV sources")
+        phase4_result = phase3_result["phase4_result"]
+        phase4_result_sha256 = phase3_sha
+    if phase4_result is None:
+        raise SystemSelectionError("missing P4 DEV result")
+    _sha(phase4_result_sha256, "P4 DEV SHA")
+    if phase4_incart_transfer is not None or phase4_incart_transfer_sha256 is not None:
+        _sha(phase4_incart_transfer_sha256, "P4 INCART SHA")
+        if phase4_incart_transfer is None:
+            raise SystemSelectionError("missing bound P4 INCART transfer")
+    if isinstance(phase4_result, Mapping) and "incart_transfer" in phase4_result:
+        if phase4_incart_transfer is not None:
+            raise SystemSelectionError("duplicate P4 INCART sources")
+        phase4_incart_transfer = phase4_result["incart_transfer"]
+        phase4_incart_transfer_sha256 = phase4_result_sha256
+    p4 = _validate_phase4(phase4_result, phase4_incart_transfer, phase1_result, phase2_result)
     p1_eligible = (
         first_complete_dev_run.get("classification")
         in {"POSITIVE_SMALL", "COMBINATION_EFFECTIVE"}
@@ -580,6 +658,7 @@ def select_system(
             "PHASE1_PLUS_P3_READOUT" if p3_arm is not None else None,
             f"{p3_arm}_FINAL" if p3_arm is not None else None,
         ),
+        "phase1_plus_phase4_readout": (p4["eligible"], "PHASE1_PLUS_P4_READOUT", "P4-ROUTE_FINAL"),
         "phase1_plus_phase2_readout": (
             p2_effective,
             "PHASE1_PLUS_P2_READOUT",
@@ -614,6 +693,9 @@ def select_system(
         "phase3_result_sha256": phase3_sha,
         "phase3_incart_transfer_sha256": phase3_incart_sha,
         "selected_p3_arm": p3_arm if route == "phase1_plus_phase3_readout" else None,
+        "phase4_result_sha256": phase4_result_sha256,
+        "phase4_incart_transfer_sha256": phase4_incart_transfer_sha256,
+        "p4_route_guards": p4,
         "p3_route_guards": p3_checks,
         "p2_route_guards": p2_evidence,
         "p1_eligibility": {
@@ -635,6 +717,10 @@ def select_from_bytes(
     phase3_incart_transfer: Mapping[str, Any],
     phase3_incart_transfer_bytes: bytes,
     first_complete_dev_run: Mapping[str, Any],
+    phase4_result: Mapping[str, Any] | None = None,
+    phase4_bytes: bytes | None = None,
+    phase4_incart_transfer: Mapping[str, Any] | None = None,
+    phase4_incart_transfer_bytes: bytes | None = None,
 ) -> dict[str, Any]:
     """Convenience wrapper binding exact source bytes to a selection receipt."""
     return select_system(
@@ -648,5 +734,10 @@ def select_from_bytes(
         phase3_incart_transfer_sha256=hashlib.sha256(
             phase3_incart_transfer_bytes
         ).hexdigest(),
+        phase4_result=phase4_result,
+        phase4_result_sha256=hashlib.sha256(phase4_bytes).hexdigest() if phase4_bytes is not None else None,
+        phase4_incart_transfer=phase4_incart_transfer,
+        phase4_incart_transfer_sha256=(hashlib.sha256(phase4_incart_transfer_bytes).hexdigest()
+                                       if phase4_incart_transfer_bytes is not None else None),
         first_complete_dev_run=first_complete_dev_run,
     )

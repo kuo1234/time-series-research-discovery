@@ -384,8 +384,8 @@ def main(argv=None) -> int:
                         help="immutable 0be0fc5 upstream src tree used by the S7 P1/P2 encoders")
     parser.add_argument("--expected-commit", default="0be0fc5")
     parser.add_argument("--batch-size", type=int, default=32)
-    parser.add_argument("--query-batch", type=int)
-    parser.add_argument("--ref-batch", type=int)
+    parser.add_argument("--query-batch", type=int, default=48, choices=(48,))
+    parser.add_argument("--ref-batch", type=int, default=512, choices=(512,))
     parser.add_argument("--memory-fraction", type=float, default=0.05)
     parser.add_argument("--limit", type=int, help="pilot: first N records (not a final set)")
     parser.add_argument("--execute", action="store_true")
@@ -397,8 +397,6 @@ def main(argv=None) -> int:
         return 0
     c.require(args.confirm_gpu_run, "--execute also needs --confirm-gpu-run")
     c.require(socket.gethostname().split(".")[0] in ("kuo", "spark-3994"), "kuo only")
-    c.require(args.query_batch and args.ref_batch,
-              "--query-batch/--ref-batch must be copied from the DEV S7 scoring blocks")
     c.require(args.upstream_src is not None, "--upstream-src is required")
     rows = build_source_index(cohort_csv=args.cohort_csv, patient_map=args.patient_map,
                               numeric_dir=args.numeric_dir)

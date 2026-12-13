@@ -181,10 +181,12 @@ def _p3_fixture(phase1_result: dict) -> tuple[dict, dict]:
                 "ci_low_2_5": -0.01,
                 "ci_high_97_5": 0.01,
             },
-            "custody_owner": "frozen S5-P5 D-B evaluator",
+            "custody_owner": "S7 INCART-only adaptation of frozen S5-P5 D-B evaluator",
         }
         for arm in arms
     }
+    from test_s7_edb_system_selector import _phase4
+    evaluation["phase4_result"] = _phase4(per_id)
     return evaluation, incart
 
 
@@ -332,7 +334,7 @@ def _orchestrator_prerequisites(root: Path) -> dict[str, Path | dict]:
                 "ci_low_2_5": -0.01,
                 "ci_high_97_5": 0.01,
             },
-            "custody_owner": "frozen S5-P5 D-B evaluator",
+            "custody_owner": "S7 INCART-only adaptation of frozen S5-P5 D-B evaluator",
         },
         "per_id_metrics": phase2_per_id,
     }

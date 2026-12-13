@@ -27,9 +27,9 @@ A9 對照（`incart_contract.GUARD_CONTROL`）：P2 對 P1（P1 全池＝B0）�
 
 0. **前提**：某條路徑已滿足 (a)–(c)，而且受測系統與它的對照都已有全池最終模型。P2 的 `final/s7_p2_final_training_receipt.json`（3 種子 checkpoint＋`context_scaler`＋`phase1_final_selection`）；P3 的 `<arm>/s7_p3_final_training_receipt.json`；P4 的 `S7_P4_RUN_20261213/final/route_<seed>.pt`＋`STATUS.json`（`P4_COMPLETE`）。P3、P4 路徑都需要 P2 的全池模型作為對照。
 1. **輸入（GPU）**：
-   - 先跑 1 筆 pilot 量時間，必須用另一個輸出目錄：`python prepare_incart_s7_inputs.py --execute --confirm-gpu-run --limit 1 --output-dir ~/core2612/S7_INCART_PILOT --upstream-src <0be0fc5 src> --query-batch Q --ref-batch R`。
+   - 先跑 1 筆 pilot 量時間，必須用另一個輸出目錄：`python prepare_incart_s7_inputs.py --execute --confirm-gpu-run --limit 1 --output-dir ~/core2612/S7_INCART_PILOT --upstream-src <0be0fc5 src>`。
    - 再跑正式 75 筆（不加 `--limit`，用預設 `~/core2612/S7_INCART_INPUTS_v1`）。
-   - `Q`、`R` 從 DEV S7 計分時的 `scoring_blocks` 複製，並記入 manifest。
+   - `--query-batch 48`、`--ref-batch 512` 為唯一允許的預設值，記入 manifest。來源：`S7_P1/encode_s7_stream.py` 使用 S4 scoring_blocks；`S7_P1/test_s7_checkpoint_cuda.py:66–67`、`S7_P1/S7_P1_REPORT.md:484,516–517` 記錄 48／512。
    - GPU 使用 P4 runner 的 `reservation`：共用 slot 6–9、0.05 配額、總和 ≤0.95、至多 10 個程序、可用 RAM ≥6 GiB。
    - 渲染器是 S4_BENCH 的 `render_views`（kuo＝spark-3994 ARM64），參考池是全部 663 窗。舊 S5 的 INCART grid、score、token_cache 用的是 S4_MAIN lab 渲染、R=400 參考池與舊模型，與 S7 不一致，**不可重用**。
 2. **凍結參考分數（CPU）**：
@@ -85,10 +85,10 @@ A9 對照（`incart_contract.GUARD_CONTROL`）：P2 對 P1（P1 全池＝B0）�
 - P2／P3-RANK／P3-PATH／P4-ROUTE／P4-ROUTE+PT 合成最終模型 → 凍結 → 守衛的端到端流程：三種子平均精確相等、不同記錄間不互相影響、確實套用全池 scaler、bundle 的拒收條件；
 - audit hook（含 symlink 繞道）與 CLI 實際被擋下。
 
-## 待主代理確認的實作選擇
+## A8／A9 selector 介面
 
-1. **門檻浮點容差**：判定式是 `點估計 ≥ −0.020 − 1e-12`，只用來吸收浮點誤差（例如 0.5−0.52 = −0.020000000000000018）。若要嚴格不加容差，把 `GUARD_FLOAT_TOLERANCE` 設為 0。
-2. **P2 守衛的對照**：P1 全池是 B0，是固定的零樣本分數，沒有種子。A9「兩邊都用全池最終模型、3 種子」對 P1 只能解讀成「全池選擇的 P1 分數」。
-3. **EDB selector 的鍵名不一致**：既有 selector 的 P2 路徑讀 `p5_db_bootstrap.point_estimate`，P3 路徑讀 `difference`。P5 `_unit_bootstrap` 只產生 `difference`，所以本工具兩個鍵都輸出且數值相同。selector 尚未加入 P4-ROUTE 路徑；本工具 P4 用的 schema 是新的 `s7-p4-incart-transfer-v1`。
-4. **`custody_owner` 字串**：沿用 `"frozen S5-P5 D-B evaluator"`，以符合 selector 的檢查。實際上是它的 INCART-only 改寫：receipt 重驗證、provenance、雜湊與身分檢查都相同，只省略 MCM 標籤迴圈。
-5. **`--query-batch`／`--ref-batch`**：INCART 沒有 S4 artifact，所以要手動指定。若取值與 DEV 不同，kNN 分塊可能產生浮點級差異。
+`S7_EDB/s7_edb_system_selector.py` 的 `select_system` 新增 `phase4_result`（P4 OOF JSON）與 `phase4_result_sha256`；另傳 `phase4_incart_transfer`（保管端輸出的 `transfer_block`）及 `phase4_incart_transfer_sha256`。`select_from_bytes` 對應使用 `phase4_bytes`、`phase4_incart_transfer_bytes`。舊呼叫端可在綁定 SHA 的 `phase3_result` 內放 `phase4_result`，也可把 P4 transfer block 放在 P4 結果的 `incart_transfer`；嵌入時 SHA 指外層檔案，不可同時提供兩種來源。缺 P4 DEV 或無效證據會停止。
+
+P2 用 `phase2_result.incart_transfer`，P3 用臂名到 block 的映射。無 INCART 結果可省略對應 block（P3 映射可空）或用 `NOT_MET_UNAVAILABLE`；只淘汰該路徑。順序為 RANK → PATH → ROUTE → P2 → P1 → BLOCKED。選中 ROUTE 時 `route=phase1_plus_phase4_readout`、`system_id=PHASE1_PLUS_P4_READOUT`、`contrast_arm=P4-ROUTE_FINAL`；另有 `p4_route_guards` 與兩份 SHA。P4 的 MDD、最終凍結與解封契約仍須依 A8 另行綁定。
+
+所有臂的 `custody_owner` 必須為 `S7 INCART-only adaptation of frozen S5-P5 D-B evaluator`。`p5_db_bootstrap.difference` 為主鍵，`point_estimate` 是相容別名，並存時須完全相等。判定採 ≥ −.020 − 1e-12，CI 僅描述。P1 全池 B0 為無種子的固定分數，其餘使用三種子平均。
