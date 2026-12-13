@@ -146,3 +146,8 @@
   3. EDB selector 補上 P4-ROUTE 路徑（依 A8 的順序 P3-RANK → P3-PATH → P4-ROUTE → P2 → P1），鍵名統一為 `difference`，保留 `point_estimate` 作為相容別名並驗證兩者相等。
   4. `custody_owner` 不沿用 P5 的字串（會讓人誤以為是原封不動的 P5 程式），改成 `S7 INCART-only adaptation of frozen S5-P5 D-B evaluator`，selector 的檢查同步更新。
   5. `--query-batch`／`--ref-batch` 固定為 S7 DEV store 產生時的值，避免 kNN 分塊造成浮點差異。
+
+## 2026-12-14 夜間狀態（Opus 額度用完後改由 Astra 6.3 low 接手）
+- 評估平行化（bitwise 與序列版相同，約 6.7×）與 P4-A6 已部署；P3 PID 4077878、P4 PID 4077879、PT PID 4077880，都在等 P2。
+- P4-A5 MSAD 復現已在 kuo 分離執行：PID 4081542，CPU 6 執行緒、不用 GPU；6 項測試與合成空跑通過，586 條輸入核驗通過；規格未明定的細節記在 `agents/S7_P4_MSAD/IMPLEMENTATION.md`。
+- 決策工具 `agents/S7_DECIDE/`（40 項合成測試）與 EDB selector 的 P4-ROUTE 路徑（EDB 86 項、P2／P3／INCART 74 項合成測試）已提交，尚未以真實結果執行。
