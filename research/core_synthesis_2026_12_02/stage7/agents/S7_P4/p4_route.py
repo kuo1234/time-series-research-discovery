@@ -47,7 +47,7 @@ class Route(nn.Module):
     def encode_features(self, token):
         return torch.relu(self.app.proj(self.app.norm(token)))
 
-    def forward(self, token, fixed, stats, hidden_mean, *, return_gate=False):
+    def forward(self, token, fixed, stats, hidden_mean, *, return_gate=False, sequence_ids=None):
         b = len(token)
         require(token.shape == (b, 15, 896) and fixed.shape == (b, 15, self.n_fixed)
                 and stats.shape == (b, 3*self.n_fixed) and hidden_mean.shape == (b, 128),
@@ -56,10 +56,16 @@ class Route(nn.Module):
         appearance = self.app(token).reshape(b, 15, 16).mean(-1, keepdim=True)
         context = torch.cat((stats, self.context_proj(hidden_mean)), dim=-1)
         if self.arm == SERIES:
-            # Replace the local feature with its sequence mean (also the source
-            # of ctx32). No window-specific features reach this gate.
-            gate_input = torch.cat((hidden_mean, context), dim=-1)
-            weights = self.gate(gate_input).softmax(-1)[:, None, :].expand(-1, 15, -1)
+            # Pool only same-series windows in this forward; ctx32 stays as in ROUTE.
+            if sequence_ids is None:
+                sequence_ids = [0] * b
+            require(len(sequence_ids) == b, "wrong series membership")
+            first, inverse = np.unique(sequence_ids, return_index=True, return_inverse=True)[1:]
+            membership = torch.as_tensor(inverse, device=hidden.device)
+            pooled = hidden.new_zeros(len(first), 128).index_add(0, membership, hidden.mean(1))
+            pooled = pooled / hidden.new_tensor(np.bincount(inverse))[:, None]
+            gate_input = torch.cat((pooled, context[first]), dim=-1)
+            weights = self.gate(gate_input).softmax(-1)[membership, None, :].expand(-1, 15, -1)
         else:
             gate_input = torch.cat((hidden, context[:, None, :].expand(-1, 15, -1)), dim=-1)
             weights = self.gate(gate_input).softmax(-1)
@@ -154,7 +160,38 @@ def partitions(records, items, labels, receipt, recipe):
     return audit
 
 
-def fit_once(train, test, labels, items, ctx, seed, recipe, device, guard, arm):
+@torch.no_grad()
+def sequence_prediction(model, item, ctx, device):
+    """Pool across all windows, including when a series spans multiple batches."""
+    mean = torch.as_tensor(item.hidden_mean, device=device)
+    context = torch.cat((torch.as_tensor(ctx, device=device), model.context_proj(mean)))
+    if model.arm == SERIES:
+        # fit_once freshly computed the exact full-series feature mean with
+        # the final model, not the epoch-start training cache.
+        weights = model.gate(torch.cat((mean, context))).softmax(-1)
+    else:
+        require(model.arm == ARM, "mean gate requires ROUTE")
+    outputs, gates = [], []
+    for i in range(0, len(item.starts), 64):
+        sl = slice(i, i+64)
+        tok = torch.as_tensor(item.tokens[sl], dtype=torch.float32, device=device)
+        fixed = torch.as_tensor(item.expert_logits[sl], device=device)
+        if model.arm == SERIES:
+            app = model.app(tok).reshape(-1, 15, 16).mean(-1, keepdim=True)
+            experts = torch.cat((fixed, app), -1)
+        else:
+            _, gate, experts = model(tok, fixed, torch.as_tensor(ctx, device=device).expand(len(tok), -1),
+                                     mean.expand(len(tok), -1), return_gate=True)
+            gates.append(gate)
+        outputs.append(experts)
+    if gates:
+        weights = torch.cat(gates).double().mean((0, 1)).float()
+    logits = (torch.cat(outputs) * weights).sum(-1)
+    windows = logits.repeat_interleave(16, dim=1).sigmoid().cpu().numpy()
+    return p2.stitch_window_probabilities(windows, item.starts, item.length), weights.cpu().numpy()
+
+
+def fit_once(train, test, labels, items, ctx, seed, recipe, device, guard, arm, controls=None):
     ids = [r["id"] for r in train]
     require(set(labels) == set(ids) and not set(ids).intersection(test), "held-out leakage")
     p2._set_seed(seed, device)
@@ -182,7 +219,8 @@ def fit_once(train, test, labels, items, ctx, seed, recipe, device, guard, arm):
                 torch.from_numpy(a).to(device) for a in p2._batch_arrays(batch, items, targets, ctx)]
             means = torch.from_numpy(np.stack([items[s].hidden_mean for s, _ in batch])).to(device)
             loss = F.binary_cross_entropy_with_logits(
-                model(token, fixed, stats, means), target, reduction="none",
+                model(token, fixed, stats, means, sequence_ids=[s for s, _ in batch]),
+                target, reduction="none",
                 pos_weight=torch.tensor(pos, dtype=torch.float32, device=device)).mean(1)
             loss = (loss * torch.as_tensor(weights[start:start+len(batch)], device=device)).sum() * len(refs)
             if not torch.isfinite(loss):
@@ -199,7 +237,10 @@ def fit_once(train, test, labels, items, ctx, seed, recipe, device, guard, arm):
         guard()
         items[s].hidden_mean = p2._model_hidden_mean(model, items[s].tokens, device)
         if arm == p4_pt.ARM:
-            scores[s], gates[s] = p4_pt.predict(model, items[s], ctx[s], device)
+            scores[s], gates[s] = p4_pt.predict(model, items[s], ctx[s], device,
+                                                controls=controls, sid=s)
+        elif arm == SERIES:
+            scores[s], gates[s] = sequence_prediction(model, items[s], ctx[s], device)
         else:
             scores[s], gates[s] = p2._predict_one(model, "P2", items[s], ctx[s], device)
         validate_gate(gates[s], model.experts)
@@ -211,17 +252,19 @@ def validate_gate(g, experts=EXPERTS):
             and abs(float(g.sum()) - 1) < 1e-6, "invalid gate")
 
 
-def fit_split(root, name, records, held, labels, items, recipe, device, guard, arm=ARM):
+def fit_split(root, name, records, held, labels, items, recipe, device, guard, arm=ARM, controls=None):
     train = [r for r in records if r["id"] not in held]
     y = {r["id"]: labels[r["id"]] for r in train}
     ctx, scaler = scale(y, items)
     predictions, gates, files = {}, {}, {}
+    variants = {}
     root.mkdir(parents=True)
     for seed in pipe.SEEDS:
         print("fit", arm, name, seed, flush=True)
         for attempt in range(2):
             try:
-                state, pred, gate = fit_once(train, held, y, items, ctx, seed, recipe, device, guard, arm)
+                extra = {} if controls is not None else None
+                state, pred, gate = fit_once(train, held, y, items, ctx, seed, recipe, device, guard, arm, extra)
                 break
             except FloatingPointError:
                 if attempt:
@@ -235,6 +278,11 @@ def fit_split(root, name, records, held, labels, items, recipe, device, guard, a
         predictions[seed], gates[seed] = pred, gate
         if held:
             pipe._save_score(root / f"oof_{seed}.npz", pred)
+            for key, values in (extra or {}).items():
+                variants.setdefault(key, {})[seed] = values
+                pipe._save_score(root / f"{key}_{seed}.npz", values)
+    for key, values in variants.items():
+        controls.setdefault(key, {}).update(p2.mean_seed_probabilities(values))
     return p2.mean_seed_probabilities(predictions), p2.mean_seed_probabilities(gates), files
 
 

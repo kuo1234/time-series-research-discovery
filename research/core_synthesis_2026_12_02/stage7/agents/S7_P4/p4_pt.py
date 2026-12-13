@@ -4,6 +4,8 @@ import hashlib
 import numpy as np
 
 ARM = "P4-ROUTE+PT"
+COLUMN = "PT-column-only"
+LEGACY = "PT-A2-tail"
 SEED = 202712132345
 
 
@@ -40,11 +42,11 @@ def augment(item, scores):
     item.pt_rank = (rankdata(scores, method="average") - .5) / item.length
 
 
-def predict(model, item, ctx, device):
+def predict(model, item, ctx, device, *, controls=None, sid=None):
     """Center ranks in each original window column before P2 overlap stitching."""
     import torch
     from p4_route import p2
-    windows, gates = [], []
+    windows, bases, gates = [], [], []
     model.eval()
     with torch.no_grad():
         for start in range(0, len(item.starts), 64):
@@ -57,12 +59,37 @@ def predict(model, item, ctx, device):
                 return_gate=True)
             gate = weights.cpu().numpy()
             base = torch.sigmoid(cols.repeat_interleave(16, dim=1)).cpu().numpy()
+            bases.append(base)
             ranks = item.pt_rank[starts[:, None] + np.arange(240)].reshape(-1, 15, 16)
             correction = gate[:, :, 6:7] * (ranks - ranks.mean(axis=-1, keepdims=True))
             windows.append(base + correction.reshape(-1, 240))
             gates.append(gate)
-    score = p2.stitch_window_probabilities(np.concatenate(windows), item.starts, item.length)
+    covered = int(item.starts[-1]) + 240
+    column = p2.stitch_window_probabilities(np.concatenate(bases), item.starts, item.length)
+    corrected = np.concatenate(windows)
+    score = column.copy()
+    score[:covered] = p2.stitch_window_probabilities(corrected, item.starts, covered)
+    if controls is not None:
+        controls.setdefault(COLUMN, {})[sid] = column
+        controls.setdefault(LEGACY, {})[sid] = p2.stitch_window_probabilities(
+            corrected, item.starts, item.length)
     return score, np.concatenate(gates).mean(axis=(0, 1), dtype=np.float64).astype(np.float32)
+
+
+def tail_flips(before, after):
+    """Point alarms: top ceil(1% T), earlier index first on ties (not window NMS)."""
+    rows = {}
+    for sid, old in before.items():
+        n = len(old)
+        covered = 240 + ((n - 240) // 60) * 60
+        k = (n + 99) // 100
+        def alarms(x):
+            return {int(i) for i in np.argsort(-x, kind="stable")[:k] if i >= covered}
+        a, b = alarms(old), alarms(after[sid])
+        rows[sid] = dict(tail=n-covered, before=len(a), after=len(b), entered=len(b-a),
+                         exited=len(a-b), flipped=len(a ^ b))
+    return dict(rule="top ceil(T/100) points, earlier ties first", per_id=rows,
+                totals={k: sum(row[k] for row in rows.values()) for k in next(iter(rows.values()))})
 
 
 def build():

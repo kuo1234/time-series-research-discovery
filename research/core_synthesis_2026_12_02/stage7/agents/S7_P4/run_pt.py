@@ -37,7 +37,7 @@ def evaluate(rows, scores, gates, labels, raw, harness, guard):
     subset = {r["id"]: r for r in rows if median_one(labels[r["id"]])}
     require(subset, "empty median-one subset")
     comparisons = {}
-    for right in (route.ARM, "P2", "B0"):
+    for right in (route.ARM, "P2", "B0", pt.COLUMN, pt.LEGACY):
         comparisons[right] = {}
         for metric in ("VUS-PR", "AUC-PR", "event_recall_p1"):
             summary = route.contrast(metrics, rows, right, metric, pt.ARM, pt.SEED)
@@ -48,6 +48,8 @@ def evaluate(rows, scores, gates, labels, raw, harness, guard):
     primary = comparisons[route.ARM]["VUS-PR"]
     primary["decision"] = route.classify(primary)
     return dict(arm=pt.ARM, primary_PT_minus_ROUTE=primary, versus=comparisons,
+                tail_flips_to_corrected={k: pt.tail_flips(scores[k], scores[pt.ARM])
+                                         for k in (pt.COLUMN, pt.LEGACY)},
                 gate_weights=route.gate_summary(rows, gates, labels, route.PT_EXPERTS),
                 median_one_ids=sorted(subset), per_id_metrics=metrics, candidate_budget_p1=budget,
                 edb_eligible=False, multiple_comparison_adjustment="none; independent P4-A2 comparison",
@@ -113,19 +115,22 @@ def execute(root, dry, report):
         with np.load(source["oof_predictions_path"], allow_pickle=False) as z:
             require(set(z.files) == set(items), f"wrong {arm} cohort")
             scores[arm] = dict(z)
-    gates = {}
+    gates, controls = {}, {}
     device = torch.device("cpu" if dry else "cuda")
     with reservation(dry) as guard:
         for split in splits:
             name = f"fold_{split['fold']}"
             report("PT_NESTED", split=name)
             pred, weights, _ = route.fit_split(root/name, name, rows, split["test_ids"],
-                                               labels, items, recipe, device, guard, pt.ARM)
+                                               labels, items, recipe, device, guard, pt.ARM, controls)
             require(not pred.keys() & scores[pt.ARM].keys(), "duplicate PT OOF")
             scores[pt.ARM].update(pred)
             gates.update(weights)
         path = root / f"{pt.ARM}.npz"
         pipe._save_score(path, scores[pt.ARM])
+        for arm in (pt.COLUMN, pt.LEGACY):
+            scores[arm] = controls[arm]
+            pipe._save_score(root / f"{arm}.npz", scores[arm])
         pipe._save_score(root / "gate_weights.npz", gates)
         report("PT_EVALUATING", split=None, oof_predictions_path=str(path))
         result = evaluate(rows, scores, gates, labels, raw, harness, guard)

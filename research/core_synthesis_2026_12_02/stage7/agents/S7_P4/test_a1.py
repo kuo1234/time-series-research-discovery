@@ -12,11 +12,25 @@ def test_sequence_gate():
     args = (torch.randn(3, 15, 896), torch.randn(3, 15, 6),
             torch.randn(1, 18).expand(3, -1), torch.randn(1, 128).expand(3, -1))
     logits, gate, _ = series(*args, return_gate=True)
-    torch.testing.assert_close(gate, gate[:1, :1].expand_as(gate))
+    assert torch.equal(gate, gate[:1, :1].expand_as(gate))
     assert logits.std() > 0
     local = route(*args, return_gate=True)[1]
     assert not torch.allclose(local, local[:1, :1].expand_as(local))
     assert p4.counts()[p4.SERIES] == p4.counts()[p4.ARM] == 531240
+
+
+def test_series_gate_gradient_and_membership():
+    torch.manual_seed(104)
+    model = p4.Route(p4.SERIES)
+    tok = torch.randn(4, 15, 896, requires_grad=True)
+    _, gate, _ = model(tok, torch.zeros(4,15,6), torch.zeros(4,18), torch.zeros(4,128),
+                       sequence_ids=["a","b","a","b"], return_gate=True)
+    for i in (0, 1):
+        assert torch.equal(gate[i::2], gate[i, 0].expand(2, 15, 7))
+    assert not torch.equal(gate[0], gate[1])
+    gate[0,0,0].backward()
+    assert model.app.proj.weight.grad.abs().sum() > 0
+    assert tok.grad[2].abs().sum() > 0 and tok.grad[1::2].abs().sum() == 0
 
 
 def reference_fixture():

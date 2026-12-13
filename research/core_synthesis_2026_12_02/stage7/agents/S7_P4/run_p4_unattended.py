@@ -173,6 +173,39 @@ def load_formal(status):
     return rows, items, labels, raw, b0, receipt, p2.DEFAULT_RECIPE, metrics.module, phase1
 
 
+def mean_gate_control(root, audit, items, rows, labels, raw, device, guard, harness, result):
+    """Replay each held-out fold from its own three trained ROUTE checkpoints."""
+    name = "ROUTE-mean-gate"
+    scores = {}
+    for split in audit:
+        folder = root / f"fold_{split['fold']}"
+        ctx, scaler = route.scale(split["train_ids"], items)
+        per_seed = {}
+        for seed in pipe.SEEDS:
+            guard()
+            ck = torch.load(folder / f"route_{seed}.pt", map_location="cpu", weights_only=True)
+            require(ck["seed"] == seed and ck["arm"] == route.ARM and ck["scaler"] == scaler
+                    and ck["split"] == folder.name, "ROUTE replay identity mismatch")
+            model = route.Route().to(device).eval()
+            model.load_state_dict(ck["state_dict"])
+            per_seed[seed] = {}
+            for sid in split["test_ids"]:
+                guard()
+                item = items[sid]
+                item.hidden_mean = p2._model_hidden_mean(model, item.tokens, device)
+                pred, weights = route.sequence_prediction(model, item, ctx[sid], device)
+                route.validate_gate(weights)
+                per_seed[seed][sid] = pred
+            pipe._save_score(folder / f"{name}_{seed}.npz", per_seed[seed])
+        scores.update(p2.mean_seed_probabilities(per_seed))
+    pipe._save_score(root / f"{name}.npz", scores)
+    metrics = route.p2_eval.official_metrics_by_id(records=rows, scores_by_method={name: scores},
+        labels_by_id=labels, raw_x_by_id=raw, s4_metrics=harness)
+    metrics[route.ARM] = result["per_id_metrics"][route.ARM]
+    return dict(per_id_metrics=metrics[name], route_minus_mean_gate={
+        key: route.contrast(metrics, rows, name, key) for key in ("VUS-PR", "AUC-PR")})
+
+
 def execute(root, dry, report):
     counts = route.counts()
     report("P4_WAITING_P2", parameters=counts, incart="NOT_MET_UNAVAILABLE")
@@ -220,6 +253,12 @@ def execute(root, dry, report):
                 return harness.evaluate_one(*args)
 
         result = route.evaluate(rows, scores, gates, labels, raw, CheckedMetrics, references)
+        delta = result["primary_P4_minus_P2"]["overall"]["delta"]
+        result["mean_gate_control"] = dict(trigger_delta=delta, threshold=.02, ran=False)
+        if dry or delta >= .02:
+            control = mean_gate_control(root, audit, items, rows, labels, raw, device, guard,
+                                        CheckedMetrics, result)
+            result["mean_gate_control"].update(ran=True, synthetic_override=dry, **control)
         if not dry:
             upstream = read(status["evaluation"])["per_id_metrics"]
             for method in ("P2", "B0"):
@@ -250,7 +289,9 @@ def main():
     root.mkdir(exist_ok=True)
     with (root / "controller.pid").open("x") as f:
         print(os.getpid(), file=f)
-    state = dict(pid=os.getpid(), synthetic=dry)
+    state = dict(pid=os.getpid(), synthetic=dry, amendment="P4-A3")
+    if not dry:
+        state.update(pt_status="PT_WAITING_P4", pt_status_path=str(ROOT/"PT/STATUS.json"))
 
     def report(status, **extra):
         state.update(status=status, updated_unix=time.time(), **extra)

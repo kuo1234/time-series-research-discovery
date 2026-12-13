@@ -68,3 +68,30 @@ def test_pt_residual():
         expert_logits=np.zeros(1), hidden_mean=np.zeros(128), pt_rank=np.arange(240)/240)
     score, _ = pt.predict(PTOnly(), item, np.zeros(21), torch.device("cpu"))
     np.testing.assert_allclose(score, .5 + (np.arange(240)%16-7.5)/240)
+
+
+def test_dot_tail_counterexample():
+    from scipy.stats import rankdata
+    from types import SimpleNamespace
+
+    class QuarterPT(torch.nn.Module):
+        def forward(self, *args, **kwargs):
+            w = torch.zeros(1, 15, 8)
+            w[:, :, 6] = .25
+            w[:, :, 0] = .75
+            return torch.zeros(1, 15), w, None
+
+    x = np.arange(280) % 2
+    x[240] = 101
+    ranks = (rankdata(pt.point_expert(x)) - .5) / len(x)
+    item = SimpleNamespace(starts=np.array([0]), length=len(x), tokens=np.zeros(1),
+        expert_logits=np.zeros(1), hidden_mean=np.zeros(128), pt_rank=ranks)
+    controls = {}
+    score, _ = pt.predict(QuarterPT(), item, np.zeros(21), torch.device("cpu"),
+                          controls=controls, sid="dot")
+    old = controls[pt.LEGACY]["dot"]
+    np.testing.assert_allclose(old[279], 5.54408, atol=.00001)
+    assert old.argmax() == 279 and score[279] < score.max()
+    assert np.all(score[240:] == .5) and np.all(controls[pt.COLUMN]["dot"] == .5)
+    np.testing.assert_array_equal(score[:240], old[:240])
+    assert pt.tail_flips(controls[pt.LEGACY], {"dot": score})["totals"]["exited"] == 3
