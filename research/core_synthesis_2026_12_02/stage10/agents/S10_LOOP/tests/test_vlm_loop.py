@@ -58,3 +58,12 @@ def test_purge_and_reinforce():
     assert len(vl.reinforce_refs(np.array([0, 1, 2]), [1], copies=3)) == 5
     m = vl.fit_mask_excluding(5, [1, 3])
     assert m.tolist() == [True, False, True, False, True]
+
+
+def test_flag_by_quantile_and_cut():
+    p = {"c1": .9, "c2": .1, "c3": .5, "c4": None, "c5": .9}
+    assert vl.flag_by_quantile(p, .2) == ["c1"]
+    assert vl.flag_by_quantile(p, .5) == ["c1", "c5"]
+    assert vl.flag_by_quantile({"x": None}) == []
+    assert vl.crosses_cut([(100, 200), (490, 510)], 500)
+    assert not vl.crosses_cut([(100, 200), (500, 510)], 500)

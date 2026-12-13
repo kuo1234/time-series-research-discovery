@@ -101,6 +101,23 @@ def fit_mask_excluding(n_views: int, flagged_views: Sequence[int]) -> np.ndarray
     return m
 
 
+def flag_by_quantile(p: Mapping[str, float | None], q: float = 0.2) -> list[str]:
+    """分位數門檻（owner 2026-12-13 選定）：取前段有效候選中 p 最高的 ceil(q × n) 個，至少 1 個。
+
+    同分時依候選 ID 排序決定，結果可重現。None（fallback）不參與。
+    """
+    valid = sorted(((v, cid) for cid, v in p.items() if v is not None), key=lambda t: (-t[0], t[1]))
+    if not valid:
+        return []
+    k = max(1, math.ceil(q * len(valid)))
+    return sorted(cid for _, cid in valid[:k])
+
+
+def crosses_cut(events: Sequence[tuple[int, int]], cut: int) -> bool:
+    """任一事件 [a, b) 跨過切點（a < cut < b）就回傳 True；這種序列整條排除（owner 選定）。"""
+    return any(a < cut < b for a, b in events)
+
+
 def select_admissions(p_normal: Mapping[str, float | None], tau: float) -> list[str]:
     """高信心正常的候選 ID（p ≥ tau）。None（fallback）一律不收。"""
     return sorted(cid for cid, p in p_normal.items() if p is not None and p >= tau)
@@ -151,9 +168,9 @@ def event_recall_at_budget(scores: np.ndarray, events: Sequence[tuple[int, int]]
 ARMS = {
     "B0": "Stage 1（Phase 1 最終組合；若尚未完成則 PCW_x30）",
     "L1": "前段候選做 p(異常) 融合（開環），後段不變",
-    "L2P": "主臂：VLM 判異常 (p≥τ_a) 的前段視窗移出 refs 與 PCW 擬合 → 全序列重算",
+    "L2P": "主臂：前段候選中 p_anom 最高的 20%（flag_by_quantile）前段視窗移出 refs 與 PCW 擬合 → 全序列重算",
     "L2P_RAND": "移出同數量、隨機挑的前段候選（排除「只是少了參考」）",
     "L2P_ORACLE": "只移出真正異常的前段候選（標籤知情上界，只報告）",
-    "L2N": "次臂：VLM 判正常 (p≥τ_n) 且通過新穎性閘門的視窗在 refs 加權複製",
+    "L2N": "次臂：p_normal 最高的 20% 且通過新穎性閘門的視窗在 refs 加權複製",
     "L2N_NOGATE": "同 L2N 但不做新穎性閘門（拆解用）",
 }
