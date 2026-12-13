@@ -14,6 +14,7 @@ import p2_model as p2
 import p2_pipeline as pipe
 import p2_eval
 import p3_eval
+import p4_pt
 import s7_p1 as s7
 
 ARM = "P4-ROUTE"
@@ -22,6 +23,7 @@ LEN = "P4-LEN"
 DB = "database_diagnostic"
 FIXED = ("B0", "R1a", "R1b-x30", "R1b-k3", "R2", "B0__T7_k3")
 EXPERTS = (*FIXED, "APP")
+PT_EXPERTS = (*FIXED, "PT", "APP")
 SEED = 202712132101
 
 
@@ -33,19 +35,22 @@ def require(ok, message):
 class Route(nn.Module):
     def __init__(self, arm=ARM):
         super().__init__()
-        require(arm in (ARM, SERIES), "unknown trained arm")
+        require(arm in (ARM, SERIES, p4_pt.ARM), "unknown trained arm")
         self.arm = arm
+        self.experts = PT_EXPERTS if arm == p4_pt.ARM else EXPERTS
+        self.n_fixed = len(self.experts) - 1
         self.app = p2.P5_MODELS.APPPointModel()
         self.context_proj = nn.Linear(128, 32)
-        self.gate = nn.Sequential(nn.Linear(128 + 50, 64), nn.GELU(), nn.Linear(64, 7))
+        self.gate = nn.Sequential(nn.Linear(128 + 32 + 3*self.n_fixed, 64), nn.GELU(),
+                                  nn.Linear(64, len(self.experts)))
 
     def encode_features(self, token):
         return torch.relu(self.app.proj(self.app.norm(token)))
 
     def forward(self, token, fixed, stats, hidden_mean, *, return_gate=False):
         b = len(token)
-        require(token.shape == (b, 15, 896) and fixed.shape == (b, 15, 6)
-                and stats.shape == (b, 18) and hidden_mean.shape == (b, 128),
+        require(token.shape == (b, 15, 896) and fixed.shape == (b, 15, self.n_fixed)
+                and stats.shape == (b, 3*self.n_fixed) and hidden_mean.shape == (b, 128),
                 "misaligned P4 inputs")
         hidden = self.encode_features(token)
         appearance = self.app(token).reshape(b, 15, 16).mean(-1, keepdim=True)
@@ -193,14 +198,17 @@ def fit_once(train, test, labels, items, ctx, seed, recipe, device, guard, arm):
     for s in test:
         guard()
         items[s].hidden_mean = p2._model_hidden_mean(model, items[s].tokens, device)
-        scores[s], gates[s] = p2._predict_one(model, "P2", items[s], ctx[s], device)
-        validate_gate(gates[s])
+        if arm == p4_pt.ARM:
+            scores[s], gates[s] = p4_pt.predict(model, items[s], ctx[s], device)
+        else:
+            scores[s], gates[s] = p2._predict_one(model, "P2", items[s], ctx[s], device)
+        validate_gate(gates[s], model.experts)
     return model.cpu().state_dict(), scores, gates
 
 
-def validate_gate(g):
-    require(g.shape == (7,) and np.isfinite(g).all() and (g >= 0).all()
-            and abs(float(g.sum()) - 1) < 1e-6, "invalid seven-way gate")
+def validate_gate(g, experts=EXPERTS):
+    require(g.shape == (len(experts),) and np.isfinite(g).all() and (g >= 0).all()
+            and abs(float(g.sum()) - 1) < 1e-6, "invalid gate")
 
 
 def fit_split(root, name, records, held, labels, items, recipe, device, guard, arm=ARM):
@@ -220,7 +228,8 @@ def fit_split(root, name, records, held, labels, items, recipe, device, guard, a
                     raise
                 print("numerical retry", name, seed, flush=True)
         path = root / f"route_{seed}.pt"
-        torch.save(dict(state_dict=state, arm=arm, experts=EXPERTS, seed=seed, split=name,
+        experts = PT_EXPERTS if arm == p4_pt.ARM else EXPERTS
+        torch.save(dict(state_dict=state, arm=arm, experts=experts, seed=seed, split=name,
                         scaler=scaler, recipe=recipe.receipt(), numerical_retry_count=attempt), path)
         files[seed] = str(path)
         predictions[seed], gates[seed] = pred, gate
@@ -268,14 +277,14 @@ def select_references(records, phase1):
     return dict(metrics=metrics, choices=choices, sklearn=sklearn.__version__)
 
 
-def contrast(metrics, records, right, metric, left=ARM):
+def contrast(metrics, records, right, metric, left=ARM, seed=SEED):
     result = dict(left=left, right=right, metric=metric, strata={})
     for scope in ("overall", *p3_eval.STRATA):
         groups = {r["id"]: r["group_id"] for r in records
                   if scope == "overall" or r["stratum"] == scope}
         delta = {s: metrics[left][s][metric] - metrics[right][s][metric] for s in groups}
         summary, _ = p3_eval._group_bootstrap_summary(
-            delta, {s: {"group_id": g} for s, g in groups.items()}, name=scope, seed=SEED)
+            delta, {s: {"group_id": g} for s, g in groups.items()}, name=scope, seed=seed)
         if scope == "overall":
             result["overall"] = summary
         else:
@@ -289,15 +298,15 @@ def classify(primary):
                                       holm_passed=True).replace("P3_", "P4_")
 
 
-def gate_summary(records, gates, labels):
+def gate_summary(records, gates, labels, experts=EXPERTS):
     require(set(gates) == set(labels), "incomplete gate coverage")
     for gate in gates.values():
-        validate_gate(gate)
+        validate_gate(gate, experts)
     means = {}
     for scope in ("overall", *p3_eval.STRATA):
         rows = [gates[r["id"]] for r in records if scope == "overall" or r["stratum"] == scope]
         require(rows, f"empty {scope}")
-        means[scope] = dict(zip(EXPERTS, np.mean(rows, axis=0, dtype=np.float64).tolist()))
+        means[scope] = dict(zip(experts, np.mean(rows, axis=0, dtype=np.float64).tolist()))
     return means
 
 

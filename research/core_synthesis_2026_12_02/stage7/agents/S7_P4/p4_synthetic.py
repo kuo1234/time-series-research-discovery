@@ -9,7 +9,7 @@ from p4_route import data, p2, pipe, require
 import test_s7_p2_synthetic as synth
 
 
-def fixture():
+def fixture(*, single=False):
     rows = synth.synthetic_records()
     rng = np.random.default_rng(202712132101)
     tokens = synth.synthetic_token_inputs(rows)
@@ -21,14 +21,14 @@ def fixture():
         tok["token_sha256"] = data.array_sha256(tok["tokens"])
         raw[s] = rng.normal(size=360)
         labels[s] = np.zeros(360, dtype=np.uint8)
-        labels[s][90+i:120+i] = 1
+        labels[s][90+i:91+i if single and i % 2 == 0 else 120+i] = 1
         scores[s] = {arm: rng.random(360, dtype=np.float32) for arm in route.FIXED}
     recipe = p2.TrainingRecipe(epochs=1, batch_size=4, windows_per_group_per_epoch=4)
     return rows, tokens, labels, raw, scores, recipe
 
 
-def prepare(root):
-    rows, tokens, labels, _, scores, recipe = fixture()
+def prepare(root, *, single=False):
+    rows, tokens, labels, _, scores, recipe = fixture(single=single)
     phase1 = synth.make_phase1_result(rows)
     for row in phase1["outer"]["fold_audit"]:
         row["selected"] = dict(R=None, T="T7" if row["fold"] == 3 else None, H=None)
