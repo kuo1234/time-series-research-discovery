@@ -88,3 +88,7 @@
    - UCR 守衛是雙重守衛，不是正式的非劣性檢定。INCART 是已曝光的資料，不是新的外部驗證。
 5. **token 收據**：每個 ID 都要綁定輸入、PNG bytes、解碼後的影像、renderer、encoder 權重、fp16 欄 token、視窗順序與 Phase 1 的 starts。589 個 ID 的總收據完整之後，才允許開始訓練。
 6. **與 EDB 的關係**：§6 由 `PREREG_S7_EDB.md` 的 S7-EDB-A6 取代。
+
+## 修正案（2026-12-14 00:55；早於任何 P2、P3 的數字）：只報告、不影響判定的敏感度
+- 主要比較另報**拿掉 OPPORTUNITY**（27 條）的估計與組級 bootstrap CI（同 seed）。依據：`agents/S7_P4/ROUTING_HEADROOM_ANALYSIS.md` 顯示，Phase 1 的單一元件增益有 37% 集中在這個家族。若判定成立、但拿掉後點估計 < +.01，報告必須寫明增益主要來自單一資料族。
+- 閘門權重按資料族彙整報告。
