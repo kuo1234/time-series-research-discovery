@@ -41,12 +41,21 @@ def test_recall_at_budget():
     assert vl.event_recall_at_budget(s, [(300, 340), (1500, 1520)], budget=1) == 0.5
 
 
-def test_fuse_rank_only_changes_mask():
-    s = np.arange(10, dtype=float)
-    m = np.zeros(10, bool)
-    m[2] = True
-    out = vl.fuse_rank(s, np.ones(10), m)
-    assert out[2] > out[3]
+def test_l1_is_null_on_second_half_dot_counterexample():
+    # Dot 在 #114 的合成反例：前段 480 個 0、遮罩只開前 240 點；後段 [4,3,3]x80 接 [30,1,0,1,0,1]x40
+    first = np.zeros(480)
+    second = np.concatenate([np.tile([4, 3, 3], 80), np.tile([30, 1, 0, 1, 0, 1], 40)]).astype(float)
+    s = np.concatenate([first, second]) + np.arange(960) * 1e-6
+    cut = 480
+    mask = np.zeros(960, bool)
+    mask[:240] = True
+    ev = [(900, 901)]
+    b0 = vl.posthalf_recall(s, ev, cut, budget=1)
+    for p in (np.zeros(960), np.ones(960)):
+        out = vl.fuse_rank(s, p, mask, cut)
+        assert np.array_equal(out[cut:], s[cut:])
+        assert vl.posthalf_recall(out, ev, cut, budget=1) == b0
+
 
 
 def test_purge_and_reinforce():

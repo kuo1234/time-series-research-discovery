@@ -136,15 +136,22 @@ def temporal_split(T: int, frac: float = 0.5) -> tuple[slice, slice]:
     return slice(0, cut), slice(cut, T)
 
 
-def fuse_rank(stage1: np.ndarray, p_anom: np.ndarray, mask: np.ndarray,
+def fuse_rank(stage1: np.ndarray, p_anom: np.ndarray, mask: np.ndarray, cut: int,
               weight: float = 0.5) -> np.ndarray:
-    """L1 臂：只在候選區間內，把 Stage 1 的序列內百分位秩與 p(異常) 等權融合。"""
+    """L1 臂（v3，依 Dot 在 #114 的反例修正）：只改前段，後段保留 B0 原始分數。
+
+    前段：以前段內百分位秩為底，遮罩內與 p_anom 等權融合，遮罩外乘 (1-weight)。
+    後段 [cut:] 逐點不動，所以 L1 對後段是真正的負對照（搭配 posthalf_recall）。
+    """
     out = stage1.astype(np.float64).copy()
-    order = stage1.argsort(kind="stable")
-    ranks = np.empty(len(stage1))
-    ranks[order] = np.arange(len(stage1)) / max(len(stage1) - 1, 1)
-    out[mask] = (1 - weight) * ranks[mask] + weight * p_anom[mask]
-    out[~mask] = ranks[~mask] * (1 - weight)  # 候選外不加 VLM 證據，尺度一致
+    seg = out[:cut]
+    order = seg.argsort(kind="stable")
+    ranks = np.empty(cut)
+    ranks[order] = np.arange(cut) / max(cut - 1, 1)
+    m = np.asarray(mask[:cut], dtype=bool)
+    fused = ranks * (1 - weight)
+    fused[m] = (1 - weight) * ranks[m] + weight * np.asarray(p_anom[:cut])[m]
+    out[:cut] = fused
     return out
 
 
@@ -172,9 +179,16 @@ def event_recall_at_budget(scores: np.ndarray, events: Sequence[tuple[int, int]]
     return hit / len(events)
 
 
+def posthalf_recall(scores: np.ndarray, events: Sequence[tuple[int, int]], cut: int,
+                    budget: int, **kw) -> float:
+    """先切後段，再用同一選窗器：只在 scores[cut:] 上選窗，事件座標平移到後段。"""
+    ev = [(a - cut, b - cut) for a, b in events if a >= cut]
+    return event_recall_at_budget(scores[cut:], ev, budget, **kw)
+
+
 ARMS = {
     "B0": "Stage 1（Phase 1 最終組合；若尚未完成則 PCW_x30）",
-    "L1": "前段候選做 p(異常) 融合（開環），後段不變",
+    "L1": "只在前段融合 p(異常)，後段保留 B0 原始分數（後段負對照）",
     "L2P": "主臂：前段候選中 p_anom 最高的 20%（flag_by_quantile）前段視窗移出 refs 與 PCW 擬合 → 全序列重算",
     "L2P_TOP": "零 VLM 對照：移出前段 Stage 1 最高分候選（同數量）",
     "L2P_RAND": "移出同數量、隨機挑的前段候選（排除「只是少了參考」）",
