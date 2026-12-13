@@ -30,6 +30,7 @@ from align_inference import predict_alignment_windows
 from align_model import count_parameters, create_alignment_model
 from align_training import BATCH_SIZE, EPOCHS, SEEDS, train_alignment_arm
 from alignment import AlignmentConfig
+from run_align_a2_unattended import POLL_SECONDS, _stage7_pilot_busy
 from w2r_data import (
     DiskBackedW2RStore,
     assert_rss_limit,
@@ -48,6 +49,7 @@ from w2r_resources import (
     pause_if_critical,
     pause_if_gpu_budget_exceeded,
     release_shared_gpu_slot,
+    wait_for_launch_memory,
 )
 from run_w2r_train import _manifest_index, _sequence_key, _verify_store
 
@@ -55,6 +57,10 @@ MAX_RSS_GIB = None
 MIN_AVAILABLE_GIB = 6
 DEFAULT_MEMORY_FRACTION = 0.05
 ALIGNMENT_CONFIG = AlignmentConfig()
+
+
+class _YieldToStage7(Exception):
+    """Unwind the fold and release its reservation before waiting."""
 
 
 def _atomic_json(path: Path, payload: dict) -> None:
@@ -745,18 +751,8 @@ def _run_fold_reserved(
             raise ValueError(f"fold {fold}/{arm}: training fold has no groups")
 
         for seed in SEEDS:
-            pause_if_critical()
-            pause_if_gpu_budget_exceeded(central_ledger)
             checkpoint = _fit_path(output_root, fold, arm, seed)
             checkpoint_receipt = checkpoint.with_suffix(".receipt.json")
-            if checkpoint.exists() and _receipt_matches(
-                checkpoint,
-                arm=arm,
-                seed=seed,
-                fold=fold,
-                standardizer_state=standardizer_state,
-            ) is None:
-                raise ValueError(f"refusing to overwrite invalid checkpoint {checkpoint}")
             training_receipt = _receipt_matches(
                 checkpoint,
                 arm=arm,
@@ -764,6 +760,15 @@ def _run_fold_reserved(
                 fold=fold,
                 standardizer_state=standardizer_state,
             )
+            if training_receipt is None and (checkpoint.exists() or checkpoint_receipt.exists()):
+                raise ValueError(f"refusing to overwrite invalid checkpoint pair {checkpoint}")
+            while True:
+                snapshot = pause_if_gpu_budget_exceeded(central_ledger)
+                if blockers := _stage7_pilot_busy(snapshot["gpu_pids"]):
+                    raise _YieldToStage7(blockers)
+                if free_available_gib() >= MIN_AVAILABLE_GIB:
+                    break
+                wait_for_launch_memory(minimum_gib=MIN_AVAILABLE_GIB)
             fit_seconds = 0.0
             if training_receipt is None:
                 print(
@@ -855,8 +860,6 @@ def _run_fold_reserved(
                     "training_alignment_diagnostics": source.alignment_receipt(),
                 }
                 _atomic_json(checkpoint_receipt, training_receipt)
-                del model
-                gc.collect()
             else:
                 model = _load_checkpoint(
                     checkpoint,
@@ -866,6 +869,7 @@ def _run_fold_reserved(
                     standardizer_state=standardizer_state,
                     device=device,
                 )
+                print(json.dumps({"event": "checkpoint_reused", "checkpoint": str(checkpoint)}), flush=True)
 
             fit_predictions = 0
             for name in heldout_names:
@@ -1068,6 +1072,8 @@ def run_fold(
             f"shared GPU ledger is required for safe scheduling: {central_ledger}"
         )
     run_id = f"s6-align-fold-{fold}-pid-{os.getpid()}-{time.time_ns()}"
+    if blockers := _stage7_pilot_busy():
+        raise _YieldToStage7(blockers)
     lock_dir, reservation = acquire_shared_gpu_slot(
         central_ledger,
         run_id=run_id,
@@ -1115,18 +1121,16 @@ def main() -> None:
         "--memory-fraction", type=float, default=DEFAULT_MEMORY_FRACTION
     )
     args = parser.parse_args()
-    result = run_fold(
-        fold=args.fold,
-        pool_manifest=args.pool_manifest,
-        feature_store=args.feature_store,
-        data_dir=args.data_dir,
-        output_root=args.output_root,
-        w2r_training_root=args.w2r_training_root,
-        device=args.device,
-        memory_fraction=args.memory_fraction,
-        central_ledger=args.central_ledger,
-        preflight_receipt=args.preflight_receipt,
-    )
+    while True:
+        try:
+            result = run_fold(**vars(args))
+            break
+        except _YieldToStage7 as exc:
+            print(f"Released fold for Stage 7: {exc}", flush=True)
+        gc.collect()
+        torch.cuda.empty_cache()
+        while _stage7_pilot_busy():
+            time.sleep(POLL_SECONDS)
     print(json.dumps(result, indent=2, sort_keys=True))
 
 

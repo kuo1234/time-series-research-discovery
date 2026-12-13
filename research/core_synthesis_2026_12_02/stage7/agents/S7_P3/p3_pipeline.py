@@ -202,7 +202,9 @@ def make_input_identity_receipt(
     ids = [str(row["id"]) for row in records]
     if len(ids) != len(set(ids)) or not ids:
         raise P3PipelineError("P3 identity receipt requires unique nonempty IDs")
-    if set(ids) != set(map(str, token_inputs_by_id)):
+    pool = (p2_pipeline.token_pool_ids(ids, phase1_result)
+            if "n_pool" in phase1_result["cohort"] else ids)
+    if set(pool) != set(map(str, token_inputs_by_id)):
         raise P3PipelineError("P3 token inputs do not match the cohort")
     if not phase1_result_sha256 or not token_aggregate_receipt_sha256:
         # Synthetic runs identify themselves explicitly; formal runs may not
@@ -373,6 +375,19 @@ def validate_input_identity_against_p2(
     }
 
 
+def _fit_seed(arm, kwargs, runtime_check, train_one, isolated):
+    if kwargs.pop("mode") != "P2":
+        raise P3PipelineError("unexpected shared pipeline mode")
+    if isolated:
+        from p3_isolated import fit_once
+        return fit_once(arm, kwargs)
+    if runtime_check is not None:
+        kwargs["runtime_check"] = runtime_check
+    if train_one is not None:
+        return train_one(arm=arm, mode="P2", **kwargs)
+    return p3_model.train_predict_seed(arm=arm, **kwargs)
+
+
 def run_nested_training(
     *,
     arm: str,
@@ -392,6 +407,7 @@ def run_nested_training(
     train_one: Callable | None = None,
     allow_synthetic_context: bool = False,
     runtime_check: Callable[[], None] | None = None,
+    isolated: bool = False,
     synthetic_preflight_receipt: Mapping | None = None,
 ) -> dict:
     """Run one P3 arm through the shared P2 fold/scaler/score orchestration."""
@@ -451,11 +467,7 @@ def run_nested_training(
     output_dir = Path(output_dir)
 
     def train_adapter(**kwargs):
-        if runtime_check is not None:
-            kwargs["runtime_check"] = runtime_check
-        if train_one is not None:
-            return train_one(arm=arm, **kwargs)
-        return p3_model.train_predict_seed(arm=arm, **kwargs)
+        return _fit_seed(arm, kwargs, runtime_check, train_one, isolated)
 
     result = p2_pipeline.run_nested_training(
         records=records,
@@ -534,6 +546,7 @@ def train_final_models(
     train_one: Callable | None = None,
     allow_synthetic_context: bool = False,
     runtime_check: Callable[[], None] | None = None,
+    isolated: bool = False,
     synthetic_preflight_receipt: Mapping | None = None,
 ) -> dict:
     """Full-pool final fitting through P2's original input and scaler builders."""
@@ -568,11 +581,7 @@ def train_final_models(
             ) from exc
 
     def train_adapter(**kwargs):
-        if runtime_check is not None:
-            kwargs["runtime_check"] = runtime_check
-        if train_one is not None:
-            return train_one(arm=arm, **kwargs)
-        return p3_model.train_predict_seed(arm=arm, **kwargs)
+        return _fit_seed(arm, kwargs, runtime_check, train_one, isolated)
 
     result = p2_pipeline.train_final_models(
         records=records,

@@ -453,6 +453,7 @@ def _train_predict_seed_once(
     recipe: TrainingRecipe = DEFAULT_RECIPE,
     device: str | torch.device = "cpu",
     checkpoint_path: Path | None = None,
+    resource_check=None,
 ) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray], dict]:
     """Fit one P5-style model and return held-out probabilities and gate means."""
     device = torch.device(device)
@@ -501,6 +502,8 @@ def _train_predict_seed_once(
     steps_per_epoch = len(refs)
 
     for _epoch in range(recipe.epochs):
+        if resource_check is not None:
+            resource_check()
         # P5 refreshes this label-free sequence context once per epoch.
         model.eval()
         for sid in train_ids:

@@ -288,7 +288,7 @@ def _summarize_gate_weights(
 def _summarize_seed_performance(
     *,
     seed_scores_by_arm: Mapping[str, Mapping[int, Mapping[str, np.ndarray]]],
-    scores_by_method: Mapping[str, Mapping[str, np.ndarray]],
+    baseline_metrics: Mapping,
     labels_by_id: Mapping[str, np.ndarray],
     raw_x_by_id: Mapping[str, np.ndarray],
     records: Sequence[Mapping],
@@ -305,12 +305,7 @@ def _summarize_seed_performance(
         for seed, seed_scores in sorted(seed_scores_by_arm[arm].items()):
             metrics = p2_eval.official_metrics_by_id(
                 records=records,
-                scores_by_method={
-                    "seed": seed_scores,
-                    "P2": scores_by_method["P2"],
-                    "P1": scores_by_method["P1"],
-                    "B0": scores_by_method["B0"],
-                },
+                scores_by_method={"seed": seed_scores},
                 labels_by_id=labels_by_id,
                 raw_x_by_id=raw_x_by_id,
                 s4_metrics=s4_metrics,
@@ -321,7 +316,7 @@ def _summarize_seed_performance(
                 for metric_name in ("VUS-PR", "AUC-PR"):
                     delta_by_id = {
                         sid: float(metrics["seed"][sid][metric_name])
-                        - float(metrics[baseline][sid][metric_name])
+                        - float(baseline_metrics[baseline][sid][metric_name])
                         for sid in groups_by_id
                     }
                     strata = {}
@@ -537,7 +532,7 @@ def evaluate_oof(
     )
     seed_report = _summarize_seed_performance(
         seed_scores_by_arm=seed_scores_by_arm or {},
-        scores_by_method=scores_by_method,
+        baseline_metrics=metrics,
         labels_by_id=labels_by_id,
         raw_x_by_id=raw_x_by_id,
         records=records,

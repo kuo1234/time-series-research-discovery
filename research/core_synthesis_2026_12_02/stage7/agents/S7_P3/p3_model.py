@@ -229,6 +229,8 @@ def build_epoch_rank_pairs(
                 ]
             )
             for event_start, event_stop in events:
+                if event_start >= window_stop or event_stop <= window_start:
+                    continue
                 overlap = np.zeros(N_COLS, dtype=np.int64)
                 for column in range(N_COLS):
                     column_start = window_start + column * COL_POINTS
@@ -378,7 +380,7 @@ def _path_predict_one(
     probabilities = p2.stitch_window_probabilities(
         window_probabilities, np.asarray(inputs.starts), int(inputs.length)
     )
-    path_weight_mean = gate_sums / (n_windows * N_COLS)
+    path_weight_mean = gate_sums.sum(axis=0) / (n_windows * N_COLS)
     mean_entropy = entropy_sum / (n_windows * N_COLS)
     gate_summary = np.concatenate(
         (path_weight_mean, np.asarray([mean_entropy], dtype=np.float64))
@@ -511,6 +513,8 @@ def _train_predict_seed_once(
             runtime_check()
         model.eval()
         for sid in train_ids:
+            if runtime_check is not None:
+                runtime_check()
             inputs_by_id[sid].hidden_mean = p2._model_hidden_mean(
                 model, inputs_by_id[sid].tokens, device
             )
@@ -641,6 +645,8 @@ def _train_predict_seed_once(
     probabilities: dict[str, np.ndarray] = {}
     gates: dict[str, np.ndarray] = {}
     for sid in test_ids:
+        if runtime_check is not None:
+            runtime_check()
         if arm == "P3-PATH":
             score, gate = _path_predict_one(
                 model,

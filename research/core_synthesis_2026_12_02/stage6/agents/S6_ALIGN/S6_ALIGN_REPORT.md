@@ -88,8 +88,8 @@ ALIGN fit, P-REF score, or AL1–AL4 analysis has started.
   fraction and memory check.
 - **Negative tests:** wrong arm/fold/seed identity, missing recipe fields,
   changed checkpoint/OOF SHA, and deferred-start ordering violations must fail.
-- **Safe continuation:** the unattended runner accepts only
-  `--resume-from-step 3` or `--resume-from-step 4` for this exact FAILED run,
+- **Safe continuation:** the unattended runner accepts
+  `--resume-from-step 3`, `4`, or `5` for this exact FAILED run,
   or step 4 if durably waiting on a higher-priority gate. It revalidates durable
   PASS evidence and the preflight binding, rejects
   existing downstream outputs, active orchestrators, and active ALIGN workers.
@@ -107,16 +107,22 @@ ALIGN fit, P-REF score, or AL1–AL4 analysis has started.
   `g1prime_a4_20261212/service_status.json` is not read. Wait reasons are
   written to orchestrator progress. ALIGN still uses at most two folds, slots
   6–9, and the shared 0.95 GPU-fraction ceiling.
-- **Priority-gate observations:** S7 retry 3 is now running
-  `reencode_four_ids_frozen_tree` for the four target IDs; its status is
-  `RUNNING`, so no successful four-ID completion receipt exists yet. The new
-  G1′ waiter status is `RUNNING` with stage `waiting_for_s7` and
-  `service_closed: false`, so the priority gate remains closed.
+- **Priority-gate observations:** S7's
+  `s7_source_repair_closeout_20261212_retry3_gatefix.status.json` records
+  `main_chain_status: COMPLETE`, all closeout steps `SUCCEEDED`, and the
+  four-ID encode/verified-store receipts with the frozen-tree SHA. The actual
+  deadlock came from two schema assumptions: a generic ID-list collector mixed
+  per-ID comparison objects with target IDs, and the verifier looked for
+  `verified_stores` under `.result` rather than at the encode-step level.
+  Validation now checks the named re-encode step and its exact four target IDs,
+  step-level verified stores, and frozen-tree SHA. Other S7 Phase 1 work may
+  coexist under the shared GPU/slot/RAM guard instead of blocking on any S7
+  process. The designated G1′ waiter status is `COMPLETE` with
+  `service_closed: true`.
 - **Smoke resume correction:** after preflight PASS, the first real-data smoke
   stopped before fitting because `run_align_smoke.py` did not import the raw
-  signal loader. The import is fixed; no fold training directory or fit receipt
-  exists. Resume from step 4 is waiting before GPU smoke; after both
-  higher-priority jobs complete, it will rerun smoke and then launch fits.
+  signal loader. The import is fixed; the resumed real-data smoke now passes
+  (`PASS_S6_ALIGN_REAL_DATA_SMOKE`), after which step 5 started formal fits.
 
 ## Interpretation limits (ALIGN-A2)
 
@@ -134,28 +140,32 @@ ALIGN fit, P-REF score, or AL1–AL4 analysis has started.
 
 ## Verification and gate
 
-- Local S6_ALIGN tests: **41 passed, 3 skipped**; skips require PyTorch, which
+- Local S6_ALIGN tests: **48 passed, 3 skipped**; skips require PyTorch, which
   is absent in the local Python environment. The new receipt tests cover arm
   identity, missing recipe fields, checkpoint/OOF SHA mismatch, B's actual
   base-receipt schema, and delayed-arm ordering. `py_compile`, pilot shell
   syntax, and `git diff --check` passed.
 - The A2 CPU-only binding tests cover 15-per-arm/30-total counts and fail-closed
-  detection of checkpoint, OOF, and evaluator changes. The full label-source
-  permutation test requires the Kuo PyTorch environment and has not yet been
-  rerun there for A2. The remote S6_ALIGN suite passed **47 tests** with the
-  designated G1′ waiter-status contract.
-- No new ALIGN fit has started; no P-REF score or AL1–AL4 result has been
-  produced. No commit or push was made.
-
-Before starting formal fits, rerun the corrected step-3 preflight against the
-existing read-only store receipt and registered evaluator paths. Any unverifiable
-B provenance, missing recipe field, arm mismatch, or changed SHA must stop the
-run. The latest run passed the full step-3 preflight and created the A2 binding,
-then step 4 failed before GPU work because of the now-corrected smoke import.
-Resume step 4 validated the PASS preflight evidence and is now waiting at the
-priority gate: S7 retry 3 is still running, while the designated Stage 8
-G1′ waiter status is `RUNNING`/`waiting_for_s7` with `service_closed: false`.
-No smoke GPU run or ALIGN fit has started. The same unattended runner will
-continue automatically only after successful S7 and a `COMPLETE` or
-`FAILED_CLOSED` G1′ status with `service_closed: true`; retain the A2 binding
-and diagnostics throughout.
+  detection of checkpoint, OOF, and evaluator changes. The remote S6_ALIGN
+  suite passed **51 tests**, including the P2/P3 priority gate.
+- **Step 5 failure, 2026-12-12:** both `pilot_20261212T164722_1096744`
+  fold logs show `UnboundLocalError` at `run_align_fold.py:894`. The fresh-fit
+  branch deleted `model` after saving but before OOF inference. Cleanup now
+  occurs only after OOF. C-align seed 20261208 folds 1/2 have `PASS_TRAINED`
+  receipts (3120/3020 optimizer steps); both checkpoints loaded strictly on
+  CPU. Reuse them for OOF, then train the remaining 28 fits. An invalid or
+  incomplete checkpoint pair stops the fold rather than being overwritten.
+- **21:45 CST:** step-5 dry run revalidated steps 1–4 including the W2-R
+  binding. Saved the failed state in `logs/step05_before_model_fix.state.json`.
+  Detached `nohup` PID 1421746 (PPID 1, own session, SIGHUP ignored) logged
+  `WAIT 5` in `logs/resume_step5_model_fix.nohup.log`: both Stage 7 P2/P3
+  STATUS.json files were missing. The initial completion-only gate was
+  superseded on 2026-12-13 (below). Keep at
+  most two folds, slots 6–9 and total fraction ≤0.95. P-REF and AL1–AL4
+  follow validation of all 30 fits and OOF outputs.
+- **2026-12-13:** P2 `WAIT_PHASE1` and P3 `P3_WAITING_P2` allow ALIGN
+  unless a pilot GPU PID is present. Recheck before each fit, yielding at
+  fit boundaries. Recognize `P2_COMPLETE` and `P3_COMPLETE`. Remote tests:
+  **52 passed**. Detached PID 2029775 resumed step 5. Both folds reused
+  seed 20261208; `pilot_20261213T093357_2029778/fold_2.log` recorded
+  `fit_start` and optimizer step 1/3020 for C-align seed 20261209.

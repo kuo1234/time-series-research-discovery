@@ -256,27 +256,10 @@ def _process_rows() -> list[tuple[int, str]]:
 
 
 def _stage7_busy() -> list[dict]:
+    # Only the prerequisite four-ID encode is an unconditional S7 blocker.
+    # Other S7 work (e.g. CPU-heavy Phase 1) shares resources through the common
+    # GPU/slot/RAM guard below rather than being treated as an idle-only lock.
     busy = []
-    ledger_root = CENTRAL_LEDGER.parent
-    for slot in range(6):
-        lock_dir = ledger_root / f"gpu_slot{slot}.lock"
-        owner_path = lock_dir / "owner.json"
-        try:
-            owner = json.loads(owner_path.read_text(encoding="utf-8"))
-            pid = int(owner.get("pid", -1))
-        except (OSError, ValueError, TypeError, json.JSONDecodeError):
-            owner = None
-            pid = -1
-        if owner and _pid_alive(pid):
-            busy.append({"source": "slot", "slot": slot, "pid": pid, "agent": owner.get("agent")})
-    for pid, command in _process_rows():
-        if pid == os.getpid():
-            continue
-        if _is_python_command(command) and any(
-            marker in command for marker in STAGE7_MARKERS
-        ):
-            busy.append({"source": "process", "pid": pid, "command": command[:300]})
-
     reencode_processes = [
         {"pid": pid, "command": command[:300]}
         for pid, command in _process_rows()
@@ -355,7 +338,7 @@ def _stage7_busy() -> list[dict]:
                 "active_encode_processes": reencode_processes,
             }
         )
-    elif not completion.get("complete") and reencode_processes:
+    elif reencode_processes:
         busy.append(
             {
                 "source": "stage7_reencode_gate",
@@ -428,53 +411,147 @@ def _stage7_reencode_completion(status_dir: Path) -> dict:
         status in {"PASS", "PASSED", "COMPLETE", "COMPLETED", "SUCCESS", "SUCCEEDED", "DONE"}
         or status.startswith(("PASS_", "COMPLETE_", "COMPLETED_", "SUCCESS_", "SUCCEEDED_"))
     )
-    serialized = json.dumps(payload, sort_keys=True, default=str).lower()
-    normalized_name = path.name.lower().replace("-", "_")
-    has_four_marker = (
-        "four" in normalized_name
-        or "4_id" in normalized_name
-        or "4id" in normalized_name
-        or "four" in status.lower()
-        or "4_id" in status.lower()
-        or "4id" in status.lower()
+    target_ids = payload.get("target_ids")
+    target_set = (
+        set(map(str, target_ids))
+        if isinstance(target_ids, list)
+        and len(target_ids) == 4
+        and all(isinstance(value, str) for value in target_ids)
+        else set()
     )
-    id_lists = []
+    steps = payload.get("steps", {})
+    encode_step = (
+        steps.get("reencode_four_ids_frozen_tree", {})
+        if isinstance(steps, dict)
+        else {}
+    )
+    encode_result = (
+        encode_step.get("result", {}) if isinstance(encode_step, dict) else {}
+    )
+    verified_stores = (
+        encode_step.get("verified_stores", {})
+        if isinstance(encode_step, dict)
+        else {}
+    )
+    observed_ids = encode_result.get("ids", [])
+    verified_ids = (
+        verified_stores.get("ids", []) if isinstance(verified_stores, dict) else []
+    )
+    expected_tree = payload.get("frozen_s7_p1_tree_sha256")
+    actual_tree = (
+        encode_result.get("tree_sha256")
+        if isinstance(encode_result, dict)
+        else None
+    )
+    verified_tree = (
+        verified_stores.get("tree_sha256")
+        if isinstance(verified_stores, dict)
+        else None
+    )
 
-    def collect_id_lists(value):
-        if isinstance(value, dict):
-            for key, child in value.items():
-                lowered = str(key).lower()
-                if (
-                    ("id" in lowered or "series" in lowered)
-                    and isinstance(child, (list, tuple, set))
-                    and len(child) == 4
-                ):
-                    id_lists.append(tuple(sorted(map(str, child))))
-                collect_id_lists(child)
-        elif isinstance(value, list):
-            for child in value:
-                collect_id_lists(child)
+    if payload.get("schema") == "s7-source-repair-closeout-v1":
+        # The gatefix receipt uses COMPLETE_RECEIPTS_ONLY: S7's encode and
+        # closeout steps succeeded, while forbidden unlock/fingerprint actions
+        # intentionally remain unperformed.
+        all_closeout_steps_succeeded = bool(steps) and all(
+            isinstance(step, dict) and step.get("status") == "SUCCEEDED"
+            for step in steps.values()
+        )
+        complete = (
+            status in {"COMPLETE", "COMPLETE_RECEIPTS_ONLY"}
+            and payload.get("main_chain_status") == "COMPLETE"
+            and bool(payload.get("ended_utc"))
+            and all_closeout_steps_succeeded
+            and isinstance(encode_step, dict)
+            and encode_step.get("status") == "SUCCEEDED"
+            and encode_step.get("ended_utc") is not None
+            and isinstance(encode_result, dict)
+            and encode_result.get("status") == "COMPLETE"
+            and isinstance(verified_stores, dict)
+            and verified_stores.get("status") == "COMPLETE"
+            and len(target_set) == 4
+            and isinstance(observed_ids, list)
+            and len(observed_ids) == 4
+            and set(map(str, observed_ids)) == target_set
+            and isinstance(verified_ids, list)
+            and len(verified_ids) == 4
+            and set(map(str, verified_ids)) == target_set
+            and expected_tree
+            and actual_tree == expected_tree
+            and verified_tree == expected_tree
+        )
+        evidence = {
+            "main_chain_status": payload.get("main_chain_status"),
+            "encode_step_status": encode_step.get("status")
+            if isinstance(encode_step, dict)
+            else None,
+            "encode_result_status": encode_result.get("status")
+            if isinstance(encode_result, dict)
+            else None,
+            "target_id_count": len(target_set),
+            "encode_id_count": len(observed_ids)
+            if isinstance(observed_ids, list)
+            else None,
+            "verified_id_count": len(verified_ids)
+            if isinstance(verified_ids, list)
+            else None,
+            "tree_sha256_matches": bool(
+                expected_tree
+                and actual_tree == expected_tree
+                and verified_tree == expected_tree
+            ),
+            "all_closeout_steps_succeeded": all_closeout_steps_succeeded,
+        }
+    else:
+        # Keep support for small standalone repair receipts, but only compare
+        # explicit string-ID arrays. Lists of per-ID result objects are not IDs.
+        explicit_id_lists = []
 
-    collect_id_lists(payload)
-    has_four_id_evidence = has_four_marker or bool(id_lists)
-    if len(id_lists) >= 2 and any(
-        id_lists[0] != other for other in id_lists[1:]
-    ):
-        has_four_id_evidence = False
-    complete = successful_status and has_four_id_evidence
+        def collect_string_id_lists(value):
+            if isinstance(value, dict):
+                for key, child in value.items():
+                    lowered = str(key).lower()
+                    if (
+                        ("id" in lowered or "series" in lowered)
+                        and isinstance(child, list)
+                        and len(child) == 4
+                        and all(isinstance(item, str) for item in child)
+                    ):
+                        explicit_id_lists.append(set(child))
+                    collect_string_id_lists(child)
+            elif isinstance(value, list):
+                for child in value:
+                    collect_string_id_lists(child)
+
+        collect_string_id_lists(payload)
+        has_four_id_evidence = bool(explicit_id_lists) or any(
+            marker in path.name.lower()
+            for marker in ("four", "4_id", "4id")
+        )
+        if explicit_id_lists and any(
+            ids != explicit_id_lists[0] for ids in explicit_id_lists[1:]
+        ):
+            has_four_id_evidence = False
+        complete = successful_status and has_four_id_evidence
+        evidence = {"explicit_four_id_lists": len(explicit_id_lists)}
     return {
         "candidate_found": True,
         "complete": complete,
         "status_file": str(path),
         "status": status or "MISSING_STATUS_FIELD",
         "status_mtime_ns": path.stat().st_mtime_ns,
+        "evidence": evidence,
         "reason": (
             "S7 four-ID re-encode is explicitly complete"
             if complete
             else (
-                "S7 repair status is not successful"
-                if not successful_status
-                else "S7 repair status does not prove completion of exactly four IDs"
+                "S7 repair closeout/encode evidence is incomplete or inconsistent"
+                if payload.get("schema") == "s7-source-repair-closeout-v1"
+                else (
+                    "S7 repair status is not successful"
+                    if not successful_status
+                    else "S7 repair status does not prove completion of exactly four IDs"
+                )
             )
         ),
     }
@@ -545,9 +622,42 @@ def _stage8_g1prime_busy() -> list[dict]:
     ]
 
 
-def _gpu_priority_busy() -> list[dict]:
-    """S7 re-encode, then Stage 8 G1', must both finish before ALIGN GPU work."""
-    return _stage7_busy() + _stage8_g1prime_busy()
+def _stage7_pilot_busy(gpu_pids=None) -> list[dict]:
+    if gpu_pids is None:
+        gpu_pids = _w2r_resources().gpu_resource_snapshot(CENTRAL_LEDGER)["gpu_pids"]
+    blockers = []
+    for phase in ("P2", "P3"):
+        path = HOME / "core2612" / f"S7_{phase}_RUN_20261212" / "STATUS.json"
+        payload = {}
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            payload = data if isinstance(data, dict) else {}
+            status = payload.get("status")
+        except FileNotFoundError:
+            status = "MISSING"
+        except (OSError, ValueError):
+            status = "UNREADABLE"
+        step = payload.get("step")
+        # A CUDA worker overrides a stale CPU-wait or completion receipt.
+        workers = [
+            pid for pid in gpu_pids
+            if pid in (payload.get("pid"), payload.get("supervisor_pid"))
+            or f"S7_{phase}" in _cmdline(pid)
+        ]
+        complete = status in ("PASS", "SUCCEEDED", "COMPLETE", "COMPLETED", "DONE",
+                              "SUCCESS", f"{phase}_COMPLETE")
+        cpu_wait = (
+            phase == "P2" and status == "P2_RUNNING"
+            and step in ("STARTING", "WAIT_PHASE1", "INPUTS")
+        ) or (phase == "P3" and status == "P3_WAITING_P2")
+        if workers or not (complete or cpu_wait):
+            blockers.append({"source": f"S7_{phase}", "status": status, "step": step,
+                             "gpu_pids": workers, "status_file": str(path)})
+    return blockers
+
+
+def _gpu_priority_busy(gpu_pids=None) -> list[dict]:
+    return _stage7_busy() + _stage8_g1prime_busy() + _stage7_pilot_busy(gpu_pids)
 
 
 def _active_w2r_training() -> list[dict]:
@@ -672,8 +782,8 @@ def _required_paths() -> dict[str, Path]:
 
 def _validate_resume_step(resume_from_step: int) -> dict:
     """Revalidate durable evidence before resuming the exact failed pipeline step."""
-    if resume_from_step not in (3, 4):
-        raise ValueError("only failed step 3 or step 4 can be resumed")
+    if resume_from_step not in (3, 4, 5):
+        raise ValueError("only steps 3, 4 or 5 can be resumed")
     if not STATE_PATH.is_file():
         raise FileNotFoundError(f"resume state is missing: {STATE_PATH}")
     state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
@@ -683,7 +793,7 @@ def _validate_resume_step(resume_from_step: int) -> dict:
     step_status = steps.get(str(resume_from_step), {}).get("status")
     safe_waiting_resume = (
         state_status == "RUNNING"
-        and resume_from_step == 4
+        and resume_from_step in (4, 5)
         and step_status == "RUNNING"
         and steps[str(resume_from_step)]
         .get("latest_progress", {})
@@ -710,7 +820,7 @@ def _validate_resume_step(resume_from_step: int) -> dict:
     ):
         raise ValueError(
             f"resume is allowed only at failed step {resume_from_step}, or at "
-            "step 4 while durably waiting on higher-priority GPU work"
+            "step 4 or 5 while durably waiting on higher-priority GPU work"
         )
     if state_status == "FAILED":
         failure = str(
@@ -828,7 +938,7 @@ def _validate_resume_step(resume_from_step: int) -> dict:
             != preflight.get("w2r_reuse_binding_sha256")
         ):
             raise RuntimeError(
-                "step-4 resume is blocked because the durable preflight binding "
+                "resume is blocked because the durable preflight binding "
                 "does not match step-3 PASS evidence"
             )
         from align_binding import verify_w2r_reuse_binding
@@ -839,16 +949,23 @@ def _validate_resume_step(resume_from_step: int) -> dict:
             for path in TRAINING_ROOT.glob("fold_*")
             if path.is_dir() and any(path.iterdir())
         ]
-        if fold_dirs:
+        if resume_from_step == 4 and (fold_dirs or (TRAINING_ROOT / "models").exists()):
             raise RuntimeError(
                 f"step-4 resume is blocked because training outputs exist: {fold_dirs}"
             )
-        forbidden_outputs = (
-            SMOKE_RECEIPT,
-            PREF_SCORES,
-            ANALYSIS_JSON,
-            ANALYSIS_REPORT,
-        )
+        forbidden_outputs = (PREF_SCORES, ANALYSIS_JSON, ANALYSIS_REPORT)
+        if resume_from_step == 4:
+            forbidden_outputs += (SMOKE_RECEIPT,)
+        else:
+            smoke = _expect_receipt(SMOKE_RECEIPT, "PASS_S6_ALIGN_REAL_DATA_SMOKE")
+            if (
+                steps["4"]["result"].get("receipt") != str(SMOKE_RECEIPT)
+                or smoke.get("heldout_sequences_loaded") is not False
+                or smoke.get("gpu_memory_fraction") != 0.05
+                or smoke.get("pool_manifest_sha256") != preflight["inputs"]["pool_manifest_sha256"]
+                or smoke.get("copy_receipt_sha256") != preflight["inputs"]["copy_receipt_sha256"]
+            ):
+                raise RuntimeError("step-5 resume: inconsistent smoke evidence")
     present = [str(path) for path in forbidden_outputs if path.exists()]
     if present:
         raise RuntimeError(
@@ -864,7 +981,7 @@ def _validate_resume_step(resume_from_step: int) -> dict:
         "store_sha_file_count": receipt.get("file_count"),
         "training_output_absent": not any(
             path.is_dir() and any(path.iterdir())
-            for path in TRAINING_ROOT.glob("fold_*")
+            for path in (*TRAINING_ROOT.glob("fold_*"), TRAINING_ROOT / "models", TRAINING_ROOT / "oof")
         ),
         "active_orchestrators": [],
         "active_w2r_training": [],
@@ -892,7 +1009,7 @@ def _validate_setup(*, dry_run: bool, resume_from_step: int | None = None) -> di
     ):
         raise ValueError("S6_ALIGN output must not overlap the W2-R run root")
     resume_validation = None
-    if resume_from_step in (3, 4):
+    if resume_from_step is not None:
         resume_validation = _validate_resume_step(resume_from_step)
     else:
         if TRAINING_ROOT.exists():
@@ -991,8 +1108,8 @@ def _wait_for_gpu_guard(
     last_log = 0.0
     while True:
         ram_bytes = _available_memory_bytes()
-        higher_priority = _gpu_priority_busy() if require_stage7_idle else []
         snapshot = resources.gpu_resource_snapshot(CENTRAL_LEDGER)
+        higher_priority = _gpu_priority_busy(snapshot["gpu_pids"]) if require_stage7_idle else []
         occupied_slots = [
             slot
             for slot in GPU_SLOTS
@@ -1605,9 +1722,9 @@ def main() -> int:
     parser.add_argument(
         "--resume-from-step",
         type=int,
-        choices=(3, 4),
+        choices=(3, 4, 5),
         help=(
-            "resume the existing failed A2 run at step 3 or 4 only, after "
+            "resume the existing failed A2 run at step 3, 4 or 5, after "
             "independently revalidating its durable PASS evidence"
         ),
     )

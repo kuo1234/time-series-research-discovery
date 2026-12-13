@@ -220,19 +220,21 @@ def validate_complete_token_aggregate_receipt(
         observed_encoders.add(entry.get("encoder_version"))
         observed_renderers.add(entry["renderer_program_sha256"])
         observed_renderer_files.add(entry["renderer_sha256"])
+    # The encoder serializes cache-builder revisions as a sorted list when
+    # batches differ. The underlying S4 renderer must still be identical.
+    programs = sorted(observed_renderers)
     if (
         len(observed_weights) != 1
         or len(observed_encoders) != 1
-        or len(observed_renderers) != 1
         or receipt.get("weights_sha256") != next(iter(observed_weights))
         or receipt.get("encoder_version") != next(iter(observed_encoders))
         or receipt.get("renderer_program_sha256")
-            != next(iter(observed_renderers))
+            != (programs[0] if len(programs) == 1 else programs)
         or len(observed_renderer_files) != 1
         or receipt.get("renderer_sha256") != next(iter(observed_renderer_files))
     ):
         raise P2InputError(
-            "P2 token pool mixes encoder weights, versions, or renderer programs"
+            "P2 token pool encoder, renderer or cache-builder inventory mismatch"
         )
     return {
         "path": str(path),

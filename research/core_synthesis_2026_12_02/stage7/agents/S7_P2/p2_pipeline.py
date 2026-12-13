@@ -199,6 +199,21 @@ def _train_fold_modes(
     }
 
 
+def token_pool_ids(ids, phase1_result):
+    """A5 masks observations for fitting, not for the A3 token coverage gate."""
+    cohort = phase1_result["cohort"]
+    zero = cohort.get("zero_event_removed_ids", [])
+    failed = [row["id"] for row in cohort.get("excluded", [])]
+    pool = list(ids) + zero + failed
+    if (len(set(pool)) != len(pool) or cohort["n_retained"] != len(ids)
+            or cohort["n_pool"] != len(pool)
+            or cohort["n_zero_event_removed"] != len(zero)
+            or cohort["n_excluded"] != len(failed)
+            or len(failed) > len(pool) * data.s7.FAIL_CLOSED_MAX_FRACTION):
+        raise ValueError("Phase-1 mask does not partition the eligible token pool")
+    return pool
+
+
 def run_nested_training(
     *,
     records: Sequence[Mapping],
@@ -238,7 +253,7 @@ def run_nested_training(
             )
         token_receipt = data.validate_complete_token_aggregate_receipt(
             token_aggregate_receipt,
-            expected_ids=ids,
+            expected_ids=token_pool_ids(ids, phase1_result),
             token_inputs_by_id=token_inputs_by_id,
         )
     missing = set(ids) - set(labels_by_id)
@@ -475,7 +490,7 @@ def train_final_models(
             )
         token_receipt = data.validate_complete_token_aggregate_receipt(
             token_aggregate_receipt,
-            expected_ids=ids,
+            expected_ids=token_pool_ids(ids, phase1_result),
             token_inputs_by_id=token_inputs_by_id,
         )
     inputs, _p1_scores, _b0_scores = data.build_final_inputs(
