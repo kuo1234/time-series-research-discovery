@@ -52,6 +52,8 @@ def render_chart_png(
     *,
     width: int,
     height: int,
+    y_range: tuple[float, float] | None = None,
+    index_offset: int | None = None,
 ) -> bytes:
     """Render fixed-size overview/crop PNG bytes without labels or timestamps.
 
@@ -78,6 +80,8 @@ def render_chart_png(
 
     low = float(np.min(data))
     high = float(np.max(data))
+    if y_range is not None:
+        low, high = y_range
     if high <= low:
         padding = max(abs(low) * 0.05, 1.0)
         low, high = low - padding, high + padding
@@ -117,6 +121,12 @@ def render_chart_png(
         draw.line(trace_points, fill=TRACE, width=1)
 
     draw.rectangle((left, top, right, bottom), outline=AXIS, width=1)
+    if index_offset is not None:
+        for i in range(5):
+            index = round((len(data) - 1) * i / 4)
+            x = _pixel_x(index, len(data), left, right)
+            draw.line((x, bottom, x, bottom + 5), fill=AXIS)
+            draw.text((x, bottom + 8), str(index_offset + index), anchor="mt", fill=AXIS, font=font)
     buffer = BytesIO()
     image.save(buffer, format="PNG", optimize=False, compress_level=9)
     return buffer.getvalue()

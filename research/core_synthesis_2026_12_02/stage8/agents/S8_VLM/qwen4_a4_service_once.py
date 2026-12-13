@@ -296,7 +296,7 @@ def check_owned_files() -> dict:
         timeout=15,
     ).stdout.strip()
     cert_text = run(["openssl", "x509", "-in", str(CERT_PATH), "-noout", "-ext", "subjectAltName"], timeout=15).stdout
-    if "IP Address:192.168.65.11" not in cert_text:
+    if f"IP Address:{HOST}" not in cert_text:
         raise RuntimeError("self-signed TLS certificate is missing the bound IP SAN")
     return {
         "api_key_file": str(KEY_PATH),
@@ -382,7 +382,7 @@ def build_startup_receipt(image: dict, snapshot: dict, files: dict, pre: dict) -
             "offline_mode": True,
             "restart_policy": "no",
         },
-        "source_ip_expected_from_lab2": "140.116.82.35",
+        "source_ip_expected_from_lab2": "140.116.82.35" if HOST != "127.0.0.1" else None,
     }
 
 
@@ -602,9 +602,9 @@ def prepare_credentials() -> int:
                 "-days",
                 "2",
                 "-subj",
-                "/CN=192.168.65.11",
+                f"/CN={HOST}",
                 "-addext",
-                "subjectAltName=IP:192.168.65.11",
+                f"subjectAltName=IP:{HOST}",
             ],
             timeout=60,
         )

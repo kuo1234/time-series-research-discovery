@@ -1,0 +1,1297 @@
+{
+  "metrics": {
+    "候選 AP": {
+      "groups": 24,
+      "packets": 36,
+      "estimates": {
+        "PCW": {
+          "mean": 0.810109749788403,
+          "ci95": [
+            0.7111703527399214,
+            0.8940744482839752
+          ]
+        },
+        "OLD": {
+          "mean": 0.7775353599743496,
+          "ci95": [
+            0.6610812686050636,
+            0.8791496648643875
+          ]
+        },
+        "NEW": {
+          "mean": 0.7508703801926767,
+          "ci95": [
+            0.6313312285682762,
+            0.8545648995816573
+          ]
+        },
+        "NEW − OLD": {
+          "mean": -0.026664979781673027,
+          "ci95": [
+            -0.08515913351995803,
+            0.02271811022238303
+          ]
+        }
+      }
+    },
+    "T2 補漏 AP": {
+      "groups": 15,
+      "packets": 18,
+      "estimates": {
+        "PCW": {
+          "mean": 0.49420938313060453,
+          "ci95": [
+            0.3730932980701956,
+            0.6081155392962558
+          ]
+        },
+        "OLD": {
+          "mean": 0.5609918257274865,
+          "ci95": [
+            0.42850517776976116,
+            0.6876347825388164
+          ]
+        },
+        "NEW": {
+          "mean": 0.5654211854823309,
+          "ci95": [
+            0.4169037281324627,
+            0.709664505642324
+          ]
+        },
+        "NEW − OLD": {
+          "mean": 0.004429359754844512,
+          "ci95": [
+            -0.05494389077950366,
+            0.0894060926921903
+          ]
+        }
+      }
+    },
+    "唯一事件召回差（對 B0）": {
+      "groups": 48,
+      "packets": 64,
+      "estimates": {
+        "PCW": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "OLD": {
+          "mean": -0.017351517494713645,
+          "ci95": [
+            -0.08679357224083362,
+            0.041621388870450166
+          ]
+        },
+        "NEW": {
+          "mean": -0.018650537467514106,
+          "ci95": [
+            -0.08054518429622057,
+            0.03375008484932786
+          ]
+        },
+        "NEW − OLD": {
+          "mean": -0.0012990199728004602,
+          "ci95": [
+            -0.033797164894725874,
+            0.026809647274586297
+          ]
+        }
+      }
+    }
+  },
+  "paired_rows": {
+    "候選 AP": [
+      {
+        "pid": "S8P-943d0bff60224e53",
+        "group": "G520d60c9514c",
+        "values": [
+          0.8333333333333333,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "pid": "S8P-91a4f9835f389666",
+        "group": "Ga0a2572901d0",
+        "values": [
+          0.6428571428571428,
+          1.0,
+          0.2222222222222222
+        ]
+      },
+      {
+        "pid": "S8P-0814fdb55f583ae2",
+        "group": "G944ce074e7cb",
+        "values": [
+          0.8666666666666666,
+          0.42857142857142855,
+          0.42857142857142855
+        ]
+      },
+      {
+        "pid": "S8P-56483321dba60acb",
+        "group": "G5161d34d3ae2",
+        "values": [
+          0.978689167974882,
+          0.980952380952381,
+          0.9904761904761904
+        ]
+      },
+      {
+        "pid": "S8P-117113eee60afaaa",
+        "group": "Ga0a2572901d0",
+        "values": [
+          0.49707602339181284,
+          0.75,
+          0.75
+        ]
+      },
+      {
+        "pid": "S8P-f8492c304db70b69",
+        "group": "Ga0a2572901d0",
+        "values": [
+          0.5,
+          0.25,
+          0.047619047619047616
+        ]
+      },
+      {
+        "pid": "S8P-90a9e350c9434551",
+        "group": "Ge07b5e763b48",
+        "values": [
+          0.9750688705234162,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "pid": "S8P-32a4755d1bdbfcda",
+        "group": "G19df16fbbaf4",
+        "values": [
+          1.0,
+          1.0,
+          0.8888888888888888
+        ]
+      },
+      {
+        "pid": "S8P-527582a859f4bbf7",
+        "group": "G19df16fbbaf4",
+        "values": [
+          0.9739334195216548,
+          0.9754901960784315,
+          0.8823529411764706
+        ]
+      },
+      {
+        "pid": "S8P-3a3197a5eee0a3db",
+        "group": "Gc352ae3fb343",
+        "values": [
+          0.9339761248852159,
+          0.9385330578512396,
+          0.986013986013986
+        ]
+      },
+      {
+        "pid": "S8P-c88697679315a1f4",
+        "group": "G520d60c9514c",
+        "values": [
+          1.0,
+          0.42857142857142855,
+          0.42857142857142855
+        ]
+      },
+      {
+        "pid": "S8P-540f4661ee929e2c",
+        "group": "G2aff4b3a2dbd",
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "pid": "S8P-e906701f32bc2423",
+        "group": "G1aff5f813da5",
+        "values": [
+          0.976190476190476,
+          0.976190476190476,
+          0.9583333333333333
+        ]
+      },
+      {
+        "pid": "S8P-b4a5e8f45de9c83f",
+        "group": "G4d51767a5f65",
+        "values": [
+          0.6739751486582465,
+          0.6764705882352942,
+          0.6764705882352942
+        ]
+      },
+      {
+        "pid": "S8P-fd7e9cf5908e9d54",
+        "group": "Gd66eef648e0e",
+        "values": [
+          0.9336937635014558,
+          0.9796597633136095,
+          0.9796597633136095
+        ]
+      },
+      {
+        "pid": "S8P-91d8974ed3a5ad32",
+        "group": "G21ac3806a70a",
+        "values": [
+          0.6445421245421246,
+          0.8625,
+          1.0
+        ]
+      },
+      {
+        "pid": "S8P-20b986186f3e2cc3",
+        "group": "G19df16fbbaf4",
+        "values": [
+          0.991245056235323,
+          0.8823529411764706,
+          0.8823529411764706
+        ]
+      },
+      {
+        "pid": "S8P-57722d7cd1c8a09a",
+        "group": "G520d60c9514c",
+        "values": [
+          1.0,
+          0.42857142857142855,
+          0.42857142857142855
+        ]
+      },
+      {
+        "pid": "S8P-ca63db69cfb50364",
+        "group": "G520d60c9514c",
+        "values": [
+          1.0,
+          0.75,
+          0.75
+        ]
+      },
+      {
+        "pid": "S8P-82a40d0522d1c66a",
+        "group": "G97c9289ff31b",
+        "values": [
+          0.9107142857142857,
+          0.6666666666666666,
+          0.5833333333333333
+        ]
+      },
+      {
+        "pid": "S8P-69aef93c9b3117da",
+        "group": "G520d60c9514c",
+        "values": [
+          0.9999999999999999,
+          0.7084615384615385,
+          0.7692307692307693
+        ]
+      },
+      {
+        "pid": "S8P-bbf54b20188003cb",
+        "group": "Ga0ea269c4484",
+        "values": [
+          0.9999999999999999,
+          0.9999999999999999,
+          1.0
+        ]
+      },
+      {
+        "pid": "S8P-173d82a10ad92d16",
+        "group": "G547f35ef0a44",
+        "values": [
+          0.6468253968253967,
+          0.8690476190476191,
+          0.8214285714285715
+        ]
+      },
+      {
+        "pid": "S8P-06743a866e3b3b0d",
+        "group": "G5eedb2320f61",
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "pid": "S8P-d8de296a1b1a4d91",
+        "group": "G29edd7fde60d",
+        "values": [
+          0.9194444444444445,
+          0.9149911816578483,
+          0.8907828282828283
+        ]
+      },
+      {
+        "pid": "S8P-0e99e939433aa5a6",
+        "group": "G8fe124588bb3",
+        "values": [
+          0.5,
+          1.0,
+          0.5
+        ]
+      },
+      {
+        "pid": "S8P-de77dba7a4d6bab7",
+        "group": "G7e65bf7ffada",
+        "values": [
+          0.49999999999999994,
+          0.22507122507122507,
+          0.18803418803418803
+        ]
+      },
+      {
+        "pid": "S8P-82495e9f0b858135",
+        "group": "Gcb4dcb86b304",
+        "values": [
+          0.9599679345422379,
+          0.985645933014354,
+          0.978468899521531
+        ]
+      },
+      {
+        "pid": "S8P-b309260f1e4e4c4c",
+        "group": "G31f44a97a641",
+        "values": [
+          0.9087301587301586,
+          0.9821428571428571,
+          0.9196428571428571
+        ]
+      },
+      {
+        "pid": "S8P-0b91d025c7deba72",
+        "group": "G520d60c9514c",
+        "values": [
+          0.91282808179093,
+          0.8364527629233511,
+          0.8714285714285714
+        ]
+      },
+      {
+        "pid": "S8P-6c5f12a74d3c449f",
+        "group": "G35ebee3d2655",
+        "values": [
+          1.0,
+          0.12,
+          0.8333333333333333
+        ]
+      },
+      {
+        "pid": "S8P-a676840139b70184",
+        "group": "Gf7752f880542",
+        "values": [
+          0.037037037037037035,
+          0.03125,
+          0.03125
+        ]
+      },
+      {
+        "pid": "S8P-a398a485472a17bf",
+        "group": "G35ebee3d2655",
+        "values": [
+          0.7,
+          0.3333333333333333,
+          0.6666666666666666
+        ]
+      },
+      {
+        "pid": "S8P-063c4eea4a98e4b1",
+        "group": "G35ebee3d2655",
+        "values": [
+          0.8026315789473684,
+          0.16,
+          0.16
+        ]
+      },
+      {
+        "pid": "S8P-66dd752348329c40",
+        "group": "G7c2ef658811c",
+        "values": [
+          0.802473716759431,
+          0.4701982228298017,
+          0.5659774436090225
+        ]
+      },
+      {
+        "pid": "S8P-b531c4c9a7d008d4",
+        "group": "G35ebee3d2655",
+        "values": [
+          0.625,
+          0.8333333333333333,
+          0.7
+        ]
+      }
+    ],
+    "T2 補漏 AP": [
+      {
+        "pid": "S8P-56483321dba60acb",
+        "group": "G5161d34d3ae2",
+        "values": [
+          0.7027657527657527,
+          0.9722222222222222,
+          1.0
+        ]
+      },
+      {
+        "pid": "S8P-90a9e350c9434551",
+        "group": "Ge07b5e763b48",
+        "values": [
+          0.19642857142857142,
+          0.5,
+          0.3333333333333333
+        ]
+      },
+      {
+        "pid": "S8P-32a4755d1bdbfcda",
+        "group": "G19df16fbbaf4",
+        "values": [
+          0.8541666666666666,
+          0.5833333333333333,
+          0.5714285714285714
+        ]
+      },
+      {
+        "pid": "S8P-527582a859f4bbf7",
+        "group": "G19df16fbbaf4",
+        "values": [
+          0.7101190476190476,
+          0.6498397435897436,
+          0.6153846153846154
+        ]
+      },
+      {
+        "pid": "S8P-3a3197a5eee0a3db",
+        "group": "Gc352ae3fb343",
+        "values": [
+          0.42329004329004327,
+          0.6083333333333334,
+          0.6428571428571429
+        ]
+      },
+      {
+        "pid": "S8P-b4a5e8f45de9c83f",
+        "group": "G4d51767a5f65",
+        "values": [
+          0.3122751906962433,
+          0.37037037037037035,
+          0.37037037037037035
+        ]
+      },
+      {
+        "pid": "S8P-700d5d99f5654ee8",
+        "group": "Gd9d259444c60",
+        "values": [
+          0.7230586057675841,
+          0.7633272775239534,
+          0.7639154704944178
+        ]
+      },
+      {
+        "pid": "S8P-fd7e9cf5908e9d54",
+        "group": "Gd66eef648e0e",
+        "values": [
+          0.32000000000000006,
+          0.41888888888888887,
+          0.40222222222222226
+        ]
+      },
+      {
+        "pid": "S8P-20b986186f3e2cc3",
+        "group": "G19df16fbbaf4",
+        "values": [
+          0.5694113292619147,
+          0.5555555555555556,
+          0.5555555555555556
+        ]
+      },
+      {
+        "pid": "S8P-69aef93c9b3117da",
+        "group": "G520d60c9514c",
+        "values": [
+          0.902857142857143,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "pid": "S8P-173d82a10ad92d16",
+        "group": "G547f35ef0a44",
+        "values": [
+          0.6875,
+          0.7986111111111112,
+          0.7986111111111112
+        ]
+      },
+      {
+        "pid": "S8P-d8de296a1b1a4d91",
+        "group": "G29edd7fde60d",
+        "values": [
+          0.7159090909090909,
+          0.8409090909090909,
+          0.8333333333333334
+        ]
+      },
+      {
+        "pid": "S8P-82495e9f0b858135",
+        "group": "Gcb4dcb86b304",
+        "values": [
+          0.10833333333333334,
+          0.10427807486631016,
+          0.10427807486631016
+        ]
+      },
+      {
+        "pid": "S8P-b309260f1e4e4c4c",
+        "group": "G31f44a97a641",
+        "values": [
+          0.45,
+          0.5,
+          0.3333333333333333
+        ]
+      },
+      {
+        "pid": "S8P-0b91d025c7deba72",
+        "group": "G520d60c9514c",
+        "values": [
+          0.5154892726321298,
+          0.5831501831501831,
+          0.4107142857142857
+        ]
+      },
+      {
+        "pid": "S8P-a676840139b70184",
+        "group": "Gf7752f880542",
+        "values": [
+          0.05,
+          0.04,
+          0.04
+        ]
+      },
+      {
+        "pid": "S8P-875817969e00d9d4",
+        "group": "G6c12a2aedb78",
+        "values": [
+          0.7198412698412698,
+          0.8601190476190477,
+          0.8229166666666666
+        ]
+      },
+      {
+        "pid": "S8P-66dd752348329c40",
+        "group": "G7c2ef658811c",
+        "values": [
+          0.5833333333333333,
+          0.5,
+          1.0
+        ]
+      }
+    ],
+    "唯一事件召回差（對 B0）": [
+      {
+        "pid": "S8P-943d0bff60224e53",
+        "group": "G520d60c9514c",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-91a4f9835f389666",
+        "group": "Ga0a2572901d0",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-f6c0da7444711275",
+        "group": "G520d60c9514c",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-0814fdb55f583ae2",
+        "group": "G944ce074e7cb",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-779a74eb6033a855",
+        "group": "G7987ed6343de",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-56483321dba60acb",
+        "group": "G5161d34d3ae2",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-117113eee60afaaa",
+        "group": "Ga0a2572901d0",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-f8492c304db70b69",
+        "group": "Ga0a2572901d0",
+        "values": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      {
+        "pid": "S8P-90a9e350c9434551",
+        "group": "Ge07b5e763b48",
+        "values": [
+          0.0,
+          -0.25,
+          -0.25
+        ]
+      },
+      {
+        "pid": "S8P-32a4755d1bdbfcda",
+        "group": "G19df16fbbaf4",
+        "values": [
+          0.0,
+          -0.16666666666666666,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-527582a859f4bbf7",
+        "group": "G19df16fbbaf4",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-3a3197a5eee0a3db",
+        "group": "Gc352ae3fb343",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-c88697679315a1f4",
+        "group": "G520d60c9514c",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-2bc967a34cea403c",
+        "group": "G2314ac7baef7",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-540f4661ee929e2c",
+        "group": "G2aff4b3a2dbd",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-3b7550bdb1e94539",
+        "group": "Gd41f220d64f0",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-6ec36e66e36b6b59",
+        "group": "G1759722161e7",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-e906701f32bc2423",
+        "group": "G1aff5f813da5",
+        "values": [
+          0.0,
+          -0.25,
+          -0.25
+        ]
+      },
+      {
+        "pid": "S8P-95ecf5bac71a43a8",
+        "group": "Gb9062f4f31e0",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-b4a5e8f45de9c83f",
+        "group": "G4d51767a5f65",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-700d5d99f5654ee8",
+        "group": "Gd9d259444c60",
+        "values": [
+          0.0,
+          0.07692307692307693,
+          0.15384615384615385
+        ]
+      },
+      {
+        "pid": "S8P-fd7e9cf5908e9d54",
+        "group": "Gd66eef648e0e",
+        "values": [
+          0.0,
+          -0.06666666666666667,
+          -0.06666666666666667
+        ]
+      },
+      {
+        "pid": "S8P-0ab3eedfff2ee250",
+        "group": "Gf48cac19acde",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-3e00f15ed3806a0f",
+        "group": "Gc11761ef402d",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-91d8974ed3a5ad32",
+        "group": "G21ac3806a70a",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-4709ed0ddcc063ad",
+        "group": "G07cc60e668f5",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-842850d1fbbaeeb1",
+        "group": "G14c2ea146d6c",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-7679bd407fa88371",
+        "group": "G944ce074e7cb",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-c958015a602f2908",
+        "group": "Gd11c985ccd0b",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-20b986186f3e2cc3",
+        "group": "G19df16fbbaf4",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-57722d7cd1c8a09a",
+        "group": "G520d60c9514c",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-ca63db69cfb50364",
+        "group": "G520d60c9514c",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-9eae808938f2689d",
+        "group": "Gdcfc624add3b",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-82a40d0522d1c66a",
+        "group": "G97c9289ff31b",
+        "values": [
+          0.0,
+          -0.6666666666666666,
+          -0.3333333333333333
+        ]
+      },
+      {
+        "pid": "S8P-69aef93c9b3117da",
+        "group": "G520d60c9514c",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-bbf54b20188003cb",
+        "group": "Ga0ea269c4484",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-173d82a10ad92d16",
+        "group": "G547f35ef0a44",
+        "values": [
+          0.0,
+          0.3333333333333333,
+          0.3333333333333333
+        ]
+      },
+      {
+        "pid": "S8P-06743a866e3b3b0d",
+        "group": "G5eedb2320f61",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-d8de296a1b1a4d91",
+        "group": "G29edd7fde60d",
+        "values": [
+          0.0,
+          0.2,
+          0.2
+        ]
+      },
+      {
+        "pid": "S8P-426da5f895d3c99b",
+        "group": "G6176f5ed4b55",
+        "values": [
+          0.0,
+          0.032520325203252036,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-4217272e10e528b3",
+        "group": "G0156fd66139d",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-0e99e939433aa5a6",
+        "group": "G8fe124588bb3",
+        "values": [
+          0.0,
+          0.5,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-04bb0484eebabfbc",
+        "group": "G6176f5ed4b55",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-26de9afacc9df9e4",
+        "group": "Gdc06a0601b3f",
+        "values": [
+          0.0,
+          0.003336113427856547,
+          0.003336113427856547
+        ]
+      },
+      {
+        "pid": "S8P-de77dba7a4d6bab7",
+        "group": "G7e65bf7ffada",
+        "values": [
+          0.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      {
+        "pid": "S8P-82495e9f0b858135",
+        "group": "Gcb4dcb86b304",
+        "values": [
+          0.0,
+          -0.25,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-b309260f1e4e4c4c",
+        "group": "G31f44a97a641",
+        "values": [
+          0.0,
+          0.3333333333333333,
+          0.3333333333333333
+        ]
+      },
+      {
+        "pid": "S8P-0b91d025c7deba72",
+        "group": "G520d60c9514c",
+        "values": [
+          0.0,
+          0.0,
+          -0.08333333333333333
+        ]
+      },
+      {
+        "pid": "S8P-103e73a6e388573c",
+        "group": "G67c606680f81",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-6c5f12a74d3c449f",
+        "group": "G35ebee3d2655",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-a676840139b70184",
+        "group": "Gf7752f880542",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-3f2db6b0c8602e4c",
+        "group": "Gab7e2ec51cf0",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-9571ebd4bcbc559a",
+        "group": "G5b45fe605446",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-875817969e00d9d4",
+        "group": "G6c12a2aedb78",
+        "values": [
+          0.0,
+          -0.16666666666666666,
+          -0.16666666666666666
+        ]
+      },
+      {
+        "pid": "S8P-a398a485472a17bf",
+        "group": "G35ebee3d2655",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-063c4eea4a98e4b1",
+        "group": "G35ebee3d2655",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-66dd752348329c40",
+        "group": "G7c2ef658811c",
+        "values": [
+          0.0,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "pid": "S8P-4b6ff1fa180de043",
+        "group": "Gf7752f880542",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-dd223f3bd768fd94",
+        "group": "Gbb66b21c8a1a",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-0593458b9205a1da",
+        "group": "G094ffa396c20",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-5905c8f2f00d00bb",
+        "group": "G1f1c83256d44",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-fdd7e31319112e6d",
+        "group": "Gab7289a101b5",
+        "values": [
+          0.0,
+          -0.007169970476592155,
+          -0.007169970476592155
+        ]
+      },
+      {
+        "pid": "S8P-b531c4c9a7d008d4",
+        "group": "G35ebee3d2655",
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "pid": "S8P-5a9a3e03cab5376b",
+        "group": "Ge656f4c79b81",
+        "values": [
+          0.0,
+          -0.08333333333333333,
+          0.0
+        ]
+      }
+    ]
+  },
+  "repeated": {
+    "OLD": [
+      {
+        "pid": "S8P-540f4661ee929e2c",
+        "scores_equal": false,
+        "ids_equal": true,
+        "jaccard": 1.0
+      },
+      {
+        "pid": "S8P-3e00f15ed3806a0f",
+        "scores_equal": true,
+        "ids_equal": true,
+        "jaccard": 1.0
+      },
+      {
+        "pid": "S8P-9eae808938f2689d",
+        "scores_equal": true,
+        "ids_equal": true,
+        "jaccard": 1.0
+      },
+      {
+        "pid": "S8P-06743a866e3b3b0d",
+        "scores_equal": true,
+        "ids_equal": true,
+        "jaccard": 1.0
+      },
+      {
+        "pid": "S8P-de77dba7a4d6bab7",
+        "scores_equal": false,
+        "ids_equal": true,
+        "jaccard": 1.0
+      },
+      {
+        "pid": "S8P-103e73a6e388573c",
+        "scores_equal": true,
+        "ids_equal": true,
+        "jaccard": 1.0
+      },
+      {
+        "pid": "S8P-a398a485472a17bf",
+        "scores_equal": false,
+        "ids_equal": true,
+        "jaccard": 1.0
+      },
+      {
+        "pid": "S8P-063c4eea4a98e4b1",
+        "scores_equal": true,
+        "ids_equal": true,
+        "jaccard": 1.0
+      }
+    ],
+    "NEW": [
+      {
+        "pid": "S8P-540f4661ee929e2c",
+        "scores_equal": false,
+        "ids_equal": true,
+        "jaccard": 1.0
+      },
+      {
+        "pid": "S8P-3e00f15ed3806a0f",
+        "scores_equal": true,
+        "ids_equal": true,
+        "jaccard": 1.0
+      },
+      {
+        "pid": "S8P-9eae808938f2689d",
+        "scores_equal": true,
+        "ids_equal": true,
+        "jaccard": 1.0
+      },
+      {
+        "pid": "S8P-06743a866e3b3b0d",
+        "scores_equal": true,
+        "ids_equal": true,
+        "jaccard": 1.0
+      },
+      {
+        "pid": "S8P-de77dba7a4d6bab7",
+        "scores_equal": true,
+        "ids_equal": true,
+        "jaccard": 1.0
+      },
+      {
+        "pid": "S8P-103e73a6e388573c",
+        "scores_equal": true,
+        "ids_equal": true,
+        "jaccard": 1.0
+      },
+      {
+        "pid": "S8P-a398a485472a17bf",
+        "scores_equal": true,
+        "ids_equal": true,
+        "jaccard": 1.0
+      },
+      {
+        "pid": "S8P-063c4eea4a98e4b1",
+        "scores_equal": true,
+        "ids_equal": true,
+        "jaccard": 1.0
+      }
+    ]
+  },
+  "calls": 144,
+  "fallbacks": 0,
+  "bootstrap_seed": 104,
+  "replicates": 10000,
+  "max_context": 9738,
+  "shutdown": {
+    "container_found": true,
+    "container_removed": true,
+    "container_stopped": true,
+    "host_bind": "127.0.0.1:8000",
+    "mem_available_after_stop_gib": 101.753,
+    "mem_available_before_start_gib": 99.258,
+    "memory_reclaimed_relative_to_prestart": true,
+    "port": 8000,
+    "port_closed": true,
+    "service_gpu_processes_gone": true,
+    "stopped_at_local": "2026-12-13T23:25:56+08:00"
+  },
+  "prompt": "You are a time-series anomaly detection analyst. Each candidate is a time interval [start,end). The whole-series chart shows global patterns and marked candidates. Each local chart highlights one interval with surrounding context. Compare shape and dynamics to normal patterns, not just amplitude. candidate_id links the interval and crop; evidence_id identifies its measurements. reference_n counts finite samples in the surrounding context (up to 240 points on each side, excluding the interval). reference_median is its typical level, reference_mad the median absolute deviation, reference_iqr the interquartile range. max_abs_robust_z is the largest absolute departure inside the interval from that median, scaled by 1.4826*MAD (IQR/1.349 if MAD is zero). Larger means more extreme, not necessarily anomalous. missing_fraction is the missing share inside the interval. Null means unavailable. Score every candidate from 0 (normal) to 10 (clearly anomalous). Return only a JSON object mapping each supplied candidate ID exactly once to its integer score."
+}
