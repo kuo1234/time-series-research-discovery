@@ -167,12 +167,12 @@ def load_formal(status):
             b0[sid] = scores["B0"]
             record = loader(sid)
             raw[sid], labels[sid] = record["x"].reshape(-1), record["label"].reshape(-1)
-    return rows, items, labels, raw, b0, receipt, p2.DEFAULT_RECIPE, metrics.module
+    return rows, items, labels, raw, b0, receipt, p2.DEFAULT_RECIPE, metrics.module, phase1
 
 
 def execute(root, dry, report):
     counts = route.counts()
-    report("P4_WAITING_P2", parameters=counts, incart="NOT_RUN; A8 guard unavailable")
+    report("P4_WAITING_P2", parameters=counts, incart="NOT_MET_UNAVAILABLE")
     status = wait_p2(root / "upstream/STATUS.json" if dry else P2_STATUS)
     report("P4_CHECK_INPUTS", p2_oof_path=status["oof_predictions_path"])
     if dry:
@@ -180,31 +180,35 @@ def execute(root, dry, report):
         inputs = load_fixture(root, status)
     else:
         inputs = load_formal(status)
-    rows, items, labels, raw, b0, receipt, recipe, harness = inputs
+    rows, items, labels, raw, b0, receipt, recipe, harness, phase1 = inputs
     with np.load(status["oof_predictions_path"], allow_pickle=False) as z:
         baseline = dict(z)
     require(set(baseline) == set(items) and all(
         v.shape == (items[s].length,) and np.isfinite(v).all() for s, v in baseline.items()),
         "invalid P2 predictions")
     audit = route.partitions(rows, items, labels, receipt, recipe)
+    references = route.select_references(rows, phase1)
+    save(root / "reference_choices.json", references)
     save(root / "input_identity.json", dict(folds=audit, token_pool=receipt["token_aggregate_receipt"],
          experts=route.EXPERTS, recipe=recipe.receipt(), parameters=counts,
          seeds=pipe.SEEDS, expected_changes=["expert_set", "context_width"]))
     device = torch.device("cpu" if dry else "cuda")
-    predictions, gates = {}, {}
+    scores, gates = {"B0": b0, "P2": baseline}, {}
+    folders = {route.ARM: root, route.SERIES: root / route.SERIES}
     with reservation(dry) as guard:
-        for split in audit:
-            name = f"fold_{split['fold']}"
-            report("P4_NESTED", split=name)
-            pred, weights, _ = route.fit_split(root / name, name, rows, split["test_ids"],
-                                              labels, items, recipe, device, guard)
-            require(not predictions.keys() & pred.keys(), "duplicate OOF predictions")
-            predictions.update(pred)
-            gates.update(weights)
-        path = root / "P4-ROUTE.npz"
-        pipe._save_score(path, predictions)
-        pipe._save_score(root / "gate_weights.npz", gates)
-        report("P4_EVALUATING", oof_predictions_path=str(path), split=None)
+        for arm, folder in folders.items():
+            scores[arm], gates[arm] = {}, {}
+            for split in audit:
+                name = f"fold_{split['fold']}"
+                report("P4_NESTED", split=name, arm=arm)
+                pred, weights, _ = route.fit_split(folder / name, name, rows, split["test_ids"],
+                                                  labels, items, recipe, device, guard, arm)
+                require(not scores[arm].keys() & pred.keys(), "duplicate OOF predictions")
+                scores[arm].update(pred)
+                gates[arm].update(weights)
+            pipe._save_score(root / f"{arm}.npz", scores[arm])
+            pipe._save_score(folder / "gate_weights.npz", gates[arm])
+        report("P4_EVALUATING", oof_predictions_path=str(root / "P4-ROUTE.npz"), split=None, arm=None)
 
         class CheckedMetrics:
             @staticmethod
@@ -212,8 +216,7 @@ def execute(root, dry, report):
                 guard()
                 return harness.evaluate_one(*args)
 
-        result = route.evaluate(rows, {route.ARM: predictions, "B0": b0, "P2": baseline},
-                                gates, labels, raw, CheckedMetrics)
+        result = route.evaluate(rows, scores, gates, labels, raw, CheckedMetrics, references)
         if not dry:
             upstream = read(status["evaluation"])["per_id_metrics"]
             for method in ("P2", "B0"):
@@ -223,13 +226,17 @@ def execute(root, dry, report):
         path = root / "s7_p4_oof_evaluation.json"
         save(path, result)
         report("P4_FINAL", evaluation=str(path), decision=result["primary_P4_minus_P2"]["decision"])
-        _, _, models = route.fit_split(root / "final", "final", rows, [], labels, items,
-                                       recipe, device, guard)
-        for seed, file in models.items():
-            checkpoint = torch.load(file, weights_only=True, map_location="cpu")
-            require(checkpoint["seed"] == seed and checkpoint["arm"] == route.ARM, "wrong model")
-            route.Route().load_state_dict(checkpoint["state_dict"])
-    report("P4_COMPLETE", final_models=list(models.values()))
+        finals = {}
+        for arm, folder in folders.items():
+            report("P4_FINAL", arm=arm)
+            _, _, models = route.fit_split(folder / "final", "final", rows, [], labels, items,
+                                           recipe, device, guard, arm)
+            for seed, file in models.items():
+                checkpoint = torch.load(file, weights_only=True, map_location="cpu")
+                require(checkpoint["seed"] == seed and checkpoint["arm"] == arm, "wrong model")
+                route.Route(arm).load_state_dict(checkpoint["state_dict"])
+            finals[arm] = list(models.values())
+    report("P4_COMPLETE", arm=None, final_models=finals[route.ARM], final_models_by_arm=finals)
 
 
 def main():
@@ -259,6 +266,7 @@ def main():
             require(socket.gethostname().split(".")[0] in ("kuo", "spark-3994"), "kuo only")
             smoke = read(ROOT / "synthetic/STATUS.json")
             require(smoke["synthetic"] and smoke["status"] == "P4_COMPLETE"
+                    and route.SERIES in smoke["final_models_by_arm"]
                     and read(ROOT / "synthetic/checks.json")["passed"], "synthetic preflight missing")
         execute(root, dry, report)
     except BaseException as exc:

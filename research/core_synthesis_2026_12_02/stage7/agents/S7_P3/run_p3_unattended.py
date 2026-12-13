@@ -150,9 +150,12 @@ def seed_outputs(rows):
 
 
 def execute(root, dry, report):
-    report("P3_BENCHMARK")
-    preflight = jobs.benchmark(dry)
-    save(root / "preflight.json", preflight)
+    if not dry and (root / "preflight.json").exists():
+        preflight = read(root / "preflight.json")
+    else:
+        report("P3_BENCHMARK")
+        preflight = jobs.benchmark(dry)
+        save(root / "preflight.json", preflight)
     bench = preflight["batch_benchmark"]
     report("P3_BENCHMARK_MEASURED", benchmark=bench)
     if not dry:
@@ -183,7 +186,7 @@ def execute(root, dry, report):
         else:
             gates[arm] = output["gates_by_arm"]
     report("P3_EVALUATING", arm=None, oof_scores=oof,
-           incart="SKIPPED: no post-custody P2/P3 INCART predictions and D-B metrics")
+           incart="NOT_MET_UNAVAILABLE")
     evaluation = p3_eval.evaluate_oof(
         scores_by_method=scores, labels_by_id=config["labels_by_id"],
         raw_x_by_id=raw, records=config["records"], s4_metrics=metrics,

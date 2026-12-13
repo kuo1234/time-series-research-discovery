@@ -69,7 +69,10 @@ def _child(stream, label, cuda, operation):
         if cuda:
             torch.cuda.set_per_process_memory_fraction(CAP, device=0)
         check(True)
-        result = operation(check)
+        try:
+            result = ("ok", operation(check))
+        except FloatingPointError as exc:
+            result = ("FloatingPointError", str(exc))
         check(True)
         pickle.dump(result, stream, protocol=5)
         stream.flush()
@@ -92,7 +95,16 @@ def isolated(label, cuda, operation):
         if worker.exitcode:
             raise RuntimeError(f"{label}: worker exit {worker.exitcode}; see run.log")
         stream.seek(0)
-        return pickle.load(stream)
+        kind, payload = pickle.load(stream)
+        if kind == "FloatingPointError":
+            raise ChildNumericalError(f"{label}: {payload}")
+        if kind != "ok":
+            raise RuntimeError(f"{label}: invalid child response")
+        return payload
+
+
+class ChildNumericalError(FloatingPointError):
+    """Only raised for a clean child exit with an explicit numerical failure."""
 
 
 def benchmark(dry):
@@ -104,9 +116,17 @@ def benchmark(dry):
 
 def fit_once(arm, kwargs):
     label = f"{arm}/{kwargs['checkpoint_path']}"
-    result = isolated(label, kwargs["device"] == "cuda", lambda check:
-                      p3_model._train_predict_seed_once(
-                          arm=arm, runtime_check=check, **kwargs))
-    result[2]["numerical_retry_count"] = 0
-    print("finished", label, flush=True)
-    return result
+    for attempt in (1, 2):
+        print(label, "seed", kwargs["seed"], "attempt", attempt, flush=True)
+        try:
+            result = isolated(label, kwargs["device"] == "cuda", lambda check:
+                              p3_model._train_predict_seed_once(
+                                  arm=arm, runtime_check=check, **kwargs))
+        except ChildNumericalError as exc:
+            print("FloatingPointError", exc, flush=True)
+            if attempt == 2:
+                raise ChildNumericalError(f"{exc}; attempts=2") from exc
+            continue
+        result[2].update(numerical_retry_count=attempt - 1, attempt_count=attempt)
+        print("finished", label, flush=True)
+        return result

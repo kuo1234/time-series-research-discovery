@@ -17,6 +17,9 @@ import p3_eval
 import s7_p1 as s7
 
 ARM = "P4-ROUTE"
+SERIES = "P4-SERIES"
+LEN = "P4-LEN"
+DB = "database_diagnostic"
 FIXED = ("B0", "R1a", "R1b-x30", "R1b-k3", "R2", "B0__T7_k3")
 EXPERTS = (*FIXED, "APP")
 SEED = 202712132101
@@ -28,8 +31,10 @@ def require(ok, message):
 
 
 class Route(nn.Module):
-    def __init__(self):
+    def __init__(self, arm=ARM):
         super().__init__()
+        require(arm in (ARM, SERIES), "unknown trained arm")
+        self.arm = arm
         self.app = p2.P5_MODELS.APPPointModel()
         self.context_proj = nn.Linear(128, 32)
         self.gate = nn.Sequential(nn.Linear(128 + 50, 64), nn.GELU(), nn.Linear(64, 7))
@@ -45,8 +50,14 @@ class Route(nn.Module):
         hidden = self.encode_features(token)
         appearance = self.app(token).reshape(b, 15, 16).mean(-1, keepdim=True)
         context = torch.cat((stats, self.context_proj(hidden_mean)), dim=-1)
-        gate_input = torch.cat((hidden, context[:, None, :].expand(-1, 15, -1)), dim=-1)
-        weights = self.gate(gate_input).softmax(-1)
+        if self.arm == SERIES:
+            # Replace the local feature with its sequence mean (also the source
+            # of ctx32). No window-specific features reach this gate.
+            gate_input = torch.cat((hidden_mean, context), dim=-1)
+            weights = self.gate(gate_input).softmax(-1)[:, None, :].expand(-1, 15, -1)
+        else:
+            gate_input = torch.cat((hidden, context[:, None, :].expand(-1, 15, -1)), dim=-1)
+            weights = self.gate(gate_input).softmax(-1)
         experts = torch.cat((fixed, appearance), dim=-1)
         logits = (weights * experts).sum(-1)
         if not torch.isfinite(logits).all():
@@ -59,7 +70,9 @@ def counts():
         return sum(p.numel() for p in model.parameters() if p.requires_grad)
     base, route = count(p2.P2EGRModel(2)), count(Route())
     require(base == 530212 and route - base == 12 * 64 + 4 * 65, "unexpected capacity")
-    return {"P2": base, ARM: route, "delta": route - base}
+    series_count = count(Route(SERIES))
+    require(series_count == route, "capacity mismatch")
+    return {"P2": base, ARM: route, SERIES: series_count, "delta": route - base}
 
 
 def series(token, scores):
@@ -136,7 +149,7 @@ def partitions(records, items, labels, receipt, recipe):
     return audit
 
 
-def fit_once(train, test, labels, items, ctx, seed, recipe, device, guard):
+def fit_once(train, test, labels, items, ctx, seed, recipe, device, guard, arm):
     ids = [r["id"] for r in train]
     require(set(labels) == set(ids) and not set(ids).intersection(test), "held-out leakage")
     p2._set_seed(seed, device)
@@ -146,7 +159,7 @@ def fit_once(train, test, labels, items, ctx, seed, recipe, device, guard):
     refs = {}
     for s in ids:
         refs.setdefault(groups[s], []).extend((s, j) for j in range(len(items[s].tokens)))
-    model = Route().to(device)
+    model = Route(arm).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=recipe.learning_rate,
                                   weight_decay=recipe.weight_decay)
     rng = np.random.default_rng(seed)
@@ -190,24 +203,24 @@ def validate_gate(g):
             and abs(float(g.sum()) - 1) < 1e-6, "invalid seven-way gate")
 
 
-def fit_split(root, name, records, held, labels, items, recipe, device, guard):
+def fit_split(root, name, records, held, labels, items, recipe, device, guard, arm=ARM):
     train = [r for r in records if r["id"] not in held]
     y = {r["id"]: labels[r["id"]] for r in train}
     ctx, scaler = scale(y, items)
     predictions, gates, files = {}, {}, {}
     root.mkdir(parents=True)
     for seed in pipe.SEEDS:
-        print("fit", name, seed, flush=True)
+        print("fit", arm, name, seed, flush=True)
         for attempt in range(2):
             try:
-                state, pred, gate = fit_once(train, held, y, items, ctx, seed, recipe, device, guard)
+                state, pred, gate = fit_once(train, held, y, items, ctx, seed, recipe, device, guard, arm)
                 break
             except FloatingPointError:
                 if attempt:
                     raise
                 print("numerical retry", name, seed, flush=True)
         path = root / f"route_{seed}.pt"
-        torch.save(dict(state_dict=state, arm=ARM, experts=EXPERTS, seed=seed, split=name,
+        torch.save(dict(state_dict=state, arm=arm, experts=EXPERTS, seed=seed, split=name,
                         scaler=scaler, recipe=recipe.receipt(), numerical_retry_count=attempt), path)
         files[seed] = str(path)
         predictions[seed], gates[seed] = pred, gate
@@ -216,12 +229,51 @@ def fit_split(root, name, records, held, labels, items, recipe, device, guard):
     return p2.mean_seed_probabilities(predictions), p2.mean_seed_probabilities(gates), files
 
 
-def contrast(metrics, records, right, metric):
-    result = dict(left=ARM, right=right, metric=metric, strata={})
+def select_references(records, phase1):
+    """Review R13 appendix: preserve outer.oof order and expert tie order."""
+    import pandas as pd
+    import sklearn
+    from sklearn.tree import DecisionTreeRegressor
+
+    arms = ["R1a", "R1b-x30", "R1b-k3", "R2", "T7", "B0"]
+    x = pd.DataFrame(phase1["outer"]["oof"]).set_index("id", verify_integrity=True)
+    meta = pd.DataFrame(records).set_index("id", verify_integrity=True)
+    require(set(x.index) == set(meta.index) and set(x.fold) == set(range(1, 6))
+            and x.group_id.equals(meta.loc[x.index, "group_id"])
+            and x.groupby("group_id").fold.nunique().max() == 1, "reference cohort mismatch")
+    x = x.join(meta[["T", "dataset"]])
+    rows = pd.DataFrame(phase1["single_component_rows"])
+    q = rows.pivot(index="id", columns="component", values="delta_VUS-PR")
+    q = q.loc[x.index, arms[:-1]].copy()
+    q["B0"] = 0.
+    require(np.isfinite(q.values).all() and np.isfinite(x["B0_VUS-PR"]).all()
+            and (x["T"] > 0).all(), "invalid Phase 1 reference data")
+    choices = {LEN: {}, DB: {}}
+    for fold in range(1, 6):
+        tr = x.fold != fold
+        w = 1 / x[tr].groupby("group_id").fold.transform("size")
+        tree = DecisionTreeRegressor(max_depth=2, min_samples_leaf=30, random_state=104)
+        tree.fit(x.loc[tr, ["T"]], q[tr], sample_weight=w)
+        pick = tree.predict(x.loc[~tr, ["T"]]).argmax(axis=1)
+        choices[LEN].update(zip(x.index[~tr], (arms[i] for i in pick)))
+        for db, test in x[~tr].groupby("dataset"):
+            train = tr & (x.dataset == db)
+            require(train.any(), "unseen database")
+            best = q[train].groupby(x.loc[train, "group_id"]).mean().mean().idxmax()
+            choices[DB].update(dict.fromkeys(test.index, best))
+    base = x["B0_VUS-PR"]
+    metrics = {"B0": {s: {"VUS-PR": float(v)} for s,v in base.items()}}
+    for name, picked in choices.items():
+        metrics[name] = {s: {"VUS-PR": float(base.at[s] + q.at[s, picked[s]])} for s in x.index}
+    return dict(metrics=metrics, choices=choices, sklearn=sklearn.__version__)
+
+
+def contrast(metrics, records, right, metric, left=ARM):
+    result = dict(left=left, right=right, metric=metric, strata={})
     for scope in ("overall", *p3_eval.STRATA):
         groups = {r["id"]: r["group_id"] for r in records
                   if scope == "overall" or r["stratum"] == scope}
-        delta = {s: metrics[ARM][s][metric] - metrics[right][s][metric] for s in groups}
+        delta = {s: metrics[left][s][metric] - metrics[right][s][metric] for s in groups}
         summary, _ = p3_eval._group_bootstrap_summary(
             delta, {s: {"group_id": g} for s, g in groups.items()}, name=scope, seed=SEED)
         if scope == "overall":
@@ -237,7 +289,7 @@ def classify(primary):
                                       holm_passed=True).replace("P3_", "P4_")
 
 
-def evaluate(records, scores, gates, labels, raw, harness):
+def gate_summary(records, gates, labels):
     require(set(gates) == set(labels), "incomplete gate coverage")
     for gate in gates.values():
         validate_gate(gate)
@@ -246,16 +298,35 @@ def evaluate(records, scores, gates, labels, raw, harness):
         rows = [gates[r["id"]] for r in records if scope == "overall" or r["stratum"] == scope]
         require(rows, f"empty {scope}")
         means[scope] = dict(zip(EXPERTS, np.mean(rows, axis=0, dtype=np.float64).tolist()))
+    return means
+
+
+def evaluate(records, scores, gates, labels, raw, harness, references):
+    means = {arm: gate_summary(records, gates[arm], labels) for arm in (ARM, SERIES)}
     metrics = p2_eval.official_metrics_by_id(records=records, scores_by_method=scores,
         labels_by_id=labels, raw_x_by_id=raw, s4_metrics=harness)
-    primary = contrast(metrics, records, "P2", "VUS-PR")
-    secondary = contrast(metrics, records, "B0", "VUS-PR")
-    ap = {b: contrast(metrics, records, b, "AUC-PR") for b in ("P2", "B0")}
+    refs = references["metrics"]
+    for sid in labels:
+        require(abs(metrics["B0"][sid]["VUS-PR"] - refs["B0"][sid]["VUS-PR"]) < 1e-12,
+                "Phase 1 B0 mismatch")
+    joined = {**metrics, LEN: refs[LEN]}
+    pairs = [(ARM, "P2"), (ARM, SERIES), (ARM, LEN), (SERIES, "P2"),
+             (ARM, "B0"), (SERIES, "B0"), (LEN, "B0"), ("P2", "B0")]
+    contrasts = {f"{a}_minus_{b}": contrast(joined, records, b, "VUS-PR", a) for a,b in pairs}
+    primary = contrasts[f"{ARM}_minus_P2"]
+    secondary = contrasts[f"{ARM}_minus_B0"]
+    ap = {b: contrast(metrics, records, b, "AUC-PR") for b in ("P2", "B0", SERIES)}
+    ap["series_minus_P2"] = contrast(metrics, records, "P2", "AUC-PR", SERIES)
+    ap["series_minus_B0"] = contrast(metrics, records, "B0", "AUC-PR", SERIES)
     budget = p2_eval.descriptive_candidate_budget(scores_by_method=scores,
                                                   labels_by_id=labels, records=records)
     primary["decision"] = classify(primary)
     return dict(schema="s7-p4-oof-evaluation-v1", arm=ARM, cohort_n=len(records),
                 primary_P4_minus_P2=primary, secondary_P4_minus_B0=secondary,
-                AP=ap, per_id_metrics=metrics, gate_weights=means, candidate_budget_p1=budget,
+                AP=ap, per_id_metrics=joined, gate_weights=means[ARM], candidate_budget_p1=budget,
+                parameters=counts(), gates_by_arm=means, vus_pr_contrasts=contrasts,
+                length_choices=references["choices"][LEN], sklearn=references["sklearn"],
+                database_diagnostic=dict(choices=references["choices"][DB],
+                    versus_B0=contrast(refs, records, "B0", "VUS-PR", DB)),
                 multiple_comparison_adjustment="none; separate single-arm comparison after Phase 1",
                 incart_guard="NOT_MET_UNAVAILABLE", claim_scope="exposed DEV nested estimates")

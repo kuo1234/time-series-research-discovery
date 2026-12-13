@@ -69,7 +69,8 @@ def load_fixture(root, status):
     receipt = json.loads(Path(status["training_receipt"]).read_bytes())
     items = {s: route.series(tokens[s], scores[s]) for s in tokens}
     audit = route.partitions(rows, items, labels, receipt, recipe)
-    for split in audit:
+    from itertools import product
+    for arm, split in product((route.ARM, route.SERIES), audit):
         k = split["fold"]
         held = split["test_ids"]
         changed = dict(labels)
@@ -77,8 +78,8 @@ def load_fixture(root, status):
             changed[sid] = np.roll(labels[sid], 71)
         runs = []
         for i, y in enumerate((labels, changed)):
-            pred, gates, files = route.fit_split(root / f"permutation_{k}_{i}", str(k), rows,
-                held, y, items, recipe, torch.device("cpu"), lambda: None)
+            pred, gates, files = route.fit_split(root / f"permutation_{arm}_{k}_{i}", str(k), rows,
+                held, y, items, recipe, torch.device("cpu"), lambda: None, arm)
             runs.append((pred, gates, files))
         for sid in held:
             for index in (0, 1):
@@ -108,4 +109,13 @@ def load_fixture(root, status):
     pipe._write_json(root / "checks.json", dict(passed=True, folds=5, seeds=pipe.SEEDS,
                      heldout_permutation=True, nan_rejected=True, harm_first=True))
     harness = s7_a4_data.load_s4_metrics_module(route.HERE.parents[2] / "stage4/harness").module
-    return rows, items, labels, raw, {s: scores[s]["B0"] for s in scores}, receipt, recipe, harness
+    b0 = {s: scores[s]["B0"] for s in scores}
+    base = route.p2_eval.official_metrics_by_id(records=rows, scores_by_method={"B0": b0},
+        labels_by_id=labels, raw_x_by_id=raw, s4_metrics=harness)["B0"]
+    phase1 = synth.make_phase1_result(rows)
+    for row in phase1["outer"]["oof"]:
+        row["B0_VUS-PR"] = base[row["id"]]["VUS-PR"]
+    phase1["single_component_rows"] = [
+        {"id": s, "component": arm, "delta_VUS-PR": .001 * i}
+        for s in scores for i, arm in enumerate((*route.FIXED[1:5], "T7"))]
+    return rows, items, labels, raw, b0, receipt, recipe, harness, phase1
