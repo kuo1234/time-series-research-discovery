@@ -1,0 +1,13 @@
+variant,series_mean_fraction_lower,group_macro_fraction_lower,pooled_fraction_lower,n_series_with_any_mismatch_lower,series_mean_fraction_upper,group_macro_fraction_upper,pooled_fraction_upper,n_series_with_any_mismatch_upper,exact,arms
+B0,0.0023641047103310575,0.0010002945191191377,0.03335024008702529,10,0.0023641047103310575,0.0010002945191191377,0.03335024008702529,10,True,B0 B0__T7_k1 B0__T7_k3 B0__T7_k5
+R1a,0.0,0.0,0.0,0,0.0,0.0,0.0,0,True,R1a R1a__T7_k1 R1a__T7_k3 R1a__T7_k5
+sens_R1a_gap960,0.0,0.0,0.0,0,0.0,0.0,0.0,0,True,sens_R1a_gap960 sens_R1a_gap960__T7_k1 sens_R1a_gap960__T7_k3 sens_R1a_gap960__T7_k5
+R1b-x30,0.0,0.0,0.0,0,0.0,0.0,0.0,0,True,R1b-x30 R1b-x30__T7_k1 R1b-x30__T7_k3 R1b-x30__T7_k5
+sens_R1b-x30_w480,0.041070697548476594,0.042062140858326234,0.058037993479776964,27,0.041070697548476594,0.042062140858326234,0.058037993479776964,27,True,sens_R1b-x30_w480 sens_R1b-x30_w480__T7_k1 sens_R1b-x30_w480__T7_k3 sens_R1b-x30_w480__T7_k5
+sens_R1b-x30_w1920,0.0,0.0,0.0,0,0.0,0.0,0.0,0,True,sens_R1b-x30_w1920 sens_R1b-x30_w1920__T7_k1 sens_R1b-x30_w1920__T7_k3 sens_R1b-x30_w1920__T7_k5
+R1b-k3,0.0,0.0,0.0,0,0.0,0.0,0.0,0,True,R1b-k3 R1b-k3__T7_k1 R1b-k3__T7_k3 R1b-k3__T7_k5
+sens_R1b-k3_w480,0.0,0.0,0.0,0,0.0,0.0,0.0,0,True,sens_R1b-k3_w480 sens_R1b-k3_w480__T7_k1 sens_R1b-k3_w480__T7_k3 sens_R1b-k3_w480__T7_k5
+sens_R1b-k3_w1920,0.0,0.0,0.0,0,0.0,0.0,0.0,0,True,sens_R1b-k3_w1920 sens_R1b-k3_w1920__T7_k1 sens_R1b-k3_w1920__T7_k3 sens_R1b-k3_w1920__T7_k5
+R2,0.0023641047103310575,0.0010002945191191377,0.03335024008702529,10,0.17918088737201365,0.16202651515151517,0.699565874607502,105,False,R2 R2__T7_k1 R2__T7_k3 R2__T7_k5
+sens_R2_q05,0.0,0.0,0.0,0,0.005119453924914676,0.01048951048951049,0.0020571737469259185,3,False,sens_R2_q05 sens_R2_q05__T7_k1 sens_R2_q05__T7_k3 sens_R2_q05__T7_k5
+sens_R2_q20,0.0,0.0,0.0,0,0.03754266211604096,0.027972027972027972,0.031423203852070355,22,False,sens_R2_q20 sens_R2_q20__T7_k1 sens_R2_q20__T7_k3 sens_R2_q20__T7_k5

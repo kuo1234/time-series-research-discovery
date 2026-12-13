@@ -1,0 +1,10 @@
+{
+ "ended_utc": "2026-12-13T12:18:46.658558+00:00",
+ "error": null,
+ "fingerprint_sha256": "7d245d8a76102273c2d53c2bc692cee8302f54fa408fde15379322854bc8a1f4",
+ "n_metric_calls": 23609,
+ "result_json_sha256": "3199e63f85dbedfe3635835c157dfa96da678b2ed37c45e48db387bb44eb910a",
+ "run_id": "92fbc8b3d47947d8a7cef9d9842eeb2f",
+ "schema": "s7-a6-formal-run-completion-v1",
+ "status": "completed"
+}

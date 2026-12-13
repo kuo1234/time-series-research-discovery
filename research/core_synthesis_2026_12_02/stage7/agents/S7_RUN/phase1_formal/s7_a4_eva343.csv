@@ -1,0 +1,10 @@
+method,population,n_population,n_common_valid,n_excluded_common,series_mean_VUS-PR,source_group_macro_VUS-PR,n_source_groups
+B0_PCW_x30,Eva343_lineage_eligible_common_valid,343,343,0,0.6525223935678892,0.6542290706967063,267
+RAW_x30,Eva343_lineage_eligible_common_valid,343,343,0,0.5888225317529783,0.6001157577177683,267
+PCW_k3,Eva343_lineage_eligible_common_valid,343,343,0,0.5722527207267365,0.558029007362274,267
+MatrixProfile,Eva343_lineage_eligible_common_valid,343,343,0,0.34523149589969515,0.33150144205551896,267
+Sub_PCA,Eva343_lineage_eligible_common_valid,343,343,0,0.4218026014517742,0.4465166054350816,267
+discord_multiscale,Eva343_lineage_eligible_common_valid,343,343,0,0.3632040822722215,0.3475755613349127,267
+NUM_knn1_m4,Eva343_lineage_eligible_common_valid,343,343,0,0.4050758315794588,0.41391174435354816,267
+HYDRA,Eva343_lineage_eligible_common_valid,343,343,0,0.5876088504089622,0.5991989601093486,267
+Final_B0,Eva343_lineage_eligible_common_valid,343,343,0,0.6525223935678892,0.6542290706967063,267

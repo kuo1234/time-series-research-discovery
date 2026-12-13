@@ -1,0 +1,33 @@
+{
+ "bindings": {
+  "cohort_ids_sha256": "500e9bfe2b49e911bb1a3466c9ea7e299014cbaef30a6677d2b0cf8973f60525",
+  "data_manifest_sha256": "3ae502adbe19f7bc30ff7bf1d9e54b2bde1a272ca05a6052e7cfa1a8112f7616",
+  "data_receipt_sha256": "7a4f0ae120300b7b85b6aa1c0be78023bde488923c3f99ec1ac17e0cdbaec348",
+  "env_receipt_sha256": "698ae54e6f2a7d344525df2d102b70358a55d28ed005a154c72f72a54c725988",
+  "parity_inputs_sha256": "0573ed16ac2b758dbf63288d9f7047752c155ac6080c4146e1d9f3a4129a6c49",
+  "parity_json_sha256": "d12c046e0733d19119506d4afc57b75389044445bae71fdaaeb869ea628e85b8",
+  "s4_metrics_module_sha256": "accf58f95992c389a9af1653f9a59bc512613894aa754518c12f65b93302020e",
+  "s7_a4_tree_sha256": "0b056812ed577f86012eff6a66cf5172bc6eb3a7a756e19229bdc6b10d1886c4",
+  "s7_p1_tree_sha256": "08e35c1d6c1edc08a2e7b2e7e76ab1cf5b8834d9cea9da7bc0a07b703192592a",
+  "store_fingerprint_sha256": "ea1fe8188398535da1a212da0c42e0d4209710676e758207a0cb4b3c956453a0"
+ },
+ "fingerprint_sha256": "7d245d8a76102273c2d53c2bc692cee8302f54fa408fde15379322854bc8a1f4",
+ "pid": 1069325,
+ "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+ "receipts": {
+  "alias_check_record_sha256": "cba045a768615019aed4ba73af82938f212103520c5467ce9846be1ffb9a9556",
+  "data_receipt_sha256": "7a4f0ae120300b7b85b6aa1c0be78023bde488923c3f99ec1ac17e0cdbaec348",
+  "env_receipt_sha256": "698ae54e6f2a7d344525df2d102b70358a55d28ed005a154c72f72a54c725988",
+  "parity_json_sha256": "d12c046e0733d19119506d4afc57b75389044445bae71fdaaeb869ea628e85b8",
+  "run_record_sha256": "d88555448566860dc433211adcc7f8d0340e2f1d55989cfce5611fc7e8c700a9"
+ },
+ "run_id": "92fbc8b3d47947d8a7cef9d9842eeb2f",
+ "run_record_sha256": "d88555448566860dc433211adcc7f8d0340e2f1d55989cfce5611fc7e8c700a9",
+ "schema": "s7-a6-formal-run-fingerprint-v1",
+ "started_utc": "2026-12-12T08:46:40.586393+00:00",
+ "unlock": {
+  "authorized_by": "main_model",
+  "file_sha256": "fce6244f4c5ed518b02e802692a208b35c50b5f9bcfa85da2a56993dbaddf58d",
+  "issued_at": "2026-12-12T08:42:20.622185+00:00"
+ }
+}
