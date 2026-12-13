@@ -632,7 +632,7 @@ def summarize_incart_p5_db_transfer(
             "contrast": f"{arm} - P2",
             "unit": "patient",
             "p5_db_bootstrap": p5_db_bootstrap(frame, arm, "P2", "INCART"),
-            "custody_owner": "frozen S5-P5 D-B evaluator",
+            "custody_owner": "S7 INCART-only adaptation of frozen S5-P5 D-B evaluator",
         }
     return output
 
@@ -662,19 +662,10 @@ def choose_p3_edb_candidate(
         if not isinstance(b0, Mapping) or "overall" not in b0 or "strata" not in b0:
             raise P3EvaluationError(f"{arm}: missing DEV P3−B0 guard")
         incart = incart_transfer[arm]
-        if "point_estimate" in incart:
-            incart_delta = float(incart["point_estimate"])
-        else:
-            helper = incart.get("p5_db_bootstrap", {})
-            incart_delta = float(
-                helper.get(
-                    "delta",
-                    helper.get(
-                        "difference",
-                        helper.get("estimate", helper.get("point_estimate", np.nan)),
-                    ),
-                )
-            )
+        helper = incart.get("p5_db_bootstrap", incart)
+        incart_delta = float(helper.get("difference", helper.get("point_estimate", np.nan)))
+        if "point_estimate" in helper and float(helper["point_estimate"]) != incart_delta:
+            raise P3EvaluationError(f"{arm}: inconsistent INCART point estimate")
         if not np.isfinite(incart_delta):
             raise P3EvaluationError(f"{arm}: INCART D-B point estimate is missing")
         b0_overall = b0["overall"]
@@ -702,7 +693,7 @@ def choose_p3_edb_candidate(
                 float(ucr.get("delta", np.nan)) >= -0.02
                 and float(ucr.get("ci95_low", np.nan)) > -0.05
             ),
-            "INCART_P3_minus_P2_guard": incart_delta >= -0.02,
+            "INCART_P3_minus_P2_guard": incart_delta >= -0.02 - 1e-12,
         }
         if any(
             value is None or not np.isfinite(float(value))

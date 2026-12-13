@@ -589,7 +589,7 @@ def summarize_incart_p5_db_transfer(
         "contrast": "P2 - P1",
         "unit": "patient",
         "p5_db_bootstrap": summary,
-        "custody_owner": "frozen S5-P5 D-B evaluator",
+        "custody_owner": "S7 INCART-only adaptation of frozen S5-P5 D-B evaluator",
     }
 
 
