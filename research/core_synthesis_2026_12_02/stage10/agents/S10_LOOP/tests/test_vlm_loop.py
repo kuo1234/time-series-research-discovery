@@ -1,0 +1,60 @@
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import vlm_loop as vl  # noqa: E402
+
+
+def test_p_normal_from_logprobs():
+    top = [{"token": "B", "logprob": math.log(0.6)}, {"token": " A", "logprob": math.log(0.2)},
+           {"token": "C", "logprob": math.log(0.1)}]
+    assert abs(vl.p_normal_from_top_logprobs(top) - 0.75) < 1e-9
+    assert vl.p_normal_from_top_logprobs([{"token": "x", "logprob": 0.0}]) is None
+
+
+def test_request_shape():
+    r = vl.build_pointwise_request("m", [{"type": "text", "text": "hi"}])
+    assert r["max_tokens"] == 1 and r["logprobs"] and r["top_logprobs"] == 5
+    assert r["temperature"] == 0
+
+
+def test_novelty_gate():
+    mem = np.eye(4)[:2]
+    cand = np.array([[1.0, 0, 0, 0], [0, 0, 1.0, 0]])
+    assert vl.novelty_gate(cand, mem, pool_nn_median=0.5).tolist() == [False, True]
+
+
+def test_select_admissions_and_split():
+    assert vl.select_admissions({"c1": .95, "c2": .5, "c3": None}, .9) == ["c1"]
+    a, b = vl.temporal_split(1000)
+    assert a == slice(0, 500) and b == slice(500, 1000)
+
+
+def test_recall_at_budget():
+    s = np.zeros(2000)
+    s[300:340] = 5
+    s[1500:1520] = 3
+    assert vl.event_recall_at_budget(s, [(300, 340), (1500, 1520)], budget=3) == 1.0  # NMS 120 < 窗長 240：同一事件可吃掉兩格預算（與 S8 相同）
+    assert vl.event_recall_at_budget(s, [(300, 340), (1500, 1520)], budget=1) == 0.5
+
+
+def test_fuse_rank_only_changes_mask():
+    s = np.arange(10, dtype=float)
+    m = np.zeros(10, bool)
+    m[2] = True
+    out = vl.fuse_rank(s, np.ones(10), m)
+    assert out[2] > out[3]
+
+
+def test_purge_and_reinforce():
+    starts = np.arange(0, 1200, 60)
+    refs = np.arange(len(starts))
+    kept = vl.purge_refs(refs, starts, [(600, 640)])
+    gone = set(refs) - set(kept)
+    assert gone == {i for i, s in enumerate(starts) if s < 640 and s + 240 > 600}
+    assert len(vl.reinforce_refs(np.array([0, 1, 2]), [1], copies=3)) == 5
+    m = vl.fit_mask_excluding(5, [1, 3])
+    assert m.tolist() == [True, False, True, False, True]
