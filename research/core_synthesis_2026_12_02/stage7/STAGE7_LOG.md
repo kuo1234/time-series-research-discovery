@@ -205,3 +205,15 @@
   - 支持「逐欄」：ROUTE 勝過同容量、同梯度路徑的 SERIES；同一個 ROUTE 模型在推論時把逐欄權重換成序列平均，分數掉 .068。A6 的 SERIES 訓練／推論落差只有 .002。
   - 限制：相對 B0 的增益拿掉 OPPORTUNITY 後不顯著（+.017）；沒有勝過 P4-LEN；UCR 相對 B0 為 −.019，CI 下界 −.054。MSAD、OE 對照（P4-A5）尚未完成，目前不能做任何相對模型選擇或簡單平均的主張。
 - **EDB**：P4-ROUTE 路徑 (a)(b) 成立，**(c) 不成立**（UCR − B0 的 CI 下界 −.054，門檻 > −.05），所以即使 INCART 補上也不會選 P4-ROUTE。EDB 現在只剩 P3 兩臂可能成立。
+
+## 2026-12-14 22:45 P3 正式結果：兩臂都是 **`P3_NO_GAIN`**；EDB 選擇表 → **BLOCKED**（`agents/S7_RUN/phase3_formal/`、`agents/S7_RUN/S7_DECISION_P2_P3_P4.md`）
+| 比較（586 條、組等權） | 全體 Δ VUS-PR [95% CI] | UCR | Holm |
+|---|---|---|---|
+| **P3-RANK − P2** | −.0081 [−.0220, +.0055] | −.0531 [−.0916, −.0153] | raw p .254，調整後 .254 |
+| **P3-PATH − P2** | +.0140 [+.0004, +.0276] | −.0011 | raw p .045，調整後 .090，未拒絕 |
+| P3-PATH − B0 | +.0217 [−.0036, +.0470] | −.0523 [−.1018, −.0087] | |
+| 拿掉 OPPORTUNITY：RANK − P2／PATH − P2 | −.0095／+.0088 [−.0044, +.0214] | | |
+
+- 描述性 AP：P3-PATH .556、P3-RANK .538、P2 .538、P4-ROUTE .577。P1／B0 與 Phase 1 OOF 一致。
+- **EDB 選擇表（A8／A9）**：P3-RANK、P3-PATH 的 (a) 不成立；P4-ROUTE 的 (c) 不成立（UCR − B0 CI 下界 −.054）；P2、P1 不成立 → **BLOCKED，EDB 保持封存**。依原計畫不在 kuo 準備 INCART 輸入。
+- 尚在執行：P4-ROUTE+PT（PT 臂，不進 EDB）、MSAD／OE 對照（P4-A5，只影響主張範圍）、ALIGN。
