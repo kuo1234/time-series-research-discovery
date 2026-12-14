@@ -1,0 +1,266 @@
+{
+  "band_seconds": 24,
+  "channels": 8,
+  "clean_calibration_pairs": 256,
+  "clean_thresholds_99pct": {
+    "common_dtw": 0.0004259943342751413,
+    "independent_dtw": 0.0002691451533453226,
+    "independent_minus_common": -0.00011912628051092205,
+    "path_feasibility_conflict": 0.0,
+    "single_channel_residual": 0.0003356264665278493,
+    "xcorr_delay_dispersion": 0.0
+  },
+  "interpretation_note": "A single-channel acquisition delay is timing evidence but is not identified as a process fault or root cause.",
+  "kind": "synthetic_sanity_check",
+  "outcomes": {
+    "amplitude_only": {
+      "common_dtw": {
+        "alerts": 64,
+        "rate": 1.0,
+        "trials": 64
+      },
+      "independent_dtw": {
+        "alerts": 64,
+        "rate": 1.0,
+        "trials": 64
+      },
+      "independent_minus_common": {
+        "alerts": 0,
+        "rate": 0.0,
+        "trials": 64
+      },
+      "path_feasibility_conflict": {
+        "alerts": 0,
+        "rate": 0.0,
+        "trials": 64
+      },
+      "single_channel_residual": {
+        "alerts": 64,
+        "rate": 1.0,
+        "trials": 64
+      },
+      "xcorr_delay_dispersion": {
+        "alerts": 0,
+        "rate": 0.0,
+        "trials": 64
+      }
+    },
+    "clean": {
+      "common_dtw": {
+        "alerts": 3,
+        "rate": 0.046875,
+        "trials": 64
+      },
+      "independent_dtw": {
+        "alerts": 2,
+        "rate": 0.03125,
+        "trials": 64
+      },
+      "independent_minus_common": {
+        "alerts": 4,
+        "rate": 0.0625,
+        "trials": 64
+      },
+      "path_feasibility_conflict": {
+        "alerts": 0,
+        "rate": 0.0,
+        "trials": 64
+      },
+      "single_channel_residual": {
+        "alerts": 2,
+        "rate": 0.03125,
+        "trials": 64
+      },
+      "xcorr_delay_dispersion": {
+        "alerts": 0,
+        "rate": 0.0,
+        "trials": 64
+      }
+    },
+    "common_early": {
+      "common_dtw": {
+        "alerts": 64,
+        "rate": 1.0,
+        "trials": 64
+      },
+      "independent_dtw": {
+        "alerts": 64,
+        "rate": 1.0,
+        "trials": 64
+      },
+      "independent_minus_common": {
+        "alerts": 0,
+        "rate": 0.0,
+        "trials": 64
+      },
+      "path_feasibility_conflict": {
+        "alerts": 0,
+        "rate": 0.0,
+        "trials": 64
+      },
+      "single_channel_residual": {
+        "alerts": 64,
+        "rate": 1.0,
+        "trials": 64
+      },
+      "xcorr_delay_dispersion": {
+        "alerts": 0,
+        "rate": 0.0,
+        "trials": 64
+      }
+    },
+    "common_late": {
+      "common_dtw": {
+        "alerts": 64,
+        "rate": 1.0,
+        "trials": 64
+      },
+      "independent_dtw": {
+        "alerts": 64,
+        "rate": 1.0,
+        "trials": 64
+      },
+      "independent_minus_common": {
+        "alerts": 0,
+        "rate": 0.0,
+        "trials": 64
+      },
+      "path_feasibility_conflict": {
+        "alerts": 0,
+        "rate": 0.0,
+        "trials": 64
+      },
+      "single_channel_residual": {
+        "alerts": 64,
+        "rate": 1.0,
+        "trials": 64
+      },
+      "xcorr_delay_dispersion": {
+        "alerts": 0,
+        "rate": 0.0,
+        "trials": 64
+      }
+    },
+    "opposed_early_late": {
+      "common_dtw": {
+        "alerts": 64,
+        "rate": 1.0,
+        "trials": 64
+      },
+      "independent_dtw": {
+        "alerts": 64,
+        "rate": 1.0,
+        "trials": 64
+      },
+      "independent_minus_common": {
+        "alerts": 0,
+        "rate": 0.0,
+        "trials": 64
+      },
+      "path_feasibility_conflict": {
+        "alerts": 0,
+        "rate": 0.0,
+        "trials": 64
+      },
+      "single_channel_residual": {
+        "alerts": 64,
+        "rate": 1.0,
+        "trials": 64
+      },
+      "xcorr_delay_dispersion": {
+        "alerts": 64,
+        "rate": 1.0,
+        "trials": 64
+      }
+    },
+    "opposed_late_early": {
+      "common_dtw": {
+        "alerts": 64,
+        "rate": 1.0,
+        "trials": 64
+      },
+      "independent_dtw": {
+        "alerts": 64,
+        "rate": 1.0,
+        "trials": 64
+      },
+      "independent_minus_common": {
+        "alerts": 0,
+        "rate": 0.0,
+        "trials": 64
+      },
+      "path_feasibility_conflict": {
+        "alerts": 0,
+        "rate": 0.0,
+        "trials": 64
+      },
+      "single_channel_residual": {
+        "alerts": 64,
+        "rate": 1.0,
+        "trials": 64
+      },
+      "xcorr_delay_dispersion": {
+        "alerts": 64,
+        "rate": 1.0,
+        "trials": 64
+      }
+    },
+    "single_sensor_measurement_delay": {
+      "common_dtw": {
+        "alerts": 64,
+        "rate": 1.0,
+        "trials": 64
+      },
+      "independent_dtw": {
+        "alerts": 64,
+        "rate": 1.0,
+        "trials": 64
+      },
+      "independent_minus_common": {
+        "alerts": 0,
+        "rate": 0.0,
+        "trials": 64
+      },
+      "path_feasibility_conflict": {
+        "alerts": 0,
+        "rate": 0.0,
+        "trials": 64
+      },
+      "single_channel_residual": {
+        "alerts": 64,
+        "rate": 1.0,
+        "trials": 64
+      },
+      "xcorr_delay_dispersion": {
+        "alerts": 64,
+        "rate": 1.0,
+        "trials": 64
+      }
+    }
+  },
+  "path_tolerances_95pct": [
+    0.038417648032521096,
+    0.038368478483009394,
+    0.03821762655366845,
+    0.038151634199273365,
+    0.038238739742870065,
+    0.03897599510406491,
+    0.03869514257014309,
+    0.03779337963274193
+  ],
+  "pre_registered_sanity_criteria": {
+    "amplitude_only_conflict_alert_rate_max": 0.1,
+    "common_early_late_conflict_alert_rate_max": 0.1,
+    "opposite_group_shift_detection_rate_min": 0.9
+  },
+  "sanity_summary": {
+    "max_amplitude_only_conflict_alert_rate": 0.0,
+    "max_common_shift_conflict_alert_rate": 0.0,
+    "min_opposed_shift_conflict_detection_rate": 0.0,
+    "passed": false
+  },
+  "seed": 116,
+  "study": "S11_CLOCK",
+  "trials_per_scenario": 64,
+  "window_seconds": 120
+}
