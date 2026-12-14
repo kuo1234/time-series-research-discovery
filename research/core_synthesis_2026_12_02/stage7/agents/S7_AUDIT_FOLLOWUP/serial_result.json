@@ -1,0 +1,183 @@
+{
+  "all_checked": {
+    "ids": 19,
+    "max_abs_error": 0.0,
+    "mismatches": 0,
+    "values": 190
+  },
+  "all_requested": {
+    "ids": 18,
+    "max_abs_error": 0.0,
+    "mismatches": 0,
+    "values": 180
+  },
+  "input_sha256": {
+    "S4_BENCH/data/series/00dbd5f36c9c60e917b07d33.npz": "f6a70826490ccf13b942a16f5c8ef14af0ee80726d758ced9c6e94331a46b390",
+    "S4_BENCH/data/series/01cee3a035d791404ead2df1.npz": "51fde7e977e71b645c99189dc75de15ff0ae29bd78efc5a90ba1141104171bbd",
+    "S4_BENCH/data/series/270c0a21f9c427c350b8e876.npz": "de7756babf1b0de1e237cc543bed4851df79167ab1103ff10e995fdfcf27ea93",
+    "S4_BENCH/data/series/69306bddb4c5f1c176e44cc4.npz": "234d79acf6d6d484bafee72cba56fa389c9b41530341c0cefc5e52ecf9354e63",
+    "S4_BENCH/data/series/86165e9ee309013d7cec0827.npz": "01d717465019eabb7c172d4b344d72cfe39ac572891592dafa828b658212be65",
+    "S4_BENCH/data/series/87854e66d3bd0065903ec3e1.npz": "8111044eea1b03fe4ce5ac77a6bc49c2d415af20f43e13ef18957c348b65995f",
+    "S4_BENCH/data/series/9d49357eca645109cc9af30f.npz": "59a540c834dced5d3cdad996d5117a85b18008e712a8c597282eb6228f555496",
+    "S4_BENCH/data/series/9e1b20c07ea9268cb9016532.npz": "593593257c983b9fcd6987db5605c4f70651fde96aa800dc341008935e0b6620",
+    "S4_BENCH/data/series/a127cdc0b09f9fad9344d4f1.npz": "994a8da6c24f50887489dcb362997dd32cf9be03cb0bbfc300bfcfc61622ec1e",
+    "S4_BENCH/data/series/a84848dbb1370234c01274d9.npz": "2b9b08e81927db4e2182c8fc53223eef8251542591e69720f2fe747498d9f138",
+    "S4_BENCH/data/series/c19d935419af16512f1bbe7d.npz": "7a521a6f54e0a9ddbc940f6623b0433636697c47b255430c8695acf4c299b2d0",
+    "S4_BENCH/data/series/ca7363fec8967059ef853969.npz": "daafeb6c483a688f6ba59a951fb7280d565a63234f448c9f9e4b8f3cd015862d",
+    "S4_BENCH/data/series/d2df2a5849991c7bb1643aee.npz": "3fbf5a0af5a6a3c53e5a6cf86a0e6328c30a4179e84d771d559b1f8ebd232a1e",
+    "S4_BENCH/data/series/dd76d7e8390c85c474cfddef.npz": "c684ad177793c300b68827c82250e96540682ea343e3c8b4dbfd5aff9346c11d",
+    "S4_BENCH/data/series/e25d306bdb6f41e420d6ba2c.npz": "f6f2ac3ddb949769a060d52423abee157bfebf02c1bc1c15bc744e61503ffef4",
+    "S4_BENCH/data/series/f4249049dc678dc66e90e421.npz": "ea019114c633871f13685d6dbaf47ffa8a4794262e6b432cfb1b5ee73f827eb8",
+    "S4_BENCH/data/series/fc53f03e191113a55f763d80.npz": "6d17ce871fa258f3efba7cbdb1b6ed64b7bff979fb4b442eff31470ab1d16f33",
+    "S4_BENCH/data/series/fd58f84049929f321f37929d.npz": "7897f6c8c7a57e75a74d75e393bed6e2a26ed24905b84511866c21346d76bb83",
+    "S4_BENCH/data/series/ff7a2c43a388590de02579a7.npz": "be789fde3bebeef50fcc347480983a74c269d874be384463a217bade2599fa1f",
+    "S7/inputs/dev_series_v1.csv": "3ae502adbe19f7bc30ff7bf1d9e54b2bde1a272ca05a6052e7cfa1a8112f7616",
+    "S7/inputs/groups_v1.csv": "24bc7a86fbdbeb32b117414389cd330461086b15b5dc476abbf74c877620fa29",
+    "S7/inputs/p5_training_lineage_exclusion_v1.csv": "50bbd140ba2d78fdf6f34a89aa5343cdaefd14ef71ea477c3cde5d2321973142",
+    "S7_AUDIT_FOLLOWUP_20261215/sample.json": "4be4e2e4d6af3a1d17bfeeb3cdea36917404b85f2ef9c5428145c8798ea10bd3",
+    "S7_AUDIT_FOLLOWUP_20261215/serial_check.py": "15d56cecffe0c52f686c27ecd66364494411ab0746a9ffe8c173cf74e090a285",
+    "S7_P2_RUN_20261212/code/stage4/harness/s4_metrics.py": "accf58f95992c389a9af1653f9a59bc512613894aa754518c12f65b93302020e",
+    "S7_P2_RUN_20261212/code/stage7/agents/S7_P2/p2_eval.py": "36a8fcd0f0eb71892a84bb12ea7d025604eb50ac243422e3e6a4da27a913f917",
+    "S7_P2_RUN_20261212/evaluation/s7_p2_oof_metrics.csv": "470e485248d314904029a1bd1922ac053e161598f23a1c4b23dec80d64bcd2e7",
+    "S7_P2_RUN_20261212/oof_scores/APP.npz": "534a9a89f4e2f985f00cccf607eaf1e575af4ec20dad58f92dd94d5fce01dc40",
+    "S7_P2_RUN_20261212/oof_scores/B0.npz": "0068777b6ec78d88764490ce75d931125401f419c2a458b45260bc3fd021d988",
+    "S7_P2_RUN_20261212/oof_scores/P1.npz": "0895e8ab4563a446a7f6adfc240b12ddb902b34e6e663858a84e49e829e169b9",
+    "S7_P2_RUN_20261212/oof_scores/P2.npz": "e9e9cb59e33aa333339ac128d6dc744bd4edf7e7ec0bd447eef9ee4150057123",
+    "S7_P2_RUN_20261212/oof_scores/gate-only.npz": "5e7c72279f2b27d58056dbb87e2b658d8b2fc6ad56a2411d15b839f22ed88dba",
+    "S7_P2_RUN_20261212/s7_p2_nested_training_receipt.json": "bccbbf9e4660bd018c58def9b564c0ded72b37aa669b02d68b0353ec0190d71f"
+  },
+  "methods": [
+    "P2",
+    "APP",
+    "gate-only",
+    "P1",
+    "B0"
+  ],
+  "metrics": [
+    "VUS-PR",
+    "AUC-PR"
+  ],
+  "per_id": {
+    "TSBADU::010_NAB_id_10_WebService_tr_500_1st_271": {
+      "ids": 1,
+      "max_abs_error": 0.0,
+      "mismatches": 0,
+      "values": 10
+    },
+    "TSBADU::018_NAB_id_18_Facility_tr_500_1st_669": {
+      "ids": 1,
+      "max_abs_error": 0.0,
+      "mismatches": 0,
+      "values": 10
+    },
+    "TSBADU::043_WSD_id_15_WebService_tr_4521_1st_6828": {
+      "ids": 1,
+      "max_abs_error": 0.0,
+      "mismatches": 0,
+      "values": 10
+    },
+    "TSBADU::149_Stock_id_1_Finance_tr_500_1st_7": {
+      "ids": 1,
+      "max_abs_error": 0.0,
+      "mismatches": 0,
+      "values": 10
+    },
+    "TSBADU::166_Stock_id_18_Finance_tr_500_1st_18": {
+      "ids": 1,
+      "max_abs_error": 0.0,
+      "mismatches": 0,
+      "values": 10
+    },
+    "TSBADU::173_MITDB_id_4_Medical_tr_13620_1st_13720": {
+      "ids": 1,
+      "max_abs_error": 0.0,
+      "mismatches": 0,
+      "values": 10
+    },
+    "TSBADU::177_MITDB_id_8_Medical_tr_17675_1st_17775": {
+      "ids": 1,
+      "max_abs_error": 0.0,
+      "mismatches": 0,
+      "values": 10
+    },
+    "TSBADU::204_SMD_id_27_Facility_tr_5000_1st_15144": {
+      "ids": 1,
+      "max_abs_error": 0.0,
+      "mismatches": 0,
+      "values": 10
+    },
+    "TSBADU::212_SMD_id_35_Facility_tr_5925_1st_17580": {
+      "ids": 1,
+      "max_abs_error": 0.0,
+      "mismatches": 0,
+      "values": 10
+    },
+    "TSBADU::251_SVDB_id_15_Medical_tr_5421_1st_5521": {
+      "ids": 1,
+      "max_abs_error": 0.0,
+      "mismatches": 0,
+      "values": 10
+    },
+    "TSBADU::277_NEK_id_1_WebService_tr_500_1st_17": {
+      "ids": 1,
+      "max_abs_error": 0.0,
+      "mismatches": 0,
+      "values": 10
+    },
+    "TSBADU::278_NEK_id_2_WebService_tr_500_1st_64": {
+      "ids": 1,
+      "max_abs_error": 0.0,
+      "mismatches": 0,
+      "values": 10
+    },
+    "TSBADU::279_NEK_id_3_WebService_tr_500_1st_974": {
+      "ids": 1,
+      "max_abs_error": 0.0,
+      "mismatches": 0,
+      "values": 10
+    },
+    "TSBADU::304_UCR_id_2_Medical_tr_2499_1st_7000": {
+      "ids": 1,
+      "max_abs_error": 0.0,
+      "mismatches": 0,
+      "values": 10
+    },
+    "TSBADU::826_Exathlon_id_17_Facility_tr_11665_1st_13484": {
+      "ids": 1,
+      "max_abs_error": 0.0,
+      "mismatches": 0,
+      "values": 10
+    },
+    "TSBADU::842_OPPORTUNITY_id_1_HumanActivity_tr_7295_1st_27516": {
+      "ids": 1,
+      "max_abs_error": 0.0,
+      "mismatches": 0,
+      "values": 10
+    },
+    "UCR2021::001_UCR_Anomaly_DISTORTED1sddb40_35000_52000_52620": {
+      "ids": 1,
+      "max_abs_error": 0.0,
+      "mismatches": 0,
+      "values": 10
+    },
+    "UCR2021::213_UCR_Anomaly_STAFFIIIDatabase_33211_126920_127370": {
+      "ids": 1,
+      "max_abs_error": 0.0,
+      "mismatches": 0,
+      "values": 10
+    },
+    "UCR2021::241_UCR_Anomaly_taichidbS0715Master_250000_837400_839100": {
+      "ids": 1,
+      "max_abs_error": 0.0,
+      "mismatches": 0,
+      "values": 10
+    }
+  },
+  "plan_sha256": "4be4e2e4d6af3a1d17bfeeb3cdea36917404b85f2ef9c5428145c8798ea10bd3",
+  "primary12": {
+    "ids": 12,
+    "max_abs_error": 0.0,
+    "mismatches": 0,
+    "values": 120
+  }
+}

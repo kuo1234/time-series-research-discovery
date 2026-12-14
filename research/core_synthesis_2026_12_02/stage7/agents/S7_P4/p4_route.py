@@ -132,7 +132,6 @@ def partitions(records, items, labels, receipt, recipe):
             and receipt["cohort_ids"] == sorted(ids) and len(receipt["folds"]) == 5,
             "P2 recipe/seeds/cohort mismatch")
     groups = {r["id"]: r["group_id"] for r in records}
-    targets = {s: p2.window_targets(labels[s], items[s].starts) for s in ids}
     audit = []
     for k, held in s7.make_outer_folds(records).items():
         test = set(held)
@@ -141,6 +140,7 @@ def partitions(records, items, labels, receipt, recipe):
         require(test and train and row["test_ids"] == sorted(test) and row["train_ids"] == train
                 and row["context_scaler"]["fit_ids"] == train, f"fold {k} split mismatch")
         ordered = [s for s in ids if s not in test]
+        targets = {s: p2.window_targets(labels[s], items[s].starts) for s in ordered}
         positive = p2._positive_weight(ordered, groups, targets, recipe.pos_weight_cap)
         fits = [r for r in receipt["training"] if r["outer_fold"] == k and r["mode"] == "P2"]
         steps = len({groups[s] for s in ordered})

@@ -1,0 +1,140 @@
+{
+  "manifest_sha256": "3ae502adbe19f7bc30ff7bf1d9e54b2bde1a272ca05a6052e7cfa1a8112f7616",
+  "picks": [
+    {
+      "T": 1000,
+      "fold": 1,
+      "id": "TSBADU::010_NAB_id_10_WebService_tr_500_1st_271",
+      "primary": true,
+      "reason": "S"
+    },
+    {
+      "T": 20000,
+      "fold": 1,
+      "id": "TSBADU::166_Stock_id_18_Finance_tr_500_1st_18",
+      "primary": true,
+      "reason": "M"
+    },
+    {
+      "T": 230400,
+      "fold": 1,
+      "id": "TSBADU::251_SVDB_id_15_Medical_tr_5421_1st_5521",
+      "primary": false,
+      "reason": "L"
+    },
+    {
+      "T": 1073,
+      "fold": 2,
+      "id": "TSBADU::279_NEK_id_3_WebService_tr_500_1st_974",
+      "primary": false,
+      "reason": "S"
+    },
+    {
+      "T": 20000,
+      "fold": 2,
+      "id": "TSBADU::204_SMD_id_27_Facility_tr_5000_1st_15144",
+      "primary": true,
+      "reason": "M"
+    },
+    {
+      "T": 650000,
+      "fold": 2,
+      "id": "TSBADU::173_MITDB_id_4_Medical_tr_13620_1st_13720",
+      "primary": true,
+      "reason": "L"
+    },
+    {
+      "T": 1073,
+      "fold": 3,
+      "id": "TSBADU::278_NEK_id_2_WebService_tr_500_1st_64",
+      "primary": true,
+      "reason": "S"
+    },
+    {
+      "T": 46660,
+      "fold": 3,
+      "id": "TSBADU::826_Exathlon_id_17_Facility_tr_11665_1st_13484",
+      "primary": false,
+      "reason": "M"
+    },
+    {
+      "T": 300000,
+      "fold": 3,
+      "id": "UCR2021::213_UCR_Anomaly_STAFFIIIDatabase_33211_126920_127370",
+      "primary": true,
+      "reason": "L"
+    },
+    {
+      "T": 1073,
+      "fold": 4,
+      "id": "TSBADU::277_NEK_id_1_WebService_tr_500_1st_17",
+      "primary": true,
+      "reason": "S"
+    },
+    {
+      "T": 18085,
+      "fold": 4,
+      "id": "TSBADU::043_WSD_id_15_WebService_tr_4521_1st_6828",
+      "primary": true,
+      "reason": "M"
+    },
+    {
+      "T": 650000,
+      "fold": 4,
+      "id": "TSBADU::177_MITDB_id_8_Medical_tr_17675_1st_17775",
+      "primary": false,
+      "reason": "L"
+    },
+    {
+      "T": 1881,
+      "fold": 5,
+      "id": "TSBADU::018_NAB_id_18_Facility_tr_500_1st_669",
+      "primary": false,
+      "reason": "S"
+    },
+    {
+      "T": 23703,
+      "fold": 5,
+      "id": "TSBADU::212_SMD_id_35_Facility_tr_5925_1st_17580",
+      "primary": false,
+      "reason": "M"
+    },
+    {
+      "T": 900000,
+      "fold": 5,
+      "id": "UCR2021::241_UCR_Anomaly_taichidbS0715Master_250000_837400_839100",
+      "primary": true,
+      "reason": "L"
+    },
+    {
+      "T": 9998,
+      "fold": 3,
+      "id": "TSBADU::304_UCR_id_2_Medical_tr_2499_1st_7000",
+      "primary": true,
+      "reason": "UCR"
+    },
+    {
+      "T": 29182,
+      "fold": 1,
+      "id": "TSBADU::842_OPPORTUNITY_id_1_HumanActivity_tr_7295_1st_27516",
+      "primary": true,
+      "reason": "OPPORTUNITY"
+    },
+    {
+      "T": 20000,
+      "fold": 5,
+      "id": "TSBADU::149_Stock_id_1_Finance_tr_500_1st_7",
+      "primary": true,
+      "reason": "Stock"
+    },
+    {
+      "T": 79795,
+      "fold": 3,
+      "id": "UCR2021::001_UCR_Anomaly_DISTORTED1sddb40_35000_52000_52620",
+      "primary": false,
+      "reason": "UCR2021-stratum"
+    }
+  ],
+  "rank_order": "ascending (T,id); S=0, M=n//2, L=n-1",
+  "receipt_sha256": "bccbbf9e4660bd018c58def9b564c0ded72b37aa669b02d68b0353ec0190d71f"
+}
