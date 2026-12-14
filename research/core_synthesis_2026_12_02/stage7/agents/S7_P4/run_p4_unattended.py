@@ -55,8 +55,8 @@ def wait_p2(path, stage="P2"):
             state = read(path)
             if state["status"] == f"{stage}_COMPLETE":
                 return state
-            allowed = {"P2_RUNNING", "P4_WAITING_P2", "P4_CHECK_INPUTS", "P4_NESTED",
-                       "P4_EVALUATING", "P4_FINAL"}
+            allowed = {"P2_RUNNING", "P4_WAITING_P2", "P4_CHECK_INPUTS", "P4_P2_CROSSCHECK",
+                       "P4_NESTED", "P4_EVALUATING", "P4_FINAL"}
             require(state["status"].startswith(stage + "_") and state["status"] in allowed,
                     f"{stage} stopped: {state}")
             while os.fsencode(path.name) + b"\0" not in os.read(fd, 65536):
