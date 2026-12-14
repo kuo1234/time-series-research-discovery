@@ -1,4 +1,4 @@
-"""CPU-only P4-A5 controller. Run from a fresh output directory on kuo."""
+"""GPU P4-A5 controller. Run from a fresh output directory on kuo."""
 import csv
 import ctypes
 import hashlib
@@ -100,15 +100,16 @@ def synthetic():
     return rows, raw, y, scores, {}, binding.load_s4_metrics_module(HARNESS).module
 
 
-def train_fold(rows, fold, vus, wins, candidates, seed, dry):
+def train_fold(rows, fold, vus, wins, candidates, seed, dry, device=CPU, check=guard):
     train = [r for r in rows if r['fold'] != fold]
     test = [r for r in rows if r['fold'] == fold]
     require(test and not {r['group_id'] for r in train} & {r['group_id'] for r in test}, 'fold leakage')
     labels = m.series_labels(vus, [r['id'] for r in train], candidates)
     model, weights, audit = m.fit_selector(train_rows=train, fold=fold, labels=labels,
-        wins=wins, n_classes=len(candidates), seed=seed, device_policy=lambda: CPU,
-        max_epochs=1 if dry else 100, guard=guard)
-    pred = {r['id']: m.series_probs(model, wins[r['id']], CPU) for r in test}
+        wins=wins, n_classes=len(candidates), seed=seed, device_policy=lambda: device,
+        max_epochs=1 if dry else 100, guard=check)
+    model.to(device)
+    pred = {r['id']: m.series_probs(model, wins[r['id']], device) for r in test}
     return pred, weights, audit
 
 
@@ -159,22 +160,17 @@ def run(dry):
         vus = {s: {c: refs[c][s]['VUS-PR'] for c in refs} for s in raw}
     for s in raw:
         vus[s]['PT'] = metrics['PT'][s]['VUS-PR']
-    wins = {s: m.windows(x) for s,x in raw.items()}
+    # Isolate CUDA in a short-lived child; the metrics pool never inherits CUDA.
+    import subprocess
+    save('targets.json', vus)
+    np.savez('raw.npz', **raw)
+    save('rows.json', rows)
+    subprocess.run([sys.executable, '-Bu', __file__, '--train'] + (['--synthetic'] if dry else []), check=True)
     outputs = {'B0': {s: scores[s]['B0'] for s in raw}}
     selections = {}
     for candidates, name, suffix in [(m.CANDIDATES,'MSAD',''), (m.CANDIDATES_PT,'MSAD+PT','+PT')]:
-        probs = {}
-        for k, ids in folds.items():
-            for seed in m.SEEDS:
-                guard()
-                tag = f'{name}_{k}_{seed}'
-                status('TRAIN', model=tag)
-                pred, weights, audit = train_fold(rows, k, vus, wins, candidates, seed, dry)
-                torch.save(weights, tag+'.pt')
-                save(tag+'.json', audit)
-                for s in ids:
-                    probs[s] = probs.get(s, 0) + pred[s] / len(m.SEEDS)
-        np.savez(name+'_probs.npz', **probs)
+        with np.load(name+'_probs.npz', allow_pickle=False) as archive:
+            probs = dict(archive)
         selections[name] = {}
         for s in raw:
             ranks = np.stack([m.point_ranks(pt[s] if c == 'PT' else scores[s][c]) for c in candidates])
@@ -212,12 +208,39 @@ def run(dry):
     status('MSAD_COMPLETE', synthetic=dry)
 
 
+def train_gpu(dry, check):
+    rows = json.loads(Path('rows.json').read_bytes())
+    vus = json.loads(Path('targets.json').read_bytes())
+    folds = s7.make_outer_folds(rows)
+    with np.load('raw.npz', allow_pickle=False) as raw:
+        wins = {s: m.windows(raw[s]) for s in raw.files}
+    for candidates, name in [(m.CANDIDATES,'MSAD'), (m.CANDIDATES_PT,'MSAD+PT')]:
+        probs = {}
+        for k, ids in folds.items():
+            for seed in m.SEEDS:
+                check()
+                tag = f'{name}_{k}_{seed}'
+                status('TRAIN', model=tag)
+                pred, weights, audit = train_fold(rows, k, vus, wins, candidates, seed, dry, torch.device("cuda:0"), check)
+                require(audit['history'][0]['device'] == 'cuda:0', 'wrong device')
+                torch.save(weights, tag+'.pt')
+                save(tag+'.json', audit)
+                for s in ids:
+                    probs[s] = probs.get(s, 0) + pred[s] / len(m.SEEDS)
+        np.savez(name+'_probs.npz', **probs)
+
+
 if __name__ == '__main__':
     dry = '--synthetic' in sys.argv
+    if '--train' in sys.argv:
+        from gpu_guard import reserve
+        with reserve() as check:
+            train_gpu(dry, check)
+        sys.exit(0)
     if not dry:
         smoke = json.loads(Path('synthetic/STATUS.json').read_bytes())
         require(smoke['synthetic'] and smoke['status'] == 'MSAD_COMPLETE', 'missing dry run')
-        torch.set_num_threads(6)
+
     try:
         run(dry)
     except BaseException as exc:

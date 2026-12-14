@@ -159,3 +159,7 @@
   - 序列版先完成：照用序列版，影子只做逐位元一致性核對（`consistency.json`）。
   - 影子失敗：不動序列版。
 - 第一版監看程式原本會在影子勝出時用 CPU 做最終訓練，已更正為原本的 GPU 配方（watcher 413022 → 425886）。
+
+## 2026-12-14 12:00 MSAD 改到 GPU 重跑；kuo 監控
+- MSAD（P4-A5）在 CPU 上約 10 分鐘一個 epoch，10.5 小時只到 fold 1、seed 20261208 的第 63 epoch；停掉 PID 4081542（輸出未讀），改在 kuo GPU 從頭重跑（PID 601244；`set_per_process_memory_fraction` 0.05，守衛不足時等待；配方、種子、早停不變）。合成資料每 epoch 約 30 秒，最多 15 run × 100 epoch ≈ 12.5 小時，早停會縮短。所有 MSAD run 都在同一個裝置上。
+- 監控：shell automation `aut_272a64fd5001fE15IEb6eTIvTn` 每 20 分鐘執行 kuo 上的 `~/core2612/monitor_digest.py`；code automation `aut_272a64fe0001JIO7yMCC5vrFo4` 只在摘要改變或 ssh 連續失敗 3 次時通知主模型；12-18 中午到期。

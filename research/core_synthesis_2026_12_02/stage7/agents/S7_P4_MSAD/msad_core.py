@@ -211,13 +211,6 @@ def _set_seed(seed):
     torch.backends.cudnn.benchmark = False
 
 
-def _move_optimizer(opt, device):
-    for state in opt.state.values():
-        for k, v in state.items():
-            if torch.is_tensor(v):
-                state[k] = v.to(device)
-
-
 @torch.no_grad()
 def window_probs(model, arr, device, batch=128):
     """arr (C, n, l) -> softmax probabilities (C, n, K) float64."""
@@ -260,7 +253,9 @@ def fit_selector(*, train_rows, fold, labels, wins, n_classes, seed, device_poli
     Xvt, Yvt = torch.from_numpy(Xv[:, None, :]), torch.from_numpy(Yv)
 
     model = ConvNet(original_length=wins[fit_ids[0]].shape[-1], num_classes=n_classes)
-    device = torch.device("cpu")
+    device = device_policy()
+    model.to(device)
+    Xt, Yt, Xvt, Yvt = [a.to(device) for a in (Xt, Yt, Xvt, Yvt)]
     opt = torch.optim.Adam(model.parameters(), lr=LR, betas=BETAS, eps=EPS)
     stopper = EarlyStopper()
     best_acc, best_state, best_epoch = -1, None, -1
@@ -269,18 +264,14 @@ def fit_selector(*, train_rows, fold, labels, wins, n_classes, seed, device_poli
     epoch_size = sampler.total     # one "pass" worth of windows, as in MSAD's loader
     for epoch in range(max_epochs):
         guard()
-        want = device_policy()
-        if want != device:
-            model.to(want)
-            _move_optimizer(opt, want)
-            device = want
+        start = time.perf_counter()
         crit = nn.CrossEntropyLoss(weight=torch.tensor(cw, dtype=torch.float32, device=device))
-        idx = sampler.draw(rng, epoch_size)
+        idx = torch.from_numpy(sampler.draw(rng, epoch_size)).to(device)
         model.train(True)
         losses, accs = [], []
         for i in range(0, epoch_size, BATCH):
             b = idx[i:i + BATCH]
-            xb, yb = Xt[b].to(device), Yt[b].to(device)
+            xb, yb = Xt[b], Yt[b]
             opt.zero_grad()
             out = model(xb)
             loss = crit(out.float(), yb)
@@ -293,14 +284,15 @@ def fit_selector(*, train_rows, fold, labels, wins, n_classes, seed, device_poli
         model.train(False)
         validation = []
         with torch.no_grad():
-            for batch in torch.randperm(len(Xvt)).split(BATCH):
-                pred = model(Xvt[batch].to(device)).topk(4, dim=1).indices[:, 0]
-                validation.append((pred.cpu() == Yvt[batch]).float().mean().item())
+            for batch in torch.randperm(len(Xvt)).to(device).split(BATCH):
+                pred = model(Xvt[batch]).topk(4, dim=1).indices[:, 0]
+                validation.append((pred == Yvt[batch]).float().mean().item())
         val_acc = float(np.mean(validation))
-        history.append(dict(epoch=epoch, device=str(device), loss=float(np.mean(losses)),
+        elapsed = time.perf_counter() - start
+        history.append(dict(epoch=epoch, epoch_seconds=elapsed, device=str(device), loss=float(np.mean(losses)),
                             acc=float(np.mean(accs)), val_acc=float(val_acc),
                             seconds=round(time.perf_counter() - tic, 1)))
-        log(f"fold {fold} seed {seed} epoch {epoch} {device} loss {np.mean(losses):.4f} "
+        log(f"fold {fold} seed {seed} epoch {epoch} {device} {elapsed:.3f}s loss {np.mean(losses):.4f} "
             f"acc {np.mean(accs):.3f} val_acc {val_acc:.4f}")
         if val_acc > best_acc:
             best_acc, best_epoch = val_acc, epoch
