@@ -151,3 +151,11 @@
 - 評估平行化（bitwise 與序列版相同，約 6.7×）與 P4-A6 已部署；P3 PID 4077878、P4 PID 4077879、PT PID 4077880，都在等 P2。
 - P4-A5 MSAD 復現已在 kuo 分離執行：PID 4081542，CPU 6 執行緒、不用 GPU；6 項測試與合成空跑通過，586 條輸入核驗通過；規格未明定的細節記在 `agents/S7_P4_MSAD/IMPLEMENTATION.md`。
 - 決策工具 `agents/S7_DECIDE/`（40 項合成測試）與 EDB selector 的 P4-ROUTE 路徑（EDB 86 項、P2／P3／INCART 74 項合成測試）已提交，尚未以真實結果執行。
+
+## 2026-12-14 11:10 P2 評估過慢：加開平行影子評估（未讀任何指標）
+- P2 的 EVALUATE 從 12-13 22:16 起單核 100% 執行，到 12-14 11:10 仍未完成（依序列長度線性推算約 3 小時即可完成，顯示成本不隨長度線性增加）。P3、P4、PT 都在等 `P2_COMPLETE`。
+- 處置：在 kuo 另開平行影子評估（PID 413021；12 個 worker；同一份 `oof_scores/`、同一個 `s4_metrics.evaluate_one`，只把逐序列迴圈改成平行；合成資料上與原函式逐位元相同）。監看程式 PID 425886：
+  - 影子先完成：停掉序列版（PID 1437419／1437420），用影子的輸出，讓原 supervisor 的程式從 EVALUATE 之後續跑，全池 3 種子最終訓練照原本的 GPU 配方與守衛；STATUS 與 receipt 記錄 `evaluation_engine: parallel_shadow`。
+  - 序列版先完成：照用序列版，影子只做逐位元一致性核對（`consistency.json`）。
+  - 影子失敗：不動序列版。
+- 第一版監看程式原本會在影子勝出時用 CPU 做最終訓練，已更正為原本的 GPU 配方（watcher 413022 → 425886）。
