@@ -1,0 +1,4762 @@
+{
+  "seed": 202712142355,
+  "B": 10000,
+  "n": 586,
+  "order": [
+    "delta",
+    "lo95",
+    "hi95"
+  ],
+  "records": [
+    {
+      "id": "TSBADU::821_Exathlon_id_12_Facility_tr_6985_1st_7085",
+      "source_file": "821_Exathlon_id_12_Facility_tr_6985_1st_7085.csv",
+      "family": "Exathlon",
+      "group_id": "G4bf64501a05a",
+      "fold": 4,
+      "summary": {
+        "T": "46649",
+        "train_end": "6985",
+        "event_count": "5",
+        "event_points": "4856",
+        "event_len_min": "964",
+        "event_len_median": "969.0",
+        "event_len_mean": "971.2",
+        "event_len_p90": "977.4",
+        "event_len_max": "979"
+      },
+      "first": 7085,
+      "events": [
+        [
+          7085,
+          8049
+        ],
+        [
+          15058,
+          16037
+        ],
+        [
+          23031,
+          24000
+        ],
+        [
+          31003,
+          31978
+        ],
+        [
+          38976,
+          39945
+        ]
+      ],
+      "recording_candidate": "6_1_500000_65",
+      "subject": "N/A",
+      "session": "6_1_500000_65",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            1.35955477990683,
+            "6_1_500000_65",
+            0.9966195796926949
+          ],
+          [
+            109.94168154277486,
+            "5_1_500000_62",
+            1.1048782731921551
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::837_Exathlon_id_28_Facility_tr_8898_1st_8998",
+      "source_file": "837_Exathlon_id_28_Facility_tr_8898_1st_8998.csv",
+      "family": "Exathlon",
+      "group_id": "G73ca83335908",
+      "fold": 5,
+      "summary": {
+        "T": "46650",
+        "train_end": "8898",
+        "event_count": "4",
+        "event_points": "3891",
+        "event_len_min": "972",
+        "event_len_median": "973.0",
+        "event_len_mean": "972.75",
+        "event_len_p90": "973.0",
+        "event_len_max": "973"
+      },
+      "first": 8998,
+      "events": [
+        [
+          8998,
+          9971
+        ],
+        [
+          18864,
+          19837
+        ],
+        [
+          28730,
+          29703
+        ],
+        [
+          38597,
+          39569
+        ]
+      ],
+      "recording_candidate": "9_3_500000_74",
+      "subject": "N/A",
+      "session": "9_3_500000_74",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            1.027662604512443,
+            "9_3_500000_74",
+            0.9965951574616541
+          ],
+          [
+            146.4007899960833,
+            "8_3_200000_73",
+            0.8469254200859803
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::810_Exathlon_id_1_Facility_tr_10766_1st_12590",
+      "source_file": "810_Exathlon_id_1_Facility_tr_10766_1st_12590.csv",
+      "family": "Exathlon",
+      "group_id": "G19bdc1a905a7",
+      "fold": 4,
+      "summary": {
+        "T": "43066",
+        "train_end": "10766",
+        "event_count": "3",
+        "event_points": "5437",
+        "event_len_min": "1755",
+        "event_len_median": "1838.0",
+        "event_len_mean": "1812.3333333333333",
+        "event_len_p90": "1842.8",
+        "event_len_max": "1844"
+      },
+      "first": 12590,
+      "events": [
+        [
+          12590,
+          14434
+        ],
+        [
+          26953,
+          28791
+        ],
+        [
+          41311,
+          43066
+        ]
+      ],
+      "recording_candidate": "5_1_100000_63",
+      "subject": "N/A",
+      "session": "5_1_100000_63",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            1.3783973717352183,
+            "5_1_100000_63",
+            0.9970896118118316
+          ],
+          [
+            64.38386176574204,
+            "4_1_100000_61",
+            0.9982148671928662
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::811_Exathlon_id_2_Facility_tr_10766_1st_12590",
+      "source_file": "811_Exathlon_id_2_Facility_tr_10766_1st_12590.csv",
+      "family": "Exathlon",
+      "group_id": "G6842767bceb6",
+      "fold": 2,
+      "summary": {
+        "T": "43066",
+        "train_end": "10766",
+        "event_count": "3",
+        "event_points": "5437",
+        "event_len_min": "1755",
+        "event_len_median": "1838.0",
+        "event_len_mean": "1812.3333333333333",
+        "event_len_p90": "1842.8",
+        "event_len_max": "1844"
+      },
+      "first": 12590,
+      "events": [
+        [
+          12590,
+          14434
+        ],
+        [
+          26953,
+          28791
+        ],
+        [
+          41311,
+          43066
+        ]
+      ],
+      "recording_candidate": "5_1_100000_63",
+      "subject": "N/A",
+      "session": "5_1_100000_63",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            1.3783973717352183,
+            "5_1_100000_63",
+            0.9970896118118316
+          ],
+          [
+            64.38386176574204,
+            "4_1_100000_61",
+            0.9982148671928662
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::812_Exathlon_id_3_Facility_tr_10766_1st_12590",
+      "source_file": "812_Exathlon_id_3_Facility_tr_10766_1st_12590.csv",
+      "family": "Exathlon",
+      "group_id": "G360a30aa5591",
+      "fold": 2,
+      "summary": {
+        "T": "43066",
+        "train_end": "10766",
+        "event_count": "3",
+        "event_points": "5437",
+        "event_len_min": "1755",
+        "event_len_median": "1838.0",
+        "event_len_mean": "1812.3333333333333",
+        "event_len_p90": "1842.8",
+        "event_len_max": "1844"
+      },
+      "first": 12590,
+      "events": [
+        [
+          12590,
+          14434
+        ],
+        [
+          26953,
+          28791
+        ],
+        [
+          41311,
+          43066
+        ]
+      ],
+      "recording_candidate": "5_1_100000_63",
+      "subject": "N/A",
+      "session": "5_1_100000_63",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            1.3783973717352183,
+            "5_1_100000_63",
+            0.9970896118118316
+          ],
+          [
+            64.38386176574204,
+            "4_1_100000_61",
+            0.9982148671928662
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::813_Exathlon_id_4_Facility_tr_10766_1st_12590",
+      "source_file": "813_Exathlon_id_4_Facility_tr_10766_1st_12590.csv",
+      "family": "Exathlon",
+      "group_id": "Gab5763e36493",
+      "fold": null,
+      "summary": {
+        "T": "43066",
+        "train_end": "10766",
+        "event_count": "3",
+        "event_points": "5437",
+        "event_len_min": "1755",
+        "event_len_median": "1838.0",
+        "event_len_mean": "1812.3333333333333",
+        "event_len_p90": "1842.8",
+        "event_len_max": "1844"
+      },
+      "first": 12590,
+      "events": null,
+      "recording_candidate": "5_1_100000_63",
+      "subject": "N/A",
+      "session": "5_1_100000_63",
+      "channel": null,
+      "evidence": "僅摘要相同；未取標籤",
+      "verdict": "【推論】僅依同摘要 OOF 外推，未計分"
+    },
+    {
+      "id": "TSBADU::814_Exathlon_id_5_Facility_tr_10766_1st_12590",
+      "source_file": "814_Exathlon_id_5_Facility_tr_10766_1st_12590.csv",
+      "family": "Exathlon",
+      "group_id": "G6842767bceb6",
+      "fold": 2,
+      "summary": {
+        "T": "43066",
+        "train_end": "10766",
+        "event_count": "3",
+        "event_points": "5437",
+        "event_len_min": "1755",
+        "event_len_median": "1838.0",
+        "event_len_mean": "1812.3333333333333",
+        "event_len_p90": "1842.8",
+        "event_len_max": "1844"
+      },
+      "first": 12590,
+      "events": [
+        [
+          12590,
+          14434
+        ],
+        [
+          26953,
+          28791
+        ],
+        [
+          41311,
+          43066
+        ]
+      ],
+      "recording_candidate": "5_1_100000_63",
+      "subject": "N/A",
+      "session": "5_1_100000_63",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            1.3783973717352183,
+            "5_1_100000_63",
+            0.9970896118118316
+          ],
+          [
+            64.38386176574204,
+            "4_1_100000_61",
+            0.9982148671928662
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::815_Exathlon_id_6_Facility_tr_10766_1st_12590",
+      "source_file": "815_Exathlon_id_6_Facility_tr_10766_1st_12590.csv",
+      "family": "Exathlon",
+      "group_id": "G360a30aa5591",
+      "fold": 2,
+      "summary": {
+        "T": "43066",
+        "train_end": "10766",
+        "event_count": "3",
+        "event_points": "5437",
+        "event_len_min": "1755",
+        "event_len_median": "1838.0",
+        "event_len_mean": "1812.3333333333333",
+        "event_len_p90": "1842.8",
+        "event_len_max": "1844"
+      },
+      "first": 12590,
+      "events": [
+        [
+          12590,
+          14434
+        ],
+        [
+          26953,
+          28791
+        ],
+        [
+          41311,
+          43066
+        ]
+      ],
+      "recording_candidate": "5_1_100000_63",
+      "subject": "N/A",
+      "session": "5_1_100000_63",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            1.3783973717352183,
+            "5_1_100000_63",
+            0.9970896118118316
+          ],
+          [
+            64.38386176574204,
+            "4_1_100000_61",
+            0.9982148671928662
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::816_Exathlon_id_7_Facility_tr_10766_1st_12590",
+      "source_file": "816_Exathlon_id_7_Facility_tr_10766_1st_12590.csv",
+      "family": "Exathlon",
+      "group_id": "G90b3dc7912aa",
+      "fold": 4,
+      "summary": {
+        "T": "43066",
+        "train_end": "10766",
+        "event_count": "3",
+        "event_points": "5437",
+        "event_len_min": "1755",
+        "event_len_median": "1838.0",
+        "event_len_mean": "1812.3333333333333",
+        "event_len_p90": "1842.8",
+        "event_len_max": "1844"
+      },
+      "first": 12590,
+      "events": [
+        [
+          12590,
+          14434
+        ],
+        [
+          26953,
+          28791
+        ],
+        [
+          41311,
+          43066
+        ]
+      ],
+      "recording_candidate": "5_1_100000_63",
+      "subject": "N/A",
+      "session": "5_1_100000_63",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            1.3783973717352183,
+            "5_1_100000_63",
+            0.9970896118118316
+          ],
+          [
+            64.38386176574204,
+            "4_1_100000_61",
+            0.9982148671928662
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::817_Exathlon_id_8_Facility_tr_10766_1st_12590",
+      "source_file": "817_Exathlon_id_8_Facility_tr_10766_1st_12590.csv",
+      "family": "Exathlon",
+      "group_id": "Gd58c24fe8b7a",
+      "fold": 3,
+      "summary": {
+        "T": "43066",
+        "train_end": "10766",
+        "event_count": "3",
+        "event_points": "5437",
+        "event_len_min": "1755",
+        "event_len_median": "1838.0",
+        "event_len_mean": "1812.3333333333333",
+        "event_len_p90": "1842.8",
+        "event_len_max": "1844"
+      },
+      "first": 12590,
+      "events": [
+        [
+          12590,
+          14434
+        ],
+        [
+          26953,
+          28791
+        ],
+        [
+          41311,
+          43066
+        ]
+      ],
+      "recording_candidate": "5_1_100000_63",
+      "subject": "N/A",
+      "session": "5_1_100000_63",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            1.3783973717352183,
+            "5_1_100000_63",
+            0.9970896118118316
+          ],
+          [
+            64.38386176574204,
+            "4_1_100000_61",
+            0.9982148671928662
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::819_Exathlon_id_10_Facility_tr_10766_1st_12590",
+      "source_file": "819_Exathlon_id_10_Facility_tr_10766_1st_12590.csv",
+      "family": "Exathlon",
+      "group_id": "G9c28f9828e87",
+      "fold": 2,
+      "summary": {
+        "T": "43066",
+        "train_end": "10766",
+        "event_count": "3",
+        "event_points": "5437",
+        "event_len_min": "1755",
+        "event_len_median": "1838.0",
+        "event_len_mean": "1812.3333333333333",
+        "event_len_p90": "1842.8",
+        "event_len_max": "1844"
+      },
+      "first": 12590,
+      "events": [
+        [
+          12590,
+          14434
+        ],
+        [
+          26953,
+          28791
+        ],
+        [
+          41311,
+          43066
+        ]
+      ],
+      "recording_candidate": "5_1_100000_63",
+      "subject": "N/A",
+      "session": "5_1_100000_63",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            1.3783973717352183,
+            "5_1_100000_63",
+            0.9970896118118316
+          ],
+          [
+            64.38386176574204,
+            "4_1_100000_61",
+            0.9982148671928662
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::822_Exathlon_id_13_Facility_tr_10766_1st_12590",
+      "source_file": "822_Exathlon_id_13_Facility_tr_10766_1st_12590.csv",
+      "family": "Exathlon",
+      "group_id": "Gd58c24fe8b7a",
+      "fold": 3,
+      "summary": {
+        "T": "43066",
+        "train_end": "10766",
+        "event_count": "3",
+        "event_points": "5437",
+        "event_len_min": "1755",
+        "event_len_median": "1838.0",
+        "event_len_mean": "1812.3333333333333",
+        "event_len_p90": "1842.8",
+        "event_len_max": "1844"
+      },
+      "first": 12590,
+      "events": [
+        [
+          12590,
+          14434
+        ],
+        [
+          26953,
+          28791
+        ],
+        [
+          41311,
+          43066
+        ]
+      ],
+      "recording_candidate": "5_1_100000_63",
+      "subject": "N/A",
+      "session": "5_1_100000_63",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            1.3783973717352183,
+            "5_1_100000_63",
+            0.9970896118118316
+          ],
+          [
+            64.38386176574204,
+            "4_1_100000_61",
+            0.9982148671928662
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::823_Exathlon_id_14_Facility_tr_10766_1st_12590",
+      "source_file": "823_Exathlon_id_14_Facility_tr_10766_1st_12590.csv",
+      "family": "Exathlon",
+      "group_id": "Ge4775144bed0",
+      "fold": 4,
+      "summary": {
+        "T": "43066",
+        "train_end": "10766",
+        "event_count": "3",
+        "event_points": "5437",
+        "event_len_min": "1755",
+        "event_len_median": "1838.0",
+        "event_len_mean": "1812.3333333333333",
+        "event_len_p90": "1842.8",
+        "event_len_max": "1844"
+      },
+      "first": 12590,
+      "events": [
+        [
+          12590,
+          14434
+        ],
+        [
+          26953,
+          28791
+        ],
+        [
+          41311,
+          43066
+        ]
+      ],
+      "recording_candidate": "5_1_100000_63",
+      "subject": "N/A",
+      "session": "5_1_100000_63",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            1.3783973717352183,
+            "5_1_100000_63",
+            0.9970896118118316
+          ],
+          [
+            64.38386176574204,
+            "4_1_100000_61",
+            0.9982148671928662
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::824_Exathlon_id_15_Facility_tr_10766_1st_12590",
+      "source_file": "824_Exathlon_id_15_Facility_tr_10766_1st_12590.csv",
+      "family": "Exathlon",
+      "group_id": "Gaa1518dd728f",
+      "fold": 5,
+      "summary": {
+        "T": "43066",
+        "train_end": "10766",
+        "event_count": "3",
+        "event_points": "5437",
+        "event_len_min": "1755",
+        "event_len_median": "1838.0",
+        "event_len_mean": "1812.3333333333333",
+        "event_len_p90": "1842.8",
+        "event_len_max": "1844"
+      },
+      "first": 12590,
+      "events": [
+        [
+          12590,
+          14434
+        ],
+        [
+          26953,
+          28791
+        ],
+        [
+          41311,
+          43066
+        ]
+      ],
+      "recording_candidate": "5_1_100000_63",
+      "subject": "N/A",
+      "session": "5_1_100000_63",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            1.3783973717352183,
+            "5_1_100000_63",
+            0.9970896118118316
+          ],
+          [
+            64.38386176574204,
+            "4_1_100000_61",
+            0.9982148671928662
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::825_Exathlon_id_16_Facility_tr_10766_1st_12590",
+      "source_file": "825_Exathlon_id_16_Facility_tr_10766_1st_12590.csv",
+      "family": "Exathlon",
+      "group_id": "G6842767bceb6",
+      "fold": null,
+      "summary": {
+        "T": "43066",
+        "train_end": "10766",
+        "event_count": "3",
+        "event_points": "5437",
+        "event_len_min": "1755",
+        "event_len_median": "1838.0",
+        "event_len_mean": "1812.3333333333333",
+        "event_len_p90": "1842.8",
+        "event_len_max": "1844"
+      },
+      "first": 12590,
+      "events": null,
+      "recording_candidate": "5_1_100000_63",
+      "subject": "N/A",
+      "session": "5_1_100000_63",
+      "channel": null,
+      "evidence": "僅摘要相同；未取標籤",
+      "verdict": "【推論】僅依同摘要 OOF 外推，未計分"
+    },
+    {
+      "id": "TSBADU::827_Exathlon_id_18_Facility_tr_10766_1st_12590",
+      "source_file": "827_Exathlon_id_18_Facility_tr_10766_1st_12590.csv",
+      "family": "Exathlon",
+      "group_id": "Gaa1518dd728f",
+      "fold": 5,
+      "summary": {
+        "T": "43066",
+        "train_end": "10766",
+        "event_count": "3",
+        "event_points": "5437",
+        "event_len_min": "1755",
+        "event_len_median": "1838.0",
+        "event_len_mean": "1812.3333333333333",
+        "event_len_p90": "1842.8",
+        "event_len_max": "1844"
+      },
+      "first": 12590,
+      "events": [
+        [
+          12590,
+          14434
+        ],
+        [
+          26953,
+          28791
+        ],
+        [
+          41311,
+          43066
+        ]
+      ],
+      "recording_candidate": "5_1_100000_63",
+      "subject": "N/A",
+      "session": "5_1_100000_63",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            1.3783973717352183,
+            "5_1_100000_63",
+            0.9970896118118316
+          ],
+          [
+            64.38386176574204,
+            "4_1_100000_61",
+            0.9982148671928662
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::829_Exathlon_id_20_Facility_tr_10766_1st_12590",
+      "source_file": "829_Exathlon_id_20_Facility_tr_10766_1st_12590.csv",
+      "family": "Exathlon",
+      "group_id": "G90b3dc7912aa",
+      "fold": 4,
+      "summary": {
+        "T": "43066",
+        "train_end": "10766",
+        "event_count": "3",
+        "event_points": "5437",
+        "event_len_min": "1755",
+        "event_len_median": "1838.0",
+        "event_len_mean": "1812.3333333333333",
+        "event_len_p90": "1842.8",
+        "event_len_max": "1844"
+      },
+      "first": 12590,
+      "events": [
+        [
+          12590,
+          14434
+        ],
+        [
+          26953,
+          28791
+        ],
+        [
+          41311,
+          43066
+        ]
+      ],
+      "recording_candidate": "5_1_100000_63",
+      "subject": "N/A",
+      "session": "5_1_100000_63",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            1.3783973717352183,
+            "5_1_100000_63",
+            0.9970896118118316
+          ],
+          [
+            64.38386176574204,
+            "4_1_100000_61",
+            0.9982148671928662
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::830_Exathlon_id_21_Facility_tr_10766_1st_12590",
+      "source_file": "830_Exathlon_id_21_Facility_tr_10766_1st_12590.csv",
+      "family": "Exathlon",
+      "group_id": "G8a2cd6d3d61a",
+      "fold": 3,
+      "summary": {
+        "T": "43066",
+        "train_end": "10766",
+        "event_count": "3",
+        "event_points": "5437",
+        "event_len_min": "1755",
+        "event_len_median": "1838.0",
+        "event_len_mean": "1812.3333333333333",
+        "event_len_p90": "1842.8",
+        "event_len_max": "1844"
+      },
+      "first": 12590,
+      "events": [
+        [
+          12590,
+          14434
+        ],
+        [
+          26953,
+          28791
+        ],
+        [
+          41311,
+          43066
+        ]
+      ],
+      "recording_candidate": "5_1_100000_63",
+      "subject": "N/A",
+      "session": "5_1_100000_63",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            1.3783973717352183,
+            "5_1_100000_63",
+            0.9970896118118316
+          ],
+          [
+            64.38386176574204,
+            "4_1_100000_61",
+            0.9982148671928662
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::832_Exathlon_id_23_Facility_tr_10766_1st_12590",
+      "source_file": "832_Exathlon_id_23_Facility_tr_10766_1st_12590.csv",
+      "family": "Exathlon",
+      "group_id": "G90b3dc7912aa",
+      "fold": 4,
+      "summary": {
+        "T": "43066",
+        "train_end": "10766",
+        "event_count": "3",
+        "event_points": "5437",
+        "event_len_min": "1755",
+        "event_len_median": "1838.0",
+        "event_len_mean": "1812.3333333333333",
+        "event_len_p90": "1842.8",
+        "event_len_max": "1844"
+      },
+      "first": 12590,
+      "events": [
+        [
+          12590,
+          14434
+        ],
+        [
+          26953,
+          28791
+        ],
+        [
+          41311,
+          43066
+        ]
+      ],
+      "recording_candidate": "5_1_100000_63",
+      "subject": "N/A",
+      "session": "5_1_100000_63",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            1.3783973717352183,
+            "5_1_100000_63",
+            0.9970896118118316
+          ],
+          [
+            64.38386176574204,
+            "4_1_100000_61",
+            0.9982148671928662
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::833_Exathlon_id_24_Facility_tr_10766_1st_12590",
+      "source_file": "833_Exathlon_id_24_Facility_tr_10766_1st_12590.csv",
+      "family": "Exathlon",
+      "group_id": "G360a30aa5591",
+      "fold": 2,
+      "summary": {
+        "T": "43066",
+        "train_end": "10766",
+        "event_count": "3",
+        "event_points": "5437",
+        "event_len_min": "1755",
+        "event_len_median": "1838.0",
+        "event_len_mean": "1812.3333333333333",
+        "event_len_p90": "1842.8",
+        "event_len_max": "1844"
+      },
+      "first": 12590,
+      "events": [
+        [
+          12590,
+          14434
+        ],
+        [
+          26953,
+          28791
+        ],
+        [
+          41311,
+          43066
+        ]
+      ],
+      "recording_candidate": "5_1_100000_63",
+      "subject": "N/A",
+      "session": "5_1_100000_63",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            1.3783973717352183,
+            "5_1_100000_63",
+            0.9970896118118316
+          ],
+          [
+            64.38386176574204,
+            "4_1_100000_61",
+            0.9982148671928662
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::835_Exathlon_id_26_Facility_tr_10766_1st_12590",
+      "source_file": "835_Exathlon_id_26_Facility_tr_10766_1st_12590.csv",
+      "family": "Exathlon",
+      "group_id": "G071d9ca64cd3",
+      "fold": 1,
+      "summary": {
+        "T": "43066",
+        "train_end": "10766",
+        "event_count": "3",
+        "event_points": "5437",
+        "event_len_min": "1755",
+        "event_len_median": "1838.0",
+        "event_len_mean": "1812.3333333333333",
+        "event_len_p90": "1842.8",
+        "event_len_max": "1844"
+      },
+      "first": 12590,
+      "events": [
+        [
+          12590,
+          14434
+        ],
+        [
+          26953,
+          28791
+        ],
+        [
+          41311,
+          43066
+        ]
+      ],
+      "recording_candidate": "5_1_100000_63",
+      "subject": "N/A",
+      "session": "5_1_100000_63",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            1.3783973717352183,
+            "5_1_100000_63",
+            0.9970896118118316
+          ],
+          [
+            64.38386176574204,
+            "4_1_100000_61",
+            0.9982148671928662
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::836_Exathlon_id_27_Facility_tr_10766_1st_12590",
+      "source_file": "836_Exathlon_id_27_Facility_tr_10766_1st_12590.csv",
+      "family": "Exathlon",
+      "group_id": "G360a30aa5591",
+      "fold": 2,
+      "summary": {
+        "T": "43066",
+        "train_end": "10766",
+        "event_count": "3",
+        "event_points": "5437",
+        "event_len_min": "1755",
+        "event_len_median": "1838.0",
+        "event_len_mean": "1812.3333333333333",
+        "event_len_p90": "1842.8",
+        "event_len_max": "1844"
+      },
+      "first": 12590,
+      "events": [
+        [
+          12590,
+          14434
+        ],
+        [
+          26953,
+          28791
+        ],
+        [
+          41311,
+          43066
+        ]
+      ],
+      "recording_candidate": "5_1_100000_63",
+      "subject": "N/A",
+      "session": "5_1_100000_63",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            1.3783973717352183,
+            "5_1_100000_63",
+            0.9970896118118316
+          ],
+          [
+            64.38386176574204,
+            "4_1_100000_61",
+            0.9982148671928662
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::838_Exathlon_id_29_Facility_tr_10766_1st_12590",
+      "source_file": "838_Exathlon_id_29_Facility_tr_10766_1st_12590.csv",
+      "family": "Exathlon",
+      "group_id": "Gd58c24fe8b7a",
+      "fold": 3,
+      "summary": {
+        "T": "43066",
+        "train_end": "10766",
+        "event_count": "3",
+        "event_points": "5437",
+        "event_len_min": "1755",
+        "event_len_median": "1838.0",
+        "event_len_mean": "1812.3333333333333",
+        "event_len_p90": "1842.8",
+        "event_len_max": "1844"
+      },
+      "first": 12590,
+      "events": [
+        [
+          12590,
+          14434
+        ],
+        [
+          26953,
+          28791
+        ],
+        [
+          41311,
+          43066
+        ]
+      ],
+      "recording_candidate": "5_1_100000_63",
+      "subject": "N/A",
+      "session": "5_1_100000_63",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            1.3783973717352183,
+            "5_1_100000_63",
+            0.9970896118118316
+          ],
+          [
+            64.38386176574204,
+            "4_1_100000_61",
+            0.9982148671928662
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::839_Exathlon_id_30_Facility_tr_10766_1st_12590",
+      "source_file": "839_Exathlon_id_30_Facility_tr_10766_1st_12590.csv",
+      "family": "Exathlon",
+      "group_id": "G90b3dc7912aa",
+      "fold": 4,
+      "summary": {
+        "T": "43066",
+        "train_end": "10766",
+        "event_count": "3",
+        "event_points": "5437",
+        "event_len_min": "1755",
+        "event_len_median": "1838.0",
+        "event_len_mean": "1812.3333333333333",
+        "event_len_p90": "1842.8",
+        "event_len_max": "1844"
+      },
+      "first": 12590,
+      "events": [
+        [
+          12590,
+          14434
+        ],
+        [
+          26953,
+          28791
+        ],
+        [
+          41311,
+          43066
+        ]
+      ],
+      "recording_candidate": "5_1_100000_63",
+      "subject": "N/A",
+      "session": "5_1_100000_63",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            1.3783973717352183,
+            "5_1_100000_63",
+            0.9970896118118316
+          ],
+          [
+            64.38386176574204,
+            "4_1_100000_61",
+            0.9982148671928662
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::840_Exathlon_id_31_Facility_tr_10766_1st_12590",
+      "source_file": "840_Exathlon_id_31_Facility_tr_10766_1st_12590.csv",
+      "family": "Exathlon",
+      "group_id": "Gaa1518dd728f",
+      "fold": 5,
+      "summary": {
+        "T": "43066",
+        "train_end": "10766",
+        "event_count": "3",
+        "event_points": "5437",
+        "event_len_min": "1755",
+        "event_len_median": "1838.0",
+        "event_len_mean": "1812.3333333333333",
+        "event_len_p90": "1842.8",
+        "event_len_max": "1844"
+      },
+      "first": 12590,
+      "events": [
+        [
+          12590,
+          14434
+        ],
+        [
+          26953,
+          28791
+        ],
+        [
+          41311,
+          43066
+        ]
+      ],
+      "recording_candidate": "5_1_100000_63",
+      "subject": "N/A",
+      "session": "5_1_100000_63",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            1.3783973717352183,
+            "5_1_100000_63",
+            0.9970896118118316
+          ],
+          [
+            64.38386176574204,
+            "4_1_100000_61",
+            0.9982148671928662
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::828_Exathlon_id_19_Facility_tr_11663_1st_13482",
+      "source_file": "828_Exathlon_id_19_Facility_tr_11663_1st_13482.csv",
+      "family": "Exathlon",
+      "group_id": "G8773c76307ba",
+      "fold": 2,
+      "summary": {
+        "T": "46655",
+        "train_end": "11663",
+        "event_count": "3",
+        "event_points": "2948",
+        "event_len_min": "978",
+        "event_len_median": "982.0",
+        "event_len_mean": "982.6666666666666",
+        "event_len_p90": "986.8",
+        "event_len_max": "988"
+      },
+      "first": 13482,
+      "events": [
+        [
+          13482,
+          14470
+        ],
+        [
+          27840,
+          28818
+        ],
+        [
+          42197,
+          43179
+        ]
+      ],
+      "recording_candidate": "2_1_100000_60",
+      "subject": "N/A",
+      "session": "2_1_100000_60",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            0.990629742080273,
+            "2_1_100000_60",
+            0.9970747314862106
+          ],
+          [
+            36.1543149026478,
+            "5_1_100000_64",
+            0.9966970524579604
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::841_Exathlon_id_32_Facility_tr_11663_1st_13482",
+      "source_file": "841_Exathlon_id_32_Facility_tr_11663_1st_13482.csv",
+      "family": "Exathlon",
+      "group_id": "G254969c2edab",
+      "fold": 5,
+      "summary": {
+        "T": "46655",
+        "train_end": "11663",
+        "event_count": "3",
+        "event_points": "2948",
+        "event_len_min": "978",
+        "event_len_median": "982.0",
+        "event_len_mean": "982.6666666666666",
+        "event_len_p90": "986.8",
+        "event_len_max": "988"
+      },
+      "first": 13482,
+      "events": [
+        [
+          13482,
+          14470
+        ],
+        [
+          27840,
+          28818
+        ],
+        [
+          42197,
+          43179
+        ]
+      ],
+      "recording_candidate": "2_1_100000_60",
+      "subject": "N/A",
+      "session": "2_1_100000_60",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            0.990629742080273,
+            "2_1_100000_60",
+            0.9970747314862106
+          ],
+          [
+            36.1543149026478,
+            "5_1_100000_64",
+            0.9966970524579604
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::818_Exathlon_id_9_Facility_tr_11665_1st_13484",
+      "source_file": "818_Exathlon_id_9_Facility_tr_11665_1st_13484.csv",
+      "family": "Exathlon",
+      "group_id": "G81673df4d032",
+      "fold": 3,
+      "summary": {
+        "T": "46660",
+        "train_end": "11665",
+        "event_count": "3",
+        "event_points": "2928",
+        "event_len_min": "950",
+        "event_len_median": "953.0",
+        "event_len_mean": "976.0",
+        "event_len_p90": "1010.6",
+        "event_len_max": "1025"
+      },
+      "first": 13484,
+      "events": [
+        [
+          13484,
+          14437
+        ],
+        [
+          27843,
+          28793
+        ],
+        [
+          42201,
+          43226
+        ]
+      ],
+      "recording_candidate": "5_1_100000_64",
+      "subject": "N/A",
+      "session": "5_1_100000_64",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            0.8487331561700557,
+            "5_1_100000_64",
+            0.9971437771524121
+          ],
+          [
+            34.544782442124074,
+            "2_1_100000_60",
+            0.9975199822647718
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::820_Exathlon_id_11_Facility_tr_11665_1st_13484",
+      "source_file": "820_Exathlon_id_11_Facility_tr_11665_1st_13484.csv",
+      "family": "Exathlon",
+      "group_id": "G7842781a87a5",
+      "fold": 3,
+      "summary": {
+        "T": "46660",
+        "train_end": "11665",
+        "event_count": "3",
+        "event_points": "2928",
+        "event_len_min": "950",
+        "event_len_median": "953.0",
+        "event_len_mean": "976.0",
+        "event_len_p90": "1010.6",
+        "event_len_max": "1025"
+      },
+      "first": 13484,
+      "events": [
+        [
+          13484,
+          14437
+        ],
+        [
+          27843,
+          28793
+        ],
+        [
+          42201,
+          43226
+        ]
+      ],
+      "recording_candidate": "5_1_100000_64",
+      "subject": "N/A",
+      "session": "5_1_100000_64",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            0.8487331561700557,
+            "5_1_100000_64",
+            0.9971437771524121
+          ],
+          [
+            34.544782442124074,
+            "2_1_100000_60",
+            0.9975199822647718
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::826_Exathlon_id_17_Facility_tr_11665_1st_13484",
+      "source_file": "826_Exathlon_id_17_Facility_tr_11665_1st_13484.csv",
+      "family": "Exathlon",
+      "group_id": "G7842781a87a5",
+      "fold": 3,
+      "summary": {
+        "T": "46660",
+        "train_end": "11665",
+        "event_count": "3",
+        "event_points": "2928",
+        "event_len_min": "950",
+        "event_len_median": "953.0",
+        "event_len_mean": "976.0",
+        "event_len_p90": "1010.6",
+        "event_len_max": "1025"
+      },
+      "first": 13484,
+      "events": [
+        [
+          13484,
+          14437
+        ],
+        [
+          27843,
+          28793
+        ],
+        [
+          42201,
+          43226
+        ]
+      ],
+      "recording_candidate": "5_1_100000_64",
+      "subject": "N/A",
+      "session": "5_1_100000_64",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            0.8487331561700557,
+            "5_1_100000_64",
+            0.9971437771524121
+          ],
+          [
+            34.544782442124074,
+            "2_1_100000_60",
+            0.9975199822647718
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::831_Exathlon_id_22_Facility_tr_11665_1st_13484",
+      "source_file": "831_Exathlon_id_22_Facility_tr_11665_1st_13484.csv",
+      "family": "Exathlon",
+      "group_id": "G7842781a87a5",
+      "fold": 3,
+      "summary": {
+        "T": "46660",
+        "train_end": "11665",
+        "event_count": "3",
+        "event_points": "2928",
+        "event_len_min": "950",
+        "event_len_median": "953.0",
+        "event_len_mean": "976.0",
+        "event_len_p90": "1010.6",
+        "event_len_max": "1025"
+      },
+      "first": 13484,
+      "events": [
+        [
+          13484,
+          14437
+        ],
+        [
+          27843,
+          28793
+        ],
+        [
+          42201,
+          43226
+        ]
+      ],
+      "recording_candidate": "5_1_100000_64",
+      "subject": "N/A",
+      "session": "5_1_100000_64",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            0.8487331561700557,
+            "5_1_100000_64",
+            0.9971437771524121
+          ],
+          [
+            34.544782442124074,
+            "2_1_100000_60",
+            0.9975199822647718
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::834_Exathlon_id_25_Facility_tr_11665_1st_13484",
+      "source_file": "834_Exathlon_id_25_Facility_tr_11665_1st_13484.csv",
+      "family": "Exathlon",
+      "group_id": "G7842781a87a5",
+      "fold": 3,
+      "summary": {
+        "T": "46660",
+        "train_end": "11665",
+        "event_count": "3",
+        "event_points": "2928",
+        "event_len_min": "950",
+        "event_len_median": "953.0",
+        "event_len_mean": "976.0",
+        "event_len_p90": "1010.6",
+        "event_len_max": "1025"
+      },
+      "first": 13484,
+      "events": [
+        [
+          13484,
+          14437
+        ],
+        [
+          27843,
+          28793
+        ],
+        [
+          42201,
+          43226
+        ]
+      ],
+      "recording_candidate": "5_1_100000_64",
+      "subject": "N/A",
+      "session": "5_1_100000_64",
+      "channel": null,
+      "evidence": {
+        "max_error_trace_rate": [
+          [
+            0.8487331561700557,
+            "5_1_100000_64",
+            0.9971437771524121
+          ],
+          [
+            34.544782442124074,
+            "2_1_100000_60",
+            0.9975199822647718
+          ]
+        ]
+      },
+      "verdict": "【推論】trace 高度吻合"
+    },
+    {
+      "id": "TSBADU::844_OPPORTUNITY_id_3_HumanActivity_tr_500_1st_566",
+      "source_file": "844_OPPORTUNITY_id_3_HumanActivity_tr_500_1st_566.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "G520d60c9514c",
+      "fold": 5,
+      "summary": {
+        "T": "15653",
+        "train_end": "500",
+        "event_count": "2",
+        "event_points": "967",
+        "event_len_min": "479",
+        "event_len_median": "483.5",
+        "event_len_mean": "483.5",
+        "event_len_p90": "487.1",
+        "event_len_max": "488"
+      },
+      "first": 566,
+      "events": [
+        [
+          566,
+          1045
+        ],
+        [
+          13553,
+          14041
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S1-ADL2",
+          "S1-ADL3",
+          "S1-ADL5",
+          "S3-ADL1",
+          "S3-ADL2",
+          "S4-ADL1"
+        ],
+        "same_single_duration": []
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::852_OPPORTUNITY_id_11_HumanActivity_tr_500_1st_566",
+      "source_file": "852_OPPORTUNITY_id_11_HumanActivity_tr_500_1st_566.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "Gca989585a9dc",
+      "fold": null,
+      "summary": {
+        "T": "15653",
+        "train_end": "500",
+        "event_count": "2",
+        "event_points": "967",
+        "event_len_min": "479",
+        "event_len_median": "483.5",
+        "event_len_mean": "483.5",
+        "event_len_p90": "487.1",
+        "event_len_max": "488"
+      },
+      "first": 566,
+      "events": null,
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": "僅摘要相同；未取標籤",
+      "verdict": "【推論】僅依同摘要 OOF 外推，未計分"
+    },
+    {
+      "id": "TSBADU::857_OPPORTUNITY_id_16_HumanActivity_tr_500_1st_566",
+      "source_file": "857_OPPORTUNITY_id_16_HumanActivity_tr_500_1st_566.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "G5e80ff36be71",
+      "fold": 1,
+      "summary": {
+        "T": "15653",
+        "train_end": "500",
+        "event_count": "2",
+        "event_points": "967",
+        "event_len_min": "479",
+        "event_len_median": "483.5",
+        "event_len_mean": "483.5",
+        "event_len_p90": "487.1",
+        "event_len_max": "488"
+      },
+      "first": 566,
+      "events": [
+        [
+          566,
+          1045
+        ],
+        [
+          13553,
+          14041
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S1-ADL2",
+          "S1-ADL3",
+          "S1-ADL5",
+          "S3-ADL1",
+          "S3-ADL2",
+          "S4-ADL1"
+        ],
+        "same_single_duration": []
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::862_OPPORTUNITY_id_21_HumanActivity_tr_500_1st_566",
+      "source_file": "862_OPPORTUNITY_id_21_HumanActivity_tr_500_1st_566.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "Gb7d0ca75ce8f",
+      "fold": 3,
+      "summary": {
+        "T": "15653",
+        "train_end": "500",
+        "event_count": "2",
+        "event_points": "967",
+        "event_len_min": "479",
+        "event_len_median": "483.5",
+        "event_len_mean": "483.5",
+        "event_len_p90": "487.1",
+        "event_len_max": "488"
+      },
+      "first": 566,
+      "events": [
+        [
+          566,
+          1045
+        ],
+        [
+          13553,
+          14041
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S1-ADL2",
+          "S1-ADL3",
+          "S1-ADL5",
+          "S3-ADL1",
+          "S3-ADL2",
+          "S4-ADL1"
+        ],
+        "same_single_duration": []
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::869_OPPORTUNITY_id_28_HumanActivity_tr_500_1st_566",
+      "source_file": "869_OPPORTUNITY_id_28_HumanActivity_tr_500_1st_566.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "G50900c2e2221",
+      "fold": 3,
+      "summary": {
+        "T": "15653",
+        "train_end": "500",
+        "event_count": "2",
+        "event_points": "967",
+        "event_len_min": "479",
+        "event_len_median": "483.5",
+        "event_len_mean": "483.5",
+        "event_len_p90": "487.1",
+        "event_len_max": "488"
+      },
+      "first": 566,
+      "events": [
+        [
+          566,
+          1045
+        ],
+        [
+          13553,
+          14041
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S1-ADL2",
+          "S1-ADL3",
+          "S1-ADL5",
+          "S3-ADL1",
+          "S3-ADL2",
+          "S4-ADL1"
+        ],
+        "same_single_duration": []
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::843_OPPORTUNITY_id_2_HumanActivity_tr_808_1st_908",
+      "source_file": "843_OPPORTUNITY_id_2_HumanActivity_tr_808_1st_908.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "G14e8aa734b63",
+      "fold": 2,
+      "summary": {
+        "T": "9057",
+        "train_end": "808",
+        "event_count": "1",
+        "event_points": "1142",
+        "event_len_min": "1142",
+        "event_len_median": "1142.0",
+        "event_len_mean": "1142.0",
+        "event_len_p90": "1142.0",
+        "event_len_max": "1142"
+      },
+      "first": 908,
+      "events": [
+        [
+          908,
+          2050
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S3-ADL1",
+          "S3-ADL3",
+          "S3-ADL4"
+        ],
+        "same_single_duration": [
+          "S3-ADL3"
+        ]
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::847_OPPORTUNITY_id_6_HumanActivity_tr_808_1st_908",
+      "source_file": "847_OPPORTUNITY_id_6_HumanActivity_tr_808_1st_908.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "Ge9a4ba148c82",
+      "fold": 4,
+      "summary": {
+        "T": "9057",
+        "train_end": "808",
+        "event_count": "1",
+        "event_points": "1142",
+        "event_len_min": "1142",
+        "event_len_median": "1142.0",
+        "event_len_mean": "1142.0",
+        "event_len_p90": "1142.0",
+        "event_len_max": "1142"
+      },
+      "first": 908,
+      "events": [
+        [
+          908,
+          2050
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S3-ADL1",
+          "S3-ADL3",
+          "S3-ADL4"
+        ],
+        "same_single_duration": [
+          "S3-ADL3"
+        ]
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::853_OPPORTUNITY_id_12_HumanActivity_tr_808_1st_908",
+      "source_file": "853_OPPORTUNITY_id_12_HumanActivity_tr_808_1st_908.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "G3df053de79c1",
+      "fold": 3,
+      "summary": {
+        "T": "9057",
+        "train_end": "808",
+        "event_count": "1",
+        "event_points": "1142",
+        "event_len_min": "1142",
+        "event_len_median": "1142.0",
+        "event_len_mean": "1142.0",
+        "event_len_p90": "1142.0",
+        "event_len_max": "1142"
+      },
+      "first": 908,
+      "events": [
+        [
+          908,
+          2050
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S3-ADL1",
+          "S3-ADL3",
+          "S3-ADL4"
+        ],
+        "same_single_duration": [
+          "S3-ADL3"
+        ]
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::855_OPPORTUNITY_id_14_HumanActivity_tr_808_1st_908",
+      "source_file": "855_OPPORTUNITY_id_14_HumanActivity_tr_808_1st_908.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "G1355e7b7f503",
+      "fold": 4,
+      "summary": {
+        "T": "9057",
+        "train_end": "808",
+        "event_count": "1",
+        "event_points": "1142",
+        "event_len_min": "1142",
+        "event_len_median": "1142.0",
+        "event_len_mean": "1142.0",
+        "event_len_p90": "1142.0",
+        "event_len_max": "1142"
+      },
+      "first": 908,
+      "events": [
+        [
+          908,
+          2050
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S3-ADL1",
+          "S3-ADL3",
+          "S3-ADL4"
+        ],
+        "same_single_duration": [
+          "S3-ADL3"
+        ]
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::856_OPPORTUNITY_id_15_HumanActivity_tr_808_1st_908",
+      "source_file": "856_OPPORTUNITY_id_15_HumanActivity_tr_808_1st_908.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "Ga6d8fc2c9498",
+      "fold": 4,
+      "summary": {
+        "T": "9057",
+        "train_end": "808",
+        "event_count": "1",
+        "event_points": "1142",
+        "event_len_min": "1142",
+        "event_len_median": "1142.0",
+        "event_len_mean": "1142.0",
+        "event_len_p90": "1142.0",
+        "event_len_max": "1142"
+      },
+      "first": 908,
+      "events": [
+        [
+          908,
+          2050
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S3-ADL1",
+          "S3-ADL3",
+          "S3-ADL4"
+        ],
+        "same_single_duration": [
+          "S3-ADL3"
+        ]
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::858_OPPORTUNITY_id_17_HumanActivity_tr_808_1st_908",
+      "source_file": "858_OPPORTUNITY_id_17_HumanActivity_tr_808_1st_908.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "G096fe513cc61",
+      "fold": 4,
+      "summary": {
+        "T": "9057",
+        "train_end": "808",
+        "event_count": "1",
+        "event_points": "1142",
+        "event_len_min": "1142",
+        "event_len_median": "1142.0",
+        "event_len_mean": "1142.0",
+        "event_len_p90": "1142.0",
+        "event_len_max": "1142"
+      },
+      "first": 908,
+      "events": [
+        [
+          908,
+          2050
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S3-ADL1",
+          "S3-ADL3",
+          "S3-ADL4"
+        ],
+        "same_single_duration": [
+          "S3-ADL3"
+        ]
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::860_OPPORTUNITY_id_19_HumanActivity_tr_808_1st_908",
+      "source_file": "860_OPPORTUNITY_id_19_HumanActivity_tr_808_1st_908.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "Gfd56309a76f6",
+      "fold": 3,
+      "summary": {
+        "T": "9057",
+        "train_end": "808",
+        "event_count": "1",
+        "event_points": "1142",
+        "event_len_min": "1142",
+        "event_len_median": "1142.0",
+        "event_len_mean": "1142.0",
+        "event_len_p90": "1142.0",
+        "event_len_max": "1142"
+      },
+      "first": 908,
+      "events": [
+        [
+          908,
+          2050
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S3-ADL1",
+          "S3-ADL3",
+          "S3-ADL4"
+        ],
+        "same_single_duration": [
+          "S3-ADL3"
+        ]
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::863_OPPORTUNITY_id_22_HumanActivity_tr_808_1st_908",
+      "source_file": "863_OPPORTUNITY_id_22_HumanActivity_tr_808_1st_908.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "Ga91a339b2806",
+      "fold": 5,
+      "summary": {
+        "T": "9057",
+        "train_end": "808",
+        "event_count": "1",
+        "event_points": "1142",
+        "event_len_min": "1142",
+        "event_len_median": "1142.0",
+        "event_len_mean": "1142.0",
+        "event_len_p90": "1142.0",
+        "event_len_max": "1142"
+      },
+      "first": 908,
+      "events": [
+        [
+          908,
+          2050
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S3-ADL1",
+          "S3-ADL3",
+          "S3-ADL4"
+        ],
+        "same_single_duration": [
+          "S3-ADL3"
+        ]
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::867_OPPORTUNITY_id_26_HumanActivity_tr_808_1st_908",
+      "source_file": "867_OPPORTUNITY_id_26_HumanActivity_tr_808_1st_908.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "G803756b44ce4",
+      "fold": 4,
+      "summary": {
+        "T": "9057",
+        "train_end": "808",
+        "event_count": "1",
+        "event_points": "1142",
+        "event_len_min": "1142",
+        "event_len_median": "1142.0",
+        "event_len_mean": "1142.0",
+        "event_len_p90": "1142.0",
+        "event_len_max": "1142"
+      },
+      "first": 908,
+      "events": [
+        [
+          908,
+          2050
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S3-ADL1",
+          "S3-ADL3",
+          "S3-ADL4"
+        ],
+        "same_single_duration": [
+          "S3-ADL3"
+        ]
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::850_OPPORTUNITY_id_9_HumanActivity_tr_895_1st_995",
+      "source_file": "850_OPPORTUNITY_id_9_HumanActivity_tr_895_1st_995.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "G7e65bf7ffada",
+      "fold": 3,
+      "summary": {
+        "T": "14751",
+        "train_end": "895",
+        "event_count": "1",
+        "event_points": "438",
+        "event_len_min": "438",
+        "event_len_median": "438.0",
+        "event_len_mean": "438.0",
+        "event_len_p90": "438.0",
+        "event_len_max": "438"
+      },
+      "first": 995,
+      "events": [
+        [
+          995,
+          1433
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S1-ADL1",
+          "S1-ADL2",
+          "S1-ADL3",
+          "S1-ADL4",
+          "S1-ADL5",
+          "S2-ADL1",
+          "S2-ADL2",
+          "S2-ADL3",
+          "S2-ADL4",
+          "S2-ADL5",
+          "S3-ADL1",
+          "S3-ADL2",
+          "S3-ADL3",
+          "S3-ADL4",
+          "S3-ADL5",
+          "S4-ADL1",
+          "S4-ADL3",
+          "S4-ADL5"
+        ],
+        "same_single_duration": [
+          "S3-ADL5"
+        ]
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::859_OPPORTUNITY_id_18_HumanActivity_tr_895_1st_995",
+      "source_file": "859_OPPORTUNITY_id_18_HumanActivity_tr_895_1st_995.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "Gc8a6e4092c33",
+      "fold": 2,
+      "summary": {
+        "T": "14751",
+        "train_end": "895",
+        "event_count": "1",
+        "event_points": "438",
+        "event_len_min": "438",
+        "event_len_median": "438.0",
+        "event_len_mean": "438.0",
+        "event_len_p90": "438.0",
+        "event_len_max": "438"
+      },
+      "first": 995,
+      "events": [
+        [
+          995,
+          1433
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S1-ADL1",
+          "S1-ADL2",
+          "S1-ADL3",
+          "S1-ADL4",
+          "S1-ADL5",
+          "S2-ADL1",
+          "S2-ADL2",
+          "S2-ADL3",
+          "S2-ADL4",
+          "S2-ADL5",
+          "S3-ADL1",
+          "S3-ADL2",
+          "S3-ADL3",
+          "S3-ADL4",
+          "S3-ADL5",
+          "S4-ADL1",
+          "S4-ADL3",
+          "S4-ADL5"
+        ],
+        "same_single_duration": [
+          "S3-ADL5"
+        ]
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::864_OPPORTUNITY_id_23_HumanActivity_tr_895_1st_995",
+      "source_file": "864_OPPORTUNITY_id_23_HumanActivity_tr_895_1st_995.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "G45c6531ea969",
+      "fold": null,
+      "summary": {
+        "T": "14751",
+        "train_end": "895",
+        "event_count": "1",
+        "event_points": "438",
+        "event_len_min": "438",
+        "event_len_median": "438.0",
+        "event_len_mean": "438.0",
+        "event_len_p90": "438.0",
+        "event_len_max": "438"
+      },
+      "first": 995,
+      "events": null,
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": "僅摘要相同；未取標籤",
+      "verdict": "【推論】僅依同摘要 OOF 外推，未計分"
+    },
+    {
+      "id": "TSBADU::849_OPPORTUNITY_id_8_HumanActivity_tr_1100_1st_1200",
+      "source_file": "849_OPPORTUNITY_id_8_HumanActivity_tr_1100_1st_1200.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "G28278b4ad174",
+      "fold": 5,
+      "summary": {
+        "T": "24892",
+        "train_end": "1100",
+        "event_count": "2",
+        "event_points": "608",
+        "event_len_min": "139",
+        "event_len_median": "304.0",
+        "event_len_mean": "304.0",
+        "event_len_p90": "436.0",
+        "event_len_max": "469"
+      },
+      "first": 1200,
+      "events": [
+        [
+          1200,
+          1669
+        ],
+        [
+          22709,
+          22848
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S1-ADL1",
+          "S1-ADL3",
+          "S3-ADL1",
+          "S3-ADL2",
+          "S4-ADL1",
+          "S4-ADL5"
+        ],
+        "same_single_duration": []
+      },
+      "verdict": "【推論】錄製未定"
+    },
+    {
+      "id": "TSBADU::848_OPPORTUNITY_id_7_HumanActivity_tr_1477_1st_1577",
+      "source_file": "848_OPPORTUNITY_id_7_HumanActivity_tr_1477_1st_1577.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "G61d46fc37163",
+      "fold": 3,
+      "summary": {
+        "T": "18011",
+        "train_end": "1477",
+        "event_count": "2",
+        "event_points": "396",
+        "event_len_min": "41",
+        "event_len_median": "198.0",
+        "event_len_mean": "198.0",
+        "event_len_p90": "323.6",
+        "event_len_max": "355"
+      },
+      "first": 1577,
+      "events": [
+        [
+          1577,
+          1932
+        ],
+        [
+          17937,
+          17978
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S1-ADL1",
+          "S1-ADL2",
+          "S2-ADL1",
+          "S2-ADL2",
+          "S2-ADL3",
+          "S2-ADL4",
+          "S2-ADL5",
+          "S3-ADL1",
+          "S3-ADL4",
+          "S3-ADL5",
+          "S4-ADL1",
+          "S4-ADL3"
+        ],
+        "same_single_duration": []
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::854_OPPORTUNITY_id_13_HumanActivity_tr_1477_1st_1577",
+      "source_file": "854_OPPORTUNITY_id_13_HumanActivity_tr_1477_1st_1577.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "G702216d42ccc",
+      "fold": 3,
+      "summary": {
+        "T": "18011",
+        "train_end": "1477",
+        "event_count": "2",
+        "event_points": "396",
+        "event_len_min": "41",
+        "event_len_median": "198.0",
+        "event_len_mean": "198.0",
+        "event_len_p90": "323.6",
+        "event_len_max": "355"
+      },
+      "first": 1577,
+      "events": [
+        [
+          1577,
+          1932
+        ],
+        [
+          17937,
+          17978
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S1-ADL1",
+          "S1-ADL2",
+          "S2-ADL1",
+          "S2-ADL2",
+          "S2-ADL3",
+          "S2-ADL4",
+          "S2-ADL5",
+          "S3-ADL1",
+          "S3-ADL4",
+          "S3-ADL5",
+          "S4-ADL1",
+          "S4-ADL3"
+        ],
+        "same_single_duration": []
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::870_OPPORTUNITY_id_29_HumanActivity_tr_1477_1st_1577",
+      "source_file": "870_OPPORTUNITY_id_29_HumanActivity_tr_1477_1st_1577.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "G86a448e992ee",
+      "fold": 1,
+      "summary": {
+        "T": "18011",
+        "train_end": "1477",
+        "event_count": "2",
+        "event_points": "396",
+        "event_len_min": "41",
+        "event_len_median": "198.0",
+        "event_len_mean": "198.0",
+        "event_len_p90": "323.6",
+        "event_len_max": "355"
+      },
+      "first": 1577,
+      "events": [
+        [
+          1577,
+          1932
+        ],
+        [
+          17937,
+          17978
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S1-ADL1",
+          "S1-ADL2",
+          "S2-ADL1",
+          "S2-ADL2",
+          "S2-ADL3",
+          "S2-ADL4",
+          "S2-ADL5",
+          "S3-ADL1",
+          "S3-ADL4",
+          "S3-ADL5",
+          "S4-ADL1",
+          "S4-ADL3"
+        ],
+        "same_single_duration": []
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::846_OPPORTUNITY_id_5_HumanActivity_tr_2085_1st_2185",
+      "source_file": "846_OPPORTUNITY_id_5_HumanActivity_tr_2085_1st_2185.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "Gf90eeb207538",
+      "fold": 5,
+      "summary": {
+        "T": "22194",
+        "train_end": "2085",
+        "event_count": "2",
+        "event_points": "818",
+        "event_len_min": "197",
+        "event_len_median": "409.0",
+        "event_len_mean": "409.0",
+        "event_len_p90": "578.6",
+        "event_len_max": "621"
+      },
+      "first": 2185,
+      "events": [
+        [
+          2185,
+          2382
+        ],
+        [
+          19739,
+          20360
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S4-ADL1",
+          "S4-ADL2"
+        ],
+        "same_single_duration": []
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::861_OPPORTUNITY_id_20_HumanActivity_tr_2085_1st_2185",
+      "source_file": "861_OPPORTUNITY_id_20_HumanActivity_tr_2085_1st_2185.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "Ga69954da0b77",
+      "fold": 1,
+      "summary": {
+        "T": "22194",
+        "train_end": "2085",
+        "event_count": "2",
+        "event_points": "818",
+        "event_len_min": "197",
+        "event_len_median": "409.0",
+        "event_len_mean": "409.0",
+        "event_len_p90": "578.6",
+        "event_len_max": "621"
+      },
+      "first": 2185,
+      "events": [
+        [
+          2185,
+          2382
+        ],
+        [
+          19739,
+          20360
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S4-ADL1",
+          "S4-ADL2"
+        ],
+        "same_single_duration": []
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::865_OPPORTUNITY_id_24_HumanActivity_tr_2085_1st_2185",
+      "source_file": "865_OPPORTUNITY_id_24_HumanActivity_tr_2085_1st_2185.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "Gf64fb06101ce",
+      "fold": 5,
+      "summary": {
+        "T": "22194",
+        "train_end": "2085",
+        "event_count": "2",
+        "event_points": "818",
+        "event_len_min": "197",
+        "event_len_median": "409.0",
+        "event_len_mean": "409.0",
+        "event_len_p90": "578.6",
+        "event_len_max": "621"
+      },
+      "first": 2185,
+      "events": [
+        [
+          2185,
+          2382
+        ],
+        [
+          19739,
+          20360
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S4-ADL1",
+          "S4-ADL2"
+        ],
+        "same_single_duration": []
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::868_OPPORTUNITY_id_27_HumanActivity_tr_2085_1st_2185",
+      "source_file": "868_OPPORTUNITY_id_27_HumanActivity_tr_2085_1st_2185.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "G7c2ef658811c",
+      "fold": 5,
+      "summary": {
+        "T": "22194",
+        "train_end": "2085",
+        "event_count": "2",
+        "event_points": "818",
+        "event_len_min": "197",
+        "event_len_median": "409.0",
+        "event_len_mean": "409.0",
+        "event_len_p90": "578.6",
+        "event_len_max": "621"
+      },
+      "first": 2185,
+      "events": [
+        [
+          2185,
+          2382
+        ],
+        [
+          19739,
+          20360
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S4-ADL1",
+          "S4-ADL2"
+        ],
+        "same_single_duration": []
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::851_OPPORTUNITY_id_10_HumanActivity_tr_6213_1st_7311",
+      "source_file": "851_OPPORTUNITY_id_10_HumanActivity_tr_6213_1st_7311.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "G9cfc07bd1d26",
+      "fold": 5,
+      "summary": {
+        "T": "24852",
+        "train_end": "6213",
+        "event_count": "1",
+        "event_points": "872",
+        "event_len_min": "872",
+        "event_len_median": "872.0",
+        "event_len_mean": "872.0",
+        "event_len_p90": "872.0",
+        "event_len_max": "872"
+      },
+      "first": 7311,
+      "events": [
+        [
+          7311,
+          8183
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S4-ADL1"
+        ],
+        "same_single_duration": []
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::866_OPPORTUNITY_id_25_HumanActivity_tr_6213_1st_7311",
+      "source_file": "866_OPPORTUNITY_id_25_HumanActivity_tr_6213_1st_7311.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "Gb5e482eced2d",
+      "fold": 5,
+      "summary": {
+        "T": "24852",
+        "train_end": "6213",
+        "event_count": "1",
+        "event_points": "872",
+        "event_len_min": "872",
+        "event_len_median": "872.0",
+        "event_len_mean": "872.0",
+        "event_len_p90": "872.0",
+        "event_len_max": "872"
+      },
+      "first": 7311,
+      "events": [
+        [
+          7311,
+          8183
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S4-ADL1"
+        ],
+        "same_single_duration": []
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::842_OPPORTUNITY_id_1_HumanActivity_tr_7295_1st_27516",
+      "source_file": "842_OPPORTUNITY_id_1_HumanActivity_tr_7295_1st_27516.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "G814dca59d896",
+      "fold": 1,
+      "summary": {
+        "T": "29182",
+        "train_end": "7295",
+        "event_count": "1",
+        "event_points": "330",
+        "event_len_min": "330",
+        "event_len_median": "330.0",
+        "event_len_mean": "330.0",
+        "event_len_p90": "330.0",
+        "event_len_max": "330"
+      },
+      "first": 27516,
+      "events": [
+        [
+          27516,
+          27846
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S1-ADL1",
+          "S1-ADL2",
+          "S1-ADL3",
+          "S2-ADL1",
+          "S2-ADL2",
+          "S2-ADL3",
+          "S2-ADL5",
+          "S3-ADL1",
+          "S4-ADL1"
+        ],
+        "same_single_duration": [
+          "S2-ADL3"
+        ]
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::845_OPPORTUNITY_id_4_HumanActivity_tr_7295_1st_27516",
+      "source_file": "845_OPPORTUNITY_id_4_HumanActivity_tr_7295_1st_27516.csv",
+      "family": "OPPORTUNITY",
+      "group_id": "Gb47bebd679f3",
+      "fold": 1,
+      "summary": {
+        "T": "29182",
+        "train_end": "7295",
+        "event_count": "1",
+        "event_points": "330",
+        "event_len_min": "330",
+        "event_len_median": "330.0",
+        "event_len_mean": "330.0",
+        "event_len_p90": "330.0",
+        "event_len_max": "330"
+      },
+      "first": 27516,
+      "events": [
+        [
+          27516,
+          27846
+        ]
+      ],
+      "recording_candidate": null,
+      "subject": null,
+      "session": null,
+      "channel": null,
+      "evidence": {
+        "lie_deletion_candidates": [
+          "S1-ADL1",
+          "S1-ADL2",
+          "S1-ADL3",
+          "S2-ADL1",
+          "S2-ADL2",
+          "S2-ADL3",
+          "S2-ADL5",
+          "S3-ADL1",
+          "S4-ADL1"
+        ],
+        "same_single_duration": [
+          "S2-ADL3"
+        ]
+      },
+      "verdict": "【推論】同源可疑，錄製未定"
+    },
+    {
+      "id": "TSBADU::188_SMD_id_11_Facility_tr_500_1st_392",
+      "source_file": "188_SMD_id_11_Facility_tr_500_1st_392.csv",
+      "family": "SMD",
+      "group_id": "G520d60c9514c",
+      "fold": 5,
+      "summary": {
+        "T": "23703",
+        "train_end": "500",
+        "event_count": "12",
+        "event_points": "817",
+        "event_len_min": "3",
+        "event_len_median": "46.0",
+        "event_len_mean": "68.08333333333333",
+        "event_len_p90": "196.00000000000003",
+        "event_len_max": "225"
+      },
+      "first": 392,
+      "events": [
+        [
+          392,
+          416
+        ],
+        [
+          1257,
+          1268
+        ],
+        [
+          4872,
+          4875
+        ],
+        [
+          5613,
+          5661
+        ],
+        [
+          11310,
+          11517
+        ],
+        [
+          13350,
+          13380
+        ],
+        [
+          13871,
+          13915
+        ],
+        [
+          16220,
+          16281
+        ],
+        [
+          17016,
+          17241
+        ],
+        [
+          17660,
+          17716
+        ],
+        [
+          18460,
+          18471
+        ],
+        [
+          22923,
+          23020
+        ]
+      ],
+      "recording_candidate": "machine-1-3",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-1-3",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::191_SMD_id_14_Facility_tr_4596_1st_4696",
+      "source_file": "191_SMD_id_14_Facility_tr_4596_1st_4696.csv",
+      "family": "SMD",
+      "group_id": "G17514e7251fe",
+      "fold": 3,
+      "summary": {
+        "T": "22700",
+        "train_end": "4596",
+        "event_count": "2",
+        "event_points": "146",
+        "event_len_min": "21",
+        "event_len_median": "73.0",
+        "event_len_mean": "73.0",
+        "event_len_p90": "114.6",
+        "event_len_max": "125"
+      },
+      "first": 4696,
+      "events": [
+        [
+          4696,
+          4717
+        ],
+        [
+          21839,
+          21964
+        ]
+      ],
+      "recording_candidate": "machine-3-1",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-3-1",
+            6000
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::178_SMD_id_1_Facility_tr_6000_1st_10609",
+      "source_file": "178_SMD_id_1_Facility_tr_6000_1st_10609.csv",
+      "family": "SMD",
+      "group_id": "G2f419d8fc4e8",
+      "fold": 4,
+      "summary": {
+        "T": "24000",
+        "train_end": "6000",
+        "event_count": "4",
+        "event_points": "427",
+        "event_len_min": "18",
+        "event_len_median": "49.0",
+        "event_len_mean": "106.75",
+        "event_len_p90": "236.60000000000005",
+        "event_len_max": "311"
+      },
+      "first": 10609,
+      "events": [
+        [
+          10609,
+          10644
+        ],
+        [
+          11491,
+          11554
+        ],
+        [
+          14775,
+          14793
+        ],
+        [
+          21201,
+          21512
+        ]
+      ],
+      "recording_candidate": "machine-3-7",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-3-7",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::181_SMD_id_4_Facility_tr_5000_1st_15144",
+      "source_file": "181_SMD_id_4_Facility_tr_5000_1st_15144.csv",
+      "family": "SMD",
+      "group_id": "Gcf6bc4fe4439",
+      "fold": 2,
+      "summary": {
+        "T": "20000",
+        "train_end": "5000",
+        "event_count": "3",
+        "event_points": "908",
+        "event_len_min": "122",
+        "event_len_median": "213.0",
+        "event_len_mean": "302.6666666666667",
+        "event_len_p90": "501.0",
+        "event_len_max": "573"
+      },
+      "first": 15144,
+      "events": [
+        [
+          15144,
+          15266
+        ],
+        [
+          15941,
+          16514
+        ],
+        [
+          17063,
+          17276
+        ]
+      ],
+      "recording_candidate": "machine-3-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-3-8",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::185_SMD_id_8_Facility_tr_5000_1st_15144",
+      "source_file": "185_SMD_id_8_Facility_tr_5000_1st_15144.csv",
+      "family": "SMD",
+      "group_id": "G8b63bf34a509",
+      "fold": 1,
+      "summary": {
+        "T": "20000",
+        "train_end": "5000",
+        "event_count": "3",
+        "event_points": "908",
+        "event_len_min": "122",
+        "event_len_median": "213.0",
+        "event_len_mean": "302.6666666666667",
+        "event_len_p90": "501.0",
+        "event_len_max": "573"
+      },
+      "first": 15144,
+      "events": [
+        [
+          15144,
+          15266
+        ],
+        [
+          15941,
+          16514
+        ],
+        [
+          17063,
+          17276
+        ]
+      ],
+      "recording_candidate": "machine-3-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-3-8",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::197_SMD_id_20_Facility_tr_5000_1st_15144",
+      "source_file": "197_SMD_id_20_Facility_tr_5000_1st_15144.csv",
+      "family": "SMD",
+      "group_id": "G96be92238eb0",
+      "fold": 2,
+      "summary": {
+        "T": "20000",
+        "train_end": "5000",
+        "event_count": "3",
+        "event_points": "908",
+        "event_len_min": "122",
+        "event_len_median": "213.0",
+        "event_len_mean": "302.6666666666667",
+        "event_len_p90": "501.0",
+        "event_len_max": "573"
+      },
+      "first": 15144,
+      "events": [
+        [
+          15144,
+          15266
+        ],
+        [
+          15941,
+          16514
+        ],
+        [
+          17063,
+          17276
+        ]
+      ],
+      "recording_candidate": "machine-3-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-3-8",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::204_SMD_id_27_Facility_tr_5000_1st_15144",
+      "source_file": "204_SMD_id_27_Facility_tr_5000_1st_15144.csv",
+      "family": "SMD",
+      "group_id": "Gb4314a1e6ff0",
+      "fold": 2,
+      "summary": {
+        "T": "20000",
+        "train_end": "5000",
+        "event_count": "3",
+        "event_points": "908",
+        "event_len_min": "122",
+        "event_len_median": "213.0",
+        "event_len_mean": "302.6666666666667",
+        "event_len_p90": "501.0",
+        "event_len_max": "573"
+      },
+      "first": 15144,
+      "events": [
+        [
+          15144,
+          15266
+        ],
+        [
+          15941,
+          16514
+        ],
+        [
+          17063,
+          17276
+        ]
+      ],
+      "recording_candidate": "machine-3-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-3-8",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::208_SMD_id_31_Facility_tr_5000_1st_15144",
+      "source_file": "208_SMD_id_31_Facility_tr_5000_1st_15144.csv",
+      "family": "SMD",
+      "group_id": "Ge18c4aee8e17",
+      "fold": 4,
+      "summary": {
+        "T": "20000",
+        "train_end": "5000",
+        "event_count": "3",
+        "event_points": "908",
+        "event_len_min": "122",
+        "event_len_median": "213.0",
+        "event_len_mean": "302.6666666666667",
+        "event_len_p90": "501.0",
+        "event_len_max": "573"
+      },
+      "first": 15144,
+      "events": [
+        [
+          15144,
+          15266
+        ],
+        [
+          15941,
+          16514
+        ],
+        [
+          17063,
+          17276
+        ]
+      ],
+      "recording_candidate": "machine-3-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-3-8",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::187_SMD_id_10_Facility_tr_5000_1st_15849",
+      "source_file": "187_SMD_id_10_Facility_tr_5000_1st_15849.csv",
+      "family": "SMD",
+      "group_id": "Ge08ca0996031",
+      "fold": 1,
+      "summary": {
+        "T": "20000",
+        "train_end": "5000",
+        "event_count": "4",
+        "event_points": "2190",
+        "event_len_min": "457",
+        "event_len_median": "550.0",
+        "event_len_mean": "547.5",
+        "event_len_p90": "609.3000000000001",
+        "event_len_max": "633"
+      },
+      "first": 15849,
+      "events": [
+        [
+          15849,
+          16395
+        ],
+        [
+          16963,
+          17517
+        ],
+        [
+          18071,
+          18528
+        ],
+        [
+          19367,
+          20000
+        ]
+      ],
+      "recording_candidate": "machine-1-1",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-1-1",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::184_SMD_id_7_Facility_tr_7119_1st_15849",
+      "source_file": "184_SMD_id_7_Facility_tr_7119_1st_15849.csv",
+      "family": "SMD",
+      "group_id": "Ge63996fb3c74",
+      "fold": 1,
+      "summary": {
+        "T": "28479",
+        "train_end": "7119",
+        "event_count": "8",
+        "event_points": "2694",
+        "event_len_min": "2",
+        "event_len_median": "433.0",
+        "event_len_mean": "336.75",
+        "event_len_p90": "604.1",
+        "event_len_max": "721"
+      },
+      "first": 15849,
+      "events": [
+        [
+          15849,
+          16395
+        ],
+        [
+          16963,
+          17517
+        ],
+        [
+          18071,
+          18528
+        ],
+        [
+          19367,
+          20088
+        ],
+        [
+          20786,
+          21195
+        ],
+        [
+          24679,
+          24682
+        ],
+        [
+          26114,
+          26116
+        ],
+        [
+          27554,
+          27556
+        ]
+      ],
+      "recording_candidate": "machine-1-1",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-1-1",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::190_SMD_id_13_Facility_tr_7119_1st_15849",
+      "source_file": "190_SMD_id_13_Facility_tr_7119_1st_15849.csv",
+      "family": "SMD",
+      "group_id": "Gcb4dcb86b304",
+      "fold": 1,
+      "summary": {
+        "T": "28479",
+        "train_end": "7119",
+        "event_count": "8",
+        "event_points": "2694",
+        "event_len_min": "2",
+        "event_len_median": "433.0",
+        "event_len_mean": "336.75",
+        "event_len_p90": "604.1",
+        "event_len_max": "721"
+      },
+      "first": 15849,
+      "events": [
+        [
+          15849,
+          16395
+        ],
+        [
+          16963,
+          17517
+        ],
+        [
+          18071,
+          18528
+        ],
+        [
+          19367,
+          20088
+        ],
+        [
+          20786,
+          21195
+        ],
+        [
+          24679,
+          24682
+        ],
+        [
+          26114,
+          26116
+        ],
+        [
+          27554,
+          27556
+        ]
+      ],
+      "recording_candidate": "machine-1-1",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-1-1",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::179_SMD_id_2_Facility_tr_5925_1st_17580",
+      "source_file": "179_SMD_id_2_Facility_tr_5925_1st_17580.csv",
+      "family": "SMD",
+      "group_id": "G46696508aafc",
+      "fold": 4,
+      "summary": {
+        "T": "23703",
+        "train_end": "5925",
+        "event_count": "1",
+        "event_points": "161",
+        "event_len_min": "161",
+        "event_len_median": "161.0",
+        "event_len_mean": "161.0",
+        "event_len_p90": "161.0",
+        "event_len_max": "161"
+      },
+      "first": 17580,
+      "events": [
+        [
+          17580,
+          17741
+        ]
+      ],
+      "recording_candidate": "machine-2-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-2-8",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::180_SMD_id_3_Facility_tr_5925_1st_17580",
+      "source_file": "180_SMD_id_3_Facility_tr_5925_1st_17580.csv",
+      "family": "SMD",
+      "group_id": "G520d60c9514c",
+      "fold": 5,
+      "summary": {
+        "T": "23703",
+        "train_end": "5925",
+        "event_count": "1",
+        "event_points": "161",
+        "event_len_min": "161",
+        "event_len_median": "161.0",
+        "event_len_mean": "161.0",
+        "event_len_p90": "161.0",
+        "event_len_max": "161"
+      },
+      "first": 17580,
+      "events": [
+        [
+          17580,
+          17741
+        ]
+      ],
+      "recording_candidate": "machine-2-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-2-8",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::183_SMD_id_6_Facility_tr_5925_1st_17580",
+      "source_file": "183_SMD_id_6_Facility_tr_5925_1st_17580.csv",
+      "family": "SMD",
+      "group_id": "G4c5f3276cbee",
+      "fold": 4,
+      "summary": {
+        "T": "23703",
+        "train_end": "5925",
+        "event_count": "1",
+        "event_points": "161",
+        "event_len_min": "161",
+        "event_len_median": "161.0",
+        "event_len_mean": "161.0",
+        "event_len_p90": "161.0",
+        "event_len_max": "161"
+      },
+      "first": 17580,
+      "events": [
+        [
+          17580,
+          17741
+        ]
+      ],
+      "recording_candidate": "machine-2-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-2-8",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::186_SMD_id_9_Facility_tr_5925_1st_17580",
+      "source_file": "186_SMD_id_9_Facility_tr_5925_1st_17580.csv",
+      "family": "SMD",
+      "group_id": "G7bac3e07077a",
+      "fold": null,
+      "summary": {
+        "T": "23703",
+        "train_end": "5925",
+        "event_count": "1",
+        "event_points": "161",
+        "event_len_min": "161",
+        "event_len_median": "161.0",
+        "event_len_mean": "161.0",
+        "event_len_p90": "161.0",
+        "event_len_max": "161"
+      },
+      "first": 17580,
+      "events": null,
+      "recording_candidate": "machine-2-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": "僅摘要相同；未取標籤",
+      "verdict": "【推論】僅依同摘要 OOF 外推，未計分"
+    },
+    {
+      "id": "TSBADU::189_SMD_id_12_Facility_tr_5925_1st_17580",
+      "source_file": "189_SMD_id_12_Facility_tr_5925_1st_17580.csv",
+      "family": "SMD",
+      "group_id": "G93f29955c4f8",
+      "fold": 4,
+      "summary": {
+        "T": "23703",
+        "train_end": "5925",
+        "event_count": "1",
+        "event_points": "161",
+        "event_len_min": "161",
+        "event_len_median": "161.0",
+        "event_len_mean": "161.0",
+        "event_len_p90": "161.0",
+        "event_len_max": "161"
+      },
+      "first": 17580,
+      "events": [
+        [
+          17580,
+          17741
+        ]
+      ],
+      "recording_candidate": "machine-2-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-2-8",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::192_SMD_id_15_Facility_tr_5925_1st_17580",
+      "source_file": "192_SMD_id_15_Facility_tr_5925_1st_17580.csv",
+      "family": "SMD",
+      "group_id": "G46b8c5b20b93",
+      "fold": 5,
+      "summary": {
+        "T": "23703",
+        "train_end": "5925",
+        "event_count": "1",
+        "event_points": "161",
+        "event_len_min": "161",
+        "event_len_median": "161.0",
+        "event_len_mean": "161.0",
+        "event_len_p90": "161.0",
+        "event_len_max": "161"
+      },
+      "first": 17580,
+      "events": [
+        [
+          17580,
+          17741
+        ]
+      ],
+      "recording_candidate": "machine-2-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-2-8",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::193_SMD_id_16_Facility_tr_5925_1st_17580",
+      "source_file": "193_SMD_id_16_Facility_tr_5925_1st_17580.csv",
+      "family": "SMD",
+      "group_id": "G71a1a26c964a",
+      "fold": null,
+      "summary": {
+        "T": "23703",
+        "train_end": "5925",
+        "event_count": "1",
+        "event_points": "161",
+        "event_len_min": "161",
+        "event_len_median": "161.0",
+        "event_len_mean": "161.0",
+        "event_len_p90": "161.0",
+        "event_len_max": "161"
+      },
+      "first": 17580,
+      "events": null,
+      "recording_candidate": "machine-2-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": "僅摘要相同；未取標籤",
+      "verdict": "【推論】僅依同摘要 OOF 外推，未計分"
+    },
+    {
+      "id": "TSBADU::194_SMD_id_17_Facility_tr_5925_1st_17580",
+      "source_file": "194_SMD_id_17_Facility_tr_5925_1st_17580.csv",
+      "family": "SMD",
+      "group_id": "G520d60c9514c",
+      "fold": 5,
+      "summary": {
+        "T": "23703",
+        "train_end": "5925",
+        "event_count": "1",
+        "event_points": "161",
+        "event_len_min": "161",
+        "event_len_median": "161.0",
+        "event_len_mean": "161.0",
+        "event_len_p90": "161.0",
+        "event_len_max": "161"
+      },
+      "first": 17580,
+      "events": [
+        [
+          17580,
+          17741
+        ]
+      ],
+      "recording_candidate": "machine-2-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-2-8",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::195_SMD_id_18_Facility_tr_5925_1st_17580",
+      "source_file": "195_SMD_id_18_Facility_tr_5925_1st_17580.csv",
+      "family": "SMD",
+      "group_id": "G1296387bffc1",
+      "fold": 2,
+      "summary": {
+        "T": "23703",
+        "train_end": "5925",
+        "event_count": "1",
+        "event_points": "161",
+        "event_len_min": "161",
+        "event_len_median": "161.0",
+        "event_len_mean": "161.0",
+        "event_len_p90": "161.0",
+        "event_len_max": "161"
+      },
+      "first": 17580,
+      "events": [
+        [
+          17580,
+          17741
+        ]
+      ],
+      "recording_candidate": "machine-2-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-2-8",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::198_SMD_id_21_Facility_tr_5925_1st_17580",
+      "source_file": "198_SMD_id_21_Facility_tr_5925_1st_17580.csv",
+      "family": "SMD",
+      "group_id": "G2d5f993d161e",
+      "fold": 5,
+      "summary": {
+        "T": "23703",
+        "train_end": "5925",
+        "event_count": "1",
+        "event_points": "161",
+        "event_len_min": "161",
+        "event_len_median": "161.0",
+        "event_len_mean": "161.0",
+        "event_len_p90": "161.0",
+        "event_len_max": "161"
+      },
+      "first": 17580,
+      "events": [
+        [
+          17580,
+          17741
+        ]
+      ],
+      "recording_candidate": "machine-2-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-2-8",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::199_SMD_id_22_Facility_tr_5925_1st_17580",
+      "source_file": "199_SMD_id_22_Facility_tr_5925_1st_17580.csv",
+      "family": "SMD",
+      "group_id": "G240d2149bc4c",
+      "fold": 2,
+      "summary": {
+        "T": "23703",
+        "train_end": "5925",
+        "event_count": "1",
+        "event_points": "161",
+        "event_len_min": "161",
+        "event_len_median": "161.0",
+        "event_len_mean": "161.0",
+        "event_len_p90": "161.0",
+        "event_len_max": "161"
+      },
+      "first": 17580,
+      "events": [
+        [
+          17580,
+          17741
+        ]
+      ],
+      "recording_candidate": "machine-2-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-2-8",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::205_SMD_id_28_Facility_tr_5925_1st_17580",
+      "source_file": "205_SMD_id_28_Facility_tr_5925_1st_17580.csv",
+      "family": "SMD",
+      "group_id": "G19f043c3898b",
+      "fold": 1,
+      "summary": {
+        "T": "23703",
+        "train_end": "5925",
+        "event_count": "1",
+        "event_points": "161",
+        "event_len_min": "161",
+        "event_len_median": "161.0",
+        "event_len_mean": "161.0",
+        "event_len_p90": "161.0",
+        "event_len_max": "161"
+      },
+      "first": 17580,
+      "events": [
+        [
+          17580,
+          17741
+        ]
+      ],
+      "recording_candidate": "machine-2-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-2-8",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::209_SMD_id_32_Facility_tr_5925_1st_17580",
+      "source_file": "209_SMD_id_32_Facility_tr_5925_1st_17580.csv",
+      "family": "SMD",
+      "group_id": "G9b3b7e860142",
+      "fold": 4,
+      "summary": {
+        "T": "23703",
+        "train_end": "5925",
+        "event_count": "1",
+        "event_points": "161",
+        "event_len_min": "161",
+        "event_len_median": "161.0",
+        "event_len_mean": "161.0",
+        "event_len_p90": "161.0",
+        "event_len_max": "161"
+      },
+      "first": 17580,
+      "events": [
+        [
+          17580,
+          17741
+        ]
+      ],
+      "recording_candidate": "machine-2-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-2-8",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::210_SMD_id_33_Facility_tr_5925_1st_17580",
+      "source_file": "210_SMD_id_33_Facility_tr_5925_1st_17580.csv",
+      "family": "SMD",
+      "group_id": "Gf85f2bdd49cf",
+      "fold": null,
+      "summary": {
+        "T": "23703",
+        "train_end": "5925",
+        "event_count": "1",
+        "event_points": "161",
+        "event_len_min": "161",
+        "event_len_median": "161.0",
+        "event_len_mean": "161.0",
+        "event_len_p90": "161.0",
+        "event_len_max": "161"
+      },
+      "first": 17580,
+      "events": null,
+      "recording_candidate": "machine-2-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": "僅摘要相同；未取標籤",
+      "verdict": "【推論】僅依同摘要 OOF 外推，未計分"
+    },
+    {
+      "id": "TSBADU::211_SMD_id_34_Facility_tr_5925_1st_17580",
+      "source_file": "211_SMD_id_34_Facility_tr_5925_1st_17580.csv",
+      "family": "SMD",
+      "group_id": "G128925e38e53",
+      "fold": 4,
+      "summary": {
+        "T": "23703",
+        "train_end": "5925",
+        "event_count": "1",
+        "event_points": "161",
+        "event_len_min": "161",
+        "event_len_median": "161.0",
+        "event_len_mean": "161.0",
+        "event_len_p90": "161.0",
+        "event_len_max": "161"
+      },
+      "first": 17580,
+      "events": [
+        [
+          17580,
+          17741
+        ]
+      ],
+      "recording_candidate": "machine-2-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-2-8",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::212_SMD_id_35_Facility_tr_5925_1st_17580",
+      "source_file": "212_SMD_id_35_Facility_tr_5925_1st_17580.csv",
+      "family": "SMD",
+      "group_id": "G3c4ef98df24f",
+      "fold": 5,
+      "summary": {
+        "T": "23703",
+        "train_end": "5925",
+        "event_count": "1",
+        "event_points": "161",
+        "event_len_min": "161",
+        "event_len_median": "161.0",
+        "event_len_mean": "161.0",
+        "event_len_p90": "161.0",
+        "event_len_max": "161"
+      },
+      "first": 17580,
+      "events": [
+        [
+          17580,
+          17741
+        ]
+      ],
+      "recording_candidate": "machine-2-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-2-8",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::213_SMD_id_36_Facility_tr_5925_1st_17580",
+      "source_file": "213_SMD_id_36_Facility_tr_5925_1st_17580.csv",
+      "family": "SMD",
+      "group_id": "G48466627bb45",
+      "fold": 1,
+      "summary": {
+        "T": "23703",
+        "train_end": "5925",
+        "event_count": "1",
+        "event_points": "161",
+        "event_len_min": "161",
+        "event_len_median": "161.0",
+        "event_len_mean": "161.0",
+        "event_len_p90": "161.0",
+        "event_len_max": "161"
+      },
+      "first": 17580,
+      "events": [
+        [
+          17580,
+          17741
+        ]
+      ],
+      "recording_candidate": "machine-2-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-2-8",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::214_SMD_id_37_Facility_tr_5925_1st_17580",
+      "source_file": "214_SMD_id_37_Facility_tr_5925_1st_17580.csv",
+      "family": "SMD",
+      "group_id": "G46696508aafc",
+      "fold": 4,
+      "summary": {
+        "T": "23703",
+        "train_end": "5925",
+        "event_count": "1",
+        "event_points": "161",
+        "event_len_min": "161",
+        "event_len_median": "161.0",
+        "event_len_mean": "161.0",
+        "event_len_p90": "161.0",
+        "event_len_max": "161"
+      },
+      "first": 17580,
+      "events": [
+        [
+          17580,
+          17741
+        ]
+      ],
+      "recording_candidate": "machine-2-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-2-8",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::215_SMD_id_38_Facility_tr_5925_1st_17580",
+      "source_file": "215_SMD_id_38_Facility_tr_5925_1st_17580.csv",
+      "family": "SMD",
+      "group_id": "G98ae4351c793",
+      "fold": 2,
+      "summary": {
+        "T": "23703",
+        "train_end": "5925",
+        "event_count": "1",
+        "event_points": "161",
+        "event_len_min": "161",
+        "event_len_median": "161.0",
+        "event_len_mean": "161.0",
+        "event_len_p90": "161.0",
+        "event_len_max": "161"
+      },
+      "first": 17580,
+      "events": [
+        [
+          17580,
+          17741
+        ]
+      ],
+      "recording_candidate": "machine-2-8",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-2-8",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::202_SMD_id_25_Facility_tr_6250_1st_21230",
+      "source_file": "202_SMD_id_25_Facility_tr_6250_1st_21230.csv",
+      "family": "SMD",
+      "group_id": "G99b717c40ee1",
+      "fold": 4,
+      "summary": {
+        "T": "25000",
+        "train_end": "6250",
+        "event_count": "1",
+        "event_points": "66",
+        "event_len_min": "66",
+        "event_len_median": "66.0",
+        "event_len_mean": "66.0",
+        "event_len_p90": "66.0",
+        "event_len_max": "66"
+      },
+      "first": 21230,
+      "events": [
+        [
+          21230,
+          21296
+        ]
+      ],
+      "recording_candidate": "machine-3-11",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-3-11",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::206_SMD_id_29_Facility_tr_6250_1st_21230",
+      "source_file": "206_SMD_id_29_Facility_tr_6250_1st_21230.csv",
+      "family": "SMD",
+      "group_id": "Ge199279b2d69",
+      "fold": 1,
+      "summary": {
+        "T": "25000",
+        "train_end": "6250",
+        "event_count": "1",
+        "event_points": "66",
+        "event_len_min": "66",
+        "event_len_median": "66.0",
+        "event_len_mean": "66.0",
+        "event_len_p90": "66.0",
+        "event_len_max": "66"
+      },
+      "first": 21230,
+      "events": [
+        [
+          21230,
+          21296
+        ]
+      ],
+      "recording_candidate": "machine-3-11",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-3-11",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::196_SMD_id_19_Facility_tr_7174_1st_21230",
+      "source_file": "196_SMD_id_19_Facility_tr_7174_1st_21230.csv",
+      "family": "SMD",
+      "group_id": "Ge199279b2d69",
+      "fold": 1,
+      "summary": {
+        "T": "28696",
+        "train_end": "7174",
+        "event_count": "2",
+        "event_points": "192",
+        "event_len_min": "66",
+        "event_len_median": "96.0",
+        "event_len_mean": "96.0",
+        "event_len_p90": "120.0",
+        "event_len_max": "126"
+      },
+      "first": 21230,
+      "events": [
+        [
+          21230,
+          21296
+        ],
+        [
+          27825,
+          27951
+        ]
+      ],
+      "recording_candidate": "machine-3-11",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [],
+        "partial": "machine-3-11"
+      },
+      "verdict": "【推論】部分相符，非完整命中"
+    },
+    {
+      "id": "TSBADU::182_SMD_id_5_Facility_tr_7174_1st_21230",
+      "source_file": "182_SMD_id_5_Facility_tr_7174_1st_21230.csv",
+      "family": "SMD",
+      "group_id": "G380df7108453",
+      "fold": null,
+      "summary": {
+        "T": "28696",
+        "train_end": "7174",
+        "event_count": "3",
+        "event_points": "198",
+        "event_len_min": "6",
+        "event_len_median": "66.0",
+        "event_len_mean": "66.0",
+        "event_len_p90": "114.0",
+        "event_len_max": "126"
+      },
+      "first": 21230,
+      "events": null,
+      "recording_candidate": "machine-3-11",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": "僅摘要相同；未取標籤",
+      "verdict": "【推論】僅依同摘要 OOF 外推，未計分"
+    },
+    {
+      "id": "TSBADU::200_SMD_id_23_Facility_tr_7174_1st_21230",
+      "source_file": "200_SMD_id_23_Facility_tr_7174_1st_21230.csv",
+      "family": "SMD",
+      "group_id": "Gb136253df33f",
+      "fold": null,
+      "summary": {
+        "T": "28696",
+        "train_end": "7174",
+        "event_count": "3",
+        "event_points": "198",
+        "event_len_min": "6",
+        "event_len_median": "66.0",
+        "event_len_mean": "66.0",
+        "event_len_p90": "114.0",
+        "event_len_max": "126"
+      },
+      "first": 21230,
+      "events": null,
+      "recording_candidate": "machine-3-11",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": "僅摘要相同；未取標籤",
+      "verdict": "【推論】僅依同摘要 OOF 外推，未計分"
+    },
+    {
+      "id": "TSBADU::201_SMD_id_24_Facility_tr_7174_1st_21230",
+      "source_file": "201_SMD_id_24_Facility_tr_7174_1st_21230.csv",
+      "family": "SMD",
+      "group_id": "G8ef2cd520484",
+      "fold": 4,
+      "summary": {
+        "T": "28696",
+        "train_end": "7174",
+        "event_count": "3",
+        "event_points": "198",
+        "event_len_min": "6",
+        "event_len_median": "66.0",
+        "event_len_mean": "66.0",
+        "event_len_p90": "114.0",
+        "event_len_max": "126"
+      },
+      "first": 21230,
+      "events": [
+        [
+          21230,
+          21296
+        ],
+        [
+          27825,
+          27951
+        ],
+        [
+          27995,
+          28001
+        ]
+      ],
+      "recording_candidate": "machine-3-11",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-3-11",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::203_SMD_id_26_Facility_tr_7174_1st_21230",
+      "source_file": "203_SMD_id_26_Facility_tr_7174_1st_21230.csv",
+      "family": "SMD",
+      "group_id": "Gefafabafa583",
+      "fold": 5,
+      "summary": {
+        "T": "28696",
+        "train_end": "7174",
+        "event_count": "3",
+        "event_points": "198",
+        "event_len_min": "6",
+        "event_len_median": "66.0",
+        "event_len_mean": "66.0",
+        "event_len_p90": "114.0",
+        "event_len_max": "126"
+      },
+      "first": 21230,
+      "events": [
+        [
+          21230,
+          21296
+        ],
+        [
+          27825,
+          27951
+        ],
+        [
+          27995,
+          28001
+        ]
+      ],
+      "recording_candidate": "machine-3-11",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-3-11",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    },
+    {
+      "id": "TSBADU::207_SMD_id_30_Facility_tr_7174_1st_21230",
+      "source_file": "207_SMD_id_30_Facility_tr_7174_1st_21230.csv",
+      "family": "SMD",
+      "group_id": "G4af5ebc7f9f0",
+      "fold": 5,
+      "summary": {
+        "T": "28696",
+        "train_end": "7174",
+        "event_count": "3",
+        "event_points": "198",
+        "event_len_min": "6",
+        "event_len_median": "66.0",
+        "event_len_mean": "66.0",
+        "event_len_p90": "114.0",
+        "event_len_max": "126"
+      },
+      "first": 21230,
+      "events": [
+        [
+          21230,
+          21296
+        ],
+        [
+          27825,
+          27951
+        ],
+        [
+          27995,
+          28001
+        ]
+      ],
+      "recording_candidate": "machine-3-11",
+      "subject": "N/A",
+      "session": "test",
+      "channel": null,
+      "evidence": {
+        "exact_windows": [
+          [
+            "machine-3-11",
+            0
+          ]
+        ]
+      },
+      "verdict": "【事實】唯一標籤窗；【推論】同機"
+    }
+  ],
+  "results": {
+    "SMD": {
+      "n_groups": 263,
+      "merged": {
+        "Gcb4dcb86b304": [
+          "Gcb4dcb86b304",
+          "Ge08ca0996031",
+          "Ge63996fb3c74"
+        ],
+        "G8b63bf34a509": [
+          "G8b63bf34a509",
+          "G96be92238eb0",
+          "Gb4314a1e6ff0",
+          "Gcf6bc4fe4439",
+          "Ge18c4aee8e17"
+        ],
+        "G4af5ebc7f9f0": [
+          "G4af5ebc7f9f0",
+          "G8ef2cd520484",
+          "G99b717c40ee1",
+          "Ge199279b2d69",
+          "Gefafabafa583"
+        ],
+        "G128925e38e53": [
+          "G128925e38e53",
+          "G1296387bffc1",
+          "G19f043c3898b",
+          "G240d2149bc4c",
+          "G2d5f993d161e",
+          "G3c4ef98df24f",
+          "G46696508aafc",
+          "G46b8c5b20b93",
+          "G48466627bb45",
+          "G4c5f3276cbee",
+          "G520d60c9514c",
+          "G93f29955c4f8",
+          "G98ae4351c793",
+          "G9b3b7e860142"
+        ]
+      },
+      "scores": {
+        "VUS-PR": {
+          "P2": [
+            0.041049159330539785,
+            0.02512675863939308,
+            0.05772383017194813
+          ],
+          "B0": [
+            0.04963733310281058,
+            0.021250524894138274,
+            0.07764165015633424
+          ],
+          "P4-SERIES": [
+            0.029854182692579535,
+            0.012909502215326727,
+            0.0462976366094857
+          ],
+          "P4-LEN": [
+            0.02202329957842827,
+            -0.004534278662696011,
+            0.04770707418856469
+          ]
+        },
+        "AUC-PR": {
+          "P2": [
+            0.039108659437735734,
+            0.02228360116724478,
+            0.05652362993276921
+          ],
+          "B0": [
+            0.04379244288327901,
+            0.015887251444351578,
+            0.07152600771400551
+          ],
+          "P4-SERIES": [
+            0.03152131464706532,
+            0.015399187363432794,
+            0.047682654648745
+          ]
+        }
+      }
+    },
+    "SMD+Ex": {
+      "n_groups": 252,
+      "merged": {
+        "Gcb4dcb86b304": [
+          "Gcb4dcb86b304",
+          "Ge08ca0996031",
+          "Ge63996fb3c74"
+        ],
+        "G8b63bf34a509": [
+          "G8b63bf34a509",
+          "G96be92238eb0",
+          "Gb4314a1e6ff0",
+          "Gcf6bc4fe4439",
+          "Ge18c4aee8e17"
+        ],
+        "G4af5ebc7f9f0": [
+          "G4af5ebc7f9f0",
+          "G8ef2cd520484",
+          "G99b717c40ee1",
+          "Ge199279b2d69",
+          "Gefafabafa583"
+        ],
+        "G128925e38e53": [
+          "G128925e38e53",
+          "G1296387bffc1",
+          "G19f043c3898b",
+          "G240d2149bc4c",
+          "G2d5f993d161e",
+          "G3c4ef98df24f",
+          "G46696508aafc",
+          "G46b8c5b20b93",
+          "G48466627bb45",
+          "G4c5f3276cbee",
+          "G520d60c9514c",
+          "G93f29955c4f8",
+          "G98ae4351c793",
+          "G9b3b7e860142"
+        ],
+        "G071d9ca64cd3": [
+          "G071d9ca64cd3",
+          "G19bdc1a905a7",
+          "G360a30aa5591",
+          "G6842767bceb6",
+          "G8a2cd6d3d61a",
+          "G90b3dc7912aa",
+          "G9c28f9828e87",
+          "Gaa1518dd728f",
+          "Gd58c24fe8b7a",
+          "Ge4775144bed0"
+        ],
+        "G254969c2edab": [
+          "G254969c2edab",
+          "G8773c76307ba"
+        ],
+        "G7842781a87a5": [
+          "G7842781a87a5",
+          "G81673df4d032"
+        ]
+      },
+      "scores": {
+        "VUS-PR": {
+          "P2": [
+            0.03911510360801575,
+            0.023689516308305774,
+            0.055452650126742754
+          ],
+          "B0": [
+            0.04613790283822933,
+            0.017329324879548438,
+            0.07494203820207558
+          ],
+          "P4-SERIES": [
+            0.030205108319739684,
+            0.012266374246692423,
+            0.04706842675034213
+          ],
+          "P4-LEN": [
+            0.017822662744342552,
+            -0.008743225410057776,
+            0.04451650138239774
+          ]
+        },
+        "AUC-PR": {
+          "P2": [
+            0.0368884359071965,
+            0.0204408127048309,
+            0.05434650689107241
+          ],
+          "B0": [
+            0.03972188550096439,
+            0.011501056505193638,
+            0.06839400454518298
+          ],
+          "P4-SERIES": [
+            0.03165839546186469,
+            0.015382780641995504,
+            0.047818156049123005
+          ]
+        }
+      }
+    },
+    "SMD+Ex+OP代理": {
+      "n_groups": 233,
+      "merged": {
+        "Gcb4dcb86b304": [
+          "Gcb4dcb86b304",
+          "Ge08ca0996031",
+          "Ge63996fb3c74"
+        ],
+        "G8b63bf34a509": [
+          "G8b63bf34a509",
+          "G96be92238eb0",
+          "Gb4314a1e6ff0",
+          "Gcf6bc4fe4439",
+          "Ge18c4aee8e17"
+        ],
+        "G4af5ebc7f9f0": [
+          "G4af5ebc7f9f0",
+          "G8ef2cd520484",
+          "G99b717c40ee1",
+          "Ge199279b2d69",
+          "Gefafabafa583"
+        ],
+        "G128925e38e53": [
+          "G128925e38e53",
+          "G1296387bffc1",
+          "G19f043c3898b",
+          "G240d2149bc4c",
+          "G2d5f993d161e",
+          "G3c4ef98df24f",
+          "G46696508aafc",
+          "G46b8c5b20b93",
+          "G48466627bb45",
+          "G4c5f3276cbee",
+          "G50900c2e2221",
+          "G520d60c9514c",
+          "G5e80ff36be71",
+          "G93f29955c4f8",
+          "G98ae4351c793",
+          "G9b3b7e860142",
+          "Gb7d0ca75ce8f"
+        ],
+        "G071d9ca64cd3": [
+          "G071d9ca64cd3",
+          "G19bdc1a905a7",
+          "G360a30aa5591",
+          "G6842767bceb6",
+          "G8a2cd6d3d61a",
+          "G90b3dc7912aa",
+          "G9c28f9828e87",
+          "Gaa1518dd728f",
+          "Gd58c24fe8b7a",
+          "Ge4775144bed0"
+        ],
+        "G814dca59d896": [
+          "G814dca59d896",
+          "Gb47bebd679f3"
+        ],
+        "G7c2ef658811c": [
+          "G7c2ef658811c",
+          "Ga69954da0b77",
+          "Gf64fb06101ce",
+          "Gf90eeb207538"
+        ],
+        "G61d46fc37163": [
+          "G61d46fc37163",
+          "G702216d42ccc",
+          "G86a448e992ee"
+        ],
+        "G254969c2edab": [
+          "G254969c2edab",
+          "G8773c76307ba"
+        ],
+        "G096fe513cc61": [
+          "G096fe513cc61",
+          "G1355e7b7f503",
+          "G14e8aa734b63",
+          "G3df053de79c1",
+          "G803756b44ce4",
+          "Ga6d8fc2c9498",
+          "Ga91a339b2806",
+          "Ge9a4ba148c82",
+          "Gfd56309a76f6"
+        ],
+        "G7e65bf7ffada": [
+          "G7e65bf7ffada",
+          "Gc8a6e4092c33"
+        ],
+        "G7842781a87a5": [
+          "G7842781a87a5",
+          "G81673df4d032"
+        ],
+        "G9cfc07bd1d26": [
+          "G9cfc07bd1d26",
+          "Gb5e482eced2d"
+        ]
+      },
+      "scores": {
+        "VUS-PR": {
+          "P2": [
+            0.02885018872477671,
+            0.015880149465231842,
+            0.04266772770863261
+          ],
+          "B0": [
+            0.017181984221892488,
+            -0.006948400205145658,
+            0.040402314014528734
+          ],
+          "P4-SERIES": [
+            0.02425900151209097,
+            0.007550333505043809,
+            0.040729355945984536
+          ],
+          "P4-LEN": [
+            0.007849749221477761,
+            -0.016307972018804868,
+            0.03202025116298404
+          ]
+        },
+        "AUC-PR": {
+          "P2": [
+            0.02662981980171019,
+            0.012626048798908846,
+            0.04138016700147143
+          ],
+          "B0": [
+            0.010586778763504669,
+            -0.012885474891423908,
+            0.033318811591243294
+          ],
+          "P4-SERIES": [
+            0.0251775939533648,
+            0.009963946195643059,
+            0.0406007229079239
+          ]
+        }
+      }
+    }
+  }
+}
