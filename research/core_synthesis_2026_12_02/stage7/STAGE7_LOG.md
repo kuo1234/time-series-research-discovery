@@ -163,3 +163,21 @@
 ## 2026-12-14 12:00 MSAD 改到 GPU 重跑；kuo 監控
 - MSAD（P4-A5）在 CPU 上約 10 分鐘一個 epoch，10.5 小時只到 fold 1、seed 20261208 的第 63 epoch；停掉 PID 4081542（輸出未讀），改在 kuo GPU 從頭重跑（PID 601244；`set_per_process_memory_fraction` 0.05，守衛不足時等待；配方、種子、早停不變）。合成資料每 epoch 約 30 秒，最多 15 run × 100 epoch ≈ 12.5 小時，早停會縮短。所有 MSAD run 都在同一個裝置上。
 - 監控：shell automation `aut_272a64fd5001fE15IEb6eTIvTn` 每 20 分鐘執行 kuo 上的 `~/core2612/monitor_digest.py`；code automation `aut_272a64fe0001JIO7yMCC5vrFo4` 只在摘要改變或 ssh 連續失敗 3 次時通知主模型；12-18 中午到期。
+
+## 2026-12-14 17:05 Phase 2 正式結果：**`READOUT_NO_GAIN`**（`agents/S7_RUN/phase2_formal/`；決策工具重算判定一致）
+- 評估由平行影子完成（`evaluation_engine: parallel_shadow`，16:37），全池 3 種子最終訓練在 GPU 完成（16:50），`P2_COMPLETE`。P1／B0 的逐序列 VUS-PR 與 Phase 1 `outer.oof` 逐條一致（容差 1e-9）。
+- 586 條／組等權，組級 bootstrap：
+
+| 比較 | 全體 Δ VUS-PR [95% CI] | UCR | TSB-MULTI | TSB-SINGLE |
+|---|---|---|---|---|
+| **主要 P2 − P1** | +.0073 [−.0179, +.0311] | **−.0529 [−.0938, −.0137]** | +.0138 | +.0117 |
+| P2 − B0 | +.0077 [−.0174, +.0315] | −.0511 | +.0138 | +.0121 |
+| P2 − APP | +.0983 [+.0750, +.1223] | +.1831 | +.1095 | +.0648 |
+| P2 − gate-only | +.0230 [−.0034, +.0487] | −.0986 | +.0302 | +.0374 |
+| P2 − P1，拿掉 OPPORTUNITY（559 條） | −.0144 [−.0370, +.0084] | | | |
+
+- 描述性：AP P2 .538、APP .434、gate-only .497；事件長度中位數 = 1 的 63 條，P2 − P1 平均 +.037（序列平均，非組等權）。按家族（序列平均，描述性）：OPPORTUNITY +.216、NEK +.214、SVDB +.049 增益；UCR −.072、NAB −.113、SMAP −.126 受損。
+- 閘門權重：APP 在 Stock（.83）、TAO、SWaT、CATSv2、insectEPG、SMD 拿到高權重；UCR 平均 P1 .42／B0 .35／APP .23。
+- **判讀**：監督式閘控讀出（不含 novelty8）在 586 條上沒有超過零樣本 P1／B0；點估計的正值完全來自 OPPORTUNITY，拿掉後轉負；UCR 顯著受損。APP 單獨遠差於 P1，P2 的作用主要是把 APP 拉回接近 P1。
+- **EDB**：P2 路徑 (a)–(c) 都不成立（INCART 也是 `NOT_MET_UNAVAILABLE`）；P1 路徑先前已不成立。EDB 是否 BLOCKED 取決於 P3／P4。
+- P3（PID 4077878）與 P4（PID 4077879）已自動開始（`P3_NESTED`／`P4_NESTED`）。PT 串接因等待集合漏了 A6 的 `P4_P2_CROSSCHECK` 狀態而退出（工具錯誤，未產生任何數字），修正後重新啟動。

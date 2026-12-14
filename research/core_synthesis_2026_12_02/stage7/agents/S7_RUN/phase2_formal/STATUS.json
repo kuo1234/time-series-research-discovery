@@ -1,0 +1,30 @@
+{
+  "pid": 425886,
+  "synthetic": false,
+  "status": "P2_COMPLETE",
+  "retries": 0,
+  "incart": "SKIPPED: separate P5 D-B transfer inputs not staged",
+  "step": "COMPLETE",
+  "updated_at": "2026-12-14T08:50:25.569767+00:00",
+  "phase1_pid": 1069322,
+  "n_tokens": 589,
+  "n_retained": 586,
+  "phase1_result": "/home/p76141495/core2612/S7/out/S7_A3_G1_PILOT025_20261210/a4_unlock_prep_4a71501/formal-output/s7_a4_result.json",
+  "slot": 6,
+  "checkpoint": "/home/p76141495/core2612/S7_P2_RUN_20261212/final/checkpoints/final/P2_seed_20261210.pt",
+  "p2_oof_path": "/home/p76141495/core2612/S7_P2_RUN_20261212/oof_scores/P2.npz",
+  "oof_predictions_path": "/home/p76141495/core2612/S7_P2_RUN_20261212/oof_scores/P2.npz",
+  "oof_dir": "/home/p76141495/core2612/S7_P2_RUN_20261212/oof_scores",
+  "training_receipt": "/home/p76141495/core2612/S7_P2_RUN_20261212/s7_p2_nested_training_receipt.json",
+  "evaluation_engine": "parallel_shadow",
+  "evaluation_reason": "parallel evaluation finished before serial EVALUATE",
+  "evaluation": "/home/p76141495/core2612/S7_P2_RUN_20261212/evaluation/s7_p2_oof_evaluation.json",
+  "final_models": [
+    "/home/p76141495/core2612/S7_P2_RUN_20261212/final/checkpoints/final/P2_seed_20261208.pt",
+    "/home/p76141495/core2612/S7_P2_RUN_20261212/final/checkpoints/final/P2_seed_20261209.pt",
+    "/home/p76141495/core2612/S7_P2_RUN_20261212/final/checkpoints/final/P2_seed_20261210.pt"
+  ],
+  "final_dir": "/home/p76141495/core2612/S7_P2_RUN_20261212/final/checkpoints/final",
+  "decision": "READOUT_NO_GAIN",
+  "final_device": "cuda"
+}
