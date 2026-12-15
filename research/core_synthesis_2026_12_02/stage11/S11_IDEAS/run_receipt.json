@@ -1,0 +1,94 @@
+{
+  "status": "SYNTHETIC_PASS_DEV_BLOCKED",
+  "plan": "PLAN_PREFIX_SCALE.md",
+  "plan_sha256": "509fd665eddc74aaba0a101befb94893f7de8f0a2f8207df86a78367adf26953",
+  "ideas_sha256": "956eea2856a08c2193cf905312564bfad86f416ec06c8f67ad90220b8b3d68d4",
+  "code": "run_prefix_scale.py",
+  "code_sha256": "667c9a6334f54d58fe989750dc6b2ebb8bf11d98b0039adb2ea867806d55e3bb",
+  "execution": {
+    "host_alias": "lab2",
+    "hostname": "USCC-Lab",
+    "cores": 24,
+    "pre_run_load_average": [1.32, 1.46, 1.54],
+    "nice": 15,
+    "thread_limits": {
+      "OMP_NUM_THREADS": 1,
+      "MKL_NUM_THREADS": 1,
+      "OPENBLAS_NUM_THREADS": 1
+    },
+    "python": "/home/p76141495/geo_pilot/s8_vlm_processor_profile_20261211/venv/bin/python",
+    "script_sent_via_stdin": true,
+    "remote_output_files_written": false,
+    "gpu_used": false,
+    "confirm_or_edb_accessed": false
+  },
+  "synthetic": {
+    "seed_base": 2026121502,
+    "replicates": 256,
+    "strong_extreme": {
+      "global_weak_height_median_px": 1.651859345458219,
+      "global_weak_height_p10_px": 1.6160339920445765,
+      "prefix_robust_weak_height_median_px": 18.580732491730302,
+      "prefix_robust_weak_height_p10_px": 18.111135706543504,
+      "height_gain_ratio_median": 11.248667979488236,
+      "fraction_gain_ge_2x": 1.0,
+      "prefix_clipping_median": 0.00244140625,
+      "prefix_clipping_p95": 0.0050048828125
+    },
+    "weak_only_control": {
+      "global_weak_height_median_px": 16.603768962370218,
+      "prefix_robust_weak_height_median_px": 19.872871460277985,
+      "height_ratio_median": 1.1977934653566977
+    },
+    "checks": {
+      "median_global_weak_height_lt_2px": true,
+      "median_robust_weak_height_ge_8px": true,
+      "at_least_90pct_pairs_gain_ge_2x": true,
+      "prefix_clipping_lt_1pct": true,
+      "no_extreme_control_height_loss_le_10pct": true
+    },
+    "pass": true
+  },
+  "pairing_audit": {
+    "data_directory": "/home/p76141495/core2612/S4_BENCH/data/series",
+    "score_directory": "/home/p76141495/geo_pilot/out_full/scores",
+    "series_manifest": "/home/p76141495/core2612/S7/inputs/dev_series_v1.csv",
+    "split_manifest_used": false,
+    "score_filename_count": 511,
+    "manifest_row_count": 1120,
+    "manifest_stem_count": 1120,
+    "series_archive_count": 589,
+    "available_series_id_count": 589,
+    "score_stems_in_manifest": 511,
+    "score_stems_with_series_archive": 167,
+    "score_stems_missing_series_archive": 344,
+    "score_stems_missing_manifest": 0,
+    "matched_by_dataset": {
+      "TSB-AD-U": 167
+    },
+    "duplicate_series_ids": [],
+    "missing_series_stem_examples": [
+      "003_NAB_id_3_WebService_tr_1362_1st_1462",
+      "007_NAB_id_7_Traffic_tr_624_1st_2087",
+      "012_NAB_id_12_Synthetic_tr_1007_1st_2787",
+      "030_WSD_id_2_WebService_tr_4499_1st_4599",
+      "034_WSD_id_6_WebService_tr_4559_1st_8461",
+      "035_WSD_id_7_WebService_tr_4555_1st_11911",
+      "037_WSD_id_9_WebService_tr_4583_1st_6214",
+      "038_WSD_id_10_WebService_tr_4042_1st_4142",
+      "041_WSD_id_13_WebService_tr_4296_1st_5196",
+      "042_WSD_id_14_WebService_tr_3015_1st_3115",
+      "045_WSD_id_17_WebService_tr_2566_1st_2666",
+      "046_WSD_id_18_WebService_tr_2357_1st_2457"
+    ],
+    "series_manifest_sha256": "3ae502adbe19f7bc30ff7bf1d9e54b2bde1a272ca05a6052e7cfa1a8112f7616",
+    "score_filenames_only": true
+  },
+  "dev_audit": {
+    "executed": false,
+    "reason": "The preregistered cohort requires 511 paired series, but 344 series archives are missing from the available S4_BENCH cache.",
+    "replacement_subset_used": false,
+    "score_values_read": false
+  },
+  "decision": "STOP_DO_NOT_ADVANCE"
+}

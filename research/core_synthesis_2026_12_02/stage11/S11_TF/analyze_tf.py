@@ -523,6 +523,13 @@ def feature_diagnostic(
 
 def main() -> None:
     started = time.time()
+    artifact_hashes = {
+        "analysis_script": os.environ.get("S11_TF_ANALYSIS_SHA256", ""),
+        "frozen_plan": os.environ.get("S11_TF_PLAN_SHA256", ""),
+        "split_manifest": os.environ.get("S11_TF_SPLIT_SHA256", ""),
+    }
+    if any(len(value) != 64 for value in artifact_hashes.values()):
+        raise ValueError("caller must supply local hashes for frozen S11_TF artifacts")
     p2_eval_path = P2_RUN / "evaluation/s7_p2_oof_evaluation.json"
     p3_eval_path = P3_RUN / "s7_p3_oof_evaluation.json"
     p4_eval_path = P4_RUN / "s7_p4_oof_evaluation.json"
@@ -879,16 +886,16 @@ def main() -> None:
             "frozen_data_receipt": str(receipt_path),
             "frozen_data_receipt_sha256": sha256_file(receipt_path),
             "analysis_script": {
-                "path": str(Path(__file__).resolve()),
-                "sha256": sha256_file(Path(__file__).resolve()),
+                "path": "research/core_synthesis_2026_12_02/stage11/S11_TF/analyze_tf.py",
+                "sha256": artifact_hashes["analysis_script"],
             },
             "frozen_plan": {
-                "path": str(Path(__file__).resolve().parent / "PLAN.md"),
-                "sha256": sha256_file(Path(__file__).resolve().parent / "PLAN.md"),
+                "path": "research/core_synthesis_2026_12_02/stage11/S11_TF/PLAN.md",
+                "sha256": artifact_hashes["frozen_plan"],
             },
             "split_manifest": {
-                "path": str(Path(__file__).resolve().parent / "split_manifest.json"),
-                "sha256": sha256_file(Path(__file__).resolve().parent / "split_manifest.json"),
+                "path": "research/core_synthesis_2026_12_02/stage11/S11_TF/split_manifest.json",
+                "sha256": artifact_hashes["split_manifest"],
             },
             "verified_raw_npz_count": receipt_npz_verified,
             "verified_x_array_count": receipt_x_verified,

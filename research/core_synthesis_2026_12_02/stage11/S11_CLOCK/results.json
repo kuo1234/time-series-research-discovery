@@ -1,0 +1,1956 @@
+{
+  "annotation_audit": {
+    "events_with_2plus_selected_channels": 0,
+    "events_with_no_selected_channel": 46,
+    "events_with_one_selected_channel": 74,
+    "heldout_anomalous_runs": 19,
+    "heldout_runs": 36,
+    "label_column_has_per_channel_timing": false,
+    "read_before_scoring_for_scope_audit": true,
+    "yaml_events": 120
+  },
+  "artifacts": {
+    "annotation_audit": "annotation_audit.json",
+    "code": "s11_clock.py",
+    "manifest": "split_manifest.json",
+    "plan": "PLAN.md",
+    "posthoc_metrics": "measured_results.json",
+    "raw_scores": "raw_scores.json",
+    "report": "REPORT.md",
+    "synthetic": "synthetic_results.json"
+  },
+  "dataset": {
+    "chemical_systems_reported": 3,
+    "name": "Batch Distillation v1.1.3",
+    "zenodo_record": 22250958
+  },
+  "decision": {
+    "measured_detector_result": "inconclusive because paired-window and normal-calibration exposure were sparse",
+    "measured_scope": "general event detection only; shared-clock/desynchronization validation unavailable",
+    "promotion_reason": "synthetic gate failed; no held-out event annotated on 2+ selected channels; no per-channel event timing",
+    "shared_clock_paper_lead_supported": false
+  },
+  "measured_evaluation": {
+    "alarm_episode_counts_by_run": {
+      "common_dtw": {
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006/train_normal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009/train_normal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/train_normal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_019/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_020/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/train_normal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_033/train_normal_experiment_001": 0
+      },
+      "independent_dtw": {
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006/train_normal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009/train_normal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/train_normal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_019/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_020/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/train_normal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_033/train_normal_experiment_001": 0
+      },
+      "independent_minus_common": {
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006/train_normal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009/train_normal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/train_normal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_019/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_020/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/train_normal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_033/train_normal_experiment_001": 0
+      },
+      "path_feasibility_conflict": {
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006/train_normal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009/train_normal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/train_normal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_019/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_020/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/train_normal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_033/train_normal_experiment_001": 0
+      },
+      "single_channel_residual": {
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006/train_normal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009/train_normal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/train_normal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_019/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_020/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/train_normal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_033/train_normal_experiment_001": 0
+      },
+      "xcorr_delay_dispersion": {
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006/train_normal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009/train_normal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/train_normal_experiment_001": 0,
+        "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_019/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_020/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/test_anormal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/train_normal_experiment_001": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/train_normal_experiment_002": 0,
+        "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_033/train_normal_experiment_001": 0
+      }
+    },
+    "annotation_audit_read_labels_before_scoring": true,
+    "arms": {
+      "common_dtw": {
+        "calibration_alert_episodes": 0,
+        "calibration_exposure_hours": 0.03888888888888889,
+        "calibration_faph": 0.0,
+        "calibration_faph_absolute_gap_to_target": 1.0,
+        "calibration_target_achieved": false,
+        "detected_events": 0,
+        "evaluation_alert_duration_minutes": 0.0,
+        "evaluation_alert_episode_count": 0,
+        "evaluation_normal_alert_episodes": 0,
+        "evaluation_normal_exposure_hours": 0.07777777777777778,
+        "evaluation_normal_faph": 0.0,
+        "event_recall_including_unknown_as_miss": 0.0,
+        "event_recall_on_known_events": 0.0,
+        "events": [
+          {
+            "end_index": 1307,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006/test_anormal_experiment_001",
+            "start_index": 877,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1262,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009/test_anormal_experiment_001",
+            "start_index": 587,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1471,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_001",
+            "start_index": 794,
+            "status": "missed"
+          },
+          {
+            "end_index": 2665,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_001",
+            "start_index": 2519,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 325,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_002",
+            "start_index": 304,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 439,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001",
+            "start_index": 414,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1322,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001",
+            "start_index": 691,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2446,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001",
+            "start_index": 2418,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1766,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_002",
+            "start_index": 1042,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4598,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 2193,
+            "status": "missed"
+          },
+          {
+            "end_index": 6132,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 6009,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 9704,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 9592,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 14138,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 10013,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 3028,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 2918,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4724,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 4630,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 6532,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 6433,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 8479,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 8401,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 10290,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 10197,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 12231,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 12109,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 13703,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 13626,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4849,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_002",
+            "start_index": 4249,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 7163,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013/test_anormal_experiment_001",
+            "start_index": 0,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1078,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001",
+            "start_index": 835,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2338,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001",
+            "start_index": 1822,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4076,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001",
+            "start_index": 3773,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 3501,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001",
+            "start_index": 3195,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 5631,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001",
+            "start_index": 5415,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 6711,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001",
+            "start_index": 6531,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1379,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/test_anormal_experiment_001",
+            "start_index": 1125,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 5178,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/test_anormal_experiment_001",
+            "start_index": 4935,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2937,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_001",
+            "start_index": 2901,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 6115,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_002",
+            "start_index": 962,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2335,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027/test_anormal_experiment_001",
+            "start_index": 1787,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1081,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_001",
+            "start_index": 978,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1840,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_002",
+            "start_index": 1700,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4530,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_002",
+            "start_index": 4283,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 3935,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/test_anormal_experiment_001",
+            "start_index": 3574,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 7070,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/test_anormal_experiment_001",
+            "start_index": 6471,
+            "status": "unknown_no_scored_endpoint_in_event"
+          }
+        ],
+        "events_with_scored_endpoint": 2,
+        "mean_detection_delay_seconds": null,
+        "median_detection_delay_seconds": null,
+        "observable_phase2_events": 38,
+        "threshold": 39.58981596750501,
+        "threshold_direction": "upper",
+        "unknown_events_no_scored_endpoint": 36
+      },
+      "independent_dtw": {
+        "calibration_alert_episodes": 0,
+        "calibration_exposure_hours": 0.03888888888888889,
+        "calibration_faph": 0.0,
+        "calibration_faph_absolute_gap_to_target": 1.0,
+        "calibration_target_achieved": false,
+        "detected_events": 0,
+        "evaluation_alert_duration_minutes": 0.0,
+        "evaluation_alert_episode_count": 0,
+        "evaluation_normal_alert_episodes": 0,
+        "evaluation_normal_exposure_hours": 0.07777777777777778,
+        "evaluation_normal_faph": 0.0,
+        "event_recall_including_unknown_as_miss": 0.0,
+        "event_recall_on_known_events": 0.0,
+        "events": [
+          {
+            "end_index": 1307,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006/test_anormal_experiment_001",
+            "start_index": 877,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1262,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009/test_anormal_experiment_001",
+            "start_index": 587,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1471,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_001",
+            "start_index": 794,
+            "status": "missed"
+          },
+          {
+            "end_index": 2665,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_001",
+            "start_index": 2519,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 325,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_002",
+            "start_index": 304,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 439,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001",
+            "start_index": 414,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1322,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001",
+            "start_index": 691,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2446,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001",
+            "start_index": 2418,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1766,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_002",
+            "start_index": 1042,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4598,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 2193,
+            "status": "missed"
+          },
+          {
+            "end_index": 6132,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 6009,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 9704,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 9592,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 14138,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 10013,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 3028,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 2918,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4724,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 4630,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 6532,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 6433,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 8479,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 8401,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 10290,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 10197,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 12231,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 12109,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 13703,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 13626,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4849,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_002",
+            "start_index": 4249,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 7163,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013/test_anormal_experiment_001",
+            "start_index": 0,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1078,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001",
+            "start_index": 835,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2338,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001",
+            "start_index": 1822,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4076,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001",
+            "start_index": 3773,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 3501,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001",
+            "start_index": 3195,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 5631,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001",
+            "start_index": 5415,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 6711,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001",
+            "start_index": 6531,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1379,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/test_anormal_experiment_001",
+            "start_index": 1125,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 5178,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/test_anormal_experiment_001",
+            "start_index": 4935,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2937,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_001",
+            "start_index": 2901,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 6115,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_002",
+            "start_index": 962,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2335,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027/test_anormal_experiment_001",
+            "start_index": 1787,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1081,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_001",
+            "start_index": 978,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1840,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_002",
+            "start_index": 1700,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4530,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_002",
+            "start_index": 4283,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 3935,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/test_anormal_experiment_001",
+            "start_index": 3574,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 7070,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/test_anormal_experiment_001",
+            "start_index": 6471,
+            "status": "unknown_no_scored_endpoint_in_event"
+          }
+        ],
+        "events_with_scored_endpoint": 2,
+        "mean_detection_delay_seconds": null,
+        "median_detection_delay_seconds": null,
+        "observable_phase2_events": 38,
+        "threshold": 29.946210432872395,
+        "threshold_direction": "upper",
+        "unknown_events_no_scored_endpoint": 36
+      },
+      "independent_minus_common": {
+        "calibration_alert_episodes": 0,
+        "calibration_exposure_hours": 0.03888888888888889,
+        "calibration_faph": 0.0,
+        "calibration_faph_absolute_gap_to_target": 1.0,
+        "calibration_target_achieved": false,
+        "detected_events": 0,
+        "evaluation_alert_duration_minutes": 0.0,
+        "evaluation_alert_episode_count": 0,
+        "evaluation_normal_alert_episodes": 0,
+        "evaluation_normal_exposure_hours": 0.07777777777777778,
+        "evaluation_normal_faph": 0.0,
+        "event_recall_including_unknown_as_miss": 0.0,
+        "event_recall_on_known_events": 0.0,
+        "events": [
+          {
+            "end_index": 1307,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006/test_anormal_experiment_001",
+            "start_index": 877,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1262,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009/test_anormal_experiment_001",
+            "start_index": 587,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1471,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_001",
+            "start_index": 794,
+            "status": "missed"
+          },
+          {
+            "end_index": 2665,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_001",
+            "start_index": 2519,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 325,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_002",
+            "start_index": 304,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 439,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001",
+            "start_index": 414,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1322,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001",
+            "start_index": 691,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2446,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001",
+            "start_index": 2418,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1766,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_002",
+            "start_index": 1042,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4598,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 2193,
+            "status": "missed"
+          },
+          {
+            "end_index": 6132,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 6009,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 9704,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 9592,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 14138,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 10013,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 3028,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 2918,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4724,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 4630,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 6532,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 6433,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 8479,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 8401,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 10290,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 10197,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 12231,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 12109,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 13703,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 13626,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4849,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_002",
+            "start_index": 4249,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 7163,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013/test_anormal_experiment_001",
+            "start_index": 0,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1078,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001",
+            "start_index": 835,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2338,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001",
+            "start_index": 1822,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4076,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001",
+            "start_index": 3773,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 3501,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001",
+            "start_index": 3195,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 5631,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001",
+            "start_index": 5415,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 6711,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001",
+            "start_index": 6531,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1379,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/test_anormal_experiment_001",
+            "start_index": 1125,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 5178,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/test_anormal_experiment_001",
+            "start_index": 4935,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2937,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_001",
+            "start_index": 2901,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 6115,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_002",
+            "start_index": 962,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2335,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027/test_anormal_experiment_001",
+            "start_index": 1787,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1081,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_001",
+            "start_index": 978,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1840,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_002",
+            "start_index": 1700,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4530,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_002",
+            "start_index": 4283,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 3935,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/test_anormal_experiment_001",
+            "start_index": 3574,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 7070,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/test_anormal_experiment_001",
+            "start_index": 6471,
+            "status": "unknown_no_scored_endpoint_in_event"
+          }
+        ],
+        "events_with_scored_endpoint": 2,
+        "mean_detection_delay_seconds": null,
+        "median_detection_delay_seconds": null,
+        "observable_phase2_events": 38,
+        "threshold": -10.577687878512458,
+        "threshold_direction": "lower",
+        "unknown_events_no_scored_endpoint": 36
+      },
+      "path_feasibility_conflict": {
+        "calibration_alert_episodes": 0,
+        "calibration_exposure_hours": 0.03888888888888889,
+        "calibration_faph": 0.0,
+        "calibration_faph_absolute_gap_to_target": 1.0,
+        "calibration_target_achieved": false,
+        "detected_events": 0,
+        "evaluation_alert_duration_minutes": 0.0,
+        "evaluation_alert_episode_count": 0,
+        "evaluation_normal_alert_episodes": 0,
+        "evaluation_normal_exposure_hours": 0.07777777777777778,
+        "evaluation_normal_faph": 0.0,
+        "event_recall_including_unknown_as_miss": 0.0,
+        "event_recall_on_known_events": 0.0,
+        "events": [
+          {
+            "end_index": 1307,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006/test_anormal_experiment_001",
+            "start_index": 877,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1262,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009/test_anormal_experiment_001",
+            "start_index": 587,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1471,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_001",
+            "start_index": 794,
+            "status": "missed"
+          },
+          {
+            "end_index": 2665,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_001",
+            "start_index": 2519,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 325,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_002",
+            "start_index": 304,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 439,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001",
+            "start_index": 414,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1322,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001",
+            "start_index": 691,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2446,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001",
+            "start_index": 2418,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1766,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_002",
+            "start_index": 1042,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4598,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 2193,
+            "status": "missed"
+          },
+          {
+            "end_index": 6132,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 6009,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 9704,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 9592,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 14138,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 10013,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 3028,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 2918,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4724,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 4630,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 6532,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 6433,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 8479,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 8401,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 10290,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 10197,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 12231,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 12109,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 13703,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 13626,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4849,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_002",
+            "start_index": 4249,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 7163,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013/test_anormal_experiment_001",
+            "start_index": 0,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1078,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001",
+            "start_index": 835,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2338,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001",
+            "start_index": 1822,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4076,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001",
+            "start_index": 3773,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 3501,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001",
+            "start_index": 3195,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 5631,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001",
+            "start_index": 5415,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 6711,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001",
+            "start_index": 6531,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1379,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/test_anormal_experiment_001",
+            "start_index": 1125,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 5178,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/test_anormal_experiment_001",
+            "start_index": 4935,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2937,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_001",
+            "start_index": 2901,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 6115,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_002",
+            "start_index": 962,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2335,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027/test_anormal_experiment_001",
+            "start_index": 1787,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1081,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_001",
+            "start_index": 978,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1840,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_002",
+            "start_index": 1700,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4530,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_002",
+            "start_index": 4283,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 3935,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/test_anormal_experiment_001",
+            "start_index": 3574,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 7070,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/test_anormal_experiment_001",
+            "start_index": 6471,
+            "status": "unknown_no_scored_endpoint_in_event"
+          }
+        ],
+        "events_with_scored_endpoint": 2,
+        "mean_detection_delay_seconds": null,
+        "median_detection_delay_seconds": null,
+        "observable_phase2_events": 38,
+        "threshold": 2.0,
+        "threshold_direction": "upper",
+        "unknown_events_no_scored_endpoint": 36
+      },
+      "single_channel_residual": {
+        "calibration_alert_episodes": 0,
+        "calibration_exposure_hours": 0.03888888888888889,
+        "calibration_faph": 0.0,
+        "calibration_faph_absolute_gap_to_target": 1.0,
+        "calibration_target_achieved": false,
+        "detected_events": 0,
+        "evaluation_alert_duration_minutes": 0.0,
+        "evaluation_alert_episode_count": 0,
+        "evaluation_normal_alert_episodes": 0,
+        "evaluation_normal_exposure_hours": 0.07777777777777778,
+        "evaluation_normal_faph": 0.0,
+        "event_recall_including_unknown_as_miss": 0.0,
+        "event_recall_on_known_events": 0.0,
+        "events": [
+          {
+            "end_index": 1307,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006/test_anormal_experiment_001",
+            "start_index": 877,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1262,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009/test_anormal_experiment_001",
+            "start_index": 587,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1471,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_001",
+            "start_index": 794,
+            "status": "missed"
+          },
+          {
+            "end_index": 2665,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_001",
+            "start_index": 2519,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 325,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_002",
+            "start_index": 304,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 439,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001",
+            "start_index": 414,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1322,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001",
+            "start_index": 691,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2446,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001",
+            "start_index": 2418,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1766,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_002",
+            "start_index": 1042,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4598,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 2193,
+            "status": "missed"
+          },
+          {
+            "end_index": 6132,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 6009,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 9704,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 9592,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 14138,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 10013,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 3028,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 2918,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4724,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 4630,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 6532,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 6433,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 8479,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 8401,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 10290,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 10197,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 12231,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 12109,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 13703,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 13626,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4849,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_002",
+            "start_index": 4249,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 7163,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013/test_anormal_experiment_001",
+            "start_index": 0,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1078,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001",
+            "start_index": 835,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2338,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001",
+            "start_index": 1822,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4076,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001",
+            "start_index": 3773,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 3501,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001",
+            "start_index": 3195,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 5631,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001",
+            "start_index": 5415,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 6711,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001",
+            "start_index": 6531,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1379,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/test_anormal_experiment_001",
+            "start_index": 1125,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 5178,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/test_anormal_experiment_001",
+            "start_index": 4935,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2937,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_001",
+            "start_index": 2901,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 6115,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_002",
+            "start_index": 962,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2335,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027/test_anormal_experiment_001",
+            "start_index": 1787,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1081,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_001",
+            "start_index": 978,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1840,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_002",
+            "start_index": 1700,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4530,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_002",
+            "start_index": 4283,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 3935,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/test_anormal_experiment_001",
+            "start_index": 3574,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 7070,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/test_anormal_experiment_001",
+            "start_index": 6471,
+            "status": "unknown_no_scored_endpoint_in_event"
+          }
+        ],
+        "events_with_scored_endpoint": 2,
+        "mean_detection_delay_seconds": null,
+        "median_detection_delay_seconds": null,
+        "observable_phase2_events": 38,
+        "threshold": 188.8993169227946,
+        "threshold_direction": "upper",
+        "unknown_events_no_scored_endpoint": 36
+      },
+      "xcorr_delay_dispersion": {
+        "calibration_alert_episodes": 0,
+        "calibration_exposure_hours": 0.03888888888888889,
+        "calibration_faph": 0.0,
+        "calibration_faph_absolute_gap_to_target": 1.0,
+        "calibration_target_achieved": false,
+        "detected_events": 0,
+        "evaluation_alert_duration_minutes": 0.0,
+        "evaluation_alert_episode_count": 0,
+        "evaluation_normal_alert_episodes": 0,
+        "evaluation_normal_exposure_hours": 0.07777777777777778,
+        "evaluation_normal_faph": 0.0,
+        "event_recall_including_unknown_as_miss": 0.0,
+        "event_recall_on_known_events": 0.0,
+        "events": [
+          {
+            "end_index": 1307,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006/test_anormal_experiment_001",
+            "start_index": 877,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1262,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009/test_anormal_experiment_001",
+            "start_index": 587,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1471,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_001",
+            "start_index": 794,
+            "status": "missed"
+          },
+          {
+            "end_index": 2665,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_001",
+            "start_index": 2519,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 325,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_002",
+            "start_index": 304,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 439,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001",
+            "start_index": 414,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1322,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001",
+            "start_index": 691,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2446,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001",
+            "start_index": 2418,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1766,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_002",
+            "start_index": 1042,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4598,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 2193,
+            "status": "missed"
+          },
+          {
+            "end_index": 6132,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 6009,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 9704,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 9592,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 14138,
+            "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+            "start_index": 10013,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 3028,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 2918,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4724,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 4630,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 6532,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 6433,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 8479,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 8401,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 10290,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 10197,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 12231,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 12109,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 13703,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+            "start_index": 13626,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4849,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_002",
+            "start_index": 4249,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 7163,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013/test_anormal_experiment_001",
+            "start_index": 0,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1078,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001",
+            "start_index": 835,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2338,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001",
+            "start_index": 1822,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4076,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001",
+            "start_index": 3773,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 3501,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001",
+            "start_index": 3195,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 5631,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001",
+            "start_index": 5415,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 6711,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001",
+            "start_index": 6531,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1379,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/test_anormal_experiment_001",
+            "start_index": 1125,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 5178,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/test_anormal_experiment_001",
+            "start_index": 4935,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2937,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_001",
+            "start_index": 2901,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 6115,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_002",
+            "start_index": 962,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 2335,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027/test_anormal_experiment_001",
+            "start_index": 1787,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1081,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_001",
+            "start_index": 978,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 1840,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_002",
+            "start_index": 1700,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 4530,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_002",
+            "start_index": 4283,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 3935,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/test_anormal_experiment_001",
+            "start_index": 3574,
+            "status": "unknown_no_scored_endpoint_in_event"
+          },
+          {
+            "end_index": 7070,
+            "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/test_anormal_experiment_001",
+            "start_index": 6471,
+            "status": "unknown_no_scored_endpoint_in_event"
+          }
+        ],
+        "events_with_scored_endpoint": 2,
+        "mean_detection_delay_seconds": null,
+        "median_detection_delay_seconds": null,
+        "observable_phase2_events": 38,
+        "threshold": 65.3834841531101,
+        "threshold_direction": "upper",
+        "unknown_events_no_scored_endpoint": 36
+      }
+    },
+    "calibration_normal_exposure_hours": 0.03888888888888889,
+    "calibration_normal_run_count": 5,
+    "calibration_normal_runs_with_any_scored_window": 3,
+    "calibration_normal_scored_window_count": 14,
+    "dataset": "Batch Distillation v1.1.3",
+    "evaluation_normal_run_count": 17,
+    "evaluation_normal_runs_with_any_scored_window": 9,
+    "evaluation_normal_scored_run_count": 15,
+    "evaluation_run_count": 36,
+    "evaluation_runs_with_any_scored_window": 16,
+    "evaluation_runs_with_no_scored_windows": 18,
+    "evaluation_scored_run_count": 34,
+    "evaluation_scored_window_count": 47,
+    "evaluation_unscored_run_count": 2,
+    "kind": "measured_general_event_detection_posthoc",
+    "label_2_values_opened_for_metric_evaluation_after_raw_scoring": true,
+    "label_definition": "contiguous Label (anomaly)==2 samples; labels are evaluation-only",
+    "operation_logs_opened": false,
+    "raw_scores_file": "raw_scores.json",
+    "study": "S11_CLOCK",
+    "target_normal_faph": 1.0
+  },
+  "raw_scoring": {
+    "annotation_audit_read_labels_before_scoring": true,
+    "annotation_audit_used_for": "held-out event/channel feasibility only; its labels and annotations were not passed to scoring or threshold selection",
+    "calibration_normal_windows": 14,
+    "evaluation_windows": 47,
+    "file": "raw_scores.json",
+    "label_archive_opened_by_score_pass": false,
+    "operation_logs_opened": false,
+    "path_tolerance_calibration": {
+      "batch_dist_ternary_acetone+butan-1-ol+methanol": {
+        "centers": [
+          0.357,
+          0.438,
+          5.464,
+          0.463,
+          1.972,
+          349.812,
+          53.712,
+          36.279,
+          51.644,
+          40.418,
+          36.941
+        ],
+        "path_tolerance_points_per_channel": [
+          250,
+          250,
+          250,
+          250,
+          250,
+          250,
+          250,
+          250,
+          250,
+          250,
+          250
+        ],
+        "path_tolerances_from_normal_calibration": [
+          11.520302171860244,
+          2.498419316887633,
+          2.26386770296119,
+          1.5476045646886298,
+          3.7138627003279225,
+          3.955607812133521,
+          0.7796660492091061,
+          0.843074023886341,
+          0.19009094792282966,
+          0.14835346627873935,
+          0.24500616722503343
+        ],
+        "reference_normal_candidates": 4,
+        "reference_run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_003/train_normal_experiment_001",
+        "scales": [
+          0.185325,
+          0.6063833999999999,
+          0.5782139999999995,
+          0.7249913999999998,
+          0.12009059999999994,
+          76.36576080000005,
+          14.756317799999993,
+          6.341080199999991,
+          12.646578000000002,
+          9.2751456,
+          11.052782999999996
+        ]
+      },
+      "batch_dist_ternary_butan-1-ol+propan-2-ol+water": {
+        "centers": [
+          0.186,
+          0.363,
+          3.902,
+          0.651,
+          2.002,
+          499.265,
+          79.969,
+          63.547,
+          75.494,
+          66.207,
+          65.276
+        ],
+        "path_tolerance_points_per_channel": [
+          990,
+          990,
+          990,
+          990,
+          990,
+          990,
+          990,
+          990,
+          990,
+          990,
+          990
+        ],
+        "path_tolerances_from_normal_calibration": [
+          35.19155537569135,
+          21.72969797413343,
+          3.3779880805376554,
+          0.5817241220700722,
+          11.506279863965855,
+          0.6888267528773132,
+          0.7984213454317519,
+          0.5622106144922254,
+          1.0389127125217728,
+          2.029901357514514,
+          2.4155407987166706
+        ],
+        "reference_normal_candidates": 12,
+        "reference_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+        "scales": [
+          0.05930400000000001,
+          0.17124029999999998,
+          1.445535,
+          0.5174274,
+          0.2253552000000002,
+          296.10783719999995,
+          13.749632400000001,
+          13.582098600000002,
+          12.897137399999997,
+          12.4434618,
+          10.83484080000001
+        ]
+      }
+    },
+    "systems_with_reference_normal_template": [
+      "batch_dist_ternary_acetone+butan-1-ol+methanol",
+      "batch_dist_ternary_butan-1-ol+propan-2-ol+water"
+    ],
+    "systems_without_reference_normal_template": [
+      "batch_dist_binary_ethanol+propan-2-ol"
+    ],
+    "worker_count": 1
+  },
+  "split": {
+    "calibration": {
+      "anomalous_runs": 22,
+      "groups": 7,
+      "normal_runs": 5,
+      "runs": 27
+    },
+    "evaluation": {
+      "anomalous_runs": 19,
+      "groups": 18,
+      "normal_runs": 17,
+      "runs": 36
+    },
+    "reference": {
+      "anomalous_runs": 40,
+      "groups": 25,
+      "normal_runs": 16,
+      "runs": 56
+    }
+  },
+  "study": "S11_CLOCK",
+  "synthetic_gate": {
+    "criteria": {
+      "amplitude_only_conflict_alert_rate_max": 0.1,
+      "common_early_late_conflict_alert_rate_max": 0.1,
+      "opposite_group_shift_detection_rate_min": 0.9
+    },
+    "passed": false,
+    "summary": {
+      "max_amplitude_only_conflict_alert_rate": 1.0,
+      "max_common_shift_conflict_alert_rate": 1.0,
+      "min_opposed_shift_conflict_detection_rate": 0.0,
+      "passed": false
+    },
+    "trials_per_scenario": 64
+  }
+}

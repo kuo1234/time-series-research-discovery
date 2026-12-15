@@ -1,0 +1,1959 @@
+{
+  "dataset": "Batch Distillation v1.1.3",
+  "evaluation_runs": [
+    {
+      "group": "batch_dist_binary_ethanol+propan-2-ol/operating_point_002",
+      "kind": "normal",
+      "label_counts": {
+        "0": 2480
+      },
+      "label_duration_seconds": 2479,
+      "n_timesteps": 2480,
+      "run_id": "batch_dist_binary_ethanol+propan-2-ol/operating_point_002/train_normal_experiment_001"
+    },
+    {
+      "group": "batch_dist_binary_ethanol+propan-2-ol/operating_point_002",
+      "kind": "normal",
+      "label_counts": {
+        "": 1216,
+        "0": 7118
+      },
+      "label_duration_seconds": 8333,
+      "n_timesteps": 8334,
+      "run_id": "batch_dist_binary_ethanol+propan-2-ol/operating_point_002/train_normal_experiment_002"
+    },
+    {
+      "events": [
+        {
+          "begin": "12:00:27",
+          "class": "ConfirmedAnomaly",
+          "end": "12:10:00",
+          "event_id": "OP006TA001A001",
+          "perturbation": "Injection of nitrogen at 20 NL/h via valve (HV001) at the connection",
+          "selected_sensors": [
+            "T709"
+          ],
+          "sensors": [
+            "T709"
+          ]
+        }
+      ],
+      "group": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006",
+      "kind": "anomalous",
+      "label_counts": {
+        "0": 850,
+        "1": 27,
+        "2": 431
+      },
+      "label_duration_seconds": 1307,
+      "multi_selected_sensor_events": 0,
+      "n_events": 1,
+      "n_timesteps": 1308,
+      "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006/test_anormal_experiment_001"
+    },
+    {
+      "group": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006",
+      "kind": "normal",
+      "label_counts": {
+        "0": 2340
+      },
+      "label_duration_seconds": 2339,
+      "n_timesteps": 2340,
+      "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006/train_normal_experiment_001"
+    },
+    {
+      "events": [
+        {
+          "begin": "11:45:51",
+          "class": "ConfirmedAnomaly",
+          "end": "12:07:59",
+          "event_id": "OP009TA001A001",
+          "perturbation": "Increase of heater (H701) power by 20 % to 210 W",
+          "selected_sensors": [],
+          "sensors": [
+            "T701"
+          ]
+        },
+        {
+          "begin": "11:36:04",
+          "class": "ConfirmedAnomaly",
+          "end": "12:16:14",
+          "event_id": "OP009TA001A002",
+          "perturbation": "Improperly sealed sample valve",
+          "selected_sensors": [
+            "FT704"
+          ],
+          "sensors": [
+            "FT704"
+          ]
+        },
+        {
+          "begin": "11:36:04",
+          "class": "ConfirmedAnomaly",
+          "end": "12:16:14",
+          "event_id": "OP009TA001A002",
+          "perturbation": "Improperly sealed sample valve",
+          "selected_sensors": [
+            "FT703"
+          ],
+          "sensors": [
+            "FT703"
+          ]
+        }
+      ],
+      "group": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009",
+      "kind": "anomalous",
+      "label_counts": {
+        "0": 1077,
+        "1": 5,
+        "2": 676,
+        "3": 653
+      },
+      "label_duration_seconds": 2410,
+      "multi_selected_sensor_events": 0,
+      "n_events": 3,
+      "n_timesteps": 2411,
+      "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009/test_anormal_experiment_001"
+    },
+    {
+      "group": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009",
+      "kind": "normal",
+      "label_counts": {
+        "0": 3782
+      },
+      "label_duration_seconds": 3781,
+      "n_timesteps": 3782,
+      "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009/train_normal_experiment_001"
+    },
+    {
+      "events": [
+        {
+          "begin": "12:29:38",
+          "class": "ConfirmedAnomaly",
+          "end": "12:51:34",
+          "event_id": "OP011TA001A001",
+          "perturbation": "'Simultaneously: increase of temperature setpoints (T704,T706) for heaters",
+          "selected_sensors": [
+            "FT704"
+          ],
+          "sensors": [
+            "FT704"
+          ]
+        },
+        {
+          "begin": "12:29:38",
+          "class": "ConfirmedAnomaly",
+          "end": "12:51:34",
+          "event_id": "OP011TA001A001",
+          "perturbation": "'Simultaneously: increase of temperature setpoints (T704,T706) for heaters",
+          "selected_sensors": [
+            "FT703"
+          ],
+          "sensors": [
+            "FT703"
+          ]
+        },
+        {
+          "begin": "12:29:38",
+          "class": "ConfirmedAnomaly",
+          "end": "12:51:34",
+          "event_id": "OP011TA001A001",
+          "perturbation": "'Simultaneously: increase of temperature setpoints (T704,T706) for heaters",
+          "selected_sensors": [],
+          "sensors": [
+            "T702"
+          ]
+        },
+        {
+          "begin": "12:29:38",
+          "class": "ConfirmedAnomaly",
+          "end": "12:51:34",
+          "event_id": "OP011TA001A001",
+          "perturbation": "'Simultaneously: increase of temperature setpoints (T704,T706) for heaters",
+          "selected_sensors": [],
+          "sensors": [
+            "T706"
+          ]
+        },
+        {
+          "begin": "12:29:38",
+          "class": "ConfirmedAnomaly",
+          "end": "12:51:34",
+          "event_id": "OP011TA001A001",
+          "perturbation": "'Simultaneously: increase of temperature setpoints (T704,T706) for heaters",
+          "selected_sensors": [],
+          "sensors": [
+            "T704"
+          ]
+        },
+        {
+          "begin": "12:29:38",
+          "class": "ConfirmedAnomaly",
+          "end": "12:51:34",
+          "event_id": "OP011TA001A001",
+          "perturbation": "'Simultaneously: increase of temperature setpoints (T704,T706) for heaters",
+          "selected_sensors": [],
+          "sensors": [
+            "T708"
+          ]
+        },
+        {
+          "begin": "12:58:23",
+          "class": "Anomaly",
+          "end": "13:00:49",
+          "event_id": "OP011TA001A002",
+          "perturbation": "null",
+          "selected_sensors": [
+            "PY23"
+          ],
+          "sensors": [
+            "PY23"
+          ]
+        },
+        {
+          "begin": "12:17:51",
+          "class": "ConfirmedAnomaly",
+          "end": "13:25:12",
+          "event_id": "OP011TA001A003",
+          "perturbation": "Improperly sealed sample valve",
+          "selected_sensors": [
+            "FT704"
+          ],
+          "sensors": [
+            "FT704"
+          ]
+        },
+        {
+          "begin": "12:17:51",
+          "class": "ConfirmedAnomaly",
+          "end": "13:25:12",
+          "event_id": "OP011TA001A003",
+          "perturbation": "Improperly sealed sample valve",
+          "selected_sensors": [
+            "FT703"
+          ],
+          "sensors": [
+            "FT703"
+          ]
+        }
+      ],
+      "group": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011",
+      "kind": "anomalous",
+      "label_counts": {
+        "0": 2664,
+        "1": 1,
+        "2": 825,
+        "3": 639
+      },
+      "label_duration_seconds": 4128,
+      "multi_selected_sensor_events": 0,
+      "n_events": 9,
+      "n_timesteps": 4129,
+      "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_001"
+    },
+    {
+      "events": [
+        {
+          "begin": "10:48:39",
+          "class": "Anomaly",
+          "end": "10:49:00",
+          "event_id": "OP011TA002A001",
+          "perturbation": "null",
+          "selected_sensors": [
+            "PDI702"
+          ],
+          "sensors": [
+            "PDI702"
+          ]
+        }
+      ],
+      "group": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011",
+      "kind": "anomalous",
+      "label_counts": {
+        "0": 1840,
+        "2": 22
+      },
+      "label_duration_seconds": 1861,
+      "multi_selected_sensor_events": 0,
+      "n_events": 1,
+      "n_timesteps": 1862,
+      "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_002"
+    },
+    {
+      "events": [
+        {
+          "begin": "10:40:46",
+          "class": "Anomaly",
+          "end": "10:41:11",
+          "event_id": "OP012TA001A001",
+          "perturbation": "null",
+          "selected_sensors": [
+            "PDI702"
+          ],
+          "sensors": [
+            "PDI702"
+          ]
+        },
+        {
+          "begin": "10:45:23",
+          "class": "ConfirmedAnomaly",
+          "end": "11:06:05",
+          "event_id": "OP012TA001A002",
+          "perturbation": "Injection of nitrogen at 30 NL/h via valve (HV001) at the connection",
+          "selected_sensors": [
+            "T709"
+          ],
+          "sensors": [
+            "T709"
+          ]
+        },
+        {
+          "begin": "11:14:10",
+          "class": "Anomaly",
+          "end": "11:14:38",
+          "event_id": "OP012TA001A003",
+          "perturbation": "null",
+          "selected_sensors": [
+            "PDI702"
+          ],
+          "sensors": [
+            "PDI702"
+          ]
+        },
+        {
+          "begin": "10:33:52",
+          "class": "ConfirmedAnomaly",
+          "end": "11:25:12",
+          "event_id": "OP012TA001A004",
+          "perturbation": "Improperly sealed sample valve",
+          "selected_sensors": [
+            "FT704"
+          ],
+          "sensors": [
+            "FT704"
+          ]
+        },
+        {
+          "begin": "10:33:52",
+          "class": "ConfirmedAnomaly",
+          "end": "11:25:12",
+          "event_id": "OP012TA001A004",
+          "perturbation": "Improperly sealed sample valve",
+          "selected_sensors": [
+            "FT703"
+          ],
+          "sensors": [
+            "FT703"
+          ]
+        }
+      ],
+      "group": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012",
+      "kind": "anomalous",
+      "label_counts": {
+        "0": 1783,
+        "2": 687,
+        "3": 611
+      },
+      "label_duration_seconds": 3080,
+      "multi_selected_sensor_events": 0,
+      "n_events": 5,
+      "n_timesteps": 3081,
+      "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001"
+    },
+    {
+      "events": [
+        {
+          "begin": "10:31:14",
+          "class": "ConfirmedAnomaly",
+          "end": "10:53:01",
+          "event_id": "OP012TA002A001",
+          "perturbation": "'Simultaneously: turn off of all heaters (H701,H702,H704,H706,H708)'",
+          "selected_sensors": [],
+          "sensors": [
+            "T701"
+          ]
+        },
+        {
+          "begin": "10:31:14",
+          "class": "ConfirmedAnomaly",
+          "end": "10:53:01",
+          "event_id": "OP012TA002A001",
+          "perturbation": "'Simultaneously: turn off of all heaters (H701,H702,H704,H706,H708)'",
+          "selected_sensors": [],
+          "sensors": [
+            "T702"
+          ]
+        },
+        {
+          "begin": "10:31:14",
+          "class": "ConfirmedAnomaly",
+          "end": "10:53:01",
+          "event_id": "OP012TA002A001",
+          "perturbation": "'Simultaneously: turn off of all heaters (H701,H702,H704,H706,H708)'",
+          "selected_sensors": [],
+          "sensors": [
+            "T706"
+          ]
+        },
+        {
+          "begin": "10:31:14",
+          "class": "ConfirmedAnomaly",
+          "end": "10:53:01",
+          "event_id": "OP012TA002A001",
+          "perturbation": "'Simultaneously: turn off of all heaters (H701,H702,H704,H706,H708)'",
+          "selected_sensors": [],
+          "sensors": [
+            "T704"
+          ]
+        },
+        {
+          "begin": "10:31:14",
+          "class": "ConfirmedAnomaly",
+          "end": "10:53:01",
+          "event_id": "OP012TA002A001",
+          "perturbation": "'Simultaneously: turn off of all heaters (H701,H702,H704,H706,H708)'",
+          "selected_sensors": [],
+          "sensors": [
+            "T708"
+          ]
+        },
+        {
+          "begin": "10:13:52",
+          "class": "ConfirmedAnomaly",
+          "end": "11:16:13",
+          "event_id": "OP012TA002A002",
+          "perturbation": "Improperly sealed sample valve",
+          "selected_sensors": [
+            "FT704"
+          ],
+          "sensors": [
+            "FT704"
+          ]
+        },
+        {
+          "begin": "10:13:52",
+          "class": "ConfirmedAnomaly",
+          "end": "11:16:13",
+          "event_id": "OP012TA002A002",
+          "perturbation": "Improperly sealed sample valve",
+          "selected_sensors": [
+            "FT703"
+          ],
+          "sensors": [
+            "FT703"
+          ]
+        }
+      ],
+      "group": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012",
+      "kind": "anomalous",
+      "label_counts": {
+        "0": 2419,
+        "1": 15,
+        "2": 725,
+        "3": 583
+      },
+      "label_duration_seconds": 3741,
+      "multi_selected_sensor_events": 0,
+      "n_events": 7,
+      "n_timesteps": 3742,
+      "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_002"
+    },
+    {
+      "group": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012",
+      "kind": "normal",
+      "label_counts": {
+        "0": 4205
+      },
+      "label_duration_seconds": 4204,
+      "n_timesteps": 4205,
+      "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/train_normal_experiment_001"
+    },
+    {
+      "events": [
+        {
+          "begin": "10:49:59",
+          "class": "Anomaly",
+          "end": "11:30:04",
+          "event_id": "OP013TA001A001",
+          "perturbation": "null",
+          "selected_sensors": [
+            "FT703"
+          ],
+          "sensors": [
+            "FT703"
+          ]
+        },
+        {
+          "begin": "11:53:35",
+          "class": "Anomaly",
+          "end": "11:55:38",
+          "event_id": "OP013TA001A002",
+          "perturbation": "null",
+          "selected_sensors": [
+            "FT703"
+          ],
+          "sensors": [
+            "FT703"
+          ]
+        },
+        {
+          "begin": "12:53:18",
+          "class": "Anomaly",
+          "end": "12:55:10",
+          "event_id": "OP013TA001A003",
+          "perturbation": "null",
+          "selected_sensors": [
+            "FT703"
+          ],
+          "sensors": [
+            "FT703"
+          ]
+        },
+        {
+          "begin": "13:00:19",
+          "class": "Anomaly",
+          "end": "14:09:04",
+          "event_id": "OP013TA001A004",
+          "perturbation": "null",
+          "selected_sensors": [
+            "FT703"
+          ],
+          "sensors": [
+            "FT703"
+          ]
+        },
+        {
+          "begin": "10:15:07",
+          "class": "ConfirmedAnomaly",
+          "end": "15:57:45",
+          "event_id": "OP013TA001A005",
+          "perturbation": "Improperly sealed sample valve",
+          "selected_sensors": [
+            "FT704"
+          ],
+          "sensors": [
+            "FT704"
+          ]
+        }
+      ],
+      "group": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013",
+      "kind": "anomalous",
+      "label_counts": {
+        "0": 13891,
+        "2": 6769
+      },
+      "label_duration_seconds": 20659,
+      "multi_selected_sensor_events": 0,
+      "n_events": 5,
+      "n_timesteps": 20660,
+      "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001"
+    },
+    {
+      "events": [
+        {
+          "begin": "13:12:16",
+          "class": "Anomaly",
+          "end": "13:14:06",
+          "event_id": "OP012TA001A001",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T711"
+          ],
+          "sensors": [
+            "T711"
+          ]
+        },
+        {
+          "begin": "13:12:16",
+          "class": "Anomaly",
+          "end": "13:14:06",
+          "event_id": "OP012TA001A001",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T712"
+          ],
+          "sensors": [
+            "T712"
+          ]
+        },
+        {
+          "begin": "13:12:16",
+          "class": "Anomaly",
+          "end": "13:14:06",
+          "event_id": "OP012TA001A001",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T705"
+          ],
+          "sensors": [
+            "T705"
+          ]
+        },
+        {
+          "begin": "13:40:48",
+          "class": "Anomaly",
+          "end": "13:42:22",
+          "event_id": "OP012TA001A002",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T709"
+          ],
+          "sensors": [
+            "T709"
+          ]
+        },
+        {
+          "begin": "13:40:48",
+          "class": "Anomaly",
+          "end": "13:42:22",
+          "event_id": "OP012TA001A002",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T711"
+          ],
+          "sensors": [
+            "T711"
+          ]
+        },
+        {
+          "begin": "13:40:48",
+          "class": "Anomaly",
+          "end": "13:42:22",
+          "event_id": "OP012TA001A002",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T712"
+          ],
+          "sensors": [
+            "T712"
+          ]
+        },
+        {
+          "begin": "13:40:48",
+          "class": "Anomaly",
+          "end": "13:42:22",
+          "event_id": "OP012TA001A002",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T705"
+          ],
+          "sensors": [
+            "T705"
+          ]
+        },
+        {
+          "begin": "14:10:51",
+          "class": "Anomaly",
+          "end": "14:12:30",
+          "event_id": "OP012TA001A003",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T709"
+          ],
+          "sensors": [
+            "T709"
+          ]
+        },
+        {
+          "begin": "14:10:51",
+          "class": "Anomaly",
+          "end": "14:12:30",
+          "event_id": "OP012TA001A003",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T711"
+          ],
+          "sensors": [
+            "T711"
+          ]
+        },
+        {
+          "begin": "14:10:51",
+          "class": "Anomaly",
+          "end": "14:12:30",
+          "event_id": "OP012TA001A003",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T712"
+          ],
+          "sensors": [
+            "T712"
+          ]
+        },
+        {
+          "begin": "14:10:51",
+          "class": "Anomaly",
+          "end": "14:12:30",
+          "event_id": "OP012TA001A003",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T705"
+          ],
+          "sensors": [
+            "T705"
+          ]
+        },
+        {
+          "begin": "14:43:39",
+          "class": "Anomaly",
+          "end": "14:44:57",
+          "event_id": "OP012TA001A004",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T709"
+          ],
+          "sensors": [
+            "T709"
+          ]
+        },
+        {
+          "begin": "14:43:39",
+          "class": "Anomaly",
+          "end": "14:44:57",
+          "event_id": "OP012TA001A004",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T711"
+          ],
+          "sensors": [
+            "T711"
+          ]
+        },
+        {
+          "begin": "14:43:39",
+          "class": "Anomaly",
+          "end": "14:44:57",
+          "event_id": "OP012TA001A004",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T712"
+          ],
+          "sensors": [
+            "T712"
+          ]
+        },
+        {
+          "begin": "14:43:39",
+          "class": "Anomaly",
+          "end": "14:44:57",
+          "event_id": "OP012TA001A004",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T705"
+          ],
+          "sensors": [
+            "T705"
+          ]
+        },
+        {
+          "begin": "15:13:35",
+          "class": "Anomaly",
+          "end": "15:15:08",
+          "event_id": "OP012TA001A005",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T711"
+          ],
+          "sensors": [
+            "T711"
+          ]
+        },
+        {
+          "begin": "15:13:35",
+          "class": "Anomaly",
+          "end": "15:15:08",
+          "event_id": "OP012TA001A005",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T712"
+          ],
+          "sensors": [
+            "T712"
+          ]
+        },
+        {
+          "begin": "15:13:35",
+          "class": "Anomaly",
+          "end": "15:15:08",
+          "event_id": "OP012TA001A005",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T705"
+          ],
+          "sensors": [
+            "T705"
+          ]
+        },
+        {
+          "begin": "15:45:27",
+          "class": "Anomaly",
+          "end": "15:47:29",
+          "event_id": "OP012TA001A006",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T709"
+          ],
+          "sensors": [
+            "T709"
+          ]
+        },
+        {
+          "begin": "15:45:27",
+          "class": "Anomaly",
+          "end": "15:47:29",
+          "event_id": "OP012TA001A006",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T711"
+          ],
+          "sensors": [
+            "T711"
+          ]
+        },
+        {
+          "begin": "15:45:27",
+          "class": "Anomaly",
+          "end": "15:47:29",
+          "event_id": "OP012TA001A006",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T712"
+          ],
+          "sensors": [
+            "T712"
+          ]
+        },
+        {
+          "begin": "15:45:27",
+          "class": "Anomaly",
+          "end": "15:47:29",
+          "event_id": "OP012TA001A006",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T705"
+          ],
+          "sensors": [
+            "T705"
+          ]
+        },
+        {
+          "begin": "16:10:44",
+          "class": "Anomaly",
+          "end": "16:12:01",
+          "event_id": "OP012TA001A007",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T709"
+          ],
+          "sensors": [
+            "T709"
+          ]
+        },
+        {
+          "begin": "16:10:44",
+          "class": "Anomaly",
+          "end": "16:12:01",
+          "event_id": "OP012TA001A007",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T711"
+          ],
+          "sensors": [
+            "T711"
+          ]
+        },
+        {
+          "begin": "16:10:44",
+          "class": "Anomaly",
+          "end": "16:12:01",
+          "event_id": "OP012TA001A007",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T712"
+          ],
+          "sensors": [
+            "T712"
+          ]
+        },
+        {
+          "begin": "16:10:44",
+          "class": "Anomaly",
+          "end": "16:12:01",
+          "event_id": "OP012TA001A007",
+          "perturbation": "null",
+          "selected_sensors": [
+            "T705"
+          ],
+          "sensors": [
+            "T705"
+          ]
+        }
+      ],
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012",
+      "kind": "anomalous",
+      "label_counts": {
+        "0": 13203,
+        "2": 680
+      },
+      "label_duration_seconds": 13882,
+      "multi_selected_sensor_events": 0,
+      "n_events": 26,
+      "n_timesteps": 13883,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001"
+    },
+    {
+      "events": [
+        {
+          "begin": "16:46:00",
+          "class": "ConfirmedAnomaly",
+          "end": "16:49:11",
+          "event_id": "OP012TA002A001",
+          "perturbation": "Withdrawal of a sample from the reboiler vessel (V001) using a syringe",
+          "selected_sensors": [],
+          "sensors": []
+        },
+        {
+          "begin": "00:00:00",
+          "class": "ConfirmedAnomaly",
+          "end": "00:00:00",
+          "event_id": "OP012TA002A002",
+          "perturbation": "Withdrawal of a sample from the reboiler vessel (V001) using a syringe",
+          "selected_sensors": [],
+          "sensors": []
+        },
+        {
+          "begin": "00:00:00",
+          "class": "ConfirmedAnomaly",
+          "end": "00:00:00",
+          "event_id": "OP012TA002A003",
+          "perturbation": "Withdrawal of a sample from the reboiler vessel (V001) using a syringe",
+          "selected_sensors": [],
+          "sensors": []
+        }
+      ],
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012",
+      "kind": "anomalous",
+      "label_counts": {
+        "0": 4762,
+        "1": 1142,
+        "2": 601
+      },
+      "label_duration_seconds": 6504,
+      "multi_selected_sensor_events": 0,
+      "n_events": 3,
+      "n_timesteps": 6505,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_002"
+    },
+    {
+      "events": [
+        {
+          "begin": "12:32:20",
+          "class": "ConfirmedAnomaly",
+          "end": "12:55:23",
+          "event_id": "OP013TA001A001",
+          "perturbation": "Turn off of thermostat (TCU1) to reduce cooling water supply for condenser",
+          "selected_sensors": [
+            "T703"
+          ],
+          "sensors": [
+            "T703"
+          ]
+        }
+      ],
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013",
+      "kind": "anomalous",
+      "label_counts": {
+        "2": 7164
+      },
+      "label_duration_seconds": 7163,
+      "multi_selected_sensor_events": 0,
+      "n_events": 1,
+      "n_timesteps": 7164,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013/test_anormal_experiment_001"
+    },
+    {
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013",
+      "kind": "normal",
+      "label_counts": {
+        "0": 4024
+      },
+      "label_duration_seconds": 4023,
+      "n_timesteps": 4024,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013/train_normal_experiment_001"
+    },
+    {
+      "events": [
+        {
+          "begin": "15:55:44",
+          "class": "ConfirmedAnomaly",
+          "end": "15:59:47",
+          "event_id": "OP015TA001A001",
+          "perturbation": "'Simultaneously: superimposition of noise on the output signals of temperature",
+          "selected_sensors": [],
+          "sensors": [
+            "T702"
+          ]
+        },
+        {
+          "begin": "15:55:44",
+          "class": "ConfirmedAnomaly",
+          "end": "15:59:47",
+          "event_id": "OP015TA001A001",
+          "perturbation": "'Simultaneously: superimposition of noise on the output signals of temperature",
+          "selected_sensors": [],
+          "sensors": []
+        },
+        {
+          "begin": "15:55:44",
+          "class": "ConfirmedAnomaly",
+          "end": "15:59:47",
+          "event_id": "OP015TA001A001",
+          "perturbation": "'Simultaneously: superimposition of noise on the output signals of temperature",
+          "selected_sensors": [],
+          "sensors": []
+        },
+        {
+          "begin": "15:55:44",
+          "class": "ConfirmedAnomaly",
+          "end": "15:59:47",
+          "event_id": "OP015TA001A001",
+          "perturbation": "'Simultaneously: superimposition of noise on the output signals of temperature",
+          "selected_sensors": [],
+          "sensors": []
+        },
+        {
+          "begin": "15:55:44",
+          "class": "ConfirmedAnomaly",
+          "end": "15:59:47",
+          "event_id": "OP015TA001A001",
+          "perturbation": "'Simultaneously: superimposition of noise on the output signals of temperature",
+          "selected_sensors": [],
+          "sensors": []
+        },
+        {
+          "begin": "15:55:44",
+          "class": "ConfirmedAnomaly",
+          "end": "15:59:47",
+          "event_id": "OP015TA001A001",
+          "perturbation": "'Simultaneously: superimposition of noise on the output signals of temperature",
+          "selected_sensors": [],
+          "sensors": []
+        },
+        {
+          "begin": "15:55:44",
+          "class": "ConfirmedAnomaly",
+          "end": "15:59:47",
+          "event_id": "OP015TA001A001",
+          "perturbation": "'Simultaneously: superimposition of noise on the output signals of temperature",
+          "selected_sensors": [
+            "FT704"
+          ],
+          "sensors": [
+            "FT704"
+          ]
+        },
+        {
+          "begin": "16:12:11",
+          "class": "ConfirmedAnomaly",
+          "end": "16:20:47",
+          "event_id": "OP015TA001A002",
+          "perturbation": "'Simultaneously: superimposition of noise on the output signals of temperature",
+          "selected_sensors": [],
+          "sensors": [
+            "T702"
+          ]
+        },
+        {
+          "begin": "16:12:11",
+          "class": "ConfirmedAnomaly",
+          "end": "16:20:47",
+          "event_id": "OP015TA001A002",
+          "perturbation": "'Simultaneously: superimposition of noise on the output signals of temperature",
+          "selected_sensors": [],
+          "sensors": []
+        },
+        {
+          "begin": "16:12:11",
+          "class": "ConfirmedAnomaly",
+          "end": "16:20:47",
+          "event_id": "OP015TA001A002",
+          "perturbation": "'Simultaneously: superimposition of noise on the output signals of temperature",
+          "selected_sensors": [],
+          "sensors": []
+        },
+        {
+          "begin": "16:12:11",
+          "class": "ConfirmedAnomaly",
+          "end": "16:20:47",
+          "event_id": "OP015TA001A002",
+          "perturbation": "'Simultaneously: superimposition of noise on the output signals of temperature",
+          "selected_sensors": [],
+          "sensors": []
+        },
+        {
+          "begin": "16:12:11",
+          "class": "ConfirmedAnomaly",
+          "end": "16:20:47",
+          "event_id": "OP015TA001A002",
+          "perturbation": "'Simultaneously: superimposition of noise on the output signals of temperature",
+          "selected_sensors": [],
+          "sensors": []
+        },
+        {
+          "begin": "16:12:11",
+          "class": "ConfirmedAnomaly",
+          "end": "16:20:47",
+          "event_id": "OP015TA001A002",
+          "perturbation": "'Simultaneously: superimposition of noise on the output signals of temperature",
+          "selected_sensors": [],
+          "sensors": []
+        },
+        {
+          "begin": "16:12:11",
+          "class": "ConfirmedAnomaly",
+          "end": "16:20:47",
+          "event_id": "OP015TA001A002",
+          "perturbation": "'Simultaneously: superimposition of noise on the output signals of temperature",
+          "selected_sensors": [
+            "FT704"
+          ],
+          "sensors": [
+            "FT704"
+          ]
+        },
+        {
+          "begin": "16:44:42",
+          "class": "ConfirmedAnomaly",
+          "end": "16:49:44",
+          "event_id": "OP015TA001A003",
+          "perturbation": "'Simultaneously: superimposition of noise on the output signals of temperature",
+          "selected_sensors": [],
+          "sensors": [
+            "T702"
+          ]
+        },
+        {
+          "begin": "16:44:42",
+          "class": "ConfirmedAnomaly",
+          "end": "16:49:44",
+          "event_id": "OP015TA001A003",
+          "perturbation": "'Simultaneously: superimposition of noise on the output signals of temperature",
+          "selected_sensors": [],
+          "sensors": []
+        },
+        {
+          "begin": "16:44:42",
+          "class": "ConfirmedAnomaly",
+          "end": "16:49:44",
+          "event_id": "OP015TA001A003",
+          "perturbation": "'Simultaneously: superimposition of noise on the output signals of temperature",
+          "selected_sensors": [],
+          "sensors": []
+        },
+        {
+          "begin": "16:44:42",
+          "class": "ConfirmedAnomaly",
+          "end": "16:49:44",
+          "event_id": "OP015TA001A003",
+          "perturbation": "'Simultaneously: superimposition of noise on the output signals of temperature",
+          "selected_sensors": [],
+          "sensors": []
+        },
+        {
+          "begin": "16:44:42",
+          "class": "ConfirmedAnomaly",
+          "end": "16:49:44",
+          "event_id": "OP015TA001A003",
+          "perturbation": "'Simultaneously: superimposition of noise on the output signals of temperature",
+          "selected_sensors": [],
+          "sensors": []
+        },
+        {
+          "begin": "16:44:42",
+          "class": "ConfirmedAnomaly",
+          "end": "16:49:44",
+          "event_id": "OP015TA001A003",
+          "perturbation": "'Simultaneously: superimposition of noise on the output signals of temperature",
+          "selected_sensors": [],
+          "sensors": []
+        },
+        {
+          "begin": "16:44:42",
+          "class": "ConfirmedAnomaly",
+          "end": "16:49:44",
+          "event_id": "OP015TA001A003",
+          "perturbation": "'Simultaneously: superimposition of noise on the output signals of temperature",
+          "selected_sensors": [
+            "FT704"
+          ],
+          "sensors": [
+            "FT704"
+          ]
+        },
+        {
+          "begin": "15:42:56",
+          "class": "ConfirmedAnomaly",
+          "end": "17:25:50",
+          "event_id": "OP015TA001A004",
+          "perturbation": "Improperly sealed sample valve",
+          "selected_sensors": [
+            "FT704"
+          ],
+          "sensors": [
+            "FT704"
+          ]
+        },
+        {
+          "begin": "15:42:56",
+          "class": "ConfirmedAnomaly",
+          "end": "17:25:50",
+          "event_id": "OP015TA001A004",
+          "perturbation": "Improperly sealed sample valve",
+          "selected_sensors": [
+            "FT703"
+          ],
+          "sensors": [
+            "FT703"
+          ]
+        }
+      ],
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015",
+      "kind": "anomalous",
+      "label_counts": {
+        "0": 5176,
+        "1": 1,
+        "2": 1065
+      },
+      "label_duration_seconds": 6241,
+      "multi_selected_sensor_events": 0,
+      "n_events": 23,
+      "n_timesteps": 6242,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001"
+    },
+    {
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015",
+      "kind": "normal",
+      "label_counts": {
+        "0": 7149
+      },
+      "label_duration_seconds": 7148,
+      "n_timesteps": 7149,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/train_normal_experiment_001"
+    },
+    {
+      "events": [
+        {
+          "begin": "11:28:24",
+          "class": "ConfirmedAnomaly",
+          "end": "11:36:34",
+          "event_id": "OP018TA001A001",
+          "perturbation": "Injection of nitrogen at 50 NL/h via valve (HV001) at the connection",
+          "selected_sensors": [
+            "T709"
+          ],
+          "sensors": [
+            "T709"
+          ]
+        },
+        {
+          "begin": "12:05:24",
+          "class": "ConfirmedAnomaly",
+          "end": "12:12:32",
+          "event_id": "OP018TA001A002",
+          "perturbation": "Injection of nitrogen at 30 NL/h via valve (HV001) at the connection",
+          "selected_sensors": [
+            "T709"
+          ],
+          "sensors": [
+            "T709"
+          ]
+        },
+        {
+          "begin": "12:24:00",
+          "class": "ConfirmedAnomaly",
+          "end": "12:30:17",
+          "event_id": "OP018TA001A003",
+          "perturbation": "Injection of nitrogen at 30 NL/h via valve (HV001) at the connection",
+          "selected_sensors": [
+            "T709"
+          ],
+          "sensors": [
+            "T709"
+          ]
+        },
+        {
+          "begin": "10:35:09",
+          "class": "ConfirmedAnomaly",
+          "end": "13:02:47",
+          "event_id": "OP018TA001A004",
+          "perturbation": "Improperly sealed sample valve",
+          "selected_sensors": [
+            "FT704"
+          ],
+          "sensors": [
+            "FT704"
+          ]
+        },
+        {
+          "begin": "10:35:09",
+          "class": "ConfirmedAnomaly",
+          "end": "13:02:47",
+          "event_id": "OP018TA001A004",
+          "perturbation": "Improperly sealed sample valve",
+          "selected_sensors": [
+            "FT703"
+          ],
+          "sensors": [
+            "FT703"
+          ]
+        }
+      ],
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018",
+      "kind": "anomalous",
+      "label_counts": {
+        "0": 7513,
+        "1": 48,
+        "2": 705,
+        "3": 593
+      },
+      "label_duration_seconds": 8858,
+      "multi_selected_sensor_events": 0,
+      "n_events": 5,
+      "n_timesteps": 8859,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001"
+    },
+    {
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018",
+      "kind": "normal",
+      "label_counts": {
+        "0": 7034
+      },
+      "label_duration_seconds": 7033,
+      "n_timesteps": 7034,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/train_normal_experiment_001"
+    },
+    {
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_019",
+      "kind": "normal",
+      "label_counts": {
+        "0": 5215
+      },
+      "label_duration_seconds": 5214,
+      "n_timesteps": 5215,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_019/train_normal_experiment_001"
+    },
+    {
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_020",
+      "kind": "normal",
+      "label_counts": {
+        "0": 20076
+      },
+      "label_duration_seconds": 20075,
+      "n_timesteps": 20076,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_020/train_normal_experiment_001"
+    },
+    {
+      "events": [
+        {
+          "begin": "10:56:18",
+          "class": "ConfirmedAnomaly",
+          "end": "11:08:54",
+          "event_id": "OP021TA001A001",
+          "perturbation": "Turn off of distillate pump (P702)",
+          "selected_sensors": [
+            "FT703"
+          ],
+          "sensors": [
+            "FT703"
+          ]
+        },
+        {
+          "begin": "11:59:48",
+          "class": "ConfirmedAnomaly",
+          "end": "12:16:05",
+          "event_id": "OP021TA001A002",
+          "perturbation": "Turn off of reflux pump (P701)",
+          "selected_sensors": [
+            "FT704"
+          ],
+          "sensors": [
+            "FT704"
+          ]
+        }
+      ],
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021",
+      "kind": "anomalous",
+      "label_counts": {
+        "0": 6378,
+        "1": 13,
+        "2": 499,
+        "3": 1236
+      },
+      "label_duration_seconds": 8125,
+      "multi_selected_sensor_events": 0,
+      "n_events": 2,
+      "n_timesteps": 8126,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/test_anormal_experiment_001"
+    },
+    {
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021",
+      "kind": "normal",
+      "label_counts": {
+        "0": 6585
+      },
+      "label_duration_seconds": 6584,
+      "n_timesteps": 6585,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/train_normal_experiment_001"
+    },
+    {
+      "events": [
+        {
+          "begin": "11:16:44",
+          "class": "ConfirmedAnomaly",
+          "end": "11:23:20",
+          "event_id": "OP026TA001A001",
+          "perturbation": "Air ingress into the reflux line via a leaking syringe connection at",
+          "selected_sensors": [
+            "PDI702"
+          ],
+          "sensors": [
+            "PDI702"
+          ]
+        },
+        {
+          "begin": "10:28:23",
+          "class": "ConfirmedAnomaly",
+          "end": "12:36:25",
+          "event_id": "OP026TA001A002",
+          "perturbation": "Improperly sealed sample valve",
+          "selected_sensors": [
+            "FT703"
+          ],
+          "sensors": [
+            "FT703"
+          ]
+        }
+      ],
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026",
+      "kind": "anomalous",
+      "label_counts": {
+        "0": 7277,
+        "1": 9,
+        "2": 37,
+        "3": 360
+      },
+      "label_duration_seconds": 7682,
+      "multi_selected_sensor_events": 0,
+      "n_events": 2,
+      "n_timesteps": 7683,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_001"
+    },
+    {
+      "events": [
+        {
+          "begin": "10:46:02",
+          "class": "ConfirmedAnomaly",
+          "end": "10:59:26",
+          "event_id": "OP026TA002A001",
+          "perturbation": "Decrease of reflux ratio by 2 by adjusting the power ratio of pumps",
+          "selected_sensors": [
+            "FT704"
+          ],
+          "sensors": [
+            "FT704"
+          ]
+        },
+        {
+          "begin": "10:46:02",
+          "class": "ConfirmedAnomaly",
+          "end": "10:59:26",
+          "event_id": "OP026TA002A001",
+          "perturbation": "Decrease of reflux ratio by 2 by adjusting the power ratio of pumps",
+          "selected_sensors": [
+            "FT703"
+          ],
+          "sensors": [
+            "FT703"
+          ]
+        },
+        {
+          "begin": "11:39:13",
+          "class": "ConfirmedAnomaly",
+          "end": "11:51:37",
+          "event_id": "OP026TA002A002",
+          "perturbation": "Decrease of reflux ratio by 1 by adjusting the power ratio of pumps",
+          "selected_sensors": [
+            "FT704"
+          ],
+          "sensors": [
+            "FT704"
+          ]
+        },
+        {
+          "begin": "11:39:13",
+          "class": "ConfirmedAnomaly",
+          "end": "11:51:37",
+          "event_id": "OP026TA002A002",
+          "perturbation": "Decrease of reflux ratio by 1 by adjusting the power ratio of pumps",
+          "selected_sensors": [
+            "FT703"
+          ],
+          "sensors": [
+            "FT703"
+          ]
+        },
+        {
+          "begin": "10:49:02",
+          "class": "Anomaly",
+          "end": "12:11:55",
+          "event_id": "OP026TA002A002",
+          "perturbation": "null",
+          "selected_sensors": [],
+          "sensors": [
+            "T702"
+          ]
+        },
+        {
+          "begin": "10:49:02",
+          "class": "Anomaly",
+          "end": "12:11:55",
+          "event_id": "OP026TA002A002",
+          "perturbation": "null",
+          "selected_sensors": [],
+          "sensors": [
+            "T706"
+          ]
+        },
+        {
+          "begin": "10:49:02",
+          "class": "Anomaly",
+          "end": "12:11:55",
+          "event_id": "OP026TA002A003",
+          "perturbation": "null",
+          "selected_sensors": [],
+          "sensors": [
+            "T704"
+          ]
+        },
+        {
+          "begin": "10:49:02",
+          "class": "Anomaly",
+          "end": "12:11:55",
+          "event_id": "OP026TA002A003",
+          "perturbation": "null",
+          "selected_sensors": [],
+          "sensors": [
+            "T708"
+          ]
+        }
+      ],
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026",
+      "kind": "anomalous",
+      "label_counts": {
+        "0": 963,
+        "2": 5154
+      },
+      "label_duration_seconds": 6116,
+      "multi_selected_sensor_events": 0,
+      "n_events": 8,
+      "n_timesteps": 6117,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_002"
+    },
+    {
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026",
+      "kind": "normal",
+      "label_counts": {
+        "0": 5435
+      },
+      "label_duration_seconds": 5434,
+      "n_timesteps": 5435,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/train_normal_experiment_001"
+    },
+    {
+      "events": [
+        {
+          "begin": "11:14:07",
+          "class": "ConfirmedAnomaly",
+          "end": "11:56:22",
+          "event_id": "OP027TA001A001",
+          "perturbation": "'Simultaneously: decrease of heater (H701) power by 10% to 157.5 W;",
+          "selected_sensors": [],
+          "sensors": [
+            "T701"
+          ]
+        },
+        {
+          "begin": "11:14:07",
+          "class": "ConfirmedAnomaly",
+          "end": "11:56:22",
+          "event_id": "OP027TA001A001",
+          "perturbation": "'Simultaneously: decrease of heater (H701) power by 10% to 157.5 W;",
+          "selected_sensors": [],
+          "sensors": [
+            "T702"
+          ]
+        },
+        {
+          "begin": "11:14:07",
+          "class": "ConfirmedAnomaly",
+          "end": "11:56:22",
+          "event_id": "OP027TA001A001",
+          "perturbation": "'Simultaneously: decrease of heater (H701) power by 10% to 157.5 W;",
+          "selected_sensors": [],
+          "sensors": [
+            "T704"
+          ]
+        },
+        {
+          "begin": "11:14:07",
+          "class": "ConfirmedAnomaly",
+          "end": "11:56:22",
+          "event_id": "OP027TA001A001",
+          "perturbation": "'Simultaneously: decrease of heater (H701) power by 10% to 157.5 W;",
+          "selected_sensors": [
+            "PY23"
+          ],
+          "sensors": [
+            "PY23"
+          ]
+        },
+        {
+          "begin": "11:14:07",
+          "class": "ConfirmedAnomaly",
+          "end": "11:56:22",
+          "event_id": "OP027TA001A001",
+          "perturbation": "'Simultaneously: decrease of heater (H701) power by 10% to 157.5 W;",
+          "selected_sensors": [
+            "FT704"
+          ],
+          "sensors": [
+            "FT704"
+          ]
+        },
+        {
+          "begin": "11:14:07",
+          "class": "ConfirmedAnomaly",
+          "end": "11:56:22",
+          "event_id": "OP027TA001A001",
+          "perturbation": "'Simultaneously: decrease of heater (H701) power by 10% to 157.5 W;",
+          "selected_sensors": [
+            "PDI702"
+          ],
+          "sensors": [
+            "PDI702"
+          ]
+        },
+        {
+          "begin": "11:14:07",
+          "class": "ConfirmedAnomaly",
+          "end": "11:56:22",
+          "event_id": "OP027TA001A001",
+          "perturbation": "'Simultaneously: decrease of heater (H701) power by 10% to 157.5 W;",
+          "selected_sensors": [
+            "PDI702"
+          ],
+          "sensors": [
+            "PDI702"
+          ]
+        },
+        {
+          "begin": "10:44:20",
+          "class": "ConfirmedAnomaly",
+          "end": "11:56:22",
+          "event_id": "OP027TA001A002",
+          "perturbation": "Improperly sealed sample valve",
+          "selected_sensors": [
+            "FT703"
+          ],
+          "sensors": [
+            "FT703"
+          ]
+        }
+      ],
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027",
+      "kind": "anomalous",
+      "label_counts": {
+        "0": 1783,
+        "1": 4,
+        "2": 549,
+        "3": 1987
+      },
+      "label_duration_seconds": 4322,
+      "multi_selected_sensor_events": 0,
+      "n_events": 8,
+      "n_timesteps": 4323,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027/test_anormal_experiment_001"
+    },
+    {
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027",
+      "kind": "normal",
+      "label_counts": {
+        "0": 3559
+      },
+      "label_duration_seconds": 3558,
+      "n_timesteps": 3559,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027/train_normal_experiment_001"
+    },
+    {
+      "events": [
+        {
+          "begin": "16:20:12",
+          "class": "Anomaly",
+          "end": "16:21:55",
+          "event_id": "OP030TA001A001",
+          "perturbation": "null",
+          "selected_sensors": [
+            "PDI702"
+          ],
+          "sensors": [
+            "PDI702"
+          ]
+        }
+      ],
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030",
+      "kind": "anomalous",
+      "label_counts": {
+        "0": 5327,
+        "2": 104
+      },
+      "label_duration_seconds": 5430,
+      "multi_selected_sensor_events": 0,
+      "n_events": 1,
+      "n_timesteps": 5431,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_001"
+    },
+    {
+      "events": [
+        {
+          "begin": "10:37:20",
+          "class": "ConfirmedAnomaly",
+          "end": "10:44:47",
+          "event_id": "OP030TA002A001",
+          "perturbation": "'Simultaneously: turn off of heaters (H702,H704,H706,H708)'",
+          "selected_sensors": [],
+          "sensors": [
+            "T702"
+          ]
+        },
+        {
+          "begin": "10:37:20",
+          "class": "ConfirmedAnomaly",
+          "end": "10:44:47",
+          "event_id": "OP030TA002A001",
+          "perturbation": "'Simultaneously: turn off of heaters (H702,H704,H706,H708)'",
+          "selected_sensors": [],
+          "sensors": [
+            "T706"
+          ]
+        },
+        {
+          "begin": "10:37:20",
+          "class": "ConfirmedAnomaly",
+          "end": "10:44:47",
+          "event_id": "OP030TA002A001",
+          "perturbation": "'Simultaneously: turn off of heaters (H702,H704,H706,H708)'",
+          "selected_sensors": [],
+          "sensors": [
+            "T704"
+          ]
+        },
+        {
+          "begin": "10:37:20",
+          "class": "ConfirmedAnomaly",
+          "end": "10:44:47",
+          "event_id": "OP030TA002A001",
+          "perturbation": "'Simultaneously: turn off of heaters (H702,H704,H706,H708)'",
+          "selected_sensors": [],
+          "sensors": [
+            "T708"
+          ]
+        },
+        {
+          "begin": "11:20:23",
+          "class": "ConfirmedAnomaly",
+          "end": "11:28:50",
+          "event_id": "OP030TA002A002",
+          "perturbation": "'Simultaneously: turn off of heaters (H702,H704,H706,H708)'",
+          "selected_sensors": [],
+          "sensors": [
+            "T702"
+          ]
+        },
+        {
+          "begin": "11:20:23",
+          "class": "ConfirmedAnomaly",
+          "end": "11:28:50",
+          "event_id": "OP030TA002A002",
+          "perturbation": "'Simultaneously: turn off of heaters (H702,H704,H706,H708)'",
+          "selected_sensors": [],
+          "sensors": [
+            "T706"
+          ]
+        },
+        {
+          "begin": "11:20:23",
+          "class": "ConfirmedAnomaly",
+          "end": "11:28:50",
+          "event_id": "OP030TA002A002",
+          "perturbation": "'Simultaneously: turn off of heaters (H702,H704,H706,H708)'",
+          "selected_sensors": [],
+          "sensors": [
+            "T704"
+          ]
+        },
+        {
+          "begin": "11:20:23",
+          "class": "ConfirmedAnomaly",
+          "end": "11:28:50",
+          "event_id": "OP030TA002A002",
+          "perturbation": "'Simultaneously: turn off of heaters (H702,H704,H706,H708)'",
+          "selected_sensors": [],
+          "sensors": [
+            "T708"
+          ]
+        }
+      ],
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030",
+      "kind": "anomalous",
+      "label_counts": {
+        "0": 5175,
+        "1": 8,
+        "2": 389,
+        "3": 567
+      },
+      "label_duration_seconds": 6138,
+      "multi_selected_sensor_events": 0,
+      "n_events": 8,
+      "n_timesteps": 6139,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_002"
+    },
+    {
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030",
+      "kind": "normal",
+      "label_counts": {
+        "0": 5590
+      },
+      "label_duration_seconds": 5589,
+      "n_timesteps": 5590,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/train_normal_experiment_001"
+    },
+    {
+      "events": [
+        {
+          "begin": "10:23:44",
+          "class": "ConfirmedAnomaly",
+          "end": "10:34:14",
+          "event_id": "OP031TA001A001",
+          "perturbation": "Turn off of thermostat (TCU1) to reduce cooling water supply for condenser",
+          "selected_sensors": [
+            "FYI702"
+          ],
+          "sensors": [
+            "FYI702"
+          ]
+        },
+        {
+          "begin": "11:12:01",
+          "class": "ConfirmedAnomaly",
+          "end": "11:29:10",
+          "event_id": "OP031TA001A002",
+          "perturbation": "Turn off of thermostat (TCU1) to reduce cooling water supply for condenser",
+          "selected_sensors": [
+            "FYI702"
+          ],
+          "sensors": [
+            "FYI702"
+          ]
+        }
+      ],
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031",
+      "kind": "anomalous",
+      "label_counts": {
+        "0": 11021,
+        "1": 1,
+        "2": 962,
+        "3": 699
+      },
+      "label_duration_seconds": 12682,
+      "multi_selected_sensor_events": 0,
+      "n_events": 2,
+      "n_timesteps": 12683,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/test_anormal_experiment_001"
+    },
+    {
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031",
+      "kind": "normal",
+      "label_counts": {
+        "0": 13021
+      },
+      "label_duration_seconds": 13020,
+      "n_timesteps": 13021,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/train_normal_experiment_001"
+    },
+    {
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031",
+      "kind": "normal",
+      "label_counts": {
+        "0": 3259
+      },
+      "label_duration_seconds": 3258,
+      "n_timesteps": 3259,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/train_normal_experiment_002"
+    },
+    {
+      "group": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_033",
+      "kind": "normal",
+      "label_counts": {
+        "0": 5540
+      },
+      "label_duration_seconds": 5539,
+      "n_timesteps": 5540,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_033/train_normal_experiment_001"
+    }
+  ],
+  "selected_channels": [
+    "FT703",
+    "FT704",
+    "FYI702",
+    "PDI701",
+    "PDI702",
+    "PY23",
+    "T703",
+    "T705",
+    "T709",
+    "T711",
+    "T712"
+  ],
+  "split_manifest_rule": "S11_CLOCK|116 SHA256 bucket, evaluation groups only",
+  "summary": {
+    "annotation_sensor_set_counts": {
+      "": 46,
+      "FT703": 16,
+      "FT704": 15,
+      "FYI702": 2,
+      "PDI702": 7,
+      "PY23": 2,
+      "T703": 1,
+      "T705": 7,
+      "T709": 10,
+      "T711": 7,
+      "T712": 7
+    },
+    "eval_annotation_events": 120,
+    "eval_anomalous_runs": 19,
+    "eval_group_count": 18,
+    "eval_label_value_counts": {
+      "": 1216,
+      "0": 199514,
+      "1": 1274,
+      "2": 28044,
+      "3": 7928
+    },
+    "eval_normal_runs": 17,
+    "eval_runs": 36,
+    "events_with_0_selected_sensor_observations": 46,
+    "events_with_1_selected_sensor_observation": 74,
+    "events_with_2plus_selected_sensor_observations": 0,
+    "sensor_fields_available_for_event_timing": "The operation label CSV has one column, Label (anomaly), not per-channel labels. YAML event-level hasBeginning/hasEnd are shared at anomaly level; sensor observations have no separate timing fields in the inspected event schema."
+  }
+}

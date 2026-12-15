@@ -9868,9 +9868,17 @@
     "sequence_normalization": "median centering / 1.4826*MAD; fallback IQR/1.349, standard deviation, 1"
   },
   "inputs": {
+    "analysis_script": {
+      "path": "research/core_synthesis_2026_12_02/stage11/S11_TF/analyze_tf.py",
+      "sha256": "65f9e814f93c1b8d7d438459698261c4c5748c735b6f11d75e9fff0dd68af602"
+    },
     "dev_manifest": "/home/p76141495/core2612/S7/inputs/dev_series_v1.csv",
     "frozen_data_receipt": "/home/p76141495/core2612/S7/out/S7_A3_G1_PILOT025_20261210/s7_data_receipt_source_repair_20261212_retry3.json",
     "frozen_data_receipt_sha256": "7a4f0ae120300b7b85b6aa1c0be78023bde488923c3f99ec1ac17e0cdbaec348",
+    "frozen_plan": {
+      "path": "research/core_synthesis_2026_12_02/stage11/S11_TF/PLAN.md",
+      "sha256": "306ed806dbdaee08f8bdfd3096c24afbbdd69f61113cdc6f93b1c5c4ce864bfc"
+    },
     "groups_manifest": "/home/p76141495/core2612/S7/inputs/groups_v1.csv",
     "raw_data_dir": "/home/p76141495/core2612/S4_BENCH/data/series",
     "score_files": {
@@ -9919,6 +9927,10 @@
         "sha256": "5e7c72279f2b27d58056dbb87e2b658d8b2fc6ad56a2411d15b839f22ed88dba",
         "size_bytes": 144526456
       }
+    },
+    "split_manifest": {
+      "path": "research/core_synthesis_2026_12_02/stage11/S11_TF/split_manifest.json",
+      "sha256": "d3b9f221eeb70cf0990b591a7dd6b5e107c8f505bf54e353af1935c265939325"
     },
     "submitted_candidate_evaluation_files": {
       "P2": {
@@ -400566,9 +400578,9 @@
   "run": {
     "GPU_used": false,
     "compute_device": "CPU",
-    "finished_unix": 1797271139.2443306,
-    "runtime_seconds": 95.15633988380432,
-    "started_unix": 1797271044.0879917,
+    "finished_unix": 1797271787.0646136,
+    "runtime_seconds": 90.73779225349426,
+    "started_unix": 1797271696.326822,
     "worker_processes": 1
   },
   "schema": "s11-tf-analysis-v1",

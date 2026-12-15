@@ -1,0 +1,1333 @@
+{
+  "alarm_merge_gap_seconds": 30,
+  "annotation_audit_read_labels_before_scoring": true,
+  "annotation_audit_used_for": "held-out event/channel feasibility only; its labels and annotations were not passed to scoring or threshold selection",
+  "archive_files_read": [
+    "01_Batch_Distillation_Plant_M-202210_Timeseries_Sensors.zip",
+    "03_Batch_Distillation_Plant_M-202210_Timeseries_Sensor_Uncertainties.zip"
+  ],
+  "channels": [
+    "FT703",
+    "FT704",
+    "FYI702",
+    "PDI701",
+    "PDI702",
+    "PY23",
+    "T703",
+    "T705",
+    "T709",
+    "T711",
+    "T712"
+  ],
+  "cohort_status_use": "The frozen split manifest's path_status is used only to include fault-free reference/calibration runs and retain all evaluation runs; it is never passed to a scoring function.",
+  "dataset": "Batch Distillation v1.1.3",
+  "dtw_band_seconds": 24,
+  "inference_inputs": [
+    "selected sensor channels",
+    "Data_interpolated validity mask"
+  ],
+  "kind": "measured_raw_scores_no_labels",
+  "label_archive_opened_by_score_pass": false,
+  "normalizer_and_template": {
+    "batch_dist_ternary_acetone+butan-1-ol+methanol": {
+      "centers": [
+        0.357,
+        0.438,
+        5.464,
+        0.463,
+        1.972,
+        349.812,
+        53.712,
+        36.279,
+        51.644,
+        40.418,
+        36.941
+      ],
+      "path_tolerance_points_per_channel": [
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250,
+        250
+      ],
+      "path_tolerances_from_normal_calibration": [
+        11.520302171860244,
+        2.498419316887633,
+        2.26386770296119,
+        1.5476045646886298,
+        3.7138627003279225,
+        3.955607812133521,
+        0.7796660492091061,
+        0.843074023886341,
+        0.19009094792282966,
+        0.14835346627873935,
+        0.24500616722503343
+      ],
+      "reference_normal_candidates": 4,
+      "reference_run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_003/train_normal_experiment_001",
+      "scales": [
+        0.185325,
+        0.6063833999999999,
+        0.5782139999999995,
+        0.7249913999999998,
+        0.12009059999999994,
+        76.36576080000005,
+        14.756317799999993,
+        6.341080199999991,
+        12.646578000000002,
+        9.2751456,
+        11.052782999999996
+      ]
+    },
+    "batch_dist_ternary_butan-1-ol+propan-2-ol+water": {
+      "centers": [
+        0.186,
+        0.363,
+        3.902,
+        0.651,
+        2.002,
+        499.265,
+        79.969,
+        63.547,
+        75.494,
+        66.207,
+        65.276
+      ],
+      "path_tolerance_points_per_channel": [
+        990,
+        990,
+        990,
+        990,
+        990,
+        990,
+        990,
+        990,
+        990,
+        990,
+        990
+      ],
+      "path_tolerances_from_normal_calibration": [
+        35.19155537569135,
+        21.72969797413343,
+        3.3779880805376554,
+        0.5817241220700722,
+        11.506279863965855,
+        0.6888267528773132,
+        0.7984213454317519,
+        0.5622106144922254,
+        1.0389127125217728,
+        2.029901357514514,
+        2.4155407987166706
+      ],
+      "reference_normal_candidates": 12,
+      "reference_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "scales": [
+        0.05930400000000001,
+        0.17124029999999998,
+        1.445535,
+        0.5174274,
+        0.2253552000000002,
+        296.10783719999995,
+        13.749632400000001,
+        13.582098600000002,
+        12.897137399999997,
+        12.4434618,
+        10.83484080000001
+      ]
+    }
+  },
+  "operation_logs_opened": false,
+  "path_tolerances": {
+    "batch_dist_ternary_acetone+butan-1-ol+methanol": [
+      11.520302171860244,
+      2.498419316887633,
+      2.26386770296119,
+      1.5476045646886298,
+      3.7138627003279225,
+      3.955607812133521,
+      0.7796660492091061,
+      0.843074023886341,
+      0.19009094792282966,
+      0.14835346627873935,
+      0.24500616722503343
+    ],
+    "batch_dist_ternary_butan-1-ol+propan-2-ol+water": [
+      35.19155537569135,
+      21.72969797413343,
+      3.3779880805376554,
+      0.5817241220700722,
+      11.506279863965855,
+      0.6888267528773132,
+      0.7984213454317519,
+      0.5622106144922254,
+      1.0389127125217728,
+      2.029901357514514,
+      2.4155407987166706
+    ]
+  },
+  "runs": [
+    {
+      "n_rows": 1308,
+      "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006/test_anormal_experiment_001",
+      "scored_windows": 0,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_acetone+butan-1-ol+methanol",
+      "template_run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 1276,
+      "windows": []
+    },
+    {
+      "n_rows": 2340,
+      "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_006/train_normal_experiment_001",
+      "scored_windows": 5,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_acetone+butan-1-ol+methanol",
+      "template_run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 2315,
+      "windows": [
+        {
+          "end_index": 839,
+          "scores": {
+            "common_dtw": 6.708952910485342,
+            "independent_dtw": 6.359928076675299,
+            "independent_minus_common": -0.34902483381004323,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 27.318258028538608,
+            "xcorr_delay_dispersion": 18.0
+          },
+          "time": "10:45:40"
+        },
+        {
+          "end_index": 1079,
+          "scores": {
+            "common_dtw": 7.013174150225464,
+            "independent_dtw": 6.69107562887038,
+            "independent_minus_common": -0.322098521355084,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 27.370685177791923,
+            "xcorr_delay_dispersion": 15.11471288032113
+          },
+          "time": "10:49:40"
+        },
+        {
+          "end_index": 1549,
+          "scores": {
+            "common_dtw": 9.980801511614384,
+            "independent_dtw": 9.59699935545079,
+            "independent_minus_common": -0.38380215616359337,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 29.079887407542554,
+            "xcorr_delay_dispersion": 12.310379951303474
+          },
+          "time": "10:57:30"
+        },
+        {
+          "end_index": 2279,
+          "scores": {
+            "common_dtw": 21.007031028615927,
+            "independent_dtw": 20.132272528867063,
+            "independent_minus_common": -0.8747584997488644,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 83.00666087142992,
+            "xcorr_delay_dispersion": 13.938175177286562
+          },
+          "time": "11:09:40"
+        },
+        {
+          "end_index": 2289,
+          "scores": {
+            "common_dtw": 21.040884839881745,
+            "independent_dtw": 20.193265194747344,
+            "independent_minus_common": -0.8476196451344009,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 84.0276460192352,
+            "xcorr_delay_dispersion": 14.95447637452959
+          },
+          "time": "11:09:50"
+        }
+      ]
+    },
+    {
+      "n_rows": 2954,
+      "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_007/train_normal_experiment_001",
+      "scored_windows": 3,
+      "split": "calibration",
+      "system": "batch_dist_ternary_acetone+butan-1-ol+methanol",
+      "template_run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 2905,
+      "windows": [
+        {
+          "end_index": 2139,
+          "scores": {
+            "common_dtw": 2.4783751601820656,
+            "independent_dtw": 2.1362443359860843,
+            "independent_minus_common": -0.3421308241959813,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 15.419635802205516,
+            "xcorr_delay_dispersion": 18.150882773423046
+          },
+          "time": "11:19:11"
+        },
+        {
+          "end_index": 2279,
+          "scores": {
+            "common_dtw": 2.6711162859450037,
+            "independent_dtw": 2.2722398546732436,
+            "independent_minus_common": -0.3988764312717601,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 15.383997131528766,
+            "xcorr_delay_dispersion": 11.583687589961073
+          },
+          "time": "11:21:31"
+        },
+        {
+          "end_index": 2289,
+          "scores": {
+            "common_dtw": 2.7038121697796527,
+            "independent_dtw": 2.3394484360918884,
+            "independent_minus_common": -0.3643637336877643,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 15.38935487436444,
+            "xcorr_delay_dispersion": 15.174739776112382
+          },
+          "time": "11:21:41"
+        }
+      ]
+    },
+    {
+      "n_rows": 2411,
+      "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009/test_anormal_experiment_001",
+      "scored_windows": 0,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_acetone+butan-1-ol+methanol",
+      "template_run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 2347,
+      "windows": []
+    },
+    {
+      "n_rows": 3782,
+      "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_009/train_normal_experiment_001",
+      "scored_windows": 7,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_acetone+butan-1-ol+methanol",
+      "template_run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 3740,
+      "windows": [
+        {
+          "end_index": 229,
+          "scores": {
+            "common_dtw": 1.7311619938117855,
+            "independent_dtw": 1.4712798313302913,
+            "independent_minus_common": -0.2598821624814942,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 5.042867422631322,
+            "xcorr_delay_dispersion": 19.014348648992808
+          },
+          "time": "13:21:00"
+        },
+        {
+          "end_index": 239,
+          "scores": {
+            "common_dtw": 1.7401760055250606,
+            "independent_dtw": 1.4744225935385655,
+            "independent_minus_common": -0.26575341198649505,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 5.073453763968466,
+            "xcorr_delay_dispersion": 18.756816942599343
+          },
+          "time": "13:21:10"
+        },
+        {
+          "end_index": 3389,
+          "scores": {
+            "common_dtw": 1.1663639501947798,
+            "independent_dtw": 0.8516252057254217,
+            "independent_minus_common": -0.3147387444693581,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 3.795865892067891,
+            "xcorr_delay_dispersion": 13.29046137785907
+          },
+          "time": "14:13:40"
+        },
+        {
+          "end_index": 3399,
+          "scores": {
+            "common_dtw": 1.1533971240403844,
+            "independent_dtw": 0.8523123164863243,
+            "independent_minus_common": -0.3010848075540601,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 3.8073941479568254,
+            "xcorr_delay_dispersion": 14.025949975929356
+          },
+          "time": "14:13:50"
+        },
+        {
+          "end_index": 3529,
+          "scores": {
+            "common_dtw": 1.3290145323245088,
+            "independent_dtw": 0.9668445259803776,
+            "independent_minus_common": -0.3621700063441312,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 3.87351770580596,
+            "xcorr_delay_dispersion": 10.317681205316699
+          },
+          "time": "14:16:00"
+        },
+        {
+          "end_index": 3539,
+          "scores": {
+            "common_dtw": 1.397280753687563,
+            "independent_dtw": 0.996692213826127,
+            "independent_minus_common": -0.40058853986143605,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 3.874136460333454,
+            "xcorr_delay_dispersion": 8.898416610938048
+          },
+          "time": "14:16:10"
+        },
+        {
+          "end_index": 3549,
+          "scores": {
+            "common_dtw": 1.488940551025662,
+            "independent_dtw": 1.0441271435710928,
+            "independent_minus_common": -0.4448134074545691,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 3.871601083307422,
+            "xcorr_delay_dispersion": 13.608152636629933
+          },
+          "time": "14:16:20"
+        }
+      ]
+    },
+    {
+      "n_rows": 4129,
+      "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_001",
+      "scored_windows": 1,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_acetone+butan-1-ol+methanol",
+      "template_run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 4026,
+      "windows": [
+        {
+          "end_index": 839,
+          "scores": {
+            "common_dtw": 15.159741165189416,
+            "independent_dtw": 10.990413042035827,
+            "independent_minus_common": -4.169328123153589,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 98.85741971276072,
+            "xcorr_delay_dispersion": 18.17340714540692
+          },
+          "time": "12:30:23"
+        }
+      ]
+    },
+    {
+      "n_rows": 1862,
+      "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_011/test_anormal_experiment_002",
+      "scored_windows": 1,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_acetone+butan-1-ol+methanol",
+      "template_run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 1848,
+      "windows": [
+        {
+          "end_index": 1549,
+          "scores": {
+            "common_dtw": 8.42775466510788,
+            "independent_dtw": 8.10970049357156,
+            "independent_minus_common": -0.31805417153631943,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 34.13104732037115,
+            "xcorr_delay_dispersion": 15.183723342627609
+          },
+          "time": "11:09:24"
+        }
+      ]
+    },
+    {
+      "n_rows": 3081,
+      "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_001",
+      "scored_windows": 1,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_acetone+butan-1-ol+methanol",
+      "template_run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 3043,
+      "windows": [
+        {
+          "end_index": 2289,
+          "scores": {
+            "common_dtw": 1.4769884479390776,
+            "independent_dtw": 1.2990815993018594,
+            "independent_minus_common": -0.17790684863721817,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 6.875519046360222,
+            "xcorr_delay_dispersion": 15.01211631861532
+          },
+          "time": "11:12:01"
+        }
+      ]
+    },
+    {
+      "n_rows": 3742,
+      "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/test_anormal_experiment_002",
+      "scored_windows": 0,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_acetone+butan-1-ol+methanol",
+      "template_run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 3691,
+      "windows": []
+    },
+    {
+      "n_rows": 4205,
+      "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_012/train_normal_experiment_001",
+      "scored_windows": 4,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_acetone+butan-1-ol+methanol",
+      "template_run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 4154,
+      "windows": [
+        {
+          "end_index": 3229,
+          "scores": {
+            "common_dtw": 1.5724280064491412,
+            "independent_dtw": 1.211013117794121,
+            "independent_minus_common": -0.36141488865502014,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 6.866373194889422,
+            "xcorr_delay_dispersion": 17.500649338602475
+          },
+          "time": "15:04:22"
+        },
+        {
+          "end_index": 3239,
+          "scores": {
+            "common_dtw": 1.5596502285559461,
+            "independent_dtw": 1.218847378019182,
+            "independent_minus_common": -0.3408028505367642,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 6.8568618421203675,
+            "xcorr_delay_dispersion": 16.31507947212695
+          },
+          "time": "15:04:32"
+        },
+        {
+          "end_index": 3249,
+          "scores": {
+            "common_dtw": 1.4644733613577128,
+            "independent_dtw": 1.1485451358136372,
+            "independent_minus_common": -0.3159282255440756,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 6.861828042018911,
+            "xcorr_delay_dispersion": 14.151774703998338
+          },
+          "time": "15:04:42"
+        },
+        {
+          "end_index": 3379,
+          "scores": {
+            "common_dtw": 1.4072345954736112,
+            "independent_dtw": 1.1465759802708224,
+            "independent_minus_common": -0.26065861520278877,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 6.8868950734800665,
+            "xcorr_delay_dispersion": 13.892443989449804
+          },
+          "time": "15:06:52"
+        }
+      ]
+    },
+    {
+      "n_rows": 20660,
+      "run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_013/test_anormal_experiment_001",
+      "scored_windows": 12,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_acetone+butan-1-ol+methanol",
+      "template_run_id": "batch_dist_ternary_acetone+butan-1-ol+methanol/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 20513,
+      "windows": [
+        {
+          "end_index": 1079,
+          "scores": {
+            "common_dtw": 4.7860679497771565,
+            "independent_dtw": 3.5941692719206983,
+            "independent_minus_common": -1.1918986778564582,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 9.047368807800574,
+            "xcorr_delay_dispersion": 16.059548278488126
+          },
+          "time": "10:31:25"
+        },
+        {
+          "end_index": 3229,
+          "scores": {
+            "common_dtw": 3.243896133909493,
+            "independent_dtw": 2.877078934123533,
+            "independent_minus_common": -0.36681719978595995,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 9.468894307020223,
+            "xcorr_delay_dispersion": 17.482458741160055
+          },
+          "time": "11:07:15"
+        },
+        {
+          "end_index": 3239,
+          "scores": {
+            "common_dtw": 3.217397051759631,
+            "independent_dtw": 2.8755797259230915,
+            "independent_minus_common": -0.34181732583653934,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 9.493754553835917,
+            "xcorr_delay_dispersion": 13.321206606555783
+          },
+          "time": "11:07:25"
+        },
+        {
+          "end_index": 3249,
+          "scores": {
+            "common_dtw": 3.129490081019697,
+            "independent_dtw": 2.769794304364566,
+            "independent_minus_common": -0.35969577665513075,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 9.49114088008989,
+            "xcorr_delay_dispersion": 16.206059472813358
+          },
+          "time": "11:07:35"
+        },
+        {
+          "end_index": 3379,
+          "scores": {
+            "common_dtw": 3.1263326389187855,
+            "independent_dtw": 2.817309825905594,
+            "independent_minus_common": -0.30902281301319157,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 9.399922859538371,
+            "xcorr_delay_dispersion": 19.36256932612743
+          },
+          "time": "11:09:45"
+        },
+        {
+          "end_index": 3389,
+          "scores": {
+            "common_dtw": 3.138672714015907,
+            "independent_dtw": 2.8259255735527207,
+            "independent_minus_common": -0.3127471404631863,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 9.420625265111683,
+            "xcorr_delay_dispersion": 21.20463071209597
+          },
+          "time": "11:09:55"
+        },
+        {
+          "end_index": 3399,
+          "scores": {
+            "common_dtw": 3.1497813093590468,
+            "independent_dtw": 2.8364644802025167,
+            "independent_minus_common": -0.31331682915653003,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 9.462403409657712,
+            "xcorr_delay_dispersion": 22.960440287194366
+          },
+          "time": "11:10:05"
+        },
+        {
+          "end_index": 3529,
+          "scores": {
+            "common_dtw": 3.5668597545849936,
+            "independent_dtw": 3.1233404375872738,
+            "independent_minus_common": -0.44351931699771985,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 9.60944176506239,
+            "xcorr_delay_dispersion": 16.138604197840202
+          },
+          "time": "11:12:15"
+        },
+        {
+          "end_index": 3539,
+          "scores": {
+            "common_dtw": 3.725637539443977,
+            "independent_dtw": 3.232020535545893,
+            "independent_minus_common": -0.49361700389808405,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 9.60034306376204,
+            "xcorr_delay_dispersion": 10.744977685158096
+          },
+          "time": "11:12:25"
+        },
+        {
+          "end_index": 3829,
+          "scores": {
+            "common_dtw": 3.896259582116515,
+            "independent_dtw": 3.472053027486084,
+            "independent_minus_common": -0.4242065546304312,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 9.382949504585428,
+            "xcorr_delay_dispersion": 16.83610838212161
+          },
+          "time": "11:17:15"
+        },
+        {
+          "end_index": 3969,
+          "scores": {
+            "common_dtw": 4.363691521446237,
+            "independent_dtw": 3.79795527634938,
+            "independent_minus_common": -0.5657362450968568,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 7.710557929202379,
+            "xcorr_delay_dispersion": 22.683594392103174
+          },
+          "time": "11:19:35"
+        },
+        {
+          "end_index": 4729,
+          "scores": {
+            "common_dtw": 6.80768428176477,
+            "independent_dtw": 6.206334631547739,
+            "independent_minus_common": -0.6013496502170312,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 13.892135077182438,
+            "xcorr_delay_dispersion": 16.69240436954376
+          },
+          "time": "11:32:15"
+        }
+      ]
+    },
+    {
+      "n_rows": 4110,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_001/train_normal_experiment_001",
+      "scored_windows": 8,
+      "split": "calibration",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 4099,
+      "windows": [
+        {
+          "end_index": 1789,
+          "scores": {
+            "common_dtw": 8.099788824292691,
+            "independent_dtw": 5.9836290300701895,
+            "independent_minus_common": -2.1161597942225017,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 43.510057201746356,
+            "xcorr_delay_dispersion": 21.79449471770337
+          },
+          "time": "12:32:01"
+        },
+        {
+          "end_index": 2369,
+          "scores": {
+            "common_dtw": 9.771046510951333,
+            "independent_dtw": 6.967937281001043,
+            "independent_minus_common": -2.80310922995029,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 51.97175971241174,
+            "xcorr_delay_dispersion": 11.816783134015942
+          },
+          "time": "12:41:41"
+        },
+        {
+          "end_index": 2379,
+          "scores": {
+            "common_dtw": 9.892559991014148,
+            "independent_dtw": 7.292586962338476,
+            "independent_minus_common": -2.599973028675672,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 54.352477079668816,
+            "xcorr_delay_dispersion": 16.91422209535245
+          },
+          "time": "12:41:51"
+        },
+        {
+          "end_index": 2729,
+          "scores": {
+            "common_dtw": 8.140165838635669,
+            "independent_dtw": 6.6849739041542415,
+            "independent_minus_common": -1.4551919344814275,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 41.23537985673028,
+            "xcorr_delay_dispersion": 13.132194997583056
+          },
+          "time": "12:47:41"
+        },
+        {
+          "end_index": 3099,
+          "scores": {
+            "common_dtw": 13.19660532250167,
+            "independent_dtw": 9.982070144290798,
+            "independent_minus_common": -3.2145351782108715,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 62.96643897426487,
+            "xcorr_delay_dispersion": 16.45102925765934
+          },
+          "time": "12:53:51"
+        },
+        {
+          "end_index": 3329,
+          "scores": {
+            "common_dtw": 9.94761498721171,
+            "independent_dtw": 6.421719027707557,
+            "independent_minus_common": -3.525895959504153,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 42.66024175742073,
+            "xcorr_delay_dispersion": 17.446020645512156
+          },
+          "time": "12:57:41"
+        },
+        {
+          "end_index": 3339,
+          "scores": {
+            "common_dtw": 7.926089359150931,
+            "independent_dtw": 5.9422062348489275,
+            "independent_minus_common": -1.9838831243020039,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 36.0517870081334,
+            "xcorr_delay_dispersion": 18.115789195666252
+          },
+          "time": "12:57:51"
+        },
+        {
+          "end_index": 4039,
+          "scores": {
+            "common_dtw": 9.900314996137341,
+            "independent_dtw": 7.4786653456020815,
+            "independent_minus_common": -2.42164965053526,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 58.68609179346441,
+            "xcorr_delay_dispersion": 15.150757556817235
+          },
+          "time": "13:09:31"
+        }
+      ]
+    },
+    {
+      "n_rows": 8018,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_010/train_normal_experiment_001",
+      "scored_windows": 0,
+      "split": "calibration",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 7182,
+      "windows": []
+    },
+    {
+      "n_rows": 13883,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_001",
+      "scored_windows": 0,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 12427,
+      "windows": []
+    },
+    {
+      "n_rows": 6505,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_012/test_anormal_experiment_002",
+      "scored_windows": 0,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 6435,
+      "windows": []
+    },
+    {
+      "n_rows": 7164,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013/test_anormal_experiment_001",
+      "scored_windows": 0,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 6447,
+      "windows": []
+    },
+    {
+      "n_rows": 4024,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_013/train_normal_experiment_001",
+      "scored_windows": 4,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 3975,
+      "windows": [
+        {
+          "end_index": 1789,
+          "scores": {
+            "common_dtw": 2.116275802805105,
+            "independent_dtw": 1.7935135832730156,
+            "independent_minus_common": -0.3227622195320894,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 14.749158800322265,
+            "xcorr_delay_dispersion": 19.273156084423366
+          },
+          "time": "16:31:11"
+        },
+        {
+          "end_index": 2729,
+          "scores": {
+            "common_dtw": 1.3560394128762387,
+            "independent_dtw": 1.0496865099179706,
+            "independent_minus_common": -0.3063529029582681,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 4.877136825335073,
+            "xcorr_delay_dispersion": 16.765765985808972
+          },
+          "time": "16:46:51"
+        },
+        {
+          "end_index": 3329,
+          "scores": {
+            "common_dtw": 2.419406682824637,
+            "independent_dtw": 1.9996420190255493,
+            "independent_minus_common": -0.4197646637990875,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 13.118953224764912,
+            "xcorr_delay_dispersion": 13.551249523064786
+          },
+          "time": "16:56:51"
+        },
+        {
+          "end_index": 3339,
+          "scores": {
+            "common_dtw": 2.5381717746951358,
+            "independent_dtw": 2.0760691741909136,
+            "independent_minus_common": -0.46210260050422214,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 14.013526772060462,
+            "xcorr_delay_dispersion": 14.50078367788194
+          },
+          "time": "16:57:01"
+        }
+      ]
+    },
+    {
+      "n_rows": 6242,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/test_anormal_experiment_001",
+      "scored_windows": 1,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 6173,
+      "windows": [
+        {
+          "end_index": 3099,
+          "scores": {
+            "common_dtw": 1.7780677697191511,
+            "independent_dtw": 1.284366860364685,
+            "independent_minus_common": -0.4937009093544662,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 7.184590969347325,
+            "xcorr_delay_dispersion": 18.652321327628123
+          },
+          "time": "16:33:28"
+        }
+      ]
+    },
+    {
+      "n_rows": 7149,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_015/train_normal_experiment_001",
+      "scored_windows": 0,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 7033,
+      "windows": []
+    },
+    {
+      "n_rows": 8859,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/test_anormal_experiment_001",
+      "scored_windows": 2,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 8736,
+      "windows": [
+        {
+          "end_index": 2369,
+          "scores": {
+            "common_dtw": 2.3725217094555564,
+            "independent_dtw": 2.2961811203750573,
+            "independent_minus_common": -0.07634058908049912,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 21.077291256089108,
+            "xcorr_delay_dispersion": 14.50078367788194
+          },
+          "time": "11:14:38"
+        },
+        {
+          "end_index": 2379,
+          "scores": {
+            "common_dtw": 2.3539391833901004,
+            "independent_dtw": 2.281331452064133,
+            "independent_minus_common": -0.07260773132596743,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 21.081738746827284,
+            "xcorr_delay_dispersion": 14.90271482284047
+          },
+          "time": "11:14:48"
+        }
+      ]
+    },
+    {
+      "n_rows": 7034,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_018/train_normal_experiment_001",
+      "scored_windows": 0,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 6843,
+      "windows": []
+    },
+    {
+      "n_rows": 5215,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_019/train_normal_experiment_001",
+      "scored_windows": 0,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 5081,
+      "windows": []
+    },
+    {
+      "n_rows": 20076,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_020/train_normal_experiment_001",
+      "scored_windows": 2,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 19814,
+      "windows": [
+        {
+          "end_index": 3099,
+          "scores": {
+            "common_dtw": 6.73216808164426,
+            "independent_dtw": 6.697494644023977,
+            "independent_minus_common": -0.034673437620282854,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 52.61091657061309,
+            "xcorr_delay_dispersion": 18.0
+          },
+          "time": "11:45:20"
+        },
+        {
+          "end_index": 5889,
+          "scores": {
+            "common_dtw": 3.276069437876822,
+            "independent_dtw": 2.8219457018667216,
+            "independent_minus_common": -0.4541237360101005,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 14.736991584051335,
+            "xcorr_delay_dispersion": 16.61598354268892
+          },
+          "time": "12:31:50"
+        }
+      ]
+    },
+    {
+      "n_rows": 8126,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/test_anormal_experiment_001",
+      "scored_windows": 0,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 7975,
+      "windows": []
+    },
+    {
+      "n_rows": 6585,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_021/train_normal_experiment_001",
+      "scored_windows": 3,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 6488,
+      "windows": [
+        {
+          "end_index": 3099,
+          "scores": {
+            "common_dtw": 1.468658583529031,
+            "independent_dtw": 1.1327913304897297,
+            "independent_minus_common": -0.3358672530393012,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 8.144916278146573,
+            "xcorr_delay_dispersion": 16.39013006770732
+          },
+          "time": "12:59:18"
+        },
+        {
+          "end_index": 4039,
+          "scores": {
+            "common_dtw": 0.963408598459408,
+            "independent_dtw": 0.704740279495219,
+            "independent_minus_common": -0.25866831896418896,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 2.6898196515616934,
+            "xcorr_delay_dispersion": 22.950539704487838
+          },
+          "time": "13:14:58"
+        },
+        {
+          "end_index": 5639,
+          "scores": {
+            "common_dtw": 6.134398686359888,
+            "independent_dtw": 5.3033299215297465,
+            "independent_minus_common": -0.8310687648301416,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 52.096600621880484,
+            "xcorr_delay_dispersion": 17.304754995507604
+          },
+          "time": "13:41:38"
+        }
+      ]
+    },
+    {
+      "n_rows": 5528,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_022/train_normal_experiment_001",
+      "scored_windows": 0,
+      "split": "calibration",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 5445,
+      "windows": []
+    },
+    {
+      "n_rows": 7683,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_001",
+      "scored_windows": 0,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 7574,
+      "windows": []
+    },
+    {
+      "n_rows": 6117,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/test_anormal_experiment_002",
+      "scored_windows": 0,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 6001,
+      "windows": []
+    },
+    {
+      "n_rows": 5435,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_026/train_normal_experiment_001",
+      "scored_windows": 0,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 5365,
+      "windows": []
+    },
+    {
+      "n_rows": 4323,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027/test_anormal_experiment_001",
+      "scored_windows": 1,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 4196,
+      "windows": [
+        {
+          "end_index": 2729,
+          "scores": {
+            "common_dtw": 2.0172533520247597,
+            "independent_dtw": 1.4384632023934616,
+            "independent_minus_common": -0.5787901496312982,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 9.370392742079376,
+            "xcorr_delay_dispersion": 18.31293631189811
+          },
+          "time": "11:29:49"
+        }
+      ]
+    },
+    {
+      "n_rows": 3559,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_027/train_normal_experiment_001",
+      "scored_windows": 0,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 3408,
+      "windows": []
+    },
+    {
+      "n_rows": 20489,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_028/train_normal_experiment_001",
+      "scored_windows": 3,
+      "split": "calibration",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 20216,
+      "windows": [
+        {
+          "end_index": 3329,
+          "scores": {
+            "common_dtw": 1.3456105125164641,
+            "independent_dtw": 1.0858291487624527,
+            "independent_minus_common": -0.2597813637540114,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 5.598188395390252,
+            "xcorr_delay_dispersion": 15.3652500497359
+          },
+          "time": "11:12:39"
+        },
+        {
+          "end_index": 3339,
+          "scores": {
+            "common_dtw": 1.2793958905448892,
+            "independent_dtw": 1.0644194345642153,
+            "independent_minus_common": -0.21497645598067394,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 5.607795597132234,
+            "xcorr_delay_dispersion": 11.743470139149284
+          },
+          "time": "11:12:49"
+        },
+        {
+          "end_index": 9519,
+          "scores": {
+            "common_dtw": 1.9992052023176972,
+            "independent_dtw": 1.5196404959564247,
+            "independent_minus_common": -0.47956470636127246,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 5.599019734336797,
+            "xcorr_delay_dispersion": 9.62005480989867
+          },
+          "time": "12:55:49"
+        }
+      ]
+    },
+    {
+      "n_rows": 5431,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_001",
+      "scored_windows": 0,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 5359,
+      "windows": []
+    },
+    {
+      "n_rows": 6139,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/test_anormal_experiment_002",
+      "scored_windows": 0,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 6040,
+      "windows": []
+    },
+    {
+      "n_rows": 5590,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_030/train_normal_experiment_001",
+      "scored_windows": 0,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 5517,
+      "windows": []
+    },
+    {
+      "n_rows": 12683,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/test_anormal_experiment_001",
+      "scored_windows": 0,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 12502,
+      "windows": []
+    },
+    {
+      "n_rows": 13021,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/train_normal_experiment_001",
+      "scored_windows": 1,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 12832,
+      "windows": [
+        {
+          "end_index": 2729,
+          "scores": {
+            "common_dtw": 1.1376334983146041,
+            "independent_dtw": 0.8320825950093699,
+            "independent_minus_common": -0.30555090330523427,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 3.169870000105408,
+            "xcorr_delay_dispersion": 18.49078394522771
+          },
+          "time": "15:04:14"
+        }
+      ]
+    },
+    {
+      "n_rows": 3259,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_031/train_normal_experiment_002",
+      "scored_windows": 1,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 3203,
+      "windows": [
+        {
+          "end_index": 2729,
+          "scores": {
+            "common_dtw": 1.6869195213303887,
+            "independent_dtw": 1.3253824774120857,
+            "independent_minus_common": -0.361537043918303,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 4.703564762107341,
+            "xcorr_delay_dispersion": 21.4433715123854
+          },
+          "time": "11:59:51"
+        }
+      ]
+    },
+    {
+      "n_rows": 5540,
+      "run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_033/train_normal_experiment_001",
+      "scored_windows": 1,
+      "split": "evaluation",
+      "system": "batch_dist_ternary_butan-1-ol+propan-2-ol+water",
+      "template_run_id": "batch_dist_ternary_butan-1-ol+propan-2-ol+water/operating_point_003/train_normal_experiment_001",
+      "valid_rows": 5479,
+      "windows": [
+        {
+          "end_index": 3099,
+          "scores": {
+            "common_dtw": 1.4916686436189637,
+            "independent_dtw": 1.056781526165488,
+            "independent_minus_common": -0.43488711745347564,
+            "path_feasibility_conflict": 0.0,
+            "single_channel_residual": 5.564803100975926,
+            "xcorr_delay_dispersion": 18.17090581621671
+          },
+          "time": "11:36:30"
+        }
+      ]
+    }
+  ],
+  "score_direction": {
+    "common_dtw": "upper",
+    "independent_dtw": "upper",
+    "independent_minus_common": "lower",
+    "path_feasibility_conflict": "upper",
+    "single_channel_residual": "upper",
+    "xcorr_delay_dispersion": "upper"
+  },
+  "study": "S11_CLOCK",
+  "unscorable_systems_without_reference_normal": [
+    "batch_dist_binary_ethanol+propan-2-ol"
+  ],
+  "window_seconds": 120,
+  "window_stride_seconds": 10,
+  "worker_count": 1,
+  "zenodo_record": 22250958
+}

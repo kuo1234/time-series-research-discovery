@@ -2,12 +2,12 @@
   "band_seconds": 24,
   "channels": 8,
   "clean_calibration_pairs": 256,
-  "clean_thresholds_99pct": {
-    "common_dtw": 0.0004235044599020378,
-    "independent_dtw": 0.0002607533481047694,
-    "independent_minus_common": -0.00018383695960628071,
+  "clean_calibration_thresholds": {
+    "common_dtw": 0.00041992403984393687,
+    "independent_dtw": 0.000263950843226702,
+    "independent_minus_common": -0.00017640087648507913,
     "path_feasibility_conflict": 1.0,
-    "single_channel_residual": 0.00033267072977535557,
+    "single_channel_residual": 0.00034151731595408625,
     "xcorr_delay_dispersion": 0.0
   },
   "interpretation_note": "A single-channel acquisition delay is timing evidence but is not identified as a process fault or root cause.",
@@ -47,13 +47,13 @@
     },
     "clean": {
       "common_dtw": {
-        "alerts": 1,
-        "rate": 0.015625,
+        "alerts": 2,
+        "rate": 0.03125,
         "trials": 64
       },
       "independent_dtw": {
-        "alerts": 2,
-        "rate": 0.03125,
+        "alerts": 1,
+        "rate": 0.015625,
         "trials": 64
       },
       "independent_minus_common": {
@@ -67,8 +67,8 @@
         "trials": 64
       },
       "single_channel_residual": {
-        "alerts": 0,
-        "rate": 0.0,
+        "alerts": 1,
+        "rate": 0.015625,
         "trials": 64
       },
       "xcorr_delay_dispersion": {
@@ -79,18 +79,18 @@
     },
     "common_early": {
       "common_dtw": {
-        "alerts": 62,
-        "rate": 0.96875,
+        "alerts": 64,
+        "rate": 1.0,
         "trials": 64
       },
       "independent_dtw": {
-        "alerts": 25,
-        "rate": 0.390625,
+        "alerts": 64,
+        "rate": 1.0,
         "trials": 64
       },
       "independent_minus_common": {
-        "alerts": 56,
-        "rate": 0.875,
+        "alerts": 51,
+        "rate": 0.796875,
         "trials": 64
       },
       "path_feasibility_conflict": {
@@ -99,30 +99,30 @@
         "trials": 64
       },
       "single_channel_residual": {
-        "alerts": 5,
-        "rate": 0.078125,
+        "alerts": 63,
+        "rate": 0.984375,
         "trials": 64
       },
       "xcorr_delay_dispersion": {
-        "alerts": 1,
-        "rate": 0.015625,
+        "alerts": 0,
+        "rate": 0.0,
         "trials": 64
       }
     },
     "common_late": {
       "common_dtw": {
-        "alerts": 56,
-        "rate": 0.875,
+        "alerts": 64,
+        "rate": 1.0,
         "trials": 64
       },
       "independent_dtw": {
-        "alerts": 31,
-        "rate": 0.484375,
+        "alerts": 64,
+        "rate": 1.0,
         "trials": 64
       },
       "independent_minus_common": {
-        "alerts": 42,
-        "rate": 0.65625,
+        "alerts": 63,
+        "rate": 0.984375,
         "trials": 64
       },
       "path_feasibility_conflict": {
@@ -131,13 +131,13 @@
         "trials": 64
       },
       "single_channel_residual": {
-        "alerts": 7,
-        "rate": 0.109375,
+        "alerts": 64,
+        "rate": 1.0,
         "trials": 64
       },
       "xcorr_delay_dispersion": {
-        "alerts": 62,
-        "rate": 0.96875,
+        "alerts": 64,
+        "rate": 1.0,
         "trials": 64
       }
     },
@@ -148,8 +148,8 @@
         "trials": 64
       },
       "independent_dtw": {
-        "alerts": 30,
-        "rate": 0.46875,
+        "alerts": 64,
+        "rate": 1.0,
         "trials": 64
       },
       "independent_minus_common": {
@@ -163,8 +163,8 @@
         "trials": 64
       },
       "single_channel_residual": {
-        "alerts": 6,
-        "rate": 0.09375,
+        "alerts": 60,
+        "rate": 0.9375,
         "trials": 64
       },
       "xcorr_delay_dispersion": {
@@ -180,8 +180,8 @@
         "trials": 64
       },
       "independent_dtw": {
-        "alerts": 27,
-        "rate": 0.421875,
+        "alerts": 64,
+        "rate": 1.0,
         "trials": 64
       },
       "independent_minus_common": {
@@ -195,8 +195,8 @@
         "trials": 64
       },
       "single_channel_residual": {
-        "alerts": 9,
-        "rate": 0.140625,
+        "alerts": 64,
+        "rate": 1.0,
         "trials": 64
       },
       "xcorr_delay_dispersion": {
@@ -238,15 +238,15 @@
       }
     }
   },
-  "path_tolerances_95pct": [
-    0.06801286936821449,
-    0.0696814332443465,
-    0.06602738605813285,
-    0.06891370407257447,
-    0.06999280522322948,
-    0.0704550035921333,
-    0.06541529431060367,
-    0.06745227386668007
+  "path_tolerances_max_clean_residual": [
+    0.08803523238640354,
+    0.0752293675444487,
+    0.07673039618831334,
+    0.09509731877435545,
+    0.08195569362511546,
+    0.07569460518300436,
+    0.07754283369295996,
+    0.07323051428277672
   ],
   "pre_registered_sanity_criteria": {
     "amplitude_only_conflict_alert_rate_max": 0.1,
@@ -255,7 +255,7 @@
   },
   "sanity_summary": {
     "max_amplitude_only_conflict_alert_rate": 1.0,
-    "max_common_shift_conflict_alert_rate": 0.96875,
+    "max_common_shift_conflict_alert_rate": 1.0,
     "min_opposed_shift_conflict_detection_rate": 0.0,
     "passed": false
   },
