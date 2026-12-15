@@ -33,7 +33,7 @@ Phase 2 以 Phase 1 為基礎；Phase 3 與 P4 都以 Phase 2 為比較對象。
 | **P4-ROUTE 逐欄路由** | **`P4_EFFECTIVE`** | ROUTE − P2 `+.0403 [+.0257, +.0561]`；− SERIES `+.0336 [+.0168, +.0503]` |
 | P4-ROUTE+PT 逐點專家 | `P4_NO_GAIN` | ROUTE+PT − ROUTE `−.0035 [−.0119, +.0047]` |
 | MSAD 公平復現（P4-A5） | `COMPARABLE_TO_MODEL_SELECTION` | ROUTE − MSAD-Vote `+.0166 [−.0084, +.0420]`；ROUTE − OE `+.0691` |
-| **來源隔離重跑（P4-A8 B）** | **`P4_POSITIVE_SMALL`**（與原判定並列） | 559 條／226 組：ROUTE − P2 `+.0161 [+.0006, +.0320]`；ROUTE − SERIES `+.0057`、− MSAD-Vote `+.0061`、− B0 `+.0103`、− LEN `+.0037`（都跨零）；− OE `+.0327` |
+| **來源隔離重跑（P4-A8 B）** | **`P4_POSITIVE_SMALL`**（與原判定並列）；含 OPPORTUNITY 的代理分組版為 `P4_NO_GAIN`（ROUTE − P2 `+.0100 [−.0045, +.0250]`） | 559 條／226 組：ROUTE − P2 `+.0161 [+.0006, +.0320]`；ROUTE − SERIES `+.0057`、− MSAD-Vote `+.0061`、− B0 `+.0103`、− LEN `+.0037`（都跨零）；− OE `+.0327` |
 | **EDB** | **BLOCKED，保持封存** | 沒有路徑滿足 (a)–(c)；P4-ROUTE 只差 UCR 守衛（CI 下界 −.054，門檻 > −.05） |
 
 **重要：原分組的結果被同源洩漏高估**
@@ -46,7 +46,6 @@ Phase 2 以 Phase 1 為基礎；Phase 3 與 P4 都以 Phase 2 為比較對象。
 在來源隔離下，ROUTE 只小幅勝過 P2 與簡單平均 OE；相對 B0、MSAD-Vote、LEN、SERIES 都沒有可辨識的差異。原分組上的機制分析（拆解、等權、局部對應）都是在洩漏的折上做的，解讀時要一併打折。
 
 **進行中**
-- **來源隔離重跑的代理版**（lab）：含 OPPORTUNITY 的八類代理分組（586 條／233 組），只做敏感度。
 - **ALIGN**（Stage 6，kuo）。
 - **外部確認**：目前沒有足夠的獨立資料；+.03 的效應約需 150 個獨立來源。
 

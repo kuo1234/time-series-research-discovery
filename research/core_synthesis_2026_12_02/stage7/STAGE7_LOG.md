@@ -356,3 +356,8 @@
   - UCR 上 ROUTE − P2 不再為負（+.007），但 ROUTE − LEN 在 UCR 為 −.048。
   - 所有學習式方法（P2、ROUTE、SERIES、MSAD）在原分組下都受到同源洩漏的高估；零樣本的 B0、OE 不受影響。
 - 代理分組版（586 條／233 組，含 OPPORTUNITY 的八類代理）正在 lab 執行。
+
+## 2026-12-16 來源隔離重跑：代理分組版（P4-A8 B 敏感度；`agents/S7_SRC_RERUN/proxy_formal/`）
+- `groups_v2_proxy`：586 條／233 組（含 OPPORTUNITY，以八種完整標籤各為一個來源的代理分組）；來源交集 0；新 Phase 1 選擇 fold 2 為 B0、其餘為 T7。
+- 判定 **`P4_NO_GAIN`**：ROUTE − P2 +.0100 [−.0045, +.0250]；ROUTE − SERIES −.0016；ROUTE − MSAD-Vote −.0074；ROUTE − B0 −.0025；ROUTE − LEN −.0095；ROUTE − OE +.0207 [−.0071, +.0470]；MSAD-Vote − B0 +.0048。全部跨零；UCR 上 ROUTE 相對所有對照都為負（−.013 到 −.064）。
+- **判讀**：主分析（排除 OPPORTUNITY）是 `P4_POSITIVE_SMALL`（+.016，CI 下界 +.0006），代理版（OPPORTUNITY 以代理來源納入）是 `P4_NO_GAIN`。P4-ROUTE 在來源隔離下沒有穩健的增益。
