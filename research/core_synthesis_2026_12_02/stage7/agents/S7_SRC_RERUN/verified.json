@@ -1,0 +1,14 @@
+{
+  "files": 9390,
+  "manifest": "8fa5d8cc12062d7bd22a3c26d17a7943ec4957038a9568065c801ffdaf1b784b",
+  "n_pt": 586,
+  "n_raw": 586,
+  "n_tokens": 589,
+  "phase": "3199e63f85dbedfe3635835c157dfa96da678b2ed37c45e48db387bb44eb910a",
+  "primary_scores": 15991,
+  "splits": [
+    "21c83496f3bec4d89b0b81407d53c465a710abf65b6499915b239cddb6e60c6c",
+    "c808aa2c08be6faa9125ec2ca1d28a728aea39684fceec703037f62647cd571f"
+  ],
+  "tokens": "b835ea26b06fa90771f877dbb78a7a1886e1f713d599b1068e28b88cdabdfafa"
+}

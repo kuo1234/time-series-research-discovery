@@ -204,7 +204,12 @@ def token_pool_ids(ids, phase1_result):
     cohort = phase1_result["cohort"]
     zero = cohort.get("zero_event_removed_ids", [])
     failed = [row["id"] for row in cohort.get("excluded", [])]
-    pool = list(ids) + zero + failed
+    # A8-B: keep the full token integrity gate, outside the analysis cohort.
+    omitted = cohort.get("a8_opportunity_excluded_ids", [])
+    if omitted and (len(omitted) != 27 or len(ids) != 559 or
+                    any("_OPPORTUNITY_" not in sid for sid in omitted)):
+        raise ValueError("invalid A8 source exclusion")
+    pool = list(ids) + zero + failed + omitted
     if (len(set(pool)) != len(pool) or cohort["n_retained"] != len(ids)
             or cohort["n_pool"] != len(pool)
             or cohort["n_zero_event_removed"] != len(zero)
@@ -263,6 +268,8 @@ def run_nested_training(
     if missing:
         raise ValueError(f"token store misses {len(missing)} Phase-2 cohort IDs")
     oof_rows = data.validate_phase1_oof(phase1_result, records)
+    # The aggregate receipt covers all cached tokens; nested inputs never do.
+    token_inputs_by_id = {s: token_inputs_by_id[s] for s in ids}
     outer_folds = __import__("s7_p1").make_outer_folds(records)
     output_dir = Path(output_dir)
     all_scores = {name: {} for name in modes}
@@ -290,6 +297,12 @@ def run_nested_training(
         )
         if set(fold_inputs) != set(ids):
             raise RuntimeError(f"fold {fold}: expert inputs do not cover the cohort")
+        if "a8_inputs" in phase1_result:
+            expected = phase1_result["a8_inputs"][str(fold)]
+            actual = {s: [data.array_sha256(p1_scores[s]), data.array_sha256(b0_scores[s])]
+                      for s in ids}
+            if expected != actual:
+                raise ValueError(f"fold {fold}: selected expert inputs differ from Phase 1")
         if any(int(oof_rows[sid]["fold"]) != fold for sid in test_ids):
             raise RuntimeError(f"fold {fold}: Phase-1 selected experts are not OOF")
         context_stats_by_scope[f"fold_{fold}"] = {
@@ -369,6 +382,7 @@ def run_nested_training(
             "baseline_score_file": str(baseline_path),
             "baseline_score_sha256": baseline_sha,
             "context_scaler": scaler_receipt,
+            **({"a8_inputs": actual} if "a8_inputs" in phase1_result else {}),
         })
         training_rows.extend(receipt_rows)
 

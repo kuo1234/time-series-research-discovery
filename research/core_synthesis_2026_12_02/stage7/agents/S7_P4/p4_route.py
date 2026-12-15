@@ -120,7 +120,7 @@ def scale(train_ids, items):
     return ctx, dict(fit_ids=ids, mean=mean.tolist(), scale=std.tolist())
 
 
-def partitions(records, items, labels, receipt, recipe):
+def partitions(records, items, labels, receipt, recipe, *, phase1_store=None, phase1=None):
     """Verify every split and reconstruct P2's two columns before any P4 fit."""
     ids = [r["id"] for r in records]
     require(len(set(ids)) == len(ids) and set(ids) == set(items) == set(labels),
@@ -149,11 +149,27 @@ def partitions(records, items, labels, receipt, recipe):
             and r["positive_weight"] == positive and r["steps_per_epoch"] == steps
             and r["epochs"] == recipe.epochs for r in fits), f"fold {k} P2 training mismatch")
         choice = row["phase1_selection_applied_to_train_and_test"]["selection"]
-        require(choice in (dict(R=None, T=None, H=None), dict(R=None, T="T7", H=None)),
-                "unexpected P2 fixed expert")
-        offset = 15 if choice["T"] else 0
-        common = {s: np.r_[v.sequence_stats[offset:offset+3], v.sequence_stats[:3]]
-                  for s, v in items.items()}
+        if phase1_store is None:
+            require(choice in (dict(R=None, T=None, H=None), dict(R=None, T="T7", H=None)),
+                    "unexpected P2 fixed expert")
+            offset = 15 if choice["T"] else 0
+            common = {s: np.r_[v.sequence_stats[offset:offset+3], v.sequence_stats[:3]]
+                      for s, v in items.items()}
+        else:
+            # Recut folds can select any registered R/T/H combination.
+            oof = data.validate_phase1_oof(phase1, records)
+            require(choice == data.phase1_outer_selection(phase1, k, oof, records),
+                    f"fold {k} Phase 1 choice mismatch")
+            expected = phase1["a8_inputs"][str(k)]
+            require(row["a8_inputs"] == expected and set(expected) == set(ids),
+                    f"fold {k} P2 input receipt mismatch")
+            common = {}
+            for s, v in items.items():
+                pair = (phase1_store.combination_score(s, choice), phase1_store.b0(s))
+                require([data.array_sha256(a) for a in pair] == expected[s],
+                        f"fold {k} {s} Phase 1 score mismatch")
+                common[s] = data.grid_context_stats(
+                    [data.point_scores_to_grid_max(a, v.starts) for a in pair])
         scaler = data.SequenceStatsScaler.fit(train, common).receipt()
         for key in ("mean", "scale", "fit_ids_sha256"):
             require(scaler[key] == row["context_scaler"][key], f"fold {k} P2 {key} mismatch")
