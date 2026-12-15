@@ -49,10 +49,24 @@ def decide(item):
     else:
         with np.load(path) as f:
             x = f[sid].astype(float)
+    return select(model,sid,x)
+
+
+def select(model,sid,x,regular=False,previous=None):
     assert x.ndim==1 and np.isfinite(x).all()
     peaks = FastPeaks(x)
-    avg = [c.start for c in a.select_fixed_candidates(x,fraction_percent=5)]
-    grid = _window_starts(len(x),240,60)
+    if regular:
+        grid = np.arange(0,len(x)-239,60)
+        means = np.array([x[s:s+240].mean() for s in grid])
+        avg = []
+        for s in grid[np.lexsort((grid,-means))].tolist():
+            if all(abs(s-t)>=120 for t in avg):
+                avg.append(s)
+            if len(avg)==int(np.ceil(.05*len(grid))):
+                break
+    else:
+        avg = [c.start for c in a.select_fixed_candidates(x,fraction_percent=5)]
+        grid = _window_starts(len(x),240,60)
     k = int(np.ceil(.01*len(grid)))
     h = avg[:k]
     peak = h.copy()
@@ -63,6 +77,8 @@ def decide(item):
             peak.append(s)
     assert len(peak)==len(avg)
     pools = dict(avg=avg,peak=peak)
+    if previous and previous["h"]==h and previous["pools"]==pools:
+        return previous
     windows = {s:set(range(s,s+240)) for s in set(avg+peak)}
     kept = [set().union(*(windows[t] for t in h if t!=s)) for s in h]
     drop = [windows[s]-kept[i] for i,s in enumerate(h)]
