@@ -288,3 +288,9 @@
 - **判讀**：同條件下的整序列模型選擇（MSAD 投票版）和 P4-ROUTE 相當，拿掉 OPPORTUNITY 後點估計甚至略低；在 UCR 上 MSAD-Vote 明顯較好。MSAD-Vote 相對 B0 +.031，而且拿掉 OPPORTUNITY 仍 +.020（CI 下界 > 0），是目前相對 B0 最穩的方法。逐段直接加權的 MSAD-local 不如 ROUTE。
 - ROUTE+PT − OE+PT（+.165）、− P2+PT（+.236）很大，只表示把 PT 秩等權加進去的不訓練基準很差，不代表 ROUTE+PT 有額外價值。
 - 限制：MSAD 也是在 `groups_v1` 的分折上訓練，同樣受到來源跨折的影響。
+
+## 2026-12-15 12:10 依複審（`agents/S7_AUDIT/S7_REVIEW_FOLLOWUP_3d9ea80.md`）更正
+- **P4-A7 小項目的範圍**：「換標籤不變性」與「targets 延後計算」的逐位元比較，用的是 5 條合成序列、1 epoch、3 種子，**沒有**驗證 586 條正式訓練的參數不變；先前寫成「5 折 × 3 種子的 P4 OOF 與模型參數」過度概括。P2 的序列版抽查是 19 條、190 個值（原規格選位 18 條，12 條是計分前另定的子集）。
+- **PT 點殘差**：「沒有額外貢獻」只適用於整體 VUS-PR；點 AP 上 ROUTE+PT − PT-column-only 全體 +.0254 [+.0146, +.0375]、事件長度中位數 = 1 的子集 +.1562。
+- **Exathlon**：依邊界近似配對推定同一次執行，不是官方映射。
+- 第二次回覆：`agents/S7_AUDIT/S7_REVIEW_RESPONSE_2_859d68d.md`。
