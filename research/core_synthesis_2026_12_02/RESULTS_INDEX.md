@@ -2,13 +2,30 @@
 
 > 本索引依目前分支可讀的日誌、預登記、報告整理；數字照錄來源，不重新計算。狀態反映文件所記錄的進度，不代表本索引另行檢查遠端程序。
 
-## 目前的結論
+## 目前的結論（2026-12-15）
 
-- Stage 5 的 P1–P4 均未建立可轉移的一般方法增益；P5 開發集 EGR-RR 對 PCW_x30 有 `+.100 [.082,.117]`，但 RR 增量條件未通過，故依預登記 STOP。
-- Stage 6 的 GEO、W2-Q 與 W2-R 都未證明預期的機制修正帶來特異自然任務效益；W2-R 的 C−B 有小幅自然指標差，但 C−C-shuffle 未確立。
-- 小幅訊號包括 W2-Q 的次要 point AP `+.0085 [.0027,.0147]`、W2-R 的 C−B VUS-PR `+.007813 [0.002727,0.012979]`，以及 HEADROOM 的 H-RQ 點估計；它們均不等於主要方法判準通過。
-- Stage 7 Phase 1 的正式巢狀執行仍在進行；P2 等 Phase 1，P3 等 P2，尚無可列的主結果方向。
-- EDB 尚未做模型評分或解封；依 A7 選擇表，最終只評一個符合條件的系統，否則維持 BLOCKED。
+- **Stage 7 主方法線**（586 條／286 組的巢狀外折；已曝光 DEV）：
+  - Phase 1 零樣本組合 `NO_ZERO_SHOT_GAIN`（最終組合 B0）；
+  - P2 監督閘控 `READOUT_NO_GAIN`；
+  - P3 兩臂 `P3_NO_GAIN`；
+  - **P4-ROUTE 逐欄路由 `P4_EFFECTIVE`**：ROUTE − P2 `+.0403 [+.0257,+.0561]`；
+  - P4-ROUTE+PT（逐點專家）`P4_NO_GAIN`。
+- **P4-ROUTE 的主張範圍很窄**：
+  - 對同條件的整序列模型選擇 MSAD-Vote 是 `+.0166 [−.0084,+.0420]`：優越性未成立，等效性也未驗證；
+  - 沒有勝過長度樹 LEN；
+  - UCR 上逐欄權重反而有害；
+  - 機制拆解顯示，增益主要來自「權重變化 × 各專家平均分數」這一項，而不是權重與當下訊號的交互作用。
+- **來源分組有洩漏**：SMD 與 Exathlon 的同源序列跨折。只改計分的敏感度下，ROUTE − P2 仍為正，ROUTE − Vote、ROUTE − LEN 跨零。來源隔離的重跑正在 lab 進行。
+- **EDB：BLOCKED，保持封存**。沒有任何路徑滿足 A8 的條件 (a)–(c)；P4-ROUTE 只差 UCR 守衛（CI 下界 −.054，門檻 > −.05）。
+- **外部確認**：目前沒有足夠的獨立資料。3W 與 CARE 都不足；+.03 的效應約需 150 個獨立來源。
+- **探索支線都沒有正向證據**：
+  - Stage 8：VLM 候選重選、畫法比較；
+  - Stage 9：固定投影；
+  - Stage 10：VLM 回寫；
+  - Stage 11：製程時鐘、時頻候選、多相位、開放構想。
+- **較早的階段**：
+  - Stage 5 的 P1–P4 未建立可轉移的方法增益；P5 的 `+.100` 依預登記 STOP。
+  - Stage 6 的機制修正沒有轉成特異的自然任務效益。
 
 ## 實驗結果
 
@@ -38,17 +55,27 @@
 | S6-W2-Q | 檢驗多層輸入及選擇性目標是否減少 halo 並保留自然效用。 | [`PREREG_W2.md`](stage6/PREREG_W2.md) + W2-A2 | lab | 主要 halo 判準未通過；只支持對指定人工共窗尖峰探針較穩健，不能宣稱自然 halo 已修復。 | Q2−Q1 主要 halo `−.13 [−1.63,1.38]`；Q2−Q3 `+.82 [−.91,2.48]`；次要 point AP Q2−Q1 `+.0085 [.0027,.0147]`；VUS-PR `+.003 [−.003,.010]`。 | [`STAGE6_LOG.md`](stage6/STAGE6_LOG.md)；[`S6_W2Q_REPORT.md`](stage6/agents/S6_W2Q/S6_W2Q_REPORT.md) | 完成 |
 | S6-HEADROOM | 以標籤知情干預估計指定參考清洗／clean-view 操作的修補空間。 | [`PREREG_HEADROOM.md`](stage6/PREREG_HEADROOM.md) + HEADROOM-A1 | lab2 | H-R 證據不足；H-Q 是負值；H-RQ 屬潛在改善空間分級，不等同部署方法增益。 | x30 VUS-PR：H-R−H0 `+.0193 [.0091,.0296]`（證據不足）；H-Q−H0 `−.0010 [−.0051,.0020]`；H-RQ−H0 `+.0206 [.0100,.0311]`；交互 `+.0022 [−.0008,.0063]`。 | [`STAGE6_LOG.md`](stage6/STAGE6_LOG.md)；[`S6_HEADROOM_REPORT.md`](stage6/agents/S6_HEADROOM/S6_HEADROOM_REPORT.md) | 完成 |
 | S6-W2-R | 檢驗配對參考讀出 C 是否比 query-only 與打亂配對更有效。 | [`PREREG_W2.md`](stage6/PREREG_W2.md) + W2-A1/A2 | kuo | `W2R_NOT_SUPPORTED`；未確立正確配對特異增益或副本遮蔽修復。C-xshuffle、C-scalar 未執行，向量必要性未測。 | 511 序列／381 組：C−B VUS-PR `+0.007813 [0.002727,0.012979]`；C−C-shuffle `+0.003211 [−0.002332,0.008479]`。 | [`STAGE6_LOG.md`](stage6/STAGE6_LOG.md)；[`S6_W2R_REPORT.md`](stage6/agents/S6_W2R/S6_W2R_REPORT.md) | 完成（主分析） |
-| S6-ALIGN | 比較估計時間對齊與錯位對照對配對讀出的額外價值。 | [`PREREG_ALIGN.md`](stage6/PREREG_ALIGN.md) + ALIGN-A1/A2 | kuo；等候 Stage 7 P2/P3 資源／狀態閘 | 尚無自然資料效能判定；正式 fit 已有部分執行，後續仍待 P2/P3 放行。 | 無研究指標／CI；報告記載 C-align seed 20261208 folds 1/2 有訓練收據，其他 fit 與 OOF 尚未完成。 | [`S6_ALIGN_REPORT.md`](stage6/agents/S6_ALIGN/S6_ALIGN_REPORT.md)；[`STAGE6_LOG.md`](stage6/STAGE6_LOG.md) | 進行中 |
-| S6-RESOLUTION | 以不同重疊視窗拼接方式檢查點分數的時間解析度假說。 | 獨立 `PREREG` 未找到；決策見 [`STAGE8_LOG.md`](stage8/STAGE8_LOG.md) 方向 A 第二輪安排 | lab2（CPU） | 尚無判定。 | 報告／數字尚未出現；不推測方向。 | [`run.py`](stage6/agents/S6_RESOLUTION/run.py)、[`STAGE8_LOG.md`](stage8/STAGE8_LOG.md) | 進行中 |
+| S6-ALIGN | 比較估計時間對齊與錯位對照對配對讀出的額外價值。 | [`PREREG_ALIGN.md`](stage6/PREREG_ALIGN.md) + ALIGN-A1/A2 | kuo GPU | 尚無判定。 | 30 個 fit：fold 1、2 完成；fold 3、4 各 3/6；fold 5 未開始（12-15 12:15）。預計 12-16 清晨。 | [`S6_ALIGN_REPORT.md`](stage6/agents/S6_ALIGN/S6_ALIGN_REPORT.md)；[`STAGE6_LOG.md`](stage6/STAGE6_LOG.md) | 進行中（#109） |
+| S6-RESOLUTION | 以不同重疊視窗拼接方式檢查點分數的時間解析度假說。 | 探索性；決策見 [`STAGE8_LOG.md`](stage8/STAGE8_LOG.md) 方向 A 第二輪安排 | lab2（CPU） | R3 被視為 VUS 邊界容差的產物，不是方法增益。 | P5 511 條／381 組：R3 − R0 VUS-PR `+.0153 [.0107,.0201]`，但 AP `−.014 [−.019,−.009]`；R1 `−.051`、R2 `−.060`。 | [`RESOLUTION_REPORT.md`](stage6/agents/S6_RESOLUTION/RESOLUTION_REPORT.md)；[`STAGE6_LOG.md`](stage6/STAGE6_LOG.md) | 完成（#110） |
 
 ### Stage 7 — ViT4TS++ 主方法線
 
+586 條／286 組（`groups_v1`）的巢狀外折估計，組等權、組級 bootstrap；都在已曝光的 DEV 上。最新的總表在 [`S7_DECISION_FULL.md`](stage7/agents/S7_RUN/S7_DECISION_FULL.md)，由 [`decide.py`](stage7/agents/S7_DECIDE/decide.py) 依預登記重算。
+
 | 代號 | 目的（一句話） | 預登記與修正案 | 主機 | 判定 | 關鍵數字（含 CI） | 主要檔案 | 狀態 |
 |---|---|---|---|---|---|---|---|
-| S7-Phase 1 | 以零樣本組合在凍結的來源組巢狀框架中選擇基礎系統。 | [`PREREG_S7.md`](stage7/PREREG_S7.md) + S7-A1/A3/A6/A7 | kuo | 正式執行中，候選指標尚未解鎖；目前沒有 Phase 1 效能判定。 | 全池 B0 parity `589/589` passed；正式指標尚未公開。 | [`STAGE7_LOG.md`](stage7/STAGE7_LOG.md)；[`run_s7_phase1.py`](stage7/agents/S7_P1/run_s7_phase1.py)；[`S7_P1_REPORT.md`](stage7/agents/S7_P1/S7_P1_REPORT.md) | 進行中 |
-| S7-P2 | 在 Phase 1 最終組合上訓練監督閘控讀出，並按凍結比較契約評估。 | [`PREREG_S7_P2.md`](stage7/PREREG_S7_P2.md) + P2-A1/A2/A3 | lab2（token encode）；訓練／評估依執行契約 | 等待 Phase 1 完成與解鎖；無效能判定。 | 無研究數字／CI；token 編碼已完成但不能當作方法結果。 | [`STAGE7_LOG.md`](stage7/STAGE7_LOG.md)；[`run_p2_unattended.py`](stage7/agents/S7_P2/run_p2_unattended.py)；[`p2_pipeline.py`](stage7/agents/S7_P2/p2_pipeline.py) | 等待 Phase 1 |
-| S7-P3 | 以 Phase 2 為對照，檢驗創新讀出是否帶來額外方法效益。 | [`PREREG_S7_P3.md`](stage7/PREREG_S7_P3.md) v1；[`PREREG_S7_EDB.md`](stage7/PREREG_S7_EDB.md) A7 | kuo（等 P2） | `P3_WAITING_P2`；無效能判定。 | 無研究數字／CI。 | [`STAGE7_LOG.md`](stage7/STAGE7_LOG.md)；[`run_p3_unattended.py`](stage7/agents/S7_P3/run_p3_unattended.py)；[`p3_pipeline.py`](stage7/agents/S7_P3/p3_pipeline.py) | 等待 P2 |
-| S7-EDB | 依凍結選擇表選出最多一個 Stage 7 系統做外部轉移評估。 | [`PREREG_S7_EDB.md`](stage7/PREREG_S7_EDB.md) A6/A7 | 外部保管／計分環境；尚未評分 | 未解封、未評分；正式 `READY_TO_SCORE` 仍受阻。選擇順序 P3-RANK→P3-PATH→P2→P1 資格→BLOCKED。 | 僅有資料契約稽核數（見 S5-EDB／S7-EDB 稽核列）；沒有模型效能數字或 CI。 | [`PREREG_S7_EDB.md`](stage7/PREREG_S7_EDB.md)；[`S7_EDB_FIX_BEFORE_SCORE_REMEDIATION_REPORT.md`](stage7/agents/S7_EDB/S7_EDB_FIX_BEFORE_SCORE_REMEDIATION_REPORT.md)；[`s7_edb_score_entrypoint.py`](stage7/agents/S7_EDB/s7_edb_score_entrypoint.py) | 待執行 |
+| S7-Phase 1 | 以零樣本組合在來源組巢狀框架中選擇基礎系統。 | [`PREREG_S7.md`](stage7/PREREG_S7.md) + S7-A1/A3/A6/A7 | kuo | `NO_ZERO_SHOT_GAIN`；全池最終組合 = B0。 | 外折組合 − B0 `+.0004 [−.0010,+.0017]`；單一元件：R2 `+.016`（UCR `−.069`）、T7 `+.009`。 | [`phase1_formal/`](stage7/agents/S7_RUN/phase1_formal/)；[`STAGE7_LOG.md`](stage7/STAGE7_LOG.md) | 完成 |
+| S7-P2 | 在 Phase 1 最終組合上訓練監督閘控讀出。 | [`PREREG_S7_P2.md`](stage7/PREREG_S7_P2.md) + A1–A3 | kuo | `READOUT_NO_GAIN`。閘門不含 P5 EGR 的 novelty8（已揭露）。 | P2 − P1 `+.0073 [−.0179,+.0311]`；UCR `−.0529 [−.0938,−.0137]`；P2 − APP `+.0983`；去 OPPORTUNITY `−.0144`。 | [`phase2_formal/`](stage7/agents/S7_RUN/phase2_formal/)；[`P2_PRE_RESULT_AUDIT.md`](stage7/agents/S7_AUDIT/P2_PRE_RESULT_AUDIT.md) | 完成（#106） |
+| S7-P3 | 以 P2 為對照，檢驗 pairwise 排序（RANK）與局部路徑（PATH）。 | [`PREREG_S7_P3.md`](stage7/PREREG_S7_P3.md) v1 | kuo | 兩臂 `P3_NO_GAIN`（Holm）。 | RANK − P2 `−.0081 [−.0220,+.0055]`；PATH − P2 `+.0140 [+.0004,+.0276]`，Holm 調整後 p `.090`。 | [`phase3_formal/`](stage7/agents/S7_RUN/phase3_formal/) | 完成（#107） |
+| S7-P4-ROUTE | 在零樣本證據路徑之間做逐欄（16 點）監督路由。 | [`PREREG_S7_P4.md`](stage7/PREREG_S7_P4.md) v1 + A1–A6 | kuo | **`P4_EFFECTIVE`**；主張範圍見下兩列。 | ROUTE − P2 `+.0403 [+.0257,+.0561]`（三層皆正）；− SERIES `+.0336 [+.0168,+.0503]`；− LEN `+.0230 [−.0012,+.0476]`；− B0 `+.0480`，去 OPPORTUNITY `+.0166` 跨零；UCR − B0 CI 下界 `−.054`。 | [`phase4_formal/`](stage7/agents/S7_RUN/phase4_formal/)；[`P3_P4_PRE_RESULT_AUDIT.md`](stage7/agents/S7_AUDIT/P3_P4_PRE_RESULT_AUDIT.md) | 完成（#115） |
+| S7-P4-ROUTE+PT | 加入逐點數值專家 PT（一階差分 robust-z）。 | P4-A2/A3 | kuo | `P4_NO_GAIN`；不進 EDB。 | ROUTE+PT − ROUTE `−.0035 [−.0119,+.0047]`，UCR `−.021`；事件長度中位數 = 1 的子集 `+.031 [+.007,+.059]`；點 AP 有改善。 | [`phase4_pt_formal/`](stage7/agents/S7_RUN/phase4_pt_formal/) | 完成 |
+| S7-P4-A5 | MSAD 的公平復現（同候選池、同折）與不訓練的 OE。 | P4-A5 | kuo GPU | `COMPARABLE_TO_MODEL_SELECTION`：優越性未成立、等效性未驗證；ROUTE 勝過 OE 與 MSAD-local。 | ROUTE − MSAD-Vote `+.0166 [−.0084,+.0420]`（UCR `−.054`，去 OPPORTUNITY `−.0035`）；ROUTE − OE `+.0691`；MSAD-Vote − B0 `+.0314 [+.0171,+.0467]`。 | [`phase4_msad_formal/`](stage7/agents/S7_RUN/phase4_msad_formal/)；[`NOVELTY_MAP.md`](stage7/agents/S7_P4/NOVELTY_MAP.md) | 完成 |
+| S7-EDB | 依凍結選擇表選出最多一個系統做外部轉移評估。 | [`PREREG_S7_EDB.md`](stage7/PREREG_S7_EDB.md) A6–A9 | — | **BLOCKED，保持封存**；未準備 INCART、未讀任何 EDB 資料。 | P3 兩臂 (a) 不成立；P4-ROUTE (c) 不成立；P2、P1 不成立。 | [`S7_DECISION_P2_P3_P4.md`](stage7/agents/S7_RUN/S7_DECISION_P2_P3_P4.md) | 完成（#108） |
+| S7-P4-A7 | 獨立審查後的診斷：局部對應、來源核查、小項目、新資料資格。 | P4-A7 | kuo、CPU | 局部對應：全體與 TSB 支持，UCR 不支持；SMD／Exathlon 同源跨折；3W／CARE 不足以做確認。 | 權重沿時間平移：ROUTE − SHIFT `+.253 [+.216,+.289]`；來源合併後 ROUTE − P2 `+.029 [+.016,+.043]`；P2 影子與序列版 190 值逐位元相同。 | [`LOCAL_ALIGNMENT_REPORT.md`](stage7/agents/S7_P4_DIAG/LOCAL_ALIGNMENT_REPORT.md)；[`SOURCE_AUDIT_REPORT.md`](stage7/agents/S7_SOURCE_AUDIT/SOURCE_AUDIT_REPORT.md)；[`DATA_ELIGIBILITY_REPORT.md`](stage7/agents/S7_3W_AUDIT/DATA_ELIGIBILITY_REPORT.md) | 完成 |
+| S7-P4-A8/A9 診斷 | 權重與分數的拆解、候選重播、轉秩 × 專家選擇、等權推論對照。 | P4-A8 A、P4-A9 第 1–3 點 | kuo、CPU | 候選重播與 2×2：沒有可推薦的通用規則；拆解：增益主要來自權重變化 × 各專家平均分數，UCR 與 TSB-MULTI 方向相反。 | 拆解 VUS-PR：只用平均權重 `.6134`、加權重偏移項 `.6735`、加交互項 `.6455`、完整 `.6815`；UCR 上完整 − 加交互項 `−.0539`。 | [`S7_P4_REPLAY/`](stage7/agents/S7_P4_REPLAY/)；[`S7_P4_DIAG/`](stage7/agents/S7_P4_DIAG/) | 拆解與等權對照收尾中 |
+| S7-來源隔離重跑 | 以 `groups_v2` 重跑 Phase 1 選擇、P2、ROUTE、SERIES、LEN、MSAD、OE。 | P4-A8 B、P4-A9 第 4 點 | lab A6000 | 尚無判定。 | `groups_v2`：559 條／226 組（去 OPPORTUNITY）；開跑檢查全部通過。 | [`S7_SRC_RERUN/`](stage7/agents/S7_SRC_RERUN/)；[`groups_v2.csv`](stage4/data_manifests/groups_v2.csv) | 進行中（預計 12-16） |
+
+審查紀錄：[`S7_P2_P3_P4_INDEPENDENT_REVIEW_55bf91a.md`](stage7/agents/S7_AUDIT/S7_P2_P3_P4_INDEPENDENT_REVIEW_55bf91a.md)、[`S7_REVIEW_FOLLOWUP_3d9ea80.md`](stage7/agents/S7_AUDIT/S7_REVIEW_FOLLOWUP_3d9ea80.md)、[`S7_REVIEW_FOLLOWUP_2_73d276d.md`](stage7/agents/S7_AUDIT/S7_REVIEW_FOLLOWUP_2_73d276d.md)；回覆：[`S7_REVIEW_RESPONSE_a63476b.md`](stage7/agents/S7_AUDIT/S7_REVIEW_RESPONSE_a63476b.md)、[`S7_REVIEW_RESPONSE_2_859d68d.md`](stage7/agents/S7_AUDIT/S7_REVIEW_RESPONSE_2_859d68d.md)。
 
 ### Stage 8 — 平行探索支線（不替代 ViT4TS++ 主結果）
 
@@ -62,7 +89,19 @@
 | 方向 A：第二輪 | 在閱讀範圍固定下，檢驗多尺度局部峰末位單換是否可提升唯一事件召回。 | [`S5_REVIEW_DIRECTION_A_round2_astra63.md`](stage5/reviews/S5_REVIEW_DIRECTION_A_round2_astra63.md) 所列規則；見 [`STAGE8_LOG.md`](stage8/STAGE8_LOG.md) | lab2 CPU；S7 差集重播於 kuo | P5 與新序列差集均有小幅召回差；屬第二終點，不改 VUS-PR。 | P5 `+1.070 pp [.420,1.814]`，組平均流失 `2.87%`；S7 差集 `+1.539 pp [.418,3.001]`。 | [`STAGE8_LOG.md`](stage8/STAGE8_LOG.md)；[`DIRA_ROUND2_REPORT.md`](stage8/agents/S8_DIRA/DIRA_ROUND2_REPORT.md) | 完成 |
 | 方向 A：A5 | 拆分局部峰、秩轉換與背景百分位的貢獻。 | [`STAGE8_LOG.md`](stage8/STAGE8_LOG.md)；方向 A 第三輪審查建議 | lab2 CPU | 局部峰成分有小幅訊號；背景百分位降低增量同時降低流失；設定為已曝光資料探索。 | raw16 P5 `+1.87 [.91,2.98]`、組流失 `5.6%`；s16 `+1.06 [.42,1.80]`、組流失 `2.9%`。 | [`STAGE8_LOG.md`](stage8/STAGE8_LOG.md)；[`DIRA_A5_REPORT.md`](stage8/agents/S8_DIRA/DIRA_A5_REPORT.md) | 完成 |
 | 方向 A：A6 | 檢驗擴大候選池能否讓局部峰交換救回新增事件。 | [`STAGE8_LOG.md`](stage8/STAGE8_LOG.md)；第三輪方向 A 規則 | lab2 CPU | 不擴池；新增候選沒有轉成可用的選入增量。 | P5 rank16/raw16 換池差 `+.003`／`+.005 pp`；S7 差集三種方法均未選入新候選，換池差 `−.255 pp [−.633,0.000]`。 | [`STAGE8_LOG.md`](stage8/STAGE8_LOG.md)；[`DIRA_A6_REPORT.md`](stage8/agents/S8_DIRA/DIRA_A6_REPORT.md) | 完成 |
-| 方向 A：A7 | 在 Stage 7 最終組合的分數上重播固定閱讀量的候選交換。 | [`STAGE8_LOG.md`](stage8/STAGE8_LOG.md) 方向 A 安排 | kuo（待 Phase 1 最終點分數） | 尚未判定。 | 尚無結果／CI。 | [`STAGE8_LOG.md`](stage8/STAGE8_LOG.md)；方向 A 待產出的 A7 報告尚不存在。 | 待執行 |
+| 方向 A：A7 | 在 Stage 7 最終組合（B0）的分數上重播固定閱讀量的候選交換。 | [`STAGE8_LOG.md`](stage8/STAGE8_LOG.md) 方向 A 安排 | kuo | 末位單換有小幅召回差；是 589 全池的整合重播，不是外折成效。 | multi `+1.117 pp [.275,2.170]`、s16 `+1.100 pp`；不重疊 NMS240 `+6.405 pp`，但閱讀範圍多 28%。 | [`DIRA_A7_REPORT.md`](stage8/agents/S8_DIRA/A7/DIRA_A7_REPORT.md) | 完成（#111） |
+| S8-G1R | 同一提示下比較兩種時間序列畫法（局部 2,160 點、共用縱軸、刻度）。 | 探索性，見 [`STAGE8_LOG.md`](stage8/STAGE8_LOG.md) | kuo | 問題不在畫法；VLM 候選重選結案。 | 候選 AP：PCW `.810`、OLD `.778`、NEW `.751`；NEW − OLD `−.027 [−.085,.023]`；偏離很小的真異常 90% 以上被 VLM 判成正常。 | [`G1R_REPORT.md`](stage8/agents/S8_VLM/G1R_RENDER/G1R_REPORT.md) | 完成 |
+
+### Stage 9–11 — 其他探索（都沒有正向證據）
+
+| 代號 | 目的（一句話） | 判定 | 關鍵數字 | 主要檔案 | 狀態 |
+|---|---|---|---|---|---|
+| S9-FPS | 固定位置投影能否取代逐序列位置置中。 | 沒有增量，不升級。 | 24 組：FP − ZCA-only `+.0011`、FP − FPRAND `+.0011`。 | [`S9_FPS_PILOT_REPORT.md`](stage9/agents/S9_FPS_PILOT/S9_FPS_PILOT_REPORT.md) | 完成（#113） |
+| S10 G0-a | 把 VLM 判斷回寫參考庫的空間。 | `G0A_STOP_NO_ROOM`。 | 後段命中：B0 18；標籤知情的最佳刪除 17。 | [`S10_G0A_REPORT.md`](stage10/agents/S10_G0A/S10_G0A_REPORT.md) | 完成（#114） |
+| S11-CLOCK | 共用製程時鐘：區分整批變速與跨感測器失同步。 | 負面／無法判定：資料沒有跨通道事件。 | Batch Distillation 120 個標註事件都不涉及兩個以上通道。 | [`S11_CLOCK/REPORT.md`](stage11/S11_CLOCK/REPORT.md) | 完成（#116） |
+| S11-PHASE | 多相位一致性：用其餘相位預測被遮住的欄差。 | `STOP_NO_ROBUST_GAIN`。 | 欄寬 16 的反問題只在相位 0 穩健勝過零差。 | [`S11_PHASE/REPORT.md`](stage11/S11_PHASE/REPORT.md) | 完成（#117） |
+| S11-TF | 時頻候選能否救回全漏事件。 | 沒有正向證據。 | 驗證半 CWT − ROUTE 召回 `−.243 [−.309,−.181]`。 | [`S11_TF/REPORT.md`](stage11/S11_TF/REPORT.md) | 完成（#120） |
+| S11-IDEAS | 視覺表示表達不了的異常類型（開放構想）。 | `STOP_DO_NOT_ADVANCE`。 | 最好的構想（尺度污染）與 S7 T10 相近；DEV 分數檔只對上 167/511 條。 | [`S11_IDEAS/IDEAS.md`](stage11/S11_IDEAS/IDEAS.md) | 完成 |
 
 ## 舊 PR 核對（唯讀）
 

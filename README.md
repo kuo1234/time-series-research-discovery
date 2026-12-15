@@ -2,32 +2,53 @@
 
 > 本 Repository 延續以證據為本、可追溯與可重現的時間序列異常偵測研究；目前方法主線為 **ViT4TS++**，聚焦已發表 ViT4TS 元件組合與新讀出的自然任務效能。
 
-ViT4TS++ 是一條以凍結視覺時間序列表徵為起點，依序研究零樣本組合、監督閘控讀出、創新讀出，並以 EDB 評估外部轉移的方法研究路線。
+ViT4TS++ 是一條以凍結視覺時間序列表徵為起點的方法研究路線：依序研究零樣本組合、監督閘控讀出、創新讀出與逐欄路由，並以 EDB 評估外部轉移。
 
 ## 方法管線
 
 ```mermaid
 flowchart LR
-    X[時間序列] --> P1[Phase 1<br/>已發表元件的零樣本組合]
+    X[時間序列] --> P1[Phase 1<br/>零樣本組合]
     P1 --> P2[Phase 2<br/>監督閘控讀出]
-    P2 --> P3[Phase 3<br/>創新讀出]
-    P1 --> SEL[依預登記選擇一個合格系統]
+    P2 --> P3[Phase 3<br/>RANK／PATH]
+    P2 --> P4[P4<br/>逐欄路由 ROUTE]
+    P1 --> SEL[依預登記選擇表<br/>最多選一個系統]
     P2 --> SEL
     P3 --> SEL
+    P4 --> SEL
     SEL --> EDB[EDB 外部轉移評估]
 ```
 
-Phase 2 以 Phase 1 為基礎，Phase 3 以 Phase 2 為比較對象；EDB 依凍結選擇表最多評估一個系統。機制分析提供研究動機與解釋，不取代自然任務方法效能作為主結果。
+Phase 2 以 Phase 1 為基礎；Phase 3 與 P4 都以 Phase 2 為比較對象。EDB 依凍結的選擇表（順序 P3-RANK → P3-PATH → P4-ROUTE → P2 → P1）最多評估一個系統。
 
-## 目前狀態
+## 目前狀態（2026-12-15）
 
-| 主結果 | 結果占位 | 執行狀態 |
+586 條序列／286 個來源組的巢狀外折估計，組等權、組級 bootstrap；全部在已曝光的 DEV 上。
+
+| 階段 | 判定 | 主要數字（Δ VUS-PR [95% CI]） |
 |---|---|---|
-| Phase 1 | **`NO_ZERO_SHOT_GAIN`**：外折組合 − B0 的 VUS-PR = +.0004 [−.0010, +.0017]（586 條／286 組）；5 折中 4 折選 B0、1 折選 T7；全池最終組合 = **B0**。單一元件（描述性）：R2（SP-REF）+.016 [.001, .033]，但 UCR −.069，未通過分層守衛；T7 +.009 [.004, .014]，未達 +.01 的接受門檻；H1、H2 為負。 | 2026-12-13 完成（`stage7/agents/S7_RUN/phase1_formal/`）。 |
-| P2（監督閘控讀出） | `[PENDING: P2]` | 訓練中（kuo）。 |
-| P3（創新讀出） | `[PENDING: P3]` | 等待 P2。 |
+| Phase 1 零樣本組合 | `NO_ZERO_SHOT_GAIN`（最終組合 = B0） | 外折組合 − B0 `+.0004 [−.0010, +.0017]` |
+| P2 監督閘控讀出 | `READOUT_NO_GAIN` | P2 − P1 `+.0073 [−.0179, +.0311]`；UCR `−.053` |
+| P3-RANK／P3-PATH | 兩臂 `P3_NO_GAIN`（Holm） | RANK − P2 `−.0081`；PATH − P2 `+.0140`，Holm 調整後 p `.090` |
+| **P4-ROUTE 逐欄路由** | **`P4_EFFECTIVE`** | ROUTE − P2 `+.0403 [+.0257, +.0561]`；− SERIES `+.0336 [+.0168, +.0503]` |
+| P4-ROUTE+PT 逐點專家 | `P4_NO_GAIN` | ROUTE+PT − ROUTE `−.0035 [−.0119, +.0047]` |
+| MSAD 公平復現（P4-A5） | `COMPARABLE_TO_MODEL_SELECTION` | ROUTE − MSAD-Vote `+.0166 [−.0084, +.0420]`；ROUTE − OE `+.0691` |
+| **EDB** | **BLOCKED，保持封存** | 沒有路徑滿足 (a)–(c)；P4-ROUTE 只差 UCR 守衛（CI 下界 −.054，門檻 > −.05） |
 
-EDB 尚未產生模型分數或解封標籤；Phase 1 本身不符合 EDB 的 P1 資格（判定未達 `POSITIVE_SMALL`，最終組合為 B0），EDB 是否解封取決於 P2／P3 路徑（`stage7/PREREG_S7_EDB.md` A7）；依預登記選擇表與正式計分閘門處理。上列主結果在各階段完成前不預寫數字或方向。逐項實驗狀態與來源請見 [結果索引](research/core_synthesis_2026_12_02/RESULTS_INDEX.md)。
+**P4-ROUTE 能說與不能說的**
+- **能說**：逐欄路由在這批資料上勝過 P2、勝過同容量的整序列閘門 SERIES，也勝過簡單平均 OE。
+- **不能說**：
+  - 勝過整序列模型選擇 MSAD-Vote（優越性未成立、等效性未驗證）；
+  - 勝過長度規則 LEN；
+  - 在 UCR 上有效（逐欄權重在 UCR 上反而有害）。
+- **機制**：增益主要來自「權重變化 × 各專家平均分數」，不是權重與當下訊號的交互作用。
+
+**進行中**
+- **來源隔離重跑**（lab）：審查發現 SMD 與 Exathlon 的同源序列跨折。以 `groups_v2`（559 條／226 組，排除 OPPORTUNITY）重跑 Phase 1 選擇、P2、ROUTE、SERIES、LEN、MSAD、OE，預計 12-16 完成。
+- **ALIGN**（Stage 6，kuo）。
+- **外部確認**：目前沒有足夠的獨立資料；+.03 的效應約需 150 個獨立來源。
+
+逐項實驗的目的、預登記、判定與檔案請見 [結果索引](research/core_synthesis_2026_12_02/RESULTS_INDEX.md)。
 
 ## 研究治理
 
@@ -45,8 +66,10 @@ EDB 尚未產生模型分數或解封標籤；Phase 1 本身不符合 EDB 的 P1
 | [`stage4/`](research/core_synthesis_2026_12_02/stage4/) | 真實資料驅動的幾何與讀出研究，以及 INCART／MCM 外部評估；[`STAGE4_REPORT.md`](research/core_synthesis_2026_12_02/stage4/STAGE4_REPORT.md)、[`PREREG_S4.md`](research/core_synthesis_2026_12_02/stage4/PREREG_S4.md)、[`reviews/`](research/core_synthesis_2026_12_02/stage4/reviews/)。 |
 | [`stage5/`](research/core_synthesis_2026_12_02/stage5/) | 監督讀出、閘控、路由、參考可信度與 EDB 資料資格；[`STAGE5_LOG.md`](research/core_synthesis_2026_12_02/stage5/STAGE5_LOG.md)、`PREREG_S5_P1.md`–`PREREG_S5_P5.md`、[`reviews/`](research/core_synthesis_2026_12_02/stage5/reviews/)。 |
 | [`stage6/`](research/core_synthesis_2026_12_02/stage6/) | 表徵、halo、參考遮蔽、自然效用與可修補空間的機制探針；[`STAGE6_LOG.md`](research/core_synthesis_2026_12_02/stage6/STAGE6_LOG.md)、`PREREG_W2.md`、`PREREG_GEO.md`、`PREREG_HEADROOM.md`、`PREREG_ALIGN.md`。 |
-| [`stage7/`](research/core_synthesis_2026_12_02/stage7/) | ViT4TS++ 主方法線：Phase 1–3 與 EDB 的凍結選擇／評估契約；[`STAGE7_LOG.md`](research/core_synthesis_2026_12_02/stage7/STAGE7_LOG.md)、`PREREG_S7*.md`、[`agents/S7_P1/`](research/core_synthesis_2026_12_02/stage7/agents/S7_P1/)、[`agents/S7_P2/`](research/core_synthesis_2026_12_02/stage7/agents/S7_P2/)、[`agents/S7_P3/`](research/core_synthesis_2026_12_02/stage7/agents/S7_P3/)、[`agents/S7_EDB/`](research/core_synthesis_2026_12_02/stage7/agents/S7_EDB/)。 |
+| [`stage7/`](research/core_synthesis_2026_12_02/stage7/) | ViT4TS++ 主方法線：Phase 1–3、P4、EDB 選擇契約與所有審查；[`STAGE7_LOG.md`](research/core_synthesis_2026_12_02/stage7/STAGE7_LOG.md)、`PREREG_S7*.md`、[`agents/S7_RUN/`](research/core_synthesis_2026_12_02/stage7/agents/S7_RUN/)（正式結果與決策總表）、[`agents/S7_AUDIT/`](research/core_synthesis_2026_12_02/stage7/agents/S7_AUDIT/)（審查與回覆）、[`agents/S7_DECIDE/`](research/core_synthesis_2026_12_02/stage7/agents/S7_DECIDE/)（判定重算工具）。 |
 | [`stage8/`](research/core_synthesis_2026_12_02/stage8/) | 不改動 Phase 1–3 主契約的探索支線；[`STAGE8_LOG.md`](research/core_synthesis_2026_12_02/stage8/STAGE8_LOG.md)、[`agents/S8_VLM/`](research/core_synthesis_2026_12_02/stage8/agents/S8_VLM/)、[`agents/S8_DIRA/`](research/core_synthesis_2026_12_02/stage8/agents/S8_DIRA/)。 |
+| [`stage9/`](research/core_synthesis_2026_12_02/stage9/)、[`stage10/`](research/core_synthesis_2026_12_02/stage10/) | 固定位置投影（#113）與 VLM 回寫參考庫（#114）的小試；都已停止。 |
+| [`stage11/`](research/core_synthesis_2026_12_02/stage11/) | 2026-12-15 的探索方向：製程時鐘（#116）、多相位（#117）、時頻候選（#120）、開放構想；[`STAGE11_LOG.md`](research/core_synthesis_2026_12_02/stage11/STAGE11_LOG.md)。 |
 | [`paper/`](research/core_synthesis_2026_12_02/paper/) | 內部方法、機制、限制與主張的工作文件；不是本 README 的主結果來源。 |
 | [`INFO_STATE_LEDGER.md`](research/core_synthesis_2026_12_02/INFO_STATE_LEDGER.md) | 跨階段資訊狀態與資訊接觸紀錄。 |
 | [`RESULTS_INDEX.md`](research/core_synthesis_2026_12_02/RESULTS_INDEX.md) | 各項實驗的目的、預登記、判定、數字、檔案與狀態索引。 |
@@ -57,11 +80,14 @@ Stage 1 的歷史背景亦保留於 `agents/` 與 Stage 2 的勘誤中；不存�
 
 重現前先依各階段預登記確認資料範圍、凍結收據、合法輸出與執行閘門。主要入口如下（均為 Repository 內實際存在的檔案）：
 
-- **主機與環境**：Stage 7 Phase 1 主要在 `kuo` 執行；Phase 2 token 編碼使用 `lab2`；部分 Stage 6／Stage 8 工作依各自契約在 `kuo`、`lab2` 或 CPU 執行。環境版本與資源設定以各 run receipt、日誌及 [`stage7/PREREG_S7.md`](research/core_synthesis_2026_12_02/stage7/PREREG_S7.md) 為準，不假設所有階段共用單一環境。
+- **主機與環境**：Stage 7 Phase 1–P4 主要在 `kuo` 執行，來源隔離重跑在 `lab`；Phase 2 token 編碼使用 `lab2`；部分 Stage 6／Stage 8 工作依各自契約在 `kuo`、`lab2` 或 CPU 執行。環境版本與資源設定以各 run receipt、日誌及 [`stage7/PREREG_S7.md`](research/core_synthesis_2026_12_02/stage7/PREREG_S7.md) 為準，不假設所有階段共用單一環境。
 - **Phase 1**：[`stage7/agents/S7_P1/run_s7_phase1.py`](research/core_synthesis_2026_12_02/stage7/agents/S7_P1/run_s7_phase1.py)、[`stage7/agents/S7_P1/encode_s7_stream.py`](research/core_synthesis_2026_12_02/stage7/agents/S7_P1/encode_s7_stream.py)。
 - **Phase 2**：[`stage7/agents/S7_P2/run_p2_unattended.py`](research/core_synthesis_2026_12_02/stage7/agents/S7_P2/run_p2_unattended.py)、[`stage7/agents/S7_P2/p2_pipeline.py`](research/core_synthesis_2026_12_02/stage7/agents/S7_P2/p2_pipeline.py)。
 - **Phase 3**：[`stage7/agents/S7_P3/run_p3_unattended.py`](research/core_synthesis_2026_12_02/stage7/agents/S7_P3/run_p3_unattended.py)、[`stage7/agents/S7_P3/p3_pipeline.py`](research/core_synthesis_2026_12_02/stage7/agents/S7_P3/p3_pipeline.py)。
-- **EDB 契約入口**：[`stage7/agents/S7_EDB/s7_edb_score_entrypoint.py`](research/core_synthesis_2026_12_02/stage7/agents/S7_EDB/s7_edb_score_entrypoint.py) 與 [`stage7/agents/S7_EDB/s7_edb_system_selector.py`](research/core_synthesis_2026_12_02/stage7/agents/S7_EDB/s7_edb_system_selector.py)。目前尚未取得正式評分／解封授權；不得以重現為由繞過 gate。
+- **P4**：[`stage7/agents/S7_P4/run_p4_unattended.py`](research/core_synthesis_2026_12_02/stage7/agents/S7_P4/run_p4_unattended.py)、[`stage7/agents/S7_P4/p4_route.py`](research/core_synthesis_2026_12_02/stage7/agents/S7_P4/p4_route.py)；PT 臂 [`run_pt.py`](research/core_synthesis_2026_12_02/stage7/agents/S7_P4/run_pt.py)；MSAD [`stage7/agents/S7_P4_MSAD/`](research/core_synthesis_2026_12_02/stage7/agents/S7_P4_MSAD/)。
+- **判定重算**：[`stage7/agents/S7_DECIDE/decide.py`](research/core_synthesis_2026_12_02/stage7/agents/S7_DECIDE/decide.py)（用法見同目錄 README）。
+- **來源隔離重跑**：[`stage7/agents/S7_SRC_RERUN/`](research/core_synthesis_2026_12_02/stage7/agents/S7_SRC_RERUN/)。
+- **EDB 契約入口**：[`stage7/agents/S7_EDB/s7_edb_score_entrypoint.py`](research/core_synthesis_2026_12_02/stage7/agents/S7_EDB/s7_edb_score_entrypoint.py) 與 [`stage7/agents/S7_EDB/s7_edb_system_selector.py`](research/core_synthesis_2026_12_02/stage7/agents/S7_EDB/s7_edb_system_selector.py)。選擇表判定為 BLOCKED，EDB 保持封存；不得以重現為由繞過 gate。
 
 資料、權重、token／分數快取及部分執行收據由各階段另行管理，並非全部隨 Repository 公開。實際可重現範圍及已知限制請以相應階段的報告、manifest 與 freeze receipt 為準。
 
