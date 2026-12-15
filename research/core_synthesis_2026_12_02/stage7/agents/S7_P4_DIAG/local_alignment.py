@@ -120,10 +120,10 @@ def moments(k, sid, seed, w):
                    between=between[j], within=within[j], total=between[j]+within[j])
 
 
-def replay(src, dest, rows, items, dry):
+@contextmanager
+def verified_cache(src, rows, items, dry):
+    """Yield OOF tensors only after both seed and ensemble point checks."""
     identity = read(src / "input_identity.json")
-    counts = {s: len(v.starts) for s, v in items.items()}
-    shifts = offsets(counts)
     folds = route.s7.make_outer_folds(rows)
     require(identity["seeds"] == list(pipe.SEEDS) and
             identity["experts"] == list(route.EXPERTS), "identity")
@@ -165,6 +165,13 @@ def replay(src, dest, rows, items, dry):
                         check(v, z[s], a, errors)
         require(len(cache) == len(items)*len(pipe.SEEDS), "coverage")
         print("verified", errors)
+        yield cache, device, guard, errors
+
+
+def replay(src, dest, rows, items, dry):
+    counts = {s: len(v.starts) for s, v in items.items()}
+    shifts = offsets(counts)
+    with verified_cache(src, rows, items, dry) as (cache, device, guard, errors):
         scores = {a: {seed: {} for seed in pipe.SEEDS} for a in SHIFTS}
         with (dest / "weight_moments.csv").open("w", newline="") as f:
             writer = None
