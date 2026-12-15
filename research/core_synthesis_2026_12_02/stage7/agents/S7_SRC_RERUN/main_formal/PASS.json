@@ -1,0 +1,9 @@
+{
+  "gpu": {
+    "device": "cuda:0",
+    "name": "NVIDIA RTX A6000",
+    "torch": "2.13.0+cu130",
+    "uuid": "435baf75-3497-a163-6ec6-695e4abcc99e"
+  },
+  "result": "fc1e9c1d11551c941459820c060cbd00ca0488604ee0b76d158fa3e96f402ef4"
+}

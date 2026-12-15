@@ -1,0 +1,43 @@
+{
+  "expert_choices": [
+    {
+      "H": null,
+      "R": null,
+      "T": null
+    },
+    {
+      "H": null,
+      "R": null,
+      "T": null
+    },
+    {
+      "H": null,
+      "R": null,
+      "T": "T7"
+    },
+    {
+      "H": null,
+      "R": null,
+      "T": "T7"
+    },
+    {
+      "H": null,
+      "R": null,
+      "T": "T7"
+    }
+  ],
+  "groups_sha256": "21c83496f3bec4d89b0b81407d53c465a710abf65b6499915b239cddb6e60c6c",
+  "msad_early_stop": 15,
+  "n": 559,
+  "negative": null,
+  "off_cohort_ids": 0,
+  "p2_scalers": 15,
+  "paired_vote_len": [
+    "AUC-PR",
+    "VUS-PR"
+  ],
+  "phase1_train_checked": 5,
+  "route_series_scalers": 30,
+  "seed": 202712151145,
+  "source_overlap": 0
+}

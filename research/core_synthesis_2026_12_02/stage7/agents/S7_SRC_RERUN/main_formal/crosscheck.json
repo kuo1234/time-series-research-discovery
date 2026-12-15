@@ -1,0 +1,33 @@
+{
+  "evaluation": "/home/p76141495/explore_2612/S7_SRC_RERUN/main/p2_metrics.json",
+  "ids": [
+    "TSBADU::015_NAB_id_15_Synthetic_tr_1007_1st_2787",
+    "TSBADU::018_NAB_id_18_Facility_tr_500_1st_669",
+    "TSBADU::023_NAB_id_23_Facility_tr_4512_1st_16551",
+    "TSBADU::040_WSD_id_12_WebService_tr_4559_1st_9714",
+    "TSBADU::060_WSD_id_32_WebService_tr_4576_1st_4766",
+    "TSBADU::228_MGAB_id_4_Synthetic_tr_25000_1st_38948",
+    "TSBADU::243_SVDB_id_7_Medical_tr_11393_1st_11493",
+    "TSBADU::311_UCR_id_9_HumanActivity_tr_16000_1st_38400",
+    "TSBADU::382_UCR_id_80_Medical_tr_7500_1st_11800",
+    "TSBADU::432_UCR_id_130_Facility_tr_23000_1st_26970",
+    "TSBADU::494_UCR_id_192_Facility_tr_22500_1st_72150",
+    "TSBADU::526_UCR_id_224_Sensor_tr_2827_1st_4711",
+    "TSBADU::548_SMAP_id_18_Sensor_tr_2094_1st_5600",
+    "TSBADU::833_Exathlon_id_24_Facility_tr_10766_1st_12590",
+    "UCR2021::025_UCR_Anomaly_DISTORTEDInternalBleeding14_2800_5607_5634",
+    "UCR2021::055_UCR_Anomaly_DISTORTEDapneaecg2_10000_20950_21100",
+    "UCR2021::058_UCR_Anomaly_DISTORTEDapneaecg_10000_12240_12308",
+    "UCR2021::080_UCR_Anomaly_DISTORTEDresperation2_30000_168250_168251",
+    "UCR2021::111_UCR_Anomaly_3sddb40_35000_46600_46900",
+    "UCR2021::205_UCR_Anomaly_CHARISfive_9812_28995_29085"
+  ],
+  "max_abs_diff": 0.0,
+  "methods": [
+    "P2",
+    "B0"
+  ],
+  "n_ids": 20,
+  "passed": true,
+  "tolerance": 1e-09
+}

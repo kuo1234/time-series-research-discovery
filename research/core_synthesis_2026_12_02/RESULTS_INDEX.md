@@ -15,7 +15,7 @@
   - 沒有勝過長度樹 LEN；
   - UCR 上逐欄權重反而有害；
   - 機制拆解顯示，增益主要來自「權重變化 × 各專家平均分數」這一項，而不是權重與當下訊號的交互作用。
-- **來源分組有洩漏**：SMD 與 Exathlon 的同源序列跨折。只改計分的敏感度下，ROUTE − P2 仍為正，ROUTE − Vote、ROUTE − LEN 跨零。來源隔離的重跑正在 lab 進行。
+- **來源分組有洩漏，重跑後增益大幅縮小**：SMD 與 Exathlon 的同源序列跨折。以來源隔離的 `groups_v2` 重跑後，ROUTE − P2 從 `+.0403` 降到 `+.0161 [+.0006,+.0320]`（`P4_POSITIVE_SMALL`）；ROUTE − SERIES 從 `+.0336` 降到 `+.0057`（跨零），「逐欄勝過整序列」的證據消失；MSAD-Vote − B0 從 `+.0314` 降到 `+.0042`（跨零）。
 - **EDB：BLOCKED，保持封存**。沒有任何路徑滿足 A8 的條件 (a)–(c)；P4-ROUTE 只差 UCR 守衛（CI 下界 −.054，門檻 > −.05）。
 - **外部確認**：目前沒有足夠的獨立資料。3W 與 CARE 都不足；+.03 的效應約需 150 個獨立來源。
 - **探索支線都沒有正向證據**：
@@ -73,7 +73,7 @@
 | S7-EDB | 依凍結選擇表選出最多一個系統做外部轉移評估。 | [`PREREG_S7_EDB.md`](stage7/PREREG_S7_EDB.md) A6–A9 | — | **BLOCKED，保持封存**；未準備 INCART、未讀任何 EDB 資料。 | P3 兩臂 (a) 不成立；P4-ROUTE (c) 不成立；P2、P1 不成立。 | [`S7_DECISION_P2_P3_P4.md`](stage7/agents/S7_RUN/S7_DECISION_P2_P3_P4.md) | 完成（#108） |
 | S7-P4-A7 | 獨立審查後的診斷：局部對應、來源核查、小項目、新資料資格。 | P4-A7 | kuo、CPU | 局部對應：全體與 TSB 支持，UCR 不支持；SMD／Exathlon 同源跨折；3W／CARE 不足以做確認。 | 權重沿時間平移：ROUTE − SHIFT `+.253 [+.216,+.289]`；來源合併後 ROUTE − P2 `+.029 [+.016,+.043]`；P2 影子與序列版 190 值逐位元相同。 | [`LOCAL_ALIGNMENT_REPORT.md`](stage7/agents/S7_P4_DIAG/LOCAL_ALIGNMENT_REPORT.md)；[`SOURCE_AUDIT_REPORT.md`](stage7/agents/S7_SOURCE_AUDIT/SOURCE_AUDIT_REPORT.md)；[`DATA_ELIGIBILITY_REPORT.md`](stage7/agents/S7_3W_AUDIT/DATA_ELIGIBILITY_REPORT.md) | 完成 |
 | S7-P4-A8/A9 診斷 | 權重與分數的拆解、候選重播、轉秩 × 專家選擇、等權推論對照。 | P4-A8 A、P4-A9 第 1–3 點 | kuo、CPU | 候選重播與 2×2：沒有可推薦的通用規則；拆解：增益主要來自權重變化 × 各專家平均分數，UCR 與 TSB-MULTI 方向相反。 | 拆解 VUS-PR：只用平均權重 `.6134`、加權重偏移項 `.6735`、加交互項 `.6455`、完整 `.6815`；UCR 上完整 − 加交互項 `−.0539`；等權對照：ROUTE − 同模型七路各 1/7 `+.0494 [+.0276,+.0714]`（UCR `−.0601`、TSB-MULTI `+.0641`、TSB-SINGLE `+.0556`），等權 − OE `+.0197`。 | [`S7_P4_REPLAY/`](stage7/agents/S7_P4_REPLAY/)；[`DECOMPOSITION_REPORT.md`](stage7/agents/S7_P4_DIAG/DECOMPOSITION_REPORT.md) | 完成 |
-| S7-來源隔離重跑 | 以 `groups_v2` 重跑 Phase 1 選擇、P2、ROUTE、SERIES、LEN、MSAD、OE。 | P4-A8 B、P4-A9 第 4 點 | lab A6000 | 尚無判定。 | `groups_v2`：559 條／226 組（去 OPPORTUNITY）；開跑檢查全部通過。 | [`S7_SRC_RERUN/`](stage7/agents/S7_SRC_RERUN/)；[`groups_v2.csv`](stage4/data_manifests/groups_v2.csv) | 進行中（預計 12-16） |
+| S7-來源隔離重跑 | 以 `groups_v2` 重跑 Phase 1 選擇、P2、ROUTE、SERIES、LEN、MSAD、OE。 | P4-A8 B、P4-A9 第 4 點 | lab A6000 | 主分析 **`P4_POSITIVE_SMALL`**（與原判定並列，不取代）；原分組的增益大多來自同源洩漏。 | 559 條／226 組：ROUTE − P2 `+.0161 [+.0006,+.0320]`；− SERIES `+.0057 [−.0143,+.0255]`；− MSAD-Vote `+.0061`；− LEN `+.0037`；− B0 `+.0103`（後四者跨零）；− OE `+.0327 [+.0065,+.0581]`；MSAD-Vote − B0 `+.0042`。 | [`main_formal/`](stage7/agents/S7_SRC_RERUN/main_formal/)；[`groups_v2.csv`](stage4/data_manifests/groups_v2.csv) | 主分析完成；代理版進行中 |
 
 審查紀錄：[`S7_P2_P3_P4_INDEPENDENT_REVIEW_55bf91a.md`](stage7/agents/S7_AUDIT/S7_P2_P3_P4_INDEPENDENT_REVIEW_55bf91a.md)、[`S7_REVIEW_FOLLOWUP_3d9ea80.md`](stage7/agents/S7_AUDIT/S7_REVIEW_FOLLOWUP_3d9ea80.md)、[`S7_REVIEW_FOLLOWUP_2_73d276d.md`](stage7/agents/S7_AUDIT/S7_REVIEW_FOLLOWUP_2_73d276d.md)；回覆：[`S7_REVIEW_RESPONSE_a63476b.md`](stage7/agents/S7_AUDIT/S7_REVIEW_RESPONSE_a63476b.md)、[`S7_REVIEW_RESPONSE_2_859d68d.md`](stage7/agents/S7_AUDIT/S7_REVIEW_RESPONSE_2_859d68d.md)。
 
