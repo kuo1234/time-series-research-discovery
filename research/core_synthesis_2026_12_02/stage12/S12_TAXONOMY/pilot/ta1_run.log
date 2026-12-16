@@ -1,0 +1,33 @@
+pilot TSBADU::387_UCR_id_85_Environment_tr_2046_1st_5549 0.0 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 142593750, 'b0_pairs': 848981250} 5.011055340059102
+pilot TSBADU::419_UCR_id_117_Facility_tr_3000_1st_6168 0.0 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 374787450, 'b0_pairs': 1895501250} 8.407723380252719
+pilot TSBADU::496_UCR_id_194_Environment_tr_2046_1st_5391 0.0 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 142593750, 'b0_pairs': 848981250} 4.456307485699654
+pilot TSBADU::780_YAHOO_id_230_Synthetic_tr_500_1st_893 0.0 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 2460150, 'b0_pairs': 13770000} 0.47328039072453976
+pilot TSBADU::797_YAHOO_id_247_Synthetic_tr_500_1st_893 0.0 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 2460150, 'b0_pairs': 13770000} 0.45479445811361074
+pilot TSBADU::806_YAHOO_id_256_Synthetic_tr_500_1st_893 0.0 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 2734200, 'b0_pairs': 13770000} 0.4543410511687398
+pilot UCR2021::001_UCR_Anomaly_DISTORTED1sddb40_35000_52000_52620 0.0 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 17367972300, 'b0_pairs': 88543428750} 312.4370332490653
+pilot UCR2021::048_UCR_Anomaly_DISTORTEDTkeepFifthMARS_3500_5988_6085 0.0 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 306402300, 'b0_pairs': 1667688750} 7.55208332836628
+pilot UCR2021::081_UCR_Anomaly_DISTORTEDresperation3_45000_158250_158251 0.0 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 47954101050, 'b0_pairs': 239810979375} 910.0198456067592
+pilot UCR2021::189_UCR_Anomaly_resperation3_45000_158250_158251 0.0 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 47954101050, 'b0_pairs': 239810979375} 1186.413870359771
+pilot UCR2021::234_UCR_Anomaly_mit14157longtermecg_18913_24600_24601 0.0 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 24834357450, 'b0_pairs': 124158318750} 410.3919141655788
+toy {'B0': 0.41370415687561035, 'SAMEPOS': 0.46181079745292664, 'PHASE': 0.4674976170063019, 'RAND': 0.44722211360931396} {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 622856250, 'b0_pairs': 3151406250}
+shape 5 UCR2021::001_UCR_Anomaly_DISTORTED1sddb40_35000_52000_52620 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 3299884650, 'b0_pairs': 16825320000} 54.367224850691855
+shape 13 UCR2021::002_UCR_Anomaly_DISTORTED2sddb40_35000_56600_56900 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 3299884650, 'b0_pairs': 16825320000} 54.023502388969064
+shape 21 UCR2021::003_UCR_Anomaly_DISTORTED3sddb40_35000_46600_46900 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 3299884650, 'b0_pairs': 16825320000} 53.515032486990094
+shape 29 UCR2021::004_UCR_Anomaly_DISTORTEDBIDMC1_2500_5400_5600 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 14964750, 'b0_pairs': 60243750} 0.8928831210359931
+shape 37 UCR2021::005_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature1_4000_5391_5392 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 30375000, 'b0_pairs': 179212500} 1.6139978701248765
+shape 45 UCR2021::006_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature2_4000_5703_5727 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 30375000, 'b0_pairs': 179212500} 1.593267503194511
+shape 53 UCR2021::007_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature3_4000_6520_6544 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 30375000, 'b0_pairs': 179212500} 1.588642017915845
+shape 61 UCR2021::008_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature4_4000_5549_5597 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 30375000, 'b0_pairs': 179212500} 1.5836893506348133
+shape 69 UCR2021::009_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature5_4000_4852_4900 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 30375000, 'b0_pairs': 179212500} 1.5830771829932928
+shape 77 UCR2021::010_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature6_4000_6006_6054 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 30375000, 'b0_pairs': 179212500} 1.6040185103192925
+shape 85 UCR2021::011_UCR_Anomaly_DISTORTEDECG1_10000_11800_12100 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 280463850, 'b0_pairs': 1287900000} 6.304379289969802
+shape 93 UCR2021::012_UCR_Anomaly_DISTORTEDECG2_15000_16000_16100 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 626052600, 'b0_pairs': 3001657500} 12.052718481048942
+shape 101 UCR2021::013_UCR_Anomaly_DISTORTEDECG3_15000_16000_16100 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 614775150, 'b0_pairs': 3001657500} 11.91632519569248
+shape 109 UCR2021::014_UCR_Anomaly_DISTORTEDECG3_8000_17000_17100 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 159745950, 'b0_pairs': 810101250} 4.389323898591101
+shape 117 UCR2021::015_UCR_Anomaly_DISTORTEDECG4_5000_16800_17100 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 58248450, 'b0_pairs': 296257500} 2.2797192353755236
+shape 125 UCR2021::016_UCR_Anomaly_DISTORTEDECG4_5000_16900_17100 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 58337550, 'b0_pairs': 296257500} 2.1781140891835093
+shape 133 UCR2021::017_UCR_Anomaly_DISTORTEDECG4_5000_17000_17100 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 58337550, 'b0_pairs': 296257500} 2.1934020929038525
+shape 141 UCR2021::018_UCR_Anomaly_DISTORTEDECG4_8000_17000_17100 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 159745950, 'b0_pairs': 810101250} 4.327734488062561
+shape 149 UCR2021::019_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z1_5000_6168_6212 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 58385700, 'b0_pairs': 296257500} 2.251316043548286
+shape 157 UCR2021::020_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z2_5000_7175_7388 {'phase_fallback': 0, 'rand_fallback': 0, 'phase_pairs': 58385700, 'b0_pairs': 296257500} 2.1896231761202216
+DONE

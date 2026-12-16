@@ -19,3 +19,11 @@
 - **重要發現：B0 的近鄰比對沒有位置限制。** `patch_distance_matrix` 讓每個 query patch 和參考窗的**全部 225 個 patch** 算 cosine、取最大相似度；PCW 只依位置置中，不限制比對位置。所以 B0 在窗內完全不看「這個形狀出現在哪裡」，順序交換（A C B D）的每一段都能在參考窗的任何位置找到相似 patch。
 - **因此這次的 PHASE 只限制了窗起點的相位，沒有限制 patch 層級的相位**，對 Owner 提的相位感知比對是很弱的測試；合成交換測試的差異也小（交換區最高分 B0 .414、PHASE .465、RAND .414）。
 - 判讀：這 8 件漏報以 SHORT 為主，沒有觀察到相位限制救回 CYCLE 或 LONG；但真正的「patch 層級相位感知」還沒測。
+
+## 2026-12-16 T-A1：patch 層級的相位感知比對（`S12_TAXONOMY/pilot/PATCH_PHASE_REPORT.md`；kuo；只描述）
+- 每個 query patch 可比對的參考 patch：B0 = 全部 225 個位置；PATCH-SAMEPOS = 同一位置；PATCH-PHASE = 週期相位 ±10%；PATCH-RAND = 隨機抽與 PATCH-PHASE 同數量。
+- **8 件 B0 漏報**：B0 0/8、SAMEPOS 0/8、**PHASE 1/8**（UCR 048，SHORT）、RAND 0/8；PHASE 另外丟掉 1 件 B0 本來命中的事件（419，CYCLE）。沒有救回任何 CYCLE 或 LONG。
+- **SHAPE 注入（一個週期時間反轉，20 條）平均 AUC**：B0 .973、SAMEPOS .925、**PHASE .975**、RAND .967；PHASE 對 B0 11 勝 6 負；B0 在 17/20 條已 ≥ .95。
+- **合成交換**，交換週期內的最高分：B0 .414、SAMEPOS .462、**PHASE .468**、RAND .447。
+- **判讀**：只限同位置會變差；相位限制勝過同數量的隨機子集，但相對 B0 的增益很小。B0 對「一個週期內順序反轉」本來就抓得很好（AUC .97），因為反轉後的形狀在整條序列中本來就找不到；相位感知比對沒有補到 CYCLE／LONG 的缺口。
+- 偏離：小試驗的 token 已刪，依同流程重新編碼（B0 點分數與 Stage 7 store 逐點相同）；PATCH-RAND 的抽樣單位與未定細節已記錄；三組用不同的亂數流。
