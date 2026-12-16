@@ -205,5 +205,10 @@
 - **啟動更正**：首次 CPU 啟動因 E archive 相對路徑錯置立即終止，發生在標籤讀取與計分之前；路徑已修正，待重跑。GB10 的 SHORT GPU 工作仍在執行，未干預。
 - **第二次前置檢查更正**：路徑修正後，舊 E 表列數斷言誤收其他系統臂，於標籤讀取前中止；現只比對 B0／mean+W6，並新增篩選回歸測試。尚無新指標。
 - **探索結果**（`S12_X/CALIBRATION/REPORT.md`）：第三次 CPU 重播 77 列通過逐點 archive SHA，B0／Z50 的選窗、命中、AP、VUS-PR 逐件精確重現 Part E。Z50 5/11、相對 B0 組等權 +16.67 pp、救回 #387／#806、零流失；固定 B0:W6=25:75 的 Z25 為 6/11、另救 #048、零流失。Rank 等權 4/11；split-half KS 可靠度權重 20.6%–26.2%，ZR／RR 皆回到 B0 的 3/11。AP／VUS、正常負擔、限制與 FP16 外推界線見報告。這些是 11 條已曝光探索，無 CI、不選 Part V 權重。
+- **Z25 防誤用**：25:75 是看過同一批 Part E 11 條結果後才固定的敏感度臂；即使在 CALIBRATION 重播前登記，也不是獨立理由，不能作為 Part V 追加候選規則。
 - **03:10 CST 狀態**：SHORT（PID 2051707）與 LAYER（PID 2165828）仍在 kuo GPU 執行，尚無最終報告；未干預。Part V COST 試跑及 V 指標都尚未啟動，待 GPU 可用後先按預登記完成不看標籤的成本試跑。
-- **03:15 CST PREFIX 查核**：原記錄位置 `~/explore_2612/S12_PREFIX/` 已不存在，PID 225129／225608 均不存在，也未見 PREFIX 程序或最終報告；未重啟。需要原執行者確認結果是否已移走或清理。
+- **03:15 CST PREFIX 查核（更正前誤判）**：本次誤連到 kuo 主機，而非 lab；所以先前寫下的目錄／PID 不存在結論無效，詳見 03:19 更正。
+- **03:15 CST GPU 狀態**：SHORT PID 2051707 與 LAYER worker PID 2220001（wrapper PID 2219857）當時仍在執行；未干預。
+- **Z25 防誤用**：25:75 是看過同一批 Part E 11 條結果後才固定的探索敏感度臂，不是 Part V 追加候選規則。
+- **03:19 CST PREFIX（lab）更正**：`ssh lab` 核實 `~/explore_2612/S12_PREFIX/` 存在；`run.sh` PID 225129、`run_f2pref.sh` PID 232137 均存活，`exit.status` 尚未產生，尚無最終 `REPORT.md`。先前「消失」結論撤回。依 owner 更新：首輪 559/559、第二輪 GPU_DONE，03:00 CST 起 CPU metrics；之後 `metrics.py check`，再跑 F2-PREF GPU。repo 副本在 `stage12/S12_PREFIX/`；Astra 子代理負責重現修正與最終報告，我只等待，不重啟或代改。
+- **03:19 CST 續行**：已啟動背景自動重連等待，分別等待 SHORT／LAYER 報告和 lab `exit.status`。依 owner 授權開始 Part V 無標籤 COST 試跑，試跑 GPU memory fraction 上限 .25（SHORT .15、LAYER .25，總和上限 .65）；全量仍等 10:00 追加候選期限，或 SHORT／LAYER 均完成且 ADDENDUM 已提交。

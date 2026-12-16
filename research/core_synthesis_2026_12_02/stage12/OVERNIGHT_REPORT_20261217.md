@@ -47,7 +47,14 @@
 - **事實｜Part V**：尚未做 COST 計時，也未算 V 指標。兩個既有 GPU 工作仍在執行，先不競爭 GPU；`COST.md` 與計時試跑待資源可用後執行。10:00 截止時若 SHORT／LAYER 未完成，僅依固定 `PREREG_S12_FUSE_V.md` 執行，不追加候選。
 - **事實｜CALIBRATION 封存**：報告及 `out/{results,weights,summary}.csv`、`manifest.json` 均小於 5 MB；程式與輸出 SHA 已在本地核對，僅選定這些小檔進 Git，不納入逐點大檔或其他工作線產物。
 
-## 03:15 CST 補記
+## 03:15 CST 補記（稍後已更正）
 
-- **事實｜PREFIX**：重新查核原記錄位置 `~/explore_2612/S12_PREFIX/`，目錄已不存在；原 PID 225129／225608 均不存在，遠端也未見 PREFIX 執行程序或最終報告。未重啟工作；目前無法交接 PREFIX 結果，需由原執行者說明是否已移走／清理。
-- **事實｜GPU**：SHORT PID 2051707 仍在跑；LAYER PID 2165828 仍在跑。`nvidia-smi` 當下只列出 SHORT 的 6.5 GiB 配置，但不以此視為可插入工作，Part V COST 試跑仍暫緩。
+- **更正前誤判**：那次查核誤連到 kuo 而非 lab；「目錄／程序不存在」結論無效，已由下方 03:19 的 lab 查核更正。
+- **事實｜GPU**：SHORT PID 2051707、LAYER PID 2165828 仍在執行；兩者均未干預。
+
+## 03:19 CST 更正與續行
+
+- **事實｜PREFIX（lab）**：`ssh lab` 確認 `~/explore_2612/S12_PREFIX/` 存在，`run.sh` PID 225129、`run_f2pref.sh` PID 232137 存活，`exit.status` 尚未產生、最終 `REPORT.md` 尚未出現；先前連到 kuo 所得的「消失」結論撤回。依 owner 更新：第一輪 559/559，第二輪 GPU_DONE，03:00 CST 開始 CPU metrics；之後跑 `metrics.py check`，再跑 F2-PREF GPU。repo 副本為 `stage12/S12_PREFIX/`；Astra 子代理負責修重現流程並於完成時寫報告，我只等待，不重啟或代改。
+- **事實｜自動等待**：背景監看分別等待 SHORT／LAYER 的最終 `REPORT.md` 和 lab 的 `exit.status`；SSH 斷線每 300 秒自動重試，收到完成通知後再收集與審核。
+- **事實｜Part V COST**：依 owner 指示立即並行試跑；SHORT .15、LAYER .25、本試跑最多 .25，配置上限合計 .65。僅跑 5 條最長 E==0 的無標籤 W240 編碼／讀出，不讀 label、不算帶標籤指標。全量等待 10:00 追加候選期限，或 SHORT、LAYER 完成且 ADDENDUM 已提交。
+- **Z25 限定**：CALIBRATION 的 25:75 是看過這 11 條既有 Part E 結果後才固定的敏感度臂；雖先於 CALIBRATION 重播登記，仍非獨立理由，不列 Part V 追加候選。
