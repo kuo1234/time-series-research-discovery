@@ -220,7 +220,11 @@ def write_report(rows, res, p2, ctrl, dec, check, counts, flags, priors, audit):
                      f"{d['validation']:+.4f}）→ {'達到' if d['adopt'] else '未達'}門檻。")
     lines.append(f"判定：{dec['label']}。")
     lines += ["", "【推論】前綴落差主要來自正規化與 PCW 統計。參考庫的平均效應接近零，但取決於 PCW：固定全段正規化時，只換參考庫為前綴會降 0.0839；若 PCW 先換成前綴，再換參考庫反而升 0.1812。不能把三個平均效應當成可直接相加的損失。", "",
-              f"【推論】只有每窗刻度 F1 值得帶入 PR #121／#122 驗證。它仍比離線 fff 低 {-v('F1 − fff')['estimate']:.4f}，且不涵蓋冷啟動排除者。加入 L 同時改變了 F1 的分位數校準，兩者的差不能單獨歸因於 L。", "", (HERE/"METHOD.md").read_text()]
+              f"【推論】只有每窗刻度 F1 值得帶入 PR #121／#122 驗證。它仍比離線 fff 低 {-v('F1 − fff')['estimate']:.4f}，且不涵蓋冷啟動排除者。加入 L 同時改變了 F1 的分位數校準，兩者的差不能單獨歸因於 L。", "",
+              "## E==0 校準比較範圍註記（2026-12-17 收表後補記）", "",
+              "【事實】收表時執行的 `metrics.py compare`／`compare_calibrations()`，對下列四個遮罩校準目標讀取測試段標籤，並計算舊／新校準的固定候選預算召回及 `evaluate()` 指標；四者在 `S12_FUSE/L/series.csv` 均標記為 E==0：005 NAB、013 NAB、026 NAB、147 MSL。因此 `calibration.json` 及本報告四目標表中的 VUS-PR、AUC-PR、召回，是既有的 E==0 帶標籤後處理診斷，不是乾淨的 E==0 獨立驗證，也不是預登記 Part V 比較。", "",
+              "【處理】此範圍偏差在收表後才由程式路徑稽核確認；保留原始輸出，不用這四條的標籤指標作確認性證據或選臂依據。四條 F1 測試點分數重算最大差為 0，屬不需標籤的分數 parity 核對，與上述帶標籤指標分開。此次稽核只核對程式、目標 ID 與 E 欄，沒有新增讀取 E==0 標籤或計算指標；不重跑 `compare`。後續新探索仍限 E==1／合成資料，E==0 須等 Part V 條款授權。", "",
+              (HERE/"METHOD.md").read_text()]
     (HERE/"REPORT.md").write_text("\n".join(lines).rstrip()+"\n")
 
 
