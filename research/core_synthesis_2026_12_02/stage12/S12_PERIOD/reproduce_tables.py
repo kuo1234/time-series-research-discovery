@@ -72,6 +72,9 @@ def main():
         scopes.append((h, lambda r, h=h: r["half"] == h))
     for s in ("UCR", "TSB-MULTI", "TSB-SINGLE"):
         scopes.append((s, lambda r, s=s: r["stratum"] == s))
+    for h in ("dev", "validation"):
+        for s in ("UCR", "TSB-MULTI", "TSB-SINGLE"):
+            scopes.append((f"{h}/{s}", lambda r, h=h, s=s: r["half"] == h and r["stratum"] == s))
     res = table(rows, scopes)
     print("| scope | contrast | metric | n series / groups | delta [95% CI] |")
     print("|---|---|---|---|---|")
@@ -88,6 +91,10 @@ def check(res, ref, tol=1e-12):
     """
     comps = ref["comparisons"]
     bad = []
+    mine_keys = {(sc, c, m) for (sc, c, m) in res}
+    ref_keys = {(sc, c, m) for sc, cs in comps.items() for c, ms in cs.items() for m in ms}
+    for k in sorted(ref_keys - mine_keys):
+        bad.append((*k, "in results.json but not recomputed"))
     for (scope, contrast, metric), (e, lo, hi, n, g) in res.items():
         cell = comps.get(scope, {}).get(contrast, {}).get(metric)
         if cell is None:
@@ -97,8 +104,11 @@ def check(res, ref, tol=1e-12):
             bad.append((scope, contrast, metric, f"n/groups {n}/{g} vs {cell['n']}/{cell['groups']}"))
         for name, mine in (("estimate", e), ("lo", lo), ("hi", hi)):
             theirs = cell[name]
-            both_nan = (theirs is None or not math.isfinite(float(theirs))) and not math.isfinite(mine)
-            if not both_nan and abs(float(theirs) - mine) > tol:
+            t_fin = theirs is not None and math.isfinite(float(theirs))
+            m_fin = math.isfinite(mine)
+            if t_fin != m_fin:
+                bad.append((scope, contrast, metric, f"{name} finite-state differs: {mine!r} vs {theirs!r}"))
+            elif t_fin and abs(float(theirs) - mine) > tol:
                 bad.append((scope, contrast, metric, f"{name} {mine!r} vs {theirs!r}"))
     print(f"\nchecked {len(res)} cells (estimate, CI, n, groups) against results.json; "
           f"{len(bad)} mismatches")
