@@ -12,11 +12,10 @@ index={}
 expected={(r['id'],r['rep'],r['arm']):r for p in ('b_events.csv','fusion.csv') for r in csv.DictReader(open(p))}
 for r in L.rows():
     sid=r['id'];cut=int(r['train_end']);stop=int(r['T'])//60*60
-    reps=('W240','C15','W240-L6','C15-L6','W240-L12h')
-    if not all((B.OUT/L.key(sid)/f'{rep}.npz').exists() for rep in reps) or not B.run(r):
-        raise ValueError(f'incomplete v2: {sid}')
-    for rep in reps:
+    verified=B.verified_inputs(r)
+    for rep in B.REPS:
         with np.load(B.OUT/L.key(sid)/f'{rep}.npz') as f:
+            B.verify(f,verified[rep],f'{sid}/{rep}')
             st=json.loads(str(f['stats']))
             meta=B.fingerprint(f['starts'],f['refs'],st['a_arm'],st['m0'])
             pts={k[4:]:f[k].astype(float) for k in f.files if k.startswith('pts_')}

@@ -49,6 +49,39 @@ def one(r,rep):
         rows.append(dict(id=sid,rep=rep,arm=f'SOFT{l:g}',shared=st['m0'],own=scale,**{k:m[k] for k in ('AUC','VUS','hit','selected','t99_fp_points','t99_fp_per10k','false_alarms_in_budget')}))
     return rows
 
+VERSION = 'soft-own-fp32-v2'
+
+
+def cached(path, r, rep):
+    sid = r['id']
+    source = B.OUT/L.key(sid)/f'{rep}.npz'
+    want = dict(version=VERSION, npz_sha256=L.sha_file(source), id=sid, rep=rep,
+                lambdas=list(B.LAMBDAS), cut=int(r['train_end']), T=int(r['T']))
+    arms = [f'SOFT{l:g}' for l in B.LAMBDAS]
+
+    def complete(rows):
+        return (isinstance(rows, list) and len(rows)==len(arms) and
+                all(isinstance(row, dict) and (row.get('id'), row.get('rep'), row.get('arm')) ==
+                    (sid, rep, arm) for row, arm in zip(rows, arms)))
+
+    if path.exists():
+        try:
+            saved = json.loads(path.read_text())
+        except json.JSONDecodeError:
+            saved = None
+        if isinstance(saved, dict) and saved.get('inputs') == want and complete(saved.get('rows')):
+            return saved['rows']
+    t = time.time()
+    rows = one(r, rep)
+    if not complete(rows) or L.sha_file(source) != want['npz_sha256']:
+        raise ValueError(f'{source}: incomplete sensitivity or changed inputs')
+    tmp = path.with_suffix('.tmp')
+    tmp.write_text(json.dumps(dict(inputs=want, rows=rows)))
+    tmp.replace(path)
+    print(path, round(time.time()-t, 1))
+    return rows
+
+
 if __name__=='__main__':
     import encode_s7_tokens
     torch.cuda.set_per_process_memory_fraction(.25)
@@ -56,11 +89,7 @@ if __name__=='__main__':
     for r in sorted(L.rows(),key=lambda r:int(r['T'])):
         for rep in ('W240-L6','C15-L6','W240-L12h'):
             path=folder/f"{L.key(r['id'])}_{rep}.json"
-            if not path.exists():
-                t=time.time(); data=one(r,rep)
-                path.with_suffix('.tmp').write_text(json.dumps(data));path.with_suffix('.tmp').replace(path)
-                print(path,round(time.time()-t,1))
-            rows.extend(json.loads(path.read_text()))
+            rows.extend(cached(path,r,rep))
     with open('sensitivity.csv','w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
     print('done',len(rows))
