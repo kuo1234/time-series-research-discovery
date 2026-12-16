@@ -48,3 +48,8 @@
 - H-B2 若 PH10 的增益來自相位，PH10 應優於 RANDM（同數量、同窗）與 SHUF10（同數量、錯相位）；若只優於原 RAND 而不優於 RANDM，增益來自候選結構而非相位。
 - H-B3 有序比對（FIX／SHIFT／DTW）在 CYCLE 類應比 ORD-IND 更能抬高事件窗；ORD-PERM 應接近 ORD-IND（順序無關）。若 FIX ≈ PERM，代表 token 欄序資訊不足或事件不在順序上。
 - H-B4 SOFT-λ 隨 λ 增加平滑地由 B0 走向 PH 類；若 λ 小時就變差，代表 B0 的跨相位比對對正常段很重要（T-A1 的 SAMEPOS 結果支持此點）。
+
+## 審查修正紀錄（v2；事後補記，非前瞻驗證）
+先前「任何 B 結果之前」限新增 L6/OM，早期 #780 smoke 已可見。v2 以逐 15×15 median 設 Sinkhorn 溫度；SHUF0/1 各參考窗獨立置換 PH10 欄標籤，舊偏移改名 UNM0（未配平）。W240-L12h 用 FP16 來回量化後擬合 PCW，與 W240-L6 同精度。每個表示內 B0+FIX 用該表示的 unrestricted 與固定欄，各以有效前綴 median/IQR 校準，逐點 mean/max，再做相同 mean 窗政策。v2 結果獨立於先前 smoke 與試跑。
+
+追加 CPU 對照（看過 v2 後、計算之前）：為直接檢查保留原始 B0 能否減少 #419 等失去的命中，跨表示也固定 W240-L12 原始 B0 為第一支，另一支分別取各表示 OM-FIX／ORD-FIX，校準與融合如上，逐件各自排序、NMS、取 K；W240 原結果直接引用。只作已曝光探索。

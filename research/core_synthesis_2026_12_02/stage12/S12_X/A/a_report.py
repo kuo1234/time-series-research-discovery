@@ -7,7 +7,7 @@ from pathlib import Path
 
 ORDER = ['A0', 'W240_Srel', 'W240_S240',
          'C60_Srel', 'C60_SW4', 'C60_S60',
-         'C15_S60_PER1', 'C15_S60', 'C15_Srel', 'C15_SW4', 'C15_ALN', 'C15_UNION',
+         'C15_S60', 'C15_Srel', 'C15_SW4', 'C15_ALN', 'C15_UNION',
          'C7.5_S60', 'C7.5_Srel', 'C7.5_SW4', 'C7.5_ALN',
          'C5_S60', 'C5_Srel', 'C5_SW4', 'C5_ALN',
          'C3_S60', 'C3_Srel', 'C3_SW4', 'C3_ALN']
@@ -136,6 +136,31 @@ def trace(by, sid):
                   'top10% 池化 名次/命中', '參考可用'], body)
 
 
+def usable(r):
+    return r is not None and r.get('usable_ref') != '0'
+
+
+def paired_delta(by, ids, pairs):
+    """Each (arm, base) on the series where BOTH are usable; hit changes relative to base."""
+    body = []
+    for arm, base in pairs:
+        rows = [(by[s][base], by[s][arm]) for s in ids if usable(by[s].get(base)) and usable(by[s].get(arm))]
+        if not rows:
+            continue
+        same = sum(r.get('real') == b.get('real') and r.get('real') is not None for b, r in rows)
+        resc = [short(r['id']) for b, r in rows if b['hit'] == '0' and r['hit'] == '1']
+        lost = [short(r['id']) for b, r in rows if b['hit'] == '1' and r['hit'] == '0']
+        dv = [float(r['VUS'])-float(b['VUS']) for b, r in rows]
+        da = [float(r['AUC'])-float(b['AUC']) for b, r in rows]
+        fa = (sum(int(r['false_alarms_in_budget']) for b, r in rows), sum(int(b['false_alarms_in_budget']) for b, r in rows),
+              sum(int(r['budget']) for b, r in rows))
+        body.append([f'{arm} − {base}', len(rows), same, ' '.join(resc) or '0', ' '.join(lost) or '0',
+                     f'{st.mean(dv):+.4f}', f'{sum(v > 1e-3 for v in dv)}/{sum(v < -1e-3 for v in dv)}',
+                     f'{st.mean(da):+.4f}', f'{fa[0]}/{fa[2]} vs {fa[1]}/{fa[2]}'])
+    return table(['比較', '共同可評條數', '其中同一檔（別名）', '救回', '新增漏報', 'ΔVUS 平均', 'VUS 勝/負', 'ΔAP 平均',
+                  '預算內完全落在正常段的告警（臂 vs 基準）'], body)
+
+
 def stride_tables(by, ids):
     out = []
     for fam in ('W240', 'C60', 'C15', 'C7.5', 'C5', 'C3'):
@@ -164,9 +189,15 @@ def main():
     parts.append('### 融合（A7）\n\n'+per_series(by, ids, ['A0']+FUS))
     parts.append('## 臂彙總（11 條；救回與新增漏報都相對 A0；不可用＝有測試查詢窗合法參考 < 3）\n\n'
                  + summary_table(summarize(by, ids, ORDER+FUS), miss, hit))
-    parts.append('## 「W 改變、S 相同」：全部 W 在 S_rel\n\n'
-                 + summary_table(summarize(by, ids, ['W240_Srel', 'C60_Srel', 'C15_Srel', 'C7.5_Srel', 'C5_Srel', 'C3_Srel']), miss, hit))
-    parts.append('## 「W 固定、S 改變」\n\n'+stride_tables(by, ids))
+    parts.append('## 「W 改變、S 相同」：各 W 的 S_rel 臂直接減 W240_Srel（只用兩者都可評的序列）\n\n'
+                 + paired_delta(by, ids, [(f'{w}_Srel', 'W240_Srel') for w in ('C60', 'C15', 'C7.5', 'C5', 'C3')]))
+    parts.append('## 「W 固定、S 改變」：各步距減同 W 的 S60（W240 的 S60 = A0）\n\n'
+                 + paired_delta(by, ids, [('W240_Srel', 'A0'), ('W240_S240', 'A0')]
+                                + [(f'{w}_{x}', f'{w}_S60') for w in ('C60', 'C15', 'C7.5', 'C5', 'C3')
+                                   for x in ('Srel', 'SW4', 'ALN', 'UNION') if x != 'UNION' or w == 'C15']))
+    parts.append('## 相對 A0 的配對（只用兩者都可評的序列）\n\n'
+                 + paired_delta(by, ids, [(a, 'A0') for a in ORDER[1:]+FUS]))
+    parts.append('## 「W 固定、S 改變」（舊版彙總，相對 A0，僅供參考）\n\n'+stride_tables(by, ids))
     for sid in ids+[s for s in by if s.startswith('UCR2021::134')]:
         if short(sid) in ('#387', '#419', '#496', '#189', '#081', '#806', '#797', '#048', '#134'):
             parts.append(f'## 逐步追蹤 {short(sid)}（point → pooling → rank → NMS → budget）\n\n'+trace(by, sid))
@@ -183,7 +214,7 @@ def main():
             f['sec'] += m['encode_seconds']
             f['bytes'] += m.get('bytes') or 0
         parts.append('## 編碼成本與快取\n\n'+table(['家族', '編碼窗數', '編碼秒（渲染+CLIP）', '窗/秒', '快取 dtype', '快取 GB'],
-            [[k, v['n'], f"{v['sec']:.0f}", f"{v['n']/max(v['sec'], 1e-9):.1f}", v['dtype'], f"{v['bytes']/2**30:.2f}"] for k, v in fam.items()]))
+            [[k, v['n'], f"{v['sec']:.0f}", f"{v['n']/max(v['sec'], 1e-9):.1f}", v['dtype'], ('0（已刪）' if v['dtype'] == 'deleted' else f"{v['bytes']/2**30:.2f}")] for k, v in fam.items()]))
     Path('a_tables.md').write_text('\n\n'.join(parts)+'\n')
     js = {arm: {k: v for k, v in d.items()} for arm, d in summarize(by, ids, ORDER+FUS).items()}
     Path('a_summary.json').write_text(json.dumps(js, indent=1, ensure_ascii=False))

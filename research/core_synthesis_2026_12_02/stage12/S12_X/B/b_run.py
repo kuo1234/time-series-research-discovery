@@ -21,12 +21,14 @@ import xlib as L               # noqa: E402
 from a_eval import resolve     # noqa: E402
 
 HARNESS = Path(s4.__file__).parent
-OUT = L.X/'B/out'
+OUT = L.X/'B/out_v2'
+VERSION = 'B-v2-20261216'  # after LUNA_CODE 1 + CODEX 7: pair-local Sinkhorn, matched SHUF, UNM, L12h
 QB = 16  # same query chunk as A (cuBLAS shapes identical -> bitwise B0 parity)
 DELTAS = (.05, .10, .20, .30)
 LAMBDAS = (0., .25, .5, 1., 2., 4.)
 RANDM_SEEDS = (0, 1, 2)
-SHUF_SEEDS = (0, 1)
+SHUF_SEEDS = (0, 1)   # matched: per-reference-window permutation of PH10 column labels
+UNM_SEEDS = (0,)      # unmatched negative control: random phase offset per reference window
 SEED = 202712162000
 ORDERED = tuple(f'{p}{m}' for p in ('ORD-', 'OM-') for m in ('IND', 'FIX', 'SHIFT', 'DTW', 'PERM'))
 COLX = ('ORD-COLX30', 'OM-COLX30')
@@ -35,7 +37,7 @@ COLX = ('ORD-COLX30', 'OM-COLX30')
 def arm_names():
     return (['B0', 'SAMEPOS', 'SAMECOL'] + [f'PH{int(d*100):02d}' for d in DELTAS] + ['OVL']
             + [f'SOFT{l:g}' for l in LAMBDAS] + [f'RANDM{s}' for s in RANDM_SEEDS] + ['RANDO']
-            + [f'SHUF{s}' for s in SHUF_SEEDS])
+            + [f'SHUF{s}' for s in SHUF_SEEDS] + [f'UNM{s}' for s in UNM_SEEDS])
 
 
 def reduce(d, valid):
@@ -164,11 +166,13 @@ def score_rep(sid, rep, feats, starts, refs, W, p, m0, extra):
     ordinfo = {a: np.empty((n, 3), np.float32) for a in ORDERED}
     st = dict(fallback={}, empty_patch={}, valid_frac={}, hist_ph10=np.zeros(16, np.int64),
               hist_ph10_test=np.zeros(16, np.int64))
-    hist = {a: np.zeros(16,np.int64) for a in names+list(ORDERED+COLX)}
+    hist = {a: np.zeros(16, np.int64) for a in names if a not in ('B0', 'SAMEPOS', 'SAMECOL') and not a.startswith('SOFT')}
     vf = {a: [] for a in names}
     seed = SEED+zlib.crc32((sid+rep).encode())
     rng = np.random.default_rng(seed)
-    shuf = {s: torch.as_tensor(rng.uniform(0, p, R), device='cuda') for s in SHUF_SEEDS}
+    perm = {s: torch.as_tensor(rng.permuted(np.tile(np.arange(15), (R, 1)), axis=1), device='cuda')
+            for s in SHUF_SEEDS}
+    unm = {s: torch.as_tensor(rng.uniform(0, p, R), device='cuda') for s in UNM_SEEDS}
     qtest = starts+W > extra['cut']
     cols = torch.arange(225, device='cuda') % 15
     # fixture 'fixed column': cosine between row-mean column features (PCW tokens)
@@ -186,8 +190,10 @@ def score_rep(sid, rep, feats, starts, refs, W, p, m0, extra):
         masks = {f'PH{int(d*100):02d}': (dph <= d+1e-9) & lg for d in DELTAS}
         masks['OVL'] = (dph < W/(15*p)-1e-9) & lg if W/(15*p) < .5 else lg.expand_as(dph)
         cnt = masks['PH10'].sum(-1)                                                                      # [Q,15,R]
-        for s in SHUF_SEEDS:
-            masks[f'SHUF{s}'] = (dphase(sq, sr+shuf[s], W, p) <= .10+1e-9) & lg
+        for s in SHUF_SEEDS:   # same per-(query column, reference window) count as PH10, wrong columns
+            masks[f'SHUF{s}'] = masks['PH10'].gather(-1, perm[s][None, None].expand(Q, 15, R, 15))
+        for s in UNM_SEEDS:
+            masks[f'UNM{s}'] = (dphase(sq, sr+unm[s], W, p) <= .10+1e-9) & lg
         g = torch.Generator(device='cuda').manual_seed(seed+q0)
         for s in RANDM_SEEDS:
             keys = torch.rand(dph.shape, generator=g, device='cuda')
@@ -203,15 +209,9 @@ def score_rep(sid, rep, feats, starts, refs, W, p, m0, extra):
         for a,histogram in hist.items():
             if a in masks:
                 count = masks[a].sum(-1)
-                if a.startswith('RANDM'):
-                    assert torch.equal(count,cnt)
+                if a.startswith(('RANDM', 'SHUF')):
+                    assert torch.equal(count, cnt)
                 histogram += torch.bincount(count[(legal[:,None,:]&tq).expand_as(count)],minlength=16).cpu().numpy()
-            elif a != 'RANDO':
-                histogram[1 if a in ('SAMEPOS','SAMECOL') or a.endswith('-FIX') else 15] += denom
-        # DTW is constrained to the diagonal band before joint path selection.
-        for a in ('ORD-DTW','OM-DTW'):
-            hist[a][15] -= denom
-            hist[a][3:6] += denom//15*np.array([2,2,11])
         # RANDO: patch-level Bernoulli with expected count = PH10 allowed (window, patch) pairs
         nleg = legal.sum(-1).clamp(min=1).float()                                                       # [Q]
         prob = (15*cnt.sum(-1).float()/(nleg[:, None]*225)).clamp(max=1)                                 # [Q,15]
@@ -282,6 +282,13 @@ def score_rep(sid, rep, feats, starts, refs, W, p, m0, extra):
     return grids, ordinfo, st
 
 
+def config():
+    return dict(DELTAS=DELTAS, LAMBDAS=LAMBDAS, RANDM_SEEDS=RANDM_SEEDS, SHUF_SEEDS=SHUF_SEEDS, UNM_SEEDS=UNM_SEEDS,
+                SEED=SEED, QB=QB, RB=L.RB, sinkhorn='eps=0.05*median per 15x15 matrix, 50 iters',
+                shuf='per-reference-window permutation of PH10 column labels',
+                unm='random phase offset U[0,P0) per reference window (count not matched)')
+
+
 def points_of(rep, grids, starts, T, W):
     if rep.startswith('W240'):
         b0.W = 240
@@ -299,9 +306,20 @@ def run(r):
     aplan = json.loads(pp.read_text())
     done = True
     for rep, aname, layer in (('W240', 'A0', 'L12'), ('C15', 'C15_Srel', 'L12'),
-                              ('W240-L6', 'A0', 'L6'), ('C15-L6', 'C15_Srel', 'L6')):
+                              ('W240-L6', 'A0', 'L6'), ('C15-L6', 'C15_Srel', 'L6'), ('W240-L12h', 'A0', 'L12h')):
         path = od/f'{rep}.npz'
         if path.exists():
+            with np.load(path) as f:
+                old = json.loads(str(f['stats']))
+            mp = L.CACHE/L.key(sid)/(('L6_' if layer == 'L6' else '')+('W240' if rep.startswith('W240') else 'C15')+'.json')
+            digest = L.sha_file(mp.with_suffix('.npy'))
+            if digest != json.loads(mp.read_text())['sha256']:
+                raise ValueError(f'{mp}: cache SHA mismatch')
+            want = dict(version=VERSION, config=json.loads(json.dumps(config())), token_sha=digest,
+                        id=sid, rep=rep, layer=layer, P0=p)
+            bad = [k for k, v in want.items() if old.get(k) != v]
+            if bad:
+                raise ValueError(f'{path}: stale output ({bad}); refuse to mix versions')
             continue
         real = resolve(aplan, aname)
         if real is None:
@@ -320,11 +338,17 @@ def run(r):
         W = ast['W']
         tok = np.load(L.CACHE/L.key(sid)/f'{fam}.npy', mmap_mode='r')
         cst = np.load(L.CACHE/L.key(sid)/f'{fam}_starts.npy')
-        assert tok.dtype == (np.float32 if layer == 'L12' else np.float16)
+        assert tok.dtype == (np.float16 if layer == 'L6' else np.float32)
+        tsha = json.loads((L.CACHE/L.key(sid)/f'{fam}.json').read_text())['sha256']
+        if L.sha_file(mp.with_suffix('.npy')) != tsha or L.hashlib.sha256(cst.tobytes()).hexdigest() != json.loads(mp.read_text())['starts_sha']:
+            raise ValueError(f'{mp}: invalid cache')
         idx = np.searchsorted(cst, starts)
         assert np.array_equal(cst[idx], starts)
         with tempfile.TemporaryDirectory(dir=L.X/'scratch') as td:
-            feats = b0.fit_pcw_official(np.asarray(tok[idx], dtype=np.float32), harness_dir=HARNESS,
+            raw = np.asarray(tok[idx], dtype=np.float32)
+            if layer == 'L12h':     # same-precision control for the FP16 L6 cache
+                raw = raw.astype(np.float16).astype(np.float32)
+            feats = b0.fit_pcw_official(raw, harness_dir=HARNESS,
                                         scratch_dir=Path(td))
             m0 = float(np.median(agrid))
             grids, ordinfo, st = score_rep(sid, rep, feats, starts, refs, W, p, m0, dict(cut=cut))
@@ -333,7 +357,7 @@ def run(r):
         if layer == 'L12':
             assert np.array_equal(grids['B0'], agrid), 'B0 grid differs from workstream A'
             assert np.array_equal(np.nan_to_num(pts['B0'], nan=-9), np.nan_to_num(apts, nan=-9))
-        st.update(id=sid, rep=rep, layer=layer, m0_source='A L12 grid median', a_arm=real, W=W, S=ast['S'], P0=p, m0=m0, n_views=int(len(starts)),
+        st.update(version=VERSION, config=config(), token_sha=tsha, id=sid, rep=rep, layer=layer, m0_source='A L12 grid median', a_arm=real, W=W, S=ast['S'], P0=p, m0=m0, n_views=int(len(starts)),
                   n_refs=int(len(refs)), seconds=time.monotonic()-t,
                   token_cache=str(L.CACHE/L.key(sid)/f'{fam}.npy'))
         L.save_npz(path, **{'pts_'+a: v for a, v in pts.items()}, **{'grid_'+a: g.astype(np.float16) for a, g in grids.items()},
