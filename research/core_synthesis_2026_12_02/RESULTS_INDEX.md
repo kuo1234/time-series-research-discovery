@@ -2,7 +2,7 @@
 
 > 本索引依目前分支可讀的日誌、預登記、報告整理；數字照錄來源，不重新計算。狀態反映文件所記錄的進度，不代表本索引另行檢查遠端程序。
 
-## 目前的結論（2026-12-15）
+## 目前的結論（2026-12-16）
 
 - **Stage 7 主方法線**（586 條／286 組的巢狀外折；已曝光 DEV）：
   - Phase 1 零樣本組合 `NO_ZERO_SHOT_GAIN`（最終組合 B0）；
@@ -16,6 +16,8 @@
   - UCR 上逐欄權重反而有害；
   - 機制拆解顯示，增益主要來自「權重變化 × 各專家平均分數」這一項，而不是權重與當下訊號的交互作用。
 - **來源分組有洩漏，重跑後增益大幅縮小**：SMD 與 Exathlon 的同源序列跨折。以來源隔離的 `groups_v2` 重跑後，ROUTE − P2 從 `+.0403` 降到 `+.0161 [+.0006,+.0320]`（`P4_POSITIVE_SMALL`）；ROUTE − SERIES 從 `+.0336` 降到 `+.0057`（跨零），「逐欄勝過整序列」的證據消失；MSAD-Vote − B0 從 `+.0314` 降到 `+.0042`（跨零）。
+- **Stage 6 ALIGN**：`ALIGN_NO_GAIN`（估計的時間對齊不比不對齊或刻意錯位更有用）。
+- **Stage 12（目前方向，issue #122）**：依週期定窗長沒有優勢（`NO_PERIOD_ADVANTAGE`）；只用前綴當參考與統計量掉 `.207`（`PREFIX_PENALTY_LARGE`）。研究問題改為時間結構感知（相位、轉換、週期長度），正在做漏報分類小試驗。
 - **EDB：BLOCKED，保持封存**。沒有任何路徑滿足 A8 的條件 (a)–(c)；P4-ROUTE 只差 UCR 守衛（CI 下界 −.054，門檻 > −.05）。
 - **外部確認**：目前沒有足夠的獨立資料。3W 與 CARE 都不足；+.03 的效應約需 150 個獨立來源。
 - **探索支線都沒有正向證據**：
@@ -102,6 +104,15 @@
 | S11-PHASE | 多相位一致性：用其餘相位預測被遮住的欄差。 | `STOP_NO_ROBUST_GAIN`。 | 欄寬 16 的反問題只在相位 0 穩健勝過零差。 | [`S11_PHASE/REPORT.md`](stage11/S11_PHASE/REPORT.md) | 完成（#117） |
 | S11-TF | 時頻候選能否救回全漏事件。 | 沒有正向證據。 | 驗證半 CWT − ROUTE 召回 `−.243 [−.309,−.181]`。 | [`S11_TF/REPORT.md`](stage11/S11_TF/REPORT.md) | 完成（#120） |
 | S11-IDEAS | 視覺表示表達不了的異常類型（開放構想）。 | `STOP_DO_NOT_ADVANCE`。 | 最好的構想（尺度污染）與 S7 T10 相近；DEV 分數檔只對上 167/511 條。 | [`S11_IDEAS/IDEAS.md`](stage11/S11_IDEAS/IDEAS.md) | 完成 |
+
+### Stage 12 — 時間結構感知與 PR #121 前置檢查（已曝光 DEV；groups_v2 559 條／226 組；只在測試段評分）
+
+| 代號 | 目的（一句話） | 預登記 | 主機 | 判定 | 關鍵數字（含 CI） | 主要檔案 | 狀態 |
+|---|---|---|---|---|---|---|---|
+| S12-PERIOD | 依週期定窗長能否勝過固定 240；只用前綴當參考的代價。 | [`PREREG_S12_PERIOD.md`](stage12/PREREG_S12_PERIOD.md) | lab A6000 | `NO_PERIOD_ADVANTAGE`、`PREFIX_PENALTY_LARGE` | PERk − FIX240 `+.0039 [−.0053,+.0144]`；PER1 − FIX240 `−.0135`；FIX240-PREF − FIX240 `−.2070 [−.2502,−.1651]`；可靠週期 460/559。 | [`REPORT.md`](stage12/S12_PERIOD/REPORT.md)；[`series.csv`](stage12/S12_PERIOD/series.csv)；[`POINT_SCORES.md`](stage12/S12_PERIOD/POINT_SCORES.md) | 完成 |
+| S12-PROBES P2/P3 | 測試段超出前綴範圍的比例；週期切換規則的敏感度。 | [`PREREG_S12_PROBES.md`](stage12/PREREG_S12_PROBES.md) | lab CPU | 描述性 | 超出範圍：正常點 `21%`（TSB-MULTI `26%`、UCR `4.5%`）；切換：3 輪／5% 回彈 `13.7%` → 10 輪／20% `~1%`。 | [`S12_PROBES/REPORT.md`](stage12/S12_PROBES/REPORT.md) | 完成 |
+| S12-PROBES P1/P4 | 線上逐點分數（右邊緣、發布延遲）；合成能力矩陣（8 種注入 × 6 個專家）。 | 同上 | lab GPU | 尚無判定 | P4 的 CPU 部分：SCALE 偵測率 LEFT-MP `83.7%`、T `72.5%`、D `0.3%`。 | [`S12_PROBES/`](stage12/S12_PROBES/) | 進行中 |
+| S12-TAXONOMY 小試驗 | B0 漏掉的事件屬於哪種時間結構；相位感知比對 PHASE 與同候選數隨機對照 RAND。 | [`PREREG_S12_TAXONOMY.md`](stage12/PREREG_S12_TAXONOMY.md)（小試驗 11 條） | kuo | 尚無判定 | — | `stage12/S12_TAXONOMY/pilot/` | 進行中（#122） |
 
 ## 舊 PR 核對（唯讀）
 

@@ -21,7 +21,7 @@ flowchart LR
 
 Phase 2 以 Phase 1 為基礎；Phase 3 與 P4 都以 Phase 2 為比較對象。EDB 依凍結的選擇表（順序 P3-RANK → P3-PATH → P4-ROUTE → P2 → P1）最多評估一個系統。
 
-## 目前狀態（2026-12-15）
+## 目前狀態（2026-12-16）
 
 586 條序列／286 個來源組的巢狀外折估計，組等權、組級 bootstrap；全部在已曝光的 DEV 上。
 
@@ -34,6 +34,7 @@ Phase 2 以 Phase 1 為基礎；Phase 3 與 P4 都以 Phase 2 為比較對象。
 | P4-ROUTE+PT 逐點專家 | `P4_NO_GAIN` | ROUTE+PT − ROUTE `−.0035 [−.0119, +.0047]` |
 | MSAD 公平復現（P4-A5） | `COMPARABLE_TO_MODEL_SELECTION` | ROUTE − MSAD-Vote `+.0166 [−.0084, +.0420]`；ROUTE − OE `+.0691` |
 | **來源隔離重跑（P4-A8 B）** | **`P4_POSITIVE_SMALL`**（與原判定並列）；含 OPPORTUNITY 的代理分組版為 `P4_NO_GAIN`（ROUTE − P2 `+.0100 [−.0045, +.0250]`） | 559 條／226 組：ROUTE − P2 `+.0161 [+.0006, +.0320]`；ROUTE − SERIES `+.0057`、− MSAD-Vote `+.0061`、− B0 `+.0103`、− LEN `+.0037`（都跨零）；− OE `+.0327` |
+| ALIGN 時間對齊配對（Stage 6） | `ALIGN_NO_GAIN` | C-align − C-full `+.0012 [−.0030, +.0059]`；C-align − C-misalign `+.0024` |
 | **EDB** | **BLOCKED，保持封存** | 沒有路徑滿足 (a)–(c)；P4-ROUTE 只差 UCR 守衛（CI 下界 −.054，門檻 > −.05） |
 
 **重要：原分組的結果被同源洩漏高估**
@@ -45,8 +46,37 @@ Phase 2 以 Phase 1 為基礎；Phase 3 與 P4 都以 Phase 2 為比較對象。
 
 在來源隔離下，ROUTE 只小幅勝過 P2 與簡單平均 OE；相對 B0、MSAD-Vote、LEN、SERIES 都沒有可辨識的差異。原分組上的機制分析（拆解、等權、局部對應）都是在洩漏的折上做的，解讀時要一併打折。
 
-**進行中**
-- **外部確認**：目前沒有足夠的獨立資料；+.03 的效應約需 150 個獨立來源。
+## 目前方向：時間結構感知（Stage 12，issue #122）
+
+ViT4TS++ 的學習式讀出在來源隔離後沒有穩健增益，因此研究問題改為：**如何讓視覺時序異常偵測模型，具備週期內與跨週期的時間結構感知？** 做法不是增加模型，而是把異常判斷拆成三種時間結構證據，看 ViT4TS 缺的是哪一種。完整計畫在 [issue #122](https://github.com/kuo1234/time-series-research-discovery/issues/122)，前身的自適應觀測窗計畫在 Draft PR #121。
+
+```mermaid
+flowchart TD
+    X[原始時間序列] --> PT[Phase Tracker<br/>P₀、相位、時間偏移]
+    X --> CLIP[凍結 CLIP<br/>patch token]
+    PT --> I[Intra-cycle<br/>相位感知 Memory]
+    CLIP --> I
+    PT --> J[Inter-cycle<br/>Transition Memory]
+    CLIP --> J
+    PT --> K[Duration<br/>週期長度]
+    X --> D[D 局部數值]
+    I --> F[各分支獨立校準後融合]
+    J --> F
+    K --> F
+    D --> F
+    PT -. 無可靠週期 .-> B0[回退 B0]
+    B0 --> F
+```
+
+**前置檢查（已曝光 DEV）**
+| 檢查 | 結果 |
+|---|---|
+| S12-PERIOD：依週期定窗長 vs 固定 240 | `NO_PERIOD_ADVANTAGE`：PERk − FIX240 `+.0039 [−.0053, +.0144]` |
+| S12-PERIOD：只用前綴當參考與統計量 | `PREFIX_PENALTY_LARGE`：`−.2070 [−.2502, −.1651]` |
+| S12-PROBES P2：測試段超出前綴範圍 | 正常點 21%（TSB-MULTI 26%、UCR 4.5%） |
+| S12-PROBES P3：週期切換規則 | 寬鬆規則的切換大多是估計抖動；收緊後切換少約 90% |
+
+**進行中**：S12-PROBES 的 P1（線上逐點分數）與 P4（合成能力矩陣的視覺專家）；漏報分類小試驗（11 條，附相位感知比對 PHASE 與同候選數的隨機對照 RAND）。
 
 逐項實驗的目的、預登記、判定與檔案請見 [結果索引](research/core_synthesis_2026_12_02/RESULTS_INDEX.md)。
 
@@ -70,6 +100,7 @@ Phase 2 以 Phase 1 為基礎；Phase 3 與 P4 都以 Phase 2 為比較對象。
 | [`stage8/`](research/core_synthesis_2026_12_02/stage8/) | 不改動 Phase 1–3 主契約的探索支線；[`STAGE8_LOG.md`](research/core_synthesis_2026_12_02/stage8/STAGE8_LOG.md)、[`agents/S8_VLM/`](research/core_synthesis_2026_12_02/stage8/agents/S8_VLM/)、[`agents/S8_DIRA/`](research/core_synthesis_2026_12_02/stage8/agents/S8_DIRA/)。 |
 | [`stage9/`](research/core_synthesis_2026_12_02/stage9/)、[`stage10/`](research/core_synthesis_2026_12_02/stage10/) | 固定位置投影（#113）與 VLM 回寫參考庫（#114）的小試；都已停止。 |
 | [`stage11/`](research/core_synthesis_2026_12_02/stage11/) | 2026-12-15 的探索方向：製程時鐘（#116）、多相位（#117）、時頻候選（#120）、開放構想；[`STAGE11_LOG.md`](research/core_synthesis_2026_12_02/stage11/STAGE11_LOG.md)。 |
+| [`stage12/`](research/core_synthesis_2026_12_02/stage12/) | 時間結構感知方向與 PR #121 的前置檢查：`PREREG_S12_*.md`、[`STAGE12_LOG.md`](research/core_synthesis_2026_12_02/stage12/STAGE12_LOG.md)、[`S12_PERIOD/`](research/core_synthesis_2026_12_02/stage12/S12_PERIOD/)（含 `reproduce_tables.py` 與逐點分數 release）、[`S12_PROBES/`](research/core_synthesis_2026_12_02/stage12/S12_PROBES/)。 |
 | [`paper/`](research/core_synthesis_2026_12_02/paper/) | 內部方法、機制、限制與主張的工作文件；不是本 README 的主結果來源。 |
 | [`INFO_STATE_LEDGER.md`](research/core_synthesis_2026_12_02/INFO_STATE_LEDGER.md) | 跨階段資訊狀態與資訊接觸紀錄。 |
 | [`RESULTS_INDEX.md`](research/core_synthesis_2026_12_02/RESULTS_INDEX.md) | 各項實驗的目的、預登記、判定、數字、檔案與狀態索引。 |
@@ -87,6 +118,7 @@ Stage 1 的歷史背景亦保留於 `agents/` 與 Stage 2 的勘誤中；不存�
 - **P4**：[`stage7/agents/S7_P4/run_p4_unattended.py`](research/core_synthesis_2026_12_02/stage7/agents/S7_P4/run_p4_unattended.py)、[`stage7/agents/S7_P4/p4_route.py`](research/core_synthesis_2026_12_02/stage7/agents/S7_P4/p4_route.py)；PT 臂 [`run_pt.py`](research/core_synthesis_2026_12_02/stage7/agents/S7_P4/run_pt.py)；MSAD [`stage7/agents/S7_P4_MSAD/`](research/core_synthesis_2026_12_02/stage7/agents/S7_P4_MSAD/)。
 - **判定重算**：[`stage7/agents/S7_DECIDE/decide.py`](research/core_synthesis_2026_12_02/stage7/agents/S7_DECIDE/decide.py)（用法見同目錄 README）。
 - **來源隔離重跑**：[`stage7/agents/S7_SRC_RERUN/`](research/core_synthesis_2026_12_02/stage7/agents/S7_SRC_RERUN/)。
+- **S12-PERIOD**：`python3 research/core_synthesis_2026_12_02/stage12/S12_PERIOD/reproduce_tables.py --check`（只用 CPU，從逐序列結果重算全部 72 格）；逐點分數見 [release `s12-period-scores-3c9007a`](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-period-scores-3c9007a)。
 - **EDB 契約入口**：[`stage7/agents/S7_EDB/s7_edb_score_entrypoint.py`](research/core_synthesis_2026_12_02/stage7/agents/S7_EDB/s7_edb_score_entrypoint.py) 與 [`stage7/agents/S7_EDB/s7_edb_system_selector.py`](research/core_synthesis_2026_12_02/stage7/agents/S7_EDB/s7_edb_system_selector.py)。選擇表判定為 BLOCKED，EDB 保持封存；不得以重現為由繞過 gate。
 
 資料、權重、token／分數快取及部分執行收據由各階段另行管理，並非全部隨 Repository 公開。實際可重現範圍及已知限制請以相應階段的報告、manifest 與 freeze receipt 為準。
