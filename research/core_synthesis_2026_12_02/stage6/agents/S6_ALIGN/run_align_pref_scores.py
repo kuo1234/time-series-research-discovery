@@ -25,7 +25,7 @@ from align_contract import (
     NEW_ALIGNMENT_ARMS,
     W2R_REUSED_ARM_MAP,
 )
-from align_binding import verify_w2r_reuse_binding
+from align_binding import sha256_file, verify_w2r_reuse_binding
 from align_inference import predict_alignment_windows
 from align_model import create_alignment_model
 from alignment import AlignmentCache, AlignmentConfig
@@ -39,7 +39,7 @@ from w2r_training import SEEDS, W2RFoldStandardizer
 from w2r_resources import (
     acquire_shared_gpu_slot,
     free_available_gib,
-    pause_if_critical,
+    wait_for_launch_memory,
     pause_if_gpu_budget_exceeded,
     release_shared_gpu_slot,
 )
@@ -53,6 +53,23 @@ PREF_EXACT_CONDITIONS = ("C5", "D5", "F5", "DF5", "F8")
 MEMORY_FRACTION = 0.08
 ALIGNMENT_CONFIG = AlignmentConfig()
 MAX_RSS_GIB = None
+
+
+def _registered_probe(p5_code: Path):
+    # Stage 5 S5_P5/code_executed/SOURCE_SHA256SUMS (P5-7).
+    hashes = {
+        "p5_probe": "5591b428a815489572a53b730e3d20fc00484cf662c8a1d68797dd5889069dba",
+        "rr_features": "10fb3c366c1dafdf093d4fc44506200fdcfa9d3d197a461357f6be93f779f68a",
+    }
+    probe = importlib.import_module("p5_probe")
+    rr = importlib.import_module("rr_features")
+    for module in (probe, rr):
+        path = Path(module.__file__).resolve()
+        if path != (p5_code / path.name).resolve() or sha256_file(path) != hashes[module.__name__]:
+            raise RuntimeError(f"not the registered P5 source: {path}")
+    if probe.e21_k3_x30_grids is not rr.e21_k3_x30_grids:
+        raise RuntimeError("P5 grid function does not match the registered RR implementation")
+    return probe, hashes
 
 
 def _atomic_json(path: Path, payload: dict) -> None:
@@ -285,7 +302,7 @@ def score_pref(
     binding_verification = verify_w2r_reuse_binding(binding)
     if device != "cuda" or not torch.cuda.is_available():
         raise RuntimeError("formal S6_ALIGN P-REF scoring requires CUDA")
-    pause_if_critical()
+    wait_for_launch_memory(minimum_gib=6)
     torch.cuda.set_per_process_memory_fraction(float(memory_fraction), 0)
     torch.set_num_threads(2)
 
@@ -313,7 +330,7 @@ def score_pref(
             sys.path.remove(str(code_path))
     for code_path in reversed(code_paths):
         sys.path.insert(0, str(code_path))
-    p5_probe = importlib.import_module("p5_probe")
+    p5_probe, source_hashes = _registered_probe(p5_code)
     p5_probe.P5_ROOT = p5_root.resolve()
     p5_probe.P4_ROOT = p5_root.parent / "S5_P4"
     p5_probe.P1_ROOT = p5_root.parent / "S5_P1"
@@ -381,7 +398,7 @@ def score_pref(
     started = time.perf_counter()
 
     for group_index0, row in enumerate(primary.itertuples(index=False), start=1):
-        pause_if_critical()
+        wait_for_launch_memory(minimum_gib=6)
         pause_if_gpu_budget_exceeded(central_ledger)
         group = str(row.group)
         name = str(row.name)
@@ -405,10 +422,10 @@ def score_pref(
         ).astype(np.float32)
         pcw_state = p5_probe.clean_pcw_state(clean_tokens)
         models, scalers = models_by_fold[fold]
-        shape_receipts = {}
         alignment_cache = AlignmentCache()
 
         for shape in ("spike", "level", "frequency"):
+            shape_receipts = {}
             condition_features = {
                 condition_name: _condition_feature_bundle(
                     p5_probe,
@@ -661,6 +678,8 @@ def score_pref(
         "process_current_rss_bytes": current_rss_bytes(),
         "elapsed_wall_seconds": float(time.perf_counter() - started),
         "p5_probe_inventory": inventory,
+        "p5_code": str(p5_code.resolve()),
+        "p5_source_sha256": source_hashes,
         "primary_group_receipts": group_receipts,
         "group_shape_query_scores_per_seed": query_by_seed,
         "common_anchor_scores_per_seed": anchors_by_seed,

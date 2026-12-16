@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import socket
@@ -59,7 +60,9 @@ ANALYSIS_JSON = TRAINING_ROOT / "analysis.json"
 ANALYSIS_REPORT = TRAINING_ROOT / "analysis_report.md"
 
 P5_ROOT = HOME / "core2612" / "S5_P5"
-P5_CODE = P5_ROOT / "code"
+P5_CODE = P5_ROOT / "code_s1fix"
+GROUPS_V2 = CODE_DIR / "groups_v2.csv"
+GROUPS_V2_SHA = "21c83496f3bec4d89b0b81407d53c465a710abf65b6499915b239cddb6e60c6c"
 P4_CODE = HOME / "core2612" / "S5_P4" / "code"
 S4_CODE = HOME / "core2612" / "S4_MAIN" / "lab_remote" / "code"
 P2_CODE = HOME / "core2612" / "S5_P2" / "code"
@@ -765,6 +768,8 @@ def _required_paths() -> dict[str, Path]:
         "metric_lab": METRIC_LAB,
         "metric_vendor": METRIC_VENDOR,
         "p5_code": P5_CODE / "p5_probe.py",
+        "p5_rr": P5_CODE / "rr_features.py",
+        "groups_v2": GROUPS_V2,
         "p4_code": P4_CODE,
         "s4_code": S4_CODE,
         "p2_code": P2_CODE,
@@ -782,8 +787,8 @@ def _required_paths() -> dict[str, Path]:
 
 def _validate_resume_step(resume_from_step: int) -> dict:
     """Revalidate durable evidence before resuming the exact failed pipeline step."""
-    if resume_from_step not in (3, 4, 5):
-        raise ValueError("only steps 3, 4 or 5 can be resumed")
+    if resume_from_step not in (3, 4, 5, 6):
+        raise ValueError("only steps 3–6 can be resumed")
     if not STATE_PATH.is_file():
         raise FileNotFoundError(f"resume state is missing: {STATE_PATH}")
     state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
@@ -853,6 +858,8 @@ def _validate_resume_step(resume_from_step: int) -> dict:
             marker in command
             for marker in (
                 "run_align_smoke.py",
+                "run_align_pref_scores.py",
+                "run_align_analysis.py",
                 "run_align_fold.py",
                 "run_align_pilot.sh",
                 "align_training.py",
@@ -965,7 +972,12 @@ def _validate_resume_step(resume_from_step: int) -> dict:
                 or smoke.get("pool_manifest_sha256") != preflight["inputs"]["pool_manifest_sha256"]
                 or smoke.get("copy_receipt_sha256") != preflight["inputs"]["copy_receipt_sha256"]
             ):
-                raise RuntimeError("step-5 resume: inconsistent smoke evidence")
+                raise RuntimeError("inconsistent smoke evidence")
+            if resume_from_step == 6:
+                verified = _validate_fold_receipts(binding["binding_sha256"])
+                step5 = steps["5"]["result"]
+                if any(step5.get(key) != value for key, value in verified.items()):
+                    raise RuntimeError("step-5 fit counts differ from the five fold receipts")
     present = [str(path) for path in forbidden_outputs if path.exists()]
     if present:
         raise RuntimeError(
@@ -998,6 +1010,8 @@ def _validate_setup(*, dry_run: bool, resume_from_step: int | None = None) -> di
     }
     if missing:
         raise FileNotFoundError(f"required Kuo input/code paths are missing: {missing}")
+    if hashlib.sha256(GROUPS_V2.read_bytes()).hexdigest() != GROUPS_V2_SHA:
+        raise ValueError("groups_v2 differs from the Stage 4 manifest")
     if not CENTRAL_LEDGER.is_file():
         raise FileNotFoundError(f"shared GPU ledger is missing: {CENTRAL_LEDGER}")
     index = json.loads((FEATURE_STORE / "index.json").read_text(encoding="utf-8"))
@@ -1364,6 +1378,9 @@ def _validate_fold_receipts(binding_sha: str) -> dict:
         ):
             raise RuntimeError(f"fold {fold}: ALIGN receipt failed fit/binding checks")
         for arm in ("C-align", "C-misalign"):
+            rows = [row for row in receipt["fits"] if row["arm"] == arm]
+            if {row["seed"] for row in rows if row["fit_status"] == "PASS_TRAINED"} != set(SEEDS):
+                raise RuntimeError(f"fold {fold}: incomplete {arm} seed receipts")
             count = sum(row.get("arm") == arm for row in receipt.get("fits", []))
             if count != 3:
                 raise RuntimeError(f"fold {fold}: expected 3 {arm} fit receipts, found {count}")
@@ -1492,6 +1509,50 @@ def _format_contrast(value: dict | None) -> str:
     )
 
 
+def _source_sensitivity(rows, manifest, bootstrap):
+    """Regroup already-scored OOF series; never substitute the v2 fold column."""
+    import pandas as pd
+
+    mapping = pd.read_csv(manifest, dtype=str)
+    mapping = mapping.loc[mapping.dataset == "TSB-AD-U"].copy()
+    mapping["sequence"] = mapping.series_id.str.removesuffix(".csv")
+    metrics = rows[["sequence", "group", "seed", "arm", "stratum", "fold", "vus_pr"]]
+    data = metrics.merge(mapping[["sequence", "family", "group_id", "group_v1"]],
+                         on="sequence", how="left", validate="many_to_one")
+    if data[["family", "group_id", "group_v1"]].isna().any().any() or not data.group.eq(data.group_v1).all():
+        raise ValueError("incomplete or inconsistent v1→v2 sequence mapping")
+    data = data.loc[data.family != "OPPORTUNITY"]
+    ensemble = data.loc[data.seed.astype(str) == "ensemble"]
+
+    def means(frame):
+        scores = frame.pivot(index="sequence", columns="arm", values="vus_pr")
+        if scores.isna().any().any():
+            raise ValueError("incomplete paired OOF series")
+        sources = frame.drop_duplicates("sequence").set_index("sequence").group_id
+        return scores.groupby(sources).mean()
+
+    def aligned_delta(frame):
+        values = means(frame)
+        return values["C-align"] - values["C-full"]
+
+    table = means(ensemble)
+    pairs = [("C-align", "C-full"), ("C-align", "C-misalign"), ("C-align", "B"),
+             ("C-full", "B"), ("C-misalign", "C-full")]
+    return {
+        "manifest_sha256": GROUPS_V2_SHA,
+        "sequences": int(ensemble.sequence.nunique()),
+        "groups": len(table),
+        "cross_fold_sources": int((ensemble.groupby("group_id").fold.nunique() > 1).sum()),
+        "mean_vus_pr": table.mean().to_dict(),
+        "contrasts": {f"{a}_minus_{b}": bootstrap((table[a] - table[b]).to_dict())
+                      for a, b in pairs},
+        "by_stratum": {key: bootstrap(aligned_delta(frame).to_dict())
+                       for key, frame in ensemble.groupby("stratum")},
+        "by_seed": {str(key): float(aligned_delta(frame).mean())
+                    for key, frame in data.groupby("seed") if str(key) != "ensemble"},
+    }
+
+
 def _render_analysis_report(summary: dict) -> str:
     contrasts = summary.get("natural_VUS_PR_contrasts", {})
     lines = [
@@ -1502,6 +1563,11 @@ def _render_analysis_report(summary: dict) -> str:
         f"- W2-R reuse binding SHA-256: "
         f"`{summary.get('execution_provenance', {}).get('w2r_reuse_binding_sha256', 'missing')}`",
         "- Preregistration: PREREG_ALIGN §3–§5 + ALIGN-A1/A2; no post-result tuning.",
+        "- **Source leakage:** groups_v1 split same-machine SMD and same-trace "
+        "Exathlon sequences across folds in the wider benchmark. Stage 7's 2026-12-15 "
+        "source-isolated rerun found inflated learned-method performance. ALIGN uses "
+        "v1 folds (SMD present, no Exathlon in this pool); absolute scores may be "
+        "optimistic and paired differences are not evidence of unseen-source generalization.",
         "",
         "## Registered criteria",
         "",
@@ -1513,6 +1579,13 @@ def _render_analysis_report(summary: dict) -> str:
         f"**{summary.get('AL3', {}).get('passed')}** — "
         f"{_format_contrast(summary.get('AL3', {}).get('contrast'))}",
         f"- AL4 P-REF/stratum guard: **{summary.get('AL4', {}).get('passed')}**",
+        f"- AL1 seed deltas: `{summary['AL1']['per_seed_C_align_minus_C_full']}`",
+    ]
+    for key, results in summary["AL4"].items():
+        if isinstance(results, dict):
+            for label, value in results.items():
+                lines.append(f"- {key} / {label}: {_format_contrast(value)}")
+    lines += [
         "",
         "## Other registered natural-task contrasts",
         "",
@@ -1525,6 +1598,21 @@ def _render_analysis_report(summary: dict) -> str:
         "C-misalign_minus_C-full",
     ):
         lines.append(f"- `{key}`: {_format_contrast(contrasts.get(key))}")
+    sensitivity = summary["source_sensitivity"]
+    lines += [
+        "", "## Scoring-only sensitivity (descriptive, not a new registered decision)", "",
+        "Same v1 OOF predictions; remove OPPORTUNITY, average sequences within "
+        "groups_v2 sources, then weight sources equally. Paired source bootstrap "
+        "(10,000, seed 202712111001). No retraining: regrouping cannot undo leakage. "
+        "The controlled P-REF probe is unchanged.",
+        f"- {sensitivity['sequences']} sequences, {sensitivity['groups']} sources; "
+        f"{sensitivity['cross_fold_sources']} span multiple v1 folds.",
+        f"- Mean VUS-PR: `{sensitivity['mean_vus_pr']}`",
+        f"- C-align − C-full by seed: `{sensitivity['by_seed']}`",
+    ]
+    for section in ("contrasts", "by_stratum"):
+        for label, value in sensitivity[section].items():
+            lines.append(f"- {label} ({section}): {_format_contrast(value)}")
     lines.extend(
         [
             "",
@@ -1579,7 +1667,7 @@ def _render_analysis_report(summary: dict) -> str:
             "- C-misalign is not a strict no-signal negative control; two bandwidth-1 "
             "bands can share one column.",
             "- AL3 is a point-estimate guard, not evidence of a positive increment over B.",
-            "- Maximum claim: under the frozen pairing/supervision contract, estimated "
+            "- Only if all four criteria pass: under the frozen pairing/supervision contract, estimated "
             "temporal alignment is more useful than the misaligned control. No novelty "
             "claim over RegAD or InCTRL.",
             "",
@@ -1642,10 +1730,22 @@ def _step7_analyze() -> dict:
 
 def _step8_report() -> dict:
     _wait_for_ram("final Markdown report")
+    import pandas as pd
+    from run_align_analysis import _group_bootstrap
+
     summary = _expect_receipt(ANALYSIS_JSON, "PASS_S6_ALIGN_ANALYSIS")
     if ANALYSIS_REPORT.exists():
         raise FileExistsError(f"refusing to overwrite report: {ANALYSIS_REPORT}")
-    ANALYSIS_REPORT.write_text(_render_analysis_report(summary), encoding="utf-8")
+    rows = pd.read_csv(TRAINING_ROOT / "artifacts/s6_align_per_sequence_metrics.csv",
+                       dtype={"sequence": str, "seed": str}, float_precision="round_trip")
+    if rows.sequence.nunique() != summary["sequences"] or hashlib.sha256(GROUPS_V2.read_bytes()).hexdigest() != GROUPS_V2_SHA:
+        raise ValueError("inconsistent sensitivity inputs")
+    sensitivity = _source_sensitivity(rows, GROUPS_V2, _group_bootstrap)
+    summary["source_sensitivity"] = sensitivity
+    report = _render_analysis_report(summary)
+    with (TRAINING_ROOT / "source_sensitivity.json").open("x") as out:
+        json.dump(sensitivity, out, indent=2, allow_nan=False)
+    ANALYSIS_REPORT.write_text(report, encoding="utf-8")
     return {"report": str(ANALYSIS_REPORT), "analysis_json": str(ANALYSIS_JSON)}
 
 
@@ -1675,9 +1775,10 @@ def _execute_pipeline(*, resume_from_step: int | None = None) -> None:
             detail = _step4_real_data_smoke()
             STATE.end_step("PASS", detail)
 
-        STATE.start_step("5", "Train 30 C-align/C-misalign fits; at most two folds")
-        detail = _step5_train()
-        STATE.end_step("PASS", detail)
+        if resume_from_step is None or resume_from_step <= 5:
+            STATE.start_step("5", "Train 30 C-align/C-misalign fits; at most two folds")
+            detail = _step5_train()
+            STATE.end_step("PASS", detail)
 
         STATE.start_step("6", "Score registered P-REF conditions for AL4")
         detail = _step6_pref_scores()
@@ -1722,9 +1823,9 @@ def main() -> int:
     parser.add_argument(
         "--resume-from-step",
         type=int,
-        choices=(3, 4, 5),
+        choices=(3, 4, 5, 6),
         help=(
-            "resume the existing failed A2 run at step 3, 4 or 5, after "
+            "resume the existing failed A2 run at steps 3–6, after "
             "independently revalidating its durable PASS evidence"
         ),
     )

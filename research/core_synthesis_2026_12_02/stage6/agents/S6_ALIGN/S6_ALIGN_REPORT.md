@@ -6,15 +6,39 @@ This follows `stage6/PREREG_ALIGN.md` v1 as amended by ALIGN-A1/A2
 (`7e71a29`, `adf53f5`). The four arms and AL1–AL4 are unchanged. ALIGN-A1
 reuses W2-R `B` and `C` as `B` and `C-full`; only `C-align` and `C-misalign`
 are newly trained: **15 fits per arm, 30 total** (5 folds × 3 seeds × 2 arms).
-No natural-data fit, OOF prediction, P-REF score, or research metric has been
-produced.
+At 08:26 on 2026-12-16 all five folds passed training and OOF validation.
 
 The W2-R primary completion gate expects **15 `C` and 15 `C-shuffle` fits,
 30 primary fits total**. It separately verifies 15 `B` fits for reuse. The
 current W2-R supervisor records all five C/C-shuffle folds as complete; B is
-represented by its per-fit receipts rather than those fold receipts. The ALIGN
-run failed at step 3 before a preflight receipt was written. No smoke test,
-ALIGN fit, P-REF score, or AL1–AL4 analysis has started.
+represented by its per-fit receipts rather than those fold receipts.
+
+## 2026-12-16 — Step 6 recovery and source sensitivity
+
+`logs/step_06_pref_scores.log` failed in `_condition_feature_bundle` because
+`~/core2612/S5_P5/code/p5_probe.py` (legacy deployment, SHA-256
+`310068e4c779a06f69aa14faf12e0defd84729fdd85597ccfb3e1db1e1a1b606`)
+did not import `e21_k3_x30_grids`. Its sibling RR file matches the archived
+`legacy/rr_features.py`. The original definition is in Stage 5 P5-7
+(`15a64a1`, `stage5/agents/S5_P5/code_executed/rr_features.py:181`),
+imported by `p5_probe.py:109`. Use `~/core2612/S5_P5/code_s1fix/`:
+both files match `code_executed/SOURCE_SHA256SUMS` byte for byte
+(`5591b428…` probe, `10fb3c36…` RR). The scorer checks both full hashes
+and function identity and records them in the receipt. CPU cache-only smoke
+returned one 240-point window per arm with no encoder calls. Step 6 resume
+revalidates steps 1–5 and skips training. No AL results are inferred here.
+
+Stage 7's 2026-12-15 source-isolated rerun (`stage7/STAGE7_LOG.md`) found
+optimism in learned methods under groups_v1: SMD machines and Exathlon traces
+could cross folds. This ALIGN pool includes SMD but no Exathlon. Step 8
+uses the unchanged registered evaluator's per-sequence OOF metrics, excludes
+7 OPPORTUNITY sequences, joins `stage4/data_manifests/groups_v2.csv` by
+TSB-AD-U series ID and verifies group_v1. The remaining 504 sequences form
+366 sources, four spanning v1 folds. `source_sensitivity.json` and
+`analysis_report.md` report within-source means, equal source weighting and
+paired source bootstrap alongside the registered analysis. This changes
+scoring only; it cannot remove training leakage or establish generalization
+to unseen sources. The separate P-REF probe and registered decision stand.
 
 ## A2 implementation
 

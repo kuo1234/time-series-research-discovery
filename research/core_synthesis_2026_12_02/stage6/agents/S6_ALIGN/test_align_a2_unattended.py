@@ -12,6 +12,51 @@ if str(HERE) not in sys.path:
 import run_align_a2_unattended as runner  # noqa: E402
 
 
+def test_resume_6_never_dispatches_training(monkeypatch, tmp_path):
+    class State:
+        value = {}
+
+        def start_step(self, key, name):
+            calls.append(key)
+
+        def end_step(self, *args):
+            pass
+
+        def save(self, *args):
+            pass
+
+    calls = []
+    for name in ("RUN_ROOT", "LOG_ROOT", "PROVENANCE_ROOT"):
+        monkeypatch.setattr(runner, name, tmp_path)
+    monkeypatch.setattr(runner, "STATE", None)
+    monkeypatch.setattr(runner, "RunState", lambda **kwargs: State())
+    for name in ("_step6_pref_scores", "_step7_analyze", "_step8_report"):
+        monkeypatch.setattr(runner, name, dict)
+    monkeypatch.setattr(runner, "_step5_train", lambda: calls.append("training"))
+    runner._execute_pipeline(resume_from_step=6)
+    assert calls == ["6", "7", "8"]
+
+
+def test_source_sensitivity_weights_merged_sources_not_series(tmp_path):
+    import pandas as pd
+
+    manifest = tmp_path / "v2.csv"
+    pd.DataFrame([
+        dict(dataset="TSB-AD-U", series_id=f"{i}.csv", group_id=g, group_v1=f"v{i}",
+             family="OPPORTUNITY" if i == 3 else "SMD")
+        for i, g in enumerate(["a", "a", "b", "c"])
+    ]).to_csv(manifest, index=False)
+    rows = pd.DataFrame([
+        dict(sequence=str(i), group=f"v{i}", arm=arm, fold=i+1, stratum="MULTI",
+             seed="ensemble", vus_pr=value if arm == "C-align" else 0.0)
+        for i, value in enumerate([0.2, 0.6, 1., 0.])
+        for arm in ("C-align", "C-full", "C-misalign", "B")
+    ])
+    result = runner._source_sensitivity(rows, manifest, lambda x: sum(x.values()) / len(x))
+    assert (result["sequences"], result["groups"]) == (3, 2)
+    assert result["contrasts"]["C-align_minus_C-full"] == 0.7
+
+
 def _write_json(path: Path, payload: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload), encoding="utf-8")
