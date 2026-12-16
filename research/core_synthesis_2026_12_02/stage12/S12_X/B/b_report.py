@@ -10,9 +10,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'A'))
 from a_report import short, table   # noqa: E402
 
 ARMS = (['B0', 'SAMEPOS', 'SAMECOL', 'PH05', 'PH10', 'PH20', 'PH30', 'OVL', 'RANDM0', 'RANDM1', 'RANDM2', 'RANDO',
-         'SHUF0', 'SHUF1', 'SOFT0', 'SOFT0.25', 'SOFT0.5', 'SOFT1', 'SOFT2', 'SOFT4', 'B0+PH10/mean', 'B0+PH10/resid',
+         'SHUF0', 'SHUF1', 'UNM0', 'B0+OM-FIX/mean', 'B0+OM-FIX/max', 'B0+ORD-FIX/mean', 'B0+ORD-FIX/max', 'SOFT0', 'SOFT0.25', 'SOFT0.5', 'SOFT1', 'SOFT2', 'SOFT4', 'B0+PH10/mean', 'B0+PH10/resid',
          'ORD-COLX30', 'ORD-IND', 'ORD-FIX', 'ORD-SHIFT', 'ORD-DTW', 'ORD-PERM',
          'OM-COLX30', 'OM-IND', 'OM-FIX', 'OM-SHIFT', 'OM-DTW', 'OM-PERM'])
+REPS = ('W240','C15','W240-L6','C15-L6','W240-L12h')
 LAYERS = ['漏', '補', '命中']
 
 
@@ -109,13 +110,13 @@ def ordered_table(by, ids, rep):
             continue
         x = by[s][rep]
         row = [short(s), x['B0']['P0']]
-        for a in ('ORD-IND', 'ORD-FIX', 'ORD-SHIFT', 'ORD-DTW', 'ORD-PERM', 'OM-IND', 'OM-FIX', 'OM-SHIFT', 'OM-PERM'):
+        for a in ('ORD-IND', 'ORD-FIX', 'ORD-SHIFT', 'ORD-DTW', 'ORD-PERM', 'OM-IND', 'OM-FIX', 'OM-SHIFT', 'OM-DTW', 'OM-PERM'):
             r = x[a]
             row.append(f"{float(r['ord_resid_event']):.4f} / {float(r['ord_resid_normal_p99']):.4f} / "
                        f"{float(r['ord_warp_event']):.1f} / {float(r['ord_warp_normal_mean']):.2f}")
         body.append(row)
     return table(['ID', 'P₀']+[f'{a}：事件窗最佳殘差 / 正常窗 p99 / 事件窗變形 / 正常窗平均變形'
-                              for a in ('IND', 'FIX', 'SHIFT', 'DTW', 'PERM', 'OM-IND', 'OM-FIX', 'OM-SHIFT', 'OM-PERM')], body)
+                              for a in ('IND', 'FIX', 'SHIFT', 'DTW', 'PERM', 'OM-IND', 'OM-FIX', 'OM-SHIFT', 'OM-DTW', 'OM-PERM')], body)
 
 
 def trace(by, sid, rep):
@@ -132,6 +133,73 @@ def trace(by, sid, rep):
                   'NMS 後告警到命中名次', 'budget', '預算內誤報', '命中', 'max 池化 名次/命中', 'top10% 池化 名次/命中'], body)
 
 
+def geometry(stats):
+    views=json.loads(Path('views.json').read_text())
+    rows=[]
+    for name,m in stats.items():
+        sid,rep=name.split('|'); v=views[short(sid)[1:]+'_'+rep]; total=sum(v['legal'])
+        assert min(v['legal'])>0
+        for a in ARMS:
+            if '+' in a: continue  # fused after matching; components listed separately
+            h=m['hist'].get(a)
+            if h is None:
+                h=[0]*16
+                if a.endswith('-DTW'): h[3:6]=[2*total,2*total,11*total]
+                elif a.endswith('-SHIFT') and rep.startswith('W240'):
+                    for j in range(15): h[min(14,j+4)-max(0,j-4)+1]+=total
+                else: h[1 if a.endswith('-FIX') or a in ('SAMECOL','SAMEPOS') else 15]=15*total
+            assert sum(h)==total*(225 if a=='RANDO' else 15)
+            valid=1-h[0]/sum(h)
+            rows.append(dict(id=sid,rep=rep,arm=a,valid_vs_legal=valid,valid_vs_bank=valid*v['legal_bank_ratio'],
+                empty_window=1-valid,empty_query=m['empty_patch'].get(a,0),fallback_count=m['fallback'].get(a,0),
+                hist_0_to_15=json.dumps(h)))
+    with open('geometry.csv','w',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+
+
+def review(by, ids, stats):
+    manifest={(m['id'],m['family']):m for m in map(json.loads,open('../A/manifest.jsonl'))}
+    assert len(stats)==60 and len(ids)==11
+    assert len({json.dumps(m['config'],sort_keys=True) for m in stats.values()})==1
+    for name,m in stats.items():
+        sid,rep=name.split('|'); fam=('L6_' if rep.endswith('-L6') else '')+rep.split('-')[0]
+        assert m['version']=='B-v2-20261216' and m['token_sha']==manifest[sid,fam]['sha256']
+        assert all(m['hist'][a]==m['hist']['PH10'] for a in ['RANDM0','RANDM1','RANDM2','SHUF0','SHUF1'])
+        data=by[sid][rep]; assert set(data)==set(ARMS)
+        assert all(data['SOFT0'][k]==data['B0'][k] for k in ('AUC','VUS','selected','peak'))
+    for r in csv.DictReader(open('fusion.csv')):
+        by[r['id']][r['rep']][r['arm']]=r
+    for r in csv.DictReader(open('legacy_rand.csv')):
+        by[r['id']]['W240']['T-A1 RAND']=r
+    body=[]; events=[]
+    for rep in REPS:
+        for arm in sorted(by[ids[0]][rep]):
+            rows=[]; resc=[]; lost=[]
+            for sid in ids+[s for s in by if short(s)=='#134']:
+                if arm=='T-A1 RAND' and short(sid)=='#134': continue
+                b=by[sid]['A0']['B0']; r=by[sid][rep][arm]
+                assert (r['budget'],r['n_cand'])==(b['budget'],b['n_cand'])
+                assert len(r['selected'].split(','))==int(r['budget'])
+                delta=int(r['hit'])-int(b['hit'])
+                if '+OM-FIX/' in arm or '+ORD-FIX/' in arm:
+                    events.append(dict(rep=rep,arm=arm,id=sid,layer=b['layer'],K=b['budget'],B0=b['hit'],hit=r['hit'],delta=delta,
+                        base_selected=b['selected'],selected=r['selected'],base_rank=b['ath'],rank=r['ath'],normal_alerts=r['false_alarms_in_budget'],fp10k=r['tmax_fp_per10k']))
+                if short(sid)=='#134': continue
+                rows.append(r)
+                if delta==1: resc.append(short(sid))
+                if delta==-1: lost.append(short(sid))
+            avg=lambda k:st.mean(float(r[k]) for r in rows)
+            normal=sum(int(r['false_alarms_in_budget']) for r in rows)
+            assert sum(int(r['budget']) for r in rows)==81
+            body.append([rep,arm,sum(int(r['hit']) for r in rows),' '.join(resc) or '—',' '.join(lost) or '—',
+                         f"{avg('AUC'):.4f}",f"{avg('VUS'):.4f}",f'{normal}/81 ({normal/81:.2%})',
+                         f"{avg('tmax_fp_per10k')/100:.3f}%",f"{avg('t99_fp_per10k')/100:.3f}%"])
+    with open('fixed_events.csv','w',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=list(events[0]));w.writeheader();w.writerows(events)
+    Path('burden.md').write_text('# 共同格、同 81 告警；增減相對原始 A0，正常點率逐條等權；不含 #134\n\n'+table(
+        ['表示','臂','中','救回','新漏','AP','VUS','完全正常窗','正常點 > 前綴最大','正常點 > 前綴 p99'],body)+'\n')
+
+
 def main():
     by = load()
     # A0 baseline rows into the W240 table under rep 'A0'
@@ -145,7 +213,7 @@ def main():
     js = {}
     main_arms = ['B0', 'SAMEPOS', 'SAMECOL', 'PH10', 'RANDM0', 'SHUF0', 'SOFT1', 'ORD-IND', 'ORD-FIX', 'ORD-SHIFT',
                  'ORD-DTW', 'ORD-PERM', 'OM-IND', 'OM-FIX', 'OM-SHIFT', 'OM-PERM']
-    for rep in ('W240', 'C15', 'W240-L6', 'C15-L6'):
+    for rep in REPS:
         parts.append(f'## {rep}：每條 × 主要臂（命中 告警到命中名次 / 峰百分位 / VUS-PR）\n\n'+grid(by, ids, rep, main_arms))
         t, j1 = summ(by, ids, rep, rep)
         parts.append(f'## {rep}：臂彙總（相對同表示 B0）\n\n'+t)
@@ -162,9 +230,11 @@ def main():
             if short(s) in ('#387', '#419', '#806', '#048', '#496') and rep in by[s]:
                 parts.append(f'## {rep} 逐步追蹤 {short(s)}\n\n'+trace(by, s, rep))
     d134 = [s for s in by if s.startswith('UCR2021::134')]
-    for rep in ('W240', 'C15', 'W240-L6', 'C15-L6'):
+    for rep in REPS:
         if d134 and rep in by[d134[0]]:
             parts.append(f'## 診斷樣本 #134（{rep}）\n\n'+grid(by, d134, rep, main_arms))
+    geometry(stats)
+    review(by, ids, stats)
     Path('b_tables.md').write_text('\n\n'.join(parts)+'\n')
     Path('b_summary.json').write_text(json.dumps(js, indent=1, ensure_ascii=False))
     print('ok')

@@ -13,7 +13,7 @@ import xlib as L               # noqa: E402
 import evalx as E              # noqa: E402
 from a_eval import calib       # noqa: E402
 
-OUT = L.X/'B/out'
+OUT = L.X/'B/out_v2'
 
 
 def task(args):
@@ -33,9 +33,15 @@ def task(args):
     zp = calib(pts['PH10'], cut)
     pts['B0+PH10/mean'] = (zb+zp)/2
     pts['B0+PH10/resid'] = zb+np.maximum(0, calib(pts['PH10']-pts['B0'], cut))
+    for o in ('OM-FIX', 'ORD-FIX'):       # B0 always kept (Codex review priority 2)
+        zo = calib(pts[o], cut)
+        pts[f'B0+{o}/mean'] = (zb+zo)/2
+        pts[f'B0+{o}/max'] = np.maximum(zb, zo)
     a, b = E.event(y, cut)
     for arm, s in pts.items():
+        h = st['hist'].get(arm)
         row = dict(id=sid, layer=r['layer'], P0=int(r['P0']), cls=r['cls'], rep=rep, arm=arm, W=W, S=S,
+                   empty_window=(h[0]/max(1, sum(h))) if h else None,
                    fallback=st['fallback'].get(arm), empty_patch=st['empty_patch'].get(arm),
                    valid_p05=st['valid_frac'].get(arm, {}).get('p05'),
                    valid_p50=st['valid_frac'].get(arm, {}).get('p50'))
@@ -55,7 +61,7 @@ def task(args):
 def main():
     jobs = []
     for r in sorted(L.rows(), key=lambda r: -int(r['T'])):
-        for rep in ('W240', 'C15', 'W240-L6', 'C15-L6'):
+        for rep in ('W240', 'C15', 'W240-L6', 'C15-L6', 'W240-L12h'):
             if (OUT/L.key(r['id'])/f'{rep}.npz').exists():
                 jobs.append((r['id'], rep))
     with Pool(int(sys.argv[1]) if sys.argv[1:] else 6) as pool:
@@ -70,7 +76,7 @@ def main():
     for sid, rep in jobs:
         with np.load(OUT/L.key(sid)/f'{rep}.npz') as f:
             s = json.loads(str(f['stats']))
-        stats[f'{sid}|{rep}'] = {k: s[k] for k in ('W', 'S', 'P0', 'm0', 'layer', 'n_views', 'n_refs', 'seconds', 'fallback',
+        stats[f'{sid}|{rep}'] = {k: s[k] for k in ('version', 'config', 'token_sha', 'W', 'S', 'P0', 'm0', 'layer', 'n_views', 'n_refs', 'seconds', 'fallback',
                                                     'hist', 'empty_patch', 'valid_frac', 'hist_ph10', 'hist_ph10_test')}
     Path('b_stats.json').write_text(json.dumps(stats, indent=1))
     print('rows', len(rows))

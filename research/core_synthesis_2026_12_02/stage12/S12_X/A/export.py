@@ -14,7 +14,7 @@ fig,axs=plt.subplots(4,3,figsize=(15,10),layout='constrained')
 for ax,r in zip(axs.flat,L.rows()):
     sid=r['id']; k=L.key(sid); tag=sid.split('::')[1][:3]
     cut=int(r['train_end']); x,y=L.load(sid); a,b=event(y,cut)
-    folder=root/'out'/k
+    folder=root/('out_v2' if line=='B' else 'out')/k
     base=L.X/'A/out'/k
     plan=json.loads((base/'plan.json').read_text())
     for path in sorted(folder.glob('*.npz')):
