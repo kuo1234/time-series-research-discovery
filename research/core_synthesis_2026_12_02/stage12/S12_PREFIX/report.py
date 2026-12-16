@@ -13,8 +13,8 @@ import reproduce_tables as T
 HERE = T.HERE
 FIX_RULE = .10          # PREREG §5: fixed threshold, fix − ppp ≥ +.10 (≈ 48% of the .207 gap)
 FIX_NAMES = {"F1": "F1 每窗刻度", "F1L": "F1＋L", "L": "L-only（對照）",
-             "F2": "F2（先驗：另一半整段窗，取自其他來源的未標記全段先驗）",
-             "F2-PREF": "F2-PREF（先驗：另一半的前綴窗，事前可得）"}
+             "F2": "F2（離線先驗：含另一半序列的整段窗，取自其他來源的未標記全段資料）",
+             "F2-PREF": "F2-PREF（先驗只用另一半的前綴窗，事前可得）"}
 
 
 def p2_group(v):
@@ -127,6 +127,18 @@ def write_report(rows, res, p2, ctrl, dec, check, counts, flags, priors):
              f"【事實】揭露偏離（`gate_deviation`）：原規則要求 fff 對 FIX240 的差 ≤ 1e-9，但 FIX240 是 S7 B0，"
              f"在另一台主機上計算；{g['n']} 條中有 {g['over_tol']} 條的差超過 1e-9，最大 {g['max']:.3g}。"
              "這是跨硬體的浮點差。八格與所有修正都在同一台 A6000 上計算，格與格之間的比較不受影響。", ""]
+    cold = [r for r in rows if r["status"] == "insufficient"]
+    by = lambda key, vals: "、".join(f"{x} {sum(r[key] == x for r in cold)}" for x in vals)
+    lines += ["## 冷啟動敏感度（共同名單之外）", "",
+              f"【事實】{len(cold)} 條序列因最早的測試窗合法前綴參考不足 3 個而被排除"
+              f"（既定共同名單規則，同 S12-PERIOD FIX240-PREF）。按分層：{by('stratum', T.STRATA)}；"
+              f"按兩半：{by('half', ('dev', 'validation'))}。這些序列在線上設定下無法冷啟動，"
+              "本報告的所有效應都不涵蓋它們。", "",
+              "## F1 前綴校準的修正（Codex 審查 §二-1）", "",
+              "【事實】原本的前綴校準只找第一個有合法參考的查詢 q0，之後一路算到前綴末端；中間合法參考為 0 的窗會被計成 0 分，混進校準分布。"
+              "受影響的是開發半的 4 條：005、013、026 NAB 與 147 MSL，參考數排列為 2,1,0,0,1,2 或 3,2,1,0,1,2,3。"
+              "改用逐窗遮罩，只保留合法查詢，依各窗原始起點累加分數與覆蓋次數，分母只計有效窗，只取有覆蓋的點（`calib_fix.py`）。"
+              "只重建這 4 條的校準分布，再重算 F1＋L；八格與 F1 測試分數不使用這個分布，因此不受影響。", ""]
     lines += ["## 主效應與交互作用（pref − full）", "",
               "對比 | 條/組 | VUS-PR | AUC-PR | 1% 事件召回", "---|---|---|---|---"]
     for c in [f"main {f}" for f in "NCR"] + \

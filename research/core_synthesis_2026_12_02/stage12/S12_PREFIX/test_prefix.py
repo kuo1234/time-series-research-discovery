@@ -297,6 +297,50 @@ def test_f2pref_prior():
         pass
 
 
+def test_masked_calibration():
+    """Review §二-1: zero-legal prefix queries are masked out, not scored as 0."""
+    import torch
+    import torch.nn.functional as F
+    import calib_fix as CF
+    for cut, pattern in ((594, [2, 1, 0, 0, 1, 2]), (623, [3, 2, 1, 0, 1, 2, 3])):
+        starts, first, refs = K.layout(3000, cut, v.b0.reference_ids, v.b0.legal_reference_mask)
+        counts = CF.legal_counts(starts, first, refs["p"], v.b0.legal_reference_mask)
+        assert counts.tolist() == pattern and CF.needs_fix(counts)
+        asked = []
+
+        def grid_fn(a, b):
+            asked.extend(range(a, b))
+            return np.repeat(np.arange(a, b, dtype=np.float32)[:, None]+1, 225, 1)
+
+        def vec_fn(g):
+            return np.repeat(g[:, :1], K.W, 1)
+
+        pts, pos, _ = CF.masked_calibration(starts, first, refs["p"],
+                                            v.b0.legal_reference_mask, grid_fn, vec_fn)
+        valid = [i for i, c in enumerate(pattern) if c >= 1]
+        assert asked == valid                                   # zero-legal windows never scored
+        for p, val in zip(pos, pts):
+            cover = [i for i in valid if starts[i] <= p < starts[i]+K.W]
+            assert cover and np.isclose(val, np.mean([i+1 for i in cover]))   # valid-only mean
+        assert pos.min() == starts[valid[0]] and pos.max() == starts[valid[-1]]+K.W-1
+        assert pos.max() < cut
+    assert not CF.needs_fix(np.array([3, 4, 5])) and not CF.needs_fix(np.array([0, 0, 1, 2]))
+    assert CF.needs_fix(np.array([1, 0, 1]))
+    # sparse holes: points covered by no valid window are dropped, not interpolated
+    vec = np.ones((2, K.W), np.float32)
+    pts, pos = CF.sparse_stitch(vec, np.array([0, 600]))
+    assert len(pts) == 2*K.W and not ((pos >= K.W) & (pos < 600)).any()
+    # contiguous legal set: identical to visual.stitch over the covered span
+    g = rng.normal(size=(9, 225)).astype(np.float32)
+    s = np.arange(120, 120+60*9, 60)
+    t = torch.as_tensor(g).reshape(-1, 1, 15, 15)
+    vecs = v.s4.view_reduce(F.interpolate(t, size=(240, K.W), mode="bilinear").squeeze(1),
+                            torch, F).numpy()
+    a, pos = CF.sparse_stitch(vecs, s)
+    b = v.stitch(g, s, 2000, K.W, "cpu")[:int(s[-1])+K.W-int(s[0])]
+    assert np.array_equal(a, b) and pos[0] == 120
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
