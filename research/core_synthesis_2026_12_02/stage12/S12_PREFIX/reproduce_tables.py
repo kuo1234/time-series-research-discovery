@@ -6,7 +6,8 @@ Run from the repository root:
 
 Reads `series.csv` (one row per series of the 559 groups_v2 list: half, stratum,
 group_id, P2 out-of-prefix-range fraction of test normal points, and the
-test-segment VUS-PR / AUC-PR / 1% event recall of the 8 cells + F1, F1L, F2).
+test-segment VUS-PR / AUC-PR / 1% event recall of the 8 cells + F1, F1L, L, F2,
+F2-PREF; constant-prefix flags; L trend-control burden).
 Contrasts are per-series linear combinations of arm values, then the Stage 7
 source-group paired bootstrap (average within group, equal-weight groups,
 10,000 replicates, seed 202712162000).  With --check every estimate and CI is
@@ -26,7 +27,10 @@ from s7_p1 import paired_group_bootstrap  # noqa: E402
 SEED, REPS = 202712162000, 10_000
 METRICS = ["VUS-PR", "AUC-PR", "recall"]
 CELLS = [n+c+r for n in "fp" for c in "fp" for r in "fp"]
-ARMS = CELLS + ["F1", "F1L", "F2"]
+FIXES = ["F1", "F1L", "L", "F2", "F2-PREF"]
+ARMS = CELLS + FIXES
+CONTROL_COLS = ["ctrl_L_pos", "ctrl_L_mean", "ctrl_top1_F1", "ctrl_top1_F1L",
+                "normal_L_pos", "normal_L_mean", "event_L_pos"]
 STRATA = ["UCR", "TSB-MULTI", "TSB-SINGLE"]
 P2_GROUPS = ["0%", "(0,10%]", ">10%"]
 FACTOR = {"N": 0, "C": 1, "R": 2}
@@ -78,9 +82,11 @@ def contrasts():
         for a, b in zip(seq, seq[1:]):
             out[f"path {name}: {a}→{b}"] = step(a, b)
     out["gap ppp − fff"] = step("fff", "ppp")
-    for fix in ("F1", "F1L", "F2"):
+    for fix in FIXES:
         out[f"{fix} − ppp"] = step("ppp", fix)
         out[f"{fix} − fff"] = step("fff", fix)
+    out["F1L − F1"] = step("F1", "F1L")
+    out["F2-PREF − F2"] = step("F2", "F2-PREF")
     for a in ARMS:
         out[f"level {a}"] = {a: 1.}
     return out
@@ -119,7 +125,22 @@ def scopes(rows):
     for h in ("dev", "validation"):
         for st in STRATA:
             s[f"{h}/{st}"] = [r for r in rows if r["half"] == h and r["stratum"] == st]
+    s["const_prefix"] = [r for r in rows if r.get("const_prefix") == "True"]
     return s
+
+
+def column(rows, col):
+    """Group-equal mean of a per-series column (bootstrap CI), e.g. trend-control burden."""
+    vals, groups = {}, {}
+    for r in rows:
+        t = r.get(col, "")
+        if r["status"] != "ok" or t in ("", "nan", "None"):
+            continue
+        vals[r["id"]], groups[r["id"]] = float(t), r["group_id"]
+    if not vals:
+        return dict(n=0, groups=0, estimate=None, lo=None, hi=None)
+    est, lo, hi, _ = paired_group_bootstrap(vals, groups, replicates=REPS, seed=SEED)
+    return dict(n=len(vals), groups=len(set(groups.values())), estimate=est, lo=lo, hi=hi)
 
 
 def tables(rows):
@@ -132,7 +153,11 @@ def tables(rows):
         p2[g] = {f"main {f}": {m: estimate(sub, main_effect(f), m) for m in METRICS}
                  for f in "NCR"}
         p2[g]["gap ppp − fff"] = {m: estimate(sub, step("fff", "ppp"), m) for m in METRICS}
-    return res, p2
+    ctrl = {name: {c: column(sub, c) for c in CONTROL_COLS}
+            for name, sub in (("all", rows), ("dev", [r for r in rows if r["half"] == "dev"]),
+                              ("validation", [r for r in rows if r["half"] == "validation"]),
+                              *((st, [r for r in rows if r["stratum"] == st]) for st in STRATA))}
+    return res, p2, ctrl
 
 
 def load_rows(path=HERE/"series.csv"):
@@ -163,7 +188,7 @@ def main():
     ap.add_argument("--check", action="store_true", help="compare with results.json")
     args = ap.parse_args()
     rows = load_rows()
-    res, p2 = tables(rows)
+    res, p2, ctrl = tables(rows)
     print("| scope | contrast | n series / groups | VUS-PR | AUC-PR | 1% event recall |")
     print("|---|---|---|---|---|---|")
     for scope, t in res.items():
@@ -176,11 +201,16 @@ def main():
             m = ms["VUS-PR"]
             print(f"| P2 {g} | {c} | {m['n']}/{m['groups']} | " +
                   " | ".join(fmt(ms[k]) for k in METRICS) + " |")
+    for scope, t in ctrl.items():
+        for c, m in t.items():
+            print(f"| control {scope} | {c} | {m['n']}/{m['groups']} | " +
+                  (f"{m['estimate']:.4f} [{m['lo']:.4f}, {m['hi']:.4f}]" if m["n"] else "—") + " | | |")
     if args.check:
         ref = json.load((HERE/"results.json").open())
-        bad = compare(res, ref["comparisons"], "comparisons") + compare(p2, ref["p2_groups"], "p2")
+        bad = compare(res, ref["comparisons"], "comparisons") + compare(p2, ref["p2_groups"], "p2") \
+            + compare(ctrl, ref["controls"], "controls")
         cells = sum(len(t) * len(METRICS) for t in res.values()) + \
-            sum(len(t) * len(METRICS) for t in p2.values())
+            sum(len(t) * len(METRICS) for t in p2.values()) + sum(len(t) for t in ctrl.values())
         print(f"\nchecked {cells} contrast×metric cells against results.json; {len(bad)} mismatches")
         for b in bad[:10]:
             print("  mismatch:", b)

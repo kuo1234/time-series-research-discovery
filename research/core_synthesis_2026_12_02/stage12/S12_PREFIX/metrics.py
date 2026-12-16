@@ -1,7 +1,9 @@
-"""Official test-segment metrics for every S12-PREFIX arm + the corner reproduction gate.
+"""Official test-segment metrics for every S12-PREFIX arm + the PX-A1 corner gate.
 
-    metrics.py score   -> arms.json   (per series, per arm: VUS-PR, AUC-PR, 1% recall)
-    metrics.py check   -> check.json  (fff vs FIX240, ppp vs FIX240-PREF; exit 3 if > 1e-9)
+    metrics.py score [workers]   -> arms.json (8 cells, F1, F1L, L, F2) + controls.json
+    metrics.py add F2-PREF [w]   -> merges the F2-PREF arm (prefix_f2pref.py) into arms.json
+    metrics.py check             -> check.json; exit 0 = gate passed, 3 = gate failed,
+                                    anything else = program error (uncaught exception -> 1)
 """
 import csv
 import json
@@ -10,16 +12,14 @@ import sys
 from pathlib import Path
 
 import numpy as np
-import s4_metrics
-import s7_parallel_metrics as parallel
-from evaluate import b0, cohort
-from period import ROOT as PERIOD, SRC, load, sha
 
 import cells as K
 
 HERE = Path(os.environ.get("S12_PREFIX_OUT", Path.cwd()))
-ARMS = K.CELLS + ["F1", "F1L", "F2"]
+ARMS = K.CELLS + ["F1", "F1L", "L", "F2"]
+EXTRA_ARMS = {"F2-PREF": "scores_f2pref"}
 TOL = 1e-9
+GATE_FAILED = 3
 
 
 def arm_scores(f, x, cut):
@@ -27,102 +27,221 @@ def arm_scores(f, x, cut):
     (pre-amendment definition) is ignored."""
     out = {c: f[c] for c in K.CELLS}
     out["F1"], out["F2"] = f["F1"], f["F2"]
-    out["F1L"] = K.combine_level(f["F1"], f["F1_prefix"], K.level_expert(x, cut)[cut:])
+    lev = K.level_expert(x, cut)[cut:]
+    out["F1L"] = K.combine_level(f["F1"], f["F1_prefix"], lev)
+    out["L"] = lev
     return out
 
 
-def score(workers):
+def _deps():
+    import s4_metrics
+    import s7_parallel_metrics as parallel
+    from evaluate import b0, cohort
+    from period import ROOT as PERIOD, SRC, load, sha
+    return s4_metrics, parallel, b0, cohort, PERIOD, SRC, load, sha
+
+
+def evaluate(signals_by_sid, workers):
+    """signals_by_sid: {sid: {arm: test scores}} for 'ok' series -> {sid: {arm: metrics}}."""
+    s4_metrics, parallel, b0, cohort, _, SRC, load, _ = _deps()
     meta = {r["id"]: r for r in csv.DictReader((SRC/"core/S7/inputs/dev_series_v1.csv").open())}
-    records, raw, lab = [], {}, {}
-    signals = {a: {} for a in ARMS}
-    result = {}
+    cuts = {r["id"]: int(r["train_end"]) for r in cohort()}
+    arms = sorted({a for d in signals_by_sid.values() for a in d})
+    records, raw, lab, signals, out = [], {}, {}, {a: {} for a in arms}, {}
+    for sid, d in signals_by_sid.items():
+        cut = cuts[sid]
+        y = load(sid, "label")[cut:]
+        assert y.any()
+        records.append(dict(id=sid, dataset=meta[sid]["dataset"], T=len(y),
+                            family=meta[sid]["family"], train_end=0))
+        raw[sid], lab[sid] = load(sid)[cut:], y
+        out[sid] = {}
+        for a, s in d.items():
+            assert s.shape == y.shape and np.isfinite(s).all(), (sid, a)
+            signals[a][sid] = s
+            out[sid][a] = {"recall": b0.fixed_candidate_budget_recall(
+                s, y, window=240, stride=60, nms_distance=120,
+                proportions=[.01])[0]["event_recall"] if len(y) >= 240 else None}
+    metrics = parallel.official_metrics_by_id(records=records, scores_by_method=signals,
+        labels_by_id=lab, raw_x_by_id=raw, s4_metrics=s4_metrics, max_workers=workers)
+    for a in arms:
+        for sid, values in metrics[a].items():
+            out[sid][a].update(values)
+    return out
+
+
+def trend_control(x, y, cut, lev, f1, f1l, block=240):
+    """Normal slow-trend control for L (S12-PREFIX follow-up §2).
+
+    Blocks: non-overlapping 240-point blocks of the test segment with no event label
+    whose own-linear-detrended amplitude (ptp) is at most 1.1 x the prefix residual range
+    (10% slack: detrending a partial cycle inflates ptp slightly), so L > 0 there comes
+    mainly from level / slow-trend drift, not from shape.  Reports the
+    L > 0 share and mean L on those points, and the share of them that enter the
+    series' top-1% test points under F1 and under F1+L (rank-based alarm burden)."""
+    from scipy.signal import detrend
+    r = K.prefix_residual(np.asarray(x, float), cut)
+    span = np.ptp(r[:cut])
+    xt, n = np.asarray(x, float)[cut:], len(y)
+    idx = []
+    for s in range(0, n-block+1, block):
+        if y[s:s+block].any():
+            continue
+        if np.ptp(detrend(xt[s:s+block])) <= 1.1*span:
+            idx.append(np.arange(s, s+block))
+    k = max(1, int(np.ceil(.01*n)))
+    top = lambda s: np.argsort(-s, kind="stable")[:k]
+    t1, t1l = np.zeros(n, bool), np.zeros(n, bool)
+    t1[top(f1)] = True
+    t1l[top(f1l)] = True
+    normal, event = y == 0, y != 0
+    out = dict(blocks=len(idx),
+               normal_L_pos=float((lev[normal] > 0).mean()) if normal.any() else None,
+               normal_L_mean=float(lev[normal].mean()) if normal.any() else None,
+               event_L_pos=float((lev[event] > 0).mean()) if event.any() else None)
+    if idx:
+        i = np.concatenate(idx)
+        out.update(ctrl_points=len(i), ctrl_L_pos=float((lev[i] > 0).mean()),
+                   ctrl_L_mean=float(lev[i].mean()), ctrl_top1_F1=float(t1[i].mean()),
+                   ctrl_top1_F1L=float(t1l[i].mean()))
+    return out
+
+
+def prefix_flags(x, cut):
+    r = K.prefix_residual(np.asarray(x, float), cut)[:cut]
+    q75, q25 = np.percentile(r, [75, 25])
+    return dict(const_prefix=bool(not r.std() > 0), iqr_zero=bool(not q75 > q25))
+
+
+def score(workers):
+    _, _, _, cohort, _, _, load, sha = _deps()
+    result, signals, controls = {}, {}, {}
     for r in cohort():
         sid, cut = r["id"], int(r["train_end"])
         with np.load(HERE/"scores"/(sha(sid)[:24]+".npz")) as f:
             if str(f["status"]) != "ok":
                 result[sid] = {"status": "insufficient"}
                 continue
-            arms = arm_scores(f, load(sid), cut)
-            extra = dict(alpha=float(f["alpha"]), first=int(f["first"]))
+            x = load(sid)
+            arms = arm_scores(f, x, cut)
+            extra = dict(alpha=float(f["alpha"]), first=int(f["first"]), **prefix_flags(x, cut))
         y = load(sid, "label")[cut:]
-        for a, s in arms.items():
-            assert s.shape == y.shape and np.isfinite(s).all(), (sid, a)
         if not y.any():
             result[sid] = {"status": "no_event", **extra}
             continue
-        records.append(dict(id=sid, dataset=meta[sid]["dataset"], T=len(y),
-                            family=meta[sid]["family"], train_end=0))
-        raw[sid], lab[sid] = load(sid)[cut:], y
         result[sid] = {"status": "ok", **extra}
-        for a, s in arms.items():
-            signals[a][sid] = s
-            rec = (b0.fixed_candidate_budget_recall(s, y, window=240, stride=60,
-                   nms_distance=120, proportions=[.01])[0]["event_recall"]
-                   if len(y) >= 240 else None)
-            result[sid][a] = {"recall": rec}
-    metrics = parallel.official_metrics_by_id(records=records, scores_by_method=signals,
-        labels_by_id=lab, raw_x_by_id=raw, s4_metrics=s4_metrics, max_workers=workers)
-    for a in ARMS:
-        for sid, values in metrics[a].items():
-            result[sid][a].update(values)
+        signals[sid] = arms
+        controls[sid] = trend_control(x, y, cut, arms["L"], arms["F1"], arms["F1L"])
+    for sid, d in evaluate(signals, workers).items():
+        result[sid].update(d)
+    for name, data in (("arms", result), ("controls", controls)):
+        tmp = HERE/(name+".tmp")
+        tmp.write_text(json.dumps(data, allow_nan=False))
+        tmp.replace(HERE/(name+".json"))
+
+
+def add(arm, workers):
+    _, _, _, _, _, _, _, sha = _deps()
+    arms = json.loads((HERE/"arms.json").read_text())
+    signals = {}
+    for sid, r in arms.items():
+        if r["status"] != "ok":
+            continue
+        with np.load(HERE/EXTRA_ARMS[arm]/(sha(sid)[:24]+".npz")) as f:
+            signals[sid] = {arm: f[arm]}
+            r[arm+"_alpha"] = float(f["alpha"])
+    for sid, d in evaluate(signals, workers).items():
+        arms[sid].update(d)
     tmp = HERE/"arms.tmp"
-    tmp.write_text(json.dumps(result, allow_nan=False))
+    tmp.write_text(json.dumps(arms, allow_nan=False))
     tmp.replace(HERE/"arms.json")
 
 
-def check():
-    arms = json.loads((HERE/"arms.json").read_text())
-    out, bad = {}, 0
-    for cell, ref in (("fff", "FIX240"), ("ppp", "FIX240-PREF")):
-        old = json.loads((PERIOD/(ref+".json")).read_text())
-        diffs, status = {}, []
-        for sid, r in arms.items():
-            if r["status"] == "insufficient":
-                if cell == "ppp" and old[sid]["status"] != "insufficient":
-                    status.append(sid)
-                continue
-            if r["status"] != old[sid]["status"]:
+def corner(arms, old, cell):
+    """Per-series |VUS-PR| gap of one corner cell to an S12-PERIOD arm, plus status checks."""
+    diffs, status = {}, []
+    for sid, r in arms.items():
+        if r["status"] == "insufficient":
+            if cell == "ppp" and old[sid]["status"] != "insufficient":
                 status.append(sid)
-                continue
-            if r["status"] == "ok":
-                diffs[sid] = abs(r[cell]["VUS-PR"]-old[sid]["VUS-PR"])
-        d = np.array(list(diffs.values()))
-        over = sorted((k for k, x in diffs.items() if x > TOL), key=lambda k: -diffs[k])
-        out[cell] = dict(reference=ref, n=len(d), max=float(d.max()), over_tol=len(over),
-                         status_mismatch=status, worst=[[k, diffs[k]] for k in over[:20]],
-                         quantiles=np.quantile(d, [.5, .9, .99, 1]).tolist())
-        bad += len(over)+len(status)
-    # Diagnostic only: same A6000 pipeline re-encode of the full arm (S12-PROBES P1 OFF).
+            continue
+        if r["status"] != old[sid]["status"]:
+            status.append(sid)
+            continue
+        if r["status"] == "ok":
+            diffs[sid] = abs(r[cell]["VUS-PR"]-old[sid]["VUS-PR"])
+    d = np.array(list(diffs.values()), float)
+    over = sorted((k for k, x in diffs.items() if x > TOL), key=lambda k: -diffs[k])
+    return dict(n=len(d), max=float(d.max()) if len(d) else None, over_tol=len(over),
+                status_mismatch=status, worst=[[k, diffs[k]] for k in over[:20]],
+                quantiles=np.quantile(d, [.5, .9, .99, 1]).tolist() if len(d) else [])
+
+
+def gate(arms, fix240, fix240_pref, p1_gaps):
+    """PX-A1 (616984e).  Returns (check dict, exit code 0 / GATE_FAILED).
+
+    Gate: ppp VUS-PR within 1e-9 of FIX240-PREF on every series and the same
+    insufficient / no-event statuses; fff point scores bit-identical to the same-host
+    A6000 P1 OFF re-encode on every scored series.  fff vs FIX240 (S7 B0 scored on
+    another host) is reported under gate_deviation and does not gate."""
+    out = {"fff": dict(reference="FIX240", **corner(arms, fix240, "fff")),
+           "ppp": dict(reference="FIX240-PREF", **corner(arms, fix240_pref, "ppp"))}
+    gaps = list(p1_gaps.values())
+    out["fff_vs_probes_P1_OFF_points"] = dict(
+        n=len(gaps), max_abs=max(gaps) if gaps else None,
+        identical=int(sum(g == 0 for g in gaps)))
+    out["original_rule_pass"] = bool(
+        out["fff"]["over_tol"] == 0 and out["ppp"]["over_tol"] == 0
+        and not out["fff"]["status_mismatch"] and not out["ppp"]["status_mismatch"])
+    out["gate_deviation"] = dict(rule="fff vs S12-PERIOD FIX240 VUS-PR <= 1e-9 (c19f254 §2)",
+                                 replaced_by="PX-A1 (616984e)", n=out["fff"]["n"],
+                                 over_tol=out["fff"]["over_tol"], max=out["fff"]["max"])
+    expected = sum(r["status"] != "insufficient" for r in arms.values())
+    ok = (out["ppp"]["n"] > 0 and out["ppp"]["over_tol"] == 0
+          and not out["ppp"]["status_mismatch"] and not out["fff"]["status_mismatch"]
+          and len(gaps) == expected and len(gaps) > 0
+          and out["fff_vs_probes_P1_OFF_points"]["identical"] == len(gaps))
+    out["pass"] = bool(ok)
+    return out, 0 if ok else GATE_FAILED
+
+
+def summary(out):
+    """One-line, type-safe digest of check.json for the log."""
+    s = {"pass": out["pass"], "original_rule_pass": out["original_rule_pass"]}
+    for k in ("fff", "ppp", "gate_deviation"):
+        s[k] = {x: out[k].get(x) for x in ("n", "max", "over_tol")}
+    s["fff_vs_P1_OFF"] = dict(out["fff_vs_probes_P1_OFF_points"])
+    return json.dumps(s)
+
+
+def check():
+    _, _, _, _, PERIOD, _, _, sha = _deps()
+    arms = json.loads((HERE/"arms.json").read_text())
+    fix = json.loads((PERIOD/"FIX240.json").read_text())
+    pref = json.loads((PERIOD/"FIX240-PREF.json").read_text())
     probe = PERIOD.parent/"S12_PROBES"/"points"
-    gaps = []
+    gaps = {}
     for sid, r in arms.items():
         if r["status"] == "insufficient":
             continue
         with np.load(HERE/"scores"/(sha(sid)[:24]+".npz")) as f, \
                 np.load(probe/(sha(sid)+".npz")) as g:
-            gaps.append(float(np.abs(f["fff"]-g["OFF"]).max()))
-    out["fff_vs_probes_P1_OFF_points"] = dict(n=len(gaps), max_abs=max(gaps),
-                                              identical=int(sum(x == 0 for x in gaps)))
-    # PX-A1 gate: ppp <= 1e-9 vs FIX240-PREF (and same insufficient set); fff bit-identical
-    # to the same-host A6000 re-encode (P1 OFF).  fff vs FIX240 (S7 B0, other host) is
-    # reported as gate_deviation, not gated.
-    out["original_rule_pass"] = bad == 0
-    out["gate_deviation"] = dict(rule="fff vs S12-PERIOD FIX240 VUS-PR <= 1e-9 (c19f254 §2)",
-                                 replaced_by="PX-A1 (616984e)", n=out["fff"]["n"],
-                                 over_tol=out["fff"]["over_tol"], max=out["fff"]["max"])
-    ok = (out["ppp"]["over_tol"] == 0 and not out["ppp"]["status_mismatch"]
-          and not out["fff"]["status_mismatch"] and len(gaps) > 0
-          and out["fff_vs_probes_P1_OFF_points"]["identical"] == len(gaps))
-    out["pass"] = bool(ok)
-    bad = 0 if ok else 1
-    (HERE/"check.json").write_text(json.dumps(out, indent=2))
-    print(json.dumps({k: (v if k == "pass" else {x: v[x] for x in ("n", "max", "over_tol")})
-                      for k, v in out.items()}))
-    return 0 if bad == 0 else 3
+            gaps[sid] = float(np.abs(f["fff"]-g["OFF"]).max())
+    out, code = gate(arms, fix, pref, gaps)
+    tmp = HERE/"check.tmp"
+    tmp.write_text(json.dumps(out, indent=2))
+    tmp.replace(HERE/"check.json")
+    print(summary(out), flush=True)
+    return code
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "score":
+    cmd = sys.argv[1]
+    if cmd == "score":
         score(int(sys.argv[2]) if len(sys.argv) > 2 else 10)
-    else:
+    elif cmd == "add":
+        add(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 10)
+    elif cmd == "check":
         sys.exit(check())
+    else:
+        raise SystemExit(f"unknown command {cmd}")

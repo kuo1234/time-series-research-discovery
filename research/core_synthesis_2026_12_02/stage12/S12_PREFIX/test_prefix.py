@@ -189,6 +189,114 @@ def test_level():
     np.testing.assert_allclose(comb, [.5*(1/3)+.5*lev[650], .5*(2/3)+.5*lev[900]])
 
 
+def _gate_fixture():
+    arms = {"a": {"status": "ok", "fff": {"VUS-PR": .5}, "ppp": {"VUS-PR": .3}},
+            "b": {"status": "ok", "fff": {"VUS-PR": .7}, "ppp": {"VUS-PR": .2}},
+            "c": {"status": "insufficient"},
+            "d": {"status": "no_event"}}
+    fix = {"a": {"status": "ok", "VUS-PR": .5 + 1e-5}, "b": {"status": "ok", "VUS-PR": .7},
+           "c": {"status": "ok", "VUS-PR": .4}, "d": {"status": "no_event"}}
+    pref = {"a": {"status": "ok", "VUS-PR": .3}, "b": {"status": "ok", "VUS-PR": .2},
+            "c": {"status": "insufficient"}, "d": {"status": "no_event"}}
+    gaps = {"a": 0., "b": 0., "d": 0.}
+    return arms, fix, pref, gaps
+
+
+def test_gate():
+    """PX-A1 gate: pass -> 0 (cross-host fff gap only disclosed), each failure -> 3."""
+    import copy
+    import json
+    import subprocess
+    import sys
+    import metrics as M
+    arms, fix, pref, gaps = _gate_fixture()
+    out, code = M.gate(arms, fix, pref, gaps)
+    assert code == 0 and out["pass"] and not out["original_rule_pass"]
+    assert out["gate_deviation"]["over_tol"] == 1 and out["fff"]["over_tol"] == 1
+    s = json.loads(M.summary(out))          # the summary line must not crash
+    assert s["pass"] is True and s["fff_vs_P1_OFF"]["identical"] == 3
+    json.dumps(out)
+    fails = []
+    a2, f2, p2, g2 = copy.deepcopy(_gate_fixture()); p2["a"]["VUS-PR"] += 2e-9; fails.append((a2, f2, p2, g2))
+    a2, f2, p2, g2 = copy.deepcopy(_gate_fixture()); g2["b"] = 1e-7; fails.append((a2, f2, p2, g2))
+    a2, f2, p2, g2 = copy.deepcopy(_gate_fixture()); del g2["d"]; fails.append((a2, f2, p2, g2))
+    a2, f2, p2, g2 = copy.deepcopy(_gate_fixture()); p2["c"] = {"status": "ok", "VUS-PR": .1}
+    fails.append((a2, f2, p2, g2))
+    a2, f2, p2, g2 = copy.deepcopy(_gate_fixture()); p2["d"] = {"status": "ok", "VUS-PR": .1}
+    fails.append((a2, f2, p2, g2))
+    for case in fails:
+        out, code = M.gate(*case)
+        assert code == M.GATE_FAILED == 3 and not out["pass"]
+        json.loads(M.summary(out))
+    # CLI: program errors exit with something other than 0 / 3
+    empty = TMP/"empty_out"
+    empty.mkdir(exist_ok=True)
+    env = dict(os.environ, S12_PREFIX_OUT=str(empty))
+    rc = subprocess.run([sys.executable, str(Path(M.__file__)), "check"], env=env,
+                        capture_output=True).returncode
+    assert rc not in (0, 3), rc
+
+
+def test_trend_control_and_flags():
+    import metrics as M
+    n, cut = 3000, 1000
+    t = np.arange(n)
+    x = np.sin(t/6.)
+    x[cut:] += np.linspace(0, 6, n-cut)       # slow normal drift beyond the prefix range
+    y = np.zeros(n-cut, int)
+    y[1500:1520] = 1
+    x[cut+1500:cut+1520] += 8
+    lev = K.level_expert(x, cut)[cut:]
+    f1 = rng.normal(size=n-cut)
+    c = M.trend_control(x, y, cut, lev, f1, K.combine_level(f1, rng.normal(size=500), lev))
+    assert c["blocks"] >= 6 and c["ctrl_L_pos"] > .5 and c["event_L_pos"] == 1.
+    assert c["ctrl_points"] == 240*c["blocks"]
+    assert 0 <= c["ctrl_top1_F1"] <= 1 and 0 <= c["ctrl_top1_F1L"] <= 1
+    # a flat F1 puts the 1% budget wherever L is largest: the late drift + event points
+    x2 = np.sin(np.arange(2920)/6.)
+    x2[cut:] += np.linspace(0, 6, 1920)
+    y2 = np.zeros(1920, int)
+    y2[1500:1520] = 1                      # labelled event without a bump
+    l2 = K.level_expert(x2, cut)[cut:]
+    c2 = M.trend_control(x2, y2, cut, l2, np.zeros(1920), l2)
+    assert c2["ctrl_top1_F1L"] > 0 and c2["ctrl_top1_F1"] >= 0
+    flat = np.r_[np.zeros(cut), rng.normal(size=500)]
+    assert M.prefix_flags(flat, cut)["const_prefix"] and not M.prefix_flags(x, cut)["const_prefix"]
+    assert np.all(K.level_expert(flat, cut) == 0)   # L is blind on a constant prefix
+
+
+def test_f2pref_prior():
+    """F2-PREF prior: other half only, prefix windows only (test windows never read)."""
+    import prefix_f2pref as Q
+    rows = [dict(id=f"d{i}", half="dev") for i in range(2)] + \
+           [dict(id=f"v{i}", half="validation") for i in range(2)]
+    d = TMP/"mp"
+    d.mkdir(exist_ok=True)
+    stats = {}
+    for r in rows:
+        t = rng.normal(size=(20, 4, 3)).astype(np.float32)
+        first = 8
+        a = K.token_moments(t, 0, first)
+        t[first:] += 1e3                       # test windows: must not matter
+        b = K.token_moments(t, 0, first)
+        assert a[0] == b[0] and np.array_equal(a[1], b[1]) and np.array_equal(a[2], b[2])
+        stats[r["id"]] = a
+        P.save(d/(P.sha(r["id"])[:24]+".npz"), half=r["half"], count=a[0], pos=a[1], xx=a[2],
+               prefix_only=True, first=first)
+    pd = Q.prefix_prior("dev", rows, d)
+    assert set(pd[2]) == {"d0", "d1"} and pd[3] == 16
+    mu, cov = K.prior_from_moments(16, stats["d0"][1]+stats["d1"][1], stats["d0"][2]+stats["d1"][2])
+    np.testing.assert_allclose(pd[0], mu) and np.testing.assert_allclose(pd[1], cov)
+    assert P.other_half("validation") == "dev"
+    P.save(d/(P.sha("v1")[:24]+".npz"), half="validation", count=1, pos=np.zeros((4, 3)),
+           xx=np.zeros((3, 3)), prefix_only=False, first=8)
+    try:
+        Q.prefix_prior("validation", rows, d)
+        raise RuntimeError("whole-series moments must be rejected")
+    except AssertionError:
+        pass
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
