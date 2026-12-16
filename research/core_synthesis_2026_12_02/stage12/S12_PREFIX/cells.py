@@ -71,6 +71,8 @@ def level_expert(x, cut):
 
     e = distance of the prefix-detrended value beyond the prefix [min, max] (0 inside);
     L = 1 - exp(-e / IQR_prefix); IQR 0 -> prefix standard deviation; still 0 -> L = 0."""
+    if np.ptp(x[:cut]) == 0:  # avoid least-squares roundoff on nonzero constants
+        return np.zeros(len(x), float)
     r = prefix_residual(np.asarray(x, float), cut)
     lo, hi = r[:cut].min(), r[:cut].max()
     e = np.maximum(0, np.maximum(r-hi, lo-r))

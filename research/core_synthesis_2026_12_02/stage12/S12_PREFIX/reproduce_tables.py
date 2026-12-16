@@ -207,7 +207,13 @@ def main():
                   (f"{m['estimate']:.4f} [{m['lo']:.4f}, {m['hi']:.4f}]" if m["n"] else "—") + " | | |")
     if args.check:
         ref = json.load((HERE/"results.json").open())
-        bad = compare(res, ref["comparisons"], "comparisons") + compare(p2, ref["p2_groups"], "p2") \
+        audit = json.loads((HERE/'calibration.json').read_text())
+        bad = [] if audit == ref['calibration'] else [('calibration', 'different', 'results.json')]
+        for sid, item in audit['targets'].items():
+            row = next(r for r in rows if r['id']==sid)
+            for m in METRICS:
+                bad += compare(item['new'][m], value(row,'F1L',m),sid+'/'+m)
+        bad += compare(res, ref["comparisons"], "comparisons") + compare(p2, ref["p2_groups"], "p2") \
             + compare(ctrl, ref["controls"], "controls")
         cells = sum(len(t) * len(METRICS) for t in res.values()) + \
             sum(len(t) * len(METRICS) for t in p2.values()) + sum(len(t) for t in ctrl.values())

@@ -15,6 +15,8 @@ while pgrep -f "S12_PROBES/.*views.py" >/dev/null ||
 done
 echo "GPU start $(date -Is)"
 "$py" prefix.py
+"$py" calib_fix.py
+echo "CALIB_GPU_RELEASED $(date -Is)"
 echo "CPU metrics $(date -Is)"
 "$py" metrics.py score 10
 echo "check $(date -Is)"

@@ -14,6 +14,7 @@ contiguous legal set this equals visual.stitch over the covered span (unit-teste
     python calib_fix.py   (GPU)  -> calib_fix/<key>.npz for every common-cohort series
                                     whose prefix queries have a zero-legal hole after q0
 """
+import hashlib
 import os
 import sys
 import tempfile
@@ -77,6 +78,7 @@ def main():
     import visual as v
     from evaluate import cohort
     from period import load, sha
+    version = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     out_dir = P.HERE/"calib_fix"
     out_dir.mkdir(exist_ok=True)
     (P.HERE/"scratch").mkdir(exist_ok=True)
@@ -122,7 +124,7 @@ def main():
                 f1 = P.test_points(feats, starts, first, refs["p"], len(x), cut)
             assert np.isfinite(pts).all() and pos.max() < cut
             P.save(out_dir/(key+".npz"), F1_prefix=pts, positions=pos, legal_counts=counts,
-                   F1_recomputed=f1)
+                   F1_recomputed=f1, sid=sid, cut=cut, version=version)
             print(time.strftime("%FT%T"), "calib", sid, counts.tolist(), len(pts), flush=True)
     print("CALIB_DONE", flush=True)
 
