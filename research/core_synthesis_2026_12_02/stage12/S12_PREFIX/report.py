@@ -1,8 +1,8 @@
 """Build series.csv, results.json and REPORT.md from the collected lab outputs (CPU).
 
-Inputs in this folder: arms.json, check.json, priors.json (from lab, see collect.sh);
-plus ../S12_PERIOD/series.csv (group, half, stratum) and ../S12_PROBES/P2.csv.
-Refuses to run if the corner reproduction gate (check.json) failed.
+Inputs in this folder: arms.json, controls.json, check.json, priors.json, priors_pref.json
+(from lab, see collect.sh); plus ../S12_PERIOD/series.csv (group, half, stratum) and
+../S12_PROBES/P2.csv.  Refuses to run unless the PX-A1 corner gate passed.
 """
 import csv
 import json
@@ -11,6 +11,10 @@ import math
 import reproduce_tables as T
 
 HERE = T.HERE
+FIX_RULE = .10          # PREREG §5: fixed threshold, fix − ppp ≥ +.10 (≈ 48% of the .207 gap)
+FIX_NAMES = {"F1": "F1 每窗刻度", "F1L": "F1＋L", "L": "L-only（對照）",
+             "F2": "F2（先驗：另一半整段窗，取自其他來源的未標記全段先驗）",
+             "F2-PREF": "F2-PREF（先驗：另一半的前綴窗，事前可得）"}
 
 
 def p2_group(v):
@@ -21,6 +25,7 @@ def p2_group(v):
 
 def build_rows():
     arms = json.loads((HERE/"arms.json").read_text())
+    controls = json.loads((HERE/"controls.json").read_text())
     period = {r["id"]: r for r in csv.DictReader((HERE.parent/"S12_PERIOD"/"series.csv").open())}
     p2 = {}
     for r in csv.DictReader((HERE.parent/"S12_PROBES"/"P2.csv").open()):
@@ -34,7 +39,14 @@ def build_rows():
         row = dict(id=sid, group_id=p["group_id"], half=p["half"], stratum=p["stratum"],
                    T=p["T"], train_end=p["train_end"], status=a["status"],
                    first=a.get("first", ""), alpha=a.get("alpha", ""),
+                   alpha_f2pref=a.get("F2-PREF_alpha", ""),
+                   const_prefix=a.get("const_prefix", ""), iqr_zero=a.get("iqr_zero", ""),
                    p2_normal_outside=p2.get(sid, ""), p2_group=p2_group(p2.get(sid)))
+        c = controls.get(sid, {})
+        row["ctrl_blocks"] = c.get("blocks", "")
+        for k in T.CONTROL_COLS:
+            v = c.get(k)
+            row[k] = "" if v is None else repr(float(v))
         for arm in T.ARMS:
             for m in T.METRICS:
                 v = a.get(arm, {}).get(m) if a["status"] == "ok" else None
@@ -49,14 +61,14 @@ def build_rows():
 
 def decide(res):
     allv = res["all"]
-    out = {}
-    out["main_sources"] = [f for f in "NCR" if allv[f"main {f}"]["VUS-PR"]["estimate"] <= -.05]
+    out = {"main_sources": [f for f in "NCR" if allv[f"main {f}"]["VUS-PR"]["estimate"] <= -.05],
+           "rule": f"fix − ppp ≥ +{FIX_RULE:.2f}（固定門檻）且開發半、驗證半同向"}
     fixes = {}
-    for fix in ("F1", "F1L", "F2"):
+    for fix in ("F1", "F1L", "F2", "F2-PREF"):
         e = allv[f"{fix} − ppp"]["VUS-PR"]["estimate"]
         d, vl = (res[h][f"{fix} − ppp"]["VUS-PR"]["estimate"] for h in ("dev", "validation"))
         fixes[fix] = dict(delta=e, dev=d, validation=vl,
-                          adopt=bool(e >= .10 and d * vl > 0 and (d > 0) == (e > 0)))
+                          adopt=bool(e >= FIX_RULE and d > 0 and vl > 0))
     out["fixes"] = fixes
     out["label"] = ("FIX_WORTH_ONLINE" if any(f["adopt"] for f in fixes.values())
                     else "NO_CHEAP_FIX")
@@ -64,7 +76,7 @@ def decide(res):
 
 
 def gate(check):
-    """PX-A1 (616984e): ppp <= 1e-9 vs FIX240-PREF; fff bit-identical to P1 OFF (A6000).
+    """PX-A1 (616984e): ppp ≤ 1e-9 vs FIX240-PREF; fff bit-identical to P1 OFF (A6000).
     The fff vs FIX240 (S7 B0, other host) difference is disclosed as gate_deviation."""
     if not check["pass"]:
         raise SystemExit("PX-A1 corner gate failed — stop and report")
@@ -75,79 +87,112 @@ def main():
     check = json.loads((HERE/"check.json").read_text())
     deviation = gate(check)
     rows = build_rows()
-    res, p2 = T.tables(rows)
+    res, p2, ctrl = T.tables(rows)
     dec = decide(res)
-    priors = json.loads((HERE/"priors.json").read_text())
+    priors = {"F2": json.loads((HERE/"priors.json").read_text()),
+              "F2-PREF": json.loads((HERE/"priors_pref.json").read_text())}
     counts = {s: sum(r["status"] == s for r in rows) for s in ("ok", "insufficient", "no_event")}
-    out = dict(seed=T.SEED, replicates=T.REPS, counts=counts, check=check, priors=priors,
-               gate_deviation=deviation,
-               decisions=dec, comparisons=res, p2_groups=p2)
+    flags = {k: sum(r[k] == "True" for r in rows if r["status"] == "ok")
+             for k in ("const_prefix", "iqr_zero")}
+    out = dict(seed=T.SEED, replicates=T.REPS, counts=counts, prefix_flags=flags, check=check,
+               gate_deviation=deviation, priors=priors, decisions=dec, comparisons=res,
+               p2_groups=p2, controls=ctrl)
     (HERE/"results.json").write_text(json.dumps(out, indent=2, ensure_ascii=False,
                                                 allow_nan=False)+"\n")
-    write_report(rows, res, p2, dec, check, counts)
+    write_report(rows, res, p2, ctrl, dec, check, counts, flags, priors)
 
 
-def fmt(m):
-    return T.fmt(m)
+fmt = T.fmt
 
 
-def write_report(rows, res, p2, dec, check, counts):
+def fmt_level(m):
+    return "—" if not m["n"] else "{estimate:.4f} [{lo:.4f}, {hi:.4f}]".format(**m)
+
+
+def write_report(rows, res, p2, ctrl, dec, check, counts, flags, priors):
     a = res["all"]
     v = lambda c, s="all", m="VUS-PR": res[s][c][m]
-    lines = ["# S12-PREFIX｜前綴代價 −.207 的 2×2×2 拆解與兩個免訓練修正", ""]
-    lines += [f"預登記 `PREREG_S12_PREFIX.md`（c19f254），已曝光 DEV、探索性。共同名單 {counts['ok']} 條"
-              f"（八格＋F1／F2 都可評分）；前綴合法參考不足 {counts['insufficient']}、測試段無事件 "
-              f"{counts['no_event']}。組等權、組級 bootstrap 10,000 次、seed {T.SEED}。", ""]
-    lines += ["## 核對（§2）", "",
-              f"【事實】fff 對 S12-PERIOD FIX240：{check['fff']['n']} 條，VUS-PR 最大差 "
-              f"{check['fff']['max']:.3g}（> 1e-9：{check['fff']['over_tol']} 條）；ppp 對 FIX240-PREF："
-              f"{check['ppp']['n']} 條，最大差 {check['ppp']['max']:.3g}（> 1e-9：{check['ppp']['over_tol']} 條）。",
-              ""]
-    lines += ["## 主效應與交互作用（VUS-PR；pref − full）", "",
+    scopes6 = ("all", "dev", "validation", "UCR", "TSB-MULTI", "TSB-SINGLE")
+    g = check["gate_deviation"]
+    lines = ["# S12-PREFIX｜前綴代價 −.207 的 2×2×2 拆解與免訓練修正", "",
+             f"預登記 `PREREG_S12_PREFIX.md`（c19f254）與修正案 PX-A1（616984e），已曝光 DEV，"
+             f"屬探索性分析。共同名單 {counts['ok']} 條（八格與所有修正都可評分）；前綴合法參考不足 "
+             f"{counts['insufficient']} 條、測試段無事件 {counts['no_event']} 條。統計：組等權，"
+             f"組級 bootstrap 10,000 次，seed {T.SEED}。", "",
+             "## 核對（PX-A1）", "",
+             f"【事實】ppp 對 S12-PERIOD FIX240-PREF：{check['ppp']['n']} 條，VUS-PR 最大差 "
+             f"{check['ppp']['max']:.3g}，超過 1e-9 的 {check['ppp']['over_tol']} 條。fff 與同一台 A6000 "
+             f"重新編碼的 S12-PROBES P1 OFF 比對 {check['fff_vs_probes_P1_OFF_points']['n']} 條，逐點完全相同的 "
+             f"{check['fff_vs_probes_P1_OFF_points']['identical']} 條。核對{'通過' if check['pass'] else '未通過'}。",
+             f"【事實】揭露偏離（`gate_deviation`）：原規則要求 fff 對 FIX240 的差 ≤ 1e-9，但 FIX240 是 S7 B0，"
+             f"在另一台主機上計算；{g['n']} 條中有 {g['over_tol']} 條的差超過 1e-9，最大 {g['max']:.3g}。"
+             "這是跨硬體的浮點差。八格與所有修正都在同一台 A6000 上計算，格與格之間的比較不受影響。", ""]
+    lines += ["## 主效應與交互作用（pref − full）", "",
               "對比 | 條/組 | VUS-PR | AUC-PR | 1% 事件召回", "---|---|---|---|---"]
-    for c in [f"main {f}" for f in "NCR"] + [f"interaction {x}" for x in ("N×C", "N×R", "C×R", "N×C×R")] \
-            + ["gap ppp − fff"]:
+    for c in [f"main {f}" for f in "NCR"] + \
+            [f"interaction {x}" for x in ("N×C", "N×R", "C×R", "N×C×R")] + ["gap ppp − fff"]:
         m = a[c]
         lines.append(f"{c} | {m['VUS-PR']['n']}/{m['VUS-PR']['groups']} | " +
                      " | ".join(fmt(m[k]) for k in T.METRICS))
-    lines += ["", "主效應＝另外兩因子四種組合等權平均的 pref − full；二因子交互作用＝"
-              "（第一因子在第二因子 pref 時的效應 − 在 full 時的效應），對第三因子平均；三因子＝"
-              "N×C 在 R=pref 減 R=full。", ""]
-    lines += ["## 三條路徑（每一步的差）", "", "路徑 | 步驟 | VUS-PR", "---|---|---"]
+    lines += ["", "定義：主效應是另外兩個因子四種組合等權平均後的 pref − full。二因子交互作用是差中差："
+              "第一因子的 pref − full，在第二因子取 pref 時減去取 full 時，再對第三因子平均。"
+              "三因子交互作用是 N×C（R = pref）減 N×C（R = full）。", "",
+              "## 三條路徑（每一步的差，VUS-PR）", "", "路徑 | 步驟 | VUS-PR", "---|---|---"]
     for name, seq in T.PATHS.items():
         for x, y in zip(seq, seq[1:]):
             lines.append(f"{name} | {x}→{y} | {fmt(v(f'path {name}: {x}→{y}'))}")
     lines += ["", "## 八格與修正的絕對分數（組等權平均 VUS-PR）", "",
-              "臂 | all | dev | validation | UCR | TSB-MULTI | TSB-SINGLE", "---|---|---|---|---|---|---"]
+              "臂 | " + " | ".join(scopes6), "---|" + "---|"*len(scopes6)]
     for arm in T.ARMS:
         lines.append(f"{arm} | " + " | ".join(
-            f"{res[s][f'level {arm}']['VUS-PR']['estimate']:.4f}"
-            for s in ("all", "dev", "validation", "UCR", "TSB-MULTI", "TSB-SINGLE")))
-    lines += ["", "格名依序為 N、C、R，f = full、p = pref。", "",
-              "## 依測試段正常點超出前綴範圍的比例（S12-PROBES P2，0% 放寬）", "",
+            f"{res[s][f'level {arm}']['VUS-PR']['estimate']:.4f}" for s in scopes6))
+    lines += ["", "格名依序為 N、C、R，f 表示 full、p 表示 pref。", "",
+              "## 依「測試段正常點超出前綴範圍的比例」分組（S12-PROBES P2，不放寬）", "",
               "組 | 條/組 | N 主效應 | C 主效應 | R 主效應 | ppp − fff", "---|---|---|---|---|---"]
-    for g, t in p2.items():
+    for grp, t in p2.items():
         m = t["main N"]["VUS-PR"]
-        lines.append(f"{g} | {m['n']}/{m['groups']} | " + " | ".join(
+        lines.append(f"{grp} | {m['n']}/{m['groups']} | " + " | ".join(
             fmt(t[c]["VUS-PR"]) for c in ("main N", "main C", "main R", "gap ppp − fff")))
-    lines += ["", "## 修正（基準 ppp）", "",
-              "比較 | all | dev | validation | UCR | TSB-MULTI | TSB-SINGLE", "---|---|---|---|---|---|---"]
-    for fix in ("F1", "F1L", "F2"):
-        for base in ("ppp", "fff"):
-            c = f"{fix} − {base}"
-            lines.append(f"{c} | " + " | ".join(
-                fmt(v(c, s)) for s in ("all", "dev", "validation", "UCR", "TSB-MULTI", "TSB-SINGLE")))
-    lines += ["", "AUC-PR 與 1% 事件召回、兩半×分層的所有對比見 `results.json`；"
-              "`reproduce_tables.py --check` 由 `series.csv` 重算全部表格。", ""]
-    lines += ["## 兩半分報（VUS-PR）", "", "對比 | dev | validation", "---|---|---"]
-    for c in [f"main {f}" for f in "NCR"] + ["gap ppp − fff", "F1 − ppp", "F1L − ppp", "F2 − ppp"]:
+    lines += ["", "## 修正（基準 ppp，VUS-PR）", "",
+              "比較 | " + " | ".join(scopes6), "---|" + "---|"*len(scopes6)]
+    for c in [f"{f} − {b}" for f in T.FIXES for b in ("ppp", "fff")] + ["F1L − F1", "F2-PREF − F2"]:
+        lines.append(f"{c} | " + " | ".join(fmt(v(c, s)) for s in scopes6))
+    lines += ["", "說明：" + "；".join(f"{k} = {n}" for k, n in FIX_NAMES.items()) + "。"
+              "F2 的先驗來自另一半所有序列的所有窗合併（" + "、".join(
+                  f"{h} {p['series']} 條" for h, p in priors["F2"].items()) +
+              "），長序列的窗多，權重因此較大。F2-PREF 的先驗只用另一半序列的前綴窗（" + "、".join(
+                  f"{h} {p['series']} 條／{p['prefix_windows']} 窗" for h, p in priors["F2-PREF"].items()) +
+              "）。", "",
+              "## F1＋L 的對照", "",
+              f"【事實】共同名單中前綴為常數（前綴殘差標準差為 0，L 恆為 0、無法偵測位準）的序列有 "
+              f"{flags['const_prefix']} 條；IQR 為 0、改用標準差的有 {flags['iqr_zero']} 條。"
+              "常數前綴序列上的分數：", "", "臂 | 條/組 | VUS-PR", "---|---|---"]
+    for arm in ("ppp", "F1", "F1L", "L"):
+        m = v(f"level {arm}", "const_prefix")
+        lines.append(f"{arm} | {m['n']}/{m['groups']} | {fmt_level(m)}")
+    lines += ["", "正常趨勢對照：測試段中不重疊的 240 點區塊，條件是區塊內沒有事件，"
+              "而且區塊扣掉自身線性趨勢後的振幅不超過前綴殘差範圍的 1.1 倍。"
+              "這些點上 L > 0 的原因主要是位準或緩慢趨勢的漂移，所以算作誤報負擔。"
+              "下表為逐序列比例的組等權平均。", "",
+              "量 | " + " | ".join(ctrl), "---|" + "---|"*len(ctrl)]
+    names = {"ctrl_L_pos": "對照點 L > 0 比例", "ctrl_L_mean": "對照點平均 L",
+             "ctrl_top1_F1": "對照點進入前 1%（F1）", "ctrl_top1_F1L": "對照點進入前 1%（F1＋L）",
+             "normal_L_pos": "全部正常點 L > 0", "normal_L_mean": "全部正常點平均 L",
+             "event_L_pos": "事件點 L > 0"}
+    for k in T.CONTROL_COLS:
+        lines.append(f"{names[k]} | " + " | ".join(fmt_level(ctrl[s][k]) for s in ctrl))
+    lines += ["", "AUC-PR、1% 事件召回、兩半×分層的所有對比見 `results.json`；"
+              "`reproduce_tables.py --check` 由 `series.csv` 重算全部表格。", "",
+              "## 兩半分報（VUS-PR）", "", "對比 | dev | validation", "---|---|---"]
+    for c in [f"main {f}" for f in "NCR"] + ["gap ppp − fff"] + [f"{f} − ppp" for f in T.FIXES]:
         lines.append(f"{c} | {fmt(v(c, 'dev'))} | {fmt(v(c, 'validation'))}")
-    lines += ["", "## 判讀（§5，寫於結果之前的規則）", ""]
+    lines += ["", "## 判讀（§5 的規則寫於結果之前）", ""]
     src = dec["main_sources"]
     lines.append("【事實】平均效應 ≤ −.05 的因子：" + ("、".join(src) if src else "無") + "。")
+    lines.append(f"【事實】修正的門檻固定為「相對基準 ppp ≥ +{FIX_RULE:.2f}，且兩半都為正」。")
     for fix, d in dec["fixes"].items():
-        lines.append(f"【事實】{fix} − ppp = {d['delta']:+.4f}（dev {d['dev']:+.4f}、validation "
-                     f"{d['validation']:+.4f}）→ {'達' if d['adopt'] else '未達'}「≥ +.10 且兩半同向」。")
+        lines.append(f"- {fix} − ppp = {d['delta']:+.4f}（dev {d['dev']:+.4f}、validation "
+                     f"{d['validation']:+.4f}）→ {'達到' if d['adopt'] else '未達'}門檻。")
     lines.append(f"判定：{dec['label']}。")
     lines += ["", "<!-- INTERPRETATION -->", "", (HERE/"METHOD.md").read_text()]
     (HERE/"REPORT.md").write_text("\n".join(lines)+"\n")

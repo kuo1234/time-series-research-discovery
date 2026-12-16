@@ -1,6 +1,6 @@
 """Five representative events per class (PREREG §5), picture only, no tuning.
 
-Rule (fixed before looking at any picture): single-event series (UCR, TSB-SINGLE) only;
+Rule (fixed before looking at any picture): single-event series (UCR, TSB-SINGLE, by labels) only;
 within each class sort by SHA256 of the full ID; first pass at most one event per
 group_id, second pass fills up to 5 in the same order. Reads classes.csv only.
 """
@@ -11,13 +11,13 @@ import matplotlib.pyplot as plt
 from profile_cpu import load
 from freeze import LEVELS, write
 
-CLASSES = ('SHORT', 'CYCLE', 'LONG', 'AMP', 'NONE')
+CLASSES = ('SHORT', 'CYCLE', 'LONG', 'AMP', 'NONE', 'UNKNOWN')
 
 
 def pick(rows):
     out = []
     for c in CLASSES:
-        pool = sorted((r for r in rows if r['class'] == c and r['stratum'] != 'TSB-MULTI'),
+        pool = sorted((r for r in rows if r['class'] == c and r['stratum'] in ('UCR', 'TSB-SINGLE')),
                       key=lambda r: hashlib.sha256(r['id'].encode()).hexdigest())
         chosen = []
         for once in (True, False):
@@ -52,7 +52,7 @@ def plot(r, name):
     if b - a < 3:
         zoom.scatter([a], [x[a]], c='#bc342b', zorder=5)
     for i, (v, label, color) in enumerate([('z', 'z-normalized', '#176e72'), ('raw', 'Euclidean', '#ca7332')]):
-        vals = [float(r[k + '_' + v]) for k in LEVELS]
+        vals = [float(r[k + '_' + v]) if r[k + '_' + v] else np.nan for k in LEVELS]
         bars = bar.bar(np.arange(3) + (i - .5) * .34, vals, width=.33, label=label, color=color)
         bar.bar_label(bars, fmt='%.2f', fontsize=9, padding=2)
     bar.set(ylim=(0, 125), xticks=range(3), xticklabels=[f"{k}   m={r[k+'_m']}" for k in LEVELS],
