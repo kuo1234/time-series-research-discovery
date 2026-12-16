@@ -1,9 +1,10 @@
 import csv
+import os
 import tempfile
 import unittest
 from pathlib import Path
 
-from cost_trial import select_longest
+from cost_trial import output_path, select_longest
 
 
 class SelectLongestTests(unittest.TestCase):
@@ -38,6 +39,18 @@ class SelectLongestTests(unittest.TestCase):
             path.write_text("id,T,train_end,label\ns,10,1,0\n")
             with self.assertRaisesRegex(ValueError, "only id, T, train_end"):
                 select_longest(path)
+
+    def test_output_path_survives_a_later_working_directory_change(self):
+        original_cwd = Path.cwd()
+        with tempfile.TemporaryDirectory() as temp:
+            try:
+                os.chdir(temp)
+                resolved = output_path("cost-output")
+                self.assertTrue(resolved.is_absolute())
+                os.chdir(original_cwd)
+                self.assertEqual(resolved, Path(temp).resolve() / "cost-output")
+            finally:
+                os.chdir(original_cwd)
 
 
 if __name__ == "__main__":
