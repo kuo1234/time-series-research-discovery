@@ -20,7 +20,7 @@ from calibration import (
 
 HERE = Path(__file__).resolve().parent
 XDIR = HERE.parent
-EDIR = XDIR / "S12_FUSE" / "E"
+EDIR = XDIR.parent / "S12_FUSE" / "E"
 SAMPLE_IDS = ("001", "048", "081", "189", "234", "387", "419", "496", "780", "797", "806")
 GROUPS = {
     "001": "G001", "048": "G048", "081": "G081_189", "189": "G081_189",
