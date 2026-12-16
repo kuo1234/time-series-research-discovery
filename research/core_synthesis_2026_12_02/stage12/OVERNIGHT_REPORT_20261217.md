@@ -69,3 +69,4 @@
 
 - **COST retry1**：首條樣本已完成編碼、L12-B0 精確 parity、四項讀出及校準／pool 計時，寫 `timings.csv` 時因輸出路徑相對於已變動的工作目錄而 status 1；無標籤載入。已保留部分輸出與錯誤紀錄，改為絕對輸出路徑後另開目錄重跑。
 - **PREFIX**：lab 的主流程 `exit.status` 是 exit=0（20:48:24 UTC），但 F2-PREF wrapper PID 232137／Python PID 256148 仍跑到 547/559，`exit_f2pref.status` 與最終報告未出。主流程 `check.json` 顯示 `pass=true`、`original_rule_pass=false`（FFF 110/489 超容差，最大差 .0001014374；PPP 489/489 exact；FFF-vs-P1_OFF 489/489 identical）；先不下結論，待 Astra 核對。監看已改等 `exit_f2pref.status`，300 秒自動重連。
+- **COST retry2**：絕對輸出路徑修正已提交，遠端四項測試通過；PID 2842963 用新目錄 `cost-output-retry2/` 重跑，GPU fraction ≤.25，未讀標籤。
