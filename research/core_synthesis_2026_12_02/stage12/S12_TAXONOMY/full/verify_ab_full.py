@@ -1,15 +1,15 @@
 """Independent STUMPY AB joins (both metrics) for the event peaks in classes.csv.
 
-Same check as pilot/verify_ab.py, extended to every event whose query block fits the
-cost cap (query windows x series length); the cap only bounds the cross-check, never
-the classification. Writes stumpy_ab.csv.
+Same check as pilot/verify_ab.py, extended to every single-event-series event (main
+analysis) whose query block fits the cost cap (query windows x series length); the cap
+bounds the cross-check only, never the classification. Writes stumpy_ab.csv.
 """
 import csv, sys
 from multiprocessing import Pool
 from profile_cpu import load, np, stumpy
 from freeze import LEVELS, write
 
-CAP = 2e9  # query windows x reference length per join
+CAP = 2e9
 
 
 def verify(task):
@@ -27,26 +27,25 @@ def verify(task):
         row[name] = peak
         row[name + '_error'] = abs(peak - ref)
         row[name + '_rel'] = abs(peak - ref) / max(abs(ref), 1e-9)
-    print(r['id'], k, row['z_error'], row['raw_error'], file=sys.stderr, flush=True)
+    print(r['id'], k, row['z_error'], row['raw_rel'], file=sys.stderr, flush=True)
     return row
 
 
 if __name__ == '__main__':
-    rows = list(csv.DictReader(open('classes.csv')))
-    tasks, skipped = [], 0
+    rows = [r for r in csv.DictReader(open('classes.csv')) if r['stratum'] in ('UCR', 'TSB-SINGLE')]
+    tasks, skipped = [], []
     for r in rows:
         for k in LEVELS:
-            if r[k + '_z_max'] in ('', 'nan'):
+            if r[k + '_z_max'] == '' or r[k + '_raw_max'] == '':
                 continue
             q = int(r['end']) - int(r['start']) + int(r[k + '_m'])
-            if q * int(r['T']) <= CAP:
-                tasks.append((r, k))
-            else:
-                skipped += 1
+            (tasks if q * int(r['T']) <= CAP else skipped).append((r, k))
     tasks.sort(key=lambda t: -int(t[0]['T']))
-    print('tasks', len(tasks), 'skipped', skipped, file=sys.stderr, flush=True)
+    print('tasks', len(tasks), 'skipped', len(skipped), file=sys.stderr, flush=True)
     with Pool(10) as pool:
         out = pool.map(verify, tasks, chunksize=1)
     write('stumpy_ab.csv', out)
-    print('max z error', max(o['z_error'] for o in out),
-          'max raw error', max(o['raw_error'] for o in out), 'skipped', skipped)
+    print('joins', len(out), 'max z abs error', max(o['z_error'] for o in out),
+          'max raw rel error', max(o['raw_rel'] for o in out),
+          'max raw abs error', max(o['raw_error'] for o in out),
+          'skipped', [(r['id'], k) for r, k in skipped])
