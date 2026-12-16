@@ -1,5 +1,13 @@
 # PR #123 審查｜已知週期之後，視覺模型還需要什麼？
 
+> **修訂結論（審查至 `1ed6d33`）**　建議保留 B0，開始多感知融合與逐支消融。各分支可以有盲區。評估應看相同總告警額度下的新增命中、原命中流失、正常負擔、延遲和成本。P4 覆蓋與 MIDDLE 解讀已處理，PREFIX 仍待核對完整結果及重現流程。
+>
+> [閱讀二次審查修訂版](CODEX_STAGE12_REREVIEW.md) · [重算程式](pr123_rereview.py)
+
+## 初審紀錄（快照 `b618ff9`）
+
+下文保留當時的問題與章節編號，方便追溯後續修正。最新判讀及待辦請以二次審查為準。
+
 [PR #123](https://github.com/kuo1234/time-series-research-discovery/pull/123) · [快照更新](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7768223116) · [研究問題 #122](https://github.com/kuo1234/time-series-research-discovery/issues/122) · [探索計畫 §7](https://github.com/kuo1234/time-series-research-discovery/blob/b618ff9654400e45ee184fe2837b2ed2d72d8cae/research/core_synthesis_2026_12_02/stage12/S12_EXPLORE_PLAN.md#L67-L77)
 
 **建議保留審查用 Draft，繼續探索。先修正校準與覆蓋，再決定是否擴大有序比對及相鄰差分。** 評判標準沿用 §7，以相同告警預算下相對 B0 的改善為主。數值方法只作機制診斷。本次審查以 PR 第二次快照 `b618ff9654400e45ee184fe2837b2ed2d72d8cae` 為界，基底為 `2674c18`。該快照的 A、B、PREFIX 尚無本輪完整結果。已曝光 DEV 只能支持探索判讀。
