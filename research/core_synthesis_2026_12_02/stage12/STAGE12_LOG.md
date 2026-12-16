@@ -197,3 +197,7 @@
 ## 2026-12-17 Part V 條款與夜間自主研究
 - 新增 `PREREG_S12_FUSE_V.md`（寫於任何 V 數字之前）：在 450 條驗證池上，唯一主要比較為 **B0 對 B0＋W6 平均**（W6 = W240 L6 OM-PERM，FP32）；次要比較為 W6 單支、B0 窗內 max 池化、B0＋L12 OM-PERM、B0＋L6 不限位置、取大融合；SHORT／LAYER 探索最多可追加 2 個候選，須在 V 數字之前提交 `S12_FUSE/V/ADDENDUM.md`。線上部分等 PREFIX 後另寫。偏離：原本說等 PREFIX 再鎖定，因離線比較與前綴代價無關而先鎖定。
 - Owner 授權（2026-12-17 凌晨）：開一個 luna「大腦」自主看結果、往下研究，必要時再派 luna，減少呼叫主模型。大腦可提交與推送研究分支、更新本日誌與 PR #123；**不編輯任何 `PREREG_*`**（新設計寫在各自目錄的 `PLAN.md`／`ARMS.md`／`ADDENDUM.md`，在數字之前提交）。早上以 `OVERNIGHT_REPORT_20261217.md` 交接。
+
+## 2026-12-17 前綴校準探索預註冊（`S12_X/CALIBRATION/PLAN.md`；尚未計分）
+- **事實**：在新指標前凍結 11 條既有 Part E 主樣本（9 組）上的 Z50、固定配重、prefix rank 與前綴 split-half KS 可靠度權重臂；只重用已封存點分數與標籤，不碰 E==0／封存資料。Part E 的 L6 快取為 FP16。
+- **推論**：此探索用來診斷 median/IQR 校準與配重對融合的敏感度；樣本已曝光且 L6 精度不同於 Part V FP32 W6，不選 Part V 主臂、不支持獨立泛化結論。
