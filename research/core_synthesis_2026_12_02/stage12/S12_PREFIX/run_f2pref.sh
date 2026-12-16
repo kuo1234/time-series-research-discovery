@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # lab, follow-up to run.sh: nohup setsid bash run_f2pref.sh >run_f2pref.log 2>&1 </dev/null &
-# GPU starts once run.sh's prefix.py is done (its CPU metrics may still be running);
+# GPU starts once run.sh's calib_fix.py has exited (its CPU metrics may still be running);
 # the F2-PREF metrics merge waits for run.sh to exit with the PX-A1 gate passed.
 set -eu
 source "$(dirname "$0")/env.sh"
@@ -9,12 +9,13 @@ flock -n 8
 echo $$ >run_f2pref.pid
 trap 'echo "exit=$? $(date -Is)" >exit_f2pref.status' EXIT
 CUDA_VISIBLE_DEVICES= "$py" test_prefix.py
-echo "waiting for prefix.py GPU_DONE $(date -Is)"
-until grep -q '^GPU_DONE' run.log; do
-    kill -0 "$(cat run.pid)" 2>/dev/null || { echo "run.sh ended without GPU_DONE"; exit 4; }
+echo "waiting for prefix.py CALIB_GPU_RELEASED $(date -Is)"
+until grep -q '^CALIB_GPU_RELEASED' run.log; do
+    kill -0 "$(cat run.pid)" 2>/dev/null || { echo "run.sh ended without CALIB_GPU_RELEASED"; exit 4; }
     sleep 120
 done
-while pgrep -f "venv/bin/python prefix.py$" >/dev/null ||
+while pgrep -f "venv/bin/python (prefix|calib_fix)\.py$" >/dev/null ||
+      ! awk '/MemAvailable:/{exit ($2 < 6291456)}' /proc/meminfo ||
       test -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"; do
     sleep 60
 done

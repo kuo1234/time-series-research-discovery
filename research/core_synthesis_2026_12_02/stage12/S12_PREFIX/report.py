@@ -23,9 +23,13 @@ def p2_group(v):
     return "0%" if v == 0 else "(0,10%]" if v <= .1 else ">10%"
 
 
-def build_rows():
+def build_rows(audit):
     arms = json.loads((HERE/"arms.json").read_text())
     controls = json.loads((HERE/"controls.json").read_text())
+    for sid, item in audit['constant_prefix'].items():
+        if item['status'] == 'ok':
+            arms[sid].update(item['scores'], const_prefix=True, iqr_zero=True)
+            controls[sid] = item['control']
     period = {r["id"]: r for r in csv.DictReader((HERE.parent/"S12_PERIOD"/"series.csv").open())}
     p2 = {}
     for r in csv.DictReader((HERE.parent/"S12_PROBES"/"P2.csv").open()):
@@ -86,7 +90,8 @@ def gate(check):
 def main():
     check = json.loads((HERE/"check.json").read_text())
     deviation = gate(check)
-    rows = build_rows()
+    audit = json.loads((HERE/'calibration.json').read_text())
+    rows = build_rows(audit)
     res, p2, ctrl = T.tables(rows)
     dec = decide(res)
     priors = {"F2": json.loads((HERE/"priors.json").read_text()),
@@ -94,12 +99,12 @@ def main():
     counts = {s: sum(r["status"] == s for r in rows) for s in ("ok", "insufficient", "no_event")}
     flags = {k: sum(r[k] == "True" for r in rows if r["status"] == "ok")
              for k in ("const_prefix", "iqr_zero")}
-    out = dict(seed=T.SEED, replicates=T.REPS, counts=counts, prefix_flags=flags, check=check,
+    out = dict(calibration=audit, seed=T.SEED, replicates=T.REPS, counts=counts, prefix_flags=flags, check=check,
                gate_deviation=deviation, priors=priors, decisions=dec, comparisons=res,
                p2_groups=p2, controls=ctrl)
     (HERE/"results.json").write_text(json.dumps(out, indent=2, ensure_ascii=False,
                                                 allow_nan=False)+"\n")
-    write_report(rows, res, p2, ctrl, dec, check, counts, flags, priors)
+    write_report(rows, res, p2, ctrl, dec, check, counts, flags, priors, audit)
 
 
 fmt = T.fmt
@@ -109,7 +114,7 @@ def fmt_level(m):
     return "—" if not m["n"] else "{estimate:.4f} [{lo:.4f}, {hi:.4f}]".format(**m)
 
 
-def write_report(rows, res, p2, ctrl, dec, check, counts, flags, priors):
+def write_report(rows, res, p2, ctrl, dec, check, counts, flags, priors, audit):
     a = res["all"]
     v = lambda c, s="all", m="VUS-PR": res[s][c][m]
     scopes6 = ("all", "dev", "validation", "UCR", "TSB-MULTI", "TSB-SINGLE")
@@ -117,7 +122,7 @@ def write_report(rows, res, p2, ctrl, dec, check, counts, flags, priors):
     lines = ["# S12-PREFIX｜前綴代價 −.207 的 2×2×2 拆解與免訓練修正", "",
              f"預登記 `PREREG_S12_PREFIX.md`（c19f254）與修正案 PX-A1（616984e），已曝光 DEV，"
              f"屬探索性分析。共同名單 {counts['ok']} 條（八格與所有修正都可評分）；前綴合法參考不足 "
-             f"{counts['insufficient']} 條、測試段無事件 {counts['no_event']} 條。統計：組等權，"
+             f"{counts['insufficient']} 條、其餘測試段無事件 {counts['no_event']} 條。統計：組等權，"
              f"組級 bootstrap 10,000 次，seed {T.SEED}。", "",
              "## 核對（PX-A1）", "",
              f"【事實】ppp 對 S12-PERIOD FIX240-PREF：{check['ppp']['n']} 條，VUS-PR 最大差 "
@@ -132,13 +137,21 @@ def write_report(rows, res, p2, ctrl, dec, check, counts, flags, priors):
     lines += ["## 冷啟動敏感度（共同名單之外）", "",
               f"【事實】{len(cold)} 條序列因最早的測試窗合法前綴參考不足 3 個而被排除"
               f"（既定共同名單規則，同 S12-PERIOD FIX240-PREF）。按分層：{by('stratum', T.STRATA)}；"
-              f"按兩半：{by('half', ('dev', 'validation'))}。這些序列在線上設定下無法冷啟動，"
+              f"按兩半：{by('half', ('dev', 'validation'))}。這些序列在首輪無法按此規則評分，"
               "本報告的所有效應都不涵蓋它們。", "",
               "## F1 前綴校準的修正（Codex 審查 §二-1）", "",
               "【事實】原本的前綴校準只找第一個有合法參考的查詢 q0，之後一路算到前綴末端；中間合法參考為 0 的窗會被計成 0 分，混進校準分布。"
               "受影響的是開發半的 4 條：005、013、026 NAB 與 147 MSL，參考數排列為 2,1,0,0,1,2 或 3,2,1,0,1,2,3。"
               "改用逐窗遮罩，只保留合法查詢，依各窗原始起點累加分數與覆蓋次數，分母只計有效窗，只取有覆蓋的點（`calib_fix.py`）。"
               "只重建這 4 條的校準分布，再重算 F1＋L；八格與 F1 測試分數不使用這個分布，因此不受影響。", ""]
+    lines += [f"【事實】四條 F1 重算最大絕對差皆為 0；其餘 {audit['unchanged']} 條可評分序列無覆寫檔或覆寫紀錄。相鄰有效窗仍覆蓋中間位置，因此四條校準點數均不變。下列分位數為 Q1／中位數／Q3，告警為 1% 預算選取的窗起點（測試段起算）。", "",
+              "ID | 校準 | 點數 | 分位數 | F1＋L VUS-PR | AUC-PR | 召回 | 告警", "---|---|---|---|---|---|---|---"]
+    for sid, detail in audit['targets'].items():
+        for key in ('old','new'):
+            d = detail[key]
+            q = '／'.join(f'{x:.5f}' for x in d['quantiles'])
+            lines.append(f"{sid.split('::')[1][:3]} | {key} | {d['n']} | {q} | {d['VUS-PR']:.8f} | {d['AUC-PR']:.8f} | {d['recall']:.2f} | {d['starts']}")
+    lines += ['', '【事實】四條告警及召回均未改變。僅 147 的 VUS-PR 和 AUC-PR 改變，分別減少 0.000026、0.000008。', '']
     lines += ["## 主效應與交互作用（pref − full）", "",
               "對比 | 條/組 | VUS-PR | AUC-PR | 1% 事件召回", "---|---|---|---|---"]
     for c in [f"main {f}" for f in "NCR"] + \
@@ -176,7 +189,7 @@ def write_report(rows, res, p2, ctrl, dec, check, counts, flags, priors):
                   f"{h} {p['series']} 條／{p['prefix_windows']} 窗" for h, p in priors["F2-PREF"].items()) +
               "）。", "",
               "## F1＋L 的對照", "",
-              f"【事實】共同名單中前綴為常數（前綴殘差標準差為 0，L 恆為 0、無法偵測位準）的序列有 "
+              f"【事實】共同名單中前綴為常數（原值恆定或殘差標準差為 0，L 恆為 0、無法偵測位準）的序列有 "
               f"{flags['const_prefix']} 條；IQR 為 0、改用標準差的有 {flags['iqr_zero']} 條。"
               "常數前綴序列上的分數：", "", "臂 | 條/組 | VUS-PR", "---|---|---"]
     for arm in ("ppp", "F1", "F1L", "L"):
@@ -184,7 +197,7 @@ def write_report(rows, res, p2, ctrl, dec, check, counts, flags, priors):
         lines.append(f"{arm} | {m['n']}/{m['groups']} | {fmt_level(m)}")
     lines += ["", "正常趨勢對照：測試段中不重疊的 240 點區塊，條件是區塊內沒有事件，"
               "而且區塊扣掉自身線性趨勢後的振幅不超過前綴殘差範圍的 1.1 倍。"
-              "這些點上 L > 0 的原因主要是位準或緩慢趨勢的漂移，所以算作誤報負擔。"
+              "這是正常漂移的代理條件，未排除所有形狀變化；L > 0 是超界比例，不等於實際警報率。"
               "下表為逐序列比例的組等權平均。", "",
               "量 | " + " | ".join(ctrl), "---|" + "---|"*len(ctrl)]
     names = {"ctrl_L_pos": "對照點 L > 0 比例", "ctrl_L_mean": "對照點平均 L",
@@ -206,8 +219,9 @@ def write_report(rows, res, p2, ctrl, dec, check, counts, flags, priors):
         lines.append(f"- {fix} − ppp = {d['delta']:+.4f}（dev {d['dev']:+.4f}、validation "
                      f"{d['validation']:+.4f}）→ {'達到' if d['adopt'] else '未達'}門檻。")
     lines.append(f"判定：{dec['label']}。")
-    lines += ["", "<!-- INTERPRETATION -->", "", (HERE/"METHOD.md").read_text()]
-    (HERE/"REPORT.md").write_text("\n".join(lines)+"\n")
+    lines += ["", "【推論】前綴落差主要來自正規化與 PCW 統計。參考庫的平均效應接近零，但取決於 PCW：固定全段正規化時，只換參考庫為前綴會降 0.0839；若 PCW 先換成前綴，再換參考庫反而升 0.1812。不能把三個平均效應當成可直接相加的損失。", "",
+              f"【推論】只有每窗刻度 F1 值得帶入 PR #121／#122 驗證。它仍比離線 fff 低 {-v('F1 − fff')['estimate']:.4f}，且不涵蓋冷啟動排除者。加入 L 同時改變了 F1 的分位數校準，兩者的差不能單獨歸因於 L。", "", (HERE/"METHOD.md").read_text()]
+    (HERE/"REPORT.md").write_text("\n".join(lines).rstrip()+"\n")
 
 
 if __name__ == "__main__":

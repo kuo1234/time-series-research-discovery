@@ -6,6 +6,7 @@
                                     anything else = program error (uncaught exception -> 1)
 """
 import csv
+import hashlib
 import json
 import os
 import sys
@@ -19,6 +20,7 @@ HERE = Path(os.environ.get("S12_PREFIX_OUT", Path.cwd()))
 ARMS = K.CELLS + ["F1", "F1L", "L", "F2"]
 EXTRA_ARMS = {"F2-PREF": "scores_f2pref"}
 TOL = 1e-9
+F1_MAX_ABS = 0.0  # same hardware, identical inputs and F1 scoring path
 GATE_FAILED = 3
 
 
@@ -125,6 +127,8 @@ def calibration_override(sid, n, cut):
 
 
 def prefix_flags(x, cut):
+    if np.ptp(x[:cut]) == 0:
+        return dict(const_prefix=True, iqr_zero=True)
     r = K.prefix_residual(np.asarray(x, float), cut)[:cut]
     q75, q25 = np.percentile(r, [75, 25])
     return dict(const_prefix=bool(not r.std() > 0), iqr_zero=bool(not q75 > q25))
@@ -236,6 +240,132 @@ def summary(out):
     return json.dumps(s)
 
 
+TARGETS = {
+    'TSBADU::005_NAB_id_5_Traffic_tr_594_1st_1645': 594,
+    'TSBADU::013_NAB_id_13_Traffic_tr_623_1st_2084': 623,
+    'TSBADU::026_NAB_id_26_Traffic_tr_624_1st_2261': 624,
+    'TSBADU::147_MSL_id_8_Sensor_tr_590_1st_690': 590,
+}
+CALIB_VERSION = '95f927bc7cb1d3c941cc78e5812779b4abca7c1fff9f12139849267a106e674a'
+LEGACY_VERSION = '101900de057fd398877a32971c2714cfeb55225b569e4cbd60110c14e88683ba'
+
+
+class CalibrationError(ValueError):
+    pass
+
+
+def require(ok, reason):
+    if not ok:
+        raise CalibrationError(reason)
+
+
+def validate_file(sid, cut, data, baseline, record, version):
+    require(TARGETS.get(sid) == cut and str(data['sid']) == sid and int(data['cut']) == cut
+            and str(data['version']) == version, 'identity/cut/version: '+sid)
+    counts = [2, 1, 0, 0, 1, 2] if cut < 600 else [3, 2, 1, 0, 1, 2, 3]
+    covered = np.zeros(cut, bool)
+    for i, count in enumerate(counts):
+        if count:
+            covered[i*60:i*60+240] = True
+    cal = data['F1_prefix']
+    require(np.array_equal(data['legal_counts'], counts) and record['first'] == len(counts)
+            and np.array_equal(data['positions'], np.flatnonzero(covered))
+            and cal.shape == (int(covered.sum()),) and np.isfinite(cal).all()
+            and record['calib_points_new'] == len(cal)
+            and record['calib_points_old'] == len(baseline['F1_prefix']), 'coverage: '+sid)
+    f1, rerun = baseline['F1'], data['F1_recomputed']
+    require(f1.shape == rerun.shape and f1.size > 0, 'F1 length: '+sid)
+    diff = float(np.max(np.abs(f1-rerun)))
+    require(diff <= F1_MAX_ABS and record['F1_recompute_maxdiff'] == diff, 'F1 mismatch: '+sid)
+    return dict(cut=cut, counts=counts, covered=int(covered.sum()), max_abs=diff)
+
+
+def audit_calibration(arms, legacy=False):
+    _, _, _, cohort, _, _, _, sha = _deps()
+    rows = {r['id']: r for r in cohort()}
+    folder = HERE/'calib_fix'
+    version = LEGACY_VERSION if legacy else CALIB_VERSION
+    require(hashlib.sha256((HERE/'calib_fix.py').read_bytes()).hexdigest() == version,
+            'unexpected calibration source')
+    require(set(rows) == set(arms) and set(TARGETS) == {k for k,v in arms.items() if v.get('calib_fixed')}
+            and set(folder.glob('*.npz')) == {folder/(sha(k)[:24]+'.npz') for k in TARGETS},
+            'unexpected or missing overrides')
+    log = (HERE/'calib_fix.log').read_text() if legacy else ''
+    details = {}
+    for sid, cut in TARGETS.items():
+        name = sha(sid)[:24]+'.npz'
+        require(int(rows[sid]['train_end']) == cut and rows[sid]['half'] == 'dev'
+                and arms[sid]['status'] == 'ok', 'cohort: '+sid)
+        try:
+            with np.load(folder/name) as file, np.load(HERE/'scores'/name) as baseline:
+                data = dict(file)
+                if legacy:
+                    require(not {'sid','cut','version'}.intersection(data) and 'CALIB_DONE' in log
+                            and f" calib {sid} {data['legal_counts'].tolist()} {len(data['positions'])}" in log,
+                            'legacy provenance: '+sid)
+                    data.update(sid=sid, cut=cut, version=version)
+                details[sid] = validate_file(sid, cut, data, baseline, arms[sid], version)
+        except KeyError as exc:
+            raise CalibrationError(f'{sid}: missing {exc}') from exc
+    return dict(version=version, legacy=legacy, targets=details, tolerance=F1_MAX_ABS,
+                unchanged=sum(r['status']=='ok' for r in arms.values())-len(details))
+
+
+def compare_calibrations():
+    # CPU replay on the score host. Only JSON goes to stdout for collect.sh.
+    from contextlib import redirect_stdout
+    _, _, b0, _, _, _, load, sha = _deps()
+    arms = json.loads((HERE/'arms.json').read_text())
+    check_data = json.loads((HERE/'check.json').read_text())
+    require(check_data['pass'], 'corner check failed')
+    audit = audit_calibration(arms, legacy='calibration' not in check_data)
+    signals = {}
+    for sid, cut in TARGETS.items():
+        row = audit['targets'][sid]
+        name = sha(sid)[:24]+'.npz'
+        lev = K.level_expert(load(sid),cut)[cut:]
+        y = load(sid,'label')[cut:]
+        signals[sid] = {}
+        with np.load(HERE/'scores'/name) as main, np.load(HERE/'calib_fix'/name) as fixed:
+            for key, src in [('old',main),('new',fixed)]:
+                cal = src['F1_prefix']
+                score = K.combine_level(main['F1'],cal,lev)
+                signals[sid][key] = score
+                alarm = b0.fixed_candidate_budget_recall(score,y,proportions=[.01])[0]
+                row[key] = dict(n=len(cal), quantiles=np.quantile(cal,[.25,.5,.75]).tolist(),
+                                starts=alarm['selected_starts'])
+    with redirect_stdout(sys.stderr):
+        metrics = evaluate(signals,2)
+    for sid, pair in metrics.items():
+        for key, vals in pair.items():
+            audit['targets'][sid][key].update(vals)
+        for m in ('VUS-PR','AUC-PR','recall'):
+            require(abs(pair['new'][m]-arms[sid]['F1L'][m]) <= TOL,'F1L replay: '+sid)
+    # Original run used residual std only. Replay raw constants without fitting
+    # a numerically nonzero trend on a constant; no GPU or token cache needed.
+    audit['constant_prefix'] = {}
+    constants = {}
+    for r in _deps()[3]():
+        sid, cut = r['id'], int(r['train_end'])
+        x = load(sid)
+        if np.ptp(x[:cut]) != 0:
+            continue
+        row = audit['constant_prefix'][sid] = dict(status=arms[sid]['status'])
+        if row['status'] != 'ok':
+            continue
+        with np.load(HERE/'scores'/(sha(sid)[:24]+'.npz')) as f:
+            zero = np.zeros(len(x)-cut)
+            mix = K.combine_level(f['F1'],f['F1_prefix'],zero)
+            constants[sid] = dict(L=zero,F1L=mix)
+            row['control'] = trend_control(x,load(sid,'label')[cut:],cut,zero,f['F1'],mix)
+    if constants:
+        with redirect_stdout(sys.stderr):
+            corrected = evaluate(constants,2)
+        for sid, pair in corrected.items():
+            audit['constant_prefix'][sid]['scores'] = pair
+    print(json.dumps(audit,ensure_ascii=False,allow_nan=False))
+
+
 def check():
     _, _, _, _, PERIOD, _, _, sha = _deps()
     arms = json.loads((HERE/"arms.json").read_text())
@@ -250,6 +380,11 @@ def check():
                 np.load(probe/(sha(sid)+".npz")) as g:
             gaps[sid] = float(np.abs(f["fff"]-g["OFF"]).max())
     out, code = gate(arms, fix, pref, gaps)
+    try:
+        out['calibration'] = audit_calibration(arms)
+    except CalibrationError as err:
+        out['calibration_error'] = str(err)
+        out['pass'], code = False, GATE_FAILED
     tmp = HERE/"check.tmp"
     tmp.write_text(json.dumps(out, indent=2))
     tmp.replace(HERE/"check.json")
@@ -263,6 +398,8 @@ if __name__ == "__main__":
         score(int(sys.argv[2]) if len(sys.argv) > 2 else 10)
     elif cmd == "add":
         add(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 10)
+    elif cmd == "compare":
+        compare_calibrations()
     elif cmd == "check":
         sys.exit(check())
     else:
