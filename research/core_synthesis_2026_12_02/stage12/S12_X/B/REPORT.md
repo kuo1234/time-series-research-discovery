@@ -57,3 +57,11 @@
 【事實】kuo GB10，fraction .25，60 組表示共用讀出計時 7,213 秒（含 PCW、主機及 I/O，不是每臂獨立 GPU 時間），另計 L6 編碼見 A。只用 `out_v2`，舊試跑 `b_run.log` 不納入；[finish.log](finish.log) 記錄 CPU Sinkhorn 混批測試及 v2 完成。ε=.05×各自矩陣 median，50 次。每組版本、遮罩、種子、token SHA 在 [b_stats.json](b_stats.json)；seed 加 CRC32(id+rep)，再按查詢批次產生亂數。恢復檢查版本及指紋。λ=0 與同表示 unrestricted grid 逐值相同；L12 兩組另與 A 的 grid 和點分數逐值核對。
 
 本目錄 `python3 -B b_report.py` 只用標準庫，從 CSV、stats、views 與 A 的 manifest/事件重建 [全部比較](burden.md)、[分臂表](b_tables.md)、逐件及幾何表。`B0+` 表示同表示不限位置分支；`A0+` 永遠是原始 W240 L12（W240 的 B0+ 就是 A0+）。各支獨立以前綴 median/IQR 校準，再逐點平均或取大，候選窗一律 mean。`b_events.csv`、`fusion.csv` 的 AUC 欄即 AP；tmax_delay/t99_delay 為事件內首次超標偏移，離線分數到 T 才可用。`points0–3.npz` 存原始讀出，融合由 `b_eval.py`、`fusion.py` 計算。kuo 從 S12_X 根目錄 `bash B/finish.sh` 可重建，需 A 及 L6 快取和 T-A1 pilot 檔。全部為探索。
+
+## 複審補記｜尺度與取整
+
+【事實】主實驗 SOFT 在同一窗政策共用 L12 尺度：A0／C15_Srel 的完整 L12 不限位置 grid 中位數，L6、L12h 亦然。另見[自定尺度敏感度](sensitivity.md)：在 kuo 讀快取重建 PCW 和 FP32 不限位置 grid（非壓縮的 FP16 grid），核對 λ=0 逐點，再只重算非零 λ 讀出。x30 沿用 S7 FP32 的 `ceil(n.float() * .30)`，例如 #419 W240 合法窗 190 時取 58，精確整數算法則為 57；保留原始 B0 一致性。
+
+【事實】舊 v2 原檔保存 starts、refs、a_arm、m₀ 及來源；續跑以目前 A 的實際陣列、解析後的臂、來源與中位數比對，舊檔由內存陣列算 SHA-256，新檔另寫雜湊。`windows/index.json` 是複審補建，含兩個陣列的雜湊及各檔解壓後 SHA-256。`.gz` 依 arms 順序，每臂 n 個 little-endian float64 均值，首窗 cut，步距 60。kuo 載入 env.sh 後於 B 執行 `CUDA_VISIBLE_DEVICES= "$py" archive.py`（需完整 v2），`"$py" sensitivity.py`（另存 own_scale）；本機 `python3 audit_report.py` 以標準庫驗證雜湊、重排 2,340＋192 列並產表。
+
+【事實】共用→自定尺度，λ=.25 時 W240-L6 仍 7/11，C15-L6 由 6 降至 5（失 #189）。W240-L6 在 λ=.5 多中 #189、λ=1 失 #048；C15-L6 在 λ=1 以 #189 換 #048。W240-L12h 各 λ 的命中集合不變。L12 原臂定義相同，C15 L12 .25 的結果不受影響。36 組重算的 λ=0 分數皆與封存不限位置逐點相同。

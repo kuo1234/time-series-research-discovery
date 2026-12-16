@@ -16,6 +16,17 @@ from a_eval import calib       # noqa: E402
 OUT = L.X/'B/out_v2'
 
 
+def add_fusions(pts, cut):
+    zb = calib(pts['B0'], cut)
+    zp = calib(pts['PH10'], cut)
+    pts['B0+PH10/mean'] = (zb+zp)/2
+    pts['B0+PH10/resid'] = zb+np.maximum(0, calib(pts['PH10']-pts['B0'], cut))
+    for o in ('OM-FIX', 'ORD-FIX'):       # B0 always kept (Codex review priority 2)
+        zo = calib(pts[o], cut)
+        pts[f'B0+{o}/mean'] = (zb+zo)/2
+        pts[f'B0+{o}/max'] = np.maximum(zb, zo)
+
+
 def task(args):
     sid, rep = args
     r = {row['id']: row for row in L.rows()}[sid]
@@ -29,14 +40,7 @@ def task(args):
         ordi = {k[4:]: f[k] for k in f.files if k.startswith('ord_')}
         starts = f['starts']
     W, S = st['W'], st['S']
-    zb = calib(pts['B0'], cut)
-    zp = calib(pts['PH10'], cut)
-    pts['B0+PH10/mean'] = (zb+zp)/2
-    pts['B0+PH10/resid'] = zb+np.maximum(0, calib(pts['PH10']-pts['B0'], cut))
-    for o in ('OM-FIX', 'ORD-FIX'):       # B0 always kept (Codex review priority 2)
-        zo = calib(pts[o], cut)
-        pts[f'B0+{o}/mean'] = (zb+zo)/2
-        pts[f'B0+{o}/max'] = np.maximum(zb, zo)
+    add_fusions(pts, cut)
     a, b = E.event(y, cut)
     for arm, s in pts.items():
         h = st['hist'].get(arm)
