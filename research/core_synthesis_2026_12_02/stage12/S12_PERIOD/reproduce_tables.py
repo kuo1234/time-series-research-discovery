@@ -8,7 +8,8 @@ Reads `series.csv` (one row per series: half, stratum, group_id and the
 test-segment VUS-PR / AUC-PR / 1% event recall of each arm). Uses the same
 source-group paired bootstrap as Stage 7 (average within group, then
 equal-weight groups; 10,000 replicates; seed 202712161000). With --check it
-compares every estimate and interval with `results.json`.
+compares every cell key by key (estimate, CI bounds, n, groups) with
+`results.json` and exits non-zero on any mismatch.
 """
 import argparse
 import csv
@@ -77,13 +78,33 @@ def main():
     for (scope, contrast, metric), (e, lo, hi, n, g) in res.items():
         print(f"| {scope} | {contrast} | {metric} | {n}/{g} | {e:+.4f} [{lo:+.4f}, {hi:+.4f}] |")
     if args.check:
-        ref = json.dumps(json.load((HERE / "results.json").open()))
-        missing = [k for k, (e, lo, hi, n, g) in res.items()
-                   if math.isfinite(e) and f"{e!r}"[:12] not in ref]
-        print(f"\nchecked {len(res)} cells against results.json; "
-              f"{len(missing)} estimates not found verbatim")
-        for k in missing[:10]:
-            print("  not found:", k)
+        sys.exit(check(res, json.load((HERE / "results.json").open())))
+
+
+def check(res, ref, tol=1e-12):
+    """Compare every cell key by key: estimate, lo, hi, n and groups.
+
+    Returns 0 when all cells match, 1 otherwise (prints the first mismatches).
+    """
+    comps = ref["comparisons"]
+    bad = []
+    for (scope, contrast, metric), (e, lo, hi, n, g) in res.items():
+        cell = comps.get(scope, {}).get(contrast, {}).get(metric)
+        if cell is None:
+            bad.append((scope, contrast, metric, "missing in results.json"))
+            continue
+        if int(cell["n"]) != n or int(cell["groups"]) != g:
+            bad.append((scope, contrast, metric, f"n/groups {n}/{g} vs {cell['n']}/{cell['groups']}"))
+        for name, mine in (("estimate", e), ("lo", lo), ("hi", hi)):
+            theirs = cell[name]
+            both_nan = (theirs is None or not math.isfinite(float(theirs))) and not math.isfinite(mine)
+            if not both_nan and abs(float(theirs) - mine) > tol:
+                bad.append((scope, contrast, metric, f"{name} {mine!r} vs {theirs!r}"))
+    print(f"\nchecked {len(res)} cells (estimate, CI, n, groups) against results.json; "
+          f"{len(bad)} mismatches")
+    for b in bad[:10]:
+        print("  mismatch:", *b)
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":
