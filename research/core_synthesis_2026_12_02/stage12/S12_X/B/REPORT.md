@@ -65,3 +65,7 @@
 【事實】舊 v2 原檔保存 starts、refs、a_arm、m₀ 及來源；續跑以目前 A 的實際陣列、解析後的臂、來源與中位數比對，舊檔由內存陣列算 SHA-256，新檔另寫雜湊。`windows/index.json` 是複審補建，含兩個陣列的雜湊及各檔解壓後 SHA-256。`.gz` 依 arms 順序，每臂 n 個 little-endian float64 均值，首窗 cut，步距 60。kuo 載入 env.sh 後於 B 執行 `CUDA_VISIBLE_DEVICES= "$py" archive.py`（需完整 v2），`"$py" sensitivity.py`（另存 own_scale）；本機 `python3 audit_report.py` 以標準庫驗證雜湊、重排 2,340＋192 列並產表。
 
 【事實】共用→自定尺度，λ=.25 時 W240-L6 仍 7/11，C15-L6 由 6 降至 5（失 #189）。W240-L6 在 λ=.5 多中 #189、λ=1 失 #048；C15-L6 在 λ=1 以 #189 換 #048。W240-L12h 各 λ 的命中集合不變。L12 原臂定義相同，C15 L12 .25 的結果不受影響。36 組重算的 λ=0 分數皆與封存不限位置逐點相同。
+
+## 第三次審查｜續跑與封存
+
+`b_run.py` 找不到必要臂回報 incomplete；`archive.py` 僅接受本次驗證全五組的序列，再核對開啟的檔案。`sensitivity.py` 新寫的 own_scale JSON 含來源 NPZ SHA-256、版本、實際 λ、序列、表示、切點及長度；缺指紋的舊清單、指紋不符或缺格都須重算。本次只用 CPU，不替舊檔追認來源，也未重新跑 GPU。`audit_report.py` 依 series.csv（含 #134）核對每一格、共享尺度、各組自定尺度一致性及 λ=0 的選窗、命中與負擔。kuo 載入 env.sh 後於 B 執行 `CUDA_VISIBLE_DEVICES= "$py" test_resume.py` 模擬舊快取、指紋變更、缺格及缺臂；實檔 60 組、2,532 列重放通過。

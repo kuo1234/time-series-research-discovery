@@ -4,7 +4,9 @@ from pathlib import Path
 import numpy as np
 import xlib as L
 import evalx as E
-from a_eval import calib, resolve
+from a_eval import resolve
+from calibration import calibrate, combine
+import gzip, hashlib
 
 FOUR=('U','IND','PERM','FIX')
 events=[];ledger=[];dilution=[];overlap=[]
@@ -14,10 +16,34 @@ def save(name,rows):
         w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
 
 
+prefix=[]
+index=[]
+means=bytearray()
+points=Path('points.f64').open('wb')
+
+
+def branch(name,s,cycles=None):
+    z,meta=calibrate(s,cut,region)
+    prefix.append(dict(id=num,region=region,branch=name,cycles=cycles,**meta,
+        raw_missing=int((~np.isfinite(s)).sum()),test_missing=int((~np.isfinite(s[lo:hi])).sum()),
+        fallback_points=int((~np.isfinite(z[lo:hi])).sum()),
+        raw_sha256=hashlib.sha256(s.astype('<f8').tobytes()).hexdigest()))
+    return z
+
+
+def archive(system,s,starts,scores):
+    raw=s.astype('<f8').tobytes(); block=scores.astype('<f8').tobytes()
+    index.append(dict(id=num,region=region,system=system,lo=lo,hi=hi,cut=cut,first=int(starts[0]),
+        step=60,width=240,n=len(starts),offset=len(means),sha256=hashlib.sha256(block).hexdigest(),
+        points_offset=points.tell(),T=len(s),points_sha256=hashlib.sha256(raw).hexdigest()))
+    means.extend(block);points.write(raw)
+
+
 def measure(s,system,views,other=None,missing=0):
     z=s[lo:hi]; assert np.isfinite(z).all()
     starts=np.arange(cut,hi-239,60);starts=starts[starts>=lo]
     scores=E.pooled(z,starts-lo,240,'mean'); n=len(starts);k=(n+99)//100
+    archive(system,s,starts,scores)
     order=np.lexsort((starts,-scores)); pre=np.argsort(order)+1
     sel=E.nms_order(starts,scores,120); first=sel[:k]
     post=np.zeros(n,int);post[sel]=np.arange(1,len(sel)+1)
@@ -56,13 +82,11 @@ def measure(s,system,views,other=None,missing=0):
     return {(num,t) for t in picked}
 
 
-def pair(name,s,views,base,base_views):
+def pair(name,s,views,base,base_views,cycles=None):
     picks=measure(s,name,views)
-    p=s[:cut]; other=calib(s,cut) if np.isfinite(p).any() else np.full_like(s,np.nan)
-    bad=~np.isfinite(other)
-    for kind,z in [('mean',(base+other)/2),('max',np.maximum(base,other))]:
-        z[bad]=base[bad]
-        measure(z,kind+'+'+name,base_views|views,name,int(bad[lo:hi].sum()))
+    other=branch(name,s,cycles)
+    for kind,z in combine(base,other):
+        measure(z,kind+'+'+name,base_views|views,name,int((~np.isfinite(other[lo:hi])).sum()))
     return picks,other
 
 
@@ -74,7 +98,8 @@ def load(r):
     def read(name):
         with np.load(od/(resolve(plan,name)+'.npz')) as f:
             return f['points'].astype(float),{(240,int(i)) for i in f['starts']}
-    raw,views=read('A0'); base=calib(raw,cut)
+    raw,views=read('A0'); base=branch('B0',raw)
+    assert np.isfinite(base[lo:hi]).all()
     return raw,base,views,read
 
 
@@ -93,15 +118,18 @@ def cycles(raw,base,views):
     lo,hi=j['lo'],j['hi'];c_window=j['window']
     with np.load(root/f'{num}.npz') as f:
         assert np.array_equal(f['B0'],raw[lo:hi]) and np.array_equal(f['y'][lo:hi],y[lo:hi])
-        for region in ('C','C_partial'):
+        for region in ('C','C_unit','C_partial'):
             results={}
+            base=branch('B0',raw)
             measure(raw,'B0',views)
             for tag in ('a0','sh'):
                 e=f['e_'+tag];v=f['C1s_'+tag];s=np.full(len(y),np.nan)
                 for l,h,val in zip(e,e[1:],v):
-                    if region=='C' and l<cut<h: l=cut
+                    if region!='C_partial' and l<cut<h: l=cut
                     s[l:h]=val
-                pair(tag,s,{('cycle',int(i)) for i in e[:-1]},base,views)
+                included=e[:-1]<cut if region=='C_partial' else e[1:]<=cut
+                count=int((included & np.isfinite(v)).sum())
+                pair(tag,s,{('cycle',int(i)) for i in e[:-1]},base,views,count)
 
 
 def ablate(data,base,views,drops):
@@ -112,6 +140,7 @@ def ablate(data,base,views,drops):
 
 
 picks={n:set() for n in FOUR}
+explore=('IND','PERM')
 for r in L.rows():
     raw,base,views,read=load(r); measure(raw,'B0',views);data={}
     for name,s,v in branches(r,read):
@@ -119,18 +148,30 @@ for r in L.rows():
         if name in FOUR:
             data[name]=(own,v)
             if num!='134': picks[name].update(selected)
-    ablate(data,base,views,[()]+[(n,) for n in FOUR])
+    ablate(data,base,views,[()]+[(n,) for n in FOUR]+[explore])
     if num!='134': cycles(raw,base,views)
 
+coverage={n:{(sid,t) for sid,start in wins for t in range(start,start+240)} for n,wins in picks.items()}
 drops=[]
 for i,j in itertools.combinations(FOUR,2):
     inter=len(picks[i]&picks[j]);union=len(picks[i]|picks[j]);trigger=5*inter>=4*union
-    overlap.append(dict(left=i,right=j,intersection=inter,union=union,J=inter/union,remove=int(trigger)))
-    if trigger: drops.append((i,j))
+    shared=len(coverage[i]&coverage[j]);total=len(coverage[i]|coverage[j])
+    overlap.append(dict(left=i,right=j,intersection=inter,union=union,J=inter/union,remove=int(trigger),
+                        time_intersection=shared,time_union=total,time_J=shared/total,explore=int((i,j)==explore)))
+    if trigger and (i,j)!=explore: drops.append((i,j))
 if drops:
     for r in L.rows():
-        raw,base,views,read=load(r); results['B0']=int(r['hit'])
-        data={n:(calib(s,cut),v) for n,s,v in branches(r,read) if n in FOUR}
+        raw,base,views,read=load(r); prefix.pop(); results['B0']=int(r['hit'])
+        data={n:(calibrate(s,cut)[0],v) for n,s,v in branches(r,read) if n in FOUR}
         ablate(data,base,views,drops)
-save('events',events);save('ledger189',[r for r in ledger if r['region']!='C_partial']);save('ledger189_partial',[r for r in ledger if r['region']=='C_partial']);save('dilution234',dilution);save('jaccard',overlap)
+points.close()
+Path('means.f64.gz').write_bytes(gzip.compress(bytes(means),mtime=0))
+Path('archive.json').write_text(json.dumps(dict(dtype='<f8',offsets='bytes',
+    starts='cut + 60*j, j >= 0, lo <= start <= hi-240',means_sha256=L.sha_file('means.f64.gz'),
+    points_sha256=L.sha_file('points.f64'),records=index),indent=1))
+save('prefix',prefix)
+save('events',events)
+for name,regions in [('ledger189',('main','C')),('ledger189_partial',('C_partial',)),('ledger189_unit',('C_unit',))]:
+    save(name,[r for r in ledger if r['region'] in regions])
+save('dilution234',dilution);save('jaccard',overlap)
 print(len(events),len(ledger),drops)

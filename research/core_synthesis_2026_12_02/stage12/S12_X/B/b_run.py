@@ -313,7 +313,18 @@ def verify(f, want, path):
         raise ValueError(f'{path}: stale output ({bad}); refuse to mix versions')
 
 
-def run(r):
+REPS = ('W240', 'C15', 'W240-L6', 'C15-L6', 'W240-L12h')
+
+
+def verified_inputs(r):
+    verified = {}
+    if not run(r, verified=verified) or set(verified) != set(REPS):
+        raise ValueError(f"incomplete v2: {r['id']}; missing {sorted(set(REPS)-set(verified))}")
+    return verified
+
+
+def run(r, *, verified=None):
+    """With a fresh verified dict, only validate existing outputs; never compute."""
     sid, T, cut, p = r['id'], int(r['T']), int(r['train_end']), int(r['P0'])
     od = OUT/L.key(sid)
     od.mkdir(parents=True, exist_ok=True)
@@ -327,7 +338,8 @@ def run(r):
         path = od/f'{rep}.npz'
         real = resolve(aplan, aname)
         if real is None:
-            print('skip', sid, rep, flush=True)
+            done = False
+            print('incomplete: missing required arm', sid, rep, aname, flush=True)
             continue
         fam = ('L6_' if layer == 'L6' else '')+('W240' if rep.startswith('W240') else 'C15')
         mp = L.CACHE/L.key(sid)/f'{fam}.json'
@@ -351,6 +363,11 @@ def run(r):
         if path.exists():
             with np.load(path) as f:
                 verify(f, want, path)
+            if verified is not None:
+                verified[rep] = want
+            continue
+        if verified is not None:
+            done = False
             continue
         tok = np.load(mp.with_suffix('.npy'), mmap_mode='r')
         assert tok.dtype == (np.float16 if layer == 'L6' else np.float32)

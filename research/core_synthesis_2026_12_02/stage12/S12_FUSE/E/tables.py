@@ -31,7 +31,7 @@ def group(k):
     return mean(map(mean,g.values()))
 
 out=[]
-for region in ('main','C','C_partial'):
+for region in ('main','C','C_unit','C_partial'):
     base=hits((region,'B0')); body=[]
     for key,d in by.items():
         if key[0]!=region:continue
@@ -51,7 +51,7 @@ for key in by:
     if key[1].startswith('F-'):
         body.append([key[1],len(hits(key)),names(hits(key)-hits(f)),names(hits(f)-hits(key)),len(hits(key))-len(hits(f)),f'{group(key)-group(f):+.2%}'])
 out.append('## 消融（移除後 − F）\n\n'+table('系統 中 新增 流失 Δ中 Δ組等權召回'.split(),body))
-out.append(table(['左','右','交','聯','J','移除'],[list(r.values()) for r in csv.DictReader(open('jaccard.csv'))]))
+out.append(table(['左','右','交','聯','起點 J','原觸發','時間交','時間聯','時間 J','探索移除'],[list(r.values()) for r in csv.DictReader(open('jaccard.csv'))]))
 for i in ('189','234'):
     body=[]
     for key,d in by.items():
@@ -62,7 +62,7 @@ Path('tables.md').write_text('\n'.join(out))
 
 # Replay the ledger without NumPy, including the first actual suppressor.
 ledger=defaultdict(list)
-for file in ('ledger189.csv','ledger189_partial.csv'):
+for file in ('ledger189.csv','ledger189_partial.csv','ledger189_unit.csv'):
     with open(file) as f:
         for r in csv.DictReader(f): ledger[r['region'],r['system']].append(r)
 assert ledger.keys()==by.keys()
