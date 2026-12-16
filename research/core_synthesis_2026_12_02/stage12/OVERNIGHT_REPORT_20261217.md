@@ -64,3 +64,9 @@
 - **事實**：首個 COST 程序 PID 2383778 因遠端 repo 副本沒有 `S12_FUSE/L/series.csv`，在候選讀取前 status 1 結束；未載入序列／標籤，未計算指標，原 log/status 保留。
 - **修正**：成本程式改讀 `S12_FUSE/V/cost_metadata.csv`，只含 450 條 E==0 的 `id,T,train_end`，不含 E 或結果欄；按 T 遞減、ID 字典序選五件。三項遠端測試與依賴匯入前置檢查通過，待重新啟動無標籤試跑。
 - **03:52 CST 重啟**：新程序 PID 2449822，輸出隔離於 `cost-output-retry1/`，GPU fraction 上限 .25；試跑完成通知器已啟動。未讀標籤、未算帶標籤指標。
+
+## 04:51 CST 更新
+
+- **COST retry1**：首條樣本已完成編碼、L12-B0 精確 parity、四項讀出及校準／pool 計時，寫 `timings.csv` 時因輸出路徑相對於已變動的工作目錄而 status 1；無標籤載入。已保留部分輸出與錯誤紀錄，改為絕對輸出路徑後另開目錄重跑。
+- **PREFIX**：lab 的主流程 `exit.status` 是 exit=0（20:48:24 UTC），但 F2-PREF wrapper PID 232137／Python PID 256148 仍跑到 547/559，`exit_f2pref.status` 與最終報告未出。主流程 `check.json` 顯示 `pass=true`、`original_rule_pass=false`（FFF 110/489 超容差，最大差 .0001014374；PPP 489/489 exact；FFF-vs-P1_OFF 489/489 identical）；先不下結論，待 Astra 核對。監看已改等 `exit_f2pref.status`，300 秒自動重連。
+- **COST retry2**：絕對輸出路徑修正已提交，遠端四項測試通過；PID 2842963 用新目錄 `cost-output-retry2/` 重跑，GPU fraction ≤.25，未讀標籤。

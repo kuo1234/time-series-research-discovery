@@ -51,6 +51,10 @@ def available_bytes():
     raise RuntimeError("cannot read MemAvailable")
 
 
+def output_path(path):
+    return Path(path).expanduser().resolve()
+
+
 def load_x_only(L, sid):
     path = L.DATA / "S4_BENCH" / "data" / "series" / f"{L.key(sid)}.npz"
     import numpy as np
@@ -285,6 +289,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=HERE / "cost-output")
     args = parser.parse_args()
+    args.output = output_path(args.output)
     if args.output.exists():
         raise FileExistsError(f"refusing to overwrite {args.output}")
 
