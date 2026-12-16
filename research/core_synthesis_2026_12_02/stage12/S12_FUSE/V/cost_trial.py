@@ -15,8 +15,7 @@ from types import SimpleNamespace
 HERE = Path(__file__).resolve().parent
 STAGE12 = HERE.parents[1]
 XDIR = STAGE12 / "S12_X"
-SERIES = STAGE12 / "S12_FUSE" / "L" / "series.csv"
-PERIOD_SERIES = STAGE12 / "S12_PERIOD" / "series.csv"
+COST_METADATA = HERE / "cost_metadata.csv"
 WEIGHTS_SHA = "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba"
 TOKEN_SHAPE = (225, 896)
 WINDOW, STRIDE = 240, 60
@@ -27,35 +26,22 @@ def select_longest(path, n=5):
     with path.open(newline="") as stream:
         reader = csv.reader(stream)
         header = next(reader)
-        ix = {name: header.index(name) for name in ("id", "E", "T")}
+        if header != ["id", "T", "train_end"]:
+            raise ValueError("cost metadata must contain only id, T, train_end")
+        ix = {name: header.index(name) for name in ("id", "T", "train_end")}
         by_id = {}
         for row in reader:
-            if row[ix["E"]] != "0":
-                continue
-            sid, length = row[ix["id"]], int(row[ix["T"]])
-            if sid in by_id and by_id[sid] != length:
-                raise ValueError(f"inconsistent T for {sid}")
-            by_id[sid] = length
-    return sorted(by_id.items(), key=lambda item: (-item[1], item[0]))[:n]
-
-
-def train_ends(path, ids):
-    wanted = set(ids)
-    with path.open(newline="") as stream:
-        reader = csv.reader(stream)
-        header = next(reader)
-        id_ix, cut_ix = header.index("id"), header.index("train_end")
-        found = {}
-        for row in reader:
-            sid = row[id_ix]
-            if sid in wanted:
-                cut = int(row[cut_ix])
-                if sid in found and found[sid] != cut:
-                    raise ValueError(f"inconsistent train_end for {sid}")
-                found[sid] = cut
-    if set(found) != wanted:
-        raise ValueError(f"missing train_end metadata: {sorted(wanted-set(found))}")
-    return found
+            sid = row[ix["id"]]
+            metadata = (int(row[ix["T"]]), int(row[ix["train_end"]]))
+            if sid in by_id and by_id[sid] != metadata:
+                raise ValueError(f"inconsistent metadata for {sid}")
+            by_id[sid] = metadata
+    return [
+        (sid, length, cut)
+        for sid, (length, cut) in sorted(
+            by_id.items(), key=lambda item: (-item[1][0], item[0])
+        )[:n]
+    ]
 
 
 def available_bytes():
@@ -238,11 +224,12 @@ def run_sample(sid, length, cut, model, preprocess, L, b0, b_run, torch):
     stored_b0 = np.load(L.STORE / L.key(sid) / "B0.npy", mmap_mode="r")
     fresh_b0 = outputs["L12_B0"]
     same_nan = np.array_equal(np.isnan(stored_b0), np.isnan(fresh_b0))
+    same_finite = np.array_equal(np.isfinite(stored_b0), np.isfinite(fresh_b0))
     finite = np.isfinite(stored_b0) & np.isfinite(fresh_b0)
     if not finite.any():
         raise RuntimeError(f"{sid}: no finite B0 parity values")
     maxdiff = float(np.max(np.abs(stored_b0[finite] - fresh_b0[finite])))
-    if not same_nan or maxdiff != 0:
+    if not same_nan or not same_finite or maxdiff != 0:
         raise RuntimeError(f"{sid}: L12 B0 parity failed, maxdiff={maxdiff}")
 
     t = time.monotonic()
@@ -260,6 +247,15 @@ def run_sample(sid, length, cut, model, preprocess, L, b0, b_run, torch):
     _max_windows = np.lib.stride_tricks.sliding_window_view(
         outputs["L12_B0"], WINDOW
     )[candidate_starts].max(axis=1)
+    fused_sum = np.r_[0.0, np.cumsum(_mean_fusion, dtype=np.float64)]
+    _fused_mean_windows = (
+        fused_sum[candidate_starts + WINDOW] - fused_sum[candidate_starts]
+    ) / WINDOW
+    max_fusion_sum = np.r_[0.0, np.cumsum(_max_fusion, dtype=np.float64)]
+    _max_fusion_windows = (
+        max_fusion_sum[candidate_starts + WINDOW]
+        - max_fusion_sum[candidate_starts]
+    ) / WINDOW
     stages["calibration_fusion_pool_seconds"] = time.monotonic() - t
 
     stages.update(
@@ -292,13 +288,12 @@ def main():
     if args.output.exists():
         raise FileExistsError(f"refusing to overwrite {args.output}")
 
-    selected = select_longest(SERIES)
-    cuts = train_ends(PERIOD_SERIES, [sid for sid, _ in selected])
+    selected = select_longest(COST_METADATA)
     args.output.mkdir(parents=True)
     with (args.output / "samples.csv").open("w", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(("id", "T", "train_end"))
-        writer.writerows((sid, length, cuts[sid]) for sid, length in selected)
+        writer.writerows(selected)
 
     sys.path[:0] = [str(XDIR / "A"), str(XDIR / "B")]
     import torch
@@ -330,9 +325,9 @@ def main():
         raise RuntimeError(f"unexpected model weights: {s4.WEIGHTS_SHA256}")
 
     fields = None
-    for sid, length in selected:
+    for sid, length, cut in selected:
         row = run_sample(
-            sid, length, cuts[sid], model, preprocess, L, b0, b_run, torch
+            sid, length, cut, model, preprocess, L, b0, b_run, torch
         )
         if fields is None:
             fields = list(row)
@@ -349,13 +344,14 @@ def main():
 
     torch.cuda.synchronize()
     manifest = {
-        "sample_ids": [sid for sid, _ in selected],
+        "sample_ids": [sid for sid, _, _ in selected],
         "gpu_memory_fraction": GPU_FRACTION,
         "weights_sha256": s4.WEIGHTS_SHA256,
         "dtype": "float32",
         "labels_loaded": False,
         "encoder_code_sha256": hashlib.sha256(Path(enc.__file__).read_bytes()).hexdigest(),
         "cost_trial_code_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "cost_metadata_sha256": hashlib.sha256(COST_METADATA.read_bytes()).hexdigest(),
         "timings_sha256": hashlib.sha256(
             (args.output / "timings.csv").read_bytes()
         ).hexdigest(),

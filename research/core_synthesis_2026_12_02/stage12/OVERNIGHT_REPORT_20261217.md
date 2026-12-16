@@ -58,3 +58,8 @@
 - **事實｜自動等待**：背景監看分別等待 SHORT／LAYER 的最終 `REPORT.md` 和 lab 的 `exit.status`；SSH 斷線每 300 秒自動重試，收到完成通知後再收集與審核。
 - **事實｜Part V COST**：依 owner 指示立即並行試跑；SHORT .15、LAYER .25、本試跑最多 .25，配置上限合計 .65。僅跑 5 條最長 E==0 的無標籤 W240 編碼／讀出，不讀 label、不算帶標籤指標。全量等待 10:00 追加候選期限，或 SHORT、LAYER 完成且 ADDENDUM 已提交。
 - **Z25 限定**：CALIBRATION 的 25:75 是看過這 11 條既有 Part E 結果後才固定的敏感度臂；雖先於 CALIBRATION 重播登記，仍非獨立理由，不列 Part V 追加候選。
+
+## 03:49 CST COST 前置錯誤與修正
+
+- **事實**：首個 COST 程序 PID 2383778 因遠端 repo 副本沒有 `S12_FUSE/L/series.csv`，在候選讀取前 status 1 結束；未載入序列／標籤，未計算指標，原 log/status 保留。
+- **修正**：成本程式改讀 `S12_FUSE/V/cost_metadata.csv`，只含 450 條 E==0 的 `id,T,train_end`，不含 E 或結果欄；按 T 遞減、ID 字典序選五件。三項遠端測試與依賴匯入前置檢查通過，待重新啟動無標籤試跑。
