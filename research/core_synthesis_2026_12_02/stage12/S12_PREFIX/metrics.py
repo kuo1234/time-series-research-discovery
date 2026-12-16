@@ -22,13 +22,15 @@ TOL = 1e-9
 GATE_FAILED = 3
 
 
-def arm_scores(f, x, cut):
+def arm_scores(f, x, cut, f1_prefix=None):
     """L is recomputed here from the raw series (PX-A1); the L stored by prefix.py
-    (pre-amendment definition) is ignored."""
+    (pre-amendment definition) is ignored.  f1_prefix overrides the stored F1
+    calibration distribution (calib_fix.py, masked legal queries)."""
     out = {c: f[c] for c in K.CELLS}
     out["F1"], out["F2"] = f["F1"], f["F2"]
     lev = K.level_expert(x, cut)[cut:]
-    out["F1L"] = K.combine_level(f["F1"], f["F1_prefix"], lev)
+    cal = f["F1_prefix"] if f1_prefix is None else f1_prefix
+    out["F1L"] = K.combine_level(f["F1"], cal, lev)
     out["L"] = lev
     return out
 
@@ -107,6 +109,21 @@ def trend_control(x, y, cut, lev, f1, f1l, block=240):
     return out
 
 
+def calibration_override(sid, n, cut):
+    """Masked F1 calibration from calib_fix.py; mandatory for every series whose prefix
+    queries have a zero-legal-reference hole after the first legal one."""
+    import calib_fix as CF
+    _, _, b0, _, _, _, _, sha = _deps()
+    starts, first, refs = K.layout(n, cut, b0.reference_ids, b0.legal_reference_mask)
+    path = HERE/"calib_fix"/(sha(sid)[:24]+".npz")
+    if not CF.needs_fix(CF.legal_counts(starts, first, refs["p"], b0.legal_reference_mask)):
+        assert not path.exists(), sid
+        return None
+    assert path.exists(), f"missing masked calibration for {sid}"
+    with np.load(path) as f:
+        return dict(f)
+
+
 def prefix_flags(x, cut):
     r = K.prefix_residual(np.asarray(x, float), cut)[:cut]
     q75, q25 = np.percentile(r, [75, 25])
@@ -123,8 +140,13 @@ def score(workers):
                 result[sid] = {"status": "insufficient"}
                 continue
             x = load(sid)
-            arms = arm_scores(f, x, cut)
+            calib = calibration_override(sid, len(x), cut)
+            arms = arm_scores(f, x, cut, None if calib is None else calib["F1_prefix"])
             extra = dict(alpha=float(f["alpha"]), first=int(f["first"]), **prefix_flags(x, cut))
+            if calib is not None:
+                extra.update(calib_fixed=True, calib_points_old=int(len(f["F1_prefix"])),
+                             calib_points_new=int(len(calib["F1_prefix"])),
+                             F1_recompute_maxdiff=float(np.abs(calib["F1_recomputed"]-f["F1"]).max()))
         y = load(sid, "label")[cut:]
         if not y.any():
             result[sid] = {"status": "no_event", **extra}
