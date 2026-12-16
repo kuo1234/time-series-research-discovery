@@ -6,28 +6,24 @@ import io
 import json
 import multiprocessing as mp
 from pathlib import Path
-import runpy
 import subprocess
 import sys
 import tarfile
 from types import SimpleNamespace
 
 import numpy as np
+import pandas as pd
+
+from common import bs, overlap, select
 
 OUT = Path(__file__).resolve().parent
 ROOT = OUT.parents[1]
 sys.path.insert(0, str(ROOT.parent/'stage4/harness'))
 import s4_metrics
 
-# Review script reads its stage directory at import time.
-argv = sys.argv
-sys.argv = ['', str(ROOT)]
-review = runpy.run_path(str(ROOT/'reviews/pr123_rereview.py'))
-sys.argv = argv
-select, overlap, bs = (review[k] for k in ('select', 'overlap', 'bs'))
-series = review['series']
-pilot = review['pilot'].query("num != '134'")
-excluded = set(pilot.group)
+series = pd.read_csv(ROOT/'S12_PERIOD/series.csv', float_precision='round_trip').set_index('id')
+pilot = pd.read_csv(ROOT/'S12_X/A/series.csv').query("layer != '診斷'")
+excluded = set(series.loc[pilot.id, 'group_id'])
 assert len(pilot) == 11 and len(excluded) == 9
 alerts = {sid: (ev, al['mean']) for sid, ev, al in map(
     json.loads, (ROOT/'S12_X/pooling/alerts.jsonl').read_text().splitlines())}
