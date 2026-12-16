@@ -34,6 +34,16 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
+def expected_events(rows):
+    return {
+        (r["id"], r["system"]): r
+        for r in rows
+        if r["region"] == "main"
+        and r["id"] in SAMPLE_IDS
+        and r["system"] in ("B0", "mean+W6")
+    }
+
+
 def id_number(sid):
     return sid.split("::", 1)[1].split("_", 1)[0]
 
@@ -129,11 +139,7 @@ def main():
         if r["region"] == "main" and r["id"] in SAMPLE_IDS and r["system"] in ("B0", "W6")
     }
     assert len(records) == 2 * len(SAMPLE_IDS), sorted(records)
-    old_events = {
-        (r["id"], r["system"]): r
-        for r in read_csv(EDIR / "events.csv")
-        if r["region"] == "main" and r["id"] in SAMPLE_IDS
-    }
+    old_events = expected_events(read_csv(EDIR / "events.csv"))
     assert len(old_events) == 2 * len(SAMPLE_IDS)
     series = {id_number(r["id"]): r for r in L.rows() if id_number(r["id"]) in SAMPLE_IDS}
     assert set(series) == set(SAMPLE_IDS)
