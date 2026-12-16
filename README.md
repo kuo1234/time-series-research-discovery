@@ -46,7 +46,6 @@ Phase 2 以 Phase 1 為基礎；Phase 3 與 P4 都以 Phase 2 為比較對象。
 在來源隔離下，ROUTE 只小幅勝過 P2 與簡單平均 OE；相對 B0、MSAD-Vote、LEN、SERIES 都沒有可辨識的差異。原分組上的機制分析（拆解、等權、局部對應）都是在洩漏的折上做的，解讀時要一併打折。
 
 **進行中**
-- **ALIGN**（Stage 6，kuo）。
 - **外部確認**：目前沒有足夠的獨立資料；+.03 的效應約需 150 個獨立來源。
 
 逐項實驗的目的、預登記、判定與檔案請見 [結果索引](research/core_synthesis_2026_12_02/RESULTS_INDEX.md)。
