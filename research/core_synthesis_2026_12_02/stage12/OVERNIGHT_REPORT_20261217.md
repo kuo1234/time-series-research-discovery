@@ -63,3 +63,4 @@
 
 - **事實**：首個 COST 程序 PID 2383778 因遠端 repo 副本沒有 `S12_FUSE/L/series.csv`，在候選讀取前 status 1 結束；未載入序列／標籤，未計算指標，原 log/status 保留。
 - **修正**：成本程式改讀 `S12_FUSE/V/cost_metadata.csv`，只含 450 條 E==0 的 `id,T,train_end`，不含 E 或結果欄；按 T 遞減、ID 字典序選五件。三項遠端測試與依賴匯入前置檢查通過，待重新啟動無標籤試跑。
+- **03:52 CST 重啟**：新程序 PID 2449822，輸出隔離於 `cost-output-retry1/`，GPU fraction 上限 .25；試跑完成通知器已啟動。未讀標籤、未算帶標籤指標。
