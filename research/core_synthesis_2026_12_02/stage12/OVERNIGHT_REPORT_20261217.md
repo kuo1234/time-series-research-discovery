@@ -46,3 +46,8 @@
 - **事實｜SHORT／LAYER**：kuo 上 SHORT GPU PID 2051707、LAYER GPU PID 2165828 仍在執行；兩者均未干預。SHORT 的 `gpu_stats.csv` 仍是部分輸出；LAYER 有中間 summary/metrics 與表格重建程式，但兩者都尚無最終 `REPORT.md`，所以未審核候選或挑選 Part V 追加臂。
 - **事實｜Part V**：尚未做 COST 計時，也未算 V 指標。兩個既有 GPU 工作仍在執行，先不競爭 GPU；`COST.md` 與計時試跑待資源可用後執行。10:00 截止時若 SHORT／LAYER 未完成，僅依固定 `PREREG_S12_FUSE_V.md` 執行，不追加候選。
 - **事實｜CALIBRATION 封存**：報告及 `out/{results,weights,summary}.csv`、`manifest.json` 均小於 5 MB；程式與輸出 SHA 已在本地核對，僅選定這些小檔進 Git，不納入逐點大檔或其他工作線產物。
+
+## 03:15 CST 補記
+
+- **事實｜PREFIX**：重新查核原記錄位置 `~/explore_2612/S12_PREFIX/`，目錄已不存在；原 PID 225129／225608 均不存在，遠端也未見 PREFIX 執行程序或最終報告。未重啟工作；目前無法交接 PREFIX 結果，需由原執行者說明是否已移走／清理。
+- **事實｜GPU**：SHORT PID 2051707 仍在跑；LAYER PID 2165828 仍在跑。`nvidia-smi` 當下只列出 SHORT 的 6.5 GiB 配置，但不以此視為可插入工作，Part V COST 試跑仍暫緩。
