@@ -296,6 +296,23 @@ def points_of(rep, grids, starts, T, W):
     return L.stitch(grids, starts, T, W, s4)[0]
 
 
+def fingerprint(starts, refs, arm, m0):
+    return dict(starts_sha=L.hashlib.sha256(starts.tobytes()).hexdigest(),
+                refs_sha=L.hashlib.sha256(refs.tobytes()).hexdigest(),
+                m0_source='A L12 grid median', a_arm=arm, m0=m0)
+
+
+def verify(f, want, path):
+    old = json.loads(str(f['stats']))
+    # v2 stored the arrays themselves. Check them too, even for newly hashed files.
+    actual = fingerprint(f['starts'], f['refs'], old['a_arm'], old['m0'])
+    for key in ('starts_sha', 'refs_sha'):
+        old.setdefault(key, actual[key])
+    bad = [k for k, v in want.items() if old.get(k) != v or actual.get(k, v) != v]
+    if bad:
+        raise ValueError(f'{path}: stale output ({bad}); refuse to mix versions')
+
+
 def run(r):
     sid, T, cut, p = r['id'], int(r['T']), int(r['train_end']), int(r['P0'])
     od = OUT/L.key(sid)
@@ -308,19 +325,6 @@ def run(r):
     for rep, aname, layer in (('W240', 'A0', 'L12'), ('C15', 'C15_Srel', 'L12'),
                               ('W240-L6', 'A0', 'L6'), ('C15-L6', 'C15_Srel', 'L6'), ('W240-L12h', 'A0', 'L12h')):
         path = od/f'{rep}.npz'
-        if path.exists():
-            with np.load(path) as f:
-                old = json.loads(str(f['stats']))
-            mp = L.CACHE/L.key(sid)/(('L6_' if layer == 'L6' else '')+('W240' if rep.startswith('W240') else 'C15')+'.json')
-            digest = L.sha_file(mp.with_suffix('.npy'))
-            if digest != json.loads(mp.read_text())['sha256']:
-                raise ValueError(f'{mp}: cache SHA mismatch')
-            want = dict(version=VERSION, config=json.loads(json.dumps(config())), token_sha=digest,
-                        id=sid, rep=rep, layer=layer, P0=p)
-            bad = [k for k, v in want.items() if old.get(k) != v]
-            if bad:
-                raise ValueError(f'{path}: stale output ({bad}); refuse to mix versions')
-            continue
         real = resolve(aplan, aname)
         if real is None:
             print('skip', sid, rep, flush=True)
@@ -336,12 +340,20 @@ def run(r):
             starts, refs, agrid, apts = f['starts'], f['refs'], f['grids'], f['points']
             ast = json.loads(str(f['stats']))
         W = ast['W']
-        tok = np.load(L.CACHE/L.key(sid)/f'{fam}.npy', mmap_mode='r')
-        cst = np.load(L.CACHE/L.key(sid)/f'{fam}_starts.npy')
-        assert tok.dtype == (np.float16 if layer == 'L6' else np.float32)
-        tsha = json.loads((L.CACHE/L.key(sid)/f'{fam}.json').read_text())['sha256']
-        if L.sha_file(mp.with_suffix('.npy')) != tsha or L.hashlib.sha256(cst.tobytes()).hexdigest() != json.loads(mp.read_text())['starts_sha']:
+        meta = json.loads(mp.read_text())
+        tsha = L.sha_file(mp.with_suffix('.npy'))
+        cst = np.load(mp.with_name(f'{fam}_starts.npy'))
+        if tsha != meta['sha256'] or L.hashlib.sha256(cst.tobytes()).hexdigest() != meta['starts_sha']:
             raise ValueError(f'{mp}: invalid cache')
+        m0 = float(np.median(agrid))
+        want = dict(version=VERSION, config=json.loads(json.dumps(config())), token_sha=tsha,
+                    id=sid, rep=rep, layer=layer, P0=p, W=W, S=ast['S'], **fingerprint(starts, refs, real, m0))
+        if path.exists():
+            with np.load(path) as f:
+                verify(f, want, path)
+            continue
+        tok = np.load(mp.with_suffix('.npy'), mmap_mode='r')
+        assert tok.dtype == (np.float16 if layer == 'L6' else np.float32)
         idx = np.searchsorted(cst, starts)
         assert np.array_equal(cst[idx], starts)
         with tempfile.TemporaryDirectory(dir=L.X/'scratch') as td:
@@ -350,14 +362,13 @@ def run(r):
                 raw = raw.astype(np.float16).astype(np.float32)
             feats = b0.fit_pcw_official(raw, harness_dir=HARNESS,
                                         scratch_dir=Path(td))
-            m0 = float(np.median(agrid))
             grids, ordinfo, st = score_rep(sid, rep, feats, starts, refs, W, p, m0, dict(cut=cut))
             del feats
         pts = {a: points_of(rep, g, starts, T, W) for a, g in grids.items()}
         if layer == 'L12':
             assert np.array_equal(grids['B0'], agrid), 'B0 grid differs from workstream A'
             assert np.array_equal(np.nan_to_num(pts['B0'], nan=-9), np.nan_to_num(apts, nan=-9))
-        st.update(version=VERSION, config=config(), token_sha=tsha, id=sid, rep=rep, layer=layer, m0_source='A L12 grid median', a_arm=real, W=W, S=ast['S'], P0=p, m0=m0, n_views=int(len(starts)),
+        st.update(**want, n_views=int(len(starts)),
                   n_refs=int(len(refs)), seconds=time.monotonic()-t,
                   token_cache=str(L.CACHE/L.key(sid)/f'{fam}.npy'))
         L.save_npz(path, **{'pts_'+a: v for a, v in pts.items()}, **{'grid_'+a: g.astype(np.float16) for a, g in grids.items()},
