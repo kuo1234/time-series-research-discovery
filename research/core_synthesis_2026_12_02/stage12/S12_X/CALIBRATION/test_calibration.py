@@ -1,4 +1,5 @@
 import numpy as np
+from run import expected_events
 
 from calibration import (
     rank_cdf,
@@ -57,6 +58,18 @@ def test_fusion_uses_b0_when_branch_point_is_missing():
     assert np.isnan(fused[2])
 
 
+def test_part_e_reproduction_filter_only_keeps_b0_and_z50_rows():
+    rows = [
+        {"id": "001", "region": "main", "system": "B0"},
+        {"id": "001", "region": "main", "system": "mean+W6"},
+        {"id": "001", "region": "main", "system": "mean+PERM"},
+        {"id": "134", "region": "main", "system": "B0"},
+        {"id": "001", "region": "C", "system": "B0"},
+    ]
+    selected = expected_events(rows)
+    assert set(selected) == {("001", "B0"), ("001", "mean+W6")}
+
+
 if __name__ == "__main__":
     for test in (
         test_rank_cdf_ties_monotonic_and_scale_invariant,
@@ -65,6 +78,7 @@ if __name__ == "__main__":
         test_split_half_ks_reliability_is_bounded_and_short_prefix_is_zero,
         test_reliability_weights_keep_at_least_half_for_b0,
         test_fusion_uses_b0_when_branch_point_is_missing,
+        test_part_e_reproduction_filter_only_keeps_b0_and_z50_rows,
     ):
         test()
-    print("6 calibration tests passed")
+    print("7 calibration tests passed")
