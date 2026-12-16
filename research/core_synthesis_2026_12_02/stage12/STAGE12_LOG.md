@@ -201,3 +201,4 @@
 ## 2026-12-17 前綴校準探索預註冊（`S12_X/CALIBRATION/PLAN.md`；尚未計分）
 - **事實**：在新指標前凍結 11 條既有 Part E 主樣本（9 組）上的 Z50、固定配重、prefix rank 與前綴 split-half KS 可靠度權重臂；只重用已封存點分數與標籤，不碰 E==0／封存資料。Part E 的 L6 快取為 FP16。
 - **推論**：此探索用來診斷 median/IQR 校準與配重對融合的敏感度；樣本已曝光且 L6 精度不同於 Part V FP32 W6，不選 Part V 主臂、不支持獨立泛化結論。
+- **實作核對**：`S12_X/CALIBRATION/run.py` 以 Part E 的逐點 SHA、B0／Z50 選窗和 AP／VUS 作硬核對；6 個純函式測試與語法編譯通過。尚未計分。
