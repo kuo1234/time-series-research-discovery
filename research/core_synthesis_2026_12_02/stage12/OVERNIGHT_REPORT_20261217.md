@@ -81,7 +81,7 @@
 - **事實｜PREFIX 完成**：lab `~/explore_2612/S12_PREFIX/exit_f2pref.status` 為 `exit=0 2026-12-16T21:26:01+00:00`；`run.log` 主流程也為 exit 0。`check.json` 的 PX-A1 gate 通過（ppp 對 FIX240-PREF 489/489 最大差 0；fff 對同機 P1 OFF 489/489 逐點完全相同）；原跨機 FFF 對 FIX240 規則仍有 110/489 超過 1e-9、最大差 0.0001014374，保留為 `gate_deviation`，不是隱去。四條遮罩校準 F1 重算差為 0，其餘 485 條無覆寫。
 - **核對**：lab `outputs.sha256` 五項均通過；本機 `python3 research/core_synthesis_2026_12_02/stage12/S12_PREFIX/reproduce_tables.py --check` 全表重建相符（1,716 個檢查格、容差 1e-12）；`python3 -m unittest -v test_replay.py` 3 項通過；`git diff --check` 通過。只重播既有 CSV／JSON，不重跑 GPU、不重新載入原始標籤。
 - **結果判讀**：489 條／166 組上，N −.1587、C −.0679、R +.0087；C×R +.2868。F1−ppp +.1134（dev +.0946、validation +.1322），符合既定門檻；其餘 F1+L、L、F2、F2-PREF 未達。F1 仍比離線 fff 低 .0936；70 條因冷啟動時不足 3 個合法前綴參考而排除。數字是回溯測試段評分，不能當作實際線上及時告警證據。
-- **產物定位／SHA**：`S12_PREFIX/REPORT.md` `134c5c8647235109eb3f816cc5f2ad275d5653779f03e05d3f809405bf172be4`；`series.csv` `76ca4d8f52bead27daf10189e397596e729d62ee74e327f36b00043a3365e9fd`；`results.json` `e7804f5ff715daeed676c296cb557aa40a710d4e5c2a8fd82fad9ddfc70a48ca`；遠端輸出 manifest `outputs.sha256` `3d621255206489e545d2d6dada9f695fb220d758d0944cf8510ea59a266240f2`。五項清單含 `arms.json`、`controls.json`、`check.json`、`priors.json`、`priors_pref.json`。重建命令見 `S12_PREFIX/METHOD.md`；主表命令如上。
+- **產物定位／SHA**：`S12_PREFIX/REPORT.md` `c9c188e8fbd8d7f4c9cef16f218b4e0c77ea7bf06e2d3722e431e58c0a8bed7d`；`series.csv` `76ca4d8f52bead27daf10189e397596e729d62ee74e327f36b00043a3365e9fd`；`results.json` `e7804f5ff715daeed676c296cb557aa40a710d4e5c2a8fd82fad9ddfc70a48ca`；遠端輸出 manifest `outputs.sha256` `3d621255206489e545d2d6dada9f695fb220d758d0944cf8510ea59a266240f2`。五項清單含 `arms.json`、`controls.json`、`check.json`、`priors.json`、`priors_pref.json`。重建命令見 `S12_PREFIX/METHOD.md`；主表命令如上。
 - **線上後續方案**：新增 `S12_PREFIX/ONLINE_PLAN.md`；聚焦 F1 的逐窗因果發布，並在固定 N=F1 下以 C/R 2×2 拆解自有前綴與跨來源前綴；限定 E==1 與合成資料，E==0 不新增帶標籤指標。方案尚未執行，沒有啟動 GPU。05:40 查詢時 lab GPU 為 0% 使用、27 MiB／46,068 MiB；後續單一成本／探索程序可在 owner 資源鎖定後開始。
 - **其他工作線**：COST retry2（PID 2842963，kuo）仍在跑；SHORT／LAYER 本機副本仍只有 `ARMS.md`，沒有 `REPORT.md`。未干預，仍待收取與審核。
 
@@ -90,3 +90,10 @@
 - **PREFIX E==0 範圍更正**：收表命令 `metrics.py compare` 進入 `compare_calibrations()`，對 005、013、026 NAB 與 147 MSL 四個遮罩校準目標讀取測試段標籤，並計算舊／新校準的固定候選召回及官方指標；四者在 `S12_FUSE/L/series.csv` 均為 E==0。這是既有後處理診斷，不是預登記 Part V 比較或乾淨的 E==0 確認。報告與方法已補明限制；四條分數 parity（max diff 0）為不讀標籤的核對。此次只讀程式、校準目標 ID 與 E 欄 metadata，未新增讀取標籤或計算指標；保留原產物，不重跑 compare。
 - **COST retry2**：kuo PID 2842963（Python 子程序 2843106）仍執行；`cost-output-retry2/` 目前只有 `samples.csv`，尚無完成 status／timings。查詢時 GPU 利用率 96%；未干預。
 - **SHORT／LAYER**：kuo SHORT GPU PID 2051707 仍執行，最新 `gpu_full.log` 為 35/109；LAYER PID 2220001 仍執行於序列 #459（T=200000）。均無最終 `REPORT.md` 或退出狀態，未干預。
+- **06:02 CST 狀態續查**：COST retry2 仍執行，`timings.csv` 已有 1 條樣本計時、尚無退出狀態；SHORT 仍為 35/109；LAYER 剛完成 #499 並開始編碼 #504。均未干預。
+
+## 06:04 CST 主機分工與範圍澄清
+
+- **Part V 主機**：全量固定在 kuo 執行，不搬到 lab。`PREREG_S12_FUSE_V.md` §2 要求新編碼 L12 讀出逐點重現 Stage 7 release FIX240；已知 lab A6000 對 kuo 的 PREFIX 跨硬體差為 110/489 條超 1e−9、最大約 1e−4。
+- **線上 PREFIX 探索主機**：lab A6000 適合線上前綴 E==1／合成探索，因既有 PREFIX 也在該機計算，可維持同機比較。`ONLINE_PLAN.md` 已補主機分工；目前未啟動，開始前要再次核實 GPU 空閒與資源鎖。
+- **E==0 範圍澄清**：四個 E==0 標籤只用於既有 S12-PREFIX 校準後處理診斷；未涉及 S12-FUSE Part V 候選分支或選法，所以不影響 Part V「未參與候選選法」性質。診斷仍不作乾淨 E==0 確認或選臂依據。
