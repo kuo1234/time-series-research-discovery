@@ -104,3 +104,12 @@
 - **成本判讀**：每筆 elapsed 中位數 3364.2 秒（56.1 分）、範圍 2501.7–3446.5 秒；五筆 per-sample elapsed 加總為 16025.9 秒。SHORT／LAYER 有重疊執行，這是共享 GPU 負載下的成本，不是隔離 latency benchmark；五筆中兩個 ID 的 raw-x SHA 相同，僅四種不同訊號輸入。不能直接線性外推全量時長／記憶體。
 - **產物**：[`S12_FUSE/V/COST.md`](S12_FUSE/V/COST.md)，SHA-256 `bf53dd98a2b830dc485e310b63e463549de478652e2010f7a46f0b5bcd7d0490`；manifest `82b5007b700824c1ca6e2b4ee55d969e678fbfb432faefd61db85b55b74c27fa`；samples `06fff423e1b3817057a5a03bf563d2b2c7c769158786f9cca5eb56bf2aa654cd`；timings `40e068e6a8241b1e392974bdde130ba319cc2c117cb6bcff467bcd246546bd40`。attempt0／retry1 的失敗 log/status 也保留。報告內含原始重建命令、輸入／程式／模型 SHA 及預期驗收結果。
 - **其他工作線**：09:33 CST SHORT 進度 61/109；LAYER 正在處理 #80（T=190050）；兩者仍執行，未見最終報告，未干預。
+
+## 13:12 CST 更新
+
+- **事實｜SHORT／LAYER 收件核對**：kuo 上 SHORT PID 2051707 最新 log 為 83/109；LAYER PID 2220001 仍在編碼 `UCR2021::186_UCR_Anomaly_resperation1_100000_110260_110412`（T=200000）。兩者仍存活，沒有最終 `REPORT.md` 或退出狀態；未讀取部分結果作選臂、未重啟或干預。10:00 CST 追加候選期限已過，SHORT／LAYER 不追加 Part V 候選。
+- **事實｜Part V**：kuo `S12_FUSE/V/out/full` PID 1224187 仍執行，最新 log 198/450；`run.status` 尚未產生。未讀標籤，未計算帶標籤結果。
+- **事實｜線上 PREFIX 無標籤成本 preflight**：lab `online/run.status=0`；6 項 `test_online.py`、固定批次 `ONLINE_PPP_PARITY_PASS`、既有 `S12_PREFIX/test_prefix.py` 9 項均通過。固定 E1 cohort 109 條／9 組（SHA `814c21a00f2e4629532e3645ca527ee09e9bd34c6428a441f83ddacd6cd4e047`），無標籤成本 pilot 選最長序列 `UCR2021::186_UCR_Anomaly_resperation1_100000_110260_110412`（T=200000、train_end=100000），K=16，8 個 donor groups 共 16 個前綴窗；`labels_read=false`。四個 C×R 臂均完成。
+- **成本／資源判讀**：端到端 38.48 秒（模型載入 6.35 秒、目標 F1 encode 18.46 秒、C/R fit+score 12.36 秒），讀出 0.248–0.293 秒／千個 prefix+test scored windows。GPU peak allocated/reserved 為 1.205/1.451 GB，低於 0.25 fraction 上限；host peak RSS 9,709,992 KiB，結束後 MemAvailable 28.25 GB。13:12 查詢時 lab GPU 27 MiB 使用、45,481 MiB free、0% 利用率；共用 `resource.lock` 無持有者。此成本 gate 僅覆蓋 K=16 的單一最長序列，不代表五個 K 的全 cohort 成本或全量記憶體。
+- **產物／SHA**：`S12_PREFIX/online/out/preflight/preflight.json` SHA-256 `12ff25a5e8fc78e24239969ff91767572e0703e848eed52dd9dfe3fef4df3a7b`；`SHA256SUMS` `edc89a47aaf993ae62f45c79c4987daf20b39b63653caf4fc9862585173997ac`。lab 與本地副本 checksum 均通過。完整時間、各臂成本、donor 與來源 SHA 在 JSON；preflight 未讀 E1 標籤、未產生帶標籤結果，也未啟動 109 條正式分析或 synthetic fixture 評分。
+- **決策／下一步**：K=16 無標籤 preflight 通過，但目前只驗證單一最長序列與 K=16；正式五 K 的 109 條分析尚未啟動。先補齊最高 K／全 K 的資源成本判斷與可續跑正式 runner，再依同一 `resource.lock` 執行；仍限 E1／synthetic，不讀 E0 標籤。
