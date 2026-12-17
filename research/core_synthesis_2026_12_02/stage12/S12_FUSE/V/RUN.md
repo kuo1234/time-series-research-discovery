@@ -4,6 +4,7 @@
 
 - **主機**：kuo（hostname `spark-3994`）；執行開始前記錄在 `out/full/run.log`、`run.pid`。
 - **固定 cohort**：`cost_metadata.csv` 的 450 筆 E0 `id,T,train_end`，只按 `T` 升冪、ID 字典序排列；不以 SHORT／LAYER 結果追加候選。資料指紋 SHA-256：`30899f3f53e79608176188ec1d7efc4fec43f2d2358cddaaff5f186a47c2563e`。
+- **延後評估 metadata**：`evaluation_metadata.csv` 僅含這 450 條的 `id,group_id,T,train_end,stratum`，不含標籤或既有評分；SHA-256：`63d6aaca1fb4752844c8297a2befbfec74ca5e3cc383259f0da58b38e2a2fa77`。
 - **比較**：唯一主要比較 B0 vs B0＋W6(L6 OM-PERM) 平均融合；只執行預登記 §3 的 W6 單支、B0 窗內 max、B0＋L12 OM-PERM 平均、B0＋L6 B0 平均、主要融合逐點取大。沒有 ADDENDUM，沒有追加候選。
 - **資源／標籤**：單一 GPU 程序 fraction 0.25；序列逐條由短到長。每條啟動前等候 `MemAvailable >= 6 GiB + token/scratch/x 估算需求`、`/dev/shm` 空間充足及 GPU free >= 6 GiB。計分只取 x 與既有 S7 FIX240 parity，不讀標籤；全部 450 條分數、SHA、指紋及逐點 parity 驗完後，才一次進入帶標籤評估。
 - **續跑**：每條輸出到 `out/full/scores/<sha24(id)>.npz`，sidecar JSON 帶資料、模型、release baseline、程式／預登記指紋及分數 SHA。續跑先核對全部指紋，完全相同才跳過；輸出不完整可重算，fingerprint 不符會停止拒絕混用。檔案鎖避免重複啟動。
@@ -50,6 +51,6 @@ python3 -B -m unittest -v test_cost_trial.py test_run_part_v.py
 
 ## 預估完成時間
 
-COST retry2 每筆最長序列 elapsed 中位數 3364.2 秒，且當時 SHORT／LAYER 同時佔用資源。以五筆已量測的 encode/PCW 隨視窗數線性項、B0／OM-PERM 讀出隨視窗平方項，套用 450 條 metadata 得約 14.5 GPU wall-clock 小時；共享 GPU 與記憶體等候可能拉長，交接區間估 **15–30 小時**。以 2026-12-17 約 12:40 CST 啟動計，預估 12-18 **03:40–18:40 CST** 完成；這是規劃區間而非保證，需依實際 progress 與 wait log 更新。帶標籤的官方指標計算時間不含在 15–30 小時內。
+COST retry2 每筆最長序列 elapsed 中位數 3364.2 秒，且當時 SHORT／LAYER 同時佔用資源。以五筆已量測的 encode/PCW 隨視窗數線性項、B0／OM-PERM 讀出隨視窗平方項，套用 450 條 metadata 得約 14.5 GPU wall-clock 小時；共享 GPU 與記憶體等候可能拉長，交接區間估 **15–30 小時**。以 2026-12-17 約 13:00 CST 啟動計，預估 12-18 **04:00–19:00 CST** 完成；這是規劃區間而非保證，需依實際 progress 與 wait log 更新。帶標籤的官方指標計算時間不含在 15–30 小時內。
 
 `cost_trial.py`、模型及 encoder 版本 SHA、程式指紋與當次逐序列 SHA 均寫在 `out/full/run_manifest.json` / score sidecar；成本 pilot 報告見 `COST.md`。PREREG §3 的 10:00 追加候選期限已過，SHORT／LAYER 未完成，故只按上述固定 arms 執行。

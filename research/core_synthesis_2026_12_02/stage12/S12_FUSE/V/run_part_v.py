@@ -22,6 +22,7 @@ XDIR = STAGE12 / "S12_X"
 METADATA = HERE / "cost_metadata.csv"
 PREREG = STAGE12 / "PREREG_S12_FUSE_V.md"
 PERIOD_SERIES = STAGE12 / "S12_PERIOD" / "series.csv"
+EVAL_METADATA = HERE / "evaluation_metadata.csv"
 WEIGHTS_SHA = "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba"
 WINDOW, STRIDE = 240, 60
 GPU_FRACTION = 0.25
@@ -155,11 +156,12 @@ def load_runtime():
 
 
 def identity(run_script, enc, s4, b0, L, b_run, cost):
-    metrics_source = STAGE12.parent / "stage4" / "harness" / "s4_metrics.py"
+    metrics_source = Path(s4.__file__).with_name("s4_metrics.py")
     sources = {
         "run_part_v.py": sha256(run_script),
         "cost_trial.py": sha256(cost.__file__),
         "metadata.csv": sha256(METADATA),
+        "evaluation_metadata.csv": sha256(EVAL_METADATA),
         "preregistration.md": sha256(PREREG),
         "encoder.py": sha256(enc.__file__),
         "s4_vit4ts.py": sha256(s4.__file__),
@@ -379,8 +381,11 @@ def evaluate_all(run_dir, rows, run_identity, manifest_path, manifest):
     # This is the only path that opens labels, and it is gated on all 450 verified scores.
     cohort_ids = {item["id"] for item in rows}
     period_meta = {}
-    with PERIOD_SERIES.open(newline="") as stream:
-        for row in csv.DictReader(stream):
+    with EVAL_METADATA.open(newline="") as stream:
+        reader = csv.DictReader(stream)
+        if reader.fieldnames != ["id", "group_id", "T", "train_end", "stratum"]:
+            raise RuntimeError("evaluation metadata must contain only frozen cohort metadata")
+        for row in reader:
             if row["id"] in cohort_ids:
                 period_meta[row["id"]] = {
                     "group": row["group_id"],
@@ -389,11 +394,11 @@ def evaluate_all(run_dir, rows, run_identity, manifest_path, manifest):
     if set(period_meta) != {row["id"] for row in rows}:
         raise RuntimeError("period metadata does not cover the frozen 450-series cohort")
 
-    harness = STAGE12.parent / "stage4" / "harness"
+    torch, enc, s4, b0, L_sys, b_run, cost = load_runtime()
+    harness = Path(s4.__file__).parent
     sys.path.insert(0, str(harness))
     import s4_metrics
 
-    L_sys = load_runtime()[4]
     raw_dir = L_sys.DATA / "S4_BENCH" / "data" / "series"
     score_dir = Path(run_dir) / "scores"
     output_rows, event_rows = [], []
