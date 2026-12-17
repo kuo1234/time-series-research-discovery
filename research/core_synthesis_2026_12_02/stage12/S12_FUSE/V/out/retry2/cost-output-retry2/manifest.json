@@ -1,0 +1,21 @@
+{
+  "sample_ids": [
+    "TSBADU::331_UCR_id_29_Facility_tr_50000_1st_837400",
+    "UCR2021::240_UCR_Anomaly_taichidbS0715Master_240030_884100_884200",
+    "UCR2021::241_UCR_Anomaly_taichidbS0715Master_250000_837400_839100",
+    "UCR2021::239_UCR_Anomaly_taichidbS0715Master_190037_593450_593514",
+    "TSBADU::171_MITDB_id_2_Medical_tr_50000_1st_88864"
+  ],
+  "gpu_memory_fraction": 0.25,
+  "weights_sha256": "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba",
+  "dtype": "float32",
+  "labels_loaded": false,
+  "encoder_code_sha256": "11d6de9e7292919b29e4e91592c1e55ed5919c16a3b4ab80770d6c9d768f1243",
+  "cost_trial_code_sha256": "9822544c18ff83ee40cf99436eb9387d7aca5233829ae7e0df61464d9b22b412",
+  "cost_metadata_sha256": "30899f3f53e79608176188ec1d7efc4fec43f2d2358cddaaff5f186a47c2563e",
+  "timings_sha256": "40e068e6a8241b1e392974bdde130ba319cc2c117cb6bcff467bcd246546bd40",
+  "samples_sha256": "06fff423e1b3817057a5a03bf563d2b2c7c769158786f9cca5eb56bf2aa654cd",
+  "host_memory_available_bytes_at_end": 90822340608,
+  "gpu_free_bytes_at_end": 62637002752,
+  "gpu_total_bytes": 130661208064
+}
