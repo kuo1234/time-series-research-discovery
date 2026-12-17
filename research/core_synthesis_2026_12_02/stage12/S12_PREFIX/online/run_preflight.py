@@ -18,6 +18,7 @@ from logic import (
     calibration,
     cross_source_status,
     eligible_reference_counts,
+    joint_reference_layout,
     release_times,
     source_balanced_counts,
     window_layout,
@@ -108,12 +109,20 @@ def combine_token_batches(batches):
     return np.concatenate(batches, axis=0) if batches else None
 
 
-def reference_bank_ids(k, include_cross):
+def reference_bank_ids(k, include_cross, include_self=True):
+    """Joint ids for ``[fit(K) | self(K)? | cross(K)? | target]``.
+
+    Offsets come from the banks that are actually concatenated (Review 5 §4.1):
+    without a self bank, cross starts at K and the target at 2K, not 2K/3K.
+    """
     k = int(k)
-    banks = {"self": np.arange(k, 2 * k, dtype=np.int64)}
+    placeholder = (None, np.zeros(k, dtype=np.int64))
+    banks = {}
+    if include_self:
+        banks["self"] = placeholder
     if include_cross:
-        banks["cross"] = np.arange(2 * k, 3 * k, dtype=np.int64)
-    return banks, (3 if include_cross else 2) * k
+        banks["cross"] = placeholder
+    return joint_reference_layout(k, banks)
 
 
 def score_query_range(features, joint_starts, reference_ids, start, stop):
