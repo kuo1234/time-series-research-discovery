@@ -14,6 +14,10 @@ c = rng.normal(size=(76,15,896)).astype('f')
 s = np.arange(76)*60
 normal = distances(c[:2],c[2:])
 flipped = distances(c[1::-1],c[2:])
+changed = c[:2].copy()
+changed[0] = c[7]
+assert np.array_equal(normal['mean'],distances(changed,c[2:])['mean'])
+assert np.array_equal(normal['bag'],np.minimum(normal['direct'],normal['reverse']))
 assert np.allclose(normal['direct'],flipped['reverse'])
 assert np.allclose(normal['bag'],flipped['bag'])
 for arm in ['main','disjoint','template']:

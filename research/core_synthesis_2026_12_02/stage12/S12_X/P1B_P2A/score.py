@@ -91,7 +91,7 @@ def distances(q,bank):
     sim = unit(q.mean(1))@unit(bank.mean(1)).T
     direct = (sim[:-1,:-1]+sim[1:,1:])/2
     reverse = (sim[:-1,1:]+sim[1:,:-1])/2
-    return {k:1-v.max(1) for k,v in dict(single=center[1:,1:],direct=direct,
+    return {k:1-v.max(1) for k,v in dict(single=center[1:,1:],mean=sim[1:,1:],direct=direct,
             reverse=reverse,bag=np.maximum(direct,reverse)).items()}
 
 
@@ -113,11 +113,13 @@ def transitions(name,layer,c):
             top = int(starts[d.argmax()])
             cutoff = float(np.quantile(cal[arm],.99))
             alarm = d>cutoff
+            stream = starts[alarm]+239
             when = starts[alarm&inside]+239
             first = int(when[0]) if len(when) else None
             yield dict(name=name,layer=layer,arm=arm,case=case,a=a,b=b,top=top,
                        point=int(top<=a<top+240),hit=int(top<b and top+240>a),
                        ready=top+239,decision=5759,threshold=cutoff,alerts=int(alarm.sum()),
+                       stream_first=int(stream[0]) if len(stream) else None,
                        first=first,timely=int(first is not None and first<b),
                        scores=' '.join(map(str,d.tolist())))
 
@@ -143,7 +145,10 @@ if __name__=='__main__':
             assert np.array_equal(data['right'],data['left']+16)
             for layer,c in zip([6,12],data['col']):
                 if name.startswith('pair'):
-                    pairs.extend(transitions(name,layer,c))
+                    for r in transitions(name,layer,c):
+                        if r['arm']!='mean':
+                            del r['stream_first']
+                            pairs.append(r)
                     continue
                 for arm in ['main','shift','odd','disjoint','position','shuffle','template']:
                     row,count,ready,trace = recurrence(name,layer,c,s,arm)
