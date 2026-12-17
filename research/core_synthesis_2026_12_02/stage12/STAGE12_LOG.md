@@ -383,3 +383,9 @@
 - P0 記錄與 `REVIEW6_RESPONSE.md` 說細尺度重畫「不勝 B0max」：以組等權召回看，**G60/mean +22.07 pp 高於 B0max +20.38 pp**（不等號寫反）；按 ID 件數則是 80 對 92，差距主要來自 #797、#806 兩個單條組。
 - 「W6 第一窗是唯一值得驗證的線索」撤回「唯一」；C10/max 在第一名窗同樣 86/109。
 - SHORT 的「每千點編碼數」計算錯誤：原本把總編碼數直接加每千點新增數，應逐條算 `1000·n_encode/T` 再組等權（B0 15.68、加 G120 48.35、加 G60 81.61）。新增量欄 32.67／65.93 可保留。
+
+## 2026-12-18 Part V 開標（主模型；一次性）
+- **開標前核對**：Astra EVAL 完整 450 條 × 7 系統的無標籤選窗比對，新舊評估器差異 0（`5709fb50`，總 SHA `771b81c3…`；主模型以 `pr123_review7_compare.py` 重驗通過）。runner 已在讀標籤前停下，manifest：scoring complete、450、labels_loaded=false、not_started。
+- **執行**：kuo 上把 `eval_part_v.py`／`test_eval_part_v.py` 換成 repo 新版（SHA `0cab3bf7…`／`cec20ff6…`；舊版另存 `.pre_review6`），11 項測試通過。`run_part_v.py`（`086bf42d`）、`pr123_v_fix240.csv`、`env.sh` 與 repo 一致。以 `S12_FUSE/V/open_partv_20261218.sh` 還原 metadata（`mv`，SHA `63d6aaca…` 與暫停前相同），2026-12-18 02:54:56（kuo 時間）啟動正式評估，CPU，PID 3372825；`first_open.json` 已建立，即日起 E0 標籤視為已開啟。
+- **流程失誤（未造成影響）**：前兩次啟動在還原 metadata 之前就被程序檢查擋下（exit 9），原因是 `pgrep`／`ps` 比對到 ssh 啟動的 bash 自己的命令列；兩次都確認 hold 檔、metadata、評估產出均未改變後，改成先傳腳本檔再執行。
+- 預登記與評估規則不變：七個系統，唯一主要讀數 B0＋W6 平均 − B0 的 1% 事件召回（下界 > 0 → V_GAIN，上界 < 0 → V_LOSS，其餘 V_NO_GAIN）。
