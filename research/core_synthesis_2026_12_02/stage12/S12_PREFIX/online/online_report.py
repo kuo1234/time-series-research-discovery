@@ -48,6 +48,7 @@ EVENT_FIELDS = [
     "scoreable_overlap_windows", "in_event_feasible_windows",
     "in_event_feasible_scoreable",
 ]
+SERIES_EVENT_FIELDS = ["id", "source", "group", "T", "train_end", "event_start", "event_stop"]
 WINDOW_FIELDS = [
     "id", "arm", "query_start", "ready_at", "emitted_at", "score", "calibrated",
     "prefix_threshold_z", "available_refs", "reason", "alert", "alert_class",
@@ -68,8 +69,14 @@ def _write_csv(path, fields, rows, compress=False):
 
 
 def write_outputs(out_dir, manifest, windows=True):
-    rows, events, window_rows = [], [], []
+    rows, events, window_rows, series_events = [], [], [], []
     for entry, record in result_rows(out_dir, manifest):
+        series_base = {key: record[key] for key in ("id", "source", "group", "T", "train_end")}
+        if record["events_test"]:
+            for start, stop in record["events_test"]:
+                series_events.append({**series_base, "event_start": start, "event_stop": stop})
+        else:
+            series_events.append({**series_base, "event_start": "", "event_stop": ""})
         arrays = np.load(out_dir / entry["scores_path"]) if windows else None
         for arm_name, arm in sorted(record["arms"].items()):
             metrics = arm.get("metrics", {})
@@ -125,6 +132,7 @@ def write_outputs(out_dir, manifest, windows=True):
             arrays.close()
     _write_csv(out_dir / "results.csv", RESULT_FIELDS, rows)
     _write_csv(out_dir / "events.csv", EVENT_FIELDS, events)
+    _write_csv(out_dir / "test_events.csv", SERIES_EVENT_FIELDS, series_events)
     if windows:
         _write_csv(out_dir / "windows.csv.gz", WINDOW_FIELDS, window_rows, compress=True)
 

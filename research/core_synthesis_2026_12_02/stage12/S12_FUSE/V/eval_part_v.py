@@ -171,8 +171,9 @@ def select(signal, starts, pool):
     missing = np.r_[0, np.cumsum(~finite)]
     bad = missing[starts+240] != missing[starts]
     if pool == "mean":
-        sums = np.r_[0., np.cumsum(np.where(finite, signal, 0.), dtype=float)]
-        scores = (sums[starts+240] - sums[starts])/240
+        # Identical windows must tie regardless of the preceding signal.
+        scores = np.array([signal[i:i+240].mean(dtype=np.float64) if not invalid else -np.inf
+                           for i, invalid in zip(starts, bad)])
     else:
         scores = np.array([signal[i:i+240].max() for i in starts])
     budget = (len(starts)+99)//100

@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Rebuild result tables from CSV/JSON using only the Python standard library."""
+import argparse
 import csv
 import json
 import math
+import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -12,6 +15,8 @@ FUSIONS = tuple(
     f"B0+L{k}/{mode}" for k in (4, 6, 8, 10) for mode in ("mean", "max")
 ) + tuple(f"B0+{name}/{mode}" for name in ("M5", "W6") for mode in ("mean", "max"))
 STATUSES = ("retained", "recovered", "lost", "still_missed")
+HANDOFF_HEADING = "## P0 逐層歸因交接（PR #123）"
+CACHE_SIZE = re.compile(r"(磁碟分數快取 \*\*)[0-9]+(?:\.[0-9]+)?( GiB / 80 GiB\*\*)")
 
 
 def number(value):
@@ -164,7 +169,23 @@ def metric_line(summary, systems):
     return "\n".join(out)
 
 
-def main():
+def comparable_report(text, cache_available):
+    """Exclude the separately maintained handoff and unavailable cache size."""
+    if HANDOFF_HEADING in text:
+        text = text.split(HANDOFF_HEADING, 1)[0].rstrip() + "\n"
+    if not cache_available:
+        text = CACHE_SIZE.sub(r"\1<unavailable>\2", text, count=1)
+    return text
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--check", action="store_true",
+        help="compare generated outputs without writing (ignores manual handoff and unavailable cache size)",
+    )
+    args = parser.parse_args(argv)
+
     with (HERE / "system_metrics.csv").open(newline="") as f:
         metrics = list(csv.DictReader(f))
     with (HERE / "events.csv").open(newline="") as f:
@@ -181,9 +202,7 @@ def main():
     preflight_path = HERE / "hardware_preflight.json"
     preflight = json.loads(preflight_path.read_text()) if preflight_path.exists() else {}
     summary["hardware_preflight"] = preflight
-    (HERE / "summary.json").write_text(
-        json.dumps(summary, indent=2, sort_keys=True, allow_nan=False) + "\n"
-    )
+    summary_text = json.dumps(summary, indent=2, sort_keys=True, allow_nan=False) + "\n"
 
     singles = metric_line(summary, SINGLE)
     fusions = metric_line(summary, FUSIONS)
@@ -209,7 +228,8 @@ def main():
     )
     cache_bytes = 0
     cache_root = Path(run.get("cache_root", ""))
-    if cache_root.is_dir():
+    cache_available = cache_root.is_dir()
+    if cache_available:
         cache_bytes = sum(p.stat().st_size for p in cache_root.rglob("*") if p.is_file())
     best_recall_text = fmt(100 * best_recall_delta, 2) if best_recall_delta is not None else "—"
     best_ap_text = fmt(best_ap_delta, 4)
@@ -286,9 +306,34 @@ def main():
 
 E==1 是已曝光且經選取的 109 條／9 組，不能外推為母體效果；也不能取代另立凍結條款後的未曝光來源組驗證。最佳臂依事前規則從 mean 融合選取；max 僅作對照，不授權後續驗證或門檻。
 """
-    (HERE / "REPORT.md").write_text(report)
+    outputs = {"summary.json": summary_text, "REPORT.md": report}
+    if args.check:
+        changed = []
+        for name, expected in outputs.items():
+            path = HERE / name
+            try:
+                current = path.read_text()
+            except FileNotFoundError:
+                current = None
+            matches = (
+                comparable_report(current, cache_available)
+                == comparable_report(expected, cache_available)
+                if name == "REPORT.md" and current is not None
+                else current == expected
+            )
+            if not matches:
+                changed.append(name)
+        if changed:
+            print(f"out of date: {', '.join(changed)}", file=sys.stderr)
+            return 1
+        print("check passed: summary.json and generated REPORT.md body")
+        return 0
+
+    for name, content in outputs.items():
+        (HERE / name).write_text(content)
     print(f"rebuilt {HERE / 'REPORT.md'}; best={best}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

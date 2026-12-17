@@ -16,6 +16,13 @@ from types import SimpleNamespace
 
 import numpy as np
 
+from approval import (
+    FR_VERSION,
+    EvidenceError,
+    current_sources,
+    validate_future_replacement,
+    write_approval,
+)
 from online_contracts import group_capacities
 from run_online import CONFIG, reference_arms, score_target
 from run_preflight import array_sha, read_cohort
@@ -54,7 +61,13 @@ def main():
     )
     _, _, _, model, preprocess, _, _, weight_sha, _ = enc.load_encoder(loader)
     scratch = args.out.parent / (args.out.stem + "_scratch")
-    report = {"weights_sha256": weight_sha, "labels_read": False, "targets": []}
+    report = {
+        "version": FR_VERSION,
+        "source_sha256": current_sources(),
+        "weights_sha256": weight_sha,
+        "labels_read": False,
+        "targets": [],
+    }
     no_events = np.empty((0, 2), dtype=np.int64)
 
     def run(row, x, tag):
@@ -113,6 +126,15 @@ def main():
             report["targets"].append({
                 "id": row["id"], "T": n, "train_end": cut, "as_of": as_of,
                 "x_sha256": array_sha(x), "changed_x_sha256": array_sha(changed),
+                "arm_status": {
+                    key: {
+                        "status": arm.get("status"),
+                        "reason": arm.get("reason"),
+                        "prefix_score_sha256": arm.get("prefix_score_sha256"),
+                        "test_score_sha256": arm.get("test_score_sha256"),
+                    }
+                    for key, arm in base["arms"].items()
+                },
                 "emitted_windows": int(emitted.sum()),
                 "later_windows": int((~emitted).sum()),
                 "causal_arms_pass": causal_ok,
@@ -124,8 +146,16 @@ def main():
                 ),
                 "arms": arms,
             })
+    # pass is decided by the same strict validator the launcher and runner use.
     report["pass"] = all(item["causal_arms_pass"] for item in report["targets"])
-    args.out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    try:
+        validate_future_replacement(
+            report, weights_sha=weight_sha, sources=report["source_sha256"]
+        )
+    except EvidenceError as exc:
+        report["pass"] = False
+        report["failure"] = str(exc)
+    write_approval(args.out, report)  # atomic write (temp + fsync + replace)
     shutil.rmtree(scratch, ignore_errors=True)
     print("FUTURE_REPLACEMENT_GPU", "PASS" if report["pass"] else "FAIL", flush=True)
     raise SystemExit(0 if report["pass"] else 1)

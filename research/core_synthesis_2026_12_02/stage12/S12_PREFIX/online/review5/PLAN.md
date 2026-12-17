@@ -41,3 +41,13 @@
 ## 5. 交付
 
 `review5/`：本 PLAN、`REPORT.md`、`SELF_REVIEW.md`、`tables.py --check`、`compare_v2.py --check`、`data/`（`results.csv`、`events.csv`、`v2_results.csv`、gate 與 future-replacement JSON、SHA 清單；>5 MB 的 `windows.csv.gz` 與 npz 留 lab，只記路徑與 SHA）。
+
+## 6. 第六次審查 §4 補充（2026-12-17，v3 執行中、計算任何新表前寫定）
+
+- **v3 不中止**。v3 由 `b464837e`／`ef8af75` 的程式產生；之後的程式修正不回寫 v3，只在報告標明產生程式的 SHA。
+- **v3 未來替換證據的事後驗證**（§4.2 高）：用新 `approval.py` 嚴格驗證（legacy 模式）：結構、權重 SHA、兩目標各兩時點、因果臂非空、且與 v3 records 中同目標已計分臂集合相等、已發布值與校準不變、替換確有生效、fff 負對照有反應。舊檔沒有內嵌版本與程式 SHA，改以外部方式綁定：lab 程式 SHA = v3 manifest 簽章 = 提交版本，FR 檔時間在程式同步之後、v3 第 1 條之前，同一個 `resource.lock` 鏈。不合格就停止，不報 v3 數字。v3 結束後，用新程式再跑一次有版本戳的 FR（`REVIEW6_EVIDENCE_ONLY=1`），兩目標的基準分數 SHA 必須與 v3 records 相同。
+- **啟動與續跑**：`run_online.py` 每次啟動與續跑都重驗 approval，並把 approval SHA 放進 manifest 簽章；啟動腳本對既有證據跑嚴格檢查，失敗就停（exit 3），不覆寫也不跳過。
+- **K=1500 cross**：`config.json` 的 `factorial.K` 寫 `up_to_1500_self_only`，ARMS.md 與 ONLINE_PLAN §7 的 runner 也都是 self-only。判定：本輪依設計不跑 → `not_run_by_design`。v3 記錄裡的「容量不足」理由在 `tables.py` 改標並計數；新程式直接寫 `not_run_by_design`。這些臂不參與任何比較，也不記零分。可行性稽核（實際 K 94/109、固定 1,500 窗 77/109）列入測試；補跑只在報告列成本與計畫，本輪不跑。
+- **新增表**（`tables.py`）：T0 結構上限（只看格點、假設完美偵測器；預期 71/109、組等權 46.08%，自行從 `test_events.csv` 重算）；各主臂的漏斗：可達 → 可達且可校準 → 事件內可評分 → 事件內／逾時／未命中（含不可評分）；單點事件另列；按輸入 SHA 去重（`reviews/pr123_review6_aliases.csv`；分「任一切點事件內」與「所有切點都事件內」）；F1_ALL 合法前綴查詢數分布（<3、<100）；不可評分列逐臂逐原因。
+- **完整性閘**：每臂恰有 109 個不同 E1 ID；每個已計分列的事件列數 = 事件數 = 三類分類總和，且等於宣告值；不可評分列沒有事件列、有原因；PREFIX 封存差值缺失數為 0 且最大差為 0，才寫「完整一致」，否則照實列出。
+- **已知偏離**：窗分數是 `prefix.grid(...).mean(axis=1)`（float32 格點的直接平均，不是前綴和相減），和第六次規則要求的逐窗 float64 平均不同；v3 不改。報告揭露這一點，並標出最接近門檻的告警邊際。

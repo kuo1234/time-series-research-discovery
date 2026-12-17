@@ -92,6 +92,58 @@ def report_demo():
             assert "凍結協定與實作" in report
             assert "執行環境與可重現性" in report
             assert "B0+L4/mean" in report
+
+            outputs = ("REPORT.md", "summary.json")
+            expected = {
+                name: (
+                    (tables.HERE / name).read_bytes(),
+                    (tables.HERE / name).stat().st_mtime_ns,
+                )
+                for name in outputs
+            }
+            assert tables.main(["--check"]) == 0
+            assert expected == {
+                name: (
+                    (tables.HERE / name).read_bytes(),
+                    (tables.HERE / name).stat().st_mtime_ns,
+                )
+                for name in outputs
+            }
+
+            report_path = tables.HERE / "REPORT.md"
+            appendix = "\n\n## P0 逐層歸因交接（PR #123）\nmanual handoff\n"
+            report_path.write_bytes(expected["REPORT.md"][0] + appendix.encode())
+            appended_report = (
+                report_path.read_bytes(),
+                report_path.stat().st_mtime_ns,
+            )
+            assert tables.main(["--check"]) == 0
+            assert appended_report == (
+                report_path.read_bytes(),
+                report_path.stat().st_mtime_ns,
+            )
+            report_path.write_bytes(expected["REPORT.md"][0])
+
+            for name in outputs:
+                path = tables.HERE / name
+                path.write_bytes(expected[name][0] + b"\nchanged\n")
+                before_check = {
+                    output: (
+                        (tables.HERE / output).read_bytes(),
+                        (tables.HERE / output).stat().st_mtime_ns,
+                    )
+                    for output in outputs
+                }
+                assert tables.main(["--check"]) != 0
+                assert before_check == {
+                    output: (
+                        (tables.HERE / output).read_bytes(),
+                        (tables.HERE / output).stat().st_mtime_ns,
+                    )
+                    for output in outputs
+                }
+                for output in outputs:
+                    (tables.HERE / output).write_bytes(expected[output][0])
         finally:
             tables.HERE = old_here
     print("report rendering self-check passed")

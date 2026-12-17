@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 import statistics as st
 from pathlib import Path
 
@@ -12,6 +13,122 @@ L = ['3', '6', '9', '12']
 ARMS = [B0, 'max', 'L12col'] + [f'L{l}{r}' for l in L[:-1] for r in ['patch', 'col']]
 WIDTHS = (1, 4, 16, 64)
 PLACES = ('center', 'border', 'edge')
+MODES = ('full', 'frozen', 'F1', 'prefix', 'wide', 'match', 'wide_match', 'gap')
+
+
+def ties(r, arm):
+    v = r['arms'][arm]
+    scores = v['values']
+    assert len(scores) == 100 and v['valid'] == [True]*100 and all(map(math.isfinite, scores))
+    top = max(scores)
+    starts = [2400+60*i for i, x in enumerate(scores) if x == top]
+    hits = [int(s < r['b'] and s+240 > r['a']) for s in starts]
+    assert starts[0] == v['top'] and hits[0] == v['target']
+    return int(len(starts) > 1), hits[0], hits[-1], min(hits), max(hits), st.mean(hits)
+
+
+def review6(old):
+    d = {}
+    signature = {k: hashlib.sha256(path.read_bytes()).hexdigest() for k, path in
+                 [('runner', ROOT/'review6.py'), ('previous', OUT/'manifest.json')]}
+    signature['weights'] = json.loads((OUT/'manifest.json').read_text())['weights']
+    diff = []
+    for s in range(6):
+        for mode in MODES:
+            obj = json.loads((ROOT/f'r6/{s}_{mode}.json').read_text())
+            assert obj['signature'] == signature
+            short = mode in MODES[:2]
+            orig = 'full' if short else 'F1'
+            names = [n for seed, m, n in old if seed == s and m == orig]
+            assert [r['name'] for r in obj['rows']] == names
+            for r in obj['rows']:
+                n = r['name']
+                d[s, mode, n] = r
+                ref = old[s, orig, n]
+                assert (r['a'], r['b']) == (ref['a'], ref['b'])
+                assert r['event'] == (ref['event'] and mode not in MODES[5:])
+                assert set(r['arms']) == set(ref['arms'])
+                for arm, z in r['arms'].items():
+                    ties(r, arm)
+                    if mode in ('full', 'F1', 'prefix'):
+                        prev = old[s, mode, n]['arms'][arm]
+                        diff.append(max(abs(x-y) for x, y in zip(prev['values'], z['values'])))
+                        assert z['target'] == prev['target']
+                if mode == 'frozen' and r['event']:
+                    assert r['away_changed'] == r['away_delta'] == 0
+                if short:
+                    for z in r['pair']['layers'].values():
+                        col = z['col']
+                        if not any(col):
+                            assert z['width'] == 0 and z['peak'] is None
+                            continue
+                        i = col.index(max(col))
+                        low = max([j for j in range(i) if col[j] < col[i]/2], default=-1)
+                        high = min([j for j in range(i+1, 15) if col[j] < col[i]/2], default=15)
+                        assert z['width'] == high-low-1 and z['peak'] == i
+                if mode in ('match', 'wide_match', 'gap'):
+                    ref = d[s, 'wide' if mode == 'wide_match' else 'prefix', n]
+                    assert r['input_sha'] == d[s, 'prefix', 'clean']['input_sha']
+                    assert r['source_sha'] == ref['input_sha']
+                    if mode == 'gap':
+                        assert r['clip']['gaps'] == ref['clip']['center']
+                        assert r['clip']['gaps_all'] == ref['clip']['unique']
+                    else:
+                        assert r['clip']['sign'] == ref['clip']['sign']
+                else:
+                    assert r['input_sha'] == d[s, orig, n]['input_sha']
+    assert max(diff) < 1e-6
+    lines = ['## 第六次 §3.2：同機重算', '',
+             f'原三畫法對前次逐候選最大絕對差 {max(diff):.3g}，取早目標入選逐列一致。'
+             '下表 N/SHA 為列數與不同輸入數，逐列與去重統計相同；正常列報目標誤選。']
+
+    def header(fields):
+        lines.extend(['', '|'+fields+'|', '|'+'---|'*(fields.count('|')+1)])
+
+    def row(*args):
+        lines.append('|'+'|'.join(map(str, args))+'|')
+
+    header('畫法|條件|臂|N/SHA|並列|早|晚|最不利|最有利|均勻期望|點 AP|超點|段|正常 %')
+    names = ['clean', 'shift', 'double', 'jump', 'drift']
+    for mode in MODES:
+        short = mode in MODES[:2]
+        for n in (['event', 'clean', 'roll', 'thick', 'noaa'] if short else names):
+            g = [r for (_, m, k), r in d.items() if m == mode and
+                 (r['event'] if n == 'event' else k == n)]
+            count = len({r['input_sha'] for r in g})
+            assert count == len(g) == (72 if n == 'event' else 6)
+            for arm in ARMS if short else [B0]:
+                z = [r['arms'][arm] for r in g]
+                vals = [sum(x) for x in zip(*(ties(r, arm) for r in g))]
+                fp = sum(x['fp'] for x in z)
+                row(mode, n, arm, f'{len(g)}/{count}', *vals[:-1], f'{vals[-1]:.3f}',
+                    f"{st.mean(x['ap'] for x in z):.4f}" if g[0]['event'] else '—',
+                    fp, sum(x['runs'] for x in z), f"{100*fp/sum(x['normal'] for x in z):.2f}")
+    lines.extend(['', '### 配對半高寬（欄）；差為 L12 減 L3，末欄為重擬合差減固定差'])
+    header('寬|N|重擬合 L3|L12|差|固定 L3|L12|差|差的改變')
+    for w in (*WIDTHS, 'all', '事後：固定未超界'):
+        values = []
+        for mode in MODES[:2]:
+            g = [r for (s, m, n), r in d.items() if m == mode and r['event']
+                 and (w == 'all' or w == r['b']-r['a'] or
+                      (w == '事後：固定未超界' and not d[s, 'frozen', n]['clip']['unique']))]
+            a, b = [st.mean(r['pair']['layers'][l]['width'] for r in g) for l in ('3', '12')]
+            values.extend((a, b, b-a))
+        row(w, len(g), *(f'{x:.3f}' for x in values+[values[2]-values[5]]))
+    for mode in MODES[:2]:
+        g = [r for (_, m, _), r in d.items() if m == mode and r['event']]
+        lines.extend(['', f"{mode}：未交集圖有像素改變 {sum(r['away_changed'] > 0 for r in g)}/72，"
+                      f"未交集圖讀出最大絕對差 {max(r['away_delta'] for r in g):.6g}；"
+                      f"中心圖超界 {sum(r['clip']['center'] for r in g)} 點。"])
+    lines.extend(['', '### 超界取樣；每條件 6 條，中心分母 1440，唯一分母 51480，含重疊分母 201600'])
+    header('畫法|條件|中心超界|全段唯一超界|含重疊超界|中心斷線|全段唯一斷線')
+    for mode in MODES[2:]:
+        for n in names:
+            row(mode, n, *(sum(d[s, mode, n]['clip'][k] for s in range(6))
+                           for k in ('center', 'unique', 'total', 'gaps', 'gaps_all')))
+    lines.extend(['', f"後續共 {len(d)} 次，計分合計 {sum(r['seconds'] for r in d.values()):.1f} s，"
+                  f"GPU allocated 峰值 {max(r['peak'] for r in d.values())/2**30:.2f} GiB。"])
+    return '\n'.join(lines)+'\n'
 
 
 def read():
@@ -138,7 +255,8 @@ if __name__ == '__main__':
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
     output = ROOT/'TABLES.md'
-    result = build(read())
+    data = read()
+    result = build(data)+'\n'+review6(data)
     if args.check:
         assert result == output.read_text()
         print('OK')

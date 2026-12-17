@@ -1,0 +1,66 @@
+{
+  "future_replacement_path": "review6_future_replacement.json",
+  "future_replacement_sha256": "4c04b811e0d9e6985d6a000d0ce9378942fd3f7a72d80e3dc8f1b9464dfbda79",
+  "source_sha256": {
+    "approval.py": "7415dff576f7a0c701743c799b6e3fbe5f7920e9238bdcfc902a46e75066f75c",
+    "cohort.csv": "814c21a00f2e4629532e3645ca527ee09e9bd34c6428a441f83ddacd6cd4e047",
+    "config.json": "8c0448941c3b70da2f76ac178f33c674385dcafa3e51f5a5bd5304e96cd39f18",
+    "future_replacement_gpu.py": "22b988b6da5c6bb42b6dfc46d09753eb5712c0b14ead98723b58e97645bdd672",
+    "logic.py": "1474474989c9fa544ed3527044775125b168a9b6a1dc72fbe00b387119fdac01",
+    "module:B0": "b52a404c3994eb7f9884b4ba2794ed8ff7a905c96789a2e957da80dc71fa31a3",
+    "module:cells": "d8b3d77c5875c5d168dcc1e903e609fde378e84b6a412114efe9d70bea33d981",
+    "module:encode_s7_tokens": "8f02eb0209c4f5edf9c73649faf0afded65b4e31b856dbaf675d59f7c2673d67",
+    "module:period": "3d4bf5aebca65ccdf973d1d8aca98a4b3748570021e174af503665202ff8ba2b",
+    "module:prefix": "9a3d085909110ba3dff9f210165d41c68350756a926455da83bed94ad0464653",
+    "module:visual": "f4d74b2ae9dc312ae33051aa7a377f35b0c6749699a80f8fd0de97f978b5af96",
+    "online_contracts.py": "0149ffb0178556acd22918a57b32aa1773ccbe3933b933e3dc10fb6d1b4f710d",
+    "online_report.py": "f913cc411b7edd69359dfba80590d1ffa4139e9c7c0fed7ca3e089d78ef80ab7",
+    "run_online.py": "22623a2f25ea5df876bd3eafebab9d8ba15d3b08b689fba3185d0b1dbb7fa0a1",
+    "run_preflight.py": "b011e3ba0b301aa54fe5893f1e79d84ecd4193735c83c7e8b4828237f2b223e7",
+    "synthetic_fixture.py": "26384acb82a15a8c609e54b8dcb2277e8a3002461113e9d8d6c7c7e519d9d57a"
+  },
+  "validated": {
+    "TSBADU::780_YAHOO_id_230_Synthetic_tr_500_1st_893": {
+      "as_of": [
+        959,
+        1199
+      ],
+      "causal_arms": [
+        "F1_Ccross_Rcross_K16",
+        "F1_Ccross_Rcross_K256",
+        "F1_Ccross_Rcross_K3",
+        "F1_Ccross_Rcross_K64",
+        "F1_Cself_Rcross_K3"
+      ]
+    },
+    "UCR2021::001_UCR_Anomaly_DISTORTED1sddb40_35000_52000_52620": {
+      "as_of": [
+        50099,
+        64919
+      ],
+      "causal_arms": [
+        "F1_ALL",
+        "F1_Ccross_Rcross_K16",
+        "F1_Ccross_Rcross_K256",
+        "F1_Ccross_Rcross_K3",
+        "F1_Ccross_Rcross_K64",
+        "F1_Ccross_Rself_K16",
+        "F1_Ccross_Rself_K256",
+        "F1_Ccross_Rself_K3",
+        "F1_Ccross_Rself_K64",
+        "F1_Cself_Rcross_K16",
+        "F1_Cself_Rcross_K256",
+        "F1_Cself_Rcross_K3",
+        "F1_Cself_Rcross_K64",
+        "F1_Cself_Rself_K1500",
+        "F1_Cself_Rself_K16",
+        "F1_Cself_Rself_K256",
+        "F1_Cself_Rself_K3",
+        "F1_Cself_Rself_K64",
+        "ppp_ALL"
+      ]
+    }
+  },
+  "version": "review6-approval-v1",
+  "weights_sha256": "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba"
+}
