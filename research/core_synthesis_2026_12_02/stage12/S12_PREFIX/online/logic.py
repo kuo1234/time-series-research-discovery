@@ -11,6 +11,21 @@ def release_times(starts):
     return np.asarray(starts, dtype=np.int64) + WINDOW - 1
 
 
+def nms_decision_times(starts, suppression_distance=120):
+    """Latest release needed to finalize strict-distance NMS on the 60-point grid."""
+    distance = int(suppression_distance)
+    if distance < 0:
+        raise ValueError("suppression distance must be nonnegative")
+    lookahead = 0 if distance == 0 else ((distance - 1) // STRIDE) * STRIDE
+    return release_times(starts) + lookahead
+
+
+def cross_source_status(self_only, donor_counts):
+    if self_only:
+        return "not_piloted_self_only"
+    return "unavailable_balanced_capacity" if donor_counts is None else "tested"
+
+
 def window_layout(length, train_end):
     starts = np.arange(0, int(length) - WINDOW + 1, STRIDE, dtype=np.int64)
     prefix = np.flatnonzero(starts + WINDOW <= int(train_end))
@@ -29,11 +44,29 @@ def source_balanced_counts(group_ids, available, k, target_group=None):
     k = int(k)
     if not groups or k < 1:
         return None
-    q, r = divmod(k, len(groups))
-    wanted = {g: q + int(i < r) for i, g in enumerate(groups)}
-    if any(wanted[g] > int(available.get(g, 0)) for g in groups):
-        return None
-    return wanted
+    for n_groups in range(min(k, len(groups)), 0, -1):
+        q, r = divmod(k, n_groups)
+        eligible = [
+            group for group in groups
+            if max(0, int(available.get(group, 0))) >= q
+        ]
+        extra = [
+            group for group in eligible
+            if max(0, int(available.get(group, 0))) >= q + 1
+        ]
+        if len(eligible) < n_groups or len(extra) < r:
+            continue
+        selected_extra = set(extra[:r])
+        selected = sorted(selected_extra) + [
+            group for group in eligible
+            if group not in selected_extra
+        ][:n_groups - r]
+        if len(selected) == n_groups:
+            return {
+                group: q + int(group in selected_extra)
+                for group in sorted(selected)
+            }
+    return None
 
 
 def calibration(prefix_scores):

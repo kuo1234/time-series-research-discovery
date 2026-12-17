@@ -254,3 +254,9 @@
 - `ZR` 的 W6 權重實測 20.56%–26.17%；`ZR` 與預先納入的固定 `Z75`（B0:W6=75:25）有 10/11 條完整候選窗起點及排序一致，兩者均命中 3/11。報告以 Z75 作固定配重對照；這只能說明此 11 條上未見自適應 KS 超越固定 25% 的命中增益，不能判定一般效力。
 - `out/manifest.json` 增列 `calibration.py` SHA `f0907d506baa35da5c2b5259b9715ebf0a5a6e2499dba8b9442e28732d383957`、`evalx.py` SHA `e4e5e9fed8a568b28f736f121b640f9766d646754b428ee12bfa7318b65b7ce4`、E==1/main/B0-W6/11 ID 資料身份與既有 archive/events/points SHA；`manifest_writer_sha256` `ca6c36b7a1ae4f05329bb7d873841ef55226932afd1e498935a3e88203fbc3b0`。因本機缺原始 `points.f64`，只補 provenance、不重播計分，results／weights／summary 三個 CSV 雜湊保持不變。manifest SHA `39f1e95b4cdd443598c472b41daec7274d2c3179b2ef4217f942e1a5a4dd4f50`；報告 SHA `31cff06f2b845e8d617c460ec568eeabf5af2d1d586610ecb7a7c8b5eb34f2de`。
 - `python3 -B test_calibration.py` 8/8 通過；`py_compile` 通過。無 GPU、無新指標、未讀取 E0 標籤。
+
+## 2026-12-17 線上 PREFIX Review 4 計畫修訂（後續 GPU 前凍結）
+- `ONLINE_PLAN.md` §7、`online/config.json`、`ARMS.md` 補上 donor 容量與最大可行均衡子集、配額／seed／不放回規則、不可行格與無全段 B0 fallback、逐窗發布／stitch／NMS 決策時間及 future-replacement contract。最長 E1 目標的 metadata 容量為 5、352、5、580、55、63、5、80 窗；K=3 配 3 組各 1、K=16 八組各 2、K=64 五組 13/13/13/13/12、K=256 五組 52/51/51/51/51、cross K=1500 不可行。
+- `logic.py` 增加固定 stride/嚴格距離 NMS decision release 時計；`test_online.py` 增加實際 metadata 配額、未來資料替換後已發布分數／校準不變、NMS 時刻及 self-only gate 狀態測試，共 11/11 通過。`run_preflight.py` 修正 donor token 重複 concatenate 及 self-only 空 donor，記錄 `logic.py` provenance，並擴充 wrapper 以可鎖定執行 K=1500 self-only／K=256 cross 成本試跑；尚未啟動新 GPU。
+- Frozen `online/config.json` SHA-256：`8c0448941c3b70da2f76ac178f33c674385dcafa3e51f5a5bd5304e96cd39f18`。
+- 前一個 K=16 preflight 是修訂前單序列無標籤成本結果，仍有效但不取代本次最高可行 K gate。完成新 gate 前不啟動 109 條正式 E1 或 synthetic scoring；E0 標籤保持封存。

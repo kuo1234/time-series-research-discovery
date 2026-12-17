@@ -10,10 +10,12 @@ input.
 N is fixed at F1 (each W240 query window receives its own detrend/min-max before
 rendering). The four C×R cells are kept at each K: C fits PCW statistics on
 either the target's own prefix windows or leave-one-source-group-out donor
-prefix windows; R uses the matching self-prefix or cross-source prefix reference
-bank. K is 3, 16, 64, 256, and `min(available,1500)`. A cell is marked
-unavailable when its self prefix cannot supply K or its query has fewer than
-three legal references; it is not silently shrunk to another K.
+prefix windows; R uses the matching self-prefix or the same cross-source prefix
+bank. K is 3, 16, 64, 256, and up to 1,500 self-prefix windows. Cross-source K
+uses the largest feasible balanced subset of sorted donor groups. The longest
+target supports K=3 on 3 groups, K=16 on all 8, K=64/256 on 5, and no balanced
+K=1,500 donor assignment. Per-target capacity is recomputed from frozen
+metadata. An unavailable cell is not silently shrunk to another K.
 
 The self-reference pool contains only windows fully inside `[0, train_end)`;
 K references are sampled uniformly with the fixed seed. Prefix queries use only
@@ -29,11 +31,23 @@ threshold is the prefix 99th percentile after median/IQR calibration (std,
 then 1, is the frozen scale fallback). Test-stream scores never update the
 threshold. A query-window score is published only at `start+239`.
 
-Cross-source donor windows are sampled equally across eligible donor groups,
-with seed 20271217; the target's entire source group is excluded. The donor
-selection is a cached, label-blind prefix token bank. The synthetic target has a
-generated event and uses only E1 donor prefixes; it is a mechanism smoke test,
-not an independent real-data confirmation.
+Cross-source donor windows use seed 20271217, without replacement. For each
+group, the first lexical donor series with enough legal prefix windows is used;
+the target's entire source group is excluded. Quotas and selected starts are
+saved per target/K. Insufficient capacity makes the cell unavailable; it never
+falls back to full-data B0/fff, fills missing scores with zero, or borrows future
+windows. The donor bank is label-blind. The synthetic target has a generated
+event and uses only E1 donor prefixes; it is a mechanism smoke test, not an
+independent real-data confirmation.
+
+The live policy publishes a window-level threshold decision at `start+239`;
+it does not point-stitch scores or apply global NMS. Any optional point stitch
+waits until every contributing window has released. NMS120 remains retrospective
+only; if tested as a live variant, a start `s` decision waits for the `s+60`
+competitor and is published no earlier than `s+299`. No decision is backdated.
+The CPU future-replacement contract changes all raw points after an as-of time
+and verifies already released F1 windows are unchanged; this is a causal
+contract test, not a GPU end-to-end benchmark.
 
 ## First execution gate
 
