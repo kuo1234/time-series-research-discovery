@@ -259,4 +259,4 @@
 - `ONLINE_PLAN.md` §7、`online/config.json`、`ARMS.md` 補上 donor 容量與最大可行均衡子集、配額／seed／不放回規則、不可行格與無全段 B0 fallback、逐窗發布／stitch／NMS 決策時間及 future-replacement contract。最長 E1 目標的 metadata 容量為 5、352、5、580、55、63、5、80 窗；K=3 配 3 組各 1、K=16 八組各 2、K=64 五組 13/13/13/13/12、K=256 五組 52/51/51/51/51、cross K=1500 不可行。
 - `logic.py` 增加固定 stride/嚴格距離 NMS decision release 時計；`test_online.py` 增加實際 metadata 配額、未來資料替換後已發布分數／校準不變、NMS 時刻及 self-only gate 狀態測試，共 11/11 通過。`run_preflight.py` 修正 donor token 重複 concatenate 及 self-only 空 donor，記錄 `logic.py` provenance，並擴充 wrapper 以可鎖定執行 K=1500 self-only／K=256 cross 成本試跑；尚未啟動新 GPU。
 - Frozen `online/config.json` SHA-256：`8c0448941c3b70da2f76ac178f33c674385dcafa3e51f5a5bd5304e96cd39f18`。
-- 前一個 K=16 preflight 是修訂前單序列無標籤成本結果，仍有效但不取代本次最高可行 K gate。完成新 gate 前不啟動 109 條正式 E1 或 synthetic scoring；E0 標籤保持封存。
+- 前一個 K=16 preflight 是修訂前單序列無標籤成本結果；後續程式稽核發現 `Cself/Rcross` reference IDs 誤指 self bank，該臂 score SHA 與 `Cself/Rself` 相同。舊檔保留，只作部分 encoder/self-fit 成本參考，不作 factorial 或 R-cross 證據；後續 K=256 cross gate 使用修正索引。完成新 gate 前不啟動 109 條正式 E1 或 synthetic scoring；E0 標籤保持封存。

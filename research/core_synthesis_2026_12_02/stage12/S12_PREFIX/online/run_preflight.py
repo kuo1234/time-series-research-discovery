@@ -108,6 +108,14 @@ def combine_token_batches(batches):
     return np.concatenate(batches, axis=0) if batches else None
 
 
+def reference_bank_ids(k, include_cross):
+    k = int(k)
+    banks = {"self": np.arange(k, 2 * k, dtype=np.int64)}
+    if include_cross:
+        banks["cross"] = np.arange(2 * k, 3 * k, dtype=np.int64)
+    return banks, (3 if include_cross else 2) * k
+
+
 def score_query_range(features, joint_starts, reference_ids, start, stop):
     import prefix as prefix_impl
 
@@ -229,34 +237,33 @@ def run(out_dir, k=K_PILOT, self_only=False):
     donor_tokens = combine_token_batches(donor_batches)
     donor_encode_seconds = time.perf_counter() - t0
 
-    ref_ids = np.arange(k, dtype=np.int64)
     self_bank_tokens = np.asarray(target_tokens[self_ids]).copy()
-    target_offset = 2 * k
     shifted_donor_starts = len(x) + WINDOW + np.arange(k, dtype=np.int64) * WINDOW
     test_start = int(test_ids[0])
     arm_records = {}
     t0 = time.perf_counter()
+    r_banks, target_offset = reference_bank_ids(k, include_cross=not self_only)
     c_cells = (("self", self_bank_tokens),) if self_only else (
         ("self", self_bank_tokens), ("cross", donor_tokens)
     )
-    r_cells = (("self", np.arange(k, 2 * k, dtype=np.int64)),) if self_only else (
-        ("self", np.arange(k, 2 * k, dtype=np.int64)),
-        ("cross", ref_ids),
-    )
+    r_cells = tuple(r_banks.items())
     for c_name, fit_tokens in c_cells:
         c_started = time.perf_counter()
         fit_starts = self_starts if c_name == "self" else shifted_donor_starts
-        combined_tokens = np.concatenate(
-            [fit_tokens, self_bank_tokens, np.asarray(target_tokens)],
-            axis=0,
-        )
+        token_batches = [fit_tokens, self_bank_tokens]
+        start_batches = [fit_starts, self_starts]
+        if not self_only:
+            token_batches.append(donor_tokens)
+            start_batches.append(shifted_donor_starts)
+        token_batches.append(np.asarray(target_tokens))
+        start_batches.append(starts)
+        combined_tokens = np.concatenate(token_batches, axis=0)
+        current_starts = np.concatenate(start_batches)
         feat_path = scratch_dir / f"features_{c_name}.npy"
         features = v.prefix_pcw(combined_tokens, k, feat_path, "cuda")
         pcw_fit_seconds = time.perf_counter() - c_started
         del combined_tokens
         for r_name, references in r_cells:
-            # Rebuild starts because C's fit-source positions occupy the first K slots.
-            current_starts = np.concatenate([fit_starts, self_starts, starts])
             readout_started = time.perf_counter()
             prefix_scores = score_query_range(
                 features, current_starts, references, target_offset,

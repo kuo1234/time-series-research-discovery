@@ -17,7 +17,7 @@ from logic import (
     top_fraction_indices,
     window_layout,
 )
-from run_preflight import combine_token_batches
+from run_preflight import combine_token_batches, reference_bank_ids
 
 
 class OnlinePrefixContractTests(unittest.TestCase):
@@ -29,6 +29,16 @@ class OnlinePrefixContractTests(unittest.TestCase):
         np.testing.assert_array_equal(combined[:2], first)
         np.testing.assert_array_equal(combined[2:], second)
         self.assertIsNone(combine_token_batches([]))
+
+    def test_self_and_cross_reference_banks_have_distinct_joint_indices(self):
+        banks, target_offset = reference_bank_ids(3, include_cross=True)
+        np.testing.assert_array_equal(banks["self"], [3, 4, 5])
+        np.testing.assert_array_equal(banks["cross"], [6, 7, 8])
+        self.assertEqual(target_offset, 9)
+        self_only, self_target_offset = reference_bank_ids(3, include_cross=False)
+        self.assertEqual(set(self_only), {"self"})
+        np.testing.assert_array_equal(self_only["self"], [3, 4, 5])
+        self.assertEqual(self_target_offset, 6)
 
     def test_window_scores_publish_only_at_complete_window_end(self):
         np.testing.assert_array_equal(release_times([0, 60, 120]), [239, 299, 359])

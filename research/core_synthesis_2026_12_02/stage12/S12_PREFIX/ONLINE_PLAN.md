@@ -96,3 +96,5 @@ Part V 離線全量固定在 kuo 執行：`PREREG_S12_FUSE_V.md` §2 要求新�
 ### 執行順序修訂
 
 再跑任何 GPU 前，先通過 donor 配額、未來資料替換、window release／NMS decision 時刻、單窗／整批 parity 測試。隨後在共用 `resource.lock` 下，於最長 E1 目標先以 self-only `K=1,500` 測最大自有前綴成本，並以最大可行 cross-source `K=256` 測 donor-bank 成本；完整記錄 RAM/GPU 峰值、時間、選樣及 SHA。未驗證全部 K 前不啟動 109 條全量分析；若任一 max-K 資源 gate 失敗，依實測縮到可行的已預定 K／cell，保留不可行格與原因。E0 標籤仍封存。
+
+**K=16 舊 pilot 的解讀更正（Review 4 後續程式稽核）**：其 `Cself/Rcross` reference IDs 誤指到 self bank，該臂 score SHA 與 `Cself/Rself` 相同；舊報告只保留 encoder／self-fit 的成本參考，不作 C×R factorial、R-cross 或 donor-readout 證據。後續 K=256 gate 使用修正後的獨立 self/cross bank 索引。
