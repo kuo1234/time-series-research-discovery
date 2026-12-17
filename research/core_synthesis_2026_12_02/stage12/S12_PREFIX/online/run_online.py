@@ -421,8 +421,13 @@ def score_target(
                 f"self_prefix_windows_{len(prefix_ids)}_lt_K_{k}"
                 if len(prefix_ids) < k else "self_bank_not_built"
             ),
-            "cross": "balanced_donor_capacity_unavailable",
+            "cross": (
+                "not_run_by_design: K=1500 is self-only (config.factorial.K, "
+                "ONLINE_PLAN §4/§7); donor capacity was not evaluated"
+                if requested == 1500 else "balanced_donor_capacity_unavailable"
+            ),
         }
+        design_status = "not_run_by_design" if requested == 1500 else "unavailable"
 
         for c_name in ("self", "cross"):
             if c_name not in banks:
@@ -433,7 +438,7 @@ def score_target(
                             "actual_K": k,
                             "C": c_name,
                             "R": r_name,
-                            "status": "unavailable",
+                            "status": design_status if c_name == "cross" else "unavailable",
                             "reason": f"C_{c_name}: {unavailable_reason[c_name]}",
                         }
                 continue
@@ -441,14 +446,17 @@ def score_target(
             fit_tokens, fit_starts = banks[c_name]
             # Concatenation order [fit | self? | cross? | target]; every offset is
             # derived from the actual segment lengths (Review 5 §4.1).
-            segments = [(f"fit_{c_name}", fit_starts, bank_sources[c_name])]
+            segments = [(f"fit_{c_name}", fit_starts, bank_sources[c_name], fit_tokens)]
             token_batches = [fit_tokens]
             for bank_name in ("self", "cross"):
                 if bank_name in banks:
                     token_batches.append(banks[bank_name][0])
-                    segments.append((bank_name, banks[bank_name][1], bank_sources[bank_name]))
+                    segments.append((
+                        bank_name, banks[bank_name][1], bank_sources[bank_name],
+                        banks[bank_name][0],
+                    ))
             token_batches.append(np.asarray(target_tokens))
-            segments.append(("target", starts, row["id"]))
+            segments.append(("target", starts, row["id"], target_tokens))
             reference_ids, target_offset = joint_reference_layout(len(fit_starts), banks)
             test_query_start = target_offset + int(test_ids[0])
             test_query_stop = target_offset + len(starts)
@@ -456,6 +464,11 @@ def score_target(
             current_starts = np.concatenate([item[1] for item in segments])
             if len(combined_tokens) != len(current_starts):
                 raise AssertionError("token and start concatenations differ in length")
+            # Data digest: every segment's tokens sit exactly where the layout says.
+            layout_ledger = source_ledger(
+                segments, current_starts, {}, target_offset, test_query_stop,
+                joint_tokens=combined_tokens,
+            )
             feature_path = scratch_dir / f"features_{k}_{c_name}.npy"
             features = visual.prefix_pcw(combined_tokens, len(fit_starts), feature_path, "cuda")
             del combined_tokens
@@ -468,15 +481,18 @@ def score_target(
                             "actual_K": k,
                             "C": c_name,
                             "R": r_name,
-                            "status": "unavailable",
+                            "status": design_status if r_name == "cross" else "unavailable",
                             "reason": f"R_{r_name}: {unavailable_reason[r_name]}",
                         }
                     continue
                 refs = reference_ids[r_name]
                 ledger = source_ledger(
-                    segments, current_starts, {r_name: refs},
+                    [item[:3] for item in segments], current_starts, {r_name: refs},
                     target_offset, test_query_stop,
                 )
+                ledger["segment_token_sha256"] = {
+                    seg["name"]: seg["token_sha256"] for seg in layout_ledger["segments"]
+                }
                 ledger["fit_index_range"] = [0, int(len(fit_starts))]
                 prefix_scores = score_query_range(
                     features, current_starts, refs,
@@ -558,7 +574,8 @@ def score_target(
     return record, arrays
 
 
-def source_signature(config, weight_sha, cost_gate_sha256, prefix, cells, visual, enc, period):
+def source_signature(config, weight_sha, cost_gate_sha256, prefix, cells, visual, enc, period,
+                     approval=None):
     files = {
         "cohort.csv": COHORT,
         "config.json": CONFIG,
@@ -579,14 +596,15 @@ def source_signature(config, weight_sha, cost_gate_sha256, prefix, cells, visual
         "sha256": {key: file_sha(path) for key, path in files.items()},
         "weight_sha256": weight_sha,
         "cost_gate_sha256": cost_gate_sha256,
+        **({"future_replacement_approval": approval} if approval else {}),
         "cohort_sha256": config["cohort_sha256"],
         "source_index_sha256": config["source_index_sha256"],
     }
 
 
-def run(out_dir, lock_held=False, gates=None):
+def run(out_dir, lock_held=False, gates=None, evidence=None):
     if lock_held:
-        _run_locked(out_dir, gates)
+        _run_locked(out_dir, gates, evidence)
         return
     lock_path = HERE / "resource.lock"
     with lock_path.open("a") as lock:
@@ -594,10 +612,26 @@ def run(out_dir, lock_held=False, gates=None):
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError as exc:
             raise RuntimeError("online resource.lock is busy") from exc
-        _run_locked(out_dir, gates)
+        _run_locked(out_dir, gates, evidence)
 
 
-def _run_locked(out_dir, gate_dirs=None):
+def check_evidence(evidence, weight_sha):
+    """Review 6: re-validate the future-replacement evidence on every start/resume."""
+    from approval import current_sources, verify_approval
+
+    if evidence is None:
+        raise RuntimeError("future-replacement approval is required (no evidence, no run)")
+    fr_path, approval_path = map(Path, evidence)
+    approval_sha = verify_approval(
+        approval_path, fr_path, weights_sha=weight_sha, sources=current_sources()
+    )
+    return {
+        "approval_sha256": approval_sha,
+        "future_replacement_sha256": file_sha(fr_path),
+    }
+
+
+def _run_locked(out_dir, gate_dirs=None, evidence=None):
     config = json.loads(CONFIG.read_text())
     rows = read_cohort(config)
     if any(row["E"] != "1" for row in rows):
@@ -640,6 +674,7 @@ def _run_locked(out_dir, gate_dirs=None):
     _, _, _, model, preprocess, _, _, weight_sha, gate = enc.load_encoder(args)
     if weight_sha != gates["self"]["weights_sha256"]:
         raise RuntimeError("loaded encoder weights differ from the inspected cost gates")
+    approval = check_evidence(evidence, weight_sha)
     signature = source_signature(
         config,
         weight_sha,
@@ -652,6 +687,7 @@ def _run_locked(out_dir, gate_dirs=None):
         visual,
         enc,
         period,
+        approval,
     )
     manifest = open_manifest(out_dir, signature)
     if manifest.get("status") == "COMPLETE":
@@ -765,6 +801,8 @@ def parse_args(argv=None):
     parser.add_argument("--lock-held", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--self-gate", type=Path, default=HERE / "out/review4_k1500_self")
     parser.add_argument("--cross-gate", type=Path, default=HERE / "out/review4_k256_cross")
+    parser.add_argument("--future-replacement", type=Path)
+    parser.add_argument("--approval", type=Path)
     args = parser.parse_args(argv)
     return args
 
@@ -779,7 +817,11 @@ def main():
         write_outputs(out_dir, manifest)
         return
     run(out_dir, lock_held=args.lock_held,
-        gates=(args.self_gate.resolve(), args.cross_gate.resolve()))
+        gates=(args.self_gate.resolve(), args.cross_gate.resolve()),
+        evidence=(
+            (args.future_replacement.resolve(), args.approval.resolve())
+            if args.future_replacement and args.approval else None
+        ))
 
 
 if __name__ == "__main__":

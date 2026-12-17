@@ -12,7 +12,14 @@ def release_times(starts):
 
 
 def nms_decision_times(starts, suppression_distance=120):
-    """Latest release needed to finalize strict-distance NMS on the 60-point grid."""
+    """Release + one look-ahead window: a LOWER BOUND only.
+
+    Valid only for a local pairwise rule (``s`` kept unless an adjacent window
+    within the strict distance outscores it). It is NOT a finalization time for
+    the global greedy NMS budget used by B0: a later score can flip an earlier
+    selection (Review 6 §4.2 counterexample). Global NMS stays retrospective;
+    the primary online p99 policy does not use this function.
+    """
     distance = int(suppression_distance)
     if distance < 0:
         raise ValueError("suppression distance must be nonnegative")

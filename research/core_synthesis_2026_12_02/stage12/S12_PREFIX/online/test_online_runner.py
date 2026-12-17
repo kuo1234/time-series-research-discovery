@@ -290,10 +290,11 @@ class OnlineRunnerTests(unittest.TestCase):
             ("cross", "self"),
             ("cross", "cross"),
         ):
-            self.assertEqual(
-                record["arms"][f"F1_C{c_name}_R{r_name}_K1500"]["status"],
-                "unavailable",
-            )
+            arm = record["arms"][f"F1_C{c_name}_R{r_name}_K1500"]
+            # Review 6 §4.2: K=1,500 cross is self-only by design, not a capacity verdict.
+            self.assertEqual(arm["status"], "not_run_by_design")
+            self.assertIn("not_run_by_design", arm["reason"])
+            self.assertNotIn("capacity_unavailable", arm["reason"])
 
     def test_score_target_handles_cross_bank_when_self_bank_is_unavailable(self):
         row = {

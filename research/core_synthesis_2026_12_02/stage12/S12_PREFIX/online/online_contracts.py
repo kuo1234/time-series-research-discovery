@@ -149,37 +149,52 @@ def group_capacities(rows):
     }
 
 
-def source_ledger(segments, joint_starts, reference_ids, query_start, query_stop):
+def _token_sha(tokens):
+    digest = hashlib.sha256()
+    tokens = np.asarray(tokens)
+    for start in range(0, len(tokens), 64):
+        digest.update(np.ascontiguousarray(tokens[start:start + 64]).view(np.uint8))
+    return digest.hexdigest()
+
+
+def source_ledger(segments, joint_starts, reference_ids, query_start, query_stop,
+                  joint_tokens=None):
     """Check every reference/query index against the segment it must come from.
 
-    ``segments``: ordered ``[(name, starts, source_id_or_ids)]`` exactly as
-    concatenated. Raises when a reference index falls outside its own bank or a
-    query outside the target segment. Returns a JSON-safe ledger.
+    ``segments``: ordered ``[(name, starts, source[, tokens])]`` exactly as
+    concatenated. Reference ids must equal the bank's complete index sequence
+    (no duplicates, no gaps; Review 6 §4.2); queries must stay in the target
+    segment. With ``joint_tokens`` the data digest of every joint slice must
+    equal the digest of the segment's own tokens. Raises on any mismatch.
     """
-    offsets, total = segment_layout([(name, len(starts)) for name, starts, _ in segments])
+    offsets, total = segment_layout([(seg[0], len(seg[1])) for seg in segments])
     joint_starts = np.asarray(joint_starts, dtype=np.int64)
     if len(joint_starts) != total:
         raise AssertionError("joint start vector length differs from the concatenated segments")
-    by_name = {name: (np.asarray(starts, dtype=np.int64), src) for name, starts, src in segments}
-    for name, (offset, length) in offsets.items():
-        if not np.array_equal(joint_starts[offset:offset + length], by_name[name][0]):
+    if joint_tokens is not None and len(joint_tokens) != total:
+        raise AssertionError("joint token array length differs from the concatenated segments")
+    entries = []
+    for seg in segments:
+        name, starts, src = seg[:3]
+        offset, length = offsets[name]
+        starts = np.asarray(starts, dtype=np.int64)
+        if not np.array_equal(joint_starts[offset:offset + length], starts):
             raise AssertionError(f"segment {name} starts are not where the layout says")
+        entry = {
+            "name": name, "offset": offset, "length": length, "source": src,
+            "starts_sha256": hashlib.sha256(np.ascontiguousarray(starts).view(np.uint8)).hexdigest(),
+        }
+        if joint_tokens is not None and len(seg) > 3:
+            own = _token_sha(seg[3])
+            if own != _token_sha(joint_tokens[offset:offset + length]):
+                raise AssertionError(f"segment {name} token data differ from the joint slice")
+            entry["token_sha256"] = own
+        entries.append(entry)
     t0, tn = offsets["target"]
     if not (t0 <= query_start <= query_stop <= t0 + tn):
         raise AssertionError("query range leaves the target segment")
     ledger = {
-        "segments": [
-            {
-                "name": name,
-                "offset": offsets[name][0],
-                "length": offsets[name][1],
-                "source": src,
-                "starts_sha256": hashlib.sha256(
-                    np.ascontiguousarray(np.asarray(starts, dtype=np.int64)).view(np.uint8)
-                ).hexdigest(),
-            }
-            for name, starts, src in segments
-        ],
+        "segments": entries,
         "query_index_range": [int(query_start), int(query_stop)],
         "query_start_range": (
             [int(joint_starts[query_start]), int(joint_starts[query_stop - 1])]
@@ -189,8 +204,11 @@ def source_ledger(segments, joint_starts, reference_ids, query_start, query_stop
     for bank, ids in reference_ids.items():
         offset, length = offsets[bank]
         ids = np.asarray(ids, dtype=np.int64)
-        if len(ids) != length or ids.min() < offset or ids.max() >= offset + length:
-            raise AssertionError(f"reference ids for {bank} leave the {bank} segment")
+        if not np.array_equal(np.sort(ids), np.arange(offset, offset + length)) \
+                or len(np.unique(ids)) != len(ids):
+            raise AssertionError(
+                f"reference ids for {bank} are not the complete, duplicate-free {bank} segment"
+            )
         ledger[f"ref_{bank}_index_range"] = [int(ids.min()), int(ids.max()) + 1]
     return ledger
 
