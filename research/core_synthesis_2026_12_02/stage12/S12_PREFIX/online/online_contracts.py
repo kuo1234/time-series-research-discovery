@@ -115,6 +115,17 @@ def group_capacities(rows):
     }
 
 
+def joint_reference_layout(k, available_banks):
+    k = int(k)
+    ids = {}
+    offset = k
+    for name in ("self", "cross"):
+        if name in available_banks:
+            ids[name] = np.arange(offset, offset + k, dtype=np.int64)
+            offset += k
+    return ids, offset
+
+
 def validate_cost_gates(
     self_path,
     cross_path,

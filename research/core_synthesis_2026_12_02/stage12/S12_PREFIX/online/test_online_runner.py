@@ -295,6 +295,75 @@ class OnlineRunnerTests(unittest.TestCase):
                 "unavailable",
             )
 
+    def test_score_target_handles_cross_bank_when_self_bank_is_unavailable(self):
+        row = {
+            "id": "short-prefix-target",
+            "group": "target-group",
+            "E": "1",
+            "T": "1200",
+            "train_end": "600",
+        }
+        x = np.linspace(-1, 1, 1200, dtype=np.float32)
+        events = np.array([[720, 840]], dtype=np.int64)
+        fake_torch = SimpleNamespace(
+            cuda=SimpleNamespace(
+                empty_cache=lambda: None,
+                max_memory_allocated=lambda: 100,
+                max_memory_reserved=lambda: 200,
+            )
+        )
+
+        def encode(_x, starts, _model, _preprocess, _path):
+            return np.asarray(starts, dtype=np.float32)[:, None]
+
+        def score_range(features, joint_starts, refs, start, stop):
+            if not 0 <= start < stop <= len(joint_starts) == len(features):
+                raise ValueError("query range must be a nonempty subset of the view range")
+            return np.full(stop - start, float(np.sum(refs)))
+
+        selections = {
+            3: None,
+            16: [{"row": {"id": "donor", "group": "donor-group"}}],
+            64: None,
+            256: None,
+            1500: None,
+        }
+        with tempfile.TemporaryDirectory() as temp, patch(
+            "run_online.encode_f1", side_effect=encode
+        ), patch(
+            "run_online.donor_selections", return_value=(selections, {})
+        ), patch(
+            "run_online.score_query_range", side_effect=score_range
+        ), patch(
+            "run_online.donor_bank",
+            return_value=(
+                np.arange(16, dtype=np.float32)[:, None],
+                np.arange(16, dtype=np.int64) * 240 + 1440,
+                [{"id": "donor", "group": "donor-group"}],
+            ),
+        ), patch.dict(sys.modules, {"torch": fake_torch}):
+            record, _arrays = score_target(
+                row,
+                x,
+                events,
+                "label-sha",
+                "E1",
+                [row],
+                {},
+                None,
+                None,
+                None,
+                SimpleNamespace(
+                    prefix_pcw=lambda tokens, _fit, _path, _device: np.asarray(tokens)
+                ),
+                Path(temp),
+            )
+
+        cross_arm = record["arms"]["F1_Ccross_Rcross_K16"]
+        self.assertEqual(cross_arm["status"], "scored")
+        self.assertEqual(cross_arm["prefix_queries"], 7)
+        self.assertEqual(cross_arm["test_queries"], 7)
+
 
 if __name__ == "__main__":
     unittest.main()

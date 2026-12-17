@@ -30,13 +30,13 @@ from run_preflight import (
     encode_f1,
     file_sha,
     read_cohort,
-    reference_bank_ids,
     score_query_range,
 )
 from synthetic_fixture import generate as generate_synthetic
 from online_contracts import (
     clip_test_events,
     group_capacities,
+    joint_reference_layout,
     k_levels,
     labels_to_events,
     score_metrics,
@@ -250,9 +250,7 @@ def score_target(
                 ))
             continue
 
-        reference_ids, target_offset = reference_bank_ids(
-            k, include_cross="cross" in banks
-        )
+        reference_ids, target_offset = joint_reference_layout(k, banks)
         test_query_start = target_offset + int(test_ids[0])
         test_query_stop = target_offset + len(starts)
         test_starts = starts[test_ids]
