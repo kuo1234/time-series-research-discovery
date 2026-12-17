@@ -244,3 +244,8 @@
 - `S12_FUSE/V/eval_part_v.py`、`test_eval_part_v.py`、`EVAL.md`：依第四次審查 §1 實作前綴 p99、狀態分離（曾開標籤／目前階段）、首次開標籤的不可覆寫紀錄、分數總 SHA 綁定、雙軌池化、逐系統逐指標有效數與排除原因、明確判讀欄位。合成測試 7/7 通過（本機與 kuo）。
 - kuo dry-run（不讀標籤）：本機 store B0 對 release `values_sha256` **450/450** 相符；已完成分數 228/228 通過驗證；metadata SHA 通過。
 - 開標籤條件：runner 因缺 metadata 停止、manifest 為 scoring complete／450／labels_loaded=false／not_started，之後由主模型還原檔案並執行。
+
+## 2026-12-17 第四次審查後續（PREFIX 範圍揭露）
+- PREFIX `compare` 的帶標籤範圍更正為 6 個 E0 ID：005、013、026 NAB、147 MSL（遮罩校準路徑）及 531、534 SMAP（常數前綴路徑）；140 MSL 在該分支讀標籤前排除。更正 `METHOD.md`、`report.py` 與重建報告；原有帶標籤診斷只作範圍揭露，不作確認證據或選臂依據，不重跑 `compare`。
+- `collect.sh` 改為唯讀驗收既存 `calibration.json`／SHA，並移除遠端 `compare`。新增 `test_collect.sh` 驗證缺檔時 SSH 前 status 2 停止，以及完整 mock 收表無 compare 呼叫；hash check、`bash -n`、`report.py`／`reproduce_tables.py --check` 均通過。
+- Part V 僅保留 Owner／主模型 hold；overnight handoff 首段已明確標記不可動 runner、評估器、metadata／hold 檔。上述操作未讀 E0 標籤，亦未觸及 Part V 程式。

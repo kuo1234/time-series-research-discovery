@@ -1,3 +1,5 @@
+> **Owner gate｜Part V 暫停標籤評估。** Review 4 對 Part V 評估程式／執行流程的修正由 Owner／主模型控管；不得操作 runner、eval_part_v.py、評估 metadata 或其 hold 檔，也不得恢復 E0 標籤讀取。任何需改 Part V 條款或程式的工作先交 Owner 決定。本報告以下只記錄狀態與非 Part V 工作，不代表解除 hold。
+
 # Stage 12 夜間交接｜2026-12-17
 
 ## 截至 02:40 CST
@@ -113,3 +115,9 @@
 - **成本／資源判讀**：端到端 38.48 秒（模型載入 6.35 秒、目標 F1 encode 18.46 秒、C/R fit+score 12.36 秒），讀出 0.248–0.293 秒／千個 prefix+test scored windows。GPU peak allocated/reserved 為 1.205/1.451 GB，低於 0.25 fraction 上限；host peak RSS 9,709,992 KiB，結束後 MemAvailable 28.25 GB。13:12 查詢時 lab GPU 27 MiB 使用、45,481 MiB free、0% 利用率；共用 `resource.lock` 無持有者。此成本 gate 僅覆蓋 K=16 的單一最長序列，不代表五個 K 的全 cohort 成本或全量記憶體。
 - **產物／SHA**：`S12_PREFIX/online/out/preflight/preflight.json` SHA-256 `12ff25a5e8fc78e24239969ff91767572e0703e848eed52dd9dfe3fef4df3a7b`；`SHA256SUMS` `edc89a47aaf993ae62f45c79c4987daf20b39b63653caf4fc9862585173997ac`。lab 與本地副本 checksum 均通過。完整時間、各臂成本、donor 與來源 SHA 在 JSON；preflight 未讀 E1 標籤、未產生帶標籤結果，也未啟動 109 條正式分析或 synthetic fixture 評分。
 - **決策／下一步**：K=16 無標籤 preflight 通過，但目前只驗證單一最長序列與 K=16；正式五 K 的 109 條分析尚未啟動。先補齊最高 K／全 K 的資源成本判斷與可續跑正式 runner，再依同一 `resource.lock` 執行；仍限 E1／synthetic，不讀 E0 標籤。
+
+## 第四次審查後續（Luna｜非 Part V）
+
+- **PREFIX E0 更正**：`metrics.py compare` 的兩條讀標籤路徑共涉及六個 E0 ID：遮罩診斷 005／013／026 NAB、147 MSL；常數前綴更正 531／534 SMAP。140 MSL 在該路徑讀標籤前排除。已更正 `METHOD.md`、報告產生器及重建後的 `REPORT.md`；既有帶標籤產物只作範圍揭露，不重跑 compare、不作確認證據或選臂依據。
+- **唯讀收表**：`collect.sh` 現要求既存 `calibration.json` 與 `calibration.sha256` 並驗證雜湊；移除 SSH compare 呼叫。`test_collect.sh` 覆蓋缺檔時先於 SSH 以 status 2 停止，以及完整 mock 收表不呼叫 compare；校準檔與五項遠端輸出 SHA 均通過。此切片不讀取新標籤。
+- **Part V**：hold 仍有效；本報告開頭標示 Owner gate。此續記未操作 Part V runner、評估器或 hold 檔，未讀 E0 標籤。
