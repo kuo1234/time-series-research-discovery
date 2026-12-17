@@ -1,0 +1,43 @@
+{
+  "cohort_sha256": "814c21a00f2e4629532e3645ca527ee09e9bd34c6428a441f83ddacd6cd4e047",
+  "source_index_sha256": "d9a89ae686390b92609c0146dd11989e7ace57e0effa8a22be7f73eddc4091af",
+  "expected_e1_series": 109,
+  "expected_e1_groups": 9,
+  "window": 240,
+  "stride": 60,
+  "normalization": "F1 per-window detrend+min-max; use the complete query window only",
+  "window_score": "mean of the 225 B0 patch-map values",
+  "self_reference_pool": "all W240 windows fully contained in [0, train_end); deterministic uniform sample of K",
+  "query_windows": {
+    "calibration": "windows fully contained in [0, train_end)",
+    "test": "windows whose start >= train_end; straddling windows are omitted"
+  },
+  "factorial": {
+    "N": "F1 fixed",
+    "C": ["self-prefix", "cross-source-prefix"],
+    "R": ["self-prefix", "cross-source-prefix"],
+    "K": [3, 16, 64, 256, "all=min(available,1500)"]
+  },
+  "cross_source": {
+    "split": "leave-one-source-group-out",
+    "sampling": "group-balanced, fixed seed",
+    "seed": 20271217
+  },
+  "release": "window score available at start+239; never backfill",
+  "calibration": {
+    "fit": "valid prefix window scores only",
+    "location_scale": "median/IQR; std fallback when IQR=0; scale=1 if still zero",
+    "alert_threshold": "prefix 99th percentile of calibrated valid window scores",
+    "test_updates": false
+  },
+  "retrospective_diagnostic": "per-sequence top 1% test windows, explicitly non-deployment",
+  "gpu_memory_fraction": 0.25,
+  "minimum_mem_available_bytes": 6442450944,
+  "synthetic": {
+    "id": "SYNTHETIC::F1_online_period_shift_v1",
+    "seed": 20271217,
+    "length": 12000,
+    "train_end": 6000,
+    "event": [7200, 7440]
+  }
+}
