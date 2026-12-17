@@ -12,10 +12,15 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from approval import validate_future_replacement
 
 
 def build(fr_path):
     fr = json.loads(Path(fr_path).read_text())
+    historical = json.loads((HERE / "data/review6_approval.json").read_text())
+    validate_future_replacement(fr, weights_sha=historical["weights_sha256"],
+                                sources=historical["source_sha256"])
     with (HERE / "data" / "results.csv").open(newline="") as stream:
         v3 = {(r["id"], r["arm"]): r for r in csv.DictReader(stream) if r["source"] == "E1"}
     lines = ["# review-6 FR vs v3 (rebuilt by check_review6_fr.py)", "",

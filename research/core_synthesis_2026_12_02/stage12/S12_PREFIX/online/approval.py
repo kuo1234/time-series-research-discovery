@@ -24,6 +24,29 @@ FR_VERSION = "review6-future-replacement-v1"
 APPROVAL_VERSION = "review6-approval-v1"
 EMITTED_FIELDS = ("test", "test_alert_class", "test_reason", "test_refs")
 NEGATIVE_CONTROL = "fff_OFFLINE"
+SHORT = "TSBADU::780_YAHOO_id_230_Synthetic_tr_500_1st_893"
+LONG = "UCR2021::001_UCR_Anomaly_DISTORTED1sddb40_35000_52000_52620"
+TARGET_TIMES = {SHORT: (959, 1199), LONG: (50099, 64919)}
+
+
+def _design(target):
+    """Frozen FR fixture: #780 has only five complete prefix windows."""
+    base = "unavailable" if target == SHORT else "scored"
+    result = {"F1_ALL": base, "ppp_ALL": base, NEGATIVE_CONTROL: "scored"}
+    for c in ("self", "cross"):
+        for r in ("self", "cross"):
+            for k in (3, 16, 64, 256, 1500):
+                if k == 1500 and "cross" in (c, r):
+                    status = "not_run_by_design"
+                elif r == "cross" and (c == "cross" or k == 3):
+                    status = "scored"
+                else:
+                    status = base
+                result[f"F1_C{c}_R{r}_K{k}"] = status
+    return result
+
+
+DESIGN = {target: _design(target) for target in TARGET_TIMES}
 LOCAL_SOURCES = (
     "approval.py", "cohort.csv", "config.json", "future_replacement_gpu.py",
     "logic.py", "online_contracts.py", "online_report.py", "run_online.py",
@@ -90,13 +113,17 @@ def validate_future_replacement(report, *, weights_sha, sources=None,
     by_target = {}
     for item in targets:
         _require(isinstance(item, dict), "target entry is not an object")
-        by_target.setdefault(item.get("id"), []).append(item)
-    _require(len(by_target) == 2 and None not in by_target, "need exactly two targets")
+        _require(isinstance(item.get("id"), str), "invalid target id")
+        by_target.setdefault(item["id"], []).append(item)
+    _require(by_target.keys() == TARGET_TIMES.keys(), "unexpected target set")
     summary = {}
     for target_id, items in by_target.items():
         times = [item.get("as_of") for item in items]
-        _require(len(items) == 2 and len(set(times)) == 2,
-                 f"{target_id}: need two distinct as-of times")
+        _require(all(type(t) is int for t in times)
+                 and tuple(sorted(times)) == TARGET_TIMES[target_id],
+                 f"{target_id}: need two distinct prescribed as-of times")
+        design = DESIGN[target_id]
+        expected = {k for k, v in design.items() if v == "scored"}
         arm_sets = []
         for item in items:
             tag = f"{target_id}@{item.get('as_of')}"
@@ -107,30 +134,38 @@ def validate_future_replacement(report, *, weights_sha, sources=None,
                      f"{tag}: future replacement did not change the input")
             arms = item.get("arms")
             _require(isinstance(arms, dict), f"{tag}: arms missing")
-            causal = {k: a for k, a in arms.items() if a.get("causal") is True}
+            causal = {k: a for k, a in arms.items() if k != NEGATIVE_CONTROL}
             _require(causal, f"{tag}: no scored causal arm (empty set cannot pass)")
             if not legacy:
                 status = item.get("arm_status")
                 _require(isinstance(status, dict) and status, f"{tag}: arm_status missing")
+                _require(all(isinstance(v, dict) for v in status.values()), f"{tag}: invalid status")
                 scored = {k for k, v in status.items() if v.get("status") == "scored"}
                 _require(set(arms) == scored, f"{tag}: checked arms differ from scored arms")
+                _require({k: v.get("status") for k, v in status.items()} == design,
+                         f"{tag}: status differs from frozen design")
                 for name, value in status.items():
                     if value.get("status") != "scored":
                         _require(bool(value.get("reason")),
                                  f"{tag}: unavailable arm {name} has no reason")
-            for name, arm in causal.items():
+            _require(set(arms) == expected, f"{tag}: scored arms differ from design")
+            for name, arm in arms.items():
+                _require(isinstance(arm, dict) and arm.get("causal") is (name != NEGATIVE_CONTROL),
+                         f"{tag}: {name} has wrong causal role")
                 emitted = arm.get("emitted_identical")
-                _require(isinstance(emitted, dict) and set(emitted) == set(EMITTED_FIELDS),
+                _require(isinstance(emitted, dict) and set(emitted) == set(EMITTED_FIELDS)
+                         and all(type(v) is bool for v in emitted.values())
+                         and type(arm.get("calibration_identical")) is bool,
                          f"{tag}: {name} lacks the emitted-field comparison")
+                if name == NEGATIVE_CONTROL:
+                    continue
                 _require(all(v is True for v in emitted.values()),
                          f"{tag}: {name} changed an already emitted value")
                 _require(arm.get("calibration_identical") is True,
                          f"{tag}: {name} changed its prefix calibration")
             _require(any(a.get("later_windows_changed") is True for a in causal.values()),
                      f"{tag}: replacement had no effect on any later window")
-            control = arms.get(NEGATIVE_CONTROL)
-            _require(isinstance(control, dict) and control.get("causal") is False,
-                     f"{tag}: negative control missing")
+            control = arms[NEGATIVE_CONTROL]
             control_changed = not (
                 control.get("calibration_identical") is True
                 and all(v is True for v in (control.get("emitted_identical") or {}).values())

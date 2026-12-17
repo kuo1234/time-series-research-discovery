@@ -11,6 +11,7 @@ import csv
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import numpy as np
@@ -60,6 +61,17 @@ def good_report():
 
 
 class EvidenceTests(unittest.TestCase):
+    def setUp(self):
+        # Keep the small synthetic fixture independent of the real E1 contract.
+        for key, mapping in [
+            ("TARGET_TIMES", {"a": (10, 20), "b": (10, 30)}),
+            ("DESIGN", {i: {"F1_ALL": "scored", "fff_OFFLINE": "scored",
+                            "F1_Cself_Rself_K16": "unavailable"} for i in "ab"}),
+        ]:
+            mock = patch("approval." + key, mapping, create=True)
+            mock.start()
+            self.addCleanup(mock.stop)
+
     def check(self, report, **kw):
         return validate_future_replacement(report, weights_sha=W, sources=SOURCES, **kw)
 
