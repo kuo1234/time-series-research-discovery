@@ -70,9 +70,9 @@ PREFLIGHT_K=256 PREFLIGHT_OUT_DIR=out/review4_k256_cross bash run_preflight.sh
 The first tests the maximum self-only reference bank; the second tests the
 largest feasible cross-source factorial. `run_online.sh` validates both
 label-free manifests, their cohort/config/model hashes, donor quotas and four
-C×R arms before it reads any E1 label. It acquires `resource.lock`, waits for at
-least 20 GiB available host memory and an idle GPU, then starts the resumable run
-writes one checksummed score archive and record per series; use
+C×R arms before it reads any E1 label. It acquires `resource.lock` and starts
+without waiting on GPU processes or available host memory. Per-series score
+archives and records are checksummed; use
 `run_online.py --rebuild-only` to verify and rebuild the aggregate CSV/report.
 
 The synthetic fixture uses a deterministic period change from 24 to 48 points,

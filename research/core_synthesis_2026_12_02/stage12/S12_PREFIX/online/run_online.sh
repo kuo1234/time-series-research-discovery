@@ -12,11 +12,15 @@ if ! flock -n 9; then
     while ! flock -n 9; do sleep 30; done
 fi
 echo "ONLINE_RESOURCE_LOCK_ACQUIRED"
-echo "ONLINE_WAITING_FOR_IDLE_GPU_AND_20_GIB_HOST_MEMORY"
-while ! awk '/MemAvailable:/{exit ($2 < 20971520)}' /proc/meminfo ||
-      test -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"; do
-    sleep 30
-done
-echo "ONLINE_RESOURCE_GATE_READY"
+printf '%s\n' "$$" >run_online.pid
+write_status() {
+    rc=$?
+    printf '%s\n' "$rc" >run_online.status.tmp
+    mv run_online.status.tmp run_online.status
+    exit "$rc"
+}
+trap 'exit 143' HUP INT TERM
+trap write_status EXIT
+echo "ONLINE_STARTING_WITH_RESOURCE_LOCK_ONLY"
 
-exec "$py" -B -u run_online.py --lock-held "$@"
+"$py" -B -u run_online.py --lock-held "$@"

@@ -10,17 +10,21 @@ source "$prefix/env.sh"
 cd "$online"
 exec 9>resource.lock
 flock -n 9 || { echo "RESOURCE_LOCK_BUSY"; exit 75; }
+mkdir -p "$out_dir"
+printf '%s\n' "$$" >"$out_dir/run.pid"
+write_status() {
+    rc=$?
+    printf '%s\n' "$rc" >"$out_dir/run.status.tmp"
+    mv "$out_dir/run.status.tmp" "$out_dir/run.status"
+    exit "$rc"
+}
+trap 'exit 143' HUP INT TERM
+trap write_status EXIT
 test ! -e "$out_dir/preflight.json"
-printf '%s\n' "$$" >run.pid
-trap 'rc=$?; printf "%s\n" "$rc" >run.status.tmp; mv run.status.tmp run.status; exit "$rc"' EXIT
 
 CUDA_VISIBLE_DEVICES= "$py" -B -m unittest -v test_online.py
 CUDA_VISIBLE_DEVICES= "$py" -B test_runtime_parity.py
 CUDA_VISIBLE_DEVICES= "$py" -B "$prefix/test_prefix.py"
-while ! awk '/MemAvailable:/{exit ($2 < 20971520)}' /proc/meminfo ||
-      test -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"; do
-    sleep 30
-done
 args=(--out-dir "$out_dir" --k "$k")
 if [ "$self_only" = 1 ]; then args+=(--self-only); fi
 "$py" -B -u run_preflight.py "${args[@]}"

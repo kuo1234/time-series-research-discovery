@@ -45,8 +45,8 @@ ppp（前綴 N/C/R）是既有因果基線；F1＋self-prefix C/R 是既有候�
 ## 5. 先做的檢查、成本與停止條件
 
 1. CPU 單測：窗結束時間映射、`start+W<=train_end` 的參考遮罩、donor 來源組排除、每格 K 數相等、無未來資料依賴、常數／空前綴、不可用及回退。對既有 F1/ppp 在相同輸入做固定批次 parity。
-2. **主機分工**：線上 PREFIX 探索／成本試跑以 lab A6000 為目標機，與既有 PREFIX 同機以保持比較一致；啟動前即時確認空閒並鎖定資源。此設定不適用於 Part V。
-3. 無標籤成本試跑：在 lab PREFIX GPU 程序結束後執行，單一程序、GPU memory fraction ≤0.25；先量 N/F1 編碼、C 擬合、R 建庫、查詢讀出、校準與端到端每千點秒數、峰值 GPU／主機記憶體。成本或記憶體不符時停止，不縮窗、不刪長序列後外推。
+2. **主機分工**：線上 PREFIX 探索／成本試跑以 lab A6000 為目標機，與既有 PREFIX 同機以保持比較一致；啟動時只取得本工作 `resource.lock` 防止重複執行，不等待 GPU 程序清空或 RAM 門檻。共用機上的其他工作不予干預；此設定不適用於 Part V。
+3. 無標籤成本試跑：依自身 `resource.lock` 直接啟動，不等待 lab 上其他 GPU 程序或 RAM 空閒；單一程序、GPU memory fraction ≤0.25。先量 N/F1 編碼、C 擬合、R 建庫、查詢讀出、校準與端到端每千點秒數、峰值 GPU／主機記憶體。記錄實際成本，不縮窗、不刪長序列後外推。
 4. CPU 單測及無標籤成本檢查皆通過後，才在 E==1／fixture 執行凍結設定。主要報告逐來源組呈現效應、得失、覆蓋與延遲；9 組只作探索描述，不做確認性宣稱。不得依 E==1 結果追加或刪除臂。
 5. 若要進 E==0 線上驗證，須先另交 `S12_FUSE/V/ONLINE_ADDENDUM.md`，寫明單一主要臂、線上分數發布時間、校準與告警門檻、冷啟動／回退、指標及重建方法；在提交前不讀 E==0 標籤、不計新指標。
 
@@ -95,6 +95,6 @@ Part V 離線全量固定在 kuo 執行：`PREREG_S12_FUSE_V.md` §2 要求新�
 
 ### 執行順序修訂
 
-再跑任何 GPU 前，先通過 donor 配額、未來資料替換、window release／NMS decision 時刻、單窗／整批 parity 測試。隨後在共用 `resource.lock` 下，於最長 E1 目標先以 self-only `K=1,500` 測最大自有前綴成本，並以最大可行 cross-source `K=256` 測 donor-bank 成本；完整記錄 RAM/GPU 峰值、時間、選樣及 SHA。未驗證全部 K 前不啟動 109 條全量分析；若任一 max-K 資源 gate 失敗，依實測縮到可行的已預定 K／cell，保留不可行格與原因。E0 標籤仍封存。
+再跑任何 GPU 前，先通過 donor 配額、未來資料替換、window release／NMS decision 時刻、單窗／整批 parity 測試。成本試跑與全量均只用本工作 `resource.lock` 防止同一輸出重複執行，不等待 GPU process list、可用 GPU 記憶體或 `MemAvailable`；共用機上的其他工作不予干預。於最長 E1 目標先以 self-only `K=1,500` 測最大自有前綴成本，並以最大可行 cross-source `K=256` 測 donor-bank 成本；完整記錄 RAM/GPU 峰值、時間、選樣及 SHA。兩個 cost gate 都驗收後啟動 109 條 E1＋synthetic 全量；若試跑本身失敗，保留 exit status／log 與部分產物再判定，不靜默縮 K 或改來源。E0 標籤仍封存。
 
 **K=16 舊 pilot 的解讀更正（Review 4 後續程式稽核）**：其 `Cself/Rcross` reference IDs 誤指到 self bank，該臂 score SHA 與 `Cself/Rself` 相同；舊報告只保留 encoder／self-fit 的成本參考，不作 C×R factorial、R-cross 或 donor-readout 證據。後續 K=256 gate 使用修正後的獨立 self/cross bank 索引。

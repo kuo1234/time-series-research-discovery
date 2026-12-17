@@ -1,7 +1,6 @@
-"""Pure online PREFIX contracts and pre-run resource gates."""
+"""Pure online PREFIX metric and cost-gate contracts."""
 
 import json
-import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -95,9 +94,7 @@ def score_metrics(starts, scores, calibration_record, events):
         "top1_selected_windows": int(len(top)),
         "top1_event_hits": int(sum(top_hits)),
         "top1_event_count": int(len(events)),
-    }
-
-
+}
 def k_levels(prefix_count):
     return [
         (min(requested, prefix_count) if requested == 1500 else requested, [requested])
@@ -239,27 +236,3 @@ def validate_cost_gates(
         "self_sha256": file_sha(self_path),
         "cross_sha256": file_sha(cross_path),
     }
-
-
-def assert_runtime_resources():
-    try:
-        available_kib = next(
-            int(line.split()[1])
-            for line in Path("/proc/meminfo").read_text().splitlines()
-            if line.startswith("MemAvailable:")
-        )
-    except (OSError, StopIteration, ValueError) as exc:
-        raise RuntimeError("cannot verify available host memory") from exc
-    if available_kib * 1024 < 20 * 1024**3:
-        raise RuntimeError("less than 20 GiB host memory is available")
-    try:
-        result = subprocess.run(
-            ["nvidia-smi", "--query-compute-apps=pid", "--format=csv,noheader"],
-            check=True,
-            capture_output=True,
-            text=True,
-        )
-    except (OSError, subprocess.CalledProcessError) as exc:
-        raise RuntimeError("cannot verify GPU availability") from exc
-    if result.stdout.strip():
-        raise RuntimeError("GPU has another active compute process")

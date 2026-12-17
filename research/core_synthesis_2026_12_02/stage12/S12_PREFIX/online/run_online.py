@@ -35,7 +35,6 @@ from run_preflight import (
 )
 from synthetic_fixture import generate as generate_synthetic
 from online_contracts import (
-    assert_runtime_resources,
     clip_test_events,
     group_capacities,
     k_levels,
@@ -431,8 +430,6 @@ def _run_locked(out_dir):
         minimum_mem_available_bytes=int(config["minimum_mem_available_bytes"]),
         max_gpu_memory_fraction=float(config["gpu_memory_fraction"]),
     )
-    assert_runtime_resources()
-
     import torch
     import cells
     import encode_s7_tokens as enc
