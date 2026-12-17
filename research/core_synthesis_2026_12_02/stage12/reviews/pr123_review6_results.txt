@@ -1,0 +1,264 @@
+verified ID / groups / candidates / K / replay rows / mask records 109 9 74705 804 2289 2180
+single score index SHA differences {} g4 min differences -
+
+[replication unit]
+input multiplicities [(1, 47), (2, 31)]
+pairs differing group 0
+pairs differing interval 0
+pairs differing cut 31
+pairs differing phase 31
+pairs differing K 4
+same scores, changed hits 344 049 (5365, 5380) (5365, 5380) (2851, 3500) (2, 2) B0 B0+W6/mean
+same scores, changed hits 385 010 (6006, 6054) (6006, 6054) (2046, 4000) (1, 1) B0
+same scores, changed hits 387 116 (5549, 5597) (5549, 5597) (2046, 4000) (1, 1) B0
+same scores, changed hits 393 117 (4852, 4900) (4852, 4900) (2046, 4000) (1, 1) B0
+same scores, changed hits 400 113 (5391, 5392) (5391, 5392) (2046, 4000) (1, 1) B0max L6 W6 B0+L6/mean
+same scores, changed hits 411 009 (4852, 4900) (4852, 4900) (2046, 4000) (1, 1) B0
+same scores, changed hits 463 118 (6006, 6054) (6006, 6054) (2046, 4000) (1, 1) B0 B0+W6/mean B0+L6/mean
+same scores, changed hits 474 007 (6520, 6544) (6520, 6544) (2046, 4000) (1, 1) B0max B0+W6/mean B0+L6/mean
+same scores, changed hits 495 115 (6520, 6544) (6520, 6544) (2046, 4000) (1, 1) B0 B0max B0+W6/mean B0+L6/mean
+same scores, changed hits 496 005 (5391, 5392) (5391, 5392) (2046, 4000) (1, 1) B0max L6
+same scores, changed hits 504 008 (5549, 5597) (5549, 5597) (2046, 4000) (1, 1) B0
+same scores, changed hits 506 095 (5549, 5597) (5549, 5597) (2046, 4000) (1, 1) B0
+groups: IDs waves interval patterns B0 max L6 W6 fusion H
+g1 32 27 11 26 26 26 26 26 26
+g2 25 13 6 8 21 20 19 15 16
+g3 21 11 4 16 17 17 19 16 17
+g4 15 11 5 15 14 15 15 15 15
+g5 7 7 3 7 7 7 7 7 7
+g6 6 6 6 3 5 2 3 4 3
+g7 1 1 1 1 1 1 1 1 1
+g8 1 1 1 0 0 1 1 0 1
+g9 1 1 1 0 1 1 1 1 1
+pilot hash aliases 005,019,116,364
+B0 hits / ID% / wave% / group% / group-wave% 76 69.72 72.44 59.94 59.95
+B0max hits / ID% / wave% / group% / group-wave% 92 84.40 84.62 80.32 80.24
+L6 hits / ID% / wave% / group% / group-wave% 90 82.57 82.05 86.17 85.95
+W6 hits / ID% / wave% / group% / group-wave% 92 84.40 83.97 88.64 88.39
+B0+W6/mean hits / ID% / wave% / group% / group-wave% 85 77.98 79.49 76.01 75.90
+B0+L6/mean hits / ID% / wave% / group% / group-wave% 87 79.82 80.77 86.24 86.09
+all 109 78 hits 76 92 90 92 85 87
+W6 - max, +/- group-pp group-wave-pp 6 6 8.32 8.15
+L6 - max, +/- group-pp group-wave-pp 6 8 5.85 5.71
+B0+W6/mean - max, +/- group-pp group-wave-pp 2 9 -4.31 -4.34
+B0+L6/mean - max, +/- group-pp group-wave-pp 4 9 5.93 5.85
+no singletons 106 75 hits 75 90 87 89 83 84
+W6 - max, +/- group-pp group-wave-pp 5 6 -4.19 -4.45
+L6 - max, +/- group-pp group-wave-pp 5 8 -7.89 -8.10
+B0+W6/mean - max, +/- group-pp group-wave-pp 2 9 -6.46 -6.51
+B0+L6/mean - max, +/- group-pp group-wave-pp 3 9 -7.78 -7.89
+nonpilot IDs 98 71 hits 73 87 84 85 80 81
+W6 - max, +/- group-pp group-wave-pp 4 6 -6.09 -6.20
+L6 - max, +/- group-pp group-wave-pp 5 8 -9.53 -9.77
+B0+W6/mean - max, +/- group-pp group-wave-pp 2 9 -7.32 -7.70
+B0+L6/mean - max, +/- group-pp group-wave-pp 3 9 -9.10 -9.64
+nonpilot waves 94 67 hits 71 84 81 82 78 79
+W6 - max, +/- group-pp group-wave-pp 3 5 -6.18 -6.52
+L6 - max, +/- group-pp group-wave-pp 5 8 -9.51 -9.85
+B0+W6/mean - max, +/- group-pp group-wave-pp 2 8 -6.90 -7.05
+B0+L6/mean - max, +/- group-pp group-wave-pp 3 8 -8.56 -8.79
+B0+W6/mean - B0 wins 007,235,385,387,393,411,504,506,806 losses - group signs 3 0 6 percentile pp 1.85 38.38
+B0+W6/mean - W6 wins 233,344 losses 048,051,113,364,449,463,474,495,797 group signs 1 3 5 percentile pp -36.62 2.38
+W6 - B0max wins 022,048,364,474,495,797 losses 005,006,114,233,236,499 group signs 3 2 4 percentile pp -9.63 34.07
+L6 - B0max wins 022,049,344,474,495,797 losses 006,051,114,233,235,236,449,499 group signs 2 2 5 percentile pp -15.93 33.33
+B0+L6/mean - B0max wins 022,049,344,797 losses 005,006,051,114,235,236,449,463,499 group signs 2 2 5 percentile pp -12.59 31.85
+W6 - L6 wins 048,051,235,364,449 losses 005,049,344 group signs 2 1 6 percentile pp -0.89 6.61
+
+[exact group percentile, all 9^9 ordered resamples via integer convolution]
+B0+W6/mean - B0 pp 16.07 0.00 39.56 mass at zero 0.026012
+W6 - B0 pp 28.70 4.89 57.14 mass at zero 0.005041
+B0max - B0 pp 20.38 1.27 44.44 mass at zero 0.000760
+W6 - B0max pp 8.32 -9.63 34.07 mass at zero 0.002099
+L6 - B0max pp 5.85 -15.93 33.33 mass at zero 0.015618
+B0+L6/mean - B0max pp 5.93 -12.59 31.85 mass at zero 0.018610
+B0+W6/mean - B0max pp -4.31 -10.89 0.95 mass at zero 0.005090
+
+[limits of the published arm set]
+never hit IDs 080,081,082,188,189,234,341,400,496
+never hit at any cut ['082,341', '080', '081', '188', '189', '234']
+always missed by both pooling rules, but hit by some other arm ['048,364', '797']
+341 group 1 K / best rank 25 40
+400 group 2 K / best rank 1 2
+496 group 2 K / best rank 1 2
+080 group 1 K / best rank 27 362
+081 group 1 K / best rank 25 342
+082 group 1 K / best rank 21 23
+188 group 1 K / best rank 27 230
+189 group 1 K / best rank 25 69
+234 group 6 K / best rank 14 22
+length 1 2 IDs / waves / B0 max L6 W6 F H / any 20 16 6 10 9 9 8 9 11
+length 2 60 IDs / waves / B0 max L6 W6 F H / any 36 21 19 32 30 30 26 27 36
+length 60 inf IDs / waves / B0 max L6 W6 F H / any 53 41 51 50 51 53 51 51 53
+B0 top1 midpoint 65 new beyond B0 and max - miss and first retained event score tied with K -
+B0max top1 midpoint 76 new beyond B0 and max - miss and first retained event score tied with K -
+L6 top1 midpoint 76 new beyond B0 and max 049,474,495,797 miss and first retained event score tied with K -
+W6 top1 midpoint 83 new beyond B0 and max 048,364,474,495,797 miss and first retained event score tied with K -
+B0+W6/mean top1 midpoint 73 new beyond B0 and max - miss and first retained event score tied with K -
+B0+L6/mean top1 midpoint 73 new beyond B0 and max 049,797 miss and first retained event score tied with K -
+
+[coverage, dilution, gate]
+B0 {'total': 159240, 'normal': 146505, 'episodes': 515, 'half': 75, 'midpoint': 75, 'rank1': 72, 'pre': 76, 'flip_pairs': 9, 'mean_AP_x10000': 6013}
+B0max {'total': 137400, 'normal': 124136, 'episodes': 338, 'half': 92, 'midpoint': 92, 'rank1': 81, 'pre': 90, 'flip_pairs': 4, 'mean_AP_x10000': 6013}
+L6 {'total': 162840, 'normal': 149594, 'episodes': 544, 'half': 90, 'midpoint': 90, 'rank1': 82, 'pre': 89, 'flip_pairs': 2, 'mean_AP_x10000': 5397}
+W6 {'total': 167880, 'normal': 154720, 'episodes': 588, 'half': 92, 'midpoint': 92, 'rank1': 86, 'pre': 91, 'flip_pairs': 1, 'mean_AP_x10000': 6328}
+B0+W6/mean {'total': 160140, 'normal': 147133, 'episodes': 523, 'half': 84, 'midpoint': 84, 'rank1': 78, 'pre': 83, 'flip_pairs': 4, 'mean_AP_x10000': 6704}
+B0+L6/mean {'total': 157320, 'normal': 144087, 'episodes': 499, 'half': 86, 'midpoint': 86, 'rank1': 80, 'pre': 86, 'flip_pairs': 4, 'mean_AP_x10000': 6177}
+W6 vs max cap 137400 W6 {'K': 649, 'time': 134640, 'normal': 121480} hits 92 88.64 dropped -
+W6 vs max cap 137400 B0max {'K': 804, 'time': 137400, 'normal': 124136} hits 92 80.32 dropped -
+L6 vs max cap 137400 L6 {'K': 665, 'time': 133980, 'normal': 120811} hits 90 86.17 dropped -
+L6 vs max cap 137400 B0max {'K': 804, 'time': 137400, 'normal': 124136} hits 92 80.32 dropped -
+B0+W6/mean vs max cap 137400 B0+W6/mean {'K': 673, 'time': 135120, 'normal': 122115} hits 83 72.31 dropped 233,235
+B0+W6/mean vs max cap 137400 B0max {'K': 804, 'time': 137400, 'normal': 124136} hits 92 80.32 dropped -
+B0+L6/mean vs max cap 137280 B0+L6/mean {'K': 683, 'time': 134580, 'normal': 121438} hits 86 84.39 dropped 233
+B0+L6/mean vs max cap 137280 B0max {'K': 803, 'time': 137160, 'normal': 123896} hits 92 80.32 dropped -
+797-like 474 wave e7e755503b siblings [('474', [0, 0, 1, 1, 0, 0]), ('007', [0, 1, 1, 1, 1, 1])]
+797-like 495 wave 05b840817d siblings [('495', [0, 0, 1, 1, 0, 0]), ('115', [1, 1, 1, 1, 1, 1])]
+797-like 797 wave 8f04db78d3 siblings [('797', [0, 0, 1, 1, 0, 1])]
+797-like 049 wave 2b58b4534b siblings [('344', [1, 0, 1, 0, 1, 1]), ('049', [0, 0, 1, 0, 0, 1])]
+g2 cut 2046 12 B0 winner counts [(2166, 11), (2226, 1)]
+B0 g2 cut=2046, other g2, rest 0 8 68
+B0max g2 cut=2046, other g2, rest 8 13 71
+L6 g2 cut=2046, other g2, rest 9 11 70
+W6 g2 cut=2046, other g2, rest 9 10 73
+B0+W6/mean g2 cut=2046, other g2, rest 6 9 70
+B0+L6/mean g2 cut=2046, other g2, rest 6 10 71
+rescues vs B0 also hit by max 007,235,385,387,393,411,504,506,806
+union bounds B0|W6, MAX|W6, MAX|L6, MAX|F 94 98 98 94
+lost W6 364 W first vs fused first and K 5953 5893 5533 -0.5495 +0.1997 -0.1749
+lost W6 449 W first vs fused first and K 9267 9267 5727 -0.6563 +0.2432 -0.2066
+lost W6 463 W first vs fused first and K 5886 5886 2166 -0.7194 +0.6100 -0.0547
+lost W6 474 W first vs fused first and K 6486 6486 2166 -1.3611 +0.8629 -0.2491
+lost W6 495 W first vs fused first and K 6486 6366 2166 -0.9210 +0.4346 -0.2432
+lost W6 797 W first vs fused first and K 800 740 1100 -0.1310 +0.0072 -0.0619
+lost W6 048 W first vs fused first and K 5900 5900 6500 -0.4942 +0.2256 -0.1343
+lost W6 051 W first vs fused first and K 9260 9260 5600 -0.3688 +0.1048 -0.1320
+lost W6 113 W first vs fused first and K 5320 5320 4660 -0.1408 +0.0851 -0.0278
+prefix vs test flips B0+L4/mean 233
+prefix vs test flips B0+L4/max 113,411,504
+prefix vs test flips B0+L6/mean -
+prefix vs test flips B0+L6/max -
+prefix vs test flips B0+L8/mean -
+prefix vs test flips B0+L8/max -
+prefix vs test flips B0+L10/mean -
+prefix vs test flips B0+L10/max -
+prefix vs test flips B0+M5/mean -
+prefix vs test flips B0+M5/max 411
+prefix vs test flips B0+W6/mean -
+prefix vs test flips B0+W6/max 235,393,806
+gate B0+W6/mean oracle 85 two-class training/held folds 0 0
+gate B0+L6/mean oracle 87 two-class training/held folds 0 0
+gate B0+W6/max oracle 83 two-class training/held folds 8 0
+ln_post sample IDs / waves / extra L6!=B0max only 28 24 9
+LN6 X6 hit flips - rank changes 5
+N12 X12 hit flips 113 rank changes 12
+cos-LN6 cos-X6 hit flips 235,797 rank changes 8
+X6 N12 hit flips 005,007,049,113,233,385,387,393,411,463,474,495,504,506,797,806 rank changes 23
+X6 797-like retained 049,474,495,797
+LN6 797-like retained 049,474,495,797
+cos-X6 797-like retained 049
+cos-LN6 797-like retained 049,797
+
+[fixed grid, remove earlier competitors only]
+387 min start / candidates / K / first 3 / event rank 2046 98 1 [2166, 2046, 5346] 3
+387 min start / candidates / K / first 3 / event rank 4000 65 1 [5346, 5466, 4626] 1
+419 min start / candidates / K / first 3 / event rank 3000 147 2 [6060, 5940, 6180] 1
+419 min start / candidates / K / first 3 / event rank 5000 113 2 [6060, 5940, 6180] 1
+496 min start / candidates / K / first 3 / event rank 2046 98 1 [2166, 2046, 2946] 12
+496 min start / candidates / K / first 3 / event rank 4000 65 1 [4626, 7446, 7566] 4
+
+[rank truncation, diagnostic only]
+B0 rank 1 vs max +/- 7 16 rank1 group% 55.54 min-span cap K/hits 532 76
+B0max rank 1 vs max +/- 0 0 rank1 group% 68.98 min-span cap K/hits 627 91
+L6 rank 1 vs max +/- 9 8 rank1 group% 81.71 min-span cap K/hits 526 89
+W6 rank 1 vs max +/- 10 5 rank1 group% 83.54 min-span cap K/hits 515 89
+B0+W6/mean rank 1 vs max +/- 6 9 rank1 group% 69.07 min-span cap K/hits 528 83
+B0+L6/mean rank 1 vs max +/- 8 9 rank1 group% 80.62 min-span cap K/hits 535 85
+all first W6 / max, +/-, pp and group-wave pp 86 81 10 5 14.57 14.32
+no singletons first W6 / max, +/-, pp and group-wave pp 83 79 9 5 5.18 4.81
+no pilot wave first W6 / max, +/-, pp and group-wave pp 76 73 7 4 4.93 4.48
+matched 385 010 cut 2046 4000 B0 [2226] [5920] max [5826] [5860]
+matched 387 116 cut 2046 4000 B0 [2166] [5380] max [5346] [5380]
+matched 393 117 cut 2046 4000 B0 [2166] [4720] max [4686] [4660]
+matched 400 113 cut 2046 4000 B0 [2166] [4660] max [2046] [5200]
+matched 411 009 cut 2046 4000 B0 [2166] [4720] max [4686] [4660]
+matched 463 118 cut 2046 4000 B0 [2166] [5920] max [5826] [5860]
+matched 474 007 cut 2046 4000 B0 [2166] [4660] max [2046] [6340]
+matched 495 115 cut 2046 4000 B0 [2166] [6400] max [2046] [6340]
+matched 496 005 cut 2046 4000 B0 [2166] [4600] max [2046] [5200]
+matched 504 008 cut 2046 4000 B0 [2166] [5380] max [5346] [5380]
+matched 506 095 cut 2046 4000 B0 [2166] [5440] max [5346] [5380]
+matched 344 049 cut 2851 3500 B0 [5131, 4351] [5120, 4280] max [11131, 4171] [11120, 4160]
+W6 rescued vs B0, retained beyond max across ALL observed aliases ['048,364', '797']
+L6 rescued vs B0, retained beyond max across ALL observed aliases ['797']
+B0+W6/mean rescued vs B0, retained beyond max across ALL observed aliases []
+
+[P1a / P2b]
+all N, mean, max(tied, early, late, all hit, any hit, uniform expectation) 72 59 71 67 71 67 71 70.0
+center N, mean, max(tied, early, late, all hit, any hit, uniform expectation) 24 19 24 21 24 21 24 23.25
+border N, mean, max(tied, early, late, all hit, any hit, uniform expectation) 24 20 24 24 24 24 24 24
+edge N, mean, max(tied, early, late, all hit, any hit, uniform expectation) 24 20 23 22 23 22 23 22.75
+clean out-of-axis sample centers /1440 25 [0, 2, 2, 6, 14, 1]
+shift out-of-axis sample centers /1440 605 [92, 94, 105, 105, 121, 88]
+double out-of-axis sample centers /1440 713 [109, 118, 114, 126, 131, 115]
+drift out-of-axis sample centers /1440 111 [10, 12, 18, 25, 33, 13]
+
+[P1b / P2a]
+6 active / right / wrong lag counts 33 20 [((16, 240), 3), ((48, 240), 4), ((97, 480), 2), ((160, 480), 4)]
+P, joint repeat, active /4, lags 48 240 4 240 240 240 240
+P, joint repeat, active /4, lags 60 60 0 32 32 32 60
+P, joint repeat, active /4, lags 120 120 4 120 120 120 120
+P, joint repeat, active /4, lags 160 480 4 480 480 480 480
+P, joint repeat, active /4, lags 240 240 4 240 240 240 240
+first rebounds, early, range 26 26 5279 5759
+6 offset 0 direct /24, fp /1656 {'fp': 166, 'original': 11, 'rotate': 11, 'jitter': 17, 'hit': 24, 'pre': 8, 'first_timely': 16, 'timely': 24, 'only': 24}
+6 offset 0 bag /24, fp /1656 {'fp': 166, 'original': 11, 'rotate': 11, 'jitter': 17, 'hit': 3, 'pre': 8, 'first_timely': 0, 'timely': 0, 'only': 3}
+6 offset 53 direct /24, fp /1656 {'fp': 131, 'original': 7, 'rotate': 8, 'jitter': 20, 'hit': 24, 'pre': 6, 'first_timely': 18, 'timely': 24, 'only': 20}
+6 offset 53 bag /24, fp /1656 {'fp': 131, 'original': 7, 'rotate': 8, 'jitter': 20, 'hit': 24, 'pre': 6, 'first_timely': 18, 'timely': 24, 'only': 20}
+12 active / right / wrong lag counts 35 22 [((16, 240), 3), ((48, 240), 4), ((60, 32), 1), ((97, 196), 2), ((160, 480), 3)]
+P, joint repeat, active /4, lags 48 240 4 240 240 240 240
+P, joint repeat, active /4, lags 60 60 1 32 60 32 32
+P, joint repeat, active /4, lags 120 120 4 120 120 120 120
+P, joint repeat, active /4, lags 160 480 3 480 480 480 480
+P, joint repeat, active /4, lags 240 240 4 240 240 240 240
+first rebounds, early, range 21 21 5279 5759
+12 offset 0 direct /24, fp /1656 {'fp': 76, 'original': 12, 'rotate': 13, 'jitter': 15, 'hit': 24, 'pre': 9, 'first_timely': 15, 'timely': 24, 'only': 18}
+12 offset 0 bag /24, fp /1656 {'fp': 76, 'original': 12, 'rotate': 13, 'jitter': 15, 'hit': 1, 'pre': 9, 'first_timely': 0, 'timely': 1, 'only': 0}
+12 offset 53 direct /24, fp /1656 {'fp': 50, 'original': 6, 'rotate': 8, 'jitter': 15, 'hit': 24, 'pre': 4, 'first_timely': 20, 'timely': 24, 'only': 18}
+12 offset 53 bag /24, fp /1656 {'fp': 50, 'original': 6, 'rotate': 8, 'jitter': 15, 'hit': 21, 'pre': 4, 'first_timely': 15, 'timely': 18, 'only': 15}
+
+[online geometry only, no v3 scores]
+release ceiling hits/group% 71 46.08 no slot 005,006,010,021,049,051,077,080,081,082,097,113,114,118,129,157,159,185,188,189,190,233,234,235,309,341,344,385,400,439,449,463,493,496,499,780,797,806
+calibration unavailable 780,797,806 valid prefix queries <100 71 test windows 74705
+g1 possible / N 22 32
+g2 possible / N 14 25
+g3 possible / N 14 21
+g4 possible / N 11 15
+g5 possible / N 7 7
+g6 possible / N 3 6
+g7 possible / N 0 1
+g8 possible / N 0 1
+g9 possible / N 0 1
+feasible single point IDs -
+no slot among all-arm misses 9 / 9
+no slot among recoveries vs B0
+B0max 11 / 18
+L6 7 / 15
+W6 8 / 18
+B0+W6/mean 3 / 9
+474 length 24 next emission delay 19 calibration count 31
+495 length 24 next emission delay 19 calibration count 31
+780 length 1 next emission delay 6 calibration count 0
+797 length 1 next emission delay 6 calibration count 0
+806 length 1 next emission delay 6 calibration count 0
+049 length 15 next emission delay 34 calibration count 55
+cross-only K16 correct. Duplicate refs [16]*16 accepted by ledger
+NMS counterexample, same T, K=3, first 2 scores identical [1, 3, 5] [2, 0, 4]
+1500 cross/cross v2 statuses {'balanced_donor_capacity_unavailable': 109}
+1500 feasible allocation capped 94
+1500 feasible allocation literal 77
+max prefix capacity 1663
+
+[synthetic selection precision]
+B0+W6_mean T=1200, constant test, direct winner, evaluator winner, spread 600 900 1.4e-14
+W6 T=1200, constant test, direct winner, evaluator winner, spread 600 900 1.4e-14
+B0 T=1200, constant test, direct winner, evaluator winner, spread 600 600 0
