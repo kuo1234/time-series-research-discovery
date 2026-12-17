@@ -2,10 +2,11 @@
 import csv
 import json
 import sys
-from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 from PIL import Image
+from matplotlib.axes import Axes
 from lnpost import L, ROOT, key, load, s4, sha, sha_file
 from trace import OUT, H, rgb
 from rank import rank, windows, worst
@@ -22,8 +23,9 @@ def save(name, rows):
         writer.writerows(rows)
 
 
-def calibrate(p, cut):
-    q1, m, q3 = np.quantile(p[:cut].astype(float), [.25, .5, .75])
+def calibrate(p, cut, test=False):
+    block = p[cut:] if test else p[:cut]
+    q1, m, q3 = np.quantile(block.astype(float), [.25, .5, .75])
     assert q3 > q1
     return (p.astype(float)-m)/(q3-q1)
 
@@ -38,11 +40,37 @@ def systems(raw, cut):
         r = calibrate(p, cut)
         out[name+'/mean'] = (1-w)*b+w*r
         out[name+'/max'] = np.maximum(b, r)
+    for name in ['L6','W6']:
+        b, r = (calibrate(p, cut, test=True) for p in (base, raw[name]))
+        out['B0+'+name+'/mean'] = (b+r)/2
+        out['B0+'+name+'/max'] = np.maximum(b, r)
     return out
 
 
-def render(z, starts):
-    return rgb(next(L.render(z, 240, np.array(starts)))[1])
+def render(z, starts, w=240):
+    return rgb(next(L.render(z, w, np.array(starts)))[1])
+
+
+def styles(z, a, num, traces):
+    """Post-hoc drawing-only sensitivity; never supplied to the scorer."""
+    plot = Axes.plot
+    alt = z.copy()
+    alt[a] = .5*(z[a-1]+z[a+1])
+    for w, f in traces.items():
+        s = f['starts']
+        q = np.flatnonzero((s <= a) & (s+w > a))
+        for style, kw in [('native', {}), ('thin', {'linewidth': .25}),
+                          ('noAA', {'antialiased': False})]:
+            def draw(ax, *args, **kwargs):
+                return plot(ax, *args, **{**kwargs, **kw})
+            with patch.object(Axes, 'plot', draw):
+                orig = render(z, s[q], w)
+                delta = np.abs(orig[..., 0].astype(int)-render(alt, s[q], w)[..., 0])
+            if style == 'native':
+                assert [sha(x.tobytes()) for x in orig] == list(f['rgb_sha'][q].astype(str))
+            yield dict(num=num, width=w, style=style, views=len(q),
+                       min_pixels=(delta>0).sum((1, 2)).min(),
+                       max_pixels=(delta>0).sum((1, 2)).max(), max_delta=delta.max())
 
 
 def visual(z, a, num, starts, hashes, event, kth):
@@ -125,7 +153,7 @@ def main():
     DEST.mkdir(exist_ok=True)
     DET.mkdir(exist_ok=True)
     preprocess = s4.load_source(ROOT/'src', '0be0fc5')[2]
-    metrics, ev, index, detail, pictures = [], [], {}, [], []
+    metrics, ev, index, detail, pictures, style = [], [], {}, [], [], []
     for row in csv.DictReader((H/'sample.csv').open()):
         sid, wave = row['id'], row['input_sha256']
         num = sid.split('::')[1][:3]
@@ -155,12 +183,16 @@ def main():
         with np.load(cache) as fd:
             baseline = fd['B0']
             assert np.array_equal(fd['L12'], baseline)
-        metrics.extend(evaluate(row, raw, baseline, traces, np.asarray(preprocess(x), float), detail, pictures))
+        z = np.asarray(preprocess(x), float)
+        if row['control'] != 'control':
+            style.extend(styles(z, int(row['a']), num, traces))
+        metrics.extend(evaluate(row, raw, baseline, traces, z, detail, pictures))
     save('rank.csv', metrics)
     save('views.csv', ev)
     save('index.csv', list(index.values()))
     save('detail.csv', detail)
     save('pixels.csv', pictures)
+    save('style.csv', style)
     print(len(metrics), len(ev), len(index))
 
 

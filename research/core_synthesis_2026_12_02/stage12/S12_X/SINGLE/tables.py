@@ -11,7 +11,7 @@ from sample import sample
 H = Path(__file__).resolve().parent
 RAW = ['B0', 'L6', 'W6', 'W12', 'G120', 'G60']
 ARMS = RAW[:4]+['B0max']+RAW[4:]+[f'{a}/{mode}' for a in
-        ['C10', 'C20', 'G120', 'G60'] for mode in ['mean', 'max']]
+        ['C10', 'C20', 'G120', 'G60', 'B0+L6', 'B0+W6'] for mode in ['mean', 'max']]
 
 
 def read(path):
@@ -37,6 +37,11 @@ def build():
     r = keyed('rank', ['num', 'arm'], [(n,a) for n in cohort for a in ARMS])
     v = keyed('views', ['num', 'arm'], [(n,a) for n in cohort for a in RAW])
     pixels = keyed('pixels', ['num'], [(n,) for n in ids])
+    style = keyed('style', ['num','width','style'], [(n,w,s) for n in ids
+                  for w in ['240','120','60'] for s in ['native','thin','noAA']])
+    for n in ids:
+        for k in ['min_pixels','max_pixels','max_delta']:
+            assert pixels[n,][k] == style[n,'240','native'][k]
     index = keyed('index', ['file'], [(f'traces/{s}-{w}.npz',)
                    for s in set(waves.values()) for w in [240, 120, 60]])
     detail = keyed('detail', ['num'], [(n,) for n in cohort])
@@ -81,6 +86,15 @@ def build():
         normal = [int(r[n,a]['normal']) for n in ids]
         avg = sum(t/sum(waves[n] == waves[m] for m in ids) for t,n in zip(normal,ids))
         lines.append('|'+ '|'.join([a,*cells,f'{sum(normal)}/{avg:g}'])+'|')
+    lines += ['', '## 跨層 PERM 與池化交換', '',
+              '|對比|前中後漏 ID/SHA 任一/全|ID|前漏後中 ID/SHA 任一/全|ID|',
+              '|---|---|---|---|---|']
+    for a,b in [('W6','W12'), ('W6','B0max'), ('L6','B0'), ('B0max','B0')]:
+        cells = [a+' vs '+b]
+        for x,y in [(a,b),(b,a)]:
+            cells.extend([counts(lambda n: hit(n,x) and not hit(n,y)),
+                          ' '.join(n for n in ids if hit(n,x) and not hit(n,y)) or '—'])
+        lines.append('|'+'|'.join(cells)+'|')
     lines += ['', '## 最早可觀察落差（B0，描述性）','',
               '先列命中，再依同分取早的 B0max、事件欄和點的測試 p99 分類。對照欄括號為對照 B0 名次；長事件取起點。','',
               '|ID|K|對照|改變像素範圍|欄百分位|點百分位|B0 前→後|B0max 早/晚/最差|L6|W6|W12|觀察|',
@@ -100,6 +114,15 @@ def build():
         lines.append(f"|{n}|{x['K']}|{ctrl}|{pix}|{100*float(y['col_pct']):.2f}|"
                      f"{100*float(x['pct']):.2f}|{x['pre']}→{x['post']}|{z['post']}/{z['late']}/{z['worst']}|"
                      f"{r[n,'L6']['post']}|{r[n,'W6']['post']}|{r[n,'W12']['post']}|{label}|")
+    lines += ['', '## 固定座標插值對照：各視圖改變像素數範圍', '',
+              '|ID|240 原|240 細線|240 關抗鋸齒|120 原|60 原|',
+              '|---|---|---|---|---|---|']
+    for n in ids:
+        cells = [n]
+        for w,s in [('240','native'),('240','thin'),('240','noAA'),('120','native'),('60','native')]:
+            d = style[n,w,s]
+            cells.append(d['min_pixels']+'–'+d['max_pixels'])
+        lines.append('|'+'|'.join(cells)+'|')
     lines += ['', '## 各尺度實測（SHA 去重，含對照）', '', '|W|視圖|編碼秒|合計秒|','|---|---|---|---|']
     for w in ['240', '120', '60']:
         block = [x for x in index.values() if x['w'] == w]
