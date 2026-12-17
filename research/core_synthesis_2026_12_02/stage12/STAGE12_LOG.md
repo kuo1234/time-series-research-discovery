@@ -260,3 +260,9 @@
 - `logic.py` 增加固定 stride/嚴格距離 NMS decision release 時計；`test_online.py` 增加實際 metadata 配額、未來資料替換後已發布分數／校準不變、NMS 時刻及 self-only gate 狀態測試，共 11/11 通過。`run_preflight.py` 修正 donor token 重複 concatenate 及 self-only 空 donor，記錄 `logic.py` provenance，並擴充 wrapper 以可鎖定執行 K=1500 self-only／K=256 cross 成本試跑；尚未啟動新 GPU。
 - Frozen `online/config.json` SHA-256：`8c0448941c3b70da2f76ac178f33c674385dcafa3e51f5a5bd5304e96cd39f18`。
 - 前一個 K=16 preflight 是修訂前單序列無標籤成本結果；後續程式稽核發現 `Cself/Rcross` reference IDs 誤指 self bank，該臂 score SHA 與 `Cself/Rself` 相同。舊檔保留，只作部分 encoder/self-fit 成本參考，不作 factorial 或 R-cross 證據；後續 K=256 cross gate 使用修正索引。完成新 gate 前不啟動 109 條正式 E1 或 synthetic scoring；E0 標籤保持封存。
+
+## 2026-12-17 K=1,500 self-only 成本 gate 與續跑 runner
+- lab 無標籤 K=1,500 self-only preflight 完成，status 0、`labels_read=false`。端到端 64.78 s；GPU peak allocated/reserved 3.27/3.87 GB，process peak RSS 14,864,260 KiB，結束後 MemAvailable 27,114,229,760 bytes；1,663 prefix 與 1,663 test queries 均有效。資源可行，但等待 K=256 cross gate 後才啟動正式工作。
+- `out/review4_k1500_self/preflight.json` SHA-256 `5608ae19ff467ae441017d52c00bceecef35a944e0426407277d64f06f3daa72`；其 `SHA256SUMS` 檔案 SHA-256 `492893a25085231299b4053f93d60762b15c8f0752cf83563ec698e62f41ce1b`。
+- 新增 `run_online.py`、`run_online.sh`、`synthetic_fixture.py`、`test_online_runner.py` 與 `ARMS.md` 執行說明。Runner 在任何 E1 label read 前驗證兩個 cost gates、hash、K 與 donor quotas；同一 `resource.lock` 下等待 host memory/GPU 空閒；按序列原子存檔、校驗 SHA、可續跑和重建。K=1,500 僅輸出 self/self；K=256 fixed budget 不與 1,500 self cap 合併。22 項線上單測、py_compile、bash -n、diff check 通過。
+- 狀態：SHORT（PID 2051707）與 LAYER（PID 2220001）仍佔用 GB10／A6000；不干預。K=256 cross gate、正式 E1／synthetic 全量尚未啟動；E0 labels 仍封存，Part V hold 不變。

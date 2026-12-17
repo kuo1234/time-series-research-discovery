@@ -117,10 +117,17 @@
 - **決策／下一步**：K=16 無標籤 preflight 通過，但目前只驗證單一最長序列與 K=16；正式五 K 的 109 條分析尚未啟動。先補齊最高 K／全 K 的資源成本判斷與可續跑正式 runner，再依同一 `resource.lock` 執行；仍限 E1／synthetic，不讀 E0 標籤。
 - **Review 4 程式稽核更正**：K=16 preflight 的 `Cself/Rcross` reference IDs 誤指到 self bank；該臂與 `Cself/Rself` 的 test-score SHA 相同。因此上列 K=16 僅作 F1 encode／self-fit 的歷史成本參考，不是有效四格 C×R、R-cross 或 cross-readout 成本證據。舊檔保留、不覆寫；K=256 cross gate 會用修正後獨立 reference-bank layout 重跑。K=1,500 self-only 不受此 indexing bug 影響。
 
+## Review 4 後續成本與 runner 續記
+
+- **K=1,500 self-only gate**：lab `out/review4_k1500_self/preflight.json` 完成，`labels_read=false`，最長目標仍為 T=200,000。端到端 64.78 秒；GPU peak allocated/reserved 3.27/3.87 GB，process peak RSS 14,864,260 KiB（約 14.17 GiB），結束後 MemAvailable 27,114,229,760 bytes（約 25.25 GiB）。單一 self arm 1,663 prefix 與 1,663 test queries 均可計分。資源符合目前 20 GiB host-memory／空閒 GPU 啟動政策；仍需 K=256 cross gate，故尚不視為全探索 gate 完成。
+- **產物 SHA-256**：`preflight.json` `5608ae19ff467ae441017d52c00bceecef35a944e0426407277d64f06f3daa72`；`SHA256SUMS` 檔案 `492893a25085231299b4053f93d60762b15c8f0752cf83563ec698e62f41ce1b`。保留在 lab `~/explore_2612/S12_PREFIX/online/out/review4_k1500_self/`。
+- **正式 runner**：新增 gated/resumable `run_online.py` 與等待共用 `resource.lock`、20 GiB host memory 和 GPU idle 的 `run_online.sh`。它先驗 K=1,500 self-only、K=256 cross 四臂及 cohort/config/model/source SHA、quota 與資源記錄，之後才讀 E1 labels；K=1,500 明確維持 self-only，synthetic 使用固定 seed/event 與 period 24→48、noise SD 0.04。逐序列輸出 scores/record SHA，支援中斷續跑及 `--rebuild-only`。`test_online.py`＋`test_online_runner.py` 22/22 通過，py_compile、bash -n、diff check 通過；尚未啟動正式計分。
+- **待辦狀態**：K=256 cross gate 等 SHORT／LAYER 釋放 GPU 後執行；此兩線仍在 kuo／GB10 執行中，未讀取未完成結果、未干預。E1／synthetic 全量仍未啟動；E0 labels 與 Part V hold 不變。
+
 ## 第四次審查後續（Luna｜非 Part V）
 
 - **PREFIX E0 更正**：`metrics.py compare` 的兩條讀標籤路徑共涉及六個 E0 ID：遮罩診斷 005／013／026 NAB、147 MSL；常數前綴更正 531／534 SMAP。140 MSL 在該路徑讀標籤前排除。已更正 `METHOD.md`、報告產生器及重建後的 `REPORT.md`；既有帶標籤產物只作範圍揭露，不重跑 compare、不作確認證據或選臂依據。
 - **唯讀收表**：`collect.sh` 現要求既存 `calibration.json` 與 `calibration.sha256` 並驗證雜湊；移除 SSH compare 呼叫。`test_collect.sh` 覆蓋缺檔時先於 SSH 以 status 2 停止，以及完整 mock 收表不呼叫 compare；校準檔與五項遠端輸出 SHA 均通過。此切片不讀取新標籤。
 - **CALIBRATION 解讀／provenance**：`ZR` W6 權重 20.56%–26.17%；10/11 條完整入選窗與固定 `Z75`（25% W6）相同，二者皆命中 3/11。報告以 Z75 作固定對照，不把近似固定配重歸為 KS 獨立增益。manifest 加入 `calibration.py` SHA `f0907d50…383957`、`evalx.py` SHA `e4e5e9fe…b7ce4`、E1 main 樣本身份與資料雜湊；manifest writer SHA `ca6c36b7…fbc3b0`。本機沒有原始 `points.f64`，故只補 manifest provenance、未重算分數；三個 CSV 輸出 SHA 不變。8 項單測通過。
-- **線上計畫修訂**：`ONLINE_PLAN.md`／`online/config.json` 已凍結 Review 4 donor feasibility、no-replacement 規則、因果 unavailable 策略與 release/stitch/NMS 時間語意。最長目標 K=3/16/64/256 的配額測試通過；跨來源 K=1,500 不可行，self-only K=1,500 與修正後 cross K=256 尚待無標籤成本試跑。新增 future replacement／NMS 時鐘 CPU 合約測試；preflight audit 找到並修正 Cself/Rcross bank alias，`test_online.py` 12/12 通過。K=16 舊 pilot 限作部分成本參考；尚未啟動正式 E1／synthetic scoring。
+- **線上計畫修訂**：`ONLINE_PLAN.md`／`online/config.json` 已凍結 Review 4 donor feasibility、no-replacement 規則、因果 unavailable 策略與 release/stitch/NMS 時間語意。最長目標 K=3/16/64/256 的配額測試通過；跨來源 K=1,500 不可行。K=1,500 self-only 無標籤資源 gate 已完成且可行；修正後 cross K=256 gate 待 GPU 釋放後執行。新增 future replacement／NMS 時鐘 CPU 合約測試；preflight audit 找到並修正 Cself/Rcross bank alias，線上 CPU tests 21/21 通過。K=16 舊 pilot 限作部分成本參考；正式 E1／synthetic scoring 未啟動。
 - **Part V**：hold 仍有效；本報告開頭標示 Owner gate。此續記未操作 Part V runner、評估器或 hold 檔，未讀 E0 標籤。

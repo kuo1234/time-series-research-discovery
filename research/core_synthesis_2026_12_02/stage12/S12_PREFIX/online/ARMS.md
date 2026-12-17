@@ -59,6 +59,26 @@ donor IDs/groups and hashes. No E1 labels are read in this phase. The broader
 109-series plus synthetic scoring must not be started until this cost/resource
 gate has been inspected; this preserves the ordering in `ONLINE_PLAN.md`.
 
+Review 4's two maximum-budget gates are retained separately:
+
+```bash
+PREFLIGHT_K=1500 PREFLIGHT_SELF_ONLY=1 \
+  PREFLIGHT_OUT_DIR=out/review4_k1500_self bash run_preflight.sh
+PREFLIGHT_K=256 PREFLIGHT_OUT_DIR=out/review4_k256_cross bash run_preflight.sh
+```
+
+The first tests the maximum self-only reference bank; the second tests the
+largest feasible cross-source factorial. `run_online.sh` validates both
+label-free manifests, their cohort/config/model hashes, donor quotas and four
+C×R arms before it reads any E1 label. It acquires `resource.lock`, waits for at
+least 20 GiB available host memory and an idle GPU, then starts the resumable run
+writes one checksummed score archive and record per series; use
+`run_online.py --rebuild-only` to verify and rebuild the aggregate CSV/report.
+
+The synthetic fixture uses a deterministic period change from 24 to 48 points,
+Gaussian noise SD 0.04, and the frozen event interval in `config.json`. These
+defaults are part of `synthetic_fixture.py`'s SHA-bound implementation.
+
 Frozen cohort SHA-256:
 `814c21a00f2e4629532e3645ca527ee09e9bd34c6428a441f83ddacd6cd4e047`.
 Frozen config SHA-256 is recorded after commit in the handoff report.
