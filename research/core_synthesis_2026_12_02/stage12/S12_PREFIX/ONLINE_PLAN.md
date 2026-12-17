@@ -56,4 +56,7 @@ Part V 離線全量固定在 kuo 執行：`PREREG_S12_FUSE_V.md` §2 要求新�
 
 新工作放在 `S12_PREFIX/online/`，保留本報告與既有產物不覆寫。至少交付 `ARMS.md`、凍結的 `config.json`、CPU 測試、執行／重建腳本、輸入與 donor manifest、逐序列可發布分數／告警與 latency、資源計時、SHA-256 及 `REPORT.md`。重建後核對同一個設定與輸入得到相同分數、告警起點／發布時間及成本表。
 
-本文件是方案，尚未啟動新 GPU 作業或產生任何新指標。
+本文件在事前凍結時尚未啟動新 GPU 作業或產生新指標。後續執行狀態見
+[`OVERNIGHT_REPORT_20261217.md`](../OVERNIGHT_REPORT_20261217.md)：已完成單一最長 E1
+序列的 K=16 無標籤成本 preflight；正式 109 條五 K 分析與 synthetic 評分尚未啟動，
+也未讀取 E0 標籤或產生新的帶標籤指標。
