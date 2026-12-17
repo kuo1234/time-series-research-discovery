@@ -239,3 +239,8 @@
 - **主模型處置（13:24，分數算到 217/450 時）**：分數的計算不受這兩點影響，所以**讓計分繼續**；但 runner 在 450 條算完後會**自動**進入標籤評估，因此在 kuo 上把 `S12_FUSE/V/evaluation_metadata.csv` 改名為 `.HOLD_REVIEW4`（SHA-256 `63d6aaca…2fa77`，說明見同目錄 `EVAL_HOLD.txt`）。這個檔只在啟動時算指紋（已在記憶體）與 `evaluate_all` 開頭讀取；移走後 runner 會在讀任何標籤之前以 FileNotFoundError 停下。**之後由另寫的評估程式（修正 p99、狀態機、完整性）讀取已驗證的分數，一次性開啟標籤**；runner 與分數不改，指紋保留。這是對條款執行流程的偏離，不改條款內容。
 - **PREFIX 的 E0 標籤使用更正**：`compare` 有兩條讀標籤路徑：除了已揭露的 4 條遮罩診斷，常數前綴更正另讀了 531、534 SMAP，**合計 6 個 E0 ID**（140 MSL 因不足而在讀標籤前跳過）。都不涉及 W6 或 V 的選臂。`collect.sh` 仍會無條件執行 compare，要停用。
 - **其他**：PREFIX F1 相對 ppp 的改進可信（VUS +.113 [+.079, +.151]、召回 +16.6 pp），但與離線 fff 仍差 VUS −.094；C×R 的方向翻轉（R 的效果視 C 而定）。線上計畫的跨來源等額抽樣在 K = 64、256 不可行（三組各只有 5 窗），且「缺分回退 B0」會用到未來資訊，要改成可因果取得的回退。CALIBRATION 的 KS 可靠度配重幾乎等同固定 25%（10/11 條選窗相同），應以 Z75 作固定對照。Part V 時間敏感度估計 15–27 小時。B0 本機 store 與 release 的 5 筆核對一致，450 條全量待核。
+
+## 2026-12-17 Part V 修正版評估程式（尚未開標籤）
+- `S12_FUSE/V/eval_part_v.py`、`test_eval_part_v.py`、`EVAL.md`：依第四次審查 §1 實作前綴 p99、狀態分離（曾開標籤／目前階段）、首次開標籤的不可覆寫紀錄、分數總 SHA 綁定、雙軌池化、逐系統逐指標有效數與排除原因、明確判讀欄位。合成測試 7/7 通過（本機與 kuo）。
+- kuo dry-run（不讀標籤）：本機 store B0 對 release `values_sha256` **450/450** 相符；已完成分數 228/228 通過驗證；metadata SHA 通過。
+- 開標籤條件：runner 因缺 metadata 停止、manifest 為 scoring complete／450／labels_loaded=false／not_started，之後由主模型還原檔案並執行。
