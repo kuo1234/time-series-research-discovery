@@ -97,3 +97,10 @@
 - **Part V 主機**：全量固定在 kuo 執行，不搬到 lab。`PREREG_S12_FUSE_V.md` §2 要求新編碼 L12 讀出逐點重現 Stage 7 release FIX240；已知 lab A6000 對 kuo 的 PREFIX 跨硬體差為 110/489 條超 1e−9、最大約 1e−4。
 - **線上 PREFIX 探索主機**：lab A6000 適合線上前綴 E==1／合成探索，因既有 PREFIX 也在該機計算，可維持同機比較。`ONLINE_PLAN.md` 已補主機分工；目前未啟動，開始前要再次核實 GPU 空閒與資源鎖。
 - **E==0 範圍澄清**：四個 E==0 標籤只用於既有 S12-PREFIX 校準後處理診斷；未涉及 S12-FUSE Part V 候選分支或選法，所以不影響 Part V「未參與候選選法」性質。診斷仍不作乾淨 E==0 確認或選臂依據。
+
+## 09:33 CST Part V COST retry2 完成
+
+- **事實**：kuo（hostname `spark-3994`）`cost.retry2.status=0`。5 筆最長 metadata 樣本計時完成；manifest 宣告 `labels_loaded=false`、FP32、GPU memory fraction 0.25。新編碼 L12-B0 對 Stage 7 每筆 max abs diff 均為 0。輸出 SHA、metadata 選樣重建及本機 4 個 `test_cost_trial.py` 測試均通過。
+- **成本判讀**：每筆 elapsed 中位數 3364.2 秒（56.1 分）、範圍 2501.7–3446.5 秒；五筆 per-sample elapsed 加總為 16025.9 秒。SHORT／LAYER 有重疊執行，這是共享 GPU 負載下的成本，不是隔離 latency benchmark；五筆中兩個 ID 的 raw-x SHA 相同，僅四種不同訊號輸入。不能直接線性外推全量時長／記憶體。
+- **產物**：[`S12_FUSE/V/COST.md`](S12_FUSE/V/COST.md)，SHA-256 `bf53dd98a2b830dc485e310b63e463549de478652e2010f7a46f0b5bcd7d0490`；manifest `82b5007b700824c1ca6e2b4ee55d969e678fbfb432faefd61db85b55b74c27fa`；samples `06fff423e1b3817057a5a03bf563d2b2c7c769158786f9cca5eb56bf2aa654cd`；timings `40e068e6a8241b1e392974bdde130ba319cc2c117cb6bcff467bcd246546bd40`。attempt0／retry1 的失敗 log/status 也保留。報告內含原始重建命令、輸入／程式／模型 SHA 及預期驗收結果。
+- **其他工作線**：09:33 CST SHORT 進度 61/109；LAYER 正在處理 #80（T=190050）；兩者仍執行，未見最終報告，未干預。
