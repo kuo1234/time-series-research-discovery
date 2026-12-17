@@ -75,7 +75,7 @@
 
 ## 可用性、負擔與成本
 
-各臂共用同次前向；增量編碼窗為 0。共用編碼 **2805.4 wall-s 秒**、102,959 視窗（16.608 窗/千原始點）。各臂讀出 wall-s 是 PCW + 對應近鄰讀出的實測總和；W6 計 L6 PCW 與 OM-PERM，非 GPU kernel-only 時間。每序列 GPU allocated/reserved 峰值最大 3139/3728 MiB；磁碟分數快取 **0.000 GiB / 80 GiB**。
+各臂共用同次前向；增量編碼窗為 0。共用編碼 **2805.4 wall-s 秒**、102,959 視窗（16.608 窗/千原始點）。各臂讀出 wall-s 是 PCW + 對應近鄰讀出的實測總和；W6 計 L6 PCW 與 OM-PERM，非 GPU kernel-only 時間。每序列 GPU allocated/reserved 峰值最大 3139/3728 MiB；磁碟分數快取 **0.148 GiB / 80 GiB**。
 
 |融合第二支|第二支參考可用序列|校準回退 B0 序列|
 |---|---:|---:|
@@ -114,3 +114,62 @@
 ## 解讀限制
 
 E==1 是已曝光且經選取的 109 條／9 組，不能外推為母體效果；也不能取代另立凍結條款後的未曝光來源組驗證。最佳臂依事前規則從 mean 融合選取；max 僅作對照，不授權後續驗證或門檻。
+
+
+## P0 逐層歸因交接（PR #123）
+
+依 `VIT_P0_HANDOFF.md` 輸出 A/B/C 表及逐件配對；僅包含 E1 109 條／9 個來源組。全候選均分與排序明細存於 kuo 個人目錄 `/home/p76141495/layer_handoff_s12_layer_20261217`，repo 僅提交索引與 SHA。
+
+### 交付物
+
+|檔案|位元組|SHA-256|用途|
+|---|---:|---|---|
+| `A_arms.csv` | 28,471 | `703ef0c8db741e1c6ccd1f006594b8078864778c092a08f4aff0a69c9d7fc0fc` | A 表：各臂設定 |
+| `B_series_arms.csv` | 1,953,954 | `e7149079d79dc69da2ebe3ba6077b98ba753a0e36615ea41101872a68d00f056` | B 表：逐序列逐臂設定、校準、指標與正常負擔 |
+| `candidate_scores.f64le.bin` | 12,550,440 | `28309d12bc66f93dccddb588558fbb454438909681b9b4530d4aadd447c26f92` | C 全候選窗分數（二進位） |
+| `candidate_scores.index.json` | 1,355,934 | `f419d66dd15c995b9ce6ed841648857e134213d9c638692fcbcb8aef14868210` | C 分數陣列 offset/shape/dtype/逐陣列 SHA 索引 |
+| `candidate_records.csv.gz` | 35,160,433 | `25f14a5caa4d8efb9e80c29424954a2f491ab435d3b5666223b7c0afcae36ca3` | C 全候選窗均分、NMS 前後排名、抑制者與入選旗標 |
+| `event_candidates.csv.gz` | 49,113 | `e8d96ad11a90b9b8aeff117b3c3b2e60e725ee81d7454150ee64b43ff576b8cc` | C 逐事件重疊窗排名、首個 NMS 候選與第 K 窗 |
+| `paired_event_details.csv.gz` | 13,464 | `23e0f839be89bbae29a4ebf1ae1559fd4a54c722de730a0aa729d1cc7a90522f` | 逐事件 comparator 配對命中分類 |
+| `paired_group_results.csv` | 13,201 | `70d460fa2e2b35ddb52ce74a433990433cc82ac267c44b2ac3b85031f8aa3300` | arm×comparator×來源組的救回／流失 |
+| `leave_one_group_out.csv` | 15,665 | `4e3ac6666e69ed39fc1f15c55291c106967b0c3d977e4e54ead32259b8bc1397` | 每次留一來源組後的配對召回差 |
+
+### 逐件配對結果摘要
+
+下表為各 layer/readout 相對比較臂的救回／流失事件數；Δ 是序列內事件召回差、先序列等權再來源組等權。留一組範圍為每次移除一個來源組後 Δ 的最小至最大值；完整逐組結果見 CSV。
+
+|layer/readout|比較臂|有事件組數|共同事件數|補回|流失|Δ 事件召回|留一組 Δ 範圍|
+|---|---|---:|---:|---:|---:|---:|---:|
+| L10 | B0_window_max | 9 | 109 | 3 | 13 | -17.63 pp | -20.67 to -7.33 pp |
+| L10 | L12 | 9 | 109 | 6 | 0 | 2.75 pp | 0.60 to 3.10 pp |
+| L10 | W6 | 9 | 109 | 3 | 13 | -25.95 pp | -29.19 to -16.69 pp |
+| L12 | B0_window_max | 9 | 109 | 2 | 18 | -20.38 pp | -23.76 to -10.43 pp |
+| L12 | W6 | 9 | 109 | 2 | 18 | -28.70 pp | -32.29 to -19.79 pp |
+| L4 | B0_window_max | 9 | 109 | 6 | 21 | 0.38 pp | -12.07 to 4.60 pp |
+| L4 | L12 | 9 | 109 | 15 | 14 | 20.77 pp | 10.86 to 28.36 pp |
+| L4 | W6 | 9 | 109 | 3 | 18 | -7.93 pp | -8.92 to -3.92 pp |
+| L6 | B0_window_max | 9 | 109 | 6 | 8 | 5.85 pp | -5.92 to 12.83 pp |
+| L6 | L12 | 9 | 109 | 15 | 1 | 26.23 pp | 17.01 to 31.60 pp |
+| L6 | W6 | 9 | 109 | 3 | 5 | -2.47 pp | -3.27 to -0.69 pp |
+| L8 | B0_window_max | 9 | 109 | 2 | 9 | -5.71 pp | -7.26 to -2.26 pp |
+| L8 | L12 | 9 | 109 | 9 | 0 | 14.67 pp | 4.00 to 16.50 pp |
+| L8 | W6 | 9 | 109 | 2 | 9 | -14.03 pp | -15.79 to -3.29 pp |
+| M5 | B0_window_max | 9 | 109 | 3 | 13 | -17.63 pp | -20.67 to -7.33 pp |
+| M5 | L12 | 9 | 109 | 6 | 0 | 2.75 pp | 0.60 to 3.10 pp |
+| M5 | W6 | 9 | 109 | 3 | 13 | -25.95 pp | -29.19 to -16.69 pp |
+| W6 | B0_window_max | 9 | 109 | 6 | 6 | 8.32 pp | -3.14 to 13.52 pp |
+
+共輸出 **18 個可配對的 layer/readout×comparator 組合**。配對臂為 L4/L6/L8/L10/L12/M5 的 x30 讀出及 W6 OM-PERM；比較基準是 B0 同點分數改用窗內 max、末層 L12 同 x30 讀出（有現成臂時）、以及 L6 不限位置 OM-PERM；未做的 L12 OM-PERM 明列缺格，沒有重跑補格。
+
+### 方法與邊界
+
+- A 表的 hook 索引採 0 起算：L6 是 `resblocks[5]`。L4/L6/L8/L10 取 block 輸出、未套 `ln_post`、去 CLS；L12 取 encoder `encode_image(...)[2]`，已套 `ln_post` 並去 CLS。M5 是五層 FP32 token 逐元素平均後獨立 PCW。W6 是 L6 PCW 後按既有 OM-PERM 欄讀出。
+- 顯存比例：runner 外層先設 0.25，但實際匯入的 `encode_s7_tokens.load_encoder` 又設為 0.08；故有效 per-process 上限為 **0.08**（≤0.25）。OpenCLIP 前向沿預設 TF32 設定；S7 CUDA kNN 明確設 `allow_tf32=False`。
+- B 表同時列 training-prefix 的 median/IQR/p99（純交接描述）與實際 calibration segment 的 median/IQR/p99；本實驗融合依凍結 Part L 僅用測試段校準，並以該測試段 p99 定義正常點超標。兩者不混稱。
+- B 的 `valid_mask_sha256` 是 encoded query windows 中 `start+240>train_end` 且合法參考數≥3 的遮罩 SHA；C 的 `valid` 則是逐窗所在 layer/readout 是否依該序列整體可用規則有效。候選格與 encoder 格原點不同，starts SHA 分開記。
+- C 的候選起點是絕對位置 `train_end + 60*j`，最後完整窗右界不超過 `floor(T/60)*60`。平分同分以早起點優先；`first_event_rank/window` 是 NMS 前最高分的事件重疊窗，另列其 NMS 後首個倖存事件窗；第 K 窗是 NMS 後名額邊界。全部 survivor rank 與 blocker 均輸出，`selected=1` 表示 rank≤K。
+- 排名陣列保存所有 20 個實際評分系統及額外 `B0_window_max`；candidate score 二進位為 little-endian float64，壓縮 CSV 為逐窗稽核層。所有大檔均留在 kuo。
+- 逐件配對只用共同可用事件；leave-one-group-out 先算每序列事件召回差、序列內等權，再對剩餘來源組等權。這是 E1 探索穩健度描述，不是確認性區間。
+- AP/VUS-PR、正常點負擔與讀出時間沿用逐序列結果；無事件序列保留正常負擔。所有來源均受 E1 pool allowlist 限制，未讀取 E0、EDB 或 CONFIRM。
+
+完整 A/B/C 欄位定義與程式版本在 `handoff_index.json`；所有檔案 SHA 和大小在 repo 的 `HANDOFF_INDEX.md` 與 `handoff_index.json`。
