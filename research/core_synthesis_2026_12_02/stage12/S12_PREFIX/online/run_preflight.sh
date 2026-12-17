@@ -10,12 +10,13 @@ source "$prefix/env.sh"
 cd "$online"
 exec 9>resource.lock
 flock -n 9 || { echo "RESOURCE_LOCK_BUSY"; exit 75; }
-mkdir -p "$out_dir"
-printf '%s\n' "$$" >"$out_dir/run.pid"
+status_base="${out_dir%/}"
+mkdir -p "$(dirname "$status_base")"
+printf '%s\n' "$$" >"${status_base}.run.pid"
 write_status() {
     rc=$?
-    printf '%s\n' "$rc" >"$out_dir/run.status.tmp"
-    mv "$out_dir/run.status.tmp" "$out_dir/run.status"
+    printf '%s\n' "$rc" >"${status_base}.run.status.tmp"
+    mv "${status_base}.run.status.tmp" "${status_base}.run.status"
     exit "$rc"
 }
 trap 'exit 143' HUP INT TERM
