@@ -34,7 +34,7 @@ for gate in "review5_k1500_self 1500 --self-only" "review5_k256_cross 256"; do
         "$py" -B -u run_preflight.py --out-dir "out/$1" --k "$2" ${3:-}
         sha256sum "out/$1/preflight.json" >"out/$1/SHA256SUMS"
     fi
-    (cd "out/$1" && sha256sum -c SHA256SUMS)
+    sha256sum -c "out/$1/SHA256SUMS"   # paths inside are relative to online/
 done
 CUDA_VISIBLE_DEVICES= "$py" -B -c "
 import json; from pathlib import Path

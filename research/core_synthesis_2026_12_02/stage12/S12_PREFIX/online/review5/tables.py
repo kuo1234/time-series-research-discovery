@@ -325,6 +325,20 @@ def build():
         s = arm_funnel(results, events, arm, "E1", groups, test_events)
         out.append(f"{arm} | {s['single']} | {s['single_reachable']} | {s['single_in']} | {s['single_late']}")
 
+    out += ["", "## T1e Reachability × outcome, E1 (events)", "",
+            "arm | reachable: in-event / late / miss / unscored | unreachable: late / miss / unscored",
+            "---|---|---"]
+    for arm in MAIN_ARMS:
+        status = {(e["id"], int(e["event_start"])): e["status"] for e in events if e["arm"] == arm}
+        tab = {}
+        for t in e1_events:
+            r = reachable((int(t["event_start"]), int(t["event_stop"])), int(t["train_end"]), int(t["T"]))
+            st = status.get((t["id"], int(t["event_start"])), "unscored")
+            tab[(r, st)] = tab.get((r, st), 0) + 1
+        out.append(
+            f"{arm} | " + " / ".join(str(tab.get((True, k), 0)) for k in ("in_event", "late", "miss", "unscored"))
+            + " | " + " / ".join(str(tab.get((False, k), 0)) for k in ("late", "miss", "unscored"))
+        )
     out += ["", "## T1c Dedup by input SHA (reviews/pr123_review6_aliases.csv)", "",
             "arm | unique (input, event) | in-event at any observed cut | at every observed cut | "
             "keys seen at >1 cut", "---|---|---|---|---"]

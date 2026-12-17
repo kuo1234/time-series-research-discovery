@@ -1,0 +1,1214 @@
+{
+  "labels_read": false,
+  "pass": true,
+  "source_sha256": {
+    "approval.py": "7415dff576f7a0c701743c799b6e3fbe5f7920e9238bdcfc902a46e75066f75c",
+    "cohort.csv": "814c21a00f2e4629532e3645ca527ee09e9bd34c6428a441f83ddacd6cd4e047",
+    "config.json": "8c0448941c3b70da2f76ac178f33c674385dcafa3e51f5a5bd5304e96cd39f18",
+    "future_replacement_gpu.py": "22b988b6da5c6bb42b6dfc46d09753eb5712c0b14ead98723b58e97645bdd672",
+    "logic.py": "1474474989c9fa544ed3527044775125b168a9b6a1dc72fbe00b387119fdac01",
+    "module:B0": "b52a404c3994eb7f9884b4ba2794ed8ff7a905c96789a2e957da80dc71fa31a3",
+    "module:cells": "d8b3d77c5875c5d168dcc1e903e609fde378e84b6a412114efe9d70bea33d981",
+    "module:encode_s7_tokens": "8f02eb0209c4f5edf9c73649faf0afded65b4e31b856dbaf675d59f7c2673d67",
+    "module:period": "3d4bf5aebca65ccdf973d1d8aca98a4b3748570021e174af503665202ff8ba2b",
+    "module:prefix": "9a3d085909110ba3dff9f210165d41c68350756a926455da83bed94ad0464653",
+    "module:visual": "f4d74b2ae9dc312ae33051aa7a377f35b0c6749699a80f8fd0de97f978b5af96",
+    "online_contracts.py": "0149ffb0178556acd22918a57b32aa1773ccbe3933b933e3dc10fb6d1b4f710d",
+    "online_report.py": "f913cc411b7edd69359dfba80590d1ffa4139e9c7c0fed7ca3e089d78ef80ab7",
+    "run_online.py": "22623a2f25ea5df876bd3eafebab9d8ba15d3b08b689fba3185d0b1dbb7fa0a1",
+    "run_preflight.py": "b011e3ba0b301aa54fe5893f1e79d84ecd4193735c83c7e8b4828237f2b223e7",
+    "synthetic_fixture.py": "26384acb82a15a8c609e54b8dcb2277e8a3002461113e9d8d6c7c7e519d9d57a"
+  },
+  "targets": [
+    {
+      "T": 1421,
+      "arm_status": {
+        "F1_ALL": {
+          "prefix_score_sha256": "6ac5e13d00b63c56e95b11a1847d2c6ca861256a38bc1cd7558c9de4dd521acf",
+          "reason": "no_prefix_calibration",
+          "status": "unavailable",
+          "test_score_sha256": "4ee54077d660509cb94c959c84df2ab6fb942b9ce3c24ab79b766ce82fe0c662"
+        },
+        "F1_Ccross_Rcross_K1500": {
+          "prefix_score_sha256": null,
+          "reason": "C_cross: not_run_by_design: K=1500 is self-only (config.factorial.K, ONLINE_PLAN \u00a74/\u00a77); donor capacity was not evaluated",
+          "status": "not_run_by_design",
+          "test_score_sha256": null
+        },
+        "F1_Ccross_Rcross_K16": {
+          "prefix_score_sha256": "b3e5314c7e99cdafff72ecc38a2b4e485858906971fa9fff9e01b53a3de2ff1b",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "559657f4e7216c760a4bc827e3aa5af9961ed846ce44529063d23e698455f708"
+        },
+        "F1_Ccross_Rcross_K256": {
+          "prefix_score_sha256": "3f6df3240df7cd168340571c9bce0ce859bf5eda57e276ffd266a45785c7d559",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "019d0f045812cb405746a302ee07aced3e3636901f9fc7a4ab9ee0823518750d"
+        },
+        "F1_Ccross_Rcross_K3": {
+          "prefix_score_sha256": "3c2a6748109be75aef03a34006c0ee76473bc1ea5417fa013eef8b1fdee5f64b",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "89e7bcb2680cd048eaf28142e0a2b2056ab958737d5b0c43d47320ae3de5c178"
+        },
+        "F1_Ccross_Rcross_K64": {
+          "prefix_score_sha256": "698d4843b295faa96cb69e52a79d55cb47ce78ab88d639244b08aaed62b90104",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "1f7a07a1dfc5671f6431058fa8d0c9077de715eba248ef10aa6fe7e8c9f15ab4"
+        },
+        "F1_Ccross_Rself_K1500": {
+          "prefix_score_sha256": null,
+          "reason": "C_cross: not_run_by_design: K=1500 is self-only (config.factorial.K, ONLINE_PLAN \u00a74/\u00a77); donor capacity was not evaluated",
+          "status": "not_run_by_design",
+          "test_score_sha256": null
+        },
+        "F1_Ccross_Rself_K16": {
+          "prefix_score_sha256": null,
+          "reason": "R_self: self_prefix_windows_5_lt_K_16",
+          "status": "unavailable",
+          "test_score_sha256": null
+        },
+        "F1_Ccross_Rself_K256": {
+          "prefix_score_sha256": null,
+          "reason": "R_self: self_prefix_windows_5_lt_K_256",
+          "status": "unavailable",
+          "test_score_sha256": null
+        },
+        "F1_Ccross_Rself_K3": {
+          "prefix_score_sha256": "6ac5e13d00b63c56e95b11a1847d2c6ca861256a38bc1cd7558c9de4dd521acf",
+          "reason": "no_prefix_calibration",
+          "status": "unavailable",
+          "test_score_sha256": "ee7d6359d8ad08610baf1a756a9ae541758e62e9dc7b22d99961d91688489984"
+        },
+        "F1_Ccross_Rself_K64": {
+          "prefix_score_sha256": null,
+          "reason": "R_self: self_prefix_windows_5_lt_K_64",
+          "status": "unavailable",
+          "test_score_sha256": null
+        },
+        "F1_Cself_Rcross_K1500": {
+          "prefix_score_sha256": null,
+          "reason": "R_cross: not_run_by_design: K=1500 is self-only (config.factorial.K, ONLINE_PLAN \u00a74/\u00a77); donor capacity was not evaluated",
+          "status": "not_run_by_design",
+          "test_score_sha256": null
+        },
+        "F1_Cself_Rcross_K16": {
+          "prefix_score_sha256": null,
+          "reason": "C_self: self_prefix_windows_5_lt_K_16",
+          "status": "unavailable",
+          "test_score_sha256": null
+        },
+        "F1_Cself_Rcross_K256": {
+          "prefix_score_sha256": null,
+          "reason": "C_self: self_prefix_windows_5_lt_K_256",
+          "status": "unavailable",
+          "test_score_sha256": null
+        },
+        "F1_Cself_Rcross_K3": {
+          "prefix_score_sha256": "a3887f562717176d969748fd9fc7209c9f6e6a1eb71fa44228d27c0d3950176c",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "02d530cca21b6f57e68bbe64b12a5fa2e5d95022d73593a9f37d58c7b1a15f53"
+        },
+        "F1_Cself_Rcross_K64": {
+          "prefix_score_sha256": null,
+          "reason": "C_self: self_prefix_windows_5_lt_K_64",
+          "status": "unavailable",
+          "test_score_sha256": null
+        },
+        "F1_Cself_Rself_K1500": {
+          "prefix_score_sha256": "6ac5e13d00b63c56e95b11a1847d2c6ca861256a38bc1cd7558c9de4dd521acf",
+          "reason": "no_prefix_calibration",
+          "status": "unavailable",
+          "test_score_sha256": "4ee54077d660509cb94c959c84df2ab6fb942b9ce3c24ab79b766ce82fe0c662"
+        },
+        "F1_Cself_Rself_K16": {
+          "prefix_score_sha256": null,
+          "reason": "C_self: self_prefix_windows_5_lt_K_16",
+          "status": "unavailable",
+          "test_score_sha256": null
+        },
+        "F1_Cself_Rself_K256": {
+          "prefix_score_sha256": null,
+          "reason": "C_self: self_prefix_windows_5_lt_K_256",
+          "status": "unavailable",
+          "test_score_sha256": null
+        },
+        "F1_Cself_Rself_K3": {
+          "prefix_score_sha256": "6ac5e13d00b63c56e95b11a1847d2c6ca861256a38bc1cd7558c9de4dd521acf",
+          "reason": "no_prefix_calibration",
+          "status": "unavailable",
+          "test_score_sha256": "fd3cc494a3013c7d4e3ced4d987a182badc87311fc2e2422985e8b9c4f61ae89"
+        },
+        "F1_Cself_Rself_K64": {
+          "prefix_score_sha256": null,
+          "reason": "C_self: self_prefix_windows_5_lt_K_64",
+          "status": "unavailable",
+          "test_score_sha256": null
+        },
+        "fff_OFFLINE": {
+          "prefix_score_sha256": "1290c340e49d15b1b579bc7425dd8486c25e39a8c358537d6a679a400f6d7fdc",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "a384a46f626301dff8e720ffb39c0590c12afa064df4c84ad2936f773cbe0af1"
+        },
+        "ppp_ALL": {
+          "prefix_score_sha256": "6ac5e13d00b63c56e95b11a1847d2c6ca861256a38bc1cd7558c9de4dd521acf",
+          "reason": "no_prefix_calibration",
+          "status": "unavailable",
+          "test_score_sha256": "5c40d1a0103c499f1999010e964e5686da66fe0fb71d1a42f50f4915dbd9df5d"
+        }
+      },
+      "arms": {
+        "F1_Ccross_Rcross_K16": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K256": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K64": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rcross_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "fff_OFFLINE": {
+          "calibration_identical": false,
+          "causal": false,
+          "emitted_identical": {
+            "test": false,
+            "test_alert_class": false,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        }
+      },
+      "as_of": 959,
+      "causal_arms_pass": true,
+      "changed_x_sha256": "d35a9fa66b50f152e04c626b66394c2c8e589b72a7b57c306577b0fd2561d13b",
+      "emitted_windows": 4,
+      "id": "TSBADU::780_YAHOO_id_230_Synthetic_tr_500_1st_893",
+      "later_windows": 7,
+      "noncausal_control_changed_emitted": true,
+      "train_end": 500,
+      "x_sha256": "721dd25415604d8a933a32a3f560b03fcdf32d5163084a0bad467ecc08248536"
+    },
+    {
+      "T": 1421,
+      "arm_status": {
+        "F1_ALL": {
+          "prefix_score_sha256": "6ac5e13d00b63c56e95b11a1847d2c6ca861256a38bc1cd7558c9de4dd521acf",
+          "reason": "no_prefix_calibration",
+          "status": "unavailable",
+          "test_score_sha256": "4ee54077d660509cb94c959c84df2ab6fb942b9ce3c24ab79b766ce82fe0c662"
+        },
+        "F1_Ccross_Rcross_K1500": {
+          "prefix_score_sha256": null,
+          "reason": "C_cross: not_run_by_design: K=1500 is self-only (config.factorial.K, ONLINE_PLAN \u00a74/\u00a77); donor capacity was not evaluated",
+          "status": "not_run_by_design",
+          "test_score_sha256": null
+        },
+        "F1_Ccross_Rcross_K16": {
+          "prefix_score_sha256": "b3e5314c7e99cdafff72ecc38a2b4e485858906971fa9fff9e01b53a3de2ff1b",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "559657f4e7216c760a4bc827e3aa5af9961ed846ce44529063d23e698455f708"
+        },
+        "F1_Ccross_Rcross_K256": {
+          "prefix_score_sha256": "3f6df3240df7cd168340571c9bce0ce859bf5eda57e276ffd266a45785c7d559",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "019d0f045812cb405746a302ee07aced3e3636901f9fc7a4ab9ee0823518750d"
+        },
+        "F1_Ccross_Rcross_K3": {
+          "prefix_score_sha256": "3c2a6748109be75aef03a34006c0ee76473bc1ea5417fa013eef8b1fdee5f64b",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "89e7bcb2680cd048eaf28142e0a2b2056ab958737d5b0c43d47320ae3de5c178"
+        },
+        "F1_Ccross_Rcross_K64": {
+          "prefix_score_sha256": "698d4843b295faa96cb69e52a79d55cb47ce78ab88d639244b08aaed62b90104",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "1f7a07a1dfc5671f6431058fa8d0c9077de715eba248ef10aa6fe7e8c9f15ab4"
+        },
+        "F1_Ccross_Rself_K1500": {
+          "prefix_score_sha256": null,
+          "reason": "C_cross: not_run_by_design: K=1500 is self-only (config.factorial.K, ONLINE_PLAN \u00a74/\u00a77); donor capacity was not evaluated",
+          "status": "not_run_by_design",
+          "test_score_sha256": null
+        },
+        "F1_Ccross_Rself_K16": {
+          "prefix_score_sha256": null,
+          "reason": "R_self: self_prefix_windows_5_lt_K_16",
+          "status": "unavailable",
+          "test_score_sha256": null
+        },
+        "F1_Ccross_Rself_K256": {
+          "prefix_score_sha256": null,
+          "reason": "R_self: self_prefix_windows_5_lt_K_256",
+          "status": "unavailable",
+          "test_score_sha256": null
+        },
+        "F1_Ccross_Rself_K3": {
+          "prefix_score_sha256": "6ac5e13d00b63c56e95b11a1847d2c6ca861256a38bc1cd7558c9de4dd521acf",
+          "reason": "no_prefix_calibration",
+          "status": "unavailable",
+          "test_score_sha256": "ee7d6359d8ad08610baf1a756a9ae541758e62e9dc7b22d99961d91688489984"
+        },
+        "F1_Ccross_Rself_K64": {
+          "prefix_score_sha256": null,
+          "reason": "R_self: self_prefix_windows_5_lt_K_64",
+          "status": "unavailable",
+          "test_score_sha256": null
+        },
+        "F1_Cself_Rcross_K1500": {
+          "prefix_score_sha256": null,
+          "reason": "R_cross: not_run_by_design: K=1500 is self-only (config.factorial.K, ONLINE_PLAN \u00a74/\u00a77); donor capacity was not evaluated",
+          "status": "not_run_by_design",
+          "test_score_sha256": null
+        },
+        "F1_Cself_Rcross_K16": {
+          "prefix_score_sha256": null,
+          "reason": "C_self: self_prefix_windows_5_lt_K_16",
+          "status": "unavailable",
+          "test_score_sha256": null
+        },
+        "F1_Cself_Rcross_K256": {
+          "prefix_score_sha256": null,
+          "reason": "C_self: self_prefix_windows_5_lt_K_256",
+          "status": "unavailable",
+          "test_score_sha256": null
+        },
+        "F1_Cself_Rcross_K3": {
+          "prefix_score_sha256": "a3887f562717176d969748fd9fc7209c9f6e6a1eb71fa44228d27c0d3950176c",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "02d530cca21b6f57e68bbe64b12a5fa2e5d95022d73593a9f37d58c7b1a15f53"
+        },
+        "F1_Cself_Rcross_K64": {
+          "prefix_score_sha256": null,
+          "reason": "C_self: self_prefix_windows_5_lt_K_64",
+          "status": "unavailable",
+          "test_score_sha256": null
+        },
+        "F1_Cself_Rself_K1500": {
+          "prefix_score_sha256": "6ac5e13d00b63c56e95b11a1847d2c6ca861256a38bc1cd7558c9de4dd521acf",
+          "reason": "no_prefix_calibration",
+          "status": "unavailable",
+          "test_score_sha256": "4ee54077d660509cb94c959c84df2ab6fb942b9ce3c24ab79b766ce82fe0c662"
+        },
+        "F1_Cself_Rself_K16": {
+          "prefix_score_sha256": null,
+          "reason": "C_self: self_prefix_windows_5_lt_K_16",
+          "status": "unavailable",
+          "test_score_sha256": null
+        },
+        "F1_Cself_Rself_K256": {
+          "prefix_score_sha256": null,
+          "reason": "C_self: self_prefix_windows_5_lt_K_256",
+          "status": "unavailable",
+          "test_score_sha256": null
+        },
+        "F1_Cself_Rself_K3": {
+          "prefix_score_sha256": "6ac5e13d00b63c56e95b11a1847d2c6ca861256a38bc1cd7558c9de4dd521acf",
+          "reason": "no_prefix_calibration",
+          "status": "unavailable",
+          "test_score_sha256": "fd3cc494a3013c7d4e3ced4d987a182badc87311fc2e2422985e8b9c4f61ae89"
+        },
+        "F1_Cself_Rself_K64": {
+          "prefix_score_sha256": null,
+          "reason": "C_self: self_prefix_windows_5_lt_K_64",
+          "status": "unavailable",
+          "test_score_sha256": null
+        },
+        "fff_OFFLINE": {
+          "prefix_score_sha256": "1290c340e49d15b1b579bc7425dd8486c25e39a8c358537d6a679a400f6d7fdc",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "a384a46f626301dff8e720ffb39c0590c12afa064df4c84ad2936f773cbe0af1"
+        },
+        "ppp_ALL": {
+          "prefix_score_sha256": "6ac5e13d00b63c56e95b11a1847d2c6ca861256a38bc1cd7558c9de4dd521acf",
+          "reason": "no_prefix_calibration",
+          "status": "unavailable",
+          "test_score_sha256": "5c40d1a0103c499f1999010e964e5686da66fe0fb71d1a42f50f4915dbd9df5d"
+        }
+      },
+      "arms": {
+        "F1_Ccross_Rcross_K16": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K256": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K64": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rcross_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "fff_OFFLINE": {
+          "calibration_identical": false,
+          "causal": false,
+          "emitted_identical": {
+            "test": false,
+            "test_alert_class": false,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        }
+      },
+      "as_of": 1199,
+      "causal_arms_pass": true,
+      "changed_x_sha256": "18f63b5ef30c9d7d54e97206a4557e3f0e7131f6c0b18332a36c222792621c95",
+      "emitted_windows": 8,
+      "id": "TSBADU::780_YAHOO_id_230_Synthetic_tr_500_1st_893",
+      "later_windows": 3,
+      "noncausal_control_changed_emitted": true,
+      "train_end": 500,
+      "x_sha256": "721dd25415604d8a933a32a3f560b03fcdf32d5163084a0bad467ecc08248536"
+    },
+    {
+      "T": 79795,
+      "arm_status": {
+        "F1_ALL": {
+          "prefix_score_sha256": "1a0aaa634450bb43b437712775b8670058d37ec14b82456752a6c801e617a7cf",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "a64355bdf070434994e9b25423e22797cf1e8c23d3b446060d74f45463f70489"
+        },
+        "F1_Ccross_Rcross_K1500": {
+          "prefix_score_sha256": null,
+          "reason": "C_cross: not_run_by_design: K=1500 is self-only (config.factorial.K, ONLINE_PLAN \u00a74/\u00a77); donor capacity was not evaluated",
+          "status": "not_run_by_design",
+          "test_score_sha256": null
+        },
+        "F1_Ccross_Rcross_K16": {
+          "prefix_score_sha256": "fa934e3972bb549c5c627646d7106e37239fc83b3f9862e9ac1701e00a763c3f",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "e383ebfeae580e52cffc585f59e614207aeadefa2dc25df27b07f85f99550138"
+        },
+        "F1_Ccross_Rcross_K256": {
+          "prefix_score_sha256": "ed06cd100651505e0bcfb3dbe843de50529c291feace508e45e4f707ed03c012",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "00198b1e45b5dd257b4f324fdbe84998d925ccc3473b79fbfe101dafc1b15285"
+        },
+        "F1_Ccross_Rcross_K3": {
+          "prefix_score_sha256": "6893de7e70cb3e0798384b9fb62f5b1ad9215a5d3029b730eeee806c433aab04",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "7eb9172ca8882e619f8f2af851cf59345c7d6a6f089c32cd5ef15ac5b7df702c"
+        },
+        "F1_Ccross_Rcross_K64": {
+          "prefix_score_sha256": "5cf843f1457b2363e8dab1ad9fe581706af37fa53b3d4ef409993fe4879f03c6",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "d8c2683c57e8b75f9e390d0db87805dfc89eeabf4d4dd56b0e29837c9e2ec256"
+        },
+        "F1_Ccross_Rself_K1500": {
+          "prefix_score_sha256": null,
+          "reason": "C_cross: not_run_by_design: K=1500 is self-only (config.factorial.K, ONLINE_PLAN \u00a74/\u00a77); donor capacity was not evaluated",
+          "status": "not_run_by_design",
+          "test_score_sha256": null
+        },
+        "F1_Ccross_Rself_K16": {
+          "prefix_score_sha256": "1e34a1ef396130685ed61af00c756f25546946516948fff9f596efd7744a6322",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "97bd81bf76f5df997f12e3bff70882efd096fcb8aa5b5751e10d7140ee870945"
+        },
+        "F1_Ccross_Rself_K256": {
+          "prefix_score_sha256": "c3cc66cd3f12c2172249835e66e5511f382c2e77c00f7ba7a6b2b2fb01af5397",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "f74b5d6a6286c0e1bc1c7c96a1b87d7c73e6c7752e8d8db496a805274ad6d71d"
+        },
+        "F1_Ccross_Rself_K3": {
+          "prefix_score_sha256": "27c53252ebde51e7924b83d053517ef0f37e2d7dcbdffe2bc884a0254c2b6f81",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "168872af7c1c37b5e62f1c589f31630f444c6b69f08230650538dc7f35e54f36"
+        },
+        "F1_Ccross_Rself_K64": {
+          "prefix_score_sha256": "2db8b318e2a45d2dc65fc85b969858d310b375e117d1f209920909753882d106",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "709e6d1b8193ec499ac2649b8da5ab3714ae9e62eed2624b68f83f93d1ea060e"
+        },
+        "F1_Cself_Rcross_K1500": {
+          "prefix_score_sha256": null,
+          "reason": "R_cross: not_run_by_design: K=1500 is self-only (config.factorial.K, ONLINE_PLAN \u00a74/\u00a77); donor capacity was not evaluated",
+          "status": "not_run_by_design",
+          "test_score_sha256": null
+        },
+        "F1_Cself_Rcross_K16": {
+          "prefix_score_sha256": "e4be193146fd1fbce9affb5252421d174be8b683e2941f78d68613eecb05720f",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "c46679a01ea77f84f0e071f918e260fa10db219509b5438dfce626b7db745bcb"
+        },
+        "F1_Cself_Rcross_K256": {
+          "prefix_score_sha256": "b3ad5191d35fad2ae5b72055b571dbb49f76f1946b35d2c029949f76daa8bfab",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "07b9ea7f33e4dd19b6620018b850a11d88ec7fc6c00443fec0c617ed2d97190a"
+        },
+        "F1_Cself_Rcross_K3": {
+          "prefix_score_sha256": "dab75884b905391c3db7e28c758ce74f1f518ec23c67ec111c5f8c18f46daea0",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "1d8c0a922bb2a20563b2e19a792251f51d73bab4c2cecbb44dc32c6c603050f0"
+        },
+        "F1_Cself_Rcross_K64": {
+          "prefix_score_sha256": "6be8d4836f61abc52e7a5730ad593df7fe25ab5ee00279aaa31e4ecfb2e9617d",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "a79982c3f519657fb7bed5b3943974c48cfa6abd3bc7f2b4449fe7bc6e3c22ba"
+        },
+        "F1_Cself_Rself_K1500": {
+          "prefix_score_sha256": "1a0aaa634450bb43b437712775b8670058d37ec14b82456752a6c801e617a7cf",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "a64355bdf070434994e9b25423e22797cf1e8c23d3b446060d74f45463f70489"
+        },
+        "F1_Cself_Rself_K16": {
+          "prefix_score_sha256": "bdf3992e0af85965ddf3cb8799e1767b195f3057ed3d3d10b36b4f060cd2922b",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "e2758f9dddb7016ea71a6d4a39228a919805ee9a888ef259db740c1cac6381e6"
+        },
+        "F1_Cself_Rself_K256": {
+          "prefix_score_sha256": "79ed2c534eac850e88b01b214867312f7d187d24f99a555141c1a82c974fde7d",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "5a96058f13ef1afa2d47e5a8835730900cea282919401845da76734f17049e8e"
+        },
+        "F1_Cself_Rself_K3": {
+          "prefix_score_sha256": "63c006c482456a773bbccd2b76715477c2e340c0ae01cd2b1c7edd51efed9dc4",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "77abc98051cbb58870c6d23051acda3d0867498627ed31c54bb99c790f1e0987"
+        },
+        "F1_Cself_Rself_K64": {
+          "prefix_score_sha256": "84bd23f76096d239d5d5e78f371f2a0638ff1f6bad9cc6291aba831a7283c46c",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "0471314870c623b299663f75e80e0a042e64e65b2b8f09c2ca588e0b4fbef0ac"
+        },
+        "fff_OFFLINE": {
+          "prefix_score_sha256": "3ecf7608e003cdef364f07f29b9d3682e12ea459676e3f1eaeeed3ab40997655",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "c825f56fe3b2306470940e68c85ec36b598bb52e628080cc3f52ec6ffa9b08d4"
+        },
+        "ppp_ALL": {
+          "prefix_score_sha256": "986167b3c85b17c7ea6fc7adc9635314c7d67e468cba5e85e68d9cd62f1dc4af",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "7ac6aaf3d96a6916e9393fe31428e128a219d2557f733221ed702ba71f5284ee"
+        }
+      },
+      "arms": {
+        "F1_ALL": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K16": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K256": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K64": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rself_K16": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rself_K256": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rself_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rself_K64": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rcross_K16": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rcross_K256": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rcross_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rcross_K64": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rself_K1500": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rself_K16": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rself_K256": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rself_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rself_K64": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "fff_OFFLINE": {
+          "calibration_identical": false,
+          "causal": false,
+          "emitted_identical": {
+            "test": false,
+            "test_alert_class": false,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "ppp_ALL": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        }
+      },
+      "as_of": 50099,
+      "causal_arms_pass": true,
+      "changed_x_sha256": "631c13e8bb663262cd5dedd33ab143b28f235c59d8e022f910b7817fd0154091",
+      "emitted_windows": 248,
+      "id": "UCR2021::001_UCR_Anomaly_DISTORTED1sddb40_35000_52000_52620",
+      "later_windows": 494,
+      "noncausal_control_changed_emitted": true,
+      "train_end": 35000,
+      "x_sha256": "128492ea748959eabc097980faa803005bedf584061874e612a9fc8a3a3fda25"
+    },
+    {
+      "T": 79795,
+      "arm_status": {
+        "F1_ALL": {
+          "prefix_score_sha256": "1a0aaa634450bb43b437712775b8670058d37ec14b82456752a6c801e617a7cf",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "a64355bdf070434994e9b25423e22797cf1e8c23d3b446060d74f45463f70489"
+        },
+        "F1_Ccross_Rcross_K1500": {
+          "prefix_score_sha256": null,
+          "reason": "C_cross: not_run_by_design: K=1500 is self-only (config.factorial.K, ONLINE_PLAN \u00a74/\u00a77); donor capacity was not evaluated",
+          "status": "not_run_by_design",
+          "test_score_sha256": null
+        },
+        "F1_Ccross_Rcross_K16": {
+          "prefix_score_sha256": "fa934e3972bb549c5c627646d7106e37239fc83b3f9862e9ac1701e00a763c3f",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "e383ebfeae580e52cffc585f59e614207aeadefa2dc25df27b07f85f99550138"
+        },
+        "F1_Ccross_Rcross_K256": {
+          "prefix_score_sha256": "ed06cd100651505e0bcfb3dbe843de50529c291feace508e45e4f707ed03c012",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "00198b1e45b5dd257b4f324fdbe84998d925ccc3473b79fbfe101dafc1b15285"
+        },
+        "F1_Ccross_Rcross_K3": {
+          "prefix_score_sha256": "6893de7e70cb3e0798384b9fb62f5b1ad9215a5d3029b730eeee806c433aab04",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "7eb9172ca8882e619f8f2af851cf59345c7d6a6f089c32cd5ef15ac5b7df702c"
+        },
+        "F1_Ccross_Rcross_K64": {
+          "prefix_score_sha256": "5cf843f1457b2363e8dab1ad9fe581706af37fa53b3d4ef409993fe4879f03c6",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "d8c2683c57e8b75f9e390d0db87805dfc89eeabf4d4dd56b0e29837c9e2ec256"
+        },
+        "F1_Ccross_Rself_K1500": {
+          "prefix_score_sha256": null,
+          "reason": "C_cross: not_run_by_design: K=1500 is self-only (config.factorial.K, ONLINE_PLAN \u00a74/\u00a77); donor capacity was not evaluated",
+          "status": "not_run_by_design",
+          "test_score_sha256": null
+        },
+        "F1_Ccross_Rself_K16": {
+          "prefix_score_sha256": "1e34a1ef396130685ed61af00c756f25546946516948fff9f596efd7744a6322",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "97bd81bf76f5df997f12e3bff70882efd096fcb8aa5b5751e10d7140ee870945"
+        },
+        "F1_Ccross_Rself_K256": {
+          "prefix_score_sha256": "c3cc66cd3f12c2172249835e66e5511f382c2e77c00f7ba7a6b2b2fb01af5397",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "f74b5d6a6286c0e1bc1c7c96a1b87d7c73e6c7752e8d8db496a805274ad6d71d"
+        },
+        "F1_Ccross_Rself_K3": {
+          "prefix_score_sha256": "27c53252ebde51e7924b83d053517ef0f37e2d7dcbdffe2bc884a0254c2b6f81",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "168872af7c1c37b5e62f1c589f31630f444c6b69f08230650538dc7f35e54f36"
+        },
+        "F1_Ccross_Rself_K64": {
+          "prefix_score_sha256": "2db8b318e2a45d2dc65fc85b969858d310b375e117d1f209920909753882d106",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "709e6d1b8193ec499ac2649b8da5ab3714ae9e62eed2624b68f83f93d1ea060e"
+        },
+        "F1_Cself_Rcross_K1500": {
+          "prefix_score_sha256": null,
+          "reason": "R_cross: not_run_by_design: K=1500 is self-only (config.factorial.K, ONLINE_PLAN \u00a74/\u00a77); donor capacity was not evaluated",
+          "status": "not_run_by_design",
+          "test_score_sha256": null
+        },
+        "F1_Cself_Rcross_K16": {
+          "prefix_score_sha256": "e4be193146fd1fbce9affb5252421d174be8b683e2941f78d68613eecb05720f",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "c46679a01ea77f84f0e071f918e260fa10db219509b5438dfce626b7db745bcb"
+        },
+        "F1_Cself_Rcross_K256": {
+          "prefix_score_sha256": "b3ad5191d35fad2ae5b72055b571dbb49f76f1946b35d2c029949f76daa8bfab",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "07b9ea7f33e4dd19b6620018b850a11d88ec7fc6c00443fec0c617ed2d97190a"
+        },
+        "F1_Cself_Rcross_K3": {
+          "prefix_score_sha256": "dab75884b905391c3db7e28c758ce74f1f518ec23c67ec111c5f8c18f46daea0",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "1d8c0a922bb2a20563b2e19a792251f51d73bab4c2cecbb44dc32c6c603050f0"
+        },
+        "F1_Cself_Rcross_K64": {
+          "prefix_score_sha256": "6be8d4836f61abc52e7a5730ad593df7fe25ab5ee00279aaa31e4ecfb2e9617d",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "a79982c3f519657fb7bed5b3943974c48cfa6abd3bc7f2b4449fe7bc6e3c22ba"
+        },
+        "F1_Cself_Rself_K1500": {
+          "prefix_score_sha256": "1a0aaa634450bb43b437712775b8670058d37ec14b82456752a6c801e617a7cf",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "a64355bdf070434994e9b25423e22797cf1e8c23d3b446060d74f45463f70489"
+        },
+        "F1_Cself_Rself_K16": {
+          "prefix_score_sha256": "bdf3992e0af85965ddf3cb8799e1767b195f3057ed3d3d10b36b4f060cd2922b",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "e2758f9dddb7016ea71a6d4a39228a919805ee9a888ef259db740c1cac6381e6"
+        },
+        "F1_Cself_Rself_K256": {
+          "prefix_score_sha256": "79ed2c534eac850e88b01b214867312f7d187d24f99a555141c1a82c974fde7d",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "5a96058f13ef1afa2d47e5a8835730900cea282919401845da76734f17049e8e"
+        },
+        "F1_Cself_Rself_K3": {
+          "prefix_score_sha256": "63c006c482456a773bbccd2b76715477c2e340c0ae01cd2b1c7edd51efed9dc4",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "77abc98051cbb58870c6d23051acda3d0867498627ed31c54bb99c790f1e0987"
+        },
+        "F1_Cself_Rself_K64": {
+          "prefix_score_sha256": "84bd23f76096d239d5d5e78f371f2a0638ff1f6bad9cc6291aba831a7283c46c",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "0471314870c623b299663f75e80e0a042e64e65b2b8f09c2ca588e0b4fbef0ac"
+        },
+        "fff_OFFLINE": {
+          "prefix_score_sha256": "3ecf7608e003cdef364f07f29b9d3682e12ea459676e3f1eaeeed3ab40997655",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "c825f56fe3b2306470940e68c85ec36b598bb52e628080cc3f52ec6ffa9b08d4"
+        },
+        "ppp_ALL": {
+          "prefix_score_sha256": "986167b3c85b17c7ea6fc7adc9635314c7d67e468cba5e85e68d9cd62f1dc4af",
+          "reason": null,
+          "status": "scored",
+          "test_score_sha256": "7ac6aaf3d96a6916e9393fe31428e128a219d2557f733221ed702ba71f5284ee"
+        }
+      },
+      "arms": {
+        "F1_ALL": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K16": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K256": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K64": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rself_K16": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rself_K256": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rself_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rself_K64": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rcross_K16": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rcross_K256": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rcross_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rcross_K64": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rself_K1500": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rself_K16": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rself_K256": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rself_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rself_K64": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "fff_OFFLINE": {
+          "calibration_identical": false,
+          "causal": false,
+          "emitted_identical": {
+            "test": false,
+            "test_alert_class": false,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "ppp_ALL": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        }
+      },
+      "as_of": 64919,
+      "causal_arms_pass": true,
+      "changed_x_sha256": "574164fa677a77bfd69ce30b5bb4364e0a2c9ad7d69edd4cdc7abfb93eaae99e",
+      "emitted_windows": 495,
+      "id": "UCR2021::001_UCR_Anomaly_DISTORTED1sddb40_35000_52000_52620",
+      "later_windows": 247,
+      "noncausal_control_changed_emitted": true,
+      "train_end": 35000,
+      "x_sha256": "128492ea748959eabc097980faa803005bedf584061874e612a9fc8a3a3fda25"
+    }
+  ],
+  "version": "review6-future-replacement-v1",
+  "weights_sha256": "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba"
+}
