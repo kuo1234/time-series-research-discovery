@@ -43,6 +43,54 @@ def load_series(sid):
         return f["x"].reshape(-1).astype(np.float64), f["label"].reshape(-1).astype(np.int64)
 
 
+def load_x(sid):
+    with np.load(SERIES / f"{key(sid)}.npz", allow_pickle=False) as f:
+        if str(f["id"].item()) != sid:
+            raise ValueError(f"series id mismatch {sid}")
+        return f["x"].reshape(-1).astype(np.float64)
+
+
+COHORT_SHA = None
+
+
+def preflight(rows, cache, cohort):
+    """Fail-fast before any label read (review 6 sec 5). Raises on the first failure."""
+    import s7_p1 as b0
+    co = {r["id"]: r for r in csv.DictReader(cohort.open())}
+    if {r["id"] for r in rows} != {i for i, r in co.items() if r["E"] == "1"} or len(rows) != 109:
+        raise SystemExit("PREFLIGHT FAIL: pool != fixed E1 roster (109)")
+    out = {}
+    for r in rows:
+        sid, T, cut = r["id"], int(r["T"]), int(r["train_end"])
+        if co[sid]["group"] != r["group_id"] or int(co[sid]["T"]) != T or int(co[sid]["train_end"]) != cut:
+            raise SystemExit(f"PREFLIGHT FAIL: roster metadata {sid}")
+        x = load_x(sid)
+        meta = json.loads((cache / f"{key(sid)}.json").read_text())
+        fp, tim = meta["fingerprint"], meta["timing_seconds"]
+        npz = cache / f"{key(sid)}.npz"
+        enc = np.arange(0, T - W + 1, STEP, dtype=np.int64)
+        checks = {
+            "T": len(x) == T,
+            "input_sha": fp["input_sha256"] == sha(np.ascontiguousarray(x).tobytes()),
+            "starts_sha": fp["starts_sha256"] == sha(enc.tobytes()),
+            "cache_sha": meta["scores_sha256"] == sha(npz.read_bytes()),
+        }
+        with np.load(npz, allow_pickle=False) as f:
+            checks["l12_parity"] = bool(np.array_equal(f["L12"], f["B0"])) and bool(tim["L12"]["parity_ok"])
+            checks["finite"] = all(np.isfinite(f[k]).all() for k in f.files)
+        refs = b0.reference_ids(len(enc))
+        q = np.flatnonzero(enc + W > cut)
+        legal = (np.abs(enc[refs][None, :] - enc[q][:, None]) >= W).sum(1)
+        checks["legal_test_ge3"] = bool(len(q) and legal.min() >= 3)
+        checks["legal_matches_record"] = all(tim[k]["legal_test_lt3"] == 0 for k in ("L4", "L6", "L8", "L10", "L12", "M5"))
+        bad = [k for k, ok in checks.items() if not ok]
+        if bad:
+            raise SystemExit(f"PREFLIGHT FAIL {sid}: {bad}")
+        out[sid] = {"legal_test_min_recomputed": int(legal.min()), "n_test_queries": int(len(q))}
+    print("PREFLIGHT PASS", len(rows), flush=True)
+    return out
+
+
 def robust_prefix(values, cut):
     """Part V run_part_v.robust_prefix (verbatim rule)."""
     values = np.asarray(values, dtype=np.float64)
@@ -65,16 +113,32 @@ def cand_starts(T, cut):
 
 
 def window_scores(signal, starts, pool="mean"):
+    """Per-window float64 direct mean (S7 s7_p1.py L1552-1559) or max. Windows containing a
+    non-finite point get NaN (missing mask); they are ranked last and never selected."""
     v = np.asarray(signal, dtype=np.float64)
-    if pool == "mean":
-        s = np.r_[0.0, np.cumsum(v)]
-        return (s[starts + W] - s[starts]) / W
-    return np.lib.stride_tricks.sliding_window_view(v, W)[starts].max(1)
+    out = np.empty(len(starts), dtype=np.float64)
+    for j, s in enumerate(starts):
+        w = v[s:s + W]
+        if not np.isfinite(w).all():
+            out[j] = np.nan
+        else:
+            out[j] = w.mean() if pool == "mean" else w.max()
+    return out
 
 
-def nms_order(starts, scores):
-    """Greedy NMS over the whole list. Returns (kept indices in order, pre-NMS order)."""
-    order = np.lexsort((starts, -scores))
+def nms_order(starts, scores, tie="early", favour=None):
+    """Greedy NMS over the whole list. Returns (kept indices in order, pre-NMS order).
+    tie: "early" (main rule: earlier start first), "late", or "adverse" (windows in `favour`,
+    i.e. event-overlapping, placed after every equal-score window). Missing windows excluded."""
+    sc = np.where(np.isfinite(scores), scores, -np.inf)
+    if tie == "early":
+        order = np.lexsort((starts, -sc))
+    elif tie == "late":
+        order = np.lexsort((-starts, -sc))
+    else:
+        fav = np.zeros(len(starts), np.int64) if favour is None else np.asarray(favour, np.int64)
+        order = np.lexsort((starts, fav, -sc))
+    order = np.array([i for i in order if np.isfinite(scores[i])], dtype=np.int64)
     kept = []
     for i in order:
         s = int(starts[i])
@@ -105,10 +169,12 @@ def main():
     ap.add_argument("--cache", type=Path, default=HERE / "in/layer_cache")
     ap.add_argument("--out", type=Path, default=HERE / "out")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--cohort", type=Path, default=HERE / "cohort.csv")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     rows = list(csv.DictReader(args.pool.open()))
     assert len(rows) == 109 and len({r["group_id"] for r in rows}) == 9, "pool"
+    preinfo = preflight(rows, args.cache, args.cohort)  # stops before any label read
     if args.limit:
         rows = rows[:args.limit]
 
@@ -147,6 +213,8 @@ def main():
             "cand_starts_sha256": sha(starts.tobytes()),
             "fingerprint_version": fp["version"], "runner_sha256": fp["runner_sha256"],
             "weights_sha256": fp["weights_sha256"],
+            "legal_test_min_recomputed": preinfo[sid]["legal_test_min_recomputed"],
+            "window_mean": "direct_float64_per_window",
         })
         # ---- systems: point signals
         sig = {k: pts[k] for k in ("B0", "L4", "L6", "L8", "L10", "L12", "M5", "W6")}
@@ -202,7 +270,15 @@ def main():
                 first_pre = min((pre_pos[i] for i in ov), default=None)
                 kept_ov = sorted((kept_pos[i], i) for i in ov if i in kept_pos)
                 post, fw = (kept_ov[0][0] + 1, int(kept_ov[0][1])) if kept_ov else (-1, -1)
+                fav = np.array([starts[i] < b and starts[i] + W > a for i in range(len(starts))])
+                tie_hits = {}
+                for tie in ("late", "adverse"):
+                    kt, _ = nms_order(starts, ws, tie, fav)
+                    tie_hits[tie] = int(any(fav[i] for i in kt[:K]))
+                ntie = int(np.sum(ws[np.isfinite(ws)] == ws[kth])) if np.isfinite(ws[kth]) else 0
                 ev_out.append({
+                    "hit_tie_late": tie_hits["late"], "hit_tie_adverse": tie_hits["adverse"],
+                    "n_tied_with_kth": ntie, "n_missing_windows": int((~np.isfinite(ws)).sum()),
                     "id": sid, "group_id": g, "system": name, "event_id": ei + 1,
                     "event_start": a, "event_stop": b, "K": K,
                     "hit": int(0 < post <= K), "rank_before_nms": (first_pre + 1) if first_pre is not None else -1,
