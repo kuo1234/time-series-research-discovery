@@ -40,6 +40,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
+    args.out = args.out.resolve()  # the encoder loader may change the cwd
     import encode_s7_tokens as enc
     import period
     import visual
