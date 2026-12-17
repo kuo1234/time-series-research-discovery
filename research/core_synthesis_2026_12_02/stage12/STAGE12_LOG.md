@@ -266,3 +266,9 @@
 - `out/review4_k1500_self/preflight.json` SHA-256 `5608ae19ff467ae441017d52c00bceecef35a944e0426407277d64f06f3daa72`；其 `SHA256SUMS` 檔案 SHA-256 `492893a25085231299b4053f93d60762b15c8f0752cf83563ec698e62f41ce1b`。
 - 新增 `run_online.py`、`run_online.sh`、`synthetic_fixture.py`、`test_online_runner.py` 與 `ARMS.md` 執行說明。Runner 在任何 E1 label read 前驗證兩個 cost gates、hash、K 與 donor quotas；同一 `resource.lock` 下等待 host memory/GPU 空閒；按序列原子存檔、校驗 SHA、可續跑和重建。K=1,500 僅輸出 self/self；K=256 fixed budget 不與 1,500 self cap 合併。22 項線上單測、py_compile、bash -n、diff check 通過。
 - 狀態：SHORT（PID 2051707）與 LAYER（PID 2220001）仍佔用 GB10／A6000；不干預。K=256 cross gate、正式 E1／synthetic 全量尚未啟動；E0 labels 仍封存，Part V hold 不變。
+
+## 2026-12-17 Codex 第五次審查（`reviews/CODEX_STAGE12_REVIEW5.md`、`VIT_P0_HANDOFF.md`）與分工
+- **方向**：把核心問題收斂為「純 ViT」：固定一個凍結編碼器、一個視圖、一次前向傳遞，能否用不同層或讀出改善影像式時序異常檢索。原始波形的 ACF、峰錨點、D、T、L、MP 不算純 ViT 證據；PER1／PERk／C15 與依 P₀ 切圈的結果只供設計參考。F1 是繪圖改動，不能歸給多層互補。Part V 不追加、暫停不解除。
+- **重算重點**：W6 在 11 條上多中的 4 件，恰好是兩個單因素對照（L6 不限位置、L12h 欄讀出）救回集合的聯集：#387、#806 連 B0 改 max 也中；#048 是同層換讀出即可；**#797 是唯一的「換層才救回」線索**。Dot 補核：B0 改 max 與 B0＋W6 平均命中**同一批 5 件**。
+- **線上 runner 兩個錯誤**（§4.1）：只用跨來源參考時 donor／target 索引錯位（#780 K=16：應取 16–31，實際取 32–47）；事件配對把發布時已過事件終點的窗算成命中。lab 上的 `full_e1_synthetic_v2` 讓它跑完但不採信，修正後重新核對、重跑受影響部分。
+- **分工（Owner 指示：Astra 或 Opus 完成，lab 與 lab2 不受 GPU／RAM 限制，完成後自審再交 Owner 審查）**：Opus ONLINE（§4.1）、Opus P0＋P3（LAYER／SHORT 收件、三組逐件歸因、ln_post 小對照、融合與閘門的低成本重播）、Astra P1a＋P2b（局部性、繪圖碰撞與振幅保真）、Astra P1b＋P2a（只由 token 估週期、順序與轉移）。Luna 大腦收尾後停下；LAYER、SHORT 依交接清單補齊輸出。
