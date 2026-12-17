@@ -1,6 +1,7 @@
 """Integrity-checked materialization of online PREFIX outputs."""
 
 import csv
+import gzip
 import json
 import os
 from pathlib import Path
@@ -21,121 +22,124 @@ def result_rows(out_dir, manifest):
     for key in sorted(manifest["completed"]):
         entry = manifest["completed"][key]
         verify_completed(out_dir, entry)
-        yield json.loads((out_dir / entry["record_path"]).read_text())
+        yield entry, json.loads((out_dir / entry["record_path"]).read_text())
 
 
-def write_outputs(out_dir, manifest):
-    rows = []
-    fields = [
-        "id", "source", "group", "requested_K", "actual_K", "C", "R",
-        "status", "reason", "prefix_queries", "valid_prefix_queries",
-        "test_queries", "valid_test_queries", "test_event_count",
-        "p99_event_hits", "p99_event_recall", "p99_event_delays",
-        "p99_alert_windows", "p99_alert_segments", "p99_normal_alert_windows",
-        "p99_normal_windows", "p99_normal_alerts_per_1000",
-        "top1_event_hits", "top1_event_count", "top1_event_recall",
-        "release_first", "release_last", "prefix_score_sha256",
-        "test_score_sha256",
-    ]
-    for record in result_rows(out_dir, manifest):
-        for arm in record["arms"].values():
+RESULT_FIELDS = [
+    "id", "source", "group", "arm", "requested_K", "actual_K", "C", "R", "causal",
+    "status", "reason", "prefix_queries", "valid_prefix_queries",
+    "test_queries", "valid_test_queries", "test_event_count",
+    "prefix_threshold_z", "prefix_threshold_raw", "calibration_median",
+    "calibration_scale", "calibration_n",
+    "online_in_event", "online_late", "online_miss", "online_in_event_feasible_events",
+    "online_alerts", "online_alert_segments", "online_alerts_in_event",
+    "online_alerts_late_overlap", "online_alerts_normal", "online_normal_alert_runs",
+    "online_normal_windows", "online_alerts_crediting_multiple_events",
+    "p99_event_hits", "p99_event_delays", "p99_alert_windows", "p99_normal_alert_windows",
+    "p99_normal_windows", "top1_event_hits", "top1_event_count",
+    "retro_nms120_top1_event_hits", "retro_nms120_top1_selected",
+    "stitched_status", "stitched_retro_b0_1pct_event_recall",
+    "stitched_max_abs_diff_vs_prefix_archive",
+    "release_first", "release_last", "prefix_score_sha256", "test_score_sha256",
+]
+EVENT_FIELDS = [
+    "id", "source", "group", "arm", "event_start", "event_stop", "status",
+    "first_emitted_at", "delay", "after_end", "overlap_windows",
+    "scoreable_overlap_windows", "in_event_feasible_windows",
+    "in_event_feasible_scoreable",
+]
+WINDOW_FIELDS = [
+    "id", "arm", "query_start", "ready_at", "emitted_at", "score", "calibrated",
+    "prefix_threshold_z", "available_refs", "reason", "alert", "alert_class",
+]
+ALERT_CLASS = {-1: "", 0: "in_event", 1: "late_overlap", 2: "normal"}
+REASONS = {0: "scoreable", 1: "legal_references_lt_3", 2: "nonfinite_score"}
+
+
+def _write_csv(path, fields, rows, compress=False):
+    temp = path.with_name(path.name + ".tmp")
+    opener = (lambda p: gzip.open(p, "wt", newline="", compresslevel=6)) if compress \
+        else (lambda p: p.open("w", newline=""))
+    with opener(temp) as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    os.replace(temp, path)
+
+
+def write_outputs(out_dir, manifest, windows=True):
+    rows, events, window_rows = [], [], []
+    for entry, record in result_rows(out_dir, manifest):
+        arrays = np.load(out_dir / entry["scores_path"]) if windows else None
+        for arm_name, arm in sorted(record["arms"].items()):
             metrics = arm.get("metrics", {})
-            event_count = len(record["events_test"])
+            cal = arm.get("calibration") or {}
+            stitched = arm.get("stitched_retro") or {}
+            base = {"id": record["id"], "source": record["source"],
+                    "group": record["group"], "arm": arm_name}
             rows.append({
-                "id": record["id"],
-                "source": record["source"],
-                "group": record["group"],
+                **base,
                 **{name: arm.get(name) for name in (
                     "requested_K", "actual_K", "C", "R", "status", "reason",
                     "prefix_queries", "valid_prefix_queries", "test_queries",
                     "valid_test_queries", "release_first", "release_last",
-                    "prefix_score_sha256", "test_score_sha256",
+                    "prefix_score_sha256", "test_score_sha256", "prefix_threshold_raw",
                 )},
-                "test_event_count": event_count,
-                "p99_event_hits": metrics.get("p99_event_hits"),
-                "p99_event_recall": (
-                    metrics["p99_event_hits"] / event_count
-                    if event_count and metrics.get("p99_event_hits") is not None else None
-                ),
+                "causal": arm.get("causal", True),
+                "test_event_count": len(record["events_test"]),
+                "prefix_threshold_z": cal.get("threshold"),
+                "calibration_median": cal.get("median"),
+                "calibration_scale": cal.get("scale"),
+                "calibration_n": cal.get("n"),
+                **{name: metrics.get(name) for name in RESULT_FIELDS if name.startswith(
+                    ("online_", "p99_", "top1_", "retro_")
+                ) and name != "p99_event_delays"},
                 "p99_event_delays": json.dumps(metrics.get("p99_event_delays", [])),
-                "p99_alert_windows": metrics.get("p99_alert_windows"),
-                "p99_alert_segments": metrics.get("p99_alert_segments"),
-                "p99_normal_alert_windows": metrics.get("p99_normal_alert_windows"),
-                "p99_normal_windows": metrics.get("p99_normal_windows"),
-                "p99_normal_alerts_per_1000": metrics.get("p99_normal_alerts_per_1000"),
-                "top1_event_hits": metrics.get("top1_event_hits"),
-                "top1_event_count": metrics.get("top1_event_count"),
-                "top1_event_recall": (
-                    metrics["top1_event_hits"] / metrics["top1_event_count"]
-                    if metrics.get("top1_event_count")
-                    and metrics.get("top1_event_hits") is not None else None
+                "stitched_status": stitched.get("status"),
+                "stitched_retro_b0_1pct_event_recall": stitched.get("retro_b0_1pct_event_recall"),
+                "stitched_max_abs_diff_vs_prefix_archive": stitched.get(
+                    "max_abs_diff_vs_prefix_archive"
                 ),
             })
-    csv_path = out_dir / "results.csv"
-    temp = csv_path.with_suffix(".csv.tmp")
-    with temp.open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
-    os.replace(temp, csv_path)
+            for event in metrics.get("online_events", []):
+                events.append({**base, **{key: event.get(key) for key in EVENT_FIELDS[4:]}})
+            if arrays is not None and arm.get("status") == "scored":
+                scores = arrays[f"{arm_name}_test"]
+                z = (scores - cal["median"]) / cal["scale"]
+                for i, start in enumerate(arrays["test_query_start"]):
+                    cls = int(arrays[f"{arm_name}_test_alert_class"][i])
+                    window_rows.append({
+                        "id": record["id"], "arm": arm_name,
+                        "query_start": int(start),
+                        "ready_at": int(arrays["test_ready_at"][i]),
+                        "emitted_at": int(arrays["test_emitted_at"][i]),
+                        "score": repr(float(scores[i])),
+                        "calibrated": repr(float(z[i])),
+                        "prefix_threshold_z": repr(float(cal["threshold"])),
+                        "available_refs": int(arrays[f"{arm_name}_test_refs"][i]),
+                        "reason": REASONS[int(arrays[f"{arm_name}_test_reason"][i])],
+                        "alert": int(cls >= 0),
+                        "alert_class": ALERT_CLASS[cls],
+                    })
+        if arrays is not None:
+            arrays.close()
+    _write_csv(out_dir / "results.csv", RESULT_FIELDS, rows)
+    _write_csv(out_dir / "events.csv", EVENT_FIELDS, events)
+    if windows:
+        _write_csv(out_dir / "windows.csv.gz", WINDOW_FIELDS, window_rows, compress=True)
 
     report = [
-        "# Online PREFIX E1 + synthetic results",
+        "# Online PREFIX E1 + synthetic results (machine summary)",
         "",
         f"- Status: `{manifest['status']}`",
         f"- Completed series: {len(manifest['completed'])}",
         f"- Cohort SHA-256: `{manifest['signature']['cohort_sha256']}`",
-        f"- Config SHA-256: `{manifest['signature']['sha256']['config.json']}`",
-        "- E1 labels are used only for the frozen E==1 cohort; no E0 labels are read.",
-        "- Main alerts are released per window at `start+239`; top-1% is retrospective only.",
-        "- Results are exploratory, not independent confirmation or Part V evidence.",
-        "",
-        "| Source | Requested K | C | R | Scored series | Event hits / scored events (all events) | Median delay (points) | Normal alerts / 1000 windows |",
-        "|---|---:|---|---|---:|---:|---:|---:|",
+        "- Primary: per-window threshold alerts emitted at `start+239`; events are",
+        "  in-event / late (overlap, emitted after event end) / miss. `p99_*` columns",
+        "  are the legacy any-overlap accounting kept for v2 comparison.",
+        "- Tables for the review are rebuilt by `review5/tables.py` from",
+        "  `results.csv` and `events.csv`.",
     ]
-    aggregates = {}
-    for row in rows:
-        key = (row["source"], row["requested_K"], row["C"], row["R"])
-        item = aggregates.setdefault(key, {
-            "scored": 0, "hits": 0, "events_scored": 0,
-            "events_total": 0, "delays": [],
-            "normal_alerts": 0, "normal_windows": 0,
-        })
-        item["scored"] += int(row["status"] == "scored")
-        item["events_total"] += int(row["test_event_count"] or 0)
-        if row["status"] == "scored":
-            item["hits"] += int(row["p99_event_hits"] or 0)
-            item["events_scored"] += int(row["test_event_count"] or 0)
-        try:
-            item["delays"].extend(
-                delay for delay in json.loads(row["p99_event_delays"]) if delay is not None
-            )
-        except (TypeError, json.JSONDecodeError):
-            pass
-        item["normal_alerts"] += int(row["p99_normal_alert_windows"] or 0)
-        item["normal_windows"] += int(row["p99_normal_windows"] or 0)
-    for key, item in sorted(aggregates.items(), key=lambda pair: (
-        pair[0][0], int(pair[0][1]), pair[0][2], pair[0][3]
-    )):
-        source, budget, c_name, r_name = key
-        delays = item["delays"]
-        median_delay = float(np.median(delays)) if delays else None
-        alert_rate = (
-            item["normal_alerts"] * 1000 / item["normal_windows"]
-            if item["normal_windows"] else None
-        )
-        report.append(
-            f"| {source} | {budget} | {c_name} | {r_name} | {item['scored']} | "
-            f"{item['hits']} / {item['events_scored']} ({item['events_total']}) | "
-            f"{median_delay if median_delay is not None else '—'} | "
-            f"{alert_rate if alert_rate is not None else '—'} |"
-        )
-    report.extend([
-        "",
-        "Raw window scores, per-series calibration, selected donor starts and SHA-256",
-        "are stored in `scores/`, `records/` and `manifest.json`. Rebuild this table",
-        "from the committed `run_online.py` using `--rebuild-only`.",
-    ])
     report_path = out_dir / "REPORT.md"
     temp_report = report_path.with_suffix(".md.tmp")
     temp_report.write_text("\n".join(report) + "\n")

@@ -1,5 +1,6 @@
 """Pure online PREFIX metric and cost-gate contracts."""
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -8,6 +9,10 @@ import numpy as np
 from logic import (
     WINDOW,
     alerts_and_event_delays,
+    joint_reference_layout,
+    nms_top_budget,
+    segment_layout,
+    online_event_outcomes,
     release_times,
     top_fraction_indices,
 )
@@ -78,9 +83,38 @@ def score_metrics(starts, scores, calibration_record, events):
         for start, end in events
     ]
     event_hits = sum(delay is not None for delay in delays)
+    online = online_event_outcomes(
+        starts, calibrated, calibration_record["threshold"], events
+    )
+    statuses = [item["status"] for item in online["events"]]
+    nms = nms_top_budget(starts, scores, 0.01, 120)
+    nms_hits = [
+        bool(np.any((starts[nms] < end) & (starts[nms] + WINDOW > start)))
+        for start, end in events
+    ]
     return {
         **result,
         "status": "scored",
+        # Review 5 causal accounting (primary online numbers).
+        "online_events": online["events"],
+        "online_in_event": statuses.count("in_event"),
+        "online_late": statuses.count("late"),
+        "online_miss": statuses.count("miss"),
+        "online_in_event_feasible_events": int(sum(
+            item["in_event_feasible_scoreable"] > 0 for item in online["events"]
+        )),
+        "online_alerts": online["alerts"],
+        "online_alert_segments": online["alert_segments"],
+        "online_alerts_in_event": online["alerts_in_event"],
+        "online_alerts_late_overlap": online["alerts_late_overlap"],
+        "online_alerts_normal": online["alerts_normal"],
+        "online_normal_alert_runs": online["normal_alert_runs"],
+        "online_normal_windows": online["normal_windows"],
+        "online_alerts_crediting_multiple_events": online["alerts_crediting_multiple_events"],
+        "online_alert_class": online["alert_class"].tolist(),
+        "retro_nms120_top1_event_hits": int(sum(nms_hits)),
+        "retro_nms120_top1_selected": int(len(nms)),
+        # Legacy (v2) any-overlap accounting: late overlaps counted as hits.
         "p99_alert_windows": int(alerts.sum()),
         "p99_alert_segments": int(segments),
         "p99_normal_alert_windows": int(normal_alerts),
@@ -115,15 +149,50 @@ def group_capacities(rows):
     }
 
 
-def joint_reference_layout(k, available_banks):
-    k = int(k)
-    ids = {}
-    offset = k
-    for name in ("self", "cross"):
-        if name in available_banks:
-            ids[name] = np.arange(offset, offset + k, dtype=np.int64)
-            offset += k
-    return ids, offset
+def source_ledger(segments, joint_starts, reference_ids, query_start, query_stop):
+    """Check every reference/query index against the segment it must come from.
+
+    ``segments``: ordered ``[(name, starts, source_id_or_ids)]`` exactly as
+    concatenated. Raises when a reference index falls outside its own bank or a
+    query outside the target segment. Returns a JSON-safe ledger.
+    """
+    offsets, total = segment_layout([(name, len(starts)) for name, starts, _ in segments])
+    joint_starts = np.asarray(joint_starts, dtype=np.int64)
+    if len(joint_starts) != total:
+        raise AssertionError("joint start vector length differs from the concatenated segments")
+    by_name = {name: (np.asarray(starts, dtype=np.int64), src) for name, starts, src in segments}
+    for name, (offset, length) in offsets.items():
+        if not np.array_equal(joint_starts[offset:offset + length], by_name[name][0]):
+            raise AssertionError(f"segment {name} starts are not where the layout says")
+    t0, tn = offsets["target"]
+    if not (t0 <= query_start <= query_stop <= t0 + tn):
+        raise AssertionError("query range leaves the target segment")
+    ledger = {
+        "segments": [
+            {
+                "name": name,
+                "offset": offsets[name][0],
+                "length": offsets[name][1],
+                "source": src,
+                "starts_sha256": hashlib.sha256(
+                    np.ascontiguousarray(np.asarray(starts, dtype=np.int64)).view(np.uint8)
+                ).hexdigest(),
+            }
+            for name, starts, src in segments
+        ],
+        "query_index_range": [int(query_start), int(query_stop)],
+        "query_start_range": (
+            [int(joint_starts[query_start]), int(joint_starts[query_stop - 1])]
+            if query_stop > query_start else None
+        ),
+    }
+    for bank, ids in reference_ids.items():
+        offset, length = offsets[bank]
+        ids = np.asarray(ids, dtype=np.int64)
+        if len(ids) != length or ids.min() < offset or ids.max() >= offset + length:
+            raise AssertionError(f"reference ids for {bank} leave the {bank} segment")
+        ledger[f"ref_{bank}_index_range"] = [int(ids.min()), int(ids.max()) + 1]
+    return ledger
 
 
 def validate_cost_gates(
