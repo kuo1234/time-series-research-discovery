@@ -239,3 +239,36 @@
 - **主模型處置（13:24，分數算到 217/450 時）**：分數的計算不受這兩點影響，所以**讓計分繼續**；但 runner 在 450 條算完後會**自動**進入標籤評估，因此在 kuo 上把 `S12_FUSE/V/evaluation_metadata.csv` 改名為 `.HOLD_REVIEW4`（SHA-256 `63d6aaca…2fa77`，說明見同目錄 `EVAL_HOLD.txt`）。這個檔只在啟動時算指紋（已在記憶體）與 `evaluate_all` 開頭讀取；移走後 runner 會在讀任何標籤之前以 FileNotFoundError 停下。**之後由另寫的評估程式（修正 p99、狀態機、完整性）讀取已驗證的分數，一次性開啟標籤**；runner 與分數不改，指紋保留。這是對條款執行流程的偏離，不改條款內容。
 - **PREFIX 的 E0 標籤使用更正**：`compare` 有兩條讀標籤路徑：除了已揭露的 4 條遮罩診斷，常數前綴更正另讀了 531、534 SMAP，**合計 6 個 E0 ID**（140 MSL 因不足而在讀標籤前跳過）。都不涉及 W6 或 V 的選臂。`collect.sh` 仍會無條件執行 compare，要停用。
 - **其他**：PREFIX F1 相對 ppp 的改進可信（VUS +.113 [+.079, +.151]、召回 +16.6 pp），但與離線 fff 仍差 VUS −.094；C×R 的方向翻轉（R 的效果視 C 而定）。線上計畫的跨來源等額抽樣在 K = 64、256 不可行（三組各只有 5 窗），且「缺分回退 B0」會用到未來資訊，要改成可因果取得的回退。CALIBRATION 的 KS 可靠度配重幾乎等同固定 25%（10/11 條選窗相同），應以 Z75 作固定對照。Part V 時間敏感度估計 15–27 小時。B0 本機 store 與 release 的 5 筆核對一致，450 條全量待核。
+
+## 2026-12-17 Part V 修正版評估程式（尚未開標籤）
+- `S12_FUSE/V/eval_part_v.py`、`test_eval_part_v.py`、`EVAL.md`：依第四次審查 §1 實作前綴 p99、狀態分離（曾開標籤／目前階段）、首次開標籤的不可覆寫紀錄、分數總 SHA 綁定、雙軌池化、逐系統逐指標有效數與排除原因、明確判讀欄位。合成測試 7/7 通過（本機與 kuo）。
+- kuo dry-run（不讀標籤）：本機 store B0 對 release `values_sha256` **450/450** 相符；已完成分數 228/228 通過驗證；metadata SHA 通過。
+- 開標籤條件：runner 因缺 metadata 停止、manifest 為 scoring complete／450／labels_loaded=false／not_started，之後由主模型還原檔案並執行。
+
+## 2026-12-17 第四次審查後續（PREFIX 範圍揭露）
+- PREFIX `compare` 的帶標籤範圍更正為 6 個 E0 ID：005、013、026 NAB、147 MSL（遮罩校準路徑）及 531、534 SMAP（常數前綴路徑）；140 MSL 在該分支讀標籤前排除。更正 `METHOD.md`、`report.py` 與重建報告；原有帶標籤診斷只作範圍揭露，不作確認證據或選臂依據，不重跑 `compare`。
+- `collect.sh` 改為唯讀驗收既存 `calibration.json`／SHA，並移除遠端 `compare`。新增 `test_collect.sh` 驗證缺檔時 SSH 前 status 2 停止，以及完整 mock 收表無 compare 呼叫；hash check、`bash -n`、`report.py`／`reproduce_tables.py --check` 均通過。
+- Part V 僅保留 Owner／主模型 hold；overnight handoff 首段已明確標記不可動 runner、評估器、metadata／hold 檔。上述操作未讀 E0 標籤，亦未觸及 Part V 程式。
+
+## 2026-12-17 CALIBRATION 固定配重對照與 manifest
+- `ZR` 的 W6 權重實測 20.56%–26.17%；`ZR` 與預先納入的固定 `Z75`（B0:W6=75:25）有 10/11 條完整候選窗起點及排序一致，兩者均命中 3/11。報告以 Z75 作固定配重對照；這只能說明此 11 條上未見自適應 KS 超越固定 25% 的命中增益，不能判定一般效力。
+- `out/manifest.json` 增列 `calibration.py` SHA `f0907d506baa35da5c2b5259b9715ebf0a5a6e2499dba8b9442e28732d383957`、`evalx.py` SHA `e4e5e9fed8a568b28f736f121b640f9766d646754b428ee12bfa7318b65b7ce4`、E==1/main/B0-W6/11 ID 資料身份與既有 archive/events/points SHA；`manifest_writer_sha256` `ca6c36b7a1ae4f05329bb7d873841ef55226932afd1e498935a3e88203fbc3b0`。因本機缺原始 `points.f64`，只補 provenance、不重播計分，results／weights／summary 三個 CSV 雜湊保持不變。manifest SHA `39f1e95b4cdd443598c472b41daec7274d2c3179b2ef4217f942e1a5a4dd4f50`；報告 SHA `31cff06f2b845e8d617c460ec568eeabf5af2d1d586610ecb7a7c8b5eb34f2de`。
+- `python3 -B test_calibration.py` 8/8 通過；`py_compile` 通過。無 GPU、無新指標、未讀取 E0 標籤。
+
+## 2026-12-17 線上 PREFIX Review 4 計畫修訂（後續 GPU 前凍結）
+- `ONLINE_PLAN.md` §7、`online/config.json`、`ARMS.md` 補上 donor 容量與最大可行均衡子集、配額／seed／不放回規則、不可行格與無全段 B0 fallback、逐窗發布／stitch／NMS 決策時間及 future-replacement contract。最長 E1 目標的 metadata 容量為 5、352、5、580、55、63、5、80 窗；K=3 配 3 組各 1、K=16 八組各 2、K=64 五組 13/13/13/13/12、K=256 五組 52/51/51/51/51、cross K=1500 不可行。
+- `logic.py` 增加固定 stride/嚴格距離 NMS decision release 時計；`test_online.py` 增加實際 metadata 配額、未來資料替換後已發布分數／校準不變、NMS 時刻及 self-only gate 狀態測試，共 11/11 通過。`run_preflight.py` 修正 donor token 重複 concatenate 及 self-only 空 donor，記錄 `logic.py` provenance，並擴充 wrapper 以可鎖定執行 K=1500 self-only／K=256 cross 成本試跑；尚未啟動新 GPU。
+- Frozen `online/config.json` SHA-256：`8c0448941c3b70da2f76ac178f33c674385dcafa3e51f5a5bd5304e96cd39f18`。
+- 前一個 K=16 preflight 是修訂前單序列無標籤成本結果；後續程式稽核發現 `Cself/Rcross` reference IDs 誤指 self bank，該臂 score SHA 與 `Cself/Rself` 相同。舊檔保留，只作部分 encoder/self-fit 成本參考，不作 factorial 或 R-cross 證據；後續 K=256 cross gate 使用修正索引。完成新 gate 前不啟動 109 條正式 E1 或 synthetic scoring；E0 標籤保持封存。
+
+## 2026-12-17 K=1,500 self-only 成本 gate 與續跑 runner
+- lab 無標籤 K=1,500 self-only preflight 完成，status 0、`labels_read=false`。端到端 64.78 s；GPU peak allocated/reserved 3.27/3.87 GB，process peak RSS 14,864,260 KiB，結束後 MemAvailable 27,114,229,760 bytes；1,663 prefix 與 1,663 test queries 均有效。資源可行，但等待 K=256 cross gate 後才啟動正式工作。
+- `out/review4_k1500_self/preflight.json` SHA-256 `5608ae19ff467ae441017d52c00bceecef35a944e0426407277d64f06f3daa72`；其 `SHA256SUMS` 檔案 SHA-256 `492893a25085231299b4053f93d60762b15c8f0752cf83563ec698e62f41ce1b`。
+- 新增 `run_online.py`、`run_online.sh`、`synthetic_fixture.py`、`test_online_runner.py` 與 `ARMS.md` 執行說明。Runner 在任何 E1 label read 前驗證兩個 cost gates、hash、K 與 donor quotas；同一 `resource.lock` 下等待 host memory/GPU 空閒；按序列原子存檔、校驗 SHA、可續跑和重建。K=1,500 僅輸出 self/self；K=256 fixed budget 不與 1,500 self cap 合併。22 項線上單測、py_compile、bash -n、diff check 通過。
+- 狀態：SHORT（PID 2051707）與 LAYER（PID 2220001）仍佔用 GB10／A6000；不干預。K=256 cross gate、正式 E1／synthetic 全量尚未啟動；E0 labels 仍封存，Part V hold 不變。
+
+## 2026-12-17 Codex 第五次審查（`reviews/CODEX_STAGE12_REVIEW5.md`、`VIT_P0_HANDOFF.md`）與分工
+- **方向**：把核心問題收斂為「純 ViT」：固定一個凍結編碼器、一個視圖、一次前向傳遞，能否用不同層或讀出改善影像式時序異常檢索。原始波形的 ACF、峰錨點、D、T、L、MP 不算純 ViT 證據；PER1／PERk／C15 與依 P₀ 切圈的結果只供設計參考。F1 是繪圖改動，不能歸給多層互補。Part V 不追加、暫停不解除。
+- **重算重點**：W6 在 11 條上多中的 4 件，恰好是兩個單因素對照（L6 不限位置、L12h 欄讀出）救回集合的聯集：#387、#806 連 B0 改 max 也中；#048 是同層換讀出即可；**#797 是唯一的「換層才救回」線索**。Dot 補核：B0 改 max 與 B0＋W6 平均命中**同一批 5 件**。
+- **線上 runner 兩個錯誤**（§4.1）：只用跨來源參考時 donor／target 索引錯位（#780 K=16：應取 16–31，實際取 32–47）；事件配對把發布時已過事件終點的窗算成命中。lab 上的 `full_e1_synthetic_v2` 讓它跑完但不採信，修正後重新核對、重跑受影響部分。
+- **分工（Owner 指示：Astra 或 Opus 完成，lab 與 lab2 不受 GPU／RAM 限制，完成後自審再交 Owner 審查）**：Opus ONLINE（§4.1）、Opus P0＋P3（LAYER／SHORT 收件、三組逐件歸因、ln_post 小對照、融合與閘門的低成本重播）、Astra P1a＋P2b（局部性、繪圖碰撞與振幅保真）、Astra P1b＋P2a（只由 token 估週期、順序與轉移）。Luna 大腦收尾後停下；LAYER、SHORT 依交接清單補齊輸出。

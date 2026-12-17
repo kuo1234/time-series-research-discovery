@@ -246,6 +246,7 @@ def main():
         w.writeheader()
         w.writerows(summary)
     outputs = ("results.csv", "weights.csv", "summary.csv")
+    run_sha = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     manifest = {
         "sample_ids": list(SAMPLE_IDS),
         "groups": GROUPS,
@@ -254,7 +255,20 @@ def main():
         "archive_json_sha256": hashlib.sha256((EDIR / "archive.json").read_bytes()).hexdigest(),
         "events_csv_sha256": hashlib.sha256((EDIR / "events.csv").read_bytes()).hexdigest(),
         "points_sha256_expected_and_verified": meta["points_sha256"],
-        "code_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "code_sha256": run_sha,
+        "manifest_writer_sha256": run_sha,
+        "calibration_py_sha256": hashlib.sha256((HERE / "calibration.py").read_bytes()).hexdigest(),
+        "evalx_py_sha256": hashlib.sha256((XDIR / "A" / "evalx.py").read_bytes()).hexdigest(),
+        "data_identity": {
+            "source": "S12_FUSE/E",
+            "region": "main",
+            "E": 1,
+            "systems": ["B0", "W6"],
+            "sample_ids": list(SAMPLE_IDS),
+            "archive_json_sha256": hashlib.sha256((EDIR / "archive.json").read_bytes()).hexdigest(),
+            "events_csv_sha256": hashlib.sha256((EDIR / "events.csv").read_bytes()).hexdigest(),
+            "points_sha256": meta["points_sha256"],
+        },
         "output_sha256": {
             name: hashlib.sha256((args.output / name).read_bytes()).hexdigest()
             for name in outputs

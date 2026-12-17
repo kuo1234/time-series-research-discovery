@@ -38,15 +38,15 @@
 
 四格均保留，不預設交互作用方向；主要估計 F1 條件下的 C、R 主效應及 C×R 差中差。cross-source donor 以 leave-one-source-group-out 建立，整個目標來源組都不得進 donor pool；只使用 donor 的前綴，且不讀 donor 標籤。這是一個「已有其他來源的無標記前綴檔案庫」情境，不宣稱是冷啟動免費可得的資料。
 
-為隔離資料量與來源效應，各格在前綴視窗數預算 **K=3、16、64、256、全部（K=min(可用前綴窗數, 1,500)）**下比較；每格的 C 與 R 使用相同 K。self-prefix 不足 K 時標為不可用，不改用測試資料或靜默換樣本。cross-source 按來源組等額抽取，固定 seed，總窗數與該格 self-prefix 相同。PCW 收縮、kNN/x30、tie-break、距離排除、校準公式均沿用現有程式並在執行設定檔鎖定。另報不設 K=1,500 上限的完整可用前綴四格作描述，不與預算配平格混為一談。
+為隔離資料量與來源效應，各格在前綴視窗數預算 **K=3、16、64、256、1,500 上限**下比較；全量格為每目標 `min(自身合法前綴窗數, 1,500)`，不再把「all」誤寫成所有交叉來源格皆可行。每格的 C 與 R 使用同一 K；cross-source C/R 共用同一 donor selection manifest。self-prefix 不足 K 或 cross-source donor 配額不可行時，標該格 unavailable，不縮 K、不改用測試資料、不靜默換來源。PCW 收縮、kNN/x30、tie-break、距離排除、校準公式均沿用現有程式並在執行設定檔鎖定。另報不設 K=1,500 上限的完整可用 self-prefix 格作描述，不與預算配平格混為一談。
 
-ppp（前綴 N/C/R）是既有因果基線；F1＋self-prefix C/R 是既有候選。離線 fff 只保留作報告背景，不進線上選臂。常數窗、空參考、PCW 不可估與任一分數缺值皆須回報不可用／回退規則，不得填零；除非在執行前另有明確設定，缺分時系統回退 B0。
+ppp（前綴 N/C/R）是既有因果基線；F1＋self-prefix C/R 是既有候選。離線 fff 只保留作報告背景，不進線上選臂，也不是線上缺分時的回退。常數窗、空參考、PCW 不可估、合法參考少於 3 或任一分數缺值皆標記 unavailable／not scoreable，報覆蓋分母與冷啟動；不得填零、用未來資料補參考，或回退至全段 B0。只有事前凍結且已可得的前綴分支能作獨立 cell 評估，不作靜默 fallback。
 
 ## 5. 先做的檢查、成本與停止條件
 
 1. CPU 單測：窗結束時間映射、`start+W<=train_end` 的參考遮罩、donor 來源組排除、每格 K 數相等、無未來資料依賴、常數／空前綴、不可用及回退。對既有 F1/ppp 在相同輸入做固定批次 parity。
-2. **主機分工**：線上 PREFIX 探索／成本試跑以 lab A6000 為目標機，與既有 PREFIX 同機以保持比較一致；啟動前即時確認空閒並鎖定資源。此設定不適用於 Part V。
-3. 無標籤成本試跑：在 lab PREFIX GPU 程序結束後執行，單一程序、GPU memory fraction ≤0.25；先量 N/F1 編碼、C 擬合、R 建庫、查詢讀出、校準與端到端每千點秒數、峰值 GPU／主機記憶體。成本或記憶體不符時停止，不縮窗、不刪長序列後外推。
+2. **主機分工**：線上 PREFIX 探索／成本試跑以 lab A6000 為目標機，與既有 PREFIX 同機以保持比較一致；啟動時只取得本工作 `resource.lock` 防止重複執行，不等待 GPU 程序清空或 RAM 門檻。共用機上的其他工作不予干預；此設定不適用於 Part V。
+3. 無標籤成本試跑：依自身 `resource.lock` 直接啟動，不等待 lab 上其他 GPU 程序或 RAM 空閒；單一程序、GPU memory fraction ≤0.25。先量 N/F1 編碼、C 擬合、R 建庫、查詢讀出、校準與端到端每千點秒數、峰值 GPU／主機記憶體。記錄實際成本，不縮窗、不刪長序列後外推。
 4. CPU 單測及無標籤成本檢查皆通過後，才在 E==1／fixture 執行凍結設定。主要報告逐來源組呈現效應、得失、覆蓋與延遲；9 組只作探索描述，不做確認性宣稱。不得依 E==1 結果追加或刪除臂。
 5. 若要進 E==0 線上驗證，須先另交 `S12_FUSE/V/ONLINE_ADDENDUM.md`，寫明單一主要臂、線上分數發布時間、校準與告警門檻、冷啟動／回退、指標及重建方法；在提交前不讀 E==0 標籤、不計新指標。
 
@@ -60,3 +60,41 @@ Part V 離線全量固定在 kuo 執行：`PREREG_S12_FUSE_V.md` §2 要求新�
 [`OVERNIGHT_REPORT_20261217.md`](../OVERNIGHT_REPORT_20261217.md)：已完成單一最長 E1
 序列的 K=16 無標籤成本 preflight；正式 109 條五 K 分析與 synthetic 評分尚未啟動，
 也未讀取 E0 標籤或產生新的帶標籤指標。
+
+## 7. Review 4 執行前修訂（2026-12-17；只限後續 E1／synthetic）
+
+本節在 K=16 單序列無標籤 preflight 後、任何後續 GPU 執行前補入；不改既有 `PREREG_*` 或 Part V。資源不足時只縮小探索範圍並明列不可行格，不以回退或改來源補值。
+
+### Donor 可行性、配額與抽樣
+
+固定 E1 cohort SHA `814c21a00f2e4629532e3645ca527ee09e9bd34c6428a441f83ddacd6cd4e047`；最長目標 `UCR2021::186_UCR_Anomaly_resperation1_100000_110260_110412`，來源組 `G6d6389bc3b33`。以每組中單一 donor series 可供應的最大完整 `[0, train_end)` W240/S60 視窗數計，排除目標來源組後八組容量為：
+
+| donor 組 | G01575ecc7273 | G224b0aa2bc68 | G53177fc76136 | G5fbce1e339da | G79bab158ebeb | G7f61bb3c10e6 | G8453500139c8 | Gc69199e74fe7 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 可用窗數 | 5 | 352 | 5 | 580 | 55 | 63 | 5 | 80 |
+
+配額函式找**最多個可行 donor 組的均衡子集**；在該子集中每組拿 `floor(K/G)`，餘額依排序後可供應額外一窗的組別字典序分配。固定容量與目前規則產生：
+
+| K | 配額 | 狀態 |
+|---:|---|---|
+| 3 | G01575ecc7273=1、G224b0aa2bc68=1、G53177fc76136=1 | 3/8 組；餘額外資料需求由三個字典序最前且容量足夠的組供應 |
+| 16 | 八組各 2 | 可行 |
+| 64 | G224b0aa2bc68=13、G5fbce1e339da=13、G79bab158ebeb=13、G7f61bb3c10e6=13、Gc69199e74fe7=12 | 5/8 組；其餘三組容量不足 12 |
+| 256 | G224b0aa2bc68=52、G5fbce1e339da=51、G79bab158ebeb=51、G7f61bb3c10e6=51、Gc69199e74fe7=51 | 5/8 組；其餘三組容量不足 51 |
+| 1,500 | 無可行均衡配置 | cross-source C/R unavailable；self-prefix 格仍可獨立評估 |
+
+每個 donor 組只選一條字典序最前、且前綴窗足夠的序列；同組沒有可行序列即整個 cross cell unavailable。窗在該序列合法前綴索引上以固定 RNG seed `20271217` 均勻抽樣、**不放回**；self bank 同 seed、不放回。不同 K 以固定 seed、固定排序各自生成，並將實際 donor ID／window starts 寫入 manifest；重疊的時間窗仍視為不同起點，不宣稱是獨立樣本。每個目標來源組完全排除於 donor pool。上述 K=3/16/64/256 配額是最長目標的容量報告，不預設其他 target 有相同 donor availability；逐目標重新從凍結 metadata 算表。
+
+### 因果 fallback、發布、拼接與 NMS
+
+- 主要政策只發布 window-level F1 分數及固定前綴 p99 門檻；window 起點 `s` 的分數最早於 `s+239` 可用。校準只用合法前綴 query 的有限分數，測試流不更新。冷啟動不足 3 個合法參考、PCW／校準不可估、空值或非有限值均標為不可計分，不能補零、挪用未來窗或切到全段 B0/fff。
+- 主分析不把 window 分數拼成 point score，也不使用全測試段 top-K/NMS 發報。連續超門檻 window 可按其**實際 release timestamps**歸為同一告警段；不回填到窗起點或異常開始時間。告警延遲從事件起點算到第一個已發布的告警時間；門檻後的第一個正常窗才能確認該段已結束。
+- 若另作 point-stitch 敏感度，點 `t` 的拼接分數只能在所有參與平均的窗均已發布後輸出，ready time 為這些窗 `s+239` 的最大值；後續窗不得回寫先前時刻。
+- NMS120 只作既有回溯同額度比較，不是主要線上政策。若報告任何線上 NMS 變體，start-distance 嚴格 `<120` 且 stride=60 時，候選 `s` 必須等到未來競爭窗 `s+60` 在 `s+299` 發布後才定案；分開記錄 score availability `s+239` 與 suppression decision time，不將延遲隱去。
+- 未來資料替換測試在固定 `as_of=t` 後任意改寫 `x[t+1:]`，要求所有 `release_time<=t` 的窗口輸入／分數、已凍結前綴 calibration、donor/reference bank 不變。CPU 測試先覆蓋實際 `cells.window_normalize` 的 window slicing 與 NMS release clock；它是因果合約，不冒稱 GPU end-to-end benchmark。
+
+### 執行順序修訂
+
+再跑任何 GPU 前，先通過 donor 配額、未來資料替換、window release／NMS decision 時刻、單窗／整批 parity 測試。成本試跑與全量均只用本工作 `resource.lock` 防止同一輸出重複執行，不等待 GPU process list、可用 GPU 記憶體或 `MemAvailable`；共用機上的其他工作不予干預。於最長 E1 目標先以 self-only `K=1,500` 測最大自有前綴成本，並以最大可行 cross-source `K=256` 測 donor-bank 成本；完整記錄 RAM/GPU 峰值、時間、選樣及 SHA。兩個 cost gate 都驗收後啟動 109 條 E1＋synthetic 全量；若試跑本身失敗，保留 exit status／log 與部分產物再判定，不靜默縮 K 或改來源。E0 標籤仍封存。
+
+**K=16 舊 pilot 的解讀更正（Review 4 後續程式稽核）**：其 `Cself/Rcross` reference IDs 誤指到 self bank，該臂 score SHA 與 `Cself/Rself` 相同；舊報告只保留 encoder／self-fit 的成本參考，不作 C×R factorial、R-cross 或 donor-readout 證據。後續 K=256 gate 使用修正後的獨立 self/cross bank 索引。

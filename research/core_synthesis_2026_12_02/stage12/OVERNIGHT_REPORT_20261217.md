@@ -1,3 +1,5 @@
+> **Owner gate｜Part V 暫停標籤評估。** Review 4 對 Part V 評估程式／執行流程的修正由 Owner／主模型控管；不得操作 runner、eval_part_v.py、評估 metadata 或其 hold 檔，也不得恢復 E0 標籤讀取。任何需改 Part V 條款或程式的工作先交 Owner 決定。本報告以下只記錄狀態與非 Part V 工作，不代表解除 hold。
+
 # Stage 12 夜間交接｜2026-12-17
 
 ## 截至 02:40 CST
@@ -113,3 +115,29 @@
 - **成本／資源判讀**：端到端 38.48 秒（模型載入 6.35 秒、目標 F1 encode 18.46 秒、C/R fit+score 12.36 秒），讀出 0.248–0.293 秒／千個 prefix+test scored windows。GPU peak allocated/reserved 為 1.205/1.451 GB，低於 0.25 fraction 上限；host peak RSS 9,709,992 KiB，結束後 MemAvailable 28.25 GB。13:12 查詢時 lab GPU 27 MiB 使用、45,481 MiB free、0% 利用率；共用 `resource.lock` 無持有者。此成本 gate 僅覆蓋 K=16 的單一最長序列，不代表五個 K 的全 cohort 成本或全量記憶體。
 - **產物／SHA**：`S12_PREFIX/online/out/preflight/preflight.json` SHA-256 `12ff25a5e8fc78e24239969ff91767572e0703e848eed52dd9dfe3fef4df3a7b`；`SHA256SUMS` `edc89a47aaf993ae62f45c79c4987daf20b39b63653caf4fc9862585173997ac`。lab 與本地副本 checksum 均通過。完整時間、各臂成本、donor 與來源 SHA 在 JSON；preflight 未讀 E1 標籤、未產生帶標籤結果，也未啟動 109 條正式分析或 synthetic fixture 評分。
 - **決策／下一步**：K=16 無標籤 preflight 通過，但目前只驗證單一最長序列與 K=16；正式五 K 的 109 條分析尚未啟動。先補齊最高 K／全 K 的資源成本判斷與可續跑正式 runner，再依同一 `resource.lock` 執行；仍限 E1／synthetic，不讀 E0 標籤。
+- **Review 4 程式稽核更正**：K=16 preflight 的 `Cself/Rcross` reference IDs 誤指到 self bank；該臂與 `Cself/Rself` 的 test-score SHA 相同。因此上列 K=16 僅作 F1 encode／self-fit 的歷史成本參考，不是有效四格 C×R、R-cross 或 cross-readout 成本證據。舊檔保留、不覆寫；K=256 cross gate 會用修正後獨立 reference-bank layout 重跑。K=1,500 self-only 不受此 indexing bug 影響。
+
+## Review 4 後續成本與 runner 續記
+
+- **K=1,500 self-only gate**：lab `out/review4_k1500_self/preflight.json` 完成，`labels_read=false`，最長目標仍為 T=200,000。端到端 64.78 秒；GPU peak allocated/reserved 3.27/3.87 GB，process peak RSS 14,864,260 KiB（約 14.17 GiB），結束後 MemAvailable 27,114,229,760 bytes（約 25.25 GiB）。單一 self arm 1,663 prefix 與 1,663 test queries 均可計分。這些為 preflight 實測成本紀錄；GPU/RAM 空閒等待政策已依 Owner 最新指示移除，仍需 K=256 cross gate 完成後進入全量。
+- **產物 SHA-256**：`preflight.json` `5608ae19ff467ae441017d52c00bceecef35a944e0426407277d64f06f3daa72`；`SHA256SUMS` 檔案 `492893a25085231299b4053f93d60762b15c8f0752cf83563ec698e62f41ce1b`。保留在 lab `~/explore_2612/S12_PREFIX/online/out/review4_k1500_self/`。
+- **正式 runner**：新增 gated/resumable `run_online.py`。它先驗 K=1,500 self-only、K=256 cross 四臂及 cohort/config/model/source SHA、quota 與 cost-gate 資源記錄，之後才讀 E1 labels；啟動腳本只用共用 `resource.lock` 防重複，不等待 GPU/RAM，也不因共用 GPU 上有其他程序而拒絕啟動。K=1,500 明確維持 self-only，synthetic 使用固定 seed/event 與 period 24→48、noise SD 0.04。逐序列輸出 scores/record SHA，支援中斷續跑及 `--rebuild-only`。本機／lab `test_online.py`＋`test_online_runner.py` 23/23 通過，py_compile、bash -n、diff check 通過。
+- **待辦狀態（先前截點，以下續記已更新）**：K=256 cross gate 原先被 GPU process-list 等待條件阻塞；不再等待 SHORT／LAYER。後續啟動狀態及 E1-only 部分執行見下方 Owner 續記；E0 labels 與 Part V hold 不變。
+
+## 第四次審查後續（Luna｜非 Part V）
+
+- **PREFIX E0 更正**：`metrics.py compare` 的兩條讀標籤路徑共涉及六個 E0 ID：遮罩診斷 005／013／026 NAB、147 MSL；常數前綴更正 531／534 SMAP。140 MSL 在該路徑讀標籤前排除。已更正 `METHOD.md`、報告產生器及重建後的 `REPORT.md`；既有帶標籤產物只作範圍揭露，不重跑 compare、不作確認證據或選臂依據。
+- **唯讀收表**：`collect.sh` 現要求既存 `calibration.json` 與 `calibration.sha256` 並驗證雜湊；移除 SSH compare 呼叫。`test_collect.sh` 覆蓋缺檔時先於 SSH 以 status 2 停止，以及完整 mock 收表不呼叫 compare；校準檔與五項遠端輸出 SHA 均通過。此切片不讀取新標籤。
+- **CALIBRATION 解讀／provenance**：`ZR` W6 權重 20.56%–26.17%；10/11 條完整入選窗與固定 `Z75`（25% W6）相同，二者皆命中 3/11。報告以 Z75 作固定對照，不把近似固定配重歸為 KS 獨立增益。manifest 加入 `calibration.py` SHA `f0907d50…383957`、`evalx.py` SHA `e4e5e9fe…b7ce4`、E1 main 樣本身份與資料雜湊；manifest writer SHA `ca6c36b7…fbc3b0`。本機沒有原始 `points.f64`，故只補 manifest provenance、未重算分數；三個 CSV 輸出 SHA 不變。8 項單測通過。
+- **線上計畫修訂**：`ONLINE_PLAN.md`／`online/config.json` 已凍結 Review 4 donor feasibility、no-replacement 規則、因果 unavailable 策略與 release/stitch/NMS 時間語意。最長目標 K=3/16/64/256 的配額測試通過；跨來源 K=1,500 不可行。K=1,500 self-only 無標籤資源 gate 已完成；修正後 cross K=256 gate 與全量啟動結果見下方 Owner 續記。新增 future replacement／NMS 時鐘 CPU 合約測試；preflight audit 找到並修正 Cself/Rcross bank alias。K=16 舊 pilot 限作部分成本參考。
+- **Part V**：hold 仍有效；本報告開頭標示 Owner gate。此續記未操作 Part V runner、評估器或 hold 檔，未讀 E0 標籤。
+
+## Owner 指示｜lab 共用資源啟動修訂
+
+- 查得舊 K=256 launcher（本任務 PID 302931／runner PID 302932）因等待 `nvidia-smi --query-compute-apps` 回傳空清單而停住；當時 A6000 上另一使用者 PID 293519 正執行約 6.9 GiB 的 nanoGPT sweep。SHORT／LAYER 在 kuo，與 lab 無關。
+- 依 Owner 最新指示，停止本任務舊等待程序，attempt exit status 記為 143，舊等待 log 保留為 `run_review4_k256_cross.wait-obsolete.log`；未觸碰 PID 293519。移除 `run_preflight.sh`、`run_online.sh` 的 GPU/RAM waits，並移除全量 runner 的即時 GPU/RAM 拒絕；兩者只保留 `resource.lock` 防止同一資源重複執行。兩個啟動腳本均記錄 PID／exit status，正式 runner 仍以 SHA、donor quotas 和兩個 cost-gate manifests 為標籤讀取前置驗收。
+- `ONLINE_PLAN.md`／`online/ARMS.md` 已更新為共用 lab 不等 GPU/RAM 空閒、不干預其他使用者；程式與文件 commit `7e9f575f` 已推送至兩個研究 refs。本機與 lab 的 23 項 PREFIX 線上測試通過，shell 語法／py_compile 檢查通過。
+- **K=256 retry1**：新版 launcher 的 CPU tests／PPP parity／既有 PREFIX CPU tests 均通過，但在任何 GPU 計時前以 exit 1 結束；原因是 launcher 預建 output dir，和 `run_preflight.py` 的 `mkdir(exist_ok=False)` 衝突。`review4_k256_sequence.retry1.status=1`、`out/review4_k256_cross.retry1.run.status=1` 與 log 已保留；控制流程未啟動 E1 全量，未讀 E1/E0 labels。已修正 launcher，將 PID／status 寫到 output directory 外，讓 cost runner 自行建立輸出目錄。
+- **K=256 retry2 成功**：新版 preflight 的 CPU contract、PPP parity、既有 PREFIX CPU 測試全通過；K=256 四臂均有 1,663 prefix／1,663 test queries 且 score SHA 互異。`labels_read=false`；端到端 104.89 秒，GPU peak allocated/reserved 1.94/2.70 GB，process peak RSS 11,455,152 KiB（約 10.92 GiB），結束後 MemAvailable 26,474,020,864 bytes（約 24.66 GiB）。`run.status=0`、sequence preflight status=0。`preflight.json` SHA-256 `dc2b1c6febc66843f97ef47882052a0b162e8efce832a98a589447964ca0019b`；`SHA256SUMS` SHA-256 `06265cfd8345be735bce1b3ded3627e5b0eaf8523feecd7cbf13b3d4a5a45749`。
+- **全量 retry1 失敗與修正**：runner 通過兩個 cost-gate manifest 驗收並開始第一條 E1 scoring；在 `Ccross/Rcross K=16` 遇到 self-prefix bank 不可用、cross bank 可用時，舊 joint-index 還預留缺少的 self-bank 區段，導致 query range 越界。`run_online.status=1`、`review4_online_sequence.status=1`；v1 manifest `completed=0`，只保留 partial scratch，無已完成逐序列分數。第一條 E1 label 已被讀取；未讀 E0。修正為按實際存在的 reference banks 動態計算 target offset，新增會先失敗、修正後通過的回歸測試；線上 tests 23/23 通過。舊 `out/full_e1_synthetic_v1/` 保留、不覆寫；完整重跑改用新的 versioned output dir。
+- **執行狀態**：K=256 gate 已通過，不重跑。修正後全量已用 `nohup setsid` 啟動至 `out/full_e1_synthetic_v2/`；v1 partial output 與 failure status 保留，v2 使用新的 source-signature manifest。待 v2 exit status、109 E1＋synthetic completed records、報表重建及 SHA 核收後結案；E0 labels 未讀，Part V hold 不變。

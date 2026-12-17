@@ -5,7 +5,8 @@
 - 依已提交的 [`PLAN.md`](PLAN.md)，只重播 Part E 主格的 11 條既有探索樣本（9 個來源組：001、048、081、189、234、387、419、496、780、797、806）；#134 診斷樣本排除。核對 `S12_FUSE/L/series.csv` 的 E 欄，11 條皆為 E==1。沒有讀取或計分 E==0。
 - 只用已封存 B0 與 W240-L6 OM-PERM 的逐點分數。L6 快取是 **FP16**；本結果只能診斷校準，不等同 Part V 的 FP32 W6。
 - 全 227 MiB `points.f64` SHA 與 archive 記載一致；22 個使用陣列逐列 SHA 通過。重播輸出 77 個系統－序列列。B0 與 `Z50` 的入選窗、命中、AP、VUS-PR 均逐件符合既有 Part E（AP/VUS 誤差 < 1e-12）；任一不合即會中止。
-- `test_calibration.py`：7 項測試通過；`py_compile` 通過。輸入／輸出 SHA 與程式 SHA 見 [`out/manifest.json`](out/manifest.json)；原始逐點檔仍只在 kuo，不提交。
+- **Review 4 provenance 補記（不重算）**：`out/manifest.json` 記錄資料身份為 `S12_FUSE/E` 的 `main`、E==1、11 個固定 ID、B0/W6；並保存 archive、events 與 points 檔 SHA，以及 `calibration.py` SHA-256 `f0907d506baa35da5c2b5259b9715ebf0a5a6e2499dba8b9442e28732d383957`、`evalx.py` SHA-256 `e4e5e9fed8a568b28f736f121b640f9766d646754b428ee12bfa7318b65b7ce4`。新增 `manifest_writer_sha256` 區分目前 manifest writer 與原始計分 `code_sha256`。本機沒有原始 `points.f64`，故只補既有 manifest 的來源欄位；`results.csv`、`weights.csv`、`summary.csv` 位元組與 SHA 均未變，未重跑計分。
+- `test_calibration.py`：8 項測試通過；`py_compile` 通過。輸入／輸出 SHA 與程式 SHA 見 [`out/manifest.json`](out/manifest.json)；原始逐點檔仍只在 kuo，不提交。
 - 重現：在 kuo 執行 `cd S12_X && source env.sh && cd CALIBRATION && "$py" -B test_calibration.py && "$py" -B run.py`。CPU-only；未使用 GPU。
 
 ## 事實
@@ -24,13 +25,14 @@
 
 - `Z50` 補回 #387、#806；`Z25`（B0:W6=25:75）另補 #048；`R50` 只補 #387。所有預先指定融合臂皆未流失 B0 原命中；#189 仍漏。
 - **Z25 限定**：雖在本次 CALIBRATION 重播前寫入敏感度格，25:75 權重是在已看過同一批 11 條 Part E 結果後才固定；這是已曝光資料上的探索，不是獨立、前瞻的候選選擇依據，也不構成 Part V 追加候選規則。
-- `ZR`／`RR` 的自動 W6 權重介於 20.6%–26.2%，事件命中均回到 B0 的 3/11。
+- **KS 權重與固定對照**：`ZR` 的 W6 權重為 20.56%–26.17%；其完整入選窗起點及排序在 11 條中有 10 條與事先列入的固定 `Z75`（B0:W6=75:25）完全相同（唯一差異為 #001）。兩者皆命中 3/11。故以 `Z75` 作 `ZR` 的固定 25% 對照，直接檢查在此資料上自適應 KS 權重是否超越近似固定配重；目前未見命中增益。此對照不能單獨證明 KS 可靠度估計無效，也不能外推到其他樣本。
+- `RR` 的自動 W6 權重同樣介於 20.56%–26.17%；事件命中回到 B0 的 3/11。`RR` 的校準不同於 `ZR`，因此另外以 `R50` 作等權 rank 對照。
 - 所有差異均是 11 條／9 組的描述性結果，未算信賴區間，也未做多重比較調整。
 
 ## 推論
 
 - 在這個已曝光小樣本上，等權 median/IQR (`Z50`) 重現 Part E 的 5/11；改用固定權重會改變候選結果，較偏 W6 的 `Z25` 多補一件而沒有新增流失。這與「融合結果依賴配重」相符，但不能據此挑選 25:75 作為後續最佳設定。Z25 權重是在看到先前 Part E 結果後固定，即使早於本次重播，也不能當成獨立理由或 Part V 追加臂。
-- prefix CDF rank (`R50`) 沒有比 median/IQR 等權更穩定改善；KS split-half 可靠度代理把 W6 權重壓至約四分之一，在此樣本上未增加 B0 命中。其代理有效性仍未確立。
+- prefix CDF rank (`R50`) 沒有比 median/IQR 等權更穩定改善；KS split-half 可靠度配重的 W6 權重落在約四分之一。與預先固定的 `Z75` 對照後，`ZR` 在 10/11 條保持相同選窗且命中同為 3/11。可靠度配重沒有顯示超越固定 25% 配重的增益，但這 11 條不足以判斷其一般效力。
 - AP／VUS-PR 上升不保證同額度命中同步上升；正常超標點與段數亦非一致改善。樣本太小且已參與 Part E 選法，本結果只供機制探索，**不更改 Part V 主臂／權重，也不是獨立驗證**。
 
 ## 前置錯誤紀錄
