@@ -11,6 +11,31 @@ import eval_part_v as v
 
 
 class Evaluation(unittest.TestCase):
+    def test_review6_constant_tail(self):
+        x = np.r_[np.linspace(.25, .43, 600), np.full(600, .38)].astype("<f4")
+        signals, _ = v.systems(dict.fromkeys(v.r.REQUIRED_ARMS, x), 600)
+        for name in v.SYSTEMS:
+            with self.subTest(system=name):
+                pool = "max" if name == "B0_max" else "mean"
+                self.assertEqual(v.select(signals[name], v.grid(1200, 600), pool), ([600], 0))
+
+    def test_identical_windows_ignore_prefix(self):
+        window = np.linspace(.1, .7, 240)
+        for prefix in (0., 1e16):
+            x = np.r_[prefix, window, np.zeros(240), window]
+            self.assertEqual(v.select(x, np.array([481, 1]), "mean"), ([1], 0))
+
+    def test_isolated_missing_keeps_budget(self):
+        x = np.full(6240, .1)  # 101 candidates; four invalid, K remains two.
+        for missing in (np.nan, np.inf, -np.inf):
+            x[239] = missing
+            self.assertEqual(v.select(x, v.grid(len(x), 0), "mean"), ([240, 360], 4))
+
+    def test_real_small_difference(self):
+        x = np.ones(480)
+        x[240:] += 1e-14
+        self.assertEqual(v.select(x, np.array([0, 240]), "mean"), ([240], 0))
+
     def test_prefix_and_b0(self):
         x = np.arange(600, dtype=float)
         y = np.zeros(500, int)
@@ -121,6 +146,8 @@ class Evaluation(unittest.TestCase):
                 v.once(out, "abc", "", lambda p: v.run_evaluation(out, [info], "abc", p))
             self.assertEqual(v.check_complete(out), "abc")
             report = json.loads((out/"summary.json").read_text())
+            self.assertEqual(report["version"], v.r.sha256(v.__file__))
+            self.assertEqual(json.loads((out/"state.json").read_text())["version"], report["version"])
             self.assertTrue(report["ranking_gain_recall_uncertain"])
             self.assertFalse(report["part_L"]["match"])
             self.assertEqual(len(report["estimates"]), 54)

@@ -1,4 +1,6 @@
-# Part V｜獨立 CPU 評估（Review 4）
+# Part V｜獨立 CPU 評估（Review 4，Review 6 修正窗均值）
+
+**仍暫停開標。** Review 6 `eval_part_v.py` SHA-256：`0cab3bf7c7486e1fe226c14551fef6ede07d02cd94ffe3c9b05a76ad4a5aedb0`。正式輸出 manifest `state.json` 及 `summary.json` 的 `version` 均記錄實際評估程式 SHA-256。無標籤比對見 [EVAL_FIX_REVIEW6.md](EVAL_FIX_REVIEW6.md)；下方 dry-run 會讀 hold，本次禁止執行。
 
 在 kuo 的 `stage12/S12_X/` 執行。先同步這三檔與 `stage12/reviews/pr123_v_fix240.csv`。預設 run 目錄相對於程式為 `out/full`。以下兩行檢查都不取 benchmark 的 `label`：
 
@@ -22,7 +24,7 @@ Dry-run 可與計分並行；核對全部 450 個 store B0、已發布 sidecar �
 ## 讀表
 
 - `summary.json`：先檢查 `review_required`、`eventful_mismatches`、`part_L.match`（14,892／14,945）。complete 表示輸出已封存；有異常需先釐清。覆蓋率不改變主分母。樣本僅稱「未參與候選選法的驗證」。
-- `series.csv`、`systems.csv`：每序列每系統的絕對起點（順位順序）、預算、完全正常窗、缺值窗、回退原因與負擔。均值用有限值和及缺值數兩條累計；兩種池化都排除含非有限值的窗，不縮小 K。未填滿時保留實選、召回不可用。融合任一校準失效則回退 B0；單支 W6 依 runner 改用原值。各自前綴有限值 p99，測試段有限正常點嚴格大於門檻才計入；連續點算一段。無門檻仍含在 series 分母，負擔留空，零段時平均段長留空。B0、B0_max 及融合分支為全段擬合、自參照；前綴門檻只是離線負擔診斷。
+- `series.csv`、`systems.csv`：每序列每系統的絕對起點（順位順序）、預算、完全正常窗、缺值窗、回退原因與負擔。逐窗以 float64 直接平均，僅缺值數使用累計；完全同分取早，不設容差。兩種池化都排除含非有限值的窗，不縮小 K。未填滿時保留實選、召回不可用。融合任一校準失效則回退 B0；單支 W6 依 runner 改用原值。各自前綴有限值 p99，測試段有限正常點嚴格大於門檻才計入；連續點算一段。無門檻仍含在 series 分母，負擔留空，零段時平均段長留空。B0、B0_max 及融合分支為全段擬合、自參照；前綴門檻只是離線負擔診斷。
 - `estimates.csv`：每系統及每配對的有效數、排除 ID 與原因。無事件只計負擔與成本。官方 `evaluate_one` 取測試段 `whole_series` 的 AUC-PR（AP）及 VUS-PR；錯誤與非有限指標另見 series。配對一律 left − right，先同 ID 作差、組內平均、再組等權；來源組 bootstrap 10,000 次、seed 202712161000、百分位 95% CI。次要 − 主融合為正表示次要較高。多重比較均未調整。
 - 唯一主要讀數為 B0+W6_mean − B0 的 1% 事件召回。下界 > 0 為 V_GAIN，上界 < 0 為 V_LOSS，其餘 V_NO_GAIN（不表示相當）；主要名單不完整則 UNAVAILABLE。V_NO_GAIN 且 AP 或 VUS-PR 名單完整、配對下界 > 0 時另標「排序收益、召回未定」。若僅勝 B0，須對照 B0_max、兩個替代讀出與成本解釋，不改選主方法。
 - `events.csv`：測試相對半開區間、同格可覆蓋性、各系統命中、主融合四類與融合才中。`retention.csv` 為兩支獨有命中保留表；`sources.csv` 為救回／流失來源占比。
