@@ -1,6 +1,8 @@
-import numpy as np
-from run import expected_events
+import hashlib
+import json
+from pathlib import Path
 
+import numpy as np
 from calibration import (
     rank_cdf,
     split_ks_reliability,
@@ -8,6 +10,9 @@ from calibration import (
     weight_from_reliability,
     z_calibrate,
 )
+from run import expected_events
+
+HERE = Path(__file__).resolve().parent
 
 
 def test_rank_cdf_ties_monotonic_and_scale_invariant():
@@ -70,6 +75,26 @@ def test_part_e_reproduction_filter_only_keeps_b0_and_z50_rows():
     assert set(selected) == {("001", "B0"), ("001", "mean+W6")}
 
 
+def test_manifest_binds_calibration_code_evalx_and_data_identity():
+    manifest = json.loads((HERE / "out/manifest.json").read_text())
+    sha = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+    edir = HERE.parent.parent / "S12_FUSE/E"
+    archive = json.loads((edir / "archive.json").read_text())
+    assert manifest["manifest_writer_sha256"] == sha(HERE / "run.py")
+    assert manifest["calibration_py_sha256"] == sha(HERE / "calibration.py")
+    assert manifest["evalx_py_sha256"] == sha(HERE.parent / "A/evalx.py")
+    identity = manifest["data_identity"]
+    assert identity["archive_json_sha256"] == manifest["archive_json_sha256"]
+    assert identity["archive_json_sha256"] == sha(edir / "archive.json")
+    assert identity["events_csv_sha256"] == manifest["events_csv_sha256"]
+    assert identity["events_csv_sha256"] == sha(edir / "events.csv")
+    assert identity["points_sha256"] == manifest["points_sha256_expected_and_verified"]
+    assert identity["points_sha256"] == archive["points_sha256"]
+    assert identity["sample_ids"] == manifest["sample_ids"]
+    assert identity["E"] == 1
+    assert identity["systems"] == ["B0", "W6"]
+
+
 if __name__ == "__main__":
     for test in (
         test_rank_cdf_ties_monotonic_and_scale_invariant,
@@ -79,6 +104,7 @@ if __name__ == "__main__":
         test_reliability_weights_keep_at_least_half_for_b0,
         test_fusion_uses_b0_when_branch_point_is_missing,
         test_part_e_reproduction_filter_only_keeps_b0_and_z50_rows,
+        test_manifest_binds_calibration_code_evalx_and_data_identity,
     ):
         test()
-    print("7 calibration tests passed")
+    print("8 calibration tests passed")

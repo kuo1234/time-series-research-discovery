@@ -249,3 +249,8 @@
 - PREFIX `compare` 的帶標籤範圍更正為 6 個 E0 ID：005、013、026 NAB、147 MSL（遮罩校準路徑）及 531、534 SMAP（常數前綴路徑）；140 MSL 在該分支讀標籤前排除。更正 `METHOD.md`、`report.py` 與重建報告；原有帶標籤診斷只作範圍揭露，不作確認證據或選臂依據，不重跑 `compare`。
 - `collect.sh` 改為唯讀驗收既存 `calibration.json`／SHA，並移除遠端 `compare`。新增 `test_collect.sh` 驗證缺檔時 SSH 前 status 2 停止，以及完整 mock 收表無 compare 呼叫；hash check、`bash -n`、`report.py`／`reproduce_tables.py --check` 均通過。
 - Part V 僅保留 Owner／主模型 hold；overnight handoff 首段已明確標記不可動 runner、評估器、metadata／hold 檔。上述操作未讀 E0 標籤，亦未觸及 Part V 程式。
+
+## 2026-12-17 CALIBRATION 固定配重對照與 manifest
+- `ZR` 的 W6 權重實測 20.56%–26.17%；`ZR` 與預先納入的固定 `Z75`（B0:W6=75:25）有 10/11 條完整候選窗起點及排序一致，兩者均命中 3/11。報告以 Z75 作固定配重對照；這只能說明此 11 條上未見自適應 KS 超越固定 25% 的命中增益，不能判定一般效力。
+- `out/manifest.json` 增列 `calibration.py` SHA `f0907d506baa35da5c2b5259b9715ebf0a5a6e2499dba8b9442e28732d383957`、`evalx.py` SHA `e4e5e9fed8a568b28f736f121b640f9766d646754b428ee12bfa7318b65b7ce4`、E==1/main/B0-W6/11 ID 資料身份與既有 archive/events/points SHA；`manifest_writer_sha256` `ca6c36b7a1ae4f05329bb7d873841ef55226932afd1e498935a3e88203fbc3b0`。因本機缺原始 `points.f64`，只補 provenance、不重播計分，results／weights／summary 三個 CSV 雜湊保持不變。manifest SHA `39f1e95b4cdd443598c472b41daec7274d2c3179b2ef4217f942e1a5a4dd4f50`；報告 SHA `31cff06f2b845e8d617c460ec568eeabf5af2d1d586610ecb7a7c8b5eb34f2de`。
+- `python3 -B test_calibration.py` 8/8 通過；`py_compile` 通過。無 GPU、無新指標、未讀取 E0 標籤。
