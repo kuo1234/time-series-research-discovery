@@ -1,0 +1,44 @@
+[
+  {
+    "id": "TSBADU::780_YAHOO_id_230_Synthetic_tr_500_1st_893",
+    "arm": "G120",
+    "T": 1421,
+    "max_abs": 3.2782554626464844e-07,
+    "different": 725
+  },
+  {
+    "id": "TSBADU::780_YAHOO_id_230_Synthetic_tr_500_1st_893",
+    "arm": "G60",
+    "T": 1421,
+    "max_abs": 2.682209014892578e-07,
+    "different": 722
+  },
+  {
+    "id": "TSBADU::797_YAHOO_id_247_Synthetic_tr_500_1st_893",
+    "arm": "G120",
+    "T": 1421,
+    "max_abs": 8.940696716308594e-08,
+    "different": 705
+  },
+  {
+    "id": "TSBADU::797_YAHOO_id_247_Synthetic_tr_500_1st_893",
+    "arm": "G60",
+    "T": 1421,
+    "max_abs": 1.4901161193847656e-07,
+    "different": 779
+  },
+  {
+    "id": "TSBADU::806_YAHOO_id_256_Synthetic_tr_500_1st_893",
+    "arm": "G120",
+    "T": 1421,
+    "max_abs": 8.940696716308594e-08,
+    "different": 728
+  },
+  {
+    "id": "TSBADU::806_YAHOO_id_256_Synthetic_tr_500_1st_893",
+    "arm": "G60",
+    "T": 1421,
+    "max_abs": 4.76837158203125e-07,
+    "different": 826
+  }
+]
