@@ -447,3 +447,9 @@
 - **更正 REVIEW8 與主模型派工的筆誤**：依 `pr123_review6_aliases.csv`，#001 的輸入 SHA 是 `128492ea…`、#780 是 `721dd254…`（REVIEW8 M6 寫反）。
 - g2：多數可及時流屬門檻偏高（及時窗已是整條流第 1 名），部分切點屬辨識力不足；§3.3 各項全部重算相符，「每條最多 1%」floor 得 50/44、ceil 得 54/47。
 - 主模型本機重跑：61 項測試（`test_runtime_parity.py` 需 torch，已在 lab 通過）、review5／review7 `tables.py --check`、`check_review6_fr.py --check` 都通過。
+
+## 2026-12-18 給 Owner 的重算資料包 v1（不進 repo）
+- 本機 `/Users/kuo/Desktop/code/tsrd-data/stage12_pack_20261218_v1.tar.gz`（455.6 MB，SHA-256 `1fa693a6…2aae7607`；解開後的目錄同名）。kuo 上另有資料部分 `~/stage12_pack_20261218/`。
+- 內容：559 條原始序列與標籤（E1 109＋E0 450，226 組；不含 EDB、CONFIRM）、E0 四流 FIX240 點分數與 sidecar、metadata、Part V 全部輸出、評估程式、README、SHA256SUMS（1,495 檔）。
+- 附 numpy 版 `recompute_recall.py`：主模型實跑，450 × 7 的命中數與入選窗起點與 Part V `series.csv` 全部相同（0 差異）。
+- 待補 v2：E1 四流分數（R01）、R2 的 G120／G60 分數。
