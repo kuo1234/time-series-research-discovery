@@ -1,6 +1,6 @@
 # Part V｜獨立 CPU 評估（Review 4，Review 6 修正窗均值）
 
-**仍暫停開標。** Review 6 `eval_part_v.py` SHA-256：`0cab3bf7c7486e1fe226c14551fef6ede07d02cd94ffe3c9b05a76ad4a5aedb0`。正式輸出 manifest `state.json` 及 `summary.json` 的 `version` 均記錄實際評估程式 SHA-256。無標籤比對見 [EVAL_FIX_REVIEW6.md](EVAL_FIX_REVIEW6.md)；下方 dry-run 會讀 hold，本次禁止執行。
+**2026-12-18 已完成一次性開標，見 [RESULTS.md](RESULTS.md)。** Review 6 `eval_part_v.py` SHA-256：`0cab3bf7c7486e1fe226c14551fef6ede07d02cd94ffe3c9b05a76ad4a5aedb0`。正式輸出 manifest `state.json` 及 `summary.json` 的 `version` 均記錄實際評估程式 SHA-256。無標籤比對見 [EVAL_FIX_REVIEW6.md](EVAL_FIX_REVIEW6.md)，可用 `python3 -B tables.py --check` 唯讀核對。以下保留開標前流程供追溯；metadata 已還原，依賴 hold 的 dry-run 已不適用，勿重跑開標。
 
 在 kuo 的 `stage12/S12_X/` 執行。先同步這三檔與 `stage12/reviews/pr123_v_fix240.csv`。預設 run 目錄相對於程式為 `out/full`。以下兩行檢查都不取 benchmark 的 `label`：
 

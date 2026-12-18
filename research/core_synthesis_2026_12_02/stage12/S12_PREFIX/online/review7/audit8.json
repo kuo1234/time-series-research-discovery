@@ -1,0 +1,220 @@
+{
+  "local": {
+    "F1": [
+      43,
+      50,
+      54
+    ],
+    "ppp": [
+      45,
+      44,
+      47
+    ]
+  },
+  "pooled": {
+    "370": {
+      "F1": [
+        370,
+        34,
+        24
+      ],
+      "SC16": [
+        370,
+        22,
+        13
+      ],
+      "ppp": [
+        370,
+        10,
+        4
+      ]
+    },
+    "789": {
+      "F1": [
+        789,
+        40,
+        25
+      ],
+      "SC16": [
+        789,
+        28,
+        12
+      ],
+      "ppp": [
+        779,
+        14,
+        7
+      ]
+    }
+  },
+  "ranks": {
+    "TSBADU::387_UCR_id_85_Environment_tr_2046_1st_5549": {
+      "F1": [
+        6,
+        6,
+        3
+      ],
+      "ppp": [
+        6,
+        6,
+        2
+      ]
+    },
+    "TSBADU::393_UCR_id_91_Environment_tr_2046_1st_4852": {
+      "F1": [
+        7,
+        7,
+        5
+      ],
+      "ppp": [
+        3,
+        3,
+        2
+      ]
+    },
+    "TSBADU::411_UCR_id_109_Environment_tr_2046_1st_4852": {
+      "F1": [
+        5,
+        5,
+        3
+      ],
+      "ppp": [
+        14,
+        14,
+        12
+      ]
+    },
+    "TSBADU::474_UCR_id_172_Environment_tr_2046_1st_6520": {
+      "F1": [
+        4,
+        4,
+        3
+      ],
+      "ppp": [
+        50,
+        50,
+        48
+      ]
+    },
+    "TSBADU::495_UCR_id_193_Environment_tr_2046_1st_6520": {
+      "F1": [
+        2,
+        2,
+        1
+      ],
+      "ppp": [
+        38,
+        38,
+        37
+      ]
+    },
+    "TSBADU::504_UCR_id_202_Environment_tr_2046_1st_5549": {
+      "F1": [
+        8,
+        8,
+        4
+      ],
+      "ppp": [
+        3,
+        3,
+        1
+      ]
+    },
+    "TSBADU::506_UCR_id_204_Environment_tr_2046_1st_5549": {
+      "F1": [
+        9,
+        9,
+        5
+      ],
+      "ppp": [
+        8,
+        8,
+        4
+      ]
+    },
+    "UCR2021::007_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature3_4000_6520_6544": {
+      "F1": [
+        3,
+        3,
+        2
+      ],
+      "ppp": [
+        8,
+        8,
+        7
+      ]
+    },
+    "UCR2021::008_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature4_4000_5549_5597": {
+      "F1": [
+        7,
+        7,
+        3
+      ],
+      "ppp": [
+        3,
+        3,
+        0
+      ]
+    },
+    "UCR2021::009_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature5_4000_4852_4900": {
+      "F1": [
+        1,
+        1,
+        0
+      ],
+      "ppp": [
+        7,
+        7,
+        3
+      ]
+    },
+    "UCR2021::095_UCR_Anomaly_NOISECIMIS44AirTemperature4_4000_5549_5597": {
+      "F1": [
+        5,
+        5,
+        2
+      ],
+      "ppp": [
+        5,
+        5,
+        1
+      ]
+    },
+    "UCR2021::115_UCR_Anomaly_CIMIS44AirTemperature3_4000_6520_6544": {
+      "F1": [
+        1,
+        1,
+        0
+      ],
+      "ppp": [
+        6,
+        6,
+        5
+      ]
+    },
+    "UCR2021::116_UCR_Anomaly_CIMIS44AirTemperature4_4000_5549_5597": {
+      "F1": [
+        4,
+        4,
+        1
+      ],
+      "ppp": [
+        4,
+        4,
+        0
+      ]
+    },
+    "UCR2021::117_UCR_Anomaly_CIMIS44AirTemperature5_4000_4852_4900": {
+      "F1": [
+        3,
+        3,
+        1
+      ],
+      "ppp": [
+        2,
+        2,
+        0
+      ]
+    }
+  }
+}

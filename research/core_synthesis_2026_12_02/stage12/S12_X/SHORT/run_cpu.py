@@ -25,6 +25,16 @@ ARMS = ("B0",) + CPU_ARMS
 W, STRIDE, NMS = 240, 60, 120
 
 
+def encoding_cost(T, enc, added_views):
+    total = enc + added_views
+    return {
+        "n_encode": total,
+        "enc_per_1000": 1000 * total / T,
+        "added_enc_per_1000": 1000 * added_views / T,
+        "added_views": added_views,
+    }
+
+
 def rolling_max(x, width=60):
     """Trailing max; O(n), with a shorter window at the left edge."""
     from collections import deque
@@ -257,10 +267,7 @@ def run(args):
             else:
                 stats, event_by_arm[arm] = burden(signal, y, cut, stop)
             prefix = arm.split("/", 1)[0]
-            added_enc = (
-                float(gpu_meta[prefix]["n_views"]) * 1000 / T
-                if prefix in gpu_meta else 0.
-            )
+            added_views = int(gpu_meta.get(prefix, {}).get("n_views", 0))
             stats.update({
                 "id": sid,
                 "group": fr["group"],
@@ -268,9 +275,7 @@ def run(args):
                 "system": arm,
                 "T": T,
                 "train_end": cut,
-                "enc_per_1000": float(fr["enc"]) + added_enc,
-                "added_enc_per_1000": added_enc,
-                "added_views": int(gpu_meta.get(prefix, {}).get("n_views", 0)),
+                **encoding_cost(T, int(fr["enc"]), added_views),
                 "gpu_encode_seconds": float(gpu_meta.get(prefix, {}).get("encode_seconds", 0.)),
                 "gpu_score_seconds": float(
                     gpu_meta.get(prefix, {}).get("pcw_seconds", 0.)
@@ -327,6 +332,11 @@ def run(args):
 
 
 def self_test():
+    base = encoding_cost(12000, 197, 0)
+    plus = encoding_cost(12000, 197, 400)
+    assert round(base["enc_per_1000"], 2) == 16.42
+    assert plus["n_encode"] == 597 == base["n_encode"] + plus["added_views"]
+    assert math.isclose(plus["enc_per_1000"], base["enc_per_1000"] + plus["added_enc_per_1000"])
     x = np.array([1., 3., 2., 4.])
     assert np.array_equal(rolling_max(x, 3), [1., 3., 3., 4.])
     scores = np.zeros(600)

@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -24,6 +25,43 @@ FR_VERSION = "review6-future-replacement-v1"
 APPROVAL_VERSION = "review6-approval-v1"
 EMITTED_FIELDS = ("test", "test_alert_class", "test_reason", "test_refs")
 NEGATIVE_CONTROL = "fff_OFFLINE"
+SHORT = "TSBADU::780_YAHOO_id_230_Synthetic_tr_500_1st_893"
+LONG = "UCR2021::001_UCR_Anomaly_DISTORTED1sddb40_35000_52000_52620"
+
+
+def _times(input_sha256, length, cut, windows):
+    return {t: dict(x_sha256=input_sha256, T=length, train_end=cut,
+                    emitted_windows=emitted, later_windows=later)
+            for t, emitted, later in windows}
+
+
+# input_sha256 by full ID in reviews/pr123_review6_aliases.csv.
+TARGET_TIMES = {
+    SHORT: _times("721dd25415604d8a933a32a3f560b03fcdf32d5163084a0bad467ecc08248536",
+                  1421, 500, [(959, 4, 7), (1199, 8, 3)]),
+    LONG: _times("128492ea748959eabc097980faa803005bedf584061874e612a9fc8a3a3fda25",
+                 79795, 35000, [(50099, 248, 494), (64919, 495, 247)]),
+}
+
+
+def _design(target):
+    """Frozen FR fixture: #780 has only five complete prefix windows."""
+    base = "unavailable" if target == SHORT else "scored"
+    result = {"F1_ALL": base, "ppp_ALL": base, NEGATIVE_CONTROL: "scored"}
+    for c in ("self", "cross"):
+        for r in ("self", "cross"):
+            for k in (3, 16, 64, 256, 1500):
+                if k == 1500 and "cross" in (c, r):
+                    status = "not_run_by_design"
+                elif r == "cross" and (c == "cross" or k == 3):
+                    status = "scored"
+                else:
+                    status = base
+                result[f"F1_C{c}_R{r}_K{k}"] = status
+    return result
+
+
+DESIGN = {target: _design(target) for target in TARGET_TIMES}
 LOCAL_SOURCES = (
     "approval.py", "cohort.csv", "config.json", "future_replacement_gpu.py",
     "logic.py", "online_contracts.py", "online_report.py", "run_online.py",
@@ -61,9 +99,20 @@ def _require(ok, message):
 
 
 def load_json(path):
+    def invalid_constant(value):
+        raise EvidenceError(f"invalid JSON constant: {value}")
+
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            _require(key not in result, f"duplicate key: {key}")
+            result[key] = value
+        return result
+
     try:
-        return json.loads(Path(path).read_text())
-    except (OSError, json.JSONDecodeError) as exc:
+        return json.loads(Path(path).read_text(), object_pairs_hook=unique,
+                          parse_constant=invalid_constant)
+    except (OSError, ValueError, RecursionError) as exc:
         raise EvidenceError(f"evidence missing or unreadable: {path}: {exc}") from exc
 
 
@@ -90,47 +139,63 @@ def validate_future_replacement(report, *, weights_sha, sources=None,
     by_target = {}
     for item in targets:
         _require(isinstance(item, dict), "target entry is not an object")
-        by_target.setdefault(item.get("id"), []).append(item)
-    _require(len(by_target) == 2 and None not in by_target, "need exactly two targets")
+        _require(isinstance(item.get("id"), str), "invalid target id")
+        by_target.setdefault(item["id"], []).append(item)
+    _require(by_target.keys() == TARGET_TIMES.keys(), "unexpected target set")
     summary = {}
     for target_id, items in by_target.items():
         times = [item.get("as_of") for item in items]
-        _require(len(items) == 2 and len(set(times)) == 2,
-                 f"{target_id}: need two distinct as-of times")
+        _require(all(type(t) is int for t in times)
+                 and sorted(times) == sorted(TARGET_TIMES[target_id]),
+                 f"{target_id}: need two distinct prescribed as-of times")
+        design = DESIGN[target_id]
+        expected = {k for k, v in design.items() if v == "scored"}
         arm_sets = []
         for item in items:
             tag = f"{target_id}@{item.get('as_of')}"
-            _require(int(item.get("emitted_windows", 0)) > 0, f"{tag}: nothing emitted")
-            _require(int(item.get("later_windows", 0)) > 0, f"{tag}: no later windows")
-            _require(item.get("x_sha256") and item.get("changed_x_sha256")
-                     and item["x_sha256"] != item["changed_x_sha256"],
+            frozen = TARGET_TIMES[target_id][item["as_of"]]
+            _require(item.get("x_sha256") == frozen["x_sha256"], f"{tag}: x_sha256 differs")
+            for field in ("T", "train_end", "emitted_windows", "later_windows"):
+                value = item.get(field)
+                _require(type(value) is int and value == frozen[field], f"{tag}: {field} differs")
+            changed = item.get("changed_x_sha256")
+            _require(isinstance(changed, str) and re.fullmatch("[0-9a-f]{64}", changed)
+                     and item["x_sha256"] != changed,
                      f"{tag}: future replacement did not change the input")
             arms = item.get("arms")
             _require(isinstance(arms, dict), f"{tag}: arms missing")
-            causal = {k: a for k, a in arms.items() if a.get("causal") is True}
+            causal = {k: a for k, a in arms.items() if k != NEGATIVE_CONTROL}
             _require(causal, f"{tag}: no scored causal arm (empty set cannot pass)")
             if not legacy:
                 status = item.get("arm_status")
                 _require(isinstance(status, dict) and status, f"{tag}: arm_status missing")
+                _require(all(isinstance(v, dict) for v in status.values()), f"{tag}: invalid status")
                 scored = {k for k, v in status.items() if v.get("status") == "scored"}
                 _require(set(arms) == scored, f"{tag}: checked arms differ from scored arms")
+                _require({k: v.get("status") for k, v in status.items()} == design,
+                         f"{tag}: status differs from frozen design")
                 for name, value in status.items():
                     if value.get("status") != "scored":
                         _require(bool(value.get("reason")),
                                  f"{tag}: unavailable arm {name} has no reason")
-            for name, arm in causal.items():
+            _require(set(arms) == expected, f"{tag}: scored arms differ from design")
+            for name, arm in arms.items():
+                _require(isinstance(arm, dict) and arm.get("causal") is (name != NEGATIVE_CONTROL),
+                         f"{tag}: {name} has wrong causal role")
                 emitted = arm.get("emitted_identical")
-                _require(isinstance(emitted, dict) and set(emitted) == set(EMITTED_FIELDS),
+                _require(isinstance(emitted, dict) and set(emitted) == set(EMITTED_FIELDS)
+                         and all(type(v) is bool for v in emitted.values())
+                         and type(arm.get("calibration_identical")) is bool,
                          f"{tag}: {name} lacks the emitted-field comparison")
+                if name == NEGATIVE_CONTROL:
+                    continue
                 _require(all(v is True for v in emitted.values()),
                          f"{tag}: {name} changed an already emitted value")
                 _require(arm.get("calibration_identical") is True,
                          f"{tag}: {name} changed its prefix calibration")
             _require(any(a.get("later_windows_changed") is True for a in causal.values()),
                      f"{tag}: replacement had no effect on any later window")
-            control = arms.get(NEGATIVE_CONTROL)
-            _require(isinstance(control, dict) and control.get("causal") is False,
-                     f"{tag}: negative control missing")
+            control = arms[NEGATIVE_CONTROL]
             control_changed = not (
                 control.get("calibration_identical") is True
                 and all(v is True for v in (control.get("emitted_identical") or {}).values())
@@ -140,7 +205,7 @@ def validate_future_replacement(report, *, weights_sha, sources=None,
             arm_sets.append(set(arms))
         _require(arm_sets[0] == arm_sets[1], f"{target_id}: arm sets differ between times")
         if expected_scored is not None:
-            _require(arm_sets[0] == set(expected_scored[target_id]),
+            _require(isinstance(expected_scored, dict) and expected == expected_scored.get(target_id),
                      f"{target_id}: checked arms differ from independently scored arms")
         summary[target_id] = {
             "as_of": sorted(times),
@@ -174,6 +239,7 @@ def write_approval(path, record):
 def verify_approval(approval_path, fr_path, *, weights_sha, sources):
     """Re-validate evidence and approval from scratch; return the approval SHA."""
     approval = load_json(approval_path)
+    _require(isinstance(approval, dict), "approval is not a JSON object")
     _require(approval.get("version") == APPROVAL_VERSION, "unexpected approval version")
     _require(approval.get("future_replacement_sha256") == file_sha(fr_path)
              if Path(fr_path).is_file() else False,
@@ -191,8 +257,13 @@ def legacy_expected_scored(records_dir, target_ids):
     """Scored arms per target from full-run records (independent cross-check)."""
     out = {}
     for path in Path(records_dir).glob("*.json"):
-        record = json.loads(path.read_text())
+        record = load_json(path)
+        _require(isinstance(record, dict) and isinstance(record.get("id"), str),
+                 f"invalid legacy record: {path}")
         if record["id"] in target_ids and record.get("source") == "E1":
+            _require(isinstance(record.get("arms"), dict)
+                     and all(isinstance(a, dict) for a in record["arms"].values()),
+                     f"invalid legacy arms: {path}")
             out[record["id"]] = {
                 k for k, a in record["arms"].items() if a.get("status") == "scored"
             }
@@ -207,16 +278,17 @@ def main():
     parser.add_argument("--weights", default=None)
     parser.add_argument("--legacy-v3", type=Path, help="records dir; legacy (no code SHA)")
     args = parser.parse_args()
-    weights = args.weights or json.loads(
-        (HERE / "config.json").read_text()).get("weights_sha256",
-        "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba")
     try:
+        config = load_json(HERE / "config.json")
+        _require(isinstance(config, dict), "invalid config")
+        weights = args.weights or config.get("weights_sha256",
+            "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba")
+        _require(args.command == "check" or args.approval is not None, "missing --approval")
         if args.command == "check":
             report = load_json(args.fr)
             expected = None
             if args.legacy_v3:
-                ids = {t.get("id") for t in report.get("targets", [])}
-                expected = legacy_expected_scored(args.legacy_v3, ids)
+                expected = legacy_expected_scored(args.legacy_v3, TARGET_TIMES)
             summary = validate_future_replacement(
                 report, weights_sha=weights,
                 sources=None if args.legacy_v3 else current_sources(),

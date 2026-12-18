@@ -18,6 +18,7 @@ import numpy as np
 
 from approval import (
     FR_VERSION,
+    NEGATIVE_CONTROL,
     EvidenceError,
     current_sources,
     validate_future_replacement,
@@ -120,9 +121,9 @@ def main():
                 }
             causal_ok = all(
                 item["calibration_identical"] and all(item["emitted_identical"].values())
-                for item in arms.values() if item["causal"]
+                for name, item in arms.items() if name != NEGATIVE_CONTROL
             )
-            control = arms.get("fff_OFFLINE", {})
+            control = arms.get(NEGATIVE_CONTROL, {})
             report["targets"].append({
                 "id": row["id"], "T": n, "train_end": cut, "as_of": as_of,
                 "x_sha256": array_sha(x), "changed_x_sha256": array_sha(changed),

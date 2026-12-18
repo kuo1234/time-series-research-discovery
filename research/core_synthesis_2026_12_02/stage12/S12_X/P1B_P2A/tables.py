@@ -1,5 +1,5 @@
 """Run beside the CSVs. No NumPy or model required."""
-import csv, json, statistics, sys
+import csv, hashlib, json, math, statistics, sys
 from pathlib import Path
 
 
@@ -188,6 +188,164 @@ for period in [48,160,60,120,240]:
                                str(sum(int(r['active']) for r in group))])
             put(period,group[0]['common'],layer,sub,values[0][0],values[1][0],
                 *('/'.join(pair) for pair in list(zip(*values))[1:]))
+def validation7():
+    seeds = ('70131','70247','70369')
+    periods = (16,55,83,97,130,191,253,317,401,480)
+    grid = range(32,601,4)
+    index = json.loads(Path('index7.json').read_text())
+    assert hashlib.sha256(Path('validation7.csv').read_bytes()).hexdigest()==index['csv']
+    assert set(index['starts'])==set(seeds)
+    assert len({tuple(s) for s in index['starts'].values()})==3
+    for s in index['starts'].values():
+        assert len(s)==77 and s[0]==0 and s[-1]==4560
+        assert all(x%4==0 and abs(x-60*j)<=24 for j,x in enumerate(s))
+    data = rows('validation7')
+    keyed7 = {(int(r['i']),r['seed']):r for r in data}
+    assert len(data)==len(keyed7)==264
+    assert len({r['input_sha'] for r in data})==88
+    ties = []
+    for i in range(88):
+        group = [keyed7[i,k] for k in seeds]
+        assert len({r['input_sha'] for r in group})==1
+        kind = 'stable' if i<40 else 'speed' if i<48 else 'white' if i<68 else 'walk'
+        for r in group:
+            assert r['kind']==kind and r['key']==f"v7_{i:02}_{r['seed']}"
+            if i<48:
+                target = (periods+(97,191))[i//4]
+                assert int(r['p'])==target
+                assert float(r['phase'])==(.13,.61)[i%4//2]
+                assert float(r['harmonic'])==(.25,2)[i%2]
+            else:
+                assert not r['p']
+            lag = int(r['full'])
+            enabled = True
+            for part in ('full','left','right'):
+                assert int(r[part]) in grid and math.isfinite(float(r[part+'_sim']))
+                enabled &= float(r[part+'_sim'])>=.25 and abs(int(r[part])-lag)<=max(8,.1*lag)
+                maxima = list(map(int,r[part+'_maxima'].split()))
+                assert maxima and all(h in grid for h in maxima)
+                if len(maxima)>1:
+                    ties.append((r['key'],part,maxima))
+            assert int(r['active'])==enabled
+
+    def selected(i,seed):
+        r = keyed7[i,seed]
+        return int(r['full']) if int(r['active']) else None
+
+    def near(h,p):
+        return h is not None and abs(h-p)*10<=p
+
+    def hit(i,seed):
+        return near(selected(i,seed),periods[i//4])
+
+    def triple(numbers):
+        return '/'.join(map(str,numbers))
+
+    lines.append('\n## 第七次 §5｜三張新起點表，末層扣模板')
+    lines.append(f"\n88 份不同輸入 SHA × 3 張表 × 77 窗；{len(data)*77} 張圖，"
+                 f"各批合計 {sum(float(r['seconds']) for r in data):.1f} 秒，"
+                 f"GPU allocated 峰值 {index['gpu']/2**30:.2f} GiB，RSS {index['rss']/2**20:.2f} GiB。"
+                 f"三段曲線最高同分 {len(ties)}/{len(data)*3}。")
+    for key,part,values in ties:
+        lines.append(f'\n{key} {part} 最高分並列 {values}。')
+    table('起點種子|穩定啟用/40|開且正確/40|範圍內/36|格外/32|白噪開/20|漫步開/20|通過')
+    for seed in seeds:
+        n = sum(hit(i,seed) for i in range(40))
+        white,walk = [sum(selected(i,seed) is not None for i in range(a,a+20)) for a in (48,68)]
+        put(seed,sum(selected(i,seed) is not None for i in range(40)),n,
+            sum(hit(i,seed) for i in range(4,40)),sum(hit(i,seed) for i in range(4,36)),
+            white,walk,'是' if n>=32 and white<=1 and walk<=1 else '否')
+    lines.append('\n下表斜線依序為 70131、70247、70369，每格各 4 條。最近格含等距兩點；'
+                 'P16 最近候選為 32，仍超出 ±10%。最後一欄按輸入 SHA 計。')
+    table('P|±10% 點數|最近格|開|開且精確|開且最近格|開且±10%|三表均開且±10%')
+    for j,p0 in enumerate(periods):
+        ids = range(4*j,4*j+4)
+        error = min(abs(h-p0) for h in grid)
+        closest = [h for h in grid if abs(h-p0)==error]
+        metrics = []
+        for test in (lambda h:h is not None,lambda h:h==p0,lambda h:h in closest,
+                     lambda h:near(h,p0)):
+            metrics.append(triple(sum(test(selected(i,k)) for i in ids) for k in seeds))
+        put(p0,f'{p0/10:.1f}',triple(closest),*metrics,sum(all(hit(i,k) for k in seeds) for i in ids))
+    table('範圍|輸入數|精確不可表示|±10% 不可表示|三表均開且正確|至少一表開且正確')
+    for label,ids in [('全體',range(40)),('範圍內',range(4,40)),('格外',range(4,36))]:
+        ps = [periods[i//4] for i in ids]
+        put(label,len(ids),f'{sum(p0 not in grid for p0 in ps)/len(ids):.1%}',
+            f'{sum(not any(near(h,p0) for h in grid) for p0 in ps)/len(ids):.1%}',
+            sum(all(hit(i,k) for k in seeds) for i in ids),sum(any(hit(i,k) for k in seeds) for i in ids))
+    table('起點種子|格外開且最近格/32|格外開且±10%/32')
+    for seed in seeds:
+        closest = 0
+        for i in range(4,36):
+            h, p = selected(i,seed), periods[i//4]
+            closest += h is not None and abs(h-p)==min(abs(x-p) for x in grid)
+        put(seed,closest,sum(hit(i,seed) for i in range(4,36)))
+    table('起點種子|變速 P 前→後|全段開/4|左半±10%|右半±10%|兩半都中')
+    for seed in seeds:
+        for a,p0 in [(40,97),(44,191)]:
+            block = [keyed7[i,seed] for i in range(a,a+4)]
+            left = [near(int(r['left']),p0) for r in block]
+            right = [near(int(r['right']),1.3*p0) for r in block]
+            put(seed,f'{p0}→{1.3*p0:.1f}',sum(int(r['active']) for r in block),
+                sum(left),sum(right),sum(x and y for x,y in zip(left,right)))
+    table('跨表啟用次數（按 SHA）|0|1|2|3')
+    for name,ids in [('穩定',range(40)),('變速',range(40,48)),('白噪',range(48,68)),('漫步',range(68,88))]:
+        numbers = [sum(selected(i,k) is not None for k in seeds) for i in ids]
+        put(name,*(numbers.count(n) for n in range(4)))
+    table('起點種子|穩定關閉|開但錯|其中半倍|其中雙倍|漫步開啟的 lag（次數）')
+    for seed in seeds:
+        wrong = [(selected(i,seed),periods[i//4]) for i in range(40)
+                 if selected(i,seed) is not None and not hit(i,seed)]
+        walk = [selected(i,seed) for i in range(68,88)]
+        put(seed,sum(selected(i,seed) is None for i in range(40)),len(wrong),
+            sum(near(h,p0/2) for h,p0 in wrong),sum(near(h,p0*2) for h,p0 in wrong),
+            '、'.join(f'{h} ({walk.count(h)})' for h in grid if h in walk) or '—')
+
+
+    lines.append('\n## 第八次｜事後診斷，不改判')
+    assert hashlib.sha256(Path('curves8.csv').read_bytes()).hexdigest() == (
+        'e5c4207155367b648f8169fc407a7017f02478a941d53ca6013a335074862828')
+    raw = rows('curves8')
+    curves = {(r['key'],r['part']):r for r in raw}
+    assert len(raw)==len(curves)==3*len(data)
+
+    def diagnostic(r):
+        peaks = []
+        for part in ('full','left','right'):
+            row = curves[r['key'],part]
+            assert row['sha']==r['sha']
+            values = list(map(float,row['curve'].split()))
+            assert len(values)==149 and all(map(math.isfinite,values))
+            if part=='full':
+                decreasing = all(a>b for a,b in zip(values[:6],values[1:7]))
+            c = dict(zip(grid,values[6:]))
+            top = max(c.values())
+            assert [h for h in grid if c[h]==top]==list(map(int,r[part+'_maxima'].split()))
+            assert c[int(r[part])]==float(r[part+'_sim'])
+            if r['kind']=='walk':
+                assert r[part]==r[part+'_maxima']=='32' and r['active']=='1'
+            local = [h for h in grid[1:-1] if c[h-4]<=c[h]>=c[h+4]]
+            if local:
+                best = max(c[h] for h in local)
+                h = next(h for h in local if c[h]>=best-.05)
+                peaks.append((h,c[h]))
+        lag = None
+        if len(peaks)==3:
+            full = peaks[0][0]
+            if all(v>=.25 and abs(h-full)<=max(8,.1*full) for h,v in peaks):
+                lag = full
+        return lag,decreasing
+
+    table('起點種子|漫步三段唯一最高皆 32/20|漫步全段 8–32 嚴格遞減/20|內部峰漫步開/20|內部峰白噪開/20|內部峰穩定開且±10%/40|失敗 P')
+    for seed in seeds:
+        diag = [diagnostic(keyed7[i,seed]) for i in range(88)]
+        failed = [periods[i//4] for i in range(40) if not near(diag[i][0],periods[i//4])]
+        put(seed,len(diag[68:]),sum(d for h,d in diag[68:]),
+            sum(h is not None for h,d in diag[68:]),sum(h is not None for h,d in diag[48:68]),
+            40-len(failed),triple(sorted(set(failed))))
+
+
+validation7()
 text = '\n'.join(lines)+'\n'
 if '--check' in sys.argv:
     assert text==Path('TABLES.md').read_text()

@@ -26,3 +26,19 @@ kuo 已發布 **412/450** 條，每系統共 172,758 個候選、預算 1,931。
 |B0+L6B0_mean|412|0|0|
 
 [快照](eval_review6.json) 記錄新舊程式 SHA、每條分數 SHA 與差異清單，SHA-256 `bb9b37af474c0add90c76f9bbabd06d3bb64ac6a5d304a4abe41bf6183970fcd`。依固定清單重跑，`cmp` 完全一致。這項核對只回答舊新版是否選到相同起點，不能證明數值完全一致或預測未完成部分。
+
+## 第七次審查：完整 450 條
+
+2026-12-18 在 kuo `~/partv_eval_review6/` 以 CPU 重跑，省略舊快照參數。七系統各 450 條，共 **3,150 組，換窗 0、僅換序 0**，沒有差異位置。新增 38 條已納入。`pr123_review7_compare.py` 驗證通過：完整 450 個 key、原 412 條逐檔 SHA、兩版評估器、七系統、每系統 390,812 候選與 4,131 名額，`changes=[]`。
+
+- 完整 `scores_sha256`：`771b81c360d69388f17688bbf2acd3207528d864cf8b8f1919f4f8e8d4735067`。另以 FIX240 名單逐檔執行 `sha256sum`，450 個 NPZ 均與報表一致；按 dry-run 規則排序、以 LF 連接且無尾 LF 再取 SHA-256，得到相同總值。
+- 歷史核對限制：本代理先前未執行 dry-run；[既有日誌](../../STAGE12_LOG.md#L245) 只記載當時驗過 228 條分數，沒有可比的 450 條 dry-run 總 SHA。原 412 條快照對應子集總 SHA `115bfc0de4631dd5bcdc936c5b485682e06519d939772fff9b1e56828c2f9630`，原檔逐件差異 0。此次未執行會讀 hold 的 dry-run，未讀評估 metadata、hold 或標籤，未調參或解除暫停。
+- [完整報表](full_comparison.json) 檔案 SHA-256：`3d144181e78a08d7dd327ad1d5cec971a32b3f8de7ca89c5611741d4f8dc5fe6`。
+
+```sh
+# kuo 隔離目錄
+CUDA_VISIBLE_DEVICES="" OPENBLAS_NUM_THREADS=1 python3 -B compare_eval_review6.py \
+  ~/tsrd-core/research/core_synthesis_2026_12_02/stage12/S12_FUSE/V/out/full/scores > full_comparison.json
+# 本機 V 目錄
+python3 -B ../../reviews/pr123_review7_compare.py full_comparison.json
+```

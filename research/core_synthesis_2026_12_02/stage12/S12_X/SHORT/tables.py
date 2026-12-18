@@ -1,6 +1,7 @@
 """Rebuild SHORT result tables from CSV/JSON using only the Python standard library."""
 import csv
 import json
+import math
 import statistics
 import sys
 from pathlib import Path
@@ -58,6 +59,11 @@ def load(directory):
         taxonomy = []
     if any(row["E"] != "1" for row in series + events):
         raise ValueError("result files contain rows outside the E=1 exploration pool")
+    if series and "n_encode" not in series[0]:  # Original host CSV predates review 7.
+        with (HERE / "pool_E1.csv").open(newline="") as f:
+            base = {r["id"]: int(r["enc"]) for r in csv.DictReader(f) if r["E"] == "1"}
+        for r in series:
+            r["n_encode"] = base[r["id"]] + int(r["added_views"])
     if any(row.get("E") != "1" for row in taxonomy):
         raise ValueError("taxonomy file contains rows outside the E=1 exploration pool")
     ids = {row["id"] for row in series}
@@ -77,6 +83,12 @@ def load(directory):
     if any(keys != event_keys[SYSTEM_ORDER[1]] for keys in event_keys.values()):
         raise ValueError("event result keys are incomplete or inconsistent across systems")
     return meta, series, events, taxonomy
+
+
+def costs(rows):
+    def rate(key):
+        return fmt(group_mean(rows, lambda r: 1000 * int(r[key]) / int(r["T"])), 2)
+    return [rate("n_encode"), rate("added_views"), str(sum(int(r["added_views"]) for r in rows))]
 
 
 def summarize(meta, series, event_rows, taxonomy=()):
@@ -164,9 +176,7 @@ def summarize(meta, series, event_rows, taxonomy=()):
             f"{normal_windows}/{n_windows} ({fmt(normal_windows / n_windows if n_windows else None, 1, 100)}%; 組 {fmt(normal_group, 1, 100)}%)",
             f"{p99_points}/{normal_points} ({fmt(p99_points / normal_points if normal_points else None, 4, 100)}%; 組 {fmt(p99_group, 4, 100)}%)",
             p99_runs,
-            fmt(group_mean(rows, lambda r: number(r, "enc_per_1000")), 2),
-            fmt(group_mean(rows, lambda r: number(r, "added_enc_per_1000")), 2),
-            sum(int(number(r, "added_views") or 0) for r in rows),
+            *costs(rows),
             f"{sum(number(r, 'gpu_encode_seconds') or 0 for r in rows):.1f}",
             f"{sum(number(r, 'gpu_score_seconds') or 0 for r in rows):.1f}",
             f"{max((number(r, 'token_cache_bytes') or 0 for r in rows), default=0) / 2**20:.1f} MiB",
@@ -239,6 +249,22 @@ def summarize(meta, series, event_rows, taxonomy=()):
     return "\n\n".join(report) + "\n"
 
 
+ERRATA = """## 第七次審查更正
+
+**編碼成本（下表已更正）。** 原「編碼/千點」把總次數加上新增率，B0（含 CPU 對照）、加 G120、加 G60 的舊值 ~~646.78、679.45、712.70~~ 作廢。從 `handoff_B_series_arm.csv` 逐條算 `1000 × n_encode / T` 再組等權，依序為 **15.68、48.35、81.61**；全池總次數 102,959、309,294、515,942。新增每千點 32.67、65.93 不變。`python3 -B tables.py --check` 唯讀核對九列成本，無須 GPU。
+
+**事件與逐點排序。** 完整 K，G60/mean 九組召回差 +22.07 pp 高於 B0max +20.38 pp；按 ID 卻是 80 對 92（同 SHA 所有切點皆中 56 對 64／78）。單條組 #780、#797、#806 中，B0 只中 #780，G60/mean 多中後兩件，貢獻 +22.22 pp。去掉三組僅檢查權重敏感度，主估計仍用九組。
+
+|相對 B0（組等權）|九組召回差 pp|六組召回差 pp|九組 AP 差|六組 AP 差|九組 VUS-PR 差|六組 VUS-PR 差|
+|---|---:|---:|---:|---:|---:|---:|
+|B0max|+20.38|+13.90|0|0|0|0|
+|G120/mean|+14.30|+4.78|−.0105|−.0264|−.0075|−.0251|
+|G60/mean|+22.07|−.24|+.1585|−.0493|+.0347|−.0513|
+|G60/max|+22.67|+.67|+.1469|−.0579|+.0317|−.0526|
+
+**校準範圍。** 下文前綴規則限原九臂。交接表跨層 B0+W6/max 採測試段校準，#235、#393、#806（三份輸入）均漏，P0 前綴版均中；平均融合命中逐件相同。正式引用以 P0 前綴版為準。"""
+
+
 def report_text(meta, tables, gpu_summary):
     resource_note = "GPU 資源摘要尚未產生。"
     if gpu_summary:
@@ -256,6 +282,8 @@ def report_text(meta, tables, gpu_summary):
             "不把配置上限當作實測峰值。"
         )
     return f"""# S12-X SHORT：保留 B0 的短尺度補強探索
+
+{ERRATA}
 
 > **讀取限制揭露：** 前置讀取曾預覽 `S12_FUSE/L/series.csv` 前幾列的部分 `E=0` 命中欄。那些結果未計算、未用於選臂或本報告統計；但曾經預覽，故本探索不能宣稱完全盲態。以下帶標籤結果只使用預先限定的 `E==1` 109 條序列及合成自測，不含任何 `E=0` 命中計算。
 
@@ -295,7 +323,7 @@ cd research/core_synthesis_2026_12_02/stage12/S12_X
 "$py" SHORT/tables.py SHORT
 ```
 
-設計與事先判讀見 [ARMS.md](ARMS.md)；逐序列、逐事件原始結果見 `series_results.csv` 與 `event_results.csv`。`tables.py` 僅依標準庫重建 `tables.md` 與本報告。
+設計與事先判讀見 [ARMS.md](ARMS.md)。在本目錄執行 `python3 -B tables.py --check`，可從 [交接表](handoff_B_series_arm.csv) 唯讀核對成本、九組與六組比較及 ID 命中數。
 """
 
 
@@ -309,8 +337,9 @@ def self_test():
     fields = {
         "E": "1", "group": "g", "k": "1", "fully_normal_windows": "0",
         "fully_normal_pct": "0", "normal_points": "10", "p99_over_points": "1",
-        "p99_over_runs": "1", "AP": ".5", "VUS_PR": ".4", "enc_per_1000": "2",
-        "added_enc_per_1000": "0", "added_views": "0", "gpu_encode_seconds": "0",
+        "p99_over_runs": "1", "AP": ".5", "VUS_PR": ".4",
+        "n_encode": "197", "T": "12000",
+        "added_views": "0", "gpu_encode_seconds": "0",
         "gpu_score_seconds": "0", "token_cache_bytes": "0", "calibration": "prefix_median_IQR",
     }
     series = [
@@ -325,7 +354,11 @@ def self_test():
         {"id": "b", "event_index": "1", "group": "g", "B0_hit": "0",
          "system_hit": "1", "system": "C10/mean", "category": "rescued"},
     ]
+    for row in series[2:]:
+        row.update(n_encode="597", added_views="400")
     out = summarize({"n_groups": 1}, series, events)
+    assert "|16.42|0.00|0|" in out and "|49.75|33.33|800|" in out
+    assert int(series[2]["n_encode"]) == int(series[0]["n_encode"]) + int(series[2]["added_views"])
     assert "C10/mean" in out and "rescued" not in out  # counts are emitted, not prose
     assert "1/1" in out and "50.000" in out
     report = report_text(
@@ -337,7 +370,71 @@ def self_test():
     print("stdlib table checks passed")
 
 
+def check_comparisons(report, data, base):
+    sizes = {}
+    for row in base.values():
+        group = row["group_id"]
+        sizes[group] = sizes.get(group, 0) + 1
+    if len(sizes) != 9 or list(sizes.values()).count(1) != 3:
+        raise SystemExit("unexpected SHORT group sizes")
+    hits = {}
+    for arm in ("B0/window_max", "G120/mean", "G60/mean", "G60/max"):
+        rows = [r for r in data if r["arm"] == arm]
+        if len(rows) != 109 or {r["series_sha256"] for r in rows} != base.keys():
+            raise SystemExit(f"incomplete {arm} cohort")
+        for r in rows:
+            r["group"] = base[r["series_sha256"]]["group_id"]
+            if r["group_id"] != r["group"] or r["event_count"] != "1":
+                raise SystemExit(f"invalid {arm} pairing")
+        hits[arm] = sum(int(r["event_hits"]) for r in rows)
+        six = [r for r in rows if sizes[r["group"]] > 1]
+        cells = ["B0max" if arm == "B0/window_max" else arm]
+        for key in ("event_hits", "AP", "VUS_PR"):
+            for subset in (rows, six):
+                diff = group_mean(subset, lambda r: float(r[key]) - float(base[r["series_sha256"]][key]))
+                text = f"{100 * diff:+.2f}" if key == "event_hits" else f"{diff:+.4f}"
+                cells.append(text.replace("+0.", "+.").replace("-0.", "-.").replace("-", "−")
+                             if diff else "0")
+        if "|" + "|".join(cells) + "|" not in report.splitlines():
+            raise SystemExit(f"SHORT comparison differs: {cells}")
+    if f"按 ID 卻是 {hits['G60/mean']} 對 {hits['B0/window_max']}（" not in report:
+        raise SystemExit("SHORT ID hits differ")
+
+
+def rebuild_costs(report):
+    """Use the committed handoff; raw timing/cache files are host-only."""
+    with (HERE / "handoff_B_series_arm.csv").open(newline="") as f:
+        data = list(csv.DictReader(f))
+    base = {r["series_sha256"]: r for r in data if r["arm"] == "B0/mean"}
+    check_comparisons(report.split("> **讀取限制揭露", 1)[0], data, base)
+    lines = report.splitlines(keepends=True)
+    for system in SYSTEM_ORDER:
+        arm = "B0/mean" if system == "B0" else system
+        rows = [r for r in data if r["arm"] == arm]
+        assert len(rows) == len(base) == len({r["series_sha256"] for r in rows}) == 109
+        for r in rows:
+            b = base[r["series_sha256"]]
+            extra = int(r["n_encode_extra"])
+            assert (r["T"], r["group_id"]) == (b["T"], b["group_id"])
+            assert int(r["n_encode"]) == int(b["n_encode"]) + extra
+            assert math.isclose(1000 * extra / int(r["T"]), float(r["new_image_forwards_per_1000_points"]))
+            r.update(group=r["group_id"], added_views=extra)
+        i, = [i for i, line in enumerate(lines)
+              if line.startswith(f"|{system}|") and len(line.split("|")) == 21]
+        cells = lines[i].split("|")
+        cells[13:16] = costs(rows)
+        lines[i] = "|".join(cells)
+    return "".join(lines)
+
+
 def main():
+    if sys.argv[1:] == ["--check"]:
+        self_test()
+        report = (HERE / "REPORT.md").read_text()
+        if ERRATA not in report or rebuild_costs(report) != report:
+            raise SystemExit("SHORT report errata or cost columns differ")
+        print("SHORT handoff costs, nine/six-group comparisons and ID hits OK")
+        return
     if len(sys.argv) == 2 and sys.argv[1] == "--self-test":
         self_test()
         return
