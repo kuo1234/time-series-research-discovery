@@ -3,7 +3,8 @@ import json
 from collections import defaultdict
 from pathlib import Path
 import numpy as np
-from evaluate import rows, ev, v, L, cost, ledger, e1, preprocess, code_sha
+from engine import rows, ev, v, L, cost, ledger, e1, preprocess, code_sha
+from provenance import record
 from identity import checked, expected_z, fused, fingerprint, require
 from preprocessing_id import sha
 from run_cpu import s4_metrics
@@ -46,5 +47,7 @@ if __name__ == "__main__":
             groups[r["group"]].append((r["main"]-r["base"])/r["events"])
     require((len(data),sum(map(len,groups.values())),len(groups))==(450,449,216),"incomplete")
     result = {k:v*100 for k,v in ev.bootstrap(groups).items()}
-    Path("primary.json").write_text(json.dumps(dict(pp=result,rows=data),indent=2)+"\n")
+    info = record(__file__,["B0","G120/mean"])
+    info["parameters"].update(render_width=120,render_stride=30,cohort="E0",metric="event_recall")
+    Path("primary.json").write_text(json.dumps(dict(pp=result,rows=data,**info),indent=2)+"\n")
     print(result)

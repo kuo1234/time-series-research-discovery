@@ -1,0 +1,33 @@
+{
+  "blas": [
+    {
+      "architecture": "Haswell",
+      "filepath": "/home/p76141495/explore_2612/S7_SRC_RERUN/venv/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-b75cc656.so",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.29.dev"
+    },
+    {
+      "architecture": "Zen",
+      "filepath": "/home/p76141495/explore_2612/S7_SRC_RERUN/venv/lib/python3.12/site-packages/numpy.libs/libopenblas64_p-r0-0cf96a72.3.23.dev.so",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libopenblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.23.dev"
+    }
+  ],
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_CORETYPE": null,
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "host": "uscc-lab",
+  "numpy": "1.26.4",
+  "scipy": "1.16.3"
+}

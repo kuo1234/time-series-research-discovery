@@ -2,7 +2,8 @@
 import json
 import shutil
 from pathlib import Path
-from evaluate import rows, e1, preprocess, expected_z, checked, require, code_sha, L, V
+from engine import rows, e1, preprocess, expected_z, checked, require, L, V
+import hashlib
 from preprocessing_id import sha
 
 root = Path("v3_G120")
@@ -10,6 +11,7 @@ root.mkdir(exist_ok=False)
 for name in ("verify_G120","primary"):
     require(Path(name+".status").read_text().strip()=="0",name)
 primary = json.loads(Path("primary.json").read_text())["rows"]
+code_sha = hashlib.sha256(json.dumps(json.loads(Path("g120/code.json").read_text()),sort_keys=True).encode()).hexdigest()
 require(len(primary)==450 and {r["id"] for r in primary}=={s for s in rows if not rows[s]["E"]},"roster")
 for p in primary:
     sid = p["id"]
@@ -28,7 +30,8 @@ for p in primary:
 for path in [V/"evaluation_metadata.csv",Path("g120/code.json"),Path("primary.json"),
              Path("primary.status"),Path("verify_G120.status"),Path("verify_G120.log"),
              Path("lab2_z.json"),Path("verify_shard.py"),Path("primary.py"),Path("identity.py")]:
-    shutil.copyfile(path,root/path.name)
+    original = Path("frozen_G120")/path.name
+    shutil.copyfile(original if original.exists() else path,root/path.name)
 paths = sorted(p for p in root.rglob("*") if p.is_file())
 manifest = root/"SHA256SUMS"
 manifest.write_text("".join(f"{L.sha_file(p)}  {p.relative_to(root)}\n" for p in paths))

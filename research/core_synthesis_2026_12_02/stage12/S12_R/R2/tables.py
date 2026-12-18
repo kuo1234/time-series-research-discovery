@@ -31,9 +31,11 @@ def build():
     diagnostics = read("short.csv")
     code = json.loads((ROOT/"code.json").read_text())
     code_sha = hashlib.sha256(json.dumps(code,sort_keys=True).encode()).hexdigest()
-    for p in ROOT.glob("*.py"):
-        if p.name in code:
-            assert hashlib.sha256(p.read_bytes()).hexdigest() == code[p.name]
+    for name,digest in code.items():
+        # The byte-identical G120 evaluator was renamed before the G60 run.
+        p = ROOT/("engine.py" if name=="evaluate.py" else name)
+        if p.exists():
+            assert hashlib.sha256(p.read_bytes()).hexdigest() == digest
     assert len(diagnostics) == sum(int(r["short"]) for r in data)
     by_id = {}
     stats = read("estimates.csv")

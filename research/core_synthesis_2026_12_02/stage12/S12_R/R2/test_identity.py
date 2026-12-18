@@ -4,10 +4,18 @@ from tempfile import TemporaryDirectory
 import unittest
 import numpy as np
 from identity import checked, fingerprint, fused, short, cpu, sha
-from evaluate import diagnose
+from engine import diagnose
+from provenance import record
 
 
 class Identity(unittest.TestCase):
+    def test_provenance(self):
+        info = record("evaluate.py",["B0","G60/mean","G60/max"])
+        self.assertEqual(info["entrypoint_sha"],short.sha_file(Path("evaluate.py")))
+        self.assertNotEqual(info["entrypoint_sha"],record("primary.py",["B0","G120/mean"])["entrypoint_sha"])
+        self.assertTrue(all(p["num_threads"]==1 for p in info["runtime"]["blas"]))
+        self.assertEqual(info["parameters"]["nms_min_distance"],120)
+
     def test_followup(self):
         n = 600
         grid = np.arange(0,n-120+1,30)
