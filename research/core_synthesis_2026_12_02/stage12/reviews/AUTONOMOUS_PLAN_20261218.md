@@ -13,14 +13,14 @@ Owner 授權：主模型自行推進；完成後由 Astra 或 Opus 審查、由 
 ## B　內部審查（A 全部完成後）
 - 由 **Opus**（`claude-agent/opus#high`）獨立審查：第七次審查的全部交付（EVAL、ONLINE7、ERRATA、P1b、WHITEN）與 Part V 結果報告。產出 `reviews/INTERNAL_REVIEW8.md`，問題按優先度排序，每項附可重現的核對方式。審查者不修改被審檔案。
 
-## C　luna 修復
-- 依 `INTERNAL_REVIEW8.md` 分派 **luna**（`openai/gpt-6-luna#xhigh`）修正；多個 luna 時按目錄劃分、互不重疊，用獨立 worktree。
-- 修完由原審查者做一次短複核，確認每項已解決或寫明為何不解決。
+## C　Astra 修復（Owner 12-18 10:58 更正：不用 luna，只用 Astra medium）
+- 依 `INTERNAL_REVIEW8.md` 分派 **Astra**（`openai/gpt-6.3-astra#medium`）修正；多個代理時按目錄劃分、互不重疊，用獨立 worktree。
+- 修完由審查者做一次短複核，確認每項已解決或寫明為何不解決。之後所有新代理一律用 Astra medium（進行中的 Opus REVIEW8 依先前指示做完）。
 
 ## D　研究推進（只在證據支持時）
-- 若 WHITEN 找到可控的原因（例如 donor 庫組成或中心化），另寫計畫，在 E1 上做純 ViT 的修正實驗；先提交計畫再算數字。
-- Part V 的結論照實寫：V_GAIN／V_NO_GAIN／V_LOSS 與各次要系統。不因結果不如預期而改主比較或增臂。
-- 目前沒有未曝光的驗證資料；任何新主張（例如 W6 或 C10/max 的第一窗）只能寫成需要新資料的預登記草案。
+- **資料政策（Owner 12-18 10:58）**：已曝光的舊資料可以使用。E1 與 E0（Part V 開標後）合併的 559 條可作為後續研究的開發與驗證資料；所有結果標明「已曝光資料上的探索」，以留組交叉驗證（按來源組）降低過擬合，並保留按輸入 SHA 去重的版本。Part V 的 V_NO_GAIN 結論不因後續分析改寫。
+- 研究方向依 `INTERNAL_REVIEW8.md` 的「研究方向」一節與證據決定；每個方向先提交計畫再算數字。
+- WHITEN 的結論是設計約束（白化擬合資料與參考庫必須一致），不是改進路線。
 
 ## E　整合交付
 - 同步 PR #123 快照，寫交付總覽與 PR 留言，給 Owner 一份精簡的中文結果摘要（含做錯的地方）。
