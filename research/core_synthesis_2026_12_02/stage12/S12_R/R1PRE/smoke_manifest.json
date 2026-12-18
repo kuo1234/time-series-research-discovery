@@ -1,0 +1,110 @@
+{
+  "code": {
+    "b_run.py": "a5a190ff2ab8c1c42c6cccfd80f51809869ea8efe1832f37ee0173f0c2b6c83f",
+    "cost_trial.py": "9822544c18ff83ee40cf99436eb9387d7aca5233829ae7e0df61464d9b22b412",
+    "encode_s7_tokens.py": "8f02eb0209c4f5edf9c73649faf0afded65b4e31b856dbaf675d59f7c2673d67",
+    "run_part_v.py": "086bf42dbc2ba5fc5bdbe9a9aa36515bd7262c2245d91413c06aaf8534412e3c",
+    "s4_vit4ts.py": "a775695c02a523eee2b13f1a552d5b1d7a4c631bd88739be11ebd3c7261115fc",
+    "s7_p1.py": "b52a404c3994eb7f9884b4ba2794ed8ff7a905c96789a2e957da80dc71fa31a3",
+    "score_new.py": "1aab545bb0274b3dc6c8560e7c69f68293e3d214e0020127e43b882cea0e9e37",
+    "windows.py": "158621f020149fb9d5fb7dda5e06e747e6c943f599692fa116246ffca5214415",
+    "xlib.py": "0fe2619198fbbf9bfdbc84ea46fc60038b3e4189fb452d3cb1d7e28326c6e539"
+  },
+  "cuda": "13.0",
+  "gpu": "NVIDIA RTX A6000",
+  "host": "uscc-lab",
+  "numpy": "1.26.4",
+  "pools": [
+    {
+      "filepath": "/home/p76141495/explore_2612/S7_SRC_RERUN/venv/lib/python3.12/site-packages/torch/lib/libgomp.so.1",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libgomp",
+      "user_api": "openmp",
+      "version": null
+    },
+    {
+      "architecture": "Zen",
+      "filepath": "/home/p76141495/explore_2612/S7_SRC_RERUN/venv/lib/python3.12/site-packages/numpy.libs/libopenblas64_p-r0-0cf96a72.3.23.dev.so",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libopenblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.23.dev"
+    },
+    {
+      "architecture": "Haswell",
+      "filepath": "/home/p76141495/explore_2612/S7_SRC_RERUN/venv/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-b75cc656.so",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.29.dev"
+    }
+  ],
+  "python": "3.12.16",
+  "rows": {
+    "0": {
+      "K": 1,
+      "T": 2400,
+      "input_sha": "f9e48f747f513b4c72d4632fe2f6c810d17ad052b3b2ed0d974b7b67bd238b56",
+      "output_sha": "f28feb08c3b1423d4fc2f715f5cd6e3d7111fab60b602576db78c53e67f55c85",
+      "peak_cuda_bytes": 1178843136,
+      "seconds": {
+        "B0": 0.23337783297756687,
+        "OM": 0.13336329301819205,
+        "S7": 0.06778719701105729,
+        "encode": 0.7959219840122387,
+        "pcw": 0.7488744590082206
+      },
+      "train_end": 600,
+      "unit": "0",
+      "x_sha": "9f35a4edb8997fd49fb8852e77e6b8f2d59463141c183a4e103d7858b96fdb80"
+    },
+    "1": {
+      "K": 2,
+      "T": 8401,
+      "input_sha": "7863e7b05cef93aa926f8c97d206b75ab9e8558960f6a7272629d915cd08fdb3",
+      "output_sha": "a562b1bc343d29ad60ac03772ff3f5a02e80a55c2e4b35508ebc42177a7c9b45",
+      "peak_cuda_bytes": 1453386240,
+      "seconds": {
+        "B0": 0.4682164629921317,
+        "OM": 0.23933318100171164,
+        "S7": 0.4524541680002585,
+        "encode": 1.9371830970048904,
+        "pcw": 1.3170468320022337
+      },
+      "train_end": 1021,
+      "unit": "1",
+      "x_sha": "53814d7188e01cf57e110d572d3528c3347669fd33cf5f259289be2887124954"
+    },
+    "2": {
+      "K": 3,
+      "T": 14523,
+      "input_sha": "47716e6f0a77363572ee922ee8c008c0c464657dd7bab78b9c8a85a8c235d0b0",
+      "output_sha": "42cdb785f7859f7f4e392e1317665b13bb07e062fd5341ad450134adbb539504",
+      "peak_cuda_bytes": 1866118656,
+      "seconds": {
+        "B0": 1.192106075992342,
+        "OM": 0.34356318501522765,
+        "S7": 1.1664027780061588,
+        "encode": 3.348988935002126,
+        "pcw": 2.1427750189905055
+      },
+      "train_end": 1357,
+      "unit": "2",
+      "x_sha": "190441dd9f5a299aad504a434f93e9c6730f6cfea297fdb446108842e206cb3b"
+    }
+  },
+  "scipy": "1.16.3",
+  "threads": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "torch": "2.13.0+cu130",
+  "torch_threads": 1,
+  "weights": "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba"
+}
