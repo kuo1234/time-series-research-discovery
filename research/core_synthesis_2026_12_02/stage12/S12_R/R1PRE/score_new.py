@@ -40,7 +40,10 @@ def main():
         p.add_argument(name, type=lambda s: Path(s).resolve())
     p.add_argument("--profile", action="store_true",
                    help="synthetic 900k only: time 1500 uniformly sampled views, no scores saved")
+    p.add_argument("--a1", action="store_true", help="MGH A1 §4.4: omit redundant S7")
     a = p.parse_args()
+    if a.a1 and a.profile:
+        p.error("A1 requires full scoring")
     pairs = json.loads(a.units.read_text(), object_pairs_hook=list)
     units = dict(pairs)
     if len(units) != len(pairs) or any(not i or Path(i).name != i for i in units):
@@ -59,6 +62,8 @@ def main():
     code = {Path(m.__file__).name: v.sha256(m.__file__)
             for m in (v, enc, s4, b0, lib, om, cost, windows)}
     code["score_new.py"] = v.sha256(__file__)
+    if a.a1 and code["encode_s7_tokens.py"] != "8f02eb0209c4f5edf9c73649faf0afded65b4e31b856dbaf675d59f7c2673d67":
+        raise RuntimeError("A1 S7 loader mismatch")
     manifest = dict(code=code, weights=v.sha256(args.weights), python=platform.python_version(),
                     numpy=np.__version__, scipy=scipy.__version__, torch=torch.__version__,
                     cuda=torch.version.cuda, gpu=torch.cuda.get_device_name(),
@@ -68,6 +73,8 @@ def main():
     for sid, unit in sorted(units.items()):
         x, c, digest = inputs(a.inputs/(sid+".npz"))
         n = len(x)
+        if a.a1 and (c != 60*(n//600) or n > 900000 or unit != sid):
+            raise ValueError("A1 person, cut or length mismatch")
         s = np.arange(0, n-239, 60)
         refs = b0.reference_ids(len(s))
         disk = int(3.2*len(s)*225*896*4)
@@ -104,12 +111,13 @@ def main():
             if not a.profile:
                 B = cost.points_from_grids(grids, s, n, harness, b0, torch)
             mark("B0")
-            ref = b0.score_patch_grid_variants(f, s, refs, schemes=["B0"], query_batch=16,
-                                               ref_batch=128, device="cuda", query_start=0)["B0"]
-            if not a.profile and not np.array_equal(
-                    B, cost.points_from_grids(ref, s, n, harness, b0, torch), equal_nan=True):
-                raise RuntimeError("S7 B0 parity")
-            mark("S7")
+            if not a.a1:
+                ref = b0.score_patch_grid_variants(f, s, refs, schemes=["B0"], query_batch=16,
+                                                   ref_batch=128, device="cuda", query_start=0)["B0"]
+                if not a.profile and not np.array_equal(
+                        B, cost.points_from_grids(ref, s, n, harness, b0, torch), equal_nan=True):
+                    raise RuntimeError("S7 B0 parity")
+                mark("S7")
             grids = cost.om_perm_grids(f, s, refs, lib, torch, om)
             if not a.profile:
                 O = cost.points_from_grids(grids, s, n, harness, b0, torch)
