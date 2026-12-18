@@ -10,6 +10,8 @@
 
 ## 主機端
 
+* 下載續跑修正：原有 90 秒 socket timeout 無法限制慢速傳輸的總時間。核對 PID 後停掉舊下載與等待中的舊排程，清掉 `tmpjzxy3dqs` 未完成檔，沿用原 `order.csv` 和已核 15 人。改成四路持續補位，socket 60 秒、單檔子程序 300 秒硬上限，逾時刪除部分檔後重試，SHA 不符直接停。以 `available.json` 原子發布每位通過檢查的輸入；工人從當時已核准者依 A1 順序領取。`ready.json` 仍只在全批納排核完後產生，合片必須等該檔。原 15 份表頭均僅含記錄規格與 13 個訊號規格；舊 audit 原文只留 lab，新增 audit 不再存原文，公開版只取允許欄位。
+
 * lab `~/explore_2612/S12_R1PRE/A1/` 是唯一佇列。`download.status`、`download.log` 為下載，`queue.status`、`queue.log` 為排程收集，`{kuo,lab,lab2}.status` 為各自等待或領件狀態。`B*/shards/<id>/owner` 固定領件、`done` 記起迄與狀態。遇 `STOP` 停止派件並保留紀錄，人工核查前不可重新啟動。收集後 `B*/batch/manifest.json`、`hashes.json`、`audit.json` 的 SHA 在 `B*/complete`。完整 NPZ 留主機。推送、遠端回讀核對與逐批鎖定另外進行；只有主模型可在該批鎖定後開標。
 * 三機各單 GPU，一機一工人。lab、lab2 在每次領件前，由 lab 核 R2 `collect.status` 存在、非空且非 RUNNING，並從 `nvidia-smi` 的 GPU PID 查 PERIOD10 命令及自身程序工作目錄，任一未過則等。兩機 RSS 約 24–26 GiB，無雙工餘量。kuo 單機曾達 35.44 GiB RSS，兩工可能放得下，但與 KUO8 同卡，保守單工，啟動前最多另兩個 GPU 程序，研究版每程序 .25。另等 `stress3` 成功及載入器 SHA 相符。
 * lab→lab2 以既有 SSH；lab→kuo 兩向 SSH 都沒有已授權金鑰，未新增登入權限。改以雙向 TLS、作業專用自簽憑證互釘、kuo 私網位址的單一工作服務，只接受本批 300 個 ID、定長上限的 NPZ、固定計分命令與指定產物。私鑰各自留機器，無入庫。完成後自動關閉，另設四天期限。`nohup setsid` 常駐啟動 lab 下載與佇列及 kuo 服務，lab2 任務亦獨立啟動；控制與收集不依賴 Mac。斷電／主機重開或遭強制終止仍須人工核查並續跑。

@@ -2,6 +2,7 @@
 import hashlib
 import io
 import json
+import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -56,6 +57,26 @@ class Offline(unittest.TestCase):
                 a.download(name, self.d/"bad", "a"*64)
         with self.assertRaisesRegex(ValueError, "redirect"):
             a.NoRedirect().redirect_request(None, None, None, None, None, "x")
+        self.net.assert_not_called()
+
+    def test_file_deadline(self):
+        import fetch_a1
+        path = self.d/"partial"
+        calls = []
+
+        def fake(cmd, **kwargs):
+            self.assertFalse(path.exists())
+            self.assertEqual(kwargs["timeout"], 300)
+            calls.append(cmd)
+            if len(calls) == 1:
+                path.write_bytes(b"incomplete")
+                raise subprocess.TimeoutExpired(cmd, 300)
+            path.write_bytes(b"complete")
+
+        with patch.object(fetch_a1.subprocess, "run", fake), patch.object(fetch_a1.time, "sleep"):
+            fetch_a1.download_file("training/tr03-0000/tr03-0000.mat", path, "a"*64)
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(path.read_bytes(), b"complete")
         self.net.assert_not_called()
 
     def fixture(self, n=1200):

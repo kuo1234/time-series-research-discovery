@@ -57,9 +57,11 @@ def claim(host):
     with LOCK:
         for n in range(3):
             folder = ROOT/f"B{n+1}"
-            if not (folder/"ready.json").exists():
+            final = (folder/"ready.json").exists()
+            source = folder/("ready.json" if final else "available.json")
+            if not source.exists():
                 return f"WAIT_B{n+1}_INPUT"
-            inputs = json.loads((folder/"ready.json").read_text())
+            inputs = json.loads(source.read_text())
             ids = IDS[100*n:100*(n+1)]
             if not inputs or not set(inputs) <= set(ids):
                 raise ValueError("bad batch")
@@ -75,6 +77,8 @@ def claim(host):
                 shard.mkdir(parents=True, exist_ok=True)
                 owner.write_text(host)
                 return folder, sid, inputs[sid], shard
+            if not final:
+                return f"WAIT_B{n+1}_INPUT"
         return "DONE"
 
 
@@ -205,8 +209,10 @@ def collect(folder):
     audit = {p.stem:json.loads(p.read_text()) for p in (folder/"audit").glob("*.json")}
     if len(audit) != 100:
         raise ValueError("audit count")
-    for record in audit.values():
-        record.pop("header")
+    audit = {key: {k: v for k, v in record.items() if k in
+                   ("record", "status", "T", "end", "train_end", "channel", "gain",
+                    "baseline", "units", "input_sha", "x_sha", "hashes", "acquired")}
+             for key, record in audit.items()}
     save(temp/"audit.json", (json.dumps(audit, sort_keys=True, indent=2)+"\n").encode())
     locked = {p.name:digest(p.read_bytes()) for p in temp.glob("*.json")}
     temp.rename(folder/"batch")

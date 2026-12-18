@@ -5,8 +5,9 @@ import json
 from pathlib import Path
 import tempfile
 import time
-import urllib.error
-from concurrent.futures import ThreadPoolExecutor
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import numpy as np
 from scipy.io import loadmat
 
@@ -17,6 +18,27 @@ from order_a1 import ROOT, ordered
 a.BASE = "https://physionet-open.s3.amazonaws.com/challenge-2018/1.0.0/"
 HOME = ROOT.parent
 STOP = ROOT/"STOP"
+WORKERS = 4
+DEADLINE = 300
+
+
+def download_file(name, path, expected):
+    # A subprocess deadline bounds DNS, TLS, all reads (including slow trickles) and hashing.
+    for attempt in range(1, 13):
+        try:
+            subprocess.run([sys.executable, "-B", "-c",
+                            "import acquire as a,sys; from pathlib import Path; "
+                            "a.BASE=sys.argv[1]; a.download(sys.argv[2],Path(sys.argv[3]),sys.argv[4])",
+                            a.BASE, name, str(path), expected], cwd=HOME, timeout=DEADLINE,
+                           check=True, stderr=subprocess.PIPE, text=True)
+            return
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as exc:
+            path.unlink(missing_ok=True)
+            reason = "deadline" if isinstance(exc, subprocess.TimeoutExpired) else exc.stderr.strip().splitlines()[-1]
+            print("retry", time.time(), name, attempt, reason, flush=True)
+            if attempt == 12 or "ValueError" in reason:
+                raise RuntimeError(f"{name}: {reason}") from exc
+            time.sleep(min(30, 3*attempt))
 
 
 def read(p):
@@ -73,22 +95,15 @@ def fetch(r):
         meta = json.loads(audit.read_text())
         a.require(meta["record"] == r and (meta["status"] != "ok" or
                   a.sha(out) == meta["input_sha"]), "resume")
+        print("resumed", r["rank"], key, flush=True)
         return meta
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
         h, m = (Path(tmp)/(sid+"."+ext) for ext in ("hea", "mat"))
         for ext, p in (("hea", h), ("mat", m)):
-            for retry in range(6):
-                try:
-                    a.download(f"training/{sid}/{sid}.{ext}", p, r[ext])
-                    break
-                except (OSError, urllib.error.URLError):
-                    if retry == 5:
-                        raise
-                    p.unlink(missing_ok=True)
-                    time.sleep(5*(retry+1))
+            download_file(f"training/{sid}/{sid}.{ext}", p, r[ext])
         stage = Path(tmp)/"signal.npz"
         meta = a.extract(h, m, sid, stage)
-        meta.update(record=r, header=h.read_text(), acquired=time.time())
+        meta.update(record=r, acquired=time.time())
         if meta["status"] == "ok":
             channel = loadmat(m, variable_names=["val"])["val"][meta["channel"]].astype(float)
             with np.load(stage) as f:
@@ -111,31 +126,40 @@ def main():
     for r in rows[:300]:
         a.require(all(r["record"] not in (HOME/name).read_text()
                       for name in ("groups_v1.csv", "dev_series_v1.csv", "index.csv")), "DEV record")
-    with ThreadPoolExecutor(4) as pool:
-        ref = pool.submit(references)
+    print("parallel", WORKERS, "socket_s", 60, "deadline_s", DEADLINE, flush=True)
+    with ThreadPoolExecutor(WORKERS) as pool:
+        known, fragments = references()
         for name in ("B1", "B2", "B3"):
             folder = ROOT/name
             for part in ("inputs", "audit"):
                 (folder/part).mkdir(parents=True, exist_ok=True)
             batch = [r for r in rows if r["batch"] == name]
             a.require(len(batch) == 100, name)
-            results = []
-            # Bounded work in flight so an acquisition fault stops further requests.
-            for start in range(0, 100, 4):
-                results.extend(pool.map(fetch, batch[start:start+4]))
-            known, fragments = ref.result()
             accepted = {}
-            for meta in results:
-                if meta["status"] != "ok":
-                    continue
-                key = meta["record"]["id"]
-                a.require(not known.intersection(meta["hashes"]), "duplicate x: "+key)
-                known.update(meta["hashes"])
-                with np.load(folder/"inputs"/(key+".npz")) as z:
-                    parts = set(blocks(z["x"]))
-                a.require(not (fragments & parts), "shared affine segment: "+key)
-                fragments.update(parts)
-                accepted[key] = meta["input_sha"]
+            pending = [pool.submit(fetch, r) for r in batch]
+            try:
+                for future in as_completed(pending):
+                    meta = future.result()
+                    if meta["status"] != "ok":
+                        continue
+                    key = meta["record"]["id"]
+                    a.require(not known.intersection(meta["hashes"]), "duplicate x: "+key)
+                    known.update(meta["hashes"])
+                    with np.load(folder/"inputs"/(key+".npz")) as z:
+                        parts = set(blocks(z["x"]))
+                    a.require(not (fragments & parts), "shared affine segment: "+key)
+                    fragments.update(parts)
+                    accepted[key] = meta["input_sha"]
+                    tmp = folder/"available.tmp"
+                    tmp.write_text(json.dumps(accepted, sort_keys=True)+"\n")
+                    tmp.replace(folder/"available.json")
+                    print("released", name, meta["record"]["rank"], len(accepted), flush=True)
+            except Exception as exc:
+                if not STOP.exists():
+                    STOP.write_text(repr(exc)+"\n")
+                for f in pending:
+                    f.cancel()
+                raise
             a.require(accepted, "empty batch")
             ready = folder/"ready.json"
             data = json.dumps(accepted, sort_keys=True, indent=2)+"\n"
