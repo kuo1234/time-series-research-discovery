@@ -105,6 +105,15 @@ def verify_legal_reference_audit(audit, rows):
     return actual
 
 
+def source_record_is_safe(role, record):
+    return (
+        isinstance(role, str)
+        and role not in ("", ".", "..")
+        and Path(role).name == role
+        and record.get("file") == f"source/{role}"
+    )
+
+
 def make_view_evidence(starts, width, reference_ids):
     starts = np.asarray(starts, dtype=np.int64)
     refs = np.asarray(reference_ids(len(starts)), dtype=np.int64)
@@ -750,7 +759,7 @@ def check(root: Path):
     sources = code["sources"]
     for role, record in sources.items():
         if (
-            record.get("file") != f"source/{role}"
+            not source_record_is_safe(role, record)
             or sha_file(root / record["file"]) != record.get("sha256")
         ):
             raise ValueError(f"packaged source record mismatch: {role}")
@@ -758,7 +767,7 @@ def check(root: Path):
         record = sources.get(role)
         if (
             record is None
-            or record.get("file") != f"source/{role}"
+            or not source_record_is_safe(role, record)
             or record["sha256"] != expected
             or sha_file(root / record["file"]) != expected
         ):

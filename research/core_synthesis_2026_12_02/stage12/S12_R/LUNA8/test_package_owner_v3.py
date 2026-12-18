@@ -9,6 +9,7 @@ from package_owner_v3 import (
     make_view_evidence,
     paired_sensitivity,
     sha_f32,
+    source_record_is_safe,
     summarize_legal_reference_counts,
     verify_input_identity,
     verify_legal_reference_audit,
@@ -82,6 +83,11 @@ def test_input_fingerprint_must_match_current_unlabeled_input():
         assert "current unlabeled input SHA" in str(exc)
     else:
         raise AssertionError("changed input fingerprint should be refused")
+
+
+def test_source_fingerprint_paths_cannot_escape_package_root():
+    assert source_record_is_safe("runner.py", {"file": "source/runner.py"})
+    assert not source_record_is_safe("../../outside", {"file": "source/../../outside"})
 
 
 def test_excluding_zero_legal_series_is_secondary_paired_group_sensitivity():
@@ -191,6 +197,7 @@ if __name__ == "__main__":
     test_legal_reference_audit_is_derived_from_each_series_geometry()
     test_point_hash_uses_canonical_little_endian_float32()
     test_input_fingerprint_must_match_current_unlabeled_input()
+    test_source_fingerprint_paths_cannot_escape_package_root()
     test_excluding_zero_legal_series_is_secondary_paired_group_sensitivity()
     import tempfile
     from pathlib import Path
