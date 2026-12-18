@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 import hashlib
+import gzip
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean, median
@@ -11,6 +12,9 @@ ROOT = Path(__file__).resolve().parent
 
 
 def read(name):
+    if name=="short.csv" and (ROOT/"short.csv.gz").exists():
+        with gzip.open(ROOT/"short.csv.gz","rt") as f:
+            return list(csv.DictReader(f))
     with (ROOT/name).open() as f:
         return list(csv.DictReader(f))
 
@@ -35,7 +39,20 @@ def build():
     stats = read("estimates.csv")
     checks = json.loads((ROOT/"checks.json").read_text())
     assert len(checks) == 6 and max(r["max_abs"] for r in checks) <= .001
-    assert len({(r["id"], r["system"]) for r in data}) == len(data) == 2795
+    assert len({(r["id"], r["system"]) for r in data}) == len(data) in (1677,2795)
+    primary = json.loads((ROOT/"primary.json").read_text())
+    main = {r["id"]:r for r in primary["rows"]}
+    assert len(main) == 450
+    for r in data:
+        if r["E"]=="0" and r["system"] in ("B0","G120/mean"):
+            item = main[r["id"]]
+            assert item["events"]==int(r["events"]) and item["group"]==r["group"]
+            assert item["base" if r["system"]=="B0" else "main"]==int(r["hits"])
+            assert item["base_points_sha" if r["system"]=="B0" else "signal_sha"]==r["signal_sha"]
+    row = next(r for r in stats if (r["pool"],r["arm"],r["subset"],r["metric"])==
+               ("E0","G120/mean","group","recall"))
+    for a,b in zip(("delta","lo","hi"),("mean","lower","upper")):
+        assert abs(float(row[a])-primary["pp"][b])<1e-10
     for r in data:
         key = hashlib.sha256(r["id"].encode()).hexdigest()[:24]
         by_id[key,r["system"]] = r
@@ -49,6 +66,26 @@ def build():
         assert all(abs(s-t)>=120 for i,s in enumerate(starts) for t in starts[:i])
         assert sum(int(r[k]) for k in ("short","medium","long")) == int(r["events"])
         assert sum(int(r[k+"_hits"]) for k in ("short","medium","long")) == int(r["hits"])
+    v = ROOT.parents[1]/"S12_FUSE/V/results"
+    with (v/"events.csv").open() as f:
+        expected = {(hashlib.sha256(r["id"].encode()).hexdigest()[:24],r["event_index"]):
+                    (r["start"],r["end"],r["B0"]) for r in csv.DictReader(f) if int(r["end"])-int(r["start"])<=60}
+    observed = {}
+    for d in diagnostics:
+        key,arm = d["key"],d["system"]
+        r = by_id[key,arm]
+        if r["E"]=="0" and arm=="B0":
+            observed[key,d["event"]] = d["a"],d["b"],d["hit"]
+        cut = int(r["cut"])
+        a,b = int(d["a"])+cut,int(d["b"])+cut
+        starts = json.loads(r["starts"])
+        assert int(d["hit"])==any(s<b and s+240>a for s in starts)
+        if d["first"]:
+            first = int(d["first"])
+            assert first<b and first+240>a and int(d["rank"])>0
+            assert int(d["selected"])==(first in starts)
+        assert bool(d["blocked_by"]) == (d["status"]=="nms")
+    assert observed==expected
     lines = ["# R2｜已曝光資料上的探索（次要區間未調整）","",
              f"E1 × 兩尺度共六次核對，最大逐點差 {max(r['max_abs'] for r in checks):.3g}。"]
     for pool in ("E0","ALL","E1"):
@@ -106,6 +143,18 @@ def build():
             lines.append(f"|{arm}|{len(diags)}|{median(ranks)}|{counts['selected']}|{counts['nms']}|"
                          f"{counts['budget']}|{counts['masked']}|{counts['uncovered']}|"
                          f"{sum(int(d['hit'])-int(d['selected']) for d in diags)}|")
+        if pool=="E0":
+            lines.extend(["","短事件個案（事件座標相對測試段；窗起點為絕對座標）。",
+                          "","|ID|臂|事件 [a,b)|點排名|首相交窗起點|名次/K|抑制窗|入選/命中|",
+                          "|---|---|---|---:|---:|---:|---:|---:|"])
+            examples = set()
+            for d in sorted(diagnostics,key=lambda r:(r["key"],int(r["event"]),r["system"])):
+                r = by_id[d["key"],d["system"]]
+                if r["E"]!="0" or d["status"]!="nms" or d["system"] in examples:
+                    continue
+                examples.add(d["system"])
+                lines.append(f"|{r['id']}|{d['system']}|[{d['a']},{d['b']})|{d['point_rank']}|{d['first']}|"
+                             f"{d['rank']}/{d['K']}|{d['blocked_by']}|{d['selected']}/{d['hit']}|")
     return "\n".join(lines)+"\n"
 
 

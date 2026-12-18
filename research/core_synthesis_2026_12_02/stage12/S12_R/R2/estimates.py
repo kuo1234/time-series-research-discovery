@@ -41,10 +41,11 @@ def generate():
     with (ROOT/"series.csv").open() as f:
         data = list(csv.DictReader(f))
     base = {r["id"]: r for r in data if r["system"] == "B0"}
-    assert len(data) == 2795 and len(base) == 559
+    arms = ARMS[:2] if len(data)==1677 else ARMS
+    assert len(data) == 559*(1+len(arms)) and len(base) == 559
     assert len({r["group"] for r in base.values()}) == 226
     assert len({(r["sha"], r["group"]) for r in base.values()}) == len({r["sha"] for r in base.values()})
-    for arm in ARMS:
+    for arm in arms:
         allrows = [r for r in data if r["system"] == arm]
         assert len(allrows) == len(base) and {r["id"] for r in allrows} == set(base)
         for pool in ("E0", "ALL", "E1"):
