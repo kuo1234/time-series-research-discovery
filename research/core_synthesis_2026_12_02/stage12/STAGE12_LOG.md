@@ -541,3 +541,4 @@
   - **harmonic 的精度較差**：誤差 ≤2% 的件數，harmonic 只有 26，first.dip 有 148。主模型事後描述：在答對的人裡，harmonic 相對誤差中位數 −2.8%（第 10–90 百分位 −3.8% 到 −1.7%），first.dip 是 0.0%。這符合「容許距最佳 0.05 內取最短 P」的偏短傾向。
   - variable 組：harmonic 22/42，first.dip 20/42，left28 3/42。
   - 依 PLAN，可以說「這批穩定 ECG 有個人週期訊號」，但要明示 harmonic 沒有比首峰對照更有優勢。PERIOD9 未過的結論不變。
+- **PERIOD10 兩包公開**：Owner 指示「直接上傳」，所以不照 RUN.md 的私下交付建議。上傳前檢查過，兩包不含主機路徑、帳號、IP、原始 ECG、header、標記檔或金鑰。GitHub pre-release `s12-period10-ludb-d664afb2`，兩個資產的 SHA 與鎖定和開標時相同；release 說明附 LUDB 的 ODC-By 出處。
