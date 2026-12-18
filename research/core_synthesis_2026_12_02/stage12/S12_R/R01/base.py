@@ -36,6 +36,9 @@ def xkey(sid):
 
 def load(sid, e):
     path = Path('e1' if e else 'scores')/(xkey(sid)+'.npz')
+    repair = Path('repair')/path.name
+    if e and repair.with_suffix('.json').exists():
+        path = repair
     meta = json.loads(path.with_suffix('.json').read_text())
     raw = ROOT/'S7_SRC_RERUN/core/S4_BENCH/data/series'/path.name
     with np.load(raw) as f:
@@ -71,7 +74,14 @@ def one(sid):
     if e:
         assert sha == aliases[sid]['input_sha256']
         assert meta['timing']['l12_b0_max_abs_diff_vs_s7'] == 0
-        assert meta['run_identity']['driver'] == r.sha256('score.py')
+        driver = 'repair.py' if Path('repair', xkey(sid)+'.json').exists() else 'score.py'
+        assert meta['run_identity']['driver'] == r.sha256(driver)
+        if driver == 'repair.py':
+            prior = ROOT/'S12_P0/in/layer_cache'/(xkey(sid)+'.npz')
+            assert r.sha256(prior) == aliases[sid]['score_cache_sha256']
+            with np.load(prior) as old:
+                for k, arm in [('B0','L12_B0'), ('W6','L6_OM-PERM'), ('L6','L6_B0')]:
+                    assert np.array_equal(old[k], scores[arm])
     else:
         assert meta['scores_npz_sha256'] == costs[sid]['npz_sha256']
     fp = [r.sha256(p) for p in (__file__, r.__file__, v.__file__, official.__file__)]
@@ -124,6 +134,7 @@ def one(sid):
             not row[m+'_reason'] for m in v.METRICS)), row
     np.savez_compressed(path, **data)
     entry = dict(**state, E=e, input_sha=sha, point_sha=meta['scores_npz_sha256'],
+                 point_dir=('repair' if driver == 'repair.py' else 'e1') if e else 'scores',
                  path=str(path), windows_sha=r.sha256(path), candidates=len(grid))
     result = dict(entry=entry, rows=rows, diffs=diffs, stamp=stamp)
     r.atomic_json(cache, result)
