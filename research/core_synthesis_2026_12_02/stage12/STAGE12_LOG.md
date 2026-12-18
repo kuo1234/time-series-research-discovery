@@ -441,3 +441,9 @@
 - `RESULTS.md` 改標為「未參與候選選法的驗證池（已曝光 DEV）」，開頭加更正紀錄；補「相對主融合」欄、保留表、來源集中度、前綴負擔段數段長；W6 改 −2.69。重算單事件、UCR 子集與 Opus 一致；B0max 449/449、B0 446/449 與 T-A2 逐條相同（B0 的 3 條差異即 L2 的候選格終點差）。
 - `REVIEW6_RESPONSE.md` 三句已撤回說法加刪除線並附更正；`P0/in_short` 副本標明作廢欄；P0、SHORT 報告口徑修正；SHORT `--check` 改為實際重算更正節。
 - 主模型重跑 V、P0、SHORT 三個 `tables.py --check` 通過。
+
+## 2026-12-18 Astra ONLINE8（REVIEW8 M6、M7、M8、L5；`c2b0090f`）
+- 核可器把每個目標時點綁到固定的輸入 SHA、`T`、`train_end`、窗數；整數欄位嚴格型別；格式錯誤一律 `EvidenceError`；拒絕重複鍵。測試 55 → 61 項，改用 `assertRaisesRegex` 並補只改 causal 與各欄位故障注入。
+- **更正 REVIEW8 與主模型派工的筆誤**：依 `pr123_review6_aliases.csv`，#001 的輸入 SHA 是 `128492ea…`、#780 是 `721dd254…`（REVIEW8 M6 寫反）。
+- g2：多數可及時流屬門檻偏高（及時窗已是整條流第 1 名），部分切點屬辨識力不足；§3.3 各項全部重算相符，「每條最多 1%」floor 得 50/44、ceil 得 54/47。
+- 主模型本機重跑：61 項測試（`test_runtime_parity.py` 需 torch，已在 lab 通過）、review5／review7 `tables.py --check`、`check_review6_fr.py --check` 都通過。
