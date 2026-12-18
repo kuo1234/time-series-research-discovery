@@ -323,7 +323,7 @@ cd research/core_synthesis_2026_12_02/stage12/S12_X
 "$py" SHORT/tables.py SHORT
 ```
 
-設計與事先判讀見 [ARMS.md](ARMS.md)；逐序列、逐事件原始結果見 `series_results.csv` 與 `event_results.csv`。`tables.py` 僅依標準庫重建 `tables.md` 與本報告。
+設計與事先判讀見 [ARMS.md](ARMS.md)。在本目錄執行 `python3 -B tables.py --check`，可從 [交接表](handoff_B_series_arm.csv) 唯讀核對成本、九組與六組比較及 ID 命中數。
 """
 
 
@@ -337,9 +337,9 @@ def self_test():
     fields = {
         "E": "1", "group": "g", "k": "1", "fully_normal_windows": "0",
         "fully_normal_pct": "0", "normal_points": "10", "p99_over_points": "1",
-        "p99_over_runs": "1", "AP": ".5", "VUS_PR": ".4", "enc_per_1000": "197",
+        "p99_over_runs": "1", "AP": ".5", "VUS_PR": ".4",
         "n_encode": "197", "T": "12000",
-        "added_enc_per_1000": "0", "added_views": "0", "gpu_encode_seconds": "0",
+        "added_views": "0", "gpu_encode_seconds": "0",
         "gpu_score_seconds": "0", "token_cache_bytes": "0", "calibration": "prefix_median_IQR",
     }
     series = [
@@ -355,7 +355,7 @@ def self_test():
          "system_hit": "1", "system": "C10/mean", "category": "rescued"},
     ]
     for row in series[2:]:
-        row.update(n_encode="597", added_views="400", added_enc_per_1000=str(400/12))
+        row.update(n_encode="597", added_views="400")
     out = summarize({"n_groups": 1}, series, events)
     assert "|16.42|0.00|0|" in out and "|49.75|33.33|800|" in out
     assert int(series[2]["n_encode"]) == int(series[0]["n_encode"]) + int(series[2]["added_views"])
@@ -370,11 +370,43 @@ def self_test():
     print("stdlib table checks passed")
 
 
+def check_comparisons(report, data, base):
+    sizes = {}
+    for row in base.values():
+        group = row["group_id"]
+        sizes[group] = sizes.get(group, 0) + 1
+    if len(sizes) != 9 or list(sizes.values()).count(1) != 3:
+        raise SystemExit("unexpected SHORT group sizes")
+    hits = {}
+    for arm in ("B0/window_max", "G120/mean", "G60/mean", "G60/max"):
+        rows = [r for r in data if r["arm"] == arm]
+        if len(rows) != 109 or {r["series_sha256"] for r in rows} != base.keys():
+            raise SystemExit(f"incomplete {arm} cohort")
+        for r in rows:
+            r["group"] = base[r["series_sha256"]]["group_id"]
+            if r["group_id"] != r["group"] or r["event_count"] != "1":
+                raise SystemExit(f"invalid {arm} pairing")
+        hits[arm] = sum(int(r["event_hits"]) for r in rows)
+        six = [r for r in rows if sizes[r["group"]] > 1]
+        cells = ["B0max" if arm == "B0/window_max" else arm]
+        for key in ("event_hits", "AP", "VUS_PR"):
+            for subset in (rows, six):
+                diff = group_mean(subset, lambda r: float(r[key]) - float(base[r["series_sha256"]][key]))
+                text = f"{100 * diff:+.2f}" if key == "event_hits" else f"{diff:+.4f}"
+                cells.append(text.replace("+0.", "+.").replace("-0.", "-.").replace("-", "−")
+                             if diff else "0")
+        if "|" + "|".join(cells) + "|" not in report.splitlines():
+            raise SystemExit(f"SHORT comparison differs: {cells}")
+    if f"按 ID 卻是 {hits['G60/mean']} 對 {hits['B0/window_max']}（" not in report:
+        raise SystemExit("SHORT ID hits differ")
+
+
 def rebuild_costs(report):
     """Use the committed handoff; raw timing/cache files are host-only."""
     with (HERE / "handoff_B_series_arm.csv").open(newline="") as f:
         data = list(csv.DictReader(f))
     base = {r["series_sha256"]: r for r in data if r["arm"] == "B0/mean"}
+    check_comparisons(report.split("> **讀取限制揭露", 1)[0], data, base)
     lines = report.splitlines(keepends=True)
     for system in SYSTEM_ORDER:
         arm = "B0/mean" if system == "B0" else system
@@ -401,7 +433,7 @@ def main():
         report = (HERE / "REPORT.md").read_text()
         if ERRATA not in report or rebuild_costs(report) != report:
             raise SystemExit("SHORT report errata or cost columns differ")
-        print("SHORT handoff costs OK")
+        print("SHORT handoff costs, nine/six-group comparisons and ID hits OK")
         return
     if len(sys.argv) == 2 and sys.argv[1] == "--self-test":
         self_test()

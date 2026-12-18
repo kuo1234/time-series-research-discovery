@@ -81,4 +81,4 @@ cd research/core_synthesis_2026_12_02/stage12/S12_X
 "$py" SHORT/tables.py SHORT
 ```
 
-設計與事先判讀見 [ARMS.md](ARMS.md)；逐序列、逐事件原始結果見 `series_results.csv` 與 `event_results.csv`。`tables.py` 僅依標準庫重建 `tables.md` 與本報告。
+設計與事先判讀見 [ARMS.md](ARMS.md)。在本目錄執行 `python3 -B tables.py --check`，可從 [交接表](handoff_B_series_arm.csv) 唯讀核對成本、九組與六組比較及 ID 命中數。
