@@ -107,16 +107,28 @@ def score_scale(row, x, preprocess, model, torch, b0, L, s4, width, stride):
         )
         del tokens
         grids, legal = L.knn_unrestricted(features, starts, refs, width, b0)
-        points, covered = map_grids_to_points(grids, starts, length, width, s4, torch)
+        valid_views = legal > 0
+        if not valid_views.any():
+            raise RuntimeError(f"{sid}: W{width} has no query view with legal references")
+        points, covered = map_grids_to_points(
+            grids[valid_views], starts[valid_views], length, width, s4, torch
+        )
     return points, {
         "width": width,
         "stride": stride,
+        "length": length,
         "n_views": len(starts),
         "starts_sha256": sha_bytes(starts.tobytes()),
         "n_references": len(refs),
-        "legal_reference_min": int(legal.min()),
+        "legal_reference_min_all_queries": int(legal.min()),
+        "legal_reference_min_scored_queries": int(legal[valid_views].min()),
+        "legal_reference_max": int(legal.max()),
+        "legal_reference_counts_sha256": sha_bytes(legal.astype(np.int64).tobytes()),
         "zero_legal_query_views": int(np.count_nonzero(legal == 0)),
+        "scored_query_views": int(valid_views.sum()),
         "covered_points": int(covered.sum()),
+        "coverage_mask_sha256": sha_bytes(covered.astype(np.uint8).tobytes()),
+        "finite_points": int(np.isfinite(points).sum()),
         "points_sha256": sha_bytes(points.tobytes()),
         "elapsed_seconds": time.monotonic() - started,
         "peak_cuda_allocated_bytes": int(torch.cuda.max_memory_allocated()),
@@ -169,6 +181,8 @@ def b0_smoke(rows, torch, enc, s4, b0, L, b_run, cost, model, preprocess):
             "partv_npz_sha256": stored_sha,
             "b0_points_sha256": sha_bytes(fresh_b0.tobytes()),
             "b0_exact_match": True,
+            "b0_same_shape": fresh_b0.shape == stored.shape,
+            "b0_same_finite_mask": np.array_equal(np.isfinite(fresh_b0), np.isfinite(stored)),
             "b0_max_abs_diff": 0.0,
             "b0_timing": timing,
         })
@@ -191,13 +205,21 @@ def run_smoke(out, rows, runtime):
             selected = base.select_windows(points, row["train_end"], row["T"])
             if not len(selected) or not np.isfinite(points).all():
                 raise RuntimeError(f"{row['id']}/{arm}: invalid score/candidate coverage")
+            candidate_stop = row["T"] - row["T"] % EVAL_STRIDE - WINDOW + 1
+            candidate_count = len(np.arange(row["train_end"], candidate_stop, EVAL_STRIDE))
+            expected_k = (candidate_count + 99) // 100
+            if len(selected) != expected_k:
+                raise RuntimeError(f"{row['id']}/{arm}: candidate budget not filled")
             new_results.append({
                 "id": row["id"],
                 "arm": arm,
                 "x_sha256": x_sha,
                 "T": row["T"],
                 "train_end": row["train_end"],
-                "candidate_windows": len(selected),
+                "candidate_windows": candidate_count,
+                "all_candidate_windows_finite": bool(np.isfinite(points).all()),
+                "K": expected_k,
+                "selected_windows": len(selected),
                 **meta,
             })
             print(f"SMOKE_{arm}_PASS {i}/3 {row['id']}", flush=True)
