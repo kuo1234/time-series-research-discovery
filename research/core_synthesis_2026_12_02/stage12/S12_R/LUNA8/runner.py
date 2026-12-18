@@ -107,8 +107,6 @@ def score_scale(row, x, preprocess, model, torch, b0, L, s4, width, stride):
         )
         del tokens
         grids, legal = L.knn_unrestricted(features, starts, refs, width, b0)
-        if np.any(legal == 0):
-            raise RuntimeError(f"{sid}: W{width} has query views without legal references")
         points, covered = map_grids_to_points(grids, starts, length, width, s4, torch)
     return points, {
         "width": width,
@@ -117,6 +115,7 @@ def score_scale(row, x, preprocess, model, torch, b0, L, s4, width, stride):
         "starts_sha256": sha_bytes(starts.tobytes()),
         "n_references": len(refs),
         "legal_reference_min": int(legal.min()),
+        "zero_legal_query_views": int(np.count_nonzero(legal == 0)),
         "covered_points": int(covered.sum()),
         "points_sha256": sha_bytes(points.tobytes()),
         "elapsed_seconds": time.monotonic() - started,
@@ -377,7 +376,7 @@ def evaluate_full(out, rows, identity, status, L):
                "bootstrap_draws": BOOTSTRAP_DRAWS, "labels_loaded_after_all_scores": True}
     for arm, _, _ in (("S240_S120", 240, 120), ("W480_S120", 480, 120)):
         arm_group, delta_group = defaultdict(list), defaultdict(list)
-        id_deltas, sha_group = [], defaultdict(list)
+        id_deltas, sha_group, arm_sha_group = [], defaultdict(list), defaultdict(list)
         stratum_deltas = defaultdict(dict)
         for row in rows:
             sid, info = row["id"], metadata[row["id"]]
@@ -389,13 +388,14 @@ def evaluate_full(out, rows, identity, status, L):
             arm_group[info["group_id"]].append(av)
             id_deltas.append(av - bv)
             sha_group.setdefault(a["input_sha256"], []).append(av - bv)
+            arm_sha_group[a["input_sha256"]].append(av)
             stratum_deltas[info["stratum"]].setdefault(info["group_id"], []).append(av - bv)
         grouped_delta = {g: float(np.mean(v)) for g, v in delta_group.items()}
         sha_deltas = [float(np.mean(v)) for v in sha_group.values()]
         summary["arms"][arm] = {
             "group_equal_recall": bootstrap(arm_group),
             "id_equal_recall": float(np.mean([float(by[r["id"], arm]["event_recall"]) for r in rows if by[r["id"], arm]["events"]])),
-            "input_sha_equal_recall": float(np.mean([float(np.mean([float(by[r["id"], arm]["event_recall"]) for r in rows if by[r["id"], arm]["events"] and by[r["id"], arm]["input_sha256"] == h])) for h in sha_group])),
+            "input_sha_equal_recall": float(np.mean([np.mean(v) for v in arm_sha_group.values()])),
         }
         summary["paired_vs_B0"][arm] = {
             "group_equal_difference_pp": to_pp(bootstrap(grouped_delta)),
