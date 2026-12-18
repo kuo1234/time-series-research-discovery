@@ -68,6 +68,10 @@ def roster(folder):
             require(match and match[1] not in records, "invalid or duplicate training record")
             records.add(match[1])
     found = {m[1] for name in sums if (m := SIGNAL.fullmatch(name))}
+    listed = {name for name in sums if name.startswith("training/") and
+              name.endswith((".mat", ".hea"))}
+    expected_names = {f"training/{sid}/{sid}{suffix}" for sid in found for suffix in TARGETS}
+    require(listed <= expected_names, "unexpected training header or MAT file")
     require(len(found) == N and (records == found or (training_dir and not records)),
             "training roster mismatch")
     rows = []
@@ -163,15 +167,18 @@ def stream(folder, expected_sha, out):
                 for ext in ("hea", "mat"):
                     download(f"training/{sid}/{sid}.{ext}", base.with_suffix("."+ext), r[ext])
                 meta = extract(base.with_suffix(".hea"), base.with_suffix(".mat"), sid, path)
-                log.write_text(json.dumps(dict(record=sid, manifest=expected_sha, hea=r["hea"],
-                                               mat=r["mat"], extraction=meta), sort_keys=True)+"\n")
+                with log.open("x") as f:
+                    json.dump(dict(record=sid, manifest=expected_sha, hea=r["hea"],
+                                   mat=r["mat"], extraction=meta), f, sort_keys=True)
+                    f.write("\n")
         if meta["status"] == "ok":
             require(sha(path) == meta["input_sha"], "input SHA changed")
             accepted[key] = meta["input_sha"]
         else:
             require(meta["status"] in ("missing_channel", "too_short", "missing_value")
                     and not path.exists(), "bad exclusion")
-    require({p.stem for p in inputs.iterdir()} == set(accepted), "unexpected input")
+    require({p.name for p in inputs.iterdir()} == {key+".npz" for key in accepted},
+            "unexpected input")
     (out/"input_hashes.json").write_text(json.dumps(accepted, sort_keys=True, indent=2)+"\n")
 
 

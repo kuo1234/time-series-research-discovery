@@ -35,6 +35,12 @@ class Offline(unittest.TestCase):
         rows = a.roster(self.d)
         self.assertEqual(len(rows), 994)
         self.assertEqual(rows[-1]["arousal"], "c"*64)
+        (self.d/"RECORDS").write_text("training/\ntest/\n")
+        self.assertEqual(a.roster(self.d), rows)
+        (self.d/"RECORDS").write_text("training/tr03-0000/tr03-0000\n")
+        with self.assertRaisesRegex(ValueError, "roster"):
+            a.roster(self.d)
+        (self.d/"RECORDS").write_text("training/\ntest/\n")
         f = self.d/"SHA256SUMS.txt"
         f.write_text(f.read_text().rsplit("\n", 2)[0]+"\n")
         with self.assertRaisesRegex(ValueError, "incomplete"):
@@ -108,6 +114,22 @@ class Offline(unittest.TestCase):
         y[1, 201] = -32768
         savemat(m, {"val": y})
         self.assertEqual(a.extract(h, m, "tr03-0000", p)["status"], "missing_value")
+        self.assertFalse(p.exists())
+
+    def test_baseline_and_short(self):
+        header, y = self.fixture()
+        h, m, p = (self.d/name for name in ("fake.hea", "fake.mat", "x.npz"))
+        savemat(m, {"val": y})
+        h.write_text(header.replace("2(1)/uV", "2/uV"))
+        row = a.extract(h, m, "tr03-0000", p)
+        self.assertEqual(row["baseline"], 5)
+        with np.load(p) as f:
+            np.testing.assert_array_equal(f["x"], (y[1]-5)/2)
+        p.unlink()
+        header, y = self.fixture(599)
+        savemat(m, {"val": y})
+        h.write_text(header)
+        self.assertEqual(a.extract(h, m, "tr03-0000", p)["status"], "too_short")
         self.assertFalse(p.exists())
 
 
