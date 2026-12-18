@@ -149,6 +149,8 @@ def one(pack, row, meta, folder, approved):
         assert str(f["id"].item()) == sid and np.isin(f["label"], [0, 1]).all()
         y = f["label"].ravel().astype(bool)
     with np.load(p) as f:
+        assert str(f["id"].item()) == sid
+        assert set(f.files)-{"id"} == set(side["score_sha256"])
         raw = {b: f[key] for b, key in zip(("B0", "OM", "W6", "L6"),
                ("L12_B0", "L12_OM-PERM", "L6_OM-PERM", "L6_B0"))}
         for key in side["score_sha256"]:
@@ -204,14 +206,21 @@ def main():
     pack = args.pack
     metadata = {r["id"]: r for r in read(S12/"S12_FUSE/V/evaluation_metadata.csv")}
     approved = {r["id"]: r["npz_sha256"] for r in read(S12/"S12_FUSE/V/results/cost.csv")}
+    reference = S12/"S12_FUSE/V/results/series.csv"
     if args.r01:
+        reference = args.r01/"series.csv"
         metadata.update({r["id"]: r for r in read(S12/"S12_X/LAYER/pool.csv")})
         index = read(args.r01/"index.csv")
         assert len(index) == 559
         for r in index:
             assert approved.setdefault(r["id"], r["point_sha"]) == r["point_sha"]
-        for r in read(S12/"reviews/pr123_review6_aliases.csv"):
-            assert r["input_sha256"] == next(i["input_sha"] for i in index if i["id"] == r["id"])
+        aliases = {r["id"]: r for r in read(S12/"reviews/pr123_review6_aliases.csv")}
+        for r in index:
+            if r["E"] == "1":
+                a = aliases[r["id"]]
+                assert a["input_sha256"] == r["input_sha"] and a["group"] == r["group"]
+                assert a["train_end"] == r["train_end"]
+    official = {(r["id"], r["system"]): r for r in read(reference)}
     folds = sorted((r for r in read(pack/"series_index.csv") if args.r01 or r["pool"] == "E0"),
                    key=lambda r: (r["group"], r["id"]))
     ids, decisions = [], []
@@ -221,9 +230,24 @@ def main():
             path = pack/"e0_scores" if r["pool"] == "E0" else args.r01/"e1"
             *rows, info = one(pack, r, metadata[r["id"]], path, approved[r["id"]])
             assert info["group"] == group
+            for d in rows:
+                if d["mode"] != "early" or d["arm"] not in ("B0", "W6", "B0_max", "B0+W6_mean"):
+                    continue
+                ref = official[r["id"], d["arm"]]
+                assert list(map(int, d["starts"].split())) == json.loads(ref["starts"])
+                assert d["hits"] == int(ref["event_hits"]) and d["normal_windows"] == int(ref["fully_normal_windows"])
+                assert all(info[k] == int(ref[k]) for k in ("K", "events", "candidates"))
             decisions.extend(rows)
             ids.append(info)
     assert len(ids) == len(metadata) == len(approved)
+    if args.r01:
+        arms = {(r["id"], r["arm"]): r for r in read(args.r01/"arms.csv")}
+        for d in decisions:
+            if d["mode"] == "early" and d["arm"] in ("r50.OM", "r50.W6"):
+                expert = "L12OM" if d["arm"] == "r50.OM" else "W6"
+                ref = arms[d["id"], "2/4:"+expert]
+                assert list(map(int, d["starts"].split())) == json.loads(ref["starts"])
+                assert d["hits"] == int(ref["early"]) and d["normal_windows"] == int(ref["normal"])
     save(HERE/"ids.csv", ids)
     save(HERE/"decisions.csv", decisions)
     print(len(ids), len(decisions))
