@@ -533,3 +533,5 @@
   3. 本機先前試跑第 1 步時被 PhysioNet 斷線（502／connection reset），只下載到 42 筆、沒有產生輸入檔，已放棄不用；本機工作區留著，未刪。
   4. lab 工作用 `nohup setsid` 背景執行。第 4 步（開標）由 lab 的等待程序執行：要先等主機鎖定，再等主模型把盲包那一行貼到 PR #123、寫入閘門檔，才會取 .ii 標記。
 - **Owner 今晚離線**：要求優先跑審查者項目（PERIOD10、G60）並自動進行；MGH 在 lab、lab2 上的計分改為等 G60 與 PERIOD10 的 GPU 工作結束後才開始，kuo 可以先跑。
+- **PERIOD10 鎖定**：lab 13:38:38Z 鎖定盲包（200 人、15,400 張；盲包預測重播相符，未讀標記），盲包 SHA `3eb9a694034b5cfd435cf57e3fc61b3e5c2b0021b2af851ce40a3f9ebc69c63a`。Mac 13:38:58Z 自動把那一行貼到 [PR #123](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7842041998)，之後才寫入開標閘門；lab 自動開標。
+- **MGH A1 啟動（R1PRE）**：名冊順序與預期 SHA 在 `6820217e`（21:31:12 +08:00）提交推送，早於第一筆訊號抽出（13:33:51Z）。主模型核對：994 人的 `order.csv` 確實按 `SHA-256(id|S12-R1-MGH|A1)` 升序排列；lab 上沒有任何 arousal 檔。主機端自動化 `97321556`：lab 下載與佇列 RUNNING；kuo 等 B1 輸入，lab、lab2 等 G60 與 PERIOD10 的 GPU 結束。
