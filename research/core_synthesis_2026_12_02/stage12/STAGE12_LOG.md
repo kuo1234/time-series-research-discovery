@@ -453,3 +453,4 @@
 - 內容：559 條原始序列與標籤（E1 109＋E0 450，226 組；不含 EDB、CONFIRM）、E0 四流 FIX240 點分數與 sidecar、metadata、Part V 全部輸出、評估程式、README、SHA256SUMS（1,495 檔）。
 - 附 numpy 版 `recompute_recall.py`：主模型實跑，450 × 7 的命中數與入選窗起點與 Part V `series.csv` 全部相同（0 差異）。
 - 待補 v2：E1 四流分數（R01）、R2 的 G120／G60 分數。
+- Owner 指示推上 GitHub：已發布為公開 pre-release `s12-recompute-pack-v1-b31de296`（目標 `b31de296`），資產 SHA-256 經 GitHub API 核對與本機相同。發布前確認包內沒有主機路徑。
