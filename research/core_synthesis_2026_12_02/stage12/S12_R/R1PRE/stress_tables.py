@@ -12,6 +12,8 @@ HERE = Path(__file__).resolve().parent
 HOSTS = {"kuo": 332, "lab": 331, "lab2": 331}
 GIB = 2**30
 INPUT = "36e7fee1aeac949d0dd0656a7a73c28355148324fad4940820237dd015972393"
+# c28782c0, before the formal-only --a1 switch was introduced.
+SCORER = "1aab545bb0274b3dc6c8560e7c69f68293e3d214e0020127e43b882cea0e9e37"
 
 
 def sha(path):
@@ -45,7 +47,7 @@ def collect(root):
         log = (folder/"log").read_text().splitlines()
         if (data["input_sha"] != INPUT or data["T"] != 900000 or data["train_end"] != 90000
                 or data["K"] != 135 or sha(manifest) != log[-1] or data["output_sha"] !=
-                sha(folder/"output/2.npz") or result["code"]["score_new.py"] != sha(HERE/"score_new.py")
+                sha(folder/"output/2.npz") or result["code"]["score_new.py"] != SCORER
                 or result["code"]["windows.py"] != sha(HERE/"windows.py")):
             raise ValueError(f"fingerprint mismatch: {name}")
         if (folder/"status").read_text().strip() != "0":
