@@ -7,18 +7,17 @@ Usage: check_review6_fr.py data/review6_future_replacement.json [--check]
 """
 import argparse
 import csv
-import json
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from approval import validate_future_replacement
+from approval import load_json, validate_future_replacement
 
 
 def build(fr_path):
-    fr = json.loads(Path(fr_path).read_text())
-    historical = json.loads((HERE / "data/review6_approval.json").read_text())
+    fr = load_json(fr_path)
+    historical = load_json(HERE / "data/review6_approval.json")
     validate_future_replacement(fr, weights_sha=historical["weights_sha256"],
                                 sources=historical["source_sha256"])
     with (HERE / "data" / "results.csv").open(newline="") as stream:

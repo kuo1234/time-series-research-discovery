@@ -38,7 +38,7 @@ def good_report():
     def item(target, as_of):
         return {
             "id": target, "as_of": as_of, "emitted_windows": 4, "later_windows": 7,
-            "x_sha256": "x" * 64, "changed_x_sha256": "y" * 64,
+            "T": 100, "train_end": 5, "x_sha256": "a" * 64, "changed_x_sha256": "b" * 64,
             "causal_arms_pass": True, "noncausal_control_changed_emitted": True,
             "arm_status": {
                 "F1_ALL": {"status": "scored", "reason": None},
@@ -64,7 +64,10 @@ class EvidenceTests(unittest.TestCase):
     def setUp(self):
         # Keep the small synthetic fixture independent of the real E1 contract.
         for key, mapping in [
-            ("TARGET_TIMES", {"a": (10, 20), "b": (10, 30)}),
+            ("TARGET_TIMES", {i: {t: dict(T=100, train_end=5, x_sha256="a"*64,
+                                          emitted_windows=4, later_windows=7)
+                                  for t in times}
+                              for i, times in {"a": (10, 20), "b": (10, 30)}.items()}),
             ("DESIGN", {i: {"F1_ALL": "scored", "fff_OFFLINE": "scored",
                             "F1_Cself_Rself_K16": "unavailable"} for i in "ab"}),
         ]:
