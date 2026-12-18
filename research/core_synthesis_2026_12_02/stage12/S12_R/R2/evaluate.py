@@ -7,6 +7,13 @@ from types import SimpleNamespace
 import numpy as np
 import eval_part_v as ev
 from redraw import cohort, indexed, cpu, short, L, v, V
+from identity import setup, expected_z, checked, fused, fingerprint, require
+
+e1, preprocess = setup()
+code = {Path(p).name: L.sha_file(p) for p in
+        [__file__, "identity.py", "preprocessing_id.py", "redraw.py", short.__file__,
+         cpu.__file__, L.__file__, ev.__file__, v.__file__, cpu.s4_metrics.__file__]}
+code_sha = ev.digest(json.dumps(code,sort_keys=True).encode())
 
 rows = cohort()
 aliases = indexed(Path("reviews/pr123_review6_aliases.csv"))
@@ -32,10 +39,51 @@ def ties(signal, grid, early, cut, events):
     # All choices strictly above the highest tie are mandatory in any tie order.
     fixed = [s for s in early if not len(repeated) or signal[s:s+240].mean(dtype=np.float64) > repeated[-1]]
     assert len(late) == len(early)
-    return len(repeated), v.window_event_hits(late, cut, events), v.window_event_hits(fixed, cut, events), len(fixed)
+    return len(repeated), v.window_event_hits(late, cut, events), v.window_event_hits(fixed, cut, events), len(fixed), means
+
+
+def diagnose(signal, grid, means, chosen, cut, events, hit):
+    valid = np.isfinite(means)
+    order = np.lexsort((grid, -means))
+    ranks = np.zeros(len(grid), int)
+    ranks[order[valid[order]]] = np.arange(1,valid.sum()+1)
+    rank = dict(zip(grid, ranks))
+    sorted_points = np.sort(signal[cut:][np.isfinite(signal[cut:])])
+    for i, (a,b) in enumerate(events):
+        if b-a > 60:
+            continue
+        candidates = np.arange(np.searchsorted(grid,cut+a-240,side="right"),np.searchsorted(grid,cut+b))
+        eligible = candidates[valid[candidates]]
+        best = int(grid[eligible[np.argmin(ranks[eligible])]]) if len(eligible) else None
+        selected = best in chosen
+        blocked = None
+        status = "masked" if len(candidates) else "uncovered"
+        if best is not None:
+            if selected:
+                status = "selected"
+            elif rank[best] > rank[chosen[-1]]:
+                status = "budget"
+            else:
+                blocked = next(s for s in chosen if rank[s] < rank[best] and abs(s-best)<120)
+                status = "nms"
+        points = signal[cut+a:cut+b]
+        points = points[np.isfinite(points)]
+        point_rank = len(sorted_points)-np.searchsorted(sorted_points,points.max(),side="right")+1 if len(points) else None
+        yield dict(event=i,a=a,b=b,point_rank=point_rank,overlaps=len(candidates),valid=len(eligible),
+                   first=best,rank=rank.get(best),blocked_by=blocked,status=status,
+                   selected=int(selected),hit=int(hit[i]))
 
 
 def one(sid):
+    try:
+        return evaluate(sid)
+    except Exception as exc:
+        Path("failures").mkdir(exist_ok=True)
+        (Path("failures")/(L.key(sid)+".json")).write_text(json.dumps(dict(id=sid,error=repr(exc),code=code_sha)))
+        raise
+
+
+def evaluate(sid):
     r = rows[sid]
     key, cut, T = L.key(sid), r["cut"], r["T"]
     x, y = L.load(sid)
@@ -52,19 +100,22 @@ def one(sid):
         base = v.load_score_file(file, sid)["L12_B0"]
         folder = Path("full/points")
     assert len(base) == T and np.isfinite(base).all()
-    signals, extra, fallback = {"B0": base}, {"B0": 0}, {"B0": False}
-    digests = {"B0": ev.digest(base.tobytes())}
+    z_sha = expected_z(sid,r,x,e1,preprocess)
+    signals, extra = {"B0": base}, {"B0": 0}
+    digests = {"B0": fingerprint(base,base,"","")}
+    sidecars = {}
     for arm, w, stride in short.FAMILIES:
-        pts, m = cpu.gpu_branch(folder, sid, key, arm, T)
-        starts = np.union1d(*L.grid(T, w, stride))
-        assert m["weights_sha256"] == short.WEIGHTS and m["starts_sha256"] == ev.digest(starts.tobytes())
-        assert len(starts) == m["n_views"]
-        pair, ok = cpu.fuse_pair(base, pts, cut, arm, {"": .5})
-        for name, signal in pair.items():
-            fallback[name] = not (ok and m["usable_ref"])
-            signals[name] = base if fallback[name] else signal
-            extra[name] = len(starts)
-            digests[name] = m["points_sha256"]
+        pts, m = checked(folder,sid,key,T,cut,z_sha,arm,w,stride)
+        sidecars[arm] = dict(m, train_end=cut, x_sha256=sha, code_sha=code_sha,
+                             npz_sha256=L.sha_file(folder/key/f"{arm}.npz"))
+        for name, signal, reason in fused(base,pts,cut,arm,m):
+            signals[name] = signal
+            extra[name] = m["n_views"]
+            digests[name] = fingerprint(signal,base,m["points_sha256"],reason)
+            digests[name]["local_missing"] = int((~np.isfinite(pts)).sum())
+    if not r["E"]:
+        for arm,m in sidecars.items():
+            (folder/key/f"{arm}.json").write_text(json.dumps(m,sort_keys=True,indent=2)+"\n")
     grid = ev.grid(T, cut)
     y = y[cut:]
     events = cpu.s4_metrics.events_from_label(y)
@@ -73,15 +124,17 @@ def one(sid):
     official = cpu.s4_metrics.evaluate_one(item, y, x[cut:], {k: a[cut:] for k,a in signals.items()}) if events else []
     metrics = {(m["method"], m["metric"]): float(m["value"]) for m in official
                if m["scope"] == "whole_series" and m["metric"] in ev.RANK}
-    results = []
+    results, diagnostics = [], []
     for name, signal in signals.items():
         chosen, bad = ev.select(signal, grid, "mean")
         assert len(chosen) == (len(grid)+99)//100
         hit = v.window_event_hits(chosen, cut, events)
-        nties, late, fixed, nf = ties(signal, grid, chosen, cut, events)
+        nties, late, fixed, nf, means = ties(signal, grid, chosen, cut, events)
         burden = ev.burden(signal, cut, y)
-        out = dict(id=sid, **r, sha=sha, system=name, points_sha=digests[name],
-                   views=(T-240)//60+1+extra[name], extra=extra[name], fallback=int(fallback[name]),
+        fields = {"local_missing": 0, **digests[name]}
+        out = dict(id=sid, **r, sha=sha, system=name, z_sha=z_sha, code_sha=code_sha, **fields,
+                   window_mask=np.packbits(np.isfinite(means)).tobytes().hex() if bad else "all",
+                   views=(T-240)//60+1+extra[name], extra=extra[name],
                    candidates=len(grid), invalid=bad, K=len(chosen), starts=chosen, events=len(events),
                    hits=int(hit.sum()), ties=nties, late=int(late.sum()), lower=int(fixed.sum()),
                    upper=int(hit.sum()) if nf == len(chosen) else len(events),
@@ -102,7 +155,9 @@ def one(sid):
             for metric in ev.RANK:
                 assert not events or abs(out[metric]-float(ref[metric])) < 1e-6
         results.append(out)
-    return results
+        diagnostics.extend(dict(key=key,system=name,K=len(chosen),views=out["views"],**d)
+                           for d in diagnose(signal,grid,means,chosen,cut,events,hit))
+    return results, diagnostics
 
 
 if __name__ == "__main__":
@@ -112,10 +167,17 @@ if __name__ == "__main__":
         print(one(min(selected, key=lambda s: rows[s]["T"]))[0])
     else:
         assert len(selected) == 559
-        with mp.Pool(5) as pool, open("series.csv", "w") as f:
-            for i, batch in enumerate(pool.imap(one, sorted(selected))):
+        Path("code.json").write_text(json.dumps(code,sort_keys=True)+"\n")
+        dw = None
+        with mp.Pool(5) as pool, open("series.csv", "w") as f, open("short.csv","w") as df:
+            for i, (batch, diagnostics) in enumerate(pool.imap(one, sorted(selected))):
                 if not i:
                     writer = csv.DictWriter(f, fieldnames=batch[0])
                     writer.writeheader()
                 writer.writerows(batch)
+                if diagnostics and dw is None:
+                    dw = csv.DictWriter(df, fieldnames=diagnostics[0])
+                    dw.writeheader()
+                if diagnostics:
+                    dw.writerows(diagnostics)
                 print(i+1, batch[0]["id"])

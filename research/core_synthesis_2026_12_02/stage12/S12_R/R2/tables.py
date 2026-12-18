@@ -2,9 +2,10 @@
 import argparse
 import csv
 import json
-from collections import defaultdict
+import hashlib
+from collections import Counter, defaultdict
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
 ROOT = Path(__file__).resolve().parent
 
@@ -23,11 +24,25 @@ def grouped(rows, fn):
 
 def build():
     data = read("series.csv")
+    diagnostics = read("short.csv")
+    code = json.loads((ROOT/"code.json").read_text())
+    code_sha = hashlib.sha256(json.dumps(code,sort_keys=True).encode()).hexdigest()
+    for p in ROOT.glob("*.py"):
+        if p.name in code:
+            assert hashlib.sha256(p.read_bytes()).hexdigest() == code[p.name]
+    assert len(diagnostics) == sum(int(r["short"]) for r in data)
+    by_id = {}
     stats = read("estimates.csv")
     checks = json.loads((ROOT/"checks.json").read_text())
     assert len(checks) == 6 and max(r["max_abs"] for r in checks) <= .001
     assert len({(r["id"], r["system"]) for r in data}) == len(data) == 2795
     for r in data:
+        key = hashlib.sha256(r["id"].encode()).hexdigest()[:24]
+        by_id[key,r["system"]] = r
+        assert r["code_sha"] == code_sha
+        assert bool(r["fallback_reason"]) == bool(int(r["fallback"]))
+        if r["system"] == "B0" or int(r["fallback"]):
+            assert r["signal_sha"] == r["base_points_sha"]
         starts = json.loads(r["starts"])
         assert len(starts) == int(r["K"]) == (int(r["candidates"])+99)//100
         assert all((s-int(r["cut"]))%60 == 0 and int(r["cut"])<=s<=int(r["T"])//60*60-240 for s in starts)
@@ -75,6 +90,22 @@ def build():
                          f"{total('false')}/{total('normal')}|{p99:.3f}|{total('segments')}/{total('false')/total('segments'):.2f}|"
                          f"{total('fallback')}/{total('invalid')}|{sum(int(r['ties'])>0 for r in rows)}|"
                          f"{rate('late'):.2f}|{rate('lower'):.2f}–{rate('upper'):.2f}|")
+        lines.extend(["","短事件：每件取 NMS 前分數最高的合法相交窗。同分取早。排名中位數只含有合法相交窗的事件。",
+                      "","|臂|事件|首窗名次中位|首窗入選|NMS 壓掉|名額已滿|全遮罩|不可覆蓋|其他窗補中|",
+                      "|---|---:|---:|---:|---:|---:|---:|---:|---:|"])
+        for arm in dict.fromkeys(r["system"] for r in selected):
+            diags = [d for d in diagnostics if d["system"]==arm and
+                     (pool=="ALL" or pool=="E"+by_id[d["key"],arm]["E"])]
+            counts = Counter(d["status"] for d in diags)
+            ranks = [int(d["rank"]) for d in diags if d["rank"]]
+            assert sum(int(d["hit"]) for d in diags) == sum(int(r["short_hits"]) for r in selected if r["system"]==arm)
+            for d in diags:
+                if d["status"]=="nms":
+                    assert int(d["blocked_by"]) in json.loads(by_id[d["key"],arm]["starts"])
+                    assert abs(int(d["blocked_by"])-int(d["first"]))<120
+            lines.append(f"|{arm}|{len(diags)}|{median(ranks)}|{counts['selected']}|{counts['nms']}|"
+                         f"{counts['budget']}|{counts['masked']}|{counts['uncovered']}|"
+                         f"{sum(int(d['hit'])-int(d['selected']) for d in diags)}|")
     return "\n".join(lines)+"\n"
 
 
