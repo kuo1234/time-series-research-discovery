@@ -1,0 +1,20 @@
+{
+  "code": {
+    "generate.py": "ec72cababcf71308185e535517145c533235e4cba09a10a8062db917703e9bcb",
+    "run8.py": "d02f2108abd60f9bb5f8a0ca3d505bcc728f2083aa9a817c314ed2c806a5e7b3",
+    "run.sh": "7e4e97c51820c32bdf2a3e6f7cd1c94d6ebd8475ae80b63b5d70de53003ffaae",
+    "score.py": "407ab8f2afe57abcf8e1e3df28b000d4e6a3cc4a2d873c8d65b803dc8063668f",
+    "validate7.py": "f3221157193570422e73665c55487894499a8b9ead1d1c71ebfda7272394ed7a",
+    "encode.py": "eb807d0b728f3a9ad2a9d1509c4036d7921cc7619caccd01e9127282a2c9793a",
+    "visual.py": "f4d74b2ae9dc312ae33051aa7a377f35b0c6749699a80f8fd0de97f978b5af96",
+    "s4_vit4ts.py": "a775695c02a523eee2b13f1a552d5b1d7a4c631bd88739be11ebd3c7261115fc"
+  },
+  "hashes": {
+    "private/truth.csv": "454ec4763f007c2784b91ce5956ab556c5fc5c3e50a8cab1ff44a55af3094bdf",
+    "starts.json": "22c264095ca694643ad71be954d5e1a8f35a89bf2d4f48b24398191bdec18c5c",
+    "curves.csv": "ca5e9ee62a54a01664877a4497873eb4a490f66d195e36e0e87de4700c998145"
+  },
+  "numpy": "1.26.4",
+  "torch": "2.13.0+cu130",
+  "device": "NVIDIA RTX A6000"
+}
