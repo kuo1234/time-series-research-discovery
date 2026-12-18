@@ -535,3 +535,9 @@
 - **Owner 今晚離線**：要求優先跑審查者項目（PERIOD10、G60）並自動進行；MGH 在 lab、lab2 上的計分改為等 G60 與 PERIOD10 的 GPU 工作結束後才開始，kuo 可以先跑。
 - **PERIOD10 鎖定**：lab 13:38:38Z 鎖定盲包（200 人、15,400 張；盲包預測重播相符，未讀標記），盲包 SHA `3eb9a694034b5cfd435cf57e3fc61b3e5c2b0021b2af851ce40a3f9ebc69c63a`。Mac 13:38:58Z 自動把那一行貼到 [PR #123](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7842041998)，之後才寫入開標閘門；lab 自動開標。
 - **MGH A1 啟動（R1PRE）**：名冊順序與預期 SHA 在 `6820217e`（21:31:12 +08:00）提交推送，早於第一筆訊號抽出（13:33:51Z）。主模型核對：994 人的 `order.csv` 確實按 `SHA-256(id|S12-R1-MGH|A1)` 升序排列；lab 上沒有任何 arousal 檔。主機端自動化 `97321556`：lab 下載與佇列 RUNNING；kuo 等 B1 輸入，lab、lab2 等 G60 與 PERIOD10 的 GPU 結束。
+- **PERIOD10 開標（lab 13:39:21Z–13:47:46Z；`protocol.py check` 用鎖定 SHA 重播相符）**：結果包 SHA `7408dab4a973c17054af00627761691e72137484b5f73513cfaf25631067be5f`。兩包已拉回本機私人目錄 `tsrd-data/period10/`（權限 700，未上傳），本機核對兩包 SHA 都相符。
+  - **判定 `domain_signal`**：200 人分組為 stable 152、variable 42、outside 4、too_few 2。stable 組 harmonic **150/152（98.7%，Wilson [95.3, 99.6]）**，受試者置換 p = 1.0×10⁻⁴；全部 200 人中「stable 且答對」占 75%。
+  - **沒有勝過簡單對照**：first.dip 同為 150/152，配對差 0（各 2 得 2 失，[−2.6, +2.6] pp）。harmonic 比 left28（117/152）高 +21.7 pp [15.1, 28.3]，比 fixed400（35/152）高 +75.7 pp。
+  - **harmonic 的精度較差**：誤差 ≤2% 的件數，harmonic 只有 26，first.dip 有 148。主模型事後描述：在答對的人裡，harmonic 相對誤差中位數 −2.8%（第 10–90 百分位 −3.8% 到 −1.7%），first.dip 是 0.0%。這符合「容許距最佳 0.05 內取最短 P」的偏短傾向。
+  - variable 組：harmonic 22/42，first.dip 20/42，left28 3/42。
+  - 依 PLAN，可以說「這批穩定 ECG 有個人週期訊號」，但要明示 harmonic 沒有比首峰對照更有優勢。PERIOD9 未過的結論不變。
