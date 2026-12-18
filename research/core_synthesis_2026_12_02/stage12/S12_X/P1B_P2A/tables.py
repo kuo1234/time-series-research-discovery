@@ -273,6 +273,13 @@ def validation7():
         put(label,len(ids),f'{sum(p0 not in grid for p0 in ps)/len(ids):.1%}',
             f'{sum(not any(near(h,p0) for h in grid) for p0 in ps)/len(ids):.1%}',
             sum(all(hit(i,k) for k in seeds) for i in ids),sum(any(hit(i,k) for k in seeds) for i in ids))
+    table('起點種子|格外開且最近格/32|格外開且±10%/32')
+    for seed in seeds:
+        closest = 0
+        for i in range(4,36):
+            h, p = selected(i,seed), periods[i//4]
+            closest += h is not None and abs(h-p)==min(abs(x-p) for x in grid)
+        put(seed,closest,sum(hit(i,seed) for i in range(4,36)))
     table('起點種子|變速 P 前→後|全段開/4|左半±10%|右半±10%|兩半都中')
     for seed in seeds:
         for a,p0 in [(40,97),(44,191)]:
@@ -293,6 +300,49 @@ def validation7():
         put(seed,sum(selected(i,seed) is None for i in range(40)),len(wrong),
             sum(near(h,p0/2) for h,p0 in wrong),sum(near(h,p0*2) for h,p0 in wrong),
             '、'.join(f'{h} ({walk.count(h)})' for h in grid if h in walk) or '—')
+
+
+    lines.append('\n## 第八次｜事後診斷，不改判')
+    assert hashlib.sha256(Path('curves8.csv').read_bytes()).hexdigest() == (
+        'e5c4207155367b648f8169fc407a7017f02478a941d53ca6013a335074862828')
+    raw = rows('curves8')
+    curves = {(r['key'],r['part']):r for r in raw}
+    assert len(raw)==len(curves)==3*len(data)
+
+    def diagnostic(r):
+        peaks = []
+        for part in ('full','left','right'):
+            row = curves[r['key'],part]
+            assert row['sha']==r['sha']
+            values = list(map(float,row['curve'].split()))
+            assert len(values)==149 and all(map(math.isfinite,values))
+            if part=='full':
+                decreasing = all(a>b for a,b in zip(values[:6],values[1:7]))
+            c = dict(zip(grid,values[6:]))
+            top = max(c.values())
+            assert [h for h in grid if c[h]==top]==list(map(int,r[part+'_maxima'].split()))
+            assert c[int(r[part])]==float(r[part+'_sim'])
+            if r['kind']=='walk':
+                assert r[part]==r[part+'_maxima']=='32' and r['active']=='1'
+            local = [h for h in grid[1:-1] if c[h-4]<=c[h]>=c[h+4]]
+            if local:
+                best = max(c[h] for h in local)
+                h = next(h for h in local if c[h]>=best-.05)
+                peaks.append((h,c[h]))
+        lag = None
+        if len(peaks)==3:
+            full = peaks[0][0]
+            if all(v>=.25 and abs(h-full)<=max(8,.1*full) for h,v in peaks):
+                lag = full
+        return lag,decreasing
+
+    table('起點種子|漫步三段唯一最高皆 32/20|漫步全段 8–32 嚴格遞減/20|內部峰漫步開/20|內部峰白噪開/20|內部峰穩定開且±10%/40|失敗 P')
+    for seed in seeds:
+        diag = [diagnostic(keyed7[i,seed]) for i in range(88)]
+        failed = [periods[i//4] for i in range(40) if not near(diag[i][0],periods[i//4])]
+        put(seed,len(diag[68:]),sum(d for h,d in diag[68:]),
+            sum(h is not None for h,d in diag[68:]),sum(h is not None for h,d in diag[48:68]),
+            40-len(failed),triple(sorted(set(failed))))
 
 
 validation7()
