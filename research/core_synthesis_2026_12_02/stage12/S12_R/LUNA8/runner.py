@@ -26,6 +26,9 @@ WINDOW, EVAL_STRIDE = 240, 60
 ARMS = (("S240_S120", 240, 120), ("W480_S120", 480, 120))
 GPU_FRACTION = 0.25
 BOOTSTRAP_SEED, BOOTSTRAP_DRAWS = 202712161000, 10_000
+G2_GROUP_ID = "G7f61bb3c10e6"
+BOOTSTRAP_INDEX_CACHE = {}
+BOOTSTRAP_GROUPS_SHA = {}
 
 
 def sha256(path):
@@ -56,6 +59,11 @@ def view_starts(length, width, stride):
     if len(np.unique(starts)) != len(starts):
         raise RuntimeError("duplicate rendered view start")
     return starts
+
+
+def candidate_starts(cut, length):
+    right = length // EVAL_STRIDE * EVAL_STRIDE
+    return np.arange(cut, right - WINDOW + 1, EVAL_STRIDE, dtype=np.int64)
 
 
 def map_grids_to_points(grids, starts, length, width, s4, torch):
@@ -95,6 +103,9 @@ def score_scale(row, x, preprocess, model, torch, b0, L, s4, width, stride):
     tokens = np.empty((len(starts), 225, 896), dtype=np.float32)
     torch.cuda.reset_peak_memory_stats()
     started = time.monotonic()
+    gpu_started = torch.cuda.Event(enable_timing=True)
+    gpu_finished = torch.cuda.Event(enable_timing=True)
+    gpu_started.record()
     for j, images in L.render(z, width, starts):
         with torch.no_grad():
             out = model.encode_image(torch.from_numpy(images).cuda(), 16, use_mask=False)[2]
@@ -113,6 +124,8 @@ def score_scale(row, x, preprocess, model, torch, b0, L, s4, width, stride):
         points, covered = map_grids_to_points(
             grids[valid_views], starts[valid_views], length, width, s4, torch
         )
+    gpu_finished.record()
+    torch.cuda.synchronize()
     return points, {
         "width": width,
         "stride": stride,
@@ -130,6 +143,7 @@ def score_scale(row, x, preprocess, model, torch, b0, L, s4, width, stride):
         "coverage_mask_sha256": sha_bytes(covered.astype(np.uint8).tobytes()),
         "finite_points": int(np.isfinite(points).sum()),
         "points_sha256": sha_bytes(points.tobytes()),
+        "cuda_stream_seconds": gpu_started.elapsed_time(gpu_finished) / 1000,
         "elapsed_seconds": time.monotonic() - started,
         "peak_cuda_allocated_bytes": int(torch.cuda.max_memory_allocated()),
         "peak_process_rss_bytes": int(
@@ -183,6 +197,8 @@ def b0_smoke(rows, torch, enc, s4, b0, L, b_run, cost, model, preprocess):
             "b0_exact_match": True,
             "b0_same_shape": fresh_b0.shape == stored.shape,
             "b0_same_finite_mask": np.array_equal(np.isfinite(fresh_b0), np.isfinite(stored)),
+            "b0_finite_points": int(np.isfinite(fresh_b0).sum()),
+            "b0_length": int(fresh_b0.size),
             "b0_max_abs_diff": 0.0,
             "b0_timing": timing,
         })
@@ -205,8 +221,7 @@ def run_smoke(out, rows, runtime):
             selected = base.select_windows(points, row["train_end"], row["T"])
             if not len(selected) or not np.isfinite(points).all():
                 raise RuntimeError(f"{row['id']}/{arm}: invalid score/candidate coverage")
-            candidate_stop = row["T"] - row["T"] % EVAL_STRIDE - WINDOW + 1
-            candidate_count = len(np.arange(row["train_end"], candidate_stop, EVAL_STRIDE))
+            candidate_count = len(candidate_starts(row["train_end"], row["T"]))
             expected_k = (candidate_count + 99) // 100
             if len(selected) != expected_k:
                 raise RuntimeError(f"{row['id']}/{arm}: candidate budget not filled")
@@ -226,6 +241,9 @@ def run_smoke(out, rows, runtime):
     result = {
         "phase": "complete",
         "runner_sha256": sha256(__file__),
+        "plan_sha256": sha256(HERE / "PLAN.md"),
+        "weights_sha256": s4.WEIGHTS_SHA256,
+        "run_identity": run_identity(rows, s4.WEIGHTS_SHA256, enc, s4, b0, L, b_run),
         "partv_runner_sha256": sha256(base.__file__),
         "selected_ids": [r["id"] for r in smoke_rows],
         "b0": b0_results,
@@ -248,6 +266,8 @@ def run_identity(rows, weights_sha, enc, s4, b0, L, b_run):
         "candidate_grid": {"width": WINDOW, "stride": EVAL_STRIDE, "nms": 120, "budget": "ceil(n/100)"},
         "source_sha256": {
             "runner.py": sha256(__file__),
+            "PLAN.md": sha256(HERE / "PLAN.md"),
+            "tables.py": sha256(HERE / "tables.py"),
             "run_part_v.py": sha256(base.__file__),
             "eval_part_v.py": sha256(V_DIR / "eval_part_v.py"),
             "cost_trial.py": sha256(V_DIR / "cost_trial.py"),
@@ -279,11 +299,35 @@ def valid_score(path, sidecar, row, identity, x_sha, baseline_sha):
         with np.load(path, allow_pickle=False) as z:
             if str(z["id"].item()) != row["id"]:
                 return False
-            for arm, _, _ in ARMS:
+            for arm, width, stride in ARMS:
                 a = z[arm]
-                if a.shape != (row["T"],) or a.dtype != np.float32:
+                timing = meta["arms"][arm]
+                starts = view_starts(row["T"], width, stride)
+                if (
+                    a.shape != (row["T"],)
+                    or a.dtype != np.float32
+                    or not np.isfinite(a).all()
+                    or timing["length"] != row["T"]
+                    or timing["width"] != width
+                    or timing["stride"] != stride
+                    or timing["n_views"] != len(starts)
+                    or timing["starts_sha256"] != sha_bytes(starts.tobytes())
+                    or timing["n_references"] <= 0
+                    or timing["scored_query_views"] <= 0
+                    or timing["scored_query_views"] + timing["zero_legal_query_views"] != timing["n_views"]
+                    or not 0 <= timing["zero_legal_query_views"] <= timing["n_views"]
+                    or timing["legal_reference_min_scored_queries"] <= 0
+                    or timing["legal_reference_max"] < timing["legal_reference_min_scored_queries"]
+                    or (timing["zero_legal_query_views"] > 0 and timing["legal_reference_min_all_queries"] != 0)
+                    or (timing["zero_legal_query_views"] == 0 and timing["legal_reference_min_all_queries"] <= 0)
+                    or timing["covered_points"] != row["T"]
+                    or timing["finite_points"] != row["T"]
+                    or timing["coverage_mask_sha256"] != sha_bytes(np.ones(row["T"], dtype=np.uint8).tobytes())
+                    or len(timing["legal_reference_counts_sha256"]) != 64
+                    or len(timing["points_sha256"]) != 64
+                ):
                     return False
-                if sha_bytes(a.tobytes()) != meta["arms"][arm]["points_sha256"]:
+                if sha_bytes(a.tobytes()) != timing["points_sha256"]:
                     return False
         return True
     except (OSError, ValueError, KeyError, json.JSONDecodeError):
@@ -309,10 +353,36 @@ def bootstrap(groups):
     if not keys:
         return {"mean": None, "lower": None, "upper": None, "groups": 0}
     values = np.asarray([np.mean(groups[k]) for k in keys], dtype=np.float64)
-    rng = np.random.default_rng(BOOTSTRAP_SEED)
-    draws = values[rng.integers(len(values), size=(BOOTSTRAP_DRAWS, len(values)))].mean(1)
+    groups_sha = sha_bytes("\n".join(keys).encode())
+    old_sha = BOOTSTRAP_GROUPS_SHA.setdefault(len(keys), groups_sha)
+    if old_sha != groups_sha:
+        raise RuntimeError(f"bootstrap group order changed at n={len(keys)}")
+    indices = BOOTSTRAP_INDEX_CACHE.get(len(keys))
+    if indices is None:
+        rng = np.random.default_rng(BOOTSTRAP_SEED)
+        indices = rng.integers(len(keys), size=(BOOTSTRAP_DRAWS, len(keys)))
+        BOOTSTRAP_INDEX_CACHE[len(keys)] = indices
+    draws = values[indices].mean(1)
     lo, hi = np.quantile(draws, [0.025, 0.975])
     return {"mean": float(values.mean()), "lower": float(lo), "upper": float(hi), "groups": len(keys)}
+
+
+def write_bootstrap_indices(out):
+    files = {}
+    for groups, indices in sorted(BOOTSTRAP_INDEX_CACHE.items()):
+        if groups > np.iinfo(np.uint16).max:
+            raise RuntimeError("bootstrap group count exceeds uint16 index capacity")
+        name = f"bootstrap_indices_n{groups}.u16le"
+        path = out / name
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        tmp.write_bytes(indices.astype("<u2", copy=False).tobytes(order="C"))
+        os.replace(tmp, path)
+        files[str(groups)] = {
+            "file": name, "sha256": sha256(path), "groups": groups,
+            "groups_sha256": BOOTSTRAP_GROUPS_SHA[groups],
+            "draws": BOOTSTRAP_DRAWS, "dtype": "uint16-le-row-major",
+        }
+    return files
 
 
 def to_pp(result):
@@ -322,7 +392,7 @@ def to_pp(result):
     }
 
 
-def evaluate_full(out, rows, identity, status, L):
+def evaluate_full(out, rows, identity, status, L, telemetry, process_peak_rss_bytes):
     # This is the only function that reads labels; caller gates it on all verified scores.
     import s4_metrics
 
@@ -334,7 +404,8 @@ def evaluate_full(out, rows, identity, status, L):
             raise RuntimeError("evaluation metadata schema mismatch")
         metadata = {r["id"]: r for r in reader}
     if (len(metadata) != 450 or set(metadata) != {r["id"] for r in rows}
-            or len({r["group_id"] for r in metadata.values()}) != 217):
+            or len({r["group_id"] for r in metadata.values()}) != 217
+            or len({r["stratum"] for r in metadata.values()}) != 3):
         raise RuntimeError("E0 evaluation metadata does not match cohort")
     for row in rows:
         m = metadata[row["id"]]
@@ -363,7 +434,7 @@ def evaluate_full(out, rows, identity, status, L):
                 raise RuntimeError(f"label source mismatch: {sid}")
             y = z["label"].reshape(-1)[cut:].astype(np.uint8)
         events = s4_metrics.events_from_label(y)
-        candidates = np.arange(cut, length - length % EVAL_STRIDE - WINDOW + 1, EVAL_STRIDE)
+        candidates = candidate_starts(cut, length)
         budget = (len(candidates) + 99) // 100
         arm_hits = {}
         for arm in ("B0", *(a for a, _, _ in ARMS)):
@@ -395,7 +466,9 @@ def evaluate_full(out, rows, identity, status, L):
     groups = sorted({m["group"] for m in metrics if m["system"] == "B0" and m["events"]})
     summary = {"data_status": "已曝光資料上的探索",
                "arms": {}, "paired_vs_B0": {}, "bootstrap_seed": BOOTSTRAP_SEED,
-               "bootstrap_draws": BOOTSTRAP_DRAWS, "labels_loaded_after_all_scores": True}
+               "bootstrap_draws": BOOTSTRAP_DRAWS, "labels_loaded_after_all_scores": True,
+               "arm_telemetry": telemetry,
+               "process_peak_rss_bytes": process_peak_rss_bytes}
     for arm, _, _ in (("S240_S120", 240, 120), ("W480_S120", 480, 120)):
         arm_group, delta_group = defaultdict(list), defaultdict(list)
         id_deltas, sha_group, arm_sha_group = [], defaultdict(list), defaultdict(list)
@@ -419,6 +492,7 @@ def evaluate_full(out, rows, identity, status, L):
             "id_equal_recall": float(np.mean([float(by[r["id"], arm]["event_recall"]) for r in rows if by[r["id"], arm]["events"]])),
             "input_sha_equal_recall": float(np.mean([np.mean(v) for v in arm_sha_group.values()])),
         }
+        without_g2 = {g: value for g, value in grouped_delta.items() if g != G2_GROUP_ID}
         summary["paired_vs_B0"][arm] = {
             "group_equal_difference_pp": to_pp(bootstrap(grouped_delta)),
             "id_equal_difference_pp": float(np.mean(id_deltas) * 100),
@@ -427,9 +501,11 @@ def evaluate_full(out, rows, identity, status, L):
                 stratum: float(np.mean([np.mean(v) for v in values.values()]) * 100)
                 for stratum, values in stratum_deltas.items()
             },
-            "excluding_g2": (
-                "not_applicable: g2 is an E1 group; this run is E0-only"
-            ),
+            "excluding_g2": {
+                "group_id": G2_GROUP_ID,
+                "present_in_E0": G2_GROUP_ID in {m["group_id"] for m in metadata.values()},
+                "group_equal_difference_pp": to_pp(bootstrap(without_g2)),
+            },
         }
     same_view_delta = defaultdict(list)
     for row in rows:
@@ -455,12 +531,25 @@ def evaluate_full(out, rows, identity, status, L):
     summary["eventful_series"] = sum(m["system"] == "B0" and m["events"] > 0 for m in metrics)
     summary["group_count"] = len(groups)
     summary["written_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+    process_peak_rss_bytes = max(
+        process_peak_rss_bytes,
+        int(__import__("resource").getrusage(__import__("resource").RUSAGE_SELF).ru_maxrss * 1024),
+    )
+    summary["process_peak_rss_bytes"] = process_peak_rss_bytes
+    summary["bootstrap_index_files"] = write_bootstrap_indices(out)
     write_csv(out / "series_metrics.csv", metrics)
     write_csv(out / "event_hits.csv", event_rows)
     atomic_json(out / "summary.json", summary)
+    import tables
+    tables.write(out)
+    if not tables.check(out):
+        raise RuntimeError("reconstructed LUNA8 tables do not match")
     status.update(phase="complete", evaluation_completed_at=summary["written_at"],
                   outputs={name: sha256(out / name) for name in
-                           ("series_metrics.csv", "event_hits.csv", "summary.json")})
+                           ("scores_manifest.csv", "series_metrics.csv", "event_hits.csv",
+                            "summary.json", "tables.md", *(
+                                item["file"] for item in summary["bootstrap_index_files"].values()
+                            ))})
     atomic_json(out / "status.json", status)
     print("ALL_DONE", flush=True)
     return summary
@@ -532,21 +621,72 @@ def run_full(out, rows, runtime, smoke):
         torch.cuda.empty_cache()
 
     # Re-verify the entire cohort and all baselines before the one label-open gate.
+    telemetry = {
+        arm: {
+            "total_views": 0,
+            "scored_query_views": 0,
+            "zero_legal_query_views": 0,
+            "series_with_zero_legal_views": 0,
+            "cuda_stream_seconds": 0.0,
+            "scoring_wall_seconds": 0.0,
+            "max_peak_cuda_allocated_bytes": 0,
+        }
+        for arm, _, _ in ARMS
+    }
+    manifest_rows = []
+    process_peak_rss_bytes = 0
     for i, row in enumerate(rows, 1):
         sid, key = row["id"], L.key(row["id"])
         x, x_sha = base.load_x_only(L, sid)
         baseline_path = V_DIR / "out/full/scores" / f"{key}.npz"
-        if not valid_score(score_dir / f"{key}.npz", score_dir / f"{key}.json",
+        score_path, sidecar = score_dir / f"{key}.npz", score_dir / f"{key}.json"
+        if not valid_score(score_path, sidecar,
                            row, identity, x_sha, sha256(baseline_path)):
             raise RuntimeError(f"cohort verification failed before labels: {sid}")
-        load_partv_b0(sid, L)
+        baseline, _ = load_partv_b0(sid, L)
+        candidates = candidate_starts(row["train_end"], row["T"])
+        budget = (len(candidates) + 99) // 100
+        if not len(candidates) or not budget:
+            raise RuntimeError(f"{sid}: empty Part V candidate grid before labels")
+        with np.load(score_path, allow_pickle=False) as z:
+            all_scores = {arm: z[arm] for arm, _, _ in ARMS}
+        for arm, values in (("B0", baseline), *all_scores.items()):
+            selected = base.select_windows(values, row["train_end"], row["T"])
+            if len(selected) != budget:
+                raise RuntimeError(f"{sid}/{arm}: candidate K mismatch before labels")
+        meta = json.loads(sidecar.read_text())
+        for arm, _, _ in ARMS:
+            timing = meta["arms"][arm]
+            stats = telemetry[arm]
+            stats["total_views"] += timing["n_views"]
+            stats["scored_query_views"] += timing["scored_query_views"]
+            stats["zero_legal_query_views"] += timing["zero_legal_query_views"]
+            stats["series_with_zero_legal_views"] += timing["zero_legal_query_views"] > 0
+            stats["cuda_stream_seconds"] += timing["cuda_stream_seconds"]
+            stats["scoring_wall_seconds"] += timing["elapsed_seconds"]
+            stats["max_peak_cuda_allocated_bytes"] = max(
+                stats["max_peak_cuda_allocated_bytes"], timing["peak_cuda_allocated_bytes"]
+            )
+            process_peak_rss_bytes = max(
+                process_peak_rss_bytes, timing["peak_process_rss_bytes"]
+            )
+        manifest_rows.append({
+            "id": sid, "T": row["T"], "train_end": row["train_end"],
+            "x_sha256": x_sha, "baseline_npz_sha256": sha256(baseline_path),
+            "new_score_npz_sha256": sha256(score_path),
+            "sidecar_sha256": sha256(sidecar),
+        })
         del x
+    write_csv(out / "scores_manifest.csv", manifest_rows)
     status["scoring_completed"] = len(rows)
     status["scoring_status"] = "complete"
-    status["score_manifest_sha256"] = sha256(status_path)
+    status["score_manifest_sha256"] = sha256(out / "scores_manifest.csv")
+    status["arm_telemetry"] = telemetry
     atomic_json(status_path, status)
     print("ALL_450_NEW_SCORES_VERIFIED; opening E0 labels", flush=True)
-    return evaluate_full(out, rows, identity, status, L)
+    return evaluate_full(
+        out, rows, identity, status, L, telemetry, process_peak_rss_bytes
+    )
 
 
 def setup_runtime():
@@ -595,8 +735,15 @@ def main():
             atomic_json(status_path, status)
         else:
             smoke = json.loads((work / "smoke/smoke_status.json").read_text())
+            identity = run_identity(
+                rows, runtime[2].WEIGHTS_SHA256, runtime[1], runtime[2],
+                runtime[3], runtime[4], runtime[5],
+            )
             if (smoke.get("phase") != "complete" or smoke.get("all_checks_passed") is not True
                     or smoke.get("runner_sha256") != sha256(__file__)
+                    or smoke.get("plan_sha256") != sha256(HERE / "PLAN.md")
+                    or smoke.get("weights_sha256") != runtime[2].WEIGHTS_SHA256
+                    or smoke.get("run_identity") != identity
                     or len(smoke.get("selected_ids", [])) != 3):
                 raise RuntimeError("valid 3-ID smoke proof for this exact runner is required")
             result = run_full(out, rows, runtime, smoke)
