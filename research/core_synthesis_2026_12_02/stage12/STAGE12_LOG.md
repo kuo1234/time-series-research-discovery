@@ -542,3 +542,4 @@
   - variable 組：harmonic 22/42，first.dip 20/42，left28 3/42。
   - 依 PLAN，可以說「這批穩定 ECG 有個人週期訊號」，但要明示 harmonic 沒有比首峰對照更有優勢。PERIOD9 未過的結論不變。
 - **PERIOD10 兩包公開**：Owner 指示「直接上傳」，所以不照 RUN.md 的私下交付建議。上傳前檢查過，兩包不含主機路徑、帳號、IP、原始 ECG、header、標記檔或金鑰。GitHub pre-release `s12-period10-ludb-d664afb2`，兩個資產的 SHA 與鎖定和開標時相同；release 說明附 LUDB 的 ODC-By 出處。
+- **R1PRE 壓測收尾（`9ffb15d7`；主模型重跑 `tables.py --check` 通過；`stress_tables.py --check` 要先取回各主機的 NPZ，主模型未重跑）**：kuo `stress3` 改用研究版載入器後通過，三機的載入器與權重 SHA 一致。跨機 B0、OM 最大差 8.34×10⁻⁷、2.48×10⁻⁵，五套選窗相同。300 人三機純計分估計 22.13 小時，不含讓給審查者工作的等待。MGH 下載約每人 90 秒（約 135 MB／人），B1 已取 15 人。
