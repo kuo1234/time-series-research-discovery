@@ -711,3 +711,8 @@
 - **V3、V4**：相對 B0，V3 的 F1 −9.69、VUS −3.52、中點 −2.14；V4 依序為 −22.08、−12.08、−14.41。和隨機 40 條同方向，分帶未改善。
 - **A1 修訂**（代理在看過 ORIG 逐列結果後才加，只作描述）：B0+excess − B0+mean，中點 +2.13 [−0.40, 5.40]；core25 +2.01 [−0.51, 5.28]；B0+excess − ORIG+mean 中點 +9.73 [4.23, 15.32]。閱讀量增加很少（ΔU +1.5 至 +2.3 點、ΔR 約 +0.02 段）。
 - **判讀**：在論文的資料集上，B0 的排序指標（VUS-PR、選窗召回）穩定優於釋出版 ViT4TS，論文 F1 則沒有一致優勢。全部資料都已曝光、部分與 DEV 重疊，只能稱為「論文基準上的探索比較」，不是盲驗。交付在本機 scratchpad `paper11/`（73 檔 SHA 核對通過），點分留在 kuo `~/explore_2612/S12_PAPER11/`。
+
+## 2026-12-19 探索包公開（Owner 要求打包供分析）
+- Pre-release [`s12-explore-20261219-af5fbf82`](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-explore-20261219-af5fbf82)，目標提交 `af5fbf82`。`s12-explore-20261219.tar.gz` SHA-256 `6874b8360409911071756be35dd899eefa8a61d68dbf6133af88ed397320d28e`，內有 516 個項目、499 個檔，下載後重算一致。
+- 內容：pilot16、fixA、random40（逐點分數 FP32）、rank_replay、rank559、paper11、period_probe，以及 README 與根目錄 `SHA256SUMS`。不含 V4 v2 正式收分的部分輸出、原始序列與標籤。
+- 處理：4 個檔把主機路徑遮蔽為 `~` 或 `<repo>`，改寫前後的 SHA 記在 `REDACTION.tsv`。移除位元組碼。上游 ViT4TS 沒有授權檔，所以不附作者原始碼，只附逐檔 SHA。tar 檔頭的擁有者改為中性值，並去掉 macOS 延伸屬性。展開後和壓縮串流都掃描過，沒有家目錄、帳號或 IP。
