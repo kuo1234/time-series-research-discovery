@@ -729,3 +729,8 @@
 - **事後補算**（描述性；跨版配對歷史 PAPER11-C 的逐序列 VUS，488 條有事件序列的長度、容差、事件數一致，兩版 ORIG 的 VUS 差為 0）：去掉 Art，VUS +7.59 [5.41, 9.86]、中點 +3.35 [−2.17, 9.14]；去掉全部 NAB，VUS +7.80 [5.74, 9.99]、中點 +1.43 [−1.80, 4.86]。B0 − FIXED_LMP 為 VUS +9.07 [6.51, 11.70]。**B0 − 舊 OEWK（跨窗近鄰，無 PCW、x30）只有 VUS +2.26 [0.55, 4.08]，去掉 NAB 為 +0.02 [−1.12, 1.16]。**
 - **解讀**：B0 對原版的優勢大多來自 OEWK 先前已做的改變，也就是把中位數參考改成跨窗近鄰；PCW＋x30 的額外增益很小，而且集中在 NAB。論文 F1 的方向取決於門檻：固定 α=.1／.01／.001 時，pooled F1 差為 +9.09／−1.43／−18.51 pp。
 - **架構**：A 版以 B0 為主方法、窗排名讀出為延伸；B 版只保留 B0 對釋出版。兩版都把分帶的負結果放在分析章，並寫明正式 G2 未執行。報告在本機 scratchpad `thesis/REPORT.md`（232 行），含 D05、E03、E01、C10 反證、應撤回的主張與五項口試攻防。
+
+## 2026-12-19 外審 `23d2d75e` 選用 CPU 補查：PAPER11 局部精修（主模型照 REPLAY.md §3 執行）
+- **程式**：外審 PR 分支 `23d2d75e` 的 `stage12/reviews/visual_encoding/explore_1219/`，以 `git archive` 取到 kuo `~/explore_2612/S12_REFINE_1219/explore_1219/`。`paper_refine.py`、`refine.py`、`replay.py` 的 SHA-256 與 Git 物件相符：`043c8fb3…`、`af21bec5…`、`16b64753…`。
+- **執行**：在 `~/explore_2612/S12_PAPER11` 用原 venv（Python 3.12.3、NumPy 1.26.4、pandas 2.3.3），只用 CPU、單執行緒，14:51:27–14:51:29Z，耗時 1.46 秒，最大 RSS 185 MiB，rc=0。執行前 PAPER11 的 `SHA256SUMS` 核對通過，`paper_refine.csv` 原本不存在。程式內建的檢查全部通過：492 條 B0／V3／V4 點分 SHA、標註長度與件數、mean／excess 入選窗及順序。沒有重新編碼，也沒有改動任何既有檔案。
+- **輸出**：`paper_refine.csv`，8,856 列、492 個鍵，SHA-256 `87dccfa0251ad5bf35a65b48881e4a1e9b8140c2faca8a4eef7ea92c6a75c742`。已附到 pre-release `s12-explore-20261219-af5fbf82`，重新下載後核對一致。主模型不做判讀，交外審分析。
