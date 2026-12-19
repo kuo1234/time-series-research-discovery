@@ -1,0 +1,71 @@
+{
+  "cohort_sha256": "814c21a00f2e4629532e3645ca527ee09e9bd34c6428a441f83ddacd6cd4e047",
+  "source_index_sha256": "d9a89ae686390b92609c0146dd11989e7ace57e0effa8a22be7f73eddc4091af",
+  "expected_e1_series": 109,
+  "expected_e1_groups": 9,
+  "window": 240,
+  "stride": 60,
+  "normalization": "F1 per-window detrend+min-max; use the complete query window only",
+  "window_score": "mean of the 225 B0 patch-map values",
+  "self_reference_pool": "all W240 windows fully contained in [0, train_end); deterministic uniform sample of K",
+  "query_windows": {
+    "calibration": "windows fully contained in [0, train_end)",
+    "test": "windows whose start >= train_end; straddling windows are omitted"
+  },
+  "factorial": {
+    "N": "F1 fixed",
+    "C": ["self-prefix", "cross-source-prefix"],
+    "R": ["self-prefix", "cross-source-prefix"],
+    "K": [3, 16, 64, 256, "up_to_1500_self_only; cross-source only when feasible"]
+  },
+  "cross_source": {
+    "split": "leave-one-source-group-out",
+    "sampling": {
+      "quota": "largest feasible balanced subset of sorted donor groups; floor(K/G) each, remainder to eligible groups in lexical order",
+      "donor_series": "first lexical series with enough complete prefix windows",
+      "windows": "uniform without replacement within donor series",
+      "seed": 20271217,
+      "unavailable": "mark cross-source cell unavailable; never shrink K or fall back to full-data B0"
+    },
+    "longest_target_capacity_windows": {
+      "G01575ecc7273": 5,
+      "G224b0aa2bc68": 352,
+      "G53177fc76136": 5,
+      "G5fbce1e339da": 580,
+      "G79bab158ebeb": 55,
+      "G7f61bb3c10e6": 63,
+      "G8453500139c8": 5,
+      "Gc69199e74fe7": 80
+    },
+    "longest_target_quota": {
+      "3": ["G01575ecc7273:1", "G224b0aa2bc68:1", "G53177fc76136:1"],
+      "16": ["all eight groups:2"],
+      "64": ["G224b0aa2bc68:13", "G5fbce1e339da:13", "G79bab158ebeb:13", "G7f61bb3c10e6:13", "Gc69199e74fe7:12"],
+      "256": ["G224b0aa2bc68:52", "G5fbce1e339da:51", "G79bab158ebeb:51", "G7f61bb3c10e6:51", "Gc69199e74fe7:51"],
+      "1500": null
+    }
+  },
+  "release": {
+    "window_score": "available at start+239; never backfill",
+    "primary_alert_policy": "fixed prefix p99 per released window; no point stitch or NMS",
+    "stitch_sensitivity": "a point is available only after all contributing windows release",
+    "nms120_sensitivity": "retrospective only; if made online, start s is finalized at s+299"
+  },
+  "fallback": "insufficient legal references, invalid calibration, or nonfinite score => unavailable/not scoreable; never zero-fill or use full-data B0",
+  "calibration": {
+    "fit": "valid prefix window scores only",
+    "location_scale": "median/IQR; std fallback when IQR=0; scale=1 if still zero",
+    "alert_threshold": "prefix 99th percentile of calibrated valid window scores",
+    "test_updates": false
+  },
+  "retrospective_diagnostic": "per-sequence top 1% test windows, explicitly non-deployment",
+  "gpu_memory_fraction": 0.25,
+  "minimum_mem_available_bytes": 6442450944,
+  "synthetic": {
+    "id": "SYNTHETIC::F1_online_period_shift_v1",
+    "seed": 20271217,
+    "length": 12000,
+    "train_end": 6000,
+    "event": [7200, 7440]
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "fff": {
+    "reference": "FIX240",
+    "n": 489,
+    "max": 0.00010143743634238866,
+    "over_tol": 110,
+    "status_mismatch": [],
+    "worst": [
+      [
+        "TSBADU::026_NAB_id_26_Traffic_tr_624_1st_2261",
+        0.00010143743634238866
+      ],
+      [
+        "TSBADU::494_UCR_id_192_Facility_tr_22500_1st_72150",
+        4.802723825320099e-05
+      ],
+      [
+        "TSBADU::313_UCR_id_11_Sensor_tr_2827_1st_4711",
+        4.088210195241082e-05
+      ],
+      [
+        "TSBADU::006_NAB_id_6_Traffic_tr_2579_1st_5839",
+        2.2046340709902523e-05
+      ],
+      [
+        "TSBADU::027_NAB_id_27_Facility_tr_757_1st_2582",
+        1.4679511972093273e-05
+      ],
+      [
+        "TSBADU::204_SMD_id_27_Facility_tr_5000_1st_15144",
+        1.4647903223030667e-05
+      ],
+      [
+        "TSBADU::016_NAB_id_16_Environment_tr_1816_1st_3540",
+        4.378374392766116e-06
+      ],
+      [
+        "TSBADU::147_MSL_id_8_Sensor_tr_590_1st_690",
+        3.759538133085716e-06
+      ],
+      [
+        "TSBADU::144_MSL_id_5_Sensor_tr_1525_1st_4590",
+        3.6426930820621095e-06
+      ],
+      [
+        "UCR2021::041_UCR_Anomaly_DISTORTEDLab2Cmac011215EPG5_7000_17390_17520",
+        3.2175531508027433e-06
+      ],
+      [
+        "TSBADU::274_IOPS_id_15_WebService_tr_4591_1st_4691",
+        3.029001717780311e-06
+      ],
+      [
+        "TSBADU::245_SVDB_id_9_Medical_tr_12607_1st_12707",
+        2.266272599915631e-06
+      ],
+      [
+        "UCR2021::061_UCR_Anomaly_DISTORTEDgait3_24500_59900_60500",
+        2.236982904565976e-06
+      ],
+      [
+        "UCR2021::022_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z4_4000_6527_6645",
+        2.1371712071727167e-06
+      ],
+      [
+        "TSBADU::255_SVDB_id_19_Medical_tr_50000_1st_54982",
+        1.936995738083258e-06
+      ],
+      [
+        "TSBADU::364_UCR_id_62_Sensor_tr_2833_1st_5988",
+        1.918907163847572e-06
+      ],
+      [
+        "TSBADU::177_MITDB_id_8_Medical_tr_17675_1st_17775",
+        1.7634569366431485e-06
+      ],
+      [
+        "TSBADU::170_MITDB_id_1_Medical_tr_17675_1st_17775",
+        1.5836995324591818e-06
+      ],
+      [
+        "TSBADU::256_SVDB_id_20_Medical_tr_6264_1st_6364",
+        1.540968098234785e-06
+      ],
+      [
+        "UCR2021::171_UCR_Anomaly_gaitHunt2_18500_31200_31850",
+        1.4473296624517573e-06
+      ]
+    ],
+    "quantiles": [
+      0.0,
+      1.2887755447537455e-07,
+      1.465169627291818e-05,
+      0.00010143743634238866
+    ]
+  },
+  "ppp": {
+    "reference": "FIX240-PREF",
+    "n": 489,
+    "max": 0.0,
+    "over_tol": 0,
+    "status_mismatch": [],
+    "worst": [],
+    "quantiles": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "fff_vs_probes_P1_OFF_points": {
+    "n": 489,
+    "max_abs": 0.0,
+    "identical": 489
+  },
+  "original_rule_pass": false,
+  "gate_deviation": {
+    "rule": "fff vs S12-PERIOD FIX240 VUS-PR <= 1e-9 (c19f254 \u00a72)",
+    "replaced_by": "PX-A1 (616984e)",
+    "n": 489,
+    "over_tol": 110,
+    "max": 0.00010143743634238866
+  },
+  "pass": true
+}

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="416" viewBox="0 0 1040 416" role="img" aria-labelledby="title">
+<title id="title">N6 與 N12 在穩定組的淨增益及長週期成對正確數</title>
+<rect width="1040" height="416" fill="#f5f8fb" rx="16"/>
+<g font-family="Noto Sans CJK TC,Microsoft JhengHei,sans-serif">
+<rect x="502" y="24" width="1" height="364" fill="#C8D7E4" rx="2"/>
+<text x="30" y="44" text-anchor="start" font-weight="700" font-size="22" fill="#142F46">穩定組｜N6 比 N12 多答對幾條？</text>
+<text x="30" y="78" text-anchor="start" font-weight="400" font-size="16" fill="#142F46">每種波形 320 條，容差 10%</text>
+<text x="31" y="123" text-anchor="start" font-weight="400" font-size="17" fill="#142F46">低對比</text>
+<rect x="121" y="105" width="276" height="22" fill="#E0EAF0" rx="2"/>
+<rect x="121" y="105" width="276" height="22" fill="#007971" rx="2"/>
+<text x="415" y="123" text-anchor="start" font-weight="700" font-size="19" fill="#007971">+69</text>
+<text x="31" y="172" text-anchor="start" font-weight="400" font-size="17" fill="#142F46">弱基頻</text>
+<rect x="121" y="154" width="276" height="22" fill="#E0EAF0" rx="2"/>
+<rect x="121" y="154" width="136" height="22" fill="#007971" rx="2"/>
+<text x="415" y="172" text-anchor="start" font-weight="700" font-size="19" fill="#007971">+34</text>
+<text x="31" y="221" text-anchor="start" font-weight="400" font-size="17" fill="#142F46">一般</text>
+<rect x="121" y="203" width="276" height="22" fill="#E0EAF0" rx="2"/>
+<rect x="121" y="203" width="28" height="22" fill="#007971" rx="2"/>
+<text x="415" y="221" text-anchor="start" font-weight="700" font-size="19" fill="#007971">+7</text>
+<text x="31" y="270" text-anchor="start" font-weight="400" font-size="17" fill="#142F46">鋸齒</text>
+<rect x="121" y="252" width="276" height="22" fill="#E0EAF0" rx="2"/>
+<rect x="121" y="252" width="12" height="22" fill="#007971" rx="2"/>
+<text x="415" y="270" text-anchor="start" font-weight="700" font-size="19" fill="#007971">+3</text>
+<text x="31" y="319" text-anchor="start" font-weight="400" font-size="17" fill="#142F46">脈衝</text>
+<rect x="121" y="301" width="276" height="22" fill="#E0EAF0" rx="2"/>
+<rect x="121" y="301" width="4" height="22" fill="#007971" rx="2"/>
+<text x="415" y="319" text-anchor="start" font-weight="700" font-size="19" fill="#007971">+1</text>
+<text x="30" y="380" text-anchor="start" font-weight="700" font-size="17" fill="#142F46">前兩項占總淨增益的 103 / 114。</text>
+<text x="532" y="44" text-anchor="start" font-weight="700" font-size="22" fill="#142F46">長週期配對｜同時答對短、長兩題</text>
+<text x="532" y="78" text-anchor="start" font-weight="400" font-size="16" fill="#142F46">每組 128 對，同噪音、同相位，改變基頻強度 a</text>
+<text x="533" y="138" text-anchor="start" font-weight="400" font-size="17" fill="#142F46">a = 0.05</text>
+<text x="652" y="120" text-anchor="end" font-weight="700" font-size="15" fill="#007971">N6</text>
+<rect x="664" y="104" width="282" height="20" fill="#E0EAF0" rx="2"/>
+<rect x="664" y="104" width="17.6" height="20" fill="#007971" rx="2"/>
+<text x="959" y="120" text-anchor="start" font-weight="700" font-size="17" fill="#007971">8</text>
+<text x="652" y="149" text-anchor="end" font-weight="700" font-size="15" fill="#B44529">N12</text>
+<rect x="664" y="133" width="282" height="20" fill="#E0EAF0" rx="2"/>
+<rect x="664" y="133" width="24.2" height="20" fill="#B44529" rx="2"/>
+<text x="959" y="149" text-anchor="start" font-weight="700" font-size="17" fill="#B44529">11</text>
+<text x="533" y="220" text-anchor="start" font-weight="400" font-size="17" fill="#142F46">a = 0.15</text>
+<text x="652" y="202" text-anchor="end" font-weight="700" font-size="15" fill="#007971">N6</text>
+<rect x="664" y="186" width="282" height="20" fill="#E0EAF0" rx="2"/>
+<rect x="664" y="186" width="187.3" height="20" fill="#007971" rx="2"/>
+<text x="959" y="202" text-anchor="start" font-weight="700" font-size="17" fill="#007971">85</text>
+<text x="652" y="231" text-anchor="end" font-weight="700" font-size="15" fill="#B44529">N12</text>
+<rect x="664" y="215" width="282" height="20" fill="#E0EAF0" rx="2"/>
+<rect x="664" y="215" width="108.0" height="20" fill="#B44529" rx="2"/>
+<text x="959" y="231" text-anchor="start" font-weight="700" font-size="17" fill="#B44529">49</text>
+<text x="533" y="302" text-anchor="start" font-weight="400" font-size="17" fill="#142F46">a = 0.30</text>
+<text x="652" y="284" text-anchor="end" font-weight="700" font-size="15" fill="#007971">N6</text>
+<rect x="664" y="268" width="282" height="20" fill="#E0EAF0" rx="2"/>
+<rect x="664" y="268" width="215.9" height="20" fill="#007971" rx="2"/>
+<text x="959" y="284" text-anchor="start" font-weight="700" font-size="17" fill="#007971">98</text>
+<text x="652" y="313" text-anchor="end" font-weight="700" font-size="15" fill="#B44529">N12</text>
+<rect x="664" y="297" width="282" height="20" fill="#E0EAF0" rx="2"/>
+<rect x="664" y="297" width="114.6" height="20" fill="#B44529" rx="2"/>
+<text x="959" y="313" text-anchor="start" font-weight="700" font-size="17" fill="#B44529">52</text>
+<text x="532" y="380" text-anchor="start" font-weight="700" font-size="17" fill="#142F46">a = 0.05 時，兩層都很少整對答對。</text>
+</g>
+</svg>
