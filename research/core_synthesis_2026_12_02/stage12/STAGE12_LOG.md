@@ -716,3 +716,10 @@
 - Pre-release [`s12-explore-20261219-af5fbf82`](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-explore-20261219-af5fbf82)，目標提交 `af5fbf82`。`s12-explore-20261219.tar.gz` SHA-256 `6874b8360409911071756be35dd899eefa8a61d68dbf6133af88ed397320d28e`，內有 516 個項目、499 個檔，下載後重算一致。
 - 內容：pilot16、fixA、random40（逐點分數 FP32）、rank_replay、rank559、paper11、period_probe，以及 README 與根目錄 `SHA256SUMS`。不含 V4 v2 正式收分的部分輸出、原始序列與標籤。
 - 處理：4 個檔把主機路徑遮蔽為 `~` 或 `<repo>`，改寫前後的 SHA 記在 `REDACTION.tsv`。移除位元組碼。上游 ViT4TS 沒有授權檔，所以不附作者原始碼，只附逐檔 SHA。tar 檔頭的擁有者改為中性值，並去掉 macOS 延伸屬性。展開後和壓縮串流都掃描過，沒有家目錄、帳號或 IP。
+
+## 2026-12-19 LIT｜視覺時序異常偵測文獻（Astra high，只讀網路）
+- **ViT4TS 評估**：成績在論文 Table 1（Table 4 是資料統計）。沒有用 point-adjust，但釋出程式會重複計算相交配對，和論文附錄及 Orion 原版都不同。沒有取得 AAAI 審稿原文。
+- **新意受限**：MuSc（ICLR 2024，§3.2、表 4）已經用「對每張他圖取跨位置最小距離，再平均最低 30%」；RareCLIP（ICCV 2025）也用 30%。B0 的 x30 不能當成新方法，只能寫成把既有零樣本影像做法移植到時序，再加上實證。「全景＋放大帶」有 Stack Zooming 等視覺化先例。
+- **可比的後續工作**：VETime v3 表 2 在四個資料集上同時列 ViT4TS、VLM4TS、AnomLLM 等四種指標，但資料版本與窗長（224/56）不同，不能和 PAPER11 直接相減。
+- **建議必列的基線**：Matrix Profile、Sub-PCA、KShapeAD、POLY、Series2Graph、Sub-KNN、差分，以及原始數值套用同一近鄰規則。也建議拆解 B0 的增益（raw／PCW × 中位數／最低 30%），可先用現有快取。
+- 報告在本機 scratchpad `lit/REPORT.md`，229 行，6 處標「未讀原文」。
