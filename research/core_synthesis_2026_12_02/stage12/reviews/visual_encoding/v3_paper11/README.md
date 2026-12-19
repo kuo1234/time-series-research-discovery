@@ -2,6 +2,8 @@
 
 2026-12-19 · [PR #123 回傳紀錄](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7869137820) · [資料包](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-explore-20261219-af5fbf82) · [CPU 核對](audit.py) · [結果表](tables)
 
+> **後續自我審查**　56 → 118 件只代表 B0 先提議、V3 修正位置的結果。V3 單獨偵測能否保留短事件仍待驗證。見[四種讀出計畫](../v3_readout/README.md)、[VLM 查證](../v3_readout/AUDIT.md)及[原機執行方式](../v3_readout/RUN.md)。
+
 **後續以 V3 為研究主體，先解決誤報。** 以原論文的事件 F1-max 判斷，V3 單獨偵測在 11 組平均為 **52.98%**，低於同批重算的 ViT4TS **60.04%** 和整圖對照 B0 **62.68%**。但在 Yahoo A2，先由 B0 圈出可疑位置，再請 V3 找附近的峰，精確落在短事件內的件數從 23 增至 67。這兩個實驗回答不同問題。知道大致位置後，V3 有時能指出異常在哪一點。從整條序列開始找，它也會對許多正常位置發出警報。
 
 ![左圖為各資料集 V3 減 B0 的 F1-max，只有 MSL 為正。右圖為 Yahoo A2 三個門檻下 V3 的精確率、召回率及 F1。](v3.png)
