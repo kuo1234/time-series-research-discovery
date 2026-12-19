@@ -2,6 +2,8 @@
 
 2026-12-19 · [探索包](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-explore-20261219-af5fbf82) · [中止紀錄](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7868677456) · [研究日誌](https://github.com/kuo1234/time-series-research-discovery/blob/623d96768166913b9d8283c1a12948d93846b87e/research/core_synthesis_2026_12_02/stage12/STAGE12_LOG.md) · [原 v2 計畫](../PLAN.md) · [重算方式](REPLAY.md)
 
+> **後續更新**　[回傳的 492 條定位補查與 V3 論文指標審查](../v3_paper11/README.md)已完成。後續先研究 V3，依原論文的事件 F1-max 比較。下文保留當時的探索紀錄。
+
 ## 決策摘要
 
 **建議維持 V4 全量收分暫停，以 B0 作異常排序基線。** 如果保留分帶研究，優先問「已經找到大致位置時，能否把標記移到短事件上」。本批資料能支持繼續查這個窄問題。用分帶灰階取代整條序列的異常排序，代價很明顯。
