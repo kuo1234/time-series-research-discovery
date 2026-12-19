@@ -10,6 +10,9 @@
 
 ## 主機端
 
+* 2026-12-19 02:05:19Z：lab2 的 `cc5f582413ca8dc109bdfeab` 在載入器啟動閘門遇 17 < 20 GiB，舊排程全域停止。停機後 43 個 B2 目錄中 42 個有 `done`（含停派後收尾的兩個），逐一核過輸入、輸出 SHA、主機、程式和權重。第 43 個在 lab 只有 owner，lab2 output 為空；原 job 移至 `a1work/gate-cc5f582413ca8dc109bdfeab`，lab 留 `STOP.gate-cc5f` 和 `owner.gate-cc5f`。02:22Z 續跑，kuo 接回該人，lab 正常領件，lab2 可用 10 GiB 等待。
+* `queue.log` 的 `WAIT_RESOURCE` 只暫停該主機 600 秒，lab2 每次領件前以 `free -g` 重查 20 GiB。已領件的 `REQUEUE` 限主機及輸入 SHA 相符、退出碼 1、空 output、只有 owner，且為 `assert_runtime_gate` 的記憶體、GPU 程序數、vLLM 明確拒絕或 kuo 啟動前已有超過兩個 GPU 程序。釋放 owner，下一台按原順序領件；同機再試先保存拒絕紀錄，lab2 按本次請求讀回結果。其他計分錯誤、部分輸出、SHA 或版本不符全域 STOP。kuo 維持單工與 .25 份額。
+
 * 下載續跑修正：原有 90 秒 socket timeout 無法限制慢速傳輸的總時間。核對 PID 後停掉舊下載與等待中的舊排程，清掉 `tmpjzxy3dqs` 未完成檔，沿用原 `order.csv` 和已核 15 人。改成四路持續補位，socket 60 秒、單檔子程序 300 秒硬上限，逾時刪除部分檔後重試，SHA 不符直接停。以 `available.json` 原子發布每位通過檢查的輸入；工人從當時已核准者依 A1 順序領取。`ready.json` 仍只在全批納排核完後產生，合片必須等該檔。原 15 份表頭均僅含記錄規格與 13 個訊號規格；舊 audit 原文只留 lab，新增 audit 不再存原文，公開版只取允許欄位。
 
 * lab `~/explore_2612/S12_R1PRE/A1/` 是唯一佇列。`download.status`、`download.log` 為下載，`queue.status`、`queue.log` 為排程收集，`{kuo,lab,lab2}.status` 為各自等待或領件狀態。`B*/shards/<id>/owner` 固定領件、`done` 記起迄與狀態。遇 `STOP` 停止派件並保留紀錄，人工核查前不可重新啟動。收集後 `B*/batch/manifest.json`、`hashes.json`、`audit.json` 的 SHA 在 `B*/complete`。完整 NPZ 留主機。推送、遠端回讀核對與逐批鎖定另外進行；只有主模型可在該批鎖定後開標。

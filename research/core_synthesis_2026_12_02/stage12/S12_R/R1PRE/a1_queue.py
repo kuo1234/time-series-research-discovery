@@ -11,7 +11,7 @@ import threading
 import time
 import traceback
 import numpy as np
-from a1_worker import HERE, IDS, digest, request, run, save
+from a1_worker import GATE, HERE, IDS, SHARE, digest, request, run, save
 from transfer import merge
 from windows import select
 
@@ -55,6 +55,7 @@ def gate():
 
 def claim(host):
     with LOCK:
+        pending = False
         for n in range(3):
             folder = ROOT/f"B{n+1}"
             final = (folder/"ready.json").exists()
@@ -73,13 +74,14 @@ def claim(host):
                     continue
                 owner = shard/"owner"
                 if owner.exists() and owner.read_text() != host:
+                    pending = True
                     continue
                 shard.mkdir(parents=True, exist_ok=True)
                 owner.write_text(host)
                 return folder, sid, inputs[sid], shard
             if not final:
                 return f"WAIT_B{n+1}_INPUT"
-        return "DONE"
+        return "WAIT_PENDING" if pending else "DONE"
 
 
 def ssh(command):
@@ -90,11 +92,12 @@ def lab2(sid, sha, path, shard):
     job = f"{REMOTE}/jobs/{sid}"
     ssh(f"mkdir -p {job}/input")
     subprocess.run(["scp", *SSH, str(path), f"lab2:{job}/input/{sid}.npz"], check=True, timeout=180)
-    ssh(f"nohup setsid python3 -Bu {REMOTE}/a1_worker.py lab2 {sid} {sha} "
+    token = time.time_ns()
+    ssh(f"nohup setsid python3 -Bu {REMOTE}/a1_worker.py lab2 {sid} {sha} {token} "
         f">{job}/worker.log 2>&1 </dev/null &")
     start = time.time()
     while True:
-        raw = ssh(f"if test -s {job}/status; then cat {job}/status; fi")
+        raw = ssh(f"if test -s {job}/reply-{token}; then cat {job}/reply-{token}; fi")
         if raw:
             break
         if time.time()-start > 10800:
@@ -129,6 +132,11 @@ def fetch_result(host, sid, sha, path, shard):
 
 def verify(shard, sid, sha):
     m = json.loads((shard/"manifest.json").read_text())
+    baseline = ROOT/"B1/batch/manifest.json"
+    if baseline.exists():
+        ref = json.loads(baseline.read_text())
+        if any(m[k] != ref[k] for k in ("code", "weights")):
+            raise ValueError("version mismatch "+sid)
     row = m["rows"][sid]
     if (row["input_sha"] != sha or row["unit"] != sid or "S7" in row["seconds"]
             or row["output_sha"] != digest((shard/(sid+".npz")).read_bytes())
@@ -143,12 +151,42 @@ def verify(shard, sid, sha):
     save(shard/"hashes", json.dumps(hashes, sort_keys=True).encode())
 
 
+def retry_gate(status, host, sha):
+    if status["host"] == host and status["sha"] == sha:
+        if status["code"] == 0 and "gate" not in status:
+            return False
+        reason = status.get("gate", "")
+        if status["code"] == 1 and (GATE.fullmatch(reason) or host == "kuo" and reason == SHARE):
+            return True
+    raise ValueError(f"global STOP: scoring or identity failure {host} {status}")
+
+
+def pause(host, reason):
+    info(host, f"WAIT_RESOURCE {reason} retry=600s")
+    print(time.time(), host, "WAIT_RESOURCE", reason, "retry=600s", flush=True)
+    for _ in range(60):
+        if STOP.exists() or (ROOT/"B3/complete").exists():
+            break
+        time.sleep(10)
+
+
 def worker(host):
     try:
         while not STOP.exists():
             if all((ROOT/b/"complete").exists() for b in ("B1", "B2", "B3")):
                 break
             wait = gate() if host != "kuo" else None
+            if host == "lab2" and not wait:
+                try:
+                    free = ssh("LC_ALL=C free -g")
+                except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+                    pause(host, "memory probe unavailable")
+                    continue
+                available = int(next(line.split()[6] for line in free.splitlines()
+                                     if line.startswith(b"Mem:")))
+                if available < 20:
+                    pause(host, f"MemAvailable={available}GiB <20GiB")
+                    continue
             task = wait or claim(host)
             if isinstance(task, str):
                 if task == "DONE":
@@ -172,8 +210,14 @@ def worker(host):
                         raise
                     time.sleep(30)
             status = json.loads(raw)
-            if status["code"] or status["host"] != host or status["sha"] != sha:
-                raise ValueError(f"scoring failed: {host} {sid} {status}")
+            if retry_gate(status, host, sha):
+                with LOCK:
+                    owner = shard/"owner"
+                    if set(shard.iterdir()) != {owner} or owner.read_text() != host:
+                        raise ValueError("unsafe requeue "+sid)
+                    owner.unlink()
+                pause(host, f"REQUEUE {sid} {status['gate']}")
+                continue
             verify(shard, sid, sha)
             save(shard/"done", raw)
             print(time.time(), host, folder.name, sid, "DONE", flush=True)

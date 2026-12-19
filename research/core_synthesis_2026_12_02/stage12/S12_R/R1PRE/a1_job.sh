@@ -17,9 +17,12 @@ if [[ $host == kuo ]]; then
     py=$HOME/vlm4ts_repo/.venv_a0/bin/python
     x=$HOME/tsrd-core/research/core_synthesis_2026_12_02/stage12
     export PYTHONPATH="$PWD:$x/S12_TAXONOMY/pinned:$x/S12_X/lib:$HOME/core2612/S7/code"
-    while [[ $(nvidia-smi --query-compute-apps=pid --format=csv,noheader | wc -l) -gt 2 ]]; do
-        sleep 30
-    done
+    count=$(nvidia-smi --query-compute-apps=pid --format=csv,noheader | wc -l)
+    if (( count > 2 )); then
+        mkdir "$job/output"
+        echo "kuo GPU share: more than 2 other processes"
+        exit 1
+    fi
 else
     if [[ $host == lab2 ]]; then root=$root/P1A_P2B; fi
     p=$root/S12_PERIOD

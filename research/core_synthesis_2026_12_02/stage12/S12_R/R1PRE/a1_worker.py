@@ -6,6 +6,7 @@ import http.client
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import os
+import re
 from pathlib import Path
 import socket
 import ssl
@@ -34,6 +35,27 @@ def save(path, raw):
     tmp.replace(path)
 
 
+SHARE = "kuo GPU share: more than 2 other processes"
+GATE = re.compile(
+    r"host available memory (?:[0-9]|1[0-9]) GiB is below 20 GiB|"
+    r"GPU process gate: (?:[6-9]|[1-9]\d+) other compute processes already active; cap is 6|"
+    r"vLLM is present; S7 will not start or change its GPU policy")
+
+
+def resource_gate(job):
+    output = job/"output"
+    if not output.is_dir() or any(output.iterdir()):
+        return None
+    log = (job/"log").read_text()
+    if log == SHARE+"\n":
+        return SHARE
+    match = re.search(r'/encode_s7_tokens\.py", line \d+, in assert_runtime_gate\n'
+                      r'(?: +[^\n]*\n)*RuntimeError: (.+)\n?\Z', log)
+    if match and GATE.fullmatch(match[1]):
+        return match[1]
+    return None
+
+
 def run(host, sid, sha):
     if sid not in IDS:
         raise ValueError("outside A1")
@@ -43,13 +65,27 @@ def run(host, sid, sha):
         if digest((job/"input"/(sid+".npz")).read_bytes()) != sha:
             raise ValueError("input changed")
         if (job/"status").exists():
-            return
+            old = json.loads((job/"status").read_text())
+            if not old.get("gate"):
+                return
+            if (old["sha"] != sha or old["host"] != host or old["code"] != 1
+                    or old["gate"] != resource_gate(job)):
+                raise ValueError("invalid gate retry")
+            (job/"output").rmdir()
+            archive = job/str(old["start"])
+            archive.mkdir()
+            for name in ("log", "status"):
+                (job/name).rename(archive/name)
         save(HERE/"current", (sid+"\n").encode())
         start = time.time()
         with (job/"log").open("x") as log:
             code = subprocess.call(["bash", HERE/"a1_job.sh", host, sid],
                                    stdout=log, stderr=subprocess.STDOUT)
         info = dict(host=host, start=start, end=time.time(), code=code, sha=sha)
+        if code == 1:
+            reason = resource_gate(job)
+            if reason:
+                info["gate"] = reason
         save(job/"status", json.dumps(info).encode())
         save(HERE/"current", b"IDLE\n")
 
@@ -139,4 +175,8 @@ if __name__ == "__main__":
     elif sys.argv[1] == "health":
         print(request("health"))
     else:
-        run(*sys.argv[1:])
+        host, sid, sha = sys.argv[1:4]
+        run(host, sid, sha)
+        if len(sys.argv) == 5:
+            job = HERE/"jobs"/sid
+            save(job/("reply-"+str(int(sys.argv[4]))), (job/"status").read_bytes())
