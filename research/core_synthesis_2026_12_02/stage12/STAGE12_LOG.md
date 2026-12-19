@@ -574,3 +574,14 @@
   - 封包測試 12 項通過。
   - 結論同交件：主讀數 W480/S120 − B0 −2.862 pp [−5.312, −0.431]，粗尺度視野降為低優先；重啟條件見 REPORT。
 - **重算資料包 v5**：GitHub pre-release `s12-recompute-pack-v5-a13302da`（292.7 MB，SHA `4609a9e3…`，與 GitHub 記錄相符），內容是 LUNA8 的 owner_v3。`results/full_run.log` 的錯誤追蹤含主機帳號，改放遮蔽版，原檔 SHA 寫在 README。至此外審 9 §7(3) 要的 G60（v4）與 LUNA8（v5）都已公開。
+
+## 2026-12-19 PERIOD11（外審 PR #123 `0e1d2a9e` 的 RUN.md；主模型照做）
+- **執行**：PIN `0e1d2a9e`，lab `S12_PERIOD11_p11.pt1yIsTH`，與 MGH 共用 GPU。離線測試 6/6 通過，GPU 核對 SENTINEL OK（2.98×10⁻⁸）。共 2,112 組、162,624 張，約 45 分鐘，無中斷或續跑。`period11.npz` SHA `e6829a7d…6e5889`；PERIOD11 行 02:06:27Z 貼 [PR #123](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7858965416)，之後上傳 pre-release `s12-period11-e6829a7d`，GitHub 記錄的 SHA 相符。
+- **重播**：lab 用原環境（NumPy 1.26.4）跑 `summary11.py --verify-inputs` 通過，`summary11.json` SHA `052f9a6d…`。本機（NumPy 2.5.3、2.3.5）則在名冊核對停下：`design11.roster()` 用 `rng.uniform` 產生的 91 個週期值在 1.26 與 2.x 間差最後一位，名冊摘要變成 `a9e76467…`，不等於預期的 `690c9c5b…`。這是外審工具的跨 NumPy 版本重現缺陷，不影響 lab 產出；需回報外審。
+- **主判定（D：Nmix.QD − N12.QD，穩定 800 條）**：淨增 **+23/800（+2.875 pp），配對區塊 95% [+1.75, +4.00]**；救回拒答 23、拒答變錯答 1、正確改錯 0。負例防線通過（兩者都只有粉紅噪 1/64）。門檻是淨增 ≥24，**差 1 件，未達「支持跨層補位」**。進入新領域驗證的條件也未達：Nmix.QD 608/800 < 640（近界 261/320 ≥ 256）。
+- **描述**（不改判）：
+  - 讀法改進的效果大於加層：N12.H 460 → N12.Q 538 → N12.QD 585。
+  - 單層 N6.QD 有 638/800，近界 269，超過 Nmix 與 N12；但這是事後挑層，PLAN 禁止據此下結論，只能當下一輪的假說。
+  - 弱基頻：N12.QD 41/160 命中、77 件報半週期；Nmix 58；N6 66。低對比：N12.QD 64、Nmix 70、N6 92。
+  - 不能部署的上限：N3/N6/N9/N12 的聯集 642；嚴格獨中 N6 33 件，其餘 0–1 件。
+- 兩個檔案與 summary 留在本機 `tsrd-data/period11/`。
