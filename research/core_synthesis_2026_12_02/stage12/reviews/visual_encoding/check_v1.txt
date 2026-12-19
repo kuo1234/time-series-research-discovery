@@ -1,0 +1,37 @@
+n / eventful / events 100 77 749
+B0 hit / midpoint / half (%) 24.90856 1.35219 0.07639 R 39.99
+R1 hit / midpoint / half (%) 25.54425 1.6514 0.07639 R 41.77
+Q1 hit / midpoint / half (%) 41.61252 2.44314 0.0 R 89.06
+n / eventful / events 300 219 2063
+B0 hit / midpoint / half (%) 23.8986 0.68461 0.06845 R 39.2233
+R1 hit / midpoint / half (%) 24.30654 0.80235 0.06845 R 40.9167
+Q1 hit / midpoint / half (%) 38.81998 1.36369 0.0 R 88.59
+x30 views, min legal, affected IDs, views, over capacity 591977 6 94 32719 19989
+input SHA, SHA+cut, cross-group SHA 475 542 0
+views, candidates, K, F2 eligible 591977 465517 4935 303
+U, R, pressure U, R 947340 2864 1184400 4935
+K=1, aligned cut 155 58
+IDs above 5% / largest K/n (%) 41 25.0
+short-event weight in overall macro (%) 46.85575
+unreachable midpoints 58
+(0, inf) groups, ids, events 225 558 15054 hit / midpoint / half / reachable (%) [61.7394 56.2139 53.1383 97.4   ]
+(0, 60) groups, ids, events 120 219 13179 hit / midpoint / half / reachable (%) [50.2223 49.9172 50.0362 98.3191]
+(0, 1) groups, ids, events 48 66 11087 hit / midpoint / half / reachable (%) [48.305  48.305  48.305  99.8144]
+(1, 60) groups, ids, events 93 173 2092 hit / midpoint / half / reachable (%) [44.916  44.5224 44.676  97.9076]
+(60, 240) groups, ids, events 95 230 1081 hit / midpoint / half / reachable (%) [66.1742 59.87   59.87   95.2632]
+(240, inf) groups, ids, events 77 166 794 hit / midpoint / half / reachable (%) [ 77.7572  64.4073  53.3966 100.    ]
+synthetic V4 input [136,140), interpolation support [134, 135, 136, 137, 138, 139, 140, 141]
+n, K, picks at gap 120 and 480 77 1 [5400] [5400]
+n, K, picks at gap 120 and 480 101 2 [5400, 5520] [5400, 5880]
+cut, n, K 4800 77 1
+reverse60 max abs / count over 1e-12 1.1102230246251565e-16 0
+mean60 max abs / count over 1e-12 2.220446049250313e-16 0
+coarse16 max abs / count over 1e-12 0.0029098901824164414 77
+swap max abs / count over 1e-12 0.018814880147367263 77
+cut, n, K 4801 76 1
+reverse60 max abs / count over 1e-12 0.003042032355837998 76
+mean60 max abs / count over 1e-12 0.0021036703088868625 76
+coarse16 max abs / count over 1e-12 0.0035618324556589975 76
+swap max abs / count over 1e-12 0.01777934585789598 76
+60 phases, largest residual after two-piece mean 3.3306690738754696e-16
+PASS: published ledgers and deterministic CPU fixtures only. No V4 inference.
