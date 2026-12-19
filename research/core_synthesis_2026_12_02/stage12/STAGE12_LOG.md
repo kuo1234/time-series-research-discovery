@@ -600,3 +600,20 @@
   - LOCK 為 `c0e725ce9b01e537d8de30fbd2d29dc9a54d8ef1040c02caa2b03c1a8c533d27`（N 3840），03:02Z 貼 [PR #123](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7859725297)。貼出後才啟動 `run`，第一次抽樣保留，沒有重抽。
   - smoke 與正式兩次 SENTINEL OK（2.98×10⁻⁸），約每 44 秒 32 條，預估 85–90 分鐘。與 MGH 共用 lab GPU。
   - Mac 背景程序會在完成後自動處理：核對 SHA、貼 RESULT 行，並把 `period12.npz`、`.sha256`、`.lock` 上傳成 pre-release `s12-period12-<SHA 前 8 碼>`。主模型不自行評分，等兩筆承諾都完成才重播 `summary12.py`。
+- **PERIOD12 完成（首次完成，無中斷或續跑）**：
+  - RESULT 行 04:27:40Z 貼 [PR #123](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7860824325)。`period12.npz` SHA `e420c595…0f2114b`（98,494,077 bytes）。
+  - pre-release `s12-period12-e420c595` 含 npz、sha256、lock 三檔，GitHub 記錄的 SHA 都相符。
+  - 主模型在 lab 原環境（NumPy 1.26.4）跑 `summary12.py … --verify-inputs`，通過；`summary12.json` SHA `1400033d…`，副本在本機 `tsrd-data/period12/`。
+- **主判定（N6.new − N12.new，穩定 1,600 條）：`pass` false、`advance` false。**
+  - 相對收益通過：1,524 對 1,410，淨增 **+114（+7.125 pp），區塊 95% [+5.75, +8.50]**。得 134（補拒答 96、改正錯答 38）、失 20（全是命中變錯答）。
+  - 每類負例通過（各 ≤2/128）。
+  - **負例總數未過**：N6.new 誤開 7/1,024，N12.new 4/1,024，規則要求不高於參照。這是唯一不過的相對條件。
+  - 其餘 advance 條件：整體 1,524 ≥ 1,280、近界 629 ≥ 512、強諧波 253/256，都通過。真半週期命中 122/128 剛好達標，但**誤翻倍 6/128 > 3**，不過。
+- **次判定（odd.N9 − N6.new）**：主判定未 advance，所以沒有資格。描述：淨 −6（−0.375 pp）[−1.125, +0.375]，真半週期控制也不過。
+- **描述**（不改判）：
+  - 換讀法的效果：N12 從 QD 1,186 到 new 1,410；N6 從 1,290 到 1,524。換層的效果：QD 下 +104，new 下 +114。交互作用 +0.625 pp [−0.56, +1.81]，可視為兩者相加。
+  - N6 各階段：Q 1,281 → base 1,387 → new 1,524。誤開在 base 階段由 3 升為 7。
+  - N12.new 在真半週期上誤翻倍 72/128；N6.new 只有 6。
+  - 舊讀法（QD）的聯集中，N6 獨中 62 條。
+  - 多義類的作答：N6.new 相位重置 109/128、窄頻振盪 19，高於 N12.new 的 106、7。
+- **結論**：N6 新讀法在合成穩定組有大幅相對收益，但事前負例與翻倍控制兩項未過。照 PLAN §5.2，不進入新領域驗證；N6 單層讀出列為待外審判斷的主要假說，次比較 N9 無正向證據。
