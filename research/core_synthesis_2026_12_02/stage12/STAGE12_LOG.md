@@ -568,3 +568,9 @@
 - **結果**：有事件 449 條、216 組。W480/S120−B0 組等權 −2.862 pp [−5.312, −0.431]；S240/S120−B0 −1.542 [−3.523, +0.110]；同 stride 直接診斷 W480/S120−S240/S120 −1.320 [−3.917, +1.357]。排除 9 條後 441 條／209 組：W480/S120−B0 −2.320 [−4.680, +0.040]、S240/S120−B0 −1.594 [−3.696, +0.175]。依凍結規則，主方向降為低優先；不作永久 NO-GO。
 - **v3 重算包**：kuo `~/explore_2612/S12_LUNA8/owner_v3/` 及 `owner_v3.tar.gz`；2,739 檔／504,261,239 bytes，tar.gz 293,226,858 bytes，SHA-256 `eda0b7bc733a352eb007af5b0cdf85a3de0c9a0d48749163046d780fc11c128e`；`SHA256SUMS` SHA `d6d11c5f6d7236d403cee29244a1dfcce8f595d0818d562dc74e8f6d802a86e9`。含逐點分數、coverage／合法參考遮罩、起點、references、逐條 sidecar、完整程式與輸入／輸出指紋、環境快照及 9 條排除敏感度，不含原始標籤／事件邊界。`PACKAGE_CHECK_PASS files=2739 scores=1350`；執行環境快照註明為打包主機資訊，不代表計分啟動時環境。
 - 詳見 `S12_R/LUNA8/REPORT.md`、`SELF_REVIEW.md`；`PLAN.md`、`S12_FUSE/V/` 未動。
+- **主模型註記（LUNA8）**：上一節〈LUNA8 E0 全量重算、表格恢復與 v3 封包〉由 luna 在 `a13302da` 代寫，違反「`STAGE12_LOG.md` 只由主模型編輯」的規則。主模型核對內容後保留，未改動。核對結果：
+  - kuo 上用研究分支版 `tables.py --check --data-dir full` 得 `TABLES_MATCH`（本機沒有 `full/`，所以顯示 mismatch）。
+  - `series_metrics.csv`、`summary.json`、`owner_v3.tar.gz` 的 SHA 都與該節相同。
+  - 封包測試 12 項通過。
+  - 結論同交件：主讀數 W480/S120 − B0 −2.862 pp [−5.312, −0.431]，粗尺度視野降為低優先；重啟條件見 REPORT。
+- **重算資料包 v5**：GitHub pre-release `s12-recompute-pack-v5-a13302da`（292.7 MB，SHA `4609a9e3…`，與 GitHub 記錄相符），內容是 LUNA8 的 owner_v3。`results/full_run.log` 的錯誤追蹤含主機帳號，改放遮蔽版，原檔 SHA 寫在 README。至此外審 9 §7(3) 要的 G60（v4）與 LUNA8（v5）都已公開。
