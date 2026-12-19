@@ -617,3 +617,15 @@
   - 舊讀法（QD）的聯集中，N6 獨中 62 條。
   - 多義類的作答：N6.new 相位重置 109/128、窄頻振盪 19，高於 N12.new 的 106、7。
 - **結論**：N6 新讀法在合成穩定組有大幅相對收益，但事前負例與翻倍控制兩項未過。照 PLAN §5.2，不進入新領域驗證；N6 單層讀出列為待外審判斷的主要假說，次比較 N9 無正向證據。
+
+## 2026-12-19 MGH A1 B2 鎖定（主模型，PREREG_S12_R1_MGH §4.2 第 2 步）
+- **鎖定時間**：2026-12-19T15:58:33+0800，操作者為主模型。交件提交 `1546461b`（R1PRE）。
+- **SHA**：
+  - `manifest.json` `ca9cc03fcd5fae376d94b4181962c41d4f3c75a8c21954086694dcf9eb9c3a76`（研究分支與 lab `A1/B2/batch/manifest.json` 位元組相同）
+  - lab `A1/B2/complete` `84f5320038feb6f1ed96bd58b446c14f17b21cfb65569004849ec4ceafed8bbc`
+  - `ready.json` `cd3660a7604c94b7c946060ea5929f4a463bbe3566c44c7e2538b1a2ad3d4ccf`
+- **回讀核對**：主模型用 `git archive 1546461b` 取出 R1PRE 程式與 A1，放到 lab 的 `checkB2/`。
+  - `verify_batch.py B2 --scores`：100 人全部相符，排除 0。lab2 39、lab 34、kuo 27，共 20,461.7 秒。
+  - 外審 10 的 `check_batch.py`（`dcaf25ec…`）`--scores` 同時核對 B1、B2：排程 994 筆、2,982 個摘要、3 × 100；兩批的 NPZ 與後設資料都是 100 ok，沒有重複輸入；B1 的 complete 與 ready SHA 和鎖定時相同。
+  - lab2 有兩人被資源閘門退回，改由 kuo 計分：一次是可用記憶體不足，一次是 GPU 程序數超過上限。兩次都沒有部分輸出，見交件 README。
+- 這筆紀錄推送之前，主機上除了 B1 之外沒有任何 MGH 標註檔。推送之後，主模型才只下載 B2 的 100 個 `-arousal.mat`，並核對 `expected.csv` 的 SHA。B2 只作描述。
