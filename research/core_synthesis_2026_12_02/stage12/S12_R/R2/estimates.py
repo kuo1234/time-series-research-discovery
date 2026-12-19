@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 import csv
 from pathlib import Path
 import numpy as np
+from tables import combined
 
 ROOT = Path(__file__).resolve().parent
 G2 = "G7f61bb3c10e6"
@@ -38,14 +39,12 @@ def estimate(rows, unit, value, base):
 
 
 def generate():
-    with (ROOT/"series.csv").open() as f:
-        data = list(csv.DictReader(f))
+    data = combined()
     base = {r["id"]: r for r in data if r["system"] == "B0"}
-    arms = ARMS[:2] if len(data)==1677 else ARMS
-    assert len(data) == 559*(1+len(arms)) and len(base) == 559
+    assert len(data) == 559*(1+len(ARMS)) and len(base) == 559
     assert len({r["group"] for r in base.values()}) == 226
     assert len({(r["sha"], r["group"]) for r in base.values()}) == len({r["sha"] for r in base.values()})
-    for arm in arms:
+    for arm in ARMS:
         allrows = [r for r in data if r["system"] == arm]
         assert len(allrows) == len(base) and {r["id"] for r in allrows} == set(base)
         for pool in ("E0", "ALL", "E1"):

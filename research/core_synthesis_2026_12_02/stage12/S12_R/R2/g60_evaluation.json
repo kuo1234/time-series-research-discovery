@@ -1,0 +1,120 @@
+{
+  "code": {
+    "engine.py": "f72dfd4c57f2921a7cdbba2c63f882240ac025c8c37e0ef945cd52658f5b8b71",
+    "eval_part_v.py": "0cab3bf7c7486e1fe226c14551fef6ede07d02cd94ffe3c9b05a76ad4a5aedb0",
+    "identity.py": "c191f475d1a4db5e0461cfaba68778f8075dc62b146f05949c40917c7fcba206",
+    "preprocessing_id.py": "d2ba190de0db318671f51b459aa7c199ef49a65e292922e36c57440554ff44d1",
+    "redraw.py": "c8ba71987f25dcccbc6b8bd64dc5afe0f0695f2cd44a9314ce841dd31fa44209",
+    "run_cpu.py": "a62b0027c8421619035a1e44c53bc67a2330c9c9b7bb23705aa45cd763fd7540",
+    "run_gpu.py": "790bbbf7525152976df38e5af752d159c7769dcba5b2ead64da02a8792f4a9cf",
+    "run_part_v.py": "086bf42dbc2ba5fc5bdbe9a9aa36515bd7262c2245d91413c06aaf8534412e3c",
+    "s4_metrics.py": "accf58f95992c389a9af1653f9a59bc512613894aa754518c12f65b93302020e",
+    "xlib.py": "0fe2619198fbbf9bfdbc84ea46fc60038b3e4189fb452d3cb1d7e28326c6e539"
+  },
+  "code_sha": "0f88e840147dc54edb6697911044e5632d877dbdf06cf5276330d11978254d53",
+  "entrypoint": "evaluate.py",
+  "entrypoint_sha": "b86f4f3dbc383613f0f90be54cc063d4919468af23e368480a908a7a83a83dec",
+  "lab2_runtime": {
+    "blas": [
+      {
+        "architecture": "Haswell",
+        "filepath": "/home/p76141495/explore_2612/P1A_P2B/S7_SRC_RERUN/venv/lib/python3.12/site-packages/numpy.libs/libopenblas64_p-r0-0cf96a72.3.23.dev.so",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libopenblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.23.dev"
+      },
+      {
+        "architecture": "Haswell",
+        "filepath": "/home/p76141495/explore_2612/P1A_P2B/S7_SRC_RERUN/venv/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-b75cc656.so",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.29.dev"
+      }
+    ],
+    "environment": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_CORETYPE": null,
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "host": "USCC-Lab",
+    "numpy": "1.26.4",
+    "scipy": "1.16.3"
+  },
+  "parameters": {
+    "arms": [
+      "B0",
+      "G60/mean",
+      "G60/max"
+    ],
+    "bootstrap_draws": 10000,
+    "bootstrap_unit": "source group",
+    "budget": "ceil(candidates/100)",
+    "calibration": "SHORT finite prefix median/IQR; B0 fallback",
+    "cohort": "E0+E1",
+    "event": "any overlap",
+    "grid_start": "train_end",
+    "mean_weight": 0.5,
+    "metrics": [
+      "event_recall",
+      "AUC-PR",
+      "VUS-PR"
+    ],
+    "nms_min_distance": 120,
+    "p99": "strictly greater on normal test points",
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "pooling": "direct float64 mean",
+    "render_stride": 15,
+    "render_width": 60,
+    "right_edge": "60*floor(T/60)",
+    "seed": 202712161000,
+    "short_max": 60,
+    "stride": 60,
+    "tail": "append T-W if off-grid",
+    "tie": "early",
+    "window": 240
+  },
+  "provenance_sha": "59b457f3d5f58cf63b568824f83f7e88b0d1c095cf98120d51ad447ca50249b9",
+  "runtime": {
+    "blas": [
+      {
+        "architecture": "Haswell",
+        "filepath": "/home/p76141495/explore_2612/S7_SRC_RERUN/venv/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-b75cc656.so",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.29.dev"
+      },
+      {
+        "architecture": "Zen",
+        "filepath": "/home/p76141495/explore_2612/S7_SRC_RERUN/venv/lib/python3.12/site-packages/numpy.libs/libopenblas64_p-r0-0cf96a72.3.23.dev.so",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libopenblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.23.dev"
+      }
+    ],
+    "environment": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_CORETYPE": null,
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "host": "uscc-lab",
+    "numpy": "1.26.4",
+    "scipy": "1.16.3"
+  }
+}
