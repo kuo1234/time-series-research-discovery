@@ -544,3 +544,12 @@
 - **PERIOD10 兩包公開**：Owner 指示「直接上傳」，所以不照 RUN.md 的私下交付建議。上傳前檢查過，兩包不含主機路徑、帳號、IP、原始 ECG、header、標記檔或金鑰。GitHub pre-release `s12-period10-ludb-d664afb2`，兩個資產的 SHA 與鎖定和開標時相同；release 說明附 LUDB 的 ODC-By 出處。
 - **R1PRE 壓測收尾（`9ffb15d7`；主模型重跑 `tables.py --check` 通過；`stress_tables.py --check` 要先取回各主機的 NPZ，主模型未重跑）**：kuo `stress3` 改用研究版載入器後通過，三機的載入器與權重 SHA 一致。跨機 B0、OM 最大差 8.34×10⁻⁷、2.48×10⁻⁵，五套選窗相同。300 人三機純計分估計 22.13 小時，不含讓給審查者工作的等待。MGH 下載約每人 90 秒（約 135 MB／人），B1 已取 15 人。
 - **MGH 下載卡住後修正（`93e7b30e`）**：13:40:27Z 起，`fetch_a1.py` 卡在 B1 第 17 人的 `.mat` 讀取，沒有逾時，約 40 分鐘無進度。心跳檢查發現後由 R1PRE 修正：改四路並行下載，socket 逾時 60 秒、單檔上限 300 秒，逾時清掉暫存重試，從既有 audit 續跑，已完成的不重做。kuo 改為逐人領件計分。另外，舊的 15 份 audit 存有 header 原文；查過只有訊號規格。新 audit 不存原文，公開輸出採欄位白名單。
+
+## 2026-12-19 MGH A1 B1 鎖定（主模型，PREREG_S12_R1_MGH §4.2 第 2 步）
+- **鎖定時間**：2026-12-19T09:22:52+0800，操作者為主模型。交件提交 `ac913a21`（R1PRE）。
+- **SHA**：
+  - `manifest.json` `1b4b0390994044416d622cc5fa04e83670801be467e6c0d7722256dafb5c91fc`（研究分支與 lab `A1/B1/batch/manifest.json` 位元組相同）
+  - lab `A1/B1/complete` `3a321c1b161e2848ca15bb154226ea46e05b3b6637e847018b7eae859509a94c`
+  - `ready.json` `c8399b809a3b786a125f5558007f695ce6b901c8c4582c9662513215e9b6c97d`
+- **回讀核對**：主模型用 `git archive ac913a21` 取出的 R1PRE 程式在 lab 跑 `verify_batch.py B1 --scores`，100 人全數相符（kuo 46、lab2 31、lab 23，排除 0），首人開始至末人結束 35,407.8 秒。外審 10 的 `check_batch.py`（SHA `dcaf25ec…`）`--scores`：`A1/LOCK` 四檔相符；排程 994 筆、2,982 個摘要、3 × 100；B1 的 NPZ 與後設資料 100 人都是 ok。
+- 這筆紀錄推送之前，沒有任何 MGH 標註檔在本機或主機上。推送之後，主模型才只下載 B1 的 100 個 `-arousal.mat`，核對 `expected.csv` 的 SHA。B1 只作描述。
