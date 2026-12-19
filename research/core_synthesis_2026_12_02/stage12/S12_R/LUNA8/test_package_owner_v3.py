@@ -1,4 +1,5 @@
 import numpy as np
+from tables import _validate_event_recall
 
 from package_owner_v3 import (
     _score_artifact,
@@ -13,7 +14,48 @@ from package_owner_v3 import (
     summarize_legal_reference_counts,
     verify_input_identity,
     verify_legal_reference_audit,
+    verify_run_identity,
 )
+
+
+def test_empty_recall_is_valid_only_for_series_without_events():
+    _validate_event_recall({
+        "id": "no-events", "system": "B0", "events": "0",
+        "event_hits": "0", "event_recall": "",
+    })
+    _validate_event_recall({
+        "id": "with-events", "system": "B0", "events": "2",
+        "event_hits": "1", "event_recall": "0.5",
+    })
+    try:
+        _validate_event_recall({
+            "id": "no-events", "system": "B0", "events": "0",
+            "event_hits": "0", "event_recall": "0",
+        })
+    except ValueError as exc:
+        assert "recall should be blank" in str(exc)
+    else:
+        raise AssertionError("no-event recall must remain blank")
+
+
+def test_packager_accepts_only_documented_tables_only_recovery():
+    original = {"source_sha256": {"runner.py": "runner", "tables.py": "old"}}
+    recovered = {"source_sha256": {"runner.py": "runner", "tables.py": "new"}}
+    recovery = {
+        "kind": "tables_only", "scope": "tables.py",
+        "original_sha256": "old", "recovered_sha256": "new",
+        "scoring_rerun": False, "label_evaluation_rerun": False,
+    }
+    verify_run_identity(recovered, original, recovery)
+    try:
+        verify_run_identity(
+            {"source_sha256": {"runner.py": "changed", "tables.py": "new"}},
+            original, recovery,
+        )
+    except ValueError as exc:
+        assert "only the tables.py fingerprint" in str(exc)
+    else:
+        raise AssertionError("recovery must refuse unrelated run-code changes")
 
 
 def test_right_edge_geometry_keeps_zero_legal_queries_visible():
@@ -173,11 +215,15 @@ def test_package_allowlist_rejects_event_boundaries_and_unknown_label_files():
         "sensitivity_metrics.csv",
         "results/series_metrics.csv",
         "points/0123456789abcdef01234567/W480_S120.npz",
+        "source/cost_trial.py",
+        "source/encoder.py",
+        "source/metadata.csv",
     }
     _validate_package_roster(accepted)
     for leaked in (
         "results/event_hits.csv", "points/labels.npz", "labels.csv",
         "sensitivity_bootstrap_indices_n999.u16le",
+        "source/cost_metadata.csv",
     ):
         try:
             _validate_package_roster(accepted | {leaked})
@@ -192,6 +238,8 @@ def test_package_allowlist_rejects_event_boundaries_and_unknown_label_files():
 
 
 if __name__ == "__main__":
+    test_empty_recall_is_valid_only_for_series_without_events()
+    test_packager_accepts_only_documented_tables_only_recovery()
     test_right_edge_geometry_keeps_zero_legal_queries_visible()
     test_sampled_reference_counts_match_distance_rule()
     test_legal_reference_audit_is_derived_from_each_series_geometry()

@@ -52,6 +52,32 @@ def verify_input_identity(sid, expected_sha, actual_sha):
         raise ValueError(f"{sid}: current unlabeled input SHA differs from scored run")
 
 
+def verify_run_identity(current, expected, recovery=None):
+    if current == expected:
+        return
+    if (
+        not recovery
+        or recovery.get("kind") != "tables_only"
+        or recovery.get("scope") != "tables.py"
+        or recovery.get("scoring_rerun") is not False
+        or recovery.get("label_evaluation_rerun") is not False
+    ):
+        raise ValueError("current runtime source identity differs from the scored run")
+
+    current_sources = current.get("source_sha256", {})
+    expected_sources = expected.get("source_sha256", {})
+    if (
+        current_sources.get("tables.py") != recovery.get("recovered_sha256")
+        or expected_sources.get("tables.py") != recovery.get("original_sha256")
+        or {**current, "source_sha256": {
+            key: value for key, value in current_sources.items() if key != "tables.py"
+        }} != {**expected, "source_sha256": {
+            key: value for key, value in expected_sources.items() if key != "tables.py"
+        }}
+    ):
+        raise ValueError("post-run recovery may change only the tables.py fingerprint")
+
+
 def legal_reference_counts(starts, width, reference_ids):
     starts = np.asarray(starts, dtype=np.int64)
     reference_starts = starts[np.asarray(reference_ids, dtype=np.int64)]
@@ -324,12 +350,14 @@ def build(work: Path, output: Path, archive: Path):
         runner.base.metadata_rows(), full_status["run_identity"]["weights_sha256"],
         runtime[1], runtime[2], runtime[3], runtime[4], runtime[5],
     )
-    if current_identity != full_status["run_identity"]:
-        raise ValueError("current runtime source identity differs from the scored run")
+    table_recovery = full_status.get("post_run_recovery")
+    verify_run_identity(current_identity, full_status["run_identity"], table_recovery)
     _, _, _, b0, L, _, _ = runtime
     source_paths = _source_paths(runner, runtime)
     for role, path in source_paths.items():
         expected = full_status["run_identity"]["source_sha256"].get(role)
+        if role == "tables.py" and table_recovery:
+            expected = table_recovery["recovered_sha256"]
         actual = sha_file(path)
         if role in full_status["run_identity"]["source_sha256"] and expected != actual:
             raise ValueError(f"run source changed: {role} {actual} != {expected}")
@@ -551,10 +579,10 @@ def build(work: Path, output: Path, archive: Path):
     _copy(runner.base.METADATA, output / "metadata.csv")
     _copy(runner.base.EVAL_METADATA, output / "evaluation_metadata.csv")
     for role, source in source_paths.items():
-        _copy(source, output / "source" / source.name)
+        _copy(source, output / "source" / role)
     source_map = {
         role: {
-            "file": f"source/{path.name}",
+            "file": f"source/{role}",
             "sha256": sha_file(path),
         }
         for role, path in source_paths.items()
@@ -562,6 +590,7 @@ def build(work: Path, output: Path, archive: Path):
     (output / "code.json").write_text(
         json.dumps({
             "run_identity": full_status["run_identity"],
+            "artifact_identity": current_identity,
             "sources": source_map,
             "package_builder_sha256": sha_file(Path(__file__)),
         }, sort_keys=True, indent=2) + "\n"
@@ -586,6 +615,7 @@ def build(work: Path, output: Path, archive: Path):
             "sensitivity_metrics_are_aggregate_event_hit_counts": True,
             "reference_review": "review9 §5 items 5-6",
             "geometry_totals": aggregates,
+            "post_run_recovery": table_recovery,
         }, sort_keys=True, indent=2) + "\n"
     )
     _write_sums(output)
@@ -739,6 +769,9 @@ def check(root: Path):
         raise ValueError("unexpected package schema or label policy")
     code = json.loads((root / "code.json").read_text())
     full_status = json.loads((root / "results/full_status.json").read_text())
+    recovery = full_status.get("post_run_recovery")
+    if package.get("post_run_recovery") != recovery:
+        raise ValueError("package recovery record differs from completed-run status")
     copied_result_map = {
         "scores_manifest.csv": root / "scores_manifest.csv",
         "series_metrics.csv": root / "results/series_metrics.csv",
@@ -756,6 +789,8 @@ def check(root: Path):
     run_identity = code["run_identity"]
     if run_identity != full_status["run_identity"]:
         raise ValueError("packaged code identity differs from the completed run")
+    artifact_identity = code.get("artifact_identity")
+    verify_run_identity(artifact_identity, run_identity, recovery)
     sources = code["sources"]
     for role, record in sources.items():
         if (
@@ -764,6 +799,8 @@ def check(root: Path):
         ):
             raise ValueError(f"packaged source record mismatch: {role}")
     for role, expected in run_identity["source_sha256"].items():
+        if role == "tables.py" and recovery:
+            expected = recovery["recovered_sha256"]
         record = sources.get(role)
         if (
             record is None
@@ -923,7 +960,7 @@ def check(root: Path):
         raise ValueError("score package geometry totals do not match the frozen cohort")
     execution = json.loads((root / "execution.json").read_text())
     if (
-        execution.get("run_identity_source_sha256") != run_identity["source_sha256"]
+        execution.get("run_identity_source_sha256") != artifact_identity["source_sha256"]
         or execution.get("capture_scope")
         != "packaging-host snapshot only; scoring-host identity was not captured at launch"
         or execution.get("scoring_launch_record") != json.loads(

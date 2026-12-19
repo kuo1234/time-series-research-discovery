@@ -81,6 +81,18 @@ def _same_number(actual, expected, label):
         raise ValueError(f"{label}: summary differs from CSV/bootstrap reconstruction")
 
 
+def _validate_event_recall(row):
+    events = int(row["events"])
+    if events > 0:
+        _same_number(
+            float(row["event_recall"]),
+            int(row["event_hits"]) / events,
+            f"{row['id']}/{row['system']} recall",
+        )
+    elif row["event_recall"]:
+        raise ValueError(f"{row['id']}/{row['system']}: recall should be blank")
+
+
 def _check_paired(summary, metrics, data_dir):
     by_system_id = {(row["system"], row["id"]): row for row in metrics}
     group_deltas = {}
@@ -202,14 +214,7 @@ def render(data_dir):
         hits = sum(int(event[row["system"]]) for event in series_events)
         if hits != int(row["event_hits"]):
             raise ValueError(f"{row['id']}/{row['system']}: event hit count mismatch")
-        if row["events"]:
-            _same_number(
-                float(row["event_recall"]),
-                int(row["event_hits"]) / int(row["events"]),
-                f"{row['id']}/{row['system']} recall",
-            )
-        elif row["event_recall"]:
-            raise ValueError(f"{row['id']}/{row['system']}: recall should be blank")
+        _validate_event_recall(row)
     eventful = [row for row in metrics if row["system"] == "B0" and int(row["events"]) > 0]
     if (
         summary.get("eventful_series") != len(eventful)
