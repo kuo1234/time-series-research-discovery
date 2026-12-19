@@ -1,0 +1,21 @@
+{
+  "batch": "B2",
+  "elapsed_seconds": 20461.718,
+  "excluded": {},
+  "files": {
+    "audit.json": "6ce482a700c5545145b3c4e350f0dbd37235bf374820889054c602beefc4f431",
+    "hashes.json": "5ce6175359019ba8f858d917f6f0223616abb02b5b16245ef5a7f83f16d3d195",
+    "manifest.json": "ca9cc03fcd5fae376d94b4181962c41d4f3c75a8c21954086694dcf9eb9c3a76"
+  },
+  "hash_format": "SHA-256 of ndarray.tobytes(order='C')",
+  "hosts": {
+    "kuo": 27,
+    "lab": 34,
+    "lab2": 39
+  },
+  "included": 100,
+  "inclusion_sha": "30b0450150477b62ebb815b954a2326f00ada5f9e9d720bf32fceb12d152c5f7",
+  "lab_path": "lab:~/explore_2612/S12_R1PRE/A1/B2/batch/",
+  "npz": "<id>.npz",
+  "order_sha": "696056ceb1b60f68ea2d8daa655976fa8cbdbd8669715319b6a10b71f7c67356"
+}
