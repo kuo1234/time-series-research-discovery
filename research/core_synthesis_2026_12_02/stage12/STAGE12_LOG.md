@@ -734,3 +734,10 @@
 - **程式**：外審 PR 分支 `23d2d75e` 的 `stage12/reviews/visual_encoding/explore_1219/`，以 `git archive` 取到 kuo `~/explore_2612/S12_REFINE_1219/explore_1219/`。`paper_refine.py`、`refine.py`、`replay.py` 的 SHA-256 與 Git 物件相符：`043c8fb3…`、`af21bec5…`、`16b64753…`。
 - **執行**：在 `~/explore_2612/S12_PAPER11` 用原 venv（Python 3.12.3、NumPy 1.26.4、pandas 2.3.3），只用 CPU、單執行緒，14:51:27–14:51:29Z，耗時 1.46 秒，最大 RSS 185 MiB，rc=0。執行前 PAPER11 的 `SHA256SUMS` 核對通過，`paper_refine.csv` 原本不存在。程式內建的檢查全部通過：492 條 B0／V3／V4 點分 SHA、標註長度與件數、mean／excess 入選窗及順序。沒有重新編碼，也沒有改動任何既有檔案。
 - **輸出**：`paper_refine.csv`，8,856 列、492 個鍵，SHA-256 `87dccfa0251ad5bf35a65b48881e4a1e9b8140c2faca8a4eef7ea92c6a75c742`。已附到 pre-release `s12-explore-20261219-af5fbf82`，重新下載後核對一致。主模型不做判讀，交外審分析。
+
+## 2026-12-19 外審 `c84b7243` V3 四讀出（L／G／H／S），PAPER11 原機執行（主模型照 RUN.md）
+- **程式與執行**：`git archive c84b7243` 取出 `v3_readout/` 到 kuo，逐檔 blob 雜湊與 Git 一致。依序執行 `check`（15:28:12–14Z，`CHECKED 492 pilot 12`）、`pilot`（`PILOT 12`，L 與舊點分逐點相同）、`encode`（`ENCODED 492`）、`finish`（`COMPLETE`），15:36:03Z 完成。單一 GPU 程序，顯存約 2.9 GiB，沒有中斷或重跑。舊 PAPER11 目錄唯讀，輸出在 `~/explore_2612/S12_V3_READOUT_1219/`（49 MB，含 `local/` 網格快取，留在原機）。
+- **回傳**：`v3_readout.zip` SHA-256 `86bdfbf352e21662bdefcd898c94bc5d4a8ec0654e01d2220150289864f50ac5`，內含九個檔案。內層 `SHA256SUMS` 核對通過，各表列數符合 RUN.md（series 8,856、events 7,047、anchors 2,177、hashes 492、per_alpha 198、contrasts 45）。內容掃描沒有路徑、帳號或 IP。已附到 pre-release `s12-explore-20261219-af5fbf82`，重新下載後核對一致。
+- **主比較**（11 組平均 F1-max，pp，序列配對 10,000 次）：**H − L +4.39 [+1.93, +7.62]**，H 57.37%、L 52.98%。H − S +1.50 [−0.93, +4.47]；H − G −0.32 [−2.62, +1.89]；G − L +4.70 [+1.19, +8.89]。H − B0 −5.31 [−9.50, −2.39]；H − ORIG −2.67 [−6.75, +2.60]。Yahoo 的 H − L 為 +12.48，非 Yahoo −0.24 [−3.89, +4.77]。
+- **α=0.1 診斷**：FP 由 L 3,151 降到 H 1,701（G 1,323、B0 974），TP 1,476 → 1,470。H 相對 L：單點的區間命中失 81、增 138，峰命中失 24、增 6；2–60 點的區間命中失 9、增 5，峰命中失 16、增 7。
+- **判讀交外審**。主模型僅記錄：H 改善了 V3，但 G 單獨表現與 H 相當，H − S 區間跨零；H 仍低於 B0；短事件的峰位置有淨損失。全部資料已曝光，屬探索。
