@@ -1,14 +1,18 @@
 """Value-only GPU prediction. Supply a separate WORK for each batch."""
 
 import argparse
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from itertools import islice
+import multiprocessing as mp
+from multiprocessing.connection import wait
 import os
 from pathlib import Path
 import platform
 import re
 import subprocess
 import sys
-import tempfile
 from time import monotonic
 
 for var in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
@@ -39,7 +43,7 @@ def cuda_setup():
     assert torch.get_default_dtype() == torch.float32
 
 
-def config(args, roster):
+def config(args, roster, device_name, driver):
     font = Path(font_manager.findfont(font_manager.FontProperties()))
     code = scores.code_hashes()
     if args.impl_sha and not re.fullmatch("[0-9a-f]{40}(?:[0-9a-f]{24})?", args.impl_sha):
@@ -48,10 +52,8 @@ def config(args, roster):
         plan_sha=scores.PLAN_SHA, impl_sha=args.impl_sha or scores.sha(scores.dump(code)),
         batch=args.cohort, seed=cohorts.SEEDS[args.cohort], window=240, stride=60,
         batch_size=args.batch, views=["full", "v3"], dtype="float32", tf32=False,
-        memory_fraction=0.25, device=args.device, device_name=torch.cuda.get_device_name(0),
-        cuda=torch.version.cuda, driver=subprocess.check_output(
-            ["nvidia-smi", "--query-gpu=driver_version", "--format=csv,noheader", "-i", "0"],
-            text=True).strip(),
+        memory_fraction=0.25, workers=args.workers, device=args.device, device_name=device_name,
+        cuda=torch.version.cuda, driver=driver,
         python=platform.python_version(), architecture=platform.machine(),
         packages={m.__name__: str(m.__version__) for m in (torch, np, scipy, pd, matplotlib)},
         backend=matplotlib.get_backend(), font=font.name, font_sha256=scores.digest(font),
@@ -80,17 +82,94 @@ def log(work, event, **fields):
     print(scores.dump(row).decode().strip(), flush=True)
 
 
+def full(z):
+    # Same Agg figure, axes, margins and data limits as s4.render_views.
+    # Reuse the Line2D; clearing and recreating axes dominates full-view drawing.
+    fig = encode.Figure(figsize=(2.4, 2.4), dpi=100)
+    canvas = encode.FigureCanvasAgg(fig)
+    ax = fig.add_axes([0, 0, 1, 1])
+    line, = ax.plot([], [], linestyle="-", linewidth=1, marker="*", markersize=0.1, color="black")
+    ax.set(ylim=(0, 1), xticks=[], yticks=[])
+    ax.margins(0, 0)
+    for s in range(0, len(z)-239, 60):
+        line.set_data(np.arange(s, s+240, dtype=float), z[s:s+240])
+        ax.set_xlim(s, s+239)
+        canvas.draw()
+        yield np.asarray(canvas.buffer_rgba())[:, :, :3].transpose(2, 0, 1).astype("f") / 255
+
+
+def render(images, n):
+    return np.ascontiguousarray(np.stack(list(islice(images, n))))
+
+
+def tokens(images, windows, batch, weights, renderer):
+    out = np.empty((windows, 225, 896), dtype="f")
+    pending = renderer.submit(render, images, min(batch, windows))
+    for i in range(0, windows, batch):
+        a = pending.result()
+        if i + batch < windows:
+            pending = renderer.submit(render, images, min(batch, windows-i-batch))
+        out[i:i+batch] = encode.tokens(torch.from_numpy(a).to("cuda"), weights).cpu().numpy()
+    return out
+
+
 @torch.inference_mode()
+def project(raw, T, eu, v3):
+    return scores.project(raw, len(raw), T, eu, v3)
+
+
+@torch.inference_mode()
+def worker(args, jobs, pipe, device_name):
+    current = jobs[0][0]
+    try:
+        cuda_setup()
+        assert torch.cuda.get_device_name(0) == device_name
+        eu = trial.load_eu(args.eu)
+        weights = encode.load(args.model, args.device)
+        assert all(v.dtype == torch.float32 for v in weights.values() if v.is_floating_point())
+        pending = deque()
+
+        def finish():
+            nonlocal current
+            current, m, start, encoded, a, b = pending.popleft()
+            scores.store(args.work, m, {**a.result(), **b.result()})
+            scores.read(args.work, m)
+            pipe.send((current, "ok", monotonic()-start, encoded,
+                       torch.cuda.max_memory_allocated(0), torch.cuda.max_memory_reserved(0)))
+
+        with ThreadPoolExecutor(1) as renderer, ThreadPoolExecutor(2) as cpu:
+            for current, m, x in jobs:
+                start = monotonic()
+                z = encode.normalize(x)
+                views = []
+                for v3, images in ((False, full(z)), (True, encode.v3(z))):
+                    raw = tokens(images, m["windows"], args.batch, weights, renderer)
+                    views.append(cpu.submit(project, raw, len(x), eu, v3))
+                    del raw
+                pending.append((current, m, start, monotonic()-start, *views))
+                if len(pending) >= 2:
+                    finish()
+            while pending:
+                finish()
+    except BaseException as exc:
+        pipe.send((current, "failed:" + type(exc).__name__, 0, 0, 0, 0))
+        raise
+    finally:
+        pipe.close()
+
+
 def run(args):
+    if not 1 <= args.workers <= 3 or args.workers * 0.25 > 0.95:
+        raise ValueError("Invalid worker count")
     work = args.work
     work.mkdir(exist_ok=True, parents=True)
     if (work / "seal.json").exists():
         raise FileExistsError("Already sealed")
     roster = cohorts.manifest(args.cohort)
-    eu = trial.load_eu(args.eu)
-    weights = encode.load(args.model, args.device)
-    assert all(v.dtype == torch.float32 for v in weights.values() if v.is_floating_point())
-    spec = config(args, roster)
+    smi = subprocess.check_output(["nvidia-smi", "--query-gpu=name,driver_version,utilization.gpu",
+                                   "--format=csv,noheader", "-i", "0"], text=True).strip()
+    device, driver, _ = smi.split(", ")
+    spec = config(args, roster, device, driver)
     cfg = work / "predict_config.json"
     if cfg.exists():
         if cfg.read_bytes() != scores.dump(spec):
@@ -101,56 +180,103 @@ def run(args):
         scores.atomic(cfg, scores.dump(spec))
     manifest = work / "manifest.csv"
     if manifest.exists():
-        saved = pd.read_csv(manifest, dtype={"key": str, "pair": str, "group": str})
-        if scores.manifest_hash(saved) != spec["manifest_sha256"]:
+        saved = scores.read_manifest(manifest)
+        if list(saved) != list(roster) or scores.manifest_hash(saved) != spec["manifest_sha256"]:
             raise ValueError("Manifest changed")
-        roster = saved
     scores.atomic(manifest, roster.to_csv(index=False).encode())
-    log(work, "start", batch=args.cohort, impl_sha=spec["impl_sha"])
-    success, resumed = 0, 0
+    log(work, "start", batch=args.cohort, impl_sha=spec["impl_sha"], nvidia_smi=smi, workers=args.workers)
+    success = resumed = 0
+    peaks = [0] * args.workers
+    reserved = [0] * args.workers
+    ctx = mp.get_context("spawn")
+    active = {}
+
+    def record(i, status, elapsed, worker_id=None, encoding=0):
+        nonlocal success, resumed
+        roster.at[i, "status"] = status
+        success += status in ("ok", "resumed")
+        resumed += status == "resumed"
+        scores.atomic(manifest, roster.to_csv(index=False).encode())
+        log(work, "series", key=roster.at[i, "key"], windows=int(roster.at[i, "windows"]),
+            worker=worker_id, seconds=elapsed, encode_seconds=encoding, status=status,
+            peak_bytes=peaks[worker_id] if worker_id is not None else 0)
+
     try:
-        for i, (m, x) in enumerate(cohorts.inputs(args.cohort)):
+        jobs = []
+        for i, ((m, x), expected) in enumerate(zip(cohorts.inputs(args.cohort),
+                roster.drop(columns="status").to_dict("records"), strict=True)):
             start = monotonic()
-            key = m["key"]
-            assert m == roster.iloc[i].drop("status").to_dict()
-            cached = (work / "local" / f"{key}.json").exists()
-            try:
-                if cached:
+            assert m == expected
+            if (work / "local" / (m["key"] + ".json")).exists():
+                try:
                     scores.read(work, m)
-                    resumed += 1
-                else:
-                    with tempfile.TemporaryDirectory(dir=work) as folder:
-                        points = compute(key, x, weights, eu, Path(folder), args.batch)
-                        scores.store(work, m, points)
-                        scores.read(work, m)
-                success += 1
-                roster.at[i, "status"] = "resumed" if cached else "ok"
-            except BaseException as exc:
-                roster.at[i, "status"] = "failed:" + type(exc).__name__
-                raise
-            finally:
-                scores.atomic(manifest, roster.to_csv(index=False).encode())
-                log(work, "series", key=key, windows=m["windows"], seconds=monotonic()-start,
-                    status=roster.at[i, "status"], peak_bytes=torch.cuda.max_memory_allocated(0))
+                except Exception as exc:
+                    record(i, "failed:" + type(exc).__name__, monotonic()-start)
+                    raise
+                record(i, "resumed", monotonic()-start)
+            else:
+                jobs.append((i, m, x))
+        groups = [[] for _ in peaks]
+        loads = [0] * args.workers
+        for job in sorted(jobs, key=lambda j: -j[1]["windows"]):
+            k = min(range(args.workers), key=loads.__getitem__)
+            groups[k].append(job)
+            loads[k] += job[1]["windows"]
+        for k, group in enumerate(groups):
+            if not group:
+                continue
+            rx, tx = ctx.Pipe(duplex=False)
+            proc = ctx.Process(target=worker, args=(args, group, tx, device))
+            proc.start()
+            tx.close()
+            active[rx] = (k, proc, {i for i, _, _ in group})
+            log(work, "worker", worker=k, pid=proc.pid, windows=loads[k])
+        while active:
+            for rx in wait(active):
+                k, proc, remaining = active[rx]
+                try:
+                    i, status, elapsed, enc, peaks[k], reserved[k] = rx.recv()
+                except EOFError:
+                    proc.join()
+                    if proc.exitcode or remaining:
+                        raise RuntimeError(f"worker {k} exited: {proc.exitcode}")
+                    rx.close()
+                    del active[rx]
+                    continue
+                remaining.remove(i)
+                record(i, status, elapsed, k, enc)
+                if status != "ok":
+                    raise RuntimeError(f"worker {k} {status}")
         if spec["code"] != scores.code_hashes():
             raise ValueError("Loaded source set changed during prediction")
         assert success == len(roster)
+    except BaseException as exc:
+        for _, proc, _ in active.values():
+            if proc.is_alive():
+                proc.terminate()
+        for rx, (_, proc, remaining) in active.items():
+            proc.join()
+            rx.close()
+            for i in remaining:
+                roster.at[i, "status"] = "failed:" + type(exc).__name__
+        scores.atomic(manifest, roster.to_csv(index=False).encode())
+        log(work, "failed", error=type(exc).__name__)
+        raise
     finally:
         log(work, "end", success=success, resumed=resumed, expected=len(roster),
-            peak_bytes=torch.cuda.max_memory_allocated(0),
-            reserved_bytes=torch.cuda.max_memory_reserved(0))
+            peak_bytes=max(peaks), reserved_bytes=max(reserved), worker_peaks=peaks)
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O")
-    cuda_setup()
     p = argparse.ArgumentParser()
-    p.add_argument("cohort", choices=("SMOKE", *cohorts.FORMAL))
+    p.add_argument("cohort", choices=("SMOKE", *cohorts.FORMAL, *cohorts.REAL))
     p.add_argument("work", type=Path)
     p.add_argument("--model", type=Path, required=True)
     p.add_argument("--eu", type=Path, required=True)
     p.add_argument("--device", choices=["cuda"], default="cuda")
     p.add_argument("--batch", type=int, choices=[16], default=16)
     p.add_argument("--impl-sha")
+    p.add_argument("--workers", type=int, choices=(1, 2, 3), default=3)
     run(p.parse_args())

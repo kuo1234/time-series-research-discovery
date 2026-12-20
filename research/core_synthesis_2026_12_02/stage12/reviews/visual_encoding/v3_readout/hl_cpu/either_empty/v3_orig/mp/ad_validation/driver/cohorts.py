@@ -1,4 +1,4 @@
-"""AD-v1 synthetic cohorts. Only truth() constructs label vectors."""
+"""AD-v1 cohorts. Only truth() constructs label vectors."""
 
 from itertools import product
 from pathlib import Path
@@ -14,6 +14,8 @@ from cohort import FAMILIES, LENGTHS, WIDTHS, sha
 SEEDS = dict(SMOKE=2026122100, S1=2026122101, S2=2026122102,
              S3=2026122103, Q=2026122104, OLD=2026122002)
 FORMAL = ("S1", "S2", "S3", "Q")
+REAL = ("R_P11", "R_EXT6")
+SEEDS.update(dict.fromkeys(REAL))
 
 
 def _id(name):
@@ -93,6 +95,11 @@ def _cases(batch):
 
 
 def inputs(batch):
+    if batch in REAL:
+        import real
+        for meta, x, _ in real.rows(batch):
+            yield meta, x
+        return
     for pair, key, x, info in _cases(batch):
         x = np.ascontiguousarray(x, dtype="<f8")
         assert np.isfinite(x).all() and x.std() > 0
@@ -102,6 +109,9 @@ def inputs(batch):
 
 
 def truth(batch):
+    if batch in REAL:
+        import real
+        return real.truth(batch)
     out = {}
     for pair, key, _, info in _cases(batch):
         y = np.zeros(info["T"], bool)
@@ -114,7 +124,11 @@ def truth(batch):
 
 def manifest(batch):
     d = pd.DataFrame([dict(m, status="pending") for m, _ in inputs(batch)])
-    assert len(d) == d.key.nunique() == d.input_sha256.nunique() == {"SMOKE": 9, "Q": 544}.get(batch, 576)
-    if batch != "SMOKE":
+    n = {"SMOKE": 9, "Q": 544, "R_P11": 492, "R_EXT6": 42}.get(batch, 576)
+    assert len(d) == d.key.nunique() == n
+    assert d.input_sha256.nunique() == (488 if batch == "R_P11" else n)
+    if batch in REAL:
+        assert d.pair.equals(d.key)
+    elif batch != "SMOKE":
         assert d.pair.value_counts().eq(2).all()
     return d

@@ -7,11 +7,14 @@ from datetime import datetime, timezone
 import gzip
 import io
 import json
+import multiprocessing as mp
 import os
 from pathlib import Path
 import sys
 import tempfile
 
+for var in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ[var] = "1"
 import numpy as np
 import pandas as pd
 
@@ -37,19 +40,35 @@ def _writer(stack, path, columns):
     assert not {"batch", "key"}.intersection(columns)
     writer.writerow(["batch", "key", *columns])
 
-    def write(batch, key, rows):
-        for row in rows:
-            if isinstance(row, dict):
-                if set(row) != set(columns):
-                    raise ValueError("Inconsistent prediction row keys")
-                row = [row[c] for c in columns]
-            if len(row) != len(columns):
-                raise ValueError("Inconsistent prediction row size")
-            writer.writerow([batch, key, *map(_field, row)])
-    return write
+    return text.write
 
 
-def run(work):
+def _csv(m, rows, columns):
+    text = io.StringIO(newline="")
+    writer = csv.writer(text, lineterminator="\n")
+    names = set(columns)
+    for row in rows:
+        if isinstance(row, dict):
+            if row.keys() != names:
+                raise ValueError("Inconsistent prediction row keys")
+            row = [row[c] for c in columns]
+        if len(row) != len(columns):
+            raise ValueError("Inconsistent prediction row size")
+        writer.writerow([m["cohort"], m["key"], *map(_field, row)])
+    return text.getvalue()
+
+
+def _predict(job):
+    import detect
+    work, m, receipt = job
+    points = scores.read(work, m)
+    assert scores.digest(work / "local" / (m["key"] + ".npz")) == receipt["npz_sha256"]
+    assert receipt["scores"] == {k: scores.sha(v.tobytes()) for k, v in points.items()}
+    a, b = detect.predict(points, m["T"])
+    return _csv(m, a, detect.ALARM_COLUMNS), _csv(m, b, detect.MARKER_COLUMNS)
+
+
+def run(work, workers=1):
     seal = work / "seal.json"
     if seal.exists():
         raise FileExistsError("Refusing to overwrite seal")
@@ -62,7 +81,7 @@ def run(work):
     scores.verify_code(spec)
     code = scores.code_hashes()
     manifest = work / "manifest.csv"
-    d = pd.read_csv(manifest, dtype={"key": str, "pair": str, "group": str})
+    d = scores.read_manifest(manifest)
     expected = cohorts.manifest(batch)
     assert list(d) == list(expected)
     assert scores.manifest_hash(d) == spec["manifest_sha256"] == scores.manifest_hash(expected)
@@ -86,13 +105,11 @@ def run(work):
         with ExitStack() as stack:
             alarms = _writer(stack, scratch / files[0], detect.ALARM_COLUMNS)
             markers = _writer(stack, scratch / files[1], detect.MARKER_COLUMNS)
-            for m, receipt in zip(d.to_dict("records"), receipts, strict=True):
-                points = scores.read(work, m)
-                assert scores.digest(work / "local" / (m["key"] + ".npz")) == receipt["npz_sha256"]
-                assert receipt["scores"] == {k: scores.sha(v.tobytes()) for k, v in points.items()}
-                a, b = detect.predict(points, m["T"])
-                alarms(batch, m["key"], a)
-                markers(batch, m["key"], b)
+            jobs = [(work, m, r) for m, r in zip(d.to_dict("records"), receipts, strict=True)]
+            ordered = map if workers == 1 else stack.enter_context(mp.Pool(workers)).imap
+            for a, b in ordered(_predict, jobs):
+                alarms(a)
+                markers(b)
         predictions = {name: scores.digest(scratch / name) for name in files}
         assert code == scores.code_hashes()
         payload = dict(batch=batch, plan_sha=spec["plan_sha"], impl_sha=spec["impl_sha"],
@@ -117,4 +134,6 @@ if __name__ == "__main__":
         raise RuntimeError("Run without -O")
     p = argparse.ArgumentParser()
     p.add_argument("work", type=Path)
-    run(p.parse_args().work)
+    p.add_argument("--workers", type=int, choices=range(1, 18), default=12)
+    args = p.parse_args()
+    run(args.work, args.workers)

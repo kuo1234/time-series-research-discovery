@@ -12,9 +12,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import detect as d
 import evaluate as ev
+import paper
 
 S_BATCHES = ("S1","S2","S3")
 PAIR_SEED = 4217301
+GROUP_SEED = 4217302
 NBOOT = 10000
 METRICS = ("author","one_to_one")
 LEVELS = ("0.1","0.01","0.001","max")
@@ -63,9 +65,12 @@ def paired_boot(series, draws=NBOOT):
     return {b:{method:x[:,i] for i,method in enumerate(methods)} for b,x in means.items()}
 
 
-@lru_cache(maxsize=5)
+@lru_cache(maxsize=None)
 def enumeration(n):
-    assert 2 <= n <= 6
+    assert n >= 2
+    if n > 6:
+        rng = np.random.Generator(np.random.PCG64(GROUP_SEED))
+        return rng.integers(n, size=(NBOOT,n))
     return np.array(list(itertools.product(range(n),repeat=n)))
 
 
@@ -132,7 +137,7 @@ def contrasts(t, boot=None):
     return pd.DataFrame(rows)
 
 
-def decisions(comp, series, markers):
+def decisions(comp, series, markers, real=None):
     out = []
     main = comp[(comp.metric=="author") & (comp.alpha=="max")]
     totals = series.groupby(["direction","arm","alpha"])[ev.COUNTS].sum()
@@ -140,12 +145,14 @@ def decisions(comp, series, markers):
         ["events","covered","peak"]].sum()
 
     def put(test, direction, arm, ref, status, reason, denom, scope="S", alpha="0.1"):
-        out.append(dict(scope=scope,test=test,direction=direction,arm=arm,ref=ref,
+        out.append(dict(scope=real or scope,test=test,direction=direction,arm=arm,ref=ref,
                         alpha=alpha,status=status,reason=reason,denominator=denom))
 
     def delta(direction, arm="A+D", ref="A"):
         block = main[(main.arm==arm) & (main.direction==direction) & (main.ref==ref)
                      & (main.ref_direction==direction)]
+        if real:
+            return block.set_index("population")
         assert set(block.batch) >= {"S",*S_BATCHES}
         return block.set_index("batch")
 
@@ -154,34 +161,52 @@ def decisions(comp, series, markers):
 
     for direction in d.DIRECTIONS:
         x = delta(direction)
-        checks = {b:x.loc[b,"delta"] for b in S_BATCHES}
-        checks.update(x.loc["S",["delta","low","drop_min","pair_low"]].to_dict())
-        put("stable_F1max",direction,"A+D","A",decision(min(checks.values())>0),
-            "all must exceed 0 pp: "+json.dumps(checks), "3 seeds; 4 backgrounds; 864 pairs", alpha="max")
+        if real:
+            groups = series.source.nunique()
+            active = series.loc[series.events>0,"source"].nunique()
+            denom = f"{groups} datasets; {active} with events"
+            fields = ["delta","low","drop_min"]
+            checks = x.reindex(columns=fields+["losers"])
+            status = "INSUFFICIENT" if active<4 else decision((checks[fields]>0).all().all())
+            put("stable_F1max",direction,"A+D","A",status,
+                "all must exceed 0 pp; >=4 event datasets: "+checks.to_json(orient="index",double_precision=15),
+                denom,alpha="max")
+        else:
+            checks = {b:x.loc[b,"delta"] for b in S_BATCHES}
+            checks.update(x.loc["S",["delta","low","drop_min","pair_low"]].to_dict())
+            put("stable_F1max",direction,"A+D","A",decision(min(checks.values())>0),
+                "all must exceed 0 pp: "+json.dumps(checks), "3 seeds; 4 backgrounds; 864 pairs", alpha="max")
+            denom = "4 backgrounds; 864 pairs"
         sensitivity = {}
         for arm, ref in (("A+D000","A"),("A00+D000","A00")):
-            sensitivity[arm] = delta(direction,arm,ref).loc["S",["delta","low","drop_min","pair_low"]].to_dict()
+            if real:
+                sensitivity[arm] = delta(direction,arm,ref).loc["all"].reindex(fields).to_dict()
+            else:
+                sensitivity[arm] = delta(direction,arm,ref).loc["S",["delta","low","drop_min","pair_low"]].to_dict()
         ok = all(r["delta"]>0 for r in sensitivity.values())
-        strong = all(min(r.values())>0 for r in sensitivity.values())
+        strong = all(v>0 for r in sensitivity.values() for v in r.values())
         label = "positive bounds" if strong else "direction only" if ok else "index sensitive or no gain"
-        put("index",direction,"A+D000;A00+D000","A;A00",decision(ok),
-            label+" pp: "+json.dumps(sensitivity), "4 backgrounds; 864 pairs", alpha="max")
+        put("index",direction,"A+D000;A00+D000","A;A00",decision(ok) if not real or active else "INSUFFICIENT",
+            label+" pp: "+json.dumps(sensitivity).replace("NaN","null"), denom, alpha="max")
         for arm, ref in [("A+D","A"), *((a,b) for a in d.CONTROLS for b in ("A+D","A"))]:
             risk = {}
             for alpha in (.1,.001):
                 a,b = (totals.loc[direction,k,alpha] for k in (arm,ref))
                 changes = {k:int(a[k]-b[k]) for k in ("FP","FN","outside","normal_fp","normal_alerted")}
-                assert a.normal_n == b.normal_n > 0
+                assert a.normal_n == b.normal_n and (real or a.normal_n>0)
                 ok = changes["FP"]<0 and max(changes.values())<=0
                 risk[alpha] = ok
                 reason = "delta "+json.dumps(changes)+f"; normal triggered {a.normal_alerted}/{a.normal_n}"
-                if a.normal_alerted == a.normal_n:
+                if not a.normal_n:
+                    reason += "; no pure normal series"
+                elif a.normal_alerted == a.normal_n:
                     reason += "; all normal series triggered"
                 if changes["FP"] < 0 and changes["outside"] > 0:
                     reason += "; fewer intervals but more outside points"
-                if alpha == .001 and risk[.1] and not ok:
+                if a.normal_n and alpha == .001 and risk[.1] and not ok:
                     reason += "; claim limited to 0.1"
-                put("fp" if alpha==.1 else "strict_risk",direction,arm,ref,decision(ok), reason,
+                put("fp" if alpha==.1 else "strict_risk",direction,arm,ref,
+                    decision(ok) if a.normal_n else "INSUFFICIENT", reason,
                     f"{a.normal_n} normal; {a.events} events; {a.normal_points} normal points",alpha=str(alpha))
             base = "A" if ref=="A" else "LGM_0"
             changes, den = {}, {}
@@ -209,12 +234,33 @@ def decisions(comp, series, markers):
             text += "; short/long trade-off"
         put("localization",direction,"LGM_0","A;local_P",
             decision(ok) if den["one"] and den["two60"] else "INSUFFICIENT",text,json.dumps(den))
+        if real:
+            continue
         for test in ("stable_F1max","fp","retain_short","localization","index"):
             put(test,direction,"A+D","A","NOT_RUN","no registered independent R sources",
                 "0 eligible groups","R","max" if test in ("stable_F1max","index") else "0.1")
+    if real:
+        return pd.DataFrame(out).assign(exposure=paper.EXPOSURE[real])
     put("cross_domain","F","A+D","A","NOT_RUN","R unavailable; S alone cannot qualify",
         "0 eligible R groups","S+R","max")
     return pd.DataFrame(out)
+
+
+def real_summary(series, markers, t):
+    batch, = t.batch.unique()
+    parts = []
+    for population, block in [("all",t),("event_groups",t[t.events>0])]:
+        if block.empty:
+            continue
+        groups = block.source.nunique()
+        c = contrasts(block) if not parts or groups != t.source.nunique() else parts[0].copy()
+        c["unit"] = "dataset"
+        c["population"] = population
+        c["group_seed"] = str(GROUP_SEED) if groups>6 else ""
+        c["exposure"] = paper.EXPOSURE[batch]
+        parts.append(c)
+    comp = pd.concat(parts,ignore_index=True)
+    return comp, decisions(comp,series,markers,batch)
 
 
 def load(root, batch):
@@ -222,8 +268,9 @@ def load(root, batch):
     checks = json.loads((work/"checks.json").read_bytes())
     assert checks["status"] == "PASS" and checks["batch"] == batch
     assert ev.digest(work/"seal.json") == checks["actual_sha256"]
-    expected = 544 if batch == "Q" else 576
-    assert checks["series"] == expected and checks["pairs"] == expected//2
+    real = batch in ev.REAL_COUNTS
+    expected = ev.REAL_COUNTS.get(batch,544 if batch == "Q" else 576)
+    assert checks["series"] == expected and checks["pairs"] == (0 if real else expected//2)
     assert not checks["failed"] and not checks["excluded"]
     for name, info in checks["tables"].items():
         assert ev.digest(work/"tables"/name) == info["sha256"]
@@ -232,10 +279,16 @@ def load(root, batch):
                     dtype={"key":str,"pair":str,"F1_ties":str,"match_F1_ties":str})
         for name in ("per_series","markers","thresholds"))
     assert series.batch.eq(batch).all()
-    assert series.key.nunique() == expected and series.pair.nunique() == expected//2
+    assert series.key.nunique() == expected
+    if real:
+        assert series.pair.equals(series.key) and series.side.eq("real").all()
+        assert series.source.equals(series.group)
+        assert series.source.nunique() == (11 if batch=="R_P11" else 6)
+    else:
+        assert series.pair.nunique() == expected//2
     assert not series.duplicated(["key","arm","direction","alpha"]).any()
     assert series.groupby("key").size().eq((len(d.arms())+4)*6).all()
-    if batch != "Q":
+    if batch in S_BATCHES:
         assert set(series.source) == {"sin","chirp","ar","square"}
         assert series.groupby(["source","T"]).pair.nunique().eq(24).all()
         assert series.groupby("width").pair.nunique().eq(48).all()
@@ -258,6 +311,15 @@ def summarize(series, markers, per_batch, draws=NBOOT):
                 pooled_thresholds=combined, pooled_index=ev.index_table(combined))
 
 
+def cross_domain(dec):
+    primary = dec[(dec.test=="stable_F1max") & (dec.direction=="F")].set_index("scope")
+    status = primary.status.reindex(["S","R_P11"],fill_value="NOT_RUN").to_dict()
+    result = next((s for s in ("NOT_RUN","INSUFFICIENT","FAIL") if s in status.values()),"PASS")
+    return dict(scope="S+R_P11",test="cross_domain",direction="F",arm="A+D",ref="A",alpha="max",
+                status=result,reason="numeric criteria only: "+json.dumps(status),
+                denominator="S and R_P11",exposure=paper.EXPOSURE["R_P11"] if "R_P11" in primary.index else "")
+
+
 def run(root, dest):
     if not __debug__:
         raise RuntimeError("Run without -O")
@@ -265,7 +327,10 @@ def run(root, dest):
         raise FileExistsError("Summary already exists")
     dest.mkdir(parents=True,exist_ok=True)
     coverage, series, markers, per_batch = [], [], [], []
-    for batch in (*S_BATCHES,"Q"):
+    out, real_comp, real_dec = {}, [], []
+    for batch in (*S_BATCHES,"Q",*ev.REAL_COUNTS):
+        if not (root/batch).exists():
+            continue
         try:
             s, m, t, c = load(root,batch)
         except Exception as exc:
@@ -273,14 +338,37 @@ def run(root, dest):
             pd.DataFrame(coverage).to_csv(dest/"coverage.csv",index=False,na_rep="NA")
             raise
         coverage.append(c)
+        if batch in ev.REAL_COUNTS:
+            c.update(reason="",exposure=paper.EXPOSURE[batch])
+            comp, dec = real_summary(s,m,t)
+            real_comp.append(comp)
+            real_dec.append(dec)
+            if batch=="R_P11":
+                out["paper_table"] = paper.table(t)
+            continue
         per_batch.append(t)
         if batch in S_BATCHES:
             series.append(s)
             markers.append(m)
-    s = pd.concat(series, ignore_index=True)
-    assert s.key.nunique() == 1728 and s.pair.nunique() == 864
-    out = summarize(s, pd.concat(markers,ignore_index=True), per_batch)
-    coverage.append(dict(batch="R",status="NOT_RUN",reason="no registered independent sources"))
+    if not coverage:
+        raise ValueError("No evaluated batches")
+    if len(per_batch)==4:
+        s = pd.concat(series, ignore_index=True)
+        assert s.key.nunique() == 1728 and s.pair.nunique() == 864
+        out.update(summarize(s, pd.concat(markers,ignore_index=True), per_batch))
+    else:
+        out["contrasts"] = pd.concat([contrasts(t) for t in per_batch],ignore_index=True) if per_batch else pd.DataFrame()
+        out["decisions"] = pd.DataFrame([dict(scope="S",test="stable_F1max",direction=k,arm="A+D",
+            ref="A",alpha="max",status="NOT_RUN",reason="S1 S2 S3 Q required",denominator=f"{len(per_batch)}/4 batches")
+            for k in d.DIRECTIONS])
+    if real_comp:
+        out["contrasts"] = pd.concat([out["contrasts"],*real_comp], ignore_index=True)
+        synth = out["decisions"]
+        dec = pd.concat([synth[synth.scope=="S"],*real_dec],ignore_index=True)
+        dec.loc[len(dec)] = cross_domain(dec)
+        out["decisions"] = dec
+    else:
+        coverage.append(dict(batch="R",status="NOT_RUN",reason="no registered independent sources"))
     out["coverage"] = pd.DataFrame(coverage)
     for name, frame in out.items():
         frame.to_csv(dest/(name+".csv"), index=False, na_rep="NA")

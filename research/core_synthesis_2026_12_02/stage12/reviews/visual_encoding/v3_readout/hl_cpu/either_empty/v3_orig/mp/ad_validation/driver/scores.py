@@ -32,6 +32,14 @@ def manifest_hash(d):
     return sha(d.drop(columns="status").to_csv(index=False, lineterminator="\n").encode())
 
 
+def read_manifest(path):
+    import pandas as pd
+    d = pd.read_csv(path, dtype={"key": str, "pair": str, "group": str})
+    if d.seed.isna().all():
+        d["seed"] = None
+    return d
+
+
 def code_hashes():
     paths = set(HERE.glob("*.py"))
     for module in tuple(sys.modules.values()):
@@ -50,14 +58,16 @@ def verify_code(spec):
             raise ValueError("Implementation changed: " + rel)
 
 
-def project(path, windows, T, eu, v3):
+def project(tokens, windows, T, eu, v3):
     # Lazy imports keep receipt checks independent of torch and the old evaluator.
     import signals as sg
     import torch
 
-    if digest(path) != path.with_suffix(".sha256").read_text().strip():
-        raise ValueError("Token file hash mismatch")
-    raw = torch.from_numpy(np.load(path, mmap_mode="c", allow_pickle=False))
+    if isinstance(tokens, Path):
+        if digest(tokens) != tokens.with_suffix(".sha256").read_text().strip():
+            raise ValueError("Token file hash mismatch")
+        tokens = np.load(tokens, mmap_mode="c", allow_pickle=False)
+    raw = torch.from_numpy(tokens)
     assert raw.shape == (windows, 225, 896) and raw.dtype == torch.float32
     p, m, large, within = sg.distances(raw, v3)
     out = sg.vectors(p, m, large, within, T, eu)

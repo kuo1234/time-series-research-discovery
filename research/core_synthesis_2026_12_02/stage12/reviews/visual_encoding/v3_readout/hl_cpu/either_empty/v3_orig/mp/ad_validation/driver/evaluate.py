@@ -1,8 +1,10 @@
 """AD v1. Verify every prediction before requesting truth in this process."""
+import argparse
 import csv
 import gzip
 import hashlib
 import importlib.util
+import io
 import itertools
 import json
 import os
@@ -10,6 +12,8 @@ import sys
 import traceback
 from collections import defaultdict
 from datetime import datetime, timezone
+from functools import lru_cache
+from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
@@ -25,6 +29,7 @@ ID = ["batch", "source", "arm", "direction"]
 SETTING = ID + ["alpha"]
 COUNTS = ("TP FP FN events covered repeated alerts inside outside normal_points normal_fp "
           "normal_alerted normal_n injected_fp tp11 fp11 fn11 peak LGM_peak").split()
+REAL_COUNTS = {"R_P11":492, "R_EXT6":42}
 
 
 def digest(path):
@@ -32,6 +37,7 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+@lru_cache(maxsize=1)
 def author():
     path = Path(os.environ.get("AD_EVALUATOR",
                                "~/vlm4ts_phase_r/VLM4TS/src/evaluation/evaluation_utils.py")).expanduser()
@@ -283,7 +289,13 @@ def marker_tables(events, series):
     agg = events.groupby(groups)[values].sum(min_count=1)
     agg["events"] = events.groupby(groups).size()
     # Include absent length classes explicitly, also for the single-width smoke pairs.
-    grid = events[keys].drop_duplicates().merge(pd.DataFrame({"length": SIZES}), how="cross")
+    cells = events[keys].drop_duplicates()
+    if series.side.eq("real").all():
+        # Include sources consisting entirely of normal series.
+        methods = pd.DataFrame([(arm,name) for arm in d.arms()+d.CONTROLS
+                                for name in d.locators(arm)], columns=["arm","marker"])
+        cells = series[SETTING].drop_duplicates().merge(methods, on="arm")
+    grid = cells.merge(pd.DataFrame({"length": SIZES}), how="cross")
     m = grid.join(agg, on=groups)
     m.loc[m.events.isna(), ["events", "covered", "capacity", "peak"]] = 0
     m["uncovered"] = m.events-m.covered
@@ -385,14 +397,22 @@ def tables(series, events, lags):
     assert again.groupby(ID).max().equals(by.set_index(ID).F1max.sort_index())
     marker, widths = marker_tables(events, series)
     overlap = overlap_table(events)
-    pairs = paired(series)
+    real = series.side.eq("real").all()
     index = index_table(t)
     fp = series[series.arm.isin(("A","A+D",*d.CONTROLS))].copy()
     fp["parent"] = np.where(fp.arm.isin(d.CONTROLS), "A+D", fp.arm)
     fp["equal_quota"] = "top"
-    fp["length"] = fp.width.map(size)
-    for length in SIZES:
-        fp[length+"_peak"] = fp.peak*(fp.length == length)
+    if real:
+        keys = ["key","arm","direction","alpha","marker"]
+        hits = events.groupby(keys+["length"]).peak.sum().unstack("length")
+        hits = hits.reindex(columns=SIZES).fillna(0).add_suffix("_peak")
+        fp = fp.join(hits,on=keys)
+        fp[hits.columns] = fp[hits.columns].fillna(0).astype(int)
+        assert fp[hits.columns].sum(axis=1).eq(fp.peak).all()
+    else:
+        fp["length"] = fp.width.map(size)
+        for length in SIZES:
+            fp[length+"_peak"] = fp.peak*(fp.length == length)
     for ref, label in (("A","A"), ("A+D","parent"), ("top","quota")):
         keys = ["key","direction","alpha"]
         cols = ["FP","FN","outside","inside","normal_fp","normal_alerted","covered","peak"]
@@ -409,8 +429,11 @@ def tables(series, events, lags):
     result = dict(per_series=series, thresholds=t, by_source=by,
                   events=events, markers=marker, widths=widths, overlap=overlap, index=index,
                   lag=lags, lag_summary=pd.concat(lag_stats, ignore_index=True),
-                  fp_controls=fp, pairs=pairs,
+                  fp_controls=fp,
                   by_length=scores(series.groupby(SETTING+["T"], as_index=False)[COUNTS].sum()))
+    if real:
+        return result
+    pairs = result["pairs"] = paired(series)
     if "condition" in pairs:
         result["square"] = pairs
         keys = SETTING+["width","strength","sign","condition","platform_v","marker"]
@@ -429,7 +452,32 @@ def read_points(work, meta, receipt):
     return points
 
 
-def verify(work, batch, expected, checks):
+def ordered(fn, jobs, workers):
+    if workers == 1:
+        yield from map(fn, jobs)
+    else:
+        with Pool(workers) as pool:
+            yield from pool.imap(fn, jobs)
+
+
+def replay_one(job):
+    work, m, receipt = job
+    key = m["key"]
+    if digest(work/"local"/(key+".npz")) != receipt["npz_sha256"]:
+        raise ValueError("NPZ SHA mismatch")
+    v = read_points(work, m, receipt)
+    constant = [k for k,x in v.items() if x.min() == x.max()]
+    chunks = []
+    for rows, columns in zip(d.predict(v, m["T"]), (d.ALARM_COLUMNS,d.MARKER_COLUMNS), strict=True):
+        buf = io.StringIO()
+        writer = csv.writer(buf, lineterminator="\n")
+        writer.writerows([m["cohort"],key,*(format(r[c],".17g") if isinstance(r[c],float)
+                                            else r[c] for c in columns)] for r in rows)
+        chunks.append((len(rows),buf.getvalue().encode()))
+    return constant, chunks
+
+
+def verify(work, batch, expected, checks, workers=1):
     actual = digest(work/"seal.json")
     checks["actual_sha256"] = actual
     if actual != expected:
@@ -441,11 +489,15 @@ def verify(work, batch, expected, checks):
     storage.verify_code(seal)
     storage.verify_code(seal["config"])
     assert digest(work/"manifest.csv") == seal["manifest_sha256"]
-    manifest = pd.read_csv(work/"manifest.csv", dtype={"key":str,"pair":str,"group":str})
+    manifest = pd.read_csv(work/"manifest.csv", dtype={"key":str,"pair":str,"group":str},
+                           keep_default_na=False)
+    if batch in REAL_COUNTS:
+        assert manifest.seed.eq("").all()
+        manifest["seed"] = None
     assert manifest.to_dict("records") == seal["manifest"]
     assert storage.manifest_hash(manifest) == seal["config"]["manifest_sha256"]
     assert manifest.status.isin(["ok","resumed"]).all() and not seal["failed"]
-    assert len(manifest) == manifest.key.nunique() == {"SMOKE":9, "Q":544}.get(batch,576)
+    assert len(manifest) == manifest.key.nunique() == {"SMOKE":9, "Q":544, **REAL_COUNTS}.get(batch,576)
     assert manifest.key.tolist() == seal["success"]
     assert set(manifest.key) == {p.stem for p in (work/"local").glob("*.npz")}
     checks.update(expected=len(manifest), resumed=seal["resumed"], excluded=[], failed=[])
@@ -453,83 +505,118 @@ def verify(work, batch, expected, checks):
     assert {p.name:digest(p) for p in paths} == seal["predictions"]
     checks["phase"] = "replay"
     constants = {}
-    with gzip.open(paths[0],"rt",newline="") as a, gzip.open(paths[1],"rt",newline="") as b:
-        readers = [csv.reader(a), csv.reader(b)]
+    with gzip.open(paths[0],"rb") as a, gzip.open(paths[1],"rb") as b:
+        readers = [a,b]
         cols = [d.ALARM_COLUMNS, d.MARKER_COLUMNS]
         for reader, columns in zip(readers, cols):
-            assert next(reader) == ["batch","key",*columns]
+            assert reader.readline() == (",".join(["batch","key",*columns])+"\n").encode()
+        counts = [0,0]
+        jobs = []
         for m, receipt in zip(seal["manifest"], seal["receipts"], strict=True):
             key = checks["key"] = m["key"]
-            assert receipt["key"] == key and receipt["batch"] == batch
+            assert receipt["key"] == key and receipt["batch"] == m["cohort"] == batch
             assert all(receipt[k] == m[k] for k in ("T","windows","input_sha256"))
-            if digest(work/"local"/(key+".npz")) != receipt["npz_sha256"]:
-                raise ValueError("NPZ SHA mismatch")
-            v = read_points(work, m, receipt)
-            constant = [k for k,x in v.items() if x.min() == x.max()]
+            jobs.append((work,m,receipt))
+        results = ordered(replay_one, jobs, workers)
+        for key in seal["success"]:
+            checks["key"] = key
+            constant, chunks = next(results)
             if constant:
                 constants[key] = constant
-            predictions = d.predict(v, m["T"])
-            for rows, reader, columns in zip(predictions, readers, cols, strict=True):
-                for r in rows:
-                    expected_row = [batch,key]+[format(r[c],".17g") if isinstance(r[c],float)
-                                                else str(r[c]) for c in columns]
-                    observed = next(reader, [])
-                    if expected_row != observed:
-                        checks["line"] = reader.line_num
-                        checks["file"] = "alarms" if reader is readers[0] else "markers"
-                        checks["expected_row"] = expected_row
-                        raise ValueError("prediction row mismatch")
+            for i, (n, expected_rows) in enumerate(chunks):
+                observed = readers[i].read(len(expected_rows))
+                if observed != expected_rows:
+                    checks["file"] = ("alarms","markers")[i]
+                    for j,(x,y) in enumerate(itertools.zip_longest(expected_rows.splitlines(),observed.splitlines())):
+                        if x != y:
+                            checks.update(line=counts[i]+j+2, expected_row=(x or b"").decode().split(","))
+                            break
+                    raise ValueError("prediction row mismatch")
+                counts[i] += n
+        assert next(results,None) is None
         for reader in readers:
             assert next(reader, None) is None
-        checks.update(alarm_rows=readers[0].line_num-1, marker_rows=readers[1].line_num-1)
+        checks.update(alarm_rows=counts[0], marker_rows=counts[1])
     checks.pop("key")
     checks.update(seal="PASS", replay="PASS", constants=constants, aliases="PASS",
                   series=len(manifest), arrays=len(manifest)*len(d.POINTS))
     return seal
 
 
-def evaluate(work, batch, seal, checks):
-    import cohorts
-    import scores as storage
-    assert seal["config"]["seed"] == cohorts.SEEDS[batch]
-    assert storage.manifest_hash(cohorts.manifest(batch)) == seal["config"]["manifest_sha256"]
-    eu = author()
-    checks["reveal_utc"] = datetime.now(timezone.utc).isoformat()
-    truth = cohorts.truth(batch)
-    assert set(truth) == set(seal["success"])
-    series, events, lags = [], [], []
-    for m, r in zip(seal["manifest"], seal["receipts"], strict=True):
-        key = checks["key"] = m["key"]
-        info = truth[key].copy()
-        y = info.pop("y")
-        assert m["source"] == info["family"] and m["T"] == info["T"] == len(y)
-        assert m["pair"] == info["pair"]
-        injected = info["side"] == "injected"
+def score_one(job):
+    work, m, receipt, info = job
+    batch, key = m["cohort"], m["key"]
+    info = info.copy()
+    y = info.pop("y")
+    assert m["source"] == info["family"] and m["T"] == info["T"] == len(y)
+    assert m["pair"] == info["pair"]
+    real = batch in REAL_COUNTS
+    if real:
+        assert m["source"] == m["group"] == info["dataset"]
+        assert info["side"] == "real" and m["pair"] == key and y.dtype==bool
+        assert len(d.intervals(y)) == info["events"]
+        # Whitelist public metadata. Neither annotations nor original series names leave this step.
+        info = dict(side="real", pair=key, T=len(y))
+        proj = None
+    else:
         if batch == "Q":
             inverse = info["condition"] == "inside" or (info["condition"] == "cross" and info["r"]%2)
             info["platform_v"] = -info["s"] if inverse else info["s"]
         proj = (info["start"], info["end"]) if info["side"] != "tail" else None
-        assert d.intervals(y) == ([proj] if injected else [])
-        v = read_points(work, m, r)
-        s, e = assess(v, y, d.predict(v, len(y)), eu, proj)
-        meta = dict(batch=batch, source=m["source"], key=key, seed=m["seed"], group=m["group"])
-        for row in s:
-            row.update(meta)
-            row.update(info)
-        for row in e:
-            row.update(meta)
+        assert d.intervals(y) == ([proj] if info["side"] == "injected" else [])
+    v = read_points(work, m, receipt)
+    s, e = assess(v, y, d.predict(v, len(y)), author(), proj)
+    meta = dict(batch=batch, source=m["source"], key=key, seed=m["seed"], group=m["group"])
+    for row in s:
+        row.update(meta)
+        row.update(info)
+    for row in e:
+        row.update(meta)
+    lags = []
+    for arm, ref in (("D","D000"),("D100","D000"),("A","A00"),("B","B00")):
+        k, best, zero, lead16, reason = lag(v[arm],v[ref])
+        lags.append(dict(meta, T=len(y), arm=arm, ref=ref, support=len(y)-64,
+                         lead=k, corr=best, corr0=zero, corr16=lead16, reason=reason))
+    return s, pd.DataFrame(e) if real else e, lags
+
+
+def evaluate(work, batch, seal, checks, workers=1):
+    import cohorts
+    import scores as storage
+    assert seal["config"]["seed"] == cohorts.SEEDS[batch]
+    assert storage.manifest_hash(cohorts.manifest(batch)) == seal["config"]["manifest_sha256"]
+    author()
+    checks["reveal_utc"] = datetime.now(timezone.utc).isoformat()
+    truth = cohorts.truth(batch)
+    assert set(truth) == set(seal["success"])
+    series, events, lags = [], [], []
+    jobs = [(work,m,r,truth[m["key"]]) for m,r in zip(seal["manifest"],seal["receipts"],strict=True)]
+    results = ordered(score_one, jobs, workers)
+    for key in seal["success"]:
+        checks["key"] = key
+        s, e, lag_rows = next(results)
         series.extend(s)
-        events.extend(e)
-        for arm, ref in (("D","D000"),("D100","D000"),("A","A00"),("B","B00")):
-            k, best, zero, lead16, reason = lag(v[arm],v[ref])
-            lags.append(dict(meta, T=len(y), arm=arm, ref=ref, support=len(y)-64,
-                             lead=k, corr=best, corr0=zero, corr16=lead16, reason=reason))
+        if batch in REAL_COUNTS:
+            if len(e):
+                events.append(e)
+        else:
+            events.extend(e)
+        lags.extend(lag_rows)
+    assert next(results,None) is None
     checks.pop("key")
     checks.update(phase="tables", author=len(truth)*6, peak_bounds="PASS",
                   unchanged_intervals="PASS", gain_lost="PASS", fp_controls="PASS")
-    frames = tables(pd.DataFrame(series), pd.DataFrame(events), pd.DataFrame(lags))
+    series = pd.DataFrame(series)
+    if batch in REAL_COUNTS:
+        import paper
+        checks["exposure"] = paper.EXPOSURE[batch]
+        checks["orig"] = paper.compare(batch, seal["manifest"], truth, series)
+        events = pd.concat(events, ignore_index=True)
+    else:
+        events = pd.DataFrame(events)
+    frames = tables(series, events, pd.DataFrame(lags))
     checks.update(overlap="PASS", source_totals="PASS", maxima="PASS",
-                  pairs=frames["pairs"].pair.nunique(), index="PASS")
+                  pairs=frames["pairs"].pair.nunique() if "pairs" in frames else 0, index="PASS")
     dest = work/"tables"
     dest.mkdir(exist_ok=False)
     checks["tables"] = {}
@@ -539,15 +626,18 @@ def evaluate(work, batch, seal, checks):
         checks["tables"][path.name] = dict(rows=len(frame), sha256=digest(path))
 
 
-def run(work, batch, expected):
+def run(work, batch, expected, workers=1):
     if not __debug__:
         raise RuntimeError("Run without -O")
     path = work/"checks.json"
     if path.exists():
         raise FileExistsError("Existing checks; preserve this evaluation")
-    checks = dict(batch=batch, phase="verify", status="INCOMPLETE", start_utc=datetime.now(timezone.utc).isoformat())
+    if workers < 1:
+        raise ValueError("workers must be positive")
+    checks = dict(batch=batch, workers=workers, phase="verify", status="INCOMPLETE",
+                  start_utc=datetime.now(timezone.utc).isoformat())
     try:
-        seal = verify(work, batch, expected, checks)
+        seal = verify(work, batch, expected, checks, workers)
         checks["phase"] = "evaluation"
         report = work.parent/"old_regression.json"
         if report.exists():
@@ -557,7 +647,7 @@ def run(work, batch, expected):
             checks["old_regression"] = old
         else:
             checks["old_regression"] = "see separate OLD replay log"
-        evaluate(work, batch, seal, checks)
+        evaluate(work, batch, seal, checks, workers)
         checks.update(status="PASS", phase="done")
     except Exception as exc:
         checks["error"] = type(exc).__name__
@@ -572,4 +662,10 @@ def run(work, batch, expected):
 
 
 if __name__ == "__main__":
-    run(Path(sys.argv[1]), sys.argv[2], sys.argv[3])
+    p = argparse.ArgumentParser()
+    p.add_argument("work", type=Path)
+    p.add_argument("batch")
+    p.add_argument("expected")
+    p.add_argument("--workers", type=int, default=1)
+    args = p.parse_args()
+    run(args.work, args.batch, args.expected, args.workers)

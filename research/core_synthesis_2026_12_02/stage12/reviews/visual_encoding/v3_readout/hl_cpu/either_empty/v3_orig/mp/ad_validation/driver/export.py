@@ -1,6 +1,7 @@
 """Stage only the public AD-v1 products and verify both layers of checksums."""
 
 import argparse
+import csv
 from datetime import datetime, timezone
 import getpass
 import gzip
@@ -22,6 +23,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import cohorts
+import paper
 import scores
 
 PRIVATE = re.compile(
@@ -42,7 +44,8 @@ METHOD = dict(
     markers="earliest maximum; LGM_0=Z(local_P)+Z(overview_P)+Z(D000); alternatives README §6",
     gates="support A,D at .1; rescue local_P .001 with overview_P or D000 .01 within 4; "
           "matched count; trim to .01 and original peak",
-    bootstrap="PCG64, paired 10000 draws seed 4217301, 2-6 groups exhaustive, linear 95%",
+    bootstrap="PCG64, paired 10000 draws seed 4217301, R datasets 10000 draws seed 4217302 "
+              "above 6 groups, 2-6 groups exhaustive, linear 95%",
 )
 
 
@@ -150,7 +153,7 @@ def copy(src, dest, expected=None):
         raise ValueError("File differs from seal: " + src.name)
 
 
-def tables(src, dest, required):
+def tables(src, dest, required, real=False):
     found = set()
     for path in sorted(src.iterdir()):
         if not path.name.endswith((".csv", ".csv.gz")):
@@ -163,6 +166,10 @@ def tables(src, dest, required):
             header = f.readline().strip().split(",")
             if not header[0] or set(header) & {"x", "y", "waveform", "tokens", "label_array"}:
                 raise ValueError("Unexpected raw columns or empty table")
+            if real and (stem in ("pairs","square","square_summary") or
+                         set(header) & {"start","end","event_start","event_end","projected_cover",
+                                        "projected_peak","labels","truth"}):
+                raise ValueError("Unexpected real annotation columns")
         copy(path, dest / path.name)
         found.add(stem)
     if missing := set(required) - found:
@@ -186,10 +193,31 @@ def stage_batch(work, dest, points, batch):
     copy(work / "checks.json", dest / "checks.json")
     for name in ("alarms.csv.gz", "markers.csv.gz"):
         copy(work / "predictions" / name, dest / "predictions" / name, data["predictions"][name])
-    required = "per_series thresholds by_source events markers overlap index lag fp_controls pairs".split()
+    required = "per_series thresholds by_source events markers overlap index lag fp_controls".split()
+    real = batch in cohorts.REAL
+    if real:
+        registered = work/"real_manifest.csv"
+        if not registered.is_file():
+            raise ValueError("Missing real_manifest.csv")
+        with registered.open(newline="", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            if set(reader.fieldnames or ()) & {"start","end","y","event_start","event_end","labels","truth"}:
+                raise ValueError("Unexpected real annotation columns")
+            for row, meta in zip(reader, data["manifest"], strict=True):
+                assert row["batch"] == batch and row["exposure"] and row["share_scope"]
+                assert all(row[k] == str(meta[k]) for k in ("source","group","key","T","windows","input_sha256"))
+        copy(registered, dest/registered.name, scores.digest(registered))
+        checks = json.loads((dest/"checks.json").read_bytes())
+        assert checks["status"]=="PASS" and checks["batch"]==batch and checks["actual_sha256"]==h
+        assert checks["exposure"] == paper.EXPOSURE[batch]
+        assert {p.name for p in (work/"tables").glob("*.csv*")} == set(checks["tables"])
+        for name, info in checks["tables"].items():
+            assert scores.digest(work/"tables"/name)==info["sha256"]
+    else:
+        required.append("pairs")
     if batch == "Q":
         required.append("square")
-    tables(work / "tables", dest / "tables", required)
+    tables(work / "tables", dest / "tables", required, real)
     logs = (work / "predict.log").read_bytes()
     if (work / "run.log").is_file():
         logs += b"\n" + (work / "run.log").read_bytes()
@@ -203,9 +231,12 @@ def stage_batch(work, dest, points, batch):
     return data, h
 
 
-def run(root, deviation, evaluation_utc):
-    if (root / "R").exists():
-        raise ValueError("R requires separate authorization and a registered manifest")
+def run(root, deviation, evaluation_utc, batches=None):
+    if batches is None:
+        batches = (*cohorts.FORMAL, *(b for b in cohorts.REAL if (root/b).is_dir()))
+    if not batches or len(set(batches))!=len(batches) or set(batches)-set(cohorts.FORMAL+cohorts.REAL):
+        raise ValueError("Invalid batch selection")
+    real = [b for b in batches if b in cohorts.REAL]
     export = root / "export"
     if export.exists():
         raise FileExistsError("Use a fresh export directory")
@@ -214,20 +245,27 @@ def run(root, deviation, evaluation_utc):
         out = Path(tmp) / "upload"
         out.mkdir()
         results = stage / "results"
-        tables(root / "summary", results / "summary", ["decisions", "contrasts", "coverage"])
+        required = ["decisions", "contrasts", "coverage"]
+        if "R_P11" in real:
+            required.append("paper_table")
+        tables(root / "summary", results / "summary", required, bool(real))
         config = dict(plan_sha=scores.PLAN_SHA, method=METHOD, batches={}, seals={}, code={},
-                      R="NOT_RUN: no eligible registered independent real sources",
+                      R="; ".join(f"{b}: {paper.EXPOSURE[b]}" for b in real) or "NOT_RUN in this package",
+                      real_manifests={},
                       deviation=deviation, evaluation_utc=evaluation_utc,
                       export_utc=datetime.now(timezone.utc).isoformat())
-        for batch in cohorts.FORMAL:
+        for batch in batches:
             data, h = stage_batch(root / batch, results / batch, stage / (batch + "_points"), batch)
+            if batch in real:
+                rel = f"{batch}/real_manifest.csv"
+                config["real_manifests"][batch] = dict(file=rel, sha256=scores.digest(results/rel))
             spec = data["config"]
             config["batches"][batch] = spec
             config["seals"][batch] = h
             config["code"].update(spec["code"])
             config["code"].update(data["code"])
         assert len({s["impl_sha"] for s in config["batches"].values()}) == 1
-        cfg = config["batches"][cohorts.FORMAL[0]]
+        cfg = config["batches"][batches[0]]
         config["impl_sha"] = cfg["impl_sha"]
         for rel, h in config["code"].items():
             if Path(rel).suffix != ".py" or not rel.startswith("research/") or ".." in Path(rel).parts:
@@ -241,9 +279,11 @@ def run(root, deviation, evaluation_utc):
             f"Device {cfg['device_name']}, CUDA {cfg['cuda']}, Python {cfg['python']}. "
             f"Prediction UTC: `<batch>/run.log`; seal UTC: `<batch>/seal.json`; "
             f"evaluation UTC: {evaluation_utc}; export UTC: {config['export_utc']}.\n\n"
-            "S1, S2, S3 and Q: sealed and evaluated. See summary/coverage.csv, checks.json "
+            f"Included batches: {', '.join(batches)}. The full summary may also refer to other batches. "
+            "See summary/coverage.csv, checks.json "
             "and summary/decisions.csv for completeness and outcomes. "
-            f"R {config['R']}. Deviations: {deviation}.\n\n"
+            f"R {config['R']}. R data are exposed; numeric passes including cross-domain results "
+            f"do not establish independent confirmation. Deviations: {deviation}.\n\n"
             "Order: check.py, test_w1.py and SMOKE preflight; predict.py BATCH WORK --model M --eu EU "
             "--device cuda --batch 16 --impl-sha SHA; seal.py WORK; publish all seal hashes; "
             "evaluate.py and stats.py in fresh processes; export.py ROOT. "
@@ -252,7 +292,7 @@ def run(root, deviation, evaluation_utc):
             "to manifest.csv and receipts in seal.json. Recreate each local/<key>.json from its receipt "
             "without the arrays field; predict_config.json is the seal config. "
             "Verify each archive with export.py --verify ARCHIVE.\n")
-        for src in (results, *(stage / (b + "_points") for b in cohorts.FORMAL)):
+        for src in (results, *(stage / (b + "_points") for b in batches)):
             pack(src, out)
         target = Path(tempfile.mkdtemp(prefix="upload.", dir=root))
         out.replace(target)
@@ -268,9 +308,10 @@ if __name__ == "__main__":
     p.add_argument("--verify", action="store_true", help="PATH is a ZIP with adjacent .sha256")
     p.add_argument("--deviation", default="none reported")
     p.add_argument("--evaluation-utc", default="see batch run logs")
+    p.add_argument("--batches", nargs="+", choices=cohorts.FORMAL+cohorts.REAL)
     args = p.parse_args()
     if args.verify:
         verify(args.path)
         print("VERIFIED", args.path.name)
     else:
-        run(args.path, args.deviation, args.evaluation_utc)
+        run(args.path, args.deviation, args.evaluation_utc, args.batches)
