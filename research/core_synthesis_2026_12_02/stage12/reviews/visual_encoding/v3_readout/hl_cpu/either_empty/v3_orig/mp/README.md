@@ -1,5 +1,7 @@
 # V3 四組實驗回報　全景 M 減少誤報，F1 對回投位置敏感
 
+> **N0–N7 神經融合計畫**　[純合成訓練與未見真實來源驗證](neural_fusion/README.md) · [模型規格](neural_fusion/MODELS.md) · [原機工作單](neural_fusion/RUN.md) · [驗收](neural_fusion/EVALUATION.md) · [ZIP 回傳](neural_fusion/RETURN.md)
+
 > **三組獨立驗證 v2 計畫**　[A＋B 主偵測、保護原 A、A＋D000 補段與多峰拆分](tri_v2/README.md) · [原機 CPU 與新批次](tri_v2/RUN.md) · [判決](tri_v2/EVALUATION.md) · [ZIP 回傳](tri_v2/RETURN.md)
 
 > **三組獨立驗證複審**　[雙向 F1、兩組互補、誤報與短事件](tri_validation/review/README.md) · [封存及程式審核](tri_validation/review/AUDIT.md) · [原機表格摘錄](tri_validation/review/evidence/README.md)
