@@ -753,3 +753,4 @@
 - 在 kuo 以 `git archive` 取出整個 `v3_readout/`，90 個 blob 與 Git 一致。`prepare` 第一次抓 v2 Range 時 curl 回 exit 63；隨即用同一範圍手動重試，伺服器回 206，屬暫時狀況。依 RUN §4 重跑同一階段後，01:41:02Z 通過（`PREPARED 618 51215`），v1 與兩份 v2 成員的 SHA 皆符。
 - `pilot` 在 01:41:08Z 失敗，發生在 `gpu.runtime`，尚未處理任何序列。原因是 `either_empty/gpu.py:26` 以 4 個值接收 `load_source`，但原機 pin 的 `s4_vit4ts.py:252`（`a775695c…`）回傳 5 個值，原機 `pin/lab.py:68` 也是接 5 個。沒有封存，也沒有讀取任何新標籤。
 - 主機端不改鎖定程式；已在 PR 回報並建議一行修正。收到修正提交後，另開新的 WORK 從 `prepare` 重跑；原 WORK（`~/explore_2612/S12_EITHER_EMPTY_1220`）保留。
+- **修正後重跑**（Owner：「你改就好」）：主模型推修正提交 `c2318b5c` 到 PR 分支，只改 `gpu.py:26` 為接 5 個回傳值。以新程式目錄與新 WORK（`S12_EITHER_EMPTY_1220b`）重跑：`prepare` 01:44:23Z 通過；`pilot` 01:44:49Z 為 `PILOT 27`，三條舊資料的 L、B0、ORIG 最大絕對誤差皆為 0.0。`encode → seal` 自 01:44:58Z 起在背景串接，尚未讀取新標籤。
