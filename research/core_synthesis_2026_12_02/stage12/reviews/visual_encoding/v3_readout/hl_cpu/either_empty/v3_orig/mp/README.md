@@ -1,5 +1,7 @@
 # V3 四組實驗回報　全景 M 減少誤報，F1 對回投位置敏感
 
+> **三組獨立驗證複審**　[雙向 F1、兩組互補、誤報與短事件](tri_validation/review/README.md) · [封存及程式審核](tri_validation/review/AUDIT.md) · [原機表格摘錄](tri_validation/review/evidence/README.md)
+
 > **三組獨立驗證計畫**　[A、A＋B、A＋D000 偵測與三路定位](tri_validation/README.md) · [原機 CPU 補查及正式批次](tri_validation/RUN.md) · [誤報、短事件與 F1 驗收](tri_validation/EVALUATION.md) · [ZIP 交付](tri_validation/RETURN.md)
 
 > **A＋D 驗證複審**　[同段標峰、索引偏移、誤報與雙向 F1](ad_validation/review/README.md) · [程式問題、封存與補查清單](ad_validation/review/AUDIT.md)
