@@ -58,11 +58,30 @@ def verify_code(spec):
             raise ValueError("Implementation changed: " + rel)
 
 
+def _finite_overview(sg, torch):
+    # v1.2 (Owner-approved, before any R seal): near-constant series can give
+    # negative cosine distances whose harmonic denominators cancel, so the M or
+    # within grid holds +inf. Apply the author's own nan_to_num(nan/±inf -> 0)
+    # rule, already used by sg.fuse and the D path, before the overview index
+    # readouts (D000-D111, within000/111). Identity on finite grids, so every
+    # finite case, including all of S1-S3, Q and SMOKE, is byte-for-byte unchanged.
+    if getattr(sg.overview, "ad_v12_finite", False):
+        return
+    original = sg.overview
+
+    def overview(g, code):
+        return original(torch.nan_to_num(g, nan=0.0, posinf=0.0, neginf=0.0), code)
+
+    overview.ad_v12_finite = True
+    sg.overview = overview
+
+
 def project(tokens, windows, T, eu, v3):
     # Lazy imports keep receipt checks independent of torch and the old evaluator.
     import signals as sg
     import torch
 
+    _finite_overview(sg, torch)
     if isinstance(tokens, Path):
         if digest(tokens) != tokens.with_suffix(".sha256").read_text().strip():
             raise ValueError("Token file hash mismatch")

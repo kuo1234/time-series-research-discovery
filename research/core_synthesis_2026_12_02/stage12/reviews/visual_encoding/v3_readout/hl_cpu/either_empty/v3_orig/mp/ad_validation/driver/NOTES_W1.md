@@ -142,3 +142,9 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_TH
 ```
 
 `ROOT` 下需要 `summary/{decisions,contrasts,coverage}.csv[.gz]` 和 `S1 S2 S3 Q` 四個目錄。各批需要原機預測與封存產物、`checks.json` 和 RETURN.md 的 `tables/*.csv[.gz]`（`square` 僅 Q 必備）。如另有 `run.log`，會接在 `predict.log` 後。R 未登記，填 `NOT_RUN`；發現 R 目錄即拒絕公開打包。本輪不實作 R 授權流程。`export` 目錄必須不存在；通過掃描與內外兩層校驗後產出 `export/` 和新 `upload.*` 目錄。解出點分後，重播若需收據，可從 seal 的 `receipts` 去掉 `arrays` 寫回 `local/<key>.json`；`config` 以 `scores.dump` 還原 `predict_config.json`。下載後用 `--verify` 核對 ZIP 與旁置摘要，再按已公布的 seal 和 manifest 檢查序列。實際上傳及下載由整合者負責。
+
+## v1.2：近常數序列的非有限 M（主模型，Owner 核可）
+
+v1.1（`3fae84ba`）正式預測 R_P11 時，在 SMAP_A-1 觸發 `signals.vectors` 的 `D111 == D` 斷言（2026-12-20 12:44:01Z，尚未封存，未讀標籤）。原因：近常數序列的圖塊幾乎相同，餘弦距離出現極小負值，調和平均的分母正負抵消，M 與 within 網格出現 `+inf`。`D` 路徑與 `fuse` 依作者慣例先 `nan_to_num`，八種索引讀出與 within 沒有。預測前以不讀標籤的 V3 距離掃描 534 條 R：8 條受影響（R_P11 的 SMAP 6、MSL 2），R_EXT6 為 0。
+
+`scores.project` 在呼叫 `signals.vectors` 前包裝 `signals.overview`：輸入先做 `nan_to_num(nan/±inf→0)`，只影響 D000–D111 與 within000/111 的讀出。A、B 的融合、P、`D` 路徑不變。審查方原檔不改。對有限網格為恆等，因此 S1–S3、Q、SMOKE 不變；以 v1.2 完整平行重跑 S1，須與 v1 封存逐位元組相同。
