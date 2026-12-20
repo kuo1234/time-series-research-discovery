@@ -1,113 +1,86 @@
-"""Read-only OLD replay. Compare every old cell at its published precision."""
+"""C1. Run in a fresh CPU interpreter to isolate the archived imports."""
+import argparse
 import csv
-import gzip
-import io
+import importlib.util
 import json
-import sys
-import time
+import os
 from pathlib import Path
-
-import numpy as np
-import pandas as pd
+import sys
+from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
-MP = HERE.parents[1]
-sys.path[:0] = [str(HERE), str(MP.parents[1])]
-import cohort
-import detect as d
-import evaluate as ev
-
-REFERENCE = MP / "review/synthetic/fusion"
-
-
-def compare(name, actual, keys):
-    expected = pd.read_csv(REFERENCE / (name+".csv")).set_index(keys).sort_index()
-    actual = actual.set_index(keys).sort_index()
-    assert expected.index.is_unique and actual.index.is_unique
-    assert expected.index.equals(actual.index), expected.index.symmetric_difference(actual.index)
-    counts = {}
-    for col in expected:
-        got = actual[col]
-        if col in ("F1", "F1max"):
-            got = got.map(lambda x: float("%.10g" % x))
-        diff = expected[col].compare(got)
-        counts[col] = len(got)-len(diff)
-        if len(diff):
-            print(name, col, diff.to_string())
-    print(name, counts, flush=True)
-    assert min(counts.values()) == len(expected)
-    return counts
+OLD = HERE.parents[1]/"ad_validation/driver"
+EVIDENCE = OLD.parent/"review/evidence"
+ARCHIVE = Path(os.getenv("TRI_ARCHIVE", "~/explore_2612")).expanduser()
+PACKAGES = {"V1":"f556e9ebd8efc96b0ba8b89f0b7cbc02aad777e652046e2174625aedd506771f",
+            "V12":"9ee33177838ee0177c1160aede7730b60989e369bff770631ba70bb478a172db"}
+with (EVIDENCE/"coverage.csv").open() as f:
+    COVERAGE = {r["batch"]:r for r in csv.DictReader(f)}
 
 
-def compressed(rows, columns, key):
-    buf = io.StringIO()
-    w = csv.DictWriter(buf, ["batch", "key"] + columns)
-    w.writerows(dict(r, batch="OLD", key=key) for r in rows)
-    return len(gzip.compress(buf.getvalue().encode(), compresslevel=6))
+def root(batch):
+    return ARCHIVE/("S12_AD_V12" if batch.startswith("R_") else "S12_AD_V1")/"work"
 
 
-def run(work):
-    assert ev.digest(work/"seal.json") == "5a4db05f95b05b7b1213358ebc9b0028936518ef7ad651883467a5347336e50f"
-    assert ev.digest(work/"mp_full.zip") == "5dc873fe43fef3731b32722b9944338c1b112441e9657aed45b9660a13f78078"
-    receipts = json.loads((work/"seal.json").read_bytes())["receipts"]
-    assert len(receipts) == 576
-    eu = ev.author()
-    series, events = [], []
-    sizes = np.zeros(2, int)
-    start = time.monotonic()
-    cohort.SEED = 2026122002  # standalone OLD process only
-    for i, ((m, _, y), receipt) in enumerate(zip(cohort.stress(), receipts, strict=True)):
-        for name in ("key", "pair"):
-            m[name] = cohort.sha(f"mp/2026122002/{m[name]}".encode())[:24]
-        assert all(receipt[k] == m[k] for k in ("key", "pair", "T", "input_sha", "source", "windows"))
-        with np.load(work/"local"/(m["key"]+".npz"), allow_pickle=False) as f:
-            v = dict(f)
-        assert {k: cohort.sha(x.tobytes()) for k,x in v.items()} == receipt["scores"]
-        pred = d.predict(v, len(y))
-        if i % 12 in (0, 1):
-            sizes += [compressed(rows, cols, m["key"]) for rows, cols in
-                      zip(pred, (d.ALARM_COLUMNS, d.MARKER_COLUMNS))]
-        s, e = ev.assess(v, y, pred, eu)
-        for r in s:
-            if r["arm"] in d.LEGACY:
-                series.append(dict(r, source=m["source"], batch="OLD"))
-        if e:
-            hits = {}
-            for r in e:
-                if r["arm"] not in d.LEGACY:
+def legacy(name):
+    spec = importlib.util.spec_from_file_location("ad_v12_"+name, OLD/(name+".py"))
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def run(dest, workers):
+    if not __debug__ or os.environ.get("CUDA_VISIBLE_DEVICES") != "":
+        raise RuntimeError("CPU only, assertions required")
+    sys.modules["detect"] = legacy("detect")
+    storage = sys.modules["scores"] = legacy("scores")
+    ev = legacy("evaluate")
+    cohorts = sys.modules["cohorts"] = legacy("cohorts")
+    paper = legacy("paper")
+    import pandas as pd
+    result = {}
+    for version, digest in PACKAGES.items():
+        work = ARCHIVE/("S12_AD_"+version)/"work"
+        archive, = work.glob("upload.*/ad_v1_results.zip")
+        assert ev.digest(archive)==digest
+        # The v1 and v1.2 detection programs have the same SHA, but
+        # their complete frozen dependency trees are different.
+        storage.ROOT = work.parent/"code"
+        with ZipFile(archive) as z:
+            for batch, ref in COVERAGE.items():
+                if work != root(batch):
                     continue
-                k = r["arm"] + ("_both" if r["direction"] == "Bi" else ""), r["alpha"]
-                a = hits.setdefault(k, dict(detector=k[0], alpha=k[1], length=r["length"],
-                                            covered=r["covered"], events=1))
-                if r["marker"] in d.MARKS + ("B","C"):
-                    a[r["marker"]] = r["peak"]
-            for r in hits.values():
-                l, g, m0, mm = (r[k] for k in ("local_P", "overview_P", "D000", "D"))
-                r.update(L_only=l*(1-g)*(1-m0), G_only=g*(1-l)*(1-m0), M0_only=m0*(1-l)*(1-g),
-                         union_M0=max(l,g,m0), M0_gain_M=m0*(1-mm), M0_lost_M=mm*(1-m0))
-                events.append(r)
-    t = ev.thresholds(pd.DataFrame(series))
-    t.loc[t.direction=="Bi", "arm"] += "_both"
-    a = t.groupby(["arm","alpha"])
-    det = a[ev.COUNTS].sum().join(a[["F1","F1max"]].mean()).reset_index()
-    det["scope"] = "synthetic"
-    mark = pd.DataFrame(events).groupby(["detector","alpha","length"], as_index=False).sum()
-    mark["scope"] = "synthetic"
-    results = {"detectors": compare("detectors", det, ["scope","arm","alpha"]),
-               "markers": compare("markers", mark[mark.alpha != .01], ["scope","detector","alpha","length"])}
-    print("Additional .01 marker rows", len(mark[mark.alpha == .01]))
-    print("Estimated OLD gzip bytes", (sizes*6).tolist(), "elapsed", round(time.monotonic()-start, 2))
-    print("OLD PASS 576 series, 14400 arrays, 3456 author checks")
-    return dict(status="PASS", batch="OLD", series=576, arrays=14400, author=3456,
-                new_alpha_01_rows=66, common=results,
-                implementation={p:ev.digest(HERE/p) for p in ("detect.py","evaluate.py","regress_old.py")})
+                p = work/batch
+                checks = json.loads((p/"checks.json").read_bytes())
+                assert (p/"checks.json").read_bytes()==z.read(batch+"/checks.json")
+                assert checks["actual_sha256"]==ref["seal_sha256"] and checks["status"]=="PASS"
+                assert {a.name for a in (p/"tables").glob("*.csv.gz")}==set(checks["tables"])
+                for name, table in checks["tables"].items():
+                    assert ev.digest(p/"tables"/name)==table["sha256"]
+                replay = {}
+                seal = ev.verify(p,batch,ref["seal_sha256"],replay,workers)
+                rel, = [k for k in seal["code"] if k.endswith("/driver/detect.py")]
+                assert ev.digest(OLD/"detect.py")==seal["code"][rel]
+                assert replay["series"]==int(ref["actual"]) and replay["arrays"]==int(ref["arrays"])
+                row = {k:replay[k] for k in ("series","arrays","alarm_rows","marker_rows",
+                                             "seal","aliases","replay","actual_sha256")}
+                row.update(package=digest,implementation=seal["impl_sha"],tables=len(checks["tables"]))
+                if batch in cohorts.REAL:
+                    series = pd.read_csv(p/"tables/per_series.csv.gz",dtype={"key":str})
+                    orig = paper.compare(batch,seal["manifest"],cohorts.truth(batch),series)
+                    assert orig["status"]=="MATCH" and orig["matched"]==row["series"]
+                    row["orig"] = orig
+                result[batch] = row
+                print(batch, row["series"], "PASS",flush=True)
+    assert set(result)==set(COVERAGE)
+    with dest.open("x") as f:
+        json.dump(result,f,indent=2)
 
 
-if __name__ == "__main__":
-    if not __debug__:
-        raise RuntimeError("Run without -O")
-    report = run(Path(sys.argv[1]))
-    if len(sys.argv)>2:
-        with Path(sys.argv[2]).open("x") as f:
-            json.dump(report, f, indent=2)
-            f.write("\n")
+if __name__=="__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("dest",type=Path)
+    parser.add_argument("--workers",type=int,default=1)
+    args = parser.parse_args()
+    run(args.dest,args.workers)

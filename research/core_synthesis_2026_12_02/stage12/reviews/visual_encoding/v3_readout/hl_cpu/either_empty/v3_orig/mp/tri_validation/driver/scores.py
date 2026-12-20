@@ -11,7 +11,7 @@ ROOT = HERE.parents[11]
 sys.path[:0] = [str(HERE), str(HERE.parents[3]), str(HERE.parents[1])]
 from cohort import sha, digest
 
-PLAN_SHA = "a30eaf6e07e5f5d626b5099444f13e5b93557fc7"
+PLAN_SHA = "bc910563749e68798263f376c76a01304a7b1b3d"
 NAMES = tuple(("A A00 A01 A10 A11 B B00 B01 B10 B11 C D D000 D001 D010 D011 "
                "D100 D101 D110 D111 v3_P align_MS within000 within111 "
                "local_P overview_P rot1 rot2 rot3").split())
@@ -34,14 +34,15 @@ def manifest_hash(d):
 
 def read_manifest(path):
     import pandas as pd
-    d = pd.read_csv(path, dtype={"key": str, "pair": str, "group": str})
+    d = pd.read_csv(path, dtype={"key": str, "pair": str, "group": str}, keep_default_na=False,
+                    na_values={"seed": [""]})
     if d.seed.isna().all():
         d["seed"] = None
     return d
 
 
 def code_hashes():
-    paths = set(HERE.glob("*.py"))
+    paths = set(HERE.glob("*.py")) | {HERE.parents[1] / "ad_validation/driver/cohorts.py"}
     for module in tuple(sys.modules.values()):
         name = getattr(module, "__file__", None)
         if name:
@@ -76,7 +77,14 @@ def _finite_overview(sg, torch):
     sg.overview = overview
 
 
-def project(tokens, windows, T, eu, v3):
+def count_grid(grid, readout, log):
+    # Count once per input grid, before the repeated overview index reads.
+    count = int((~grid.isfinite()).sum())
+    if count:
+        log[readout] = count
+
+
+def project(tokens, windows, T, eu, v3, nonfinite=None):
     # Lazy imports keep receipt checks independent of torch and the old evaluator.
     import signals as sg
     import torch
@@ -89,6 +97,9 @@ def project(tokens, windows, T, eu, v3):
     raw = torch.from_numpy(tokens)
     assert raw.shape == (windows, 225, 896) and raw.dtype == torch.float32
     p, m, large, within = sg.distances(raw, v3)
+    if v3 and nonfinite is not None:
+        count_grid(m, "D", nonfinite)
+        count_grid(within, "within", nonfinite)
     out = sg.vectors(p, m, large, within, T, eu)
     if not v3:
         base = sg.fuse(large, m, p)
@@ -114,14 +125,20 @@ def validate(points, T):
             raise ValueError("Index equivalence failed: " + k)
 
 
-def receipt(path, meta, points):
+def receipt(path, meta, points, nonfinite=None):
     validate(points, meta["T"])
+    if nonfinite is None:
+        nonfinite = {}
+    if (not isinstance(nonfinite, dict) or set(nonfinite) - {"D", "within"} or
+            any(type(n) is not int or not 0 < n <= meta["windows"] * 225 for n in nonfinite.values())):
+        raise ValueError("Invalid nonfinite grid counts")
     return dict(key=meta["key"], batch=meta["cohort"], T=meta["T"],
                 windows=meta["windows"], input_sha256=meta["input_sha256"],
+                nonfinite=nonfinite,
                 npz_sha256=digest(path), scores={k: sha(points[k].tobytes(order="C")) for k in NAMES})
 
 
-def store(work, meta, points):
+def store(work, meta, points, nonfinite=None):
     path = Path(work) / "local" / (meta["key"] + ".npz")
     path.parent.mkdir(exist_ok=True)
     if path.with_suffix(".json").exists() or (Path(work) / "seal.json").exists():
@@ -131,16 +148,19 @@ def store(work, meta, points):
     with tmp.open("wb") as f:
         np.savez_compressed(f, **{k: points[k] for k in NAMES})
     tmp.replace(path)
-    atomic(path.with_suffix(".json"), dump(receipt(path, meta, points)))
+    atomic(path.with_suffix(".json"), dump(receipt(path, meta, points, nonfinite)))
 
 
-def read(work, meta):
+def read(work, meta, *, with_receipt=False):
     path = Path(work) / "local" / (meta["key"] + ".npz")
     info = json.loads(path.with_suffix(".json").read_bytes())
     with np.load(path, allow_pickle=False) as f:
         if len(f.files) != len(NAMES) or set(f.files) != set(NAMES):
             raise ValueError("Invalid NPZ members")
         points = {k: f[k] for k in NAMES}
-    if info != receipt(path, meta, points):
+    expected = receipt(path, meta, points, info.get("nonfinite"))
+    if meta["cohort"] in ("S1", "S2", "S3", "Q", "R_P11", "R_EXT6") and "nonfinite" not in info:
+        del expected["nonfinite"]
+    if info != expected:
         raise ValueError("Receipt mismatch: " + meta["key"])
-    return points
+    return (points, info) if with_receipt else points

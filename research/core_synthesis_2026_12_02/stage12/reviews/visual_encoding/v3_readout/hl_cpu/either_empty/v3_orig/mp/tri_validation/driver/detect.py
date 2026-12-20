@@ -1,190 +1,160 @@
-"""Label-free AD v1 predictions, including all parent decisions and peak ties."""
-import sys
-from pathlib import Path
-
+"""tri-v1: anonymous unsmoothed scores in, immutable segments and decisions out."""
 import numpy as np
 import pandas as pd
 from scipy.special import ndtri
-from scipy.stats import rankdata
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-
-ALPHAS = (.1, .01, .001)
-DIRECTIONS = ("F", "Bi")
-AX = tuple(f"A{i:02b}" for i in range(4))
-BX = tuple(f"B{i:02b}" for i in range(4))
-DX = tuple(f"D{i:03b}" for i in range(8))
-ROT = ("rot1", "rot2", "rot3")
-POINTS = ("A", *AX, "B", *BX, "C", "D", *DX, "v3_P", "align_MS", "within000",
-          "within111", "local_P", "overview_P", *ROT)
-FULL = ("A", "D", "A+D", "A+D000")
-CONTROLS = ("support", "protect", "top", "trim")
-SHIFTS = {"D000_delayed16": -16, "D000_advanced16": 16}
-LEGACY = ("A", "B", "D", "B00", "D000", "A+B", "A+D", "B+D", "A+B00",
-          "A+D000", "A+overview_P")
-MARKS = ("A", "D", "D000", "local_P", "overview_P", "LG", "LM_0", "GM_0",
-         "LGM_0", "LGM", "LG_rank", *ROT, "D_delayed16", "D_advanced16")
-ALARM_COLUMNS = ("arm direction alpha parent parent_id start end threshold peak_score "
-                 "support_A support_D protected rescued action reason new_start new_end").split()
-MARKER_COLUMNS = "arm direction alpha parent_id marker candidates score tied peak".split()
-
-
-def arms(old=False):
-    singles = ("A", "B", "D", "overview_P", *BX, *DX, *(() if old else AX))
-    pairs = tuple("A+" + k for k in ("D", "B", "overview_P", *DX, *SHIFTS))
-    return singles + pairs + (("A+B00", "B+D") if old else ("A00+D", "A00+D000"))
-
-
-def locators(arm, old=False):
-    if arm in CONTROLS:
-        return ("LGM_0",)
-    names = [arm, "LGM_0"]
-    if arm in FULL or (old and arm in LEGACY):
-        names.extend(MARKS)
-        if old:
-            names.extend(("B", "C"))
-    if arm == "A+D":
-        names.extend("LGM_0_" + rot for rot in ROT)
-    return tuple(dict.fromkeys(names))
+ALPHAS = (.1,.01,.001)
+DIRECTIONS = ("F","Bi")
+POINTS = tuple(("A A00 A01 A10 A11 B B00 B01 B10 B11 C D D000 D001 D010 D011 "
+                "D100 D101 D110 D111 v3_P align_MS within000 within111 "
+                "local_P overview_P rot1 rot2 rot3").split())
+MAIN = ("A","A+B","A+D000")
+FULL = (*MAIN,"A+D111")
+SHIFTS = {"D000_delayed16":-16, "D000_advanced16":16}
+ARMS = (*FULL,"B","A00","B00","A00+B00","A00+D000")
+AUDIT_ARMS = (*ARMS,*("A+"+s for s in SHIFTS))
+POLICIES = ("raw","weak","guard","quota")
+MARKS = ("A","L","G","M_0","LG","LM_0","GM_0","LGM_0","D111","LGM111")
+ROT = ("LGM_0_rot60","LGM_0_rot120","LGM_0_rot180")
+ID = "arm direction alpha parent_id".split()
+ALARM_COLUMNS = ID + "start end threshold peak_score".split()
+MARKER_COLUMNS = ID + "marker candidates score tied peak".split()
+DECISION_COLUMNS = ID + ("core agree support strong medium nearby rescue rescued budget rank "
+                         "raw weak guard quota cal95 c max_Z reason").split()
 
 
 def Z(x):
-    x = np.asarray(x, dtype=np.float64)
     if not np.isfinite(x).all():
-        raise ValueError("nonfinite Z input")
-    if x.min() == x.max():
+        raise ValueError("nonfinite score")
+    if x.min()==x.max():
         return np.zeros_like(x)
-    return (x - x.mean()) / x.std()
+    return (x-x.mean())/x.std()
 
 
 def F(x):
-    return pd.Series(x, dtype=float).ewm(span=max(1, len(x) // 100), adjust=True).mean().to_numpy()
+    return pd.Series(x,dtype=float).ewm(span=max(1,len(x)//100),adjust=True).mean().to_numpy()
 
 
 def Bi(x):
-    return (F(x) + F(x[::-1])[::-1]) / 2
+    return (F(x)+F(x[::-1])[::-1])/2
 
 
 def q(x, alpha):
-    return float(x.mean() + ndtri(1 - alpha) * x.std())
-
-
-def shift(x, k):
-    return x[np.clip(np.arange(len(x)) + k, 0, len(x) - 1)]
+    return float(x.mean()+ndtri(1-alpha)*x.std())
 
 
 def intervals(mask):
-    edges = np.flatnonzero(np.diff(np.r_[0, mask, 0])).tolist()
-    return list(zip(edges[::2], edges[1::2], strict=True))
+    e = np.flatnonzero(np.diff(np.r_[0,mask,0])).tolist()
+    return list(zip(e[::2],e[1::2],strict=True))
 
 
-def peak(x, a, b):
+def shift(x,k):
+    return x[np.clip(np.arange(len(x))+k,0,len(x)-1)]
+
+
+def peak(x,a,b):
     part = x[a:b]
-    p = a + int(part.argmax())
-    ties = np.flatnonzero(part == x[p]) + a
-    return p, float(x[p]), ";".join(map(str, ties.tolist()))
+    p = a+int(part.argmax())
+    ties = np.flatnonzero(part==x[p])+a
+    return p,float(x[p]),";".join(map(str,ties.tolist()))
 
 
-def signals(v, methods):
-    raw = {**v, **{name: shift(v["D000"], k) for name, k in SHIFTS.items()}}
-    z = {k: Z(x) for k, x in raw.items()}
-    l, g, m = z["local_P"], z["overview_P"], z["D000"]
-    out = dict(raw, LG=l+g, LM_0=l+m, GM_0=g+m, LGM_0=l+g+m, LGM=l+g+z["D"],
-               LG_rank=rankdata(l)/len(l) + rankdata(g)/len(g),
-               D_delayed16=shift(v["D"], -16), D_advanced16=shift(v["D"], 16))
-    for rot in ROT:
-        out["LGM_0_" + rot] = z[rot] + g + m
-    for arm in methods:
-        if "+" in arm:
-            a, b = arm.split("+")
-            out[arm] = z[a] + z[b]
-    return out
+def locators(arm,alpha):
+    names = (*MARKS,*(ROT if alpha==.1 else ())) if arm in FULL else ("L","G","M_0","LGM_0")
+    return tuple(dict.fromkeys((*names,arm)))
 
 
-def decisions(parents, score, strong, quota):
-    top = sorted(parents, key=lambda r: (-r["peak_score"], r["start"]))[:quota]
-    selected = {r["parent_id"] for r in top}
-    for row in parents:
-        a, b = row["start"], row["end"]
-        both = row["support_A"] and row["support_D"]
-        rescue = not both and row["protected"]
-        for arm, keep, reason in (
-            ("support", both, "both" if both else "unsupported"),
-            ("protect", both or rescue, "both" if both else "short_peak" if rescue else "unsupported"),
-            ("top", row["parent_id"] in selected, "equal_quota"),
-        ):
-            yield dict(row, arm=arm, action="keep" if keep else "delete", reason=reason,
-                       rescued=int(arm == "protect" and rescue),
-                       new_start=a if keep else "", new_end=b if keep else "")
-        core = np.flatnonzero(score[a:b] > strong) + a
-        i, j = a, b
-        if len(core):
-            p = row["_peak"]
-            i, j = min(p, int(core[0])), max(p, int(core[-1])) + 1
-        yield dict(row, arm="trim", action="trim" if (i, j) != (a, b) else "keep",
-                   reason="envelope" if len(core) else "empty_core", new_start=i, new_end=j)
-
-
-def predict(points: dict[str, np.ndarray], T: int) -> tuple[list[dict], list[dict]]:
-    old = set(points) == set(POINTS) - set(AX)
-    if T <= 0 or (not old and set(points) != set(POINTS)):
-        raise ValueError("wrong point inventory")
-    for name, x in points.items():
-        if x.shape != (T,) or x.dtype != "<f8" or not np.isfinite(x).all():
-            raise ValueError("invalid points: " + name)
-    for name, alias in (("A", "A11"), ("B", "B11"), ("D", "D111")):
-        if alias in points and not np.array_equal(points[name], points[alias]):
-            raise ValueError("alias mismatch: " + name)
-    methods = arms(old)
-    raw = signals(points, methods)
-    short = raw["local_P"] > q(raw["local_P"], .001)
-    confirm = ((raw["overview_P"] > q(raw["overview_P"], .01)) |
-               (raw["D000"] > q(raw["D000"], .01)))
-    alarms, markers = [], []
-    keys = tuple(dict.fromkeys(k for arm in methods for k in arm.split("+")))
-    forward = {k: F(raw[k]) for k in keys}
+def smooth(v,arms):
+    keys = tuple(dict.fromkeys(k for arm in arms for k in arm.split("+")))
+    forward = {k:F(v[k]) for k in keys}
     for direction in DIRECTIONS:
-        sm = forward if direction == "F" else {
-            k: (forward[k] + F(raw[k][::-1])[::-1]) / 2 for k in keys}
-        z = {k: Z(x) for k, x in sm.items()}
-        support = [sm[k] > q(sm[k], .1) for k in ("A", "D")]
-        for arm in methods:
+        sm = forward if direction=="F" else {k:(forward[k]+F(v[k][::-1])[::-1])/2 for k in keys}
+        z = {k:Z(sm[k]) for k in keys}
+        for arm in arms:
             if "+" in arm:
-                x, y = arm.split("+")
-                score = z[x] + z[y]
-            else:
-                score = sm[arm]
-            if not np.isfinite(score).all():
-                raise ValueError("nonfinite score: " + arm)
-            names = locators(arm, old)
+                a,b = arm.split("+")
+                sm[arm] = z[a]+z[b]
+        yield direction,sm
+
+
+def supports(a,b,core,bits,strong,medium,global_medium):
+    names = {3:"A+B",5:"A+D000",6:"B+D000",7:"A+B+D000"}
+    support = ";".join(names[k] for k in sorted(set(bits[a:b])) if k in names)
+    centers = np.flatnonzero(medium[a:b])+a
+    nearby = any(global_medium[max(a,p-4):min(b,p+5)].any() for p in centers)
+    strong = strong[a:b].any()
+    rescue = strong or nearby
+    weak = core or bool(support)
+    reasons = [s for s,flag in (("core",core),("agree",support),("strong",strong),
+                              ("medium_nearby",nearby)) if flag]
+    return dict(core=int(core),agree=int(bool(support)),support=support or "-",
+                strong=int(strong),medium=int(bool(len(centers))),nearby=int(nearby),
+                rescue=int(rescue),rescued=int(rescue and not weak),weak=int(weak),
+                guard=int(weak or rescue),reason=";".join(reasons) or "unsupported")
+
+
+def rank(rows):
+    budget = sum(r["guard"] for r in rows)
+    for i,r in enumerate(sorted(rows,key=lambda r:(-r["peak_score"],r["start"])),1):
+        r.update(rank=i,budget=budget,quota=int(i<=budget))
+
+
+def predict(points:dict,T:int,calibration=None):
+    return _predict(points,T,calibration,ARMS)
+
+
+def _predict(points,T,calibration,arms):
+    if T<=0 or set(points)!=set(POINTS):
+        raise ValueError("wrong point inventory")
+    for name,x in points.items():
+        if x.shape!=(T,) or x.dtype.str!="<f8" or not np.isfinite(x).all():
+            raise ValueError("invalid points: "+name)
+    for k,alias in (("A","A11"),("B","B11"),("D","D111")):
+        if not np.array_equal(points[k],points[alias]):
+            raise ValueError("alias mismatch: "+k)
+    l,g,m = (points[k] for k in ("local_P","overview_P","D000"))
+    raw = dict(points,L=l,G=g,M_0=m)
+    if arms==AUDIT_ARMS:
+        raw.update({k:shift(m,s) for k,s in SHIFTS.items()})
+    zl,zg,zm = Z(l),Z(g),Z(m)
+    raw.update(LG=zl+zg,LM_0=zl+zm,GM_0=zg+zm,LGM_0=zl+zg+zm,LGM111=zl+zg+Z(raw["D111"]))
+    for i,name in enumerate(ROT,1):
+        raw[name] = Z(raw[f"rot{i}"])+zg+zm
+    for arm in arms:
+        if "+" in arm:
+            x,y = arm.split("+")
+            raw[arm] = Z(raw[x])+Z(raw[y])
+    rescue = (l>q(l,.001),l>q(l,.01),(g>q(g,.01))|(m>q(m,.01)))
+    alarms,markers,decisions = [],[],[]
+    for direction,sm in smooth(raw,arms):
+        bits = sum((1<<i)*(sm[k]>q(sm[k],.1)) for i,k in enumerate(("A","B","D000")))
+        for arm in arms:
+            h = sm[arm]
+            zh,core = Z(h),q(h,.01)
             for alpha in ALPHAS:
-                threshold = q(score, alpha)
-                parents, primary = [], []
-                for idx, (a, b) in enumerate(intervals(score > threshold)):
-                    protected = any(confirm[max(a, p-4):min(b, p+5)].any()
-                                    for p in np.flatnonzero(short[a:b]) + a)
-                    row = dict(arm=arm, direction=direction, alpha=alpha, parent=arm,
-                               parent_id=idx, start=a, end=b, threshold=threshold,
-                               peak_score=float(score[a:b].max()),
-                               support_A=int(support[0][a:b].any()), support_D=int(support[1][a:b].any()),
-                               protected=int(protected), rescued=0, action="keep", reason="original",
-                               new_start=a, new_end=b)
-                    alarms.append(row)
-                    for name in names:
-                        p, value, candidates = peak(raw[name], a, b)
-                        mark = dict(arm=arm, direction=direction, alpha=alpha, parent_id=idx,
-                                    marker=name, candidates=candidates, score=value,
-                                    tied=int(";" in candidates), peak=p)
-                        markers.append(mark)
-                        if arm == "A+D" and name == "LGM_0":
-                            primary.append(mark)
-                            parents.append(dict(row, _peak=p))
-                if parents:
-                    quota = sum((r["support_A"] and r["support_D"]) or r["protected"]
-                                for r in parents)
-                    for child in decisions(parents, score, q(score, .01), quota):
-                        child.pop("_peak")
-                        alarms.append(child)
-                        if child["action"] != "delete":
-                            markers.append(dict(primary[child["parent_id"]], arm=child["arm"]))
-    return alarms, markers
+                threshold = q(h,alpha)
+                c = (calibration or {}).get((T,arm,direction)) if alpha==.1 and arm in MAIN else None
+                parents = []
+                for idx,(a,b) in enumerate(intervals(h>threshold)):
+                    key = dict(arm=arm,direction=direction,alpha=alpha,parent_id=idx)
+                    score = float(h[a:b].max())
+                    alarms.append(dict(key,start=a,end=b,threshold=threshold,peak_score=score))
+                    for name in locators(arm,alpha):
+                        p,value,ties = peak(raw[name],a,b)
+                        markers.append(dict(key,marker=name,candidates=ties,score=value,
+                                            tied=int(";" in ties),peak=p))
+                    z = float(zh[a:b].max())
+                    decision = dict(key,raw=1,max_Z=z,c=c if c is not None else "NA",
+                                    cal95=int(z>c) if c is not None else "NA",
+                                    start=a,peak_score=score,**supports(a,b,score>core,bits,*rescue))
+                    parents.append(decision)
+                rank(parents)
+                for r in parents:
+                    del r["start"],r["peak_score"]
+                    if alpha!=.1:
+                        assert r["core"]==r["weak"]==r["guard"]==r["quota"]==1
+                    if arm not in MAIN:
+                        r.update(weak="NA",guard="NA",quota="NA",rank="NA",budget="NA",
+                                 rescued=0,reason="diagnostic_raw")
+                decisions.extend(parents)
+    return alarms,markers,decisions

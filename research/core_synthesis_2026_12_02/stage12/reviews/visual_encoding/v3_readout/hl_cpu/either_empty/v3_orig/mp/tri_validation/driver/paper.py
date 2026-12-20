@@ -51,10 +51,12 @@ def reference(batch, manifest, truth):
 
 
 def compare(batch, manifest, truth, series):
-    """Forward A vs historical ORIG. Report deviations without gating evaluation."""
+    """Forward raw A vs historical ORIG. The audit gates on MATCH."""
     try:
         ref = reference(batch, manifest, truth)
         cur = series[(series.arm=="A") & (series.direction=="F")]
+        if "policy" in cur:
+            cur = cur[cur.policy=="raw"]
         joined = cur.merge(ref, on=["key","alpha"], how="outer", validate="one_to_one",
                            suffixes=("", "_orig"), indicator=True)
         if not joined._merge.eq("both").all() or len(joined)!=3*len(manifest):

@@ -1,225 +1,243 @@
-"""CPU preflight; optional --regress runs only four OLD examples on CUDA."""
-
-import argparse
-from collections import Counter
+"""Original-machine tests: no inference on any formal tri-v1 input."""
 import hashlib
+import io
 import json
 from pathlib import Path
-import sys
 import tempfile
-from types import SimpleNamespace
+import unittest
 import zipfile
+from unittest.mock import patch
+from types import SimpleNamespace
+import gzip
+import sys
 
 import numpy as np
+import pandas as pd
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-import cohorts
-
-
-def short(s):
-    return hashlib.sha256(s.encode()).hexdigest()[:24]
+import cohorts as c
+import scores
 
 
-def test_inputs(old=None):
-    expected = cohorts.manifest("OLD")
-    if old:
-        if old.suffix == ".zip":
-            with zipfile.ZipFile(old) as z:
-                raw = z.read("seal.json")
-        else:
-            raw = old.read_bytes()
-        # Pinned from the released mp_full.zip.
-        assert hashlib.sha256(raw).hexdigest() == "5a4db05f95b05b7b1213358ebc9b0028936518ef7ad651883467a5347336e50f"
-        for m, r in zip(expected.to_dict("records"), json.loads(raw)["receipts"], strict=True):
-            assert m["input_sha256"] == r["input_sha"]
-            assert all(m[k] == r[k] for k in ("key", "pair", "source", "windows", "T"))
-    keys, values = set(expected.key), set(expected.input_sha256)
-    assert len(keys) == len(values) == 576
-    smoke = list(cohorts.inputs("SMOKE"))
-    first = cohorts.manifest("S1")
-    assert len(smoke) == 9 and smoke[-1][0]["windows"] == 20
-    np.testing.assert_array_equal(smoke[-1][1], smoke[0][1][:-7])
-    assert cohorts.truth("SMOKE")[smoke[-1][0]["key"]]["side"] == "tail"
-    for batch, n in (("SMOKE", 9), ("S1", 576), ("S2", 576), ("S3", 576), ("Q", 544)):
-        d = cohorts.manifest(batch)
-        assert list(d) == "cohort seed source group key pair T windows input_sha256 status".split()
-        assert len(d) == d.key.nunique() == d.input_sha256.nunique() == n
-        assert keys.isdisjoint(d.key) and values.isdisjoint(d.input_sha256)
-        keys.update(d.key)
-        values.update(d.input_sha256)
-        if batch == "SMOKE":
-            continue
-        assert d.pair.value_counts().eq(2).all()
-        t = cohorts.truth(batch)
-        if batch == "Q":
-            assert d.group.nunique() == 96 and set(d.source) == {"square_q"}
-            assert Counter(v["condition"] for v in t.values()) == dict(outside=192, inside=192, cross=160)
-        else:
-            assert len(d.groupby("source")) == 4 and d.groupby("source").pair.nunique().eq(72).all()
-            assert Counter(v["width"] for v in t.values()) == dict.fromkeys((1, 2, 8, 24, 60, 120), 96)
-        it = cohorts.inputs(batch)
-        for (m, x), (p, z) in zip(it, it, strict=True):
-            assert set(m) == set(d) - {"status"} and x.dtype.str == "<f8"
-            v, u = t[m["key"]], t[p["key"]]
-            a, b = v["start"], v["end"]
-            assert a >= 240 and b <= len(x) - 240
-            assert not v["y"].any() and u["y"].dtype == bool
-            assert m["pair"] == p["pair"] == v["pair"] == u["pair"]
-            np.testing.assert_array_equal(np.flatnonzero(u["y"]), np.arange(a, b))
-            np.testing.assert_array_equal(x != z, u["y"])
-            np.testing.assert_allclose(z[a:b] - x[a:b], v["sign"] * v["strength"] * x.std())
-            if batch != "Q":
-                prefix = f"ad-v1/{batch}/{m['seed']}/{m['source']}/{len(x)}/{v['i']}"
-                assert m["pair"] == short(prefix)
-                assert [m["key"], p["key"]] == [short(prefix + s) for s in ("/0", "/1")]
-                continue
-            w, h, s, r = (v[k] for k in ("width", "h", "s", "r"))
-            rng = np.random.default_rng([2026122104, w, h, int(s > 0), r])
-            assert a == rng.integers(720, 2160)
-            plateau = np.rint(x - rng.normal(0, 0.16, 2880)).astype(int)
-            edges = np.flatnonzero(np.diff(plateau)) + 1
-            assert np.all(np.diff(edges) == 144) and set(plateau) == {-1, 1}
-            if v["condition"] == "cross":
-                assert w > 1 and a + w // 2 in edges and plateau[a + w // 2] == s * (-1)**r
-            else:
-                assert np.all(plateau[a:b] == (s if v["condition"] == "outside" else -s))
-    assert expected.equals(cohorts.manifest("OLD"))
-    assert first.equals(cohorts.manifest("S1"))
-    print("PASS inputs, geometry, isolation, uniqueness", len(keys), "released seal checked:", bool(old))
+def identifier(text):
+    return hashlib.sha256(text.encode()).hexdigest()[:24]
 
 
-def _stub_detect(points, T):
-    assert len(points) == 29 and points["A"].shape == (T,)
-    return [dict(start=0, end=1)], [dict(peak=0, score=1/3)]
+class Inputs(unittest.TestCase):
+    def test_collision(self):
+        import real_manifest
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with patch.dict(c.SEEDS, SMOKE=c.old.SEEDS["SMOKE"]), self.assertRaises(ValueError):
+                real_manifest.check(root)
+            record = json.loads((root/"isolation.json").read_bytes())
+            self.assertEqual(record["collisions"], [
+                dict(field="seed", prior="ad/SMOKE", batch="tri/SMOKE")])
+            self.assertEqual(json.loads((root/"R_NEW/status.json").read_bytes())["status"], "NOT_RUN")
+
+    def test_legacy(self):
+        for b in ("S1", "R_P11"):
+            pd.testing.assert_frame_equal(c.manifest(b), c.old.manifest(b))
+            expected = c.old.truth(b)
+            actual = c.truth(b)
+            self.assertEqual(actual.keys(), expected.keys())
+            for key, prior in expected.items():
+                row = actual[key]
+                np.testing.assert_array_equal(row["y"], prior.pop("y"))
+                self.assertEqual(len(row["events"]), prior.pop("events", len(row["events"])))
+                self.assertEqual({k: row[k] for k in prior}, prior)
+                self.assertEqual(row["widths"], [j-i for i, j in row["events"]])
+
+    def test_structure(self):
+        self.assertEqual(c.FORMAL, ("S4", "S5", "S6", "CLOSE", "Q2"))
+        for seed, b in enumerate(("SMOKE", *c.FORMAL), 2026122200):
+            d = c.manifest(b)
+            self.assertTrue(d.seed.eq(seed).all())
+            self.assertEqual(len(d), {"SMOKE": 9, "CLOSE": 672, "Q2": 544}.get(b, 576))
+            self.assertEqual(list(d), "cohort seed source group key pair T windows input_sha256 status".split())
+            pd.testing.assert_frame_equal(d, scores.read_manifest(io.StringIO(d.to_csv(index=False))))
+            t = c.truth(b)
+            self.assertEqual(list(t), list(d.key))
+            values = {}
+            for m, x in c.inputs(b):
+                v = t[m["key"]]
+                self.assertEqual(m["input_sha256"], hashlib.sha256(x.astype("<f8").tobytes()).hexdigest())
+                self.assertEqual(v["pair"], m["pair"])
+                self.assertEqual(v["T"], len(x))
+                self.assertEqual(v["y"].dtype, bool)
+                suffix = "/1" if v["side"] == "injected" else "/0"
+                prefix = f"tri-v1/{b}/{seed}/"
+                if b == "CLOSE":
+                    name = prefix + "{family}/{p}/{r}".format(**v)
+                    self.assertEqual(m["group"], identifier(name))
+                    self.assertEqual(m["pair"], "")
+                    g = v["gap"]
+                    suffix = f"/gap/{g}" if g else "/normal"
+                    if g:
+                        events = v["events"]
+                        self.assertEqual(tuple(v["widths"]), v["pattern"])
+                        self.assertGreaterEqual(events[0][0], 240)
+                        self.assertLessEqual(events[-1][1], 2640)
+                        for (_, end), (start, _) in zip(events, events[1:]):
+                            self.assertEqual(start-end, g)
+                            self.assertFalse(v["y"][end:start].any())
+                        base = values[m["group"]]
+                        z = base.copy()
+                        for j, (a, e) in enumerate(events):
+                            amp = (2, -2, 4*(-1)**j, -4*(-1)**j)[v["r"]] * base.std()
+                            self.assertEqual(amp, v["amplitudes"][j])
+                            z[a:e] += amp
+                        np.testing.assert_array_equal(z, x)
+                    else:
+                        values[m["group"]] = x
+                elif b == "Q2":
+                    block = prefix + "{width}/{h}/{s}/{r}".format(**v)
+                    self.assertEqual(m["group"], identifier(block))
+                    name = block + "/" + v["condition"]
+                    self.assertFalse(v["width"] == 1 and v["condition"] == "cross")
+                else:
+                    name = prefix + "{family}/".format(**v) + f"{max(len(x),1440)}/{v['i']}"
+                    if v["side"] == "tail":
+                        suffix = "/tail"
+                if b != "CLOSE" and suffix != "/tail":
+                    self.assertEqual(m["pair"], identifier(name))
+                    if suffix == "/1":
+                        self.assertEqual(v["events"], [(v["start"], v["end"])])
+                        self.assertEqual(v["widths"], [v["width"]])
+                if v["side"] != "injected":
+                    self.assertEqual(v["events"], [])
+                self.assertEqual(v["y"].sum(), sum(v["widths"]))
+                self.assertEqual(m["key"], identifier(name + suffix))
+            if b == "CLOSE":
+                self.assertEqual(d.group.nunique(), 112)
+                self.assertTrue(d.group.value_counts().eq(6).all())
+            elif b != "SMOKE":
+                self.assertTrue(d.pair.value_counts().eq(2).all())
+                if b == "Q2":
+                    self.assertEqual(d.group.nunique(), 96)
+
+    def test_nonfinite(self):
+        import torch
+        log = {}
+        a = torch.tensor([1., float("nan"), float("inf"), -float("inf")])
+        scores.count_grid(a, "D", log)
+        scores.count_grid(a[:1], "within", log)
+        self.assertEqual(log, {"D": 3})
+        self.assertTrue(torch.isnan(a[1]))
 
 
-def test_storage():
-    import export
-    import scores
+def seal_stub(work, workers):
     import seal
-    from unittest.mock import patch
-
-    stub = SimpleNamespace(predict=_stub_detect, ALARM_COLUMNS=["start", "end"],
-                           MARKER_COLUMNS=["peak", "score"])
-    with tempfile.TemporaryDirectory() as temp, patch.dict(sys.modules, detect=stub):
-        work = Path(temp) / "SMOKE"
-        work.mkdir()
-        d = cohorts.manifest("SMOKE")
-        d["status"] = "ok"
-        d.to_csv(work / "manifest.csv", index=False)
-        spec = dict(batch="SMOKE", seed=cohorts.SEEDS["SMOKE"], code=scores.code_hashes(),
-                    packages={}, python="test", cuda="test", device_name="test",
-                    manifest_sha256=scores.manifest_hash(d), impl_sha="test", plan_sha=scores.PLAN_SHA)
-        (work / "predict_config.json").write_bytes(scores.dump(spec))
-        for m in d.to_dict("records"):
-            scores.store(work, m, {name: np.arange(m["T"], dtype="<f8") for name in scores.NAMES})
-            assert len(scores.read(work, m)) == 29
-        receipt = work / "local" / (m["key"] + ".json")
-        data = receipt.read_bytes()
-        obj = json.loads(data)
-        obj["scores"]["A"] = "0"*64
-        receipt.write_bytes(scores.dump(obj))
-        with np.testing.assert_raises(ValueError):
-            scores.read(work, m)
-        receipt.write_bytes(data)
-        seal.run(work)
-        with np.testing.assert_raises(FileExistsError):
-            seal.run(work)
-        assert len(json.loads((work / "seal.json").read_bytes())["receipts"]) == 9
-        # Integration fixture uses only synthetic dummy vectors in a temporary SMOKE.
-        (work / "predict.log").write_text("test\n")
-        (work / "checks.json").write_text("{}\n")
-        for folder, names in [
-            (work / "tables", "per_series thresholds by_source events markers overlap index lag fp_controls pairs"),
-            (work.parent / "summary", "decisions contrasts coverage"),
-        ]:
-            folder.mkdir()
-            for name in names.split():
-                (folder / (name + ".csv")).write_text("key,count\nexample,1\n")
-        with patch.object(cohorts, "FORMAL", ("SMOKE",)):
-            export.run(work.parent, "test", "test")
-        assert len(list(work.parent.glob("upload.*/ad_v1_*.zip"))) == 2
-        assert len(list(work.parent.glob("export/SMOKE_points/local/*.npz"))) == 9
-    print("PASS roundtrip, tampering, stub seal, overwrite refusal")
+    cal = work / "test.csv"
+    cal.write_text("stub\n")
+    detector = SimpleNamespace(ALARM_COLUMNS=("a",), MARKER_COLUMNS=("b",), DECISION_COLUMNS=("c",),
+                               predict=lambda p, n, c: ([[p["A"][0]]], [[n]], [[1]]))
+    calibration = SimpleNamespace(PATH=cal, load=lambda path: {}, digest=scores.digest)
+    with patch.dict(sys.modules, detect=detector, calibrate=calibration), \
+            patch.object(c, "truth", side_effect=AssertionError("unblinding")):
+        seal.run(work, workers, cal)
 
 
-def test_export():
-    import export
-    import gzip
-    with tempfile.TemporaryDirectory() as tmp:
-        root = Path(tmp)
-        src = root / "results"
-        src.mkdir()
-        f = src / "table.csv.gz"
-        for unsafe in ("192." + "0.2.1", "/" + "home/test", "sk-" + "x"*40, "2001:db8:" + ":1"):
-            f.write_bytes(gzip.compress(unsafe.encode()))
-            with np.testing.assert_raises(ValueError):
-                export.scan(f)
-        export._private("a[1:" + ":2]", python=True)
-        with np.testing.assert_raises(ValueError):
-            export._private("address = '2001:" + "db8:" + ":1'", python=True)
-        f.write_bytes(gzip.compress(b"alpha,arm\n0.1,A\n"))
-        link = src / "alias"
-        link.symlink_to(f)
-        with np.testing.assert_raises(ValueError):
-            export.pack(src, root)
-        link.unlink()
-        archive = export.pack(src, root)
-        export.verify(archive)
-        with archive.open("ab") as stream:
-            stream.write(b"x")
-        with np.testing.assert_raises(ValueError):
-            export.verify(archive)
-    print("PASS privacy, symlink refusal, archive verification, tampering")
+class Seal(unittest.TestCase):
+    def test_seal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            w = root/"SMOKE"
+            w.mkdir()
+            d = c.manifest("SMOKE")
+            d.status = "ok"
+            d.to_csv(w/"manifest.csv", index=False)
+            cfg = dict(batch="SMOKE", plan_sha=scores.PLAN_SHA, impl_sha="0"*40, code=scores.code_hashes(),
+                       protocol_sha256=scores.digest(c.PROTOCOL), seed=c.SEEDS["SMOKE"],
+                       packages={}, manifest_sha256=scores.manifest_hash(d))
+            (w/"predict_config.json").write_bytes(scores.dump(cfg))
+            for m in d.to_dict("records"):
+                scores.store(w, m, {k: np.full(m["T"], 1/3) for k in scores.NAMES})
+            sidecar = w/"local"/(m["key"] + ".json")
+            original = sidecar.read_bytes()
+            bad = json.loads(original)
+            bad["scores"]["D"] = "0"*64
+            sidecar.write_bytes(scores.dump(bad))
+            with self.assertRaises(ValueError):
+                seal_stub(w, 1)
+            sidecar.write_bytes(original)
+            seal_stub(w, 1)
+            with self.assertRaises(FileExistsError):
+                seal_stub(w, 1)
+            data = json.loads((w/"seal.json").read_bytes())
+            self.assertEqual(len(data["receipts"]), 9)
+            self.assertEqual(data["calibration_sha256"], scores.digest(w/"test.csv"))
+            for name in ("alarms", "markers", "decisions"):
+                path = w/"predictions"/(name + ".csv.gz")
+                self.assertEqual(data["predictions"][path.name], scores.digest(path))
+                self.assertEqual(path.read_bytes()[4:8], bytes(4))
+                rows = gzip.decompress(path.read_bytes()).decode().splitlines()
+                self.assertEqual([s.split(",")[1] for s in rows[1:]], d.key.tolist())
+                if name == "alarms":
+                    self.assertTrue(rows[1].endswith(format(1/3, ".17g")))
+            self.check_delivery(root, w)
+
+    def check_delivery(self, root, w):
+        import export
+        (w/"tables").mkdir()
+        (root/"summary").mkdir()
+        for stem in export.SUMMARY:
+            (root/"summary"/(stem+".csv")).write_text("batch,status\nSMOKE,TEST\n")
+        tables = {}
+        for stem in ("per_series", "events", "by_source", "by_length", "widths", "pairs"):
+            target = w/"tables"/(stem+".csv.gz")
+            target.write_bytes(gzip.compress(b"batch,status\nSMOKE,TEST\n", mtime=0))
+            tables[target.name] = dict(sha256=scores.digest(target))
+        (w/"predict.log").write_text("test\n")
+        (w/"checks.json").write_bytes(scores.dump(dict(
+            batch="SMOKE", status="PASS", actual_sha256=scores.digest(w/"seal.json"), tables=tables)))
+        points = "tri_v1_SMOKE_points"
+        with patch.object(c, "FORMAL", ("SMOKE",)), patch.object(export, "PACKAGES", export.PACKAGES | {points}):
+            export.run(root, batches=("SMOKE",), calibration=w/"test.csv")
+        with zipfile.ZipFile(root/"delivery"/(points+".zip")) as z:
+            self.assertEqual(len(z.namelist()), 10)
+        with zipfile.ZipFile(root/"delivery/tri_v1_results.zip") as z:
+            self.assertEqual(z.read("SMOKE/seal.json"), (w/"seal.json").read_bytes())
+            self.assertEqual(json.loads(z.read("R_NEW/status.json"))["status"], "NOT_RUN")
+            self.assertEqual(len([n for n in z.namelist() if n.startswith("summary/")]), 13)
 
 
-def regress(args):
-    import predict
-    import scores
-    import torch
+class Export(unittest.TestCase):
+    def test_audit(self):
+        import export
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/"checks.json").write_text("{}")
+            (root/"hidden.csv").write_text("must not ship")
+            src = root/"overlap.csv"
+            for text in ("key,n\nexample,1\n", "file_name,n\nexample,1\n",
+                         "source,n\n" + "a"*24 + ",1\n", "input_sha256,n\nx,1\n"):
+                src.write_text(text)
+                with self.assertRaises(ValueError):
+                    export.run(root, cpu=True)
+            src.write_text("source,n\nDEV,4\n")
+            export.run(root, cpu=True)
+            archive = root/"delivery/ad_cpu_audit.zip"
+            with zipfile.ZipFile(archive) as z:
+                self.assertNotIn("hidden.csv", z.namelist())
+                self.assertEqual(z.read("overlap.csv"), src.read_bytes())
+                self.assertIn("capacity.csv", json.loads(z.read("config.json"))["missing"])
+            with self.assertRaises(FileExistsError):
+                export.run(root, cpu=True)
+            archive.with_suffix(".zip.sha256").write_text("wrong")
+            with self.assertRaises(ValueError):
+                export.verify(archive)
 
-    predict.cuda_setup()
-    from signals import ms, trial
-    import encode
-    eu = trial.load_eu(args.eu)
-    weights = encode.load(args.model, "cuda")
-    seen, diffs = set(), {}
-    with torch.inference_mode():
-        for m, x in cohorts.inputs("OLD"):
-            if m["source"] in seen or m["T"] != 1440:
-                continue
-            with tempfile.TemporaryDirectory(dir=args.regress) as folder:
-                scratch = Path(folder)
-                out = predict.compute(m["key"], x, weights, eu, scratch, 16)
-                ref = ms.run(scratch / (m["key"] + "_full.npy"), m, "full", eu)
-                with np.load(args.old.parent / "local" / (m["key"] + ".npz"), allow_pickle=False) as old:
-                    assert set(old.files) == set(scores.NAMES) - {"A00", "A01", "A10", "A11"}
-                    refs = {name: old[name] for name in old.files}
-                refs.update(A00=ref["full_zero"], A11=ref["full_MS"])
-                for k, arr in refs.items():
-                    diffs[k] = max(diffs.get(k, 0.0), float(np.max(np.abs(arr-out[k]))))
-                scores.validate(out, m["T"])
-                print("OLD", m["source"], m["key"])
-            seen.add(m["source"])
-            if len(seen) == 4:
-                break
-    print("MAX_ABS", json.dumps(diffs, sort_keys=True))
-    assert len(seen) == 4 and len(diffs) == 27 and max(diffs.values()) == 0
+    def test_privacy(self):
+        import export
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp)/"data.csv.gz"
+            src.write_bytes(gzip.compress(("x\n/" + "home/" + "private-person").encode()))
+            with self.assertRaises(ValueError):
+                export.scan(src)
+            with patch.dict("os.environ", AD_PRIVATE_WORDS="sample-no-share"):
+                with self.assertRaises(ValueError):
+                    export._private("sample-no-share")
 
 
 if __name__ == "__main__":
-    if not __debug__:
-        raise RuntimeError("Run without -O")
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--old", type=Path)
-    parser.add_argument("--regress", type=Path, help="scratch parent for CUDA regression")
-    parser.add_argument("--model", type=Path)
-    parser.add_argument("--eu", type=Path)
-    args = parser.parse_args()
-    if args.regress:
-        regress(args)
-    else:
-        test_inputs(args.old)
-        test_storage()
-        test_export()
+    unittest.main()

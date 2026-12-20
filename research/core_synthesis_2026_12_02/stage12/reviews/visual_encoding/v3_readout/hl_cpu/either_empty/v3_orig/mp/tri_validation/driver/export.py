@@ -1,59 +1,82 @@
-"""Stage only the public AD-v1 products and verify both layers of checksums."""
-
+"""Build only the public RETURN §1 products from a new, private staging tree."""
 import argparse
 import csv
 from datetime import datetime, timezone
+from functools import lru_cache
 import getpass
 import gzip
-import hashlib
 import io
 import ipaddress
 import json
 import os
 from pathlib import Path
+import platform
 import re
 import shutil
-import sys
+import stat
+import subprocess
 import tempfile
 import tokenize
 import zipfile
 
 import numpy as np
+import pandas as pd
+import scipy
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
 import cohorts
-import paper
+import real
 import scores
 
+CPU = ("width_check claim_status risk_by_arm controls location_by_mask overlap capacity "
+       "sensitivity index contrasts calibration").split()
+SUMMARY = ("coverage decisions contrasts thresholds risk_by_arm controls location_by_mask "
+           "capacity overlap index sensitivity errors resources").split()
+PACKAGES = {"ad_cpu_audit", "tri_v1_results", *(f"tri_v1_{b}_points" for b in cohorts.FORMAL)}
 PRIVATE = re.compile(
-    r"/(?:home|Users|private/var)/|(?<!\w)(?:" + "|".join(map(re.escape, filter(None, [
-        getpass.getuser(), *os.environ.get("AD_PRIVATE_WORDS", "").split(",")]))) + r")(?!\w)"
-    r"|(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])"
+    r"(?<![\w.-])/(?:home|Users|private/var|root|mnt|tmp)/|(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])"
     r"|-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_|github_pat_|sk-|AKIA)[\w-]{16,}"
     r"|(?:password|passwd|api[_-]?key|secret|access[_-]?token)[\"']?\s*[:=]\s*[\"']?[^\s,;]{6,}"
     r"|bearer\s+[\w.-]{8,}|https?://[^/\s]+:[^/\s]+@", re.I)
 IP6 = re.compile(r"(?<![\w:])(?:[\da-fA-F]{0,4}:){2,7}[\da-fA-F]{0,4}(?![\w:])")
-METHOD = dict(
-    alpha=[0.1, 0.01, 0.001], fixed=0.1, primary="A+D vs A (F)", seeds=cohorts.SEEDS,
-    arms="A B D D000 overview_P A+{B,D,overview_P,D000..D111} D000..D111 "
-         "A00..A11 B00..B11 A00+{D,D000} A+D000 shifted +/-16",
-    smoothing="EWMA span=max(1,T//100), adjust=True; Bi=(forward+reverse)/2; fuse after smoothing",
-    threshold="strict > mean + ndtri(1-alpha)*std(ddof=0), float64, half-open",
-    index="H,R,S: inner,row-end,seam; X,Z: shift pooled grids, blank last cell",
-    markers="earliest maximum; LGM_0=Z(local_P)+Z(overview_P)+Z(D000); alternatives README §6",
-    gates="support A,D at .1; rescue local_P .001 with overview_P or D000 .01 within 4; "
-          "matched count; trim to .01 and original peak",
-    bootstrap="PCG64, paired 10000 draws seed 4217301, R datasets 10000 draws seed 4217302 "
-              "above 6 groups, 2-6 groups exhaustive, linear 95%",
-)
+CASE_FIELD = re.compile(
+    r"(^|_)(key|keys|name|filename|file|path|(?:input|value|raw)_(?:sha\d*|digest|hash)|series_id|series_name|"
+    r"event_id|parent_id|pair_id|block_id|start|end|coordinate|waveform|tokens|label_array|x|y)($|_)"
+    r"|^(pair|block)$", re.I)
+CASE_VALUE = re.compile(r"(?<![a-f0-9])[a-f0-9]{24}(?![a-f0-9])|\.(?:csv|out|npz|npy)\b", re.I)
+
+
+@lru_cache
+def forbidden_words(extra):
+    words = [getpass.getuser(), *extra.split(",")]
+    return re.compile(r"(?<!\w)(?:" + "|".join(re.escape(s.strip()) for s in words if s.strip())
+                      + r")(?!\w)", re.I)
+
+
+@lru_cache
+def real_identifiers():
+    # No labels. Catch case IDs hidden in otherwise permitted columns or source constants.
+    names, hashes = set(), set()
+    base = Path(os.environ.get("TRI_ARCHIVE", "~/explore_2612")).expanduser()
+    for batch in cohorts.REAL:
+        path = base/"S12_AD_V12/work"/batch/"real_manifest.csv"
+        if path.is_file():
+            with path.open(encoding="utf-8") as f:
+                for r in csv.DictReader(f):
+                    names.add(r["name"])
+                    hashes.update(r[k] for k in ("key", "raw_file_sha256", "input_sha256"))
+    return names, hashes
+
+
+def contains_case(text):
+    names, hashes = real_identifiers()
+    return (any(s in text for s in names) or
+            any(s in hashes for s in re.findall(r"\b[0-9a-f]{24,64}\b", text)))
 
 
 def _private(text, python=False):
-    if PRIVATE.search(text):
+    if PRIVATE.search(text) or forbidden_words(os.environ.get("AD_PRIVATE_WORDS", "")).search(text):
         raise ValueError("Private text detected")
     if python:
-        # Python slice strides can resemble IPv6 addresses.
         text = "\n".join(t.string for t in tokenize.generate_tokens(io.StringIO(text).readline)
                          if t.type in (tokenize.STRING, tokenize.COMMENT))
     if text.count(":") >= 2:
@@ -65,13 +88,9 @@ def _private(text, python=False):
             raise ValueError("IPv6 address detected")
 
 
-def scan(path):
+def scan(path, public_groups=False):
     _private(path.name)
-    if path.suffix == ".py":
-        _private(path.read_text(encoding="utf-8"), python=True)
-        return
     if path.suffix == ".npz":
-        # Rebuild the exact container: no opaque metadata, appended bytes or hidden members.
         with np.load(path, allow_pickle=False) as archive:
             points = {k: archive[k] for k in scores.NAMES}
         scores.validate(points, len(points["A"]))
@@ -80,72 +99,98 @@ def scan(path):
         if buf.getvalue() != path.read_bytes():
             raise ValueError("Noncanonical score container")
         return
-    opener = gzip.open if path.suffix == ".gz" else open
     if path.suffix == ".gz":
         with path.open("rb") as raw:
-            header = raw.read(10)
-            if header[3] & ~8:
+            flags = raw.read(10)[3]
+            if flags & ~8:
                 raise ValueError("Unexpected gzip metadata")
-            if header[3] & 8:
-                _private(raw.read(1024).split(b"\0", 1)[0].decode("latin1"))
+            if flags & 8:
+                name = raw.read(1024).split(b"\0", 1)[0].decode("latin1")
+                _private(name)
+                if contains_case(name) or "/" in name:
+                    raise ValueError("Private gzip metadata")
+    opener = gzip.open if path.suffix == ".gz" else open
     with opener(path, "rt", encoding="utf-8") as f:
         tail = ""
         while chunk := f.read(1 << 20):
-            _private(tail + chunk)
+            text = tail + chunk
+            _private(text, path.suffix == ".py")
+            if public_groups and contains_case(text):
+                raise ValueError("Real case identifier in public output")
             tail = chunk[-1024:]
 
 
 def verify(archive):
-    expected = archive.with_suffix(".zip.sha256").read_text()
-    if expected != f"{scores.digest(archive)}  {archive.name}\n":
+    archive = archive.resolve()
+    if archive.stem not in PACKAGES or archive.suffix != ".zip":
+        raise ValueError("Unexpected public ZIP name")
+    if archive.with_suffix(".zip.sha256").read_text() != f"{scores.digest(archive)}  {archive.name}\n":
         raise ValueError("External ZIP checksum mismatch")
     with zipfile.ZipFile(archive) as z:
-        lines = z.read("SHA256SUMS").decode().splitlines()
-        entries = [line.split("  ", 1) for line in lines]
+        sums = z.read("SHA256SUMS")
+        entries = [line.split("  ", 1) for line in sums.decode().splitlines()]
         names = [name for _, name in entries]
-        if (not names or len(set(names)) != len(names) or
+        if (not names or len(set(names)) != len(names) or "SHA256SUMS" in names or
                 sorted(z.namelist()) != sorted([*names, "SHA256SUMS"])):
             raise ValueError("ZIP membership mismatch")
-        for h, name in entries:
-            if Path(name).is_absolute() or ".." in Path(name).parts:
+        if archive.stem.endswith("_points"):
+            if not all(re.fullmatch(r"local/[0-9a-f]{24}\.npz", n) for n in names):
+                raise ValueError("Unexpected points file")
+        elif archive.stem == "ad_cpu_audit":
+            allowed = {"config.json", "README.md", "checks.json"}
+            for stem in CPU:
+                match = set(names) & {stem+".csv", stem+".csv.gz"}
+                if len(match) != 1:
+                    raise ValueError("Incomplete CPU file inventory")
+                allowed.update(match)
+            if {n for n in names if not n.startswith("code/")} != allowed:
+                raise ValueError("Unexpected CPU file")
+        for member in z.infolist():
+            name = member.filename
+            if (Path(name).is_absolute() or ".." in Path(name).parts or Path(name).as_posix() != name
+                    or "\\" in name or stat.S_ISLNK(member.external_attr >> 16)):
                 raise ValueError("Invalid ZIP path")
-            with z.open(name) as f:
-                if hashlib.file_digest(f, "sha256").hexdigest() != h:
-                    raise ValueError("Internal ZIP checksum mismatch")
+    subprocess.run(["unzip", "-tqq", archive], check=True)
+    with tempfile.TemporaryDirectory(dir=archive.parent) as tmp:
+        subprocess.run(["unzip", "-qq", archive, "-d", tmp], check=True)
+        assert (Path(tmp)/"SHA256SUMS").read_bytes() == sums
+        for h, name in entries:
+            if scores.digest(Path(tmp)/name) != h:
+                raise ValueError("Internal ZIP checksum mismatch")
 
 
 def pack(src, out):
-    files = sorted(src.rglob("*"))
-    if src.is_symlink() or any(p.is_symlink() for p in files):
-        raise ValueError("Symlinks are not deliverable")
+    if src.name not in PACKAGES or src.is_symlink():
+        raise ValueError("Unexpected package")
     entries = {}
-    for path in files:
+    for path in sorted(src.rglob("*")):
+        if path.is_symlink():
+            raise ValueError("Symlinks are not deliverable")
         if path.is_file():
             rel = path.relative_to(src).as_posix()
             if "\n" in rel or "\\" in rel or rel == "SHA256SUMS":
-                raise ValueError("Invalid delivery path or already packed")
+                raise ValueError("Invalid staging path")
             _private(rel)
-            scan(path)
+            scan(path, src.name == "ad_cpu_audit" or rel.split("/")[0] not in cohorts.FORMAL + ("local",))
             entries[rel] = scores.digest(path)
     if not entries:
         raise ValueError("Empty export")
-    sums = src / "SHA256SUMS"
-    sums.write_text("".join(f"{h}  {n}\n" for n, h in entries.items()))
-    archive = out / f"ad_v1_{src.name}.zip"
-    with zipfile.ZipFile(archive, "x", zipfile.ZIP_DEFLATED) as z:
-        for name in [*entries, "SHA256SUMS"]:
-            mode = zipfile.ZIP_STORED if name.endswith((".npz", ".gz")) else zipfile.ZIP_DEFLATED
-            z.write(src / name, name, compress_type=mode)
+    sums = src/"SHA256SUMS"
+    sums.write_text("".join(f"{entries[n]}  {n}\n" for n in sorted(entries)))
+    archive = out/(src.name + ".zip")
+    if archive.exists() or archive.with_suffix(".zip.sha256").exists():
+        raise FileExistsError("Existing package")
+    subprocess.run(["zip", "-q", "-X", archive, "-@"], cwd=src, check=True,
+                   input=("\n".join([*sorted(entries), sums.name])+"\n").encode())
     h = scores.digest(archive)
     with archive.with_suffix(".zip.sha256").open("x") as f:
         f.write(f"{h}  {archive.name}\n")
     verify(archive)
     print("VERIFIED", archive.name, archive.stat().st_size, h, flush=True)
-    return archive
 
 
 def copy(src, dest, expected=None):
-    if src.is_symlink() or not src.is_file() or src.parent.is_symlink():
+    if not src.is_file() or src.is_symlink() or src.parent.is_symlink():
         raise ValueError("Missing file or symlink: " + src.name)
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(src, dest)
@@ -153,151 +198,195 @@ def copy(src, dest, expected=None):
         raise ValueError("File differs from seal: " + src.name)
 
 
-def tables(src, dest, required, real=False):
-    found = set()
-    for path in sorted(src.iterdir()):
-        if not path.name.endswith((".csv", ".csv.gz")):
-            continue
-        stem = path.name.split(".csv")[0]
-        if re.search(r"(^|_)(tokens?|waveforms?|labels?|weights?|raw|inputs?)(_|$)", stem, re.I):
-            raise ValueError("Unexpected raw table")
-        opener = gzip.open if path.suffix == ".gz" else open
-        with opener(path, "rt", encoding="utf-8") as f:
-            header = f.readline().strip().split(",")
-            if not header[0] or set(header) & {"x", "y", "waveform", "tokens", "label_array"}:
-                raise ValueError("Unexpected raw columns or empty table")
-            if real and (stem in ("pairs","square","square_summary") or
-                         set(header) & {"start","end","event_start","event_end","projected_cover",
-                                        "projected_peak","labels","truth"}):
-                raise ValueError("Unexpected real annotation columns")
-        copy(path, dest / path.name)
-        found.add(stem)
-    if missing := set(required) - found:
-        raise ValueError("Missing tables: " + ", ".join(sorted(missing)))
+def table(src, dest, stem, *, cpu=False, expected=None):
+    found = [src/(stem+ext) for ext in (".csv", ".csv.gz") if (src/(stem+ext)).exists()]
+    if not found and cpu:
+        (dest/(stem+".csv")).write_text("batch,source,status,reason\n")
+        return False
+    if len(found) != 1:
+        raise ValueError("Missing or ambiguous table: " + stem)
+    path = found[0]
+    target = dest/path.name
+    copy(path, target, expected)
+    opener = gzip.open if target.suffix == ".gz" else open
+    with opener(target, "rt", encoding="utf-8", newline="") as f:
+        reader = csv.reader(f)
+        fields = next(reader, [])
+        if not fields or not all(fields) or len(set(fields)) != len(fields):
+            raise ValueError("Bad table header")
+        if cpu:
+            if any(CASE_FIELD.search(re.sub(r"\W+", "_", col.strip())) for col in fields):
+                raise ValueError("Per-case column")
+            for row in reader:
+                if len(row) != len(fields) or CASE_VALUE.search(",".join(row)):
+                    raise ValueError("Per-case row or malformed CSV")
+                for field, val in zip(fields, row):
+                    if (len(val) >= 64 and re.search(r"[a-fA-F0-9]{64}", val) and
+                            field not in ("input_manifest_sha256", "seal_sha256")):
+                        raise ValueError("Unapproved digest column")
+    return True
 
 
-def stage_batch(work, dest, points, batch):
-    seal = work / "seal.json"
+def stage_batch(work, dest, points, batch, config):
+    seal = work/"seal.json"
     h = scores.digest(seal)
-    if (work / "seal.json.sha256").read_text() != f"{h}  seal.json\n":
+    if (work/"seal.json.sha256").read_text() != f"{h}  seal.json\n":
         raise ValueError("Seal checksum mismatch")
     data = json.loads(seal.read_bytes())
     spec = data["config"]
     assert batch == spec["batch"] == data["batch"] and not data["failed"]
     assert data["success"] == cohorts.manifest(batch).key.tolist()
     assert data["plan_sha"] == scores.PLAN_SHA
+    assert data["protocol_sha256"] == config["protocol_sha256"]
+    assert data["calibration_sha256"] == config["calibration_sha256"]
     scores.verify_code(spec)
     scores.verify_code(data)
-    copy(seal, dest / seal.name, h)
-    copy(work / "manifest.csv", dest / "manifest.csv", data["manifest_sha256"])
-    copy(work / "checks.json", dest / "checks.json")
-    for name in ("alarms.csv.gz", "markers.csv.gz"):
-        copy(work / "predictions" / name, dest / "predictions" / name, data["predictions"][name])
-    required = "per_series thresholds by_source events markers overlap index lag fp_controls".split()
-    real = batch in cohorts.REAL
-    if real:
-        registered = work/"real_manifest.csv"
-        if not registered.is_file():
-            raise ValueError("Missing real_manifest.csv")
-        with registered.open(newline="", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            if set(reader.fieldnames or ()) & {"start","end","y","event_start","event_end","labels","truth"}:
-                raise ValueError("Unexpected real annotation columns")
-            for row, meta in zip(reader, data["manifest"], strict=True):
-                assert row["batch"] == batch and row["exposure"] and row["share_scope"]
-                assert all(row[k] == str(meta[k]) for k in ("source","group","key","T","windows","input_sha256"))
-        copy(registered, dest/registered.name, scores.digest(registered))
-        checks = json.loads((dest/"checks.json").read_bytes())
-        assert checks["status"]=="PASS" and checks["batch"]==batch and checks["actual_sha256"]==h
-        assert checks["exposure"] == paper.EXPOSURE[batch]
-        assert {p.name for p in (work/"tables").glob("*.csv*")} == set(checks["tables"])
-        for name, info in checks["tables"].items():
-            assert scores.digest(work/"tables"/name)==info["sha256"]
-    else:
+    copy(seal, dest/seal.name, h)
+    copy(work/"seal.json.sha256", dest/"seal.json.sha256")
+    copy(work/"manifest.csv", dest/"manifest.csv", data["manifest_sha256"])
+    assert scores.read_manifest(dest/"manifest.csv").to_dict("records") == data["manifest"]
+    copy(work/"checks.json", dest/"checks.json")
+    checks = json.loads((dest/"checks.json").read_bytes())
+    assert checks["status"] == "PASS" and checks["actual_sha256"] == h and checks["batch"] == batch
+    for name in ("alarms.csv.gz", "markers.csv.gz", "decisions.csv.gz"):
+        copy(work/"predictions"/name, dest/"predictions"/name, data["predictions"][name])
+    required = ["per_series", "events", "by_source", "by_length", "widths"]
+    if batch != "CLOSE":
         required.append("pairs")
-    if batch == "Q":
-        required.append("square")
-    tables(work / "tables", dest / "tables", required, real)
-    logs = (work / "predict.log").read_bytes()
-    if (work / "run.log").is_file():
-        logs += b"\n" + (work / "run.log").read_bytes()
-    (dest / "run.log").write_bytes(logs)
+    if batch in ("CLOSE", "Q2"):
+        required.append("blocks")
+    for stem in required:
+        ref = checks["tables"][stem+".csv.gz"]
+        table(work/"tables", dest/"tables", stem, expected=ref["sha256"] if isinstance(ref, dict) else ref)
+    copy(work/"predict.log", dest/"run.log")
+    if (work/"run.log").is_file():
+        if (work/"run.log").is_symlink():
+            raise ValueError("Unexpected log symlink")
+        with (dest/"run.log").open("ab") as f:
+            f.write((work/"run.log").read_bytes())
     for key, receipt, m in zip(data["success"], data["receipts"], data["manifest"], strict=True):
         assert receipt["key"] == key == m["key"]
-        arrays = scores.read(work, m)
-        assert receipt["scores"] == {k: scores.sha(v.tobytes()) for k, v in arrays.items()}
-        name = key + ".npz"
-        copy(work / "local" / name, points / "local" / name, receipt["npz_sha256"])
-    return data, h
+        arrays, info = scores.read(work, m, with_receipt=True)
+        assert info == {k: v for k, v in receipt.items() if k != "arrays"}
+        assert receipt["arrays"] == {k: dict(dtype=a.dtype.str, shape=list(a.shape)) for k,a in arrays.items()}
+        name = key+".npz"
+        copy(work/"local"/name, points/"local"/name, receipt["npz_sha256"])
+    config["seals"][batch] = h
+    config["batches"][batch] = spec
+    config["code"].update(spec["code"])
+    config["code"].update(data["code"])
 
 
-def run(root, deviation, evaluation_utc, batches=None):
-    if batches is None:
-        batches = (*cohorts.FORMAL, *(b for b in cohorts.REAL if (root/b).is_dir()))
-    if not batches or len(set(batches))!=len(batches) or set(batches)-set(cohorts.FORMAL+cohorts.REAL):
-        raise ValueError("Invalid batch selection")
-    real = [b for b in batches if b in cohorts.REAL]
-    export = root / "export"
-    if export.exists():
-        raise FileExistsError("Use a fresh export directory")
-    with tempfile.TemporaryDirectory(dir=root) as tmp:
-        stage = Path(tmp) / "export"
-        out = Path(tmp) / "upload"
-        out.mkdir()
-        results = stage / "results"
-        required = ["decisions", "contrasts", "coverage"]
-        if "R_P11" in real:
-            required.append("paper_table")
-        tables(root / "summary", results / "summary", required, bool(real))
-        config = dict(plan_sha=scores.PLAN_SHA, method=METHOD, batches={}, seals={}, code={},
-                      R="; ".join(f"{b}: {paper.EXPOSURE[b]}" for b in real) or "NOT_RUN in this package",
-                      real_manifests={},
-                      deviation=deviation, evaluation_utc=evaluation_utc,
-                      export_utc=datetime.now(timezone.utc).isoformat())
-        for batch in batches:
-            data, h = stage_batch(root / batch, results / batch, stage / (batch + "_points"), batch)
-            if batch in real:
-                rel = f"{batch}/real_manifest.csv"
-                config["real_manifests"][batch] = dict(file=rel, sha256=scores.digest(results/rel))
-            spec = data["config"]
-            config["batches"][batch] = spec
-            config["seals"][batch] = h
-            config["code"].update(spec["code"])
-            config["code"].update(data["code"])
-        assert len({s["impl_sha"] for s in config["batches"].values()}) == 1
-        cfg = config["batches"][batches[0]]
-        config["impl_sha"] = cfg["impl_sha"]
-        for rel, h in config["code"].items():
-            if Path(rel).suffix != ".py" or not rel.startswith("research/") or ".." in Path(rel).parts:
-                raise ValueError("Unexpected code path")
-            copy(scores.ROOT / rel, results / "code" / rel, h)
-        (results / "code" / "requirements.txt").write_text(
-            "".join(f"{k}=={v}\n" for k, v in sorted(cfg["packages"].items())))
-        (results / "config.json").write_bytes(scores.dump(config))
-        (results / "README.md").write_text(
-            f"# AD v1 — results after unblinding\n\nPlan `{scores.PLAN_SHA}`; implementation `{cfg['impl_sha']}`.\n\n"
-            f"Device {cfg['device_name']}, CUDA {cfg['cuda']}, Python {cfg['python']}. "
-            f"Prediction UTC: `<batch>/run.log`; seal UTC: `<batch>/seal.json`; "
-            f"evaluation UTC: {evaluation_utc}; export UTC: {config['export_utc']}.\n\n"
-            f"Included batches: {', '.join(batches)}. The full summary may also refer to other batches. "
-            "See summary/coverage.csv, checks.json "
-            "and summary/decisions.csv for completeness and outcomes. "
-            f"R {config['R']}. R data are exposed; numeric passes including cross-domain results "
-            f"do not establish independent confirmation. Deviations: {deviation}.\n\n"
-            "Order: check.py, test_w1.py and SMOKE preflight; predict.py BATCH WORK --model M --eu EU "
-            "--device cuda --batch 16 --impl-sha SHA; seal.py WORK; publish all seal hashes; "
-            "evaluate.py and stats.py in fresh processes; export.py ROOT. "
-            "Scripts under code/ preserve repository paths. Use the recorded evaluator and model hashes. "
-            "Unpack ad_v1_<batch>_points.zip under the corresponding batch, matching local/<key>.npz "
-            "to manifest.csv and receipts in seal.json. Recreate each local/<key>.json from its receipt "
-            "without the arrays field; predict_config.json is the seal config. "
-            "Verify each archive with export.py --verify ARCHIVE.\n")
-        for src in (results, *(stage / (b + "_points") for b in batches)):
-            pack(src, out)
-        target = Path(tempfile.mkdtemp(prefix="upload.", dir=root))
-        out.replace(target)
-        stage.rename(export)
-    print("UPLOAD", target.name)
+def documentation(root, dest, config, commands):
+    for rel, h in config["code"].items():
+        if Path(rel).suffix != ".py" or not rel.startswith("research/") or ".." in Path(rel).parts:
+            raise ValueError("Unexpected code path")
+        path = scores.ROOT/rel
+        if contains_case(path.read_text()):
+            config.setdefault("withheld_code", []).append(rel)
+            continue
+        copy(path, dest/"code"/rel, h)
+    copy(cohorts.PROTOCOL, dest/"code"/cohorts.PROTOCOL.relative_to(scores.ROOT))
+    (dest/"code/requirements.txt").write_text(
+        "".join(f"{k}=={v}\n" for k, v in sorted(config["packages"].items())))
+    if not commands and (root/"code/commands.txt").is_file():
+        commands = root/"code/commands.txt"
+    if commands:
+        copy(commands, dest/"code/commands.txt")
+    if (root/"README.md").is_file():
+        copy(root/"README.md", dest/"README.md")
+    with (dest/"README.md").open("a") as f:
+        f.write(f"\n# {dest.name}\n\nPlan `{scores.PLAN_SHA}`; implementation `{config['impl_sha']}`. "
+                f"Export UTC {config['export_utc']}. Deviations: {config['deviation']}.\n\n"
+                "All legacy batches are development data. No independent R_NEW. "
+                "See config.json for dependency hashes, excluded code containing case identifiers, "
+                "and any missing tables. Restore excluded dependencies from the pinned repository. "
+                "Verify each archive with export.py ZIP --verify.\n\n")
+        if dest.name == "ad_cpu_audit":
+            f.write("CPU only: replay archived batches, run audit and freeze calibration. "
+                    "Legacy package and seal hashes: checks.json. Only group tables included. "
+                    f"INCOMPLETE tables: {config['missing']}.\n")
+        else:
+            f.write("Order: preflight, SMOKE, isolation registration, predict and seal every batch, "
+                    "publish seal digests, verify and evaluate, aggregate, export. "
+                    "Unpack each points ZIP into the corresponding batch. Recreate local JSON "
+                    "from seal receipts without arrays, and predict_config.json from config in "
+                    "that seal using scores.dump. Restore calibration.csv at calibrate.PATH. "
+                    "Batch logs and checks contain timestamps.\n")
+    (dest/"config.json").write_bytes(scores.dump(config))
+
+
+def run(root, *, cpu=False, out=None, calibration=None, commands=None, impl_sha=None,
+        deviation="none reported", batches=cohorts.FORMAL):
+    root = root.resolve()
+    out = (out or root/"delivery").resolve()
+    if out.exists():
+        raise FileExistsError("Use a fresh delivery directory")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+        stage, upload = Path(tmp)/"stage", Path(tmp)/"upload"
+        dest = stage/("ad_cpu_audit" if cpu else "tri_v1_results")
+        dest.mkdir(parents=True)
+        upload.mkdir()
+        code = scores.code_hashes()
+        cfg = dict(plan_sha=scores.PLAN_SHA, impl_sha=impl_sha or scores.sha(scores.dump(code)),
+                   code=code, protocol_sha256=scores.digest(cohorts.PROTOCOL), method=cohorts.PLAN,
+                   packages={m.__name__: m.__version__ for m in (np, pd, scipy)},
+                   python=platform.python_version(), export_utc=datetime.now(timezone.utc).isoformat(),
+                   deviation=deviation, missing=[], batches={}, seals={})
+        if (root/"config.json").is_file():
+            cfg["upstream"] = json.loads((root/"config.json").read_bytes())
+        if cpu:
+            for name in ("cohorts", "detect", "evaluate", "paper", "real", "scores"):
+                path = cohorts.OLD/(name+".py")
+                code[path.relative_to(scores.ROOT).as_posix()] = scores.digest(path)
+            if not impl_sha:
+                cfg["impl_sha"] = scores.sha(scores.dump(code))
+            cfg["dependencies"] = {
+                p.relative_to(scores.ROOT).as_posix(): scores.digest(p)
+                for p in (cohorts.HERE.parent/"RUN.md", cohorts.OLD.parent/"review/evidence/coverage.csv",
+                          cohorts.OLD.parent/"review/evidence/width_issue.csv")}
+            copy(root/"checks.json", dest/"checks.json")
+            for stem in CPU:
+                if stem == "calibration" and calibration:
+                    if calibration.name != "calibration.csv" or not calibration.is_file():
+                        raise ValueError("Expected calibration.csv")
+                    table(calibration.parent, dest, stem, cpu=True)
+                elif not table(root, dest, stem, cpu=True):
+                    cfg["missing"].append(stem+".csv")
+            cfg["status"] = "INCOMPLETE" if cfg["missing"] else "DEV"
+            if (dest/"calibration.csv").exists() and "calibration.csv" not in cfg["missing"]:
+                cfg["calibration_sha256"] = scores.digest(dest/"calibration.csv")
+        else:
+            import calibrate
+            if not batches or len(set(batches)) != len(batches) or set(batches)-set(cohorts.FORMAL):
+                raise ValueError("Invalid batch selection")
+            cfg["missing"] = sorted(set(cohorts.FORMAL)-set(batches))
+            copy(cohorts.PROTOCOL, dest/"protocol.json", cfg["protocol_sha256"])
+            if calibration or calibrate.PATH.is_file():
+                copy(calibration or calibrate.PATH, dest/"calibration.csv")
+                cfg["calibration_sha256"] = scores.digest(dest/"calibration.csv")
+            else:
+                (dest/"calibration.csv").write_text("T,arm,direction,n,k,c,status,seal_sha256,input_manifest_sha256\n")
+                cfg["calibration_sha256"] = None
+                cfg["missing"].append("calibration.csv")
+            for stem in SUMMARY:
+                table(root/"summary", dest/"summary", stem)
+            status = dest/"R_NEW/status.json"
+            status.parent.mkdir()
+            status.write_bytes(scores.dump(real.status()))
+            if (root/"R_NEW/status.json").exists():
+                assert json.loads((root/"R_NEW/status.json").read_bytes()) == real.status()
+            for b in batches:
+                stage_batch(root/b, dest/b, stage/f"tri_v1_{b}_points", b, cfg)
+            implementations = {s["impl_sha"] for s in cfg["batches"].values()}
+            assert len(implementations) == 1 and (not impl_sha or impl_sha in implementations)
+            cfg["impl_sha"] = implementations.pop()
+            cfg["packages"].update(cfg["batches"][batches[0]]["packages"])
+        documentation(root, dest, cfg, commands)
+        for folder in sorted(stage.iterdir()):
+            pack(folder, upload)
+        upload.rename(out)
 
 
 if __name__ == "__main__":
@@ -305,13 +394,18 @@ if __name__ == "__main__":
         raise RuntimeError("Run without -O")
     p = argparse.ArgumentParser()
     p.add_argument("path", type=Path)
-    p.add_argument("--verify", action="store_true", help="PATH is a ZIP with adjacent .sha256")
+    p.add_argument("--verify", action="store_true")
+    p.add_argument("--cpu", action="store_true")
+    p.add_argument("--out", type=Path)
+    p.add_argument("--calibration", type=Path)
+    p.add_argument("--commands", type=Path)
+    p.add_argument("--impl-sha")
     p.add_argument("--deviation", default="none reported")
-    p.add_argument("--evaluation-utc", default="see batch run logs")
-    p.add_argument("--batches", nargs="+", choices=cohorts.FORMAL+cohorts.REAL)
+    p.add_argument("--batches", nargs="+", choices=cohorts.FORMAL, default=cohorts.FORMAL)
     args = p.parse_args()
     if args.verify:
         verify(args.path)
         print("VERIFIED", args.path.name)
     else:
-        run(args.path, args.deviation, args.evaluation_utc, args.batches)
+        run(args.path, cpu=args.cpu, out=args.out, calibration=args.calibration, commands=args.commands,
+            impl_sha=args.impl_sha, deviation=args.deviation, batches=args.batches)
