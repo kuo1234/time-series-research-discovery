@@ -748,3 +748,8 @@
 - **主比較**：11 組等權事件 F1-max，HL 55.74%、H 57.37%，HL−H **−1.63 pp [−5.55, +0.43]**（組內配對重抽 10,000 次）。未觀察到提升。α=0.1 時 FP 1,701→221、TP 配對 1,470→889、FN 957→1,475。單點與 2–60 點各少覆蓋 334、133 件。HL 篩選降為低優先；若新規則能保住弱警報中的短事件並提高 F1-max，再重議。
 - **定位**：P 保留 H 全部區間，F1-max 相同。α=0.1 時單點精確標中 32→146（新增 142、失去 28），2–60 點 59→143（新增 95、失去 11）。同區間直接取未平滑 H 峰則為 171、132 件，不能把定位改善全歸因於 L。主模型另從逐組與逐件表核對 F1-max、計數與標點。僅屬探索。
 - **回傳**：[hl_cpu.zip](https://github.com/kuo1234/time-series-research-discovery/releases/download/s12-explore-20261219-af5fbf82/hl_cpu.zip) 與 [校驗檔](https://github.com/kuo1234/time-series-research-discovery/releases/download/s12-explore-20261219-af5fbf82/hl_cpu.zip.sha256)，SHA-256 `c86892e61b3430a52074069e99ebe0eeb2dff0fda2c8832dbdc8d88a1d3186e8`。10 張 CSV、清單及內部校驗檔通過驗收，下載兩檔與本機逐位元組一致。原始資料、點分及網格留在原機。
+
+## 2026-12-20 外審 `c0209801`｜V3 `either_empty` 外部驗證：pilot 因程式不相容停止
+- 在 kuo 以 `git archive` 取出整個 `v3_readout/`，90 個 blob 與 Git 一致。`prepare` 第一次抓 v2 Range 時 curl 回 exit 63；隨即用同一範圍手動重試，伺服器回 206，屬暫時狀況。依 RUN §4 重跑同一階段後，01:41:02Z 通過（`PREPARED 618 51215`），v1 與兩份 v2 成員的 SHA 皆符。
+- `pilot` 在 01:41:08Z 失敗，發生在 `gpu.runtime`，尚未處理任何序列。原因是 `either_empty/gpu.py:26` 以 4 個值接收 `load_source`，但原機 pin 的 `s4_vit4ts.py:252`（`a775695c…`）回傳 5 個值，原機 `pin/lab.py:68` 也是接 5 個。沒有封存，也沒有讀取任何新標籤。
+- 主機端不改鎖定程式；已在 PR 回報並建議一行修正。收到修正提交後，另開新的 WORK 從 `prepare` 重跑；原 WORK（`~/explore_2612/S12_EITHER_EMPTY_1220`）保留。
