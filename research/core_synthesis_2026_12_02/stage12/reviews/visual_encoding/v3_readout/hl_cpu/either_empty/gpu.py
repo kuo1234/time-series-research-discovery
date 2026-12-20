@@ -23,7 +23,7 @@ def runtime(base, work):
     env, build, pre = lab.runtime()
     os.chdir(base)
     net = build()
-    mu, _, _, draw = lab.s4.load_source(lab.P / "src", "0be0fc5")
+    mu, _, _, draw, _ = lab.s4.load_source(lab.P / "src", "0be0fc5")
     return env, (net, pre, lab, mu, draw, op)
 
 
