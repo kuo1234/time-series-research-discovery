@@ -763,3 +763,11 @@
 - **NAB 16 條**：H→看圖，107→60 段、FP 73→34、覆蓋 25→23/35、圈入正常點 6,317→5,014；平均 F1 44.09%→53.15%。等量排序 FP 34、覆蓋 24、F1 53.18%；ORIG 36.98%，B0 46.02%，either_empty 52.04%。看圖未優於等量排序。
 - **Yahoo 16 條（事後選組）**：H→看圖，87→53 段、FP 35→1、覆蓋 66→66/94、圈入正常點 3,137→2,653（其中 2,637 在有命中的區間內）；平均 F1 67.33%→87.62%。等量排序 FP 6、覆蓋 61、F1 81.32%；ORIG 54.62%，B0 70.83%，either_empty 74.06%。未測縮邊。兩批不能推論到完整 PAPER11 或外部六來源。
 - 本地 `vlm_h_1220/` 保留程式、圖、決策與逐段核對；NAB、Yahoo 的 `astra.txt` SHA-256 分別為 `ecd65dfa8324ad6ac3cab1769e90f99042f25fbbe69a8ba0de8bf47a11be75f1`、`ad5896331832aecb02444001b04d2c7d24620eea2cfbeef862306f327c3379ca`。未發布波形與標籤。
+
+## 2026-12-20 外審 `c2318b5c`｜`either_empty` 六來源主比較未通過
+
+- `ENCODED 618`（42 條外部、288 對合成），2026-12-20 02:52:42Z 完成封存。`blind.json` SHA-256 `7347802c82909a3873f75e73388e561fe4ba8cf3f017b079cb9fda970cc30feb`，02:53:59Z [PR #123 留存收據](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7879320018)，確認後 02:55:07–16Z 執行 CPU `finish`，`COMPLETE`。未預讀新標籤評分，未改候選，未加 VLM。13 個鎖定檔與 Git 一致，27 格試跑邊界全同、最大點差 0。
+- **唯一主比較**：六來源等權 F1-max，`either_empty` 36.50%、釋出版 ORIG 44.42%，差 **−7.91 pp [−21.12, +2.65]**，2 勝 1 平 3 負；移除任一來源後均差仍負。逐來源差（pp）：CreditCard +9.22、GECCO +3.33、Dodgers 0、SensorScope −9.93、Genesis −12.17、Occupancy −37.94。H 39.61%、B0 39.22%、等量排序 `matched` 36.67%。從 `series.csv` 重算逐檔計數、每來源最大值與整來源配對重抽 10,000 次，核對一致。
+- **固定 α=0.1**：ORIG／H／主臂 F1 42.28%／39.61%／36.50%，FP 307／203／102，FN 781／813／855，1,107 件中覆蓋 326／294／252。主臂誤報和精確率兩項通過；相對 H 少覆蓋單點 2 件、2–60 點 8 件。相對 ORIG 單點 82→102、2–60 點 86→58；後者精確標中相對 ORIG_raw 17→8。無外部全正常序列、單點標中對照皆為零，相關驗收證據不足。9 條觸發回退，相對 `either` 放回 64 段、增加 41 FP、救回 19 件事件。
+- **合成另計**：288 條純正常的 FP，ORIG／H／主臂為 3,068／4,994／1,353，三者均 288/288 條至少一次誤報。合成未併入主比較。全表 25 項判定：11 通過、10 失敗、4 證據不足。
+- **回傳**：[either_empty.zip](https://github.com/kuo1234/time-series-research-discovery/releases/download/s12-explore-20261219-af5fbf82/either_empty.zip) 與 [校驗檔](https://github.com/kuo1234/time-series-research-discovery/releases/download/s12-explore-20261219-af5fbf82/either_empty.zip.sha256)，SHA-256 `d989a939a75f29686bc02cafdf141327bda3ff4054995aba75431782787127b6`。16 個檔案、內層校驗、封存摘要、列數及隱私掃描通過，下載兩檔與本機逐位元組一致。僅公開衍生統計及收據，保留原機快取。外部資料來源：[TSB-UAD](https://github.com/TheDatumOrg/TSB-UAD) 公開包 v1/v2。
