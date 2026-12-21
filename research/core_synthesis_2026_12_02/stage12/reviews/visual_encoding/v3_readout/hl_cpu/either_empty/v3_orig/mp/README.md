@@ -1,5 +1,7 @@
 # V3 四組實驗回報　全景 M 減少誤報，F1 對回投位置敏感
 
+> **ViT4TS 原論文 11 組完整比較**　[492 條逐組成績與版本差異](paper11_benchmark/README.md) · [原機補測與 ZIP 回傳](paper11_benchmark/RUN.md) · [198 列三檔計數](paper11_benchmark/existing_counts.csv)
+
 > **三組獨立驗證 v2 複審**　[雙向 F1、誤報、短事件與密集拆分](tri_v2/review/README.md) · [封存、程式與逐件核對](tri_v2/review/AUDIT.md) · [原機表格摘錄](tri_v2/review/evidence/README.md)
 
 > **N0–N7 神經融合計畫**　[純合成訓練與未見真實來源驗證](neural_fusion/README.md) · [模型規格](neural_fusion/MODELS.md) · [原機工作單](neural_fusion/RUN.md) · [驗收](neural_fusion/EVALUATION.md) · [ZIP 回傳](neural_fusion/RETURN.md)
