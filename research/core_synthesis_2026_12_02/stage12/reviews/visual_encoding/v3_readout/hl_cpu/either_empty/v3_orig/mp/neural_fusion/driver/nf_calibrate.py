@@ -108,6 +108,9 @@ def main():
     out = a.out or registry.cal_path()
     nf.write_csv(cal, out)
     nf.write_csv(st, str(out).replace(".csv", "_strengths.csv.gz"))
+    nf.atomic(str(out).replace(".csv", "_access.json"),
+              json.dumps(dict(access=acc.log, layers=need_layers, models=sorted({f"{r['model']}/{r['seed']}" for r in reg}),
+                              utc=nf.utc()), indent=1, sort_keys=True).encode())
     print(cal.groupby("status").size().to_dict(), flush=True)
 
 
