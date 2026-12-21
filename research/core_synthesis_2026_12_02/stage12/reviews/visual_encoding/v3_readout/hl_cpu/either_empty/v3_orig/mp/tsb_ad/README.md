@@ -1,5 +1,7 @@
 # 給 PAPER11 和神經融合加上 TSB-AD 評分
 
+> **後續主基準採 TSB-AD-U**　[350 條正式比較、279 條重疊檢查與轉入 VLM 選峰的停止點](U_STOP.md)。下方保留歷次實驗的原始規格與結果。
+
 [PR #123](https://github.com/kuo1234/time-series-research-discovery/pull/123) · [原機工作單和 ZIP](RUN.md) · [機器可讀規格](protocol.json) · [逐條評分](tsb_score.py) · [原機測例](lab_check.py)
 
 > **補測已完成**　[逐方法審查與結論](review/README.md) · [資料完整性與方法限制](review/AUDIT.md) · [原機數據摘錄](review/evidence/)
