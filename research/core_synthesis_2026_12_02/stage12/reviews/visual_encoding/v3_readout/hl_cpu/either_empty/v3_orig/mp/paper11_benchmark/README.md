@@ -2,9 +2,11 @@
 
 2026-12-21 · [PR #123](https://github.com/kuo1234/time-series-research-discovery/pull/123) · [原機補測與打包](RUN.md) · [原始三檔計數](existing_counts.csv) · [原機配對差](existing_comparisons.csv) · [資料清單與刊載值](datasets.csv)
 
+> **補測已完成**　[11 組逐項複審、五種子、誤報與短事件定位](review/README.md) · [版本與評分核對](review/AUDIT.md) · [原機彙總檔](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-paper11-all-9450246)
+
 **依本輪要求，全部納入曾用過的資料。** 比較範圍是 [AAAI 正文 Table 1](https://ojs.aaai.org/index.php/AAAI/article/download/39319/43280) 的所有單變量資料集。分母固定 11 組、PAPER11 名冊 492 條。沒有依曝光、偵測難度、長短、是否含異常或是否有增益排除任何一條。這份基準表可用來和論文及後續模型並列。原本 N0–N7 的未見來源驗證 R_NF 仍另報，兩個問題各用自己的分母。
 
-## 已有完整結果
+## 三組固定基準
 
 [原機 tri_v2 CPU 包](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-tri-v2-cpu-f2f8862) 中的 R_P11 已跑過這 11 組。摘要曾只列平均，本頁將每個資料集攤開。數字為作者定義的 **F1-max，單位 %**。F 是釋出版單向 EWMA，Bi 是正反向平滑平均。原 A 是同批原始 ViT4TS 重現，X 為 A＋B，FULL 為 tri_v2 完整流程。最後一欄為原論文含語言模型的第二階段，供定位研究進度。
 
@@ -45,10 +47,10 @@
 [附錄 Table 4](https://arxiv.org/pdf/2506.06836v2) 將 Yahoo A2、A3、A4 及 NAB Art 列為合成，其餘七組列為非合成。先前將整批 P11 籠統稱為真實資料不夠精確。這次四組合成也照常納入。EXT6 是另外的外部測試集，不加到論文的 11 組平均。附錄另有多變量 MSL 的 VLM 擴充，使用同名資料的跨通道任務，沒有列為 Table 1 的第十二個資料集。
 
 - **名冊。** [PAPER11 盤點](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-explore-20261219-af5fbf82) 記錄 1,541,932 點、2,349 件事件、4 條全正常。原始 492 條逐條保留，包含已知相同輸入但不同訊號身分的四對。按名冊 key 對齊，不以內容 SHA 去重，也不將曝光欄當篩選條件。
-- **NAB 點數。** 本機／附錄依序為 AWS 67,666／67,644，AdEx 7,967／7,965，Traffic 15,664／15,662，Tweets 158,631／158,511。資料集名稱齊全，仍有四組總長度不同。補測會輸出長度、陽性點、單點事件、集體事件逐欄差。保留原始資料，不依論文總數截尾。若另取得作者確切版本，另建名冊並讓所有方法同批重跑。
+- **NAB 點數。** 本機／附錄依序為 AWS 67,666／67,644，AdEx 7,967／7,965，Traffic 15,664／15,662，Tweets 158,631／158,511。資料集名稱齊全，仍有四組總長度不同。[補測清單](review/evidence/coverage.csv)已列出長度、陽性點、單點事件、集體事件逐欄差。保留原始資料，不依論文總數截尾。若另取得作者確切版本，另建名冊並讓所有方法同批重跑。
 - **A4 基準差。** [舊三檔對照](../../../../../../v3_paper11/tables/paper_check.csv) 顯示 A4 的三檔都有差距，其餘十組對上刊載精度。附錄描述依已知變點前後標準化，現有流程沒有這項分段，尚無證據能將全部差距歸因於此。主比較不讀真值變點、不單獨替 A4 換前處理。若能取得作者的獨立變點欄位及精確順序，可另做所有方法共用的版本，與主表並列。
 - **原始結果出處。** [R_P11 來源與封存](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7887453637) 與 [tri_v2 CPU 回報](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7898876899)。`existing_counts.csv` 只摘錄 `summary/thresholds.csv` 的 R_P11、ORIG／X／FULL、兩方向與三檔，共 198 列。`existing_comparisons.csv` 篩選同一包 `summary/contrasts.csv` 的全群對照。沒有用刊載數字回填本機輸出。
 
-## 這次還需要補什麼
+## 神經融合補測已完成
 
-**前三個方法已全數有成績，下一筆需要的是凍結後的 N2–N6 及 N7。** [原機工作單](RUN.md) 提供程式與命令。原 A 及 X 分別核對 N0 及 N1，FULL 是凍結的 V2。沿用純合成訓練選定的權重，不需要為 11 組重新訓練。每個種子一列，主要讀 N6 的 26011，其他初始化與 N7 分開。既有 [N0–N7 計畫](../neural_fusion/README.md) 的新批次、獨立來源及判決保持原樣。
+[原機工作單](RUN.md)中的 core 和 all 已回傳。N0、N1 分別與原 A、X 核對，V2 沿用 FULL。N2–N7 以合成資料訓練後凍結的五個種子全部列入，未更動 [N0–N7 原計畫](../neural_fusion/README.md)。[複審](review/README.md)按方向與門檻分開報告，也列出完整系統和各定位方法的取捨。

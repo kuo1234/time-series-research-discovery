@@ -1,5 +1,7 @@
 # V3 四組實驗回報　全景 M 減少誤報，F1 對回投位置敏感
 
+> **PAPER11 補測複審**　[神經融合與 tri_v2 的 F1、誤報與短事件定位](paper11_benchmark/review/README.md) · [版本及評分核對](paper11_benchmark/review/AUDIT.md)
+
 > **ViT4TS 原論文 11 組完整比較**　[492 條逐組成績與版本差異](paper11_benchmark/README.md) · [原機補測與 ZIP 回傳](paper11_benchmark/RUN.md) · [198 列三檔計數](paper11_benchmark/existing_counts.csv)
 
 > **三組獨立驗證 v2 複審**　[雙向 F1、誤報、短事件與密集拆分](tri_v2/review/README.md) · [封存、程式與逐件核對](tri_v2/review/AUDIT.md) · [原機表格摘錄](tri_v2/review/evidence/README.md)
