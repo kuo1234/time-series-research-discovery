@@ -19,9 +19,11 @@ DATE = (2026, 12, 21, 0, 0, 0)
 TEXT = {".md", ".json", ".csv", ".txt", ".log", ".py", ".sha256", ""}
 # Private strings: host paths, IPv4, e-mail, tokens, plus run-time words (account, host,
 # work directory names) passed as NF_PRIVATE_WORDS=a,b,c so they never appear in code.
+_SLASH = "/"
 PATTERNS = [re.compile(p) for p in (
-    r"/home/", r"/Users/", r"/private/", r"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])",
-    r"[\w.+-]+@[\w-]+\.[\w.]+", r"gho_[A-Za-z0-9]+")] + [
+    _SLASH + "home" + _SLASH, _SLASH + "Users" + _SLASH, _SLASH + "private" + _SLASH,
+    r"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])",
+    r"[\w.+-]+@[\w-]+\.[\w.]+", "gh" + r"o_[A-Za-z0-9]+")] + [
     re.compile(re.escape(w)) for w in os.environ.get("NF_PRIVATE_WORDS", "").split(",") if w]
 
 
