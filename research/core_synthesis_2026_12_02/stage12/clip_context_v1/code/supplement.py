@@ -553,6 +553,11 @@ def _j(x):
     return x if isinstance(x, str) else json.dumps(x, ensure_ascii=False, sort_keys=True)
 
 
+# First test of a suite version that has one: a run starts there even if no name repeats (test_audit_windows.py
+# with the x_digest tests added in front). Older runs without it are split on the first repeated name.
+RUN_START = {"x_digest_equals_make_synth_sha"}
+
+
 def parse_jsonl(path, source):
     rows, runs, cur = [], [], set()
     for line in path.read_text(errors="replace").splitlines():
@@ -564,7 +569,7 @@ def parse_jsonl(path, source):
             rows.append(dict(suite=path.name, name="UNPARSABLE_LINE", observed=line[:200], status="FAIL", source=source))
             continue
         name = r.get("test", "")
-        if not runs or name in cur:
+        if not runs or name in cur or (name in RUN_START and runs[-1]):
             runs.append([])
             cur = set()
         cur.add(name)

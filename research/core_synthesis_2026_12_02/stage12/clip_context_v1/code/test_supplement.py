@@ -493,6 +493,61 @@ class Tests(Base):
         self.assertEqual((self.f.pub / "tests.csv").read_bytes(), b)
 
 
+def run_counts(rows):
+    """RUN_SUMMARY rows of parse_jsonl -> [(n tests, status)] in order."""
+    out = []
+    for r in rows:
+        if r["name"] == "RUN_SUMMARY":
+            tail = r["observed"].rsplit("): ", 1)[1]
+            out.append((sum(int(x.split()[0]) for x in tail.split(", ")), r["status"]))
+    return out
+
+
+class JsonlRuns(unittest.TestCase):
+    """Run splitting of tests_audit_windows.jsonl: repeated names (old versions) and the explicit suite start."""
+
+    OLD = ["geometry_affected", "coverage_2400_four_windows", "coverage_first_point_one_window",
+           "renderer_pixel_range_within_prediction", "observation_noiseless_simplify_spill", "rows_and_unique_joins",
+           "identical_copy_zero_deltas", "D1_four_windows_patch_columns", "D1_window_flags_and_local_token_delta",
+           "D7_tail_uncovered_and_first_point", "D2_removal_covered", "token_hash_mismatch_dn_rejected",
+           "x_diff_outside_support", "token_and_pixel_stats_recompute", "token_hash_mismatch_d0_rejects_all",
+           "part_receipt_and_tamper", "gzip_deterministic"]
+    NEW_FRONT = ["x_digest_equals_make_synth_sha", "x_digest_known_vector",
+                 "load_x_generator_digest_accepted_raw_rejected", "load_x_rejects_malformed_missing_empty"]
+
+    def parse(self, names_status):
+        d = tempfile.mkdtemp(prefix="supp_")
+        try:
+            p = Path(d) / "tests_audit_windows.jsonl"
+            p.write_text("".join(json.dumps(dict(utc=f"2026-12-21T17:{i // 60:02d}:{i % 60:02d}+00:00",
+                                                 file="test_audit_windows.py", test=n, param={}, status=s)) + "\n"
+                                 for i, (n, s) in enumerate(names_status)))
+            return S.parse_jsonl(p, "logs/tests_audit_windows.jsonl")
+        finally:
+            shutil.rmtree(d)
+
+    def test_four_runs_new_tests_in_front(self):
+        run1 = [(n, "FAIL" if i == 3 else "PASS") for i, n in enumerate(self.OLD[:4])]
+        run2 = [(n, "PASS") for n in self.OLD[:11]]
+        run3 = [(n, "PASS") for n in self.OLD]
+        tail = self.OLD[:15] + ["part_receipt_code_digest_and_tamper", "gzip_deterministic"] + \
+            [f"verify_or_production_{k}" for k in range(10)]
+        run4 = [(n, "PASS") for n in self.NEW_FRONT + tail]
+        self.assertEqual(len(run4), 31)
+        rows = self.parse(run1 + run2 + run3 + run4)
+        self.assertEqual(run_counts(rows), [(4, "FAIL"), (11, "PASS"), (17, "PASS"), (31, "PASS")])
+        self.assertEqual([r["name"] for r in rows if r["name"] != "RUN_SUMMARY"],     # no record lost, order kept
+                         [n for n, _ in run1 + run2 + run3 + run4])
+
+    def test_old_behaviour_and_marker_first_line(self):
+        rows = self.parse([(n, "PASS") for n in self.OLD[:3]] * 2)             # repeated names still split
+        self.assertEqual(run_counts(rows), [(3, "PASS"), (3, "PASS")])
+        rows = self.parse([(n, "PASS") for n in self.NEW_FRONT + self.OLD])     # marker as the very first record
+        self.assertEqual(run_counts(rows), [(21, "PASS")])
+        rows = self.parse([(n, "PASS") for n in self.NEW_FRONT + self.OLD] * 2)
+        self.assertEqual(run_counts(rows), [(21, "PASS"), (21, "PASS")])
+
+
 class Time(Base):
     def test_rows_and_rerun(self):
         self.assertEqual(self.run_step("time", "--stages", "dev,confirm"), 0)
@@ -535,6 +590,42 @@ class RealCopy(Base):
             if (real / "logs" / n).is_file():
                 shutil.copyfile(real / "logs" / n, self.f.w / "logs" / n)
 
+    def check_last_run(self, log):
+        """No record lost; if the newest suite marker (S.RUN_START) exists and the run since it is complete (no test
+        name repeats after it, so no later unmarked run), the last RUN_SUMMARY counts exactly the records since
+        that marker. Exact per-run sizes are asserted on fixtures (JsonlRuns), not on this mutable log copy."""
+        recs = [json.loads(l) for l in log.read_text().splitlines() if l.strip()]
+        rr = S.parse_jsonl(log, "logs/tests_audit_windows.jsonl")
+        self.assertEqual([r["name"] for r in rr if r["name"] != "RUN_SUMMARY"], [r.get("test", "") for r in recs])
+        rc = run_counts(rr)
+        starts = [i for i, r in enumerate(recs) if r.get("test") in S.RUN_START]
+        if not starts:
+            return rc, None
+        tail = recs[starts[-1]:]
+        names = [r.get("test") for r in tail]
+        if len(set(names)) != len(names):
+            return rc, None
+        self.assertEqual(rc[-1], (len(tail), "PASS" if all(r.get("status") == "PASS" for r in tail) else "FAIL"))
+        return rc, len(tail)
+
+    def test_last_run_count_after_appended_repeat(self):
+        """Temp copy only: append a full repeat of the newest run, then an interrupted one."""
+        log = self.f.w / "logs" / "tests_audit_windows.jsonl"
+        if not log.is_file():
+            self.skipTest("no audit test log copied")
+        rc0, n0 = self.check_last_run(log)
+        if n0 is None:
+            self.skipTest("no complete marked run in the log")
+        lines = [l for l in log.read_text().splitlines() if l.strip()]
+        tail = lines[-n0:]
+        log.write_text("\n".join(lines + tail) + "\n")
+        rc1, n1 = self.check_last_run(log)
+        self.assertEqual((rc1, n1), (rc0 + [rc0[-1]], n0))
+        log.write_text("\n".join(lines + tail + tail[:5]) + "\n")
+        rc2, n2 = self.check_last_run(log)
+        self.assertEqual((rc2[:-1], rc2[-1][0], n2), (rc1, 5, 5))
+        print("APPENDED-REPEAT runs:", rc0[-2:], "->", rc1[-3:], "->", rc2[-3:])
+
     def test_kept_rows_byte_identical(self):
         orig = {n: (self.f.pub / n).read_bytes() for n in ("tests.csv", "time.csv", "checks.json")}
         h, rows = S.read_rows(self.f.pub / "tests.csv")
@@ -555,6 +646,10 @@ class RealCopy(Base):
                                              else v["observed"]) for k, v in it.items()})
         self.assertEqual(it["test_run:test_synth.py"]["status"], "FAIL")
         self.assertEqual(it["test_run:test_synth.py[clean_root]"]["status"], "PASS")
+        real_log = self.f.w / "logs" / "tests_audit_windows.jsonl"
+        if real_log.is_file():
+            rc, n = self.check_last_run(real_log)
+            print("REAL-COPY audit test runs:", rc, "records since newest marker", n)
         aw = it["test_run:test_audit_windows.py"]
         self.assertEqual((aw["status"], aw["observed"]["latest_failing"]),
                          ("CHECK", ["renderer_pixel_range_within_prediction"]))   # old-params FAIL stays latest
