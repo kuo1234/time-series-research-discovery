@@ -1,5 +1,7 @@
 # TSB-AD-U 的停止點與 VLM 精細定位
 
+> **執行時請用[最後一輪實驗計畫](u_final/README.md)**，含[原機步驟](u_final/RUN.md)、[CPU 程式與欄位](u_final/CEILING.md)及[打包清單](u_final/RETURN.md)。下方保留停止判準的原始提議。
+
 2026-12-21 · [PR #123 的測試集規則](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7906993671) · [PAPER11 複審](review/README.md) · [原有選峰設計](../ad_validation/VLM.md) · [評分定義](README.md)
 
 **建議現在停止新增 ViT 偵測架構。只做一輪 TSB-AD-U 正式比較，再用同批輸出做一次 CPU 定位上限核對。** 這兩步完成就結束本輪偵測研究，無論成績高低。若已在算，沿用相容的封存，無須重跑。只有在已圈到的短事件裡確實還有可選的正確位置，才值得付出 VLM 成本。

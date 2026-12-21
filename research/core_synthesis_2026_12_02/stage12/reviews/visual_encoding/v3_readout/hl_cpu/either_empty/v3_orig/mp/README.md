@@ -1,5 +1,7 @@
 # V3 四組實驗回報　全景 M 減少誤報，F1 對回投位置敏感
 
+> **TSB-AD-U 最後一輪**　[進入 VLM 的判準](tsb_ad/u_final/README.md) · [原機工作單](tsb_ad/u_final/RUN.md) · [CPU 定位上限](tsb_ad/u_final/CEILING.md) · [ZIP 回傳](tsb_ad/u_final/RETURN.md)
+
 > **後續主基準採 TSB-AD-U**　[350 條正式比較、279 條重疊檢查與轉入 VLM 選峰的停止點](tsb_ad/U_STOP.md)。下方保留歷次實驗的原始規格與結果。
 
 > **TSB-AD 補測已複審**　[PAPER11 與合成五批的 VUS-PR、F1、誤報與短事件](tsb_ad/review/README.md) · [封存與指標核對](tsb_ad/review/AUDIT.md) · [原測試要求](tsb_ad/README.md) · [原機 CPU 補測與 ZIP](tsb_ad/RUN.md) · [逐條評分函式](tsb_ad/tsb_score.py)
