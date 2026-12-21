@@ -869,3 +869,19 @@
 - 審查指出 `nf_stats.py` 成對重抽的堆疊軸錯誤：每個背景只剩一個抽樣均值。原機以 CPU 執行 `reissue.py`，輸入原 `nf_v1_results.zip` `6a39fee8…`，用時 2 分 42 秒。測例 PASS，不相關的表不變，隱私掃描 0 筆。162 項判決逐列相同。
 - S 的 N6 Bi 成對區間（新）：對 N0 Bi F1-max [+8.77, +14.70]；對 V2 Bi F1-max [+3.60, +8.65]（舊 [−4.17, +13.65]），但背景區間 [−1.50, +12.23] 仍跨 0，固定 0.1 的五種子方向也不一致，主判決仍為 FAIL；對 N1 Bi F1-max [−1.49, +4.30]。
 - 交付：[pre-release `s12-nf-v1-stats-r1-545eb75`](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-nf-v1-stats-r1-545eb75)，`nf_v1_stats_r1.zip` `f0c6316607525cc46498e3ee0bd32fbdfc7b6dd3c1d01ae897e81a80f4df4b86`，GitHub 摘要相符。[PR 留言](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7906076155)。
+
+## 2026-12-21 TSB-AD 補測 v1（neural-v1 合成五批＋PAPER11）
+
+- 依 `tsb_ad/`（`9e34dc03`）規格，用上游 TSB-AD `2d7471eb` 對凍結輸出計分（解封後補測，不重選、不改判決；R_NF NOT_RUN）。3,436 條全部完成，0 ERROR。輸入重播與封存警報逐項相同：合成 583,872 次，PAPER11 103,320 次。
+- 偏離：合成資料分散在原機與兩台 x86_64 共用主機計分。跨機核對 8,454 值，最大差 3.33e−16，PASS。PAPER11 只在原機計分。
+- 主要結果（Bi，26011）：
+  - VUS-PR：N6 在 S 勝 N0 +9.94 pp [+7.20, +12.54]，對 N1 +0.23 [−2.50, +2.96]；在 PAPER11 對 N0 +2.04 [−2.20, +5.98]，對 N1 −1.76。
+  - 固定 α＝0.1 的 VUS-F：V2 最高，N6 對 V2 在 S 為 −10.99 [−17.75, −4.23]。
+  - 與原判決一致：N6 不取代 V2 或 X。
+- 交付：[pre-release `s12-tsb-ad-v1-9e34dc0`](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-tsb-ad-v1-9e34dc0)，`nf_v1_tsb_v1.zip` `c082c159…3f96`、`paper11_tsb_v1.zip` `25b8d195…e06b`，GitHub 摘要相符。[PR 留言](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7908197762)。
+
+## 2026-12-21 規則：TSB-AD-U 測試集 350 條為第一關基準
+
+- 之後任何候選方法，都先以官方 `Run_Detector_U.py` 流程跑完 `TSB-AD-U-Eva.csv` 350 條，報檔案等權平均 VUS-PR。同時報全部 350 條與排除 PAPER11 重疊的 279 條，然後才做其他分析。
+- 全量（Eva-Full 822、U 全部 870、M）另行確認後才跑。是否完全不用調參集挑設定，待確認。
+- 資料：官方 `TSB-AD-U.zip` `0c47020d…0961`、`TSB-AD-M.zip` `7de86ac2…9a0d`，已放到三台主機並逐檔核對。和 PAPER11 逐值重疊 71/350 條（YAHOO 30、NAB 18、SMAP 16、MSL 7）。[PR 留言](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7906993671)。
