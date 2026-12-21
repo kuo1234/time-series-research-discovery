@@ -845,3 +845,9 @@
 - **主比較 PASS**：新 S 合併 FULL_Bi−ORIG_Bi 作者 F1-max 61.51% 對 55.46%，**+6.05 pp**，背景 [+2.10, +8.58]（4/0），配對 [+4.24, +7.91]；α=0.001 無反轉；S7 +4.37（跨 0）、S8 +6.01、S9 +7.57。FULL_Bi−ORIG_F +6.70，FULL_F−ORIG_F +4.95，X_Bi−ORIG_Bi +11.52。
 - **對 X 未通過**：FULL_Bi−X_Bi −5.47 pp [−7.11, −4.01]（0/4）。α=0.1 對 ORIG 風險與短事件 PASS（FP −3,655、FN −28），對 X 風險 FAIL（FN +7）、2–60 覆蓋 −5 FAIL。原 A 獨有保留 FAIL。QUIET95 每 T ≤5% 未達成（X、FULL 只在 T=5760 約 6%）。CLOSE2 對 ORIG +4.94、對 X −1.08；Q3 對 ORIG −4.12、對 X −4.26。是否替換 `INSUFFICIENT`；跨域 `INSUFFICIENT`。**結論：FULL 勝過釋出版 ViT4TS，但不如原樣 A＋B 雙向，不建議替換。**
 - **交付**：[pre-release `s12-tri-v2-f2f8862`](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-tri-v2-f2f8862)，`tri_v2_results.zip` `26f85aa7e160f4480d753d285bf0dc4fe457d6409c5c3ed7d774d0d226877dcc` 及五個點分包。原機 `--verify` 全過；GitHub 回報的 12 個資產 SHA 與上傳前原檔相符，未另行重新下載。[PR 留言](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7900929044)。
+
+## 2026-12-21 神經融合 v1 核心凍結與 PAPER11 core（DEV）
+
+- **核心凍結**：31 組訓練及驗證成功，含 N4_static 共 36 個登記項。訓練 `4ec910f4`、凍結及校準 `f293ad05`、打包 `9423e4f9`。僅用合成 TRAIN、VAL 和 S6 正常側 CAL。舊合成九批 4,928 條末層 29 路逐位元一致。[核心回報](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7902006586)。
+- **原機補測**：`94502463`、tri-v1 `4841f6ea`、tri-v2 `f2f88625`、神經推論 `edfcc627`。11 組共 492 條全收，198 列基準回歸通過，牆鐘 61.53 秒。N6_Bi 首種子 26011 作者 F1-max 57.36%（五種子均值 58.14%），對 N0_Bi −1.10 pp [−7.36, +5.73]、對 FULL_Bi −6.78 pp [−12.36, −0.36]。表內 N4_Bi 五種子均值 64.65%。保留 Table 4 差異，未據此調整選模或校準。PAPER11 已曝光，R_NF 仍為 NOT_RUN。
+- **交付**：[彙總包](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-paper11-core-9450246) `paper11_core.zip` SHA-256 `0e225b656ccdb0b6c9b322cdd87fc1c6a6f835e19bea15787beb53d6dcc9b7d1`，隱私掃描通過，GitHub 兩項資產摘要相符。[各方法、配對差與資料差異](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7902091488)。
