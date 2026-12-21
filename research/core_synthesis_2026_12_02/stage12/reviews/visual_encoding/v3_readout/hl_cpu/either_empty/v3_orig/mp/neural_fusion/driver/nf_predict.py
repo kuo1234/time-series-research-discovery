@@ -128,6 +128,8 @@ def main():
     root = a.root or legacy.work() / "pred" / a.batch
     if (root / "seal.json").exists():
         raise FileExistsError("sealed")
+    if a.batch in nf.TEST and not (legacy.work() / "registration" / "registration.json").exists():
+        raise PermissionError("formal TEST batch before registration (RUN.md G1)")
     reg = registry.load()
     man = pd.read_csv(root / "manifest.csv", dtype={"key": str, "pair": str, "group": str}, keep_default_na=False)
     keys = [(r["model"], int(r["seed"])) for r in reg]

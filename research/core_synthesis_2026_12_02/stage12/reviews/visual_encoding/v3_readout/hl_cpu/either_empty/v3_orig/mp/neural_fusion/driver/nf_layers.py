@@ -220,6 +220,10 @@ def main():
     a = ap.parse_args()
     if a.gpu_workers * 0.25 > 0.95:
         raise ValueError("GPU budget")
+    if a.mode == "formal" and a.batch in nf.TEST and not (legacy.work() / "registration" / "registration.json").exists():
+        raise PermissionError("formal TEST batch before registration (RUN.md G1)")
+    if a.mode == "formal" and a.batch not in nf.TEST + (nf.SMOKE,):
+        raise ValueError(f"not a neural-v1 formal batch: {a.batch}")
     model, eu = os.environ["NF_MODEL"], os.environ["NF_EU"]
     assert nf.digest(model) == nf.WEIGHTS_SHA and nf.digest(eu) == nf.EVALUATOR_SHA
     out = a.out

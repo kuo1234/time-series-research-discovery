@@ -263,6 +263,18 @@ class Gates(unittest.TestCase):
             self.assertIsNotNone(nf_seal.allpass(t / "pub.json", t))
             self.assertTrue((t / "all_pass.json").exists())
 
+    def test_formal_batch_refused_before_registration(self):
+        import subprocess
+        import sys
+        with tempfile.TemporaryDirectory() as t:
+            env = dict(os.environ, NF_WORK=t, CUDA_VISIBLE_DEVICES="")
+            for argv in (["nf_predict.py", "S10", "--root", t], ["nf_layers.py", "S10", t, "--mode", "formal"]):
+                r = subprocess.run([sys.executable, *argv], cwd=Path(__file__).parent, env=env,
+                                   capture_output=True, text=True)
+                self.assertNotEqual(r.returncode, 0)
+                self.assertIn("before registration", r.stderr)
+            self.assertFalse((Path(t) / "layers").exists())
+
     def test_real_eligibility_gate(self):
         import nf_stats
         self.assertEqual(nf_stats.r_status(None), "NOT_RUN")
