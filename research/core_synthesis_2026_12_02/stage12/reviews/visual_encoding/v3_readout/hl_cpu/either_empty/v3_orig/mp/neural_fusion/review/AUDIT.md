@@ -2,7 +2,15 @@
 
 [研究結論](README.md) · [事前驗收第 2 節](../EVALUATION.md) · [正式發行包](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-nf-v1-results-9423e4f) · [原機 CPU 訂正程式](reissue.py)
 
-## 1　阻擋引用的錯誤
+## R1 驗收完成
+
+[原機回報](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7906076155) · [訂正發行版](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-nf-v1-stats-r1-545eb75) · [逐種子原表](r1/seed_stability.csv)
+
+- `nf_v1_results.zip` 與 `nf_v1_stats_r1.zip` 均通過外層 SHA-256、ZIP 完整性與內部清單核對。R1 的 SHA-256 為 `f0c6316607525cc46498e3ee0bd32fbdfc7b6dd3c1d01ae897e81a80f4df4b86`。包內 29 個檔案逐檔核驗，輸入摘要符合原包。兩份程式分別與 PR 的修正程式和預備補丁逐位元組相同。原機 `checks.json` 記載人工測例及不變表核對通過。
+- 比對兩版 `summary/`，僅 `contrasts.csv`、`paired_controls.csv` 的四個成對區間欄位，以及 `seed_stability.csv` 的 `S_pair_lo_pp`、`passes` 有差異。三張額外診斷表均已收到。審查端沒有重跑模型或統計。
+- **逐種子有一項改變。** N6 Bi 26015 對 V2 Bi 的 S F1-max 成對下界由 −0.27 改為 +8.86 個百分點，`passes` 由 False 改為 True。主種子 26011 仍未通過背景條件，`seed_stability_summary.csv` 和 `decisions.csv` 逐位元組不變。162 項總判決仍為 78 PASS、83 FAIL、1 NOT_RUN。
+
+## 1　原版成對區間錯誤與修正
 
 釘選 [nf_stats.py 第 108–124 行](https://github.com/kuo1234/time-series-research-discovery/blob/9423e4f96259301e04bf82914169358f86e7b85b/research/core_synthesis_2026_12_02/stage12/reviews/visual_encoding/v3_readout/hl_cpu/either_empty/v3_orig/mp/neural_fusion/driver/nf_stats.py#L108-L124)及[第 177–195 行](https://github.com/kuo1234/time-series-research-discovery/blob/9423e4f96259301e04bf82914169358f86e7b85b/research/core_synthesis_2026_12_02/stage12/reviews/visual_encoding/v3_readout/hl_cpu/either_empty/v3_orig/mp/neural_fusion/driver/nf_stats.py#L177-L195)。兩段都在正式 ZIP 內，原始 SHA-256 為 `e6e424b4acff62d433e4cb35890aec16b66d183a52f4c14e224cc255de1f33aa`。
 
@@ -18,11 +26,11 @@
 
 舊程式確實抽了 10,000 次，只是分位數的輸入只剩四個值。無權重的點估計走另一條路，仍為 G × A × K。背景重抽直接使用四個觀測差列舉 256 種有序抽法，與成對重抽分開。
 
-- **暫停引用** `contrasts.csv` 和 `paired_controls.csv` 內所有非空的 `pair_lo/hi` 與百分點欄、`seed_stability.csv` 的 `S_pair_lo_pp`、相關逐種子及彙總判決、對單向釋出版的正式 PASS 和總 PASS／FAIL 筆數。沒有做成對重抽的消融和跨層比較保留空值。
-- **可直接讀** 作者與一對一 F1、逐背景與每批差、背景區間、刪一結果、風險、同段峰值、逐件覆蓋與交換表。S 的雙基準主張已因 V2 背景下界 −1.50 個百分點未過。N6 對 N0 的觀測差為 +11.75 個百分點，須待修正才能判定完整的穩定性。
+- **舊版已由 R1 取代。** 涉及 `contrasts.csv` 和 `paired_controls.csv` 內所有非空的 `pair_lo/hi` 與百分點欄、`seed_stability.csv` 的 `S_pair_lo_pp`、相關逐種子及彙總判決、對單向釋出版的正式 PASS 和總 PASS／FAIL 筆數。沒有做成對重抽的消融和跨層比較保留空值。
+- **可直接讀** 作者與一對一 F1、逐背景與每批差、背景區間、刪一結果、風險、同段峰值、逐件覆蓋與交換表。S 的雙基準主張已因 V2 背景下界 −1.50 個百分點未過。N6 對 N0 的觀測差為 +11.75 個百分點，R1 確認通過 S 的穩定性驗收。
 - **配對規則不改。** 以資料種子、背景、T 分層，每一對的正常與注入一起抽。兩方法同索引。每次先加總 TP、FP、FN，再按原規格各自重選 α，最後四個背景等權平均。固定檔及方向交互同樣檢查形狀。PCG64 種子 4219401 不變。
 
-## 2　請在原機執行一次 CPU 訂正
+## 2　原機 CPU 訂正指令留存（已完成）
 
 只需[正式包 nf_v1_results.zip](https://github.com/kuo1234/time-series-research-discovery/releases/download/s12-nf-v1-results-9423e4f/nf_v1_results.zip)。程式將五批 `tables/` 放進暫存工作區，直接讀已完成的計數，不需要重新推論、抽層、載入模型、取得真實資料或再取十個點分與層分包。保留原 ZIP 不覆寫。請在本 PR 的新提交目錄執行，`RESULTS` 改為現有包路徑。
 
@@ -44,14 +52,14 @@ printf 'Upload from %s\n' "$OUT"
 
 程式使用舊包附的 `nf.py`、`legacy.py` 和 `nf_stats.py`，搭配 Python 3.12、NumPy 1.26.4、pandas 2.3.3、SciPy 1.16.3。從原檔副本精準替換堆疊軸，增加形狀檢查，平均軸明寫為背景軸。所有額外分表只做診斷。沒有改寫既有實驗分支、封存或判決門檻。
 
-### 驗收與回傳
+### 已執行的驗收與回傳規格
 
 1. 輸入 ZIP 須為 `6a39fee8cd92c28c20838b350f5d5a8b35b47d5dfea9adac277d1a9bfe7de639`。先用 2 背景、3 次抽樣的人工測例，逐次取出樣本與向量化路徑對照。刻意使用不同軸長，包含重複抽中、各檔、重選和方向交互。
 2. 每個有配對重抽的正式差矩陣都要符合 `(10000, 4)`。原始分數、計數、背景區間、刪一結果、所有不相關表都必須與原包一致。僅允許成對區間與其下游判決欄位改變。若停在比對，請保留錯誤列和版本，不要刪掉檢查後繼續。
 3. 新包自動包含重出的 `summary/`、修正後的程式、`checks.json` 與內部摘要。`close_by_gap.csv` 按 1、4、16、60、240 和近距離合併分列兩類短事件，近距離只有含異常側。`quiet_by_T.csv` 合併 S 三批同長度的純正常側。`swap_by_group.csv` 按批次、背景、長度及適用條件分組，可查 Q4 的 `inside`、強度 2、寬度 1。`all_in_bin` 僅指該寬度類別在該條全部標中。
 4. **完成後請將 `nf_v1_stats_r1.zip` 和 `nf_v1_stats_r1.zip.sha256` 上傳至新的 pre-release，於 PR #123 留連結和新舊判決差。** 不必重傳原始包，不要覆寫舊發行版。特別列 N6 對 N0、V2、N1 的兩類區間與五種子、固定 0.1 和 F1-max。若 CPU 程式失敗，先回傳錯誤與套件版本即可。
 
-本次審查端僅使用 `--prepare-only` 核對真實交付 ZIP、目錄轉接及修正後 Python 語法。沒有執行數值測例、完整重抽或產生新統計判決。這些步驟交由原機按上述命令一次完成。
+本次審查端僅使用 `--prepare-only` 核對真實交付 ZIP、目錄轉接及修正後 Python 語法。沒有執行數值測例、完整重抽或產生新統計判決。原機已完成上述步驟，無須再交同一包。
 
 ## 3　下載、隔離與封存
 
