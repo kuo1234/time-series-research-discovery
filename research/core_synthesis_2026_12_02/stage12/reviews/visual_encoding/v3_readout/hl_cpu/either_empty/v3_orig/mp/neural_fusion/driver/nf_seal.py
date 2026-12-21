@@ -20,6 +20,7 @@ import pandas as pd
 
 import legacy
 import nf
+import nf_v2
 import registry
 
 HERE = Path(__file__).resolve().parent
@@ -67,7 +68,10 @@ def seal(batch):
                registration_sha256=nf.digest(reg_file) if reg_file.exists() else None,
                registry_sha256=registry.sha(), calibration_sha256=registry.calibration_sha(),
                registered_models=sorted(f"{a}/{b}" for a, b in want),
-               free_arms=list(nf.FREE), v2="BLOCKED",
+               free_arms=list(nf.FREE) + list(nf_v2.ARMS) + [nf_v2.QUIET_ARM],
+               v2=dict(status="FROZEN_PUBLISHED", impl_sha=nf_v2.V2_SHA, files=nf_v2.files(),
+                       calibration_sha256=nf_v2.V2_CAL_SHA, release=nf_v2.V2_RELEASE,
+                       cpu_zip_sha256=nf_v2.V2_CPU_ZIP_SHA, pr_comment=nf_v2.V2_PR_COMMENT),
                manifest=man.to_dict("records"),
                manifest_sha256=nf.sha(man.to_csv(index=False, lineterminator="\n").encode()),
                receipts=receipts, predictions=preds, predict_info=info,
@@ -102,6 +106,7 @@ def verify_one(args):
     import infer
     import nf_predict
     root, rec = Path(args[0]), args[1]
+    quiet = []
     k = rec["key"]
     errs = []
 
@@ -128,9 +133,15 @@ def verify_one(args):
     core = {c: pts[c] for c in nf.CHANNELS}
     for direction in nf.DIRECTIONS:
         for arm, (H, loc) in nf.free_scores(core, direction).items():
-            for alpha, (thr, segs) in nf.alarms_from(H, loc).items():
+            res = nf.alarms_from(H, loc)
+            for alpha, (thr, segs) in res.items():
                 for i, (a, b, p) in enumerate(segs):
                     rows.append((k, arm, "NA", direction, alpha, i, a, b, p, thr))
+            if arm in ("N0", "N1"):
+                quiet.append((k, arm, "NA", direction, nf_predict.strength(H, res[0.1][1]), len(res[0.1][1])))
+    vr, vq, _ = nf_predict.v2_rows("", k, rec["T"], {n: pts[n] for n in NAMES29})
+    rows += [r[1:2] + r[2:4] + r[5:] for r in vr]
+    quiet += [r[1:] for r in vq]
     for name, h in rec["fusion"].items():
         model, seed = name.split("/")
         path = root / "fusion" / model / seed / f"{k}.npz"
@@ -149,10 +160,13 @@ def verify_one(args):
         if not (np.array_equal(d, d0) and np.array_equal(p, p0) and d.dtype == d0.dtype):
             errs.append("replay:" + name)
         for direction in nf.DIRECTIONS:
-            for alpha, (thr, segs) in nf.learned_alarms(d0, p0, direction).items():
+            res = nf.learned_alarms(d0, p0, direction)
+            for alpha, (thr, segs) in res.items():
                 for i, (a, b, pk) in enumerate(segs):
                     rows.append((k, model, seed, direction, alpha, i, a, b, pk, thr))
-    return k, errs, rows
+            H = nf.smooth(np.asarray(d0, dtype=np.float64), direction)
+            quiet.append((k, model, seed, direction, nf_predict.strength(H, res[0.1][1]), len(res[0.1][1])))
+    return k, errs, rows, quiet
 
 
 def verify(batch, published, workers):
@@ -178,15 +192,16 @@ def verify(batch, published, workers):
         if set(r["fusion"]) != want:
             errors.append("arm_set:" + r["key"])
             break
-    rows = []
+    rows, quiet = [], []
     if not errors:
         with Pool(workers, initializer=_vinit) as pool:
-            for k, errs, rr in pool.imap(verify_one, [(str(root), r) for r in s["receipts"]], chunksize=2):
+            for k, errs, rr, qq in pool.imap(verify_one, [(str(root), r) for r in s["receipts"]], chunksize=2):
                 errors += [f"{k}:{e}" for e in errs]
                 rows += rr
+                quiet += qq
         if not errors:
-            al = pd.read_csv(root / "predictions" / "alarms.csv.gz", dtype={"key": str, "model_seed": str},
-                             keep_default_na=False)
+            al = pd.read_csv(root / "predictions" / "alarms.csv.gz",
+                             dtype={"key": str, "model_seed": str, "threshold": str}, keep_default_na=False)
             mine = pd.DataFrame(rows, columns=["key", "method", "model_seed", "direction", "alpha", "mask_id",
                                                "start", "end", "peak", "threshold"])
             cols = ["key", "method", "model_seed", "direction", "alpha", "mask_id", "start", "end", "peak"]
@@ -194,11 +209,19 @@ def verify(batch, published, workers):
             a2 = mine[cols].astype(str).sort_values(cols).reset_index(drop=True)
             if not a1.equals(a2):
                 errors.append("alarm_replay")
-            thr_ok = np.array_equal(al.sort_values(cols).threshold.to_numpy(float),
-                                    mine.assign(**{c: mine[c].astype(str) for c in cols})
-                                    .sort_values(cols).threshold.to_numpy(float))
-            if not thr_ok:
+            fmt = lambda x: "" if x != x else "%.17g" % x  # same text as nf.write_csv  # noqa: E731
+            t1 = al.assign(**{c: al[c].astype(str) for c in cols}).sort_values(cols).threshold.astype(str).tolist()
+            t2 = mine.assign(**{c: mine[c].astype(str) for c in cols}).sort_values(cols).threshold.map(fmt).tolist()
+            if t1 != t2:
                 errors.append("threshold_replay")
+            qd = pd.read_csv(root / "predictions" / "quiet.csv.gz", dtype=str, keep_default_na=False)
+            qc = ["key", "method", "model_seed", "direction"]
+            q1 = qd[qc + ["strength", "segments"]].sort_values(qc).reset_index(drop=True)
+            q2 = pd.DataFrame(quiet, columns=qc + ["strength", "segments"]).astype({"model_seed": str})
+            q2 = q2.assign(strength=q2.strength.map(lambda x: "%.17g" % x if np.isfinite(x) else ("-inf" if x < 0 else "inf")),
+                           segments=q2.segments.astype(str)).sort_values(qc).reset_index(drop=True)
+            if not q1.equals(q2):
+                errors.append("quiet_replay")
     out.update(status="PASS" if not errors else "FAIL", errors=errors[:50], n_errors=len(errors),
                series=len(s["receipts"]), verified_utc=nf.utc(), seconds=time.time() - t0, rc=0 if not errors else 1)
     vdir = legacy.work() / "verified"

@@ -45,7 +45,7 @@ TEST = ("S10", "S11", "S12", "CLOSE3", "Q4")
 SMOKE = "SMOKE_NF"
 EXCLUDED = tuple(PLAN["roles"]["excluded"])
 
-# Training-free references (V2 is BLOCKED in this execution, see v2_identity.json).
+# Training-free references. The frozen tri-v2 FULL arms (V2, V2_PICK, V2_QUIET95) live in nf_v2.
 FREE = ("N0", "A3P", "N1", "Y", "N1_pre")
 CORE_MODELS = ("N2", "N3", "N4", "N5", "N6")
 N7_MODELS = ("N7", "N7_copy", "N7_mean")

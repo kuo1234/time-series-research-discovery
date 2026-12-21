@@ -16,6 +16,7 @@ import pandas as pd
 
 import legacy
 import nf
+import nf_v2
 
 HERE = Path(__file__).resolve().parent
 NF_DIR = HERE.parent
@@ -70,7 +71,8 @@ def common(dst, stage, impl, commands, readme, checks, coverage, errors, resourc
     copy(NF_DIR / "protocol.json", dst / "protocol.json")
     cfg = dict(plan_sha=nf.PLAN_SHA, impl_sha=impl, stage=stage, protocol_sha256=nf.digest(NF_DIR / "protocol.json"),
                weights_sha256=nf.WEIGHTS_SHA, evaluator_sha256=nf.EVALUATOR_SHA, tri_v1=nf.TRI_SHA, ad_v1=nf.AD_SHA,
-               v2_spec=nf.V2_SPEC_SHA, v2_status="BLOCKED", env=nf.env_info(),
+               v2_spec=nf.V2_SPEC_SHA, v2_status="FROZEN_PUBLISHED", v2_impl=nf_v2.V2_SHA,
+               v2_calibration_sha256=nf_v2.V2_CAL_SHA, v2_cpu_zip_sha256=nf_v2.V2_CPU_ZIP_SHA, env=nf.env_info(),
                device=dict(gpu="NVIDIA GB10", driver="580.178.04", cpu="aarch64 20 cores"),
                split_manifest_sha256=nf.digest(legacy.work() / "cpu" / "split_manifest.csv.gz"),
                packaged_utc=nf.utc(), **(config_extra or {}))
@@ -109,8 +111,11 @@ def cpu(impl, notes):
                      pd.read_csv(W / "cpu" / "legacy_regression_s6.csv")], ignore_index=True)
     nf.write_csv(reg, dst / "legacy_regression.csv")
     copy(W / "cpu" / "v2_identity.json", dst / "v2_identity.json")
-    nf.write_csv(pd.DataFrame(columns=["batch", "key", "direction", "alpha", "stage", "mask_id", "start", "end",
-                                       "peak", "source", "status"]), dst / "v2_replay.csv.gz")
+    copy(W / "cpu" / "v2_replay.csv.gz", dst / "v2_replay.csv.gz")
+    copy(W / "cpu" / "v2_equivalence.csv", dst / "v2_equivalence.csv")
+    copy(W / "cpu" / "v2_replay.json", dst / "v2_replay.json")
+    if (W / "cpu" / "v2_tests.log").exists():
+        copy(W / "cpu" / "v2_tests.log", dst / "v2_tests.log")
     copy(W / "cpu" / "tests.log", dst / "tests.log")
     for p in sorted((W / "cpu" / "dev").glob("*.csv")):
         copy(p, dst / "dev" / p.name)
@@ -118,12 +123,14 @@ def cpu(impl, notes):
     checks = dict(c0_gates=c0["gates"], c0_batches=c0["batches"],
                   legacy_regression=reg.groupby("status").size().to_dict(),
                   tests=Path(W / "cpu" / "tests.log").read_text().strip().splitlines()[-1],
-                  v2="BLOCKED", r_nf="NOT_RUN")
+                  v2=json.loads((W / "cpu" / "v2_identity.json").read_text())["status"],
+                  v2_equivalence=pd.read_csv(W / "cpu" / "v2_equivalence.csv").groupby("status").size().to_dict(),
+                  v2_replay=json.loads((W / "cpu" / "v2_replay.json").read_text()), r_nf="NOT_RUN")
     cov = pd.DataFrame([dict(batch=b, role=",".join(sorted(v["roles"])), expected=v["series"], present=v["series"],
                              verified=int(v["series_ok"] and v["receipts_ok"]), status="PASS" if v["series_ok"] else "FAIL")
                         for b, v in c0["batches"].items()])
     res = []
-    for step in ("c0", "audit_replay", "audit_s6regress", "audit_dev", "tests"):
+    for step in ("c0", "audit_replay", "audit_s6regress", "audit_dev", "audit_v2", "v2_tests", "tests"):
         t = time_log(W / "logs" / f"{step}.log")
         res.append(dict(step=step, **t))
     errs = pd.read_csv(notes / "errors_cpu.csv") if (notes / "errors_cpu.csv").exists() else pd.DataFrame()

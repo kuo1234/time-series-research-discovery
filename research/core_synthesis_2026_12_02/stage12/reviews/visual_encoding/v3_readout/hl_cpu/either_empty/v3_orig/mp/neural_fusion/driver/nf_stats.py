@@ -19,8 +19,7 @@ STRESS = ("CLOSE3", "Q4")
 DRAWS = nf.PLAN["evaluation"]["draws"]
 PAIR_SEED = nf.PLAN["evaluation"]["synthetic_pair_seed"]
 GROUP_SEED = nf.PLAN["evaluation"]["group_seed"]
-V2_REASON = ("tri-v2 FULL has no frozen/published identity (only spec 75571b78 and an unpushed, "
-             "under-review local commit); V2 arm BLOCKED by Owner instruction, no substitute")
+V2_NOTE = "V2 = frozen tri-v2 FULL f2f88625 (QUIET95 calibration d68e3757), read-only"
 
 
 # ------------------------------------------------------------- gate helpers
@@ -34,8 +33,6 @@ def r_status(manifest):
 
 
 def arm_status(table, method, direction):
-    if method == "V2":
-        return "BLOCKED"
     sel = table[(table.method == method) & (table.direction == direction)]
     return "OK" if len(sel) else "MISSING"
 
@@ -216,7 +213,7 @@ def thresholds_table(per):
     t["F1_11"] = f1(t.TP11, t.FP11, t.FN11)
     t["F1_zero_den"] = ((2 * t.TP + t.FP + t.FN) == 0).astype(int)
     best = []
-    for key, g in t.groupby(["scope", "method", "model_seed", "direction", "mode", "source"]):
+    for key, g in t[t["mode"] == "raw"].groupby(["scope", "method", "model_seed", "direction", "mode", "source"]):
         m = g.F1.max()
         sel = g[g.F1 == m].alpha.tolist()
         m11 = g.F1_11.max()
@@ -241,8 +238,10 @@ CONTRASTS = [
     ("N6_Bi-N1_pre_Bi", ("N6", "26011", "Bi"), ("N1_pre", "NA", "Bi"), "secondary"),
     ("N6_Bi-Y_Bi", ("N6", "26011", "Bi"), ("Y", "NA", "Bi"), "secondary"),
     ("N6_Bi-N5_Bi", ("N6", "26011", "Bi"), ("N5", "26011", "Bi"), "secondary"),
+    ("N6_Bi-V2_PICK_Bi", ("N6", "26011", "Bi"), ("V2_PICK", "NA", "Bi"), "secondary"),
     ("N0_Bi-N0_F", ("N0", "NA", "Bi"), ("N0", "NA", "F"), "direction"),
     ("N1_Bi-N1_F", ("N1", "NA", "Bi"), ("N1", "NA", "F"), "direction"),
+    ("V2_Bi-V2_F", ("V2", "NA", "Bi"), ("V2", "NA", "F"), "direction"),
     ("N6_Bi-N6_F", ("N6", "26011", "Bi"), ("N6", "26011", "F"), "direction"),
 ]
 for s in nf.SEEDS:
@@ -271,19 +270,15 @@ def contrasts_table(per):
     for name, A, B, kind in CONTRASTS:
         for scope, sc in scopes.items():
             for alpha in (None,) + nf.ALPHAS:
-                if B[0] == "V2":
-                    rows.append(dict(scope=scope, contrast=name, kind=kind, alpha="max" if alpha is None else alpha,
-                                     status="BLOCKED", gap=V2_REASON))
-                    continue
                 if kind in ("control", "layers", "ablation") and alpha is not None:
                     continue
-                pb = scope.startswith("S") and (kind in ("primary_ref1", "released_forward", "same_direction",
-                                                         "secondary", "direction") or kind == "control")
+                pb = scope.startswith("S") and kind in ("primary_ref1", "primary_ref2", "released_forward",
+                                                        "same_direction", "secondary", "direction", "control")
                 r = contrast(sc, A, B, alpha=alpha, pair_boot=pb)
                 rows.append(dict(scope=scope, contrast=name, kind=kind, alpha="max" if alpha is None else alpha,
                                  A="/".join(A), B="/".join(B), **r))
-    # direction interaction (N6_Bi-B_Bi)-(N6_F-B_F) for B in N0, N1 (V2 blocked)
-    for B in ("N0", "N1"):
+    # direction interaction (N6_Bi-B_Bi)-(N6_F-B_F) for B in N0, V2, N1
+    for B in ("N0", "V2", "N1"):
         for scope, sc in scopes.items():
             r = contrast(sc, ("N6", "26011", "Bi"), (B, "NA", "Bi"), pair_boot=scope.startswith("S"),
                          interaction=(("N6", "26011", "F"), (B, "NA", "F")))
@@ -299,7 +294,7 @@ def contrasts_table(per):
 
 def seed_table(scopes):
     rows = []
-    for ref in (("N0", "NA"), ("N1", "NA")):
+    for ref in (("N0", "NA"), ("V2", "NA"), ("N1", "NA")):
         for s in nf.SEEDS:
             for alpha in (None, 0.1):
                 res = {}
@@ -360,10 +355,7 @@ def risk_decisions(risk):
     out = []
     for scope in risk.scope.unique():
         for alpha in nf.ALPHAS:
-            for ref in ("N0", "N1", "V2"):
-                if ref == "V2":
-                    out.append(dict(scope=scope, alpha=alpha, reference="V2_Bi", status="BLOCKED", gap=V2_REASON))
-                    continue
+            for ref in ("N0", "V2", "N1"):
                 r = risk[(risk.scope == scope) & (risk.alpha == alpha) & (risk["mode"] == "raw") & (risk.direction == "Bi")]
                 a = r[(r.method == "N6") & (r.model_seed == "26011")]
                 b = r[(r.method == ref) & (r.model_seed == "NA")]
@@ -388,7 +380,7 @@ def risk_decisions(risk):
 
 
 def short_tables(ev):
-    rows, exch, ret = [], [], []
+    rows, exch, ret, track = [], [], [], []
     allev = pd.concat([e.assign(scope="S") for b, e in ev.items() if b in S_BATCHES] +
                       [e.assign(scope=b) for b, e in ev.items()], ignore_index=True)
     allev["eid"] = allev.batch + "|" + allev.key + "|" + allev.event_id.astype(str)
@@ -410,9 +402,6 @@ def short_tables(ev):
                                  covered_not_hit=int(((xb.covered == 1) & (xb.hit == 0)).sum()),
                                  fragmented_long=int(((xb.segments > 1) & (xb.width > 60)).sum())))
         for ref in (("N0", "NA"), ("A3P", "NA"), ("N1", "NA"), ("V2", "NA")):
-            if ref[0] == "V2":
-                exch.append(dict(scope=scope, direction=direction, alpha=alpha, reference="V2", status="BLOCKED"))
-                continue
             r = piv.get(ref)
             if r is None:
                 continue
@@ -431,20 +420,33 @@ def short_tables(ev):
                         row["old_only_new_covered_wrong_peak"] = int((lost.covered == 1).sum())
                     row["not_decreased"] = row["new_total"] >= row["ref_total"]
                     exch.append(row)
-        # retention cells [N0,N1,N6] and [A3P,N1,N6]
-        for left in ("N0", "A3P"):
-            if (left, "NA") not in piv or ("N1", "NA") not in piv:
+        # retention cells [N0,V2,N6], [A3P,V2,N6], [N1,V2,N6] (left = highest bit) and [N0,N1,N6]
+        for left, mid in (("N0", "V2"), ("A3P", "V2"), ("N1", "V2"), ("N0", "N1")):
+            if (left, "NA") not in piv or (mid, "NA") not in piv:
                 continue
-            L, X = piv[left, "NA"], piv["N1", "NA"]
+            L, X = piv[left, "NA"], piv[mid, "NA"]
             for kind in ("covered", "hit"):
                 code = (L[kind].astype(int) * 4 + X[kind].reindex(L.index).astype(int) * 2 +
                         cand[kind].reindex(L.index).astype(int))
                 for bname in ("one", "two60", "long"):
                     cb = code[L.bin == bname]
                     for c in range(8):
-                        ret.append(dict(scope=scope, direction=direction, alpha=alpha, cells=f"[{left},N1,N6]",
+                        ret.append(dict(scope=scope, direction=direction, alpha=alpha, cells=f"[{left},{mid},N6]",
                                         kind=kind, bin=bname, cell=format(c, "03b"), events=int((cb == c).sum())))
-    return pd.DataFrame(rows), pd.DataFrame(exch), pd.DataFrame(ret)
+        # per-event tracking: original-A-only hits, V2-only hits and hits V2 gains by splitting
+        if scope != "S" and all(x in piv for x in ((("N0", "NA")), ("V2", "NA"), ("V2_PICK", "NA"))):
+            N0, V2, VP = piv["N0", "NA"], piv["V2", "NA"], piv["V2_PICK", "NA"]
+            idx = N0.index
+            cats = {"A_only_hit": (N0.hit == 1) & (V2.hit.reindex(idx) == 0),
+                    "V2_only_hit": (N0.hit == 0) & (V2.hit.reindex(idx) == 1),
+                    "V2_split_new_hit": (V2.hit.reindex(idx) == 1) & (VP.hit.reindex(idx) == 0)}
+            for cat, m in cats.items():
+                for eid in idx[m.to_numpy()]:
+                    track.append(dict(scope=scope, direction=direction, alpha=alpha, category=cat, event=eid,
+                                      bin=N0.at[eid, "bin"], width=int(N0.at[eid, "width"]),
+                                      N6_covered=int(cand.at[eid, "covered"]), N6_hit=int(cand.at[eid, "hit"]),
+                                      retained=int(cand.at[eid, "hit"])))
+    return pd.DataFrame(rows), pd.DataFrame(exch), pd.DataFrame(ret), pd.DataFrame(track)
 
 
 def quiet_table(per):
@@ -455,17 +457,18 @@ def quiet_table(per):
         d = per[scope]
         d = d[d.alpha == 0.1]
         for (m, s, direction, T), g in d.groupby(["method", "model_seed", "direction", "T"]):
-            raw, q = g[g["mode"] == "raw"], g[g["mode"] == "NF_QUIET"]
-            if not len(q):
-                continue
-            pn_r, pn_q = raw[raw.pure_normal == 1], q[q.pure_normal == 1]
-            rows.append(dict(scope=scope, method=m, model_seed=s, direction=direction, T=T,
-                             normal_series=len(pn_q), triggered=int(pn_q.alerted.sum()),
-                             trigger_rate=pn_q.alerted.mean() if len(pn_q) else np.nan,
-                             raw_trigger_rate=pn_r.alerted.mean() if len(pn_r) else np.nan,
-                             FP=int(q.FP.sum()), FP_raw=int(raw.FP.sum()), FN=int(q.FN.sum()), FN_raw=int(raw.FN.sum()),
-                             TP=int(q.TP.sum()), TP_raw=int(raw.TP.sum()),
-                             meets_5pct=bool(pn_q.alerted.mean() <= 0.05) if len(pn_q) else None))
+            for qmode in ("NF_QUIET", "V2_QUIET95"):
+                raw, q = g[g["mode"] == "raw"], g[g["mode"] == qmode]
+                if not len(q):
+                    continue
+                pn_r, pn_q = raw[raw.pure_normal == 1], q[q.pure_normal == 1]
+                rows.append(dict(scope=scope, quiet=qmode, method=m, model_seed=s, direction=direction, T=T,
+                                 normal_series=len(pn_q), triggered=int(pn_q.alerted.sum()),
+                                 trigger_rate=pn_q.alerted.mean() if len(pn_q) else np.nan,
+                                 raw_trigger_rate=pn_r.alerted.mean() if len(pn_r) else np.nan,
+                                 FP=int(q.FP.sum()), FP_raw=int(raw.FP.sum()), FN=int(q.FN.sum()),
+                                 FN_raw=int(raw.FN.sum()), TP=int(q.TP.sum()), TP_raw=int(raw.TP.sum()),
+                                 meets_5pct=bool(pn_q.alerted.mean() <= 0.05) if len(pn_q) else None))
     return pd.DataFrame(rows)
 
 
@@ -507,7 +510,7 @@ def aggregate(scored, name, keys, sums):
     return d.groupby(["scope"] + keys)[sums].sum().reset_index()
 
 
-def decisions(contr, seeds_sum, risk_dec, exch, n7_status):
+def decisions(contr, seeds_sum, risk_dec, exch, n7_status, track=None):
     rows = []
 
     def add(**kw):
@@ -519,16 +522,21 @@ def decisions(contr, seeds_sum, risk_dec, exch, n7_status):
 
     add(scope="R_NF", reference="N0_Bi;V2_Bi", numeric_status="NOT_RUN", eligible_independent=False,
         claim_status="NOT_RUN", gap="no approved unseen real source list (real_manifest absent); prior real DEV only")
-    s = contr[(contr.scope == "S") & (contr.contrast == "N6_Bi-N0_Bi") & (contr.alpha == "max")]
-    byscope = {r.scope: r._asdict() for r in contr[(contr.contrast == "N6_Bi-N0_Bi") & (contr.alpha == "max")].itertuples()}
-    ok = s_pass({k: byscope[k] for k in byscope}) if len(s) else False
-    add(scope="S10-S12", reference="N0_Bi", numeric_status="PASS" if ok else "FAIL", eligible_independent=True,
-        claim_status="PASS" if ok else "FAIL", denominator="3 seeds x 4 backgrounds, 864 pairs",
-        gap="synthetic in-generator confirmation only")
-    add(scope="S10-S12", reference="V2_Bi", numeric_status="BLOCKED", eligible_independent=True,
-        claim_status="BLOCKED", gap=V2_REASON)
-    add(scope="S10-S12", reference="N0_Bi+V2_Bi", metric="beats_both", numeric_status="BLOCKED",
-        claim_status="INSUFFICIENT", gap="V2 arm BLOCKED; cannot claim beating both")
+    res = {}
+    for ref in ("N0", "V2"):
+        sel = contr[(contr.contrast == f"N6_Bi-{ref}_Bi") & (contr.alpha == "max")]
+        byscope = {r.scope: r._asdict() for r in sel.itertuples()}
+        ok = s_pass(byscope) if "S" in byscope else False
+        missing = "S" not in byscope or byscope["S"].get("status") != "OK"
+        res[ref] = ok
+        st = "INCOMPLETE" if missing else ("PASS" if ok else "FAIL")
+        add(scope="S10-S12", reference=f"{ref}_Bi", numeric_status=st, eligible_independent=True, claim_status=st,
+            denominator="3 seeds x 4 backgrounds, 864 pairs",
+            gap="synthetic in-generator confirmation only" + ("; " + V2_NOTE if ref == "V2" else ""))
+    both = res["N0"] and res["V2"]
+    add(scope="S10-S12", reference="N0_Bi+V2_Bi", metric="beats_both", numeric_status="PASS" if both else "FAIL",
+        eligible_independent=True, claim_status="PASS" if both else "FAIL",
+        gap="new-S only; a cross-scope claim also needs R_NF, which is NOT_RUN")
     f = contr[(contr.scope == "S") & (contr.contrast == "N6_Bi-N0_F") & (contr.alpha == "max")]
     if len(f):
         fr = {r.scope: r._asdict() for r in contr[(contr.contrast == "N6_Bi-N0_F") & (contr.alpha == "max")].itertuples()}
@@ -543,9 +551,8 @@ def decisions(contr, seeds_sum, risk_dec, exch, n7_status):
             gap=f"primary_pass={r.primary_pass}; direction_consistent={r.direction_consistent}")
     for r in risk_dec.itertuples():
         add(scope=r.scope, reference=r.reference, alpha=r.alpha, metric="fixed_alpha_risk",
-            numeric_status=r.status, claim_status=r.status if r.status != "BLOCKED" else "BLOCKED",
-            eligible_independent=r.scope != "R_NF", gap=getattr(r, "gap", "") if r.status == "BLOCKED" else "")
-    for r in exch[(exch.get("status", "OK") == "OK")].itertuples() if len(exch) else []:
+            numeric_status=r.status, claim_status=r.status, eligible_independent=r.scope != "R_NF")
+    for r in exch.itertuples() if len(exch) else []:
         if r.bin == "long" or r.alpha != 0.1 or r.direction != "Bi":
             continue
         add(scope=r.scope, reference=r.reference, alpha=0.1, metric=f"short_{r.bin}_{r.kind}_retained",
@@ -578,10 +585,11 @@ def main():
     nf.write_csv(risk, out / "risk_by_arm.csv")
     rd = risk_decisions(risk)
     nf.write_csv(rd, out / "risk_decisions.csv")
-    cells, exch, ret = short_tables(ev)
+    cells, exch, ret, track = short_tables(ev)
     nf.write_csv(cells, out / "event_cells.csv")
     nf.write_csv(exch, out / "event_exchange.csv")
     nf.write_csv(ret, out / "original_retention.csv")
+    nf.write_csv(track, out / "tracked_events.csv")
     nf.write_csv(quiet_table(per), out / "quiet.csv")
     nf.write_csv(split_quality(ev, per), out / "split_quality.csv")
     nf.write_csv(aggregate(scored, "location_by_mask.csv.gz", ["mask", "direction", "alpha", "locator", "bin"],
@@ -607,7 +615,7 @@ def main():
     nf.write_csv(pd.concat([fixed.assign(table="fixed_alpha_F1"),
                             risk[risk.alpha != 0.1].assign(table="risk_strict_alphas")], ignore_index=True),
                  out / "sensitivity.csv")
-    dec = decisions(contr, ss, rd, exch, n7_status)
+    dec = decisions(contr, ss, rd, exch, n7_status, track)
     nf.write_csv(dec, out / "decisions.csv")
     fails = dec[dec.claim_status.isin(["FAIL", "INSUFFICIENT", "BLOCKED", "NOT_RUN", "INCOMPLETE"])]
     nf.write_csv(fails, out / "failures.csv")

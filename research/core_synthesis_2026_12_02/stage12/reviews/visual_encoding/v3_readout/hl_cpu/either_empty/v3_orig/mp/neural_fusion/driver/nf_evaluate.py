@@ -19,11 +19,12 @@ import pandas as pd
 import legacy
 import nf
 import nf_cohorts
+import nf_v2
 
 BINS = (("one", 1, 1), ("two60", 2, 60), ("long", 61, 10 ** 9))
-SWAP_MASKS = ("N0/NA", "N1/NA", "N6/26011", "N5/26011", "N7/26011")
-LOCATORS = ("A", "U", "N5_d", "N6_d", "N6_p", "N7_p")
-CAP_MASKS = ("N0/NA", "N1/NA", "N6/26011")
+SWAP_MASKS = ("N0/NA", "N1/NA", "V2/NA", "V2_PICK/NA", "N6/26011", "N5/26011", "N7/26011")
+LOCATORS = ("native", "A", "U", "N5_d", "N6_d", "N6_p", "N7_p")
+CAP_MASKS = ("N0/NA", "N1/NA", "V2/NA", "N6/26011")
 
 
 def wbin(w):
@@ -84,6 +85,8 @@ def series_rows(key):
                     r = quiet.get((m, s, direction))
                     if r is not None and r != "NA":
                         modes.append(("NF_QUIET", modes[0][1] if r == "1" else []))
+                    if m == "V2":  # v2's own frozen QUIET95 (segment subset), alpha 0.1 only
+                        modes.append(("V2_QUIET95", segs_by.get((nf_v2.QUIET_ARM, "NA", direction, alpha), [])))
                 for mode, segs in modes:
                     bounds = [(a, b) for a, b, _ in segs]
                     tp, fp, fn, m11 = nf.count(bounds, events)
@@ -125,27 +128,31 @@ def series_rows(key):
     return rows, ev_rows, extra_rows(key, events, T, segs_by) + (overlap_rows(key, events, T, y, segs_by),)
 
 
-OVERLAP = ("N0/NA", "N1/NA", "N6/26011")
-FP_PAIRS = (("N6/26011", "N0/NA"), ("N0/NA", "N6/26011"), ("N6/26011", "N1/NA"), ("N1/NA", "N6/26011"))
+OVERLAPS = (("N0/NA", "V2/NA", "N6/26011"), ("N0/NA", "N1/NA", "N6/26011"))
+FP_PAIRS = (("N6/26011", "N0/NA"), ("N0/NA", "N6/26011"), ("N6/26011", "V2/NA"), ("V2/NA", "N6/26011"),
+            ("N6/26011", "N1/NA"), ("N1/NA", "N6/26011"))
 
 
 def overlap_rows(key, events, T, y, segs_by):
-    """Normal-time three-bit cells [N0,N1,N6] and FP-segment classes (EVALUATION.md 3)."""
+    """Normal-time three-bit cells [N0,V2,N6] and [N0,N1,N6] (left = highest bit) and
+    FP-segment classes (EVALUATION.md 3)."""
     out = []
     for direction in nf.DIRECTIONS:
         for alpha in nf.ALPHAS:
             masks = {}
-            for name in OVERLAP:
+            for name in set(x for o in OVERLAPS for x in o):
                 m, s = name.split("/")
                 pos = np.zeros(T, bool)
                 for a, b, _ in segs_by.get((m, s, direction, alpha), []):
                     pos[a:b] = True
                 masks[name] = pos
-            code = (masks[OVERLAP[0]].astype(int) * 4 + masks[OVERLAP[1]].astype(int) * 2
-                    + masks[OVERLAP[2]].astype(int))[~y]
-            cnt = np.bincount(code, minlength=8)
-            for c in range(8):
-                out.append((key, "cell", direction, alpha, format(c, "03b"), "", int(cnt[c])))
+            for trio in OVERLAPS:
+                code = (masks[trio[0]].astype(int) * 4 + masks[trio[1]].astype(int) * 2
+                        + masks[trio[2]].astype(int))[~y]
+                cnt = np.bincount(code, minlength=8)
+                label = "cell[" + ",".join(t.split("/")[0] for t in trio) + "]"
+                for c in range(8):
+                    out.append((key, label, direction, alpha, format(c, "03b"), "", int(cnt[c])))
             for xa, xb in FP_PAIRS:
                 ma, sa = xa.split("/")
                 mb, sb = xb.split("/")
@@ -179,10 +186,13 @@ def extra_rows(key, events, T, segs_by):
                 bounds = [(a, b) for a, b, _ in segs]
                 graph = [[i for i, (a, b) in enumerate(bounds) if a < e and st < b] for st, e in events]
                 base = nf.count(bounds, events)
-                for lname, x in loc.items():
-                    if x is None:
+                for lname, x in [("native", None)] + list(loc.items()):
+                    if lname == "native":
+                        pk = [p for _, _, p in segs]
+                    elif x is None or lname in ("L", "G", "D000"):
                         continue
-                    pk = [nf.peak(x, a, b) for a, b in bounds]
+                    else:
+                        pk = [nf.peak(x, a, b) for a, b in bounds]
                     for bname, lo, hi in BINS:
                         sel = [j for j, (st, e) in enumerate(events) if lo <= e - st <= hi]
                         if not sel:
@@ -263,7 +273,8 @@ def score(batch, root, workers):
     quiet = {}
     for r in qd.itertuples():
         quiet.setdefault(r.key, {})[(r.method, r.model_seed, r.direction)] = r.retain
-    arms = [(m, "NA") for m in nf.FREE] + [tuple(x.split("/")) for x in seal["registered_models"]]
+    arms = ([(m, "NA") for m in nf.FREE] + [(m, "NA") for m in nf_v2.ARMS] +
+            [tuple(x.split("/")) for x in seal["registered_models"]])
     G.update(truth=truth, alarms=alarms, quiet=quiet, arms=arms, locators=locators_factory(root))
     keys = sorted(truth)
     rows, evs, swaps, caps, ovs = [], [], [], [], []

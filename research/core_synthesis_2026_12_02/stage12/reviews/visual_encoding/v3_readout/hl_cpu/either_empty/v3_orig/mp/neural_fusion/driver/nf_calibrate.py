@@ -1,7 +1,9 @@
 """NF_QUIET calibration on S6 normal side only, after all checkpoints are frozen
 (RUN.md C3 and the quiet section). CAL never sends gradients or selection signals.
 
-python nf_calibrate.py [MODEL ...]   # default: every registered model + N0, N1
+python nf_calibrate.py [MODEL ...]   # default: every registered model + N0, N1, V2
+V2 is the frozen tri-v2 FULL (nf_v2); its NF_QUIET strength is the maximum over the
+final positive positions of max(Z(H_A), Z(H_X), Z(H_Y)) (RUN.md quiet 1).
 """
 import argparse
 import json
@@ -17,6 +19,7 @@ import pandas as pd
 import data
 import infer
 import nf
+import nf_v2
 import registry
 
 RHOS = (0.05, 0.01, 0.10)
@@ -40,14 +43,17 @@ def strength(H, segs):
 
 
 def one(args):
-    key, core, blocks = args
+    key, pts, blocks = args
+    core = {k: pts[k] for k in nf.CHANNELS}
     out = []
+    _, v2 = nf_v2.run(pts, len(pts["A"]))
     for direction in nf.DIRECTIONS:
         sc = nf.free_scores(core, direction)
         for arm in ("N0", "N1"):
             H, loc = sc[arm]
             segs = nf.alarms_from(H, loc, (0.1,))[0.1][1]
             out.append((key, arm, "NA", direction, strength(H, segs)))
+        out.append((key, "V2", "NA", direction, nf_v2.nf_strength(pts, direction, v2.get(("FULL", direction, 0.1), []))))
     for (model, seed), (m, r) in _REG.items():
         if model.startswith("N7"):
             if blocks is None:
@@ -73,7 +79,7 @@ def main():
     rows = acc.keys(nf.ROLES["CAL"])
     keys = rows.key.tolist()
     assert len(keys) == 288 and (rows.side == "normal").all()
-    pts = acc.points("S6", keys)
+    pts = acc.points("S6", keys, names=nf_v2.detect().POINTS)
     reg = registry.load(a.models or None)
     need_layers = any(r["model"].startswith("N7") for r in reg)
     lay = acc.points("S6", keys, layers=True) if need_layers else {}

@@ -272,13 +272,82 @@ class Gates(unittest.TestCase):
 
     def test_missing_arm_fails_contrast(self):
         import nf_stats
-        t = pd.DataFrame(dict(method=["N6"], direction=["Bi"]))
-        self.assertEqual(nf_stats.arm_status(t, "V2", "Bi"), "BLOCKED")
+        t = pd.DataFrame(dict(method=["N6", "V2"], direction=["Bi", "F"]))
+        self.assertEqual(nf_stats.arm_status(t, "V2", "Bi"), "MISSING")
+        self.assertEqual(nf_stats.arm_status(t, "V2", "F"), "OK")
+        self.assertFalse(nf_stats.s_pass({"S": dict(diff=1, group_lo=1, loo_min=1, pair_lo=1)}))  # per-seed rows absent
 
     def test_group_only_public_summary(self):
         import nf_stats
         cols = nf_stats.public_r_columns()
         self.assertTrue(not any(c in cols for c in ("key", "start", "end", "peak", "input_sha256")))
+
+
+class FrozenV2(unittest.TestCase):
+    """Wrapper around the read-only tri-v2 f2f88625 detect.py (needs $NF_WORK/v2)."""
+
+    @classmethod
+    def setUpClass(cls):
+        import nf_v2
+        cls.v2 = nf_v2
+        try:
+            nf_v2.detect()
+        except (KeyError, FileNotFoundError) as e:  # pragma: no cover
+            raise unittest.SkipTest(f"v2 tree unavailable: {e}")
+
+    def points(self, T=1440, seed=8):
+        r = rng(seed)
+        v = {k: r.normal(size=T) for k in self.v2.detect().POINTS}
+        for k, alias in (("A", "A11"), ("B", "B11"), ("D", "D111")):
+            v[alias] = v[k]
+        v["A"][700:704] += 9
+        v["D000"][300:302] += 7
+        return v
+
+    def test_identity_and_calibration(self):
+        f = self.v2.files()
+        self.assertEqual(f["tri_v2/calibration/calibration.csv"], self.v2.V2_CAL_SHA)
+        cal = self.v2.calibration()
+        self.assertEqual(len(cal), 18)
+        self.assertTrue(all(np.isfinite(list(cal.values()))))
+
+    def test_run_sorted_disjoint_and_zH_matches_v2_strength(self):
+        pts = self.points()
+        res, out = self.v2.run(pts, 1440)
+        self.assertEqual(self.v2.check_zH(pts, res), 0)
+        for (m, d, a), segs in out.items():
+            self.assertTrue(all(x[1] <= y[0] for x, y in zip(segs, segs[1:])))
+            self.assertTrue(all(s[0] <= s[2] < s[1] for s in segs))
+        self.assertTrue(any(m == "FULL" for m, _, _ in out))
+        q = [s for (m, d, a), v in out.items() if m == "QUIET95_FULL" for s in v]
+        full = {(d, s[0], s[1]) for (m, d, a), v in out.items() if m == "FULL" and a == 0.1 for s in v}
+        self.assertTrue(all(any(x[1] == s[0] and x[2] == s[1] for x in full) for s in q))  # QUIET95 is a subset
+
+    def test_nf_strength_and_empty(self):
+        pts = self.points()
+        zz = self.v2.zH(pts, "Bi")
+        m = np.maximum(np.maximum(zz["A"], zz["X"]), zz["Y"])
+        self.assertEqual(self.v2.nf_strength(pts, "Bi", [(700, 705, 701)]), float(m[700:705].max()))
+        self.assertEqual(self.v2.nf_strength(pts, "Bi", []), float("-inf"))
+
+    def test_constant_input_no_alarm_and_bad_inventory(self):
+        pts = {k: np.zeros(300) for k in self.v2.detect().POINTS}
+        res, out = self.v2.run(pts, 300)
+        self.assertFalse(out)
+        bad = dict(pts)
+        bad.pop("rot3")
+        with self.assertRaises(ValueError):
+            self.v2.run(bad, 300)
+
+    def test_predict_rows_same_as_wrapper(self):
+        import nf_predict
+        pts = self.points(T=2880, seed=3)
+        rows, quiet, detail = nf_predict.v2_rows("B", "k", 2880, pts)
+        _, out = self.v2.run(pts, 2880)
+        full_bi = [(r[8], r[9], r[10]) for r in rows if r[2] == "V2" and r[5] == "Bi" and r[6] == 0.1]
+        self.assertEqual(full_bi, [s[:3] for s in out.get(("FULL", "Bi", 0.1), [])])
+        self.assertEqual({q[2] for q in quiet}, {"V2"})
+        self.assertEqual(set(detail), set(self.v2.DETAIL))
 
 
 if __name__ == "__main__":

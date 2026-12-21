@@ -53,7 +53,7 @@ class Access:
                              file_sha256=nf.digest(path), split_sha256=self.split_sha))
         return out
 
-    def points(self, batch, keys, layers=False):
+    def points(self, batch, keys, layers=False, names=nf.CHANNELS):
         out = {}
         if layers:
             root = legacy.work() / "layers" / batch
@@ -67,7 +67,7 @@ class Access:
                 with np.load(root / f"{k}.npz", allow_pickle=False) as f:
                     out[k] = {b: f[b] for b in nf.BLOCKS}
             else:
-                out[k] = nf.load_points(root / f"{k}.npz")
+                out[k] = nf.load_points(root / f"{k}.npz", names)
         self.log.append(dict(purpose=self.purpose, batch=batch, kind="layers" if layers else "points",
                              n=len(keys), file_sha256="per-key receipts", split_sha256=self.split_sha))
         return out
