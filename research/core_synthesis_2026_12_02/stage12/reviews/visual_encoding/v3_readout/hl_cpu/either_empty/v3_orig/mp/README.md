@@ -1,5 +1,7 @@
 # V3 四組實驗回報　全景 M 減少誤報，F1 對回投位置敏感
 
+> **神經融合 v1 正式複審**　[新合成、密集事件與 N7 選峰](neural_fusion/review/README.md) · [成對區間錯誤與 CPU 訂正工作單](neural_fusion/review/AUDIT.md) · [原機訂正程式](neural_fusion/review/reissue.py)
+
 > **PAPER11 補測複審**　[神經融合與 tri_v2 的 F1、誤報與短事件定位](paper11_benchmark/review/README.md) · [版本及評分核對](paper11_benchmark/review/AUDIT.md)
 
 > **ViT4TS 原論文 11 組完整比較**　[492 條逐組成績與版本差異](paper11_benchmark/README.md) · [原機補測與 ZIP 回傳](paper11_benchmark/RUN.md) · [198 列三檔計數](paper11_benchmark/existing_counts.csv)
