@@ -863,3 +863,9 @@
 - **順序**：以 54 項完整登記重跑 SMOKE_NF（8 步通過），05:56:49Z 登記 `e770b2ec…`。五批預測並封存後另起 CPU 重播，五批 PASS、錯誤 0；`max(verified)` 06:54:17.017 ≤ `all_pass` .446 ≤ `reveal` .730。偏離：開標前未在外部公開登記與 seal（Owner 指示，同 tri-v2）；GPU 總上限 1.5，S11 起兩批並行抽層（3＋3 × 0.25），CPU 投影 4→6，驗證與評分逐批並行；原代理用量用盡，改由主控以腳本接手。
 - **主判決 FAIL**：S10–S12 合併，作者 F1-max Bi：N6（26011）68.31%、N0 56.56%、V2 62.11%、X 66.80%。N6−N0 +11.75 pp [+7.00, +16.26]，4/0/0，五種子穩定，PASS；N6−V2 +6.20 [−1.50, +12.23]，3/0/1，FAIL；同時勝過兩者 FAIL。N6−X +1.51 [−7.50, +7.86]。CLOSE3 的 N6 低於 N0、V2、X（−8.89、−13.71、−16.22）；Q4 單群對 N0 +0.86、對 V2 +4.08。α=0.1 風險對 N0 PASS（FP 3,408 對 9,562），對 V2、X FAIL（FN 76 對 46、43）。N7 跨層增益 FAIL。R_NF NOT_RUN。**結論：神經融合勝過釋出版 ViT4TS，但未勝過 tri-v2 FULL 或 A＋B，不建議替換。**
 - **交付**：[pre-release `s12-nf-v1-results-9423e4f`](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-nf-v1-results-9423e4f)，`nf_v1_results.zip` `6a39fee8cd92c28c20838b350f5d5a8b35b47d5dfea9adac277d1a9bfe7de639` 及五批 points／layers 包，22 項 GitHub 摘要與原檔相符，未重新下載。[PR 留言](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7904517211)。
+
+## 2026-12-21 神經融合 v1｜統計訂正 R1（審查 545eb752）
+
+- 審查指出 `nf_stats.py` 成對重抽的堆疊軸錯誤：每個背景只剩一個抽樣均值。原機以 CPU 執行 `reissue.py`，輸入原 `nf_v1_results.zip` `6a39fee8…`，用時 2 分 42 秒。測例 PASS，不相關的表不變，隱私掃描 0 筆。162 項判決逐列相同。
+- S 的 N6 Bi 成對區間（新）：對 N0 Bi F1-max [+8.77, +14.70]；對 V2 Bi F1-max [+3.60, +8.65]（舊 [−4.17, +13.65]），但背景區間 [−1.50, +12.23] 仍跨 0，固定 0.1 的五種子方向也不一致，主判決仍為 FAIL；對 N1 Bi F1-max [−1.49, +4.30]。
+- 交付：[pre-release `s12-nf-v1-stats-r1-545eb75`](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-nf-v1-stats-r1-545eb75)，`nf_v1_stats_r1.zip` `f0c6316607525cc46498e3ee0bd32fbdfc7b6dd3c1d01ae897e81a80f4df4b86`，GitHub 摘要相符。[PR 留言](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7906076155)。
