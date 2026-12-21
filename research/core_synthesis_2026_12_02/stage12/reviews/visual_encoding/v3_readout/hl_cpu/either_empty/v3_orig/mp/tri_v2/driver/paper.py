@@ -4,7 +4,6 @@ import os
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
-import numpy as np
 import pandas as pd
 
 import detect as d
@@ -54,9 +53,7 @@ def compare(batch, manifest, truth, series):
     """Forward raw A vs historical ORIG. The audit gates on MATCH."""
     try:
         ref = reference(batch, manifest, truth)
-        cur = series[(series.arm=="A") & (series.direction=="F")]
-        if "policy" in cur:
-            cur = cur[cur.policy=="raw"]
+        cur = series[(series.method=="ORIG") & (series.direction=="F")]
         joined = cur.merge(ref, on=["key","alpha"], how="outer", validate="one_to_one",
                            suffixes=("", "_orig"), indicator=True)
         if not joined._merge.eq("both").all() or len(joined)!=3*len(manifest):
@@ -75,48 +72,3 @@ def compare(batch, manifest, truth, series):
                     delta="A minus ORIG", differences=differences)
     except (OSError, BadZipFile, ValueError, KeyError, AssertionError) as exc:
         return dict(status="UNAVAILABLE", error=type(exc).__name__)
-
-
-def cache_check(manifest, truth):
-    import evaluate as ev
-    eu, inv = ev.author(), inventory()
-    base = Path(os.environ.get("AD_DATA_ROOT", "~/vlm4ts_phase_r")).expanduser()
-    rows = []
-    for m in manifest:
-        key = m["key"]
-        info = truth[key]
-        r = inv.loc[info["name"]]
-        path = base/r.cache
-        assert ev.digest(path)==r.cache_sha
-        with np.load(path, allow_pickle=False) as f:
-            a = eu.align_anomaly_vector(f["ORIG"], m["T"], 240, 60, m["windows"])
-        events = d.intervals(info["y"])
-        sm = d.F(a)
-        for alpha in d.ALPHAS:
-            bounds = d.intervals(sm > d.q(sm, alpha))
-            assert ev.closed(bounds) == eu.compute_detection_intervals(a, alpha, smoothing=True)[0]
-            tp,fp,fn,_ = ev.count(bounds, events)
-            assert eu.window_wise_metrics(ev.closed(events),ev.closed(bounds)) == dict(TP=tp,FP=fp,FN=fn)
-            rows.append(dict(key=key, source=m["source"], arm="A", direction="F", alpha=alpha,
-                             TP=tp, FP=fp, FN=fn))
-    return compare("R_P11", manifest, truth, pd.DataFrame(rows))
-
-
-def table(t):
-    inv = inventory()
-    assert inv.groupby("dataset").paper.nunique().eq(1).all()
-    out = inv.groupby("dataset").paper.first().to_frame()
-    f = t[t.alpha==.1].pivot(index="source", columns=["arm","direction"], values="F1max")
-    assert len(out)==11 and set(f.index)==set(out.index)
-    for direction in d.DIRECTIONS:
-        for arm in ("A","A+D","A+B"):
-            col = arm+"_"+direction
-            out[col] = f[arm,direction]
-            out[col+"_minus_paper_pp"] = 100*(out[col]-out.paper)
-            if arm!="A":
-                out[col+"_minus_A_pp"] = 100*(out[col]-out["A_"+direction])
-    out.loc["mean"] = out.mean()
-    out["note"] = ""
-    out.loc["A4","note"] = "Known discrepancy: released ORIG F1-max 44.23% vs Table 1 56.5%"
-    out["exposure"] = EXPOSURE["R_P11"]
-    return out.reset_index()

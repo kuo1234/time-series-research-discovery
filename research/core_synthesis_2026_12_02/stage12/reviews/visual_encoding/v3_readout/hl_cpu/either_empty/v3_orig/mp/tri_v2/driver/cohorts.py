@@ -1,4 +1,4 @@
-"""tri-v1. Only truth() constructs label vectors."""
+"""tri-v2. Only truth() constructs label vectors."""
 import importlib.util
 from itertools import product
 import json
@@ -11,12 +11,14 @@ HERE = Path(__file__).resolve().parent
 OLD = HERE.parents[1] / "ad_validation/driver"
 PROTOCOL = HERE.parent / "protocol.json"
 PLAN = json.loads(PROTOCOL.read_bytes())
-FORMAL = ("S4", "S5", "S6", "CLOSE", "Q2")
-LEGACY = ("S1", "S2", "S3", "Q", "R_P11", "R_EXT6")
+V1DRV = HERE.parents[1] / "tri_validation/driver"
+FORMAL = ("S7", "S8", "S9", "CLOSE2", "Q3")
+DEV = ("S4", "S5", "S6", "CLOSE", "Q2", "R_P11", "R_EXT6")
+LEGACY = ("S1", "S2", "S3", "Q", *DEV)
 
 
 def legacy_module(name):
-    spec = importlib.util.spec_from_file_location("ad_v12_" + name, OLD / (name + ".py"))
+    spec = importlib.util.spec_from_file_location("tri_v1_" + name, V1DRV / (name + ".py"))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -29,7 +31,7 @@ SEEDS = {**{b: old.SEEDS[b] for b in LEGACY}, **PLAN["seeds"]}
 
 
 def _close(seed):
-    spec = PLAN["synthetic"]["close"]
+    spec = PLAN["synthetic"]["close2"]
     n = spec["T"]
     t = np.arange(n, dtype=float)
     for family, p, r in product(FAMILIES, range(len(spec["width_patterns"])), range(4)):
@@ -52,7 +54,7 @@ def _close(seed):
         a = int(rng.integers(240, n-240-span+1))
         sigma = x.std(ddof=0)
         amps = [(2, -2, 4*(-1)**j, -4*(-1)**j)[r] * sigma for j in range(len(widths))]
-        name = f"tri-v1/CLOSE/{seed}/{family}/{p}/{r}"
+        name = f"tri-v2/CLOSE2/{seed}/{family}/{p}/{r}"
         info = dict(T=n, family=family, block=_id(name), p=p, pattern=widths, r=r)
         yield "", _id(name + "/normal"), x, dict(info, side="normal", gap=None, amplitudes=[], events=[])
         for gap in spec["gaps"]:
@@ -72,13 +74,13 @@ def _close(seed):
 
 def _cases(batch):
     seed = SEEDS[batch]
-    if batch == "CLOSE":
+    if batch == "CLOSE2":
         yield from _close(seed)
         return
-    pairs = old._square(seed) if batch == "Q2" else old._stress(seed, batch == "SMOKE")
+    pairs = old.old._square(seed) if batch == "Q3" else old.old._stress(seed, batch == "SMOKE2")
     for j, (x, info) in enumerate(pairs):
-        prefix = f"tri-v1/{batch}/{seed}/"
-        if batch == "Q2":
+        prefix = f"tri-v2/{batch}/{seed}/"
+        if batch == "Q3":
             block = prefix + "{width}/{h}/{s}/{r}".format(**info)
             info["block"] = _id(block)
             name = block + "/" + info["condition"]
@@ -89,13 +91,13 @@ def _cases(batch):
         a, b = info["start"], info["end"]
         z[a:b] += info["sign"] * info["strength"] * x.std(ddof=0)
         assert np.count_nonzero(x != z) == b - a
-        if batch == "SMOKE" and j == 0:
+        if batch == "SMOKE2" and j == 0:
             tail = ("", _id(name + "/tail"), x[:-7].copy(),
                     dict(info, T=len(x)-7, start=None, end=None, width=0,
                          sign=0, strength=0, side="tail"))
         yield pair, _id(name + "/0"), x, dict(info, side="normal")
         yield pair, _id(name + "/1"), z, dict(info, side="injected")
-    if batch == "SMOKE":
+    if batch == "SMOKE2":
         yield tail
 
 
@@ -113,13 +115,13 @@ def inputs(batch):
 
 def truth(batch):
     if batch in LEGACY:
-        out = old.truth(batch)
+        return old.truth(batch)
     else:
         out = {}
         for pair, key, _, info in _cases(batch):
             y = np.zeros(info["T"], bool)
             if info["side"] == "injected":
-                if batch != "CLOSE":
+                if batch != "CLOSE2":
                     info["events"] = [(info["start"], info["end"])]
                 for a, b in info["events"]:
                     y[a:b] = True
@@ -128,10 +130,7 @@ def truth(batch):
     for v in out.values():
         edges = np.flatnonzero(np.diff(np.r_[False, v["y"], False])).tolist()
         events = list(zip(edges[::2], edges[1::2], strict=True))
-        if batch in REAL:
-            assert v["events"] == len(events)
-        elif batch not in LEGACY:
-            assert v.get("events", []) == events
+        assert v.get("events", []) == events
         v.update(events=events, widths=[b-a for a, b in events])
         v.setdefault("block", v["pair"])
     return out
@@ -142,10 +141,10 @@ def manifest(batch):
         return old.manifest(batch)
     d = pd.DataFrame([dict(m, status="pending") for m, _ in inputs(batch)])
     assert len(d) == d.key.nunique() == d.input_sha256.nunique() == PLAN["expected_series"][batch]
-    if batch == "CLOSE":
+    if batch == "CLOSE2":
         assert d.pair.eq("").all() and d.group.value_counts().eq(6).all()
     else:
         assert d[d.pair != ""].pair.value_counts().eq(2).all()
-        if batch == "Q2":
+        if batch == "Q3":
             assert d.group.nunique() == 96
     return d

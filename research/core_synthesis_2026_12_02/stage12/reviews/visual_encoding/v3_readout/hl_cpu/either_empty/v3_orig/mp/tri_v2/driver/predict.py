@@ -48,7 +48,8 @@ def config(args, roster, device_name, driver):
     import calibrate
     font = Path(font_manager.findfont(font_manager.FontProperties()))
     code = scores.code_hashes()
-    calibration = args.calibration or calibrate.PATH
+    frozen = args.work.parent/"calibration.csv"
+    calibration = args.calibration or (frozen if frozen.exists() else calibrate.PATH)
     cal_hash = calibrate.digest(calibration) if args.calibration or calibration.exists() else None
     if args.impl_sha and not re.fullmatch("[0-9a-f]{40}(?:[0-9a-f]{24})?", args.impl_sha):
         raise ValueError("Expected full Git SHA or source SHA-256")
@@ -180,6 +181,17 @@ def run(args):
                                    "--format=csv,noheader", "-i", "0"], text=True).strip()
     device, driver, _ = smi.split(", ")
     spec = config(args, roster, device, driver)
+    registration = work.parent/"registration.json"
+    if args.cohort in cohorts.FORMAL or registration.exists():
+        reg = json.loads(registration.read_bytes())
+        entry = reg["batches"][args.cohort]
+        if (work.name != args.cohort or entry != dict(seed=spec["seed"], n=len(roster),
+                manifest_sha256=spec["manifest_sha256"]) or
+                any(reg[k] != spec[k] for k in ("plan_sha", "impl_sha", "protocol_sha256",
+                                                "calibration_sha256", "code")) or
+                reg["isolation_sha256"] != scores.digest(work.parent/"isolation.json")):
+            raise ValueError("Registration mismatch")
+        spec["registration_sha256"] = scores.digest(registration)
     cfg = work / "predict_config.json"
     if cfg.exists():
         if cfg.read_bytes() != scores.dump(spec):
@@ -294,7 +306,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O")
     p = argparse.ArgumentParser()
-    p.add_argument("cohort", choices=("SMOKE", *cohorts.FORMAL, "S1"))
+    p.add_argument("cohort", choices=("SMOKE2", *cohorts.FORMAL, "S4"))
     p.add_argument("work", type=Path)
     p.add_argument("--model", type=Path, required=True)
     p.add_argument("--eu", type=Path, required=True)

@@ -11,7 +11,7 @@ ROOT = HERE.parents[11]
 sys.path[:0] = [str(HERE), str(HERE.parents[3]), str(HERE.parents[1])]
 from cohort import sha, digest
 
-PLAN_SHA = "bc910563749e68798263f376c76a01304a7b1b3d"
+PLAN_SHA = "75571b782863501b2086c51d63b6a76417d7c054"
 NAMES = tuple(("A A00 A01 A10 A11 B B00 B01 B10 B11 C D D000 D001 D010 D011 "
                "D100 D101 D110 D111 v3_P align_MS within000 within111 "
                "local_P overview_P rot1 rot2 rot3").split())
@@ -42,13 +42,15 @@ def read_manifest(path):
 
 
 def code_hashes():
-    paths = set(HERE.glob("*.py")) | {HERE.parents[1] / "ad_validation/driver/cohorts.py"}
-    for module in tuple(sys.modules.values()):
-        name = getattr(module, "__file__", None)
-        if name:
-            path = Path(name).absolute()
-            if path.is_relative_to(ROOT) and path.is_file():
-                paths.add(path)
+    # Same inventory in registration, CUDA workers, CPU replay and export.
+    paths = set(HERE.glob("*.py"))
+    for prior in ("ad_validation", "tri_validation"):
+        paths.update((HERE.parents[1] / prior / "driver").glob("*.py"))
+    paths.update(HERE.parents[3] / rel for rel in (
+        "cohort.py", "method.py", "review/audit.py", "review/points.py",
+        "v3_orig/encode.py", "v3_orig/mp/signals.py", "v3_orig/multiscale.py", "v3_orig/trial.py"))
+    paths.update([HERE.parents[4]/"rules.py", HERE.parents[5]/"experiment.py"])
+    paths.update(HERE.parents[9]/"stage4/harness"/name for name in ("s4_nuisance.py", "s4_vit4ts.py"))
     return {p.relative_to(ROOT).as_posix(): digest(p) for p in sorted(paths)}
 
 
@@ -153,7 +155,8 @@ def store(work, meta, points, nonfinite=None):
 
 def read(work, meta, *, with_receipt=False):
     path = Path(work) / "local" / (meta["key"] + ".npz")
-    info = json.loads(path.with_suffix(".json").read_bytes())
+    raw = path.with_suffix(".json").read_bytes()
+    info = json.loads(raw)
     with np.load(path, allow_pickle=False) as f:
         if len(f.files) != len(NAMES) or set(f.files) != set(NAMES):
             raise ValueError("Invalid NPZ members")
@@ -161,6 +164,6 @@ def read(work, meta, *, with_receipt=False):
     expected = receipt(path, meta, points, info.get("nonfinite"))
     if meta["cohort"] in ("S1", "S2", "S3", "Q", "R_P11", "R_EXT6") and "nonfinite" not in info:
         del expected["nonfinite"]
-    if info != expected:
+    if raw != dump(expected):
         raise ValueError("Receipt mismatch: " + meta["key"])
     return (points, info) if with_receipt else points

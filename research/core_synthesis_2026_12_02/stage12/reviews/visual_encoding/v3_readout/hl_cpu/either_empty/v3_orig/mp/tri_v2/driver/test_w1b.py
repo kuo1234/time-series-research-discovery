@@ -9,7 +9,7 @@ import scores
 
 def compare(old, work, near=False):
     seal = json.loads((old/"seal.json").read_bytes())
-    assert seal["batch"] == ("R_P11" if near else "S1")
+    assert seal["batch"] == ("R_P11" if near else "S4")
     assert (old/"seal.json.sha256").read_text().split()[0] == scores.digest(old/"seal.json")
     records = {r["key"]: r for r in seal["receipts"]}
     keys = {p.stem for p in (work/"local").glob("*.npz")}
@@ -22,7 +22,7 @@ def compare(old, work, near=False):
         assert ref["npz_sha256"] == scores.digest(path)
         assert path.read_bytes() == (old/"local"/path.name).read_bytes()
         row = json.loads(path.with_suffix(".json").read_bytes())
-        counts = row.pop("nonfinite")
+        counts = row.pop("nonfinite") if near else row["nonfinite"]
         assert bool(counts) == near
         for name, n in counts.items():
             totals[name] = totals.get(name, 0) + n

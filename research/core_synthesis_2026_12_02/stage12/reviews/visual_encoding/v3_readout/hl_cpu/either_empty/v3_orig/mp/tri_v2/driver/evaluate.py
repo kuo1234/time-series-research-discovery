@@ -1,41 +1,43 @@
-"""Verify the sealed inventory and all three prediction streams before truth()."""
+"""Score only after all registered batches have passed replay."""
 import argparse
-from collections import defaultdict
-from contextlib import ExitStack
-import csv
+from collections import Counter,defaultdict
 from datetime import datetime,timezone
 from functools import lru_cache
 import gzip
-import hashlib
 import importlib.util
-import io
 import itertools
 import json
 from multiprocessing import Pool
 import os
 from pathlib import Path
-import traceback
+import resource
+import time
 
 import numpy as np
 import pandas as pd
-
 import calibrate
+from calibrate import digest
 import detect as d
+from detect import ids
 
 EU_SHA = "1bc86c8475c303c9232e96d3aaa0812ecd3908f3ddec391ec7caf962044626ae"
 SIZES = ("one","two60","long")
-S_BATCHES = ("S4","S5","S6")
-ID = ["batch","source","lineage_group","arm","direction","policy"]
+S_BATCHES = ("S7","S8","S9")
+ID = ["batch","lineage_group","method","direction"]
 SETTING = ID+["alpha"]
+STAGES = ("X","GUARD","TRIM","ADD","PICK","FULL")
 COUNTS = ("TP FP FN events covered repeated alerts inside outside normal_points normal_fp "
-          "normal_alerted normal_n injected_fp tp11 fp11 fn11 peak A_peak series "
-          "parents deleted deleted_fp deleted_overlap lost_last lost_peak rescued rescued_fp "
-          "rescued_events rescued_peak rescued_inside rescued_outside multi_segments shared_events "
-          "split_events missed_all separated").split()
-CAP = "N C K_any K_pick P uncovered shared_limit candidate_gap selection_gap".split()
-NAMES = ("alarms","markers","decisions")
-COLUMNS = (d.ALARM_COLUMNS,d.MARKER_COLUMNS,d.DECISION_COLUMNS)
-digest = calibrate.digest
+          "normal_alerted normal_n injected_fp tp11 fp11 fn11 peak U_peak series empty "
+          "normal_empty injected_n pure before between after multi_segments shared_events "
+          "split_events long_split missed_all separated effective effective_marked both_marked "
+          "cuts gap_cuts event_cuts long_cuts outer_cuts deleted_fp trim_new_fp extra_fp "
+          "candidate_count candidate_outside candidate_recall split_extra_fp split_lost_inside "
+          "trim_lost_inside adjacent_pairs shared_pairs").split()+[
+              l+"_"+k for l in SIZES for k in ("events","covered","peak")]
+CAP = ("N C K_any P uncovered shared_limit K4 Kwide P_PICK4 P_PICK candidate_gap "
+       "selection_gap expansion recall4 recallwide recall_multi C4_count Cwide_count multi_count "
+       "C4_outside Cwide_outside multi_outside segments").split()
+CUT = "batch key source lineage_group T direction alpha method pool_id left right v kind gap event_id width adjacent effective both_marked".split()
 
 
 @lru_cache(maxsize=1)
@@ -55,11 +57,7 @@ def closed(ix):
 
 
 def match(graph,subset):
-    """Maximum matching on two sorted, internally disjoint interval sets.
-
-    Edges cannot cross (also true for any subset of candidate edges). The
-    first edge can replace either incident edge of an optimum, never both.
-    """
+    # Sorted, disjoint intervals on each side imply noncrossing edges.
     last,n = -1,0
     for j in subset:
         for parent in graph[j]:
@@ -69,29 +67,14 @@ def match(graph,subset):
     return n
 
 
+def edges(bounds,events):
+    return [[i for i,(a,b) in enumerate(bounds) if a<t and s<b] for s,t in events]
+
+
 def count(bounds,events):
-    graph = [[i for i,(a,b) in enumerate(bounds) if a<t and s<b] for s,t in events]
+    graph = edges(bounds,events)
     return (sum(map(len,graph)),len(bounds)-len(set(itertools.chain.from_iterable(graph))),
             graph.count([]),match(graph,range(len(events))))
-
-
-def lag(a,b):
-    x = a[32:-32]
-    if len(x)<2:
-        return None,None,None,None,"short"
-    if x.min()==x.max():
-        return None,None,None,None,"constant"
-    x = x-x.mean()
-    den = x@x
-    scores = []
-    for k in range(-32,33):
-        y = b[32+k:len(b)-32+k]
-        if y.min()==y.max():
-            return None,None,None,None,"constant"
-        y = y-y.mean()
-        scores.append((x@y)/np.sqrt(den*(y@y)))
-    assert np.isfinite(scores).all()
-    return int(np.argmax(scores))-32,max(scores),scores[32],scores[48],"ok"
 
 
 def size(w):
@@ -101,450 +84,557 @@ def size(w):
 def subsets(truth,shared):
     groups = defaultdict(list)
     groups["all",0] = list(range(len(truth)))
+    groups["shared",0] = sorted(shared)
+    for l in SIZES:
+        groups[l,0] = []
     for j,(a,b) in enumerate(truth):
         groups[size(b-a),0].append(j)
         groups["width",b-a].append(j)
-        if j in shared:
-            groups["shared",0].append(j)
     return groups
 
 
-def capacity(graph,pick,hits,sub):
-    n,c = len(sub),sum(bool(graph[j]) for j in sub)
-    ka,kp = match(graph,sub),match(pick,sub)
-    p = sum(hits[j] for j in sub)
-    assert 0<=p<=kp<=ka<=c<=n
-    return dict(N=n,C=c,K_any=ka,K_pick=kp,P=p,uncovered=n-c,shared_limit=c-ka,
-                candidate_gap=ka-kp,selection_gap=kp-p)
+def measure(alarms,truth,y):
+    bounds = [(r["start"],r["end"]) for r in alarms]
+    n = len(truth)
+    assert all(0<=a<=r["peak"]<b<=len(y) and a<=r["U_peak"]<b for (a,b),r in zip(bounds,alarms))
+    assert all(b<c for (_,b),(c,_) in zip(bounds,bounds[1:]))
+    graph = edges(bounds,truth)
+    degree = Counter(itertools.chain.from_iterable(graph))
+    shared = {j for j,g in enumerate(graph) if any(degree[i]>1 for i in g)}
+    tp,fp,fn,k = sum(degree.values()),len(bounds)-len(degree),graph.count([]),match(graph,range(n))
+    marks = [{alarms[i]["peak"] for i in g if s<=alarms[i]["peak"]<t}
+             for (s,t),g in zip(truth,graph)]
+    u_hits = sum(any(s<=alarms[i]["U_peak"]<t for i in g) for (s,t),g in zip(truth,graph))
+    inside = sum(int(y[a:b].sum()) for a,b in bounds)
+    outside = sum(b-a for a,b in bounds)-inside
+    before = sum(max(0,min(b,truth[0][0])-a) for a,b in bounds) if n else 0
+    after = sum(max(0,b-max(a,truth[-1][1])) for a,b in bounds) if n else 0
+    row = dict(TP=tp,FP=fp,FN=fn,events=n,covered=n-fn,repeated=tp-(n-fn),
+        alerts=len(bounds),inside=inside,outside=outside,normal_points=len(y)-int(y.sum()),
+        normal_fp=fp if not n else 0,normal_alerted=int(not n and fp>0),normal_n=int(not n),
+        injected_n=int(bool(n)),normal_empty=int(not n and not fp),empty=int(not bounds),
+        injected_fp=fp if n else 0,tp11=k,fp11=len(bounds)-k,fn11=n-k,
+        peak=sum(map(bool,marks)),U_peak=u_hits,series=1,pure=outside if not n else 0,before=before,
+        between=outside-before-after if n else 0,after=after,multi_segments=sum(v>1 for v in degree.values()),
+        shared_events=len(shared),split_events=sum(len(g)>1 for g in graph),
+        long_split=sum(len(g)>1 and t-s>60 for g,(s,t) in zip(graph,truth)),
+        missed_all=int(n>0 and fn==n),separated=int(n>1 and not shared and all(len(g)==1 for g in graph)),
+        adjacent_pairs=max(n-1,0),shared_pairs=sum(bool(set(a)&set(b)) for a,b in zip(graph,graph[1:])),
+        both_marked=sum(bool(a and b) for a,b in zip(marks,marks[1:])),
+        segments=ids(f'{r["start"]}:{r["end"]}:{r["peak"]}' for r in alarms))
+    for l in SIZES:
+        sub = [j for j,(s,t) in enumerate(truth) if size(t-s)==l]
+        row.update({l+"_events":len(sub),l+"_covered":sum(bool(graph[j]) for j in sub),
+                    l+"_peak":sum(bool(marks[j]) for j in sub)})
+    assert row["peak"]<=k<=row["covered"] and row["between"]>=0
+    return row,graph,marks,shared,bounds
 
 
-def ids(items):
-    return ";".join(map(str,items)) or "-"
+def capacity(truth,results,alarms,pools,y,base):
+    out = []
+    for m in ("ADD","FULL"):
+        row,graph,marks,shared,bounds = results[m]
+        if m=="ADD":
+            sets = [[pools[r["pool_id"]][k] for r in alarms[m]] for k in ("C4","wide","multi")]
+            graphs = [[[i for i in g if any(s<=p<t for p in cs[i])] for (s,t),g in zip(truth,graph)]
+                      for cs in sets]
+            costs = {}
+            for label,cs in zip(("C4","Cwide","multi"),sets):
+                costs[label+"_count"] = sum(map(len,cs))
+                costs[label+"_outside"] = sum(not y[t] for c in cs for t in c)
+            for name,cs,g in zip(("PICK4","PICK","MULTI_ONLY"),sets,graphs):
+                results[name][0].update(candidate_count=sum(map(len,cs)),
+                    candidate_outside=sum(not y[t] for c in cs for t in c),candidate_recall=sum(map(bool,g)))
+        for (label,w),sub in subsets(truth,shared).items():
+            n,c = len(sub),sum(bool(graph[j]) for j in sub)
+            ka,p = match(graph,sub),sum(bool(marks[j]) for j in sub)
+            assert 0<=p<=ka<=c<=n
+            x = dict(base,method=m,length_class=label,width=w,N=n,C=c,K_any=ka,P=p,
+                     uncovered=n-c,shared_limit=c-ka,segments=len(bounds) if label=="all" else None)
+            if m=="ADD":
+                k4,kw = (match(g,sub) for g in graphs[:2])
+                p4,pw = (sum(bool(results[k][2][j]) for j in sub) for k in ("PICK4","PICK"))
+                assert p<=k4<=kw<=ka and p4<=k4 and pw<=kw
+                x.update(K4=k4,Kwide=kw,P_PICK4=p4,P_PICK=pw,candidate_gap=ka-kw,
+                         selection_gap=kw-pw,expansion=kw-k4)
+                for k,g in zip(("recall4","recallwide","recall_multi"),graphs):
+                    x[k] = sum(bool(g[j]) for j in sub)
+                if label=="all":
+                    x.update(costs)
+            out.append(x)
+    return out
 
 
-def assess(v,y,prediction,eu,projection=None,calibration=None,audit=False):
-    alarms,markers,decisions = prediction
-    masks,marks = defaultdict(list),defaultdict(dict)
-    for alarm,r in zip(alarms,decisions,strict=True):
-        assert all(alarm[c]==r[c] for c in d.ID)
-        key = tuple(r[c] for c in d.ID[:3])
-        assert r["parent_id"]==len(masks[key])
-        masks[key].append({**alarm,**r})
-    for r in markers:
-        key = tuple(r[c] for c in d.ID)
-        assert r["marker"] not in marks[key]
-        marks[key][r["marker"]] = r["peak"]
+def split_truth(truth,results,alarms,m,base,y):
+    row,graph,marks,_,_ = results[m]
+    # Each ablation has its own pre-split parents. Rejoin siblings only.
+    parents = []
+    for _,siblings in itertools.groupby(alarms[m],key=lambda x:x["pool_id"]):
+        group = list(siblings)
+        parents.append((group[0]["start"],group[-1]["end"]))
+    if m in ("FULL","MIDPOINT"):
+        assert parents==results["ADD"][4]
+    if len(parents)==len(alarms[m]):
+        return []
+    orig = edges(parents,truth)
+    effective = [j for j in range(len(truth)-1) if set(orig[j])&set(orig[j+1]) and
+                 graph[j] and graph[j+1] and not set(graph[j])&set(graph[j+1])]
+    row.update(effective=len(effective),effective_marked=sum(bool(marks[j] and marks[j+1]) for j in effective))
+    cuts = []
+    for i,(x,r) in enumerate(zip(alarms[m],alarms[m][1:])):
+        if x["pool_id"]!=r["pool_id"]:
+            continue
+        v = x["end"]
+        assert v+1==r["start"]
+        event = next((j for j,(s,t) in enumerate(truth) if s<=v<t),None)
+        gap = next((j for j in range(len(truth)-1) if truth[j][1]<=v<truth[j+1][0]),None)
+        kind = "event" if event is not None else "gap" if gap is not None else "outer"
+        width = truth[event][1]-truth[event][0] if event is not None else None
+        separated = [j for j in effective if max(graph[j])<=i<min(graph[j+1])]
+        cuts.append(dict(base,method=m,pool_id=x["pool_id"],left=x["peak"],right=r["peak"],v=v,
+            kind=kind,event_id=event,width=width,adjacent=gap,
+            gap=truth[gap+1][0]-truth[gap][1] if gap is not None else None,effective=int(bool(separated)),
+            separated_pairs=ids(separated),both_marked=int(any(marks[j] and marks[j+1] for j in separated))))
+    row.update(cuts=len(cuts),long_cuts=sum((x["width"] or 0)>60 for x in cuts),
+               split_extra_fp=row["FP"]-sum(not y[a:b].any() for a,b in parents),
+               split_lost_inside=sum(int(y[a:b].sum()) for a,b in parents)-row["inside"])
+    for k in ("event","gap","outer"):
+        row[k+"_cuts"] = sum(x["kind"]==k for x in cuts)
+    assert len(cuts)==row["alerts"]-len(parents)
+    assert row["event_cuts"]==row["split_lost_inside"] and row["split_extra_fp"]>=0
+    assert row["effective"]<=sum(bool(set(a)&set(b)) for a,b in zip(orig,orig[1:]))
+    return cuts
+
+
+def normal_overlap(y,truth,results):
+    bits = np.zeros(len(y),np.uint8)
+    arms = ("ORIG","X","Y")
+    for m,bit in zip(arms,(4,2,1)):
+        row,_,_,_,bounds = results[m]
+        for a,b in bounds:
+            bits[a:b] |= bit
+        for ref in arms:
+            if m==ref:
+                continue
+            cnt = Counter()
+            for a,b in bounds:
+                if y[a:b].any():
+                    continue
+                hits = [(l,r) for l,r in results[ref][4] if l<b and a<r]
+                fp = sum(not y[l:r].any() for l,r in hits)
+                cnt["fp_overlap" if fp else "tp_extension" if hits else "isolated"] += 1
+                cnt["all_edges"] += len(hits)
+                cnt["fp_edges"] += fp
+            assert sum(cnt[k] for k in ("fp_overlap","tp_extension","isolated"))==row["FP"]
+            row["fp_"+ref] = json.dumps(cnt,sort_keys=True)
+    regions = {"pure":bits} if not truth else {"before":bits[:truth[0][0]],
+        "after":bits[truth[-1][1]:],"between":bits[truth[0][0]:truth[-1][1]][~y[truth[0][0]:truth[-1][1]]]}
+    hist = {k:np.bincount(v,minlength=8).tolist() for k,v in regions.items()}
+    assert sum(map(sum,hist.values()))==len(y)-y.sum()
+    results["ORIG"][0]["normal_cells"] = json.dumps(hist)
+
+
+def trace(base,truth,results,alarms,pools,props,y):
+    out = []
+    candidates = {k:set().union(*(pools[r["pool_id"]][k] for r in alarms["ADD"]))
+                  for k in ("wide","C4","multi")}
+    final = {r["peak"] for r in alarms["FULL"]}
+    pick = {r["peak"] for r in alarms["PICK"]}
+    detail = []
+    for r in props:
+        t = r["t"]
+        detail.append(dict(origin=r["origin"],proposal_id=r["proposal_id"],reason=r["reason"],
+            qualified=r["qualified"],revived_deleted=r["revived_deleted"],candidate=int(t in candidates["wide"]),
+            source_pass=r["source_pass"],peak_pass=r["peak_pass"],inside=r["inside"],
+            picked=int(t in pick),selected=int(t in final),in_event=int(y[t]),marked=int(y[t] and t in final)))
+    results["FULL"][0]["proposal_truth"] = json.dumps(detail,separators=(",",":"))
+    gains = []
+    seen_cov = {j for j,g in enumerate(results["TRIM"][1]) if g}
+    seen_peak = {j for j,g in enumerate(results["TRIM"][2]) if g}
+    for r in alarms["ADD"]:
+        if r["arm"]!="ADD":
+            continue
+        a,b = r["start"],r["end"]
+        cov = {j for j,(s,t) in enumerate(truth) if a<t and s<b}
+        hit = {j for j,(s,t) in enumerate(truth) if s<=r["peak"]<t}
+        origins = sorted({p["origin"] for p in props if p["component_id"]==r["component_id"]})
+        gains.append(dict(component_id=r["component_id"],origin=ids(origins),reason="component",
+            FP=int(not cov),outside=b-a-int(y[a:b].sum()),gain_cov=len(cov-seen_cov),gain_peak=len(hit-seen_peak)))
+        seen_cov.update(cov)
+        seen_peak.update(hit)
+    results["ADD"][0]["component_truth"] = json.dumps(gains)
+    for j,(a,b) in enumerate(truth):
+        e = dict(base,event_id=j,start=a,end=b,width=b-a,length_class=size(b-a))
+        for m,(_,g,marks,shared,_) in results.items():
+            e["cov_"+m],e["hit_"+m] = int(bool(g[j])),int(bool(marks[j]))
+            e["related_"+m],e["points_"+m] = ids(g[j]),ids(sorted(marks[j]))
+            e["U_points_"+m] = ids(alarms[m][i]["U_peak"] for i in g[j] if a<=alarms[m][i]["U_peak"]<b)
+            e["shared_"+m],e["repeated_"+m] = int(j in shared),max(0,len(g[j])-1)
+            for ref in ("ORIG","A3P","X","Y"):
+                e["same_"+ref+"_"+m] = int(bool(marks[j]&results[ref][2][j]))
+        for name,cs in candidates.items():
+            e["candidate_"+name] = int(any(a<=p<b for p in cs))
+        for flag in ("cov","hit"):
+            for ref in ("A3P","ORIG","X","Y"):
+                if ref in ("A3P","ORIG"):
+                    e[f"{flag}_bits_{ref}"] = 4*e[flag+"_"+ref]+2*e[flag+"_X"]+e[flag+"_Y"]
+                seq = STAGES if ref=="X" else [ref,*STAGES]
+                e[f"{flag}_loss_{ref}"] = next((v for u,v in zip(seq,seq[1:])
+                    if e[flag+"_"+u] and not e[flag+"_"+v]),"-")
+                e[f"{flag}_recovered_{ref}"] = int(e[f"{flag}_loss_{ref}"]!="-" and e[flag+"_FULL"])
+        assert e["cov_bits_ORIG"]==e["cov_bits_A3P"]
+        e["hit_bits_four"] = 8*e["hit_ORIG"]+e["hit_bits_A3P"]
+        for ref,origin in (("ORIG","Araw"),("A3P","A3"),("Y","Y3")):
+            ts = results[ref][2][j]
+            records = [r for r in props if r["origin"]==origin and r["t"] in ts]
+            e["proposal_"+ref] = ids(f'{r["proposal_id"]}:{r["reason"]}' for r in records)
+            e["passed_"+ref] = int(any(r["qualified"] for r in records))
+            e["guarded_"+ref] = int(any(s<=t<end for s,end in results["GUARD"][4] for t in ts))
+            e["trimmed_"+ref] = int(any(s<=t<end for s,end in results["TRIM"][4] for t in ts))
+            e["blocked_"+ref] = int(any(r["reason"]=="touch_blocked" for r in records))
+            e["budget_drop_"+ref] = int(any(r["reason"]=="budget_drop" for r in records))
+            e["in_pool_"+ref] = int(bool(ts&candidates["wide"]))
+            e["reason_"+ref] = ("not_marked" if not ts else "same" if ts&final else
+                "replaced" if e["hit_FULL"] else "ranking" if e["candidate_wide"] else
+                "no_candidate" if e["cov_ADD"] else ids(sorted({r["reason"] for r in records})))
+        out.append(e)
+    return out
+
+
+def invariants(results,alarms,y,alpha):
+    row = {k:x[0] for k,x in results.items()}
+    bounds = {k:x[4] for k,x in results.items()}
+    for m,ref in (("A3P","ORIG"),("PICK4","ADD"),("PICK","ADD"),("MULTI_ONLY","PICK")):
+        assert bounds[m]==bounds[ref]
+        for k in ("TP","FP","FN","covered","tp11","fp11","fn11","inside","outside"):
+            assert row[m][k]==row[ref][k]
+    if alpha!=.1:
+        assert bounds["X"]==bounds["GUARD"]==bounds["QUOTA"]
+    assert set(bounds["GUARD"])<=set(bounds["X"]) and len(bounds["GUARD"])==len(bounds["QUOTA"])
+    deleted = set(bounds["X"])-set(bounds["GUARD"])
+    row["GUARD"]["deleted_fp"] = sum(not y[a:b].any() for a,b in deleted)
+    assert row["X"]["FP"]-row["GUARD"]["FP"]==row["GUARD"]["deleted_fp"]
+    assert row["GUARD"]["FN"]-row["X"]["FN"]==sum(bool(x) and not g for x,g in
+        zip(results["X"][1],results["GUARD"][1]))
+    assert all(a<=s<t<=b for (a,b),(s,t) in zip(bounds["GUARD"],bounds["TRIM"],strict=True))
+    assert results["GUARD"][2]==results["TRIM"][2]
+    row["TRIM"]["trim_new_fp"] = sum(y[a:b].any() and not y[s:t].any()
+        for (a,b),(s,t) in zip(bounds["GUARD"],bounds["TRIM"]))
+    row["TRIM"]["trim_lost_inside"] = row["GUARD"]["inside"]-row["TRIM"]["inside"]
+    assert row["TRIM"]["trim_new_fp"]==row["TRIM"]["FP"]-row["GUARD"]["FP"]
+    assert set(bounds["TRIM"])<=set(bounds["ADD"])
+    row["ADD"]["extra_fp"] = row["ADD"]["FP"]-row["TRIM"]["FP"]
+    assert row["ADD"]["extra_fp"]>=0
+    assert {r["peak"] for r in alarms["PICK"]}<={r["peak"] for r in alarms["FULL"]}
+    assert results["PICK"][2]==results["MULTI_ONLY"][2]
+    assert all(any(a<=s<t<=b for a,b in bounds["PICK"]) for s,t in bounds["FULL"])
+    assert row["FULL"]["inside"]+row["FULL"]["outside"]+row["FULL"].get("cuts",0)==(
+        row["PICK"]["inside"]+row["PICK"]["outside"])
+
+
+def assess(A,info,pred,meta,cal,midpoint=False):
+    y = info["y"]
     truth = d.intervals(y)
-    n,neg = len(truth),len(y)-int(y.sum())
-    series,events,widths = [],[],[]
+    assert truth==info["events"] and len(y)==meta["T"]
+    stream = defaultdict(list)
+    for k in ("alarms","parents","proposals","candidates"):
+        for r in pred[k]:
+            stream[k,r["direction"],r["alpha"]].append(r)
+    s,e,w,cuts = [],[],[],[]
+    bi = d.Bi(A)
     for direction,alpha in itertools.product(d.DIRECTIONS,d.ALPHAS):
-        refs = {}
-        for arm in d.AUDIT_ARMS if audit else d.ARMS:
-            k = arm,direction,alpha
-            parents = masks.pop(k,[])
-            names = d.locators(arm,alpha)
-            peaks = {}
-            for r in parents:
-                i = r["parent_id"]
-                peaks[i] = marks.pop((*k,i))
-                assert tuple(peaks[i])==names
-                assert all(0<=r["start"]<=p<r["end"]<=len(y) for p in peaks[i].values())
-            policies = d.POLICIES if arm in d.MAIN else ("raw",)
-            if alpha==.1 and arm in d.MAIN and (len(y),arm,direction) in (calibration or {}):
-                policies += ("cal95",)
-            for policy in policies:
-                base = dict(arm=arm,direction=direction,alpha=alpha,policy=policy,
-                            mask_id=f"{arm}:{direction}:{alpha}:{policy}")
-                kept = {r["parent_id"]:(r["start"],r["end"]) for r in parents if r[policy]==1}
-                bounds = list(kept.values())
-                assert all(b<c for (_,b),(c,_) in zip(bounds,bounds[1:]))
-                if policy=="raw":
-                    assert len(bounds)==len(parents)
-                elif alpha!=.1:
-                    assert len(bounds)==len(parents) and all(r["core"] for r in parents)
-                if policy=="guard":
-                    assert all(r["weak"]<=r["guard"] and r["rescued"]==r["guard"]-r["weak"]
-                               for r in parents)
-                if policy=="quota":
-                    assert len(bounds)==sum(r["guard"] for r in parents)
-                tp,fp,fn,ka = count(bounds,truth)
-                if arm=="A" and policy=="raw":
-                    value = v["A"] if direction=="F" else d.Bi(v["A"])
-                    actual,q,_ = eu.compute_detection_intervals(value,alpha,smoothing=direction=="F")
-                    assert actual==closed(bounds) and all(r["threshold"]==q for r in parents)
-                    ref = eu.window_wise_metrics(closed(truth),actual)
-                    assert (tp,fp,fn)==tuple(ref[c] for c in ("TP","FP","FN"))
-                    for name in ("A","LGM_0"):
-                        same = [b for i,b in kept.items() if name in peaks[i]]
-                        assert same==bounds and count(same,truth)==(tp,fp,fn,ka)
-                inside = sum(int(y[a:b].sum()) for a,b in bounds)
-                outside = sum(b-a for a,b in bounds)-inside
-                graph = [[i for i,(a,b) in kept.items() if a<t and s<b] for s,t in truth]
-                degree = defaultdict(int)
-                for i in itertools.chain.from_iterable(graph):
-                    degree[i] += 1
-                shared = {j for j,g in enumerate(graph) if any(degree[i]>1 for i in g)}
-                pick,hit,cov = [],[],[]
-                here = []
-                for j,((s,t),g) in enumerate(zip(truth,graph,strict=True)):
-                    found = {name:[i for i in g if s<=peaks[i][name]<t] for name in names}
-                    pick.append(sorted(set().union(*(found[name] for name in ("L","G","M_0","LGM_0")))))
-                    hit.append(int(bool(found["LGM_0"])))
-                    cov.append(int(bool(g)))
-                    e = dict(base,event_id=j,width=t-s,length_class=size(t-s),related=ids(g),
-                             covered=cov[-1],peak=hit[-1],shared=int(j in shared),repeated=max(0,len(g)-1))
-                    for name,idx in found.items():
-                        e[name] = int(bool(idx))
-                        e["marked_"+name] = ids(idx)
-                    e["bits"] = 4*e["L"]+2*e["G"]+e["M_0"]
-                    here.append(e)
-                for (length,width),sub in subsets(truth,shared).items():
-                    cap = capacity(graph,pick,hit,sub)
-                    if length=="all":
-                        assert ka==cap["K_any"]
-                    for name in names:
-                        assert sum(here[j][name] for j in sub)<=cap["K_any"]
-                    widths.append(dict(base,length_class=length,width=width,**cap))
-                assert sum(cov)==n-fn and sum(map(len,graph))==tp
-                assert sum(not y[a:b].any() for a,b in bounds)==fp
-                row = dict(base,TP=tp,FP=fp,FN=fn,events=n,covered=n-fn,repeated=tp-(n-fn),
-                           alerts=len(bounds),inside=inside,outside=outside,normal_points=neg,
-                           normal_fp=fp if not n else 0,normal_alerted=int(not n and fp>0),
-                           normal_n=int(not n),injected_fp=fp if n else 0,tp11=ka,
-                           fp11=len(bounds)-ka,fn11=n-ka,marker="LGM_0",peak=sum(hit),
-                           A_peak=sum(e["A"] for e in here) if "A" in names else None,series=1,
-                           parents=len(parents),multi_segments=sum(v>1 for v in degree.values()),
-                           shared_events=len(shared),split_events=sum(len(g)>1 for g in graph),
-                           missed_all=int(n>0 and fn==n),
-                           separated=int(n>1 and not shared and all(len(g)==1 for g in graph)))
-                if projection:
-                    s,t = projection
-                    row["projected_cover"] = int(any(a<t and s<b for a,b in bounds))
-                    for name in ("LGM_0","A"):
-                        if name in names:
-                            row["projected_"+name] = int(any(s<=peaks[i][name]<t for i in kept))
-                refs[arm,policy] = row,here
-                raw,old = refs[arm,"raw"]
-                deleted = [(r["start"],r["end"]) for r in parents if r["parent_id"] not in kept]
-                deleted_fp = sum(not y[a:b].any() for a,b in deleted)
-                row.update(deleted=len(deleted),deleted_fp=deleted_fp,deleted_overlap=len(deleted)-deleted_fp,
-                           lost_last=raw["covered"]-row["covered"],lost_peak=raw["peak"]-row["peak"])
-                assert fp==raw["FP"]-deleted_fp and fn==raw["FN"]+row["lost_last"]
-                assert all(e["covered"]<=r["covered"] and e["peak"]<=r["peak"] for e,r in zip(here,old))
-                weak = refs[arm,"weak"][0] if policy=="guard" else row
-                for col,target in zip(("alerts","FP","covered","peak","inside","outside"),
-                                      ("rescued","rescued_fp","rescued_events","rescued_peak",
-                                       "rescued_inside","rescued_outside")):
-                    row[target] = row[col]-weak[col]
-                    assert row[target]>=0
-                if policy=="guard":
-                    assert row["rescued"]==sum(r["rescued"] for r in parents)
-                series.append(row)
-                events.extend(here)
-        for (arm,policy),(_,here) in refs.items():
-            for j,e in enumerate(here):
-                for label,ref in (("orig",("A","raw")),("parent",(arm,"raw")),
-                                  ("same_policy",("A",policy)),("AB",("A+B","raw")),
-                                  ("AM0",("A+D000","raw")),("AD",("A+D111","raw"))):
-                    if ref not in refs:
-                        continue
-                    other = refs[ref][1][j]
-                    e["cov_"+label] = other["covered"]
-                    e["hit_"+label] = other["A" if label=="orig" else "peak"]
-                    e["cover_cell_"+label] = 2*other["covered"]+e["covered"]
-                    e["peak_cell_"+label] = 2*e["hit_"+label]+e["peak"]
-                e["hit_A3P"] = refs["A","raw"][1][j]["peak"]
-                e["peak_cell_A3P"] = 2*e["hit_A3P"]+e["peak"]
-                if policy=="guard":
-                    for p in ("weak","quota"):
-                        other = refs[arm,p][1][j]
-                        e["cov_"+p],e["hit_"+p] = other["covered"],other["peak"]
-    assert not masks and not marks
-    return series,events,widths
+        base = dict(meta,direction=direction,alpha=alpha)
+        alarms = defaultdict(list)
+        for r in stream["alarms",direction,alpha]:
+            alarms[r["method"]].append(r)
+        methods = list(d.METHODS)
+        if midpoint:
+            methods.append("MIDPOINT")
+        if alpha==.1:
+            methods.extend("QUIET95_"+m for m in d.QUIET if (len(y),m,direction) in (cal or {}))
+        assert set(alarms)<=set(methods)
+        results = {m:measure(alarms[m],truth,y) for m in methods}
+        pools = defaultdict(lambda:defaultdict(set))
+        for r in stream["candidates",direction,alpha]:
+            pool = pools[r["pool_id"]]
+            pool["wide"].add(r["t"])
+            for k in ("C4","multi"):
+                if r[k]:
+                    pool[k].add(r["t"])
+        props = [r for r in stream["proposals",direction,alpha] if r["method"]=="FULL"]
+        for m in methods[methods.index("FULL"):]:
+            if not m.startswith("QUIET95"):
+                cuts.extend(split_truth(truth,results,alarms,m,base,y))
+        invariants(results,alarms,y,alpha)
+        eu = author()
+        actual,q,_ = eu.compute_detection_intervals(A if direction=="F" else bi,alpha,smoothing=direction=="F")
+        assert actual==closed(results["ORIG"][4])
+        assert all(r["threshold"]==q for r in stream["parents",direction,alpha] if r["arm"]=="A")
+        assert eu.window_wise_metrics(closed(truth),actual)=={k:results["ORIG"][0][k] for k in ("TP","FP","FN")}
+        normal_overlap(y,truth,results)
+        w.extend(capacity(truth,results,alarms,pools,y,base))
+        e.extend(trace(base,truth,results,alarms,pools,props,y))
+        for m,(row,*_) in results.items():
+            for k in COUNTS:
+                row.setdefault(k,0)
+            s.append(dict(base,method=m,mask_id=alarms[m][0]["mask_id"] if alarms[m] else "empty",**row))
+    return s,e,w,cuts
 
 
 def scores(t):
     t = t.copy()
-    for prefix,cols in [("",["TP","FP","FN"]),("match_",["tp11","fp11","fn11"])]:
+    for pre,cols in [("",("TP","FP","FN")),("match_",("tp11","fp11","fn11"))]:
         tp,fp,fn = (t[k] for k in cols)
-        t[prefix+"P"] = tp/(tp+fp)
-        t[prefix+"R"] = tp/(tp+fn)
         den = 2*tp+fp+fn
-        t[prefix+"zero_den"] = den.eq(0).astype(int)
-        t[prefix+"F1"] = 2*tp/den.clip(lower=1)
+        t[pre+"P"],t[pre+"R"] = tp/(tp+fp),tp/(tp+fn)
+        t[pre+"zero_den"] = den.eq(0).astype(int)
+        t[pre+"F1"] = 2*tp/den.clip(lower=1)
     t["outside_rate"] = t.outside/t.normal_points
     t["normal_rate"] = t.normal_alerted/t.normal_n
+    t["normal_all_triggered"] = (t.normal_n.gt(0)&t.normal_n.eq(t.normal_alerted)).astype(int)
+    for f,n in (("FP","series"),("normal_fp","normal_n"),("injected_fp","injected_n")):
+        t[f+"_per_series"] = t[f]/t[n]
     return t
 
 
-def thresholds(series):
-    t = scores(series.groupby(SETTING,as_index=False)[COUNTS].sum(min_count=1))
-    full = t[t.policy!="cal95"]
-    assert full.groupby(ID).size().eq(3).all()
+def thresholds(s,extra=()):
+    keys = [*ID,*extra]
+    t = scores(s.groupby(keys+["alpha"],as_index=False)[COUNTS].sum())
+    t["source"] = t.lineage_group
+    full = t[~t.method.str.startswith("QUIET95")]
+    assert full.groupby(keys).size().eq(3).all()
     for f in ("F1","match_F1"):
-        t[f+"max"] = full.groupby(ID)[f].transform("max")
-        best = t[t[f]==t[f+"max"]].sort_values("alpha",ascending=False).groupby(ID).alpha
-        t = t.join(best.first().rename(f+"_alpha"),on=ID)
-        t = t.join(best.agg(lambda s:";".join(map(str,s))).rename(f+"_ties"),on=ID)
+        t[f+"max"] = full.groupby(keys)[f].transform("max")
+        best = t[t[f]==t[f+"max"]].sort_values("alpha",ascending=False).groupby(keys).alpha
+        t = t.join(best.first().rename(f+"_alpha"),on=keys)
+        t = t.join(best.agg(ids).rename(f+"_ties"),on=keys)
+        t[f+"_posthoc"] = t[f].eq(t[f+"max"])
+    chosen = t[t.alpha.eq(t.F1_alpha)].set_index(keys)
+    t = t.join(chosen[["match_F1","FP","FN","outside","normal_rate","one_covered","one_peak",
+                       "two60_covered","two60_peak"]].add_suffix("_at_author_max"),on=keys)
     assert (t.TP==t.covered+t.repeated).all() and (t.FN==t.events-t.covered).all()
     assert (t.normal_fp+t.injected_fp==t.FP).all()
-    return t
+    assert (t.pure+t.before+t.between+t.after==t.outside).all()
+    return t.sort_values(keys+["alpha"],ascending=[True]*len(keys)+[False],ignore_index=True)
 
 
-def paired(s):
-    keys = SETTING+["pair","T","width","strength","sign"]
-    if "condition" in s:
-        keys.extend(["condition","block","h","s","r","platform_v"])
-    fields = ["projected_cover","projected_LGM_0","projected_A","FP","FN","outside","inside","key"]
-    n,i = (s[s.side==side].set_index(keys)[fields] for side in ("normal","injected"))
-    assert n.index.is_unique and n.index.sort_values().equals(i.index.sort_values())
-    out = n.add_prefix("normal_").join(i.add_prefix("injected_")).reset_index()
-    for name in ("cover","LGM_0","A"):
-        a,b = (out[side+"_projected_"+name] for side in ("normal","injected"))
-        valid = a.notna() & b.notna()
-        out.loc[valid,name+"_cell"] = np.choose((2*a[valid]+b[valid]).astype(int),
-                                                ["neither","injected_only","normal_only","both"])
+def projections(s,e,close):
+    key = ["block" if close else "pair","direction","alpha","method"]
+    normals = s[s.side=="normal"].set_index(key)
+    assert normals.index.is_unique
+    injections = s[s.side=="injected"]
+    assert len(injections)==(5 if close else 1)*len(normals)
+    joined = injections.join(normals[["key","segments","FP","outside"]].add_prefix("normal_"),on=key)
+    assert joined.normal_key.notna().all()
+    times = e.drop_duplicates(["key","event_id"]).groupby("key")[["start","end"]]
+    by_key = {k:x.values.tolist() for k,x in times}
+    rows = []
+    for r in joined.to_dict("records"):
+        segments = {prefix:[tuple(map(int,x.split(":"))) for x in r[prefix+"segments"].split(";") if x!="-"]
+                    for prefix in ("normal_","")}
+        for j,(a,b) in enumerate(by_key[r["key"]]):
+            row = {k:r[k] for k in ("batch","source","lineage_group","T","seed","pair","block","key",
+                "method","direction","alpha","normal_key","normal_FP","normal_outside","FP","FN","outside",
+                "pattern","r","p","sign","strength","condition","platform_v","gap","amplitudes") if k in r}
+            row.update(event_id=j,start=a,end=b,width=b-a,normal_reused=int(close),normal_count=1,
+                       near=int(r["gap"] in (1,4,16)) if close else None)
+            for prefix,items in segments.items():
+                g = [i for i,(s,t,_) in enumerate(items) if a<t and s<b]
+                row[prefix+"related"] = ids(g)
+                row[prefix+"covered"] = int(bool(g))
+                row[prefix+"peak"] = int(any(a<=items[i][2]<b for i in g))
+            for field in ("covered","peak"):
+                row[field+"_cell"] = ("neither","injected_only","normal_only","both")[
+                    2*row["normal_"+field]+row[field]]
+            rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def tables(s,e,w,cuts,batch):
+    assert not s.duplicated(SETTING+["key"]).any()
+    assert not e.duplicated(["key","direction","alpha","event_id"]).any()
+    t = thresholds(s)
+    assert s.cuts.sum()==len(cuts)
+    assert (s.cuts==s.gap_cuts+s.event_cuts+s.outer_cuts).all()
+    if not cuts.empty:
+        ids = [*SETTING,"key"]
+        pd.testing.assert_series_equal(s[s.cuts>0].set_index(ids).cuts.sort_index(),
+                                       cuts.groupby(ids).size(),check_names=False)
+    totals = w[w.length_class=="all"].groupby(SETTING)[["N","C","P","K_any"]].sum()
+    base = t[t.method.isin(("ADD","FULL"))].set_index(SETTING).sort_index()
+    for a,b in (("N","events"),("C","covered"),("P","peak"),("K_any","tp11")):
+        assert totals[a].equals(base[b])
+    for mask in (w.length_class.isin(SIZES),w.length_class=="width"):
+        got = w[mask].groupby(SETTING)[["N","C","P"]].sum()
+        assert got.equals(totals.loc[got.index,["N","C","P"]])
+    for m,x in s.groupby("method"):
+        for c,k in (("covered","cov_"),("peak","hit_"),("repeated","repeated_")):
+            assert e[k+m].sum()==x[c].sum()
+    out = dict(per_series=scores(s),events=e,widths=w,by_source=t,by_length=thresholds(s,["T"]),cut_truth=cuts)
+    if not batch.startswith("R_"):
+        close = batch.startswith("CLOSE")
+        pair = projections(s,e,close)
+        if not close:
+            out["pairs"] = pair
+        if close or batch.startswith("Q"):
+            assert s.block.nunique()==(112 if close else 96)
+            if close:
+                assert s.groupby(SETTING+["block"]).size().eq(6).all()
+                assert s[s.side=="normal"].groupby(SETTING+["block"]).size().eq(1).all()
+            else:
+                assert pair.pair.nunique()==272
+            out["blocks"] = pair.sort_values(["block","key","event_id"],kind="stable")
     return out
 
 
-def read_points(work,m,r):
-    path = work/"local"/(m["key"]+".npz")
-    assert digest(path)==r["npz_sha256"]
-    assert all(m[k]==r[k] for k in ("T","key","windows","input_sha256")) and r["batch"]==m["cohort"]
-    with np.load(path,allow_pickle=False) as f:
-        assert len(f.files)==len(d.POINTS) and set(f.files)==set(d.POINTS)
-        v = dict(f)
-    assert all(x.flags.c_contiguous and x.dtype.str=="<f8" and x.shape==(m["T"],)
-               and np.isfinite(x).all() for x in v.values())
-    assert {k:hashlib.sha256(x.tobytes()).hexdigest() for k,x in v.items()}==r["scores"]
-    assert {k:dict(shape=list(x.shape),dtype=x.dtype.str) for k,x in v.items()}==r["arrays"]
-    return v
-
-
-def ordered(fn,jobs,workers):
-    if workers==1:
-        yield from map(fn,jobs)
-    else:
-        with Pool(workers) as pool:
-            yield from pool.imap(fn,jobs)
-
-
-def replay_one(job):
-    work,m,r,cal = job
-    v = read_points(work,m,r)
-    constant = [k for k,x in v.items() if x.min()==x.max()]
-    chunks = []
-    for rows,columns in zip(d.predict(v,m["T"],cal),COLUMNS,strict=True):
-        buf = io.StringIO()
-        w = csv.writer(buf,lineterminator="\n")
-        w.writerows([m["cohort"],m["key"],*(format(r[c],".17g") if isinstance(r[c],float)
-                                           else r[c] for c in columns)] for r in rows)
-        chunks.append((len(rows),buf.getvalue().encode()))
-    return constant,chunks
-
-
-def verify(work,batch,expected,checks,workers=1,calibration=None):
-    import cohorts
-    import scores as storage
-    actual = checks["actual_sha256"] = digest(work/"seal.json")
-    if actual!=expected:
-        raise ValueError("seal SHA mismatch")
-    seal = json.loads((work/"seal.json").read_bytes())
-    cfg = seal["config"]
-    assert seal["batch"]==cfg["batch"]==batch and cfg["seed"]==cohorts.SEEDS[batch]
-    assert seal["plan_sha"]==cfg["plan_sha"]==storage.PLAN_SHA
-    assert seal["protocol_sha256"]==cfg["protocol_sha256"]==digest(cohorts.PROTOCOL)
-    assert digest(work/"predict_config.json")==seal["predict_config_sha256"]
-    assert storage.dump(cfg)==(work/"predict_config.json").read_bytes()
-    storage.verify_code(seal)
-    storage.verify_code(cfg)
-    path = Path(calibration or calibrate.PATH)
-    h = seal["calibration_sha256"]
-    assert cfg.get("calibration_sha256",h)==h
-    if h:
-        assert digest(path)==h
-    cal = calibrate.load(path) if h and batch in S_BATCHES else None
-    if batch in S_BATCHES:
-        checks["cal95_missing"] = [list(k) for k in itertools.product(
-            (1440,2880,5760),d.MAIN,d.DIRECTIONS) if k not in (cal or {})]
-    assert digest(work/"manifest.csv")==seal["manifest_sha256"]
-    m = storage.read_manifest(work/"manifest.csv")
-    assert m.to_dict("records")==seal["manifest"]
-    assert storage.manifest_hash(m)==cfg["manifest_sha256"]
-    assert m.status.isin(["ok","resumed"]).all() and not seal["failed"]
-    assert len(m)==m.key.nunique()==cohorts.PLAN["expected_series"][batch]
-    assert m.key.tolist()==seal["success"]
-    assert set(m.key)=={p.stem for p in (work/"local").glob("*.npz")}
-    checks.update(expected=len(m),resumed=seal["resumed"],excluded=[],failed=[],calibration_sha256=h)
-    paths = [work/"predictions"/(k+".csv.gz") for k in NAMES]
-    assert {p.name:digest(p) for p in paths}==seal["predictions"]
-    checks["phase"] = "replay"
-    constants,nonfinite = {},{}
-    with ExitStack() as stack:
-        readers = [stack.enter_context(gzip.open(p,"rb")) for p in paths]
-        for reader,cols in zip(readers,COLUMNS):
-            assert reader.readline()==(",".join(["batch","key",*cols])+"\n").encode()
-        counts = [0]*3
-        jobs = []
-        for meta,r in zip(seal["manifest"],seal["receipts"],strict=True):
-            assert r["batch"]==batch and r["key"]==meta["key"]
-            if r["nonfinite"]:
-                nonfinite[r["key"]] = r["nonfinite"]
-            jobs.append((work,meta,r,cal))
-        for key,(const,chunks) in zip(seal["success"],ordered(replay_one,jobs,workers),strict=True):
-            checks["key"] = key
-            if const:
-                constants[key] = const
-            for i,(n,rows) in enumerate(chunks):
-                observed = readers[i].read(len(rows))
-                if observed!=rows:
-                    checks["file"] = NAMES[i]
-                    for j,(x,y) in enumerate(itertools.zip_longest(rows.splitlines(),observed.splitlines())):
-                        if x!=y:
-                            checks.update(line=counts[i]+j+2,expected_row=(x or b"").decode(),
-                                          observed_row=(y or b"").decode(errors="replace"))
-                            break
-                    raise ValueError("prediction row mismatch")
-                counts[i] += n
-        assert all(not reader.read(1) for reader in readers)
-    checks.pop("key")
-    checks.update({k+"_rows":n for k,n in zip(("alarm","marker","decision"),counts)})
-    checks.update(seal="PASS",replay="PASS",constants=constants,nonfinite=nonfinite,finite="PASS",
-                  aliases="PASS",series=len(m),arrays=len(m)*len(d.POINTS),verified_utc=utc())
-    return seal,cal
-
-
 def score_one(job):
-    work,m,r,info,cal,audit = job
-    batch,key = m["cohort"],m["key"]
-    y = info["y"]
-    assert m["source"]==info["family"] and m["T"]==info["T"]==len(y)
-    assert m["pair"]==info["pair"] and info["events"]==d.intervals(y)
-    v = read_points(work,m,r)
-    pred = d._predict(v,len(y),None,d.AUDIT_ARMS) if audit else d.predict(v,len(y),cal)
-    proj = None
-    if info["side"] in ("normal","injected") and batch!="CLOSE":
-        proj = info["start"],info["end"]
-        assert info["events"]==([proj] if info["side"]=="injected" else [])
-    s,e,w = assess(v,y,pred,author(),proj,cal,audit)
-    meta = dict(batch=batch,source=m["source"],lineage_group=m["source"],key=key)
-    extra = {k:info[k] for k in ("T","pair","side","block","width","sign","strength",
-                                 "condition","h","s","r","i","p","gap") if k in info}
+    work,m,r,info,cal,dev = job
+    b,key = m["cohort"],m["key"]
+    assert m["source"]==info["family"] and m["T"]==info["T"] and m["pair"]==info["pair"]
+    path = work/"local"/(key+".npz")
+    assert digest(path)==r["npz_sha256"] and key==r["key"]
+    with np.load(path,allow_pickle=False) as f:
+        v = dict(f)
+    meta = dict(batch=b,key=key,T=m["T"],source=m["source"],lineage_group=m.get("lineage_group",m["source"]))
+    begin = time.process_time()
+    pred = d._predict(v,m["T"],cal,dev and b=="CLOSE")
+    elapsed = time.process_time()-begin
+    chunks = {}
+    if dev:
+        import seal
+        from audit import reconcile_one
+        reconcile_one(v,pred)
+        chunks = {name:(len(rows),gzip.compress(seal._csv(m,rows,d.COLUMNS[name]),compresslevel=3,mtime=0))
+                  for name,rows in pred.items() if rows}
+    result = assess(v["A"],info,pred,meta,cal,dev and b=="CLOSE")
+    extra = {k:info[k] for k in ("pair","side","block","width","sign","strength","condition",
+                                "h","s","r","i","p","gap") if k in info}
     if "condition" in extra:
-        inverse = info["condition"]=="inside" or (info["condition"]=="cross" and info["r"]%2)
-        extra["platform_v"] = -info["s"] if inverse else info["s"]
-    if batch=="CLOSE":
-        extra.update(pattern=ids(info["pattern"]),amplitudes=ids(info["amplitudes"]))
-    for row in s:
-        row.update(meta,seed=m["seed"],**extra)
-    for row in e:
-        row.update(meta,T=m["T"])
-    for row in w:
-        row.update(meta)
-    lead,best,zero,c16,reason = lag(v["D111"],v["D000"])
-    return s,e,w,dict(meta,lead=lead,corr=best,corr0=zero,corr16=c16,reason=reason)
+        inv = info["condition"]=="inside" or (info["condition"]=="cross" and info["r"]%2)
+        extra["platform_v"] = -info["s"] if inv else info["s"]
+    if b.startswith("CLOSE"):
+        extra.update(pattern=ids(info["pattern"]),amplitudes=ids(info["amplitudes"]),
+                     strength=2 if info["r"]<2 else 4,sign=1 if info["r"]%2==0 else -1)
+    for row in result[0]:
+        row.update(seed=m["seed"],**extra)
+    return result,chunks,elapsed
 
 
-def collect(work,seal,truth,cal,workers,audit=False):
+def collect(work,seal,truth,cal,workers,dev_dir=None):
+    from contextlib import ExitStack
     assert set(truth)==set(seal["success"])
-    jobs = [(work,m,r,truth[m["key"]],cal,audit)
+    jobs = [(work,m,r,truth[m["key"]],cal,dev_dir is not None)
             for m,r in zip(seal["manifest"],seal["receipts"],strict=True)]
-    s,e,w,l = [],[],[],[]
-    for series,events,widths,lead in ordered(score_one,jobs,workers):
-        s.extend(series)
-        e.extend(events)
-        w.extend(widths)
-        l.append(lead)
-    return tuple(pd.DataFrame(x) for x in (s,e,w,l))
+    frames = [[],[],[],[]]
+    seconds = 0.
+    pred_rows = dict.fromkeys(d.PRED_FILES,0)
+    with ExitStack() as stack:
+        streams = {}
+        if dev_dir:
+            (dev_dir/"predictions").mkdir()
+            for k in d.PRED_FILES:
+                f = stack.enter_context((dev_dir/"predictions"/(k+".csv.gz")).open("xb"))
+                f.write(gzip.compress((",".join(["batch","key",*d.COLUMNS[k]])+"\n").encode(),mtime=0))
+                streams[k]=f
+        ordered = map if workers==1 else stack.enter_context(Pool(workers)).imap
+        for result,chunks,elapsed in ordered(score_one,jobs):
+            seconds += elapsed
+            for name,(count,chunk) in chunks.items():
+                streams[name].write(chunk)
+                pred_rows[name] += count
+            for rows,part in zip(frames,result):
+                rows.extend(part)
+    s,e,w = (pd.DataFrame(x) for x in frames[:3])
+    if dev_dir:
+        assert pred_rows["alarms"]==s.alerts.sum()
+        s.attrs["prediction_rows"] = pred_rows
+    return s,e,w,pd.DataFrame(frames[3],columns=CUT+["separated_pairs"]),seconds
+
+
+def cpu():
+    child = resource.getrusage(resource.RUSAGE_CHILDREN)
+    return time.process_time()+child.ru_utime+child.ru_stime
+
+
+def write(work,seal,frames,workers,seconds,start,cpu_start):
+    dest = work/"tables"
+    dest.mkdir()
+    files = {}
+    for name,frame in frames.items():
+        p = dest/(name+".csv.gz")
+        frame.to_csv(p,index=False,na_rep="NA",compression=dict(method="gzip",compresslevel=3,mtime=0))
+        files[p.name] = dict(rows=len(frame),sha256=digest(p))
+    s = frames["per_series"]
+    n = s.key.nunique()
+    return dict(tables=files,status="PASS",series=n,expected=len(seal["manifest"]),arrays=29*n,author=n*6,
+        workers=workers,seconds=time.monotonic()-start,cpu_seconds=cpu()-cpu_start,
+        detect_cpu_seconds=seconds,detect_per_series=seconds/n,
+        peak_process_KiB=max(resource.getrusage(k).ru_maxrss for k in (resource.RUSAGE_SELF,resource.RUSAGE_CHILDREN)),
+        resumed=seal["resumed"],failed=seal["failed"],excluded=[],pairs=frames["pairs"].pair.nunique()
+        if "pairs" in frames else 0,blocks=s.block.nunique() if "blocks" in frames else 0,
+        **dict.fromkeys(("author_counts","A3P","strict_identity","guard_deletions","trim_subset",
+          "trim_peak","add_superset","pick_mask_counts","full_subset","first_pick_retained",
+          "capacity","exact_width","source_totals","peak_bounds","maxima"),"PASS"))
 
 
 def utc():
     return datetime.now(timezone.utc).isoformat()
 
 
-def run(work,batch,expected,workers=1,calibration=None):
-    if not __debug__ or workers<1:
-        raise RuntimeError("Assertions and positive worker count required")
+def run(root,batch,all_pass_sha,workers=1,calibration=None):
+    if not __debug__ or workers<1 or os.environ.get("CUDA_VISIBLE_DEVICES")!="":
+        raise RuntimeError("CPU only, assertions and positive worker count required")
+    import gate
+    start,cpu_start = time.monotonic(),cpu()
+    proof = gate.check(root,all_pass_sha)
+    if proof["status"]!="PASS" or batch not in proof["seals"]:
+        raise ValueError("unregistered reveal")
+    work = root/batch
+    assert digest(work/"seal.json")==proof["seals"][batch]
+    seal = json.loads((work/"seal.json").read_bytes())
+    cal = None
+    if batch in S_BATCHES:
+        path = calibration or root/"calibration.csv"
+        assert digest(path)==seal["calibration_sha256"]
+        cal = calibrate.load(path)
+    author()
     import cohorts
-    import scores as storage
-    path = work/"checks.json"
-    with path.open("x") as f:
-        checks = dict(batch=batch,workers=workers,phase="verify",status="INCOMPLETE",start_utc=utc())
+    reveal = root/"reveal"/(batch+".json")
+    reveal.parent.mkdir(exist_ok=True)
+    rec = dict(batch=batch,all_pass_sha256=all_pass_sha,reveal_start_utc=utc(),status="INCOMPLETE")
+    assert proof["all_pass_utc"]<=rec["reveal_start_utc"]
+    with reveal.open("x") as f:
+        json.dump(rec,f)
+    checks = dict(rec,actual_sha256=proof["seals"][batch],calibration_sha256=seal["calibration_sha256"])
+    with (work/"checks.json").open("x") as f:
         try:
-            seal,cal = verify(work,batch,expected,checks,workers,calibration)
-            checks["phase"] = "evaluation"
-            assert storage.manifest_hash(cohorts.manifest(batch))==seal["config"]["manifest_sha256"]
-            author()
-            checks["reveal_utc"] = utc()
             truth = cohorts.truth(batch)
-            s,e,w,lags = collect(work,seal,truth,cal,workers)
-            checks.update(phase="tables",author=len(truth)*6,peak_bounds="PASS",capacity="PASS",
-                          unchanged_intervals="PASS",gain_lost="PASS",fp_controls="PASS",
-                          strict_identity="PASS",guard_superset="PASS",exact_width="PASS")
-            frames = tables(s,e,w,batch)
-            frames["per_series"] = frames["per_series"].merge(lags,on=["batch","source","lineage_group","key"],
-                                                               validate="many_to_one")
-            checks.update(source_totals="PASS",maxima="PASS",pairs=frames["pairs"].pair.nunique()
-                          if "pairs" in frames else 0,blocks=s.block.nunique() if batch in ("CLOSE","Q2") else 0)
-            dest = work/"tables"
-            dest.mkdir()
-            checks["tables"] = {}
-            for name,frame in frames.items():
-                p = dest/(name+".csv.gz")
-                frame.to_csv(p,index=False,na_rep="NA",compression=dict(method="gzip",compresslevel=4,mtime=0))
-                checks["tables"][p.name] = dict(rows=len(frame),sha256=digest(p))
-            checks.update(status="PASS",phase="done")
+            s,e,w,c,sec = collect(work,seal,truth,cal,workers)
+            counts = {(key,m,h,a):n for key,m,h,a,n in s[["key","method","direction","alpha","alerts"]].itertuples(index=False,name=None)}
+            assert seal["settings"]==list(map(list,d.SETTINGS))
+            assert seal["segment_counts"]=={k:[counts.get((k,*setting),0) for setting in d.SETTINGS]
+                                           for k in seal["success"]}
+            frames = tables(s,e,w,c,batch)
+            checks["quiet_missing"] = [k for k in itertools.product((1440,2880,5760),d.QUIET,d.DIRECTIONS)
+                                       if k not in cal] if cal is not None else []
+            checks.update(write(work,seal,frames,workers,sec,start,cpu_start))
         except Exception as exc:
-            checks["error"] = type(exc).__name__
-            checks["trace"] = [f"{Path(t.filename).name}:{t.lineno}" for t in traceback.extract_tb(exc.__traceback__)]
+            checks.update(status="INCOMPLETE",error=type(exc).__name__)
             raise
         finally:
-            checks["end_utc"] = utc()
+            rec.update(reveal_end_utc=utc(),status=checks["status"])
+            checks.update(rec)
             json.dump(checks,f,indent=2)
-            print(batch,checks["status"],checks["phase"],flush=True)
+            reveal.write_text(json.dumps(rec,indent=2)+"\n")
+    print(batch,checks["status"],checks["series"],flush=True)
     return checks
-
-
-def tables(s,e,w,batch):
-    assert not s.duplicated(SETTING+["key"]).any()
-    assert not e.duplicated(SETTING+["key","event_id"]).any()
-    t = thresholds(s)
-    by_side = s.groupby(SETTING+["side"])[COUNTS].sum(min_count=1).groupby(SETTING).sum(min_count=1)
-    pd.testing.assert_frame_equal(by_side,t.set_index(SETTING)[COUNTS].sort_index())
-    again = 2*by_side.TP/(2*by_side.TP+by_side.FP+by_side.FN).clip(lower=1)
-    assert again.equals(t.set_index(SETTING).F1.sort_index())
-    widths = w.groupby(SETTING+["length_class","width"],as_index=False)[CAP].sum()
-    totals = widths[widths.length_class=="all"].set_index(SETTING)
-    for c,field in (("N","events"),("C","covered"),("P","peak"),("K_any","tp11")):
-        assert totals[c].equals(t.set_index(SETTING)[field])
-    for subset in (widths.length_class.isin(SIZES),widths.length_class=="width"):
-        got = widths[subset].groupby(SETTING)[["N","C","P"]].sum()
-        assert got.equals(totals.loc[totals.N>0,["N","C","P"]])
-    assert e.covered.sum()==t.covered.sum() and e.peak.sum()==t.peak.sum()
-    assert e.repeated.sum()==t.repeated.sum() and len(e)==t.events.sum()
-    for col in ("covered","peak","repeated"):
-        assert e.groupby(SETTING)[col].sum().equals(t.set_index(SETTING)[col])
-    out = dict(per_series=scores(s),events=e,by_source=t,widths=widths,
-               by_length=scores(s.groupby(SETTING+["T"],as_index=False)[COUNTS].sum(min_count=1)))
-    if batch!="CLOSE" and not batch.startswith("R_"):
-        out["pairs"] = paired(s)
-    if batch=="Q2":
-        assert s.block.nunique()==96 and out["pairs"].pair.nunique()==272
-        out["blocks"] = out["pairs"].sort_values(["block","condition"],kind="stable")
-    if batch=="CLOSE":
-        assert s.block.nunique()==112 and s.groupby(SETTING+["block"]).size().eq(6).all()
-        assert s[s.side=="normal"].groupby(SETTING+["block"]).size().eq(1).all()
-        assert s.loc[s.side=="injected","gap"].isin([1,4,16,60,240]).all()
-        out["widths"] = w
-        out["blocks"] = out["per_series"].sort_values(["block","gap"],kind="stable")
-    return out
 
 
 if __name__=="__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("work",type=Path)
+    p.add_argument("root",type=Path)
     p.add_argument("batch")
-    p.add_argument("expected")
+    p.add_argument("all_pass_sha")
     p.add_argument("--workers",type=int,default=1)
     p.add_argument("--calibration",type=Path)
     run(**vars(p.parse_args()))

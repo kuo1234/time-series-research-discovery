@@ -1,219 +1,244 @@
-"""Read-only CPU development audit. Only the public child is for delivery."""
+"""C0–C7. Only the public child is intended for delivery."""
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
+from functools import lru_cache
 import json
 import os
 from pathlib import Path
 import re
-import resource
 import subprocess
 import sys
 import time
 
 import numpy as np
 import pandas as pd
-
 import cohorts
-import detect as d
 import evaluate as ev
 import regress_old as old
 
-
-def mixed():
-    rows = []
-    for order in ((4,6),(6,4)):
-        a,b = order
-        truth = [(0,a),(a+1,a+b+1)]
-        graph = [[0],[0]]
-        for (length,width),sub in ev.subsets(truth,{0,1}).items():
-            if length not in ("two60","width"):
-                continue
-            cap = ev.capacity(graph,graph,[1,0],sub)
-            assert cap["K_any"]==cap["K_pick"]==1
-            rows.append(dict(case="mixed",order=ev.ids(order),length_class=length,width=width,**cap))
-    return rows
+ARMS = {"A":"A","A+B":"X","A+D000":"Y"}
 
 
-def claims():
-    import stats
-    rows = []
-    for label,n,eligible,status,want in (("exposed",11,False,"PASS","INSUFFICIENT"),
-                                         ("too_few",3,True,"PASS","INSUFFICIENT"),
-                                         ("absent",0,False,"NOT_RUN","NOT_RUN"),
-                                         ("approved_other_name",4,True,"PASS","PASS")):
-        simulated = dict(delta=2.,low=.2,drop_min=.5,groups=n) if status=="PASS" else None
-        r = stats.real_claim("R_example",simulated,simulated,eligible,label)
-        assert r["claim_status"]==want
-        r["cross_domain"] = stats.cross("PASS",r["claim_status"])
-        assert r["cross_domain"]==("PASS" if want=="PASS" else "INSUFFICIENT")
-        rows.append(dict(case=label,simulation=True,**r))
-    return rows
+@lru_cache(None)
+def v1():
+    return old.legacy("detect")
 
 
-def legacy(frame):
-    return frame[frame.policy.eq("raw") & frame.arm.isin(d.FULL)].replace({"arm":{"A+D111":"A+D"}})
+def reconcile_one(v,pred):
+    d = v1()
+    alarms,markers,decisions = d._predict(v,len(v["A"]),None,d.MAIN)
+    keys = ["arm","direction","alpha","parent_id"]
+    def key(r):
+        return tuple(r[k] for k in keys)
+    marks = {(*key(r),r["marker"]):r["peak"] for r in markers if r["marker"] in ("A","LGM_0")}
+    rows = {key(r):r for r in pred["parents"]}
+    assert len(rows)==len(alarms)
+    for a,x in zip(alarms,decisions,strict=True):
+        arm,*rest = key(a)
+        r = rows.pop((ARMS[arm],*rest))
+        assert all(a[k]==r[k] for k in ("start","end","threshold","peak_score"))
+        assert all(x[k]==r[k] for k in ("core","agree","support","rescue","guard","quota","rank","budget"))
+        assert marks[(*key(a),"A")]==r["A_peak"] and marks[(*key(a),"LGM_0")]==r["U_peak"]
 
 
-def reconcile(work,frames):
-    def read(name):
-        return pd.read_csv(work/"tables"/(name+".csv.gz"),dtype={"key":str},float_precision="round_trip")
-    def compare(new,prev,keys,cols):
-        x = new.set_index(keys)[cols].sort_index()
-        y = prev[prev.arm.isin(["A","A+B","A+D","A+D000"])].set_index(keys)[cols].sort_index()
-        assert x.index.is_unique and y.index.is_unique
-        pd.testing.assert_frame_equal(x,y,check_exact=True,check_dtype=False)
-        return len(x)
-    keys = ["source","direction","arm","alpha"]
-    cols = ev.COUNTS[:17]
-    s = legacy(frames["per_series"])
-    n = compare(s,read("per_series"),keys+["key"],cols)
-    t = legacy(frames["by_source"])
-    nt = compare(t,read("thresholds"),keys,cols+["F1","F1max","match_F1","match_F1max"])
-    w = legacy(frames["widths"])
-    cls = w[w.length_class.isin(ev.SIZES)].rename(columns={"length_class":"length","C":"covered",
-                         "N":"events","P":"peak","K_any":"capacity"})
-    m = read("markers")
-    nm = compare(cls,m[(m.events>0)&(m.marker=="LGM_0")],keys+["length"],
-                 ["events","covered","capacity","peak"])
-    a = legacy(frames["events"])
-    a = a[a.arm!="A+B"].groupby(keys+["length_class"],as_index=False).A.sum()
-    compare(a.rename(columns={"length_class":"length","A":"peak"}),
-            m[(m.events>0)&(m.marker=="A")&(m.arm!="A+B")],keys+["length"],["peak"])
-    exact = w[w.length_class=="width"].rename(columns={"C":"covered","N":"events","P":"peak"})
-    previous = read("widths")
-    nw = compare(exact,previous[previous.marker=="LGM_0"],keys+["width"],["events","covered","peak"])
-    return dict(series_settings=n,thresholds=nt,classes=nm,widths=nw,counts="PASS",F1="PASS",
-                unchanged_coverage_peak="PASS",unchanged_class_capacity="PASS",exact_recomputed="PASS")
-
-
-def width_check(w):
-    expected = pd.read_csv(old.EVIDENCE/"width_issue.csv")
-    w = legacy(w)
-    rows = []
-    for r in expected.to_dict("records"):
-        x = w
-        for k in ("batch","source","arm","direction","alpha","width"):
-            x = x[x[k]==r[k]]
-        cap, = x[ev.CAP].to_dict("records")
-        assert (cap["N"],cap["C"],cap["P"])==(r["events"],r["covered"],r["peak"])
-        assert cap["P"]<=cap["K_pick"]<=cap["K_any"]<=cap["C"]<=cap["N"]
-        r["old_invalid_capacity"] = r.pop("capacity")
-        rows.append(dict(case="A1",**r,**cap))
-    return rows
-
-
-def exclusions(work):
-    m = pd.read_csv(work/"real_manifest.csv",dtype={"key":str}).sort_values(["source","name","key"])
-    # The exception roster belongs to the pinned work order, never to public code.
-    roster = re.findall(r"(?:MSL|SMAP)_[A-Z]-\d+",(old.HERE.parent/"RUN.md").read_text())
+def exclusions():
+    m = pd.read_csv(old.root("R_P11")/"real_manifest.csv",dtype={"key":str}).sort_values(["source","name","key"])
+    roster = re.findall(r"(?:MSL|SMAP)_[A-Z]-\d+",(old.V1.parent/"RUN.md").read_text())
     near = m.name.isin(roster)
     assert len(roster)==near.sum()==8 and m.dev_overlap.sum()==69 and m.input_sha256.nunique()==488
     yahoo = m.source.isin(("A1","A2","A3","A4"))
     nasa = m.source.isin(("MSL","SMAP"))
-    assert m[~yahoo & ~nasa].source.nunique()==5
-    return {k:set(m.key[mask]) for k,mask in {
+    keep = {k:sorted(m.key[mask]) for k,mask in {
         "full":m.key.notna(),"exclude_near_constant":~near,"exclude_dev":m.dev_overlap.eq(0),
         "dedup_min":~m.input_sha256.duplicated("first"),"dedup_max":~m.input_sha256.duplicated("last"),
         "exclude_Yahoo":~yahoo,"exclude_NAB":yahoo|nasa,"exclude_NASA":~nasa}.items()}
+    assert keep==json.loads((old.BASE/"work/audit/private/cuts.json").read_bytes())
+    return keep
 
 
-def measure(start):
-    return dict(seconds=time.monotonic()-start,peak_process_KiB=max(
-        resource.getrusage(k).ru_maxrss for k in (resource.RUSAGE_SELF,resource.RUSAGE_CHILDREN)))
+def compare(batch,s,truth,seal):
+    if batch.startswith("R_"):
+        import paper
+        orig = paper.compare(batch,seal["manifest"],truth,s)
+        assert orig["status"]=="MATCH" and orig["matched"]==len(truth)
+        ref = pd.read_pickle(old.BASE/f"work/audit/private/{batch}.series.pkl")
+    else:
+        ref = pd.read_csv(old.root(batch)/"tables/per_series.csv.gz",dtype={"key":str})
+    fields = ev.COUNTS[:18]
+    idx = ["source","key","direction","alpha"]
+    for m,arm,policy in (("ORIG","A","raw"),("A3P","A","raw"),("X","A+B","raw"),("Y","A+D000","raw"),
+                         ("GUARD","A+B","guard"),("QUOTA","A+B","quota")):
+        x = ref[(ref.arm==arm)&(ref.policy==policy)].set_index(idx).sort_index()
+        y = s[s.method==m].set_index(idx).sort_index()
+        if m=="ORIG":
+            x["peak"] = x.A_peak
+        pd.testing.assert_frame_equal(x[fields],y[fields],check_dtype=False,check_exact=True)
+    return dict(series=len(truth),settings=6*6*len(truth),raw_peaks="PASS",guard_quota="PASS",
+                author_counts="PASS",original="MATCH" if batch.startswith("R_") else "NA")
 
 
-def run(dest,workers):
-    if not __debug__ or os.environ.get("CUDA_VISIBLE_DEVICES")!="":
-        raise RuntimeError("CPU only; enable assertions")
-    os.umask(0o077)
+def compare_exchange(exchange):
+    x = exchange[(exchange.method=="X")&(exchange.ref_method=="Y")]
+    idx = ["batch","source","direction","alpha","length_class","measure"]
+    x = x.set_index(idx)
+    rows = []
+    for real in (False,True):
+        root = old.BASE/("work/audit/public" if real else "work/formal/summary")
+        prior = pd.read_csv(root/"risk_by_arm.csv",low_memory=False,dtype={"T":str})
+        prior = prior[(prior.arm=="A+B")&(prior.policy=="raw")&(prior.comparison=="AM0")&
+                      (prior["T"]=="ALL")&prior.batch.isin(("R_P11","R_EXT6") if real else
+                      ("S4","S5","S6","S","CLOSE","CLOSE_near","Q2"))]
+        for b,group in prior.groupby("batch"):
+            count = 0
+            for r in group.itertuples():
+                for label in ev.SIZES:
+                    for field,measure in (("cov","cov"),("peak","hit")):
+                        key = b,r.source,r.direction,r.alpha,label,measure
+                        expect = [getattr(r,label+"_"+k+"_"+field) for k in ("gain","lost")]
+                        actual = x.loc[key,["only_new","only_old"]].tolist() if key in x.index else [0,0]
+                        assert actual==expect,(key,actual,expect)
+                        count += 1
+            rows.append(dict(batch=b,test="AM0_margins",stage="C1",expected=count,observed=count,
+                             status="PASS",reason="exact comparison"))
+    assert {r["batch"] for r in rows}=={*old.DEV,"S","CLOSE_near"}
+    return rows
+
+
+def width_check():
+    """Rebuild the four historic A+D111 cases, restricting before matching."""
+    prior = pd.read_csv(old.BASE/"work/audit/public/width_check.csv")
+    widths = set(prior.loc[prior.case=="A1","width"])
+    assert widths=={4,6,7,17}
+    totals = defaultdict(Counter)
+    def add(label,order,w,sub,g,p,h):
+        n,c = len(sub),sum(bool(g[j]) for j in sub)
+        k,kp = ev.match(g,sub),ev.match(p,sub)
+        hits = sum(h[j] for j in sub)
+        assert hits<=kp<=k<=c<=n
+        totals[label,order,w].update(N=n,C=c,K_any=k,K_pick=kp,P=hits,
+            uncovered=n-c,shared_limit=c-k,candidate_gap=k-kp,selection_gap=kp-hits)
+
+    work = old.root("R_P11")
+    receipts = {r["key"]:r for r in json.loads((work/"seal.json").read_bytes())["receipts"]}
+    d = ev.d
+    for key,info in cohorts.truth("R_P11").items():
+        if info["family"]!="A1" or not widths.intersection(info["widths"]):
+            continue
+        path = work/"local"/(key+".npz")
+        assert ev.digest(path)==receipts[key]["npz_sha256"]
+        with np.load(path,allow_pickle=False) as v:
+            z = d.Z(d.F(v["A"]))+d.Z(d.F(v["D111"]))
+            l,g,m = (v[k] for k in ("local_P","overview_P","D000"))
+        u = d.Z(l)+d.Z(g)+d.Z(m)
+        bounds = d.intervals(z>d.q(z,.1))
+        peaks = [[d.peak(x,a,b) for x in (l,g,m,u)] for a,b in bounds]
+        truth = info["events"]
+        graph = ev.edges(bounds,truth)
+        pick = [[i for i in es if any(s<=t<b for t in peaks[i])] for (s,b),es in zip(truth,graph)]
+        hits = [any(s<=peaks[i][-1]<b for i in es) for (s,b),es in zip(truth,graph)]
+        for (label,w),sub in ev.subsets(truth,()).items():
+            if label=="width" and w in widths:
+                add("A1","-",w,sub,graph,pick,hits)
+    for a,b in ((4,6),(6,4)):
+        truth = [(0,a),(a+1,a+b+1)]
+        graph = ev.edges([(0,a+b+1)],truth)
+        for (label,w),sub in ev.subsets(truth,{0,1}).items():
+            if label in ("two60","width"):
+                add("mixed",ev.ids((a,b)),w,sub,graph,graph,[1,0])
+    assert len(totals)==len(prior)
+    for row in prior.fillna("-").to_dict("records"):
+        for k,v in totals.pop((row["case"],row["order"],row["width"])).items():
+            assert row[k]==v
+    assert not totals
+    return prior.assign(status="PASS")
+
+
+def generate(dest,workers):
     public,private = dest/"public",dest/"private"
     dest.mkdir()
     public.mkdir()
     private.mkdir()
+    (public/"dev").mkdir()
     start = time.monotonic()
-    subprocess.run([sys.executable,"-B",str(old.HERE/"regress_old.py"),str(private/"C1.json"),
+    subprocess.run([sys.executable,"-B",str(old.HERE/"regress_old.py"),str(private/"C0.json"),
                     "--workers",str(workers)],check=True)
-    checks = dict(C1=json.loads((private/"C1.json").read_bytes()),replay_cost=measure(start),
-                  exposure="DEV / exposed",batches={},status="INCOMPLETE")
-    for batch in cohorts.LEGACY:
-        tick = time.monotonic()
-        work = old.root(batch)/batch
-        assert ev.digest(work/"seal.json")==old.COVERAGE[batch]["seal_sha256"]
+    c0 = json.loads((private/"C0.json").read_bytes())
+    pd.DataFrame(c0.values()).to_csv(public/"legacy_manifest.csv",index=False)
+    checks = dict(C0=c0,replay_seconds=time.monotonic()-start,exposure="DEV / exposed",batches={},status="INCOMPLETE")
+    for batch in old.DEV:
+        tick,cpu_start = time.monotonic(),ev.cpu()
+        work = old.root(batch)
+        output = (private if batch.startswith("R_") else public/"dev")/batch
+        output.mkdir()
+        assert ev.digest(work/"seal.json")==c0[batch]["seal_sha256"]
         seal = json.loads((work/"seal.json").read_bytes())
         truth = cohorts.truth(batch)
-        s,e,w,lags = ev.collect(work,seal,truth,None,workers,True)
-        frames = ev.tables(s,e,w,batch)
-        check = reconcile(work,frames)
-        if batch in cohorts.REAL:
-            import paper
-            orig = paper.compare(batch,seal["manifest"],truth,s[s.policy=="raw"])
-            assert orig==checks["C1"][batch]["orig"]
-            check["orig"] = orig
-        if batch=="R_P11":
-            rows = width_check(frames["widths"])+mixed()
-            pd.DataFrame(rows).to_csv(public/"width_check.csv",index=False)
-            a4, = frames["by_source"].query(
-                "source=='A4' and direction=='F' and arm=='A' and policy=='raw' and alpha==0.1").F1max
-            check["A4"] = dict(released=a4,paper=.565,delta_pp=100*(a4-.565))
-        check.update(author=6*len(s.key.unique()),A3P="PASS",strict_identity="PASS",
-                     guard_superset="PASS",capacity="PASS")
-        # Private, checked intermediates are also useful for independent table audits.
-        for name,x in (("series",s),("events",e),("widths",frames["widths"]),("lag",lags)):
-            x.to_pickle(private/f"{batch}.{name}.pkl")
-        check.update(measure(tick))
-        checks["batches"][batch] = check
-        (private/"checks.json").write_text(json.dumps(checks,indent=2))
-        print(batch,"reconciled",check,flush=True)
-        del s,e,w,frames
-    summarize(dest,checks)
+        s,e,w,c,seconds = ev.collect(work,seal,truth,None,workers,output)
+        check = compare(batch,s,truth,seal)
+        frames = ev.tables(s,e,w,c,batch)
+        check.update(ev.write(output,seal,frames,workers,seconds,tick,cpu_start))
+        check.update(batch=batch,actual_sha256=c0[batch]["seal_sha256"],
+                     predictions={p.name:dict(sha256=ev.digest(p),rows=s.attrs["prediction_rows"][p.name.split(".")[0]])
+                                  for p in sorted((output/"predictions").iterdir())})
+        (output/"checks.json").write_text(json.dumps(check,indent=2)+"\n")
+        checks["batches"][batch]=check
+        (private/"checks.json").write_text(json.dumps(checks,indent=2)+"\n")
+        print(batch,len(truth),check["seconds"],check["detect_per_series"],flush=True)
+        del frames,s,e,w,c
+    (private/"cuts.json").write_text(json.dumps(exclusions()))
 
 
-def summarize(dest,checks):
+def summarize(dest):
     import stats
-    start = time.monotonic()
     private,public = dest/"private",dest/"public"
-    out = defaultdict(list)
-    pools = [tuple(pd.read_pickle(private/f"{batch}.{name}.pkl")
-                   for name in ("series","events","widths","lag")) for batch in ("S1","S2","S3")]
-    boot = stats.paired_boot(pd.concat([x[0] for x in pools],ignore_index=True))
-    for batch in (*cohorts.LEGACY,"S"):
-        if batch=="S":
-            s,e,w,l = [pd.concat(z,ignore_index=True).assign(batch="S") for z in zip(*pools)]
-        else:
-            s,e,w,l = [pd.read_pickle(private/f"{batch}.{name}.pkl")
-                       for name in ("series","events","widths","lag")]
-        if batch=="R_P11":
-            cuts = exclusions(old.root(batch)/batch)
-            for cut,keys in cuts.items():
-                out["sensitivity"].append(stats.sensitivity(s[s.key.isin(keys)],e[e.key.isin(keys)],cut))
-            (private/"cuts.json").write_text(json.dumps({k:sorted(v) for k,v in cuts.items()}))
-        tables = stats.summaries(s,e,w,l,dev=True,boot=boot.get(batch))
-        if batch in cohorts.REAL:
-            c = tables["contrasts"]
-            c = c[(c.metric=="author") & (c.alpha=="max") & (c.arm=="A+B") &
-                  (c.ref=="A") & (c.direction=="Bi") & (c.ref_direction=="Bi") &
-                  (c.policy=="raw") & (c.ref_policy=="raw")]
-            pops = c.set_index("population").to_dict("index")
-            row = stats.real_claim(batch,pops["all"],pops.get("event_groups"),False,"exposed")
-            out["claim_status"].append(pd.DataFrame([dict(case=batch,simulation=False,
-                cross_domain=stats.cross("INSUFFICIENT",row["claim_status"]),**row)]))
-        for name,frame in tables.items():
-            if name!="thresholds":
-                out[name].append(frame)
-        print(batch,"summarized",flush=True)
-    out["claim_status"].append(pd.DataFrame(claims()))
-    for name,parts in out.items():
-        result = pd.concat(parts,ignore_index=True)
-        result.rename(columns=lambda k:k.replace("pair_","paired_"),inplace=True)
-        assert not {"key","name","pair","block","start","end","event_id","input_sha256"} & set(result)
-        result["exposure"] = "DEV / exposed"
-        result.to_csv(public/(name+".csv"),index=False,na_rep="NA")
-    checks.update(status="PASS",summary_cost=measure(start),width_regression="PASS",claim_regression="PASS")
+    start = time.monotonic()
+    checks = json.loads((private/"checks.json").read_bytes())
+    assert set(checks["batches"])==set(old.DEV)
+    out = stats.run(dest,public/"summary",dev=True)
+    risk = out["risk_by_arm"]
+    x = risk[(risk.direction=="Bi") & (risk.alpha==.1) & (risk.source=="ALL") & (risk["T"]=="ALL")]
+    x = x.set_index(["batch","method"])
+    exchange = out["event_exchange"]
+    ex = exchange[(exchange.direction=="Bi") & (exchange.alpha==.1) & (exchange.source=="ALL") &
+                  (exchange.method=="X") & (exchange.measure=="hit")].set_index(["batch","ref_method","length_class"])
+    tests = [(b,k,int(x.loc[(b,"X"),k]),v) for b,k,v in (
+        ("S","FP",7601),("S","FN",46),("S","one_covered",132),("S","one_peak",40),
+        ("S","two60_covered",543),("S","two60_peak",393))]
+    tests.append(("CLOSE","outside_X_minus_ORIG",int(x.loc[("CLOSE","X"),"outside"]-
+        x.loc[("CLOSE","ORIG"),"outside"]),3155))
+    for b,ref,label,gain,lost in (("S","Y","two60",5,4),("R_P11","A3P","one",23,43)):
+        for k,v in (("only_new",gain),("only_old",lost)):
+            tests.append((b,f"X_vs_{ref}_{label}_{k}",int(ex.loc[(b,ref,label),k]),v))
+    rows = [dict(batch=b,test=k,observed=z,expected=v,status="PASS" if z==v else "FAIL")
+            for b,k,z,v in tests]
+    rows.extend(dict(batch=b,test="series/parents/guard/quota/author",observed=r["settings"],
+                     expected=36*r["series"],status=r["status"]) for b,r in checks["batches"].items())
+    rows = [dict(r,stage="C0",reason="exact comparison") for r in rows]+compare_exchange(exchange)
+    pd.DataFrame(rows).to_csv(public/"legacy_regression.csv",index=False)
+    assert all(r["status"]=="PASS" for r in rows)
+    width_check().to_csv(public/"width_check.csv",index=False,na_rep="NA")
+    pd.DataFrame(stats.claim_tests()).to_csv(public/"claim_tests.csv",index=False)
+    with (public/"tests.log").open("x") as f:
+        subprocess.run([sys.executable,"-B","-m","unittest","discover","-p","test_w2*.py","-v"],
+                       cwd=old.HERE,stdout=f,stderr=subprocess.STDOUT,check=True)
+    for batch in ("R_P11","R_EXT6"):
+        # Retry lists can contain IDs. Only retain the count outside private/.
+        r = checks["batches"][batch]
+        r["resumed"] = len(r["resumed"])
+        for name in ("predictions","tables"):
+            r[name] = {k:dict(rows=x["rows"]) for k,x in r[name].items()}
+    checks.update(status="PASS",summary_seconds=time.monotonic()-start,tests="PASS",
+                  claim_regression="PASS",width_regression="PASS",legacy_observations="PASS")
     (public/"checks.json").write_text(json.dumps(checks,indent=2)+"\n")
 
 
 if __name__=="__main__":
+    if not __debug__ or os.environ.get("CUDA_VISIBLE_DEVICES")!="":
+        raise RuntimeError("CPU only; enable assertions")
+    os.umask(0o077)
     p = argparse.ArgumentParser()
     p.add_argument("dest",type=Path)
     p.add_argument("--workers",type=int,default=1)
-    run(**vars(p.parse_args()))
+    args = p.parse_args()
+    generate(args.dest,args.workers)
+    summarize(args.dest)

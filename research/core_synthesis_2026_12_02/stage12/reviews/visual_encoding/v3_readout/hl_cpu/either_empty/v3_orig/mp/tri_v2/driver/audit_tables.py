@@ -1,160 +1,233 @@
-"""Shared group summaries for the exposed audit and the frozen synthetic run."""
+"""Aggregations shared by exposed replay and post-gate evaluation."""
+from collections import Counter,defaultdict
+import json
 import numpy as np
 import pandas as pd
-
 import detect as d
 import evaluate as ev
 
+PAIRS = tuple(dict.fromkeys([
+    *((m,"ORIG") for m in d.METHODS if m!="ORIG"),
+    *((m,"A3P") for m in d.METHODS[2:]),
+    *((m,"X") for m in d.METHODS[3:]),
+    *((m,"Y") for m in ("X","ADD","PICK","FULL")),
+    *(("FULL",m) for m in (*d.METHODS[4:12],*d.METHODS[13:],"MIDPOINT")),
+    ("GUARD","QUOTA"),("TRIM","GUARD"),("ADD","TRIM"),("PICK","ADD"),("PICK4","ADD"),
+    ("PICK","PICK4"),("MULTI_ONLY","PICK"),("MIDPOINT","PICK"),
+    *(("QUIET95_"+m,m) for m in d.QUIET)]))
+KEYS = ["batch","direction","alpha","source","T"]
 
-def locations(e,w):
-    keys = ev.SETTING+["length_class"]
-    cap = w.groupby(keys+["width"],as_index=False)[ev.CAP].sum()
-    assert ((cap.P<=cap.K_pick)&(cap.K_pick<=cap.K_any)&(cap.K_any<=cap.C)&(cap.C<=cap.N)).all()
-    x = e[e.arm.isin(d.FULL)]
-    overlaps = x.groupby(keys+["bits"])[["covered","peak"]].sum()
-    overlaps["events"] = x.groupby(keys+["bits"]).size()
-    grid = x[keys].drop_duplicates().merge(pd.DataFrame({"bits":range(8)}),how="cross")
-    o = grid.join(overlaps,on=keys+["bits"]).fillna(0)
-    for label,bit in (("L",4),("G",2),("M_0",1)):
-        o[label+"_only"] = o.events*(o.bits==bit)
-        o[label] = o.events*((o.bits & bit)>0)
-        assert o[label].sum()==x[label].sum()
-    o["uncovered"] = o.events-o.covered
-    o["union"] = o.events*(o.bits!=0)
-    o["new_hit"] = o.peak*(o.bits==0)
-    o["lost"] = (o.events-o.peak)*(o.bits!=0)
-    o["retained"] = o.peak*(o.bits!=0)
-    assert o.events.sum()==len(x) and o.peak.sum()==x.peak.sum()
-    o["bits"] = o.bits.map(lambda n:f"{n:03b}")
-    # Each marker is compared to the fixed-mask three-way output. Across
-    # masks the reference flags are carried on the same original event.
-    tables = []
-    for marker in (*d.MARKS,*d.ROT):
-        z = x[x[marker].notna()]
-        if z.empty:
+
+def risk(s,real):
+    parts = []
+    for extra in ([],["lineage_group"],["T"],["lineage_group","T"]):
+        g = s.groupby(["batch","direction","alpha","method",*extra],as_index=False)[ev.COUNTS].sum()
+        if real and "T" in extra:
+            g = g[g.series>=5]
+        if "lineage_group" not in extra:
+            g["lineage_group"]="ALL"
+        g["source"]=g.lineage_group
+        if "T" not in extra:
+            g["T"]="ALL"
+        parts.append(g)
+    return ev.scores(pd.concat(parts,ignore_index=True))
+
+
+def costs(r):
+    nums = ("TP FP FN alerts events outside inside pure before between after covered peak normal_fp "
+            "normal_alerted normal_rate injected_fp repeated long_split effective F1 match_F1").split()
+    nums.extend(l+"_"+k for l in ev.SIZES for k in ("covered","peak"))
+    groups = {m:v.set_index(KEYS) for m,v in r.groupby("method")}
+    out = []
+    for m,ref in PAIRS:
+        if m not in groups or ref not in groups:
             continue
-        values = dict(events=np.ones(len(z),dtype=int),covered=z.covered,peak=z[marker])
-        for label,hit in (("same_LGM",z.peak),("orig",z.hit_orig),("A3P",z.hit_A3P),
-                          ("AB",z.hit_AB),("AM0",z.hit_AM0),("AD",z.hit_AD),("parent",z.hit_parent)):
-            values["gain_"+label] = z[marker]*(1-hit)
-            values["lost_"+label] = (1-z[marker])*hit
-            values["both_"+label] = z[marker]*hit
-            values["neither_"+label] = (1-z[marker])*(1-hit)
-            cov = z["cov_"+("orig" if label=="A3P" else label)] if label!="same_LGM" else z.covered
-            values["covered_lost_peak_"+label] = (1-z[marker])*hit*z.covered
-            values["lost_cover_"+label] = (1-z.covered)*cov
-            values["gain_cover_"+label] = z.covered*(1-cov)
-        table = pd.concat([z[keys],pd.DataFrame(values,index=z.index)],axis=1).groupby(keys).sum()
-        assert (table.gain_orig+table.both_orig==table.peak).all()
-        assert (table.gain_orig+table.both_orig+table.lost_orig+table.neither_orig==table.events).all()
-        tables.append(table.reset_index().assign(marker=marker))
-    loc = pd.concat(tables,ignore_index=True).merge(
-        cap[cap.length_class.isin(ev.SIZES)][keys+["K_any","K_pick","P"]],on=keys,validate="many_to_one")
-    assert (loc.peak<=loc.K_any).all()
-    assert (loc.loc[loc.marker=="LGM_0","peak"]==loc.loc[loc.marker=="LGM_0","P"]).all()
-    return loc,o,cap
+        x = groups[m]
+        y = groups[ref].reindex(x.index)
+        ok = x.series.eq(y.series)
+        x,y = x[ok],y[ok]
+        z = pd.concat([x,y[nums].add_prefix("ref_"),(x[nums]-y[nums]).add_prefix("delta_")],axis=1)
+        out.append(z.reset_index().assign(ref_method=ref,improvement="lower FP/FN/outside; higher hit/F1"))
+    interaction = groups["FULL"][nums]-groups["NO_A"][nums]-groups["NO_Y"][nums]+groups["NO_BOTH"][nums]
+    out.append(interaction.add_prefix("delta_").reset_index().assign(method="FULL-NO_A",
+        ref_method="NO_Y-NO_BOTH",improvement="lower FP/FN/outside; higher hit/F1"))
+    return pd.concat(out,ignore_index=True)
 
 
-def references(arm,policy):
-    refs = {"orig":("A","raw","A"),"A3P":("A","raw","LGM_0"),
-            "AD":("A+D111","raw","LGM_0")}
-    if policy!="raw":
-        refs["parent"] = (arm,"raw","LGM_0")
-        if arm!="A":
-            refs["same_policy"] = ("A",policy,"LGM_0")
-        if policy=="guard":
-            for k in ("weak","quota"):
-                refs[k] = (arm,k,"LGM_0")
-    elif arm in d.MAIN[1:]:
-        refs["AM0" if arm=="A+B" else "AB"] = (
-            "A+D000" if arm=="A+B" else "A+B","raw","LGM_0")
-    return refs
+def event_tables(e,real,s):
+    # Sum Boolean functions of each original event. Cells are wide across stages.
+    groups = ["batch","source","direction","alpha","length_class"]
+    frames = [e]
+    if not real:
+        frames.append(e.assign(length_class="w"+e.width.astype(str)))
+    x = pd.concat(frames,ignore_index=True)
+    x = pd.concat([x,x.assign(source="ALL")],ignore_index=True)
+    x = x.reset_index(drop=True)
+    axes = s[["batch","source","direction","alpha"]].drop_duplicates()
+    axes = pd.concat([axes,axes.assign(source="ALL")]).drop_duplicates()
+    empty = axes.merge(pd.DataFrame({"length_class":ev.SIZES}),how="cross")
+    counts = x.groupby(groups,sort=True).size()
+    grid = counts.index.union(pd.MultiIndex.from_frame(empty))
+    index = counts.reindex(grid,fill_value=0).reset_index(name="events")
+    codes = grid.get_indexer(pd.MultiIndex.from_frame(x[groups]))
+    assert (codes>=0).all()
+    n = len(index)
+    def totals(v):
+        return np.bincount(codes,weights=v,minlength=n).astype(int)
+    changes = []
+    for m,ref in PAIRS:
+        if "hit_"+m not in x or "hit_"+ref not in x:
+            continue
+        for flag in ("cov","hit"):
+            u,v = x[flag+"_"+m].to_numpy(),x[flag+"_"+ref].to_numpy()
+            valid = np.isfinite(u)&np.isfinite(v)
+            both = valid&(u==1)&(v==1)
+            gain = valid&(u==1)&(v==0)
+            lost = valid&(u==0)&(v==1)
+            z = index.assign(method=m,ref_method=ref,measure=flag,both=totals(both),
+                only_new=totals(gain),only_old=totals(lost),neither=totals(valid&(u==0)&(v==0)),
+                lost_still_covered=totals(lost&x["cov_"+m].eq(1)),
+                delta=totals(np.where(valid,u-v,0)))
+            assert (z.delta==z.only_new-z.only_old).all()
+            z["denominator"] = z.both+z.only_new+z.only_old+z.neither
+            if m.startswith("QUIET95"):
+                z = z[z.alpha.eq(.1)&z.denominator.gt(0)]
+            z = z[z.denominator.eq(z.events)].copy()
+            z["status"] = np.where(z.denominator>0,"OBSERVED","INSUFFICIENT")
+            changes.append(z)
+    cells = []
+    for flag,ref in (("cov","ORIG"),("cov","A3P"),("hit","ORIG"),("hit","A3P"),("hit","four")):
+        length = 16 if ref=="four" else 8
+        bits = x[flag+"_bits_"+ref].to_numpy()
+        def sums(v):
+            return np.bincount(codes*length+bits,weights=v,minlength=n*length).astype(int)
+        z = index.loc[index.index.repeat(length)].reset_index(drop=True)
+        z["denominator"] = z["events"]
+        z["events"] = sums(np.ones(len(x)))
+        z["bits"] = np.tile([format(j,"04b" if length==16 else "03b") for j in range(length)],n)
+        z["measure"],z["ref_method"] = flag,ref
+        z["order"] = "ORIG,A3P,X,Y" if length==16 else ref+",X,Y"
+        z["status"] = np.where(z.events>0,"OBSERVED","INSUFFICIENT")
+        added = {}
+        for m in ("ORIG","A3P","X","Y","GUARD","TRIM","ADD","PICK4","PICK","FULL","NO_A",
+                  "NO_A3","NO_Araw","NO_Y","NO_BOTH"):
+            added["cov_"+m] = sums(x["cov_"+m])
+            added["hit_"+m] = sums(x["hit_"+m])
+            added["lost_"+m] = z.events-added[flag+"_"+m]
+            for a in ("ORIG","A3P","X","Y"):
+                added[f"same_{a}_{m}"] = sums(x["same_"+a+"_"+m])
+                added[f"changed_{a}_{m}"] = sums(x["hit_"+m]*x["hit_"+a]-x["same_"+a+"_"+m])
+        for field in ("shared_X","candidate_C4","candidate_wide","candidate_multi","passed_ORIG","passed_A3P",
+                      "passed_Y","in_pool_ORIG","in_pool_A3P","in_pool_Y"):
+            added[field] = sums(x[field])
+        for a in ("ORIG","A3P","Y"):
+            for field in ("guarded","trimmed","blocked","budget_drop"):
+                added[field+"_"+a] = sums(x[field+"_"+a])
+            for reason in x["reason_"+a].unique():
+                added[a+"_reason_"+reason.replace(";","_")] = sums(x["reason_"+a].eq(reason))
+        for a in ("ORIG","A3P","X","Y"):
+            for metric in ("hit","cov"):
+                added[f"{metric}_recovered_{a}"] = sums(x[f"{metric}_recovered_{a}"])
+        for old,new in zip(ev.STAGES,ev.STAGES[1:]):
+            for metric in ("hit","cov"):
+                v,u = x[metric+"_"+old],x[metric+"_"+new]
+                both = sums(v*u)
+                added[f"{metric}_both_{new}"] = both
+                added[f"{metric}_gain_{new}"] = sums(u)-both
+                added[f"{metric}_loss_{new}"] = sums(v)-both
+                added[f"{metric}_neither_{new}"] = z.events-sums(u)-sums(v)+both
+                if metric=="hit":
+                    added[f"lost_covered_{new}"] = sums(v*(1-u)*x["cov_"+new])
+        # Mutually exclusive diagnosis for baseline X misses, with the ADD
+        # candidate sets used only for the downstream opportunity assessment.
+        missed = x.hit_X.eq(0)
+        shared = x.shared_X.eq(1)
+        candidate = x.candidate_wide.eq(1)
+        for reason,mask in {
+            "X_uncovered":x.cov_X.eq(0),"X_shared":shared,
+            "X_covered_no_wide":x.cov_X.eq(1)&~shared&~candidate,
+            "X_covered_rank_loss":~shared&candidate&x.cov_X.eq(1)&x.hit_PICK.eq(0),
+            "X_covered_pick_recovers":~shared&candidate&x.cov_X.eq(1)&x.hit_PICK.eq(1)
+        }.items():
+            added[reason] = sums(missed&mask)
+        assert np.array_equal(sum(added[k] for k in added if k.startswith("X_")),sums(missed))
+        cells.append(pd.concat([z,pd.DataFrame(added)],axis=1))
+    cells = pd.concat(cells,ignore_index=True).assign(method="FULL")
+    retention = cells[cells.bits.isin(["100","010","001","101"])].copy()
+    retention["retained"] = retention.events-retention.lost_FULL
+    retention["status"] = np.select([retention.events.eq(0),retention.lost_FULL.gt(0)],
+                                    ["INSUFFICIENT","FAIL"],default="PASS")
+    return cells,pd.concat(changes,ignore_index=True),retention
 
 
-def aggregate(s,e,extra):
-    keys = ["batch","arm","direction","policy","alpha"]+extra
-    totals = ev.scores(s.groupby(keys)[ev.COUNTS].sum(min_count=1))
-    values = {"events":np.ones(len(e),dtype=int),"covered":e.covered,"peak":e.peak,
-              "A_peak":e.A,"local_peak":e.L}
-    for name in ("orig","A3P","AB","AM0","AD","parent","same_policy","weak","quota"):
-        cov = e["cov_"+("orig" if name=="A3P" else name)]
-        hit = e["hit_"+name]
-        values[name+"_gain_cov"] = e.covered*(1-cov)
-        values[name+"_lost_cov"] = (1-e.covered)*cov
-        values[name+"_gain_peak"] = e.peak*(1-hit)
-        values[name+"_lost_peak"] = (1-e.peak)*hit
-        values[name+"_lost_peak_still_covered"] = (1-e.peak)*hit*e.covered
-    event_counts = pd.concat([e[keys+["length_class"]],pd.DataFrame(values,index=e.index)],axis=1)
-    wide = event_counts.groupby(keys+["length_class"]).sum().unstack("length_class")
-    wide.columns = [length+"_"+field for field,length in wide]
-    out = totals.join(wide).fillna({k:0 for k in wide}).reset_index()
-    missing = {l+"_"+c:0 for l in ev.SIZES for c in values if l+"_"+c not in out}
-    return pd.concat([out,pd.DataFrame(missing,index=out.index)],axis=1).copy()
+def diagnostics(s,real):
+    normal,proposals = defaultdict(Counter),defaultdict(Counter)
+    for row in s[s.method.isin(("ORIG","X","Y","ADD","FULL"))].itertuples():
+        common = row.batch,row.direction,row.alpha
+        for source,T in [(row.lineage_group,"ALL"),("ALL","ALL")]+(
+                [] if real else [(row.lineage_group,row.T),("ALL",row.T)]):
+            group = (*common,source,T)
+            if row.method=="ORIG":
+                data = json.loads(row.normal_cells)
+                for region in ("pure","before","between","after"):
+                    for i,n in enumerate(data.get(region,[0]*8)):
+                        normal[group+("ORIG,X,Y","NA",region,format(i,"03b"))]["points"] += n
+            if row.method in ("ORIG","X","Y"):
+                for ref in ("ORIG","X","Y"):
+                    if row.method!=ref:
+                        values = json.loads(getattr(row,"fp_"+ref))
+                        r = normal[group+(row.method,ref,"FP","-")]
+                        r.update(values)
+                        r["FP"] += row.FP
+            else:
+                detail = row.component_truth if row.method=="ADD" else row.proposal_truth
+                for x in json.loads(detail):
+                    key = group+(row.method,x.pop("origin"),x.pop("reason"))
+                    x.pop("proposal_id",None)
+                    x.pop("component_id",None)
+                    proposals[key].update(x)
+                    proposals[key]["count"] += 1
+    def frame(data,extra):
+        return pd.DataFrame([{**dict(zip(KEYS+extra,k)),**v} for k,v in data.items()])
+    a = frame(normal,["method","ref_method","region","bits"])
+    for field in ("fp_overlap","tp_extension","isolated","all_edges","fp_edges"):
+        if field not in a:
+            a[field]=0
+        a.loc[a.region=="FP",field]=a.loc[a.region=="FP",field].fillna(0)
+    b = frame(proposals,["method","origin","reason"])
+    if b.empty:
+        b = pd.DataFrame([dict(batch=s.batch.iloc[0],method="FULL",origin="-",reason="no_proposals",count=0)])
+    return a,b
 
 
-def risk(s,e,real=False):
-    s = s[s.arm.isin(d.FULL)]
-    e = e[e.arm.isin(d.FULL)]
-    # Real T strata with fewer than five inputs stay private. Overall and
-    # dataset-level rows always include all inputs, including normal ones.
-    groups = []
-    for cols in ([],["source"],["T"],["source","T"]):
-        t = aggregate(s,e,cols)
-        if real and "T" in cols:
-            t = t[t.series>=5]
-        if "source" not in cols:
-            t["source"] = "ALL"
-        if "T" not in cols:
-            t["T"] = "ALL"
-        groups.append(t)
-    t = pd.concat(groups,ignore_index=True)
-    t["lineage_group"] = t.source
-    nums = ["FP","FN","outside","inside","normal_fp","normal_alerted","injected_fp",
-            "alerts","events","covered","peak","A_peak","normal_n","normal_points","F1","series"]
-    nums += [length+"_"+k for length in ev.SIZES for k in ("events","covered","peak","A_peak")]
-    keys = ["source","T","direction","alpha"]
-    by = {(a,p):x.set_index(keys) for (a,p),x in t.groupby(["arm","policy"])}
-    rows = []
-    for (a,p),x in by.items():
-        for label,(arm,policy,marker) in references(a,p).items():
-            if (arm,policy) not in by:
-                continue
-            z = x.join(by[arm,policy][nums].add_prefix("ref_"),how="inner")
-            for r in z.reset_index().to_dict("records"):
-                if r["series"]!=r["ref_series"]:
-                    continue
-                assert r["events"]==r["ref_events"] and r["normal_n"]==r["ref_normal_n"]
-                out = {k:v for k,v in r.items() if k not in x.columns or
-                       not k.startswith(("one_","two60_","long_"))}
-                out.update(ref=arm,ref_policy=policy,ref_marker=marker,comparison=label,marker="LGM_0")
-                for length in ev.SIZES:
-                    for c in ("events","covered","peak","A_peak","local_peak"):
-                        out[length+"_"+c] = r[length+"_"+c]
-                    for c in ("gain_cov","lost_cov","gain_peak","lost_peak","lost_peak_still_covered"):
-                        out[length+"_"+c] = r[length+"_"+label+"_"+c]
-                if marker=="A":
-                    for prefix in ("","one_","two60_","long_"):
-                        out["ref_"+prefix+"peak"] = r["ref_"+prefix+"A_peak"]
-                for k in nums:
-                    out["delta_"+k] = out[k]-out["ref_"+k]
-                for length in ev.SIZES:
-                    for field,short in (("peak","peak"),("covered","cov")):
-                        assert out["delta_"+length+"_"+field]==(
-                            out[length+"_gain_"+short]-out[length+"_lost_"+short])
-                risk_ok = out["delta_FP"]<0 and all(out["delta_"+k]<=0 for k in (
-                    "FN","outside","normal_fp","normal_alerted"))
-                retain = all(out["delta_"+l+"_"+k]>=0 for l in ev.SIZES[:2] for k in ("covered","peak"))
-                out["risk_status"] = ("PASS" if risk_ok else "FAIL") if r["normal_n"] else "INSUFFICIENT"
-                out["short_status"] = ("PASS" if retain else "FAIL") if min(
-                    r["one_events"],r["two60_events"]) else "INSUFFICIENT"
-                out["normal_all_triggered"] = int(r["normal_alerted"]==r["normal_n"]>0)
-                out["cal95_target"] = ("PASS" if r["normal_rate"]<=.05 else "FAIL") if (
-                    p=="cal95" and r["normal_n"]) else "NA"
-                rows.append(out)
-    result = pd.DataFrame(rows)
-    # A raw and A3P share a mask: exact ties are required in every risk field.
-    same = (result.arm=="A") & (result.policy=="raw") & (result.comparison=="orig")
-    assert result.loc[same,["delta_FP","delta_FN","delta_outside","delta_inside",
-                            "delta_normal_fp","delta_normal_alerted","delta_F1"]].eq(0).all().all()
-    result["A3P_risk_tie"] = same.astype(int)
-    return result,result[result.policy!="raw"].copy()
+def capacity(w,real):
+    if real:
+        w = w[w.length_class!="width"]
+    keys = ["batch","source","direction","alpha","method","length_class","width"]
+    x = pd.concat([w,w.assign(source="ALL")],ignore_index=True).groupby(keys,as_index=False)[ev.CAP].sum(min_count=1)
+    assert ((x.P<=x.K_any)&(x.K_any<=x.C)&(x.C<=x.N)).all()
+    y = x[x.method=="ADD"]
+    assert ((y.P<=y.K4)&(y.K4<=y.Kwide)&(y.Kwide<=y.K_any)&(y.P_PICK4<=y.K4)&(y.P_PICK<=y.Kwide)).all()
+    for name,k in (("C4","recall4"),("Cwide","recallwide"),("multi","recall_multi")):
+        x[name+"_per_segment"] = x[name+"_count"]/x.segments
+        x[name+"_recall"] = x[k]/x.N
+    x["status"]=np.where(x.N>0,"OBSERVED","INSUFFICIENT")
+    return x
+
+
+def controls(p):
+    keys = ["batch","source","direction","alpha","method"]
+    out = []
+    for field in ("covered","peak"):
+        strata = [[],["width"],["T","width"]]
+        if "condition" in p:
+            strata.append(["width","strength","sign","condition","platform_v"])
+        elif "gap" in p and "_g" not in p.batch.iloc[0]:
+            strata.append(["gap","pattern","strength","sign"])
+        for cols in strata:
+            x = pd.concat([p,p.assign(source="ALL")],ignore_index=True)
+            g = x.groupby(keys+cols+[field+"_cell"]).size().unstack(fill_value=0)
+            g = g.reindex(columns=["both","injected_only","normal_only","neither"],fill_value=0)
+            g["denominator"]=g.sum(axis=1)
+            out.append(g.reset_index().assign(measure=field,partition=";".join(cols) or "all"))
+    return pd.concat(out,ignore_index=True)

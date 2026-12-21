@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+from time import process_time
 
 for var in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
     os.environ[var] = "1"
@@ -19,8 +20,18 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import cohorts
 import scores
+
+FILES = ("parents", "proposals", "candidates", "decisions", "cuts", "alarms")
+
+
+def settings():
+    import detect
+    items = [tuple(s) for s in detect.SETTINGS]
+    if (tuple(detect.PRED_FILES) != FILES or set(detect.COLUMNS) != set(FILES)
+            or len(set(items)) != len(items) or not items):
+        raise ValueError("Invalid detector inventory")
+    return [list(s) for s in items]
 
 
 def _field(x):
@@ -31,15 +42,13 @@ def _field(x):
     return x
 
 
-def _writer(stack, path, columns):
-    f = stack.enter_context(path.open("wb"))
-    gz = stack.enter_context(gzip.GzipFile(filename="", fileobj=f, mode="wb", compresslevel=6, mtime=0))
-    text = stack.enter_context(io.TextIOWrapper(gz, encoding="utf-8", newline=""))
+def header(columns):
+    text = io.StringIO(newline="")
     writer = csv.writer(text, lineterminator="\n")
-    assert not {"batch", "key"}.intersection(columns)
+    if len(set(columns)) != len(columns) or {"batch","key","truth","label","side","pair","block"} & set(columns):
+        raise ValueError("Invalid prediction columns")
     writer.writerow(["batch", "key", *columns])
-
-    return text.write
+    return text.getvalue().encode()
 
 
 def _csv(m, rows, columns):
@@ -54,19 +63,37 @@ def _csv(m, rows, columns):
         if len(row) != len(columns):
             raise ValueError("Inconsistent prediction row size")
         writer.writerow([m["cohort"], m["key"], *map(_field, row)])
-    return text.getvalue()
+    return text.getvalue().encode()
 
 
 def _predict(job):
     import detect
+    start = process_time()
     work, m, calibration, expected = job
     points, receipt = scores.read(work, m, with_receipt=True)
     if expected and scores.sha(scores.dump(receipt)) != expected:
         raise ValueError("Receipt changed since prediction")
     receipt["arrays"] = {k: dict(dtype=a.dtype.str, shape=list(a.shape)) for k, a in points.items()}
-    a, b, c = detect.predict(points, m["T"], calibration)
-    return (receipt, _csv(m, a, detect.ALARM_COLUMNS), _csv(m, b, detect.MARKER_COLUMNS),
-            _csv(m, c, detect.DECISION_COLUMNS))
+    before = process_time()
+    result = detect.predict(points, m["T"], calibration)
+    elapsed = process_time()-before
+    if set(result) != set(FILES):
+        raise ValueError("Incomplete detector output")
+    counts = {tuple(setting):0 for setting in detect.SETTINGS}
+    for r in result["alarms"]:
+        counts[r["method"],r["direction"],r["alpha"]] += 1
+    streams = {k:_csv(m,result[k],detect.COLUMNS[k]) for k in FILES}
+    constants = [k for k,a in points.items() if a.min() == a.max()]
+    return receipt, streams, list(counts.values()), constants, elapsed, process_time()-start
+
+
+def _compressed(job):
+    # Each series is a deterministic gzip member. Only the coordinator writes,
+    # strictly in manifest order. Readers see one continuous UTF-8 CSV.
+    receipt, streams, counts, constants, elapsed, cpu = _predict(job)
+    start = process_time()
+    chunks = {k:gzip.compress(v, compresslevel=6, mtime=0) for k,v in streams.items() if v}
+    return receipt, chunks, counts, constants, elapsed, cpu+process_time()-start
 
 
 def resources(work, d):
@@ -98,22 +125,29 @@ def run(work, workers=1, calibration=None):
     if seal.exists() or (work / "seal.json.sha256").exists():
         raise FileExistsError("Refusing to overwrite seal")
     import calibrate
+    import cohorts
     import detect
+    inventory = settings()
     start = datetime.now(timezone.utc).isoformat()
     cfg = work / "predict_config.json"
     spec = json.loads(cfg.read_bytes())
     batch = spec["batch"]
-    assert batch in cohorts.PLAN["seeds"]
+    assert batch in cohorts.PLAN["seeds"] or batch == "S4"
     assert spec["plan_sha"] == scores.PLAN_SHA and spec["seed"] == cohorts.SEEDS[batch]
     protocol_hash = scores.digest(cohorts.PROTOCOL)
     assert spec["protocol_sha256"] == protocol_hash
-    path = Path(calibration if calibration is not None else calibrate.PATH)
+    frozen = work.parent/"calibration.csv"
+    path = calibration or (frozen if frozen.exists() else calibrate.PATH)
     cal_hash = calibrate.digest(path) if calibration is not None or path.exists() else None
-    if spec.get("calibration_sha256", cal_hash) != cal_hash:
+    if spec["calibration_sha256"] != cal_hash:
         raise ValueError("Calibration changed since prediction")
-    cal = calibrate.load(path) if cal_hash and batch in cohorts.PLAN["synthetic"]["primary_batches"] else None
+    if batch in cohorts.FORMAL and (not cal_hash or
+            spec.get("registration_sha256") != scores.digest(work.parent/"registration.json")):
+        raise ValueError("Unregistered or uncalibrated")
+    cal = calibrate.load(path) if cal_hash and batch in (*cohorts.PLAN["synthetic"]["primary_batches"],"S4") else None
     scores.verify_code(spec)
     code = scores.code_hashes()
+    assert code == spec["code"]
     manifest = work / "manifest.csv"
     d = scores.read_manifest(manifest)
     expected = cohorts.manifest(batch)
@@ -128,29 +162,37 @@ def run(work, workers=1, calibration=None):
     if batch in cohorts.FORMAL and (not stats["attempts"] or not hashes):
         raise ValueError("Missing prediction log or receipt hashes")
     receipts = []
-    files = ("alarms.csv.gz", "markers.csv.gz", "decisions.csv.gz")
+    files = [k+".csv.gz" for k in FILES]
+    counts, constants = {}, {}
+    stats.update(detect_cpu_seconds=0., seal_worker_cpu_seconds=0., seal_workers=workers)
     dest = work / "predictions"
-    dest.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=work) as tmp:
         scratch = Path(tmp)
         with ExitStack() as stack:
-            alarms = _writer(stack, scratch / files[0], detect.ALARM_COLUMNS)
-            markers = _writer(stack, scratch / files[1], detect.MARKER_COLUMNS)
-            decisions = _writer(stack, scratch / files[2], detect.DECISION_COLUMNS)
+            writers = {}
+            for k in FILES:
+                writers[k] = stack.enter_context((scratch/(k+".csv.gz")).open("xb"))
+                writers[k].write(gzip.compress(header(detect.COLUMNS[k]),mtime=0))
             jobs = [(work, m, cal, hashes.get(m["key"])) for m in d.to_dict("records")]
             ordered = map if workers == 1 else stack.enter_context(mp.Pool(workers)).imap
-            for receipt, a, b, c in ordered(_predict, jobs):
+            for receipt, chunks, totals, constant, elapsed, cpu in ordered(_compressed, jobs):
                 receipts.append(receipt)
-                alarms(a)
-                markers(b)
-                decisions(c)
+                counts[receipt["key"]] = totals
+                constants[receipt["key"]] = constant
+                stats["detect_cpu_seconds"] += elapsed
+                stats["seal_worker_cpu_seconds"] += cpu
+                for k, chunk in chunks.items():
+                    writers[k].write(chunk)
         predictions = {name: scores.digest(scratch / name) for name in files}
         assert code == scores.code_hashes()
         assert cal_hash == (calibrate.digest(path) if path.exists() else None)
         assert protocol_hash == scores.digest(cohorts.PROTOCOL)
         assert scores.dump(spec) == cfg.read_bytes() and d.to_csv(index=False).encode() == manifest.read_bytes()
         payload = dict(batch=batch, plan_sha=spec["plan_sha"], impl_sha=spec["impl_sha"],
-            method="tri-v1: AB3P_Bi vs ORIG_Bi; raw; author F1-max",
+            method="tri-v2: FULL_Bi vs ORIG_Bi; author F1-max",
+            settings=inventory, settings_sha256=scores.sha(scores.dump(inventory)),
+            segment_counts=counts, constant_scores=constants,
+            predict_log_sha256=scores.digest(work/"predict.log"),
             protocol_sha256=protocol_hash, calibration_sha256=cal_hash, resources=stats,
             config=spec, code=code, predict_config_sha256=scores.digest(cfg),
             manifest=d.to_dict("records"), manifest_sha256=scores.digest(manifest),
@@ -159,8 +201,9 @@ def run(work, workers=1, calibration=None):
             end_utc=datetime.now(timezone.utc).isoformat())
         pending = scratch / "seal.json"
         pending.write_bytes(scores.dump(payload))
+        dest.mkdir()
         for name in files:
-            (scratch / name).replace(dest / name)
+            os.link(scratch/name,dest/name)
         os.link(pending, seal)
     h = scores.digest(seal)
     scores.atomic(work / "seal.json.sha256", f"{h}  seal.json\n".encode())
