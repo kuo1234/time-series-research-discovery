@@ -1,5 +1,7 @@
 # V3 四組實驗回報　全景 M 減少誤報，F1 對回投位置敏感
 
+> **最終審查已完成**　[兩表 D 通過、C 未達標，保留純 ViT 並停止固定區間選峰實驗](tsb_ad/u_final/review/README.md) · [封存、官方九項與方法限制](tsb_ad/u_final/review/AUDIT.md)。下方保留原計畫與歷史紀錄。
+
 > **TSB-AD-U 最後一輪**　[進入 VLM 的判準](tsb_ad/u_final/README.md) · [原機工作單](tsb_ad/u_final/RUN.md) · [CPU 定位上限](tsb_ad/u_final/CEILING.md) · [ZIP 回傳](tsb_ad/u_final/RETURN.md)
 
 > **後續主基準採 TSB-AD-U**　[350 條正式比較、279 條重疊檢查與轉入 VLM 選峰的停止點](tsb_ad/U_STOP.md)。下方保留歷次實驗的原始規格與結果。

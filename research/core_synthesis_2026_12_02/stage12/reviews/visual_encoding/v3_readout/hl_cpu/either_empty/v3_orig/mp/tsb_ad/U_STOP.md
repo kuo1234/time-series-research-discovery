@@ -1,5 +1,7 @@
 # TSB-AD-U 的停止點與 VLM 精細定位
 
+> **最終審查已完成**　[兩表 D 通過、C 未達標，保留純 ViT 並停止固定區間選峰實驗](u_final/review/README.md) · [封存、官方九項與方法限制](u_final/review/AUDIT.md)。下方保留原計畫與歷史紀錄。
+
 > **執行時請用[最後一輪實驗計畫](u_final/README.md)**，含[原機步驟](u_final/RUN.md)、[CPU 程式與欄位](u_final/CEILING.md)及[打包清單](u_final/RETURN.md)。下方保留停止判準的原始提議。
 
 2026-12-21 · [PR #123 的測試集規則](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7906993671) · [PAPER11 複審](review/README.md) · [原有選峰設計](../ad_validation/VLM.md) · [評分定義](README.md)

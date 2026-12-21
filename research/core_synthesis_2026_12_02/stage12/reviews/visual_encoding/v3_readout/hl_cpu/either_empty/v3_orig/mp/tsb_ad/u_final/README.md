@@ -1,5 +1,7 @@
 # TSB-AD-U 最後一輪偵測驗證與 CPU 定位上限
 
+> **最終審查已完成**　[兩表 D 通過、C 未達標，保留純 ViT 並停止固定區間選峰實驗](review/README.md) · [封存、官方九項與方法限制](review/AUDIT.md)。下方保留原計畫與歷史紀錄。
+
 [原機工作單](RUN.md) · [CPU 補查步驟](CEILING.md) · [ZIP 交付與留言格式](RETURN.md) · [固定規格](protocol.json) · [原停止點](../U_STOP.md) · [PR #123 原機盤點](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7906993671)
 
 **本輪只決定一件事。固定 N2 雙向警報後，是否值得讓 VLM 在段內選一個更精確的位置？** 先做一輪官方 U 評測，再對同一份封存做一次 CPU 補查，到此停止新增偵測器。即使通過，這包也只交進入資格，不呼叫 VLM。實驗、測例、統計與打包均由原機執行。
