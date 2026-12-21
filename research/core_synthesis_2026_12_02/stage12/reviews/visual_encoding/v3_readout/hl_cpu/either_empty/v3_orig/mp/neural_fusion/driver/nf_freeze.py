@@ -2,6 +2,7 @@
 
 python nf_freeze.py n4static SEED...   # TRAIN-only: mean gates of the selected N4
 python nf_freeze.py registry MODEL...  # copy selected weights, write model_registry.csv
+python nf_freeze.py calcombine PART...  # cal/calibration.csv from the core and N7 calibration files
 """
 import argparse
 import json
@@ -101,15 +102,38 @@ def build_registry(models_list):
     print(len(d), "registered", flush=True)
 
 
+def combine_calibration(parts):
+    """cal/calibration.csv = union of the per-stage files. Rows present in several parts
+    (training-free N0, N1, V2 are recomputed with every stage) must be identical."""
+    out = registry.cal_path()
+    if out.exists():
+        raise FileExistsError(out)
+    d = pd.concat([pd.read_csv(p, dtype=str, keep_default_na=False) for p in parts], ignore_index=True)
+    key = ["rho", "method", "model_seed", "direction"]
+    full = d.drop_duplicates()
+    if full.duplicated(key).any():
+        raise ValueError("calibration parts disagree on shared rows")
+    reg = pd.read_csv(registry.reg_path(), dtype=str, keep_default_na=False)
+    want = {(r.model, r.seed) for r in reg.itertuples()} | {(m, "NA") for m in ("N0", "N1", "V2")}
+    have = set(zip(full.method, full.model_seed))
+    if want != have:
+        raise ValueError(f"calibration coverage: missing {sorted(want - have)} extra {sorted(have - want)}")
+    full = full.sort_values(key, kind="stable").reset_index(drop=True)
+    nf.write_csv(full, out)
+    print(len(full), "calibration rows", nf.digest(out), dict(zip(*np.unique(full.status, return_counts=True))), flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=("n4static", "registry"))
+    ap.add_argument("what", choices=("n4static", "registry", "calcombine"))
     ap.add_argument("args", nargs="*")
     a = ap.parse_args()
     if a.what == "n4static":
         n4static([int(s) for s in (a.args or nf.SEEDS)])
-    else:
+    elif a.what == "registry":
         build_registry(a.args)
+    else:
+        combine_calibration(a.args)
 
 
 if __name__ == "__main__":

@@ -134,7 +134,11 @@ def main():
     rep = pd.DataFrame(reps)
     nf.write_csv(rep, out / f"validation_replay_{a.tag}.csv")
     nf.write_csv(pd.DataFrame(gates), out / f"gates_{a.tag}.csv.gz")
-    nf.write_csv(ablations(rep), out / f"ablations_{a.tag}.csv")
+    both = rep
+    core = out / "validation_replay_core.csv"
+    if a.tag != "core" and core.exists():  # N6 vs N7 needs the frozen core rows
+        both = pd.concat([pd.read_csv(core, dtype={"seed": str}), rep], ignore_index=True)
+    nf.write_csv(ablations(both), out / f"ablations_{a.tag}.csv")
     nf.write_csv(pd.DataFrame(access), out / f"access_{a.tag}.csv")
     ok = int(rep.mismatched.sum()) == 0 and rep.get("criterion_equal", pd.Series([True])).fillna(True).all()
     print("TRAINREPORT", "PASS" if ok else "FAIL", int(rep.identical.sum()), int(rep.mismatched.sum()), flush=True)

@@ -171,7 +171,8 @@ def train_pack(impl, notes, name, stage, models_list, tag, cal_file):
         rd = T / "runs" / r["model"] / r["seed"]
         h = pd.read_csv(rd / "history.csv")
         v = pd.read_csv(rd / "val_history.csv")
-        hist.append(h.merge(v, on="epoch", how="outer", validate="one_to_one").assign(model=r["model"], seed=r["seed"]))
+        hist.append(h.merge(v, on="epoch", how="outer", validate="one_to_one", suffixes=("_train", "_val"))
+                    .assign(model=r["model"], seed=r["seed"]))
         run = json.loads((rd / "run.json").read_text())
         sj = json.loads((rd / "selected.json").read_text())
         sel.append(dict(model=r["model"], seed=r["seed"], selected_epoch=sj["epoch"], criterion=sj["criterion"],
@@ -281,6 +282,8 @@ def points_pack(batch, impl, notes):
             assert nf.digest(root / rel) == want, rel
             copy(root / rel, dst / rel)
         for name, h in r["fusion"].items():
+            if h == "MISSING_LAYERS":
+                continue
             rel = f"fusion/{name}/{k}.npz"
             assert nf.digest(root / rel) == h, rel
             copy(root / rel, dst / rel)
