@@ -1,0 +1,52 @@
+{
+  "note": "Public digests copied from the GitHub release API (asset digest) and the PR #123 seal comments before any neural-v1 computation.",
+  "releases": {
+    "s12-ad-v1-0d9dfef": {
+      "impl": "0d9dfefc7d237371aa87cf4ea12958254e0640fb",
+      "assets": {
+        "ad_v1_results.zip": ["f556e9ebd8efc96b0ba8b89f0b7cbc02aad777e652046e2174625aedd506771f", 130068405],
+        "ad_v1_S1_points.zip": ["a1210a19217660dec4c7b6f61deb78a62ad1330d15b51d626230c5fb8de32aa3", 395971595],
+        "ad_v1_S2_points.zip": ["b1ab118247d57013cd92e7d850ca870f70b7fe7700344ac8694e7e7e610707d1", 395918448],
+        "ad_v1_S3_points.zip": ["2e9d0df1b9067d8f0702ffb326d5e2065e158f19ef21726e579b0dc667f56a63", 395953200],
+        "ad_v1_Q_points.zip": ["46fe3dadf4ae1e40047275f568d488d0c2c382edff7cb3dd08ddd5ecb5c17655", 320748640]
+      },
+      "seals": {
+        "S1": "5506ee9e6e021193490f68bbceb3d13f15f57140ec083cb0f8cbdf3fcd84f283",
+        "S2": "d7845988591bef0ee4ca089bf6a68f010251332d75f7a534961ffd0cead1c994",
+        "S3": "f505ad63aa6c3b4075de268d0c505b9c7cb3088845346902c0a8577a4ac38680",
+        "Q": "c7573bab640bccb3b5f97e0cc87b3a8f20cd64fb9727ea373902e4cfd97be11c"
+      },
+      "seal_comment": "https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7885343533"
+    },
+    "s12-tri-v1-4841f6e": {
+      "impl": "4841f6ead653b90b6573fee5dd7906f076c95838",
+      "assets": {
+        "tri_v1_results.zip": ["2ff5ea10090fa4087ac018b3b4b066ea3fab734d1281ff2f23d6105f0225d3cd", 96395860],
+        "tri_v1_S4_points.zip": ["4b255139a21fbcc2b0028e30833ee07b5a583102cf36028b194f9737ec9d1782", 393797600],
+        "tri_v1_S5_points.zip": ["e77101516a86769d27da7b17ebd84e66741c8e6e7c1c98401fff0575581d0655", 393822703],
+        "tri_v1_S6_points.zip": ["5cbe6f2525122e74518e5c965fb9acf0f480b96d08790cbbaf1ae6b0a220a409", 393844719],
+        "tri_v1_CLOSE_points.zip": ["5b1c8ee13b6454d6b0a73eaf51bdf75be0d7c6238774fd4490c6582394a4bef0", 390674254],
+        "tri_v1_Q2_points.zip": ["f16ccfc0eefd167114afdf8f1a22f54604f5dac1cd2c8ebd9648d400bc5b9044", 318534603]
+      },
+      "seals": {
+        "S4": "56e70169e64f93d6c3561b302de4a52c0d561366988bdf0aa77498640510ee07",
+        "S5": "9b48f7f73c17d75eadd156d9568e9a31edfec3b0b876e76695d412a5e4528d3d",
+        "S6": "0da08b7a09d1e4b13833bf0dad8889a67c25337ef272e54367a6c1e86b4021ae",
+        "CLOSE": "05bd0b0aae1c4cd7ca83743443868e440b47461839efb6362ec5167445f20244",
+        "Q2": "29f786c703eb0e53ae24fa3341fb6f486220a0cdb0f27cfb73e5e43d72a0e8d5"
+      },
+      "seal_comment": "https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7889379038"
+    }
+  },
+  "batches": {
+    "S1": ["s12-ad-v1-0d9dfef", "ad_v1_S1_points.zip", "ad_v1_results.zip"],
+    "S2": ["s12-ad-v1-0d9dfef", "ad_v1_S2_points.zip", "ad_v1_results.zip"],
+    "S3": ["s12-ad-v1-0d9dfef", "ad_v1_S3_points.zip", "ad_v1_results.zip"],
+    "Q": ["s12-ad-v1-0d9dfef", "ad_v1_Q_points.zip", "ad_v1_results.zip"],
+    "S4": ["s12-tri-v1-4841f6e", "tri_v1_S4_points.zip", "tri_v1_results.zip"],
+    "S5": ["s12-tri-v1-4841f6e", "tri_v1_S5_points.zip", "tri_v1_results.zip"],
+    "S6": ["s12-tri-v1-4841f6e", "tri_v1_S6_points.zip", "tri_v1_results.zip"],
+    "CLOSE": ["s12-tri-v1-4841f6e", "tri_v1_CLOSE_points.zip", "tri_v1_results.zip"],
+    "Q2": ["s12-tri-v1-4841f6e", "tri_v1_Q2_points.zip", "tri_v1_results.zip"]
+  }
+}
