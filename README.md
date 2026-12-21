@@ -106,19 +106,22 @@ flowchart TD
 | **tri-v2** FULL（新合成 S7–S9） | 事先固定（開標前未外部公開登記） | 主比較 PASS；不建議替換 | FULL_Bi − ORIG_Bi `+6.05 pp`，`[+2.10, +8.58]`；FULL_Bi − X_Bi（原樣 A＋B 雙向）`−5.47 pp [−7.11, −4.01]` |
 | **神經融合 v1** N0–N7，主候選 N6（新合成 S10–S12） | 事先固定（開標前未外部公開登記） | 主判決 `FAIL`；統計訂正 R1 後不變 | N6 − N0 `+11.75 pp [+7.00, +16.26]`；N6 − V2 `+6.20 [−1.50, +12.23]`；R1 後 N6 − V2 成對區間 `[+3.60, +8.65]`，背景區間仍跨 0，162 項判決逐列相同 |
 | **TSB-AD 補測 v1**（神經融合合成五批＋PAPER11） | 解封後補測，不改判 | 與原判決一致 | VUS-PR N6 − N0：合成 S `+9.94 pp [+7.20, +12.54]`、PAPER11 `+2.04 [−2.20, +5.98]`；固定 α＝0.1 的 VUS-F N6 − V2（S）`−10.99 [−17.75, −4.23]` |
+| **TSB-AD-U Eva 350 最後一輪**（N0／N1／N2／N4／N6＋FULL；U350 與排除 PAPER11 重疊的 U279） | 事先固定（`freeze.json` 封存於任何 U 輸出前） | `STOP_VIT`：D 兩表通過、C 兩表未過 | N2 Bi VUS-PR `56.670`／`53.577`，N0 `52.015`／`49.561`；N2 − N0 `+4.655 [+0.499, +7.757]`、U279 `+4.015 [−1.224, +7.866]`；VLM 可增空間 `0.469`／`0.434` pp（門檻 2） |
 
 ### 目前的結論
 
 - **證據支持**：在 ViT4TS 論文的 11 組（已曝光），B0 的排序指標穩定優於釋出版 ViT4TS，論文 F1 則沒有一致優勢；這個優勢大多來自 OEWK 先前已做的「把中位數參考改成跨窗近鄰」，PCW＋x30 的額外增益很小。在事先固定的合成批次，雙向 A＋B 勝過釋出版 ViT4TS；tri-v2 FULL 也勝過釋出版但不如原樣 A＋B 雙向，神經融合勝過釋出版但未勝過 tri-v2 FULL 或 A＋B，兩者都不建議替換。穩定 ECG 有個人週期訊號，但 harmonic 沒有比首峰對照更有優勢。
 - **證據不支持**：預登記的大樣本比較（Part L、Part V）都沒有召回增益，E1 小池上的增益沒有外推；559 條的探索中 R1 固定交替與間距 480 判為「可續」，但 R1 在 MGH 的預登記轉移判為不確定（檢定力不足，不能解讀為沒有效果）。CYCLE＋LONG 是「可能改善的事件池」，不是「B0 特別弱在時間結構」；最大一塊漏報是短尺度。週期路由維持低優先、長記憶維持暫停；PERIOD8–12 的週期估計還沒有接上異常偵測、F1 或與原版 ViT4TS 的比較。沒有未見真實資料的確認：either_empty 在外部六來源未通過，tri 與 A＋D 跨域為 `INSUFFICIENT`，R_NEW、R_NF 都是 `NOT_RUN`。
 
-### 進行中（2026-12-21）：TSB-AD-U 最後一輪偵測比較與 CPU 定位上限
+### TSB-AD-U 最後一輪偵測比較與 CPU 定位上限（2026-12-21）：`STOP_VIT`
 
 - **基準規則**（日誌 12-21）：之後任何候選方法，都先以官方 `Run_Detector_U.py` 流程跑完 `TSB-AD-U-Eva.csv` 350 條，報檔案等權平均 VUS-PR；同時報全部 350 條與排除 PAPER11 重疊（71 條：YAHOO 30、NAB 18、SMAP 16、MSL 7）的 279 條。全量（Eva-Full 822、U 全部 870、M）另行確認後才跑。
 - **計畫**：計畫提交 `8ba1cead` 的 `reviews/visual_encoding/…/mp/tsb_ad/u_final/`（在 PR #123 審查分支，未匯入本分支）。只決定一件事：固定 N2 雙向警報後，是否值得讓 VLM 在段內選一個更精確的位置。比較臂為 N0（原 ViT4TS，主要對照）、N1（A＋B）、N2（全域五路加權，唯一事先指定的定位母體）、N6（原神經融合主模型）；本輪另附 N4，tri-v2 FULL 無連續分數，只比固定檔警報。p7 不納入，送審段數不設上限。
 - **判準**：只用 Bi、α＝0.1 的警報與 Bi 的檔案等權 VUS-PR，在 U350、U279 各自判 **D**（N2 的 VUS-PR、單點與 2–60 點覆蓋件數都不低於 N0）與 **C**（同一批 N2 段上 `100 × (K_cand − P_best) ≥ 2 × N`）。總決定依序為 `INCOMPLETE`、`STOP_DETECTOR`（任一 D 退步）、`INSUFFICIENT`、`STOP_VIT`（D 過但任一 C 未達 2 個百分點）、`ENTER_VLM`（兩表 D、C 都過）。只有 `ENTER_VLM` 才另做一次固定區間的 VLM 選峰，本輪不呼叫 VLM。規則在看到 U 成績前封存；看過成績才採用的要標為事後分析，VLM 的模型、提示與渲染也要在開標前鎖定，不得依 U 錯例調整。
 - **重疊名冊更正**：逐條核對後，可驗證的重疊是 69 條；MSL 的 2 條只和 PAPER11 共有一段常數值。主表仍照凍結定義排除 71 條（U279），另報只排除 69 條的補充範圍 U281，只作描述。更正在任何 U 預測前寫入封存。
-- **目前還沒有任何 TSB-AD-U 結果。** 2026-12-21 起在原機編碼，計分分到三台主機。
+- **結果 `STOP_VIT`**：D 在兩表都通過：N2 的 VUS-PR、單點與 2–60 點覆蓋都不低於 N0（U350 單點 1,121 → 1,192／11,536、2–60 點 488 → 554／2,104）。C 在兩表都未過：即使每段都選對，短事件精確標中率最多只比最強的純 ViT 對照（三路 U 峰）多 `0.469`／`0.434` 個百分點，分別差 209、213 件。瓶頸在偵測：U350 有 87% 的短事件（11,894／13,640）沒被任何警報碰到，被碰到的也受「一段一點」限制。U350 另有 `LONG_CONFLICT`。
+- **穩定性**：N2 − N0 的 VUS-PR 在 U279 區間跨 0，作者 F1-max 在兩表都跨 0，不能稱穩定領先；N2 與 N1 沒有可辨識差異；N2 在兩表都穩定勝過 N6。
+- **VLM**：下一階段用的設定（本機 Qwen4-35B-A3B-FP8、不開思考、只用合成資料定版）已在任何 U 輸出前封存，但因 `STOP_VIT` 未執行（`vlm_calls=0`）。依決策表，本輪偵測研究到此結束，停在純 ViT 定位。結果包：pre-release [`s12-tsb-u-detector-v1-8ba1cea`](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-tsb-u-detector-v1-8ba1cea)。
 
 Stage 12 在 12-16 之後的逐項紀錄、更正與審查以 [`STAGE12_LOG.md`](https://github.com/kuo1234/time-series-research-discovery/blob/research/core-synthesis-2026-12-02/research/core_synthesis_2026_12_02/stage12/STAGE12_LOG.md) 為準；[結果索引](https://github.com/kuo1234/time-series-research-discovery/blob/research/core-synthesis-2026-12-02/research/core_synthesis_2026_12_02/RESULTS_INDEX.md) 的 Stage 12 部分只更新到 12-16。
 
