@@ -1,5 +1,7 @@
 # V3 四組實驗回報　全景 M 減少誤報，F1 對回投位置敏感
 
+> **新增必測指標**　[TSB-AD 九項與三檔實際警報](tsb_ad/README.md) · [原機 CPU 補測與 ZIP](tsb_ad/RUN.md) · [逐條評分函式](tsb_ad/tsb_score.py)。PAPER11 和五批合成均待補測，原論文 F1-max 繼續列為主表。
+
 > **神經融合 v1 正式複審**　[新合成、密集事件與 N7 選峰](neural_fusion/review/README.md) · [成對區間錯誤與 CPU 訂正工作單](neural_fusion/review/AUDIT.md) · [原機訂正程式](neural_fusion/review/reissue.py)
 
 > **PAPER11 補測複審**　[神經融合與 tri_v2 的 F1、誤報與短事件定位](paper11_benchmark/review/README.md) · [版本及評分核對](paper11_benchmark/review/AUDIT.md)

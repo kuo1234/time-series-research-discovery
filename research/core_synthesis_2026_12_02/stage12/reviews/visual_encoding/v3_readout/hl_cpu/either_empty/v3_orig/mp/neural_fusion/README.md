@@ -1,5 +1,7 @@
 # N0–N7 神經網路融合計畫　只用合成標籤訓練，凍結後驗未見真實來源
 
+> **開標後增補**　[TSB-AD 測試要求](../tsb_ad/README.md)適用於正式五批、PAPER11 及後續合格來源。原登記與主要判決保留。
+
 PR [#123](https://github.com/kuo1234/time-series-research-discovery/pull/123) · 2026-12-20 · `neural-v1` · **事前規格，原機待實作及執行**
 
 [模型與損失](MODELS.md) · [原機工作單與資料切分](RUN.md) · [判決與雙向對照](EVALUATION.md) · [ZIP 交付](RETURN.md) · [固定參數](protocol.json)

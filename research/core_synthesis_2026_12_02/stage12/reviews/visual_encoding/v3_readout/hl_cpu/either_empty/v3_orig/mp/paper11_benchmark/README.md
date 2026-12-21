@@ -1,5 +1,7 @@
 # ViT4TS 原論文全 11 組基準比較
 
+> **待補測**　[TSB-AD 九項與固定警報](../tsb_ad/README.md)涵蓋原 11 組全名冊。下方已完成的結果為原作者口徑，新增指標另包回傳。
+
 2026-12-21 · [PR #123](https://github.com/kuo1234/time-series-research-discovery/pull/123) · [原機補測與打包](RUN.md) · [原始三檔計數](existing_counts.csv) · [原機配對差](existing_comparisons.csv) · [資料清單與刊載值](datasets.csv)
 
 > **補測已完成**　[11 組逐項複審、五種子、誤報與短事件定位](review/README.md) · [版本與評分核對](review/AUDIT.md) · [原機彙總檔](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-paper11-all-9450246)
