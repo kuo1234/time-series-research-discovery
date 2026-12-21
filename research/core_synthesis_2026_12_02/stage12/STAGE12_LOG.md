@@ -885,3 +885,18 @@
 - 之後任何候選方法，都先以官方 `Run_Detector_U.py` 流程跑完 `TSB-AD-U-Eva.csv` 350 條，報檔案等權平均 VUS-PR。同時報全部 350 條與排除 PAPER11 重疊的 279 條，然後才做其他分析。
 - 全量（Eva-Full 822、U 全部 870、M）另行確認後才跑。是否完全不用調參集挑設定，待確認。
 - 資料：官方 `TSB-AD-U.zip` `0c47020d…0961`、`TSB-AD-M.zip` `7de86ac2…9a0d`，已放到三台主機並逐檔核對。和 PAPER11 逐值重疊 71/350 條（YAHOO 30、NAB 18、SMAP 16、MSL 7）。[PR 留言](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7906993671)。
+
+## 2026-12-21 TSB-AD-U Eva 350 最後一輪偵測比較與 CPU 定位上限（計畫 `8ba1cead`）：`STOP_VIT`
+
+- 依 `reviews/visual_encoding/…/mp/tsb_ad/u_final/`（PR #123 審查分支 `8ba1cead`）執行。事前登記：`freeze.json` 於 10:32:34Z 封存，早於任何 U 輸出。臂：N0、N1（seed 0）、N2、N6（26011），附加 N4 與 V2/FULL（只有警報），p7 不納入，call_cap `null`。
+- 重疊名冊更正：可驗證的重疊是 69 條，u0044、u0047（MSL）只和 PAPER11 某條 AWS 序列共有一段 461 點常數，標為 `PARTIAL_ONLY`。主表 U279 照凍結定義排除 71 條。補充 U281 只排除 69 條，只報官方分數與 D。[PR 留言](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7909459432)。
+- 執行：原機 GPU 編碼 10:32–11:49，0 失敗；預測與候選封存 11:49:53（可送 2,139 段）。計分 12:44:45–14:14:58，4,200 份、138,600 格，0 ERROR。分工：原機 2 程序 1,319 份，主機 A 24 程序 2,603 份，主機 B 3 程序 278 份。主機 B 是 13:56:55 手動補開：啟動腳本在主機 A 的遠端啟動卡住 ssh 通道。
+- 結果（Bi，檔案等權 VUS-PR，U350／U279）：N0 52.015／49.561，N1 55.590／52.844，**N2 56.670／53.577**，N4 55.211／52.043，N6 52.026／48.661。
+- D 兩表 PASS：單點覆蓋 1,121 → 1,192／11,536 與 1,096 → 1,165／11,499；2–60 點 488 → 554／2,104 與 469 → 533／2,083。
+- C 兩表 FAIL：
+  - U350：N 13,640，C 1,746，K_any 414，K_cand 327，P_best 263（U），差 64 件（0.469 pp），需 273 件。
+  - U279：差 59 件（0.434 pp），需 272 件。
+  - 瓶頸在偵測：87% 的短事件沒被任何警報碰到。U350 另有 `LONG_CONFLICT`。
+- 穩定性：N2 − N0 的 VUS-PR 在 U350 為 +4.655 [+0.499, +7.757]，U279 為 +4.015 [−1.224, +7.866]；作者 F1-max 在兩表都跨 0，所以不能稱穩定領先。N2 − N1 四項都跨 0。N2 − N6 的 VUS-PR 兩表都為正，刪群後仍為正。
+- VLM：下一階段用的設定在任何 U 輸出前封存（13:57:06Z，`bb7c1dba…fc5b`；本機 Qwen4-35B-A3B-FP8，不開思考，只用合成資料定版），[PR 留言](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7914409154)。因 `STOP_VIT`，`vlm_calls=0`，狀態 `NOT_RUN`。
+- 交付：[pre-release `s12-tsb-u-detector-v1-8ba1cea`](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-tsb-u-detector-v1-8ba1cea)，`tsb_u_detector_v1.zip` 2,597,848 bytes，`827686e2…4346`，GitHub 摘要相符。[PR 留言](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7915236309)。依決策表，本輪偵測研究到此結束，停在純 ViT 定位。
