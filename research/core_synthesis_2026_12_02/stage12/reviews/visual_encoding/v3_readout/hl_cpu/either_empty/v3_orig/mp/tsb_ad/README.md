@@ -2,7 +2,9 @@
 
 [PR #123](https://github.com/kuo1234/time-series-research-discovery/pull/123) · [原機工作單和 ZIP](RUN.md) · [機器可讀規格](protocol.json) · [逐條評分](tsb_score.py) · [原機測例](lab_check.py)
 
-**保留 ViT4TS 釋出版事件 F1-max 作原論文比較，新增 TSB-AD 官方九項指標，優先看 VUS-PR。** 每個方法還要用三檔實際警報評分。這能分辨「排序有改善」、「門檻合適」與「區間剛好碰到真事件」三種情形。所有運算交原機。舊成績不變，補測結果待回傳。
+> **補測已完成**　[逐方法審查與結論](review/README.md) · [資料完整性與方法限制](review/AUDIT.md) · [原機數據摘錄](review/evidence/)
+
+**保留 ViT4TS 釋出版事件 F1-max 作原論文比較，新增 TSB-AD 官方九項指標，優先看 VUS-PR。** 每個方法還要用三檔實際警報評分。這能分辨「排序有改善」、「門檻合適」與「區間剛好碰到真事件」三種情形。所有運算交原機。舊成績不變。下列為原測試規格。
 
 ## 哪些要補測
 

@@ -1,6 +1,6 @@
 # N0–N7 神經網路融合計畫　只用合成標籤訓練，凍結後驗未見真實來源
 
-> **開標後增補**　[TSB-AD 測試要求](../tsb_ad/README.md)適用於正式五批、PAPER11 及後續合格來源。原登記與主要判決保留。
+> **開標後增補**　[TSB-AD 測試要求](../tsb_ad/README.md)適用於正式五批、PAPER11 及後續合格來源。[PAPER11 與合成五批的補測複審](../tsb_ad/review/README.md)保留原登記與主要判決。
 
 PR [#123](https://github.com/kuo1234/time-series-research-discovery/pull/123) · 2026-12-20 · `neural-v1` · **事前規格，原機待實作及執行**
 
