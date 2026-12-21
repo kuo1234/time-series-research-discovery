@@ -900,3 +900,11 @@
 - 穩定性：N2 − N0 的 VUS-PR 在 U350 為 +4.655 [+0.499, +7.757]，U279 為 +4.015 [−1.224, +7.866]；作者 F1-max 在兩表都跨 0，所以不能稱穩定領先。N2 − N1 四項都跨 0。N2 − N6 的 VUS-PR 兩表都為正，刪群後仍為正。
 - VLM：下一階段用的設定在任何 U 輸出前封存（13:57:06Z，`bb7c1dba…fc5b`；本機 Qwen4-35B-A3B-FP8，不開思考，只用合成資料定版），[PR 留言](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7914409154)。因 `STOP_VIT`，`vlm_calls=0`，狀態 `NOT_RUN`。
 - 交付：[pre-release `s12-tsb-u-detector-v1-8ba1cea`](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-tsb-u-detector-v1-8ba1cea)，`tsb_u_detector_v1.zip` 2,597,848 bytes，`827686e2…4346`，GitHub 摘要相符。[PR 留言](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7915236309)。依決策表，本輪偵測研究到此結束，停在純 ViT 定位。
+
+## 2026-12-21 TSB-AD 排行榜調研；定位改為只和純凍結 CLIP 比較
+
+- 兩位代理分頭讀排行榜（2026-12-19 版，上游 `2d7471eb05`）上分數高於或接近我們的方法：A 看 kNN／統計／混合類，B 看基礎模型、影像類和排行榜規則。只讀公開程式、PR、論文與已提交結果，沒有執行任何 detector。報告與綜合結論見 `reviews/leaderboard_survey_20261221/`。
+- 最接近我們的是 VETime（凍結 ViT、只用合成資料定版），U 0.5675，和 N2 雙向 0.567 相當。0.64–0.73 那群方法多半用 Tuning 標籤選參，好幾位作者在開發時看過 Eva 分數；排行榜的 Online 允許延遲一整個窗。
+- N6 改用公開標註資料：排行榜上的「FT」幾乎都是用檔頭正常段做無標籤微調，找不到用異常標籤訓練融合層會變好的證據；用 Tuning 標籤訓練屬同來源監督，超出規則明定的選參用途。不改只用合成資料的主線。
+- **定位**：本研究只和純凍結 CLIP（N0：CLIP ViT-B/16-plus-240，零訓練）比較，不參加排行榜上的數值比較。可借用的做法只留影像這一側：凍結 CLIP 嵌入上的近鄰新穎度、反事實合成訓練、另一種畫法、多尺度讀出、保留單路強訊號的融合。原始數值分支（短窗差分、多尺度統計 kNN 等）不採用。
+- 提醒：在這個定位下，N2 − N0 的 VUS-PR 在 U279 區間跨 0，作者 F1-max 兩表都跨 0，目前還不能說穩定勝過純凍結 CLIP。下一步計畫尚未立案。
