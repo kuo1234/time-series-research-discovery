@@ -11,6 +11,18 @@ token array must hash to the sealed diag `token_sha256`; otherwise its token fie
 row is flagged `token_hash_mismatch_*` (pixels are still measured). Nothing is scored; pred, diag,
 eval and decision files are only read. Images and tokens are never written.
 
+Inputs fail closed. Every D0..D7 array must be a 1-D little-endian float64 .npy of the manifest length
+T >= 240, finite, whose generator-native digest x_digest() = make_synth.sha() = SHA-256 of
+dtype.str + str(shape) + C-order bytes equals both manifest x_sha256 and digests.txt. plan() checks all
+of them on the CPU before any GPU work and refuses the stage on any problem; audit_base() raises
+InputError instead of writing rows. After the replay verify() recomputes the expected row counts from
+the plan (7 * W window rows per base, one change row per covering window or one for an uncovered
+injection, keys D0..D7, windows with a change) and checks every key row (x_sha256_ok, status, injection
+count, no raw change outside the injection support). run.json status: OK only with zero integrity
+failures and every token hash accepted; TOKEN_HASH_MISMATCH (tables complete, some token fields empty);
+FAIL (any integrity failure, listed in run.json integrity.failures). The process exits non-zero unless
+every stage is OK. Part receipts carry the audit code digest; parts from other code are redone.
+
 Outputs, $WORK/private/audit_synth/<stage>/ (joins: (stage,key,window) = stages.csv key/window):
   windows.csv.gz  one row per (key, window) for D1..D7 vs their D0
   changes.csv.gz  one row per (key, injection_id, covering window); uncovered injections get one row
@@ -34,6 +46,7 @@ partly_in_tail.
 """
 
 import argparse
+from collections import Counter
 import csv
 import gzip
 import hashlib
@@ -61,6 +74,24 @@ import predict as P          # frozen; used read-only for load_old(), env(), sha
 VARIANTS = ("D1", "D2", "D3", "D4", "D5", "D6", "D7")
 SCALE = 240 / 239
 MARGIN = 2
+AUDIT_SHA = P.sha_file(Path(__file__).resolve())
+HEX = frozenset("0123456789abcdef")
+MAX_FAILURES = 50                     # failures listed in run.json / log (the count is always complete)
+
+
+class InputError(RuntimeError):
+    """An input array or its manifest row is not as generated: nothing is written for that base."""
+
+
+def x_digest(a):
+    """Generator-native digest (make_synth.sha): SHA-256 of dtype.str + str(shape) + C-order bytes.
+    This is the format of manifest.csv x_sha256 and digests.txt; a raw tobytes() hash never matches."""
+    a = np.ascontiguousarray(a)
+    return hashlib.sha256(a.dtype.str.encode() + str(a.shape).encode() + a.tobytes()).hexdigest()
+
+
+def is_digest(h):
+    return isinstance(h, str) and len(h) == 64 and set(h) <= HEX
 WIN_COLS = ("stage d0_key key variant base_id family_index base_index window window_start T W "
             "raw_equal norm_equal has_change local_cols fallback_d0 fallback_dn "
             "img_equal n_px_diff px_diff_xmin px_diff_xmax px_diff_by_col n_cells_px_diff "
@@ -274,17 +305,55 @@ def compare(meta, x0, xn, z0, zn, imgs0, imgsn, tok0, tokn, acc0, accn, injectio
 
 # ------------------------------------------------------------------ one base
 def load_x(row, inputs):
-    x = np.load(inputs / "D" / (row["key"] + ".npy"), allow_pickle=False)
-    ok = x.ndim == 1 and x.dtype == np.float64 and len(x) == int(row["T"]) and P.sha(x.tobytes()) == row["x_sha256"]
-    return x, ok
+    """(x, None) when inputs/D/<key>.npy is exactly the generated array of the manifest row, else
+    (None, reason). Never raises for bad data: missing, unreadable, pickled, wrong dtype/ndim/length,
+    empty, non-finite, malformed manifest digest or digest mismatch are all reasons."""
+    key = row.get("key")
+    if not isinstance(key, str) or not key or "/" in key:
+        return None, "manifest key malformed"
+    if not is_digest(row.get("x_sha256")):
+        return None, "manifest x_sha256 malformed"
+    try:
+        T = int(row["T"])
+    except (KeyError, TypeError, ValueError):
+        return None, "manifest T malformed"
+    if T < 240:
+        return None, f"manifest T={T} < 240"
+    p = Path(inputs) / "D" / (key + ".npy")
+    if not p.is_file():
+        return None, "missing file"
+    try:
+        x = np.load(p, allow_pickle=False)
+    except Exception as exc:                                    # truncated, zero bytes, pickled, not .npy
+        return None, f"unreadable ({type(exc).__name__})"
+    if not isinstance(x, np.ndarray):
+        getattr(x, "close", lambda: None)()
+        return None, f"not an array ({type(x).__name__})"
+    if x.dtype.str != "<f8":
+        return None, f"dtype {x.dtype.str} != <f8"
+    if x.ndim != 1:
+        return None, f"shape {x.shape} not 1-D"
+    if x.size == 0:
+        return None, "empty array"
+    if len(x) != T:
+        return None, f"length {len(x)} != manifest T {T}"
+    if not np.isfinite(x).all():
+        return None, "non-finite values"
+    h = x_digest(x)
+    if h != row["x_sha256"]:
+        return None, f"x_digest {h} != manifest {row['x_sha256']}"
+    return x, None
 
 
 def audit_base(job, old, encoder, cpu=None):
     """job: dict(stage, inputs, base meta, d0 {key,..., token_sha256, fallback}, dns [...], injections).
-    Returns (window rows, change rows, key rows, timings)."""
+    Returns (window rows, change rows, key rows). Raises InputError (no rows) if any input of the base is
+    not as generated or a Dn length differs from D0."""
     inputs = Path(job["inputs"])
     d0 = job["d0"]
-    x0, okx0 = load_x(d0, inputs)
+    x0, why = load_x(d0, inputs)
+    if why:
+        raise InputError(f"{job['base_id']} {d0['key']} D0: {why}")
     t = monotonic()
     z0, im0, tok0 = render_encode(old, x0, encoder)
     enc0 = monotonic() - t
@@ -292,36 +361,41 @@ def audit_base(job, old, encoder, cpu=None):
     acc0 = h0 == d0["token_sha256"]
     keyrows = [dict(stage=job["stage"], key=d0["key"], d0_key=d0["key"], variant="D0", base_id=job["base_id"],
                     family_index=job["family_index"], base_index=job["base_index"], T=len(x0), W=len(im0),
-                    x_sha256_ok=okx0, token_sha256_sealed=d0["token_sha256"], token_sha256_replay=h0,
+                    x_sha256_ok=True, token_sha256_sealed=d0["token_sha256"], token_sha256_replay=h0,
                     token_accepted=acc0, d0_token_accepted=acc0, encode_s=enc0,
-                    status="ok" if (acc0 and okx0) else "token_hash_mismatch" if okx0 else "input_mismatch")]
+                    status="ok" if acc0 else "token_hash_mismatch")]
     wrows, crows = [], []
     pending = None
 
     def finish(p):
-        dn, xn, okx, zn, imn, tokn, hn, encn = p
+        dn, xn, zn, imn, tokn, hn, encn = p
         t1 = monotonic()
         accn = hn == dn["token_sha256"]
         meta = dict(stage=job["stage"], d0_key=d0["key"], key=dn["key"], variant=dn["variant"],
                     base_id=job["base_id"], family_index=job["family_index"], base_index=job["base_index"])
-        kr = dict(meta, T=len(xn), W=len(imn), x_sha256_ok=okx, token_sha256_sealed=dn["token_sha256"],
+        kr = dict(meta, T=len(xn), W=len(imn), x_sha256_ok=True, token_sha256_sealed=dn["token_sha256"],
                   token_sha256_replay=hn, token_accepted=accn, d0_token_accepted=acc0, encode_s=encn)
-        if len(xn) != len(x0) or not (okx and okx0):
-            kr["status"] = "input_mismatch" if not (okx and okx0) else "length_mismatch"
-            return [], [], kr
-        w_, c_, k_ = compare(meta, x0, xn, z0, zn, im0, imn, tok0, tokn, acc0, accn,
-                             job["injections"].get(dn["key"], []), d0["fallback"], dn["fallback"])
+        inj = job["injections"].get(dn["key"], [])
+        w_, c_, k_ = compare(meta, x0, xn, z0, zn, im0, imn, tok0, tokn, acc0, accn, inj, d0["fallback"],
+                             dn["fallback"])
+        if len(w_) != len(im0) or len(c_) < len(inj):
+            raise RuntimeError(f"{dn['key']}: {len(w_)} window rows for W={len(im0)}, {len(c_)} change rows "
+                               f"for {len(inj)} injections")
         kr.update(k_, compare_s=monotonic() - t1,
                   status="ok" if (acc0 and accn) else "token_hash_mismatch")
         return w_, c_, kr
 
     for dn in job["dns"]:
-        xn, okx = load_x(dn, inputs)
+        xn, why = load_x(dn, inputs)
+        if why:
+            raise InputError(f"{job['base_id']} {dn['key']} {dn['variant']}: {why}")
+        if len(xn) != len(x0):
+            raise InputError(f"{job['base_id']} {dn['key']} {dn['variant']}: length {len(xn)} != D0 {len(x0)}")
         t = monotonic()
         zn, imn, tokn = render_encode(old, xn, encoder)
         encn = monotonic() - t
         hn = P.sha(np.ascontiguousarray(tokn, dtype=np.float32).tobytes())
-        item = (dn, xn, okx, zn, imn, tokn, hn, encn)
+        item = (dn, xn, zn, imn, tokn, hn, encn)
         if pending is not None:
             w_, c_, k_ = pending.result() if cpu else pending
             wrows += w_; crows += c_; keyrows.append(k_)
@@ -354,15 +428,47 @@ def plan(stage):
         inj.setdefault(r["key"], []).append(dict(injection_id=r["injection_id"], kind=r["kind"], shape=r["shape"],
                                                  start=int(r["start"]), end=int(r["end"]),
                                                  event_ids="|".join(ev.get((r["key"], r["injection_id"]), []))))
+    dig, problems = {}, []
+    dig_path = syn / "digests.txt"
+    if dig_path.is_file():
+        for line in dig_path.read_text().splitlines():
+            parts = line.split("\t")
+            if len(parts) == 3 and parts[0] == "D":
+                dig[parts[1]] = parts[2]
+    else:
+        problems.append("digests.txt missing")
     bases = {}
     for r in man:
-        bases.setdefault(r["base_id"], {})[r["variant"]] = r
-    jobs, problems = [], []
-    for bid in sorted(bases, key=lambda b: (int(bases[b]["D0"]["family_index"]), int(bases[b]["D0"]["base_index"]))):
+        bases.setdefault(r["base_id"], {})
+        if r["variant"] in bases[r["base_id"]]:
+            problems.append(f"{r['base_id']}: duplicate {r['variant']}")
+        bases[r["base_id"]][r["variant"]] = r
+    if not bases:
+        problems.append("manifest has no D0..D7 rows")
+    jobs, checked = [], 0
+    for bid in sorted(bases, key=lambda b: (int(bases[b]["D0"]["family_index"]), int(bases[b]["D0"]["base_index"]))
+                      if "D0" in bases[b] else (1 << 30, 0)):
         vs = bases[bid]
         if set(vs) != {"D0", *VARIANTS}:
             problems.append(f"{bid}: variants {sorted(vs)}")
             continue
+        # inputs: every array exactly as generated (manifest and digests.txt), Dn length = D0, injections sane
+        for v in ("D0",) + VARIANTS:
+            r = vs[v]
+            x, why = load_x(r, inputs)
+            checked += 1
+            if why:
+                problems.append(f"{r['key']} {v}: {why}")
+            elif dig.get(r["key"]) != r["x_sha256"]:
+                problems.append(f"{r['key']} {v}: digests.txt {dig.get(r['key'])} != manifest x_sha256")
+            if v != "D0":
+                if r["T"] != vs["D0"]["T"]:
+                    problems.append(f"{r['key']} {v}: T {r['T']} != D0 T {vs['D0']['T']}")
+                ij = inj.get(r["key"], [])
+                if not ij:
+                    problems.append(f"{r['key']} {v}: no injections")
+                if any(not 0 <= q["start"] < q["end"] <= int(r["T"]) for q in ij):
+                    problems.append(f"{r['key']} {v}: injection outside [0,T)")
         ent = {}
         for v, r in vs.items():
             rel = f"diag/{stage}/{r['key']}.npz"
@@ -375,9 +481,101 @@ def plan(stage):
         jobs.append(dict(stage=stage, inputs=str(inputs), base_id=bid, family_index=int(vs["D0"]["family_index"]),
                          base_index=int(vs["D0"]["base_index"]), d0=ent["D0"], dns=[ent[v] for v in VARIANTS],
                          injections={ent[v]["key"]: inj.get(ent[v]["key"], []) for v in VARIANTS}))
-    return dict(seal=seal, seal_sha256=P.sha_file(seal_path), jobs=jobs, problems=problems,
+    return dict(seal=seal, seal_sha256=P.sha_file(seal_path), jobs=jobs, problems=problems, inputs_checked=checked,
                 manifest_sha256=P.sha_file(syn / "manifest.csv"),
+                digests_sha256=P.sha_file(dig_path) if dig_path.is_file() else None,
                 injections_sha256=P.sha_file(syn / "injections_D.csv"), events_sha256=P.sha_file(syn / "events_D.csv"))
+
+
+# ------------------------------------------------------------------ fail-closed verification of the tables
+def covering(a, b, W):
+    """Windows w (start 60w, length 240) that contain at least one sample of [a, b): interval arithmetic,
+    independent of affected()."""
+    return [w for w in range(W) if 60 * w < b and a < 60 * w + 240]
+
+
+def expected(job):
+    """Per Dn key of one base: W, window rows, change rows, windows with a change, injections."""
+    W = P.windows(int(job["d0"]["T"]))
+    out = {}
+    for dn in job["dns"]:
+        inj = job["injections"].get(dn["key"], [])
+        cov = [covering(q["start"], q["end"], W) for q in inj]
+        out[dn["key"]] = dict(W=W, windows=W, changes=sum(max(1, len(c)) for c in cov),
+                              with_change=len(set().union(*cov)) if cov else 0, injections=len(inj))
+    return out
+
+
+def verify(jobs, keys, wins, chg):
+    """Final tables (CSV string rows) against the plan. Returns (expected totals, failures). A token hash
+    mismatch alone is not a failure here (it is the TOKEN_HASH_MISMATCH status); everything else is."""
+    fail = []
+    exp, d0s = {}, {}
+    for j in jobs:
+        d0s[j["d0"]["key"]] = P.windows(int(j["d0"]["T"]))
+        exp.update(expected(j))
+    E = dict(bases=len(jobs), keys=len(d0s) + len(exp), windows=sum(e["windows"] for e in exp.values()),
+             changes=sum(e["changes"] for e in exp.values()),
+             windows_with_change=sum(e["with_change"] for e in exp.values()),
+             injections=sum(e["injections"] for e in exp.values()))
+    if not jobs:
+        fail.append("no bases")
+    for name, n in (("windows", E["windows"]), ("changes", E["changes"]), ("windows_with_change",
+                                                                            E["windows_with_change"])):
+        if jobs and n == 0:
+            fail.append(f"expected {name} is zero")
+    obs = dict(keys=len(keys), windows=len(wins), changes=len(chg),
+               windows_with_change=sum(r["has_change"] == "1" for r in wins))
+    for k, v in obs.items():
+        if v != E[k]:
+            fail.append(f"{k}: {v} rows, expected {E[k]}")
+    kc = Counter(r["key"] for r in keys)
+    want = set(d0s) | set(exp)
+    if set(kc) != want:
+        fail.append(f"key set: {len(want - set(kc))} missing, {len(set(kc) - want)} unexpected")
+    fail += [f"{k}: {n} key rows" for k, n in sorted(kc.items()) if n > 1]
+    wk, wc, wi = Counter(), Counter(), {}
+    for r in wins:
+        wk[r["key"]] += 1
+        wc[r["key"]] += r["has_change"] == "1"
+        wi.setdefault(r["key"], set()).add(r["window"])
+        if r["observable"] != r["token_accepted"]:
+            fail.append(f"{r['key']} w{r['window']}: observable {r['observable']} != token_accepted")
+    cc = Counter(r["key"] for r in chg)
+    for r in keys:
+        k = r["key"]
+        if r["x_sha256_ok"] != "1":
+            fail.append(f"{k}: x_sha256_ok {r['x_sha256_ok']!r}")
+        accepted = r["token_accepted"] == "1" and r["d0_token_accepted"] == "1"
+        if r["status"] not in ("ok", "token_hash_mismatch") or (r["status"] == "ok") != accepted:
+            fail.append(f"{k}: status {r['status']!r} with token_accepted {r['token_accepted']}/"
+                        f"{r['d0_token_accepted']}")
+        if k in d0s:
+            if r["variant"] != "D0" or r["W"] != str(d0s[k]):
+                fail.append(f"{k}: D0 row variant {r['variant']} W {r['W']}")
+            continue
+        e = exp.get(k)
+        if e is None:
+            continue
+        got = dict(W=r["W"], window_rows=wk[k], window_ids=wi.get(k, set()), change_rows=cc[k],
+                   with_change=wc[k], n_windows_with_change=r["n_windows_with_change"],
+                   n_injections=r["n_injections"], n_x_diff_outside_support=r["n_x_diff_outside_support"])
+        want_k = dict(W=str(e["W"]), window_rows=e["windows"], window_ids={str(w) for w in range(e["W"])},
+                      change_rows=e["changes"], with_change=e["with_change"],
+                      n_windows_with_change=str(e["with_change"]), n_injections=str(e["injections"]),
+                      n_x_diff_outside_support="0")
+        bad = sorted(f for f in got if got[f] != want_k[f])
+        if bad:
+            fail.append(f"{k}: " + ", ".join(f"{f} {got[f] if f != 'window_ids' else len(got[f])}"
+                                              f"!={want_k[f] if f != 'window_ids' else len(want_k[f])}"
+                                              for f in bad))
+        if r["n_x_diff"] in ("", "0"):
+            fail.append(f"{k}: Dn identical to D0 (n_x_diff {r['n_x_diff']!r})")
+    return E, fail
+
+
+def stage_status(fail, token_mismatch):
+    return "FAIL" if fail else "TOKEN_HASH_MISMATCH" if token_mismatch else "OK"
 
 
 def check_code(seal):
@@ -414,6 +612,7 @@ def worker(jobs, out_dir, conn):
                         gpu_reserved=torch.cuda.max_memory_reserved(0),
                         rss_peak_kb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                         mismatches=sum(not r["token_accepted"] for r in k),
+                        not_ok=sum(r["status"] != "ok" for r in k), rows=[len(w), len(c), len(k)],
                         encode_s=sum(r.get("encode_s") or 0 for r in k),
                         compare_s=sum(r.get("compare_s") or 0 for r in k))))
         except BaseException as exc:
@@ -426,7 +625,7 @@ def worker(jobs, out_dir, conn):
 def write_part(out, bid, w, c, k):
     parts = out / "parts"
     parts.mkdir(parents=True, exist_ok=True)
-    rec = {}
+    rec = {"audit_sha256": AUDIT_SHA}
     for name, cols, rows in (("windows", WIN_COLS, w), ("changes", CHG_COLS, c), ("keys", KEY_COLS, k)):
         p = parts / f"{bid}.{name}.csv"
         atomic(p, csv_bytes(cols, rows, header=False))
@@ -434,13 +633,28 @@ def write_part(out, bid, w, c, k):
     atomic(parts / f"{bid}.json", json.dumps(rec, sort_keys=True).encode())
 
 
+PART_NAMES = ("windows", "changes", "keys")
+
+
 def part_done(out, bid):
+    """Receipt present, written by this audit code, and all three part files as recorded."""
     j = out / "parts" / f"{bid}.json"
     if not j.exists():
         return False
-    rec = json.loads(j.read_text())
-    return all((out / "parts" / f"{bid}.{n}.csv").exists() and P.sha_file(out / "parts" / f"{bid}.{n}.csv") == h
-               for n, h in rec.items())
+    try:
+        rec = json.loads(j.read_text())
+    except ValueError:
+        return False
+    if not isinstance(rec, dict) or rec.get("audit_sha256") != AUDIT_SHA:
+        return False
+    return all(is_digest(rec.get(n)) and (out / "parts" / f"{bid}.{n}.csv").is_file()
+               and P.sha_file(out / "parts" / f"{bid}.{n}.csv") == rec[n] for n in PART_NAMES)
+
+
+def read_parts(out, jobs, name, cols):
+    """Concatenated part bodies (no header) and their rows as CSV string dicts."""
+    body = b"".join((out / "parts" / f"{j['base_id']}.{name}.csv").read_bytes() for j in jobs)
+    return body, list(csv.DictReader(io.StringIO(body.decode()), fieldnames=cols))
 
 
 def run_stage(stage, a, log):
@@ -448,8 +662,9 @@ def run_stage(stage, a, log):
     start = utc()
     pl = plan(stage)
     bad_code = check_code(pl["seal"])
-    if pl["problems"] or bad_code:
-        raise RuntimeError(f"{stage}: integrity problems {pl['problems'][:5]} code {bad_code}")
+    if pl["problems"] or bad_code or not pl["jobs"]:
+        raise RuntimeError(f"{stage}: {len(pl['problems'])} integrity problems {pl['problems'][:5]} code {bad_code} "
+                           f"bases {len(pl['jobs'])}")
     import torch
     cfg = pl["seal"]["config"]
     smi = subprocess.check_output(["nvidia-smi", "--query-gpu=name,driver_version", "--format=csv,noheader",
@@ -497,11 +712,18 @@ def run_stage(stage, a, log):
                 p.terminate()
         raise
     if a.limit:
-        log(event="partial", stage=stage, bases=len(jobs))
-        return
+        rows = {n: read_parts(out, jobs, n, cols)[1] for n, cols in (("windows", WIN_COLS), ("changes", CHG_COLS),
+                                                                       ("keys", KEY_COLS))}
+        E, fail = verify(jobs, rows["keys"], rows["windows"], rows["changes"])
+        tm = [r["key"] for r in rows["keys"] if r["token_accepted"] != "1"]
+        status = stage_status(fail, tm)
+        log(event="partial", stage=stage, bases=len(jobs), status=status, expected=E, n_failures=len(fail),
+            failures=fail[:MAX_FAILURES], token_mismatch=len(tm),
+            observed=dict(keys=len(rows["keys"]), windows=len(rows["windows"]), changes=len(rows["changes"])))
+        return status
     files, counts = {}, {}
     for name, cols in (("windows", WIN_COLS), ("changes", CHG_COLS), ("keys", KEY_COLS)):
-        body = b"".join((out / "parts" / f"{j['base_id']}.{name}.csv").read_bytes() for j in jobs)
+        body, _ = read_parts(out, jobs, name, cols)
         data = csv_bytes(cols, [], header=True) + body
         path = out / f"{name}.csv.gz"
         atomic(path, gz(data))
@@ -520,10 +742,16 @@ def run_stage(stage, a, log):
                   change_rows_unobservable=sum(r["observable"] == "0" for r in chg),
                   injections_tail_uncovered=sum("tail_uncovered" in r["flags"] for r in chg),
                   change_rows_pixel_invisible=sum("pixel_invisible" in r["flags"] for r in chg))
-    assert len({(r["key"], r["window"]) for r in wins}) == len(wins)
-    assert len({(r["key"], r["injection_id"], r["window"]) for r in chg}) == len(chg)
-    run = dict(stage=stage, utc_start=start, utc_end=utc(), command=sys.argv, status=(
-        "OK" if not counts["token_mismatch"] else "TOKEN_HASH_MISMATCH"),
+    E, fail = verify(jobs, keys, wins, chg)
+    if len({(r["key"], r["window"]) for r in wins}) != len(wins):
+        fail.append("duplicate (key, window) rows")
+    if len({(r["key"], r["injection_id"], r["window"]) for r in chg}) != len(chg):
+        fail.append("duplicate (key, injection_id, window) rows")
+    status = stage_status(fail, counts["token_mismatch"])
+    run = dict(stage=stage, utc_start=start, utc_end=utc(), command=sys.argv, status=status,
+               integrity=dict(expected=E, n_failures=len(fail), failures=fail[:MAX_FAILURES],
+                              inputs_checked=pl["inputs_checked"], digests_sha256=pl["digests_sha256"],
+                              x_digest="sha256(dtype.str + str(shape) + C-order bytes) = make_synth.sha"),
         seal_sha256=pl["seal_sha256"], manifest_sha256=pl["manifest_sha256"],
         injections_sha256=pl["injections_sha256"], events_sha256=pl["events_sha256"],
         code=dict(audit=P.sha_file(Path(__file__)), predict_frozen=P.sha_file(HERE / "predict.py"),
@@ -541,7 +769,9 @@ def run_stage(stage, a, log):
     atomic(out / "run.json", (json.dumps(run, indent=1, sort_keys=True) + "\n").encode())
     for f in list(files) + ["run.json"]:
         os.chmod(out / f, 0o400)
-    log(event="done", stage=stage, status=run["status"], **{k: v for k, v in counts.items() if k != "token_mismatch"})
+    log(event="done", stage=stage, status=status, expected=E, n_failures=len(fail), failures=fail[:MAX_FAILURES],
+        **{k: v for k, v in counts.items() if k != "token_mismatch"})
+    return status
 
 
 def main():
@@ -564,18 +794,28 @@ def main():
                 f.write(json.dumps(kw, sort_keys=True, default=str) + "\n")
         print(json.dumps(kw, sort_keys=True, default=str), flush=True)
 
+    statuses = {}
     for stage in a.stages:
         if not a.gpu:
             t = monotonic()
             pl = plan(stage)
             n = sum(1 + len(j["dns"]) for j in pl["jobs"])
             w = sum(P.windows(j["d0"]["T"]) * (1 + len(j["dns"])) for j in pl["jobs"])
+            E = verify(pl["jobs"], [], [], [])[0]
             bad = check_code(pl["seal"])
-            log(event="plan", stage=stage, bases=len(pl["jobs"]), series=n, windows=w,
-                problems=pl["problems"], code_mismatch=bad, seconds=round(monotonic() - t, 1),
+            statuses[stage] = "PLAN_OK" if not (pl["problems"] or bad or not pl["jobs"]) else "PLAN_FAIL"
+            log(event="plan", stage=stage, status=statuses[stage], bases=len(pl["jobs"]), series=n, windows=w,
+                inputs_checked=pl["inputs_checked"], expected_rows=E, n_problems=len(pl["problems"]),
+                problems=pl["problems"][:MAX_FAILURES], code_mismatch=bad, seconds=round(monotonic() - t, 1),
                 writes="nothing (add --gpu when authorised)")
             continue
-        run_stage(stage, a, log)
+        statuses[stage] = run_stage(stage, a, log)
+        if statuses[stage] == "FAIL":
+            break                                                 # fail closed: no further stage
+    good = {"PLAN_OK"} if not a.gpu else {"OK"}
+    if set(statuses) != set(a.stages) or not set(statuses.values()) <= good:
+        print(json.dumps(dict(exit=1, statuses=statuses)), file=sys.stderr, flush=True)
+        sys.exit(1)
 
 
 if __name__ == "__main__":
