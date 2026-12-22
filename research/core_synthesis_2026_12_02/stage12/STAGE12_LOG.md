@@ -916,3 +916,10 @@
 - U（Bi，檔案等權 VUS-PR）：U350 N0 0.520151 → C 0.533373，+1.322 pp [+0.304, +2.089]；U279 +1.155 pp [−0.120, +1.969]。作者 F1-max 兩表區間含 0；2–60 點標中 −1。V／F1／R／L：U350 過／不過／過／不過，U279 不過／不過／過／不過。誤報段 −182、outside −52,899。G 0.531450、S 0.522697 僅描述；VETime 0.567461 比 C 高 3.41 pp。
 - 偏離：凍結評分程式以 `itertuples()` 讀上一輪 N0 歷史，含連字號欄名被改名，60 列參考值空白使 `score_local.sh` 在判決前 exit 1；依欄名複核最大差 3.9e-16，原表保留、複核另存，再跑判決。第一次事後逐窗稽核作廢重跑。
 - 交付：[pre-release `s12-clip-context-v1-b95205d`](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-clip-context-v1-b95205d)，`clip_context_v1.zip` 55,499,467 bytes，`847af470…968e`，GitHub 摘要與重新下載相符。[PR 留言](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7934324116)。VLM 線（`b88c0550`）另行判定與發布。
+
+## 2026-12-22 VLM 平行 v1（計畫 `b88c0550`，實作 `fedc7007`）：`STOP_R`、`STOP_P`
+
+- [確認前凍結](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7935355273) `61e76350…b078`。N0 搭配原機離線 Qwen4-35B-A3B-FP8，DEV／確認 1,610／6,076 次圖片請求，零重試、零技術失敗。確認集 512 條，兩項獨立重播均確認停止。未執行 U，無排行榜成績。
+- R 合成 Bi VUS-PR 0.597026 → 0.641072，+4.405 pp [+3.638, +5.204]，FP 段 −65、outside −6,305、FN −10。唯一未過條件：2–60 點精確標中 426 → 424（得 2、失 4）。近背景對遠背景 −0.273 pp。V 有保護仍讓 9 件失去最後覆蓋，合成 `NOT_SAFE`，U `NOT_RUN`。
+- P 同加 864 點，新增命中短事件 61 件、落空 723 點，P-same 為 62／716，兩項均未過。原樣重問一致率 11/16，輪換 ID 後 10/16。
+- 驗包器將凍結檔的座標慣例字串誤判為位置資料，獨立驗包副本只對該檔完整雜湊及指定字串作例外，差異存於包內 `code/PACKAGING.md`。凍結程式未改。[預發布版](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vlm-parallel-v1-fedc7007) `vlm_parallel_v1.zip` 6,493,631 bytes，`7a3f8443…394e`，兩個資產均核對 GitHub 摘要與重新下載內容。[PR 留言](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7939201516)。
