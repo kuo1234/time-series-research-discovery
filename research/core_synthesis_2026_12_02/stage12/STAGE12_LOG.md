@@ -923,3 +923,10 @@
 - R 合成 Bi VUS-PR 0.597026 → 0.641072，+4.405 pp [+3.638, +5.204]，FP 段 −65、outside −6,305、FN −10。唯一未過條件：2–60 點精確標中 426 → 424（得 2、失 4）。近背景對遠背景 −0.273 pp。V 有保護仍讓 9 件失去最後覆蓋，合成 `NOT_SAFE`，U `NOT_RUN`。
 - P 同加 864 點，新增命中短事件 61 件、落空 723 點，P-same 為 62／716，兩項均未過。原樣重問一致率 11/16，輪換 ID 後 10/16。
 - 驗包器將凍結檔的座標慣例字串誤判為位置資料，獨立驗包副本只對該檔完整雜湊及指定字串作例外，差異存於包內 `code/PACKAGING.md`。凍結程式未改。[預發布版](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vlm-parallel-v1-fedc7007) `vlm_parallel_v1.zip` 6,493,631 bytes，`7a3f8443…394e`，兩個資產均核對 GitHub 摘要與重新下載內容。[PR 留言](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7939201516)。
+
+## 2026-12-22 VLM 平行 v2（計畫 `ebc827ce`，實作 `bc50abdb`）：`STOP_R2`、`Z PASS`、`STOP_G`、`L NOT_ELIGIBLE`
+
+- [確認前封存](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7947695109)。原機 Qwen4-35B-A3B-FP8，DEV／確認 3,776／11,623 次詢問。兩分割獨立重算一致，未跑 U。
+- 合成確認 Bi VUS-PR 0.554327 → 0.566701，+1.237 pp [0.819, 1.681]。R2-op FP −36、outside −10,163、FN +4，短事件精確得 0 失 2。固定額外峰／缺峰雙端正確 0/64、16/64。
+- 近距離可雙中 A／Z240／Z60 為 0／18／41。G 全錯仍批准 250/256，同額 1,908 點新中短事件 275，低於 Z-count 的 278。Z30_same 新中 340、落空 1,317，T5 重複 124（G 121），只作對照。
+- [預發布版](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vlm-parallel-v2-bc50abdb) `vlm_parallel_v2.zip` 9,321,748 bytes，`4fc184b4…59ad`。兩資產 GitHub 摘要與重下載內容相符。[PR 結案與偏離紀錄](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7955350263)。
