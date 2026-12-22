@@ -1,0 +1,4 @@
+set,deleted,deleted_FP,deleted_true,FP,outside,FN,lost_last_cover,lost_exact,one_lost_cover,two60_lost_cover,long_lost_cover,one_lost_exact,two60_lost_exact,long_lost_exact
+ctrl,643,626,17,3862,175321,318,19,8,8,11,0,2,6,0
+protected,643,635,8,3853,174807,308,9,5,2,7,0,1,4,0
+unprotected,860,836,24,3652,164514,328,29,16,3,26,0,1,15,0
