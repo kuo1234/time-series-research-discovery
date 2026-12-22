@@ -1,6 +1,6 @@
 # M2 的 P0～P3 多峰定位與動態拆段｜CPU 實驗計畫
 
-2026-12-22 · PR #123 · `m2-multipeak-cpu-v1` · **執行前規格，待原機實作與計算**
+2026-12-22 · PR #123 · `m2-multipeak-cpu-v1` · **執行前規格已封存** · [回傳審查與段外召回 01～05](review/README.md)
 
 [原機工作單](RUN.md) · [P0～P3 演算法](METHOD.md) · [計分與驗收](EVALUATION.md) · [回傳表與 ZIP](RETURN.md) · [固定參數](protocol.json) · [上一輪 CPU 審查](../m2_n0_cpu/review/README.md)
 
