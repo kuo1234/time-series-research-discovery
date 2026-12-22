@@ -1,0 +1,203 @@
+{
+ "G": {
+  "additionalProperties": false,
+  "properties": {
+   "anchor": {
+    "enum": [
+     "credible",
+     "ordinary",
+     "unsure"
+    ],
+    "type": "string"
+   },
+   "candidate": {
+    "enum": [
+     "supported",
+     "unsupported",
+     "unsure"
+    ],
+    "type": "string"
+   },
+   "gap": {
+    "enum": [
+     "returned",
+     "sustained",
+     "no_second",
+     "unsure"
+    ],
+    "type": "string"
+   }
+  },
+  "required": [
+   "anchor",
+   "gap",
+   "candidate"
+  ],
+  "type": "object"
+ },
+ "L": {
+  "1": {
+   "additionalProperties": false,
+   "properties": {
+    "choice": {
+     "enum": [
+      "b1",
+      "none",
+      "unsure"
+     ],
+     "type": "string"
+    },
+    "recovery": {
+     "enum": [
+      "yes",
+      "no",
+      "unsure"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "choice",
+    "recovery"
+   ],
+   "type": "object"
+  },
+  "2": {
+   "additionalProperties": false,
+   "properties": {
+    "choice": {
+     "enum": [
+      "b1",
+      "b2",
+      "none",
+      "unsure"
+     ],
+     "type": "string"
+    },
+    "recovery": {
+     "enum": [
+      "yes",
+      "no",
+      "unsure"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "choice",
+    "recovery"
+   ],
+   "type": "object"
+  },
+  "3": {
+   "additionalProperties": false,
+   "properties": {
+    "choice": {
+     "enum": [
+      "b1",
+      "b2",
+      "b3",
+      "none",
+      "unsure"
+     ],
+     "type": "string"
+    },
+    "recovery": {
+     "enum": [
+      "yes",
+      "no",
+      "unsure"
+     ],
+     "type": "string"
+    }
+   },
+   "required": [
+    "choice",
+    "recovery"
+   ],
+   "type": "object"
+  }
+ },
+ "R1": {
+  "additionalProperties": false,
+  "properties": {
+   "b1": {
+    "enum": [
+     "match",
+     "mismatch",
+     "unsure"
+    ],
+    "type": "string"
+   },
+   "b2": {
+    "enum": [
+     "match",
+     "mismatch",
+     "unsure"
+    ],
+    "type": "string"
+   },
+   "extra": {
+    "enum": [
+     "yes",
+     "no",
+     "unsure"
+    ],
+    "type": "string"
+   }
+  },
+  "required": [
+   "b1",
+   "b2",
+   "extra"
+  ],
+  "type": "object"
+ },
+ "R2": {
+  "additionalProperties": false,
+  "properties": {
+   "b1": {
+    "enum": [
+     "match",
+     "mismatch",
+     "unsure"
+    ],
+    "type": "string"
+   },
+   "b2": {
+    "enum": [
+     "match",
+     "mismatch",
+     "unsure"
+    ],
+    "type": "string"
+   },
+   "change": {
+    "enum": [
+     "same",
+     "missing",
+     "extra",
+     "displaced",
+     "sustained",
+     "unsure"
+    ],
+    "type": "string"
+   },
+   "context": {
+    "enum": [
+     "agree",
+     "conflict",
+     "unsure"
+    ],
+    "type": "string"
+   }
+  },
+  "required": [
+   "context",
+   "b1",
+   "b2",
+   "change"
+  ],
+  "type": "object"
+ }
+}
