@@ -1,6 +1,10 @@
 # M2 與原始 ViT4TS｜TSB-AD-U 的 CPU 補查計畫
 
-2026-12-22 · PR #123 · `m2-n0-cpu-v1` · **規格待原機實作及執行**
+2026-12-22 · PR #123 · `m2-n0-cpu-v1` · **原機已回傳，審查完成**
+
+> [CPU 補查詳細審查](review/README.md) · [外部核對與限制](review/AUDIT.md) · [配對區間](review/evidence/paired.csv)
+>
+> 以下保留執行前計畫。結果支持 M2 的 NONE 與 Bi 排名優勢。雙向作者 F1-max 僅在 U350 通過，正常點誤標與 U279 單點定位保護未通過。
 
 [原機工作單](RUN.md) · [統計方法與判定](METRICS.md) · [回傳檔案與 ZIP](RETURN.md) · [固定設定](protocol.json) · [M2 最終審查](../eva350_review/README.md) · [原方法歷史審查](../review/README.md)
 

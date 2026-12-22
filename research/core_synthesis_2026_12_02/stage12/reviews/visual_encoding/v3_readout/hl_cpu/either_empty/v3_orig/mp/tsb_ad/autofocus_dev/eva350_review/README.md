@@ -1,6 +1,6 @@
 # TSB-AD-U 最終 ViT 審查｜M2 通過，和原始 ViT4TS 相差多少？
 
-> [後續 CPU 補查計畫](../m2_n0_cpu/README.md)已整理 M2 對原始 ViT4TS 的配對區間、雙向 F1、誤報與逐事件驗收。這些補查待原機執行。
+> [後續 CPU 補查計畫](../m2_n0_cpu/README.md)已整理 M2 對原始 ViT4TS 的配對區間、雙向 F1、誤報與逐事件驗收。原機已回傳，請接續閱讀[補查審查與配對區間](../m2_n0_cpu/review/README.md)。本頁保留補查前的證據範圍。
 
 2026-12-22 · PR #123 · [受審留言 13:27 UTC 版本](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7939914567) · [正式結果四包](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-autofocus-eva350-c309fbe4) · [前次開發審查](../vit_review/README.md) · [核對程式](verify.py)
 
