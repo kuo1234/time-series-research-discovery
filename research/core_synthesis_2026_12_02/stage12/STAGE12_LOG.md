@@ -908,3 +908,11 @@
 - N6 改用公開標註資料：排行榜上的「FT」幾乎都是用檔頭正常段做無標籤微調，找不到用異常標籤訓練融合層會變好的證據；用 Tuning 標籤訓練屬同來源監督，超出規則明定的選參用途。不改只用合成資料的主線。
 - **定位**：本研究只和純凍結 CLIP（N0：CLIP ViT-B/16-plus-240，零訓練）比較，不參加排行榜上的數值比較。可借用的做法只留影像這一側：凍結 CLIP 嵌入上的近鄰新穎度、反事實合成訓練、另一種畫法、多尺度讀出、保留單路強訊號的融合。原始數值分支（短窗差分、多尺度統計 kNN 等）不採用。
 - 提醒：在這個定位下，N2 − N0 的 VUS-PR 在 U279 區間跨 0，作者 F1-max 兩表都跨 0，目前還不能說穩定勝過純凍結 CLIP。下一步計畫尚未立案。
+
+## 2026-12-22 純 CLIP 背景匹配 v1（計畫 `05350217`，實作 `b95205d`）：`NO_STABLE_DOUBLE_WIN`
+
+- 只和純凍結 CLIP（N0）比較。主方法 C＝`ctx_flank`，對照 G＝`ctx_center`、S＝`ctx_swap`；判決只看 C Bi 對 N0 Bi。程式存於 `clip_context_v1/code/`（凍結檔首次存檔 `e52e5c56`）。
+- 合成：開發集的 M 正確率飽和，確認前登記 v1.1，改比標準化分數差（[留言](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7918910388)）。確認集 M 兩方向通過；D 的 VUS-PR 0.1349 → 0.2066（+7.174 pp [6.344, 8.051]），PASS。等量警報下 outside 反增 8,366 點，僅診斷。
+- U（Bi，檔案等權 VUS-PR）：U350 N0 0.520151 → C 0.533373，+1.322 pp [+0.304, +2.089]；U279 +1.155 pp [−0.120, +1.969]。作者 F1-max 兩表區間含 0；2–60 點標中 −1。V／F1／R／L：U350 過／不過／過／不過，U279 不過／不過／過／不過。誤報段 −182、outside −52,899。G 0.531450、S 0.522697 僅描述；VETime 0.567461 比 C 高 3.41 pp。
+- 偏離：凍結評分程式以 `itertuples()` 讀上一輪 N0 歷史，含連字號欄名被改名，60 列參考值空白使 `score_local.sh` 在判決前 exit 1；依欄名複核最大差 3.9e-16，原表保留、複核另存，再跑判決。第一次事後逐窗稽核作廢重跑。
+- 交付：[pre-release `s12-clip-context-v1-b95205d`](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-clip-context-v1-b95205d)，`clip_context_v1.zip` 55,499,467 bytes，`847af470…968e`，GitHub 摘要與重新下載相符。[PR 留言](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7934324116)。VLM 線（`b88c0550`）另行判定與發布。
