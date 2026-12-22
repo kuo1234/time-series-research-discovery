@@ -1,5 +1,7 @@
 # TSB-AD-U 最終 ViT 審查｜M2 通過，和原始 ViT4TS 相差多少？
 
+> [後續 CPU 補查計畫](../m2_n0_cpu/README.md)已整理 M2 對原始 ViT4TS 的配對區間、雙向 F1、誤報與逐事件驗收。這些補查待原機執行。
+
 2026-12-22 · PR #123 · [受審留言 13:27 UTC 版本](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7939914567) · [正式結果四包](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-autofocus-eva350-c309fbe4) · [前次開發審查](../vit_review/README.md) · [核對程式](verify.py)
 
 **接受這次封存的探索性 PASS。建議將 M2 凍結為後續 ViT 排名基準，保留新 B0 做消融，停止搜尋新 ViT 設定。** 上次審查時尚未公開正式成績。這次 350 檔的 VUS-PR 為 **0.677520**，比同引擎 B0 高 **3.574 pp**，比同圖數 TTA 高 **3.018 pp**。排除 YAHOO 仍比 B0 高 2.801 pp。開發集增益高度集中於 YAHOO 的疑慮，在 Evaluation 已有較好的答案。
