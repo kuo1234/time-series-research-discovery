@@ -1,0 +1,3 @@
+A is an anchor that will be kept. It may be wrong. The other marks are possible additional positions inside the same bracketed alarm. Candidate IDs: {ids}.
+Look at the continuous close view between A and each candidate, then check the zooms. Is there evidence for another distinct departure separated by a visible return to the surrounding pattern? A shoulder of the same change, two edges of a sustained shift, and ordinary recurring peaks do not justify an extra mark.
+Choose at most one listed ID. Choose none if there is no distinct second departure. If the anchor, the gap or the image is ambiguous, choose unsure. Set recovery to yes only if a return is visible between A and the selected candidate. Return choice and recovery only.

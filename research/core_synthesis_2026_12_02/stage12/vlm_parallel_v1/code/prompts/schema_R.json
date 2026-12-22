@@ -1,0 +1,35 @@
+{
+ "type": "object",
+ "required": [
+  "b1",
+  "b2",
+  "extra"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "b1": {
+   "type": "string",
+   "enum": [
+    "match",
+    "mismatch",
+    "unsure"
+   ]
+  },
+  "b2": {
+   "type": "string",
+   "enum": [
+    "match",
+    "mismatch",
+    "unsure"
+   ]
+  },
+  "extra": {
+   "type": "string",
+   "enum": [
+    "yes",
+    "no",
+    "unsure"
+   ]
+  }
+ }
+}
