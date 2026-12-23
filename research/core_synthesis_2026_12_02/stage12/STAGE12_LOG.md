@@ -930,3 +930,10 @@
 - 合成確認 Bi VUS-PR 0.554327 → 0.566701，+1.237 pp [0.819, 1.681]。R2-op FP −36、outside −10,163、FN +4，短事件精確得 0 失 2。固定額外峰／缺峰雙端正確 0/64、16/64。
 - 近距離可雙中 A／Z240／Z60 為 0／18／41。G 全錯仍批准 250/256，同額 1,908 點新中短事件 275，低於 Z-count 的 278。Z30_same 新中 340、落空 1,317，T5 重複 124（G 121），只作對照。
 - [預發布版](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vlm-parallel-v2-bc50abdb) `vlm_parallel_v2.zip` 9,321,748 bytes，`4fc184b4…59ad`。兩資產 GitHub 摘要與重下載內容相符。[PR 結案與偏離紀錄](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7955350263)。
+
+## 2026-12-23 VLM 平行 v3（計畫 `013f3092`，實作 `9f1fdc4c`）：L3、G3、R3 皆 `STOP_PILOT`
+
+- 16 張新底圖 864 題，技術失敗 0，提示與門檻未改。LOCK、HIST512、U350／U279、J3 未執行，無新分數，維持 M2-P0。
+- L3 五槽精確 36/80，錯誤偏向中央槽；負例誤選 16/48。G3 配對 1/64，間隔 1、4、12 的恢復圖與持續圖全答 JOINED。R3 額外峰 4/16、缺峰 15/16，空圖誤動作 12/16。由送出圖的像素反推 288 張，與標準答案零不符。
+- HIST512 N0 與 U 的 M2、N0 重建核對通過，37 個公布數字全部重現。
+- [預發布版](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vlm-parallel-v3-9f1fdc4c) `vlm_parallel_v3.zip` 574,687 bytes，`a0933d81…9f6b`，遠端摘要與重下載相符。[PR 結案](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7993874069)。
