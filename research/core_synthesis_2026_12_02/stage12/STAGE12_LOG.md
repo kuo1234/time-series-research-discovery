@@ -937,3 +937,10 @@
 - L3 五槽精確 36/80，錯誤偏向中央槽；負例誤選 16/48。G3 配對 1/64，間隔 1、4、12 的恢復圖與持續圖全答 JOINED。R3 額外峰 4/16、缺峰 15/16，空圖誤動作 12/16。由送出圖的像素反推 288 張，與標準答案零不符。
 - HIST512 N0 與 U 的 M2、N0 重建核對通過，37 個公布數字全部重現。
 - [預發布版](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vlm-parallel-v3-9f1fdc4c) `vlm_parallel_v3.zip` 574,687 bytes，`a0933d81…9f6b`，遠端摘要與重下載相符。[PR 結案](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7993874069)。
+
+## 2026-12-23 VLM 平行 v4（計畫與執行 `15b85000`，未改碼）：`STOP_SCREEN`
+
+- 16 張新底圖，邏輯 7,872 題、實送 7,375 次，技術失敗 0，送題 78 分鐘。13 種讀法全未過，CHECK 未執行，無新分數，維持 M2-P0。
+- RO（問哪一列不同）只有空圖一項未過：額外峰 13/16、缺峰 15/16、衝突誤動作 0/64。同批 RP 額外峰 4/16。
+- LZ、LG（只留局部圖）五槽 80/80、負例 1/48，但窗外誤選 28/64、22/64，雙峰 8/16、6/16。G 三組配對 2/64、0/64、0/64。
+- 以上未經新底圖確認，不算通過。[預發布版](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vlm-parallel-v4-15b85000) `vlm_parallel_v4_results.zip` 5,213,256 bytes，`c2a5a67e…3349`，遠端摘要與重下載相符。[PR 回報](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7997960115)。
