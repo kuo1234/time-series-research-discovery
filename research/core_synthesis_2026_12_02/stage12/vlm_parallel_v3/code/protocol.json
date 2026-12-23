@@ -1,0 +1,303 @@
+{
+  "id": "s12-vlm-parallel-v3",
+  "status": "planned_lab_only",
+  "scope": "offline_frozen_visual_inputs",
+  "pr": 123,
+  "base_commit": "d68174ade817dc0957aa936caedee5f124ed3e46",
+  "history": {
+    "release": "s12-vlm-parallel-v2-bc50abdb",
+    "zip_sha256": "4fc184b48e7d2aec2e23b0383051b4d2a414c80840312155709962307f2459ad",
+    "code": "bc50abdb5394c8fe2041f529705239c9bd66ecb0",
+    "status": [
+      "STOP_R2",
+      "Z_PASS",
+      "STOP_G",
+      "L_NOT_ELIGIBLE"
+    ]
+  },
+  "model": {
+    "name": "Qwen/Qwen4-35B-A3B-FP8",
+    "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+    "vllm": "0.1.dev26393+gf247de72b",
+    "image": "sha256:b20a53a612d55298b1c4fe27af64c9e41216928120adce6166129fbd0cfb56a2",
+    "local_only": true,
+    "train": false,
+    "new_vit_encoding": false,
+    "thinking": false,
+    "speculative": false,
+    "images": 1,
+    "history": false,
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 26011,
+    "n": 1,
+    "max_tokens": 96,
+    "stream": false,
+    "timeout_s": 600,
+    "retry_without_http_only": 1,
+    "max_concurrency": 8
+  },
+  "display": {
+    "width": 1344,
+    "height": 1008,
+    "y": [
+      -0.1,
+      1.1
+    ],
+    "views": 2,
+    "mapping_salt": 6233101,
+    "control_salt": 6233102
+  },
+  "stages": [
+    {
+      "name": "PILOT",
+      "root": 6233201,
+      "families": 4,
+      "bases_per_family": 4
+    },
+    {
+      "name": "LOCK",
+      "root": 6233202,
+      "families": 4,
+      "bases_per_family": 16
+    },
+    {
+      "name": "HIST512",
+      "frontend": "N0",
+      "directions": [
+        "Bi"
+      ],
+      "files": 512,
+      "ranking_files": 448,
+      "exposed": true
+    },
+    {
+      "name": "U350",
+      "frontend": "M2",
+      "reference": "N0",
+      "reference_vlm": false,
+      "directions": [
+        "Bi",
+        "CAP240"
+      ],
+      "files": 350,
+      "sources": 23,
+      "subsets": {
+        "U279": 21
+      },
+      "exposed": true
+    }
+  ],
+  "max_requests": {
+    "columns": [
+      "L3",
+      "G3",
+      "R3"
+    ],
+    "smoke": [
+      8,
+      8,
+      8
+    ],
+    "PILOT": [
+      288,
+      352,
+      224
+    ],
+    "LOCK": [
+      1152,
+      1408,
+      896
+    ],
+    "HIST512": [
+      4096,
+      4096,
+      8192
+    ],
+    "U350": [
+      5600,
+      5600,
+      5600
+    ],
+    "total_excluding_transport_retries": 37528
+  },
+  "tasks": {
+    "L3": {
+      "priority": 1,
+      "user": "prompts/L3.txt",
+      "segments": 4,
+      "window": 5,
+      "max_move": 2,
+      "views": [
+        181,
+        41,
+        13
+      ],
+      "label_left_rotation": 2,
+      "abstain": "keep_original",
+      "primary": "exact_short_per_event"
+    },
+    "G3": {
+      "user": "prompts/G3.txt",
+      "segments": 4,
+      "HIST512": "v2_Z60_first",
+      "U350": "M2_P1_first_legal_of_three",
+      "distance_hist": [
+        2,
+        96
+      ],
+      "distance_u": [
+        2,
+        64
+      ],
+      "second_view": "mirror",
+      "only_add_on": [
+        "TWO",
+        "TWO"
+      ],
+      "max_added_per_segment": 1,
+      "primary": "exact_short_at_matched_count"
+    },
+    "R3": {
+      "user": "prompts/R3.txt",
+      "tile": 60,
+      "context": 60,
+      "tiles_max": 8,
+      "top": 4,
+      "per_remaining_half": 2,
+      "reference_count": 2,
+      "tile_salt": 62101,
+      "rows_left_rotation": 1,
+      "agree_action": {
+        "12": 1,
+        "ALL": -1,
+        "default": 0
+      },
+      "smoothing_before_edit": true,
+      "scale_std": 0.5,
+      "taper": 8,
+      "threshold": "recompute",
+      "primary": [
+        "VUS-PR",
+        "author_F1max"
+      ]
+    },
+    "J3": {
+      "new_calls": 0,
+      "keep_local_only_if_identical_bounds": true,
+      "min_point_distance": 2,
+      "primary": "R3 plus all HIST512 eligible localization arms"
+    }
+  },
+  "limits": {
+    "max_technical_failure": 0.01,
+    "blank_danger": {
+      "PILOT": 0.1,
+      "LOCK": 0.05
+    },
+    "PILOT": {
+      "L3": {
+        "min_exact": 0.6,
+        "min_slot": 0.4,
+        "max_negative_choice": 0.2
+      },
+      "G3": {
+        "min_pair": 0.4,
+        "min_g1_4_combined": 0.25,
+        "max_false_combined": 0.15
+      },
+      "R3": {
+        "min_each_pair": 0.5,
+        "max_conflict_move": 0.2
+      }
+    },
+    "LOCK": {
+      "L3": {
+        "min_exact": 0.75,
+        "min_slot": 0.6,
+        "min_polarity": 0.65,
+        "max_negative_choice": 0.1
+      },
+      "G3": {
+        "min_pair": 0.6,
+        "min_each_g1_4": 0.4,
+        "max_sustained_add": 0.1,
+        "max_each_wrong_ordinary": 0.1
+      },
+      "R3": {
+        "min_each_pair": 0.65,
+        "max_conflict_move": 0.1,
+        "min_conflict_relation": 0.6
+      }
+    },
+    "HIST512": {
+      "L3": {
+        "min_moves": 32,
+        "min_gain_multiple_of_loss": 2
+      },
+      "G3": {
+        "min_additions": 32,
+        "min_variable_files": 16,
+        "min_near_both": 34
+      },
+      "R3": {
+        "min_changed_files": 32,
+        "min_each_direction_tiles": 16
+      }
+    },
+    "all_additional_gates": "EVALUATION.md",
+    "probe_gates": "PROBES.md"
+  },
+  "evaluation": {
+    "first_alpha": 0.1,
+    "alphas": [
+      0.1,
+      0.01,
+      0.001
+    ],
+    "main_direction": "Bi",
+    "short_max": 60,
+    "gap_bins": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        16,
+        59
+      ],
+      [
+        60,
+        239
+      ]
+    ],
+    "control_reps": 20,
+    "tsb_commit": "2d7471eb05d94061bdb5ffbbc38741201124e9e9",
+    "thresholds": 250,
+    "paired_draws": 10000,
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "seeds": {
+      "fixed": 6233301,
+      "HIST512": 6233302,
+      "U350": 4218402,
+      "U279": 4218402
+    },
+    "u_stable_requires_all_four_cells": true,
+    "stable_requires_drop_one": true
+  },
+  "return_files": [
+    "vlm_parallel_v3.zip",
+    "vlm_parallel_v3.zip.sha256"
+  ]
+}
