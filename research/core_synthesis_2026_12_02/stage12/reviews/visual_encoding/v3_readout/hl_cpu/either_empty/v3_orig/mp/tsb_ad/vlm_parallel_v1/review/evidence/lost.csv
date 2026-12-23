@@ -1,0 +1,7 @@
+unit,variant,event_id,width,reason,distance,up_overlap,down_overlap,up_only_exact,down_only_exact,tiles_up,tiles_down,drift,new_unqueued_points,oldq_short,N0_short,R_short
+0:6,T6,2,1,peak_moved,153,0,0,1,0,0,7,-0.00023991984693880197,40,1,1,0
+1:0,T7,2,7,peak_moved,49,0,0,1,0,0,7,-0.000866999500543697,51,1,1,1
+0:2,T6,0,240,peak_moved,1,1,0,0,1,2,5,0.00015076519991927273,0,0,0,0
+1:12,T7,2,7,peak_moved,44,0,0,1,0,0,8,-0.0010707869682322485,71,2,2,0
+1:12,T7,3,7,peak_moved,44,0,0,1,0,0,8,-0.0010707869682322485,71,2,2,0
+1:4,T7,1,7,peak_moved,45,0,0,1,0,0,7,-0.001467637674998426,96,1,1,0

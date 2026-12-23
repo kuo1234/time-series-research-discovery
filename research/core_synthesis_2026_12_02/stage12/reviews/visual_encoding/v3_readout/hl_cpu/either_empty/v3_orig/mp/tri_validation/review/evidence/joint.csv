@@ -1,0 +1,114 @@
+scope,arm,direction,policy,ref,ref_direction,ref_policy,test,primary,alpha,numeric_status,eligible_independent,claim_status,gap,values
+S,A+B,Bi,raw,A,Bi,raw,stable_F1,False,0.001,PASS,True,PASS,,"{""S4"": 10.018344370605323, ""S5"": 11.248878197775491, ""S6"": 10.91374396275589, ""delta"": 10.691413474859651, ""low"": 6.883499996097358, ""drop_min"": 8.064845134929937, ""pair_low"": 8.732336220510494}"
+R_NEW,A+B,Bi,raw,A,Bi,raw,stable_F1,False,0.001,NOT_RUN,False,NOT_RUN,fewer than four event groups,NA
+S,A+B,Bi,raw,A,Bi,raw,stable_F1,False,0.01,PASS,True,PASS,,"{""S4"": 8.548202136284807, ""S5"": 7.531893283538244, ""S6"": 11.365360518904906, ""delta"": 9.185953807628813, ""low"": 5.825920244829421, ""drop_min"": 7.183016491317248, ""pair_low"": 7.935881380135451}"
+R_NEW,A+B,Bi,raw,A,Bi,raw,stable_F1,False,0.01,NOT_RUN,False,NOT_RUN,fewer than four event groups,NA
+S,A+B,Bi,raw,A,Bi,raw,stable_F1,False,0.1,PASS,True,PASS,,"{""S4"": 3.3562363677403173, ""S5"": 3.0856659726346667, ""S6"": 3.295087946848454, ""delta"": 3.258153994630649, ""low"": 1.8601302670270519, ""drop_min"": 2.5518424310837804, ""pair_low"": 2.8399515481919626}"
+R_NEW,A+B,Bi,raw,A,Bi,raw,stable_F1,False,0.1,NOT_RUN,False,NOT_RUN,fewer than four event groups,NA
+S,A+B,Bi,raw,A,Bi,raw,stable_F1,True,max,PASS,True,PASS,,"{""S4"": 10.018344370605323, ""S5"": 11.248878197775491, ""S6"": 10.91374396275589, ""delta"": 10.691413474859651, ""low"": 6.883499996097358, ""drop_min"": 8.064845134929937, ""pair_low"": 8.732336220510494}"
+R_NEW,A+B,Bi,raw,A,Bi,raw,stable_F1,True,max,NOT_RUN,False,NOT_RUN,fewer than four event groups,NA
+S+R,A+B,Bi,raw,A,Bi,raw,cross_domain,True,max,INSUFFICIENT,False,INSUFFICIENT,fewer than four event groups,NA
+S,A+B,Bi,raw,A+D000,Bi,raw,stable_F1,False,0.001,PASS,True,PASS,,"{""S4"": 3.1229366357534105, ""S5"": 3.1689629138148723, ""S6"": 1.4948022950436344, ""delta"": 2.569606313528112, ""low"": 1.764028494179813, ""drop_min"": 2.3874655398899343, ""pair_low"": 0.9661177317400158}"
+S,A+B,Bi,raw,A+D000,Bi,raw,stable_F1,False,0.01,PASS,True,PASS,,"{""S4"": 4.4645868009820955, ""S5"": 3.678646189191986, ""S6"": 4.291767733663868, ""delta"": 4.154103483617203, ""low"": 3.3918002746059703, ""drop_min"": 3.8445503312438283, ""pair_low"": 3.0200186107926235}"
+S,A+B,Bi,raw,A+D000,Bi,raw,stable_F1,False,0.1,PASS,True,PASS,,"{""S4"": 1.170159252232575, ""S5"": 1.2674488875969763, ""S6"": 1.6566569320248061, ""delta"": 1.367805050500434, ""low"": 0.3548837982046811, ""drop_min"": 0.87581999226795, ""pair_low"": 1.0224775658630054}"
+S,A+B,Bi,raw,A+D000,Bi,raw,stable_F1,False,max,PASS,True,PASS,,"{""S4"": 3.1229366357534105, ""S5"": 3.1689629138148723, ""S6"": 1.4948022950436344, ""delta"": 2.569606313528112, ""low"": 1.764028494179813, ""drop_min"": 2.3874655398899343, ""pair_low"": 0.9661177317400158}"
+S,A+D000,Bi,raw,A,Bi,raw,stable_F1,False,0.001,PASS,True,PASS,,"{""S4"": 6.895407734851913, ""S5"": 8.07991528396062, ""S6"": 9.418941667712254, ""delta"": 8.121807161331537, ""low"": 3.9103702917998944, ""drop_min"": 5.092293675666726, ""pair_low"": 6.256376575549501}"
+S,A+D000,Bi,raw,A,Bi,raw,stable_F1,False,0.01,PASS,True,PASS,,"{""S4"": 4.083615335302713, ""S5"": 3.8532470943462585, ""S6"": 7.073592785241038, ""delta"": 5.031850324011611, ""low"": 1.540052515347165, ""drop_min"": 3.3384661600734202, ""pair_low"": 3.8842880501097743}"
+S,A+D000,Bi,raw,A,Bi,raw,stable_F1,False,0.1,PASS,True,PASS,,"{""S4"": 2.186077115507743, ""S5"": 1.8182170850376909, ""S6"": 1.6384310148236476, ""delta"": 1.8903489441302153, ""low"": 0.4773764669444333, ""drop_min"": 1.2345297911385187, ""pair_low"": 1.5138946004711882}"
+S,A+D000,Bi,raw,A,Bi,raw,stable_F1,False,max,PASS,True,PASS,,"{""S4"": 6.895407734851913, ""S5"": 8.07991528396062, ""S6"": 9.418941667712254, ""delta"": 8.121807161331537, ""low"": 3.9103702917998944, ""drop_min"": 5.092293675666726, ""pair_low"": 6.256376575549501}"
+CLOSE,A,Bi,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,False,PASS,long trade-off,"[[75.0, 67.0, -23.0], [16, 23, 6]]"
+CLOSE,A,Bi,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,False,PASS,long trade-off,"[[86.0, 71.0, -35.0], [8, 28, 8]]"
+CLOSE,A,F,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,False,PASS,long trade-off,"[[79.0, 67.0, -18.0], [13, 21, 4]]"
+CLOSE,A,F,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,False,PASS,long trade-off,"[[89.0, 74.0, -31.0], [6, 31, 7]]"
+CLOSE,A+B,Bi,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,False,PASS,long trade-off,"[[70.0, 68.0, -23.0], [10, 29, 7]]"
+CLOSE,A+B,Bi,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,False,PASS,long trade-off,"[[90.0, 71.0, -34.0], [9, 35, 10]]"
+CLOSE,A+B,F,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,False,PASS,long trade-off,"[[76.0, 70.0, -13.0], [9, 31, 3]]"
+CLOSE,A+B,F,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,False,PASS,long trade-off,"[[91.0, 70.0, -36.0], [4, 34, 11]]"
+CLOSE,A+D000,Bi,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,False,PASS,long trade-off,"[[72.0, 67.0, -27.0], [14, 28, 3]]"
+CLOSE,A+D000,Bi,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,False,PASS,long trade-off,"[[86.0, 71.0, -34.0], [5, 28, 8]]"
+CLOSE,A+D000,F,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,False,PASS,long trade-off,"[[72.0, 73.0, -10.0], [10, 28, 6]]"
+CLOSE,A+D000,F,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,False,PASS,long trade-off,"[[87.0, 70.0, -37.0], [7, 31, 6]]"
+CLOSE,A+D111,Bi,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,False,PASS,long trade-off,"[[63.0, 69.0, -19.0], [14, 31, 9]]"
+CLOSE,A+D111,Bi,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,False,PASS,long trade-off,"[[87.0, 70.0, -36.0], [3, 29, 10]]"
+CLOSE,A+D111,F,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,False,PASS,long trade-off,"[[78.0, 71.0, -12.0], [14, 27, 5]]"
+CLOSE,A+D111,F,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,False,PASS,long trade-off,"[[91.0, 72.0, -36.0], [6, 28, 7]]"
+S,A,Bi,cal95,A,NA,raw,cal95_each_T,False,0.1,FAIL,True,FAIL,1440,NA
+S,A,F,cal95,A,NA,raw,cal95_each_T,False,0.1,PASS,True,PASS,,NA
+S,A,Bi,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,True,PASS,long trade-off,"[[29.0, 132.0, -12.0], [6, 64, 1]]"
+S,A,Bi,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,True,PASS,long trade-off,"[[32.0, 152.0, -20.0], [8, 84, 0]]"
+S,A,F,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,True,PASS,long trade-off,"[[27.0, 136.0, -7.0], [5, 60, -2]]"
+S,A,F,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,True,PASS,long trade-off,"[[31.0, 150.0, -16.0], [7, 85, 1]]"
+S,A+B,Bi,cal95,A,NA,raw,cal95_each_T,False,0.1,FAIL,True,FAIL,1440;2880;5760,NA
+S,A+B,F,cal95,A,NA,raw,cal95_each_T,False,0.1,FAIL,True,FAIL,1440;2880;5760,NA
+S,A+B,Bi,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,True,PASS,long trade-off,"[[31.0, 151.0, -18.0], [6, 75, 4]]"
+S,A+B,Bi,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,True,PASS,long trade-off,"[[36.0, 157.0, -22.0], [11, 94, 5]]"
+S,A+B,F,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,True,PASS,long trade-off,"[[32.0, 150.0, -11.0], [6, 66, -4]]"
+S,A+B,F,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,True,PASS,long trade-off,"[[35.0, 151.0, -22.0], [10, 93, 4]]"
+S,A+D000,Bi,cal95,A,NA,raw,cal95_each_T,False,0.1,FAIL,True,FAIL,1440;2880;5760,NA
+S,A+D000,F,cal95,A,NA,raw,cal95_each_T,False,0.1,FAIL,True,FAIL,1440;2880,NA
+S,A+D000,Bi,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,True,PASS,long trade-off,"[[31.0, 143.0, -14.0], [5, 67, -1]]"
+S,A+D000,Bi,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,True,PASS,long trade-off,"[[34.0, 154.0, -20.0], [10, 91, 5]]"
+S,A+D000,F,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,True,PASS,long trade-off,"[[31.0, 139.0, -11.0], [6, 67, -5]]"
+S,A+D000,F,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,True,PASS,long trade-off,"[[35.0, 149.0, -20.0], [9, 90, 5]]"
+S,A+D111,Bi,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,True,PASS,long trade-off,"[[28.0, 142.0, -11.0], [5, 76, 6]]"
+S,A+D111,Bi,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,True,PASS,long trade-off,"[[37.0, 158.0, -20.0], [10, 91, 5]]"
+S,A+D111,F,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,True,PASS,long trade-off,"[[30.0, 148.0, -9.0], [7, 65, -3]]"
+S,A+D111,F,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,True,PASS,long trade-off,"[[34.0, 152.0, -22.0], [8, 87, 3]]"
+CLOSE_near,A,Bi,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,False,PASS,long trade-off,"[[37.0, 27.0, -17.0], [6, 13, 4]]"
+CLOSE_near,A,Bi,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,False,PASS,long trade-off,"[[38.0, 31.0, -25.0], [6, 15, 7]]"
+CLOSE_near,A,F,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,False,PASS,long trade-off,"[[39.0, 28.0, -11.0], [4, 11, 5]]"
+CLOSE_near,A,F,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,False,PASS,long trade-off,"[[39.0, 31.0, -25.0], [7, 16, 5]]"
+CLOSE_near,A+B,Bi,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,False,PASS,long trade-off,"[[37.0, 29.0, -17.0], [2, 14, 6]]"
+CLOSE_near,A+B,Bi,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,False,PASS,long trade-off,"[[40.0, 29.0, -25.0], [4, 16, 6]]"
+CLOSE_near,A+B,F,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,False,PASS,long trade-off,"[[36.0, 29.0, -12.0], [3, 15, 2]]"
+CLOSE_near,A+B,F,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,False,PASS,long trade-off,"[[40.0, 29.0, -27.0], [3, 16, 6]]"
+CLOSE_near,A+D000,Bi,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,False,PASS,long trade-off,"[[38.0, 29.0, -22.0], [2, 15, 4]]"
+CLOSE_near,A+D000,Bi,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,False,PASS,long trade-off,"[[40.0, 29.0, -25.0], [5, 14, 6]]"
+CLOSE_near,A+D000,F,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,False,PASS,long trade-off,"[[36.0, 31.0, -13.0], [2, 15, 5]]"
+CLOSE_near,A+D000,F,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,False,PASS,long trade-off,"[[40.0, 29.0, -26.0], [6, 16, 6]]"
+CLOSE_near,A+D111,Bi,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,False,PASS,long trade-off,"[[33.0, 29.0, -17.0], [3, 13, 5]]"
+CLOSE_near,A+D111,Bi,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,False,PASS,long trade-off,"[[39.0, 29.0, -28.0], [3, 15, 7]]"
+CLOSE_near,A+D111,F,raw,A,NA,raw,fixed_mask_location,False,0.001,PASS,False,PASS,long trade-off,"[[38.0, 29.0, -9.0], [4, 15, 5]]"
+CLOSE_near,A+D111,F,raw,A,NA,raw,fixed_mask_location,False,0.1,PASS,False,PASS,long trade-off,"[[40.0, 31.0, -26.0], [6, 15, 6]]"
+S+CLOSE,A,F,raw,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,S_orig_risk;CLOSE_orig_risk;max;0.1,NA
+S+CLOSE,A,F,weak,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,S_orig_short;S_orig_risk;S_A3P_short;S_parent_short;S_parent_risk;CLOSE_orig_short;CLOSE_orig_risk;CLOSE_A3P_short;CLOSE_parent_short;CLOSE_parent_risk;max,NA
+S+CLOSE,A,F,guard,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,S_orig_short;S_orig_risk;S_A3P_short;S_parent_short;S_parent_risk;CLOSE_orig_short;CLOSE_orig_risk;CLOSE_A3P_short;CLOSE_parent_short;CLOSE_parent_risk;max,NA
+S+CLOSE,A,F,quota,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,S_orig_short;S_orig_risk;S_A3P_short;S_parent_short;S_parent_risk;CLOSE_orig_short;CLOSE_orig_risk;CLOSE_A3P_short;CLOSE_parent_short;CLOSE_parent_risk;CLOSE_near_orig_short;CLOSE_near_A3P_short;CLOSE_near_parent_short;max,NA
+S+CLOSE,A,Bi,raw,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,S_orig_risk;CLOSE_orig_risk;max;0.1,NA
+S+CLOSE,A,Bi,weak,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,S_orig_short;S_orig_risk;S_A3P_short;S_parent_short;S_parent_risk;CLOSE_orig_short;CLOSE_orig_risk;CLOSE_A3P_short;CLOSE_parent_short;CLOSE_parent_risk;max,NA
+S+CLOSE,A,Bi,guard,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,S_orig_short;S_orig_risk;S_A3P_short;S_parent_short;S_parent_risk;CLOSE_orig_short;CLOSE_orig_risk;CLOSE_A3P_short;CLOSE_parent_short;CLOSE_parent_risk;max,NA
+S+CLOSE,A,Bi,quota,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,S_orig_short;S_orig_risk;S_A3P_short;S_parent_short;S_parent_risk;CLOSE_orig_short;CLOSE_orig_risk;CLOSE_A3P_short;CLOSE_parent_short;CLOSE_parent_risk;CLOSE_near_orig_short;CLOSE_near_A3P_short;CLOSE_near_parent_short;max,NA
+S+CLOSE,A+B,F,raw,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,CLOSE_orig_risk;CLOSE_A3P_short,NA
+S+CLOSE,A+B,F,weak,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,S_parent_short;S_parent_risk;S_same_policy_risk;CLOSE_A3P_short;CLOSE_parent_short;CLOSE_parent_risk;CLOSE_same_policy_short;CLOSE_same_policy_risk;CLOSE_near_parent_short,NA
+S+CLOSE,A+B,F,guard,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,S_parent_short;S_parent_risk;S_same_policy_risk;CLOSE_A3P_short;CLOSE_parent_short;CLOSE_parent_risk;CLOSE_same_policy_short;CLOSE_same_policy_risk,NA
+S+CLOSE,A+B,F,quota,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,S_parent_short;S_parent_risk;S_same_policy_risk;CLOSE_A3P_short;CLOSE_parent_short;CLOSE_parent_risk;CLOSE_same_policy_risk;CLOSE_near_parent_short,NA
+S+CLOSE,A+B,Bi,raw,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,CLOSE_orig_risk,NA
+S+CLOSE,A+B,Bi,weak,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,S_A3P_short;S_parent_short;S_parent_risk;S_same_policy_risk;CLOSE_parent_short;CLOSE_parent_risk;CLOSE_same_policy_risk;CLOSE_near_parent_short,NA
+S+CLOSE,A+B,Bi,guard,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,S_parent_risk;S_same_policy_risk;CLOSE_parent_short;CLOSE_parent_risk;CLOSE_same_policy_risk,NA
+S+CLOSE,A+B,Bi,quota,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,S_parent_short;S_parent_risk;S_same_policy_risk;CLOSE_parent_short;CLOSE_parent_risk;CLOSE_same_policy_risk;CLOSE_near_parent_short,NA
+S+CLOSE,A+D000,F,raw,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,CLOSE_A3P_short,NA
+S+CLOSE,A+D000,F,weak,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,S_parent_short;S_parent_risk;S_same_policy_risk;CLOSE_A3P_short;CLOSE_parent_short;CLOSE_parent_risk;CLOSE_same_policy_short;CLOSE_same_policy_risk,NA
+S+CLOSE,A+D000,F,guard,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,S_parent_short;S_parent_risk;S_same_policy_risk;CLOSE_A3P_short;CLOSE_parent_short;CLOSE_parent_risk;CLOSE_same_policy_short;CLOSE_same_policy_risk,NA
+S+CLOSE,A+D000,F,quota,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,S_parent_short;S_parent_risk;S_same_policy_risk;CLOSE_A3P_short;CLOSE_parent_short;CLOSE_parent_risk;CLOSE_same_policy_short;CLOSE_same_policy_risk;CLOSE_near_A3P_short;CLOSE_near_parent_short;CLOSE_near_same_policy_short,NA
+S+CLOSE,A+D000,Bi,raw,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,CLOSE_near_A3P_short,NA
+S+CLOSE,A+D000,Bi,weak,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,S_A3P_short;S_parent_short;S_parent_risk;S_same_policy_risk;CLOSE_parent_short;CLOSE_parent_risk;CLOSE_same_policy_risk;CLOSE_near_A3P_short;CLOSE_near_parent_short;CLOSE_near_same_policy_short,NA
+S+CLOSE,A+D000,Bi,guard,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,S_parent_short;S_parent_risk;S_same_policy_risk;CLOSE_parent_short;CLOSE_parent_risk;CLOSE_same_policy_risk;CLOSE_near_A3P_short;CLOSE_near_parent_short;CLOSE_near_same_policy_short,NA
+S+CLOSE,A+D000,Bi,quota,A,NA,raw,joint_candidate,False,0.1,FAIL,False,INSUFFICIENT,S_A3P_short;S_parent_short;S_parent_risk;S_same_policy_risk;CLOSE_parent_short;CLOSE_parent_risk;CLOSE_same_policy_risk;CLOSE_near_A3P_short;CLOSE_near_parent_short,NA
+S,A+B,Bi,raw,A,NA,raw,beats_released_forward,False,max,PASS,True,PASS,Bi vs Bi PASS; Bi vs F PASS,NA
+S,A+D000,Bi,raw,A,NA,raw,beats_released_forward,False,max,PASS,True,PASS,Bi vs Bi PASS; Bi vs F PASS,NA
+S,A+B,F,raw,A,NA,raw,index_robustness,False,0.1,PASS,True,PASS,released PASS; symmetric PASS,NA
+S,A+D000,F,raw,A,NA,raw,index_robustness,False,0.1,PASS,True,PASS,released PASS; symmetric PASS,NA
+S,A+B,F,raw,A,NA,raw,index_robustness,False,0.01,PASS,True,PASS,released PASS; symmetric PASS,NA
+S,A+D000,F,raw,A,NA,raw,index_robustness,False,0.01,PASS,True,PASS,released PASS; symmetric PASS,NA
+S,A+B,F,raw,A,NA,raw,index_robustness,False,0.001,PASS,True,PASS,released PASS; symmetric PASS,NA
+S,A+D000,F,raw,A,NA,raw,index_robustness,False,0.001,PASS,True,PASS,released PASS; symmetric PASS,NA
+S,A+B,F,raw,A,NA,raw,index_robustness,False,max,PASS,True,PASS,released PASS; symmetric PASS,NA
+S,A+D000,F,raw,A,NA,raw,index_robustness,False,max,PASS,True,PASS,released PASS; symmetric PASS,NA
+S,A+B,Bi,raw,A,NA,raw,index_robustness,False,0.1,PASS,True,PASS,released PASS; symmetric PASS,NA
+S,A+D000,Bi,raw,A,NA,raw,index_robustness,False,0.1,PASS,True,PASS,released PASS; symmetric PASS,NA
+S,A+B,Bi,raw,A,NA,raw,index_robustness,False,0.01,PASS,True,PASS,released PASS; symmetric PASS,NA
+S,A+D000,Bi,raw,A,NA,raw,index_robustness,False,0.01,PASS,True,PASS,released PASS; symmetric PASS,NA
+S,A+B,Bi,raw,A,NA,raw,index_robustness,False,0.001,PASS,True,PASS,released PASS; symmetric PASS,NA
+S,A+D000,Bi,raw,A,NA,raw,index_robustness,False,0.001,PASS,True,PASS,released PASS; symmetric PASS,NA
+S,A+B,Bi,raw,A,NA,raw,index_robustness,False,max,PASS,True,PASS,released PASS; symmetric PASS,NA
+S,A+D000,Bi,raw,A,NA,raw,index_robustness,False,max,PASS,True,PASS,released PASS; symmetric PASS,NA

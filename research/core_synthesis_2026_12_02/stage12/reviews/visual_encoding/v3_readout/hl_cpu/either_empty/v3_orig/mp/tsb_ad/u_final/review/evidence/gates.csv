@@ -1,0 +1,7 @@
+scope,gate,vus_n0,vus_n2,one_n,one_c_n0,one_c_n2,two60_n,two60_c_n0,two60_c_n2,N,K_any,K_pool,K_cand,P_best,ties,gap,needed,gap_pp,K_long_guard_bound,long_conflict,status,reason
+U350,D,0.5201510578716941,0.5667038234350306,11536,1121,1192,2104,488,554,,,,,,,,,,,,PASS,all three nondecreasing
+U350,C,,,,,,,,,13640,414,327,327,263,U,64,273,0.46920821114369504,327,True,FAIL,gap < 2 pp
+U279,D,0.49561242374554165,0.5357670191493195,11499,1096,1165,2083,469,533,,,,,,,,,,,,PASS,all three nondecreasing
+U279,C,,,,,,,,,13582,375,299,299,240,U,59,272,0.4343984685613312,299,False,FAIL,gap < 2 pp
+U281,D,0.4958536770797356,0.5357163096751969,11499,1096,1165,2083,469,533,,,,,,,,,,,,PASS,all three nondecreasing
+U281,C,,,,,,,,,,,,,,,,,,,,NOT_RUN,descriptive scope only

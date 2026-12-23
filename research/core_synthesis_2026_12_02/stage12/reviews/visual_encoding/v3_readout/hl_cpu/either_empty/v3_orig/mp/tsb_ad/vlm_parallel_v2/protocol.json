@@ -1,0 +1,496 @@
+{
+  "id": "vlm-parallel-v2",
+  "status": "design_only",
+  "execution": "lab_only",
+  "pr": 123,
+  "parent": "1adb8167ce4bdc38595b94fadfbf1d61807002ec",
+  "v1_code": "fedc70079da8cd5a378d6e7858b2fd6aa1acf839",
+  "v1_zip_sha256": "7a3f844361f12adac282427476742086945b7cf6b5314e081b74b05fd804394e",
+  "baseline": {
+    "method": "N0",
+    "score": "original_full_A_unsmoothed",
+    "tri": "4841f6ead653b90b6573fee5dd7906f076c95838",
+    "nf": "edfcc62793975e5aac13017b3f2fb9ee16e8c808",
+    "tsb_ad": "2d7471eb05d94061bdb5ffbbc38741201124e9e9",
+    "coordinates": "zero_based_half_open_after_dropna",
+    "offline": true,
+    "train": false,
+    "numeric_detector": false,
+    "requires_M2_results": false,
+    "independent_branches": [
+      "R2",
+      "P2"
+    ],
+    "disabled": [
+      "V",
+      "R2_to_P2",
+      "segment_splitting"
+    ]
+  },
+  "synth": {
+    "spec": "SYNTH.md",
+    "rng": "PCG64",
+    "roots": {
+      "dev": 6222101,
+      "confirm": 6222102
+    },
+    "families": 4,
+    "bases_per_family": {
+      "dev": 4,
+      "confirm": 16
+    },
+    "copies": [
+      "T0",
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7"
+    ],
+    "fixed_per_base": {
+      "R1": 8,
+      "R2": 8,
+      "G": 13,
+      "L": 12
+    },
+    "periods": [
+      157,
+      197,
+      223,
+      "163+2*i"
+    ],
+    "pair_cycles": [
+      3,
+      7,
+      11,
+      15
+    ],
+    "gaps": [
+      1,
+      4,
+      12,
+      32
+    ],
+    "near_gaps": [
+      1,
+      4,
+      12
+    ],
+    "pair_width": 5,
+    "private_until_prediction_seal": true
+  },
+  "vlm": {
+    "local_only": true,
+    "model": "Qwen/Qwen4-35B-A3B-FP8",
+    "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+    "vllm": "0.1.dev26393+gf247de72b",
+    "temperature": 0,
+    "top_p": 1,
+    "thinking": false,
+    "speculative": false,
+    "seed": 26011,
+    "max_tokens": 96,
+    "timeout_seconds": 600,
+    "retries_no_http": 1,
+    "max_failure_rate": 0.02,
+    "images": 1,
+    "image_px": [
+      1344,
+      1008
+    ],
+    "v1_prompts": "../vlm_parallel_v1/PROMPTS.md",
+    "v2_prompts": "PROMPTS.md",
+    "text_blocks_1_based": {
+      "R1": [
+        "v1:1",
+        "v1:2"
+      ],
+      "R2": [
+        "v1:1",
+        "v2:2"
+      ],
+      "G": [
+        "v2:1",
+        "v2:3"
+      ],
+      "L": [
+        "v2:1",
+        "v2:4"
+      ]
+    },
+    "schema_R1": "../vlm_parallel_v1/protocol.json#/vlm/schemas/R",
+    "schema_R2": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "context",
+        "b1",
+        "b2",
+        "change"
+      ],
+      "properties": {
+        "context": {
+          "type": "string",
+          "enum": [
+            "agree",
+            "conflict",
+            "unsure"
+          ]
+        },
+        "b1": {
+          "type": "string",
+          "enum": [
+            "match",
+            "mismatch",
+            "unsure"
+          ]
+        },
+        "b2": {
+          "type": "string",
+          "enum": [
+            "match",
+            "mismatch",
+            "unsure"
+          ]
+        },
+        "change": {
+          "type": "string",
+          "enum": [
+            "same",
+            "missing",
+            "extra",
+            "displaced",
+            "sustained",
+            "unsure"
+          ]
+        }
+      }
+    },
+    "schema_G": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anchor",
+        "gap",
+        "candidate"
+      ],
+      "properties": {
+        "anchor": {
+          "type": "string",
+          "enum": [
+            "credible",
+            "ordinary",
+            "unsure"
+          ]
+        },
+        "gap": {
+          "type": "string",
+          "enum": [
+            "returned",
+            "sustained",
+            "no_second",
+            "unsure"
+          ]
+        },
+        "candidate": {
+          "type": "string",
+          "enum": [
+            "supported",
+            "unsupported",
+            "unsure"
+          ]
+        }
+      }
+    },
+    "schema_L_by_count": {
+      "1": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "choice",
+          "recovery"
+        ],
+        "properties": {
+          "choice": {
+            "type": "string",
+            "enum": [
+              "b1",
+              "none",
+              "unsure"
+            ]
+          },
+          "recovery": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "unsure"
+            ]
+          }
+        }
+      },
+      "2": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "choice",
+          "recovery"
+        ],
+        "properties": {
+          "choice": {
+            "type": "string",
+            "enum": [
+              "b1",
+              "b2",
+              "none",
+              "unsure"
+            ]
+          },
+          "recovery": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "unsure"
+            ]
+          }
+        }
+      },
+      "3": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "choice",
+          "recovery"
+        ],
+        "properties": {
+          "choice": {
+            "type": "string",
+            "enum": [
+              "b1",
+              "b2",
+              "b3",
+              "none",
+              "unsure"
+            ]
+          },
+          "recovery": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "unsure"
+            ]
+          }
+        }
+      }
+    },
+    "template_sha256": {
+      "v1:1": "abb1aebf0d9af41c5eedeb06c770e6cb6c4b0b9e716832db80d317cbc7ca2fa4",
+      "v1:2": "2b5e96bae2e57bb4ebc8f6a8a539e98c2aec0d537704687705d22e496b4c7629",
+      "v2:1": "3e685e98bff3041ebf940afc13eee4b99bcecda30449e2b645803309af6b40be",
+      "v2:2": "94226b1586e941fced8297bd4870b539595014481459461bfec72a222257a68e",
+      "v2:3": "e44b3020a05d7b99f5b9e9c6b1a9140faf7ef6c755e7376e2d457975237ba9d4",
+      "v2:4": "094f9f9071dc7823c6d875f466f6b8c06b52101748e9916b87c718b252df3cff"
+    }
+  },
+  "R2": {
+    "spec": "RUN.md",
+    "proposal_salt": 62101,
+    "tile": 60,
+    "view": 180,
+    "top": 4,
+    "per_half": 2,
+    "refs": 2,
+    "lambda": 0.5,
+    "ramp": 8,
+    "directions": [
+      "Bi",
+      "F"
+    ],
+    "alphas": [
+      0.1,
+      0.01,
+      0.001
+    ],
+    "primary": [
+      "Bi",
+      0.1
+    ],
+    "gated_q": "max(q0,q2) if any_minus_and_no_plus else q2",
+    "thresholds": [
+      "q0",
+      "q2",
+      "qG"
+    ],
+    "peaks": [
+      "Amax",
+      "Anchor"
+    ],
+    "standard": [
+      "q2",
+      "Amax"
+    ],
+    "operational": [
+      "qG",
+      "Anchor"
+    ],
+    "rank": "H2",
+    "controls": [
+      "N0",
+      "R2-vit",
+      "R2-perm",
+      "R2-up",
+      "R2-down"
+    ],
+    "R1_full_file_pairs": {
+      "dev": "all",
+      "confirm_base_indices_per_family": [
+        0,
+        5,
+        10,
+        15
+      ],
+      "U": "none"
+    }
+  },
+  "P2": {
+    "spec": "PEAKS.md",
+    "source": [
+      "N0",
+      "Bi",
+      0.1
+    ],
+    "rank_and_mask_unchanged": true,
+    "keep_original": true,
+    "max_extra": 1,
+    "top_segments": 2,
+    "hash_segments": 2,
+    "segment_salt": 62202,
+    "id_salt": 62101,
+    "radius": 96,
+    "min_spacing": 2,
+    "max_candidates": 3,
+    "zoom": {
+      "primary": 60,
+      "controls": [
+        240,
+        30
+      ],
+      "centres_step": 15,
+      "extra_centres": [
+        "anchor",
+        "last"
+      ],
+      "refs": 64,
+      "exclusion_width": 240,
+      "include_tail": true,
+      "encoding_batch": 64,
+      "white": false,
+      "patch": "last",
+      "reference_fraction": 0.3,
+      "rows": 4
+    },
+    "G_add": [
+      "credible",
+      "returned",
+      "supported"
+    ],
+    "G_pick": "highest_Z60_candidate",
+    "L_eligible": "G_add and n>=2",
+    "L_fallback": "keep_G_pick",
+    "primary_controls": [
+      "Z-count",
+      "Z-strata",
+      "Z-same"
+    ],
+    "length_edges_inclusive": [
+      60,
+      240
+    ],
+    "one_point_diagnostics": [
+      "One-A",
+      "One-Z240",
+      "One-Z60",
+      "One-Z30"
+    ],
+    "additional_same_budget": [
+      "Z30-same",
+      "Z60-dense-same"
+    ]
+  },
+  "logical_call_caps": {
+    "full": {
+      "dev": {
+        "R1": 1024,
+        "R2": 1024,
+        "G": 512,
+        "L": 512
+      },
+      "confirm": {
+        "R1": 1024,
+        "R2": 4096,
+        "G": 2048,
+        "L": 2048
+      },
+      "U350": {
+        "R1": 0,
+        "R2": 2800,
+        "G": 1400,
+        "L": 1400
+      }
+    },
+    "fixed": {
+      "dev": 656,
+      "confirm": 2624,
+      "U350": 0
+    },
+    "extra_audits_per_synthetic_split": 96,
+    "dev_additional_smoke": 48,
+    "U_audits": 0
+  },
+  "decision": {
+    "normative": "RETURN.md",
+    "dev_Z_and_confirm_Z": "PEAKS.md section 3",
+    "guard_T0": [
+      "FP",
+      "outside"
+    ],
+    "R2_min_fixed_both_correct_exclusive": 0.5,
+    "G_min_fixed_pair_correct_exclusive": 0.5,
+    "G_max_all_wrong_add_inclusive": 0.1,
+    "order": [
+      "dev",
+      "freeze",
+      "confirm_predictions",
+      "confirm_scoring",
+      "branch_decision",
+      "eligible_U350_predictions",
+      "U_scoring",
+      "export"
+    ],
+    "L_requires_G": true,
+    "scopes": {
+      "primary": [
+        "U350",
+        "U279"
+      ],
+      "diagnostic": [
+        "U281"
+      ]
+    },
+    "bootstrap": {
+      "rng": "PCG64",
+      "draws": 10000,
+      "synthetic_seed": 6222103,
+      "U_seed": 4218402,
+      "linear_percentiles": [
+        2.5,
+        97.5
+      ]
+    },
+    "zip": "vlm_parallel_v2.zip"
+  }
+}

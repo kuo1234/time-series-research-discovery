@@ -1,0 +1,685 @@
+03:18:20 encode TSBADU::341_UCR_id_39_HumanActivity_tr_48812_1st_128430 T 195250 views 3251
+03:40:41 cached TSBADU::341_UCR_id_39_HumanActivity_tr_48812_1st_128430 106.2s
+03:40:42 encode TSBADU::344_UCR_id_42_Sensor_tr_2851_1st_5365 T 11406 views 187
+03:41:11 cached TSBADU::344_UCR_id_42_Sensor_tr_2851_1st_5365 4.7s
+03:41:11 encode TSBADU::355_UCR_id_53_HumanActivity_tr_48750_1st_143411 T 195000 views 3247
+04:09:48 cached TSBADU::355_UCR_id_53_HumanActivity_tr_48750_1st_143411 79.1s
+04:09:48 encode TSBADU::361_UCR_id_59_Medical_tr_3000_1st_7175 T 12000 views 197
+04:10:31 cached TSBADU::361_UCR_id_59_Medical_tr_3000_1st_7175 7.4s
+04:10:31 encode TSBADU::364_UCR_id_62_Sensor_tr_2833_1st_5988 T 11334 views 185
+04:11:10 cached TSBADU::364_UCR_id_62_Sensor_tr_2833_1st_5988 6.1s
+04:11:10 encode TSBADU::373_UCR_id_71_Sensor_tr_2827_1st_5988 T 11308 views 185
+04:11:45 cached TSBADU::373_UCR_id_71_Sensor_tr_2827_1st_5988 5.5s
+04:11:46 encode TSBADU::385_UCR_id_83_Environment_tr_2046_1st_6006 T 8184 views 133
+04:12:12 cached TSBADU::385_UCR_id_83_Environment_tr_2046_1st_6006 4.7s
+04:12:12 encode TSBADU::387_UCR_id_85_Environment_tr_2046_1st_5549 T 8184 views 133
+04:12:35 cached TSBADU::387_UCR_id_85_Environment_tr_2046_1st_5549 3.7s
+04:12:35 encode TSBADU::393_UCR_id_91_Environment_tr_2046_1st_4852 T 8184 views 133
+04:13:02 cached TSBADU::393_UCR_id_91_Environment_tr_2046_1st_4852 3.8s
+04:13:02 encode TSBADU::400_UCR_id_98_Environment_tr_2046_1st_5391 T 8184 views 133
+04:13:31 cached TSBADU::400_UCR_id_98_Environment_tr_2046_1st_5391 4.4s
+04:13:31 encode TSBADU::405_UCR_id_103_Sensor_tr_2827_1st_5988 T 11308 views 185
+04:14:13 cached TSBADU::405_UCR_id_103_Sensor_tr_2827_1st_5988 6.1s
+04:14:14 encode TSBADU::411_UCR_id_109_Environment_tr_2046_1st_4852 T 8184 views 133
+04:14:42 cached TSBADU::411_UCR_id_109_Environment_tr_2046_1st_4852 4.3s
+04:14:42 encode TSBADU::415_UCR_id_113_Medical_tr_3000_1st_8612 T 12000 views 197
+04:15:29 cached TSBADU::415_UCR_id_113_Medical_tr_3000_1st_8612 6.6s
+04:15:29 encode TSBADU::419_UCR_id_117_Facility_tr_3000_1st_6168 T 12000 views 197
+04:16:15 cached TSBADU::419_UCR_id_117_Facility_tr_3000_1st_6168 6.4s
+04:16:16 encode TSBADU::421_UCR_id_119_HumanActivity_tr_48750_1st_130700 T 195000 views 3247
+04:51:59 cached TSBADU::421_UCR_id_119_HumanActivity_tr_48750_1st_130700 106.5s
+04:51:59 encode TSBADU::426_UCR_id_124_Sensor_tr_2827_1st_4711 T 11308 views 185
+04:52:20 cached TSBADU::426_UCR_id_124_Sensor_tr_2827_1st_4711 3.2s
+04:52:20 encode TSBADU::439_UCR_id_137_HumanActivity_tr_48750_1st_110800 T 195000 views 3247
+05:24:16 cached TSBADU::439_UCR_id_137_HumanActivity_tr_48750_1st_110800 65.9s
+05:24:16 encode TSBADU::449_UCR_id_147_Sensor_tr_2847_1st_9330 T 11388 views 186
+05:24:58 cached TSBADU::449_UCR_id_147_Sensor_tr_2847_1st_9330 6.3s
+05:24:58 encode TSBADU::459_UCR_id_157_HumanActivity_tr_50000_1st_110260 T 200000 views 3330
+05:59:59 cached TSBADU::459_UCR_id_157_HumanActivity_tr_50000_1st_110260 109.0s
+05:59:59 encode TSBADU::463_UCR_id_161_Environment_tr_2046_1st_6006 T 8184 views 133
+06:00:21 cached TSBADU::463_UCR_id_161_Environment_tr_2046_1st_6006 3.6s
+06:00:21 encode TSBADU::474_UCR_id_172_Environment_tr_2046_1st_6520 T 8184 views 133
+06:00:41 cached TSBADU::474_UCR_id_172_Environment_tr_2046_1st_6520 3.4s
+06:00:41 encode TSBADU::493_UCR_id_191_Sensor_tr_2847_1st_9330 T 11388 views 186
+06:01:09 cached TSBADU::493_UCR_id_191_Sensor_tr_2847_1st_9330 4.1s
+06:01:09 encode TSBADU::495_UCR_id_193_Environment_tr_2046_1st_6520 T 8184 views 133
+06:01:34 cached TSBADU::495_UCR_id_193_Environment_tr_2046_1st_6520 4.1s
+06:01:34 encode TSBADU::496_UCR_id_194_Environment_tr_2046_1st_5391 T 8184 views 133
+06:01:59 cached TSBADU::496_UCR_id_194_Environment_tr_2046_1st_5391 4.2s
+06:01:59 encode TSBADU::499_UCR_id_197_Environment_tr_2046_1st_5703 T 8184 views 133
+06:02:22 cached TSBADU::499_UCR_id_197_Environment_tr_2046_1st_5703 4.1s
+06:02:22 encode TSBADU::504_UCR_id_202_Environment_tr_2046_1st_5549 T 8184 views 133
+06:02:45 cached TSBADU::504_UCR_id_202_Environment_tr_2046_1st_5549 3.4s
+06:02:45 encode TSBADU::506_UCR_id_204_Environment_tr_2046_1st_5549 T 8184 views 133
+06:03:09 cached TSBADU::506_UCR_id_204_Environment_tr_2046_1st_5549 3.6s
+06:03:09 encode TSBADU::526_UCR_id_224_Sensor_tr_2827_1st_4711 T 11308 views 185
+06:03:43 cached TSBADU::526_UCR_id_224_Sensor_tr_2827_1st_4711 5.1s
+06:03:43 encode TSBADU::780_YAHOO_id_230_Synthetic_tr_500_1st_893 T 1421 views 20
+06:03:49 cached TSBADU::780_YAHOO_id_230_Synthetic_tr_500_1st_893 0.3s
+06:03:49 encode TSBADU::797_YAHOO_id_247_Synthetic_tr_500_1st_893 T 1421 views 20
+06:03:54 cached TSBADU::797_YAHOO_id_247_Synthetic_tr_500_1st_893 0.3s
+06:03:54 encode TSBADU::806_YAHOO_id_256_Synthetic_tr_500_1st_893 T 1421 views 20
+06:04:00 cached TSBADU::806_YAHOO_id_256_Synthetic_tr_500_1st_893 0.3s
+06:04:01 encode UCR2021::001_UCR_Anomaly_DISTORTED1sddb40_35000_52000_52620 T 79795 views 1326
+06:17:18 cached UCR2021::001_UCR_Anomaly_DISTORTED1sddb40_35000_52000_52620 40.7s
+06:17:18 encode UCR2021::002_UCR_Anomaly_DISTORTED2sddb40_35000_56600_56900 T 80001 views 1330
+06:30:36 cached UCR2021::002_UCR_Anomaly_DISTORTED2sddb40_35000_56600_56900 40.6s
+06:30:36 encode UCR2021::003_UCR_Anomaly_DISTORTED3sddb40_35000_46600_46900 T 80000 views 1330
+06:43:39 cached UCR2021::003_UCR_Anomaly_DISTORTED3sddb40_35000_46600_46900 43.4s
+06:43:39 encode UCR2021::005_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature1_4000_5391_5392 T 8184 views 133
+06:44:06 cached UCR2021::005_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature1_4000_5391_5392 4.5s
+06:44:06 encode UCR2021::006_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature2_4000_5703_5727 T 8184 views 133
+06:44:36 cached UCR2021::006_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature2_4000_5703_5727 4.3s
+06:44:36 encode UCR2021::007_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature3_4000_6520_6544 T 8184 views 133
+06:45:04 cached UCR2021::007_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature3_4000_6520_6544 4.5s
+06:45:05 encode UCR2021::008_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature4_4000_5549_5597 T 8184 views 133
+06:45:34 cached UCR2021::008_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature4_4000_5549_5597 4.4s
+06:45:35 encode UCR2021::009_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature5_4000_4852_4900 T 8184 views 133
+06:45:59 cached UCR2021::009_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature5_4000_4852_4900 4.1s
+06:45:59 encode UCR2021::010_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature6_4000_6006_6054 T 8184 views 133
+06:46:23 cached UCR2021::010_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature6_4000_6006_6054 4.3s
+06:46:24 encode UCR2021::013_UCR_Anomaly_DISTORTEDECG3_15000_16000_16100 T 30000 views 497
+06:48:53 cached UCR2021::013_UCR_Anomaly_DISTORTEDECG3_15000_16000_16100 17.2s
+06:48:53 encode UCR2021::014_UCR_Anomaly_DISTORTEDECG3_8000_17000_17100 T 30000 views 497
+06:51:06 cached UCR2021::014_UCR_Anomaly_DISTORTEDECG3_8000_17000_17100 14.4s
+06:51:06 encode UCR2021::015_UCR_Anomaly_DISTORTEDECG4_5000_16800_17100 T 200000 views 3330
+07:25:56 cached UCR2021::015_UCR_Anomaly_DISTORTEDECG4_5000_16800_17100 87.9s
+07:25:57 encode UCR2021::016_UCR_Anomaly_DISTORTEDECG4_5000_16900_17100 T 30000 views 497
+07:28:42 cached UCR2021::016_UCR_Anomaly_DISTORTEDECG4_5000_16900_17100 16.5s
+07:28:42 encode UCR2021::017_UCR_Anomaly_DISTORTEDECG4_5000_17000_17100 T 30000 views 497
+07:31:37 cached UCR2021::017_UCR_Anomaly_DISTORTEDECG4_5000_17000_17100 16.5s
+07:31:38 encode UCR2021::018_UCR_Anomaly_DISTORTEDECG4_8000_17000_17100 T 30000 views 497
+07:34:30 cached UCR2021::018_UCR_Anomaly_DISTORTEDECG4_8000_17000_17100 16.3s
+07:34:30 encode UCR2021::019_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z1_5000_6168_6212 T 12000 views 197
+07:35:21 cached UCR2021::019_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z1_5000_6168_6212 5.9s
+07:35:21 encode UCR2021::020_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z2_5000_7175_7388 T 12000 views 197
+07:36:14 cached UCR2021::020_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z2_5000_7175_7388 6.5s
+07:36:14 encode UCR2021::021_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z3_5000_5948_5993 T 12000 views 197
+07:37:01 cached UCR2021::021_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z3_5000_5948_5993 5.8s
+07:37:01 encode UCR2021::022_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z4_4000_6527_6645 T 12000 views 197
+07:37:50 cached UCR2021::022_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z4_4000_6527_6645 6.7s
+07:37:50 encode UCR2021::023_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z5_5000_8612_8716 T 12000 views 197
+07:38:44 cached UCR2021::023_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z5_5000_8612_8716 6.6s
+07:38:45 encode UCR2021::048_UCR_Anomaly_DISTORTEDTkeepFifthMARS_3500_5988_6085 T 11334 views 185
+07:39:28 cached UCR2021::048_UCR_Anomaly_DISTORTEDTkeepFifthMARS_3500_5988_6085 6.3s
+07:39:28 encode UCR2021::049_UCR_Anomaly_DISTORTEDTkeepFirstMARS_3500_5365_5380 T 11406 views 187
+07:40:13 cached UCR2021::049_UCR_Anomaly_DISTORTEDTkeepFirstMARS_3500_5365_5380 5.9s
+07:40:13 encode UCR2021::050_UCR_Anomaly_DISTORTEDTkeepForthMARS_3500_5988_6085 T 11308 views 185
+07:40:49 cached UCR2021::050_UCR_Anomaly_DISTORTEDTkeepForthMARS_3500_5988_6085 5.0s
+07:40:49 encode UCR2021::051_UCR_Anomaly_DISTORTEDTkeepSecondMARS_3500_9330_9340 T 11388 views 186
+07:41:32 cached UCR2021::051_UCR_Anomaly_DISTORTEDTkeepSecondMARS_3500_9330_9340 5.3s
+07:41:32 encode UCR2021::052_UCR_Anomaly_DISTORTEDTkeepThirdMARS_3500_4711_4809 T 11308 views 185
+07:42:11 cached UCR2021::052_UCR_Anomaly_DISTORTEDTkeepThirdMARS_3500_4711_4809 5.8s
+07:42:11 encode UCR2021::076_UCR_Anomaly_DISTORTEDresperation10_48000_130700_131880 T 195000 views 3247
+08:15:47 cached UCR2021::076_UCR_Anomaly_DISTORTEDresperation10_48000_130700_131880 103.0s
+08:15:48 encode UCR2021::077_UCR_Anomaly_DISTORTEDresperation11_58000_110800_110801 T 195000 views 3247
+08:50:20 cached UCR2021::077_UCR_Anomaly_DISTORTEDresperation11_58000_110800_110801 102.6s
+08:50:20 encode UCR2021::078_UCR_Anomaly_DISTORTEDresperation1_100000_110260_110412 T 200000 views 3330
+09:25:50 cached UCR2021::078_UCR_Anomaly_DISTORTEDresperation1_100000_110260_110412 103.9s
+09:25:51 encode UCR2021::080_UCR_Anomaly_DISTORTEDresperation2_30000_168250_168251 T 190050 views 3164
+09:46:46 cached UCR2021::080_UCR_Anomaly_DISTORTEDresperation2_30000_168250_168251 75.8s
+09:46:47 encode UCR2021::081_UCR_Anomaly_DISTORTEDresperation3_45000_158250_158251 T 190100 views 3165
+10:09:11 cached UCR2021::081_UCR_Anomaly_DISTORTEDresperation3_45000_158250_158251 74.4s
+10:09:11 encode UCR2021::082_UCR_Anomaly_DISTORTEDresperation4_70000_128430_128431 T 195250 views 3251
+10:31:23 cached UCR2021::082_UCR_Anomaly_DISTORTEDresperation4_70000_128430_128431 63.9s
+10:31:24 encode UCR2021::083_UCR_Anomaly_DISTORTEDresperation9_38000_143411_143511 T 195000 views 3247
+10:53:54 cached UCR2021::083_UCR_Anomaly_DISTORTEDresperation9_38000_143411_143511 80.5s
+10:53:54 encode UCR2021::093_UCR_Anomaly_NOISE1sddb40_35000_52000_52620 T 79795 views 1326
+11:02:12 cached UCR2021::093_UCR_Anomaly_NOISE1sddb40_35000_52000_52620 25.1s
+11:02:13 encode UCR2021::095_UCR_Anomaly_NOISECIMIS44AirTemperature4_4000_5549_5597 T 8184 views 133
+11:02:28 cached UCR2021::095_UCR_Anomaly_NOISECIMIS44AirTemperature4_4000_5549_5597 2.8s
+11:02:28 encode UCR2021::096_UCR_Anomaly_NOISEECG4_5000_16900_17100 T 30000 views 497
+11:04:02 cached UCR2021::096_UCR_Anomaly_NOISEECG4_5000_16900_17100 10.4s
+11:04:02 encode UCR2021::097_UCR_Anomaly_NOISEGP711MarkerLFM5z3_5000_5948_5993 T 12000 views 197
+11:04:32 cached UCR2021::097_UCR_Anomaly_NOISEGP711MarkerLFM5z3_5000_5948_5993 3.8s
+11:04:32 encode UCR2021::103_UCR_Anomaly_NOISETkeepThirdMARS_3500_4711_4809 T 11308 views 185
+11:04:52 cached UCR2021::103_UCR_Anomaly_NOISETkeepThirdMARS_3500_4711_4809 3.4s
+11:04:52 encode UCR2021::109_UCR_Anomaly_1sddb40_35000_52000_52620 T 79795 views 1326
+11:12:40 cached UCR2021::109_UCR_Anomaly_1sddb40_35000_52000_52620 27.1s
+11:12:40 encode UCR2021::110_UCR_Anomaly_2sddb40_35000_56600_56900 T 80001 views 1330
+11:21:29 cached UCR2021::110_UCR_Anomaly_2sddb40_35000_56600_56900 33.0s
+11:21:29 encode UCR2021::111_UCR_Anomaly_3sddb40_35000_46600_46900 T 80000 views 1330
+11:29:50 cached UCR2021::111_UCR_Anomaly_3sddb40_35000_46600_46900 27.9s
+11:29:50 encode UCR2021::113_UCR_Anomaly_CIMIS44AirTemperature1_4000_5391_5392 T 8184 views 133
+11:30:06 cached UCR2021::113_UCR_Anomaly_CIMIS44AirTemperature1_4000_5391_5392 2.5s
+11:30:06 encode UCR2021::114_UCR_Anomaly_CIMIS44AirTemperature2_4000_5703_5727 T 8184 views 133
+11:30:19 cached UCR2021::114_UCR_Anomaly_CIMIS44AirTemperature2_4000_5703_5727 2.5s
+11:30:20 encode UCR2021::115_UCR_Anomaly_CIMIS44AirTemperature3_4000_6520_6544 T 8184 views 133
+11:30:34 cached UCR2021::115_UCR_Anomaly_CIMIS44AirTemperature3_4000_6520_6544 2.5s
+11:30:34 encode UCR2021::116_UCR_Anomaly_CIMIS44AirTemperature4_4000_5549_5597 T 8184 views 133
+11:30:50 cached UCR2021::116_UCR_Anomaly_CIMIS44AirTemperature4_4000_5549_5597 3.6s
+11:30:50 encode UCR2021::117_UCR_Anomaly_CIMIS44AirTemperature5_4000_4852_4900 T 8184 views 133
+11:31:04 cached UCR2021::117_UCR_Anomaly_CIMIS44AirTemperature5_4000_4852_4900 2.5s
+11:31:04 encode UCR2021::118_UCR_Anomaly_CIMIS44AirTemperature6_4000_6006_6054 T 8184 views 133
+11:31:20 cached UCR2021::118_UCR_Anomaly_CIMIS44AirTemperature6_4000_6006_6054 2.5s
+11:31:20 encode UCR2021::121_UCR_Anomaly_ECG3_15000_16000_16100 T 30000 views 497
+11:32:46 cached UCR2021::121_UCR_Anomaly_ECG3_15000_16000_16100 9.2s
+11:32:46 encode UCR2021::122_UCR_Anomaly_ECG3_8000_17000_17100 T 30000 views 497
+11:33:46 cached UCR2021::122_UCR_Anomaly_ECG3_8000_17000_17100 9.1s
+11:33:46 encode UCR2021::123_UCR_Anomaly_ECG4_5000_16800_17100 T 200000 views 3330
+11:57:08 cached UCR2021::123_UCR_Anomaly_ECG4_5000_16800_17100 61.0s
+11:57:08 encode UCR2021::124_UCR_Anomaly_ECG4_5000_16900_17100 T 30000 views 497
+11:58:48 cached UCR2021::124_UCR_Anomaly_ECG4_5000_16900_17100 12.8s
+11:58:48 encode UCR2021::125_UCR_Anomaly_ECG4_5000_17000_17100 T 30000 views 497
+12:00:18 cached UCR2021::125_UCR_Anomaly_ECG4_5000_17000_17100 10.3s
+12:00:18 encode UCR2021::126_UCR_Anomaly_ECG4_8000_17000_17100 T 30000 views 497
+12:01:38 cached UCR2021::126_UCR_Anomaly_ECG4_8000_17000_17100 9.8s
+12:01:38 encode UCR2021::127_UCR_Anomaly_GP711MarkerLFM5z1_5000_6168_6212 T 12000 views 197
+12:02:12 cached UCR2021::127_UCR_Anomaly_GP711MarkerLFM5z1_5000_6168_6212 5.1s
+12:02:12 encode UCR2021::128_UCR_Anomaly_GP711MarkerLFM5z2_5000_7175_7388 T 12000 views 197
+12:02:46 cached UCR2021::128_UCR_Anomaly_GP711MarkerLFM5z2_5000_7175_7388 5.0s
+12:02:46 encode UCR2021::129_UCR_Anomaly_GP711MarkerLFM5z3_5000_5948_5993 T 12000 views 197
+12:03:11 cached UCR2021::129_UCR_Anomaly_GP711MarkerLFM5z3_5000_5948_5993 4.9s
+12:03:11 encode UCR2021::130_UCR_Anomaly_GP711MarkerLFM5z4_4000_6527_6645 T 12000 views 197
+12:03:40 cached UCR2021::130_UCR_Anomaly_GP711MarkerLFM5z4_4000_6527_6645 3.9s
+12:03:41 encode UCR2021::131_UCR_Anomaly_GP711MarkerLFM5z5_5000_8612_8716 T 12000 views 197
+12:04:07 cached UCR2021::131_UCR_Anomaly_GP711MarkerLFM5z5_5000_8612_8716 4.3s
+12:04:07 encode UCR2021::156_UCR_Anomaly_TkeepFifthMARS_3500_5988_6085 T 11334 views 185
+12:04:33 cached UCR2021::156_UCR_Anomaly_TkeepFifthMARS_3500_5988_6085 3.5s
+12:04:33 encode UCR2021::157_UCR_Anomaly_TkeepFirstMARS_3500_5365_5380 T 11406 views 187
+12:04:54 cached UCR2021::157_UCR_Anomaly_TkeepFirstMARS_3500_5365_5380 3.9s
+12:04:54 encode UCR2021::158_UCR_Anomaly_TkeepForthMARS_3500_5988_6085 T 11308 views 185
+12:05:15 cached UCR2021::158_UCR_Anomaly_TkeepForthMARS_3500_5988_6085 3.8s
+12:05:15 encode UCR2021::159_UCR_Anomaly_TkeepSecondMARS_3500_9330_9340 T 11388 views 186
+12:05:34 cached UCR2021::159_UCR_Anomaly_TkeepSecondMARS_3500_9330_9340 3.0s
+12:05:34 encode UCR2021::160_UCR_Anomaly_TkeepThirdMARS_3500_4711_4809 T 11308 views 185
+12:06:01 cached UCR2021::160_UCR_Anomaly_TkeepThirdMARS_3500_4711_4809 4.3s
+12:06:01 encode UCR2021::184_UCR_Anomaly_resperation10_48000_130700_131880 T 195000 views 3247
+12:28:11 cached UCR2021::184_UCR_Anomaly_resperation10_48000_130700_131880 81.6s
+12:28:11 encode UCR2021::185_UCR_Anomaly_resperation11_58000_110800_110801 T 195000 views 3247
+12:54:10 cached UCR2021::185_UCR_Anomaly_resperation11_58000_110800_110801 77.9s
+12:54:11 encode UCR2021::186_UCR_Anomaly_resperation1_100000_110260_110412 T 200000 views 3330
+13:27:19 cached UCR2021::186_UCR_Anomaly_resperation1_100000_110260_110412 90.7s
+13:27:20 encode UCR2021::188_UCR_Anomaly_resperation2_30000_168250_168251 T 190050 views 3164
+13:59:15 cached UCR2021::188_UCR_Anomaly_resperation2_30000_168250_168251 94.1s
+13:59:15 encode UCR2021::189_UCR_Anomaly_resperation3_45000_158250_158251 T 190100 views 3165
+14:31:18 cached UCR2021::189_UCR_Anomaly_resperation3_45000_158250_158251 92.7s
+14:31:18 encode UCR2021::190_UCR_Anomaly_resperation4_70000_128430_128431 T 195250 views 3251
+15:04:53 cached UCR2021::190_UCR_Anomaly_resperation4_70000_128430_128431 101.2s
+15:04:53 encode UCR2021::191_UCR_Anomaly_resperation9_38000_143411_143511 T 195000 views 3247
+15:38:19 cached UCR2021::191_UCR_Anomaly_resperation9_38000_143411_143511 92.8s
+15:38:19 encode UCR2021::233_UCR_Anomaly_mit14157longtermecg_18913_24500_24501 T 92710 views 1542
+15:55:10 cached UCR2021::233_UCR_Anomaly_mit14157longtermecg_18913_24500_24501 44.2s
+15:55:11 encode UCR2021::234_UCR_Anomaly_mit14157longtermecg_18913_24600_24601 T 98710 views 1642
+16:13:17 cached UCR2021::234_UCR_Anomaly_mit14157longtermecg_18913_24600_24601 51.1s
+16:13:17 encode UCR2021::235_UCR_Anomaly_mit14157longtermecg_18913_75450_75451 T 97300 views 1618
+16:31:10 cached UCR2021::235_UCR_Anomaly_mit14157longtermecg_18913_75450_75451 51.5s
+16:31:10 encode UCR2021::236_UCR_Anomaly_mit14157longtermecg_19313_46350_46390 T 97000 views 1613
+16:48:40 cached UCR2021::236_UCR_Anomaly_mit14157longtermecg_19313_46350_46390 50.2s
+16:48:40 encode UCR2021::237_UCR_Anomaly_mit14157longtermecg_19313_89560_90370 T 97000 views 1613
+17:05:34 cached UCR2021::237_UCR_Anomaly_mit14157longtermecg_19313_89560_90370 49.7s
+17:05:34 encode UCR2021::238_UCR_Anomaly_mit14157longtermecg_21311_72600_72780 T 99000 views 1647
+17:22:50 cached UCR2021::238_UCR_Anomaly_mit14157longtermecg_21311_72600_72780 50.8s
+17:23:09 evaluated TSBADU::309_UCR_id_7_Medical_tr_3000_1st_5948
+17:23:17 evaluated TSBADU::313_UCR_id_11_Sensor_tr_2827_1st_4711
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:23:26 evaluated TSBADU::316_UCR_id_14_Sensor_tr_2833_1st_5988
+17:24:37 evaluated TSBADU::341_UCR_id_39_HumanActivity_tr_48812_1st_128430
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:24:46 evaluated TSBADU::344_UCR_id_42_Sensor_tr_2851_1st_5365
+17:25:59 evaluated TSBADU::355_UCR_id_53_HumanActivity_tr_48750_1st_143411
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:26:17 evaluated TSBADU::361_UCR_id_59_Medical_tr_3000_1st_7175
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:26:26 evaluated TSBADU::364_UCR_id_62_Sensor_tr_2833_1st_5988
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:26:34 evaluated TSBADU::373_UCR_id_71_Sensor_tr_2827_1st_5988
+17:26:36 evaluated TSBADU::385_UCR_id_83_Environment_tr_2046_1st_6006
+17:26:38 evaluated TSBADU::387_UCR_id_85_Environment_tr_2046_1st_5549
+17:26:41 evaluated TSBADU::393_UCR_id_91_Environment_tr_2046_1st_4852
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:26:43 evaluated TSBADU::400_UCR_id_98_Environment_tr_2046_1st_5391
+17:26:51 evaluated TSBADU::405_UCR_id_103_Sensor_tr_2827_1st_5988
+17:26:53 evaluated TSBADU::411_UCR_id_109_Environment_tr_2046_1st_4852
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:27:12 evaluated TSBADU::415_UCR_id_113_Medical_tr_3000_1st_8612
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:27:30 evaluated TSBADU::419_UCR_id_117_Facility_tr_3000_1st_6168
+17:28:42 evaluated TSBADU::421_UCR_id_119_HumanActivity_tr_48750_1st_130700
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:28:50 evaluated TSBADU::426_UCR_id_124_Sensor_tr_2827_1st_4711
+17:29:58 evaluated TSBADU::439_UCR_id_137_HumanActivity_tr_48750_1st_110800
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:30:07 evaluated TSBADU::449_UCR_id_147_Sensor_tr_2847_1st_9330
+17:31:24 evaluated TSBADU::459_UCR_id_157_HumanActivity_tr_50000_1st_110260
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:31:26 evaluated TSBADU::463_UCR_id_161_Environment_tr_2046_1st_6006
+17:31:28 evaluated TSBADU::474_UCR_id_172_Environment_tr_2046_1st_6520
+17:31:36 evaluated TSBADU::493_UCR_id_191_Sensor_tr_2847_1st_9330
+17:31:38 evaluated TSBADU::495_UCR_id_193_Environment_tr_2046_1st_6520
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:31:41 evaluated TSBADU::496_UCR_id_194_Environment_tr_2046_1st_5391
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:31:43 evaluated TSBADU::499_UCR_id_197_Environment_tr_2046_1st_5703
+17:31:45 evaluated TSBADU::504_UCR_id_202_Environment_tr_2046_1st_5549
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:31:47 evaluated TSBADU::506_UCR_id_204_Environment_tr_2046_1st_5549
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:31:56 evaluated TSBADU::526_UCR_id_224_Sensor_tr_2827_1st_4711
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:31:56 evaluated TSBADU::780_YAHOO_id_230_Synthetic_tr_500_1st_893
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:32:07 evaluated TSBADU::797_YAHOO_id_247_Synthetic_tr_500_1st_893
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:32:15 evaluated TSBADU::806_YAHOO_id_256_Synthetic_tr_500_1st_893
+17:32:52 evaluated UCR2021::001_UCR_Anomaly_DISTORTED1sddb40_35000_52000_52620
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:33:29 evaluated UCR2021::002_UCR_Anomaly_DISTORTED2sddb40_35000_56600_56900
+17:34:06 evaluated UCR2021::003_UCR_Anomaly_DISTORTED3sddb40_35000_46600_46900
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:34:08 evaluated UCR2021::005_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature1_4000_5391_5392
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:34:10 evaluated UCR2021::006_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature2_4000_5703_5727
+17:34:12 evaluated UCR2021::007_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature3_4000_6520_6544
+17:34:14 evaluated UCR2021::008_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature4_4000_5549_5597
+17:34:16 evaluated UCR2021::009_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature5_4000_4852_4900
+17:34:18 evaluated UCR2021::010_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature6_4000_6006_6054
+17:34:34 evaluated UCR2021::013_UCR_Anomaly_DISTORTEDECG3_15000_16000_16100
+17:34:52 evaluated UCR2021::014_UCR_Anomaly_DISTORTEDECG3_8000_17000_17100
+17:36:35 evaluated UCR2021::015_UCR_Anomaly_DISTORTEDECG4_5000_16800_17100
+17:36:55 evaluated UCR2021::016_UCR_Anomaly_DISTORTEDECG4_5000_16900_17100
+17:37:14 evaluated UCR2021::017_UCR_Anomaly_DISTORTEDECG4_5000_17000_17100
+17:37:33 evaluated UCR2021::018_UCR_Anomaly_DISTORTEDECG4_8000_17000_17100
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:37:50 evaluated UCR2021::019_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z1_5000_6168_6212
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:38:07 evaluated UCR2021::020_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z2_5000_7175_7388
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:38:25 evaluated UCR2021::021_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z3_5000_5948_5993
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:38:42 evaluated UCR2021::022_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z4_4000_6527_6645
+17:39:00 evaluated UCR2021::023_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z5_5000_8612_8716
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:39:08 evaluated UCR2021::048_UCR_Anomaly_DISTORTEDTkeepFifthMARS_3500_5988_6085
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:39:16 evaluated UCR2021::049_UCR_Anomaly_DISTORTEDTkeepFirstMARS_3500_5365_5380
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:39:24 evaluated UCR2021::050_UCR_Anomaly_DISTORTEDTkeepForthMARS_3500_5988_6085
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:39:32 evaluated UCR2021::051_UCR_Anomaly_DISTORTEDTkeepSecondMARS_3500_9330_9340
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:39:40 evaluated UCR2021::052_UCR_Anomaly_DISTORTEDTkeepThirdMARS_3500_4711_4809
+17:40:51 evaluated UCR2021::076_UCR_Anomaly_DISTORTEDresperation10_48000_130700_131880
+17:41:54 evaluated UCR2021::077_UCR_Anomaly_DISTORTEDresperation11_58000_110800_110801
+17:42:38 evaluated UCR2021::078_UCR_Anomaly_DISTORTEDresperation1_100000_110260_110412
+17:44:00 evaluated UCR2021::080_UCR_Anomaly_DISTORTEDresperation2_30000_168250_168251
+17:45:14 evaluated UCR2021::081_UCR_Anomaly_DISTORTEDresperation3_45000_158250_158251
+17:46:13 evaluated UCR2021::082_UCR_Anomaly_DISTORTEDresperation4_70000_128430_128431
+17:47:33 evaluated UCR2021::083_UCR_Anomaly_DISTORTEDresperation9_38000_143411_143511
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:48:10 evaluated UCR2021::093_UCR_Anomaly_NOISE1sddb40_35000_52000_52620
+17:48:12 evaluated UCR2021::095_UCR_Anomaly_NOISECIMIS44AirTemperature4_4000_5549_5597
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:48:32 evaluated UCR2021::096_UCR_Anomaly_NOISEECG4_5000_16900_17100
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:48:49 evaluated UCR2021::097_UCR_Anomaly_NOISEGP711MarkerLFM5z3_5000_5948_5993
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:48:58 evaluated UCR2021::103_UCR_Anomaly_NOISETkeepThirdMARS_3500_4711_4809
+17:49:34 evaluated UCR2021::109_UCR_Anomaly_1sddb40_35000_52000_52620
+17:50:11 evaluated UCR2021::110_UCR_Anomaly_2sddb40_35000_56600_56900
+17:50:47 evaluated UCR2021::111_UCR_Anomaly_3sddb40_35000_46600_46900
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:50:49 evaluated UCR2021::113_UCR_Anomaly_CIMIS44AirTemperature1_4000_5391_5392
+17:50:51 evaluated UCR2021::114_UCR_Anomaly_CIMIS44AirTemperature2_4000_5703_5727
+17:50:52 evaluated UCR2021::115_UCR_Anomaly_CIMIS44AirTemperature3_4000_6520_6544
+17:50:54 evaluated UCR2021::116_UCR_Anomaly_CIMIS44AirTemperature4_4000_5549_5597
+17:50:56 evaluated UCR2021::117_UCR_Anomaly_CIMIS44AirTemperature5_4000_4852_4900
+17:50:58 evaluated UCR2021::118_UCR_Anomaly_CIMIS44AirTemperature6_4000_6006_6054
+17:51:14 evaluated UCR2021::121_UCR_Anomaly_ECG3_15000_16000_16100
+17:51:33 evaluated UCR2021::122_UCR_Anomaly_ECG3_8000_17000_17100
+17:53:23 evaluated UCR2021::123_UCR_Anomaly_ECG4_5000_16800_17100
+17:53:43 evaluated UCR2021::124_UCR_Anomaly_ECG4_5000_16900_17100
+17:54:03 evaluated UCR2021::125_UCR_Anomaly_ECG4_5000_17000_17100
+17:54:21 evaluated UCR2021::126_UCR_Anomaly_ECG4_8000_17000_17100
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:54:38 evaluated UCR2021::127_UCR_Anomaly_GP711MarkerLFM5z1_5000_6168_6212
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:54:56 evaluated UCR2021::128_UCR_Anomaly_GP711MarkerLFM5z2_5000_7175_7388
+17:55:13 evaluated UCR2021::129_UCR_Anomaly_GP711MarkerLFM5z3_5000_5948_5993
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:55:31 evaluated UCR2021::130_UCR_Anomaly_GP711MarkerLFM5z4_4000_6527_6645
+17:55:49 evaluated UCR2021::131_UCR_Anomaly_GP711MarkerLFM5z5_5000_8612_8716
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+17:55:57 evaluated UCR2021::156_UCR_Anomaly_TkeepFifthMARS_3500_5988_6085
+17:56:05 evaluated UCR2021::157_UCR_Anomaly_TkeepFirstMARS_3500_5365_5380
+17:56:13 evaluated UCR2021::158_UCR_Anomaly_TkeepForthMARS_3500_5988_6085
+17:56:21 evaluated UCR2021::159_UCR_Anomaly_TkeepSecondMARS_3500_9330_9340
+17:56:29 evaluated UCR2021::160_UCR_Anomaly_TkeepThirdMARS_3500_4711_4809
+17:57:42 evaluated UCR2021::184_UCR_Anomaly_resperation10_48000_130700_131880
+17:58:48 evaluated UCR2021::185_UCR_Anomaly_resperation11_58000_110800_110801
+17:59:33 evaluated UCR2021::186_UCR_Anomaly_resperation1_100000_110260_110412
+18:00:55 evaluated UCR2021::188_UCR_Anomaly_resperation2_30000_168250_168251
+18:02:08 evaluated UCR2021::189_UCR_Anomaly_resperation3_45000_158250_158251
+18:03:06 evaluated UCR2021::190_UCR_Anomaly_resperation4_70000_128430_128431
+18:04:21 evaluated UCR2021::191_UCR_Anomaly_resperation9_38000_143411_143511
+18:04:50 evaluated UCR2021::233_UCR_Anomaly_mit14157longtermecg_18913_24500_24501
+18:05:23 evaluated UCR2021::234_UCR_Anomaly_mit14157longtermecg_18913_24600_24601
+18:05:55 evaluated UCR2021::235_UCR_Anomaly_mit14157longtermecg_18913_75450_75451
+18:06:25 evaluated UCR2021::236_UCR_Anomaly_mit14157longtermecg_19313_46350_46390
+18:06:56 evaluated UCR2021::237_UCR_Anomaly_mit14157longtermecg_19313_89560_90370
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+/home/p76141495/.local/lib/python3.12/site-packages/sklearn/metrics/_classification.py:1879: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+18:07:28 evaluated UCR2021::238_UCR_Anomaly_mit14157longtermecg_21311_72600_72780
+rebuilt /home/p76141495/tsrd-core/research/core_synthesis_2026_12_02/stage12/S12_X/LAYER/REPORT.md; best=B0+L6/mean
+DONE series=109 systems=2180

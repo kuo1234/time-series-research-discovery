@@ -1,0 +1,9 @@
+scope,from_L,n,H_hit,P_peak,HL_hit,HL_peak,either_empty_hit,either_empty_peak
+one,both,26,26,3,13,0,21,2
+one,neither,1813,930,142,617,103,759,115
+one,only_H,6,6,1,3,0,4,0
+one,only_L,24,17,0,12,0,14,0
+two60,both,52,52,44,24,22,44,39
+two60,neither,233,196,91,103,50,181,87
+two60,only_H,7,7,4,3,1,5,3
+two60,only_L,16,11,4,3,2,10,4

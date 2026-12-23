@@ -1,0 +1,113 @@
+scope,method,direction,ref_method,ref_direction,alpha,test,denominator,observed,numeric_status,eligible_independent,claim_status,gap,reversal_0.01,reversal_0.001
+S,FULL,Bi,ORIG,Bi,0.1,stable_F1,7,NA,PASS,True,PASS,,False,False
+R_NEW,FULL,Bi,ORIG,Bi,0.1,stable_F1,0,NA,NOT_RUN,False,NOT_RUN,"No approved unseen independent sources. P11, EXT6, O1, PAPER11, prior confirmation sets and EDB/PSM/CONFIRM are exposed or reserved.",False,False
+S+R,FULL,Bi,ORIG,Bi,0.1,cross_domain,2,NA,INSUFFICIENT,False,INSUFFICIENT,R:INSUFFICIENT,False,False
+S,FULL,Bi,ORIG,Bi,0.01,stable_F1,7,NA,PASS,True,PASS,,NA,NA
+S,FULL,Bi,ORIG,Bi,0.001,stable_F1,7,NA,PASS,True,PASS,,NA,NA
+S,FULL,Bi,ORIG,Bi,max,stable_F1,7,NA,PASS,True,PASS,,NA,NA
+R_NEW,FULL,Bi,ORIG,Bi,max,stable_F1,0,NA,NOT_RUN,False,NOT_RUN,"No approved unseen independent sources. P11, EXT6, O1, PAPER11, prior confirmation sets and EDB/PSM/CONFIRM are exposed or reserved.",NA,NA
+S+R,FULL,Bi,ORIG,Bi,max,cross_domain,2,NA,INSUFFICIENT,False,INSUFFICIENT,R:INSUFFICIENT,NA,NA
+S,FULL,Bi,A3P,Bi,0.1,stable_F1,7,NA,PASS,True,PASS,,False,False
+R_NEW,FULL,Bi,A3P,Bi,0.1,stable_F1,0,NA,NOT_RUN,False,NOT_RUN,"No approved unseen independent sources. P11, EXT6, O1, PAPER11, prior confirmation sets and EDB/PSM/CONFIRM are exposed or reserved.",False,False
+S+R,FULL,Bi,A3P,Bi,0.1,cross_domain,2,NA,INSUFFICIENT,False,INSUFFICIENT,R:INSUFFICIENT,False,False
+S,FULL,Bi,A3P,Bi,0.01,stable_F1,7,NA,PASS,True,PASS,,NA,NA
+S,FULL,Bi,A3P,Bi,0.001,stable_F1,7,NA,PASS,True,PASS,,NA,NA
+S,FULL,Bi,A3P,Bi,max,stable_F1,7,NA,PASS,True,PASS,,NA,NA
+R_NEW,FULL,Bi,A3P,Bi,max,stable_F1,0,NA,NOT_RUN,False,NOT_RUN,"No approved unseen independent sources. P11, EXT6, O1, PAPER11, prior confirmation sets and EDB/PSM/CONFIRM are exposed or reserved.",NA,NA
+S+R,FULL,Bi,A3P,Bi,max,cross_domain,2,NA,INSUFFICIENT,False,INSUFFICIENT,R:INSUFFICIENT,NA,NA
+S,FULL,Bi,X,Bi,0.1,stable_F1,7,NA,PASS,True,PASS,,True,True
+R_NEW,FULL,Bi,X,Bi,0.1,stable_F1,0,NA,NOT_RUN,False,NOT_RUN,"No approved unseen independent sources. P11, EXT6, O1, PAPER11, prior confirmation sets and EDB/PSM/CONFIRM are exposed or reserved.",False,False
+S+R,FULL,Bi,X,Bi,0.1,cross_domain,2,NA,INSUFFICIENT,False,INSUFFICIENT,R:INSUFFICIENT,False,False
+S,FULL,Bi,X,Bi,0.01,stable_F1,7,NA,FAIL,True,FAIL,S7:FAIL;S8:FAIL;S9:FAIL;delta:FAIL;low:FAIL;drop_min:FAIL;pair_low:FAIL,NA,NA
+S,FULL,Bi,X,Bi,0.001,stable_F1,7,NA,FAIL,True,FAIL,S7:FAIL;S8:FAIL;S9:FAIL;delta:FAIL;low:FAIL;drop_min:FAIL;pair_low:FAIL,NA,NA
+S,FULL,Bi,X,Bi,max,stable_F1,7,NA,FAIL,True,FAIL,S7:FAIL;S8:FAIL;S9:FAIL;delta:FAIL;low:FAIL;drop_min:FAIL;pair_low:FAIL,NA,NA
+R_NEW,FULL,Bi,X,Bi,max,stable_F1,0,NA,NOT_RUN,False,NOT_RUN,"No approved unseen independent sources. P11, EXT6, O1, PAPER11, prior confirmation sets and EDB/PSM/CONFIRM are exposed or reserved.",NA,NA
+S+R,FULL,Bi,X,Bi,max,cross_domain,2,NA,FAIL,False,INSUFFICIENT,S:FAIL;R:INSUFFICIENT,NA,NA
+S,FULL,Bi,PICK,Bi,0.1,stable_F1,7,NA,PASS,True,PASS,,False,False
+R_NEW,FULL,Bi,PICK,Bi,0.1,stable_F1,0,NA,NOT_RUN,False,NOT_RUN,"No approved unseen independent sources. P11, EXT6, O1, PAPER11, prior confirmation sets and EDB/PSM/CONFIRM are exposed or reserved.",False,False
+S+R,FULL,Bi,PICK,Bi,0.1,cross_domain,2,NA,INSUFFICIENT,False,INSUFFICIENT,R:INSUFFICIENT,False,False
+S,FULL,Bi,PICK,Bi,0.01,stable_F1,7,NA,PASS,True,PASS,,NA,NA
+S,FULL,Bi,PICK,Bi,0.001,stable_F1,7,NA,PASS,True,PASS,,NA,NA
+S,FULL,Bi,PICK,Bi,max,stable_F1,7,NA,PASS,True,PASS,,NA,NA
+R_NEW,FULL,Bi,PICK,Bi,max,stable_F1,0,NA,NOT_RUN,False,NOT_RUN,"No approved unseen independent sources. P11, EXT6, O1, PAPER11, prior confirmation sets and EDB/PSM/CONFIRM are exposed or reserved.",NA,NA
+S+R,FULL,Bi,PICK,Bi,max,cross_domain,2,NA,INSUFFICIENT,False,INSUFFICIENT,R:INSUFFICIENT,NA,NA
+CLOSE2,FULL,Bi,ORIG,Bi,0.1,risk,5,NA,PASS,False,PASS,,True,True
+CLOSE2,FULL,Bi,ORIG,Bi,0.1,short,4,NA,PASS,False,PASS,,False,False
+CLOSE2,FULL,Bi,ORIG,Bi,0.1,original_unique,4,NA,FAIL,False,FAIL,one_covered:FAIL;one_peak:FAIL;two60_covered:INSUFFICIENT;two60_peak:FAIL,False,False
+CLOSE2,FULL,Bi,A3P,Bi,0.1,short,4,NA,PASS,False,PASS,,False,False
+CLOSE2,FULL,Bi,A3P,Bi,0.1,original_unique,4,NA,FAIL,False,FAIL,one_covered:FAIL;one_peak:FAIL;two60_covered:INSUFFICIENT,False,False
+CLOSE2,FULL,Bi,X,Bi,0.1,risk,5,NA,FAIL,False,FAIL,FN:FAIL,False,False
+CLOSE2,FULL,Bi,X,Bi,0.1,short,4,NA,FAIL,False,FAIL,one_covered:FAIL;two60_covered:FAIL,True,True
+CLOSE2,FULL,Bi,PICK,Bi,0.1,short,4,NA,PASS,False,PASS,,False,False
+CLOSE2,FULL,Bi,PICK,Bi,0.1,split_effective,534,181.0,PASS,False,PASS,,False,False
+CLOSE2,FULL,Bi,PICK,Bi,0.1,split_match_F1,4,7.798185843516013,PASS,False,PASS,,False,False
+CLOSE2,FULL,Bi,PICK,Bi,0.1,dense_split,7,NA,PASS,False,PASS,,False,False
+CLOSE2,FULL,Bi,ORIG+X,Bi,0.1,risk_all,2,NA,FAIL,False,FAIL,X:FAIL,False,False
+CLOSE2,FULL,Bi,ORIG+A3P+X,Bi,0.1,short_all,3,NA,FAIL,False,FAIL,X:FAIL,True,True
+CLOSE2,FULL,Bi,ORIG+A3P,Bi,0.1,original_unique_all,2,NA,FAIL,False,FAIL,ORIG:FAIL;A3P:FAIL,False,False
+Q3,FULL,Bi,ORIG,Bi,0.1,risk,5,NA,FAIL,False,FAIL,FN:FAIL,False,False
+Q3,FULL,Bi,ORIG,Bi,0.1,short,4,NA,FAIL,False,FAIL,two60_covered:FAIL,True,True
+Q3,FULL,Bi,ORIG,Bi,0.1,original_unique,4,NA,FAIL,False,FAIL,one_covered:INSUFFICIENT;one_peak:FAIL;two60_covered:INSUFFICIENT;two60_peak:FAIL,False,False
+Q3,FULL,Bi,A3P,Bi,0.1,short,4,NA,FAIL,False,FAIL,one_peak:FAIL;two60_covered:FAIL,True,False
+Q3,FULL,Bi,A3P,Bi,0.1,original_unique,4,NA,INSUFFICIENT,False,INSUFFICIENT,one_covered:INSUFFICIENT;one_peak:INSUFFICIENT;two60_covered:INSUFFICIENT,False,False
+Q3,FULL,Bi,X,Bi,0.1,risk,5,NA,FAIL,False,FAIL,FN:FAIL,False,False
+Q3,FULL,Bi,X,Bi,0.1,short,4,NA,FAIL,False,FAIL,one_peak:FAIL;two60_covered:FAIL,True,True
+Q3,FULL,Bi,PICK,Bi,0.1,short,4,NA,PASS,False,PASS,,False,False
+Q3,FULL,Bi,ORIG+X,Bi,0.1,risk_all,2,NA,FAIL,False,FAIL,ORIG:FAIL;X:FAIL,False,False
+Q3,FULL,Bi,ORIG+A3P+X,Bi,0.1,short_all,3,NA,FAIL,False,FAIL,ORIG:FAIL;A3P:FAIL;X:FAIL,True,False
+Q3,FULL,Bi,ORIG+A3P,Bi,0.1,original_unique_all,2,NA,FAIL,False,FAIL,ORIG:FAIL;A3P:INSUFFICIENT,False,False
+S,FULL,Bi,ORIG,Bi,0.001,risk,5,NA,FAIL,True,FAIL,FP:FAIL;normal_fp:FAIL;normal_rate:FAIL,NA,NA
+S,FULL,Bi,ORIG,Bi,0.001,short,4,NA,PASS,True,PASS,,NA,NA
+S,FULL,Bi,ORIG,Bi,0.001,original_unique,4,NA,FAIL,True,FAIL,one_covered:FAIL;one_peak:FAIL;two60_covered:FAIL;two60_peak:FAIL,NA,NA
+S,FULL,Bi,A3P,Bi,0.001,short,4,NA,PASS,True,PASS,,NA,NA
+S,FULL,Bi,A3P,Bi,0.001,original_unique,4,NA,FAIL,True,FAIL,one_covered:FAIL;one_peak:FAIL;two60_covered:FAIL;two60_peak:FAIL,NA,NA
+S,FULL,Bi,X,Bi,0.001,risk,5,NA,FAIL,True,FAIL,FP:FAIL;normal_fp:FAIL;normal_rate:FAIL,NA,NA
+S,FULL,Bi,X,Bi,0.001,short,4,NA,PASS,True,PASS,,NA,NA
+S,FULL,Bi,PICK,Bi,0.001,short,4,NA,PASS,True,PASS,,NA,NA
+S,FULL,Bi,ORIG+X,Bi,0.001,risk_all,2,NA,FAIL,True,FAIL,ORIG:FAIL;X:FAIL,NA,NA
+S,FULL,Bi,ORIG+A3P+X,Bi,0.001,short_all,3,NA,PASS,True,PASS,,NA,NA
+S,FULL,Bi,ORIG+A3P,Bi,0.001,original_unique_all,2,NA,FAIL,True,FAIL,ORIG:FAIL;A3P:FAIL,NA,NA
+S,FULL,Bi,ORIG,Bi,0.01,risk,5,NA,FAIL,True,FAIL,FP:FAIL;normal_fp:FAIL,NA,NA
+S,FULL,Bi,ORIG,Bi,0.01,short,4,NA,PASS,True,PASS,,NA,NA
+S,FULL,Bi,ORIG,Bi,0.01,original_unique,4,NA,FAIL,True,FAIL,one_covered:INSUFFICIENT;one_peak:FAIL;two60_covered:FAIL;two60_peak:FAIL,NA,NA
+S,FULL,Bi,A3P,Bi,0.01,short,4,NA,PASS,True,PASS,,NA,NA
+S,FULL,Bi,A3P,Bi,0.01,original_unique,4,NA,FAIL,True,FAIL,one_covered:INSUFFICIENT;one_peak:FAIL;two60_covered:FAIL;two60_peak:FAIL,NA,NA
+S,FULL,Bi,X,Bi,0.01,risk,5,NA,FAIL,True,FAIL,FP:FAIL;normal_fp:FAIL;normal_rate:FAIL,NA,NA
+S,FULL,Bi,X,Bi,0.01,short,4,NA,PASS,True,PASS,,NA,NA
+S,FULL,Bi,PICK,Bi,0.01,short,4,NA,PASS,True,PASS,,NA,NA
+S,FULL,Bi,ORIG+X,Bi,0.01,risk_all,2,NA,FAIL,True,FAIL,ORIG:FAIL;X:FAIL,NA,NA
+S,FULL,Bi,ORIG+A3P+X,Bi,0.01,short_all,3,NA,PASS,True,PASS,,NA,NA
+S,FULL,Bi,ORIG+A3P,Bi,0.01,original_unique_all,2,NA,FAIL,True,FAIL,ORIG:FAIL;A3P:FAIL,NA,NA
+S,FULL,Bi,ORIG,Bi,0.1,risk,5,NA,PASS,True,PASS,,True,True
+S,FULL,Bi,ORIG,Bi,0.1,short,4,NA,PASS,True,PASS,,False,False
+S,FULL,Bi,ORIG,Bi,0.1,original_unique,4,NA,FAIL,True,FAIL,one_covered:INSUFFICIENT;one_peak:FAIL;two60_covered:INSUFFICIENT;two60_peak:FAIL,False,False
+S,FULL,Bi,A3P,Bi,0.1,short,4,NA,PASS,True,PASS,,False,False
+S,FULL,Bi,A3P,Bi,0.1,original_unique,4,NA,FAIL,True,FAIL,one_covered:INSUFFICIENT;one_peak:FAIL;two60_covered:INSUFFICIENT;two60_peak:FAIL,False,False
+S,FULL,Bi,X,Bi,0.1,risk,5,NA,FAIL,True,FAIL,FN:FAIL,False,False
+S,FULL,Bi,X,Bi,0.1,short,4,NA,FAIL,True,FAIL,two60_covered:FAIL,True,True
+S,FULL,Bi,PICK,Bi,0.1,short,4,NA,PASS,True,PASS,,False,False
+S,FULL,Bi,ORIG+X,Bi,0.1,risk_all,2,NA,FAIL,True,FAIL,X:FAIL,False,False
+S,FULL,Bi,ORIG+A3P+X,Bi,0.1,short_all,3,NA,FAIL,True,FAIL,X:FAIL,True,True
+S,FULL,Bi,ORIG+A3P,Bi,0.1,original_unique_all,2,NA,FAIL,True,FAIL,ORIG:FAIL;A3P:FAIL,False,False
+CLOSE2_near,FULL,Bi,ORIG,Bi,0.1,risk,5,NA,PASS,False,PASS,,True,True
+CLOSE2_near,FULL,Bi,ORIG,Bi,0.1,short,4,NA,PASS,False,PASS,,False,False
+CLOSE2_near,FULL,Bi,ORIG,Bi,0.1,original_unique,4,NA,FAIL,False,FAIL,one_covered:INSUFFICIENT;one_peak:FAIL;two60_covered:INSUFFICIENT;two60_peak:FAIL,False,False
+CLOSE2_near,FULL,Bi,A3P,Bi,0.1,short,4,NA,PASS,False,PASS,,False,False
+CLOSE2_near,FULL,Bi,A3P,Bi,0.1,original_unique,4,NA,INSUFFICIENT,False,INSUFFICIENT,one_covered:INSUFFICIENT;one_peak:INSUFFICIENT;two60_covered:INSUFFICIENT;two60_peak:INSUFFICIENT,False,False
+CLOSE2_near,FULL,Bi,X,Bi,0.1,risk,5,NA,FAIL,False,FAIL,FN:FAIL,False,False
+CLOSE2_near,FULL,Bi,X,Bi,0.1,short,4,NA,FAIL,False,FAIL,one_covered:FAIL;two60_covered:FAIL,False,True
+CLOSE2_near,FULL,Bi,PICK,Bi,0.1,short,4,NA,PASS,False,PASS,,False,False
+CLOSE2_near,FULL,Bi,PICK,Bi,0.1,split_effective,416,71.0,PASS,False,PASS,,False,False
+CLOSE2_near,FULL,Bi,PICK,Bi,0.1,split_match_F1,4,8.565148389170181,PASS,False,PASS,,False,False
+CLOSE2_near,FULL,Bi,PICK,Bi,0.1,dense_split,7,NA,PASS,False,PASS,,False,False
+CLOSE2_near,FULL,Bi,ORIG+X,Bi,0.1,risk_all,2,NA,FAIL,False,FAIL,X:FAIL,False,False
+CLOSE2_near,FULL,Bi,ORIG+A3P+X,Bi,0.1,short_all,3,NA,FAIL,False,FAIL,X:FAIL,False,True
+CLOSE2_near,FULL,Bi,ORIG+A3P,Bi,0.1,original_unique_all,2,NA,FAIL,False,FAIL,ORIG:FAIL;A3P:INSUFFICIENT,False,False
+R_NEW,FULL,Bi,ORIG,Bi,0.1,risk,0,NA,NOT_RUN,False,NOT_RUN,"No approved unseen independent sources. P11, EXT6, O1, PAPER11, prior confirmation sets and EDB/PSM/CONFIRM are exposed or reserved.",NA,NA
+R_NEW,FULL,Bi,X,Bi,0.1,risk,0,NA,NOT_RUN,False,NOT_RUN,"No approved unseen independent sources. P11, EXT6, O1, PAPER11, prior confirmation sets and EDB/PSM/CONFIRM are exposed or reserved.",NA,NA
+R_NEW,FULL,Bi,ORIG,Bi,0.1,short,0,NA,NOT_RUN,False,NOT_RUN,"No approved unseen independent sources. P11, EXT6, O1, PAPER11, prior confirmation sets and EDB/PSM/CONFIRM are exposed or reserved.",NA,NA
+R_NEW,FULL,Bi,A3P,Bi,0.1,short,0,NA,NOT_RUN,False,NOT_RUN,"No approved unseen independent sources. P11, EXT6, O1, PAPER11, prior confirmation sets and EDB/PSM/CONFIRM are exposed or reserved.",NA,NA
+R_NEW,FULL,Bi,X,Bi,0.1,short,0,NA,NOT_RUN,False,NOT_RUN,"No approved unseen independent sources. P11, EXT6, O1, PAPER11, prior confirmation sets and EDB/PSM/CONFIRM are exposed or reserved.",NA,NA
+R_NEW,FULL,Bi,ORIG,Bi,0.1,original_unique,0,NA,NOT_RUN,False,NOT_RUN,"No approved unseen independent sources. P11, EXT6, O1, PAPER11, prior confirmation sets and EDB/PSM/CONFIRM are exposed or reserved.",NA,NA
+R_NEW,FULL,Bi,A3P,Bi,0.1,original_unique,0,NA,NOT_RUN,False,NOT_RUN,"No approved unseen independent sources. P11, EXT6, O1, PAPER11, prior confirmation sets and EDB/PSM/CONFIRM are exposed or reserved.",NA,NA
+S+R+CLOSE2,FULL,Bi,ORIG,Bi,0.1,recommend_replacement,22,NA,FAIL,False,INSUFFICIENT,S_risk_X:FAIL;S_short_X:FAIL;S_original_unique_ORIG:FAIL;S_original_unique_A3P:FAIL;R_NEW:INSUFFICIENT;CLOSE2_risk_X:FAIL;CLOSE2_short_X:FAIL;CLOSE2_original_unique_ORIG:FAIL;CLOSE2_original_unique_A3P:FAIL;CLOSE2_near_short_X:FAIL;CLOSE2_near_original_unique_ORIG:FAIL,NA,NA

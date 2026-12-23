@@ -1,0 +1,4 @@
+F1_ALL min_raw_margin=2.408e-06 ('UCR2021::082_UCR_Anomaly_DISTORTEDresper', '193680', 'normal') windows<1e-5: 2 of which event-overlap alerts: 0
+ppp_ALL min_raw_margin=1.154e-06 ('UCR2021::125_UCR_Anomaly_ECG4_5000_17000', '25080', 'normal') windows<1e-5: 8 of which event-overlap alerts: 0
+F1_Cself_Rself_K1500 min_raw_margin=2.408e-06 ('UCR2021::082_UCR_Anomaly_DISTORTEDresper', '193680', 'normal') windows<1e-5: 2 of which event-overlap alerts: 0
+fff_OFFLINE min_raw_margin=5.864e-06 ('UCR2021::125_UCR_Anomaly_ECG4_5000_17000', '25980', '') windows<1e-5: 5 of which event-overlap alerts: 0

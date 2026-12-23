@@ -1,0 +1,28 @@
+{
+  "pool": "S12_FUSE/L/series.csv rows filtered to E==1 and system==FIX240",
+  "n_series": 109,
+  "n_groups": 9,
+  "arms": [
+    "B0",
+    "C10/max",
+    "C10/mean",
+    "C20/max",
+    "C20/mean",
+    "G120/max",
+    "G120/mean",
+    "G60/max",
+    "G60/mean"
+  ],
+  "candidate": {
+    "W": 240,
+    "stride": 60,
+    "NMS_distance": 120,
+    "budget": "ceil(1% * candidates)"
+  },
+  "calibration": "each branch separately on prefix: (score - median)/IQR; IQR<=0 disables fusion and falls back to B0",
+  "cpu_branch": "trailing rolling maximum of the B0 point stream, width=60",
+  "ap_vus": "s4_metrics.evaluate_one on test-only points, TSB-AD 1.5",
+  "elapsed_seconds": 1046.4309517927468,
+  "disk_token_cache": false,
+  "GPU_arms": "evaluated from private scored-point files"
+}

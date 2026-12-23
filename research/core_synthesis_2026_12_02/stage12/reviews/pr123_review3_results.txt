@@ -1,0 +1,84 @@
+constant 780 C_partial a0 mean n,sd 32 0.0 published/unit-scale/B0 (start,hit,fp) ('800', 1, 13) ('800', 1, 13) ('800', 1, 34)
+constant 780 C_partial a0 max n,sd 32 0.0 published/unit-scale/B0 (start,hit,fp) ('800', 1, 34) ('800', 1, 34) ('800', 1, 34)
+constant 797 C_partial a0 mean n,sd 32 0.0 published/unit-scale/B0 (start,hit,fp) ('1040', 0, 0) ('1040', 0, 0) ('1040', 0, 6)
+constant 797 C_partial a0 max n,sd 32 0.0 published/unit-scale/B0 (start,hit,fp) ('1040', 0, 6) ('1040', 0, 6) ('1040', 0, 6)
+constant 806 C a0 mean n,sd 234 0.0 published/unit-scale/B0 (start,hit,fp) ('980', 0, 0) ('980', 0, 0) ('980', 0, 8)
+constant 806 C a0 max n,sd 234 0.0 published/unit-scale/B0 (start,hit,fp) ('920', 0, 8) ('920', 0, 8) ('980', 0, 8)
+constant 806 C sh mean n,sd 234 6.938893903907228e-18 published/unit-scale/B0 (start,hit,fp) ('800', 1, 233) ('980', 0, 0) ('980', 0, 8)
+constant 806 C sh max n,sd 234 6.938893903907228e-18 published/unit-scale/B0 (start,hit,fp) ('800', 1, 233) ('920', 0, 8) ('980', 0, 8)
+C selections & p99 88/88, full length B0 559/559
+L verified 4472 rows Counter({('all', 'unreachable'): 53, ('main', 'unreachable'): 53, ('all', 'cross'): 51, ('main', 'cross'): 51}) AP n/mismatch >1e-9/max 4464 0 (np.float64(4.440892098500626e-16), 'UCR2021::170_UCR_Anomaly_gaitHunt1_18500_33070_33180', 'FIX240')
+main/PER1/mean B0-second-fused {'000': 13136, '001': 3, '010': 37, '011': 67, '100': 67, '101': 34, '111': 1601} group +/-/0 8 9 199
+main/PER1/max B0-second-fused {'000': 13133, '001': 6, '010': 66, '011': 38, '100': 34, '101': 67, '110': 4, '111': 1597} group +/-/0 8 3 205
+main/PERk/mean B0-second-fused {'000': 13166, '001': 4, '010': 38, '011': 35, '100': 41, '101': 33, '111': 1628} group +/-/0 5 8 203
+AUC-PR macro diff [0.0082565  0.00120503 0.01842674] mean by series 0.011470799598612667
+VUS-PR macro diff [0.00575682 0.00169474 0.01077292] mean by series 0.009856239631029324
+largest gain counts
+{'Gb5cc999d83c1': 23, 'Gd9d259444c60': 4, 'Gd11c985ccd0b': 3, 'G2afd34637bf1': 2}
+largest net detail TSBADU::287_TODS_id_1_Synthetic_tr_500_1st_11 23 21 222
+same width all rows 100
+unreachable, series affected, series lost 53 22 1 reachable-only pp [-0.54043678 -1.41016355  0.06681593]
+single 282 0 3 macro pp -1.2152777777777777
+multi 167 39 38 macro pp 0.0037796991288701997
+ok 350 39 41 macro pp -0.7128710673293668
+same-width 99 0 0 macro pp 0.0
+changed-width 251 39 41 macro pp -1.0468286844566375
+main/PERk/max B0-second-fused {'000': 13166, '001': 4, '010': 60, '011': 13, '100': 9, '101': 65, '110': 2, '111': 1626} group +/-/0 6 2 208
+main/PERk-PREF/mean B0-second-fused {'000': 13540, '001': 4, '010': 17, '011': 19, '100': 21, '101': 13, '111': 1331} group +/-/0 11 8 197
+main/PERk-PREF/max B0-second-fused {'000': 13535, '001': 9, '010': 22, '011': 14, '100': 16, '101': 18, '111': 1331} group +/-/0 11 7 198
+all/PER1/mean B0-second-fused {'000': 13166, '001': 3, '010': 37, '011': 70, '100': 67, '101': 34, '111': 1677} group +/-/0 10 9 206
+all/PER1/max B0-second-fused {'000': 13163, '001': 6, '010': 66, '011': 41, '100': 34, '101': 67, '110': 4, '111': 1673} group +/-/0 10 3 212
+all/PERk/mean B0-second-fused {'000': 13194, '001': 4, '010': 39, '011': 39, '100': 41, '101': 33, '111': 1704} group +/-/0 8 8 209
+all minus two groups pp [-0.49304029 -1.36251601  0.0970818 ]
+all/PERk/max B0-second-fused {'000': 13194, '001': 4, '010': 61, '011': 17, '100': 9, '101': 65, '110': 2, '111': 1702} group +/-/0 9 2 214
+all/PERk-PREF/mean B0-second-fused {'000': 13569, '001': 4, '010': 19, '011': 24, '100': 22, '101': 13, '111': 1403} group +/-/0 14 8 203
+all/PERk-PREF/max B0-second-fused {'000': 13564, '001': 9, '010': 24, '011': 19, '100': 16, '101': 19, '111': 1403} group +/-/0 14 7 204
+CIs verified 12
+E selections, status and source 478
+ledger  82082
+#189 paired removal reconstructed 20 158220 1.409431245307552 1.3179775478020324
+ledger _partial 16877
+W6 hits ['387', '797', '806', '048', '001', '419', '780'] delay within rescued {'387': 0.0, '797': 0.0, '806': 0.0, '048': 33.0} #189 post,margin 69 -0.009696473181247722
+mean+W6 hits ['387', '806', '001', '419', '780'] delay within rescued {'387': 0.0, '806': 0.0} #189 post,margin 111 -0.5833244362104173
+W6 missed      post  K
+id
+048     8  2
+797     2  1
+mean+W6 AP 0.03258913703680327 419 0.2743730537725233 0.358480507404836 0.7653778883510416 0.008410745363231272
+mean+W6 VUS 0.06790210076746314 797 0.6955713139099631 0.7469231084420945 0.9312488876676487 0.005135179453213153
+max+W6 hits ['797', '806', '001', '419', '780'] delay within rescued {'797': 0.0, '806': 0.0} #189 post,margin 105 -0.489294223608274
+mean+FIX hits ['387', '048', '189', '001', '419', '780'] delay within rescued {'387': 0.0, '048': 75.0, '189': 0.0} #189 post,margin 13 0.2246248787679368
+fp 21660.0 21908.0
+segments 480.0 541.0
+F hits ['387', '806', '001', '419', '780'] delay within rescued {'387': 0.0, '806': 0.0} #189 post,margin 40 -0.07590194192917754
+F-IND hits ['387', '806', '189', '001', '419', '780'] delay within rescued {'387': 0.0, '806': 0.0, '189': nan} #189 post,margin 24 0.010463847521941627
+F-PERM hits ['387', '806', '189', '001', '419', '780'] delay within rescued {'387': 0.0, '806': 0.0, '189': nan} #189 post,margin 24 0.009497883134540475
+A0 hit ['419', '780', '001']
+A0 max_hit ['387', '419', '780', '806', '001']
+A0 top_hit ['387', '419', '780', '806', '001']
+A0 controls 387 max/top relative, mean+W6 absolute start 3300 3300 5346
+A0 controls 806 max/top relative, mean+W6 absolute start 180 180 680
+IND/PERM Jaccard 1 58 104 0.5576923076923077
+IND/PERM Jaccard 240 14760 17040 0.8661971830985915
+B files,rows,shared E rows 60 2532 108 IND/PERM min median max #189 0.9885891391008744 0.997115816031154 0.9985438493425636 0.997115816031154
+Srel crosschecks 12
+W240 B0 hit ['419', '780', '001'] AP VUS normal fp 0.2508151531444908 0.3866011855563892 3513
+W240 OM-PERM hit ['387', '419', '780', '806', '001', '048'] AP VUS normal fp 0.30918849075757393 0.35821674975058204 4639
+W240-L12h B0 hit ['419', '780', '001'] AP VUS normal fp 0.250815061370579 0.38660120925314884 3513
+W240-L12h OM-PERM hit ['387', '419', '780', '806', '001', '048'] AP VUS normal fp 0.3091858750365377 0.35798051297274874 4651
+W240-L6 B0 hit ['387', '419', '780', '797', '806', '001'] AP VUS normal fp 0.17601822030504832 0.24063274276117175 2185
+W240-L6 OM-PERM hit ['387', '419', '780', '797', '806', '001', '048'] AP VUS normal fp 0.25793403831136724 0.36754191828235466 3543
+fixture rows 3744
+avg_L6_perm hit/clean, saved/clean/rot/jit/solo 43 16 13 5 8 3 12
+vs_B0       kept  lost  miss  saved
+id
+P120_n0.03     7     0     3      2
+P120_n0.15     4     1     7      0
+P120_n0.30     6     0     5      1
+P240_n0.03     6     0     1      5
+P240_n0.15     4     0     3      5
+P240_n0.30     3     2     7      0
+clean saved per cell {'P120_n0.03': 0, 'P120_n0.30': 0, 'P240_n0.03': 3, 'P240_n0.15': 2}
+avg_L12_perm hit/clean, saved/clean/rot/jit/solo 41 13 13 3 9 3 13
+avg_L6_fixed hit/clean, saved/clean/rot/jit/solo 42 9 14 6 8 3 13
+avg_L12_fixed hit/clean, saved/clean/rot/jit/solo 43 8 13 4 9 2 13
