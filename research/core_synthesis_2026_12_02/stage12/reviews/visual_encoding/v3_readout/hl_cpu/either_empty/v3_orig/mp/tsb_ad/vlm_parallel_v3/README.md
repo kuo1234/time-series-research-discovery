@@ -1,6 +1,6 @@
 # VLM 平行實驗 v3｜先驗證看圖能力，再決定能否改分、移峰或補點
 
-2026-12-23 · PR #123 · **實驗設計，尚未執行** · [v2 結案](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7955350263) · [最新回傳](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7939914567)
+2026-12-23 · PR #123 · **PILOT 三線停止** · [VLM v3 詳細審查](review/README.md) · [本輪回報](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7993874069) · [v2 結案](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7955350263) · [先前回傳](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7939914567)
 
 [原機工作單](RUN.md) · [盲測與合成](PROBES.md) · [方法、畫面與對照](METHOD.md) · [評分和停止條件](EVALUATION.md) · [回傳 ZIP](RETURN.md) · [設定](protocol.json) · [題目與輸出格式](prompts/) · [答案轉動作](decision.py) · [盲測自動驗收](probe_gate.py)
 
