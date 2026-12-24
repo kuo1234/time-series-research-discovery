@@ -1,8 +1,12 @@
 # Stage 12｜VLM 審查入口
 
 追蹤 #127 · ViT 上游 #126 · 歷史紀錄 #123。這是審查快照，並非獨立執行環境。最新決策以 Issue 與對應結果封存為準。
+
 [2026-12-24 全線複審與核對程式](review_20261224/README.md)　涵蓋 v4 定位重讀、v5 底圖配對重算、v6 疊圖及格轉框反例。
 
+## 下一批實驗（待實作）
+
+[VLM 中央複查、換參考、區段定位、雙峰與降誤報](parallel_plan_20261224/README.md) · [並行工作表](parallel_plan_20261224/jobs.csv) · [共同評分](parallel_plan_20261224/PROTOCOL.md) · [回傳 ZIP](parallel_plan_20261224/RETURN.md)
 
 ## 本輪先看
 
