@@ -6,6 +6,8 @@
 
 ## ViT 並行研究
 
+**[第一批 REAL F1 修正附錄](vit_parallel1_f1_20261225/README.md)**：以此取代先行版的 REAL F1 區間及穩定性。保留原表，96 項已重算。
+
 - [第一批先行包](vit_parallel1/README.md) · [外審、計數核對與 F1 重抽修正](vit_parallel1_review_20261225/README.md)。V6_FULL 停止，保留 M2-P0。真實原生排名待終版。
 - [第二批計畫](vit_parallel2_plan_20261225/README.md) · [工作表](vit_parallel2_plan_20261225/jobs.csv) · [驗收與 ZIP](vit_parallel2_plan_20261225/RETURN.md)。主驗附加峰的有限精修，第四層、拒報及框外候選獨立測試。
 
