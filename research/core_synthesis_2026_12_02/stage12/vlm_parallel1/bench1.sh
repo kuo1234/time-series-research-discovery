@@ -5,8 +5,8 @@ W=$(cat ~/.vlm5_work); set -a; . "$W/env.sh"; set +a; export PORT=8013; cd "$W/p
 until grep -q P1_EXIT "$W/logs/p1dev.log"; do sleep 10; done; sleep 20
 docker ps --format '{{.Names}}' | grep -q vlm && { echo "another server is running"; echo BENCH_DONE; exit 7; }
 trap 'bash "$W/serve5.sh" stop; echo BENCH_DONE' EXIT
-for c in "16 4096 16" "16 16384 16" "32 16384 32" "64 32768 64"; do set -- $c; n=b$1_$2; rm -rf "$W/private/$n"; mkdir "$W/private/$n"; cp -r "$W/private/x500/png" "$W/private/x500/requests.json" "$W/private/$n/"
-  MAX_SEQS=$1 MAX_BATCHED=$2 UTIL=0.60 bash "$W/serve5.sh" start | grep -E "READY|EXITED" && { echo "seqs $1 batched $2 workers $3"; nice "$PY" -B send1.py "$W/private/$n" 8013 "$3"; nvidia-smi --query-compute-apps=used_memory --format=csv,noheader; free -g | sed -n 2p; }
+for c in ${CONFIGS:-"16,4096,16" "16,16384,16" "32,16384,32" "64,32768,64"}; do set -- ${c//,/ }; n=b$1_$2; rm -rf "$W/private/$n"; mkdir "$W/private/$n"; cp -r "$W/private/x500/png" "$W/private/x500/requests.json" "$W/private/$n/"
+  MAX_SEQS=$1 MAX_BATCHED=$2 UTIL=${UTIL:-0.60} bash "$W/serve5.sh" start | grep -E "READY|EXITED" && { echo "seqs $1 batched $2 workers $3"; nice "$PY" -B send1.py "$W/private/$n" 8013 "$3"; nvidia-smi --query-compute-apps=used_memory --format=csv,noheader; free -g | sed -n 2p; }
 done
 "$PY" -B - <<PY
 import json,itertools

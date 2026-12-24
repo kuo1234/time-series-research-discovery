@@ -18,8 +18,8 @@ def bi(d):
     s = pd.Series(d); n = max(1, len(d) // 100); return ((s.ewm(span=n).mean() + s[::-1].ewm(span=n).mean()[::-1]) / 2).to_numpy()
 
 
-def cut(d):
-    H = bi(d); m = H > H.mean() + Z * H.std(); e = np.flatnonzero(np.diff(np.r_[0, m, 0])); return [(int(a), int(b), int(a) + int(np.argmax(d[a:b]))) for a, b in zip(e[::2], e[1::2])]
+def cut(d, z=Z):
+    H = bi(d); m = H > H.mean() + z * H.std(); e = np.flatnonzero(np.diff(np.r_[0, m, 0])); return [(int(a), int(b), int(a) + int(np.argmax(d[a:b]))) for a, b in zip(e[::2], e[1::2])]
 
 
 def signs(cells, key, how, F, more):

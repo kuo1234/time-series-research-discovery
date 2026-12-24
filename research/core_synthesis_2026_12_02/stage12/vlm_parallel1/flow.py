@@ -4,8 +4,8 @@
     flow.py next SET STAGE      build a follow-up stage from the stored answers: retry | center | first | micro
     flow.py fixed SET NB        fixed questions on new bases (root of the batch + 100), Q1 only; follow-ups with next SET
     flow.py ask SET STAGE       send every distinct request once
-Per file at most 160 views: Q1 32 pairs, retry 8, center 32 (different first, then same), locate 8 (first 4, micro 4).
-The planned overlay question is asked for the same cells as an extra arm (stage over) and never feeds the main route.
+Per file at most 160 views in all: Q1 32 pairs, retry 8, center 32 (different first, then same), first 8, micro 8, each stage stops at 160.
+The planned overlay question (stage over) is an extra arm of DEV only and never feeds the main route.
 """
 import json, os, sys, time, threading
 from collections import defaultdict
@@ -16,7 +16,7 @@ import numpy as np
 import core as C1, cells6 as K, round2 as R2, round3 as R3, ro5
 import render as R
 
-ROOT = K.C.WORK / "private/p1"; CAP = dict(q1=32, retry=8, center=32, over=8, first=8, micro=8); PORT = int(os.environ.get("PORT", 8013))
+ROOT = K.C.WORK / "private/p1"; VIEWS = 160; CAP = dict(q1=32, retry=8, center=32, over=8, first=8, micro=8); PORT = int(os.environ.get("PORT", 8013))
 ORDER = lambda tag: K.orders("p1|" + tag)
 MICRO = list("ABCDE") + ["LEFT", "RIGHT", "MULTIPLE", "NONE", "UNSURE"]
 K.B4.CFG["prompts"]["micro"] = dict(answers=MICRO, user="Two traces on the same scale show the same stretch of a repeating signal. The upper trace is a comparison. In the lower trace five samples are lettered. Compared with the upper trace, where does the lower trace have a single isolated departure, up or down? Return the letter directly under its strongest sample. Choose LEFT or RIGHT if the departure lies outside the lettered samples on that side, MULTIPLE if there are two or more separate departures, NONE if the traces agree, UNSURE if this cannot be judged.\n")
@@ -106,13 +106,13 @@ def sign(t, gate="veto"):
 
 
 def next_one(a):
-    s, d, stage, T1 = a; z, x, P = s if isinstance(s[0], np.ndarray) else K.load(s); out = []; n = 0
+    s, d, stage, T1, used = a; z, x, P = s if isinstance(s[0], np.ndarray) else K.load(s); out = []; n = 0
     pick = dict(retry=lambda t: t["q1"] in ("unknown", "ref_odd") and t["views"], center=lambda t: t["verdict"] in ("D", "S"), over=lambda t: t["verdict"] == "S" and t.get("center") is not None,
                 first=lambda t: t["W"] == 60 and sign(t) == 1, micro=lambda t: t.get("first") in list(R3.SEC))[stage]
     T1 = [t for t in T1 if pick(t)]
     if stage == "center": T1.sort(key=lambda t: t["verdict"] != "D")
     for t in T1:
-        if n == CAP[stage]: break
+        if n == CAP[stage] or (stage != "over" and used + 2 * n + 2 > VIEWS): break
         W, j, ref, how = t["W"], t["j"], t["ref"], t.get("how"); tag = f"{t['key']}|{W}|{j}|{stage}"; q = dict(key=t["key"], W=W, j=j, refs=ref, how=how, views=[])
         if stage == "retry":
             ref, how = C1.references(z, W, j, P, avoid=t["refs"]) if "given" not in t else (t["given"], "outbox"); q.update(refs=ref, how=how)
@@ -141,8 +141,12 @@ def plan(st):
 def nxt(st, stage):
     d = folder(st, stage); by = defaultdict(list)
     for t in route(st).values(): by[t["key"]].append(t)
+    used = defaultdict(int)
+    for g in ("q1", "retry", "center", "first", "micro"):
+        if g == stage: break
+        for q in load(st, g)[0]: used[q["key"]] += len(q["views"])
     src = {s[0]: s for s in series(st)} if not st.startswith("fix") else fixed_src(st)
-    with ProcessPoolExecutor(8) as ex: A = list(ex.map(next_one, [(src[k], d, stage, v) for k, v in by.items()]))
+    with ProcessPoolExecutor(8) as ex: A = list(ex.map(next_one, [(src[k], d, stage, v, used[k]) for k, v in by.items()]))
     K.write(d, "queue.jsonl", [q for x in A for q in x]); report(st, stage)
 
 
@@ -195,7 +199,7 @@ def fixed(st, nb):
 
 
 # ---------------------------------------------------------------- requests
-def ask(st, stage, workers=16):
+def ask(st, stage, workers=int(os.environ.get("WORKERS", 16))):
     d = ROOT / st / stage; todo = {v["body"]: v for q in K.lines(d / "queue.jsonl") for v in q["views"]}; done = K.answers(d); left = [b for b in sorted(todo) if b not in done]
     if not left: return print("ASKED", st, stage, 0, flush=True)
     K.B4.preflight(PORT); lock, t = threading.Lock(), time.time()
