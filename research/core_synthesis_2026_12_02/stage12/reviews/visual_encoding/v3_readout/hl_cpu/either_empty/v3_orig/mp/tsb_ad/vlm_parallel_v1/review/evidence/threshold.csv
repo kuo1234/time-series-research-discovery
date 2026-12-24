@@ -1,0 +1,6 @@
+method,tiles_up,tiles_down,oldq_FP,oldq_FN,oldq_outside,oldq_short_E,flips_on_inside,flips_off_inside,flips_on_outside,flips_off_outside,flips_on_unqueued,flips_off_unqueued,new_covered_up_tile_direct,new_covered_no_up_tile
+R,691,2814,4349,303,179387,453,3084,15456,10071,3809,9845,3568,3,12
+R_down,0,2814,4348,306,176100,453,16,14603,14399,14,13751,13,0,16
+R_perm,691,2814,4434,314,179477,452,3808,15408,12942,885,12612,835,0,12
+R_up,691,0,4489,296,196855,453,2818,9,3,8457,2,7077,3,0
+R_vit,2390,673,4543,299,208470,455,12268,1147,0,22324,0,21228,3,0

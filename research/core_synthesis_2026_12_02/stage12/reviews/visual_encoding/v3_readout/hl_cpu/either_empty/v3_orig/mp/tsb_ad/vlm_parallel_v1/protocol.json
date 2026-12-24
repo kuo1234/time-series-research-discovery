@@ -1,0 +1,127 @@
+{
+  "id": "vlm-parallel-v1",
+  "status": "design_only",
+  "execution": "lab_only",
+  "pr": 123,
+  "parent": "053502173b7e92c0ac4344900319b5627afefac1",
+  "baseline": {
+    "detector": "N0",
+    "score": "original_full_A_unsmoothed",
+    "tri": "4841f6ead653b90b6573fee5dd7906f076c95838",
+    "nf": "edfcc62793975e5aac13017b3f2fb9ee16e8c808",
+    "tsb_ad": "2d7471eb05d94061bdb5ffbbc38741201124e9e9",
+    "requires_clip_context_results": false,
+    "offline": true,
+    "train": false,
+    "numeric_detector": false,
+    "coordinates": "zero_based_half_open_after_dropna"
+  },
+  "vlm": {
+    "local_only": true,
+    "model": "Qwen/Qwen4-35B-A3B-FP8",
+    "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 26011,
+    "thinking": false,
+    "max_tokens": 96,
+    "timeout_seconds": 600,
+    "retries_if_no_http_response": 1,
+    "image_px": [1344, 1008],
+    "prompt_source": "PROMPTS.md",
+    "max_technical_failure_rate": 0.02,
+    "model_answer_selection": "one_primary_call_no_voting",
+    "schemas": {
+      "R": {
+        "type": "object",
+        "required": ["b1", "b2", "extra"],
+        "additionalProperties": false,
+        "properties": {
+          "b1": {"type": "string", "enum": ["match", "mismatch", "unsure"]},
+          "b2": {"type": "string", "enum": ["match", "mismatch", "unsure"]},
+          "extra": {"type": "string", "enum": ["yes", "no", "unsure"]}
+        }
+      },
+      "P_template": {
+        "type": "object",
+        "required": ["choice", "recovery"],
+        "additionalProperties": false,
+        "properties": {
+          "choice": {"type": "string", "enum": ["b1", "b2", "b3", "none", "unsure"]},
+          "recovery": {"type": "string", "enum": ["yes", "no", "unsure"]}
+        }
+      }
+    },
+    "P_restrict_choice_to_shown_ids_plus": ["none", "unsure"]
+  },
+  "selection_salt": 62101,
+  "R": {
+    "tile": 60,
+    "context_each_side": 60,
+    "selection": {"highest": 4, "remaining_upper_half": 2, "remaining_lower_half": 2},
+    "main_max_per_file": 8,
+    "references": "two_nearest_complete_disjoint_views_same_series",
+    "actions": {"match_match_no": -1, "mismatch_mismatch_yes": 1, "default": 0},
+    "ramp_samples": 8,
+    "lambda": 0.5,
+    "scale": "population_std_H_per_file_per_direction",
+    "apply": "after_smoothing_once_before_threshold",
+    "peak": "earliest_original_A_argmax_in_new_run",
+    "recompute_threshold": true,
+    "replays": ["N0", "R", "R_down", "R_up", "R_vit", "R_perm"],
+    "synthetic_only": ["R_near", "R_far"]
+  },
+  "V": {
+    "input": "N0_Bi_0.1",
+    "require_negative_e_everywhere": true,
+    "protect_N0_alpha": 0.01,
+    "extra_calls": 0,
+    "new_curve": false
+  },
+  "P": {
+    "input": "N0_Bi_0.1",
+    "keep_anchor": true,
+    "min_distance": 2,
+    "max_distance_from_anchor": 96,
+    "max_choices": 3,
+    "max_additions_per_segment": 1,
+    "main_max_per_file": 4,
+    "require_recovery_yes": true,
+    "controls": ["P_all", "P_same", "P_count"],
+    "new_curve": false
+  },
+  "synthetic": {
+    "dev": {"root": 6211101, "families": 4, "bases_per_family": 4},
+    "confirm": {"root": 6211102, "families": 4, "bases_per_family": 16, "rounds": 1},
+    "variants": ["T0", "T1", "T2", "T3", "T4", "T5", "T6", "T7"],
+    "period": 180,
+    "periods": 20,
+    "tail_cycle": [0, 17, 59],
+    "gaps": [1, 4, 12, 32],
+    "bootstrap": {"unit": "base_within_family", "seed": 6211103},
+    "far_max_per_split": 64,
+    "audit_max_per_task_split": 16,
+    "smoke_and_pollution_cap_per_task_dev": 32,
+    "gates": "SYNTH.md section 4",
+    "independent_task_release": true
+  },
+  "evaluation": {
+    "U350": {"files": 350, "datasets": 23, "R_max": 2800, "P_max": 1400},
+    "U279": {"files": 279, "datasets": 21, "reuse_U350": true},
+    "U281": {"restore": ["u0044", "u0047"], "descriptive_only": true},
+    "previously_exposed": true,
+    "R_primary": "R_Bi_minus_N0_Bi",
+    "P_primary": "additional_unique_short_exact_vs_each_P_same_P_count",
+    "directions": ["F", "Bi"],
+    "alphas": [0.1, 0.01, 0.001],
+    "risk_direction": "Bi",
+    "risk_alpha": 0.1,
+    "width_bins": [[1,1],[2,60],[61,null]],
+    "tsb_weight": "equal_file",
+    "author_F1max_weight": "per_dataset_sum_counts_per_alpha_then_max_then_equal_dataset",
+    "bootstrap": {"unit": "dataset", "rng": "PCG64", "seed": 4218402, "draws": 10000, "ci": [2.5,97.5], "method": "linear"},
+    "stable_each_U350_and_U279": ["delta_positive", "ci_lower_positive", "leave_one_dataset_min_positive", "complete"],
+    "decisions": "RETURN.md section 3"
+  },
+  "delivery": ["vlm_parallel_v1.zip", "vlm_parallel_v1.zip.sha256"]
+}
