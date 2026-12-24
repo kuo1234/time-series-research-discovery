@@ -1,0 +1,16 @@
+job,order,depends,resource,scope,primary,controls,deliverable
+V0,0,-,CPU,old129+u350,REPLAY,N0|M2|P0|P2|P3|HEIGHT,checks.json
+SYN,0,-,CPU+frozen_CLIP,dev+check+shift,SYNTH,T0-T7|D0-D5,roster.csv
+V1A,1,V0,CPU,available_panels,V1_SPREAD,P2|P1|HEIGHT|DONLY|NO_DIST|SHIFT|RAND20,peak_slots.csv.gz
+V1B,1,V0,CPU+token_cache,token_subset,LOCK,RAW|DUAL|REVERSE|MID,peak_slots.csv.gz
+V1C,1,V0,CPU,available_panels,V1_SHOULDER,HEIGHT|FAR|RAND20,peak_slots.csv.gz
+V2,1,V0,CPU,available_panels,V2_SAFE,MARK|Z|TINY|P3|S_ONLY|MID|RAND20,cuts.csv.gz
+V3,1,V0,CPU,available_panels,V3_DT,D|T|G|GT|H_COUNT|RAND20|SYM|DONLY,suppression.csv.gz
+V4,1,V0,CPU+VEC,available_panels,V4_BOTH,M2|VEC|UP|DOWN|SHIFT|RAND20|Q60,rank_changes.csv.gz
+V5K,1,V0,CPU,exposed870,V5_K,KEEP|NEXT|MAX_QF|RAND20|SHIFT,outside.csv.gz
+V5X,1,V0,CPU,exposed870,V5_EXTRA,M2|QF|SPREAD|RAND20|ADD,outside.csv.gz
+V6,2,V1A+V2+V3+V4,CPU,available_panels,V6_FULL,BASE|RANK|PEAK|BOX|NO_D|NO_T|NO_SPLIT|HEIGHT,decision.json
+V7L,1,V0,GPU,optional,V7_LAYER,EARLY|MIDDLE|LAST|LEAVE_ONE|SHIFT,layer_phase.csv.gz
+V7P,1,V0,GPU,optional,V7_PHASE,RAW|WRONG_SHIFT|DUAL|REF4,layer_phase.csv.gz
+V8,2,V0+V6,CPU,private,V8_HANDOFF,M2|V6_FULL,handoff_checks.json
+PACK,3,all_terminal,CPU,public,ARCHIVE,INCLUDE_FAILURES,vit_parallel1_results.zip
