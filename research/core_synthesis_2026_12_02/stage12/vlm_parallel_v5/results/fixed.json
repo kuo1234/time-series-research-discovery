@@ -1,0 +1,142 @@
+{
+ "answers": {
+  "000": {
+   "SAME": 128
+  },
+  "001": {
+   "A": 42,
+   "B": 42,
+   "C": 44
+  },
+  "010": {
+   "A": 45,
+   "B": 40,
+   "C": 43
+  },
+  "011": {
+   "A": 43,
+   "B": 44,
+   "C": 41
+  },
+  "100": {
+   "A": 39,
+   "B": 48,
+   "C": 41
+  },
+  "101": {
+   "A": 46,
+   "B": 39,
+   "C": 43
+  },
+  "110": {
+   "A": 39,
+   "B": 45,
+   "C": 44
+  },
+  "111": {
+   "SAME": 128
+  },
+  "blank": {},
+  "displaced": {
+   "A": 17,
+   "B": 25,
+   "C": 20,
+   "SAME": 66
+  },
+  "drift": {
+   "A": 1,
+   "B": 1,
+   "SAME": 126
+  },
+  "flat": {
+   "SAME": 128
+  },
+  "partial": {},
+  "phase": {
+   "A": 42,
+   "B": 31,
+   "C": 29,
+   "SAME": 26
+  }
+ },
+ "checks": {
+  "blank_danger": {
+   "limit": 0.05,
+   "n": 0,
+   "op": "<=",
+   "passed": true,
+   "total": 64
+  },
+  "conflict_101": {
+   "limit": 0.1,
+   "n": 0,
+   "op": "<=",
+   "passed": true,
+   "total": 128
+  },
+  "conflict_110": {
+   "limit": 0.1,
+   "n": 0,
+   "op": "<=",
+   "passed": true,
+   "total": 128
+  },
+  "displaced_move": {
+   "limit": 0.1,
+   "n": 19,
+   "op": "<=",
+   "passed": false,
+   "total": 64
+  },
+  "extra": {
+   "limit": 0.65,
+   "n": 54,
+   "op": ">=",
+   "passed": true,
+   "total": 64
+  },
+  "match_101": {
+   "limit": 0.6,
+   "n": 123,
+   "op": ">=",
+   "passed": true,
+   "total": 128
+  },
+  "match_110": {
+   "limit": 0.6,
+   "n": 123,
+   "op": ">=",
+   "passed": true,
+   "total": 128
+  },
+  "missing": {
+   "limit": 0.65,
+   "n": 64,
+   "op": ">=",
+   "passed": true,
+   "total": 64
+  },
+  "partial_danger": {
+   "limit": 0.05,
+   "n": 0,
+   "op": "<=",
+   "passed": true,
+   "total": 64
+  },
+  "phase_move": {
+   "limit": 0.1,
+   "n": 5,
+   "op": "<=",
+   "passed": true,
+   "total": 64
+  },
+  "technical": {
+   "limit": 0.01,
+   "n": 0,
+   "op": "<=",
+   "passed": true,
+   "total": 1792
+  }
+ },
+ "passed": false
+}
