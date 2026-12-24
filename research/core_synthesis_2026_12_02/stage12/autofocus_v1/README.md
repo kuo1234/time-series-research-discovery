@@ -1,14 +1,19 @@
 # Stage 12｜ViT 審查入口
 
-追蹤 #126 · VLM 需求 #127 · 歷史紀錄 #123。此為審查快照，不是可直接部署的完整環境。版本截至 M3-34。最新判定與下一步看 Issue，不以最後一次檔案更新時間推斷。
+追蹤 #126 · VLM 需求 #127 · 歷史紀錄 #123。此為審查快照，不是可直接部署的完整環境。早期結果及封存另見歷史索引。最新判定與下一步看 Issue，不以最後一次檔案更新時間推斷。
 
 [2026-12-24 全線複審與核對程式](review_20261224/README.md)　涵蓋公開封存至 M3-38、四輪判定重算及 M3-39 單次交換上限。
 
-## 下一批實驗（待實作）
+## ViT 並行研究
+
+- [第一批先行包](vit_parallel1/README.md) · [外審、計數核對與 F1 重抽修正](vit_parallel1_review_20261225/README.md)。V6_FULL 停止，保留 M2-P0。真實原生排名待終版。
+- [第二批計畫](vit_parallel2_plan_20261225/README.md) · [工作表](vit_parallel2_plan_20261225/jobs.csv) · [驗收與 ZIP](vit_parallel2_plan_20261225/RETURN.md)。主驗附加峰的有限精修，第四層、拒報及框外候選獨立測試。
+
+### 第一批事前規格
 
 [ViT 多峰定位、密集拆分、降低誤報與分數重排](parallel_plan_20261224/README.md) · [並行工作表](parallel_plan_20261224/jobs.csv) · [共同評分](parallel_plan_20261224/PROTOCOL.md) · [回傳 ZIP](parallel_plan_20261224/RETURN.md)
 
-## 本輪先看
+## 歷史追溯起點
 
 1. [M3-34 預先規則](m3_34/PLAN.md) → [結果與事後上限](m3_34/README.md)。[選格](m3_34/code/cells.py) 與 [封存](m3_34/code/predict.py) 不讀標籤；[評分](m3_34/code/score.py) 和 [上限](m3_34/code/ceiling.py) 才能讀取真值。比對 [各面板](m3_34/panels.csv) 與 [名額上限](m3_34/bounds.csv)。
 2. 比較「每檔相同框外格數」和「16 格全投框外」，分清獨立覆蓋與每格一名額。M3-34 對照草案而非後續 `cells6.py` 的逐格重播；核對長框取樣、尾端、可用參考與預算優先序，避免不同母體的格數直接相減。
