@@ -30,13 +30,19 @@ verify "$1"
 if [[ "${2:-}" == verify ]]; then exit 0; fi
 exec 9>"$W/logs/p1u.lock"
 flock -n 9
-names=$(docker ps -a --format '{{.Names}}')
-[[ "$names" != *vlm* ]] || { echo "Existing VLM container; stop here"; exit 7; }
+check_server() {
+  local active reserved
+  active=$(docker ps --format '{{.Names}}')
+  reserved=$(docker ps -a --filter 'name=^/vlm5-qwen4$' --format '{{.Names}}')
+  [[ "$active" != *vlm* && -z "$reserved" ]] || { echo "Active VLM or reserved container name; stop here"; exit 7; }
+}
+check_server
 cpu score_u.py begin
 set -a
 . ./serve.env
 set +a
 cpu flow.py plan u
+check_server
 bash "$W/serve5.sh" start
 id=$(docker inspect --format '{{.Id}}' vlm5-qwen4)
 cpu flow.py ask u q1
