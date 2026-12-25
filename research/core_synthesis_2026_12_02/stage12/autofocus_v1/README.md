@@ -6,9 +6,12 @@
 
 ## ViT 並行研究
 
+- [第二批完整結果](vit_parallel2/README.md) · [詳細外審](vit_parallel2_review_20261225/README.md) · [封存核對程式](vit_parallel2_review_20261225/audit.py)。維持 M2-P0。W2_L4 的 U350 原生 VUS-PR 為 .682104，對 M2 的來源配對區間仍跨零。
+- [第三批並行計畫](vit_parallel3_plan_20261225/README.md) · [工作表](vit_parallel3_plan_20261225/jobs.csv) · [驗收與回傳](vit_parallel3_plan_20261225/RETURN.md)。優先檢驗原生排名，另測有限移峰和全圖視覺方法。
+
 **[第一批 REAL F1 修正附錄](vit_parallel1_f1_20261225/README.md)**：以此取代先行版的 REAL F1 區間及穩定性。保留原表，96 項已重算。
 
-- [第一批先行包](vit_parallel1/README.md) · [外審、計數核對與 F1 重抽修正](vit_parallel1_review_20261225/README.md)。V6_FULL 停止，保留 M2-P0。真實原生排名待終版。
+- [第一批先行包](vit_parallel1/README.md) · [外審、計數核對與 F1 重抽修正](vit_parallel1_review_20261225/README.md)。V6_FULL 停止，保留 M2-P0。[第一批原生排名終版](vit_parallel1_final_20261225/README.md) 已發布。
 - [第二批計畫](vit_parallel2_plan_20261225/README.md) · [工作表](vit_parallel2_plan_20261225/jobs.csv) · [驗收與 ZIP](vit_parallel2_plan_20261225/RETURN.md)。主驗附加峰的有限精修，第四層、拒報及框外候選獨立測試。
 
 ### 第一批事前規格
