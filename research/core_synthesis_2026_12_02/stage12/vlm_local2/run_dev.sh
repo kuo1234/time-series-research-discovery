@@ -42,8 +42,10 @@ trap cleanup EXIT
 id=$(docker run -d --name vlm-local2-dev --gpus all --ipc=host -p "$lo:$PORT:8000" \
   -v "$HOME/.cache/huggingface:/root/.cache/huggingface:ro" -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 \
   -e VLLM_USE_RUST_FRONTEND=1 -e VLLM_ENGINE_READY_TIMEOUT_S=1800 "$image_id" "${args[@]}")
-curl --fail --silent --show-error --retry 360 --retry-connrefused --retry-delay 5 --retry-max-time 1800 \
-  --noproxy '*' --max-redirs 0 "http://$lo:$PORT/v1/models" >dev2/models.json
+bash code/run.sh ready "$id" "$PORT"
 test "$(docker inspect --format '{{.State.Running}}' "$id")" = true
 bash code/run.sh dev_views send
+docker rm -f "$id" >/dev/null
+id=
 bash code/run.sh dev_evaluate
+bash code/run.sh dev_audit
