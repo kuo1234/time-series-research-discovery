@@ -11,7 +11,7 @@ from geometry import require, validate, windows, safe
 from score import write
 
 
-def optimize(e, q, patch=True, normal=True, singles=False, cap=4):
+def optimize(e, q, patch=True, normal=True, singles=False, cap=4, retain=True, universal=True):
     p = e.u
     covered = windows(p.n, p.d)
     # Candidates with equal cell, event and mask of old 61-windows
@@ -65,9 +65,9 @@ def optimize(e, q, patch=True, normal=True, singles=False, cap=4):
     constrain([i for i, v in enumerate(old) if v in p.p], len(p.p), len(p.p))
     for cols in cell.values():
         constrain(cols, 0, 1)
-    for cols in set(map(tuple, win.values())):
+    for cols in (set(map(tuple, win.values())) if universal else []):
         constrain(cols, 1, k)
-    for event in sorted(e.old):
+    for event in sorted(e.old if retain else e.old & e.long):
         constrain(touch[event], 1, k)
     if normal:
         constrain(bg, 0, e.old_norm)
@@ -79,9 +79,13 @@ def optimize(e, q, patch=True, normal=True, singles=False, cap=4):
                   constraints=LinearConstraint(matrix, low, high), options={"mip_rel_gap": 0.})
     require(result.success and result.mip_gap == 0, "no optimal certificate")
     chosen = {v for v, a in zip(pos, result.x) if a > .5}
-    validate(p.n, p.d, p.p, q, chosen, cap=cap)
+    if universal:
+        validate(p.n, p.d, p.p, q, chosen, cap=cap)
+    else:
+        require(len(chosen) == k and p.p <= chosen and chosen-p.d <= q and
+                len({t//60 for t in chosen-p.d}) == len(chosen-p.d) <= cap, "relaxed geometry")
     require(patch or safe(p.n, p.d, chosen & p.d), "paid patch")
-    require(e.old <= e.hits(chosen) and (not normal or e.normal(chosen) <= e.old_norm), "retention")
+    require((e.old if retain else e.old & e.long) <= e.hits(chosen) and (not normal or e.normal(chosen) <= e.old_norm), "retention")
     gains = len((e.hits(chosen)-e.old).intersection(goal))
     require(abs(gains+result.fun) < 1e-6, "objective replay")
     return gains

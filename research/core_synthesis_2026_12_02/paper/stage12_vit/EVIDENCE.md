@@ -172,7 +172,7 @@ CAPACITY01 的兩個 16 件差額仍待[同保短長事件與重播補查](CONTR
 [原機回覆](https://github.com/kuo1234/time-series-research-discovery/pull/131#issuecomment-8098929387) · [固定版 9347106c](https://github.com/kuo1234/time-series-research-discovery/commit/9347106c2a43f920619a716b0598f762bfb3f703) · [發布包](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vit-mix10-9347106c) · [獨立核對](mix10/audit_public.py)
 
 - **BDT01.1**　`bdt01_erratum_v1.zip` SHA-256 為 `740868a516dcbf1b4760f97df023af31f67778384e47018ec4f6e5897d825f42`。取代舊包隨機表 R-POS、R-ALT 的 `unpermutable`。U350 為 960、955，U279 為 843、839。與原封存 600 列逐格核對，僅該欄 400 格更動。舊包及其核對器仍保留作歷史重現，研究判定不變。
-- **MIX10 原機**　`mix10_v1.zip` SHA-256 為 `48e136b812aae0e347ba97d722d69842b6d3935f067c33601c99f02783232b3c`。E6 已曝光 10 檔、8 來源，沒有單點。兩輪共 166 列可核公開算術。固定同檔 K 共 184 點，D 短 / 長 37 / 28，第二輪 GAIN 39 / 28、TWO 40 / 29。原機均報舊短長零損、正常中心 63。第二輪看過第一輪，TWO 為探索。原機只保舊錨最多換 10 點，原封存未含補洞上限。[後續原機回覆](https://github.com/kuo1234/time-series-research-discovery/pull/131#issuecomment-8099469800)已提供容量彙總，待依[交接清單](mix10/REAL_CPU_HANDOFF.md)獨立重播。
+- **MIX10 原機**　`mix10_v1.zip` SHA-256 為 `48e136b812aae0e347ba97d722d69842b6d3935f067c33601c99f02783232b3c`。E6 已曝光 10 檔、8 來源，沒有單點。兩輪共 166 列可核公開算術。固定同檔 K 共 184 點，D 短 / 長 37 / 28，第二輪 GAIN 39 / 28、TWO 40 / 29。原機均報舊短長零損、正常中心 63。第二輪看過第一輪，TWO 為探索。原機只保舊錨最多換 10 點，原封存未含補洞上限。[後續原機回覆](https://github.com/kuo1234/time-series-research-discovery/pull/131#issuecomment-8099469800)已提供容量彙總。依[交接清單](mix10/REAL_CPU_HANDOFF.md)完成[真實資料重播與事後反證](mix10/real_cpu/README.md)，僅供開發，不升入主表。
 - **MIX10 雲端**　[規則](mix10/PLAN.md) · [預測封存](mix10/results/sealed.json) · [研究附記](mix10/README.md) · [數表](mix10/TABLES.md)。另建十題視覺分數與幾何代理，固定 K 共 147 點。只用於反證、實作核對和選擇後續原機測試。與原機實測、未見確認及論文主表分開。
 
 ## 等待證據，不放入摘要或主表
