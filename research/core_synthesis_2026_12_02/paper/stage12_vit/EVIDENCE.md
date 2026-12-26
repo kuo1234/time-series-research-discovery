@@ -165,7 +165,15 @@ CAPACITY01 的兩個 16 件差額仍待[同保短長事件與重播補查](CONTR
 [交付留言](https://github.com/kuo1234/time-series-research-discovery/pull/131#issuecomment-8098536247) · [固定提交 a0103dc6](https://github.com/kuo1234/time-series-research-discovery/commit/a0103dc62cebaeded924d08c207e8677ae72696b) · [發布包](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vit-bdt01-a0103dc6) · [審查](BDT01_REVIEW.md) · [核對程式](check_bdt01.py)
 
 - `bdt01_blind_v1.zip` 的 SHA-256 為 `6ba13533f9f47c3462a3206365b5d72207ef3136d85eafaa2069b95790efc7f5`。依封存主臂 P 的原機逐件彙總，U350 短 449、長 619，U279 短 419、長 572。相對 D 短長皆零損零增，B 獨有找回 0/4，指定新增 0/12，未同保聯集。U279 為同一預測的子集。CAPACITY02 上限不列為盲選成績。
-- P 不替換 D。R-POS、R-ALT 的 `unpermutable` 欄待原機勘誤。公開資料無法重播 P 的逐件座標。審查 §5 的事後推導、其他消融與隨機對照均不升入主稿，未作未見資料確認。
+- P 不替換 D。R-POS、R-ALT 的 `unpermutable` 欄已由下列 BDT01.1 更正。公開資料無法重播 P 的逐件座標。審查 §5 的事後推導、其他消融與隨機對照均不升入主稿，未作未見資料確認。
+
+### BDT01.1 勘誤與 MIX10 平行開發｜不列入主比較
+
+[原機回覆](https://github.com/kuo1234/time-series-research-discovery/pull/131#issuecomment-8098929387) · [固定版 9347106c](https://github.com/kuo1234/time-series-research-discovery/commit/9347106c2a43f920619a716b0598f762bfb3f703) · [發布包](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vit-mix10-9347106c) · [獨立核對](mix10/audit_public.py)
+
+- **BDT01.1**　`bdt01_erratum_v1.zip` SHA-256 為 `740868a516dcbf1b4760f97df023af31f67778384e47018ec4f6e5897d825f42`。取代舊包隨機表 R-POS、R-ALT 的 `unpermutable`。U350 為 960、955，U279 為 843、839。與原封存 600 列逐格核對，僅該欄 400 格更動。舊包及其核對器仍保留作歷史重現，研究判定不變。
+- **MIX10 原機**　`mix10_v1.zip` SHA-256 為 `48e136b812aae0e347ba97d722d69842b6d3935f067c33601c99f02783232b3c`。E6 已曝光 10 檔、8 來源，沒有單點。兩輪共 166 列可核公開算術。固定同檔 K 共 184 點，D 短 / 長 37 / 28，第二輪 GAIN 39 / 28、TWO 40 / 29。原機均報舊短長零損、正常中心 63。第二輪看過第一輪，TWO 為探索。原機只保舊錨最多換 10 點，允許補洞的確值待原機另核。
+- **MIX10 雲端**　[規則](mix10/PLAN.md) · [預測封存](mix10/results/sealed.json) · [研究附記](mix10/README.md) · [數表](mix10/TABLES.md)。另建十題視覺分數與幾何代理，固定 K 共 147 點。只用於反證、實作核對和選擇後續原機測試。與原機實測、未見確認及論文主表分開。
 
 ## 等待證據，不放入摘要或主表
 
