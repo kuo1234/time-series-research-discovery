@@ -101,6 +101,8 @@ class Scorer:
         old = [b[2] for b in boxes]
         prior = self.hits(old)
         counts,flags = U.count(self.y, boxes)
+        # Legacy Counter omits this field for series with no singleton events.
+        counts.setdefault("single_C",0)
         self.emit("baseline",**desc,**r["hashes"],**counts)
         dummy = parents[0] if parents else parent((0,1,0),[0],[0],[],[],{},[None]*20,True)
         if not parents:
@@ -280,7 +282,11 @@ def main():
     seal = OUT/"pred_seal.json"
     pred = load(seal)
     assert pred["inputs"]==U.digest(OUT/"input_seal.json")
-    U.save(OUT/"truth_opened.json",predictions=U.digest(seal),historical=True)
+    opened = OUT/"truth_opened.json"
+    if opened.exists():
+        assert load(opened)["predictions"] == U.digest(seal) and not (OUT/"score_seal.json").exists()
+    else:
+        U.save(opened,predictions=U.digest(seal),historical=True)
     roster = pd.read_csv(U.BASE/"roster.csv")
     truth = dict(zip(roster.key,roster.label_sha256))
     roster = [roster[["key","source","T"]].assign(u279=~roster.overlap,split="u")]
