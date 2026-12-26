@@ -1,6 +1,6 @@
 # Stage 12｜論文主張與證據索引
 
-2026-12-26 版。這是實驗來源表，不是相關研究的文獻表。E1–E8 對應 [ViT 章節稿](MANUSCRIPT.md)；E9 之後只供規劃。各連結固定在審查快照，避免將之後的實驗誤植到舊表。
+2026-12-26 版。這是實驗來源表，不是相關研究的文獻表。[ViT 章節稿 v3.5](MANUSCRIPT.md) 只採 E1–E8 與其封存子項。E9 終版已另行登記，尚未納入正文。各連結固定在審查快照，避免將之後的實驗誤植到舊表。
 
 ## 已有來源
 
@@ -107,9 +107,14 @@ python3 -I check_subgroups.py /path/to/vit_parallel2_results.zip
 - [補充包與 SHA-256](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vit-ink01-c06b28c7)：`eb768eb6de93eeba43676a41f866d88b760ab1224e97233785415ad971603220`。`aggregate.json`：`17bde01562857922cfcf7ca7e645e2c0c3955277b38110e5700447b417ff4030`。
 - 稿件端執行 `python3 -I check_ink01.py`，核對隨稿 CSV 與既有定位、長事件得失和表 IV。另可在上述固定 ViT 版本的 `ink01` 目錄執行 `python3 -I verify.py --zip /path/to/ink01_results.zip --parent ../vit_parallel2/stats/counts.csv`，核對彙總、附件與原批對照。公開資料不含逐檔集合、座標或圖像，無法僅靠這些檔案重算原始命中。
 
+## E9　第三批終版已交付，未納入 v3.5
+
+[事前計畫](https://github.com/kuo1234/time-series-research-discovery/blob/dfbbcfea71eba19f9c9da9cde0cb7df4da7ae694/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel3_plan_20261225/README.md) · [驗收規格](https://github.com/kuo1234/time-series-research-discovery/blob/dfbbcfea71eba19f9c9da9cde0cb7df4da7ae694/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel3_plan_20261225/RETURN.md) · [短版證據表與來源](E9_EVIDENCE.md) · [離線核對程式](check_e9.py)
+
+終版 2c7b9c88 已封存及發布，獨立外審 6e142e78 已完成。R1 對 M2 未通過首關，後續對 W2_L4、N0 的順序檢定未啟動。L1 僅保留提案，H 僅驗介面。維持 M2-P0。外審的來源內置換及共同名額對照另列為事後診斷。此項登記不擴充 v3.5 的正文證據範圍。
+
 ## 等待證據，不放入摘要或主表
 
-- **E9｜第三批。** [事前計畫](https://github.com/kuo1234/time-series-research-discovery/blob/dfbbcfea71eba19f9c9da9cde0cb7df4da7ae694/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel3_plan_20261225/README.md) · [驗收規格](https://github.com/kuo1234/time-series-research-discovery/blob/dfbbcfea71eba19f9c9da9cde0cb7df4da7ae694/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel3_plan_20261225/RETURN.md)。唯一排名主候選 R1；先驗對 M2，通過才依序驗對 W2_L4、N0。未啟動的後續檢定只報估計。第三批中期讀數、快算、輔助快取一律不作正式成績。重切要列各自名額；STRESS3 的 160 份重繪控制不可算獨立新樣本。等待兩片收據、終版統計、勘誤、發行摘要與外審狀態。
 - **E10｜下游判讀。** [交接草案](https://github.com/kuo1234/time-series-research-discovery/blob/6a26be9c/research/core_synthesis_2026_12_02/stage12/vit_vlm/HANDOFF_v2.0-draft.md) · [VLM 審查線](https://github.com/kuo1234/time-series-research-discovery/pull/129)。若日後寫聯合實驗，先對齊候選版本、可見範圍、回退規則、呼叫預算與同題配對。以真值求得的幾何上限只能放在分析章。
 
 ## 表格重建

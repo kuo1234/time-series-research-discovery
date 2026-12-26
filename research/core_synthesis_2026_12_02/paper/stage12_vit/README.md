@@ -21,8 +21,15 @@
 **v3.5 獨立複核**　依[分工留言](https://github.com/kuo1234/time-series-research-discovery/pull/131#issuecomment-8091658270)整理以下材料。原稿、表 IV、原判定與快照保留。
 
 - [#2 基準逐層核對表](BASELINE_CHECKLIST.md)列出兩版作者實作、N0、M2 的已查來源與待驗輸出。
-- [#7 來源敏感度摘要](SOURCE_SENSITIVITY.md)附[逐一刪來源表](tables/u279_leave_one_source_out.csv)。U279 去掉 IOPS 後密集雙中淨差為零，REST150 去掉 IOPS 後沒有可評事件對。
+- [#7 來源敏感度摘要](SOURCE_SENSITIVITY.md)附[逐一刪來源表](tables/u279_leave_one_source_out.csv)。U279 去掉 IOPS 後密集雙中淨差為零。據原機補查，C 新增 4 對、失去 4 對。公開表只能核對雙中邊際。REST150 去掉 IOPS 後沒有可評事件對。
 - [#6 INK01 獨立核對](INK01_AUDIT.md)區分事件集合、採納位置和合成長事件保護。[匿名投稿與授權清單](SUBMISSION_CHECKLIST.md)只供交件前檢查。
+
+**正文之外的證據登記**　[E9 第三批終版](E9_EVIDENCE.md)與外審已登記，主檢定未通過，維持 M2-P0。可在本目錄離線核對單點得失、三列邊際與 E9 門檻。
+
+```bash
+python3 -I check_event_overlap.py
+python3 -I check_e9.py
+```
 
 **前版**　v3.4 已依 IEEE 的編號慣例整理章節、公式、表題及文獻，重寫摘要與緒論，新增結論。§IV-D 區分本地 N0 與原作者程式。§V-A 與附錄 A.2 分開說明輸入重複、歷史資料旗標和調校曝光。既有成績、區間和停止判定均沿用封存版本。論文工作獨立於 ViT、VLM 實驗分支。
 
