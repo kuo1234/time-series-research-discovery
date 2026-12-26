@@ -57,7 +57,7 @@ class Scorer:
         for g,ids in self.groups.items():
             h[g+"_N"],h[g+"_P"] = len(ids),len(ids & now)
             h[g+"_gain"],h[g+"_lost"] = len(ids & (now-before)),len(ids & (before-now))
-        return h
+        return {k:int(v) for k,v in h.items()}
 
     def thresholds(self,records):
         flags = {}

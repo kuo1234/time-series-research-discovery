@@ -84,7 +84,8 @@ def main():
     print(dict(totals))
     out = DATA/"m2_review.json"
     assert not out.exists()
-    U.save(out,profiles=totals,metrics=metrics,complete=U.digest(DATA/"complete.json"),
+    counts = {k:{x:int(v) for x,v in t.items()} for k,t in metrics.items()}
+    U.save(out,profiles=totals,metrics=counts,complete=U.digest(DATA/"complete.json"),
            excluded=["N0","N0_legacy"],status="DEV_ONLY")
 
 
