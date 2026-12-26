@@ -1,0 +1,4 @@
+panel,reachable_s,reachable_single,reachable_strong,full,strong,anchors,no_cost_limit,single_only,one,two,eight,paid_bonus_files,feasible_files
+MIX10,72,0,23,5,4,5,5,0,4,5,5,0,4
+MIX10-B,97,40,31,7,7,7,7,0,3,5,9,0,3
+SINGLE10,751,551,9,10,0,9,10,9,6,9,10,1,6

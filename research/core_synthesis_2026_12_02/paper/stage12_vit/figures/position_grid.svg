@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="679" viewBox="0 0 1100 679" role="img" aria-labelledby="title desc">
+<title id="title">固定候選數後，選峰和精修各改變了什麼？</title><desc id="desc">上方為真實資料的四組命中與成本。下方為兩組合成資料的逐件得失，均有失去長事件。</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Noto Sans CJK TC, Microsoft JhengHei, PingFang TC, sans-serif">
+<text x="32" y="46" font-size="29" text-anchor="start" font-weight="700" fill="#152f44">固定候選數後，選峰和精修各改變了什麼？</text>
+<text x="32" y="83" font-size="20" text-anchor="start" font-weight="400" fill="#465a6b">U350　固定母框、主峰與 5,551 個位置。橫向改變選峰方式，縱向移動附加峰。</text>
+<text x="372" y="133" font-size="22" text-anchor="middle" font-weight="700" fill="#152f44">DONLY 選峰</text>
+<text x="840" y="133" font-size="22" text-anchor="middle" font-weight="700" fill="#152f44">L4 選峰</text>
+<text x="32" y="236" font-size="22" text-anchor="start" font-weight="700" fill="#152f44">原位</text>
+<rect x="147" y="152" width="452.0000" height="153" fill="#f2f6f8"/>
+<text x="168" y="198" font-size="28" text-anchor="start" font-weight="700" fill="#146783">A</text>
+<text x="226" y="197" font-size="23" text-anchor="start" font-weight="700" fill="#152f44">短事件 380　其中單點 38</text>
+<text x="226" y="238" font-size="21" text-anchor="start" font-weight="400" fill="#152f44">長事件 571</text>
+<text x="226" y="280" font-size="21" text-anchor="start" font-weight="400" fill="#152f44">正常峰 3,604　重複峰 996</text>
+<rect x="615" y="152" width="452.0000" height="153" fill="#f2f6f8"/>
+<text x="636" y="198" font-size="28" text-anchor="start" font-weight="700" fill="#146783">B</text>
+<text x="694" y="197" font-size="23" text-anchor="start" font-weight="700" fill="#152f44">短事件 396　其中單點 38</text>
+<text x="694" y="238" font-size="21" text-anchor="start" font-weight="400" fill="#152f44">長事件 619</text>
+<text x="694" y="280" font-size="21" text-anchor="start" font-weight="400" fill="#152f44">正常峰 3,678　重複峰 858</text>
+<text x="32" y="405" font-size="22" text-anchor="start" font-weight="700" fill="#152f44">LOCK2</text>
+<rect x="147" y="321" width="452.0000" height="153" fill="#dbf0f2"/>
+<text x="168" y="367" font-size="28" text-anchor="start" font-weight="700" fill="#146783">C</text>
+<text x="226" y="366" font-size="23" text-anchor="start" font-weight="700" fill="#152f44">短事件 416　其中單點 62</text>
+<text x="226" y="407" font-size="21" text-anchor="start" font-weight="400" fill="#152f44">長事件 572</text>
+<text x="226" y="449" font-size="21" text-anchor="start" font-weight="400" fill="#152f44">正常峰 3,565　重複峰 998</text>
+<rect x="615" y="321" width="452.0000" height="153" fill="#dbf0f2"/>
+<text x="636" y="367" font-size="28" text-anchor="start" font-weight="700" fill="#146783">D</text>
+<text x="694" y="366" font-size="23" text-anchor="start" font-weight="700" fill="#152f44">短事件 449　其中單點 72</text>
+<text x="694" y="407" font-size="21" text-anchor="start" font-weight="400" fill="#152f44">長事件 619</text>
+<text x="694" y="449" font-size="21" text-anchor="start" font-weight="400" fill="#152f44">正常峰 3,619　重複峰 864</text>
+<line x1="32.0000" y1="505" x2="1067.0000" y2="505" stroke="#d5dfe3" stroke-width="1"/>
+<text x="32" y="551" font-size="23" text-anchor="start" font-weight="700" fill="#152f44">另查合成資料　A → C 的長事件命中</text>
+<text x="32" y="598" font-size="21" text-anchor="start" font-weight="700" fill="#152f44">CHECK2</text>
+<text x="203" y="598" font-size="20" text-anchor="start" font-weight="400" fill="#465a6b">共 566 件</text>
+<text x="412" y="598" font-size="21" text-anchor="start" font-weight="400" fill="#152f44">531 → 530</text>
+<text x="664" y="598" font-size="21" text-anchor="start" font-weight="700" fill="#146783">新增 3</text>
+<text x="872" y="598" font-size="21" text-anchor="start" font-weight="700" fill="#913e21">失去 4</text>
+<text x="32" y="643" font-size="21" text-anchor="start" font-weight="700" fill="#152f44">SHIFT2</text>
+<text x="203" y="643" font-size="20" text-anchor="start" font-weight="400" fill="#465a6b">共 284 件</text>
+<text x="412" y="643" font-size="21" text-anchor="start" font-weight="400" fill="#152f44">266 → 264</text>
+<text x="664" y="643" font-size="21" text-anchor="start" font-weight="700" fill="#146783">新增 0</text>
+<text x="872" y="643" font-size="21" text-anchor="start" font-weight="700" fill="#913e21">失去 2</text>
+</g></svg>
