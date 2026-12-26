@@ -44,6 +44,7 @@ python3 -I check_provenance.py /path/to/autofocus_dev2_c309fbe4.zip \
 |E5d|第二批 `code/explore.py:curves`、`code/methods.py:updates` 和 `release2/stats.py`|§IV-C 的 W2_L4 是整條曲線的修改。§V-E 的 matched_risk 只比較三個操作點，以覆蓋率及 α 字串依序擇優。|
 |E6d|第二批 `code/gpu3.py:stripe,layers_for,encode`、`maps3.py:rebuild`、`legacy.py`、`methods.py`、`localize.py:layer_scores,seed_order,refine`|§IV-C、§VII-C。第四層直接正規化後比對。P2 定名額，A、B 各自選種子。LOCK2 凍結主峰，以卷積的線性投影在合法集合內找筆畫負載最大點。|
 |E6e|第二批 `README.md` W1、`stats/counts.csv` 和 `alarm/events.csv.gz`|表 IV、圖 4。[長事件保護](tables/long_protection.csv)限 CHECK2、SHIFT2 的 long。以批內匿名檔案鍵與事件鍵核對 A 和 C_lock 的新增與失去。表 IV 的真實資料格沿用[既有摘錄](tables/localization.csv)。|
+|E6f|[INK01 報告](https://github.com/kuo1234/time-series-research-discovery/blob/c06b28c7b6fdb5efb11c45bd744fbf4aae8c575b/research/core_synthesis_2026_12_02/stage12/autofocus_v1/ink01/README.md) · [算子與對照](https://github.com/kuo1234/time-series-research-discovery/blob/c06b28c7b6fdb5efb11c45bd744fbf4aae8c575b/research/core_synthesis_2026_12_02/stage12/autofocus_v1/ink01/METHOD.md) · [匿名彙總](https://github.com/kuo1234/time-series-research-discovery/blob/c06b28c7b6fdb5efb11c45bd744fbf4aae8c575b/research/core_synthesis_2026_12_02/stage12/autofocus_v1/ink01/aggregate.json) · [位置差診斷](https://github.com/kuo1234/time-series-research-discovery/blob/c06b28c7b6fdb5efb11c45bd744fbf4aae8c575b/research/core_synthesis_2026_12_02/stage12/autofocus_v1/ink01/margins.json) · [隨稿表](tables/ink01_ablation.csv)|§IV-C、§VI-A 表 IV 補充、§VII-C、結論與附錄 B。第二批事後機制核對，不改原四格與停止判定。只替換固定候選的筆畫讀出，不推論上游模型或未見來源。|
 
 圖稿核對分兩層。單用本目錄即可執行 `python3 -I check_paper_figures.py`，檢查當地摘錄、表 II 至 IV 的主要欄位及 SVG 一致性。要追溯至封存，先執行下文的 `check_tables.py` 和 `check_subgroups.py` 核對依賴的定位及來源表，再於論文目錄執行以下指令。可將歷史摘要存到工作區外，請以未使用的檔名接收。
 
@@ -95,6 +96,13 @@ python3 -I check_appendices.py /path/to/m2_n0_cpu_v1.zip /path/to/vit_parallel1_
 ```bash
 python3 -I check_subgroups.py /path/to/vit_parallel2_results.zip
 ```
+
+## 表 IV 補充：固定候選的筆畫讀出
+
+[ViT 版 c06b28c7](https://github.com/kuo1234/time-series-research-discovery/blob/c06b28c7b6fdb5efb11c45bd744fbf4aae8c575b/research/core_synthesis_2026_12_02/stage12/autofocus_v1/ink01/execution.json) 採第二批 Bi、α = 0.1 的固定名額。U350、CHECK2、SHIFT2 共 2,270 檔；OLD、OVER、REST 是 U350 的分組，U279 = OLD + REST，不重複計檔。原機按檔核對 426,001 張 60 點視窗的有序圖像摘要，另用正標記連通段重建事件，核對 602 個彙總欄位。`event_set_diff_vs_dual` 是逐檔命中事件對稱差大小的總和；`position_diff_vs_dual` 計算座標不同的槽，分母為 `movable`。得失均對同一種子的原位計算。隨機位移只列 20 回短事件命中均值。
+
+- [補充包與 SHA-256](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vit-ink01-c06b28c7)：`eb768eb6de93eeba43676a41f866d88b760ab1224e97233785415ad971603220`。`aggregate.json`：`17bde01562857922cfcf7ca7e645e2c0c3955277b38110e5700447b417ff4030`。
+- 稿件端執行 `python3 -I check_ink01.py`，核對隨稿 CSV 與既有定位、長事件得失和表 IV。另可在上述固定 ViT 版本的 `ink01` 目錄執行 `python3 -I verify.py --zip /path/to/ink01_results.zip --parent ../vit_parallel2/stats/counts.csv`，核對彙總、附件與原批對照。公開資料不含逐檔集合、座標或圖像，無法僅靠這些檔案重算原始命中。
 
 ## 等待證據，不放入摘要或主表
 
