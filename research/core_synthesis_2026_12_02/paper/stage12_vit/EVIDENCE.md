@@ -88,6 +88,7 @@ python3 -I check_appendices.py /path/to/m2_n0_cpu_v1.zip /path/to/vit_parallel1_
 |E5c|`stats/paired.csv`、`release2/stats.py` 的 `pairf` 與 `final`|圖 6、§VI-C。原分用 `NONE_VUS-PR`，N0 → M2 與 M2 → W2_L4 分開。作者式 F1 取 `Bi`、`CAP240` 的 `F1_fixed` 及 `F1_max`。逐檔平均與來源等權依 §V-H 分開。|
 |E6b|`roster.csv`、`stats/counts.csv`、`stats/paired.csv`|圖 5、表 V。面板限定 Old129、REST150、U279。A 和 C 取 `DONLY_RAW` 及 `DONLY_LOCK2`。`w1new`、`w1lost`、`w1delta` 只計短事件。`loc_S`、`loc_one`、`loc_long`、`loc_pair`、`loc_normal` 的分母依序為 `S`、`single`、`long`、`pairs`、`T`。|
 |E6c|`stats/effects.csv` 的 `source`、`left_sum`、`right_sum`、`denominator` 及 `stats/paired.csv` 的 `valid`、`status`|§VI-C、§VII、附錄 C。只比較 A → C 的同一來源計數。分母為零仍保留來源列。來源內淨差無法識別每件事件的得失。REST150 的密集雙中即使有效重抽的區間兩端相同，仍按原表標為證據不足。|
+|E6g|衍生自固定稿 `58a20cd0` 的 E6b、E6c，限 `tables/u279_counts.csv`、`u279_sources.csv`、`u279_paired.csv`|[事後敏感度摘要](SOURCE_SENSITIVITY.md)與[逐項結果](tables/u279_leave_one_source_out.csv)。以整數計數重新計算單點與密集雙中，率差為 C 減 A 的百分點。分母為零時效果欄記 `NA`。不改原始區間、驗收或主文。|
 
 [分組配對](tables/u279_paired.csv) 的差值一律為 `candidate − reference`，比例沿用 0–1 尺度。原始排名列為 M2 減 N0，F1 列卻為 N0 減 M2。後者互換方法及點值，改用 −Δ、[−U,−L]。`archive_left`、`archive_right` 和 `archive_status` 保留原方向，因此這組 F1 的 `STABLE_DOWN` 表示 M2 較高。未將原表的最差刪群值直接取負抄入新表。`INSUFFICIENT` 不依有效重抽構成的區間改判。E2 的重播區間與 E5c 的區間不得互換。
 
@@ -96,6 +97,8 @@ python3 -I check_appendices.py /path/to/m2_n0_cpu_v1.zip /path/to/vit_parallel1_
 ```bash
 python3 -I check_subgroups.py /path/to/vit_parallel2_results.zip
 ```
+
+[刪來源核對程式](check_source_deletions.py)僅使用論文目錄中的公開 CSV。執行 `python3 -I check_source_deletions.py` 核對 E6g，再以 `python3 -I test_source_deletions.py` 驗證逐項減法、缺列、重複列、來源互換、零分母與方向。它不重建原始抽樣序列。
 
 ## 表 IV 補充：固定候選的筆畫讀出
 
