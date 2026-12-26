@@ -1,0 +1,146 @@
+{
+  "status": "TEMPLATE_NOT_FROZEN",
+  "protocol": "parallel-20261224.1",
+  "line": "VLM",
+  "pr": 129,
+  "review_commit": "0f8896f109ba2d2051916e985f065737e7485324",
+  "primary": "L6_FULL",
+  "jobs": [
+    "L0R",
+    "L0S",
+    "SYN",
+    "L1",
+    "L1R",
+    "L2",
+    "L3",
+    "L4A",
+    "L4B",
+    "L5",
+    "L6F",
+    "L6C",
+    "L6U",
+    "PACK",
+    "L7"
+  ],
+  "roots": {
+    "DEV": 7422401,
+    "CHECK": 7422402,
+    "SHIFT": 7422403,
+    "JOIN": 7432401
+  },
+  "synthetic": {
+    "families": 4,
+    "bases_per_family": {
+      "DEV": 4,
+      "CHECK": 16,
+      "SHIFT": 8,
+      "JOIN": 8
+    },
+    "variants": [
+      "T0",
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7",
+      "D0",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5"
+    ]
+  },
+  "real": {
+    "primary": "U350",
+    "sensitivity": "U279",
+    "exposed": true,
+    "comparators": [
+      "N0-P0",
+      "M2-P0"
+    ]
+  },
+  "readout": {
+    "coordinates": "zero_based_half_open_after_dropna",
+    "dtype": "float64",
+    "rank": "NONE",
+    "smooth": [
+      "Bi",
+      "CAP240"
+    ],
+    "alpha_order": [
+      "0.1",
+      "0.01",
+      "0.001"
+    ],
+    "fixed_alpha": "0.1",
+    "merged": false,
+    "span": "max(1,T//100)",
+    "cap": 240,
+    "ewm_adjust": true,
+    "peak": "earliest_raw_max",
+    "author_f1": "source_pool_then_max_then_source_mean"
+  },
+  "tsb": {
+    "commit": "2d7471eb05d94061bdb5ffbbc38741201124e9e9",
+    "primary": "VUS-PR",
+    "window_rank": 1,
+    "version": "opt",
+    "thre": 250
+  },
+  "resampling": {
+    "seed": 4218402,
+    "draws": 10000,
+    "paired": true,
+    "ci": [
+      0.025,
+      0.975
+    ],
+    "real_cluster": "source",
+    "synth_cluster": "base_within_family",
+    "rng": "PCG64"
+  },
+  "artifacts_to_fill_before_freeze": {
+    "run_id": null,
+    "utc": null,
+    "code_commit": null,
+    "code_hashes": null,
+    "plan_hashes": null,
+    "environment_sha256": null,
+    "model_hashes": null,
+    "input_roster_or_generator_sha256": null,
+    "source_config": null,
+    "arm_parameters": null,
+    "excluded_jobs_with_reasons": null,
+    "device_schedule": null,
+    "command_lines": null,
+    "prompt_hashes": null,
+    "renderer_sha256": null,
+    "decoder_hashes": null,
+    "logical_view_policy_sha256": null
+  },
+  "primary_settings": {
+    "curve": "BOTH",
+    "up_sigma": 2,
+    "down_lambda": 0.5,
+    "negative": "double_same_center_same_strict_aligned",
+    "no_feature": "keep",
+    "fallback_negative": "keep",
+    "add": "ADD5",
+    "localize": "FIRST_MICRO",
+    "split": "ENDS_GAP",
+    "cells_max": 64,
+    "views_max": 160,
+    "locate_questions_max": 8,
+    "question_caps": {
+      "q1": 32,
+      "retry": 8,
+      "center": 16,
+      "q2": 8,
+      "localize": 8,
+      "pair": 8
+    }
+  }
+}

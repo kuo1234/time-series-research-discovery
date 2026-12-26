@@ -1,0 +1,80 @@
+{
+ "layout_version": "vlm1-layout-v1",
+ "width": 1344,
+ "height": 1008,
+ "dpi": 100,
+ "mode": "RGB",
+ "background": "white",
+ "font": "DejaVu Sans",
+ "matplotlib": "3.10.7",
+ "line_px": 2.0,
+ "marker_px": 3.5,
+ "marker": "o",
+ "marker_max_samples": 400,
+ "frame": "#404040",
+ "hatch": {
+  "color": "#9a9a9a",
+  "pattern": "///"
+ },
+ "mark_color": "#1f4fd1",
+ "bracket": "#202020",
+ "ylim": [
+  -0.1,
+  1.1
+ ],
+ "context": 60,
+ "zoom_half": 16,
+ "R": {
+  "label_x": 40,
+  "left_x": 90,
+  "left_w": 750,
+  "right_x": 900,
+  "right_w": 420,
+  "top": 24,
+  "row_h": 278,
+  "gap": 55
+ },
+ "P": {
+  "x": 40,
+  "w": 1264,
+  "ov_top": 22,
+  "ov_h": 215,
+  "cl_top": 370,
+  "cl_h": 250,
+  "zm_top": 700,
+  "zm_h": 265,
+  "zm_gap": 40,
+  "slots": 4
+ },
+ "rules": {
+  "order": "SHA256('order|key|j|62101') first byte odd -> swap B1/B2",
+  "ids": "SHA256('id|key|alarm_id|t|62101') hex ascending (tie t) -> b1..b3",
+  "fixed": "FR/FP: key = question id, j = alarm_id = 0",
+  "scale": "full series: z = encode.normalize(x) over the whole series; fixed: as given"
+ },
+ "ticks": "x only, top and bottom, outward, no labels; R step 10; P close step 4 or 10, zoom 4",
+ "processor": {
+  "source": "snapshot preprocessor_config.json: Qwen2VLImageProcessorFast, patch 16, merge 2, shortest_edge 65536 px, longest_edge 16777216 px",
+  "expected_resized": [
+   1344,
+   1024
+  ],
+  "expected_visual_tokens": 1344,
+  "note": "Measured on 18 smoke images with the offline serving image AutoProcessor. The server prompt-token difference from text only was 1346 for every panel, including 2 wrapper tokens. The 1344 visual tokens use the measured 1x64x84 grid after merging 2x2 patches.",
+  "measured_image_tokens": 1346,
+  "measured_grid_thw": [
+   1,
+   64,
+   84
+  ],
+  "measured_processor_class": "Qwen2VLImageProcessor",
+  "measured_resized": [
+   1344,
+   1024
+  ],
+  "measured_special_overhead": 2,
+  "measured_transformers": "5.24.1",
+  "measured_visual_tokens": 1344,
+  "processor_check_sha256": "81396b3dfbe4b0a4fa1f55940b583f8a6ddae9c9e82e68b664d797e44ceca934"
+ }
+}

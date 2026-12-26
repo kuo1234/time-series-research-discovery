@@ -1,0 +1,1 @@
+Use only the plotted observations. Hatched regions are unavailable. Annotations identify the question and do not certify an anomaly. Inspect the evidence before using a mark. Return exactly one JSON object following the supplied schema.

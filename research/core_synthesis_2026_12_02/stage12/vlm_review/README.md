@@ -1,0 +1,41 @@
+# Stage 12｜VLM 審查入口
+
+追蹤 #127 · ViT 上游 #126 · 歷史紀錄 #123。這是審查快照，並非獨立執行環境。最新決策以 Issue 與對應結果封存為準。
+
+[2026-12-24 全線複審與核對程式](review_20261224/README.md)　涵蓋 v4 定位重讀、v5 底圖配對重算、v6 疊圖及格轉框反例。
+
+## VLM 第二批定位實驗（待實作）
+
+[實驗計畫](localization_plan_20261226/README.md) · [計畫 ZIP](vlm_local2_plan_20261226.zip) · [並行工作表](localization_plan_20261226/jobs.csv) · [CPU 補查及程式修正](localization_plan_20261226/CPU.md) · [新視覺題](localization_plan_20261226/VIEWS.md) · [判定](localization_plan_20261226/ACCEPTANCE.md) · [ZIP 回傳](localization_plan_20261226/RETURN.md)
+
+固定 M2 分數、母框與 P0，先比較每框最多一個第二點的 ADD1 和同額 HEIGHT。單峰試移、密集事件拆分和邊界精修各自驗長事件風險。原機執行，舊 U 只重播，不重問。
+
+## VLM parallel1 結案與外審
+
+[完整審查](parallel1_review_20261226/README.md) · [獨立核對](parallel1_review_20261226/audit.py) · [合成重播](parallel1_review_20261226/synthetic.py) · [彙總表](parallel1_review_20261226/results/)
+
+維持 STOP_UNSAFE 與 M2 原分、母框、P0。U350 原生 VUS-PR 下降 3.06 個百分點。Bi 固定 α=.1 空框減少 110，漏報增加 126。下一步先固定框和定位名額，分開查全檔門檻與近照答點。
+
+### 事前規格
+
+[VLM 中央複查、換參考、區段定位、雙峰與降誤報](parallel_plan_20261224/README.md) · [並行工作表](parallel_plan_20261224/jobs.csv) · [共同評分](parallel_plan_20261224/PROTOCOL.md) · [回傳 ZIP](parallel_plan_20261224/RETURN.md)
+
+## v6 審查背景
+
+1. [交接 v2.0 草案](../vit_vlm/HANDOFF_v2.0-draft.md) → [v6 選格、參考與 Q1/Q2](../vlm_v6/cells6.py) → [格轉框](../vlm_v6/compose6.py) → [固定題](../vlm_v6/fixed6.py)。`99eefa6c` 是探索程式快照，不代表 Q3、整套合成驗收或 U350 已通過。
+2. [v5 原始結果](../vlm_parallel_v5/results/gate.json) 與 [失敗紀錄](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-8020729442)：峰錯位 19/64。先比較兩個視圖、時間錯位與 NO_FEATURE，不能把缺少特徵直接等同於正常。合成分數不得代替真實 U350 結果。
+3. [ViT 選格診斷](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-m3-34-98049b44) 針對草案，並非 v6 程式逐格輸出。核對 `fits`、長框抽樣、缺尾格、部分覆蓋、同格多框，以及 Q2/Q3 保留預算。分別記錄格數、送題與實際模型請求數。
+
+## 歷史版本與停止原因
+
+|版本|計畫、程式|結果與回審|
+|---|---|---|
+|v1|[計畫](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7919313478) · [程式](../vlm_parallel_v1/code/)|[STOP_R、STOP_P](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7939201516) · [複審](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7939965997)|
+|v2|[計畫](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7941557011) · [程式](../vlm_parallel_v2/)|[Z 通過，無放行方案](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7955350263)|
+|v3|[計畫](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7992183221) · [程式](../vlm_parallel_v3/code/)|[STOP_PILOT](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7993874069) · [複審](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7994379403)|
+|v4|[批次設計與程式](../reviews/visual_encoding/v3_readout/hl_cpu/either_empty/v3_orig/mp/tsb_ad/vlm_parallel_v4/README.md)|[STOP_SCREEN](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7997960115)|
+|v5|[預登記](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-8005753066) · [程式](../vlm_parallel_v5/)|[STOP_NEW](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-8020729442)|
+
+## 來源與邊界
+
+研究分支 `99eefa6c` 的 `vlm_parallel_v1/v2/v3/v5`（各自獨立目錄）、`vlm_v6`、`vit_vlm` 與原審查分支 `15b85000` 的 `tsb_ad/vlm_parallel_v1` 至 `vlm_parallel_v4`，保留既有路徑。後者是計畫、審查與 v4 實作，非重複運行版本。舊文件中的 #123 及跨目錄相對連結屬原始快照，完整依賴和封存請依原研究分支及各輪說明取得。此 PR 不改動偵測器、ViT 的 P0/M2 基準或其封存。

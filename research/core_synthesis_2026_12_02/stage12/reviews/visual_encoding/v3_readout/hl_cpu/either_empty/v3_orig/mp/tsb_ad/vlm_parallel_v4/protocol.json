@@ -1,0 +1,176 @@
+{
+  "version": "vlm_parallel_v4",
+  "base": "85822bd90349f37edb0ff7482949aa30ee89b15e",
+  "v3_impl": "9f1fdc4c49a797800a63abf0fb204e9568c88cb4",
+  "v3_files": {
+    "decision.py": "8af67d01a73978990ea66f5fd776d6d513c3405ac202b1d8d02371cce5866ae0",
+    "probe_gate.py": "2852d446965bd233295b56873b012f31bb8d4770001642cbd08ad8d029c32e30",
+    "protocol.json": "97c294b005e67f47f0aafb261efb93c93900de1f68df3f17ab328ebef6a53906",
+    "prompts/schemas.json": "2108306f3880120f089502a354badc71cb9d26f7188fa98956fe3d5afce59ced",
+    "panels3.py": "504472c8e58f336586a69c1ff296a3f8fd74cb68d35bda9767db315080e17af9",
+    "probes3.py": "3acda5f52ca76035ce88b58271b7b70813629327c5b31de9c1b0655f87dbf45d",
+    "render.py": "76e43cd4b1c53b33d9ae5441ec72507f8bc689e0002e42352af14f376718e04c",
+    "vp_common.py": "10d053e84f53a2f58ce52615addf44ca2f74a303fd7aa3949bd77f126203d3ba"
+  },
+  "model": {
+    "name": "Qwen/Qwen4-35B-A3B-FP8",
+    "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+    "vllm": "0.1.dev26393+gf247de72b",
+    "image": "sha256:b20a53a612d55298b1c4fe27af64c9e41216928120adce6166129fbd0cfb56a2",
+    "local_only": true,
+    "train": false,
+    "new_vit_encoding": false,
+    "thinking": false,
+    "speculative": false,
+    "images": 1,
+    "history": false,
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 26011,
+    "n": 1,
+    "max_tokens": 96,
+    "stream": false,
+    "timeout_s": 600,
+    "retry_without_http_only": 1,
+    "max_concurrency": 8
+  },
+  "served": "qwen4-35b-a3b-fp8",
+  "roots": {
+    "REPEAT": 6234090,
+    "SCREEN": 6234101,
+    "CHECK": 6234102
+  },
+  "system": "Use only the visible lines and sample dots. Letters identify rows or positions. None of the letters identifies a preferred answer. Hatched regions contain no data. If the evidence is ambiguous, choose UNSURE. Return exactly one JSON object with the field answer.\n",
+  "prompts": {
+    "pair": {
+      "user": "Compare the three rows A, B and C. Each right panel enlarges the bracketed interval of its left panel. Use the surroundings to check whether the rows are comparable. In the bracket, compare the timing and shape of visible features. A missing feature matters as much as an extra feature. Ignore small variations in noise.\nChoose ALL if all three rows exhibit the same pattern, including a common absence. If exactly two match, return the letters of that pair, AB, AC or BC. Choose DIFFERENT if all three patterns differ. Choose UNSURE if timing, context or visibility prevents a reliable comparison.\n",
+      "answers": [
+        "ALL",
+        "AB",
+        "AC",
+        "BC",
+        "DIFFERENT",
+        "UNSURE"
+      ]
+    },
+    "legacy_slot": {
+      "user": "The lower panel enlarges five lettered samples and their immediate neighbors. Read the letters printed under the samples. Use the surrounding line above as context. Which single lettered sample most clearly marks an isolated departure from the local pattern? Choose its letter only if the location is distinct. A recurring feature or a smooth shoulder alone is insufficient.\nChoose NONE when none of the five is a distinct departure, including when the distinct point lies outside the five. Choose UNSURE when a wide change, multiple departures or missing context prevent a unique selection.\n",
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "NONE",
+        "UNSURE"
+      ]
+    },
+    "legacy_gap": {
+      "user": "The two ticks X and Y identify observed samples, one on the left and one on the right. Decide which ticks fall on distinct departures from the surrounding pattern. Inspect the entire trace between them in the lower panel.\nChoose TWO only if both ticks are on separate departures and the trace returns to the surrounding pattern in between. Choose JOINED if both lie on one continuous change, including two humps with an elevated or depressed bridge. Choose LEFT or RIGHT if only that side is on a departure. Choose NEITHER if neither is. Choose UNSURE if the gap or either tick cannot be judged.\n",
+      "answers": [
+        "TWO",
+        "JOINED",
+        "LEFT",
+        "RIGHT",
+        "NEITHER",
+        "UNSURE"
+      ]
+    },
+    "odd": {
+      "user": "Compare the three labeled rows. The right panel enlarges the bracket in each left panel. Compare timing and shape, ignoring small noise. If exactly one row differs from the other two, return the label of that row. A missing feature matters as much as an extra feature. Choose SAME if all three match, DIFFERENT if no two match, UNSURE if a trace is absent or the comparison is unreliable.\n",
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "SAME",
+        "DIFFERENT",
+        "UNSURE"
+      ]
+    },
+    "flags": {
+      "user": "For each labeled row inspect its bracket and right enlargement against its surroundings. Which rows have a distinct local departure, up or down? Return their labels in alphabetical order, NONE for three visible traces with no departure, UNSURE for missing traces or an ambiguous judgment.\n",
+      "answers": [
+        "NONE",
+        "A",
+        "B",
+        "C",
+        "AB",
+        "AC",
+        "BC",
+        "ABC",
+        "UNSURE"
+      ]
+    },
+    "quiet": {
+      "user": "Inspect each bracket and its enlargement. Choose QUIET only when all three traces are visible, their surrounding patterns are comparable and all three brackets lack a distinct local departure. Even if the same departure appears in all rows, choose FEATURE. Choose INCOMPARABLE for incompatible backgrounds and UNSURE for missing traces or weak evidence.\n",
+      "answers": [
+        "QUIET",
+        "FEATURE",
+        "INCOMPARABLE",
+        "UNSURE"
+      ]
+    },
+    "slot": {
+      "user": "Inspect the five lettered samples along the detailed trace. Return the letter directly under the single distinct isolated departure, up or down. Choose NONE if none of the five qualifies, including when the departure is outside the five. Choose UNSURE for missing traces, a wide change or multiple departures.\n",
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "NONE",
+        "UNSURE"
+      ]
+    },
+    "card": {
+      "user": "Each labeled strip shows a candidate at its center guide and its neighbors. Only judge the sample on the guide. Which letter has an isolated departure exactly there, up or down? Choose NONE if none does. Choose UNSURE for missing traces, a wide change or multiple qualifying candidates.\n",
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "NONE",
+        "UNSURE"
+      ]
+    },
+    "star": {
+      "user": "Which printed letter is directly below the star? Ignore the line shape. Choose NONE if no star is visible. Choose UNSURE if the alignment is unclear.\n",
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "NONE",
+        "UNSURE"
+      ]
+    },
+    "ends": {
+      "user": "Look at the samples under X and Y. Which samples lie on a departure from the surrounding pattern? Choose BOTH, LEFT for X only, RIGHT for Y only, or NEITHER. Ignore whether the two changes are connected. Choose UNSURE for missing data or ambiguity.\n",
+      "answers": [
+        "BOTH",
+        "LEFT",
+        "RIGHT",
+        "NEITHER",
+        "UNSURE"
+      ]
+    },
+    "gap": {
+      "user": "Inspect the observed samples strictly between X and Y. Choose RETURN if even one sample between the two departures comes back to the surrounding trend. Choose BRIDGE if the trace stays displaced throughout the gap, even if it makes two humps. Choose UNSURE if this cannot be judged or the trace is missing.\n",
+      "answers": [
+        "RETURN",
+        "BRIDGE",
+        "UNSURE"
+      ]
+    },
+    "contrast": {
+      "user": "Compare the two labeled traces. Both show two humps. Which trace returns to its surrounding pattern between the humps? Select its letter. Choose UNSURE if visibility or evidence is inadequate.\n",
+      "answers": [
+        "A",
+        "B",
+        "UNSURE"
+      ]
+    }
+  }
+}

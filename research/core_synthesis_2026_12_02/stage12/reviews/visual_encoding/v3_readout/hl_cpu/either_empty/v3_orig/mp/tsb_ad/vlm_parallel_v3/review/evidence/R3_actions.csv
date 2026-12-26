@@ -1,0 +1,14 @@
+rule,extra,missing,same_down,odd_down,conflict_move,blank_move
+consensus,4,15,31,0,0,12
+first,9,15,31,0,3,15
+second,7,16,32,0,3,13
+either_12,12,15,31,0,6,12
+12_plus_different,8,15,31,0,2,12
+down_only,0,0,31,0,0,12
+keep,0,0,0,0,0,0
+prefer_ABC,4,16,32,0,3,13
+prefer_ACB,5,16,32,0,3,15
+prefer_BAC,8,15,31,0,3,13
+prefer_BCA,11,15,31,0,3,13
+prefer_CAB,8,16,32,0,3,15
+prefer_CBA,12,15,31,0,3,15
