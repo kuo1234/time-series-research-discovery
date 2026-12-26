@@ -1,6 +1,8 @@
 # ViT → VLM 交接規格 `vit-vlm/2.0-draft`
 
-2026-12-24 · PR #123 · **提案，尚未執行**。基準仍是 M2-P0，沒有新的 U350 分數。取代對象是 [`vit-vlm/1.0-draft`](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7939914567)。
+2026-12-24 原提案 · 2026-12-26 補記 · [VLM #127](https://github.com/kuo1234/time-series-research-discovery/issues/127) · [實驗結案 #129](https://github.com/kuo1234/time-series-research-discovery/pull/129#issuecomment-8081065435)。前版為 [`vit-vlm/1.0-draft`](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7939914567)。
+
+> **實際採用範圍與結果**：保留下文作為設計紀錄。實驗版以 [parallel1 修訂規則](../vlm_parallel1/PLAN.md) 及 [U 評分附錄](../vlm_parallel1/U.md) 為準。每檔上限 160 視圖，Q1、換參考、中央複查、五點區、近照各最多 32、8、32、8、8 對。加分需雙視圖確認與中央指向目標；降分以中央複查否決，語意分歧仍可能降分。按新分數重切框，主峰依序取框內已定位點或框內原分最高點。未實作密集雙峰拆框。U350 VUS-PR .677520 → .646879，誤報減少但漏報增加，停止採用這版改分及重切；現行基準保留 M2-P0。
 
 ## 0　一句話與主要改動
 

@@ -951,3 +951,11 @@
 - 64 張固定底圖：額外峰 54/64、缺峰 64/64、衝突誤動作 0/256，但峰錯位誤動作 19/64，超過 10% 上限。19 次都是答「三列相同」。依登記停止，U350 未送題，維持 M2-P0。
 - 另以上游逐檔分數配對：M2 對 VETime 的 VUS-PR，U350 +11.01 pp [+4.73, +15.97]，U279 +8.25 pp [+0.89, +13.95]，去任一來源仍為正。資料已曝光，不是盲測。
 - 數據在 `vlm_parallel_v5/results/`。逐題收據留在原機，未另發預發布版。
+
+## 2026-12-24～26 VLM v6 探索與 parallel1 修訂版：`STOP_UNSAFE`，保留 M2-P0
+
+- v6 曝光探索：改用中央複查否決降分、雙視圖確認加分、修改曲線後重切框，保留五點區與近照定位。[方法封存](vlm_parallel1/PLAN.md) `a129cf4f`；[U 評分](vlm_parallel1/U.md) `f2eb234c`；啟動前只修容器檢查 `9c671afe`。未做 ENDS/GAP、額外 N0 推論與 JOIN。
+- 960 固定題與兩批合成驗收通過修訂條件。CHECK 896 條對 N0 的 VUS-PR .4652 → .6581，SHIFT 448 條 .3641 → .5408。兩個參考都有相同異常時正常目標誤加分 62/64，屬事前只報告項。
+- 單次 U350：預測先封存後開標，39,415 請求零失敗。M2 .677520 → FULL .646879，來源配對差 −3.06 pp [−4.77,−1.70]；U279 −2.41 pp [−4.35,−1.05]。U350 對 VETime 仍 +7.94 pp [1.45,13.21]。分別與 55 個完整上游方法比較，估第 8 → 第 13，已曝光、未提交。
+- Bi .1 空框 960 → 850、正常點誤報率 8.58% → 8.30%，但漏報 13,300 → 13,426（失去 276、新增 150）。短主峰 265 → 300，長主峰 455 → 428，作者 F1-max .582613 → .576577。沒有事後選臂或調參。
+- [預發布](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vlm-parallel1-9c671afe) `vlm_parallel1_results.zip` 39,743,023 bytes，SHA-256 `5a1f2d5a5ae4489c2a6551202c99fb9f3abb21cbc1ef97639ccb430a44a72044`。重下載、201 項內部摘要與離線重算通過。[進度 #127](https://github.com/kuo1234/time-series-research-discovery/issues/127#issuecomment-8080887492) · [結案 #129](https://github.com/kuo1234/time-series-research-discovery/pull/129#issuecomment-8081065435)。
