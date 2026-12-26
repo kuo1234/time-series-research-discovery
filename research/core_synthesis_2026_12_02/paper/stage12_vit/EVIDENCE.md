@@ -135,6 +135,15 @@ python3 -I check_paired_controls.py --sealed /path/to/m2_n0_cpu_v1.zip /path/to/
 
 終版 2c7b9c88 已封存及發布，獨立外審 6e142e78 已完成。R1 對 M2 未通過首關，後續對 W2_L4、N0 的順序檢定未啟動。L1 僅保留提案，H 僅驗介面。維持 M2-P0。外審的來源內置換及共同名額對照另列為事後診斷。此項登記不擴充 v3.8 的正文證據範圍。
 
+## 事後補查候選｜尚未納入 v3.8
+
+[分工](https://github.com/kuo1234/time-series-research-discovery/pull/131#issuecomment-8094874913) · [固定提交 b170cbcf](https://github.com/kuo1234/time-series-research-discovery/commit/b170cbcf8887682b0274fdba8a09c78f3fb43781) · [發行包與外部摘要](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vit-controls-b170cbcf) · [審查附記及阻塞項](CONTROLS_AUDIT.md) · [標準庫核對程式](check_controls.py)
+
+- **READOUT01.1（沿用 E1）**　[均值與對比](https://github.com/kuo1234/time-series-research-discovery/blob/b170cbcf8887682b0274fdba8a09c78f3fb43781/research/core_synthesis_2026_12_02/stage12/autofocus_v1/readout01/summary.json)可重算兩面板 14 項點估計，來源重抽區間僅有原機摘要。U350 均 KEEP 的逐刪最低差在 README 和 JSON 間不一致，等候原機釐清，暫停引用該欄。封存 `readout01_results.zip` 的 SHA-256 為 `72b5cebc7028705849e62111ccbf552e8d00b164d768c8074a6edf9ccd3a776a`。
+- **CAPACITY01（沿用 E6）**　[容量彙總](https://github.com/kuo1234/time-series-research-discovery/blob/b170cbcf8887682b0274fdba8a09c78f3fb43781/research/core_synthesis_2026_12_02/stage12/autofocus_v1/capacity01/aggregate.json)的分母、計數差與[既有附記](CAPACITY_AUDIT.md)界限相容。完整邊與選點見證留在原機，無法由此包獨立求解全部上限。封存 `capacity01_results.zip` 的 SHA-256 為 `213aa8c004f06214b552e7f8ac6c064f254f20066d07043971ea609a072a41b5`。
+
+這兩項登記保留原始批次與比較條件，不另編為已准入結果。U279 是 U350 的子集，原表、主檢定及停止判定維持原狀。
+
 ## 等待證據，不放入摘要或主表
 
 - **E10｜下游判讀。** [交接草案](https://github.com/kuo1234/time-series-research-discovery/blob/6a26be9c/research/core_synthesis_2026_12_02/stage12/vit_vlm/HANDOFF_v2.0-draft.md) · [VLM 審查線](https://github.com/kuo1234/time-series-research-discovery/pull/129)。若日後寫聯合實驗，先對齊候選版本、可見範圍、回退規則、呼叫預算與同題配對。以真值求得的幾何上限只能放在分析章。
