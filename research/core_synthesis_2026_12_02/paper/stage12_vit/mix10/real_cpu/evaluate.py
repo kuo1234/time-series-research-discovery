@@ -19,10 +19,11 @@ from predict import SEED, REPS, apply, pool, version
 from score import Events, write
 
 
-def cases(folder, work):
+def cases(folder, work, refined=False):
+    from refine import extra_version
     pack_real.verify(folder)
     seal = json.loads((work/"seal.json").read_bytes())
-    require(seal["source"] == version() and seal["repetitions"] == REPS and seal["seed"] == SEED,
+    require(seal["source"] == (extra_version() if refined else version()) and seal["repetitions"] == REPS and seal["seed"] == SEED,
             "seal source")
     files = seal["files"]
     with ZipFile(folder/pack_real.NAME) as z:
@@ -110,15 +111,16 @@ def convolve(first, second):
     return out
 
 
-def score_all(folder, work, dest):
+def score_all(folder, work, dest, refined=False):
     totals, sources, caps, attr = (defaultdict(Counter) for _ in range(4))
     veto = defaultdict(lambda: Counter({(0, 0, 0, 0): 1}))
     random = defaultdict(lambda: np.zeros((REPS, 3), dtype=int))
-    for panel, src, pred, e in cases(folder, work):
-        caps[panel].update(pred["cap"])
+    for panel, src, pred, e in cases(folder, work, refined):
         p = e.u
-        caps[panel].update(files=1, windows=p.n-60,
-                           can_patch=int(pred["cap"]["patched_moves"] > pred["cap"]["old_moves"]))
+        if not refined:
+            caps[panel].update(pred["cap"])
+            caps[panel].update(files=1, windows=p.n-60,
+                               can_patch=int(pred["cap"]["patched_moves"] > pred["cap"]["old_moves"]))
         ctr, audits, scores = {}, {}, {}
         for key, (raw, draws) in pred["controls"].items():
             keep = p.d - (set(map(int, key.split(","))) if key else set())
@@ -185,8 +187,11 @@ def score_all(folder, work, dest):
                                                   and all(x <= y for x, y in zip(a[1:], actual[1:]))),
                                 clean=sum(v for a, v in hist.items() if a[0] > 0 and a[1] == a[3] == 0)))
         summary.append(dict(panel=panel, arm=arm, **t))
-    require(len(summary) == 3*127, "missing methods")
+    require(len(summary) == 3*(216 if refined else 127), "missing methods")
     dest.mkdir(exist_ok=False)
+    if refined:
+        write(dest, "grid.csv", summary)
+        return
     write(dest, "capacity.csv", [dict(panel=k, **v) for k, v in sorted(caps.items())])
     write(dest, "fixed.csv", [r for r in summary if not r["arm"].startswith("PLUS_")])
     write(dest, "added.csv", [r for r in summary if r["arm"].startswith("PLUS_")])
@@ -198,5 +203,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     for name in ("folder", "work", "dest"):
         ap.add_argument(name, type=Path)
+    ap.add_argument("--refined", action="store_true")
     args = ap.parse_args()
-    score_all(args.folder, args.work, args.dest)
+    score_all(args.folder, args.work, args.dest, args.refined)
