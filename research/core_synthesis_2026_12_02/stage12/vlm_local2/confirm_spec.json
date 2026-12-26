@@ -1,0 +1,24 @@
+{
+  "status": "FROZEN",
+  "protocol": "vlm-local-20261226.1",
+  "run_id": "local2-confirm-1",
+  "plan_commit": "64f6a9234e487d09c92300c8027efddb85ed46f6",
+  "enabled_jobs": ["CHECK", "SHIFT", "R0"],
+  "excluded_with_reason": {
+    "N0_bridge": "DEV2 N0 was contaminated by duplicate submissions; no cross-baseline claim",
+    "SEARCH1": "failed the equal-slot condition on DEV2-B",
+    "SPLIT1_EDGE4_FIX2": "ENDS, GAP and boundary questions were not developed",
+    "tolerance_strata": "exact hits only"
+  },
+  "new_real_requests": 0,
+  "panels": {
+    "CHECK2": {"root": 7622602, "groups": 16, "kind": "check"},
+    "SHIFT2": {"root": 7622603, "groups": 8, "kind": "shift"}
+  },
+  "variants": ["T0", "T1", "T2", "T3", "T4", "T5", "T6", "T7", "D0", "D1", "D2", "D3", "D4", "D5"],
+  "primary": {"baseline": "M2", "arm": "ADD1", "control": "HEIGHT", "metric": "exact short-event hits over all short events", "readout": ["Bi", "0.1"]},
+  "statistics": {"seed": 4218402, "draws": 10000, "percentiles": [2.5, 97.5], "unit": "mother group within family", "stable": "point, lower bound, worst leave-one-group and worst leave-one-family all > 0"},
+  "required_primary_checks": ["LOCK", "LONG_HIT", "LONG_COVER", "EXTRA", "MATCHED_SLOTS_PRESENT", "CHECK2_BI_STABLE", "SHIFT2_BI_STABLE", "CAP240_NONNEGATIVE", "SINGLE_NONDECREASE", "SHORT_2_60_NONDECREASE", "NORMAL_EXTRA_NONINCREASE"],
+  "decision_order": ["STOP_UNSAFE", "INSUFFICIENT", "NO_GAIN", "SYNTH_ADD1_PASS"],
+  "failed_requests": "received answers are never asked again; an invalid answer stops the run before sealing"
+}
