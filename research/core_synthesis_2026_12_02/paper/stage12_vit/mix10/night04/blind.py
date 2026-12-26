@@ -115,6 +115,8 @@ def proposals(maps, ctx):
         return (bisect_right(strength, max(0., max(contrast[i-2:i+3])))/len(LEGAL)
                 + agree[i]/T)
     e = top(map(row, sorted(seeds, key=priority, reverse=True)), 4)
+    if len(e) < 4:  # retain the initial representatives; fill missing cells only
+        e = top(iter(e + [row(i) for i in sorted(peaks, key=priority, reverse=True)]), 4)
     assert len(e) == 4
     coarse = [min(max(i+1, i//60*60+2), i//60*60+57) for i in range(0, T, 4)]
     aux = top(map(row, sorted(set(coarse).intersection(LEGAL),
