@@ -154,7 +154,7 @@ if __name__ == '__main__':
             if name.endswith('.svg'):
                 require(main.count(']('+name+')') == 1, name+' missing or repeated')
         require('唯一警報為 [1,8)，主峰在 2，附加峰在 4' in main and
-                '僅把附加峰由 4 移到 5，M 由 1 升至 2' in main, 'Check Figure 1 against §5.9')
+                '僅把附加峰由 4 移到 5，M 由 1 升至 2' in main, 'Check Figure 1 against §V-I')
     for name, content in files.items():
         if args.output:
             dest = args.output / name

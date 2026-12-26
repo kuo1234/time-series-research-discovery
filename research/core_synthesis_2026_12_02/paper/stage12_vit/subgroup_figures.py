@@ -38,7 +38,7 @@ def composition(groups):
             f'<rect x="350" y="{y-20}" width="568" height="24" fill="{TAN}"/>',
             f'<rect x="350" y="{y-20}" width="{width:.4f}" height="24" fill="{BLUE}"/>',
             label(1065, y, f'{right:,}', 20, INK, 'end', True)])
-    elements.append(label(32, 566, '單點屬於短事件。密集事件按相鄰事件對計數。候選位置沿用表 3 的 Bi 固定名額規則。', 18, MUTED))
+    elements.append(label(32, 566, '單點屬於短事件。密集事件按相鄰事件對計數。候選位置沿用表 IV 的 Bi 固定名額規則。', 18, MUTED))
     return svg(595, 'U279 的樣本構成隨計數單位改變',
                '檔案數相近。單點及密集短事件多在 Old129，長事件及樣本點多在 REST150。', elements)
 

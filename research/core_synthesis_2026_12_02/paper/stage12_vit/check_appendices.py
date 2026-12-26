@@ -19,7 +19,7 @@ def document(stem):
 
 def check_markdown():
     manuscript = document('MANUSCRIPT')
-    related, references = document('RELATED_WORK').split('## 第 2 章參考文獻')
+    related, references = document('RELATED_WORK').split('## 全文參考文獻')
     for section in (related, document('PROBLEM_FORMULATION'), document('EVALUATION_METRICS'),
                     document('SUBGROUP_RESULTS'), document('DISCUSSION'),
                     document('DATA_AND_SPLITS'), document('REPRODUCIBILITY'),
@@ -30,7 +30,7 @@ def check_markdown():
         require((title + '\n' + body).strip() == section.strip(), 'Out of sync: ' + title)
     require(manuscript.partition('\n## 參考文獻\n')[2].strip() == references.strip(),
             'Reference lists differ')
-    print('Markdown chapters 2, 3, 5, section 6.2, chapter 7, appendices A/B/C and references OK')
+    print('Markdown sections II, III, V, VI-C, VII, appendices A/B/C and references OK')
 
 
 def check_table(text, label, expected, has_notes=True):

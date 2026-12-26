@@ -44,5 +44,5 @@
 <rect x="350" y="489" width="568" height="24" fill="#e9b45c"/>
 <rect x="350" y="489" width="45.7048" height="24" fill="#146783"/>
 <text x="1065" y="509" font-size="20" text-anchor="end" font-weight="700" fill="#152f44">16,453,410</text>
-<text x="32" y="566" font-size="18" text-anchor="start" font-weight="400" fill="#465a6b">單點屬於短事件。密集事件按相鄰事件對計數。候選位置沿用表 3 的 Bi 固定名額規則。</text>
+<text x="32" y="566" font-size="18" text-anchor="start" font-weight="400" fill="#465a6b">單點屬於短事件。密集事件按相鄰事件對計數。候選位置沿用表 IV 的 Bi 固定名額規則。</text>
 </g></svg>

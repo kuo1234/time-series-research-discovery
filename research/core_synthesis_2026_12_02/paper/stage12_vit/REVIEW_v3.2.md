@@ -1,6 +1,8 @@
 # 論文審查報告｜從逐點排序到事件定位
 
-**審查建議　大修後再審。** 這是論文內部的模擬同儕審查。受審版本為 [PR #131 的 v3.2 原稿](https://github.com/kuo1234/time-series-research-discovery/blob/8932d5ce97cfad3707c4b40e0fdcaff4a165e0eb/research/core_synthesis_2026_12_02/paper/stage12_vit/MANUSCRIPT.md)，處置對應[整合稿 v3.3](MANUSCRIPT.md)。外部讀者可先看[圖 2](figures/scale_intervals.svg)、[圖 3](figures/alarm_burden.svg)與[圖 4](figures/position_grid.svg)。實驗來源限[證據索引 E1 至 E8](EVIDENCE.md)及其子項，未加入進行中的批次或聯合模型結果。
+**審查建議　大修後再審。** 這是論文內部的模擬同儕審查。受審版本為 [PR #131 的 v3.2 原稿](https://github.com/kuo1234/time-series-research-discovery/blob/8932d5ce97cfad3707c4b40e0fdcaff4a165e0eb/research/core_synthesis_2026_12_02/paper/stage12_vit/MANUSCRIPT.md)，處置對應[整合稿 v3.3](https://github.com/kuo1234/time-series-research-discovery/blob/46e5be3609ee284370c2a8e8f0b9817c8145b9e1/research/core_synthesis_2026_12_02/paper/stage12_vit/MANUSCRIPT.md)。外部讀者可先看[圖 2](figures/scale_intervals.svg)、[圖 3](figures/alarm_burden.svg)與[圖 4](figures/position_grid.svg)。實驗來源限[證據索引 E1 至 E8](EVIDENCE.md)及其子項，未加入進行中的批次或聯合模型結果。
+
+本頁保留 v3.3 的章節、表格及引用編號。後續處置與新編號見 [v3.4 修訂紀錄](REVISION_v3.4.md)。
 
 ## 一、編輯判斷
 
