@@ -4,11 +4,17 @@
 
 [2026-12-24 全線複審與核對程式](review_20261224/README.md)　涵蓋 v4 定位重讀、v5 底圖配對重算、v6 疊圖及格轉框反例。
 
-## 下一批實驗（待實作）
+## VLM parallel1 結案與外審
+
+[完整審查](parallel1_review_20261226/README.md) · [獨立核對](parallel1_review_20261226/audit.py) · [合成重播](parallel1_review_20261226/synthetic.py) · [彙總表](parallel1_review_20261226/results/)
+
+維持 STOP_UNSAFE 與 M2 原分、母框、P0。U350 原生 VUS-PR 下降 3.06 個百分點。Bi 固定 α=.1 空框減少 110，漏報增加 126。下一步先固定框和定位名額，分開查全檔門檻與近照答點。
+
+### 事前規格
 
 [VLM 中央複查、換參考、區段定位、雙峰與降誤報](parallel_plan_20261224/README.md) · [並行工作表](parallel_plan_20261224/jobs.csv) · [共同評分](parallel_plan_20261224/PROTOCOL.md) · [回傳 ZIP](parallel_plan_20261224/RETURN.md)
 
-## 本輪先看
+## v6 審查背景
 
 1. [交接 v2.0 草案](../vit_vlm/HANDOFF_v2.0-draft.md) → [v6 選格、參考與 Q1/Q2](../vlm_v6/cells6.py) → [格轉框](../vlm_v6/compose6.py) → [固定題](../vlm_v6/fixed6.py)。`99eefa6c` 是探索程式快照，不代表 Q3、整套合成驗收或 U350 已通過。
 2. [v5 原始結果](../vlm_parallel_v5/results/gate.json) 與 [失敗紀錄](https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-8020729442)：峰錯位 19/64。先比較兩個視圖、時間錯位與 NO_FEATURE，不能把缺少特徵直接等同於正常。合成分數不得代替真實 U350 結果。
