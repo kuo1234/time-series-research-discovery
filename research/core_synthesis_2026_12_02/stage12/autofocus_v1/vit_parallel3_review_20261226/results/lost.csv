@@ -1,0 +1,7 @@
+split,variant,source,block,order,K,shift,width_bin,left_bin,right_bin,seed_in_window,in_window,ready
+CHECK3,X3,family0,14,1,4,1,2,4,0,1,1,1
+CHECK3,X3,family3,16,2,4,-1,2,0,4,1,1,1
+CHECK3,X3,family3,19,1,4,-1,2,0,4,1,1,1
+CHECK3,D5,family2,33,2,4,1,2,4,0,1,1,1
+DEV3,D5,family1,0,1,4,1,3,4,0,1,1,1
+SHIFT3,X3,family3,10,1,4,-1,2,0,4,1,1,1
