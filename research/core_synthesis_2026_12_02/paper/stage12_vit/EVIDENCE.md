@@ -160,6 +160,13 @@ CAPACITY01 的兩個 16 件差額仍待[同保短長事件與重播補查](CONTR
 
 本次僅登記研究附記。原表、主稿 v3.8、主檢定與停止條件不變。
 
+### BDT01 交付後｜E6 已曝光資料的事後盲選
+
+[交付留言](https://github.com/kuo1234/time-series-research-discovery/pull/131#issuecomment-8098536247) · [固定提交 a0103dc6](https://github.com/kuo1234/time-series-research-discovery/commit/a0103dc62cebaeded924d08c207e8677ae72696b) · [發布包](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vit-bdt01-a0103dc6) · [審查](BDT01_REVIEW.md) · [核對程式](check_bdt01.py)
+
+- `bdt01_blind_v1.zip` 的 SHA-256 為 `6ba13533f9f47c3462a3206365b5d72207ef3136d85eafaa2069b95790efc7f5`。依封存主臂 P 的原機逐件彙總，U350 短 449、長 619，U279 短 419、長 572。相對 D 短長皆零損零增，B 獨有找回 0/4，指定新增 0/12，未同保聯集。U279 為同一預測的子集。CAPACITY02 上限不列為盲選成績。
+- P 不替換 D。R-POS、R-ALT 的 `unpermutable` 欄待原機勘誤。公開資料無法重播 P 的逐件座標。審查 §5 的事後推導、其他消融與隨機對照均不升入主稿，未作未見資料確認。
+
 ## 等待證據，不放入摘要或主表
 
 - **E10｜下游判讀。** [交接草案](https://github.com/kuo1234/time-series-research-discovery/blob/6a26be9c/research/core_synthesis_2026_12_02/stage12/vit_vlm/HANDOFF_v2.0-draft.md) · [VLM 審查線](https://github.com/kuo1234/time-series-research-discovery/pull/129)。若日後寫聯合實驗，先對齊候選版本、可見範圍、回退規則、呼叫預算與同題配對。以真值求得的幾何上限只能放在分析章。
