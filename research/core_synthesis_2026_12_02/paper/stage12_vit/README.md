@@ -47,7 +47,7 @@ python3 -I check_e9.py
 
 **BDT01 已審查**　[原計畫](BDT01_BLIND_PLAN.md) · [完整審查及 §7 補查](BDT01_REVIEW.md) · [公開核對程式](check_bdt01.py)。P 保住 D 的全部既有短、長命中，找回 B 獨有 0/4，指定新增 0/12。維持 D。R-POS、R-ALT 的不可置換層數已依 BDT01.1 勘誤。只留 LOOSE 回 B 動作的推導待原機重播，不升入主稿。
 
-**MIX10 平行研究**　[附記與原機移植規則](mix10/README.md) · [完整數表](mix10/TABLES.md) · [容量計算](mix10/portable.py)。原機實測與雲端人工代理分列。代理支持整組長件保護及跨框補洞，主比較仍有舊短件損失。僅供開發，維持 D 與 v3.8。
+**MIX10 平行研究**　[真實資料交接清單與打包指令](mix10/REAL_CPU_HANDOFF.md) · [附記與原機移植規則](mix10/README.md) · [完整數表](mix10/TABLES.md) · [容量計算](mix10/portable.py)。原機實測與雲端人工代理分列。代理支持整組長件保護及跨框補洞，主比較仍有舊短件損失。僅供開發，維持 D 與 v3.8。
 
 **保留待定的部分**
 
