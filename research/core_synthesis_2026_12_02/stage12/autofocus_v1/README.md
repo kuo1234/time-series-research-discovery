@@ -7,6 +7,7 @@
 ## ViT 並行研究
 
 - [第二批完整結果](vit_parallel2/README.md) · [詳細外審](vit_parallel2_review_20261225/README.md) · [封存核對程式](vit_parallel2_review_20261225/audit.py)。維持 M2-P0。W2_L4 的 U350 原生 VUS-PR 為 .682104，對 M2 的來源配對區間仍跨零。
+- [INK01｜第二批 LOCK2 讀出對照](ink01/README.md) · [70 列彙總](ink01/ablation.csv)。固定上游後，三種筆畫讀出命中相同事件，但部分座標不同。原長事件保護判定不變。
 - [第三批並行計畫](vit_parallel3_plan_20261225/README.md) · [工作表](vit_parallel3_plan_20261225/jobs.csv) · [驗收與回傳](vit_parallel3_plan_20261225/RETURN.md)。優先檢驗原生排名，另測有限移峰和全圖視覺方法。
 
 **[第一批 REAL F1 修正附錄](vit_parallel1_f1_20261225/README.md)**：以此取代先行版的 REAL F1 區間及穩定性。保留原表，96 項已重算。
