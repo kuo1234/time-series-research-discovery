@@ -6,7 +6,7 @@
 
 以 time series anomaly detection 搭配 discord、multi-scale、frozen vision、line plot、patch matching、vision-language、localization、range、point adjustment、VUS-PR 等字詞，追查方法名稱、作者版及參考文獻。優先核對 AAAI、PMLR、NeurIPS、PVLDB、ACM 等發表紀錄、DOI 及作者原文。只作為相鄰技術背景的預測、分類、影像分割與多變量工作，不作單變量偵測的等條件基線。會議版和預印本按同一研究去重，ViT4TS 與 VLM4TS 是同篇論文的兩個階段。
 
-以下 29 項 **FT** 表示已在原文檢視與引用相關的段落、圖或定義，並非逐頁審讀或重現實驗。除標出期刊頁碼者，頁次取所連 PDF 的檔案頁序。書目優先按確認的發表年；用作者版查內容時可能與正式版有版面差異。以 arXiv 列示者是本次採用的版本，不代表未獲接收。僅保存書目與自行歸納，不收錄論文 PDF。
+以下 33 項 **FT** 表示已在原文檢視與引用相關的段落、圖或定義，並非逐頁審讀或重現實驗。除標出期刊頁碼者，頁次取所連 PDF 的檔案頁序。書目優先按確認的發表年；用作者版查內容時可能與正式版有版面差異。以 arXiv 列示者是本次採用的版本，不代表未獲接收。僅保存書目與自行歸納，不收錄論文 PDF。
 
 |編號|BibTeX 鍵|核讀位置|可支持的敘述及限制|網址|
 |---:|---|---|---|---|
@@ -39,6 +39,21 @@
 |27|`Kim2022Evaluation`|FT · AAAI 書目與作者 v2 pp. 1–3，PA|真值點調整可膨脹成績；事件存在性召回並非同一程序。|[書目](https://ojs.aaai.org/index.php/AAAI/article/view/20680) · [原文](https://arxiv.org/pdf/2109.05257v2)|
 |28|`Paparrizos2022VUS`|FT · PVLDB Fig. 4、PDF pp. 6–7|門檻與緩衝區形成曲面；實作取樣密度與緩衝上限仍須記錄。|[書目](https://doi.org/10.14778/3551793.3551830) · [原文](https://www.vldb.org/pvldb/vol15/p2774-paparrizos.pdf)|
 |29|`Liu2024TSBAD`|FT · NeurIPS 摘要、PDF pp. 5、8–9|870 單變量與 200 多變量、VUS-PR；不替特定子集的分割或無洩漏背書。|[書目](https://proceedings.neurips.cc/paper_files/paper/2024/hash/c3f3c690b7a99fba16d0efd35cb83b2c-Abstract-Datasets_and_Benchmarks_Track.html) · [原文](https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf)|
+|30|`Wang2026VistaVerify`|FT · v1 pp. 2、6–7、9，第一階段候選覆蓋與限制|多變量統計篩選與語言模型覆核。區分候選上限與最終命中。與 [9] 的 VISTA 分屬兩篇。|[書目](https://arxiv.org/abs/2612.12423v1) · [原文](https://arxiv.org/pdf/2612.12423v1)|
+|31|`Wu2022Benchmarks`|FT · 作者 v5 §2.3、§2.4|異常密度與標記品質可能改變比較。引用作者長版修訂年，ICDE 延伸摘要不重複計入。不可據此認定本研究任何檔案有錯標。|[原文](https://arxiv.org/pdf/2009.13807v5) · [期刊 DOI](https://doi.org/10.1109/TKDE.2021.3112126)|
+|32|`Schmidl2022Evaluation`|FT · PVLDB §§4.1.2–4.1.3、4.2.3|交代資料選擇、合成資料調參及按異常類型與資料特性分組。原文標題含副標題，依 PDF 引用格式著錄。|[書目](https://doi.org/10.14778/3538598.3538602) · [原文](https://www.vldb.org/pvldb/vol15/p1779-wenig.pdf)|
+|33|`Sorbo2024MetricMaze`|FT · 作者 v1 pp. 6–7、10，期刊卷頁核對 DOI|事件長度與容差改變指標的解讀。作者稿第 10 頁討論隨機預測在容差下的影響，未估計本文的效果量。|[書目](https://doi.org/10.1007/s10618-023-00988-8) · [原文](https://arxiv.org/pdf/2303.01272v1)|
+
+## 本輪補查與同協議判讀
+
+以作者版本、出版者全文和 Crossref 書目交叉核對。主題包括事件密度、時間容差、資料集篩選、來源權重與候選覆核。文獻僅提供方法與評估依據，未將外部報分移入實驗表。下列項目補充既有編號。
+
+|研究|本輪另核的位置|與本稿比較時要保留的區別|
+|---|---|---|
+|ITF-TAD [17]|[作者 v1 第 4 頁](https://arxiv.org/pdf/2408.14756v1) 的訓練資料特徵子集|若允許獨立訓練資料建立參考庫，必須獨立列出這項資源，不能歸入僅用待測序列的對照。|
+|ViT4TS [18]|[作者 v2 第 5、11 頁](https://arxiv.org/pdf/2506.06836v2) 的平滑、門檻掃描與 TP、FP、FN 定義，另核 AAAI DOI|本輪核讀作者稿。本文的 Bi、CAP240、固定 α、來源彙總與一對一配對逐項說明，避免將本地操作點歸給作者。|
+|VETime [19]|[作者 v4 第 7 頁](https://arxiv.org/pdf/2602.16681v4) 的資料範圍及合成預訓練|單變量比較排除了多變量衍生版本。即使都報 VUS-PR，仍須先對齊逐檔名冊。|
+|TSB-AD [29]|[NeurIPS 第 5–7 頁](https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf) 的表 2、評估集抽樣與調參集|檔案取樣能緩和來源間檔數不均，沒有固定短事件或長事件的來源權重。後一點是本稿的解讀，實際分母見 E6b、E6c。|
 
 ## 直接先例與可檢驗的差異
 

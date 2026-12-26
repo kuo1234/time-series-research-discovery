@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="595" viewBox="0 0 1100 595" role="img" aria-labelledby="title desc">
+<title id="title">U279 的樣本構成隨計數單位改變</title><desc id="desc">檔案數相近。單點及密集短事件多在 Old129，長事件及樣本點多在 REST150。</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Noto Sans CJK TC, Microsoft JhengHei, PingFang TC, sans-serif">
+<text x="32" y="46" font-size="29" text-anchor="start" font-weight="700" fill="#152f44">U279 的樣本構成隨計數單位改變</text>
+<text x="32" y="82" font-size="20" text-anchor="start" font-weight="400" fill="#465a6b">每列的總寬代表 U279 該列的總數。兩端列出子集原始計數。</text>
+<text x="32" y="135" font-size="19" text-anchor="start" font-weight="400" fill="#465a6b">計數單位</text>
+<text x="330" y="135" font-size="20" text-anchor="end" font-weight="700" fill="#146783">Old129</text>
+<text x="1065" y="135" font-size="20" text-anchor="end" font-weight="700" fill="#152f44">REST150</text>
+<rect x="350" y="120" width="18" height="16" fill="#146783"/>
+<rect x="900" y="120" width="18" height="16" fill="#e9b45c"/>
+<text x="32" y="179" font-size="20" text-anchor="start" font-weight="400" fill="#152f44">檔案</text>
+<text x="330" y="179" font-size="20" text-anchor="end" font-weight="700" fill="#146783">129</text>
+<rect x="350" y="159" width="568" height="24" fill="#e9b45c"/>
+<rect x="350" y="159" width="262.6237" height="24" fill="#146783"/>
+<text x="1065" y="179" font-size="20" text-anchor="end" font-weight="700" fill="#152f44">150</text>
+<text x="32" y="234" font-size="20" text-anchor="start" font-weight="400" fill="#152f44">短事件</text>
+<text x="330" y="234" font-size="20" text-anchor="end" font-weight="700" fill="#146783">13,128</text>
+<rect x="350" y="214" width="568" height="24" fill="#e9b45c"/>
+<rect x="350" y="214" width="549.0137" height="24" fill="#146783"/>
+<text x="1065" y="234" font-size="20" text-anchor="end" font-weight="700" fill="#152f44">454</text>
+<text x="32" y="289" font-size="20" text-anchor="start" font-weight="400" fill="#152f44">其中單點事件</text>
+<text x="330" y="289" font-size="20" text-anchor="end" font-weight="700" fill="#146783">11,497</text>
+<rect x="350" y="269" width="568" height="24" fill="#e9b45c"/>
+<rect x="350" y="269" width="567.9012" height="24" fill="#146783"/>
+<text x="1065" y="289" font-size="20" text-anchor="end" font-weight="700" fill="#152f44">2</text>
+<text x="32" y="344" font-size="20" text-anchor="start" font-weight="400" fill="#152f44">密集短事件對</text>
+<text x="330" y="344" font-size="20" text-anchor="end" font-weight="700" fill="#146783">12,912</text>
+<rect x="350" y="324" width="568" height="24" fill="#e9b45c"/>
+<rect x="350" y="324" width="563.7648" height="24" fill="#146783"/>
+<text x="1065" y="344" font-size="20" text-anchor="end" font-weight="700" fill="#152f44">97</text>
+<text x="32" y="399" font-size="20" text-anchor="start" font-weight="400" fill="#152f44">長事件</text>
+<text x="330" y="399" font-size="20" text-anchor="end" font-weight="700" fill="#146783">104</text>
+<rect x="350" y="379" width="568" height="24" fill="#e9b45c"/>
+<rect x="350" y="379" width="22.5466" height="24" fill="#146783"/>
+<text x="1065" y="399" font-size="20" text-anchor="end" font-weight="700" fill="#152f44">2,516</text>
+<text x="32" y="454" font-size="20" text-anchor="start" font-weight="400" fill="#152f44">候選位置</text>
+<text x="330" y="454" font-size="20" text-anchor="end" font-weight="700" fill="#146783">1,772</text>
+<rect x="350" y="434" width="568" height="24" fill="#e9b45c"/>
+<rect x="350" y="434" width="196.7349" height="24" fill="#146783"/>
+<text x="1065" y="454" font-size="20" text-anchor="end" font-weight="700" fill="#152f44">3,344</text>
+<text x="32" y="509" font-size="20" text-anchor="start" font-weight="400" fill="#152f44">樣本點</text>
+<text x="330" y="509" font-size="20" text-anchor="end" font-weight="700" fill="#146783">1,439,797</text>
+<rect x="350" y="489" width="568" height="24" fill="#e9b45c"/>
+<rect x="350" y="489" width="45.7048" height="24" fill="#146783"/>
+<text x="1065" y="509" font-size="20" text-anchor="end" font-weight="700" fill="#152f44">16,453,410</text>
+<text x="32" y="566" font-size="18" text-anchor="start" font-weight="400" fill="#465a6b">單點屬於短事件。密集事件按相鄰事件對計數。候選位置沿用表 3 的 Bi 固定名額規則。</text>
+</g></svg>

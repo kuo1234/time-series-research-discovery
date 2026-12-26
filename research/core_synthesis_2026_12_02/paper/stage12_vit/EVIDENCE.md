@@ -36,6 +36,24 @@ python3 -I check_appendices.py /path/to/m2_n0_cpu_v1.zip /path/to/vit_parallel1_
 
 此檢查不讀取私有序列。文字敘述、環境版本、清理程式與實驗判定仍須對照上表人工審讀。第 6 章的兩張 CSV 使用下方的 `check_tables.py` 核對。
 
+## U279 的分組分析與圖稿
+
+以下沿用 [第二批 12a9a3d6](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vit-parallel2-12a9a3d6) 的既有統計。問題與圖表為事後整理。子集已在原表中，沒有另切樣本、重抽區間或補算新成績。下列子編號沿用 E5、E6 及 E8 的版本與限制。
+
+|ID|原檔與欄位|對應內容與限制|
+|---|---|---|
+|E5c|`stats/paired.csv`、`release2/stats.py` 的 `pairf` 與 `final`|圖 2、§6.2。原分用 `NONE_VUS-PR`，N0 → M2 與 M2 → W2_L4 分開。作者式 F1 取 `Bi`、`CAP240` 的 `F1_fixed` 及 `F1_max`。逐檔平均與來源等權依 §5.8 分開。|
+|E6b|`roster.csv`、`stats/counts.csv`、`stats/paired.csv`|圖 1、表 4。面板限定 Old129、REST150、U279。A 和 C 取 `DONLY_RAW` 及 `DONLY_LOCK2`。`w1new`、`w1lost`、`w1delta` 只計短事件。`loc_S`、`loc_one`、`loc_long`、`loc_pair`、`loc_normal` 的分母依序為 `S`、`single`、`long`、`pairs`、`T`。|
+|E6c|`stats/effects.csv` 的 `source`、`left_sum`、`right_sum`、`denominator` 及 `stats/paired.csv` 的 `valid`、`status`|§6.2、§7。只比較 A → C 的同一來源計數。分母為零仍保留來源列。來源內淨差無法識別每件事件的得失。REST150 的密集雙中即使有效重抽的區間兩端相同，仍按原表標為證據不足。|
+
+[分組配對](tables/u279_paired.csv) 的差值一律為 `candidate − reference`，比例沿用 0–1 尺度。原始排名列為 M2 減 N0，F1 列卻為 N0 減 M2。後者互換方法及點值，改用 −Δ、[−U,−L]。`archive_left`、`archive_right` 和 `archive_status` 保留原方向，因此這組 F1 的 `STABLE_DOWN` 表示 M2 較高。未將原表的最差刪群值直接取負抄入新表。`INSUFFICIENT` 不依有效重抽構成的區間改判。E2 的重播區間與 E5c 的區間不得互換。
+
+[計數](tables/u279_counts.csv)保留原欄位，另從原名冊讀取檔案數。[來源明細](tables/u279_sources.csv)保留原表對應的來源列。從可信的論文目錄執行[核對程式](check_subgroups.py)，使用與 `check_tables.py` 相同的第二批 SHA-256。它檢查表 4、子集互斥及聯集、名額守恆、短事件得失、各來源分子與分母、配對方向，再逐位元組比對三份 CSV 與[兩張向量圖](FIGURE_PLAN.md)。加 `--output 新目錄` 可另存重建檔，無須模型與私有序列。
+
+```bash
+python3 -I check_subgroups.py /path/to/vit_parallel2_results.zip
+```
+
 ## 等待證據，不放入摘要或主表
 
 - **E9｜第三批。** [事前計畫](https://github.com/kuo1234/time-series-research-discovery/blob/dfbbcfea71eba19f9c9da9cde0cb7df4da7ae694/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel3_plan_20261225/README.md) · [驗收規格](https://github.com/kuo1234/time-series-research-discovery/blob/dfbbcfea71eba19f9c9da9cde0cb7df4da7ae694/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel3_plan_20261225/RETURN.md)。唯一排名主候選 R1；先驗對 M2，通過才依序驗對 W2_L4、N0。未啟動的後續檢定只報估計。第三批中期讀數、快算、輔助快取一律不作正式成績。重切要列各自名額；STRESS3 的 160 份重繪控制不可算獨立新樣本。等待兩片收據、終版統計、勘誤、發行摘要與外審狀態。

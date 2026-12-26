@@ -54,6 +54,8 @@ VETime 從另一方向處理時間對齊。該方法將序列折疊成影像，�
 
 解釋品質也必須與時間定位分開評估。VisAnomBench 透過多個模型生成候選解釋並依獎勵選取，再用於 VisAnomReasoner 的微調 [23]。TRACE 則以平行座標表示多變量軌跡，利用正常參考做視覺偵測，並以視覺語言模型對可能涉及的變量排序 [24]。在已知事件位置後排出相關變量，不等於從完整序列中找出事件；文字說明與標記相符，也不能單獨證明所述因素就是異常的因果來源。
 
+近期的 Vista 也將多變量時序的提案與覆核分開。它以統計篩選提出區間及相關通道，再由語言模型檢查候選。作者將第一階段覆蓋視為後續召回的限制 [30]。本文關心的是更窄的問題。即使保留一個足以涵蓋事件的警報，有限的候選位置仍可能全部落在事件外。評估這個限制時，須同時固定框界、可選位置及名額，才能分辨改善來自哪個步驟。
+
 ### 2.7　逐點排名、區間警報與事件定位的評估
 
 若一個長事件被切成多個警報，逐點覆蓋率可能很高，使用者卻必須重複處理同一件事。Tatbul 等人提出的區間精確率與召回率框架，可分別考慮是否偵測到事件、重疊範圍、命中位置，以及一個事件對應多個預測區間的情形 [25]。Huet 等人的 affiliation 指標則以真實事件劃分局部區域，在各區域中評估預測與事件的時間距離，並以隨機預測作為解讀距離的參照 [26]。前者讓應用決定如何重視重疊和碎片化，後者著重預測在事件附近的相對位置。
@@ -63,6 +65,10 @@ VETime 從另一方向處理時間對齊。該方法將序列折疊成影像，�
 Paparrizos 等人提出的曲面下體積（volume under the surface, VUS）指標將不同分數門檻與事件邊界緩衝幅度納入評估。其中 VUS-PR 在精確率與召回率（precision–recall, PR）的關係之外，再整合不同緩衝尺度下的表現，以減少結果對單一容差的依賴 [28]。Liu 與 Paparrizos 建立的 TSB-AD 基準收錄 870 條單變量與 200 條多變量序列，並推薦以 VUS-PR 評估偵測分數。為降低檔案數較多的來源支配整體結果的風險，該基準在建立單變量評估集時另做取樣 [29]。基準庫的規模、實際採用的評估子集，以及曾用於方法選擇的資料範圍，仍須分別報告。
 
 VUS-PR 可以比較連續分數，卻不會替應用選定警報門檻。若兩種後處理保留完全相同的逐點分數，只改變每段警報內的候選位置，兩者的 VUS-PR 必然相同，精確命中的事件卻可能不同。反過來，增加候選位置也可能提高命中數，卻沒有改善每次檢查的效率。因此，逐點排序宜搭配固定操作條件下的空警報數、誤標正常點比例，以及固定候選名額下的事件命中。對全正常序列，沒有正例可供評估排序，仍可直接觀察是否發出警報及其持續時間。
+
+樣本如何構成也會影響比較。Wu 與 Keogh 指出，異常密度與標記品質可能使基準上的差異難以解讀 [31]。Schmidl 等人將合成資料調參與評估分開說明，並依異常類型及資料特性檢視不同方法的表現 [32]。這些研究提示，平均成績需要搭配各類事件的分母。即使兩組檔案數相近，若單點事件集中於其中一組，整體單點命中率就主要反映該組的表現。
+
+Sørbø 與 Ruocco 討論了事件長度和時間容差如何影響評估，其中相同的容差對含有許多短事件的資料可能格外有利 [33]。因此，本文分開報告直接落在事件內、靠近事件及建議小窗碰到事件的情形。第 6.2 節再用既有的兩個子集，檢查檔案、事件和候選名額的分布如何影響結論。
 
 ### 2.8　小結：如何辨識改善來自哪個步驟
 
@@ -129,3 +135,11 @@ VUS-PR 可以比較連續分數，卻不會替應用選定警報門檻。若兩�
 [28] John Paparrizos; Paul Boniol; Themis Palpanas; Ruey S. Tsay; Aaron Elmore; Michael J. Franklin (2022). Volume Under the Surface: A New Accuracy Evaluation Measure for Time-Series Anomaly Detection. Proceedings of the VLDB Endowment 15(11), 2774–2787. https://doi.org/10.14778/3551793.3551830
 
 [29] Qinghua Liu; John Paparrizos (2024). The Elephant in the Room: Towards A Reliable Time-Series Anomaly Detection Benchmark. Advances in Neural Information Processing Systems 37, 108231–108261. https://doi.org/10.52202/079017-3437
+
+[30] Yichun Wang, Minghua Ma, Hang Dong, Qingwei Lin, Yingnong Dang, Dongmei Zhang, Saravan Rajmohan, Kaibo Wang, Qi Zhang (2026). Vista: A Detect-then-Verify Framework for Zero-Shot Multivariate Time Series Anomaly Detection. arXiv:2612.12423v1. https://arxiv.org/abs/2612.12423v1
+
+[31] Renjie Wu, Eamonn J. Keogh (2022). Current Time Series Anomaly Detection Benchmarks are Flawed and are Creating the Illusion of Progress. arXiv:2009.13807v5. https://arxiv.org/abs/2009.13807v5
+
+[32] Sebastian Schmidl, Phillip Wenig, Thorsten Papenbrock (2022). Anomaly Detection in Time Series: A Comprehensive Evaluation. Proceedings of the VLDB Endowment 15(9), 1779–1797. https://doi.org/10.14778/3538598.3538602
+
+[33] Sondre Sørbø, Massimiliano Ruocco (2024). Navigating the metric maze: a taxonomy of evaluation metrics for anomaly detection in time series. Data Mining and Knowledge Discovery 38(3), 1027–1068. https://doi.org/10.1007/s10618-023-00988-8
