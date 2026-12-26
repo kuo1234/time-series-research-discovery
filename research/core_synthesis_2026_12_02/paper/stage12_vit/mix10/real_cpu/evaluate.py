@@ -23,7 +23,7 @@ def cases(folder, work, refined=False):
     from refine import extra_version
     pack_real.verify(folder)
     seal = json.loads((work/"seal.json").read_bytes())
-    require(seal["source"] == (extra_version() if refined else version()) and seal["repetitions"] == REPS and seal["seed"] == SEED,
+    require(seal["source"] == (extra_version(refined == "extension") if refined else version()) and seal["repetitions"] == REPS and seal["seed"] == SEED,
             "seal source")
     files = seal["files"]
     with ZipFile(folder/pack_real.NAME) as z:
@@ -187,10 +187,10 @@ def score_all(folder, work, dest, refined=False):
                                                   and all(x <= y for x, y in zip(a[1:], actual[1:]))),
                                 clean=sum(v for a, v in hist.items() if a[0] > 0 and a[1] == a[3] == 0)))
         summary.append(dict(panel=panel, arm=arm, **t))
-    require(len(summary) == 3*(216 if refined else 127), "missing methods")
+    require(len(summary) == 3*(48 if refined == "extension" else 216 if refined else 127), "missing methods")
     dest.mkdir(exist_ok=False)
     if refined:
-        write(dest, "grid.csv", summary)
+        write(dest, "extension.csv" if refined == "extension" else "grid.csv", summary)
         return
     write(dest, "capacity.csv", [dict(panel=k, **v) for k, v in sorted(caps.items())])
     write(dest, "fixed.csv", [r for r in summary if not r["arm"].startswith("PLUS_")])
@@ -204,5 +204,6 @@ if __name__ == "__main__":
     for name in ("folder", "work", "dest"):
         ap.add_argument(name, type=Path)
     ap.add_argument("--refined", action="store_true")
+    ap.add_argument("--extension", action="store_true")
     args = ap.parse_args()
-    score_all(args.folder, args.work, args.dest, args.refined)
+    score_all(args.folder, args.work, args.dest, "extension" if args.extension else args.refined)

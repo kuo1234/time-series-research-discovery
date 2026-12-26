@@ -48,14 +48,20 @@ def experiments(p, x):
                 yield f"{policy}_{threshold}_{k}", sorted(drop), sorted(locs[:len(drop)])
 
 
-def extra_version():
-    return dict(**version(), refine=digest(Path(__file__).read_bytes()))
+def extra_version(extension=False):
+    files = dict(**version(), refine=digest(Path(__file__).read_bytes()))
+    if extension:
+        files["extension"] = digest(Path(__file__).with_name("extension.py").read_bytes())
+    return files
 
 
-def seal(folder, dest):
+def seal(folder, dest, extension=False):
+    choose = experiments
+    if extension:
+        from extension import experiments as choose
     require(not dest.exists(), "fresh directory")
     dest.mkdir(mode=0o700)
-    receipt = dict(source=extra_version(), seed=SEED, repetitions=REPS, files={})
+    receipt = dict(source=extra_version(extension), seed=SEED, repetitions=REPS, files={})
     for file in sorted(folder.glob("*.npz")):
         with np.load(file, allow_pickle=False) as a:
             x = dict(a)
@@ -63,7 +69,7 @@ def seal(folder, dest):
         p = pool(x)
         data = digest(file.read_bytes())
         arms, controls = {}, {}
-        for name, drop, new in experiments(p, x):
+        for name, drop, new in choose(p, x):
             key = ",".join(map(str, drop))
             validate(p.n, p.d, p.p, p.q, (p.d-set(drop)) | set(new))
             arms[name] = [key, new]
@@ -75,7 +81,7 @@ def seal(folder, dest):
         raw = encoded(dict(inputs=data, arms=arms, controls=controls))
         receipt["files"][file.stem] = digest(raw)
         (dest/(file.stem+".json.gz")).write_bytes(gzip.compress(raw, mtime=0))
-    require(len(receipt["files"]) == 30 and receipt["source"] == extra_version(), "incomplete batch")
+    require(len(receipt["files"]) == 30 and receipt["source"] == extra_version(extension), "incomplete batch")
     (dest/"seal.json").write_bytes(encoded(receipt))
 
 
@@ -84,5 +90,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("inputs", type=Path)
     parser.add_argument("dest", type=Path)
+    parser.add_argument("--extension", action="store_true")
     args = parser.parse_args()
-    seal(args.inputs, args.dest)
+    seal(args.inputs, args.dest, args.extension)
