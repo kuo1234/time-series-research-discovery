@@ -56,7 +56,7 @@ def structure(body):
     require(body.splitlines().count('$$') == 2 * len(tags), 'Display math delimiters')
     require(all(x in tags for x in re.findall(r'式 \(([\d.]+)\)', body)), 'Equation reference')
     tables = re.findall(r'^\*\*表 (\S+?)　', body, re.M)
-    require(tables == ['I', 'II', 'III', 'IV', 'V', 'A.1', 'A.2', 'B.1'], 'Table captions')
+    require(tables == ['I', 'II', 'III', 'IV', 'V', 'A.1', 'A.2', 'B.1', 'D.1', 'D.2', 'D.3'], 'Table captions')
     require(len(re.findall(r'^\|---', body, re.M)) == len(tables), 'Table count')
     figures = re.findall(r'^\*\*圖 (\S+?)　', body, re.M)
     require(figures == ['1', '2', '3', '4', '5', '6', 'C.1', 'C.2', 'C.3'], 'Figure captions')
@@ -69,6 +69,7 @@ def structure(body):
 def evidence(body):
     register = document('EVIDENCE').split('## 等待證據')[0]
     allowed = re.findall(r'^\|(E\d+[a-z]?)\|', register, re.M)
+    require(all(re.fullmatch(r'E[1-8][a-z]?', tag) for tag in allowed), 'Only E1–E8 and their subentries')
     require(len(allowed) == len(set(allowed)), 'Repeated evidence ID')
     tags = re.findall(r'<!-- (E[^>]+) -->', body)
     cited = {key for tag in tags for key in re.split('[ –]', tag)}

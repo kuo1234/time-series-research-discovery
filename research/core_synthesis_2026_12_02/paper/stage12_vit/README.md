@@ -1,6 +1,6 @@
 # 論文工作區｜Stage 12 ViT
 
-**2026-12-26｜[整合 Markdown v3.5](MANUSCRIPT.md) 是維護版本。** 預計 2027 年 1 月底整合初稿，4～5 月交件。實驗可持續至交件當天，寫作進度不鎖定架構與結果。
+**2026-12-26｜[整合 Markdown v3.6](MANUSCRIPT.md) 是維護版本。** 預計 2027 年 1 月底整合初稿，4～5 月交件。實驗可持續至交件當天，寫作進度不鎖定架構與結果。
 
 - [第 II 節相關研究](RELATED_WORK.md) 附全文 37 筆書目，含兩個有版本的軟體來源。另見[文獻核對與定稿清單](LITERATURE_NOTES.md)及 [BibTeX](references.bib)。
 - [第 III 節問題定義](PROBLEM_FORMULATION.md)與[第 V 節實驗設計與評估指標](EVALUATION_METRICS.md) 共 15 節、25 個編號公式。§V-I 以單一警報涵蓋兩件事件解釋計分，§V-J 說明各組基線可以回答的問題。
@@ -12,11 +12,13 @@
 - [附錄 B　重現條件與計算成本](REPRODUCIBILITY.md) 區分報表核對、匿名資料彙總及逐點重播。表 B.1 僅統計第二批共用快取的實測成本。
 - [主張與證據索引](EVIDENCE.md) 記錄數字來源及核對指令。[計分核稿筆記](METRIC_NOTES.md) 記錄原生程式版本、差值方向與跨批差異。
 
-**Word 快照**　[整合 v3](ViT_Stage12_20261226_v3.docx)、[第 2 章](Related_Work_20261226.docx)、[第 3、5 章合冊](Problem_and_Metrics_20261226.docx)、[v1](ViT_Stage12_20261226.docx) 與 [v2](ViT_Stage12_20261226_v2.docx) 保留原狀。v3 未包含後續的文獻補查、第 5 至 7 章修訂、分組圖表與附錄 A 至 C。Word 公式可編輯，純文字預覽可能只顯示公式編號。
+**Word 快照**　[整合 v3](ViT_Stage12_20261226_v3.docx)、[第 2 章](Related_Work_20261226.docx)、[第 3、5 章合冊](Problem_and_Metrics_20261226.docx)、[v1](ViT_Stage12_20261226.docx) 與 [v2](ViT_Stage12_20261226_v2.docx) 保留原狀。v3 未包含後續的文獻補查、方法與結果修訂、分組圖表與附錄 A 至 D。Word 公式可編輯，純文字預覽可能只顯示公式編號。
 
 ## 接手說明（2026-12-26）
 
-**本輪進度**　v3.5 回應 [v3.4 第 6 項](REVISION_v3.4.md)。新增 [INK01 事後讀出對照](tables/ink01_ablation.csv)與[核對程式](check_ink01.py)，見 §IV-C、表 IV 後、§VII-C 與附錄 B。三種筆畫讀出逐檔命中相同事件，但座標並非全部一致。保留原架構、表 IV、圖 4 及長事件保護不通過的判定。數據來源見 [E6f](EVIDENCE.md)。
+**本輪進度**　v3.6 依[全稿再審與逐項處置](REVIEW_v3.6.md)補正主比較、單尺度讀出、長事件保護和分組解讀。[附錄 D](PAIRED_CONTROLS.md)補齊同一批的 F1、框內交換主峰分數及同名額定位對照。只使用 E1 至 E8 與其封存子項。第三批終版登記仍與正文分開。核對新表可在本目錄執行 `python3 -I check_paired_controls.py`，原始 ZIP 指令見[證據索引](EVIDENCE.md)。
+
+**前次修訂**　v3.5 回應 [v3.4 第 6 項](REVISION_v3.4.md)。新增 [INK01 事後讀出對照](tables/ink01_ablation.csv)與[核對程式](check_ink01.py)，見 §IV-C、表 IV 後、§VII-C 與附錄 B。三種筆畫讀出逐檔命中相同事件，但座標並非全部一致。保留原架構、表 IV、圖 4 及長事件保護不通過的判定。數據來源見 [E6f](EVIDENCE.md)。
 
 **v3.5 獨立複核**　依[分工留言](https://github.com/kuo1234/time-series-research-discovery/pull/131#issuecomment-8091658270)整理以下材料。原稿、表 IV、原判定與快照保留。
 
@@ -63,7 +65,7 @@ python3 -I check_paper_figures.py
 |相關工作|[第 II 節](RELATED_WORK.md)及指定引用位置的核對筆記；[舊稿文獻方向](https://github.com/kuo1234/time-series-research-discovery/blob/dfbbcfea71eba19f9c9da9cde0cb7df4da7ae694/research/core_synthesis_2026_12_02/paper/draft/00_OUTLINE.md)只供回溯|交件前補查新作、出版版本及勘誤，最後再依架構核對差異，不預設首創|
 |問題與計分|第 III、V 節已整合，含計分算例與同協議基線比較|依投稿版核對評分程式、所有操作點及實驗版本；保留不同批次的定義差異|
 |方法|尺度、匹配、融合、警報、選峰與 LOCK2|依最終實作核對同分處理、模型版本及示意圖|
-|實驗|比較設計表、四張結果表、九張圖、八份原表與一份筆畫讀出補充 CSV|若加入新基線，先核對名冊、可用資訊、操作點與原生計分|
+|實驗|比較設計表、四張主文結果表、九張圖、六張附錄表與隨稿 CSV|若加入新基線，先核對名冊、可用資訊、操作點與原生計分|
 |討論與附錄|失敗案例、資料篩選、重現環境、共用成本與匿名化界線|待新一批正式驗收後加入判定與偏離，保留無效結果|
 
 ## 舊稿怎麼用

@@ -23,14 +23,14 @@ def check_markdown():
     for section in (related, document('PROBLEM_FORMULATION'), document('EVALUATION_METRICS'),
                     document('SUBGROUP_RESULTS'), document('DISCUSSION'),
                     document('DATA_AND_SPLITS'), document('REPRODUCIBILITY'),
-                    document('SOURCE_ATLAS')):
+                    document('SOURCE_ATLAS'), document('PAIRED_CONTROLS')):
         title = section.splitlines()[0]
         require(manuscript.count(title + '\n') == 1, 'Missing or repeated: ' + title)
         body = manuscript.split(title + '\n')[1].split('\n## ', 1)[0]
         require((title + '\n' + body).strip() == section.strip(), 'Out of sync: ' + title)
     require(manuscript.partition('\n## 參考文獻\n')[2].strip() == references.strip(),
             'Reference lists differ')
-    print('Markdown sections II, III, V, VI-C, VII, appendices A/B/C and references OK')
+    print('Markdown sections II, III, V, VI-C, VII, appendices A/B/C/D and references OK')
 
 
 def check_table(text, label, expected, has_notes=True):

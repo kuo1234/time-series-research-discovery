@@ -13,11 +13,16 @@
 
 核對 TSB-AD `2d7471eb05d94061bdb5ffbbc38741201124e9e9`。在 `TSB_AD/evaluation/` 下，`basic_metrics.py` 的 SHA-256 為 `1fcddedf5ada1d5221f39ee568c7fddb9e7181bd7e1c19636c2cbecf40c97707`；`metrics.py` 為 `13957d15d3ebb2b743a4bebfa3a68af31e82a58ecc568557b4081ad90e38094d`。
 
-1. `find_length_rank(..., rank=1)` 只在評分端決定 w。正式評分呼叫 `get_metrics(z, y, slidingWindow=w, pred=None, version='opt', thre=250)`。核對 `RangeAUC_volume_opt`、`new_sequence`、`sequencing` 及 `metric_PR`。排名納入等於門檻的點；切警報不納入。AP 合併同分群；VUS 即使沒有緩衝，仍有事件觸及因子。
+1. `find_length_rank(..., rank=1)` 只在評分端決定 w。早期排名和 CPU 重播的原分核對取 `generate_curve(y,z,w,"opt",250)[-1]`。第二批的 `post/native.py` 呼叫 `get_metrics(z, y, slidingWindow=w, pred=None, version='opt', thre=250)`。核對 `RangeAUC_volume_opt`、`new_sequence`、`sequencing` 及 `metric_PR`。排名納入等於門檻的點；切警報不納入。AP 合併同分群；VUS 即使沒有緩衝，仍有事件觸及因子。
 2. 第二批 `release2/stats.py` 的零分母保留缺值，不能沿用另一重播協議的全零 F1 記 0 規則來填表。來源重抽保留重複抽中的次數，第一批 F1 只引勘誤後版本，見 [E4](EVIDENCE.md)。
 3. 第二批 `matched_risk` 只比較三個 α。同覆蓋時封存程式依元組內的 α 字串取最大；不套用擴充 61 點協議的低風險優先規則。把風險上限選出的結果和固定點結果分開。
 4. 第二批 `release2/locations.py` 的 `windows.feasible` 使用每個名額的可行區間；`near.reachable11` 將首槽限在原主峰。比較上限前須核對是否鎖主峰。交接定義另區分送題集合 O 和可回退集合 F，不把可見小窗的整個區間當成合法答案。
 5. §V-E 保留第二批實際採用的風險規則。擴充網格未納入主稿。交接規格只界定可行動作，沒有聯合收益的實測主張。歷史比較的有效檔、抽樣單位和候選數以各版封存為準。
+
+## 對照必須分清的兩種截斷
+
+- M2 與等權法先將每尺度不高於中位數的分數設成零，再融合。TTA、B0 及 LEN 保留單尺度曲線。非嚴格單調的截斷可造成同分，與計分端的最小最大正規化有別。見 [E1a](EVIDENCE.md)。
+- CAP240 限制的是跨度。若 `T // 100 ≤ 240`，它與 Bi 採完全相同的算子。Old129 所有檔案都符合，不能將兩列當成獨立的穩健性證據。對照完整性見[附錄 D](PAIRED_CONTROLS.md)。
 
 ## 從封存配對表轉錄
 

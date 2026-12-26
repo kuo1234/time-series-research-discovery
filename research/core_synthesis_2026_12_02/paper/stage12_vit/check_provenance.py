@@ -36,6 +36,15 @@ def rows(archive, name):
 
 
 def check_development(dev):
+    # Bind the rendering, control paths and scoring entry point to the sealed run.
+    manifest = dev.read('run350/SEAL.sha256')
+    require(hashlib.sha256(manifest).hexdigest() ==
+            'c309fbe4ae51ba69e85821fef769dc676f5cb549631e9b5cddb251f742ad730e',
+            'E1 seal')
+    hashes = {path: sha for sha, path in (line.split() for line in manifest.decode().splitlines())}
+    for path in ('run.sh', 'code/eng.py', 'code/af350.py', 'code/official.py', 'code/readout.py'):
+        require(hashlib.sha256(dev.read('run350/' + path)).hexdigest() == hashes[path], path)
+    print('E1a: M2 entry point, rendering and control source digests OK')
     tuned = {r['file'] for r in rows(dev, 'dev2.csv') if r['part'] == 'tun'}
     checked = [r for r in rows(dev, 'dev2_audit.csv') if r['ds'] == 'tun']
     require(len(tuned) == 48 and {r['file'] for r in checked} ==
