@@ -1,0 +1,4 @@
+panel,K,P0,old_moves,old_spare,patched_moves,peaks,spare_after_protection,strong,strong_K,strong_P0,strong_old_moves,strong_old_spare,strong_patched_moves,strong_spare_after_protection,files,windows,can_patch
+MIX10,184,64,10,10,15,43902,10,90,184,64,4,10,4,10,10,377622,3
+MIX10-B,222,76,11,13,18,39061,13,115,222,76,8,13,8,13,10,338324,4
+SINGLE10,149,65,20,20,30,6835,20,14,149,65,3,20,3,20,10,61764,6
