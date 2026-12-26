@@ -9,10 +9,15 @@ export PORT=8013 UTIL=.72 MAX_SEQS=64 MAX_BATCHED=32768 WORKERS=64
 exec 9>dev2/dev.lock
 flock -n 9
 test -f dev2/M2/seal.json
-test -f dev2/N0/seal.json
-bash code/run.sh dev_views plan
+if [[ "${1:-}" == extension ]]; then
+  test ! -e dev2/opened.json
+  bash code/run.sh second plan
+else
+  test -f dev2/N0/seal.json
+  bash code/run.sh dev_views plan
+fi
 if [[ "${1:-}" == plan ]]; then exit 0; fi
-test "${1:-}" = send
+[[ "${1:-}" == send || "${1:-}" == extension ]]
 test -f "$VWORK/GPU_OK"
 test ! -e dev2/complete.json
 active=$(docker ps --format '{{.Names}}')
@@ -44,8 +49,16 @@ id=$(docker run -d --name vlm-local2-dev --gpus all --ipc=host -p "$lo:$PORT:800
   -e VLLM_USE_RUST_FRONTEND=1 -e VLLM_ENGINE_READY_TIMEOUT_S=1800 "$image_id" "${args[@]}")
 bash code/run.sh ready "$id" "$PORT"
 test "$(docker inspect --format '{{.State.Running}}' "$id")" = true
-bash code/run.sh dev_views send
+if [[ "$1" == extension ]]; then
+  bash code/run.sh second send
+else
+  bash code/run.sh dev_views send
+fi
 docker rm -f "$id" >/dev/null
 id=
-bash code/run.sh dev_evaluate
-bash code/run.sh dev_audit
+if [[ "$1" == extension ]]; then
+  bash code/run.sh second_score
+else
+  bash code/run.sh dev_evaluate
+  bash code/run.sh dev_audit
+fi

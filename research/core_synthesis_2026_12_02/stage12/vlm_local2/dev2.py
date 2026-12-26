@@ -43,7 +43,7 @@ def replay_maps(root):
     print("M2 map fusion identical:",len(receipts),hashlib.sha256(json.dumps(receipts).encode()).hexdigest())
 
 
-def generate():
+def generate(extension=False):
     assert not P.exists()
     old = [p for p in (S.W/"inputs/synth").glob("*/T/*.npy")]
     assert len(old)>=1568
@@ -55,12 +55,23 @@ def generate():
                 for length in (20,60):
                     u,noise,*_ = S.mother(stage,f,b,length)
                     past.update(G.digest(u["mother"]+noise,n) for n in (None,6))
-    S.BATCH = {"dev":(ROOT,4,"dev")}
+    root = ROOT
+    if extension:
+        previous = Path("../dev2")
+        assert checksum(previous/"inputs.json")=="07263e96c430335509db5c707ac3867bb0703cccdf2f44eff5058000ff4fb23c"
+        for name in ("bases","roster"):
+            path = previous/"truth"/(name+".csv")
+            assert checksum(path)==json.loads((previous/"inputs.json").read_text())["hashes"]["truth/"+path.name]
+            with path.open() as f:
+                for row in csv.DictReader(f):
+                    past.update((row["exact"],row["rounded"]))
+        root = 7622611
+    S.BATCH = {"dev":(root,4,"dev")}
     xdir,truth = P/"inputs",P/"truth"
     xdir.mkdir(parents=True)
     truth.mkdir()
     seen,rows,events,bases = set(),[],[],[]
-    rng = G.rng(ROOT,255,255,255,2)
+    rng = G.rng(root,255,255,255,2)
     for f in range(4):
         for b in range(4):
             data,pairs,mothers = S.series("dev",f,b)
@@ -94,7 +105,7 @@ def generate():
             w = csv.DictWriter(f,fieldnames=list(t[0]))
             w.writeheader()
             w.writerows(t)
-    seal = dict(root=ROOT,files=len(rows),events=len(events),past_files=len(old),
+    seal = dict(root=root,files=len(rows),events=len(events),past_files=len(old),
                 hashes={str(p.relative_to(P)):checksum(p) for p in sorted(P.rglob("*")) if p.is_file()})
     (P/"inputs.json").write_text(json.dumps(seal,sort_keys=True))
     print("DEV2",len(rows),len(events),len(old),checksum(P/"inputs.json"))
@@ -104,6 +115,8 @@ if __name__=="__main__":
     assert __debug__ and os.nice(0)==19 and os.environ["CUDA_VISIBLE_DEVICES"]==""
     if sys.argv[1:]==["generate"]:
         generate()
+    elif sys.argv[1:]==["extension"]:
+        generate(True)
     elif len(sys.argv)==3 and sys.argv[1]=="maps":
         replay_maps(Path(sys.argv[2]))
     else:

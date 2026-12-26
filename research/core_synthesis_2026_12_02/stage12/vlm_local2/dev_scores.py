@@ -75,7 +75,7 @@ def main(arm):
     inp = Path("dev2/inputs.json")
     seal = json.loads(inp.read_text())
     data = sorted(k for k in seal["hashes"] if k.startswith("inputs/"))
-    assert seal["root"]==7622601 and len(data)==224
+    assert seal["root"]==(7622611 if sys.argv[3:]==["extension"] else 7622601) and len(data)==224
     out = inp.parent/arm
     out.mkdir(exist_ok=True)
     assert not (out/"seal.json").exists()
