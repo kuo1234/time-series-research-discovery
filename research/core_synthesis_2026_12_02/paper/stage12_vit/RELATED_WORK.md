@@ -56,7 +56,7 @@ VETime 從另一方向處理時間對齊。該方法將序列折疊成影像，�
 
 解釋品質也必須與時間定位分開評估。VisAnomBench 透過多個模型生成候選解釋並依獎勵選取，再用於 VisAnomReasoner 的微調 [26]。TRACE 則以平行座標表示多變量軌跡，利用正常參考做視覺偵測，並以視覺語言模型對可能涉及的變量排序 [27]。在已知事件位置後排出相關變量，不等於從完整序列中找出事件。文字說明與標記相符，也不能單獨證明所述因素就是異常的因果來源。
 
-近期的 Vista 也將多變量時序的提案與覆核分開。它以統計篩選提出區間及相關通道，再由語言模型檢查候選。作者將第一階段覆蓋視為後續召回的限制 [28]。本文關心的是更窄的問題。即使保留一個足以涵蓋事件的警報，有限的候選位置仍可能全部落在事件外。評估這個限制時，須同時固定框界、可選位置及名額，才能分辨改善來自哪個步驟。
+近期的 Vista 也將多變量時序的提案與覆核分開。它以統計篩選提出區間及相關通道，再由語言模型檢查候選。作者將第一階段覆蓋視為後續召回的限制 [28]。本文關心的是更窄的問題。即使保留一個足以涵蓋事件的警報，有限的候選位置仍可能全部落在事件外。評估時應分開記錄模型看到的範圍與允許輸出的位置。即使能看到框外，若採納位置限於原框，仍無法命中完全落在框外的事件。
 
 ### G.　逐點排名、區間警報與事件定位的評估
 
@@ -76,11 +76,13 @@ Sørbø 與 Ruocco 討論了事件長度和時間容差如何影響評估，其�
 
 **觀察尺度與觀察次數。** MERLIN [5] 搜尋不同長度的異常子序列，ViT4TS [1] 在一張圖上改變池化鄰域，VETime [22] 將視覺與時序特徵對齊。本文研究的是固定圖片額度如何分配：將圖片用於不同時間跨度，或在同一跨度增加起點。圖塊比對借鑑 MuSc [18] 的未標記樣本互評，並沿用同序列排除平凡匹配的原則 [4]。因此，表 II 的比較對象是兩種分配與讀出配置，不是上述方法在不同資料集上的表列成績。
 
-**候選覆蓋與框內容量。** Vista [28] 已指出上游提案的覆蓋限制後續召回；VLM4TS [1] 允許根據全圖補提區間。若只允許在既有警報內指定位置，還有另一道限制：一個框可能同時碰到多件事件，卻只能提供一個位置。本文保留框界，先問逐框名額能否讓所有已覆蓋的事件各有一處命中，再比較實際選點與此上限的差距。允許新增區間會改變這個問題，不能沿用原上限。
+**提案覆蓋與輸出範圍。** Vista [28] 分別檢查提案和擴大脈絡後的事件覆蓋，並指出上游提案對召回的限制。VLM4TS [1] 允許根據全圖補提區間。本文將觸及限定為事件與原警報相交。擴大可見脈絡可以提供判斷線索，但只有放寬輸出範圍才可能命中框外事件。新增警報後須重建相交關係與名額上限。
 
-**評分與檢查決策。** 區間精確率與召回率 [29] 可反映重疊與多重對應，affiliation [30] 評估事件附近的時間距離，VUS-PR [32] 則彙整多個門檻與邊界緩衝設定。這些評估各有用途。本文另把每框可以指出的相異位置數視為一項限制。即使警報聯集、區間配對和逐點排名完全相同，替換框內的候選仍可改變精確命中的事件。反過來，增加候選也可能只重複命中同一事件。
+**固定數量的選點。** 用全序列中分數最高的 K 個時間點評估精確率（Precision@K）已有先例 [32], [35]。Rewicki 等人的 UCR score 取整條序列的最高分位置，檢查是否落在單一真值事件向兩端放寬的範圍內 [36]。時空異常偵測亦曾以排名前 K 的結果評估精確率和召回率 [37]。影像定位中的 Pointing Game 則取注意力圖最高點，檢查它是否落入指定類別的任一實例 [38]。本文在每個預測框內分配檢查名額，要求選點直接落在事件內，跨框重複命中同一事件只計一次。即使總名額相同，逐框分配仍可能改變可命中的事件數。
 
-本文的創新在於把上述限制放進同一套成對比較：同圖數判讀排名、同框交換選峰曲線、同名額比較有限位移。最大匹配在此用來診斷檢查名額，而非提出新的排名指標。這組設計也能辨認哪些漏失不可能靠框內精修補回。
+**匹配與可達上限。** 區間精確率與召回率可按重疊與多重對應給分 [29]，affiliation 衡量局部時間距離 [30]，事件式評估亦可逐件去重 [3]。在音訊事件評估中，mir_eval 已使用最大匹配，將已報出的時間點與容差內的參考點一對一配對 [39]。本文另問，若尚未指定框內位置，允許依真值在每框任選一個整數點，最多能同時命中多少相異事件？第 V-F 節將此上限連結到區間的一對一配對。
+
+本文的貢獻是在凍結視覺編碼器的時序偵測流程中，先在同一組警報內估計每框任選一點的真值上限、交換選峰曲線，再於另一組逐框名額相同的多峰對照中評估有限位移。這些比較分開量測事件覆蓋、名額限制與選點差距。固定數量選點與最大匹配均沿用既有觀念。
 
 ## 全文參考文獻
 
@@ -154,6 +156,14 @@ Sørbø 與 Ruocco 討論了事件長度和時間容差如何影響評估，其�
 
 [35] S. Sørbø and M. Ruocco, “Navigating the metric maze: a taxonomy of evaluation metrics for anomaly detection in time series,” *Data Mining and Knowledge Discovery*, vol. 38, no. 3, pp. 1027–1068, 2024, doi: 10.1007/s10618-023-00988-8.
 
-[36] O. Ledoit and M. Wolf, “A well-conditioned estimator for large-dimensional covariance matrices,” *Journal of Multivariate Analysis*, vol. 88, no. 2, pp. 365–411, 2004, doi: 10.1016/S0047-259X(03)00096-4.
+[36] F. Rewicki, J. Denzler, and J. Niebling, “Is It Worth It? Comparing Six Deep and Classical Methods for Unsupervised Anomaly Detection in Time Series.” arXiv:2212.11080v3, 2023. [Online]. Available: <https://arxiv.org/abs/2212.11080v3>
 
-[37] A. Kessy, A. Lewin, and K. Strimmer, “Optimal whitening and decorrelation,” *The American Statistician*, vol. 72, no. 4, pp. 309–314, 2018, doi: 10.1080/00031305.2016.1277159.
+[37] M. Zhang, T. Li, H. Shi, Y. Li, and P. Hui, “A Decomposition Approach for Urban Anomaly Detection Across Spatiotemporal Data,” in *Proc. 28th Int. Joint Conf. Artif. Intell.*, 2019, pp. 6043–6049, doi: 10.24963/ijcai.2019/837.
+
+[38] J. Zhang, Z. Lin, J. Brandt, X. Shen, and S. Sclaroff, “Top-Down Neural Attention by Excitation Backprop,” in *Computer Vision – ECCV 2016*, 2016, pp. 543–559, doi: 10.1007/978-3-319-46493-0_33.
+
+[39] mir_eval contributors, “mir_eval, version 0.8.2, util.match_events.” GitHub, 2025. Accessed: Dec. 26, 2026. [Online]. Available: <https://github.com/mir-evaluation/mir_eval/blob/8db0b3812e2032544c1fc00d02d4256cab043f3d/mir_eval/util.py#L644-L691>
+
+[40] O. Ledoit and M. Wolf, “A well-conditioned estimator for large-dimensional covariance matrices,” *Journal of Multivariate Analysis*, vol. 88, no. 2, pp. 365–411, 2004, doi: 10.1016/S0047-259X(03)00096-4.
+
+[41] A. Kessy, A. Lewin, and K. Strimmer, “Optimal whitening and decorrelation,” *The American Statistician*, vol. 72, no. 4, pp. 309–314, 2018, doi: 10.1080/00031305.2016.1277159.

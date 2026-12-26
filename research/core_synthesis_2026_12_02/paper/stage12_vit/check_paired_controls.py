@@ -1,9 +1,12 @@
 """Check Appendix D and the panel-length constraint. Python 3.10+, read only."""
 import argparse
+from collections import defaultdict
 import csv
+import gzip
 import math
 from pathlib import Path
 import sys
+from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -20,6 +23,56 @@ RULES = ("author", "match")
 
 def select(row, fields):
     return {k: row[k] for k in fields.split()}
+
+
+def check_alarm_counts(cpu, scores):
+    """Trace D.1 to the sealed per-file counts, without fitting new thresholds."""
+    alphas = ("0.1", "0.01", "0.001")
+    files = defaultdict(set)
+    totals = defaultdict(lambda: [0, 0, 0])
+    multiple = False
+    with ZipFile(cpu) as archive, archive.open("alarms.csv.gz") as raw, gzip.open(raw, "rt") as f:
+        for r in csv.DictReader(f):
+            if (r["smooth"] not in SMOOTHING or r["method"] not in ("M2", "N0")
+                    or r["rule"] != "fixed" or r["merged"] != "0"):
+                continue
+            key = (r["smooth"], r["method"], r["alpha"])
+            require(r["alpha"] in alphas and r["key"] not in files[key], key)
+            files[key].add(r["key"])
+            degrees = [int(x) for x in r["events_per_alarm"].split(";") if x]
+            n, count = int(r["alerts"]), int(r["events"])
+            require(len(degrees) == n and all(0 <= d <= count for d in degrees), key)
+            # Each edge counts, including subsequent hits by the same box.
+            author = (sum(degrees), degrees.count(0), count - int(r["covered"]))
+            multiple |= author[0] > n - author[1]
+            m = int(r["tp11"])
+            match = (m, n - m, count - m)
+            require(author == tuple(int(r[k]) for k in ("TP", "FP", "FN")), key)
+            require(match == tuple(int(r[k]) for k in ("tp11", "fp11", "fn11")), key)
+            for panel in PANELS:
+                if panel == "U279" and r["overlap"] != "0":
+                    continue
+                for rule, counts in (("author", author), ("match", match)):
+                    t = totals[(panel, *key, rule, r["source"])]
+                    for i, value in enumerate(counts):
+                        t[i] += value
+    require(multiple and len(files) == len(SMOOTHING) * 2 * len(alphas)
+            and all(len(keys) == 350 for keys in files.values()), "Incomplete alarm controls")
+    grouped = defaultdict(dict)
+    for (panel, sm, method, alpha, rule, source), (tp, fp, fn) in totals.items():
+        den = 2 * tp + fp + fn
+        grouped[panel, sm, method, rule, source][alpha] = 2 * tp / den if den else 0.0
+    for row in scores:
+        for side, method in (("left", "M2"), ("right", "N0")):
+            prefix = (row["scope"], row["smooth"], method, row["type"])
+            values = []
+            for key, group in grouped.items():
+                if key[:-1] == prefix:
+                    require(group.keys() == set(alphas), key)
+                    values.append(max(group.values()) if row["alpha"] == "max" else group[row["alpha"]])
+            require(values and math.isclose(math.fsum(values) / len(values), float(row[side]),
+                                            abs_tol=1e-12, rel_tol=0), prefix)
+    print("D.1: alarm intersections, 1:1 counts and source-level F1 match sealed pairs")
 
 
 def extract(cpu, second):
@@ -45,6 +98,7 @@ def extract(cpu, second):
                 row[src] = r["P"]
             peaks.append(row)
 
+    check_alarm_counts(cpu, scores)
     paired, roster, cache = read(second, DIGESTS[1], ["stats/paired.csv", "roster.csv", "cache.csv"])
     real = [r for r in cache if r["split"] == "REAL"]
     lengths = {r["key"]: int(r["T"]) for r in real}
@@ -85,7 +139,7 @@ def f1_rows(scores):
     require(len(scores) == 16, "F1 controls")
     for panel in PANELS:
         for smooth in SMOOTHING:
-            for rule, label in zip(RULES, ("全相交", "一對一")):
+            for rule, label in zip(RULES, ("作者程式版全相交 F1", "最大一對一 F1")):
                 cells = []
                 for alpha in ("0.1", "max"):
                     r = one(scores, scope=panel, smooth=smooth, type=rule, alpha=alpha)

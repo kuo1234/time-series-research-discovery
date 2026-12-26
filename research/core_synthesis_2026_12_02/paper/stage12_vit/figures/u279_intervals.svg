@@ -3,7 +3,7 @@
 <rect width="100%" height="100%" fill="white"/>
 <g font-family="Noto Sans CJK TC, Microsoft JhengHei, PingFang TC, sans-serif">
 <text x="32" y="46" font-size="29" text-anchor="start" font-weight="700" fill="#152f44">M2 相對 N0 的排名與固定門檻 F1 差值</text>
-<text x="32" y="82" font-size="20" text-anchor="start" font-weight="400" fill="#465a6b">點為配對差值，線為來源整群重抽的 95% 區間。F1 固定 α = 0.1。</text>
+<text x="32" y="82" font-size="20" text-anchor="start" font-weight="400" fill="#465a6b">點為配對差值，線為來源整群重抽的 95% 區間。作者程式版全相交 F1 固定 α = 0.1。</text>
 <text x="1066" y="129" font-size="19" text-anchor="end" font-weight="400" fill="#465a6b">差值［下界，上界］</text>
 <text x="318.0" y="129" font-size="17" text-anchor="middle" font-weight="400" fill="#465a6b">-0.1</text>
 <path d="M318.0 143 V625" stroke="#d5dfe3" stroke-width="1"/>

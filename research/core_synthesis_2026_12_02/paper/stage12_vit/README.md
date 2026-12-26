@@ -1,8 +1,8 @@
 # 論文工作區｜Stage 12 ViT
 
-**2026-12-26｜[整合 Markdown v3.7](MANUSCRIPT.md) 是維護版本。** 預計 2027 年 1 月底整合初稿，4～5 月交件。實驗可持續至交件當天，寫作進度不鎖定架構與結果。
+**2026-12-26｜[整合 Markdown v3.8](MANUSCRIPT.md) 是維護版本。** 預計 2027 年 1 月底整合初稿，4～5 月交件。實驗可持續至交件當天，寫作進度不鎖定架構與結果。
 
-- [第 II 節相關研究](RELATED_WORK.md) 附全文 37 筆書目，含兩個有版本的軟體來源。另見[文獻核對與定稿清單](LITERATURE_NOTES.md)及 [BibTeX](references.bib)。
+- [第 II 節相關研究](RELATED_WORK.md) 附全文 41 筆書目，含三筆指定版本的軟體來源。另見[文獻核對與定稿清單](LITERATURE_NOTES.md)及 [BibTeX](references.bib)。
 - [第 III 節問題定義](PROBLEM_FORMULATION.md)與[第 V 節實驗設計與評估指標](EVALUATION_METRICS.md) 共 15 節、25 個編號公式。§V-I 以單一警報涵蓋兩件事件解釋計分，§V-J 說明各組基線可以回答的問題。
 - [§VI-C 分組結果](SUBGROUP_RESULTS.md)比較 Old129、REST150 與 U279 的排名、固定警報及精確定位。[第 VII 節討論與限制](DISCUSSION.md)說明來源依賴、推論範圍與有效性威脅。
 - [圖表與驗收規劃](FIGURE_PLAN.md)含六張主文圖及[附錄 C 逐來源圖](SOURCE_ATLAS.md)三張。§IV 最終方法流程圖待架構確定。
@@ -16,7 +16,13 @@
 
 ## 接手說明（2026-12-26）
 
-**本輪進度**　v3.7 以排名、事件覆蓋與精確定位之間的落差為主線。第 II-H 節對照相關文獻，第 V-F 節說明一框一峰上限，第 VI-A 節分解漏失。見[研究貢獻與文獻對照](CONTRIBUTIONS.md)。本輪只重整 E1–E8 的既有證據，沿用原比較順序與停止判定。
+**本輪進度**　v3.8 依 [v3.7 獨立複核](https://github.com/kuo1234/time-series-research-discovery/pull/131#issuecomment-8093254437)及[修訂任務](https://github.com/kuo1234/time-series-research-discovery/pull/131#issuecomment-8093569389)完成下列修訂。只使用 E1–E8，保留全部封存結果、長事件保護失敗與原停止判定。
+
+- [第 V-D 節](EVALUATION_METRICS.md)區分作者程式版全相交 F1、預印本 v2 的命中預測框計數、最大一對一 F1。表 III 與附錄 D.1 沿用原計數。[人工回歸測例](check_metrics.py)僅驗定義。[附錄 D 封存檢查](check_paired_controls.py)另由警報紀錄核對相交對數及來源等權彙總。
+- [第 V-F 節](EVALUATION_METRICS.md)與[附錄 D](PAIRED_CONTROLS.md)將 U₁ 限定為固定框、每框任選一個整數點的真值上限。表 IV 與表 D.2 無法隔離增加名額的效果。框界逐點一致性無法由跨批次的相同計數推得。
+- [研究貢獻與文獻對照](CONTRIBUTIONS.md)補入全序列 top-K、UCR、視覺單點定位和事件匹配的先例。文獻 [36]–[39] 新增於第 II-H 節，收縮與白化改編為 [40]、[41]。
+
+**前次修訂**　v3.7 以排名、事件覆蓋與精確定位之間的落差為主線。第 II-H 節對照相關文獻，第 V-F 節說明一框一峰上限，第 VI-A 節分解漏失。見[研究貢獻與文獻對照](CONTRIBUTIONS.md)。本輪只重整 E1–E8 的既有證據，沿用原比較順序與停止判定。
 
 **前次修訂**　v3.6 依[全稿再審與逐項處置](REVIEW_v3.6.md)補正主比較、單尺度讀出、長事件保護和分組解讀。[附錄 D](PAIRED_CONTROLS.md)補齊同一批的 F1、框內交換主峰分數及同名額定位對照。只使用 E1 至 E8 與其封存子項。第三批終版登記仍與正文分開。核對新表可在本目錄執行 `python3 -I check_paired_controls.py`，原始 ZIP 指令見[證據索引](EVIDENCE.md)。
 
@@ -52,6 +58,7 @@ python3 -I check_ink01.py
 python3 -I check_source_deletions.py
 python3 -I test_source_deletions.py
 python3 -I check_metrics.py
+python3 -I check_paired_controls.py
 python3 -I check_paper_figures.py
 ```
 

@@ -50,11 +50,14 @@ def alarm_data(cpu):
         rows.append(dict(metric=name, denominator=risk['M2'][den], n0_count=risk['N0'][num],
                          m2_count=risk['M2'][num], n0_value=r['right'], m2_value=r['left'],
                          difference_unit=r['unit'], delta=r['delta'], low=r['lo'], high=r['hi']))
-    # Table 2 also quotes the fixed operation, not the equal-point recut.
+    # Bind Table III values to their scoring rules, including the TP convention.
     main = (HERE / 'MANUSCRIPT.md').read_text(encoding='utf-8')
-    for claim in ('VUS_NONE', 'AUTHOR_F1MAX_BI', 'F1_FIXED'):
+    table = main.split('**表 III　')[1].split('\n\n')[1].splitlines()
+    for claim, label in [('VUS_NONE', '未平滑 VUS-PR'),
+                         ('AUTHOR_F1MAX_BI', 'Bi 作者程式版全相交 F1-max'),
+                         ('F1_FIXED', 'Bi 固定 α 的作者程式版全相交 F1')]:
         r = one(decision, scope='U350', claim=claim)
-        require(f"|{float(r['right']):.6f}|{float(r['left']):.6f}|" in main, claim)
+        require(f"|{label}|{float(r['right']):.6f}|{float(r['left']):.6f}|" in table, claim)
     for width, field in [('short', 'C'), ('short', 'P'), ('one', 'P')]:
         r = one(events, width=width, **filters)
         require(f"／{int(r['N']):,}|{int(r['N0_'+field]):,}|{int(r['M2_'+field]):,}|" in main, field)

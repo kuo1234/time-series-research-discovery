@@ -1,8 +1,10 @@
 # Stage 12｜論文主張與證據索引
 
-2026-12-26 版。這是實驗來源表，不是相關研究的文獻表。[ViT 章節稿 v3.7](MANUSCRIPT.md) 只採 E1–E8 與其封存子項。E9 終版已另行登記，尚未納入正文。各連結固定在審查快照，避免將之後的實驗誤植到舊表。
+2026-12-26 版。這是實驗來源表，不是相關研究的文獻表。[ViT 章節稿 v3.8](MANUSCRIPT.md) 只採 E1–E8 與其封存子項。E9 終版已另行登記，尚未納入正文。各連結固定在審查快照，避免將之後的實驗誤植到舊表。
 
-v3.7 的[研究貢獻與文獻對照](CONTRIBUTIONS.md)未引入新實驗。第 V-F、VI-A 節的名額上限與漏失分解直接取自 E2e 的 `dense.csv`，選峰交換取自 `peak_swap.csv`；表 IV 的多峰對照另依 E6、E6e、E6h。兩種名額不可混用。
+v3.8 的[研究貢獻與文獻對照](CONTRIBUTIONS.md)未引入新實驗。第 V-F、VI-A 節的名額上限與漏失分解直接取自 E2e 的 `dense.csv`，選峰交換取自 `peak_swap.csv`；表 IV 的多峰對照另依 E6、E6e、E6h。兩種名額不可混用。匿名表的計數不能證明不同批次的框界逐點一致。
+
+**F1 版本。** §V-D、表 III、圖 1、圖 6 及表 D.1 的作者程式版全相交 F1 沿用 [20] 的相交對數。預印本 [1] v2 第 11 頁的命中預測框數僅供說明。[定義測例](METRIC_NOTES.md)沒有新增實驗列。E2 的 `code/events.py:bounds_info`、`code/aggregate.py:f1` 和第二批的 `post/native.py`、`post/events.py` 均分開保留全相交與最大一對一計數。
 
 ## 已有來源
 
@@ -12,7 +14,7 @@ v3.7 的[研究貢獻與文獻對照](CONTRIBUTIONS.md)未引入新實驗。第 
 |E2|[M2 對 N0 逐項比較](https://github.com/kuo1234/time-series-research-discovery/blob/dfbbcfea71eba19f9c9da9cde0cb7df4da7ae694/research/core_synthesis_2026_12_02/stage12/autofocus_v1/m2_n0_cpu_v1/README.md) · [CPU 封存](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-m2-n0-cpu-v1)|表 III 的 U350、Bi 固定操作點、未合併。固定操作與等點數兩表不可互換。N0 為本研究重播，不是直接抄錄文獻成績。|
 |E3|[全線複審 §1](https://github.com/kuo1234/time-series-research-discovery/blob/dfbbcfea71eba19f9c9da9cde0cb7df4da7ae694/research/core_synthesis_2026_12_02/stage12/autofocus_v1/review_20261224/README.md)|U350 未平滑 M2 相對 N0 為 257 勝、91 負、2 平。已有排名增益，但兩種誤報、固定 F1 與最高 F1 方向不必相同。M3-34～38 僅作固定預算的診斷。|
 |E4|[第一批終版](https://github.com/kuo1234/time-series-research-discovery/blob/876ac341751235311a834122ed1f55e8e7db4b2a/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel1_final_20261225/README.md) · [F1 勘誤](https://github.com/kuo1234/time-series-research-discovery/blob/dfbbcfea71eba19f9c9da9cde0cb7df4da7ae694/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel1_f1_20261225/README.md)|V6_FULL 停止。拆框歸因要比較 NO_SPLIT 與 FULL；既有碎片不是新切口造成。REAL F1 重抽修正 96 項，88 個區間改變；勿用先行版區間。|
-|E5|[第二批終版](https://github.com/kuo1234/time-series-research-discovery/blob/12a9a3d6187bbf328722472140374dacb7dc0895/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel2/README.md) · [配對表](https://github.com/kuo1234/time-series-research-discovery/blob/12a9a3d6187bbf328722472140374dacb7dc0895/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel2/stats/paired.csv)|W2_L4 排名是探索結果；U350 原分、AP、全排名及 Bi 作者 F1-max 對 M2 的區間均跨零。W5Q 拒報測試不能冒充排名結果。|
+|E5|[第二批終版](https://github.com/kuo1234/time-series-research-discovery/blob/12a9a3d6187bbf328722472140374dacb7dc0895/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel2/README.md) · [配對表](https://github.com/kuo1234/time-series-research-discovery/blob/12a9a3d6187bbf328722472140374dacb7dc0895/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel2/stats/paired.csv)|W2_L4 排名是探索結果；U350 原分、AP、全排名及 Bi 作者程式版全相交 F1-max 對 M2 的區間均跨零。W5Q 拒報測試不能冒充排名結果。|
 |E6|[第二批四格與得失](https://github.com/kuo1234/time-series-research-discovery/blob/12a9a3d6187bbf328722472140374dacb7dc0895/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel2/stats/counts.csv) · [定位實作](https://github.com/kuo1234/time-series-research-discovery/blob/12a9a3d6187bbf328722472140374dacb7dc0895/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel2/code/localize.py)|表 IV。A→C 是主候選 W1；A→B 是換選峰；C→D 是精修後換選峰。短＋長＋正常＋重複＝槽數。單點是短事件子集，不要再加一次。|
 |E7|[第二批外審](https://github.com/kuo1234/time-series-research-discovery/blob/eca5b16c34ba57c13a9fde69cd89f519b2d3f073/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel2_review_20261225/README.md)|來源集中、後兩槽與長事件損失。對已觀察結果再分群屬事後分析；不能用同一批證明新假說。|
 |E8|[第二批核對與計分界線](https://github.com/kuo1234/time-series-research-discovery/blob/12a9a3d6187bbf328722472140374dacb7dc0895/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel2/REPRODUCE.md) · [共同規格](https://github.com/kuo1234/time-series-research-discovery/blob/dfbbcfea71eba19f9c9da9cde0cb7df4da7ae694/research/core_synthesis_2026_12_02/stage12/autofocus_v1/parallel_plan_20261224/PROTOCOL.md)|方法、指標與成本。第二批有異機差異、工作程序超額與部分計時缺失，不能宣稱各組耗時相同。公開數據可複算聚合，不能替代私有資料逐點重播。|
@@ -87,7 +89,7 @@ python3 -I check_appendices.py /path/to/m2_n0_cpu_v1.zip /path/to/vit_parallel1_
 
 |ID|原檔與欄位|對應內容與限制|
 |---|---|---|
-|E5c|`stats/paired.csv`、`release2/stats.py` 的 `pairf` 與 `final`|圖 6、§VI-C。原分用 `NONE_VUS-PR`，N0 → M2 與 M2 → W2_L4 分開。作者式 F1 取 `Bi`、`CAP240` 的 `F1_fixed` 及 `F1_max`。逐檔平均與來源等權依 §V-H 分開。|
+|E5c|`stats/paired.csv`、`release2/stats.py` 的 `pairf` 與 `final`|圖 6、§VI-C。原分用 `NONE_VUS-PR`，N0 → M2 與 M2 → W2_L4 分開。作者程式版全相交 F1 取 `Bi`、`CAP240` 的 `F1_fixed` 及 `F1_max`。逐檔平均與來源等權依 §V-H 分開。|
 |E6b|`roster.csv`、`stats/counts.csv`、`stats/paired.csv`|圖 5、表 V。面板限定 Old129、REST150、U279。A 和 C 取 `DONLY_RAW` 及 `DONLY_LOCK2`。`w1new`、`w1lost`、`w1delta` 只計短事件。`loc_S`、`loc_one`、`loc_long`、`loc_pair`、`loc_normal` 的分母依序為 `S`、`single`、`long`、`pairs`、`T`。|
 |E6c|`stats/effects.csv` 的 `source`、`left_sum`、`right_sum`、`denominator` 及 `stats/paired.csv` 的 `valid`、`status`|§VI-C、§VII、附錄 C。只比較 A → C 的同一來源計數。分母為零仍保留來源列。來源內淨差無法識別每件事件的得失。REST150 的密集雙中即使有效重抽的區間兩端相同，仍按原表標為證據不足。|
 |E6g|衍生自固定稿 `58a20cd0` 的 E6b、E6c，限 `tables/u279_counts.csv`、`u279_sources.csv`、`u279_paired.csv`|[事後敏感度摘要](SOURCE_SENSITIVITY.md)與[逐項結果](tables/u279_leave_one_source_out.csv)。以整數計數重新計算單點與密集雙中，率差為 C 減 A 的百分點。分母為零時效果欄記 `NA`。不改原始區間、驗收或主文。|
@@ -113,25 +115,25 @@ python3 -I check_subgroups.py /path/to/vit_parallel2_results.zip
 
 |ID|固定來源|使用位置及限制|
 |---|---|---|
-|E2e|[E2 CPU 封存](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-m2-n0-cpu-v1) 的 `protocol.json`、`decision.json`、`decision.csv`、`direct_pairs.csv`、`dense.csv`、`peak_swap.csv`、`code/replay.py`、`code/finish.py`|§V-A、B、H 及 §VI-A，附錄 D.1、D.2。[F1 表](tables/f1_controls.csv)取來源等權、M2 減 N0、未合併、固定 0.1 及來源擇優。Bi 為預列比較，CAP240 為診斷。[交換主峰](tables/peak_controls.csv)取 Bi、0.1、所有來源、短事件，`method` 決定框，`peak_source` 決定原分。上限僅依真值計算。|
+|E2e|[E2 CPU 封存](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-m2-n0-cpu-v1) 的 `protocol.json`、`decision.json`、`decision.csv`、`direct_pairs.csv`、`alarms.csv.gz`、`dense.csv`、`peak_swap.csv`、`code/replay.py`、`code/finish.py`|§V-A、B、D、F、H 及 §VI-A，附錄 D.1、D.2。[F1 表](tables/f1_controls.csv)取來源等權、M2 減 N0、未合併、固定 0.1 及來源擇優。Bi 為預列比較，CAP240 為診斷。[交換主峰](tables/peak_controls.csv)取 Bi、0.1、所有來源、短事件，`method` 決定框，`peak_source` 決定原分。上限僅依真值計算。|
 |E6h|[第二批終版](https://github.com/kuo1234/time-series-research-discovery/tree/12a9a3d6187bbf328722472140374dacb7dc0895/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel2) 的 `stats/paired.csv`、`stats/counts.csv` 與封存包的 `plan/RETURN.md`|§V-A、§VI-A、B 及附錄 D.3。[定位配對](tables/position_controls.csv)取 U350 的 `loc_S`、`loc_one`、`loc_pair`、`loc_normal`，按右減左計差。短率區間由原比例轉百分點，正常峰取計數差 `delta_num`。只有 A → C 是原定定位主比較。Other327 的短命中率差下界為零。|
 
 - **E1、E1a。** §IV-A、B 的繪圖與讀出取 `run350/` 的 `run.sh`、`code/eng.py:raster`、`code/af350.py:encode`、`code/official.py:build,check,judge`、`code/readout.py:mx`。`official.py` 在清單中的 SHA-256 為 `e18c8df52059e19c417f47f150fa386b0c27a643e08ee07fcb98a3ae4a07123b`。正式入口是 `M2`，`DEEP=False`。`AF`、`AF_equal` 做中位數截斷，`B0`、`TTA`、`LEN` 直接取單一尺度曲線。表 II 後的來源等權及檔長分組均值沿用 E1 歷史摘要。
 - **E4、E5、E5a、E5b。** §VI-B 拆框兩臂見第一批 `code/pipeline.py` 和 `code/methods.py`。拒報條件見第二批 `code/cal.py`、`code/predict.py:reject`、`stats/reject_by_source.csv`。第二批原生入口見 `post/native.py`。§VI-C 與附錄 A 的分組界線取[第一批外審 §1](https://github.com/kuo1234/time-series-research-discovery/blob/dfbbcfea71eba19f9c9da9cde0cb7df4da7ae694/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel1_review_20261225/README.md)，另以第二批 `roster.csv` 及 `cache.csv` 的 REAL 匿名鍵與 T 核對。舊旗標、整檔長度及事件長度分開解讀。
 - **E6f。** §VI-A、C 的長命中得失取 `ink01_ablation.csv` 中 DUAL 相對同一種子 RAW 的 `gained_long`、`lost_long`。此項只核對已公開封存的得失。#7 留言的私有雙中交集未納入正文。
 
-在本目錄依序執行。第一項核對隨稿三表、方向及名額，第二項另驗兩份原始 ZIP 摘要、摘錄和分組。兩者均不重抽、不執行 ZIP 內程式。新增附錄沿用原批的分類，未開新檢定。
+在本目錄依序執行。第一項核對隨稿三表、方向及名額，第二項另驗兩份原始 ZIP 摘要、摘錄和分組。它由 E2 的 `events_per_alarm` 加總逐框相交數，核對 TP、FP、FN 與一對一計數關係，再按來源彙總固定門檻及擇優值，比對表 D.1 各列的兩側原值。兩者均不重抽、不執行 ZIP 內程式。新增附錄沿用原批的分類，未開新檢定。
 
 ```bash
 python3 -I check_paired_controls.py
 python3 -I check_paired_controls.py --sealed /path/to/m2_n0_cpu_v1.zip /path/to/vit_parallel2_results.zip
 ```
 
-## E9　第三批終版已交付，未納入 v3.7
+## E9　第三批終版已交付，未納入 v3.8
 
 [事前計畫](https://github.com/kuo1234/time-series-research-discovery/blob/dfbbcfea71eba19f9c9da9cde0cb7df4da7ae694/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel3_plan_20261225/README.md) · [驗收規格](https://github.com/kuo1234/time-series-research-discovery/blob/dfbbcfea71eba19f9c9da9cde0cb7df4da7ae694/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel3_plan_20261225/RETURN.md) · [短版證據表與來源](E9_EVIDENCE.md) · [離線核對程式](check_e9.py)
 
-終版 2c7b9c88 已封存及發布，獨立外審 6e142e78 已完成。R1 對 M2 未通過首關，後續對 W2_L4、N0 的順序檢定未啟動。L1 僅保留提案，H 僅驗介面。維持 M2-P0。外審的來源內置換及共同名額對照另列為事後診斷。此項登記不擴充 v3.7 的正文證據範圍。
+終版 2c7b9c88 已封存及發布，獨立外審 6e142e78 已完成。R1 對 M2 未通過首關，後續對 W2_L4、N0 的順序檢定未啟動。L1 僅保留提案，H 僅驗介面。維持 M2-P0。外審的來源內置換及共同名額對照另列為事後診斷。此項登記不擴充 v3.8 的正文證據範圍。
 
 ## 等待證據，不放入摘要或主表
 

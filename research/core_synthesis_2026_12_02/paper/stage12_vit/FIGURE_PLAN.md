@@ -43,7 +43,7 @@
 ![按資料範圍並列原始 VUS-PR、Bi 與 CAP240 固定 F1 的差值及配對區間](figures/u279_intervals.svg)
 
 - **位置與閱讀順序。** §VI-C 圖 5 後。每組讀 Old129、REST150、U279。前兩列是總體的拆解。三列不能計成三次確認。Old129 全部檔案的 Bi 和 CAP240 跨度相同，兩列重合是必然的。
-- **資料。** [配對表](tables/u279_paired.csv)中 `reference=N0`、`candidate=M2` 與 `NONE_VUS-PR, Bi_F1_fixed, CAP240_F1_fixed`。使用相同橫軸和零線。圖上顯示小數四位，作圖使用未四捨五入的差值與區間。Bi、CAP240 固定 α = 0.1，F1-max 另列於資料表。［E5c］
+- **資料。** [配對表](tables/u279_paired.csv)中 `reference=N0`、`candidate=M2` 與 `NONE_VUS-PR, Bi_F1_fixed, CAP240_F1_fixed`。使用相同橫軸和零線。圖上顯示小數四位，作圖使用未四捨五入的差值與區間。Bi、CAP240 均採固定 α = 0.1 的作者程式版全相交 F1，F1-max 另列於資料表。［E5c］
 - **核稿。** 區間位置只描述不確定性。穩定性還須核對方向、刪來源判準及重抽完整性。兩個區間是否相交不構成子集差異檢定。
 
 ### 表 V　移動附加峰後，哪些事件改變？
@@ -56,7 +56,7 @@
 
 ## 附錄 D　哪些條件可以同時比較？
 
-[表 D.1 至 D.3](PAIRED_CONTROLS.md)依序列出 F1、跨曲線選峰和同名額定位。D.1、D.2 與表 III 使用同一次 CPU 重播，D.3 與表 IV 使用同一次定位實驗。D.1 不借用圖 6 的區間。執行 `python3 -I check_paired_controls.py` 核對表格，追溯 ZIP 的指令見[證據索引](EVIDENCE.md)。
+[表 D.1 至 D.3](PAIRED_CONTROLS.md)依序列出作者程式版全相交 F1 與最大一對一 F1、跨曲線選峰和同名額定位。D.1、D.2 與表 III 使用同一次 CPU 重播，D.3 與表 IV 使用同一次定位實驗。D.1 不借用圖 6 的區間。執行 `python3 -I check_paired_controls.py` 核對表格，追溯 ZIP 的指令見[證據索引](EVIDENCE.md)。
 
 ## 唯一待定的圖
 

@@ -119,12 +119,13 @@ def matching(sets, events, required=frozenset()):
 
 
 def alarm(boxes, events):
+    """Return counts for program [20], preprint [1] v2 p. 11 and maximum 1:1."""
     edges = [(i,j) for i,b in enumerate(boxes) for j,e in enumerate(events) if b & e]
-    tp = len(edges)
-    fp = len(boxes) - len({i for i,_ in edges})
+    hit_boxes = len({i for i,_ in edges})
+    fp = len(boxes) - hit_boxes
     fn = len(events) - len({j for _,j in edges})
     m = matching(boxes, events)
-    return (tp, fp, fn), (m, len(boxes)-m, len(events)-m)
+    return (len(edges), fp, fn), (hit_boxes, fp, fn), (m, len(boxes)-m, len(events)-m)
 
 
 def f1(counts):
@@ -133,12 +134,45 @@ def f1(counts):
     return 2*tp / den if den else None
 
 
+def check_counting_rules():
+    # One file, half-open ranges and no tolerance. The empty second alarm
+    # distinguishes the two overlap definitions even after conversion to F1.
+    events = [set(range(1, 2)), set(range(4, 5))]
+    boxes = [set(range(0, 6)), set(range(7, 8))]
+    counts = alarm(boxes, events)
+    assert counts == ((2, 1, 0), (1, 1, 0), (1, 1, 1))
+    assert tuple(map(f1, counts)) == (4/5, 2/3, 1/2)
+    print('Definition only (program, preprint, maximum 1:1):', counts)
+
+
+def check_capacity():
+    # Compare direct integer-point choices against the matching relaxation.
+    # Include empty files, duplicate coverage, and every target subset.
+    runs = [list(intervals(bits)) for bits in itertools.product((0, 1), repeat=5)]
+    for boxes in runs:
+        for events in runs:
+            for size in range(len(events) + 1):
+                for target in itertools.combinations(events, size):
+                    best = max(sum(bool(e.intersection(points)) for e in target)
+                               for points in itertools.product(*boxes))
+                    covered = sum(any(e & b for b in boxes) for e in target)
+                    assert best == matching(boxes, target) <= covered
+    # The same alarm cannot contribute once to each of two separate maxima.
+    box = set(range(63))
+    long, short = set(range(61)), {62}
+    assert matching([box], [long]) == matching([box], [short]) == 1
+    assert matching([box], [long, short]) == 1
+    assert matching([{0}], [short]) == 0  # a locked peak is a stricter constraint
+    assert matching([{0}, {1}], [long, short]) == matching([{0}], [long, short])
+    print('Free point per fixed box, event subsets and locked positions OK')
+
+
 def check_events():
     events = list(intervals(map(int, CASES[0][0])))
     boxes = [set(range(1,8))]
     assert events == [{2},{5,6}]
-    assert alarm(boxes, events) == ((2,0,0),(1,0,1))
-    assert tuple(map(f1, alarm(boxes,events))) == (1, 2/3)
+    assert alarm(boxes, events) == ((2,0,0),(1,0,0),(1,0,1))
+    assert tuple(map(f1, alarm(boxes,events))) == (1, 1, 2/3)
     assert len(boxes[0] - set.union(*events)) == 4
     assert list(intervals([1,1,0,1])) == [{0,1},{3}]
     assert not (set(range(2,5)) & set(range(5,7)))
@@ -164,8 +198,8 @@ def check_events():
         assert (len(hits)==2) == (5 in pts)
         assert 1 == sum(bool(g & {2}) for g in events) <= exact <= 2
         assert sum(min(abs(p-t) for p in pts for t in g)<=1 for g in events)==2
-    assert alarm([{2,3},{6,7}], [set(range(2,8))]) == ((2,0,0),(1,1,0))
-    assert alarm([{3,4}], events) == ((0,1,2),(0,1,2))
+    assert alarm([{2,3},{6,7}], [set(range(2,8))]) == ((2,0,0),(2,0,0),(1,1,0))
+    assert alarm([{3,4}], events) == ((0,1,2),(0,1,2),(0,1,2))
     assert list(intervals(a>1 for a in [1,2,2,1,2])) == [{1,2},{4}]
     assert matching([{2,5}], events) == 1
     assert matching([{2,5},{2}], events) == 2
@@ -206,5 +240,7 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--upstream', type=Path, help='Optional trusted parent directory of TSB_AD')
     check_ranking(parser.parse_args().upstream)
+    check_counting_rules()
+    check_capacity()
     check_events()
     check_tables()

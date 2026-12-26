@@ -47,7 +47,7 @@ def intervals(contrasts, panels):
     blocks = [('NONE_VUS-PR', '原分 VUS-PR', '檔案等權'),
               ('Bi_F1_fixed', 'Bi 固定 F1', '來源等權'),
               ('CAP240_F1_fixed', 'CAP240 固定 F1', '來源等權')]
-    elements = [label(32, 82, '點為配對差值，線為來源整群重抽的 95% 區間。F1 固定 α = 0.1。', 20, MUTED),
+    elements = [label(32, 82, '點為配對差值，線為來源整群重抽的 95% 區間。作者程式版全相交 F1 固定 α = 0.1。', 20, MUTED),
                 label(1066, 129, '差值［下界，上界］', 19, MUTED, 'end')]
     x = lambda value: 413 + 950 * float(value)
     for tick in (-.1, 0, .1, .2, .3):

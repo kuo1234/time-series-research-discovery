@@ -6,11 +6,11 @@
 
 以 time series anomaly detection 搭配 discord、multi-scale、frozen vision、line plot、patch matching、vision-language、localization、range、point adjustment、VUS-PR 等字詞，追查方法名稱、作者版及參考文獻。優先核對 AAAI、PMLR、NeurIPS、PVLDB、ACM 等發表紀錄、DOI 及作者原文。只作為相鄰技術背景的預測、分類、影像分割與多變量工作，不作單變量偵測的等條件基線。會議版和預印本按同一研究去重，ViT4TS 與 VLM4TS 是同篇論文的兩個階段。
 
-依[整合稿](MANUSCRIPT.md)首次引用排序。共 35 筆研究與 2 筆指定版本軟體。表內 **FT** 表示已在原文檢視與引用相關的段落、圖或定義，並非逐頁審讀或重現實驗。除標出期刊頁碼者，頁次取所連 PDF 的檔案頁序。書目優先按確認的發表年；用作者版查內容時可能與正式版有版面差異。以 arXiv 列示者是本次採用的版本，不代表未獲接收。僅保存書目與自行歸納，不收錄論文 PDF。
+依[整合稿](MANUSCRIPT.md)首次引用排序。共 38 筆研究與 3 筆指定版本軟體。表內 **FT** 表示已在原文檢視與引用相關的段落、圖或定義，並非逐頁審讀或重現實驗。除標出期刊頁碼者，頁次取所連 PDF 的檔案頁序。書目優先按確認的發表年；用作者版查內容時可能與正式版有版面差異。以 arXiv 列示者是本次採用的版本，不代表未獲接收。僅保存書目與自行歸納，不收錄論文 PDF。
 
 |編號|BibTeX 鍵|核讀位置|可支持的敘述及限制|網址|
 |---:|---|---|---|---|
-|1|`He2026ViT4TS`|FT · AAAI pp. 21692–21694，Fig. 3、兩階段方法|圖內池化、先取中位參考圖的主版本、全圖及文字候選、可補提區間。勿將自訂匹配公式或有限位移寫成原法。|[書目](https://ojs.aaai.org/index.php/AAAI/article/view/39319) · [原文](https://ojs.aaai.org/index.php/AAAI/article/download/39319/43280)|
+|1|`He2026ViT4TS`|FT · AAAI pp. 21692–21694，Fig. 3、兩階段方法及作者 v2 p. 11 的區間計分|圖內池化、先取中位參考圖的主版本、全圖及文字候選、可補提區間。[預印本 v2 p. 11](https://arxiv.org/pdf/2506.06836v2#page=11) 的 TP 依命中預測框的索引 j 去重，與 [20] 的累加方式有別。|[書目](https://ojs.aaai.org/index.php/AAAI/article/view/39319) · [原文](https://ojs.aaai.org/index.php/AAAI/article/download/39319/43280)|
 |2|`Radford2021CLIP`|FT · Fig. 1、§2|影像與文字配對的對比預訓練；僅用影像編碼器不代表進行文字推論。|[書目](https://proceedings.mlr.press/v139/radford21a.html) · [原文](https://proceedings.mlr.press/v139/radford21a/radford21a.pdf)|
 |3|`Liu2024TSBAD`|FT · NeurIPS 摘要、PDF pp. 5、8–9|870 單變量與 200 多變量、VUS-PR；不替特定子集的分割或無洩漏背書。|[書目](https://proceedings.neurips.cc/paper_files/paper/2024/hash/c3f3c690b7a99fba16d0efd35cb83b2c-Abstract-Datasets_and_Benchmarks_Track.html) · [原文](https://proceedings.neurips.cc/paper_files/paper/2024/file/c3f3c690b7a99fba16d0efd35cb83b2c-Paper-Datasets_and_Benchmarks_Track.pdf)|
 |4|`Yeh2016MatrixProfile`|FT · 作者擴充版 pp. 2–3，Fig. 2、定義 4 及最近鄰|同序列排除鄰近平凡匹配；不能由此推出唯一正確的排除寬度。|[書目](https://doi.org/10.1109/icdm.2016.0179) · [原文](https://www.cs.ucr.edu/~eamonn/PID4481997_extend_Matrix%20Profile_I.pdf)|
@@ -29,7 +29,7 @@
 |17|`Jeong2023WinCLIP`|FT · 摘要、§4|提示與多粒度影像特徵；正常範例屬 WinCLIP+，不可混稱純零樣本。|[書目](https://arxiv.org/abs/2303.14814v1) · [原文](https://arxiv.org/pdf/2303.14814v1)|
 |18|`Li2024MuSc`|FT · ICLR 稿 pp. 1–2、Fig. 1|未標記影像間互評；不保證同一事件的重疊視窗符合相同假設。|[書目](https://arxiv.org/abs/2401.16753v1) · [原文](https://arxiv.org/pdf/2401.16753v1)|
 |19|`Namura2024ITFTAD`|FT · v1 pp. 2–4，尤其 §3.3|小波圖、PatchCore 與時間回映；無新網路訓練不等於不讀訓練集。|[書目](https://arxiv.org/abs/2408.14756v1) · [原文](https://arxiv.org/pdf/2408.14756v1)|
-|20|`He2025VLM4TSCode`|原始碼 · `0be0fc5` 的繪圖、模型、回投、評估與對齊|早期公開設定為 240 點、60 步長、240 像素。可辨識 N0 的程式依據，無法代替逐檔等價檢查。|[指定版本](https://github.com/ZLHe0/VLM4TS/tree/0be0fc57112debc488b646202884547465d4a0fa/src)|
+|20|`He2025VLM4TSCode`|原始碼 · `0be0fc5` 的繪圖、模型、回投、評估與對齊|早期公開設定為 240 點、60 步長、240 像素。[評估器 L304–315](https://github.com/ZLHe0/VLM4TS/blob/0be0fc57112debc488b646202884547465d4a0fa/src/evaluation/evaluation_utils.py#L304-L315) 逐框累加 `overlap_count`。這是式 (16) 的依據，未驗證 N0 與作者輸出逐檔等價。|[指定版本](https://github.com/ZLHe0/VLM4TS/tree/0be0fc57112debc488b646202884547465d4a0fa/src)|
 |21|`He2026VLM4TSCode`|原始碼 · `8ab8c16` 的 `vit4ts.py`、`clip_vision.py`、`run_experiment.py`|類別預設與實驗入口的時間窗不同。影像均為 224 像素。本文未用這一版另行跑分。|[指定版本](https://github.com/ZLHe0/VLM4TS/tree/8ab8c16414eb2c1a861dfc3e76f458180035a879/src)|
 |22|`Yang2026VETime`|FT · v4 §3、pp. 7–8 與 NeurIPS 海報頁|時間對齊、異常視窗對比、時序與視覺融合及合成預訓練。會議摘要作 Reversible，v4 §3 作 Traceable；正文僅述操作。|[書目](https://arxiv.org/abs/2602.16681v4) · [原文](https://arxiv.org/pdf/2602.16681v4) · [會議](https://neurips.cc/virtual/2026/poster/149823)|
 |23|`Xu2026VisualTimeAnomaly`|FT · WWW DOI、作者 v2 pp. 1–2|點、區間、變量與不規則取樣；不把變量辨識當成時間定位。|[書目](https://doi.org/10.1145/3774904.3792376) · [原文](https://arxiv.org/pdf/2502.17812v2)|
@@ -37,18 +37,28 @@
 |25|`Wang2025ViTs`|FT · v1 pp. 1–2|變長 KPI 影像與分階段訓練；ViTs 不等於 ViT4TS，原稿占位 DOI 不採用。|[書目](https://arxiv.org/abs/2510.04710v1) · [原文](https://arxiv.org/pdf/2510.04710v1)|
 |26|`Zhou2026VisAnom`|FT · v3 pp. 1、3–4，Reward-Guided Explanation Selection|模型生成、獎勵選取及微調；解釋不是人工因果真值。引用核讀的預印本版本。|[書目](https://arxiv.org/abs/2605.30344v3) · [原文](https://arxiv.org/pdf/2605.30344v3)|
 |27|`Mishra2026TRACE`|FT · v1 pp. 1–2，多變量軌跡與根因排序|依相依性排序變量、正常參考、變量排序。以 2026 預印本列示，不預填下一年卷頁。|[書目](https://arxiv.org/abs/2612.10987v1) · [原文](https://arxiv.org/pdf/2612.10987v1)|
-|28|`Wang2026VistaVerify`|FT · v1 pp. 2、6–7、9，第一階段候選覆蓋與限制|多變量統計篩選與語言模型覆核。區分候選上限與最終命中。與 [12] 的 VISTA 分屬兩篇。|[書目](https://arxiv.org/abs/2612.12423v1) · [原文](https://arxiv.org/pdf/2612.12423v1)|
-|29|`Tatbul2018Ranges`|FT · pp. 2–3，existence、overlap、cardinality|區間位置、重疊與多重對應；具體 F1 還需交代參數與配對規則。|[書目](https://proceedings.neurips.cc/paper/2018/hash/8f468c873a32bb0619eaeb2050ba45d1-Abstract.html) · [原文](https://proceedings.neurips.cc/paper/2018/file/8f468c873a32bb0619eaeb2050ba45d1-Paper.pdf)|
-|30|`Huet2022Affiliation`|FT · 作者 v1，affiliation zones、precision/recall 距離分布|按事件鄰域及隨機距離參照解讀；不是硬性一對一匹配。|[書目](https://doi.org/10.1145/3534678.3539339) · [原文](https://arxiv.org/pdf/2206.13167v1)|
+|28|`Wang2026VistaVerify`|FT · v1 §5.3 pp. 6–7 與 §6 p. 9，提案、加寬脈絡及召回限制|多變量統計篩選與語言模型覆核。區分候選上限與最終命中。與 [12] 的 VISTA 分屬兩篇。|[書目](https://arxiv.org/abs/2612.12423v1) · [原文](https://arxiv.org/pdf/2612.12423v1)|
+|29|`Tatbul2018Ranges`|FT · pp. 2–4，§§4.1–4.2 式 (6)–(9)，existence、overlap、cardinality|區間位置、重疊與多重對應；具體 F1 還需交代參數與配對規則。|[書目](https://proceedings.neurips.cc/paper/2018/hash/8f468c873a32bb0619eaeb2050ba45d1-Abstract.html) · [原文](https://proceedings.neurips.cc/paper/2018/file/8f468c873a32bb0619eaeb2050ba45d1-Paper.pdf)|
+|30|`Huet2022Affiliation`|FT · 作者 v1 §§3.1–3.3，affiliation zones、precision/recall 距離分布|按事件鄰域及隨機距離參照解讀；不是硬性一對一匹配。|[書目](https://doi.org/10.1145/3534678.3539339) · [原文](https://arxiv.org/pdf/2206.13167v1)|
 |31|`Kim2022Evaluation`|FT · AAAI 書目與作者 v2 pp. 1–3，PA|真值點調整可膨脹成績；事件存在性召回並非同一程序。|[書目](https://ojs.aaai.org/index.php/AAAI/article/view/20680) · [原文](https://arxiv.org/pdf/2109.05257v2)|
-|32|`Paparrizos2022VUS`|FT · PVLDB Fig. 4、PDF pp. 6–7|門檻與緩衝區形成曲面；實作取樣密度與緩衝上限仍須記錄。|[書目](https://doi.org/10.14778/3551793.3551830) · [原文](https://www.vldb.org/pvldb/vol15/p2774-paparrizos.pdf)|
+|32|`Paparrizos2022VUS`|FT · PVLDB §2.2 p. 3 的 Precision@k、Fig. 4、PDF pp. 6–7|門檻與緩衝區形成曲面；實作取樣密度與緩衝上限仍須記錄。|[書目](https://doi.org/10.14778/3551793.3551830) · [原文](https://www.vldb.org/pvldb/vol15/p2774-paparrizos.pdf)|
 |33|`Wu2022Benchmarks`|FT · 作者 v5 §2.3、§2.4|異常密度與標記品質可能改變比較。引用作者長版修訂年，ICDE 延伸摘要不重複計入。不可據此認定本研究任何檔案有錯標。|[原文](https://arxiv.org/pdf/2009.13807v5) · [期刊 DOI](https://doi.org/10.1109/TKDE.2021.3112126)|
 |34|`Schmidl2022Evaluation`|FT · PVLDB §§4.1.2–4.1.3、4.2.3|交代資料選擇、合成資料調參及按異常類型與資料特性分組。原文標題含副標題，依 PDF 引用格式著錄。|[書目](https://doi.org/10.14778/3538598.3538602) · [原文](https://www.vldb.org/pvldb/vol15/p1779-wenig.pdf)|
-|35|`Sorbo2024MetricMaze`|FT · 作者 v1 pp. 6–7、10，期刊卷頁核對 DOI|事件長度與容差改變指標的解讀。作者稿第 10 頁討論隨機預測在容差下的影響，未估計本文的效果量。|[書目](https://doi.org/10.1007/s10618-023-00988-8) · [原文](https://arxiv.org/pdf/2303.01272v1)|
-|36|`Ledoit2004WellConditioned`|出版者摘要及書目 · 線性收縮|提供樣本共變異數向等方目標收縮的技術先例。M2 固定係數，沒有照搬最適係數估計或其保證。|[DOI](https://doi.org/10.1016/S0047-259X%2803%2900096-4)|
-|37|`Kessy2018Whitening`|FT · 白化的旋轉自由度與 ZCA 對稱逆平方根|支持白化變換的形式。本文先處理共變異數並限制特徵值，尚無單獨證據將增益歸因於此步。|[DOI](https://doi.org/10.1080/00031305.2016.1277159)|
+|35|`Sorbo2024MetricMaze`|FT · 作者 v1 pp. 5–7、10 及 §5.2.1 p. 12 的 P@K、事件式 Recall@K 和 UCR score|事件長度與容差改變指標的解讀。作者稿第 10 頁討論隨機預測在容差下的影響，未估計本文的效果量。|[書目](https://doi.org/10.1007/s10618-023-00988-8) · [原文](https://arxiv.org/pdf/2303.01272v1)|
+|36|`Rewicki2023UCR`|FT · 作者 v3 p. 9，UCR score 式 (3)|每序列最高分位置對單一異常，容許時間偏差。子序列輸出取中點。本文對每個警報分配名額並採零容差。|[書目](https://arxiv.org/abs/2212.11080v3) · [原文](https://arxiv.org/pdf/2212.11080v3#page=9)|
+|37|`Zhang2019Urban`|FT · IJCAI p. 6047，評估指標及圖 5|時空異常評估依前 K 名計算精確率與召回率。此例提供固定數量評估的先例，未固定每個警報的選點數。|[DOI](https://doi.org/10.24963/ijcai.2019/837) · [原文](https://www.ijcai.org/proceedings/2019/0837.pdf#page=5)|
+|38|`Zhang2016Pointing`|FT · ECCV 書目與作者 v1 §4.1 pp. 9–10，Pointing Game|取指定類別注意力圖的最高點，命中任一該類實例即成功。這與逐件計算相異時間事件的目標有別。|[DOI](https://doi.org/10.1007/978-3-319-46493-0_33) · [原文](https://arxiv.org/pdf/1608.00507v1#page=10)|
+|39|`MirEval2025Match`|原始碼 · mir_eval 0.8.2，`util.match_events`，L644–691|將已報時間點與容差內參考點視為二分圖兩側，各點最多配對一次。本文把框與事件相交作為可行邊，另問依真值任選框內點的上限。|[指定版本](https://github.com/mir-evaluation/mir_eval/blob/8db0b3812e2032544c1fc00d02d4256cab043f3d/mir_eval/util.py#L644-L691)|
+|40|`Ledoit2004WellConditioned`|出版者摘要及書目 · 線性收縮|提供樣本共變異數向等方目標收縮的技術先例。M2 固定係數，沒有照搬最適係數估計或其保證。|[DOI](https://doi.org/10.1016/S0047-259X%2803%2900096-4)|
+|41|`Kessy2018Whitening`|FT · 白化的旋轉自由度與 ZCA 對稱逆平方根|支持白化變換的形式。本文先處理共變異數並限制特徵值，尚無單獨證據將增益歸因於此步。|[DOI](https://doi.org/10.1080/00031305.2016.1277159)|
 
-兩版軟體對應同一項研究，並未另算兩個基線。可按[實作核對表](BASELINE_PROVENANCE.md)回查版本與細節。
+[20]、[21] 對應同一項研究。[39] 只作匹配先例，本文未使用該套件計分。可按[實作核對表](BASELINE_PROVENANCE.md)回查版本與細節。
+
+## v3.8 的查讀範圍
+
+核讀 [32] 的 Precision@k，沿 [35] 的 top-K 與 UCR 引文回查 [36]、[37]，另查 [38] 的視覺單點定位和 [39] 的時間事件匹配。[1] 的正式版 p. 21694 與 [28] §5.3、§6 用於區分提案、可見脈絡與可新增的區間。本文的對照限定於已核讀的設定，無法由此排除所有相同設計的先例。
+
+[22] 的[附錄 B.4](https://arxiv.org/pdf/2602.16681v4#page=17) 以最優一對一概述 affiliation。描述該指標時採用 [30] 原文的局部鄰域與有向距離，避免與本文式 (17) 的硬性一對一混淆。[29] 式 (9) 也已處理一個預測區間對應多個真值的權重。將最大匹配解讀為真值選點上限的推導見[第 V-F 節](EVALUATION_METRICS.md)。
 
 ## 本輪補查與同協議判讀
 

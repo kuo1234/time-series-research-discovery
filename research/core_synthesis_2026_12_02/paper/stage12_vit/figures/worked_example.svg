@@ -65,5 +65,5 @@
 <text x="304" y="462" font-size="20" text-anchor="start" font-weight="400" fill="#152f44">附加峰由 4 移至 5</text>
 <text x="630" y="462" font-size="19" text-anchor="start" font-weight="400" fill="#465a6b">C 覆蓋　P 主峰命中　M 任一峰命中</text>
 <line x1="32.0000" y1="486" x2="1068.0000" y2="486" stroke="#d5dfe3" stroke-width="1"/>
-<text x="32" y="524" font-size="21" text-anchor="start" font-weight="400" fill="#152f44">兩列共用同一警報。全相交 F1 = 1，一對一 F1 = 2/3，誤標正常點均為 4 個。</text>
+<text x="32" y="524" font-size="21" text-anchor="start" font-weight="400" fill="#152f44">兩列的作者程式版全相交 F1 = 1，最大一對一 F1 = 2/3，均誤標 4 個正常點。</text>
 </g></svg>
