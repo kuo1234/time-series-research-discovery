@@ -2,6 +2,8 @@
 
 [原分工][task] · [原機第二輪與勘誤][reply] · [實作與封存計畫](PLAN.md) · [完整數表](TABLES.md) · [逐題得失](results/by_file.csv) · [事件身分](results/events.csv) · [原機容量程式](portable.py)
 
+**NIGHT04 後續複核**　[框外提案、跨檔配額推論與新合成反證](night04/README.md) · [預測封存](night04/results/seal.json) · [標準庫重現](night04/check.py)。維持 D。
+
 **後續跨樣本驗收**　[NIGHT03 與 CLOUD03 反證、0–2 窗合成試驗](night03/README.md) · [後續成本與拒答對照](night03/NEXT.md)。RUN 未通過，維持 D。
 
 **真實資料已重播**　[30 檔 CPU 報告、方法與反證](real_cpu/README.md) · [完整彙總](real_cpu/results/)。下方保留初次人工代理研究的時間脈絡。真實三組仍屬開發，維持 D。

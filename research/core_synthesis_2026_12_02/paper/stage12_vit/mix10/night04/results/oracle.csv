@@ -1,0 +1,13 @@
+pool,mode,fixed,exact,at_most
+U_RAW,free,637,675,675
+U_RAW,keep,637,675,675
+U_RAW,keep_cost,637,675,675
+U,free,637,675,675
+U,keep,,,
+U,keep_cost,,,
+E,free,645,744,744
+E,keep,645,744,744
+E,keep_cost,645,744,744
+I4,free,713,838,838
+I4,keep,,,
+I4,keep_cost,,,
