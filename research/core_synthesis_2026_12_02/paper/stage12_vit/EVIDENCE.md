@@ -144,6 +144,12 @@ python3 -I check_paired_controls.py --sealed /path/to/m2_n0_cpu_v1.zip /path/to/
 
 這兩項登記保留原始批次與比較條件，不另編為已准入結果。U279 是 U350 的子集，原表、主檢定及停止判定維持原狀。
 
+### 後續狀態｜READOUT01.1 勘誤與 CAPACITY01 待驗項
+
+上列為封存時紀錄。[初審](https://github.com/kuo1234/time-series-research-discovery/pull/131#issuecomment-8095190090)後，[原機回覆](https://github.com/kuo1234/time-series-research-discovery/pull/131#issuecomment-8095273712)確認 88 次逐來源剔除的四個最小值與原摘要相符，並在 [4bbdf209 更正面板文字](https://github.com/kuo1234/time-series-research-discovery/blob/4bbdf20922210dba7db5bc8219139b00df07ba6b/research/core_synthesis_2026_12_02/stage12/autofocus_v1/readout01/README.md#L28-L35)。[審查附記 §7](CONTROLS_AUDIT.md)已逐欄核對 `b170cbcf` 的 `pp.both_keep[3]` 及 `pp.both_clip[3]` 與勘誤表。依均 KEEP、均 CLIP 順序，U350 為 +1.470、+2.103，U279 為 +1.434、+1.819 個百分點。原 U350 均 KEEP 的文字疑義結清。原包、14 個點估計、區間及判定不變。私有逐刪及重抽未由公開資料重算。
+
+CAPACITY01 的兩個 16 件差額仍待[同保短長事件與重播補查](CONTROLS_CPU_PLAN.md)。CAPACITY02 證書在原機驗收中，本次不登錄為完成結果。兩項均未升入主稿。
+
 ## 等待證據，不放入摘要或主表
 
 - **E10｜下游判讀。** [交接草案](https://github.com/kuo1234/time-series-research-discovery/blob/6a26be9c/research/core_synthesis_2026_12_02/stage12/vit_vlm/HANDOFF_v2.0-draft.md) · [VLM 審查線](https://github.com/kuo1234/time-series-research-discovery/pull/129)。若日後寫聯合實驗，先對齊候選版本、可見範圍、回退規則、呼叫預算與同題配對。以真值求得的幾何上限只能放在分析章。

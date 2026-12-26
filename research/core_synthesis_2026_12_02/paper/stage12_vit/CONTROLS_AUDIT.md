@@ -2,6 +2,8 @@
 
 [PR #131 分工][task] · [固定提交 b170cbcf][commit] · [兩份封存及 SHA-256][release] · [候選證據索引](EVIDENCE.md) · [獨立標準庫核對程式](check_controls.py)
 
+> **後續狀態**　文末 §7 已釐清 §1 的文字錯置。CAPACITY01 的同保問題見[原機 CPU 補查計畫](CONTROLS_CPU_PLAN.md)。
+
 ## 1　先處理的阻塞項
 
 **READOUT01.1 的 U350、均 KEEP、逐刪一來源最低差有面板錯置的跡象。** [README 第 22 行][rloo] 把 +1.434 個百分點列在 U350。[同版 summary.json][rs] 的 `pp.both_keep[3]` 在 U350 是 1.4695115158，在 U279 是 1.4338210396。前者四捨五入為 +1.470，後者才是 +1.434。這是兩處已封存記載的對照，沒有用其中一筆替另一筆補值。
@@ -171,3 +173,23 @@ python3 -I check_controls.py "$RELEASE_DIR" --check --e1 "$E1_DIR" \
 [nr]: https://github.com/kuo1234/time-series-research-discovery/blob/b170cbcf8887682b0274fdba8a09c78f3fb43781/research/core_synthesis_2026_12_02/stage12/autofocus_v1/readout01/native_ok.json
 [ar]: https://github.com/kuo1234/time-series-research-discovery/blob/b170cbcf8887682b0274fdba8a09c78f3fb43781/research/core_synthesis_2026_12_02/stage12/autofocus_v1/readout01/audit.json
 [ra]: https://github.com/kuo1234/time-series-research-discovery/blob/b170cbcf8887682b0274fdba8a09c78f3fb43781/research/core_synthesis_2026_12_02/stage12/autofocus_v1/readout01/audit.py
+
+## 7　追加勘誤｜READOUT01.1 的逐刪最低差已釐清
+
+[原審查留言](https://github.com/kuo1234/time-series-research-discovery/pull/131#issuecomment-8095190090) → [原機回覆](https://github.com/kuo1234/time-series-research-discovery/pull/131#issuecomment-8095273712) → [4bbdf209 勘誤表][correction]與[新版驗證器][correctcheck]。§1、§4.2、§6 保留當時可見的證據與限制。**U350 均 KEEP 應為 +1.470 個百分點。原文的 +1.434 屬於 U279。** 此處結清文字錯置，未改變主稿准入狀態。
+
+**公開欄位核對。** 直接對照 [b170cbcf 固定摘要][rs] 與修訂表，按面板與讀出名稱取 `pp` 陣列的第 4 項（零起算索引 3）。這一項已用百分點表示。前 3 項為點估計和區間兩端，不能用來還原逐刪最低差。兩版 `summary.json` 指向同一 Git 物件 `4dd9239be7516e00bbbe6a590479bffe529b0223`。
+
+|固定欄位|原摘要值（百分點）|勘誤表（三位小數）|對照|
+|---|---:|---:|---|
+|`U350.pp.both_keep[3]`|1.4695115157846088|+1.470|一致|
+|`U350.pp.both_clip[3]`|2.1034668620438133|+2.103|一致|
+|`U279.pp.both_keep[3]`|1.4338210395612867|+1.434|一致|
+|`U279.pp.both_clip[3]`|1.8194611929902578|+1.819|一致|
+
+**原機證據。** 據回覆，逐次剔除整個來源後，在保留檔分別算兩配置的 VUS-PR 均值再求差。兩面板、兩種讀出共 88 次，四個最低差與固定摘要的絕對差均小於 $10^{-11}$ 個百分點。原機另報交換勘誤表面板數值時驗證器會拒收。來源含單例群，逐刪明細不公開。本次只核對四個公開欄位與表值，沒有重算私有逐檔分數、逐刪或重抽，也未在雲端執行驗證器。
+
+**引用方式。** 原 ZIP、摘要、14 個均值對比及原判定不變。§6 的 `check_controls.py` 仍釘選原包，讀到舊說明時預期會標記 `HOLD`。引用時須並列舊包與勘誤，無須替換原包。後續若要補收據，依[原機補查計畫](CONTROLS_CPU_PLAN.md)辦理。CAPACITY01 同保事件的選點證書另案驗收。
+
+[correction]: https://github.com/kuo1234/time-series-research-discovery/blob/4bbdf20922210dba7db5bc8219139b00df07ba6b/research/core_synthesis_2026_12_02/stage12/autofocus_v1/readout01/README.md#L28-L35
+[correctcheck]: https://github.com/kuo1234/time-series-research-discovery/blob/4bbdf20922210dba7db5bc8219139b00df07ba6b/research/core_synthesis_2026_12_02/stage12/autofocus_v1/readout01/verify.py
