@@ -959,3 +959,9 @@
 - 單次 U350：預測先封存後開標，39,415 請求零失敗。M2 .677520 → FULL .646879，來源配對差 −3.06 pp [−4.77,−1.70]；U279 −2.41 pp [−4.35,−1.05]。U350 對 VETime 仍 +7.94 pp [1.45,13.21]。分別與 55 個完整上游方法比較，估第 8 → 第 13，已曝光、未提交。
 - Bi .1 空框 960 → 850、正常點誤報率 8.58% → 8.30%，但漏報 13,300 → 13,426（失去 276、新增 150）。短主峰 265 → 300，長主峰 455 → 428，作者 F1-max .582613 → .576577。沒有事後選臂或調參。
 - [預發布](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vlm-parallel1-9c671afe) `vlm_parallel1_results.zip` 39,743,023 bytes，SHA-256 `5a1f2d5a5ae4489c2a6551202c99fb9f3abb21cbc1ef97639ccb430a44a72044`。重下載、201 項內部摘要與離線重算通過。[進度 #127](https://github.com/kuo1234/time-series-research-discovery/issues/127#issuecomment-8080887492) · [結案 #129](https://github.com/kuo1234/time-series-research-discovery/pull/129#issuecomment-8081065435)。
+
+## 2026-12-26 VLM local2 CPU：保留 M2-P0，第二候選點有探索性增益
+
+- [計畫 `64f6a923`](https://github.com/kuo1234/time-series-research-discovery/pull/129#issuecomment-8081672263) · [預測封存 `aac40cdb`](https://github.com/kuo1234/time-series-research-discovery/pull/129#issuecomment-8081903662) · [方法與限制](vlm_local2/README.md)。1,918 檔全數封存，舊 U 零新請求。首輪寫表漏了無單點檔的 `single_C`，保留原開標紀錄，補結構零後只重做評分。另修正 U279 的整數 overlap 轉換。
+- Bi .1 固定 M2 分數、原框和 P0，原命中 265 件短事件。463 個同額附加點：ADD1 328、HEIGHT 287，分母 13,640；差 +0.301 pp [0.107,2.421]。其中 38 件淨增集中在 Stock、YAHOO、TODS。正常附加點 160 對 232。M4 移峰失 1 件長命中；雙側各縮 1 點多漏 11 件；中點切 396 次有效 10 對。維持 M2-P0，VUS-PR .677520。
+- [CPU 包 `c67e8370`](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vlm-local2-cpu-c67e8370) 7,719,491 bytes，SHA-256 `aefc71a83d0b13dde6cb6db4af2bc42b1a78c909673813a44b1e6ab44cdd8307`，重下載、61 項摘要與離線重算通過。[#127](https://github.com/kuo1234/time-series-research-discovery/issues/127#issuecomment-8082086920) · [#129](https://github.com/kuo1234/time-series-research-discovery/pull/129#issuecomment-8082082006)。舊資料只供診斷，未在新確認集放行。
