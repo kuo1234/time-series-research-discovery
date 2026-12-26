@@ -2,6 +2,8 @@
 
 [原分工][task] · [原機第二輪與勘誤][reply] · [實作與封存計畫](PLAN.md) · [完整數表](TABLES.md) · [逐題得失](results/by_file.csv) · [事件身分](results/events.csv) · [原機容量程式](portable.py)
 
+**後續跨樣本驗收**　[NIGHT03 與 CLOUD03 反證、0–2 窗合成試驗](night03/README.md) · [後續成本與拒答對照](night03/NEXT.md)。RUN 未通過，維持 D。
+
 **真實資料已重播**　[30 檔 CPU 報告、方法與反證](real_cpu/README.md) · [完整彙總](real_cpu/results/)。下方保留初次人工代理研究的時間脈絡。真實三組仍屬開發，維持 D。
 
 **後續交接**　[真實資料清單與 CPU 打包指令](REAL_CPU_HANDOFF.md) · [打包程式](pack_real.py)。原機可私下交付原 MIX10 十檔，選配 SINGLE10 和 MIX10-B。第 7 節保留原機自行驗算的流程，公開 PR 仍只收彙總。
