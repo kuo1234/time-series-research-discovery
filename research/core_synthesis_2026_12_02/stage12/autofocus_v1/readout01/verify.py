@@ -24,5 +24,7 @@ for panel,num,g in [('U350',350,23),('U279',279,21)]:
  check(z['pp'].keys()==diff.keys() and t==b and z['max_affine']==0)
  for name,val in diff.items():
   est,lo,hi,loo=z['pp'][name];check(abs(val*100-est)<1e-10 and lo<=hi and all(map(math.isfinite,[est,lo,hi,loo])))
+ row=f"|{panel}|{num}|{g}|{z['pp']['both_keep'][3]:+.3f}|{z['pp']['both_clip'][3]:+.3f}|"
+ check((root/'README.md').read_text(encoding='utf-8').splitlines().count(row)==1)
  print(panel,'both CLIP / both KEEP (pp):',z['pp']['both_clip'][0],z['pp']['both_keep'][0])
 print('PASS: public hashes, receipts and 14 contrast estimates. No event-level or private bootstrap replay.')
