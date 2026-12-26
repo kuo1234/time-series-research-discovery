@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "aggregate_cut_rows": 48,
+    "bounds_fixtures": 9,
+    "draft_equality": 350,
+    "e6_event_files": 350,
+    "independent_slot_replay": 5551,
+    "matched_random_rows": 600,
+    "metrics_fixtures": 10,
+    "paired_source_contrasts": 6,
+    "receipt_rejections": 4,
+    "score_columns_by_table": 15,
+    "seal_fixture": 1,
+    "selector_fixtures": 11,
+    "small_enumeration": 1568,
+    "source_bootstrap_draws_per_panel": 10000,
+    "worker_replay": 350
+  },
+  "interpretation": "execution checks do not certify efficacy",
+  "package": "tests/test_package.py: directory, ZIP, sidecar, tamper and untrusted fields"
+}

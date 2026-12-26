@@ -1,0 +1,9 @@
+{
+  "arms": 318,
+  "config_sha256": "6f90911202203666daa5f8463f064977fd504f554f80ac1ed304e2b65b48b6cb",
+  "files": 350,
+  "freeze_sha256": "4b919cacb15778b7d876cba5b1bff93ecf1e2a03b082418e76dba5823c44875d",
+  "implementation": "42e4737584ba6eee7f0da7af995fcebe1d5cd38f",
+  "plan": "1a09652011b80746f6964e74e14fd52da7b3cca7",
+  "utc": "2026-12-26T16:58:13.680429+00:00"
+}
