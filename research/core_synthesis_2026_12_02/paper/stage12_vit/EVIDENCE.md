@@ -150,6 +150,16 @@ python3 -I check_paired_controls.py --sealed /path/to/m2_n0_cpu_v1.zip /path/to/
 
 CAPACITY01 的兩個 16 件差額仍待[同保短長事件與重播補查](CONTROLS_CPU_PLAN.md)。CAPACITY02 證書在原機驗收中，本次不登錄為完成結果。兩項均未升入主稿。
 
+### CAPACITY02 交付後｜取代上段待驗狀態，保留原始登記
+
+[任務與原機回覆](https://github.com/kuo1234/time-series-research-discovery/pull/131#issuecomment-8097613851) · [固定提交 7c1801a0](https://github.com/kuo1234/time-series-research-discovery/commit/7c1801a01a87a5b17fd91d939393cd02b5726c8f) · [兩包及外部 SHA-256](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vit-capacity02-7c1801a0) · [獨立審查與待補項](CAPACITY02_REVIEW.md) · [核對程式](check_capacity02.py)
+
+- **CAPACITY02（E6 事後容量診斷）**　`capacity_e6_cpu_v1.zip` 的 SHA-256 為 `417bc2b83ee6485930f9327b24eb4d85f81dc4949f1d93deabbfb88b26c3c457`。固定原合法槽與真值下，D 已中短長件逐件保留，U350 短件 449→465、長件維持 619，U279 短件 419→435、長件維持 572。相同 16 件包含 B 獨有 4 件與兩臂皆未中 12 件。公開 E6 可構造四槽回退和條件式上限，原機另報僅移動 16 個正常槽的完整解。AC_ALL 有一檔缺額 1。未公開完整圖、選點與割，不能稱為盲選成績或公開逐點重播。
+- **READOUT01.1（E1 勘誤收據）**　同包 `readout_loo.csv` 的四列原機最低值均與先前固定欄位相差小於 $10^{-11}$ 個百分點，88 次逐刪有原機收據。逐來源明細與重抽未公開。維持原包和勘誤並引。
+- **WHITE01.1（合成 DEV4 限定診斷）**　`white01_dev_v1.zip` 的 SHA-256 為 `ec6b27b7a308201aad0f0698cc7c854e2c937bf0f81da45696b0e06c98f21538`。七組均值、18 項差與逐刪方向見審查 §6。W3−W4 的 VUS-PR 與 AP 差均負，W4 僅一套抽樣，中心與協方差一起變動。限已曝光合成資料快算，與 E6 分開登記。
+
+本次僅登記研究附記。原表、主稿 v3.8、主檢定與停止條件不變。
+
 ## 等待證據，不放入摘要或主表
 
 - **E10｜下游判讀。** [交接草案](https://github.com/kuo1234/time-series-research-discovery/blob/6a26be9c/research/core_synthesis_2026_12_02/stage12/vit_vlm/HANDOFF_v2.0-draft.md) · [VLM 審查線](https://github.com/kuo1234/time-series-research-discovery/pull/129)。若日後寫聯合實驗，先對齊候選版本、可見範圍、回退規則、呼叫預算與同題配對。以真值求得的幾何上限只能放在分析章。
