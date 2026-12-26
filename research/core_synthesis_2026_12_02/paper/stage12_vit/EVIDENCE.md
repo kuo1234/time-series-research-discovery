@@ -1,6 +1,8 @@
 # Stage 12｜論文主張與證據索引
 
-2026-12-26 版。這是實驗來源表，不是相關研究的文獻表。[ViT 章節稿 v3.6](MANUSCRIPT.md) 只採 E1–E8 與其封存子項。E9 終版已另行登記，尚未納入正文。各連結固定在審查快照，避免將之後的實驗誤植到舊表。
+2026-12-26 版。這是實驗來源表，不是相關研究的文獻表。[ViT 章節稿 v3.7](MANUSCRIPT.md) 只採 E1–E8 與其封存子項。E9 終版已另行登記，尚未納入正文。各連結固定在審查快照，避免將之後的實驗誤植到舊表。
+
+v3.7 的[研究貢獻與文獻對照](CONTRIBUTIONS.md)未引入新實驗。第 V-F、VI-A 節的名額上限與漏失分解直接取自 E2e 的 `dense.csv`，選峰交換取自 `peak_swap.csv`；表 IV 的多峰對照另依 E6、E6e、E6h。兩種名額不可混用。
 
 ## 已有來源
 
@@ -125,11 +127,11 @@ python3 -I check_paired_controls.py
 python3 -I check_paired_controls.py --sealed /path/to/m2_n0_cpu_v1.zip /path/to/vit_parallel2_results.zip
 ```
 
-## E9　第三批終版已交付，未納入 v3.6
+## E9　第三批終版已交付，未納入 v3.7
 
 [事前計畫](https://github.com/kuo1234/time-series-research-discovery/blob/dfbbcfea71eba19f9c9da9cde0cb7df4da7ae694/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel3_plan_20261225/README.md) · [驗收規格](https://github.com/kuo1234/time-series-research-discovery/blob/dfbbcfea71eba19f9c9da9cde0cb7df4da7ae694/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel3_plan_20261225/RETURN.md) · [短版證據表與來源](E9_EVIDENCE.md) · [離線核對程式](check_e9.py)
 
-終版 2c7b9c88 已封存及發布，獨立外審 6e142e78 已完成。R1 對 M2 未通過首關，後續對 W2_L4、N0 的順序檢定未啟動。L1 僅保留提案，H 僅驗介面。維持 M2-P0。外審的來源內置換及共同名額對照另列為事後診斷。此項登記不擴充 v3.6 的正文證據範圍。
+終版 2c7b9c88 已封存及發布，獨立外審 6e142e78 已完成。R1 對 M2 未通過首關，後續對 W2_L4、N0 的順序檢定未啟動。L1 僅保留提案，H 僅驗介面。維持 M2-P0。外審的來源內置換及共同名額對照另列為事後診斷。此項登記不擴充 v3.7 的正文證據範圍。
 
 ## 等待證據，不放入摘要或主表
 

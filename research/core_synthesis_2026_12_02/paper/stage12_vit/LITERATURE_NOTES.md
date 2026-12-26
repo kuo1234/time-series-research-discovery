@@ -37,7 +37,7 @@
 |25|`Wang2025ViTs`|FT · v1 pp. 1–2|變長 KPI 影像與分階段訓練；ViTs 不等於 ViT4TS，原稿占位 DOI 不採用。|[書目](https://arxiv.org/abs/2510.04710v1) · [原文](https://arxiv.org/pdf/2510.04710v1)|
 |26|`Zhou2026VisAnom`|FT · v3 pp. 1、3–4，Reward-Guided Explanation Selection|模型生成、獎勵選取及微調；解釋不是人工因果真值。引用核讀的預印本版本。|[書目](https://arxiv.org/abs/2605.30344v3) · [原文](https://arxiv.org/pdf/2605.30344v3)|
 |27|`Mishra2026TRACE`|FT · v1 pp. 1–2，多變量軌跡與根因排序|依相依性排序變量、正常參考、變量排序。以 2026 預印本列示，不預填下一年卷頁。|[書目](https://arxiv.org/abs/2612.10987v1) · [原文](https://arxiv.org/pdf/2612.10987v1)|
-|28|`Wang2026VistaVerify`|FT · v1 pp. 2、6–7、9，第一階段候選覆蓋與限制|多變量統計篩選與語言模型覆核。區分候選上限與最終命中。與 [9] 的 VISTA 分屬兩篇。|[書目](https://arxiv.org/abs/2612.12423v1) · [原文](https://arxiv.org/pdf/2612.12423v1)|
+|28|`Wang2026VistaVerify`|FT · v1 pp. 2、6–7、9，第一階段候選覆蓋與限制|多變量統計篩選與語言模型覆核。區分候選上限與最終命中。與 [12] 的 VISTA 分屬兩篇。|[書目](https://arxiv.org/abs/2612.12423v1) · [原文](https://arxiv.org/pdf/2612.12423v1)|
 |29|`Tatbul2018Ranges`|FT · pp. 2–3，existence、overlap、cardinality|區間位置、重疊與多重對應；具體 F1 還需交代參數與配對規則。|[書目](https://proceedings.neurips.cc/paper/2018/hash/8f468c873a32bb0619eaeb2050ba45d1-Abstract.html) · [原文](https://proceedings.neurips.cc/paper/2018/file/8f468c873a32bb0619eaeb2050ba45d1-Paper.pdf)|
 |30|`Huet2022Affiliation`|FT · 作者 v1，affiliation zones、precision/recall 距離分布|按事件鄰域及隨機距離參照解讀；不是硬性一對一匹配。|[書目](https://doi.org/10.1145/3534678.3539339) · [原文](https://arxiv.org/pdf/2206.13167v1)|
 |31|`Kim2022Evaluation`|FT · AAAI 書目與作者 v2 pp. 1–3，PA|真值點調整可膨脹成績；事件存在性召回並非同一程序。|[書目](https://ojs.aaai.org/index.php/AAAI/article/view/20680) · [原文](https://arxiv.org/pdf/2109.05257v2)|
