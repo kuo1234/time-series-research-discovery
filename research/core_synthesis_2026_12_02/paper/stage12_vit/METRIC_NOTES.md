@@ -19,6 +19,11 @@
 4. 第二批 `release2/locations.py` 的 `windows.feasible` 使用每個名額的可行區間；`near.reachable11` 將首槽限在原主峰。比較上限前須核對是否鎖主峰。交接定義另區分送題集合 O 和可回退集合 F，不把可見小窗的整個區間當成合法答案。
 5. 第 5 章提及的加密風險與交接規格是方法定義；第 6 章表格不包含尚待驗收的第三批數字。歷史比較的有效檔、抽樣單位和候選數以各版封存為準。
 
+## 從封存配對表轉錄
+
+- 第一批終版 `paired.csv` 的 `left` 為候選、`right` 為對照，`delta = sign × (left_value − right_value)`。若 `sign = −1`，還原為候選減對照時，點值取負，區間 [L,U] 轉為 [−U,−L]。表內數值已套用 `scale`，每萬點及百分點切勿重乘。最差刪群值還原時也要交換最小與最大。［E4a］
+- 第二批 `stats/paired.csv` 的差值為 `right_value − left_value`。核稿時先核方法順序，再核分母與單位。`files` 為切分檔數，`denominator` 依指標改變，`valid` 為有效重抽次數。同批 `stats/ranking.csv` 的 `valid` 則是有效檔數。例見[附錄 A.4](DATA_AND_SPLITS.md)。［E5a、E6a］
+
 ## 重驗
 
 在倉庫根目錄執行（Python 3.10 以上，不開 `-O`）：

@@ -15,6 +15,27 @@
 |E7|[第二批外審](https://github.com/kuo1234/time-series-research-discovery/blob/eca5b16c34ba57c13a9fde69cd89f519b2d3f073/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel2_review_20261225/README.md)|來源集中、後兩槽與長事件損失。對已觀察結果再分群屬事後分析；不能用同一批證明新假說。|
 |E8|[第二批核對與計分界線](https://github.com/kuo1234/time-series-research-discovery/blob/12a9a3d6187bbf328722472140374dacb7dc0895/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel2/REPRODUCE.md) · [共同規格](https://github.com/kuo1234/time-series-research-discovery/blob/dfbbcfea71eba19f9c9da9cde0cb7df4da7ae694/research/core_synthesis_2026_12_02/stage12/autofocus_v1/parallel_plan_20261224/PROTOCOL.md)|方法、指標與成本。第二批有異機差異、工作程序超額與部分計時缺失，不能宣稱各組耗時相同。公開數據可複算聚合，不能替代私有資料逐點重播。|
 
+## 附錄的封存依據
+
+以下子編號沿用上表已封存的 E2、E4、E5、E6 及 E8。只新增資料構成、執行環境與成本的核對位置，主表的比較與判定不變。版本依序為 [M2 CPU v1](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-m2-n0-cpu-v1)、[第一批 876ac341](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vit-parallel1-876ac341) 與[第二批 12a9a3d6](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vit-parallel2-12a9a3d6)。下列路徑相對於各自 ZIP 根目錄。
+
+|ID|版本與檔案|採用範圍與限制|
+|---|---|---|
+|E2a|M2 CPU v1 的 `protocol.json`、`code/replay.py` 中的 `align` 和 `one`、`roster.csv`、`environment.txt`|附錄 A.1、A.2、B.2。U350 比對原檔、保留列、輸入與標記。335 組按 `input_sha256` 辨識，不能改用原檔摘要 `file_sha256`。U279 依 `overlap=0` 篩選。該批清理紀錄不外推至 New472。|
+|E4a|第一批 `roster.csv`、`rank_summary.csv`、`code/generate.py`、`code/mother.py`、`env.txt`、`REPRODUCE.md`、`paired.csv`、`f1_errata/paired.py`|§5.8、附錄 A.2、A.3、B.1、B.2。按切分、波形族與底圖編號辨識母波。M2、NONE 的 `files` 為輸入檔數，`eligible` 為排名有效檔數。編碼端與 N0 的裝置及精度分列。|
+|E5a|第二批 `roster.csv`、`code/preflight.py`、`code/mother.py`、`code/syn.py`、`code/cal.py`、`code/open_batch.py`、`stats/ranking.csv`、`stats/paired.csv`|附錄 A 與 B.1。真實資料依 `panel` 多重歸屬計數。合成依切分、族與母波分組，CAL2 排除。M2、NONE 的 `valid` 為有效檔數。M2 對 W2_L4 原分另核 `denominator`，配對表的 `valid` 是有效重抽次數。|
+|E6a|第二批 `stats/counts.csv`、`stats/paired.csv`|表 A.1、附錄 A.4。`S` 包含 `single`，`N = S + long`。`loc_S` 的 DONLY_RAW 對 DONLY_LOCK2 分母對應 `S`。Old129 與 REST150 僅作構成分析，不增列確認結果。|
+|E5b|第二批 `env.json`、`code/gpu3.py` 中的 `run`、`release2/registry.py`、`cache.csv`、`stats/cost.csv`、`checks.json`、`receipts/device.csv` 及 E5 的成本說明|附錄 B.2、表 B.1。每個切分按快取鍵計一次，圖片及秒數加總，`peak_bytes` 取最大。保留 `NA_MASK_TIMER`、超額程序與異機差異。缺少完整耗時，不能比較各方法的端到端效率。|
+
+[附錄核對程式](check_appendices.py) 不帶參數時檢查章節稿與整合稿是否同步。傳入三份 ZIP 後，先驗完整 SHA-256，再比對表 A.1、A.2、B.1 的數值欄、部分集合關係、分母與兩批配對表的差值方向。檔案無須解壓。請使用 Python 3.10 以上，在可信任的論文目錄執行。
+
+```bash
+python3 -I check_appendices.py
+python3 -I check_appendices.py /path/to/m2_n0_cpu_v1.zip /path/to/vit_parallel1_results.zip /path/to/vit_parallel2_results.zip
+```
+
+此檢查不讀取私有序列。文字敘述、環境版本、清理程式與實驗判定仍須對照上表人工審讀。第 6 章的兩張 CSV 使用下方的 `check_tables.py` 核對。
+
 ## 等待證據，不放入摘要或主表
 
 - **E9｜第三批。** [事前計畫](https://github.com/kuo1234/time-series-research-discovery/blob/dfbbcfea71eba19f9c9da9cde0cb7df4da7ae694/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel3_plan_20261225/README.md) · [驗收規格](https://github.com/kuo1234/time-series-research-discovery/blob/dfbbcfea71eba19f9c9da9cde0cb7df4da7ae694/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel3_plan_20261225/RETURN.md)。唯一排名主候選 R1；先驗對 M2，通過才依序驗對 W2_L4、N0。未啟動的後續檢定只報估計。第三批中期讀數、快算、輔助快取一律不作正式成績。重切要列各自名額；STRESS3 的 160 份重繪控制不可算獨立新樣本。等待兩片收據、終版統計、勘誤、發行摘要與外審狀態。
@@ -33,6 +54,6 @@
 python3 -I check_tables.py /path/to/vit_parallel1_results.zip /path/to/vit_parallel2_results.zip
 ```
 
-程式內釘選兩份完整 SHA-256。預設唯讀比對；加 `--output 新目錄` 另產生兩張 CSV，不會覆寫舊表。`candidate − reference` 是差值方向；`loc_S` 分母是短事件數，`files` 不是事件分母。`paired.csv` 數值沿用 0–1 尺度，轉百分點要乘 100。`source_status` 為原統計表的單項標記，不是方法晉級判定。
+程式內釘選兩份完整 SHA-256。預設唯讀比對；加 `--output 新目錄` 另產生兩張 CSV，不會覆寫舊表。`candidate − reference` 是差值方向。`files` 是切分內的檔案數。排名的成對有效檔數與 `loc_S` 的短事件分母見第二批原表 `denominator`，不能直接代入 `files`。`paired.csv` 數值沿用 0–1 尺度，轉百分點要乘 100。`source_status` 為原統計表的單項標記，不是方法晉級判定。
 
 **範圍限制：** 上述程式擷取與核對彙總表，不會重新編碼圖像、重抽私有群組或重跑官方評分。表 1 的早期 TTA、等權等資料和表 2 的警報計數取自 E1、E2，並非由兩份並行 ZIP 新計算。各批的重抽種子和比較集合不同，禁止把某次的點估計、另一次的區間拼成一列。
