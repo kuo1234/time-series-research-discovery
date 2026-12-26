@@ -965,3 +965,9 @@
 - [計畫 `64f6a923`](https://github.com/kuo1234/time-series-research-discovery/pull/129#issuecomment-8081672263) · [預測封存 `aac40cdb`](https://github.com/kuo1234/time-series-research-discovery/pull/129#issuecomment-8081903662) · [方法與限制](vlm_local2/README.md)。1,918 檔全數封存，舊 U 零新請求。首輪寫表漏了無單點檔的 `single_C`，保留原開標紀錄，補結構零後只重做評分。另修正 U279 的整數 overlap 轉換。
 - Bi .1 固定 M2 分數、原框和 P0，原命中 265 件短事件。463 個同額附加點：ADD1 328、HEIGHT 287，分母 13,640；差 +0.301 pp [0.107,2.421]。其中 38 件淨增集中在 Stock、YAHOO、TODS。正常附加點 160 對 232。M4 移峰失 1 件長命中；雙側各縮 1 點多漏 11 件；中點切 396 次有效 10 對。維持 M2-P0，VUS-PR .677520。
 - [CPU 包 `c67e8370`](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vlm-local2-cpu-c67e8370) 7,719,491 bytes，SHA-256 `aefc71a83d0b13dde6cb6db4af2bc42b1a78c909673813a44b1e6ab44cdd8307`，重下載、61 項摘要與離線重算通過。[#127](https://github.com/kuo1234/time-series-research-discovery/issues/127#issuecomment-8082086920) · [#129](https://github.com/kuo1234/time-series-research-discovery/pull/129#issuecomment-8082082006)。舊資料只供診斷，未在新確認集放行。
+
+## 2026-12-27｜VLM 研究索引：框內確認與框外小試
+
+- [DEV2、DEV2-B](vlm_local2/DEV2.md)：同名額 ADD1 對 HEIGHT 多命中 71、73 件短異常；正常附加點 146→39、170→45。兩批都保留 P0 的原長命中；比 HEIGHT 各少 3、2 件長命中。排除受重複送題影響的 N0，停用 SEARCH1。
+- [確認凍結](vlm_local2/confirm_freeze.json)：CHECK2 896、SHIFT2 448 條 M2 編碼完成。首次模型啟動因主機記憶體配置失敗，在送題前退出，沿用原參數恢復。正式判定待兩批封存後的 11 項檢查。
+- [框外複核與研究分工](vlm_outside1/README.md)：回看原 8 檔，兩種候選各 32 窗，所在格曾送題 19 對 4。另建 16 條合成 DEV，同窗複核，評估漏報與正常出點。上述工作都保留 M2 原分、母框與主峰。
