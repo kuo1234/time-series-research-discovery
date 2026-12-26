@@ -1,0 +1,40 @@
+{
+  "archive": "tests/corrupt.py",
+  "boxes": 1312,
+  "groups_with_long_loss": [
+    0,
+    0
+  ],
+  "groups_with_net_short_loss": [
+    0,
+    0
+  ],
+  "groups_with_raw_short_loss_DONLY": [
+    4,
+    4
+  ],
+  "groups_with_raw_short_loss_L4": [
+    3,
+    3
+  ],
+  "lengths": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "minimum_moves_union_missing": 0,
+  "negatives": "tests/check.py; -O refused; READOUT swapped panels, swapped contrasts, duplicate row, index 0 and missing source refused; row order accepted",
+  "order": "reverse smoke metrics and repeat graph checks",
+  "original_certificates": 4549,
+  "patterns": 8,
+  "slots": 900,
+  "smoke": 6,
+  "source_groups": [
+    23,
+    21
+  ],
+  "source_residual": 0,
+  "subset_symmetric_difference": 0,
+  "toy_rejects": 4
+}

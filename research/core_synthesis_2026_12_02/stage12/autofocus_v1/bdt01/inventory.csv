@@ -1,0 +1,16 @@
+panel,kind,expected,passed,missing,conflicts,version
+U350,roster,350,350,0,0,E6
+U350,views,350,350,0,0,E6
+U350,scores,350,350,0,0,E6
+U350,maps,350,350,0,0,E6
+U350,witness,350,350,0,0,CAPACITY02
+U350,boxes,1902,1902,0,0,E6
+U350,slots,5551,5551,0,0,E6
+U350,B_ne_D,2581,2581,0,0,E6
+U350,empty_boxes,960,960,0,0,E6
+U350,s60,350,350,0,0,E6
+U350,dual,350,350,0,0,E6
+U350,ref4,350,350,0,0,E6
+U350,ref12,350,350,0,0,E6
+U350,refconv,350,350,0,0,E6
+U350,neg,350,350,0,0,E6

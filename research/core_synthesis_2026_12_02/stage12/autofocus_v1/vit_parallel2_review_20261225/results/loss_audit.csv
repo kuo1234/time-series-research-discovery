@@ -1,0 +1,9 @@
+panel,variant,loss_group,K,seed_order,parent_width,responsibility,phase,displacement,normal,near1,near2,reachable11,window11
+CHECK2,X3,4,4,2,407,105,2,-2,1,1,1,1,1
+CHECK2,X3,4,4,3,407,80,1,2,1,1,1,1,1
+CHECK2,X3,2,3,2,397,115,1,1,1,1,1,1,1
+CHECK2,X3,3,4,1,377,112,3,-2,1,0,1,1,1
+DEV2,X3,1,4,1,395,246,2,-1,1,1,1,1,1
+CHECK2,X3,5,4,2,514,261,2,-1,1,1,1,1,1
+SHIFT2,X3,6,3,2,397,114,3,-2,1,1,1,1,1
+SHIFT2,D5,7,3,1,138,29,0,1,1,1,1,1,1

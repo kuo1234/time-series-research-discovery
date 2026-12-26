@@ -1,0 +1,37 @@
+{
+  "E6_events": "56dab0b5b90b94607c695ea5fca5970d0ffcc2a6e897891b056e08e7925ab989",
+  "E6_freeze": "d474324e7164d4867f143dba5f064a328a1db6a120c01d58ca72429c00d81b6a",
+  "E6_open": "15cdf548382ecf008968ac162689c44120fff9e3d5fb89be1ab0debad59b0887",
+  "E6_pred": "a0d75e2940354e9b711d78ea2828ac7b6742214e289f6afa9bd6046824aa6519",
+  "E6_zip": "56e8f5ca0ae7d830a95a26c5aa57b87d793b3a59d8d65ed987bbd18b4654ccb0",
+  "audit": "87abc589bafca3e4f10c35b14602e65328715a92",
+  "capacity01_zip": "213aa8c004f06214b552e7f8ac6c064f254f20066d07043971ea609a072a41b5",
+  "controls": "b170cbcf8887682b0274fdba8a09c78f3fb43781",
+  "errata": "4bbdf20922210dba7db5bc8219139b00df07ba6b",
+  "extension_start": "2026-12-26T16:09:45.283413+00:00",
+  "implementation": "src/ hashes in SHA256SUMS",
+  "mapping": "E6_JOINED",
+  "numpy": "1.26.4",
+  "omitted": "source and individual records retained locally per supplement section 6",
+  "parent": "12a9a3d6187bbf328722472140374dacb7dc0895",
+  "plans": [
+    "589dba47a15d6c6783dcc95e94499614282ff356",
+    "3b6f1190ae47e76678801237ff6ad3115dc4efb5"
+  ],
+  "private_scripts": {
+    "compute": "5e2d6c4551fc727f98e2bb2f94af67ea11ff63f938f7188b56eb62110d0b3b6a",
+    "join": "1ae6c98efd563e16c9cce6d746da9d8a0c46fd737e6070eb1c682bfd0b09af64",
+    "loo": "4a6d044a11ff0c2abfb77d432c619c5aae9ca1006947093968320fcd742151db",
+    "replay": "fa8322a2597e8d79b5503175b09f7af3ed7a7ead7eee12886c8dc4579f7a808e",
+    "review_min": "2516c7cdadc98190e198846620a471acd31fdda69d3a79cbf3305e7849725a5a",
+    "verify_saved": "4b9d8b9ce4a473d9df33d1e7992b9bd32cf4cd81541d32ff0f22b95eecd3ee57"
+  },
+  "python": "3.12.3",
+  "readout_summary": "a40bcc09de417d2288d0566a9cc69cd89912c80437c2e8dd357eb3edfafbb126",
+  "readout_zip": "72b5cebc7028705849e62111ccbf552e8d00b164d768c8074a6edf9ccd3a776a",
+  "replay_end": "2026-12-26T16:12:17.683541+00:00",
+  "run": "vp2-f9c49c6e556e",
+  "smoke_start": "2026-12-26T14:21:11.763927+00:00",
+  "status": "PASS",
+  "version": "capacity_e6_cpu_v1"
+}

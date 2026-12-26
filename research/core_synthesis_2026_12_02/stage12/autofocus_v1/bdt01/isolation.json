@@ -1,0 +1,25 @@
+{
+  "abi": {
+    "8": 350
+  },
+  "adversarial": 4,
+  "allow": [
+    "s60",
+    "dual",
+    "ref4",
+    "ref12",
+    "refconv",
+    "neg",
+    "slots"
+  ],
+  "denial": "kernel denial plus hook checks",
+  "draft_equal_files": 350,
+  "format": "stdin numeric NPZ; pickle disabled",
+  "independent_slots": 5551,
+  "metadata": "frozen ordinal for RNG only",
+  "residual": "trusted pre-imports, exporter, parent and host; not a VM or independent unseen cohort",
+  "shared_columns_equal": 15,
+  "tests": "dummy answer replacement and removal; reversed slot, field and file order; 4 then 2 workers",
+  "wall": 1.86222505569458,
+  "worker": "Linux Landlock ABI 8 deny filesystem; audit hook with four rejected probes per record; no unexpected Python opens"
+}
