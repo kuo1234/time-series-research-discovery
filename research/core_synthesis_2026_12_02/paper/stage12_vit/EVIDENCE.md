@@ -15,6 +15,30 @@
 |E7|[第二批外審](https://github.com/kuo1234/time-series-research-discovery/blob/eca5b16c34ba57c13a9fde69cd89f519b2d3f073/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel2_review_20261225/README.md)|來源集中、後兩槽與長事件損失。對已觀察結果再分群屬事後分析；不能用同一批證明新假說。|
 |E8|[第二批核對與計分界線](https://github.com/kuo1234/time-series-research-discovery/blob/12a9a3d6187bbf328722472140374dacb7dc0895/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel2/REPRODUCE.md) · [共同規格](https://github.com/kuo1234/time-series-research-discovery/blob/dfbbcfea71eba19f9c9da9cde0cb7df4da7ae694/research/core_synthesis_2026_12_02/stage12/autofocus_v1/parallel_plan_20261224/PROTOCOL.md)|方法、指標與成本。第二批有異機差異、工作程序超額與部分計時缺失，不能宣稱各組耗時相同。公開數據可複算聚合，不能替代私有資料逐點重播。|
 
+## 主文圖 1 至 4 及附錄 C 的依據
+
+圖 1 只改繪 §5.9 的構造例。以下為既有封存的細項索引，未增加實驗批次。圖 5、6 與附錄 C 的來源資料另見下方 E5c、E6b、E6c。
+
+|ID|檔案及定位|圖表與主張|
+|---|---|---|
+|E1a|[E1 評估封存](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-autofocus-eva350-c309fbe4) 的 `PLAN.md` §§2、5、`SELECTION.md`、`code/eng.py`、`code/af350.py`、`code/readout.py` 及[歷史摘要](https://github.com/kuo1234/time-series-research-discovery/blob/dfbbcfea71eba19f9c9da9cde0cb7df4da7ae694/research/core_synthesis_2026_12_02/stage12/autofocus_v1/HISTORY.md#L38-L64)|§4.1–4.2、§5.1、表 1、圖 2。[四個尺度對照](tables/scale_controls.csv)全取歷史摘要的 Evaluation 表。舊 B0 不入表。Tuning48 選法與重疊限制取開發紀錄，未混入開發分數。|
+|E2b|E2 的 `decision.csv`、`risk.csv`、`event_summary.csv`、`README.md`|表 2、圖 3。[兩種誤報成本](tables/alarm_controls.csv)用 U350、Bi、fixed、0.1、merged=0。差為 M2 減 N0。核對 VUS_NONE、AUTHOR_F1MAX_BI、MATCH_F1MAX_BI、F1_FIXED 各自配對區間。U279 另列同批 AUTHOR_F1MAX_BI。單點反例查兩組的 one、PN 及 matched_points（alpha=K），仍屬每框一主峰。|
+|E5d|第二批 `code/explore.py:curves`、`code/methods.py:updates` 和 `release2/stats.py`|§4.3 的 W2_L4 是整條曲線的修改。§5.5 的 matched_risk 只比較三個操作點，以覆蓋率及 α 字串依序擇優。|
+|E6d|第二批 `code/gpu3.py:stripe,layers_for,encode`、`maps3.py:rebuild`、`legacy.py`、`methods.py`、`localize.py:layer_scores,seed_order,refine`|§4.3、§7.3。第四層直接正規化後比對。P2 定名額，A、B 各自選種子。LOCK2 凍結主峰，以卷積的線性投影在合法集合內找筆畫負載最大點。|
+|E6e|第二批 `README.md` W1、`stats/counts.csv` 和 `alarm/events.csv.gz`|表 3、圖 4。[長事件保護](tables/long_protection.csv)限 CHECK2、SHIFT2 的 long。以批內匿名檔案鍵與事件鍵核對 A 和 C_lock 的新增與失去。表 3 的真實資料格沿用[既有摘錄](tables/localization.csv)。|
+
+圖稿核對分兩層。單用本目錄即可執行 `python3 -I check_paper_figures.py`，檢查當地摘錄、表 1 至 3 的主要欄位及 SVG 一致性。要追溯至封存，先執行下文的 `check_tables.py` 和 `check_subgroups.py` 核對依賴的定位及來源表，再於論文目錄執行以下指令。可將歷史摘要存到工作區外，請以未使用的檔名接收。
+
+```bash
+history_file=$(mktemp)
+gh api -H 'Accept: application/vnd.github.raw+json' \
+  'repos/kuo1234/time-series-research-discovery/contents/research/core_synthesis_2026_12_02/stage12/autofocus_v1/HISTORY.md?ref=dfbbcfea71eba19f9c9da9cde0cb7df4da7ae694' > "$history_file"
+python3 -I check_paper_figures.py --sealed "$history_file" \
+  /path/to/m2_n0_cpu_v1.zip /path/to/vit_parallel2_results.zip
+```
+
+[核對程式](check_paper_figures.py)先驗收指定歷史檔及 ZIP 的完整 SHA-256。歷史檔摘要為 `ef73b909a63983e17f3c9e747e5121b291d1685bfc9c8980630d5085d8bdb86d`，與 E1 執行前清單 `SEAL.sha256` 的摘要 `c309fbe4ae51ba69e85821fef769dc676f5cb549631e9b5cddb251f742ad730e` 用途不同。另加 `--output 新目錄` 可輸出三份表與七張圖，不覆寫原稿。此流程不重跑 E1 圖像或計分，也不從已四捨五入的值估計區間。
+
 ## 附錄的封存依據
 
 以下子編號沿用上表已封存的 E2、E4、E5、E6 及 E8。只新增資料構成、執行環境與成本的核對位置，主表的比較與判定不變。版本依序為 [M2 CPU v1](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-m2-n0-cpu-v1)、[第一批 876ac341](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vit-parallel1-876ac341) 與[第二批 12a9a3d6](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-vit-parallel2-12a9a3d6)。下列路徑相對於各自 ZIP 根目錄。
@@ -42,9 +66,9 @@ python3 -I check_appendices.py /path/to/m2_n0_cpu_v1.zip /path/to/vit_parallel1_
 
 |ID|原檔與欄位|對應內容與限制|
 |---|---|---|
-|E5c|`stats/paired.csv`、`release2/stats.py` 的 `pairf` 與 `final`|圖 2、§6.2。原分用 `NONE_VUS-PR`，N0 → M2 與 M2 → W2_L4 分開。作者式 F1 取 `Bi`、`CAP240` 的 `F1_fixed` 及 `F1_max`。逐檔平均與來源等權依 §5.8 分開。|
-|E6b|`roster.csv`、`stats/counts.csv`、`stats/paired.csv`|圖 1、表 4。面板限定 Old129、REST150、U279。A 和 C 取 `DONLY_RAW` 及 `DONLY_LOCK2`。`w1new`、`w1lost`、`w1delta` 只計短事件。`loc_S`、`loc_one`、`loc_long`、`loc_pair`、`loc_normal` 的分母依序為 `S`、`single`、`long`、`pairs`、`T`。|
-|E6c|`stats/effects.csv` 的 `source`、`left_sum`、`right_sum`、`denominator` 及 `stats/paired.csv` 的 `valid`、`status`|§6.2、§7。只比較 A → C 的同一來源計數。分母為零仍保留來源列。來源內淨差無法識別每件事件的得失。REST150 的密集雙中即使有效重抽的區間兩端相同，仍按原表標為證據不足。|
+|E5c|`stats/paired.csv`、`release2/stats.py` 的 `pairf` 與 `final`|圖 6、§6.2。原分用 `NONE_VUS-PR`，N0 → M2 與 M2 → W2_L4 分開。作者式 F1 取 `Bi`、`CAP240` 的 `F1_fixed` 及 `F1_max`。逐檔平均與來源等權依 §5.8 分開。|
+|E6b|`roster.csv`、`stats/counts.csv`、`stats/paired.csv`|圖 5、表 4。面板限定 Old129、REST150、U279。A 和 C 取 `DONLY_RAW` 及 `DONLY_LOCK2`。`w1new`、`w1lost`、`w1delta` 只計短事件。`loc_S`、`loc_one`、`loc_long`、`loc_pair`、`loc_normal` 的分母依序為 `S`、`single`、`long`、`pairs`、`T`。|
+|E6c|`stats/effects.csv` 的 `source`、`left_sum`、`right_sum`、`denominator` 及 `stats/paired.csv` 的 `valid`、`status`|§6.2、§7、附錄 C。只比較 A → C 的同一來源計數。分母為零仍保留來源列。來源內淨差無法識別每件事件的得失。REST150 的密集雙中即使有效重抽的區間兩端相同，仍按原表標為證據不足。|
 
 [分組配對](tables/u279_paired.csv) 的差值一律為 `candidate − reference`，比例沿用 0–1 尺度。原始排名列為 M2 減 N0，F1 列卻為 N0 減 M2。後者互換方法及點值，改用 −Δ、[−U,−L]。`archive_left`、`archive_right` 和 `archive_status` 保留原方向，因此這組 F1 的 `STABLE_DOWN` 表示 M2 較高。未將原表的最差刪群值直接取負抄入新表。`INSUFFICIENT` 不依有效重抽構成的區間改判。E2 的重播區間與 E5c 的區間不得互換。
 

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="678" viewBox="0 0 1100 678" role="img" aria-labelledby="title desc">
+<title id="title">觀察尺度與權重的配對比較</title><desc id="desc">U350 各區間下限均為正。U279 的多尺度等權對照區間跨零。</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Noto Sans CJK TC, Microsoft JhengHei, PingFang TC, sans-serif">
+<text x="32" y="46" font-size="29" text-anchor="start" font-weight="700" fill="#152f44">觀察尺度與權重的配對比較</text>
+<text x="32" y="83" font-size="21" text-anchor="start" font-weight="400" fill="#465a6b">未平滑 VUS-PR　M2 減對照，單位為百分點。正值表示 M2 較高。</text>
+<text x="32" y="132" font-size="22" text-anchor="start" font-weight="700" fill="#152f44">U350　全體</text>
+<text x="1067" y="132" font-size="18" text-anchor="end" font-weight="400" fill="#465a6b">配對差［95% 區間］</text>
+<line x1="254.0000" y1="148" x2="254.0000" y2="339" stroke="#d5dfe3" stroke-width="1"/>
+<text x="254" y="132" font-size="18" text-anchor="middle" font-weight="400" fill="#465a6b">−1</text>
+<line x1="310.0000" y1="148" x2="310.0000" y2="339" stroke="#152f44" stroke-width="2"/>
+<text x="310" y="132" font-size="18" text-anchor="middle" font-weight="400" fill="#465a6b">0</text>
+<line x1="366.0000" y1="148" x2="366.0000" y2="339" stroke="#d5dfe3" stroke-width="1"/>
+<text x="366" y="132" font-size="18" text-anchor="middle" font-weight="400" fill="#465a6b">1</text>
+<line x1="422.0000" y1="148" x2="422.0000" y2="339" stroke="#d5dfe3" stroke-width="1"/>
+<text x="422" y="132" font-size="18" text-anchor="middle" font-weight="400" fill="#465a6b">2</text>
+<line x1="478.0000" y1="148" x2="478.0000" y2="339" stroke="#d5dfe3" stroke-width="1"/>
+<text x="478" y="132" font-size="18" text-anchor="middle" font-weight="400" fill="#465a6b">3</text>
+<line x1="534.0000" y1="148" x2="534.0000" y2="339" stroke="#d5dfe3" stroke-width="1"/>
+<text x="534" y="132" font-size="18" text-anchor="middle" font-weight="400" fill="#465a6b">4</text>
+<line x1="590.0000" y1="148" x2="590.0000" y2="339" stroke="#d5dfe3" stroke-width="1"/>
+<text x="590" y="132" font-size="18" text-anchor="middle" font-weight="400" fill="#465a6b">5</text>
+<line x1="646.0000" y1="148" x2="646.0000" y2="339" stroke="#d5dfe3" stroke-width="1"/>
+<text x="646" y="132" font-size="18" text-anchor="middle" font-weight="400" fill="#465a6b">6</text>
+<line x1="702.0000" y1="148" x2="702.0000" y2="339" stroke="#d5dfe3" stroke-width="1"/>
+<text x="702" y="132" font-size="18" text-anchor="middle" font-weight="400" fill="#465a6b">7</text>
+<text x="32" y="181" font-size="20" text-anchor="start" font-weight="400" fill="#152f44">B0　單尺度</text>
+<line x1="389.4080" y1="174" x2="652.0480" y2="174" stroke="#146783" stroke-width="3"/>
+<line x1="389.4080" y1="166" x2="389.4080" y2="182" stroke="#146783" stroke-width="2"/>
+<line x1="652.0480" y1="166" x2="652.0480" y2="182" stroke="#146783" stroke-width="2"/>
+<circle cx="510.1440" cy="174" r="7" fill="#146783"/>
+<text x="1067" y="181" font-size="20" text-anchor="end" font-weight="700" fill="#146783">+3.574［+1.418, +6.108］</text>
+<text x="32" y="227" font-size="20" text-anchor="start" font-weight="400" fill="#152f44">TTA　單尺度加密</text>
+<line x1="359.5600" y1="220" x2="625.2240" y2="220" stroke="#146783" stroke-width="3"/>
+<line x1="359.5600" y1="212" x2="359.5600" y2="228" stroke="#146783" stroke-width="2"/>
+<line x1="625.2240" y1="212" x2="625.2240" y2="228" stroke="#146783" stroke-width="2"/>
+<circle cx="479.0080" cy="220" r="7" fill="#146783"/>
+<text x="1067" y="227" font-size="20" text-anchor="end" font-weight="700" fill="#146783">+3.018［+0.885, +5.629］</text>
+<text x="32" y="273" font-size="20" text-anchor="start" font-weight="400" fill="#152f44">Equal　多尺度等權</text>
+<line x1="310.5040" y1="266" x2="486.5120" y2="266" stroke="#146783" stroke-width="3"/>
+<line x1="310.5040" y1="258" x2="310.5040" y2="274" stroke="#146783" stroke-width="2"/>
+<line x1="486.5120" y1="258" x2="486.5120" y2="274" stroke="#146783" stroke-width="2"/>
+<circle cx="400.6080" cy="266" r="7" fill="#146783"/>
+<text x="1067" y="273" font-size="20" text-anchor="end" font-weight="700" fill="#146783">+1.618［+0.009, +3.152］</text>
+<text x="32" y="319" font-size="20" text-anchor="start" font-weight="400" fill="#152f44">LEN　長度切換</text>
+<line x1="372.4400" y1="312" x2="580.0880" y2="312" stroke="#146783" stroke-width="3"/>
+<line x1="372.4400" y1="304" x2="372.4400" y2="320" stroke="#146783" stroke-width="2"/>
+<line x1="580.0880" y1="304" x2="580.0880" y2="320" stroke="#146783" stroke-width="2"/>
+<circle cx="463.3280" cy="312" r="7" fill="#146783"/>
+<text x="1067" y="319" font-size="20" text-anchor="end" font-weight="700" fill="#146783">+2.738［+1.115, +4.823］</text>
+<text x="32" y="393" font-size="22" text-anchor="start" font-weight="700" fill="#152f44">U279　子集</text>
+<text x="1067" y="393" font-size="18" text-anchor="end" font-weight="400" fill="#465a6b">配對差［95% 區間］</text>
+<line x1="254.0000" y1="409" x2="254.0000" y2="600" stroke="#d5dfe3" stroke-width="1"/>
+<text x="254" y="393" font-size="18" text-anchor="middle" font-weight="400" fill="#465a6b">−1</text>
+<line x1="310.0000" y1="409" x2="310.0000" y2="600" stroke="#152f44" stroke-width="2"/>
+<text x="310" y="393" font-size="18" text-anchor="middle" font-weight="400" fill="#465a6b">0</text>
+<line x1="366.0000" y1="409" x2="366.0000" y2="600" stroke="#d5dfe3" stroke-width="1"/>
+<text x="366" y="393" font-size="18" text-anchor="middle" font-weight="400" fill="#465a6b">1</text>
+<line x1="422.0000" y1="409" x2="422.0000" y2="600" stroke="#d5dfe3" stroke-width="1"/>
+<text x="422" y="393" font-size="18" text-anchor="middle" font-weight="400" fill="#465a6b">2</text>
+<line x1="478.0000" y1="409" x2="478.0000" y2="600" stroke="#d5dfe3" stroke-width="1"/>
+<text x="478" y="393" font-size="18" text-anchor="middle" font-weight="400" fill="#465a6b">3</text>
+<line x1="534.0000" y1="409" x2="534.0000" y2="600" stroke="#d5dfe3" stroke-width="1"/>
+<text x="534" y="393" font-size="18" text-anchor="middle" font-weight="400" fill="#465a6b">4</text>
+<line x1="590.0000" y1="409" x2="590.0000" y2="600" stroke="#d5dfe3" stroke-width="1"/>
+<text x="590" y="393" font-size="18" text-anchor="middle" font-weight="400" fill="#465a6b">5</text>
+<line x1="646.0000" y1="409" x2="646.0000" y2="600" stroke="#d5dfe3" stroke-width="1"/>
+<text x="646" y="393" font-size="18" text-anchor="middle" font-weight="400" fill="#465a6b">6</text>
+<line x1="702.0000" y1="409" x2="702.0000" y2="600" stroke="#d5dfe3" stroke-width="1"/>
+<text x="702" y="393" font-size="18" text-anchor="middle" font-weight="400" fill="#465a6b">7</text>
+<text x="32" y="442" font-size="20" text-anchor="start" font-weight="400" fill="#152f44">B0　單尺度</text>
+<line x1="368.1280" y1="435" x2="621.9200" y2="435" stroke="#146783" stroke-width="3"/>
+<line x1="368.1280" y1="427" x2="368.1280" y2="443" stroke="#146783" stroke-width="2"/>
+<line x1="621.9200" y1="427" x2="621.9200" y2="443" stroke="#146783" stroke-width="2"/>
+<circle cx="480.2400" cy="435" r="7" fill="#146783"/>
+<text x="1067" y="442" font-size="20" text-anchor="end" font-weight="700" fill="#146783">+3.040［+1.038, +5.570］</text>
+<text x="32" y="488" font-size="20" text-anchor="start" font-weight="400" fill="#152f44">TTA　單尺度加密</text>
+<line x1="353.8480" y1="481" x2="560.8800" y2="481" stroke="#146783" stroke-width="3"/>
+<line x1="353.8480" y1="473" x2="353.8480" y2="489" stroke="#146783" stroke-width="2"/>
+<line x1="560.8800" y1="473" x2="560.8800" y2="489" stroke="#146783" stroke-width="2"/>
+<circle cx="446.3600" cy="481" r="7" fill="#146783"/>
+<text x="1067" y="488" font-size="20" text-anchor="end" font-weight="700" fill="#146783">+2.435［+0.783, +4.480］</text>
+<text x="32" y="534" font-size="20" text-anchor="start" font-weight="400" fill="#152f44">Equal　多尺度等權</text>
+<line x1="301.3200" y1="527" x2="521.0640" y2="527" stroke="#913e21" stroke-width="3"/>
+<line x1="301.3200" y1="519" x2="301.3200" y2="535" stroke="#913e21" stroke-width="2"/>
+<line x1="521.0640" y1="519" x2="521.0640" y2="535" stroke="#913e21" stroke-width="2"/>
+<circle cx="417.0720" cy="527" r="7" fill="#913e21"/>
+<text x="1067" y="534" font-size="20" text-anchor="end" font-weight="700" fill="#913e21">+1.912［−0.155, +3.769］</text>
+<text x="32" y="580" font-size="20" text-anchor="start" font-weight="400" fill="#152f44">LEN　長度切換</text>
+<line x1="366.0000" y1="573" x2="619.9040" y2="573" stroke="#146783" stroke-width="3"/>
+<line x1="366.0000" y1="565" x2="366.0000" y2="581" stroke="#146783" stroke-width="2"/>
+<line x1="619.9040" y1="565" x2="619.9040" y2="581" stroke="#146783" stroke-width="2"/>
+<circle cx="478.6160" cy="573" r="7" fill="#146783"/>
+<text x="1067" y="580" font-size="20" text-anchor="end" font-weight="700" fill="#146783">+3.011［+1.000, +5.534］</text>
+<text x="32" y="646" font-size="19" text-anchor="start" font-weight="400" fill="#465a6b">U279 包含在 U350 內。TTA 與 M2 逐檔同圖數，Equal 與 M2 共用尺度曲線。</text>
+</g></svg>
