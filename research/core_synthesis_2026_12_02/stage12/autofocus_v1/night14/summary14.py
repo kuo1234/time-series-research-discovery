@@ -45,9 +45,11 @@ def collect(pin,book,keys,quick):
     metrics = {a:[] for a in ARMS+('N0',)}
     hashes,controls = {},{a:[] for a in BASE}
     counters,errors = {},{}
+    quick_seconds = 0.
     for k in keys:
         check = get(P('quick')/f'{k}.json',q['files'][k])
         assert check['pin']==pin and set(check['values'])==set(ARMS)
+        quick_seconds += check['seconds']
         metrics['N0'].append(old[k]['historical']['N0'])
         for a in ARMS:
             path = OUTPUT/f'{k}_{a}.json'
@@ -64,14 +66,14 @@ def collect(pin,book,keys,quick):
                 assert set(v)==set(labels) and record['state'] in ('HIT','MISS')
                 assert v['check']<=1e-9 and abs(v['AUC-PR']-v['AP'])<=1e-9
             other = check['values'][a]
-            assert other['curve']==record['curve']
+            assert other['curve']==record['curve'] and other['state'] in ('HIT','MISS')
             err = [abs(other[t]-v[field]) for field,t in zip(FIELDS,('fast250','AP','standard'))]
             assert max(err)<=1e-9 and all(np.isfinite(z) for z in v.values())
             errors.setdefault(a,[]).append(err)
             metrics[a].append(v)
             c = counters.setdefault(a,Counter(HIT=0,MISS=0,NATIVE=0,HISTORY=0))
             c.update({record['state']:1,'seconds':record['seconds'],'quick_hits':int(other['state']=='HIT'),
-                      'quick_seconds':check['seconds'] if a==ARMS[0] else 0})
+                      'quick_misses':int(other['state']=='MISS')})
     full = [dict(header(a,policy='VP2' if a=='N0' else 'get_metrics'),
                  **{k:np.mean([v[k] for v in metrics[a]]) for k in labels},
                  max_check=max(v['check'] for v in metrics[a])) for a in FULL+('N0',)]
@@ -80,7 +82,7 @@ def collect(pin,book,keys,quick):
     print('NATIVE_RECEIPT',audited)
     vectors = {field:{a:np.array([v[field] for v in vals]) for a,vals in metrics.items()}
                for field in FIELDS}
-    return vectors,full,counters,errors,controls,audited
+    return vectors,full,counters,errors,controls,audited,quick_seconds
 
 
 def contrasts(vectors,rr):
@@ -88,6 +90,8 @@ def contrasts(vectors,rr):
     c = paired([r['source'] for r in rr])
     ix,counts,_ = c
     assert len(counts)==23
+    # Number anonymous groups by their aggregate LOCAL result, never by identity.
+    order = np.argsort(np.bincount(ix,weights=vectors['VUS-PR']['LOCAL'])/counts)
     for field,z in vectors.items():
         for a,x in z.items():
             refs = ['absolute','LOCAL','W2','R7','M2','N0']
@@ -100,18 +104,21 @@ def contrasts(vectors,rr):
                     continue
                 d = x if b=='absolute' else x-z[b]
                 st = stats(c,d)
-                common = dict(header(a,b),metric=field)
+                common = dict(header(a,b,n=len(d)),metric=field,draws=10000,seed=14,sources=len(counts))
                 ci.append(dict(common,**{k:st[k] for k in ('mean','lo','hi','equal','equal_lo',
                                                            'equal_hi','positive','negative','tie')}))
-                leave.append(dict(common,**{k:st[k] for k in ('loo_min','loo_max','drop_two_positive',
+                sums = np.bincount(ix,weights=d)
+                omitted = np.sort((sums.sum()-sums)/(len(d)-counts))
+                leave.append(dict(common,**{f'omit_{i+1}':v for i,v in enumerate(omitted)},
+                                  **{k:st[k] for k in ('loo_min','loo_max','drop_two_positive',
                                                         'drop_best_file','worst','worst10_mean','best')}))
                 tail.append(dict(common,**{f'worst_{i+1}':v for i,v in enumerate(np.sort(d)[:10])}))
                 if field!='VUS-PR' or b!='LOCAL':
                     continue
-                for j in list(np.flatnonzero(counts>1))+[-1]:
+                for rank,j in enumerate([j for j in order if counts[j]>1]+[-1],1):
                     mask = ix==j if j>=0 else counts[ix]==1
                     if mask.any():
-                        sources.append(dict(common,n=int(mask.sum()),group=f'G{j+1:02}' if j>=0 else 'pooled',
+                        sources.append(dict(common,n=int(mask.sum()),group=f'G{rank:02}' if j>=0 else 'pooled',
                                        delta=d[mask].mean(),contribution=d[mask].sum()/len(d),
                                        absolute=x[mask].mean(),drop=d[~mask].mean()))
     return dict(source_ci=ci,leave_out=leave,tail=tail,rank_sources=sources)
@@ -140,7 +147,7 @@ def results(pin,quick):
     assert mv['pin']==pin and mv['code']==digest('movement14.py')
     cfg = json.loads(P('config.json').read_bytes())
     assert tuple(cfg['full'])==FULL
-    vectors,full,counts,errors,ctrl,audit = collect(pin,book,keys,quick)
+    vectors,full,counts,errors,ctrl,audit,quick_seconds = collect(pin,book,keys,quick)
     tab = contrasts(vectors,rr)
     tab.update(official_metrics=full,factorial=factorial(vectors,rr),rank_groups=[],ranking=[],
                preflight=[],accounting=[],oracle=[],metric_deltas=[])
@@ -193,7 +200,8 @@ def results(pin,quick):
     for name,rows in tab.items():
         prior.save(dest/(name+'.csv'),rows)
     print('RANK',io13.write(dest/'rank_receipt.json',dict(pin=pin,private=audit,quick=quick,
-               driver=digest('rank14.py'),code=digest(__file__),at=time.time(),n=350*len(ARMS),
+               quick_seconds=quick_seconds,driver=digest('rank14.py'),code=digest(__file__),
+               at=time.time(),n=350*len(ARMS),
                files={f.name:digest(f) for f in dest.glob('*.csv')})))
     for a in sorted(ARMS,key=lambda a:-x[a].mean()):
         print(a,x[a].mean(),vectors['AP'][a].mean(),vectors['Standard-F1'][a].mean())

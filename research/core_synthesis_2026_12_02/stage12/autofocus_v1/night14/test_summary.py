@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from summary14 import regress, best, difference
+from summary14 import regress, best, difference, contrasts
 
 
 class Summary(unittest.TestCase):
@@ -22,3 +22,12 @@ class Summary(unittest.TestCase):
         a=np.arange(3)
         s=dict(LOCAL=a,P1_CORE=a+.1,LOCAL_MIX=a+.02,J14=a+.08)
         np.testing.assert_allclose(difference(s,'J14','LOCAL_MIX'),-.04)
+
+    def test_omit_each_source(self):
+        a=np.repeat(np.arange(23),2)
+        z={k:a/23 for k in ('LOCAL','R7','W2','M2','N0')}
+        tab=contrasts({'VUS-PR':z},[dict(source=i) for i in a])
+        row=tab['leave_out'][0]
+        expected=sorted(z['LOCAL'][a!=i].mean() for i in range(23))
+        np.testing.assert_allclose([row[f'omit_{i+1}'] for i in range(23)],expected)
+        self.assertEqual(len(tab['rank_sources']),23*4)
