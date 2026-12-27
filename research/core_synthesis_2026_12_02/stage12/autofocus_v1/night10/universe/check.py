@@ -99,8 +99,43 @@ def verify(data):
                   (320*rest['rank'][a][t]['mean'] + 30*pilot['rank'][a][t])/350)
 
 
+def supplemental(data, receipt):
+    def digest(name):
+        return hashlib.sha256((root/name).read_bytes()).hexdigest()
+
+    for key in ('native','selected','sensitivity'):
+        assert digest(key+'.json') == receipt[key]
+    native = json.loads((root/'native.json').read_bytes())
+    chosen = json.loads((root/'selected.json').read_bytes())
+    assert chosen['selected_after_quick'] and chosen['upstream'] == native['upstream']
+    assert digest('selected.py') == chosen['code'] and digest('native_vus.py') == native['code']
+    assert set(native['arms']) == {'R6','U4'}
+    p = data['panels']['U350']
+    for a, r in {**native['arms'], 'R7':chosen}.items():
+        assert r['files'] == 350 and r['seconds'] > 0 and 0 <= r['max_error'] <= 1e-9
+        close(r['vus'], p['rank'][a]['fast250']['mean'], r['max_error'] + 1e-12)
+    extra = json.loads((root/'sensitivity.json').read_bytes())
+    for a in ('R6','R7','U2','U4'):
+        for ref in ('R0','R1'):
+            e = extra[a][ref]
+            rank = p['rank'][a]['fast250'][ref]
+            close(e['vus']['mean'], rank['delta'])
+            for t in ('ci','loo'):
+                for v,w in zip(e['vus'][t], rank[t], strict=True):
+                    close(v,w)
+            for t in ('short','single','long','normal','empty'):
+                close(350*e[t]['mean'], p['alpha'][a][t]-p['alpha'][ref][t], 1e-9)
+    for a in ('L6','L7'):
+        loc = p['locations'][a]
+        for t, r in extra[a].items():
+            close(350*r['mean'], loc[t]-loc['ref_'+t])
+
+
 if __name__ == '__main__':
     b = (root/'summary.json').read_bytes()
-    assert hashlib.sha256(b).hexdigest() == json.loads((root/'receipt.json').read_bytes())['summary']
-    verify(json.loads(b))
-    print('Checked 3 panels, 126 alarm rows, 9 location rows, VP2 and pilot reconciliation.')
+    receipt = json.loads((root/'receipt.json').read_bytes())
+    assert hashlib.sha256(b).hexdigest() == receipt['summary']
+    data = json.loads(b)
+    verify(data)
+    supplemental(data, receipt)
+    print('Checked 3 panels, 126 alarm rows, 9 location rows, VP2, pilot, native and sensitivity summaries.')
