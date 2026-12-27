@@ -30,3 +30,15 @@ NOTE  Smoke audit fixture needed a fixed peak height. Corrected before lock.
 PASS  1276 G1 cases across stages, matched decisions under reverse replay,
       264192 synthetic images including replay and G2, zero new real images.
 PASS  1422 historical G2 cases, 1418 with complete donors, CPU-only validation.
+PASS  4550/4550 official NONE scores, 1825 cache hits, 2725 recomputed.
+      Separate quick path: 1841 hits, 2709 recomputed, max error 4.45e-16 or less.
+PASS  3905 independent opt-250 computations, max error zero across all arms.
+PASS  Independent fixed alarm comparison, 9100 records x 8 fields; 350 raw
+      curve rosters and all 4550 official receipts matched the original seal.
+PASS  B report replay: 16 tables, 26312 rows. Corrected the status and reason
+      for fully protected candidates; no other fields changed.
+PASS  12 B tests and independent reproduction of 724 paired CIs, 5792 bounds,
+      max absolute difference 5.69e-14 or less.
+PASS  27 central tests, including rejection of invalid native counts and
+      inconsistent per-smoother reconstructions of the shared rollback.
+PASS  Cross-table validation of all 20 decisions and the U350/CLEAN16 budgets.

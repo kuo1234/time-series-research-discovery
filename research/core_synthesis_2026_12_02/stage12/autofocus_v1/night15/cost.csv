@@ -28,8 +28,8 @@ CLEAN16,M2,M2,CAP240_0.1,16,PASS,0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,736
 CLEAN16,J14,M2,CAP240_0.1,16,PASS,0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,7492,7492,118,NA,NA,NA,NA,NA,NA,NA
 CLEAN16,R15,M2,CAP240_0.1,16,PASS,0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,7506,7506,115,NA,NA,NA,NA,NA,NA,NA
 CLEAN16,R_SAFE,M2,CAP240_0.1,16,PASS,0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,7377,7377,114,NA,NA,NA,NA,NA,NA,NA
-U350,CROSS,PEAK,first,350,PASS,0,NA,NA,NA,NA,normal and empty count reading points and windows for first; marks and windows for K,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,9341,NA,21350,NA,NA,NA,NA,NA,NA
-U350,PEAK,PEAK,first,350,PASS,0,NA,NA,NA,NA,normal and empty count reading points and windows for first; marks and windows for K,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,9138,NA,21350,NA,NA,NA,NA,NA,NA
+U350,CROSS,PEAK,first,350,PASS,0,NA,NA,NA,NA,normal and empty count reading points and windows for first; marks and windows for K,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,9341,58,21350,NA,NA,NA,NA,NA,NA
+U350,PEAK,PEAK,first,350,PASS,0,NA,NA,NA,NA,normal and empty count reading points and windows for first; marks and windows for K,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,9138,54,21350,NA,NA,NA,NA,NA,NA
 U350,CROSS,CTX,K1,350,PASS,0,NA,NA,NA,NA,normal and empty count reading points and windows for first; marks and windows for K,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,1561,293,21350,1750,NA,NA,NA,NA,NA
 U350,CROSS,CTX,K3,350,PASS,0,NA,NA,NA,NA,normal and empty count reading points and windows for first; marks and windows for K,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,4660,884,64050,5250,NA,NA,NA,NA,NA
 U350,CROSS,CTX,K5,350,PASS,0,NA,NA,NA,NA,normal and empty count reading points and windows for first; marks and windows for K,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,7825,1488,106750,8750,NA,NA,NA,NA,NA

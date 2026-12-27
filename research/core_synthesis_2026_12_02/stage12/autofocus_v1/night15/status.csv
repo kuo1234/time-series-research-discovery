@@ -1,0 +1,21 @@
+panel,arm,reference,policy,n,status,test,reason
+U350,R15,J14,NONE,350,FAIL,R15,VUS-PR 0.6815461046929832 低於 .70 和 J14；AP 及 Standard-F1 下降
+U350,R15,J14,cluster,350,FAIL,R15_stability,配對下限與來源等權及逐刪差值均為負
+U350,R15,0.70,cluster,350,FAIL,R15_absolute,絕對 95% 下限 .584920 低於 .70
+U350,R15,M2,Bi+CAP240_0.1,350,FAIL,R15_long,舊長件接觸毛失 37／95；精確峰毛失 34／148
+U350,R15,M2,fixed+points,350,FAIL,R15_alarms,同點數正常點增加 804／8920；四格均有長件損失
+U350,R_SAFE,M2,Bi+CAP240_0.1,350,PASS,R_SAFE,兩平滑固定讀出保長通過；250 檔完全退回 M2
+U350,R_SAFE,M2,points,350,PASS,R_SAFE_points,本批同點數保長通過；幾何保證只限固定讀出接觸
+U350,R_SAFE,0.70,NONE,350,FAIL,R_SAFE_70,VUS-PR 0.6822073404309994 低於 .70
+U350,R_SAFE,M2,fixed+points,350,FAIL,R_SAFE_alarms,固定正常點增加 1202／1183；同點數空框未減
+U350,R15,J14+M2,joint,350,FAIL,comprehensive,同一曲線未過排名及保長與警報條件
+U350,CROSS,PEAK,first,350,FAIL,B1,首窗 296 降至 292；正常點增加 203；失去 3 個首窗長件
+U350,CROSS,CTX,K5,350,FAIL,B2,含漏單點窗持平 92；精確新單點只多 1；相異事件少 1；精確長件毛失 7
+U350,VETO,LOW+NARROW,Bi_shadow,350,FAIL,B3,61 個配足窄框無一符合移除後的幾何保護；三臂均撤 0
+holdout,CROSS,SAME+MISPAIR,synthetic,880,FAIL,G1,配足 669 案；8 項主排序僅 4 項過線；負例降級 12 格均失敗
+G2,controls,original,paired_seeds,20,PASS,G2,反證核對完成；同圖遮欄仍受污染；相同觀測無法辨別兩種語義
+real,P3,NIGHT14,veto,0,NOT_RUN,P3,舊合成失敗；只做已存合成案的 CPU 重播
+real,VP2,NIGHT14,new_forward,0,NOT_RUN,real_GPU,既有 350 檔可對齊且 G1 未通過；不擴大真實前向
+CLEAN16,CROSS,PEAK,first,16,NOT_RUN,CLEAN16_cross,缺 REAL 欄向量；只驗原序回退與純正常警報
+U350,ViT4TS,original,NONE,350,NOT_RUN,ViT4TS_original,缺同協議原始逐檔值；N0 限 VP2 重現
+UNSEEN,ALL,external,confirmation,0,NOT_RUN,independent,缺未見及純正常低盛行率與漂移確認組；真實結果限開發面板

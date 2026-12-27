@@ -77,6 +77,13 @@ def receipts():
     return d,ledger
 
 
+def native_counts(r):
+    for tag in ("","quick_"):
+        hit,miss = int(r[tag+"HIT"]),int(r[tag+"MISS"])
+        check(min(hit,miss)>=0 and hit+miss==350,"native coverage")
+    check(0<=int(r["independent"])<=350,"opt-250 count")
+
+
 def ranking():
     rank = {a:r for (a,),r in unique(read("ranking"),"arm").items()}
     suite = {a:r for (a,),r in unique(read("official_metrics"),"arm").items()}
@@ -91,8 +98,7 @@ def ranking():
         eq(r["n"],350)
         eq(suite[a]["n"],350)
         check(suite[a]["policy"]=="get_metrics","policy")
-        for tag in ("","quick_"):
-            eq(int(r[tag+"HIT"])+int(r[tag+"MISS"]),350)
+        native_counts(r)
         for m in ("VUS-PR","AP","Standard-F1"):
             eq(r[m],suite[a][m])
         eq(r["AP"],suite[a]["AUC-PR"])
@@ -162,8 +168,22 @@ def ranking():
     return rank,ci
 
 
+def rollback(rolled,weights):
+    eq(sum(int(r["n"]) for r in rolled),350)
+    counts = {w:sum(int(r["n"]) for r in rolled if float(r["weight"])==w)
+              for w in (1,.5,.25,.125,.0625,0)}
+    eq(sum(counts.values()),350)
+    eq(sum(int(r["same_m2"]) for r in rolled),counts[0])
+    eq(sum(int(r["same_r15"]) for r in rolled),counts[1])
+    for mode in ("Bi","CAP240"):
+        rows = [r for r in weights if r["mode"]==mode]
+        check(len(rows)==6 and {float(r["weight"]):int(r["take"]) for r in rows}==counts,
+              mode+" raw rollback")
+
+
 def geometry():
-    eq(sum(int(r["n"]) for r in read("rollback")),350)
+    weights = read("alarm_weights",ROOT if ARCHIVE else ROOT/"alarm")
+    rollback(read("rollback"),[r for r in weights if r["panel"]=="U350" and r["level"]=="raw"])
     for r in read("baseline"):
         eq(r["actual"],r["expected"])
     moves = unique(read("turnover"),"panel","arm","policy")
@@ -274,24 +294,34 @@ def costs(rank,control,alarms):
     check(all(r["new_real_images"]=="0" for r in rows.values()),"unexpected real images")
     n = rows["U350","ALL13","NONE"]
     eq(n["n"],4550)
+    eq(n["independent"],3905)
     eq(n["failed"],0)
     check(1<=int(n["workers"])<=12 and float(n["wall_s"])>0 and int(n["peak_kib"])>0,"worker budget")
     for k in ("HIT","MISS","quick_HIT","quick_MISS","independent","seconds","q_seconds","check_seconds"):
         eq(n[k],math.fsum(float(r[k]) for r in rank.values()))
     eq(rows["U350","VP2","export"]["cached_W60"],302821)
     eq(sum(int(r["synthetic_images"]) for r in rows.values() if r["synthetic_images"]!="NA"),264192)
+    eq(sum(int(r["calls"]) for r in rows.values() if r["calls"]!="NA"),33024)
     eq(sum(int(rows["BLIND",f"controls{i}","seal"]["n"]) for i in range(3)),396)
+    clean = unique(read("clean",ROOT if ARCHIVE else ROOT/"alarm"),
+                   "panel","mode","policy","arm","reference")
+    for panel in ("U350","CLEAN16"):
+        for mode in ("Bi","CAP240"):
+            for arm in ("M2","J14","R15","R_SAFE"):
+                r = rows[panel,arm,mode+"_0.1"]
+                source = alarms if panel=="U350" else clean
+                a = source[panel,mode,"0.1",arm,"M2"]
+                eq(a["points"],r["alarm_points"])
+                for key in ("normal","empty","n"):
+                    eq(a[key],r[key])
     for (p,arm,policy),r in rows.items():
-        if policy in ("Bi_0.1","CAP240_0.1") and p=="U350":
-            a = alarms[p,policy.split("_")[0],"0.1",arm,"M2"]
-            eq(a["points"],r["alarm_points"])
-            for key in ("normal","empty"):
-                eq(a[key],r[key])
         if policy in ("first","K1","K3","K5"):
             a = control[policy,arm]
             eq(r["normal"],a["normal"])
             eq(r["review_points"],350*61*(1 if policy=="first" else int(policy[1:])))
-            if policy!="first":
+            if policy=="first":
+                eq(int(r["empty"])+int(a["window"]),350)
+            else:
                 eq(r["marks"],a["sent"])
                 eq(r["empty"],a["empty"])
 
@@ -447,3 +477,98 @@ def protected(alarms,arm,policies):
                     or int(a["fragments_long"])>int(b["fragments_long"])):
                 return False
     return True
+
+
+def review(control,alarms):
+    folder = ROOT if ARCHIVE else ROOT/"review"
+    def table(name):
+        return unique([r for r in read(name,folder) if r["panel"]=="U350"],"policy","arm")
+    first,outside = table("priority"),table("outside")
+    for (policy,arm),r in control.items():
+        if arm in ("clean","shuffle"):
+            continue
+        if policy=="first":
+            other = first[policy,arm]
+            fields = ("window","box","inside","point","changed","normal")
+        else:
+            other = outside[policy,arm]
+            fields = ("single","events","lost_long","sent","empty","single_windows","normal")
+        for k in fields:
+            eq(r[k],other[k])
+    for policy,where in (("first","B1"),("extra","B2")):
+        row, = [r for r in read("flank_check") if r["policy"]==policy]
+        comparisons = table("b_cost")[where,"CROSS"]
+        availability = table("availability")[where,"CROSS"]
+        eq(availability["missing"],0)
+        eq(availability["unobservable"],2)
+        eq(availability["embed"],348)
+        eq(availability["candidates"],row["queries"])
+        eq(availability["matched"],row["matched"])
+        eq(comparisons["new_forwards"],0)
+        eq(row["matched"],comparisons["matched"])
+        eq(row["pairs"],comparisons["central"])
+    peak = first["first","PEAK"]
+    cross = first["first","CROSS"]
+    eq(int(peak["window"])+int(cross["correct_swap"])-int(cross["wrong_swap"]),cross["window"])
+    eq(table("priority_upper")["protected","ORACLE"]["can_hit"],297)
+    cap = table("capacity")["K5","ORACLE"]
+    eq(cap["selected_max"],outside["K5","CTX"]["single_windows"])
+    eq(int(cap["front"])+int(cap["tail"])+int(cap["outside_ten"]),cap["targets"])
+    v = table("veto")
+    baseline = alarms["U350","Bi","0.1","M2","M2"]
+    for arm in ("M2","LOW","NARROW","VETO"):
+        r = v["Bi",arm]
+        eq(r["removed"],0)
+        for key in ("points","normal","empty","boxes","single","short","long","peak_long"):
+            eq(r[key],baseline[key])
+        eq(r["author"],baseline["author_source"])
+        eq(r["one"],baseline["one_source"])
+    return {r["policy"]:r["status"] for r in read("b_gate",folder)}
+
+
+def statuses(rank,ci,alarms,b,g):
+    expected = rank_decisions(rank,ci)
+    expected["R15_long"] = protected(alarms,"R15",["0.1"])
+    expected["R_SAFE"] = protected(alarms,"R_SAFE",["0.1"])
+    expected["R_SAFE_points"] = protected(alarms,"R_SAFE",["points"])
+    gates = read("alarm_gate", ROOT if ARCHIVE else ROOT/"alarm")
+    for a in ("R15","R_SAFE"):
+        q = [r for r in gates if r["arm"]==a and r["policy"] in ("0.1","points")]
+        eq(len(q),4)
+        expected[a+"_alarms"] = all(int(r["alarm_pass"]) for r in q)
+    expected["comprehensive"] = expected["R15"] and expected["R15_long"] and expected["R15_alarms"]
+    tags = {name:"PASS" if result else "FAIL" for name,result in expected.items()}
+    tags.update({k:b[k] for k in ("B1","B2","B3")})
+    tags.update(g)
+    for name in ("P3","real_GPU","CLEAN16_cross","ViT4TS_original","independent"):
+        tags[name]="NOT_RUN"
+    rows = {key:r for (key,),r in unique(read("status"),"test").items()}
+    check(rows.keys()==tags.keys(),"status inventory")
+    for key,row in rows.items():
+        check(row["status"]==tags[key] and row["reason"].strip(),key+" decision")
+    return len(rows)
+
+
+def main():
+    check(__debug__,"run with assertions enabled")
+    m = audit_files()
+    rank,ci = ranking()
+    geometry()
+    attrition()
+    control = retrieval()
+    preflight(rank,control)
+    verify_module("alarm","verify_alarm")
+    alarms = check_fixed()
+    costs(rank,control,alarms)
+    verify_module("review","verify_review")
+    b = review(control,alarms)
+    g = gpu()
+    count = statuses(rank,ci,alarms,b,g)
+    print("NIGHT15 verified:",len(m["tables"]),"tables,",m["rows"],"rows,",count,"decisions")
+    print("U350, 13 x 350 native, 23 sources, 396 sealed, 30 aliases, CLEAN16 separate.")
+    print("R15",rank["R15"]["VUS-PR"],"R_SAFE",rank["R_SAFE"]["VUS-PR"],"J14",rank["J14"]["VUS-PR"])
+    print("Public aggregate checks only. Raw decisions and full scoring require private inputs.")
+
+
+if __name__=="__main__":
+    main()

@@ -48,3 +48,21 @@ class Public(unittest.TestCase):
                         covered_long=194,fragments_long=2).items():
             table["U350","CAP240","0.1","R15","M2"] = {**row,k:x}
             self.assertFalse(v.protected(table,"R15",["0.1"]))
+
+    def test_raw_rollback_is_shared(self):
+        # Two independent alarm summaries must recover the same raw curve choices.
+        rolled = [dict(n=1,weight=1,same_m2=0,same_r15=1),
+                  dict(n=349,weight=0,same_m2=349,same_r15=0)]
+        weights = [dict(mode=m,weight=w,take=n) for m in ("Bi","CAP240")
+                   for w,n in [(1,1),(.5,0),(.25,0),(.125,0),(.0625,0),(0,349)]]
+        v.rollback(rolled,weights)
+        weights[-1]["take"] = 348
+        with self.assertRaises(ValueError):
+            v.rollback(rolled,weights)
+
+    def test_ranking_counts_do_not_hide_a_failed_check(self):
+        row = dict(HIT=100,MISS=250,quick_HIT=99,quick_MISS=251,independent=350)
+        v.native_counts(row)
+        for change in (dict(HIT=-1,MISS=351),dict(quick_MISS=250),dict(independent=351)):
+            with self.assertRaises(ValueError):
+                v.native_counts({**row,**change})

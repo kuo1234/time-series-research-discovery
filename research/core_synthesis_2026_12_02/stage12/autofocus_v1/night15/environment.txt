@@ -21,6 +21,14 @@ night14/opening14.py 857bb0bce5f1183d833a715a5d2a2b5e848e3581fa569c144cd87acbd48
 night14/book.json 5f5f11b6b09dc9761b63291a77340d0fb81f0b495bb1dc0bd441abd2a1d89537
 night14/rank_private.json 2812b94f3d442b40d732127d8177fbc4e054d3e27a8fad710feb125e658dc7c7
 
+Scoring host commitments only (SHA-256; underlying per-case files withheld)
+OPENED 54fea5382c7b88453a6decb07c5ab032de3a4b80131a3ee06c6ffda0d94fd907
+FIXED 47bdd5b2c0318d3a62aa3697be367f061d144fcb82cd647d011a224ea267a5b0
+ALARM 8d7a520a952058f00cdb688a6331546141bb1fb343ce3ce8e47402f940ac40a0
+DIGEST_ROSTER 50aac4415a704a91287d863a685f8b02f26b999e33932ae5d1a56445297e47a4
+RANK d3111123bfd09cd1502a2724f57cb63078f352987610f40e50ff99d11c1c7e7b
+CHECKS 20c9e643d7eb6c5672bc3a5c9dc4575e09fb97affc931bcc932aac5fce7f9334
+
 Public verification: Python 3.11+ standard library with assertions enabled.
 
 Synthetic images only: Windows AMD64, Python 3.12.0, RTX 3070, driver 621.47
