@@ -1,0 +1,7 @@
+panel,arm,reference,mode,policy,status,n,sent,triggered,normal,points
+U350,fixed,dynamic,outside,longer,OK,306,74398,305,72494,18095285
+U350,calibrated,dynamic,outside,longer,OK,306,2811,265,2731,18095285
+CLEAN16,fixed,dynamic,outside,longer,OK,16,333,16,333,76800
+CLEAN16,calibrated,dynamic,outside,longer,OK,16,9,9,9,76800
+U350,fixed,dynamic,outside,shorter,OK,44,253,44,248,65076
+U350,calibrated,dynamic,outside,shorter,OK,44,0,0,0,65076
