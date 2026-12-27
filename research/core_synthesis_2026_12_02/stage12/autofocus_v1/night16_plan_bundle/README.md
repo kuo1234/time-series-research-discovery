@@ -1,4 +1,18 @@
-# NIGHT16 原機計畫包 v1
+# NIGHT16 原機計畫包 v1.1
+
+[修訂版 ZIP](night16_plan_v1_1.zip) · [SHA-256](night16_plan_v1_1.zip.sha256) · [全量驗收](../night16_plan/PLAN.md#本輪全量範圍與紀錄沿用)
+
+文件修訂版依據 [提交 e293eed696609a1da73afbdff6d76b188e8d7c46](https://github.com/kuo1234/time-series-research-discovery/commit/e293eed696609a1da73afbdff6d76b188e8d7c46)。正式評分須完整涵蓋 U350 的 17 臂共 5,950 筆。原機自行決定紀錄沿用與補算方式。程式與實驗設計不變。
+
+已開始盲封時，請用原封存版本完成開標。文件也列入摘要，新版解壓至獨立目錄即可查閱，請勿覆蓋執行中的目錄。
+
+```bash
+sha256sum -c night16_plan_v1_1.zip.sha256
+unzip -q night16_plan_v1_1.zip -d night16_source_v1_1
+(cd night16_source_v1_1 && sha256sum -c SHA256SUMS)
+```
+
+## 歷史版本 v1
 
 [計畫 ZIP](night16_plan_v1.zip) · [SHA-256](night16_plan_v1.zip.sha256) · [審查](../night16_plan/REVIEW.md) · [三條線](../night16_plan/PLAN.md) · [原機執行](../night16_plan/RUN.md) · [回傳規格](../night16_plan/RETURN.md)
 
