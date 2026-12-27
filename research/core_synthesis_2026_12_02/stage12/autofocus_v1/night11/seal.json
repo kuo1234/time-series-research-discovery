@@ -1,0 +1,12 @@
+{
+  "exposed": true,
+  "real": 350,
+  "duplicates": 30,
+  "clean": 16,
+  "reverse": 396,
+  "curves_per_file": 8,
+  "alarm_masks_per_file": 24,
+  "manifest": "7c6400768f33ebe15a8c9c1abfb0ecdea1315bd2f0607657f55749bf98003ef5",
+  "freeze": "001cdcc7a5ff3700142567fff1c7e8f87b14a091631278ca1625d936287ba54e",
+  "predictions": "6514c297d2b3641762db2d4a01880eef6e54a9fee7224acc1e31300eb7509086"
+}
