@@ -1,0 +1,10 @@
+panel,metric,delta,low,high,min_drop_family,max_drop_family,block_deltas,root_up,root_down
+twins,long,787,703.0,870.0,662,701,787,116,6
+twins,short,0,0.0,0.0,0,0,0,0,0
+twins,single,0,0.0,0.0,0,0,0,0,0
+twins,normal,-3,-7.0,0.0,-3,-1,-3,0,3
+twins,normal5,-15,-35.0,0.0,-15,-5,-15,0,3
+twins,silent,0,0.0,0.0,0,0,0,0,0
+twins,sent,-3385,-3529.0,-3237.0,-3122,-2896,-3385,0,128
+twins,repeat,-4169,-4301.0,-4037.0,-3781,-3588,-4169,0,128
+twins,clean_active,-3,-7.0,0.0,-3,-1,-3,0,3

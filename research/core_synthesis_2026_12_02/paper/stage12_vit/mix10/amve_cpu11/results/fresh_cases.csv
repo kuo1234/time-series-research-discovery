@@ -1,0 +1,5 @@
+panel,example,root,version,length,old,truth,bank,chosen,region,strength
+fresh,old_duplicate_skipped,38912,14,3000,"[573, 55]","[(38, 57), (535, 835)]",753,-1,1,5.69389596
+fresh,new_file,38919,22,3000,"[2189, 1948]","[(121, 1171)]",-1,617,0,4.81168285
+fresh,false_alarm,38919,28,600,[300],[],-1,530,0,3.80624622
+fresh,lost_extra,38912,47,600,"[65, 53]","[(38, 57), (64, 80), (94, 544)]",123,-1,0,6.20656288
