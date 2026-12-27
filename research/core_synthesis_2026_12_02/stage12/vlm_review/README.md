@@ -4,7 +4,13 @@
 
 [2026-12-24 全線複審與核對程式](review_20261224/README.md)　涵蓋 v4 定位重讀、v5 底圖配對重算、v6 疊圖及格轉框反例。
 
-## VLM 第二批定位實驗（待實作）
+## REL1｜MULTI1 後的 V1～V4 平行實驗（原機待跑）
+
+[審查](relation_v1/REVIEW.md) · [執行入口](relation_v1/README.md) · [CPU](relation_v1/CPU.md) · [GPU](relation_v1/GPU.md) · [驗收](relation_v1/ACCEPTANCE.md) · [原型](relation_v1/code/) · [回傳](relation_v1/RETURN.md) · [計畫 ZIP](vlm_rel1_plan.zip)
+
+保留 M2 原分、母框與 P0。先查同額且保有既有長件時，候選能再涵蓋多少短件。新題把主峰與兩個候選放在同圖，另以五點近照驗證單點定位。只研究追加點，不更改既有 ADD1 規約。
+
+## VLM 第二批定位實驗（歷史計畫）
 
 [實驗計畫](localization_plan_20261226/README.md) · [計畫 ZIP](vlm_local2_plan_20261226.zip) · [並行工作表](localization_plan_20261226/jobs.csv) · [CPU 補查及程式修正](localization_plan_20261226/CPU.md) · [新視覺題](localization_plan_20261226/VIEWS.md) · [判定](localization_plan_20261226/ACCEPTANCE.md) · [ZIP 回傳](localization_plan_20261226/RETURN.md)
 

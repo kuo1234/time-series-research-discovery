@@ -1,0 +1,19 @@
+id,line,stage,depends,resource,provided,operator_task,required
+T0,all,all,-,CPU,test_rel.py,單元測例與歷史摘要核對,yes
+H1,V1,H,T0,CPU,historical.py,封存 REAL3 盲選與舊名額,yes
+H2,V1,H,H1,CPU,historical.py,開標並逐原因追到 W60 與收據,yes
+H3,V3,H,H1,CPU,historical.py,同格最高中心舊 MICRO 與最遠格,yes
+H4,V1,H,T0,CPU,metrics.py,U350 同額 ADD1 與供給分析及來源分層,yes
+H5,V1,H,H2,CPU,metrics.py,相同候選數消融與逐檔上下界反證,yes
+N0,all,DEV_or_CONF,T0,CPU_or_GPU,protocol.py,資料分組去重與凍結 M2 快取,yes
+N1,V1,DEV_or_CONF,N0,CPU,views.py,盲選與製圖封存,yes
+G2,V2,DEV_or_CONF,N1,GPU,views.py,三種標記各自雙視圖,yes
+G3,V3,DEV_or_CONF,N1,GPU,views.py,兩格各自五點雙視圖,yes
+G2X,V2,DEV,N1,GPU,design,分開問同候選及時間反轉,optional
+G3X,V3,DEV,N1,GPU,design,參考圖與切格偏移,optional
+C4,V4,DEV_or_CONF,N1,CPU,protocol.py,免提問凍結與各 K 名額,yes
+J4,V4,DEV_or_CONF,G2+G3+C4,CPU,views.py,接收去重解碼與封存全部輸出,yes
+E4,V4,DEV_or_CONF,J4,CPU,evaluate.py,開標與逐件長短得失和主比較,yes
+X4,V4,DEV,E4,CPU,design,保守換框及框外等額反證,optional
+S,all,each,H2+H3+H4+H5_or_E4,CPU,design,來源配對重抽及獨立重算,yes
+Z,all,each,S,CPU,pack.py,去識別打包上傳 ZIP 和 SHA256,yes
