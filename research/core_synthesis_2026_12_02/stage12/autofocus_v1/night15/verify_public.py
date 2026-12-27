@@ -81,6 +81,12 @@ def ranking():
     rank = {a:r for (a,),r in unique(read("ranking"),"arm").items()}
     suite = {a:r for (a,),r in unique(read("official_metrics"),"arm").items()}
     check(rank.keys()==set(ARMS) and suite.keys()==set(ARMS+["N0"]),"arms")
+    check(suite["N0"]["policy"]=="VP2_reproduction","N0 provenance")
+    for r in suite.values():
+        for field in ("AP","AUC-PR","AUC-ROC","VUS-PR","VUS-ROC","Standard-F1","PA-F1",
+                      "Event-based-F1","R-based-F1","Affiliation-F","full","check"):
+            check(math.isfinite(float(r[field])),field)
+        check(0 <= float(r["max_check"]) <= 1e-9,"suite cross-check")
     for a,r in rank.items():
         eq(r["n"],350)
         eq(suite[a]["n"],350)
@@ -104,6 +110,8 @@ def ranking():
             eq(r["mean"],v("R15")-v("R_IN")-v("R_OUT")+v("J14"))
         else:
             eq(r["mean"],v(a)-(0 if b=="absolute" else v(b)))
+        if b=="absolute" and m=="VUS-PR" and a in rank:
+            eq(r["worst"],rank[a]["worst"])
         eq(sum(int(r[t]) for t in ("wins","losses","ties")),350)
         eq(sum(int(r[t]) for t in ("positive","negative","tie")),23)
         check(float(r["lo"])<=float(r["hi"]),"CI order")
@@ -118,10 +126,28 @@ def ranking():
                 eq(values[-1],r["loo_max"])
     holm([r for r in ci.values() if r["family"]=="rank"],11)
     sources = read("rank_sources")
+    unique(sources,"arm","reference","group")
+    eq(len(sources),26*20)
     for a,b in {(r["arm"],r["reference"]) for r in sources}:
         subset = [r for r in sources if (r["arm"],r["reference"])==(a,b)]
+        eq(len(subset),20)
         eq(sum(int(r["n"]) for r in subset),350)
-        eq(math.fsum(float(r["contribution"]) for r in subset),ci[a,b,"VUS-PR"]["mean"])
+        total = math.fsum(float(r["contribution"]) for r in subset)
+        pair = ci[a,b,"VUS-PR"]
+        eq(total,pair["mean"])
+        # Four one-file sources share one public row. They retain four votes.
+        pooled, = [r for r in subset if r["group"]=="pooled"]
+        eq(pooled["n"],4)
+        eq((math.fsum(float(r["mean"]) for r in subset)+3*float(pooled["mean"]))/23,pair["equal"])
+        drops = [float(leave[a,b,"VUS-PR"][f"omit_{i+1}"]) for i in range(23)]
+        for r in subset:
+            eq(float(r["mean"])*int(r["n"])/350,r["contribution"])
+            eq((total-float(r["contribution"]))*350/(350-int(r["n"])),r["drop"])
+            if r["group"]!="pooled":
+                closest = min(drops,key=lambda x:abs(x-float(r["drop"])))
+                eq(closest,r["drop"])
+                drops.remove(closest)
+        eq(4*total-349*math.fsum(drops)/350,pooled["contribution"])
     sub = unique(read("subgroups"),"arm","panel")
     for arm in rank:
         for labels in ("short mixed long1_5 long6","U279 OTHER71","zero below_1pct at_least_1pct",
@@ -148,6 +174,8 @@ def geometry():
             eq(int(r[tag+"_start"])+int(r[tag+"_end"]),r[tag+"_edge"])
             check(0<=int(r[tag+"_dense"])<=int(r[tag+"_single"])<=int(r[tag+"_short"]),"dense")
         eq(int(r["old"])+int(r["gain"])-int(r["lost"]),r["new"])
+        diff = sum(int(r["in_"+k])-int(r["out_"+k]) for k in ("short","edge","core"))
+        eq(diff,int(r["true"])-int(r["prior_true"]))
     found = unique(read("oracle"),"panel","policy")
     eq(len(found),15)
     for (p,t),r in found.items():
@@ -165,6 +193,8 @@ def geometry():
     for policy in ("free","cover","cover_peak"):
         eq(sum(float(found[p,policy]["contribution"]) for p in ("short","mixed","long1_5","long6")),
            found["U350",policy]["delta"])
+    for p in ("U350","short","mixed","long1_5","long6"):
+        eq(found[p,"free"]["higher"],int(found[p,"free"]["n"])-int(found[p,"free"]["j14_best"]))
 
 
 def attrition():
@@ -197,6 +227,9 @@ def retrieval():
         eq(int(r["matched"])*6,r["pairs"])
         eq(int(r["matched"])+int(r["gain"])-int(r["lost"]),r["clean"])
         eq(sum(int(h[r["policy"],str(i)]["n"]) for i in range(-7,8)),r["pairs"])
+        for k,out in (("cross_sum","CROSS_D"),("same_sum","SAME_D"),("mispaired_sum","MISPAIR_D")):
+            eq(math.fsum(float(h[r["policy"],str(i)][k]) for i in range(-7,8))/int(r["pairs"]),r[out])
+        eq(h[r["policy"],"0"]["cross_sum"],h[r["policy"],"0"]["same_sum"])
         check(int(r["changed"])<=int(r["pairs"]),"shuffle")
         check(int(r["matched"])<=int(r["replayed"])<=int(r["queries"]),"audits")
     tests = read("controls_holm")
@@ -214,6 +247,26 @@ def retrieval():
         policy,m = ("first","window") if row["family"]=="first" else ("K5","single")
         eq((int(t[policy,"CROSS"][m])-int(t[policy,row["reference"]][m]))/350,row["mean"])
     return t
+
+
+def preflight(rank,control):
+    checks = {k:r for (k,),r in unique(read("preflight"),"check").items()}
+    eq(len(checks),27)
+    for key,r in checks.items():
+        if key in ("clean_vectors","original_per_file","unseen"):
+            check(r["status"]=="NOT_RUN" and r["detail"].strip(),key)
+        else:
+            check(r["status"]=="PASS",key)
+            eq(r["observed"],r["expected"])
+    for arm in BASE:
+        eq(checks[arm]["observed"],rank[arm]["VUS-PR"])
+    for field in ("window","normal","box","point"):
+        eq(checks[field]["observed"],control["first","PEAK"][field])
+    for k in (1,3,5):
+        eq(checks[f"CTX{k}"]["observed"],control[f"K{k}","CTX"]["single"])
+    for tag,n in (("unique",350),("clean",16),("groups",23),("aliases",30),("anchors",1902),
+                  ("centers",5551),("blind_review",396),("blind_raw",396),("blind_rebuild",396)):
+        eq(checks[tag]["observed"],n)
 
 
 def audit_files():
@@ -261,11 +314,28 @@ def audit_files():
     return manifest
 
 
-def verify_module(folder,name):
+def load_module(folder,name):
     spec = importlib.util.spec_from_file_location(name,CODE/folder/f"{name}.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    module.verify(ROOT if ARCHIVE else ROOT/folder)
+    return module
+
+
+def verify_module(folder,name):
+    return load_module(folder,name).verify(ROOT if ARCHIVE else ROOT/folder)
+
+
+def gpu():
+    pin = load_module("gpu","check_lock").rebuild(CODE/"gpu",CODE.parent)
+    folder = ROOT if ARCHIVE else ROOT/"gpu"
+    bills = read("gpu_cost",folder)
+    eq(sum(int(r["images"]) for r in bills if r["images"]!="NA"),264192)
+    eq(sum(int(r["calls"]) for r in bills if r["calls"]!="NA"),33024)
+    hold, = [r for r in bills if r["panel"]=="holdout" and r["arm"]=="G1"]
+    check(hold["lock"]==pin and hold["n"]=="880","GPU lock")
+    eq(hold["matched"],669)
+    check(hold["protocol"]==digest(CODE/"gpu/protocol.md"),"protocol")
+    return verify_module("gpu","verify_gpu")
 
 
 def alarms_full():

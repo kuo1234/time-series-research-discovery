@@ -22,3 +22,11 @@ night14/book.json 5f5f11b6b09dc9761b63291a77340d0fb81f0b495bb1dc0bd441abd2a1d895
 night14/rank_private.json 2812b94f3d442b40d732127d8177fbc4e054d3e27a8fad710feb125e658dc7c7
 
 Public verification: Python 3.11+ standard library with assertions enabled.
+
+Synthetic images only: Windows AMD64, Python 3.12.0, RTX 3070, driver 621.47
+CUDA 12.8, PyTorch 2.8.0+cu128, torchvision 0.23.0+cu128, open_clip_torch 3.2.0
+NumPy 1.26.4, SciPy 1.16.3, pandas 2.3.3, safetensors 0.8.0, timm 1.0.22
+FP32, TF32 disabled, batch 8, FP16 column storage, 1 CPU thread.
+Model seed 14, candidate 15, mismatch control 16. G1: 15000, 15001-15008,
+15101-15120; G2: 15201-15220. Resampling seed 15, 10000 draws.
+G lock df6616ed9a3c04e5651b900e9eb14f0fc1c0156650c90b7a7eac9c19d9dd14a0

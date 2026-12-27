@@ -21,3 +21,12 @@ PASS  Independent fixed-mask event table: 13 x 2 x 350.
 PASS  260 equal-count turnover and 360 post-hoc loss partition rows.
 PASS  Retrieval controls, exact budgets, shifts, 10+6 secondary Holm tests.
 PASS  Synthetic joint-loss partition fixture, macOS and Linux.
+PASS  16 alarm tables, 11 tests, independent loss and readout accounting;
+      see alarm/alarm_tests.log for the corrected synthetic launcher.
+PASS  G engineering, holdout and control gates bound to the original GPU lock.
+PASS  7 synthetic tests and 4 public integrity tests, including mutated tables.
+NOTE  Smoke audit fixture needed a fixed peak height. Corrected before lock.
+      No changes to frozen predictions and no additional forward passes.
+PASS  1276 G1 cases across stages, matched decisions under reverse replay,
+      264192 synthetic images including replay and G2, zero new real images.
+PASS  1422 historical G2 cases, 1418 with complete donors, CPU-only validation.

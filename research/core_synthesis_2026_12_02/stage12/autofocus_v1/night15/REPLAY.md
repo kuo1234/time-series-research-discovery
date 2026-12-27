@@ -48,3 +48,5 @@ job report15.py report "$OPENED" "$FIXED"
 原生佇列由長檔開始，每工以檔案鎖認領一條曲線。`SCORECACHE02` 以版本、環境、模式、真值、官方窗、長度和曲線作鍵；完整 `get_metrics`、快算分庫。額外用 `judge13.native` 的 `generate_curve(...,'opt',250)[-1]` 每個檔案與原分組合獨立重算一次，相同組合核摘要後共用查核值。`full` 是舊介面另列的全閾值診斷，正式分數在 `VUS-PR`。`N0` 是 VP2 的重現。`geometry15.py` 另驗歷史 D0；`report15.py fixed` 用獨立事件交集核固定兩讀出，僅在開標後算上界。`report` 須待全部原生和獨立核對完成。
 
 本輪先用七工，獨立幾何與固定遮罩工作釋出名額後，以 `bash ../night15/launch15.sh "$OPENED" 3 logs2` 再加入三工，同用原先的佇列與計分程式。`attrition15.py` 與 `audit15.py` 為開標後的解釋性分析，只取固定臂。首輪手動的曲線摘要與真點重分配核對，可用 `audit15.py` 重建，另給原機摘要則驗證原清單。
+
+完成後另執行 `job reconcile15.py "$OPENED" "$FIXED" "$ALARM" "$CURVES" "$REPORT"`。`ALARM` 為 `alarm/private_alarm_receipt.json` 的 SHA-256，`CURVES` 為 `audit15.py` 的 DIGEST_ROSTER，`REPORT` 為 `report15.py report` 的 RANK。這一步核對每檔每臂的原始曲線摘要、獨立計分結果、兩種固定讀出各八個欄位，沒有重選臂或改候選。私有收據和逐案記錄留在原機。
