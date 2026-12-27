@@ -4,7 +4,7 @@
 
 1. 396 份盲輸出正反檔序一致，30 份別名與正式檔預測、決策逐項相同。去重後 350 檔、23 來源、18,160,361 點、16,308 件；另 16 檔無異常只看誤報。無供給與零命中留在分母，缺檔不可補零。歷史子面板 U279、OTHER71、去先導 320 僅做敏感度。
 2. M2 Bi α=.1 共 1,902 框、942 命中框、1,908,840 警報點、1,488,905 正常點。相交單點 1,312、短合計 1,907、長 1,101。D0 的 5,551 個中心及小窗須逐個對齊，精確單點 72、短合計 449、長 619。PEAK 首窗 296/350。CTX 的 K=1/3/5 各 1,750/5,250/8,750 枚，精確額外單點 52/168/268。對照先核逐檔 ID，總和相同不足以過關。
-3. 核 M2 .677520021、J14 .694849626、R_FLOOR .695833364 及 R15 等舊臂與原機未捨入值，容差 1e−9。原生 NONE 每臂每檔用原評估 w、先前釘選環境及 get_metrics，一次 minmax，常數映零，不另加平滑、切框、容差命中或調 α。17×350=5,950 筆，完整套件、快取命中、獨立重算分欄。每檔每相異曲線以 generate_curve 的 opt-250 尾值核 VUS-PR，核 AP/AUC-PR 與 Standard-F1。快算不代正式，舊快取鍵要包含實際版本、環境、曲線、y、w 及精度。錯誤即 INVALID。
+3. 核 M2 .677520021、J14 .694849626、R_FLOOR .695833364 及 R15 等舊臂與原機未捨入值，容差 1e−9。原生 NONE 每臂每檔用原評估 w、先前釘選環境及 get_metrics，一次 minmax，常數映零，不另加平滑、切框、容差命中或調 α。17×350=5,950 筆完整且不重複。每檔每相異曲線以 generate_curve 的 opt-250 尾值核 VUS-PR，核 AP/AUC-PR 與 Standard-F1。正式評分與獨立核對兩者都可採用原機確認相符的既有紀錄，無須一律重算。快算不代正式，舊快取鍵要包含實際版本、環境、曲線、y、w 及精度。錯誤即 INVALID。
 4. 警報另用 Bi 雙向等權 EWM，adjust=True，span=max(1,⌊T/100⌋)，CAP240 再限 240。每臂各自平滑，嚴格大於 mean+Φ⁻¹(1−α)×母體標準差。固定主 α=.1，另報 .01、.001。原論文 F1 依每來源完整相交邊 TP、空框 FP、漏事件 FN 合計後取 2TP/(2TP+FP+FN)，再來源等權。分列一對一最大匹配 F1、點微平均及檔均、事後按來源挑最佳 α。不得混稱 Standard-F1。若無同一份資料、w、切窗、讀出與原作逐檔程式收據，ViT4TS 同協議比較列缺件。
 5. 等點用同檔同模式 M2 α=.1 點數穩定取前 B。同框同點沿用 alarm13.equal_boxes 的讀出回退並核實際框數，另列每檔回退權重及完全同 M2 的比例。統計正常警報點/FPR、空框、合併、破碎、長件完整覆蓋和下降件數、點加權與事件等權覆蓋、峰、最佳 IoU、邊界及最壞缺口。長短保護都計毛失，不能拿新增抵銷。按 CLEAN16 另列有警報檔、空框、正常點與每萬點警報率。固定 25 枚的純正常檔必定都是正常標點，只能另測拒答或成本。
 
@@ -34,7 +34,7 @@
 |檔名|內容|
 |---|---|
 |README.md、decision.md、status.csv、deviations.md|逐關結論、原機改動及發生在開標前後。status 至少 test,status,reason，唯一列 R16、B16、C16、G16、REL1、CONF，另列保護、全項與穩定。狀態 PASS/FAIL/INVALID/INSUFFICIENT/NOT_RUN/EXPLORE|
-|manifest.json、freeze_public.json、environment.txt、tests.log、preflight.csv、cost.csv|版本、規約、公告連結、前後時間與摘要、重播、別名、原生核對、CPU/GPU 耗時、記憶體與每檔實際前向、搜尋、窗、標點、聯集成本。不得含私有路徑|
+|manifest.json、freeze_public.json、environment.txt、tests.log、preflight.csv、cost.csv|版本、規約、公告連結、前後時間與摘要、重播、別名、preflight.csv 按臂分列正式評分及獨立核對各自的沿用、新算、缺漏筆數，另列 CPU/GPU 耗時、記憶體與每檔實際前向、搜尋、窗、標點、聯集成本。不得含私有路徑|
 |ranking.csv、official_metrics.csv、routing.csv、oracle.csv、turnover.csv|完整原生套件、各半徑與盲選、兩庫可達、代理反證、固定 B 進出與舊事件占點、各層回退比例|
 |alarm.csv、f1_source.csv、protection.csv、long_tail.csv、clean.csv|兩讀出、三 α、固定與等額、三種 F1、長短接觸與精確 ID 新增/毛失、碎片與正常檔。protection 至少 arm,panel,mode,lost_long,lost_peak_long|
 |outside.csv、funnel.csv、capacity.csv、dense.csv、marks.csv、interaction.csv|每臂 K、實插量、池外 9,448 流失原因、上限與求解狀態、短長及密集分層、正常/重複/新增守恆、四格交互|

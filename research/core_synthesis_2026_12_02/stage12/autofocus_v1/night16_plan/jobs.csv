@@ -8,7 +8,7 @@ G1,B,G0,GPU,gpu16.py holdout,凍結門檻及新增對照後才執行新種子,sy
 L0,C,T0,CPU,rel16.py,核對REL1新檔及既有收據是否相符,conditional
 L1,C,L0,GPU,PR129 REL1,只跑已授權新檔缺少的已規劃題,conditional
 S0,all,R0+B0,CPU,seal16.py,盲封公告含X0及GPU已定版或未跑狀態,required
-R1,R,S0,CPU,score16.py native,17臂原生及獨立重算,required
+R1,R,S0,CPU,score16.py native,U350全量5950筆原生及獨立核對（原機決定紀錄沿用與補算）,required
 R2,R,S0,CPU,score16.py alarm,雙讀出和同點同框補查,required
 R3,R,R1+R2,CPU,PLAN.md,雙庫上限與名次流動及回退損失,required
 B1,B+C,S0,CPU,score16.py outside,固定名額與異常身分守恆,required

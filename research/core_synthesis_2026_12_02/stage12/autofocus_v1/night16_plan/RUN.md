@@ -84,7 +84,8 @@ run_night16_lab summary16.py alarm   "$R_PIN" "$WORK/alarm_ci.csv" "$WORK/alarm0
 run_night16_lab summary16.py outside "$B_PIN" "$WORK/outside_ci.csv" "$WORK/outside0"
 ```
 
-- [score16.py](score16.py) 的三個 job 可各自並行。多工時改成 --parts 4 與 --shard 0 至 3，各用新目錄，最後將四個分片路徑一次交給同一個 summary16。每工重新驗證整體摘要與別名；原生每個相異檔/曲線組合另跑 opt-250。先估最長檔成本，禁止抽掉慢檔。中斷時為未完成分片另開目錄重跑。
+- [score16.py](score16.py) 是完整執行範例。預設即使正式分數命中快取，每個相異檔案與曲線組合仍另跑一次 opt-250。原機可自行採用已有的正式評分和獨立核對紀錄，只補必要項目，按[全量要求](PLAN.md#本輪全量範圍與紀錄沿用)核帳。若使用原機整合器，保留歷史依據與本輪對應關係，依本輪欄位輸出後再彙總。
+- 三個 job 可各自並行。多工時改成 --parts 4 與 --shard 0 至 3，各用新目錄，最後將四個分片路徑一次交給同一個 summary16。每工驗證整體摘要與別名。慢檔與中斷分片須補齊，每個組合只計一次。
 - [summary16.py](summary16.py) 只先出 U350 主要配對表。逐檔先驗 350/366、重複、分片、pin 與時序，另存評分結果摘要供核閱。用 [stats16.py](stats16.py) 做主要校正。原機補來源、子群、最差、固定預算事件流動、CLEAN16、交互、必保與缺件表。新未見資料另建輸入規約及預測入口，不能借用 396 鍵。
 - B2 在可信端對 CTX、B16 逐檔依 k=1,3,5 呼叫 `capacity16.upper(y, x["boxes"], plan["first"], plan["pools"][arm], plan["output"][f"CTX/{k}"], keep)`，keep 依序 none、long、all。plan 為該檔封存的 outside JSON。無窗列無服務；原池長不足 K 用實際名額。核固定 ink 所有組合及先前可達限制，無解與未證最優不填零。逐件損失用私有 event_ids、visible_ids 和原標記重建。需要 B16_C16 與 CTX 比較時不可把相對 B16 的 mark_loss 直接代入。
 - 開標後呼叫 `evidence16.oracle(native_data, alarm_data, {"old": LIBRARY, "new": EXTENDED, "union": tuple(dict.fromkeys(LIBRARY+EXTENDED))})`，兩個資料參數為相同檔的 data 欄，兩庫常數來自 rank16。用 `evidence16.union_audit(y, locked, inside, outside, old_inside, old_outside)` 比相同檔、同實付、同 P0∪D0 的兩套座標列表。避免在送入前把追加點去重，否則會低估成本。
