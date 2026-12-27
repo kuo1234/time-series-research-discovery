@@ -8,9 +8,26 @@ from test14 import fixture
 from curves14 import predict, by_window, greedy
 from batch14 import allocate
 from calibrate14 import measure, cutoff
+from supplement14 import supplement, EXTRAS
 
 
 class Blind(unittest.TestCase):
+    def test_two_by_two(self):
+        x=fixture()
+        z,m=predict(x)
+        ext,meta=supplement(x,z,m,.998)
+        self.assertEqual(tuple(ext),EXTRAS)
+        self.assertEqual(len({len(v) for v in meta['matched'].values()}),1)
+        for i in ('1','3'):
+            for row in meta['prefix'][i].values():
+                self.assertEqual(len(row['arms']),19)
+                for a in row['arms'].values():
+                    self.assertEqual(len(a),len(row['starts'])*5)
+        np.testing.assert_array_equal(ext['P1_FILE_S'],z['P1_CAP'])
+        np.testing.assert_array_equal(ext['P1_BAND_CAP'],z['P1_CORE'])
+        self.assertEqual(ext['P1_FILE_S'][510],z['W2'][510])
+        np.testing.assert_allclose(ext['LOCAL_MIX']-z['LOCAL'],z['J14']-z['P1_CORE'])
+
     def test_flat(self):
         x=fixture()
         for a in ('w2','c','c2','deep','ink','local','fine'):
