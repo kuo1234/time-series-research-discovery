@@ -67,7 +67,8 @@ def receipts():
         check(cfg["start"] < cfg["end"] <= d["at"],"clock")
     for group,root in [("code",CODE),("plan",CODE.parent/"night15_plan")]:
         for name,h in d[group].items():
-            check(digest(root/name)==h,name)
+            path = ROOT/"blind_protocol.md" if ARCHIVE and name=="BLIND.md" else root/name
+            check(digest(path)==h,name)
     ledger = meta(ROOT/"rank_receipt.json")
     eq(ledger["n"],13*350)
     check(ledger["rank"]==d["rank"] and ledger["code"]==digest(CODE/"report15.py"),"native binding")
@@ -198,7 +199,7 @@ def retrieval():
         eq(sum(int(h[r["policy"],str(i)]["n"]) for i in range(-7,8)),r["pairs"])
         check(int(r["changed"])<=int(r["pairs"]),"shuffle")
         check(int(r["matched"])<=int(r["replayed"])<=int(r["queries"]),"audits")
-    tests = read("b_holm")
+    tests = read("controls_holm")
     for name,n in (("first",10),("extra",6)):
         holm([r for r in tests if r["family"]==name],n)
     t = unique(read("controls"),"policy","arm")
@@ -221,7 +222,7 @@ def audit_files():
         paths = {}
         for p in ROOT.rglob("*"):
             check(not p.is_symlink(),"link")
-            if p.is_file() and p.name!="SHA256SUMS":
+            if p.is_file() and p!=ROOT/"SHA256SUMS":
                 paths[p.relative_to(ROOT).as_posix()] = p
         check(manifest["public_files"]==sorted(paths.keys()-{"manifest.json"}),"public inventory")
         hashes = {}
@@ -267,9 +268,31 @@ def verify_module(folder,name):
     module.verify(ROOT if ARCHIVE else ROOT/folder)
 
 
+def alarms_full():
+    result = {}
+    for name in ("alarm","events_paired","long_tail"):
+        table = unique(read(name,ROOT if ARCHIVE else ROOT/"alarm"),
+                       "panel","mode","policy","arm","reference")
+        if result:
+            check(result.keys()==table.keys(),name)
+        for key,r in table.items():
+            target = result.setdefault(key,{})
+            check(all(target[k]==r[k] for k in target.keys()&r.keys()),"alarm table drift")
+            target.update(r)
+    attr = unique(read("attrition"),"panel","policy","reference","length","endpoint")
+    for (p,mode,ref,length,kind),r in attr.items():
+        if mode=="raw_B" or p!="U350":
+            continue
+        other = result[p,mode,"0.1","R15",ref]
+        suffix = ("peak_" if kind=="exact" else "")+length
+        eq(r["new"],other[suffix])
+        for key in ("gain","lost"):
+            eq(r[key],other[key+"_"+suffix])
+    return result
+
+
 def check_fixed():
-    alarms = unique(read("alarm",ROOT if ARCHIVE else ROOT/"alarm"),
-                    "panel","mode","policy","arm","reference")
+    alarms = alarms_full()
     rows = unique(read("routing"),"panel","policy","arm","reference")
     eq(len(rows),108)
     for (p,mode,a,ref),r in rows.items():

@@ -1,0 +1,18 @@
+NIGHT15 R alarm | verification summary | anonymous
+Environment: shared CPU allocation 1; numerical threads 1; NUMPY_MADVISE_HUGEPAGE=0.
+Initial host synthetic test launch: import failed under Python safe path (-P).
+Correction: test entry adds its own directory to sys.path. Scoring and prediction code unchanged.
+PASS local and host synthetic tests: 11/11.
+PASS rank seal validation: full 396, reversed-order replay recorded, 30 aliases checked.
+PASS scoring roster: U350 (23 sources), U279 + OTHER71, OMIT30, CLEAN16.
+PASS original Bi M2 boxes and prior common metrics per file; original D0 centers and windows replayed.
+PASS first scored case: full prototype comparison, 260 policies/arms/reference combinations.
+PASS private rows emitted: 366 x (260 standard + 104 diagnostics).
+PASS single-curve R_SAFE replay, both smoothers; point and box budgets checked per file.
+PASS 16 aggregate tables and standard-library verify(root) on host and in local isolation.
+PASS 16 CSV and generated decision file SHA-256 match after transfer.
+PASS independent checks: reference-invariant totals, M2 self equivalence, fixed-box support,
+     opposite normal and positive point changes under matched budgets.
+PASS 912 source intervals x 10000 valid paired draws; 48 source F1 tests in one Holm family.
+PASS export review: aggregates, anonymous source groups and ranked differences only.
+Experiment outcomes: R15 retention FAIL, R_SAFE retention PASS, both comprehensive alarm gates FAIL.

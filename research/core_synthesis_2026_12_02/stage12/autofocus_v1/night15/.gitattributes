@@ -1,0 +1,2 @@
+# Keep the raw bytes of published tables, including the csv dialect's CRLF.
+*.csv -text whitespace=cr-at-eol
