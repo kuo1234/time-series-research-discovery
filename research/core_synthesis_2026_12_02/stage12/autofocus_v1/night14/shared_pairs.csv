@@ -1,0 +1,7 @@
+status,panel,mode,policy,n,arm,reference,gap,pairs,one,both,one_gain,one_lost,both_gain,both_lost
+diagnostic,U350,P2,context.5,350,ink_g3_r0,ink_g3_r5,1,29,18,0,1,0,0,0
+diagnostic,U350,P2,context.5,350,ink_g3_r0,ink_g3_r5,2_5,86,66,23,5,2,3,4
+diagnostic,U350,P2,context.5,350,ink_g3_r0,ink_g3_r5,6_60,177,166,99,2,3,12,8
+diagnostic,U350,P2,context.5,350,ink_g2_r0,ink_g3_r0,1,29,18,9,0,0,9,0
+diagnostic,U350,P2,context.5,350,ink_g2_r0,ink_g3_r0,2_5,86,66,23,1,1,2,2
+diagnostic,U350,P2,context.5,350,ink_g2_r0,ink_g3_r0,6_60,177,167,109,2,1,12,2

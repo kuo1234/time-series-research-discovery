@@ -128,7 +128,11 @@ def commitments(m):
     verify_files(CODE,{'calibrate14.py':f['calibration']['code'],'supplement14.py':f['supplement']['code'],
                        'record14.py':s['record_code'],'opening14.py':m['opening_code']})
     assert sha(ROOT/'gpu/prelock.json')=='6fac8921bb64b005911b824ad411ac1f9b8492fd1db141e3c8ad61a82bca3767'
-    assert meta(ROOT/'gpu/prelock.json')['pins']==f['calibration']['pins']
+    gpu = meta(ROOT/'gpu/prelock.json')
+    assert gpu['pins']==f['calibration']['pins']
+    for name,h in gpu['code'].items():
+        base = CODE/'gpu' if name in ('p3.py','test_p3.py') else CODE.parent/'night14_plan'
+        assert sha(base/name)==h
     return cfg,f['cpu']['arms']+f['supplement']['arms']
 
 
@@ -312,6 +316,47 @@ def alarm(m,marks):
     return table
 
 
+def visibility(table,marks):
+    rows = read(ROOT/'long_visibility.csv')
+    act = {r['panel']:r for r in read(ROOT/'activation.csv') if r['arm']=='P1_CORE'}
+    assert len(rows)==80
+    for mode in ('Bi','CAP240'):
+        for ref in ('LOCAL','M2'):
+            cells = {(r['panel'],r['stage']):r for r in rows if r['mode']==mode and r['reference']==ref}
+            assert len(cells)==20
+            for panel in ('U350',*SPLITS[0]):
+                stages = [cells[panel,k] for k in ('outside','edge','lock','core')]
+                for row in stages:
+                    assert row['n']==act[panel]['n']
+                    assert int(row['hit'])+int(row['lost'])==int(row['old'])+int(row['gain'])
+                    assert 0<=int(row['restored_at_ref_cut'])<=int(row['lost'])<=int(row['old'])
+                for i,k in ((0,'long_core'),(1,'supported_long_core'),(3,'eligible_long_core')):
+                    assert sum(int(r['points']) for r in stages[i:])==int(act[panel][k])
+                if panel=='U350':
+                    a = table[mode,'a0.1','P1_CORE',ref]
+                    for k,b in [('events','truth_long'),('gain','gain_long'),('lost','lost_long'),('hit','long')]:
+                        assert sum(int(r[k]) for r in stages)==int(a[b])
+                    for row in stages:
+                        for k in ('points','events','hit','gain','lost','restored_at_ref_cut'):
+                            assert sum(int(cells[g,row['stage']][k]) for g in SPLITS[0])==int(row[k])
+    pairs = read(ROOT/'shared_pairs.csv')
+    assert len(pairs)==6
+    for gap in ('1','2_5','6_60'):
+        old,new = [r for r in pairs if r['gap']==gap]
+        assert old['arm']==new['reference']=='ink_g3_r0' and old['pairs']==new['pairs']
+        for r in (old,new):
+            assert 0<=int(r['both'])<=int(r['one'])<=int(r['pairs'])
+        for k in ('one','both'):
+            assert int(old[k])+int(new[k+'_gain'])==int(new[k])+int(new[k+'_lost'])
+    s, = read(ROOT/'spacing.csv')
+    assert (s['arm'],s['reference'])==('ink_g2_r0','ink_g3_r0')
+    assert int(s['seed'])==14 and int(s['draws'])==10000
+    assert sum(int(s[k]) for k in ('positive','negative','tie'))==23
+    a,b = [marks['context.5',s[k]] for k in ('arm','reference')]
+    assert a['sent']==b['sent']=='8750'
+    same(s['mean'],(int(a['new_single'])-int(b['new_single']))/350)
+
+
 def decisions(rank,table):
     ledger = read(ROOT/'failures.csv')
     flags = {r['arm']:r['status'] for r in ledger}
@@ -370,6 +415,7 @@ def main():
     rank = ranking(cfg,arms)
     marks = localization()
     table = alarm(m,marks)
+    visibility(table,marks)
     sys.path.insert(0,str(CODE/'gpu'))
     import verify_gpu
     verify_gpu.verify(ROOT/'gpu')
