@@ -1,0 +1,9 @@
+{
+  "code": "8798a36f1495c062040358de4f9a709dbc907610",
+  "freeze_sha256": "90a7754bdfaa53b2aaa968c064e906b3839b3658724437df2dcad80aa54def54",
+  "predictions_sha256": "2803ff2a7ea0a762a44f7c5d102e1f5817b50a965b1b09b200ca0d6623c20905",
+  "real_exposed": 30,
+  "clean_exposed": 16,
+  "reverse_replayed": 46,
+  "rankings": 368
+}
