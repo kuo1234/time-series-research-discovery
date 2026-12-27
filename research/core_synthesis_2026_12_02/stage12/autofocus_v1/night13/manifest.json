@@ -1,0 +1,83 @@
+{
+  "D": {
+    "cpu": "7ccc6639234f572716ae8c0a10e3d8eab7717022a4752bf3810b1f0118891e4d",
+    "cuda": "afcc16d1c2e42de8d0bf34f726e0eea854324d7e5099fb6e0d1e06bc14fd3ce1",
+    "phase": "NOT_RUN",
+    "prelock": "4db5fc1325f7efaf67c719d347dec41b30a850e1a4c03e6e1eedace412985fe5",
+    "real": 0,
+    "status": "FAIL_DISCRIMINATION"
+  },
+  "baseline": "10107120a751eb914c466ebd54d94b8662c83879",
+  "cpu": "e7afa8197a6187bd1ac5c1260ebb569c9980d695907bf38732f26b36ce6fdb74",
+  "cpu_commit": "0dd6b02726864a5f092083eb31dfd8c8597bb9a4",
+  "duplicate_checks": 30,
+  "exposed": true,
+  "exposure": "development_only",
+  "freeze": "3f4fe2536072c56c76387e8518998345f46b00e37e20f27973339a1c1e825f97",
+  "full_receipt": "9e54a4248cc24caeace8edaaf5c9f5ebaaabb6c5e89ceb1ef3a4ff206deb46fe",
+  "implementation": "e9f6761af0a9890771c3d147ba55e6a5f4ce59b8",
+  "last_pre_open_commit": "897bc16d9d40ccc3d720cf5663dac219abe91cc6",
+  "local_full": {
+    "arm": "LOCAL",
+    "n": 350,
+    "post_opening": true,
+    "receipt": "a459f444b6e79e63c866a0750da458dde307c1e033190530e864f791951634fc",
+    "score": "cdf7206115deac0e7447048fcd1f09c7bdeb159fa1b08bff3604938497a93d5f",
+    "script": "28fd5d3110f70cbf8f786dcc01dc9dc1685474fb9fb01ff90ae3b0a22771fe15"
+  },
+  "native_tables": "7cba91ba57360ebbded8660078d210f72fb0ad62",
+  "official_alarm": "M2-P0",
+  "official_location": "L4 + LOCK2",
+  "panels": {
+    "blind": 396,
+    "clean": 16,
+    "duplicate": 30,
+    "real": 350,
+    "sources": 23
+  },
+  "plan": "88a300d2f8e0296e444ad34ca0c1e25ee612d336",
+  "points": 18160361,
+  "prefix": "e1e1309a87bc8f74cec13c29b5fe812f987f923d50e18fc1e4c773d976b53e51",
+  "primary": [
+    "PERM-W2",
+    "C_JOINT",
+    "context.pool-context.ink3"
+  ],
+  "proposal_commit": "a945644ef6f3aa5eed40326afa466b917a33b036",
+  "proposal_zip_sha256": "938f59eca6f227c79f655aa278e9bc9e16cce32368fca21fd360f7b842eac37f",
+  "quick_receipt": "5a86ed8e6cbb881c008503ca772ea444b482904784ae1d01ee9ef478fcde2a4f",
+  "receipt_sha256": "9ce05431ba5c42e68935a8ed2adad81eb070a808cac811c3cf2f3af6bc49d51f",
+  "reverse_replayed": 396,
+  "scope": "aggregate_only",
+  "supplement": {
+    "activation.csv": "b94a90f4d17794c151fd16c760275c082498e2669e9333f07fbf43d61e9fbcc5",
+    "contrasts.csv": "f94080976800b95e770769496479e6474f6264f49aca49685239b74d1a3a607c",
+    "decomposition.csv": "95757235cd65f9faf26857689854b68bdecad534a3a1b4b6fb0c6c5944ddf52f",
+    "exchange.csv": "a5d7259f5f2d34567323e98020b0340d1c90236085399e5ea8ee0666aeccddd5",
+    "exchange_regions.csv": "3801332b388b8e3063fbef42b63a53701eb069e1dab96e3d99a126ce62a87310",
+    "failures.csv": "6e51f02b698e8acb0eb2e69f5049ae7a12289ba9215cee498010857deaeb8458",
+    "local_metrics.csv": "cdf7206115deac0e7447048fcd1f09c7bdeb159fa1b08bff3604938497a93d5f",
+    "matched.csv": "2cac128f7d9caa5055e772c3cf62e054a561ca659261fc2157f289fcc77b3fac",
+    "metric_deltas.csv": "83cc15a372c4721994bcc7e38b42467e690506b79bf1ccac3b67862616b53cd2",
+    "positions.csv": "e40b6964f5c4860486159d8c6f9611e3bad1050a264649f3d5a8a3842d7681ac",
+    "preflight.csv": "3db252bb7bc75a733541541a6b68997da4f236beb57074c44c9edda7dc7a2a87",
+    "sharing.csv": "c9b5a8b6b6e8516dc129fe46e8654470d3dd7973a89fc91bfbaaf99aa76aed90",
+    "strata.csv": "9015804f71d2ecfed3704ad5762a074aa8156f8dd91d9c95dc198666b78ffe07"
+  },
+  "timing_utc_seconds": {
+    "alarm": 1798368297.637161,
+    "cpu": 1798367664.0367906,
+    "cuda_replay": 1798368348.6688664,
+    "freeze": 1798367111.3736646,
+    "local_receipt_mtime": 1798374586.692975,
+    "marks": 1798368297.6364307,
+    "prefix": 1798368163.7309978,
+    "prelock_iso": "2026-12-27T10:41:33.706974+00:00",
+    "rank": 1798368297.6337054,
+    "rank_audit": 1798374051.19104,
+    "synthetic_end": 1798368065.0720398
+  },
+  "upgrade": false,
+  "verifier": "c89861725a535732596140f4ab9762dedb0a6366",
+  "version": "night13_results_v1"
+}
