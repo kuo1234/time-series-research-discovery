@@ -313,6 +313,18 @@ def localization():
         assert int(r['missing'])==sum(int(r[k]) for k in ('hidden','selected','blocked','exhausted'))
         assert int(r['blocked'])==sum(int(r['blocked_'+k]) for k in ('single','other','normal'))
     assert allrow['selected']==marks['context.5','ink_g3_r0']['new_single']
+    files = int(allrow['n'])-int(next(r['n'] for r in rows if r['group']=='zero'))
+    assert files==21
+    grid = [r for r in vm.rows(d,'window_grid') if r['panel']=='U350' and r['arm']=='ink_g3_r0']
+    for windows,found,visible,hit in [(1,19,78,19),(3,20,260,56),(5,20,412,92)]:
+        policy = f'context.{windows}'
+        m = marks[policy,'ink_g3_r0']
+        slots = [r for r in grid if r['policy']==policy]
+        assert len(slots)==windows and int(m['new_single_files'])==found<=files
+        assert sum(int(r['visible']) for r in slots)==visible
+        assert sum(int(r['dense_windows'])+int(r['isolated_windows']) for r in slots)==hit
+        assert all(int(r['dense_zero'])==0 and r['isolated_hit']==r['isolated_windows'] for r in slots)
+        assert int(m['sent'])==350*windows*5
     for name,policy,a in [('mix','outside','mix'),('peaks3','batch','peaks_3'),('dynamic','dynamic','dynamic')]:
         assert allrow[name+'_single']==marks[policy,a]['new_single']
         assert allrow[name+'_sent']==marks[policy,a]['sent']
@@ -398,11 +410,23 @@ def decisions(rank,table):
             check(a+'_stable_'+b,min(float(ci[a,b]['lo']),float(ci[a,b]['equal']),
                   float(loo[a,b]['loo_min']))>0)
     check('P1_position',float(ci['P1_CORE','P1_RANDOM']['mean'])>0)
+    key = 'P1_CORE','P1_RANDOM'
+    check('P1_position_stability',min(float(ci[key]['lo']),float(ci[key]['equal']),float(loo[key]['loo_min']))>0)
     primary, = [r for r in vm.rows(ROOT/'marks/tables','source_ci')
                 if (*vm.key(r),r['reference'])==vm.PRIMARY and r['metric']=='new_single']
     check('context.5_stability',all(float(primary[k])>0 for k in ('low','equal_source','loo_min')))
     spacing, = read(ROOT/'spacing.csv')
     check('spacing_stability',all(float(spacing[k])>0 for k in ('lo','equal','loo_min')))
+    d = ROOT/'marks/tables'
+    marks = {vm.key(r)[1:]:r for r in vm.rows(d,'marks') if r['panel']=='U350'}
+    for name,policy,a,b in [('mix','matched','mix','S'),('dynamic','equal.dynamic.mix','dynamic','mix'),
+                            ('peaks_3','batch','peaks_3','fixed')]:
+        x,y = marks[policy,a],marks[policy,b]
+        assert x['sent']==y['sent'] and int(x['new_single'])<int(y['new_single'])
+        check(name,False)
+    clean, = [r for r in vm.rows(d,'clean') if vm.key(r)==('CLEAN16','dynamic','calibrated')]
+    assert int(clean['active'])==9
+    check('calibrated',False)
     for name in ('CPU','preflight','native','get_metrics'):
         check(name,True)
     assert flags['context.5']=='PASS' and flags['P3_REAL']=='NOT_RUN'
@@ -414,6 +438,9 @@ def decisions(rank,table):
                           for name in ('source_ci','leave_out'))
     veto,all_ok = True,all(flags['J14_'+k]=='PASS' for k in ('70','AP','standard'))
     for mode in ('Bi','CAP240'):
+        for a,b in [('P0_KEEP','C_JOINT'),('J14_KEEP','J14')]:
+            assert int(table[mode,'a0.1',a,b]['delta_empty'])>0
+            check(a,False)
         for metric in ('point_f1','one_f1','author_f1'):
             r = fixed_ci[mode,metric]
             check('J14_'+mode+'_stable_'+metric,min(float(r['lo']),float(r['equal_delta']),
