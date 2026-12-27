@@ -5,7 +5,7 @@ import sys
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
-from verify_public import check_rank, movement, safe, checksums
+from verify_public import check_rank, movement, safe, checksums, implementation, sha
 
 
 class Public(unittest.TestCase):
@@ -37,3 +37,14 @@ class Public(unittest.TestCase):
             (root/'b').touch()
             with self.assertRaises(AssertionError):
                 checksums(root)
+
+    def test_nested_implementation(self):
+        with TemporaryDirectory() as d:
+            root=Path(d)
+            (root/'alarm').mkdir()
+            (root/'alarm'/'a.py').write_bytes(b'pass')
+            files={'alarm/a.py':sha(root/'alarm'/'a.py')}
+            implementation(root,files)
+            for bad in ({},dict(files,extra=''),{'../a.py':''},{'alarm/a.py':'wrong'}):
+                with self.assertRaises(AssertionError):
+                    implementation(root,bad)

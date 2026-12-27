@@ -89,6 +89,17 @@ def verify_files(base,files):
         assert actual==h,name
 
 
+def implementation(base,files):
+    # Nested marks, alarm and GPU modules belong to the same versioned tree.
+    actual = {p.relative_to(base).as_posix():sha(p) for p in base.rglob('*')
+              if p.suffix in ('.py','.sh') and p.is_file() and not p.is_symlink()}
+    assert actual==files
+    if base!=ROOT and base==CODE:
+        for name,h in files.items():
+            if name=='verify_public.py' or name.startswith('gpu/'):
+                assert sha(ROOT/name)==h
+
+
 def commitments(m):
     cfg = meta(ROOT/'config.json')
     f,s = (meta(ROOT/x) for x in ('freeze_public.json','seal_public.json'))
@@ -122,6 +133,7 @@ def commitments(m):
 
 
 def movement(root):
+    assert sha(root/'movement.json')=='a0cb2cdb3e51bff09b3b3a99a5b91440893f6acd151a140a90a2f70a4e5f8fdb'
     verify_files(root,meta(root/'movement.json')['files'])
     act = read(root/'activation.csv')
     groups = {(r['arm'],r['panel']):r for r in act}
@@ -158,6 +170,7 @@ def check_rank(r):
 def ranking(cfg,arms):
     rec = meta(ROOT/'rank_receipt.json')
     assert rec['pin']==BOOK and rec['n']==7700 and rec['quick_seconds']>0
+    assert rec['quick']=='e32661fdfff59eca4170ae2110957e95254da6b36380ec2c642afad4273ec364'
     verify_files(CODE,{'rank14.py':rec['driver'],'summary14.py':rec['code']})
     verify_files(ROOT,rec['files'])
     rows = read(ROOT/'ranking.csv')
@@ -225,7 +238,26 @@ def ranking(cfg,arms):
     assert set(sources)==(set(arms)|{'N0'})-{'LOCAL'}
     for a,items in sources.items():
         assert sum(int(r['n']) for r in items)==350
-        same(sum(float(r['contribution']) for r in items),value(a,'VUS-PR')-value('LOCAL','VUS-PR'))
+        delta = value(a,'VUS-PR')-value('LOCAL','VUS-PR')
+        same(sum(float(r['contribution']) for r in items),delta)
+        same(sum(float(r['absolute'])*int(r['n']) for r in items)/350,value(a,'VUS-PR'))
+        for r in items:
+            same(float(r['delta'])*int(r['n'])/350,r['contribution'])
+            same((delta-float(r['contribution']))*350/(350-int(r['n'])),r['drop'])
+    factorial = read(ROOT/'factorial.csv')
+    assert len(factorial)==15
+    for k in metrics:
+        def diff(a,b):
+            return value(a,k)-value(b,k)
+        expected = dict(file_same_span=diff('P1_FILE_S','P1_CORE'),
+                        band_change_span=diff('P1_BAND_CAP','P1_CORE'),
+                        span_context_interaction=diff('P1_CAP','P1_FILE_S')-diff('P1_BAND_CAP','P1_CORE'),
+                        old_short_interaction=diff('J_STRONG','P1_CORE')-diff('LOCAL_STRONG','LOCAL'),
+                        mix_interaction=diff('J14','P1_CORE')-diff('LOCAL_MIX','LOCAL'))
+        for row in factorial:
+            if row['metric']==k:
+                same(expected.pop(row['arm']),row['mean'])
+        assert not expected
     oracle = [float(r['vus']) for r in read(ROOT/'oracle.csv') if r['panel']=='U350']
     assert len(oracle)==3 and oracle==sorted(oracle) and oracle[0]>=value('P1_CORE','VUS-PR')
     return rank
@@ -246,6 +278,7 @@ def localization():
     assert all(int(marks['batch',a]['sent'])==8750 for a in vm.BATCH)
     assert sum(int(r['sent']) for r in read(ROOT/'length.csv')
                if r['panel']=='U350' and r['arm']=='calibrated')==int(marks['dynamic','calibrated']['sent'])
+    assert sha(ROOT/'attrition.csv')=='b122741b0ba26b5d688e10263f2429f9406d21c2105ae4265c5df3f53547dd15'
     rows = read(ROOT/'attrition.csv')
     allrow, = [r for r in rows if r['group']=='all']
     for key in (allrow.keys()-COMMON-{'group'})|{'n'}:
@@ -280,13 +313,21 @@ def alarm(m,marks):
 
 
 def decisions(rank,table):
-    flags = {r['arm']:r['status'] for r in read(ROOT/'failures.csv')}
+    ledger = read(ROOT/'failures.csv')
+    flags = {r['arm']:r['status'] for r in ledger}
+    assert len(flags)==len(ledger) and set(flags.values())<={'PASS','FAIL','NOT_RUN','UNAVAILABLE'}
+    ci,loo = ({(r['arm'],r['reference']):r for r in read(ROOT/name) if r['metric']=='VUS-PR'}
+              for name in ('source_ci.csv','leave_out.csv'))
     def check(arm,passed):
         assert flags[arm]==('PASS' if passed else 'FAIL'),arm
     for a in ('P1_CORE','J14'):
         check(a+'_70',float(rank[a]['vus'])>=.70)
         for field in ('AP','standard'):
             check(a+'_'+field,float(rank[a][field])>=float(rank['LOCAL'][field]))
+        for b in ('LOCAL','W2','R7'):
+            check(a+'_stable_'+b,min(float(ci[a,b]['lo']),float(ci[a,b]['equal']),
+                  float(loo[a,b]['loo_min']))>0)
+    check('P1_position',float(ci['P1_CORE','P1_RANDOM']['mean'])>0)
     assert flags['context.5']=='PASS' and flags['P3_REAL']=='NOT_RUN'
     assert flags['P3_SYNTHETIC']==meta(ROOT/'gpu/receipt.json')['status']
     assert flags['UNSEEN']=='NOT_RUN' and flags['ViT4TS']=='UNAVAILABLE'
@@ -320,7 +361,7 @@ def main():
     m = meta(ROOT/'manifest.json')
     cfg,arms = commitments(m)
     movement(ROOT)
-    verify_files(CODE,m['implementation'])
+    implementation(CODE,m['implementation'])
     for path,h in m['tables'].items():
         p = ROOT/path
         assert p.is_file() and not p.is_symlink() and sha(p)==h['sha256']
