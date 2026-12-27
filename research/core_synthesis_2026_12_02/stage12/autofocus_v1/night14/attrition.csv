@@ -1,0 +1,5 @@
+panel,arm,reference,mode,policy,status,group,missing,hidden,selected,exhausted,blocked,blocked_single,blocked_normal,blocked_other,blocked_tie,n,free25,marks,normal,hit_files,mix_sent,mix_single,mix_shared,mix_only,dynamic_sent,dynamic_single,dynamic_shared,dynamic_only,peaks3_sent,peaks3_single,peaks3_shared,peaks3_only
+U350,ink_g3_r0,M2,P2,context.5,diagnostic,all,10224,9812,268,108,36,9,26,1,0,350,453,8750,7827,20,8750,122,17,105,74651,147,14,133,8750,40,8,32
+U350,ink_g3_r0,M2,P2,context.5,diagnostic,zero,0,0,0,0,0,0,0,0,0,329,0,8225,7611,0,8225,0,0,0,73155,0,0,0,8523,0,0,0
+U350,ink_g3_r0,M2,P2,context.5,diagnostic,one_to_25,3,1,2,0,0,0,0,0,0,3,3,75,73,2,75,1,1,0,818,0,0,0,99,0,0,0
+U350,ink_g3_r0,M2,P2,context.5,diagnostic,over_25,10221,9811,266,108,36,9,26,1,0,18,450,450,143,18,450,121,16,105,678,147,14,133,128,40,8,32
