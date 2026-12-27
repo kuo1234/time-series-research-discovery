@@ -24,11 +24,14 @@ bash run.sh movement14.py "$BOOK"
 bash run.sh attrition14.py "$BOOK"
 bash run.sh visibility14.py "$BOOK"
 bash run.sh summary14.py "$BOOK" "$QUICK"
+bash run.sh concordance14.py "$BOOK" "$NATIVE_RECEIPT"
 ```
 
 5. `summary14.py` 在 7,700 筆原生、350 份快算和位移收據齊備後才可執行。`MOVEMENT` 釘選本次私有位移收據；新一輪必須另記該次摘要。開標後增加 `attrition14.py` 追蹤原選點的第一個排除原因，沒有新增預測臂。`marks/marks14.py` 和 `alarm/alarm14.py` 擴充簡版的彙總，分別驗收等額和同事件前後交集。定位與警報各有獨立的標準庫驗證器。
 
 6. 開標後的 `visibility14.py` 依封存遮罩拆分長件內部，並比較同窗相鄰兩個單點。`long_visibility` 的 points 是各階段排除或保留的內部點數，events 將整件歸給其內部到達最遠的階段。`shared_pairs` 的 one 表示至少一個原位命中，both 表示兩個都原位命中。相鄰配對可能共用單點，不加總為獨立事件。`spacing` 的來源整群重抽以每檔單點數差為觀測，沒有把配對當作額外樣本。
+
+7. `concordance14.py` 用上一步彙總的原生收據，核對同一檔的 VUS-PR、AP、Standard-F1 方向是否一致。這是開標後補充分析。`tolerance=0` 依未捨入數值，`1e-9` 將絕對差不超過容差的列計為平手；兩者的十分位貢獻都採原差值。
 
 ## 表格口徑
 

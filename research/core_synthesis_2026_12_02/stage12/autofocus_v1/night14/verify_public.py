@@ -267,6 +267,28 @@ def ranking(cfg,arms):
     return rank
 
 
+def concordance(rank):
+    rows = read(ROOT/'concordance.csv')
+    pairs = [('J14','LOCAL'),('J14','P1_CORE'),('P1_CORE','LOCAL')]
+    groups = {(r['arm'],r['reference']):r for r in read(ROOT/'rank_groups.csv') if r['panel']=='U350'}
+    assert len(rows)==6
+    for a,b in pairs:
+        strict,limited = [r for r in rows if (r['arm'],r['reference'])==(a,b)]
+        assert float(strict['tolerance'])==0 and float(limited['tolerance'])==1e-9
+        for r in (strict,limited):
+            assert int(r['n'])==350 and int(r['decile_n'])==35
+            same(sum(float(r[k]) for k in ('top_decile','middle','bottom_decile')),
+                 float(rank[a]['vus'])-float(rank[b]['vus']))
+            for k in ('vus','AP','standard'):
+                assert sum(int(r[k+'_'+s]) for s in ('positive','negative','tie'))==350
+                assert int(r['all_up'])<=int(r[k+'_positive']) and int(r['all_down'])<=int(r[k+'_negative'])
+                assert int(limited[k+'_tie'])>=int(strict[k+'_tie'])
+            assert int(r['all_up'])+int(r['up_but_hurt'])<=int(r['vus_positive'])
+            assert int(r['all_up'])<=int(r['no_drop'])<=350-int(r['all_down'])
+        if (a,b) in groups:
+            assert strict['vus_positive']==groups[a,b]['wins'] and strict['vus_negative']==groups[a,b]['losses']
+
+
 def localization():
     sys.path.insert(0,str(CODE/'marks'))
     import verify_marks as vm
@@ -405,6 +427,10 @@ def main():
         checksums(ROOT)
     m = meta(ROOT/'manifest.json')
     cfg,arms = commitments(m)
+    for field in ('aggregate_receipts','summary_documents'):
+        for name,h in m[field].items():
+            assert not Path(name).is_absolute() and '..' not in Path(name).parts
+            assert sha(ROOT/name)==h,name
     movement(ROOT)
     implementation(CODE,m['implementation'])
     for path,h in m['tables'].items():
@@ -413,6 +439,7 @@ def main():
         assert scan(p)==h['rows'],path
     assert set(m['tables'])=={p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*.csv*')}
     rank = ranking(cfg,arms)
+    concordance(rank)
     marks = localization()
     table = alarm(m,marks)
     visibility(table,marks)
