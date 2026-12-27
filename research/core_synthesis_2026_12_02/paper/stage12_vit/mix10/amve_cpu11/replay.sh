@@ -19,6 +19,8 @@ python3 -IBu reserve_score.py "$work"
 python3 -IBu bounds.py "$work"
 python3 -IBu sensitivity.py "$work"
 python3 -IBu fixed.py "$work"
+python3 -IBu sparse.py "$work"
+python3 -IBu sparse_score.py "$work"
 python3 -IBu integrity.py "$work"
 python3 -IBu chart.py
 python3 -IB verify.py

@@ -124,6 +124,18 @@ def audit():
     for r in rows("exchange_recheck"):
         if r["panel"] in MAIN:
             assert r in rows(r["panel"]+"_exchange")
+    low=rows("sparse")
+    assert len(low)==4*6*7
+    assert len({(r["panel"],r["per128"],r["method"]) for r in low})==len(low)
+    for r in low:
+        assert int(r["clean"])==4096-32*int(r["per128"])
+        assert int(r["sent"])<=int(r["K"])
+        assert r["old_hash"]==r["kept_hash"]
+        assert int(r["sent"])==sum(int(r[k]) for k in ("normal","repeat","spill","long","short"))
+        if r["method"].endswith("paid"):
+            assert r["sent"]==r["K"]
+        if int(r["per128"])==0:
+            assert int(r["sent"])==int(r["normal"]) and int(r["normal5"])==5*int(r["normal"])
     b,a=base["fresh"]
     target=next(r for r in rows("fresh_intervals") if r["metric"]=="long")
     criteria=dict(repeat=int(a["repeat"])<int(b["repeat"]) and
