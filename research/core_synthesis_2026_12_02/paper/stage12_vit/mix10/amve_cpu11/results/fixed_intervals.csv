@@ -1,0 +1,577 @@
+method,panel,metric,delta,low,high,min_drop_family,max_drop_family,block_deltas,root_up,root_down
+primary,prior,long,1234,1098.0,1373.0,952,1221,305 312 299 318,298,28
+primary,prior,short,3,-4.0,10.0,1,5,3 1 0 -1,4,1
+primary,prior,single,0,0.0,0.0,0,0,0 0 0 0,0,0
+primary,prior,normal,1,0.0,3.0,0,1,0 0 0 1,1,0
+primary,prior,normal5,5,0.0,15.0,0,5,0 0 0 5,1,0
+primary,prior,silent,0,0.0,0.0,0,0,0 0 0 0,0,0
+primary,prior,sent,0,-222.0,229.0,-282,345,0 0 0 0,194,206
+primary,prior,repeat,-1238,-1394.0,-1085.0,-1238,-882,-308 -313 -299 -318,0,243
+primary,prior,clean_active,0,0.0,0.0,0,0,0 0 0 0,0,0
+area,prior,long,1239,1110.0,1369.0,965,1234,308 313 299 319,330,25
+area,prior,short,-2,-6.0,0.0,-2,0,0 0 0 -2,0,1
+area,prior,single,0,0.0,0.0,0,0,0 0 0 0,0,0
+area,prior,normal,0,0.0,0.0,0,0,0 0 0 0,0,0
+area,prior,normal5,0,0.0,0.0,0,0,0 0 0 0,0,0
+area,prior,silent,0,0.0,0.0,0,0,0 0 0 0,0,0
+area,prior,sent,0,-214.02499999999998,218.0,-274,353,0 0 0 0,209,203
+area,prior,repeat,-1237,-1393.0,-1084.0,-1237,-881,-308 -313 -299 -317,0,243
+area,prior,clean_active,0,0.0,0.0,0,0,0 0 0 0,0,0
+weaker,prior,long,1239,1109.0,1369.0249999999996,960,1235,308 313 299 319,329,29
+weaker,prior,short,-2,-6.0,0.0,-2,0,0 0 0 -2,0,1
+weaker,prior,single,0,0.0,0.0,0,0,0 0 0 0,0,0
+weaker,prior,normal,0,0.0,0.0,0,0,0 0 0 0,0,0
+weaker,prior,normal5,0,0.0,0.0,0,0,0 0 0 0,0,0
+weaker,prior,silent,0,0.0,0.0,0,0,0 0 0 0,0,0
+weaker,prior,sent,0,-214.0,219.0,-279,354,0 0 0 0,211,205
+weaker,prior,repeat,-1237,-1393.0,-1084.0,-1237,-881,-308 -313 -299 -317,0,243
+weaker,prior,clean_active,0,0.0,0.0,0,0,0 0 0 0,0,0
+stronger,prior,long,1234,1097.0,1374.0,952,1224,305 312 299 318,293,25
+stronger,prior,short,3,-4.0,10.0,1,5,3 1 0 -1,4,1
+stronger,prior,single,0,0.0,0.0,0,0,0 0 0 0,0,0
+stronger,prior,normal,1,0.0,3.0,0,1,0 0 0 1,1,0
+stronger,prior,normal5,5,0.0,15.0,0,5,0 0 0 5,1,0
+stronger,prior,silent,0,0.0,0.0,0,0,0 0 0 0,0,0
+stronger,prior,sent,0,-223.0,228.0,-282,348,0 0 0 0,192,207
+stronger,prior,repeat,-1238,-1394.0,-1085.0,-1238,-882,-308 -313 -299 -318,0,243
+stronger,prior,clean_active,0,0.0,0.0,0,0,0 0 0 0,0,0
+primary,fresh,long,1233,1103.0,1372.0,956,1220,297 318 296 322,318,26
+primary,fresh,short,4,1.0,8.0,2,4,1 0 1 2,4,0
+primary,fresh,single,0,0.0,0.0,0,0,0 0 0 0,0,0
+primary,fresh,normal,0,0.0,0.0,0,0,0 0 0 0,0,0
+primary,fresh,normal5,0,0.0,0.0,0,0,0 0 0 0,0,0
+primary,fresh,silent,0,0.0,0.0,0,0,0 0 0 0,0,0
+primary,fresh,sent,0,-220.0,225.02499999999964,-276,334,0 0 0 0,199,195
+primary,fresh,repeat,-1237,-1393.0,-1086.0,-1237,-875,-298 -318 -297 -324,0,239
+primary,fresh,clean_active,0,0.0,0.0,0,0,0 0 0 0,0,0
+area,fresh,long,1235,1105.0,1369.0,960,1232,298 318 297 322,338,24
+area,fresh,short,0,0.0,0.0,0,0,0 0 0 0,0,0
+area,fresh,single,0,0.0,0.0,0,0,0 0 0 0,0,0
+area,fresh,normal,1,0.0,3.0,0,1,0 0 0 1,1,0
+area,fresh,normal5,5,0.0,15.0,0,5,0 0 0 5,1,0
+area,fresh,silent,0,0.0,0.0,0,0,0 0 0 0,0,0
+area,fresh,sent,0,-216.0,221.0,-274,342,0 0 0 0,208,191
+area,fresh,repeat,-1236,-1391.0,-1085.0,-1236,-875,-298 -318 -297 -323,0,239
+area,fresh,clean_active,0,0.0,0.0,0,0,0 0 0 0,0,0
+weaker,fresh,long,1234,1106.0,1366.0,958,1218,298 318 297 321,334,24
+weaker,fresh,short,0,0.0,0.0,0,0,0 0 0 0,0,0
+weaker,fresh,single,0,0.0,0.0,0,0,0 0 0 0,0,0
+weaker,fresh,normal,1,0.0,3.0,0,1,0 0 0 1,1,0
+weaker,fresh,normal5,5,0.0,15.0,0,5,0 0 0 5,1,0
+weaker,fresh,silent,0,0.0,0.0,0,0,0 0 0 0,0,0
+weaker,fresh,sent,0,-212.0,218.0,-275,331,0 0 0 0,210,192
+weaker,fresh,repeat,-1235,-1390.0,-1084.0,-1235,-874,-298 -318 -297 -322,0,239
+weaker,fresh,clean_active,0,0.0,0.0,0,0,0 0 0 0,0,0
+stronger,fresh,long,1233,1103.0,1371.0,958,1220,297 318 296 322,317,23
+stronger,fresh,short,4,1.0,8.0,2,4,1 0 1 2,4,0
+stronger,fresh,single,0,0.0,0.0,0,0,0 0 0 0,0,0
+stronger,fresh,normal,0,0.0,0.0,0,0,0 0 0 0,0,0
+stronger,fresh,normal5,0,0.0,0.0,0,0,0 0 0 0,0,0
+stronger,fresh,silent,0,0.0,0.0,0,0,0 0 0 0,0,0
+stronger,fresh,sent,0,-220.02499999999998,226.0,-274,330,0 0 0 0,195,196
+stronger,fresh,repeat,-1237,-1393.0,-1086.0,-1237,-875,-298 -318 -297 -324,0,239
+stronger,fresh,clean_active,0,0.0,0.0,0,0,0 0 0 0,0,0
+primary,gain,long,319,236.0,405.02499999999964,211,322,319,79,14
+primary,gain,short,-1,-5.0,2.0,-2,1,-1,1,2
+primary,gain,single,0,0.0,0.0,0,0,0,0,0
+primary,gain,normal,0,-7.0,6.0,-4,4,0,4,2
+primary,gain,normal5,0,-35.0,30.0,-20,20,0,4,2
+primary,gain,silent,-2,-5.0,0.0,-2,0,-2,0,2
+primary,gain,sent,0,-154.0,149.0,-112,156,0,60,40
+primary,gain,repeat,-318,-416.0,-228.0,-318,-171,-318,0,45
+primary,gain,clean_active,-3,-7.0,0.0,-3,0,-3,0,3
+area,gain,long,319,239.0,404.0,220,323,319,78,11
+area,gain,short,-1,-3.0,0.0,-1,0,-1,0,1
+area,gain,single,0,0.0,0.0,0,0,0,0,0
+area,gain,normal,-4,-10.0,0.0,-4,0,-4,0,2
+area,gain,normal5,-20,-50.0,0.0,-20,0,-20,0,2
+area,gain,silent,-1,-3.0,0.0,-1,0,-1,0,1
+area,gain,sent,0,-151.0,149.0,-99,156,0,64,40
+area,gain,repeat,-314,-411.0,-223.0,-316,-167,-314,1,45
+area,gain,clean_active,-2,-5.0,0.0,-2,0,-2,0,2
+weaker,gain,long,322,243.0,404.0,220,327,322,82,12
+weaker,gain,short,-1,-3.0,0.0,-1,0,-1,0,1
+weaker,gain,single,0,0.0,0.0,0,0,0,0,0
+weaker,gain,normal,-4,-11.0,1.0,-5,1,-4,1,3
+weaker,gain,normal5,-20,-55.0,5.0,-25,5,-20,1,3
+weaker,gain,silent,-2,-5.0,0.0,-2,0,-2,0,2
+weaker,gain,sent,0,-151.02499999999998,148.0,-103,158,0,64,41
+weaker,gain,repeat,-317,-415.0,-227.0,-317,-170,-317,0,45
+weaker,gain,clean_active,-3,-7.0,0.0,-3,0,-3,0,3
+stronger,gain,long,321,236.0,411.0,214,321,321,73,11
+stronger,gain,short,-1,-5.0,2.0,-2,1,-1,1,2
+stronger,gain,single,0,0.0,0.0,0,0,0,0,0
+stronger,gain,normal,-3,-10.0,3.0,-5,2,-3,2,3
+stronger,gain,normal5,-15,-50.0,15.0,-25,10,-15,2,3
+stronger,gain,silent,-2,-5.0,0.0,-2,0,-2,0,2
+stronger,gain,sent,0,-155.0,151.0,-109,154,0,58,40
+stronger,gain,repeat,-317,-415.0,-226.0,-318,-170,-317,1,45
+stronger,gain,clean_active,-3,-7.0,0.0,-3,0,-3,0,3
+primary,wide,long,319,248.0,391.0,250,317,319,77,18
+primary,wide,short,4,-1.0,11.0,2,5,4,3,1
+primary,wide,single,0,0.0,0.0,0,0,0,0,0
+primary,wide,normal,-10,-23.0,-1.0,-10,0,-10,1,6
+primary,wide,normal5,-50,-115.0,-5.0,-50,0,-50,1,6
+primary,wide,silent,0,0.0,0.0,0,0,0,0,0
+primary,wide,sent,0,-113.0,108.0,-50,105,0,55,48
+primary,wide,repeat,-313,-378.0,-253.0,-313,-204,-313,0,86
+primary,wide,clean_active,-4,-8.0,-1.0,-4,0,-4,0,4
+area,wide,long,309,242.0,377.0,246,322,309,83,13
+area,wide,short,-3,-10.0,2.0,-4,-1,-3,1,2
+area,wide,single,0,0.0,0.0,0,0,0,0,0
+area,wide,normal,-9,-22.024999999999977,0.0,-10,1,-9,2,6
+area,wide,normal5,-45,-110.12499999999989,0.0,-50,5,-45,2,6
+area,wide,silent,0,0.0,0.0,0,0,0,0,0
+area,wide,sent,0,-111.0,105.02499999999964,-47,124,0,56,49
+area,wide,repeat,-297,-361.0,-237.0,-298,-188,-297,2,84
+area,wide,clean_active,-3,-8.0,1.0,-3,0,-3,1,4
+weaker,wide,long,319,254.0,386.0,248,326,319,80,14
+weaker,wide,short,-2,-9.0,4.0,-3,0,-2,2,2
+weaker,wide,single,0,0.0,0.0,0,0,0,0,0
+weaker,wide,normal,-8,-22.0,2.0,-9,2,-8,3,6
+weaker,wide,normal5,-40,-110.0,10.0,-45,10,-40,3,6
+weaker,wide,silent,0,0.0,0.0,0,0,0,0,0
+weaker,wide,sent,0,-108.0,106.0,-55,115,0,59,48
+weaker,wide,repeat,-309,-373.0,-249.97500000000036,-309,-202,-309,0,86
+weaker,wide,clean_active,-4,-8.0,-1.0,-4,0,-4,0,4
+stronger,wide,long,312,241.0,384.0,250,313,312,76,13
+stronger,wide,short,3,-4.0,10.0,1,5,3,3,1
+stronger,wide,single,0,0.0,0.0,0,0,0,0,0
+stronger,wide,normal,-10,-23.0,-1.0,-10,0,-10,1,6
+stronger,wide,normal5,-50,-115.0,-5.0,-50,0,-50,1,6
+stronger,wide,silent,0,0.0,0.0,0,0,0,0,0
+stronger,wide,sent,0,-113.0,110.0,-48,108,0,51,52
+stronger,wide,repeat,-305,-369.0,-246.0,-305,-196,-305,0,86
+stronger,wide,clean_active,-4,-8.0,-1.0,-4,0,-4,0,4
+primary,echo,long,301,222.0,383.0,201,311,301,79,16
+primary,echo,short,0,-4.0,4.0,-1,2,0,2,2
+primary,echo,single,0,0.0,0.0,0,0,0,0,0
+primary,echo,normal,20,9.0,32.0,11,20,20,20,3
+primary,echo,normal5,100,45.0,160.0,55,100,100,20,3
+primary,echo,silent,2,-3.0,7.0,-1,4,2,4,2
+primary,echo,sent,0,-153.0,149.0,-110,160,0,67,39
+primary,echo,repeat,-321,-422.0,-228.0,-324,-173,-321,2,46
+primary,echo,clean_active,2,-3.0,7.0,-1,4,2,4,2
+area,echo,long,326,246.0,410.0,224,332,326,80,12
+area,echo,short,0,-3.0,3.0,-1,1,0,1,1
+area,echo,single,0,0.0,0.0,0,0,0,0,0
+area,echo,normal,-4,-10.0,0.0,-4,0,-4,0,2
+area,echo,normal5,-20,-50.0,0.0,-20,0,-20,0,2
+area,echo,silent,-1,-3.0,0.0,-1,0,-1,0,1
+area,echo,sent,0,-154.0,151.0,-103,159,0,67,40
+area,echo,repeat,-322,-422.0,-230.0,-323,-174,-322,1,46
+area,echo,clean_active,-2,-5.0,0.0,-2,0,-2,0,2
+weaker,echo,long,326,249.0,408.0,227,333,326,85,15
+weaker,echo,short,-1,-5.0,2.0,-2,1,-1,1,2
+weaker,echo,single,0,0.0,0.0,0,0,0,0,0
+weaker,echo,normal,-2,-7.0,2.0,-2,0,-2,1,2
+weaker,echo,normal5,-10,-35.0,10.0,-10,0,-10,1,2
+weaker,echo,silent,-1,-3.0,0.0,-1,0,-1,0,1
+weaker,echo,sent,0,-152.0,149.0,-100,159,0,68,39
+weaker,echo,repeat,-323,-423.0,-231.0,-323,-175,-323,0,46
+weaker,echo,clean_active,-2,-5.0,0.0,-2,0,-2,0,2
+stronger,echo,long,307,226.0,392.0,204,316,307,74,14
+stronger,echo,short,0,-4.0,4.0,-1,2,0,2,2
+stronger,echo,single,0,0.0,0.0,0,0,0,0,0
+stronger,echo,normal,15,5.0,26.0,6,17,15,16,3
+stronger,echo,normal5,75,25.0,130.0,30,85,75,16,3
+stronger,echo,silent,2,-3.0,7.0,-1,4,2,4,2
+stronger,echo,sent,0,-154.0,151.02499999999964,-113,161,0,64,40
+stronger,echo,repeat,-322,-423.0,-230.0,-324,-174,-322,1,46
+stronger,echo,clean_active,2,-3.0,7.0,-1,4,2,4,2
+primary,reverse,long,-225,-316.0,-139.0,-263,-121,-225,24,49
+primary,reverse,short,-1,-6.0,4.0,-3,2,-1,3,4
+primary,reverse,single,0,0.0,0.0,0,0,0,0,0
+primary,reverse,normal,381,288.0,485.0,179,373,381,88,1
+primary,reverse,normal5,1903,1439.0,2422.0,894,1863,1903,88,1
+primary,reverse,silent,85,59.0,115.0,32,85,85,46,1
+primary,reverse,sent,0,-169.0,176.0,-242,134,0,60,42
+primary,reverse,repeat,-155,-212.0,-105.0,-157,-57,-155,1,43
+primary,reverse,clean_active,105,77.0,136.0,52,102,105,57,1
+area,reverse,long,166,79.0,256.0,58,219,166,66,38
+area,reverse,short,-4,-8.0,-1.0,-4,-1,-4,0,4
+area,reverse,single,0,0.0,0.0,0,0,0,0,0
+area,reverse,normal,-4,-9.0,0.0,-4,0,-4,0,3
+area,reverse,normal5,-20,-45.0,0.0,-20,0,-20,0,3
+area,reverse,silent,-2,-5.0,0.0,-2,0,-2,0,2
+area,reverse,sent,0,-126.0,126.0,-108,159,0,63,44
+area,reverse,repeat,-158,-215.0,-108.0,-158,-59,-158,0,43
+area,reverse,clean_active,-3,-7.0,0.0,-3,0,-3,0,3
+weaker,reverse,long,-103,-191.0,-20.0,-149,-20,-103,58,44
+weaker,reverse,short,2,-4.0,9.0,-2,4,2,4,3
+weaker,reverse,single,0,0.0,0.0,0,0,0,0,0
+weaker,reverse,normal,255,178.0,340.0,80,255,255,55,0
+weaker,reverse,normal5,1270,889.0,1690.0,399,1270,1270,56,0
+weaker,reverse,silent,5,1.0,10.0,2,5,5,5,0
+weaker,reverse,sent,0,-156.02499999999998,161.0,-225,139,0,66,46
+weaker,reverse,repeat,-154,-211.0,-104.0,-157,-56,-154,2,43
+weaker,reverse,clean_active,10,3.0,18.0,4,10,10,10,1
+stronger,reverse,long,158,72.0,247.0,47,212,158,66,38
+stronger,reverse,short,-4,-8.0,-1.0,-4,-1,-4,0,4
+stronger,reverse,single,0,0.0,0.0,0,0,0,0,0
+stronger,reverse,normal,4,-3.0,11.0,-1,6,4,6,2
+stronger,reverse,normal5,20,-15.0,55.0,-5,30,20,6,2
+stronger,reverse,silent,0,-4.0,4.0,-2,2,0,2,2
+stronger,reverse,sent,0,-128.0,127.0,-116,158,0,63,44
+stronger,reverse,repeat,-158,-215.0,-108.0,-158,-59,-158,0,43
+stronger,reverse,clean_active,-1,-5.0,3.0,-3,2,-1,2,3
+primary,twins,long,440,374.0,506.0,353,454,440,110,11
+primary,twins,short,0,0.0,0.0,0,0,0,0,0
+primary,twins,single,0,0.0,0.0,0,0,0,0,0
+primary,twins,normal,0,0.0,0.0,0,0,0,0,0
+primary,twins,normal5,0,0.0,0.0,0,0,0,0,0
+primary,twins,silent,0,0.0,0.0,0,0,0,0,0
+primary,twins,sent,0,-192.0,179.0,-67,306,0,92,30
+primary,twins,repeat,-440,-590.0,-299.97500000000036,-440,-148,-440,0,49
+primary,twins,clean_active,0,0.0,0.0,0,0,0,0,0
+area,twins,long,440,374.0,507.0,348,459,440,111,13
+area,twins,short,0,0.0,0.0,0,0,0,0,0
+area,twins,single,0,0.0,0.0,0,0,0,0,0
+area,twins,normal,0,0.0,0.0,0,0,0,0,0
+area,twins,normal5,0,0.0,0.0,0,0,0,0,0
+area,twins,silent,0,0.0,0.0,0,0,0,0,0
+area,twins,sent,0,-194.0,184.0,-72,311,0,95,28
+area,twins,repeat,-440,-590.0,-299.97500000000036,-440,-148,-440,0,49
+area,twins,clean_active,0,0.0,0.0,0,0,0,0,0
+weaker,twins,long,440,374.0,507.0,348,459,440,111,13
+weaker,twins,short,0,0.0,0.0,0,0,0,0,0
+weaker,twins,single,0,0.0,0.0,0,0,0,0,0
+weaker,twins,normal,0,0.0,0.0,0,0,0,0,0
+weaker,twins,normal5,0,0.0,0.0,0,0,0,0,0
+weaker,twins,silent,0,0.0,0.0,0,0,0,0,0
+weaker,twins,sent,0,-194.0,184.0,-72,311,0,95,28
+weaker,twins,repeat,-440,-590.0,-299.97500000000036,-440,-148,-440,0,49
+weaker,twins,clean_active,0,0.0,0.0,0,0,0,0,0
+stronger,twins,long,440,374.0,506.0,353,454,440,110,11
+stronger,twins,short,0,0.0,0.0,0,0,0,0,0
+stronger,twins,single,0,0.0,0.0,0,0,0,0,0
+stronger,twins,normal,0,0.0,0.0,0,0,0,0,0
+stronger,twins,normal5,0,0.0,0.0,0,0,0,0,0
+stronger,twins,silent,0,0.0,0.0,0,0,0,0,0
+stronger,twins,sent,0,-192.0,179.0,-67,306,0,92,30
+stronger,twins,repeat,-440,-590.0,-299.97500000000036,-440,-148,-440,0,49
+stronger,twins,clean_active,0,0.0,0.0,0,0,0,0,0
+primary,twinsgain,long,472,402.0,543.0,371,466,472,111,10
+primary,twinsgain,short,0,0.0,0.0,0,0,0,0,0
+primary,twinsgain,single,0,0.0,0.0,0,0,0,0,0
+primary,twinsgain,normal,0,0.0,0.0,0,0,0,0,0
+primary,twinsgain,normal5,0,0.0,0.0,0,0,0,0,0
+primary,twinsgain,silent,0,0.0,0.0,0,0,0,0,0
+primary,twinsgain,sent,0,-184.0,172.0,-101,259,0,83,37
+primary,twinsgain,repeat,-472,-617.0,-343.0,-472,-207,-472,0,46
+primary,twinsgain,clean_active,0,0.0,0.0,0,0,0,0,0
+area,twinsgain,long,465,401.0,532.0,366,439,465,113,4
+area,twinsgain,short,0,0.0,0.0,0,0,0,0,0
+area,twinsgain,single,0,0.0,0.0,0,0,0,0,0
+area,twinsgain,normal,3,0.0,8.0,0,3,3,2,0
+area,twinsgain,normal5,15,0.0,40.0,0,15,15,2,0
+area,twinsgain,silent,0,0.0,0.0,0,0,0,0,0
+area,twinsgain,sent,0,-171.0,164.0,-99,236,0,81,38
+area,twinsgain,repeat,-468,-612.0,-338.0,-469,-203,-468,1,46
+area,twinsgain,clean_active,0,0.0,0.0,0,0,0,0,0
+weaker,twinsgain,long,472,403.0,542.0,371,453,472,112,5
+weaker,twinsgain,short,0,0.0,0.0,0,0,0,0,0
+weaker,twinsgain,single,0,0.0,0.0,0,0,0,0,0
+weaker,twinsgain,normal,0,0.0,0.0,0,0,0,0,0
+weaker,twinsgain,normal5,0,0.0,0.0,0,0,0,0,0
+weaker,twinsgain,silent,0,0.0,0.0,0,0,0,0,0
+weaker,twinsgain,sent,0,-176.02499999999998,168.0,-101,246,0,81,39
+weaker,twinsgain,repeat,-472,-617.0,-343.0,-472,-207,-472,0,46
+weaker,twinsgain,clean_active,0,0.0,0.0,0,0,0,0,0
+stronger,twinsgain,long,472,402.0,543.0249999999996,374,463,472,112,10
+stronger,twinsgain,short,0,0.0,0.0,0,0,0,0,0
+stronger,twinsgain,single,0,0.0,0.0,0,0,0,0,0
+stronger,twinsgain,normal,0,0.0,0.0,0,0,0,0,0
+stronger,twinsgain,normal5,0,0.0,0.0,0,0,0,0,0
+stronger,twinsgain,silent,0,0.0,0.0,0,0,0,0,0
+stronger,twinsgain,sent,0,-184.0,169.02499999999964,-98,256,0,84,37
+stronger,twinsgain,repeat,-472,-617.0,-343.0,-472,-207,-472,0,46
+stronger,twinsgain,clean_active,0,0.0,0.0,0,0,0,0,0
+primary,nominal,long,595,503.0,690.0,460,591,306 289,156,15
+primary,nominal,short,5,1.0,11.0,2,5,2 3,4,0
+primary,nominal,single,0,0.0,0.0,0,0,0 0,0,0
+primary,nominal,normal,0,0.0,0.0,0,0,0 0,0,0
+primary,nominal,normal5,0,0.0,0.0,0,0,0 0,0,0
+primary,nominal,silent,0,0.0,0.0,0,0,0 0,0,0
+primary,nominal,sent,0,-150.0,150.0,-135,172,0 0,100,98
+primary,nominal,repeat,-600,-709.0,-494.0,-600,-421,-308 -292,0,129
+primary,nominal,clean_active,0,0.0,0.0,0,0,0 0,0,0
+area,nominal,long,599,511.0,690.0,464,600,308 291,163,11
+area,nominal,short,0,0.0,0.0,0,0,0 0,0,0
+area,nominal,single,0,0.0,0.0,0,0,0 0,0,0
+area,nominal,normal,0,0.0,0.0,0,0,0 0,0,0
+area,nominal,normal5,0,0.0,0.0,0,0,0 0,0,0
+area,nominal,silent,0,0.0,0.0,0,0,0 0,0,0
+area,nominal,sent,0,-146.0,149.0,-135,180,0 0,100,100
+area,nominal,repeat,-599,-708.0,-493.0,-599,-420,-308 -291,0,128
+area,nominal,clean_active,0,0.0,0.0,0,0,0 0,0,0
+weaker,nominal,long,599,510.0,690.0,463,603,308 291,163,14
+weaker,nominal,short,0,0.0,0.0,0,0,0 0,0,0
+weaker,nominal,single,0,0.0,0.0,0,0,0 0,0,0
+weaker,nominal,normal,0,0.0,0.0,0,0,0 0,0,0
+weaker,nominal,normal5,0,0.0,0.0,0,0,0 0,0,0
+weaker,nominal,silent,0,0.0,0.0,0,0,0 0,0,0
+weaker,nominal,sent,0,-145.0,150.0,-136,183,0 0,102,100
+weaker,nominal,repeat,-599,-708.0,-493.0,-599,-420,-308 -291,0,128
+weaker,nominal,clean_active,0,0.0,0.0,0,0,0 0,0,0
+stronger,nominal,long,595,504.0,688.0,461,592,306 289,154,13
+stronger,nominal,short,5,1.0,11.0,2,5,2 3,4,0
+stronger,nominal,single,0,0.0,0.0,0,0,0 0,0,0
+stronger,nominal,normal,0,0.0,0.0,0,0,0 0,0,0
+stronger,nominal,normal5,0,0.0,0.0,0,0,0 0,0,0
+stronger,nominal,silent,0,0.0,0.0,0,0,0 0,0,0
+stronger,nominal,sent,0,-148.0,151.0,-134,172,0 0,96,99
+stronger,nominal,repeat,-600,-709.0,-494.0,-600,-421,-308 -292,0,129
+stronger,nominal,clean_active,0,0.0,0.0,0,0,0 0,0,0
+primary,scale,long,318,237.0,402.0,213,326,318,71,15
+primary,scale,short,2,0.0,5.0,1,2,2,2,0
+primary,scale,single,0,0.0,0.0,0,0,0,0,0
+primary,scale,normal,-4,-13.0,3.0,-7,3,-4,3,4
+primary,scale,normal5,-16,-54.0,19.0,-31,15,-16,3,4
+primary,scale,silent,-2,-5.0,0.0,-2,0,-2,0,2
+primary,scale,sent,0,-147.0,147.0,-108,165,0,58,41
+primary,scale,repeat,-316,-407.0,-230.0,-316,-165,-316,0,49
+primary,scale,clean_active,-3,-7.0,0.0,-3,0,-3,0,3
+area,scale,long,317,239.0,398.0,224,324,317,74,12
+area,scale,short,1,0.0,3.0,0,1,1,1,0
+area,scale,single,0,0.0,0.0,0,0,0,0,0
+area,scale,normal,-6,-13.0,-1.0,-6,0,-6,0,4
+area,scale,normal5,-28,-59.0,-5.0,-28,0,-28,0,4
+area,scale,silent,-2,-5.0,0.0,-2,0,-2,0,2
+area,scale,sent,0,-145.0,140.0,-93,162,0,57,39
+area,scale,repeat,-312,-403.025,-226.0,-313,-162,-312,3,49
+area,scale,clean_active,-3,-7.0,0.0,-3,0,-3,0,3
+weaker,scale,long,322,244.0,402.0,220,332,322,77,15
+weaker,scale,short,1,0.0,3.0,0,1,1,1,0
+weaker,scale,single,0,0.0,0.0,0,0,0,0,0
+weaker,scale,normal,-7,-16.0,-1.0,-7,0,-7,0,4
+weaker,scale,normal5,-31,-67.0,-5.0,-31,0,-31,0,4
+weaker,scale,silent,-2,-5.0,0.0,-2,0,-2,0,2
+weaker,scale,sent,0,-145.0,142.0,-102,167,0,60,38
+weaker,scale,repeat,-316,-407.0,-230.0,-316,-165,-316,0,49
+weaker,scale,clean_active,-3,-7.0,0.0,-3,0,-3,0,3
+stronger,scale,long,318,232.0,408.02499999999964,209,328,318,69,16
+stronger,scale,short,2,0.0,5.0,1,2,2,2,0
+stronger,scale,single,0,0.0,0.0,0,0,0,0,0
+stronger,scale,normal,-6,-15.0,1.0,-7,1,-6,1,4
+stronger,scale,normal5,-26,-63.0,5.0,-31,5,-26,1,4
+stronger,scale,silent,-2,-5.0,0.0,-2,0,-2,0,2
+stronger,scale,sent,0,-152.0,148.02499999999964,-110,166,0,56,39
+stronger,scale,repeat,-314,-404.025,-229.0,-314,-164,-314,1,49
+stronger,scale,clean_active,-3,-7.0,0.0,-3,0,-3,0,3
+primary,broad,long,291,218.0,365.0,217,309,291,75,17
+primary,broad,short,9,1.0,18.0,6,9,9,9,1
+primary,broad,single,0,0.0,0.0,0,0,0,0,0
+primary,broad,normal,-5,-15.0,3.0,-8,4,-5,4,6
+primary,broad,normal5,-25,-75.0,15.0,-40,20,-25,4,6
+primary,broad,silent,-1,-3.0,0.0,-1,0,-1,0,1
+primary,broad,sent,0,-112.0,108.0,-56,126,0,57,53
+primary,broad,repeat,-295,-354.0,-240.0,-295,-185,-295,0,86
+primary,broad,clean_active,-4,-8.0,-1.0,-4,0,-4,0,4
+area,broad,long,294,225.0,366.0,220,312,294,81,12
+area,broad,short,-1,-6.0,3.0,-1,0,-1,1,1
+area,broad,single,0,0.0,0.0,0,0,0,0,0
+area,broad,normal,-5,-15.0,3.0,-7,3,-5,4,6
+area,broad,normal5,-25,-75.0,15.0,-35,15,-25,4,6
+area,broad,silent,-1,-3.0,0.0,-1,0,-1,0,1
+area,broad,sent,0,-112.0,106.0,-55,127,0,54,49
+area,broad,repeat,-288,-347.0,-233.0,-288,-179,-288,2,85
+area,broad,clean_active,-2,-7.0,3.0,-3,1,-2,2,4
+weaker,broad,long,297,226.0,370.0,220,318,297,83,14
+weaker,broad,short,2,-4.0,8.0,1,2,2,3,1
+weaker,broad,single,0,0.0,0.0,0,0,0,0,0
+weaker,broad,normal,-7,-16.0,1.0,-9,2,-7,2,6
+weaker,broad,normal5,-35,-80.0,5.0,-45,10,-35,2,6
+weaker,broad,silent,-1,-3.0,0.0,-1,0,-1,0,1
+weaker,broad,sent,0,-114.0,108.0,-56,131,0,60,52
+weaker,broad,repeat,-292,-351.0,-237.0,-292,-182,-292,0,85
+weaker,broad,clean_active,-4,-8.0,-1.0,-4,0,-4,0,4
+stronger,broad,long,296,218.0,374.0,219,318,296,74,19
+stronger,broad,short,5,-2.0,12.0,3,5,5,6,1
+stronger,broad,single,0,0.0,0.0,0,0,0,0,0
+stronger,broad,normal,-7,-16.0,1.0,-9,2,-7,2,6
+stronger,broad,normal5,-35,-80.0,5.0,-45,10,-35,2,6
+stronger,broad,silent,-1,-3.0,0.0,-1,0,-1,0,1
+stronger,broad,sent,0,-117.0,111.0,-56,130,0,52,54
+stronger,broad,repeat,-294,-352.025,-240.0,-294,-184,-294,0,86
+stronger,broad,clean_active,-4,-8.0,-1.0,-4,0,-4,0,4
+primary,decoy,long,294,217.0,372.02499999999964,199,311,294,84,13
+primary,decoy,short,3,0.0,7.0,2,3,3,3,0
+primary,decoy,single,0,0.0,0.0,0,0,0,0,0
+primary,decoy,normal,13,1.0,26.0,1,15,13,12,3
+primary,decoy,normal5,69,12.0,130.0,9,75,69,12,3
+primary,decoy,silent,2,-2.0,6.0,0,3,2,3,1
+primary,decoy,sent,0,-147.0,144.0,-107,168,0,69,40
+primary,decoy,repeat,-310,-400.0,-226.0,-312,-160,-310,3,47
+primary,decoy,clean_active,3,-2.0,8.0,1,4,3,5,2
+area,decoy,long,320,239.0,402.0,222,335,320,79,15
+area,decoy,short,1,0.0,3.0,0,1,1,1,0
+area,decoy,single,0,0.0,0.0,0,0,0,0,0
+area,decoy,normal,-5,-11.0,-1.0,-5,0,-5,0,4
+area,decoy,normal5,-23,-49.0,-5.0,-23,0,-23,0,4
+area,decoy,silent,-1,-3.0,0.0,-1,0,-1,0,1
+area,decoy,sent,0,-148.0,143.0,-98,169,0,62,39
+area,decoy,repeat,-316,-405.0,-232.0,-317,-166,-316,1,48
+area,decoy,clean_active,-2,-5.0,0.0,-2,0,-2,0,2
+weaker,decoy,long,319,239.97500000000002,400.0,222,335,319,80,15
+weaker,decoy,short,2,0.0,5.0,1,2,2,2,0
+weaker,decoy,single,0,0.0,0.0,0,0,0,0,0
+weaker,decoy,normal,-6,-14.0,-1.0,-6,0,-6,0,4
+weaker,decoy,normal5,-26,-58.0,-5.0,-26,0,-26,0,4
+weaker,decoy,silent,-1,-3.0,0.0,-1,0,-1,0,1
+weaker,decoy,sent,0,-147.0,144.0,-97,171,0,62,38
+weaker,decoy,repeat,-315,-404.0,-231.0,-316,-165,-315,2,48
+weaker,decoy,clean_active,-2,-5.0,0.0,-2,0,-2,0,2
+stronger,decoy,long,297,220.0,376.0,203,311,297,83,13
+stronger,decoy,short,3,0.0,7.0,2,3,3,3,0
+stronger,decoy,single,0,0.0,0.0,0,0,0,0,0
+stronger,decoy,normal,10,-1.0,22.0,1,12,10,11,3
+stronger,decoy,normal5,54,3.0,110.0,9,60,54,11,3
+stronger,decoy,silent,2,-2.0,6.0,0,3,2,3,1
+stronger,decoy,sent,0,-147.0,144.0,-103,165,0,69,40
+stronger,decoy,repeat,-310,-400.0,-226.0,-312,-160,-310,3,47
+stronger,decoy,clean_active,3,-2.0,8.0,1,4,3,5,2
+primary,inverted,long,-238,-332.0,-148.0,-273,-110,-238,31,47
+primary,inverted,short,3,0.0,7.0,2,3,3,3,0
+primary,inverted,single,0,0.0,0.0,0,0,0,0,0
+primary,inverted,normal,369,284.0,461.02499999999964,187,362,369,85,1
+primary,inverted,normal5,1849,1425.0,2310.0,939,1814,1849,85,1
+primary,inverted,silent,89,64.0,116.0,44,89,89,50,0
+primary,inverted,sent,0,-154.02499999999998,158.0,-218,122,0,57,44
+primary,inverted,repeat,-134,-190.0,-83.97500000000036,-140,-34,-134,4,36
+primary,inverted,clean_active,110,84.0,138.02499999999964,64,109,110,62,0
+area,inverted,long,150,57.0,242.0,55,203,150,62,38
+area,inverted,short,-1,-3.0,0.0,-1,0,-1,0,1
+area,inverted,single,0,0.0,0.0,0,0,0,0,0
+area,inverted,normal,-5,-12.0,0.0,-5,0,-5,0,3
+area,inverted,normal5,-21,-49.0,0.0,-21,0,-21,0,3
+area,inverted,silent,0,0.0,0.0,0,0,0,0,0
+area,inverted,sent,0,-125.0,121.0,-95,151,0,58,47
+area,inverted,repeat,-144,-198.0,-96.0,-144,-44,-144,0,36
+area,inverted,clean_active,-1,-3.0,0.0,-1,0,-1,0,1
+weaker,inverted,long,-118,-219.0,-23.975000000000364,-169,-4,-118,53,46
+weaker,inverted,short,5,1.0,10.0,3,5,5,5,0
+weaker,inverted,single,0,0.0,0.0,0,0,0,0,0
+weaker,inverted,normal,253,170.0,345.0,74,253,253,41,1
+weaker,inverted,normal5,1271,855.975,1729.0,376,1271,1271,42,1
+weaker,inverted,silent,6,1.0,13.0,2,6,6,4,0
+weaker,inverted,sent,0,-160.0,161.0,-232,127,0,60,49
+weaker,inverted,repeat,-140,-194.0,-91.0,-142,-41,-140,2,36
+weaker,inverted,clean_active,17,8.0,28.0,5,17,17,11,0
+stronger,inverted,long,143,52.0,235.0,44,198,143,60,39
+stronger,inverted,short,2,0.0,5.0,1,2,2,2,0
+stronger,inverted,single,0,0.0,0.0,0,0,0,0,0
+stronger,inverted,normal,-1,-10.0,7.0,-2,1,-1,3,3
+stronger,inverted,normal5,-1,-38.0,35.0,-6,5,-1,3,3
+stronger,inverted,silent,0,0.0,0.0,0,0,0,0,0
+stronger,inverted,sent,0,-122.0,121.0,-101,146,0,56,47
+stronger,inverted,repeat,-144,-198.0,-96.0,-144,-44,-144,0,36
+stronger,inverted,clean_active,0,-3.0,3.0,0,0,0,1,1
+primary,unknown,long,252,185.97500000000002,320.0,170,258,252,77,15
+primary,unknown,short,1,0.0,3.0,0,1,1,1,0
+primary,unknown,single,0,0.0,0.0,0,0,0,0,0
+primary,unknown,normal,34,14.0,57.0,17,41,34,27,4
+primary,unknown,normal5,170,70.0,285.0,85,205,170,27,4
+primary,unknown,silent,8,2.0,15.0,3,8,8,8,1
+primary,unknown,sent,0,-117.02499999999998,117.02499999999964,-83,106,0,60,49
+primary,unknown,repeat,-287,-362.0,-214.0,-293,-179,-287,11,70
+primary,unknown,clean_active,7,0.0,14.0,2,9,7,8,2
+area,unknown,long,299,234.0,366.0,213,301,299,84,14
+area,unknown,short,1,0.0,3.0,0,1,1,1,0
+area,unknown,single,0,0.0,0.0,0,0,0,0,0
+area,unknown,normal,0,-16.0,15.0,-3,11,0,13,6
+area,unknown,normal5,0,-80.0,75.0,-15,55,0,13,6
+area,unknown,silent,0,-4.0,4.0,-1,2,0,2,2
+area,unknown,sent,0,-119.0,116.0,-72,108,0,57,48
+area,unknown,repeat,-300,-374.0,-229.0,-299,-189,-300,5,71
+area,unknown,clean_active,-3,-9.0,2.0,-4,2,-3,2,4
+weaker,unknown,long,287,219.0,358.0,202,293,287,79,12
+weaker,unknown,short,0,0.0,0.0,0,0,0,0,0
+weaker,unknown,single,0,0.0,0.0,0,0,0,0,0
+weaker,unknown,normal,12,-4.0,27.0,3,23,12,20,6
+weaker,unknown,normal5,60,-20.0,135.0,15,115,60,20,6
+weaker,unknown,silent,4,-1.0,10.0,1,6,4,6,2
+weaker,unknown,sent,0,-120.0,118.0,-78,107,0,61,48
+weaker,unknown,repeat,-299,-372.0,-228.0,-300,-190,-299,3,71
+weaker,unknown,clean_active,2,-5.0,9.0,-1,6,2,6,3
+stronger,unknown,long,264,197.0,334.0,181,272,264,75,14
+stronger,unknown,short,1,0.0,3.0,0,1,1,1,0
+stronger,unknown,single,0,0.0,0.0,0,0,0,0,0
+stronger,unknown,normal,25,6.0,45.0,10,36,25,25,6
+stronger,unknown,normal5,125,30.0,225.0,50,180,125,25,6
+stronger,unknown,silent,5,0.0,10.0,1,6,5,6,1
+stronger,unknown,sent,0,-122.0,119.0,-82,107,0,57,49
+stronger,unknown,repeat,-290,-364.0,-218.97500000000036,-294,-181,-290,10,72
+stronger,unknown,clean_active,4,-2.0,10.0,0,7,4,7,3
+primary,twins2,long,451,379.0,525.0,362,470,451,108,9
+primary,twins2,short,0,0.0,0.0,0,0,0,0,0
+primary,twins2,single,0,0.0,0.0,0,0,0,0,0
+primary,twins2,normal,0,0.0,0.0,0,0,0,0,0
+primary,twins2,normal5,0,0.0,0.0,0,0,0,0,0
+primary,twins2,silent,0,0.0,0.0,0,0,0,0,0
+primary,twins2,sent,0,-195.0,183.0,-85,326,0,91,31
+primary,twins2,repeat,-451,-600.0,-314.0,-451,-144,-451,0,50
+primary,twins2,clean_active,0,0.0,0.0,0,0,0,0,0
+area,twins2,long,451,385.0,516.0,366,469,451,106,9
+area,twins2,short,0,0.0,0.0,0,0,0,0,0
+area,twins2,single,0,0.0,0.0,0,0,0,0,0
+area,twins2,normal,0,0.0,0.0,0,0,0,0,0
+area,twins2,normal5,0,0.0,0.0,0,0,0,0,0
+area,twins2,silent,0,0.0,0.0,0,0,0,0,0
+area,twins2,sent,0,-194.0,181.02499999999964,-77,325,0,90,30
+area,twins2,repeat,-451,-600.0,-314.0,-451,-144,-451,0,50
+area,twins2,clean_active,0,0.0,0.0,0,0,0,0,0
+weaker,twins2,long,451,385.0,516.0,366,469,451,106,9
+weaker,twins2,short,0,0.0,0.0,0,0,0,0,0
+weaker,twins2,single,0,0.0,0.0,0,0,0,0,0
+weaker,twins2,normal,0,0.0,0.0,0,0,0,0,0
+weaker,twins2,normal5,0,0.0,0.0,0,0,0,0,0
+weaker,twins2,silent,0,0.0,0.0,0,0,0,0,0
+weaker,twins2,sent,0,-194.0,181.02499999999964,-77,325,0,90,30
+weaker,twins2,repeat,-451,-600.0,-314.0,-451,-144,-451,0,50
+weaker,twins2,clean_active,0,0.0,0.0,0,0,0,0,0
+stronger,twins2,long,451,379.0,525.0,362,470,451,108,9
+stronger,twins2,short,0,0.0,0.0,0,0,0,0,0
+stronger,twins2,single,0,0.0,0.0,0,0,0,0,0
+stronger,twins2,normal,0,0.0,0.0,0,0,0,0,0
+stronger,twins2,normal5,0,0.0,0.0,0,0,0,0,0
+stronger,twins2,silent,0,0.0,0.0,0,0,0,0,0
+stronger,twins2,sent,0,-195.0,183.0,-85,326,0,91,31
+stronger,twins2,repeat,-451,-600.0,-314.0,-451,-144,-451,0,50
+stronger,twins2,clean_active,0,0.0,0.0,0,0,0,0,0
+primary,twins2gain,long,493,436.0,549.0,410,480,493,117,4
+primary,twins2gain,short,0,0.0,0.0,0,0,0,0,0
+primary,twins2gain,single,0,0.0,0.0,0,0,0,0,0
+primary,twins2gain,normal,-3,-8.0,0.0,-3,0,-3,0,2
+primary,twins2gain,normal5,-19,-45.0,0.0,-19,0,-19,0,3
+primary,twins2gain,silent,0,0.0,0.0,0,0,0,0,0
+primary,twins2gain,sent,0,-176.0,165.02499999999964,-83,256,0,86,39
+primary,twins2gain,repeat,-490,-636.0,-356.0,-490,-224,-490,0,47
+primary,twins2gain,clean_active,-1,-3.0,0.0,-1,0,-1,0,1
+area,twins2gain,long,488,433.0,544.0,401,459,488,117,6
+area,twins2gain,short,0,0.0,0.0,0,0,0,0,0
+area,twins2gain,single,0,0.0,0.0,0,0,0,0,0
+area,twins2gain,normal,0,-6.0,6.0,0,0,0,2,2
+area,twins2gain,normal5,-4,-37.0,30.0,-4,0,-4,2,3
+area,twins2gain,silent,0,0.0,0.0,0,0,0,0,0
+area,twins2gain,sent,0,-170.0,161.0,-89,237,0,84,40
+area,twins2gain,repeat,-488,-634.0,-354.0,-490,-222,-488,1,47
+area,twins2gain,clean_active,0,-3.0,3.0,0,0,0,1,1
+weaker,twins2gain,long,491,435.0,547.0,406,463,491,118,5
+weaker,twins2gain,short,0,0.0,0.0,0,0,0,0,0
+weaker,twins2gain,single,0,0.0,0.0,0,0,0,0,0
+weaker,twins2gain,normal,-3,-8.0,0.0,-3,0,-3,0,2
+weaker,twins2gain,normal5,-19,-45.0,0.0,-19,0,-19,0,3
+weaker,twins2gain,silent,0,0.0,0.0,0,0,0,0,0
+weaker,twins2gain,sent,0,-172.0,162.0,-87,241,0,85,38
+weaker,twins2gain,repeat,-488,-634.0,-354.0,-490,-222,-488,1,47
+weaker,twins2gain,clean_active,-1,-3.0,0.0,-1,0,-1,0,1
+stronger,twins2gain,long,493,436.0,549.0,410,478,493,117,4
+stronger,twins2gain,short,0,0.0,0.0,0,0,0,0,0
+stronger,twins2gain,single,0,0.0,0.0,0,0,0,0,0
+stronger,twins2gain,normal,-3,-8.0,0.0,-3,0,-3,0,2
+stronger,twins2gain,normal5,-19,-45.0,0.0,-19,0,-19,0,3
+stronger,twins2gain,silent,0,0.0,0.0,0,0,0,0,0
+stronger,twins2gain,sent,0,-176.0,166.0,-83,254,0,85,39
+stronger,twins2gain,repeat,-490,-636.0,-356.0,-490,-224,-490,0,47
+stronger,twins2gain,clean_active,-1,-3.0,0.0,-1,0,-1,0,1
