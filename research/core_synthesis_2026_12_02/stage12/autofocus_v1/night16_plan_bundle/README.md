@@ -1,6 +1,8 @@
 # NIGHT16 原機計畫包 v1.1
 
-[修訂版 ZIP](night16_plan_v1_1.zip) · [SHA-256](night16_plan_v1_1.zip.sha256) · [全量驗收](../night16_plan/PLAN.md#本輪全量範圍與紀錄沿用)
+**[TSB-AD-U 全部 870 檔補測要求](ALL870.md)**　已封存的 v1.1 涵蓋官方 Eva 350 檔。延伸補測 472 個評估檔與 48 個調參檔，分列 Full822 與 All870。補充文件獨立於原 ZIP，原盲封照常進行。
+
+[修訂版 ZIP](night16_plan_v1_1.zip) · [SHA-256](night16_plan_v1_1.zip.sha256) · [U350 驗收](../night16_plan/PLAN.md#本輪全量範圍與紀錄沿用)
 
 文件修訂版依據 [提交 e293eed696609a1da73afbdff6d76b188e8d7c46](https://github.com/kuo1234/time-series-research-discovery/commit/e293eed696609a1da73afbdff6d76b188e8d7c46)。正式評分須完整涵蓋 U350 的 17 臂共 5,950 筆。原機自行決定紀錄沿用與補算方式。程式與實驗設計不變。
 
