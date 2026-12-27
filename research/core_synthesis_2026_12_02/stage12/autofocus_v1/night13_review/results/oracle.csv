@@ -1,0 +1,8 @@
+grouping,library,oracle,over_LOCAL,chosen,fraction_to_70
+events,pair,0.6926775964,0.0008901828,long1_5=LOCAL|long6=C_JOINT|mixed=LOCAL|short=C_JOINT,
+events,all22,0.7036235353,0.0118361217,long1_5=CAP240|long6=C_JOINT|mixed=LOCAL|short=S_ONLY,
+density,pair,0.6943337003,0.0025462867,zero=LOCAL|below_1pct=C_JOINT|at_least_1pct=C_JOINT,
+density,all22,0.6943875061,0.0026000924,zero=LOCAL|below_1pct=C_JOINT|at_least_1pct=N2,
+overlap,pair,0.6930316193,0.0012442056,U279=LOCAL|OTHER71=C_JOINT,
+overlap,all22,0.6930316193,0.0012442056,U279=LOCAL|OTHER71=C_JOINT,
+events,single_switch,0.7018386543,0.0100512407,long1_5=CAP240|rest=LOCAL,0.8170719045

@@ -1,0 +1,4 @@
+state,events,survive_candidate,survive_ink,survive_residual,survive_fine,survive_score,survive_local_max,survive_spacing,survive_quota,survive_exact,Bi_pre_alarm,Bi_post_alarm,Bi_pre_peak,Bi_post_peak,survive_Bi_alarm,survive_Bi_peak,CAP240_pre_alarm,CAP240_post_alarm,CAP240_pre_peak,CAP240_post_peak,survive_CAP240_alarm,survive_CAP240_peak
+outside,10224,10224,9962,9790,555,106,85,85,60,60,6,6,0,1,2,1,7,7,0,1,2,1
+inside_missed,1240,1240,1214,1199,207,42,36,36,33,33,1211,1211,9,17,33,11,1211,1211,9,17,33,11
+d0_hit,72,72,71,70,41,19,17,17,16,16,71,71,3,5,16,3,71,71,3,5,16,3

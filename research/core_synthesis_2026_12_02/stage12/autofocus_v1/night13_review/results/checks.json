@@ -1,0 +1,60 @@
+{
+  "alarm_policies": 286,
+  "capacity_top_two": {
+    "C_JOINT": {
+      "boxes": 54,
+      "missed": 10568,
+      "normal": 13957,
+      "tp_points": 1327
+    },
+    "C_LONG": {
+      "boxes": 54,
+      "missed": 10568,
+      "normal": 13960,
+      "tp_points": 1327
+    },
+    "C_SHORT": {
+      "boxes": 57,
+      "missed": 10544,
+      "normal": 14195,
+      "tp_points": 1352
+    },
+    "LOCAL": {
+      "boxes": 56,
+      "missed": 10535,
+      "normal": 14362,
+      "tp_points": 1363
+    },
+    "M2": {
+      "boxes": 55,
+      "missed": 10540,
+      "normal": 14214,
+      "tp_points": 1357
+    },
+    "PERM": {
+      "boxes": 58,
+      "missed": 10544,
+      "normal": 14200,
+      "tp_points": 1352
+    },
+    "S_ONLY": {
+      "boxes": 57,
+      "missed": 10542,
+      "normal": 14258,
+      "tp_points": 1355
+    },
+    "events": 11737,
+    "files": 10,
+    "max_possible_new": 1253,
+    "max_possible_recall": 0.12255477308294205,
+    "min_single": 10258,
+    "min_unseen": 9221,
+    "min_unserved": 8971,
+    "outside": 10224,
+    "share_lower": 0.9018974960876369
+  },
+  "ranking_arms": 22,
+  "source_rows": 6578,
+  "verified_files": 145,
+  "zip_sha256": "7bcb6205d5a2f5d48d72626a76a590262127ccdc795c6bdb9bc6f2f1b4561cc8"
+}
