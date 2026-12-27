@@ -1,0 +1,30 @@
+{
+  "gates": {
+    "AP_R0": true,
+    "AP_R1": true,
+    "CLEAN_empty_R0": false,
+    "CLEAN_empty_R1": true,
+    "CLEAN_normal_R0": false,
+    "CLEAN_normal_R1": false,
+    "REAL30_empty_R0": false,
+    "REAL30_empty_R1": true,
+    "REAL30_normal_R0": true,
+    "REAL30_normal_R1": true,
+    "alpha_long_R0": false,
+    "alpha_long_R1": true,
+    "alpha_short_R0": true,
+    "alpha_short_R1": true,
+    "alpha_single_R0": false,
+    "alpha_single_R1": true,
+    "fast250_R0": true,
+    "fast250_R1": true,
+    "pts_long_R0": false,
+    "pts_long_R1": true,
+    "pts_short_R0": true,
+    "pts_short_R1": true,
+    "pts_single_R0": false,
+    "pts_single_R1": true
+  },
+  "pass": false,
+  "sha256": "a2da0965fc17afe8f6db38664a41dd62b72c39fdef294385838afe6e032acb6e"
+}
