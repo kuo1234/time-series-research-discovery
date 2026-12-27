@@ -1,0 +1,58 @@
+{
+  "version": "night14_results_v1",
+  "plan": "79f260a39c3853fdce6de86dfc2f1b21511f5ab3",
+  "plan_bundle": "67fc83cdfa6803d7fc0a4671eff53f0303879d6b",
+  "plan_zip_sha256": "2f15cc8b75d4fc4ad5a2e6ba992f85b2c6e5673473a6dd062c7961310318937c",
+  "blind_supplement_commit": "91e6579626733addba4550d2b787b95b3490a98e",
+  "score_driver_commit": "73fbe062a430198be5ce1b83c4d0741d0ffd6cb8",
+  "seed": 14,
+  "draws": 10000,
+  "exposed": ["U350","U279","OTHER71","OMIT30","CLEAN16"],
+  "smoke": {
+    "previous": "79e0f74b82f7859c9473038ac11cdc56ec5f139967f0d818591ea9bc0e4b0561",
+    "fresh": "b9b907cac8fa8033dc1e2c5b67d5b3520456598a4ed321d8e8f4e0f8ff251484",
+    "identical_payloads": 4
+  },
+  "P1": {
+    "primary": "P1_CORE",
+    "references": ["LOCAL","P1_RANDOM","P1_ALL","P1_CAP","W2","R7"],
+    "extensions": ["P1_FILE_S","P1_BAND_CAP","LOCAL_STRONG","LOCAL_MIX"],
+    "oracle": ["LOCAL","P1_CORE","P1_RANDOM","P1_ALL","P1_CAP","P1_TAPER","P1_FILE_S","P1_BAND_CAP"],
+    "threshold": 0.7
+  },
+  "P2": {
+    "primary": "context.5.ink_g3_r0",
+    "reference": "context.5.ink_g3_r5",
+    "matched": ["S","U","mix","ink","fine"],
+    "batch": ["peaks_3","fixed"],
+    "calibration": "File maxima of eligible U; strictly above 95th percentile (higher); synthetic normals only",
+    "calibration_seeds": [14200,14289],
+    "holdout_seeds": [14300,14389]
+  },
+  "P0": {
+    "primary": ["P0_KEEP","P0_VETO"],
+    "controls": ["C_JOINT","P0_ROLL","P0_WIDTH","P0_HEIGHT"],
+    "reads": ["Bi","CAP240"],
+    "alpha": [0.1,0.01,0.001],
+    "budgets": ["points","boxes_points"]
+  },
+  "P3": {
+    "primary": "recall.pass_veto",
+    "reference": "early.pass4",
+    "required_replay_max": 1e-6,
+    "min_valid": 0.9,
+    "min_retention_per_family": 0.9,
+    "max_false_pass_per_family": 0.1,
+    "zero_self_false_pass": true,
+    "engineering": [14001,14020],
+    "holdout": [14101,14120],
+    "real": "BLOCKED_UNTIL_SYNTHETIC_PASS_AND_SEPARATE_SEAL"
+  },
+  "joint": "J14",
+  "official_alarm": "M2-P0",
+  "official_location": "L4 + LOCK2",
+  "rank_policy": "NONE",
+  "full": ["P1_CORE","J14","C_SHORT","M2","W2","R7","LOCAL","C_JOINT","PERM"],
+  "workers_max_shared": 12,
+  "blas_threads": 1
+}
