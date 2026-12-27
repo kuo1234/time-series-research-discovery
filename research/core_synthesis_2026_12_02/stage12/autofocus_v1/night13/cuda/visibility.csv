@@ -1,0 +1,4 @@
+panel,arm,reference,policy,n,status,accepted,same_target,same_donors,agree,max_error
+synthetic,D_CF,isolated,isolated,30,POST_GATE,30,30,30,30,0.0
+synthetic,D_CF,isolated,periodic,30,POST_GATE,0,30,0,0,0.0
+synthetic,D_CF,isolated,late,30,POST_GATE,30,30,30,30,0.0

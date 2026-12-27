@@ -1,0 +1,50 @@
+{
+  "start_utc_s": 1798368348.6688664,
+  "seed": 13,
+  "pins": {
+    "cf13.py": "ff28b518ad172f779d9ceb2b1bf200d2e082e9da8e76f415c6151347fd9f9fc2",
+    "clip.safetensors": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840",
+    "eng.py": "e094cead6ac3a0bba3a764b2433219b34688133d61d85bf688bf9fa83b748bee",
+    "frame.npy": "276b3d28a66870ae179373a3cb4f602c1a9fe638b6f2722756e4f4e51a3b4ae9"
+  },
+  "tolerance": 1e-06,
+  "device": "cuda",
+  "cuda_fraction": 0.5,
+  "host": "Windows",
+  "real_files": 0,
+  "blind": "NOT_RUN_SYNTHETIC_REPLAY_ONLY",
+  "phase": "NOT_RUN_GATE_ONLY",
+  "criterion": "min(single,double) > max(regular,seam) on two-donor acceptance rates",
+  "code": {
+    "d13_gate.py": "a40ac6fcec8a872194691b36157edc405cf81f6a6b4863aa88d0b7a230639199",
+    "cf13.py": "ff28b518ad172f779d9ceb2b1bf200d2e082e9da8e76f415c6151347fd9f9fc2",
+    "replay_cuda.py": "378276da3c5a9af463c84ba492aa9c5cb6bafef8382f756393a3a318d4008b56"
+  },
+  "environment": {
+    "python": "3.12.0",
+    "arch": "AMD64",
+    "numpy": "1.26.4",
+    "torch": "2.8.0+cu128",
+    "open_clip": "3.2.0",
+    "tf32": false,
+    "threads": 1
+  },
+  "render_sha256": "603108f6e772d3f4720f76491dc4327f8fb955f6f9538a299015e5a8d52a1523",
+  "rates": {
+    "single": 1.0,
+    "double": 1.0,
+    "regular": 1.0,
+    "seam": 1.0
+  },
+  "reverse_equal": true,
+  "restore_equal": true,
+  "max_token_error": 0.0,
+  "max_effect_error": 0.0,
+  "status": "FAIL_DISCRIMINATION",
+  "end_utc_s": 1798368360.6681845,
+  "tables": {
+    "gpu_controls.csv": "93763b80461cb21b7c538e10dd6fc55c0acf44a459993016735df425e1fd0c16",
+    "gpu_cost.csv": "e667d2d11d6974e2e5c81cf75d2e178fd9f6a7ed5b45b9b51a700ca2c03c89ed",
+    "phase.csv": "c5345438aa7eea38fdf8ff677eab83930ce0aba92dd9a8bf3fbfcb176a4aabe0"
+  }
+}

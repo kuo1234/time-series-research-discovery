@@ -1,0 +1,4 @@
+# Keep original CSV writer / Windows receipt bytes for public SHA-256 checks.
+*.csv -text whitespace=cr-at-eol
+cuda/receipt.json -text whitespace=cr-at-eol
+*.csv.gz binary
