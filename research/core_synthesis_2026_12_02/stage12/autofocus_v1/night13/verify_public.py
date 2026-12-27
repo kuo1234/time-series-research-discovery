@@ -143,7 +143,9 @@ def verify_marks(root):
     assert len(checks)==30 and all(r['status']=='ok' and r['value']==r['expected'] for r in checks)
     budgets = {(r['panel'],r['policy'],r['arm']):r for r in read(d/'budget.csv')}
     assert len(budgets)==1610
-    for r in read(d/'marks.csv'):
+    marks = read(d/'marks.csv')
+    assert len(marks)==len(budgets)==len({(r['panel'],r['policy'],r['arm']) for r in marks})
+    for r in marks:
         row = budgets[r['panel'],r['policy'],r['arm']]
         assert int(row['active'])+int(row['unsent'])==int(r['n'])==int(row['n'])
         assert int(row['sent'])+int(row['unused'])==int(row['cap'])
@@ -159,7 +161,9 @@ def verify_marks(root):
                 tag = kind+'_'+name+'_'
                 assert int(r[tag+'lost'])==0 and r[tag+'before']==r[tag+'kept']
                 assert int(r[tag+'before'])+int(r[tag+'gain'])==int(r[tag+'after'])
-    for r in read(d/'paired.csv'):
+    pairs = read(d/'paired.csv')
+    assert len(pairs)==3220
+    for r in pairs:
         for size in ('single','short2','short','long','total'):
             v = {k:r[size+'_'+k] for k in ('before','after','kept','gain','lost','net')}
             check_events(dict(v,old=v['before'],hit=v['after']))
@@ -171,6 +175,7 @@ def verify_marks(root):
     for r in funnel:
         for mode in ('Bi','CAP240'):
             assert sum(int(v) for k,v in r.items() if k.startswith('first_'+mode+'_'))==int(r['events'])
+            assert r['first_'+mode+'_success']==r['survive_'+mode+'_peak']
     assert {r['state']:int(r['events']) for r in funnel if r['arm']=='C_JOINT' and r['group']=='all'}=={
         'outside':10224,'inside_missed':1240,'d0_hit':72}
     for r in read(root/'matched.csv'):
@@ -206,6 +211,40 @@ def verify_rank(d):
     print('Rank: 22 curves, paired contributions and historical controls verified')
 
 
+def check_full(r,rank):
+    assert int(r['n'])==350 and r['status']=='OK'
+    assert 0<=float(r['max_check'])<=1e-9 and 0<=float(r.get('max_diff',0))<=1e-9
+    assert abs(float(r['AUC-PR'])-float(r['AP']))<=1e-9
+    for metric,field in [('VUS-PR','vus'),('AP','AP'),('Standard-F1','standard')]:
+        assert abs(float(r[metric])-float(rank[field]))<=1e-9
+
+
+def check_cuts(exchange,regions):
+    cuts = {(r['arm'],r['policy']):r for r in exchange}
+    assert len(cuts)==len(exchange)==88
+    assert len(regions)==12 and {(r['arm'],r['policy']) for r in regions}=={
+        (a,t) for a in ('LOCAL','C_JOINT','PERM') for t in ('1','5','10','B')}
+    for r in regions:
+        a = cuts[r['arm'],r['policy']]
+        assert r['k']==a['k'] and 0<=int(r['tie_exchange'])<=int(r['tie_boundary'])<=350
+        for k,t in [('entered','in_true'),('left','out_true')]:
+            assert sum(int(r[k+'_'+s]) for s in ('edge','core','short'))==int(a[t])
+            assert int(r[k+'_exterior'])+int(r[k+'_gap'])+int(a[t])==int(a['enter'])
+
+
+def check_strata(root,scores):
+    strata = read(root/'strata.csv')
+    assert len(strata)==21
+    for a in ('PERM','LOCAL','C_JOINT'):
+        rows = {r['panel']:r for r in strata if r['arm']==a}
+        assert int(rows['substitute']['n'])==49 and int(rows['two_scales']['n'])==301
+        for parts in [('U350',),('substitute','two_scales'),('tail_q1','tail_q2','tail_q3','tail_q4')]:
+            assert sum(int(rows[n]['n']) for n in parts)==350
+            assert sum(int(rows[n]['overlap']) for n in parts)==2059
+            assert max(float(rows[n]['max_joint_lift']) for n in parts)<=.1+1e-12
+            assert abs(math.fsum(float(rows[n]['contribution']) for n in parts)-scores[a]+scores['W2'])<1e-10
+
+
 def verify_delivery(root):
     manifest = json.loads((root/'manifest.json').read_bytes())
     receipts = json.loads((root/'receipts.json').read_bytes())
@@ -217,6 +256,11 @@ def verify_delivery(root):
     assert seal['at']<=receipts['prefix_at']<min(v['at'] for v in receipts['opening'].values())
     assert set(receipts['opening'])=={'rank','alarm','marks'}
     assert receipts['counts']==dict(quick=350,primary=700,full=1750,vus=5250)
+    assert len(receipts['files'])==9 and manifest['local_full']['n']==350
+    code = root/'code/night13' if (root/'code').is_dir() else root
+    assert receipts['script']==hashlib.sha256((code/'audit13.py').read_bytes()).hexdigest()
+    for n,h in manifest['supplement'].items():
+        assert Path(n).name==n and hashlib.sha256((root/n).read_bytes()).hexdigest()==h
     for n,h in receipts['files'].items():
         assert Path(n).name==n and hashlib.sha256((root/n).read_bytes()).hexdigest()==h
     assert {r['policy']:int(r['n']) for r in read(root/'accounting.csv')}==receipts['counts']
@@ -224,9 +268,18 @@ def verify_delivery(root):
     assert all(r['policy']=='native250' and int(r['n'])==350 for r in ranks)
     scores = {r['arm']:float(r['vus']) for r in ranks}
     assert scores.keys()==set(seal['arms'])
+    previous = read(root/'quick/ranking.csv')
+    assert {r['arm'] for r in previous}==set(scores)
+    assert all(abs(scores[r['arm']]-float(r['vus']))<=1e-9 for r in previous)
     full = read(root/'official_metrics.csv')
-    assert {r['arm'] for r in full}=={'N0','M2','W2','R7','N2','U2','PERM','C_JOINT'}
-    assert all(abs(float(r['AUC-PR'])-float(r['AP']))<1e-9 for r in full)
+    assert len(full)==8 and {r['arm'] for r in full}=={'N0','M2','W2','R7','N2','U2','PERM','C_JOINT'}
+    local, = read(root/'local_metrics.csv')
+    assert local['arm']=='LOCAL' and local['policy']=='get_metrics'
+    for row in full+[local]:
+        if row['arm']!='N0':
+            check_full(row,next(r for r in ranks if r['arm']==row['arm']))
+        else:
+            assert abs(float(row['VUS-PR'])-.5191277370895929)<=1e-9
     assert [r['arm'] for r in ranks if float(r['vus'])>=.69]==['LOCAL']
     assert scores['C_JOINT']<.69 and scores['PERM']>max(scores[a] for a in ('W2','PLACEBO','SHIFT'))
     contributions = defaultdict(list)
@@ -236,31 +289,45 @@ def verify_delivery(root):
     assert len(contributions)==44
     for (a,b),group in contributions.items():
         assert sum(int(r['n']) for r in group)==350
+        assert len(group)==len({r['source'] for r in group})==20
+        assert all(abs(float(r['mean'])*int(r['n'])/350-float(r['contribution']))<1e-10 for r in group)
         assert abs(math.fsum(float(r['contribution']) for r in group)-scores[a]+scores[b])<1e-10
-    for r in read(root/'rank_tail.csv'):
+    tail = read(root/'rank_tail.csv')
+    refs = {(r['arm'],r['reference']):r for r in read(root/'leave_out.csv')}
+    assert len(tail)==44
+    for r in tail:
         worst = [float(r[f'loss_rank_{i}']) for i in range(1,11)]
-        assert worst==sorted(worst)
-    assert all(float(r['fraction_pp'])<=100 for r in read(root/'long_tail.csv'))
-    for r in read(root/'sharing.csv'):
+        ref = refs[r['arm'],r['reference']]
+        assert worst==sorted(worst) and abs(worst[0]-float(ref['worst']))<1e-9
+        assert abs(math.fsum(worst)/10-float(ref['worst10_mean']))<1e-9
+    drops = read(root/'long_tail.csv')
+    alarms = {(r['arm'],r['mode'],r['policy']):r for r in read(root/'alarm/alarm.csv.gz') if r['panel']=='U350'}
+    assert drops and all(0<=float(r['fraction_pp'])<=100 for r in drops)
+    for r in drops:
+        ref = alarms[r['arm'],r['mode'],r['policy']]
+        assert r['n']==ref['less_long'] and 1<=int(r['order'])<=10
+        if r['order']=='1':
+            assert abs(float(r['fraction_pp'])-100*float(ref['max_drop_fraction_long']))<=.050001
+    budgets = {(r['policy'],r['arm']):r for r in read(root/'marks/budget.csv') if r['panel']=='U350'}
+    shared = read(root/'sharing.csv')
+    assert len(shared)==16
+    for r in shared:
+        b = budgets[r['policy'],r['arm']]
+        assert r['exact']==b['new_single'] and r['visible']==b['visible'] and r['windows']==b['windows']
         assert int(r['windows_hit'])+int(r['extra_exact'])==int(r['exact'])
         assert int(r['multi_exact'])==int(r['multi'])+int(r['extra_exact'])
-    cuts = {(r['arm'],r['policy']):r for r in read(root/'exchange.csv')}
-    assert len(cuts)==88
-    for r in read(root/'exchange_regions.csv'):
-        a = cuts[r['arm'],r['policy']]
-        assert r['k']==a['k']
-        for k,t in [('entered','in_true'),('left','out_true')]:
-            assert sum(int(r[k+'_'+s]) for s in ('edge','core','short'))==int(a[t])
-            assert int(r[k+'_exterior'])+int(r[k+'_gap'])+int(a[t])==int(a['enter'])
+    check_cuts(read(root/'exchange.csv'),read(root/'exchange_regions.csv'))
+    check_strata(root,scores)
     fails = {r['arm']:r['status'] for r in read(root/'failures.csv')}
     assert fails['D_CF']=='FAIL_DISCRIMINATION' and fails['ViT4TS']=='UNAVAILABLE'
     assert fails['C_JOINT']=='FAIL' and fails['D_PHASE']=='NOT_RUN'
-    print('Native: 22 x 350, eight complete metric sets, receipt chain and failure states verified')
+    print('Native: 22 x 350; 8 metric sets and exploratory LOCAL, receipts and failures verified')
 
 
 def main():
     hashes = ROOT/'SHA256SUMS'
     if hashes.exists():
+        assert not any(p.is_symlink() for p in ROOT.rglob('*'))
         names = set()
         for line in hashes.read_text().splitlines():
             h,n = line.split('  ',1)
@@ -280,6 +347,7 @@ def main():
             assert hashlib.sha256((ROOT/'code/night13_plan'/name).read_bytes()).hexdigest()==h
         assert hashlib.sha256((ROOT/'code/night13/rankwork.py').read_bytes()).hexdigest()==s['score_driver']
     verify_rank(ROOT)
+    verify_rank(ROOT/'quick')
     verify_devices(ROOT)
     verify_marks(ROOT)
     verify_alarms(ROOT)

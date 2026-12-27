@@ -1,5 +1,5 @@
 import unittest
-from verify_public import safe, check_rows, check_events, verify_devices
+from verify_public import safe, check_rows, check_events, verify_devices, check_full, check_cuts
 from pathlib import Path
 
 
@@ -30,3 +30,16 @@ class Public(unittest.TestCase):
         if not (root/'cuda/receipt.json').exists():
             self.skipTest('requires public receipts')
         verify_devices(root)
+
+    def test_auxiliary_full(self):
+        row = dict(n='350',status='OK',AP='.56',max_check='0',max_diff='0',
+                   **{'AUC-PR':'.56','VUS-PR':'.8','Standard-F1':'.61'})
+        rank = dict(vus='.8',AP='.56',standard='.61')
+        check_full(row,rank)
+        for k in ('n','AP','max_check','max_diff','VUS-PR','Standard-F1','AUC-PR'):
+            with self.assertRaises(AssertionError):
+                check_full(dict(row,**{k:'1'}),rank)
+
+    def test_exchange_missing(self):
+        with self.assertRaises(AssertionError):
+            check_cuts([],[])
