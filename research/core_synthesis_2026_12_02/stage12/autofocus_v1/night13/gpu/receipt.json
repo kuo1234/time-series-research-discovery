@@ -1,0 +1,55 @@
+{
+  "start_utc_s": 1798367663.366816,
+  "seed": 13,
+  "pins": {
+    "cf13.py": "ff28b518ad172f779d9ceb2b1bf200d2e082e9da8e76f415c6151347fd9f9fc2",
+    "clip.safetensors": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840",
+    "eng.py": "e094cead6ac3a0bba3a764b2433219b34688133d61d85bf688bf9fa83b748bee",
+    "frame.npy": "276b3d28a66870ae179373a3cb4f602c1a9fe638b6f2722756e4f4e51a3b4ae9"
+  },
+  "tolerance": 1e-06,
+  "device": "cpu",
+  "thp": false,
+  "max_rss_mib": 3072,
+  "real_files": 0,
+  "blind": "NOT_RUN_SYNTHETIC_FAILED",
+  "phase": "NOT_RUN_GATE_ONLY",
+  "criterion": "min(single,double) > max(regular,seam) on two-donor acceptance rates",
+  "code": {
+    "d13_gate.py": "a40ac6fcec8a872194691b36157edc405cf81f6a6b4863aa88d0b7a230639199",
+    "test_gate.py": "7950f774d45b90e5ebd2cd549dcdf5603cb3e008c3f61ea9827966e24c1163df",
+    "run.sh": "44f4a0d135bcc8408979f1757409561af7dff10d93a0293571dc67bfd3d7e192",
+    "finalize.py": "a938621a118d1c95952ff7b2d123d24127c319bb9e0c46ba51f8438db8b258ef"
+  },
+  "environment": {
+    "python": "3.12.3",
+    "arch": "aarch64",
+    "numpy": "1.26.4",
+    "torch": "2.13.0+cu130",
+    "open_clip": "3.2.0",
+    "tf32": false,
+    "threads": 1
+  },
+  "render_sha256": "6444cab2b28381750992f3006f924ef3a91189042b1e57e510eac08369a34383",
+  "rates": {
+    "single": 1.0,
+    "double": 1.0,
+    "regular": 1.0,
+    "seam": 1.0
+  },
+  "reverse_equal": true,
+  "restore_equal": true,
+  "max_token_error": 0.0,
+  "max_effect_error": 0.0,
+  "status": "FAIL_DISCRIMINATION",
+  "end_utc_s": 1798368065.0720398,
+  "tables": {
+    "gpu_controls.csv": "de16606d89ffd14e7e5d645d1f9b0d8403c4461f5cbf42cc34c1a62b1756bdb3",
+    "phase.csv": "b61c45701cbce9d77489ea5f227ff8a6823cbac87dee46d433c4dfea77ee7c1a",
+    "gpu_cost.csv": "1faa72241a67e9572ae96d83e90573ec03bb501562ed6f5dd72340f5fc1fdf79"
+  },
+  "cpu_pin_checked": "e7afa8197a6187bd1ac5c1260ebb569c9980d695907bf38732f26b36ce6fdb74",
+  "cuda": "NOT_RUN_GPU_BUSY",
+  "run_receipt_sha256": "fb203f8f6263de144b9aafcac42d51199045997e8214dd0e5b8f2873fae332ef",
+  "full_seal": false
+}

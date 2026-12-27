@@ -1,0 +1,3 @@
+panel,arm,reference,policy,n,status,device,batch,renders,images,cache_hits,cpu_slots,peak_cuda_bytes,clock_mhz,inference_seconds,images_per_second,seconds,peak_rss_kib
+synthetic,D_CF,D_ALL,two_donors,22,FAIL_DISCRIMINATION,cpu,8,348,704,0,1,NA,NA,393.8039428461343,1.7876915982912451,401.70522379875183,2516976
+blind,D_CF,D_ALL,two_donors,0,NOT_RUN_SYNTHETIC_FAILED,cpu,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
