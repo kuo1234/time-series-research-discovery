@@ -146,7 +146,7 @@ def score(work,panel):
     pools["other_long_if_repeat"]=int(((b["repeat"]>0)&stats["long"][:,:5].any(1)).sum())
     pools["other_short_if_repeat"]=int(((b["repeat"]>0)&stats["short"].any(1)).sum())
     prefix=panel+"_"
-    ev.save(prefix+"locks",[dict(panel=panel,**old,**pools,**checked)])
+    ev.save(prefix+"locks",[dict(panel=panel) | old | pools | checked])
     ev.save(prefix+"flow",inventory(panel,h,z,ix,raw,stats,b))
     ev.save(prefix+"intervals",intervals(panel,h,old,t,b,schedule))
     ev.save(prefix+"cases",list(cases(panel,h,z,ix,raw,t,b)))
