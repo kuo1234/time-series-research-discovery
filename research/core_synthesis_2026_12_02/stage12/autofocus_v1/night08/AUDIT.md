@@ -1,0 +1,3 @@
+# After-seal reachability audit (score side only)
+
+Compare geometry of the three long queues, not just their ranks. Reconstruct eligible centers using complete 61-point spans outside the alarms, valid five-point centers in one 60-cell, not in EDGE2 cells. Count the ground-truth uncovered long events not already hit by EDGE2 with any such center, and the subset reachable by each four-per-file long queue, by the union with EDGE3/4, and by the full union. These are incidence counts before batch capacity and collision constraints, not attainable deployment scores. Also check which RAW flexible centers, if any, still have to be retained under protection of all potential long events. No labels or oracle scores flow back to the model.
