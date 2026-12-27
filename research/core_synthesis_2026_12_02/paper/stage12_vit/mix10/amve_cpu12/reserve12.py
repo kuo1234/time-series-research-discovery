@@ -58,7 +58,7 @@ def replay(h,z,g,c,rate,cal):
 
 def code():
     return [version(),digest(Path(__file__).read_bytes()),
-            *[digest(OUT/q) for q in ("blind.json","additional.json")]]
+            *[digest((OUT/q).read_bytes()) for q in ("blind.json","additional.json")]]
 
 
 def main(work):
