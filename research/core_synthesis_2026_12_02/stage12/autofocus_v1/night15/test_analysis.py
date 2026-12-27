@@ -1,6 +1,9 @@
 import unittest
 import numpy as np
 import analysis15 as a
+from audit15 import redistribution
+import report15
+from collections import defaultdict
 
 
 class Analysis(unittest.TestCase):
@@ -27,3 +30,16 @@ class Analysis(unittest.TestCase):
 
     def test_gate(self):
         self.assertEqual(a.gate([0,.01,.5,1]).tolist(),[0,1,2,3])
+
+    def test_retained(self):
+        self.assertEqual(redistribution(np.array([1,2,8,0,2]),np.array([0,0,0,5,10])),
+                         dict(one=1,few=2,lost=3,output=11,gained=1,added=5,added_held=8,retained=1))
+
+    def test_family(self):
+        tables = defaultdict(list)
+        z = {arm:np.random.default_rng(i).random(350) for i,arm in enumerate((*report15.ARMS,"N0"))}
+        report15.contrasts(tables,{f:z for f in report15.FIELDS},[dict(source=i%23) for i in range(350)])
+        tests = [row for row in tables["source_ci"] if "holm" in row]
+        self.assertEqual(len(tests),11)
+        self.assertTrue(all(row["metric"]=="VUS-PR" and row["p"]<=row["holm"]<=1 for row in tests))
+        self.assertEqual(len(tables["tail"]),153)

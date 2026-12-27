@@ -1,0 +1,23 @@
+NIGHT15 | preflight and scoring gates
+PASS  Downloaded plan SHA-256 and 23 non-directory members matched Git and Linux.
+PASS  8 prototype tests on macOS and Linux. The prototype's artificial two-source
+      trim removes both sources (macOS warning). Full inference uses 23 groups
+      and a separate implementation with explicit empty-denominator handling.
+PASS  5 input/edge, 4 blind control, 2 native-contract, 5 inference tests on both.
+PASS  Four-key rank smoke and no-bank box smoke, each in both file orders.
+PASS  All historical map pins, GPU archives and input manifests verified.
+NOTE  Incomplete first vector export isolated after memory pressure (434.55 s).
+      Its 7 complete files matched the new bank; no prior data or cache overwritten.
+PASS  Rank smoke identical with NUMPY_MADVISE_HUGEPAGE=0, both orders.
+PASS  VP2 union 129+71+150, disjoint; DUAL, ink and W60 alignment 350/350.
+PASS  Four-key bank smoke, supplement smoke, full-run matching digests.
+PASS  Rank, B and supplement reverse order replays 396 each; all main B decisions
+      rebuilt from scratch in the control lane and verified against the main seal.
+PASS  Announcement 2026-12-27 15:17:53 UTC; opening 15:18:07.777206 UTC.
+PASS  30 aliases identical across three lanes. U350 and CLEAN16 separate.
+PASS  Historical full-suite checks for 350 M2, J14, LOCAL receipts each.
+PASS  All D0 centers and windows replayed, M2 mask, P0 and sealed rank parents.
+PASS  Independent fixed-mask event table: 13 x 2 x 350.
+PASS  260 equal-count turnover and 360 post-hoc loss partition rows.
+PASS  Retrieval controls, exact budgets, shifts, 10+6 secondary Holm tests.
+PASS  Synthetic joint-loss partition fixture, macOS and Linux.
