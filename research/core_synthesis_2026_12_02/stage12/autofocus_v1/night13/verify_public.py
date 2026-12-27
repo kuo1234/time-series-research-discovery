@@ -6,12 +6,15 @@ import json
 import math
 from pathlib import Path
 import re
+from collections import defaultdict
+from functools import lru_cache
 
 ROOT = Path(__file__).resolve().parent
 if not __debug__:
     raise RuntimeError('assertions required')
 
 
+@lru_cache(maxsize=32768)
 def safe(v):
     if (re.search(r'(?i)\b[a-f0-9]{32}\b',v) or re.search(r'[/\\\[\]\r\n]',v)
             or v.startswith(('=','@')) or v.lower() in ('nan','inf','-inf','+inf')):
@@ -43,6 +46,138 @@ def read(path):
     return rows
 
 
+def check_events(row):
+    old,hit,kept,gain,lost,net = (int(row[k]) for k in ('old','hit','kept','gain','lost','net'))
+    assert min(old,hit,kept,gain,lost)>=0 and old==kept+lost and hit==kept+gain and net==gain-lost
+
+
+def verify_devices(root):
+    base = root/'code/night13' if (root/'code').exists() else root
+    digests = json.loads((root/'cuda/pixels.json').read_bytes())
+    assert digests['images']==2880 and digests['pixels']==20044800
+    assert hashlib.sha256((base/'visibility.py').read_bytes()).hexdigest()==digests['code']
+    assert hashlib.sha256((root/'cuda/visibility.csv').read_bytes()).hexdigest()==digests['sha']
+    experiments = read(root/'cuda/visibility.csv')
+    assert {r['policy']:int(r['accepted']) for r in experiments}==dict(isolated=30,periodic=0,late=30)
+    accepted = []
+    for device,folder in [('cpu','gpu'),('cuda','cuda')]:
+        d = root/folder
+        rec = json.loads((d/'receipt.json').read_bytes())
+        assert rec['device']==device and rec['render_sha256']==digests[device]
+        assert rec['status']=='FAIL_DISCRIMINATION' and rec['real_files']==0
+        assert rec['reverse_equal'] and rec['restore_equal'] and rec['blind'].startswith('NOT_RUN')
+        assert max(rec['max_token_error'],rec['max_effect_error'])<=rec['tolerance']==1e-6
+        for k,h in rec['tables'].items():
+            assert hashlib.sha256((d/k).read_bytes()).hexdigest()==h
+        for k,h in rec['code'].items():
+            p = base/k if k=='replay_cuda.py' else root/'gpu'/k
+            assert hashlib.sha256(p.read_bytes()).hexdigest()==h
+        cost = read(d/'gpu_cost.csv')
+        assert len(cost)==2 and cost[0]['images']=='704' and cost[1]['n']=='0'
+        assert all(r['n']=='0' for r in read(d/'phase.csv'))
+        a = {}
+        for r in read(d/'gpu_controls.csv'):
+            if r['panel']=='blind':
+                assert r['n']=='0'
+                continue
+            assert int(r['accepted'])+int(r['vetoed'])==int(r['n'])==2
+            assert a.setdefault(r['case'],int(r['accepted']))==int(r['accepted'])
+        assert len(a)==11 and all(a[t]==2 for t in ('single','double','regular','seam'))
+        assert all(a[t]==0 for t in ('no_event','self','same_patch'))
+        accepted.append(a)
+    assert accepted[0]==accepted[1]
+
+
+def verify_alarms(root):
+    d = root/'alarm'
+    assert all(r['status']=='ok' and float(r['delta'])==0 for r in read(d/'preflight.csv'))
+    def key(r):
+        return r['panel'],r['mode'],r['policy'],r['arm']
+    cases = read(d/'alarm.csv.gz')
+    table = {key(r):r for r in cases}
+    assert len(cases)==len(table)==5*22*13
+    sizes = dict(U350=350,U279=279,OMIT30=320,OTHER71=71,CLEAN=16)
+    for (panel,mode,policy,a),r in table.items():
+        assert int(r['n'])==sizes[panel]
+        for total,left,right in [('points','tp_points','normal'),('boxes','empty','hit_boxes'),
+            ('boxes','tp11','fp11'),('events','tp11','fn11'),('truth_points','tp_points','fn_points'),
+            ('short','single','short2'),('total','normal_total','truth_points')]:
+            assert int(r[total])==int(r[left])+int(r[right])
+        assert int(r['events'])==int(r['short'])+int(r['long'])+int(r['missed'])
+        if policy in ('points','boxes_points'):
+            m = table[panel,mode,'a0.1','M2']
+            assert r['points']==m['points'] and r['same_points']==r['n']
+            if policy=='boxes_points':
+                assert r['boxes']==m['boxes'] and r['same_boxes']==r['n']
+        if panel=='CLEAN':
+            assert r['normal']==r['points'] and r['empty']==r['boxes']
+    seen = set()
+    for r in read(d/'events_paired.csv.gz'):
+        check_events(r)
+        panel,mode,policy,arm = key(r)
+        kind,size = r['kind'],r['size']
+        seen.add((key(r),kind,size))
+        assert r['hit']==table[key(r)][('' if kind=='coverage' else 'peak_')+size]
+        col = {'coverage':'','peak':'peak_','peak_vs_D0':'d0_'}[kind]+size
+        assert r['old']==table[panel,mode,policy,'M2'][col]
+    assert len(seen)==4*22*13*12
+    sources = defaultdict(list)
+    for r in read(d/'f1_source.csv'):
+        sources[key(r)].append(r)
+        for metric,x,y,z in [('author_f1','edges','empty','missed'),('one_f1','tp11','fp11','fn11')]:
+            num = 2*int(r[x])
+            assert abs(num/max(1,num+int(r[y])+int(r[z]))-float(r[metric]))<=1e-12
+    assert len(sources)==22*13
+    for k,rows in sources.items():
+        assert len(rows)==len({r['source'] for r in rows})==23 and sum(int(r['n']) for r in rows)==350
+        for metric in ('author_f1','one_f1','author_oracle'):
+            assert abs(math.fsum(float(r[metric]) for r in rows)/23-float(table[k][metric]))<1e-12
+    assert not any(int(r['strict_alarm_pass']) for r in read(d/'decision.csv')
+                   if r['panel']=='U350' and r['arm']=='C_JOINT')
+    print('Alarm: 1,430 panel rows, event identities and 23-source F1 verified')
+
+
+def verify_marks(root):
+    d = root/'marks'
+    checks = read(d/'preflight.csv')
+    assert len(checks)==30 and all(r['status']=='ok' and r['value']==r['expected'] for r in checks)
+    budgets = {(r['panel'],r['policy'],r['arm']):r for r in read(d/'budget.csv')}
+    assert len(budgets)==1610
+    for r in read(d/'marks.csv'):
+        row = budgets[r['panel'],r['policy'],r['arm']]
+        assert int(row['active'])+int(row['unsent'])==int(r['n'])==int(row['n'])
+        assert int(row['sent'])+int(row['unused'])==int(row['cap'])
+        assert int(row['normal'])+int(row['repeat_event'])+int(r['exact_total'])==int(row['sent'])
+        assert int(row['inside'])+int(row['outside'])==int(row['sent'])
+        assert int(row['new_single'])<=int(row['new_short'])<=int(row['new_total'])
+        if row['windows']!='NA':
+            assert int(row['new_single'])<=int(row['pooled_cap'])<=int(row['visible'])<=int(row['oracle'])
+            assert int(row['spaced5'])<=int(row['count5'])<=int(row['visible'])
+            assert int(row['window_points'])==61*int(row['windows'])
+        for kind in ('d0','peak','m2'):
+            for name in ('single','short2','short','long','total'):
+                tag = kind+'_'+name+'_'
+                assert int(r[tag+'lost'])==0 and r[tag+'before']==r[tag+'kept']
+                assert int(r[tag+'before'])+int(r[tag+'gain'])==int(r[tag+'after'])
+    for r in read(d/'paired.csv'):
+        for size in ('single','short2','short','long','total'):
+            v = {k:r[size+'_'+k] for k in ('before','after','kept','gain','lost','net')}
+            check_events(dict(v,old=v['before'],hit=v['after']))
+        if r['arm']=='pool' and r['reference']=='ink3':
+            assert r['sent_delta']=='0'
+            for a,tem in [('pool','single_after'),('ink3','single_before')]:
+                assert budgets[r['panel'],r['policy'],a]['new_single']==r[tem]
+    funnel = read(d/'singleton_funnel.csv')
+    for r in funnel:
+        for mode in ('Bi','CAP240'):
+            assert sum(int(v) for k,v in r.items() if k.startswith('first_'+mode+'_'))==int(r['events'])
+    assert {r['state']:int(r['events']) for r in funnel if r['arm']=='C_JOINT' and r['group']=='all'}=={
+        'outside':10224,'inside_missed':1240,'d0_hit':72}
+    for r in read(root/'matched.csv'):
+        assert sum(int(r[k]) for k in ('short','long','duplicates','normal'))==int(r['sent'])
+    print('Marking: 350 D0 replays, prefixes, net/gross identities, caps and funnel verified')
+
+
 def verify_rank(d):
     rank = read(d/'ranking.csv')
     check_rows(rank)
@@ -71,6 +206,58 @@ def verify_rank(d):
     print('Rank: 22 curves, paired contributions and historical controls verified')
 
 
+def verify_delivery(root):
+    manifest = json.loads((root/'manifest.json').read_bytes())
+    receipts = json.loads((root/'receipts.json').read_bytes())
+    seal = json.loads((root/'seal_public.json').read_bytes())
+    assert manifest['receipt_sha256']==hashlib.sha256((root/'receipts.json').read_bytes()).hexdigest()
+    assert manifest['cpu']==seal['sha256'] and manifest['exposed'] is True
+    assert manifest['panels']==dict(blind=396,duplicate=30,real=350,clean=16,sources=23)
+    assert manifest['panels']['blind']-manifest['panels']['duplicate']==350+16
+    assert seal['at']<=receipts['prefix_at']<min(v['at'] for v in receipts['opening'].values())
+    assert set(receipts['opening'])=={'rank','alarm','marks'}
+    assert receipts['counts']==dict(quick=350,primary=700,full=1750,vus=5250)
+    for n,h in receipts['files'].items():
+        assert Path(n).name==n and hashlib.sha256((root/n).read_bytes()).hexdigest()==h
+    assert {r['policy']:int(r['n']) for r in read(root/'accounting.csv')}==receipts['counts']
+    ranks = read(root/'ranking.csv')
+    assert all(r['policy']=='native250' and int(r['n'])==350 for r in ranks)
+    scores = {r['arm']:float(r['vus']) for r in ranks}
+    assert scores.keys()==set(seal['arms'])
+    full = read(root/'official_metrics.csv')
+    assert {r['arm'] for r in full}=={'N0','M2','W2','R7','N2','U2','PERM','C_JOINT'}
+    assert all(abs(float(r['AUC-PR'])-float(r['AP']))<1e-9 for r in full)
+    assert [r['arm'] for r in ranks if float(r['vus'])>=.69]==['LOCAL']
+    assert scores['C_JOINT']<.69 and scores['PERM']>max(scores[a] for a in ('W2','PLACEBO','SHIFT'))
+    contributions = defaultdict(list)
+    for r in read(root/'rank_sources.csv'):
+        assert int(r['n'])>=2
+        contributions[r['arm'],r['reference']].append(r)
+    assert len(contributions)==44
+    for (a,b),group in contributions.items():
+        assert sum(int(r['n']) for r in group)==350
+        assert abs(math.fsum(float(r['contribution']) for r in group)-scores[a]+scores[b])<1e-10
+    for r in read(root/'rank_tail.csv'):
+        worst = [float(r[f'loss_rank_{i}']) for i in range(1,11)]
+        assert worst==sorted(worst)
+    assert all(float(r['fraction_pp'])<=100 for r in read(root/'long_tail.csv'))
+    for r in read(root/'sharing.csv'):
+        assert int(r['windows_hit'])+int(r['extra_exact'])==int(r['exact'])
+        assert int(r['multi_exact'])==int(r['multi'])+int(r['extra_exact'])
+    cuts = {(r['arm'],r['policy']):r for r in read(root/'exchange.csv')}
+    assert len(cuts)==88
+    for r in read(root/'exchange_regions.csv'):
+        a = cuts[r['arm'],r['policy']]
+        assert r['k']==a['k']
+        for k,t in [('entered','in_true'),('left','out_true')]:
+            assert sum(int(r[k+'_'+s]) for s in ('edge','core','short'))==int(a[t])
+            assert int(r[k+'_exterior'])+int(r[k+'_gap'])+int(a[t])==int(a['enter'])
+    fails = {r['arm']:r['status'] for r in read(root/'failures.csv')}
+    assert fails['D_CF']=='FAIL_DISCRIMINATION' and fails['ViT4TS']=='UNAVAILABLE'
+    assert fails['C_JOINT']=='FAIL' and fails['D_PHASE']=='NOT_RUN'
+    print('Native: 22 x 350, eight complete metric sets, receipt chain and failure states verified')
+
+
 def main():
     hashes = ROOT/'SHA256SUMS'
     if hashes.exists():
@@ -93,6 +280,10 @@ def main():
             assert hashlib.sha256((ROOT/'code/night13_plan'/name).read_bytes()).hexdigest()==h
         assert hashlib.sha256((ROOT/'code/night13/rankwork.py').read_bytes()).hexdigest()==s['score_driver']
     verify_rank(ROOT)
+    verify_devices(ROOT)
+    verify_marks(ROOT)
+    verify_alarms(ROOT)
+    verify_delivery(ROOT)
     print('NIGHT13: public commitments verified')
 
 

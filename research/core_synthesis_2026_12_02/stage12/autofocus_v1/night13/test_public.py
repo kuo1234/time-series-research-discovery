@@ -1,5 +1,6 @@
 import unittest
-from verify_public import safe, check_rows
+from verify_public import safe, check_rows, check_events, verify_devices
+from pathlib import Path
 
 
 class Public(unittest.TestCase):
@@ -14,3 +15,18 @@ class Public(unittest.TestCase):
         rows = [dict(arm='M2',policy='native250',n='349',status='OK',vus='0.69',max_error='0')]
         with self.assertRaises(ValueError):
             check_rows(rows)
+
+    def test_event_account(self):
+        r = dict(old=8,hit=10,kept=7,gain=3,lost=1,net=2)
+        check_events(r)
+        for k in r:
+            with self.assertRaises(AssertionError):
+                check_events(dict(r,**{k:12}))
+
+    def test_cpu_and_gpu(self):
+        root = Path(__file__).resolve().parent
+        if not (root/'cuda').exists():
+            root = root.parents[1]
+        if not (root/'cuda/receipt.json').exists():
+            self.skipTest('requires public receipts')
+        verify_devices(root)
