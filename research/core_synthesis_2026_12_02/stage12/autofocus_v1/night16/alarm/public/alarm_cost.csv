@@ -1,0 +1,2 @@
+version,panel,arm,reference,policy,n,missing,status,mode,workers,input_points,elapsed_s,cpu_s,peak_mib,new_forwards,readouts,safe_audit_readouts,baseline_replays,prototype_readouts,issue_evaluations,diagnostic_evaluations,windows_checked
+NIGHT16.1,U350+CLEAN16,ALL17,M2+J14+R_FLOOR,all,366,0,PASS,Bi+CAP240,1,18237161,141.93376023694873,138.796950176,879.93359375,0,12444,3676,366,34,62220,24888,350

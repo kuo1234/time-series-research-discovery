@@ -1,0 +1,17 @@
+ADMITTED 1 12 queued 1798393540.7758238 start 1798393540.7759585
+test_complete_release_and_tamper (__main__.Publish.test_complete_release_and_tamper) ... ok
+test_private_contract_and_guard (__main__.Publish.test_private_contract_and_guard) ... ok
+test_resampled_ratio (__main__.Publish.test_resampled_ratio) ... ok
+test_bad_inputs (__main__.Scoring.test_bad_inputs) ... ok
+test_clean_and_ties (__main__.Scoring.test_clean_and_ties) ... ok
+test_contact_does_not_guarantee_peak (__main__.Scoring.test_contact_does_not_guarantee_peak) ... ok
+test_distinct_readouts (__main__.Scoring.test_distinct_readouts) ... ok
+test_exact_adapter (__main__.Scoring.test_exact_adapter) ... ok
+test_intersections_and_gaps (__main__.Scoring.test_intersections_and_gaps) ... ok
+test_one_to_one_against_exhaustive_pairs (__main__.Scoring.test_one_to_one_against_exhaustive_pairs) ... ok
+test_stage_recovery (__main__.Scoring.test_stage_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 3.888s
+
+OK

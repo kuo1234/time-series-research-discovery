@@ -7,3 +7,4 @@ One shared worker slot per job; shared ceiling 12. Source PCG64 seed 16, 10000 d
 NIGHT16.1 plan 36 files incl. 12 pinned parents. SHA-256 in protocol.md.
 CPU inputs: NIGHT11 blind cache, NIGHT14 CPU predictions. Regression against
 NIGHT15 blind rank and box seals. No new real forward passes.
+Synthetic only: Windows RTX 3070, OpenCLIP 3.2.0. See gpu_lock.json for runtime and code pins.

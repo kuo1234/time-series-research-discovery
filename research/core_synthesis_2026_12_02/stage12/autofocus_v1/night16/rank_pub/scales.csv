@@ -1,0 +1,5 @@
+version,panel,arm,reference,mode,policy,n,missing,status,valid,chosen,added,lift,identical,moved,mass,tied,tiny
+16.1,U350,L8,R_FLOOR,NONE,get_metrics,350,0,OK,1197444,237006,NA,NA,NA,NA,NA,NA,NA
+16.1,U350,L30,R_FLOOR,NONE,get_metrics,350,0,OK,1000254,113748,NA,NA,NA,NA,NA,NA,NA
+16.1,U350,L60,R_FLOOR,NONE,get_metrics,350,0,OK,780352,135081,NA,NA,NA,NA,NA,NA,NA
+16.1,U350,R16,R_FLOOR,NONE,get_metrics,350,0,OK,NA,NA,434215,5237.358299673406,9,766270,4644.210849765701,6540506,3651

@@ -1,0 +1,13 @@
+version,panel,arm,reference,mode,policy,missing,status,n,exact,outside,lower,tie_lost,top_tied,early1,early2,late1,late2
+16.1,smoke,G16,G16,synthetic,single_fixed,0,EXPLORE,4,0,0,0,4,4,4,0,0,0
+16.1,smoke,phase_mean,G16,synthetic,single_fixed,0,EXPLORE,4,4,0,0,0,0,0,0,0,0
+16.1,smoke,zero,G16,synthetic,single_fixed,0,EXPLORE,4,4,0,0,0,4,0,0,0,0
+16.1,smoke,wrong_offset,G16,synthetic,single_fixed,0,EXPLORE,4,4,0,0,0,4,0,0,0,0
+16.1,dev,G16,G16,synthetic,single_fixed,0,EXPLORE,32,0,0,0,32,32,32,0,0,0
+16.1,dev,phase_mean,G16,synthetic,single_fixed,0,EXPLORE,32,32,0,0,0,0,0,0,0,0
+16.1,dev,zero,G16,synthetic,single_fixed,0,EXPLORE,32,12,0,0,20,32,12,4,0,0
+16.1,dev,wrong_offset,G16,synthetic,single_fixed,0,EXPLORE,32,16,0,16,0,16,0,0,16,0
+16.1,holdout,G16,G16,synthetic,single_fixed,0,EXPLORE,80,0,0,0,80,80,80,0,0,0
+16.1,holdout,phase_mean,G16,synthetic,single_fixed,0,EXPLORE,80,80,0,0,0,0,0,0,0,0
+16.1,holdout,zero,G16,synthetic,single_fixed,0,EXPLORE,80,20,0,0,60,80,28,16,0,0
+16.1,holdout,wrong_offset,G16,synthetic,single_fixed,0,EXPLORE,80,36,0,36,8,44,8,0,36,0

@@ -1,0 +1,3 @@
+version,panel,arm,reference,mode,policy,n,missing,status,requests,retries,forwards,reason
+16.1,NEW,REL1,HEIGHT_GRID,Bi,authorized,0,NA,NOT_RUN,0,0,0,No matching authorized handoff
+16.1,NEW,REL1,HEIGHT_GRID,CAP240,authorized,0,NA,NOT_RUN,0,0,0,No matching authorized handoff
