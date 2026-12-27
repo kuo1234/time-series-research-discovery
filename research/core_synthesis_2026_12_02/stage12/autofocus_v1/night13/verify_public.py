@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 import re
 from collections import defaultdict
+from datetime import datetime
 from functools import lru_cache
 
 ROOT = Path(__file__).resolve().parent
@@ -219,6 +220,14 @@ def check_full(r,rank):
         assert abs(float(r[metric])-float(rank[field]))<=1e-9
 
 
+def check_delta(r,table):
+    assert int(r['n'])==350 and r['status']=='OK'
+    x,y = (float(table[r[k]][r['metric']]) for k in ('arm','reference'))
+    assert float(r['baseline'])==y and float(r['mean'])==x
+    assert abs(x-y-float(r['delta']))<1e-12
+    assert r['direction']==('up' if x>y else 'down' if x<y else 'tie')
+
+
 def check_cuts(exchange,regions):
     cuts = {(r['arm'],r['policy']):r for r in exchange}
     assert len(cuts)==len(exchange)==88
@@ -259,6 +268,17 @@ def verify_delivery(root):
     assert len(receipts['files'])==9 and manifest['local_full']['n']==350
     code = root/'code/night13' if (root/'code').is_dir() else root
     assert receipts['script']==hashlib.sha256((code/'audit13.py').read_bytes()).hexdigest()
+    assert manifest['local_full']['script']==hashlib.sha256((code/'local13.py').read_bytes()).hexdigest()
+    assert manifest['local_full']['score']==manifest['supplement']['local_metrics.csv']
+    assert manifest['prefix']==receipts['prefix'] and manifest['freeze']==seal['freeze']
+    assert manifest['duplicate_checks']==30 and manifest['reverse_replayed']==396
+    assert manifest['primary']==json.loads((root/'config.json').read_bytes())['primary']
+    for key,name in [('prelock','gpu/prelock.json'),('cpu','gpu/receipt.json'),('cuda','cuda/receipt.json')]:
+        assert manifest['D'][key]==hashlib.sha256((root/name).read_bytes()).hexdigest()
+    clock = manifest['timing_utc_seconds']
+    assert clock['cpu']==seal['at'] and clock['prefix']==receipts['prefix_at']
+    assert clock['cpu']<clock['synthetic_end']<datetime.fromisoformat(clock['prelock_iso']).timestamp()<clock['prefix']
+    assert all(clock[k]==r['at']<clock['cuda_replay'] for k,r in receipts['opening'].items())
     for n,h in manifest['supplement'].items():
         assert Path(n).name==n and hashlib.sha256((root/n).read_bytes()).hexdigest()==h
     for n,h in receipts['files'].items():
@@ -280,6 +300,14 @@ def verify_delivery(root):
             check_full(row,next(r for r in ranks if r['arm']==row['arm']))
         else:
             assert abs(float(row['VUS-PR'])-.5191277370895929)<=1e-9
+    metrics = {r['arm']:r for r in full+[local]}
+    deltas = read(root/'metric_deltas.csv')
+    assert len(deltas)==len({(r['arm'],r['reference'],r['metric']) for r in deltas})==120
+    for r in deltas:
+        check_delta(r,metrics)
+    preflight = read(root/'preflight.csv')
+    assert len(preflight)==55 and all(r['status']=='ok' and abs(float(r['value'])-float(r['expected']))<=1e-9
+                                      for r in preflight)
     assert [r['arm'] for r in ranks if float(r['vus'])>=.69]==['LOCAL']
     assert scores['C_JOINT']<.69 and scores['PERM']>max(scores[a] for a in ('W2','PLACEBO','SHIFT'))
     contributions = defaultdict(list)
@@ -302,7 +330,7 @@ def verify_delivery(root):
         assert abs(math.fsum(worst)/10-float(ref['worst10_mean']))<1e-9
     drops = read(root/'long_tail.csv')
     alarms = {(r['arm'],r['mode'],r['policy']):r for r in read(root/'alarm/alarm.csv.gz') if r['panel']=='U350'}
-    assert drops and all(0<=float(r['fraction_pp'])<=100 for r in drops)
+    assert len(drops)==210 and all(0<=float(r['fraction_pp'])<=100 for r in drops)
     for r in drops:
         ref = alarms[r['arm'],r['mode'],r['policy']]
         assert r['n']==ref['less_long'] and 1<=int(r['order'])<=10
@@ -346,6 +374,7 @@ def main():
         for name,h in f['code'].items():
             assert hashlib.sha256((ROOT/'code/night13_plan'/name).read_bytes()).hexdigest()==h
         assert hashlib.sha256((ROOT/'code/night13/rankwork.py').read_bytes()).hexdigest()==s['score_driver']
+        assert (ROOT/'code/night13/verify_public.py').read_bytes()==(ROOT/'verify_public.py').read_bytes()
     verify_rank(ROOT)
     verify_rank(ROOT/'quick')
     verify_devices(ROOT)

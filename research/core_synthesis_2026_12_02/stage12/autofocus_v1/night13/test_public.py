@@ -1,5 +1,5 @@
 import unittest
-from verify_public import safe, check_rows, check_events, verify_devices, check_full, check_cuts
+from verify_public import safe, check_rows, check_events, verify_devices, check_full, check_cuts, check_delta
 from pathlib import Path
 
 
@@ -43,3 +43,12 @@ class Public(unittest.TestCase):
     def test_exchange_missing(self):
         with self.assertRaises(AssertionError):
             check_cuts([],[])
+
+    def test_direction_and_baseline(self):
+        table = {'LOCAL':{'AP':.65},'R7':{'AP':.68}}
+        r = dict(arm='LOCAL',reference='R7',metric='AP',baseline=.68,mean=.65,
+                 delta=-.03,direction='down',status='OK',n=350)
+        check_delta(r,table)
+        for bad in [dict(delta=0), dict(direction='up'), dict(baseline=.65), dict(n=349)]:
+            with self.assertRaises(AssertionError):
+                check_delta({**r,**bad},table)
