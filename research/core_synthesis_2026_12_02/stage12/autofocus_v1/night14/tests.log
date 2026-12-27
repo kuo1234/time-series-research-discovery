@@ -1,0 +1,54 @@
+NIGHT14 / anonymous execution and verification log / 2026-12-27 UTC
+
+Plan and prediction integrity
+PASS  plan archive: 17 payloads matched Git; 7 prototype tests on each of three hosts.
+PASS  four-key smoke: fresh and cached predictions and metadata identical.
+PASS  original 18 and supplementary 4 arms: 396 forward and reverse files each.
+PASS  batch replay: 5 policies, 350 keys each, 8,750 marks each.
+PASS  calibration freeze before holdout: 90 calibration and 90 separate validation files.
+PASS  public commitment posted 13:26:13, isolated opening 13:26:37.923929.
+PASS  30 duplicates; 350 unique real files; 23 source clusters; 16 normal files.
+PASS  9 historical curves checked on 350 files; M2 boxes and every D0 window checked.
+
+Independent CPU and aggregate checks
+PASS  isolated quick run: 350 files x 22 results; 3,555 hits and 4,145 misses.
+PASS  independent sealed curve digest check: 7,700 entries, 7,451 distinct file/curve pairs.
+PASS  all 8 native workers completed: 909+1060+871+860+907+871+1165+1057 = 7,700.
+PASS  22 arms x 350 native results. Full suites: 1,493 cache hits and 1,657 misses.
+      Other arms: 153 complete hits, 691 identical historical results, 3,706 new.
+      Per-task seconds summed across workers: 33,485.178; quick: 2,548.127.
+PASS  max absolute VUS-PR error vs quick 4.440892098500626e-16; AP and Standard-F1 zero.
+PASS  historical regression maximum 4.440892098500626e-16. Paired inference:
+      438 ranking contrasts, 23 sources, 10,000 cluster draws each, seed 14.
+PASS  6 concordance rows, 15 factorial effects, 50 acceptance and status records.
+Native ledger SHA256 2812b94f3d442b40d732127d8177fbc4e054d3e27a8fad710feb125e658dc7c7
+Rank summary SHA256 e03db31e959e1b1279cd10a191c0361558de4b7fc4fea3c771a1b072102b8452
+PASS  alarm: 366 scored, 12 public tables, 732 policies and comparisons per panel.
+PASS  marks: 366 scored, 10 public tables, 273 U350 lists, 4 historical controls.
+PASS  movement and attrition: sealed geometry and exact issued-list replay.
+PASS  visibility: 3 synthetic tests on evaluation host; 80 long-event strata and
+      6 shared-window pair rows reconciled with the original aggregate tables.
+PASS  concordance arithmetic: synthetic test on evaluation host.
+
+GPU / Windows RTX 3070
+PASS  6 unit tests; 1,422 cases per direction, 1,418 matched; 4 expected NO_SIX.
+PASS  686,400 images, zero replay decision mismatches, max effect error 0.
+PASS  recomputed all votes and 750 control rows from the two pinned private files;
+      verified the public tables on Windows and macOS with the standard library.
+FAIL  synthetic gate: regular, late_regular, regular83, seam, background, step.
+NOT_RUN  P3 real data, including any real veto and downstream re-ranking.
+
+Local tests (each discovery group in a separate process, Python 3.14.6)
+Command: python3 -B -m unittest discover -s <directory>
+PASS  night14_plan    7 tests
+PASS  night14        27 tests
+PASS  night14/marks  10 tests
+PASS  night14/alarm   9 tests
+PASS  night14/gpu     6 tests
+Total: 59 tests, 0 failures.
+Checks include ties, flat inputs, endpoints, donor shortages, replay, matched budgets,
+duplicate equivalence, simultaneous changes, gross losses, ratios, source deletion,
+equal-count controls, nested script inventory, invalid CSV cells and missing scores.
+
+Test success confirms execution and accounting. Experimental failures and unavailable
+panels are reported separately in failures.csv and decision.md.
