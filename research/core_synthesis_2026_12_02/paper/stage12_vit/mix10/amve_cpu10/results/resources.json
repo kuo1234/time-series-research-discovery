@@ -32,6 +32,7 @@
   "extras": {
     "null_seconds": 40.00340711699937,
     "transport_seconds": 42.43231238199951,
-    "integrity_single_seconds": 17.09756971800016
+    "integrity_single_seconds": 17.09756971800016,
+    "last_seconds": 68.02027354799975
   }
 }

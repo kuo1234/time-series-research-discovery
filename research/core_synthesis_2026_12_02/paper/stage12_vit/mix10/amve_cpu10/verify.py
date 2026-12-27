@@ -115,7 +115,62 @@ def check():
     print("OK: frozen old centers, calibration, development choice, all 4 panels and 264 settings")
 
 
+
+def supplementary():
+    def rows(stem):
+        return table(OUT/(stem+".csv"))
+    retention = rows("retention")
+    assert len(retention) == 16
+    for x in retention:
+        panel, old = x["panel"], x["lock"]
+        prior = next(a for a in rows(panel+"_locked") if a["lock"]==old)
+        fresh = next(a for a in rows(panel+"_paired") if a["lock"]==old and
+                     a["test"]=="dynamic" and a["support"]=="61")
+        assert x["old_sha256"] == x["kept_sha256"] and int(x["shifted"])==0
+        assert int(x["added_at_partial_box"]) == 0
+        for key in ("long","short","single"):
+            assert int(x["lost_"+key])==0
+            assert x["before_"+key]==prior["actual_"+key] and x["gained_"+key]==fresh[key]
+            assert int(x["after_"+key])==int(x["before_"+key])+int(x["gained_"+key])
+        assert sum(int(x[k]) for k in ("old_long_anchor_only","old_short_route_only","old_both")) == int(x["before_long"])
+        assert x["old_short_route_only"]==prior["old_lone"] and x["old_windows"]==prior["sent"]
+    for panel in ("dev","new","old","shift"):
+        dyn = rows(panel+"_paired")[5]
+        for r in (x for x in rows("routes") if x["panel"]==panel):
+            prefix = "ref_" if r["method"]=="FILE" else ""
+            assert sum(int(r[k]) for k in r if k.startswith("repeat_"))==int(dyn[prefix+"repeat"])
+        for k in ("sent","long","normal","normal5","clean_active"):
+            chosen = next(x for x in rows("transfer") if x["panel"]==panel and x["method"]=="BANK.NOISE.5" and x["threshold"]=="initial")
+            assert chosen[k]==dyn[k]
+    for x in rows("joint"):
+        assert sum(int(x[k]) for k in ("lower","tied","higher")) == int(x["draws"]) == 2000
+    for name, n in [("transfer",80),("guards",300),("bridge",448),("matched",352),
+                    ("oracle",16),("transport_rows",186),("last_rows",18)]:
+        data = rows(name)
+        assert len(data)==n
+        for r in data:
+            assert int(r["sent"])==sum(int(r[k]) for k in ("normal","long","short","spill","repeat"))
+            for key in ("single","short","long"):
+                assert int(r["gain_"+key])-int(r["lost_"+key])==int(r[key])-int(r["ref_"+key])
+            if name in ("guards","oracle") or (name=="transport_rows" and r["tag"]!="FILE"):
+                assert int(r["sent"])<=int(r["ref_sent"])
+                assert int(r["gain_long"])+int(r["gain_short"])==0
+            if (name=="bridge" and r["keep_if"]=="keep") or (name=="last_rows" and r["method"] in ("F","keep","conservative")):
+                assert int(r["lost_long"])+int(r["lost_short"])==0
+                assert int(r["normal"])>=int(r["ref_normal"])
+            if name=="last_rows":
+                assert int(r["normal"])-int(r["ref_normal"])==int(r["up"])-int(r["down"])
+    for key, count in [("transport",62),("last",6)]:
+        seal = read(OUT/(key+".json"))
+        assert len(seal["shards"])==32 and len(seal["predictions" if key=="transport" else "actions"])==count
+        for r in rows(key+"_locked"):
+            assert int(r["file"])==(32768 if key=="last" and r["panel"]=="base" else 8192)
+            assert int(r["miss"])+int(r["actual_long"])==int(r["eligible_l"])
+    print("OK: direct event audit, retention hashes, calibration, stricter gates and new transport panels")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions required")
     check()
+    supplementary()
