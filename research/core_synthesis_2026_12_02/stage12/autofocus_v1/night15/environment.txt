@@ -1,0 +1,24 @@
+NIGHT15 · CPU scoring and replay
+Linux aarch64 7.0.0-1019-nvidia, Python 3.12.3
+NumPy 1.26.4, SciPy 1.16.3, pandas 2.3.3, scikit-learn 1.7.2
+Frozen OpenCLIP ViT-B-16-plus-240 visual inputs; no training.
+night10/run.sh: 1 shared slot per process, limit 12. CPU CUDA hidden.
+OMP, MKL, OPENBLAS, NUMEXPR threads: 1 each. Seed 15 for CPU.
+NUMPY_MADVISE_HUGEPAGE=0 for the second bank export and following jobs:
+allocation latency on the shared host; the partial first export was isolated.
+The four-key rank smoke was identical with both memory settings.
+Historical VP2 receipt digests are in bank15.py.
+
+External dependencies and original implementation (SHA-256)
+basic_metrics.py 1fcddedf5ada1d5221f39ee568c7fddb9e7181bd7e1c19636c2cbecf40c97707
+metrics.py 13957d15d3ebb2b743a4bebfa3a68af31e82a58ecc568557b4081ad90e38094d
+scorecache02/cache.py f0c31b4201bb88f11f2fb66aa0b1d9eaf83ed770b7a0210aec60ba3a13338ca6
+vit_parallel4/post/native4.py 1823e2de8057a6b4e67ab320863af6c0529256c111aa543dbcee926af964f1b5
+vit_parallel4/post/budget.py bac51b92e44e3751efdb2492139943f881b1cf9d530b95ed8397118e6cc375ce
+night10/run.sh 6050e5aea622820e16a427811504bb6b6f3202dbed5114338244a73dbf973815
+night13/rankwork.py fdf2d6610ab4139f3050376763ac351fc124f10f2bcf70f45b89faca92a155c8
+night14/opening14.py 857bb0bce5f1183d833a715a5d2a2b5e848e3581fa569c144cd87acbd4810288
+night14/book.json 5f5f11b6b09dc9761b63291a77340d0fb81f0b495bb1dc0bd441abd2a1d89537
+night14/rank_private.json 2812b94f3d442b40d732127d8177fbc4e054d3e27a8fad710feb125e658dc7c7
+
+Public verification: Python 3.11+ standard library with assertions enabled.
