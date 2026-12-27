@@ -1,0 +1,467 @@
+{
+  "aliases": 30,
+  "announced_at": 1798384673,
+  "announcement": "https://github.com/kuo1234/time-series-research-discovery/pull/128#issuecomment-8123600791",
+  "blind": 396,
+  "book": "5f5f11b6b09dc9761b63291a77340d0fb81f0b495bb1dc0bd441abd2a1d89537",
+  "draws": 10000,
+  "exposed": true,
+  "fixed": "47bdd5b2c0318d3a62aa3697be367f061d144fcb82cd647d011a224ea267a5b0",
+  "freeze_commit": "02dfc4921e01f3bfc30167b87ee84aae5c7e877f",
+  "implementation_commit": "f18d15ec6d08482adbf924f4375956e3ada3fc5d",
+  "opened": "54fea5382c7b88453a6decb07c5ab032de3a4b80131a3ee06c6ffda0d94fd907",
+  "opened_at": 1798384687.7772057,
+  "panels": {
+    "CLEAN16": 16,
+    "OMIT30": 320,
+    "OTHER71": 71,
+    "U279": 279,
+    "U350": 350
+  },
+  "plan": "80ea28c6c5ab28426962ff76dcba590cfa84b590",
+  "public": "492ebd6bf51689c7c99f99cea242c7864b0edcbf241050eabd2a887991ca5d79",
+  "public_files": [
+    "MECHANISM.md",
+    "RANK.md",
+    "README.md",
+    "REPLAY.md",
+    "RETRIEVAL.md",
+    "alarm.csv",
+    "alarm/alarm_decision.md",
+    "alarm/alarm_findings.md",
+    "alarm/alarm_methods.md",
+    "alarm/alarm_tests.log",
+    "alarm_alpha_best.csv",
+    "alarm_ci.csv",
+    "alarm_cost.csv",
+    "alarm_gate.csv",
+    "alarm_holm.csv",
+    "alarm_interaction.csv",
+    "alarm_leave.csv",
+    "alarm_loss.csv",
+    "alarm_subgroups.csv",
+    "alarm_tail.csv",
+    "alarm_weights.csv",
+    "attrition.csv",
+    "availability.csv",
+    "b_audit.csv",
+    "b_ci.csv",
+    "b_cost.csv",
+    "b_gate.csv",
+    "b_holm.csv",
+    "b_leave_out.csv",
+    "b_phase.csv",
+    "b_tail.csv",
+    "baseline.csv",
+    "blind_protocol.md",
+    "capacity.csv",
+    "clean.csv",
+    "code/night09/base.py",
+    "code/night10/run.sh",
+    "code/night11/metrics11.py",
+    "code/night12/events.py",
+    "code/night12/score12.py",
+    "code/night12/seal12.py",
+    "code/night12/shared.py",
+    "code/night13/alarm13.py",
+    "code/night13/alarm13_stats.py",
+    "code/night13/marks13.py",
+    "code/night13/marks13_core.py",
+    "code/night13/ranktables.py",
+    "code/night13/rankwork.py",
+    "code/night13_plan/branches13.py",
+    "code/night13_plan/cf13.py",
+    "code/night13_plan/judge13.py",
+    "code/night13_plan/rank13.py",
+    "code/night13_plan/score13.py",
+    "code/night13_plan/seal13.py",
+    "code/night13_plan/shared12.py",
+    "code/night14/opening14.py",
+    "code/night14/rank14.py",
+    "code/night14/record14.py",
+    "code/night14/stats14.py",
+    "code/night14/supplement14.py",
+    "code/night14_plan/batch14.py",
+    "code/night14_plan/curves14.py",
+    "code/night14_plan/deps14.py",
+    "code/night14_plan/gpu14.py",
+    "code/night14_plan/score14.py",
+    "code/night14_plan/seal14.py",
+    "code/night15/alarm/alarm15.py",
+    "code/night15/alarm/open_alarm.py",
+    "code/night15/alarm/report15.py",
+    "code/night15/alarm/test_alarm15.py",
+    "code/night15/alarm/verify_alarm.py",
+    "code/night15/analysis15.py",
+    "code/night15/attrition15.py",
+    "code/night15/audit15.py",
+    "code/night15/bank15.py",
+    "code/night15/commitment15.py",
+    "code/night15/controls15.py",
+    "code/night15/extra_score15.py",
+    "code/night15/geometry15.py",
+    "code/night15/gpu/audit.py",
+    "code/night15/gpu/check_lock.py",
+    "code/night15/gpu/controls.py",
+    "code/night15/gpu/export.py",
+    "code/night15/gpu/launch.py",
+    "code/night15/gpu/legacy.py",
+    "code/night15/gpu/legacy_pixels.py",
+    "code/night15/gpu/protocol.md",
+    "code/night15/gpu/test_gpu.py",
+    "code/night15/gpu/test_verify_gpu.py",
+    "code/night15/gpu/verify_gpu.py",
+    "code/night15/launch15.sh",
+    "code/night15/native15.py",
+    "code/night15/reconcile15.py",
+    "code/night15/report15.py",
+    "code/night15/review/open_review.py",
+    "code/night15/review/recheck_ci.py",
+    "code/night15/review/review_cases.py",
+    "code/night15/review/review_tables.py",
+    "code/night15/review/test_review.py",
+    "code/night15/review/verify_review.py",
+    "code/night15/test_analysis.py",
+    "code/night15/test_attrition.py",
+    "code/night15/test_controls.py",
+    "code/night15/test_native.py",
+    "code/night15/test_preflight.py",
+    "code/night15/test_public.py",
+    "code/night15/test_reconcile.py",
+    "code/night15/verify_public.py",
+    "code/night15_plan/PLAN.md",
+    "code/night15_plan/README.md",
+    "code/night15_plan/RETURN.md",
+    "code/night15_plan/REVIEW.md",
+    "code/night15_plan/RUN.md",
+    "code/night15_plan/boxes15.py",
+    "code/night15_plan/gpu15.py",
+    "code/night15_plan/outside15.py",
+    "code/night15_plan/pack15.py",
+    "code/night15_plan/rank15.py",
+    "code/night15_plan/score15.py",
+    "code/night15_plan/seal15.py",
+    "code/night15_plan/stage15.py",
+    "code/night15_plan/summary15.py",
+    "code/night15_plan/test15.py",
+    "code/night15_plan/verify_public.py",
+    "controls.csv",
+    "controls_holm.csv",
+    "cost.csv",
+    "decision.md",
+    "dense.csv",
+    "environment.txt",
+    "events_paired.csv",
+    "f1_source.csv",
+    "flank_check.csv",
+    "freeze_public.json",
+    "gpu/gpu_lock.md",
+    "gpu_controls.csv",
+    "gpu_cost.csv",
+    "gpu_decision.md",
+    "leave_out.csv",
+    "long_tail.csv",
+    "official_metrics.csv",
+    "oracle.csv",
+    "outside.csv",
+    "preflight.csv",
+    "priority.csv",
+    "priority_upper.csv",
+    "rank_receipt.json",
+    "rank_sources.csv",
+    "ranking.csv",
+    "reference.csv",
+    "review/b_review.md",
+    "rollback.csv",
+    "routing.csv",
+    "shifts.csv",
+    "source_ci.csv",
+    "status.csv",
+    "subgroups.csv",
+    "tail.csv",
+    "tests.log",
+    "turnover.csv",
+    "verify_public.py",
+    "veto.csv"
+  ],
+  "receipts": {
+    "freeze_public.json": "492ebd6bf51689c7c99f99cea242c7864b0edcbf241050eabd2a887991ca5d79",
+    "rank_receipt.json": "d3111123bfd09cd1502a2724f57cb63078f352987610f40e50ff99d11c1c7e7b"
+  },
+  "rows": 66080,
+  "seed": 15,
+  "sources": 23,
+  "tables": {
+    "alarm.csv": {
+      "file": "alarm/alarm.csv",
+      "rows": 1456,
+      "sha256": "679b8c3638446e457bf43afb2ac5c26645c8471aaac5ffe975ce9f2d4506bce9"
+    },
+    "alarm_alpha_best.csv": {
+      "file": "alarm/alarm_alpha_best.csv",
+      "rows": 208,
+      "sha256": "c3454b0eceb59347f7b4f923a17d872a932f35209fbbcfb4862493bcb6c6528a"
+    },
+    "alarm_ci.csv": {
+      "file": "alarm/alarm_ci.csv",
+      "rows": 912,
+      "sha256": "13506b473b78b51d3dec0cd0083c4d062ad0b3148f32b2c5691731ec0b57ee73"
+    },
+    "alarm_cost.csv": {
+      "file": "alarm/alarm_cost.csv",
+      "rows": 1,
+      "sha256": "26817505476507cfcdad8971bab528dac06f7efab3efa0528b9ce6937c6fbd63"
+    },
+    "alarm_gate.csv": {
+      "file": "alarm/alarm_gate.csv",
+      "rows": 78,
+      "sha256": "a8d0aca47bdb2b0586abe4302fb8eb0f767a859be47cc5a69623a2b2db488207"
+    },
+    "alarm_holm.csv": {
+      "file": "alarm/alarm_holm.csv",
+      "rows": 48,
+      "sha256": "a62e4163ff335f03f066c80c0be64b6395995f4b910f692ca41a9f9c7b41796a"
+    },
+    "alarm_interaction.csv": {
+      "file": "alarm/alarm_interaction.csv",
+      "rows": 14,
+      "sha256": "a86caaf47b58cf0c5cd5bacc8d58176add3dd7e49d14425615401782909da6cb"
+    },
+    "alarm_leave.csv": {
+      "file": "alarm/alarm_leave.csv",
+      "rows": 10488,
+      "sha256": "13d0640f95164d62b8973d2e490407296cfd74400177a2b39fc708e817a3104d"
+    },
+    "alarm_loss.csv": {
+      "file": "alarm/alarm_loss.csv",
+      "rows": 208,
+      "sha256": "e755ac85d3846f59e7879137c15358ddbf3888aac22aa574cff393a6473179b5"
+    },
+    "alarm_subgroups.csv": {
+      "file": "alarm/alarm_subgroups.csv",
+      "rows": 336,
+      "sha256": "9d0a0bdbc63e3d84cd763bb5acbce4330682159f7b097ba2401af3d8ddc5c246"
+    },
+    "alarm_tail.csv": {
+      "file": "alarm/alarm_tail.csv",
+      "rows": 4560,
+      "sha256": "d31d61816b94b518fed36702336cb3da33f57897642671a241876c4a036ddd81"
+    },
+    "alarm_weights.csv": {
+      "file": "alarm/alarm_weights.csv",
+      "rows": 840,
+      "sha256": "fc0394a42c38fdba366d2e72e851097175e8458e5970e956ff482d218d80606d"
+    },
+    "attrition.csv": {
+      "file": "attrition.csv",
+      "rows": 360,
+      "sha256": "bafa8c717f696dd68580da3d787532de4ebcfa04e5d6eacac97ec21482915195"
+    },
+    "availability.csv": {
+      "file": "review/availability.csv",
+      "rows": 20,
+      "sha256": "daf5180bb0dcba73898be54b289283074c557111df14e157bb62ed1601dfbcee"
+    },
+    "b_audit.csv": {
+      "file": "review/b_audit.csv",
+      "rows": 10,
+      "sha256": "676400135222b43e462045791bac18bd6846654c3f701c9860b36cbdb59f8ee8"
+    },
+    "b_ci.csv": {
+      "file": "review/b_ci.csv",
+      "rows": 724,
+      "sha256": "acc7a178fa2398a8e06542cff57d288d9f1fd391581013d2d93d75ebe9e65701"
+    },
+    "b_cost.csv": {
+      "file": "review/b_cost.csv",
+      "rows": 180,
+      "sha256": "92e7f9de736770ab8927c768e5e981b255959e1bc44cf4c2007030d19809e6a6"
+    },
+    "b_gate.csv": {
+      "file": "review/b_gate.csv",
+      "rows": 6,
+      "sha256": "5e4e92c3adf197dc92d9974562c8c58c47e590732d608794cce113698c168976"
+    },
+    "b_holm.csv": {
+      "file": "review/b_holm.csv",
+      "rows": 20,
+      "sha256": "081e1a845b696e392bda65acc767beaf20a45557f313fa19d58d7bab9b2219c7"
+    },
+    "b_leave_out.csv": {
+      "file": "review/b_leave_out.csv",
+      "rows": 16652,
+      "sha256": "82c0fcc8f8f68d99f279eeb2ae7799fe045c2d81280f2e4ca95c2b37df7d85b0"
+    },
+    "b_phase.csv": {
+      "file": "review/b_phase.csv",
+      "rows": 300,
+      "sha256": "40006faa11f21f6e98240963025117a07497d8b30bdf8a3a1ddf51ef203005bb"
+    },
+    "b_tail.csv": {
+      "file": "review/b_tail.csv",
+      "rows": 7240,
+      "sha256": "f72d0d8174c32aedb7b61532bc19c3632f581b8b54090900236d04b71ed4fbf3"
+    },
+    "baseline.csv": {
+      "file": "baseline.csv",
+      "rows": 17,
+      "sha256": "3d890fafe25d3405a53874a078bf73b091fbd4de6a103be1c5d8a470b56ac8b4"
+    },
+    "capacity.csv": {
+      "file": "review/capacity.csv",
+      "rows": 30,
+      "sha256": "22afa51d1448fe71c69ae1aadf16e4516f0d1c11801825415c54a8b70c681dbb"
+    },
+    "clean.csv": {
+      "file": "alarm/clean.csv",
+      "rows": 364,
+      "sha256": "d291b9eaa34f763ed94bf45e21200860ed9a2b2a7dc7e94d2fdff86016fb7702"
+    },
+    "controls.csv": {
+      "file": "controls.csv",
+      "rows": 36,
+      "sha256": "5e5c0f348403b9d7fcbb78b4b46bce95cf30cfbd29ec2e0eac03bfa2f5d854ea"
+    },
+    "controls_holm.csv": {
+      "file": "controls_holm.csv",
+      "rows": 16,
+      "sha256": "2a7bb005d797eb6853ffe4cbc5253fcc6ad7f8564abfdc893787c685e1af30dd"
+    },
+    "cost.csv": {
+      "file": "cost.csv",
+      "rows": 51,
+      "sha256": "513b765e4d951e3472031a776c993833917320788808ec1125e218bf00304c30"
+    },
+    "dense.csv": {
+      "file": "review/dense.csv",
+      "rows": 480,
+      "sha256": "303ef1304179db0446e54c5c0cbcc3381782198bc7583dca51217d692d578ff4"
+    },
+    "events_paired.csv": {
+      "file": "alarm/events_paired.csv",
+      "rows": 1456,
+      "sha256": "04e70a7806c54dc8a7040fd343ae1ad1eae063deca70539964a517ee3a83883a"
+    },
+    "f1_source.csv": {
+      "file": "alarm/f1_source.csv",
+      "rows": 12558,
+      "sha256": "7978c7972262f8b476014796a53cc0a47255fefd46d4e0d97236630dc7c54bc2"
+    },
+    "flank_check.csv": {
+      "file": "flank_check.csv",
+      "rows": 3,
+      "sha256": "9a60045e8a42993eccf99f9b454d32375aab3bb89d9c536ba56abc81850ee589"
+    },
+    "gpu_controls.csv": {
+      "file": "gpu/gpu_controls.csv",
+      "rows": 2464,
+      "sha256": "ccc31b6b6531fa51999455e8f407311f28d9a9f9cdc048b931edbf4c30f877f8"
+    },
+    "gpu_cost.csv": {
+      "file": "gpu/gpu_cost.csv",
+      "rows": 12,
+      "sha256": "133208d03746ea7471c0e30baf36e78a13e3c558f18f64f062321dea909e3418"
+    },
+    "leave_out.csv": {
+      "file": "leave_out.csv",
+      "rows": 153,
+      "sha256": "b185c29a0148f4446f90527f15d031ddff7d495e2d60786fa1aa30f37b5a29ad"
+    },
+    "long_tail.csv": {
+      "file": "alarm/long_tail.csv",
+      "rows": 1456,
+      "sha256": "0926892f0b1e079af5229bb23be58011b40e833aaa162ad73c24fd2d0c28a8d0"
+    },
+    "official_metrics.csv": {
+      "file": "official_metrics.csv",
+      "rows": 14,
+      "sha256": "068a1a881a298b70584e6ce8e9b1ee0cfd40128c43e97cea4c7631bc19848ae3"
+    },
+    "oracle.csv": {
+      "file": "oracle.csv",
+      "rows": 15,
+      "sha256": "d1518c38ef295fe575f7c7e850762cf36fdd85e73d8d95b3ad4af8eeed1db8ac"
+    },
+    "outside.csv": {
+      "file": "review/outside.csv",
+      "rows": 180,
+      "sha256": "01d8a73da338a06fd3d4b595daed1c56bb926bfaad9cab26bb5929d6804965ed"
+    },
+    "preflight.csv": {
+      "file": "preflight.csv",
+      "rows": 27,
+      "sha256": "f97db19442a55c660863d31b035f07c39714d7fab9763e95dcc236b379133d02"
+    },
+    "priority.csv": {
+      "file": "review/priority.csv",
+      "rows": 300,
+      "sha256": "04c9de057b28c107a361f07fb88e5989ec7ae0b57df49213f1adbe06e81e52a1"
+    },
+    "priority_upper.csv": {
+      "file": "review/priority_upper.csv",
+      "rows": 30,
+      "sha256": "1a6b576880163182677f558c31342f0a36e9fce384c8d603878db5a90bc7f876"
+    },
+    "rank_sources.csv": {
+      "file": "rank_sources.csv",
+      "rows": 520,
+      "sha256": "b9cb0d620b559f64bac6f679aace696c89d408dfc8271b9c58887b9f601ce57c"
+    },
+    "ranking.csv": {
+      "file": "ranking.csv",
+      "rows": 13,
+      "sha256": "99439afe0a1c628f9a5c983f09ef24188049d4d7e81c52e36baabc46d4b3fad8"
+    },
+    "reference.csv": {
+      "file": "review/reference.csv",
+      "rows": 100,
+      "sha256": "6f0e0e3425993883c49a1de7b11e7e58582159b3588945dde3899a67435223b4"
+    },
+    "rollback.csv": {
+      "file": "rollback.csv",
+      "rows": 7,
+      "sha256": "686321ee367c6d1aa56e85e860cca7d9ba68556205a438bbbe85c04cd686abfb"
+    },
+    "routing.csv": {
+      "file": "routing.csv",
+      "rows": 108,
+      "sha256": "fef120dbb30d15d4a9a7885f188fff4d1a1bd9c0d765d58aaf6060e5878fe666"
+    },
+    "shifts.csv": {
+      "file": "shifts.csv",
+      "rows": 45,
+      "sha256": "b1cbbb7aecf1fff4390c419ae1b3c8bbe96f1d8b27070c57e271f67657d43b3c"
+    },
+    "source_ci.csv": {
+      "file": "source_ci.csv",
+      "rows": 153,
+      "sha256": "2e8db53179481b133512802348a2937feffef2c8f3624671cdaca19f29c5b5ff"
+    },
+    "status.csv": {
+      "file": "status.csv",
+      "rows": 20,
+      "sha256": "49278fb2e6e01155bcce457db12eac83ff4592f977ab1b847ff775516471e2e3"
+    },
+    "subgroups.csv": {
+      "file": "subgroups.csv",
+      "rows": 338,
+      "sha256": "8e85c01ef5a3853981d5a742678efd5ef3c5879f5abcc24343f16298f7843618"
+    },
+    "tail.csv": {
+      "file": "tail.csv",
+      "rows": 153,
+      "sha256": "b0b5b47e00cb756302677431b309629a644c46d5d2d60bd91e8373e8b78ef3ee"
+    },
+    "turnover.csv": {
+      "file": "turnover.csv",
+      "rows": 260,
+      "sha256": "fe40fe59d9962203cd140c8592c8d7d3e1316dea7eba353a643909ab9e156607"
+    },
+    "veto.csv": {
+      "file": "review/veto.csv",
+      "rows": 40,
+      "sha256": "94a089dd0f199841b0c329b4ba6f6c1c0f7eb99f0c7cdc11864324d5619cb799"
+    }
+  },
+  "version": "NIGHT15 results v1"
+}
