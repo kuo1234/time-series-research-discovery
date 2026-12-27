@@ -269,12 +269,52 @@ def preflight(rank,control):
         eq(checks[tag]["observed"],n)
 
 
+def costs(rank,control,alarms):
+    rows = unique(read("cost"),"panel","arm","policy")
+    check(all(r["new_real_images"]=="0" for r in rows.values()),"unexpected real images")
+    n = rows["U350","ALL13","NONE"]
+    eq(n["n"],4550)
+    eq(n["failed"],0)
+    check(1<=int(n["workers"])<=12 and float(n["wall_s"])>0 and int(n["peak_kib"])>0,"worker budget")
+    for k in ("HIT","MISS","quick_HIT","quick_MISS","independent","seconds","q_seconds","check_seconds"):
+        eq(n[k],math.fsum(float(r[k]) for r in rank.values()))
+    eq(rows["U350","VP2","export"]["cached_W60"],302821)
+    eq(sum(int(r["synthetic_images"]) for r in rows.values() if r["synthetic_images"]!="NA"),264192)
+    eq(sum(int(rows["BLIND",f"controls{i}","seal"]["n"]) for i in range(3)),396)
+    for (p,arm,policy),r in rows.items():
+        if policy in ("Bi_0.1","CAP240_0.1") and p=="U350":
+            a = alarms[p,policy.split("_")[0],"0.1",arm,"M2"]
+            eq(a["points"],r["alarm_points"])
+            for key in ("normal","empty"):
+                eq(a[key],r[key])
+        if policy in ("first","K1","K3","K5"):
+            a = control[policy,arm]
+            eq(r["normal"],a["normal"])
+            eq(r["review_points"],350*61*(1 if policy=="first" else int(policy[1:])))
+            if policy!="first":
+                eq(r["marks"],a["sent"])
+                eq(r["empty"],a["empty"])
+
+
 def audit_files():
     manifest = meta(ROOT/"manifest.json")
+    required = set(("README.md decision.md status.csv environment.txt tests.log preflight.csv cost.csv "
+                    "freeze_public.json ranking.csv official_metrics.csv routing.csv oracle.csv turnover.csv "
+                    "alarm.csv f1_source.csv events_paired.csv long_tail.csv clean.csv priority.csv "
+                    "availability.csv reference.csv priority_upper.csv veto.csv outside.csv capacity.csv "
+                    "dense.csv source_ci.csv leave_out.csv tail.csv subgroups.csv gpu_controls.csv "
+                    "gpu_cost.csv gpu_decision.md verify_public.py").split())
+    check(required<=set(manifest["public_files"]),"missing deliverable")
+    check({p for p in manifest["public_files"] if p.endswith(".csv")}==manifest["tables"].keys(),
+          "unverified table")
+    check({p for p in manifest["public_files"] if p.endswith(".json")}==manifest["receipts"].keys(),
+          "unverified receipt")
     if ARCHIVE:
         paths = {}
         for p in ROOT.rglob("*"):
-            check(not p.is_symlink(),"link")
+            rel = p.relative_to(ROOT)
+            check(not p.is_symlink() and all(re.fullmatch("[A-Za-z0-9][A-Za-z0-9_.-]*",t)
+                                               for t in rel.parts),"unsafe entry")
             if p.is_file() and p!=ROOT/"SHA256SUMS":
                 paths[p.relative_to(ROOT).as_posix()] = p
         check(manifest["public_files"]==sorted(paths.keys()-{"manifest.json"}),"public inventory")
@@ -311,6 +351,14 @@ def audit_files():
     check(freeze["at"]<manifest["announced_at"]<manifest["opened_at"]<ledger["at"],"opening order")
     check(manifest["exposed"] and manifest["draws"]==10000 and manifest["seed"]==15,"scope")
     check(manifest["sources"]==23 and manifest["aliases"]==30 and manifest["blind"]==396,"panel sizes")
+    check(manifest["panels"]==dict(U350=350,U279=279,OTHER71=71,OMIT30=320,CLEAN16=16),"panels")
+    check(freeze["original_plan"]==manifest["plan"] and
+          manifest["public"]=="492ebd6bf51689c7c99f99cea242c7864b0edcbf241050eabd2a887991ca5d79",
+          "announced prediction lock")
+    announcement = dict(public=manifest["public"],at=manifest["opened_at"],book=manifest["book"],
+                        driver=freeze["code"]["native15.py"],announcement=float(manifest["announced_at"]))
+    encoded = json.dumps(announcement,sort_keys=True,separators=(",",":")).encode()
+    check(hashlib.sha256(encoded).hexdigest()==manifest["opened"],"opening receipt")
     return manifest
 
 
