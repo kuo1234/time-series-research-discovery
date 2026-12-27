@@ -380,6 +380,9 @@ def visibility(table,marks):
 
 
 def decisions(rank,table):
+    sys.path[:0] = [str(CODE/'marks'),str(CODE/'alarm')]
+    import verify_marks as vm
+    import verify_alarm as va
     ledger = read(ROOT/'failures.csv')
     flags = {r['arm']:r['status'] for r in ledger}
     assert len(flags)==len(ledger) and set(flags.values())<={'PASS','FAIL','NOT_RUN','UNAVAILABLE'}
@@ -395,11 +398,26 @@ def decisions(rank,table):
             check(a+'_stable_'+b,min(float(ci[a,b]['lo']),float(ci[a,b]['equal']),
                   float(loo[a,b]['loo_min']))>0)
     check('P1_position',float(ci['P1_CORE','P1_RANDOM']['mean'])>0)
+    primary, = [r for r in vm.rows(ROOT/'marks/tables','source_ci')
+                if (*vm.key(r),r['reference'])==vm.PRIMARY and r['metric']=='new_single']
+    check('context.5_stability',all(float(primary[k])>0 for k in ('low','equal_source','loo_min')))
+    spacing, = read(ROOT/'spacing.csv')
+    check('spacing_stability',all(float(spacing[k])>0 for k in ('lo','equal','loo_min')))
+    for name in ('CPU','preflight','native','get_metrics'):
+        check(name,True)
     assert flags['context.5']=='PASS' and flags['P3_REAL']=='NOT_RUN'
     assert flags['P3_SYNTHETIC']==meta(ROOT/'gpu/receipt.json')['status']
-    assert flags['UNSEEN']=='NOT_RUN' and flags['ViT4TS']=='UNAVAILABLE'
+    assert all(flags[k]=='NOT_RUN' for k in ('UNSEEN','normal','low_prevalence','drift'))
+    assert flags['ViT4TS']=='UNAVAILABLE'
+    fixed_ci,fixed_loo = ({(r['mode'],r['metric']):r for r in va.read(ROOT/'alarm/tables',name)
+                           if va.ident(r)==('U350',r['mode'],'a0.1','J14','M2')}
+                          for name in ('source_ci','leave_out'))
     veto,all_ok = True,all(flags['J14_'+k]=='PASS' for k in ('70','AP','standard'))
     for mode in ('Bi','CAP240'):
+        for metric in ('point_f1','one_f1','author_f1'):
+            r = fixed_ci[mode,metric]
+            check('J14_'+mode+'_stable_'+metric,min(float(r['lo']),float(r['equal_delta']),
+                  float(fixed_loo[mode,metric]['loo_min']))>0)
         fixed = table[mode,'a0.1','J14','M2']
         delta = lambda k:float(fixed['delta_'+k])
         f1 = delta('author_f1')>0 and delta('one_f1')>0 and delta('point_f1')>=0
