@@ -1,0 +1,55 @@
+{
+  "dev": {
+    "companion_changes": 0,
+    "duplicate_positions": 32768,
+    "files": 8192,
+    "legacy_deleted": 0,
+    "locked_long_route": 594,
+    "locked_short_route": 10112,
+    "ordered_base_lists": 32768,
+    "replace_positions": 32768,
+    "shuffle_positions": 131072
+  },
+  "direct": {
+    "center": 210,
+    "explicit_means": 96,
+    "normal_if_nuisance": 1,
+    "positive_if_target": 1,
+    "score": 7.38558125,
+    "short_map_mutations": 12,
+    "threshold": 3.44585967
+  },
+  "new": {
+    "companion_changes": 0,
+    "duplicate_positions": 32768,
+    "files": 32768,
+    "legacy_deleted": 0,
+    "locked_long_route": 2412,
+    "locked_short_route": 40567,
+    "ordered_base_lists": 131072,
+    "replace_positions": 32768,
+    "shuffle_positions": 524288
+  },
+  "old": {
+    "companion_changes": 0,
+    "duplicate_positions": 32768,
+    "files": 32768,
+    "legacy_deleted": 0,
+    "locked_long_route": 2367,
+    "locked_short_route": 40655,
+    "ordered_base_lists": 131072,
+    "replace_positions": 32768,
+    "shuffle_positions": 524288
+  },
+  "shift": {
+    "companion_changes": 0,
+    "duplicate_positions": 32768,
+    "files": 8192,
+    "legacy_deleted": 0,
+    "locked_long_route": 929,
+    "locked_short_route": 9973,
+    "ordered_base_lists": 32768,
+    "replace_positions": 32768,
+    "shuffle_positions": 131072
+  }
+}
