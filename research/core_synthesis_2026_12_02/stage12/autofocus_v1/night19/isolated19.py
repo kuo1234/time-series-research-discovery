@@ -6,6 +6,17 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import blind19 as b
 
 
+def output(path,record):
+    # Landlock cannot pre-authorize a file that does not yet exist. Seal inside
+    # the output directory, then atomically export the verified bytes.
+    assert path==b.H/"blind.json"
+    dest=b.H/"curves"/path.name
+    pin=b.g.seal(dest,record)
+    assert not path.exists()
+    b.g.atomic(path,dest.read_bytes())
+    return pin
+
+
 def isolate():
     # Landlock v1 READ_FILE | READ_DIR. Allow exact source files, never their parents.
     lib=c.CDLL(None,use_errno=True)
@@ -47,4 +58,5 @@ if __name__=="__main__":
     os.umask(0o077)
     (b.H/"curves").mkdir(exist_ok=True)
     isolate()
+    b.seal=output
     b.run(*sys.argv[1:])
