@@ -14,6 +14,8 @@ S=dict(Full822=23,U350=23,New472=4,New248=3,Stock10=1,UCR152=1,WSD86=1,YAHOO224=
 NEW="J_RANK O_ONLY S_ONLY19 O19 S19 F19 B19 SX19 O19_L4 O19_L8".split()
 PRIMARY=("O19","S19")
 METRICS=("VUS-PR","AP","Standard-F1")
+PARTS={"Full822":["U350","New472"],"All870":["Full822","Tuning48"],
+       "New472":["New248","YAHOO224"],"New248":["Stock10","UCR152","WSD86"]}
 F1=dict(author=("edges","empty","missed"),one=("tp11","fp11","fn11"),point=("tp_points","normal","fn_points"))
 TABLES=set(("alarm blind_checks cluster cost dense diagnostics f1_source gain_loss influence layers mapping "
             "native oracle overlap paired parent_edges positions ranking regression strata stress tie transfer").split())
@@ -79,6 +81,35 @@ def diagnostic(t):
         near(sum(int(r["n"])*float(r["score"]) for r in rows)/822,.6671333265465389)
 
 
+def check_upper(oracle,arms):
+    old=set("M2 J14 R_IN R_OUT R15 R_TAPER R_ALL R_FLOOR L8 L30 L60 R16 R17 R17_SHORT R17_LONG T17 RT17 A17 R18 R18_BAND".split())
+    pools=dict(old20=[],add_O=["O19"],add_S=["S19"],add_O_only=["O_ONLY"],add_S_only=["S_ONLY19"],
+               add_layers=["O19","O19_L4","O19_L8"],add_both=["O19","S19"],
+               add_six=["O19","S19","O_ONLY","S_ONLY19","O19_L4","O19_L8"])
+    assert old<=arms
+    levels="free contact smooth raw coverage".split()
+    for (p,a,b),r in oracle.items():
+        allowed=old.union(pools[a])
+        assert sum(int(r["wins_"+x]) for x in allowed)==N[p]
+        assert all(0<=int(r["wins_"+x])<=N[p] if x in allowed else int(r["wins_"+x])==0 for x in arms)
+        assert N[p]<=int(r["eligible"])<=len(allowed)*N[p] and 0<=float(r["upper"])<=1
+        if b=="free":
+            assert int(r["eligible"])==len(allowed)*N[p]
+        if p in PARTS:
+            near(r["upper"],sum(N[q]*float(oracle[q,a,b]["upper"]) for q in PARTS[p])/N[p])
+            for f in ["eligible"]+["wins_"+x for x in allowed]:
+                assert int(r[f])==sum(int(oracle[q,a,b][f]) for q in PARTS[p])
+        for f in ("upper","eligible"):
+            assert float(oracle[p,"old20",b][f])<=float(r[f])+1e-12
+            assert float(oracle[p,"add_six",b][f])+1e-12>=float(r[f])
+            assert float(r[f])<=float(oracle[p,a,levels[max(0,levels.index(b)-1)]][f])+1e-12
+        if a=="add_six":
+            # Eligibility is per arm and does not depend on which other arms are present.
+            extra=sum(int(oracle[p,x,b]["eligible"]) for x in ("add_layers","add_S","add_O_only","add_S_only"))
+            assert int(r["eligible"])==extra-3*int(oracle[p,"old20",b]["eligible"])
+    near(oracle["Full822","old20","coverage"]["upper"],.7043640666230354)
+
+
 def rank(t):
     rankings=index(t,"ranking","arm",400)
     receipts=index(t,"native","arm",400)
@@ -91,10 +122,8 @@ def rank(t):
         assert int(v["legacy"])==(0 if a in NEW else N[p]) and float(v["max_error"])<=1e-9
         for f in METRICS:
             assert 0<=float(r[f])<=1
-            if p in ("Full822","All870","New472","New248"):
-                parts={"Full822":["U350","New472"],"All870":["Full822","Tuning48"],
-                    "New472":["New248","YAHOO224"],"New248":["Stock10","UCR152","WSD86"]}[p]
-                near(r[f],sum(N[q]*float(rankings[q,a][f]) for q in parts)/N[p])
+            if p in PARTS:
+                near(r[f],sum(N[q]*float(rankings[q,a][f]) for q in PARTS[p])/N[p])
             if a=="J_RANK":
                 near(r[f],rankings[p,"J14"][f],1e-9)
         for n in (69,70):
@@ -109,15 +138,7 @@ def rank(t):
         assert sum(int(r[k]) for k in ("both","first","second","neither"))==N[p]
         assert float(r["with_j"])+1e-12>=float(r["upper"])>=float(rankings[p,a]["VUS-PR"])-1e-12
         assert not int(r["defined"]) or abs(float(r["rho"]))<=1.0000001
-    oracle=index(t,"oracle","arm policy",400)
-    levels="free contact smooth raw coverage".split()
-    for (p,a,b),r in oracle.items():
-        assert sum(int(r["wins_"+x]) for x in arms)==N[p]
-        for f in ("upper","eligible"):
-            assert float(oracle[p,"old20",b][f])<=float(r[f])+1e-12
-            assert float(oracle[p,"add_six",b][f])+1e-12>=float(r[f])
-            assert float(r[f])<=float(oracle[p,a,levels[max(0,levels.index(b)-1)]][f])+1e-12
-    near(oracle["Full822","old20","coverage"]["upper"],.7043640666230354)
+    check_upper(index(t,"oracle","arm policy",400),arms)
     for r in t["positions"]:
         assert int(r["events"])>=int(r["n"])>=5
         assert all(0<=float(r[f])<=int(r["events"]) for f in ("center","ends"))

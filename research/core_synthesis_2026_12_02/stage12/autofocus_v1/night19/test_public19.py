@@ -22,7 +22,7 @@ def run(root,only_diag):
     def reject(check,table,field,match=lambda r:True):
         row=next(r for r in tables[table] if match(r))
         orig=row[field]
-        row[field]=str(float(orig)+1)
+        row[field]=str(int(orig)+1) if orig.isdecimal() else str(float(orig)+1)
         try:
             check(tables)
         except (AssertionError,ValueError):
@@ -40,6 +40,7 @@ def run(root,only_diag):
     for table,col in (("native","fresh"),("regression","failures"),("ranking","VUS-PR"),
                       ("layers","neither"),("oracle","wins_J14")):
         reject(v.rank,table,col)
+    reject(v.rank,"oracle","eligible",lambda r:r["arm"]=="add_six" and r["policy"]=="free")
     for table,col in (("alarm","points"),("f1_source","author"),("gain_loss","lost_contact_single"),
                       ("dense","raw_lost"),("parent_edges","edges")):
         reject(v.alarms,table,col)
