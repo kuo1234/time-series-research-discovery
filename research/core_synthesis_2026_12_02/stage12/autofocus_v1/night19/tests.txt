@@ -14,3 +14,7 @@ PASS cross-device calibration: four pixel batches identical, 12 layer checks, 0/
 PASS cache reads on both devices' samples and hard-link reuse; changed input misses, changed dtype, batch, weights, receipt and partial snapshot rejected.
 PASS float64 normalization: synthetic one-ULP example changes 83/250 threshold sets; actual J14 vs J_RANK changes 0/217500 sets despite one merged pair.
 PASS RTX 3070: verified 755/755 receipt and NPZ hashes at destination, 737 unique inputs, 412916 images computed, 28795 reused. No new payload files in the helper workspace.
+PASS GPU production: 870/870 receipts, 115 host and 755 helper. Verified all nine duplicate signal groups against their input arrays and read the indexed CLS. 852 distinct NPZ inodes.
+PASS sealed private index: 843 singleton, 3 double, 3 triple, 3 quadruple groups, 870 verified files and 852 distinct inputs.
+PASS S1 Landlock forward/reverse replay across 8700 curves and 870 support masks; independent S2 key, shape, hash, clock and mask checks.
+PASS schedule: 8700 distinct new same-file native jobs plus 42 source extremes times 11 uncached jobs.
