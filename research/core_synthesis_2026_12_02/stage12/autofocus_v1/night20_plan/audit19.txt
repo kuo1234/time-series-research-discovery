@@ -1,0 +1,96 @@
+Full822 J14 and best single 0.667133327 R_TAPER 0.668469337
+O19 J14 NONE native VUS-PR delta/lo/hi/p -0.182933308 -0.230496080 -0.118893182 0.000099990
+positive sources 3 omit range -0.200848432 -0.156161607
+S19 J14 NONE native VUS-PR delta/lo/hi/p -0.119544863 -0.134794158 -0.063631918 0.000099990
+positive sources 1 omit range -0.123120076 -0.108565772
+Holm O19 0.000199980
+Holm S19 0.000199980
+source oracle 3 0.667814492 max group/size/arm/share 6 7 O19 0.553189 others-pick-one 0.667133327
+source oracle 7 0.668186703 max group/size/arm/share 6 7 O19 0.357719 others-pick-one 0.667133327
+source oracle 20 0.686955164 max group/size/arm/share 22 254 R17_SHORT 0.641791 others-pick-one 0.655378542
+source oracle 26 0.687495120 max group/size/arm/share 22 254 R17_SHORT 0.624772 others-pick-one 0.655378542
+source oracle 40 0.687508579 max group/size/arm/share 22 254 R17_SHORT 0.624359 others-pick-one 0.655378542
+Full822 J14/O/S 0.667133327 0.484200019 0.547588463 file oracle OS/JOS 0.613437176 0.695854434 wins 242 mean best gain 0.097556819 mean forced cost on neither 0.116805148
+fraction of oracle gain needed for .69 and .70 0.796163 1.144339
+U350 J14/O/S 0.694849626 0.507135323 0.596685950 file oracle OS/JOS 0.655768163 0.728042356 wins 126 mean best gain 0.092202026 mean forced cost on neither 0.112928426
+New472 J14/O/S 0.646580986 0.467192908 0.511181428 file oracle OS/JOS 0.582047673 0.671986272 wins 116 mean best gain 0.103373233 mean forced cost on neither 0.119244434
+UCR152 J14/O/S 0.494922660 0.402261899 0.364393464 file oracle OS/JOS 0.514116643 0.561366659 wins 77 mean best gain 0.131162180 mean forced cost on neither 0.095760034
+add_S Full822 coverage oracle 0.710365298 increase 0.006001231 new winners 58
+add_S U350 coverage oracle 0.727283455 increase 0.005638819 new winners 26
+add_S New472 coverage oracle 0.697820055 increase 0.006269969 new winners 32
+add_S New248 coverage oracle 0.588058602 increase 0.011302353 new winners 25
+add_S Stock10 coverage oracle 0.539361567 increase 0.000000000 new winners 0
+add_S WSD86 coverage oracle 0.669650344 increase 0.004385882 new winners 4
+add_S UCR152 coverage oracle 0.545098606 increase 0.015959195 new winners 21
+add_S YAHOO224 coverage oracle 0.819341662 increase 0.000698401 new winners 7
+add_S Full822 share from UCR152 0.491747759 increase excluding UCR152 0.003742111
+add_S New472 share from UCR152 0.819685376 increase excluding UCR152 0.001667586
+add_both Full822 coverage oracle 0.714670369 increase 0.010306303 new winners 103
+add_both U350 coverage oracle 0.732718225 increase 0.011073589 new winners 48
+add_both New472 coverage oracle 0.701287426 increase 0.009737340 new winners 55
+add_both New248 coverage oracle 0.594025289 increase 0.017269039 new winners 44
+add_both Stock10 coverage oracle 0.539754564 increase 0.000392997 new winners 3
+add_both WSD86 coverage oracle 0.669650344 increase 0.004385882 new winners 4
+add_both UCR152 coverage oracle 0.554807871 increase 0.025668460 new winners 37
+add_both YAHOO224 coverage oracle 0.820041935 increase 0.001398674 new winners 11
+add_both Full822 share from UCR152 0.460541407 increase excluding UCR152 0.006821157
+add_both New472 share from UCR152 0.848908838 increase excluding UCR152 0.002170058
+add_six Full822 coverage oracle 0.720204552 increase 0.015840485 new winners 147
+add_six U350 coverage oracle 0.738284559 increase 0.016639924 new winners 73
+add_six New472 coverage oracle 0.706797767 increase 0.015247681 new winners 74
+add_six New248 coverage oracle 0.603344611 increase 0.026588362 new winners 62
+add_six Stock10 coverage oracle 0.541801349 increase 0.002439782 new winners 5
+add_six WSD86 coverage oracle 0.669650344 increase 0.004385882 new winners 4
+add_six UCR152 coverage oracle 0.569878425 increase 0.040739013 new winners 53
+add_six YAHOO224 coverage oracle 0.821335189 increase 0.002691928 new winners 12
+add_six Full822 share from UCR152 0.475569285 increase excluding UCR152 0.010191864
+add_six New472 share from UCR152 0.860415626 increase excluding UCR152 0.003139299
+Full822 long/targets/shared/pairs 125 125 3 66
+required long-only gain 0.216131245
+U350 long/targets/shared/pairs 70 21 1 18
+required long-only gain 0.025751868
+New472 long/targets/shared/pairs 55 104 2 48
+UCR152 long/targets/shared/pairs 55 2 2 48
+O19 small 273, group22 254, rest 19 -0.235285917 -0.242800734 -0.134824681
+S19 small 273, group22 254, rest 19 -0.133476985 -0.139812317 -0.048783600
+Bi 0.1 M2 author/one/point 0.519569 0.368938 0.326066 normal/empty/lost1/lost2-60/lost61+ 2774242 2122 0 0 0
+Bi 0.1 J14 author/one/point 0.520254 0.372078 0.326218 normal/empty/lost1/lost2-60/lost61+ 2778304 2071 11 9 7
+Bi 0.1 O19 author/one/point 0.468929 0.330102 0.288102 normal/empty/lost1/lost2-60/lost61+ 3278887 2951 269 147 158
+O19 M2 Bi 0.1 author delta/lo/hi/p -0.050639963 -0.085819848 -0.013838692 0.006499350
+ vs M2 single smooth +/- raw +/- 66 135 126 111 lost long contact/edges/less coverage/dense groups 158 159 262 55
+ vs J14 single smooth +/- raw +/- 45 235 59 190 lost long contact/edges/less coverage/dense groups 156 156 266 57
+Bi 0.1 S19 author/one/point 0.477050 0.325479 0.294951 normal/empty/lost1/lost2-60/lost61+ 3342278 2926 288 84 106
+S19 M2 Bi 0.1 author delta/lo/hi/p -0.042518424 -0.076291239 -0.008800002 0.014398560
+ vs M2 single smooth +/- raw +/- 61 124 146 92 lost long contact/edges/less coverage/dense groups 106 109 217 53
+ vs J14 single smooth +/- raw +/- 39 223 51 143 lost long contact/edges/less coverage/dense groups 104 106 216 56
+Bi points M2 author/one/point 0.519569 0.368938 0.326066 normal/empty/lost1/lost2-60/lost61+ 2774242 2122 0 0 0
+Bi points J14 author/one/point 0.516102 0.368109 0.325673 normal/empty/lost1/lost2-60/lost61+ 2774306 2115 18 9 5
+Bi points O19 author/one/point 0.478974 0.329174 0.304639 normal/empty/lost1/lost2-60/lost61+ 2798943 2469 494 189 132
+O19 M2 Bi points author delta/lo/hi/p -0.040594637 -0.069821195 -0.016076758 0.004499550
+ vs M2 single smooth +/- raw +/- 70 133 116 112 lost long contact/edges/less coverage/dense groups 132 133 301 86
+ vs J14 single smooth +/- raw +/- 50 233 56 195 lost long contact/edges/less coverage/dense groups 130 130 301 86
+Bi points S19 author/one/point 0.480455 0.331224 0.309923 normal/empty/lost1/lost2-60/lost61+ 2788849 2358 446 126 126
+S19 M2 Bi points author delta/lo/hi/p -0.039113503 -0.070093386 -0.011784918 0.008599140
+ vs M2 single smooth +/- raw +/- 56 124 147 97 lost long contact/edges/less coverage/dense groups 126 129 277 72
+ vs J14 single smooth +/- raw +/- 36 224 53 146 lost long contact/edges/less coverage/dense groups 125 128 280 73
+CAP240 0.1 M2 author/one/point 0.547657 0.434114 0.356679 normal/empty/lost1/lost2-60/lost61+ 2588769 6083 0 0 0
+CAP240 0.1 J14 author/one/point 0.551364 0.440041 0.356922 normal/empty/lost1/lost2-60/lost61+ 2608318 6089 11 8 10
+CAP240 0.1 O19 author/one/point 0.475656 0.370507 0.305584 normal/empty/lost1/lost2-60/lost61+ 3350012 7100 268 101 78
+O19 M2 CAP240 0.1 author delta/lo/hi/p -0.072001206 -0.111352292 -0.038272441 0.000399960
+ vs M2 single smooth +/- raw +/- 66 136 126 111 lost long contact/edges/less coverage/dense groups 78 80 340 55
+ vs J14 single smooth +/- raw +/- 45 235 59 190 lost long contact/edges/less coverage/dense groups 79 82 347 57
+CAP240 0.1 S19 author/one/point 0.489557 0.371284 0.312800 normal/empty/lost1/lost2-60/lost61+ 3471187 7686 287 72 71
+S19 M2 CAP240 0.1 author delta/lo/hi/p -0.058100228 -0.094198794 -0.028287717 0.002199780
+ vs M2 single smooth +/- raw +/- 61 125 146 92 lost long contact/edges/less coverage/dense groups 71 74 330 53
+ vs J14 single smooth +/- raw +/- 39 223 51 143 lost long contact/edges/less coverage/dense groups 72 75 336 56
+CAP240 points M2 author/one/point 0.547657 0.434114 0.356679 normal/empty/lost1/lost2-60/lost61+ 2588769 6083 0 0 0
+CAP240 points J14 author/one/point 0.545610 0.434815 0.356844 normal/empty/lost1/lost2-60/lost61+ 2589158 6118 18 9 9
+CAP240 points O19 author/one/point 0.507818 0.387580 0.330985 normal/empty/lost1/lost2-60/lost61+ 2621131 5962 493 177 115
+O19 M2 CAP240 points author delta/lo/hi/p -0.039838616 -0.068480976 -0.015184902 0.005199480
+ vs M2 single smooth +/- raw +/- 70 134 116 112 lost long contact/edges/less coverage/dense groups 115 117 574 86
+ vs J14 single smooth +/- raw +/- 50 233 56 195 lost long contact/edges/less coverage/dense groups 115 117 570 86
+CAP240 points S19 author/one/point 0.518509 0.396446 0.337486 normal/empty/lost1/lost2-60/lost61+ 2613020 6263 445 130 139
+S19 M2 CAP240 points author delta/lo/hi/p -0.029147538 -0.053461516 -0.007275830 0.012998700
+ vs M2 single smooth +/- raw +/- 56 125 147 97 lost long contact/edges/less coverage/dense groups 139 147 607 72
+ vs J14 single smooth +/- raw +/- 36 224 53 146 lost long contact/edges/less coverage/dense groups 141 149 615 73
+PASS public aggregate checks only
