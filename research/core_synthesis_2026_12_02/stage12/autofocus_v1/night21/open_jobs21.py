@@ -42,7 +42,8 @@ def evaluate(s2,slots):
         scoring.result()
         rest.result()
     stage("upper1",10,"upper21",s2,10)
-    print("OPEN JOBS COMPLETE",sha(H/"upper/done.json"),flush=True)
+    stage("witness1",8,"witness21",s2,8)
+    print("OPEN JOBS COMPLETE",sha(H/"upper/done.json"),sha(H/"witness/done.json"),flush=True)
 
 if __name__=="__main__":
     action,*args=sys.argv[1:]

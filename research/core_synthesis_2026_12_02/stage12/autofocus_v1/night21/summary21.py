@@ -162,7 +162,7 @@ def synthetic(book,tables):
                 delta=values.mean(),sd=values.std(ddof=1),wins=(values>0).sum(),ties=(values==0).sum(),
                 losses=(values<0).sum()))
 
-def oracle(b,ix,old,rank,alarm,upper,tables):
+def oracle(b,ix,old,rank,alarm,upper,checks,tables):
     n,groups=sources(b,ix)
     arms=OLD+NEW
     levels={"free":0,"long":5,"all":6,"cost":7}
@@ -215,4 +215,4 @@ def oracle(b,ix,old,rank,alarm,upper,tables):
             tables["oracle_source"].append(dict(h,group=j,units=len(g),total=z["joint"],**z))
             agg.append(z)
         tables["oracle"].append(dict(h,**totals(agg)))
-        tables["witness_checks"].append(dict(h,**totals(agg),verified=sum(d["witnesses"] for d in agg)))
+        tables["witness_checks"].append(dict(h,**totals(agg),verified=sum(checks[i]["checked"][label] for i in ix)))

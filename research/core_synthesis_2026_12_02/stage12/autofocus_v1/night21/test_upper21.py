@@ -30,5 +30,21 @@ class Bounds(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"CTX budget"):
             verify(self.e,self.o,self.ws,"free",dict(self.o,marks=self.o["marks"][:-1]))
 
+    def test_saved_witness(self):
+        from witness21 import check_slate,check_inside
+        from upper21 import inside
+        row=solve(self.e,self.o,self.ws,"free",self.o)
+        check_slate(self.e,self.o,self.ws,"free",row)
+        for field in ("forced","eligible","visible","upper","value","gap"):
+            with self.assertRaises(AssertionError):
+                check_slate(self.e,self.o,self.ws,"free",dict(row,**{field:row[field]+1}))
+        with self.assertRaises(AssertionError):
+            check_slate(self.e,self.o,self.ws,"free",dict(row,witness=row["witness"][:1]))
+        c=dict(k=1,keep=[108],options=[dict(lo=100,hi=130,stay=117,other=119)])
+        h=inside(self.e,c,False,"all")
+        check_inside(self.e,c,"all","all",h)
+        with self.assertRaises(AssertionError):
+            check_inside(self.e,c,"all","all",dict(h,witness=[119]))
+
 if __name__=="__main__":
     unittest.main()

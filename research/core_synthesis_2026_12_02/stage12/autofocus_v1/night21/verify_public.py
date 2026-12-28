@@ -283,9 +283,12 @@ def upper(t):
             if k==("rank","old46","free"):
                 same(r["source"],.6875162377659289)
         else:
-            for f in "optimal infeasible unresolved joint upper gap witnesses forced visible feasible".split():
+            bound(checks[k])
+            for f in "optimal infeasible unresolved joint upper gap witnesses forced visible feasible eligible targets points windows forced_complete".split():
                 assert int(r[f])==sum(int(x[f]) for x in parts)==int(checks[k][f])
-            assert int(r["joint"])<=int(r["forced"])<=int(r["visible"])
+            assert int(checks[k]["verified"])==int(r["witnesses"])
+            assert int(r["forced_complete"])+int(r["unresolved"])==822
+            assert int(r["joint"])<=int(r["forced"])<=int(r["eligible"])<=int(r["visible"])<=int(r["targets"])
             assert int(r["upper"])-int(r["joint"])==int(r["gap"])>=0
             assert sum(int(r[f]) for f in ("optimal","infeasible","unresolved"))==822
 

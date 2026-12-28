@@ -263,7 +263,7 @@ def receipt_set(b,book,folder,modules,tables):
     return out
 
 def run(pin,name):
-    import re,summary21,cost21
+    import re,summary21,cost21,witness21
     env()
     assert re.fullmatch("public[0-9]+",name)
     dest=H/name
@@ -283,7 +283,7 @@ def run(pin,name):
     assert sum(len(r["replay"]) for r in rank)==630
     work=load(H/"work.json",ledger["work"])
     assert len(work["jobs"])==counts["fresh"]+630
-    post={k:sha(H/k/"done.json") for k in ("alarm","location","upper","diagnose","synthetic")}
+    post={k:sha(H/k/"done.json") for k in ("alarm","location","upper","witness","diagnose","synthetic")}
     post.update(history=D21)
     books={k:load(H/k/"done.json",h) for k,h in post.items()}
     def read(folder,mod):
@@ -296,7 +296,13 @@ def run(pin,name):
     al=read("alarm",alarm21)
     alarm=alarms(b,panels,al,tables)
     summary21.layers(full,al,tables)
-    summary21.oracle(b,full,old,rank,al,read("upper",upper21),tables)
+    upper=read("upper",upper21)
+    checks=read("witness",witness21)
+    assert books["upper"]["utc"]<=books["witness"]["start"]
+    for k,row,checked in zip(b.keys,upper,checks):
+        assert checked["upper"]==post["upper"] and checked["receipt"]==books["upper"]["files"][k]
+        assert checked["checked"]=={name:len(q["witness"]) for name,q in row.items()}
+    summary21.oracle(b,full,old,rank,al,upper,checks,tables)
     del al,old
     print("alarms and joint bounds",flush=True)
     summary21.diagnostics(full,read("diagnose",diagnose21),tables)
