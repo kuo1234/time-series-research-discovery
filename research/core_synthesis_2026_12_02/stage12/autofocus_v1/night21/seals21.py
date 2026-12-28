@@ -177,13 +177,16 @@ def verify(workers):
     global books,geom,index,slices
     cfg=load(H/"freeze.json",S0)
     paths=[H/n for n in (*BOOKS,*LANES,*(n+"_read" for n in LANES),"geometry","render",
-             "synth_peer","synth_local","freeze.json","z0_crops.json","z1_crops.json")]
+             "synth_peer","synth_local","freeze.json","z0_crops.json","z1_crops.json",
+             "smoke2","run_record_v1/peer_smoke.json")]
     # post21.py is checked before entering the restricted domain.
     assert all(sha(P/n)==h for n,h in cfg["code"].items())
     restrict(paths,[H/"historical",H/"history",H/"synth_peer_truth.json",H/"synth_local_truth.json"])
     index=load(H/"render/index.json",cfg["render"])
     geom=load(H/"geometry/index.json",cfg["geometry"])
     sample=load(H/"render/sample.json",cfg["sample"])
+    smoke=load(H/"smoke2/done.json",cfg["probes"][0])
+    peer=load(H/"run_record_v1/peer_smoke.json",cfg["probes"][1])
     assert len(index)==870 and len(sample)==len(set(sample))==42 and set(sample)<=set(index)
     assert digest(encode(sorted(index)))==cfg["keys"] and index.keys()==geom.keys()
     names=[*LANES,*(n+"_read" for n in LANES),*BOOKS]
@@ -216,7 +219,7 @@ def verify(workers):
             assert recipe["stage"]==read["stage"]==stage and recipe["s0"]==read["s0"]==S0
             assert read["gpu"]==pins[f] and cfg["utc"]<gpu["start"]<gpu["utc"]<=read["start"]<read["utc"]<time.time()
             assert recipe["device"]==cfg["devices"][int(synthetic)]
-            assert len(recipe["blank"])==3
+            assert len(recipe["blank"])==3 and recipe["blank"]==(peer if synthetic else smoke)["blank"]
             if stage=="phase":
                 assert recipe["extra"]==cfg["sample"]
             if synthetic:
@@ -236,6 +239,12 @@ def verify(workers):
                 validate_keys(expected,books[name]["files"])
                 validate_keys(expected,[p.stem for p in (H/name).glob("*.npz")])
             counts[f]=sum(pool.map(inspect,((f,k,j) for k,j in expected.items()),chunksize=2))
+            if stage=="global":
+                k=max(sorted(index),key=lambda k:index[k]["n"])
+                rec=load(H/f/(k+".json"),gpu["files"][k])
+                for w,item in smoke["longest"].items():
+                    stock=arrays(H/"smoke2"/f"long{w}.npz",item["pin"])
+                    assert all(digest(stock[str(l)])==rec["log"]["bank"][w][str(l)] for l in s.LAYERS)
             print("verified",f,counts[f],flush=True)
         counts["payments"]=sum(pool.map(payments,sorted(index)))
     assert counts["g21"]==counts["payments"]==870 and counts["phase21"]==42
