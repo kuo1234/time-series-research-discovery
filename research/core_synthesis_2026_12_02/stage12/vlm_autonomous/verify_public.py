@@ -33,6 +33,10 @@ def archive():
             assert all(n in (prefix,prefix+'code/') for n in z.namelist() if n.endswith('/'))
             assert all(z.read(prefix+n)==b for n,b in files.items())
     meta=json.loads(files['manifest.json'])
+    assert set(meta['anonymous_checks'])=={'history.py','join.py'}
+    for n,v in meta['anonymous_checks'].items():
+        assert sha256(files['code/'+n]).hexdigest()==v['public']
+    assert meta['anonymous_checks']['history.py']['original']=='71f31d3c548b8cf31d16ebac57900e93dfb49a6b54de638ff4864120710405ec'
     assert meta['source']==sha256(files['source.csv']).hexdigest()
     assert meta['D']=='NOT_RUN' and meta['seen'] and meta['official_changes']==0
     assert meta['requests']==(960 if H else 0)
@@ -41,6 +45,11 @@ def archive():
     assert all(not int(r['retry']) for r in costs)
     if H:
         assert meta['null_input']==sha256(files['null_input.csv']).hexdigest()
+        assert meta['source']=='4ec7efe0abb1550063270dda604220237e19b51c8a75a7c80ff67ec07ef09b4a'
+        assert meta['format_sha256']==sha256(files['format.csv']).hexdigest()
+        assert meta['answers']=='47782115e3d3391866b9978cd2563311f468c43a368dc0d443f2c1769f302238'
+        assert meta['raw']=='2c059b59d96fae227c4f074df98814922de469480dcb974696c5d42c38ca1317'
+        assert meta['decisions']=='82d830397b31ebba2e5d847ce36a751c1635e7a670118fd0063dadfdec2da29b'
         assert meta['freeze_utc']<meta['start']<=meta['end']<meta['sealed_utc']<meta['posted_utc']<meta['open_utc']<meta['eval_utc']
         assert meta['model']['revision']=='4d35041fcd017a5608bd83bb65388757919d029c'
         assert meta['model']['seed']==4218429 and meta['model']['max_tokens']==96
@@ -49,9 +58,12 @@ def archive():
         assert meta['tokens']==sum(int(r['output_tokens']) for r in costs)<=92160
         assert meta['last_find']<=meta['first_cal']
         assert meta['freeze']=='2b34f28995f5aa418345304315c112f8c9ca365605c7d6a21b9c9b945c443e50'
-        assert meta['decisions'] and meta['raw'] and meta['answers']
+        assert meta['post']==8154585476 and meta['status']=='TECHNICAL'
         for n,h in meta['blind_code'].items():
-            assert sha256(files[n if n.endswith('.md') else 'code/'+n]).hexdigest()==h
+            if n=='history.py':
+                assert h==meta['anonymous_checks'][n]['original']
+            else:
+                assert sha256(files[n if n.endswith('.md') else 'code/'+n]).hexdigest()==h
     else:
         assert meta['reg_utc']<meta['bridge_utc']
         assert meta['source']=='c527560c2fafe902834a7615d7dc22d19552b2febd16942c38667491fc42d549'
@@ -262,6 +274,14 @@ def compute():
             for field in ['sent','input_tokens','output_tokens','http_error']:
                 assert sum(r[field] for r in output['responses_summary'])==meta['usage'][field]
             assert meta['tokens']==meta['usage']['output_tokens']
+            with (ROOT/'format.csv').open() as f:
+                fmt=list(csv.DictReader(f))
+            assert len(fmt)==len({(r['panel'],r['arm']) for r in fmt})==8
+            assert sum(int(r['json_fence']) for r in fmt)==meta['fenced']==960
+            for r in fmt:
+                row=summary[r['panel']]['responses_summary',r['arm']]
+                assert int(r['json_fence'])==int(r['stop'])==row['sent']==row['invalid']==int(r['invalid'])
+                assert not int(r['empty']) and not int(r['truncated'])
         cal=sum(z['calibration','both']['exact'] for z in summary.values())
         technical=all(z['consensus','main']['valid']>=.95*z['consensus','main']['windows'] for z in summary.values()) and cal>=114
         e,f=back['empty','model/empty'],focus['empty','model/fresh']
