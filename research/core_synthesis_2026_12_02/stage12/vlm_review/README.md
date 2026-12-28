@@ -4,6 +4,12 @@
 
 [2026-12-24 全線複審與核對程式](review_20261224/README.md)　涵蓋 v4 定位重讀、v5 底圖配對重算、v6 疊圖及格轉框反例。
 
+## REL2｜五點精確定位與多峰辨識平行實驗（原機待跑）
+
+[執行入口](relation_v2/README.md) · [CPU](relation_v2/CPU.md) · [GPU](relation_v2/GPU.md) · [驗收](relation_v2/ACCEPTANCE.md) · [結果回傳](relation_v2/RETURN.md) · [工作表](relation_v2/jobs.csv) · [原型](relation_v2/code/) · [計畫 ZIP](vlm_rel2_plan.zip) · [SHA-256](vlm_rel2_plan.zip.sha256)
+
+先分清 15 個差集單點中已命中與真正漏件的數量，逐框保護原長事件。舊答卷做選框、選格、選點獨立消融。新圖測字母與時間反轉、同峰不同中段，另以自然母框驗證。所有運算與結果回傳由原機執行。
+
 ## REL1｜ADD1、U350 歷史重播與四檔 DEV 複審
 
 [審查報告](relation_v1_review/README.md) · [獨立核對程式](relation_v1_review/audit.py) · [核對結果](relation_v1_review/public-check.txt)

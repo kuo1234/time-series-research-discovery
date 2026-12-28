@@ -1,0 +1,15 @@
+id,stage,device,depends,priority,inputs,deliverable,provided,host_work
+T0,ALL,CPU,-,0,immutable_seals,checks.json,test_plan.py,regress_original_seals_and_labels
+C1,DEV1,CPU,T0,1,DEV_private,factorial.csv,prepare.py+audit.py+effects.py,receipt_and_per_view_export
+C2,H,CPU,T0,1,LOCAL2_BASE_ROSTER_TRUTH,gap.csv,prepare.py+audit.py,common_grid_and_event_join
+C3,H,CPU,C2,1,blind_marks,bounds.csv,blind.py+audit.py,independent_bounds_and_frame_reasons
+C4,H,CPU,T0,2,REAL3_H_and_legacy_answers,eligibility.csv,REL1_history,grid_availability_and_control_tables
+D1,DEV2,CPU,T0,1,new_inputs,files.csv,verify+index_contract,screen_sources_and_prepare_M2
+D2,SYN_PIPE,GPU_IF_MISSING,T0,2,new_parent_waves,opportunities.csv,spec,generate_full_series_and_freeze_M2
+G0,ALL,CPU,T0,1,processor,checks.json,render_functions,nonstudy_roundtrip_and_visual_inspection
+G1,PROBE,GPU,G0,1,probe_seed,localization.csv,probe.py+visual.py+local.py,local_service_and_export
+G2,PAIR,GPU,G0,1,twins_seed,twins.csv,twins.py+visual.py+local.py,local_service_and_export
+G3,DEV2,GPU,D1+G0,1,blind_new_M2,counts.csv,visual.py+local.py+audit.py,seal_all_queues_export_and_score
+G4,SYN_PIPE,GPU,D2+G0,2,synthetic_blind_M2,counts.csv,visual.py+local.py+audit.py,pipeline_export_and_opportunity_audit
+Z,ALL,CPU,completed_stages,1,anonymous_tables,vlm_rel2_results.zip,pack.py+reproduce.py,full_replay_privacy_and_upload
+CONF,CONF,GPU,gate_and_new_registration,hold,unused_sources,separate_release,same_primary,do_not_launch_with_DEV
