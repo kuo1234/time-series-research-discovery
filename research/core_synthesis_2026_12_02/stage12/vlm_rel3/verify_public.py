@@ -95,7 +95,8 @@ def compute():
             totals[group,arm]=val
             if group=='rank_ceiling':
                 val.update({key+'_mean':number(val[key]/n) for key in ['vus','delta','ap','f1'] if key in val})
-            tables[group].append(dict(panel=panel,n=n,arm=arm,**val))
+            assert val.get('n',n)==n
+            tables[group].append(dict(val,panel=panel,n=n,arm=arm))
         assert sum(v['events'] for (g,a),v in totals.items() if g=='intersections')==totals['safety','keep']['events']
         assert sum(g=='intersections' for g,a in totals)==48
         assert all(v['events']==0 for (g,a),v in totals.items() if g=='intersections' and a.split('/')[1]=='1' and a.endswith('/0'))
@@ -167,6 +168,20 @@ def compute():
                 assert t['native']+t['reuse']==n
             if a!='J14':
                 contrast('rank_ceiling',a,'J14','vus')
+        for a in ('swap','shift'):
+            assert totals['rank_ceiling',a+'_max']['vus']+1e-10>=max(
+                totals['rank_ceiling',t]['vus'] for t in ('J14',a))
+        if panel=='All870':
+            assert sum(totals['rank_ceiling',a]['native'] for a in ('J14','swap','shift'))==629
+        if panel=='Full822':
+            current=totals['outer','ctx']['single']
+            guarded=totals['outer','absolute_all']
+            assert (current,guarded['fixed'],guarded['ctx_flexible'],guarded['flexible'])==(671,685,810,826)
+            assert totals['sensitivity','post']['single_move']==39
+            assert totals['h18_ceiling','strict/two/all']['short']==48
+            assert totals['handoff','strict/stay']['short']==31
+        if panel=='Full_noY':
+            assert totals['rank_ceiling','shift_max']['vus']>totals['rank_ceiling','swap_max']['vus']
     assert not summary['Full822/strict']['gate']
     for group,records in tables.items():
         emit(group,records)

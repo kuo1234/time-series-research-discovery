@@ -29,6 +29,7 @@ seq 0 2 | xargs -n1 -P3 bash -c '"$PY" -B opening.py "$1" 3' _
 "$PY" -B sensitivity.py "$PLATEAU"
 "$PY" -B history.py
 "$PY" -B export.py
+"$PY" -B check_rank.py
 ```
 
 C0 於 `history.py` 之前在隔離的 `private/replay` 執行原版 `audit.py` 及 `rel2_real.py`，逐一比對兩份開標紀錄及 12 份匯出表。舊版環境設定須匯出為環境變數，僅限該程序。以下參數以別名標示。
@@ -42,4 +43,4 @@ C0 於 `history.py` 之前在隔離的 `private/replay` 執行原版 `audit.py` 
 "$PY" -B "$C/rel2_real.py" "$REL1" "$LOCAL" "$BASE" "$TRUTH" "$ARCHIVED_QUESTIONS"
 ```
 
-匯出後於新目錄以 `verify_public.py --export` 從來源表建立統計，加入報告和收據摘要後才建立 `SHA256SUMS`。原始資料、時序座標、模型回卷和獨立驗收使用的逐件配對只在原機比對。
+匯出後於新目錄以 `verify_public.py --export` 從來源表建立統計，`package.py <commit>` 產生實際成本、狀態與封存摘要；加入報告、測試與驗收紀錄後執行 `package.py archive` 建立 `SHA256SUMS`、ZIP 和外部摘要。原始資料、時序座標、模型回卷和獨立驗收使用的逐件配對只在原機比對。

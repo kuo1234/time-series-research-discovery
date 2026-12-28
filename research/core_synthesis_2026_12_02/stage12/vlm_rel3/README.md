@@ -54,4 +54,4 @@ Bi 原框有 1,642 件未被 P0 命中的短件，其中 256 件沒進問過的 
 
 ## 閱讀與驗收
 
-`protocol.md` 為開標前規約；`commands.md` 說明公開核對與原機重播；`deviations.md` 說明資料限制、分母與敏感度。C3 原生排名診斷及各階段結論見結果包 `decision.md`。`h18_funnel.csv` 報事件供給，`h18_ceiling.csv` 報同一枚名額的保護上限，`handoff.csv` 報所有實際純 ViT 臂，`outer.csv` 和 `sensitivity.csv` 報框外支付。三種口徑不可相加。`cluster.csv` 為匿名來源加總；`paired.csv` 的主欄為檔均，`source_mean` 為來源等權，`leave_one_out.csv` 列每次剔除一個來源的結果。重抽單位為來源，零題檔不排除。
+`protocol.md` 為開標前規約；`commands.md` 說明公開核對與原機重播；`deviations.md` 說明資料限制、分母與敏感度。C3 原生排名診斷及各階段結論見 [decision.md](decision.md)。`h18_funnel.csv` 報事件供給，`h18_ceiling.csv` 報同一枚名額的保護上限，`handoff.csv` 報所有實際純 ViT 臂，`outer.csv` 和 `sensitivity.csv` 報框外支付。三種口徑不可相加。`cluster.csv` 為匿名來源加總；`paired.csv` 的主欄為檔均，`source_mean` 為來源等權，`leave_one_out.csv` 列每次剔除一個來源的結果。重抽單位為來源，零題檔不排除。
