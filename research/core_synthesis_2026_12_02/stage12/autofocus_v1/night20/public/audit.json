@@ -1,0 +1,149 @@
+{
+  "books": {
+    "alarm": "0af5c5886bd0d7da80bc0012608c1046a153c0fac45ae07953bc96a88e09b1e7",
+    "d_new": "894fa606bbca2f0483588bff1d1addcb51d49cd83fc8c22bd636ef7cefb4e95d",
+    "d_old": "62bc3faa0c6ef0e7990ef68bcb75ffa9323e6ac4292b12a9a2754cf05848a62c"
+  },
+  "cache_index": "f1201205004f3f038df697ccfaf1faccee426e062053d1636065cbe3963a97a0",
+  "code": {
+    "blind20.py": "b926d4e699f3f4a3271263059bcc92410c324146fee1abfead8516c1af803cda",
+    "combine20.py": "665a1a60cb32c973b3cfcc770e2f5f46765aef58d3bdeb83086bccd442ed13d2",
+    "d20.py": "b65e52f069d1db91ff7c06b59f0c9f3886a5e045e426dd730931aebf94c60f49",
+    "detail20.py": "0a2461eabbd88eb572dd3c4ba410bb7c6afd71d126738733c938780ada8b9880",
+    "finish20.py": "7d4b97ce7ba4f0a1269f8831d3193c2a40461d6a11b83b19282c22956bc83353",
+    "launch20.py": "1d70508915acbb72823c1a738262a6b8fb99b07a4fca936a91ab666acd514368",
+    "ledger20.py": "ee52cd5805fe4359b2069118edc245da4cf904f83c0eddf2433dbddc72f69d52",
+    "native20.py": "bc0b6fe991c6c39e1011a823dfd2fcf6c373801e375049fb2ccdd2c3028ab7b2",
+    "open20.py": "c125891aefa528600f02c7904c75b865a0fa36455152f1b3b4be226732aad4df",
+    "prepare20.py": "b23dbda20d377430b1d664c49cdeb7f35fe9d225253476acfe9b6705aed79df1",
+    "report20.py": "51bfcb044d208e0657a9bf8a75670dbed188c2514e903c6ae8fc931844edf7ec",
+    "run20.sh": "8fb185a675d21fb3bc03be4c997a664702c6da1847bfcc36abb057877db5b03a",
+    "shadow20.py": "c0da3608b0a30a4672b4e16805129e95b21fd972cadeb89fa4902497e8fce9df",
+    "support20.py": "76ca7695b3fb03ff9ed71f2cdaeaf75c3caacb7eb94b2db3d2a0dd1d2f4316c0",
+    "test_post20.py": "a2476c5d847c6c44443dafeccd6b24837d3e58c80c8d62b681cbbd61487fdd84",
+    "tests20.py": "8fc4bca9e97620c364283faf5daa001309b91c19f584050e7a4427bef2da1bbe"
+  },
+  "counts": {
+    "files": 870,
+    "formal": 40020,
+    "jobs": 3397,
+    "new": 5220,
+    "old": 34800,
+    "repeats": 294
+  },
+  "detail": "8ddfcbca6e1794f5cc5d7ff16ba1526ab64d02a91c001d2109ea140fcea460cd",
+  "detail_cpu": 34.925763216,
+  "env": {
+    "cuda": false,
+    "numpy": "1.26.4",
+    "python": "3.12.3",
+    "threads": 1
+  },
+  "environments": {
+    "0": "3e18c33cac87c963d502c93055d686138a9bb0b38f1c76485bfec91aa2c43135",
+    "1": "7d1b42ad71aa66b9d7d7d66cf115d592be0c01be068c18d0b37ee087d0c6ccda",
+    "2": "central"
+  },
+  "evaluator": {
+    "cache": "f0c31b4201bb88f11f2fb66aa0b1d9eaf83ed770b7a0210aec60ba3a13338ca6",
+    "metrics": "1fcddedf5ada1d5221f39ee568c7fddb9e7181bd7e1c19636c2cbecf40c97707",
+    "native": "1823e2de8057a6b4e67ab320863af6c0529256c111aa543dbcee926af964f1b5"
+  },
+  "export": "44cbe8155efe374eb383cd236c69d4f82118ebf85280053b6e646cd59ef1c4e3",
+  "input": "355189d9a7cefb0bff0e983070317d03aa01f10819f86d4c69a2aa549a53df51",
+  "ledger": "93523da2dca34e93dd0690873407799e22c865f8f40cc35fbdb79cee8617c1d6",
+  "method": {
+    "arms": [
+      "R20",
+      "C20",
+      "R_BREAK",
+      "C_BREAK",
+      "R_SHIFT",
+      "C_SHIFT"
+    ],
+    "controls": [
+      "BREAK",
+      "SHIFT"
+    ],
+    "draws": 10000,
+    "floor": 0.003,
+    "holm": 2,
+    "metric": "VUS-PR",
+    "modes": [
+      "Bi",
+      "CAP240"
+    ],
+    "panel": "Full822",
+    "policies": [
+      "0.1",
+      "0.01",
+      "0.001",
+      "points",
+      "boxes_points"
+    ],
+    "primary": [
+      "R20",
+      "C20"
+    ],
+    "seed": 16,
+    "source_tests": [
+      "no_YAHOO",
+      "no_UCR",
+      "New248"
+    ]
+  },
+  "parent": "c37272e9f36560b2a897d2077d78556fe70039af",
+  "parent_ledger": "1a59964fe7b1e1a3f523bcb5e4b6521733df1c0add141d895a17a38d9f7dc65a",
+  "parent_s2": "64286ec34db9fdb982fd6c9f546929984553e57914d6fe71a130892ccb38c5e0",
+  "plan": "5fdae5cc8c86f811f32258e14f33cb24e7f0449a",
+  "primary_report": "f1501199c4110f8820a172dd27ce27c95d83a5329025c483bfbff639cf530984",
+  "prior_audit": "6e7fdc123578178c0ed95e5ad6cfc43b9e9907fe738a3f229c944ab3f24719e2",
+  "prior_zip": "507c083476bef874fc16fe04cdfba7986b3d120b2cbe12739387157a0a884c76",
+  "s0": "96e1298186ff5fc6f732a98f355e83281b20d2fe61223730f16928d65dfe52c8",
+  "s1": "9c034b1e51615f22dd0c4bbb283d5a6b38a3ad69af9acf1d4fb73ed7fd865597",
+  "s2": "06981401c4218bd008fc628fe854a659005d06413e0de0c5d36975d02f40c7f9",
+  "support": "16fe3ed453c47c92bf33fa2afb5df1cb1eddc8839749ab4c7508ae51e0e6b2e2",
+  "support_cpu": 3.702707312,
+  "support_rss": 237036,
+  "support_wall": 3.702766180038452,
+  "tables": {
+    "alarm.csv": "b0a194ea30d83428371c984b946727ed65152c643524a60245ba643e06d9b879",
+    "anchors.csv": "6e096fb1e3bb8e0481dfd8442c55a5b6839d2941a34e61b0e60d6ad204277ed5",
+    "blind_checks.csv": "b84dd22542cd8c26dae654b8a172b4feabdfe7c27fdd82f3d08476c880ab6721",
+    "cache.json": "302eaf356c087ffa42ff53460e0fbcc3c2ac99c7379c50483e210cca1d1a6571",
+    "cluster.csv": "7fac74e784b264fa0f350f9521b0e9d2aba98d63df5b88a4278406123dc93318",
+    "cost.csv": "e54872275503f0ac21a0752a3572f276a8246eff3c670de3bbb1a77298c79ff5",
+    "dense.csv": "5581b6727af44f0093b7234ce0f43be142a51670a33caf50968aa1550bf4867a",
+    "edits.csv": "200ea532b9f2a795db203664676a00975e315f74897d14815c371f3ab6f69322",
+    "f1_source.csv": "adfe28645c8564a8c3dae45de24f448ef5a2353a216b80d1b17058657c703c9e",
+    "gain_loss.csv": "dcf94de9b07dcec34396a159fad23af2ff36d0ff540f5a416acc83099d5b0a20",
+    "influence.csv": "0e0d6be3af72a699c5363dc144f6909e2088cba7df7c9b649232853995742c8a",
+    "mapping.csv": "fe47a8d77e6f41fb01c748309c5a117380d952a59a6d6ceb91c80a20509891cf",
+    "mechanism.csv": "f97e7c292fc86e659561b41729f716e8ae376444365fdaa025bbe63e9dd4e563",
+    "native.csv": "99e3b22fb3853358350ee8d1eca967eca6ffbe459e0b537591aa4bee79dea105",
+    "oracle.csv": "df6e49845ccf71698f5a0f7c2a0c6b7b34046a047fd4f1ebe5cec90a9b03f54c",
+    "oracle_source.csv": "c498e14d5875237e3aa010303cacfaf47fd421c8860881dfef1a553c35ee9725",
+    "overlap.csv": "fc3a2f9f42f72c971faf095cd7b8b7bd3b906a911a049324aff13ad350220839",
+    "pair_cost.csv": "3f483ae7284bbcb527e1a55d2afc8e389265c16a8f3e27037e68dcaf945da905",
+    "paired.csv": "91d8257033eb73dda933b113228b19dfd809beb69b03041cc044f12c4c42e3e2",
+    "parent_edges.csv": "1ca1b6d258cc5ee77385ccccd356d2a614aa2a08f68b487f3aceca5ef8424927",
+    "ranking.csv": "5ad3480f5ba10661fa05e0e41209e658765a9e48b5006cde46c9d6d9d6fe7df2",
+    "reference_overlap.csv": "daf4c15402b68514723e2077db6ed9e0196dbf5497f093fbd81cf2d287089edd",
+    "regression.csv": "5cc296c8c94197d049b519e46afa9a6c27de8d476389e2c6839b3f375216ba58",
+    "retrieval.csv": "e48304e7496dc7c961695950d5d70b40c809f3ab3eaa2940ce0d29176ed10de2",
+    "strata.csv": "cf94fc4dd9a0a09f9109397674700c117a9aa4e71265df8a3ea8418cd3066c35",
+    "stress.csv": "df7f8f45aa1e26c8894f383c1fbd9d2688a799107e4195411b69c187e596bf21",
+    "top.csv": "f32e0395dc189fec15aadcc8e73e101bedb078498d76ce5860c53547618cf2b6",
+    "trigger.csv": "8ba13303e6dd2f4be75b1ed07b4766c2c96625c2eee63be7db3e91a609ab58af"
+  },
+  "utc": {
+    "last": 1798467219.216106,
+    "ledger": 1798467228.7757716,
+    "report": 1798467276.3171642,
+    "s0": 1798464736.6478162,
+    "s1": 1798464803.4272103,
+    "s2": 1798464838.3369765,
+    "work": 1798464841.5500412
+  },
+  "work": "45dd4da31528bbc073258bad57af152fffe8f27e35bfa86370bc4e54d798b828"
+}
