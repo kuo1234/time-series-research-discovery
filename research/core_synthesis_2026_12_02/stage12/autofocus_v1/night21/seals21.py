@@ -77,6 +77,13 @@ def inspect(job):
     rows=rec["log"]
     if stage.startswith("synth"):
         assert expected["h"]==rec["parent"] and sum(map(len,rows.values()))==304
+        x=arrays(H/stage/(unit+".npz"),expected["h"])["x"]
+        assert x.shape==(expected["n"],1440) and digest(x)==rec["input"]
+        for w in s.GLOBAL:
+            assert np.array_equal(data[f"t{w}"],axis(1440,w)[0])
+        for a in (540,600,660):
+            for w in s.ZOOM:
+                assert np.array_equal(data[f"z{a}t{w}"],axis(120,w)[0])
         assert all(v.shape[0]==expected["n"] and np.isfinite(v).all() for v in scores.values())
         assert all(scores[a].shape[1:]==(1440,) for a in s.ARMS)
         for a in (540,600,660):
@@ -169,7 +176,6 @@ def payments(k):
 def verify(workers):
     global books,geom,index,slices
     cfg=load(H/"freeze.json",S0)
-    code=[P/k for k in cfg["code"]]
     paths=[H/n for n in (*BOOKS,*LANES,*(n+"_read" for n in LANES),"geometry","render",
              "synth_peer","synth_local","freeze.json","z0_crops.json","z1_crops.json")]
     # post21.py is checked before entering the restricted domain.
@@ -210,6 +216,9 @@ def verify(workers):
             assert recipe["stage"]==read["stage"]==stage and recipe["s0"]==read["s0"]==S0
             assert read["gpu"]==pins[f] and cfg["utc"]<gpu["start"]<gpu["utc"]<=read["start"]<read["utc"]<time.time()
             assert recipe["device"]==cfg["devices"][int(synthetic)]
+            assert len(recipe["blank"])==3
+            if stage=="phase":
+                assert recipe["extra"]==cfg["sample"]
             if synthetic:
                 h=cfg[stage.split("_")[1]]
                 expected=load(H/stage/"index.json",h)
@@ -233,6 +242,11 @@ def verify(workers):
     assert counts["base21"]==4350 and counts["peer21"]+counts["local21"]==12600
     return dict(s0=S0,books=pins,counts=counts,keys=cfg["keys"],arms=list(s.ARMS),revision=cfg["revision"])
 
+def isolated(workers):
+    # Landlock persists after verify returns. The parent only records the checked digests.
+    with ProcessPoolExecutor(1) as pool:
+        return pool.submit(verify,int(workers)).result()
+
 def announcement(r):
     date=datetime.datetime.fromtimestamp(r["utc"],datetime.timezone.utc).isoformat(timespec="microseconds")
     return "\n".join(["## NIGHT21｜S1 盲預測封存",f"UTC `{date}`，870 個匿名鍵、14 條排名臂、Z0／Z1／H21、42 鍵相位對照及 12,600 組合成案例已封存。CPU 反檔序重播一致，尚未開標。",
@@ -244,7 +258,7 @@ def main(action,workers,*args):
     start=time.time()
     if action=="seal":
         assert not (H/"S1.json").exists()
-        seal=verify(int(workers))
+        seal=isolated(workers)
         print("S1",write(H/"S1.json",dict(seal,check=code,start=start,utc=time.time())))
     else:
         assert action=="open"
@@ -255,7 +269,7 @@ def main(action,workers,*args):
         assert posted["body"].strip()==announcement(seal)
         when=datetime.datetime.fromisoformat(posted["created_at"]).timestamp()
         assert seal["start"]<seal["utc"]<when<=start and seal["check"]==code
-        result=verify(int(workers))
+        result=isolated(workers)
         assert all(seal[k]==v for k,v in result.items())
         print("S2",write(H/"opened.json",dict(result,s1=pin,comment=comment,start=start,utc=time.time(),check=code)))
 
