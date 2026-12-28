@@ -177,6 +177,74 @@ def clusters(rank,alarm,loc):
     near(results["C17"]["estimate"],(int(loc[p,"C17","K5"]["single"])-int(loc[p,"CTX","K5"]["single"]))/822)
 
 
+def audit():
+    record=json.loads((ROOT/"audit.json").read_bytes())
+    freeze=json.loads((ROOT/"freeze_public.json").read_bytes())
+    check(record["freeze"]==hashlib.sha256((ROOT/"freeze_public.json").read_bytes()).hexdigest(),"freeze")
+    check(freeze["utc"]<=record["announcement"]<record["utc"],"opening order")
+    for lane in ("rank","loc"):
+        check(freeze["lanes"][lane]["n"]==record[lane+"_reverse"]==870,"replay")
+    for name,digest in record["tables"].items():
+        check(Path(name).name==name and hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest,"table digest")
+    counts=record["counts"]
+    native=[v for k,v in counts.items() if k.startswith("native")]
+    check(sum(v["files"] for v in native)==870 and sum(v["legacy"] for v in native)==14790,"native coverage")
+    check(sum(v["MISS"]+v["HIT"] for v in native)==6090,"new coverage")
+    check(counts["repeat"]["uncached"]==432 and counts["oracle"]["guards"]==10440,"audit coverage")
+    check(all(record["preview"].values()) and record["source_stats"],"regression")
+    for table,num in (("rank_change",70),("guard",10),("peak_cross",1440)):
+        fields="panel arm mode policy"
+        index(table,fields,num)
+    for r in rows("guard"):
+        check(sum(int(r["w"+str(i)]) for i in range(6))==N[r["panel"]],"guard weights")
+    for r in rows("peak_cross"):
+        if r["arm"]=="A17" and r["policy"] in ("0.1","points"):
+            check(int(r["lost_raw_long"])==0,"raw peak guard")
+
+
+def synthetic():
+    n={"smoke":32,"dev":256,"holdout":1280}
+    costs=set()
+    for r in rows("gpu_cost"):
+        p=r["panel"]
+        k=p,r["policy"]
+        check(k not in costs and int(r["images"])==192*n[p] and
+              int(r["regression_images"])==(6144 if k==("smoke","forward") else 0),"GPU cost")
+        costs.add(k)
+    check(len(costs)==6,"GPU passes")
+    seen=set()
+    thresholds={}
+    totals=defaultdict(int)
+    for r in rows("gpu_controls"):
+        a=r["arm"],r["layer"],r["window"]
+        check(a[0] in ("G16","match","wrong","global","leaky") and a[1] in ("L4","L8","L12")
+              and a[2] in ("own","fixed"),"GPU method")
+        near(thresholds.setdefault(a,r["threshold"]),r["threshold"])
+        p=r["panel"]
+        k=p,a,r["policy"],r["rule"],r["budget"],r["kind"],r["group"]
+        check(k not in seen,"GPU duplicate")
+        seen.add(k)
+        count=int(r["n"])
+        sent=int(r["sent"])
+        check(0<=sent<=count and int(r["paid"])==sent*(1 if r["budget"]=="one" else 2),"GPU payment")
+        if r["policy"]=="fixed":
+            check(count==sent,"forced choice")
+        if r["group"]=="all":
+            check(count==n[p]//8,"case totals")
+        else:
+            check(r["kind"]=="pair" and r["group"] in ("gap2","gap3","gap6","gap16","gap59"),"pair gap")
+            totals[k[:-1]]+=count
+            if r["group"]=="gap2":
+                check(r["both"]=="0","spacing")
+        for f in ("exact","long","short","both","mixed_both"):
+            check(int(r[f])<=sent and int(r[f])-int(r["old_"+f])==
+                  int(r["gain_"+f])-int(r["lost_"+f]),"GPU turnover")
+    check(len(seen)==3*30*2*4*3*8+30*2*4*3*(1+5+5) and len(thresholds)==30,"GPU coverage")
+    check(len(totals)==3*30*2*4*3 and all(v==n[k[0]]//8 for k,v in totals.items()),"gap coverage")
+    check(sum(int(r["n"]) for r in rows("ties") if r["group"]=="all" and r["arm"]=="early"
+              and r["policy"]=="fixed" and r["budget"]=="1")==696,"G16 regression")
+
+
 def inventory():
     files=set()
     for p in ROOT.rglob("*"):
@@ -194,6 +262,8 @@ def inventory():
 
 if __name__=="__main__":
     inventory()
+    audit()
     clusters(native(),alarms(),location())
     limits()
+    synthetic()
     print("NIGHT17: 20880 method-files; source F1, payments, cluster estimates, Holm, guards and ceilings verified")

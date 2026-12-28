@@ -75,7 +75,7 @@ class Report:
                     if kind=="outside":
                         targets=sum(data[i]["targets"] for i in ix)
                         v=[data[i][kind][key]["single"]/data[i]["targets"] for i in ix if data[i]["targets"]]
-                        total.update(targets=targets,target_files=len(v),target_recall=np.mean(v) if v else "NA")
+                        total=dict(total,targets=targets,target_files=len(v),target_recall=np.mean(v) if v else "NA")
                         if a!="CTX":
                             for f in ("single","visible_single","normal","repeat_global","new","lost_single","gain_single"):
                                 x=[data[i][kind][key][f]-data[i][kind]["CTX/"+b][f] for i in ix]
@@ -173,9 +173,15 @@ class Report:
             d=self.items[k]
             y,w,curves=m.arrays(k,d)
             assert tuple(r)==ARMS
+            old=m.oldrow(k,d)
             seen=set()
             for a,v in r.items():
                 assert v["curve"]==m.cache.digest(curves[a]) and set(v["metrics"])==m.cache.native_keys
+                if a in OLD:
+                    assert all(old[a][f]==v[f] for f in ("curve","metrics","opt"))
+                else:
+                    point=m.cache.basic_metrics.basic_metricor().metric_PointF1(y,m.normalized(curves[a]),preds=None)
+                    m.validate(v["metrics"],v["opt"],point,m.cache.native_keys)
                 assert max(v["errors"])<=1e-9 and abs(v["metrics"]["VUS-PR"]-v["opt"])<=1e-9
                 assert (v["curve"] in seen)==(v["independent"]=="shared")
                 seen.add(v["curve"])

@@ -7,3 +7,6 @@ PASS 870 x 21 location records; 870 x 12 legacy records exactly reproduced.
 PASS 870 x 720 alarms; 870 x 510 legacy records exactly reproduced.
 PASS G16 raw replay 696 cases; forward/reverse tie choices and early regression.
 PASS G17 smoke 32 cases, G16 same-image regression; reverse maps, decisions and two-case exhaustive plateau comparison.
+PASS G17 dev 256 cases, reverse maps and decisions; 30 thresholds locked before holdout.
+PASS all 15660 MILPs optimal. Original alarm and outside aggregate regressions 1900/1900 and 120/120.
+PASS public checks on 3000 alarm and 210 outside rows, including matched budgets and source F1.
