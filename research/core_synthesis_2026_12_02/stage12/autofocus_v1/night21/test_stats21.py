@@ -6,6 +6,21 @@ import post21
 from stats21 import interval,holm,decision
 
 class Stats(unittest.TestCase):
+    def test_current_scales(self):
+        from report21 import panel_groups
+        ix=np.arange(15)
+        b=type("Trial",(),{})()
+        b.keys=list(ix)
+        b.items={i:dict(n=1000 if i<10 else 10000) for i in ix}
+        b.cfg={"inputs":{i:dict(x=i if i<10 else 0) for i in ix}}
+        bins=[dict(events="short",length="small",scales=1,ratio="r2",positive="p1") for i in ix]
+        groups=panel_groups(b,ix,bins)
+        self.assertEqual(len(groups["available_3"]),15)
+        self.assertEqual(len(groups["duplicate_1"]),6)
+        self.assertEqual(len(groups["duplicate_0"]),9)
+        self.assertEqual(len(groups["length_small"]),15)
+        self.assertNotIn("available_1",groups)
+
     def test_reference(self):
         rng=np.random.Generator(np.random.PCG64(10))
         n=rng.multinomial(822,[1/23]*23)

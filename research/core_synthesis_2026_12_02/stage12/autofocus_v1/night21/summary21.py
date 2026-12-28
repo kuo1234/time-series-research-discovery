@@ -26,7 +26,7 @@ def history(b,ix,old,rank,bins,tables):
             if len(indices)<5:
                 continue
             v=score[indices]
-            tables["strata"].append(dict(head(FULL,"J14",len(v),"absolute",policy=field),stratum=value,
+            tables["strata"].append(dict(head(FULL,"J14",len(v),"absolute",policy="legacy_scales" if field=="scales" else field),stratum=value,
                 total=math.fsum(v),gap70=math.fsum(.70-v),remaining=math.fsum(1-v),large=large[indices].sum(),
                 targets=has[indices].sum(),both=(large[indices]&has[indices]).sum()))
     for j,g in enumerate(groups):

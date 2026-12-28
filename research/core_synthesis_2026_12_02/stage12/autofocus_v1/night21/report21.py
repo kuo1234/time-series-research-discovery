@@ -3,7 +3,7 @@ import sys,csv,math,resource,time
 from pathlib import Path
 from collections import Counter,defaultdict
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from native21 import H,P,OLD,NEW,Batch,m,np,env,load,sha,write,prev,shadow20,S0,validate_keys
+from native21 import H,P,OLD,NEW,Batch,m,np,s,env,load,sha,write,prev,shadow20,S0,validate_keys
 from stats21 import PRIMARY,METRICS,F1,decision,interval,holm,f1,rank_gates,alarm_gates,location_gates
 from alarm21 import MODES,POLICIES,MAIN,ARMS
 from report20 import PANEL,weighted
@@ -57,9 +57,19 @@ def group_sum(values,rows):
     return np.asarray([math.fsum(values[i] for i in group) for group in rows])
 
 def panel_groups(b,ix,bins):
-    event=[bins[i]["events"] for i in ix]
-    return {label:ix[np.array([v.startswith(prefix) for v in event])] for label,prefix in
-            (("pure_short","short"),("pure_long","long"),("mixed","mixed"))}
+    copies=Counter(b.cfg["inputs"][b.keys[i]]["x"] for i in ix)
+    groups=defaultdict(list)
+    for i in ix:
+        k=b.keys[i]
+        event=bins[i]["events"]
+        groups["pure_long" if event.startswith("long") else "pure_short" if event=="short" else "mixed"].append(i)
+        for field in ("length","positive","ratio"):
+            groups[f"{field}_{bins[i][field]}"].append(i)
+        groups["duplicate_"+str(int(copies[b.cfg["inputs"][k]["x"]]>1))].append(i)
+        # The old D19 scale bins refer to different windows.
+        scales=sum(w<=b.items[k]["n"] for w in s.GLOBAL)
+        groups[f"available_{scales}"].append(i)
+    return {name:np.array(ids) for name,ids in sorted(groups.items()) if len(ids)>=5}
 
 def paired_row(h,metric,n,z,v):
     r=interval(n,z)

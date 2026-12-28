@@ -161,6 +161,19 @@ def rankings(t):
         assert v<=float(r["ceiling"])+1e-9
     assert len(t["regression"])==106 and all(int(r["failures"])==0 and float(r["max_error"])<=1e-9 for r in t["regression"])
     stress={(r["arm"],r["policy"]):float(r["delta"]) for r in t["stress"] if r["panel"]==FULL}
+    cuts=index(t["stress"],"panel arm policy")
+    for (p,a,tag),row in cuts.items():
+        assert int(row["n"])==sum(int(row[k]) for k in ("wins","ties","losses"))
+        assert 5<=int(row["n"])<=N[p]
+        if tag in ("all","available_3"):
+            check(row,dict(n=N[p],mean=float(rank[p,a]["VUS-PR"]),
+                           delta=float(rank[p,a]["VUS-PR"])-float(rank[p,"J14"]["VUS-PR"])))
+    for a in (*PRIMARY,"J14"):
+        assert all((p,a,"available_3") in cuts for p in N)
+        for names in (("pure_short","pure_long","mixed"),("duplicate_0","duplicate_1")):
+            rows=[cuts[FULL,a,k] for k in names]
+            assert sum(int(r["n"]) for r in rows)==822
+            same(rank[FULL,a]["VUS-PR"],math.fsum(float(r["mean"])*int(r["n"]) for r in rows)/822)
     for a in PRIMARY:
         check(rank[FULL,a],{"VUS-PR":sum(float(rank[p,a]["VUS-PR"])*N[p] for p in ("U350","New472"))/822})
         print(a,"Full822",rank[FULL,a]["VUS-PR"],"delta",main[a]["mean"],"CI",
