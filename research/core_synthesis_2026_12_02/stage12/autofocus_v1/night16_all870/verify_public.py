@@ -169,11 +169,40 @@ def verify(root):
     check(len(seen)==len(N)*(65*3+320+45),"paired coverage")
 
 
+def decisions(root):
+    with (root/"status.csv").open(encoding="utf8",newline="") as stream:
+        status = {}
+        for r in csv.DictReader(stream):
+            check(r["test"] not in status,"duplicate decision")
+            status[r["test"]] = r["status"]
+    check(status==dict(coverage="PASS",U350_70="FAIL",Full822_70="FAIL",All870_70="FAIL",
+                       R16="FAIL",protection="FAIL",B16="FAIL",C16="FAIL",sensitivity="EXPLORE",
+                       tuning="EXPLORE",CONF="NOT_RUN"),"decision roster")
+    scores = keyed(root,"ranking","panel arm")
+    for p in ("U350","Full822","All870"):
+        check(all(float(scores[p,a]["VUS-PR"])<.70 for a in ARMS),"threshold decision")
+    check(all(float(scores["Full822","R16"][f])<float(scores["Full822","J14"][f])
+              for f in METRICS),"R16 decision")
+    review = keyed(root,"outside","panel policy arm")
+    base = review["Full822","K5","CTX"]
+    for a in ("B16","CTX_C16"):
+        r = review["Full822","K5",a]
+        check(int(r["single"])<int(base["single"]) and int(r["normal"])>int(base["normal"]),"review decision")
+    alert = keyed(root,"alarm","panel mode policy arm reference")
+    for m in ("Bi","CAP240"):
+        check(int(alert["Full822",m,"points","R16","M2"]["lost_long"])>0,"protection decision")
+
+
 if __name__=="__main__":
     root = Path(sys.argv[1]) if len(sys.argv)==2 else Path.cwd()
     if len(sys.argv)==1:
         manifest = json.loads((root/"manifest.json").read_bytes())
         check(manifest["exposed"] is True and manifest["native"]==14790,"manifest")
+        freeze = (root/"freeze_public.json").read_bytes()
+        check(hashlib.sha256(freeze).hexdigest()=="f2af3e293158459545a621fcc63b3bf7d523155568dd75fdcd5993136a99d716","freeze")
+        for name,h in json.loads(freeze)["scorer"].items():
+            matches = [p for p in (root/"code").rglob(name) if hashlib.sha256(p.read_bytes()).hexdigest()==h]
+            check(len(matches)==1,name)
         files = {f.relative_to(root).as_posix() for f in root.rglob("*") if f.is_file()}
         check(files==set(manifest["public_files"])|{"SHA256SUMS","manifest.json"},"inventory")
         files.remove("SHA256SUMS")
@@ -182,5 +211,6 @@ if __name__=="__main__":
             files.remove(name)
             check(hashlib.sha256((root/name).read_bytes()).hexdigest()==h,"checksum")
         check(not files,"missing checksums")
+        decisions(root)
     verify(root)
     print("ALL870: 14,790 native rows; panel sums, source F1, matched costs and paired differences verified")

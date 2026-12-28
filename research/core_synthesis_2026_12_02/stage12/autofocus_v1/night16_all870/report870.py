@@ -167,16 +167,9 @@ def summarize_alarm(tables,rows,src,masks):
             compare(tables,h,metric+"_macro",x,sorted(data))
 
 
-def report(pin,ledger,dest):
+def alarm_tables(pin,rec,reg,keys,masks,src,tables):
     import opening14 as op
-    rec,cfg = inputs(pin)
-    reg = registry()
     labels = io.read(op.VP/"out/REAL_opened.json",rec["truth"])["truth"]
-    keys = sorted(reg)
-    masks,src = panels(reg,keys)
-    tables = defaultdict(list)
-    data,files = read_rank(pin,ledger,rec,reg,keys)
-    rank_tables(tables,data,masks,src)
     alarm,outside,checks = [],[],{}
     for k in keys:
         path = HERE/f"alarm/{k}.json"
@@ -190,6 +183,18 @@ def report(pin,ledger,dest):
         outside.append(r["data"]["outside"])
     summarize_alarm(tables,alarm,src,masks)
     summarize_review(tables,outside,src,masks)
+    return checks
+
+
+def report(pin,ledger,dest):
+    rec,cfg = inputs(pin)
+    reg = registry()
+    keys = sorted(reg)
+    masks,src = panels(reg,keys)
+    tables = defaultdict(list)
+    data,files = read_rank(pin,ledger,rec,reg,keys)
+    rank_tables(tables,data,masks,src)
+    checks = alarm_tables(pin,rec,reg,keys,masks,src,tables)
     out = HERE/dest
     save(out,tables)
     print("LEDGER",io.save(HERE/(dest+"_ledger.json"),dict(pin=pin,u350=ledger,native=files,
