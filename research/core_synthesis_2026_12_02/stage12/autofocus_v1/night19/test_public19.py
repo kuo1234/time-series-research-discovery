@@ -5,7 +5,19 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import verify_public as v
 
 
+def gates():
+    r=dict(estimate=".003",lo=".001",holm2=".049",leave_low=".0001")
+    assert v.rank_gate(r,.01,.01,[.01,.01],[0,0,0,0])=="STABLE"
+    assert v.rank_gate(r,.01,.01,[.01,0],[0,0,0,0])=="STOP"
+    assert v.rank_gate(r,0,.01,[.01],[0,0,0,0])=="STOP"
+    assert v.rank_gate(dict(r,estimate=".00299"),.01,.01,[.01],[0,0,0,0])=="STOP"
+    assert v.rank_gate(dict(r,holm2=".05"),.01,.01,[.01],[0,0,0,0])=="EXPLORATORY"
+    assert v.rank_gate(r,.01,.01,[.01],[0,0,-.001,0])=="EXPLORATORY"
+    print("PASS exploration and stability boundaries")
+
+
 def run(root,only_diag):
+    gates()
     tables=v.load(root)
     def reject(check,table,field,match=lambda r:True):
         row=next(r for r in tables[table] if match(r))

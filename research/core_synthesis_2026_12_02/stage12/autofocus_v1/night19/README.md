@@ -19,6 +19,8 @@ python3 -IB code/night19/prior19.py ../night18_results_v1.zip .
 
 Git 版表格位於 `public/`，可從本目錄執行 `python3 -IB verify_public.py public`。ZIP 的資料表置於根目錄，並附 `manifest.json`、`SHA256SUMS`、`code/` 和驗收輸出。公開檢查可從來源彙總重算區間、校正及 F1；逐檔座標和逐件保留需原機證據。
 
+後續沿用整圖特徵時，請先核對 `audit.json` 的 `cache_index` 和 `frames.json` 的 `recipe`，依[快取程序](protocol.md#第二張-gpu-和後續快取)在原機唯讀查找。變更排名方法可沿用符合條件的 CLS。評分收據另有逐檔重用限制。
+
 ## 讀表
 
 |問題|表|
@@ -30,3 +32,5 @@ Git 版表格位於 `public/`，可從本目錄執行 `python3 -IB verify_public
 |是否可替換現有警報？|`alarm`、`f1_source`、`gain_loss`、`parent_edges`、`dense`、`mapping`。逐件差集各自對 M2 及 J14 計算。|
 
 `NA` 表示不適用、沒有分母或小組分數未揭露。`INSUFFICIENT` 表示單一來源無法做來源推論，或分組檔數不足。`NOT_RUN` 沒有實驗成績。差值為候選減基準；正常點、空框和毛失越少越好。面板及不同分組可重疊。
+
+`status.csv` 由公開數據逐列重建。主臂 `STOP` 表示未過探索門檻，`EXPLORATORY` 只過探索，`STABLE` 另過全部穩定條件。純圖對 J14 的正增量或同保長庫上限增加至少 .005 記 `HYPOTHESIS`，只供新批研究。絕對 .69／.70 的 `BELOW`、`POINT`、`LOWER` 依序為未達、點估達標、95% 下界也達標。警報 `PASS_CELL` 只適用該方向和政策，同一候選須四格皆通過才可考慮升級。

@@ -315,6 +315,66 @@ def lineage(t):
     assert all(int(r["n"])==int(r["fresh"])+int(r["repeat"]) for r in paid)
 
 
+def rank_gate(row,no_yahoo,new248,controls,safety):
+    if float(row["estimate"])<.003 or min(no_yahoo,new248,*controls)<=0:
+        return "STOP"
+    if (float(row["lo"])<=0 or float(row["holm2"])>=.05 or
+            float(row["leave_low"])<=0 or min(safety)<0):
+        return "EXPLORATORY"
+    return "STABLE"
+
+
+def decisions(t):
+    p="Full822"
+    result=[]
+    def add(a,ref,policy,status,mode="NONE",panel=p):
+        n=str(N.get(panel,"NA"))
+        result.append(dict(version="19.1",panel=panel,arm=a,reference=ref,mode=mode,policy=policy,
+                           n=n,missing=n if status=="NOT_RUN" else "0",status=status))
+    pairs={r["comparison"]:r for r in t["paired"]}
+    stress={(r["arm"],r["policy"]):r for r in t["stress"] if r["panel"]==p}
+    def delta(a,b="J14",panel=p,f="VUS-PR"):
+        key=a if (panel,b,f)==(p,"J14","VUS-PR") and a in PRIMARY else f"{panel}/NONE/native/{a}/{b}/{f}"
+        return float(pairs[key]["estimate"])
+    for a,controls in (("O19",["F19","B19"]),("S19",["SX19"])):
+        safety=[float(stress[a,g]["delta"]) for g in ("events/mixed","long")]
+        safety.extend(delta(a,f=f) for f in ("AP","Standard-F1"))
+        verdict=rank_gate(pairs[a],float(stress[a,"no_YAHOO"]["delta"]),delta(a,panel="New248"),
+                          [delta(a,b) for b in controls],safety)
+        add(a,"J14","native",verdict)
+    for a in ("O_ONLY","S_ONLY19"):
+        add(a,"J14","native","HYPOTHESIS" if delta(a)>0 else "STOP")
+    upper={r["arm"]:float(r["upper"]) for r in t["oracle"] if r["panel"]==p and r["policy"]=="coverage"}
+    for a in sorted(set(upper)-{"old20"}):
+        add(a,"old20","coverage","HYPOTHESIS" if upper[a]-upper["old20"]>=.005 else "STOP")
+    for panel in (p,"U350"):
+        for a in ["J14"]+NEW:
+            row=pairs[f"{panel}/NONE/native/{a}/absolute/VUS-PR"]
+            for threshold in (.69,.70):
+                verdict="LOWER" if float(row["lo"])>=threshold else "POINT" if float(row["estimate"])>=threshold else "BELOW"
+                add(a,"absolute",f"{threshold:.2f}",verdict,panel=panel)
+    def cells(name):
+        return {(r["mode"],r["policy"],r["arm"]):r for r in t[name]
+                if r["panel"]==p and r["reference"]=="M2" and r["policy"] in ("0.1","points")}
+    alarms,losses,edges,dense=map(cells,("alarm","gain_loss","parent_edges","dense"))
+    for k,row in sorted(alarms.items()):
+        mode,policy,a=k
+        if a=="M2":
+            continue
+        base=alarms[mode,policy,"M2"]
+        no_loss=not any(int(v) for f,v in losses[k].items() if f.startswith("lost_") or f=="less_long")
+        no_loss &= not any(int(v) for f,v in dense[k].items() if f.endswith("_lost"))
+        no_loss &= int(edges[k]["lost_long"])==0
+        passes=(no_loss and float(pairs[f"{p}/{mode}/{policy}/{a}/M2/author"]["lo"])>0 and
+                int(row["normal"])<int(base["normal"]) and int(row["empty"])<=int(base["empty"]) and
+                float(row["one_macro"])>=float(base["one_macro"]))
+        add(a,"M2",policy,"PASS_CELL" if passes else "FAIL_CELL",mode)
+    for a in ("P3","VLM","ViT4TS"):
+        add(a,"absolute","unavailable","NOT_RUN",panel="All870")
+    add("confirmation","J14","unseen","NOT_RUN",panel="Unseen")
+    return result
+
+
 def check(t):
     assert set(t)==TABLES|{"audit","frames"}
     diagnostic(t)
@@ -353,5 +413,15 @@ if __name__=="__main__":
         manifest(root)
     elif len(sys.argv)==1:
         raise ValueError("missing manifest")
-    check(load(root))
+    tables=load(root)
+    check(tables)
+    statuses=decisions(tables)
+    status=root/"status.csv"
+    if (root/"manifest.json").exists() or status.exists():
+        with status.open(newline="") as f:
+            assert list(csv.DictReader(f))==statuses
+    for row in statuses:
+        if row["policy"] in ("native","coverage"):
+            print(row["arm"],row["status"])
+    print("Alarm cells",Counter(r["status"] for r in statuses if r["mode"]!="NONE"))
     print("NIGHT19 PASS: 34800 records, 462 replays, source F1, budgets, edges, strata, rank and Holm2")
