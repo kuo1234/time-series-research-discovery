@@ -1,0 +1,137 @@
+{
+  "ap_one_ulp": {
+    "F19": 1
+  },
+  "cache_index": "f1201205004f3f038df697ccfaf1faccee426e062053d1636065cbe3963a97a0",
+  "code": {
+    "alarm19.py": "2346adb439ddf9b47c31aa8dd7681473e8e45a3c270ab9b7fb40420f91704f7b",
+    "blind19.py": "4db098b47e02a831e8c415dfa34c387a331ceb2c2fe530dc64647b4d548eca43",
+    "cache19.py": "be06040224bed25d0946822c9dfe3cdde03dcd89e6cb92c24372b203c698123b",
+    "control19.py": "985d09ff65456d27e4f44b65f2bb032c71d55a52b9367f52bd1ecc8608edd3c1",
+    "diagnose19.py": "d98cb5632569230b36b68b2a40234d65d3c3d7f8c89cdc12e6b99b302b716682",
+    "freeze19.py": "88d972c82704331ed9f47f243203ccb0535424c9335ca0de672f46616c3326d5",
+    "gpu19.py": "a9c9d5dc8befcf7cffcb4b27c8b137e242d7e99df0e757dcb0d43fe6682a4509",
+    "isolated19.py": "8d63b41b6f18688a37c2b5da19d1fe6f55df912bac0d980d0fc26a90a15f2ce5",
+    "native19.py": "06e1e575460756739b0c94ada5e48220d3eec074eb0fc85a656d65d10707c511",
+    "open19.py": "8d2d97a4824cde27356b1642e66e2a39406fd14f63a3f0e6f93e8f82c944591d",
+    "rank19.py": "2138da942c137dd52577ac4de1b9db212cdfe01446171c970af80d1570712c1a",
+    "receipts19.py": "43f033fa12a16819b3b31e046b77779bc84e56d55232d4c33fa5d23e148930db",
+    "report19.py": "eebecd456f763e4aaacdabb84b865ad7433e5fbbd5392d48eeb4640a22232232",
+    "scene_host.py": "cf2fc09eb4c2e022a99ae85c959e5423299a7b32cb18fbc27c8d0af3ce6a3ab6",
+    "scene_peer.py": "7eef63ab61105c163811c0cd4e6583e357a83ed6f1815658540bb654cfc5e20a",
+    "test_ap19.py": "7e9a414557a972b13e0c4ba7dd4acc1a5eee089b4cf8b13069540fda36e9c8a6",
+    "test_cache19.py": "d5f7465f4ab417226b02d49f14b334ad5576e9ad34a062cd154fa376a4e9cc6f",
+    "tests19.py": "11bff55bf56a21440978b3d9798b3988892a5874cf3af6f102efd3ebbe4b81f0"
+  },
+  "counts": {
+    "arms": 40,
+    "files": 870,
+    "jobs": 9162,
+    "repeats": 42
+  },
+  "d19": "ce25184c628724b8100727223c5e4087b95090df1f8f605b57dd8ec86db678d4",
+  "environments": {
+    "0": "3e18c33cac87c963d502c93055d686138a9bb0b38f1c76485bfec91aa2c43135",
+    "1": "7d1b42ad71aa66b9d7d7d66cf115d592be0c01be068c18d0b37ee087d0c6ccda",
+    "2": "central"
+  },
+  "eval": {
+    "cache": "f0c31b4201bb88f11f2fb66aa0b1d9eaf83ed770b7a0210aec60ba3a13338ca6",
+    "metrics": "1fcddedf5ada1d5221f39ee568c7fddb9e7181bd7e1c19636c2cbecf40c97707",
+    "native": "1823e2de8057a6b4e67ab320863af6c0529256c111aa543dbcee926af964f1b5"
+  },
+  "gpu": "0ad9a51a9a0a6a43ec025de9128e2fafd095bc689f4e47f80f670e8a961537ee",
+  "ledger": "1a59964fe7b1e1a3f523bcb5e4b6521733df1c0add141d895a17a38d9f7dc65a",
+  "legacy": "dbd98b888bdb2dcf5dd3045d74316abfe853023ff2fc101eac0df7dc391ae2d7",
+  "max_rank_drift": 4.440892098500626e-16,
+  "method": {
+    "arms": [
+      "J_RANK",
+      "O_ONLY",
+      "S_ONLY19",
+      "O19",
+      "S19",
+      "F19",
+      "B19",
+      "SX19",
+      "O19_L4",
+      "O19_L8"
+    ],
+    "batch": 32,
+    "draws": 10000,
+    "holm": 2,
+    "layers": [
+      4,
+      8,
+      12
+    ],
+    "mapping": "linear J14 order statistics at average rank minus one",
+    "metric": "VUS-PR",
+    "modes": [
+      "Bi",
+      "CAP240"
+    ],
+    "panel": "Full822",
+    "policies": [
+      "0.1",
+      "0.01",
+      "0.001",
+      "points",
+      "boxes_points"
+    ],
+    "primary": [
+      "O19",
+      "S19"
+    ],
+    "seed": 16,
+    "widths": [
+      60,
+      240,
+      960
+    ]
+  },
+  "normalization": "fefc114d1dc8093cc5b1beec557a86d9aa099626cd9c0c59c66ecfcb59f5ee52",
+  "parent": "e9a28c3c8b649f53cb59f62e8bfe5b2d70257dea",
+  "peer_done": "2eb2b643b010acda84746ccf80794bccfc78c9d6a1c72949d8af1b2595e38a43",
+  "peer_plan": "4794a36399e5db1bd634ea8c4f75879ee1a48b7e52c3a4d21612ad0878011e08",
+  "peer_probe": "c6d03dcd03d371ffb33e498aa8f16822ca023b329879f8e159edaaa810ce1c08",
+  "plan": "4d3a393962b334a8e0cb0949065b35c991bd47ce",
+  "s0": "313d90e007332ed9ff07771e590c867500209e28e8d976926181dc512305007d",
+  "s1": "76801959ee6b6711ddd1b8385edf81c355e64d9daf4031c5fa8f90af9ce59594",
+  "s2": "64286ec34db9fdb982fd6c9f546929984553e57914d6fe71a130892ccb38c5e0",
+  "tables": {
+    "alarm.csv": "c8531fb741b85c0174453daa4c751211838161bf4e7fb677d660475aac6b0d1f",
+    "blind_checks.csv": "4004a69e5c662c5757f8a821fc3741524bc684c94987a22284f9e2fc0d27131c",
+    "cluster.csv": "974a46ac2426cf65cd57f4b4f1dadc4b6637fb5d62c21bd3c0c5f23919b6be9f",
+    "cost.csv": "cb211a039489b2c237ac778a00505bb866bc3bc89d9d1ddfc5c0982e5758b25b",
+    "dense.csv": "4d148d2d797dd3e9473f4fafe2c5cb3bcf4b3b971c9135a38e291aaa6486eddf",
+    "diagnostics.csv": "8357835d2f13f506fac04faa4a6597d33ae2007e5e261669f0d7d64a75d45f26",
+    "f1_source.csv": "6f8eb4b89d8db51b6ca63e1dd76004c466ad9ea27e4bd093bacd71b85bd680a3",
+    "frames.json": "3bdaf5b8841473f5df41a38ce0d30d422782ff5e16e9d164855d93a57b5baf76",
+    "gain_loss.csv": "7448b26ef261d223f3cfd5b9e503ede7b41898e0c72ea984ce28d1fb8ccb9723",
+    "influence.csv": "2d218920190e8d7f12dab6490674b1739921fbd650dc29b98d6fb566ced8c120",
+    "layers.csv": "07329f02b440224f777cc3133dec38998b4987865aafebf84ee0c91e6ca68226",
+    "mapping.csv": "c0b1ac60cbba16c89f4c4e2b5d6a16bb5b28fe00b9643f0b2058c35e69eb56dd",
+    "native.csv": "31e4ed05c4a900645aec37a2796dba4037bf8c5df48a12d829e4aaf1b7cedf05",
+    "oracle.csv": "cac4eda47bb1bfb99cee8680e8f0cd12dfe62e130933d961f3588e33b6e2714f",
+    "overlap.csv": "e7fca77c6576717364b0e8b1c8c5950e3780170dc5a459c9ef33e49ce26030ff",
+    "paired.csv": "db6582b6cfde418119f1ded5e44f03bb52828824e045c4b953d5208abcb78ded",
+    "parent_edges.csv": "9c067ae60b6f96319e61314b709bd2ad65fe333c4f8fd41c7bdde4f67a795e90",
+    "positions.csv": "f8aa96b2746cd7aa1d5963e7a593ee37bd3beca0d2639bf3921ce42a5b3db22f",
+    "ranking.csv": "25a3fd6d781b39c78610d56ecd158712b878dd44405657760c13b18a6b561e30",
+    "regression.csv": "9e0757fb267a133fd680599b2206e3d12a1c85890b88c9fe0cdb79ecbd66d232",
+    "strata.csv": "5e356448ed78f9ad5c2abeae9f8dc0ba5e3dddba04aa20f97321357324708197",
+    "stress.csv": "fbae5cdd30fb34276b02f3e57e3fb51288dd8f628e4c68be39695417250a4566",
+    "tie.csv": "96cb253d8975ac2ee4fd7add26e8bf8427e7bb0963f2572341b11acb28d1a27f",
+    "transfer.csv": "c579ff34cba1763fd20a234bc1d853a4b38c544ceacd10c1536e15ccb02c8faf"
+  },
+  "utc": {
+    "gpu": 1798446353.139768,
+    "ledger": 1798462701.74413,
+    "report": 1798462736.9428415,
+    "s0": 1798440470.4019835,
+    "s1": 1798446454.6201515,
+    "s2": 1798446465.588302
+  },
+  "work": "2ec986dd93b9ea1d5dbb80e04cf63750942fff73a98e1017f449d0956e9f35aa"
+}

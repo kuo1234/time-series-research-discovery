@@ -1,0 +1,109 @@
+{
+  "allocated": 15483273216,
+  "by_count": {
+    "0": 0,
+    "1": 282,
+    "2": 158,
+    "3": 430
+  },
+  "curves": "0a68d2c31726d58fd9bbce032a265bde6ca17459d1d68c5a39783cece61ce529",
+  "device": "NVIDIA GB10",
+  "disk": 15791150980,
+  "images": 1467406,
+  "open_clip": "3.2.0",
+  "peak": 1241201664,
+  "peer": {
+    "clip": "3.2.0",
+    "device": "NVIDIA GeForce RTX 3070",
+    "numpy": "1.26.4",
+    "peak": 1215216640,
+    "planned": 755,
+    "python": "3.12.0",
+    "torch": "2.8.0+cu128"
+  },
+  "recipe": {
+    "axis": "<i8",
+    "batch": 32,
+    "dimensions": 896,
+    "engine": "e094cead6ac3a0bba3a764b2433219b34688133d61d85bf688bf9fa83b748bee",
+    "extractor": "a9c9d5dc8befcf7cffcb4b27c8b137e242d7e99df0e757dcb0d43fe6682a4509",
+    "frame": "276b3d28a66870ae179373a3cb4f602c1a9fe638b6f2722756e4f4e51a3b4ae9",
+    "input": "<f8",
+    "layers": [
+      4,
+      8,
+      12
+    ],
+    "minimum": 24,
+    "precision": "FP32",
+    "projected": false,
+    "scene": "5d18dc0ba2916fd0abf374f14525dd1962df8550cf092750bac1a6d1ec0cce25",
+    "setup": "b936a00618e674ff5eac15be8f510c159a2afeb3ab625a30a929f7f4338a2ee2",
+    "stride": "half",
+    "tf32": false,
+    "token": 0,
+    "weights": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840",
+    "widths": [
+      60,
+      240,
+      960
+    ]
+  },
+  "restored": 755,
+  "scales": {
+    "240": {
+      "axes": "ffcb56ba823f61f8ad6386c5797a12e4c7b76d293c40250a0767597d4536fd27",
+      "files": 588,
+      "images": 276824,
+      "layers": {
+        "12": "55f935b6b58c530ffa56f1fbbc81232d33b965a62b876b7a6c7485f813df9486",
+        "4": "f13a77ca40d72d2de8bb8e828eb1aea48f30e4f40ed47b7352cf2a8d18aa5da8",
+        "8": "02be3383a948101201f21ef4747171b8884ddf7219e7b143b1439c3f641878b5"
+      },
+      "raster": "d7cbb102113f0f84ad3a753f18cc086a367243a690be0d4c2ea7d70eec0ad14b",
+      "raw_bytes": 2976411648,
+      "skipped": 282,
+      "tail_files": 527,
+      "tail_points": 34762
+    },
+    "60": {
+      "axes": "f9b2e919f72b237b1285948bd5a5cf153b55c5c5486a2939284f28fc2b8f7d30",
+      "files": 870,
+      "images": 1124409,
+      "layers": {
+        "12": "b7a8303b94262180f7fb4af46d5fbd1215c14bf674a0f878189e1f5893cc90de",
+        "4": "3f4fafe4f7c5b6275b8702e5f17be92a1a0adf4ce8af5f956c51c965b4b76ca7",
+        "8": "4cfd8061df7236777264c8365eac143731ce1aa3677998c2054d49e3808e7749"
+      },
+      "raster": "59b99a2b60e1e7aa7ebff039bf707a07179380046f5b1eea412354f5c1d43a11",
+      "raw_bytes": 12089645568,
+      "skipped": 0,
+      "tail_files": 649,
+      "tail_points": 9847
+    },
+    "960": {
+      "axes": "222b856185b7dac78e94d00820d7c0245822cf3f929e256462a1121396e3413b",
+      "files": 430,
+      "images": 66173,
+      "layers": {
+        "12": "f2be3be3ef1a36b2d0e56af4f7964f1ae0b20fb363fdd01e20af259c7513d1ed",
+        "4": "4ec6a55ed513aa0d18a6607d6a798bbb5daaebc0b31d80cef095437e2008cc39",
+        "8": "10359bf80a593af5113eb58f441b896e583b7806e5f6921a7d261cef9de33f0a"
+      },
+      "raster": "d3e837f36465b6f1e8470ab02e87d00fc7ab9a7cf9c994624ee4a41adb0a7204",
+      "raw_bytes": 711492096,
+      "skipped": 440,
+      "tail_files": 401,
+      "tail_points": 108289
+    }
+  },
+  "signals": 852,
+  "support": [
+    166447,
+    735690,
+    2135040,
+    30731040
+  ],
+  "torch": "2.13.0+cu130",
+  "unique_files": 852
+}
