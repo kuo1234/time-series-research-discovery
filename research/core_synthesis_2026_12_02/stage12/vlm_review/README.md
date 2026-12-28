@@ -4,6 +4,12 @@
 
 [2026-12-24 全線複審與核對程式](review_20261224/README.md)　涵蓋 v4 定位重讀、v5 底圖配對重算、v6 疊圖及格轉框反例。
 
+## REL4｜真實五窗的同額標點組合
+
+[REL3 複審](relation_v4/REVIEW.md) · [執行入口](relation_v4/README.md) · [原機計畫](relation_v4/PLAN.md) · [驗收](relation_v4/RETURN.md) · [計畫 ZIP](vlm_rel4_plan.zip) · [SHA-256](vlm_rel4_plan.zip.sha256)
+
+REL3 完成歷史 CPU 診斷。停止 H18 擴跑，先查固定五窗下保留舊件與逐窗長件邊後還有多少可行空間。沒有合格的新真實題則只交 CPU 結果。
+
 ## REL3｜同額追加點與獨立事件判斷
 
 [執行入口](relation_v3/README.md) · [CPU](relation_v3/CPU.md) · [GPU](relation_v3/GPU.md) · [驗收與回傳](relation_v3/RETURN.md) · [題庫規格](relation_v3/H18.md) · [計畫 ZIP](vlm_rel3_plan.zip) · [SHA-256](vlm_rel3_plan.zip.sha256)
