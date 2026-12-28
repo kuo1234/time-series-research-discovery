@@ -1,0 +1,13 @@
+job,track,needs,device,max_calls,deliverable
+PIN,shared,1ae2e971,CPU,0,version_and_integrity
+E0a,history,PIN,CPU,0,blocked_and_forced_limits
+E0b,history,PIN,CPU,0,single_swap_interval_limits
+READY,shared,PIN,CPU,0,eligibility_and_view_contract
+H_FIND,H_only,READY_and_H_scope,local_GPU,720,72_files_5_windows_both_directions
+H_CAL,H_only,H_FIND,local_GPU,240,24_files_coordinate_control
+D_FIND,D_only,READY_and_D_scope,local_GPU,720,independent_main
+D_VIEW,D_only,D_FIND,local_GPU,240,independent_controls
+SEAL,H_or_D,H_CAL_or_D_VIEW,CPU,0,blind_receipts_and_adoption
+OPEN,H_or_D,SEAL_and_notice,CPU,0,proposal_nulls_limits_and_paid
+CPU_ZIP,history,E0a_and_E0b_and_READY,CPU,0,rel4_bridge_cpu_v1.zip
+GPU_ZIP,H_or_D,OPEN,CPU,0,one_model_release_only

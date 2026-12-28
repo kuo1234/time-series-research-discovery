@@ -1,0 +1,46 @@
+59 members OK. D NOT_RUN. No model calls. No official changes.
+A3 minus O total, mean, file CI, macro, macro CI -37.00000000 -0.04501217 -0.16176759 -0.00419189 -0.12291482 -0.27109906 -0.00102705
+A3 minus matched total, mean, file CI, macro, macro CI 30.83333333 0.03751014 -0.00347222 0.08391573 0.01278491 -0.00372111 0.03717834
+far_V2 minus O total, mean, file CI, macro, macro CI -4.00000000 -0.00486618 -0.01968504 0.00000000 -0.04923820 -0.14046823 0.00000000
+far_V2 minus expect_far_V2 total, mean, file CI, macro, macro CI -2.23333333 -0.00271695 -0.01164145 0.00000000 -0.01536603 -0.04048681 0.00000000
+O/full minus O/U total, mean, file CI, macro, macro CI 69.00000000 0.08394161 0.01004719 0.28398527 0.23524882 0.00244579 0.51192012
+O/full minus O/U_V2 total, mean, file CI, macro, macro CI 53.00000000 0.06447689 0.00604230 0.24083777 0.19337404 0.00107639 0.43277596
+O/full minus O/no_far total, mean, file CI, macro, macro CI 28.00000000 0.03406326 0.00000000 0.15195552 0.09253066 0.00000000 0.21571906
+rebuilt 1558 paired comparisons
+O S, gain, loss, normal, repeat, unsafe 671 0 0 19080 510 0
+V S, gain, loss, normal, repeat, unsafe 560 58 169 19164 550 105
+A1 S, gain, loss, normal, repeat, unsafe 662 38 47 19064 534 39
+A2 S, gain, loss, normal, repeat, unsafe 663 10 18 19085 513 20
+A3 S, gain, loss, normal, repeat, unsafe 634 53 90 19094 535 58
+A4 S, gain, loss, normal, repeat, unsafe 634 53 90 19094 535 58
+far_V2 S, gain, loss, normal, repeat, unsafe 667 5 9 19081 511 8
+any_V2 S, gain, loss, normal, repeat, unsafe 452 16 235 19298 511 119
+far_uniform2 S, gain, loss, normal, repeat, unsafe 556 3 118 19223 499 66
+A3 over matched S22 share 94.648649%
+far_V2 accepted, empty, fresh, accepted Z, F, donor fallback, reselect fallback 598 588 10 0 0 671 671
+any_V2 accepted, empty, fresh, accepted Z, F, donor fallback, reselect fallback 2603 2210 385 5 0 673 673
+far_local2 accepted, empty, fresh, accepted Z, F, donor fallback, reselect fallback 1249 1167 80 0 0 671 671
+far_uniform2 accepted, empty, fresh, accepted Z, F, donor fallback, reselect fallback 3567 3049 506 2 2 671 671
+far_separated2 accepted, empty, fresh, accepted Z, F, donor fallback, reselect fallback 1173 1075 96 0 0 672 674
+U S, gain over O, gap, gap files 727 56 69 35
+U_V2 S, gain over O, gap, gap files 743 72 53 25
+global_near S, gain over O, gap, gap files 768 97 28 14
+no_far S, gain over O, gap, gap files 768 97 28 14
+only_far S, gain over O, gap, gap files 796 125 0 0
+one_edit S, gain over O, gap, gap files 760 89 36 23
+one_out S, gain over O, gap, gap files 784 113 12 9
+full S, gain over O, gap, gap files 796 125 0 0
+S17 files, fresh, gap files, required, Fmin, Fmax, possible, missed, single-edit witness F 18 90 9 19 21 48 74 70 24
+S18 files, fresh, gap files, required, Fmin, Fmax, possible, missed, single-edit witness F 2 10 1 1 1 4 8 7 3
+S19 files, fresh, gap files, required, Fmin, Fmax, possible, missed, single-edit witness F 13 60 4 6 6 7 7 7 5
+lower bound on jointly missed F in required 21
+lower bound on jointly missed F in every optimum 23
+lower bound on jointly missed F in one F-max solution 54
+lower bound on jointly missed F in published one-edit witness 27
+focus vs rest fresh 160 / 165 422 / 3945
+mean uniform two per window: F targets, feasible, strictly missed 4.229508 2.918033 2.754098
+lower bound chance missed F hit in >=2 sources 34.09809301%
+uniform files 24 zero gap files, all three gap sources 65.822259% 0.068633%
+uniform files 72 zero gap files, all three gap sources 27.414670% 1.476912%
+uniform files 96 zero gap files, all three gap sources 17.317074% 3.036949%
+PASS anonymous aggregate checks. No reconstruction of private solutions.

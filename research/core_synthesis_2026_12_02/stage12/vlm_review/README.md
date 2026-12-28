@@ -4,6 +4,12 @@
 
 [2026-12-24 全線複審與核對程式](review_20261224/README.md)　涵蓋 v4 定位重讀、v5 底圖配對重算、v6 疊圖及格轉框反例。
 
+## REL4 位置續查複審與無候選提示試驗
+
+[詳細審查](rel4_proposal_followup/README.md) · [原機實驗](rel4_proposal_followup/NEXT.md) · [回傳清單](rel4_proposal_followup/RETURN.md) · [重算輸出](rel4_proposal_followup/audit.txt) · [原型與計畫 ZIP](rel4_proposal_plan_v1.zip) · [SHA-256](rel4_proposal_plan_v1.zip.sha256)
+
+七臂漏掉 84 個可個別選入的遠點。模型請求為零，自主尋點未驗。保留 CTX，將歷史開發、未見驗證、提案與採納分開判讀。
+
 ## REL4 位置補查 A–C 複審與自主提案試驗
 
 [詳細審查](relation_v4_position_review/README.md) · [下一輪 CPU 與條件式 GPU 計畫](relation_v4_position_review/NEXT.md) · [獨立核對](relation_v4_position_review/audit.py) · [輸出](relation_v4_position_review/audit.txt) · [盲端原型](relation_v4_position_review/controls.py) · [測試](relation_v4_position_review/test_controls.py)
