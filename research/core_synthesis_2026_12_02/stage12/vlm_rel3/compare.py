@@ -19,7 +19,7 @@ for k,d in sorted(s.roster(B).items()):
 print('H18',len(parts),digest(s.encode(parts)))
 if len(sys.argv)>2:
     # Compare only the committed hash list from the other process.
-    files=read(H/'night18/batch1/sealed.json',sys.argv[2])['files']
+    files=read(H/'night18/batch2/sealed.json',sys.argv[2])['files']
     assert files.keys()==record['files'].keys()
     assert parts==[files[k]['h'] for k in sorted(files)]
     print('differences',0)
