@@ -3,7 +3,7 @@ import os,sys,time,json,math,itertools
 from collections import Counter,defaultdict
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from rank19 import H,Open,CHECK,NEW,ARMS,LEGACY,np,m,read,sha,seal
+from rank19 import H,RANK,Open,CHECK,NEW,ARMS,LEGACY,np,m,read,sha,seal
 from native19 import Batch,OLD,config
 from report18 import Report,avg,totals,compact,save,F1,f1
 
@@ -95,7 +95,7 @@ class Results(Report):
         self.cost.update(A19=0,N19_check=0)
         assert ledger["pin"]==b.pin and ledger["code"]==sha(H/"rank19.py")
         for k in b.keys:
-            r=read(H/"rank"/(k+".json"),ledger["files"][k])
+            r=read(RANK/(k+".json"),ledger["files"][k])
             al=read(H/"alarm"/(k+".json"),r["alarm"])
             assert r["key"]==al["key"]==k and r["pin"]==al["pin"]==b.pin and r["work"]==ledger["work"]
             assert r["code"]==ledger["code"] and al["code"]==sha(H/"alarm19.py")

@@ -1,5 +1,5 @@
 """Reconstruct the complete per-file ledger, including independently replayed extrema."""
-import os,sys,time
+import math,os,sys,time
 from collections import Counter,defaultdict
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
@@ -12,6 +12,7 @@ from blind18 import rank17
 from scipy.stats import rankdata
 import alarm19
 
+RANK=H/"rank_checked"
 BEFORE=OLDPOOL+("R18","R18_BAND")
 POOLS=dict(old20=(),add_O=("O19",),add_S=("S19",),add_O_only=("O_ONLY",),
            add_S_only=("S_ONLY19",),add_layers=("O19","O19_L4","O19_L8"),
@@ -54,6 +55,20 @@ def correlations(curves):
             r=np.corrcoef(u,v)[0,1] if np.ptp(u) and np.ptp(v) else None
             result[f"{a}/{b}/"+("mix" if mixed else "residual")]=r
     return result
+
+
+def validate_metrics(v,opt,point,y,score):
+    if v["AP"]==np.nextafter(1.,2.):
+        # A perfect ranking can sum to one ULP above 1 in binary64.
+        # Use compensated summation for the bounds check only; keep the receipt.
+        from sklearn.metrics import precision_recall_curve
+        assert v["AUC-PR"]==v["AP"] and score[y==1].min()>score[y==0].max()
+        precision,recall,_=precision_recall_curve(y,score)
+        terms=-np.diff(recall)*precision[:-1]
+        exact=math.fsum(terms)
+        assert np.sum(terms)==v["AP"] and exact==1.
+        v=dict(v,AP=exact)
+    return m.validate(v,opt,point,m.cache.native_keys)
 
 
 def inspect(k):
@@ -106,8 +121,9 @@ def inspect(k):
         else:
             status[a]="fresh"
             r=receipts[a]
-            point=m.cache.basic_metrics.basic_metricor().metric_PointF1(y,m.normalized(x),preds=None)
-            errors[a]=max(m.validate(r["metrics"],r["opt"],point,m.cache.native_keys))
+            score=m.normalized(x)
+            point=m.cache.basic_metrics.basic_metricor().metric_PointF1(y,score,preds=None)
+            errors[a]=max(validate_metrics(r["metrics"],r["opt"],point,y,score))
             values[a]={f:r["metrics"][f] for f in values["J14"]}
             known[h]=a
     if k in batch.repeat:
@@ -148,9 +164,10 @@ def inspect(k):
     data=dict(values=values,errors=errors,status=status,replay=replay,oracle=oracle,cost=costs,
               peers=participants,positions=positions(y,z),correlation=correlations(z),drift=drift,
               constant={a:int(not np.ptp(v)) for a,v in new.items()})
-    m.prior.write(H/"rank"/(k+".json"),dict(pin=batch.pin,key=k,work=workpin,code=sha(__file__),
+    path=RANK/(k+".json")
+    m.prior.write(path,dict(pin=batch.pin,key=k,work=workpin,code=sha(__file__),
                   alarm=alarmhash,seconds=time.monotonic()-start,data=data))
-    return k,sha(H/"rank"/(k+".json"))
+    return k,sha(path)
 
 
 def run(pin,work,workers):
@@ -164,7 +181,7 @@ def run(pin,work,workers):
     expected={k+"-"+a for k,a,*_ in worklist}
     assert len(expected)==len(worklist) and expected=={p.stem for p in (H/"scores").glob("*.json")}
     assert set(batch.keys)=={p.stem for p in (H/"alarm").glob("*.json")}
-    (H/"rank").mkdir(exist_ok=True)
+    RANK.mkdir()
     with ProcessPoolExecutor(int(workers)) as pool:
         files=dict(pool.map(inspect,sorted(batch.keys,key=lambda k:-batch.items[k]["n"])))
     print("RANK",seal(H/"ledger.json",dict(pin=pin,work=work,code=sha(__file__),files=files,utc=time.time())))

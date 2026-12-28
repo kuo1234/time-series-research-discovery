@@ -103,7 +103,10 @@ def receipts(report,ledger,pin,name):
             out.write("\n")
         return sha(dest/file)
     hashes["frames.json"]=write("frames.json",frames)
+    overshoot=Counter(a for row in report.rank for a,v in row["values"].items() if v["AP"]>1)
+    assert overshoot=={"F19":1}
     record=dict(s0=b.op["s0"],s1=b.op["s1"],s2=b.pin,gpu=blind["gpu"],d19=DIAG,work=ledger["work"],ledger=pin,
+                 ap_one_ulp=overshoot,
                 cache_index=index_pin,peer_plan=index["plan"],peer_done=index["peer"],peer_probe=plan["probe"],
                 normalization=control_pin,
                 parent=cfg["parent"],plan=cfg["revision"],legacy=cfg["ledger"],method=cfg["method"],
@@ -114,5 +117,5 @@ def receipts(report,ledger,pin,name):
                 code={path.name:sha(path) for path in (H/n for n in (
                     "alarm19.py","blind19.py","diagnose19.py","freeze19.py","gpu19.py","isolated19.py",
                     "native19.py","open19.py","rank19.py","report19.py","receipts19.py","tests19.py",
-                    "cache19.py","test_cache19.py","scene_host.py","scene_peer.py","control19.py"))})
+                    "cache19.py","test_cache19.py","scene_host.py","scene_peer.py","control19.py","test_ap19.py"))})
     print("AUDIT",write("audit.json",record))

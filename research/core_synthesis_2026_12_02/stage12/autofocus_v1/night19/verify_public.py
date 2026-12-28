@@ -302,6 +302,7 @@ def lineage(t):
     frames=t["frames"]
     assert audit["method"]["arms"]==NEW and audit["method"]["primary"]==list(PRIMARY)
     assert audit["counts"]["files"]==870 and audit["counts"]["arms"]==40 and audit["counts"]["repeats"]==42
+    assert audit["ap_one_ulp"]=={"F19":1}
     dates=[audit["utc"][k] for k in ("s0","gpu","s1","s2","ledger","report")]
     assert all(b>a>0 for a,b in zip(dates,dates[1:])) and audit["max_rank_drift"]<=1e-9
     assert frames["images"]==1467406 and sum(frames["by_count"].values())==870
