@@ -20,8 +20,8 @@ NEW="R20 C20 R_BREAK C_BREAK R_SHIFT C_SHIFT".split()
 PRIMARY=NEW[:2]
 METRICS=("VUS-PR","AP","Standard-F1")
 F1=dict(author=("edges","empty","missed"),one=("tp11","fp11","fn11"),point=("tp_points","normal","fn_points"))
-TABLES=set(("alarm blind_checks cluster cost dense edits f1_source gain_loss influence mapping native oracle "
-            "oracle_source overlap paired pair_cost parent_edges ranking regression retrieval strata stress top trigger").split())
+TABLES=set(("alarm anchors blind_checks cluster cost dense edits f1_source gain_loss influence mapping mechanism native oracle "
+            "oracle_source overlap paired pair_cost parent_edges ranking reference_overlap regression retrieval strata stress top trigger").split())
 
 
 def sha(path):
@@ -63,6 +63,9 @@ def lineage(t):
     a,c=t["audit"],t["cache"]
     assert a["plan"]=="5fdae5cc8c86f811f32258e14f33cb24e7f0449a"
     assert a["parent"]=="c37272e9f36560b2a897d2077d78556fe70039af"
+    assert a["prior_audit"]=="6e7fdc123578178c0ed95e5ad6cfc43b9e9907fe738a3f229c944ab3f24719e2"
+    assert a["parent_s2"]=="64286ec34db9fdb982fd6c9f546929984553e57914d6fe71a130892ccb38c5e0"
+    assert a["parent_ledger"]=="1a59964fe7b1e1a3f523bcb5e4b6521733df1c0add141d895a17a38d9f7dc65a"
     assert a["prior_zip"]=="507c083476bef874fc16fe04cdfba7986b3d120b2cbe12739387157a0a884c76"
     assert a["cache_index"]==c["index"]=="f1201205004f3f038df697ccfaf1faccee426e062053d1636065cbe3963a97a0"
     assert [a[k] for k in ("s0","s1","s2","work")]==[
@@ -72,12 +75,19 @@ def lineage(t):
         "45dd4da31528bbc073258bad57af152fffe8f27e35bfa86370bc4e54d798b828"]
     dates=[a["utc"][k] for k in ("s0","s1","s2","work","last","ledger","report")]
     assert all(b>a>0 for a,b in zip(dates,dates[1:]))
-    assert a["method"]["arms"]==NEW and a["method"]["primary"]==PRIMARY
+    assert a["method"]==dict(arms=NEW,primary=PRIMARY,seed=16,draws=10000,holm=2,panel="Full822",metric="VUS-PR",
+        modes=["Bi","CAP240"],policies=["0.1","0.01","0.001","points","boxes_points"],
+        floor=.003,source_tests=["no_YAHOO","no_UCR","New248"],controls=["BREAK","SHIFT"])
     assert a["counts"]==dict(files=870,old=34800,new=5220,formal=40020,repeats=294,jobs=3397)
     assert c["devices"]=={"host":115,"peer":755} and c["signals"]==852 and c["receipts"]==870
     assert c["images"]==c["reused"]==1467406 and c["gpu_jobs"]==c["missing"]==0
     assert c["recipe"]["layers"]==[4,8,12] and c["recipe"]["widths"]==[60,240,960]
     assert c["recipe"]["batch"]==32 and c["recipe"]["precision"]=="FP32" and not c["recipe"]["tf32"]
+    assert c["recipe"]["weights"]=="f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840"
+    assert c["recipe"]["dimensions"]==896 and c["recipe"]["stride"]=="half" and not c["recipe"]["projected"]
+    assert c["parent_frames"]=="3bdaf5b8841473f5df41a38ce0d30d422782ff5e16e9d164855d93a57b5baf76"
+    assert a["support"]=="16fe3ed453c47c92bf33fa2afb5df1cb1eddc8839749ab4c7508ae51e0e6b2e2"
+    assert a["detail"]=="8ddfcbca6e1794f5cc5d7ff16ba1526ab64d02a91c001d2109ea140fcea460cd"
     assert [c["scales"][w]["images"] for w in ("60","240","960")]==[1124409,276824,66173]
     assert {r["arm"] for r in t["blind_checks"]}==set(NEW)
     for r in t["blind_checks"]:
@@ -114,7 +124,8 @@ def rank(t):
     near(rankings["U350","J14"]["VUS-PR"],.6948496263364365)
     allrows=[r for (p,a),r in receipts.items() if p=="All870"]
     assert [sum(int(r[k]) for r in allrows) for k in ("legacy","fresh","shared")]==[34800,3103,2117]
-    for (p,a),z in index(t,"edits","arm",6*len(N)).items():
+    edits=index(t,"edits","arm",6*len(N))
+    for (p,a),z in edits.items():
         h=int(z["changed_files"])
         assert h+int(z["unchanged"])==N[p] and int(z["untouched_delta"])==0
         assert h<=int(z["masked_files"])<=N[p] and h<=int(z["changed"])<=int(z["masked"])<=int(z["points"])
@@ -128,6 +139,15 @@ def rank(t):
         else:
             assert z["mean_changed"]=="NA"
         assert max(float(z["score"]),base)-1e-12<=float(z["upper"])<=min(1,base+h/N[p])+1e-12
+        assert int(receipts[p,a]["fresh"])<=h and int(z["unchanged"])<=int(receipts[p,a]["shared"])
+        if a in PRIMARY:
+            assert z["masked"]==edits[p,a[0]+"_SHIFT"]["masked"]
+        if p in PARTS:
+            for f in ("points","masked","changed","changed_files","positive_changed","normal_changed","rank_changed"):
+                assert int(z[f])==sum(int(edits[q,a][f]) for q in PARTS[p])
+            near(z["upper"],sum(N[q]*float(edits[q,a]["upper"]) for q in PARTS[p])/N[p])
+        for cut in (69,70):
+            assert int(z["possible"+str(cut)])==int(float(z["upper"])>=cut/100)
     for r in t["regression"]:
         assert int(r["n"])==42 and int(r["failures"])==0 and 0<=float(r["max_error"])<=1e-9
     assert len(index(t,"regression","arm metric",7*13,False))==91
@@ -180,12 +200,32 @@ def diagnostics(t):
                 near(r["rate_"+k],int(r[k])/(2*int(r["pairs"])))
     assert all(n==counts[p,"J_RANK"] for (p,a),n in counts.items())
     assert counts["Full822","J_RANK"]==196565001603
+    for (p,a),r in index(t,"mechanism","arm",9*len(N)).items():
+        cells=[rows[p,a,zone,g] for zone in ("near","far") for g in ("1","2","3")]
+        for field in ("pairs","old_tied","old_cost2","new_cost2","tie_delta2","strict_delta2"):
+            assert int(r[field])==sum(int(z[field]) for z in cells)
+            if field.endswith("2"):
+                near(r["rate_"+field],int(r[field])/(2*int(r["pairs"])))
+        near(float(r["mean_new_cost2"])-float(r["mean_old_cost2"]),
+             float(r["mean_tie_delta2"])+float(r["mean_strict_delta2"]))
+        assert int(r["after"])-int(r["before"])==sum(int(r[k+"_in"])-int(r[k+"_out"]) for k in ("positive","normal"))
+        assert int(r["low_lifted"])<=min(int(r["lifted"]),int(r["low_positive"]))
+        if a=="J_RANK":
+            assert int(r["crossed"])==0
     ret=index(t,"retrieval","policy",3*len(N),False)
+    anchors=index(t,"anchors","policy",3*len(N))
     for (p,w),r in ret.items():
         assert int(r["n"])+int(r["inactive"])==N[p]
         assert int(r["trusted"])+int(r["abstained"])==int(r["queries"])
         assert 4*int(r["queries"])==int(r["references"])==int(r["rewired"])
-    for (p,a,w,k,g),r in index(t,"trigger","arm policy kind quintile",len(N)*3*4*27,False).items():
+        z=anchors[p,w]
+        assert r["n"]==z["active"] and r["queries"]==z["queries"]
+        assert 10*int(r["queries"])<=int(z["candidates"])<=192*int(r["queries"])
+        if p in PARTS:
+            for k in ("anchors","queries","candidates","active"):
+                assert int(z[k])==sum(int(anchors[q,w][k]) for q in PARTS[p])
+    triggers=index(t,"trigger","arm policy kind quintile",len(N)*3*4*27,False)
+    for (p,a,w,k,g),r in triggers.items():
         if r["status"]=="SUPPRESSED":
             assert 0<int(r["n"])<5 and r["same"]=="NA"
             continue
@@ -194,6 +234,21 @@ def diagnostics(t):
         assert 0<=int(r["real"])<=int(r["triggered"])<=int(r["trusted"])<=int(r["queries"])
         if k=="all":
             assert all(ret[p,w][f]==r[f] for f in ("queries","trusted","n"))
+    overlap=index(t,"reference_overlap","arm policy sample",len(N)*3*4*2,False)
+    for (p,a,w,s),r in overlap.items():
+        z=triggers[p,a,w,s,"-1"]
+        assert r["status"]==z["status"] and r["n"]==z["n"]
+        assert int(r["subset"])==(N[p] if s=="all" else math.ceil(.05*N[p]))
+        assert (r["queries"],r["triggered"])==(z["queries"],z["triggered"])
+        if r["status"]=="SUPPRESSED":
+            assert r["repeated"]==r["repeated_hits"]=="NA"
+            continue
+        assert int(z["multi"])<=int(r["repeated"])<=int(r["queries"])
+        assert int(z["multi_hit"])<=int(r["repeated_hits"])<=int(r["repeated_trusted"])<=int(r["repeated"])
+        assert int(r["hit_files"])<=int(r["repeated_files"])<=int(r["n"])
+        if s=="all" and p in PARTS:
+            for f in ("repeated","repeated_files","repeated_hits","repeated_trusted","hit_files"):
+                assert int(r[f])==sum(int(overlap[q,a,w,s][f]) for q in PARTS[p])
 
 
 def library(t):
@@ -408,6 +463,10 @@ def check(t):
         fn(t)
 
 
+def check_status(t,rows):
+    assert len(rows)==90 and rows==decisions(t)
+
+
 def manifest(root):
     sums={}
     for line in (root/"SHA256SUMS").read_text().splitlines():
@@ -420,6 +479,7 @@ def manifest(root):
     assert {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}==set(sums)|{"SHA256SUMS"}
     meta=json.loads((root/"manifest.json").read_bytes())
     assert sorted(set(sums)-{"manifest.json"})==meta["files"] and meta["exposed"] is True
+    assert {"README.md","decision.md","protocol.md","deviations.md","status.csv","verify.log","tests.txt"}<=set(sums)
     a=json.loads((root/"audit.json").read_bytes())
     assert meta["audit"]==sums["audit.json"] and meta["plan"]==a["plan"] and meta["parent"]==a["parent"]
     assert sums["verify_public.py"]==sums["code/night20/verify_public.py"]
@@ -437,7 +497,7 @@ if __name__=="__main__":
     path=(root.parent if root.name=="public" else root)/"status.csv"
     if path.exists():
         with path.open(newline="") as f:
-            assert list(csv.DictReader(f))==status
+            check_status(t,list(csv.DictReader(f)))
     for r in t["paired"]:
         if r["comparison"] in PRIMARY:
             print(r["comparison"],*(r[k] for k in ("estimate","lo","hi","p","holm2")))

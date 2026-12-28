@@ -25,7 +25,10 @@ def run(path):
     def reject(check,key,col,match=lambda z:True):
         r=next(z for z in t[key] if match(z))
         old=r[col]
-        r[col]=str(int(old)+1) if old.isdecimal() else str(float(old)+1)
+        if col=="n" and old=="822":
+            r[col]="821"
+        else:
+            r[col]=str(int(old)+1) if old.isdecimal() else str(float(old)+1)
         try:
             check(t)
         except (AssertionError,ValueError):
@@ -37,7 +40,8 @@ def run(path):
             r[col]=old
     for check,fields in (
         (v.rank,dict(native="fresh",ranking="VUS-PR",regression="failures",edits="unchanged",stress="delta")),
-        (v.diagnostics,dict(strata="score",top="below",overlap="both",pair_cost="tie_delta2",retrieval="trusted")),
+        (v.diagnostics,dict(strata="score",top="below",overlap="both",pair_cost="tie_delta2",retrieval="trusted",
+                            mechanism="positive_in",anchors="candidates",reference_overlap="queries")),
         (v.lineage,dict(blind_checks="byte_errors",cost="fresh")),
         (v.library,dict(oracle="wins_M2",oracle_source="total")),
         (v.alarms,dict(mapping="points",alarm="points",f1_source="author",gain_loss="lost_contact_single",
@@ -53,7 +57,16 @@ def run(path):
     reject(v.library,"oracle","eligible",lambda r:r["policy"]=="free")
     reject(v.alarms,"alarm","boxes",lambda r:r["policy"]=="boxes_points")
     assert tested==v.TABLES
-    print("PASS mutation coverage",len(tested))
+    status=v.decisions(t)
+    v.check_status(t,status)
+    next(r for r in status if r["policy"]=="native")["status"]="ORACLE"
+    try:
+        v.check_status(t,status)
+    except AssertionError:
+        print("REJECTED status substituted oracle verdict")
+    else:
+        raise AssertionError("substituted verdict")
+    print("PASS mutation coverage",len(tested)+1)
 
 
 if __name__=="__main__":
