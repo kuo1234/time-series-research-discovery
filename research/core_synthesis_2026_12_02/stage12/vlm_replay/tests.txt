@@ -1,0 +1,23 @@
+H v1.1 — POSTHOC / EXPOSED
+
+Real receipts and private parent checks (CPU):
+PASS  Pinned E0 and H archives; old offline checks, audit transcript, original TECHNICAL gate.
+PASS  Two clean runs: 960 strict invalid and 72 matching v1 decisions before each recovery.
+PASS  Identical new blind.json and 72 decision files. Ledger digest unchanged.
+PASS  Missing receipt, corrupt digest, repeated task and reply IDs, direction change and wrong blind hash rejected in memory.
+PASS  Announcement contents and chronology; both private decision trees checked again before scoring.
+PASS  Per-direction decode, historical exposure, 72 fixed comparisons, seven unchanged original peers.
+PASS  All 30 policies per file: quotas, 25 paid, spacing, coverage, seam fallback, edits and rank accounting.
+PASS  Unsafe files retained: H33 8, B39 0 for the main arm. No actual seam fallback.
+PASS  Source reduction, integer and floating exact tails, permutation histogram, independent joint gate.
+
+Contract checks only; no fixture contributes to any measured result or sealed receipt:
+PASS  python3 -IB code/rel4_h_review/test_replay.py -v (5)
+      61 positions, reversed order, invalid formats, ledger integrity, conflicting seams, unsafe panel and gate boundaries.
+PASS  python3 -IB code/rel4_proposal_followup/test_pilot.py -v (6)
+PASS  python3 -IB code/relation_v4_position_review/test_controls.py -v (5)
+PASS  Separate counts for unpaid proposals and illegal exchange combinations.
+
+Final archive procedure: code/check_archive.py exercises a missing log, damaged source,
+and edits to guard, joint gate and m-by-k output with recomputed internal checksums.
+See the release verification notice for the final archive digest and download checks.
