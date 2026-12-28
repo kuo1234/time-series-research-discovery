@@ -1,0 +1,10 @@
+PASS Parent REL4 release, plan, kernel and input ledger pins; cold replay of all 870 real slates and O/V/L.
+PASS Three real small windows: exhaustive deletion/insertion sets; direct full product checks of whole-group selector. Twelve files recomputed byte-identically.
+PASS PR announcement time between the blind ledger and event join. All 870 native J14 and M2 receipts, masks, fixed author score and normal alarms.
+PASS Full822 A1: 671/560/571, union 729/752, visible 977, distance one 71/173/152. Historical P3/P3a and grouped/recombined bounds per file.
+PASS Full-file geometry by independent interior completions: 265350 forced positions, 26100 within-window pairs. Index checks only; renderer and processor NOT_RUN.
+PASS Ordered matching against exhaustive assignments on all 161 real loss windows. Forced original-point optima replayed by enumeration on all 178 losses across 870 files.
+PASS 3958 main nontrivial constrained calls: MILP and ordered DP agree, including infeasibility. Another 40 zero-normal secondary objectives over 8 files, no change. No timeout.
+PASS All blind readouts verified for payment, seams, edit count and matched random counts. All guarded readouts checked directly on length-61 intervals.
+PASS Attribution uses separate post-opening receipts. Authoritative source aggregates regenerated with existing tables unchanged.
+NOT_RUN D, GPU, rendering and model requests. No independent cohort and no new U inference.
