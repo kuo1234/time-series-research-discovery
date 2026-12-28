@@ -5,7 +5,7 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor,ThreadPoolExecutor
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from common21 import H,P,np,s,sha,load,write,env,arrays,digest
-from seals21 import S0,validate_rank,validate_keys,announcement
+from seals21 import S0,TRANSPORT,transport,validate_rank,validate_keys,announcement
 from setup21 import prev,shadow20,AUDIT
 import native20,blind19
 
@@ -45,7 +45,8 @@ class Batch(native20.Batch):
         seal=load(H/"S1.json",op["s1"])
         cfg=load(H/"freeze.json",S0)
         assert cfg["utc"]<seal["start"]<seal["utc"]<op["start"]<op["utc"]<time.time()
-        assert all(seal[f]==op[f] for f in ("s0","keys","arms","books","revision","counts","check"))
+        assert all(seal[f]==op[f] for f in ("s0","keys","arms","books","revision","counts","check","transport","adapter"))
+        assert op["transport"]==TRANSPORT and op["adapter"]==transport()["revision"]
         assert op["check"]==sha(H/"seals21.py") and op["s0"]==S0 and op["arms"]==NEW
         assert load(H/"announcement.json",op["comment"])["body"].strip()==announcement(seal)
         assert all(sha(P/n)==h for n,h in cfg["code"].items())

@@ -4,12 +4,31 @@ from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from common21 import H,P,env,sha,digest,write,load,arrays,encode,s,np,loc,axis,check_bank,legal,restrict
-from read21 import bank
 from pay21 import SUPPLY,OLD
+from resume21 import PRIOR,FAIL
 
 LANES=dict(g21="global",phase21="phase",base21="z0",extra21="z1",local21="synth_local",peer21="synth_peer")
 BOOKS=("supply","fixed","transfer")
 S0="a96818d4c5b90fecf36e07e6414dcf50cac41df2cc3f7862e9018c6c77f894b3"
+TRANSPORT="444bb194408e009a7cf2ece37cd002d03f80cc9d6f92b3f0f3c85b0c9b7fd9fe"
+ADAPTER="e9aa3627bff0cf46910c18c9c5ea17b368b14da6"
+
+def transport():
+    ext=load(H/"transport.json",TRANSPORT)
+    assert ext["revision"]==ADAPTER and ext["s0"]==S0 and ext["prior"]==PRIOR and ext["failure"]==FAIL
+    assert all(sha(H/name)==h for name,h in ext["code"].items())
+    assert sha(H/"run_record_v1/primary1_failure/SHA256SUMS")==FAIL
+    assert sha(H/"archive_repro1.log")==ext["repro"] and sha(H/"archive_contract1.log")==ext["test"]
+    return ext
+
+def bank(data,n):
+    # Rebuild directly from the canonical transport fields, independently of archive21.
+    widths=s.ZOOM if n==120 else s.GLOBAL
+    expected={f"t{w}" for w in widths}|{f"w{w}_l{l}" for w in widths for l in s.LAYERS}
+    if n==120:
+        expected.update(f"dup{l}" for l in s.LAYERS)
+    assert set(data)==expected
+    return {w:(data[f"t{w}"],{l:data[f"w{w}_l{l}"] for l in s.LAYERS}) for w in widths}
 
 def validate_keys(expected,actual):
     assert len(expected)==len(actual)==len(set(actual)) and set(expected)==set(actual)
@@ -127,6 +146,7 @@ def inspect(job):
                     assert np.array_equal(scores[prefix+"base"],scores[prefix+"repeat"])
     else:
         check_bank(bank(data,120),120,True,rows["bank"])
+        assert rows["order"]==digest(np.resize(data["t60"],25))
         check_block(rows["real"],25,[np.concatenate([data[f"w{w}_l{l}"] for w in s.ZOOM]) for l in s.LAYERS])
         check_block(rows["control"],25,[data[f"dup{l}"] for l in s.LAYERS])
         assert all(scores[a].shape==(120,) and scores[a].dtype==np.float64 for a in s.MICRO)
@@ -181,6 +201,7 @@ def verify(workers):
              "smoke2","run_record_v1/peer_smoke.json")]
     # post21.py is checked before entering the restricted domain.
     assert all(sha(P/n)==h for n,h in cfg["code"].items())
+    ext=transport()
     restrict(paths,[H/"historical",H/"history",H/"synth_peer_truth.json",H/"synth_local_truth.json"])
     index=load(H/"render/index.json",cfg["render"])
     geom=load(H/"geometry/index.json",cfg["geometry"])
@@ -192,6 +213,10 @@ def verify(workers):
     names=[*LANES,*(n+"_read" for n in LANES),*BOOKS]
     pins={f:sha(H/f/"done.json") for f in names}
     books={f:load(H/f/"done.json",pin) for f,pin in pins.items()}
+    assert all(pins[name]==h and books[name]["utc"]<ext["utc"] for name,h in PRIOR.items())
+    for name in ("g21_read","base21_read","extra21_read"):
+        assert books[name]["transport"]==TRANSPORT and ext["utc"]<books[name]["start"]
+    assert ext["utc"]<books["supply"]["start"] and books["supply"]["utc"]<=books["extra21"]["start"]
     for f in BOOKS:
         d=books[f]
         assert d["s0"]==S0 and d["index"]==cfg["geometry"] and d["stage"]==f
@@ -249,7 +274,8 @@ def verify(workers):
         counts["payments"]=sum(pool.map(payments,sorted(index)))
     assert counts["g21"]==counts["payments"]==870 and counts["phase21"]==42
     assert counts["base21"]==4350 and counts["peer21"]+counts["local21"]==12600
-    return dict(s0=S0,books=pins,counts=counts,keys=cfg["keys"],arms=list(s.ARMS),revision=cfg["revision"])
+    return dict(s0=S0,books=pins,counts=counts,keys=cfg["keys"],arms=list(s.ARMS),revision=cfg["revision"],
+                transport=TRANSPORT,adapter=ADAPTER)
 
 def isolated(workers):
     # Landlock persists after verify returns. The parent only records the checked digests.
@@ -259,7 +285,12 @@ def isolated(workers):
 def announcement(r):
     date=datetime.datetime.fromtimestamp(r["utc"],datetime.timezone.utc).isoformat(timespec="microseconds")
     return "\n".join(["## NIGHT21｜S1 盲預測封存",f"UTC `{date}`，870 個匿名鍵、14 條排名臂、Z0／Z1／H21、42 鍵相位對照及 12,600 組合成案例已封存。CPU 反檔序重播一致，尚未開標。",
-        "",f"- 實作 `{r['revision']}`",f"- S0 `{r['s0']}`",f"- S1 `{sha(H/'S1.json')}`"])
+        "",f"- S0 實作 `{r['revision']}`",f"- S0 `{r['s0']}`",
+        f"- 讀取轉接器 `{r['adapter']}`，補充封存 `{r['transport']}`",
+        f"- S1 `{sha(H/'S1.json')}`","",
+        "首次全檔 CPU 讀取因真實與合成特徵欄名不同而中止，未產生全檔曲線。"
+        "續跑前另封讀取轉接器，按規約解析原始 `w{W}_l{L}` 欄位；全檔、局部各一份與原型逐位核對通過。"
+        "原 S0 的 26 項檔案、GPU 產物、排名公式與付款規則均未改動。"])
 
 def main(action,workers,*args):
     env()

@@ -343,6 +343,11 @@ def main(root):
         assert root.name.startswith("public") and (root.parent/"freeze.json").is_file()
     a=json.loads((root/"audit.json").read_bytes(),object_pairs_hook=unique)
     assert a["s0"]==S0 and a["revision"]=="ea0bc7242f97c7c2b021bb807f57793163ad0ec0"
+    ext=a["supplement"]
+    assert a["transport"]=="444bb194408e009a7cf2ece37cd002d03f80cc9d6f92b3f0f3c85b0c9b7fd9fe"
+    check_bytes(json.dumps(ext,sort_keys=True,separators=(",",":")).encode(),a["transport"])
+    assert ext["s0"]==S0 and a["utc"]["s0"]<ext["utc"]<a["utc"]["s1"]
+    assert all(a["code"][name]==h for name,h in ext["code"].items())
     assert a["plan_zip"]=="dbf8f44a7d443aea3a60c450733e1bb020742e46e63397c0c027bd8ff5eff340"
     assert a["parent_zip"]=="3a52dccba42a932fa6ab81f8dcd133f93cc2e1ce00b74ba833aa3e564de6ab2c"
     assert re.fullmatch(r"https://github.com/kuo1234/time-series-research-discovery/pull/128#issuecomment-\d+",a["announcement"])

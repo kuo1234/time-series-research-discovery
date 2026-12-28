@@ -32,11 +32,19 @@ cpu 1 ../night21/freeze21.py "$BLIND_COMMIT" smoke2 "$SMOKE"
 cpu 1 ../night21/slow21.py
 ```
 
-S0 前另須由信任端核對計畫包、前輪發行包及舊收據，匯出環境、原 CTX 裁切清單，執行第二裝置探針與 20999 接線。`freeze21.py` 核對這些輸入。S0 後歷史分析及兩張 GPU 可並行，正式輸入依 `jobs.csv`。主裝置 `launch21.py` 會自動串接排名、相位、供給、裁切和付款，勿重送子工作。
+S0 前另須由信任端核對計畫包、前輪發行包及舊收據，匯出環境、原 CTX 裁切清單，執行第二裝置探針與 20999 接線。`freeze21.py` 核對這些輸入。S0 後歷史分析及兩張 GPU 可並行，正式輸入依 `jobs.csv`。下列 `primary` 是原始執行紀錄，會在讀取真實特徵時出現 `KeyError: 'w60_4'`，已完成的三組 GPU 工作和相位重播均有收據。勿重送。
 
 ```bash
 cpu 10 ../night21/history21.py "$S0" 10
 python3 -IBu ../night21/launch21.py primary "$S0"
+```
+
+原機先保存 `primary1` 錯誤、程式及四份完成收據，核舊檔 SHA、測試新讀取介面，另封 `transport.json` 後接續。以下命令限該批原始收據，包含時間戳的摘要只適用當次環境。`resume` 平行重播全檔及原窗，接原版 `pay21`、`extract21` 和新增裁切重播。乾淨環境重現須以該次收據重新封存；三類真實特徵的 CPU 入口為 `archive21.py FOLDER GPU_DONE_SHA TRANSPORT_SHA WORKERS`，合成及相位仍使用 `read21.py`。
+
+```bash
+cpu 1 ../night21/test_archive21.py -v
+python3 -IBu ../night21/resume21.py seal e9aa3627bff0cf46910c18c9c5ea17b368b14da6
+python3 -IBu ../night21/resume21.py resume 444bb194408e009a7cf2ece37cd002d03f80cc9d6f92b3f0f3c85b0c9b7fd9fe
 ```
 
 第二裝置只持有合成無標記分片。`synth_peer`、`synth_local` 是兩個分區名稱。循序執行下列兩個介面，完成後校驗每片並回送原機。
