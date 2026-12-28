@@ -1,0 +1,100 @@
+{
+  "costs": {
+    "alarm": {
+      "file_seconds": 286.70287031307817,
+      "slowest": 4.011191684752703
+    },
+    "capacity": {
+      "file_seconds": 306.55938752088696,
+      "slowest": 7.585791775025427
+    },
+    "loc": {
+      "file_seconds": 10.614005825482309,
+      "slowest": 0.10518613085150719
+    },
+    "native": {
+      "jobs0": 2379,
+      "jobs1": 960,
+      "jobs2": 3617,
+      "seconds0": 60181.74944143649,
+      "seconds1": 50055.60588358808,
+      "seconds2": 25317.621595919132
+    },
+    "rank": {
+      "file_seconds": 120.82727349177003,
+      "slowest": 3.692834261804819
+    }
+  },
+  "lanes": {
+    "alarm": "cbcc65c03d10adcd2e89c6331741ad8f355b02de4c5748d8eaab5e5cb1a16753",
+    "ctx": "5663e83cf1a4531332c31b989e5bd4dc7d5d10cdd6cd285277c2779b31c9b77f",
+    "h": "da32d89c1b35e64a5d19573e338a6e2f49536ef18ecf2eba4a2deabc20d11def",
+    "pairs": "b2ad2532a787a39edbbb13bb7024900dd413d620884ba7e4490efff90deb06ff",
+    "pred": "bf8210fa0a4de95e482db8a008dad5f58490a1993854b30549371bdc684056b9"
+  },
+  "ledger": "dbd98b888bdb2dcf5dd3045d74316abfe853023ff2fc101eac0df7dc391ae2d7",
+  "opening": {
+    "batch": "batch2",
+    "checker": "74595e3384808bd04577d65945791f71995a4d40dd84102c465c7605c12394e3",
+    "end": 1798436083.1213474,
+    "h18": {
+      "eligible": 662,
+      "files": 870,
+      "ordered": "466c1dae2343719151b140dc92b117cbd4229e2f54bbf84d6ca7cd2efecdf2b2",
+      "qid_manifest": "c04139af7c8aa841581785d83ac2c95752ea16df5412321b3fc34e4baddff0f2"
+    },
+    "plan": "fcc7173c2e71a86e5263057e9f09c8313e4bee2c",
+    "primary": [
+      "R18-J14:VUS-PR",
+      "R18_BAND-J14:VUS-PR",
+      "W2_M1-W0_M0:exact_single"
+    ],
+    "s0": "81a19d608b974eb1b41528470c3ed3bc6bd462af3885899a50076b1f38eff0a8",
+    "s1": "829ded3de2a4ff39f7fe38092a09da1eb891c1e6af7711565966c09e660408ec",
+    "start": 1798436050.3690243,
+    "utc": 1798436108.3042624
+  },
+  "replay": 870,
+  "s2": "c59e3a4209f6fc2b7c6bda60b6d187a932b208ba627aa5d2378c2c0b6ea31736",
+  "tables": {
+    "alarm.csv": "73f3e6af95c0d1dac1aaaa46db299f8f81dcc821d6f01af5e95e233370568d77",
+    "capacity.csv": "77bddce80fcfe02a57e953cb94582a033613250f15292d94dd4234020d7f82c7",
+    "cluster.csv": "24282fe2f1545663f763bdc1e2ff99e766b17a5e241bfad85e043f8fe2b874a5",
+    "components.csv": "5d6ccc08adb42ac51812641c842d28eb9769062202012b1b9bdf1f39a9f501aa",
+    "dense.csv": "2a30fa03b43239c4d61731d413d41c859ac87312b5be2ae49a4dbce49f32499b",
+    "f1_source.csv": "eb39850c26f24b3330f6d36d7aaa955151a6728c0a18f3d3fb1c5cbd87d346ed",
+    "flow.csv": "fbdb98b7c487dc9f6db10711e06311708a5e759c22138cbe88c635abdf5ed90c",
+    "h18_ceiling.csv": "17d498a5ee0b39bb896225feef79d888373050c2cbb639e92f9ea870447ea185",
+    "h18_funnel.csv": "e806fb6a9a5df1e177de8be6cfda05b778c4657e564b68bdc4401907159cd252",
+    "handoff.csv": "b09f1c94058bcbef879bce72029eced8b732826f1ee2de064dbd3a4106414add",
+    "intersections.csv": "3e600a0775d96d49cc7ff17f8334754cfb468bd2e89f6db0ab398d19cbf3b732",
+    "native.csv": "275648959c7539051f8a6c6c1ba559e1b228a4d113ea53979196e0af001f3949",
+    "oracle.csv": "7801251af0a3a7f045957defb1682716f46148a5891082c15fb248bc0e7425be",
+    "outside.csv": "a9168e7e58fb1bc47d8a84aa2b68df29a373faa75dc0390fd4c1ef109aa8e5de",
+    "paired.csv": "6ea6f16414458299f3b1e2dbfae3744ef5318089bce03a6d3a3f7d3308f0ff0f",
+    "peak_cross.csv": "c3b05a6207d274219f3de70d4bcae0f297bc8b3024ae195430d1a3274ec1a7e2",
+    "rank_change.csv": "e2fde30eae58082470bee0c4a6d46e4b7710971412649c9fa3f14641af8d6acb",
+    "ranking.csv": "ecf19ce618105b42ec6d85c7069911433f1c56683a184e82af10c4bb22c9bc9f",
+    "regression.csv": "0f23284a279a8525e9901c4dda3c1b1d787a2fcc8eb200bc517c5abf9a764e6d",
+    "sensitivity.csv": "8dd4b3089da66750c9743cfef849166a8ab12c374009e8419cf68e2b6d639ee2",
+    "trim.csv": "b77f334489ffa584463b31152dfc1e1b30b269474e2914324e64a4a404fe9ea7"
+  },
+  "work": "aac8a1ec177a2710cff24dfbd7db04c339c82726baa012ffabf3fe4a3e4ddd78",
+  "workers": [
+    {
+      "env": "3e18c33cac87c963d502c93055d686138a9bb0b38f1c76485bfec91aa2c43135",
+      "n": 2379,
+      "peer": 0
+    },
+    {
+      "env": "7d1b42ad71aa66b9d7d7d66cf115d592be0c01be068c18d0b37ee087d0c6ccda",
+      "n": 960,
+      "peer": 1
+    },
+    {
+      "env": "central",
+      "n": 3617,
+      "peer": 2
+    }
+  ]
+}

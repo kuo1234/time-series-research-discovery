@@ -1,0 +1,9 @@
+panel,arm,reference,mode,policy,n,missing,status,workers,fresh,replay,undo,seconds,unit
+All870,peer0,VP4,CPU,native,2379,0,OK,24,1894,167,318,60181.74944143649,job_seconds_sum
+All870,peer1,VP4,CPU,native,960,0,OK,20,730,71,159,50055.60588358808,job_seconds_sum
+All870,central,VP4,CPU,native,3617,0,OK,11,2571,452,594,25317.621595919132,job_seconds_sum
+All870,blind,visual,CPU,forward_reverse,870,0,OK,12,NA,NA,NA,32.752323,elapsed
+All870,alarm,M2,CPU,post_open,870,0,OK,3,NA,NA,NA,286.70287031307817,file_seconds_sum
+All870,capacity,CTX,CPU,post_open,870,0,OK,2,NA,NA,NA,306.55938752088696,file_seconds_sum
+All870,loc,CTX,CPU,post_open,870,0,OK,1,NA,NA,NA,10.614005825482309,file_seconds_sum
+Synthetic960,G18,L4_original,GPU,forward,960,0,OK,1,NA,NA,NA,180.76600000000326,elapsed

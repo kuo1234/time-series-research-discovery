@@ -1,0 +1,18 @@
+PASS GitHub plan ZIP, Git originals and 10 deployed files; prior release digest.
+PASS 4 unmodified prototype tests, 18 host lengths, missing scale, overlapping proposals, tail and gap checks.
+PASS 870 blind D0 replays, 12367 centers and windows independently matched; parent P0 checked from grid.
+PASS first and last private keys; full 870 forward/reverse, six curves, four pair lists, H, C and alarm decisions.
+PASS H18 ordered digest matches REL3; 662 eligible, 208 empty.
+PASS 870 location receipts; 13050 capacity cells including witness checks and infeasible subsets.
+PASS 870 alarm receipts; 69600 method/readout combinations; all M2 and J14 rows checked against previous run.
+PASS GPU predictions 960 cases x 28, exact identity token equality, 6240 public rows.
+PASS local preview checks: C18 payments and flow, H18 intersections, source F1, graph marginals, GPU budgets.
+PASS 6956/6956 distinct work items: 5195 fresh, 690 uncached replays, 1071 individual swap reversals. All 55 workers exited normally.
+PASS 870 x 30 native records: 20880 legacy + 5195 fresh + 25 byte-identical shared. Max native check 5.551115123125783e-16.
+PASS 23 sources x 30 arms, 12 metrics plus independent opt-250; max replay difference 3.3306690738754696e-16.
+PASS 870 private rank audits, 4 libraries x 5 levels, 320 fixed-parent rows, 110 payment rows, 600 stress rows.
+PASS NIGHT17 release regression: 240 ranking, 50 oracle, 200 alarm and 10 CTX K5 panel rows.
+PASS REL3 release overlap: 288 intersection, 12 stay/other, 12 CTX/vote and 90 fixed-payment upper-bound rows on six common panels.
+PASS 53856 anonymous source rows, 5440 comparisons, two implementations of three primary intervals and Holm3.
+PASS 200 matched synthetic comparisons with frozen dev thresholds; no additional inference.
+PASS 13 mutations rejected: flow, payments, capacity, F1, components, intersections, H18, matched GPU, ranking, regression, oracle, cluster, Holm.
