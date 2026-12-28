@@ -4,6 +4,12 @@
 
 [2026-12-24 全線複審與核對程式](review_20261224/README.md)　涵蓋 v4 定位重讀、v5 底圖配對重算、v6 疊圖及格轉框反例。
 
+## REL4 結案複審與新位置提案
+
+[審查與文獻補正](relation_v4_review/README.md) · [原機 CPU 任務與後續條件](relation_v4_review/NEXT.md) · [獨立核對](relation_v4_review/audit.py) · [輸出](relation_v4_review/audit.txt)
+
+保留原 CTX，停止整組擴跑。先核對近失、全窗候選與固定名額下的採納上限。REL4 無新 VLM 答卷，現階段只建議歷史 CPU 補查。
+
 ## REL4｜真實五窗的同額標點組合
 
 [REL3 複審](relation_v4/REVIEW.md) · [執行入口](relation_v4/README.md) · [原機計畫](relation_v4/PLAN.md) · [驗收](relation_v4/RETURN.md) · [計畫 ZIP](vlm_rel4_plan.zip) · [SHA-256](vlm_rel4_plan.zip.sha256)
