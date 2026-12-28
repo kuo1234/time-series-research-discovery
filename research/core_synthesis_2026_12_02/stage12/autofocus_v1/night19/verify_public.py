@@ -239,6 +239,43 @@ def statistics(t):
         near(r["delta"],next(x["without"] for x in t["influence"] if x["panel"]=="Full822" and x["arm"]==a and x["group"]=="22"))
 
 
+def gpu_costs(t):
+    frames=t["frames"]
+    device_rows=[r for r in t["cost"] if r["unit"]=="scale_seconds"]
+    assert len(device_rows)==6
+    for w,z in frames["scales"].items():
+        rows=[r for r in device_rows if r["policy"]==w]
+        assert {r["arm"] for r in rows}=={"G19_host","G19_peer"}
+        assert sum(int(r["n"]) for r in rows)==z["files"]
+        assert sum(int(r["images"]) for r in rows)==z["images"]
+        for r in rows:
+            assert int(r["files"])==int(r["n"])==int(r["fresh"])+int(r["reused"])
+            assert int(r["images"])==int(r["computed"])+int(r["saved"])
+            assert 0<=24*int(r["reused"])<=int(r["saved"])
+            assert 0<=24*int(r["fresh"])<=int(r["computed"])
+            assert float(r["seconds"])>=0
+            if r["arm"]=="G19_host":
+                assert int(r["reused"])==0
+            elif w=="60":
+                assert int(r["n"])==frames["restored"]<=frames["peer"]["planned"]==755
+                assert int(r["reused"])==870-frames["unique_files"]
+    cross=[]
+    batch=[]
+    for r in t["blind_checks"]:
+        if r["mode"]!="GPU":
+            continue
+        assert int(r["hook_errors"])==int(r["rank_changes"])==0
+        assert int(r["n"])==32 and int(r["centers"])==28 and 0<=float(r["max_abs"])<1e-3
+        if r["policy"]=="cross_device":
+            assert r["pixels_equal"]=="True" and 0<=float(r["cos_error"])<1e-8
+            cross.append((int(r["width"]),int(r["layer"])))
+        else:
+            assert r["policy"]=="batch32"
+            batch.append((r["device"],r["arm"]))
+    assert sorted(cross)==sorted((w,l) for w in (60,60,240,960) for l in (4,8,12))
+    assert sorted(batch)==sorted((d,l) for d in ("peer","host") for l in ("L4","L8","L12"))
+
+
 def lineage(t):
     audit=t["audit"]
     frames=t["frames"]
@@ -247,14 +284,24 @@ def lineage(t):
     dates=[audit["utc"][k] for k in ("s0","gpu","s1","s2","ledger","report")]
     assert all(b>a>0 for a,b in zip(dates,dates[1:])) and audit["max_rank_drift"]<=1e-9
     assert frames["images"]==1467406 and sum(frames["by_count"].values())==870
+    assert frames["by_count"]=={"0":0,"1":282,"2":158,"3":430}
+    assert 852==frames["signals"]<=frames["unique_files"]<=870
+    assert audit["s0"]=="313d90e007332ed9ff07771e590c867500209e28e8d976926181dc512305007d"
+    assert audit["peer_plan"]=="4794a36399e5db1bd634ea8c4f75879ee1a48b7e52c3a4d21612ad0878011e08"
+    assert audit["peer_probe"]=="c6d03dcd03d371ffb33e498aa8f16822ca023b329879f8e159edaaa810ce1c08"
+    assert all(len(bytes.fromhex(audit[k]))==32 for k in ("cache_index","peer_done","gpu","s1","s2","ledger"))
+    recipe=frames["recipe"]
+    assert recipe["weights"]=="f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840"
+    assert recipe["extractor"]==audit["code"]["gpu19.py"] and recipe["precision"]=="FP32" and not recipe["tf32"]
+    assert recipe["batch"]==32 and recipe["widths"]==[60,240,960] and recipe["layers"]==[4,8,12]
+    gpu_costs(t)
     for w,n,count in (("60",870,1124409),("240",588,276824),("960",430,66173)):
         z=frames["scales"][w]
         assert z["images"]==count and z["files"]==n and z["raw_bytes"]==count*10752
         assert z["skipped"]==870-n and set(z["layers"])=={"4","8","12"}
+    assert len(t["blind_checks"])==118
     for r in t["blind_checks"]:
-        if r["mode"]=="GPU":
-            assert int(r["hook_errors"])==0 and int(r["n"])==32
-        else:
+        if r["mode"]!="GPU":
             assert int(r["byte_errors"])==0 and int(r["n"])==N[r["panel"]]
             if r["panel"]=="All870":
                 assert int(r["points"])==sum(frames["support"]) and int(r["abstain"])==frames["support"][0]
@@ -290,6 +337,10 @@ def manifest(root):
     meta=json.loads((root/"manifest.json").read_bytes())
     assert sorted(set(sums)-{"manifest.json"})==meta["files"] and meta["exposed"] is True
     audit=json.loads((root/"audit.json").read_bytes())
+    assert meta["audit"]==sums["audit.json"] and meta["plan"]==audit["plan"] and meta["parent"]==audit["parent"]
+    assert sums["verify_public.py"]==sums["code/night19/verify_public.py"]
+    recipe=json.loads((root/"frames.json").read_bytes())["recipe"]
+    assert recipe["scene"]==sums["code/night19_plan/scene19.py"] and recipe["setup"]==sums["code/night10/gpu/cache.py"]
     assert set(audit["tables"])=={k+".csv" for k in TABLES}|{"frames.json"}
     assert all(sums[k]==h for k,h in audit["tables"].items())
     assert all(sums["code/night19/"+k]==h for k,h in audit["code"].items())

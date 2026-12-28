@@ -12,6 +12,16 @@
 4. `native19.py prepare S2` 核對舊 30 臂逐檔收據及曲線。`native19.py peers S2 WORK 工數0 工數1` 與 `native19.py local S2 WORK` 共用原機逐曲線鎖。跨機只串流匿名曲線到記憶體，限已持有相符 VP4 標記檔摘要的分片。沒有跨機寫入分數快取。重用限同一檔、同真值與評分窗、同評分器、分數 bytes 相同。NIGHT18 的 `peer18`、`peer17` 及 `native18` 評分函式沿用。每筆實算使用原生 `get_metrics`，另呼叫 `generate_curve(...,'opt',250)`，核對 AP、Standard-F1 等，容許誤差 1e−9。複驗逐檔反臂序，不查快取，不與正式筆數相加。
 5. `alarm19.py S2` 另行檢查兩方向警報。`rank19.py S2 WORK 12` 逐檔核對正式紀錄、複驗與真值上限；`report19.py all LEDGER 新目錄` 交叉核對 D19 五張舊表並只輸出匿名統計。階段變更均記在 `audit.json`，`utc` 為 Unix 秒。原機 Python 3.12.3，兩分片 Python 3.12.12；計分環境 NumPy 1.26.4、SciPy 1.16.3、pandas 2.3.3、scikit-learn 1.7.2。GPU 版本、張數、位元組與顯存見 `frames.json`。`cost.csv` 的 job/file 秒數是工時之和，分片含傳輸，不能當作等待時間。
 
+## 第二張 GPU 和後續快取
+
+擷取開始後，依使用者要求分工。原機程序繼續依長度遞減順序執行。另一張 RTX 3070 只讀該機已有的六個公開基準無標記輸入封包，比對每個封包、權重、渲染器、座標軸和預測程式 SHA-256。原機只送輸入內容摘要、長度和任務類型；另一端以記憶體處理影像和向量，經 SSH 回傳，原機驗過後才登記。原機在其後走到該檔時再核對已存在的收據，略過整個前向計算。
+
+兩端先分別以 `scene_host.py probe S0 0` 和 `scene_peer.py` 的標準輸出入對接，讀取硬體檢查記錄。核准後以 `scene_host.py run S0 115 PROBE_SHA` 對接另一個 `scene_peer.py`。後者從第 116–870 檔的尾端反序處理，依正規化陣列摘要合併相同輸入，和正向程序相距不足 20,000 張即停。含重複輸入在內最多接手 755 檔。分工界線只依檔長和進度。兩張卡的 `batch32` 都是獨立 hook 與批量對照；`cross_device` 為兩個樣本的四個可用尺度批次各取首 32 張、三層共 12 組。抽查不保證所有檔案跨卡逐位相同，後續重播用原封存位元。
+
+`frames.json` 的 `restored` 為原機讀取另一張卡已完成的檔數；`cost.csv` 的 `fresh`、`reused` 分別為各卡各尺度的實算檔與同內容硬連結檔，`computed`、`saved` 是對應張數。`disk` 為各 NPZ 邏輯大小總和；`allocated` 為相同 inode 只計一次的配置位元組。`G19` 經過時間含兩卡重疊區間；不得再加 `G19_peer`。
+
+全量 `cache19.py build GPU_SHA` 在原機生成私有 `cls_index_v1.json`。以本包 `audit.json` 的 `cache_index` 驗 `cache19.py verify INDEX_SHA`，後續用 `load(INDEX_SHA)` 和 `lookup(index,expected,x)` 按相同正規化 float64 輸入內容查找。`expected` 先釘選欲沿用的 `frames.json` 內 `recipe`；換權重、渲染、層、軸或批量需重新核准。未命中回傳 `None`，不相容或損壞則中止。索引保留每個原檔對應的收據，查找時依匿名鍵先後取第一份。此機制只供影像特徵共用，正式分數仍逐檔驗收。
+
 ## 統計與分母
 
 - Full822 主評估。U350 是官方 Eva 子集。New472 等於 Full822 去 U350；New248 再去 YAHOO224。`no_YAHOO` 對 Full822 同時去掉 U350 中該來源 30 檔，剩 568。Tuning48 和 All870 只描述。去重使用同檔正規化陣列的完整位元摘要，在面板內按匿名鍵取第一份。

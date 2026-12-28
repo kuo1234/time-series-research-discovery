@@ -9,3 +9,6 @@ PASS restricted read probes: denied labels, registry, sample, prior ledger; two-
 PASS D19 all three anchors; 870 legacy audits, transfer, tie partitions and 125 x 125 intersection.
 PASS A19 dry run with prior curves only: two real files, 140 policies and 270 paired event comparisons per file; old certificates exact.
 PASS generated fixtures for aggregate schema, counts and source statistics; fixtures excluded from results.
+PASS matched six local archive hashes and both rendering dependencies; rejected int32 timeline, retested with int64.
+PASS cross-device calibration: four pixel batches identical, 12 layer checks, 0/336 ORDER center rank changes.
+PASS cache reads on both devices' samples and hard-link reuse; changed input misses, changed dtype, batch, weights, receipt and partial snapshot rejected.

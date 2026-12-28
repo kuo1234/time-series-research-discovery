@@ -4,10 +4,27 @@ from pathlib import Path
 from collections import Counter,defaultdict
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from blind19 import H,LAYERS,NEW,read,digest,sha,axes,scene,np
+import cache19
 
 
 def fingerprint(seq):
     return digest(json.dumps(seq,sort_keys=True,separators=(",",":")).encode())
+
+
+def hardware(receipts,gpu,peer,plan,probe,checks,times):
+    from report19 import head
+    for device,env in (("host",gpu),("peer",plan["env"])):
+        for l,v in env["check"].items():
+            checks.append(dict(head("All870","L"+l,32,"batch7","GPU","batch32"),
+                               device=device,**v,hook_errors=0))
+        for w,r in cache19.by_scale(receipts,device).items():
+            times.append(dict(head("All870","G19_"+device,r["files"],"frozen","GPU",w),
+                              unit="scale_seconds",workers=1,**r))
+    times.append(dict(head("All870","G19_peer",len(peer["files"]),"freeze","GPU","all"),
+                      unit="elapsed",seconds=peer["utc"]-peer["start"],workers=1))
+    for r in probe["checks"]:
+        checks.append(dict(head("All870","L"+str(r["layer"]),r["frames"],"host","GPU","cross_device"),
+                           device="peer",hook_errors=0,**r))
 
 
 def receipts(report,ledger,pin,name):
@@ -16,13 +33,19 @@ def receipts(report,ledger,pin,name):
     blind=read(H/"blind.json",b.op["s1"])
     gpu=read(H/"gpu.json",blind["gpu"])
     cfg=report.cfg
+    index_pin=cache19.build(blind["gpu"])
+    index=cache19.load(index_pin)
+    plan=read(H/"peer_plan.json",index["plan"])
+    peer=read(H/"peer_done.json",index["peer"])
+    probe=read(H/"peer_probe.json",plan["probe"])
     counts=Counter()
-    costs=Counter()
     disk=0
+    physical={}
     summary={}
     times=report.tables["cost"]
     checks=report.tables["blind_checks"]
     receipts=[read(H/"receipts"/(k+".json"),gpu["receipts"][k]) for k in b.keys]
+    hardware(receipts,gpu,peer,plan,probe,checks,times)
     for w in scene.WIDTHS:
         rows=[r["scales"][str(w)] for r in receipts if str(w) in r["scales"]]
         count=sum(r["count"] for r in rows)
@@ -32,14 +55,11 @@ def receipts(report,ledger,pin,name):
                 tail_files=sum(v>0 for v in tails),raw_bytes=count*896*12,
                 axes=fingerprint([r["axis"] for r in rows]),raster=fingerprint([r["raster"] for r in rows]),
                 layers={str(l):fingerprint([r["cls"][str(l)] for r in rows]) for l in LAYERS})
-        times.append(dict(head("All870","G19",len(rows),"frozen","GPU",str(w)),unit="scale_seconds",
-                     seconds=sum(r["seconds"] for r in rows),images=count,workers=1))
-        for l,v in gpu["check"].items():
-            if w==60:
-                checks.append(dict(head("All870","L"+l,32,"batch7","GPU","batch32"),**v,hook_errors=0))
     for k in b.keys:
         counts[len(list(axes(b.items[k]["n"])))]+=1
-        disk+=(H/"frames"/(k+".npz")).stat().st_size
+        st=(H/"frames"/(k+".npz")).stat()
+        disk+=st.st_size
+        physical[st.st_dev,st.st_ino]=st.st_blocks*512
     support=np.array([blind["files"][k]["support"] for k in b.keys])
     for p,ix in report.panels.items():
         for a in NEW:
@@ -48,7 +68,7 @@ def receipts(report,ledger,pin,name):
                        constant=sum(report.rank[i]["constant"][a] for i in ix)))
     for key,seconds in report.cost.items():
         times.append(dict(head("All870",key,870,"legacy","CPU","check"),unit="file_seconds",seconds=seconds))
-    for a,start,end,n in (("G19",gpu["start"],gpu["utc"],1),("R19",blind["start"],blind["utc"],12)):
+    for a,start,end,n in (("G19",gpu["start"],gpu["utc"],2),("R19",blind["start"],blind["utc"],12)):
         times.append(dict(head("All870",a,870,"freeze","GPU" if a=="G19" else "CPU","all"),
                           unit="elapsed",seconds=end-start,workers=n))
     costs=totals(r["cost"] for r in report.rank)
@@ -65,6 +85,9 @@ def receipts(report,ledger,pin,name):
     frames=dict(scales=summary,by_count={str(i):counts[i] for i in range(4)},disk=disk,
         images=sum(r["images"] for r in summary.values()),peak=gpu["peak"],device=gpu["device"],
         torch=gpu["torch"],open_clip=gpu["clip"],restored=gpu["restored"],
+        recipe=index["recipe"],signals=len(index["signals"]),allocated=sum(physical.values()),
+        unique_files=len(physical),peer=dict(peak=peer["peak"],planned=len(plan["keys"]),
+            **{k:v for k,v in plan["env"].items() if k!="check"}),
         support=support.sum(0).tolist(),curves=fingerprint([b.blind[k]["digest"] for k in b.keys]))
     hashes=report.write(name)
     for f in ("tie","overlap","transfer","diagnostics","strata"):
@@ -77,6 +100,7 @@ def receipts(report,ledger,pin,name):
         return sha(dest/file)
     hashes["frames.json"]=write("frames.json",frames)
     record=dict(s0=b.op["s0"],s1=b.op["s1"],s2=b.pin,gpu=blind["gpu"],d19=DIAG,work=ledger["work"],ledger=pin,
+                cache_index=index_pin,peer_plan=index["plan"],peer_done=index["peer"],peer_probe=plan["probe"],
                 parent=cfg["parent"],plan=cfg["revision"],legacy=cfg["ledger"],method=cfg["method"],
                 counts=dict(files=len(b.keys),arms=40,repeats=len(b.repeat),jobs=len(read(H/"work.json",ledger["work"])["jobs"])),
                 utc=dict(s0=cfg["utc"],gpu=gpu["utc"],s1=blind["utc"],s2=b.op["utc"],ledger=ledger["utc"],report=time.time()),
@@ -84,5 +108,6 @@ def receipts(report,ledger,pin,name):
                 max_rank_drift=max(max(r["drift"].values()) for r in report.rank),tables=hashes,
                 code={path.name:sha(path) for path in (H/n for n in (
                     "alarm19.py","blind19.py","diagnose19.py","freeze19.py","gpu19.py","isolated19.py",
-                    "native19.py","open19.py","rank19.py","report19.py","receipts19.py","tests19.py"))})
+                    "native19.py","open19.py","rank19.py","report19.py","receipts19.py","tests19.py",
+                    "cache19.py","test_cache19.py","scene_host.py","scene_peer.py"))})
     print("AUDIT",write("audit.json",record))
