@@ -24,3 +24,5 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -B code/stats
 4. 合成線按 `gpu17.py prepare`、`gpu17.py smoke/dev`、`read_gpu.py blind`、`read_gpu.py lock`、`holdout.py` 依序執行。`gpu_controls` 中 `fixed` 窗為固定 G16 首窗，`fixed` 策略為強制送出，`split` 為兩個互斥窗各一枚。`all` 已包含分距組。`gpu_seed` 按保留組 40 個種子重抽。
 
 公開包提供結果、程式和總摘要。重跑正式評分需要原機既有受限資料、原生計分環境、凍結模型與上游私有收據；匿名表不包含這些輸入。
+
+`cost.csv` 分機統計。`file_seconds_sum` 是檔案計時的總和，分片含傳輸時間；多工重疊，不能當作實際等待時間。`max_worker_or_wall_s` 取多工中最久一工或單次經過時間，未量測欄標 NA。全體 14,790 筆沿用、934 筆命中或共享、5,156 筆新計分。官方 opt-250 新核 5,240 組，加上舊 10,975 組，共 16,215 組相異檔案與曲線。剩餘 4,665 筆同檔同曲線共用獨立值。

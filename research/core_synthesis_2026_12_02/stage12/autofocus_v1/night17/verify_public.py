@@ -124,7 +124,10 @@ def limits():
         if int(r["OPTIMAL"]):
             check(int(r["exact_optimal"])<=int(r["bound_optimal"])<=int(r["gap_max"])<=int(r["visible_max"]),"capacity")
     table=index("oracle","panel mode arm policy",400)
-    index("oracle_check","panel mode arm policy",400)
+    proofs=index("oracle_check","panel mode arm policy",400)
+    check(proofs.keys()==table.keys(),"oracle roster")
+    for (p,*_),r in proofs.items():
+        check(all(int(r[f])==N[p] for f in ("nested","m2_feasible","winner_checked")),"oracle proof")
     levels=["free","contact","smooth","raw","coverage"]
     for (p,b,a,l),r in table.items():
         check(sum(int(v) for f,v in r.items() if f.startswith("wins_"))==N[p],"oracle winners")
@@ -215,6 +218,7 @@ def synthetic():
     seen=set()
     thresholds={}
     totals=defaultdict(int)
+    primary={}
     for r in rows("gpu_controls"):
         a=r["arm"],r["layer"],r["window"]
         check(a[0] in ("G16","match","wrong","global","leaky") and a[1] in ("L4","L8","L12")
@@ -231,6 +235,8 @@ def synthetic():
             check(count==sent,"forced choice")
         if r["group"]=="all":
             check(count==n[p]//8,"case totals")
+            if p=="holdout" and a[1]=="L4" and r["rule"]=="early":
+                primary[a[0],a[2],r["policy"],r["budget"],r["kind"]]=r
         else:
             check(r["kind"]=="pair" and r["group"] in ("gap2","gap3","gap6","gap16","gap59"),"pair gap")
             totals[k[:-1]]+=count
@@ -241,6 +247,17 @@ def synthetic():
                   int(r["gain_"+f])-int(r["lost_"+f]),"GPU turnover")
     check(len(seen)==3*30*2*4*3*8+30*2*4*3*(1+5+5) and len(thresholds)==30,"GPU coverage")
     check(len(totals)==3*30*2*4*3 and all(v==n[k[0]]//8 for k,v in totals.items()),"gap coverage")
+    seeds=set()
+    for r in rows("gpu_seed"):
+        key=tuple(r[k] for k in ("window","policy","budget","kind","metric","reference"))
+        w,p,b,kind,f,ref=key
+        check(key not in seeds and r["n"]=="40" and r["arm"]=="match" and ref!="match","seed coverage")
+        seeds.add(key)
+        kinds=("clean","drift","repeat") if kind=="negative" else (kind,)
+        delta=sum(int(primary["match",w,p,b,k][f])-int(primary[ref,w,p,b,k][f]) for k in kinds)
+        near(r["delta"],delta/(160*len(kinds)))
+        check(float(r["lo"])<=float(r["hi"]),"seed interval")
+    check(len(seeds)==480,"seed inventory")
     check(sum(int(r["n"]) for r in rows("ties") if r["group"]=="all" and r["arm"]=="early"
               and r["policy"]=="fixed" and r["budget"]=="1")==696,"G16 regression")
 

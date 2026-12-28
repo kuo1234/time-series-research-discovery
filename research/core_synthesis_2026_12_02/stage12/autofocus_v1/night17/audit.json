@@ -1,0 +1,127 @@
+{
+  "announcement": 1798429587.0,
+  "counts": {
+    "alarm": {
+      "files": 870
+    },
+    "capacity": {
+      "files": 870
+    },
+    "locate": {
+      "files": 870
+    },
+    "native": {
+      "HIT": 516,
+      "MISS": 2557,
+      "distinct": 8188,
+      "files": 439,
+      "legacy": 7463,
+      "opt_legacy": 5547,
+      "opt_new": 2641,
+      "opt_shared": 2348
+    },
+    "native_peer0": {
+      "HIT": 246,
+      "MISS": 1525,
+      "distinct": 4698,
+      "files": 253,
+      "legacy": 4301,
+      "opt_legacy": 3173,
+      "opt_new": 1525,
+      "opt_shared": 1374
+    },
+    "native_peer1": {
+      "HIT": 172,
+      "MISS": 1074,
+      "distinct": 3329,
+      "files": 178,
+      "legacy": 3026,
+      "opt_legacy": 2255,
+      "opt_new": 1074,
+      "opt_shared": 943
+    },
+    "oracle": {
+      "files": 870,
+      "guards": 10440
+    },
+    "repeat": {
+      "files": 18,
+      "uncached": 432
+    }
+  },
+  "elapsed_file_sum_s": {
+    "alarm": 363.08383146487176,
+    "capacity": 4956.098180265166,
+    "locate": 36.66171610727906,
+    "native": 26727.9824743364,
+    "native_peer0": 8072.622886468656,
+    "native_peer1": 6881.423759497702,
+    "oracle": 165.69528215471655,
+    "repeat": 7058.562406198122
+  },
+  "freeze": "f045663a9ac1eb965be682c32b400f33f3267339c713419f2adae7fcf2b04bb9",
+  "gpu": {
+    "cases": 1280,
+    "forward_reverse": "e428a87f07cf5ab7d9593666bffe9c13d475683ce2f0d93b302400620da2cd2a",
+    "holdout": "1f8baf15adfff4c071821394b74905ed8941d5a3e28f0da5d43ed03e9aefda1f",
+    "lock": "8795db0198316f3e7224e6da5a180a2d1480a624b1b9c5f36b0a83b51b67c31e"
+  },
+  "ledger": "cf775b2a787e0fbca40862557c5aa68f40e653951de44498d8b86eb95d369122",
+  "loc_reverse": 870,
+  "opened": "320068e9b472db75821bd257a4fd3117d214e4b0517dadaccd543fb6190e3ce3",
+  "peer_environments": {
+    "native_peer0": [
+      "3e18c33cac87c963d502c93055d686138a9bb0b38f1c76485bfec91aa2c43135"
+    ],
+    "native_peer1": [
+      "7d1b42ad71aa66b9d7d7d66cf115d592be0c01be068c18d0b37ee087d0c6ccda"
+    ]
+  },
+  "preview": {
+    "alarm": true,
+    "capacity": true,
+    "dense": true,
+    "f1_source": true,
+    "outside": true,
+    "peak_cross": true,
+    "swap": true
+  },
+  "rank_reverse": 870,
+  "slowest_file_s": {
+    "alarm": 9.251142722554505,
+    "capacity": 18.871238470077515,
+    "locate": 0.7648007674142718,
+    "native": 2632.714510257356,
+    "native_peer0": 1121.2018090626225,
+    "native_peer1": 942.6802219115198,
+    "oracle": 5.791820611804724,
+    "repeat": 2161.889705727808
+  },
+  "source_stats": true,
+  "tables": {
+    "alarm.csv": "0d68145016211040c33fb8afdf8e2e03775ca29aa2813a16201fb4354ae89b09",
+    "capacity.csv": "dba1991fa8ffcac87405b8ece1c46c565538e1f30acf3ffd2227666aabb1810d",
+    "cluster.csv": "56c23460b438aad99483f76917c7b86c45dcc073cc909657499f8351d536d52f",
+    "cluster_check.json": "e9e1597620c23edec0050cb9d478d422643f43171111b4739b95e963adbbfbd8",
+    "dense.csv": "91d8654c9df035e67ad286398066472e076dc229f8ebd8063283f49ed3c3a4f2",
+    "f1_source.csv": "0ed4f4e79186c75b371e4e3d9edd4e8c3b7da78b9bd7cd0fd88f3afedb1939e3",
+    "gpu_controls.csv": "72a98102b03babbf5a4164cfd7e24d24eba98b9e1583e04cfbde1e0bf57fd38d",
+    "gpu_cost.csv": "e58e46479b8700656b6ef62c30d873b35cc6b6cea9bbb7006089f33400fc8291",
+    "gpu_seed.csv": "877959123d2fa51c54352d3e0608babf59a19167a08e609627ab7a9abf11cec6",
+    "guard.csv": "97d5fa12cbdc7ad0a18d064cc973c16badbd71ad7fceee69e40672aa173de99f",
+    "oracle.csv": "aad387608f5bd43174af7ea39d7daebf9bf6e06bae61626f4670c83aa9b028b1",
+    "oracle_check.csv": "5593fb772e43fbafed9c20cca2c3c7312259e8b28946785802253e11f58f3612",
+    "outside.csv": "befd2c465466c63055ab505ea0b1739702a12060d240045b8a41f09b4f0c7e44",
+    "paired.csv": "016336862dd5e4a3b2aa964477a442be26e1a7e5e058c2e4db5e641fd5eeca5f",
+    "peak_cross.csv": "994934dbeabbf40a5a6e53ad81b015d7f78300bf0d21a6e5456f356b87aa8a94",
+    "preflight.csv": "1d2b29c06629c0968f6bafd8f9d1f27ed640206464fd84f2da1afba640090933",
+    "rank_change.csv": "674fecf80c1b883d0099f3c3ac27fb89eb981b19128ffb1a4a4d075917c2b87a",
+    "ranking.csv": "57257f9b910357457112b376589e3036dc3fd1b65652b98fc41b03f92fd66de5",
+    "sensitivity.csv": "34986e0be8eae9a9ac013d12a100ccf384bdec4fba9f2678fde0b09419b5e7c8",
+    "swap.csv": "600a909fd1b687d5e4d729fb68f6a73bf8d957d674bd0ed3eef8c50c51345afb",
+    "ties.csv": "3c68174de7a8175598b6846ab2bd3ea933a5b8e59235a0fe4b9bb323c5448a26",
+    "turnover.csv": "7aa5be50a24a976a3670d6bbba274b944cde31edf27fad87cd2c63525c8ca216",
+    "uncached.csv": "199b40b91565e80251e9afd7c0015770e31133b366748276d9d40ea694799d8d"
+  },
+  "utc": 1798429603.673925
+}

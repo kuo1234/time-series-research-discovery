@@ -1,0 +1,13 @@
+{
+  "plan": "93b0505f589d7b78e3dc41b1fc4128a8d5ae028e",
+  "plan_zip_sha256": "273118cc806fe89e70f0859f345f120dbd45277b1f7421f874b4f6510f2a1101",
+  "cpu_opening_code": "9e6aa0fd56ac5e8a89fa4fb301047a4d24631136",
+  "gpu_readout_code": "4fe4435911bc2b0af3af0d8e9b077450ba30f28b",
+  "cpu_diagnostics_code": "0234631d5ba890711b3be5a34db4ee4148063ece",
+  "official_file_lists": "2d7471eb05d94061bdb5ffbbc38741201124e9e9",
+  "cpu": {"central":"Linux aarch64","peers":"Linux x86_64","python":"3.12","numpy":"1.26.4","scipy":"1.16.3","scikit_learn":"1.7.2","blas_threads":1,"NUMPY_MADVISE_HUGEPAGE":0},
+  "native": {"mode":"NONE","version":"opt","thresholds":250,"native4_sha256":"1823e2de8057a6b4e67ab320863af6c0529256c111aa543dbcee926af964f1b5","basic_metrics_sha256":"1fcddedf5ada1d5221f39ee568c7fddb9e7181bd7e1c19636c2cbecf40c97707","metrics_sha256":"13957d15d3ebb2b743a4bebfa3a68af31e82a58ecc568557b4081ad90e38094d"},
+  "gpu": {"os":"Windows","device":"RTX 3070","python":"3.12.0","numpy":"1.26.4","scipy":"1.16.3","torch":"2.8.0+cu128","cuda":"12.8","open_clip_torch":"3.2.0","model":"ViT-B-16-plus-240","tf32":false,"synthetic_only":true},
+  "gpu_plan_sha256":"04015868186396b9b9fa880faf4b56b2c0d8cfab8f55ef9d4c166c27428fd749",
+  "gpu_lock_sha256":"8795db0198316f3e7224e6da5a180a2d1480a624b1b9c5f36b0a83b51b67c31e"
+}
