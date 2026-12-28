@@ -13,3 +13,4 @@ PASS matched six local archive hashes and both rendering dependencies; rejected 
 PASS cross-device calibration: four pixel batches identical, 12 layer checks, 0/336 ORDER center rank changes.
 PASS cache reads on both devices' samples and hard-link reuse; changed input misses, changed dtype, batch, weights, receipt and partial snapshot rejected.
 PASS float64 normalization: synthetic one-ULP example changes 83/250 threshold sets; actual J14 vs J_RANK changes 0/217500 sets despite one merged pair.
+PASS RTX 3070: verified 755/755 receipt and NPZ hashes at destination, 737 unique inputs, 412916 images computed, 28795 reused. No new payload files in the helper workspace.

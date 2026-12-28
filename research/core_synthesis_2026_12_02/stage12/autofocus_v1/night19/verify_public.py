@@ -310,6 +310,12 @@ def lineage(t):
     assert audit["s0"]=="313d90e007332ed9ff07771e590c867500209e28e8d976926181dc512305007d"
     assert audit["peer_plan"]=="4794a36399e5db1bd634ea8c4f75879ee1a48b7e52c3a4d21612ad0878011e08"
     assert audit["peer_probe"]=="c6d03dcd03d371ffb33e498aa8f16822ca023b329879f8e159edaaa810ce1c08"
+    assert audit["peer_done"]=="2eb2b643b010acda84746ccf80794bccfc78c9d6a1c72949d8af1b2595e38a43"
+    assert frames["restored"]==755 and frames["unique_files"]==852
+    costs=[r for r in t["cost"] if r["unit"]=="scale_seconds"]
+    assert sum(int(r["saved"]) for r in costs)==28795
+    for device,count in (("G19_host",1025695),("G19_peer",412916)):
+        assert sum(int(r["computed"]) for r in costs if r["arm"]==device)==count
     assert all(len(bytes.fromhex(audit[k]))==32 for k in ("cache_index","peer_done","gpu","s1","s2","ledger"))
     recipe=frames["recipe"]
     assert recipe["weights"]=="f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840"

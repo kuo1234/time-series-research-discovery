@@ -20,6 +20,8 @@
 
 `frames.json` 的 `restored` 為原機讀取另一張卡已完成的檔數；`cost.csv` 的 `fresh`、`reused` 分別為各卡各尺度的實算檔與同內容硬連結檔，`computed`、`saved` 是對應張數。`disk` 為各 NPZ 邏輯大小總和；`allocated` 為相同 inode 只計一次的配置位元組。`G19` 經過時間含兩卡重疊區間；不得再加 `G19_peer`。
 
+RTX 3070 完成 755 檔，原機核對所有回傳收據及 NPZ 的 SHA-256。737 組不同輸入實算 412,916 張，18 個重複檔共用 28,795 張。W60、240、960 分別省下 22,006、5,445、1,344 張。分機作業耗時 3,091.49 秒，含逐檔往返；其中逐尺度計時合計 2,349.31 秒。這些張數僅計生產，另有 hook、分批和跨機抽查。
+
 全量 `cache19.py build GPU_SHA` 在原機生成私有 `cls_index_v1.json`。以本包 `audit.json` 的 `cache_index` 驗 `cache19.py verify INDEX_SHA`，後續用 `load(INDEX_SHA)` 和 `lookup(index,expected,x)` 按相同正規化 float64 輸入內容查找。`expected` 先釘選欲沿用的 `frames.json` 內 `recipe`；換權重、渲染、層、軸或批量需重新核准。未命中回傳 `None`，不相容或損壞則中止。索引保留每個原檔對應的收據，查找時依匿名鍵先後取第一份。此機制只供影像特徵共用，正式分數仍逐檔驗收。
 
 ## 統計與分母
