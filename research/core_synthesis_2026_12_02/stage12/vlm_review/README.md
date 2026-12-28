@@ -4,6 +4,12 @@
 
 [2026-12-24 全線複審與核對程式](review_20261224/README.md)　涵蓋 v4 定位重讀、v5 底圖配對重算、v6 疊圖及格轉框反例。
 
+## REL4 自主找點 H 與 E0 複審
+
+[詳細審查](rel4_h_review/README.md) · [公開統計重算](rel4_h_review/audit.txt) · [原機 CPU 補查](rel4_h_review/REPLAY.md) · [盲重播](rel4_h_review/replay.py) · [跨面板驗收](rel4_h_review/gate.py)
+
+H v1 維持 TECHNICAL。E0 在每窗一換及 61 點覆蓋保護下，已有真值時最多同時換入 31 個七臂漏點。這是安全上限，模型自主找點成效仍未知。
+
 ## REL4 位置續查複審與無候選提示試驗
 
 [詳細審查](rel4_proposal_followup/README.md) · [原機實驗](rel4_proposal_followup/NEXT.md) · [回傳清單](rel4_proposal_followup/RETURN.md) · [重算輸出](rel4_proposal_followup/audit.txt) · [原型與計畫 ZIP](rel4_proposal_plan_v1.zip) · [SHA-256](rel4_proposal_plan_v1.zip.sha256)
