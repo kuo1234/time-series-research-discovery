@@ -1,0 +1,11 @@
+PASS Five pinned interface, geometry and parser unit tests. No synthetic time-series experiments.
+PASS Fifty real windows independently checked for flank membership and ranked distance suppression.
+PASS All 870 sealed files replayed byte-for-byte before the notice. Timestamps and parent pins verified.
+PASS 870 fixed receipts, J14 and M2 score digests, masks, alarms and author scores.
+PASS Full822 671/560/571; V gained 58 and lost 169; 225 outside, 129 far; U_V2 560; ceilings 727/743/796.
+PASS All870: 3370 MILP calls, 2416 primary DP checks, 223 fixed-margin DP checks. No timeout or nonzero gap.
+PASS 974 infeasible calls distinguished from attainable optima. The irreducible three-event spacing conflict was checked by enumeration.
+PASS 55680 paid readouts and 24360 matched single-swap comparisons; interval coverage rechecked for 98139 options after reuse.
+PASS Independent enumeration of 2519816 legal products after identical problem reuse, 3121917 with all arm multiplicities.
+PASS Second anonymous export retains every previously exported statistical table byte-for-byte.
+NOT_RUN D, renderer, processor and GPU. No new approved independent cohort; zero model requests.

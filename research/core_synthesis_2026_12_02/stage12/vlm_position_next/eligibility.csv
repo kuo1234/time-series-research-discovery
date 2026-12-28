@@ -1,0 +1,3 @@
+inventory,files,sources,decision,reason
+existing_real_history,870,23,EXCLUDE,prior exposure
+new_approved_with_lineage_and_channel_labels,0,0,NOT_RUN,no independently approved cohort supplied
