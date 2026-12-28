@@ -86,7 +86,7 @@ def synthetic(dev,x):
 def plan(stage,index,extra):
     if stage.startswith("synth_"):
         assert stage in ("synth_local","synth_peer","synth_probe")
-        assert stage=="synth_probe" or PEER==(stage=="synth_peer")
+        assert stage=="synth_probe" or PEER
         source=H/stage
         jobs=load(source/"index.json",index)
         return source,jobs

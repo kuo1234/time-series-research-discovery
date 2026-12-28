@@ -63,7 +63,7 @@ def freeze(commit,probe,probe_pin):
               phase="first, length//2, last; duplicate zeros; align columns 2 to 12",
               stop="PLAN §7 including all stable, alarm, protection and joint gates")
     budget=dict(max_cpu=[12,24,20],spare=2,threads=1,primary="GB10",peer="RTX3070 synthetic only",
-                reserve_bytes=120_000_000_000,synthetic_local=3780,synthetic_peer=8820,gpu_fraction=.60)
+                reserve_bytes=120_000_000_000,synthetic_local=0,synthetic_peer=12600,gpu_fraction=.60)
     record=dict(plan=PLAN_ID,plan_zip=PLAN_SHA,parent=PRIOR,prior_zip=ZIP,audit=AUDIT,host=HOST,
         revision=commit,code=signature(),roster=host["roster"],evaluator=host["evaluator"],
         keys=digest(encode(sorted(idx))),sample=host["sample"],geometry=host["geo"],render=host["index"],

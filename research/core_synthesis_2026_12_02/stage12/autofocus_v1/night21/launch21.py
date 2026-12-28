@@ -58,8 +58,6 @@ def primary():
         gpu("z1","extra21","render",crop)
         fixed_task.result()
         pay=pool.submit(transfer,r,b.result())
-        gpu("synth_local","local21","local")
-        unpack("local21",9)
         phase.result()
         pay.result()
     print("PRIMARY COMPLETE",time.time(),flush=True)
@@ -73,4 +71,5 @@ if __name__=="__main__":
         primary()
     else:
         assert action=="peer"
-        print("PEER READ",unpack("peer21",8))
+        for folder in ("peer21","local21"):
+            print("PEER READ",folder,unpack(folder,8))
