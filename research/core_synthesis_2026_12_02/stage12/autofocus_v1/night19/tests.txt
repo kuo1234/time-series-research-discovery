@@ -1,0 +1,11 @@
+NIGHT19 v1
+PASS pinned plan archive and nine Git/host members, previous release, VP4 evaluator and transport hashes.
+PASS length and tail tests at 1,749,750,751,1000,2999,3000,11999,12000,12017.
+PASS direct 32-group counts, neighboring exclusion and direct segment contrast at 24,25,66,197 frames.
+PASS wrong digest, swapped feature payload, missing frame, shifted axis, reversed axis, missing arm, nonfinite values and invalid time rejected.
+PASS independent hooks, raw CLS at blocks 4/8/12; batch 32 vs 7 max abs < 6e-6 and 0/28 ORDER rank changes per layer on the spot check.
+PASS check_host.py on one short and one long real file at all three layers.
+PASS restricted read probes: denied labels, registry, sample, prior ledger; two-file forward and reverse replay identical.
+PASS D19 all three anchors; 870 legacy audits, transfer, tie partitions and 125 x 125 intersection.
+PASS A19 dry run with prior curves only: two real files, 140 policies and 270 paired event comparisons per file; old certificates exact.
+PASS generated fixtures for aggregate schema, counts and source statistics; fixtures excluded from results.
