@@ -1,0 +1,62 @@
+ADD1 archive_and_members_OK 39
+H archive_and_members_OK 31
+DEV archive_and_members_OK 33
+CHECK2 Bi vs HEIGHT [(('long', 'gain'), 15), (('long', 'loss'), 25), (('short', 'gain'), 362), (('short', 'loss'), 72)] normal/already/duplicate/new [[586, 301, 0, 199], [134, 473, 0, 479]]
+CHECK2 CAP240 vs HEIGHT [(('long', 'gain'), 15), (('long', 'loss'), 25), (('short', 'gain'), 362), (('short', 'loss'), 72)] normal/already/duplicate/new [[586, 301, 0, 199], [134, 473, 0, 479]]
+SHIFT2 Bi vs HEIGHT [(('long', 'gain'), 7), (('long', 'loss'), 9), (('short', 'gain'), 169), (('short', 'loss'), 32)] normal/already/duplicate/new [[284, 170, 0, 87], [70, 249, 0, 222]]
+SHIFT2 CAP240 vs HEIGHT [(('long', 'gain'), 7), (('long', 'loss'), 9), (('short', 'gain'), 169), (('short', 'loss'), 32)] normal/already/duplicate/new [[284, 170, 0, 87], [70, 249, 0, 222]]
+H public_ledger_OK 7190
+REAL3_178 CENTER extra/short/long/normal/repeat/lost_long/lost_edges 178 47 97 89 78 0 0
+REAL3_178 DIVERSE extra/short/long/normal/repeat/lost_long/lost_edges 178 48 107 101 55 1 1
+REAL3_178 HEIGHT_GRID extra/short/long/normal/repeat/lost_long/lost_edges 178 44 93 89 85 0 0
+U350_Bi_ADD1 ADD1 extra/short/long/normal/repeat/lost_long/lost_edges 463 328 466 160 229 7 8
+U350_Bi_ADD1 HEIGHT extra/short/long/normal/repeat/lost_long/lost_edges 463 287 467 232 197 0 0
+U350_Bi_GRID EXTRA_MICRO extra/short/long/normal/repeat/lost_long/lost_edges 368 310 466 143 169 0 0
+U350_Bi_GRID EXTRA_SEC_MAX extra/short/long/normal/repeat/lost_long/lost_edges 368 287 466 164 171 0 0
+U350_CAP240_ADD1 ADD1 extra/short/long/normal/repeat/lost_long/lost_edges 498 418 1192 179 244 5 6
+U350_CAP240_ADD1 HEIGHT extra/short/long/normal/repeat/lost_long/lost_edges 498 374 1192 259 208 0 0
+U350_CAP240_GRID EXTRA_MICRO extra/short/long/normal/repeat/lost_long/lost_edges 396 400 1192 157 182 0 0
+U350_CAP240_GRID EXTRA_SEC_MAX extra/short/long/normal/repeat/lost_long/lost_edges 396 375 1192 180 184 0 0
+Bi MICRO single source and role [(('S17', 'repair'), 11), (('S17', 'second'), 1), (('S19', 'repair'), 4), (('S19', 'second'), 2), (('S22', 'repair'), 2)]
+Bi MICRO two60 source and role [(('S03', 'repair'), 1), (('S14', 'repair'), 1), (('S19', 'repair'), 1)]
+Bi single ADD1 gain/MICRO gain/shared 35 20 20
+Bi two60 ADD1 gain/MICRO gain/shared 21 3 3
+CAP240 single ADD1 gain/MICRO gain/shared 35 20 20
+CAP240 two60 ADD1 gain/MICRO gain/shared 24 5 5
+ADD1 Bi and CAP240 identical singleton gains 35
+EXTRA_MICRO Bi and CAP240 identical singleton gains 20
+DEV public_ledger_OK 120
+Bi_0.1 CENTER extra/short/long/normal/repeat/lost_long/lost_edges 16 0 13 12 4 0 0
+Bi_0.1 DIVERSE extra/short/long/normal/repeat/lost_long/lost_edges 16 0 14 12 3 0 0
+Bi_0.1 HEIGHT_GRID extra/short/long/normal/repeat/lost_long/lost_edges 16 0 13 12 4 0 0
+Bi_0.1 PREFIX extra/short/long/normal/repeat/lost_long/lost_edges 7 0 13 4 3 0 0
+Bi_0.1 REFUSE extra/short/long/normal/repeat/lost_long/lost_edges 7 1 13 3 3 0 0
+Bi_0.1 V4 extra/short/long/normal/repeat/lost_long/lost_edges 16 1 13 10 5 0 0
+Bi_0.1 true_micro extra/short/long/normal/repeat/lost_long/lost_edges 16 0 13 12 4 0 0
+CAP240_0.1 CENTER extra/short/long/normal/repeat/lost_long/lost_edges 16 0 31 9 7 0 0
+CAP240_0.1 DIVERSE extra/short/long/normal/repeat/lost_long/lost_edges 16 0 32 9 6 0 0
+CAP240_0.1 HEIGHT_GRID extra/short/long/normal/repeat/lost_long/lost_edges 16 0 31 9 7 0 0
+CAP240_0.1 PREFIX extra/short/long/normal/repeat/lost_long/lost_edges 7 0 31 3 4 0 0
+CAP240_0.1 REFUSE extra/short/long/normal/repeat/lost_long/lost_edges 7 1 31 4 2 0 0
+CAP240_0.1 V4 extra/short/long/normal/repeat/lost_long/lost_edges 16 1 31 8 7 0 0
+CAP240_0.1 true_micro extra/short/long/normal/repeat/lost_long/lost_edges 16 0 31 9 7 0 0
+views/requests/tokens 560 430 414217
+F03 identical ordered requests 80
+Bi_0.1 V4 gains [('F03', 'E873', 'repair')] fixed base usable 9
+Bi_0.1 F03 A/B in rank order [('BG/BG', 'SPLIT/SPLIT'), ('BG/FIX', 'NEW/NEW'), ('BG/FIX', 'SPLIT/SPLIT'), ('BG/BG', 'SPLIT/SPLIT'), ('BG/FIX', 'SPLIT/SPLIT'), ('FIX/BG', 'SPLIT/SPLIT'), ('FIX/FIX', 'SPLIT/SPLIT'), ('FIX/BG', 'NEW/NEW')]
+Bi_0.1 F03 V4 ranks [2, 8, 1, 3]
+Bi_0.1 true different proxy kinds [('split', 4), ('tied', 3)]
+Bi_0.1 true pairs [(('NEW', 'NEW'), 5), (('NEW', 'SAME'), 1), (('SAME', 'NEW'), 1), (('SPLIT', 'SPLIT'), 18)] NEW by proxy kind [('BG', 5), ('FIX', 2), ('NEW', 1), ('SAME', 4)] unequal priorities by same kind [(True, 2)]
+Bi_0.1 plain different proxy kinds [('decisive', 2), ('split', 3), ('tied', 2)]
+Bi_0.1 plain pairs [(('BG', 'BG'), 1), (('BG', 'NEW'), 1), (('NEW', 'BG'), 1), (('NEW', 'NEW'), 5), (('SAME', 'NEW'), 1), (('SPLIT', 'SPLIT'), 16)] NEW by proxy kind [('BG', 5), ('FIX', 2), ('NEW', 2), ('SAME', 4)] unequal priorities by same kind [(False, 2), (True, 1)]
+Bi_0.1 sham different proxy kinds [('decisive', 1), ('split', 4), ('tied', 2)]
+Bi_0.1 sham pairs [(('BG', 'BG'), 2), (('BG', 'NEW'), 1), (('NEW', 'BG'), 1), (('NEW', 'NEW'), 6), (('SAME', 'NEW'), 1), (('SPLIT', 'SPLIT'), 14)] NEW by proxy kind [('BG', 7), ('FIX', 1), ('NEW', 2), ('SAME', 5)] unequal priorities by same kind [(False, 1), (True, 2)]
+CAP240_0.1 V4 gains [('F03', 'E873', 'repair')] fixed base usable 8
+CAP240_0.1 F03 A/B in rank order [('BG/BG', 'SPLIT/SPLIT'), ('BG/FIX', 'NEW/NEW'), ('BG/FIX', 'SPLIT/SPLIT'), ('BG/BG', 'SPLIT/SPLIT'), ('BG/FIX', 'SPLIT/SPLIT'), ('FIX/BG', 'SPLIT/SPLIT'), ('FIX/FIX', 'SPLIT/SPLIT'), ('FIX/BG', 'NEW/NEW')]
+CAP240_0.1 F03 V4 ranks [2, 8, 1, 3]
+CAP240_0.1 true different proxy kinds [('split', 7), ('tied', 2)]
+CAP240_0.1 true pairs [(('BG', 'BG'), 2), (('NEW', 'NEW'), 3), (('SAME', 'NEW'), 4), (('SPLIT', 'SPLIT'), 22)] NEW by proxy kind [('BG', 6), ('FIX', 2), ('SAME', 2)] unequal priorities by same kind [(True, 4)]
+CAP240_0.1 plain different proxy kinds [('decisive', 3), ('split', 4), ('tied', 2)]
+CAP240_0.1 plain pairs [(('BG', 'BG'), 2), (('BG', 'NEW'), 1), (('NEW', 'BG'), 5), (('NEW', 'NEW'), 9), (('SPLIT', 'SPLIT'), 14)] NEW by proxy kind [('BG', 9), ('FIX', 2), ('NEW', 1), ('SAME', 12)] unequal priorities by same kind [(False, 3), (True, 3)]
+CAP240_0.1 sham different proxy kinds [('decisive', 1), ('split', 8)]
+CAP240_0.1 sham pairs [(('BG', 'BG'), 2), (('BG', 'NEW'), 1), (('NEW', 'BG'), 1), (('NEW', 'NEW'), 9), (('SAME', 'NEW'), 1), (('SPLIT', 'SPLIT'), 17)] NEW by proxy kind [('BG', 15), ('FIX', 1), ('SAME', 5)] unequal priorities by same kind [(False, 1), (True, 2)]

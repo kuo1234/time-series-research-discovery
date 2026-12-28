@@ -4,7 +4,13 @@
 
 [2026-12-24 全線複審與核對程式](review_20261224/README.md)　涵蓋 v4 定位重讀、v5 底圖配對重算、v6 疊圖及格轉框反例。
 
-## REL1｜MULTI1 後的 V1～V4 平行實驗（原機待跑）
+## REL1｜ADD1、U350 歷史重播與四檔 DEV 複審
+
+[審查報告](relation_v1_review/README.md) · [獨立核對程式](relation_v1_review/audit.py) · [核對結果](relation_v1_review/public-check.txt)
+
+維持 LIMITED，保留 M2、母框與 P0。DEV 兩方向補中同一個單點，缺少可評估同框第二件短異常的機會。優先驗證已選格內的 MICRO 與長事件保護，暫不擴大推論。
+
+## REL1｜MULTI1 後的 V1～V4 平行實驗（歷史計畫）
 
 [審查](relation_v1/REVIEW.md) · [執行入口](relation_v1/README.md) · [CPU](relation_v1/CPU.md) · [GPU](relation_v1/GPU.md) · [驗收](relation_v1/ACCEPTANCE.md) · [原型](relation_v1/code/) · [回傳](relation_v1/RETURN.md) · [計畫 ZIP](vlm_rel1_plan.zip)
 
