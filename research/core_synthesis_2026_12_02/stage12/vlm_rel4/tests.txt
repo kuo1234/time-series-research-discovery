@@ -1,0 +1,12 @@
+PASS REL4 plan SHA-256, CRC, 9 member hashes. REL3 release and NIGHT18 input pins checked.
+PASS original check_host on two actual envelopes, both locks. Four real-window exhaustive optima including tie order.
+PASS 870 forward and reverse Q4 slates and decisions; full maps, M2 raw and mask, original anchors, D0 windows and centers, first window, CTX order, payments, W0_M1.
+PASS all 870 view-index digests and double reversals. 844 matching V/L options deduplicated. 46 windows reach the final sample.
+PASS empty-subset interface on real data (no actual zero-payment window). Real window boundary faults at distance 2 rejected/projected, distance 3 accepted.
+PASS shifted coordinates, wrong receipt, invalid length, missing vote, duplicate JSON key, truncated output and disagreement checks.
+PASS 870 fixed native J14 receipts and M2 author F1, empty boxes, normal alerts. No score or mask changes.
+PASS 870 protected optimization records; independent chronological DP for singleton bounds, marginal witnesses and dual bounds checked, zero timeout.
+PASS exact enumeration and second independent product replay, including O/V joint infeasibility, full event identities and per-window long-event edges.
+PASS 671, 810, 39, 39, 24 historical controls; three Full822 V files retain single count but lose an old singleton.
+PASS exploratory site restriction: DP replay, independent MILP on all 43 nontrivial files among 870; remaining files bounded by equal endpoints.
+NOT_RUN rendered image digest, processor resizing, model receipts and independent cohort. Only the pre-render index mapping was tested.

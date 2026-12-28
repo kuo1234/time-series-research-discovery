@@ -79,7 +79,7 @@ def main():
         assert d['truth']==a['truth']==b['truth'] and d['slate']==a['slate']==b['slate']
         source=f'S{names.index(d["source"]):02d}'
         rows=list(fields(a,b['data'],results[k]))
-        rows.append(('sites','post',sites[k]))
+        rows.append(('sites','post',dict(sites[k],opportunity=int(sites[k]['regroup']>a['regression']['original']))))
         for p in panels(d,results[k],seen):
             counts[p,source]+=1
             for group,arm,row in rows:
