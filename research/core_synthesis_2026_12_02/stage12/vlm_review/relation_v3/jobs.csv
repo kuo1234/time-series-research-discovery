@@ -1,0 +1,11 @@
+id,device,depends,task,output
+T,CPU,none,pins manifests and layout tests,freeze.json
+C0,CPU,T,archived REL2 replay only,history.csv
+C1,CPU,T,blind H18 and separate capacity opening,h18_ceiling.csv
+C2,CPU,T,one CTX window opportunity,outer.csv
+C3,CPU,T,one pair ranking opportunity,rank_ceiling.csv
+G1,synthetic_GPU,T,bridge intervention and controls,synthetic.csv
+G2,synthetic_GPU,G1_PASS,repeat and mixed hard negatives,hard.csv
+S,CPU,T,independent feasibility cohort or NOT_RUN,opportunity.csv
+D,fresh_GPU,G2_PASS+C1_PASS+S_PASS,new untouched development cohort or NOT_RUN,natural.csv
+Q,CPU,C0+C1+C2+C3+G1,include G2 S D or explicit status,vlm_rel3_results_v1.zip

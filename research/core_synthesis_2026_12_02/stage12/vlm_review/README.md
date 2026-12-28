@@ -4,6 +4,12 @@
 
 [2026-12-24 全線複審與核對程式](review_20261224/README.md)　涵蓋 v4 定位重讀、v5 底圖配對重算、v6 疊圖及格轉框反例。
 
+## REL3｜同額追加點與獨立事件判斷
+
+[執行入口](relation_v3/README.md) · [CPU](relation_v3/CPU.md) · [GPU](relation_v3/GPU.md) · [驗收與回傳](relation_v3/RETURN.md) · [題庫規格](relation_v3/H18.md) · [計畫 ZIP](vlm_rel3_plan.zip) · [SHA-256](vlm_rel3_plan.zip.sha256)
+
+可先開跑舊資料 CPU 核對和合成反例。先量純 ViT 尚有多少可改選空間，再決定是否擴至新資料。保留所有舊警報與定位。
+
 ## NIGHT17 後的 VLM 研究方向
 
 [從 ViT 漏失定義 VLM 的任務](VLM_AFTER_NIGHT17.md)。先查 D0 之外的可救空間，再測同額候選中對獨立事件和重複背景的判斷。定位、排名與正式警報分開驗收，保留既有 REL2 判定。
