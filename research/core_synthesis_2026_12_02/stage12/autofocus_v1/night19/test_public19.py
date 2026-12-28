@@ -47,6 +47,7 @@ def run(root,only_diag):
         reject(v.statistics,table,col,lambda r:r["comparison"]=="O19")
     reject(v.lineage,"blind_checks","hook_errors",lambda r:r["mode"]=="GPU")
     reject(v.lineage,"blind_checks","rank_changes",lambda r:r["policy"]=="cross_device")
+    reject(v.lineage,"blind_checks","threshold_changes",lambda r:r["policy"]=="normalization")
     reject(v.lineage,"cost","saved",lambda r:r["unit"]=="scale_seconds")
     reject(v.lineage,"cost","repeat",lambda r:r["policy"]=="native")
 

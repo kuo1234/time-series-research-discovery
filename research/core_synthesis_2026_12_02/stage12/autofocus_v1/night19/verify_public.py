@@ -299,9 +299,15 @@ def lineage(t):
         z=frames["scales"][w]
         assert z["images"]==count and z["files"]==n and z["raw_bytes"]==count*10752
         assert z["skipped"]==870-n and set(z["layers"])=={"4","8","12"}
-    assert len(t["blind_checks"])==118
+    assert len(t["blind_checks"])==119
+    control,=[r for r in t["blind_checks"] if r["policy"]=="normalization"]
+    assert audit["normalization"]=="fefc114d1dc8093cc5b1beec557a86d9aa099626cd9c0c59c66ecfcb59f5ee52"
+    assert int(control["files"])==870 and int(control["thresholds"])==870*250
+    assert int(control["points"])==33768217==sum(frames["support"])
+    assert int(control["threshold_changes"])==int(control["subtract_merges"])==0
+    assert int(control["normalized_ties"])-int(control["raw_ties"])==int(control["one_ulp"])==int(control["affected"])==1
     for r in t["blind_checks"]:
-        if r["mode"]!="GPU":
+        if r["policy"]=="replay":
             assert int(r["byte_errors"])==0 and int(r["n"])==N[r["panel"]]
             if r["panel"]=="All870":
                 assert int(r["points"])==sum(frames["support"]) and int(r["abstain"])==frames["support"][0]

@@ -33,6 +33,9 @@ def receipts(report,ledger,pin,name):
     blind=read(H/"blind.json",b.op["s1"])
     gpu=read(H/"gpu.json",blind["gpu"])
     cfg=report.cfg
+    control_pin="fefc114d1dc8093cc5b1beec557a86d9aa099626cd9c0c59c66ecfcb59f5ee52"
+    control=read(H/"curves/control19.json",control_pin)
+    assert control["s0"]==b.op["s0"]
     index_pin=cache19.build(blind["gpu"])
     index=cache19.load(index_pin)
     plan=read(H/"peer_plan.json",index["plan"])
@@ -44,6 +47,7 @@ def receipts(report,ledger,pin,name):
     summary={}
     times=report.tables["cost"]
     checks=report.tables["blind_checks"]
+    checks.append(dict(head("All870","J_RANK",870,"J14","CPU","normalization"),**control["counts"]))
     receipts=[read(H/"receipts"/(k+".json"),gpu["receipts"][k]) for k in b.keys]
     hardware(receipts,gpu,peer,plan,probe,checks,times)
     for w in scene.WIDTHS:
@@ -101,6 +105,7 @@ def receipts(report,ledger,pin,name):
     hashes["frames.json"]=write("frames.json",frames)
     record=dict(s0=b.op["s0"],s1=b.op["s1"],s2=b.pin,gpu=blind["gpu"],d19=DIAG,work=ledger["work"],ledger=pin,
                 cache_index=index_pin,peer_plan=index["plan"],peer_done=index["peer"],peer_probe=plan["probe"],
+                normalization=control_pin,
                 parent=cfg["parent"],plan=cfg["revision"],legacy=cfg["ledger"],method=cfg["method"],
                 counts=dict(files=len(b.keys),arms=40,repeats=len(b.repeat),jobs=len(read(H/"work.json",ledger["work"])["jobs"])),
                 utc=dict(s0=cfg["utc"],gpu=gpu["utc"],s1=blind["utc"],s2=b.op["utc"],ledger=ledger["utc"],report=time.time()),
@@ -109,5 +114,5 @@ def receipts(report,ledger,pin,name):
                 code={path.name:sha(path) for path in (H/n for n in (
                     "alarm19.py","blind19.py","diagnose19.py","freeze19.py","gpu19.py","isolated19.py",
                     "native19.py","open19.py","rank19.py","report19.py","receipts19.py","tests19.py",
-                    "cache19.py","test_cache19.py","scene_host.py","scene_peer.py"))})
+                    "cache19.py","test_cache19.py","scene_host.py","scene_peer.py","control19.py"))})
     print("AUDIT",write("audit.json",record))
