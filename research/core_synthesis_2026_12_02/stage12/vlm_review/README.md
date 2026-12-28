@@ -4,7 +4,13 @@
 
 [2026-12-24 全線複審與核對程式](review_20261224/README.md)　涵蓋 v4 定位重讀、v5 底圖配對重算、v6 疊圖及格轉框反例。
 
-## REL2｜五點精確定位與多峰辨識平行實驗（原機待跑）
+## REL2｜歷史重播、保護敏感度、整框刪除與 CROSSCHECK1
+
+[複審報告](relation_v2_review/README.md) · [獨立核對程式](relation_v2_review/audit.py) · [核對結果](relation_v2_review/public-check.txt)
+
+歷史重播 H_PARTIAL。保留原警報，不放行自動刪框。固定的舊候選與 L61 下已達 4 件單點上限。優先檢查同框多格的候選供給，四視圖 MICRO4 與未見驗證仍待測。
+
+## REL2｜五點精確定位與多峰辨識平行實驗（歷史 CPU 已回傳）
 
 [執行入口](relation_v2/README.md) · [CPU](relation_v2/CPU.md) · [GPU](relation_v2/GPU.md) · [驗收](relation_v2/ACCEPTANCE.md) · [結果回傳](relation_v2/RETURN.md) · [工作表](relation_v2/jobs.csv) · [原型](relation_v2/code/) · [計畫 ZIP](vlm_rel2_plan.zip) · [SHA-256](vlm_rel2_plan.zip.sha256)
 
