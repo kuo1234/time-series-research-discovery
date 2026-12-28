@@ -4,6 +4,12 @@
 
 [2026-12-24 全線複審與核對程式](review_20261224/README.md)　涵蓋 v4 定位重讀、v5 底圖配對重算、v6 疊圖及格轉框反例。
 
+## REL4 位置補查 A–C 複審與自主提案試驗
+
+[詳細審查](relation_v4_position_review/README.md) · [下一輪 CPU 與條件式 GPU 計畫](relation_v4_position_review/NEXT.md) · [獨立核對](relation_v4_position_review/audit.py) · [輸出](relation_v4_position_review/audit.txt) · [盲端原型](relation_v4_position_review/controls.py) · [測試](relation_v4_position_review/test_controls.py)
+
+保留 CTX。先核對兩個換入點夾住原峰的損失、遠點是否必要、同額採納。若有合格新題且 CPU 機會通過，再獨立驗證 VLM 全窗提案。
+
 ## REL4 結案複審與新位置提案
 
 [審查與文獻補正](relation_v4_review/README.md) · [原機 CPU 任務與後續條件](relation_v4_review/NEXT.md) · [獨立核對](relation_v4_review/audit.py) · [輸出](relation_v4_review/audit.txt)

@@ -1,0 +1,58 @@
+Verified 7e650d0498c9858b9d139e95e96216ca6a57e46f 44 members, requests=0, D=NOT_RUN
+Active sources: S17 S18 S19 S20 S22
+Counts below: total, then active sources in that order
+V loss                          169   67    6   33    0   63
+nearest V at 1                  107   15    0   30    0   62
+both sides within 2              73    1    0   20    0   52
+width 3 lower                    72    0    0   20    0   52
+width 3 both normal lower        71    0    0   19    0   52
+outside U                       225  171   14   27    1   12
+far (>2 from O)                 129  114    8    7    0    0
+far individually feasible min    86   71    8    7    0    0
+far individually feasible max   116  101    8    7    0    0
+far in any maximum lower          6    0    1    5    0    0
+far in any maximum upper         72   59    6    7    0    0
+far in safe witness lower        21   13    3    5    0    0
+far in safe witness upper        56   43    6    7    0    0
+required outside U               60   23    3   21    1   12
+V2 proposed outside              23    9    2    4    0    8
+V2 in some safe U optimum        19    8    1    2    0    8
+V2 outside in safe witness       18    7    1    2    0    8
+paid by U_V2                      0    0    0    0    0    0
+S: O                            671  257   38  115    0  261
+S: U                            727  301   41  117    1  267
+S: U_V1                         727  301   41  117    1  267
+S: U_V2                         743  306   42  119    1  275
+S: U_ink2                       732  304   42  117    1  268
+S: U_local2                     738  303   41  117    1  276
+S: U_L2                         740  304   42  117    1  276
+S: U_radius2                    743  306   42  119    1  275
+S: U_uniform2                   728  302   41  117    1  267
+S: U_near2                      768  310   44  133    2  279
+S: U_free1                      784  328   45  131    2  278
+S: full                         796  331   45  139    2  279
+full minus U                     69   30    4   22    1   12
+full minus U_V2                  53   25    3   20    1    4
+full minus U_near2               28   21    1    6    0    0
+full minus U_free1               12    3    0    8    0    1
+O exact/gain/loss/normal/repeat/edges/dense loss 671 0 0 19080 510 0 0
+V exact/gain/loss/normal/repeat/edges/dense loss 560 58 169 19164 550 2 10
+O_V2 exact/gain/loss/normal/repeat/edges/dense loss 601 16 86 19146 513 0 8
+U_V2 exact/gain/loss/normal/repeat/edges/dense loss 560 58 169 19164 550 2 10
+guard_U_V2 exact/gain/loss/normal/repeat/edges/dense loss 606 22 87 19141 515 0 4
+V1 outside/exact outside/normal/coexistent windows 682 2 3677 4110
+V2 outside/exact outside/normal/coexistent windows 2909 23 7457 1259
+radius2 outside/exact outside/normal/coexistent windows 3158 23 7458 1136
+Exploratory cluster bootstrap: file mean [lo hi], equal source [lo hi], outside S17-19
+full minus U 0.08394161 0.01004719 0.28398527 0.23524882 0.00244579 0.51192012 13
+opportunity files                35   13    2    8    1   11
+  SRS 24: E[gap]=2.0146, P(no opportunity)=0.346622, P(>=3 opportunity sources)=0.030788
+  SRS 72: E[gap]=6.0438, P(no opportunity)=0.037630, P(>=3 opportunity sources)=0.341030
+  SRS 96: E[gap]=8.0584, P(no opportunity)=0.011733, P(>=3 opportunity sources)=0.520030
+full minus U_V2 0.06447689 0.00604230 0.24083777 0.19337404 0.00107639 0.43277596 5
+opportunity files                25   11    2    7    1    4
+  SRS 24: E[gap]=1.5474, P(no opportunity)=0.471424, P(>=3 opportunity sources)=0.012720
+  SRS 72: E[gap]=4.6423, P(no opportunity)=0.097543, P(>=3 opportunity sources)=0.184679
+  SRS 96: E[gap]=6.1898, P(no opportunity)=0.042678, P(>=3 opportunity sources)=0.315537
+full minus U_near2 0.03406326 0.00000000 0.15195552 0.09253066 0.00000000 0.21571906 0
+full minus U_free1 0.01459854 0.00000000 0.05995324 0.03417340 0.00000000 0.09476031 1
