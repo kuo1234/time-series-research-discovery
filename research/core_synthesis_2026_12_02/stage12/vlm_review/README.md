@@ -4,6 +4,10 @@
 
 [2026-12-24 全線複審與核對程式](review_20261224/README.md)　涵蓋 v4 定位重讀、v5 底圖配對重算、v6 疊圖及格轉框反例。
 
+## NIGHT17 後的 VLM 研究方向
+
+[從 ViT 漏失定義 VLM 的任務](VLM_AFTER_NIGHT17.md)。先查 D0 之外的可救空間，再測同額候選中對獨立事件和重複背景的判斷。定位、排名與正式警報分開驗收，保留既有 REL2 判定。
+
 ## REL2｜歷史重播、保護敏感度、整框刪除與 CROSSCHECK1
 
 [複審報告](relation_v2_review/README.md) · [獨立核對程式](relation_v2_review/audit.py) · [核對結果](relation_v2_review/public-check.txt)
