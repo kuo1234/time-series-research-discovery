@@ -1,0 +1,8 @@
+id,device,depends,work,receipt
+T0,CPU,none,freeze input versions rules and panel mapping,freeze.json
+D19,CPU,T0,old J14 failure strata and tie attribution,diagnostics.csv
+G19,GPU,T0,cost geometry CLS and blind inference for all 870,frames.json
+R19,CPU,G19,seal eight L12 tracks and two layer replacements,blind.json
+N19,CPU,R19,native scores repeat longest and shortest per source,native.csv
+A19,CPU,R19,independent Bi CAP240 and per event costs,alarm.csv
+Q19,CPU,D19+N19+A19,validate and publish,night19_results_v1.zip
