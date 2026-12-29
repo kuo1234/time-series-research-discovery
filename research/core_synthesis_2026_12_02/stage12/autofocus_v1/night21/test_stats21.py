@@ -6,6 +6,12 @@ import post21
 from stats21 import interval,holm,decision
 
 class Stats(unittest.TestCase):
+    def test_zero_accounting(self):
+        from report21 import accounting
+        for kind in ("fresh","shared"):
+            counts=accounting([{"status":{"old":"legacy","new":kind}}])
+            self.assertEqual(dict(counts),dict(legacy=1,fresh=int(kind=="fresh"),shared=int(kind=="shared")))
+
     def test_current_scales(self):
         from report21 import panel_groups
         ix=np.arange(15)

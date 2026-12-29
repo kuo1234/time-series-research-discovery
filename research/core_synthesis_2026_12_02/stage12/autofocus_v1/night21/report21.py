@@ -272,6 +272,14 @@ def receipt_set(b,book,folder,modules,tables):
         seconds=book["utc"]-book["start"],cpu=cpu,rss_kib=peak,bytes=size))
     return out
 
+def accounting(rank):
+    # Keep the complete schema when a receipt type never occurs.
+    counts=Counter(legacy=0,fresh=0,shared=0)
+    for row in rank:
+        counts.update(row["status"].values())
+    assert set(counts)=={"legacy","fresh","shared"}
+    return counts
+
 def run(pin,name):
     import re,summary21,cost21,witness21
     env()
@@ -288,7 +296,7 @@ def run(pin,name):
     copies=Counter(b.cfg["inputs"][b.keys[i]]["x"] for i in full)
     bins=[dict(idx[k]["bins"],duplicates=int(copies[b.cfg["inputs"][k]["x"]]>1)) for k in b.keys]
     rank=receipt_set(b,ledger,"rank",native21,tables)
-    counts=Counter(v for r in rank for v in r["status"].values())
+    counts=accounting(rank)
     assert counts["legacy"]==40020 and counts["fresh"]+counts["shared"]==12180
     assert sum(len(r["replay"]) for r in rank)==630
     work=load(H/"work.json",ledger["work"])
