@@ -232,7 +232,7 @@ def jobs(t,b):
     assert units.keys()=={r['job'] for r in jobs}
     for r in jobs:
         name=r['job']
-        t['jobs'].append(dict(head('Run',name,'tables' if name=='ZIP' else r['scope'],units[name]),
+        t['jobs'].append(dict(head('Run',name,'tables' if name=='ZIP' else r['scope'].replace(' ','_'),units[name]),
                               completed=units[name],device=r['device'],stage=r['stage']))
 
 def run(pin,name):

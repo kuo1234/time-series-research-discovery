@@ -4,6 +4,17 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import assemble22 as a
 
 class Assemble(unittest.TestCase):
+    def test_jobs_csv(self):
+        import tempfile
+        from collections import defaultdict
+        from types import SimpleNamespace
+        t=defaultdict(list)
+        a.jobs(t,SimpleNamespace(base=a.check.BASE,arms=a.check.NEW))
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)/'jobs.csv'
+            a.report.save(p,t['jobs'])
+            self.assertEqual(len(a.check.parse('jobs',p.read_bytes())),16)
+
     def test_prior_flow(self):
         old={'offers':{'0':[4,7],'70':[80]},'marks':[7,80]}
         payment={'arms':{'O':[4,90],'L0':[7,80]},
