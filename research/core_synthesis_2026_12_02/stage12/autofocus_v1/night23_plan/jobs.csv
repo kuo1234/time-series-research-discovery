@@ -1,0 +1,15 @@
+job,device,depends,scope,output,stop
+P23,CPU,64ef7804,All870,original receipts and axes,fail closed on mismatch
+S0,CPU,P23,all,prediction contracts and seeds,no labels
+X23,CPU,S0,All870,paired C64 CA X64 XA and X23,exact neighbours only
+B23,CPU,X23,All870,sustained support and time placebo,no weight sweep
+L23,CPU,S0,4350_windows,all legal pairs and two offers,require Z30
+D23,CPU,S0,4350_windows,window feasibility funnel and dense pair flags,separate oracle
+G23,GPU,S0,synthetic_and_Tuning48,masked context and refusal,independent pilot only
+S1,CPU,X23+B23+L23+D23,all,blind scores and decisions,freeze G separately if pending
+K23,CPU,S1,Full822,joint and forced strict_window bounds,no case feedback
+S2,CPU,S1,all,replay and input signatures,abort on mismatch
+RANK23,CPU,S2,All870,native NONE and paired clusters,Holm2
+ALARM23,CPU,S2,All870,four cells and equal cost controls,keep M2 on failure
+LOC23,CPU,S2+K23,All870,fixed marks gross changes and costs,keep O on failure
+ZIP23,CPU,RANK23+ALARM23+LOC23,all,28 aggregate tables plus verifier and receipts,missing G explicit
