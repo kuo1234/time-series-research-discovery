@@ -9,7 +9,7 @@ def one(k):
     r=idx[k]
     v=load(OLD/'geometry'/(k+'.json'),r['geometry'])
     o=v['o']
-    f=l.File(r['n'],tuple(sorted(o['starts'])),tuple(sorted(o['marks'])),tuple(v['case']['anchors']))
+    f=l.File(r['n'],tuple(sorted(o['starts'])),tuple(sorted(o['marks'])),tuple(sorted(v['case']['anchors'])))
     z=arrays(JOINT/k/'maps.npz',joint[k]['maps'])
     maps={a:np.stack([z['z21'][i],z['z15'][i]]) for i,a in enumerate(f.starts)}
     assert o['starts']==v['ctx'][:5]
@@ -21,6 +21,8 @@ def one(k):
         bank=arrays(src/(name+'.npz'),rec['out'])
         assert set(bank)=={f't{w}' for w in s.ZOOM}|{f'w{w}_l{j}' for w in s.ZOOM for j in s.LAYERS}
         zoom={w:(bank[f't{w}'],{j:bank[f'w{w}_l{j}'] for j in s.LAYERS}) for w in s.ZOOM}
+        assert (rec['log']['real'],rec['log']['pad'])==(25,7)
+        assert rec['log']['descriptor']==[digest(np.concatenate([zoom[w][1][j] for w in s.ZOOM])) for j in s.LAYERS]
         view,_=s.read(120,zoom,True)
         maps[a]=np.stack([view[tag][a-i:a-i+61] for tag in ('Z21','Z15')])
     assert set(maps)==set(v['ctx'])

@@ -80,7 +80,9 @@ def run(stage):
     allow=[OLD/'render',root]
     if stage=='context':
         allow.append(OLD/'g21')
-    ref=load(OLD/'g21/recipe.json','5d9e28966119a6962e7fe727520aebfcb06afe537371165e2b0a0eb5d9882721')
+    parent=load(OLD/'g21/done.json',cfg['books']['g21'])
+    ref=load(OLD/'g21/recipe.json',parent['recipe'])
+    assert ref['device']==cfg['device'] and ref['index']==cfg['render']
     device=init(allow)
     assert device==cfg['device']
     with g.torch.inference_mode():
