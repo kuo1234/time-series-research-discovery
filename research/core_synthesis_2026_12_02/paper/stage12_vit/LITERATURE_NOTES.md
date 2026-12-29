@@ -2,11 +2,11 @@
 
 [獨立章節](RELATED_WORK.md) · [整合工作稿](MANUSCRIPT.md) · [完整書目](references.bib) · [實驗證據，另編 E 號](EVIDENCE.md)
 
-**範圍：截至 2026-12-26 的主題式文獻回顧。** 目的是界定問題、找出直接先例並提出公平的比較條件。不是系統性回顧或統合分析，不聲稱涵蓋所有工作，也沒有用跨論文的最高報分排列優劣。
+**查核範圍**　2026-12-26 的主題式文獻回顧另於 2026-12-29 補查 TSB-AD 榜單、基準入口及五種實作。目的是界定問題、辨認先例並提出公平的比較條件。涵蓋範圍限於本稿涉及的工作，不作系統性回顧或統合分析。
 
 以 time series anomaly detection 搭配 discord、multi-scale、frozen vision、line plot、patch matching、vision-language、localization、range、point adjustment、VUS-PR 等字詞，追查方法名稱、作者版及參考文獻。優先核對 AAAI、PMLR、NeurIPS、PVLDB、ACM 等發表紀錄、DOI 及作者原文。只作為相鄰技術背景的預測、分類、影像分割與多變量工作，不作單變量偵測的等條件基線。會議版和預印本按同一研究去重，ViT4TS 與 VLM4TS 是同篇論文的兩個階段。
 
-依[整合稿](MANUSCRIPT.md)首次引用排序。共 38 筆研究與 3 筆指定版本軟體。表內 **FT** 表示已在原文檢視與引用相關的段落、圖或定義，並非逐頁審讀或重現實驗。除標出期刊頁碼者，頁次取所連 PDF 的檔案頁序。書目優先按確認的發表年；用作者版查內容時可能與正式版有版面差異。以 arXiv 列示者是本次採用的版本，不代表未獲接收。僅保存書目與自行歸納，不收錄論文 PDF。
+依[整合稿](MANUSCRIPT.md)首次引用排序。共 38 筆研究與 10 筆指定版本軟體或官方網頁。表內 **FT** 表示已在原文檢視與引用相關的段落、圖或定義，並非逐頁審讀或重現實驗。除標出期刊頁碼者，頁次取所連 PDF 的檔案頁序。書目優先按確認的發表年；用作者版查內容時可能與正式版有版面差異。以 arXiv 列示者是本次採用的版本，不代表未獲接收。僅保存書目與自行歸納，不收錄論文 PDF。
 
 |編號|BibTeX 鍵|核讀位置|可支持的敘述及限制|網址|
 |---:|---|---|---|---|
@@ -51,6 +51,13 @@
 |39|`MirEval2025Match`|原始碼 · mir_eval 0.8.2，`util.match_events`，L644–691|將已報時間點與容差內參考點視為二分圖兩側，各點最多配對一次。本文把框與事件相交作為可行邊，另問依真值任選框內點的上限。|[指定版本](https://github.com/mir-evaluation/mir_eval/blob/8db0b3812e2032544c1fc00d02d4256cab043f3d/mir_eval/util.py#L644-L691)|
 |40|`Ledoit2004WellConditioned`|出版者摘要及書目 · 線性收縮|提供樣本共變異數向等方目標收縮的技術先例。M2 固定係數，沒有照搬最適係數估計或其保證。|[DOI](https://doi.org/10.1016/S0047-259X%2803%2900096-4)|
 |41|`Kessy2018Whitening`|FT · 白化的旋轉自由度與 ZCA 對稱逆平方根|支持白化變換的形式。本文先處理共變異數並限制特徵值，尚無單獨證據將增益歸因於此步。|[DOI](https://doi.org/10.1080/00031305.2016.1277159)|
+|42|`TSBAD2026Board`|官方榜單 · 欄位定義|Train Split 與 Online 分列。頁面顯示的兩位小數不作配對檢定。|[固定版本](https://github.com/thedatumorg/TSB-AD/blob/4df77fb55fcf71c530e8a91a38840c72f322506d/docs/static/leaderboard/TSB-AD-updated.html)|
+|43|`TSBAD2026Runner`|原始碼 · 主迴圈及兩類入口|預設 Eva 名冊，先 dropna。半監督方法另收前綴，兩類皆收完整序列。|[固定版本](https://github.com/thedatumorg/TSB-AD/blob/4df77fb55fcf71c530e8a91a38840c72f322506d/benchmark_exp/Run_Detector_U.py)|
+|44|`TSBAD2026MeanRef`|原始碼 · KNN_MeanRef.fit|同序列排除重疊，比較近鄰距離與鄰居平均形狀之殘差。|[固定版本](https://github.com/thedatumorg/TSB-AD/blob/4df77fb55fcf71c530e8a91a38840c72f322506d/TSB_AD/models/KNN_MeanRef.py)|
+|45|`TSBAD2026DualRef`|原始碼 · score_uni 與 point_curve|單變量版同用正常前綴和全序列，另有逐點偏離曲線。|[固定版本](https://github.com/thedatumorg/TSB-AD/blob/4df77fb55fcf71c530e8a91a38840c72f322506d/TSB_AD/models/DualRefKNN.py)|
+|46|`TSBAD2026DR`|原始碼 · profile、knn_dist、drknn_score|兩個參考庫的排除規則、鄰居順位與前綴殘差。|[固定版本](https://github.com/thedatumorg/TSB-AD/blob/4df77fb55fcf71c530e8a91a38840c72f322506d/TSB_AD/models/DRkNN.py)|
+|47|`TSBAD2026Geom`|原始碼 · run_MSGeomAD_raw|五類分數經標準化與裁剪後合併。多通道設計不能單獨識別機制。|[固定版本](https://github.com/thedatumorg/TSB-AD/blob/4df77fb55fcf71c530e8a91a38840c72f322506d/TSB_AD/models/MSGeomAD.py)|
+|48|`TSBAD2026VETime`|原始碼 · VETIME.forward、_predict_u|榜單接入版的時序編碼與多起點排名中位數，和 [22] 的論文比較名冊分開。|[固定版本](https://github.com/thedatumorg/TSB-AD/blob/4df77fb55fcf71c530e8a91a38840c72f322506d/TSB_AD/models/VETime.py)|
 
 [20]、[21] 對應同一項研究。[39] 只作匹配先例，本文未使用該套件計分。可按[實作核對表](BASELINE_PROVENANCE.md)回查版本與細節。
 
@@ -88,3 +95,7 @@
 2. 依最終論文範圍補最接近的同期研究及同協議基線。若只交 ViT 稿，保留下游任務背景，不將跨線假說寫成結果。個別檢查點的模型卡、資料使用條款和實作版本由方法與重現附錄處理。
 3. 第 2 章的「同圖數對照」「局部修正上限」「逐來源敏感度」是從文獻差異引出的比較原則，不是聲稱某篇論文做過這些實驗。保留原文與本文推論的界線。
 4. 送交前按指定格式用 BibTeX 鍵統一編排整篇引用。增刪文獻時同步更新獨立章、合稿、書目和本表；研究工作稿內的 E 編號和私有核稿資訊不隨盲審稿送出。
+
+## 基準版本
+
+[42]–[48] 以官方庫為發行來源。各實作的原作者及提交連結見[查核附記](benchmark_20261229/README.md)。[22] 的論文實驗設定與 [48] 的官方接入版分開引用。外部數字僅供規劃，正文只引用公開方法和協議。

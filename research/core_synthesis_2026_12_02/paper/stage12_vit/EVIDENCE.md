@@ -1,6 +1,6 @@
 # Stage 12｜論文主張與證據索引
 
-2026-12-26 版。這是實驗來源表，不是相關研究的文獻表。[ViT 章節稿 v3.8](MANUSCRIPT.md) 只採 E1–E8 與其封存子項。E9 終版已另行登記，尚未納入正文。各連結固定在審查快照，避免將之後的實驗誤植到舊表。
+2026-12-29 版。這是實驗來源表，不是相關研究的文獻表。[ViT 章節稿 v3.9](MANUSCRIPT.md) 只採 E1–E8 與其封存子項。E9 終版已另行登記，尚未納入正文。各連結固定在審查快照，避免將之後的實驗誤植到舊表。
 
 v3.8 的[研究貢獻與文獻對照](CONTRIBUTIONS.md)未引入新實驗。第 V-F、VI-A 節的名額上限與漏失分解直接取自 E2e 的 `dense.csv`，選峰交換取自 `peak_swap.csv`；表 IV 的多峰對照另依 E6、E6e、E6h。兩種名額不可混用。匿名表的計數不能證明不同批次的框界逐點一致。
 
@@ -116,6 +116,7 @@ python3 -I check_subgroups.py /path/to/vit_parallel2_results.zip
 |ID|固定來源|使用位置及限制|
 |---|---|---|
 |E2e|[E2 CPU 封存](https://github.com/kuo1234/time-series-research-discovery/releases/tag/s12-m2-n0-cpu-v1) 的 `protocol.json`、`decision.json`、`decision.csv`、`direct_pairs.csv`、`alarms.csv.gz`、`dense.csv`、`peak_swap.csv`、`code/replay.py`、`code/finish.py`|§V-A、B、D、F、H 及 §VI-A，附錄 D.1、D.2。[F1 表](tables/f1_controls.csv)取來源等權、M2 減 N0、未合併、固定 0.1 及來源擇優。Bi 為預列比較，CAP240 為診斷。[交換主峰](tables/peak_controls.csv)取 Bi、0.1、所有來源、短事件，`method` 決定框，`peak_source` 決定原分。上限僅依真值計算。|
+|E2f|沿用 E2e。[表 D.2 四列](tables/peak_controls.csv)及[差值分解](tables/peak_decomposition.csv)，執行 `python3 -IB check_peak_decomposition.py`|v3.9 §VI-A、§VII-A、附錄 D.2。Bi、α = 0.1、同檔、每框一點。以同批對角的淨差分解上限及差距，再交換次序核算兩條路徑。只作事後計數，未新增實驗、顯著性檢定或事件身分歸因。|
 |E6h|[第二批終版](https://github.com/kuo1234/time-series-research-discovery/tree/12a9a3d6187bbf328722472140374dacb7dc0895/research/core_synthesis_2026_12_02/stage12/autofocus_v1/vit_parallel2) 的 `stats/paired.csv`、`stats/counts.csv` 與封存包的 `plan/RETURN.md`|§V-A、§VI-A、B 及附錄 D.3。[定位配對](tables/position_controls.csv)取 U350 的 `loc_S`、`loc_one`、`loc_pair`、`loc_normal`，按右減左計差。短率區間由原比例轉百分點，正常峰取計數差 `delta_num`。只有 A → C 是原定定位主比較。Other327 的短命中率差下界為零。|
 
 - **E1、E1a。** §IV-A、B 的繪圖與讀出取 `run350/` 的 `run.sh`、`code/eng.py:raster`、`code/af350.py:encode`、`code/official.py:build,check,judge`、`code/readout.py:mx`。`official.py` 在清單中的 SHA-256 為 `e18c8df52059e19c417f47f150fa386b0c27a643e08ee07fcb98a3ae4a07123b`。正式入口是 `M2`，`DEEP=False`。`AF`、`AF_equal` 做中位數截斷，`B0`、`TTA`、`LEN` 直接取單一尺度曲線。表 II 後的來源等權及檔長分組均值沿用 E1 歷史摘要。
@@ -174,6 +175,11 @@ CAPACITY01 的兩個 16 件差額仍待[同保短長事件與重播補查](CONTR
 - **BDT01.1**　`bdt01_erratum_v1.zip` SHA-256 為 `740868a516dcbf1b4760f97df023af31f67778384e47018ec4f6e5897d825f42`。取代舊包隨機表 R-POS、R-ALT 的 `unpermutable`。U350 為 960、955，U279 為 843、839。與原封存 600 列逐格核對，僅該欄 400 格更動。舊包及其核對器仍保留作歷史重現，研究判定不變。
 - **MIX10 原機**　`mix10_v1.zip` SHA-256 為 `48e136b812aae0e347ba97d722d69842b6d3935f067c33601c99f02783232b3c`。E6 已曝光 10 檔、8 來源，沒有單點。兩輪共 166 列可核公開算術。固定同檔 K 共 184 點，D 短 / 長 37 / 28，第二輪 GAIN 39 / 28、TWO 40 / 29。原機均報舊短長零損、正常中心 63。第二輪看過第一輪，TWO 為探索。原機只保舊錨最多換 10 點，原封存未含補洞上限。[後續原機回覆](https://github.com/kuo1234/time-series-research-discovery/pull/131#issuecomment-8099469800)已提供容量彙總。依[交接清單](mix10/REAL_CPU_HANDOFF.md)完成[真實資料重播與事後反證](mix10/real_cpu/README.md)，僅供開發，不升入主表。
 - **MIX10 雲端**　[規則](mix10/PLAN.md) · [預測封存](mix10/results/sealed.json) · [研究附記](mix10/README.md) · [數表](mix10/TABLES.md)。另建十題視覺分數與幾何代理，固定 K 共 147 點。只用於反證、實作核對和選擇後續原機測試。與原機實測、未見確認及論文主表分開。
+
+## v3.9 研究附記，排除於論文成績之外
+
+- [基準查核](benchmark_20261229/README.md)及[固定版本與 SHA-256](benchmark_20261229/sources.csv)以 2026-12-28 的 TSB-AD 發行快照與已封存的 NIGHT14、16、20、21 為準。對照 350 檔的公開結果與本地彙總，尚缺可匹配的逐檔核驗。僅正文 [42]–[48] 的協議和技術說明採自該次查核。不得用外部均值或 J14 更換主表、推定官方名次或引用為未見結果。
+- [研究路線](ROADMAP_v3.9.md)將後續排名、固定警報及有限修正分開。NIGHT22 與 REL7 待回報。未收案、停線、資料不足三者均不能填成零。正文表格仍限 E1–E8 與子項。
 
 ## 等待證據，不放入摘要或主表
 

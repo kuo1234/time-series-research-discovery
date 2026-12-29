@@ -50,6 +50,8 @@ VETime 從另一方向處理時間對齊。該方法將序列折疊成影像，�
 
 視覺語言模型（vision-language model, VLM）可以直接搜尋異常，也可以在上游偵測器提出候選後再判讀。VisualTimeAnomaly 將評估區分為點異常、區間異常與變量層級異常，並納入不規則取樣 [23]。對於同一張圖，判斷是否存在異常、指出發生時間及辨認涉及的變量，分別需要不同的輸出。尤其在不規則取樣下，相同的樣本索引差未必對應相同的實際時間差。
 
+同一個「定位」問題可以要求模型回傳新區間、從既有區間選一點，或決定是否保留原點。若原始分數和警報集合固定，後兩種操作的評估單位應是事件是否被指定位置命中。
+
 在候選覆核方面，He 等人的 VLM4TS 同時提供整段序列的圖像與 ViT4TS 提出的文字區間，請模型確認或拒絕候選，也允許補提漏掉的區間 [1]。允許全域搜尋與限定在原候選附近調整，代表兩種不同的召回條件。若所有可選位置都落在事件之外，局部修正即使每次都做出最佳選擇，也無法找回該事件。反之，允許新增候選時，則須同時計入多找回的事件、額外誤報及檢查成本。
 
 不同研究對模型適應的要求也不相同。MLLM4TS 將多通道折線圖納入多模態架構，保留部分網路權重並調整位置嵌入與層正規化參數 [24]。ViTs 則針對長度不同的服務指標序列縮放圖像，並利用生成的圖文對分階段訓練模型 [25]。前者處理跨通道資訊，後者處理變長輸入。兩者都不能直接當作未調整權重、只改提示內容的對照。
@@ -167,3 +169,17 @@ Sørbø 與 Ruocco 討論了事件長度和時間容差如何影響評估，其�
 [40] O. Ledoit and M. Wolf, “A well-conditioned estimator for large-dimensional covariance matrices,” *Journal of Multivariate Analysis*, vol. 88, no. 2, pp. 365–411, 2004, doi: 10.1016/S0047-259X(03)00096-4.
 
 [41] A. Kessy, A. Lewin, and K. Strimmer, “Optimal whitening and decorrelation,” *The American Statistician*, vol. 72, no. 4, pp. 309–314, 2018, doi: 10.1080/00031305.2016.1277159.
+
+[42] The DATUM Lab, “TSB-AD leaderboard and evaluation tracks, TSB-AD, revision 4df77fb5.” GitHub, 2026. Accessed: Dec. 29, 2026. [Online]. Available: <https://github.com/thedatumorg/TSB-AD/blob/4df77fb55fcf71c530e8a91a38840c72f322506d/docs/static/leaderboard/TSB-AD-updated.html>
+
+[43] The DATUM Lab, “Univariate benchmark runner, TSB-AD, revision 4df77fb5.” GitHub, 2026. Accessed: Dec. 29, 2026. [Online]. Available: <https://github.com/thedatumorg/TSB-AD/blob/4df77fb55fcf71c530e8a91a38840c72f322506d/benchmark_exp/Run_Detector_U.py>
+
+[44] The DATUM Lab, “KNN-MeanRef implementation, TSB-AD, revision 4df77fb5.” GitHub, 2026. Accessed: Dec. 29, 2026. [Online]. Available: <https://github.com/thedatumorg/TSB-AD/blob/4df77fb55fcf71c530e8a91a38840c72f322506d/TSB_AD/models/KNN_MeanRef.py>
+
+[45] The DATUM Lab, “DualRefKNN implementation, TSB-AD, revision 4df77fb5.” GitHub, 2026. Accessed: Dec. 29, 2026. [Online]. Available: <https://github.com/thedatumorg/TSB-AD/blob/4df77fb55fcf71c530e8a91a38840c72f322506d/TSB_AD/models/DualRefKNN.py>
+
+[46] The DATUM Lab, “DR-kNN implementation, TSB-AD, revision 4df77fb5.” GitHub, 2026. Accessed: Dec. 29, 2026. [Online]. Available: <https://github.com/thedatumorg/TSB-AD/blob/4df77fb55fcf71c530e8a91a38840c72f322506d/TSB_AD/models/DRkNN.py>
+
+[47] The DATUM Lab, “MSGeomAD implementation, TSB-AD, revision 4df77fb5.” GitHub, 2026. Accessed: Dec. 29, 2026. [Online]. Available: <https://github.com/thedatumorg/TSB-AD/blob/4df77fb55fcf71c530e8a91a38840c72f322506d/TSB_AD/models/MSGeomAD.py>
+
+[48] The DATUM Lab, “VETime univariate inference implementation, TSB-AD, revision 4df77fb5.” GitHub, 2026. Accessed: Dec. 29, 2026. [Online]. Available: <https://github.com/thedatumorg/TSB-AD/blob/4df77fb55fcf71c530e8a91a38840c72f322506d/TSB_AD/models/VETime.py>
