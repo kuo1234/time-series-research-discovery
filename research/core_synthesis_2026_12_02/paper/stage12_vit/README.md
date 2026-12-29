@@ -16,6 +16,8 @@
 
 ## 接手說明（2026-12-29）
 
+**全量核稿**　先讀 [870 檔結果及來源區間](benchmark_20261229/README.md)與[單檔自參照原則](ROADMAP_v3.9.md)。保留既有凍結 CLIP，不新增預訓練、微調、標記或已知正常前綴。
+
 **v3.9 維護方向**　以凍結 ViT 獨立成稿。[投稿路線及 VLM 停止條件](ROADMAP_v3.9.md) · [TSB-AD-U 榜單查核](benchmark_20261229/README.md) · [來源差距圖](benchmark_20261229/contributions.svg)。先讀附錄 D.2、§V-J 及 §VII-F。後續 ViT、VLM 工單沿原規約進行，本文不等待生成式覆核。Word 快照維持原版本。
 
 - [E2f](EVIDENCE.md) 由 E2e 封存數字核算固定框交換的兩種次序和容量差。[表格](tables/peak_decomposition.csv)與[檢查](check_peak_decomposition.py)支援 U350 和 U279，沒有增加主檢定。

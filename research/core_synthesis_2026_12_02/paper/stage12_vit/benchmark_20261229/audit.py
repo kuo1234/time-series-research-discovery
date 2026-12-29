@@ -48,7 +48,7 @@ def files(cache, download):
             raw = path.read_bytes()
             check(sha256(raw).hexdigest()==r['sha256'], 'digest', k)
             data[k] = raw.decode('utf-8-sig')
-    check(len(data)==33, 'inventory')
+    check(len(data)==36, 'inventory')
     return data
 
 
@@ -169,15 +169,76 @@ def public_pairs(d):
             min(omit),max(omit),fsum(max(x,0) for x in delta)/350,fsum(min(x,0) for x in delta)/350)]
 
 
+def full_results(d):
+    """Audit the full data independently of the 350-file external comparison."""
+    sizes={'All870':870,'Full822':822,'U350':350,'New472':472,'Tuning48':48}
+    rows=csvrows(d['local/night21-ranking.csv'])
+    rank={panel:{} for panel in sizes}
+    for r in rows:
+        panel=r['panel']
+        if panel not in sizes or (r['mode'],r['policy'],r['reference'])!=('NONE','native','absolute'):
+            continue
+        check(int(r['n'])==sizes[panel] and r['status']=='OK' and r['missing']=='0',panel)
+        check(r['arm'] not in rank[panel],r['arm'])
+        rank[panel][r['arm']]=float(r['VUS-PR'])
+    for group in rank.values():
+        check(len(group)==60 and group.keys()==rank['All870'].keys(),'60 arms')
+    for arm in rank['All870']:
+        total={p:sizes[p]*rank[p][arm] for p in sizes}
+        check(abs(total['All870']-total['Full822']-total['Tuning48'])<1e-9,arm)
+        check(abs(total['Full822']-total['New472']-total['U350'])<1e-9,arm)
+    values=defaultdict(list)
+    for r in csvrows(d['local/rank_values.csv']):
+        if r['metric']=='VUS-PR' and r['arm'] in ('J14','M2') and r['mode']=='NONE':
+            check(r['status']=='OK' and r['missing']=='0' and r['reference']=='absolute',r)
+            values[r['panel'],r['arm']].append(float(r['value']))
+    panels={'U350':['U350'],'New472':['New472'],'Tuning48':['Tuning48'],
+            'Full822':['U350','New472'],'All870':['U350','New472','Tuning48']}
+    pairs=csvrows(d['local/paired.csv'])
+    counts={}
+    for p,n in sizes.items():
+        for a in ('M2','J14'):
+            v=[x for s in panels[p] for x in values[s,a]]
+            check(len(v)==n and abs(fmean(v)-rank[p][a])<1e-12,p,a)
+        q,=[r for r in pairs if (r['panel'],r['arm'],r['reference'],r['metric'],r['mode'],r['policy'])==
+            (p,'J14','M2','VUS-PR','NONE','native')]
+        check(q['status']=='OK' and q['missing']=='0' and int(q['n'])==n,q)
+        delta=rank[p]['J14']-rank[p]['M2']
+        check(abs(float(q['delta'])-delta)<1e-12,q)
+        w,l=int(q['wins']),int(q['losses'])
+        check(w>=0 and l>=0 and w+l<=n,q)
+        counts[p]=[w,n-w-l,l]
+        best=max(rank[p],key=rank[p].get)
+        yield [p,str(n),*[f'{x:.9f}' for x in (rank[p]['M2'],rank[p]['J14'],delta,
+                        float(q['lo']),float(q['hi']))],*map(str,counts[p]),best,f'{rank[p][best]:.9f}']
+    for p in ('Full822','All870'):
+        check(counts[p]==[sum(counts[i][j] for i in panels[p]) for j in range(3)],p)
+    tr=csvrows(d['local/trigger.csv'])
+    for arm,kind,expected in [('R20','normal',(15847,88875)),('R20','long',(1797,11039)),
+                              ('R_BREAK','normal',(6244,88875)),('R_BREAK','long',(488,11039))]:
+        q,=[r for r in tr if (r['panel'],r['arm'],r['kind'],r['policy'],r['quintile'])==
+            ('All870',arm,kind,'60','4')]
+        check(q['status']=='OK' and q['suppressed']=='0' and
+              (int(q['triggered']),int(q['trusted']))==expected,q)
+    check(round(rank['All870']['R20'],6)==0.667793,'R20')
+
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('cache',type=Path)
     ap.add_argument('--fetch',action='store_true',help='Fetch missing pinned public files with curl')
     ap.add_argument('--print-table',action='store_true')
     ap.add_argument('--print-pairs',action='store_true')
+    ap.add_argument('--print-full',action='store_true')
     args=ap.parse_args()
     d=files(args.cache,args.fetch)
     result=build(d)
+    full=[['panel','n','M2','J14','delta','lo','hi','wins','ties','losses','max_arm','max_descriptive']]+list(full_results(d))
+    if args.print_full:
+        csv.writer(sys.stdout,lineterminator='\n').writerows(full)
+        return
+    with (ROOT/'all_panels.csv').open() as f:
+        check(list(csv.reader(f))==full,'all_panels.csv drift')
     pairs=list(public_pairs(d))
     if args.print_pairs:
         csv.writer(sys.stdout,lineterminator='\n').writerows(pairs)
@@ -201,7 +262,7 @@ def main():
         line=f'|{a} − {b}|{float(delta):+.6f}|'+ '／'.join(rest[:3])+'|'+'／'.join(rest[3:6])+'|'
         line+=f'{float(rest[6]):+.6f} 到 {float(rest[7]):+.6f}|'.replace('-','−')
         check(doc.count(line)==1,line,'paired table')
-    print('PASS 33 pinned inputs, four rosters, 12 external methods, 2 local references')
+    print('PASS 36 pinned inputs, 60 local arms, 870 files, four rosters, 12 external methods, 2 local references')
 
 
 if __name__=='__main__':
