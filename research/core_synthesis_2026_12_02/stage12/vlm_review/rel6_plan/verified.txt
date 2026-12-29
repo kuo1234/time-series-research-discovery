@@ -1,0 +1,173 @@
+night21_results_v1 2b9fe4e48bb1a7b70c188cef5d061a8bf29c443fcd20ce2662e336e4fd164cf9 316 hashes OK
+vlm_format_marker_review_v1 d8b5477646bb6d5f0582389b65f89a864441accc34a9d0fd44835bca6695a19e 17 hashes OK
+vlm_rel5_visual_review_v1 83f6dc52692f508d09e8b5ca3df32479615e31619af3d3929c71eea28ece1769 39 hashes OK
+
+VLM: fixed field and answer transitions
+old orig valid, exact, new exact 10 7 33 g/l 28 2 exact two-sided 8.67992639541626e-07 minimum prior-valid status changes 2
+plain orig valid, exact, new exact 52 43 52 g/l 11 2 exact two-sided 0.0224609375 minimum prior-valid status changes 3
+json orig valid, exact, new exact 57 51 50 g/l 4 5 exact two-sided 1 minimum prior-valid status changes 5
+A both small,large 79 96 g/l 22 5
+C both small,large 78 100 g/l 28 6
+Holm C 0.00039025116711854935 A 0.0015137195587158203
+one bases 115 120 symbols 235 240 output_same/reversed 0 0
+same bases 33 60 symbols 207 240 output_same/reversed 87 0
+different bases 48 60 symbols 221 240 output_same/reversed 7 6
+1 row L/R error 8 11 of 240
+2 row L/R error 18 71 of 480
+
+REL5 technical/capacity, no model outcomes on real data
+A valid/correct, ceiling if only invalid repaired 85 63 98
+B valid/correct, ceiling if only invalid repaired 4 4 120
+C valid/correct, ceiling if only invalid repaired 55 28 93
+Z valid/correct, ceiling if only invalid repaired 60 29 89
+O gain by source [0, 0, 0] one two no61 410 410 410
+K gain by source [20, 3, 2] one two no61 435 435 467
+KE gain by source [24, 4, 2] one two no61 440 440 473
+slot gain by source [10, 0, 0] one two no61 420 420 420
+slotZ gain by source [10, 1, 0] one two no61 421 421 422
+freeD gain by source [15, 4, 0] one two no61 429 429 439
+full gain by source [33, 5, 9] one two no61 456 457 510
+Hplus gain by source [29, 4, 2] one two no61 444 445 478
+O edits, single, +,-, unsafe 0 410 0 0 0
+Vslot edits, single, +,-, unsafe 79 383 17 44 24
+V5 edits, single, +,-, unsafe 85 378 17 49 25
+INKslot edits, single, +,-, unsafe 0 410 0 0 0
+LATE edits, single, +,-, unsafe 125 352 13 71 29
+HASH edits, single, +,-, unsafe 112 371 16 55 29
+
+NIGHT21 from source totals
+U350 n, sources, J14, gap to .70 350 23 0.6948496263364365 1.8026307822471779
+P21 0.3745727202424047 vs J -0.32027690609403175 -0.39763314083175433 -0.22456067797788307 sources +/- 4 19
+T21 0.4315140683518576 vs J -0.26333555798457897 -0.3384283101358206 -0.16728448719339722 sources +/- 3 20
+New472 n, sources, J14, gap to .70 472 4 0.6465809856006403 25.213774796497773
+P21 0.3236088647385272 vs J -0.322972120862113 -0.35264029501632166 -0.25757047021632484 sources +/- 1 3
+T21 0.2895195696831107 vs J -0.3570614159175295 -0.39581769372758163 -0.2703764890900897 sources +/- 0 4
+Full822 n, sources, J14, gap to .70 822 23 0.6671333265465388 27.016405578745093
+P21 0.34530880321341423 vs J -0.32182452333312467 -0.3637006174643721 -0.23000619863180036 sources +/- 4 19
+T21 0.3499795143717499 vs J -0.31715381217478905 -0.3638063804163959 -0.1777924707918746 sources +/- 3 20
+new scores [('T21_POOL', 0.410672), ('T21', 0.34998), ('P21', 0.345309), ('T21_MIS', 0.344472), ('T21_ONE', 0.339119), ('T21_8', 0.33554), ('P21_60', 0.318862), ('T21_60', 0.313966), ('P21_ONE', 0.311978), ('T21_12', 0.290557), ('P21_MIS', 0.288612), ('P21_POOL', 0.259065), ('P21_8', 0.246914), ('P21_12', 0.13897)]
+J14 two largest deficits (anonymous group,n,gap) [(20, 222, 40.3180308402319), (21, 106, 8.046066861863665)]
+
+Leave-source-out accounting (do not use source for routing)
+NoUCR excluded group n/avg/gap 222 0.5183872484674237 40.31803084023193 U350 70 0.5693389262864319 9.146275159949766 rest 0.49492265999814355
+NoYAHOO excluded group n/avg/gap 254 0.7752258535200757 -19.10736679409925 U350 30 0.8357755087989409 -4.073265263968228 rest 0.7671165246880848
+large 125 0.352379856470841 43.45251794114486 #target files 3
+middle 424 0.6949662639555927 2.1343040828286504 #target files 28
+small 273 0.7680235034623754 -18.570416445228496 #target files 94
+
+Alarm macro by source, independent arithmetic
+Bi 0.1 M2 0.519569 3233197 2774242 2122
+Bi 0.1 J14 0.520254 3236953 2778304 2071
+Bi 0.1 P21 0.386215 3078630 2665658 4460
+Bi 0.1 T21 0.422825 2999585 2592645 3504
+Bi points M2 0.519569 3233197 2774242 2122
+Bi points J14 0.516102 3233197 2774306 2115
+Bi points P21 0.377323 3233197 2807478 5122
+Bi points T21 0.418939 3233197 2818808 3914
+Bi boxes_points M2 0.519569 3233197 2774242 2122
+Bi boxes_points J14 0.516725 3233197 2774185 2122
+Bi boxes_points P21 0.515517 3233197 2778831 2249
+Bi boxes_points T21 0.513846 3233197 2775494 2251
+CAP240 0.1 M2 0.547657 3162552 2588769 6083
+CAP240 0.1 J14 0.551364 3182020 2608318 6089
+CAP240 0.1 P21 0.40315 2894563 2433263 11428
+CAP240 0.1 T21 0.416706 2982391 2528305 8472
+CAP240 points M2 0.547657 3162552 2588769 6083
+CAP240 points J14 0.54561 3162552 2589158 6118
+CAP240 points P21 0.389533 3162552 2678363 13615
+CAP240 points T21 0.404682 3162552 2687447 9157
+CAP240 boxes_points M2 0.547657 3162552 2588769 6083
+CAP240 boxes_points J14 0.545242 3162552 2588928 6086
+CAP240 boxes_points P21 0.542507 3162552 2587784 6196
+CAP240 boxes_points T21 0.537811 3162552 2589043 6220
+
+Support and exact leftmost peak geometry
+J14 flat-point fraction 0.2453770215066412 budget,selected,exact,within1 66011 66011 511 1025 long paid/kept 86664 86664
+P21 flat-point fraction 0.9999573723030681 budget,selected,exact,within1 66011 66011 457 1012 long paid/kept 49954 25033
+T21 flat-point fraction 0.9999784480966368 budget,selected,exact,within1 66011 66011 178 478 long paid/kept 63992 33487
+60 possible first maxima: [10, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48] [10, 14, 18, 22, 26, 30, 34, 38, 42, 46] overlap [10]
+240 possible first maxima: [40, 48, 64, 80, 96, 112, 128, 144, 160, 176, 192] [40, 56, 72, 88, 104, 120, 136, 152, 168, 184] overlap [40]
+960 possible first maxima: [160, 192, 256, 320, 384, 448, 512, 576, 640, 704, 768] [160, 224, 288, 352, 416, 480, 544, 608, 672, 736] overlap [160]
+P21 base same argmax,base-column transitions,exact,single frames 126 0 0 12
+P21 aligned same argmax,base-column transitions,exact,single frames 3 98 2 12
+P21 wrong same argmax,base-column transitions,exact,single frames 86 40 1 12
+T21 base same argmax,base-column transitions,exact,single frames 126 0 2 12
+T21 aligned same argmax,base-column transitions,exact,single frames 5 79 3 12
+T21 wrong same argmax,base-column transitions,exact,single frames 55 71 0 12
+
+Location and oracle
+Z0 Z21 single, gain, loss, lost2-60, lost61+, normal,repeat_global 675 32 28 7 0 19079 509
+net by anonymous source, sorted [-14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 15]
+offered,feasible,paid_exact,donated 69 38 32 28
+Z0 Z15 single, gain, loss, lost2-60, lost61+, normal,repeat_global 681 33 23 13 0 19081 506
+Z0 Z30 single, gain, loss, lost2-60, lost61+, normal,repeat_global 667 26 30 12 0 19097 505
+Z0 Z60 single, gain, loss, lost2-60, lost61+, normal,repeat_global 633 1 39 11 0 19134 502
+Z1 P21 single, gain, loss, lost2-60, lost61+, normal,repeat_global 629 60 102 29 20 19126 511
+old46 free source vs file ceiling 0.687516237765929 0.7342643840646819
+old46 long source vs file ceiling 0.6582966874995667 0.7230734511571453
+old46 all source vs file ceiling 0.6402384913793646 0.7049543024227914
+old46 cost source vs file ceiling 0.6395838247918469 0.6680593330159962
+add_main free source vs file ceiling 0.6879331922156333 0.7437599775067065
+add_main long source vs file ceiling 0.6584512107991011 0.7318648672487206
+add_main all source vs file ceiling 0.6402384913793646 0.7098960218444627
+add_main cost source vs file ceiling 0.6395838247918469 0.6682429288339351
+add_MIS free source vs file ceiling 0.687758796763531 0.7398511561981015
+add_MIS long source vs file ceiling 0.6582966874995667 0.7279136271084927
+add_MIS all source vs file ceiling 0.6402384913793646 0.7078992981894481
+add_MIS cost source vs file ceiling 0.6395838247918469 0.6683624110794693
+
+Pair inversion fractions, not VUS-PR. Near a positive of any type, not necessarily the paired positive.
+P21 top1 exits below/tied 244880.0 647.0 total split slots upper bound 8083
+P21 near 1 305863453 0.443774 0.35332 -3747031 -51586153
+P21 near 2 119839648 0.278138 0.327473 -268924 12093501
+P21 near 3 6043889368 0.288761 0.324954 -21628362 459114732
+P21 far 1 2286049 0.071528 0.218656 4979 667707
+P21 far 2 802226807 0.04346 0.14117 -289080 157059879
+P21 far 3 189290896278 0.136075 0.29139 -1810329032 60609818276
+T21 top1 exits below/tied 228131.0 1309.0 total split slots upper bound 9776
+T21 near 1 305863453 0.443774 0.47207 -252616 17561899
+T21 near 2 119839648 0.278138 0.407968 105082 31012471
+T21 near 3 6043889368 0.288761 0.331414 -14000321 529575185
+T21 far 1 2286049 0.071528 0.22103 2327 681211
+T21 far 2 802226807 0.04346 0.137693 -361516 151553116
+T21 far 3 189290896278 0.136075 0.236695 -1188583964 39281270091
+
+New cross-check: legal opportunities by source and joint attainable maxima
+group, O, visible miss, offered, feasible, gained, donated, guarded max for offers/score/geometry/ten/expanded/four
+17 257 237 46 35 29 14 [273, 285, 287, 340, 340, 271]
+REL5 matching O aggregate, files/k/single/short2/long/normal/repeat [18, 450, 257, 88, 0, 105, 0]
+18 38 19 5 3 3 0 [41, 42, 42, 48, 48, 39]
+REL5 matching O aggregate, files/k/single/short2/long/normal/repeat [2, 50, 38, 2, 0, 10, 0]
+19 115 30 6 0 0 0 [115, 118, 120, 141, 141, 121]
+REL5 matching O aggregate, files/k/single/short2/long/normal/repeat [13, 325, 115, 22, 0, 165, 23]
+20 0 2 0 0 0 0 [0, 0, 0, 2, 2, 1]
+22 261 18 12 0 0 14 [261, 261, 262, 307, 313, 282]
+guarded totals [690, 706, 711, 838, 844, 714] sources with potential gains [2, 3, 4, 5, 5, 5]
+Z21 sources with feasible true proposals ['17', '18']
+Z21 donor random expectation/best, reselect best 647.257142857143 687 689
+Z15 sources with feasible true proposals ['17', '18']
+Z15 donor random expectation/best, reselect best 657.2404761904764 690 691
+Maximum positions strictly above q95 in 61 points 3
+
+Does schema change valid answers? base counts: n, valid before/after, correct before/after
+old A 12 1 12 0 6
+old B 18 0 18 0 8
+old C 12 1 12 0 3
+old Z 20 8 20 7 16
+plain A 12 12 12 8 8
+plain B 18 11 18 11 18
+plain C 12 12 12 7 6
+plain Z 20 17 20 17 20
+json A 12 12 12 9 9
+json B 18 18 18 17 17
+json C 12 8 12 6 4
+json Z 20 19 20 19 20
+X_Y errors one/two, total 70 38 720
+keep_flip errors one/two, total 21 31 240
+
+Absolute J14 and paired difference vs M2 (same panel and source resamples)
+U350 0.6102223955410112 0.7837572136872827 delta vs M2 0.017329605504403614 [0.008192198579353955, 0.025287231971896168]
+Full822 0.5670745923993068 0.7617628591496625 delta vs M2 0.027851572995097214 [0.011344134201578577, 0.04311523310873965]
+New472 0.4973612502496208 0.7571725630378281 delta vs M2 0.0356538793970946 [0.011878477926408702, 0.054364722473771734]
+F1 macro paired differences and intervals verified 54
+PASS (public aggregates and algebra only)

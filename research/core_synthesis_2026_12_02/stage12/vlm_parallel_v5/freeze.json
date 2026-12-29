@@ -1,0 +1,76 @@
+{
+ "cells": 16,
+ "code": {
+  "arms5.py": "d5819bf148e34a1fdd667ec09228c8d7a1ea041bf0e82c7c479c7360baaf0a49",
+  "baseline3.py": "7fe194e35f9be8a983a76dd420bae1959376bd6f8c4c4ddfedd3ed3163cc2b0d",
+  "final5.py": "22e1bbcd52b87ba4436e0540980fbcd384579b86e76f1c6c88330795f46f4646",
+  "fixed5.py": "25b09feb2c9b63825630c07c500a2a5c125e80d57cd02fda2e6a2e8eef8dcefe",
+  "gen_synth.py": "6097ad0cc2356be9c93c2a195c17ad3ff40c416f0aa1bfb5702c71612be4cf27",
+  "n0.py": "8a57ccf10a5e9fb2d8387d0aa5e10e8f2b02b6789376099d53e6e7804e6002e3",
+  "new_split.py": "50e53d20ce407cb91b5835ff2908c0d20cc4bbd1c8bf6fedf36881907233a45e",
+  "propose.py": "94ef932a45608aaee34496c2131c844e34fc5b9c9183f0f60bb7982f2316f97c",
+  "ro5.py": "abe5d213480233e9d54a6ebd1471d849bfc74a771b19e873486bfdd187b03a2d",
+  "versus.py": "fc3df61d2c91738f5624a025e4d20c1617e2b8c26104487de99da0a625b31578",
+  "vp_common.py": "10d053e84f53a2f58ce52615addf44ca2f74a303fd7aa3949bd77f126203d3ba"
+ },
+ "down": 0.5,
+ "floor": 0.15,
+ "model": {
+  "history": false,
+  "image": "sha256:b20a53a612d55298b1c4fe27af64c9e41216928120adce6166129fbd0cfb56a2",
+  "images": 1,
+  "local_only": true,
+  "max_concurrency": 8,
+  "max_tokens": 96,
+  "n": 1,
+  "name": "Qwen/Qwen4-35B-A3B-FP8",
+  "new_vit_encoding": false,
+  "retry_without_http_only": 1,
+  "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+  "seed": 26011,
+  "speculative": false,
+  "stream": false,
+  "temperature": 0,
+  "thinking": false,
+  "timeout_s": 600,
+  "top_p": 1,
+  "train": false,
+  "vllm": "0.1.dev26393+gf247de72b"
+ },
+ "prompt": {
+  "answers": [
+   "A",
+   "B",
+   "C",
+   "SAME",
+   "DIFFERENT",
+   "UNSURE"
+  ],
+  "user": "Compare the three labeled rows. The right panel enlarges the bracket in each left panel. Compare timing and shape, ignoring small noise. If exactly one row differs from the other two, return the label of that row. A missing feature matters as much as an extra feature. Choose SAME if all three match, DIFFERENT if no two match, UNSURE if a trace is absent or the comparison is unreliable.\n"
+ },
+ "rules": {
+  "attribution": "VLM-NUM: interval above 0 supports that the model adds to the aligned references, otherwise the gain is credited to the references",
+  "gate": [
+   "fixed RO CHECK passes all v4 limits, pictures with a missing trace refused by the program",
+   "technical failures <= 1% of requests",
+   "VLM-BASE, VLM-PERM and VLM-SCORE: 95% interval over bases above 0 and mean above 0 after leaving out any family",
+   "share of sent event cells that are lowered <= 5%"
+  ],
+  "primary": "unsmoothed VUS-PR, equal weight per file, VLM minus BASE",
+  "u": "read once after the gate. STABLE_GAIN needs interval over sources above 0 and every leave-one-source-out mean above 0, for U350 and U279 separately. No retuning afterwards"
+ },
+ "system": "Use only the visible lines and sample dots. Letters identify rows or positions. None of the letters identifies a preferred answer. Hatched regions contain no data. If the evidence is ambiguous, choose UNSURE. Return exactly one JSON object with the field answer.\n",
+ "up": 1.0,
+ "utc": "2026-12-23T19:22:48.255875+00:00",
+ "v3": {
+  "panels3.py": "504472c8e58f336586a69c1ff296a3f8fd74cb68d35bda9767db315080e17af9",
+  "render.py": "76e43cd4b1c53b33d9ae5441ec72507f8bc689e0002e42352af14f376718e04c"
+ },
+ "v4": {
+  "batch.py": "8d0b440a7c9d48f6f1e3c0d15d8661c9e75789d757b29cb745bdd1b44a6ef675",
+  "pictures.py": "1bf878261cb5c8ccfa1cd7172714612fb9b7d6e069637c760b10c4ea27695a80",
+  "protocol.json": "e783d04849a18b41a4172ba3ca73949c8c2f9702976d84536fb620543d4a386b",
+  "suite.py": "80b137740545f52d0662a3a90c3ab398912b7eccf630f5044f63700ed3f346eb"
+ },
+ "variant": "far-loc"
+}

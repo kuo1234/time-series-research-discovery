@@ -1,0 +1,22 @@
+--- tsb_score.py
++++ tsb_score_vlm.py
+@@ -6,7 +6,7 @@
+ from TSB_AD.evaluation.metrics import get_metrics, get_metrics_pred
+ from TSB_AD.utils.slidingWindows import find_length_rank
+ 
+-SPEC = json.loads(Path(__file__).with_name("protocol.json").read_text(encoding="utf-8"))
++SPEC = json.loads(Path(__file__).with_name("tsb_protocol_vlm.json").read_text(encoding="utf-8"))
+ 
+ 
+ def _vector(values, length=None, *, binary=False):
+--- protocol.json
++++ tsb_protocol_vlm.json
+@@ -19,7 +19,7 @@
+   },
+   "conditional": {"R_NF": "NOT_RUN_until_eligible"},
+   "aliases": {"ORIG": "N0", "X": "N1", "FULL": "V2"},
+-  "fixed_models": ["N0", "N1", "V2"],
++  "fixed_models": ["N0", "N1", "V2", "R", "R_down", "R_up", "R_vit", "R_perm", "R_near", "R_far"],
+   "learned_models": ["N2", "N3", "N4", "N5", "N6", "N7"],
+   "model_seeds": [26011, 26012, 26013, 26014, 26015],
+   "directions": ["F", "Bi"],

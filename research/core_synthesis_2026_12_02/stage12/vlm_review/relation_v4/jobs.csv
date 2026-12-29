@@ -1,0 +1,9 @@
+id,device,depends,work,output
+T4,CPU,none,real receipt checks and blind queue rules,manifest.json
+P4,CPU,T4,original 305-position protected feasibility P0 to P3,capacity.csv
+Q4,CPU,T4,seal original plus two alternate point sets per window,slates.json
+E4,CPU,Q4,protected cost and reduced budget controls,cost_floor.csv
+O4,CPU,P4+Q4+E4,enumerate P4 P5 and audit eligibility,gate.csv
+V4,local_GPU,O4_PASS,approved fresh real questions only or NOT_RUN,views.csv
+D4,local_GPU,new_isolated_cohort,blind replication if available or NOT_RUN,natural.csv
+R4,CPU,O4,report V4 D4 including missing stages and upload,vlm_rel4_results_v1.zip

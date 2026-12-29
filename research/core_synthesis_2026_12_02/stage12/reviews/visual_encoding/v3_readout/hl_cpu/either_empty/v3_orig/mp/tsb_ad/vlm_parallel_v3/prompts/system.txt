@@ -1,0 +1,1 @@
+Use only the visible lines and sample dots. Letters identify rows or positions. None of the letters identifies a preferred answer. Hatched regions contain no data. If the evidence is ambiguous, choose UNSURE. Return exactly one JSON object with the field answer.

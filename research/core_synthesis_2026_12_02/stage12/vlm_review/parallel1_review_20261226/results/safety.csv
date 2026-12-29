@@ -1,0 +1,7 @@
+stage,group,cells,lowered,rate
+p1check,event,3865,47,0.0121604139715
+p1check,legacy_long,1182,31,0.0262267343486
+p1check,length_gt60,1566,39,0.0249042145594
+p1shift,event,1598,14,0.00876095118899
+p1shift,legacy_long,472,8,0.0169491525424
+p1shift,length_gt60,627,10,0.0159489633174

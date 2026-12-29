@@ -1,0 +1,17 @@
+panel,smooth,coverage,n,retained,lost,new,recovered_by_extra,new_by_extra
+U350,Bi,both,2732,619,61,84,7,37
+U350,Bi,lost,276,0,40,0,0,0
+U350,Bi,new,150,0,0,25,0,1
+U350,Bi,neither,13150,0,0,0,0,0
+U279,Bi,both,2633,558,55,69,6,36
+U279,Bi,lost,272,0,38,0,0,0
+U279,Bi,new,149,0,0,24,0,1
+U279,Bi,neither,13148,0,0,0,0,0
+U350,CAP240,both,3349,1375,62,96,6,32
+U350,CAP240,lost,344,0,98,0,0,0
+U350,CAP240,new,138,0,0,26,0,1
+U350,CAP240,neither,12477,0,0,0,0,0
+U279,CAP240,both,3250,1314,56,81,5,31
+U279,CAP240,lost,340,0,96,0,0,0
+U279,CAP240,new,137,0,0,25,0,1
+U279,CAP240,neither,12475,0,0,0,0,0

@@ -1,0 +1,28 @@
+{
+ "type": "object",
+ "required": [
+  "choice",
+  "recovery"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "choice": {
+   "type": "string",
+   "enum": [
+    "b1",
+    "b2",
+    "b3",
+    "none",
+    "unsure"
+   ]
+  },
+  "recovery": {
+   "type": "string",
+   "enum": [
+    "yes",
+    "no",
+    "unsure"
+   ]
+  }
+ }
+}

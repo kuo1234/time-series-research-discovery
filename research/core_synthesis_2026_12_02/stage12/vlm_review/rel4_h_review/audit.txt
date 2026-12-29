@@ -1,0 +1,25 @@
+SHA-256 OK f13eddc73a0a9108d704ff73de47a1b0711e998d324c286e9fa6e6ac77447481 internal 37 source 57466
+SHA-256 OK 69959b5e8be3f3c2d282a78eac092354a0bfd47a2291b2691d0177d3db1e1218 internal 59 source 115778
+Chronology OK. Requests, payloads, generated: 960 958 33057
+H33 valid required 157 O [S short2 long normal repeat] 410 112 0 280 23
+oracle O U O_V U_V full 410 459 428 467 515
+fresh, empty 160 4
+B39 valid required 186 O [S short2 long normal repeat] 12 0 2 952 9
+oracle O U O_V U_V full 12 12 13 13 14
+fresh, empty 13 182
+Targets per H33 window -> windows [(0, 113), (1, 36), (2, 6), (3, 7), (4, 1), (5, 1), (6, 1)]
+max proposals at k = 1 without other constraints 52
+max proposals at k = 2 without other constraints 68
+W S, required, min/max M at S, first M/S, feasible 796 26 27 58 58 796 84
+without S, required, min/max M at S, first M/S, feasible 769 0 0 0 0 769 0
+UP S, required, min/max M at S, first M/S, feasible 748 0 0 0 0 748 0
+UPM S, required, min/max M at S, first M/S, feasible 776 27 28 57 58 775 84
+OM_raw S, required, min/max M at S, first M/S, feasible 723 36 52 52 52 723 84
+OM_61 S, required, min/max M at S, first M/S, feasible 702 23 31 31 31 702 51
+remote_raw S, required, min/max M at S, first M/S, feasible 736 21 26 52 52 736 84
+remote_61 S, required, min/max M at S, first M/S, feasible 711 14 18 31 31 711 51
+source: O, target, W required, S lost without M, raw M, protected possible M, protected joint M
+S17 257 70 19 20 41 41 24
+S18 38 7 1 1 4 6 3
+S19 115 7 6 6 7 4 4
+E0 checks PASS. Historical H = TECHNICAL, autonomous performance unknown.

@@ -1,0 +1,4 @@
+Q is the target. B1 and B2 are other segments from the same series. They may also contain anomalies. In each row the left panel shows context and brackets the middle region. The right panel enlarges exactly that region. All rows share the same scales.
+For each background, is the target's middle pattern consistent with what normally follows and precedes it there? Check timing, shape, relative height and recovery. A familiar peak in the wrong context, an extra isolated sample, or a missing expected pulse can be a change. Do not call a peak unusual solely because it is tall.
+Set extra to yes only for clear evidence of an extra, missing or displaced feature or a sustained departure in Q. Set extra to no only if no such difference is visible. Use unsure for missing evidence, incompatible backgrounds or unresolved details.
+Return b1 and b2 each as match, mismatch or unsure, and extra as yes, no or unsure.

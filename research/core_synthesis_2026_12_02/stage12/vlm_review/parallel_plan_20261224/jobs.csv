@@ -1,0 +1,16 @@
+job,order,depends,resource,scope,primary,controls,deliverable
+L0R,0,-,CPU,legacy,REPLAY,OLD_Q1|OLD_C0|OLD_CMINUS|OLD_CR|TOL,fixed_pairs.csv.gz
+L0S,0,-,CPU,fixtures,SAFE,CONFLICT|TAIL|BAD_ID|BUDGET|KEEP,checks.json
+SYN,0,-,CPU+frozen_CLIP,dev+check+shift,SYNTH,T0-T7|D0-D5,roster.csv
+L1,1,L0S,CPU+GPU,fixed+dev,STRICT,CENTER_ONLY|QUIET|TOL|NO_RETRY|NO_DOWN|BOX_ONLY_Q2,route.csv.gz
+L1R,1,L0S,CPU+GPU,dev,OUTBOX,FAR|FLANK,fixed_pairs.csv.gz
+L2,1,L0S,CPU+GPU,fixed+dev,FIRST_MICRO,RAW|FIRST|SPAN|SPAN_OV|SLIDE|MIRROR,localize.csv.gz
+L3,1,L0S,CPU+GPU,fixed+dev,ENDS_GAP,MARK|MID|VALLEY|G_CONTRAST,pair_events.csv.gz
+L4A,2,L1+L2,CPU,dev,BOTH,UP|DOWN|DOSE|LOCAL5|LOCAL13|SAME_MASS|NUM|SCORE|PERM20,dose.csv.gz
+L4B,2,L1+L2+L3,CPU,dev,EDIT,KEEP|DROP|TRIM|SPLIT|ADD5|ADD60|MOVE,parent_child.csv.gz
+L5,1,L0S,CPU+GPU,dev+legacy,FIXED,MORE|EXTRA|WIDE,rank_bands.csv
+L6F,3,L1+L2+L3,CPU+GPU,fixed_check,FIXED_GATE,PAIRED_CASES,fixed_pairs.csv.gz
+L6C,4,L6F+L4A+L4B,CPU+GPU,check+shift,L6_FULL,ORIG|RANK|EDIT|LOC|NO_RETRY|NO_CENTER|NO_DOWN|NO_SPLIT|NO_ADD|NUM|SCORE|PERM20,decision.json
+L6U,5,L6C_PASS,CPU+GPU,u350+u279,L6_FULL,N0|M2|ORIG|RANK|EDIT|LOC|NUM|SCORE|PERM20,decision.json
+PACK,6,all_single_line_terminal,CPU,public,ARCHIVE,INCLUDE_FAILURES,vlm_parallel1_results.zip
+L7,7,L6C_PASS+V8+joint_gate,CPU+GPU,join,JOINT,J00|J01|J10|J11,joint1_results.zip

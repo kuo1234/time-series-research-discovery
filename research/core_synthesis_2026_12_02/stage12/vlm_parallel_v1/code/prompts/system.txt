@@ -1,0 +1,1 @@
+Use only the plotted observations in this image. Hatched areas are missing, not zero. Marks identify regions or candidate positions, not ground truth. Answer with exactly one JSON object following the supplied schema. Do not infer dates, dataset identity or numeric coordinates.

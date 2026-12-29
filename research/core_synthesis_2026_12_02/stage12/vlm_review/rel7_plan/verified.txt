@@ -1,0 +1,62 @@
+calls/input/output/httpErrors [7080, 6107460, 129445, 0]
+OFF direct/valid/cal/M/bg/paid/unsafe 0 960 97 8 117 408 11 B39 two views 331 min empty with two per direction 123
+ON direct/valid/cal/M/bg/paid/unsafe 958 958 95 5 118 407 12 B39 two views 371 min empty with two per direction 163
+ changed/valid 424 958
+ CAL vs FIND changes [(11, 240), (413, 718)]
+OFF_REPEAT direct/valid/cal/M/bg/paid/unsafe 0 960 101 6 124 408 9 B39 two views 322 min empty with two per direction 114
+ changed/valid 268 960
+ CAL vs FIND changes [(5, 240), (263, 720)]
+Holm A R2-R1 0.00166297
+Holm A R3-R2 0.11230469
+Holm A R1-R0 0.18812411
+Holm C R3-R2 0.26147566
+Holm C R2-R1 0.99911967
+Holm C R1-R0 0.99911967
+A R0 86 errors X/Y, four gaps [32, 9] [20, 8, 4, 9]
+A R1 99 errors X/Y, four gaps [19, 4] [12, 7, 2, 2]
+A R2 117 errors X/Y, four gaps [1, 2] [2, 1, 0, 0]
+A R3 108 errors X/Y, four gaps [10, 3] [4, 3, 1, 5]
+C R0 83 errors X/Y, four gaps [37, 12] [16, 17, 8, 8]
+C R1 88 errors X/Y, four gaps [25, 13] [14, 12, 5, 7]
+C R2 93 errors X/Y, four gaps [27, 3] [19, 3, 2, 6]
+C R3 83 errors X/Y, four gaps [41, 1] [19, 8, 6, 9]
+Z errors A-E [22, 0, 0, 0, 1] distinct failed bases 23
+B 0 both correct, discordant, both wrong 19 25 16
+B 1 both correct, discordant, both wrong 48 12 0
+B paired pass both / normal only / event only / neither 18 1 30 11
+protected ceiling geom 449 [30, 4, 5] normal 237
+protected ceiling r 445 [28, 4, 3] normal 243
+protected ceiling r_all_fixed 441 [25, 4, 2] normal 247
+protected ceiling L1 431 [18, 3, 0] normal 258
+protected ceiling LC1 437 [23, 4, 0] normal 252
+protected ceiling L3b 440 [26, 4, 0] normal 249
+protected ceiling five 438 [24, 4, 0] normal 251
+protected ceiling E4 438 [24, 4, 0] normal 250
+protected ceiling V 434 [20, 3, 1] normal 252
+protected ceiling KE 428 [13, 4, 1] normal 261
+protected ceiling late 421 [8, 2, 1] normal 267
+protected ceiling time_rev 420 [8, 1, 1] normal 268
+blind KE [66, 29, 12, 427, 268, 32] guard lost/unsafe [12, 8, 0, 15]
+blind L0 [58, 32, 14, 428, 264, 20] guard lost/unsafe [14, 6, 0, 15]
+blind L1 [62, 37, 12, 435, 260, 20] guard lost/unsafe [12, 8, 0, 16]
+blind L3a [114, 46, 24, 432, 265, 62] guard lost/unsafe [24, 10, 0, 22]
+blind LC1 [119, 49, 26, 433, 264, 64] guard lost/unsafe [26, 10, 0, 22]
+blind V [111, 38, 20, 428, 267, 65] guard lost/unsafe [20, 10, 0, 20]
+S19 no positive raw net for 21 non-O rows (includes repeated controls)
+empty-window edits/all 329 481
+supported/adopted by slot [114, 114] [95, 5]
+S19 LC1 miss_hit/offers/net [0, 115, 0]
+S19 five miss_hit/offers/net [0, 351, 0]
+S19 V miss_hit/offers/net [2, 115, 1]
+S19 KE miss_hit/offers/net [2, 43, 1]
+S19 E4 miss_hit/offers/net [1, 221, 0]
+S19 r miss_hit/offers/net [5, 1158, 3]
+S19 r_all_fixed miss_hit/offers/net [5, 1158, 2]
+V offers and approved 1008 734
+H33 LC1 normal incoming/outgoing, normal difference 64 80 -16
+B39 LC1 normal incoming/outgoing, normal difference 166 166 0
+X48 LC1 normal incoming/outgoing, normal difference 179 179 0
+LC1 leave largest gain out -3 short2 gross vs paid gain 5 4
+V leave largest gain out 0 short2 gross vs paid gain 7 6
+L1 leave largest gain out 2 short2 gross vs paid gain 4 3
+PASS public arithmetic only

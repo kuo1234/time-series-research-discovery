@@ -1,0 +1,19 @@
+job,device,stage,needs,scope,max_requests,output
+P0,CPU,0,history and receipts,historical,0,locks and replay
+F0,CPU,0,P0,all,0,commit config budget
+POOL,CPU,1,F0+LC1,blind,0,slot and question seal
+CAP,CPU,2,POOL,separate evaluator,0,whole-batch gate only
+T0_AC,GPU,1,F0,synthetic,3360,R0 R1 R2 R3
+T0_B,GPU,1,F0,synthetic,240,single
+T0_Z,GPU,1,F0,synthetic,360,single and split
+H_PAIR,GPU,1,F0+H receipts,history,2880,OFF ON OFF_REPEAT
+OLD_T0,GPU,1,F0+REL5 originals,history,1920,optional old array
+T1_A,GPU,2,T0_AC.A pass,synthetic,480,A and A0
+T1_B,GPU,2,T0_B pass,synthetic,240,B
+T1_C,GPU,2,T0_AC.C pass,synthetic,240,C
+T1_Z,GPU,2,T0_Z pass,synthetic,480,Z and Z0
+REAL,GPU,3,CAP and all T1 pass,blind,13200,all H B X slots
+FINAL_AC,GPU,4,REAL,blind,4800,locked recheck on shifted slots
+F1,CPU,5,all scheduled or explicit omissions,blind,0,immutable answers decisions
+OPEN,CPU,6,F1+independent seal check,open,0,paired and protected results
+ZIP,CPU,7,OPEN,public,0,vlm_rel6_review_v1.zip

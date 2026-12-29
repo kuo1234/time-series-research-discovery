@@ -1,0 +1,12 @@
+job,hardware,depends_on,max_new_calls,scope
+R7,CPU,F0,0,private frozen manifest and replay
+CAP7,CPU,R7,0,full V pool simultaneous witness
+D7,CPU,R7,0,donor and nomination controls
+T0_E,GPU,F0,960,120 bases x 2 ends x 2 directions x 2 layouts
+B7,GPU,F0,720,60 bases x 2 states x 2 directions x 3 codes
+C7,GPU,F0,480,120 bases x 2 directions x 2 codes
+Z7,GPU,F0,1200,60 bases x 2 directions x 5 codes x 2 scales
+T1_E,GPU,T0_E_PASS,960,60 bases x 4 states x 2 ends x 2 directions
+T1_ERASE,GPU,T0_E_PASS,960,paired curve removal
+REAL_E,GPU,CAP7_PASS+T1_E_PASS+T1_ERASE_PASS,4032,1008 fixed V offers x 2 ends x 2 directions
+EVAL,CPU,F1,0,conditional denominators and paired tests
